@@ -568,3 +568,5 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
   Not reachable by construction: this is the test of Neon's claim. W_constit / W_stress_grid reported raw (Neon: the kick-only
   W_grid is not the stress's full work), no mark.
   Decision: energy screen passes -> 4.5 on GPU at 1.5 mm with evp_projgrad + evp_hw; fails -> stop and report.
+- 30 Nov 23:39:07-23:40:43 UTC: smoke v6 (Kaggle CPU, code 3285ebc, EVPFIX=proj, rot + 5 slosh steps): rot max_s 0.0000 Pa, E_plastic 0 (PASS);
+  slosh runs, U_el after step 1 2.0e-9 J (1.1e-9 J without the fix: the proj branch is active). Outputs notes/spill/step4/audit_0004_proj/smoke_v6/.
