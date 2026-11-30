@@ -162,6 +162,96 @@ def evp_return_map(be6, C, dt, G=G_HEAD, tau_y=TAU_Y, A1=EVP_A1, A2=EVP_A2, n_gp
     return sym_pack(Bn).astype(F32), y, gp.astype(F32), s_new.astype(F32), det3(Bn), res
 
 
+def grad_projected(X, vel_proj, known, origin, dx, fshape):
+    dtype = jnp.float32
+    X = jnp.asarray(X, dtype=dtype)
+    origin = jnp.asarray(origin, dtype=dtype)
+    dx = jnp.asarray(dx, dtype=dtype)
+    inv_dx = jnp.asarray(1.0, dtype=dtype) / dx
+
+    def _extend_2_layers(u, k_mask):
+        u0 = jnp.asarray(u, dtype=dtype)
+        k0 = jnp.asarray(k_mask, dtype=jnp.bool_)
+
+        def _pass(carry, _):
+            u_curr, k_curr = carry
+            u_masked = jnp.where(k_curr, u_curr, jnp.asarray(0.0, dtype=dtype))
+            w_curr = k_curr.astype(dtype)
+
+            u_pad = jnp.pad(u_masked, ((1, 1), (1, 1), (1, 1)), mode="constant")
+            w_pad = jnp.pad(w_curr, ((1, 1), (1, 1), (1, 1)), mode="constant")
+
+            nbr_u = (
+                u_pad[:-2, 1:-1, 1:-1]
+                + u_pad[2:, 1:-1, 1:-1]
+                + u_pad[1:-1, :-2, 1:-1]
+                + u_pad[1:-1, 2:, 1:-1]
+                + u_pad[1:-1, 1:-1, :-2]
+                + u_pad[1:-1, 1:-1, 2:]
+            )
+            nbr_w = (
+                w_pad[:-2, 1:-1, 1:-1]
+                + w_pad[2:, 1:-1, 1:-1]
+                + w_pad[1:-1, :-2, 1:-1]
+                + w_pad[1:-1, 2:, 1:-1]
+                + w_pad[1:-1, 1:-1, :-2]
+                + w_pad[1:-1, 1:-1, 2:]
+            )
+
+            fill = (~k_curr) & (nbr_w > 0.0)
+            u_next = jnp.where(fill, nbr_u / jnp.maximum(nbr_w, 1.0), u_curr)
+            k_next = k_curr | fill
+            return (u_next, k_next), None
+
+        (u_ext, _), _ = jax.lax.scan(_pass, (u0, k0), None, length=2)
+        return u_ext
+
+    def _grad_component(u_ext, shift):
+        q = (X - origin[None, :]) * inv_dx - shift[None, :]
+        base = jnp.floor(q).astype(jnp.int32)
+        frac = q - base.astype(dtype)
+
+        w0 = jnp.stack([1.0 - frac[:, 0], frac[:, 0]], axis=-1)
+        w1 = jnp.stack([1.0 - frac[:, 1], frac[:, 1]], axis=-1)
+        w2 = jnp.stack([1.0 - frac[:, 2], frac[:, 2]], axis=-1)
+
+        g0 = jnp.stack([-jnp.full_like(frac[:, 0], inv_dx), jnp.full_like(frac[:, 0], inv_dx)], axis=-1)
+        g1 = jnp.stack([-jnp.full_like(frac[:, 1], inv_dx), jnp.full_like(frac[:, 1], inv_dx)], axis=-1)
+        g2 = jnp.stack([-jnp.full_like(frac[:, 2], inv_dx), jnp.full_like(frac[:, 2], inv_dx)], axis=-1)
+
+        nx, ny, nz = u_ext.shape
+        i_idx = jnp.stack([jnp.clip(base[:, 0], 0, nx - 1), jnp.clip(base[:, 0] + 1, 0, nx - 1)], axis=-1)
+        j_idx = jnp.stack([jnp.clip(base[:, 1], 0, ny - 1), jnp.clip(base[:, 1] + 1, 0, ny - 1)], axis=-1)
+        k_idx = jnp.stack([jnp.clip(base[:, 2], 0, nz - 1), jnp.clip(base[:, 2] + 1, 0, nz - 1)], axis=-1)
+
+        grad = jnp.zeros((X.shape[0], 3), dtype=dtype)
+        for a in range(2):
+            for b in range(2):
+                for c in range(2):
+                    val = u_ext[i_idx[:, a], j_idx[:, b], k_idx[:, c]]
+                    gw_x = g0[:, a] * w1[:, b] * w2[:, c]
+                    gw_y = w0[:, a] * g1[:, b] * w2[:, c]
+                    gw_z = w0[:, a] * w1[:, b] * g2[:, c]
+                    grad = grad + val[:, None] * jnp.stack([gw_x, gw_y, gw_z], axis=-1)
+        return grad
+
+    shifts = (
+        jnp.array([0.0, 0.5, 0.5], dtype=dtype),
+        jnp.array([0.5, 0.0, 0.5], dtype=dtype),
+        jnp.array([0.5, 0.5, 0.0], dtype=dtype),
+    )
+
+    ux_ext = _extend_2_layers(vel_proj[0], known[0])
+    uy_ext = _extend_2_layers(vel_proj[1], known[1])
+    uz_ext = _extend_2_layers(vel_proj[2], known[2])
+
+    gx = _grad_component(ux_ext, shifts[0])
+    gy = _grad_component(uy_ext, shifts[1])
+    gz = _grad_component(uz_ext, shifts[2])
+
+    return jnp.stack([gx, gy, gz], axis=1)
+
+
 def evp_trial_trace(be6, C, dt):
     """Audit only (instruction 0004, 23 Nov 2026; nothing in the default path calls it): tr of the elastic trial state of
     evp_return_map, the same first lines: f = I + dt C, Bt = f B f^T / det(f B f^T)^(1/3). Used for E_drop = V (G/2) (tr Bt - tr B_new)."""
@@ -1451,6 +1541,7 @@ class Stout:
         pst = self.tension(ph, s["hf"], dt) if self.cont else None
         vel, known, p, it, res, res_abs, bnorm = self.pressure(vel, ph, liq, s["p"], ps, mu=mu, w_old=w_old, geff_dt=gdt, pst=pst,
                                                beta=None if ex is None else ex["beta"])
+        vel_proj = list(vel)
         if aud: au.append(vel)
         if mu is not None:   # the head's new vertical velocity: that of the face its surface crosses (liquid below, air above)
             sf = self._surf_faces(ph, liq); nsf = jnp.sum(sf, 2)
@@ -1466,6 +1557,8 @@ class Stout:
         if self.evp:   # Step 4: the head's return map, after G2P, with the APIC velocity gradient C of the new step
             if getattr(self, "evp_consistent", False):   # the gradient of the kick's velocity at the P2G positions (step start)
                 ben, yl, gp, s_new, det, rres = evp_return_map(s["be"], self.evp_grad(s0["xp"], uk), dt, hw=getattr(self, "evp_hw", False))
+            elif getattr(self, "evp_projgrad", False):   # the gradient of the post-projection velocity (pre-extrapolation) at post-G2P positions
+                ben, yl, gp, s_new, det, rres = evp_return_map(s["be"], grad_projected(s["xp"], vel_proj, known, self.origin, self.dx, self.fshape), dt, hw=getattr(self, "evp_hw", False))
             else:
                 ben, yl, gp, s_new, det, rres = evp_return_map(s["be"], s["C"], dt, hw=getattr(self, "evp_hw", False))
             hd = s["is_head"] & s["act"]
