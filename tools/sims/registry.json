@@ -265,8 +265,6 @@
    "page_url": "https://phyeinusul.com/simulations/Double%20Pendulum.html",
    "dataset_subtitle": "Fig. 2 Double Pendulum: every Kaggle run behind the page, as the site plays it",
    "dataset_about": "Two rods, two masses, chaos: the flip-time map (how long each start takes until a rod passes over the top), computed along curves through the pendulum's parameter space and recorded as films, on Kaggle's GPU with the page's own RK4."
-<<<<<<< HEAD
-=======
   },
   "spinners": {
    "model": "tools/sims/spinners.py",
@@ -289,7 +287,6 @@
    "page_url": "https://phyeinusul.com/simulations/living-scenes.html",
    "dataset_subtitle": "Rotors in oil locked by a wandering rotating field (Adler and Kuramoto): every Kaggle run",
    "dataset_about": "A lattice of small rotors, each with its own rate, in a rotating magnetic field that wanders over them: those whose rate is near the field's lock to it while it passes (Adler's equation). The scene before the simulations on the Phyein Usul home page, and Fig. 17."
->>>>>>> origin/main
   }
  }
 }
