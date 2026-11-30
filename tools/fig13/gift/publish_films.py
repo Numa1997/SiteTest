@@ -4,6 +4,7 @@
     tools/fig13/gift/morph.html       -> public/simulations/fig13/turning.html   (?scene=wheel | butterfly)
     tools/fig13/gift/together.html    -> public/simulations/fig13/together.html  (the phone layout on a portrait screen)
     tools/fig13/gift/dive.html        -> public/simulations/fig13/dive.html      (phone first)
+    tools/fig13/gift/eye.html         -> public/simulations/fig13/eye.html       (why the map is an eye; reads images/fig13/chaos-sheet-fine.webp)
     tools/fig13/gift/reem.html, construction.html, catch.html -> live-gift.html, live-construction.html, live-catch.html, played one after
     the other, drawn live, by public/simulations/fig13/film.html and reem.html (written by film_page.py)
     plus orbit24.json and dive/dive.json, dive/dive.bin (run dive_data.py first if dive.bin is missing).
@@ -20,7 +21,8 @@ import json, pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 SRC, DST = ROOT / 'tools/fig13/gift', ROOT / 'public/simulations/fig13'
 FILMS = {'butterfly3d.html': 'bell.html', 'morph.html': 'turning.html', 'together.html': 'together.html', 'dive.html': 'dive.html',
-         'reem.html': 'live-gift.html', 'construction.html': 'live-construction.html', 'catch.html': 'live-catch.html'}   # the last three, live, are played in order by film.html
+         'reem.html': 'live-gift.html', 'construction.html': 'live-construction.html', 'catch.html': 'live-catch.html',
+         'eye.html': 'eye.html'}   # eye.html: why the map is an eye (film 10 of the panel, 27 November 2026)   # the last three, live, are played in order by film.html
 ref = (ROOT / 'public/simulations/flower-hunt.html').read_text().split('\n')
 CSP = next(l for l in ref if 'Content-Security-Policy' in l).strip()
 REF = next(l for l in ref if 'name="referrer"' in l).strip()
@@ -37,6 +39,7 @@ GUARD = {
     'together.html': [['#h1', 1008, 0, 1], ['#h2', 1000, 60, 0], ['#clock', 1000, 72, 0]],
     'turning.html': [['#h1', 1150, 0, 1], ['#h2', 1500, 0, 1], ['#clock', 560, 0, 1], ['#cap', 790, 0, 1]],
     'bell.html': [['#h1', 1150, 0, 1], ['#h2', 1500, 0, 1], ['#clock', 560, 0, 1]],
+    'eye.html': [['#h1', 1000, 0, 1], ['.cap', 996, 470, 0], ['#read', 996, 200, 0]],
 }
 # A film's stage is 1080 or 1920 px wide but shown much smaller on a phone (about a third). Its canvas was sized stage x devicePixelRatio:
 # on a phone with ratio 3 that is 3240 x 5760 px, nine times more pixels than the screen shows. The published copy caps the ratio to what

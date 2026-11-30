@@ -231,6 +231,15 @@
         .cat__key i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 5px; }
         @media (max-width: 760px) { .cat__viewer { grid-template-columns: 1fr; } .cat__fig { margin: 0 -16px; border-radius: 0; border-left: 0; border-right: 0; } .cat__grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); max-height: 560px; } .cat__count { margin-left: 0; flex-basis: 100%; } }
         /* Where the repeating motions live, and the zoom into the fractal border (scripts/fig13-families.js) */
+        /* a card that opens one film of the films panel (data-film) */
+        .filmcard { display: flex; gap: 14px; align-items: center; width: 100%; max-width: 760px; margin: 0 0 18px; padding: 10px; border: 1px solid var(--line-strong, #cdc1ae); border-radius: 10px; background: #140d10; color: #fff6ea; text-align: left; cursor: pointer; touch-action: manipulation; font: inherit; }
+        .filmcard:hover { border-color: #e2a2aa; }
+        .filmcard img { flex: none; width: 92px; height: 164px; object-fit: cover; border-radius: 6px; }
+        .filmcard__k { display: block; font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #e2a2aa; }
+        .filmcard__t { display: block; margin: 4px 0 6px; font-family: var(--serif); font-size: 24px; line-height: 1.2; }
+        .filmcard__s { display: block; font-size: 15px; line-height: 1.5; color: rgba(245,241,234,.8); }
+        .filmcard__p { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 14px; border-radius: 8px; background: #e2a2aa; color: #140d10; font: 500 14px var(--mono); }
+        .filmcard__p svg { width: 16px; height: 16px; fill: currentColor; }
         .fam { margin: 40px 0 0; }
         .fam > h2 { font-family: var(--serif); font-size: 30px; font-weight: 400; margin: 0 0 6px; color: var(--ink); }
         .fam > h3 { font-family: var(--serif); font-size: 24px; font-weight: 400; margin: 34px 0 6px; color: var(--ink); }
@@ -460,7 +469,7 @@
         <section class="films" id="films" aria-labelledby="films-title">
             <header class="films__head">
                 <h2 id="films-title" class="films__title"><img src="../images/fig13/reem-night.svg" alt="For رِيمْ" class="films__reem"><img src="../images/fig13/farashatuki-night.svg" alt="فَرَاشَتُكِ" class="films__far"></h2>
-                <p class="films__sub">Nine films, drawn live in your browser while they play: the gift, the butterfly built by hand, the catch, and the pictures around them.</p>
+                <p class="films__sub">Ten films, drawn live in your browser while they play: the gift, the butterfly built by hand, the catch, and the pictures around them.</p>
             </header>
             <div class="films__body is-tall" id="films-body">
                 <div class="films__stage" id="films-stage">
@@ -476,6 +485,7 @@
                     <li><button type="button" data-part="7" class="is-wide"><img src="../images/fig13/films/7.webp" alt="" loading="lazy" width="800" height="450"><span class="films__t"><b class="films__n">7</b>Turning the paper: a wheel</span><span class="films__len">0:28</span></button></li>
                     <li><button type="button" data-part="8" class="is-wide"><img src="../images/fig13/films/8.webp" alt="" loading="lazy" width="800" height="450"><span class="films__t"><b class="films__n">8</b>Turning the paper: the butterfly</span><span class="films__len">0:33</span></button></li>
                     <li><button type="button" data-part="9" class="is-wide"><img src="../images/fig13/films/9.webp" alt="" loading="lazy" width="800" height="450"><span class="films__t"><b class="films__n">9</b>The bell above the floor</span><span class="films__len">0:30</span></button></li>
+                    <li><button type="button" data-part="10" class="is-tall"><img src="../images/fig13/films/10.webp" alt="" loading="lazy" width="480" height="853"><span class="films__t"><b class="films__n">10</b>Why the map is an eye, and how it is straightened</span><span class="films__len">2:10</span></button></li>
                 </ol>
             </div>
             <div class="films__foot"><button type="button" class="films__close" id="films-close" hidden>Close the film</button></div>
@@ -484,6 +494,8 @@
         <section class="eye" id="eye" aria-labelledby="eye-title">
             <h2 id="eye-title">How the eye is built</h2>
             <p>The glow behind Fig. 13 looks like an eye: a dark pupil, a bright iris around it, and two lashes running out to the edges. It is not decoration. It is a measurement: for every strike, would a twin pendulum struck a hair differently do the same thing? The animation builds it in five steps; the graph says how much of each energy is chaotic.</p>
+            <button type="button" class="filmcard" data-film="10"><img src="../images/fig13/films/10.webp" alt="" loading="lazy" width="480" height="853"><span><span class="filmcard__k">Film 10 · 2 min 10 s</span><span class="filmcard__t">Why the map is an eye</span><span class="filmcard__s">One strike becomes one point. A twin decides its colour. Then every strike, the pupil and the iris, and the exact shear, stretch and turn that straighten the eye, and back.</span><span class="filmcard__p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Watch the film</span></span></button>
+
             <figure class="eye__fig">
                 <div class="eye__wrap"><canvas id="eye-cv" role="img" aria-label="The eye of the chaos map built in five steps: one strike and its twin, every strike, the energy ellipses, the iris, the fold lines"></canvas></div>
                 <div class="eye__bar">
@@ -504,6 +516,8 @@
         <section class="fam" id="straight" aria-labelledby="st-title">
             <h2 id="st-title">The eye, straightened</h2>
             <p>The eye leans, as if someone had taken the sheet by two opposite corners and pulled. Nobody pulled: the lean comes from the axes we chose to draw on. Choose the axes the pendulum itself would choose and the eye stands upright, its ellipses become circles, and its two lashes turn out to sit at exactly 60°. Three pictures of one and the same map.</p>
+            <button type="button" class="filmcard" data-film="10"><img src="../images/fig13/films/10.webp" alt="" loading="lazy" width="480" height="853"><span><span class="filmcard__k">Film 10 · 2 min 10 s</span><span class="filmcard__t">Why the map is an eye</span><span class="filmcard__s">One strike becomes one point. A twin decides its colour. Then every strike, the pupil and the iris, and the exact shear, stretch and turn that straighten the eye, and back.</span><span class="filmcard__p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Watch the film</span></span></button>
+
             <figure class="fam__fig">
                 <div class="fam__bar">
                     <div id="st-views" role="group" aria-label="Which picture">
@@ -1809,7 +1823,7 @@ function openStationAt(st, part) {
 document.querySelectorAll('.station [data-play]').forEach(btn => btn.onclick = () => { const st = btn.closest('.station'); if (openStation === st) closeStation(); else openStationAt(st); });
 // ---- the films: one plays large in the panel, the nine are beside it; a portrait film stands beside the list, a wide one takes the
 // width with the list under it. The sheet pauses while a film plays (a phone computes one thing at a time) and goes on after Close.
-const fBody = $('films-body'), fStage = $('films-stage'), WIDE = new Set([6, 7, 8, 9]);
+const fBody = $('films-body'), fStage = $('films-stage'), WIDE = new Set([6, 7, 8, 9]);   // film 10 (the eye) is tall
 let filmOn = false, filmPart = 1, filmShape = [1080, 1920], filmBar = 0, filmWasRunning = false;
 function sizeFilm() {
     const [W, H] = filmShape, bar = filmOn ? filmBar : 0, tall = H > W;
