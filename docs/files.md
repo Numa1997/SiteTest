@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-7251 files, 999.8 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+7252 files, 999.8 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -16,7 +16,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Walkthroughs](#walkthroughs) | 36 |
 | [Ledgers of the data panel](#ledgers-of-the-data-panel) | 5 |
 | [Shared scripts](#shared-scripts) | 43 |
-| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 4822 |
+| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 4823 |
 | [Stylesheets](#stylesheets) | 19 |
 | [KaTeX](#katex) | 24 |
 | [three.js](#threejs) | 3 |
@@ -4924,7 +4924,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/data/sims/double_pendulum_gpu/2026-11-23/index-double_pendulum_gpu.json`](../public/data/sims/double_pendulum_gpu/2026-11-23/index-double_pendulum_gpu.json) | 3.7 kB | Simulation data computed on Kaggle on 2026-11-23: provenance of the double_pendulum_gpu run (notebook, commit, machine, files with SHA-256). | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/double_pendulum_smoke/2026-11-23/double_pendulum.json`](../public/data/sims/double_pendulum_smoke/2026-11-23/double_pendulum.json) | 2.3 kB | Simulation data computed on Kaggle on 2026-11-23: parameters and checks of the double_pendulum_smoke model run. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/double_pendulum_smoke/2026-11-23/index-double_pendulum_smoke.json`](../public/data/sims/double_pendulum_smoke/2026-11-23/index-double_pendulum_smoke.json) | 678 B | Simulation data computed on Kaggle on 2026-11-23: provenance of the double_pendulum_smoke run (notebook, commit, machine, files with SHA-256). | [kaggle-sims.md](kaggle-sims.md) |
-| [`public/data/sims/generations.json`](../public/data/sims/generations.json) | 50.6 kB | Simulation data computed on Kaggle: one entry per simulation and date, with the Kaggle notebook, version, code commit and each file's SHA-256; written by tools/sims/pipeline.py. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/generations.json`](../public/data/sims/generations.json) | 51.4 kB | Simulation data computed on Kaggle: one entry per simulation and date, with the Kaggle notebook, version, code commit and each file's SHA-256; written by tools/sims/pipeline.py. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/sims_smoke/2026-11-30-v19/index-sims_smoke.json`](../public/data/sims/sims_smoke/2026-11-30-v19/index-sims_smoke.json) | 1.1 kB | Index of the sims_smoke run of 2026-11-30 (Kaggle notebook version 19): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/sims_smoke/2026-11-30-v19/. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/spinners/2026-11-26/index-spinners.json`](../public/data/sims/spinners/2026-11-26/index-spinners.json) | 2.3 kB | Simulation data computed on Kaggle on 2026-11-26: provenance of the spinners run (notebook, commit, machine, files with SHA-256). | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/spinners/2026-11-26/spin-K0-k0.bin`](../public/data/sims/spinners/2026-11-26/spin-K0-k0.bin) | 797.1 kB | Simulation data computed on Kaggle on 2026-11-26: the frames of spinners, played by its page. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/spinners/2026-11-26/spin-K0-k1.bin`](../public/data/sims/spinners/2026-11-26/spin-K0-k1.bin) | 797.1 kB | Simulation data computed on Kaggle on 2026-11-26: the frames of spinners, played by its page. | [kaggle-sims.md](kaggle-sims.md) |
