@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-7250 files, 999.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+7251 files, 999.8 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -16,7 +16,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Walkthroughs](#walkthroughs) | 36 |
 | [Ledgers of the data panel](#ledgers-of-the-data-panel) | 5 |
 | [Shared scripts](#shared-scripts) | 43 |
-| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 4821 |
+| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 4822 |
 | [Stylesheets](#stylesheets) | 19 |
 | [KaTeX](#katex) | 24 |
 | [three.js](#threejs) | 3 |
@@ -4939,6 +4939,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/data/sims/spinners/2026-11-26/spin-K4-k1.bin`](../public/data/sims/spinners/2026-11-26/spin-K4-k1.bin) | 797.1 kB | Simulation data computed on Kaggle on 2026-11-26: the frames of spinners, played by its page. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/spinners/2026-11-26/spin-K4-k3.bin`](../public/data/sims/spinners/2026-11-26/spin-K4-k3.bin) | 797.1 kB | Simulation data computed on Kaggle on 2026-11-26: the frames of spinners, played by its page. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/spinners/2026-11-26/spinners.json`](../public/data/sims/spinners/2026-11-26/spinners.json) | 19.5 kB | Simulation data computed on Kaggle on 2026-11-26: parameters and checks of the spinners model run. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/status/sims_smoke.json`](../public/data/sims/status/sims_smoke.json) | 739 B | Where the engine’s newest run of sims_smoke stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/spinners.json`](../public/data/sims/status/spinners.json) | 816 B | Where the engine’s newest run of spinners stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/windpend.json`](../public/data/sims/status/windpend.json) | 816 B | Where the engine’s newest run of windpend stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/wave_interference2/2026-11-23/damp_g000_hi.bin`](../public/data/sims/wave_interference2/2026-11-23/damp_g000_hi.bin) | 125.2 kB | Fig. 1 data (generation 2) computed on Kaggle on 2026-11-23: the height of a ring at the damping 0.000, top half. | [fig01-wave-sources.md](simulations/fig01-wave-sources.md) |
@@ -5468,9 +5469,9 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`public/cv/Numa_Koudsie_CV.pdf`](../public/cv/Numa_Koudsie_CV.pdf) | 232.3 kB | The CV as a two-page PDF (German, then English), linked from the CV page. | [pages.md](pages.md) |
-| [`public/cv/cv-de.webp`](../public/cv/cv-de.webp) | 213.4 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
-| [`public/cv/cv-en.webp`](../public/cv/cv-en.webp) | 195.3 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
+| [`public/cv/Numa_Koudsie_CV.pdf`](../public/cv/Numa_Koudsie_CV.pdf) | 284.5 kB | The CV as a two-page PDF (German, then English), linked from the CV page. | [pages.md](pages.md) |
+| [`public/cv/cv-de.webp`](../public/cv/cv-de.webp) | 224.3 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
+| [`public/cv/cv-en.webp`](../public/cv/cv-en.webp) | 207.6 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
 | [`public/cv/index.html`](../public/cv/index.html) | 3.5 kB | The CV page (phyeinusul.com/cv/): both pages of the CV as images, with Open and Download PDF. | [pages.md](pages.md) |
 
 ## Project copy: Droplet Collection
@@ -5938,7 +5939,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/method/trajectory.md`](method/trajectory.md) | 17.4 kB | Documentation: The build film of Phyein Usul: trajectory, moves and laws. | [trajectory.md](method/trajectory.md) |
 | [`docs/minor-issues-report.md`](minor-issues-report.md) | 19.5 kB | Documentation: Minor issues · final verification report. | [minor-issues-report.md](minor-issues-report.md) |
 | [`docs/notes.md`](notes.md) | 5.4 kB | Documentation: The lecture-note review: `notes/` and `.claude/agents/`. | [notes.md](notes.md) |
-| [`docs/pages.md`](pages.md) | 57.6 kB | Documentation: The site's own pages: home, simulations catalog, Portfolios, robots.txt. | [pages.md](pages.md) |
+| [`docs/pages.md`](pages.md) | 58.0 kB | Documentation: The site's own pages: home, simulations catalog, Portfolios, robots.txt. | [pages.md](pages.md) |
 | [`docs/performance.md`](performance.md) | 53.8 kB | Documentation: Performance: what was measured, what was slow, what changed. | [performance.md](performance.md) |
 | [`docs/portfolios.md`](portfolios.md) | 68.5 kB | Documentation: The four research projects: `public/portfolios/`. | [portfolios.md](portfolios.md) |
 | [`docs/research-theory-audit.md`](research-theory-audit.md) | 30.0 kB | Documentation: Readability audit: Droplet Collection and Rotor Pendula. | [research-theory-audit.md](research-theory-audit.md) |
@@ -7773,7 +7774,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/lucretius/make_page.py`](../notes/lucretius/make_page.py) | 19.6 kB | Writes public/lucretius.html: Lucretius I 146-224 in four columns (Latin, Leonard, Diels, Arabic). | [README.md](../notes/lucretius/README.md) |
 | [`notes/lucretius/poem-146-224.json`](../notes/lucretius/poem-146-224.json) | 15.8 kB | Lucretius I 146-224 per Latin sentence: Latin, Leonard (English), Diels (German), cut from the sources. | [README.md](../notes/lucretius/README.md) |
 | [`notes/lucretius/poem-ar-146-224.json`](../notes/lucretius/poem-ar-146-224.json) | 10.8 kB | The Arabic of Lucretius I 146-224 (tenth version, free verse, fully vowelled), translated from the Latin for this site. | [README.md](../notes/lucretius/README.md) |
-| [`notes/motion/01-state.md`](../notes/motion/01-state.md) | 2.3 kB | State of the session that gave every click one calm motion (27 November 2026): aim, decisions, progress. | [styles.md](styles.md) |
+| [`notes/motion/01-state.md`](../notes/motion/01-state.md) | 2.8 kB | State of the session that gave every click one calm motion (27 November 2026): aim, decisions, progress. | [styles.md](styles.md) |
 | [`notes/motion/02-inventory.md`](../notes/motion/02-inventory.md) | 4.9 kB | Everything that moved on a click, hover or page change before 27 November 2026: file, line, trigger, timing, verdict. | [styles.md](styles.md) |
 | [`notes/motion/motion-test.cjs`](../notes/motion/motion-test.cjs) | 12.3 kB | Opens and closes every fold, card, tab and panel at 390, 844, 1100 and 1440 px in en/de/ar, checking for jumps, flashes, overflow and console errors. | [styles.md](styles.md) |
 | [`notes/scenes17/figs.py`](../notes/scenes17/figs.py) | 7.1 kB | Fig. 17 section 2: plots the three SVG figures of the spinners note from the formulas and the stored spinners.json. | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
