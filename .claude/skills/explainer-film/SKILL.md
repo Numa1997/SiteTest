@@ -111,6 +111,9 @@ These are short because the references explain them; they are here so you never 
   turned. Fill the stage with the picture's darkest colour.
 - An inset that shows the example was too small to read on a phone. An example window is at least 400 px of the 1080.
 - A test clicked before the picture had loaded. Wait for `window.__ready`.
+- A function named `top` stopped the whole film before its first frame ("Identifier 'top' has already been declared"): the
+  browser already owns `top`, `parent`, `name`, `status`, `length`, `origin`, `history`, `screen`. Give drawing functions
+  names like `drawTop`. If a check times out waiting for `__ready`, open the page and read its first script error.
 - A claim in a caption came from looking at a picture ("starts at roughly 20 J"). Measured, it was 12 to 16 J. Measure first.
 
 ## Files
