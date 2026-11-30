@@ -12,6 +12,11 @@ the flower hunt, the catch (a motor at the top pin brings a chaotic double pendu
   energy from the map image; tap the graph to pin an energy (its ellipse is drawn on the eye).
 - `#catalogue` "The catalogue of closed drawings": `public/scripts/fig13-catalogue.js` and `fig13-catalogue-data.js` (228 orbits; built by
   `tools/fig13/closed_map.py` → `closed_pin.py` → `catalogue_build.py`, stability by `closed_stability.py`).
+- `#straight` "The eye, straightened": `public/scripts/fig13-straight.js`, pictures eye-struck, eye-spin-fold, eye-unrolled written by
+  `tools/fig13/spin_fold.py SHEET.npy EYE.npy public/images/fig13 web`. Spin X = (p1+p2)/sqrt(2 Is), fold Y = sqrt(mu/2)(w2-w1), K = X^2+Y^2;
+  streaks at +-60 degrees (If/Is = 1/4).
+  Below the figure: the exact matrix, inverse and shear (S = [[1,-3/2],[0,1]], amount C/B), and five sources read in full and quoted
+  (Heyl 2008, Rafat et al. arXiv:0812.0393, Dullin 1994, Haham & Kol arXiv:2608.20276, Shapiro notes). Symbolic check: `tools/fig13/spin_fold_check.wl`.
 - `#families` "Where the repeating motions live" and `#zoom-title` "Into the border between order and chaos":
   `public/scripts/fig13-families.js` with ten pictures in `public/images/fig13/` (families-petals, families-stability, chaos-sheet-fine,
   chaos-eye-fine, chaos-zoom0..5). Four views with legend and plain explanation each, magnify, tap to pin, run the nearest catalogue orbit;
@@ -20,6 +25,14 @@ the flower hunt, the catch (a motor at the top pin brings a chaotic double pendu
 - The catch: `tools/fig13/gift/catch.html` and `pendulum.js` (published by `gift/publish_films.py`); 14 targets; measured with
   `node tools/fig13/catch_targets.cjs 60 300`. Numbers in `docs/simulations/fig13-momentum-spirographs.md`.
 - Display work on the stations and films was done by a separate session (20 November 2026), merged to main.
+
+## Made, awaiting a verdict (27 November 2026)
+- Film "Why the map is an eye": `tools/fig13/gift/eye.html` (1080 x 1920, 30 frames a second, 129.5 s, 16 scenes; same frame interface as the
+  other films: `FILM.frames()`, `renderFrame(f)`). Rendered with `node tools/fig13/gift/render.cjs dark OUT 1 all eye x 1080x1920` and ffmpeg;
+  the MP4 was sent in chat. Not yet in the film player or on the page. If judged good: document how it was made, then add it to `film_page.py`.
+
+- Skill `explainer-film` (`.claude/skills/explainer-film/`, 27 November 2026): the method behind the film, for any film. Its template and scripts
+  were run end to end (check, contact sheet, render to MP4). Not yet tried with a smaller model on a new topic.
 
 ## Left
 - The arrays behind the fine maps and the stability colouring are not in the repository (Kaggle notebook output, scratch files).

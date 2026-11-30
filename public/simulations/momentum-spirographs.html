@@ -8,6 +8,7 @@
     <title>Spirographs in Momentum Space · Numa Koudsie</title>
     <meta name="description" content="A grid of double pendulums, all hanging still and each given a different kick. The tip of each one draws its own curve, a regular rosette or a chaotic tangle, drawn live as a long exposure.">
     <meta name="theme-color" content="#f5f1ea">
+    <link rel="stylesheet" href="../styles/motion.css">
     <link rel="stylesheet" href="../styles/sim.css">
     <link rel="stylesheet" href="../styles/fold.css">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
@@ -255,6 +256,12 @@
         .fam__say b { color: #fff6ea; }
         .fam__cap { padding: 0 14px 14px; font-size: 14px; line-height: 1.55; color: rgba(245,241,234,.62); }
         .fam__cap a, .fam__cap code { color: rgba(245,241,234,.85); }
+        .fam__in.is-square { max-width: min(100%, 86vh); margin: 0 auto; }
+        .fam__labels span { position: absolute; padding: 1px 5px; border-radius: 3px; background: rgba(20,13,16,.72); color: #fff6ea; font: 500 12px/1.3 var(--mono); white-space: nowrap; pointer-events: none; }
+        @media (max-width: 640px) { .fam__labels span { font-size: 10px; padding: 0 3px; white-space: normal; max-width: 92%; } }
+        .fam__eq { margin: 0 0 14px; padding: 12px 14px; max-width: 760px; overflow-x: auto; background: var(--card); border: 1px solid var(--line-strong, #cdc1ae); border-radius: 8px; font: 14px/1.7 var(--mono); color: var(--ink); white-space: pre; }
+        .fam__refs { margin: 0 0 14px; padding-left: 20px; max-width: 760px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+        .fam__refs li { margin: 0 0 8px; }
         .fam__zoom { position: relative; }
         .fam__zoom img { display: block; width: 100%; aspect-ratio: 16 / 9; }
         .fam__frame { position: absolute; min-width: 44px; min-height: 26px; padding: 0; border: 2px solid #fff; border-radius: 3px; background: rgba(255,255,255,.08); box-shadow: 0 0 0 2px rgba(20,13,16,.7); cursor: zoom-in; transform-origin: center; }
@@ -311,7 +318,7 @@
             <a href="draw-decompose.html">8</a>
             <a href="driven-oscillator.html">9</a>
             <a href="wind-turbine.html">10</a>
-            <a href="pendulum-control.html">11</a> <a href="guinness-kaggle.html">12</a> <a href="momentum-spirographs.html" aria-current="page">13</a> <a href="schrodinger-sphere.html">14</a> <a href="resonant-tunnelling.html">15</a> <a href="guinness-cart-control.html">16</a>
+            <a href="pendulum-control.html">11</a> <a href="guinness-kaggle.html">12</a> <a href="momentum-spirographs.html" aria-current="page">13</a> <a href="schrodinger-sphere.html">14</a> <a href="resonant-tunnelling.html">15</a> <a href="guinness-cart-control.html">16</a> <a href="living-scenes.html">17</a>
         </nav>
     </header>
     <noscript><p style="padding:16px">This figure needs JavaScript.</p></noscript>
@@ -328,7 +335,7 @@
                 <div class="f13__introside">
                     <p class="dedication">To Rim</p>
                     <ul class="onpage" aria-label="On this page">
-                        <li><a href="#eye">The eye</a></li><li><a href="#families">The repeating motions</a></li><li><a href="#zoom-title">The fractal</a></li><li><a href="#catalogue">The catalogue</a></li><li><a href="#butterfly">The butterfly</a></li><li><a href="#hunt">The hunt for periodic orbits</a></li><li><a href="#catch">The catch</a></li><li><a href="#films">The films</a></li><li><a href="#paper">All the theory</a></li>
+                        <li><a href="#eye">The eye</a></li><li><a href="#straight">The eye, straightened</a></li><li><a href="#families">The repeating motions</a></li><li><a href="#zoom-title">The fractal</a></li><li><a href="#catalogue">The catalogue</a></li><li><a href="#butterfly">The butterfly</a></li><li><a href="#hunt">The hunt for periodic orbits</a></li><li><a href="#catch">The catch</a></li><li><a href="#films">The films</a></li><li><a href="#paper">All the theory</a></li>
                     </ul>
                 </div>
             </div>
@@ -492,6 +499,61 @@
                 <p class="eye__read"><span id="eye-read">Tap the graph to pin an energy: its share is read here and its ellipse is drawn on the eye.</span><button type="button" id="eye-unpin" hidden>Unpin</button></p>
                 <figcaption class="eye__cap">Both pictures read the same map as the sheet (921,600 strikes, each with its twin, 6.67 s each; <code>tools/fig13/chaos_map.py</code>); "chaotic" means map value v &gt; 0.5. Step 1 repeats the measurement live for two strikes and shows its value next to the map's: they differ only by the rounding of the map image. The theory is in sections <a href="#n-eye">5</a> and <a href="#n-x">6</a> of the lecture note.</figcaption>
             </figure>
+        </section>
+
+        <section class="fam" id="straight" aria-labelledby="st-title">
+            <h2 id="st-title">The eye, straightened</h2>
+            <p>The eye leans, as if someone had taken the sheet by two opposite corners and pulled. Nobody pulled: the lean comes from the axes we chose to draw on. Choose the axes the pendulum itself would choose and the eye stands upright, its ellipses become circles, and its two lashes turn out to sit at exactly 60°. Three pictures of one and the same map.</p>
+            <figure class="fam__fig">
+                <div class="fam__bar">
+                    <div id="st-views" role="group" aria-label="Which picture">
+                        <button type="button" data-v="struck" aria-pressed="true">As struck</button><button type="button" data-v="sf" aria-pressed="false">Spin and fold</button><button type="button" data-v="un" aria-pressed="false">Unrolled</button>
+                    </div>
+                </div>
+                <div class="fam__in" id="st-in"><img id="st-img" alt="The chaos map of the eye in three drawings: on the page's axes, where it leans; on the axes spin and fold, where the energy curves are circles and the two streaks cross at 60 degrees; and unrolled, direction of the strike against its energy." decoding="async"><div class="fam__labels" id="st-labels" aria-hidden="true"></div><span class="fam__pin" id="st-pin" hidden></span></div>
+                <p class="fam__key"><span><i style="background:#fff"></i>equal energy: 9.8, 29.4, 39.2 J</span><span><i style="background:#8ce6ff"></i>the lashes: the elbow just reaches the folded position</span><span><i style="background:#b0a6a6"></i>the spin axis and the fold axis</span></p>
+                <p class="fam__read"><span id="st-read" aria-live="polite"></span><button type="button" id="st-unpin" hidden>Unpin</button></p>
+                <div class="fam__say" id="st-say"></div>
+                <figcaption class="fam__cap">All three pictures are the fine chaos maps of <a href="#families">the next section</a>, redrawn by <code>tools/fig13/spin_fold.py</code>; no pendulum is run again. Spin is X = (p₁ + p₂)/√(2I), with I = 8/3 kg·m² the moment of inertia of the straight stick about the pin; fold is Y = √(μ/2)·(ω₂ − ω₁), with μ = 7/96 kg·m² and ω the angular speeds of the rods just after the strike. The script checks K = X² + Y² on a thousand strikes and finds the lecture note's two lines (<a href="#n-x">section 6</a>) at ±60.000°. "As struck" and "Spin and fold" use the map watched for 26.67 s, "Unrolled" the whole sheet watched for 6.67 s.</figcaption>
+            </figure>
+
+            <h3 id="st-exact">What the sheet shows, and the transformation, exactly</h3>
+            <p>One point of the sheet is one experiment. The same pendulum, two equal rods of 1 kg and 1 m, hangs straight down and at rest; it is struck once; then it is left alone. The point says how it was struck. Across is p₁ and up is p₂, the two momenta that belong to the two angles. Computed along the rods, p₂ is the angular momentum the strike gives the lower rod about the elbow, and p₁ + p₂ is the angular momentum of the whole pendulum about the pin. The brightness of the point answers one question: if a twin is started beside it, with the upper rod turned by a ten-thousandth of a radian, how far apart are the two, on average, during the watch time? Dark means the twin stays beside it. Bright means it goes its own way: chaos.</p>
+            <p>Gravity decides which. Without gravity nothing twists the pendulum from outside, p₁ + p₂ never changes, and no strike is chaotic. With gravity it changes at the rate −(g/2)(3 sin θ₁ + sin θ₂). A strike is dark when it is too weak for any rod to go over the top (below 9.8 J, the pupil), and dark again when it is so hard that gravity hardly matters. In between, where the strike's energy is of the size gravity trades, lies the iris.</p>
+            <p>The energy of a strike is K = (6/7)p₁² − (18/7)p₁p₂ + (24/7)p₂². The middle term is the lean. It is there because the lower rod hangs from the moving end of the upper one; the strength of that coupling is the number C = ½ kg·m² in the pendulum's inertia. The redrawing "Spin and fold" is this change of axes, and its way back:</p>
+<pre class="fam__eq">X =  0.4330 p₁ + 0.4330 p₂
+Y = −0.8183 p₁ + 1.8003 p₂
+
+and back:
+p₁ = 1.5877 X − 0.3819 Y
+p₂ = 0.7217 X + 0.3819 Y
+
+exactly:
+X = (√3/4)(p₁ + p₂)
+Y = (√(3/7)/4)(−5p₁ + 11p₂)
+p₁ = (11X − √7·Y)/(4√3)
+p₂ = (5X + √7·Y)/(4√3)
+
+K = X² + Y²
+determinant = 3/√7 = 1.134</pre>
+            <p>Because the determinant is not zero, nothing is lost: every strike has exactly one (X, Y), and every (X, Y) exactly one strike. The change of axes is three plain moves, each of which can be undone:</p>
+            <ol class="fam__refs">
+                <li><b>Shear.</b> p₁ becomes p₁ − (3/2)p₂; p₂ stays. Undone by p₁ + (3/2)p₂.</li>
+                <li><b>Stretch.</b> Across by √(6/7) = 0.926, up by √(3/2) = 1.225. Undone by dividing.</li>
+                <li><b>Turn.</b> By 62.11° clockwise. Undone by turning back.</li>
+            </ol>
+            <p>The shear is the essential move; the stretch only rounds the ellipses and the turn only puts spin on the horizontal. Its amount, 3/2, is the coupling C divided by the lower rod's inertia B = ⅓ kg·m². So the lean of the eye is a direct reading of how strongly the two rods are tied together. Set C to zero, for instance by hanging the lower rod from its own middle, and the shear vanishes; but then the two rods no longer feel each other, the motion is regular for every strike, and there is no eye left to straighten. After the shear the horizontal axis has a plain meaning: p₁ − (3/2)p₂ is 7/12 of the upper rod's angular speed just after the strike.</p>
+            <p>What is not symmetric, and why: on the axes spin and fold the picture is nearly, not exactly, its own mirror image about the spin axis. Without gravity it would be exact. The pendulum hangs down and not up, and that one-sidedness of gravity is what remains visible.</p>
+
+            <h3 id="st-lit">What others have found</h3>
+            <ul class="fam__refs">
+                <li>J. S. Heyl, <a href="https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf">"The Double Pendulum Fractal"</a> (2008), studies this same pendulum of two equal rods. His equations (5) and (6) are the momenta p₁ and p₂ used here. He maps starting angles, not strikes, finds a region where it is "energetically impossible for either pendulum to flip", and shows that the border of the flipping region is a fractal with positive area (a "fat fractal").</li>
+                <li>M. Z. Rafat, M. S. Wheatland and T. R. Bedding, <a href="https://arxiv.org/abs/0812.0393">"Dynamics of a double pendulum with distributed mass"</a> (2008): the motion goes "from regular motion at low energies, to chaos at intermediate energies, and back to regular motion at high energies". At high energy gravity can be set to zero, the total angular momentum is conserved, and "a system with two degrees of freedom and two constraints (conservation of total energy and total angular momentum) cannot exhibit chaos". They also note that the picture becomes nearly mirror-symmetric at high energy.</li>
+                <li>H. R. Dullin, <a href="https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf">"Melnikov's Method Applied to the Double Pendulum"</a> (Z. Phys. B, 1994): without gravity the pendulum is "two dynamically coupled rotators with a stable orbit in the stretched configuration Δ = 0, and an unstable orbit in the folded configuration Δ = π". On this page the two lashes are the strikes that just reach that folded motion. He names the second regular case too, zero coupling (two rods that do not feel each other), and for that case proves that coupling them produces chaos in a layer around the borderline motion; he writes that the gravity-free case could be treated in the same way.</li>
+                <li>P. Haham and B. Kol, <a href="https://arxiv.org/abs/2608.20276">"Flip rate prediction in the double pendulum"</a> (2026): the system "approaches integrable limits at both low and high energies"; at high energies it "approaches the free no-gravity double pendulum, for which rotational symmetry implies conservation of total angular momentum".</li>
+                <li>J. A. Shapiro, <a href="https://www.physics.rutgers.edu/~shapiro/507/lects/genshrtpath.pdf">lecture notes on classical mechanics</a> (Rutgers): the mass matrix of the kinetic energy "can have off-diagonal elements", and "we can think of g as providing a metric". That is the sense in which the sheet's two axes are skew.</li>
+            </ul>
+            <p>What is ours: in the sources read for this page the map is drawn over angles or over energy, not over strikes on spin and fold axes, and the 60° is not stated. It follows from Dullin's folded motion and the energy bookkeeping above; the algebra is checked symbolically in <code>tools/fig13/spin_fold_check.wl</code>, also for a pendulum of any shape, where the angle is arccos √((A + B − 2C)/(A + B + 2C)). Not finding a statement in five papers does not show that nobody has made it.</p>
         </section>
 
         <section class="fam" id="families" aria-labelledby="fam-title">
@@ -1144,6 +1206,7 @@
     <script src="../scripts/fig13-catalogue-data.js" defer></script>
     <script src="../scripts/fig13-catalogue.js" defer></script>
     <script src="../scripts/fig13-families.js" defer></script>
+    <script src="../scripts/fig13-straight.js" defer></script>
 <script>
 (() => {
 'use strict';

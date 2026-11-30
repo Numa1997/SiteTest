@@ -36,7 +36,9 @@ Task (the user, 25 November 2026): kaggelize the next figure through the NEW eng
   simdata.js from /r2/, SHA-256 ok, plays, pointer sweep changes nothing, pin reads stored value and pixel (gap 8 of 255),
   swing starts the live run at the pinned values, a curve without data shows the one sentence, no page errors, no sideways
   scroll. The live-against-stored comparison can only be judged on real data.
-- WAITING FOR THE USER: R2 token and the three repository secrets (the user said: tomorrow).
+- 30 November 2026: the R2 secrets exist (engine test run 46525621645 passed, live_ok 23:23 Berlin). GPU hours left: 30.0 of 30
+  (Kaggle connector, 23:23 Berlin; resets 5 December 01:00 Berlin). Run workflow double_pendulum_film_smoke started 23:24:09
+  Berlin, GitHub run 46526709382, under a monitor.
 - Then, in this order: (1) GPU hours left; Run workflow double_pendulum_film_smoke with a monitor; read bench and checks.
   (2) Full runs one by one, mass first; if the five together exceed half the GPU hours left, ask with the numbers.
   (3) Page against real data: three-way proof, screenshots; docs (docs/simulations/fig02-double-pendulum.md, kaggle-sims.md row,
