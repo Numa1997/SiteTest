@@ -40,6 +40,10 @@ the flower hunt, the catch (a motor at the top pin brings a chaotic double pendu
   film" in `#eye` and `#straight`; verified live at 390 and 1440 px. Second film `tools/fig13/gift/axes.html` "Spin and fold in a real pendulum"
   (116.5 s, 23 checks pass) rendered and sent in chat; not on the site until judged.
 
+- 30 November 2026: eight skills in `.claude/skills/` (explainer-film hub, film-storyboard, film-motion-and-layout, film-check-and-render,
+  linear-map-animation, physics-in-films, double-pendulum-momentum-map, skill-transfer-bundle), each sent as its own .skill, plus a flat
+  zip of 49 files built and verified by skill-transfer-bundle/scripts/make_bundle.py.
+
 ## Left
 - The arrays behind the fine maps and the stability colouring are not in the repository (Kaggle notebook output, scratch files).
 - The labels under the catch picture are small on a phone (check whether the display session fixed them).

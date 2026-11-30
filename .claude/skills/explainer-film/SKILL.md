@@ -18,6 +18,18 @@ The films that were liked had three things in common, and everything below serve
 Start from the bundled template. It already runs, has the stage, captions, timeline, camera and checks, and it is much
 cheaper to change a working film than to write one.
 
+## The other skills of this family
+
+If installed, read the one that matches the step you are on; each also works alone.
+
+- `film-storyboard`: the order of scenes, captions, timing, two worked examples.
+- `film-motion-and-layout`: stage, type, colours, easing, camera, drawing through a matrix, many marks.
+- `film-check-and-render`: the checks, contact sheets, rendering, and the traps met so far.
+- `linear-map-animation`: straightening a tilted picture with an exact, invertible shear, stretch and turn.
+- `physics-in-films`: integrating the motion in the page, twins, gravity off and on, checks.
+- `double-pendulum-momentum-map`: the subject of the model films, with every number checked.
+- `skill-transfer-bundle`: handing skills and files over for another session to install.
+
 ## The order of work
 
 Do these in order. Each step ends with something you can show.
