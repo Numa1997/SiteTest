@@ -1493,6 +1493,71 @@
    "dataset_paths": [
     "phyein-usul-simulations/v19/"
    ]
+  },
+  {
+   "sim": "double_pendulum_film_smoke",
+   "date": "2026-11-30",
+   "run": "2026-11-30-v20",
+   "version": 20,
+   "versions": [
+    20
+   ],
+   "notebook": "numakoudsie/phyein-usul-simulations",
+   "commit": "a1165970781e69aa100fb10be9fc2f619d793540",
+   "format": 1,
+   "store": "r2",
+   "shards": 1,
+   "index": "double_pendulum_film_smoke/2026-11-30-v20/index-double_pendulum_film_smoke.json",
+   "files": {
+    "film.json": {
+     "bytes": 9166,
+     "sha256": "34eab1a7a4dc2862a4e493578f5bd274f76b47224396c8313a1a493ea97e4961"
+    },
+    "film.mp4": {
+     "bytes": 13881,
+     "sha256": "88d129fd9f5f4b266dc565c909be9124473a84f421713a659e5d8eb68a9404c3"
+    },
+    "map_000.bin": {
+     "bytes": 10368,
+     "sha256": "3abd76281290ecac5e8bb15cc793a2c264e51e6155cf0fd94adf0ed2aab3a44d"
+    },
+    "map_001.bin": {
+     "bytes": 10368,
+     "sha256": "cc66be26dcd25452cf8bd73be8ad732361b3d7bb11e23c3a9c911b6ac794811e"
+    },
+    "map_002.bin": {
+     "bytes": 10368,
+     "sha256": "cbdd6fcbc1411e95ffd085a32601082b3789df1485e44f59368323d41808c8dd"
+    },
+    "map_003.bin": {
+     "bytes": 10368,
+     "sha256": "e1283af70bb208b60742d898eab54f4e18f6b5e3118411d1cc4c7ee427c645bc"
+    },
+    "map_004.bin": {
+     "bytes": 10368,
+     "sha256": "366ca6268b3f5ab469965fcbabb83d1ca8e14dc3dee60c911b9dc53ef8566669"
+    },
+    "map_005.bin": {
+     "bytes": 10368,
+     "sha256": "e5f421c9d3e495c6474465330393e9fc214577171a9c27de51d13a6915f84302"
+    },
+    "map_006.bin": {
+     "bytes": 10368,
+     "sha256": "032e858ddc7ef495fbbfdf77c75fc186efd5f564b31ffcf619b26304cb83a3ec"
+    },
+    "map_007.bin": {
+     "bytes": 10368,
+     "sha256": "2ab64a6f13c618fef10b28e25b1f5889376f5948c98002c47c14b82196216f1d"
+    },
+    "poster.png": {
+     "bytes": 6666,
+     "sha256": "0f12363011b8b3d7d760424ed47c2a1dd7271560ae33e2aca1ddba5692d04aa6"
+    }
+   },
+   "gpu": true,
+   "wall_s": 71.0,
+   "collected": "2026-11-30T22:32:42+00:00",
+   "dataset_error": "shard 1 (version 20): kaggle datasets metadata failed"
   }
  ]
 }
