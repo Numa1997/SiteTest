@@ -2,7 +2,7 @@
 at a pinned commit, env STEP45=1 SUBRUN=full DX=0.0015. Checks every embedded file byte-identical to `git show COMMIT:file`.
 Usage (repo root): python3 tools/spill/build_l45_offline.py OUT.py [COMMIT=5acb718]"""
 import base64, hashlib, subprocess, sys, zlib
-out = sys.argv[1]; C = sys.argv[2] if len(sys.argv) > 2 else "5acb718"
+out = sys.argv[1]; C = sys.argv[2] if len(sys.argv) > 2 else "5acb718"; evpfix = sys.argv[3] if len(sys.argv) > 3 else "0"
 files = ["tools/fig12/kaggle/stout_jax.py", "tools/spill/rest_variants.py", "tools/fig12/kaggle/run_b.py", "public/scripts/guinness-glass.js"]
 raw = {f: subprocess.check_output(["git", "show", f"{C}:{f}"]) for f in files}
 emb = {f: base64.b64encode(zlib.compress(b, 9)).decode() for f, b in raw.items()}
@@ -16,7 +16,7 @@ for p, b in FILES.items():
     fp = os.path.join(ROOT, p); os.makedirs(os.path.dirname(fp), exist_ok=True)
     d = zlib.decompress(base64.b64decode(b)); open(fp, "wb").write(d)
     print(p, len(d), hashlib.sha256(d).hexdigest(), flush=True)
-env = dict(os.environ, STEP45="1", SUBRUN="full", DX="0.0015")
+env = dict(os.environ, STEP45="1", SUBRUN="full", DX="0.0015", EVPFIX="{evpfix}")
 os.makedirs("/kaggle/working/step4", exist_ok=True)
 print("start", time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()), "UTC", flush=True)
 log = open("/kaggle/working/step4/slosh_head.log", "w")

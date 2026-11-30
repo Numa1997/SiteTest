@@ -736,7 +736,7 @@ def step45_run():
         print(f"[{datetime.datetime.now(datetime.timezone.utc).strftime('%H:%M:%S')} UTC | +{time.time() - T0:7.1f} s] {m}", flush=True)
     sub = os.environ.get("SUBRUN", "smoke"); vout = os.path.join(OUT, "step4"); os.makedirs(vout, exist_ok=True)
     CPU = os.environ.get("CPU_SMOKE") == "1"
-    base = "smoke_4p5_cpu" if CPU else ("slosh_head" if sub == "full" else f"slosh_head_{sub}")
+    EVPX = os.environ.get("EVPFIX", "0"); base = "smoke_4p5_cpu" if CPU else (("slosh_head" if sub == "full" else f"slosh_head_{sub}") + ("_proj" if EVPX == "proj" else ""))   # 30 Nov: Neon fix runs keep the old files
     dxd = float(os.environ.get("DX", "0.0015")); T = 1.5
     PA = float(os.environ.get("PUSH_A", "3.4")); PT = float(os.environ.get("PUSH_T", "0.15")); P0 = 0.05
     _src = open(os.path.join(ROOT, "tools", "fig12", "kaggle", "run_b.py")).read()
@@ -745,6 +745,7 @@ def step45_run():
     topz = G.z0 + G.nz * dxd; hx, hy, zt = F16; lip = G.lip; zcl = G.zlip
     cs = math.sqrt(SJ.G_HEAD / SJ.RHO_HEAD); dt_el = 0.40 * dxd / cs
     S = SJ.Stout(G, model="wall", K_frac=1.0, M_drops=4096, head_mode="evp"); S.gamma = 0.0
+    if EVPX == "proj": S.evp_projgrad = True; S.evp_hw = True   # 30 Nov 2026: Neon fix (return map from the post-projection velocity, Hughes-Winget)
     S.enable_side_vis(); info = S.enable_ls_extend(); S.wall_guard = True
     s = S.init_state(); N = S.N; Ns = S.N_stout; Nh = S.N_head
     say(f"{sub}: grid {G.nx} x {G.ny} x {G.nz}, N {N} (stout {Ns}, head {Nh}), m_head0 {S.m_head0:.6f} kg, push {PA} m/s^2 half-sine {PT} s from {P0} s, "
