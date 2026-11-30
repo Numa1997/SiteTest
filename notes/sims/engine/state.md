@@ -1,3 +1,10 @@
+## FIRST REAL RUN ON R2: PASSED (30 November 2026, recorded by the Fig. 2 session)
+- Run workflow sims_smoke, GitHub run 46525621645, started 23:17 Berlin by the engine session, watched by the Fig. 2 session's monitor.
+  Kaggle notebook version 19 (queued 101 s, ran 7 s), 100 041 bytes stored in R2 as sims/sims_smoke/2026-11-30-v19/, data commit
+  c3411a1e, status file live_ok at 23:23 Berlin, dataset numakoudsie/phyein-usul-sims-smoke filed (no dataset_error).
+- Checked independently: https://phyeinusul.com/r2/sims/sims_smoke/2026-11-30-v19/a.bin answers 200 with 100 000 bytes, SHA-256
+  54b3f776...89569, equal to generations.json. So the R2 upload with read-back and the three repository secrets work.
+
 ## STATE AT 25 November 2026, 03:16 Berlin (session on branch `branch/engine-r2-n6`)
 - N-6 is built by this session (no Neon): tools/sims/r2.py (upload with read-back, never overwrite, retries 2/8/30 s), run addresses
   <date>-v<version>, shards one Kaggle version each, collect mode (--collect/--shard; workflow mode collect), status file
