@@ -1461,6 +1461,38 @@
    "dataset": "numakoudsie/phyein-usul-spinners",
    "dataset_path": "phyein-usul-simulations/v18/",
    "dataset_note": "the whole Kaggle output of numakoudsie/phyein-usul-simulations version 18, 9585146 bytes, filed as one version of this dataset"
+  },
+  {
+   "sim": "sims_smoke",
+   "date": "2026-11-30",
+   "run": "2026-11-30-v19",
+   "version": 19,
+   "versions": [
+    19
+   ],
+   "notebook": "numakoudsie/phyein-usul-simulations",
+   "commit": "b7311df441491ba48f522cc38a40f8d9200890a0",
+   "format": 1,
+   "store": "r2",
+   "shards": 1,
+   "index": "sims_smoke/2026-11-30-v19/index-sims_smoke.json",
+   "files": {
+    "a.bin": {
+     "bytes": 100000,
+     "sha256": "54b3f776f72dc8c73638f16f47069c035bc07a587909c9bb931bf3b1fbc89569"
+    },
+    "b.json": {
+     "bytes": 41,
+     "sha256": "333f183aa78407fedfd6ee03312e8e6d45def9b6007af0f3c78630f571caed5e"
+    }
+   },
+   "gpu": false,
+   "wall_s": 11.4,
+   "collected": "2026-11-30T22:20:27+00:00",
+   "dataset": "numakoudsie/phyein-usul-sims-smoke",
+   "dataset_paths": [
+    "phyein-usul-simulations/v19/"
+   ]
   }
  ]
 }

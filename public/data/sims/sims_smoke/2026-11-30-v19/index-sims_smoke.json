@@ -1,0 +1,58 @@
+{
+ "project": "sims",
+ "job": "sims_smoke",
+ "sim": "sims_smoke",
+ "run": "2026-11-30-v19",
+ "date": "2026-11-30",
+ "format": 1,
+ "store": "r2",
+ "source": {
+  "repo": "Numa1997/SiteTest",
+  "commit": "b7311df441491ba48f522cc38a40f8d9200890a0",
+  "path": "tools/sims/sims_smoke.py"
+ },
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "versions": [
+  19
+ ],
+ "shards": 1,
+ "machine": {
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3"
+ },
+ "card": "cpu",
+ "libraries": {
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "jax": "0.11.1",
+  "jax_devices": [
+   "cpu:0"
+  ]
+ },
+ "checks_passed": true,
+ "grid_parts": [
+  {
+   "seed": [
+    1
+   ]
+  }
+ ],
+ "files": {
+  "a.bin": {
+   "bytes": 100000,
+   "sha256": "54b3f776f72dc8c73638f16f47069c035bc07a587909c9bb931bf3b1fbc89569",
+   "shard": 1
+  },
+  "b.json": {
+   "bytes": 41,
+   "sha256": "333f183aa78407fedfd6ee03312e8e6d45def9b6007af0f3c78630f571caed5e",
+   "shard": 1
+  }
+ },
+ "wall_s": 11.4,
+ "collected": "2026-11-30T22:20:27+00:00"
+}
