@@ -33,6 +33,8 @@ the flower hunt, the catch (a motor at the top pin brings a chaotic double pendu
 
 - Skill `explainer-film` (`.claude/skills/explainer-film/`, 27 November 2026): the method behind the film, for any film. Its template and scripts
   were run end to end (check, contact sheet, render to MP4). Not yet tried with a smaller model on a new topic.
+  30 November 2026: made self-contained (fonts and the eye film with its map inside); a bundle zip with a manifest and instructions
+  for another session to verify and present the .skill for the user to save was sent in chat.
 
 ## Left
 - The arrays behind the fine maps and the stability colouring are not in the repository (Kaggle notebook output, scratch files).

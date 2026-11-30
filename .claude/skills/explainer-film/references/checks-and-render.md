@@ -1,18 +1,26 @@
 # Checks and rendering
 
 All three scripts use the Chromium and Playwright already installed. Do not install another.
-The film is opened over HTTP, so start a server at the repository root first and leave it running:
+The film is opened over HTTP, so start a server in the folder that holds the film (and its fonts and data) and leave it running:
 
 ```bash
 nohup python3 -m http.server 8766 >/dev/null 2>&1 &
 ```
 
-`SK` below is this skill's folder; `OUT` is a scratch folder outside the repository.
+`SK` below is this skill's folder; `OUT` is a scratch folder outside the project.
+
+To see the scripts work before writing anything, serve the skill folder itself and check the template and the example:
+
+```bash
+cd SK && nohup python3 -m http.server 8767 >/dev/null 2>&1 &
+node SK/scripts/check_film.cjs http://localhost:8767/assets/film-template.html OUT/t 75 540
+node SK/scripts/check_film.cjs http://localhost:8767/assets/example-eye/eye.html OUT/e 700 3160
+```
 
 ## 1. Check
 
 ```bash
-node SK/scripts/check_film.cjs "http://localhost:8766/tools/fig13/gift/NAME.html" OUT/stills 60 250 450 ...
+node SK/scripts/check_film.cjs "http://localhost:8766/NAME.html" OUT/stills 60 250 450 ...
 ```
 
 It prints the length, the scene table, every entry of `FILM.checks()` with pass or fail, and any script error, and saves a
@@ -31,7 +39,7 @@ Then read two or three single stills at full size where text is small.
 ## 3. Render
 
 ```bash
-node SK/scripts/render_film.cjs "http://localhost:8766/tools/fig13/gift/NAME.html" OUT/frames --mp4 OUT/NAME.mp4
+node SK/scripts/render_film.cjs "http://localhost:8766/NAME.html" OUT/frames --mp4 OUT/NAME.mp4
 ```
 
 Run it in the background; a two-minute film (about 3,900 frames) takes five to ten minutes. It writes JPEG frames, then

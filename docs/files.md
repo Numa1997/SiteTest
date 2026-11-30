@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-7246 files, 999.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+7253 files, 1000.0 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -45,7 +45,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Tools](#tools) | 404 |
 | [Translation tables](#translation-tables) | 54 |
 | [Agents of the lecture-note review](#agents-of-the-lecture-note-review) | 7 |
-| [Skills: methods written down for Claude sessions in this repository](#skills-methods-written-down-for-claude-sessions-in-this-repository) | 8 |
+| [Skills: methods written down for Claude sessions in this repository](#skills-methods-written-down-for-claude-sessions-in-this-repository) | 15 |
 | [Working notes of project 07, the electron beam](#working-notes-of-project-07-the-electron-beam) | 52 |
 | [Working notes of the Rotor Pendula study](#working-notes-of-the-rotor-pendula-study) | 86 |
 | [Working notes of the Droplet Collection study](#working-notes-of-the-droplet-collection-study) | 123 |
@@ -5965,7 +5965,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/simulations/fig11-double-inverted-pendulum.md`](simulations/fig11-double-inverted-pendulum.md) | 61.0 kB | Documentation: Project 05 · Balancing Two Rods on a Cart (Fig. 11 from 3 to 4 November 2026). | [fig11-double-inverted-pendulum.md](simulations/fig11-double-inverted-pendulum.md) |
 | [`docs/simulations/fig11-pendulum-control.md`](simulations/fig11-pendulum-control.md) | 28.8 kB | Documentation: Fig. 11 · Double Pendulum under Control (Fig. 11 again since 4 November 2026; a project from 3 to 4 November). | [fig11-pendulum-control.md](simulations/fig11-pendulum-control.md) |
 | [`docs/simulations/fig12-beer-slosh.md`](simulations/fig12-beer-slosh.md) | 88.1 kB | Documentation: Fig. 12 · A Pint of Guinness on a One-Wheel Cart (`public/simulations/beer-slosh.html`, DELETED 18 November 2026). | [fig12-beer-slosh.md](simulations/fig12-beer-slosh.md) |
-| [`docs/simulations/fig13-momentum-spirographs.md`](simulations/fig13-momentum-spirographs.md) | 51.8 kB | Documentation: Fig. 13 · Spirographs in Momentum Space, the Flower Hunt, the dashboard and the films. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`docs/simulations/fig13-momentum-spirographs.md`](simulations/fig13-momentum-spirographs.md) | 52.0 kB | Documentation: Fig. 13 · Spirographs in Momentum Space, the Flower Hunt, the dashboard and the films. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`docs/simulations/fig14-schrodinger-sphere.md`](simulations/fig14-schrodinger-sphere.md) | 32.0 kB | Documentation: Fig. 14 · A Wave Packet Meets a Sphere. | [fig14-schrodinger-sphere.md](simulations/fig14-schrodinger-sphere.md) |
 | [`docs/simulations/fig15-resonant-tunnelling.md`](simulations/fig15-resonant-tunnelling.md) | 16.2 kB | Documentation: Fig. 15 · Resonant Tunnelling (3D). | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
 | [`docs/simulations/fig16-guinness-cart-control.md`](simulations/fig16-guinness-cart-control.md) | 19.0 kB | Documentation: Fig. 16 · A Pint of Guinness on a Cart Built to Carry It. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
@@ -6456,16 +6456,27 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 ## Skills: methods written down for Claude sessions in this repository
 
+<details><summary>15 files: Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts).</summary>
+
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`.claude/skills/explainer-film/SKILL.md`](../.claude/skills/explainer-film/SKILL.md) | 8.4 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`.claude/skills/explainer-film/SKILL.md`](../.claude/skills/explainer-film/SKILL.md) | 9.2 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`.claude/skills/explainer-film/assets/example-eye/chaos-sheet-fine.webp`](../.claude/skills/explainer-film/assets/example-eye/chaos-sheet-fine.webp) | 174.0 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`.claude/skills/explainer-film/assets/example-eye/eye.html`](../.claude/skills/explainer-film/assets/example-eye/eye.html) | 30.7 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`.claude/skills/explainer-film/assets/film-template.html`](../.claude/skills/explainer-film/assets/film-template.html) | 12.8 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`.claude/skills/explainer-film/references/checks-and-render.md`](../.claude/skills/explainer-film/references/checks-and-render.md) | 2.5 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`.claude/skills/explainer-film/assets/fonts/OFL-IBM-Plex.txt`](../.claude/skills/explainer-film/assets/fonts/OFL-IBM-Plex.txt) | 4.5 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`.claude/skills/explainer-film/assets/fonts/OFL-Instrument-Serif.txt`](../.claude/skills/explainer-film/assets/fonts/OFL-Instrument-Serif.txt) | 4.4 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`.claude/skills/explainer-film/assets/fonts/ibm-plex-mono-400-latin.woff2`](../.claude/skills/explainer-film/assets/fonts/ibm-plex-mono-400-latin.woff2) | 14.7 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`.claude/skills/explainer-film/assets/fonts/ibm-plex-sans-400-latin.woff2`](../.claude/skills/explainer-film/assets/fonts/ibm-plex-sans-400-latin.woff2) | 45.7 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`.claude/skills/explainer-film/assets/fonts/instrument-serif-400-latin.woff2`](../.claude/skills/explainer-film/assets/fonts/instrument-serif-400-latin.woff2) | 21.0 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`.claude/skills/explainer-film/references/checks-and-render.md`](../.claude/skills/explainer-film/references/checks-and-render.md) | 2.9 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`.claude/skills/explainer-film/references/motion-and-layout.md`](../.claude/skills/explainer-film/references/motion-and-layout.md) | 4.7 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`.claude/skills/explainer-film/references/storyboard.md`](../.claude/skills/explainer-film/references/storyboard.md) | 4.9 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`.claude/skills/explainer-film/scripts/check_film.cjs`](../.claude/skills/explainer-film/scripts/check_film.cjs) | 2.3 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`.claude/skills/explainer-film/scripts/contact_sheet.py`](../.claude/skills/explainer-film/scripts/contact_sheet.py) | 1.0 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`.claude/skills/explainer-film/scripts/render_film.cjs`](../.claude/skills/explainer-film/scripts/render_film.cjs) | 2.5 kB | Skill explainer-film: how to make a captioned explanatory film as a live HTML page and an MP4 (workflow, storyboard, motion and layout rules, a working template, and the check, contact-sheet and render scripts). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+
+</details>
 
 ## Working notes of project 07, the electron beam
 
@@ -7409,7 +7420,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | File | Size | What it is | Explained in |
 |---|---|---|---|
 | [`notes/fig13/sheet-display-state.md`](../notes/fig13/sheet-display-state.md) | 5.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/state.md`](../notes/fig13/state.md) | 4.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/state.md`](../notes/fig13/state.md) | 4.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig14/band_test.cjs`](../notes/fig14/band_test.cjs) | 1.7 kB | Fig. 14: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig14/check.md`](../notes/fig14/check.md) | 32.9 kB | Fig. 14: the derivation checker's table of equations and numbers. | [notes.md](notes.md) |
 
