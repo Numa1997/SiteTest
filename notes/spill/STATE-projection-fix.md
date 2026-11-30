@@ -557,3 +557,14 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
   -dE_mech 1.299 mJ, -dU_el 0.015, E_plastic 0.871, E_wall_foam 0.510, E_wall_stout 0.087, E_visc 0.009; sinks / -dE_mech 1.130, r_tot 1.117;
   W_constit 0.856 vs W_stress_grid 0.277 (ratio 3.09, (c) PROVED); E_plastic split mfloor 0.096 / wall 0.234 / interior 0.541; no-rotation
   shadow 0.919; ledger telescopes to 2.5e-16 J; dE_grav_proj +0.088 mJ (FAIL, > 2 %). Report notes/coord/to-coordinator/0004-report.md.
+# 30 Nov 2026: Neon's energy fix (return map driven by the post-projection velocity), test at 3 mm on Kaggle CPU
+- Owner: "carry on with all work now with neon's input, lets finish this step". STOP file removed on the owner's word.
+- Code: grad_projected, vel_proj, third branch on flag evp_projgrad (Neon's blocks, verbatim, d131de9). Harness glue (mine):
+  audit_0004.py EVPFIX=proj -> evp_projgrad + evp_hw; build_audit_0004.py passes EVPFIX.
+- Marks, fixed before the run (3 mm slosh, window 0.2-1.0 s, EVPFIX=proj):
+  ident (fix off): every state array equal to 5acb718 bit for bit (vel_proj = list(vel) only copies a list).
+  rot (hw on): max_s_rot < 0.05 tau_y (0.27 Pa) and E_plastic_rot == 0 (HW is orthogonal for pure spin).
+  energy screen: abs(sinks / (-dE_mech) - 1) < 0.25 and sinks <= 1.02 (-dE_mech) (the 4.5 marks, applied at 3 mm).
+  Not reachable by construction: this is the test of Neon's claim. W_constit / W_stress_grid reported raw (Neon: the kick-only
+  W_grid is not the stress's full work), no mark.
+  Decision: energy screen passes -> 4.5 on GPU at 1.5 mm with evp_projgrad + evp_hw; fails -> stop and report.
