@@ -1,6 +1,6 @@
 {
  "sim": "double_pendulum_film_smoke",
- "state": "saved",
+ "state": "live_ok",
  "notebook": "numakoudsie/phyein-usul-simulations",
  "run": "2026-11-30-v20",
  "version": 20,
@@ -23,5 +23,6 @@
  "expected_done": null,
  "expected_note": "no benchmark file public/data/sims/bench/double_pendulum_film_smoke.json yet",
  "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
- "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page."
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page.",
+ "live_checked": "2026-11-30T22:35:59+00:00"
 }
