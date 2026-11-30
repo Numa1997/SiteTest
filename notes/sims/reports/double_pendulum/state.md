@@ -39,6 +39,14 @@ Task (the user, 25 November 2026): kaggelize the next figure through the NEW eng
 - 30 November 2026: the R2 secrets exist (engine test run 46525621645 passed, live_ok 23:23 Berlin). GPU hours left: 30.0 of 30
   (Kaggle connector, 23:23 Berlin; resets 5 December 01:00 Berlin). Run workflow double_pendulum_film_smoke started 23:24:09
   Berlin, GitHub run 46526709382, under a monitor.
+- Smoke run PASSED (23:33 Berlin, notebook v20, Tesla T4, model 50 s): energy-forbidden flips 0, mirror symmetry 1.0, GPU vs the
+  page's RK4 48/48 identical, step halving 1.0, film gap mean 4.2 and p99 40 of 255 (72 px, worst frame). Bench: GPU 1.21e-8 s per
+  start-step, CPU 6.70e-7 (55 x slower): GPU chosen. Full film: 720^2 x 6000 x 240 = 7.46e11 start-steps x 1.21e-8 = 9 030 s = 2.5 h
+  (upper bound: the 72 x 72 batch is 100 x smaller); five films 12.5 h < 15 h = half of 30 h free.
+- Page against the REAL smoke data (served locally as curve push, SHA-256 checked): 12 pins on 3 frames, stored step = the page's own
+  RK4 rerun 12/12, pixel within the measured gap 12/12 (largest 17). Pixel tolerance now read from film.json (p99, at least 8).
+- Mass film: Run workflow double_pendulum_film_mass dispatched 23:34:06 Berlin, GitHub run 46528373539 (waited behind the smoke run's
+  live check), under a monitor.
 - Then, in this order: (1) GPU hours left; Run workflow double_pendulum_film_smoke with a monitor; read bench and checks.
   (2) Full runs one by one, mass first; if the five together exceed half the GPU hours left, ask with the numbers.
   (3) Page against real data: three-way proof, screenshots; docs (docs/simulations/fig02-double-pendulum.md, kaggle-sims.md row,

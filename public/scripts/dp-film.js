@@ -40,13 +40,16 @@
         var t = Math.max(k, 1) * p.h, u = Math.log(t / c.t_lo) / Math.log(p.T_max / c.t_lo);
         return c.lut[Math.round(255 * Math.min(1, Math.max(0, u)))];
     }
+    function tol() {                                // the H.264 gap the model measured on its own film (99th percentile, worst frame), at least 8
+        var c = hdr.checks && hdr.checks.film_vs_map; return Math.max(8, c && c.p99_abs_rgb_worst_frame || 24);
+    }
     function frameOf(t) { return Math.max(0, Math.min(frames - 1, Math.floor(t * fps))); }
     function ratio(m) { return m < 1 ? '1/' + (1 / m).toFixed(2) : m.toFixed(2); }
     function point(fr) {
         var out = [];
         if (fr.ln_m !== 0) out.push('m₂/m₁ = ' + ratio(fr.m2 / hdr.params.m1));
         if (fr.ln_l !== 0) out.push('l₂/l₁ = ' + ratio(fr.l2 / hdr.params.l1));
-        if (fr.w1 !== 0 || fr.w2 !== 0) out.push('ω = (' + fr.w1.toFixed(2) + ', ' + fr.w2.toFixed(2) + ') rad/s');
+        if (fr.w1 !== 0 || fr.w2 !== 0) out.push('ω = (' + (+fr.w1.toFixed(2) || 0).toFixed(2) + ', ' + (+fr.w2.toFixed(2) || 0).toFixed(2) + ') rad/s');
         return out.length ? out.join(', ') : T('equal masses and rods, from rest');
     }
     var AX = { ln_m: 'm₂/m₁', ln_l: 'l₂/l₁', w1: 'ω₁', w2: 'ω₂', u: 'u' };
@@ -121,12 +124,12 @@
             var drawn = px[3] === 0 ? T('nothing (transparent)') : 'rgb(' + px[0] + ', ' + px[1] + ', ' + px[2] + ')';
             S.pin = { f: f, a: a, b: b, d1: d1, d2: d2, q: fr, k: k, live: live, gap: gap,
                 px: { what: T('film pixel, column ') + b + T(', row ') + (n - 1 - a), drawn: drawn, expected: 'rgb(' + want.join(', ') + ')' + T(', the colour of the stored value'),
-                      ok: px[3] === 255 && gap <= 24, note: T('The film is H.264, a lossy code: the model measured its gap against the stored colours (film.json, checks.film_vs_map).') } };
+                      ok: px[3] === 255 && gap <= tol(), note: T('The film is H.264, a lossy code: the model measured its gap against the stored colours (film.json, checks.film_vs_map).') } };
             var tk = k === hdr.params.never ? T('no flip within 10 s') : k === hdr.params.failed ? T('the method failed') : T('first flip at step ') + k + ' (t = ' + (k * hdr.params.h).toFixed(3) + ' s)';
             rK.textContent = k === hdr.params.never ? T('none in 10 s') : (k * hdr.params.h).toFixed(3) + ' s';
             rL.textContent = live === k ? T('identical') : (live === hdr.params.never ? T('none in 10 s') : (live * hdr.params.h).toFixed(3) + ' s');
             strip.textContent = 'θ₁ = ' + d1.toFixed(1) + '°, θ₂ = ' + d2.toFixed(1) + '°, ' + point(fr) + ' · ' + T('stored: ') + tk +
-                ' · ' + T('the page’s RK4 now: ') + (live === k ? T('the same step') : live === hdr.params.never ? T('no flip within 10 s') : T('step ') + live) + ' · ' + T('pixel ') + drawn + T(' against ') + 'rgb(' + want.join(', ') + ')' + T(', gap ') + gap;
+                ' · ' + T('the page’s RK4 now: ') + (live === k ? T('the same step') : live === hdr.params.never ? T('no flip within 10 s') : T('step ') + live) + ' · ' + T('pixel ') + drawn + T(' against ') + 'rgb(' + want.join(', ') + ')' + T(', gap ') + gap + T(' (allowed ') + tol() + ')';
             swingBtn.disabled = false;
             if (ds) { ds.set('pin_th1', d1); ds.set('pin_th2', d2); ds.set('pin_k', k); ds.set('pin_t', k < hdr.params.failed ? k * hdr.params.h : NaN); ds.set('pin_k_live', live); }
         }).catch(function (e) { strip.textContent = String(e && e.message || e); });
