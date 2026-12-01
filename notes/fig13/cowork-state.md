@@ -67,6 +67,14 @@ what it means for the pendulum.
   12 figures), copied to the site. The matrix is written 𝒯 in the notes (T is the kinetic energy), the angle-change matrix Λ.
 - 1 Dec: storyboards of films A (Act I, 127 s), B (Act II, 130 s), C (Act III, 107 s) and D (derivation, 7 chapters) in
   `notes/fig13/storyboards.md`, sent to the user.
+- 1 Dec (04:39, user): "use the writing skills, loop twice, take every complicated step apart (فصفص), more depth". Done on the
+  lecture notes with the skills phyein-usul-physics-content, unslop, feynman-technique: pass 1 rebuilt eight dense passages in small
+  steps (the blow, what p1 and p2 are, the tilt by turning the axes, the chain rule, the square at any bend, the two lines) and added
+  depth (why the table pendulum cannot be chaotic: elbow speed fixed by E and L; why the separatrix takes for ever; the point 3l/8 the
+  struck lower rod turns about); pass 2 derived the moments of inertia, explained Koenig's cross term, replaced the inner product by
+  three energies and the law of cosines, multiplied out mu, explained the hammer's and motor's impulses, added the iris strike as a
+  close case (57.4 degrees from spin, turns back at 153 degrees), removed one false sentence (a long gentle push is not a strike).
+  The same two passes are still to be applied to the page text, the note section and the film captions.
 - Running in the background: the physics-teacher agent adding section(s) `#n-straight` (and maybe `#n-sixty`) to
   `tools/fig13/fig13_note.html` (plan in `notes/fig13/plan.md`). When it reports: run `python3 tools/fig13/build_page.py`, fix the
   page's links to note sections, test at 390/1440, run checker + referee on the note, merge, check live.

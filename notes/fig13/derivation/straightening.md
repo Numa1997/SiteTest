@@ -20,13 +20,13 @@ For the pendulum this says: the centre of the upper rod is half-way to the elbow
 
 ## The energy of motion {#sec:T}
 
-The **upper rod** only turns, about the fixed pin. A thin rod turning about one end has the moment of inertia $ml^2/3$, so its kinetic energy is
+The **upper rod** only turns, about the fixed pin. Cut it into short pieces. A piece of length $ds$ at distance $s$ from the pin has the mass $\tfrac ml\,ds$ and moves at the speed $s\dot\theta_1$, so its kinetic energy is $\tfrac12\cdot\tfrac ml ds\cdot(s\dot\theta_1)^2$. Adding up all pieces from $s = 0$ to $l$ gives $\tfrac12\dot\theta_1^2\cdot\tfrac ml\int_0^l s^2\,ds = \tfrac12\cdot\tfrac{ml^2}{3}\,\dot\theta_1^2$. The number $ml^2/3$ is the rod's **moment of inertia** about its end: it plays for turning the part that mass plays for straight motion. So
 
 $$T_1 = \tfrac12\cdot\frac{ml^2}{3}\,\dot\theta_1^{\,2}.$$ {#T1}
 
 This is the energy of a door swinging on its hinges: the same rod, turning twice as fast, carries four times the energy.
 
-The **lower rod** both rides and turns. Its kinetic energy is that of its centre moving, plus that of its turning about its centre (König's theorem: for any body, kinetic energy = energy of the centre of mass + energy of the motion about it). Differentiating $\mathbf r_2$ in (@{pos}) with respect to time,
+The **lower rod** both rides and turns. Its kinetic energy is that of its centre moving, plus that of its turning about its centre (König's theorem: for any body, kinetic energy = energy of the centre of mass + energy of the motion about it; no mixed term appears, because measured from the centre the pieces of the body lie as much on one side as on the other, and their contributions to it cancel). Differentiating $\mathbf r_2$ in (@{pos}) with respect to time,
 
 $$\dot{\mathbf r}_2 = l\dot\theta_1\,(\cos\theta_1,\ \sin\theta_1) + \tfrac{l}{2}\dot\theta_2\,(\cos\theta_2,\ \sin\theta_2).$$ {#v2}
 
@@ -34,7 +34,7 @@ The centre of the lower rod moves for two reasons: the elbow carries it at speed
 
 $$|\dot{\mathbf r}_2|^2 = l^2\dot\theta_1^{\,2} + \tfrac{l^2}{4}\dot\theta_2^{\,2} + l^2\cos(\theta_1-\theta_2)\,\dot\theta_1\dot\theta_2.$$ {#v2sq}
 
-The last term is the one that matters for everything that follows: when the rods point the same way the two motions add, when they are crossed at a right angle they do not mix at all. The lower rod's moment of inertia about its own centre is $ml^2/12$; so
+The last term is the one that matters for everything that follows: when the rods point the same way the two motions add, when they are crossed at a right angle they do not mix at all. The lower rod's moment of inertia about its own centre is found like that of the upper rod, now adding up from $s = -l/2$ to $l/2$: $\tfrac ml\int_{-l/2}^{l/2}s^2\,ds = \tfrac{ml^2}{12}$. So
 
 $$T_2 = \tfrac12\,m\,|\dot{\mathbf r}_2|^2 + \tfrac12\cdot\frac{ml^2}{12}\,\dot\theta_2^{\,2}.$$ {#T2}
 
@@ -46,7 +46,7 @@ $$T = \tfrac12\left[A\,\dot\theta_1^{\,2} + 2C\cos(\theta_1-\theta_2)\,\dot\thet
 
 $$\begin{gathered} A = \frac{ml^2}{3} + ml^2 = \frac43\,ml^2,\qquad B = \frac{ml^2}{4} + \frac{ml^2}{12} = \frac13\,ml^2,\qquad C = m\,l\,\frac l2 = \frac12\,ml^2,\\[4pt] M(\theta) = \begin{pmatrix} A & C\cos(\theta_1-\theta_2)\\ C\cos(\theta_1-\theta_2) & B\end{pmatrix}. \end{gathered}$$ {#ABC}
 
-$M$ is called the **mass matrix**. Each of its numbers is a physical inertia. $A$ is the upper rod about the pin, with the lower rod's whole mass carried at its end ($ml^2/3$ for the rod, $ml^2$ for the load). $B$ is the lower rod about the elbow. $C$ is the **tie**: it is the mass of the lower rod times the length of the upper rod times the distance from the elbow to the lower rod's centre. It exists only because the lower rod rides on the moving end of the upper one. It is the only term that mixes the two angles, and Act II will show that it is the cause of the lean.
+The last form of (@{T}) only packs the three numbers into a table, $M$, so that later steps can be written in one line; multiplied out it is the bracket before it. $M$ is called the **mass matrix**. Each of its numbers is a physical inertia. $A$ is the upper rod about the pin, with the lower rod's whole mass carried at its end ($ml^2/3$ for the rod, $ml^2$ for the load). $B$ is the lower rod about the elbow. $C$ is the **tie**: it is the mass of the lower rod times the length of the upper rod times the distance from the elbow to the lower rod's centre. It exists only because the lower rod rides on the moving end of the upper one. It is the only term that mixes the two angles, and Act II will show that it is the cause of the lean.
 
 ## A strike, and what one point of the map is {#sec:strike}
 
@@ -64,7 +64,14 @@ $$\begin{gathered} p_i = \frac{\partial T}{\partial\dot\theta_i},\qquad \text{so
 
 For the pendulum: each momentum is a weighted mixture of the two rods' turning rates, and the mixing weight is again the tie $C$.
 
-Now integrate (@{lagr}) over the blow, from just before to just after. The left side gives the change of $p_i$ plus the integral of $\partial T/\partial\theta_i$, which is finite and so contributes only a term of order $\tau$. The right side gives the **impulse** of the blow on that angle, $J_i = \int Q_i\,dt$, which stays finite as $\tau \to 0$ because the force grows as the time shrinks. Meanwhile the angles change by $\dot\theta\,\tau$, which goes to zero. In the limit:
+Now follow (@{lagr}) through the blow, one small step at a time. The blow lasts from $t = 0$ to $t = \tau$, and we add up (integrate) both sides over that time.
+
+- *The first term on the left.* The integral of a rate of change is the change itself: $\int_0^\tau \tfrac{d}{dt}p_i\,dt = p_i(\tau) - p_i(0) = \Delta p_i$.
+- *The second term on the left.* $\partial T/\partial\theta_i$ is built from the angular velocities, which stay finite during the blow. A finite quantity added up over the time $\tau$ gives at most its largest value times $\tau$, which vanishes as the blow gets shorter.
+- *The right side.* The force of the blow is huge, of the order of $1/\tau$, so its sum over the time $\tau$ does not vanish. It is called the **impulse** of the blow on that angle, $J_i = \int_0^\tau Q_i\,dt$. A tap, and a blow half as hard that lasts twice as long, leave the same momentum behind, as long as both are over before the rods have moved.
+- *The angles.* They change by about (angular velocity) $\times\,\tau$, which also vanishes.
+
+Letting $\tau$ shrink to zero:
 
 $$\boldsymbol\theta \text{ unchanged},\qquad \Delta p_i = J_i = \int \mathbf F\cdot\frac{\partial\mathbf r}{\partial\theta_i}\,dt.$$ {#blow}
 
@@ -72,7 +79,16 @@ For the pendulum this means: a blow leaves the rods where they are and sets thei
 
 ### What $p_1$ and $p_2$ are
 
-The momenta of (@{p}) are angular momenta. Take the lower rod and measure its angular momentum about the elbow: each piece $dm$ at distance $s$ from the elbow moves with the elbow's velocity plus its own turning, $s\dot\theta_2$. Integrating $(\mathbf r - \mathbf r_{\text e})\times\dot{\mathbf r}\,dm$ along the rod, the turning gives $\int_0^l s^2\,\tfrac ml\,ds\;\dot\theta_2 = \tfrac13ml^2\dot\theta_2 = B\dot\theta_2$, and the elbow's motion, of speed $l\dot\theta_1$ in a direction at the angle $\theta_1-\theta_2$ to the lower rod's own direction of turning (square to the rod), gives $\int_0^l s\,\tfrac ml\,ds\; l\dot\theta_1\cos(\theta_1-\theta_2) = C\cos(\theta_1 - \theta_2)\,\dot\theta_1$. Their sum is exactly $p_2$. About the pin, the upper rod contributes $\tfrac13 ml^2\dot\theta_1$; the lower rod contributes its angular momentum about the elbow, $p_2$, plus that of its whole mass moving with its centre, seen from the pin, $\mathbf r_{\text e}\times m\dot{\mathbf r}_2 = ml^2\dot\theta_1 + \tfrac12 ml^2\cos(\theta_1-\theta_2)\,\dot\theta_2$ by (@{v2}). The three add up to $p_1 + p_2$ of (@{p}). So
+The momenta of (@{p}) are angular momenta, and we can see it by adding up the angular momentum of every small piece of a rod. Angular momentum of a piece about a point is (its distance from the point) $\times$ (its mass) $\times$ (the part of its velocity square to that distance).
+
+*The lower rod, about the elbow.* Take a piece of length $ds$ at distance $s$ from the elbow. Its mass is $\tfrac ml\,ds$. Its velocity has two parts.
+
+- Its own turning about the elbow: speed $s\dot\theta_2$, square to the rod. Its contribution is $s\cdot\tfrac ml ds\cdot s\dot\theta_2$, and adding up from $s = 0$ to $l$ gives $\tfrac ml\dot\theta_2\int_0^l s^2\,ds = \tfrac13ml^2\,\dot\theta_2 = B\,\dot\theta_2$.
+- The elbow carrying it along: speed $l\dot\theta_1$, square to the *upper* rod. Only the part of it that is square to the *lower* rod counts, and since the two rods make the angle $\theta_1 - \theta_2$, that part is $l\dot\theta_1\cos(\theta_1-\theta_2)$. Its contribution adds up to $\tfrac ml\,l\dot\theta_1\cos(\theta_1-\theta_2)\int_0^l s\,ds = \tfrac12ml^2\cos(\theta_1-\theta_2)\,\dot\theta_1 = C\cos(\theta_1-\theta_2)\,\dot\theta_1$.
+
+The two together are exactly the $p_2$ of (@{p}).
+
+*The whole pendulum, about the pin.* Three contributions. The upper rod turning about its end: $\tfrac13ml^2\,\dot\theta_1$. The lower rod's turning about its own elbow, which we just found: $p_2$. And the lower rod's mass as a whole, moving with its centre and seen from the pin, $\mathbf r_{\text e}\times m\,\dot{\mathbf r}_2 = ml^2\,\dot\theta_1 + \tfrac12ml^2\cos(\theta_1-\theta_2)\,\dot\theta_2$ by (@{v2}). Collect the terms: $(\tfrac13 + 1)ml^2\dot\theta_1 + C\cos(\theta_1-\theta_2)\dot\theta_2$ is $p_1$, and what is left is $p_2$. The sum is $p_1 + p_2$. So
 
 $$\begin{aligned} p_2 &= \text{angular momentum of the lower rod about the elbow},\\ p_1 + p_2 &= \text{angular momentum of the whole pendulum about the pin}. \end{aligned}$$ {#pmean}
 
@@ -136,7 +152,7 @@ $$\frac{d}{dt}\,(p_1 + p_2) = -U_1\sin\theta_1 - U_2\sin\theta_2 = -\frac{mgl}{2
 
 This is the torque of gravity about the pin. For the pendulum it says: only gravity can change the pendulum's total angular momentum, and it does so the more, the further the rods are lifted from hanging. Without gravity $p_1 + p_2$ would never change.
 
-That last remark decides where chaos can live. A system with two angles is regular, never chaotic, if it has two quantities that never change. With gravity it has one, the energy $H$. Without gravity it has two, $H$ and $p_1 + p_2$, and Rafat, Wheatland and Bedding note that it then "cannot exhibit chaos". So every bright pixel of the map is gravity's doing. The map measures this directly (the shares below are counted on the whole sheet of Fig. 13, 1280 × 720 strikes watched for 6.67 s each):
+That last remark decides where chaos can live. A pendulum of two rods has two angles. If two quantities never change during its motion, there is no freedom left for chaos: Section @{sec:barrier} shows this concretely, by reducing the motion without gravity to a ball rolling in a one-dimensional valley, which can only roll back and forth or over the top, the same way every time. With gravity only one quantity is fixed, the energy $H$. Without gravity there are two, $H$ and $p_1 + p_2$, and Rafat, Wheatland and Bedding note that the pendulum then "cannot exhibit chaos". So every bright pixel of the map is gravity's doing. The map measures this directly (the shares below are counted on the whole sheet of Fig. 13, 1280 × 720 strikes watched for 6.67 s each):
 
 | Energy of the strike $K$ | What it allows | Chaotic ($v > 0.5$) |
 |---|---|---|
@@ -176,7 +192,7 @@ Push only the lower rod, so that the strike gives $\mathbf p = (0,\ 1)\ \text{kg
 
 $$\dot{\boldsymbol\theta} = M_0^{-1}\begin{pmatrix}0\\1\end{pmatrix} = \begin{pmatrix} -C/(AB - C^2)\\ A/(AB - C^2)\end{pmatrix} = \begin{pmatrix} -18/7\\ 48/7\end{pmatrix} = \begin{pmatrix} -2.57\\ 6.86\end{pmatrix}\ \text{rad/s}.$$ {#tieeq}
 
-For the pendulum this means: the upper rod, which nobody touched, starts to turn *backwards*. The elbow moves back at $l\dot\theta_1 = 2.57\ \text{m/s}$ while the tip moves forward at $l(\dot\theta_1 + \dot\theta_2) = 4.29\ \text{m/s}$ (Figure @{fig:tie}). The struck lower rod wants to turn about a point inside itself, so its upper end kicks back and drags the elbow with it. The minus sign in (@{tieeq}) is $-C$: no tie, no kick.
+For the pendulum this means: the upper rod, which nobody touched, starts to turn *backwards*. The elbow moves back at $l\dot\theta_1 = 2.57\ \text{m/s}$ while the tip moves forward at $l(\dot\theta_1 + \dot\theta_2) = 4.29\ \text{m/s}$ (Figure @{fig:tie}). Somewhere between the two a point of the lower rod stands still for an instant: at the depth $d$ below the elbow where $l\dot\theta_1 + d\,\dot\theta_2 = 0$, that is $d = \tfrac{18}{48}\,l = \tfrac38\,l$. The struck lower rod turns about that point, as a pencil flicked at one end turns about a point inside itself; so its upper end swings back and takes the elbow with it. The minus sign in (@{tieeq}) is $-C$: no tie, no kick.
 
 The same happens the other way. Push only the upper rod, $\mathbf p = (1,\ 0)$: $\dot{\boldsymbol\theta} = (12/7,\ -18/7) = (1.71,\ -2.57)\ \text{rad/s}$, and now the lower rod turns backwards. To keep the upper rod still at the first instant, the upper rod must be pushed as well, in exactly the proportion that cancels the kick: setting the first row of $M_0^{-1}\mathbf p$ to zero,
 
@@ -188,17 +204,17 @@ For the pendulum: a strike $(1.5,\ 1)$ leaves the upper rod still and sets the l
 
 ## The lean, measured {#sec:lean}
 
-Look again at the strike energy (@{K}): $K = (B p_1^2 - 2C\,p_1p_2 + A p_2^2)/2(AB - C^2)$. Without the tie, $C = 0$, it would be $p_1^2/2A + p_2^2/2B$, and the curves of equal energy would be ellipses with their axes along $p_1$ and $p_2$. The cross term $-2C\,p_1p_2$ tilts them. To measure the tilt, write $K = \mathbf p^{\mathsf T}G\,\mathbf p$ with $G = \tfrac12 M_0^{-1}$. Turning the axes by an angle $\varphi$ changes the cross term of $G$ into $G_{12}\cos2\varphi - \tfrac12(G_{11} - G_{22})\sin2\varphi$; it vanishes at the angle below, and the two numbers left on the diagonal are the eigenvalues $\lambda_\pm$ of $G$. The ellipse $K = \text{const}$ then has half-axes in the ratio $\sqrt{\lambda_+/\lambda_-}$, the long one along the direction of the smaller eigenvalue:
+Look again at the strike energy (@{K}): $K = (B p_1^2 - 2C\,p_1p_2 + A p_2^2)/2(AB - C^2)$. Without the tie, $C = 0$, it would be $p_1^2/2A + p_2^2/2B$, and the curves of equal energy would be ellipses with their axes along $p_1$ and $p_2$. The mixed term $-2C\,p_1p_2$ tilts them. To find by how much, write $K = G_{11}p_1^2 + 2G_{12}p_1p_2 + G_{22}p_2^2$ (the numbers $G_{ij}$ are half the entries of $M_0^{-1}$) and look at the plane along axes $u$, $v$ turned by an angle $\varphi$: $p_1 = u\cos\varphi - v\sin\varphi$, $p_2 = u\sin\varphi + v\cos\varphi$. Multiplying out and collecting the terms in $uv$ gives the mixed coefficient $(G_{22} - G_{11})\sin2\varphi + 2G_{12}\cos2\varphi$. The turned axes are the ellipse's own axes exactly when this is zero, which fixes $\varphi$. Along those axes $K = \lambda_-u^2 + \lambda_+v^2$; the two numbers $\lambda_\pm$ are called the eigenvalues of $G$, and since $K = \text{const}$ reaches out to $u = \sqrt{K/\lambda_-}$ and $v = \sqrt{K/\lambda_+}$, the ellipse is $\sqrt{\lambda_+/\lambda_-}$ times longer than wide:
 
 $$\begin{gathered} G = \begin{pmatrix} \tfrac67 & -\tfrac97\\[2pt] -\tfrac97 & \tfrac{24}{7}\end{pmatrix},\qquad \lambda_\pm = \frac{15 \pm 9\sqrt2}{7} = 3.961,\ 0.3246,\\[4pt] \tan 2\varphi_{\text{tilt}} = \frac{2G_{12}}{G_{11} - G_{22}} \ \Rightarrow\ \varphi_{\text{tilt}} = 22.5^\circ,\qquad \frac{\text{long axis}}{\text{short axis}} = \sqrt{\frac{\lambda_+}{\lambda_-}} = 3.49. \end{gathered}$$ {#tilt}
 
 For the pendulum: along the direction $22.5^\circ$ above the $p_1$ axis a strike carries the least energy for its size, so there the pendulum can be struck hardest and still stay in the pupil. That is why the eye is long and leans by $22.5^\circ$ (Figure @{fig:ellipses}).
 
-There is a sharper way to say the same thing. Energy gives every strike a length, $|\mathbf p|^2 = K(\mathbf p)$, and so it also gives an angle between any two strikes, through $\langle\mathbf p, \mathbf q\rangle = \mathbf p^{\mathsf T}G\,\mathbf q$. Measured this way, the unit push on the upper rod, $(1, 0)$, and the unit push on the lower rod, $(0, 1)$, are not at right angles:
+There is a sharper way to say the same thing, and it needs only three numbers. Let the energy a strike carries be the square of its "length". The unit push on the upper rod, $(1, 0)$, carries $K = \tfrac67\ \text{J}$, so its length is $a = \sqrt{6/7}$. The unit push on the lower rod, $(0, 1)$, carries $\tfrac{24}{7}\ \text{J}$: $b = \sqrt{24/7}$, twice as long. Both pushes together, $(1, 1)$, carry $\tfrac67 - \tfrac{18}{7} + \tfrac{24}{7} = \tfrac{12}{7}\ \text{J}$, which is *less* than the two alone would add up to. For two arrows of lengths $a$ and $b$ at an angle $\alpha$, the square of their sum is $a^2 + b^2 + 2ab\cos\alpha$ (the law of cosines). So $2ab\cos\alpha = \tfrac{12}{7} - \tfrac{30}{7} = -\tfrac{18}{7}$, which is twice the mixed coefficient $G_{12}$, and
 
 $$\cos\alpha = \frac{G_{12}}{\sqrt{G_{11}\,G_{22}}} = \frac{-C}{\sqrt{AB}} = -\frac34\quad\Rightarrow\quad \alpha = 138.6^\circ.$$ {#alpha}
 
-For the pendulum: by energy, the two pushes are more than half opposed, because each one drives the other rod backwards. The paper draws them at $90^\circ$; the pendulum "feels" them at $138.6^\circ$. That mismatch between the paper and the pendulum is the lean.
+For the pendulum: by energy, the two pushes are more than half opposed, because each one drives the other rod backwards. The paper draws them at $90^\circ$; measured by the energy they carry, they stand at $138.6^\circ$. That mismatch between the paper and the pendulum is the lean.
 
 @figure ellipses | Left: the curves $K = 9.8,\ 29.4,\ 39.2\ \text{J}$ of (@{K}) on the map's axes. Their long axes lean by $22.5^\circ$. Dotted: the spin and fold directions of Section @{sec:angles}. Right: the two unit pushes drawn so that the square of each length is the energy it carries, and the angle between them is the angle measured by energy, $138.6^\circ$.
 
@@ -232,11 +248,11 @@ The two numbers left in (@{Tchg}) are inertias. The first is the moment of inert
 
 $$I_s = \mathbf e^{\mathsf T}M_0\,\mathbf e = A + B + 2C = \frac83\,ml^2,\qquad \mu = \mathbf w^{\mathsf T}M_0\,\mathbf w = \frac{AB - C^2}{I_s} = \frac{7}{96}\,ml^2,\qquad T = \tfrac12\,I_s\,\dot\varphi^2 + \tfrac12\,\mu\,\dot\Delta^2.$$ {#Tsplit}
 
-The check on $I_s$: a straight stick of mass $2m$ and length $2l$ turning about its end has $\tfrac13(2m)(2l)^2 = \tfrac83 ml^2$. For $\mu$, multiply out $\mathbf w^{\mathsf T}M_0\mathbf w = [A(B+C)^2 - 2C(B+C)(A+C) + B(A+C)^2]/I_s^2$; the bracket equals $(AB - C^2)\,I_s$. For the pendulum (@{Tsplit}) says: at the hanging position, every motion is some turning of the whole stick plus some bending of the elbow, and their energies simply add. The bending inertia $\mu$ plays the part of the reduced mass of a two-body problem.
+The check on $I_s$: a straight stick of mass $2m$ and length $2l$ turning about its end has $\tfrac13(2m)(2l)^2 = \tfrac83 ml^2$. For $\mu$, multiply out $\mathbf w^{\mathsf T}M_0\mathbf w = [A(B+C)^2 - 2C(B+C)(A+C) + B(A+C)^2]/I_s^2$. Expanding the three products and cancelling leaves $AB^2 + A^2B + 2ABC - AC^2 - BC^2 - 2C^3$ in the bracket, which is $AB(A + B + 2C) - C^2(A + B + 2C) = (AB - C^2)\,I_s$; one factor $I_s$ cancels. For the pendulum (@{Tsplit}) says: at the hanging position, every motion is some turning of the whole stick plus some bending of the elbow, and their energies simply add. The bending inertia $\mu$ plays the part of the reduced mass of a two-body problem, the single mass that stands in for two bodies when only their separation matters.
 
 ### Their momenta ★
 
-Each new angle has its momentum, defined exactly as in (@{p}): $p_\varphi = \partial T/\partial\dot\varphi = I_s\dot\varphi$ and $p_\Delta = \partial T/\partial\dot\Delta = \mu\dot\Delta$. They follow from $p_1$ and $p_2$ by the chain rule, since $\dot\theta_i$ depends on $\dot\varphi$ and $\dot\Delta$ through (@{chg}),
+Each new angle has its momentum, defined exactly as in (@{p}): $p_\varphi = \partial T/\partial\dot\varphi = I_s\dot\varphi$ and $p_\Delta = \partial T/\partial\dot\Delta = \mu\dot\Delta$. To connect them with $p_1$ and $p_2$, remember that $T$ depends on $\dot\varphi$ only through $\dot\theta_1$ and $\dot\theta_2$, so a small change of $\dot\varphi$ changes $T$ by way of both. That is the chain rule. From (@{chg}), $\partial\dot\theta_1/\partial\dot\varphi = 1$ and $\partial\dot\theta_2/\partial\dot\varphi = 1$, while $\partial\dot\theta_1/\partial\dot\Delta = -(B+C)/I_s$ and $\partial\dot\theta_2/\partial\dot\Delta = (A+C)/I_s$. Therefore
 
 $$p_\varphi = \sum_i \frac{\partial T}{\partial\dot\theta_i}\,\frac{\partial\dot\theta_i}{\partial\dot\varphi} = p_1 + p_2 \equiv L,\qquad p_\Delta = \sum_i \frac{\partial T}{\partial\dot\theta_i}\,\frac{\partial\dot\theta_i}{\partial\dot\Delta} = \frac{-(B + C)\,p_1 + (A + C)\,p_2}{I_s} = \frac{11\,p_2 - 5\,p_1}{16}.$$ {#pnew}
 
@@ -290,13 +306,13 @@ Straightening moves no rod. Every point of the straightened map is the same stri
 
 Physically, the straightened picture is the map that a pendulum maker would draw whose instruments read $\varphi$ and $\Delta$ instead of $\theta_1$ and $\theta_2$. And there is a real machine whose own controls give exactly these names: a **striking machine** with two strikers (Figure @{fig:strikers}).
 
-**A hammer that gives pure spin.** A horizontal blow of impulse $\Pi$ (in N·s) on the straight hanging pendulum, at a depth $s$ below the pin on the lower rod ($l < s < 2l$), has by (@{blow}) the impulses $J_1 = \Pi\,\partial x/\partial\theta_1 = \Pi\,l$ and $J_2 = \Pi\,\partial x/\partial\theta_2 = \Pi\,(s - l)$. It is pure spin when $\mathbf p$ points along $M_0\mathbf e = (A + C,\ B + C)$, the momentum of the straight stick turning:
+**A hammer that gives pure spin.** A horizontal blow of impulse $\Pi$ (in N·s) on the straight hanging pendulum, at a depth $s$ below the pin on the lower rod ($l < s < 2l$), strikes a point whose horizontal position is $x = l\sin\theta_1 + (s - l)\sin\theta_2$: one upper rod down to the elbow, then the rest along the lower rod. By (@{blow}) the impulse on each angle is $\Pi$ times how far a small turn of that angle moves the struck point. At the hanging position $\partial x/\partial\theta_1 = l$ and $\partial x/\partial\theta_2 = s - l$, so $J_1 = \Pi\,l$ and $J_2 = \Pi\,(s - l)$. It is pure spin when $\mathbf p$ points along $M_0\mathbf e = (A + C,\ B + C)$, the momentum of the straight stick turning:
 
 $$\frac{s - l}{l} = \frac{B + C}{A + C}\quad\Longrightarrow\quad s = l\,\frac{I_s}{A + C} = \frac{16}{11}\,l = 1.45\ \text{m},\qquad X = \frac{4\sqrt3}{11}\,\frac{\Pi}{\sqrt m} = 0.630\,\frac{\Pi}{\sqrt m},\quad Y = 0.$$ {#hammer}
 
 For the pendulum: struck there, $0.45\ \text{m}$ below the elbow, the pendulum swings off as one straight stick, and the hammer's impulse reads $X$ directly: 0.630 √J for each N·s on the 1 kg rods.
 
-**A motor that gives pure fold.** A motor at the elbow pushes the lower rod one way and the upper rod the other with equal and opposite torques, so its angular impulse $\bar J$ (in N·m·s) gives $\mathbf p = (-\bar J,\ \bar J)$. Then $L = p_1 + p_2 = 0$ and, by (@{pnew}), $p_\Delta = \bar J$:
+**A motor that gives pure fold.** A motor at the elbow twists the lower rod one way and, by reaction, the upper rod the other way, with equal and opposite torques. A torque on a rod is the generalised force on that rod's angle, so the motor's angular impulse $\bar J$ (in N·m·s) gives $\mathbf p = (-\bar J,\ \bar J)$. Then $L = p_1 + p_2 = 0$ and, by (@{pnew}), $p_\Delta = \bar J$:
 
 $$X = 0,\qquad Y = \frac{\bar J}{\sqrt{2\mu}} = \sqrt{\frac{48}{7}}\,\frac{\bar J}{l\sqrt m} = 2.62\,\frac{\bar J}{l\sqrt m}.$$ {#motor}
 
@@ -320,11 +336,13 @@ On the table the angular momentum $L = p_1 + p_2$ never changes (Section @{sec:t
 
 $$T = \tfrac12\big[I(\Delta)\,\dot\theta_1^2 + 2(B + C c)\,\dot\theta_1\dot\Delta + B\,\dot\Delta^2\big],\qquad I(\Delta) = A + B + 2C\cos\Delta,$$ {#TD}
 
-where $I(\Delta)$ is the moment of inertia of the pendulum frozen with its elbow bent by $\Delta$. The angular momentum about the pin is $L = \partial T/\partial\dot\theta_1 = I\dot\theta_1 + (B + Cc)\dot\Delta$. Solving for $\dot\theta_1$ and putting it back (completing the square in $\dot\theta_1$):
+where $I(\Delta)$ is the moment of inertia of the pendulum frozen with its elbow bent by $\Delta$ (at $\Delta = 0$ it is $I_s$). Three small steps lead from here to the valley. *First*, the angular momentum about the pin is the momentum of $\theta_1$ when the bend is held as the other angle: $L = \partial T/\partial\dot\theta_1 = I\dot\theta_1 + (B + Cc)\dot\Delta$. *Second*, complete the square in $\dot\theta_1$: $I\dot\theta_1^2 + 2(B + Cc)\dot\theta_1\dot\Delta = \tfrac1I\big[I\dot\theta_1 + (B + Cc)\dot\Delta\big]^2 - \tfrac{(B+Cc)^2}{I}\dot\Delta^2 = \tfrac{L^2}{I} - \tfrac{(B+Cc)^2}{I}\dot\Delta^2$. *Third*, put this back into (@{TD}):
 
 $$E = T = \frac{L^2}{2I(\Delta)} + \tfrac12\,\mu(\Delta)\,\dot\Delta^2,\qquad \mu(\Delta) = B - \frac{(B + C\cos\Delta)^2}{I(\Delta)} = \frac{AB - C^2\cos^2\Delta}{I(\Delta)}.$$ {#E}
 
 The last step uses $B\,I - (B + Cc)^2 = AB + B^2 + 2BCc - B^2 - 2BCc - C^2c^2 = AB - C^2c^2$. At $\Delta = 0$ this is (@{Tsplit}) again. For the pendulum (@{E}) says: the elbow moves like a ball rolling in a valley. The height of the valley floor is $L^2/2I(\Delta)$, lowest when the pendulum is straight ($I = I_s$) and highest when it is folded ($I = I_f = A + B - 2C$). Whatever energy is left over moves the elbow (Figure @{fig:barrier}).
+
+This is also the reason the table pendulum can never be chaotic. Solve (@{E}) for the elbow's speed: $\dot\Delta = \pm\sqrt{2\,[E - L^2/2I(\Delta)]/\mu(\Delta)}$. With $E$ and $L$ fixed by the strike, the speed of the elbow at every bend is known in advance. The elbow has no choices to make, and two strikes a hair apart roll through almost the same valley with almost the same speed, so they drift apart only steadily, never explosively. The overall direction $\varphi$ then follows from $L$. Chaos needs something that changes the valley while the ball rolls, and that is gravity's torque.
 
 @figure barrier | The elbow's valley on the table, in units of the spin energy $X^2$. The black curve is $L^2/2I(\Delta) \div X^2 = I_s/I(\Delta)$; at the fold it reaches $I_s/I_f = 4$. A strike $55^\circ$ from pure spin carries $3.04\,X^2$: the elbow turns back at $\Delta = \pm 142^\circ$ and swings. A strike $65^\circ$ from pure spin carries $5.60\,X^2$ and folds through, again and again.
 
@@ -338,9 +356,9 @@ For equal rods $I_f = A + B - 2C = \tfrac23\,ml^2$. The check: folded, both rods
 
 $$X^2 + Y^2 > 4X^2\quad\Longleftrightarrow\quad Y^2 > 3X^2\quad\Longleftrightarrow\quad \Big|\frac YX\Big| > \sqrt3\quad\Longleftrightarrow\quad \text{the strike lies more than } 60^\circ \text{ from the spin axis}.$$ {#sixty}
 
-For the pendulum: strikes within $60^\circ$ of pure spin bend the elbow and swing it back; strikes beyond $60^\circ$ fold it through, the tip passing through the pin once per turn. Checked by running the table pendulum at 40 J: strikes at $50^\circ$, $55^\circ$, $58^\circ$ swing back; at $62^\circ$, $65^\circ$, $70^\circ$ they fold through. For other rods the angle is $\arccos\sqrt{I_f/I_s}$; it is exactly $60^\circ$ because, for two equal uniform rods, $I_s = 4I_f$.
+For the pendulum: strikes within $60^\circ$ of pure spin bend the elbow and swing it back; strikes beyond $60^\circ$ fold it through, the tip passing through the pin once per turn. The iris strike $(3.03,\ 4.03)$ of Act I is a close case: its fold and spin energies, 22.81 J and 9.35 J, put it 57.4° from pure spin, just inside the border. On the table its elbow would bend as far as 153° and swing back. Checked by running the table pendulum at 40 J: strikes at $50^\circ$, $55^\circ$, $58^\circ$ swing back; at $62^\circ$, $65^\circ$, $70^\circ$ they fold through. For other rods the angle is $\arccos\sqrt{I_f/I_s}$; it is exactly $60^\circ$ because, for two equal uniform rods, $I_s = 4I_f$.
 
-On the map as struck, the border $K = (p_1 + p_2)^2/2I_f$ becomes, after multiplying by 28, $3p_1^2 - 114\,p_1p_2 + 75\,p_2^2 = 0$, a pair of straight lines through the centre:
+On the map as struck the same border reads $K = (p_1 + p_2)^2/2I_f$. With $1/2I_f = \tfrac34$ and (@{K}) this is $\tfrac67p_1^2 - \tfrac{18}{7}p_1p_2 + \tfrac{24}{7}p_2^2 = \tfrac34(p_1 + p_2)^2$. Multiply by 28: $24p_1^2 - 72p_1p_2 + 96p_2^2 = 21p_1^2 + 42p_1p_2 + 21p_2^2$. Bring everything to one side and divide by 3: $p_1^2 - 38\,p_1p_2 + 25\,p_2^2 = 0$. This is a quadratic equation for the ratio $p_1/p_2$, with the solutions $19 \pm \sqrt{19^2 - 25} = 19 \pm 4\sqrt{21}$. So the border is a pair of straight lines through the centre:
 
 $$p_1 = \big(19 \mp 4\sqrt{21}\big)\,p_2:\qquad p_1 = 0.6697\,p_2\ \ (56.2^\circ \text{ above the } p_1 \text{ axis}),\qquad p_1 = 37.33\,p_2\ \ (1.5^\circ).$$ {#lines}
 
@@ -350,7 +368,7 @@ Both sides of (@{fold}) grow as the square of the strike, so the border depends 
 
 ## Gravity back on: why the lashes are bright {#sec:lashes}
 
-On the border lines the elbow has exactly enough energy to reach the folded position and none to spare: it creeps up to the top of the valley and takes for ever to get there, like a pendulum given exactly enough to stand on its head. Such a borderline motion is called a **separatrix**: it separates swinging back from folding through.
+On the border lines the elbow has exactly enough energy to reach the folded position and none to spare: it creeps up to the top of the valley and takes for ever to get there, like a pendulum given exactly enough to stand on its head. Such a borderline motion is called a **separatrix**: it separates swinging back from folding through. Why for ever? Near the top the valley is a rounded hill, so the energy left for the elbow is proportional to the square of its distance from the top, and its speed is proportional to that distance. A body whose speed is proportional to the distance it still has to go covers half of what is left in equal times: the distance shrinks like $e^{-t/t_0}$ and never reaches zero. A strike a little off the line gets through or turns back, but it lingers near the fold for a time that grows only like the logarithm of how close to the line it was. That lingering is what gives gravity its chance.
 
 Now put the pendulum back on its hook. However hard the strike, gravity's torque (@{Ldot}) changes $L$ a little at every turn, and so moves the top of the valley a little up or down. Far from the border that makes no difference. Near it, the elbow arrives at the fold almost stopped, and there gravity's little push decides whether it goes over or turns back, and decides differently for two strikes a hair apart. The twins part at the first such decision. This is the general rule for a regular system slightly disturbed: chaos appears first in a thin layer around its separatrices. On the map, for strikes above 196 J:
 
