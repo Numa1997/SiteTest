@@ -56,6 +56,10 @@ Task (the user, 25 November 2026): kaggelize the next figure through the NEW eng
   stored step = the page's RK4 rerun 40/40, pixel within the measured gap 40/40 (largest 22 of allowed 30), no page errors.
 - Length film: dispatched 02:07:21 Berlin, GitHub run 46550773953, started 02:11, under a monitor. Expected Kaggle wall about 8 108 s
   (same grid and steps as mass) plus carrying about 800 s.
+- LENGTH FILM DONE: notebook v22, landed 04:44 Berlin 1 December. Checks: energy-forbidden 0, mirror 1.0, GPU vs page RK4 48/48,
+  step halving 1.0, film gap mean 2.0 / p99 26. GPU 8 201 s, Kaggle wall 8 275 s. Flipped share 0.693 / 0.573 / 0.491 at
+  l2/l1 = 0.2 / 1 / 5. The user decided (1 December, about 03:00): publish only when all five films are done.
+- Ring film dispatched about 04:45 Berlin.
 - Then, in this order: (1) GPU hours left; Run workflow double_pendulum_film_smoke with a monitor; read bench and checks.
   (2) Full runs one by one, mass first; if the five together exceed half the GPU hours left, ask with the numbers.
   (3) Page against real data: three-way proof, screenshots; docs (docs/simulations/fig02-double-pendulum.md, kaggle-sims.md row,
