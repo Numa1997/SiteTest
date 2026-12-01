@@ -1,27 +1,28 @@
 {
  "sim": "double_pendulum_film_mass",
- "state": "running",
+ "state": "live_ok",
  "notebook": "numakoudsie/phyein-usul-simulations",
- "run": null,
+ "run": "2026-11-30-v21",
  "version": 21,
  "versions": [
   21
  ],
  "shard": 1,
  "shards": 1,
- "card": "gpu",
+ "card": "Tesla T4",
  "queued_at": "2026-11-30T22:36:56+00:00",
  "started_at": "2026-11-30T22:38:19+00:00",
- "ended_at": null,
+ "ended_at": "2026-12-01T01:06:36+00:00",
  "queue_s": 83,
  "run_s": null,
  "code_commit": "d4a21591ffe102c1365d889bfb02bdbf4a0b2b0b",
- "data_commit": null,
- "bytes_stored": 0,
+ "data_commit": "c6e695be917c9980785634974ab70ffa964ddaeb",
+ "bytes_stored": 256172401,
  "failure": null,
  "expected_s": null,
  "expected_done": null,
  "expected_note": "no benchmark file public/data/sims/bench/double_pendulum_film_mass.json yet",
  "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
- "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page."
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page.",
+ "live_checked": "2026-12-01T01:11:18+00:00"
 }
