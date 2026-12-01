@@ -47,6 +47,9 @@ the flower hunt, the catch (a motor at the top pin brings a chaotic double pendu
 - 1 December 2026: derivation typeset as `notes/fig13/derivation/straightening.pdf`; third film `tools/fig13/gift/derive.html` (48 steps, 444.5 s,
   equations in KaTeX) rendered and sent in chat; films 11 and 12 not on the site until judged.
 
+- 1 December 2026: films 11 (axes.html) and 12 (derive.html) published in the films panel with cards in `#straight`, and the derivation PDF at
+  `simulations/fig13/straightening-derivation.pdf`. Further edits are handed to a Cowork session (branch `fig13-story`), prompted from this chat.
+
 ## Left
 - The arrays behind the fine maps and the stability colouring are not in the repository (Kaggle notebook output, scratch files).
 - The labels under the catch picture are small on a phone (check whether the display session fixed them).
