@@ -48,6 +48,9 @@ phone size; arrows too small to read as arrows; a "first instant" that has alrea
   owns `top`, `parent`, `name`, `status`, `length`, `origin`, `history`, `screen`. If a check times out waiting for `__ready`,
   load the page and print its first `pageerror`.
 - A test clicked before the page had loaded: wait for `__ready`.
+- Typeset formulas measured before every KaTeX font had loaded came out about 7 % too narrow, and wide ones were cut off.
+  Measure each formula when it is shown (`offsetWidth`, which ignores transforms), put it in its own inline-block box, centre
+  the box and shrink the box itself; then check every step at three moments that no formula leaves its panel.
 - A label at a fixed place ended up under an inset window: attach labels to what they name.
 - A caption claim came from looking at a picture; measured, it was different. Measure, then write.
 

@@ -44,6 +44,9 @@ the flower hunt, the catch (a motor at the top pin brings a chaotic double pendu
   linear-map-animation, physics-in-films, double-pendulum-momentum-map, skill-transfer-bundle), each sent as its own .skill, plus a flat
   zip of 49 files built and verified by skill-transfer-bundle/scripts/make_bundle.py.
 
+- 1 December 2026: derivation typeset as `notes/fig13/derivation/straightening.pdf`; third film `tools/fig13/gift/derive.html` (48 steps, 444.5 s,
+  equations in KaTeX) rendered and sent in chat; films 11 and 12 not on the site until judged.
+
 ## Left
 - The arrays behind the fine maps and the stability colouring are not in the repository (Kaggle notebook output, scratch files).
 - The labels under the catch picture are small on a phone (check whether the display session fixed them).

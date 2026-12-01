@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-7287 files, 1009.1 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+7288 files, 1009.1 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -42,7 +42,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [GitHub Actions workflows](#github-actions-workflows) | 4 |
 | [GitHub Actions building blocks used by the workflows](#github-actions-building-blocks-used-by-the-workflows) | 1 |
 | [Documentation](#documentation) | 51 |
-| [Tools](#tools) | 405 |
+| [Tools](#tools) | 406 |
 | [Translation tables](#translation-tables) | 54 |
 | [Agents of the lecture-note review](#agents-of-the-lecture-note-review) | 7 |
 | [Skills: methods written down for Claude sessions in this repository](#skills-methods-written-down-for-claude-sessions-in-this-repository) | 34 |
@@ -5973,7 +5973,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/simulations/fig11-double-inverted-pendulum.md`](simulations/fig11-double-inverted-pendulum.md) | 61.0 kB | Documentation: Project 05 · Balancing Two Rods on a Cart (Fig. 11 from 3 to 4 November 2026). | [fig11-double-inverted-pendulum.md](simulations/fig11-double-inverted-pendulum.md) |
 | [`docs/simulations/fig11-pendulum-control.md`](simulations/fig11-pendulum-control.md) | 28.8 kB | Documentation: Fig. 11 · Double Pendulum under Control (Fig. 11 again since 4 November 2026; a project from 3 to 4 November). | [fig11-pendulum-control.md](simulations/fig11-pendulum-control.md) |
 | [`docs/simulations/fig12-beer-slosh.md`](simulations/fig12-beer-slosh.md) | 88.1 kB | Documentation: Fig. 12 · A Pint of Guinness on a One-Wheel Cart (`public/simulations/beer-slosh.html`, DELETED 18 November 2026). | [fig12-beer-slosh.md](simulations/fig12-beer-slosh.md) |
-| [`docs/simulations/fig13-momentum-spirographs.md`](simulations/fig13-momentum-spirographs.md) | 53.7 kB | Documentation: Fig. 13 · Spirographs in Momentum Space, the Flower Hunt, the dashboard and the films. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`docs/simulations/fig13-momentum-spirographs.md`](simulations/fig13-momentum-spirographs.md) | 54.8 kB | Documentation: Fig. 13 · Spirographs in Momentum Space, the Flower Hunt, the dashboard and the films. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`docs/simulations/fig14-schrodinger-sphere.md`](simulations/fig14-schrodinger-sphere.md) | 32.0 kB | Documentation: Fig. 14 · A Wave Packet Meets a Sphere. | [fig14-schrodinger-sphere.md](simulations/fig14-schrodinger-sphere.md) |
 | [`docs/simulations/fig15-resonant-tunnelling.md`](simulations/fig15-resonant-tunnelling.md) | 16.2 kB | Documentation: Fig. 15 · Resonant Tunnelling (3D). | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
 | [`docs/simulations/fig16-guinness-cart-control.md`](simulations/fig16-guinness-cart-control.md) | 19.0 kB | Documentation: Fig. 16 · A Pint of Guinness on a Cart Built to Carry It. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
@@ -6068,6 +6068,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/fig13/gift/calligraphy.py`](../tools/fig13/gift/calligraphy.py) | 2.5 kB | Fig. 13 gift: outlines of Arabic words, shaped by HarfBuzz, flattened by fontTools. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/catch.html`](../tools/fig13/gift/catch.html) | 34.0 kB | Fig. 13 film source (phone first): catching the butterfly with a motor at the top pin, from chaos; the motion is computed live by pendulum.js. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/construction.html`](../tools/fig13/gift/construction.html) | 21.5 kB | Fig. 13 film source (phone first): the construction by ruler of a wheel and of the butterfly from h(t) and x(t), the two time axes joined by a mitre. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/gift/derive.html`](../tools/fig13/gift/derive.html) | 44.7 kB | Fig. 13 film "The eye, derived step by step" (1080 x 1920): the derivation of the momentum map and its straightening in 48 steps, with typeset equations. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/dive.html`](../tools/fig13/gift/dive.html) | 20.0 kB | Fig. 13 film source (from a kick to a butterfly, phone first); render.cjs writes its frames. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/dive/.gitignore`](../tools/fig13/gift/dive/.gitignore) | 9 B | Keeps dive.bin (regenerated by dive_data.py) out of the repository. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/dive/dive.json`](../tools/fig13/gift/dive/dive.json) | 36.6 kB | The dive film's grid of kicks and the butterfly's momenta, written by dive_data.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -6150,7 +6151,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/i18n/ingest.py`](../tools/i18n/ingest.py) | 1.9 kB | Stores checked translations made outside the tables (page pieces, script strings, walkthrough prose). | [i18n.md](i18n.md) |
 | [`tools/i18n/package.json`](../tools/i18n/package.json) | 285 B | The parser wrap.cjs needs (acorn); npm install --prefix tools/i18n. | [i18n.md](i18n.md) |
 | [`tools/i18n/wrap.cjs`](../tools/i18n/wrap.cjs) | 3.7 kB | Wraps the reader-visible strings of a page's scripts in _t(), with a JavaScript parser (acorn). | [i18n.md](i18n.md) |
-| [`tools/inventory.py`](../tools/inventory.py) | 154.4 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
+| [`tools/inventory.py`](../tools/inventory.py) | 154.6 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
 | [`tools/kaggle/figures/build.py`](../tools/kaggle/figures/build.py) | 10.3 kB | One Kaggle notebook per figure: writes each figure notebook (every job of the figure in one table, JOB = check verifies the figure dataset, any job name reruns it with the stored code at its pinned commit) and its kernel-metadata.json. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb) | 7.0 kB | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json) | 421 B | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
@@ -6484,7 +6485,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`.claude/skills/explainer-film/scripts/check_film.cjs`](../.claude/skills/explainer-film/scripts/check_film.cjs) | 2.3 kB | Skill explainer-film: scripts/check_film.cjs (a method written down for Claude sessions; the family of explainer-film, see its SKILL.md). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`.claude/skills/explainer-film/scripts/contact_sheet.py`](../.claude/skills/explainer-film/scripts/contact_sheet.py) | 1.0 kB | Skill explainer-film: scripts/contact_sheet.py (a method written down for Claude sessions; the family of explainer-film, see its SKILL.md). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`.claude/skills/explainer-film/scripts/render_film.cjs`](../.claude/skills/explainer-film/scripts/render_film.cjs) | 2.5 kB | Skill explainer-film: scripts/render_film.cjs (a method written down for Claude sessions; the family of explainer-film, see its SKILL.md). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`.claude/skills/film-check-and-render/SKILL.md`](../.claude/skills/film-check-and-render/SKILL.md) | 3.9 kB | Skill film-check-and-render: SKILL.md (a method written down for Claude sessions; the family of explainer-film, see its SKILL.md). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`.claude/skills/film-check-and-render/SKILL.md`](../.claude/skills/film-check-and-render/SKILL.md) | 4.2 kB | Skill film-check-and-render: SKILL.md (a method written down for Claude sessions; the family of explainer-film, see its SKILL.md). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`.claude/skills/film-check-and-render/scripts/check_film.cjs`](../.claude/skills/film-check-and-render/scripts/check_film.cjs) | 2.3 kB | Skill film-check-and-render: scripts/check_film.cjs (a method written down for Claude sessions; the family of explainer-film, see its SKILL.md). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`.claude/skills/film-check-and-render/scripts/contact_sheet.py`](../.claude/skills/film-check-and-render/scripts/contact_sheet.py) | 1.0 kB | Skill film-check-and-render: scripts/contact_sheet.py (a method written down for Claude sessions; the family of explainer-film, see its SKILL.md). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`.claude/skills/film-check-and-render/scripts/render_film.cjs`](../.claude/skills/film-check-and-render/scripts/render_film.cjs) | 2.5 kB | Skill film-check-and-render: scripts/render_film.cjs (a method written down for Claude sessions; the family of explainer-film, see its SKILL.md). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -7447,7 +7448,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/derivation/straightening.md`](../notes/fig13/derivation/straightening.md) | 20.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/derivation/straightening.pdf`](../notes/fig13/derivation/straightening.pdf) | 8.69 MB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/sheet-display-state.md`](../notes/fig13/sheet-display-state.md) | 5.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/state.md`](../notes/fig13/state.md) | 5.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/state.md`](../notes/fig13/state.md) | 5.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig14/band_test.cjs`](../notes/fig14/band_test.cjs) | 1.7 kB | Fig. 14: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig14/check.md`](../notes/fig14/check.md) | 32.9 kB | Fig. 14: the derivation checker's table of equations and numbers. | [notes.md](notes.md) |
 
