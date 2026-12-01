@@ -165,7 +165,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/simulations/guinness-cart-control.html`](../public/simulations/guinness-cart-control.html) | 81.3 kB | Fig. 16 · A Pint of Guinness on a Cart Built to Carry It: the simulation, its data panel, walkthrough and lecture note. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
 | [`public/simulations/guinness-kaggle.html`](../public/simulations/guinness-kaggle.html) | 297.1 kB | Fig. 12 · A Pint of Guinness on a One-Wheel Cart: the simulation, its data panel, walkthrough and lecture note. | [fig12-guinness-kaggle.md](simulations/fig12-guinness-kaggle.md) |
 | [`public/simulations/living-scenes.html`](../public/simulations/living-scenes.html) | 101.7 kB | Fig. 17 · Living Scenes: the thirteen scenes of bg-scenes.js one at a time, their knobs and stored readouts, and the lecture note (section 2: the spinners). | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
-| [`public/simulations/momentum-spirographs.html`](../public/simulations/momentum-spirographs.html) | 383.3 kB | Fig. 13 · Spirographs in Momentum Space: a live grid of double pendulums, each kicked with the (p1, p2) of its cell, drawn as long exposures over the chaos map. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`public/simulations/momentum-spirographs.html`](../public/simulations/momentum-spirographs.html) | 386.0 kB | Fig. 13 · Spirographs in Momentum Space: a live grid of double pendulums, each kicked with the (p1, p2) of its cell, drawn as long exposures over the chaos map. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/pendulum-control.html`](../public/simulations/pendulum-control.html) | 208.3 kB | Fig. 11 · Double Pendulum under Control: the simulation, its data panel, walkthrough and lecture note. | [fig11-pendulum-control.md](simulations/fig11-pendulum-control.md) |
 | [`public/simulations/phasor-sums.html`](../public/simulations/phasor-sums.html) | 273.4 kB | Fig. 7 · Phasor Sums: the simulation, its data panel, walkthrough and lecture note. | [fig07-phasor-sums.md](simulations/fig07-phasor-sums.md) |
 | [`public/simulations/resonant-tunnelling.html`](../public/simulations/resonant-tunnelling.html) | 71.9 kB | Fig. 15 · Resonant Tunnelling: the simulation, its data panel, walkthrough and lecture note. | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
@@ -7459,7 +7459,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`notes/fig13/cowork-state.md`](../notes/fig13/cowork-state.md) | 8.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/cowork-state.md`](../notes/fig13/cowork-state.md) | 8.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/derivation/.gitignore`](../notes/fig13/derivation/.gitignore) | 19 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/derivation/build.cjs`](../notes/fig13/derivation/build.cjs) | 9.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/derivation/figs/angles.svg`](../notes/fig13/derivation/figs/angles.svg) | 7.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
