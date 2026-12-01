@@ -34,6 +34,8 @@ Project facts (layout, where the site runs, boundaries) are in AGENTS.md.
 ## Talk plainly
 - Short sentences, everyday words. Physics pictures where they help; formulas only when asked.
 - When wrong, say so in one line and fix it. No grovelling, no excuses, no walls of text.
+- Never give Numa a time in UTC. Use his local time, and ask him once for his time zone if you do not know it. Log files may keep
+  UTC inside the repository; what is said to him may not. (Numa, 1 December 2026.)
 
 ## The live site comes from the repository (since 20 October 2026)
 - The thing Numa looks at is Phyein Usul, <https://phyeinusul.com>, built from this repository's `main` and served by Cloudflare.
