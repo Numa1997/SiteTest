@@ -1,0 +1,201 @@
+{
+ "Omega": 30.0,
+ "dt": 0.000767,
+ "steps": 1000,
+ "V_p_m3": 1.0,
+ "max_s_rot_Pa": 1.3504042328804644e-07,
+ "E_plastic_rot_J_per_m3": 0.0,
+ "first_yield_step": null,
+ "tau_y": 5.4149999999999965,
+ "predicted_s_increment_per_step_Pa": 0.05087803351894204,
+ "rows": [
+  {
+   "step": 1,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 2,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 3,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 50,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 100,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 150,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 200,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 250,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 300,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 350,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 400,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 450,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 500,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 550,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 600,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 650,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 700,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 750,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 800,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 850,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 900,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 950,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  },
+  {
+   "step": 1000,
+   "s": 1.3504042328804644e-07,
+   "yielded": false,
+   "gp": 0.0,
+   "E_plastic_cum": 0.0,
+   "det": 1.0
+  }
+ ],
+ "pass_marks": {
+  "max_s_rot_lt_0p05_tau_y": true,
+  "E_plastic_rot_eq_0": true
+ }
+}

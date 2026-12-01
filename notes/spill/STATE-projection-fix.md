@@ -586,3 +586,6 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
 - Marks fixed before the run (3 mm slosh, window 0.2-1.0 s), the same as for the 30 Nov test: ident bit for bit with the flags off;
   rot max_s < 0.27 Pa, E_plastic_rot 0; energy: abs(sinks / -dE_mech - 1) < 0.25 and sinks <= 1.02 (-dE_mech). Also reported raw:
   dE_grav_proj (Neon's claim: <= 0 with the fix). Decision: energy passes -> 4.5 on GPU at 1.5 mm; fails -> stop and report.
+- 1 Dec 00:44:53-00:45:59 UTC: smoke v8 (Kaggle CPU, af1747b, EVPFIX=mass). rot 0 Pa PASS. WARNING (Fact, first 5 steps from rest): KE 1.86e-7 J at
+  step 1 and 6.85e-7 J at step 2, against 1.16e-8 and 3.63e-8 J with the old projection (16-19 x); PE falls 7.1e-6 J in 5 steps (old 9.4e-7).
+  Inference: ghost-fluid t = 1 and the M_f weights break the hydrostatic balance at rest. Full run launched anyway (CPU, free) for the numbers.
