@@ -260,7 +260,7 @@ def fig_table():
 def fig_tie():
     W, H = 800, 360
     b = ''
-    cases = (((0, 1), 'push on the lower rod only', 'p = (0, 1)'), ((1, 0), 'push on the upper rod only', 'p = (1, 0)'),
+    cases = (((0, 1), 'twist of the lower rod only', 'p = (0, 1)'), ((1, 0), 'push on the upper rod only', 'p = (1, 0)'),
              ((1.5, 1), 'upper rod pushed 1.5 times as hard', 'p = (1.5, 1)'))
     for k, ((a1, a2), title, plab) in enumerate(cases):
         px, py, s = 120 + 270 * k, 60, 105

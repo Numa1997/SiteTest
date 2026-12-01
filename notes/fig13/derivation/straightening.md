@@ -188,19 +188,19 @@ It is **not** allowed for the iris, where the strike's energy and gravity's are 
 
 Carry a child on your shoulders and let someone push the child forward by the back: your shoulders are pulled forward, but the child's legs, pressed against your chest, swing back. Two bodies joined at one point cannot be pushed separately. The double pendulum is joined at the elbow, and on the table we can see it plainly.
 
-Push only the lower rod, so that the strike gives $\mathbf p = (0,\ 1)\ \text{kg}\,\text{m}^2/\text{s}$. By (@{M0}) the rods start with
+Twist only the lower rod, so that the strike gives $\mathbf p = (0,\ 1)\ \text{kg}\,\text{m}^2/\text{s}$. Such a strike is a pure twist, two equal and opposite blows on the lower rod close together: it turns the rod without pushing it as a whole, so it acts on $\theta_2$ alone. (A single blow on the lower rod would also push the elbow, and so act on $\theta_1$ too.) By (@{M0}) the rods start with
 
 $$\dot{\boldsymbol\theta} = M_0^{-1}\begin{pmatrix}0\\1\end{pmatrix} = \begin{pmatrix} -C/(AB - C^2)\\ A/(AB - C^2)\end{pmatrix} = \begin{pmatrix} -18/7\\ 48/7\end{pmatrix} = \begin{pmatrix} -2.57\\ 6.86\end{pmatrix}\ \text{rad/s}.$$ {#tieeq}
 
-For the pendulum this means: the upper rod, which nobody touched, starts to turn *backwards*. The elbow moves back at $l\dot\theta_1 = 2.57\ \text{m/s}$ while the tip moves forward at $l(\dot\theta_1 + \dot\theta_2) = 4.29\ \text{m/s}$ (Figure @{fig:tie}). Somewhere between the two a point of the lower rod stands still for an instant: at the depth $d$ below the elbow where $l\dot\theta_1 + d\,\dot\theta_2 = 0$, that is $d = \tfrac{18}{48}\,l = \tfrac38\,l$. The struck lower rod turns about that point, as a pencil flicked at one end turns about a point inside itself; so its upper end swings back and takes the elbow with it. The minus sign in (@{tieeq}) is $-C$: no tie, no kick.
+For the pendulum this means: the upper rod, which nobody touched, starts to turn *backwards*. The elbow moves back at $l\dot\theta_1 = 2.57\ \text{m/s}$ while the tip moves forward at $l(\dot\theta_1 + \dot\theta_2) = 4.29\ \text{m/s}$ (Figure @{fig:tie}). Somewhere between the two a point of the lower rod stands still for an instant: at the depth $d$ below the elbow where $l\dot\theta_1 + d\,\dot\theta_2 = 0$, that is $d = \tfrac{18}{48}\,l = \tfrac38\,l$. The twisted lower rod turns about that point, as a pencil spun between two fingers turns about a point inside itself; so its upper end swings back and takes the elbow with it. The minus sign in (@{tieeq}) is $-C$: no tie, no kick.
 
-The same happens the other way. Push only the upper rod, $\mathbf p = (1,\ 0)$: $\dot{\boldsymbol\theta} = (12/7,\ -18/7) = (1.71,\ -2.57)\ \text{rad/s}$, and now the lower rod turns backwards. To keep the upper rod still at the first instant, the upper rod must be pushed as well, in exactly the proportion that cancels the kick: setting the first row of $M_0^{-1}\mathbf p$ to zero,
+The same happens the other way. Push only the upper rod (a blow on it gives $J_2 = 0$, since turning $\theta_2$ does not move any point of the upper rod), $\mathbf p = (1,\ 0)$: $\dot{\boldsymbol\theta} = (12/7,\ -18/7) = (1.71,\ -2.57)\ \text{rad/s}$, and now the lower rod turns backwards. To keep the upper rod still at the first instant, the upper rod must be pushed as well, in exactly the proportion that cancels the kick: setting the first row of $M_0^{-1}\mathbf p$ to zero,
 
 $$B\,p_1 - C\,p_2 = 0\qquad\Longleftrightarrow\qquad p_1 = \frac CB\,p_2 = \frac32\,p_2.$$ {#still}
 
 For the pendulum: a strike $(1.5,\ 1)$ leaves the upper rod still and sets the lower rod turning alone at 3 rad/s. The number $C/B = 3/2$ will come back as the shear of Section @{sec:moves}.
 
-@figure tie | The tie, on the table, just after three strikes on the straight pendulum. Blue arrows: the horizontal velocities of the elbow and the tip. Left: a push on the lower rod alone moves the elbow backwards. Middle: a push on the upper rod alone moves the tip backwards. Right: with the upper rod pushed 1.5 times as hard, the elbow stays still at the first instant.
+@figure tie | The tie, on the table, just after three strikes on the straight pendulum. Blue arrows: the horizontal velocities of the elbow and the tip. Left: a twist of the lower rod alone moves the elbow backwards. Middle: a push on the upper rod alone moves the tip backwards. Right: with the upper rod pushed 1.5 times as hard, the elbow stays still at the first instant.
 
 ## The lean, measured {#sec:lean}
 
@@ -210,7 +210,7 @@ $$\begin{gathered} G = \begin{pmatrix} \tfrac67 & -\tfrac97\\[2pt] -\tfrac97 & \
 
 For the pendulum: along the direction $22.5^\circ$ above the $p_1$ axis a strike carries the least energy for its size, so there the pendulum can be struck hardest and still stay in the pupil. That is why the eye is long and leans by $22.5^\circ$ (Figure @{fig:ellipses}).
 
-There is a sharper way to say the same thing, and it needs only three numbers. Let the energy a strike carries be the square of its "length". The unit push on the upper rod, $(1, 0)$, carries $K = \tfrac67\ \text{J}$, so its length is $a = \sqrt{6/7}$. The unit push on the lower rod, $(0, 1)$, carries $\tfrac{24}{7}\ \text{J}$: $b = \sqrt{24/7}$, twice as long. Both pushes together, $(1, 1)$, carry $\tfrac67 - \tfrac{18}{7} + \tfrac{24}{7} = \tfrac{12}{7}\ \text{J}$, which is *less* than the two alone would add up to. For two arrows of lengths $a$ and $b$ at an angle $\alpha$, the square of their sum is $a^2 + b^2 + 2ab\cos\alpha$ (the law of cosines). So $2ab\cos\alpha = \tfrac{12}{7} - \tfrac{30}{7} = -\tfrac{18}{7}$, which is twice the mixed coefficient $G_{12}$, and
+There is a sharper way to say the same thing, and it needs only three numbers. Let the energy a strike carries be the square of its "length". The unit push on the upper rod, $(1, 0)$, carries $K = \tfrac67\ \text{J}$, so its length is $a = \sqrt{6/7}$. The unit twist of the lower rod, $(0, 1)$, carries $\tfrac{24}{7}\ \text{J}$: $b = \sqrt{24/7}$, twice as long. Both pushes together, $(1, 1)$, carry $\tfrac67 - \tfrac{18}{7} + \tfrac{24}{7} = \tfrac{12}{7}\ \text{J}$, which is *less* than the two alone would add up to. For two arrows of lengths $a$ and $b$ at an angle $\alpha$, the square of their sum is $a^2 + b^2 + 2ab\cos\alpha$ (the law of cosines). So $2ab\cos\alpha = \tfrac{12}{7} - \tfrac{30}{7} = -\tfrac{18}{7}$, which is twice the mixed coefficient $G_{12}$, and
 
 $$\cos\alpha = \frac{G_{12}}{\sqrt{G_{11}\,G_{22}}} = \frac{-C}{\sqrt{AB}} = -\frac34\quad\Rightarrow\quad \alpha = 138.6^\circ.$$ {#alpha}
 
@@ -218,7 +218,7 @@ For the pendulum: by energy, the two pushes are more than half opposed, because 
 
 @figure ellipses | Left: the curves $K = 9.8,\ 29.4,\ 39.2\ \text{J}$ of (@{K}) on the map's axes. Their long axes lean by $22.5^\circ$. Dotted: the spin and fold directions of Section @{sec:angles}. Right: the two unit pushes drawn so that the square of each length is the energy it carries, and the angle between them is the angle measured by energy, $138.6^\circ$.
 
-@box Key result: the lean | The eye leans because of the tie $C$: a push on one rod drives the other backwards, the strike energy has the cross term $-2C\,p_1p_2$, and measured by energy the two momentum axes stand at $138.6^\circ$, not $90^\circ$.
+@box Key result: the lean | The eye leans because of the tie $C$: a push or twist on one rod drives the other backwards, the strike energy has the cross term $-2C\,p_1p_2$, and measured by energy the two momentum axes stand at $138.6^\circ$, not $90^\circ$.
 
 ## The same pendulum, described by other angles {#sec:angles}
 
@@ -395,7 +395,7 @@ That completes the eye: the **pupil** is where no rod can go over the top; the *
 
 **2. Where gravity is.** Not in the place of a point, nor in the shape of the curves of equal strike energy (@{K}): the strike is over before gravity acts, and on the hanging pendulum gravity adds the same $-19.6\ \text{J}$ to every point. Gravity is in the thresholds 9.8, 29.4 and 39.2 J (@{thr}) that make pupil and iris, and in the torque (@{Ldot}) that drives the motion after the strike and so decides every colour. Without it the motion would be regular everywhere.
 
-**3. Why the eye leans.** The tie $C = \tfrac12 ml^2$ between the rods. A push on the lower rod alone turns the upper rod backwards (@{tieeq}); the strike energy gets the cross term $-2C\,p_1p_2$; the curves of equal energy tilt by $22.5^\circ$ (@{tilt}); measured by energy, the two momentum axes stand at $138.6^\circ$ (@{alpha}).
+**3. Why the eye leans.** The tie $C = \tfrac12 ml^2$ between the rods. A twist of the lower rod alone turns the upper rod backwards (@{tieeq}); the strike energy gets the cross term $-2C\,p_1p_2$; the curves of equal energy tilt by $22.5^\circ$ (@{tilt}); measured by energy, the two momentum axes stand at $138.6^\circ$ (@{alpha}).
 
 **4. The transformation.** $\mathcal T$ of (@{Tmat}) is the momentum map of the same pendulum described by the angles $\varphi = (11\theta_1 + 5\theta_2)/16$ and $\Delta = \theta_2 - \theta_1$, each momentum divided by $\sqrt{2\times\text{its inertia}}$ (@{pnew}), (@{XY}). It can be undone because a change of angles can be undone ($\det T = 3/\sqrt7$, (@{detT})). It is this one, among all that make the ellipses circles, because its axes are motions of the real pendulum: pure spin and pure fold. Shear, stretch and turn (@{QDS}) are one way to animate it; the shear $3/2 = C/B$ is the tie measured.
 
