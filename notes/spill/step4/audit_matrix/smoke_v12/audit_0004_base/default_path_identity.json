@@ -1,0 +1,41 @@
+{
+ "audit_on_motion_identical": {
+  "xp": false,
+  "vp": false,
+  "C": false,
+  "be": false,
+  "act": true,
+  "p": false,
+  "wh": true
+ },
+ "steps": 3,
+ "dx": 0.0015,
+ "old_sha256_of_file": "e6b3d00f40ed299b63e5e2eaec872a86c9f23791e79c49b9ae421e193438c376",
+ "keys": {
+  "C": false,
+  "act": true,
+  "be": false,
+  "bptr": true,
+  "bv": true,
+  "bvol": true,
+  "bx": true,
+  "efoam": true,
+  "eskin": true,
+  "ewall": false,
+  "fly": true,
+  "foam0": true,
+  "foam_spill": true,
+  "hf": true,
+  "is_head": true,
+  "landed": true,
+  "p": false,
+  "pmass": true,
+  "pvol": true,
+  "stuck": true,
+  "vp": false,
+  "wh": true,
+  "xp": false
+ },
+ "all_identical": false,
+ "extra_keys_new": []
+}

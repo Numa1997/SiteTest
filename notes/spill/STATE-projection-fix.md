@@ -638,3 +638,11 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
   M6 base run: default path bit for bit identical to 5acb718 (ident).
   Half-step prediction as fixed above. Decision: the cheapest combination passing M1-M5 goes to test 4.5 at 1.5 mm on GPU (all 4.5 marks, f_d and zeta
   included); if none passes, stop and report the table.
+- 1 Dec 02:37:34-02:45:13 UTC: smoke v12 on GPU (688537a, cuda:0, 8 combinations x 5 steps, started in 13 s). Outputs notes/spill/step4/audit_matrix/smoke_v12/.
+  Rest marks M3 (KE step 1 <= 2.5e-8, step 2 <= 8e-8, PE drop <= 2e-6): base 1.16e-8 / 3.63e-8 / 1.27e-6 PASS; hw the same PASS; mass 1.00e-8 / 3.07e-8 /
+  1.19e-6 PASS; kick PASS; mass_kick PASS; extrap 5.11e-8 / 1.61e-7 / 5.02e-6 FAIL; all 4.82e-8 / 1.51e-7 / 5.02e-6 FAIL.
+  Fact: extrap_mass breaks rest (4 x the kinetic energy, 4 x the PE drop): faces with mass outside the liquid mask keep gravity's kick with no pressure.
+  ident on GPU: "not identical" (C, be, ewall, p, vp, xp differ between 5acb718 and the current default path). Not decided what it means: scatter-adds on
+  CUDA are not deterministic in order; the same check on CPU is deterministic. A CPU ident at this commit runs after the matrix.
+  The CPU run v11 (mass only) was superseded by these GPU versions; its outputs were not kept (the matrix repeats that case).
+- 1 Dec 02:45:48 UTC: full matrix v13 launched on GPU (8 runs at 3 mm to 1.0 s).
