@@ -249,7 +249,7 @@ axes are two range labels instead of a number per cell.
   one resets the pendulum to equal rods under g = 9.8, goes to the strike and shows ±1 kg·m²/s of p₂ around it. The small picture of
   the pinned pendulum has three views: **Tip path** (as before), **Angles** (θ₂ against θ₁, both wrapped, kept since pinning, on its own
   canvas so only new path is drawn) and **Section** (one dot at (θ₂, p₂) each time θ₁ passes a multiple of 2π; a backward pass is drawn
-  mirrored; up to 8 000 dots). The note's section 9 explains all three. Measured in headless Chromium at 1400 x 900 and 390 x 844: all
+  mirrored; up to 8 000 dots). The note's section 11 explains all three. Measured in headless Chromium at 1400 x 900 and 390 x 844: all
   14 atlas strikes land on their value to 1e-15 and their state returns after one period to within 0.03 (the step is 1/4500 s); a closed
   curve gives 1 to 7 separate dots after five periods, a chaotic strike (3.56, −2.00, map value 0.83) scatters 44 dots in 60 s; zooming
   keeps the pinned strike exactly; the map canvas agrees with `mapValue` at 762 of 763 random points of a zoomed window. A change of

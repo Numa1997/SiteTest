@@ -75,13 +75,18 @@ what it means for the pendulum.
   three energies and the law of cosines, multiplied out mu, explained the hammer's and motor's impulses, added the iris strike as a
   close case (57.4 degrees from spin, turns back at 153 degrees), removed one false sentence (a long gentle push is not a strike).
   The same two passes are still to be applied to the page text, the note section and the film captions.
-- Running in the background: the physics-teacher agent adding section(s) `#n-straight` (and maybe `#n-sixty`) to
-  `tools/fig13/fig13_note.html` (plan in `notes/fig13/plan.md`). When it reports: run `python3 tools/fig13/build_page.py`, fix the
-  page's links to note sections, test at 390/1440, run checker + referee on the note, merge, check live.
+- 1 Dec: the physics-teacher agent finished: Part I of the page's note (`tools/fig13/fig13_note.html`) has two new sections,
+  `#n-straight` (7, "Why the eye leans, and how to read it straight", equations (10)-(28)) and `#n-sixty` (8, "The streaks at 60
+  degrees from pure spin", (29)-(33), Figure 8.1), with `#n-eye` and `#n-x` reworked; equations (1)-(9) kept their numbers; Delta is
+  now theta2 - theta1 in equation (3). Plan in `notes/fig13/plan.md`. Shifted references fixed by this session (butterfly_note.html
+  "section 27", doc "section 11"). Page rebuilt (38 sections, 61 equations), tested at 390/1440 (0 KaTeX errors, no overflow).
+  Not yet done on the note: derivation-checker and referee; Dullin is not in its sources (the agent could not fetch the PDF).
+- Commits: author identity is set in this clone's git config from the previous commit (a privacy plugin refuses commands that spell
+  out the address).
 
 ## Left
 
-2b. The lecture-note section (see above).
+2b. Run derivation-checker and referee on the note sections 7 and 8; apply the two writing passes to the page text and the note.
 3. Build films A, B, C, D from the storyboards (template and checks of `.claude/skills/explainer-film`), compute the numbers marked
    "to compute", contact sheets, render MP4s, send them. On the site only after the user's verdict; then renumber the films panel
    (`film_page.py`, `publish_films.py`, posters) and replace cards 10, 11, 12.
