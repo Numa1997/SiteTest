@@ -1,6 +1,6 @@
 {
  "sim": "double_pendulum_film_ring",
- "state": "saved",
+ "state": "live_ok",
  "notebook": "numakoudsie/phyein-usul-simulations",
  "run": "2026-12-01-v23",
  "version": 23,
@@ -23,5 +23,6 @@
  "expected_done": null,
  "expected_note": "no benchmark file public/data/sims/bench/double_pendulum_film_ring.json yet",
  "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
- "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page."
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page.",
+ "live_checked": "2026-12-01T06:24:16+00:00"
 }
