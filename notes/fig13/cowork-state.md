@@ -84,12 +84,39 @@ what it means for the pendulum.
 - Commits: author identity is set in this clone's git config from the previous commit (a privacy plugin refuses commands that spell
   out the address).
 
+- 1 Dec (05:22, user: "please do"): two writing passes applied to the page text of Acts I to III (live). Checker and referee ran on
+  the note's sections 5 to 8 (`notes/fig13/check-note.md`: 92 of 95 rows verified; `referee-note.md`). Corrected: eq. (33) inequality,
+  the 38 ring cells (six fold through with gravity on), Example 5.1, question heading, and everywhere "push on the lower rod alone"
+  became "twist" (p = (0, 1) is a couple on the lower rod; a single blow there also acts on theta1). Still open from the referee on the
+  note: symbols with two meanings in section 7 (a, Q, I), star marks, figures for sections 5 to 7, skipped algebra before (9),
+  equation breaks at 760 px, the fold band's equation count.
+- 1 Dec: four films built in `tools/fig13/gift/`, each with its own checks passing and stills looked at: `act1.html` "What the map is"
+  (130.5 s, 15 scenes, from eye.html's engine), `act2.html` "Why it leans" (133 s, 15 scenes, from axes.html), `act3.html` "Why 60
+  degrees" (111 s, 12 scenes, from axes.html), `derive2.html` "The eye, derived" (558 s, 61 steps in 7 chapters, from derive.html).
+  Rendered with `.claude/skills/explainer-film/scripts/render_film.cjs` (server at the repository root on port 8766); MP4s sent in
+  chat. NOT on the site: eye.html, axes.html, derive.html stay films 10, 11, 12 until the user's verdict.
+
 ## Left
 
-2b. Run derivation-checker and referee on the note sections 7 and 8; apply the two writing passes to the page text and the note.
-3. Build films A, B, C, D from the storyboards (template and checks of `.claude/skills/explainer-film`), compute the numbers marked
-   "to compute", contact sheets, render MP4s, send them. On the site only after the user's verdict; then renumber the films panel
-   (`film_page.py`, `publish_films.py`, posters) and replace cards 10, 11, 12.
-4. Rework of the remaining previous-session pieces the user listed: `spin_fold_check.wl`, `families_ground.py`, the "same twelve
-   strikes" figure (now `derivation_figs.py` fig_twelve), pictures of `spin_fold.py`; skills (.skill files via skill-transfer-bundle);
-   `notes/fig13/state.md`; final live check.
+3b. After the user's verdict on the four films: publish (`publish_films.py`, `film_page.py`: replace films 10, 11, 12 by A, B, C, D,
+    renumber, new posters `public/images/fig13/films/`), replace the film cards in `#eye`, `#straight`, `#sixty`, remove the replaced
+    published pages, update docs.
+4. The referee's open points on the note (above). Remaining previous-session pieces: `spin_fold_check.wl` (add phi, Delta and the
+   striking machine), `families_ground.py`, pictures of `spin_fold.py`; skills (film-storyboard with the three-act example,
+   double-pendulum-momentum-map with the new facts; hand over as .skill files via skill-transfer-bundle); `notes/fig13/state.md`;
+   final live check.
+
+## Rules
+
+- Build when the request is clear; talk plainly; SI units; no question-and-answer format on the site.
+- House design only: Instrument Serif titles, IBM Plex Sans text, IBM Plex Mono labels; notes in Latin Modern and KaTeX.
+- Read primary sources whole; measure, never estimate; use the checked numbers of `double-pendulum-momentum-map`.
+- A display only reads stored values. Nothing on a figure reacts to the pointer merely crossing it.
+- Test in a real browser at 390 px and 1440 px. When finished and tested, merge to `main` and verify the live site.
+  Films go on the site only after the user has watched them.
+- A change is not done until the docs describe it; run `python3 tools/inventory.py`, `npm run build`.
+- Never merge `fig13-study-bundle`. No file over 24 MB under `public/`. No keys or secrets in the repository.
+  No description of the user as a person in any file.
+- Writing: the user asked for the skills phyein-usul-physics-content, unslop and feynman-technique, two passes over everything,
+  every complicated step taken apart, more depth.
+- Keep this file current, commit and push it at every step.

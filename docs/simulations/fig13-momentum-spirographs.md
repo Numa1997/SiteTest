@@ -79,7 +79,15 @@ upright map (5), and why 60° (6). The same story is told in four places, kept i
   all four corrected) and `referee` (`notes/fig13/referee.md`; its faults corrected: unresolved reference in display maths, keys used
   twice, equation numbers over formulas, Figure 6 arrows, symbols with two meanings, a question as a heading, the striking machine's
   formulas written for symbols, a section on method and limits, links in the sources).
-- **The films** and **the note on the page**: see `notes/fig13/cowork-state.md` for their state.
+- **The note on the page**: Part I gained section 7 "Why the eye leans, and how to read it straight" (`#n-straight`, equations
+  (10) to (28)) and section 8 "The streaks at 60° from pure spin" (`#n-sixty`, (29) to (33), Figure 8.1); checked in
+  `notes/fig13/check-note.md` and `referee-note.md`.
+- **Four films, made 1 December 2026, awaiting a verdict and not on the site** (storyboards: `notes/fig13/storyboards.md`):
+  `tools/fig13/gift/act1.html` "What the map is" (130.5 s), `act2.html` "Why it leans" (133 s), `act3.html` "Why 60°" (111 s), each
+  opening with a 10 s recap, and `derive2.html` "The eye, derived" (558 s, 61 steps in seven chapters, one per question, each opening
+  with a card). Each carries its own checks (`FILM.checks()`): energies, twins parting or staying on the hook and on the table,
+  p₁ + p₂ fixed on the table, the 1 ms bound, 138.6°, the hammer and motor strikes, the turn-back at 142°, the border stalling at the
+  fold, and a reading time for every caption. They are to replace films 10, 11 and 12.
 
 ## Tools (tools/fig13/)
 | `kaggle_fractal.py`, `render_fractal.py` | The chaos map fine and deep, on Kaggle GPUs: the measure of `chaos_map.py` (twin 1e-4 rad, RK4 h = 0.05/120 s, capped distance, 64-bit) in numba-CUDA, checked in the run against the same code on the processor (largest difference 8.75e-11 on 4096 strikes). Run 26 November 2026, private notebook `numakoudsie/fig-13-chaos-fractal-fine-and-deep`, two Tesla T4, 2.58e8 pendulum steps a second, 2 h 24 min: the whole sheet 3840 × 2160 (6.67 s watch, 512 s; chaotic share 5.5 %, as the 1280 × 720 map), six nested zooms of 1920 × 1080 with a 26.67 s watch, each 8 times smaller and centred on the most mixed spot of the last (widths 8 to 1/4096 kg·m²/s, magnification up to 32,768; chaotic share 47, 51, 48, 49, 47, 46 %: the boundary stays mixed at every scale), and the eye 3840 × 2160 (|p₁| ≤ 14.4, |p₂| ≤ 8.1, 26.67 s watch, 37 % chaotic). `render_fractal.py FOLDER` paints the downloaded arrays. The arrays (113 MB) are not in the repository. |
