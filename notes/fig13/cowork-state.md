@@ -44,11 +44,25 @@ what it means for the pendulum.
   φ = (11θ₁ + 5θ₂)/16 and Δ = θ₂ − θ₁ makes the mass matrix at the hanging position diag(8/3, 7/96); their momenta are
   p_φ = p₁ + p₂ and p_Δ = (11p₂ − 5p₁)/16; dividing by √(2·8/3) and √(2·7/96) gives exactly T. An elbow-motor kick
   (−J, +J) has X = 0 (pure fold); a horizontal blow on the straight hanging pendulum is pure spin when struck 16/11 m below the pin.
-- 1 Dec: outline sent to the user; waiting for the go-ahead.
+- 1 Dec: outline sent; the user's go-ahead (03:50) settled: story order 1, 2, 7, 3, 4, 5, 6; the change of angles is the centre of
+  Act II (T first as "the same pendulum by other angles", shear/stretch/turn after); striking machine + the C = 0 machine as the
+  two answers to question 5; films option 1 (three act films of 90-130 s, each opening with a 10 s recap, plus the derivation film
+  in the same acts; they replace films 10, 11, 12 once watched; renumber the panel and cards); repository agents run as general
+  agents with their file word for word; renders and tests here, no Kaggle; commits authored as now; edit ALL previous Fig. 13 work
+  anew (page sections and scripts, pictures, note, films, panel, posters, derivation and its site copy, tools, skills, docs).
+- 1 Dec: merged origin/main (films 11, 12 and the derivation PDF had gone live there).
+- 1 Dec, step 1 done: `notes/fig13/derivation/straightening.md` rewritten as lecture notes in three acts + summary page (15 pages,
+  16 sections, 42 numbered equations, 12 figures). New tools: `tools/fig13/derivation_numbers.py` (every number, SymPy, asserts),
+  `tools/fig13/derivation_figs.py` (the 12 SVG figures, drawn from the formulas; JPEG copies of the two map pictures).
+  `notes/fig13/derivation/build.cjs` rewritten (numbered sections/equations/figures with @{key} references, acts, boxes, site fonts
+  and KaTeX; run with NODE_PATH pointing at katex + playwright). PDF 1.2 MB, copied to `public/simulations/fig13/straightening-derivation.pdf`.
+  Error caught on the contact sheet: tip speed after a strike is l(w1 + w2), not l(2w1 + w2) (fixed before the PDF).
 
 ## Left
 
-Everything in "What may change", after the go-ahead.
+2. Page: #eye, #straight, #families + zoom, #catalogue, lecture-note section; test 390/1440; merge; check live.
+3. Storyboards of the three act films and the derivation film (send them), build, render, send MP4s; on the site only after verdict.
+4. Docs, skills (.skill files), final live check. Run derivation-checker and referee on the derivation and the note.
 
 ## Rules
 
