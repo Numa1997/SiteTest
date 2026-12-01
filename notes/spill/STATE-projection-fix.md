@@ -614,3 +614,10 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
 - Half-step test, prediction fixed before the run (Neon: a splitting error falls in proportion to dt): old scheme at DT_FAC 0.5, 3 mm:
   gap E_plastic - W_stress_grid 0.594 mJ at full dt -> about 0.30 mJ; excess sinks / -dE_mech - 1 from 0.130 -> about 0.065. If both stay
   (within 20 %), the gap is not a time-splitting error.
+- 1 Dec 02:20:43-02:22:16 UTC: smoke v10 (Kaggle CPU, ceff4f3, EVPFIX=mass = Neon's second projection with the mass floor). Rest marks:
+  KE step 1 9.99e-9 J (<= 2.5e-8) PASS; step 2 3.07e-8 J (<= 8e-8) PASS; PE drop over 5 steps 1.19e-6 J (<= 2e-6) PASS; rot 0 Pa PASS; all 5 solves
+  converged (it 154, 112, 110, 105, 66; old scheme 136, 108). Outputs notes/spill/step4/audit_0004_mass/smoke_v10/.
+  New measurement (Fact): dE_extrap = -0.19 to -0.24 uJ per step at rest: the extrapolation REMOVES grid energy on open faces that carry mass but lie
+  outside the liquid mask. Inference: gravity kicks those faces (they are not projected), the extrapolation then overwrites them; over about 520
+  steps that is of the order of 0.1 mJ, the size of the "+0.093 mJ added by gravity + pressure". The full run's window sum decides.
+- 1 Dec 02:22:30 UTC: full v11 launched (rot, ident, 3 mm slosh, EVPFIX=mass).
