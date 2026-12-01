@@ -1212,15 +1212,43 @@ class Stout:
         mu k = 5.1 mm x 2094 1/m = 10.7 at the grid's shortest wave)."""
         dx = self.dx; diag = jnp.zeros(self.dims, F32); div = jnp.zeros(self.dims, F32); rhs = jnp.zeros(self.dims, F32)
         cp, cm, faces, loads = [], [], [], []
+        proj_mass = bool(getattr(self, "proj_mass", False))
+        if proj_mass:
+            rho_ref = jnp.asarray(getattr(self, "rho", 1007.0), F32)
+            rho_fm = jnp.asarray(getattr(self, "rho_foam", 271.89), F32)
+            v_cell = jnp.asarray(dx * dx * dx, F32)
+            m_flr = jnp.maximum(
+                jnp.asarray(getattr(self, "m_floor", 0.05 * rho_fm * v_cell), F32),
+                jnp.asarray(1e-30, F32),
+            )
+            mf_src = None
+            for attr in ("mf", "mass", "m_f", "face_mass", "m_face"):
+                cand = getattr(self, attr, None)
+                if cand is not None:
+                    mf_src = cand
+                    break
+            beta_eff = []
+            for ax in range(3):
+                if mf_src is not None:
+                    mf_ax = jnp.maximum(jnp.asarray(mf_src[ax], F32), m_flr)
+                else:
+                    rho_ax = rho_ref if beta is None else (rho_ref / jnp.maximum(jnp.asarray(beta[ax], F32), jnp.asarray(1e-12, F32)))
+                    mf_ax = jnp.maximum(rho_ax * v_cell, m_flr)
+                beta_eff.append((rho_ref * v_cell * self.th[ax] / mf_ax).astype(F32))
+        else:
+            beta_eff = beta
         ps3 = jnp.broadcast_to(ps[:, :, None], self.dims).astype(F32)
         if pst is not None: ps3 = (ps3 + pst).astype(F32)               # surface tension (continuous model): gamma kappa, solver units
         for ax in range(3):
             thv = self.th[ax]; liqL, liqR, tLR, tRL = self._faces(ph, liq, ax)
-            th = thv if beta is None else thv * beta[ax]   # Step 4: variable density in the coefficients only (rho / rho_f); the divergence stays volume-based
+            if proj_mass:
+                tLR = jnp.ones_like(tLR); tRL = jnp.ones_like(tRL)
+            th = thv if beta_eff is None else thv * beta_eff[ax]   # Step 4: variable density in the coefficients only (rho / rho_f); the divergence stays volume-based
             surf = None
             if ax == 2 and mu is not None:                                   # the head's mass on the faces the surface crosses
                 surf = liqL & ~liqR & (th > 0); muF = jnp.broadcast_to(mu[:, :, None], tLR.shape)
-                tLR = jnp.where(surf, tLR + muF / dx, tLR)
+                mu_scale = beta_eff[ax] if proj_mass else 1.0
+                tLR = jnp.where(surf, tLR + muF * mu_scale / dx, tLR)
             faces.append((liqL, liqR, tLR, tRL))
             open_ = th > 0
             dL = jnp.where(open_, jnp.where(liqR, th, th / tLR), 0.0)
@@ -1273,7 +1301,7 @@ class Stout:
             psR = jnp.where(liqR, pR, jnp.where(liqL, pL * (1.0 - 1.0 / tLR) + qR / tLR, 0.0))
             psL = jnp.where(liqL, pL, jnp.where(liqR, pR * (1.0 - 1.0 / tRL) + qL / tRL, 0.0))
             upd = (self.th[ax] > 0) & (liqL | liqR)
-            bta = 1.0 if beta is None else beta[ax]
+            bta = 1.0 if beta_eff is None else beta_eff[ax]
             f = jnp.where(upd, vel[ax] - bta * (psR - psL) / dx, vel[ax]); k = upd
             if ax == 2:
                 f = jnp.where(self.floor_w, 0.0, f); k = k | self.floor_w
@@ -1539,8 +1567,10 @@ class Stout:
             uc, kc, _, _, _, _, _ = self.pressure(zf, ph, liq, jnp.zeros_like(s["p"]), jnp.zeros((self.nx, self.ny), F32), src=src)
             uc = self.extrapolate(uc, kc)
         pst = self.tension(ph, s["hf"], dt) if self.cont else None
+        if getattr(self, "proj_mass", False) and ex is not None: self.mf = ex["M"]   # 1 Dec 2026: the P2G face masses for Neon's mass-weighted projection
         vel, known, p, it, res, res_abs, bnorm = self.pressure(vel, ph, liq, s["p"], ps, mu=mu, w_old=w_old, geff_dt=gdt, pst=pst,
                                                beta=None if ex is None else ex["beta"])
+        if getattr(self, "proj_mass", False): self.mf = None
         vel_proj = list(vel)
         if aud: au.append(vel)
         if mu is not None:   # the head's new vertical velocity: that of the face its surface crosses (liquid below, air above)

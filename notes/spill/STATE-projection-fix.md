@@ -577,3 +577,12 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
   W_constit / W_stress_grid 3.093 (3.088); E_plastic split mfloor 0.098 / wall 0.240 / interior 0.547; dE_grav_proj +0.093 (+0.088).
   Marks: abs(sinks / -dE_mech - 1) = 0.143 < 0.25 PASS; sinks <= 1.02 (-dE_mech): 1.143 FAIL. Energy screen FAILS: Neon's fix does not
   move the overshoot (E_plastic +1.6 %). Per the decision fixed before the run: no GPU launch; stopped and reported.
+# 1 Dec 2026: Neon's mass-weighted pressure projection (energy fix, second try)
+- Neon (notes: its answer in chat 1 Dec): the projection is orthogonal in W_f = rho_f,eff V_cell theta_v t_f, not in the ledger's M_f, so it can
+  add M_f-norm energy (the +0.093 mJ). Fix: beta_M = rho V_cell theta_v / max(M_f, m_floor), ghost-fluid t = 1, behind flag proj_mass.
+- Code: Stout.pressure replaced by Neon's version verbatim (default path unchanged when proj_mass is off). Glue (mine): Stout.step hands
+  self.mf = ex["M"] to the pressure call when proj_mass is on (Neon's code reads self.mf; none existed, it would have fallen back to
+  rho_f dx^3), cleared afterwards. Harness: audit_0004.py EVPFIX=mass -> proj_mass + evp_hw, outputs audit_0004_mass/.
+- Marks fixed before the run (3 mm slosh, window 0.2-1.0 s), the same as for the 30 Nov test: ident bit for bit with the flags off;
+  rot max_s < 0.27 Pa, E_plastic_rot 0; energy: abs(sinks / -dE_mech - 1) < 0.25 and sinks <= 1.02 (-dE_mech). Also reported raw:
+  dE_grav_proj (Neon's claim: <= 0 with the fix). Decision: energy passes -> 4.5 on GPU at 1.5 mm; fails -> stop and report.
