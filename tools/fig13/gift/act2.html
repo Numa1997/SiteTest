@@ -81,8 +81,8 @@ let R;
 const SC = [
     ['recap', 10, 'SO FAR', 'A point is a strike', 'A point is one strike, and gravity paints its colour. But the whole eye leans by 22.5°. This film finds out why.'],
     ['table', 6.5, '1 · ON THE TABLE', 'Let the strike act alone', 'On the air-hockey table gravity cannot turn the rods. We see only what the strike itself does.'],
-    ['drag', 9, '2 · THE TIE', 'Push only the lower rod', 'The upper rod, which nobody touched, turns backwards. The rods are tied at the elbow.'],
-    ['still', 8.5, '3 · KEEP IT STILL', 'Push the upper rod too', 'Push the upper rod as well, 1.5 times as hard, and the elbow stays still at the first instant.'],
+    ['drag', 9, '2 · THE TIE', 'Twist only the lower rod', 'Twist the lower rod alone. The upper rod, which nobody touched, turns backwards. The rods are tied at the elbow.'],
+    ['still', 8.5, '3 · KEEP IT STILL', 'Push the upper rod too', 'Push the upper rod as well, 1.5 times as hard as the twist, and the elbow stays still at the first instant.'],
     ['lean', 8, '4 · THE LEAN', 'The tie tilts the curves', 'Because of the tie the strike energy has a mixed term, and the curves of equal energy tilt.'],
     ['byenergy', 9.5, '5 · BY ENERGY', 'The two pushes are not square', 'Draw each push as long as the energy it carries. Both together carry less than the two apart, so the arrows meet at 138.6°.'],
     ['angles', 9, '6 · OTHER ANGLES', 'Overall direction and bend', 'Describe the same pendulum by two other angles: its overall direction, and the bend of its elbow.'],
@@ -207,8 +207,8 @@ function drawTop(g, f) {
         const arrow = (x, y, col, grow, lw) => { if (grow < 0.02) return; const ex = o[0] + x * grow, ey = o[1] + y * grow, d = Math.atan2(y, x); g.save(); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(o[0], o[1]); g.lineTo(ex, ey); g.stroke(); g.beginPath(); g.moveTo(ex + 18 * Math.cos(d), ey + 18 * Math.sin(d)); g.lineTo(ex + 12 * Math.cos(d + 2.4), ey + 12 * Math.sin(d + 2.4)); g.lineTo(ex + 12 * Math.cos(d - 2.4), ey + 12 * Math.sin(d - 2.4)); g.closePath(); g.fill(); g.restore(); };
         const a1 = ramp('byenergy', f, 0.6, 1.2), a2 = ramp('byenergy', f, 2, 1.4), a3 = ramp('byenergy', f, 4.4, 1.6), bx = lb * Math.cos(al), by = -lb * Math.sin(al);
         arrow(la, 0, INK, a1, 6); arrow(bx, by, INK, a2, 6); arrow(la + bx, by, GOLD, a3, 6);
-        if (a1 > 0.9) label(g, 'upper rod alone: 6/7 J', o[0] + 10, o[1] + 50, INK, 25);
-        if (a2 > 0.9) label(g, 'lower rod alone: 24/7 J', 40, o[1] + by - 24, INK, 25);
+        if (a1 > 0.9) label(g, 'push on the upper rod: 6/7 J', o[0] + 10, o[1] + 50, INK, 25);
+        if (a2 > 0.9) label(g, 'twist of the lower rod: 24/7 J', 40, o[1] + by - 24, INK, 25);
         if (a3 > 0.9) { label(g, 'both together: only 12/7 J', o[0] + bx + la + 30, o[1] + by + 60, GOLD, 25); g.save(); g.strokeStyle = BLUE; g.lineWidth = 3; g.beginPath(); g.arc(o[0], o[1], 62, -al, 0); g.stroke(); g.restore(); label(g, '138.6°', o[0] + 10, o[1] - 80, BLUE, 28); }
     }
     if (sc === 'angles') {
