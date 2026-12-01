@@ -570,3 +570,10 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
   Decision: energy screen passes -> 4.5 on GPU at 1.5 mm with evp_projgrad + evp_hw; fails -> stop and report.
 - 30 Nov 23:39:07-23:40:43 UTC: smoke v6 (Kaggle CPU, code 3285ebc, EVPFIX=proj, rot + 5 slosh steps): rot max_s 0.0000 Pa, E_plastic 0 (PASS);
   slosh runs, U_el after step 1 2.0e-9 J (1.1e-9 J without the fix: the proj branch is active). Outputs notes/spill/step4/audit_0004_proj/smoke_v6/.
+- 30 Nov 23:41:03 - 1 Dec 00:17:14 UTC: full v7 (Kaggle CPU, code 3285ebc, EVPFIX=proj). Outputs notes/spill/step4/audit_0004_proj/full_v7/.
+  ident (fix off) all identical bit for bit at 1.5 mm PASS. rot max_s 1.35e-7 Pa, E_plastic 0 PASS.
+  3 mm slosh, window 0.2009-1.0015 s (mJ; without the fix from full_v4 in brackets): -dE_mech 1.2992 (1.2988); E_plastic 0.8853 (0.8711);
+  E_wall_foam 0.5122 (0.5103); E_wall_stout 0.0872 (0.0869); sinks 1.4847 (1.4682); sinks / -dE_mech 1.143 (1.130); r_tot 1.130 (1.117);
+  W_constit / W_stress_grid 3.093 (3.088); E_plastic split mfloor 0.098 / wall 0.240 / interior 0.547; dE_grav_proj +0.093 (+0.088).
+  Marks: abs(sinks / -dE_mech - 1) = 0.143 < 0.25 PASS; sinks <= 1.02 (-dE_mech): 1.143 FAIL. Energy screen FAILS: Neon's fix does not
+  move the overshoot (E_plastic +1.6 %). Per the decision fixed before the run: no GPU launch; stopped and reported.
