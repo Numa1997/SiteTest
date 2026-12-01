@@ -18,13 +18,14 @@ const src = fs.readFileSync(SRC, 'utf8');
 
 // ---- first pass: numbers for sections, equations and figures
 const num = {}; let nsec = 0, neq = 0, nfig = 0;
+const claim = (k, v) => { if (k in num) throw new Error('key used twice: ' + k); num[k] = v; };
 for (const line of src.split('\n')) {
     const l = line.trim();
     let m;
-    if ((m = l.match(/^## .*\{#([\w:-]+)\}\s*$/))) num[m[1]] = String(++nsec);
+    if ((m = l.match(/^## .*\{#([\w:-]+)\}\s*$/))) claim(m[1], String(++nsec));
     else if (l.startsWith('## ')) ++nsec;
-    if ((m = l.match(/^\$\$.*\$\$\s*\{#([\w:-]+)\}\s*$/))) num[m[1]] = String(++neq);
-    if ((m = l.match(/^@figure ([\w-]+)/))) num[m[1]] = String(++nfig);
+    if ((m = l.match(/^\$\$.*\$\$\s*\{#([\w:-]+)\}\s*$/))) claim(m[1], String(++neq));
+    if ((m = l.match(/^@figure ([\w-]+)/))) claim('fig:' + m[1], String(++nfig));
 }
 const ref = s => s.replace(/@\{([\w:-]+)\}/g, (_, k) => { if (!(k in num)) throw new Error('unknown reference ' + k); return num[k]; });
 
@@ -33,7 +34,7 @@ const math = [];
 const keep = (tex, display) => { math.push(katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: false, trust: false })); return `\u0000${math.length - 1}\u0000`; };
 const inline = s => ref(s).replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => keep(t, true)).replace(/\$([^$\n]+?)\$/g, (_, t) => keep(t, false))
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/`([^`]+)`/g, '<code>$1</code>');
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/`([^`]+)`/g, '<code>$1</code>');
 
 // ---- second pass: blocks
 let html = '', para = [], table = null, list = null, sec = 0, eq = 0, fig = 0;
@@ -62,7 +63,7 @@ for (const line of src.split('\n')) {
     if (l.startsWith('@box ')) { flush(); const i = l.indexOf('|'); html += `<div class="box"><div class="boxt">${inline(l.slice(5, i).trim())}</div>${inline(l.slice(i + 1).trim())}</div>\n`; continue; }
     let m;
     if ((m = l.match(/^\$\$([\s\S]+)\$\$\s*(\{#([\w:-]+)\})?\s*$/))) {
-        flush(); let tex = m[1]; if (m[3]) { eq++; tex += ` \\tag{${eq}}`; }
+        flush(); let tex = ref(m[1]); if (m[3]) { eq++; tex += ` \\tag{${eq}}`; }
         html += `<div class="eq">${keep(tex, true)}</div>\n`; continue;
     }
     para.push(l);
@@ -86,7 +87,7 @@ h1{font-size:21pt;font-weight:normal;text-align:center;margin:30pt 0 6pt;line-he
 h2{font-size:14pt;font-weight:bold;margin:18pt 0 6pt;break-after:avoid}h2 .sn{display:inline-block;min-width:1.7em;color:#7a1f2b}
 h3{font-size:11.5pt;font-weight:bold;margin:12pt 0 4pt;break-after:avoid}
 p{margin:0 0 7pt}.eq{margin:6pt 0 9pt;break-inside:avoid}.katex-display{margin:0}.katex{font-size:1.05em}
-code{font-family:'Latin Modern Roman';font-style:italic}ul{margin:0 0 8pt;padding-left:18pt}li{margin:0 0 3pt}
+code{font-family:'Latin Modern Roman';font-style:italic}a{color:#7a1f2b;text-decoration:none}ul{margin:0 0 8pt;padding-left:18pt}li{margin:0 0 3pt}
 figure{margin:10pt 0 12pt;break-inside:avoid;text-align:center}figure svg{display:block;margin:0 auto;max-height:118mm}
 figcaption{font-size:10pt;text-align:left;margin-top:5pt;line-height:1.35}
 .box{break-inside:avoid;margin:9pt 0 11pt;padding:7pt 11pt;border:.8pt solid #7a1f2b;background:#fbf6f6}.boxt{font-weight:bold;color:#7a1f2b;margin-bottom:3pt}

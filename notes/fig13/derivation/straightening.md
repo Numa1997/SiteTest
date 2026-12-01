@@ -10,7 +10,7 @@
 
 Hang a broom handle from a hook so that it can swing, and hang a second, equal handle from its lower end by a hinge. Pull the lower handle a little to the side and let go: the top handle starts to swing too, though nobody touched it, and soon the two trade the motion back and forth. Give the lower one a hard flick and it whirls round the hinge while the upper one jerks and wobbles. That is the double pendulum of Fig. 13.
 
-The model replaces the handles by two thin uniform rods, each of mass $m$ and length $l$. The upper rod turns about a fixed **pin**; the lower rod turns about the end of the upper rod, the **elbow**. Two angles fix where everything is: $\theta_1$ of the upper rod and $\theta_2$ of the lower rod, both measured from straight down, counterclockwise positive (Figure @{machine}). We neglect friction at the pin and the elbow, and the thickness of the rods. With $x$ to the right and $y$ upwards, the elbow and the centres of the two rods are at
+The model replaces the handles by two thin uniform rods, each of mass $m$ and length $l$. The upper rod turns about a fixed **pin**; the lower rod turns about the end of the upper rod, the **elbow**. Two angles fix where everything is: $\theta_1$ of the upper rod and $\theta_2$ of the lower rod, both measured from straight down, counterclockwise positive (Figure @{fig:machine}). We neglect friction at the pin and the elbow, and the thickness of the rods. With $x$ to the right and $y$ upwards, the elbow and the centres of the two rods are at
 
 $$\mathbf r_{\text{e}} = l\,(\sin\theta_1,\ -\cos\theta_1),\qquad \mathbf r_1 = \tfrac{l}{2}\,(\sin\theta_1,\ -\cos\theta_1),\qquad \mathbf r_2 = \mathbf r_{\text{e}} + \tfrac{l}{2}\,(\sin\theta_2,\ -\cos\theta_2).$$ {#pos}
 
@@ -38,11 +38,13 @@ The last term is the one that matters for everything that follows: when the rods
 
 $$T_2 = \tfrac12\,m\,|\dot{\mathbf r}_2|^2 + \tfrac12\cdot\frac{ml^2}{12}\,\dot\theta_2^{\,2}.$$ {#T2}
 
+For the pendulum: the lower rod's energy is that of a mass $m$ carried along at the speed of its middle, plus a small extra for its own spinning.
+
 Adding (@{T1}) and (@{T2}) and collecting the terms in $\dot\theta_1^2$, $\dot\theta_2^2$ and $\dot\theta_1\dot\theta_2$:
 
 $$T = \tfrac12\left[A\,\dot\theta_1^{\,2} + 2C\cos(\theta_1-\theta_2)\,\dot\theta_1\dot\theta_2 + B\,\dot\theta_2^{\,2}\right] = \tfrac12\,\dot{\boldsymbol\theta}^{\mathsf T}M(\theta)\,\dot{\boldsymbol\theta},$$ {#T}
 
-$$A = \frac{ml^2}{3} + ml^2 = \frac43\,ml^2,\qquad B = \frac{ml^2}{4} + \frac{ml^2}{12} = \frac13\,ml^2,\qquad C = m\,l\,\frac l2 = \frac12\,ml^2,\qquad M(\theta) = \begin{pmatrix} A & C\cos(\theta_1-\theta_2)\\ C\cos(\theta_1-\theta_2) & B\end{pmatrix}.$$ {#ABC}
+$$\begin{gathered} A = \frac{ml^2}{3} + ml^2 = \frac43\,ml^2,\qquad B = \frac{ml^2}{4} + \frac{ml^2}{12} = \frac13\,ml^2,\qquad C = m\,l\,\frac l2 = \frac12\,ml^2,\\[4pt] M(\theta) = \begin{pmatrix} A & C\cos(\theta_1-\theta_2)\\ C\cos(\theta_1-\theta_2) & B\end{pmatrix}. \end{gathered}$$ {#ABC}
 
 $M$ is called the **mass matrix**. Each of its numbers is a physical inertia. $A$ is the upper rod about the pin, with the lower rod's whole mass carried at its end ($ml^2/3$ for the rod, $ml^2$ for the load). $B$ is the lower rod about the elbow. $C$ is the **tie**: it is the mass of the lower rod times the length of the upper rod times the distance from the elbow to the lower rod's centre. It exists only because the lower rod rides on the moving end of the upper one. It is the only term that mixes the two angles, and Act II will show that it is the cause of the lean.
 
@@ -52,13 +54,15 @@ $M$ is called the **mass matrix**. Each of its numbers is a physical inertia. $A
 
 Tap a hanging wind chime with a spoon. In the instant after the tap the chime has not moved: it hangs exactly where it hung. But it is already moving, and everything it does later follows from how hard and where the spoon hit. A blow is a large force acting for a very short time $\tau$.
 
-To see what a blow does to the pendulum, write Lagrange's equations of motion. For each angle,
+To see what a blow does to the pendulum we need its equations of motion. For a machine described by angles, Newton's $F = ma$ for every piece of every rod can be collected into one equation per angle, Lagrange's equation: Newton's law written in the angles we chose, with the forces at the joints already eliminated. For each angle,
 
 $$\frac{d}{dt}\,\frac{\partial T}{\partial\dot\theta_i} - \frac{\partial T}{\partial\theta_i} = Q_i,\qquad i = 1, 2,$$ {#lagr}
 
-where $Q_i$ is the generalised force on the angle $\theta_i$: for a force $\mathbf F$ acting at the point $\mathbf r$ of the pendulum it is $Q_i = \mathbf F\cdot\partial\mathbf r/\partial\theta_i$, the torque the force exerts on that angle. The quantity under $d/dt$ gets its own name, the **momentum** of the angle:
+where $Q_i$ is the generalised force on the angle $\theta_i$: for a force $\mathbf F$ acting at the point $\mathbf r$ of the pendulum it is $Q_i = \mathbf F\cdot\partial\mathbf r/\partial\theta_i$, the torque the force exerts on that angle. Every outside force enters this way, gravity too, which Section @{sec:gravity} writes as $Q_i = -\partial V/\partial\theta_i$; during a blow only the blow's force matters, because it is far larger than all the others. For the pendulum (@{lagr}) says: the momentum of each angle grows at the rate of the torque acting on it, corrected by $\partial T/\partial\theta_i$ for the way the rods' geometry changes as they move. The quantity under $d/dt$ gets its own name, the **momentum** of the angle:
 
-$$p_i = \frac{\partial T}{\partial\dot\theta_i},\qquad \text{so by (@{T})}\qquad \mathbf p = M(\theta)\,\dot{\boldsymbol\theta}:\qquad p_1 = A\dot\theta_1 + C\cos(\theta_1-\theta_2)\,\dot\theta_2,\quad p_2 = C\cos(\theta_1-\theta_2)\,\dot\theta_1 + B\dot\theta_2.$$ {#p}
+$$\begin{gathered} p_i = \frac{\partial T}{\partial\dot\theta_i},\qquad \text{so by (@{T})}\qquad \mathbf p = M(\theta)\,\dot{\boldsymbol\theta}:\\[4pt] p_1 = A\dot\theta_1 + C\cos(\theta_1-\theta_2)\,\dot\theta_2,\quad p_2 = C\cos(\theta_1-\theta_2)\,\dot\theta_1 + B\dot\theta_2. \end{gathered}$$ {#p}
+
+For the pendulum: each momentum is a weighted mixture of the two rods' turning rates, and the mixing weight is again the tie $C$.
 
 Now integrate (@{lagr}) over the blow, from just before to just after. The left side gives the change of $p_i$ plus the integral of $\partial T/\partial\theta_i$, which is finite and so contributes only a term of order $\tau$. The right side gives the **impulse** of the blow on that angle, $J_i = \int Q_i\,dt$, which stays finite as $\tau \to 0$ because the force grows as the time shrinks. Meanwhile the angles change by $\dot\theta\,\tau$, which goes to zero. In the limit:
 
@@ -68,11 +72,11 @@ For the pendulum this means: a blow leaves the rods where they are and sets thei
 
 ### What $p_1$ and $p_2$ are
 
-The momenta of (@{p}) are angular momenta. Take the lower rod and measure its angular momentum about the elbow: each piece $dm$ at distance $s$ from the elbow moves with the elbow's velocity plus its own turning, $s\dot\theta_2$. Integrating $(\mathbf r - \mathbf r_{\text e})\times\dot{\mathbf r}\,dm$ along the rod, the turning gives $\int_0^l s^2\,\tfrac ml\,ds\;\dot\theta_2 = \tfrac13ml^2\dot\theta_2 = B\dot\theta_2$, and the elbow's motion, of speed $l\dot\theta_1$ at the angle $\theta_1-\theta_2$ to the rod, gives $\int_0^l s\,\tfrac ml\,ds\; l\dot\theta_1\cos(\theta_1-\theta_2) = C\cos(\theta_1 - \theta_2)\,\dot\theta_1$. Their sum is exactly $p_2$. The same integration over both rods about the pin gives $p_1 + p_2$. So
+The momenta of (@{p}) are angular momenta. Take the lower rod and measure its angular momentum about the elbow: each piece $dm$ at distance $s$ from the elbow moves with the elbow's velocity plus its own turning, $s\dot\theta_2$. Integrating $(\mathbf r - \mathbf r_{\text e})\times\dot{\mathbf r}\,dm$ along the rod, the turning gives $\int_0^l s^2\,\tfrac ml\,ds\;\dot\theta_2 = \tfrac13ml^2\dot\theta_2 = B\dot\theta_2$, and the elbow's motion, of speed $l\dot\theta_1$ in a direction at the angle $\theta_1-\theta_2$ to the lower rod's own direction of turning (square to the rod), gives $\int_0^l s\,\tfrac ml\,ds\; l\dot\theta_1\cos(\theta_1-\theta_2) = C\cos(\theta_1 - \theta_2)\,\dot\theta_1$. Their sum is exactly $p_2$. About the pin, the upper rod contributes $\tfrac13 ml^2\dot\theta_1$; the lower rod contributes its angular momentum about the elbow, $p_2$, plus that of its whole mass moving with its centre, seen from the pin, $\mathbf r_{\text e}\times m\dot{\mathbf r}_2 = ml^2\dot\theta_1 + \tfrac12 ml^2\cos(\theta_1-\theta_2)\,\dot\theta_2$ by (@{v2}). The three add up to $p_1 + p_2$ of (@{p}). So
 
-$$p_2 = \text{angular momentum of the lower rod about the elbow},\qquad p_1 + p_2 = \text{angular momentum of the whole pendulum about the pin}.$$ {#pmean}
+$$\begin{aligned} p_2 &= \text{angular momentum of the lower rod about the elbow},\\ p_1 + p_2 &= \text{angular momentum of the whole pendulum about the pin}. \end{aligned}$$ {#pmean}
 
-Both are measured in $\text{kg}\,\text{m}^2/\text{s}$. For the pendulum this means: $p_2$ says how hard the lower rod was set spinning about its hinge, and $p_1 + p_2$ how hard the whole thing was set turning about the hook (Figure @{strike}).
+Both are measured in $\text{kg}\,\text{m}^2/\text{s}$. For the pendulum this means: $p_2$ says how hard the lower rod was set spinning about its hinge, and $p_1 + p_2$ how hard the whole thing was set turning about the hook (Figure @{fig:strike}).
 
 ### One point of the map
 
@@ -88,7 +92,7 @@ On this plane the mass matrix is the same for every point, because the angles ar
 
 $$\begin{gathered} M_0 \equiv M(0) = \begin{pmatrix} A & C\\ C & B\end{pmatrix} = \begin{pmatrix} \tfrac43 & \tfrac12\\[2pt] \tfrac12 & \tfrac13\end{pmatrix}\ \text{kg}\,\text{m}^2,\qquad \det M_0 = AB - C^2 = \tfrac{7}{36},\\[4pt] M_0^{-1} = \frac{1}{AB - C^2}\begin{pmatrix} B & -C\\ -C & A\end{pmatrix} = \begin{pmatrix} \tfrac{12}{7} & -\tfrac{18}{7}\\[2pt] -\tfrac{18}{7} & \tfrac{48}{7}\end{pmatrix}\ \frac{1}{\text{kg}\,\text{m}^2}. \end{gathered}$$ {#M0}
 
-So the rods' angular velocities just after the strike are $\dot{\boldsymbol\theta} = M_0^{-1}\mathbf p$, and the energy the strike gives them, the work done by the hammer, is
+For the pendulum: at the hanging position the inertias are fixed numbers, so every strike on the map is weighed with the same scales. The rods' angular velocities just after the strike are $\dot{\boldsymbol\theta} = M_0^{-1}\mathbf p$, and the energy the strike gives them, the work done by the hammer, is
 
 $$K(p_1, p_2) = \tfrac12\,\dot{\boldsymbol\theta}^{\mathsf T}M_0\,\dot{\boldsymbol\theta} = \tfrac12\,\mathbf p^{\mathsf T}M_0^{-1}\mathbf p = \frac{B\,p_1^2 - 2C\,p_1p_2 + A\,p_2^2}{2(AB - C^2)} = \frac67\,p_1^2 - \frac{18}{7}\,p_1p_2 + \frac{24}{7}\,p_2^2.$$ {#K}
 
@@ -96,9 +100,9 @@ For the pendulum: the iris strike $(3.03,\ 4.03)$ costs the hammer $K = 32.15\ \
 
 ### The colour of a point
 
-The map's brightness answers one question about each strike: *does a hair matter?* Next to each pendulum a twin is started with its upper rod turned by $10^{-4}\ \text{rad}$, otherwise identical. Both are followed for a watch time (6.67 s for the whole sheet) with the full equations of motion, gravity included. The distance between the two in the four-dimensional state space, capped at 1, is averaged over the watch, and its logarithm sets the brightness: $v = \text{clip}\big(\log(1000\,\bar d)/\log 1000\big)$, the measure of 2swap's swaptube code. **Bright** ($v > 0.5$): the twin went its own way, the motion is chaotic. **Dark**: the twin stayed beside it. Dark does not mean the motion repeats; it means a hair does not matter.
+The map's brightness answers one question about each strike: whether a hair matters. Next to each pendulum a twin is started with its upper rod turned by $10^{-4}\ \text{rad}$, otherwise identical. Both are followed for a watch time (6.67 s for the whole sheet) with the full equations of motion, gravity included. The distance between the two in the four-dimensional state space, capped at 1, is averaged over the watch, and its logarithm sets the brightness: $v = \text{clip}\big(\log(1000\,\bar d)/\log 1000\big)$, the measure of 2swap's swaptube code. **Bright** ($v > 0.5$): the twin went its own way, the motion is chaotic. **Dark**: the twin stayed beside it. Dark does not mean the motion repeats; it means a hair does not matter.
 
-For the iris strike $(3.03,\ 4.03)$ the twins' tips are 0.13 m apart after 2 s and 2.4 m after 4 s: bright. For the strike $(3.53,\ 1.97)$ they stay within 0.0002 m: dark. Doing this for 921,600 strikes gives Figure @{map}.
+For the iris strike $(3.03,\ 4.03)$ the twins' tips are 0.13 m apart after 2 s and 2.4 m after 4 s: bright. For the strike $(3.53,\ 1.97)$ they stay within 0.0002 m: dark. Doing this for every strike of a fine grid gives Figure @{fig:map}, which shows the middle of the sheet with each strike watched for 26.67 s; the whole sheet on the page is watched for 6.67 s per strike.
 
 @figure map | The map as struck: $p_1$ across, $p_2$ up, each pixel one strike from rest, bright where its twin went its own way (watch 26.67 s). White: the curves $K = 9.8,\ 29.4,\ 39.2\ \text{J}$ of (@{K}). Grey: the spin and fold directions of Act II. Blue: the two streaks of Act III. Picture: `public/images/fig13/eye-struck.webp`, from the GPU chaos map of Fig. 13.
 
@@ -108,7 +112,7 @@ A golfer's club touches the ball for about half a millisecond. In that half-mill
 
 Gravity acts on each rod at its centre. With the heights $y_1$, $y_2$ from (@{pos}), the potential energy is
 
-$$V = mg\,y_1 + mg\,y_2 = -\tfrac32\,mgl\cos\theta_1 - \tfrac12\,mgl\cos\theta_2 \equiv -U_1\cos\theta_1 - U_2\cos\theta_2,\qquad U_1 = \tfrac32 mgl = 14.7\ \text{J},\quad U_2 = \tfrac12 mgl = 4.9\ \text{J}.$$ {#V}
+$$\begin{gathered} V = mg\,y_1 + mg\,y_2 = -\tfrac32\,mgl\cos\theta_1 - \tfrac12\,mgl\cos\theta_2 \equiv -U_1\cos\theta_1 - U_2\cos\theta_2,\\[4pt] U_1 = \tfrac32 mgl = 14.7\ \text{J},\quad U_2 = \tfrac12 mgl = 4.9\ \text{J}. \end{gathered}$$ {#V}
 
 The upper rod's $U_1$ is three times the lower rod's because lifting the upper rod also lifts the elbow, and with it the whole lower rod. The total energy, written with the momenta (the Hamiltonian), is
 
@@ -120,9 +124,11 @@ What gravity does decide is what can happen next. Sending a rod over the top cos
 
 $$\text{lower rod up: } 2U_2 = 9.8\ \text{J},\qquad \text{upper rod up (lower hanging from it): } 2U_1 = 29.4\ \text{J},\qquad \text{both up: } 2(U_1 + U_2) = 39.2\ \text{J}.$$ {#thr}
 
-For the pendulum this means: a strike with $K < 9.8\ \text{J}$ can never send any rod over the top. These three numbers contain $g$; they label three of the curves of Figure @{map}, and they give the eye its parts. The motion itself follows Hamilton's equations, $\dot\theta_i = \partial H/\partial p_i$ and $\dot p_i = -\partial H/\partial\theta_i$:
+For the pendulum this means: a strike with $K < 9.8\ \text{J}$ can never send any rod over the top. These three numbers contain $g$; they label three of the curves of Figure @{fig:map}, and they give the eye its parts. The motion itself follows from (@{lagr}) with gravity's torque $Q_i = -\partial V/\partial\theta_i$, the derivative $\partial T/\partial\theta_i$ taken at fixed angular velocities:
 
-$$\dot p_1 = -\frac{\partial T}{\partial\theta_1} - U_1\sin\theta_1,\qquad \dot p_2 = -\frac{\partial T}{\partial\theta_2} - U_2\sin\theta_2.$$ {#pdot}
+$$\dot p_1 = \frac{\partial T}{\partial\theta_1} - U_1\sin\theta_1,\qquad \dot p_2 = \frac{\partial T}{\partial\theta_2} - U_2\sin\theta_2.$$ {#pdot}
+
+For the pendulum: each rod's momentum is changed by gravity pulling that rod down, and by the other rod through the tie, which is the $\partial T/\partial\theta_i$ term.
 
 $T$ depends on the angles only through their difference $\theta_1 - \theta_2$, so $\partial T/\partial\theta_1 = -\partial T/\partial\theta_2$, and in the sum the two cancel:
 
@@ -130,7 +136,7 @@ $$\frac{d}{dt}\,(p_1 + p_2) = -U_1\sin\theta_1 - U_2\sin\theta_2 = -\frac{mgl}{2
 
 This is the torque of gravity about the pin. For the pendulum it says: only gravity can change the pendulum's total angular momentum, and it does so the more, the further the rods are lifted from hanging. Without gravity $p_1 + p_2$ would never change.
 
-That last remark decides where chaos can live. A system with two angles is regular, never chaotic, if it has two quantities that never change. With gravity it has one, the energy $H$. Without gravity it has two, $H$ and $p_1 + p_2$, and Rafat, Wheatland and Bedding note that it then "cannot exhibit chaos". So every bright pixel of the map is gravity's doing. The map measures this directly (the shares below are counted on the map of Fig. 13):
+That last remark decides where chaos can live. A system with two angles is regular, never chaotic, if it has two quantities that never change. With gravity it has one, the energy $H$. Without gravity it has two, $H$ and $p_1 + p_2$, and Rafat, Wheatland and Bedding note that it then "cannot exhibit chaos". So every bright pixel of the map is gravity's doing. The map measures this directly (the shares below are counted on the whole sheet of Fig. 13, 1280 × 720 strikes watched for 6.67 s each):
 
 | Energy of the strike $K$ | What it allows | Chaotic ($v > 0.5$) |
 |---|---|---|
@@ -147,15 +153,15 @@ The **iris** is the ring where the strike's energy is of the size gravity can gi
 
 ## Gravity off: the air-hockey table {#sec:table}
 
-On an air-hockey table the puck floats on a thin cushion of air blown up through hundreds of small holes. Gravity still pulls it down, but the cushion pushes back just as hard, and the puck glides as if gravity were not there. Now lay the double pendulum flat on such a table, with the pin turned into a vertical axle (Figure @{table}). Each rod's weight pulls straight down into the table; the cushion pushes straight up. Both forces are parallel to the axle, so neither can turn a rod about it. The pendulum still has its two rods, its pin, its elbow and its tie; it has lost only gravity's torque.
+On an air-hockey table the puck floats on a thin cushion of air blown up through hundreds of small holes. Gravity still pulls it down, but the cushion pushes back just as hard, and the puck glides as if gravity were not there. Now lay the double pendulum flat on such a table, with the pin turned into a vertical axle (Figure @{fig:table}). Each rod's weight pulls straight down into the table; the cushion pushes straight up. Both forces are parallel to the axle, so neither can turn a rod about it. The pendulum still has its two rods, its pin, its elbow and its tie; it has lost only gravity's torque.
 
 @figure table | Gravity off. The pendulum lies flat on an air-hockey table; the pin is a vertical axle. Weight ($mg$, blue) and air cushion (gold) are vertical and cancel; neither turns a rod about the axle. Blows are struck in the plane of the table. Right: the same pendulum hanging, where gravity can turn the rods.
 
-In the equations, lying flat is the same as setting $g = 0$: the kinetic energy (@{T}) is unchanged, the potential energy (@{V}) is gone, and by (@{Ldot}) the total angular momentum $p_1 + p_2$ is now conserved. "Gravity off" in these notes always means this table.
+In the equations, lying flat is the same as setting $g = 0$: the total energy is then the kinetic energy alone, $E = T$, which right after a strike is the strike energy $K$. The kinetic energy (@{T}) is unchanged, the potential energy (@{V}) is gone, and by (@{Ldot}) the total angular momentum $p_1 + p_2$ is now conserved. "Gravity off" in these notes always means this table.
 
 **Why it is allowed, and where.** The map is always computed with $g = 9.8\ \text{m/s}^2$; the table is used only to understand it, and the replacement is honest in two places.
 
-- *At the strike.* While the pendulum hangs straight down, gravity's torque (@{Ldot}) is zero, because $\sin 0 = 0$. During a blow of 1 ms the iris strike turns the rods by about a hundredth of a radian, and the angular momentum gravity adds in that time is less than $4.3\times10^{-5}\ \text{kg}\,\text{m}^2/\text{s}$, against the strike's $3.03 + 4.03 = 7.06$. So the place of every point, and everything the strike does in its first instant, is the same on the table and hanging. Act II uses this: whatever the strike does to the rods at once, it does on the table too.
+- *At the strike.* While the pendulum hangs straight down, gravity's torque (@{Ldot}) is zero, because $\sin 0 = 0$. During a blow of 1 ms the iris strike turns the rods by about a hundredth of a radian, and the angular momentum gravity adds in that time is less than $4.3\times10^{-5}\ \text{kg}\,\text{m}^2/\text{s}$, against the strike's $3.03 + 4.03 = 7.06\ \text{kg}\,\text{m}^2/\text{s}$. So the place of every point, and everything the strike does in its first instant, is the same on the table and hanging. Act II uses this: whatever the strike does to the rods at once, it does on the table too.
 - *For hard strikes.* Gravity can give or take at most 39.2 J. When the strike carries ten or a hundred times that, gravity bends the motion only a little, and the motion on the table is a good first picture of it. Act III uses this to find the streaks.
 
 It is **not** allowed for the iris, where the strike's energy and gravity's are a match: there gravity is the whole story, and the table would show no chaos at all.
@@ -168,9 +174,9 @@ Carry a child on your shoulders and let someone push the child forward by the ba
 
 Push only the lower rod, so that the strike gives $\mathbf p = (0,\ 1)\ \text{kg}\,\text{m}^2/\text{s}$. By (@{M0}) the rods start with
 
-$$\dot{\boldsymbol\theta} = M_0^{-1}\begin{pmatrix}0\\1\end{pmatrix} = \begin{pmatrix} -C/(AB - C^2)\\ A/(AB - C^2)\end{pmatrix} = \begin{pmatrix} -18/7\\ 48/7\end{pmatrix} = \begin{pmatrix} -2.57\\ 6.86\end{pmatrix}\ \text{rad/s}.$$ {#tie}
+$$\dot{\boldsymbol\theta} = M_0^{-1}\begin{pmatrix}0\\1\end{pmatrix} = \begin{pmatrix} -C/(AB - C^2)\\ A/(AB - C^2)\end{pmatrix} = \begin{pmatrix} -18/7\\ 48/7\end{pmatrix} = \begin{pmatrix} -2.57\\ 6.86\end{pmatrix}\ \text{rad/s}.$$ {#tieeq}
 
-For the pendulum this means: the upper rod, which nobody touched, starts to turn *backwards*. The elbow moves back at $l\dot\theta_1 = 2.57\ \text{m/s}$ while the tip moves forward at $l(\dot\theta_1 + \dot\theta_2) = 4.29\ \text{m/s}$ (Figure @{tie}). The struck lower rod wants to turn about a point inside itself, so its upper end kicks back and drags the elbow with it. The minus sign in (@{tie}) is $-C$: no tie, no kick.
+For the pendulum this means: the upper rod, which nobody touched, starts to turn *backwards*. The elbow moves back at $l\dot\theta_1 = 2.57\ \text{m/s}$ while the tip moves forward at $l(\dot\theta_1 + \dot\theta_2) = 4.29\ \text{m/s}$ (Figure @{fig:tie}). The struck lower rod wants to turn about a point inside itself, so its upper end kicks back and drags the elbow with it. The minus sign in (@{tieeq}) is $-C$: no tie, no kick.
 
 The same happens the other way. Push only the upper rod, $\mathbf p = (1,\ 0)$: $\dot{\boldsymbol\theta} = (12/7,\ -18/7) = (1.71,\ -2.57)\ \text{rad/s}$, and now the lower rod turns backwards. To keep the upper rod still at the first instant, the upper rod must be pushed as well, in exactly the proportion that cancels the kick: setting the first row of $M_0^{-1}\mathbf p$ to zero,
 
@@ -182,11 +188,11 @@ For the pendulum: a strike $(1.5,\ 1)$ leaves the upper rod still and sets the l
 
 ## The lean, measured {#sec:lean}
 
-Look again at the strike energy (@{K}): $K = (B p_1^2 - 2C\,p_1p_2 + A p_2^2)/2(AB - C^2)$. Without the tie, $C = 0$, it would be $p_1^2/2A + p_2^2/2B$, and the curves of equal energy would be ellipses with their axes along $p_1$ and $p_2$. The cross term $-2C\,p_1p_2$ tilts them. To measure the tilt, write $K = \mathbf p^{\mathsf T}G\,\mathbf p$ with $G = \tfrac12 M_0^{-1}$:
+Look again at the strike energy (@{K}): $K = (B p_1^2 - 2C\,p_1p_2 + A p_2^2)/2(AB - C^2)$. Without the tie, $C = 0$, it would be $p_1^2/2A + p_2^2/2B$, and the curves of equal energy would be ellipses with their axes along $p_1$ and $p_2$. The cross term $-2C\,p_1p_2$ tilts them. To measure the tilt, write $K = \mathbf p^{\mathsf T}G\,\mathbf p$ with $G = \tfrac12 M_0^{-1}$. Turning the axes by an angle $\varphi$ changes the cross term of $G$ into $G_{12}\cos2\varphi - \tfrac12(G_{11} - G_{22})\sin2\varphi$; it vanishes at the angle below, and the two numbers left on the diagonal are the eigenvalues $\lambda_\pm$ of $G$. The ellipse $K = \text{const}$ then has half-axes in the ratio $\sqrt{\lambda_+/\lambda_-}$, the long one along the direction of the smaller eigenvalue:
 
 $$\begin{gathered} G = \begin{pmatrix} \tfrac67 & -\tfrac97\\[2pt] -\tfrac97 & \tfrac{24}{7}\end{pmatrix},\qquad \lambda_\pm = \frac{15 \pm 9\sqrt2}{7} = 3.961,\ 0.3246,\\[4pt] \tan 2\varphi_{\text{tilt}} = \frac{2G_{12}}{G_{11} - G_{22}} \ \Rightarrow\ \varphi_{\text{tilt}} = 22.5^\circ,\qquad \frac{\text{long axis}}{\text{short axis}} = \sqrt{\frac{\lambda_+}{\lambda_-}} = 3.49. \end{gathered}$$ {#tilt}
 
-For the pendulum: along the direction $22.5^\circ$ above the $p_1$ axis a strike carries the least energy for its size, so there the pendulum can be struck hardest and still stay in the pupil. That is why the eye is long and leans by $22.5^\circ$ (Figure @{ellipses}).
+For the pendulum: along the direction $22.5^\circ$ above the $p_1$ axis a strike carries the least energy for its size, so there the pendulum can be struck hardest and still stay in the pupil. That is why the eye is long and leans by $22.5^\circ$ (Figure @{fig:ellipses}).
 
 There is a sharper way to say the same thing. Energy gives every strike a length, $|\mathbf p|^2 = K(\mathbf p)$, and so it also gives an angle between any two strikes, through $\langle\mathbf p, \mathbf q\rangle = \mathbf p^{\mathsf T}G\,\mathbf q$. Measured this way, the unit push on the upper rod, $(1, 0)$, and the unit push on the lower rod, $(0, 1)$, are not at right angles:
 
@@ -212,11 +218,11 @@ The pattern $\mathbf e$ turns both rods at the same rate: the pendulum turns as 
 
 $$T = \tfrac12\,(\mathbf e^{\mathsf T}M_0\,\mathbf e)\,\dot\varphi^2 + (\mathbf e^{\mathsf T}M_0\,\mathbf w)\,\dot\varphi\dot\Delta + \tfrac12\,(\mathbf w^{\mathsf T}M_0\,\mathbf w)\,\dot\Delta^2,$$ {#Tchg}
 
-and the middle term vanishes when $\mathbf e^{\mathsf T}M_0\mathbf w = (A + C)\,a + (B + C)(1 + a) = 0$, that is $a = -(B + C)/(A + B + 2C)$. With $I_s \equiv A + B + 2C$:
+For the pendulum: the energy of any motion is a part for turning, a part for bending, and a mixed part; the weights are chosen to remove the mixed part. The middle term vanishes when $\mathbf e^{\mathsf T}M_0\mathbf w = (A + C)\,a + (B + C)(1 + a) = 0$, that is $a = -(B + C)/(A + B + 2C)$. With $I_s \equiv A + B + 2C$:
 
-$$\varphi = \frac{(A + C)\,\theta_1 + (B + C)\,\theta_2}{I_s} = \frac{11\,\theta_1 + 5\,\theta_2}{16},\qquad \Delta = \theta_2 - \theta_1,\qquad \mathbf w = \frac{1}{I_s}\begin{pmatrix} -(B + C)\\ A + C\end{pmatrix} = \begin{pmatrix} -\tfrac{5}{16}\\[2pt] \tfrac{11}{16}\end{pmatrix}.$$ {#angles}
+$$\varphi = \frac{(A + C)\,\theta_1 + (B + C)\,\theta_2}{I_s} = \frac{11\,\theta_1 + 5\,\theta_2}{16},\qquad \Delta = \theta_2 - \theta_1,\qquad \mathbf w = \frac{1}{I_s}\begin{pmatrix} -(B + C)\\ A + C\end{pmatrix} = \begin{pmatrix} -\tfrac{5}{16}\\[2pt] \tfrac{11}{16}\end{pmatrix}.$$ {#angdef}
 
-For the pendulum: $\varphi$ is the direction of the pendulum as a whole, the upper rod counting $11/16$ and the lower $5/16$ because the upper rod carries more inertia about the pin; $\Delta$ is how far the elbow is bent (Figure @{angles}). In the bending pattern $\mathbf w$ the upper rod turns back by $5/16$ while the lower turns forward by $11/16$, in exactly the ratio that keeps the total angular momentum zero.
+For the pendulum: $\varphi$ is the direction of the pendulum as a whole, the upper rod counting $11/16$ and the lower $5/16$ because the upper rod carries more inertia about the pin; $\Delta$ is how far the elbow is bent (Figure @{fig:angles}). In the bending pattern $\mathbf w$ the upper rod turns back by $5/16$ while the lower turns forward by $11/16$, in exactly the ratio that keeps the total angular momentum zero.
 
 @figure angles | Left: the two new angles. $\Delta$ is the bend of the elbow; $\varphi = (11\theta_1 + 5\theta_2)/16$ is the pendulum's direction as a whole. Right: the two patterns of motion on the hanging pendulum, with the horizontal velocities of elbow and tip. Spin: both rods turn together, the tip twice as fast as the elbow. Fold: the elbow moves back, the tip forward, and the angular momentum about the pin is zero.
 
@@ -228,13 +234,13 @@ $$I_s = \mathbf e^{\mathsf T}M_0\,\mathbf e = A + B + 2C = \frac83\,ml^2,\qquad 
 
 The check on $I_s$: a straight stick of mass $2m$ and length $2l$ turning about its end has $\tfrac13(2m)(2l)^2 = \tfrac83 ml^2$. For $\mu$, multiply out $\mathbf w^{\mathsf T}M_0\mathbf w = [A(B+C)^2 - 2C(B+C)(A+C) + B(A+C)^2]/I_s^2$; the bracket equals $(AB - C^2)\,I_s$. For the pendulum (@{Tsplit}) says: at the hanging position, every motion is some turning of the whole stick plus some bending of the elbow, and their energies simply add. The bending inertia $\mu$ plays the part of the reduced mass of a two-body problem.
 
-### Their momenta
+### Their momenta ★
 
-Each new angle has its momentum, defined exactly as in (@{p}): $p_\varphi = \partial T/\partial\dot\varphi = I_s\dot\varphi$ and $p_\Delta = \partial T/\partial\dot\Delta = \mu\dot\Delta$. How are they related to $p_1$ and $p_2$? By the chain rule, since $\dot\theta_i$ depends on $\dot\varphi$ and $\dot\Delta$ through (@{chg}),
+Each new angle has its momentum, defined exactly as in (@{p}): $p_\varphi = \partial T/\partial\dot\varphi = I_s\dot\varphi$ and $p_\Delta = \partial T/\partial\dot\Delta = \mu\dot\Delta$. They follow from $p_1$ and $p_2$ by the chain rule, since $\dot\theta_i$ depends on $\dot\varphi$ and $\dot\Delta$ through (@{chg}),
 
 $$p_\varphi = \sum_i \frac{\partial T}{\partial\dot\theta_i}\,\frac{\partial\dot\theta_i}{\partial\dot\varphi} = p_1 + p_2 \equiv L,\qquad p_\Delta = \sum_i \frac{\partial T}{\partial\dot\theta_i}\,\frac{\partial\dot\theta_i}{\partial\dot\Delta} = \frac{-(B + C)\,p_1 + (A + C)\,p_2}{I_s} = \frac{11\,p_2 - 5\,p_1}{16}.$$ {#pnew}
 
-For the pendulum: the momentum of $\varphi$ is the total angular momentum about the pin, $L$ of (@{pmean}); the momentum of $\Delta$ measures the bending. In matrix form $(p_\varphi, p_\Delta)^{\mathsf T} = J^{\mathsf T}\mathbf p$, where $J = (\mathbf e\ \ \mathbf w)$ is the matrix of (@{chg}): **momenta change with the transpose of the matrix that changes the angles**. That rule holds for any change of angles, and it is the whole mathematical content of what follows.
+For the pendulum: the momentum of $\varphi$ is the total angular momentum about the pin, the $p_1 + p_2$ of (@{pmean}), from now on called $L$; the momentum of $\Delta$ measures the bending. In matrix form $(p_\varphi, p_\Delta)^{\mathsf T} = \Lambda^{\mathsf T}\mathbf p$, where $\Lambda = (\mathbf e\ \ \mathbf w)$ is the matrix of (@{chg}): **momenta change with the transpose of the matrix that changes the angles**. That rule holds for any change of angles, and it is the whole mathematical content of what follows.
 
 ### The energy in the new names, and the transformation
 
@@ -242,59 +248,59 @@ With $\dot\varphi = L/I_s$ and $\dot\Delta = p_\Delta/\mu$ the energy (@{Tsplit}
 
 $$K = \frac{L^2}{2I_s} + \frac{p_\Delta^2}{2\mu} = X^2 + Y^2,\qquad X = \frac{p_1 + p_2}{\sqrt{2I_s}},\qquad Y = \frac{p_\Delta}{\sqrt{2\mu}} = \sqrt{\frac{\mu}{2}}\,\big(\dot\theta_2 - \dot\theta_1\big).$$ {#XY}
 
-$X^2$ is the **spin** energy, the energy of the pendulum turning as a straight stick with angular momentum $L$; $Y^2$ is the **fold** energy, the energy of bending the elbow. Both $X$ and $Y$ are in $\sqrt{\text J}$. Written out with the numbers of (@{M0}):
+$X^2$ is the **spin** energy, the energy of the pendulum turning as a straight stick with angular momentum $L$; $Y^2$ is the **fold** energy, the energy of bending the elbow. Both $X$ and $Y$ are in $\sqrt{\text J}$. We call the matrix that turns $(p_1, p_2)$ into $(X, Y)$ $\mathcal T$, so as not to confuse it with the kinetic energy $T$. Written out with the numbers of (@{M0}):
 
-$$\begin{pmatrix}X\\Y\end{pmatrix} = T\begin{pmatrix}p_1\\p_2\end{pmatrix},\qquad T = \begin{pmatrix} \tfrac{\sqrt3}{4} & \tfrac{\sqrt3}{4}\\[3pt] -\tfrac{5\sqrt{21}}{28} & \tfrac{11\sqrt{21}}{28}\end{pmatrix} = \begin{pmatrix} 0.4330 & 0.4330\\ -0.8183 & 1.8003\end{pmatrix}\ \frac{\sqrt{\text J}}{\text{kg}\,\text{m}^2/\text{s}}.$$ {#Tmat}
+$$\begin{pmatrix}X\\Y\end{pmatrix} = \mathcal T\begin{pmatrix}p_1\\p_2\end{pmatrix},\qquad \mathcal T = \begin{pmatrix} \tfrac{\sqrt3}{4} & \tfrac{\sqrt3}{4}\\[3pt] -\tfrac{5\sqrt{21}}{28} & \tfrac{11\sqrt{21}}{28}\end{pmatrix} = \begin{pmatrix} 0.4330 & 0.4330\\ -0.8183 & 1.8003\end{pmatrix}\ \frac{\sqrt{\text J}}{\text{kg}\,\text{m}^2/\text{s}}.$$ {#Tmat}
 
 For the pendulum: the iris strike $(3.03,\ 4.03)$ has $X^2 = 9.35\ \text{J}$ of spin and $Y^2 = 22.81\ \text{J}$ of fold, together the 32.15 J it cost.
 
-**Why $T$ can be undone.** A change of angles can always be undone (here $\theta_1 = \varphi - \tfrac{5}{16}\Delta$, $\theta_2 = \varphi + \tfrac{11}{16}\Delta$), and the determinant of $J$ is $(A + C + B + C)/I_s = 1$. So the change of momenta $J^{\mathsf T}$ can be undone too, and it keeps areas on the map. $T$ adds only the two scale factors $1/\sqrt{2I_s}$ and $1/\sqrt{2\mu}$:
+**Why $\mathcal T$ can be undone.** A change of angles can always be undone (here $\theta_1 = \varphi - \tfrac{5}{16}\Delta$, $\theta_2 = \varphi + \tfrac{11}{16}\Delta$), and the determinant of $\Lambda$ is $(A + C + B + C)/I_s = 1$. So the change of momenta $\Lambda^{\mathsf T}$ can be undone too, and it keeps areas on the map. $\mathcal T$ adds only the two scale factors $1/\sqrt{2I_s}$ and $1/\sqrt{2\mu}$:
 
-$$\det T = \frac{1}{2\sqrt{I_s\,\mu}} = \frac{1}{2\sqrt{\det M_0}} = \frac{3}{\sqrt7} = 1.134,\qquad T^{-1} = \begin{pmatrix} \tfrac{11\sqrt3}{12} & -\tfrac{\sqrt{21}}{12}\\[3pt] \tfrac{5\sqrt3}{12} & \tfrac{\sqrt{21}}{12}\end{pmatrix} = \begin{pmatrix} 1.5877 & -0.3819\\ 0.7217 & 0.3819\end{pmatrix}.$$ {#detT}
+$$\det\mathcal T = \frac{1}{2\sqrt{I_s\,\mu}} = \frac{1}{2\sqrt{\det M_0}} = \frac{3}{\sqrt7} = 1.134,\qquad \mathcal T^{-1} = \begin{pmatrix} \tfrac{11\sqrt3}{12} & -\tfrac{\sqrt{21}}{12}\\[3pt] \tfrac{5\sqrt3}{12} & \tfrac{\sqrt{21}}{12}\end{pmatrix} = \begin{pmatrix} 1.5877 & -0.3819\\ 0.7217 & 0.3819\end{pmatrix}.$$ {#detT}
 
-For the pendulum: every strike has exactly one spin-and-fold name and back, and since $\det T \ne 0$ for every real pendulum ($\det M_0 > 0$, the kinetic energy of any motion is positive), this is true for any rods.
+For the pendulum: every strike has exactly one spin-and-fold name and back, and since $\det\mathcal T \ne 0$ for every real pendulum ($\det M_0 > 0$, the kinetic energy of any motion is positive), this is true for any rods.
 
-**Why this one.** Any matrix with $T^{\mathsf T}T = G$ makes the energy a sum of squares and the ellipses circles; if $T$ is one, $QT$ is another for every rotation $Q$, because $Q^{\mathsf T}Q = 1$. The mathematics leaves one angle free. Physics fixes it, twice over. The new $X$ axis ($Y = 0$) is the set of strikes that turn the pendulum without bending it at all; the new $Y$ axis ($X = 0$) is the set that give it no angular momentum about the pin. A rotated $QT$ would mix these two, and its axes would mean nothing a person could see. Among all the straightening matrices, (@{Tmat}) is the one whose axes are motions of the real pendulum.
+**Why this one.** Any matrix with $\mathcal T^{\mathsf T}\mathcal T = G$ makes the energy a sum of squares and the ellipses circles; if $\mathcal T$ is one, $R\mathcal T$ is another for every rotation $R$, because $R^{\mathsf T}R = 1$. The mathematics leaves one angle free. Physics fixes it, twice over. The new $X$ axis ($Y = 0$) is the set of strikes that turn the pendulum without bending it at all; the new $Y$ axis ($X = 0$) is the set that give it no angular momentum about the pin. A rotated $R\mathcal T$ would mix these two, and its axes would mean nothing a person could see. Among all the straightening matrices, $\mathcal T$ of (@{Tmat}) is the one whose axes are motions of the real pendulum.
 
-@box Key result: the transformation | $T$ is not a trick done to the picture. It is the momentum map of the same pendulum described by the angles $\varphi = (11\theta_1 + 5\theta_2)/16$ and $\Delta = \theta_2 - \theta_1$, with each momentum divided by $\sqrt{2 \times \text{its inertia}}$. It can be undone because a change of angles can be undone; it is chosen because its axes are pure spin and pure fold.
+@box Key result: the transformation | $\mathcal T$ is not a trick done to the picture. It is the momentum map of the same pendulum described by the angles $\varphi = (11\theta_1 + 5\theta_2)/16$ and $\Delta = \theta_2 - \theta_1$, with each momentum divided by $\sqrt{2 \times \text{its inertia}}$. It can be undone because a change of angles can be undone; it is chosen because its axes are pure spin and pure fold.
 
 ## The same transformation as three moves {#sec:moves}
 
-For the films, $T$ is shown as three moves the eye can follow. They are one way to animate it, no more. Completing the square in (@{K}),
+To animate it, $\mathcal T$ can be shown as three moves the eye can follow. They are one way to animate it, no more. Completing the square in (@{K}),
 
 $$K = \frac{B}{2(AB - C^2)}\Big(p_1 - \frac CB\,p_2\Big)^2 + \frac{p_2^2}{2B} = \frac67\Big(p_1 - \frac32\,p_2\Big)^2 + \frac32\,p_2^2,$$ {#Kcs}
 
-so $T = Q\,D\,S$ with
+For the pendulum: the strike energy is the energy of the upper rod's own turning plus that of the push on the lower rod, each counted once. So $\mathcal T = R\,D\,S$ with
 
-$$S = \begin{pmatrix} 1 & -\tfrac32\\ 0 & 1\end{pmatrix}\ \text{(shear)},\qquad D = \begin{pmatrix} \sqrt{6/7} & 0\\ 0 & \sqrt{3/2}\end{pmatrix}\ \text{(stretch)},\qquad Q = \text{turn by } -62.11^\circ.$$ {#QDS}
+$$S = \begin{pmatrix} 1 & -\tfrac32\\ 0 & 1\end{pmatrix}\ \text{(shear)},\qquad D = \begin{pmatrix} \sqrt{6/7} & 0\\ 0 & \sqrt{3/2}\end{pmatrix}\ \text{(stretch)},\qquad R = \text{turn by } -62.11^\circ.$$ {#QDS}
 
 The shear has a meaning of its own. Its amount is the $C/B = 3/2$ of (@{still}), and
 
 $$p_1 - \frac CB\,p_2 = \Big(A\dot\theta_1 + C\dot\theta_2\Big) - \frac CB\Big(C\dot\theta_1 + B\dot\theta_2\Big) = \Big(A - \frac{C^2}{B}\Big)\,\dot\theta_1 = \frac{7}{12}\,\dot\theta_1.$$ {#shear}
 
-For the pendulum: after the shear the horizontal axis measures the upper rod's own angular velocity, with the lower rod's drag taken out. The stretch then makes the two weights equal, so ellipses become circles, and the turn puts the spin direction on the horizontal axis (Figure @{moves}). Figure @{twelve} shows twelve strikes of equal energy named both ways.
+For the pendulum: after the shear the horizontal axis measures the upper rod's own angular velocity, with the lower rod's drag taken out. The stretch then makes the two weights equal, so ellipses become circles, and the turn puts the spin direction on the horizontal axis (Figure @{fig:moves}). Figure @{fig:twelve} shows twelve strikes of equal energy named both ways.
 
-@figure moves | $T = QDS$ as three moves, applied to the whole plane: the grey grid is the old $p_1, p_2$ grid carried along, the wine curves are $K = 9.8$ and $39.2\ \text{J}$, the dashed lines the spin (gold) and fold (blue) directions. After the turn, spin lies along the horizontal and fold along the vertical.
+@figure moves | $\mathcal T = RDS$ as three moves, applied to the whole plane: the grey grid is the old $p_1, p_2$ grid carried along, the wine curves are $K = 9.8$ and $39.2\ \text{J}$, the dashed lines the spin (gold) and fold (blue) directions. After the turn, spin lies along the horizontal and fold along the vertical.
 
 @figure twelve | The same twelve strikes, each carrying 20 J, named two ways. Left, by the two pushes: a tilted, squashed ring. Right, by spin and fold: a round ring. Gold: pure spin, $(7.10,\ 3.23)$, in the ratio $11 : 5$. Blue: pure fold, $(-1.71,\ 1.71)$, equal and opposite.
 
-## Does the pendulum change? {#sec:machines}
+## Straightening renames; it moves no rod {#sec:machines}
 
-No. Straightening moves no rod. Every point of the straightened map is the same strike as before, struck on the same pendulum, followed by the same equations with the same gravity, and it keeps its colour. Only its name changes: instead of "this much push on the upper rod and this much on the lower", it is called "this much spin and this much fold". Figure @{straight} in Act III is Figure @{map} renamed point by point.
+Straightening moves no rod. Every point of the straightened map is the same strike as before, struck on the same pendulum, followed by the same equations with the same gravity, and it keeps its colour. Only its name changes: instead of "this much push on the upper rod and this much on the lower", it is called "this much spin and this much fold". Figure @{fig:straight} in Act III is Figure @{fig:map} renamed point by point.
 
-So what is the straightened picture, physically? It is the map that a pendulum maker would draw whose instruments read $\varphi$ and $\Delta$ instead of $\theta_1$ and $\theta_2$. And there is a real machine whose own controls give exactly these names: a **striking machine** with two strikers (Figure @{strikers}).
+Physically, the straightened picture is the map that a pendulum maker would draw whose instruments read $\varphi$ and $\Delta$ instead of $\theta_1$ and $\theta_2$. And there is a real machine whose own controls give exactly these names: a **striking machine** with two strikers (Figure @{fig:strikers}).
 
-**A hammer that gives pure spin.** A horizontal blow of impulse $F$ on the straight hanging pendulum, at a depth $s$ below the pin on the lower rod ($l < s < 2l$), has by (@{blow}) the impulses $J_1 = F\,\partial x/\partial\theta_1 = F\,l$ and $J_2 = F\,\partial x/\partial\theta_2 = F\,(s - l)$. It is pure spin when $\mathbf p$ points along $M_0\mathbf e = (A + C,\ B + C)$, the momentum of the straight stick turning:
+**A hammer that gives pure spin.** A horizontal blow of impulse $\Pi$ (in N·s) on the straight hanging pendulum, at a depth $s$ below the pin on the lower rod ($l < s < 2l$), has by (@{blow}) the impulses $J_1 = \Pi\,\partial x/\partial\theta_1 = \Pi\,l$ and $J_2 = \Pi\,\partial x/\partial\theta_2 = \Pi\,(s - l)$. It is pure spin when $\mathbf p$ points along $M_0\mathbf e = (A + C,\ B + C)$, the momentum of the straight stick turning:
 
-$$\frac{s - l}{l} = \frac{B + C}{A + C}\quad\Longrightarrow\quad s = l\,\frac{I_s}{A + C} = \frac{16}{11}\,l = 1.45\ \text{m},\qquad X = \frac{4\sqrt3}{11}\,F\,l = 0.630\,F\,l\ \big(\sqrt{\text J}\big),\quad Y = 0.$$ {#hammer}
+$$\frac{s - l}{l} = \frac{B + C}{A + C}\quad\Longrightarrow\quad s = l\,\frac{I_s}{A + C} = \frac{16}{11}\,l = 1.45\ \text{m},\qquad X = \frac{4\sqrt3}{11}\,\frac{\Pi}{\sqrt m} = 0.630\,\frac{\Pi}{\sqrt m},\quad Y = 0.$$ {#hammer}
 
-For the pendulum: struck there, $0.45\ \text{m}$ below the elbow, the pendulum swings off as one straight stick, and the hammer's strength reads $X$ directly.
+For the pendulum: struck there, $0.45\ \text{m}$ below the elbow, the pendulum swings off as one straight stick, and the hammer's impulse reads $X$ directly: 0.630 √J for each N·s on the 1 kg rods.
 
-**A motor that gives pure fold.** A motor at the elbow pushes the lower rod one way and the upper rod the other with equal and opposite torques, so its angular impulse $\bar J$ gives $\mathbf p = (-\bar J,\ \bar J)$. Then $L = p_1 + p_2 = 0$ and, by (@{pnew}), $p_\Delta = \bar J$:
+**A motor that gives pure fold.** A motor at the elbow pushes the lower rod one way and the upper rod the other with equal and opposite torques, so its angular impulse $\bar J$ (in N·m·s) gives $\mathbf p = (-\bar J,\ \bar J)$. Then $L = p_1 + p_2 = 0$ and, by (@{pnew}), $p_\Delta = \bar J$:
 
-$$X = 0,\qquad Y = \frac{\bar J}{\sqrt{2\mu}} = \sqrt{\frac{48}{7}}\,\bar J = 2.62\,\bar J\ \big(\sqrt{\text J}\big).$$ {#motor}
+$$X = 0,\qquad Y = \frac{\bar J}{\sqrt{2\mu}} = \sqrt{\frac{48}{7}}\,\frac{\bar J}{l\sqrt m} = 2.62\,\frac{\bar J}{l\sqrt m}.$$ {#motor}
 
-This holds for every double pendulum, whatever its rods: an elbow motor cannot change the angular momentum about the pin, because its two torques cancel there. The striking machine's two dials are $X$ and $Y$ up to fixed factors, and its own map, drawn on its own dials, is upright with circles of equal energy. It is the same pendulum with different strikers.
+For the pendulum: the motor's kick reads $Y$ directly, 2.62 √J for each N·m·s on 1 kg, 1 m rods. Pure fold holds for every double pendulum, whatever its rods: an elbow motor cannot change the angular momentum about the pin, because its two torques cancel there. The striking machine's two dials are $X$ and $Y$ up to fixed factors, and its own map, drawn on its own dials, is upright with circles of equal energy. It is the same pendulum with different strikers.
 
 **A different machine, with no tie.** The other way to get an upright map is to remove the tie. Hang the lower rod from the elbow by its middle, like a propeller. Then its centre sits at the elbow, so $C = 0$; it is balanced on its pin, so gravity cannot turn it, $U_2 = 0$; and about its middle $B = ml^2/12$. Its strike energy is
 
@@ -306,7 +312,7 @@ with upright ellipses and no transformation needed. But this is a **different ma
 
 @part III | Why 60° | Question 6: why the two lashes stand at exactly 60° from pure spin, and why they are bright.
 
-## Spin and fold on the table, at every bend {#sec:barrier}
+## Spin and fold on the table, at every bend ★ {#sec:barrier}
 
 A figure skater spinning with arms out pulls them in and spins much faster. Her angular momentum is fixed; pulling in lowers her moment of inertia, so her spin energy $L^2/2I$ goes up, and her arm muscles must pay for it. A pendulum folding its elbow does the same: folded, it is a shorter, lighter stick, and turning with the same angular momentum costs more energy.
 
@@ -318,7 +324,7 @@ where $I(\Delta)$ is the moment of inertia of the pendulum frozen with its elbow
 
 $$E = T = \frac{L^2}{2I(\Delta)} + \tfrac12\,\mu(\Delta)\,\dot\Delta^2,\qquad \mu(\Delta) = B - \frac{(B + C\cos\Delta)^2}{I(\Delta)} = \frac{AB - C^2\cos^2\Delta}{I(\Delta)}.$$ {#E}
 
-The last step uses $B\,I - (B + Cc)^2 = AB + B^2 + 2BCc - B^2 - 2BCc - C^2c^2 = AB - C^2c^2$. At $\Delta = 0$ this is (@{Tsplit}) again. For the pendulum (@{E}) says: the elbow moves like a ball rolling in a valley. The height of the valley floor is $L^2/2I(\Delta)$, lowest when the pendulum is straight ($I = I_s$) and highest when it is folded ($I = I_f = A + B - 2C$). Whatever energy is left over moves the elbow (Figure @{barrier}).
+The last step uses $B\,I - (B + Cc)^2 = AB + B^2 + 2BCc - B^2 - 2BCc - C^2c^2 = AB - C^2c^2$. At $\Delta = 0$ this is (@{Tsplit}) again. For the pendulum (@{E}) says: the elbow moves like a ball rolling in a valley. The height of the valley floor is $L^2/2I(\Delta)$, lowest when the pendulum is straight ($I = I_s$) and highest when it is folded ($I = I_f = A + B - 2C$). Whatever energy is left over moves the elbow (Figure @{fig:barrier}).
 
 @figure barrier | The elbow's valley on the table, in units of the spin energy $X^2$. The black curve is $L^2/2I(\Delta) \div X^2 = I_s/I(\Delta)$; at the fold it reaches $I_s/I_f = 4$. A strike $55^\circ$ from pure spin carries $3.04\,X^2$: the elbow turns back at $\Delta = \pm 142^\circ$ and swings. A strike $65^\circ$ from pure spin carries $5.60\,X^2$ and folds through, again and again.
 
@@ -340,7 +346,7 @@ $$p_1 = \big(19 \mp 4\sqrt{21}\big)\,p_2:\qquad p_1 = 0.6697\,p_2\ \ (56.2^\circ
 
 Both sides of (@{fold}) grow as the square of the strike, so the border depends only on the strike's direction, never on its strength: on the map, the lines run out to the edges.
 
-@figure straight | The map of Figure @{map}, renamed by spin $X$ and fold $Y$: the same strikes, the same colours. The curves of equal energy are circles; the two bright lashes cross at $60^\circ$ from the spin axis, as (@{sixty}) says. Picture: `public/images/fig13/eye-spin-fold.webp`.
+@figure straight | The map of Figure @{fig:map}, renamed by spin $X$ and fold $Y$: the same strikes, the same colours. The curves of equal energy are circles; the two bright lashes cross at $60^\circ$ from the spin axis, as (@{sixty}) says. Picture: `public/images/fig13/eye-spin-fold.webp`.
 
 ## Gravity back on: why the lashes are bright {#sec:lashes}
 
@@ -357,6 +363,10 @@ Now put the pendulum back on its hook. However hard the strike, gravity's torque
 
 On the table, reversing the fold ($Y \to -Y$) changes neither $E$ nor $L$, so the straightened map would be a mirror image about the spin axis. With gravity it nearly is: mirrored strikes get the same verdict 97 % of the time above 196 J and 69 % in the iris, where gravity matters most.
 
+## How the map is computed, and where the model stops {#sec:limits}
+
+Every pixel of the map is two pendulums, the strike and its twin, followed with the full equations (@{H}) by the classical fourth-order Runge–Kutta method with a fixed step of $0.05/120\ \text{s}$, in 64-bit arithmetic (`tools/fig13/chaos_map.py`; the fine maps on graphics cards with `kaggle_fractal.py`, checked against the same code on the processor to $10^{-10}$). The twin starts $10^{-4}$ rad off in $\theta_1$; the distance between the two in the space of $(\theta_1, \theta_2, p_1, p_2)$ is capped at 1, averaged over the watch time, and turned into the brightness $v$ of Section @{sec:strike}. Three things limit what the picture can say. The **watch time** is finite: a strike whose twin needs longer to drift away is painted dark although it is chaotic, so the inner edge of the iris sinks as one watches longer (for strikes close to pure spin, from about 16 J at 6.67 s to about 12 J at 26.67 s). The **model** has thin rigid rods, frictionless joints and a blow of zero duration; a real pendulum loses energy at its joints, so a real twin experiment lasts only seconds. And the **picture** stores each value in 8 bits, which rounds $v$ to about 0.002. A more complete model would add joint friction and the finite size of the rods; the energy thresholds (@{thr}) and the 60° of (@{sixty}), which come from the inertias alone, would not move.
+
 That completes the eye: the **pupil** is where no rod can go over the top; the **iris** is where strike and gravity are a match; the **lashes** are the table's separatrices, made bright by gravity; and the **lean** is the tie between the rods.
 
 @part - | Summary: the seven questions, answered | In their original order, with the equations that carry each answer.
@@ -367,11 +377,11 @@ That completes the eye: the **pupil** is where no rod can go over the top; the *
 
 **2. Where gravity is.** Not in the place of a point, nor in the shape of the curves of equal strike energy (@{K}): the strike is over before gravity acts, and on the hanging pendulum gravity adds the same $-19.6\ \text{J}$ to every point. Gravity is in the thresholds 9.8, 29.4 and 39.2 J (@{thr}) that make pupil and iris, and in the torque (@{Ldot}) that drives the motion after the strike and so decides every colour. Without it the motion would be regular everywhere.
 
-**3. Why the eye leans.** The tie $C = \tfrac12 ml^2$ between the rods. A push on the lower rod alone turns the upper rod backwards (@{tie}); the strike energy gets the cross term $-2C\,p_1p_2$; the curves of equal energy tilt by $22.5^\circ$ (@{tilt}); measured by energy, the two momentum axes stand at $138.6^\circ$ (@{alpha}).
+**3. Why the eye leans.** The tie $C = \tfrac12 ml^2$ between the rods. A push on the lower rod alone turns the upper rod backwards (@{tieeq}); the strike energy gets the cross term $-2C\,p_1p_2$; the curves of equal energy tilt by $22.5^\circ$ (@{tilt}); measured by energy, the two momentum axes stand at $138.6^\circ$ (@{alpha}).
 
-**4. The transformation.** $T$ of (@{Tmat}) is the momentum map of the same pendulum described by the angles $\varphi = (11\theta_1 + 5\theta_2)/16$ and $\Delta = \theta_2 - \theta_1$, each momentum divided by $\sqrt{2\times\text{its inertia}}$ (@{pnew}), (@{XY}). It can be undone because a change of angles can be undone ($\det T = 3/\sqrt7$, (@{detT})). It is this one, among all that make the ellipses circles, because its axes are motions of the real pendulum: pure spin and pure fold. Shear, stretch and turn (@{QDS}) are one way to animate it; the shear $3/2 = C/B$ is the tie measured.
+**4. The transformation.** $\mathcal T$ of (@{Tmat}) is the momentum map of the same pendulum described by the angles $\varphi = (11\theta_1 + 5\theta_2)/16$ and $\Delta = \theta_2 - \theta_1$, each momentum divided by $\sqrt{2\times\text{its inertia}}$ (@{pnew}), (@{XY}). It can be undone because a change of angles can be undone ($\det T = 3/\sqrt7$, (@{detT})). It is this one, among all that make the ellipses circles, because its axes are motions of the real pendulum: pure spin and pure fold. Shear, stretch and turn (@{QDS}) are one way to animate it; the shear $3/2 = C/B$ is the tie measured.
 
-**5. Does the system change?** No pendulum moves; each strike keeps its colour and gets a new name. The straightened map is what a striking machine with a hammer at $16l/11$ below the pin (pure spin, (@{hammer})) and a motor at the elbow (pure fold, (@{motor})) would draw on its own dials. A machine with no tie, the lower rod hung at its middle (@{notie}), has an upright map too, but it is a different machine, and never chaotic.
+**5. The system does not change.** No pendulum moves; each strike keeps its colour and gets a new name. The straightened map is what a striking machine with a hammer at $16l/11$ below the pin (pure spin, (@{hammer})) and a motor at the elbow (pure fold, (@{motor})) would draw on its own dials. A machine with no tie, the lower rod hung at its middle (@{notie}), has an upright map too, but it is a different machine, and never chaotic.
 
 **6. Why 60°.** On the table the elbow moves in a valley $L^2/2I(\Delta)$ (@{E}). It folds through when $E > L^2/2I_f$; a folded stick has a quarter of the straight stick's inertia, so the condition is $Y^2 > 3X^2$ (@{sixty}): beyond $60^\circ$ from pure spin. Near these lines gravity tips the elbow one way or the other, and the lashes turn bright.
 
@@ -382,13 +392,13 @@ That completes the eye: the **pupil** is where no rod can go over the top; the *
 - **The other push.** Show from (@{M0}) that a push on the upper rod alone, $\mathbf p = (1, 0)$, starts the tip moving backwards at $0.86\ \text{m/s}$. Which way does the tip move if the upper rod is pushed with $\mathbf p = (2, 1)$?
 - **The sweet spot.** A hammer strikes the hanging pendulum horizontally on the upper rod, at depth $s < l$. Show that the strike can never be pure spin, and find the angle of the strike from the spin axis as a function of $s$.
 - **Heavier lower rod.** Let the lower rod have mass $3m$ and the upper $m$, both of length $l$. Compute $A$, $B$, $C$, $I_s$, $I_f$ and the angle $\arccos\sqrt{I_f/I_s}$ of the lashes.
-- **Gravity during a slow push.** Repeat the estimate of Section @{sec:table} for a push lasting 0.1 s instead of 1 ms. Is the map's picture of a "strike" still honest?
+- **Gravity during a slow push.** Repeat the estimate of Section @{sec:table} for a push lasting 0.1 s instead of 1 ms. Say whether the map's picture of a "strike" is still honest.
 
 ## Sources {#sec:sources}
 
 - 2swap, *Double Pendulums are Chaoticn't* (2025), and the repository swaptube: the map and its brightness measure.
-- J. S. Heyl, *The Double Pendulum Fractal* (2008): the momenta of two equal rods and the energy argument for flips.
-- M. Z. Rafat, M. S. Wheatland, T. R. Bedding, *Dynamics of a double pendulum with distributed mass*, arXiv:0812.0393: without gravity the total angular momentum is conserved and the motion cannot be chaotic.
-- H. R. Dullin, *Melnikov's method applied to the double pendulum*, Z. Phys. B 93 (1994): without gravity the pendulum has a stable stretched and an unstable folded motion; the case $C = 0$ is integrable.
-- J. A. Shapiro, Rutgers lecture notes on classical mechanics: the mass matrix as a metric on configuration space.
+- J. S. Heyl, [*The Double Pendulum Fractal*](https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf) (2008): the momenta of two equal rods and the energy argument for flips.
+- M. Z. Rafat, M. S. Wheatland, T. R. Bedding, [*Dynamics of a double pendulum with distributed mass*](https://arxiv.org/abs/0812.0393), arXiv:0812.0393: without gravity the total angular momentum is conserved and the motion cannot be chaotic.
+- H. R. Dullin, [*Melnikov's method applied to the double pendulum*](https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf), Z. Phys. B 93 (1994): without gravity the pendulum has a stable stretched and an unstable folded motion; the case $C = 0$ is integrable.
+- J. A. Shapiro, [Rutgers lecture notes on classical mechanics](https://www.physics.rutgers.edu/~shapiro/507/lects/genshrtpath.pdf): the mass matrix as a metric on configuration space.
 - The numbers: `tools/fig13/derivation_numbers.py` (SymPy) and `tools/fig13/spin_fold_check.wl` (Wolfram Language). The map's shares: `tools/fig13/spin_fold.py`, the chaos map of Fig. 13.

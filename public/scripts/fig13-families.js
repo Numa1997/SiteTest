@@ -14,10 +14,10 @@
     const VIEWS = {
         kind: {
             src: 'families-petals.webp', box: [-PW, PW, -PH, PH],
-            key: `<b>Petals in the drawing</b> ${petals}<span><i style="background:#fff"></i>butterfly</span>`,
+            key: `<b>Lobes in the drawing</b> ${petals}<span><i style="background:#fff"></i>butterfly</span>`,
             say: `<p><b>What you see.</b> Every coloured line is a row of strikes that make the pendulum repeat. Pick any point on a line, strike the hanging pendulum that hard, and its tip draws one closed curve and then retraces it for ever. There is no friction in this model, so nothing dies away: repeating means exactly repeating.</p>
 <p><b>Why lines and not dots.</b> A strike is two numbers, the push on each rod. The motion repeats when there is a moment at which both rods are straight up or straight down together; from there the pendulum runs its own film backwards and arrives where it began. That is one demand on two numbers, and one demand on two numbers leaves a line, the way "height 500 m" leaves a contour line on a map. Walk along a line and the drawing changes smoothly: same number of turns, a little larger or smaller, a little faster or slower.</p>
-<p><b>The colours.</b> The colour counts the petals of the drawing, which is how many more times one rod goes round than the other in one lap. White lines are butterflies: the upper rod only swings while the lower one goes round. Far from the centre the strike is so hard that gravity hardly matters, and the lines run out straight like spokes. Near the centre gravity bends them, and inside the bright ring of the eye they crowd, split and break off.</p>`
+<p><b>The colours.</b> The colour counts the lobes of the drawing, which is how many more times one rod goes round than the other in one lap. White lines are butterflies: the upper rod only swings while the lower one goes round. Far from the centre the strike is so hard that gravity hardly matters, and the lines run out straight like spokes. Near the centre gravity bends them, and inside the bright ring of the eye they crowd, split and break off.</p>`
         },
         stab: {
             src: 'families-stability.webp', box: [-PW, PW, -PH, PH],
@@ -47,7 +47,7 @@
     const O = (window.FIG13_CATALOGUE || []).map((r, i) => ({ i, p1: r[0], p2: r[1], T: r[2], n1: r[3], n2: r[4], E: r[5], s: r[6] }));
     const dots = O.map(o => { const d = document.createElement('span'); d.className = 'fam__dot'; inner.appendChild(d); return d; });
     const stabOf = s => Math.abs(Math.abs(s) - 2) <= .01 ? 'neutral' : Math.abs(s) < 2 ? 'stable' : s > 2 ? 'unstable' : 'unstable and flipping';
-    const nameOf = o => o.n1 === 0 ? `a butterfly (lower rod ${Math.abs(o.n2)} turns per lap)` : `a flower of ${Math.abs(o.n1 - o.n2)} petal${Math.abs(o.n1 - o.n2) === 1 ? '' : 's'} (turns per lap ${o.n1}, ${o.n2})`;
+    const nameOf = o => o.n1 === 0 ? `a butterfly (lower rod ${Math.abs(o.n2)} turns per lap)` : `a rotating orbit of ${Math.abs(o.n1 - o.n2)} lobe${Math.abs(o.n1 - o.n2) === 1 ? '' : 's'} (turns per lap ${o.n1}, ${o.n2})`;
     const X = p1 => { const b = VIEWS[view].box; return (p1 - b[0]) / (b[1] - b[0]); }, Y = p2 => { const b = VIEWS[view].box; return (b[3] - p2) / (b[3] - b[2]); };
 
     function place() {

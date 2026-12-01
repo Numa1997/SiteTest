@@ -1,21 +1,30 @@
 """The figures of the Fig. 13 lecture notes on the eye (notes/fig13/derivation/straightening.md), as SVG files.
 
-Run:  python3 tools/fig13/derivation_figs.py notes/fig13/derivation/figs
+Run:  python3 tools/fig13/derivation_figs.py notes/fig13/derivation/figs      # the note's figures, in Latin Modern
+      python3 tools/fig13/derivation_figs.py --page                            # the same drawings in the house fonts (IBM Plex Sans,
+                                                                               # numbers in IBM Plex Mono), written inline into the Fig. 13
+                                                                               # page between <!-- story:NAME --> and <!-- /story:NAME -->
 Every coordinate is computed here from the model of the notes (two uniform rods, 1 kg and 1 m, g = 9.8 m/s^2); nothing is traced
 by hand. The two map pictures are the page's own (public/images/fig13/eye-struck.webp, eye-spin-fold.webp, ranges from spin_fold.py);
 this script only letters them. Text is set in Latin Modern, which the note's page loads.
 """
 import math, os, sys
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else 'figs'
-os.makedirs(OUT, exist_ok=True)
+PAGE_MODE = '--page' in sys.argv
+OUT = next((a for a in sys.argv[1:] if not a.startswith('--')), 'figs')
+if not PAGE_MODE:
+    os.makedirs(OUT, exist_ok=True)
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from PIL import Image                                  # the map pictures as JPEG copies: Chromium embeds JPEG as it is, so the PDF stays small
-for name, w in (('eye-struck', 1800), ('eye-spin-fold', 1300)):
+for name, w in (() if PAGE_MODE else (('eye-struck', 1800), ('eye-spin-fold', 1300))):
     im = Image.open(os.path.join(ROOT, 'public/images/fig13', name + '.webp')).convert('RGB')
     im.thumbnail((w, w)); im.save(os.path.join(OUT, name + '.jpg'), quality=86)
 INK, WINE, BLUE, GOLD, GREY, LIGHT = '#1c1518', '#7a1f2b', '#2a6a99', '#a8730c', '#8a8285', '#d9d3d0'
 FONT = "font-family=\"'Latin Modern Roman', serif\""
+SIZE = 1.0
+if PAGE_MODE:                                          # the page's sections are set in IBM Plex Sans; Plex is wider than Latin Modern
+    FONT, SIZE = "font-family=\"'IBM Plex Sans', system-ui, sans-serif\"", 0.86
+PAGE_SVG = {}
 
 # ---- the model (equal uniform rods, m = l = 1)
 A, B, C = 4 / 3, 1 / 3, 1 / 2
@@ -35,12 +44,19 @@ assert abs(K(3.03, 4.03) - sum(v * v for v in toXY(3.03, 4.03))) < 1e-12
 
 
 def svg(name, w, h, body):
+    if PAGE_MODE:                                      # unique marker ids on a page that holds several figures; size set by CSS
+        body = body.replace('url(#ah)', f'url(#ah-{name})')
+        PAGE_SVG[name] = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" {FONT} font-size="17" role="img">'
+                          f'<defs><marker id="ah-{name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+                          f'<path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>{body}</svg>')
+        return
     s = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {w} {h}" width="{w}" height="{h}" {FONT} font-size="17">\n' \
         f'<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>\n{body}\n</svg>\n'
     open(os.path.join(OUT, name + '.svg'), 'w').write(s)
 
 
 def text(x, y, s, size=17, col=INK, anchor='start', italic=False, weight=None):
+    size = round(size * SIZE, 1)
     st = ' font-style="italic"' if italic else ''
     wt = f' font-weight="{weight}"' if weight else ''
     return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{col}" text-anchor="{anchor}"{st}{wt}>{s}</text>'
@@ -121,7 +137,7 @@ def fig_machine():
     b += text(x0, 140, 'lower rod: mass m, length l,', 16, WINE) + text(x0, 162, 'turns about the elbow', 16, WINE)
     b += text(x0, 200, 'angles from straight down,', 16, GREY) + text(x0, 222, 'counterclockwise positive', 16, GREY)
     b += f'<circle cx="{x0 + 6}" cy="255" r="5" fill="{GOLD}"/>' + text(x0 + 18, 261, 'centre of each rod', 16, GOLD)
-    b += text(x0, 300, 'state: (θ₁, θ₂, p₁, p₂),', 16) + text(x0, 322, 'four numbers', 16)
+    b += text(x0, 300, 'two angles fix where', 16) + text(x0, 322, 'every bit of the rods is', 16)
     svg('machine', W, H, b)
 
 
@@ -173,7 +189,7 @@ def map_frame(img, W0, H0, HX, HY, ticks_x, ticks_y, xlab, ylab, extra='', scale
     return W, H, b, X, Y
 
 
-def tag(x, y, s, col='#fff', size=15, anchor='middle'):
+def tag(x, y, s, col='#fff', size=22, anchor='middle'):
     a = f'x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}"'
     return f'<text {a} fill="none" stroke="#140d10" stroke-opacity="0.85" stroke-width="2.4" stroke-linejoin="round">{s}</text><text {a} fill="{col}">{s}</text>'
 
@@ -193,10 +209,10 @@ def fig_straight():
                               'spin X (√J)', 'fold Y (√J)', scale=0.2)
     for kv, lab in ((9.8, '9.8 J'), (29.4, '29.4 J'), (39.2, '39.2 J')):
         r = math.sqrt(kv); a = math.radians(-35 if kv != 29.4 else -25)
-        b += tag(X(r * math.cos(a)) + 4, Y(r * math.sin(a)) + 4, lab, '#fff', 12, 'start')
+        b += tag(X(r * math.cos(a)) + 4, Y(r * math.sin(a)) + 4, lab, '#fff', 17, 'start')
     a60 = math.radians(60)
     b += arcpath(X(0), Y(0), 46, 0, -a60, '#cfe9ff', 2.2)
-    b += tag(X(0) + 52, Y(0) - 26, '60°', '#cfe9ff', 15, 'start')
+    b += tag(X(0) + 52, Y(0) - 26, '60°', '#cfe9ff', 20, 'start')
     svg('straight', W, H, b)
 
 
@@ -285,12 +301,13 @@ def fig_ellipses():
         b += line(cx - Lh * ux, cy + Lh * uy, cx + Lh * ux, cy - Lh * uy, col, 1.4, '2 4')
         b += text(cx - Lh * ux + (6 if ux < 0 else -6), cy + Lh * uy + 16, nm, 14, col, 'start' if ux < 0 else 'end')
     # right panel: the unit pushes measured by energy
-    rx, ry, R = 620, 210, 110
+    rx, ry = 600, 230
     al = math.radians(138.59)
-    b += line(rx, ry, rx + R, ry, INK, 2.4, arrow=True) + line(rx, ry, rx + R * math.cos(al), ry - R * math.sin(al), INK, 2.4, arrow=True)
+    R1, R2 = 75 * math.sqrt(K(1, 0)), 75 * math.sqrt(K(0, 1))    # length proportional to sqrt(energy): 0.93 and 1.85
+    b += line(rx, ry, rx + R1, ry, INK, 2.4, arrow=True) + line(rx, ry, rx + R2 * math.cos(al), ry - R2 * math.sin(al), INK, 2.4, arrow=True)
     b += arcpath(rx, ry, 36, 0, -al, WINE, 1.6) + text(rx + 6, ry - 44, '138.6°', 15, WINE)
-    b += text(rx + R - 6, ry + 22, 'p₁', 17, INK, italic=True) + text(rx + R * math.cos(al) - 6, ry - R * math.sin(al) - 8, 'p₂', 17, INK, italic=True)
-    b += text(rx - 10, 300, 'the two pushes, drawn so that', 14, GREY, 'middle') + text(rx - 10, 318, 'length² = energy they carry', 14, GREY, 'middle')
+    b += text(rx + R1 - 6, ry + 22, '(1, 0)', 15, INK) + text(rx + R2 * math.cos(al) - 10, ry - R2 * math.sin(al) - 10, '(0, 1)', 15, INK)
+    b += text(rx - 10, 300, 'unit pushes on each rod, drawn with', 14, GREY, 'middle') + text(rx - 10, 318, 'length² ∝ the energy they carry', 14, GREY, 'middle')
     svg('ellipses', W, H, b)
 
 
@@ -442,16 +459,30 @@ def fig_barrier():
     for ang, col in ((55, BLUE), (65, WINE)):
         Ev = 1 / math.cos(math.radians(ang))**2
         b += line(x0, Yv(Ev), x0 + w, Yv(Ev), col, 2)
-        b += text(x0 + 8, Yv(Ev) - 7, f'strike {ang}° from spin: E = {Ev:.2f} X²', 14, col)
+        b += text(Xd(0), Yv(Ev) - 7, f'strike {ang}° from spin: E = {Ev:.2f} X²', 14, col, 'middle')
         if Ev < 4:                          # turning points: where the energy line meets the barrier
             dt = math.degrees(math.acos((IS / Ev - A - B) / (2 * C)))
             for d in (-dt, dt):
                 b += f'<circle cx="{Xd(d):.1f}" cy="{Yv(Ev):.1f}" r="5" fill="{col}"/>'
-            b += text(Xd(55), Yv(Ev) + 20, f'turns back at Δ = ±{dt:.0f}°', 13, col, 'middle')
+            b += text(Xd(0), Yv(Ev) + 20, f'turns back at Δ = ±{dt:.0f}°', 13, col, 'middle')
     b += text(Xd(0), Yv(0.45), 'stretched', 13, GREY, 'middle') + text(Xd(150), Yv(0.45), 'folded', 13, GREY, 'middle')
     svg('barrier', W, H, b)
 
 
-for fn in (fig_machine, fig_strike, fig_map, fig_straight, fig_table, fig_tie, fig_ellipses, fig_angles, fig_twelve, fig_moves, fig_strikers, fig_barrier):
-    fn()
-print('figures written to', OUT)
+if not PAGE_MODE:
+    for fn in (fig_machine, fig_strike, fig_map, fig_straight, fig_table, fig_tie, fig_ellipses, fig_angles, fig_twelve, fig_moves, fig_strikers, fig_barrier):
+        fn()
+    print('figures written to', OUT)
+else:
+    import re
+    for fn in (fig_strike, fig_table, fig_tie, fig_angles, fig_twelve, fig_moves, fig_strikers, fig_barrier):
+        fn()
+    page_path = os.path.join(ROOT, 'public/simulations/momentum-spirographs.html')
+    page = open(page_path, encoding='utf8').read()
+    done = []
+    for name, s in PAGE_SVG.items():
+        pat = re.compile(r'(<!-- story:%s -->).*?(<!-- /story:%s -->)' % (name, name), re.S)
+        if pat.search(page):
+            page = pat.sub(lambda m: m.group(1) + s + m.group(2), page); done.append(name)
+    open(page_path, 'w', encoding='utf8').write(page)
+    print('inline figures written into the page:', ', '.join(done) or 'none (no markers)')
