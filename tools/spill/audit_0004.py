@@ -20,7 +20,7 @@ import jax.numpy as jnp  # noqa: E402
 import stout_jax as SJ  # noqa: E402
 EVPMODE = os.environ.get("EVPFIX", "0"); EVPFIX = EVPMODE in ("1", "proj", "mass")   # "1": evp_consistent + evp_hw (0007); "proj": evp_projgrad + evp_hw (Neon, 30 Nov); "mass": proj_mass + evp_hw (Neon, 1 Dec)
 SUB = os.environ.get("SUBRUN", "smoke"); DXA = float(os.environ.get("DX", "0.003")); ONLY = os.environ.get("ONLY", "rot,slab,ident,slosh").split(",")
-VOUT = os.path.join(OUT, {"1": "audit_0004_fix", "proj": "audit_0004_proj", "mass": "audit_0004_mass"}.get(EVPMODE, "audit_0004")); os.makedirs(VOUT, exist_ok=True)
+VOUT = os.path.join(OUT, {"1": "audit_0004_fix", "proj": "audit_0004_proj", "mass": "audit_0004_mass"}.get(EVPMODE, "audit_0004") + ("" if os.environ.get("DT_FAC", "1") == "1" else "_dt" + os.environ["DT_FAC"])); os.makedirs(VOUT, exist_ok=True)
 T0 = time.time()
 js = open(os.path.join(ROOT, "public", "scripts", "guinness-glass.js")).read()
 RG = np.array([float(v) for v in js.split("R: [")[1].split("]")[0].split(",")]); DZP, FILL = 0.0005, 0.125; F16 = (0.155, 0.062, -0.030)
@@ -110,7 +110,7 @@ if "slosh" in ONLY:
     try:
         PA, PT, P0, T = 3.4, 0.15, 0.05, 1.0
         G, S, s, info = setup(SJ, DXA, True)
-        cs = math.sqrt(SJ.G_HEAD / SJ.RHO_HEAD); dt_el = 0.40 * DXA / cs
+        cs = math.sqrt(SJ.G_HEAD / SJ.RHO_HEAD); dt_el = 0.40 * DXA / cs * float(os.environ.get("DT_FAC", "1"))   # DT_FAC (1 Dec): diagnostic, a shorter elastic step (splitting-error test)
         say(f"slosh: grid {G.nx} x {G.ny} x {G.nz}, N {S.N} (stout {S.N_stout}, head {S.N_head}), m_stout0 {S.m_stout0:.6f} kg, m_head0 {S.m_head0:.6f} kg, "
             f"V_head {S.V_head:.4e} m^3, m_floor {S.m_floor:.4e} kg, dt_el {dt_el:.4e} s")
         prep = jax.jit(S.prepare); step = jax.jit(lambda s, pr, dt, gx: S.step(s, dt, gx, -9.81, prep=pr))
@@ -121,7 +121,7 @@ if "slosh" in ONLY:
         fh = open(os.path.join(VOUT, f"slosh_audit_{SUB}.jsonl"), "w"); fh.write(json.dumps(rows[0]) + "\n")
         t = 0.0; k = 0; vmax = 0.0; nmax = 5 if SUB == "smoke" else 10 ** 9; tc = time.time()
         keys = ("dE_P2G", "dE_visc", "dE_wall", "dE_dev", "dE_grav_proj", "dE_G2P_coll", "dE_mech", "W_sg_mfloor", "E_drop", "W_trial",
-                "E_pl_mfloor", "E_pl_wall", "E_pl_interior", "E_pl_cellD")
+                "E_pl_mfloor", "E_pl_wall", "E_pl_interior", "E_pl_cellD", "dE_extrap")
         while t < T - 1e-12 and k < nmax:
             dt = min(2e-3, dt_el, 0.8 * DXA / max(vmax, 1e-12))
             tm = t + 0.5 * dt; gx = PA * math.sin(math.pi * (tm - P0) / PT) if P0 <= tm < P0 + PT else 0.0
@@ -155,7 +155,7 @@ if "slosh" in ONLY:
                    sinks_over_minus_dE_mech=r_(sinks, -dEm), r_tot=r_(sinks, -dEt), closure_all_over_minus_dE_tot=r_(sinks_all, -dEt),
                    ledger=dict(dE_P2G=W("dE_P2G"), dE_visc=W("dE_visc"), dE_wall=W("dE_wall"), dE_dev=W("dE_dev"), dE_grav_proj=W("dE_grav_proj"),
                                dE_G2P_coll=W("dE_G2P_coll"), sum=led, dE_mech_stores=dEm, dE_mech_steps=W("dE_mech")),
-                   n_floor_max_window=max(r["n_floor"] for r in rows[ia + 1:ib + 1]), n_gone_total=sum(r.get("n_gone", 0) for r in rows))
+                   n_floor_max_window=max(r["n_floor"] for r in rows[ia + 1:ib + 1]), n_gone_total=sum(r.get("n_gone", 0) for r in rows), dE_extrap=W("dE_extrap"))
         pm = dict(b_U_el_min_ge_m1e12=bool(tab["U_el_min"] >= -1.0e-12), b_U_el_a_gt_b=bool(A["U_el"] > B["U_el"]),
                   b_alone_explains=bool(tab["sinks_over_minus_dE_mech"] > 1.25 and tab["r_tot"] <= 1.02 and abs(tab["r_tot"] - 1.0) < 0.25),
                   b_partial_only_r_tot_gt_1p05=bool(tab["r_tot"] > 1.05),

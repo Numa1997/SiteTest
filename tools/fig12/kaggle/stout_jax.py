@@ -1215,6 +1215,7 @@ class Stout:
         proj_mass = bool(getattr(self, "proj_mass", False))
         if proj_mass:
             inv_mref = (jnp.asarray(1.0, F64) / (jnp.asarray(getattr(self, "rho", 1007.0), F64) * (jnp.asarray(dx, F64) ** 3))).astype(F32)
+            m_flr = jnp.asarray(self.m_floor, F32)
         ps3 = jnp.broadcast_to(ps[:, :, None], self.dims).astype(F32)
         if pst is not None: ps3 = (ps3 + pst).astype(F32)               # surface tension (continuous model): gamma kappa, solver units
         for ax in range(3):
@@ -1229,8 +1230,8 @@ class Stout:
                 bta = jnp.asarray(1.0, F32) if beta is None else beta[ax]
                 t_eff = jnp.where(liqL & ~liqR, tLR, jnp.where(~liqL & liqR, tRL, jnp.asarray(1.0, F32)))
                 t_safe = jnp.where(t_eff > 0, t_eff, jnp.asarray(1.0, F32))
-                mf_ax = jnp.maximum(jnp.asarray(self.mf[ax], F32), jnp.asarray(0.0, F32))
-                w_div = jnp.where((thv > 0) & (t_eff > 0), mf_ax * bta * inv_mref / t_safe, jnp.asarray(0.0, F32)).astype(F32)
+                m_tilde = jnp.maximum(jnp.asarray(self.mf[ax], F32), m_flr)
+                w_div = jnp.where((thv > 0) & (t_eff > 0), m_tilde * bta * inv_mref / t_safe, jnp.asarray(0.0, F32)).astype(F32)
                 th = (w_div * bta).astype(F32)
             else:
                 w_div = thv
@@ -1617,7 +1618,7 @@ class Stout:
         d = dict(aud_KE_p=KEa, aud_PE=PEa, aud_dE_P2G=k0 - KEb, aud_dE_visc=k1 - k0, aud_dE_wall=k2 - k1, aud_dE_dev=k3 - k2,
                  aud_dE_grav_proj=k5 - k3 + PEp - PEb, aud_dE_G2P_coll=KEa - k5 + PEa - PEp, aud_dE_mech=KEa + PEa - KEb - PEb,
                  aud_W_sg_mfloor=sum(jnp.sum(jnp.where(ex["M"][c] < self.m_floor, dW[c], 0.0)) for c in range(3)),
-                 aud_n_gone=jnp.sum(a0 & ~a1, dtype=I32))
+                 aud_n_gone=jnp.sum(a0 & ~a1, dtype=I32), aud_dE_extrap=KEg(velx) - k5)
         V = s["pvol"].astype(F6); trf = lambda b: (b[:, 0] + b[:, 1] + b[:, 2]).astype(F6)
         trn = trf(ben); tro = trf(s["be"]); trt = evp_trial_trace(s["be"], s["C"], dt).astype(F6); Gh = 0.5 * G_HEAD
         epl = jnp.where(hd & yl, V * s_new.astype(F6) * gp.astype(F6), 0.0) * dt.astype(F6)

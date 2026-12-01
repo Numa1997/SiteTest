@@ -600,3 +600,17 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
   warning; kept as a diagnostic). Outputs notes/spill/step4/audit_0004_mass/full_v9/. Fact: the pint does not hold its level: PE(1.0) - PE(0) = -24.1 mJ
   (mean height falls 5.4 mm; old projection -0.15 mJ); -dE_mech 22.1 mJ against 1.30; vmax 0.447 m/s; P2G / G2P swing +171 / -188 mJ. Unusable.
   One number supports Neon's theory: dE_grav_proj = -2.02 mJ (the projection now removes energy; old +0.09). ident bit for bit PASS, rot 0 Pa PASS.
+- 1 Dec ~01:50 UTC: Neon's two replies checked against the code (owner pasted them).
+  FITS, applied: Stout.pressure B2 = the second projection with M~_f = max(M_f, m_floor) in w_div (2 lines changed).
+  DOES NOT FIT, not applied: (1) Neon's extrapolate returns (vel, known); ours returns vel only (3 call sites), its default path is rewritten
+  (not bit for bit), it uses lo/hi (cell-to-face operators here, they change the array shape), and it never fills closed faces (th = 0), so
+  particles beside the glass would read 0 there: a no-slip wall the model does not have. (2) Neon's kick(): damping 1 + G dt^2 / M^(2/3)
+  is not dimensionless (2.04 at 3 mm where (c dt / dx)^2 gives 1.16) and it drops the kick on faces below m_floor. (3) Neon's standalone tank
+  test (B1) was never run by Neon; as written its rest test lets air faces free-fall (max u = g t) and its foam density varies along the cut
+  wall, so both schemes would fail it: the "expected values" are guesses. Not used.
+  Correction (Fact): the "kick 0.0066 m/s per step vs 0.009 m/s across a cell" in my prompt to Neon was Neon's own estimate, not a measurement.
+- Harness (mine, diagnostic only): audit logs dE_extrap = KE_grid(after extrapolation) - KE_grid(after pressure) on open faces with mass
+  (Neon's suggested measurement); DT_FAC scales the elastic step limit (output folder suffix _dtX).
+- Half-step test, prediction fixed before the run (Neon: a splitting error falls in proportion to dt): old scheme at DT_FAC 0.5, 3 mm:
+  gap E_plastic - W_stress_grid 0.594 mJ at full dt -> about 0.30 mJ; excess sinks / -dE_mech - 1 from 0.130 -> about 0.065. If both stay
+  (within 20 %), the gap is not a time-splitting error.
