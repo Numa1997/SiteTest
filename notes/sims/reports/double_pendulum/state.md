@@ -47,6 +47,15 @@ Task (the user, 25 November 2026): kaggelize the next figure through the NEW eng
   RK4 rerun 12/12, pixel within the measured gap 12/12 (largest 17). Pixel tolerance now read from film.json (p99, at least 8).
 - Mass film: Run workflow double_pendulum_film_mass dispatched 23:34:06 Berlin, GitHub run 46528373539 (waited behind the smoke run's
   live check), under a monitor.
+- MASS FILM DONE: notebook v21, Tesla T4, landed on main 02:06:47 Berlin 1 December (data commit 06e31053), live check passed
+  02:11. Checks: energy-forbidden flips 0, mirror 1.0, GPU vs page RK4 48/48, step halving 1.0 (8 100 px, all within 0.05 s), film gap
+  mean 2.1 / p99 30. GPU 8 012 s (1.07e-8 s per start-step; bound was 9 030), Kaggle wall 8 108 s, carrying about 800 s
+  (8 908 s from start to landing). 243 files, 256 172 401 bytes in R2 (film.mp4 7 116 432). Flipped share 0.779 / 0.575 / 0.443
+  at m2/m1 = 0.1 / 1 / 10.
+- Page against the full mass film (all 240 maps downloaded, SHA-256 equal; served locally): 40 pins on 5 frames at 1600 and 390 px:
+  stored step = the page's RK4 rerun 40/40, pixel within the measured gap 40/40 (largest 22 of allowed 30), no page errors.
+- Length film: dispatched 02:07:21 Berlin, GitHub run 46550773953, started 02:11, under a monitor. Expected Kaggle wall about 8 108 s
+  (same grid and steps as mass) plus carrying about 800 s.
 - Then, in this order: (1) GPU hours left; Run workflow double_pendulum_film_smoke with a monitor; read bench and checks.
   (2) Full runs one by one, mass first; if the five together exceed half the GPU hours left, ask with the numbers.
   (3) Page against real data: three-way proof, screenshots; docs (docs/simulations/fig02-double-pendulum.md, kaggle-sims.md row,
