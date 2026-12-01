@@ -589,3 +589,10 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
 - 1 Dec 00:44:53-00:45:59 UTC: smoke v8 (Kaggle CPU, af1747b, EVPFIX=mass). rot 0 Pa PASS. WARNING (Fact, first 5 steps from rest): KE 1.86e-7 J at
   step 1 and 6.85e-7 J at step 2, against 1.16e-8 and 3.63e-8 J with the old projection (16-19 x); PE falls 7.1e-6 J in 5 steps (old 9.4e-7).
   Inference: ghost-fluid t = 1 and the M_f weights break the hydrostatic balance at rest. Full run launched anyway (CPU, free) for the numbers.
+- 1 Dec ~01:15 UTC: Neon's SECOND projection (owner pasted it): velocity update unchanged (beta = rho / rho_f, ghost-fluid t kept, so the rest
+  state balances), mass weight moved into the divergence: w_div = M_f beta / (rho V_cell t), Poisson face coefficient w_div beta. Stout.pressure now
+  differs from 5acb718 only by Neon's lines (diff checked: 3 + 9 added lines, flux = w_div vel). Flag proj_mass, default off.
+  Known risk (Fact): the volume flux is no longer forced to zero where w_div != theta_v (free surface); vol_corr is 0 in 4.5, so nothing anchors volume.
+- Marks fixed before the runs (Neon's, plus one of mine): 5-step smoke at 3 mm from rest: KE step 1 <= 2.5e-8 J, step 2 <= 8e-8 J, PE drop over 5 steps
+  <= 2e-6 J. Full 3 mm slosh 0.2-1.0 s: dE_grav_proj <= 0; sinks <= 1.02 (-dE_mech); abs(sinks / -dE_mech - 1) < 0.25; ident bit for bit (flags off);
+  rot < 0.27 Pa; mine: mean stout height (PE / (m g)) at 1.0 s within 5e-5 m of the old projection's (full_v4). All pass -> 4.5 on GPU; else stop.

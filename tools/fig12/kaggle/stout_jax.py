@@ -1214,42 +1214,26 @@ class Stout:
         cp, cm, faces, loads = [], [], [], []
         proj_mass = bool(getattr(self, "proj_mass", False))
         if proj_mass:
-            rho_ref = jnp.asarray(getattr(self, "rho", 1007.0), F32)
-            rho_fm = jnp.asarray(getattr(self, "rho_foam", 271.89), F32)
-            v_cell = jnp.asarray(dx * dx * dx, F32)
-            m_flr = jnp.maximum(
-                jnp.asarray(getattr(self, "m_floor", 0.05 * rho_fm * v_cell), F32),
-                jnp.asarray(1e-30, F32),
-            )
-            mf_src = None
-            for attr in ("mf", "mass", "m_f", "face_mass", "m_face"):
-                cand = getattr(self, attr, None)
-                if cand is not None:
-                    mf_src = cand
-                    break
-            beta_eff = []
-            for ax in range(3):
-                if mf_src is not None:
-                    mf_ax = jnp.maximum(jnp.asarray(mf_src[ax], F32), m_flr)
-                else:
-                    rho_ax = rho_ref if beta is None else (rho_ref / jnp.maximum(jnp.asarray(beta[ax], F32), jnp.asarray(1e-12, F32)))
-                    mf_ax = jnp.maximum(rho_ax * v_cell, m_flr)
-                beta_eff.append((rho_ref * v_cell * self.th[ax] / mf_ax).astype(F32))
-        else:
-            beta_eff = beta
+            inv_mref = (jnp.asarray(1.0, F64) / (jnp.asarray(getattr(self, "rho", 1007.0), F64) * (jnp.asarray(dx, F64) ** 3))).astype(F32)
         ps3 = jnp.broadcast_to(ps[:, :, None], self.dims).astype(F32)
         if pst is not None: ps3 = (ps3 + pst).astype(F32)               # surface tension (continuous model): gamma kappa, solver units
         for ax in range(3):
             thv = self.th[ax]; liqL, liqR, tLR, tRL = self._faces(ph, liq, ax)
-            if proj_mass:
-                tLR = jnp.ones_like(tLR); tRL = jnp.ones_like(tRL)
-            th = thv if beta_eff is None else thv * beta_eff[ax]   # Step 4: variable density in the coefficients only (rho / rho_f); the divergence stays volume-based
+            th = thv if beta is None else thv * beta[ax]   # Step 4: variable density in the coefficients only (rho / rho_f); the divergence stays volume-based
             surf = None
             if ax == 2 and mu is not None:                                   # the head's mass on the faces the surface crosses
                 surf = liqL & ~liqR & (th > 0); muF = jnp.broadcast_to(mu[:, :, None], tLR.shape)
-                mu_scale = beta_eff[ax] if proj_mass else 1.0
-                tLR = jnp.where(surf, tLR + muF * mu_scale / dx, tLR)
+                tLR = jnp.where(surf, tLR + muF / dx, tLR)
             faces.append((liqL, liqR, tLR, tRL))
+            if proj_mass:
+                bta = jnp.asarray(1.0, F32) if beta is None else beta[ax]
+                t_eff = jnp.where(liqL & ~liqR, tLR, jnp.where(~liqL & liqR, tRL, jnp.asarray(1.0, F32)))
+                t_safe = jnp.where(t_eff > 0, t_eff, jnp.asarray(1.0, F32))
+                mf_ax = jnp.maximum(jnp.asarray(self.mf[ax], F32), jnp.asarray(0.0, F32))
+                w_div = jnp.where((thv > 0) & (t_eff > 0), mf_ax * bta * inv_mref / t_safe, jnp.asarray(0.0, F32)).astype(F32)
+                th = (w_div * bta).astype(F32)
+            else:
+                w_div = thv
             open_ = th > 0
             dL = jnp.where(open_, jnp.where(liqR, th, th / tLR), 0.0)
             dR = jnp.where(open_, jnp.where(liqL, th, th / tRL), 0.0)
@@ -1262,7 +1246,7 @@ class Stout:
             sR = jnp.where(open_ & liqR & ~liqL, th * psL / tRL, 0.0)
             rhs = rhs + cut_hi(sL, ax) + cut_lo(sR, ax)
             cp.append(cut_hi(th * liqR, ax)); cm.append(cut_lo(th * liqL, ax))
-            flux = thv * vel[ax]; div = div + cut_hi(flux, ax) - cut_lo(flux, ax)
+            flux = w_div * vel[ax]; div = div + cut_hi(flux, ax) - cut_lo(flux, ax)
         if src is not None: div = div - src                              # the volume correction's target outflow (m/s), see __init__
         A = liq & (diag > 0)
         diag = jnp.where(A, diag, 0.0); cp = [jnp.where(A, c, 0.0) for c in cp]; cm = [jnp.where(A, c, 0.0) for c in cm]
@@ -1301,7 +1285,7 @@ class Stout:
             psR = jnp.where(liqR, pR, jnp.where(liqL, pL * (1.0 - 1.0 / tLR) + qR / tLR, 0.0))
             psL = jnp.where(liqL, pL, jnp.where(liqR, pR * (1.0 - 1.0 / tRL) + qL / tRL, 0.0))
             upd = (self.th[ax] > 0) & (liqL | liqR)
-            bta = 1.0 if beta_eff is None else beta_eff[ax]
+            bta = 1.0 if beta is None else beta[ax]
             f = jnp.where(upd, vel[ax] - bta * (psR - psL) / dx, vel[ax]); k = upd
             if ax == 2:
                 f = jnp.where(self.floor_w, 0.0, f); k = k | self.floor_w
