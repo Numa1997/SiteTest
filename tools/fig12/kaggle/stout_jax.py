@@ -1294,8 +1294,11 @@ class Stout:
         return out, known, p, it, rn / jnp.maximum(bn, 1e-30), rn, bn
 
     def extrapolate(self, vel, known, layers=3):
+        use_mass = getattr(self, "extrap_mass", False)
         out = []
-        for f, k in zip(vel, known):
+        for i, (f, k) in enumerate(zip(vel, known)):
+            if use_mass:
+                k = k | ((self.th[i] > 0) & (self.mf[i] > self.m_floor))
             for _ in range(layers):
                 s = jnp.zeros_like(f); c = jnp.zeros(f.shape, F32)
                 for ax in range(3):
@@ -1518,6 +1521,8 @@ class Stout:
         w_old = jnp.broadcast_to(s["wh"][:, :, None], vel[2].shape)
         ph, liq, nsel, H = pr["ph"], pr["liq"], pr["nsel"], pr["H"]
         ex = pr.get("ex") if self.evp else None
+        use_mf = ex is not None and (getattr(self, "proj_mass", False) or getattr(self, "extrap_mass", False))
+        if use_mf: self.mf = ex["M"]   # 1 Dec 2026: the P2G face masses, read by Neon's projection (proj_mass) and extrapolation (extrap_mass)
         if aud: au = [vel]
         if self.nu > 0: vel = self.viscosity(vel, mass, dt, fh=None if ex is None else ex["fh"])
         if aud: au.append(vel)
@@ -1526,8 +1531,14 @@ class Stout:
             vel, ew_s, ew_f = self.friction_evp(vel, mass, dt, ex); ew = ew_s + ew_f
             if aud: au.append(vel)
             v_bk = vel
-            vel = [jnp.where((self.th[c] > 0) & (mass[c] > 1e-6), vel[c] + dt * ex["Fdev"][c] / jnp.maximum(ex["M"][c], self.m_floor), vel[c]).astype(F32)
-                   for c in range(3)]
+            if getattr(self, "evp_kick_implicit", False):
+                vel = [jnp.where((self.th[c] > 0) & (mass[c] > 1e-6),
+                                 vel[c] + (dt * ex["Fdev"][c] / jnp.maximum(ex["M"][c], self.m_floor)) / (1.0 + G_HEAD * ex["Vh"][c] * dt * dt / (jnp.maximum(ex["M"][c], self.m_floor) * self.dx * self.dx)),
+                                 vel[c]).astype(F32)
+                       for c in range(3)]
+            else:
+                vel = [jnp.where((self.th[c] > 0) & (mass[c] > 1e-6), vel[c] + dt * ex["Fdev"][c] / jnp.maximum(ex["M"][c], self.m_floor), vel[c]).astype(F32)
+                       for c in range(3)]
             if aud: au.append(vel)
             if getattr(self, "evp_consistent", False):   # the kick's work-conjugate velocity: (M / max(M, m_floor)) x the kick's midpoint
                 # velocity on the kicked faces, 0 elsewhere; then sum_f u_k . F_dev dt is exactly the kick's kinetic-energy change
@@ -1552,10 +1563,8 @@ class Stout:
             uc, kc, _, _, _, _, _ = self.pressure(zf, ph, liq, jnp.zeros_like(s["p"]), jnp.zeros((self.nx, self.ny), F32), src=src)
             uc = self.extrapolate(uc, kc)
         pst = self.tension(ph, s["hf"], dt) if self.cont else None
-        if getattr(self, "proj_mass", False) and ex is not None: self.mf = ex["M"]   # 1 Dec 2026: the P2G face masses for Neon's mass-weighted projection
         vel, known, p, it, res, res_abs, bnorm = self.pressure(vel, ph, liq, s["p"], ps, mu=mu, w_old=w_old, geff_dt=gdt, pst=pst,
                                                beta=None if ex is None else ex["beta"])
-        if getattr(self, "proj_mass", False): self.mf = None
         vel_proj = list(vel)
         if aud: au.append(vel)
         if mu is not None:   # the head's new vertical velocity: that of the face its surface crosses (liquid below, air above)
@@ -1567,6 +1576,7 @@ class Stout:
             vel = self.extrapolate(vel, [k & (fs | ~fb) for k, fs, fb in zip(known, self.fside, self.fbelow)])
         else:
             vel = self.extrapolate(vel, known); vel_out = None
+        if use_mf: self.mf = None
         s, mom = self.g2p(s, vel, dt, gx, gz, rot, uc=uc, vel_out=vel_out)
         evd = {}
         if self.evp:   # Step 4: the head's return map, after G2P, with the APIC velocity gradient C of the new step
@@ -1618,7 +1628,8 @@ class Stout:
         d = dict(aud_KE_p=KEa, aud_PE=PEa, aud_dE_P2G=k0 - KEb, aud_dE_visc=k1 - k0, aud_dE_wall=k2 - k1, aud_dE_dev=k3 - k2,
                  aud_dE_grav_proj=k5 - k3 + PEp - PEb, aud_dE_G2P_coll=KEa - k5 + PEa - PEp, aud_dE_mech=KEa + PEa - KEb - PEb,
                  aud_W_sg_mfloor=sum(jnp.sum(jnp.where(ex["M"][c] < self.m_floor, dW[c], 0.0)) for c in range(3)),
-                 aud_n_gone=jnp.sum(a0 & ~a1, dtype=I32), aud_dE_extrap=KEg(velx) - k5)
+                 aud_n_gone=jnp.sum(a0 & ~a1, dtype=I32), aud_dE_extrap=KEg(velx) - k5,
+                 aud_KE_aff=0.125 * dx * dx * jnp.sum(jnp.where(a1, pm * jnp.sum(s["C"].astype(F6) ** 2, (1, 2)), 0.0)))
         V = s["pvol"].astype(F6); trf = lambda b: (b[:, 0] + b[:, 1] + b[:, 2]).astype(F6)
         trn = trf(ben); tro = trf(s["be"]); trt = evp_trial_trace(s["be"], s["C"], dt).astype(F6); Gh = 0.5 * G_HEAD
         epl = jnp.where(hd & yl, V * s_new.astype(F6) * gp.astype(F6), 0.0) * dt.astype(F6)

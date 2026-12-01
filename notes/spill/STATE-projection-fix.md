@@ -621,3 +621,20 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
   outside the liquid mask. Inference: gravity kicks those faces (they are not projected), the extrapolation then overwrites them; over about 520
   steps that is of the order of 0.1 mJ, the size of the "+0.093 mJ added by gravity + pressure". The full run's window sum decides.
 - 1 Dec 02:22:30 UTC: full v11 launched (rot, ident, 3 mm slosh, EVPFIX=mass).
+# 1 Dec ~02:45 UTC: Neon's items 1-2 pasted verbatim; all combinations tested in one run (owner: "just execute, finish the job")
+- Code (Neon, verbatim, flags default off): semi-implicit stress kick, factor 1 + G_HEAD V_h dt^2 / (max(M_f, m_floor) dx^2) (flag evp_kick_implicit);
+  extrapolation keeps open faces with M_f > m_floor (flag extrap_mass). Glue (mine): self.mf = ex["M"] for the grid part of the step when proj_mass or
+  extrap_mass is on. Audit (mine): KE_aff, Neon's ledger margin, rest numbers, mean height; launcher runs a matrix "TAG:FLAGS:DTFAC:ONLY;...".
+- GPU (rule 1): quota read 02:36 UTC: 13 250 s used of 108 000 s, reset 5 Dec. Cost: smoke about 5 GPU-min, matrix about 20-30 GPU-min (8 runs at 3 mm).
+  Internet off, enableGpu only, code embedded. Same notebook (step4-energy-audit-cpu), new versions.
+- Matrix at 3 mm, to 1.0 s: base | base_dt05 (DT_FAC 0.5) | hw | mass (proj_mass) | kick (evp_kick_implicit) | mass_kick | extrap (extrap_mass) | all;
+  every non-base run also has evp_hw.
+- Marks, fixed before any of these numbers (per run, window 0.2-1.0 s):
+  M1 Neon's ledger: -d(KE_p + KE_aff + PE + U_el) - (W_plastic + W_wall) >= -0.02 mJ.
+  M2 the 4.5 energy marks: sinks <= 1.02 (-dE_mech) and abs(sinks / (-dE_mech) - 1) < 0.25.
+  M3 rest (first steps, before the push): KE step 1 <= 2.5e-8 J, step 2 <= 8e-8 J, PE drop over 5 steps <= 2e-6 J.
+  M4 level: mean height at 1.0 s within 5e-5 m of the base run's (Neon's looser mark 3e-4 m reported too).
+  M5 every pressure solve converged, it < 600, no particle lost.
+  M6 base run: default path bit for bit identical to 5acb718 (ident).
+  Half-step prediction as fixed above. Decision: the cheapest combination passing M1-M5 goes to test 4.5 at 1.5 mm on GPU (all 4.5 marks, f_d and zeta
+  included); if none passes, stop and report the table.

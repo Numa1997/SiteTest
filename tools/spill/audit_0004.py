@@ -18,9 +18,11 @@ KDIR = os.path.join(ROOT, "tools", "fig12", "kaggle"); sys.path.insert(0, KDIR)
 import jax  # noqa: E402
 import jax.numpy as jnp  # noqa: E402
 import stout_jax as SJ  # noqa: E402
+SFLAGS = [x for x in os.environ.get("SFLAGS", "").split(",") if x]; STAG = os.environ.get("STAG", "")   # 1 Dec: any Stout switches by name, own output folder
 EVPMODE = os.environ.get("EVPFIX", "0"); EVPFIX = EVPMODE in ("1", "proj", "mass")   # "1": evp_consistent + evp_hw (0007); "proj": evp_projgrad + evp_hw (Neon, 30 Nov); "mass": proj_mass + evp_hw (Neon, 1 Dec)
 SUB = os.environ.get("SUBRUN", "smoke"); DXA = float(os.environ.get("DX", "0.003")); ONLY = os.environ.get("ONLY", "rot,slab,ident,slosh").split(",")
 VOUT = os.path.join(OUT, {"1": "audit_0004_fix", "proj": "audit_0004_proj", "mass": "audit_0004_mass"}.get(EVPMODE, "audit_0004") + ("" if os.environ.get("DT_FAC", "1") == "1" else "_dt" + os.environ["DT_FAC"])); os.makedirs(VOUT, exist_ok=True)
+if STAG: VOUT = os.path.join(OUT, "audit_0004_" + STAG); os.makedirs(VOUT, exist_ok=True)
 T0 = time.time()
 js = open(os.path.join(ROOT, "public", "scripts", "guinness-glass.js")).read()
 RG = np.array([float(v) for v in js.split("R: [")[1].split("]")[0].split(",")]); DZP, FILL = 0.0005, 0.125; F16 = (0.155, 0.062, -0.030)
@@ -43,6 +45,8 @@ def setup(mod, dxd, audit):
     if audit and EVPMODE == "1": S.evp_consistent = True; S.evp_hw = True
     if audit and EVPMODE == "proj": S.evp_projgrad = True; S.evp_hw = True
     if audit and EVPMODE == "mass": S.proj_mass = True; S.evp_hw = True
+    if audit:
+        for nm in SFLAGS: setattr(S, nm, True)
     s = S.init_state()
     if audit: s = dict(s, be_cell=jnp.tile(jnp.asarray([1, 1, 1, 0, 0, 0], jnp.float32), (S.N, 1)))
     return G, S, s, info
@@ -127,7 +131,7 @@ if "slosh" in ONLY:
             tm = t + 0.5 * dt; gx = PA * math.sin(math.pi * (tm - P0) / PT) if P0 <= tm < P0 + PT else 0.0
             s, d = step(s, prep(s), dt, gx); t += dt; k += 1; vmax = float(d["vmax"])
             row = dict(step=k, t=t, dt=dt, gx=gx, it=int(d["it"]), res=f6(d["res"]), conv=bool(d["conv"]), KE_p=f6(d["aud_KE_p"]), PE=f6(d["aud_PE"]),
-                       U_el=f6(d["aud_U_el"]), e_plastic=f6(d["e_plastic"]), e_wall_foam=f6(d["e_wall_foam"]), e_wall_stout=f6(d["e_wall_stout"]),
+                       U_el=f6(d["aud_U_el"]), KE_aff=f6(d["aud_KE_aff"]), e_plastic=f6(d["e_plastic"]), e_wall_foam=f6(d["e_wall_foam"]), e_wall_stout=f6(d["e_wall_stout"]),
                        **{k_: f6(d["aud_" + k_]) for k_ in keys}, n_yielded=int(d["n_yielded"]), ny_mfloor=int(d["aud_ny_mfloor"]), ny_wall=int(d["aud_ny_wall"]),
                        ny_interior=int(d["aud_ny_interior"]), ny_cellD=int(d["aud_ny_cellD"]), n_head_mfloor=int(d["aud_n_head_mfloor"]),
                        n_head_wall=int(d["aud_n_head_wall"]), n_floor=int(d["n_floor"]), s_max=f6(d["s_max"]), s_max_cellD=f6(d["aud_s_max_cellD"]),
@@ -156,11 +160,17 @@ if "slosh" in ONLY:
                    ledger=dict(dE_P2G=W("dE_P2G"), dE_visc=W("dE_visc"), dE_wall=W("dE_wall"), dE_dev=W("dE_dev"), dE_grav_proj=W("dE_grav_proj"),
                                dE_G2P_coll=W("dE_G2P_coll"), sum=led, dE_mech_stores=dEm, dE_mech_steps=W("dE_mech")),
                    n_floor_max_window=max(r["n_floor"] for r in rows[ia + 1:ib + 1]), n_gone_total=sum(r.get("n_gone", 0) for r in rows), dE_extrap=W("dE_extrap"))
+        dKa = B["KE_aff"] - A["KE_aff"]; n3 = -(dEt + dKa) - (Ep + Ewf + Ews)
+        tab.update(minus_dKE_aff=-dKa, neon3_margin_J=n3, kick_plus_dUel_plus_plastic=W("dE_dev") + dU + Ep, transfer_cycle=W("dE_P2G") + W("dE_G2P_coll"),
+                   rest_KE_step1=rows[1]["KE_p"], rest_KE_step2=rows[2]["KE_p"], rest_PE_drop_5=rows[0]["PE"] - rows[5]["PE"],
+                   mean_height_tb_m=B["PE"] / (9.81 * (S.m_stout0 + S.m_head0)), sflags=SFLAGS, dt_fac=os.environ.get("DT_FAC", "1"))
         pm = dict(b_U_el_min_ge_m1e12=bool(tab["U_el_min"] >= -1.0e-12), b_U_el_a_gt_b=bool(A["U_el"] > B["U_el"]),
                   b_alone_explains=bool(tab["sinks_over_minus_dE_mech"] > 1.25 and tab["r_tot"] <= 1.02 and abs(tab["r_tot"] - 1.0) < 0.25),
                   b_partial_only_r_tot_gt_1p05=bool(tab["r_tot"] > 1.05),
                   c_adjoint_within_5pct=bool(abs(Wc / max(Wsg, 1.0e-12) - 1.0) < 0.05), c_proved_ratio_gt_1p15=bool(Wc / max(Wsg, 1.0e-12) > 1.15),
                   d_telescoping_lt_1e7=bool(abs(led - dEm) < 1.0e-7), d_wall_logger_within_2pct=bool(abs(r_(-W("dE_wall"), Ewf + Ews) - 1.0) < 0.02),
+                  neon3_margin_ge_m2e5=bool(n3 >= -2.0e-5), sinks_le_1p02_loss=bool(tab["sinks_over_minus_dE_mech"] <= 1.02),
+                  rest_marks=bool(rows[1]["KE_p"] <= 2.5e-8 and rows[2]["KE_p"] <= 8e-8 and rows[0]["PE"] - rows[5]["PE"] <= 2e-6),
                   d_grav_proj_le_2pct=bool(W("dE_grav_proj") <= 0.02 * (-dEm)), d_G2P_coll_le_2pct=bool(W("dE_G2P_coll") <= 0.02 * (-dEm)))
         tab["telescoping_abs_J"] = abs(led - dEm); tab["wall_logger_ratio"] = r_(-W("dE_wall"), Ewf + Ews)
         dump(f"slosh_audit_{SUB}_summary.json", dict(sub=SUB, dx=DXA, steps=len(rows) - 1, window_requested=[ta, tb], table=tab, pass_marks=pm))
