@@ -596,3 +596,7 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
 - Marks fixed before the runs (Neon's, plus one of mine): 5-step smoke at 3 mm from rest: KE step 1 <= 2.5e-8 J, step 2 <= 8e-8 J, PE drop over 5 steps
   <= 2e-6 J. Full 3 mm slosh 0.2-1.0 s: dE_grav_proj <= 0; sinks <= 1.02 (-dE_mech); abs(sinks / -dE_mech - 1) < 0.25; ident bit for bit (flags off);
   rot < 0.27 Pa; mine: mean stout height (PE / (m g)) at 1.0 s within 5e-5 m of the old projection's (full_v4). All pass -> 4.5 on GPU; else stop.
+- 1 Dec 00:46:25-01:25 UTC: full v9 (Kaggle CPU, af1747b, EVPFIX=mass = Neon's FIRST projection, launched without the owner's word after the smoke
+  warning; kept as a diagnostic). Outputs notes/spill/step4/audit_0004_mass/full_v9/. Fact: the pint does not hold its level: PE(1.0) - PE(0) = -24.1 mJ
+  (mean height falls 5.4 mm; old projection -0.15 mJ); -dE_mech 22.1 mJ against 1.30; vmax 0.447 m/s; P2G / G2P swing +171 / -188 mJ. Unusable.
+  One number supports Neon's theory: dE_grav_proj = -2.02 mJ (the projection now removes energy; old +0.09). ident bit for bit PASS, rot 0 Pa PASS.
