@@ -1,0 +1,34 @@
+[02:47:13 UTC | +    0.9 s] start full: DX 0.003, blocks ['slosh'], device cuda:0, jax 0.11.1
+[02:47:19 UTC | +    6.9 s] slosh: grid 108 x 46 x 90, N 149596 (stout 123188, head 26408), m_stout0 0.429583 kg, m_head0 0.024070 kg, V_head 8.8527e-05 m^3, m_floor 3.6705e-07 kg, dt_el 7.6687e-04 s
+[02:47:35 UTC | +   23.4 s] slosh: step 1  t 0.0008  gx 0.000  it 136  KE 2.9029e-09  U_el 3.9358e-10  yielded 0  (16 s)
+[02:47:35 UTC | +   23.5 s] slosh: step 2  t 0.0015  gx 0.000  it 108  KE 9.2029e-09  U_el 4.9371e-10  yielded 0  (16 s)
+[02:47:37 UTC | +   25.4 s] slosh: step 50  t 0.0383  gx 0.000  it 29  KE 4.6211e-07  U_el 2.1593e-08  yielded 9  (18 s)
+[02:47:39 UTC | +   27.6 s] slosh: step 100  t 0.0767  gx 1.780  it 114  KE 1.0816e-05  U_el 9.3030e-07  yielded 232  (20 s)
+[02:47:42 UTC | +   30.1 s] slosh: step 150  t 0.1150  gx 3.320  it 123  KE 2.1234e-04  U_el 2.3362e-05  yielded 22995  (23 s)
+[02:47:44 UTC | +   32.6 s] slosh: step 200  t 0.1534  gx 2.832  it 120  KE 4.2129e-04  U_el 3.7448e-05  yielded 26132  (25 s)
+[02:47:47 UTC | +   35.1 s] slosh: step 250  t 0.1917  gx 0.614  it 113  KE 1.0083e-04  U_el 2.4757e-05  yielded 25885  (28 s)
+[02:47:50 UTC | +   37.7 s] slosh: step 300  t 0.2301  gx 0.000  it 108  KE 1.2082e-04  U_el 2.0143e-05  yielded 24481  (30 s)
+[02:47:52 UTC | +   40.1 s] slosh: step 350  t 0.2684  gx 0.000  it 107  KE 4.7333e-04  U_el 4.0625e-05  yielded 26155  (33 s)
+[02:47:54 UTC | +   42.5 s] slosh: step 400  t 0.3067  gx 0.000  it 65  KE 5.2459e-04  U_el 4.2100e-05  yielded 26145  (35 s)
+[02:47:57 UTC | +   44.8 s] slosh: step 450  t 0.3451  gx 0.000  it 76  KE 2.1885e-04  U_el 2.8844e-05  yielded 26159  (38 s)
+[02:47:59 UTC | +   47.0 s] slosh: step 500  t 0.3834  gx 0.000  it 112  KE 1.9892e-05  U_el 1.4291e-05  yielded 20697  (40 s)
+[02:48:01 UTC | +   49.6 s] slosh: step 550  t 0.4218  gx 0.000  it 108  KE 8.0654e-05  U_el 2.1559e-05  yielded 23552  (42 s)
+[02:48:04 UTC | +   52.0 s] slosh: step 600  t 0.4601  gx 0.000  it 106  KE 1.5630e-04  U_el 2.7979e-05  yielded 25025  (45 s)
+[02:48:06 UTC | +   54.5 s] slosh: step 650  t 0.4985  gx 0.000  it 76  KE 1.0273e-04  U_el 2.3593e-05  yielded 24899  (47 s)
+[02:48:09 UTC | +   56.8 s] slosh: step 700  t 0.5368  gx 0.000  it 55  KE 2.8784e-05  U_el 1.6540e-05  yielded 23965  (50 s)
+[02:48:11 UTC | +   58.9 s] slosh: step 750  t 0.5751  gx 0.000  it 99  KE 6.7730e-06  U_el 6.6725e-06  yielded 9301  (52 s)
+[02:48:13 UTC | +   61.4 s] slosh: step 800  t 0.6135  gx 0.000  it 76  KE 2.5471e-05  U_el 8.8863e-06  yielded 11944  (54 s)
+[02:48:16 UTC | +   63.7 s] slosh: step 850  t 0.6518  gx 0.000  it 104  KE 2.9407e-05  U_el 1.1811e-05  yielded 16305  (56 s)
+[02:48:18 UTC | +   65.8 s] slosh: step 900  t 0.6902  gx 0.000  it 66  KE 1.4149e-05  U_el 9.0629e-06  yielded 14783  (59 s)
+[02:48:20 UTC | +   68.1 s] slosh: step 950  t 0.7285  gx 0.000  it 99  KE 5.8750e-06  U_el 7.3694e-06  yielded 10738  (61 s)
+[02:48:22 UTC | +   70.1 s] slosh: step 1000  t 0.7669  gx 0.000  it 43  KE 4.9294e-06  U_el 5.5602e-06  yielded 7315  (63 s)
+[02:48:24 UTC | +   72.4 s] slosh: step 1050  t 0.8052  gx 0.000  it 81  KE 6.0612e-06  U_el 2.8713e-06  yielded 1471  (65 s)
+[02:48:26 UTC | +   74.6 s] slosh: step 1100  t 0.8436  gx 0.000  it 89  KE 5.6731e-06  U_el 2.2249e-06  yielded 1201  (67 s)
+[02:48:29 UTC | +   76.7 s] slosh: step 1150  t 0.8819  gx 0.000  it 53  KE 5.0738e-06  U_el 1.7925e-06  yielded 619  (69 s)
+[02:48:31 UTC | +   78.7 s] slosh: step 1200  t 0.9202  gx 0.000  it 51  KE 5.0335e-06  U_el 1.5196e-06  yielded 158  (71 s)
+[02:48:33 UTC | +   80.7 s] slosh: step 1250  t 0.9586  gx 0.000  it 58  KE 5.1419e-06  U_el 1.4817e-06  yielded 130  (73 s)
+[02:48:35 UTC | +   82.7 s] slosh: step 1300  t 0.9969  gx 0.000  it 47  KE 5.2535e-06  U_el 1.5554e-06  yielded 73  (75 s)
+[02:48:35 UTC | +   82.9 s] slosh: 1305 steps to t 1.00076 in 76 s
+[02:48:35 UTC | +   82.9 s] slosh window: {"t_a": 0.20015180985017783, "t_b": 1.0007590492508978, "step_a": 261, "step_b": 1305, "minus_dKE": 3.399514716814046e-05, "minus_dPE": 0.0010646667788555275, "minus_dU_el": 1.8333251649385712e-05, "minus_dE_mech": 0.001098661926023668, "minus_dE_tot": 0.0011169951776730538, "PE_drift_tb_minus_0": -6.237017073845719e-05, "U_el_a": 1.9886893529397356e-05, "U_el_b": 1.5536418800116426e-06, "U_el_min": 0.0, "E_plastic": 0.0008376273209954582, "E_drop": 0.0008508764287866278, "W_trial": 0.0008325431771372421, "E_wall_foam": 0.0003797935954157276, "E_wall_stout": 4.3371169471953346e-05, "E_visc_stout": 5.778810958946444e-06, "W_stress_grid": 0.000614275005001082, "W_stress_grid_on_mfloor_faces": -2.1920910179766364e-05, "W_constit": 0.0008192940693460724, "W_constit_over_W_stress_grid": 1.3337577838522492, "E_plastic_mfloor": 7.388995656595821e-05, "E_plastic_wall": 0.00023926243236386082, "E_plastic_interior": 0.0005244749320656391, "E_plastic_cellD": 0.0008588537291596423, "E_plastic_minus_cellD": -2.122640816418415e-05, "E_num": -0.00014957571916903172, "sinks_logged": 0.001260792085883139, "sinks_all": 0.0012665708968420855, "sinks_over_minus_dE_mech": 1.1475705638096159, "r_tot": 1.1287354780793646, "closure_all_over_minus_dE_tot": 1.1339090106732876, "ledger": {"dE_P2G": 0.0030178598211323135, "dE_visc": -5.778810958946444e-06, "dE_wall": -0.0004231647649349613, "dE_dev": -0.000614275005001082, "dE_grav_proj": 0.000285479053265425, "dE_G2P_coll": -0.0033587822195257355, "sum": -0.0010986619260229867, "dE_mech_stores": -0.001098661926023668, "dE_mech_steps": -0.0010986619260236474}, "n_floor_max_window": 3336, "n_gone_total": 0, "dE_extrap": -0.0001300273504565518, "minus_dKE_aff": 1.0031874055255724e-06, "neon3_margin_J": -0.0001427937208045597, "kick_plus_dUel_plus_plastic": 0.00020501906434499046, "transfer_cycle": -0.000340922398393422, "rest_KE_step1": 2.902948994929155e-09, "rest_KE_step2": 9.202879747681e-09, "rest_PE_drop_5": 3.167140248949707e-07, "mean_height_tb_m": 0.0760377042659101, "sflags": [], "dt_fac": "0.5", "telescoping_abs_J": 6.81312645189891e-16, "wall_logger_ratio": 1.0000000001117304}
+[02:48:35 UTC | +   82.9 s] slosh marks: {"b_U_el_min_ge_m1e12": true, "b_U_el_a_gt_b": true, "b_alone_explains": false, "b_partial_only_r_tot_gt_1p05": true, "c_adjoint_within_5pct": false, "c_proved_ratio_gt_1p15": true, "d_telescoping_lt_1e7": true, "d_wall_logger_within_2pct": true, "neon3_margin_ge_m2e5": false, "sinks_le_1p02_loss": false, "rest_marks": true, "d_grav_proj_le_2pct": false, "d_G2P_coll_le_2pct": true}
+[02:48:35 UTC | +   82.9 s] all done

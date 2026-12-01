@@ -646,3 +646,26 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
   CUDA are not deterministic in order; the same check on CPU is deterministic. A CPU ident at this commit runs after the matrix.
   The CPU run v11 (mass only) was superseded by these GPU versions; its outputs were not kept (the matrix repeats that case).
 - 1 Dec 02:45:48 UTC: full matrix v13 launched on GPU (8 runs at 3 mm to 1.0 s).
+- 1 Dec 02:45:48-02:54:30 UTC: full matrix v13 on GPU (688537a, cuda:0, 8 runs at 3 mm to 1.0 s, about 50 s each; GPU about 9 min).
+  Outputs notes/spill/step4/audit_matrix/full_v13/audit_0004_<tag>/. Window 0.2-1.0 s, mJ. Every run: all solves converged (it max 136-156), no particle lost.
+  | run | -dE_mech | plastic | wall | sinks / -dE_mech | M1 margin (>= -0.02) | kick work | grav+press | extrapolation | P2G | G2P+coll | level vs base (mm) | rest |
+  | base | 1.299 | 0.871 | 0.597 | 1.131 | -0.153 | 0.277 | +0.088 | -0.230 | +2.51 | -3.01 | 0 | PASS |
+  | base_dt05 (half step) | 1.099 | 0.838 | 0.423 | 1.148 | -0.143 | 0.614 | +0.285 | -0.130 | +3.02 | -3.36 | +0.019 | PASS |
+  | hw | 1.298 | 0.872 | 0.597 | 1.132 | -0.155 | 0.279 | +0.090 | -0.230 | +2.51 | -3.01 | 0.000 | PASS |
+  | mass | 0.583 | 0.222 | 0.081 | 0.519 | +0.303 | -0.601 | -0.797 | -0.165 | +1.14 | -1.45 | -0.044 | PASS |
+  | kick | 1.348 | 1.168 | 0.576 | 1.294 | -0.381 | 0.451 | +0.195 | -0.224 | +2.67 | -3.17 | -0.001 | PASS |
+  | mass_kick | 0.628 | 0.279 | 0.086 | 0.580 | +0.289 | -0.317 | -0.552 | -0.162 | +1.27 | -1.57 | -0.045 | PASS |
+  | extrap | 1.613 | 0.885 | 1.346 | 1.383 | -0.599 | 0.305 | +0.918 | -0.059 | +8.83 | -9.70 | -0.127 | FAIL |
+  | all | 1.568 | 0.274 | 0.590 | 0.551 | +0.734 | -0.338 | -0.732 | -0.054 | +5.14 | -5.72 | -0.335 | FAIL |
+  Marks: M1 passes only for mass, mass_kick, all. M2 (sinks <= 1.02 loss AND abs(ratio - 1) < 0.25): base, base_dt05, hw fail the first part
+  (1.13-1.15); kick 1.294 and extrap 1.383 fail both; mass 0.519, mass_kick 0.580, all 0.551 fail the second part. M3 fails for extrap and all.
+  M4 (5e-5 m): mass -0.044 mm and mass_kick -0.045 mm pass narrowly; extrap and all fail. M5 passes everywhere. NO combination passes M1-M5.
+  Per the decision fixed before the run: nothing goes to GPU at 1.5 mm; stopped.
+  What the numbers say (Fact): (1) the rotation fix alone changes nothing in the energy books. (2) The mass-weighted projection turns the pressure step
+  into a large sink (-0.80 mJ where the old one read +0.09) and the slosh then loses less than half the energy through its physical sinks: the books
+  "close" because numerical damping took over, and the motion is no longer the validated one. (3) The damped kick makes it worse (1.294). (4) Keeping
+  mass-bearing faces in the extrapolation breaks rest and the level. (5) Half the time step: the gap plastic - kick work falls from 0.594 to 0.224 mJ
+  (more than the predicted half), but the ratio heat / loss does not fall (1.131 -> 1.148): the excess heat is not that gap. (6) At half the step the
+  mechanical loss falls 15 % and the wall-friction work 29 %: the 3 mm solution is not converged in time. (7) In the old scheme gravity+pressure (+0.088)
+  plus extrapolation (-0.230) is -0.142 mJ: the "+0.088 gain" was a cut of the ledger between two sub-steps, not an injection.
+  Not explained: where the 0.15 mJ of excess heat comes from.
