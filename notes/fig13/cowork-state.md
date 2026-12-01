@@ -58,23 +58,25 @@ what it means for the pendulum.
   and KaTeX; run with NODE_PATH pointing at katex + playwright). PDF 1.2 MB, copied to `public/simulations/fig13/straightening-derivation.pdf`.
   Error caught on the contact sheet: tip speed after a strike is l(w1 + w2), not l(2w1 + w2) (fixed before the PDF).
 
+- 1 Dec, step 2 (page) live on main (commit 1144213, verified on phyeinusul.com at 390 and 1440 px, no overflow, no errors of ours):
+  `#eye` = Act I, `#straight` = Act II, new `#sixty` = Act III (literature list moved there), lead-in/out lines in `#families` and
+  `#catalogue`, eight inline figures written by `derivation_figs.py --page`, phone plates scroll (600 px drawings), "flower/petals"
+  → "rotating orbit/lobes" in families and catalogue scripts. Film cards 10, 11, 12 stay until the new films are judged.
+- 1 Dec: derivation-checker (`notes/fig13/check.md`, 94 rows: 88 verified, 4 wrong, 2 unverifiable) and referee
+  (`notes/fig13/referee.md`) ran on the lecture notes; all their faults corrected; PDF now 17 pages (17 sections, 42 equations,
+  12 figures), copied to the site. The matrix is written 𝒯 in the notes (T is the kinetic energy), the angle-change matrix Λ.
+- 1 Dec: storyboards of films A (Act I, 127 s), B (Act II, 130 s), C (Act III, 107 s) and D (derivation, 7 chapters) in
+  `notes/fig13/storyboards.md`, sent to the user.
+- Running in the background: the physics-teacher agent adding section(s) `#n-straight` (and maybe `#n-sixty`) to
+  `tools/fig13/fig13_note.html` (plan in `notes/fig13/plan.md`). When it reports: run `python3 tools/fig13/build_page.py`, fix the
+  page's links to note sections, test at 390/1440, run checker + referee on the note, merge, check live.
+
 ## Left
 
-2. Page: #eye, #straight, #families + zoom, #catalogue, lecture-note section; test 390/1440; merge; check live.
-3. Storyboards of the three act films and the derivation film (send them), build, render, send MP4s; on the site only after verdict.
-4. Docs, skills (.skill files), final live check. Run derivation-checker and referee on the derivation and the note.
-
-## Rules
-
-- Build when the request is clear; talk plainly; SI units; no question-and-answer format on the site.
-- House design only: Instrument Serif titles, IBM Plex Sans text, IBM Plex Mono labels; notes in Latin Modern and KaTeX
-  (Instrument Sans in the films, as before).
-- Read primary sources whole; measure, never estimate; use the checked numbers of `double-pendulum-momentum-map`.
-- A display only reads stored values. Nothing on a figure reacts to the pointer merely crossing it.
-- Test in a real browser at 390 px and 1440 px. When finished and tested, merge to `main` and verify the live site.
-  Films go on the site only after the user has watched them.
-- A change is not done until the docs describe it; run `python3 tools/inventory.py`, `tools/i18n/build.py` if needed,
-  `npm run build`.
-- Never merge `fig13-study-bundle`. No file over 24 MB under `public/`. No keys or secrets in the repository.
-  No description of the user as a person in any file.
-- Keep this file current, commit and push it at every step.
+2b. The lecture-note section (see above).
+3. Build films A, B, C, D from the storyboards (template and checks of `.claude/skills/explainer-film`), compute the numbers marked
+   "to compute", contact sheets, render MP4s, send them. On the site only after the user's verdict; then renumber the films panel
+   (`film_page.py`, `publish_films.py`, posters) and replace cards 10, 11, 12.
+4. Rework of the remaining previous-session pieces the user listed: `spin_fold_check.wl`, `families_ground.py`, the "same twelve
+   strikes" figure (now `derivation_figs.py` fig_twelve), pictures of `spin_fold.py`; skills (.skill files via skill-transfer-bundle);
+   `notes/fig13/state.md`; final live check.
