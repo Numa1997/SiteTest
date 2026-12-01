@@ -669,3 +669,14 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
   mechanical loss falls 15 % and the wall-friction work 29 %: the 3 mm solution is not converged in time. (7) In the old scheme gravity+pressure (+0.088)
   plus extrapolation (-0.230) is -0.142 mJ: the "+0.088 gain" was a cut of the ledger between two sub-steps, not an injection.
   Not explained: where the 0.15 mJ of excess heat comes from.
+# 1 Dec 2026, fresh session (times from here on in CET, the owner's local time)
+- ~04:05 CET: pulled ce6a4dd. v13 table checked: every row recomputed from the per-step JSONL files (full_v13/audit_0004_<tag>/) matches
+  the table above to the last digit given (loss, plastic, wall, ratio, kick, grav+press, extrapolation, P2G, G2P), 522 steps in the
+  window (1044 at half dt), all solves converged.
+- Diagnosis (fresh session, from the committed logs; details in the chat report): the mechanical loss is grid-independent within 3 %
+  (1.299 / 1.260 mJ), the booked plastic work is not (0.871 / 1.580 mJ); the kick's grid-energy change turns positive after 0.5 s at
+  3 mm; gravity+pressure is +0.0085 mJ already at rest (0-0.05 s). Inference: the excess heat is work the return map books on faces
+  where momentum does not pay it; "ratio 3.09" and "+0.088 injected" are ledger cuts, not causes.
+- Owner chose (~04:01 CET): ask Neon first, blind, for the exact discrete work identity, the classes of faces that break it and their
+  3 -> 1.5 mm scaling; request notes/coord/neon/2026-12-01-work-identity-request.md. No audit lines written until Neon has answered.
+- Open: CPU bit-for-bit identity of the default path at the current head (not run).
