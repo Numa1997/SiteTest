@@ -180,7 +180,17 @@
    "figure": "Fig. 2 Double Pendulum",
    "page_url": "https://phyeinusul.com/simulations/Double%20Pendulum.html",
    "dataset_subtitle": "Fig. 2 Double Pendulum: every Kaggle run behind the page, as the site plays it",
-   "dataset_about": "Two rods, two masses, chaos: the flip-time map (how long each start takes until a rod passes over the top), computed along curves through the pendulum's parameter space and recorded as films, on Kaggle's GPU with the page's own RK4."
+   "dataset_about": "Two rods, two masses, chaos: the flip-time map (how long each start takes until a rod passes over the top), computed along curves through the pendulum's parameter space and recorded as films, on Kaggle's GPU with the page's own RK4.",
+   "pages_when_live": [
+    {
+     "path": "/simulations/Double%20Pendulum.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 1100,
+     "probe": "(()=>{const sel=document.getElementById('film-curve');if(!sel)return {error:'no film figure on the page'};if(sel.value!=='mass'){sel.value='mass';sel.dispatchEvent(new Event('change'));return {waiting:true};}const s=window.__simData&&window.__simData.all&&window.__simData.all['double_pendulum_film_mass'];if(!s)return {waiting:true};if(s.err)return {error:s.err};const f=window.__dpFilm;if(!s.sha_ok||!s.gen||!f||!f.hdr)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,curve:f.hdr.curve.key,frames:f.hdr.params.frames,video_ready:document.getElementById('film-v').readyState};})()"
+    }
+   ],
+   "pages_note": "pages_when_live moves to pages when Fig. 2b is merged to main (the page is on branch kaggelize/fig2-r2 until all five films exist)."
   },
   "double_pendulum_film_length": {
    "model": "tools/sims/double_pendulum_film_length.py",
@@ -201,7 +211,17 @@
    "figure": "Fig. 2 Double Pendulum",
    "page_url": "https://phyeinusul.com/simulations/Double%20Pendulum.html",
    "dataset_subtitle": "Fig. 2 Double Pendulum: every Kaggle run behind the page, as the site plays it",
-   "dataset_about": "Two rods, two masses, chaos: the flip-time map (how long each start takes until a rod passes over the top), computed along curves through the pendulum's parameter space and recorded as films, on Kaggle's GPU with the page's own RK4."
+   "dataset_about": "Two rods, two masses, chaos: the flip-time map (how long each start takes until a rod passes over the top), computed along curves through the pendulum's parameter space and recorded as films, on Kaggle's GPU with the page's own RK4.",
+   "pages_when_live": [
+    {
+     "path": "/simulations/Double%20Pendulum.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 1100,
+     "probe": "(()=>{const sel=document.getElementById('film-curve');if(!sel)return {error:'no film figure on the page'};if(sel.value!=='length'){sel.value='length';sel.dispatchEvent(new Event('change'));return {waiting:true};}const s=window.__simData&&window.__simData.all&&window.__simData.all['double_pendulum_film_length'];if(!s)return {waiting:true};if(s.err)return {error:s.err};const f=window.__dpFilm;if(!s.sha_ok||!s.gen||!f||!f.hdr)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,curve:f.hdr.curve.key,frames:f.hdr.params.frames,video_ready:document.getElementById('film-v').readyState};})()"
+    }
+   ],
+   "pages_note": "pages_when_live moves to pages when Fig. 2b is merged to main (the page is on branch kaggelize/fig2-r2 until all five films exist)."
   },
   "double_pendulum_film_ring": {
    "model": "tools/sims/double_pendulum_film_ring.py",
@@ -222,7 +242,17 @@
    "figure": "Fig. 2 Double Pendulum",
    "page_url": "https://phyeinusul.com/simulations/Double%20Pendulum.html",
    "dataset_subtitle": "Fig. 2 Double Pendulum: every Kaggle run behind the page, as the site plays it",
-   "dataset_about": "Two rods, two masses, chaos: the flip-time map (how long each start takes until a rod passes over the top), computed along curves through the pendulum's parameter space and recorded as films, on Kaggle's GPU with the page's own RK4."
+   "dataset_about": "Two rods, two masses, chaos: the flip-time map (how long each start takes until a rod passes over the top), computed along curves through the pendulum's parameter space and recorded as films, on Kaggle's GPU with the page's own RK4.",
+   "pages_when_live": [
+    {
+     "path": "/simulations/Double%20Pendulum.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 1100,
+     "probe": "(()=>{const sel=document.getElementById('film-curve');if(!sel)return {error:'no film figure on the page'};if(sel.value!=='ring'){sel.value='ring';sel.dispatchEvent(new Event('change'));return {waiting:true};}const s=window.__simData&&window.__simData.all&&window.__simData.all['double_pendulum_film_ring'];if(!s)return {waiting:true};if(s.err)return {error:s.err};const f=window.__dpFilm;if(!s.sha_ok||!s.gen||!f||!f.hdr)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,curve:f.hdr.curve.key,frames:f.hdr.params.frames,video_ready:document.getElementById('film-v').readyState};})()"
+    }
+   ],
+   "pages_note": "pages_when_live moves to pages when Fig. 2b is merged to main (the page is on branch kaggelize/fig2-r2 until all five films exist)."
   },
   "double_pendulum_film_push": {
    "model": "tools/sims/double_pendulum_film_push.py",
@@ -243,7 +273,17 @@
    "figure": "Fig. 2 Double Pendulum",
    "page_url": "https://phyeinusul.com/simulations/Double%20Pendulum.html",
    "dataset_subtitle": "Fig. 2 Double Pendulum: every Kaggle run behind the page, as the site plays it",
-   "dataset_about": "Two rods, two masses, chaos: the flip-time map (how long each start takes until a rod passes over the top), computed along curves through the pendulum's parameter space and recorded as films, on Kaggle's GPU with the page's own RK4."
+   "dataset_about": "Two rods, two masses, chaos: the flip-time map (how long each start takes until a rod passes over the top), computed along curves through the pendulum's parameter space and recorded as films, on Kaggle's GPU with the page's own RK4.",
+   "pages_when_live": [
+    {
+     "path": "/simulations/Double%20Pendulum.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 1100,
+     "probe": "(()=>{const sel=document.getElementById('film-curve');if(!sel)return {error:'no film figure on the page'};if(sel.value!=='push'){sel.value='push';sel.dispatchEvent(new Event('change'));return {waiting:true};}const s=window.__simData&&window.__simData.all&&window.__simData.all['double_pendulum_film_push'];if(!s)return {waiting:true};if(s.err)return {error:s.err};const f=window.__dpFilm;if(!s.sha_ok||!s.gen||!f||!f.hdr)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,curve:f.hdr.curve.key,frames:f.hdr.params.frames,video_ready:document.getElementById('film-v').readyState};})()"
+    }
+   ],
+   "pages_note": "pages_when_live moves to pages when Fig. 2b is merged to main (the page is on branch kaggelize/fig2-r2 until all five films exist)."
   },
   "double_pendulum_film_octave": {
    "model": "tools/sims/double_pendulum_film_octave.py",
@@ -264,7 +304,17 @@
    "figure": "Fig. 2 Double Pendulum",
    "page_url": "https://phyeinusul.com/simulations/Double%20Pendulum.html",
    "dataset_subtitle": "Fig. 2 Double Pendulum: every Kaggle run behind the page, as the site plays it",
-   "dataset_about": "Two rods, two masses, chaos: the flip-time map (how long each start takes until a rod passes over the top), computed along curves through the pendulum's parameter space and recorded as films, on Kaggle's GPU with the page's own RK4."
+   "dataset_about": "Two rods, two masses, chaos: the flip-time map (how long each start takes until a rod passes over the top), computed along curves through the pendulum's parameter space and recorded as films, on Kaggle's GPU with the page's own RK4.",
+   "pages_when_live": [
+    {
+     "path": "/simulations/Double%20Pendulum.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 1100,
+     "probe": "(()=>{const sel=document.getElementById('film-curve');if(!sel)return {error:'no film figure on the page'};if(sel.value!=='octave'){sel.value='octave';sel.dispatchEvent(new Event('change'));return {waiting:true};}const s=window.__simData&&window.__simData.all&&window.__simData.all['double_pendulum_film_octave'];if(!s)return {waiting:true};if(s.err)return {error:s.err};const f=window.__dpFilm;if(!s.sha_ok||!s.gen||!f||!f.hdr)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,curve:f.hdr.curve.key,frames:f.hdr.params.frames,video_ready:document.getElementById('film-v').readyState};})()"
+    }
+   ],
+   "pages_note": "pages_when_live moves to pages when Fig. 2b is merged to main (the page is on branch kaggelize/fig2-r2 until all five films exist)."
   },
   "spinners": {
    "model": "tools/sims/spinners.py",
