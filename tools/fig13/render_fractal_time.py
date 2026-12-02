@@ -1,0 +1,146 @@
+"""Paint and measure the divergence-time maps of tools/fig13/kaggle_fractal_time.py.
+
+Usage:
+  python3 tools/fig13/render_fractal_time.py paint   FOLDER OUTDIR   one PNG per window, coloured by log t*, with a colour bar in seconds;
+                                                                     the eye also at T_max = 10, 30, 100 units and by Heyl's flip time
+  python3 tools/fig13/render_fractal_time.py measure FOLDER OUTJSON  box-counting dimension, uncertainty exponent, fat-fractal fit
+
+FOLDER holds the run's outputs: params.json, results.json, <window>_tstar_s.npy, <window>_tflip_s.npy (seconds, -1 = never).
+Nothing is recomputed: the painter only reads the stored seconds.
+
+Colour: the house ramp of render_fractal.py (night -> wine -> rose -> cream). A kick whose twin parts early is bright (cream), one that
+parts late is dark wine, and one that never parts within T_max is the darkest night colour. Position on the ramp:
+  u = U_LATE + (1 - U_LATE) * (1 - log(t / T_LO) / log(T_max / T_LO)),   clipped to [U_LATE, 1];   never: u = 0.
+"""
+import sys, os, json, glob, math
+import numpy as np
+
+# ------------------------------------------------------------------ parameters (all here)
+T_LO = 1.2            # s: kicks parting sooner than this get the brightest colour (1st percentile of t* on a CPU sample of zoom 1: 1.49 s)
+U_LATE = 0.22         # ramp position of a kick that parts just at T_max (keeps it apart from 'never', u = 0)
+STOPS = np.array([[0.00, 20, 13, 16], [0.25, 46, 18, 28], [0.50, 122, 31, 43], [0.72, 196, 96, 112],
+                  [0.88, 226, 162, 170], [1.00, 255, 240, 226]])          # render_fractal.py
+BAR_H = 150           # px of the colour-bar band under each picture
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'public', 'fonts')
+
+def ramp(u):
+    out = np.empty(np.shape(u) + (3,))
+    for c in range(3): out[..., c] = np.interp(u, STOPS[:, 0], STOPS[:, c + 1])
+    return out
+
+def position(t, t_max):
+    """Ramp position of parting times t (s); -1 or t > t_max -> 0 ('never within t_max')."""
+    t = np.asarray(t, float); ok = (t >= 0) & (t <= t_max + 1e-9)
+    s = np.clip(np.log(np.maximum(t, 1e-9) / T_LO) / np.log(t_max / T_LO), 0, 1)
+    return np.where(ok, U_LATE + (1 - U_LATE) * (1 - s), 0.0)
+
+def colour(t, t_max): return ramp(position(t, t_max)).round().astype(np.uint8)
+
+_fonts = {}
+def font(kind, size):
+    """House fonts from public/fonts (woff2), converted once to TrueType for Pillow."""
+    from PIL import ImageFont
+    key = (kind, size)
+    if key in _fonts: return _fonts[key]
+    src = {'mono': 'ibm-plex-mono/ibm-plex-mono-400-latin.woff2', 'sans': 'ibm-plex-sans/ibm-plex-sans-400-latin.woff2',
+           'serif': 'instrument-serif/instrument-serif-400-latin.woff2'}[kind]
+    ttf = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'fig13-' + os.path.basename(src).replace('.woff2', '.ttf'))
+    if not os.path.exists(ttf):
+        from fontTools.ttLib import TTFont
+        f = TTFont(os.path.join(FONT_DIR, src)); f.flavor = None; f.save(ttf)
+    _fonts[key] = ImageFont.truetype(ttf, size); return _fonts[key]
+
+def bar(width, t_max, unit, label):
+    """The colour bar: log t* from T_LO to t_max, labelled in seconds and natural units, with the 'never' swatch."""
+    from PIL import Image, ImageDraw
+    im = Image.new('RGB', (width, BAR_H), tuple(int(v) for v in STOPS[0, 1:])); d = ImageDraw.Draw(im)
+    x0, x1, nev = 60, width - 330, width - 250; y0, y1 = 46, 84
+    ts = np.exp(np.linspace(np.log(T_LO), np.log(t_max), x1 - x0)); c = colour(ts, t_max)
+    for i in range(x1 - x0): d.line([(x0 + i, y0), (x0 + i, y1)], fill=tuple(int(v) for v in c[i]))
+    d.rectangle([x0, y0, x1, y1], outline=(185, 165, 155))
+    ticks = [T_LO] + [v for v in (2, 5, 10, 20, 50) if T_LO * 1.3 < v < t_max * 0.8] + [t_max]
+    for tv in ticks:
+        x = x0 + np.log(tv / T_LO) / np.log(t_max / T_LO) * (x1 - x0); d.line([(x, y1), (x, y1 + 10)], fill=(245, 241, 234), width=2)
+        d.text((x, y1 + 14), f'{tv:.3g} s' if tv != t_max else f'{tv:.2f} s', font=font('mono', 22), fill=(245, 241, 234), anchor='ma')
+    d.rectangle([nev, y0, nev + 70, y1], fill=tuple(int(v) for v in STOPS[0, 1:]), outline=(185, 165, 155))
+    d.text((nev + 35, y1 + 14), 'never', font=font('mono', 22), fill=(245, 241, 234), anchor='ma')
+    d.text((x0, 10), label, font=font('sans', 26), fill=(217, 205, 196))
+    d.text((width - 60, 10), f'1 unit = {unit:.4f} s', font=font('mono', 22), fill=(185, 165, 155), anchor='ra')
+    return im
+
+def picture(t, t_max, unit, label, title, sub=''):
+    from PIL import Image, ImageDraw
+    H, W = t.shape; im = Image.new('RGB', (W, H + BAR_H)); im.paste(Image.fromarray(colour(t, t_max)), (0, 0))
+    im.paste(bar(W, t_max, unit, label), (0, H))
+    d = ImageDraw.Draw(im); fs = max(28, W // 40); ms = max(18, fs // 2)
+    tw = max(d.textlength(title, font=font('serif', fs)), d.textlength(sub, font=font('mono', ms)))
+    d.rectangle([0, 0, tw + 56, fs + 34 + (ms + 12 if sub else 0)], fill=(20, 13, 16)); d.text((28, 14), title, font=font('serif', fs), fill=(245, 241, 234))
+    if sub: d.text((28, 24 + fs), sub, font=font('mono', ms), fill=(217, 205, 196))
+    return im
+
+NAMES = {'map': 'The whole map', 'eye': 'The eye'}
+def paint(folder, outdir):
+    os.makedirs(outdir, exist_ok=True)
+    P = json.load(open(os.path.join(folder, 'params.json'))); R = json.load(open(os.path.join(folder, 'results.json')))
+    unit, tmax = P['unit_s'], P['T_MAX_s']
+    for name, r in R.items():
+        t = np.load(os.path.join(folder, name + '_tstar_s.npy'))
+        lab = f'parting time t* of each kick and its twin (gap {P["threshold"]:g}), watched {tmax:.2f} s = {P["t_max_natural"]:g} units'
+        title = NAMES.get(name, f'Zoom {int(name[4:]) + 1}')
+        sub = f'p1 {r["centre"][0] - r["half"][0]:.9g} … {r["centre"][0] + r["half"][0]:.9g},  p2 {r["centre"][1] - r["half"][1]:.9g} … {r["centre"][1] + r["half"][1]:.9g}  kg·m²/s'
+        picture(t, tmax, unit, lab, title, sub).save(os.path.join(outdir, f'fractal-time-{name}.png'), optimize=True)
+        print('painted', name, t.shape)
+    if 'eye' in R:
+        t = np.load(os.path.join(folder, 'eye_tstar_s.npy'))
+        for u in (10, 30):
+            tm = u * unit; tt = np.where(t <= tm + 1e-9, t, -1)
+            picture(tt, tm, unit, f'parting time t*, watched only {tm:.2f} s = {u} units', f'The eye, watched {u} units').save(
+                os.path.join(outdir, f'fractal-time-eye-T{u}.png'), optimize=True)
+        f = np.load(os.path.join(folder, 'eye_tflip_s.npy'))
+        picture(f, tmax, unit, f'Heyl\'s measure: time until a rod first passes upright, watched {tmax:.2f} s', 'The eye, by flip time').save(
+            os.path.join(outdir, 'fractal-time-eye-flip.png'), optimize=True)
+
+# ------------------------------------------------------------------ fractal measures of the border between "parts" and "never parts"
+def uncertain_share(cls, k):
+    """Share of kicks whose class differs from the kick k pixels to the right or k pixels below (the epsilon-uncertain set)."""
+    u = np.zeros(cls.shape, bool); u[:, :-k] |= cls[:, :-k] != cls[:, k:]; u[:-k, :] |= cls[:-k, :] != cls[k:, :]
+    return float(u[:-k, :-k].mean())
+
+def box_counts(cls, sizes):
+    H, W = cls.shape; out = []
+    for s in sizes:
+        h, w = H // s * s, W // s * s; c = cls[:h, :w].reshape(h // s, s, w // s, s)
+        out.append(int((c.any(axis=(1, 3)) & (~c).any(axis=(1, 3))).sum()))
+    return out
+
+def measure_one(t, t_max, px):
+    from scipy.optimize import curve_fit
+    cls = (t >= 0) & (t <= t_max + 1e-9); H, W = cls.shape
+    ks = [k for k in (1, 2, 4, 8, 16, 32, 64) if k < min(H, W) // 8]
+    f = np.array([uncertain_share(cls, k) for k in ks]); eps = np.array(ks, float) * px
+    r = dict(parted_share=float(cls.mean()), eps=eps.tolist(), uncertain=f.tolist())
+    if (f > 0).sum() >= 3:
+        al, _ = np.polyfit(np.log(eps[f > 0]), np.log(f[f > 0]), 1); r['uncertainty_exponent'] = float(al); r['dimension_2_minus_alpha'] = float(2 - al)
+        try:
+            (A_, b_, m0), cov = curve_fit(lambda e, A, b, m: A * e ** b + m, eps, f, p0=[f[0] / eps[0] ** 0.5, 0.5, 0.0],
+                                          bounds=([0, 0, 0], [np.inf, 3, 1]), maxfev=50000)
+            e = np.sqrt(np.diag(cov)); r['fat_fit'] = dict(A=float(A_), beta=float(b_), beta_err=float(e[1]), mu0=float(m0), mu0_err=float(e[2]))
+        except Exception as ex: r['fat_fit'] = repr(ex)
+    sizes = [s for s in (2, 4, 8, 16, 32, 64, 128) if s < min(H, W) // 4]; nb = np.array(box_counts(cls, sizes))
+    if (nb > 0).sum() >= 3: r['box_dimension'] = float(-np.polyfit(np.log(np.array(sizes)[nb > 0]), np.log(nb[nb > 0]), 1)[0])
+    r['box_sizes_px'] = sizes; r['box_counts'] = nb.tolist()
+    return r
+
+def measure(folder, outjson):
+    P = json.load(open(os.path.join(folder, 'params.json'))); R = json.load(open(os.path.join(folder, 'results.json'))); M = {}
+    for name, r in R.items():
+        t = np.load(os.path.join(folder, name + '_tstar_s.npy')); px = 2 * r['half'][0] / r['W']; M[name] = {}
+        for u in (10, 30, 100):
+            M[name][f'T{u}'] = m_ = measure_one(t, u * P['unit_s'], px)
+            print(name, f'T{u}', {k: (round(v, 4) if isinstance(v, float) else v) for k, v in m_.items() if k in ('parted_share', 'uncertainty_exponent', 'box_dimension')}, m_.get('fat_fit'))
+    json.dump(M, open(outjson, 'w'), indent=1)
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'paint': paint(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == 'measure': measure(sys.argv[2], sys.argv[3])
+    else: raise SystemExit(__doc__)
