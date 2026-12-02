@@ -757,6 +757,34 @@ class Stout:
         fl, ok = self.flat(node, shape)
         return fl, ok, w, wv, cf, fr
 
+    def _quad(self, g, comp, shape):
+        """2 Dec 2026 (flag evp_quad, test A): quadratic B-spline weights on the MAC faces of component comp (27 faces per particle;
+        Jiang et al. 2016, eq. 123), for the foam's stress force and the velocity gradient its return map reads, never for the liquid's
+        mass and momentum. Returns the flat index, the in-grid mask, w (27, N) and grad w x dx (27, N, 3)."""
+        off = jnp.full(3, 0.5, F32).at[comp].set(0.0); gg = g - off
+        base = jnp.floor(gg - 0.5).astype(I32); fx = gg - base                          # fx in [0.5, 1.5)
+        W1 = [0.5 * (1.5 - fx) ** 2, 0.75 - (fx - 1.0) ** 2, 0.5 * (fx - 0.5) ** 2]; D1 = [fx - 1.5, -2.0 * (fx - 1.0), fx - 0.5]
+        ks = np.array([(a, b, c) for a in range(3) for b in range(3) for c in range(3)], np.int32)
+        wv = jnp.stack([jnp.stack([W1[k[a]][:, a] for a in range(3)], -1) for k in ks], 0)
+        dv = jnp.stack([jnp.stack([D1[k[a]][:, a] for a in range(3)], -1) for k in ks], 0)
+        w = wv[..., 0] * wv[..., 1] * wv[..., 2]
+        gw = jnp.stack([dv[..., 0] * wv[..., 1] * wv[..., 2], wv[..., 0] * dv[..., 1] * wv[..., 2], wv[..., 0] * wv[..., 1] * dv[..., 2]], -1)
+        fl, ok = self.flat(base[None] + jnp.asarray(ks)[:, None, :], shape)
+        return fl, ok, w, gw
+
+    def evp_grad_quad(self, X, vel, vel_out=None):
+        """2 Dec 2026 (flag evp_quad): C[i, a] = sum over the 27 faces of u_i d w / d x_a with the quadratic weights p2g_evp's F_dev uses,
+        from the field G2P read (each particle its own side's copy, as g2p), at the positions G2P read it (the step's start). Then
+        sum_p V_p tau_p : C_p = -sum_f F_dev,f u_f: the return map works on the deformation of the field the stress force acted on."""
+        dx = self.dx; g = (X - self.origin) / dx; Cs = []
+        if vel_out is not None: pin = self.p_side(X)
+        for comp in range(3):
+            fl, ok, w, gw = self._quad(g, comp, self.fshape[comp])
+            val = jnp.where(ok, vel[comp].reshape(-1)[fl], 0.0)
+            if vel_out is not None: val = jnp.where(pin[None, :], val, jnp.where(ok, vel_out[comp].reshape(-1)[fl], 0.0))
+            Cs.append(jnp.sum(val[..., None] * gw, 0) / dx)
+        return jnp.stack(Cs, 1)
+
     # ---------------------------------------------------------------- particles to grid (Taichi p2g)
     def p2g(self, s):
         dx = self.dx; X, V, C, act = s["xp"], s["vp"], s["C"], s["act"]
@@ -799,6 +827,10 @@ class Stout:
             cols = [val * mpart[None], w * mpart[None], w, w * vpart[None], w * jnp.where(ish, vpart, 0.0)[None], fdev]
             upd = jnp.stack([jnp.where(m, c_, 0.0) for c_ in cols], -1).reshape(-1, 6)
             acc = jnp.zeros((math.prod(shape), 6), F32).at[fl.reshape(-1)].add(upd)
+            if getattr(self, "evp_quad", False):   # 2 Dec 2026: the stress force with quadratic B-spline weights (27 faces), not trilinear
+                flq, okq, wq, gwq = self._quad(g, comp, shape)
+                fq = -vpart[None] * jnp.sum(tau[None, :, comp, :] * gwq, -1) / dx
+                acc = acc.at[:, 5].set(jnp.zeros(math.prod(shape), F32).at[flq.reshape(-1)].add(jnp.where(okq & act[None], fq, 0.0).reshape(-1)))
             M_ = acc[:, 1].reshape(shape); ws = acc[:, 2].reshape(shape)
             vel.append(jnp.where(M_ > 0, acc[:, 0].reshape(shape) / jnp.where(M_ > 0, M_, 1.0), 0.0) * ws); mass.append(ws)
             ex["M"].append(M_); ex["Vf"].append(acc[:, 3].reshape(shape)); ex["Vh"].append(acc[:, 4].reshape(shape)); ex["Fdev"].append(acc[:, 5].reshape(shape))
@@ -1584,6 +1616,8 @@ class Stout:
                 ben, yl, gp, s_new, det, rres = evp_return_map(s["be"], self.evp_grad(s0["xp"], uk), dt, hw=getattr(self, "evp_hw", False))
             elif getattr(self, "evp_projgrad", False):   # the gradient of the post-projection velocity (pre-extrapolation) at post-G2P positions
                 ben, yl, gp, s_new, det, rres = evp_return_map(s["be"], grad_projected(s["xp"], vel_proj, known, self.origin, self.dx, self.fshape), dt, hw=getattr(self, "evp_hw", False))
+            elif getattr(self, "evp_quad", False):   # 2 Dec 2026: the quadratic-weight gradient of the field G2P read, at the step's start
+                ben, yl, gp, s_new, det, rres = evp_return_map(s["be"], self.evp_grad_quad(s0["xp"], vel, vel_out), dt, hw=getattr(self, "evp_hw", False))
             else:
                 ben, yl, gp, s_new, det, rres = evp_return_map(s["be"], s["C"], dt, hw=getattr(self, "evp_hw", False))
             hd = s["is_head"] & s["act"]

@@ -592,6 +592,7 @@ def step4_run():
     topz = G.z0 + G.nz * dxd; hx, hy, zt = F16; lip = G.lip; zcl = G.zlip
     cs = math.sqrt(SJ.G_HEAD / SJ.RHO_HEAD); dt_el = 0.40 * dxd / cs
     S = SJ.Stout(G, model="wall", K_frac=1.0, M_drops=4096, head_mode="evp"); S.gamma = 0.0
+    for nm in [x for x in os.environ.get("SFLAGS", "").split(",") if x]: setattr(S, nm, True)   # 2 Dec 2026: Stout switches by name (evp_quad)
     S.enable_side_vis(); info = S.enable_ls_extend(); S.wall_guard = True
     s = S.init_state(); N = S.N; Ns = S.N_stout; Nh = S.N_head
     say(f"{sub}: grid {G.nx} x {G.ny} x {G.nz}, N {N} (stout {Ns}, head {Nh}), m_p stout {S.mp:.4e} kg, head {S.mp_head:.4e} kg, V_head {S.V_head * 1e6:.3f} cm^3, "
@@ -737,7 +738,9 @@ def step45_run():
     sub = os.environ.get("SUBRUN", "smoke"); vout = os.path.join(OUT, "step4"); os.makedirs(vout, exist_ok=True)
     CPU = os.environ.get("CPU_SMOKE") == "1"
     EVPX = os.environ.get("EVPFIX", "0"); base = "smoke_4p5_cpu" if CPU else (("slosh_head" if sub == "full" else f"slosh_head_{sub}") + ("_proj" if EVPX == "proj" else ""))   # 30 Nov: Neon fix runs keep the old files
+    SFL = [x for x in os.environ.get("SFLAGS", "").split(",") if x]; base = base + "".join("_" + x for x in SFL)
     dxd = float(os.environ.get("DX", "0.0015")); T = 1.5
+    base = base + ("" if dxd == 0.0015 else f"_dx{dxd * 1e3:g}mm") + ("" if os.environ.get("DT_FAC", "1") == "1" else "_dt" + os.environ["DT_FAC"])
     PA = float(os.environ.get("PUSH_A", "3.4")); PT = float(os.environ.get("PUSH_T", "0.15")); P0 = 0.05
     _src = open(os.path.join(ROOT, "tools", "fig12", "kaggle", "run_b.py")).read()
     _a = _src.index("def fit_swing"); _b = _src.index("\n\n\n", _a); _ns = {"np": np}; exec(_src[_a:_b], _ns); fit_swing = _ns["fit_swing"]
@@ -746,6 +749,7 @@ def step45_run():
     cs = math.sqrt(SJ.G_HEAD / SJ.RHO_HEAD); dt_el = 0.40 * dxd / cs
     S = SJ.Stout(G, model="wall", K_frac=1.0, M_drops=4096, head_mode="evp"); S.gamma = 0.0
     if EVPX == "proj": S.evp_projgrad = True; S.evp_hw = True   # 30 Nov 2026: Neon fix (return map from the post-projection velocity, Hughes-Winget)
+    for nm in SFL: setattr(S, nm, True)   # 2 Dec 2026: Stout switches by name (evp_quad); outputs then end in _<flags>
     S.enable_side_vis(); info = S.enable_ls_extend(); S.wall_guard = True
     s = S.init_state(); N = S.N; Ns = S.N_stout; Nh = S.N_head
     say(f"{sub}: grid {G.nx} x {G.ny} x {G.nz}, N {N} (stout {Ns}, head {Nh}), m_head0 {S.m_head0:.6f} kg, push {PA} m/s^2 half-sine {PT} s from {P0} s, "
@@ -793,7 +797,7 @@ def step45_run():
     nmax = 5 if sub == "smoke" else 10 ** 9
     while t < T - 1e-12 and k < nmax:
         try:
-            dt = min(2e-3, dt_el, 0.8 * dxd / max(vmax, 1e-12))     # never cut to land on T
+            dt = float(os.environ.get("DT_FAC", "1")) * min(2e-3, dt_el, 0.8 * dxd / max(vmax, 1e-12))     # never cut to land on T (DT_FAC: the time-step half of the triple, 2 Dec)
             tm = t + 0.5 * dt; gx = PA * math.sin(math.pi * (tm - P0) / PT) if P0 <= tm < P0 + PT else 0.0
             pr = prep(s); s, d = step(s, pr, dt, gx); t += dt; k += 1
             isol, real, zs, zh, bs, bh, dsm, ceil, oh, os_, KE, PE, prev = st_j(s, prev); q, Hm = [float(v) for v in r13_j(s)]

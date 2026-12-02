@@ -31,10 +31,11 @@ HH = float(os.environ.get("HH", "0.019"))   # m, slab thickness (0.019 = HEAD0; 
 JITZ = float(os.environ.get("JITZ", "0.3"))  # vertical jitter of the seed, in layer spacings (0.3 as seed_particles; 0 in the diagnostic)
 FRAC43 = float(os.environ.get("FRAC43", "1.5"))  # 4.3's load in units of tau_y
 QUAD_ONLY = os.environ.get("QUAD_ONLY") == "1"   # only print the seed's quadrature numbers, run nothing
+QUADF = os.environ.get("QUADF") == "1"   # 2 Dec 2026 (flag evp_quad of stout_jax): stress force and return-map gradient with quadratic B-splines
 EAUD = os.environ.get("EAUDIT") == "1"   # instruction 0004 test (a): energy identity logs; off (default) = the code path unchanged
 EAUD_T = (float(os.environ.get("EAUD_T0", "1.0")), float(os.environ.get("EAUD_T1", "2.0")))   # the window (s), stores at the first steps >= each
 TAG = (("" if DXE == 0.0015 else f"_dx{DXE * 1e3:g}mm") + ("" if T43 == 0.5 else f"_T{T43:g}s") + ("" if HH == 0.019 else f"_h{HH * 1e3:g}mm")
-       + ("" if JITZ == 0.3 else f"_jz{JITZ:g}") + ("" if FRAC43 == 1.5 else f"_f{FRAC43:g}"))   # file-name tag for other set-ups
+       + ("" if JITZ == 0.3 else f"_jz{JITZ:g}") + ("" if FRAC43 == 1.5 else f"_f{FRAC43:g}") + ("_quad" if QUADF else ""))   # file-name tag for other set-ups
 VOUT = os.path.join(OUT, "step4"); os.makedirs(VOUT, exist_ok=True)
 T0 = time.time()
 
@@ -111,6 +112,24 @@ def corners(X, comp):
     return fl, ok, w, gw, (cf - fr[None]) * DX
 
 
+KS27 = np.array([(a, b, c) for a in range(3) for b in range(3) for c in range(3)], np.int32)
+
+
+def corners_quad(X, comp):
+    """Stout._quad (flag evp_quad) with periodic x, y: (27, N) flat index, valid mask, weights, weight gradients (27, N, 3) in 1/m."""
+    g = (X - ORG) / DX; off = jnp.full(3, 0.5, F32).at[comp].set(0.0); gg = g - off
+    base = jnp.floor(gg - 0.5).astype(jnp.int32); fx = gg - base
+    W1 = [0.5 * (1.5 - fx) ** 2, 0.75 - (fx - 1.0) ** 2, 0.5 * (fx - 0.5) ** 2]; D1 = [fx - 1.5, -2.0 * (fx - 1.0), fx - 0.5]
+    wv = jnp.stack([jnp.stack([W1[k[a]][:, a] for a in range(3)], -1) for k in KS27], 0)
+    dv = jnp.stack([jnp.stack([D1[k[a]][:, a] for a in range(3)], -1) for k in KS27], 0)
+    w = wv[..., 0] * wv[..., 1] * wv[..., 2]
+    gw = jnp.stack([dv[..., 0] * wv[..., 1] * wv[..., 2], wv[..., 0] * dv[..., 1] * wv[..., 2], wv[..., 0] * wv[..., 1] * dv[..., 2]], -1) / DX
+    node = base[None] + jnp.asarray(KS27)[:, None, :]
+    ix = jnp.mod(node[..., 0], NX); iy = jnp.mod(node[..., 1], NY); iz = node[..., 2]
+    ok = (iz >= 0) & (iz < NZ); fl = jnp.where(ok, (ix * NY + iy) * NZ + iz, 0)
+    return fl, ok, w, gw
+
+
 def mirror_floor(f):
     """No-slip at z = 0 (v2, 21 Nov 14:06 UTC): the faces on the floor (k = 2, z = 0) and below it hold u = 0. v1 put the faces at
     z = -dx/2 and +dx/2 and mirrored them (u(-z) = -u(z)): the first face above the floor then took the wall's support from only half a
@@ -128,6 +147,10 @@ def step(st, dt, gx):
         fdev = -VP * jnp.sum(tau[None, :, comp, :] * gw, -1)                       # -sum V_p tau_{comp, a} d w / d x_a
         upd = jnp.stack([jnp.where(ok, mom, 0.0), jnp.where(ok, w * MP, 0.0), jnp.where(ok, w, 0.0), jnp.where(ok, fdev, 0.0)], -1).reshape(-1, 4)
         acc = jnp.zeros((size, 4), F32).at[fl.reshape(-1)].add(upd).reshape(NX, NY, NZ, 4)
+        if QUADF:   # the stress force from the quadratic weights instead (mass and momentum stay trilinear, as in the pint)
+            flq, okq, wq, gwq = corners_quad(X, comp)
+            fq = -VP * jnp.sum(tau[None, :, comp, :] * gwq, -1)
+            acc = acc.at[..., 3].set(jnp.zeros(size, F32).at[flq.reshape(-1)].add(jnp.where(okq, fq, 0.0).reshape(-1)).reshape(NX, NY, NZ))
         m = acc[..., 1]; occ = acc[..., 2] > 1e-6                                     # occupancy by the sum of weights, never by mass
         n_floor = n_floor + jnp.sum(occ & (m < M_FLOOR), dtype=jnp.int32)              # faces where the mass floor acts
         gc = gx if comp == 0 else 0.0
@@ -146,13 +169,21 @@ def step(st, dt, gx):
         vs.append(jnp.sum(w * val, 0)); Cs.append(jnp.sum(val[..., None] * gw, 0))
     Vn = jnp.stack([vs[0], vs[1], jnp.zeros_like(vs[0])], -1)
     Cn = jnp.stack([Cs[0], Cs[1], jnp.zeros_like(Cs[0])], 1)                            # w = 0: no third row
+    if QUADF:   # the return map reads the gradient with the force's weights (the work identity), APIC keeps the trilinear C
+        Cq = []
+        for comp in (0, 1):
+            flq, okq, wq, gwq = corners_quad(X, comp)
+            Cq.append(jnp.sum(jnp.where(okq, vel[comp].reshape(-1)[flq], 0.0)[..., None] * gwq, 0))
+        Crm = jnp.stack([Cq[0], Cq[1], jnp.zeros_like(Cq[0])], 1)
+    else:
+        Crm = Cn
     Xn = X + dt * Vn; Xn = Xn.at[:, 0].set(jnp.mod(Xn[:, 0], LX)).at[:, 1].set(jnp.mod(Xn[:, 1], LY))
-    ben, y, gp, s_new, det, res = SJ.evp_return_map(be, Cn, dt, G, TAU_Y, A1, A2)
+    ben, y, gp, s_new, det, res = SJ.evp_return_map(be, Crm, dt, G, TAU_Y, A1, A2)
     st = dict(x=Xn.astype(F32), v=Vn.astype(F32), C=Cn.astype(F32), be=ben, disp=st["disp"] + dt * Vn[:, 0])
     diag = dict(n_yielded=jnp.sum(y), gp_max=jnp.max(gp), s_max=jnp.max(s_new), det_dev=jnp.max(jnp.abs(det - 1.0)), res_max=jnp.max(res),
                 vmax=jnp.max(jnp.abs(Vn)), n_floor=n_floor)
     if EAUD:   # 0004 (a): plastic work, the return map's free-energy drop, gravity's work, the stores (J, float64)
-        F6 = jnp.float64; trt = SJ.evp_trial_trace(be, Cn, dt).astype(F6); trn = (ben[:, 0] + ben[:, 1] + ben[:, 2]).astype(F6)
+        F6 = jnp.float64; trt = SJ.evp_trial_trace(be, Crm, dt).astype(F6); trn = (ben[:, 0] + ben[:, 1] + ben[:, 2]).astype(F6)
         diag.update(e_plastic=jnp.sum(jnp.where(y, VP * s_new.astype(F6) * gp.astype(F6), 0.0)) * dt,
                     e_drop=jnp.sum(jnp.where(y, VP * 0.5 * G * (trt - trn), 0.0)), w_grav=jnp.sum(MP * gx * Vn[:, 0].astype(F6)) * dt,
                     U_el=jnp.sum(VP * 0.5 * G * (trn - 3.0)), KE_p=0.5 * MP * jnp.sum(Vn.astype(F6) ** 2),
