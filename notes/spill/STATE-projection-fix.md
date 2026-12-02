@@ -680,3 +680,13 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
 - Owner chose (~04:01 CET): ask Neon first, blind, for the exact discrete work identity, the classes of faces that break it and their
   3 -> 1.5 mm scaling; request notes/coord/neon/2026-12-01-work-identity-request.md. No audit lines written until Neon has answered.
 - Open: CPU bit-for-bit identity of the default path at the current head (not run).
+- 1 Dec, evening CET: four rounds with Neon (all filed only in the chat so far; to be filed). Outcome: the work identity (terms I-IV)
+  is sound; Neon withdrew its wall-band and free-surface-band scalings (its own corrected exponent is +1, not -1) and agreed with the
+  arithmetic: interior 0.541 fixed forces the edge x3.15; R2 (3 mm, half dt) -> R3 (1.5 mm, same dt) booked heat x1.89 at fixed dt.
+  Neon's test, fixed before any measurement: kick work at 1.5 mm about 0.61 mJ (unpaid heat) or about 1.35 mJ (bulk noise, paid).
+  Commit author fixed on the owner's word (7a25cd9 -> b897aff, owner's identity; git user set in this container).
+- 2 Dec: owner: learn from open-source projects like ours, fetch skills, security-check, save, act. Done: notes/spill/skills/README.md
+  (9 outside skills from 2 public collections, static security check clean, checksums; what comparable MPM foam solvers do).
+  Finding (Fact): every comparable solver with a stress force uses quadratic / cubic B-spline or GIMP weights; ours uses the liquid's
+  trilinear MAC weights for the stress force. Inference: cell-crossing noise in the stress force, rate speed / dx, would give the
+  measured 1 / dx growth of the booked heat. Not measured yet. Marks M-a..M-d (chat) not yet written into code; nothing launched.
