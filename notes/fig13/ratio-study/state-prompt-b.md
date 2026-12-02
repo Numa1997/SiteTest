@@ -26,8 +26,13 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
 - Streak angle α (degrees) on the 5 × 5 grid, rows μ = 1/4, 1/2, 1, 2, 4, columns λ = 1/4, 1/2, 1, 2, 4:
   26.0 35.8 47.6 57.2 55.9 / 30.5 41.8 54.7 63.4 58.5 / 33.9 46.2 60.0 67.8 60.0 / 36.1 49.1 63.4 70.5 60.8 / 37.4 50.8 65.5 72.1 61.2.
 - Branch shared with the fractal session (prompt A): its commits up to e2c552f9 merged; its `state.md` is its own; its
-  `kaggle_ratio_study.py` is its divergence-time kernel and stays untouched. Prompt B's map driver needs another name
-  (proposed `tools/fig13/kaggle_ratio_maps.py`), one file beyond the handoff's list, said to the user.
+  kernel moved to branch `fig13-fractal-time`; on 2 December 23:23 Berlin it handed `kaggle_ratio_study.py` back
+  (message to this session). It no longer pushes here. Its Kaggle run (divergence time, equal rods) ends about 03:00 Berlin;
+  it will say when prompt A is delivered and the GPU slots are free. Prompt B's Kaggle runs wait for that.
+- `tools/fig13/kaggle_ratio_study.py` rewritten for prompt B: 41 maps (25 over mu, lam on spin/fold axes, 2 watch times,
+  1 offset, 13 SI). Tested here: processor kernel = chaos_map.twin_map bit for bit (40 strikes x 16000 steps, diff 0.0);
+  every nat grid K = X^2 + Y^2 to 2.4e-15; step halving at the highest-energy corners changes d by at most 2.5 % of ~1e-3
+  (v = 0 either way); smoke run of all 41 maps on the processor, 11.3 s.
 - Run plan (2.58e8 pendulum steps/s, two T4, measured 26 November 2026): 41 maps of 1280 × 720, 7319.1 s of computing
   (121.99 min) plus setup not yet measured; quota read 2 December: 39196 s used, 42062 s reserved by the running session.
 
