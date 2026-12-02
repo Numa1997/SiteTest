@@ -117,7 +117,7 @@ def table(lang, served):
 
 # Scripts whose words go through T('...'): every literal T('...') and every plural(n, 'one', 'many') in them needs an entry in
 # i18n/<lang>/strings.json, and so does every word of the catalog (scripts/catalog.js).
-SCRIPTS = ['public/scripts/fold.js', 'public/simulations.html', 'public/scripts/sim.js', 'public/scripts/datalog.js', 'public/scripts/curve.js'] + \
+SCRIPTS = ['public/scripts/fold.js', 'public/simulations.html', 'public/scripts/sim.js', 'public/scripts/datalog.js', 'public/scripts/curve.js', 'public/scripts/dp-film.js'] + \
     ['public/simulations/' + f for f in sorted(os.listdir(os.path.join(ROOT, 'public', 'simulations'))) if f.endswith('.html') and f not in ENGLISH_ONLY] + \
     ['public/scripts/ledger/' + f for f in sorted(os.listdir(os.path.join(ROOT, 'public', 'scripts', 'ledger'))) if f.endswith('.js')]
 # The data panel shows what a page declares about its numbers (dataset title, kicker, groups, about, each variable's long_name)
