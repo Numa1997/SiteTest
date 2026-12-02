@@ -4,6 +4,8 @@ Usage:
   python3 tools/fig13/render_fractal_time.py paint   FOLDER OUTDIR   one PNG per window, coloured by log t*, with a colour bar in seconds;
                                                                      the eye also at T_max = 10, 30, 100 units and by Heyl's flip time
   python3 tools/fig13/render_fractal_time.py measure FOLDER OUTJSON  box-counting dimension, uncertainty exponent, fat-fractal fit
+  python3 tools/fig13/render_fractal_time.py film    FOLDER OUTDIR MEASURES.json   bare pictures and data.json for the film
+  python3 tools/fig13/render_fractal_time.py adopt   OLD NEW         read the output of kaggle_ratio_study.py into this layout
 
 FOLDER holds the run's outputs: params.json, results.json, <window>_tstar_s.npy, <window>_tflip_s.npy (seconds, -1 = never).
 Nothing is recomputed: the painter only reads the stored seconds.
@@ -96,6 +98,7 @@ def paint(folder, outdir):
             tm = u * unit; tt = np.where(t <= tm + 1e-9, t, -1)
             picture(tt, tm, unit, f'parting time t*, watched only {tm:.2f} s = {u} units', f'The eye, watched {u} units').save(
                 os.path.join(outdir, f'fractal-time-eye-T{u}.png'), optimize=True)
+        if not os.path.exists(os.path.join(folder, 'eye_tflip_s.npy')): return
         f = np.load(os.path.join(folder, 'eye_tflip_s.npy'))
         picture(f, tmax, unit, f'Heyl\'s measure: time until a rod first passes upright, watched {tmax:.2f} s', 'The eye, by flip time').save(
             os.path.join(outdir, 'fractal-time-eye-flip.png'), optimize=True)
@@ -143,4 +146,49 @@ def measure(folder, outjson):
 if __name__ == '__main__':
     if sys.argv[1] == 'paint': paint(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == 'measure': measure(sys.argv[2], sys.argv[3])
-    else: raise SystemExit(__doc__)
+    elif sys.argv[1] not in ('film', 'adopt'): raise SystemExit(__doc__)
+
+
+# ------------------------------------------------------------------ the film's inputs: bare pictures and one data file
+EXAMPLES = dict(fast=[3.55875, -1.99875], calm=[2.50125, -2.50125])     # pixel centres of the eye grid (3840 x 2160, ±14.4 × ±8.1)
+
+def film(folder, outdir, measures_json):
+    """Writes OUTDIR/<window>.webp (no bar, no title), eye-T10.webp, eye-T30.webp and data.json for tools/fig13/gift/fractal-time.html."""
+    from PIL import Image
+    os.makedirs(outdir, exist_ok=True)
+    P = json.load(open(os.path.join(folder, 'params.json'))); R = json.load(open(os.path.join(folder, 'results.json')))
+    Mx = json.load(open(measures_json)); unit, tmax = P['unit_s'], P['T_MAX_s']; win = {}
+    for name, r in R.items():
+        t = np.load(os.path.join(folder, name + '_tstar_s.npy')); ok = t >= 0
+        Image.fromarray(colour(t, tmax)).save(os.path.join(outdir, name + '.webp'), lossless=True)
+        win[name] = dict(centre=r['centre'], half=r['half'], W=int(t.shape[1]), H=int(t.shape[0]), pixel=2 * r['half'][0] / t.shape[1],
+                         never=float((~ok).mean()), median=float(np.median(t[ok])) if ok.any() else None,
+                         never_T10=float(((t < 0) | (t > 10 * unit + 1e-9)).mean()), never_T30=float(((t < 0) | (t > 30 * unit + 1e-9)).mean()))
+        if name == 'eye':
+            for u in (10, 30):
+                Image.fromarray(colour(np.where(t <= u * unit + 1e-9, t, -1), u * unit)).save(os.path.join(outdir, f'eye-T{u}.webp'), lossless=True)
+            ex = {}
+            for k, p in EXAMPLES.items():
+                W, H = t.shape[1], t.shape[0]; i = int(round((p[0] + r['half'][0]) / (2 * r['half'][0]) * W - .5)); j = int(round((r['half'][1] - p[1]) / (2 * r['half'][1]) * H - .5))
+                pc = [-r['half'][0] + (i + .5) * 2 * r['half'][0] / W, r['half'][1] - (j + .5) * 2 * r['half'][1] / H]
+                ex[k] = dict(p=pc, pixel=[i, j], kaggle_tstar=float(t[j, i]))
+    json.dump(dict(unit=unit, tmax=tmax, threshold=P['threshold'], t_lo=T_LO, u_late=U_LATE, windows=win, measures=Mx, examples=ex),
+              open(os.path.join(outdir, 'data.json'), 'w'), indent=1)
+    print('film inputs written to', outdir)
+
+def adopt(old, new):
+    """Reads the output of kaggle_ratio_study.py (t* at gaps 0.01, 0.1, 1; window 'sheet') into this script's layout (gap 0.1; 'map')."""
+    os.makedirs(new, exist_ok=True)
+    P = json.load(open(os.path.join(old, 'params.json'))); R = json.load(open(os.path.join(old, 'results.json')))
+    j = P['thresholds'].index(0.1); out = {}
+    for name, r in R.items():
+        f = os.path.join(old, name + '_tstar.npy')
+        if not os.path.exists(f): continue
+        nn = 'map' if name == 'sheet' else name
+        np.save(os.path.join(new, nn + '_tstar_s.npy'), np.load(f)[..., j]); out[nn] = dict(centre=r['centre'], half=r['half'], W=r['W'], H=r['H'])
+    json.dump(dict(unit_s=math.sqrt(P['l1'] / P['g']), T_MAX_s=P['T_MAX_s'], threshold=0.1, t_max_natural=P['t_max_natural'], source='kaggle_ratio_study.py'),
+              open(os.path.join(new, 'params.json'), 'w'), indent=1)
+    json.dump(out, open(os.path.join(new, 'results.json'), 'w'), indent=1); print('adopted', list(out))
+
+if __name__ == '__main__' and sys.argv[1] in ('film', 'adopt'):
+    film(sys.argv[2], sys.argv[3], sys.argv[4]) if sys.argv[1] == 'film' else adopt(sys.argv[2], sys.argv[3])
