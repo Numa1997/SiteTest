@@ -690,3 +690,17 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
   Finding (Fact): every comparable solver with a stress force uses quadratic / cubic B-spline or GIMP weights; ours uses the liquid's
   trilinear MAC weights for the stress force. Inference: cell-crossing noise in the stress force, rate speed / dx, would give the
   measured 1 / dx growth of the booked heat. Not measured yet. Marks M-a..M-d (chat) not yet written into code; nothing launched.
+
+# 2 Dec 2026, evening CET (new session; the owner: "resume and finish all work")
+- Identity set from the last commit. Plan A-B-C of HANDOFF-fresh-session-2026-12-02.md under way.
+- Sources read whole (notes/spill/step4/sources-cell-crossing.md): Steffen-Kirby-Berzins 2008, Bardenhagen-Kober 2004 and Jiang et al.
+  2016 all say C0 (linear) weights give cell-crossing noise in the stress force, and recommend quadratic B-splines or GIMP.
+- Test A (tools/spill/step4_noiseA.py, marks fixed in its docstring before the run): a periodic block of yielded foam translated
+  rigidly. Smoke (Kaggle CPU v14, 0.02 s): with linear weights, moving at 0.10 m/s gives a false shear rate of C_rms 1.81 1/s at
+  1.5 mm and 0.51 1/s at 3 mm, against 0.17 / 0.09 at rest. With quadratic weights, 0.21 / 0.08, the same as at rest. Full run:
+  Kaggle CPU v15.
+- Step C code (commit db23040): flag Stout.evp_quad, off by default. The foam's F_dev and the return map's velocity gradient both use
+  quadratic B-splines (27 faces); the liquid's mass, momentum and APIC C stay trilinear. The slab harness has QUADF=1; the 4.4/4.5
+  harness has SFLAGS and DT_FAC. Launchers: tools/spill/kaggle/launch_cpu_script.sh, launch_l45.sh; wait2.sh takes SLUG.
+- GPU quota at 21:3x CET: 29 844 s used of 108 000 s (reset 5 Dec). 4.5 GPU smoke with evp_quad (v5): every smoke mark passes.
+  4.5 full at 1.5 mm with evp_quad: step4-slosh-head-offline v6, launched 21:36 CET.
