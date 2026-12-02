@@ -1,0 +1,22 @@
+[{"stream_name":"stdout","time":1.3708584209999999,"data":"tools/fig12/kaggle/stout_jax.py 146909 5dba44e406a2a999c5dd1a6f0525335f5913a1632eafd49a77717af7a337e468\n"}
+,{"stream_name":"stdout","time":1.371351578,"data":"tools/spill/step4_noiseA.py 12090 ebf830992707316d528ef1f07396af7dc36e1bb440d511c531919f0b193a4804\n"}
+,{"stream_name":"stdout","time":1.372412888,"data":"RUN tools/spill/step4_noiseA.py 20:09:10 UTC\n"}
+,{"stream_name":"stdout","time":10.468242712,"data":"[20:09:19 UTC | +    0.4 s] start smoke: L 0.036 m, rho_h 271.89, G 166.440, tau_y 5.4150, c_s 0.7824, device cpu:0, jax 0.11.1\n"}
+,{"stream_name":"stdout","time":15.102063995,"data":"[20:09:24 UTC | +    5.0 s] lin dx 3.00 mm U 0.00 fixed dt 7.670e-04: q 0.004196 W/m3, E_pl 4.054e-09 J, W_kick 1.35e-08 J, dv_rms 0.091 mm/s, C_rms 0.089 1/s, yielded 0.479, 3 s\n"}
+,{"stream_name":"stdout","time":17.733224936,"data":"[20:09:26 UTC | +    7.7 s] lin dx 3.00 mm U 0.10 fixed dt 7.670e-04: q 0.0216 W/m3, E_pl 2.087e-08 J, W_kick 1.374e-07 J, dv_rms 0.501 mm/s, C_rms 0.513 1/s, yielded 0.444, 3 s\n"}
+,{"stream_name":"stdout","time":26.034005653,"data":"[20:09:35 UTC | +   16.0 s] lin dx 1.50 mm U 0.00 fixed dt 7.670e-04: q 0.004726 W/m3, E_pl 4.566e-09 J, W_kick 3.922e-08 J, dv_rms 0.091 mm/s, C_rms 0.171 1/s, yielded 0.489, 8 s\n"}
+,{"stream_name":"stdout","time":33.946224123,"data":"[20:09:43 UTC | +   23.9 s] lin dx 1.50 mm U 0.10 fixed dt 7.670e-04: q 0.05649 W/m3, E_pl 5.458e-08 J, W_kick 5.417e-07 J, dv_rms 0.878 mm/s, C_rms 1.809 1/s, yielded 0.415, 8 s\n"}
+,{"stream_name":"stdout","time":40.489208237,"data":"[20:09:49 UTC | +   30.4 s] quad dx 3.00 mm U 0.00 fixed dt 7.670e-04: q 0.003716 W/m3, E_pl 3.591e-09 J, W_kick 1.49e-08 J, dv_rms 0.094 mm/s, C_rms 0.071 1/s, yielded 0.476, 7 s\n"}
+,{"stream_name":"stdout","time":47.037095289,"data":"[20:09:56 UTC | +   37.0 s] quad dx 3.00 mm U 0.10 fixed dt 7.670e-04: q 0.003567 W/m3, E_pl 3.447e-09 J, W_kick 1.564e-08 J, dv_rms 0.104 mm/s, C_rms 0.082 1/s, yielded 0.471, 7 s\n"}
+,{"stream_name":"stdout","time":70.230879831,"data":"[20:10:19 UTC | +   60.2 s] quad dx 1.50 mm U 0.00 fixed dt 7.670e-04: q 0.01016 W/m3, E_pl 9.821e-09 J, W_kick 3.908e-08 J, dv_rms 0.088 mm/s, C_rms 0.125 1/s, yielded 0.476, 23 s\n"}
+,{"stream_name":"stdout","time":93.721891472,"data":"[20:10:42 UTC | +   83.6 s] quad dx 1.50 mm U 0.10 fixed dt 7.670e-04: q 0.01046 W/m3, E_pl 1.011e-08 J, W_kick 4.348e-08 J, dv_rms 0.121 mm/s, C_rms 0.206 1/s, yielded 0.466, 23 s\n"}
+,{"stream_name":"stdout","time":93.724863172,"data":"[20:10:42 UTC | +   83.6 s] marks {}\n"}
+,{"stream_name":"stdout","time":93.724889625,"data":"[20:10:42 UTC | +   83.6 s] end\n"}
+,{"stream_name":"stdout","time":94.080605315,"data":"end rc 0\n"}
+,{"stream_name":"stderr","time":97.008623823,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":97.008664422,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":97.402013416,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":97.402042844,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":98.495618951,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":99.975606251,"data":"[NbConvertApp] Writing 348982 bytes to __results__.html\n"}
+]

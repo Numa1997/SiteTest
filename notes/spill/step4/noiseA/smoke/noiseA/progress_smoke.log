@@ -1,0 +1,11 @@
+[20:09:19 UTC | +    0.4 s] start smoke: L 0.036 m, rho_h 271.89, G 166.440, tau_y 5.4150, c_s 0.7824, device cpu:0, jax 0.11.1
+[20:09:24 UTC | +    5.0 s] lin dx 3.00 mm U 0.00 fixed dt 7.670e-04: q 0.004196 W/m3, E_pl 4.054e-09 J, W_kick 1.35e-08 J, dv_rms 0.091 mm/s, C_rms 0.089 1/s, yielded 0.479, 3 s
+[20:09:26 UTC | +    7.7 s] lin dx 3.00 mm U 0.10 fixed dt 7.670e-04: q 0.0216 W/m3, E_pl 2.087e-08 J, W_kick 1.374e-07 J, dv_rms 0.501 mm/s, C_rms 0.513 1/s, yielded 0.444, 3 s
+[20:09:35 UTC | +   16.0 s] lin dx 1.50 mm U 0.00 fixed dt 7.670e-04: q 0.004726 W/m3, E_pl 4.566e-09 J, W_kick 3.922e-08 J, dv_rms 0.091 mm/s, C_rms 0.171 1/s, yielded 0.489, 8 s
+[20:09:43 UTC | +   23.9 s] lin dx 1.50 mm U 0.10 fixed dt 7.670e-04: q 0.05649 W/m3, E_pl 5.458e-08 J, W_kick 5.417e-07 J, dv_rms 0.878 mm/s, C_rms 1.809 1/s, yielded 0.415, 8 s
+[20:09:49 UTC | +   30.4 s] quad dx 3.00 mm U 0.00 fixed dt 7.670e-04: q 0.003716 W/m3, E_pl 3.591e-09 J, W_kick 1.49e-08 J, dv_rms 0.094 mm/s, C_rms 0.071 1/s, yielded 0.476, 7 s
+[20:09:56 UTC | +   37.0 s] quad dx 3.00 mm U 0.10 fixed dt 7.670e-04: q 0.003567 W/m3, E_pl 3.447e-09 J, W_kick 1.564e-08 J, dv_rms 0.104 mm/s, C_rms 0.082 1/s, yielded 0.471, 7 s
+[20:10:19 UTC | +   60.2 s] quad dx 1.50 mm U 0.00 fixed dt 7.670e-04: q 0.01016 W/m3, E_pl 9.821e-09 J, W_kick 3.908e-08 J, dv_rms 0.088 mm/s, C_rms 0.125 1/s, yielded 0.476, 23 s
+[20:10:42 UTC | +   83.6 s] quad dx 1.50 mm U 0.10 fixed dt 7.670e-04: q 0.01046 W/m3, E_pl 1.011e-08 J, W_kick 4.348e-08 J, dv_rms 0.121 mm/s, C_rms 0.206 1/s, yielded 0.466, 23 s
+[20:10:42 UTC | +   83.6 s] marks {}
+[20:10:42 UTC | +   83.6 s] end
