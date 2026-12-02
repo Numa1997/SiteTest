@@ -83,3 +83,10 @@ eval, no file deletion. Nothing was run.
 Teaching material found but not a skill (read as sources): Jiang et al. 2016, "The Material Point Method for Simulating Continuum
 Materials" (SIGGRAPH course notes); Lu 2019, "Material point method, an almost complete walkthrough" (Berkeley CS284B);
 Yue et al. 2015, "Continuum Foam".
+
+## Self-contained edition (2 Dec 2026, on the owner's word)
+
+`self-contained/` holds the 16 skills as installed in the owner's account: six edited so that nothing installs, fetches, needs a
+key, calls a skill outside the set or points outside its own folder; ten unchanged. Every change is listed in
+`CHANGES-self-contained-edition.md`. `external/` keeps the authors' originals for comparison (`diff -r external self-contained`
+after allowing for the flat layout).
