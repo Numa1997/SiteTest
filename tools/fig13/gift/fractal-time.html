@@ -257,7 +257,7 @@ function plots(g, f) {
 function credits(g, f) {
     const a = ramp('credits', f, 0.4, 1.2); if (a <= 0.01) return;
     g.save(); g.globalAlpha = a; g.fillStyle = DARK; g.fillRect(0, 0, CW, CH);
-    const L = [['J. S. Heyl, "The Double Pendulum Fractal", preprint, University of British Columbia (2008)', 'the same two rods at rest over their angles; time to the first flip; fat border, μ(0) ≈ 0.057'],
+    const L = [['J. S. Heyl, "The Double Pendulum Fractal", preprint, University of British Columbia (2008)', 'same two rods at rest over their angles; time to first flip; fat border μ(0) ≈ 0.057'],
         ['C. M. Bender, J. Feinberg, D. W. Hook, D. J. Weir, Pramana 73, 453 (2009)', 'point masses, a symplectic Gauss–Legendre method, then complex phase space'],
         ['J. P. Parker, D. Goluskin, G. M. Vasil, Chaos 31, 103102 (2021)', 'flip times to t = 100; proofs that some starts cannot flip before t = 6'],
         ['2swap, "Double Pendulums are Chaoticn\'t" and swaptube (2025)', 'the plane of kicks and the twin offset by 0.0001 rad']];
