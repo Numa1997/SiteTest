@@ -28,3 +28,21 @@ All three were read as full-text PDFs. Each item below is Fact: it is quoted or 
 What this means for us (Inference): our foam stress force uses the C0 trilinear MAC weights. That is the case these papers call
 noisy at cell crossings. None of them states "noise ~ 1/dx" for heat booked by a yielded material; test A measures that scaling
 directly (`tools/spill/step4_noiseA.py`).
+
+# The projection's energy metric (read whole, 2 Dec 2026)
+
+1. **Batty, Bertails, Bridson 2007.** "A Fast Variational Framework for Accurate Solid-Fluid Coupling". ACM TOG 26(3).
+   www.cs.ubc.ca/~rbridson/docs/batty-siggraph2007-variationalcoupling.pdf
+   - Section 2: the pressure solve is a projection, "the metric defining 'closest' is kinetic energy".
+   - Eq. 4: the face mass m is "rho times the volume of fluid inside" the face's cell.
+   - Eqs. 5-6: KE = 1/2 u^T M_F u. The solve is a weighted least-squares problem with symmetric positive semi-definite normal
+     equations.
+2. **Ng, Min, Gibou 2009.** JCP 228:8807-8829. Section 3.3 (p. 8811) proves <Gp, U>_L = 0 and ||U||_L <= ||U*||_L. The norm is
+   weighted by the face length fractions L, and the stability is proven in that norm only.
+3. **Jiang et al. 2015, APIC.** TOG 34(4). Fig. 13: "Slight energy increases are observed to occur rarely across the grid update,
+   but energy increase is never observed across the APIC transfers."
+4. No source was found that says, in so many words, that a projection with a mismatched metric adds energy. The argument is a
+   derivation (mine, and checked by a second reading). The solve G^T W G p = G^T W u* makes the correction orthogonal in W, so
+   ||u_new||_W <= ||u*||_W. Measured with the particle-to-grid masses M_f instead:
+   ||u*||^2_M = ||u_new||^2_M + ||d||^2_M + 2 u_new^T (M - W) d.
+   The cross term has no sign. Our solve uses W = th rho / rho_f; the books use M_f from particle-to-grid.
