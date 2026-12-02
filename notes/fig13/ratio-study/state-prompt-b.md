@@ -61,6 +61,11 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   in the caption; note gains the widest-lines position λ = √(3 + 1/μ), the limits, the energy-order swap λ > 2 + 1/μ and a worked
   example μ = 2, λ = 1/2. ratio_study_check.wl step 8 added; run 3 December: all 27 True.
 
+- 3 December 00:08 Berlin: second preview with the scaled windows (985.3 s on the processor), painted into the uncommitted
+  public/images/fig13/ratios/. Page retested at 390 and 1440 px: no errors, no overflow, all 43 positions right, 5 word changes
+  in 1.00 s (smallest gap 250 ms), 0 changes from hover. Streak angle measured in all 25 nat maps (now at least 94 chaotic pixels
+  beyond twice the top circle in each): within 1.1° of α everywhere.
+
 ## What is left (in order)
 
 1. Step 0: reading (done 2 December 2026), this file (done), the Wolfram check of the derivation (`tools/fig13/ratio_study_check.wl`),
