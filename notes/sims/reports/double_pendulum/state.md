@@ -59,7 +59,14 @@ Task (the user, 25 November 2026): kaggelize the next figure through the NEW eng
 - LENGTH FILM DONE: notebook v22, landed 04:44 Berlin 1 December. Checks: energy-forbidden 0, mirror 1.0, GPU vs page RK4 48/48,
   step halving 1.0, film gap mean 2.0 / p99 26. GPU 8 201 s, Kaggle wall 8 275 s. Flipped share 0.693 / 0.573 / 0.491 at
   l2/l1 = 0.2 / 1 / 5. The user decided (1 December, about 03:00): publish only when all five films are done.
-- Ring film dispatched about 04:45 Berlin.
+- RING FILM DONE: notebook v23, live_ok, ended 07:19 Berlin 1 December. Checks: energy-forbidden 0, mirror 1.0, GPU vs page RK4
+  48/48, step halving 1.0, film gap mean 2.0 / p99 31. GPU 8 344 s.
+- MISTAKE: after starting the ring film no monitor was armed, so nothing woke this session when it landed; push and octave were not
+  started until 2 December 20:26 Berlin (about 37 h lost). Rule for the rest: every dispatched run gets a monitor at once, and the
+  next run is queued behind the current one so the line never waits for this session.
+- 2 December: GPU used 25 892 s of 108 000 (22.8 h left, resets 5 December 01:00 Berlin). Push dispatched 20:26:52 Berlin (run
+  46951954418, running); octave queued behind it 20:27:57 (run 46952167089). Expected: push lands about 22:55, octave about 01:25
+  Berlin (each about 8 300 s on Kaggle plus about 800 s storing, measured on the first three films). Monitor armed.
 - Then, in this order: (1) GPU hours left; Run workflow double_pendulum_film_smoke with a monitor; read bench and checks.
   (2) Full runs one by one, mass first; if the five together exceed half the GPU hours left, ask with the numbers.
   (3) Page against real data: three-way proof, screenshots; docs (docs/simulations/fig02-double-pendulum.md, kaggle-sims.md row,
