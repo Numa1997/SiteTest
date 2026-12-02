@@ -3,9 +3,21 @@
   "src": "Here \\(d\\) is the distance between the two states, treating angles in radians and angular velocities in radians per second as plain numbers. Any other reasonable choice of distance gives the same \\(\\lambda\\), because \\(\\lambda\\) measures a rate of growth, not a size. The order of the two limits matters: first the starting difference is made vanishingly small, so that we measure the growth of truly tiny differences, and only then is the time made long. Done in full for the default start, with the page's equations and step, shrinking the change back every \\(0.1\\ \\mathrm{s}\\) over \\(20\\,000\\ \\mathrm{s}\\) of motion, (12) gives \\(\\lambda \\approx 1.46\\) per second. The 1.4 read off Figure 3, from one stretch of time and two of the four coordinates, was not far off.",
   "tr": "Hier ist \\(d\\) der Abstand zwischen den beiden Zuständen; Winkel werden im Bogenmaß und Winkelgeschwindigkeiten in Radiant pro Sekunde als reine Zahlen behandelt. Jede andere vernünftige Wahl des Abstands ergibt dasselbe \\(\\lambda\\), weil \\(\\lambda\\) eine Wachstumsrate misst, keine Größe. Die Reihenfolge der beiden Grenzwerte ist wichtig: Zuerst wird der Startunterschied verschwindend klein gemacht, damit wir das Wachstum wirklich winziger Unterschiede messen, und erst dann wird die Zeit lang gemacht. Vollständig für den Standardstart durchgerechnet, mit den Gleichungen und dem Schritt der Seite und mit Zurückschrumpfen der Änderung alle \\(0.1\\ \\mathrm{s}\\) über einen Zeitraum von \\(20\\,000\\ \\mathrm{s}\\) Bewegung, ergibt Gl. (12) \\(\\lambda \\approx 1.46\\) pro Sekunde. Die Zahl 1.4, die wir aus Abbildung 3 abgelesen haben, stammt aus einem Zeitabschnitt und zwei der vier Koordinaten und lag nicht weit daneben."
  },
+ "010b66e5e9c5": {
+  "src": "The two tones stay an octave apart",
+  "tr": "Die beiden Töne bleiben eine Oktave auseinander"
+ },
  "0290ce9a0036": {
   "src": "Example 6.1 · the price of prediction",
   "tr": "Beispiel 6.1 · der Preis der Vorhersage"
+ },
+ "05c81122717e": {
+  "src": "<span class=\"psec__n\">09</span>Where it flips: films along curves",
+  "tr": "<span class=\"psec__n\">09</span>Wo es überschlägt: Filme entlang von Kurven"
+ },
+ "064555d25db3": {
+  "src": "What is stored and what is drawn",
+  "tr": "Was gespeichert und was gezeichnet ist"
  },
  "08098399ddce": {
   "src": "With \\(\\lambda = 1.46\\) per second, an error in the starting state is multiplied by \\(e^{1.46} \\approx 4.3\\) every second. To predict ten seconds further with the same final accuracy, we must therefore know the start \\(e^{14.6} \\approx 2\\times10^{6}\\) times more precisely. A starting error of one millimetre would have to shrink to about half a nanometre, the width of a few atoms. This is why no computer, however fast, can follow the double pendulum for long: the limit is our knowledge of the start, not the arithmetic.",
@@ -14,6 +26,10 @@
  "08e834445960": {
   "src": "<span class=\"sw\"></span>path of m₂",
   "tr": "<span class=\"sw\"></span>Bahn von m₂"
+ },
+ "09c5fee32110": {
+  "src": "<span class=\"psec__n\">10</span>What the model leaves out",
+  "tr": "<span class=\"psec__n\">10</span>Was das Modell weglässt"
  },
  "09fc956675ec": {
   "src": "Double pendulum animation",
@@ -39,6 +55,10 @@
   "src": "At larger angles the small-angle shortcut breaks down. The sines can no longer be replaced by the angles, and the \\(\\omega^2\\) terms, the outward tugs of the circling balls, become as strong as gravity. Some starts then move chaotically. We recognise chaos not by how wild the motion looks, but by a precise test: <em>sensitive dependence on the starting state</em>. Start two pendulums whose upper angles differ by \\(0.001\\ \\mathrm{rad}\\), about one millimetre at the end of a one-metre rod, and follow the distance \\(d(t)\\) between their lower balls. Figure 3 shows this distance for a gentle start and a wild start, computed with the same equations and the same time step as the page.",
   "tr": "Bei größeren Winkeln versagt die Kleinwinkelnäherung. Die Sinusfunktionen lassen sich nicht mehr durch die Winkel ersetzen, und die \\(\\omega^2\\)-Terme, also die nach außen gerichteten Züge der kreisenden Kugeln, werden so stark wie die Schwerkraft. Manche Starts bewegen sich dann chaotisch. Chaos erkennen wir nicht daran, wie wild die Bewegung aussieht, sondern an einem genauen Test: <em>sensitive Abhängigkeit vom Anfangszustand</em>. Starten Sie zwei Pendel, deren obere Winkel sich um \\(0.001\\ \\mathrm{rad}\\) unterscheiden, etwa einen Millimeter am Ende eines einen Meter langen Stabes, und verfolgen Sie den Abstand \\(d(t)\\) zwischen ihren unteren Kugeln. Abbildung 3 zeigt diesen Abstand für einen sanften und einen wilden Start, berechnet mit denselben Gleichungen und demselben Zeitschritt wie auf der Seite."
  },
+ "159912378351": {
+  "src": "Once round the mass–length plane",
+  "tr": "Einmal rund um die Massen-Längen-Ebene"
+ },
  "15c3d540819e": {
   "src": "<span class=\"psec__n\">07</span>Solving it step by step",
   "tr": "<span class=\"psec__n\">07</span>Schritt für Schritt gelöst"
@@ -47,6 +67,10 @@
   "src": "<b>Fig. 2</b> · double pendulum · RK4, <span class=\"tx\">\\(h = 1/600\\ \\mathrm{s}\\)</span>",
   "tr": "<b>Abb. 2</b> · Doppelpendel · RK4, <span class=\"tx\">\\(h = 1/600\\ \\mathrm{s}\\)</span>"
  },
+ "19402b87f5fe": {
+  "src": "Part of the picture is decided by energy alone. Released from rest, the pendulum has \\(E = V(\\theta_1, \\theta_2)\\), and to put a rod over the top it must reach a configuration with that rod at \\(\\pi\\). The lowest such configurations give two thresholds,",
+  "tr": "Ein Teil des Bildes ist allein durch die Energie entschieden. Aus der Ruhe losgelassen hat das Pendel \\(E = V(\\theta_1, \\theta_2)\\), und um einen Stab über den höchsten Punkt zu bringen, muss es eine Lage erreichen, in der dieser Stab bei \\(\\pi\\) steht. Die niedrigsten solchen Lagen ergeben zwei Schwellen,"
+ },
  "1cadcad9e9d8": {
   "src": "<b>9.1</b> Follow the three steps of section 4.2 for the lower angle yourself and arrive at (7). Check every sign that comes from \\(\\varphi = \\theta_1 - \\theta_2\\).",
   "tr": "<b>9.1</b> Verfolgen Sie die drei Schritte aus Abschnitt 4.2 für den unteren Winkel selbst und kommen Sie zu Gl. (7). Prüfen Sie jedes Vorzeichen, das von \\(\\varphi = \\theta_1 - \\theta_2\\) herrührt."
@@ -54,6 +78,10 @@
  "1f2104108ac9": {
   "src": "<span class=\"psec__n\">06</span>Chaos",
   "tr": "<span class=\"psec__n\">06</span>Chaos"
+ },
+ "22099d6b1f1e": {
+  "src": "Stored first flip",
+  "tr": "Gespeicherter erster Überschlag"
  },
  "224710e4f1e7": {
   "src": "<span class=\"psec__n\">08</span>From metres to pixels",
@@ -71,6 +99,10 @@
   "src": "Each of (6) and (7) contains both accelerations, because each rod pushes on the other. A computer stepping forward in time needs each acceleration on its own, so we treat (6) and (7) as two linear equations for the two unknowns \\(\\alpha_1, \\alpha_2\\). In matrix form,",
   "tr": "Jede der Gleichungen (6) und (7) enthält beide Beschleunigungen, weil jeder Stab auf den anderen drückt. Ein Rechner, der schrittweise in der Zeit voranschreitet, braucht jede Beschleunigung für sich allein, daher behandeln wir (6) und (7) als zwei lineare Gleichungen für die zwei Unbekannten \\(\\alpha_1, \\alpha_2\\). In Matrixform"
  },
+ "2602420f6efa": {
+  "src": "The pendulum has more parameters than a picture has axes. Each pixel is one start: θ₁ across, θ₂ up, every half degree. The other parameters (the mass ratio, the length ratio, the two starting angular velocities) are tied together by one curve, drawn above in its own plane; the film is the trip along it. At each of 240 points of the curve Kaggle ran all 518 400 starts with this page’s own method (RK4, h = 1/600 s, 64-bit) for 10 s and stored the step at which a rod first passed over the top. The film shows those maps as colour; it is an H.264 video, so its colours differ slightly from the stored values, and the model measured that gap. The film is streamed, not checked by fingerprint; every map you read is checked by SHA-256 before it is used. Read a start pins a whole-degree start, runs it again here with the page’s own code, and compares; Swing this start hands its exact values to the live simulation above (the sliders then show the nearest step).",
+  "tr": "Das Pendel hat mehr Parameter, als ein Bild Achsen hat. Jedes Pixel ist ein Start: θ₁ nach rechts, θ₂ nach oben, jedes halbe Grad. Die übrigen Parameter (das Massenverhältnis, das Längenverhältnis, die beiden Anfangswinkelgeschwindigkeiten) sind durch eine Kurve verbunden, oben in ihrer eigenen Ebene gezeichnet; der Film ist die Reise entlang dieser Kurve. An jedem von 240 Punkten der Kurve hat Kaggle alle 518 400 Starts mit dem eigenen Verfahren dieser Seite (RK4, h = 1/600 s, 64 Bit) 10 s lang gerechnet und den Schritt gespeichert, bei dem ein Stab zum ersten Mal über den höchsten Punkt ging. Der Film zeigt diese Karten als Farbe; er ist ein H.264-Video, seine Farben weichen also leicht von den gespeicherten Werten ab, und das Modell hat diese Abweichung gemessen. Der Film wird gestreamt und nicht per Fingerabdruck geprüft; jede Karte, die Sie ablesen, wird vor der Verwendung per SHA-256 geprüft. „Einen Start ablesen“ heftet einen Start auf ganzen Grad an, rechnet ihn hier mit dem eigenen Code der Seite nach und vergleicht; „Diesen Start schwingen lassen“ übergibt seine genauen Werte an die Live-Simulation oben (die Schieberegler zeigen dann die nächste Stufe)."
+ },
  "265ef699cbf7": {
   "src": "Now we write down where each ball is. Put the pivot at the origin, with \\(x\\) pointing right and \\(y\\) pointing up. The first rod, of length \\(l_1\\) and tilted by \\(\\theta_1\\), is the long side of a right triangle: its sideways part is \\(l_1\\sin\\theta_1\\) and its downward part is \\(l_1\\cos\\theta_1\\). Because \\(y\\) points up and the ball hangs below the pivot, its height is negative. The second rod starts where the first one ends, so for the second ball we add its own sideways and downward parts:",
   "tr": "Nun halten wir fest, wo sich jede Kugel befindet. Der Drehpunkt liege im Ursprung, \\(x\\) zeige nach rechts und \\(y\\) nach oben. Der erste Stab der Länge \\(l_1\\), geneigt um \\(\\theta_1\\), ist die lange Seite eines rechtwinkligen Dreiecks: Sein seitlicher Anteil ist \\(l_1\\sin\\theta_1\\), sein senkrechter Anteil \\(l_1\\cos\\theta_1\\). Weil \\(y\\) nach oben zeigt und die Kugel unterhalb des Drehpunkts hängt, ist ihre Höhe negativ. Der zweite Stab beginnt dort, wo der erste endet; für die zweite Kugel addieren wir daher seine eigenen seitlichen und senkrechten Anteile:"
@@ -87,6 +119,10 @@
   "src": "<span>4</span>From energy to motion",
   "tr": "<span>4</span>Von der Energie zur Bewegung"
  },
+ "2d6e3c21e536": {
+  "src": "The curve in its parameter plane, with the point of the frame shown",
+  "tr": "Die Kurve in ihrer Parameterebene, mit dem Punkt des gezeigten Bildes"
+ },
  "2f68be0d5568": {
   "src": "<span class=\"psec__n\">04</span>From energy to motion",
   "tr": "<span class=\"psec__n\">04</span>Von der Energie zur Bewegung"
@@ -98,6 +134,10 @@
  "33bd5a5dddcd": {
   "src": "© 2026 Numa Koudsie",
   "tr": "© 2026 Numa Koudsie"
+ },
+ "3766869c98ae": {
+  "src": "Flip-time film: for every start, how long until a rod passes over the top",
+  "tr": "Überschlagszeit-Film: für jeden Start, wie lange es dauert, bis ein Stab über den höchsten Punkt geht"
  },
  "376e52bad95d": {
   "src": "The <em>determinant</em> of the matrix is the product of its diagonal entries minus the product of the other two:",
@@ -114,6 +154,10 @@
  "3a5f9d78da28": {
   "src": "The last term in (3) carries the whole story of the coupling. The lower ball rides on the upper one, the way a passenger walking down the aisle rides on a moving train: its velocity is its own velocity plus the train's. When the two rods point the same way and turn the same way, \\(\\cos\\varphi = 1\\) and the speeds simply add, \\(v_2 = l_1\\omega_1 + l_2\\omega_2\\), like walking forward in a forward-moving train. When the rods are at right angles, \\(\\cos\\varphi = 0\\), and the two speeds add like the two short sides of a right triangle. Because the rods' directions keep changing, the way the two motions combine keeps changing too. That is the mathematical form of what you felt in your arm: each rod is forever pushing and pulling on the other.",
   "tr": "Der letzte Term in Gl. (3) trägt die ganze Geschichte der Kopplung. Die untere Kugel fährt auf der oberen mit, wie ein Fahrgast, der im fahrenden Zug den Gang entlanggeht und dessen Geschwindigkeit die eigene plus die des Zuges ist. Zeigen beide Stäbe in dieselbe Richtung und drehen sie sich gleich, dann gilt \\(\\cos\\varphi = 1\\), und die Geschwindigkeiten addieren sich einfach, \\(v_2 = l_1\\omega_1 + l_2\\omega_2\\), wie wenn Sie in einem vorwärts fahrenden Zug nach vorn gehen. Stehen die Stäbe rechtwinklig zueinander, ist \\(\\cos\\varphi = 0\\), und die beiden Geschwindigkeiten addieren sich wie die beiden kurzen Seiten eines rechtwinkligen Dreiecks. Weil sich die Richtungen der Stäbe ständig ändern, ändert sich auch die Art, wie sich die beiden Bewegungen zusammensetzen, ständig. Das ist die mathematische Form dessen, was Sie in Ihrem Arm gespürt haben: Jeder Stab zieht und drückt ständig am anderen."
+ },
+ "3addc3b9ad3c": {
+  "src": "Read a start · click to pin",
+  "tr": "Einen Start ablesen · Klick heftet an"
  },
  "3cedaddac1d9": {
   "src": "Angle θ<sub>2</sub>",
@@ -167,6 +211,14 @@
   "src": "★ The page computes the same two numbers in a tidier form. Multiply numerator and denominator by 2 and use \\(2\\sin^2\\varphi = 1-\\cos 2\\varphi\\) in the denominator. In the numerator of \\(\\alpha_1\\), use \\(2\\sin\\theta_2\\cos\\varphi = \\sin\\theta_1 - \\sin(\\theta_1 - 2\\theta_2)\\); in the numerator of \\(\\alpha_2\\), use \\(\\sin\\theta_1\\cos\\varphi - \\sin\\theta_2 = \\cos\\theta_1\\sin\\varphi\\), which follows from expanding \\(\\sin\\theta_2 = \\sin(\\theta_1 - \\varphi)\\) and is where the common factor \\(\\sin\\varphi\\) of \\(\\alpha_2\\) comes from. The result is",
   "tr": "★ Die Seite berechnet dieselben beiden Zahlen in einer übersichtlicheren Form. Multiplizieren Sie Zähler und Nenner mit 2 und verwenden Sie im Nenner \\(2\\sin^2\\varphi = 1-\\cos 2\\varphi\\). Im Zähler von \\(\\alpha_1\\) verwenden Sie \\(2\\sin\\theta_2\\cos\\varphi = \\sin\\theta_1 - \\sin(\\theta_1 - 2\\theta_2)\\); im Zähler von \\(\\alpha_2\\) verwenden Sie \\(\\sin\\theta_1\\cos\\varphi - \\sin\\theta_2 = \\cos\\theta_1\\sin\\varphi\\), was aus der Entwicklung von \\(\\sin\\theta_2 = \\sin(\\theta_1 - \\varphi)\\) folgt und woher der gemeinsame Faktor \\(\\sin\\varphi\\) von \\(\\alpha_2\\) stammt. Das Ergebnis lautet"
  },
+ "4e3def28a1cc": {
+  "src": "Sand pours into the lower bob",
+  "tr": "Sand rieselt in die untere Masse"
+ },
+ "516fbef51193": {
+  "src": "Fix the pendulum and let it go from rest at \\((\\theta_1, \\theta_2)\\). Follow it for 10 s with exactly the method of section 7 and note the first moment one rod passes over the top, \\(|\\theta_1| > \\pi\\) or \\(|\\theta_2| > \\pi\\). Do that for every start on a grid of half a degree, \\(720 \\times 720 = 518\\,400\\) pendulums, and colour each point by that time: light for an early flip, dark wine for a late one, blue-black for none within 10 s. That picture is one frame of Fig. 2b.",
+  "tr": "Man halte das Pendel fest und lasse es bei \\((\\theta_1, \\theta_2)\\) aus der Ruhe los. Man verfolge es 10 s lang mit genau dem Verfahren aus Abschnitt 7 und notiere den ersten Augenblick, in dem ein Stab über den höchsten Punkt geht, \\(|\\theta_1| > \\pi\\) oder \\(|\\theta_2| > \\pi\\). Das macht man für jeden Start auf einem Gitter von einem halben Grad, \\(720 \\times 720 = 518\\,400\\) Pendel, und färbt jeden Punkt nach dieser Zeit: hell für einen frühen Überschlag, dunkles Weinrot für einen späten, Blauschwarz für keinen innerhalb von 10 s. Dieses Bild ist ein Einzelbild von Fig. 2b."
+ },
  "5264220f682d": {
   "src": "The box in section 3 argued from the rods. Lagrange's method gives a shorter proof. Define the quantity \\(\\mathcal{E} = \\sum_i \\omega_i\\,\\partial L/\\partial\\omega_i - L\\). Differentiating it in time and using (5) to replace \\(\\tfrac{\\mathrm{d}}{\\mathrm{d}t}\\,\\partial L/\\partial\\omega_i\\) by \\(\\partial L/\\partial\\theta_i\\), every term cancels except \\(-\\partial L/\\partial t\\), the part of the change of \\(L\\) that comes from the clock itself. Our \\(L\\) does not contain the time explicitly, so \\(\\mathcal{E}\\) is constant. Every term of \\(T\\) contains exactly two angular velocities, so \\(\\sum_i \\omega_i\\,\\partial T/\\partial\\omega_i = 2T\\), while \\(V\\) contains none. Hence \\(\\mathcal{E} = 2T - (T - V) = T + V\\): the conserved quantity is the total energy.",
   "tr": "Das Argument im Kasten zu Abschnitt 3 stützte sich auf die Stäbe. Lagranges Verfahren liefert einen kürzeren Beweis. Definieren Sie die Größe \\(\\mathcal{E} = \\sum_i \\omega_i\\,\\partial L/\\partial\\omega_i - L\\). Bilden Sie ihre zeitliche Ableitung und ersetzen Sie mit Hilfe von Gl. (5) \\(\\tfrac{\\mathrm{d}}{\\mathrm{d}t}\\,\\partial L/\\partial\\omega_i\\) durch \\(\\partial L/\\partial\\theta_i\\); dann heben sich alle Terme auf bis auf \\(-\\partial L/\\partial t\\), den Teil der Änderung von \\(L\\), der von der Uhr selbst kommt. Unser \\(L\\) enthält die Zeit nicht explizit, also ist \\(\\mathcal{E}\\) konstant. Jeder Term von \\(T\\) enthält genau zwei Winkelgeschwindigkeiten, also gilt \\(\\sum_i \\omega_i\\,\\partial T/\\partial\\omega_i = 2T\\), während \\(V\\) keine enthält. Daraus folgt \\(\\mathcal{E} = 2T - (T - V) = T + V\\): Die erhaltene Größe ist die Gesamtenergie."
@@ -186,6 +238,10 @@
  "5571539485d2": {
   "src": "Two kinds of derivative meet in (5), and we must keep them apart. A <em>partial derivative</em> such as \\(\\partial L/\\partial\\omega_1\\) treats \\(L\\) as a function of four separate numbers \\(\\theta_1, \\theta_2, \\omega_1, \\omega_2\\) and asks how \\(L\\) changes when one of them alone is changed, the other three held still. The time derivative \\(\\mathrm{d}/\\mathrm{d}t\\) then follows the actual motion, in which all four change together. In particular the chain rule gives \\(\\tfrac{\\mathrm{d}}{\\mathrm{d}t}\\cos\\varphi = -\\sin\\varphi\\,(\\omega_1-\\omega_2)\\). The three pieces of (5) for the upper angle are",
   "tr": "Zwei Arten von Ableitung treffen in Gl. (5) aufeinander, und wir müssen sie auseinanderhalten. Eine <em>partielle Ableitung</em> wie \\(\\partial L/\\partial\\omega_1\\) behandelt \\(L\\) als Funktion von vier getrennten Zahlen \\(\\theta_1, \\theta_2, \\omega_1, \\omega_2\\) und fragt, wie sich \\(L\\) ändert, wenn nur eine davon geändert wird, während die anderen drei festgehalten werden. Die Zeitableitung \\(\\mathrm{d}/\\mathrm{d}t\\) folgt dann der wirklichen Bewegung, bei der sich alle vier zugleich ändern. Insbesondere liefert die Kettenregel \\(\\tfrac{\\mathrm{d}}{\\mathrm{d}t}\\cos\\varphi = -\\sin\\varphi\\,(\\omega_1-\\omega_2)\\). Die drei Teile von Gl. (5) für den oberen Winkel sind"
+ },
+ "5585d9705232": {
+  "src": "Swing this start",
+  "tr": "Diesen Start schwingen lassen"
  },
  "5888082d0a17": {
   "src": "Exercise 5.1 · on the figure above",
@@ -235,6 +291,10 @@
   "src": "<span>1</span>A pendulum on a pendulum",
   "tr": "<span>1</span>Ein Pendel am Pendel"
  },
+ "6c243250724c": {
+  "src": "A child on a swing asks one question before anything else: will I go over the top? For the double pendulum the answer depends on where you let go, and it changes from one degree to the next. Fig. 2b, under the live figure, shows the answer for half a million starts at once, and how it changes when the pendulum itself changes.",
+  "tr": "Ein Kind auf der Schaukel stellt zuerst eine Frage: Komme ich über den höchsten Punkt? Beim Doppelpendel hängt die Antwort davon ab, wo man loslässt, und sie ändert sich von einem Grad zum nächsten. Fig. 2b unter der Live-Abbildung zeigt die Antwort für eine halbe Million Starts auf einmal, und wie sie sich ändert, wenn sich das Pendel selbst ändert."
+ },
  "6cdad0d2872a": {
   "src": "Example 5.1 · the two periods",
   "tr": "Beispiel 5.1 · die beiden Perioden"
@@ -275,6 +335,10 @@
   "src": "Pause",
   "tr": "Pause"
  },
+ "7a8053550a37": {
+  "src": "Film along a curve",
+  "tr": "Film entlang einer Kurve"
+ },
  "7b9a68d6240d": {
   "src": "Hold a pen loosely between two fingers and let it swing. That is a pendulum, and since Galileo, four hundred years ago, we have known how to predict where it will be at any moment. Now hang a second pen from the tip of the first, and the easy prediction is gone.",
   "tr": "Halten Sie einen Stift locker zwischen zwei Fingern und lassen Sie ihn schwingen. Das ist ein Pendel, und seit Galilei, vor vierhundert Jahren, wissen wir, wie sich vorhersagen lässt, wo es sich zu jedem Zeitpunkt befindet. Hängen Sie nun einen zweiten Stift an die Spitze des ersten, und die einfache Vorhersage ist dahin."
@@ -295,6 +359,10 @@
   "src": "<span class=\"pfig__n\">Figure 2</span>The two normal modes for equal masses and \\(l = 1\\ \\mathrm{m}\\), with the angles exaggerated so they can be seen. Dark: one turning point; pale: the opposite turning point half a period later.",
   "tr": "<span class=\"pfig__n\">Abbildung 2</span>Die beiden Eigenschwingungen für gleiche Massen und \\(l = 1\\ \\mathrm{m}\\), mit übertriebenen Winkeln, damit man sie sehen kann. Dunkel: ein Umkehrpunkt; hell: der gegenüberliegende Umkehrpunkt eine halbe Periode später."
  },
+ "807970fcb50f": {
+  "src": "Curve through the parameter space",
+  "tr": "Kurve durch den Parameterraum"
+ },
  "80892f93543c": {
   "src": "We repeat the same three steps for \\(\\theta_2\\). Now \\(\\theta_2\\) sits inside \\(\\cos\\varphi\\) with a minus sign, because \\(\\varphi = \\theta_1 - \\theta_2\\), so \\(\\partial\\cos\\varphi/\\partial\\theta_2 = +\\sin\\varphi\\):",
   "tr": "Wir wiederholen dieselben drei Schritte für \\(\\theta_2\\). Nun steckt \\(\\theta_2\\) mit einem Minuszeichen in \\(\\cos\\varphi\\), weil \\(\\varphi = \\theta_1 - \\theta_2\\), also \\(\\partial\\cos\\varphi/\\partial\\theta_2 = +\\sin\\varphi\\):"
@@ -302,6 +370,14 @@
  "808dabcd714f": {
   "src": "Coupling",
   "tr": "Kopplung"
+ },
+ "85c64ccc2175": {
+  "src": "The lower rod grows",
+  "tr": "Der untere Stab wächst"
+ },
+ "85d07909db8c": {
+  "src": "For equal masses and rods the same algebra gives \\(x_+/x_- = 3+2\\sqrt2\\), a ratio \\(1+\\sqrt2 = 2.414\\), the value of section 5, which is a check on the formula.",
+  "tr": "Für gleiche Massen und Stäbe ergibt dieselbe Rechnung \\(x_+/x_- = 3+2\\sqrt2\\), ein Verhältnis \\(1+\\sqrt2 = 2.414\\), den Wert aus Abschnitt 5; das ist eine Probe der Formel."
  },
  "875cd17f6e93": {
   "src": "T. Shinbrot, C. Grebogi, J. Wisdom and J. A. Yorke, <a href=\"https://doi.org/10.1119/1.16860\">“Chaos in a double pendulum”</a>, <em>American Journal of Physics</em> 60, 491 (1992): measurements on a real double pendulum, compared with the model of this note.",
@@ -335,6 +411,10 @@
   "src": "Back to the simulations",
   "tr": "Zurück zu den Simulationen"
  },
+ "93ae4edf9a7a": {
+  "src": "★ The octave curve. Linearise about both rods hanging, as in section 5, with \\(x = \\Omega^2 l_1/g\\), \\(\\lambda = l_2/l_1\\) and \\(\\mu = m_2/m_1\\). The condition \\(\\det(K - \\Omega^2 M) = 0\\) becomes \\(\\lambda x^2 - (1+\\mu)(1+\\lambda)\\,x + (1+\\mu) = 0\\), whose two roots satisfy \\((x_+ + x_-)^2/(x_+ x_-) = (1+\\mu)(1+\\lambda)^2/\\lambda\\). A frequency ratio of 2 means \\(x_+/x_- = 4\\), for which the left side is \\(25/4\\), so",
+  "tr": "★ Die Oktavkurve. Man linearisiere um die Lage, in der beide Stäbe hängen, wie in Abschnitt 5, mit \\(x = \\Omega^2 l_1/g\\), \\(\\lambda = l_2/l_1\\) und \\(\\mu = m_2/m_1\\). Die Bedingung \\(\\det(K - \\Omega^2 M) = 0\\) wird zu \\(\\lambda x^2 - (1+\\mu)(1+\\lambda)\\,x + (1+\\mu) = 0\\), deren beide Wurzeln \\((x_+ + x_-)^2/(x_+ x_-) = (1+\\mu)(1+\\lambda)^2/\\lambda\\) erfüllen. Ein Frequenzverhältnis von 2 heißt \\(x_+/x_- = 4\\), wofür die linke Seite \\(25/4\\) ist, also"
+ },
  "9521dba25709": {
   "src": "Home page",
   "tr": "Startseite"
@@ -342,6 +422,10 @@
  "983c824e888e": {
   "src": "<span class=\"psub__n\">9.2</span>Further reading",
   "tr": "<span class=\"psub__n\">9.2</span>Weiterführende Literatur"
+ },
+ "99a5e2f288dd": {
+  "src": "<span class=\"sw sw--dot\" style=\"background: rgb(16, 20, 26);\"></span>no flip in 10 s",
+  "tr": "<span class=\"sw sw--dot\" style=\"background: rgb(16, 20, 26);\"></span>kein Überschlag in 10 s"
  },
  "99c172d34b78": {
   "src": "Checked against a direct numerical solve of (8) at 10 000 random states and parameter values: the two agree to rounding error, about one part in \\(10^{13}\\).",
@@ -378,6 +462,10 @@
  "a4ce3a9be794": {
   "src": "← All simulations",
   "tr": "← Alle Simulationen"
+ },
+ "a6a90f99ab2c": {
+  "src": "<b>Fig. 2b</b> · where the pendulum flips, filmed along a curve through its parameters · computed once on Kaggle, <span class=\"tx\">\\(\\theta_1\\)</span> across, <span class=\"tx\">\\(\\theta_2\\)</span> up, both −180° … 180°",
+  "tr": "<b>Fig. 2b</b> · wo das Pendel überschlägt, gefilmt entlang einer Kurve durch seine Parameter · einmal auf Kaggle berechnet, <span class=\"tx\">\\(\\theta_1\\)</span> nach rechts, <span class=\"tx\">\\(\\theta_2\\)</span> nach oben, beide −180° … 180°"
  },
  "b134bd555a2f": {
   "src": "Restart",
@@ -467,6 +555,18 @@
   "src": "Mass ratio m<sub>2</sub>/m<sub>1</sub>",
   "tr": "Massenverhältnis m<sub>2</sub>/m<sub>1</sub>"
  },
+ "c7fc2deda7b0": {
+  "src": "Each film is computed once on Kaggle's graphics card: \\(240 \\times 518\\,400\\) pendulums of 6000 RK4 steps each, about \\(7.5\\times 10^{11}\\) steps, which took about 8000 s per film. Before a film is stored the model checks itself: no start below the thresholds (14) flipped; the map is unchanged when \\(\\theta \\to -\\theta\\) (with \\(\\omega \\to -\\omega\\)); 48 random starts give exactly the same step when run again by a plain copy of this page's RK4; and the same map at half the step agrees on every eighth pixel. The film itself is a compressed video, so its colours differ slightly from the stored values; the stored values are read from the maps, never from the picture. Switch on Read a start and click a point: the page shows the stored step, runs the same start again in your browser with its own code, and compares the film's pixel with the colour of the stored value. Swing this start hands that start to the live pendulum above.",
+  "tr": "Jeder Film wird einmal auf der Grafikkarte von Kaggle berechnet: \\(240 \\times 518\\,400\\) Pendel mit je 6000 RK4-Schritten, etwa \\(7.5\\times 10^{11}\\) Schritte, die etwa 8000 s pro Film dauerten. Bevor ein Film gespeichert wird, prüft sich das Modell selbst: Kein Start unterhalb der Schwellen (14) hat überschlagen; die Karte bleibt gleich bei \\(\\theta \\to -\\theta\\) (mit \\(\\omega \\to -\\omega\\)); 48 zufällige Starts ergeben genau denselben Schritt, wenn eine schlichte Kopie des RK4 dieser Seite sie nachrechnet; und dieselbe Karte mit halbem Schritt stimmt auf jedem achten Pixel überein. Der Film selbst ist ein komprimiertes Video, seine Farben weichen also leicht von den gespeicherten Werten ab; die gespeicherten Werte werden aus den Karten gelesen, nie aus dem Bild. Schalten Sie „Einen Start ablesen“ ein und klicken Sie auf einen Punkt: Die Seite zeigt den gespeicherten Schritt, rechnet denselben Start in Ihrem Browser mit ihrem eigenen Code nach und vergleicht das Pixel des Films mit der Farbe des gespeicherten Werts. „Diesen Start schwingen lassen“ übergibt diesen Start an das Live-Pendel oben."
+ },
+ "c994a91e51c6": {
+  "src": "for the upper and the lower rod. A start with \\(E < \\min(V_1^{*}, V_2^{*})\\) can never flip: that is the smooth dark island in the middle of every frame. Outside it energy allows a flip but does not force one, and there the boundary between early, late and never is torn into ever finer filaments, the picture of the chaos of section 6.",
+  "tr": "für den oberen und den unteren Stab. Ein Start mit \\(E < \\min(V_1^{*}, V_2^{*})\\) kann nie überschlagen: Das ist die glatte dunkle Insel in der Mitte jedes Bildes. Außerhalb erlaubt die Energie einen Überschlag, erzwingt ihn aber nicht, und dort ist die Grenze zwischen früh, spät und nie in immer feinere Fäden zerrissen, das Bild des Chaos aus Abschnitt 6."
+ },
+ "cb8210b9dc89": {
+  "src": "<span>9</span>Where it flips: films along curves",
+  "tr": "<span>9</span>Wo es überschlägt: Filme entlang von Kurven"
+ },
  "cbe28c0effec": {
   "src": "<span class=\"psec__n\">09</span>What the model leaves out",
   "tr": "<span class=\"psec__n\">09</span>Was das Modell weglässt"
@@ -482,6 +582,10 @@
  "cd0a0ce12128": {
   "src": "twin off",
   "tr": "Zwilling aus"
+ },
+ "cf34504858a4": {
+  "src": "Every direction of a push",
+  "tr": "Jede Richtung eines Anstoßes"
  },
  "cf735779ed92": {
   "src": "Energy drift",
@@ -518,6 +622,14 @@
  "d957d6637288": {
   "src": "Chaos is not noise, since nothing random enters, and it is not a failure of energy conservation: the energy stays fixed while the motion wanders over much of what that energy allows. For the same reason, a small energy drift in the computer proves no more than itself. Countless different paths share the same energy, so a drift of a few parts in \\(10^{8}\\) shows that the computation is sound, not that its positions are the true ones beyond the horizon of predictability.",
   "tr": "Chaos ist kein Rauschen, denn es geht kein Zufall ein, und es ist kein Versagen der Energieerhaltung: Die Energie bleibt fest, während die Bewegung über einen großen Teil dessen wandert, was diese Energie erlaubt. Aus demselben Grund beweist eine kleine Energiedrift im Rechner nur sich selbst. Unzählige verschiedene Wege teilen dieselbe Energie, daher zeigt eine Drift von wenigen Teilen in \\(10^{8}\\), dass die Rechnung sauber ist, nicht dass ihre Positionen jenseits des Horizonts der Vorhersagbarkeit die wahren sind."
+ },
+ "d9edfd30466f": {
+  "src": "Section 6 showed why the live figure cannot be replaced by stored runs. Two starts \\(d_0\\) apart separate as \\(d_0\\,e^{\\lambda t}\\) with \\(\\lambda \\approx 1.4\\ \\mathrm{s^{-1}}\\), so after 20 s the gap has grown by \\(e^{28}\\approx 10^{12}\\): no run between two stored ones can be made from them, and the sliders reach about \\(8\\times 10^{12}\\) different starts. A wave is different. Its equation is linear, solutions add, and one stored ring serves every source; here each start is its own history. So the page keeps its live computation, and what is computed in advance is something the browser could never do in a frame: a map over the starts.",
+  "tr": "Abschnitt 6 hat gezeigt, warum die Live-Abbildung nicht durch gespeicherte Läufe ersetzt werden kann. Zwei Starts im Abstand \\(d_0\\) entfernen sich wie \\(d_0\\,e^{\\lambda t}\\) mit \\(\\lambda \\approx 1.4\\ \\mathrm{s^{-1}}\\); nach 20 s ist der Abstand um \\(e^{28}\\approx 10^{12}\\) gewachsen: Kein Lauf zwischen zwei gespeicherten lässt sich aus ihnen gewinnen, und die Schieberegler erreichen etwa \\(8\\times 10^{12}\\) verschiedene Starts. Bei einer Welle ist es anders. Ihre Gleichung ist linear, Lösungen addieren sich, und ein gespeicherter Ring dient jeder Quelle; hier hat jeder Start seine eigene Geschichte. Deshalb behält die Seite ihre Live-Rechnung, und vorab berechnet wird etwas, das der Browser nie in einem Bild schaffen könnte: eine Karte über die Starts."
+ },
+ "da5c557546dc": {
+  "src": "<canvas id=\"film-bar\" style=\"width: 120px; height: 10px;\" aria-hidden=\"true\"></canvas>first flip 0.05 s … 10 s (log)",
+  "tr": "<canvas id=\"film-bar\" style=\"width: 120px; height: 10px;\" aria-hidden=\"true\"></canvas>erster Überschlag 0,05 s … 10 s (log.)"
  },
  "dd1e8c7f8a31": {
   "src": "We turn the principle into an equation. Take the true path and bend one angle by a tiny amount \\(\\delta\\theta_i(t)\\), a small wiggle that is zero at the start and at the end, because the start and end shapes are fixed. (Here, and only here, \\(\\delta\\) means \"a small change of\".) The angular velocity then changes by the rate of change of the wiggle, \\(\\delta\\omega_i = \\mathrm{d}(\\delta\\theta_i)/\\mathrm{d}t\\). To first order the action changes by how fast \\(L\\) responds to each change, times the change:",
@@ -571,13 +683,25 @@
   "src": "These equations are <em>linear</em>: the angles appear only to the first power. For linear equations, the sum of two solutions is again a solution, so we can look for the simplest solutions first and build every other small motion out of them. A single pendulum swings as \\(\\cos\\Omega t\\), so we try the same for both arms together, swinging at one common angular frequency \\(\\Omega\\) with fixed sizes \\(u_1, u_2\\): \\(\\theta_i = u_i\\cos\\Omega t\\). (We write \\(\\Omega\\) for this frequency to keep it apart from the angular velocities \\(\\omega_i\\).) Each second derivative brings down a factor \\(-\\Omega^2\\), and (10) becomes",
   "tr": "Diese Gleichungen sind <em>linear</em>: Die Winkel treten nur in der ersten Potenz auf. Für lineare Gleichungen ist die Summe zweier Lösungen wieder eine Lösung, deshalb suchen wir zuerst nach den einfachsten Lösungen und bauen jede andere kleine Bewegung daraus auf. Ein einzelnes Pendel schwingt wie \\(\\cos\\Omega t\\), daher probieren wir dasselbe für beide Arme zusammen, mit einer gemeinsamen Kreisfrequenz \\(\\Omega\\) und festen Amplituden \\(u_1, u_2\\): \\(\\theta_i = u_i\\cos\\Omega t\\). (Wir schreiben \\(\\Omega\\) für diese Frequenz, um sie von den Winkelgeschwindigkeiten \\(\\omega_i\\) zu unterscheiden.) Jede zweite Ableitung bringt einen Faktor \\(-\\Omega^2\\) herunter, und Gl. (10) wird zu"
  },
+ "ec1cf294a370": {
+  "src": "<span>10</span>What the model leaves out",
+  "tr": "<span>10</span>Was das Modell weglässt"
+ },
  "edb9cda74da0": {
   "src": "<span class=\"sw sw--rose\"></span>twin",
   "tr": "<span class=\"sw sw--rose\"></span>Zwilling"
  },
+ "ef5b7ce1d234": {
+  "src": "Page’s RK4 now",
+  "tr": "RK4 der Seite jetzt"
+ },
  "f0d51762c701": {
   "src": "The computer knows the angles; the screen needs dots. The pivot \\((x_0, y_0)\\) sits at the centre of the picture, which is \\(W\\) pixels wide and \\(H\\) high, and the scale is chosen so that the fully stretched pendulum just fits: \\(\\sigma = (\\min(W, H)/2 - 34)/(l_1 + l_2)\\) pixels per metre. On a screen, \\(y\\) is counted downward from the top, the opposite of our convention, so the minus signs of (1) turn into plus signs: ball 1 is drawn at \\((x_0 + \\sigma l_1\\sin\\theta_1,\\ y_0 + \\sigma l_1\\cos\\theta_1)\\), and ball 2 a further \\((\\sigma l_2\\sin\\theta_2,\\ \\sigma l_2\\cos\\theta_2)\\) beyond it. The protractor marks the angle every \\(30^\\circ\\) from the downward vertical, on a faint circle of radius \\(\\sigma(l_1 + l_2)\\), the farthest ball 2 can reach; the dashed circle inside it, of radius \\(\\sigma l_1\\), is the track of ball 1.",
   "tr": "Der Rechner kennt die Winkel; der Bildschirm braucht Punkte. Der Drehpunkt \\((x_0, y_0)\\) liegt in der Mitte des Bildes, das \\(W\\) Pixel breit und \\(H\\) hoch ist, und der Maßstab ist so gewählt, dass das ganz gestreckte Pendel gerade hineinpasst: \\(\\sigma = (\\min(W, H)/2 - 34)/(l_1 + l_2)\\) Pixel pro Meter. Auf dem Bildschirm wird \\(y\\) von oben nach unten gezählt, also umgekehrt zu unserer Konvention, und die Minuszeichen von Gl. (1) werden zu Pluszeichen: Kugel 1 wird bei \\((x_0 + \\sigma l_1\\sin\\theta_1,\\ y_0 + \\sigma l_1\\cos\\theta_1)\\) gezeichnet, und Kugel 2 ein Stück weiter, um \\((\\sigma l_2\\sin\\theta_2,\\ \\sigma l_2\\cos\\theta_2)\\). Der Winkelmesser markiert den Winkel alle \\(30^\\circ\\) von der nach unten weisenden Senkrechten, auf einem schwachen Kreis mit dem Radius \\(\\sigma(l_1 + l_2)\\), dem weitesten Punkt, den Kugel 2 erreichen kann; der gestrichelte Kreis darin, mit dem Radius \\(\\sigma l_1\\), ist die Bahn von Kugel 1."
+ },
+ "f416d82ecaf2": {
+  "src": "Parameters at this point",
+  "tr": "Parameter an diesem Punkt"
  },
  "f5cbdf6bfb51": {
   "src": "Contents",
@@ -607,6 +731,10 @@
   "src": "<span class=\"pbox__t\">Key result · the two normal-mode frequencies</span> \\[ \\Omega_\\mp^2 = \\left(2\\mp\\sqrt2\\right)\\frac{g}{l}, \\quad \\Omega_- = 2.40\\ \\mathrm{rad/s},\\quad \\Omega_+ = 5.79\\ \\mathrm{rad/s} \\;\\; (l = 1\\ \\mathrm{m}). \\tag{11} \\]",
   "tr": "<span class=\"pbox__t\">Kernergebnis · die beiden Eigenfrequenzen</span> \\[ \\Omega_\\mp^2 = \\left(2\\mp\\sqrt2\\right)\\frac{g}{l}, \\quad \\Omega_- = 2.40\\ \\mathrm{rad/s},\\quad \\Omega_+ = 5.79\\ \\mathrm{rad/s} \\;\\; (l = 1\\ \\mathrm{m}). \\tag{11} \\]"
  },
+ "fb3c0e96a38a": {
+  "src": "Point on the curve",
+  "tr": "Punkt auf der Kurve"
+ },
  "fb57a7ac8366": {
   "src": "This simulation needs JavaScript.",
   "tr": "Diese Simulation benötigt JavaScript."
@@ -615,8 +743,16 @@
   "src": "<b>9.3</b> Let the upper mass become very heavy, \\(m_1 \\to \\infty\\), in (9). Show that the upper rod then swings as a simple pendulum, \\(\\alpha_1 = -(g/l_1)\\sin\\theta_1\\), and describe in words what the lower pendulum feels.",
   "tr": "<b>9.3</b> Lassen Sie die obere Masse sehr schwer werden, \\(m_1 \\to \\infty\\), in Gl. (9). Zeigen Sie, dass der obere Stab dann wie ein einfaches Pendel schwingt, \\(\\alpha_1 = -(g/l_1)\\sin\\theta_1\\), und beschreiben Sie mit Worten, was das untere Pendel spürt."
  },
+ "fd292ce6c582": {
+  "src": "Film controls",
+  "tr": "Filmsteuerung"
+ },
  "fd9c4c2fe08d": {
   "src": "Each frequency comes with its own shape of motion, fixed by the first row of the bracket: \\(u_2/u_1 = 2\\,(g/l-\\Omega^2)/\\Omega^2\\). For the slow frequency this ratio is \\(+\\sqrt2 \\approx 1.41\\): both arms swing the same way, the lower one about 1.4 times as far, and the pendulum moves almost as one piece. For the fast frequency it is \\(-\\sqrt2\\): the arms swing against each other, the elbow going one way while the hand goes the other (Figure 2). These two motions are the <em>normal modes</em> of the pendulum, the two ways it can swing in which every part keeps step with every other at a single frequency. Any small motion is a mixture of the two. The ratio of the frequencies is \\(\\Omega_+/\\Omega_- = 1 + \\sqrt2 \\approx 2.41\\), an irrational number, so the mixture never repeats exactly; yet it stays perfectly regular and perfectly predictable. There is no chaos in small swings.",
   "tr": "Jede Frequenz kommt mit einer eigenen Bewegungsform, die durch die erste Zeile der Klammer festgelegt ist: \\(u_2/u_1 = 2\\,(g/l-\\Omega^2)/\\Omega^2\\). Für die langsame Frequenz ist dieses Verhältnis \\(+\\sqrt2 \\approx 1.41\\): Beide Arme schwingen in dieselbe Richtung, der untere etwa 1.4-mal so weit, und das Pendel bewegt sich fast als ein Stück. Für die schnelle Frequenz ist es \\(-\\sqrt2\\): Die Arme schwingen gegeneinander, der Ellbogen in die eine Richtung, die Hand in die andere (Abbildung 2). Diese beiden Bewegungen sind die <em>Eigenschwingungen</em> des Pendels, die zwei Arten zu schwingen, bei denen jeder Teil im selben Takt wie jeder andere bei einer einzigen Frequenz schwingt. Jede kleine Bewegung ist eine Mischung aus beiden. Das Verhältnis der Frequenzen ist \\(\\Omega_+/\\Omega_- = 1 + \\sqrt2 \\approx 2.41\\), eine irrationale Zahl, daher wiederholt sich die Mischung nie genau; und doch bleibt sie vollkommen regelmäßig und vollkommen vorhersagbar. In kleinen Schwingungen gibt es kein Chaos."
+ },
+ "fdae77277de1": {
+  "src": "The pendulum has more parameters than a picture has axes: the mass ratio, the length ratio and the two starting angular velocities. A film ties them together by one curve through that space, a rule \\(p(u)\\), \\(0 \\le u \\le 1\\), and shows the map at 240 points along it. With two parameters the curve is a path in a plane, drawn beside the film with a dot at the frame shown; with four it is still one path, and it describes one particular relationship between all of them. Five curves are filmed: the lower mass growing from a tenth to ten times the upper (sand pouring in); the lower rod growing from a fifth to five times; a closed loop round the whole mass–length plane; every direction of a starting push of 5 rad/s; and the curve on which the two small-swing tones of section 5 stay exactly an octave apart.",
+  "tr": "Das Pendel hat mehr Parameter, als ein Bild Achsen hat: das Massenverhältnis, das Längenverhältnis und die beiden Anfangswinkelgeschwindigkeiten. Ein Film verbindet sie durch eine Kurve durch diesen Raum, eine Vorschrift \\(p(u)\\), \\(0 \\le u \\le 1\\), und zeigt die Karte an 240 Punkten entlang der Kurve. Bei zwei Parametern ist die Kurve ein Weg in einer Ebene, neben dem Film gezeichnet, mit einem Punkt beim gezeigten Bild; bei vier ist sie immer noch ein Weg und beschreibt eine bestimmte Beziehung zwischen allen vieren. Fünf Kurven werden gefilmt: die untere Masse wächst von einem Zehntel auf das Zehnfache der oberen (Sand rieselt hinein); der untere Stab wächst von einem Fünftel auf das Fünffache; eine geschlossene Schleife rund um die ganze Massen-Längen-Ebene; jede Richtung eines Anfangsstoßes von 5 rad/s; und die Kurve, auf der die beiden Töne der kleinen Schwingungen aus Abschnitt 5 genau eine Oktave auseinander bleiben."
  }
 }
