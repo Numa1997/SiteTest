@@ -1,0 +1,182 @@
+/* Fig. 13, section #ratios: how the chaos map changes with the pendulum's proportions.
+   Nothing about the pendulum is computed here. The maps were computed on Kaggle by tools/fig13/kaggle_ratio_study.py and painted by
+   notes/fig13/ratio-study/paint.py; images/fig13/ratios/maps.json holds every number shown (coefficients, thresholds, the streak
+   angle, the chaotic share, the watch). The overlays are drawn from those stored numbers with the formulas of the lecture note:
+   energy K = (B p1^2 - 2 C p1 p2 + A p2^2) / (2 (A B - C^2)), fold-through border K = (p1 + p2)^2 / (2 I_f).
+   Nothing reacts to the pointer passing over the figures: only the sliders change them, and the words below a figure are
+   rewritten at most four times a second. Test hook: window.__fig13ratios. */
+(function () {
+  'use strict';
+  var root = document.getElementById('ratios'); if (!root) return;
+  var BASE = '../images/fig13/ratios/';
+  var GRID = [0.25, 0.5, 1, 2, 4], FACT = [0.5, 0.75, 1, 1.5, 2];
+  var TAU = ['half', 'default', 'x4'], OFF = ['1e-6', '1e-4'];
+  var byName = {}, store = null;
+  var st = { mu: 2, lam: 2, tau: 1, off: 1, m: 2, l: 2, g: 2 };
+  var lastSay = 0, sayTimer = 0, shown = { nat: '', si: '' };
+
+  function fmt(x, d) { return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+  function frac(x) { return x === 0.25 ? '1/4' : x === 0.5 ? '1/2' : x === 0.75 ? '3/4' : String(x); }
+  function q(fig, sel) { return fig.querySelector(sel); }
+
+  function natName() {
+    if (st.tau !== 1) return st.tau === 0 ? 'nat-tau-half' : 'nat-tau-x4';
+    if (st.off !== 1) return 'nat-offset-1e-6';
+    return 'nat-mu' + GRID[st.mu] + '-lam' + GRID[st.lam];
+  }
+  function siName() {
+    if (st.m !== 2) return 'si-m' + FACT[st.m];
+    if (st.l !== 2) return 'si-l' + FACT[st.l];
+    if (st.g !== 2) return 'si-g' + FACT[st.g];
+    return 'si-default';
+  }
+
+  /* Overlay: drawn in the 1280 x 720 box of the picture, from the stored coefficients. */
+  function px(mp, x, y) { return [(x / mp.x_half + 1) * 640, (1 - y / mp.y_half) * 360]; }
+  function drawOverlay(fig, mp) {
+    var svg = q(fig, 'svg'), lab = q(fig, '.rat__labels'), out = '', labels = '';
+    var T = mp.thresholds, A = mp.A, B = mp.B, C = mp.C, det = A * B - C * C, unit = mp.family === 'nat' ? '' : ' J';
+    var names = ['lower rod over the top', 'upper rod over the top', 'both over the top'];
+    for (var k = 0; k < 3; k++) {
+      var d = '', lx = 0, ly = 0;
+      for (var i = 0; i <= 180; i++) {
+        var ph = i / 180 * 2 * Math.PI, c = Math.cos(ph), s = Math.sin(ph), r, xy;
+        if (mp.family === 'nat') { r = Math.sqrt(T[k]); xy = px(mp, r * c, r * s); }
+        else { r = Math.sqrt(2 * T[k] * det / (B * c * c - 2 * C * c * s + A * s * s)); xy = px(mp, r * c, r * s); }
+        d += (i ? 'L' : 'M') + fmt(xy[0], 1) + ' ' + fmt(xy[1], 1);
+        if (i === 45) { lx = xy[0]; ly = xy[1]; }
+      }
+      out += '<path d="' + d + 'Z" fill="none" stroke="#fff6ea" stroke-width="2" stroke-dasharray="' + (k === 1 ? '8 6' : 'none') + '" opacity=".85"/>';
+      labels += '<span style="left:' + fmt(lx / 12.8, 2) + '%;top:' + fmt(ly / 7.2, 2) + '%">' + fmt(T[k], mp.family === 'nat' ? 2 : 1) + unit + '</span>';
+    }
+    /* the two fold-through lines: very hard kicks fold the elbow through beyond them */
+    var dirs = [];
+    if (mp.family === 'nat') {
+      var al = mp.alpha_deg * Math.PI / 180; dirs = [[Math.cos(al), Math.sin(al)], [Math.cos(al), -Math.sin(al)]];
+    } else {
+      /* p1 = k p2 with (B I_f - det) k^2 - 2 (C I_f + det) k + (A I_f - det) = 0 */
+      var If = mp.I_f, a2 = B * If - det, a1 = -2 * (C * If + det), a0 = A * If - det, disc = Math.sqrt(a1 * a1 - 4 * a2 * a0);
+      [(-a1 - disc) / (2 * a2), (-a1 + disc) / (2 * a2)].forEach(function (kk) { var n = Math.hypot(kk, 1); dirs.push([kk / n, 1 / n]); });
+    }
+    var R = 3 * Math.max(mp.x_half, mp.y_half);
+    dirs.forEach(function (u) {
+      var a = px(mp, -R * u[0], -R * u[1]), b = px(mp, R * u[0], R * u[1]);
+      out += '<line x1="' + fmt(a[0], 1) + '" y1="' + fmt(a[1], 1) + '" x2="' + fmt(b[0], 1) + '" y2="' + fmt(b[1], 1) + '" stroke="#8ce6ff" stroke-width="2" opacity=".9"/>';
+    });
+    svg.innerHTML = out; lab.innerHTML = labels;
+    svg.dataset.drawn = mp.name;
+  }
+
+  function readout(fig, rows) {
+    q(fig, '.rat__read').innerHTML = rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
+  }
+
+  function sayNat(mp) {
+    var mu = mp.mu, lam = mp.lam, s = '';
+    if (mp.name.indexOf('nat-mu') === 0) {
+      s = mu === 1 && lam === 1 ? 'Equal rods, the pendulum of the rest of this page, drawn on spin and fold axes. ' :
+        'The lower rod is ' + (mu === 1 ? 'as heavy as' : mu > 1 ? frac(mu) + ' times as heavy as' : frac(mu) + ' as heavy as') + ' the upper and ' +
+        (lam === 1 ? 'as long. ' : lam > 1 ? frac(lam) + ' times as long. ' : frac(lam) + ' as long. ');
+      s += 'Folded, the pendulum keeps ' + fmt(mp.I_f / mp.I_s * 100, 1) + ' % of its straight moment of inertia, so the lines stand at ' + fmt(mp.alpha_deg, 1) + '°. ';
+      s += 'Of all the strikes in this window, ' + fmt(mp.chaotic_share * 100, 1) + ' % are chaotic.';
+    } else if (mp.name === 'nat-offset-1e-6') {
+      s = 'Equal rods, with the twin 100 times closer (1e-6 rad). The twins now need longer to part, so the dark ground grows at the edges of the bright band: ' + fmt(mp.chaotic_share * 100, 1) + ' % chaotic. The chaos is the same; the measure sees less of it in the same watch.';
+    } else {
+      s = 'Equal rods, watched for τ = ' + fmt(mp.watch, 2) + ' instead of 20.87. ' + (mp.name === 'nat-tau-x4' ? 'A longer watch gives slow chaos time to show: ' : 'A shorter watch hides the slowest chaos: ') + fmt(mp.chaotic_share * 100, 1) + ' % chaotic.';
+    }
+    return s;
+  }
+  function saySi(mp) {
+    var s;
+    if (mp.name === 'si-default') s = 'Two rods of 1 kg and 1 m under 9.8 m/s²: the sheet at the top of the page. ';
+    else if (mp.name.indexOf('si-m') === 0) s = 'Both rods weigh ' + mp.m1 + ' kg. Same shape, same motion; only the push for a given motion scales with the mass. ';
+    else if (mp.name.indexOf('si-l') === 0) s = 'Both rods are ' + mp.l1 + ' m long. Same shape; the motion is larger, and slower by √(l/1 m). ';
+    else s = 'Gravity is ' + fmt(mp.g, 2) + ' m/s². Same shape; the pendulum\'s clock runs √(g/9.8) times as fast. ';
+    return s + 'Watched for 6.67 s, which is ' + fmt(mp.watch * Math.sqrt(mp.g / mp.l1), 2) + ' in the pendulum\'s own time units √(l/g); ' + fmt(mp.chaotic_share * 100, 1) + ' % of the window is chaotic.';
+  }
+
+  function render(force) {
+    if (!store) return;
+    var nat = document.getElementById('rat-nat'), si = document.getElementById('rat-si');
+    var a = byName[natName()], b = byName[siName()];
+    [[nat, a, 'nat'], [si, b, 'si']].forEach(function (t) {
+      var fig = t[0], mp = t[1];
+      if (!mp) return;
+      var img = q(fig, 'img');
+      if (shown[t[2]] !== mp.name) { img.src = BASE + mp.name + '.webp'; shown[t[2]] = mp.name; drawOverlay(fig, mp); }
+    });
+    /* slider labels follow at once; the longer words at most four times a second */
+    document.querySelector('output[for="rat-mu"]').textContent = frac(GRID[st.mu]);
+    document.querySelector('output[for="rat-lam"]').textContent = frac(GRID[st.lam]);
+    document.querySelector('output[for="rat-tau"]').textContent = ['10.43', '20.87', '83.48'][st.tau];
+    document.querySelector('output[for="rat-off"]').textContent = OFF[st.off];
+    document.querySelector('output[for="rat-m"]').textContent = FACT[st.m] + ' kg';
+    document.querySelector('output[for="rat-l"]').textContent = FACT[st.l] + ' m';
+    document.querySelector('output[for="rat-g"]').textContent = fmt(9.8 * FACT[st.g], 2);
+    var now = performance.now();
+    clearTimeout(sayTimer);
+    if (force || now - lastSay >= 250) { words(a, b); lastSay = now; }
+    else sayTimer = setTimeout(function () { words(a, b); lastSay = performance.now(); }, 250 - (now - lastSay));
+  }
+  function words(a, b) {
+    var nat = document.getElementById('rat-nat'), si = document.getElementById('rat-si');
+    if (a) {
+      readout(nat, [['μ, λ', frac(a.mu) + ', ' + frac(a.lam)], ['streak angle α', fmt(a.alpha_deg, 1) + '°'],
+        ['energies (m₁gl₁)', a.thresholds.map(function (x) { return fmt(x, 2); }).join(', ')], ['chaotic', fmt(a.chaotic_share * 100, 1) + ' %'],
+        ['watch τ', fmt(a.watch, 2)], ['shear C/B', fmt(a.C / a.B, 3)]]);
+      q(nat, '.rat__say').textContent = sayNat(a);
+    }
+    if (b) {
+      readout(si, [['m, l, g', b.m1 + ' kg, ' + b.l1 + ' m, ' + fmt(b.g, 2) + ' m/s²'], ['streak angle', fmt(b.alpha_deg, 1) + '° (always)'],
+        ['energies (J)', b.thresholds.map(function (x) { return fmt(x, 1); }).join(', ')], ['chaotic', fmt(b.chaotic_share * 100, 1) + ' %'],
+        ['watch', '6.67 s = ' + fmt(b.watch * Math.sqrt(b.g / b.l1), 2) + ' √(l/g)'], ['steps', String(b.steps)]]);
+      q(si, '.rat__say').textContent = saySi(b);
+    }
+  }
+
+  function note(fig, text) { q(fig, '.rat__note').textContent = text; }
+  function bind(id, key, fig, onMove) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', function () { st[key] = +el.value; onMove(key); render(false); });
+    el.addEventListener('change', function () { render(true); });
+  }
+  function setVal(id, key, v) { st[key] = v; document.getElementById(id).value = v; }
+  function natMove(key) {
+    var fig = document.getElementById('rat-nat');
+    if ((key === 'tau' && st.tau !== 1) || (key === 'off' && st.off !== 1)) {
+      var moved = st.mu !== 2 || st.lam !== 2 || (key === 'tau' ? st.off !== 1 : st.tau !== 1);
+      setVal('rat-mu', 'mu', 2); setVal('rat-lam', 'lam', 2);
+      if (key === 'tau') setVal('rat-off', 'off', 1); else setVal('rat-tau', 'tau', 1);
+      note(fig, moved ? 'Other watch times and offsets were computed for equal rods only: μ and λ went back to 1.' : '');
+    } else if ((key === 'mu' || key === 'lam') && (st.tau !== 1 || st.off !== 1)) {
+      setVal('rat-tau', 'tau', 1); setVal('rat-off', 'off', 1);
+      note(fig, 'Other proportions were computed at the standard watch and offset: those went back to 20.87 and 1e-4.');
+    } else note(fig, '');
+    var dis = st.tau !== 1 || st.off !== 1;
+    q(fig, '#rat-mu').parentNode.classList.toggle('is-off', dis); q(fig, '#rat-lam').parentNode.classList.toggle('is-off', dis);
+  }
+  function siMove(key) {
+    var fig = document.getElementById('rat-si'), others = ['m', 'l', 'g'].filter(function (k) { return k !== key && st[k] !== 2; });
+    others.forEach(function (k) { setVal('rat-' + k, k, 2); });
+    note(fig, others.length ? 'One knob at a time was computed: ' + others.map(function (k) { return k === 'm' ? 'the mass' : k === 'l' ? 'the length' : 'gravity'; }).join(' and ') + ' went back.' : '');
+  }
+
+  function start() {
+    if (store) return;
+    fetch(BASE + 'maps.json').then(function (r) { return r.json(); }).then(function (j) {
+      store = j; j.maps.forEach(function (m) { byName[m.name] = m; });
+      bind('rat-mu', 'mu', 'nat', natMove); bind('rat-lam', 'lam', 'nat', natMove); bind('rat-tau', 'tau', 'nat', natMove); bind('rat-off', 'off', 'nat', natMove);
+      bind('rat-m', 'm', 'si', siMove); bind('rat-l', 'l', 'si', siMove); bind('rat-g', 'g', 'si', siMove);
+      render(true);
+    }).catch(function () {
+      ['rat-nat', 'rat-si'].forEach(function (id) { q(document.getElementById(id), '.rat__note').textContent = 'The stored maps could not be loaded.'; });
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); } }, { rootMargin: '600px' });
+    io.observe(root);
+  } else start();
+
+  window.__fig13ratios = { state: st, store: function () { return store; }, shown: shown, natName: natName, siName: siName,
+    set: function (k, v) { var id = 'rat-' + k; document.getElementById(id).value = v; document.getElementById(id).dispatchEvent(new Event('input')); document.getElementById(id).dispatchEvent(new Event('change')); } };
+})();

@@ -26,8 +26,9 @@ import numpy as np
 
 # ------------------------------------------------------------------ parameters (all here)
 SMOKE = os.environ.get('FIG13_SMOKE') == '1'          # tiny maps, few steps; the processor may stand in for the GPU
+PREVIEW = os.environ.get('FIG13_PREVIEW') == '1'      # 160 x 90 maps at full watch on the processor, to build the page with
 OUT = os.environ.get('FIG13_OUT', '/kaggle/working')
-W, H = (1280, 720) if not SMOKE else (32, 18)
+W, H = (32, 18) if SMOKE else (160, 90) if PREVIEW else (1280, 720)
 H_SI = 0.05 / 30 / 4                                    # s, the step of chaos_map.py, written the same way (bit for bit)
 STEPS_SI = 16000                                        # 6.67 s
 TAU0 = STEPS_SI * H_SI * math.sqrt(9.8)                 # the published watch in natural time, 20.870
@@ -39,7 +40,7 @@ GRID = [0.25, 0.5, 1.0, 2.0, 4.0]                       # mu and lam
 FACT = [0.5, 0.75, 1.0, 1.5, 2.0]                       # m, l, g as multiples of 1 kg, 1 m, 9.8 m/s^2
 CHUNK = 2000 if not SMOKE else 25
 TILE = 1 << 20
-CHECK_N = 4096 if not SMOKE else 64                     # strikes compared between GPU and processor
+CHECK_N = 64 if (SMOKE or PREVIEW) else 4096                     # strikes compared between GPU and processor
 os.makedirs(OUT, exist_ok=True)
 T0 = time.time()
 BERLIN = timezone(timedelta(hours=1))                   # CET, valid until 28 March 2027
@@ -130,7 +131,7 @@ def cpu_map(P1, P2, steps, h, dth, cap, A, B, C, U1, U2):
 # ------------------------------------------------------------------ the GPU (same operations in the same order)
 from numba import cuda
 HAVE_GPU = cuda.is_available()
-if not HAVE_GPU and not SMOKE: raise SystemExit('No GPU visible: stopping (this run is meant for a GPU).')
+if not HAVE_GPU and not (SMOKE or PREVIEW): raise SystemExit('No GPU visible: stopping (this run is meant for a GPU).')
 NGPU = len(cuda.gpus) if HAVE_GPU else 0
 for k in range(NGPU):
     try: nm = cuda.gpus[k].name; nm = nm.decode() if isinstance(nm, bytes) else str(nm)
