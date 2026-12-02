@@ -1,0 +1,27 @@
+{
+ "sim": "double_pendulum_film_octave",
+ "state": "queued",
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "run": null,
+ "version": 25,
+ "versions": [
+  25
+ ],
+ "shard": 1,
+ "shards": 1,
+ "card": "gpu",
+ "queued_at": "2026-12-02T22:04:12+00:00",
+ "started_at": null,
+ "ended_at": null,
+ "queue_s": null,
+ "run_s": null,
+ "code_commit": "36c366c0141eecaaad7698e4c892474b1a1d7cf0",
+ "data_commit": null,
+ "bytes_stored": 0,
+ "failure": null,
+ "expected_s": null,
+ "expected_done": null,
+ "expected_note": "no benchmark file public/data/sims/bench/double_pendulum_film_octave.json yet",
+ "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page."
+}
