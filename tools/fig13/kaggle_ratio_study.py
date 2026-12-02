@@ -33,7 +33,11 @@ H_SI = 0.05 / 30 / 4                                    # s, the step of chaos_m
 STEPS_SI = 16000                                        # 6.67 s
 TAU0 = STEPS_SI * H_SI * math.sqrt(9.8)                 # the published watch in natural time, 20.870
 H_NAT0 = H_SI * math.sqrt(9.8)                          # the published step in natural time
-R_NAT = 8.0                                             # half height of the 'nat' window, sqrt(m1 g l1); half width R * 16/9
+R_NAT = 8.0                                             # half height of the 'nat' window for equal rods, sqrt(m1 g l1); half width R * 16/9
+def r_nat(mu, lam):
+    """Half height of a 'nat' window: R_NAT * sqrt(E/4), E = 1 + 2mu + mu lam the top threshold in m1 g l1 (4 for equal rods).
+    Every map then reaches the same 16 times its own top threshold, so the circles look alike and the shapes compare fairly."""
+    return R_NAT * math.sqrt((1 + 2 * mu + mu * lam) / 4)
 SI_P, ASPECT = 20.0, 16 / 9                             # 'si' window: p2 in +-20, p1 in +-35.56 kg m^2/s
 OFFSET0, CAP = 1e-4, 1.0
 GRID = [0.25, 0.5, 1.0, 2.0, 4.0]                       # mu and lam
@@ -60,7 +64,8 @@ def plan():
     maps = []
     mf0 = mu_fold(1, 1)
     def nat(name, mu, lam, tau, off):
-        hn = H_NAT0 * min(1.0, math.sqrt(mu_fold(mu, lam) / mf0)); n = math.ceil(tau / hn - 1e-9)
+        # the fastest bend in the window turns at sqrt(2 K_max / mu_f), K_max = ((16/9)^2 + 1) r_nat^2: keep it at the equal-rods value
+        hn = H_NAT0 * min(1.0, math.sqrt(mu_fold(mu, lam) / mf0) * R_NAT / r_nat(mu, lam)); n = math.ceil(tau / hn - 1e-9)
         maps.append(dict(name=name, family='nat', m1=1.0, m2=mu, l1=1.0, l2=lam, g=1.0, mu=mu, lam=lam, tau=tau,
                          steps=n, h=tau / n, offset=off))
     for mu in GRID:
@@ -87,10 +92,11 @@ def strikes(mp):
         G1, G2 = np.meshgrid(x, y); return G1.ravel(), G2.ravel(), dict(axes='p1, p2 in kg m^2/s', x_half=SI_P * ASPECT, y_half=SI_P)
     A, B, C, _, _ = coef(mp['m1'], mp['m2'], mp['l1'], mp['l2'], mp['g'])
     Is = A + B + 2 * C; muf = (A * B - C * C) / Is; a = (A + C) / Is
-    x = i * 2 * R_NAT * ASPECT - R_NAT * ASPECT; y = R_NAT - j * 2 * R_NAT
+    R = r_nat(mp['mu'], mp['lam'])
+    x = i * 2 * R * ASPECT - R * ASPECT; y = R - j * 2 * R
     X, Y = np.meshgrid(x, y); L = X * math.sqrt(2 * Is); pD = Y * math.sqrt(2 * muf)
     P2 = pD + (1 - a) * L; P1 = L - P2                    # inverse of L = p1 + p2, p_D = a p2 - (1 - a) p1
-    return P1.ravel(), P2.ravel(), dict(axes='X, Y in sqrt(m1 g l1)', x_half=R_NAT * ASPECT, y_half=R_NAT, I_s=Is, mu_f=muf, a=a)
+    return P1.ravel(), P2.ravel(), dict(axes='X, Y in sqrt(m1 g l1)', x_half=R * ASPECT, y_half=R, I_s=Is, mu_f=muf, a=a)
 
 # ------------------------------------------------------------------ the processor (reference; also the smoke test without a GPU)
 from numba import njit, prange

@@ -313,8 +313,7 @@
         .rat__read { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 14px; margin: 0; padding: 10px 14px; border-top: 1px solid rgba(245,241,234,.14); font: 13px/1.45 var(--mono); color: rgba(245,241,234,.9); }
         .rat__read dt { color: rgba(245,241,234,.6); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
         .rat__read dd { margin: 0; color: #fff6ea; font-variant-numeric: tabular-nums; }
-        .rat__labels span { position: absolute; transform: translate(-50%, -50%); padding: 1px 5px; border-radius: 3px; background: rgba(20,13,16,.72); color: #fff6ea; font: 500 11.5px/1.3 var(--mono); white-space: nowrap; pointer-events: none; }
-        @media (max-width: 640px) { .rat__labels span { font-size: 10px; padding: 0 3px; } .rat__knob { grid-template-columns: 6.2em 1fr 4.8em; } }
+        @media (max-width: 640px) { .rat__knob { grid-template-columns: 6.2em 1fr 4.8em; } }
         @media (max-width: 760px) { .rat__pair .fam__fig { margin: 0 -16px; } }
         .inside { margin: 40px 0 0; }
         .inside__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: stretch; }
@@ -755,7 +754,7 @@ determinant = 3/√7 = 1.134</pre>
                 <figure class="fam__fig" id="rat-nat">
                     <p class="rat__head">What shapes the map</p>
                     <p class="rat__title">The shape: μ and λ</p>
-                    <div class="rat__pic"><img alt="The chaos map of the chosen pendulum on spin and fold axes: dark strikes repeat, bright ones are chaotic; circles of equal energy and two lines are drawn over it." decoding="async"><svg viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"></svg><div class="rat__labels" aria-hidden="true"></div></div>
+                    <div class="rat__pic"><img alt="The chaos map of the chosen pendulum on spin and fold axes: dark strikes repeat, bright ones are chaotic; circles of equal energy and two lines are drawn over it." decoding="async"><svg viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"></svg></div>
                     <div class="rat__knobs">
                         <div class="rat__knob"><label for="rat-mu">μ = m₂/m₁</label><input type="range" id="rat-mu" min="0" max="4" step="1" value="2"><output for="rat-mu"></output></div>
                         <div class="rat__knob"><label for="rat-lam">λ = l₂/l₁</label><input type="range" id="rat-lam" min="0" max="4" step="1" value="2"><output for="rat-lam"></output></div>
@@ -765,12 +764,12 @@ determinant = 3/√7 = 1.134</pre>
                     <p class="rat__note" aria-live="polite"></p>
                     <dl class="rat__read"></dl>
                     <div class="fam__say"><p class="rat__say"></p></div>
-                    <figcaption class="fam__cap">Across: spin, X = (p₁ + p₂)/√(2I<sub>s</sub>); up: fold, Y = p<sub>Δ</sub>/√(2μ<sub>f</sub>), both in √(m₁gl₁); I<sub>s</sub> is the moment of inertia of the pendulum held straight and μ<sub>f</sub> that of the bend (the μ of the sections above; here μ is the mass ratio). On these axes a strike's energy is X² + Y², so the circles are the three energies μλ, 1 + 2μ and 1 + 2μ + μλ times m₁gl₁. The two lines stand at ±α from the spin axis, with cos²α = I<sub>f</sub>/I<sub>s</sub>. Watch τ is in units of √(l₁/g); 20.87 is the 6.67 s of the other maps. Other watch times and the other offset were computed for equal rods only.</figcaption>
+                    <figcaption class="fam__cap">Across: spin, X = (p₁ + p₂)/√(2I<sub>s</sub>); up: fold, Y = p<sub>Δ</sub>/√(2μ<sub>f</sub>), both in √(m₁gl₁); I<sub>s</sub> is the moment of inertia of the pendulum held straight and μ<sub>f</sub> that of the bend (the μ of the sections above; here μ is the mass ratio). On these axes a strike's energy is X² + Y², so the circles are the three energies, in m₁gl₁: the dashed one is 1 + 2μ, the largest solid one 1 + 2μ + μλ, the other solid one μλ; their values stand in the readout below the sliders. Each window is cut to its own pendulum: the largest circle always reaches a quarter of the way to the top edge, so every map shows strikes up to 16 times its top energy at the edge and 66 times in the corners: very hard kicks, for which the swing through gravity's highest point costs 1/16 of the energy or less, and there the lines show. The two lines stand at ±α from the spin axis, with cos²α = I<sub>f</sub>/I<sub>s</sub>. Watch τ is in units of √(l₁/g); 20.87 is the 6.67 s of the other maps. Other watch times and the other offset were computed for equal rods only.</figcaption>
                 </figure>
                 <figure class="fam__fig" id="rat-si">
                     <p class="rat__head">What only rescales it</p>
                     <p class="rat__title">The units: m, l and g</p>
-                    <div class="rat__pic"><img alt="The chaos map on the page's own axes, the two momenta in kilogram metres squared per second, for the chosen mass, length and gravity; ellipses of equal energy and the two fold lines are drawn over it." decoding="async"><svg viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"></svg><div class="rat__labels" aria-hidden="true"></div></div>
+                    <div class="rat__pic"><img alt="The chaos map on the page's own axes, the two momenta in kilogram metres squared per second, for the chosen mass, length and gravity; ellipses of equal energy and the two fold lines are drawn over it." decoding="async"><svg viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"></svg></div>
                     <div class="rat__knobs">
                         <div class="rat__knob"><label for="rat-m">mass m</label><input type="range" id="rat-m" min="0" max="4" step="1" value="2"><output for="rat-m"></output></div>
                         <div class="rat__knob"><label for="rat-l">length l</label><input type="range" id="rat-l" min="0" max="4" step="1" value="2"><output for="rat-l"></output></div>
@@ -779,7 +778,7 @@ determinant = 3/√7 = 1.134</pre>
                     <p class="rat__note" aria-live="polite"></p>
                     <dl class="rat__read"></dl>
                     <div class="fam__say"><p class="rat__say"></p></div>
-                    <figcaption class="fam__cap">Across: p₁ from −35.6 to 35.6 kg·m²/s; up: p₂ from −20 to 20, as on the sheet at the top of the page. Both rods share the mass m and the length l. Every map is watched for 6.67 s and its twin starts 0.0001 rad apart. Only one knob was computed away from 1 kg, 1 m, 9.8 m/s² at a time.</figcaption>
+                    <figcaption class="fam__cap">Across: p₁ from −35.6 to 35.6 kg·m²/s; up: p₂ from −20 to 20, as on the sheet at the top of the page. Both rods share the mass m and the length l. Every map is watched for 6.67 s and its twin starts 0.0001 rad apart. Only one knob was computed away from 1 kg, 1 m, 9.8 m/s² at a time. The three ellipses are the energies mgl, 3mgl and 4mgl (the dashed one is 3mgl), whose values in joules stand in the readout; the two blue lines are where the elbow folds through.</figcaption>
                 </figure>
             </div>
             <div class="fam__say" style="border:0;padding:4px 0 0">

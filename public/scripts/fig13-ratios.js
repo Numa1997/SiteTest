@@ -34,20 +34,17 @@
   /* Overlay: drawn in the 1280 x 720 box of the picture, from the stored coefficients. */
   function px(mp, x, y) { return [(x / mp.x_half + 1) * 640, (1 - y / mp.y_half) * 360]; }
   function drawOverlay(fig, mp) {
-    var svg = q(fig, 'svg'), lab = q(fig, '.rat__labels'), out = '', labels = '';
-    var T = mp.thresholds, A = mp.A, B = mp.B, C = mp.C, det = A * B - C * C, unit = mp.family === 'nat' ? '' : ' J';
-    var names = ['lower rod over the top', 'upper rod over the top', 'both over the top'];
+    var svg = q(fig, 'svg'), out = '';
+    var T = mp.thresholds, A = mp.A, B = mp.B, C = mp.C, det = A * B - C * C;
     for (var k = 0; k < 3; k++) {
-      var d = '', lx = 0, ly = 0;
+      var d = '';
       for (var i = 0; i <= 180; i++) {
         var ph = i / 180 * 2 * Math.PI, c = Math.cos(ph), s = Math.sin(ph), r, xy;
         if (mp.family === 'nat') { r = Math.sqrt(T[k]); xy = px(mp, r * c, r * s); }
         else { r = Math.sqrt(2 * T[k] * det / (B * c * c - 2 * C * c * s + A * s * s)); xy = px(mp, r * c, r * s); }
         d += (i ? 'L' : 'M') + fmt(xy[0], 1) + ' ' + fmt(xy[1], 1);
-        if (i === 45) { lx = xy[0]; ly = xy[1]; }
       }
       out += '<path d="' + d + 'Z" fill="none" stroke="#fff6ea" stroke-width="2" stroke-dasharray="' + (k === 1 ? '8 6' : 'none') + '" opacity=".85"/>';
-      labels += '<span style="left:' + fmt(lx / 12.8, 2) + '%;top:' + fmt(ly / 7.2, 2) + '%">' + fmt(T[k], mp.family === 'nat' ? 2 : 1) + unit + '</span>';
     }
     /* the two fold-through lines: very hard kicks fold the elbow through beyond them */
     var dirs = [];
@@ -63,7 +60,7 @@
       var a = px(mp, -R * u[0], -R * u[1]), b = px(mp, R * u[0], R * u[1]);
       out += '<line x1="' + fmt(a[0], 1) + '" y1="' + fmt(a[1], 1) + '" x2="' + fmt(b[0], 1) + '" y2="' + fmt(b[1], 1) + '" stroke="#8ce6ff" stroke-width="2" opacity=".9"/>';
     });
-    svg.innerHTML = out; lab.innerHTML = labels;
+    svg.innerHTML = out;
     svg.dataset.drawn = mp.name;
   }
 
@@ -168,7 +165,7 @@
       bind('rat-mu', 'mu', 'nat', natMove); bind('rat-lam', 'lam', 'nat', natMove); bind('rat-tau', 'tau', 'nat', natMove); bind('rat-off', 'off', 'nat', natMove);
       bind('rat-m', 'm', 'si', siMove); bind('rat-l', 'l', 'si', siMove); bind('rat-g', 'g', 'si', siMove);
       render(true);
-    }).catch(function () {
+    }).catch(function (err) { console.error(err);
       ['rat-nat', 'rat-si'].forEach(function (id) { q(document.getElementById(id), '.rat__note').textContent = 'The stored maps could not be loaded.'; });
     });
   }

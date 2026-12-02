@@ -36,6 +36,20 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
 - Run plan (2.58e8 pendulum steps/s, two T4, measured 26 November 2026): 41 maps of 1280 × 720, 7319.1 s of computing
   (121.99 min) plus setup not yet measured; quota read 2 December: 39196 s used, 42062 s reserved by the running session.
 
+- 2 December 23:46 Berlin: preview of all 41 maps at 160 × 90 on the processor (1026.6 s), painted into an uncommitted
+  `public/images/fig13/ratios/` for page tests only. Found and fixed: (a) the run's speed is NaN without a GPU and Python wrote
+  `NaN` into maps.json, which browsers reject; `paint.py` now writes null and refuses invalid JSON; the page script logs the error
+  instead of hiding it. (b) The circle labels at the top of the three circles always overlapped (radii √1, √3, √4); they are gone,
+  the captions say which circle is which (dashed = 1 + 2μ) and the readout gives the values.
+  (c) The natural window was a fixed ±8: for μ = λ = 4 (top energy 25) it reached only 2.6 times the top energy, so the streaks
+  had almost no room. Now R = 8·√((1 + 2μ + μλ)/4) (equal rods unchanged), and the step h = H_NAT0·min(1, √(μ_f/μ_f0)·8/R).
+  Step halving on 48 of the highest-energy strikes of each of the 25 maps: largest change of d on regular strikes 0.73 %,
+  0 of 1200 strikes change class. Total nat-grid steps 605152 instead of 646706.
+- Page tested on the old preview at 390 and 1440 px: no errors, no page overflow; all 43 slider positions show the right map and
+  overlay; the sentence changed 6 times in 1.29 s of fast dragging (smallest gap 249 ms); hovering across the picture: 0 changes.
+  Streak angle measured in the 25 preview maps against α: within 1.6° in 24 (μ = λ = 4 had no strikes far enough out: reason for (c)).
+- Derivation-checker and referee agents stopped on the usage limit (resets 22:40 UTC); to be resumed.
+
 ## What is left (in order)
 
 1. Step 0: reading (done 2 December 2026), this file (done), the Wolfram check of the derivation (`tools/fig13/ratio_study_check.wl`),

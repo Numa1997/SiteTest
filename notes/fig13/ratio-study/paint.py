@@ -48,6 +48,14 @@ for m in R['maps']:
                chaotic_share=float((v > 0.5).mean()), seconds=m['seconds'])
     if m['family'] == 'nat': row.update(mu=m['mu'], lam=m['lam'], tau=m['tau'], a=m['a'], mu_f=m['mu_f'])
     index.append(row)
-json.dump(dict(maps=index, check=R['check'], timing=R['timing'], smoke=R.get('smoke', False)),
-          open(dst + 'maps.json', 'w'), indent=1)
+def finite(x):
+    """A number that is not finite (the speed of a run without a GPU is NaN) becomes null: JSON has no NaN."""
+    if isinstance(x, float) and not math.isfinite(x): return None
+    if isinstance(x, dict): return {k: finite(v) for k, v in x.items()}
+    if isinstance(x, list): return [finite(v) for v in x]
+    return x
+
+
+json.dump(finite(dict(maps=index, check=R['check'], timing=R['timing'], smoke=R.get('smoke', False))),
+          open(dst + 'maps.json', 'w'), indent=1, allow_nan=False)
 print('painted', len(index), 'maps into', dst)
