@@ -1,6 +1,6 @@
 # Storyboard: "How long until the twins part?" (Fig. 13, divergence-time fractal)
 
-Film: `tools/fig13/gift/fractal-time.html`, 1920 × 1080, 30 frames a second, 16 scenes, 138 s. No sound.
+Film: `tools/fig13/gift/fractal-time.html`, 1920 × 1080, 30 frames a second, 16 scenes, 139 s. No sound.
 Layout: the picture on the left (1080 × 1080 square window onto the plane of kicks), captions and readout on the right (760 px column).
 Every picture of the map is read from the Kaggle arrays (painted by `render_fractal_time.py`); nothing is drawn from guesswork.
 Numbers in [brackets] are filled in from the run's measurements before the build; the film's checks compare each with its file.
@@ -17,9 +17,9 @@ Numbers in [brackets] are filled in from the run's measurements before the build
 | 8–13 | 8 · ZOOM 1 … 13 · ZOOM 6 | Closer, and closer again | Continuous dive into the six nested zoom windows (widths 8, 1, 1/8, 1/64, 1/512, 1/4096 kg·m²/s), each about 8 times closer; gold frame marks the next window before each move. | Zoom 1: "Dark tongues of calm kicks reach into a sea of quick partings." Zoom 2: "The edge of each tongue is made of thinner tongues." Zoom 3: "And their edges again." Zoom 4: "Late partings, dark wine, crowd along every edge." Zoom 5: "The window is now two thousandths of a unit wide." Zoom 6: "291,271 times closer than the whole map, and the border is still ragged." | `width … kg·m²/s · … × closer · never [..] %` | 6 × 7 = 42 |
 | 14 | 14 · IS IT A FRACTAL? | Measured, not guessed | The deepest picture stays; three numbers appear with their small plots: box count N(s) against s, uncertain share f(ε) against ε, the fat-fractal fit. | We count how much of the picture lies near the border at every scale. The border has dimension [D], and it [does / does not] keep a fat core μ(0) = [..]. | `box dimension [..] · uncertainty exponent [..] · μ(0) = [..], β = [..]` | 12 |
 | 15 | 15 · WATCH LONGER | The picture grows with time | The eye at T_max = 10, 30, 100 units (3.19, 9.58, 31.94 s) side by side, then cross-fading; never-share falls. | Watch only ten units and most of the eye looks calm. Watch a hundred and the late partings fill in its border. | `T_max 10 / 30 / 100 units: never [..] / [..] / [..] %` | 10 |
-| 16 | 16 · WHO DID THIS FIRST | Earlier pictures of this kind | Names and one-line descriptions. | Heyl coloured starting angles by the time to the first flip; Bender and colleagues and Parker, Goluskin and Vasil went further. New here: kicks instead of angles, and twins parting instead of a flip. | credits | 9 |
+| 16 | 16 · WHO DID THIS FIRST | Earlier pictures of this kind | Names and one-line descriptions (from `sources.md`): J. S. Heyl, preprint, UBC 2008 (same two rods, starting angles at rest, time to first flip, fat fractal μ(0) ≈ 0.057); C. M. Bender, J. Feinberg, D. W. Hook, D. J. Weir, Pramana 2009 (point masses, symplectic Gauss–Legendre, then complex phase space); J. P. Parker, D. Goluskin, G. M. Vasil, Chaos 2021 (flip times to t = 100, proofs that some starts cannot flip before t = 6); 2swap, 2025 (the kick map and the twin measure). | Heyl coloured starting angles by the time until a rod first flips over. 2swap drew the plane of kicks by how far twins drift. New here: the time at which the twins part. | credits | 10 |
 
-Total: 8 + 8 + 11 + 9 + 8 + 11 + 10 + 42 + 12 + 10 + 9 = 138 s. (Close to the asked 2 min; scenes 1–2 can be cut to 7 s each.)
+Total: 8 + 8 + 11 + 9 + 8 + 11 + 10 + 42 + 12 + 10 + 9 = 139 s. (Close to the asked 2 min; scenes 1–2 can be cut to 7 s each.)
 
 Rules the text keeps: full sentences, teaching voice; every number computed or read from the run's files; never "without gravity".
 At the map's corners the kick's energy is 4,283.6 J, so gravity's largest possible share, 39.2 J, is 0.92 % of it; scene 6 says so
