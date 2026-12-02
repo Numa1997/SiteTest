@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # usage: wait2.sh OUTDIR   (waits for the notebook to end, downloads outputs keeping their folders, prints UTC status changes)
 SP=${SP:-$(mktemp -d)}
-st() { curl -s -m 30 "https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus" -H 'Content-Type: application/json' -d '{"userName":"numakoudsie","kernelSlug":"step4-energy-audit-cpu"}'; }
+st() { curl -s -m 30 "https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus" -H 'Content-Type: application/json' -d "{\"userName\":\"numakoudsie\",\"kernelSlug\":\"${SLUG:-step4-energy-audit-cpu}\"}"; }
 prev=""; while true; do s=$(st); [ "$s" != "$prev" ] && { echo "$(date -u +%H:%M:%S) UTC $s"; prev="$s"; }; case "$s" in *COMPLETE*|*ERROR*|*CANCEL*) break;; esac; sleep 20; done
-curl -s -m 60 "https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput" -H 'Content-Type: application/json' -d '{"userName":"numakoudsie","kernelSlug":"step4-energy-audit-cpu"}' > $SP/out.json
+curl -s -m 60 "https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput" -H 'Content-Type: application/json' -d "{\"userName\":\"numakoudsie\",\"kernelSlug\":\"${SLUG:-step4-energy-audit-cpu}\"}" > $SP/out.json
 mkdir -p "$1"; python3 - "$SP" "$1" <<'PY'
 import json, sys, subprocess, os
 sp, D = sys.argv[1], sys.argv[2]; d = json.load(open(sp + "/out.json"))
