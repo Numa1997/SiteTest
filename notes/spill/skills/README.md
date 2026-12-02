@@ -62,3 +62,24 @@ which would make the noise grow as 1 / dx at a fixed motion: the trend measured 
    frequency, damping and mechanical loss are accepted (grid-independent within 3-15 %); booked heat is not.
 5. For a yield-stress material ask whether the response is bulk or wall-dominated (`soft-matter-physicist/SKILL.md:71`). Act: the
    audit splits every term by position (wall strip, top band, interior).
+
+## Teaching skills added 2 Dec 2026 (`external/teaching/`, same static check, clean; total now 101 files, 1.3 MB)
+
+| Source | Commit | Licence | Skills kept | What it is for |
+|---|---|---|---|---|
+| github.com/Axect/skills | 83e0dfb | MIT | concept-explainer | lecture-style explanation: define before use, name the rule of every step, mark = / ≈ / ∼, worked example, misconceptions |
+| github.com/jiangweiqi001/theoretical-physics-teach | ac11fb3 | MIT | theoretical-physics-teach (SKILL.md and references only) | long derivations from the owner's sources with nothing skipped; a "code-theory bridge" from equations to code |
+| github.com/K-Dense-AI/scientific-agent-skills | 4c84072 | MIT | scientific-critical-thinking, uncertainty-and-units | judging evidence and claims; units and error bars |
+| github.com/K-Dense-AI/scientific-agents | 98c7fae | MIT | mathematical-physicist, applied-mathematician, computational-scientist | how such a specialist frames and checks a problem |
+
+Three instructions inside these files must NOT be followed here (they are harmless but reach outside the repository):
+- `concept-explainer/SKILL.md` step 10 archives its output to `~/Dropbox/ConceptExplainer/` automatically. Write explanations
+  into the repository's notes instead.
+- `scientific-critical-thinking/SKILL.md:69` offers optional figures through a paid outside service with an API key. Skip it.
+- `uncertainty-and-units/SKILL.md:49` installs Python packages. Not needed; if ever wanted, on Kaggle only.
+Their scripts import numpy, scipy, matplotlib, pint, uncertainties and the standard library; no network, no subprocess, no
+eval, no file deletion. Nothing was run.
+
+Teaching material found but not a skill (read as sources): Jiang et al. 2016, "The Material Point Method for Simulating Continuum
+Materials" (SIGGRAPH course notes); Lu 2019, "Material point method, an almost complete walkthrough" (Berkeley CS284B);
+Yue et al. 2015, "Continuum Foam".
