@@ -712,3 +712,23 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
   (0.75 mm bins). Marks as fixed in the handoff (2 Dec): M-a resid < 1e-9 J every step; M-b K at 1.5 mm within 20 % of 0.61 mJ
   (heat unpaid) or of 1.35 mJ (bulk noise, paid), in between stop and report; M-c top-band share of W_pl(R3) - W_pl(R2):
   > 60 % refutes the weights candidate, < 30 % supports it; M-d K_add and K_remove raw.
+- Step B results (GPU v9, 2 Dec ~22:30 CET, notes/spill/step4/stepB/audit_0004_{B,Q}_R{1,2,3}/). R1 = 3 mm, R2 = 3 mm half dt,
+  R3 = 1.5 mm; B = default weights, Q = evp_quad. Window 0.2-1.0 s, mJ:
+  | run | loss | W_pl | heat/loss | K | K_add | K_remove | I | II | III | IV | P2G+G2P | grav+proj | excess = heat - loss |
+  | B_R1 | 1.299 | 0.871 | 1.131 | 0.277 | -2.313 | 2.590 | -0.007 | -0.036 | 0.559 | 0.063 | -0.503 | 0.088 | 0.170 |
+  | B_R2 | 1.099 | 0.838 | 1.148 | 0.614 | -1.512 | 2.126 | -0.008 | -0.019 | 0.209 | 0.024 | -0.341 | 0.285 | 0.162 |
+  | B_R3 | 1.260 | 1.581 | 1.515 | 0.434 | -3.576 | 4.009 | -0.010 | -0.037 | 1.071 | 0.112 | -0.087 | -0.401 | 0.648 |
+  | Q_R1 | 1.297 | 0.886 | 1.061 | 0.510 | | | -0.039 | -0.074 | 0.431 | 0.040 | -0.541 | 0.253 | 0.079 |
+  | Q_R2 | 1.093 | 0.843 | 1.079 | 0.712 | | | -0.031 | -0.039 | 0.163 | 0.019 | -0.364 | 0.324 | 0.086 |
+  | Q_R3 | 1.278 | 1.540 | 1.470 | 0.806 | | | -0.036 | -0.072 | 0.761 | 0.064 | -0.070 | -0.053 | 0.600 |
+  Marks: M-a PASS (identity residual <= 8.7e-13 J per step, all six runs). M-b: K at 1.5 mm = 0.434 mJ, outside 20 % of both
+  0.61 and 1.35: STOP AND REPORT (fixed rule). M-c: top-band share of W_pl(R3) - W_pl(R2) = 0.029 / 0.743 = 4 % (< 30 %: "supports",
+  by the mark as written); wall strip 53 %, interior 43 %. M-d: raw above.
+  Histograms (0.75 mm bins): at 1.5 mm, 0.32 mJ is booked in the first 0.75 mm from the wall (3 mm: 0.03) and 0.32 mJ at or above
+  the local surface (3 mm: 0.10); everywhere else W_pl per bin is x1.4-1.6 the 3 mm value.
+  Inference (mine, from the table): excess = (III + grav+proj) + IV + transfer + small. III + grav+proj is 0.65 / 0.49 / 0.67 mJ
+  (R1/R2/R3), nearly grid-independent and positive. For a projection that is orthogonal in the kinetic-energy metric (face mass M_f),
+  III + grav+proj = -dt^2 |F_sol|^2 / 2 - |Q u0|^2 / 2 <= 0 (derivation in the chat report). So the pressure step is not orthogonal in
+  the M_f metric (its weights are th rho / rho_f, not M_f), and the kick + projection pair creates energy. At 3 mm the transfer's
+  numerical loss (-0.50 / -0.34 mJ) hides it; at 1.5 mm that loss is only -0.09 mJ, so the books fail. The stress weights are not
+  the cause: evp_quad changes W_pl by 3 % at 1.5 mm.
