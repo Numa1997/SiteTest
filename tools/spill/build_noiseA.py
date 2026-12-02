@@ -2,6 +2,7 @@
 at a pinned commit and checked byte-identical to git. Usage: python3 tools/spill/build_noiseA.py OUT.py COMMIT SUBRUN [SCRIPT]"""
 import base64, subprocess, sys, zlib
 out, C, sub = sys.argv[1], sys.argv[2], sys.argv[3]; script = sys.argv[4] if len(sys.argv) > 4 else "tools/spill/step4_noiseA.py"
+extra = dict(kv.split("=", 1) for kv in sys.argv[5].split(";") if kv) if len(sys.argv) > 5 else {}   # more env, "K=V;K=V"
 files = ["tools/fig12/kaggle/stout_jax.py", script]
 raw = {p: subprocess.check_output(["git", "show", f"{C}:{p}"]) for p in files}
 emb = {p: base64.b64encode(zlib.compress(b, 9)).decode() for p, b in raw.items()}
@@ -13,7 +14,7 @@ ROOT = "/kaggle/working/repo"
 for p, b in FILES.items():
     fp = os.path.join(ROOT, p); os.makedirs(os.path.dirname(fp), exist_ok=True)
     d = zlib.decompress(base64.b64decode(b)); open(fp, "wb").write(d); print(p, len(d), hashlib.sha256(d).hexdigest(), flush=True)
-env = dict(os.environ, SUBRUN="{sub}", JAX_PLATFORMS="cpu")
+env = dict(os.environ, SUBRUN="{sub}", JAX_PLATFORMS="cpu"); env.update({extra!r})
 print("RUN", "{script}", time.strftime("%H:%M:%S", time.gmtime()), "UTC", flush=True)
 pr = subprocess.Popen([sys.executable, os.path.join(ROOT, "{script}"), "/kaggle/working"], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 for line in pr.stdout: print(line, end="", flush=True)
