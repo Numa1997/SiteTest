@@ -23,10 +23,10 @@ The user's first request in this chat (2 December 2026): a working MP4 that show
 - The MP4 is rendered in the scratchpad, not in the repository (size).
 
 ## Left
-- Derivation and Wolfram check (`tools/fig13/ratio_study_check.wl`), run plan with the measured 2.58e8 steps/s.
-- `tools/fig13/kaggle_ratio_study.py` (generalised kernel, t* as second output), Kaggle runs.
-- Divergence-time maps, fractal measures, page section, note section, docs, inventory.
-- Nothing merged or deployed until the user has seen it (handoff stop overrides the standing merge rule for this work).
+- Nothing for prompt B here: the ratio study (derivation, Wolfram check, mu/lambda maps, sliders, note section) belongs to the
+  parent session (its state file: state-prompt-b.md). This session now works on prompt A, the divergence-time fractal, on the
+  branch fig13-fractal-time (state: notes/fig13/fractal-time/state.md there). The Kaggle run of kaggle_ratio_study.py started
+  2 December 2026, 23:09 Berlin, computes t* for equal rods; prompt A uses its parting-time arrays.
 
 ## Rules (from CLAUDE.md, AGENTS.md and the handoff)
 - Do not touch `tools/fig13/gift/`, `notes/fig13/handoff-film-rework.md`, `notes/fig13/cowork-state.md`; never merge `fig13-study-bundle`.
