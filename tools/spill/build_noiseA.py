@@ -20,7 +20,7 @@ for line in pr.stdout: print(line, end="", flush=True)
 rc = pr.wait(); subprocess.run(["rm", "-rf", ROOT]); print("end rc", rc, flush=True)
 if rc: raise SystemExit(rc)
 '''
-back = eval(src.split("FILES = ", 1)[1].split("\\nROOT =")[0])
+back = eval(src.split("FILES = ", 1)[1].split("\nROOT =")[0])
 for p in files:
     assert zlib.decompress(base64.b64decode(back[p])) == raw[p], p
     print(p, "byte-identical", len(raw[p]))
