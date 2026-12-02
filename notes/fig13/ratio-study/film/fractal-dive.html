@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Into the fractal border</title>
+<!-- Explainer film (1080 x 1920, 30 frames a second), built from the explainer-film template.
+     A continuous dive through the stored chaos maps of Fig. 13: the whole sheet (6.67 s watch), the eye (26.67 s),
+     and the six nested zooms of tools/fig13/kaggle_fractal.py (26.67 s, each about 8 times closer).
+     Nothing is computed about the pendulum here: every picture was computed once on Kaggle (float64, RK4, twin 1e-4 rad).
+     Put the eight pictures in img/ and the three fonts in fonts/ beside this page (make_stage.sh does it), serve that folder over HTTP. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(fonts/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(fonts/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(fonts/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:25px; line-height:1.55; color:var(--ink2); white-space:pre; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">Into the fractal border</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+</div>
+<script>
+'use strict';
+// ====================================================================== helpers (template)
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', MUTED = '#b9a59b', ACC = '#e2a2aa', DARK = '#140d10', GOLD = '#ffd27a';
+const FPS = 30, W = 1024;
+
+// ====================================================================== the scenes
+const SC = [
+    ['sheet', 11, '1 · THE SHEET', 'Every point is one strike', 'The pendulum hangs still and is struck once. Across is the strike p₁ on the upper rod, up is the strike p₂ on the lower rod.'],
+    ['bright', 10, '2 · BRIGHT AND DARK', 'Bright means the twins parted', 'Each strike has a twin whose upper rod starts 0.0001 rad turned. Where the two soon move apart the point is bright; where they stay together it is dark.'],
+    ['watch', 11, '3 · WATCH LONGER', 'Four times longer, far more chaos', 'Inside the gold frame each strike is watched 26.67 s instead of 6.67 s. Many strikes that looked calm part later.'],
+    ['z0', 9, '4 · ZOOM 1', 'A piece of the border', 'Bright bands of chaos lie between dark tongues of regular motion.'],
+    ['z1', 9, '5 · ZOOM 2 · 8 × CLOSER', 'Tongues made of tongues', 'The edge of a tongue is not a clean line: it is made of thinner tongues.'],
+    ['z2', 9, '6 · ZOOM 3 · 64 × CLOSER', 'And again', 'The thinner tongues have thinner tongues along their own edges.'],
+    ['z3', 9, '7 · ZOOM 4 · 512 × CLOSER', 'Stripes inside stripes', 'Still stripes inside stripes, and still about half of the picture is chaotic.'],
+    ['z4', 9, '8 · ZOOM 5 · 4,096 × CLOSER', 'Closer than a hand can strike', 'The picture is now 0.002 kg·m²/s wide: two strikes no hand could tell apart.'],
+    ['z5', 10, '9 · ZOOM 6 · 32,768 × CLOSER', 'The deepest picture', 'It is 291,271 times closer than the whole sheet, and dark and bright are still mixed about half and half.'],
+    ['why', 11, '10 · WHY A FRACTAL', 'Equally ragged at every scale', 'A coastline straightens when you look closer. This border does not: its chaotic share stays near half at every zoom.'],
+    ['doubt', 11, '11 · WHAT IT COSTS', 'Knowing better barely helps', 'Know the strike twice as well, and the share of strikes you still cannot call falls only 1.37 times, not 2.'],
+    ['back', 12, '12 · BACK OUT', 'All of it was inside this', 'Every picture of the dive lies inside the bright cross of the first sheet.'],
+];
+
+// ====================================================================== the clock (template)
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+
+// ====================================================================== the stored pictures (kaggle_fractal.py, 26 November 2026)
+// c: centre (p1, p2) in kg·m²/s; hx, hy: half-width and half-height; watch: seconds; share: stored chaotic share (v > 0.5), %
+const SHEET_H = 20, ZW = [8, 1, 1 / 8, 1 / 64, 1 / 512, 1 / 4096];
+const ZC = [[2.046805, 3.987946], [5.440555, 2.019196], [5.420502917, 2.04028975], [5.404650052, 2.027496781], [5.405337715, 2.027240434], [5.405156135, 2.027106665]];
+const ZS = [47, 51, 48, 49, 47, 46];
+const KEYS = [
+    { src: 'chaos-sheet-fine.webp', c: [0, 0], hx: SHEET_H * 16 / 9, hy: SHEET_H, watch: 6.67, share: 5.5, name: 'the whole sheet' },
+    { src: 'chaos-eye-fine.webp', c: [0, 0], hx: 14.4, hy: 8.1, watch: 26.67, share: 37, name: 'the eye' },
+    ...ZW.map((w, i) => ({ src: `chaos-zoom${i}.webp`, c: ZC[i], hx: w / 2, hy: w / 2 * 9 / 16, watch: 26.67, share: ZS[i], name: `zoom ${i + 1}` })),
+];
+const NK = KEYS.length;                                  // 8 pictures, depth runs 0 .. 7
+const IMGDIR = 'img/';                                    // copies of public/images/fig13/*.webp, see notes/fig13/ratio-study/film/README.md
+
+// ====================================================================== the camera: a depth d in [0, 7]; between two pictures a pure zoom about a fixed point
+function depth(f) {
+    let d = ramp('watch', f, 3.2, 5.5);
+    for (let k = 0; k < 6; k++) d += ramp('z' + k, f, 0.2, 5);
+    return d * (1 - ramp('back', f, 0.8, 9.5));
+}
+function view(d) {                                         // centre and half-size of the square view at depth d
+    const k = Math.min(NK - 2, Math.floor(d)), u = d - k, A = KEYS[k], B = KEYS[k + 1];
+    const h = Math.exp(lerp(Math.log(A.hy), Math.log(B.hy), u));
+    const w = (A.hy - h) / (A.hy - B.hy);                 // linear in h: the view is A shrunk toward B about one fixed point
+    return { c: [lerp(A.c[0], B.c[0], w), lerp(A.c[1], B.c[1], w)], h, k, u };
+}
+
+// ====================================================================== drawing
+let V, S;
+const scr = (x, y) => [W / 2 + S * (x - V.c[0]), W / 2 - S * (y - V.c[1])];
+function picture(g, K, alpha) {
+    if (alpha <= 0.003) return; const img = K.img;
+    const a = scr(K.c[0] - K.hx, K.c[1] + K.hy), b = scr(K.c[0] + K.hx, K.c[1] - K.hy);
+    g.save(); g.globalAlpha = alpha; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.drawImage(img, a[0], a[1], b[0] - a[0], b[1] - a[1]); g.restore();
+}
+function frameRect(g, K, alpha) {
+    if (alpha <= 0.01) return; const a = scr(K.c[0] - K.hx, K.c[1] + K.hy), b = scr(K.c[0] + K.hx, K.c[1] - K.hy);
+    g.save(); g.globalAlpha = alpha; g.strokeStyle = GOLD; g.lineWidth = 3; g.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); g.restore();
+}
+function label(g, txt, x, y, col, size, align) {
+    size = size || 24; g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 12, W - w - 12); y = clamp(y, size + 6, W - 14);
+    g.textAlign = 'left'; g.fillStyle = 'rgba(20,13,16,.78)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y);
+}
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+// how strongly the finer picture k+1 is shown at depth d; the eye fades in first, on its own, in scene 3
+function alphaNext(f, d, k) {
+    let a = ease((d - k) / 0.35);
+    if (k === 0) a = f < ST.back[0] ? Math.max(a, ramp('watch', f, 0.8, 2.2)) : ease((d - 0.8) / 0.2);   // on the way out the eye fades as soon as its edges come into view
+    return a;
+}
+function gate(f) { return ramp('bright', f, 5, 1.5) * (1 - ramp('why', f, 0, 1)); }
+
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, W);
+    const d = depth(f); V = view(d); S = W / (2 * V.h);
+    g.save(); g.beginPath(); g.rect(0, 0, W, W); g.clip();
+    const k = V.k;
+    picture(g, KEYS[k], 1);
+    const an = alphaNext(f, d, k); picture(g, KEYS[k + 1], an);
+    // the gold frame shows where the next picture is, while the camera rests
+    const kr = Math.round(d), rest = clamp(1 - Math.abs(d - kr) / 0.12, 0, 1);
+    if (kr + 1 < NK) frameRect(g, KEYS[kr + 1], rest * gate(f));
+    // the axes' names, only on the first sheet
+    const ax = ramp('sheet', f, 1, 1.5) * (1 - ramp('watch', f, 3, 1.5));
+    if (ax > 0.01) {
+        g.save(); g.globalAlpha = ax * 0.8; g.strokeStyle = INK; g.lineWidth = 1.5; g.setLineDash([6, 8]);
+        let a = scr(-40, 0), b = scr(40, 0); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); a = scr(0, -25); b = scr(0, 25); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.restore();
+        g.globalAlpha = ax; let q = scr(17, 0); label(g, 'p₁ (upper rod) →', q[0], q[1] + 44, INK, 24); q = scr(0, 17.5); label(g, 'p₂ (lower rod) ↑', q[0] + 14, q[1], INK, 24); g.globalAlpha = 1;
+    }
+    // the meaning of bright and dark, scene 2
+    const bl = ramp('bright', f, 1.5, 1.2) * (1 - ramp('watch', f, 0, 1));
+    if (bl > 0.01) { g.globalAlpha = bl; label(g, 'bright: the twins part', 40, 70, '#fff0e2', 26); label(g, 'dark: they stay together', 40, 112, MUTED, 26); g.globalAlpha = 1; }
+    // a scale bar: one tenth of the view, in kg·m²/s
+    const bar = niceBar(2 * V.h / 5), px = bar * S;
+    g.save(); g.fillStyle = 'rgba(20,13,16,.78)'; g.fillRect(W - px - 60, W - 74, px + 44, 56); g.fillStyle = INK; g.fillRect(W - px - 38, W - 34, px, 4); g.restore();
+    label(g, fmtLen(bar), W - px / 2 - 38, W - 46, INK, 20, 'center');
+    g.restore();
+    captions(f); readout(f, d);
+}
+function niceBar(x) { const p = Math.pow(10, Math.floor(Math.log10(x))), m = x / p; return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * p; }
+function fmtLen(x) { return (x >= 1 ? x.toFixed(0) : x.toPrecision(1).replace(/e-(\d+)/, (s, e) => '×10⁻' + e)) + ' kg·m²/s'; }
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+function readout(f, d) {
+    const dec = Math.max(2, Math.ceil(-Math.log10(V.h)) + 2), mag = SHEET_H / V.h;
+    const K = KEYS[alphaNext(f, d, V.k) > 0.5 ? V.k + 1 : V.k];
+    const fx = v => (Math.abs(v) < 0.5 * Math.pow(10, -dec) ? 0 : v).toFixed(dec);
+    let t = `centre  p₁ = ${fx(V.c[0])}   p₂ = ${fx(V.c[1])}  kg·m²/s\n`;
+    t += `${mag < 10 ? mag.toFixed(2) : Math.round(mag).toLocaleString('en-US')} × closer than the sheet\n`;
+    t += `picture: ${K.name} · watched ${K.watch} s · ${K.share} % chaotic`;
+    if (f >= ST.why[0] && f < ST.back[0]) t = `chaotic share, zooms 1–6:  ${ZS.join(', ')} %\nuncertainty exponent 0.45 → border dimension ≈ 1.55\n2^0.45 = ${Math.pow(2, 0.45).toFixed(2)}: twice the precision, 1.37 × fewer doubtful strikes`;
+    if ($('read').textContent !== t) $('read').textContent = t;
+}
+
+// ====================================================================== the film proves its own numbers
+function inside(A, B) { return Math.abs(B.c[0] - A.c[0]) + B.hx <= A.hx + 1e-12 && Math.abs(B.c[1] - A.c[1]) + B.hy <= A.hy + 1e-12; }
+function pixelShare(K) {                                   // v > 0.5 <=> red channel above 122 on the ramp of render_fractal.py
+    const c = document.createElement('canvas'); c.width = K.img.width; c.height = K.img.height; const g = c.getContext('2d'); g.drawImage(K.img, 0, 0);
+    const a = g.getImageData(0, 0, c.width, c.height).data; let n = 0, opaque = 0;
+    for (let i = 0; i < a.length; i += 4) { if (a[i + 3] === 255) opaque++; if (a[i] > 122) n++; }
+    return { share: 100 * n / (a.length / 4), opaque: opaque / (a.length / 4) };
+}
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
+    for (let k = 0; k + 1 < NK; k++) add(`${KEYS[k + 1].name} lies inside ${KEYS[k].name}`, inside(KEYS[k], KEYS[k + 1]), 'nested');
+    const mag = SHEET_H / KEYS[NK - 1].hy; add('final magnification is 291,271', Math.round(mag) === 291271, mag.toFixed(1));
+    add('zoom-to-zoom factor is 8', ZW.every((w, i) => i === 0 || Math.abs(ZW[i - 1] / w - 8) < 1e-12), 8);
+    add('sheet watch = 16000 steps of 0.05/120 s', Math.abs(16000 * 0.05 / 120 - 6.6667) < 1e-3, (16000 * 0.05 / 120).toFixed(4));
+    KEYS.forEach(K => { const p = pixelShare(K); add(`${K.name}: picture drawn (all pixels opaque)`, p.opaque === 1, p.opaque); add(`${K.name}: chaotic share from pixels matches stored ${K.share} %`, Math.abs(p.share - K.share) < 1.5, p.share.toFixed(1) + ' %'); });
+    let worst = 0;
+    for (let f = 0; f < TOTAL; f++) { const v = view(depth(f)), K = KEYS[v.k]; worst = Math.max(worst, (Math.abs(v.c[0] - K.c[0]) + v.h) / K.hx, (Math.abs(v.c[1] - K.c[1]) + v.h) / K.hy); }
+    add('every frame: the view lies inside the picture under it (no edge shows)', worst <= 1 + 1e-9, worst.toFixed(6));
+    add('depth reaches the deepest picture', Math.abs(depth(ST.why[0]) - (NK - 1)) < 1e-9, depth(ST.why[0]));
+    add('depth returns to the sheet at the end', Math.abs(depth(TOTAL - 1)) < 1e-9, depth(TOTAL - 1));
+    add('2^0.45 = 1.37', Math.abs(Math.pow(2, 0.45) - 1.37) < 0.005, Math.pow(2, 0.45).toFixed(4));
+    SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    return out;
+}
+
+// ====================================================================== start-up (template)
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    await Promise.all(KEYS.map(K => { K.img = new Image(); K.img.src = IMGDIR + K.src; return K.img.decode(); }));
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>
