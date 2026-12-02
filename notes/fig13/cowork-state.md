@@ -120,3 +120,12 @@ what it means for the pendulum.
 - Writing: the user asked for the skills phyein-usul-physics-content, unslop and feynman-technique, two passes over everything,
   every complicated step taken apart, more depth.
 - Keep this file current, commit and push it at every step.
+
+## 2 December 2026, evening: films rebuilt one at a time (local only, nothing pushed)
+- The user rejected films A–D and their captions. New rule: one film at a time, sent as MP4, the user judges, then the next.
+  1920 x 1080 with text in the side columns; full sentences in a teaching voice; the mechanism, not "the eye" or "acts"; no air-hockey table.
+- Film 1, "One point of the map": tools/fig13/gift/film1.html (240 s, 10 scenes). Three strikes (gentle 3,0; middle 3.03,4.03; hard 20,0),
+  each with a twin 1e-4 rad off; the gap measured as the map does. Reason: gravity's torque difference −mg(l/2)cosθ·δ pulls back below the
+  horizontal, pushes apart above (τ = 0.26 s); the middle strike's lower rod lingers near upright 0.85 s and 0.57 s (gap ×4.5, ×29);
+  the hard strike passes the top 25 times, 0.07 s each, final gap 2.6e-4. Measurements: /home/claude/work/f1/*.py. All 11 page checks pass.
+- Work stays in the workspace; push only once the user approves the films and everything is verified.

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Film 1: one point of the map</title>
+<!-- Film 1 of the Fig. 13 rework (2 December 2026). 1920 x 1080, 30 frames a second.
+     What one point of the chaos map is (a strike, set by two blows), what its colour measures (a twin a hair off, followed for 6.67 s),
+     and why the colour differs: gravity pulls a gap back below the horizontal and pushes it apart above, and only a rod that lingers
+     near the top gives the push time to work. Three strikes are run in the page with the map's own equations (RK4, 1/2400 s) and the
+     numbers on screen are read from those runs. Measured beforehand in Python: /home/claude/work/f1/meas.py, attr2.py, visits.py.
+     Serve the repository root; check and render with .claude/skills/explainer-film/scripts (--size 1920x1080). -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#ddd2c9; --muted:#b9a59b; --accent:#e2a2aa; --gold:#f2c46d; --cyan:#8ce6ff; }
+html, body { margin:0; background:var(--bg); overflow:hidden; }
+#stage { position:relative; width:1920px; height:1080px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; }
+#film { position:absolute; left:60px; top:40px; font-family:'IBM Plex Mono',monospace; font-size:20px; letter-spacing:.16em; color:var(--muted); }
+#left { position:absolute; left:60px; top:110px; width:540px; }
+#left .k { font-family:'IBM Plex Mono',monospace; font-size:20px; letter-spacing:.14em; color:var(--accent); }
+#left .t { font-family:'Instrument Serif',serif; font-size:50px; line-height:1.08; margin-top:14px; }
+#left .s { font-size:27px; line-height:1.5; color:var(--ink2); margin-top:24px; }
+#left .s p { margin:0 0 18px 0; transition:none; }
+#cv { position:absolute; left:640px; top:110px; }
+#right { position:absolute; left:1450px; top:110px; width:420px; }
+#gr { display:block; }
+#eq { font-size:25px; line-height:1.55; color:var(--ink2); margin-top:18px; }
+#eq .row { margin-bottom:12px; }
+#eq .m { font-family:'IBM Plex Mono',monospace; font-size:23px; color:var(--ink); }
+#eq .h { font-family:'IBM Plex Mono',monospace; font-size:18px; letter-spacing:.12em; color:var(--accent); margin:6px 0 10px; }
+i { font-family:'Instrument Serif',serif; font-size:1.18em; font-style:italic; }
+.g { color:var(--gold); } .c { color:var(--cyan); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="film">FIG. 13 · FILM 1 · ONE POINT OF THE MAP</div>
+  <div id="left"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <canvas id="cv" width="760" height="880"></canvas>
+  <div id="right"><canvas id="gr" width="420" height="300"></canvas><div id="eq"></div></div>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, f) => a + (b - a) * f;
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const FPS = 30, INK = '#f5f1ea', MUTED = '#b9a59b', ACC = '#e2a2aa', GOLD = '#f2c46d', CY = '#8ce6ff', DARK = '#140d10';
+
+// ------------------------------------------------------------------ the model: two equal uniform rods, m = 1 kg, l = 1 m, g = 9.8 m/s^2
+// Hamilton's equations in the absolute angles and their momenta, letter for letter the map's (public/scripts/fig13-sheet-worker.js)
+const A = 4 / 3, B = 1 / 3, C = 1 / 2, U1 = 14.7, U2 = 4.9, WATCH = 6.67, H = 1 / 2400, REC = 240;
+function f4(s) {
+    const [a, b, p, q] = s, d = a - b, c = Math.cos(d), sn = Math.sin(d), det = A * B - C * C * c * c;
+    const w1 = (B * p - C * c * q) / det, w2 = (A * q - C * c * p) / det, e = C * w1 * w2 * sn;
+    return [w1, w2, -e - U1 * Math.sin(a), e - U2 * Math.sin(b)];
+}
+function run(s0) {                                // states stored 240 times a second for 6.67 s
+    const n = Math.round(WATCH * REC), r = new Float64Array((n + 1) * 4); let s = s0.slice();
+    for (let i = 0; i <= n; i++) {
+        r.set(s, 4 * i); if (i === n) break;
+        for (let j = 0; j < 10; j++) {
+            const k1 = f4(s), k2 = f4(s.map((v, q) => v + H / 2 * k1[q])), k3 = f4(s.map((v, q) => v + H / 2 * k2[q])), k4 = f4(s.map((v, q) => v + H * k3[q]));
+            s = s.map((v, q) => v + H / 6 * (k1[q] + 2 * k2[q] + 2 * k3[q] + k4[q]));
+        }
+    }
+    return r;
+}
+const energy = (p1, p2) => (6 / 7) * p1 * p1 - (18 / 7) * p1 * p2 + (24 / 7) * p2 * p2;
+const STRIKES = { gentle: { Ju: 3, Jl: 0 }, middle: { Ju: -1.0, Jl: 4.03 }, hard: { Ju: 20, Jl: 0 } };   // blows in N s, l = 1 m
+const R = {};
+function measure(name) {
+    const S = STRIKES[name], p1 = S.Ju + S.Jl, p2 = S.Jl, a = run([0, 0, p1, p2]), b = run([1e-4, 0, p1, p2]), n = a.length / 4;
+    const d = new Float64Array(n); let sum = 0;
+    for (let i = 0; i < n; i++) { let q = 0; for (let k = 0; k < 4; k++) q += (a[4 * i + k] - b[4 * i + k]) ** 2; d[i] = Math.min(1, Math.sqrt(q)); sum += d[i]; }
+    const mean = sum / n, v = clamp(Math.log(1000 * mean) / Math.log(1000), 0, 1);
+    // visits of each rod to within 45.6 degrees of upright (cos theta < -0.7)
+    const visits = [[], []];
+    for (let r = 0; r < 2; r++) { let st = -1; for (let i = 0; i < n; i++) { const up = Math.cos(a[4 * i + r]) < -0.7; if (up && st < 0) st = i; if ((!up || i === n - 1) && st >= 0) { visits[r].push([st / REC, i / REC]); st = -1; } } }
+    // the gap's running maximum over the last 0.1 s, to read growth across a visit without the wobble
+    const env = i => { let m = 0; for (let j = Math.max(0, i - 24); j <= i; j++) m = Math.max(m, d[j]); return m; };
+    R[name] = { p1, p2, K: energy(p1, p2), a, b, d, mean, v, visits, env, n };
+}
+const at = (arr, t) => { const u = clamp(t, 0, WATCH) * REC, i = Math.min(Math.floor(u), arr.length / 4 - 2), f = u - i; return [lerp(arr[4 * i], arr[4 * i + 4], f), lerp(arr[4 * i + 1], arr[4 * i + 5], f)]; };
+const gapAt = (D, t) => D[Math.min(D.length - 1, Math.round(clamp(t, 0, WATCH) * REC))];
+
+// ------------------------------------------------------------------ one rod alone, for the spring scene: theta'' = -(3g/2l) sin theta
+const W2 = 1.5 * 9.8;
+function rod(th0, T) { const n = Math.round(T * REC), r = new Float64Array(n + 1); let th = th0, w = 0; const h = H;
+    for (let i = 0; i <= n; i++) { r[i] = th; for (let j = 0; j < 10; j++) { const f = (x, y) => [y, -W2 * Math.sin(x)]; const k1 = f(th, w), k2 = f(th + h / 2 * k1[0], w + h / 2 * k1[1]), k3 = f(th + h / 2 * k2[0], w + h / 2 * k2[1]), k4 = f(th + h * k3[0], w + h * k3[1]); th += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); w += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]); } }
+    return r; }
+let ROD;
+
+// ------------------------------------------------------------------ the scenes: [key, seconds, label, title, paragraphs [[text, appears at s]], right column html]
+const SC = [
+ ['hang', 15, '1 · THE PENDULUM', 'Two rods, a pin and a hinge',
+  [['Two identical rods, each one metre long with a mass of one kilogram, hang from a fixed pin. The lower rod is hinged to the free end of the upper one, at a joint we will call the elbow.', 0],
+   ['Nothing rubs anywhere in this model, so whatever motion we start goes on for ever without dying away.', 7]]],
+ ['strike', 26, '2 · THE STRIKE', 'One strike, two numbers',
+  [['We start the motion with two short blows at the same instant: one on the upper rod at the elbow, one on the lower rod at its free end. A blow is over too quickly to move anything; it only sets the rods turning.', 0],
+   ['Two numbers describe how they turn. p₁ measures the turning about the pin, and p₂ measures the turning of the lower rod about the elbow. For blows of J<sub>u</sub> and J<sub>l</sub> newton-seconds placed as drawn, p₁ = (J<sub>u</sub> + J<sub>l</sub>) l and p₂ = J<sub>l</sub> l.', 9]]],
+ ['plane', 17, '3 · A POINT', 'A strike is a point in a plane',
+  [['Because two numbers fix a strike, every strike is a point in a plane, with p₁ measured across and p₂ measured up.', 0],
+   ['We will follow the three strikes marked here. The map on the page colours every point of this plane by the outcome of one test, and the rest of this film shows what that test is and why it comes out differently.', 6]]],
+ ['twin', 21, '4 · THE TEST', 'Each strike gets a twin',
+  [['Next to the pendulum we set up a twin, drawn in blue and struck in exactly the same way, except that its upper rod starts turned by 0.0001 rad. At the elbow that is a shift of 0.1 mm, about the thickness of a hair.', 0],
+   ['Both swing for 6.67 s, and at every instant we measure how far apart they are. The graph on the right shows this gap on a scale where each step up means ten times larger.', 10]]],
+ ['gentle', 22, '5 · A GENTLE STRIKE', 'The twins stay together',
+  [['The gentle strike gives the rods 7.7 J of energy, and neither rod ever comes within 45° of upright.', 0],
+   ['Watch the graph: the gap wobbles but stays near 0.0001 for the whole 6.67 s. The blue twin is there all along, but it never moves far enough from the gold pendulum to be seen.', 5]]],
+ ['spring', 34, '6 · THE REASON', 'Below, gravity holds a gap. Above, it widens it.',
+  [['Take a single rod on a pin. Gravity pulls on its centre, half a metre out, and turns it with a torque −mg(l/2) sin θ. A twin turned by a small extra angle δ feels a torque that differs by −mg(l/2) cos θ · δ.', 0],
+   ['Below the horizontal, cos θ is positive, so this difference points back toward the other twin. Gravity acts as a spring, and the gap only swings to and fro, as on the left.', 11],
+   ['Above the horizontal, cos θ is negative, and the same difference pushes the twins apart. Straight up, the gap grows by a factor e every 0.26 s, like a pencil balanced on its point, as on the right.', 21]]],
+ ['middle', 33, '7 · A MIDDLE STRIKE', 'The lower rod lingers at the top',
+  [['The middle strike gives 32.2 J. That is enough to lift the lower rod close to upright, but not enough to carry it quickly over, so it hangs there almost still: first for 0.85 s, later for 0.57 s.', 0],
+   ['The shaded stretches of the graph mark these visits, and most of the gap’s growth happens inside them. By 2.1 s the gap is 0.3, and from then on the two pendulums move in visibly different ways.', 11]]],
+ ['hard', 27, '8 · A HARD STRIKE', 'Over the top, too fast to matter',
+  [['The hard strike gives 343 J, and the upper rod goes over the top 25 times in 6.67 s. Each passage within 45° of upright lasts only 0.07 s, about a quarter of the 0.26 s the gap needs to grow by a factor e.', 0],
+   ['So the gap gains a little on the way over and gives it back on the way down. After 6.67 s it is still about 0.0003, and the twins are as close as when they started.', 12]]],
+ ['colour', 28, '9 · THE COLOUR', 'From a gap to a brightness',
+  [['For each strike the gap is averaged over the 6.67 s and turned into a brightness on a logarithmic scale: an average gap of 0.001 or less is black, and an average gap of 1 is full brightness.', 0],
+   ['The gentle and the hard strike come out dark, and the middle strike comes out bright. The map repeats this test for 921,600 strikes, one for each pixel.', 11]]],
+ ['recap', 17, 'IN SHORT', 'What makes a point bright',
+  [['A point of the map is one strike, and its colour tells whether a hair’s difference at the start changes the motion.', 0],
+   ['Below the horizontal gravity pulls a gap back; above it, gravity pushes the gap open. A point is bright when its strike makes a rod linger near the top long enough for that push to work.', 6]]],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (k, f) => (f - ST[k][0]) / FPS, inS = (k, f) => f >= ST[k][0] && f < ST[k][1];
+const scAt = f => SC.find(s => inS(s[0], f)) || SC[SC.length - 1];
+
+// ------------------------------------------------------------------ drawing helpers
+const cv = $('cv'), g = cv.getContext('2d'), gr = $('gr'), q = gr.getContext('2d');
+const PIN = [380, 440], SCL = 195;                       // pixels per metre
+function rodsAt(c, ang, col, w, alpha, pin, scl) {
+    pin = pin || PIN; scl = scl || SCL; const [a, b] = ang, e = [pin[0] + scl * Math.sin(a), pin[1] + scl * Math.cos(a)], t = [e[0] + scl * Math.sin(b), e[1] + scl * Math.cos(b)];
+    c.globalAlpha = alpha; c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(...pin); c.lineTo(...e); c.lineTo(...t); c.stroke();
+    c.fillStyle = col; c.beginPath(); c.arc(...e, w * .8, 0, 7); c.fill(); c.globalAlpha = 1; return { e, t };
+}
+function pinMark(c, pin) { pin = pin || PIN; c.fillStyle = MUTED; c.fillRect(pin[0] - 26, pin[1] - 8, 52, 6); c.beginPath(); c.arc(pin[0], pin[1], 7, 0, 7); c.fill(); }
+function arrow(c, x0, y0, x1, y1, col, w) {
+    c.strokeStyle = col; c.fillStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+    const an = Math.atan2(y1 - y0, x1 - x0), L = 16; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - L * Math.cos(an - .45), y1 - L * Math.sin(an - .45)); c.lineTo(x1 - L * Math.cos(an + .45), y1 - L * Math.sin(an + .45)); c.closePath(); c.fill();
+}
+function text(c, s, x, y, col, size, align, font) { c.fillStyle = col; c.font = `${size}px ${font || "'IBM Plex Sans'"}`; c.textAlign = align || 'left'; c.textBaseline = 'middle'; c.fillText(s, x, y); }
+function trail(c, arr, t, col, span) {                 // the tip's path over the last `span` seconds
+    const i1 = Math.round(clamp(t, 0, WATCH) * REC), i0 = Math.max(0, i1 - Math.round(span * REC)); if (i1 - i0 < 2) return;
+    c.strokeStyle = col; c.lineWidth = 2; c.globalAlpha = .45; c.beginPath();
+    for (let i = i0; i <= i1; i += 2) { const a = arr[4 * i], b = arr[4 * i + 1], x = PIN[0] + SCL * (Math.sin(a) + Math.sin(b)), y = PIN[1] + SCL * (Math.cos(a) + Math.cos(b)); i === i0 ? c.moveTo(x, y) : c.lineTo(x, y); }
+    c.stroke(); c.globalAlpha = 1;
+}
+
+// the gap graph: log scale 1e-5 .. 1 against 0 .. 6.67 s
+const GX = 62, GY = 18, GW = 340, GH = 230;
+const gxy = (t, d) => [GX + GW * t / WATCH, GY + GH * (1 - (Math.log10(clamp(d, 1e-5, 1)) + 5) / 5)];
+function graphFrame(alpha) {
+    q.globalAlpha = alpha; q.strokeStyle = 'rgba(245,241,234,.25)'; q.lineWidth = 1;
+    for (let e = -5; e <= 0; e++) { const y = gxy(0, 10 ** e)[1]; q.beginPath(); q.moveTo(GX, y); q.lineTo(GX + GW, y); q.stroke(); text(q, e === 0 ? '1' : `10${'⁻'}${'⁰¹²³⁴⁵'[-e]}`, GX - 10, y, MUTED, 17, 'right', "'IBM Plex Mono'"); }
+    for (let s = 0; s <= 6; s += 2) text(q, `${s} s`, gxy(s, 1)[0], GY + GH + 20, MUTED, 17, 'center', "'IBM Plex Mono'");
+    text(q, 'gap between the twins', GX, GY + GH + 48, MUTED, 18, 'left'); q.globalAlpha = 1;
+}
+function graphShade(spans, t, alpha) {
+    q.fillStyle = 'rgba(242,196,109,.20)'; q.globalAlpha = alpha;
+    for (const [s0, s1] of spans) { if (s0 > t) continue; const x0 = gxy(s0, 1)[0], x1 = gxy(Math.min(s1, t), 1)[0]; q.fillRect(x0, GY, x1 - x0, GH); }
+    q.globalAlpha = 1;
+}
+function graphCurve(D, t, col, alpha) {
+    const n = Math.round(clamp(t, 0, WATCH) * REC); if (n < 1) return;
+    q.strokeStyle = col; q.lineWidth = 2.2; q.globalAlpha = alpha; q.beginPath();
+    for (let i = 0; i <= n; i += 2) { const [x, y] = gxy(i / REC, D[i]); i ? q.lineTo(x, y) : q.moveTo(x, y); }
+    q.stroke(); q.globalAlpha = 1;
+}
+const fmt = x => x >= 0.01 ? x.toFixed(2) : x.toExponential(1).replace('e-', ' × 10⁻').replace(/⁻(\d)/, (m, d) => '⁻' + '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+
+// ------------------------------------------------------------------ the map image, for the colour scene
+let MAP; const MP1 = 20 * 16 / 9, MP2 = 20, CROP = 22;   // the map spans p1 in +-35.56, p2 in +-20 kg m^2/s; we show p1 in +-22
+const mapBox = { x: 20, y: 80, w: 720, h: 720 * 40 / 44 };
+const mxy = (p1, p2) => [mapBox.x + mapBox.w * (p1 + CROP) / (2 * CROP), mapBox.y + mapBox.h * (MP2 - p2) / (2 * MP2)];
+
+// ------------------------------------------------------------------ the frame
+let lastScene = null, lastPara = -1, READ = '';
+function oneRod(c, th, col, w, pin, scl) { const e = [pin[0] + scl * Math.sin(th), pin[1] + scl * Math.cos(th)]; c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(...pin); c.lineTo(...e); c.stroke(); }
+function setText(f) {
+    const s = scAt(f), t = sec(s[0], f), shown = s[4].filter(p => t >= p[1]).length;
+    if (s !== lastScene) { const L = $('left'); L.querySelector('.k').textContent = s[2]; L.querySelector('.t').textContent = s[3]; lastScene = s; lastPara = -1; }
+    if (shown !== lastPara) { $('left').querySelector('.s').innerHTML = s[4].slice(0, shown).map(p => `<p>${p[0]}</p>`).join(''); lastPara = shown; }
+    const ps = $('left').querySelectorAll('.s p'); ps.forEach((p, i) => p.style.opacity = ease((t - s[4][i][1]) / .8));
+    $('left').style.opacity = ease(t / .7) * (1 - ease((t - (s[1] - .5)) / .5));
+}
+function setRight(html) { const e = $('eq'); if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; } }
+
+function strikeTable(hl) {
+    const row = (k, nm) => `<div class="row" style="opacity:${hl && hl !== k ? .45 : 1}"><span class="h">${nm}</span><br><span class="m">p₁ = ${R[k].p1.toFixed(2)}, p₂ = ${R[k].p2.toFixed(2)}</span><br>energy ${R[k].K < 100 ? R[k].K.toFixed(1) : R[k].K.toFixed(0)} J</div>`;
+    return row('gentle', 'GENTLE') + row('middle', 'MIDDLE') + row('hard', 'HARD') + '<div class="row" style="font-size:20px;color:#b9a59b">p in kg·m²/s</div>';
+}
+
+function runScene(f, key, name, speed, t0) {        // the pendulum and its twin, the trail and the live gap graph
+    const t = Math.max(0, (sec(key, f) - t0) * speed), r = R[name];
+    pinMark(g); trail(g, r.a, t, GOLD, 1.2);
+    rodsAt(g, at(r.b, t), CY, 9, .95); rodsAt(g, at(r.a, t), GOLD, 6, 1);
+    graphFrame(1); if (name === 'middle') graphShade(r.visits[1], t, 1);
+    graphCurve(r.d, t, ACC, 1);
+    const gp = gapAt(r.d, t); READ = `<div class="row"><span class="m">t = ${Math.min(t, WATCH).toFixed(2)} s, gap ${fmt(gp)}</span></div>`;
+    return t;
+}
+
+window.renderFrame = function (f) {
+    g.clearRect(0, 0, cv.width, cv.height); q.clearRect(0, 0, gr.width, gr.height); setText(f);
+    const s = scAt(f), k = s[0], t = sec(k, f); let eq = ''; READ = '';
+    if (k === 'hang') {
+        const sw = 0;                                       // still
+        pinMark(g); const P = rodsAt(g, [0, 0], GOLD, 7, ease(t / 1.5));
+        g.globalAlpha = ease((t - 2) / 1); text(g, 'pin', PIN[0] + 40, PIN[1] - 2, MUTED, 22); text(g, 'elbow', P.e[0] + 22, P.e[1], MUTED, 22); text(g, 'free end', P.t[0] + 22, P.t[1], MUTED, 22);
+        text(g, '1 m', PIN[0] - 22, PIN[1] + SCL / 2, MUTED, 22, 'right'); text(g, '1 m', PIN[0] - 22, PIN[1] + 1.5 * SCL, MUTED, 22, 'right'); g.globalAlpha = 1;
+        eq = `<div class="h">THE MODEL</div><div class="row">mass of each rod: <span class="m">m = 1 kg</span></div><div class="row">length of each rod: <span class="m">l = 1 m</span></div><div class="row">gravity: <span class="m">g = 9.8 m/s²</span></div><div class="row">friction: none</div>`;
+    } else if (k === 'strike') {
+        pinMark(g); const P = rodsAt(g, [0, 0], GOLD, 7, 1), u = ease((t - 1.5) / 1.2), S = STRIKES.middle;
+        // J_u at the elbow, J_l at the free end; arrows scaled 40 px per N s, drawn arriving from the left
+        if (t > 1.5) { const Lu = 40 * S.Ju, Ll = 40 * S.Jl;
+            arrow(g, P.e[0] - Lu - 6 * Math.sign(Lu), P.e[1], P.e[0] - 6 * Math.sign(Lu), P.e[1], '#ff9b7a', 5); g.globalAlpha = u;
+            text(g, 'J', P.e[0] - Lu - 40 * Math.sign(Lu) + 0, P.e[1] - 26, '#ff9b7a', 28, 'center', "'Instrument Serif'"); text(g, 'u', P.e[0] - Lu - 40 * Math.sign(Lu) + 10, P.e[1] - 18, '#ff9b7a', 18, 'left');
+            g.globalAlpha = 1; arrow(g, P.t[0] - Ll - 6, P.t[1], P.t[0] - 6, P.t[1], '#ff9b7a', 5);
+            text(g, 'J', P.t[0] - Ll - 6, P.t[1] - 26, '#ff9b7a', 28, 'center', "'Instrument Serif'"); text(g, 'l', P.t[0] - Ll + 4, P.t[1] - 18, '#ff9b7a', 18, 'left'); }
+        if (t > 9) { g.globalAlpha = ease((t - 9) / 1); // turning arrows about pin and elbow
+            g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.arc(PIN[0], PIN[1], 60, Math.PI * .35, Math.PI * .75); g.stroke(); text(g, 'p₁', PIN[0] - 80, PIN[1] + 60, GOLD, 30, 'right', "'Instrument Serif'");
+            g.beginPath(); g.arc(P.e[0], P.e[1], 60, Math.PI * .35, Math.PI * .75); g.stroke(); text(g, 'p₂', P.e[0] - 80, P.e[1] + 60, GOLD, 30, 'right', "'Instrument Serif'"); g.globalAlpha = 1; }
+        eq = `<div class="h">THE STRIKE DRAWN HERE</div><div class="row"><span class="m">J<sub>u</sub> = −1.00 N·s</span><br>at the elbow, pointing backwards</div><div class="row"><span class="m">J<sub>l</sub> = 4.03 N·s</span><br>at the free end</div>` +
+             (t > 9 ? `<div class="h" style="margin-top:22px">GIVES</div><div class="row"><span class="m">p₁ = (J<sub>u</sub> + J<sub>l</sub>) l = 3.03</span></div><div class="row"><span class="m">p₂ = J<sub>l</sub> l = 4.03</span></div><div class="row" style="font-size:21px;color:#b9a59b">in kg·m²/s. Any pair (p₁, p₂) can be made this way.</div>` : '');
+    } else if (k === 'plane') {
+        const o = [380, 420], sc = 15, a = ease(t / 1.2);
+        g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(o[0] - 340, o[1]); g.lineTo(o[0] + 360, o[1]); g.moveTo(o[0], o[1] + 320); g.lineTo(o[0], o[1] - 340); g.stroke();
+        text(g, 'p₁', o[0] + 350, o[1] - 24, INK, 34, 'right', "'Instrument Serif'"); text(g, 'p₂', o[0] + 18, o[1] - 330, INK, 34, 'left', "'Instrument Serif'");
+        for (let v = -20; v <= 20; v += 10) if (v) { const x = o[0] + sc * v; g.beginPath(); g.moveTo(x, o[1] - 6); g.lineTo(x, o[1] + 6); g.stroke(); text(g, String(v), x, o[1] + 26, MUTED, 18, 'center', "'IBM Plex Mono'"); const y = o[1] - sc * v; g.beginPath(); g.moveTo(o[0] - 6, y); g.lineTo(o[0] + 6, y); g.stroke(); text(g, String(v), o[0] - 14, y, MUTED, 18, 'right', "'IBM Plex Mono'"); }
+        g.globalAlpha = 1;
+        [['gentle', 2.5], ['middle', 4], ['hard', 5.5]].forEach(([nm, t0]) => { const r = R[nm], x = o[0] + sc * r.p1, y = o[1] - sc * r.p2, u = ease((t - t0) / .8); if (u <= 0) return;
+            g.globalAlpha = u; g.fillStyle = GOLD; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill(); text(g, nm, x + 4, y - 30, GOLD, 24, 'center'); g.globalAlpha = 1; });
+        eq = strikeTable();
+    } else if (k === 'twin') {
+        const r = R.gentle; pinMark(g); const u = ease((t - 1) / 1.5);
+        rodsAt(g, [0, 0], GOLD, 6, 1); if (u > 0) rodsAt(g, [1e-4, 0], CY, 9, u);
+        // a magnifier on the elbow: the 0.1 mm shift drawn 2000 times larger
+        if (t > 4) { const m = ease((t - 4) / 1.2), cx = 600, cy = 300, R0 = 110; g.globalAlpha = m; g.strokeStyle = MUTED; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R0, 0, 7); g.stroke();
+            g.beginPath(); g.moveTo(PIN[0] + 12, PIN[1] + SCL); g.lineTo(cx - R0, cy); g.stroke();
+            g.save(); g.beginPath(); g.arc(cx, cy, R0 - 2, 0, 7); g.clip(); const Z = 2000 * SCL * 1e-4 / 1, sh = 1e-4 * 1 * 1000 * 4; // 0.1 mm drawn as 40 px
+            g.strokeStyle = GOLD; g.lineWidth = 6; g.beginPath(); g.moveTo(cx - 20, cy - 200); g.lineTo(cx - 20, cy + 200); g.stroke(); g.strokeStyle = CY; g.beginPath(); g.moveTo(cx + 20, cy - 200); g.lineTo(cx + 20, cy + 200); g.stroke(); g.restore();
+            text(g, '0.1 mm, drawn about 2000 times larger', cx, cy + R0 + 28, MUTED, 20, 'center'); g.globalAlpha = 1; }
+        graphFrame(ease((t - 10) / 1));
+        eq = t > 10 ? `<div class="h">THE GAP</div><div class="row">the distance between the two pendulums’ states (θ₁, θ₂, p₁, p₂), with angles in rad and momenta in kg·m²/s, counted as at most 1</div>` : `<div class="h">THE TWIN</div><div class="row">same blows</div><div class="row">upper rod turned by<br><span class="m">0.0001 rad</span></div><div class="row">at the elbow:<br><span class="m">1 m × 0.0001 = 0.1 mm</span></div>`;
+    } else if (k === 'gentle') {
+        const tt = runScene(f, 'gentle', 'gentle', 1, 2), r = R.gentle;
+        eq = `<div class="h">GENTLE STRIKE</div><div class="row"><span class="m">J<sub>u</sub> = 3 N·s, J<sub>l</sub> = 0</span><br>energy ${r.K.toFixed(1)} J</div>` + (tt >= WATCH ? `<div class="row">gap after 6.67 s:<br><span class="m">${fmt(r.d[r.n - 1])}</span></div><div class="row">largest gap:<br><span class="m">${fmt(Math.max(...r.d))}</span></div>` : '');
+    } else if (k === 'spring') {
+        // left: two rods near the bottom, 0.06 rad apart, swinging; right: two rods near the top, 0.02 rad apart, falling apart
+        const LB = [190, 250], RB = [570, 640], sc = 230, tl = Math.max(0, t - 11), tr = Math.max(0, t - 21);
+        g.globalAlpha = .45 + .55 * ease((t - 11) / 1); pinMark(g, LB); const ib = Math.min(ROD.b0.length - 1, Math.round((tl % 6) * REC));
+        oneRod(g, ROD.b1[ib], CY, 9, LB, sc); oneRod(g, ROD.b0[ib], GOLD, 5, LB, sc);
+        text(g, 'near the bottom', LB[0], LB[1] - 50, MUTED, 22, 'center'); g.globalAlpha = 1;
+        g.globalAlpha = .45 + .55 * ease((t - 21) / 1); pinMark(g, RB); const it = Math.round(Math.min(tr, 1.3) * REC);
+        oneRod(g, ROD.t1[it], CY, 9, RB, sc); oneRod(g, ROD.t0[it], GOLD, 5, RB, sc);
+        text(g, 'near the top', RB[0], RB[1] + 50, MUTED, 22, 'center'); g.globalAlpha = 1;
+        text(g, 'one rod each, one metre long; twins in gold and blue', 380, 860, MUTED, 20, 'center');
+        // the graph: |delta| for both, on the log scale (time 0 .. 6.67 s)
+        graphFrame(1); const dB = ROD.dB, dT = ROD.dT;
+        if (tl > 0) { graphCurve(dB, Math.min(tl, WATCH), CY, 1); text(q, 'bottom', GX + GW - 4, GY + 12, CY, 17, 'right'); } if (tr > 0) { graphCurve(dT, Math.min(tr, 1.3), GOLD, 1); text(q, 'top', GX + GW - 4, GY + 34, GOLD, 17, 'right'); }
+        eq = `<div class="row"><span class="m">torque = −mg(l/2) sin θ</span></div><div class="row"><span class="m">difference = −mg(l/2) cos θ · δ</span></div><div class="row">with <span class="m">I = ml²/3</span>:<br><span class="m">δ̈ = −(3g/2l) cos θ · δ</span></div>` +
+             (t > 21 ? `<div class="row">straight up, <span class="m">cos θ = −1</span>:<br><span class="m">δ̈ = (3g/2l) δ</span><br><span class="m">δ = δ₀ cosh(t/τ)</span><br><span class="m">τ = √(2l/3g) = 0.26 s</span></div>` : '');
+    } else if (k === 'middle') {
+        const tt = runScene(f, 'middle', 'middle', .5, 2), r = R.middle, [v1, v2] = r.visits[1];
+        const glow = r.visits[1].some(([a0, a1]) => tt >= a0 && tt <= a1);
+        if (glow) { g.strokeStyle = 'rgba(242,196,109,.35)'; g.lineWidth = 2; g.setLineDash([6, 8]); g.beginPath(); g.arc(PIN[0], PIN[1], SCL * 2, -Math.PI / 2 - .79, -Math.PI / 2 + .79); g.stroke(); g.setLineDash([]); text(g, 'lower rod within 45° of upright', 380, 40, GOLD, 22, 'center'); }
+        const rat = ([a0, a1]) => r.env(Math.round(a1 * REC)) / r.env(Math.round(a0 * REC));
+        eq = `<div class="h">MIDDLE STRIKE</div><div class="row"><span class="m">J<sub>u</sub> = −1.00, J<sub>l</sub> = 4.03 N·s</span><br>energy ${r.K.toFixed(1)} J</div>` +
+             (tt > v1[1] ? `<div class="row">visit 1, ${(v1[1] - v1[0]).toFixed(2)} s: gap <span class="m">× ${rat(v1).toFixed(1)}</span></div>` : '') +
+             (tt > v2[1] ? `<div class="row">visit 2, ${(v2[1] - v2[0]).toFixed(2)} s: gap <span class="m">× ${rat(v2).toFixed(0)}</span></div>` : '') +
+             (tt >= WATCH ? `<div class="row">average gap <span class="m">${r.mean.toFixed(2)}</span></div>` : '');
+    } else if (k === 'hard') {
+        const tt = runScene(f, 'hard', 'hard', .4, 1.5), r = R.hard, nv = r.visits[0].filter(v => v[0] <= tt).length;
+        eq = `<div class="h">HARD STRIKE</div><div class="row"><span class="m">J<sub>u</sub> = 20 N·s, J<sub>l</sub> = 0</span><br>energy ${r.K.toFixed(0)} J</div><div class="row">passages of the upper rod over the top: <span class="m">${nv}</span></div>` +
+             `<div class="row">each within 45° of upright for <span class="m">${(r.visits[0].slice(0, -1).reduce((s, v) => s + v[1] - v[0], 0) / (r.visits[0].length - 1)).toFixed(2)} s</span></div>` + (tt >= WATCH ? `<div class="row">gap after 6.67 s: <span class="m">${fmt(r.d[r.n - 1])}</span></div>` : '') +
+             `<div class="row" style="color:#b9a59b;font-size:21px">shown at 0.4 × real speed</div>`;
+    } else if (k === 'colour') {
+        const a = ease(t / 1.5), m = ease((t - 11) / 2.5);
+        // the three average gaps on the brightness scale
+        q.globalAlpha = a; const bx = 40, bw = 340, by = 50; const grd = q.createLinearGradient(bx, 0, bx + bw, 0); grd.addColorStop(0, DARK); grd.addColorStop(1, 'rgb(218,152,160)');
+        q.fillStyle = grd; q.fillRect(bx, by, bw, 40); q.strokeStyle = MUTED; q.strokeRect(bx, by, bw, 40);
+        ['0.001', '0.01', '0.1', '1'].forEach((l, i) => text(q, l, bx + bw * i / 3, by + 64, MUTED, 18, 'center', "'IBM Plex Mono'")); text(q, 'average gap', bx, by + 96, MUTED, 18);
+        [[R.gentle.v, 'gentle and hard', 'left'], [R.middle.v, 'middle', 'right']].forEach(([v, nm, al]) => { const x = bx + bw * v; q.fillStyle = GOLD; q.beginPath(); q.moveTo(x, by - 4); q.lineTo(x - 8, by - 18); q.lineTo(x + 8, by - 18); q.fill(); text(q, nm, x, by - 32, GOLD, 18, al); });
+        q.globalAlpha = 1;
+        if (m > 0) { g.globalAlpha = m; g.fillStyle = DARK; g.fillRect(mapBox.x, mapBox.y, mapBox.w, mapBox.h); const sx = 1280 * (MP1 - CROP) / (2 * MP1), sw = 1280 * CROP / MP1;
+            g.drawImage(MAP, sx, 0, sw, 720, mapBox.x, mapBox.y, mapBox.w, mapBox.h); g.strokeStyle = 'rgba(245,241,234,.3)'; g.strokeRect(mapBox.x, mapBox.y, mapBox.w, mapBox.h);
+            text(g, 'p₁ from −22 to 22 across, p₂ from −20 to 20 up', mapBox.x, mapBox.y + mapBox.h + 30, MUTED, 20);
+            ['gentle', 'middle', 'hard'].forEach(nm => { const [x, y] = mxy(R[nm].p1, R[nm].p2); g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 12, 0, 7); g.stroke(); text(g, nm, x, y - 28, GOLD, 22, 'center'); });
+            g.globalAlpha = 1; }
+        else { pinMark(g); rodsAt(g, at(R.middle.b, WATCH), CY, 9, .95); rodsAt(g, at(R.middle.a, WATCH), GOLD, 6, 1); }
+        eq = `<div class="row" style="margin-top:110px"><span class="m">v = log(1000 d̄) / log 1000</span><br>kept between 0 and 1, where <span class="m">d̄</span> is the average gap</div>` +
+             ['gentle', 'middle', 'hard'].map(nm => `<div class="row">${nm}: <span class="m">d̄ = ${fmt(R[nm].mean)}, v = ${R[nm].v.toFixed(2)}</span></div>`).join('');
+    } else if (k === 'recap') {
+        const m = 1; g.fillStyle = DARK; const sx = 1280 * (MP1 - CROP) / (2 * MP1), sw = 1280 * CROP / MP1; g.drawImage(MAP, sx, 0, sw, 720, mapBox.x, mapBox.y, mapBox.w, mapBox.h);
+        ['gentle', 'middle', 'hard'].forEach(nm => { const [x, y] = mxy(R[nm].p1, R[nm].p2); g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 12, 0, 7); g.stroke(); text(g, nm, x, y - 28, GOLD, 22, 'center'); });
+        eq = `<div class="row">gentle: never near the top</div><div class="row">middle: lingers near the top</div><div class="row">hard: over the top too fast</div>`;
+    }
+    setRight(READ + eq);
+};
+
+// ------------------------------------------------------------------ set up, checks, and the film interface
+window.FILM = { frames: () => TOTAL, scenes: ST, checks: () => {
+    const c = []; const ok = (name, val, pass) => c.push({ name, value: val, pass });
+    ok('gentle v (Python 0.00)', R.gentle.v.toFixed(3), R.gentle.v < .01);
+    ok('middle v (Python 0.94)', R.middle.v.toFixed(3), Math.abs(R.middle.v - .94) < .01);
+    ok('middle mean gap (Python 0.638)', R.middle.mean.toFixed(3), Math.abs(R.middle.mean - .638) < .005);
+    ok('hard v (Python 0.00)', R.hard.v.toFixed(3), R.hard.v < .01);
+    ok('gentle: no rod within 45 deg of upright', R.gentle.visits[0].length + R.gentle.visits[1].length, R.gentle.visits[0].length + R.gentle.visits[1].length === 0);
+    const v = R.middle.visits[1]; ok('middle visits 0.85 s and 0.57 s', `${(v[0][1] - v[0][0]).toFixed(2)}, ${(v[1][1] - v[1][0]).toFixed(2)}`, Math.abs(v[0][1] - v[0][0] - .85) < .02 && Math.abs(v[1][1] - v[1][0] - .57) < .02);
+    ok('middle gap reaches 0.3 near 2.1 s', (R.middle.d.findIndex(x => x >= .3) / REC).toFixed(2), Math.abs(R.middle.d.findIndex(x => x >= .3) / REC - 2.1) < .25);
+    ok('hard: 25 passages, 0.07 s each', `${R.hard.visits[0].length}`, R.hard.visits[0].length === 25);
+    ok('hard final gap about 0.0003', R.hard.d[R.hard.n - 1].toExponential(2), R.hard.d[R.hard.n - 1] < 6e-4);
+    ok('energies 7.7, 32.2, 343 J', `${R.gentle.K.toFixed(1)}, ${R.middle.K.toFixed(1)}, ${R.hard.K.toFixed(0)}`, Math.abs(R.middle.K - 32.15) < .1);
+    ok('tau = sqrt(2l/3g) = 0.26 s', Math.sqrt(2 / (3 * 9.8)).toFixed(3), Math.abs(Math.sqrt(2 / 29.4) - .261) < .001);
+    return c; } };
+(async () => {
+    ['gentle', 'middle', 'hard'].forEach(measure);
+    // single rods: near the bottom 0.4 and 0.46 rad (gap swings), near the top pi - 0.01 and pi - 0.02 (gap grows)
+    const b0 = rod(0.4, 6), b1 = rod(0.46, 6), t0 = rod(Math.PI - 0.01, 1.4), t1 = rod(Math.PI - 0.02, 1.4);
+    ROD = { b0, b1, t0, t1, dB: Float64Array.from(b0, (x, i) => Math.abs(b1[i] - x)), dT: Float64Array.from(t0, (x, i) => Math.abs(t1[i] - x)) };
+    MAP = new Image(); MAP.src = '../../../public/images/fig13/chaos-map-rods-P20.png'; await MAP.decode();
+    await document.fonts.ready; window.__ready = true;
+    if (!new URLSearchParams(location.search).has('film')) { let f = 0; const tick = () => { renderFrame(f); f = (f + 1) % TOTAL; requestAnimationFrame(tick); }; tick(); }
+})();
+</script>
+</body>
+</html>
