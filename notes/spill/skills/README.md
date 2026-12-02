@@ -90,3 +90,17 @@ Yue et al. 2015, "Continuum Foam".
 key, calls a skill outside the set or points outside its own folder; ten unchanged. Every change is listed in
 `CHANGES-self-contained-edition.md`. `external/` keeps the authors' originals for comparison (`diff -r external self-contained`
 after allowing for the flat layout).
+
+## Field skills added 2 Dec 2026 (`fields/`, 33 skills)
+
+32 specialist skills from github.com/K-Dense-AI/scientific-agents (commit 98c7fae, MIT, licence copied into each), unchanged:
+nonlinear dynamics and chaos, dynamical systems, computational / systems / general neuroscience, network science, deep learning,
+machine learning, reinforcement learning, optimisation, operations research, statistical physics, mathematical modelling, climate,
+atmosphere, meteorology, physical oceanography, computational chemistry (molecular dynamics), biophysics, quantum information,
+quantum computing, quantum physics, electromagnetics, optics, plasma, communications, signal processing, telecommunications,
+control, condensed matter, Bayesian statistics, cryptography. Each is ONE Markdown file: no scripts, no other files.
+Strict check (same patterns as for the self-contained edition): no hidden characters, no install or fetch commands, no keys, no
+paths outside the skill, no calls to other skills or services. Hits were read one by one and are ordinary words ("wind-stress
+curl", "browse public data", a warning to keep cloud tokens secret). Nothing needed editing.
+Plus `physics-fields-hub`, written here: a table from question to specialist skill, a six-step way to solve, and the owner's way
+of explaining (picture first, every term defined, each step's rule named, Fact / Inference / Opinion).
