@@ -1,6 +1,6 @@
-# Fig. 13 ratio study: state file
+# Fig. 13 ratio study, prompt B (sliders): state file
 
-Read this first after any compaction. Branch `fig13-ratio-study`, from `main` at 33e3a8b3 (2 December 2026).
+Read this first after any compaction. The fractal session (prompt A, divergence time) shares this branch and keeps its own `state.md` here; this file is prompt B's.
 This replaces the withdrawn `notes/fig13/handoff-ratio-study.md`.
 
 ## Aim
@@ -16,6 +16,20 @@ Two slider sets, side by side:
 ## What is live
 
 Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fractal session leave it.
+
+## Done
+- 2 December 2026: reading; this file; `tools/fig13/ratio_study_check.wl` run in the Wolfram Language, 22 of 22 checks True
+  (mass matrix, potential, strike, natural units and thresholds μλ, 1 + 2μ, 1 + 2μ + μλ, spin/fold with a = (A + C)/(A + B + 2C),
+  shear C/B = 3/(2λ) free of μ, least energy L²/2I(Δ), streak angle cos²α = I_f/I_s, I_f > 0 always).
+  One error in the handoff's derivation: the C = 0 machine is not a limiting case of this family (C = μλ/2 > 0 for every μ, λ;
+  as λ → 0 the shear C/B grows without bound). It stays a different machine.
+- Streak angle α (degrees) on the 5 × 5 grid, rows μ = 1/4, 1/2, 1, 2, 4, columns λ = 1/4, 1/2, 1, 2, 4:
+  26.0 35.8 47.6 57.2 55.9 / 30.5 41.8 54.7 63.4 58.5 / 33.9 46.2 60.0 67.8 60.0 / 36.1 49.1 63.4 70.5 60.8 / 37.4 50.8 65.5 72.1 61.2.
+- Branch shared with the fractal session (prompt A): its commits up to e2c552f9 merged; its `state.md` is its own; its
+  `kaggle_ratio_study.py` is its divergence-time kernel and stays untouched. Prompt B's map driver needs another name
+  (proposed `tools/fig13/kaggle_ratio_maps.py`), one file beyond the handoff's list, said to the user.
+- Run plan (2.58e8 pendulum steps/s, two T4, measured 26 November 2026): 41 maps of 1280 × 720, 7319.1 s of computing
+  (121.99 min) plus setup not yet measured; quota read 2 December: 39196 s used, 42062 s reserved by the running session.
 
 ## What is left (in order)
 
