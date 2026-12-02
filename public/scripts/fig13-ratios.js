@@ -33,6 +33,12 @@
 
   /* Overlay: drawn in the 1280 x 720 box of the picture, from the stored coefficients. */
   function px(mp, x, y) { return [(x / mp.x_half + 1) * 640, (1 - y / mp.y_half) * 360]; }
+  /* the two fold lines on the axes p1, p2: p1 = k p2 with (B I_f - det) k^2 - 2 (C I_f + det) k + (A I_f - det) = 0 */
+  function siDirs(mp) {
+    var A = mp.A, B = mp.B, C = mp.C, det = A * B - C * C, If = mp.I_f, a2 = B * If - det, a1 = -2 * (C * If + det), a0 = A * If - det,
+      disc = Math.sqrt(a1 * a1 - 4 * a2 * a0);
+    return [(-a1 - disc) / (2 * a2), (-a1 + disc) / (2 * a2)].map(function (kk) { var n = Math.hypot(kk, 1); return [kk / n, 1 / n]; });
+  }
   function drawOverlay(fig, mp) {
     var svg = q(fig, 'svg'), out = '';
     var T = mp.thresholds, A = mp.A, B = mp.B, C = mp.C, det = A * B - C * C;
@@ -51,9 +57,7 @@
     if (mp.family === 'nat') {
       var al = mp.alpha_deg * Math.PI / 180; dirs = [[Math.cos(al), Math.sin(al)], [Math.cos(al), -Math.sin(al)]];
     } else {
-      /* p1 = k p2 with (B I_f - det) k^2 - 2 (C I_f + det) k + (A I_f - det) = 0 */
-      var If = mp.I_f, a2 = B * If - det, a1 = -2 * (C * If + det), a0 = A * If - det, disc = Math.sqrt(a1 * a1 - 4 * a2 * a0);
-      [(-a1 - disc) / (2 * a2), (-a1 + disc) / (2 * a2)].forEach(function (kk) { var n = Math.hypot(kk, 1); dirs.push([kk / n, 1 / n]); });
+      dirs = siDirs(mp);
     }
     var R = 3 * Math.max(mp.x_half, mp.y_half);
     dirs.forEach(function (u) {
@@ -124,7 +128,7 @@
       q(nat, '.rat__say').textContent = sayNat(a);
     }
     if (b) {
-      readout(si, [['m, l, g', b.m1 + ' kg, ' + b.l1 + ' m, ' + fmt(b.g, 2) + ' m/s²'], ['streak angle', fmt(b.alpha_deg, 1) + '° (always)'],
+      readout(si, [['m, l, g', b.m1 + ' kg, ' + b.l1 + ' m, ' + fmt(b.g, 2) + ' m/s²'], ['fold lines', siDirs(b).map(function (u) { return fmt(Math.atan2(u[1], u[0]) * 180 / Math.PI, 1) + '°'; }).join(', ') + ' from p₁ (±' + fmt(b.alpha_deg, 1) + '° on spin and fold axes)'],
         ['energies (J)', b.thresholds.map(function (x) { return fmt(x, 1); }).join(', ')], ['chaotic', fmt(b.chaotic_share * 100, 1) + ' %'],
         ['watch', '6.67 s = ' + fmt(b.watch * Math.sqrt(b.g / b.l1), 2) + ' √(l/g)'], ['steps', String(b.steps)]]);
       q(si, '.rat__say').textContent = saySi(b);

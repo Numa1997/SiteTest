@@ -50,6 +50,17 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   Streak angle measured in the 25 preview maps against α: within 1.6° in 24 (μ = λ = 4 had no strikes far enough out: reason for (c)).
 - Derivation-checker and referee agents stopped on the usage limit (resets 22:40 UTC); to be resumed.
 
+- 3 December 00:25 Berlin: referee (notes/fig13/ratio-study/referee.md, "needs work") and derivation-checker
+  (check.md: 82 of 87 verified, 3 wrong, 2 not yet checkable) worked in. Fixed: the two explanation paragraphs were light text
+  on the cream page (moved out of the dark-figure style); the tilt of the eye was wrong in page and note: it is θ with
+  tan 2θ = 3μλ/(1 + 3μ − μλ²), 3° to 7° at λ = 1/4, 63° to 68° at λ = 4, and depends on μ (only the shear C/B is free of μ);
+  reused letters λ, α, a and the pair μ_f / I_f flagged; the rescaling of Hamilton's equations written out, with the condition
+  that the momentum part of the twin gap is in the pendulum's units; gravity also enlarges the eye (momentum unit has √g);
+  "66 times" corrected to about 67 (16·(1 + (16/9)²) = 66.57); right readout gives the fold lines on p₁, p₂ axes (56.2°, 1.5°)
+  instead of "60° (always)"; Greek letters no longer uppercased; step count explained; chaotic-share caveat; p_Δ and I_f defined
+  in the caption; note gains the widest-lines position λ = √(3 + 1/μ), the limits, the energy-order swap λ > 2 + 1/μ and a worked
+  example μ = 2, λ = 1/2. ratio_study_check.wl step 8 added; run 3 December: all 27 True.
+
 ## What is left (in order)
 
 1. Step 0: reading (done 2 December 2026), this file (done), the Wolfram check of the derivation (`tools/fig13/ratio_study_check.wl`),

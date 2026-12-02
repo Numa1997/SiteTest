@@ -64,7 +64,7 @@ def plan():
     maps = []
     mf0 = mu_fold(1, 1)
     def nat(name, mu, lam, tau, off):
-        # the fastest bend in the window turns at sqrt(2 K_max / mu_f), K_max = ((16/9)^2 + 1) r_nat^2: keep it at the equal-rods value
+        # the fastest bend in the window (top edge, pure fold) turns at sqrt(2) r_nat / sqrt(mu_f): keep that at the equal-rods value
         hn = H_NAT0 * min(1.0, math.sqrt(mu_fold(mu, lam) / mf0) * R_NAT / r_nat(mu, lam)); n = math.ceil(tau / hn - 1e-9)
         maps.append(dict(name=name, family='nat', m1=1.0, m2=mu, l1=1.0, l2=lam, g=1.0, mu=mu, lam=lam, tau=tau,
                          steps=n, h=tau / n, offset=off))

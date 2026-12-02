@@ -1,11 +1,12 @@
 (* Fig. 13 ratio study: symbolic check of the derivation for a double pendulum of two uniform rods
    of masses m1, m2 and lengths l1, l2, angles th1, th2 from straight down, gravity g.
    Run: wolframscript -file tools/fig13/ratio_study_check.wl   (every line printed must end in True)
-   Expected output: 22 lines "step k ... True", then three formulas:
+   Expected output: 27 lines "step k ... True", then three formulas:
      Kn   = 6 (lam^2 mu q1^2 - 3 lam mu q1 q2 + (1 + 3 mu) q2^2) / (lam^2 mu (4 + 3 mu))   (strike energy, natural units)
      C/B  = 3/(2 lam)                                                                    (shear, free of mu)
      a    = (2 + 3 (2 + lam) mu) / (2 + 2 (3 + 3 lam + lam^2) mu)                         (11/16 for equal rods)
-   Run 2 December 2026 in the Wolfram Language (Wolfram connector): all 22 True. *)
+   Run 2 December 2026 in the Wolfram Language (Wolfram connector): all 22 True. Step 8 (tilt of the eye, widest lines,
+   order of the energies, worked example mu = 2, lam = 1/2) added after review; run 3 December 2026: all 27 True. *)
 
 ClearAll["Global`*"];
 assume = m1 > 0 && m2 > 0 && l1 > 0 && l2 > 0 && g > 0 && mu > 0 && lam > 0;
@@ -86,7 +87,21 @@ ok["step 7: I_f/I_s in mu, lam",
    (If2/Is /. nat) == (4 + 12 mu + 4 mu lam^2 - 12 mu lam)/(4 + 12 mu + 4 mu lam^2 + 12 mu lam)];
 ok["step 7: I_f > 0 for all mu, lam > 0 (the folded stick never has zero inertia)",
    Reduce[(If2 /. nat) <= 0 && mu > 0 && lam > 0 && m1 > 0 && l1 > 0, {mu, lam, m1, l1}, Reals] === False];
-(* No coupling: C = mu lam / 2 > 0 for every member of this family, so C = 0 is not a limit of it; it is a different
-   machine (for example the lower rod hung at its middle). There I_f = I_s, alpha = 0: no streak and no lean. *)
+(* No coupling: as lam -> 0, C = mu lam/2 -> 0 but C/B = 3/(2 lam) grows without bound, so the tie never becomes small
+   against the lower rod's own inertia and no member of this family approaches C = 0. That machine is a different one
+   (for example the lower rod hung at its middle). There I_f = I_s, alpha = 0: no streak and no lean. *)
 ok["step 7: no coupling (C = 0, a different machine) gives I_f = I_s: no streak", ((x + y - 2 z)/(x + y + 2 z) /. z -> 0) == 1];
+(* Step 8. The tilt of the eye on the page's axes: the long axis of the energy ellipse is an eigenvector of M0 (largest
+   inertia, cheapest strike). The rotated matrix has no cross term when tan 2 theta = 2C/(A - B). *)
+rot = {{Cos[th], -Sin[th]}, {Sin[th], Cos[th]}};
+ok["step 8: cross term of M0 rotated by theta is (B - A) sin th cos th + C cos 2th, zero iff tan 2th = 2C/(A - B)",
+   (Transpose[rot].M0.rot)[[1, 2]] - ((Bb - Aa) Sin[th] Cos[th] + Cc Cos[2 th]) == 0];
+ok["step 8: 2C/(A - B) in mu, lam = 3 mu lam/(1 + 3 mu - mu lam^2)", (2 Cc/(Aa - Bb) /. nat) == 3 mu lam/(1 + 3 mu - mu lam^2)];
+ok["step 8: lines widest where d(lam/P)/dlam = (1 + 3 mu - mu lam^2)/P^2 = 0, P = 1 + 3mu + mu lam^2, i.e. lam^2 = (1 + 3 mu)/mu",
+   D[lam/(1 + 3 mu + mu lam^2), lam] - (1 + 3 mu - mu lam^2)/(1 + 3 mu + mu lam^2)^2 == 0];
+ok["step 8: mu lam - (1 + 2 mu) = mu (lam - (2 + 1/mu)), so mu lam > 1 + 2 mu iff lam > 2 + 1/mu",
+   mu lam - (1 + 2 mu) - mu (lam - (2 + 1/mu)) == 0];
+ex = {m1 -> 1, l1 -> 1, m2 -> 2, l2 -> 1/2};
+ok["step 8: worked example mu = 2, lam = 1/2: A, B, C = 7/3, 1/6, 1/2; I_s = 7/2, I_f = 3/2; a = 17/21; mu_f = 5/126; tan 2theta = 6/13",
+   ({Aa, Bb, Cc, Is, If2, a, Det[M0]/Is, 2 Cc/(Aa - Bb)} /. ex) == {7/3, 1/6, 1/2, 7/2, 3/2, 17/21, 5/126, 6/13}];
 Print["Kn = ", Kn]; Print["C/B = ", Simplify[Cc/Bb /. nat, assume]]; Print["a = ", Simplify[a /. nat, assume]];
