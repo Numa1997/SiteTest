@@ -33,6 +33,22 @@ the flower hunt, the catch (a motor at the top pin brings a chaotic double pendu
 
 - Skill `explainer-film` (`.claude/skills/explainer-film/`, 27 November 2026): the method behind the film, for any film. Its template and scripts
   were run end to end (check, contact sheet, render to MP4). Not yet tried with a smaller model on a new topic.
+  30 November 2026: made self-contained (fonts and the eye film with its map inside); a bundle zip with a manifest and instructions
+  for another session to verify and present the .skill for the user to save was sent in chat.
+
+- 30 November 2026: the eye film is film 10 of the films panel (`simulations/fig13/eye.html`, poster `films/10.webp`), with a card "Watch the
+  film" in `#eye` and `#straight`; verified live at 390 and 1440 px. Second film `tools/fig13/gift/axes.html` "Spin and fold in a real pendulum"
+  (116.5 s, 23 checks pass) rendered and sent in chat; not on the site until judged.
+
+- 30 November 2026: eight skills in `.claude/skills/` (explainer-film hub, film-storyboard, film-motion-and-layout, film-check-and-render,
+  linear-map-animation, physics-in-films, double-pendulum-momentum-map, skill-transfer-bundle), each sent as its own .skill, plus a flat
+  zip of 49 files built and verified by skill-transfer-bundle/scripts/make_bundle.py.
+
+- 1 December 2026: derivation typeset as `notes/fig13/derivation/straightening.pdf`; third film `tools/fig13/gift/derive.html` (48 steps, 444.5 s,
+  equations in KaTeX) rendered and sent in chat; films 11 and 12 not on the site until judged.
+
+- 1 December 2026: films 11 (axes.html) and 12 (derive.html) published in the films panel with cards in `#straight`, and the derivation PDF at
+  `simulations/fig13/straightening-derivation.pdf`. Further edits are handed to a Cowork session (branch `fig13-story`), prompted from this chat.
 
 ## Left
 - The arrays behind the fine maps and the stability colouring are not in the repository (Kaggle notebook output, scratch files).

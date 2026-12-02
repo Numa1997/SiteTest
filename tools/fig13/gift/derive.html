@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The eye, derived step by step</title>
+<!-- Film (1080 x 1920, 30 frames a second): the derivation of notes/fig13/derivation/straightening.md, one small step per scene.
+     Top: the picture of the step (the pendulum, its velocities, its heights, the map, the transformation). Below: the equation of the
+     step, typeset with KaTeX, with the previous step's equation kept faint above it. Built with the skill explainer-film. -->
+<link rel="stylesheet" href="../../../public/vendor/katex/katex.min.css">
+<script src="../../../public/vendor/katex/katex.min.js"></script>
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:128px; }
+#h1 { position:absolute; left:40px; top:36px; font-family:'Instrument Serif',serif; font-size:54px; line-height:1; margin:0; font-weight:400; }
+#part { position:absolute; right:40px; top:58px; font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.12em; color:var(--muted); }
+#eqbox { position:absolute; left:28px; top:884px; width:1024px; height:384px; border-top:1px solid rgba(245,241,234,.16); border-bottom:1px solid rgba(245,241,234,.16); overflow:hidden; }
+.eq { position:absolute; left:0; width:1024px; display:flex; justify-content:center; transform-origin:50% 50%; color:var(--ink); }
+#prev { top:14px; height:118px; align-items:center; font-size:27px; color:var(--muted); }
+#cur { top:132px; height:244px; align-items:center; font-size:44px; }
+.fit { display:inline-block; white-space:nowrap; transform-origin:50% 50%; flex:none; }
+.cap { position:absolute; left:42px; top:1300px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:56px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:32px; line-height:1.42; color:var(--ink2); margin-top:16px; }
+#meas { position:absolute; left:-5000px; top:0; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">The eye, derived step by step</h1>
+  <div id="part"></div>
+  <canvas id="cv" width="1024" height="740"></canvas>
+  <div id="eqbox"><div class="eq" id="prev"></div><div class="eq" id="cur"></div></div>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="meas"></div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', MUTED = '#b9a59b', ACC = '#e2a2aa', DARK = '#140d10', BLUE = '#8ce6ff', GOLD = '#ffd27a', WINE = '#c4606f';
+const FPS = 30, W = 1024, H = 740;
+const hl = s => `\\textcolor{#e2a2aa}{${s}}`, hb = s => `\\textcolor{#8ce6ff}{${s}}`, hg = s => `\\textcolor{#ffd27a}{${s}}`;
+
+// ------------------------------------------------------------------ physics (the same equations as eye.html and axes.html)
+const ROD = [4 / 3, 1 / 3, 1 / 2, 14.7, 4.9], SPACE = [4 / 3, 1 / 3, 1 / 2, 0, 0];
+function deriv(P, s) {
+    const [A, B, C, U1, U2] = P, [a, b, p1, p2] = s, d = a - b, c = C * Math.cos(d), D = A * B - c * c, cp = -C * Math.sin(d);
+    const Tk = (B * p1 * p1 - 2 * c * p1 * p2 + A * p2 * p2) / (2 * D), dT = -cp * p1 * p2 / D + Tk * 2 * c * cp / D;
+    return [(B * p1 - c * p2) / D, (A * p2 - c * p1) / D, -dT - U1 * Math.sin(a), dT - U2 * Math.sin(b)];
+}
+function run(P, s0, T) {
+    const h = 1 / 2400, n = Math.round(T * 240), r = new Float64Array((n + 1) * 4); let s = s0.slice();
+    for (let i = 0; i <= n; i++) { r.set(s, 4 * i); for (let j = 0; j < 10; j++) {
+        const k1 = deriv(P, s), k2 = deriv(P, s.map((v, q) => v + h / 2 * k1[q])), k3 = deriv(P, s.map((v, q) => v + h / 2 * k2[q])), k4 = deriv(P, s.map((v, q) => v + h * k3[q]));
+        s = s.map((v, q) => v + h / 6 * (k1[q] + 2 * k2[q] + 2 * k3[q] + k4[q])); } }
+    return { r, T, P };
+}
+const state = (R, t) => { const u = clamp(t, 0, R.T) * 240, i = Math.min(Math.floor(u), R.r.length / 4 - 2), f = u - i; return [0, 1, 2, 3].map(q => lerp(R.r[4 * i + q], R.r[4 * i + 4 + q], f)); };
+const T_ = [[Math.sqrt(3) / 4, Math.sqrt(3) / 4], [-5 * Math.sqrt(3 / 7) / 4, 11 * Math.sqrt(3 / 7) / 4]];
+const TI = [[11 / (4 * Math.sqrt(3)), -Math.sqrt(7 / 3) / 4], [5 / (4 * Math.sqrt(3)), Math.sqrt(7 / 3) / 4]];
+const SX = Math.sqrt(6 / 7), SY = Math.sqrt(3 / 2), TURN = -62.1144331639 * Math.PI / 180;
+function matrix(u) {                    // shear, stretch, turn in turn; u = 1 gives T
+    const us = ease(u * 3), ud = ease(u * 3 - 1), ur = ease(u * 3 - 2), s = 1.5 * us, dx = lerp(1, SX, ud), dy = lerp(1, SY, ud), c = Math.cos(TURN * ur), n = Math.sin(TURN * ur);
+    const m = [[dx, -dx * s], [0, dy]]; return [[c * m[0][0] - n * m[1][0], c * m[0][1] - n * m[1][1]], [n * m[0][0] + c * m[1][0], n * m[0][1] + c * m[1][1]]];
+}
+const energyK = p => (6 / 7) * p[0] * p[0] - (18 / 7) * p[0] * p[1] + (24 / 7) * p[1] * p[1];
+const strikeAt = (K, deg) => { const X = Math.sqrt(K) * Math.cos(deg * Math.PI / 180), Y = Math.sqrt(K) * Math.sin(deg * Math.PI / 180); return [TI[0][0] * X + TI[0][1] * Y, TI[1][0] * X + TI[1][1] * Y]; };
+let R = {}, MAP;
+
+// ------------------------------------------------------------------ drawing helpers
+let g;
+function arrow(x1, y1, x2, y2, col, lw, alpha) {
+    const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return;
+    g.save(); g.globalAlpha = alpha == null ? 1 : alpha; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw || 4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - 12 * Math.cos(a), y2 - 12 * Math.sin(a)); g.stroke();
+    g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - 18 * Math.cos(a - 0.4), y2 - 18 * Math.sin(a - 0.4)); g.lineTo(x2 - 18 * Math.cos(a + 0.4), y2 - 18 * Math.sin(a + 0.4)); g.closePath(); g.fill(); g.restore();
+}
+function arc(cx, cy, r, a0, a1, col, lw, alpha, head) {
+    g.save(); g.globalAlpha = alpha == null ? 1 : alpha; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw || 3; g.beginPath(); g.arc(cx, cy, r, a0, a1, a1 < a0); g.stroke();
+    if (head) { const d = a1 + (a1 < a0 ? -1 : 1) * Math.PI / 2, x = cx + r * Math.cos(a1), y = cy + r * Math.sin(a1); g.beginPath(); g.moveTo(x + 14 * Math.cos(d), y + 14 * Math.sin(d)); g.lineTo(x + 10 * Math.cos(d + 2.4), y + 10 * Math.sin(d + 2.4)); g.lineTo(x + 10 * Math.cos(d - 2.4), y + 10 * Math.sin(d - 2.4)); g.closePath(); g.fill(); }
+    g.restore();
+}
+function label(txt, x, y, col, size, align, alpha) {
+    size = size || 26; g.save(); g.globalAlpha = alpha == null ? 1 : alpha; g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 10, W - w - 10);
+    g.fillStyle = 'rgba(20,13,16,.82)'; g.fillRect(x0 - 7, y - size + 3, w + 14, size + 10); g.fillStyle = col || INK; g.fillText(txt, x0, y); g.restore();
+}
+const PIN = [512, 120], SP = 230;                       // the big pendulum: pin and px per metre
+const at1 = (th1, s) => [PIN[0] + s * Math.sin(th1), PIN[1] + s * Math.cos(th1)];
+function pendulum(th1, th2, opt) {
+    opt = opt || {}; const s = opt.s || SP, p = opt.pin || PIN, a = opt.alpha == null ? 1 : opt.alpha;
+    const e = [p[0] + s * Math.sin(th1), p[1] + s * Math.cos(th1)], t = [e[0] + s * Math.sin(th2), e[1] + s * Math.cos(th2)];
+    g.save(); g.globalAlpha = a; g.lineCap = 'round';
+    g.strokeStyle = opt.c1 || INK; g.lineWidth = opt.lw || 9; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(e[0], e[1]); g.stroke();
+    g.strokeStyle = opt.c2 || WINE; g.beginPath(); g.moveTo(e[0], e[1]); g.lineTo(t[0], t[1]); g.stroke();
+    for (const q of [p, e]) { g.fillStyle = DARK; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.arc(q[0], q[1], (opt.lw || 9) * 0.9, 0, 7); g.fill(); g.stroke(); }
+    g.restore(); return { e, t, c1: [(p[0] + e[0]) / 2, (p[1] + e[1]) / 2], c2: [(e[0] + t[0]) / 2, (e[1] + t[1]) / 2] };
+}
+function vertical(x, y, len, alpha) { g.save(); g.globalAlpha = alpha; g.strokeStyle = MUTED; g.setLineDash([8, 8]); g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + len); g.stroke(); g.restore(); }
+function badge(txt, col) { label(txt, W - 20, 40, col || BLUE, 26, 'right'); }
+
+// the map: momentum plane drawn through a matrix M around (512, 370), S px per unit
+let M = [[1, 0], [0, 1]], S = 38;
+const scr = (x, y) => [512 + S * (M[0][0] * x + M[0][1] * y), 370 - S * (M[1][0] * x + M[1][1] * y)];
+function mapImage(alpha) {
+    const PW = 20 * 16 / 9, PH = 20, kx = 2 * PW / MAP.width, ky = 2 * PH / MAP.height;
+    g.save(); g.globalAlpha = alpha; g.setTransform(S * M[0][0] * kx, -S * M[1][0] * kx, -S * M[0][1] * ky, S * M[1][1] * ky, 512 + S * (-M[0][0] * PW + M[0][1] * PH), 370 - S * (-M[1][0] * PW + M[1][1] * PH)); g.drawImage(MAP, 0, 0); g.restore();
+}
+function line(a, b, col, lw, alpha, dash) { const p = scr(a[0], a[1]), q = scr(b[0], b[1]); g.save(); g.globalAlpha = alpha == null ? 1 : alpha; g.strokeStyle = col; g.lineWidth = lw || 2; g.setLineDash(dash || []); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); g.restore(); }
+function ellipse(E, col, alpha, lw) { g.save(); g.globalAlpha = alpha; g.strokeStyle = col || '#fff'; g.lineWidth = lw || 3; g.beginPath();
+    for (let i = 0; i <= 180; i++) { const a = i / 90 * Math.PI, X = Math.sqrt(E) * Math.cos(a), Y = Math.sqrt(E) * Math.sin(a), q = scr(TI[0][0] * X + TI[0][1] * Y, TI[1][0] * X + TI[1][1] * Y); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); g.restore(); }
+function axesP(alpha, names) {           // the p1, p2 axes (carried by the matrix)
+    line([-30, 0], [30, 0], INK, 2, 0.6 * alpha); line([0, -30], [0, 30], INK, 2, 0.6 * alpha);
+    if (names) { const a = scr(11, 0), b = scr(0, 8.6); label('p₁', a[0] + 6, a[1] - 12, INK, 26, 'left', alpha); label('p₂', b[0] + 12, b[1], INK, 26, 'left', alpha); }
+}
+function axesXY(alpha) {                 // spin and fold axes, in the p-plane: directions of T⁻¹ columns
+    const sp = [TI[0][0], TI[1][0]], fo = [TI[0][1], TI[1][1]];
+    line([-20 * sp[0], -20 * sp[1]], [20 * sp[0], 20 * sp[1]], GOLD, 3, alpha); line([-20 * fo[0], -20 * fo[1]], [20 * fo[0], 20 * fo[1]], BLUE, 3, alpha);
+    const a = scr(8.6 * sp[0], 8.6 * sp[1]), b = scr(7.6 * fo[0], 7.6 * fo[1]); label('spin', a[0] + 10, a[1] - 10, GOLD, 26, 'left', alpha); label('fold', b[0] + 12, b[1], BLUE, 26, 'left', alpha);
+}
+function dot(p, col, r, alpha) { const q = scr(p[0], p[1]); g.save(); g.globalAlpha = alpha == null ? 1 : alpha; g.beginPath(); g.arc(q[0], q[1], r || 9, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.5; g.stroke(); g.restore(); }
+function mini(Rn, t, cx, cy, s, col) {   // a small running pendulum with its trail
+    const st = state(Rn, t); g.save(); g.lineCap = 'round'; g.strokeStyle = col || ACC; g.lineWidth = 2.5;
+    for (let k = 0; k < 24; k++) { const t1 = t - k * 0.05, t0 = t1 - 0.05; if (t0 < 0) break; g.globalAlpha = 0.55 * (1 - k / 24); g.beginPath();
+        for (let j = 0; j <= 5; j++) { const q = state(Rn, lerp(t0, t1, j / 5)); const x = cx + s * (Math.sin(q[0]) + Math.sin(q[1])), y = cy + s * (Math.cos(q[0]) + Math.cos(q[1])); j ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+    g.restore(); return pendulum(st[0], st[1], { pin: [cx, cy], s, lw: 6 });
+}
+
+// ------------------------------------------------------------------ the steps: [key, seconds, part, title, sentence, TeX, picture(u = seconds into the step)]
+const P0 = [3.03, 4.03];
+const STEPS = [
+ ['machine', 7.5, 'I · THE MACHINE', 'Two rods, one pendulum', 'Two equal rods, each 1 kg and 1 m long. The upper one turns about a fixed pin, the lower one about the elbow.',
+  'm = 1\\ \\text{kg},\\qquad l = 1\\ \\text{m},\\qquad g = 9.8\\ \\text{m/s}^2', u => { const q = pendulum(0.55, 1.15); label('pin', PIN[0] + 24, PIN[1] - 6, MUTED, 24); label('elbow', q.e[0] + 24, q.e[1] + 8, MUTED, 24); }],
+ ['angles', 7, 'I · THE MACHINE', 'Two angles fix everything', 'θ₁ and θ₂ are measured from straight down. Knowing them, we know where every bit of both rods is.',
+  '(\\theta_1,\\ \\theta_2)', u => { const a = ease(u / 2.5), q = pendulum(0.55 * a + 0.0001, 1.15 * a + 0.0001); vertical(PIN[0], PIN[1], 330, 1); vertical(q.e[0], q.e[1], 300, a);
+    arc(PIN[0], PIN[1], 120, Math.PI / 2, Math.PI / 2 - 0.55 * a, INK, 3, a); arc(q.e[0], q.e[1], 110, Math.PI / 2, Math.PI / 2 - 1.15 * a, WINE, 3, a);
+    if (u > 2.5) { label('θ₁', PIN[0] + 60, PIN[1] + 150, INK, 30); label('θ₂', q.e[0] + 70, q.e[1] + 120, ACC, 30); } }],
+ ['centres', 8, 'I · THE MACHINE', 'Where the two centres are', 'Each rod is weighed and moved as a whole at its middle. These are the two centres, written with the angles.',
+  '\\begin{aligned}\\mathbf r_1 &= \\tfrac{l}{2}(\\sin\\theta_1,\\,-\\cos\\theta_1)\\\\ \\mathbf r_2 &= l(\\sin\\theta_1,\\,-\\cos\\theta_1) + \\tfrac{l}{2}(\\sin\\theta_2,\\,-\\cos\\theta_2)\\end{aligned}',
+  u => { const q = pendulum(0.55, 1.15), a = ease((u - 0.8) / 1.5); g.save(); g.globalAlpha = a; g.setLineDash([6, 6]); g.strokeStyle = GOLD; g.lineWidth = 2.5; g.beginPath(); g.moveTo(PIN[0], PIN[1]); g.lineTo(q.c1[0], q.c1[1]); g.moveTo(PIN[0], PIN[1]); g.lineTo(q.c2[0], q.c2[1]); g.stroke(); g.restore();
+    dot0(q.c1, GOLD, a); dot0(q.c2, GOLD, a); label('r₁', q.c1[0] - 70, q.c1[1] + 6, GOLD, 30, 'left', a); label('r₂', q.c2[0] + 18, q.c2[1] - 16, GOLD, 30, 'left', a); }],
+ ['T1', 8, 'II · KINETIC ENERGY', 'The upper rod turns about the pin', 'A rod turning about one end has moment of inertia ml²/3. Its energy is half that times the angular speed squared.',
+  'T_1 = \\tfrac12\\,\\frac{ml^2}{3}\\,\\dot\\theta_1^{\\,2}', u => { const th = 0.55 + 0.3 * Math.sin(u * 1.6); pendulum(th, th + 0.6, { c2: 'rgba(196,96,111,.35)' }); arc(PIN[0], PIN[1], 150, Math.PI / 2 - th - 0.25, Math.PI / 2 - th + 0.25, GOLD, 4, 1, true); label('θ̇₁', PIN[0] + 160, PIN[1] + 110, GOLD, 30); }],
+ ['v2', 9, 'II · KINETIC ENERGY', 'The lower centre moves for two reasons', 'The elbow carries it along, at speed l·θ̇₁. And the lower rod turns, which moves its centre at (l/2)·θ̇₂.',
+  '\\dot{\\mathbf r}_2 = ' + hg('l\\dot\\theta_1(\\cos\\theta_1,\\ \\sin\\theta_1)') + ' + ' + hb('\\tfrac{l}{2}\\dot\\theta_2(\\cos\\theta_2,\\ \\sin\\theta_2)'), u => v2pic(u, false)],
+ ['v2sq', 9, 'II · KINETIC ENERGY', 'Square the velocity', 'The two arrows meet at the angle θ₁ − θ₂. Their scalar product brings cos(θ₁ − θ₂) into the cross term.',
+  '|\\dot{\\mathbf r}_2|^2 = l^2\\dot\\theta_1^{\\,2} + \\tfrac{l^2}{4}\\dot\\theta_2^{\\,2} + ' + hl('l^2\\cos(\\theta_1-\\theta_2)\\,\\dot\\theta_1\\dot\\theta_2'), u => v2pic(u, true)],
+ ['T2', 8, 'II · KINETIC ENERGY', 'Add the lower rod\'s own turning', 'Its centre moves, and it also spins about that centre, with moment of inertia ml²/12.',
+  'T_2 = \\tfrac12\\,m\\,|\\dot{\\mathbf r}_2|^2 + \\tfrac12\\,\\frac{ml^2}{12}\\,\\dot\\theta_2^{\\,2}', u => { const th2 = 1.15 + 0.35 * Math.sin(u * 1.8); const q = pendulum(0.55, th2, { c1: 'rgba(245,241,234,.35)' }); arc(q.c2[0], q.c2[1], 60, -0.6 - th2 + Math.PI / 2, 0.4 - th2 + Math.PI / 2, BLUE, 4, 1, true); }],
+ ['T', 10, 'II · KINETIC ENERGY', 'All of it together', 'Add T₁ and T₂, and sort the terms by θ̇₁², θ̇₂² and θ̇₁θ̇₂. Three numbers appear: A, B and C.',
+  '\\begin{aligned} T &= \\tfrac12\\left[A\\,\\dot\\theta_1^{\\,2} + 2C\\cos(\\theta_1-\\theta_2)\\,\\dot\\theta_1\\dot\\theta_2 + B\\,\\dot\\theta_2^{\\,2}\\right]\\\\ A &= \\tfrac43,\\quad B = \\tfrac13,\\quad C = \\tfrac12\\ \\ \\text{kg m}^2 \\end{aligned}',
+  u => { const q = pendulum(0.55, 1.15); label('A = 4/3: upper rod, carrying the lower', 30, 610, INK, 26, 'left', ease(u - 1)); label('B = 1/3: lower rod about the elbow', 30, 650, ACC, 26, 'left', ease(u - 2)); label('C = 1/2: the tie between them', 30, 690, GOLD, 26, 'left', ease(u - 3)); }],
+ ['tie', 9, 'II · KINETIC ENERGY', 'C is the tie', 'C is there only because the lower rod rides on the moving elbow. Push only the lower rod, and the upper rod moves too, backwards.',
+  'T = \\tfrac12\\left[A\\,\\dot\\theta_1^{\\,2} + ' + hl('2C\\cos(\\theta_1-\\theta_2)\\,\\dot\\theta_1\\dot\\theta_2') + ' + B\\,\\dot\\theta_2^{\\,2}\\right]',
+  u => { badge('gravity off, to see the push alone'); pendulum(0, 0, { alpha: 0.25, lw: 5 }); const st = state(R.drag, clamp((u - 1.5) * 0.45, 0, 4)); pendulum(st[0], st[1]); if (u > 1.5) label('upper rod moves back', 40, 640, ACC, 28); }],
+ ['V', 9, 'III · GRAVITY', 'Gravity pulls on each centre', 'Potential energy is mass times g times height, for each centre. Heights are negative: the centres hang below the pin.',
+  'V = mg\\,y_1 + mg\\,y_2 = -\\tfrac32\\,mgl\\cos\\theta_1 - \\tfrac12\\,mgl\\cos\\theta_2', u => { const q = pendulum(0.55, 1.15); g.save(); g.strokeStyle = MUTED; g.setLineDash([6, 6]); g.lineWidth = 2; g.beginPath(); g.moveTo(80, PIN[1]); g.lineTo(950, PIN[1]); g.stroke(); g.restore();
+    const a = ease(u - 1); for (const [c, n] of [[q.c1, 'y₁'], [q.c2, 'y₂']]) { g.save(); g.globalAlpha = a; g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.moveTo(c[0] + 40, PIN[1]); g.lineTo(c[0] + 40, c[1]); g.stroke(); g.restore(); label(n, c[0] + 52, (PIN[1] + c[1]) / 2, GOLD, 28, 'left', a); arrow(c[0], c[1], c[0], c[1] + 80 * ease(u - 2), BLUE, 4, ease(u - 2)); }
+    label('mg', q.c2[0] - 60, q.c2[1] + 90, BLUE, 26, 'left', ease(u - 2.5)); }],
+ ['thr', 11, 'III · GRAVITY', 'What lifting costs', 'From hanging still, at −19.6 J: lifting the lower rod costs 9.8 J, the upper rod 29.4 J, both together 39.2 J.',
+  '\\Delta V = 2U_2 = 9.8\\ \\text{J},\\qquad 2U_1 = 29.4\\ \\text{J},\\qquad 2(U_1+U_2) = 39.2\\ \\text{J}',
+  u => { const cfg = [[0, Math.PI, '9.8 J'], [Math.PI, 0, '29.4 J'], [Math.PI, Math.PI, '39.2 J']];
+    cfg.forEach(([a, b, t], i) => { const x = 190 + i * 320, al = ease(u - 0.8 - i * 1.4); pendulum(a, b, { pin: [x, 360], s: 120, lw: 7, alpha: al }); label(t, x, 650, GOLD, 30, 'center', al); }); }],
+ ['L', 7, 'IV · MOMENTA', 'The Lagrangian', 'Kinetic energy minus potential energy. Everything about the motion follows from this one function.',
+  '\\mathcal L = T - V', u => { pendulum(0.55, 1.15); }],
+ ['p', 9, 'IV · MOMENTA', 'The two momenta', 'Differentiate the Lagrangian with respect to each angular velocity. In matrix form, p = Mθ̇.',
+  '\\begin{aligned} p_1 &= \\frac{\\partial\\mathcal L}{\\partial\\dot\\theta_1} = A\\dot\\theta_1 + C\\cos(\\theta_1-\\theta_2)\\,\\dot\\theta_2\\\\ p_2 &= \\frac{\\partial\\mathcal L}{\\partial\\dot\\theta_2} = C\\cos(\\theta_1-\\theta_2)\\,\\dot\\theta_1 + B\\dot\\theta_2 \\end{aligned}', u => { pendulum(0.55, 1.15); }],
+ ['pmean', 10, 'IV · MOMENTA', 'What the momenta are', 'p₂ is the lower rod\'s angular momentum about the elbow. p₁ + p₂ is the whole pendulum\'s angular momentum about the pin.',
+  '\\begin{aligned} p_2 &= ' + hb('\\text{angular momentum of the lower rod about the elbow}') + '\\\\ p_1 + p_2 &= ' + hg('\\text{angular momentum of everything about the pin}') + '\\end{aligned}',
+  u => { const q = pendulum(0.55, 1.15); arc(q.e[0], q.e[1], 90, 0.2, 1.6, BLUE, 5, ease(u - 1), true); label('p₂', q.e[0] + 100, q.e[1] + 100, BLUE, 30, 'left', ease(u - 1)); arc(PIN[0], PIN[1], 330, 0.25, 1.35, GOLD, 5, ease(u - 3), true); label('p₁ + p₂', PIN[0] + 300, PIN[1] + 300, GOLD, 30, 'left', ease(u - 3)); }],
+ ['H', 9, 'IV · MOMENTA', 'The energy, written with momenta', 'Invert p = Mθ̇ to get θ̇ from p. Then the total energy reads as below: the Hamiltonian.',
+  '\\dot{\\boldsymbol\\theta} = M^{-1}\\mathbf p,\\qquad H = \\tfrac12\\,\\mathbf p^{\\mathsf T}M^{-1}\\mathbf p + V(\\theta)', u => { pendulum(0.55, 1.15); }],
+ ['torque', 11, 'IV · MOMENTA', 'Only gravity changes the total spin', 'Add the two momentum equations: the coupling cancels and only gravity\'s torque is left. Without gravity, p₁ + p₂ never changes.',
+  '\\frac{d}{dt}(p_1+p_2) = -\\tfrac{g}{2}\\,(3\\sin\\theta_1 + \\sin\\theta_2)', u => { const t = clamp((u - 1) * 0.8, 0, 8), st = state(R.grav, t); pendulum(st[0], st[1]); label(`p₁ + p₂ = ${(st[2] + st[3]).toFixed(2)} kg·m²/s`, 40, 690, GOLD, 28); }],
+ ['strike', 9, 'V · THE MAP', 'A strike', 'A blow too short to move the rods, but hard enough to give them momentum. The angles stay; the momenta jump.',
+  '(\\theta_1,\\theta_2,p_1,p_2) = (0,0,0,0)\\ \\longrightarrow\\ (0,0,' + hl('p_1') + ',' + hl('p_2') + ')', u => { pendulum(0, 0); const a = ease(u - 1.2);
+    arc(PIN[0], PIN[1], 150, Math.PI / 2 + 0.5, Math.PI / 2 + 0.5 - 1.0 * a, ACC, 5, a, true); arc(PIN[0], PIN[1] + SP, 150, Math.PI / 2 + 0.5, Math.PI / 2 + 0.5 - 1.2 * a, ACC, 5, a, true); label('p₁ = 3.03', PIN[0] + 170, PIN[1] + 150, ACC, 28, 'left', a); label('p₂ = 4.03', PIN[0] + 170, PIN[1] + SP + 150, ACC, 28, 'left', a); }],
+ ['point', 9, 'V · THE MAP', 'One strike, one point', 'Every experiment starts from the same hanging position. So a strike is just the pair (p₁, p₂): a point on a plane.',
+  '\\theta_1 = \\theta_2 = 0,\\qquad (p_1,\\ p_2)\\ \\text{is the point}', u => { M = [[1, 0], [0, 1]]; S = 38; axesP(ease(u), true); dot(P0, ACC, 10, ease(u - 1.5)); const q = scr(P0[0], P0[1]); label('(3.03, 4.03)', q[0] + 18, q[1] - 14, INK, 26, 'left', ease(u - 2)); pendulum(0, 0, { pin: [150, 70], s: 90, lw: 5, alpha: 0.8 }); }],
+ ['M0', 9, 'V · THE MAP', 'On this plane the matrix is fixed', 'Hanging still, cos(θ₁ − θ₂) = 1, so M is the same for every point. So is the potential: −19.6 J.',
+  'V = -19.6\\ \\text{J},\\qquad M_0 = \\begin{pmatrix} \\tfrac43 & \\tfrac12 \\\\ \\tfrac12 & \\tfrac13 \\end{pmatrix}', u => { M = [[1, 0], [0, 1]]; S = 38; axesP(1, true); dot(P0, ACC, 10); }],
+ ['M0inv', 9, 'V · THE MAP', 'Invert it', 'The determinant is 4/9 − 1/4 = 7/36. Swap the diagonal, flip the signs off it, divide by the determinant.',
+  '\\det M_0 = \\tfrac{7}{36},\\qquad M_0^{-1} = \\tfrac{36}{7}\\begin{pmatrix} \\tfrac13 & -\\tfrac12 \\\\ -\\tfrac12 & \\tfrac43 \\end{pmatrix} = \\begin{pmatrix} \\tfrac{12}{7} & -\\tfrac{18}{7} \\\\ -\\tfrac{18}{7} & \\tfrac{48}{7} \\end{pmatrix}', u => { M = [[1, 0], [0, 1]]; S = 38; axesP(1, true); dot(P0, ACC, 10); }],
+ ['K', 9, 'V · THE MAP', 'The energy a strike gives', 'Put M₀⁻¹ into ½ pᵀM⁻¹p. This is K, the energy added by the strike, on top of −19.6 J.',
+  'K = \\tfrac12\\,\\mathbf p^{\\mathsf T}M_0^{-1}\\mathbf p = \\tfrac67\\,p_1^2 - \\tfrac{18}{7}\\,p_1p_2 + \\tfrac{24}{7}\\,p_2^2', u => { M = [[1, 0], [0, 1]]; S = 38; axesP(1, true); dot(P0, ACC, 10); label('K = 32.2 J', scr(P0[0], P0[1])[0] + 18, scr(P0[0], P0[1])[1] - 14, ACC, 26, 'left', ease(u - 1.5)); }],
+ ['colour', 10, 'V · THE MAP', 'The colour comes from the motion', 'Each point is run forward, gravity and all, beside a twin started 0.0001 rad apart. Bright: they parted. Dark: they stayed.',
+  '\\text{bright}\\iff\\text{the twin goes its own way}', u => { M = [[1, 0], [0, 1]]; S = 38; mapImage(ease(u / 3)); axesP(1, true); }],
+ ['thrK', 9, 'V · THE MAP', 'The thresholds are curves', 'All strikes that give exactly 9.8 J lie on one curve. Inside it, no rod can go over the top: the dark pupil.',
+  'K = 9.8,\\quad 29.4,\\quad 39.2\\ \\text{J}', u => { M = [[1, 0], [0, 1]]; S = 38; mapImage(1); axesP(1, true); ellipse(9.8, '#fff', ease(u - 1)); ellipse(29.4, '#fff', ease(u - 2.5)); ellipse(39.2, '#fff', ease(u - 4)); }],
+ ['G', 9, 'VI · THE LEAN', 'Write the energy with a matrix', 'K = pᵀGp, with G half of M₀⁻¹. The off-diagonal entry comes from the tie C.',
+  'K = \\mathbf p^{\\mathsf T}G\\,\\mathbf p,\\qquad G = \\begin{pmatrix} \\tfrac67 & ' + hl('-\\tfrac97') + ' \\\\ ' + hl('-\\tfrac97') + ' & \\tfrac{24}{7} \\end{pmatrix}', u => { M = [[1, 0], [0, 1]]; S = 38; mapImage(0.5); axesP(1, true); ellipse(9.8, '#fff', 1); ellipse(39.2, '#fff', 1); }],
+ ['tilt', 10, 'VI · THE LEAN', 'How much it leans', 'Without the off-diagonal entry the ellipses would stand straight. With it, the long axis is tilted by 22.5°, and 3.49 times the short one.',
+  '\\varphi = \\tfrac12\\arctan\\frac{2G_{12}}{G_{11}-G_{22}} = 22.5^\\circ,\\qquad \\frac{\\text{long}}{\\text{short}} = 3.49', u => { M = [[1, 0], [0, 1]]; S = 38; mapImage(0.4); axesP(1, true); ellipse(39.2, '#fff', 1);
+    const c = Math.cos(Math.PI / 8), s = Math.sin(Math.PI / 8); line([-13 * c, -13 * s], [13 * c, 13 * s], GOLD, 3, ease(u - 1)); g.save(); arc(512, 370, 160, 0, -Math.PI / 8 * ease(u - 2), GOLD, 3, 1); g.restore(); label('22.5°', 690, 350, GOLD, 28, 'left', ease(u - 2.5)); }],
+ ['back', 9, 'VI · THE LEAN', 'The lean, felt', 'The strike (0, 1) pushes only the lower rod. Multiply by M₀⁻¹: the upper rod starts backwards at 2.57 rad/s.',
+  '\\dot{\\boldsymbol\\theta} = M_0^{-1}\\begin{pmatrix}0\\\\1\\end{pmatrix} = \\begin{pmatrix}' + hl('-\\tfrac{18}{7}') + '\\\\ \\tfrac{48}{7}\\end{pmatrix} = \\begin{pmatrix}-2.57\\\\ 6.86\\end{pmatrix}\\ \\text{rad/s}',
+  u => { badge('gravity off'); pendulum(0, 0, { alpha: 0.25, lw: 5 }); const st = state(R.drag, clamp((u - 1.2) * 0.4, 0, 4)); pendulum(st[0], st[1]); }],
+ ['skew', 9, 'VI · THE LEAN', 'The two axes are skew', 'Measured by the energy itself, the p₁ axis and the p₂ axis meet at 138.6°, not 90°. Square paper hides that.',
+  '\\cos\\alpha = \\frac{G_{12}}{\\sqrt{G_{11}G_{22}}}\\quad\\Rightarrow\\quad \\alpha = 138.6^\\circ', u => { M = [[1, 0], [0, 1]]; S = 38; mapImage(0.4); axesP(1, true); ellipse(39.2, '#fff', 0.8); }],
+ ['want', 9, 'VII · STRAIGHT AXES', 'What we want', 'New coordinates X, Y, made linearly from p₁, p₂, in which the energy is a plain sum of squares. Then equal energy is a circle.',
+  '\\begin{pmatrix}X\\\\Y\\end{pmatrix} = T\\begin{pmatrix}p_1\\\\p_2\\end{pmatrix},\\qquad K = X^2 + Y^2 \\iff T^{\\mathsf T}T = G', u => { M = [[1, 0], [0, 1]]; S = 38; mapImage(0.3); axesP(1, true); ellipse(39.2, '#fff', 0.8); }],
+ ['free', 8, 'VII · STRAIGHT AXES', 'One angle is still free', 'Turn any solution by a rotation Q and it still solves the condition. The mathematics leaves the angle open; physics chooses it.',
+  '(QT)^{\\mathsf T}(QT) = T^{\\mathsf T}Q^{\\mathsf T}QT = T^{\\mathsf T}T = G', u => { M = [[1, 0], [0, 1]]; S = 38; mapImage(0.3); axesP(1, true); ellipse(39.2, '#fff', 0.8); }],
+ ['spin', 9, 'VII · STRAIGHT AXES', 'Pattern one: spin', 'Both rods turn at the same rate, so the pendulum turns as one straight stick. Its inertia about the pin is 8/3.',
+  '\\mathbf e = \\begin{pmatrix}1\\\\1\\end{pmatrix},\\qquad I_s = \\mathbf e^{\\mathsf T}M_0\\mathbf e = A + B + 2C = \\tfrac83', u => { badge('gravity off'); const st = state(R.spin, clamp((u - 1) * 0.5, 0, 4)); pendulum(st[0], st[1], { c1: GOLD, c2: GOLD }); }],
+ ['fold', 9, 'VII · STRAIGHT AXES', 'Pattern two: fold', 'The rods turn against each other, the lower 11/5 times as fast, so their angular momenta cancel. Only the elbow bends.',
+  '\\mathbf v = \\frac{1}{I_s}\\begin{pmatrix} -(B+C) \\\\ A+C \\end{pmatrix} = \\begin{pmatrix}-\\tfrac{5}{16}\\\\ \\tfrac{11}{16}\\end{pmatrix}', u => { badge('gravity off'); const st = state(R.fold, clamp((u - 1) * 0.5, 0, 4)); pendulum(st[0], st[1], { c1: BLUE, c2: BLUE }); }],
+ ['split', 9, 'VII · STRAIGHT AXES', 'Every motion is some of each', 'Any pair of angular speeds is so much spin plus so much fold. δ = θ̇₂ − θ̇₁ is how fast the elbow opens.',
+  '\\dot{\\boldsymbol\\theta} = ' + hg('\\bar\\omega\\,\\mathbf e') + ' + ' + hb('\\delta\\,\\mathbf v') + ',\\qquad \\delta = \\dot\\theta_2 - \\dot\\theta_1', u => { badge('gravity off'); const t = clamp((u - 1) * 0.5, 0, 4); const a = state(R.spin, t), b = state(R.fold, t);
+    pendulum(a[0], a[1], { pin: [230, 170], s: 120, lw: 6, c1: GOLD, c2: GOLD }); label('spin', 230, 600, GOLD, 30, 'center'); label('+', 512, 360, INK, 44, 'center'); pendulum(b[0], b[1], { pin: [794, 170], s: 120, lw: 6, c1: BLUE, c2: BLUE }); label('fold', 794, 600, BLUE, 30, 'center'); }],
+ ['orth', 9, 'VII · STRAIGHT AXES', 'Spin and fold share no energy', 'Measured with the mass matrix, the two patterns are perpendicular. So no energy term mixes them.',
+  '\\mathbf e^{\\mathsf T}M_0\\,\\mathbf v = \\frac{(A+C)\\cdot(-(B+C)) + (C+B)(A+C)}{I_s} = 0', u => { label('spin', 300, 360, GOLD, 34, 'center', 1); label('⟂', 512, 360, INK, 44, 'center'); label('fold', 724, 360, BLUE, 34, 'center', 1); }],
+ ['Ksplit', 9, 'VII · STRAIGHT AXES', 'So the energy splits', 'Put the split into ½θ̇ᵀM₀θ̇. The cross term is zero, and two clean pieces remain, with μ = 7/96.',
+  'K = \\tfrac12\\,I_s\\,\\bar\\omega^2 + \\tfrac12\\,\\mu\\,\\delta^2,\\qquad \\mu = \\mathbf v^{\\mathsf T}M_0\\mathbf v = \\frac{\\det M_0}{I_s} = \\tfrac{7}{96}', u => { label('spin energy', 300, 360, GOLD, 32, 'center'); label('+', 512, 360, INK, 44, 'center'); label('fold energy', 724, 360, BLUE, 32, 'center'); }],
+ ['box', 10, 'VII · STRAIGHT AXES', 'Spin energy plus fold energy', 'I_s ω̄ is exactly the total angular momentum L = p₁ + p₂. The energy of a strike is this sum, and nothing else.',
+  '\\boxed{\\,K = ' + hg('\\frac{L^2}{2I_s}') + ' + ' + hb('\\frac{\\mu}{2}\\,(\\dot\\theta_2-\\dot\\theta_1)^2') + '\\,},\\qquad L = p_1 + p_2', u => { label('spin: turn the whole as one stick', 512, 280, GOLD, 30, 'center'); label('+', 512, 370, INK, 44, 'center'); label('fold: bend the elbow', 512, 460, BLUE, 30, 'center'); }],
+ ['XY', 10, 'VII · STRAIGHT AXES', 'The new coordinates', 'Take X as the square root of the spin energy and Y of the fold energy. With the numbers, T is this matrix.',
+  'X = \\frac{p_1+p_2}{\\sqrt{2I_s}},\\quad Y = \\sqrt{\\tfrac{\\mu}{2}}\\,(\\dot\\theta_2-\\dot\\theta_1)\\quad\\Rightarrow\\quad T = \\begin{pmatrix} 0.4330 & 0.4330 \\\\ -0.8183 & 1.8003 \\end{pmatrix}', u => { M = [[1, 0], [0, 1]]; S = 38; mapImage(0.3); axesP(1, true); ellipse(39.2, '#fff', 0.8); }],
+ ['inv', 9, 'VII · STRAIGHT AXES', 'It can be undone', 'The determinant is 3/√7, not zero. Every strike has exactly one (X, Y), and every (X, Y) exactly one strike.',
+  '\\det T = \\frac{3}{\\sqrt7} = 1.134,\\qquad T^{-1} = \\begin{pmatrix} 1.5877 & -0.3819 \\\\ 0.7217 & 0.3819 \\end{pmatrix}', u => { M = [[1, 0], [0, 1]]; S = 38; mapImage(0.3); axesP(1, true); ellipse(39.2, '#fff', 0.8); }],
+ ['axes', 10, 'VII · STRAIGHT AXES', 'Yes, the axes change', 'The new axes are lines in the old plane: pure spin at 24.4°, pure fold at 135°. On this paper they are 110.6° apart.',
+  '\\text{spin: } \\mathbf p\\propto(11,\\,5),\\ 24.4^\\circ\\qquad \\text{fold: } \\mathbf p\\propto(-1,\\,1),\\ 135^\\circ', u => { M = [[1, 0], [0, 1]]; S = 38; mapImage(0.4); axesP(0.5, true); ellipse(39.2, '#fff', 0.7); axesXY(ease(u - 1)); }],
+ ['move', 13, 'VII · STRAIGHT AXES', 'Redraw the map on the new axes', 'Every point keeps its strike and its colour. Only its place on the paper moves, until spin is across and fold is up.',
+  '(p_1,\\ p_2)\\ \\longmapsto\\ (X,\\ Y) = T\\,(p_1,\\ p_2)', u => { M = matrix(ease((u - 1.5) / 9)); S = 38; mapImage(1); axesP(0.5, false); ellipse(9.8, '#fff', 0.9); ellipse(39.2, '#fff', 0.9); axesXY(1); }],
+ ['circles', 8, 'VII · STRAIGHT AXES', 'Equal energy is now a circle', 'In X and Y the thresholds are circles, and energy is the squared distance from the centre.',
+  'X^2 + Y^2 = 9.8,\\quad 29.4,\\quad 39.2\\ \\text{J}', u => { M = matrix(1); S = 38; mapImage(1); ellipse(9.8, '#fff', 1); ellipse(29.4, '#fff', 1); ellipse(39.2, '#fff', 1); axesXY(1); }],
+ ['shear', 10, 'VII · STRAIGHT AXES', 'The shear inside T', 'Completing the square shows a shear by 3/2 = C/B. After it, the horizontal axis measures the upper rod\'s own speed.',
+  'K = \\tfrac67\\left(p_1 - \\tfrac32\\,p_2\\right)^2 + \\tfrac32\\,p_2^2,\\qquad p_1 - \\tfrac{C}{B}\\,p_2 = \\tfrac{7}{12}\\,\\dot\\theta_1', u => { M = matrix(lerp(1, 1 / 3, ease((u - 1) / 3)) * (1 - ease((u - 6) / 3)) + ease((u - 6) / 3)); S = 38; mapImage(1); ellipse(39.2, '#fff', 1); }],
+ ['nograv', 9, 'VIII · THE 60° LINES', 'Switch gravity off', 'Then nothing twists the pendulum from outside. Both the total angular momentum and the energy stay fixed.',
+  'g = 0:\\qquad \\dot L = 0,\\qquad \\dot E = 0', u => { badge('gravity off'); M = matrix(1); S = 38; mapImage(0.35); axesXY(1); }],
+ ['barrier', 12, 'VIII · THE 60° LINES', 'The elbow alone', 'At any elbow angle Δ the energy splits the same way, with I(Δ) the inertia of the pendulum frozen in that shape.',
+  'E = \\frac{L^2}{2I(\\Delta)} + \\frac{\\mu(\\Delta)}{2}\\,\\dot\\Delta^2,\\qquad I(\\Delta) = A + B + 2C\\cos\\Delta', u => barrierPic(u)],
+ ['fold4', 10, 'VIII · THE 60° LINES', 'Folded, a quarter of the inertia', 'Folded in half, Δ = π, the inertia is 2/3, a quarter of 8/3. To pass the fold, the energy must beat L²/2I_f: four times the spin energy.',
+  'I_f = A + B - 2C = \\tfrac23 = \\tfrac14 I_s,\\qquad E > \\frac{L^2}{2I_f} = 4\\,X^2', u => barrierPic(12)],
+ ['sixty', 10, 'VIII · THE 60° LINES', 'The 60° lines', 'With E = X² + Y², folding through needs Y² > 3X²: more than 60° away from pure spin.',
+  'X^2 + Y^2 > 4X^2\\iff Y^2 > 3X^2\\iff \\left|\\tfrac{Y}{X}\\right| > \\sqrt3\\iff |\\varphi| > 60^\\circ', u => { badge('gravity off'); M = matrix(1); S = 38; mapImage(0.5); axesXY(0.6);
+    const a = ease(u - 1); for (const d of [60, -60]) { const p = strikeAt(1600, d); line([-p[0], -p[1]], [p[0], p[1]], BLUE, 3, a); } arc(512, 370, 150, 0, -Math.PI / 3 * ease(u - 2), BLUE, 3, 1); label('60°', 600, 250, BLUE, 30, 'left', ease(u - 2.5)); }],
+ ['old', 10, 'VIII · THE 60° LINES', 'The same lines on the old map', 'Turn the map back. The 60° lines become p₁ = 0.67 p₂ and p₁ = 37.3 p₂: exactly the two bright streaks.',
+  'p_1 = \\left(19 \\mp 4\\sqrt{21}\\right)p_2 = 0.6697\\,p_2,\\ \\ 37.33\\,p_2', u => { M = matrix(1 - ease((u - 1) / 5)); S = lerp(38, 24, ease((u - 1) / 5)); mapImage(1); const a = 1; for (const d of [60, -60]) { const p = strikeAt(1600, d); line([-p[0], -p[1]], [p[0], p[1]], BLUE, 3, 0.8); } }],
+ ['grav', 9, 'VIII · THE 60° LINES', 'Gravity back on', 'Near these lines the elbow reaches the fold almost stopped. Gravity\'s small torque then decides, differently for twins a hair apart.',
+  '\\dot L = -\\tfrac{g}{2}\\,(3\\sin\\theta_1 + \\sin\\theta_2) \\neq 0', u => { badge('gravity on', INK); M = [[1, 0], [0, 1]]; S = 24; mapImage(1); }],
+ ['end', 10, 'THE WHOLE CHAIN', 'One strike, two descriptions', 'The same strike, the same energy: written with the two pushes, or as spin energy plus fold energy.',
+  'K = \\tfrac67 p_1^2 - \\tfrac{18}{7}p_1p_2 + \\tfrac{24}{7}p_2^2 = ' + hg('X^2') + ' + ' + hb('Y^2') + ' = ' + hg('\\frac{L^2}{2I_s}') + ' + ' + hb('\\frac{\\mu}{2}(\\dot\\theta_2-\\dot\\theta_1)^2'), u => { M = [[1, 0], [0, 1]]; S = 24; mapImage(1); }],
+];
+function dot0(p, col, a) { g.save(); g.globalAlpha = a; g.beginPath(); g.arc(p[0], p[1], 9, 0, 7); g.fillStyle = col; g.fill(); g.restore(); }
+function v2pic(u, withAngle) {
+    const th1 = 0.55, th2 = 1.15, q = pendulum(th1, th2), k = 150, a = ease(u - 1), b = ease(u - 2.5), c = ease(u - 4);
+    const v1 = [k * Math.cos(th1), -k * Math.sin(th1)], v2 = [0.55 * k * Math.cos(th2), -0.55 * k * Math.sin(th2)];   // screen y is down
+    const o = q.c2; arrow(o[0], o[1], o[0] + v1[0] * a, o[1] + v1[1] * a, GOLD, 5, a); arrow(o[0], o[1], o[0] + v2[0] * b, o[1] + v2[1] * b, BLUE, 5, b);
+    if (!withAngle) { arrow(o[0], o[1], o[0] + (v1[0] + v2[0]) * c, o[1] + (v1[1] + v2[1]) * c, INK, 4, c); label('l·θ̇₁', o[0] + v1[0] + 12, o[1] + v1[1], GOLD, 26, 'left', a); label('(l/2)·θ̇₂', o[0] + v2[0] + 12, o[1] + v2[1] + 30, BLUE, 26, 'left', b); }
+    else { arc(o[0], o[1], 70, -th1, -th2, ACC, 3, 1); label('θ₁ − θ₂', o[0] + 80, o[1] - 70, ACC, 28, 'left', 1); }
+}
+function barrierPic(u) {                 // L²/2I(Δ) against Δ for a fixed L: a hill at the fold
+    const x0 = 120, x1 = 960, yb = 600, A = 4 / 3, B = 1 / 3, C = 1 / 2, L = 4, f = d => L * L / (2 * (A + B + 2 * C * Math.cos(d))), sy = 30, a = ease(u / 2);
+    g.save(); g.strokeStyle = MUTED; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, yb); g.lineTo(x1, yb); g.moveTo(x0, yb); g.lineTo(x0, 80); g.stroke(); g.restore();
+    g.save(); g.strokeStyle = GOLD; g.lineWidth = 4; g.beginPath(); for (let i = 0; i <= 200 * a; i++) { const d = i / 200 * 2 * Math.PI, x = x0 + (x1 - x0) * i / 200, y = yb - sy * f(d); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore();
+    label('elbow angle Δ', x1, yb + 40, INK, 24, 'right'); label('0', x0, yb + 40, MUTED, 24, 'center'); label('π: folded', (x0 + x1) / 2, yb + 40, MUTED, 24, 'center'); label('2π', x1 - 10, yb + 76, MUTED, 22, 'right');
+    label('L²/2I(Δ)', x0 + 12, 70, GOLD, 26); label('straight: L²/2I_s', x0 + 20, yb - sy * f(0) - 16, GOLD, 22, 'left', ease(u - 2)); label('folded: L²/2I_f, 4 times higher', (x0 + x1) / 2 - 150, yb - sy * f(Math.PI) - 16, GOLD, 22, 'left', ease(u - 3));
+}
+
+// ------------------------------------------------------------------ clock, equations, captions
+const ST = {}; let TOTAL = 0; STEPS.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const stepAt = f => { const k = STEPS.findIndex(s => f < ST[s[0]][1]); return k < 0 ? STEPS.length - 1 : k; };
+let HTML = [], SCALE = [], SCALEP = [];
+function prepareEquations() {
+    const meas = $('meas');
+    STEPS.forEach((s, i) => { HTML[i] = katex.renderToString('\\displaystyle ' + s[5], { displayMode: false, throwOnError: true, trust: false, strict: false });
+        // measure the formula itself: an inline render in display style has the width of its content (a display block takes the whole line)
+        meas.innerHTML = katex.renderToString('\\displaystyle ' + s[5], { displayMode: false, throwOnError: true, strict: false });
+        meas.style.fontSize = '44px'; let r = meas.firstChild.getBoundingClientRect(); SCALE[i] = Math.min(1, 980 / r.width, 236 / r.height);
+        meas.style.fontSize = '27px'; r = meas.firstChild.getBoundingClientRect(); SCALEP[i] = Math.min(1, 980 / r.width, 112 / r.height); });
+    meas.innerHTML = '';
+}
+function texts(f) {
+    const k = stepAt(f), s = STEPS[k], t = (f - ST[s[0]][0]) / FPS, left = (ST[s[0]][1] - f) / FPS, last = k === STEPS.length - 1;
+    const cap = $('cap'); if (cap.dataset.k !== String(k)) { cap.dataset.k = String(k); cap.children[0].textContent = `${k + 1} / ${STEPS.length}`; cap.children[1].textContent = s[3]; cap.children[2].textContent = s[4];
+        // each formula sits in a box as wide as itself, centred, and that box is shrunk when the formula is wider than the panel
+        $('cur').innerHTML = `<span class="fit">${HTML[k]}</span>`; $('prev').innerHTML = k ? `<span class="fit">${HTML[k - 1]}</span>` : ''; $('part').textContent = s[2];
+        // measured as shown (offsetWidth ignores the transform), so the fonts in use are the ones measured
+        for (const [id, w, h] of [['cur', 930, 230], ['prev', 930, 108]]) { const e = document.querySelector('#' + id + ' .fit'); if (e) e.style.transform = `scale(${Math.min(1, w / e.offsetWidth, h / e.offsetHeight)})`; } }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); cap.children[i].style.opacity = a.toFixed(3); cap.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+    const e = ease((t - 0.5) / 0.8), out = last ? 1 : 1 - ease((0.4 - left) / 0.4); $('cur').style.opacity = (e * out).toFixed(3); $('prev').style.opacity = (0.75 * ease(t / 0.5) * out).toFixed(3);
+}
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1); g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = DARK; g.fillRect(0, 0, W, H);
+    const k = stepAt(f), s = STEPS[k]; M = [[1, 0], [0, 1]]; S = 38; g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); s[6]((f - ST[s[0]][0]) / FPS); g.restore(); texts(f);
+}
+window.renderFrame = renderFrame;
+
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
+    const m = matrix(1), dm = Math.max(...m.flatMap((r, i) => r.map((v, j) => Math.abs(v - T_[i][j])))); add('shear, stretch and turn equal T', dm < 1e-9, dm.toExponential(1));
+    let worst = 0; for (let i = 0; i < 50; i++) { const p = [Math.sin(i * 1.7) * 9, Math.cos(i * 2.3) * 7], X = T_[0][0] * p[0] + T_[0][1] * p[1], Y = T_[1][0] * p[0] + T_[1][1] * p[1]; worst = Math.max(worst, Math.abs(energyK(p) - X * X - Y * Y)); } add('K = X² + Y² on 50 strikes', worst < 1e-12, worst.toExponential(1));
+    const A = 4 / 3, B = 1 / 3, C = 1 / 2, Is = A + B + 2 * C, v = [-(B + C) / Is, (A + C) / Is]; add('e·M0·v = 0 (spin and fold share no energy)', Math.abs((A + C) * v[0] + (C + B) * v[1]) < 1e-15, ((A + C) * v[0] + (C + B) * v[1]).toExponential(1));
+    const mu = A * v[0] * v[0] + 2 * C * v[0] * v[1] + B * v[1] * v[1]; add('μ = vᵀM0v = 7/96', Math.abs(mu - 7 / 96) < 1e-15, mu.toFixed(6));
+    add('det T = 3/√7', Math.abs(T_[0][0] * T_[1][1] - T_[0][1] * T_[1][0] - 3 / Math.sqrt(7)) < 1e-12, (T_[0][0] * T_[1][1] - T_[0][1] * T_[1][0]).toFixed(4));
+    add('tilt of the ellipses 22.5°', Math.abs(0.5 * Math.atan2(2 * (-9 / 7), 6 / 7 - 24 / 7) * 180 / Math.PI + 67.5) < 1e-9, '22.5 (long axis)');
+    const w = [(B * 0 - C * 1) / (A * B - C * C), (A * 1 - C * 0) / (A * B - C * C)]; add('push on the lower rod: ω = (−2.57, 6.86)', Math.abs(w[0] + 18 / 7) < 1e-12 && Math.abs(w[1] - 48 / 7) < 1e-12, w.map(x => x.toFixed(3)).join(', '));
+    add('lash line 19 − 4√21 = 0.6697 sits at 60° from spin', (() => { const p = [19 - 4 * Math.sqrt(21), 1], X = T_[0][0] * p[0] + T_[0][1] * p[1], Y = T_[1][0] * p[0] + T_[1][1] * p[1]; return Math.abs(Math.atan2(Y, X) * 180 / Math.PI - 60) < 1e-9; })(), '60.000°');
+    add('energy of the shown strike (3.03, 4.03) is 32.2 J', Math.abs(energyK(P0) - 32.15) < 0.01, energyK(P0).toFixed(2));
+    let lmax = 0; for (let t = 0; t <= 4; t += 0.05) { const s = state(R.fold, t); lmax = Math.max(lmax, Math.abs(s[2] + s[3])); } add('fold run keeps p1 + p2 = 0 without gravity', lmax < 1e-12, lmax.toExponential(1));
+    let bend = 0; for (let t = 0; t <= 4; t += 0.05) { const s = state(R.spin, t); bend = Math.max(bend, Math.abs(s[1] - s[0])); } add('spin run stays straight', bend < 1e-9, bend.toExponential(1));
+    STEPS.forEach(s => { const n = s[4].split(/\s+/).length; add(`step ${s[0]}: time to read (${n} words)`, s[1] >= 0.24 * n + 1.5, `${s[1]} s, needs ${(0.24 * n + 1.5).toFixed(1)} s`); });
+    return out;
+}
+
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    MAP = new Image(); MAP.src = '../../../public/images/fig13/chaos-sheet-fine.webp'; await MAP.decode();
+    await Promise.all(['30px "IBM Plex Mono"', '56px "Instrument Serif"', '32px "IBM Plex Sans"', '44px KaTeX_Main', '44px KaTeX_Math'].map(s => document.fonts.load(s).catch(() => null)));
+    prepareEquations();
+    R = { drag: run(SPACE, [0, 0, 0, 1], 4), spin: run(SPACE, [0, 0, 5.5, 2.5], 4), fold: run(SPACE, [0, 0, 1.2, -1.2], 4), grav: run(ROD, [0, 0, ...P0], 8) };
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 ---
 name: explainer-film
-description: Make a short explanatory animation (an "explainer film", 1 to 2 minutes, captioned, no sound) that teaches one idea in physics, mathematics or data, as a live HTML page that is also rendered to an MP4. Use this skill whenever the user asks for an animation, a film, a video, a clip, a "small cute video", an animated explanation, or says "animate this", "show how it is built", "make a film of this figure", "explain it in an animation", or wants a picture transformed, populated or zoomed step by step, even if they do not use the word film. Also use it to revise or extend an existing film in tools/fig13/gift/.
+description: Make a short explanatory animation (an "explainer film", 1 to 2 minutes, captioned, no sound) that teaches one idea in physics, mathematics or data, as a live HTML page that is also rendered to an MP4. Use this skill whenever the user asks for an animation, a film, a video, a clip, a "small cute video", an animated explanation, or says "animate this", "show how it is built", "make a film of this figure", "explain it in an animation", or wants a picture transformed, populated or zoomed step by step, even if they do not use the word film. Also use it to revise or extend an existing film made this way.
+compatibility: Needs a browser that can be driven from a script (Node with Playwright and Chromium) to check and render, ffmpeg to encode, and Python with Pillow for contact sheets. Without them the film page still works when opened in a browser; say which steps could not be run.
 ---
 
 # Explainer film
@@ -16,6 +17,18 @@ The films that were liked had three things in common, and everything below serve
 
 Start from the bundled template. It already runs, has the stage, captions, timeline, camera and checks, and it is much
 cheaper to change a working film than to write one.
+
+## The other skills of this family
+
+If installed, read the one that matches the step you are on; each also works alone.
+
+- `film-storyboard`: the order of scenes, captions, timing, two worked examples.
+- `film-motion-and-layout`: stage, type, colours, easing, camera, drawing through a matrix, many marks.
+- `film-check-and-render`: the checks, contact sheets, rendering, and the traps met so far.
+- `linear-map-animation`: straightening a tilted picture with an exact, invertible shear, stretch and turn.
+- `physics-in-films`: integrating the motion in the page, twins, gravity off and on, checks.
+- `double-pendulum-momentum-map`: the subject of the model films, with every number checked.
+- `skill-transfer-bundle`: handing skills and files over for another session to install.
 
 ## The order of work
 
@@ -43,7 +56,8 @@ a complete worked example. Show the storyboard to the user if they asked to appr
 
 ### 3. Build from the template
 
-Copy `assets/film-template.html` to the film's place (in this repository: `tools/<figure>/gift/<name>.html`).
+Copy `assets/film-template.html`, and the folder `assets/fonts` next to it, to the film's place (in the Phyein Usul repository,
+Numa1997/SiteTest: `tools/<figure>/gift/<name>.html`, where the site's fonts are used instead).
 Keep the part marked KEEP. Replace the part marked REPLACE: the scene list, the data, and the drawing of each scene.
 Read `references/motion-and-layout.md` before you draw: it has the stage geometry, the type sizes, the easing rules, the camera,
 and the formulas for drawing a picture through a changing linear map.
@@ -74,8 +88,8 @@ scenes, anything simplified).
 
 ### 6. Only after the user says it is good
 
-Add it to the site (in this repository: the list in `tools/fig13/gift/film_page.py`, then `publish_films.py`), write what the
-page now shows into the docs page of the figure, and update the notes. A film the user has not judged stays off the site.
+Add it where the user keeps their films (in the Phyein Usul repository: the list in `tools/fig13/gift/film_page.py`, then
+`publish_films.py`), write what the page now shows into the docs of that page, and update the notes. A film the user has not judged stays off the site.
 
 ## Rules of motion, text and honesty
 
@@ -109,6 +123,9 @@ These are short because the references explain them; they are here so you never 
   turned. Fill the stage with the picture's darkest colour.
 - An inset that shows the example was too small to read on a phone. An example window is at least 400 px of the 1080.
 - A test clicked before the picture had loaded. Wait for `window.__ready`.
+- A function named `top` stopped the whole film before its first frame ("Identifier 'top' has already been declared"): the
+  browser already owns `top`, `parent`, `name`, `status`, `length`, `origin`, `history`, `screen`. Give drawing functions
+  names like `drawTop`. If a check times out waiting for `__ready`, open the page and read its first script error.
 - A claim in a caption came from looking at a picture ("starts at roughly 20 J"). Measured, it was 12 to 16 J. Measure first.
 
 ## Files
@@ -118,4 +135,7 @@ These are short because the references explain them; they are here so you never 
 - `references/motion-and-layout.md`: stage, type, colour, easing, camera, drawing through a matrix, dots, labels.
 - `references/checks-and-render.md`: the commands, what to check, the encoder settings, sizes.
 - `scripts/check_film.cjs`, `scripts/contact_sheet.py`, `scripts/render_film.cjs`.
-- A finished film to read as a model: `tools/fig13/gift/eye.html` in this repository.
+- `assets/example-eye/eye.html` with `chaos-sheet-fine.webp`: the finished film "Why the map is an eye" (129.5 s, 16 scenes, 22 checks).
+  Read it as the model for a real film: simulations precomputed and indexed by time, dots read from a stored picture, a linear map
+  animated in three moves, its own checks. It runs from inside the skill folder.
+- `assets/fonts/`: the three house fonts (Instrument Serif, IBM Plex Sans, IBM Plex Mono) with their SIL Open Font Licences.

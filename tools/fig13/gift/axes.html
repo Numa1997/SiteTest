@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin and fold in a real pendulum</title>
+<!-- Film (phone first, 1080 x 1920, 30 frames a second), the sequel to eye.html: what the straightened axes mean for a real pendulum.
+     Top: pendulums in real space, integrated here (RK4, 1/2400 s steps). Bottom: the strike plane, first as on the page, then straightened.
+     Scenes: same strike, new name; gravity off; push only the lower rod (the upper rod moves back: the tie); keep the upper rod still
+     (push it 1.5 times as hard: the shear); spin; fold; energies add; fold-through at 60 degrees without gravity; why 60 degrees; gravity
+     back on: a hair decides on the 60 degree line; the machine with no tie (lower rod hung at its middle): an upright map and no chaos.
+     Numbers: tools/fig13/spin_fold_check.wl. Built with the skill explainer-film. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">Spin and fold in a real pendulum</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', MUTED = '#b9a59b', ACC = '#e2a2aa', DARK = '#140d10', BLUE = '#8ce6ff', GOLD = '#ffd27a';
+const FPS = 30, W = 1024;
+
+// ------------------------------------------------------------------ machines: [A, B, C, U1, U2] in kg m^2 and J (Dullin's form)
+const ROD = [4 / 3, 1 / 3, 1 / 2, 14.7, 4.9];      // two equal uniform rods, 1 kg, 1 m, g = 9.8
+const SPACE = [4 / 3, 1 / 3, 1 / 2, 0, 0];         // the same, gravity off
+const NOTIE = [4 / 3, 1 / 12, 0, 14.7, 0];         // the lower rod hung at its middle: no tie (C = 0), gravity cannot turn it
+function deriv(P, s) {
+    const [A, B, C, U1, U2] = P, [a, b, p1, p2] = s, d = a - b, c = C * Math.cos(d), D = A * B - c * c, cp = -C * Math.sin(d);
+    const Tk = (B * p1 * p1 - 2 * c * p1 * p2 + A * p2 * p2) / (2 * D), dT = -cp * p1 * p2 / D + Tk * 2 * c * cp / D;
+    return [(B * p1 - c * p2) / D, (A * p2 - c * p1) / D, -dT - U1 * Math.sin(a), dT - U2 * Math.sin(b)];
+}
+function run(P, s0, T) {                           // states stored 240 times a second
+    const h = 1 / 2400, n = Math.round(T * 240), r = new Float64Array((n + 1) * 4); let s = s0.slice();
+    for (let i = 0; i <= n; i++) { r.set(s, 4 * i); for (let j = 0; j < 10; j++) {
+        const k1 = deriv(P, s), k2 = deriv(P, s.map((v, q) => v + h / 2 * k1[q])), k3 = deriv(P, s.map((v, q) => v + h / 2 * k2[q])), k4 = deriv(P, s.map((v, q) => v + h * k3[q]));
+        s = s.map((v, q) => v + h / 6 * (k1[q] + 2 * k2[q] + 2 * k3[q] + k4[q])); } }
+    return { r, T, P };
+}
+const state = (R, t) => { const u = clamp(t, 0, R.T) * 240, i = Math.min(Math.floor(u), R.r.length / 4 - 2), f = u - i; return [0, 1, 2, 3].map(q => lerp(R.r[4 * i + q], R.r[4 * i + 4 + q], f)); };
+const omega = (P, p) => { const [A, B, C] = P, D = A * B - C * C; return [(B * p[0] - C * p[1]) / D, (A * p[1] - C * p[0]) / D]; };
+const energy = (P, p) => { const [A, B, C] = P, D = A * B - C * C; return (B * p[0] * p[0] - 2 * C * p[0] * p[1] + A * p[1] * p[1]) / (2 * D); };
+const tipOf = (P, s) => P[2] === 0 ? [Math.sin(s[0]) + 0.5 * Math.sin(s[1]), Math.cos(s[0]) + 0.5 * Math.cos(s[1])] : [Math.sin(s[0]) + Math.sin(s[1]), Math.cos(s[0]) + Math.cos(s[1])];
+
+// ------------------------------------------------------------------ spin and fold (spin_fold_check.wl): (X, Y) = T (p1, p2), K = X^2 + Y^2
+const T_ = [[Math.sqrt(3) / 4, Math.sqrt(3) / 4], [-5 * Math.sqrt(3 / 7) / 4, 11 * Math.sqrt(3 / 7) / 4]];
+const TI = [[11 / (4 * Math.sqrt(3)), -Math.sqrt(7 / 3) / 4], [5 / (4 * Math.sqrt(3)), Math.sqrt(7 / 3) / 4]];
+const toXY = p => [T_[0][0] * p[0] + T_[0][1] * p[1], T_[1][0] * p[0] + T_[1][1] * p[1]];
+const strikeAt = (K, deg) => { const X = Math.sqrt(K) * Math.cos(deg * Math.PI / 180), Y = Math.sqrt(K) * Math.sin(deg * Math.PI / 180); return [TI[0][0] * X + TI[0][1] * Y, TI[1][0] * X + TI[1][1] * Y]; };
+const SHEAR = 1.5, SX = Math.sqrt(6 / 7), SY = Math.sqrt(3 / 2), TURN = -62.1144331639 * Math.PI / 180;
+function matrix(u) {                                // the three moves of eye.html in turn, u from 0 to 1
+    const us = ease(u * 3), ud = ease(u * 3 - 1), ur = ease(u * 3 - 2), s = SHEAR * us, dx = lerp(1, SX, ud), dy = lerp(1, SY, ud), c = Math.cos(TURN * ur), n = Math.sin(TURN * ur);
+    const m = [[dx, -dx * s], [0, dy]]; return [[c * m[0][0] - n * m[1][0], c * m[0][1] - n * m[1][1]], [n * m[0][0] + c * m[1][0], n * m[0][1] + c * m[1][1]]];
+}
+
+// ------------------------------------------------------------------ the strikes of the film
+const P0 = [3.03, 4.03];                              // the iris strike of eye.html
+const PDRAG = [0, 1], PSTILL = [1.5, 1], PSPIN = [5.5, 2.5], PFOLD = [1.2, -1.2];
+const P55 = strikeAt(40, 55), P65 = strikeAt(40, 65), PLASH = strikeAt(100, 60), PNT = [4.5, 0.5];
+let R;
+
+// ------------------------------------------------------------------ timeline
+const SC = [
+    ['same', 10, '1 · SAME STRIKE, NEW NAME', 'Straightening moves no pendulum', 'It only renames each strike: instead of two pushes, how much spin and how much fold.'],
+    ['space', 5.5, '2 · GRAVITY OFF', 'Let the strike act alone', 'For a moment, switch gravity off, as on a space station.'],
+    ['drag', 9, '3 · THE TIE', 'Push only the lower rod', 'The upper rod moves too, and backwards. The rods are tied at the elbow, so a push on one drags the other.'],
+    ['still', 8.5, '4 · THE SHEAR', 'Keep the upper rod still', 'Push the upper rod as well, 1.5 times as hard, and at the first instant it does not move. That 1.5 is the shear.'],
+    ['spin', 8, '5 · SPIN', 'Both rods turn together', 'The pendulum turns as one straight stick, and without gravity it stays straight for ever.'],
+    ['fold', 8.5, '6 · FOLD', 'The rods turn against each other', 'Their angular momenta cancel. All the motion goes into bending the elbow.'],
+    ['add', 9, '7 · SPIN PLUS FOLD', 'Every strike is some of each', 'Their energies add like the squares of two sides of a right triangle. So strikes of equal energy lie on a circle.'],
+    ['cross', 11, '8 · THE 60° LINE', 'Same energy, two splits', 'At 55° from pure spin the elbow bends and swings back. At 65° it folds right through, again and again.'],
+    ['why', 9.5, '9 · WHY 60°', 'A folded stick turns four times easier', 'So the spin costs four times more energy at the fold. The elbow gets through when fold² is more than 3 × spin²: above 60°.'],
+    ['grav', 11, '10 · GRAVITY BACK ON', 'Here a hair decides', 'On the 60° line the elbow reaches the fold almost stopped, and gravity tips it. The twin, a hair apart, goes the other way.'],
+    ['notie', 10, '11 · NO TIE', 'A machine with nothing to shear', 'Hang the lower rod at its middle. Gravity cannot turn it, and the rods no longer drag each other. The twins stay together.'],
+    ['upright', 8.5, '12 · ITS MAP', 'Upright, and dark everywhere', 'Its curves of equal energy stand upright without any shear, and no strike is chaotic. No tie, no lean, no eye.'],
+    ['end', 8, '13 · OUR PENDULUM', 'Same pendulum, better names', 'The straightened eye is our pendulum, each strike named by what it does: spin and fold.'],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS, ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+const inS = (name, f) => f >= ST[name][0] && f < ST[name][1];
+const sceneOf = f => { let k = SC.findIndex(s => f < ST[s[0]][1]); return SC[k < 0 ? SC.length - 1 : k][0]; };
+
+// ------------------------------------------------------------------ the two panels
+const TOP = { y0: 0, y1: 640 }, BOT = { y0: 654, y1: 1024, cx: 512, cy: 839 }, SB = 16;   // px per kg m^2/s (or per sqrt(J) when straightened)
+let M = [[1, 0], [0, 1]];
+const scrB = (x, y) => [BOT.cx + SB * (M[0][0] * x + M[0][1] * y), BOT.cy - SB * (M[1][0] * x + M[1][1] * y)];
+function label(g, txt, x, y, col, size, align) {
+    size = size || 24; g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 12, W - w - 12);
+    g.textAlign = 'left'; g.fillStyle = 'rgba(20,13,16,.8)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y);
+}
+function pendulum(g, cx, cy, s, st, P, col, lw, alpha) {
+    const x1 = cx + s * Math.sin(st[0]), y1 = cy + s * Math.cos(st[0]), notie = P[2] === 0, h = notie ? 0.5 : 1;
+    const xa = notie ? x1 - h * s * Math.sin(st[1]) : x1, ya = notie ? y1 - h * s * Math.cos(st[1]) : y1, x2 = x1 + h * s * Math.sin(st[1]), y2 = y1 + h * s * Math.cos(st[1]);
+    g.save(); g.globalAlpha = alpha == null ? 1 : alpha; g.lineCap = 'round'; g.strokeStyle = col; g.lineWidth = lw;
+    g.beginPath(); g.moveTo(cx, cy); g.lineTo(x1, y1); g.stroke(); g.beginPath(); g.moveTo(xa, ya); g.lineTo(x2, y2); g.stroke();
+    g.fillStyle = col; for (const [x, y] of [[x1, y1], [x2, y2]]) { g.beginPath(); g.arc(x, y, lw * 1.25, 0, 7); g.fill(); }
+    if (notie) { g.beginPath(); g.arc(xa, ya, lw * 0.9, 0, 7); g.fill(); }
+    g.fillStyle = DARK; g.lineWidth = Math.max(1.5, lw * .4); g.beginPath(); g.arc(cx, cy, lw * 1.1, 0, 7); g.fill(); g.stroke(); g.restore();
+    return [x1, y1, x2, y2];
+}
+function trail(g, Rn, t, cx, cy, s, col) {
+    g.save(); g.lineCap = 'round'; g.lineWidth = 2.5; g.strokeStyle = col;
+    for (let k = 0; k < 28; k++) { const t1 = t - k * 0.05, t0 = t1 - 0.05; if (t0 < 0) break; g.globalAlpha = 0.6 * (1 - k / 28); g.beginPath();
+        for (let j = 0; j <= 6; j++) { const q = tipOf(Rn.P, state(Rn, lerp(t0, t1, j / 6))); j ? g.lineTo(cx + s * q[0], cy + s * q[1]) : g.moveTo(cx + s * q[0], cy + s * q[1]); } g.stroke(); }
+    g.restore();
+}
+function arcArrow(g, cx, cy, r, a0, a1, col, grow) {
+    const a = lerp(a0, a1, grow), back = a1 < a0; g.save(); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy, r, a0, a, back); g.stroke();
+    if (grow > 0.15) { const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a), d = a + (back ? -1 : 1) * Math.PI / 2; g.beginPath(); g.moveTo(x + 16 * Math.cos(d), y + 16 * Math.sin(d)); g.lineTo(x + 11 * Math.cos(d + 2.4), y + 11 * Math.sin(d + 2.4)); g.lineTo(x + 11 * Math.cos(d - 2.4), y + 11 * Math.sin(d - 2.4)); g.closePath(); g.fill(); }
+    g.restore();
+}
+function pushArrows(g, cx, cy, s, p, alpha, grow) {  // the strike on the hanging pendulum: an arc about each rod's pivot, as long as the push is large
+    if (alpha < 0.01) return; g.save(); g.globalAlpha = alpha;
+    const one = (x, y, v, lab, ly) => { if (Math.abs(v) < 1e-9) { label(g, lab + ' = 0', x + s * 0.75, ly, MUTED, 26); return; }
+        const span = clamp(0.5 + Math.abs(v) / 5, 0.7, 1.4), a0 = Math.PI / 2 + Math.sign(v) * span / 2, a1 = Math.PI / 2 - Math.sign(v) * span / 2;
+        arcArrow(g, x, y, s * 0.8, a0, a1, ACC, grow); label(g, lab + ' = ' + v.toFixed(2), x + s * 0.95, ly, ACC, 28); };
+    one(cx, cy, p[0], 'p₁', cy + s * 0.55); one(cx, cy + s, p[1], 'p₂', cy + s * 1.55); g.restore();
+}
+function badge(g, txt, on) { if (on < 0.01) return; g.globalAlpha = on; label(g, txt, W - 24, 46, txt.includes('off') ? BLUE : INK, 26, 'right'); g.globalAlpha = 1; }
+
+// ------------------------------------------------------------------ the bottom panel: the strike plane
+let MAP;
+function plane(g, f) {
+    const sc = sceneOf(f), notie = sc === 'notie' || sc === 'upright', u = inS('same', f) ? ramp('same', f, 3.2, 4.6) : 1;
+    M = notie ? [[1, 0], [0, 1]] : matrix(u);
+    g.save(); g.beginPath(); g.rect(0, BOT.y0, W, BOT.y1 - BOT.y0); g.clip(); g.fillStyle = DARK; g.fillRect(0, BOT.y0, W, BOT.y1 - BOT.y0);
+    if (!notie) {                                     // the chaos map, carried by the matrix; brighter while gravity is on
+        const PW = 20 * 16 / 9, PH = 20, kx = 2 * PW / MAP.width, ky = 2 * PH / MAP.height, gravOn = (f < ST.space[0] + 30 || f >= ST.grav[0]) ? 0.85 : 0.35;
+        g.save(); g.globalAlpha = gravOn; g.setTransform(SB * M[0][0] * kx, -SB * M[1][0] * kx, -SB * M[0][1] * ky, SB * M[1][1] * ky, BOT.cx + SB * (-M[0][0] * PW + M[0][1] * PH), BOT.cy - SB * (-M[1][0] * PW + M[1][1] * PH)); g.drawImage(MAP, 0, 0); g.restore();
+    }
+    const line = (a, b, col, lw, al, dash) => { g.save(); g.globalAlpha = al; g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash || []); g.beginPath(); const p = scrB(a[0], a[1]), q = scrB(b[0], b[1]); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); g.restore(); };
+    const curve = (E, col, al, P) => { g.save(); g.globalAlpha = al; g.strokeStyle = col; g.lineWidth = 2.5; g.beginPath();
+        for (let i = 0; i <= 180; i++) { const a = i / 90 * Math.PI; let p;
+            if (P) { p = [Math.sqrt(2 * P[0] * E) * Math.cos(a), Math.sqrt(2 * P[1] * E) * Math.sin(a)]; } else { const X = Math.sqrt(E) * Math.cos(a), Y = Math.sqrt(E) * Math.sin(a); p = [TI[0][0] * X + TI[0][1] * Y, TI[1][0] * X + TI[1][1] * Y]; }
+            const q = scrB(p[0], p[1]); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); g.restore(); };
+    if (!notie) {
+        line([-60, 0], [60, 0], INK, 2, 0.55 * (1 - ease(u * 1.5)), null); line([0, -60], [0, 60], INK, 2, 0.55 * (1 - ease(u * 1.5)));   // the old axes p1, p2
+        const sa = ease(u * 1.4 - 0.4), sp = [TI[0][0], TI[1][0]], fo = [TI[0][1], TI[1][1]];
+        line([-40 * sp[0], -40 * sp[1]], [40 * sp[0], 40 * sp[1]], INK, 2, 0.75 * sa); line([-40 * fo[0], -40 * fo[1]], [40 * fo[0], 40 * fo[1]], INK, 2, 0.75 * sa);   // spin and fold
+        const la = Math.max(ramp('cross', f, 0.5, 1.2), inS('same', f) ? 0 : 0.35);
+        for (const d of [60, -60]) { const p = strikeAt(400, d); line([-p[0], -p[1]], [p[0], p[1]], BLUE, 2.5, la); }
+        if (f >= ST.add[0]) curve(sc === 'cross' || sc === 'why' ? 40 : sc === 'grav' ? 100 : energy(ROD, P0), '#fff', 0.8, null);
+        if (u > 0.98) { label(g, 'spin →', W - 20, BOT.cy - 14, INK, 24, 'right'); const q = scrB(0, 0); label(g, 'fold ↑', q[0] + 14, BOT.y0 + 34, INK, 24); }
+        else { label(g, 'p₁ →', W - 20, BOT.cy - 14, INK, 24, 'right'); const q = scrB(0, 0); label(g, 'p₂ ↑', q[0] + 14, BOT.y0 + 34, INK, 24); }
+    } else {                                          // the machine with no tie: plain p1, p2 axes, upright ellipses
+        line([-60, 0], [60, 0], INK, 2, 0.55); line([0, -60], [0, 60], INK, 2, 0.55);
+        const ua = ramp('upright', f, 0.6, 1.5); for (const E of [9.8, 29.4]) curve(E, '#fff', 0.85 * ua, NOTIE);
+        label(g, 'p₁ →', W - 20, BOT.cy - 14, INK, 24, 'right'); label(g, 'p₂ ↑', BOT.cx + 14, BOT.y0 + 34, INK, 24);
+    }
+    // the strike of the scene, as a point
+    const pts = { same: [P0], add: [P0], drag: [PDRAG], still: [PSTILL], spin: [PSPIN], fold: [PFOLD], cross: [P55, P65], why: [P55, P65], grav: [PLASH], notie: [PNT], upright: [PNT], end: [P0] }[sc] || [];
+    pts.forEach((p, i) => { const q = scrB(p[0], p[1]); g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fillStyle = sc === 'cross' || sc === 'why' ? (i ? GOLD : BLUE) : ACC; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.5; g.stroke(); });
+    if (sc === 'add' && u > 0.98) {                     // the right triangle: spin part along, fold part up
+        const [X, Y] = toXY(P0), a = ramp('add', f, 1, 2), o = scrB(0, 0), sx = scrB(TI[0][0] * X, TI[1][0] * X), pt = scrB(P0[0], P0[1]);
+        g.save(); g.lineWidth = 5; g.lineCap = 'round'; g.globalAlpha = a; g.strokeStyle = GOLD; g.beginPath(); g.moveTo(o[0], o[1]); g.lineTo(sx[0], sx[1]); g.stroke(); g.strokeStyle = BLUE; g.beginPath(); g.moveTo(sx[0], sx[1]); g.lineTo(pt[0], pt[1]); g.stroke(); g.restore();
+    }
+    g.restore();
+    g.strokeStyle = 'rgba(245,241,234,.25)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, BOT.y0 - 7); g.lineTo(W, BOT.y0 - 7); g.stroke();
+}
+
+// ------------------------------------------------------------------ the top panel: pendulums in real space
+const PIN = [512, 120], SP = 125;                    // pin and px per metre: a full turn of the tip stays inside the panel
+function drawTop(g, f) {
+    const sc = sceneOf(f);
+    g.save(); g.beginPath(); g.rect(0, TOP.y0, W, TOP.y1 - TOP.y0); g.clip();
+    const gravOff = (f >= ST.space[0] && f < ST.grav[0]) ? Math.min(ramp('space', f, 0.8, 1.2), 1 - ramp('grav', f, 0.2, 1)) : 0;
+    badge(g, 'gravity off', gravOff); if (f >= ST.grav[0] + 20) badge(g, 'gravity on', ramp('grav', f, 0.6, 1));
+    const ghost = (alpha) => { if (alpha > 0.01) pendulum(g, PIN[0], PIN[1] + 200, SP, [0, 0], ROD, MUTED, 4, 0.35 * alpha); };   // where it started
+    const big = (Rn, t0, speed, col, twin, P, show) => {   // one pendulum running in the middle, with its trail
+        const t = clamp((sec(sc, f) - t0) * speed, 0, Rn.T); if (twin) { trail(g, twin, t, PIN[0], PIN[1] + 200, SP, BLUE); pendulum(g, PIN[0], PIN[1] + 200, SP, state(twin, t), twin.P, BLUE, 7, 0.9); }
+        trail(g, Rn, t, PIN[0], PIN[1] + 200, SP, ACC); pendulum(g, PIN[0], PIN[1] + 200, SP, state(Rn, t), Rn.P, col || INK, 8); return t; };
+    if (sc === 'same' || sc === 'end' || sc === 'add' || sc === 'space') {
+        pendulum(g, PIN[0], 90, 170, [0, 0], ROD, INK, 9);
+        pushArrows(g, PIN[0], 90, 170, P0, sc === 'space' ? 1 - ramp('space', f, 0, 1) : 1, sc === 'same' ? ramp('same', f, 0.8, 1.6) : 1);
+        if (sc === 'add') { const [X, Y] = toXY(P0), a = ramp('add', f, 1, 2), bar = (y, v, col, txt) => { g.globalAlpha = a; g.fillStyle = col; g.fillRect(150, y, v * 18, 26); label(g, txt, 150 + v * 18 + 18, y + 22, col, 24); g.globalAlpha = 1; };
+            bar(470, X * X, GOLD, `spin  ${(X * X).toFixed(1)} J`); bar(510, Y * Y, BLUE, `fold  ${(Y * Y).toFixed(1)} J`); bar(550, X * X + Y * Y, ACC, `total ${(X * X + Y * Y).toFixed(1)} J`); }
+    }
+    if (sc === 'drag') { ghost(1); const t = big(R.drag, 1.8, 0.45); const k = 1 - ramp('drag', f, 1.6, 0.6); pushArrows(g, PIN[0], PIN[1] + 200, SP, PDRAG, k, ramp('drag', f, 0.3, 1)); }
+    if (sc === 'still') { ghost(1); big(R.still, 2.2, 0.22); pushArrows(g, PIN[0], PIN[1] + 200, SP, PSTILL, 1 - ramp('still', f, 2, 0.6), ramp('still', f, 0.3, 1.2)); }
+    if (sc === 'spin') { big(R.spin, 1.2, 0.5); pushArrows(g, PIN[0], PIN[1] + 200, SP, PSPIN, 1 - ramp('spin', f, 1, 0.6), ramp('spin', f, 0.2, 0.8)); }
+    if (sc === 'fold') { big(R.fold, 1.2, 0.5); pushArrows(g, PIN[0], PIN[1] + 200, SP, PFOLD, 1 - ramp('fold', f, 1, 0.6), ramp('fold', f, 0.2, 0.8)); }
+    if (sc === 'cross') {
+        const t = clamp((sec('cross', f) - 1.6) * 0.8, 0, 6);
+        for (const [Rn, x, col, txt] of [[R.c55, 270, BLUE, '55°'], [R.c65, 754, GOLD, '65°']]) { trail(g, Rn, t, x, 300, 105, col); pendulum(g, x, 300, 105, state(Rn, t), Rn.P, INK, 7); label(g, txt, x, 560, col, 28, 'center'); }
+    }
+    if (sc === 'why') {
+        const a = ramp('why', f, 0.4, 1.4), b = ramp('why', f, 2.2, 1.4), spin = sec('why', f) * 0.9;
+        g.globalAlpha = a; pendulum(g, 270, 300, 105, [Math.PI / 2 + spin * 0.6, Math.PI / 2 + spin * 0.6], ROD, INK, 8); arcArrow(g, 270, 300, 225, -0.4, 0.4, GOLD, a); label(g, 'straight: I = 8/3 kg·m²', 270, 580, INK, 25, 'center');
+        g.globalAlpha = b; pendulum(g, 754, 300, 105, [Math.PI / 2 + spin * 1.2, -Math.PI / 2 + spin * 1.2], ROD, INK, 8); arcArrow(g, 754, 300, 125, -0.4, 0.4, GOLD, b); label(g, 'folded: I = 2/3, a quarter', 754, 580, INK, 25, 'center'); g.globalAlpha = 1;
+    }
+    if (sc === 'grav') { big(R.lash, 1.4, 0.8, INK, R.lashT); }
+    if (sc === 'notie' || sc === 'upright') { const t = clamp((sec(sc, f) - (sc === 'notie' ? 1.4 : -8.6)) * 0.9, 0, R.nt.T); trail(g, R.ntT, t, PIN[0], PIN[1] + 160, 170, BLUE); pendulum(g, PIN[0], PIN[1] + 160, 170, state(R.ntT, t), NOTIE, BLUE, 7, 0.9); trail(g, R.nt, t, PIN[0], PIN[1] + 160, 170, ACC); pendulum(g, PIN[0], PIN[1] + 160, 170, state(R.nt, t), NOTIE, INK, 8); }
+    g.restore();
+}
+
+// ------------------------------------------------------------------ captions and readout
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+const f2 = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+function readout(f) {
+    const sc = sceneOf(f), s = (P, p) => { const w = omega(P, p); return `ω₁ = ${f2(w[0])}, ω₂ = ${f2(w[1])} rad/s at the strike`; }; let t = '';
+    if (sc === 'same' || sc === 'end') { const [X, Y] = toXY(P0); t = `p₁ = 3.03, p₂ = 4.03 kg·m²/s\nspin² = ${(X * X).toFixed(1)} J, fold² = ${(Y * Y).toFixed(1)} J, total ${energy(ROD, P0).toFixed(1)} J`; }
+    else if (sc === 'space') t = 'gravity off: no torque from outside,\nso p₁ + p₂, the total angular momentum, stays fixed';
+    else if (sc === 'drag') t = `p₁ = 0, p₂ = 1\n${s(ROD, PDRAG)}`;
+    else if (sc === 'still') t = `p₁ = 1.5, p₂ = 1:  p₁ − 1.5 p₂ = 0\n${s(ROD, PSTILL)}`;
+    else if (sc === 'spin') t = `p₁ = 5.5, p₂ = 2.5\n${s(ROD, PSPIN)}`;
+    else if (sc === 'fold') t = `p₁ = 1.2, p₂ = −1.2:  p₁ + p₂ = 0\n${s(ROD, PFOLD)}`;
+    else if (sc === 'add') t = 'K = X² + Y²\nspin = (√3/4)(p₁ + p₂), fold = (√(3/7)/4)(11p₂ − 5p₁)';
+    else if (sc === 'cross') { const tt = clamp((sec('cross', f) - 1.6) * 0.8, 0, 6), d = st => st[1] - st[0]; t = `both 40 J · elbow angle Δ = θ₂ − θ₁\n55°: Δ = ${f2(d(state(R.c55, tt)))}   65°: Δ = ${f2(d(state(R.c65, tt)))} rad`; }
+    else if (sc === 'why') t = 'spin energy at the fold = 4 × spin²\nfolds through when fold² > 3 spin²  ⇔  angle > 60°';
+    else if (sc === 'grav') { const tt = clamp((sec('grav', f) - 1.4) * 0.8, 0, R.lash.T), a = tipOf(ROD, state(R.lash, tt)), b = tipOf(ROD, state(R.lashT, tt)); t = `100 J, split 60° · time ${tt.toFixed(2)} s\ntips apart by ${Math.hypot(a[0] - b[0], a[1] - b[1]).toFixed(3)} m`; }
+    else if (sc === 'notie' || sc === 'upright') { const tt = clamp((sec(sc, f) - (sc === 'notie' ? 1.4 : -8.6)) * 0.9, 0, R.nt.T), a = tipOf(NOTIE, state(R.nt, tt)), b = tipOf(NOTIE, state(R.ntT, tt)); t = sc === 'notie' ? `lower rod spins at ${f2(omega(NOTIE, PNT)[1])} rad/s for ever\ntips apart by ${Math.hypot(a[0] - b[0], a[1] - b[1]).toFixed(4)} m` : 'K = p₁²/(2·4/3) + p₂²/(2·1/12): no p₁p₂ term'; }
+    if ($('read').textContent !== t) $('read').textContent = t;
+}
+
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    drawTop(g, f); plane(g, f); captions(f); readout(f);
+}
+window.renderFrame = renderFrame;
+
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
+    const m = matrix(1), dm = Math.max(...m.flatMap((r, i) => r.map((v, j) => Math.abs(v - T_[i][j])))); add('shear, stretch and turn equal T of spin_fold_check.wl', dm < 1e-9, dm.toExponential(1));
+    const [X, Y] = toXY(P0); add('spin² + fold² = energy of the strike (J)', Math.abs(X * X + Y * Y - energy(ROD, P0)) < 1e-12, `${(X * X).toFixed(2)} + ${(Y * Y).toFixed(2)} = ${energy(ROD, P0).toFixed(2)}`);
+    add('push on the lower rod only: upper rod moves backwards', omega(ROD, PDRAG)[0] < 0, omega(ROD, PDRAG).map(v => v.toFixed(3)).join(', '));
+    add('p1 = 1.5 p2: upper rod still at the strike', Math.abs(omega(ROD, PSTILL)[0]) < 1e-12, omega(ROD, PSTILL)[0].toExponential(1));
+    let dmax = 0; for (let t = 0; t <= R.spin.T; t += 0.05) { const s = state(R.spin, t); dmax = Math.max(dmax, Math.abs(s[1] - s[0])); } add('spin without gravity stays straight (largest bend, rad)', dmax < 1e-6, dmax.toExponential(1));
+    let lmax = 0; for (let t = 0; t <= R.fold.T; t += 0.05) { const s = state(R.fold, t); lmax = Math.max(lmax, Math.abs(s[2] + s[3])); } add('fold: total angular momentum stays zero', lmax < 1e-9, lmax.toExponential(1));
+    const bend = Rn => { let b = 0; for (let t = 0; t <= Rn.T; t += 0.02) { const s = state(Rn, t); b = Math.max(b, Math.abs(s[1] - s[0])); } return b; };
+    add('55° at 40 J without gravity swings back (largest |Δ|, rad)', bend(R.c55) < Math.PI, bend(R.c55).toFixed(3)); add('65° at 40 J without gravity folds through (largest |Δ|, rad)', bend(R.c65) > Math.PI, bend(R.c65).toFixed(1));
+    const sep = (a, b, t) => { const u = tipOf(a.P, state(a, t)), v = tipOf(b.P, state(b, t)); return Math.hypot(u[0] - v[0], u[1] - v[1]); };
+    add('gravity on, 60° at 100 J: twins part (m apart at 4 s)', sep(R.lash, R.lashT, 4) > 0.3, sep(R.lash, R.lashT, 4).toFixed(3));
+    let nmax = 0; for (let t = 0; t <= R.nt.T; t += 0.05) nmax = Math.max(nmax, sep(R.nt, R.ntT, t)); add('no tie: twins stay together (largest gap, m)', nmax < 0.01, nmax.toExponential(1));
+    SC.forEach(s => { const w = s[4].split(/\s+/).length; add(`scene ${s[0]}: time to read (${w} words)`, s[1] >= 0.24 * w + 1.5, `${s[1]} s, needs ${(0.24 * w + 1.5).toFixed(1)} s`); });
+    return out;
+}
+
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    MAP = new Image(); MAP.src = '../../../public/images/fig13/chaos-sheet-fine.webp'; await MAP.decode();
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    R = { drag: run(SPACE, [0, 0, ...PDRAG], 4), still: run(SPACE, [0, 0, ...PSTILL], 4), spin: run(SPACE, [0, 0, ...PSPIN], 4), fold: run(SPACE, [0, 0, ...PFOLD], 4),
+          c55: run(SPACE, [0, 0, ...P55], 6), c65: run(SPACE, [0, 0, ...P65], 6), lash: run(ROD, [0, 0, ...PLASH], 7), lashT: run(ROD, [1e-4, 0, ...PLASH], 7),
+          nt: run(NOTIE, [0, 0, ...PNT], 18), ntT: run(NOTIE, [1e-4, 0, ...PNT], 18) };
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>
