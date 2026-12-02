@@ -136,6 +136,10 @@ if "slosh" in ONLY:
                        ny_interior=int(d["aud_ny_interior"]), ny_cellD=int(d["aud_ny_cellD"]), n_head_mfloor=int(d["aud_n_head_mfloor"]),
                        n_head_wall=int(d["aud_n_head_wall"]), n_floor=int(d["n_floor"]), s_max=f6(d["s_max"]), s_max_cellD=f6(d["aud_s_max_cellD"]),
                        det_min=f6(d["det_min"]), det_max=f6(d["det_max"]), n_gone=int(d["aud_n_gone"]), vmax=vmax, wall_s=round(time.time() - tc, 2))
+            if "aud_identity_resid" in d:   # 2 Dec 2026, plan step B: the work identity's terms by position, and the depth / wall histograms
+                for k_ in [x for x in d if x.startswith("aud_") and x[4:].split("_")[0] in ("I", "II", "III", "K", "IV", "V", "W", "Wpl", "dU", "identity")]:
+                    v_ = np.asarray(d[k_]); row[k_[4:]] = v_.tolist() if v_.ndim else float(v_)
+                for k_ in ("aud_Vh_by_depth", "aud_Vh_by_walldist"): row[k_[4:]] = np.asarray(d[k_]).tolist()
             rows.append(row); fh.write(json.dumps(row) + "\n"); fh.flush()
             if k < 3 or k % 50 == 0: say(f"slosh: step {k}  t {t:.4f}  gx {gx:.3f}  it {row['it']}  KE {row['KE_p']:.4e}  U_el {row['U_el']:.4e}  "
                                          f"yielded {row['n_yielded']}  ({row['wall_s']:.0f} s)")
@@ -173,6 +177,13 @@ if "slosh" in ONLY:
                   rest_marks=bool(rows[1]["KE_p"] <= 2.5e-8 and rows[2]["KE_p"] <= 8e-8 and rows[0]["PE"] - rows[5]["PE"] <= 2e-6),
                   d_grav_proj_le_2pct=bool(W("dE_grav_proj") <= 0.02 * (-dEm)), d_G2P_coll_le_2pct=bool(W("dE_G2P_coll") <= 0.02 * (-dEm)))
         tab["telescoping_abs_J"] = abs(led - dEm); tab["wall_logger_ratio"] = r_(-W("dE_wall"), Ewf + Ews)
+        if "identity_resid" in rows[-1]:   # plan step B: window sums of the identity's terms (J), by position, and the histograms
+            idk = [k_ for k_ in rows[-1] if k_.split("_")[0] in ("I", "II", "III", "K", "IV", "V", "W", "Wpl", "dU", "identity") and not isinstance(rows[-1][k_], list)]
+            tab["identity"] = {k_: W(k_) for k_ in idk}
+            tab["identity_resid_max_abs"] = max(abs(r["identity_resid"]) for r in rows[ia + 1:ib + 1])
+            for hk in ("Wpl_by_depth", "Wpl_by_walldist"): tab[hk] = np.sum([r[hk] for r in rows[ia + 1:ib + 1]], 0).tolist()
+            for hk in ("Vh_by_depth", "Vh_by_walldist"): tab[hk + "_a"] = rows[ia][hk] if hk in rows[ia] else None
+            tab["hist_bin_m"] = 0.00075
         dump(f"slosh_audit_{SUB}_summary.json", dict(sub=SUB, dx=DXA, steps=len(rows) - 1, window_requested=[ta, tb], table=tab, pass_marks=pm))
         say(f"slosh window: {json.dumps(tab)}"); say(f"slosh marks: {json.dumps(pm)}")
     except Exception as ex:

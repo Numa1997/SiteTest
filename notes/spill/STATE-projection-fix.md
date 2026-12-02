@@ -704,3 +704,11 @@ u_after_Fdev^2) (slab: before the floor faces are zeroed; the version without th
   harness has SFLAGS and DT_FAC. Launchers: tools/spill/kaggle/launch_cpu_script.sh, launch_l45.sh; wait2.sh takes SLUG.
 - GPU quota at 21:3x CET: 29 844 s used of 108 000 s (reset 5 Dec). 4.5 GPU smoke with evp_quad (v5): every smoke mark passes.
   4.5 full at 1.5 mm with evp_quad: step4-slosh-head-offline v6, launched 21:36 CET.
+- 4.5 at 1.5 mm with evp_quad (GPU v6, notes/spill/step4/quad_R3/): f 2.776 Hz PASS, zeta 0.151 PASS, late zeta > early PASS,
+  closure +0.469 FAIL (sinks 1.878 mJ vs loss 1.278 mJ), plastic 1.540 mJ (default 1.580). Inference: the stress-force weights
+  are not the main source of the excess heat in the pint. Step B decides.
+- Step B code: Stout._audit_identity (audit only): W_pl + dU_el - K = I + II + III + IV + V per step, each by position (wall strip,
+  top band, interior, 3 mm wide), K split into faces that add and that remove energy, histograms of W_pl by depth and wall distance
+  (0.75 mm bins). Marks as fixed in the handoff (2 Dec): M-a resid < 1e-9 J every step; M-b K at 1.5 mm within 20 % of 0.61 mJ
+  (heat unpaid) or of 1.35 mJ (bulk noise, paid), in between stop and report; M-c top-band share of W_pl(R3) - W_pl(R2):
+  > 60 % refutes the weights candidate, < 30 % supports it; M-d K_add and K_remove raw.

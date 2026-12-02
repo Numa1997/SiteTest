@@ -1613,15 +1613,16 @@ class Stout:
         evd = {}
         if self.evp:   # Step 4: the head's return map, after G2P, with the APIC velocity gradient C of the new step
             if getattr(self, "evp_consistent", False):   # the gradient of the kick's velocity at the P2G positions (step start)
-                ben, yl, gp, s_new, det, rres = evp_return_map(s["be"], self.evp_grad(s0["xp"], uk), dt, hw=getattr(self, "evp_hw", False))
+                Crm = self.evp_grad(s0["xp"], uk)
             elif getattr(self, "evp_projgrad", False):   # the gradient of the post-projection velocity (pre-extrapolation) at post-G2P positions
-                ben, yl, gp, s_new, det, rres = evp_return_map(s["be"], grad_projected(s["xp"], vel_proj, known, self.origin, self.dx, self.fshape), dt, hw=getattr(self, "evp_hw", False))
+                Crm = grad_projected(s["xp"], vel_proj, known, self.origin, self.dx, self.fshape)
             elif getattr(self, "evp_quad", False):   # 2 Dec 2026: the quadratic-weight gradient of the field G2P read, at the step's start
-                ben, yl, gp, s_new, det, rres = evp_return_map(s["be"], self.evp_grad_quad(s0["xp"], vel, vel_out), dt, hw=getattr(self, "evp_hw", False))
+                Crm = self.evp_grad_quad(s0["xp"], vel, vel_out)
             else:
-                ben, yl, gp, s_new, det, rres = evp_return_map(s["be"], s["C"], dt, hw=getattr(self, "evp_hw", False))
+                Crm = s["C"]
+            ben, yl, gp, s_new, det, rres = evp_return_map(s["be"], Crm, dt, hw=getattr(self, "evp_hw", False))
             hd = s["is_head"] & s["act"]
-            if aud: s, adiag = self._audit_evp(s0, s, au, vel, mass, ex, dt, gz, ben, yl, gp, s_new, hd)
+            if aud: s, adiag = self._audit_evp(s0, s, au, vel, mass, ex, dt, gz, ben, yl, gp, s_new, hd, Crm=Crm, H=H)
             s = dict(s, be=jnp.where(hd[:, None], ben, s["be"]))
             mpart = s["pmass"].astype(F64)
             okf = [(self.th[c] > 0) & (mass[c] > 1e-6) for c in range(3)]
@@ -1640,7 +1641,7 @@ class Stout:
                     nsel=nsel, vmax=vmax, mhead=mhead, **evd)
         return s, diag
 
-    def _audit_evp(self, s0, s, au, velx, mass, ex, dt, gz, ben, yl, gp, s_new, hd):
+    def _audit_evp(self, s0, s, au, velx, mass, ex, dt, gz, ben, yl, gp, s_new, hd, Crm=None, H=None):
         """Instruction 0004 (23 Nov 2026), diagnostic only (self.audit): reads the step, changes no motion. s0 the state at the step's
         start, s after G2P (be not yet updated), au = the grid velocities after P2G, viscosity, friction_evp, F_dev and the pressure step,
         velx the extrapolated (cavity-side) field G2P read. Returns s with the shadow be_cell updated, and the diagnostics (J, float64):
@@ -1690,7 +1691,67 @@ class Stout:
         bc, yc, gpc, sc, _, _ = evp_return_map(s0["be_cell"], Dp, dt)
         d.update(aud_E_pl_cellD=jnp.sum(jnp.where(hd & yc, V * sc.astype(F6) * gpc.astype(F6), 0.0)) * dt.astype(F6),
                  aud_ny_cellD=jnp.sum(hd & yc, dtype=I32), aud_s_max_cellD=jnp.max(jnp.where(hd, sc, 0.0)))
+        if Crm is not None and H is not None: d.update(self._audit_identity(s0, s, au, velx, ex, okf, dt, ben, yl, gp, s_new, hd, Crm, H))
         return dict(s, be_cell=jnp.where(hd[:, None], bc, s0["be_cell"])), d
+
+    def _audit_identity(self, s0, s, au, velx, ex, okf, dt, ben, yl, gp, s_new, hd, Crm, H, band=0.003, nb=28, bw=0.00075):
+        """2 Dec 2026, plan step B (diagnostic only, self.audit): the exact discrete work identity of one step, term by term (J, float64):
+          W_pl + dU_el - K = I + II + III + IV + V, with
+          K   = -(KE change of the kick) on the kicked faces (th > 0, sum of weights > 1e-6): the energy the momentum pays;
+          I   = -dt sum F_f u_f over faces NOT kicked (F_f dropped), u = the field G2P read (velx);
+          II  = -dt sum_kicked F_f ubar_f (1 - M_f / max(M_f, m_floor)), ubar the kick's midpoint velocity (the mass floor);
+          III = -dt sum_kicked F_f (u_f - ubar_f): the face velocity changes after the kick (gravity, pressure, extrapolation);
+          V   = W_p - W_f, W_p = dt sum_head V tau_0 : C_rm (C_rm the gradient the return map read), W_f = -dt sum_all F_f u_f
+                (0 when F and C_rm use the same weights and field; the side copies and evp_quad's mixed weights make it non-zero);
+          IV  = W_pl + dU_el - W_p: the return map's finite step (trial f = I + dt C, backward Euler) against tau_0 : C dt.
+        Each face term and K also by position, in physical widths (band = 3 mm, one coarse cell): "wall" = face within band of the
+        glass's inner wall, else "top" = within band below the local surface H (the foam's top), else "interior"; W_pl the same by
+        the particle's start position. K also split into faces where the kick adds and where it removes energy. Histograms of W_pl by
+        depth below the surface and by distance to the wall, nb bins of bw (m)."""
+        F6 = F64; dx = self.dx; dt6 = dt.astype(F6); mf = self.m_floor; Gg = self.G
+        tau0 = sym_unpack(evp_tau(s["be"])).astype(F6); V = s["pvol"].astype(F6)
+        Wp = dt6 * jnp.sum(jnp.where(hd, V * jnp.sum(tau0 * Crm.astype(F6), (1, 2)), 0.0))
+        trf = lambda b: (b[:, 0] + b[:, 1] + b[:, 2]).astype(F6)
+        dU = jnp.sum(jnp.where(hd, V * 0.5 * G_HEAD * (trf(ben) - trf(s["be"])), 0.0))
+        epl = jnp.where(hd & yl, V * s_new.astype(F6) * gp.astype(F6), 0.0) * dt6
+        Wpl = jnp.sum(epl)
+        Hc = H.astype(F6)
+        def cls_xyz(x, y, z):
+            r = jnp.hypot(x, y); zc = jnp.clip(z, 0.0, Gg.zrim - 1e-6)
+            dw = self.Rz(zc) - r
+            ix = jnp.clip(jnp.floor((x - self.origin[0]) / dx).astype(I32), 0, self.nx - 1); iy = jnp.clip(jnp.floor((y - self.origin[1]) / dx).astype(I32), 0, self.ny - 1)
+            dep = Hc[ix, iy] - z
+            wall = (z < Gg.zrim) & (dw < band); top = ~wall & (dep < band)
+            return wall, top, ~wall & ~top, dep, dw
+        out = {}; tot = dict(I=0.0, II=0.0, III=0.0, K=0.0, Kpos=0.0, Kneg=0.0, Wf=0.0)
+        for nm in ("wall", "top", "interior"):
+            for t_ in ("I", "II", "III", "K"): out[f"aud_{t_}_{nm}"] = jnp.zeros((), F6)
+        for c in range(3):
+            shp = self.fshape[c]; off = [0.5, 0.5, 0.5]; off[c] = 0.0
+            ax = [self.origin[a] + dx * (jnp.arange(shp[a], dtype=F6) + off[a]) for a in range(3)]
+            X_, Y_, Z_ = jnp.meshgrid(ax[0], ax[1], ax[2], indexing="ij")
+            wall, top, inte, _, _ = cls_xyz(X_, Y_, Z_)
+            F = ex["Fdev"][c].astype(F6); M = ex["M"][c].astype(F6); u = velx[c].astype(F6)
+            ub = 0.5 * (au[2][c].astype(F6) + au[3][c].astype(F6)); k = okf[c]
+            tI = jnp.where(k, 0.0, -dt6 * F * u)
+            tII = jnp.where(k, -dt6 * F * ub * (1.0 - M / jnp.maximum(M, mf)), 0.0)
+            tIII = jnp.where(k, -dt6 * F * (u - ub), 0.0)
+            tK = jnp.where(k, -0.5 * M * (au[3][c].astype(F6) ** 2 - au[2][c].astype(F6) ** 2), 0.0)
+            tot["I"] += jnp.sum(tI); tot["II"] += jnp.sum(tII); tot["III"] += jnp.sum(tIII); tot["K"] += jnp.sum(tK)
+            tot["Kpos"] += jnp.sum(jnp.where(tK > 0, tK, 0.0)); tot["Kneg"] += jnp.sum(jnp.where(tK < 0, tK, 0.0))
+            tot["Wf"] += jnp.sum(-dt6 * F * u)
+            for nm, m in (("wall", wall), ("top", top), ("interior", inte)):
+                for t_, a_ in (("I", tI), ("II", tII), ("III", tIII), ("K", tK)): out[f"aud_{t_}_{nm}"] = out[f"aud_{t_}_{nm}"] + jnp.sum(jnp.where(m, a_, 0.0))
+        X0 = s0["xp"].astype(F6); wall, top, inte, dep, dw = cls_xyz(X0[:, 0], X0[:, 1], X0[:, 2])
+        for nm, m in (("wall", wall), ("top", top), ("interior", inte)): out[f"aud_Wpl_{nm}"] = jnp.sum(jnp.where(m, epl, 0.0))
+        bd = jnp.clip(jnp.floor(dep / bw).astype(I32), 0, nb - 1); bwl = jnp.clip(jnp.floor(dw / bw).astype(I32), 0, nb - 1)
+        out["aud_Wpl_by_depth"] = jnp.zeros(nb, F6).at[bd].add(epl); out["aud_Wpl_by_walldist"] = jnp.zeros(nb, F6).at[bwl].add(epl)
+        out["aud_Vh_by_depth"] = jnp.zeros(nb, F6).at[bd].add(jnp.where(hd, V, 0.0)); out["aud_Vh_by_walldist"] = jnp.zeros(nb, F6).at[bwl].add(jnp.where(hd, V, 0.0))
+        IV = Wpl + dU - Wp; Vt = Wp - tot["Wf"]
+        out.update(aud_W_pl=Wpl, aud_dU_el=dU, aud_W_p=Wp, aud_W_f=tot["Wf"], aud_K=tot["K"], aud_K_add=tot["Kneg"], aud_K_remove=tot["Kpos"],
+                   aud_I=tot["I"], aud_II=tot["II"], aud_III=tot["III"], aud_IV=IV, aud_V=Vt,
+                   aud_identity_resid=(Wpl + dU - tot["K"]) - (tot["I"] + tot["II"] + tot["III"] + IV + Vt))
+        return out
 
     def resort(self, s):
         """Sort the particles by cell (only the order in memory changes), so that neighbours on the grid are neighbours in

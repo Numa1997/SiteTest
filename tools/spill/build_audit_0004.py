@@ -20,7 +20,7 @@ for p, b in FILES.items():
     d = zlib.decompress(base64.b64decode(b)); open(fp, "wb").write(d); print(p, len(d), hashlib.sha256(d).hexdigest(), flush=True)
 RUNS = {runs!r} or [["", "", "{dtfac}"]]; rc = 0
 for tag, flags, dtf, *rest in RUNS:
-    env = dict(os.environ, SUBRUN="{sub}", ONLY=rest[0] if rest else "{only}", DX="0.003", IDENT_DX="0.0015", EVPFIX="{evpfix}", DT_FAC=dtf, SFLAGS=flags, STAG=tag)
+    env = dict(os.environ, SUBRUN="{sub}", ONLY=rest[0] if rest and rest[0] else "{only}", DX=rest[1] if len(rest) > 1 else "0.003", IDENT_DX="0.0015", EVPFIX="{evpfix}", DT_FAC=dtf, SFLAGS=flags, STAG=tag)
     if "{plat}" == "cpu": env["JAX_PLATFORMS"] = "cpu"
     print("RUN", tag, flags, dtf, time.strftime("%H:%M:%S", time.gmtime()), "UTC", flush=True)
     pr = subprocess.Popen([sys.executable, os.path.join(ROOT, "tools/spill/audit_0004.py"), "/kaggle/working"], cwd=ROOT, env=env,
