@@ -50,6 +50,10 @@ the flower hunt, the catch (a motor at the top pin brings a chaotic double pendu
 - 1 December 2026: films 11 (axes.html) and 12 (derive.html) published in the films panel with cards in `#straight`, and the derivation PDF at
   `simulations/fig13/straightening-derivation.pdf`. Further edits are handed to a Cowork session (branch `fig13-story`), prompted from this chat.
 
+- 2 December 2026: film "Into the border" (`tools/fig13/fractal-film/fractal.html`, 103 s, a continuous zoom through the seven stored
+  fractal pictures, 291,271 times closer; checks pass) rendered as MP4 and sent in chat; not on the site. All further Fig. 13 work is handed
+  to the session "Fig. 13: chaos map vs the pendulum's proportions" (branch `fig13-ratio-study`); this session stops here.
+
 ## Left
 - The arrays behind the fine maps and the stability colouring are not in the repository (Kaggle notebook output, scratch files).
 - The labels under the catch picture are small on a phone (check whether the display session fixed them).

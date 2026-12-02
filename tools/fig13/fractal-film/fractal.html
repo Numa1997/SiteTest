@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Into the border</title>
+<!-- Film (1080 x 1920, 30 frames a second): one continuous zoom from the whole momentum map into the border between regular and
+     chaotic strikes, 291,271 times closer, drawn from the seven stored pictures (the sheet and the six GPU zooms of kaggle_fractal.py),
+     each layer laid over the coarser one at its exact place. Captions and live numbers: width of the view, magnification, chaotic share. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">Into the border</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="capA"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div class="cap" id="capB"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', ACC = '#e2a2aa', DARK = '#140d10', FPS = 30, W = 1024;
+const PW = 20 * 16 / 9;
+// the seven stored pictures: centre (p1, p2), half-width and half-height in kg m^2/s, chaotic share, watch time (kaggle_fractal.py, results.json)
+const L = [
+  { src: 'chaos-sheet-fine.webp', c: [0, 0], hx: PW, share: 5.5, watch: 6.67 },
+  { src: 'chaos-zoom0.webp', c: [2.046805, 3.987946], hx: 4, share: 47, watch: 26.67 },
+  { src: 'chaos-zoom1.webp', c: [5.440555, 2.019196], hx: 0.5, share: 51, watch: 26.67 },
+  { src: 'chaos-zoom2.webp', c: [5.420502917, 2.04028975], hx: 0.0625, share: 48, watch: 26.67 },
+  { src: 'chaos-zoom3.webp', c: [5.404650052, 2.027496781], hx: 0.0078125, share: 49, watch: 26.67 },
+  { src: 'chaos-zoom4.webp', c: [5.405337715, 2.027240434], hx: 0.0009765625, share: 47, watch: 26.67 },
+  { src: 'chaos-zoom5.webp', c: [5.405156135, 2.027106665], hx: 0.0001220703125, share: 46, watch: 26.67 }];
+L.forEach(l => l.hy = l.hx * 9 / 16);
+
+const SC = [   // [name, seconds, kicker, title, sentence]
+  ['sheet', 9, '1 · THE WHOLE MAP', 'Every strike, one point', 'Across: the push on the upper rod. Up: the push on the lower rod. Bright where a twin started a hair apart goes its own way.'],
+  ['border', 8, '2 · THE BORDER', 'Where dark meets bright', 'Inside the iris, regular and chaotic strikes lie side by side. The frame marks a piece of their border. We go in.'],
+  ['z0', 8, '3 · 9× CLOSER', 'Tongues and bands', 'Dark tongues of regular motion reach into bright bands of chaos. Each picture is computed afresh, not enlarged.'],
+  ['z1', 8, '4 · 71× CLOSER', 'The edge is not a line', 'The edge of a tongue breaks into thinner tongues. A smooth border would have straightened out by now.'],
+  ['z2', 8, '5 · 569× CLOSER', 'Stripes inside stripes', 'The thinner tongues have thinner tongues along their own edges.'],
+  ['z3', 8, '6 · 4,551× CLOSER', 'Still half and half', 'The view is now a hundredth of the first window. Still about half of what we see is chaotic.'],
+  ['z4', 8, '7 · 36,409× CLOSER', 'Beyond any hand', 'The whole picture spans two thousandths of a unit of push: no hand could strike this precisely.'],
+  ['z5', 9, '8 · 291,271× CLOSER', 'The deepest picture', 'Dark and bright are still mixed half and half: 47, 51, 48, 49, 47 and 46 % at the six depths.'],
+  ['fractal', 10, '9 · A FRACTAL BORDER', 'Ragged at every scale', 'A coastline straightens when you look closer. This border does not: there is new structure at every depth. That is what fractal means.'],
+  ['predict', 10, '10 · WHAT IT MEANS', 'Knowing better helps less', 'Know the strike twice as well, and the strikes you still cannot call shrink by only 1.37 times, not 2. The border has dimension about 1.55.'],
+  ['limit', 9, '11 · AN HONEST LIMIT', 'Each strike is watched for a while', 'A twin that needs longer than the watch to part is painted dark. So the finest stripes belong partly to the watch time.'],
+  ['back', 8, '12 · BACK OUT', 'The whole map again', 'All of this lies inside one small piece of the eye.'],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS, ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+
+// the camera: level k (fractional) runs from 0 (whole sheet) to 6 (deepest); half-height h and centre follow it
+function level(f) {
+  let k = 0;
+  k = lerp(k, 0.0, 0);
+  const steps = ['border', 'z0', 'z1', 'z2', 'z3', 'z4'];
+  steps.forEach((s, i) => { k = lerp(k, i + 1, ramp(s, f, 2.2, 5.0)); });   // during scene s, go to level i+1
+  k = lerp(k, 0, ramp('back', f, 0.5, 6));
+  return k;
+}
+function view(k) {        // log-interpolate the half-height and move the centre between consecutive levels
+  const i = Math.min(5, Math.floor(k)), u = k - i, a = L[i], b = L[i + 1];
+  const h = Math.exp(lerp(Math.log(a.hy), Math.log(b.hy), u)), w = u;
+  return { h, c: [lerp(a.c[0], b.c[0], w), lerp(a.c[1], b.c[1], w)] };
+}
+const IMG = [];
+function draw(f) {
+  const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+  const k = level(f), v = view(k), S = W / (2 * v.h);                     // square view, px per unit
+  const sx = x => W / 2 + (x - v.c[0]) * S, sy = y => W / 2 - (y - v.c[1]) * S;
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  L.forEach((l, j) => {                                                    // coarse to fine; a finer layer fades in as the view approaches it
+    const a = j === 0 ? 1 : ease((Math.log(4 * l.hy) - Math.log(v.h)) / Math.log(2.6));
+    if (a <= 0.001) return;
+    const x0 = sx(l.c[0] - l.hx), y0 = sy(l.c[1] + l.hy), w = 2 * l.hx * S, hh = 2 * l.hy * S;
+    if (w < 2 || x0 > W || y0 > W || x0 + w < 0 || y0 + hh < 0) return;
+    g.globalAlpha = a; g.drawImage(IMG[j], x0, y0, w, hh); g.globalAlpha = 1;
+  });
+  // the frame of the next window, while approaching it
+  const nxt = Math.min(6, Math.floor(k + 0.0001) + 1), fr = L[nxt];
+  if (k < 5.99 && f < ST.fractal[0]) { const al = Math.min(1, 1.2 - (k - Math.floor(k)) * 1.2) * (f >= ST.border[0] ? 1 : 0);
+    if (al > 0.01) { g.save(); g.globalAlpha = al; g.strokeStyle = '#fff'; g.lineWidth = 3; g.setLineDash([]); g.strokeRect(sx(fr.c[0] - fr.hx), sy(fr.c[1] + fr.hy), 2 * fr.hx * S, 2 * fr.hy * S); g.restore(); } }
+  // axis names on the first picture only
+  if (k < 0.15) { g.globalAlpha = 1 - k / 0.15; g.font = '26px "IBM Plex Mono"'; g.fillStyle = INK; g.fillText('p₁ →  push on the upper rod', 560, W - 30); g.save(); g.translate(40, 560); g.rotate(-Math.PI / 2); g.fillText('p₂ →  push on the lower rod', 0, 0); g.restore(); g.globalAlpha = 1; }
+  // a scale bar: the width of the view in pushes
+  const width = 2 * v.h, mag = (2 * L[0].hy) / width;
+  return { k, width, mag, layer: L[Math.min(6, Math.round(k))] };
+}
+function captions(f) {
+  let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+  const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('capA');
+  if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+  for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+  $('capB').style.display = 'none';
+}
+const fmt = w => w >= 1 ? w.toFixed(1) : w >= 0.01 ? w.toFixed(3) : w >= 0.0001 ? w.toFixed(5) : w.toExponential(2);
+function renderFrame(f) {
+  f = clamp(Math.round(f), 0, TOTAL - 1); const r = draw(f); captions(f);
+  const s = `view ${fmt(r.width)} kg·m²/s across · ${Math.round(r.mag).toLocaleString('en')}× closer\nthis picture: ${r.layer.share} % chaotic · each strike watched ${r.layer.watch} s`;
+  if ($('read').textContent !== s) $('read').textContent = s;
+}
+window.renderFrame = renderFrame;
+function checks() {
+  const out = [], add = (n, p, v) => out.push({ name: n, pass: !!p, value: String(v) });
+  for (let i = 0; i < 6; i++) { const a = L[i], b = L[i + 1], inside = Math.abs(b.c[0] - a.c[0]) + b.hx <= a.hx && Math.abs(b.c[1] - a.c[1]) + b.hy <= a.hy; add(`window ${i + 1} lies inside window ${i}`, inside, inside); }
+  add('deepest magnification', Math.abs(L[0].hy / L[6].hy - 291271) < 1, Math.round(L[0].hy / L[6].hy));
+  add('ends where it began', Math.abs(level(TOTAL - 1)) < 1e-9, level(TOTAL - 1));
+  add('reaches the deepest picture', Math.abs(level(ST.fractal[0]) - 6) < 1e-6, level(ST.fractal[0]).toFixed(6));
+  SC.forEach(s => { const w = s[4].split(/\s+/).length; add(`scene ${s[0]}: time to read (${w} words)`, s[1] >= 0.24 * w + 1.5, `${s[1]} s, needs ${(0.24 * w + 1.5).toFixed(1)} s`); });
+  return out;
+}
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+  fit(); addEventListener('resize', fit);
+  await Promise.all(L.map((l, j) => { const im = new Image(); im.src = '../../../public/images/fig13/' + l.src; IMG[j] = im; return im.decode(); }));
+  await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+  window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+  renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+  if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>
