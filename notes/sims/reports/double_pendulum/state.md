@@ -77,6 +77,19 @@ Task (the user, 25 November 2026): kaggelize the next figure through the NEW eng
   5 s while playing (3.8 per second), 47 KaTeX nodes in section 9 and no raw \( left. Fix found by the test: dp-film.js took the data
   root as '../', wrong on /de/ and /ar/ pages; now derived from its own script address.
 - Registry: pages and probes switched on for the five curves. docs/kaggle-sims.md row, PLAN.md row 2 updated.
+- LIVE (3 December 2026): PR 223 merged 01:47:10 Berlin (merge 7b06d63f), on phyeinusul.com at 01:48. Live page test in headless
+  Chromium: 32 pins on the five curves at 1600 and 390 px, English, German, Arabic: stored = page RK4 rerun 32/32, pixel within the
+  measured gap 32/32 (largest 23), no page errors, pointer sweep changes nothing, 19 text rewrites in 5 s (3.8 per second), 47 KaTeX
+  nodes in section 9, no sideways scroll on the phone.
+- Engine live checks (tools/sims/verify_live.py, run from this session 02:01-02:11 Berlin): all five passed (96 maps hashed through
+  /r2/, the rest by range, the page probe sha_ok true with each film's code commit); status files live_ok.
+  MISTAKE first: the same checks were run at 01:49 without Python Playwright in this container; each failed at the page step and
+  pushed a "failed" status file to main (commits a2e46456 ... 32168cb4). generations.json was not touched, so the page was never
+  affected; the rerun replaced the five status files. Lesson for engine/state.md: verify_live.py writes the status file on main even
+  when run by hand, so run it only where `python3 -c "import playwright"` works.
+- OPEN, the user's decision: the old Fig. 2 data that nothing plays (GitHub release sims-double_pendulum_gpu-2026-11-23, 7.05 GB;
+  release sims-double_pendulum_smoke-2026-11-23; registry entries double_pendulum (no data), double_pendulum_gpu,
+  double_pendulum_smoke, double_pendulum_film_smoke; their copies in the Kaggle dataset numakoudsie/fig2-double-pendulum stay).
 - Then, in this order: (1) GPU hours left; Run workflow double_pendulum_film_smoke with a monitor; read bench and checks.
   (2) Full runs one by one, mass first; if the five together exceed half the GPU hours left, ask with the numbers.
   (3) Page against real data: three-way proof, screenshots; docs (docs/simulations/fig02-double-pendulum.md, kaggle-sims.md row,
