@@ -67,6 +67,11 @@ Task (the user, 25 November 2026): kaggelize the next figure through the NEW eng
 - 2 December: GPU used 25 892 s of 108 000 (22.8 h left, resets 5 December 01:00 Berlin). Push dispatched 20:26:52 Berlin (run
   46951954418, running); octave queued behind it 20:27:57 (run 46952167089). Expected: push lands about 22:55, octave about 01:25
   Berlin (each about 8 300 s on Kaggle plus about 800 s storing, measured on the first three films). Monitor armed.
+- PUSH DONE: v24, landed 22:58 Berlin 2 December, live check passed 23:04. Checks all passed, mirror pairs f / f+120 identical,
+  GPU 7 998 s, film gap 1.9 / 27. Flipped share 0.985 / 0.872 / 0.985 at u = 0, 1/4, 1/2.
+- OCTAVE DONE: v25, landed before 01:41 Berlin 3 December, live check passed. Checks all passed, octave_ratio 8.9e-16, GPU 8 096 s,
+  film gap 1.8 / 24. Flipped share 0.691 / 0.621 / 0.478 (l2/l1 = 0.295 / 1 / 3.387).
+- ALL FIVE FILMS EXIST. Next: page test with all five, registry pages, merge, live verification, docs, question on old data, report.
 - Then, in this order: (1) GPU hours left; Run workflow double_pendulum_film_smoke with a monitor; read bench and checks.
   (2) Full runs one by one, mass first; if the five together exceed half the GPU hours left, ask with the numbers.
   (3) Page against real data: three-way proof, screenshots; docs (docs/simulations/fig02-double-pendulum.md, kaggle-sims.md row,

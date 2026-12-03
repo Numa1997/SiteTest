@@ -1,0 +1,28 @@
+{
+ "sim": "double_pendulum_film_octave",
+ "state": "live_ok",
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "run": "2026-12-02-v25",
+ "version": 25,
+ "versions": [
+  25
+ ],
+ "shard": 1,
+ "shards": 1,
+ "card": "Tesla T4",
+ "queued_at": "2026-12-02T22:04:12+00:00",
+ "started_at": "2026-12-02T22:05:06+00:00",
+ "ended_at": "2026-12-03T00:30:04+00:00",
+ "queue_s": 54,
+ "run_s": null,
+ "code_commit": "36c366c0141eecaaad7698e4c892474b1a1d7cf0",
+ "data_commit": "e555afbc5d7060cac9ad8f5cdd78eedec5047968",
+ "bytes_stored": 253423218,
+ "failure": null,
+ "expected_s": null,
+ "expected_done": null,
+ "expected_note": "no benchmark file public/data/sims/bench/double_pendulum_film_octave.json yet",
+ "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page.",
+ "live_checked": "2026-12-03T00:35:08+00:00"
+}

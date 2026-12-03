@@ -452,6 +452,8 @@ h/2 on every 8th pixel; the decoded film against the colour of each stored value
 | mass | 21 | 8 012 | all passed (48/48 identical) | 2.1 / 30 |
 | length | 22 | 8 201 | all passed (48/48 identical) | 2.0 / 26 |
 | ring | 23 | 8 344 | all passed (48/48 identical) | 2.0 / 31 |
+| push | 24 | 7 998 | all passed (48/48 identical; frame u + ½ is the exact mirror of frame u) | 1.9 / 27 |
+| octave | 25 | 8 096 | all passed (48/48 identical; frequency ratio 2 within 8.9 × 10⁻¹⁶ at every frame) | 1.8 / 24 |
 
 **What the page does** (`public/scripts/dp-film.js`): loads the newest run of the chosen curve through `scripts/simdata.js`
 (film.json checked by SHA-256), plays the film, a slider steps through the frames. Nothing reacts to the pointer crossing the film:
