@@ -158,7 +158,7 @@ The page's own script then runs and uses the helpers: it sizes its canvases, wir
 | `Sim.clock` | [176-197](../../public/scripts/sim.js#L176-L197) | `tick(dt, t)` | `{ playing (getter), set(p), toggle(), onChange(fn) }`. |
 | `Sim.playButton` | [199-207](../../public/scripts/sim.js#L199-L207) | `button, clock` | Binds the button to the clock and keeps its label in step. |
 | `Sim.fmt` | [210-214](../../public/scripts/sim.js#L210-L214) | `v, digits` | String with fixed decimals and a typographic minus. |
-| `Sim.showError` | [217-229](../../public/scripts/sim.js#L217-L229) | `message` | Inserts `#sim-error` ("This simulation stopped. … Reload the page to try again.") at the top of `<main>`, once per page. |
+| `Sim.showError` | [217-229](../../public/scripts/sim.js#L217-L229) | `message` | Inserts `#sim-error` ("This simulation stopped. … Reload the page to try again.") at the top of `<main>`, once per page. Line 230 calls it for every uncaught error except the browser's "ResizeObserver loop completed with undelivered notifications", which only says a resize waited a frame (since 3 December 2026: it had put the banner over Fig. 13 on 1 of 6 loads at 1440 px). |
 
 Which page uses which helper (occurrences of `Sim.<name>` counted with grep in the eleven pages, 29 October 2026): every page uses `Sim.theme`,
 `Sim.slider` and `Sim.clock`; every page except Fig. 3, which draws SVG, uses `Sim.canvas2d`, `Sim.onResize`,

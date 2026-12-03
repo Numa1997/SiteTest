@@ -227,7 +227,7 @@
         el.appendChild(document.createTextNode(String(message || T('Unknown error.')) + T(' Reload the page to try again.')));
         host.insertBefore(el, host.firstChild);
     }
-    window.addEventListener('error', function (e) { showError(e.message); });
+    window.addEventListener('error', function (e) { if (/ResizeObserver loop/.test(e.message || '')) return; showError(e.message); });   /* that one only says a resize waited a frame: nothing stopped */
 
     /* ---------- walkthrough: algebra, code and live numbers side by side ---------- */
     function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }

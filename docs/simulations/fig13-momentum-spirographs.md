@@ -354,3 +354,22 @@ catch page did not. State and measurements of the work: `notes/fig13/sheet-displ
   figure in four groups (Where on the sheet, Picture, Pendulum, Strikes and gravity); the three stations stand in one row of cards, and
   the one opened takes the whole row.
 
+**3 December 2026: the page put in order (branch `fig13-page-layout`, notes in `notes/fig13/layout/`).** Nothing removed: an
+inventory of the live page before (`tools/fig13/layout_inventory.cjs`: every section, heading, figure, picture, canvas, input, link,
+equation number, text block by hash, script and test hook) and of the branch after, compared by `tools/fig13/layout_diff.py`
+(fails on any missing item; caught 3 of 3 planted faults); report `notes/fig13/layout/inventory-report.md`. Changed:
+- **On this page**: the links in the order of the page (the films first, as on the page), and the missing link to "Why the lashes
+  stand at 60°" (`#sixty`). A comment marks where the link to the fractal-time subpage goes.
+- **The ratio sliders** (`#ratios`): each knob as the sheet's sliders, its name and value on one row and the slider under them, with
+  a scale of its stops under the slider (a tick at every stop; values written at 1/4, 1/2, 1, 2, 4 for μ and λ, at all three watch
+  times, both offsets, and 0.5, 1, 2 times for m, l, g); a tap on a written value moves the slider there. Two knobs a row where the
+  figure is wide enough. The slider's coloured fill now follows its thumb (it stood at 50 %: these sliders are not `Sim.slider`, so
+  `fig13-ratios.js` sets `--p`). A key press fires `change` at every step, and `change` rewrote the words at once: a keyboard sweep
+  rewrote them about 16 times a second; `change` now keeps the four-a-second limit (measured: 6 rewrites in 1.33 s, shortest gap 249 ms).
+- **Films by their stations**: the butterfly station has chips for films 4 to 9, the catch station a button for film 3; they open
+  the film in the films panel as the existing film cards do.
+- `sim.js` no longer shows "This simulation stopped" for the browser's harmless "ResizeObserver loop" message (seen once in six loads
+  of the live page at 1440 px).
+Tested with `tools/fig13/layout_check.cjs` at 390 and 1440 px: all 81 (μ, λ) positions load their 1280-px picture and overlay;
+scale taps set the slider, value and fill; a pointer sweep over both figures changes nothing; each film chip opens its film; no page
+overflow, no errors.

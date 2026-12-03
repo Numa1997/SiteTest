@@ -115,6 +115,10 @@
       var img = q(fig, 'img');
       if (shown[t[2]] !== mp.name) { shown[t[2]] = mp.name; drawOverlay(fig, mp); showPic(fig, img, t[2], mp.name); }
     });
+    /* the slider's coloured fill up to its thumb (sim.css reads --p; these sliders are not Sim.slider, so it is set here) */
+    ['rat-mu', 'rat-lam', 'rat-tau', 'rat-off', 'rat-m', 'rat-l', 'rat-g'].forEach(function (id) {
+      var el = document.getElementById(id); el.style.setProperty('--p', 100 * (el.value - el.min) / (el.max - el.min) + '%');
+    });
     /* slider labels follow at once; the longer words at most four times a second */
     document.querySelector('output[for="rat-mu"]').textContent = frac(GRID[st.mu]);
     document.querySelector('output[for="rat-lam"]').textContent = frac(GRID[st.lam]);
@@ -148,7 +152,8 @@
   function bind(id, key, fig, onMove) {
     var el = document.getElementById(id);
     el.addEventListener('input', function () { st[key] = +el.value; onMove(key); render(false); });
-    el.addEventListener('change', function () { render(true); });
+    /* a key press fires 'change' at every step, so 'change' keeps the four-a-second limit too; the last words follow within 250 ms */
+    el.addEventListener('change', function () { render(false); });
   }
   function setVal(id, key, v) { st[key] = v; document.getElementById(id).value = v; }
   function natMove(key) {
@@ -207,6 +212,26 @@
       ['rat-nat', 'rat-si'].forEach(function (id) { q(document.getElementById(id), '.rat__note').textContent = 'The stored maps could not be loaded.'; });
     });
   }
+  /* the scale under each slider: a tick at every stop, the value written at the labelled ones (static, from the lists above);
+     a tap on a written value moves the slider there, as dragging would. Nothing here reacts to the pointer merely passing. */
+  var SCALE = {
+    'rat-mu': GLAB.map(function (t, i) { return i % 2 ? '' : t; }), 'rat-lam': GLAB.map(function (t, i) { return i % 2 ? '' : t; }),
+    'rat-tau': ['10.43', '20.87', '83.48'], 'rat-off': OFF,
+    'rat-m': FACT.map(function (x, i) { return i % 2 ? '' : x + ' kg'; }), 'rat-l': FACT.map(function (x, i) { return i % 2 ? '' : x + ' m'; }),
+    'rat-g': FACT.map(function (x, i) { return i % 2 ? '' : fmt(9.8 * x, 2); })
+  };
+  Object.keys(SCALE).forEach(function (id) {
+    var el = document.getElementById(id), box = el && el.parentNode.querySelector('.rat__scale'); if (!box) return;
+    var L = SCALE[id], n = L.length, html = '';
+    L.forEach(function (t, i) { html += '<span style="left:' + fmt(100 * i / (n - 1), 3) + '%"></span>'; });
+    L.forEach(function (t, i) { if (t) html += '<b data-i="' + i + '" class="' + (i === 0 ? 'is-start' : i === n - 1 ? 'is-end' : '') + '" style="left:' + fmt(100 * i / (n - 1), 3) + '%">' + t + '</b>'; });
+    box.innerHTML = html;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('b'); if (!b || el.disabled) return;
+      el.value = b.dataset.i; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); } }, { rootMargin: '600px' });
     io.observe(root);
