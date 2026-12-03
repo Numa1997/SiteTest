@@ -1,0 +1,56 @@
+# Fig. 13 parting-time fractal, the deep computation: state
+
+Branch `fig13-fractal-time`. Go-ahead and plan: `../HANDOFF-FABLE.md`. Reread this file first after a compaction.
+
+## Aim
+The fractal done properly: pictures fine enough to show the border, measures that do not depend on pixel size or watch length,
+one MP4. All numbers traceable; data added, never replaced. Nothing on the site or `main`.
+
+## What the user said on 3 December 2026 (after seeing the A1 arrays repainted in the CPU run's colours)
+- The repaint is a repetition, not fine enough; more is needed.
+- The colours are a terrible choice.
+- The pictures show mistakes: black ("never") stands directly beside blue (parted at about 20 s), and black specks lie in the blue.
+
+## Finding 1 (3 December 2026): the black gaps of the zooms are not "never"; the watch was too short
+Test: `deep/cut.py`, on 4 CPU cores. One line of 3,072 kicks along row 500 of A1's zoom 4, pixels 826 to 837 (256 kicks inside
+each pixel, spacing 3.2e-8 kg m^2/s), watched 300 units (95.83 s) instead of 100, at the step h and at h/2.
+- A1 stored these 12 pixels as 24.50, 22.65, 22.68, 27.27, 27.30 s and then seven times "never".
+- The line reproduces A1 at the pixel centres (24.50, 22.65, 22.69, 27.27, 27.30 s), and gives for the seven "never" pixels
+  55.15, 41.68, 45.90, 35.74, 32.29, 34.71, 35.77 s. Every one of the 3,072 kicks parts: minimum 22.36 s, median 31.43 s, maximum
+  84.20 s. 49.6 % part later than 31.94 s.
+- So in the zooms black means "parts later than 31.94 s". The border measured there (box dimension 1.68 to 1.71, alpha 0.18) is the
+  line where t* crosses the arbitrary watch, not a border between chaos and order. Those numbers must not be quoted as the
+  dimension of a physical border.
+- The integration itself is right: at h/2 no t* changes by more than one step (largest change 0.001 s) and no verdict changes.
+- Inside one pixel t* is not one number: pixel 829 holds kicks from 27.24 s to 44.61 s. Between neighbouring kicks 3.2e-8 apart,
+  3.7 % of the steps in t* exceed 1 s (largest 11.09 s). t* is a staircase with plateaus and narrow spikes, because the gap grows
+  in bursts, not smoothly. One kick per pixel therefore shows specks.
+- Picture of this: scratchpad `deep/png/cut-zoom4-row500.png` (sent to the user).
+
+## Consequences for the plan
+- Watch long enough that the colour scale is not cut inside the picture (E1 measures how long is enough), and call the rest
+  "not yet parted within the watch", with an indicator (E2) deciding which of those are regular motion.
+- Regular motion also parts in the end, by shear (the gap grows in proportion to time, not exponentially): with offset 1e-4 and
+  threshold 0.1 this needs a growth of 1000. E1's "floor" must be read with E2 and with E6's smaller offsets.
+- Several kicks per pixel for the pictures (the colour of a pixel from all kicks inside it).
+- Colours: to be proposed to the user as options; the CPU run's scale is rejected.
+
+## Facts for planning
+- GPU quota on 3 December 2026, about 06:00 Berlin: 67,846 s used of 108,000 s; resets 5 December 01:00 Berlin.
+- A2's 1920 x 1080 windows ran on one T4 only (one tile of 2^21 kicks holds the whole window): 2.76e8 pendulum steps a second
+  is one T4's speed. Using both needs tiles of at most half a window.
+- E0 without GPU: A1 zoom 6 never-share 0.14229504 (stored 14.2 %); CPU eye never-share 0.6119058641975309 (stored the same).
+- Most mixed block of A1's eye (block = footprint of a window 1 wide; score = border share x (1 - |2 never - 1|)):
+  centre (9.896, 7.249), score 0.328; its mirror (-9.896, -7.249) scores 0.327. On the CPU eye the same rule returns the CPU run's
+  `edge1` (-12.09, -4.59; the README gives -4.56), score 0.481.
+
+## Files
+- `tools/fig13/measure_fractal_deep.py`: painter (`paint`) with the pixel read-back test (`readback`).
+- `notes/fig13/fractal-time/deep/cut.py`: the line test of finding 1.
+
+## Rules (from the handoff)
+- Files that may change: tools/fig13/kaggle_fractal_deep.py, tools/fig13/measure_fractal_deep.py, tools/fig13/gift/fractal-deep.html,
+  notes/fig13/fractal-time/deep/*; state.md of the parent folder append-only.
+- Kaggle only for the experiments; one notebook `numakoudsie/fig-13-fractal-time`, new versions; Berlin time; monitor every run.
+- Dataset versions must carry every earlier file. Arrays never in the repository. No Firecrawl.
+- Commits authored as the user, no Claude lines. Storyboard before the film; stop there and at the end.
