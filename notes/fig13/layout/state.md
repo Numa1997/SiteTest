@@ -23,15 +23,27 @@ heading, figure, picture, canvas, input, link, equation number, paragraph, scrip
 - Turns end with "Where we are:" / "Next, if you say yes:". Fact / Inference / Opinion marked. Metric units.
 
 ## What is live
-`main` 11ca5dc at https://phyeinusul.com/simulations/momentum-spirographs.html. Nothing from this branch is live.
+`main` (now cbd4bf9) at https://phyeinusul.com/simulations/momentum-spirographs.html. Nothing from this branch is live.
+
+## Done on the branch (3 Dec)
+- Inventory before (live), after (branch, local and built `dist/`): nothing removed (`inventory-report.md`); diff catches 3 of 3 planted faults.
+- Contents list in page order + `#sixty` link + comment marking the fractal-time link's place.
+- Ratio sliders: name/value row, scale of stops (tap to go there), 2 a row when wide, fill follows thumb, `change` throttled to 4/s.
+- Films 4–9 chips on the butterfly station, film 3 on the catch station.
+- `sim.js` line 230: no stop banner for the ResizeObserver-loop message (seen 1 in 6 live loads at 1440 px).
+- Checks (`tools/fig13/layout_check.cjs`) pass at 390 and 1440 px on `public/` and on built `dist/`: 81 positions, scale taps, pointer
+  sweep unchanged, 6 rewrites in 1.3 s (gap ≥ 249 ms), film chips, no overflow, no errors.
+- Merged main cbd4bf9; `npm run build` ok; `tools/inventory.py --check` ok.
+- Pre-existing on main, not touched: `tools/i18n/build.py --check` (6 missing de/ar strings, catalog.js and fold.js);
+  `tools/redirects.py --check` (`public/_redirects` out of date).
+- Screenshots and a 24.6 s recording in the scratchpad `show/` folder, sent to Numa.
 
 ## Coordination
-- 3 Dec: message sent to the fractal session with branch name and files touched (page outside the built note, maybe
-  `scripts/fig13-ratios.js` layout, the Fig. 13 doc, these notes). Awaiting its subpage path; placeholder `simulations/fig13/fractal-time.html`.
+- 3 Dec: message sent to the fractal session (branch, files). No reply yet; the subpage link is only a comment until its path is known.
 
 ## What is left
-1. Inventory before (live page).  2. Plan the layout.  3. Build.  4. Inventory after + report.  5. Tests (81 positions, pointer, rate).
-6. Merge latest main, build, screenshots 390/1440, recording.  7. Show Numa, wait for yes.  8. PR, deploy, live inventory.
+1. Numa's yes (or changes).  2. Then: PR via gh api (REST), merge, wait for Cloudflare, live inventory + diff, report.
+3. Add the fractal-time link when the fractal session gives its path.
 
 ## Commits
-(none yet)
+- state file; 3c11e22 the layout work; b29fe8c merge main.
