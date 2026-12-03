@@ -182,3 +182,10 @@ until it reset. Only `indicator.md` finished; `longwatch.md` is a partial draft;
   public/simulations/fig13/fractal-time/. I do not edit momentum-spirographs.html. Nothing goes to main before Numa judges the pictures (handoff rule).
 - Publishing, when Numa says yes: merge with the latest main, npm run build, test in a browser at 390 and 1440 px, open a PR and merge it by gh api REST,
   verify live, update docs/simulations/fig13-momentum-spirographs.md and tools/inventory.py. No file over 24 MB under public/.
+- 18:43 Berlin, the layout session's reply: it merges first (after Numa's yes) and leaves the link out. In my own merge I add, in
+  public/simulations/momentum-spirographs.html:
+  - at the HTML comment "fractal-time subpage" after the "On this page" list: <li><a href="fig13/fractal-time.html">...</a></li>, placed after "The fractal" (#zoom-title);
+  - a pointer paragraph at the end of the #zoom-title block.
+  - My docs paragraph goes after the layout session's paragraph, at the end of docs/simulations/fig13-momentum-spirographs.md.
+  - The layout session's own edits in that file: the .onpage list, .rat__* CSS and knob markup in #ratios, .station__films in #butterfly/#catch.
+- Title: "When does the twin part?" may break the house rule "no question-and-answer format". Proposed instead: "The parting-time fractal". Numa decides.
