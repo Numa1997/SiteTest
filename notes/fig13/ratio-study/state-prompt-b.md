@@ -118,6 +118,14 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   `python3 notes/fig13/ratio-study/post_run3.py RUN2 RUN3 OUT`, then `paint.py OUT public/images/fig13/ratios`, then the slider
   script's GRID to the 9 values. Correction sent to the fractal session: the page pictures use paint.py's ramp (no alpha),
   not map_png.py's. Disk of this container nearly full (about 1 GB free); old scratch folders not deleted without the user.
+- 3 December 2026, 17:48:11 Berlin: run 3 COMPLETE (notebook version 3): 56 maps in 8886.1 s, i.e. 2.3191e12 steps / 8886.1 s
+  = 2.610e8 steps a second (estimate was 8903.5 s). GPU check max dv 3.07e-6 (limit 1.96e-3), 0 colour steps differing.
+  Fractal session told at once; this session uses no GPU until its t2 ends. Downloaded (56 .npy + maps.json + progress.log) to the
+  scratchpad `run3/`; `post_run3.py` merged run 2 + run 3 into scratchpad `merged/` (97 maps, every check passed): axes check
+  1.34e-14; chaotic share between grid neighbours largest jump 1.26 points, median 0.14; streak angle within 0.93 deg of alpha on
+  84 maps (run 2: 0.93, run 3: 0.90). Contact sheet `merged/sheet.png` (rows mu, columns lam) shown to the user. Note: at large
+  mu and lam (mu = 4, lam = 4: median v 0.024) the regular background is faintly lit, since regular twins drift apart slowly;
+  this is in the data, not a fault. Scratch data is not durable: the arrays still need the private Kaggle dataset.
 
 ## What is left (in order)
 
