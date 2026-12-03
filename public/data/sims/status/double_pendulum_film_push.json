@@ -1,6 +1,6 @@
 {
  "sim": "double_pendulum_film_push",
- "state": "failed",
+ "state": "live_ok",
  "notebook": "numakoudsie/phyein-usul-simulations",
  "run": "2026-12-02-v24",
  "version": 24,
@@ -18,11 +18,11 @@
  "code_commit": "c6d563f0ce7b82128f2159ded8c2c8921f79af2d",
  "data_commit": "321eafe4cd29efb581463d5de783a0765e035277",
  "bytes_stored": 256073455,
- "failure": "ModuleNotFoundError: No module named 'playwright'",
+ "failure": null,
  "expected_s": null,
  "expected_done": null,
  "expected_note": "no benchmark file public/data/sims/bench/double_pendulum_film_push.json yet",
  "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
  "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page.",
- "live_checked": "2026-12-03T00:59:26+00:00"
+ "live_checked": "2026-12-03T01:09:55+00:00"
 }
