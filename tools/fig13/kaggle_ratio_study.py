@@ -40,7 +40,9 @@ def r_nat(mu, lam):
     return R_NAT * math.sqrt((1 + 2 * mu + mu * lam) / 4)
 SI_P, ASPECT = 20.0, 16 / 9                             # 'si' window: p2 in +-20, p1 in +-35.56 kg m^2/s
 OFFSET0, CAP = 1e-4, 1.0
-GRID = [0.25, 0.5, 1.0, 2.0, 4.0]                       # mu and lam
+GRID = [0.25, 0.5, 1.0, 2.0, 4.0]                       # mu and lam (run 2: the 41 maps)
+GRID9 = [2.0 ** (k / 2) for k in range(-4, 5)]          # run 3: mu and lam from 1/4 to 4 in factors of sqrt 2; holds GRID exactly
+PART = 'grid9-new'                                      # 'all41' = run 2; 'grid9-new' = run 3, only the 56 maps of GRID9 x GRID9 not in run 2
 FACT = [0.5, 0.75, 1.0, 1.5, 2.0]                       # m, l, g as multiples of 1 kg, 1 m, 9.8 m/s^2
 CHUNK = 2000 if not SMOKE else 25
 TILE = 1 << 20
@@ -59,7 +61,7 @@ def coef(m1, m2, l1, l2, g):
 def mu_fold(mu, lam):
     A, B, C, _, _ = coef(1, mu, 1, lam, 1); return (A * B - C * C) / (A + B + 2 * C)
 
-def plan():
+def plan(grid):
     """The list of maps. Each: name, family, physical parameters, steps, step, offset, grid of strikes (P1, P2) as a recipe."""
     maps = []
     mf0 = mu_fold(1, 1)
@@ -68,8 +70,8 @@ def plan():
         hn = H_NAT0 * min(1.0, math.sqrt(mu_fold(mu, lam) / mf0) * R_NAT / r_nat(mu, lam)); n = math.ceil(tau / hn - 1e-9)
         maps.append(dict(name=name, family='nat', m1=1.0, m2=mu, l1=1.0, l2=lam, g=1.0, mu=mu, lam=lam, tau=tau,
                          steps=n, h=tau / n, offset=off))
-    for mu in GRID:
-        for lam in GRID: nat(f'nat-mu{mu:g}-lam{lam:g}', mu, lam, TAU0, OFFSET0)
+    for mu in grid:
+        for lam in grid: nat(f'nat-mu{mu:g}-lam{lam:g}', mu, lam, TAU0, OFFSET0)
     nat('nat-tau-half', 1.0, 1.0, TAU0 / 2, OFFSET0); nat('nat-tau-x4', 1.0, 1.0, TAU0 * 4, OFFSET0)
     nat('nat-offset-1e-6', 1.0, 1.0, TAU0, 1e-6)
     def si(name, m, l, g):
@@ -205,12 +207,18 @@ def run_map(P1, P2, mp, tag):
     return cpu_map(P1, P2, mp['steps'], mp['h'], mp['offset'], CAP, *cf)
 
 # ------------------------------------------------------------------ the run
-MAPS = plan()
+ALL = plan(GRID)
+if PART == 'all41': MAPS = ALL
+elif PART == 'grid9-new':
+    # the same recipe (one step rule for all), keeping only the grid maps run 2 did not compute
+    MAPS = [m for m in plan(GRID9) if m['name'].startswith('nat-mu') and not (m['mu'] in GRID and m['lam'] in GRID)]
+    assert len(MAPS) == 56, len(MAPS)
+else: raise ValueError(PART)
 TIM = {}
 log(f'{len(MAPS)} maps of {W} x {H}; pendulum steps in all (twins counted): {sum(W * H * 2 * m["steps"] for m in MAPS):.4e}')
 
 # 1. GPU against processor, on CHECK_N strikes of the default SI map (the published map), full watch.
-d0 = next(m for m in MAPS if m['name'] == 'si-default')
+d0 = next(m for m in ALL if m['name'] == 'si-default')   # the check always uses the published map
 P1, P2, _ = strikes(d0); sel = np.linspace(0, P1.size - 1, CHECK_N).astype(np.int64)
 cf = coef(d0['m1'], d0['m2'], d0['l1'], d0['l2'], d0['g'])
 t = time.time(); ref = cpu_map(P1[sel], P2[sel], d0['steps'], d0['h'], d0['offset'], CAP, *cf); TIM['check_cpu_s'] = time.time() - t

@@ -89,6 +89,14 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   ours 221 155 163 244, published 221 155 164 245, v = 0.9477). Cause: the arrays are stored as float32 and the published
   map was painted from float64, so a value lying at a rounding edge falls the other way. Covered area identical (10.0288 %).
 
+- 3 December 2026, about 11:40 Berlin: the user saw the resolution sheets (1280 × 720 against 640 × 360) and keeps 1280 × 720
+  because the fibres vanish at 640 × 360; chose a 9 × 9 grid (μ, λ from 1/4 to 4 in factors of √2). This session is the parent
+  ("mother") of the fractal session and built the sliders itself (ecf9c243); answered the fractal session's question about the
+  slider and colour-scale logic by message. Kernel: PART = 'grid9-new' computes only the 56 maps of the 9 × 9 grid not in run 2,
+  through the same plan(grid) recipe (the 25 old maps keep identical step counts, checked). Processor smoke test of the 56: clean.
+  Expected 2.3191e12 pendulum steps / 2.6047e8 per s = 8903.5 s. Quota read 11:36 Berlin: 85545.4 s of 108000 s used, none
+  reserved, 22454.6 s left; refreshes 5 December 01:00 Berlin.
+
 ## What is left (in order)
 
 1. Step 0: reading (done 2 December 2026), this file (done), the Wolfram check of the derivation (`tools/fig13/ratio_study_check.wl`),
