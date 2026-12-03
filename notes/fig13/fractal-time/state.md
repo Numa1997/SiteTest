@@ -15,13 +15,16 @@ Also record Heyl's flip time (first |θ| ≥ π).
 - Kaggle run A1 (notebook `numakoudsie/fig-13-divergence-time-and-ratio-study`, v1, script `tools/fig13/kaggle_ratio_study.py`
   of the withdrawn handoff, branch fig13-ratio-study), started 2 December 2026 23:09 Berlin: t* at gap 0.01, 0.1, 1 with the same
   twin, step and T_max; whole map 3840 × 2160, six zooms 1920 × 1080, eye 3840 × 2160. No flip time. Prompt A uses its t* (gap 0.1).
-- Notebook "Fig 13 fractal time" (`tools/fig13/kaggle_fractal_time.py`, adds the flip time): launch refused, both GPU slots full
-  (A1 and another). Launch when a slot frees.
+- Kaggle run A2: notebook `numakoudsie/fig-13-fractal-time` v1 (`tools/fig13/kaggle_fractal_time.py`, t* and flip time; map
+  1920 x 1080, six zooms, eye 3840 x 2160), started 3 December 2026 about 01:51 Berlin after refusals at 23:12, 00:19, 00:50, 01:20
+  (both GPU slots full). Worst case 13,556 s, so it ends by about 05:40 Berlin.
 
 ## Files (this branch)
 - `tools/fig13/kaggle_fractal_time.py`: t* and flip time per kick, numba-CUDA float64, GPU/CPU check (identical on the simulator).
 - `tools/fig13/render_fractal_time.py`: `paint` (PNGs) and `measure` (box dimension, uncertainty exponent, fat fit).
-- `notes/fig13/fractal-time/storyboard.md`: the film's storyboard (waiting for the user's yes).
+- `notes/fig13/fractal-time/storyboard.md`: the film's storyboard (the user said yes, 2 December 2026).
+- `notes/fig13/fractal-time/sources.md`: the four sources, read in full.
+- `tools/fig13/gift/fractal-time.html`: the film, built and checked on stand-in data; waits for the real arrays.
 
 ## Measured so far
 - Run-time plan at 2.58e8 steps/s, 76,666 steps: map 1920 × 1080 1,232 s; six zooms 7,394 s; eye 3840 × 2160 4,930 s; total 13,556 s.
