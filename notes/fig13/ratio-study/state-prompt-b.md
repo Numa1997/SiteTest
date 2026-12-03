@@ -99,6 +99,9 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
 - 3 December 2026, 11:36 Berlin: run 3 started, version 3 of the private notebook (kernel id 149234633), GPU on, timeout 12000 s,
   text = tools/fig13/kaggle_ratio_study.py at eb27b0b2 (PART = 'grid9-new'). Expected 8903.5 s of computing: finish about 14:05 Berlin (11:36 + 8903.5 s, plus setup).
   Next: download the 56 .npy and maps.json, check, paint 81 nat maps, widen the sliders to 9 positions.
+- 3 December 2026, 15:02 Berlin: run 3 still shows no output (version 3 output empty, session status empty). Quota used 89468.0 s
+  both at 14:18 and at 15:02 (85545.4 s at the start), nothing reserved. Not known whether it runs, waits or failed; asked the user
+  to look at the notebook page.
 
 ## What is left (in order)
 
