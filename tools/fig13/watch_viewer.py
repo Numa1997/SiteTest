@@ -1,5 +1,5 @@
 # Fig. 13 deep: build a one-file viewer with a watch slider (10 ... 3000 units) for one window.
-# Usage: python3 watch_viewer.py OUT.html TITLE T_SECONDS.npy [WATCH_MAX_S]
+# Usage: python3 watch_viewer.py OUT.html TITLE T_SECONDS.npy [WATCH_MAX_S]   (build(..., k=1) draws one kick per pixel)
 #   T_SECONDS.npy: float, (H, W), t* in seconds, -1 = not parted within WATCH_MAX_S. H, W even (2 x 2 kicks per pixel).
 # Each slider position is a picture painted from the stored t* (t* <= watch: its colour on the fixed scale of watch_scale.py; else
 # black), embedded as WebP. The colour bar is drawn once and never changes; a marker shows the watch. Nothing reacts to the pointer.
@@ -13,12 +13,12 @@ def srgb(l): return np.clip(np.where(l <= 0.0031308, 12.92 * l, 1.055 * l ** (1 
 def frame(t, watch_s, k=2):
     H, W = t.shape; L = lin(S.colour(t, watch_s)).reshape(H // k, k, W // k, k, 3).mean((1, 3)); return Image.fromarray(srgb(L))
 
-def build(out, title, t, watch_max_s):
+def build(out, title, t, watch_max_s, k=2):
     frames = []
     for u in S.WATCHES_UNITS:
         ws = u * S.UNIT
         if ws > watch_max_s * (1 + 1e-6): break
-        im = frame(t, ws); b = io.BytesIO(); im.save(b, 'WEBP', quality=92, method=6)
+        im = frame(t, ws, k); b = io.BytesIO(); im.save(b, 'WEBP', lossless=True, quality=100, method=6)
         frames.append(dict(units=u, s=round(ws, 2), parted=round(float(((t >= 0) & (t <= ws)).mean()) * 100, 3),
                            src='data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()))
     bar = [dict(s=a, rgb=[round(x * 255) for x in c], x=round(float(S.pos(a)), 4)) for a, c in S.ANCHORS]

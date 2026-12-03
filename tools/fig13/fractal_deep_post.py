@@ -99,9 +99,10 @@ def readback_xy(png, t, src, watch_s):
                 black_share_pixels_inside=float((a[..., :3][inside] == 0).all(-1).mean()))
 
 # ------------------------------------------------------------------ 4. slider viewer (wraps watch_viewer.py)
-def viewer(t, out, title, watch_max_s=None):
+def viewer(t, out, title, watch_max_s=None, k=None):
+    """k kicks per pixel side: 2 (2 x 2 kicks averaged in linear light) for 3840-wide arrays, 1 (one kick per pixel) for merged 1920-wide ones."""
     import watch_viewer as V
-    V.build(out, title, t, watch_max_s or 3000 * UNIT)
+    V.build(out, title, t, watch_max_s or 3000 * UNIT, k or (2 if t.shape[1] > 1920 else 1))
 
 # ------------------------------------------------------------------ 5. film data (used only after the storyboard's yes)
 def film_data(out_dir, spec):

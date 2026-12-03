@@ -195,3 +195,23 @@ until it reset. Only `indicator.md` finished; `longwatch.md` is a partial draft;
       against it (docs/kaggle-sims.md "The data in Cloudflare R2", docs/usul.md "The run store"; worked example
       notes/fig13/ratio-study/r2_store.py and public/scripts/fig13-ratios.js, PR #230).
   (2) Commits carry Numa's name only: no co-author line, no session link. Checked: all commits on this branch already follow this.
+
+## Run t2 (notebook `fig-13-fractal-tail` v2): ran 17:22 to 18:49 Berlin (5,176 s), COMPLETE
+- Check: 1,024 kicks, GPU = CPU, identical at all 3 thresholds (max step difference 0). Speed 5.254e8 pendulum steps a second on 2 T4.
+- border3_tail3000: 1,035,096 kicks, 2,430 s. border2_tail3000: 1,035,819 kicks, 2,676 s. Downloaded to scratchpad kT2/.
+- Merge (fractal_deep_post.py merge): every check true for both windows. No tail kick parts before 300 units.
+  The 1920 x 1080 sub-grid of each window, parted share within each watch:
+
+  | window | 100 units (31.9 s) | 300 (95.8 s) | 1000 (319 s) | 3000 (958 s) | not parted at 958 s |
+  |---|---|---|---|---|---|
+  | border3 | 0 % | 50.08 % | 87.26 % | 90.74 % | 9.26 % |
+  | border2 | 0.55 % | 50.05 % | 79.12 % | 82.44 % | 17.56 % |
+
+  Of the kicks not parted at 300 units: border3 74.5 % part by 1000 units, 7.0 % more by 3000, and 18.5 % still not.
+  border2: 58.2 %, 6.6 % and 35.2 %. The slowest are 954.4 s and 958.26 s.
+- Viewers watch-border3.html and watch-border2.html (scratchpad deep/): one kick per pixel, 1920 x 1080, lossless WebP, 6 watches.
+  Read-back of all 12 frames: opaque, every pixel identical to the colour of its stored t* (max difference 0 of 255), and the black share
+  equals the not-parted share at every watch (scratchpad deep/readback_borders.json). Chromium at 1440 and 390 px: no errors, no horizontal scroll.
+- watch_viewer.py: frames are now lossless WebP, and build() takes k (kicks per pixel side).
+- What the pictures show: at 958 s the black that is left is a few smooth bands. The latest partings (green, then yellow) sit right at their edges,
+  so t* rises steeply towards the bands. Inside the earlier black stripes, almost every kick parts between 96 and 319 s (light blue to green).
