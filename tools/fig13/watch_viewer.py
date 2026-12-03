@@ -50,7 +50,7 @@ p{max-width:75ch;line-height:1.5}
 <div id="bar"><div id="cut"></div><div id="mark"></div></div>
 <p class="dim">Colour is the elapsed time until a kick and its twin (upper rod turned 0.0001 rad) are 0.1 apart: navy and blue for the first
 seconds, light blue by 96 s, green by 300 s, yellow by 958 s. The scale is the same at every watch; a short watch only uses its
-blue end. Black: not parted within the watch. Each pixel averages 2 &times; 2 kicks in linear light.</p>
+blue end. Black: not parted within the watch. Each pixel averages 2 &times; 2 kicks in linear light. How the pictures differ from the stored data: each kick's t* was computed once, on Kaggle, for the longest watch; the picture for a shorter watch is that same stored t* with every kick beyond the watch shown black. Nothing is recomputed and nothing is blended between watches.</p>
 </main><script>
 const F=@@FRAMES@@,B=@@BAR@@,LO=@@LO@@,HI=@@HI@@;const w=document.getElementById('w'),pic=document.getElementById('pic'),say=document.getElementById('say'),bar=document.getElementById('bar');
 const pos=s=>Math.min(1,Math.max(0,Math.log(Math.min(Math.max(s,LO),HI)/LO)/Math.log(HI/LO)));
