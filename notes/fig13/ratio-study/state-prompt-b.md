@@ -66,6 +66,11 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   in 1.00 s (smallest gap 250 ms), 0 changes from hover. Streak angle measured in all 25 nat maps (now at least 94 chaotic pixels
   beyond twice the top circle in each): within 1.1° of α everywhere.
 
+- 3 December 2026, 04:19 Berlin: the real run started on Kaggle, private notebook `numakoudsie/fig-13-ratio-study-maps`
+  (kernel id 149234633, version 1), GPU on, timeout 12000 s, text = `tools/fig13/kaggle_ratio_study.py` as committed. Quota before:
+  63591.48 s of 108000 s used, nothing reserved. Expected 1.8117e12 pendulum steps / 2.58e8 per s = 7022.1 s. Status RUNNING.
+  Next: wait, then download 41 .npy, maps.json, progress.log; GPU-vs-processor check; pixel check against P20; paint.
+
 ## What is left (in order)
 
 1. Step 0: reading (done 2 December 2026), this file (done), the Wolfram check of the derivation (`tools/fig13/ratio_study_check.wl`),
