@@ -139,3 +139,11 @@ until it reset. Only `indicator.md` finished; `longwatch.md` is a partial draft;
   ratio-study session's run 3 (`fig-13-ratio-study-maps` v3, saved 11:36 Berlin). That run also answers `{}`, and its notebook also shows no run after 05:43 Berlin.
   Inference: both runs sit in Kaggle's queue without a GPU and use no quota. They can be cancelled only on kaggle.com, because the API gives no session id.
 - A watch (every 5 min) runs until either run starts or ends.
+
+## Who holds the GPU slots (checked 16:44 to 16:55 Berlin, 3 December)
+- Slot 1: the mother session ("Spirographs in momentum space") runs the ratio study, `fig-13-ratio-study-maps` version 3. It was saved at 11:36, waited in Kaggle's queue, and has been RUNNING since 15:20 Berlin (lastRunTime 14:20:02Z). Expected end about 17:50-18:00.
+- Slot 2: t2 (`fig-13-fractal-tail` v2), queued since 12:47 (status `{}`, lastRunTime 09:54Z). No other notebook of the 20 latest is open.
+- Quota is billed when a session ends; time_used stays frozen at 89,468 s while runs go. Ratio run 3 about 8,900 s plus t2 at most
+  about 9,400 s (budget 2.6 h) is about 18,300 s, against 18,532 s left. It fits with little margin. No other GPU run is possible before the 5 December 01:00 refresh.
+- Each t2 job (border3, then border2) writes its own files when it finishes, so if the run is cut short, the first window survives.
+- 16:5x Berlin: messaged the mother session with these facts. I asked it to launch nothing on the GPU until t2 has finished, and to tell me before any launch.
