@@ -125,3 +125,16 @@ shows the two missing directions.
 14. **That is the cutoff.** Seen only along the line, a smooth region stops dead. Seen on the sheet, the same region bends away
     into θ₂ ≠ 0, a direction the kick plane cannot show. The fluid look is the colours of the sea; the cutoffs are island edges
     met at an angle.
+
+### Result 3: the same sheet at 3840 × 2160 on the GPU (run s1, notebook fig-13-fractal-tail v3, 21:49 to 22:26 Berlin)
+- 8,062,820 of 8,294,400 points reachable; watch 1000 units (319.4 s); 2,137 s on 2 T4. Checks: GPU against processor identical on 512 sheet points
+  at both thresholds (max step difference 0); the usual 1,024-kick check identical too.
+- Parted within 31.9 / 95.8 / 319.4 s: 76.2 % / 89.7 % / 95.9 % of the reachable points. Not parted at 319.4 s: 4.08 %.
+- Pictures (scratchpad `leaf/`): sheet_E91_4k_w1000.png (whole, 1 point per pixel) and sheet_E91_4k_w300.png. Read-back, alpha first:
+  opaque, every reachable pixel identical to the colour of its stored t* (share 1.0), black share = not-parted share at both watches.
+- What it shows, three close-ups at full resolution:
+  - spine: the thin island lying along θ₂ = 0 (the kick line). It is broken where a band of filaments crosses the line. So along the
+    kick line, the black stops exactly where a filament band cuts across it. That is the cutoff of the kick map, seen from the side.
+  - island: the big island at the bottom, with rings of regular motion and a ragged edge of broken rings and small black flecks (islands
+    around islands); the last partings (green) hug its edge.
+  - lens: the side islands are chains of thin slanted pieces, each with a green fringe, sitting on the swirls of the sea.

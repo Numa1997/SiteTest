@@ -230,3 +230,6 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
 - Rules from this: the picture the user waits for comes first, in the main thread. At most one background agent, only for reading
   or a side question, never several in parallel. No multi-agent workflow unless the user asks for one in those words. Before any
   fan-out, estimate its tokens against what is left.
+
+## Run s1, the leaf at 91.06 J (fig-13-fractal-tail v3, 21:49 to 22:26 Berlin): COMPLETE, see leaf.md Result 3
+- Downloaded to scratchpad kS1/. GPU time used about 2,230 s, so about 2,200 s are left until the 5 December 01:00 refresh.
