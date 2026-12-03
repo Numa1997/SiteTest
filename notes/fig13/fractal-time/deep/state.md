@@ -114,3 +114,19 @@ until it reset. Only `indicator.md` finished; `longwatch.md` is a partial draft;
   no errors, no overflow. Eye viewer and `eye-slow-border-4x.png` sent to the user.
 - Green and yellow are 1 % of the eye and lie only on the border, in thin filaments and specks: the late partings are the kicks
   that brush past the regular islands.
+
+## Run v5 (version 5, 10:00:18 to 12:40:20 Berlin, 9,593 s): three nested border windows, 300 units
+- border1: centre (10.28625, 7.48875), width 1; 2,879 s. Not parted 49.75 %, median t* 42.4 s.
+- border2: centre (9.93078125, 7.69552083), width 1/8 (most mixed block of border1, score 0.241); 3,258 s. Not parted 49.95 %,
+  median t* 68.6 s.
+- border3: centre (9.98546875, 7.68347656), width 1/64 (score 0.147); 3,377 s. Not parted 49.93 %, median t* 78.9 s.
+- All three look like stripes: black bands between light-blue bands, thinner bands appearing at each level.
+- The stored largest gap says most of that black is NOT regular. Among kicks not parted by 95.8 s, the median largest gap and
+  its growth from 9.6 s to 95.8 s: eye 6.3e-4, x1.10 (regular: bounded); border1 2.7e-3, x2.06; border2 1.0e-2, x6.6;
+  border3 2.5e-2, x16 (70 % grew more than 3 times). So deep on the border the black is mostly slow chaos still on its way to 0.1.
+- Pictures `deep/png/border1-3.png` (fixed scale, 2 x 2 kicks per pixel) sent.
+
+## Run t2 (notebook `fig-13-fractal-tail` v2, started 12:47:46 Berlin)
+- Every second kick in each direction (1920 x 1080 sub-grid) of border3 and border2 that had not parted at 300 units:
+  1,035,096 and 1,035,819 kicks, watched to 3000 units (958 s). Worst case about 4,500 s each; budget 2.6 h; border3 first.
+- GPU quota at 12:45 Berlin: 89,468 s of 108,000 s used; resets 5 December 01:00 Berlin.

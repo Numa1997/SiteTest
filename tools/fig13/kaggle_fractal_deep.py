@@ -47,13 +47,20 @@ VERSIONS = {
     'v5': dict(note='v5: three nested windows on the border of the eye, from the most mixed block of the v4 eye at 300 units (10.28625, 7.48875)', jobs=[
         dict(kind='check'),
         dict(kind='nest', exp='E5', name='border', centre=[10.28625, 7.48875], widths=[1.0, 1 / 8, 1 / 64], **PIC)]),
+    't2': dict(note='t2: border windows 3 and 2, every second kick of each direction that had not parted at 300 units, watched to 3000 units', jobs=[
+        dict(kind='check'),
+        dict(kind='mask', mask='b3', exp='E1', name='border3_tail3000', centre=[9.98546875, 7.6834765625], width=1 / 64, px=[3840, 2160],
+             watch_units=3000.0, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[300, 1000]),
+        dict(kind='mask', mask='b2', exp='E1', name='border2_tail3000', centre=[9.93078125, 7.695520833333333], width=1 / 8, px=[3840, 2160],
+             watch_units=3000.0, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[300, 1000])]),
     't1': dict(note='t1: the eye, watched to 3000 units, only the kicks of v4 not parted at 300 units with a parted kick within 8 pixels', jobs=[
         dict(kind='check'),
         dict(kind='mask', exp='E1', name='eye4k_tail3000', centre=[0.0, 0.0], width=28.8, px=[3840, 2160], watch_units=3000.0, step_mult=2,
              thresholds=[0.01, 0.1], checkpoints=[300, 1000])]),
 }
-# The kicks of a 'mask' job: np.packbits of a boolean (H, W) array, zlib + base64 (written by measure_fractal_deep.py tailmask).
+# The kicks of a 'mask' job: np.packbits of a boolean (H, W) array, zlib + base64; job['mask'] names the entry ('tail' by default).
 MASK_B64 = '@@MASK_B64@@'
+MASKS = {'tail': MASK_B64, 'b2': '@@MASK_B2@@', 'b3': '@@MASK_B3@@'}
 RUN['note'] = VERSIONS[VERSION]['note']; JOBS = VERSIONS[VERSION]['jobs']
 if os.environ.get('FIG13_JOBS'): JOBS = json.loads(os.environ['FIG13_JOBS'])
 if SMOKE: RUN.update(chunk_steps=40, tile=300, check_half=(3.0, 1.7), check_thresholds=[1.0002e-4, 1.02e-4, 2.6e-4], check_watch_units=0.6, check_checkpoints=[0.11, 0.33])
@@ -294,8 +301,9 @@ def job_window(job):
 def job_mask(job):
     """Only the kicks of the window where MASK is true; the rest stay -1 (not computed). Same files as a window job."""
     W, Hh = job['px']; h, nstep, cu, cps = plan(job); thr = job['thresholds']; name = f"F_{job['exp']}_{job['name']}"
-    mask = np.unpackbits(np.frombuffer(zlib.decompress(base64.b64decode(MASK_B64)), np.uint8))[:W * Hh].astype(bool)
+    mask = np.unpackbits(np.frombuffer(zlib.decompress(base64.b64decode(MASKS[job.get('mask', 'tail')])), np.uint8))[:W * Hh].astype(bool)
     sel = np.flatnonzero(mask); P1, P2 = grid(job['centre'], job['width'], W, Hh); worst = sel.size * 2 * nstep / SPEED[0]
+    if (time.time() - T0) + 0.5 * worst > RUN['budget_s']: log(f'{name} skipped: half its worst case would pass the time budget'); return
     log(f"{name}: {sel.size} kicks of a {W} x {Hh} grid, watch {job['watch_units']:g} units = {nstep} steps of {h:.6e} s, worst case {worst / 60:.1f} min")
     start = now(); t = time.time(); TS, GM, w = gpu_run(P1[sel], P2[sel], nstep, h, thr, cps, name); secs = time.time() - t
     np.save(os.path.join(OUT, name + '_index.npy'), sel.astype(np.int32)); np.save(os.path.join(OUT, name + '_tsteps.npy'), TS); np.save(os.path.join(OUT, name + '_gapmax.npy'), GM)
