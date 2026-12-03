@@ -135,6 +135,16 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   picture 18 times and rewrote the words 20 times (1.33 a second, shortest gap 486 ms). Note sentence on the alpha table, page doc,
   kernel doc and inventory updated; `.git/info/exclude` no longer hides the pictures. Screenshots at 390 and 1440 px and a 19.5 s
   recording in the scratchpad, sent to the user. Waiting for the user's yes before any merge.
+- 3 December 2026, about 18:35 Berlin (user: "Please do"): main merged into the branch (only conflict docs/files.md, regenerated);
+  retested on the build: 81 of 81 positions, no errors at 390 and 1440 px, no horizontal scroll at 390. PR #226 merged
+  (merge commit 11ca5dc2). Live after about 2.5 minutes: https://phyeinusul.com serves the 97-map index; the 81-position test and
+  the phone test pass on the live page. Only console message: Cloudflare's own analytics beacon blocked by the site's CSP
+  (injected by Cloudflare, not by this work). Prompt B is DONE. Handed over: the fractal session
+  (session_01DGmqim5wwj4D1hdtFbGUn1) was told everything, Numa's decision (its work gets its own subpage of Fig. 13, linked from
+  the page), and the publishing rule; GPU agreement released. New session session_01DGmqipomDeAB6DKu4FipMC (branch
+  fig13-page-layout) started on Numa's order to organise the Fig. 13 page with a before/after inventory proving nothing is lost;
+  it waits for Numa's yes before merging. Still open: the 97 raw .npy arrays are only in this session's scratchpad; private
+  Kaggle dataset pending Numa's yes.
 
 ## What is left (in order)
 
