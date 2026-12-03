@@ -71,6 +71,10 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   63591.48 s of 108000 s used, nothing reserved. Expected 1.8117e12 pendulum steps / 2.58e8 per s = 7022.1 s. Status RUNNING.
   Next: wait, then download 41 .npy, maps.json, progress.log; GPU-vs-processor check; pixel check against P20; paint.
 
+- 3 December 2026, 04:20 Berlin: version 1 stopped after 26.6 s at its own check, before any map. Two Tesla T4 found. GPU against
+  processor on 4096 strikes of si-default: largest difference on the 3891 regular strikes 1.2022e-8 (limit was 1e-8), median over
+  all 2.35e-11, largest over all 1.39e-5. No maps made; about 30 s of GPU used. Waiting for the user's choice of a new criterion.
+
 ## What is left (in order)
 
 1. Step 0: reading (done 2 December 2026), this file (done), the Wolfram check of the derivation (`tools/fig13/ratio_study_check.wl`),
