@@ -96,8 +96,8 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   through the same plan(grid) recipe (the 25 old maps keep identical step counts, checked). Processor smoke test of the 56: clean.
   Expected 2.3191e12 pendulum steps / 2.6047e8 per s = 8903.5 s. Quota read 11:36 Berlin: 85545.4 s of 108000 s used, none
   reserved, 22454.6 s left; refreshes 5 December 01:00 Berlin.
-- 3 December 2026, 11:43 Berlin: run 3 started, version 3 of the private notebook (kernel id 149234633), GPU on, timeout 12000 s,
-  text = tools/fig13/kaggle_ratio_study.py at eb27b0b2 (PART = 'grid9-new'). Expected 8903.5 s of computing: finish about 14:12 Berlin.
+- 3 December 2026, 11:36 Berlin: run 3 started, version 3 of the private notebook (kernel id 149234633), GPU on, timeout 12000 s,
+  text = tools/fig13/kaggle_ratio_study.py at eb27b0b2 (PART = 'grid9-new'). Expected 8903.5 s of computing: finish about 14:05 Berlin (11:36 + 8903.5 s, plus setup).
   Next: download the 56 .npy and maps.json, check, paint 81 nat maps, widen the sliders to 9 positions.
 
 ## What is left (in order)
