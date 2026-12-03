@@ -1,0 +1,281 @@
+# Fig. 13 (Phyein Usul): the parting-time fractal, the deep computation, on Kaggle's two T4 GPUs.
+# Built on tools/fig13/kaggle_fractal_time.py (left untouched): the same pendulum, kick, twin and RK4 step, numba-CUDA, float64.
+#
+# The pendulum: two equal uniform rods (m = 1 kg, l = 1 m), g = 9.8 m/s^2, absolute angles from the downward vertical.
+# A kick (p1, p2) is given while it hangs still: start (theta1, theta2, p1, p2) = (0, 0, p1, p2). The twin: the same kick, theta1 + 1e-4.
+# The gap d = sqrt(dtheta1^2 + dtheta2^2 + dp1^2 + dp2^2), not capped. For every kick this run stores
+#   tsteps[c]: the first step at which d reached threshold c (-1 = not within the watch); t* = tsteps * h;
+#   gapmax[j]: the largest d seen up to checkpoint j of the watch (or up to the step where the kick stopped, if earlier).
+# What is new against kaggle_fractal_time.py, and why:
+#   1. A kick stops once it has passed the last threshold, and finished kicks are taken off the GPU (compaction), so the GPU only
+#      works on kicks that have not parted yet. Before, a kick was only skipped when all 32 kicks of its warp were finished.
+#   2. Tiles are at most half a job, so both GPUs always work (before, a 1920 x 1080 window was one tile on one GPU).
+#   3. The watch is a parameter of each job. 3 December 2026: a line of 3,072 kicks through a "never" stripe of A1's zoom 4 all
+#      parted between 22 s and 84 s; the 31.94 s watch had cut the scale (notes/fig13/fractal-time/deep/state.md, finding 1).
+#   4. step_mult: a job may use a multiple of the map's step h = 0.05/120 s. On that line, 2h changed t* by more than 0.01 s for
+#      0.07 % of the kicks (4h: 0.62 %). Pictures may use 2h; measurements use h. Every output file names its step.
+import os, sys, json, time, math, threading, zlib, base64
+from datetime import datetime, timezone, timedelta
+import numpy as np
+
+# ------------------------------------------------------------------ parameters (all here, all tunable)
+SMOKE = os.environ.get('FIG13_SMOKE') == '1'          # tiny sizes, for a test without a GPU (NUMBA_ENABLE_CUDASIM=1)
+OUT = os.environ.get('FIG13_OUT', '/kaggle/working')
+PHYS = dict(m=1.0, l=1.0, g=9.8,
+            h=0.05 / 120,                    # the map's RK4 step, s
+            twin_dtheta1=1e-4)               # the twin's offset in theta1, rad
+RUN = dict(note='v3: checks, E0, and A1 zoom 4 again at 3840 x 2160 with a watch of 300 units',
+           commit=os.environ.get('FIG13_COMMIT', 'see notes/fig13/fractal-time/deep/state.md'),
+           budget_s=1.9 * 3600,              # no job starts if half its worst case would pass this
+           chunk_steps=2000,                 # steps per kernel call
+           tile=1 << 21,                     # most kicks per tile (and never more than half a job)
+           compact_below=0.8,                # take finished kicks off the GPU when fewer than this share is still running
+           check_px=(32, 32), check_half=(35.5555555556, 20.0),      # GPU against processor: 1,024 kicks over the whole map
+           check_thresholds=[0.01, 0.1, 1.0], check_watch_units=100.0, check_checkpoints=[10, 30],
+           e0_min_identical=0.99)            # stop the run if fewer E0 kicks than this agree with the stored CPU run
+# Jobs, done in this order. kind 'window': a grid of px[0] x px[1] kicks, centre and width in kg m^2/s (height = width * px[1] / px[0]).
+JOBS = [
+    dict(kind='check'),
+    dict(kind='e0'),
+    dict(kind='window', exp='E5', name='zoom4long', centre=[5.404650052, 2.027496781], width=1 / 64, px=[3840, 2160],
+         watch_units=300.0, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300]),
+]
+if os.environ.get('FIG13_JOBS'): JOBS = json.loads(os.environ['FIG13_JOBS'])
+if SMOKE: RUN.update(chunk_steps=40, tile=300, check_half=(3.0, 1.7), check_thresholds=[1.0002e-4, 1.02e-4, 2.6e-4], check_watch_units=0.6, check_checkpoints=[0.11, 0.33])
+# E0: 4,096 kicks of the CPU run's eye (notes/fig13/fractal-time/cpu-run-2dec/data/eye_tstar_s.npz: centre (0, 0), 28.8 x 16.2,
+# 480 x 270, threshold 0.1, watch 100 units, step h), flat index (j * 129600) // 4096 for j = 0 ... 4095, and its stored t* as steps
+# (int32, -1 = never), zlib + base64. Written by tools/fig13/measure_fractal_deep.py e0pack.
+E0_GRID = dict(centre=[0.0, 0.0], width=28.8, px=[480, 270], n=4096)
+E0_EXPECTED_B64 = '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'
+
+os.makedirs(OUT, exist_ok=True)
+T0 = time.time()
+BERLIN = timezone(timedelta(hours=1))                     # CET, valid until 28 March 2027
+def now(): return f'{datetime.now(BERLIN):%Y-%m-%d %H:%M:%S}'
+_loglock = threading.Lock()
+def log(msg):
+    line = f'[{now()} Berlin | {time.time() - T0:8.1f} s] {msg}'
+    with _loglock:
+        print(line, flush=True)
+        with open(os.path.join(OUT, 'progress.log'), 'a') as f: f.write(line + '\n')
+
+import numba
+from numba import cuda, njit, prange
+if not cuda.is_available(): raise SystemExit('No GPU visible: stopping (this run is meant for a GPU).')
+NGPU = len(cuda.gpus) if not SMOKE else 1
+for i in range(NGPU):
+    try: nm = cuda.gpus[i].name; nm = nm.decode() if isinstance(nm, bytes) else str(nm)
+    except Exception as e: nm = 'name not readable (' + type(e).__name__ + ')'
+    log(f'GPU {i}: {nm}')
+log(f'numba {numba.__version__}, numpy {np.__version__}, python {sys.version.split()[0]}; {RUN["note"]}')
+
+m, l, g = PHYS['m'], PHYS['l'], PHYS['g']
+a_ = l / 2; I_ = m * l ** 2 / 12
+A = m * a_ ** 2 + I_ + m * l ** 2; B = m * a_ ** 2 + I_; C = m * l * a_       # mass matrix [[A, C cos], [C cos, B]] = 4/3, 1/3, 1/2
+U1 = g * (m * a_ + m * l); U2 = g * m * a_                                     # 14.7 and 4.9 N m
+H0 = PHYS['h']; UNIT = math.sqrt(l / g); DTH = PHYS['twin_dtheta1']
+KMAX = 4                                                                       # most thresholds per job
+
+# ------------------------------------------------------------------ the kernel
+@cuda.jit(device=True, inline=True)
+def deriv(q1, q2, p1, p2):
+    d = q1 - q2; cs = math.cos(d); sn = math.sin(d); det = A * B - C * C * cs * cs
+    w1 = (B * p1 - C * cs * p2) / det; w2 = (A * p2 - C * cs * p1) / det; e = C * w1 * w2 * sn
+    return w1, w2, -e - U1 * math.sin(q1), e - U2 * math.sin(q2)
+
+@cuda.jit(device=True, inline=True)
+def rk4(q1, q2, p1, p2, h):
+    a1, a2, a3, a4 = deriv(q1, q2, p1, p2)
+    b1, b2, b3, b4 = deriv(q1 + .5 * h * a1, q2 + .5 * h * a2, p1 + .5 * h * a3, p2 + .5 * h * a4)
+    c1, c2, c3, c4 = deriv(q1 + .5 * h * b1, q2 + .5 * h * b2, p1 + .5 * h * b3, p2 + .5 * h * b4)
+    d1, d2, d3, d4 = deriv(q1 + h * c1, q2 + h * c2, p1 + h * c3, p2 + h * c4)
+    return (q1 + h / 6 * (a1 + 2 * b1 + 2 * c1 + d1), q2 + h / 6 * (a2 + 2 * b2 + 2 * c2 + d2),
+            p1 + h / 6 * (a3 + 2 * b3 + 2 * c3 + d3), p2 + h / 6 * (a4 + 2 * b4 + 2 * c4 + d4))
+
+@cuda.jit
+def advance(Q, TS, GX, thr2, k0, nsteps, h):
+    # Q[i]: kicked pendulum and twin (8 numbers). TS[i, c]: step at which the gap first reached threshold c (-1: not yet).
+    # GX[i]: largest squared gap so far. thr2: squared thresholds, ascending. A kick stops for good at the last threshold.
+    i = cuda.grid(1)
+    if i < Q.shape[0]:
+        K = thr2.shape[0]
+        if TS[i, K - 1] >= 0: return
+        th = cuda.local.array(KMAX, numba.float64)
+        lev = 0
+        for c in range(K):
+            th[c] = thr2[c]
+            if TS[i, c] >= 0: lev = c + 1
+        q1 = Q[i, 0]; q2 = Q[i, 1]; p1 = Q[i, 2]; p2 = Q[i, 3]; r1 = Q[i, 4]; r2 = Q[i, 5]; s1 = Q[i, 6]; s2 = Q[i, 7]
+        gx = GX[i]; k = k0
+        for _ in range(nsteps):
+            q1, q2, p1, p2 = rk4(q1, q2, p1, p2, h); r1, r2, s1, s2 = rk4(r1, r2, s1, s2, h); k += 1
+            g2 = (q1 - r1) ** 2 + (q2 - r2) ** 2 + (p1 - s1) ** 2 + (p2 - s2) ** 2
+            if g2 > gx: gx = g2
+            while lev < K and g2 >= th[lev]:
+                TS[i, lev] = k; lev += 1
+            if lev == K: break
+        Q[i, 0] = q1; Q[i, 1] = q2; Q[i, 2] = p1; Q[i, 3] = p2; Q[i, 4] = r1; Q[i, 5] = r2; Q[i, 6] = s1; Q[i, 7] = s2
+        GX[i] = gx
+
+def bounds(nstep, cps):
+    """Step counts at which the host looks at the GPU: every chunk, every checkpoint, the end."""
+    b = set(range(RUN['chunk_steps'], nstep, RUN['chunk_steps'])) | set(c for c in cps if c <= nstep) | {nstep}
+    return sorted(b)
+
+def gpu_run(P1, P2, nstep, h, thr, cps, tag):
+    """For kicks (P1, P2): TS (n, K) int32 first-passage steps, GM (n, C) float32 largest gap up to each checkpoint step in cps.
+    Returns TS, GM, work (pendulum steps really integrated). Tiles are shared between the GPUs; finished kicks leave the GPU."""
+    n = P1.size; K = len(thr); Cn = len(cps); TS = np.full((n, K), -1, np.int32); GM = np.zeros((n, Cn), np.float32)
+    tile = max(1, min(RUN['tile'], -(-n // NGPU))); tiles = [(a, min(n, a + tile)) for a in range(0, n, tile)]
+    lock = threading.Lock(); done = [0]; work = [0]; err = []; bnd = bounds(nstep, cps); thr2 = np.array(thr, np.float64) ** 2
+    def run_tile(a, b, dthr2):
+        idx = np.arange(a, b); Q = np.zeros((b - a, 8)); Q[:, 2] = P1[a:b]; Q[:, 3] = P2[a:b]; Q[:, 4] = DTH; Q[:, 6] = P1[a:b]; Q[:, 7] = P2[a:b]
+        dQ = cuda.to_device(Q); dT = cuda.to_device(np.full((b - a, K), -1, np.int32)); dG = cuda.to_device(np.zeros(b - a)); k = 0; ci = 0; w = 0
+        for nb in bnd:
+            advance[(idx.size + 255) // 256, 256](dQ, dT, dG, dthr2, k, nb - k, h); cuda.synchronize(); w += 2 * idx.size * (nb - k); k = nb
+            ts = dT.copy_to_host(); act = ts[:, K - 1] < 0; na = int(act.sum()); gx = None
+            if ci < Cn and k == cps[ci]:
+                gx = dG.copy_to_host(); GM[idx, ci] = np.sqrt(gx); ci += 1
+            last = (na == 0) or (k == nstep)
+            if last or na < RUN['compact_below'] * idx.size:
+                if gx is None: gx = dG.copy_to_host()
+                fin = slice(None) if last else ~act
+                TS[idx[fin]] = ts[fin]
+                if ci < Cn: GM[idx[fin], ci:] = np.sqrt(gx[fin])[:, None]
+                if last: break
+                keep = np.flatnonzero(act); Qh = dQ.copy_to_host()[keep]
+                dQ = cuda.to_device(Qh); dT = cuda.to_device(np.ascontiguousarray(ts[keep])); dG = cuda.to_device(np.ascontiguousarray(gx[keep])); idx = idx[keep]
+        return k, w
+    def worker(dev):
+        try:
+            if not SMOKE: cuda.select_device(dev)
+            dthr2 = cuda.to_device(thr2)
+            while True:
+                with lock:
+                    if not tiles: break
+                    a, b = tiles.pop(0)
+                t = time.time(); k, w = run_tile(a, b, dthr2)
+                with lock: done[0] += b - a; work[0] += w
+                log(f'{tag}: GPU {dev} finished a tile of {b - a} kicks at step {k} of {nstep} in {time.time() - t:.0f} s '
+                    f'({w / max(time.time() - t, 1e-9):.3e} pendulum steps a second); {done[0]}/{n} kicks ({100 * done[0] / n:.0f} %)')
+        except Exception as e:
+            import traceback; err.append(traceback.format_exc())
+    th = [threading.Thread(target=worker, args=(d,)) for d in range(NGPU)]
+    for t in th: t.start()
+    for t in th: t.join()
+    if err: raise RuntimeError(err[0])
+    return TS, GM, work[0]
+
+# ------------------------------------------------------------------ the same on the processor, for the check
+@njit(inline='always')
+def deriv_c(q1, q2, p1, p2):
+    d = q1 - q2; cs = np.cos(d); sn = np.sin(d); det = A * B - C * C * cs * cs
+    w1 = (B * p1 - C * cs * p2) / det; w2 = (A * p2 - C * cs * p1) / det; e = C * w1 * w2 * sn
+    return w1, w2, -e - U1 * np.sin(q1), e - U2 * np.sin(q2)
+@njit(inline='always')
+def rk4_c(q1, q2, p1, p2, h):
+    a1, a2, a3, a4 = deriv_c(q1, q2, p1, p2)
+    b1, b2, b3, b4 = deriv_c(q1 + .5 * h * a1, q2 + .5 * h * a2, p1 + .5 * h * a3, p2 + .5 * h * a4)
+    c1, c2, c3, c4 = deriv_c(q1 + .5 * h * b1, q2 + .5 * h * b2, p1 + .5 * h * b3, p2 + .5 * h * b4)
+    d1, d2, d3, d4 = deriv_c(q1 + h * c1, q2 + h * c2, p1 + h * c3, p2 + h * c4)
+    return (q1 + h / 6 * (a1 + 2 * b1 + 2 * c1 + d1), q2 + h / 6 * (a2 + 2 * b2 + 2 * c2 + d2),
+            p1 + h / 6 * (a3 + 2 * b3 + 2 * c3 + d3), p2 + h / 6 * (a4 + 2 * b4 + 2 * c4 + d4))
+@njit(parallel=True)
+def cpu_run(P1, P2, nstep, h, dth, thr2, cps):
+    n = P1.size; K = thr2.size; Cn = cps.size; TS = -np.ones((n, K), np.int32); GM = np.zeros((n, Cn), np.float32)
+    for i in prange(n):
+        q1 = 0.0; q2 = 0.0; p1 = P1[i]; p2 = P2[i]; r1 = dth; r2 = 0.0; s1 = P1[i]; s2 = P2[i]; lev = 0; gx = 0.0; ci = 0
+        for k in range(1, nstep + 1):
+            q1, q2, p1, p2 = rk4_c(q1, q2, p1, p2, h); r1, r2, s1, s2 = rk4_c(r1, r2, s1, s2, h)
+            g2 = (q1 - r1) ** 2 + (q2 - r2) ** 2 + (p1 - s1) ** 2 + (p2 - s2) ** 2
+            if g2 > gx: gx = g2
+            while lev < K and g2 >= thr2[lev]:
+                TS[i, lev] = k; lev += 1
+            if ci < Cn and k == cps[ci]:
+                GM[i, ci] = np.sqrt(gx); ci += 1
+            if lev == K: break
+        for c in range(ci, Cn): GM[i, c] = np.sqrt(gx)
+    return TS, GM
+
+# ------------------------------------------------------------------ grids, plans, saving
+def grid(c, width, W, Hh):
+    height = width * Hh / W
+    p1 = c[0] + ((np.arange(W) + .5) / W - .5) * width; p2 = c[1] + (.5 - (np.arange(Hh) + .5) / Hh) * height
+    P1, P2 = np.meshgrid(p1, p2); return P1.ravel(), P2.ravel()
+def plan(job):
+    """Step, number of steps and checkpoint steps of a job."""
+    sm = int(job.get('step_mult', 1)); h = H0 * sm; nstep = int(math.ceil(job['watch_units'] * UNIT / h))
+    cu = sorted(set(u for u in job.get('checkpoints', []) if u < job['watch_units'])) + [job['watch_units']]
+    cps = [min(nstep, int(math.ceil(u * UNIT / h))) for u in cu]
+    return h, nstep, cu, cps
+SPEED = [2.6e8 * NGPU]                                                        # pendulum steps a second; measured in the check
+TIM = {'devices': NGPU, 'precision': 'float64', 'jobs': {}}
+def save_json(name, obj): json.dump(obj, open(os.path.join(OUT, name), 'w'), indent=1)
+
+def job_check(job):
+    W, Hh = RUN['check_px']; P1, P2 = grid((0, 0), 2 * RUN['check_half'][0], W, Hh)
+    P2 = np.repeat((.5 - (np.arange(Hh) + .5) / Hh) * 2 * RUN['check_half'][1], W)       # the whole map is 16:9, the sample square
+    j = dict(watch_units=RUN['check_watch_units'], step_mult=1, checkpoints=RUN['check_checkpoints'])
+    h, nstep, cu, cps = plan(j); thr = RUN['check_thresholds']
+    gpu_run(P1[:64], P2[:64], 100, h, thr, [100], 'compile')
+    t = time.time(); TS, GM, w = gpu_run(P1, P2, nstep, h, thr, cps, 'check'); tg = time.time() - t
+    t = time.time(); TC, GC = cpu_run(P1, P2, nstep, h, DTH, np.array(thr) ** 2, np.array(cps, np.int64)); tc = time.time() - t
+    rel = np.abs(GM - GC) / np.maximum(GC, 1e-30)
+    r = dict(kicks=int(P1.size), thresholds=thr, parted_share=[float((TC[:, c] >= 0).mean()) for c in range(3)], identical_share=[float((TS[:, c] == TC[:, c]).mean()) for c in range(3)],
+             max_step_diff=[int(np.abs(TS[:, c] - TC[:, c]).max()) for c in range(3)], gapmax_largest_relative_diff=float(rel.max()),
+             gpu_s=tg, cpu_s=tc)
+    TIM['check'] = r; log(f'check: {json.dumps(r)}')
+    if min(r['identical_share']) < 1.0 and not SMOKE: log('check: the GPU and the processor do not agree on every kick (differences listed above)')
+    if not SMOKE:                                                             # speed with nothing stopping: every device at once
+        P1, P2 = grid((0, 0), 0.02, 1024 * NGPU, 1024)                        # the eye's calm centre: nothing parts in 4,000 steps
+        t = time.time(); _, _, w = gpu_run(P1, P2, 4000, H0, [0.1], [4000], 'speed'); SPEED[0] = w / (time.time() - t)
+        log(f'speed, {NGPU} GPU(s) together, nothing stopping: {SPEED[0]:.4e} pendulum steps a second')
+    TIM['pendulum_steps_per_second'] = SPEED[0]
+
+def job_e0(job):
+    exp = np.frombuffer(zlib.decompress(base64.b64decode(E0_EXPECTED_B64)), np.int32); n = E0_GRID['n']; W, Hh = E0_GRID['px']
+    P1, P2 = grid(E0_GRID['centre'], E0_GRID['width'], W, Hh); idx = (np.arange(n, dtype=np.int64) * (W * Hh)) // n
+    if SMOKE: idx = idx[:64]; exp = exp[:64]
+    h, nstep, cu, cps = plan(dict(watch_units=0.6 if SMOKE else 100.0, step_mult=1))
+    TS, GM, w = gpu_run(P1[idx], P2[idx], nstep, h, [0.1], cps, 'E0'); got = TS[:, 0]
+    if SMOKE: exp = np.where((exp >= 0) & (exp <= nstep), exp, -1)
+    d = np.abs(got - exp); both = (got >= 0) & (exp >= 0)
+    r = dict(kicks=int(idx.size), identical_share=float((got == exp).mean()), verdict_differs=int(((got >= 0) != (exp >= 0)).sum()),
+             largest_step_difference_where_both_part=int(d[both].max()) if both.any() else 0,
+             never_share_gpu=float((got < 0).mean()), never_share_cpu_run=float((exp < 0).mean()))
+    TIM['E0'] = r; save_json('F_E0_cpu_eye_sample.json', dict(r, grid=E0_GRID, index_rule='(j * 129600) // 4096', when=now()))
+    np.save(os.path.join(OUT, 'F_E0_cpu_eye_sample_tsteps.npy'), got); log(f'E0: {json.dumps(r)}')
+    if r['identical_share'] < RUN['e0_min_identical'] and not SMOKE: raise SystemExit('E0 failed: this kernel and the stored CPU run disagree. Stopping.')
+
+def job_window(job):
+    W, Hh = job['px']; h, nstep, cu, cps = plan(job); thr = job['thresholds']; name = f"F_{job['exp']}_{job['name']}"
+    worst = W * Hh * 2 * nstep / SPEED[0]
+    log(f"{name}: {W} x {Hh} kicks, watch {job['watch_units']:g} units = {nstep} steps of {h:.6e} s, worst case {worst / 60:.1f} min")
+    if (time.time() - T0) + 0.5 * worst > RUN['budget_s']: log(f'{name} skipped: half its worst case would pass the time budget'); return
+    start = now(); t = time.time(); P1, P2 = grid(job['centre'], job['width'], W, Hh)
+    TS, GM, w = gpu_run(P1, P2, nstep, h, thr, cps, name); secs = time.time() - t
+    TS = TS.reshape(Hh, W, len(thr)); GM = GM.reshape(Hh, W, len(cps))
+    np.save(os.path.join(OUT, name + '_tsteps.npy'), TS); np.save(os.path.join(OUT, name + '_gapmax.npy'), GM)
+    tl = TS[..., -1]; ok = tl >= 0
+    meta = dict(file_tsteps=name + '_tsteps.npy', file_gapmax=name + '_gapmax.npy', experiment=job['exp'], window=job['name'],
+                centre=job['centre'], width=job['width'], height=job['width'] * Hh / W, px=[W, Hh],
+                row0='largest p2', col0='smallest p1', pixel_centre='p = centre + ((i + 1/2)/N - 1/2) * extent',
+                physics=PHYS, step_mult=int(job.get('step_mult', 1)), step_s=h, unit_s=UNIT, watch_units=job['watch_units'], watch_steps=nstep,
+                watch_s=nstep * h, thresholds=thr, checkpoints_units=cu, checkpoints_steps=cps,
+                tsteps='int32 (H, W, K): first step at which the gap reached threshold k, -1 = not within the watch; t* = tsteps * step_s',
+                gapmax='float32 (H, W, C): largest gap up to checkpoint c, or up to the step where the kick stopped, if earlier',
+                notebook='numakoudsie/fig-13-fractal-time', note=RUN['note'], commit=RUN['commit'], start_berlin=start, end_berlin=now(),
+                run_s=secs, worst_case_s=worst, pendulum_steps=int(w), pendulum_steps_per_second=w / secs,
+                not_parted_share_at_last_threshold=float((~ok).mean()),
+                median_t_s=float(np.median(tl[ok]) * h) if ok.any() else None,
+                parted_within_units={str(u): float(((tl >= 0) & (tl <= c)).mean()) for u, c in zip(cu, cps)})
+    save_json(name + '.json', meta); TIM['jobs'][name] = dict(run_s=secs, worst_case_s=worst, speed=w / secs)
+    log(f"saved {name}: not parted within the watch {meta['not_parted_share_at_last_threshold']:.5f}, median t* {meta['median_t_s']} s, "
+        f"{secs:.0f} s of a worst case of {worst:.0f} s")
+
+# ------------------------------------------------------------------ run
+save_json('params.json', dict(PHYS=PHYS, RUN=RUN, JOBS=JOBS, unit_s=UNIT))
+for job in JOBS:
+    {'check': job_check, 'e0': job_e0, 'window': job_window}[job['kind']](job)
+    TIM['total_s'] = time.time() - T0; save_json('timing.json', TIM)
+log('done')

@@ -3,6 +3,7 @@
 #   python3 measure_fractal_deep.py paint ARRAY.npy OUT.png --centre c1 c2 --width w --title "..." [--gap-index 1] [--tmax-s 31.9438]
 #       ARRAY: t* in seconds, -1 = never (float), shape (H, W) or (H, W, 3) with --gap-index; or steps (int) with --step-s.
 #   python3 measure_fractal_deep.py readback ARRAY.npy PNG [--gap-index 1]      (the pixel test alone)
+#   python3 measure_fractal_deep.py e0pack CPU_EYE.npz OUT.txt     (the 4,096 stored CPU t* that kaggle_fractal_deep.py checks itself against)
 # Colour: the fixed scale of the CPU run of 2 December (notes/fig13/fractal-time/cpu-run-2dec/README.md, "The colour scale"),
 # the same on every picture, a function of log t* only; "never" has its own colour, the night ground.
 import sys, os, json, math, argparse
@@ -87,7 +88,17 @@ def readback(t, png, t_max=T_MAX_S):
                 never_share_stored=float((t < 0).mean()), night_share_in_pixels=float(night.mean()),
                 night_pixels_minus_never_kicks=int(night.sum() - (t < 0).sum()))
 
+def e0pack(npz, out, n=4096):
+    """The CPU run's t* at flat index (j * size) // n, as steps of its own step h (int32, -1 = never), zlib + base64."""
+    import zlib, base64
+    z = np.load(npz); t = z['tstar_s'].ravel().astype(float); h = float(z['h']); idx = (np.arange(n, dtype=np.int64) * t.size) // n
+    k = np.where(t[idx] >= 0, np.rint(t[idx] / h), -1).astype(np.int32)
+    assert np.abs(np.where(k >= 0, k * h, -1.0) - t[idx]).max() < 1e-5, 'float32 seconds do not give back whole steps'
+    open(out, 'w').write(base64.b64encode(zlib.compress(k.tobytes(), 9)).decode())
+    print(json.dumps(dict(kicks=n, never_share=float((k < 0).mean()), characters=os.path.getsize(out))))
+
 def main():
+    if sys.argv[1:2] == ['e0pack']: return e0pack(sys.argv[2], sys.argv[3])
     ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['paint', 'readback']); ap.add_argument('array'); ap.add_argument('png')
     ap.add_argument('--centre', nargs=2, type=float, default=[0, 0]); ap.add_argument('--width', type=float, default=1.0)
     ap.add_argument('--title', default=''); ap.add_argument('--note', default=''); ap.add_argument('--gap-index', type=int)
