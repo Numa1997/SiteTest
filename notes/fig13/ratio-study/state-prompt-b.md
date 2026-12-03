@@ -126,6 +126,15 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   84 maps (run 2: 0.93, run 3: 0.90). Contact sheet `merged/sheet.png` (rows mu, columns lam) shown to the user. Note: at large
   mu and lam (mu = 4, lam = 4: median v 0.024) the regular background is faintly lit, since regular twins drift apart slowly;
   this is in the data, not a fault. Scratch data is not durable: the arrays still need the private Kaggle dataset.
+- 3 December 2026, about 18:10 Berlin (user: "yes"): all 97 maps painted into `public/images/fig13/ratios/` (lossless WebP,
+  1280 x 720, 7.7 MB, largest 0.63 MB; lossy quality 88 had moved fibre pixels by up to 71 of 255). `paint.py` now reads the merged
+  index of `post_run3.py` too. Sliders mu, lam: 9 values each (GRID 2^(k/2), k = -4..4; labels 1/4, 1/(2√2), 1/2, 1/√2, 1, √2, 2,
+  2√2, 4; file names as Python's :g). Proof on 97 maps: chaotic share stored = recomputed (gap 0); alpha stored = closed formula
+  (2.5e-14 deg); every picture opaque, every pixel = ramp colour of its stored v (gap 0 of 255). Chromium: all 81 positions load
+  their 1280-px picture, no errors; pointer crossing the figure changes nothing; a mouse sweep of mu then lam (15.1 s) swapped the
+  picture 18 times and rewrote the words 20 times (1.33 a second, shortest gap 486 ms). Note sentence on the alpha table, page doc,
+  kernel doc and inventory updated; `.git/info/exclude` no longer hides the pictures. Screenshots at 390 and 1440 px and a 19.5 s
+  recording in the scratchpad, sent to the user. Waiting for the user's yes before any merge.
 
 ## What is left (in order)
 

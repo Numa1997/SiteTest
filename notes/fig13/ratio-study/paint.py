@@ -2,7 +2,7 @@
 
 Usage: python3 notes/fig13/ratio-study/paint.py FOLDER OUTDIR
 FOLDER holds the Kaggle output of tools/fig13/kaggle_ratio_study.py (maps.json and one <name>.npy per map).
-OUTDIR receives <name>.webp (the picture, no lettering) and maps.json (the stored numbers the page reads).
+OUTDIR receives <name>.webp (the picture, lossless, no lettering) and maps.json (the stored numbers the page reads).
 
 Brightness v = log(1000 d)/log(1000), clipped to [0, 1], d the mean capped twin gap: the scale of map_png.py and render_fractal.py.
 Colours: the ramp of render_fractal.py (night, wine, rose, cream), without its sharpening, so a pixel's colour is a function of its
@@ -37,7 +37,7 @@ for m in R['maps']:
     d = np.load(src + m['name'] + '.npy').astype(np.float64)
     assert d.shape == (m['height'], m['width']), m['name']
     v = bright(d)
-    Image.fromarray(paint(v)).save(dst + m['name'] + '.webp', quality=88, method=6)
+    Image.fromarray(paint(v)).save(dst + m['name'] + '.webp', lossless=True, method=6)   # lossless: every pixel is the ramp's colour of its v
     A, B, C, U1, U2 = coef(m['m1'], m['m2'], m['l1'], m['l2'], m['g'])
     Is, If = A + B + 2 * C, A + B - 2 * C
     row = dict(name=m['name'], family=m['family'], m1=m['m1'], m2=m['m2'], l1=m['l1'], l2=m['l2'], g=m['g'],
@@ -56,6 +56,11 @@ def finite(x):
     return x
 
 
-json.dump(finite(dict(maps=index, check=R['check'], timing=R['timing'], smoke=R.get('smoke', False))),
+if 'check' in R:      # one Kaggle run as it came out of the notebook
+    runs = dict(check=R['check'], timing=R['timing'], smoke=R.get('smoke', False))
+else:                 # the merged index of post_run3.py: runs 2 and 3, each with its own GPU check and timing
+    runs = dict(check=dict(run2=R['check_run2'], run3=R['check_run3']),
+                timing=dict(run2=R['timing_run2'], run3=R['timing_run3']), smoke=False)
+json.dump(finite(dict(maps=index, **runs)),
           open(dst + 'maps.json', 'w'), indent=1, allow_nan=False)
 print('painted', len(index), 'maps into', dst)

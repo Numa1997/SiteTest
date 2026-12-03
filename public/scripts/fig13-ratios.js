@@ -9,20 +9,27 @@
   'use strict';
   var root = document.getElementById('ratios'); if (!root) return;
   var BASE = '../images/fig13/ratios/';
-  var GRID = [0.25, 0.5, 1, 2, 4], FACT = [0.5, 0.75, 1, 1.5, 2];
+  /* mu and lam: nine values from 1/4 to 4 in factors of sqrt 2; the file names carry them as Python's '{:g}' writes them (6 digits) */
+  var GRID = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map(function (k) { return Math.pow(2, k / 2); }), MID = 4, FACT = [0.5, 0.75, 1, 1.5, 2];
+  var GLAB = ['1/4', '1/(2√2)', '1/2', '1/√2', '1', '√2', '2', '2√2', '4'];
   var TAU = ['half', 'default', 'x4'], OFF = ['1e-6', '1e-4'];
   var byName = {}, store = null;
-  var st = { mu: 2, lam: 2, tau: 1, off: 1, m: 2, l: 2, g: 2 };
+  var st = { mu: MID, lam: MID, tau: 1, off: 1, m: 2, l: 2, g: 2 };
   var lastSay = 0, sayTimer = 0, shown = { nat: '', si: '' };
 
   function fmt(x, d) { return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
-  function frac(x) { return x === 0.25 ? '1/4' : x === 0.5 ? '1/2' : x === 0.75 ? '3/4' : String(x); }
+  function gname(x) { return String(Number(x.toPrecision(6))); }
+  /* a grid ratio as the reader says it (1/√2, 2√2, ...); other numbers (the SI factors) as before */
+  function frac(x) {
+    for (var i = 0; i < GRID.length; i++) if (Math.abs(x / GRID[i] - 1) < 1e-5) return GLAB[i];
+    return x === 0.75 ? '3/4' : String(x);
+  }
   function q(fig, sel) { return fig.querySelector(sel); }
 
   function natName() {
     if (st.tau !== 1) return st.tau === 0 ? 'nat-tau-half' : 'nat-tau-x4';
     if (st.off !== 1) return 'nat-offset-1e-6';
-    return 'nat-mu' + GRID[st.mu] + '-lam' + GRID[st.lam];
+    return 'nat-mu' + gname(GRID[st.mu]) + '-lam' + gname(GRID[st.lam]);
   }
   function siName() {
     if (st.m !== 2) return 'si-m' + FACT[st.m];
@@ -78,12 +85,12 @@
       s = mu === 1 && lam === 1 ? 'Equal rods, the pendulum of the rest of this page, drawn on spin and fold axes. ' :
         'The lower rod is ' + (mu === 1 ? 'as heavy as' : mu > 1 ? frac(mu) + ' times as heavy as' : frac(mu) + ' as heavy as') + ' the upper and ' +
         (lam === 1 ? 'as long. ' : lam > 1 ? frac(lam) + ' times as long. ' : frac(lam) + ' as long. ');
-      s += 'Folded, the pendulum keeps ' + fmt(mp.I_f / mp.I_s * 100, 1) + ' % of its straight moment of inertia, so the lines stand at ' + fmt(mp.alpha_deg, 1) + '°. ';
-      s += 'Of all the strikes in this window, ' + fmt(mp.chaotic_share * 100, 1) + ' % are chaotic.';
+      s += 'Folded, the pendulum keeps ' + fmt(mp.I_f / mp.I_s * 100, 1) + '\u00a0% of its straight moment of inertia, so the lines stand at ' + fmt(mp.alpha_deg, 1) + '°. ';
+      s += 'Of all the strikes in this window, ' + fmt(mp.chaotic_share * 100, 1) + '\u00a0% are chaotic.';
     } else if (mp.name === 'nat-offset-1e-6') {
-      s = 'Equal rods, with the twin 100 times closer (1e-6 rad). The twins now need longer to part, so the dark ground grows at the edges of the bright band: ' + fmt(mp.chaotic_share * 100, 1) + ' % chaotic. The chaos is the same; the measure sees less of it in the same watch.';
+      s = 'Equal rods, with the twin 100 times closer (1e-6 rad). The twins now need longer to part, so the dark ground grows at the edges of the bright band: ' + fmt(mp.chaotic_share * 100, 1) + '\u00a0% chaotic. The chaos is the same; the measure sees less of it in the same watch.';
     } else {
-      s = 'Equal rods, watched for τ = ' + fmt(mp.watch, 2) + ' instead of 20.87. ' + (mp.name === 'nat-tau-x4' ? 'A longer watch gives slow chaos time to show: ' : 'A shorter watch hides the slowest chaos: ') + fmt(mp.chaotic_share * 100, 1) + ' % chaotic.';
+      s = 'Equal rods, watched for τ = ' + fmt(mp.watch, 2) + ' instead of 20.87. ' + (mp.name === 'nat-tau-x4' ? 'A longer watch gives slow chaos time to show: ' : 'A shorter watch hides the slowest chaos: ') + fmt(mp.chaotic_share * 100, 1) + '\u00a0% chaotic.';
     }
     return s;
   }
@@ -93,7 +100,7 @@
     else if (mp.name.indexOf('si-m') === 0) s = 'Both rods weigh ' + mp.m1 + ' kg. Same shape, same motion; only the push for a given motion scales with the mass. ';
     else if (mp.name.indexOf('si-l') === 0) s = 'Both rods are ' + mp.l1 + ' m long. Same shape; the motion is larger, and slower by √(l/1 m). ';
     else s = 'Gravity is ' + fmt(mp.g, 2) + ' m/s². Same shape; the pendulum\'s clock runs √(g/9.8) times as fast. ';
-    return s + 'Watched for 6.67 s, which is ' + fmt(mp.watch * Math.sqrt(mp.g / mp.l1), 2) + ' in the pendulum\'s own time units √(l/g); ' + fmt(mp.chaotic_share * 100, 1) + ' % of the window is chaotic.';
+    return s + 'Watched for 6.67 s, which is ' + fmt(mp.watch * Math.sqrt(mp.g / mp.l1), 2) + ' in the pendulum\'s own time units √(l/g); ' + fmt(mp.chaotic_share * 100, 1) + '\u00a0% of the window is chaotic.';
   }
 
   function render(force) {
@@ -123,13 +130,13 @@
     var nat = document.getElementById('rat-nat'), si = document.getElementById('rat-si');
     if (a) {
       readout(nat, [['μ, λ', frac(a.mu) + ', ' + frac(a.lam)], ['streak angle α', fmt(a.alpha_deg, 1) + '°'],
-        ['energies (m₁gl₁)', a.thresholds.map(function (x) { return fmt(x, 2); }).join(', ')], ['chaotic', fmt(a.chaotic_share * 100, 1) + ' %'],
+        ['energies (m₁gl₁)', a.thresholds.map(function (x) { return fmt(x, 2); }).join(', ')], ['chaotic', fmt(a.chaotic_share * 100, 1) + '\u00a0%'],
         ['watch τ', fmt(a.watch, 2)], ['shear C/B', fmt(a.C / a.B, 3)]]);
       q(nat, '.rat__say').textContent = sayNat(a);
     }
     if (b) {
       readout(si, [['m, l, g', b.m1 + ' kg, ' + b.l1 + ' m, ' + fmt(b.g, 2) + ' m/s²'], ['fold lines', siDirs(b).map(function (u) { return fmt(Math.atan2(u[1], u[0]) * 180 / Math.PI, 1) + '°'; }).join(', ') + ' from p₁ (±' + fmt(b.alpha_deg, 1) + '° on spin and fold axes)'],
-        ['energies (J)', b.thresholds.map(function (x) { return fmt(x, 1); }).join(', ')], ['chaotic', fmt(b.chaotic_share * 100, 1) + ' %'],
+        ['energies (J)', b.thresholds.map(function (x) { return fmt(x, 1); }).join(', ')], ['chaotic', fmt(b.chaotic_share * 100, 1) + '\u00a0%'],
         ['watch', '6.67 s = ' + fmt(b.watch * Math.sqrt(b.g / b.l1), 2) + ' √(l/g)'], ['steps', String(b.steps)]]);
       q(si, '.rat__say').textContent = saySi(b);
     }
@@ -145,8 +152,8 @@
   function natMove(key) {
     var fig = document.getElementById('rat-nat');
     if ((key === 'tau' && st.tau !== 1) || (key === 'off' && st.off !== 1)) {
-      var moved = st.mu !== 2 || st.lam !== 2 || (key === 'tau' ? st.off !== 1 : st.tau !== 1);
-      setVal('rat-mu', 'mu', 2); setVal('rat-lam', 'lam', 2);
+      var moved = st.mu !== MID || st.lam !== MID || (key === 'tau' ? st.off !== 1 : st.tau !== 1);
+      setVal('rat-mu', 'mu', MID); setVal('rat-lam', 'lam', MID);
       if (key === 'tau') setVal('rat-off', 'off', 1); else setVal('rat-tau', 'tau', 1);
       note(fig, moved ? 'Other watch times and offsets were computed for equal rods only: μ and λ went back to 1.' : '');
     } else if ((key === 'mu' || key === 'lam') && (st.tau !== 1 || st.off !== 1)) {
