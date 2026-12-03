@@ -304,16 +304,22 @@
         .rat__pic { position: relative; background: #140d10; }
         .rat__pic img { display: block; width: 100%; aspect-ratio: 16 / 9; }
         .rat__pic svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-        .rat__knobs { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 10px 14px; border-top: 1px solid rgba(245,241,234,.14); }
-        .rat__knob { display: grid; grid-template-columns: 7.5em 1fr 5.5em; gap: 10px; align-items: center; min-height: 44px; font: 13px/1.3 var(--mono); color: rgba(245,241,234,.9); }
-        .rat__knob input { width: 100%; min-height: 44px; margin: 0; accent-color: #e2a2aa; touch-action: pan-y; }
-        .rat__knob output { text-align: right; font-variant-numeric: tabular-nums; color: #fff6ea; }
+        .rat__knobs { display: grid; grid-template-columns: 1fr; gap: 2px 28px; padding: 10px 14px 6px; border-top: 1px solid rgba(245,241,234,.14); }
+        @media (min-width: 560px) and (max-width: 1099px), (min-width: 1360px) { .rat__knobs { grid-template-columns: 1fr 1fr; } }
+        /* each knob as the sheet's sliders: its name and value on one row, the slider under them, the scale of its stops under that */
+        .rat__knob { display: block; padding: 4px 0 2px; font: 13px/1.3 var(--mono); color: rgba(245,241,234,.9); }
+        .rat__row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+        .rat__knob input { display: block; width: 100%; min-height: 36px; margin: 0; accent-color: #e2a2aa; touch-action: pan-y; --c: #e2a2aa; --rule: rgba(245,241,234,.28); }
+        .rat__knob output { padding: 1px 8px; border-radius: 999px; background: rgba(226,162,170,.16); text-align: right; font-variant-numeric: tabular-nums; color: #fff6ea; white-space: nowrap; }
         .rat__knob.is-off label, .rat__knob.is-off output { color: rgba(245,241,234,.5); }
+        .rat__scale { position: relative; display: block; height: 22px; margin: -6px 8px 0; font: 11px/1 var(--mono); color: rgba(245,241,234,.58); }
+        .rat__scale span { position: absolute; top: 0; width: 1px; height: 5px; background: rgba(245,241,234,.38); }
+        .rat__scale b { position: absolute; top: 8px; transform: translateX(-50%); font-weight: 400; white-space: nowrap; cursor: pointer; }
+        .rat__scale b.is-start { transform: none; } .rat__scale b.is-end { transform: translateX(-100%); }
         .rat__note { margin: 0; padding: 0 14px 10px; min-height: 1.6em; font: 12.5px/1.5 var(--mono); color: #ffd27a; }
         .rat__read { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 14px; margin: 0; padding: 10px 14px; border-top: 1px solid rgba(245,241,234,.14); font: 13px/1.45 var(--mono); color: rgba(245,241,234,.9); }
         .rat__read dt { color: rgba(245,241,234,.6); font-size: 11.5px; letter-spacing: .04em; }
         .rat__read dd { margin: 0; color: #fff6ea; font-variant-numeric: tabular-nums; }
-        @media (max-width: 640px) { .rat__knob { grid-template-columns: 6.2em 1fr 4.8em; } }
         @media (max-width: 760px) { .rat__pair .fam__fig { margin: 0 -16px; } }
         .inside { margin: 40px 0 0; }
         .inside__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: stretch; }
@@ -327,6 +333,12 @@
         .station h3 { font-family: var(--serif); font-size: 25px; font-weight: 400; margin: 0 0 6px; color: var(--ink); }
         .station p { margin: 0 0 12px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); max-width: 760px; }
         .station .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        /* the films that belong to a station, as small numbered chips; each opens that film in the films panel (data-film) */
+        .station__films { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; font: 12px/1.2 var(--mono); color: var(--ink-3, #6b6259); }
+        .station__films > span { margin-right: 2px; letter-spacing: .1em; text-transform: uppercase; }
+        .station__films button { min-height: 32px; padding: 0 10px; border: 1px solid var(--line-strong, #cdc1ae); border-radius: 999px; background: var(--card); color: var(--accent, #7a1f2b); font: inherit; cursor: pointer; }
+        .station__films button:hover { border-color: var(--accent); }
+        .inside__grid > .station > .station__films { margin-top: auto; } .inside__grid > .station > .station__films + .actions { margin-top: 0; }
         .station .btn { min-height: 44px; }
         .station__frame { scroll-margin-top: 8px; }
         @media (max-width: 640px) { .station { padding: 14px 10px; margin-left: -12px; margin-right: -12px; } .station__frame { margin: 0 -10px; } }
@@ -382,7 +394,8 @@
                 <div class="f13__introside">
                     <p class="dedication">To Rim</p>
                     <ul class="onpage" aria-label="On this page">
-                        <li><a href="#eye">The eye</a></li><li><a href="#straight">The eye, straightened</a></li><li><a href="#families">The repeating motions</a></li><li><a href="#zoom-title">The fractal</a></li><li><a href="#catalogue">The catalogue</a></li><li><a href="#ratios">Other proportions</a></li><li><a href="#butterfly">The butterfly</a></li><li><a href="#hunt">The hunt for periodic orbits</a></li><li><a href="#catch">The catch</a></li><li><a href="#films">The films</a></li><li><a href="#paper">All the theory</a></li>
+                        <li><a href="#films">The films</a></li><li><a href="#eye">The eye</a></li><li><a href="#straight">The eye, straightened</a></li><li><a href="#sixty">The lashes at 60°</a></li><li><a href="#families">The repeating motions</a></li><li><a href="#zoom-title">The fractal</a></li><li><a href="#catalogue">The catalogue</a></li><li><a href="#ratios">Other proportions</a></li><li><a href="#butterfly">The butterfly</a></li><li><a href="#hunt">The hunt for periodic orbits</a></li><li><a href="#catch">The catch</a></li><li><a href="#paper">All the theory</a></li>
+                        <!-- fractal-time subpage (fractal session, branch fig13-fractal-time): its link goes here, after "The fractal" -->
                     </ul>
                 </div>
             </div>
@@ -756,10 +769,10 @@ determinant = 3/√7 = 1.134</pre>
                     <p class="rat__title">The shape: μ and λ</p>
                     <div class="rat__pic"><img alt="The chaos map of the chosen pendulum on spin and fold axes: dark strikes repeat, bright ones are chaotic; circles of equal energy and two lines are drawn over it." decoding="async"><svg viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"></svg></div>
                     <div class="rat__knobs">
-                        <div class="rat__knob"><label for="rat-mu">μ = m₂/m₁</label><input type="range" id="rat-mu" min="0" max="8" step="1" value="4"><output for="rat-mu"></output></div>
-                        <div class="rat__knob"><label for="rat-lam">λ = l₂/l₁</label><input type="range" id="rat-lam" min="0" max="8" step="1" value="4"><output for="rat-lam"></output></div>
-                        <div class="rat__knob"><label for="rat-tau">watch τ</label><input type="range" id="rat-tau" min="0" max="2" step="1" value="1"><output for="rat-tau"></output></div>
-                        <div class="rat__knob"><label for="rat-off">twin offset</label><input type="range" id="rat-off" min="0" max="1" step="1" value="1"><output for="rat-off"></output></div>
+                        <div class="rat__knob"><span class="rat__row"><label for="rat-mu">μ = m₂/m₁</label><output for="rat-mu"></output></span><input type="range" id="rat-mu" min="0" max="8" step="1" value="4"><span class="rat__scale" aria-hidden="true"></span></div>
+                        <div class="rat__knob"><span class="rat__row"><label for="rat-lam">λ = l₂/l₁</label><output for="rat-lam"></output></span><input type="range" id="rat-lam" min="0" max="8" step="1" value="4"><span class="rat__scale" aria-hidden="true"></span></div>
+                        <div class="rat__knob"><span class="rat__row"><label for="rat-tau">watch τ</label><output for="rat-tau"></output></span><input type="range" id="rat-tau" min="0" max="2" step="1" value="1"><span class="rat__scale" aria-hidden="true"></span></div>
+                        <div class="rat__knob"><span class="rat__row"><label for="rat-off">twin offset</label><output for="rat-off"></output></span><input type="range" id="rat-off" min="0" max="1" step="1" value="1"><span class="rat__scale" aria-hidden="true"></span></div>
                     </div>
                     <p class="rat__note" aria-live="polite"></p>
                     <dl class="rat__read"></dl>
@@ -771,9 +784,9 @@ determinant = 3/√7 = 1.134</pre>
                     <p class="rat__title">The units: m, l and g</p>
                     <div class="rat__pic"><img alt="The chaos map on the page's own axes, the two momenta in kilogram metres squared per second, for the chosen mass, length and gravity; ellipses of equal energy and the two fold lines are drawn over it." decoding="async"><svg viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"></svg></div>
                     <div class="rat__knobs">
-                        <div class="rat__knob"><label for="rat-m">mass m</label><input type="range" id="rat-m" min="0" max="4" step="1" value="2"><output for="rat-m"></output></div>
-                        <div class="rat__knob"><label for="rat-l">length l</label><input type="range" id="rat-l" min="0" max="4" step="1" value="2"><output for="rat-l"></output></div>
-                        <div class="rat__knob"><label for="rat-g">gravity g</label><input type="range" id="rat-g" min="0" max="4" step="1" value="2"><output for="rat-g"></output></div>
+                        <div class="rat__knob"><span class="rat__row"><label for="rat-m">mass m</label><output for="rat-m"></output></span><input type="range" id="rat-m" min="0" max="4" step="1" value="2"><span class="rat__scale" aria-hidden="true"></span></div>
+                        <div class="rat__knob"><span class="rat__row"><label for="rat-l">length l</label><output for="rat-l"></output></span><input type="range" id="rat-l" min="0" max="4" step="1" value="2"><span class="rat__scale" aria-hidden="true"></span></div>
+                        <div class="rat__knob"><span class="rat__row"><label for="rat-g">gravity g</label><output for="rat-g"></output></span><input type="range" id="rat-g" min="0" max="4" step="1" value="2"><span class="rat__scale" aria-hidden="true"></span></div>
                     </div>
                     <p class="rat__note" aria-live="polite"></p>
                     <dl class="rat__read"></dl>
@@ -794,6 +807,7 @@ determinant = 3/√7 = 1.134</pre>
             <div class="station" id="butterfly" data-src="butterfly-dashboard.html?embed=1" data-kind="auto">
                 <h3>The butterfly: one motion, three pictures</h3>
                 <p>The tip of the butterfly pendulum in the wall it moves in, with its height and its sideways position against time joined to it by straight lines. Turn the paper a quarter turn and each wave becomes the butterfly. A wheel first, to see the idea.</p>
+                <p class="station__films" role="group" aria-label="Films of the butterfly"><span>Films</span><button type="button" data-film="4" title="The dive: from the sheet into one cell">4 · the dive</button><button type="button" data-film="5" title="One motion, six pictures">5 · six pictures</button><button type="button" data-film="6" title="One motion, six pictures, wide">6 · wide</button><button type="button" data-film="7" title="Turning the paper: a wheel">7 · a wheel</button><button type="button" data-film="8" title="Turning the paper: the butterfly">8 · turning</button><button type="button" data-film="9" title="The bell above the floor">9 · the bell</button></p>
                 <div class="actions"><button type="button" class="btn" data-play>Open here</button><button type="button" class="btn btn--ghost" data-film="2">Film: built by hand</button><a class="btn btn--ghost" href="#part-ii">Its theory</a></div>
                 <div class="station__frame"></div>
             </div>
@@ -808,7 +822,7 @@ determinant = 3/√7 = 1.134</pre>
             <div class="station" id="catch" data-src="fig13/live-catch.html" data-kind="film">
                 <h3>Catching a pattern: rotating orbits and butterflies</h3>
                 <p>Drag the pendulum anywhere and let go: it tumbles in chaos, free. Then ask for a pattern: <b>Choose a pattern</b> shows ten rotating orbits and four butterflies, and a tap sends a motor at the top pin to bring the pendulum onto that one and hold it there, from wherever it is, also from another pattern. <b>Let go</b> switches the motor off. A rotating orbit is caught within 3 to 6 s of the tap in half of all tries; the butterflies take longer, about 20 s.</p>
-                <div class="actions"><button type="button" class="btn" data-play>Open here</button><a class="btn btn--ghost" href="#part-iv">Its theory</a></div>
+                <div class="actions"><button type="button" class="btn" data-play>Open here</button><button type="button" class="btn btn--ghost" data-film="3">Film: the catch</button><a class="btn btn--ghost" href="#part-iv">Its theory</a></div>
                 <div class="station__frame"></div>
             </div>
             </div>
