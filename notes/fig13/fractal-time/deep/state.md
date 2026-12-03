@@ -54,3 +54,16 @@ each pixel, spacing 3.2e-8 kg m^2/s), watched 300 units (95.83 s) instead of 100
 - Kaggle only for the experiments; one notebook `numakoudsie/fig-13-fractal-time`, new versions; Berlin time; monitor every run.
 - Dataset versions must carry every earlier file. Arrays never in the repository. No Firecrawl.
 - Commits authored as the user, no Claude lines. Storyboard before the film; stop there and at the end.
+
+## Run v3 (notebook `numakoudsie/fig-13-fractal-time` version 3, 3 December 2026, 06:40:07 to 06:58:14 Berlin, 1,088 s)
+- Check, GPU against processor on 1,024 kicks of the whole map, thresholds 0.01 / 0.1 / 1, 100 units: identical steps for all.
+- Speed, both T4 together, nothing stopping: 5.2443e8 pendulum steps a second (each T4 2.62e8 to 2.64e8).
+- E0: the 4,096 stored CPU-run kicks of the eye, integrated again on the GPU: 4,096 identical (largest step difference 0).
+- `F_E5_zoom4long`: A1's zoom 4 window (centre 5.404650052, 2.027496781, width 1/64) at 3840 x 2160, step 2h, watch 300 units
+  (95.83 s), thresholds 0.01 and 0.1. Run 1,013 s of a worst case of 3,638 s. Not parted within 95.83 s: 0.010 % (A1 at 31.94 s:
+  14.8 %). Median t* 23.28 s; percentiles 1 / 10 / 50 / 90 / 99 / 99.9 %: 11.66, 15.52, 23.28, 34.59, 50.31, 67.14 s.
+- Consistency with A1: parted within 31.94 s 85.17 % (new, 4 kicks per old pixel) against 85.19 % (A1). Of A1's "never" pixels,
+  99.77 % have all four new kicks parting within 95.83 s. So the black stripes of zoom 4 were the watch, as finding 1 said.
+- Pictures (scratchpad `deep/png/`): `zoom4-old-vs-new.png`, `zoom4-old-vs-new-crop.png`, colour scheme C (ice), log t* from the
+  fastest 1 % (11.66 s) to the watch. Sent to the user. Colour scheme still to be chosen by the user (`deep/col/choices.png`).
+- Run v4 (the eye at 3840 x 2160, 300 units) started 07:00:59 Berlin.
