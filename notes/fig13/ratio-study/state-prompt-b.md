@@ -110,6 +110,14 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
 - 3 December 2026, about 17:15 Berlin, user's rule: the fractal (daughter) session's run has priority on the GPU, because its
   simulation is a more general extension of this one. When run 3 ends, message it at once to start its t2; use no GPU until t2 is
   done (also if run 3 errored); analyse run 3's results while t2 runs.
+- 3 December 2026, about 17:45 Berlin: post-processing written before the data (request relayed by the fractal session):
+  `notes/fig13/ratio-study/post_run3.py` (merge with loud checks, axes proof K(p1,p2) = X^2 + Y^2, measures, 9 x 9 contact sheet).
+  Self-test on stand-in data (each new map = the run-2 map of the nearest grid point): passed; 6 of 6 planted faults caught
+  (missing map, wrong step count, NaN, wrong shape, GPU check over the limit, wrong window); axes check 1.34e-14; streak angle on
+  the real run-2 maps within 0.93 deg of alpha (stand-ins are off by up to 9.7 deg, as they should be). Usage after run 3:
+  `python3 notes/fig13/ratio-study/post_run3.py RUN2 RUN3 OUT`, then `paint.py OUT public/images/fig13/ratios`, then the slider
+  script's GRID to the 9 values. Correction sent to the fractal session: the page pictures use paint.py's ramp (no alpha),
+  not map_png.py's. Disk of this container nearly full (about 1 GB free); old scratch folders not deleted without the user.
 
 ## What is left (in order)
 
