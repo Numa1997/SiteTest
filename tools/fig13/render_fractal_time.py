@@ -30,11 +30,15 @@ def ramp(u):
     for c in range(3): out[..., c] = np.interp(u, STOPS[:, 0], STOPS[:, c + 1])
     return out
 
+def fastest_percent(t):
+    """The fastest 1 % of the times in t (s), rounded down to two figures."""
+    ok = t[t >= 0]; q = float(np.percentile(ok, 1)) if ok.size else T_LO
+    e = 10 ** math.floor(math.log10(q) - 1); return math.floor(q / e) * e
+
 def t_lo_for(t, name):
     """Lower end of a picture's colour bar: T_LO for the map and the eye; for a zoom, its fastest 1 % of kicks (two figures, rounded down)."""
     if not name.startswith('zoom'): return T_LO
-    ok = t[t >= 0]; q = float(np.percentile(ok, 1)) if ok.size else T_LO
-    e = 10 ** math.floor(math.log10(q) - 1); return max(T_LO, math.floor(q / e) * e)
+    return max(T_LO, fastest_percent(t))
 
 def position(t, t_max, lo=None):
     """Ramp position of parting times t (s); -1 or t > t_max -> 0 ('never within t_max')."""
@@ -68,7 +72,7 @@ def bar(width, t_max, unit, label, lo=None):
     ts = np.exp(np.linspace(np.log(lo), np.log(t_max), x1 - x0)); c = colour(ts, t_max, lo)
     for i in range(x1 - x0): d.line([(x0 + i, y0), (x0 + i, y1)], fill=tuple(int(v) for v in c[i]))
     d.rectangle([x0, y0, x1, y1], outline=(185, 165, 155))
-    ticks = [lo] + [v for v in (2, 5, 10, 15, 20, 50) if lo * 1.25 < v < t_max * 0.8] + [t_max]
+    ticks = [lo] + [v for v in (0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 20, 50) if lo * 1.25 < v < t_max * 0.8] + [t_max]
     for tv in ticks:
         x = x0 + np.log(tv / lo) / np.log(t_max / lo) * (x1 - x0); d.line([(x, y1), (x, y1 + 10)], fill=(245, 241, 234), width=2)
         d.text((x, y1 + 14), f'{tv:.3g} s' if tv != t_max else f'{tv:.2f} s', font=font('mono', 22), fill=(245, 241, 234), anchor='ma')
@@ -107,9 +111,16 @@ def paint(folder, outdir):
             picture(tt, tm, unit, f'parting time t*, watched only {tm:.2f} s = {u} units', f'The eye, watched {u} units').save(
                 os.path.join(outdir, f'fractal-time-eye-T{u}.png'), optimize=True)
         if not os.path.exists(os.path.join(folder, 'eye_tflip_s.npy')): return
-        f = np.load(os.path.join(folder, 'eye_tflip_s.npy'))
-        picture(f, tmax, unit, f'Heyl\'s measure: time until a rod first passes upright, watched {tmax:.2f} s', 'The eye, by flip time').save(
-            os.path.join(outdir, 'fractal-time-eye-flip.png'), optimize=True)
+        f = np.load(os.path.join(folder, 'eye_tflip_s.npy')); flo = fastest_percent(f)
+        flip = picture(f, tmax, unit, f'Heyl\'s measure: time until a rod first passes upright (angle beyond 180°), watched {tmax:.2f} s',
+                       'The eye, by flip time', f'bar starts at the fastest 1 % of flips, {flo:g} s', flo)
+        flip.save(os.path.join(outdir, 'fractal-time-eye-flip.png'), optimize=True)
+        # side by side, each at half size: parting time (left) and flip time (right), same kicks
+        from PIL import Image
+        part = picture(t, tmax, unit, 'parting time t* (gap 0.1)', 'Parting time', '', T_LO)
+        w, h = part.width // 2, part.height // 2; pair = Image.new('RGB', (2 * w + 24, h), (20, 13, 16))
+        pair.paste(part.resize((w, h), Image.LANCZOS), (0, 0)); pair.paste(flip.resize((w, h), Image.LANCZOS), (w + 24, 0))
+        pair.save(os.path.join(outdir, 'fractal-time-eye-part-vs-flip.png'), optimize=True)
 
 # ------------------------------------------------------------------ fractal measures of the border between "parts" and "never parts"
 def uncertain_share(cls, k):

@@ -51,16 +51,29 @@ Also record Heyl's flip time (first |θ| ≥ π).
 ## Delivered (3 December 2026)
 - Eight PNGs (map, eye, zooms 1-6) and the MP4 "How long until the twins part?" (141.0 s, 4,230 frames, 1920 x 1080, 67.7 MB,
   rendered in 224 s) sent to the user. Report sent.
-- Private Kaggle dataset `numakoudsie/fig13-divergence-time-fractal` (created 04:2x Berlin through api.kaggle.com, isPrivate true,
+- Private Kaggle dataset `numakoudsie/fig13-divergence-time-fractal` (created about 04:25 Berlin through api.kaggle.com, isPrivate true,
   status READY): run A1's raw t* arrays (gap 0.01 / 0.1 / 1 on the last axis), params, progress log, results, timing, measures,
   all prefixed `A1_`. The gap-0.1 slices in the scratchpad (`ft1/`) are derived from these and not uploaded.
 - Deleted from the scratchpad after delivery: render frames (999 MB), stand-in data (fake, fake8), simulator test outputs
   (smoke, smoke2), test stills. Kept: A1 arrays, ft1, PNGs, MP4s, the film stage. Old Kaggle notebooks kept.
 
+## Results of run A2 (finished 3 December 2026, 05:05:40 Berlin; 9,876 s)
+- t* identical to run A1 (gap 0.1) in every pixel of the eye and all six zooms (largest difference 0 s): two runs, one answer.
+  Map 1920 x 1080: never parts 90.56 % (A1 at 3840 x 2160: 90.6 %).
+- Never flips (|theta| >= pi within 31.94 s): map 1.18 %, eye 7.19 %, zooms 1-6: 15.06, 51.62, 29.35, 9.19, 3.69, 1.58 %.
+- Eye: median flip time 0.176 s; 54.6 % of kicks flip but never part (they go over the top at once and keep turning in step);
+  0.59 % part but never flip; where both happen, the flip comes first for 96.5 %.
+  Reading: on the plane of kicks, Heyl's flip time mostly measures the kick's energy (smooth shading outside the central island,
+  where too little energy to send a rod over); the parting time shows the chaos inside the flipping region as well.
+- Throughput: 3.18e11 pendulum steps on the map in 1,152 s = 2.76e8 steps/s, the speed of one T4. timing.json's "saving"
+  figures are negative because they compare with a two-GPU speed (5.25e8) the run never reached; they are not savings.
+- Pictures (scratchpad `png2/`): `fractal-time-eye-flip.png` (colour bar from the fastest 1 % of flips, 0.052 s) and
+  `fractal-time-eye-part-vs-flip.png`, sent to the user. Read-back below the title box: never-flip share stored 8.3468 %,
+  night pixels 8.3469 % (one pixel of 7.1 million differs).
+- Dataset version 2: A1 files and A2 files (`A2_` prefix), 33 files, 531 MB, private, READY.
+
 ## Left
-- Run A2 (flip time): when it ends, download, add its arrays to the dataset as a new version (prefix `A2_`), paint the eye by
-  flip time (Heyl comparison) and report. A wait loop polls its status every 5 minutes.
-- Tell the parent session when GPU slots are free.
+- The user judges pictures and film. Nothing goes on the site or `main` before that.
 
 ## Rules
 - Nothing on the site or `main` until the user has seen pictures and film. Push only code and notes to this branch.
