@@ -83,3 +83,11 @@ Also record Heyl's flip time (first |θ| ≥ π).
 - Measure numbers, metric units, Berlin time. Never write "without gravity"; for very hard kicks give gravity's share (at most 39.2 J).
 - Credit Heyl (2008), Bender–Feinberg–Hook–Weir (arXiv:0809.1975), Parker–Goluskin–Vasil (arXiv:2106.13518), 2swap; read each in full first.
 - One notebook per purpose, new versions not new notebooks; delete test notebooks and scratch only after results are stored.
+
+## 3 December 2026, later: the MP4 leaves the branch
+- `notes/fig13/fractal-time/media/fractal-time.mp4` (67.7 MB, added in 457e167) removed at the user's request. Nothing depended on
+  it: the only reference was `HANDOFF-FABLE.md` item 8, now corrected. The film page `tools/fig13/gift/fractal-time.html` is
+  unchanged and renders the film again. The file stays readable in history (`git show 457e167:<path>`).
+- Correction: 457e167 was announced as "the pictures and the MP4", but `notes/.gitignore` ignores `*.png`, so no picture was ever
+  committed. The pictures of runs A1 and A2 were never in the repository.
+- The deep computation that follows is logged in `notes/fig13/fractal-time/deep/state.md`.
