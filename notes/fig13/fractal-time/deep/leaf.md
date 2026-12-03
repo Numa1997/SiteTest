@@ -88,3 +88,40 @@ the sheet's symmetry line. Consequences, seen in the picture:
 
 The larger space Numa felt: the kick plane is the symmetry plane inside each 3-D energy shell. Any start with θ ≠ 0 lies off it and
 shows the two missing directions.
+
+## 6. The same story in fourteen small steps
+
+1. **A state is four numbers.** Two angles (θ₁, θ₂) say where the rods are; two angular momenta (p₁, p₂) say how hard they are turning.
+   Four numbers fix the whole future: the motion is a curve x(t) in a 4-D space.
+2. **Energy fences the motion in.** H is constant, so the curve never leaves its energy shell H = E. One equation removes one dimension,
+   so the shell is 3-D. It is like a marble on a hilly floor that can never climb above the height its speed allows.
+3. **A kick is a start from hanging still.** θ₁ = θ₂ = 0, so only (p₁, p₂) are free: the kicks form a 2-D plane.
+4. **The plane meets each shell in a curve.** On the plane, H = K(p) = (6/7)p₁² − (18/7)p₁p₂ + (24/7)p₂², so the kicks of one energy form
+   the ellipse K = E: one dimension out of the shell's three.
+5. **A strobe photograph flattens a shell to a sheet.** Flash a lamp each time the upper rod swings through the bottom (θ₁ = 0, turning
+   one fixed way), and note the lower rod's angle θ₂ and momentum p₂. Each motion leaves a trail of dots on a 2-D sheet Σ_E. p₁ is
+   not free there: the energy fixes it, p₁ = [C cos θ₂ p₂ ± √D]/B (equation in §2).
+6. **The kicks are one line on that sheet.** A kick has θ₂ = 0 at the flash, so the kicks of energy E are the line θ₂ = 0 of Σ_E.
+7. **Regular motion draws closed curves.** If the motion is regular (like a planet's orbit), its dots lie on a closed curve on the
+   sheet, a slice of an invariant torus. Many such curves nested together form an island.
+8. **In an island the twin drifts and does not explode.** Near a torus the twin's frequency differs a little, so the gap grows in
+   proportion to time: d(t) ≈ d₀ + (∂ω/∂I) δI · t. From 10⁻⁴ to 0.1 is a factor 1000. With a slow linear drift that takes a very long
+   time, often longer than any watch. So islands look black. (Inference: a regular kick can still part if the watch is long enough,
+   through the drift alone.)
+9. **In the sea the twin explodes.** Chaotic dots fill an area. There the gap grows like d₀ e^{λt}, and the twin parts after
+   t* ≈ (1/λ) ln(0.1/10⁻⁴) = 6.91/λ. At λ of order 0.1 to 1 per second that is seconds to a minute or so.
+10. **Some starts linger on a ridge first.** Unstable periodic orbits are like a ball balanced on a ridge. The starts that lead onto
+    the ridge (its stable manifold) are curves on the sheet. A start a distance δ from such a curve rides the ridge for a time of
+    about (1/λ) ln(1/δ) before falling off. That adds to t*, which is why t* rises without bound as a start nears a manifold.
+11. **Stretching and folding make the filaments.** The flow stretches each small patch of the sheet and folds it back, like kneading
+    dough. Each fold copies the manifold curves into thinner and thinner layers. That is the swirled, layered look of the sea, and the
+    fractal: there is structure at every magnification.
+12. **The mirror that makes the kick plane special.** The energy does not change when both angles flip sign. A motion run backwards
+    and mirrored, θ → −θ, is therefore again a motion. The states that the mirror leaves alone are exactly θ = 0: the kicks. So every
+    kicked motion is symmetric in time, and its past is the mirror image of its future.
+13. **On the sheet the mirror is the line θ₂ = 0.** Islands and the regular set are mirror images about it. Islands around symmetric
+    periodic orbits sit on the line, often long and thin along it. The kick line runs down the length of such an island and leaves it
+    where its closed edge crosses the line.
+14. **That is the cutoff.** Seen only along the line, a smooth region stops dead. Seen on the sheet, the same region bends away
+    into θ₂ ≠ 0, a direction the kick plane cannot show. The fluid look is the colours of the sea; the cutoffs are island edges
+    met at an angle.
