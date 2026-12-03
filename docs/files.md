@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-7343 files, 1004.4 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+7343 files, 1004.3 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -7506,7 +7506,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/ratio-study/post_run3.py`](../notes/fig13/ratio-study/post_run3.py) | 14.5 kB | Fig. 13: merges the Kaggle runs 2 and 3 of the proportions study (41 + 56 maps) with loud checks, proves K = X^2 + Y^2 on the axes, measures the streak angle and chaotic share, and writes the 9 x 9 contact sheet. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`notes/fig13/ratio-study/r2_store.py`](../notes/fig13/ratio-study/r2_store.py) | 5.7 kB | Fig. 13: stores every file of the proportions study in Cloudflare R2 (never overwrites a key, reads each upload back and compares its SHA-256) and writes the index the page reads. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`notes/fig13/ratio-study/referee.md`](../notes/fig13/ratio-study/referee.md) | 16.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/ratio-study/state-prompt-b.md`](../notes/fig13/ratio-study/state-prompt-b.md) | 18.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/ratio-study/state-prompt-b.md`](../notes/fig13/ratio-study/state-prompt-b.md) | 19.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/ratio-study/state.md`](../notes/fig13/ratio-study/state.md) | 2.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/ratio-study/tstar_tools.py`](../notes/fig13/ratio-study/tstar_tools.py) | 5.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/referee-note.md`](../notes/fig13/referee-note.md) | 29.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
