@@ -75,6 +75,10 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   processor on 4096 strikes of si-default: largest difference on the 3891 regular strikes 1.2022e-8 (limit was 1e-8), median over
   all 2.35e-11, largest over all 1.39e-5. No maps made; about 30 s of GPU used. Waiting for the user's choice of a new criterion.
 
+- 3 December 2026, 05:43 Berlin: version 2 started (user chose option 1: pass when the map value v differs by less than half a
+  colour step, 0.5/255; commit b82516d0). 05:48: RUNNING; Kaggle shows no log while a script runs, so the GPU check and the speed
+  are known only at the end. Expected finish from the earlier measured 2.58e8 steps/s: 05:43 + 7022 s = about 07:40 Berlin.
+
 ## What is left (in order)
 
 1. Step 0: reading (done 2 December 2026), this file (done), the Wolfram check of the derivation (`tools/fig13/ratio_study_check.wl`),
