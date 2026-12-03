@@ -71,3 +71,14 @@ Project facts (layout, where the site runs, boundaries) are in AGENTS.md.
   and compute first, storyboard, build from its template, run its checks, look at a contact sheet, render, and put nothing on the site
   until the film has been judged. `tools/fig13/gift/eye.html` is the model. (27 November 2026.)
 
+
+## Subagents and workflows: what they cost here (judged 3 December 2026, Fig. 13 fractal session)
+- Verdict: mostly waste. Two fan-outs while the user waited for pictures:
+  - Kernel review, 3 agents, about 0.2 million tokens, 7 minutes: no blocking bug; two small guards and one real-compiler check.
+    A 2-minute simulator smoke test plus one reviewer would have given the same.
+  - Groundwork, 5 agents, about 0.96 million tokens, 31 minutes: 1 of 4 notes finished (useful: the map's twin of a regular kick
+    never parts). The other 3 died on the usage limit, and the limit then stopped the whole session for over 2 hours.
+    The colour agent produced nothing; the colour fix was done in the main thread in 2 minutes.
+- Rules from this: the picture the user waits for comes first, in the main thread. At most one background agent, only for reading
+  or a side question, never several in parallel. No multi-agent workflow unless the user asks for one in those words. Before any
+  fan-out, estimate its tokens against what is left.
