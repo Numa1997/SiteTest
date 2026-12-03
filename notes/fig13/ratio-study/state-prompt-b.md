@@ -107,6 +107,9 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   15:20 + 8903.5 s = about 17:48 Berlin plus setup. Agreement with the fractal session: no new Kaggle GPU launch from either
   session until its t2 (fig-13-fractal-tail v2, queued) has finished; tell it before any version 4 or retry; if run 3 errors,
   decide the remaining quota together (about 18532 s left before both runs are billed; refresh 5 December 01:00 Berlin).
+- 3 December 2026, about 17:15 Berlin, user's rule: the fractal (daughter) session's run has priority on the GPU, because its
+  simulation is a more general extension of this one. When run 3 ends, message it at once to start its t2; use no GPU until t2 is
+  done (also if run 3 errored); analyse run 3's results while t2 runs.
 
 ## What is left (in order)
 
