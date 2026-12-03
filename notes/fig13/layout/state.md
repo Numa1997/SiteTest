@@ -39,11 +39,13 @@ heading, figure, picture, canvas, input, link, equation number, paragraph, scrip
 - Screenshots and a 24.6 s recording in the scratchpad `show/` folder, sent to Numa.
 
 ## Coordination
-- 3 Dec: message sent to the fractal session (branch, files). No reply yet; the subpage link is only a comment until its path is known.
+- 3 Dec: message sent to the fractal session (branch, files). Reply: subpage `public/simulations/fig13/fractal-time.html`, title
+  provisional; it will not edit the main page itself. Agreed: I merge first and leave the link out; the fractal session adds the
+  contents link (at the marked comment) and the pointer paragraph at #zoom-title in its own merge. Its title is a question: flagged.
 
 ## What is left
 1. Numa's yes (or changes).  2. Then: PR via gh api (REST), merge, wait for Cloudflare, live inventory + diff, report.
-3. Add the fractal-time link when the fractal session gives its path.
+3. (Fractal-time link: added by the fractal session in its merge.)
 
 ## Commits
 - state file; 3c11e22 the layout work; b29fe8c merge main.
