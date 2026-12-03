@@ -3,7 +3,7 @@
 //   - /r2/<key> from the R2 bucket bound as RUNS, with HTTP byte ranges, limited to four key families:
 //       1. resonant-tunnelling/YYYY-MM-DD/runs/<name>.bin
 //       2. sims/<sim>/YYYY-MM-DD-v<N>/<file>
-//       3. data/<folder>/<more path>  (fig12, fig16, schrodinger-sphere, resonant-tunnelling, sims)
+//       3. data/<folder>/<more path>  (fig12, fig13, fig16, schrodinger-sphere, resonant-tunnelling, sims)
 //       4. simulations/fig13/dive/<file>
 //   - /rel/<tag>/<file> from GitHub releases (legacy path kept while pages still read it).
 // Pages check every downloaded file or part against SHA-256 hashes in the repository index, so the Worker needs no trust logic.
@@ -12,7 +12,7 @@ const SEG = /^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SIM = /^[a-z0-9_]+$/;
 const SIM_RUN = /^\d{4}-\d{2}-\d{2}-v\d+$/;
-const DATA_FOLDERS = new Set(['fig12', 'fig16', 'schrodinger-sphere', 'resonant-tunnelling', 'sims']);
+const DATA_FOLDERS = new Set(['fig12', 'fig13', 'fig16', 'schrodinger-sphere', 'resonant-tunnelling', 'sims']);
 const SINGLE_RANGE = /^bytes=(\d*)-(\d*)$/;
 
 // Large simulation data made by the Kaggle line (docs/kaggle-sims.md, "Large data", since 23 November 2026) lives as files of a GitHub
