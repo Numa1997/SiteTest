@@ -252,6 +252,7 @@ RULES = [
     (r'public/styles/i18n\.css', 'Language switch, Arabic fonts and the few right-to-left rules of the translated pages.', 'docs/styles.md'),
     (r'public/styles/([a-z]+)\.rtl\.css', lambda m: m.group(1) + '.css with left and right exchanged, for the Arabic pages; generated with rtlcss, do not edit.', 'docs/styles.md'),
     # the lecture-note review of 20 October 2026: not part of the site
+    (r'\.claude/settings\.json', lambda m: 'Claude Code project settings: attribution in commits and pull requests turned off (commits carry Numa\'s name only, see CLAUDE.md).', 'CLAUDE.md'),
     (r'\.claude/agents/([a-z-]+)\.md', lambda m: 'Claude Code agent definition: ' + m.group(1) + ', one role of the lecture-note review.', 'docs/notes.md'),
     (r'notes/STANDARD\.md', 'The standard the lecture notes are judged against, and Numa\'s verdicts.', 'docs/notes.md'),
     (r'notes/STATUS\.md', 'Status of the lecture-note review, one row per figure.', 'docs/notes.md'),
@@ -751,6 +752,7 @@ SECTIONS = [
     ('.github/actions/', 'GitHub Actions building blocks used by the workflows', None),
     ('docs/', 'Documentation', None), ('tools/', 'Tools', None),
     ('i18n/', 'Translation tables', None),
+    ('.claude/settings.json', 'Claude Code project settings', None),
     ('.claude/agents/', 'Agents of the lecture-note review', None),
     ('.claude/skills/', 'Skills: methods written down for Claude sessions in this repository', None),
     ('notes/electron-beam/', 'Working notes of project 07, the electron beam', None), ('notes/rotor-pendula/', 'Working notes of the Rotor Pendula study', None), ('notes/droplets/', 'Working notes of the Droplet Collection study', None),
