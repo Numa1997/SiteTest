@@ -23,7 +23,11 @@ heading, figure, picture, canvas, input, link, equation number, paragraph, scrip
 - Turns end with "Where we are:" / "Next, if you say yes:". Fact / Inference / Opinion marked. Metric units.
 
 ## What is live
-`main` (now cbd4bf9) at https://phyeinusul.com/simulations/momentum-spirographs.html. Nothing from this branch is live.
+Since 3 December 2026 (Numa's yes): PR #233, squash commit e954b9d on `main`, authored Numa Koudsie, no attribution lines; live on
+https://phyeinusul.com/simulations/momentum-spirographs.html about 135 s after the merge. Verified live: inventory diff against the
+before-inventory says nothing removed (`inventory-live.json`, `inventory-report-live.md`); `layout_check.cjs` at 1440 and 390 px:
+all 81 positions load their R2 picture and overlay, pointer sweep changes nothing, 6 word rewrites in 1.3 s (shortest gap 249 ms),
+film chips 3-9 open their films, no overflow, no errors; live sim.js has the ResizeObserver filter.
 
 ## Done on the branch (3 Dec)
 - Inventory before (live), after (branch, local and built `dist/`): nothing removed (`inventory-report.md`); diff catches 3 of 3 planted faults.
@@ -55,8 +59,10 @@ heading, figure, picture, canvas, input, link, equation number, paragraph, scrip
   contents link (at the marked comment) and the pointer paragraph at #zoom-title in its own merge. Its title is a question: flagged.
 
 ## What is left
-1. Numa's yes (or changes).  2. Then: PR via gh api (REST), squash merge with a clean message, wait for Cloudflare, live inventory + diff, report.
-3. (Fractal-time link: added by the fractal session in its merge.)
+- Nothing of this task. The fractal-time link is added by the fractal session in its own merge.
+- Pre-existing on main, not touched: `tools/i18n/build.py --check` (6 de/ar strings) and `tools/redirects.py --check`.
+- This record sits on branch `fig13-layout-record` (from main after #233), not yet on main. The old branch `fig13-page-layout`
+  is merged (squash) and left as it is.
 
 ## Commits
 - state file; 3c11e22 the layout work; b29fe8c merge main.
