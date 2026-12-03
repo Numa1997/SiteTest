@@ -47,7 +47,13 @@ VERSIONS = {
     'v5': dict(note='v5: three nested windows on the border of the eye, from the most mixed block of the v4 eye at 300 units (10.28625, 7.48875)', jobs=[
         dict(kind='check'),
         dict(kind='nest', exp='E5', name='border', centre=[10.28625, 7.48875], widths=[1.0, 1 / 8, 1 / 64], **PIC)]),
+    't1': dict(note='t1: the eye, watched to 3000 units, only the kicks of v4 not parted at 300 units with a parted kick within 8 pixels', jobs=[
+        dict(kind='check'),
+        dict(kind='mask', exp='E1', name='eye4k_tail3000', centre=[0.0, 0.0], width=28.8, px=[3840, 2160], watch_units=3000.0, step_mult=2,
+             thresholds=[0.01, 0.1], checkpoints=[300, 1000])]),
 }
+# The kicks of a 'mask' job: np.packbits of a boolean (H, W) array, zlib + base64 (written by measure_fractal_deep.py tailmask).
+MASK_B64 = '@@MASK_B64@@'
 RUN['note'] = VERSIONS[VERSION]['note']; JOBS = VERSIONS[VERSION]['jobs']
 if os.environ.get('FIG13_JOBS'): JOBS = json.loads(os.environ['FIG13_JOBS'])
 if SMOKE: RUN.update(chunk_steps=40, tile=300, check_half=(3.0, 1.7), check_thresholds=[1.0002e-4, 1.02e-4, 2.6e-4], check_watch_units=0.6, check_checkpoints=[0.11, 0.33])
@@ -285,6 +291,23 @@ def job_window(job):
         f"{secs:.0f} s of a worst case of {worst:.0f} s")
     return TS
 
+def job_mask(job):
+    """Only the kicks of the window where MASK is true; the rest stay -1 (not computed). Same files as a window job."""
+    W, Hh = job['px']; h, nstep, cu, cps = plan(job); thr = job['thresholds']; name = f"F_{job['exp']}_{job['name']}"
+    mask = np.unpackbits(np.frombuffer(zlib.decompress(base64.b64decode(MASK_B64)), np.uint8))[:W * Hh].astype(bool)
+    sel = np.flatnonzero(mask); P1, P2 = grid(job['centre'], job['width'], W, Hh); worst = sel.size * 2 * nstep / SPEED[0]
+    log(f"{name}: {sel.size} kicks of a {W} x {Hh} grid, watch {job['watch_units']:g} units = {nstep} steps of {h:.6e} s, worst case {worst / 60:.1f} min")
+    start = now(); t = time.time(); TS, GM, w = gpu_run(P1[sel], P2[sel], nstep, h, thr, cps, name); secs = time.time() - t
+    np.save(os.path.join(OUT, name + '_index.npy'), sel.astype(np.int32)); np.save(os.path.join(OUT, name + '_tsteps.npy'), TS); np.save(os.path.join(OUT, name + '_gapmax.npy'), GM)
+    tl = TS[:, -1]; ok = tl >= 0
+    meta = dict(files=[name + s for s in ('_index.npy', '_tsteps.npy', '_gapmax.npy')], experiment=job['exp'], window=job['name'], centre=job['centre'],
+                width=job['width'], px=[W, Hh], index='flat index row * W + col of each computed kick (row 0 = largest p2)', kicks=int(sel.size),
+                physics=PHYS, step_s=h, watch_units=job['watch_units'], watch_steps=nstep, watch_s=nstep * h, thresholds=thr,
+                checkpoints_units=cu, checkpoints_steps=cps, tsteps='int32 (n, K), -1 = not within the watch', gapmax='float32 (n, C)',
+                notebook=RUN.get('notebook', ''), note=RUN['note'], start_berlin=start, end_berlin=now(), run_s=secs, worst_case_s=worst,
+                not_parted_share=float((~ok).mean()), parted_within_units={f'{u:g}': float(((tl >= 0) & (tl <= c)).mean()) for u, c in zip(cu, cps)})
+    save_json(name + '.json', meta); log(f"saved {name}: of {sel.size} kicks, not parted within the watch {meta['not_parted_share']:.4f}; {secs:.0f} s of a worst case of {worst:.0f} s")
+
 def mixed_centre(notyet, centre, width, shrink):
     """Centre of the most mixed block of a window: the block has the footprint of the next window (1/shrink of this one);
     score = (share of border pixels in the block) x (1 - |2 x share not parted - 1|); a border pixel differs from its left or upper
@@ -311,6 +334,6 @@ def job_nest(job):
 # ------------------------------------------------------------------ run
 save_json('params.json', dict(PHYS=PHYS, RUN=RUN, VERSION=VERSION, JOBS=JOBS, unit_s=UNIT))
 for job in JOBS:
-    {'check': job_check, 'e0': job_e0, 'window': job_window, 'nest': job_nest}[job['kind']](job)
+    {'check': job_check, 'e0': job_e0, 'window': job_window, 'nest': job_nest, 'mask': job_mask}[job['kind']](job)
     TIM['total_s'] = time.time() - T0; save_json('timing.json', TIM)
 log('done')

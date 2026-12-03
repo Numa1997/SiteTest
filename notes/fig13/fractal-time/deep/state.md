@@ -88,3 +88,15 @@ each pixel, spacing 3.2e-8 kg m^2/s), watched 300 units (95.83 s) instead of 100
 ## Note on the gap 07:49 to 10:00
 The session hit its usage limit (five parallel agents of the groundwork run used about 0.96 million tokens); nothing could be done
 until it reset. Only `indicator.md` finished; `longwatch.md` is a partial draft; the uncertainty and colour notes were never written.
+
+## Colour chosen by the user (3 December 2026, about 10:50 Berlin): green-blue-yellow (viridis)
+- Rule: log t* from the fastest 0.5 % of the picture to the end of the watch, violet to yellow; black = not parted; 2 x 2 kicks per
+  pixel averaged in linear light. Painter: `tools/fig13/paint_fractal_deep.py`.
+- "Compute until we get to yellow": the scale's yellow end must be real data. At 300 units the eye's slow tail is still cut
+  (0.22 % part between 79.9 s and 95.8 s; 2.29 % between 31.9 s and 95.8 s). So:
+
+## Run t1 (new notebook `numakoudsie/fig-13-fractal-tail` v1, started 10:54 Berlin)
+- Separate notebook on purpose: a new version of `fig-13-fractal-time` might have disturbed run v5, which was still running.
+- The 523,947 kicks of the v4 eye (6.32 %) not parted at 300 units that have a parted kick within 8 pixels, watched to 3000 units
+  (958 s), step 2h, checkpoints 300 and 1000 units. Worst case about 2,300 s. Kicks deeper inside the black are not recomputed:
+  their twins stay within a factor of a few of the start (indicator.md), so they are regular.
