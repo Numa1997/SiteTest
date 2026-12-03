@@ -44,9 +44,9 @@ VERSIONS = {
     'v4': dict(note='v4: the eye at 3840 x 2160 with a watch of 300 units', jobs=[
         dict(kind='check'),
         dict(kind='window', exp='E5', name='eye4k', centre=[0.0, 0.0], width=28.8, **PIC)]),
-    'v5': dict(note='v5: three nested windows on the border of the eye, from the most mixed block of A1 eye (9.896, 7.249)', jobs=[
+    'v5': dict(note='v5: three nested windows on the border of the eye, from the most mixed block of the v4 eye at 300 units (10.28625, 7.48875)', jobs=[
         dict(kind='check'),
-        dict(kind='nest', exp='E5', name='border', centre=[9.896, 7.249], widths=[1.0, 1 / 8, 1 / 64], **PIC)]),
+        dict(kind='nest', exp='E5', name='border', centre=[10.28625, 7.48875], widths=[1.0, 1 / 8, 1 / 64], **PIC)]),
 }
 RUN['note'] = VERSIONS[VERSION]['note']; JOBS = VERSIONS[VERSION]['jobs']
 if os.environ.get('FIG13_JOBS'): JOBS = json.loads(os.environ['FIG13_JOBS'])

@@ -67,3 +67,24 @@ each pixel, spacing 3.2e-8 kg m^2/s), watched 300 units (95.83 s) instead of 100
 - Pictures (scratchpad `deep/png/`): `zoom4-old-vs-new.png`, `zoom4-old-vs-new-crop.png`, colour scheme C (ice), log t* from the
   fastest 1 % (11.66 s) to the watch. Sent to the user. Colour scheme still to be chosen by the user (`deep/col/choices.png`).
 - Run v4 (the eye at 3840 x 2160, 300 units) started 07:00:59 Berlin.
+
+## Run v4 (version 4, 3 December 2026, 07:01 to 07:49:23 Berlin, 2,897 s): the eye
+- `F_E5_eye4k`: centre (0, 0), width 28.8, 3840 x 2160 (A1's eye grid), step 2h, watch 300 units. Window 2,820 s of a worst case
+  of 3,639 s. Check again identical on 1,024 kicks; speed 5.2425e8 steps a second.
+- Not parted within 95.83 s: 58.90 % (A1 at 31.94 s: 61.19 %). Parted within 10 / 30 / 100 units: 5.70 / 30.51 / 38.81 %.
+  t* percentiles 1 / 50 / 90 / 99 / 99.9 %: 1.55, 5.76, 21.22, 69.74, 92.27 s.
+- Against A1 on the same grid: the verdict "parted within 31.94 s" agrees for 99.9966 % of kicks (step 2h against h).
+- Unlike zoom 4, most of the eye's black stays black: the calm centre and the regular islands. The indicator note
+  (`indicator.md`) shows why: these twins start along the torus, so a regular kick's gap stays bounded (largest growth 4.3 over
+  1000 units) and never reaches 0.1. Not parted at a long watch therefore means regular, up to slow chaotic kicks (3.3 % of a
+  2,048-kick sample called "never" at 100 units were chaotic).
+- Pictures: `deep/png/eye-v4.png` (1920 x 1080, 2 x 2 kicks per pixel, linear light, scheme C, rank scale) and
+  `eye-v4-border-crop.png` (6x, right border). Sent.
+
+## Run v5 (version 5), started 10:00:18 Berlin
+- Three nested windows, widths 1, 1/8, 1/64, 3840 x 2160 each, 300 units, first centre (10.28625, 7.48875) = most mixed block of the
+  v4 eye (score 0.199, border share 0.199, not parted 0.500). Worst case about 3,640 s each.
+
+## Note on the gap 07:49 to 10:00
+The session hit its usage limit (five parallel agents of the groundwork run used about 0.96 million tokens); nothing could be done
+until it reset. Only `indicator.md` finished; `longwatch.md` is a partial draft; the uncertainty and colour notes were never written.

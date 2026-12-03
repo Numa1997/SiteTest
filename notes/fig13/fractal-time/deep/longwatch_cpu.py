@@ -1,20 +1,33 @@
 # Long watches on the CPU: how the gap between a kick and its twin grows when the motion is regular (shear) and when it is
 # chaotic, and what the stored arrays already say. Companion of longwatch.md; every number in that note names its command.
 #
-#   python3 longwatch_cpu.py nt                      N(T) from the stored arrays (CPU eye, A1 eye at three thresholds)
+#   python3 longwatch_cpu.py nt                      N(T) from the stored arrays (CPU eye, A1 eye at three thresholds), the delays
+#                                                    between thresholds, fits with a floor
 #   python3 longwatch_cpu.py sample                  choose the kicks (calm centre, far out, random eye), seeded
 #   python3 longwatch_cpu.py triple KIND EPS D0 UNITS [nowrap]   base + twin at EPS + twin at D0: gaps and second-order remainder
 #   python3 longwatch_cpu.py growth KIND D0 UNITS [nowrap]       base + twin at D0: gap record
-#   python3 longwatch_cpu.py kappa                   fit the growth laws from the stored records, predict parting times
+#   python3 longwatch_cpu.py kappa                   fit the growth laws from the stored records, predict shear parting times
 #   python3 longwatch_cpu.py verify [V1 V2 V3 V4]    integrate a small sample to its predicted shear parting time
 #   python3 longwatch_cpu.py chaos                   random eye kicks at offsets 1e-4, 1e-6, 1e-8: the shift of t*
 #   python3 longwatch_cpu.py pilot UNITS LO HI       random eye kicks LO..HI watched UNITS units (a small E1)
 #   python3 longwatch_cpu.py pilottan LO HI          the not-parted pilot kicks LO..HI again with a twin at 1e-7 (regular or chaotic?)
 #   python3 longwatch_cpu.py pilotsum                N(T) of the pilot and the verdicts
+#   python3 longwatch_cpu.py megno                   mean MEGNO of regular sample kicks for a theta1 twin and for a p1 twin
 #
 # KIND: th1 (twin has theta1 = D0, the map's twin), th2, p1 (twin has p1 + D0), p2.
 # Model, step and definitions are those of the map (cut.py, cpu-run-2dec/README.md): two equal uniform rods, m = 1 kg, l = 1 m,
 # g = 9.8 m/s^2, RK4 at h = 0.05/120 s, gap = Euclidean distance in (theta1, theta2, p1, p2), natural unit sqrt(l/g).
+#
+# The run of 3 December 2026 (4 shared CPU cores; the longest single command took 74 s), in this order:
+#   sample
+#   triple th1 1e-7 D0 1000          for D0 = 1e-3, 1e-2, 3e-3, 1e-4
+#   growth p1 D0 1000                for D0 = 1e-6, 1e-4, 1e-8;  growth p2 1e-6 1000;  growth th1 D0 1000 for D0 = 1e-8, 1e-6, 1e-4
+#   growth th1 1e-8 1000 nowrap;  growth p1 1e-8 1000 nowrap;  growth th1 1e-4 1000 nowrap
+#   kappa;  verify;  chaos
+#   pilot 3000 LO HI                 for 0 250, 250 500, 500 750, 750 1000
+#   pilottan LO HI                   for 0 200, 200 400, 400 600
+#   nt;  pilotsum;  megno
+# Arrays and JSON results go to the scratch folder OUT, not to the repository.
 import numpy as np, numba as nb, math, json, sys, time, os
 
 A, B, C, U1, U2 = 4/3, 1/3, 1/2, 14.7, 4.9
@@ -107,6 +120,28 @@ def triple(Z0, Z1, Z2, ratio, h, nmax, every, wrap):
                 if b > PI: b -= TWO_PI; b1 -= TWO_PI; b2 -= TWO_PI
                 elif b < -PI: b += TWO_PI; b1 += TWO_PI; b2 += TWO_PI
     return G
+
+
+@nb.njit(parallel=True)
+def megno_pairs(Z0, Z1, h, nmax):
+    """MEGNO of a twin that is never rescaled (only valid while its gap stays small): with g_k the gap after step k,
+    Y(t_n) = (2/t_n) sum_k ln(g_k/g_(k-1)) t_k, and <Y>(t_n) = (1/n) sum_k Y(t_k). Returns Y and <Y> at the end, and max g."""
+    n = Z0.shape[0]; out = np.zeros((n, 3))
+    for i in nb.prange(n):
+        a, b, p, q = Z0[i, 0], Z0[i, 1], Z0[i, 2], Z0[i, 3]
+        a2, b2, p2, q2 = Z1[i, 0], Z1[i, 1], Z1[i, 2], Z1[i, 3]
+        g0 = math.sqrt((a2-a)**2 + (b2-b)**2 + (p2-p)**2 + (q2-q)**2); acc = 0.0; sy = 0.0; y = 0.0; gm = g0
+        for k in range(1, nmax + 1):
+            a, b, p, q = rk4(a, b, p, q, h); a2, b2, p2, q2 = rk4(a2, b2, p2, q2, h)
+            g = math.sqrt((a2-a)**2 + (b2-b)**2 + (p2-p)**2 + (q2-q)**2)
+            acc += math.log(g/g0)*k; g0 = g; y = 2.0*acc/k; sy += y
+            if g > gm: gm = g
+            if a > PI: a -= TWO_PI; a2 -= TWO_PI
+            elif a < -PI: a += TWO_PI; a2 += TWO_PI
+            if b > PI: b -= TWO_PI; b2 -= TWO_PI
+            elif b < -PI: b += TWO_PI; b2 += TWO_PI
+        out[i, 0] = y; out[i, 1] = sy/nmax; out[i, 2] = gm
+    return out
 
 
 def kick_energy(p1, p2):
@@ -290,7 +325,7 @@ def line_fit(E, rec_dt, w=W_ENV, skip=2):
     return coef[0], coef[1], 1 - res.var(0)/np.maximum(Y.var(0), 1e-300)
 
 
-def pct(x, q=(5, 25, 50, 75, 95)): return [float(v) for v in np.percentile(x, q)]
+def pct(x, q=(5, 25, 50, 75, 95)): return [float(v) for v in np.percentile(x, q)] if np.size(x) else []
 
 
 def cmd_kappa():
@@ -362,11 +397,16 @@ def cmd_kappa():
     for kind, d0 in [('th1', 1e-8), ('p1', 1e-8), ('th1', 1e-4)]:
         yw = np.load(fname('growth', kind, d0)); yn = np.load(fname('growth', kind, d0, None, 'nowrap'))
         ew = envelope(yw['G']/d0)[:, -1]; en = envelope(yn['G']/d0)[:, -1]
-        dif = np.abs(yn['G'] - yw['G']).max(1)
+        D = np.abs(yn['G'] - yw['G']); dif = D.max(1)
+        at = {u: D[:, int(u*UNIT/dt) - 9:int(u*UNIT/dt)].max(1) for u in (100, 300, 1000)}      # largest difference in the last 4.5 s before the watch u
         for g in (0, 1):
             m = reg & (grp == g)
+            med = [float(np.median(at[u][m])) for u in (100, 300, 1000)]
             res[f'F_{kind}_{d0:g}_{names[g]}'] = {'end_factor_wrap_pct': pct(ew[m]), 'end_factor_nowrap_pct': pct(en[m]),
-                                                 'ratio_nowrap_over_wrap_pct': pct(en[m]/ew[m]), 'max_abs_gap_difference_pct': pct(dif[m])}
+                                                 'ratio_nowrap_over_wrap_pct': pct(en[m]/ew[m]), 'max_abs_gap_difference_pct': pct(dif[m]),
+                                                 'abs_gap_difference_median_at_100_300_1000_units': med,
+                                                 'abs_gap_difference_95pct_at_100_300_1000_units': [float(np.percentile(at[u][m], 95)) for u in (100, 300, 1000)],
+                                                 'loglog_slope_100_to_1000_units': float(np.log(med[2]/med[0])/np.log(10)) if med[0] > 0 else None}
             print(f'   {kind} {d0:g} {names[g]}:', res[f'F_{kind}_{d0:g}_{names[g]}'])
     # G. the chaotic sample kicks: when the 1e-7 twin has grown 1000 times (what the map's twin needs to part), against A1's verdict
     e = np.load(A1_EYE, mmap_mode='r'); a1n = np.array([a1_never(p1, p2, e) for p1, p2 in zip(P1, P2)])
@@ -531,6 +571,17 @@ def cmd_pilotsum():
         res[f'late_partings_units_thr{th:g}'] = [float(v) for v in late]
         print(f'thr {th:g}: partings later than 100 units: {late.size}; in (100,300], (300,1000], (1000,{units:g}]:',
               int((late <= 300).sum()), int(((late > 300) & (late <= 1000)).sum()), int((late > 1000).sum()))
+    # the 100-unit record of A1's eye carried on with the pilot: N_A1(100) times the pilot's survival from 100 units on
+    if os.path.exists(OUT + '/nt.json'):
+        nt = json.load(open(OUT + '/nt.json')); n100 = int((t[:, 1] > 100*UNIT).sum()); NA = nt['a1_eye_thr0.1']['100']
+        print(' T units | pilot survivors of the', n100, 'not parted at 100 | A1 N(100) x survival | power fit 30-100 | exponential fit 30-100')
+        res['carried_on'] = {}
+        for T in [T for T in (300, 1000, 3000) if T <= units]:
+            k = int((t[:, 1] > T*UNIT).sum()); sv = k/n100; se = math.sqrt(sv*(1 - sv)/n100)
+            fp = nt['fits']['pow_30_100']; fe = nt['fits']['exp_30_100']
+            pw = fp['c']*T**(-fp['gamma_or_tau']) + fp['Ninf']; ex = fe['c']*math.exp(-T/fe['gamma_or_tau']) + fe['Ninf']
+            res['carried_on'][str(T)] = {'survivors': k, 'survival': sv, 'se': se, 'N': NA*sv, 'N_se': NA*se, 'power_fit': pw, 'exp_fit': ex}
+            print(f' {T:6g} | {k:4d}  {sv:.4f} +- {se:.4f} | {NA*sv:.4f} +- {NA*se:.4f} | {pw:.4f} | {ex:.4f}')
     # the kicks that have not parted at 0.1 by the end: the largest gap of the map's twin, and the verdict of the 1e-7 twin
     nv = np.where(~np.isfinite(t[:, 1]))[0]; F = G[nv]/1e-4; mx = F.max(1)
     edges = [0, 10, 30, 100, 300, 1000]
@@ -544,27 +595,52 @@ def cmd_pilotsum():
         Zt = [np.load(f) for f in tf]; idx = np.concatenate([z['idx'] for z in Zt]); Gt = np.vstack([z['G'] for z in Zt]); tt = np.vstack([z['ts'] for z in Zt])
         Ft = Gt/1e-7; w = max(1, int(round(16/dt))); Ev = envelope(Ft, w); k5 = max(1, Ev.shape[1]//10)
         mxt = Ft.max(1); late = Ev[:, -k5:].max(1)/Ev[:, :k5].max(1)
-        grown = tt[:, 2] >= 0; regular = ~grown & (mxt < 30) & (late < 1.2)
-        verdict[idx[grown]] = 'chaotic'; verdict[idx[regular]] = 'regular'; verdict[idx[~grown & ~regular]] = 'unclear'
-        res['tangent'] = {'n': int(idx.size), 'regular_bounded': int(regular.sum()), 'chaotic_grew_1e4': int(grown.sum()),
-                          'unclear': int((~grown & ~regular).sum()), 'regular_maxF_pct': pct(mxt[regular]), 'regular_late_over_early_pct': pct(late[regular]),
-                          'unclear_maxF': [float(v) for v in np.sort(mxt[~grown & ~regular])], 'unclear_late_over_early': [float(v) for v in late[~grown & ~regular][np.argsort(mxt[~grown & ~regular])]],
-                          'chaotic_time_to_1e4_units_pct': pct(tt[grown, 2]*H/UNIT),
-                          'regular_share_of_all': float(regular.sum()/n), 'regular_share_se': math.sqrt(regular.mean()*idx.size/n*(1 - regular.mean()*idx.size/n)/n)}
+        grown = tt[:, 2] >= 0; flat = ~grown & (late < 1.2); small = flat & (mxt < 30); big = flat & (mxt >= 30); rising = ~grown & ~flat
+        verdict[idx[grown]] = 'chaotic'; verdict[idx[small]] = 'regular'; verdict[idx[big]] = 'regular, large response'; verdict[idx[rising]] = 'rising'
+        se = lambda k: math.sqrt(k/n*(1 - k/n)/n)
+        res['tangent'] = {'n': int(idx.size), 'rule': 'F = gap/1e-7; flat: largest F in the last tenth of the watch < 1.2 x largest F in the first tenth',
+                          'flat_F<30': int(small.sum()), 'flat_F>=30': int(big.sum()), 'rising': int(rising.sum()), 'grew_1e4': int(grown.sum()),
+                          'flat_F<30_maxF_pct': pct(mxt[small]), 'flat_F<30_late_over_early_pct': pct(late[small]),
+                          'flat_F>=30_maxF': [float(v) for v in np.sort(mxt[big])], 'flat_F>=30_late_over_early_min_max': [float(late[big].min()), float(late[big].max())] if big.any() else [],
+                          'rising_maxF': [float(v) for v in mxt[rising]], 'rising_late_over_early': [float(v) for v in late[rising]],
+                          'rising_energy_J': [float(v) for v in kick_energy(P1[idx[rising]], P2[idx[rising]])],
+                          'time_to_1e4_units_pct': pct(tt[grown, 2]*H/UNIT),
+                          'share_of_all_flat_F<30': [float(small.sum()/n), se(small.sum())], 'share_of_all_flat': [float(flat.sum()/n), se(flat.sum())],
+                          'share_of_all_rising': [float(rising.sum()/n), se(rising.sum())]}
         print('twin at 1e-7 on the not-parted kicks:', res['tangent'])
+        x01 = np.isfinite(t[idx, 0]); en_i = kick_energy(P1[idx], P2[idx])
+        res['crossed_0.01_not_0.1'] = [{'p1': float(P1[i]), 'p2': float(P2[i]), 'energy_J': float(e_), 't001_units': float(t[i, 0]/UNIT), 'verdict': v_,
+                                        'maxF_1e-7_twin': float(mf), 'late_over_early': float(lt)}
+                                       for i, e_, v_, mf, lt in zip(idx[x01], en_i[x01], verdict[idx[x01]], mxt[x01], late[x01])]
+        for r in res['crossed_0.01_not_0.1']: print('   crossed 0.01 but not 0.1:', r)
         # the 1e-4 twin's largest gap, by verdict
         mm = dict(zip(nv, mx))
-        for v in ('regular', 'chaotic', 'unclear'):
+        for v in ('regular', 'regular, large response', 'rising', 'chaotic'):
             a = np.array([mm[i] for i in idx[[verdict[j] == v for j in idx]]])
             if a.size: res[f'max_growth_1e-4_twin_{v}_pct'] = pct(a); print(f'   largest growth factor of the 1e-4 twin, {v} ({a.size}):', pct(a), 'max', float(a.max()))
     en = kick_energy(P1, P2); res['by_energy'] = []
-    print(' kick energy J | kicks | not parted at 100 | at the end | regular | chaotic | unclear')
+    print(' kick energy J | kicks | not parted at 100 | at the end | flat F<30 | flat F>=30 | rising | grew 1e4')
     for lo, hi in [(0, 9.8), (9.8, 39.2), (39.2, 80), (80, 160), (160, 400), (400, 2000)]:
         m = (en >= lo) & (en < hi)
-        row = [lo, hi, int(m.sum()), int((t[m, 1] > 100*UNIT).sum()), int((~np.isfinite(t[m, 1])).sum())] + [int((verdict[m] == v).sum()) for v in ('regular', 'chaotic', 'unclear')]
+        row = [lo, hi, int(m.sum()), int((t[m, 1] > 100*UNIT).sum()), int((~np.isfinite(t[m, 1])).sum())] + [int((verdict[m] == v).sum()) for v in ('regular', 'regular, large response', 'rising', 'chaotic')]
         res['by_energy'].append(row); print(f' {lo:6.1f}-{hi:6.1f} | ' + ' | '.join(f'{v:4d}' for v in row[2:]))
-    np.savez(OUT + '/pilot_verdict.npz', P1=P1, P2=P2, t=t, verdict=verdict.astype(str))
+    np.savez(OUT + '/pilotverdict.npz', P1=P1, P2=P2, t=t, verdict=verdict.astype(str))
     json.dump(res, open(OUT + '/pilot.json', 'w'), indent=1)
+
+
+# ------------------------------------------------------------------------------------------------------------- megno
+def cmd_megno(units=300.0):
+    """The mean MEGNO <Y> of regular sample kicks for two start directions of the twin: theta1 (the map's twin, no shear at
+    first order) and p1 (shear). Definition as quoted in HANDOFF-FABLE.md, E2; no rescaling, so only for regular kicks."""
+    k = np.load(OUT + '/kappa.npz'); reg, grp = k['reg'], k['grp']; res = {'units': units}
+    nmax = int(math.ceil(units*UNIT/H))
+    for g, name in ((0, 'centre'), (1, 'far')):
+        idx = np.where(reg & (grp == g))[0][:60]; P1 = k['P1'][idx]; P2 = k['P2'][idx]
+        for kind, d0 in (('th1', 1e-7), ('p1', 1e-8)):
+            o = megno_pairs(offset(P1, P2, kind, 0.0), offset(P1, P2, kind, d0), H, nmax)
+            res[f'{name}_{kind}'] = {'n': int(idx.size), 'offset': d0, 'mean_Y_pct': pct(o[:, 1]), 'Y_end_pct': pct(o[:, 0]), 'largest_gap': float(o[:, 2].max())}
+            print(f'{name}, twin {kind} at {d0:g}, {units:g} units:', res[f'{name}_{kind}'])
+    json.dump(res, open(OUT + '/megno.json', 'w'), indent=1)
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
@@ -578,4 +654,5 @@ if __name__ == '__main__':
     elif cmd == 'pilot': cmd_pilot(float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))
     elif cmd == 'pilottan': cmd_pilottan(int(sys.argv[2]), int(sys.argv[3]))
     elif cmd == 'pilotsum': cmd_pilotsum()
+    elif cmd == 'megno': cmd_megno()
     else: raise SystemExit('unknown command ' + cmd)
