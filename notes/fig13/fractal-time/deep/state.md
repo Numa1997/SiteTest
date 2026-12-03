@@ -130,3 +130,12 @@ until it reset. Only `indicator.md` finished; `longwatch.md` is a partial draft;
 - Every second kick in each direction (1920 x 1080 sub-grid) of border3 and border2 that had not parted at 300 units:
   1,035,096 and 1,035,819 kicks, watched to 3000 units (958 s). Worst case about 4,500 s each; budget 2.6 h; border3 first.
 - GPU quota at 12:45 Berlin: 89,468 s of 108,000 s used; resets 5 December 01:00 Berlin.
+
+## Run t2 did not start (checked 14:49 to 14:55 Berlin, 3 December)
+- Kaggle saved notebook `fig-13-fractal-tail` version 2 at 12:47:46, but never ran it. The status call answers `{}` (not RUNNING),
+  the session output log is empty, the notebook's last run time is still 10:54 Berlin (t1), and the GPU quota is unchanged:
+  89,468 s used, 0 reserved.
+- Relaunch at 14:50:44 was refused: "Maximum batch GPU session count of 2 reached." The two slots are held by t2 v2 and by the
+  ratio-study session's run 3 (`fig-13-ratio-study-maps` v3, saved 11:36 Berlin). That run also answers `{}`, and its notebook also shows no run after 05:43 Berlin.
+  Inference: both runs sit in Kaggle's queue without a GPU and use no quota. They can be cancelled only on kaggle.com, because the API gives no session id.
+- A watch (every 5 min) runs until either run starts or ends.
