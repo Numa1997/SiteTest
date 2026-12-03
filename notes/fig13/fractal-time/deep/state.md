@@ -189,3 +189,9 @@ until it reset. Only `indicator.md` finished; `longwatch.md` is a partial draft;
   - My docs paragraph goes after the layout session's paragraph, at the end of docs/simulations/fig13-momentum-spirographs.md.
   - The layout session's own edits in that file: the .onpage list, .rat__* CSS and knob markup in #ratios, .station__films in #butterfly/#catch.
 - Title: "When does the twin part?" may break the house rule "no question-and-answer format". Proposed instead: "The parting-time fractal". Numa decides.
+- 19:14 Berlin, two of Numa's rules, as passed on by the mother session (both checked on main):
+  (1) Subpage data and media go to Cloudflare R2 (bucket phyein-usul-runs, served under /r2/ by worker/r2.js, which allows data/fig13/...),
+      never into the repository. The repository keeps only an index with each file's size and SHA-256, and the page checks every file
+      against it (docs/kaggle-sims.md "The data in Cloudflare R2", docs/usul.md "The run store"; worked example
+      notes/fig13/ratio-study/r2_store.py and public/scripts/fig13-ratios.js, PR #230).
+  (2) Commits carry Numa's name only: no co-author line, no session link. Checked: all commits on this branch already follow this.
