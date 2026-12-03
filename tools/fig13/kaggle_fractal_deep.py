@@ -24,22 +24,31 @@ OUT = os.environ.get('FIG13_OUT', '/kaggle/working')
 PHYS = dict(m=1.0, l=1.0, g=9.8,
             h=0.05 / 120,                    # the map's RK4 step, s
             twin_dtheta1=1e-4)               # the twin's offset in theta1, rad
-RUN = dict(note='v3: checks, E0, and A1 zoom 4 again at 3840 x 2160 with a watch of 300 units',
-           commit=os.environ.get('FIG13_COMMIT', 'see notes/fig13/fractal-time/deep/state.md'),
-           budget_s=1.9 * 3600,              # no job starts if half its worst case would pass this
+VERSION = 'v3'                                # which job list below this notebook version runs (the launcher sets this line)
+RUN = dict(commit=os.environ.get('FIG13_COMMIT', 'see notes/fig13/fractal-time/deep/state.md'),
+           budget_s=3.0 * 3600,              # no job starts if half its worst case would pass this
            chunk_steps=2000,                 # steps per kernel call
            tile=1 << 21,                     # most kicks per tile (and never more than half a job)
            compact_below=0.8,                # take finished kicks off the GPU when fewer than this share is still running
            check_px=(32, 32), check_half=(35.5555555556, 20.0),      # GPU against processor: 1,024 kicks over the whole map
            check_thresholds=[0.01, 0.1, 1.0], check_watch_units=100.0, check_checkpoints=[10, 30],
            e0_min_identical=0.99)            # stop the run if fewer E0 kicks than this agree with the stored CPU run
-# Jobs, done in this order. kind 'window': a grid of px[0] x px[1] kicks, centre and width in kg m^2/s (height = width * px[1] / px[0]).
-JOBS = [
-    dict(kind='check'),
-    dict(kind='e0'),
-    dict(kind='window', exp='E5', name='zoom4long', centre=[5.404650052, 2.027496781], width=1 / 64, px=[3840, 2160],
-         watch_units=300.0, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300]),
-]
+# Jobs, done in the order given. kind 'window': a grid of px[0] x px[1] kicks, centre and width in kg m^2/s (height = width * px[1] / px[0]).
+# kind 'nest': windows of the given widths, the first at 'centre', each next one centred on the most mixed block of the one before
+# (mixed_centre below). PIC: what every picture job shares.
+PIC = dict(px=[3840, 2160], watch_units=300.0, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300])
+VERSIONS = {
+    'v3': dict(note='v3: checks, E0, and A1 zoom 4 again at 3840 x 2160 with a watch of 300 units', jobs=[
+        dict(kind='check'), dict(kind='e0'),
+        dict(kind='window', exp='E5', name='zoom4long', centre=[5.404650052, 2.027496781], width=1 / 64, **PIC)]),
+    'v4': dict(note='v4: the eye at 3840 x 2160 with a watch of 300 units', jobs=[
+        dict(kind='check'),
+        dict(kind='window', exp='E5', name='eye4k', centre=[0.0, 0.0], width=28.8, **PIC)]),
+    'v5': dict(note='v5: three nested windows on the border of the eye, from the most mixed block of A1 eye (9.896, 7.249)', jobs=[
+        dict(kind='check'),
+        dict(kind='nest', exp='E5', name='border', centre=[9.896, 7.249], widths=[1.0, 1 / 8, 1 / 64], **PIC)]),
+}
+RUN['note'] = VERSIONS[VERSION]['note']; JOBS = VERSIONS[VERSION]['jobs']
 if os.environ.get('FIG13_JOBS'): JOBS = json.loads(os.environ['FIG13_JOBS'])
 if SMOKE: RUN.update(chunk_steps=40, tile=300, check_half=(3.0, 1.7), check_thresholds=[1.0002e-4, 1.02e-4, 2.6e-4], check_watch_units=0.6, check_checkpoints=[0.11, 0.33])
 # E0: 4,096 kicks of the CPU run's eye (notes/fig13/fractal-time/cpu-run-2dec/data/eye_tstar_s.npz: centre (0, 0), 28.8 x 16.2,
@@ -274,10 +283,34 @@ def job_window(job):
     save_json(name + '.json', meta); TIM['jobs'][name] = dict(run_s=secs, worst_case_s=worst, speed=w / secs)
     log(f"saved {name}: not parted within the watch {meta['not_parted_share_at_last_threshold']:.5f}, median t* {meta['median_t_s']} s, "
         f"{secs:.0f} s of a worst case of {worst:.0f} s")
+    return TS
+
+def mixed_centre(notyet, centre, width, shrink):
+    """Centre of the most mixed block of a window: the block has the footprint of the next window (1/shrink of this one);
+    score = (share of border pixels in the block) x (1 - |2 x share not parted - 1|); a border pixel differs from its left or upper
+    neighbour in the verdict 'parted within the watch'. Returns (centre, score, border share, not-parted share)."""
+    Hh, W = notyet.shape; bw = max(2, int(round(W / shrink))); bh = max(2, int(round(Hh / shrink))); height = width * Hh / W
+    bd = np.zeros(notyet.shape, bool); bd[:, 1:] |= notyet[:, 1:] != notyet[:, :-1]; bd[1:, :] |= notyet[1:, :] != notyet[:-1, :]
+    def box(x):
+        c = np.zeros((Hh + 1, W + 1)); c[1:, 1:] = np.cumsum(np.cumsum(x, 0, dtype=np.float64), 1)
+        return (c[bh:, bw:] - c[:-bh, bw:] - c[bh:, :-bw] + c[:-bh, :-bw]) / (bw * bh)
+    b = box(bd); nv = box(notyet); sc = b * (1 - np.abs(2 * nv - 1)); j, i = np.unravel_index(int(sc.argmax()), sc.shape)
+    c = [centre[0] + ((i + bw / 2) / W - .5) * width, centre[1] + (.5 - (j + bh / 2) / Hh) * height]
+    return c, float(sc[j, i]), float(b[j, i]), float(nv[j, i])
+
+def job_nest(job):
+    c = list(job['centre']); ws = job['widths']; chosen = []
+    for lv, w in enumerate(ws):
+        sub = dict(job, kind='window', name=f"{job['name']}{lv + 1}", centre=c, width=w); TS = job_window(sub)
+        if TS is None: break
+        if lv + 1 < len(ws):
+            c, sc, b, nv = mixed_centre(TS[..., -1] < 0, c, w, w / ws[lv + 1]); chosen.append(dict(level=lv + 2, centre=c, score=sc, border_share=b, not_parted_share=nv))
+            log(f"{job['name']}{lv + 2}: centre {c[0]:.12g}, {c[1]:.12g} (most mixed block of the window before: score {sc:.3f}, border share {b:.3f}, not parted {nv:.3f})")
+            save_json(f"F_{job['exp']}_{job['name']}_centres.json", dict(rule=mixed_centre.__doc__, first_centre=job['centre'], widths=ws, chosen=chosen))
 
 # ------------------------------------------------------------------ run
-save_json('params.json', dict(PHYS=PHYS, RUN=RUN, JOBS=JOBS, unit_s=UNIT))
+save_json('params.json', dict(PHYS=PHYS, RUN=RUN, VERSION=VERSION, JOBS=JOBS, unit_s=UNIT))
 for job in JOBS:
-    {'check': job_check, 'e0': job_e0, 'window': job_window}[job['kind']](job)
+    {'check': job_check, 'e0': job_e0, 'window': job_window, 'nest': job_nest}[job['kind']](job)
     TIM['total_s'] = time.time() - T0; save_json('timing.json', TIM)
 log('done')
