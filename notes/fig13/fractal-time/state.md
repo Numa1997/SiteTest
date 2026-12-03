@@ -32,9 +32,25 @@ Also record Heyl's flip time (first |θ| ≥ π).
   parted by 6.67 s 7.6 / 33.4 / 0 %; by 13.34 s 9.3 / 43.3 / 2.6 %.
 - CPU sample 320 × 180 of zoom 1: t* percentiles 1 % 1.49 s, 50 % 4.91 s, 99 % 28.5 s; never 51.6 %.
 
+## Results of run A1 (finished 3 December 2026, 02:20:45 Berlin; 11,628 s; 2.5576e8 pendulum steps/s on two T4)
+- GPU against CPU on 1,024 kicks: t* identical at every gap (largest step difference 0).
+- Run time and the saving from stopping finished pairs (worst case = pixels x 2 x 76,666 / 2.5576e8):
+  map 3840 x 2160: 2,386 s of 4,973 s (52 % saved); eye 3840 x 2160: 2,142 s of 4,973 s (57 %);
+  zoom 1: 914 s of 1,243 s (26 %); zooms 2-6: 1,164-1,215 s each (2-6 %): along the border almost no warp finishes early.
+- Never parts within 31.94 s: map 90.6 %, eye 61.2 %, zooms 1-6: 51.6, 32.9, 21.5, 14.8, 15.0, 14.2 %.
+  Median t* of kicks that part: map 4.86 s, eye 5.51 s, zooms 4.92, 17.18, 21.04, 21.97, 22.26, 22.50 s.
+- Eye never-share by watch: 10 units 94.3 %, 30 units 69.5 %, 100 units 61.2 %.
+- Border between "parts" and "never" (T_max = 100 units), `render_fractal_time.py measure`, in `measurements.json`:
+  box dimension zooms 3-6: 1.714, 1.689, 1.693, 1.679; uncertainty exponent alpha: 0.178, 0.175, 0.184, 0.186
+  (2 - alpha = 1.82). Stable over a factor 512 in scale: a fractal border.
+  Eye: box dimension 1.274, alpha 0.482; Heyl's fit mu(eps) = A eps^beta + mu(0): mu(0) = 0.89 % +- 0.16 % of the eye's area,
+  beta = 0.596 +- 0.016. In the zooms mu(0) is consistent with 0 (errors larger than the value).
+  Note: mu(eps) here is the share of kicks within eps of the border (eps = 1 ... 32 pixels), not Heyl's exact boundary count.
+- Pictures: `fractal-time-*.png` (scratchpad, sent to the user 3 December 2026); each zoom's colour bar starts at its fastest 1 %.
+
 ## Left
-- Download A1's arrays, paint, measure, send PNGs; storyboard to the user; after his yes, the film; flip-time run; private Kaggle
-  dataset for the arrays; report (run times, fractal numbers, deletions).
+- Render and send the MP4; flip-time run A2 (running) and Heyl comparison picture; private Kaggle dataset for the arrays;
+  report (run times, fractal numbers, deletions).
 
 ## Rules
 - Nothing on the site or `main` until the user has seen pictures and film. Push only code and notes to this branch.

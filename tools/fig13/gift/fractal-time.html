@@ -78,8 +78,8 @@ const ZT = ['Dark tongues of calm kicks reach into a sea of quick partings.', 'T
     'This is 291,271 times closer than the whole map, and the border is still ragged.'];
 const pc = x => (100 * x).toFixed(1) + ' %';
 function scenes() {
-    const W = DATA.windows, Mx = DATA.measures, ez = Mx.eye.T100, ff = ez.fat_fit || {};
-    const fat = ff.mu0 !== undefined && ff.mu0 > 2 * (ff.mu0_err || 0) && ff.mu0 > 1e-4;
+    const W = DATA.windows, Mx = DATA.measures, deep = ['zoom2', 'zoom3', 'zoom4', 'zoom5'].map(n => Mx[n].T100.box_dimension);
+    const dmin = Math.min(...deep), dmax = Math.max(...deep);
     const s = [
         ['kick', 8, '1 · ONE KICK', 'A pendulum, struck once', 'Two rods, one metre and one kilogram each, hang from a pin. We give them a single kick and let go.'],
         ['twin', 8, '2 · ITS TWIN', 'The same kick, a hair apart', 'Its twin gets the same kick, but its upper rod starts turned by a ten-thousandth of a radian: a hair no eye can see.'],
@@ -89,7 +89,7 @@ function scenes() {
         ['map', 11, '6 · THE WHOLE MAP', `${(W.map.W * W.map.H / 1e6).toFixed(1)} million kicks`, `Dark kicks never part within the watch; bright ones part within a few seconds. Even at the corners, gravity holds at most ${(100 * 39.2 / KE(W.map.half[0], -W.map.half[1])).toFixed(2)} % of a kick's energy.`],
         ['eye', 10, '7 · THE EYE', 'Where parting begins', 'Inside the first ring, 9.8 joules, no rod can go over the top and nothing parts. Beyond it, colour floods in.'],
         ...ZT.map((t, i) => ['z' + i, 7, `${8 + i} · ZOOM ${i + 1}`, i ? `${Math.pow(8, i).toLocaleString('en-US')} times closer` : 'Into the border', t]),
-        ['fractal', 12, '14 · IS IT A FRACTAL?', 'Measured, not guessed', `We count the boxes the border touches at every size. Its dimension is ${ez.box_dimension.toFixed(2)}, between a line and an area, and ${fat ? 'part of it keeps a fat core' : 'the fit leaves no fat core'}.`],
+        ['fractal', 13, '14 · IS IT A FRACTAL?', 'Measured, not guessed', `We count the boxes the border touches at every size. In zooms 3 to 6 its dimension stays between ${dmin.toFixed(2)} and ${dmax.toFixed(2)}: more than a line, less than an area, the same at every depth.`],
         ['longer', 10, '15 · WATCH LONGER', 'The picture grows with time', 'Watch only ten units and most of the eye looks calm. Watch a hundred and late partings fill in its border.'],
         ['credits', 10, '16 · WHO DID THIS FIRST', 'Earlier pictures of this kind', 'Heyl coloured starting angles by the time until a rod first flips over. 2swap drew the plane of kicks by how far twins drift. New here: the time at which twins part.'],
     ];
@@ -102,9 +102,9 @@ const inScene = (name, f) => f >= ST[name][0] && f < ST[name][1];
 // ====================================================================== colours: the ramp of render_fractal_time.py (night -> wine -> rose -> cream)
 const STOPS = [[0, 20, 13, 16], [.25, 46, 18, 28], [.5, 122, 31, 43], [.72, 196, 96, 112], [.88, 226, 162, 170], [1, 255, 240, 226]];
 function rampRGB(u) { for (let i = 1; i < STOPS.length; i++) if (u <= STOPS[i][0]) { const a = STOPS[i - 1], b = STOPS[i], f = (u - a[0]) / (b[0] - a[0]); return [1, 2, 3].map(c => Math.round(lerp(a[c], b[c], f))); } return STOPS[5].slice(1); }
-function tColour(t, tmax) {
-    if (t < 0 || t > tmax + 1e-9) return rampRGB(0);
-    const s = clamp(Math.log(Math.max(t, 1e-9) / DATA.t_lo) / Math.log(tmax / DATA.t_lo), 0, 1); return rampRGB(DATA.u_late + (1 - DATA.u_late) * (1 - s));
+function tColour(t, tmax, lo) {
+    lo = lo || DATA.t_lo; if (t < 0 || t > tmax + 1e-9) return rampRGB(0);
+    const s = clamp(Math.log(Math.max(t, 1e-9) / lo) / Math.log(tmax / lo), 0, 1); return rampRGB(DATA.u_late + (1 - DATA.u_late) * (1 - s));
 }
 const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
 
@@ -163,7 +163,7 @@ function graph(g, sim, t, tspan, alpha, x0, y0, w, h) {
     const step = tspan > 20 ? 10 : tspan > 8 ? 2 : 1;
     for (let s = 0; s <= tspan + 1e-9; s += step) g.fillText(s + ' s', gx(s) - 14, y0 + h + 28);
     g.strokeStyle = GOLD; g.setLineDash([8, 6]); g.beginPath(); g.moveTo(x0, gy(0.1)); g.lineTo(x0 + w, gy(0.1)); g.stroke(); g.setLineDash([]);
-    g.fillStyle = GOLD; g.fillText('gap 0.1: parted', x0 + w - 200, gy(0.1) - 10);
+    g.fillStyle = GOLD; g.fillText('gap 0.1: parted', x0 + 12, gy(0.1) - 10);
     g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); const n = Math.min(sim.D.length - 1, Math.floor(t / (H * SAMP)));
     for (let i = 0; i <= n; i++) { const s = i * H * SAMP, X = gx(s), Y = gy(sim.D[i]); i ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.stroke();
     if (sim.tstar > 0 && t >= sim.tstar) { const X = gx(sim.tstar), Y = gy(0.1); g.fillStyle = ACC; g.beginPath(); g.arc(X, Y, 8, 0, 7); g.fill(); label(g, `t* = ${sim.tstar.toFixed(3)} s`, X + 14, Y - 16, ACC, 22); }
@@ -225,18 +225,18 @@ function drawPlane(g, f) {
         const rt = pts.reduce((m, p) => p[0] > m[0] ? p : m); const q = scr(rt[0], rt[1]); g.globalAlpha = eA; label(g, txt, q[0] + 12, q[1] + 8, GOLD, 20); g.globalAlpha = 1; });
 }
 // the colour bar, under the picture on the plane scenes
-function colourBar(g, f, tmax) {
+function colourBar(g, f, tmax, lo) {
     const x0 = 60, x1 = CW - 290, y = CH - 54, n = x1 - x0;
     g.save(); g.fillStyle = 'rgba(20,13,16,.85)'; g.fillRect(0, CH - 96, CW, 96);
-    for (let i = 0; i < n; i++) { const t = DATA.t_lo * Math.exp(i / n * Math.log(tmax / DATA.t_lo)); g.fillStyle = rgb(tColour(t, tmax)); g.fillRect(x0 + i, y - 24, 1, 22); }
+    for (let i = 0; i < n; i++) { const t = lo * Math.exp(i / n * Math.log(tmax / lo)); g.fillStyle = rgb(tColour(t, tmax, lo)); g.fillRect(x0 + i, y - 24, 1, 22); }
     g.fillStyle = rgb(rampRGB(0)); g.strokeStyle = MUTED; g.fillRect(CW - 170, y - 24, 50, 22); g.strokeRect(CW - 170, y - 24, 50, 22);
     g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = INK;
-    [DATA.t_lo, 2, 5, 10, 20, tmax].filter(v => v <= tmax + 1e-9 && (v === tmax || v < tmax * 0.8)).forEach(v => { const X = x0 + Math.log(v / DATA.t_lo) / Math.log(tmax / DATA.t_lo) * n; g.fillText((v === tmax ? v.toFixed(2) : v) + ' s', X - 16, y + 20); });
+    [lo, 2, 5, 10, 15, 20, tmax].filter(v => v === lo || v === tmax || (v > lo * 1.25 && v < tmax * 0.8)).forEach(v => { const X = x0 + Math.log(v / lo) / Math.log(tmax / lo) * n; g.fillText((v === tmax ? v.toFixed(2) : String(+v.toPrecision(3))) + ' s', X - 16, y + 20); });
     g.fillText('never', CW - 172, y + 20); g.fillStyle = MUTED; g.fillText('parting time t*, log scale', x0, y - 32); g.restore();
 }
 // the measurement scene: two log-log plots from the stored numbers
 function plots(g, f) {
-    const a = ramp('fractal', f, 0.8, 1.5); if (a <= 0.01) return; const m = DATA.measures.eye.T100;
+    const a = ramp('fractal', f, 0.8, 1.5); if (a <= 0.01) return; const m = DATA.measures.zoom5.T100;
     g.save(); g.globalAlpha = a; g.fillStyle = DARK; g.fillRect(0, 0, CW, CH - 96);
     const panel = (x0, xs, ys, xl, yl, title, fit) => {
         const w = 520, h = 380, y0 = 120, lx = xs.map(Math.log10), ly = ys.map(Math.log10);
@@ -247,10 +247,10 @@ function plots(g, f) {
         if (fit) { g.strokeStyle = GOLD; g.lineWidth = 2; g.beginPath(); g.moveTo(X(xmin), Y(fit(xmin))); g.lineTo(X(xmax), Y(fit(xmax))); g.stroke(); }
         g.fillStyle = ACC; lx.forEach((v, i) => { g.beginPath(); g.arc(X(v), Y(ly[i]), 7, 0, 7); g.fill(); });
     };
-    const sz = m.box_sizes_px.map(s => s * DATA.windows.eye.pixel), nb = m.box_counts;
-    const bi = 0; panel(110, sz, nb, 'box size, kg·m²/s (log)', 'boxes on the border (log)', `box dimension ${m.box_dimension.toFixed(3)}`,
+    const sz = m.box_sizes_px.map(s => s * DATA.windows.zoom5.pixel), nb = m.box_counts;
+    const bi = 0; panel(110, sz, nb, 'box size, kg·m²/s (log)', 'boxes on the border (log)', `zoom 6: box dimension ${m.box_dimension.toFixed(3)}`,
         v => Math.log10(nb[bi]) - m.box_dimension * (v - Math.log10(sz[bi])));
-    panel(680, m.eps, m.uncertain, 'ε, kg·m²/s (log)', 'share uncertain (log)', `uncertainty exponent ${m.uncertainty_exponent.toFixed(3)}`,
+    panel(680, m.eps, m.uncertain, 'ε, kg·m²/s (log)', 'share uncertain (log)', `zoom 6: uncertainty exponent ${m.uncertainty_exponent.toFixed(3)}`,
         v => Math.log10(m.uncertain[0]) + m.uncertainty_exponent * (v - Math.log10(m.eps[0])));
     g.restore();
 }
@@ -278,7 +278,8 @@ function renderFrame(f) {
     const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = DARK; g.fillRect(0, 0, CW, CH);
     g.save(); g.beginPath(); g.rect(0, 0, CW, CH); g.clip();
     if (f < ST.dot[0]) drawExample(g, f);
-    else { drawPlane(g, f); if (f < ST.credits[0]) colourBar(g, f, inScene('longer', f) ? [10, 30, 100][Math.min(2, Math.floor(sec('longer', f) / 3))] * DATA.unit : DATA.tmax); }
+    else { drawPlane(g, f); if (f < ST.credits[0]) { const longer = inScene('longer', f), K = longer ? KEYS[1] : KEYS[clamp(Math.round(depth(f)), 0, KEYS.length - 1)];
+        colourBar(g, f, longer ? [10, 30, 100][Math.min(2, Math.floor(sec('longer', f) / 3))] * DATA.unit : DATA.tmax, DATA.windows[K.name].t_lo); } }
     if (inScene('fractal', f)) plots(g, f);
     if (inScene('credits', f)) credits(g, f);
     g.restore(); captions(f); readout(f);
@@ -297,8 +298,8 @@ function readout(f) {
         const dec = Math.max(2, Math.ceil(-Math.log10(v.h)) + 2), fx = x => (Math.abs(x) < 0.5 * Math.pow(10, -dec) ? 0 : x).toFixed(dec);
         t = `centre p1 = ${fx(v.c[0])}, p2 = ${fx(v.c[1])} kg·m²/s · ${Math.round(KEYS[0].hy / v.h).toLocaleString('en-US')} × closer than the map\n${K.label}: ${w.W} × ${w.H} kicks · never parts ${pc(w.never)} · median t* ${w.median.toFixed(2)} s`;
     } else if (f < ST.longer[0]) {
-        const m = DATA.measures.eye.T100, ff = m.fat_fit || {};
-        t = `eye, T_max = 100 units: box dimension ${m.box_dimension.toFixed(3)} · uncertainty exponent α = ${m.uncertainty_exponent.toFixed(3)} (border dimension 2 − α = ${(2 - m.uncertainty_exponent).toFixed(3)})\nfat-fractal fit μ(ε) = Aε^β + μ(0): μ(0) = ${(ff.mu0 || 0).toExponential(2)} ± ${(ff.mu0_err || 0).toExponential(1)}, β = ${(ff.beta || 0).toFixed(3)} ± ${(ff.beta_err || 0).toFixed(3)}`;
+        const Mx = DATA.measures, z = ['zoom2', 'zoom3', 'zoom4', 'zoom5'], e = Mx.eye.T100, ff = e.fat_fit || {};
+        t = `box dimension, zooms 3–6: ${z.map(n => Mx[n].T100.box_dimension.toFixed(3)).join(', ')} · uncertainty exponent α: ${z.map(n => Mx[n].T100.uncertainty_exponent.toFixed(3)).join(', ')}\nthe eye, Heyl's fit μ(ε) = Aε^β + μ(0): μ(0) = ${(100 * ff.mu0).toFixed(2)} % ± ${(100 * ff.mu0_err).toFixed(2)} % of its area, β = ${ff.beta.toFixed(3)} ± ${ff.beta_err.toFixed(3)}`;
     } else if (f < ST.credits[0]) t = `eye, never parts: watched 10 units (${(10 * DATA.unit).toFixed(2)} s) ${pc(W.eye.never_T10)} · 30 units (${(30 * DATA.unit).toFixed(2)} s) ${pc(W.eye.never_T30)} · 100 units (${DATA.tmax.toFixed(2)} s) ${pc(W.eye.never)}`;
     else t = 'computed on two Tesla T4 graphics cards, float64, RK4 with h = 0.05/120 s';
     if ($('read').textContent !== t) $('read').textContent = t;

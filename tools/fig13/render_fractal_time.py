@@ -30,13 +30,20 @@ def ramp(u):
     for c in range(3): out[..., c] = np.interp(u, STOPS[:, 0], STOPS[:, c + 1])
     return out
 
-def position(t, t_max):
+def t_lo_for(t, name):
+    """Lower end of a picture's colour bar: T_LO for the map and the eye; for a zoom, its fastest 1 % of kicks (two figures, rounded down)."""
+    if not name.startswith('zoom'): return T_LO
+    ok = t[t >= 0]; q = float(np.percentile(ok, 1)) if ok.size else T_LO
+    e = 10 ** math.floor(math.log10(q) - 1); return max(T_LO, math.floor(q / e) * e)
+
+def position(t, t_max, lo=None):
     """Ramp position of parting times t (s); -1 or t > t_max -> 0 ('never within t_max')."""
+    lo = T_LO if lo is None else lo
     t = np.asarray(t, float); ok = (t >= 0) & (t <= t_max + 1e-9)
-    s = np.clip(np.log(np.maximum(t, 1e-9) / T_LO) / np.log(t_max / T_LO), 0, 1)
+    s = np.clip(np.log(np.maximum(t, 1e-9) / lo) / np.log(t_max / lo), 0, 1)
     return np.where(ok, U_LATE + (1 - U_LATE) * (1 - s), 0.0)
 
-def colour(t, t_max): return ramp(position(t, t_max)).round().astype(np.uint8)
+def colour(t, t_max, lo=None): return ramp(position(t, t_max, lo)).round().astype(np.uint8)
 
 _fonts = {}
 def font(kind, size):
@@ -52,17 +59,18 @@ def font(kind, size):
         f = TTFont(os.path.join(FONT_DIR, src)); f.flavor = None; f.save(ttf)
     _fonts[key] = ImageFont.truetype(ttf, size); return _fonts[key]
 
-def bar(width, t_max, unit, label):
+def bar(width, t_max, unit, label, lo=None):
     """The colour bar: log t* from T_LO to t_max, labelled in seconds and natural units, with the 'never' swatch."""
     from PIL import Image, ImageDraw
     im = Image.new('RGB', (width, BAR_H), tuple(int(v) for v in STOPS[0, 1:])); d = ImageDraw.Draw(im)
     x0, x1, nev = 60, width - 330, width - 250; y0, y1 = 46, 84
-    ts = np.exp(np.linspace(np.log(T_LO), np.log(t_max), x1 - x0)); c = colour(ts, t_max)
+    lo = T_LO if lo is None else lo
+    ts = np.exp(np.linspace(np.log(lo), np.log(t_max), x1 - x0)); c = colour(ts, t_max, lo)
     for i in range(x1 - x0): d.line([(x0 + i, y0), (x0 + i, y1)], fill=tuple(int(v) for v in c[i]))
     d.rectangle([x0, y0, x1, y1], outline=(185, 165, 155))
-    ticks = [T_LO] + [v for v in (2, 5, 10, 20, 50) if T_LO * 1.3 < v < t_max * 0.8] + [t_max]
+    ticks = [lo] + [v for v in (2, 5, 10, 15, 20, 50) if lo * 1.25 < v < t_max * 0.8] + [t_max]
     for tv in ticks:
-        x = x0 + np.log(tv / T_LO) / np.log(t_max / T_LO) * (x1 - x0); d.line([(x, y1), (x, y1 + 10)], fill=(245, 241, 234), width=2)
+        x = x0 + np.log(tv / lo) / np.log(t_max / lo) * (x1 - x0); d.line([(x, y1), (x, y1 + 10)], fill=(245, 241, 234), width=2)
         d.text((x, y1 + 14), f'{tv:.3g} s' if tv != t_max else f'{tv:.2f} s', font=font('mono', 22), fill=(245, 241, 234), anchor='ma')
     d.rectangle([nev, y0, nev + 70, y1], fill=tuple(int(v) for v in STOPS[0, 1:]), outline=(185, 165, 155))
     d.text((nev + 35, y1 + 14), 'never', font=font('mono', 22), fill=(245, 241, 234), anchor='ma')
@@ -70,10 +78,10 @@ def bar(width, t_max, unit, label):
     d.text((width - 60, 10), f'1 unit = {unit:.4f} s', font=font('mono', 22), fill=(185, 165, 155), anchor='ra')
     return im
 
-def picture(t, t_max, unit, label, title, sub=''):
+def picture(t, t_max, unit, label, title, sub='', lo=None):
     from PIL import Image, ImageDraw
-    H, W = t.shape; im = Image.new('RGB', (W, H + BAR_H)); im.paste(Image.fromarray(colour(t, t_max)), (0, 0))
-    im.paste(bar(W, t_max, unit, label), (0, H))
+    H, W = t.shape; im = Image.new('RGB', (W, H + BAR_H)); im.paste(Image.fromarray(colour(t, t_max, lo)), (0, 0))
+    im.paste(bar(W, t_max, unit, label, lo), (0, H))
     d = ImageDraw.Draw(im); fs = max(28, W // 40); ms = max(18, fs // 2)
     tw = max(d.textlength(title, font=font('serif', fs)), d.textlength(sub, font=font('mono', ms)))
     d.rectangle([0, 0, tw + 56, fs + 34 + (ms + 12 if sub else 0)], fill=(20, 13, 16)); d.text((28, 14), title, font=font('serif', fs), fill=(245, 241, 234))
@@ -88,9 +96,9 @@ def paint(folder, outdir):
     for name, r in R.items():
         t = np.load(os.path.join(folder, name + '_tstar_s.npy'))
         lab = f'parting time t* of each kick and its twin (gap {P["threshold"]:g}), watched {tmax:.2f} s = {P["t_max_natural"]:g} units'
-        title = NAMES.get(name, f'Zoom {int(name[4:]) + 1}')
+        title = NAMES[name] if name in NAMES else f'Zoom {int(name[4:]) + 1}'
         sub = f'p1 {r["centre"][0] - r["half"][0]:.9g} … {r["centre"][0] + r["half"][0]:.9g},  p2 {r["centre"][1] - r["half"][1]:.9g} … {r["centre"][1] + r["half"][1]:.9g}  kg·m²/s'
-        picture(t, tmax, unit, lab, title, sub).save(os.path.join(outdir, f'fractal-time-{name}.png'), optimize=True)
+        picture(t, tmax, unit, lab, title, sub, t_lo_for(t, name)).save(os.path.join(outdir, f'fractal-time-{name}.png'), optimize=True)
         print('painted', name, t.shape)
     if 'eye' in R:
         t = np.load(os.path.join(folder, 'eye_tstar_s.npy'))
@@ -160,8 +168,8 @@ def film(folder, outdir, measures_json):
     Mx = json.load(open(measures_json)); unit, tmax = P['unit_s'], P['T_MAX_s']; win = {}
     for name, r in R.items():
         t = np.load(os.path.join(folder, name + '_tstar_s.npy')); ok = t >= 0
-        Image.fromarray(colour(t, tmax)).save(os.path.join(outdir, name + '.webp'), lossless=True)
-        win[name] = dict(centre=r['centre'], half=r['half'], W=int(t.shape[1]), H=int(t.shape[0]), pixel=2 * r['half'][0] / t.shape[1],
+        lo = t_lo_for(t, name); Image.fromarray(colour(t, tmax, lo)).save(os.path.join(outdir, name + '.webp'), lossless=True)
+        win[name] = dict(t_lo=lo, centre=r['centre'], half=r['half'], W=int(t.shape[1]), H=int(t.shape[0]), pixel=2 * r['half'][0] / t.shape[1],
                          never=float((~ok).mean()), median=float(np.median(t[ok])) if ok.any() else None,
                          never_T10=float(((t < 0) | (t > 10 * unit + 1e-9)).mean()), never_T30=float(((t < 0) | (t > 30 * unit + 1e-9)).mean()))
         if name == 'eye':
