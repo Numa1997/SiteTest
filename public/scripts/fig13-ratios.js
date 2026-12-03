@@ -190,7 +190,7 @@
       return URL.createObjectURL(new Blob([buf], { type: 'image/webp' }));
     });
     pics[name].then(function (u) { if (shown[which] === name) { img.src = u; img.dataset.map = name; } })
-      .catch(function (err) { console.error(err); delete pics[name]; if (shown[which] === name) note(fig, 'This stored map could not be loaded or did not match its fingerprint.'); });
+      .catch(function (err) { console.error(err); delete pics[name]; if (shown[which] === name) { img.removeAttribute('src'); delete img.dataset.map; note(fig, 'This stored map could not be loaded or did not match its fingerprint.'); } });
   }
 
   function start() {
