@@ -100,3 +100,17 @@ until it reset. Only `indicator.md` finished; `longwatch.md` is a partial draft;
 - The 523,947 kicks of the v4 eye (6.32 %) not parted at 300 units that have a parted kick within 8 pixels, watched to 3000 units
   (958 s), step 2h, checkpoints 300 and 1000 units. Worst case about 2,300 s. Kicks deeper inside the black are not recomputed:
   their twins stay within a factor of a few of the start (indicator.md), so they are regular.
+
+## Run t1 (notebook `fig-13-fractal-tail` v1, 10:54:15 to 11:33:50 Berlin, 2,376 s): the eye's border kicks to 3000 units
+- 523,947 kicks, watch 958.3 s, step 2h. Check identical again. Deterministic: none of them parts within 300 units (they had not
+  in v4, same grid and step), as it must be.
+- Parted within 1000 units: 11.90 %; within 3000 units: 15.75 % (82,534 kicks). Of the whole eye: 0.729 % part between 95.8 s
+  and 300 s, 0.266 % between 300 s and 958 s; not parted at 958 s: 57.91 % (kicks off the border counted as not parted, not
+  recomputed). Slowest parting 958.12 s, at the end of the watch: the tail is still not finished.
+- Merged t* (seconds, -1 = not parted within 958 s, float32, 3840 x 2160): scratchpad `deep/eye_t_3000.npy`.
+- Fixed elapsed-time scale (`tools/fig13/watch_scale.py`): 0.3 s navy, 3 s blue, 20 s mid blue, 96 s light blue, 300 s green,
+  958 s yellow. Viewer `tools/fig13/watch_viewer.py`, method from the ratio study (parent session's answer, 3 December 11:29):
+  precomputed per position, fixed bar, read-only threshold of stored t*, words at most 4 a second; tested 1440 and 390 px,
+  no errors, no overflow. Eye viewer and `eye-slow-border-4x.png` sent to the user.
+- Green and yellow are 1 % of the eye and lie only on the border, in thin filaments and specks: the late partings are the kicks
+  that brush past the regular islands.
