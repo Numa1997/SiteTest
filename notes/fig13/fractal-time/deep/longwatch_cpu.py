@@ -9,7 +9,8 @@
 #   python3 longwatch_cpu.py verify                  integrate a small sample to its predicted shear parting time
 #   python3 longwatch_cpu.py chaos                   random eye kicks at offsets 1e-4, 1e-6, 1e-8: the shift of t*
 #   python3 longwatch_cpu.py pilot UNITS LO HI       random eye kicks LO..HI watched UNITS units (a small E1)
-#   python3 longwatch_cpu.py pilotsum                N(T) and the gap maxima of the pilot
+#   python3 longwatch_cpu.py pilottan LO HI          the not-parted pilot kicks LO..HI again with a twin at 1e-7 (regular or chaotic?)
+#   python3 longwatch_cpu.py pilotsum                N(T) of the pilot and the verdicts
 #
 # KIND: th1 (twin has theta1 = D0, the map's twin), th2, p1 (twin has p1 + D0), p2.
 # Model, step and definitions are those of the map (cut.py, cpu-run-2dec/README.md): two equal uniform rods, m = 1 kg, l = 1 m,
@@ -266,10 +267,293 @@ def cmd_growth(kind, d0, units, tag=''):
     print(f, f'{time.time()-t:.0f} s')
 
 
+
+# ------------------------------------------------------------------------------------------------------------- kappa
+W_ENV = 32                                   # records per envelope window: 32 x 0.5 s = 16 s
+
+
+def envelope(X, w=W_ENV):
+    """Largest value in consecutive windows of w records."""
+    m = (X.shape[1]//w)*w
+    return X[:, :m].reshape(X.shape[0], -1, w).max(2)
+
+
+def line_fit(E, rec_dt, w=W_ENV, skip=2):
+    """Least-squares straight line through the envelope values against the window mid-times, the first `skip` windows
+    left out. Returns intercept, slope (per second) and R^2 for every kick."""
+    tm = (np.arange(E.shape[1]) + .5)*w*rec_dt
+    X = np.column_stack([np.ones(E.shape[1] - skip), tm[skip:]])
+    Y = E[:, skip:].T
+    coef, *_ = np.linalg.lstsq(X, Y, rcond=None)
+    res = Y - X @ coef
+    return coef[0], coef[1], 1 - res.var(0)/np.maximum(Y.var(0), 1e-300)
+
+
+def pct(x, q=(5, 25, 50, 75, 95)): return [float(v) for v in np.percentile(x, q)]
+
+
+def cmd_kappa():
+    res = {}; names = ['centre', 'far']
+    z = np.load(fname('triple', 'th1', 1e-7, 1e-3)); grp = z['grp']; dt = float(z['rec_dt']); P1 = z['P1']; P2 = z['P2']
+    T = z['G'].shape[2]*dt
+    # A. first-order response of the map's twin (theta1 offset, eps = 1e-7): bounded for regular motion
+    F1 = z['G'][:, 0]/1e-7; E1 = envelope(F1); bth = F1.max(1); late = E1[:, -5:].max(1)/E1[:, :5].max(1)
+    reg = (bth < 30) & (late < 1.2); cha = bth >= 1e3
+    print(f'A. theta1 twin at 1e-7, {T:.0f} s: growth factor F = gap/offset; regular if max F < 30 and late/early envelope < 1.2')
+    for g in (0, 1):
+        m = grp == g
+        res[f'A_{names[g]}'] = {'n': int(m.sum()), 'regular': int((reg & m).sum()), 'chaotic_F>=1e3': int((cha & m).sum()),
+                                'unclear': int((m & ~reg & ~cha).sum()), 'maxF_regular_pct': pct(bth[reg & m]),
+                                'late_over_early_regular_pct': pct(late[reg & m]), 'maxF_regular_max': float(bth[reg & m].max())}
+        print(f'   {names[g]}:', res[f'A_{names[g]}'])
+    # B. generic shear: momentum offsets
+    K = {}
+    for kind, d0 in [('p1', 1e-6), ('p1', 1e-4), ('p1', 1e-8), ('p2', 1e-6)]:
+        y = np.load(fname('growth', kind, d0)); b, k, r2 = line_fit(envelope(y['G']/d0), dt); K[(kind, d0)] = (b, k, r2)
+    bp, kp, r2p = K[('p1', 1e-6)]
+    print('B. p1 twin at 1e-6: envelope of F fitted by b + kappa t; kappa in 1/s')
+    for g in (0, 1):
+        m = reg & (grp == g)
+        res[f'B_{names[g]}'] = {'kappa_p1_pct': pct(kp[m]), 'kappa_p1_min_max': [float(kp[m].min()), float(kp[m].max())],
+                                'b_p1_pct': pct(bp[m]), 'R2_pct': pct(r2p[m]),
+                                'kappa_ratio_1e-4_over_1e-6_pct': pct(K[('p1', 1e-4)][1][m]/kp[m]),
+                                'kappa_ratio_1e-8_over_1e-6_pct': pct(K[('p1', 1e-8)][1][m]/kp[m]),
+                                'kappa_p2_pct': pct(K[('p2', 1e-6)][1][m])}
+        print(f'   {names[g]}:', res[f'B_{names[g]}'])
+    # C. the theta1 twin has no such term: slope of its first-order envelope in units of kappa_p1
+    b1, s1, _ = line_fit(E1, dt)
+    for g in (0, 1):
+        m = reg & (grp == g)
+        res[f'C_{names[g]}'] = {'slope_theta1_over_kappa_p1_pct': pct(s1[m]/kp[m]), 'abs_slope_theta1_pct': pct(np.abs(s1[m]))}
+        print(f'C. {names[g]}: first-order slope of the theta1 twin / kappa_p1:', res[f'C_{names[g]}'])
+    # D. second order: remainder/d0^2 = a + c t
+    Cc = {}
+    for d0 in (1e-2, 3e-3, 1e-3, 1e-4):
+        y = np.load(fname('triple', 'th1', 1e-7, d0)); a, c, r2 = line_fit(envelope(y['G'][:, 2]/d0**2), dt); Cc[d0] = (a, c, r2)
+        if d0 == 1e-2: sdir = line_fit(envelope(y['G'][:, 1]/d0), dt)[1]
+    c = Cc[1e-3][1]
+    print('D. theta1 twin: remainder/d0^2 fitted by a + c t; c in 1/(s rad)')
+    for g in (0, 1):
+        m = reg & (grp == g)
+        res[f'D_{names[g]}'] = {'c_pct': pct(c[m]), 'c_min_max': [float(c[m].min()), float(c[m].max())], 'R2_pct': pct(Cc[1e-3][2][m]),
+                                'c_ratio_1e-2': pct(Cc[1e-2][1][m]/c[m]), 'c_ratio_3e-3': pct(Cc[3e-3][1][m]/c[m]),
+                                'c_ratio_1e-4': pct(Cc[1e-4][1][m]/c[m]),
+                                'gap_slope_at_1e-2_over_c_d0_pct': pct(sdir[m]/(c[m]*1e-2))}
+        print(f'   {names[g]}:', res[f'D_{names[g]}'])
+    # E. predicted shear parting times, seconds: theta1 twin (thr - b d0)/(c d0^2); p1 twin (thr/d0 - b)/kappa
+    print('E. predicted shear parting time; watches of 300, 1000, 3000 units are', [round(u*UNIT, 1) for u in (300, 1000, 3000)], 's')
+    for g in (0, 1):
+        m = reg & (grp == g); r = {}
+        for thr in (0.01, 0.1, 1.0):
+            for d0 in (1e-4, 1e-6, 1e-8):
+                tt = (thr - bth[m]*d0)/(c[m]*d0*d0); tp = (thr/d0 - bp[m])/kp[m]
+                r[f'theta1_thr{thr:g}_d0{d0:g}'] = {'t_s_pct': pct(tt), 't_s_min': float(tt.min()),
+                                                    'n_within_300_1000_3000_units': [int((tt < u*UNIT).sum()) for u in (300, 1000, 3000)]}
+                r[f'p1_thr{thr:g}_d0{d0:g}'] = {'t_s_pct': pct(tp), 't_s_min': float(tp.min()),
+                                                'n_within_300_1000_3000_units': [int((tp < u*UNIT).sum()) for u in (300, 1000, 3000)]}
+        res[f'E_{names[g]}'] = r; res[f'E_{names[g]}']['n'] = int(m.sum())
+        for tw, thr, d0 in [('theta1', 0.1, 1e-4), ('theta1', 0.01, 1e-4), ('theta1', 1.0, 1e-4), ('theta1', 0.1, 1e-6), ('theta1', 0.1, 1e-8),
+                            ('p1', 0.1, 1e-4), ('p1', 0.1, 1e-6), ('p1', 0.1, 1e-8)]:
+            k = f'{tw}_thr{thr:g}_d0{d0:g}'
+            print(f'   {names[g]} (n = {m.sum()}) {k}:', r[k])
+    # F. rounding: the same pairs with and without bringing the angles back into (-pi, pi]
+    print('F. growth factor at the end of the watch (largest in the last 16 s), without wrapping / with wrapping')
+    for kind, d0 in [('th1', 1e-8), ('p1', 1e-8), ('th1', 1e-4)]:
+        yw = np.load(fname('growth', kind, d0)); yn = np.load(fname('growth', kind, d0, None, 'nowrap'))
+        ew = envelope(yw['G']/d0)[:, -1]; en = envelope(yn['G']/d0)[:, -1]
+        dif = np.abs(yn['G'] - yw['G']).max(1)
+        for g in (0, 1):
+            m = reg & (grp == g)
+            res[f'F_{kind}_{d0:g}_{names[g]}'] = {'end_factor_wrap_pct': pct(ew[m]), 'end_factor_nowrap_pct': pct(en[m]),
+                                                 'ratio_nowrap_over_wrap_pct': pct(en[m]/ew[m]), 'max_abs_gap_difference_pct': pct(dif[m])}
+            print(f'   {kind} {d0:g} {names[g]}:', res[f'F_{kind}_{d0:g}_{names[g]}'])
+    np.savez(OUT + '/kappa.npz', P1=P1, P2=P2, grp=grp, reg=reg, cha=cha, bth=bth, c=c, kp=kp, bp=bp, energy=kick_energy(P1, P2))
+    json.dump(res, open(OUT + '/kappa.json', 'w'), indent=1)
+
+
+# ------------------------------------------------------------------------------------------------------------ verify
+def run_to(P1, P2, kind, d0, thr, cap_s):
+    """First time (s) the gap of the pair reaches each threshold, watched cap_s seconds, stopped at the last threshold."""
+    nmax = int(math.ceil(cap_s/H))
+    ts, _ = pairs(offset(P1, P2, kind, 0.0), offset(P1, P2, kind, d0), H, nmax, np.asarray(thr, float), nmax + 1, float(max(thr)), True)
+    return np.where(ts >= 0, ts*H, np.nan)
+
+
+def cmd_verify():
+    k = np.load(OUT + '/kappa.npz'); P1, P2, grp, reg, bth, c, kp, bp = (k[n] for n in ['P1', 'P2', 'grp', 'reg', 'bth', 'c', 'kp', 'bp'])
+    res = {}; rng = np.random.default_rng(7)
+    def one(name, idx, kind, d0, thr, cap_s, pred):
+        t0 = time.time(); tm = run_to(P1[idx], P2[idx], kind, d0, thr, cap_s)
+        r = {'n': int(idx.size), 'kind': kind, 'd0': d0, 'thr': list(thr), 'cap_s': cap_s, 'kicks': idx.tolist(),
+             'pred_s': pred.tolist(), 'meas_s': tm.tolist(), 'cpu_s': time.time() - t0}
+        for j, th in enumerate(thr):
+            ok = ~np.isnan(tm[:, j]); q = tm[ok, j]/pred[ok, j]
+            r[f'reached_thr{th:g}'] = int(ok.sum())
+            if ok.any(): r[f'meas_over_pred_thr{th:g}_pct'] = pct(q); r[f'meas_over_pred_thr{th:g}_min_max'] = [float(q.min()), float(q.max())]
+        res[name] = r
+        print(name, {a: b for a, b in r.items() if a not in ('kicks', 'pred_s', 'meas_s')})
+        return tm
+    thr = (0.01, 0.1)
+    # V1. the map's own twin (theta1, 1e-4) on the far regular kicks with the largest c
+    idx = np.where(reg & (grp == 1))[0]; idx = idx[np.argsort(-c[idx])][:8]
+    pred = np.column_stack([(th - bth[idx]*1e-4)/(c[idx]*1e-8) for th in thr])
+    one('V1_far_theta1_1e-4', idx, 'th1', 1e-4, thr, 1.4*pred.max(), pred)
+    # V2. far regular kicks, theta1 twin at 1e-3 and at 1e-3/sqrt(10): the time should grow tenfold
+    far = np.where(reg & (grp == 1) & (c > 150))[0]
+    tt = {}
+    for d0 in (1e-3, 1e-3/math.sqrt(10)):
+        pred = np.column_stack([(th - bth[far]*d0)/(c[far]*d0*d0) for th in thr])
+        tt[d0] = one(f'V2_far_theta1_{d0:.4g}', far, 'th1', d0, thr, 1.5*pred.max(), pred)
+    q = tt[1e-3/math.sqrt(10)][:, 1]/tt[1e-3][:, 1]; q = q[~np.isnan(q)]
+    res['V2_time_ratio_thr0.1'] = {'n': int(q.size), 'pct': pct(q), 'expect_second_order': 10.0, 'expect_first_order': math.sqrt(10)}
+    print('V2 ratio of parting times, offset smaller by sqrt(10):', res['V2_time_ratio_thr0.1'])
+    # V3. centre regular kicks, theta1 twin at 1e-2 and 1e-2/sqrt(10)
+    cen = np.where(reg & (grp == 0) & (c > 1.0) & (c < 4.0))[0]; cen = np.sort(rng.choice(cen, 24, replace=False))
+    for d0 in (1e-2, 1e-2/math.sqrt(10)):
+        pred = np.column_stack([(th - bth[cen]*d0)/(c[cen]*d0*d0) for th in thr])
+        tt[d0] = one(f'V3_centre_theta1_{d0:.4g}', cen, 'th1', d0, thr, 1.5*np.nanmax(pred), pred)
+    q = tt[1e-2/math.sqrt(10)][:, 1]/tt[1e-2][:, 1]; q = q[~np.isnan(q)]
+    res['V3_time_ratio_thr0.1'] = {'n': int(q.size), 'pct': pct(q), 'expect_second_order_no_first_order_part': 10.0}
+    print('V3 ratio of parting times, offset smaller by sqrt(10):', res['V3_time_ratio_thr0.1'])
+    # V4. momentum twin (p1) at 1e-3 and 1e-4 on regular kicks of both groups: the time should grow tenfold
+    sel = np.r_[cen, far[::4]]
+    for d0 in (1e-3, 1e-4):
+        pred = np.column_stack([(th/d0 - bp[sel])/kp[sel] for th in thr])
+        ok = pred[:, 1] < 2500
+        tt[('p', d0)] = one(f'V4_p1_{d0:g}', sel[ok], 'p1', d0, thr, 1.5*pred[ok].max(), pred[ok]); tt[('s', d0)] = sel[ok]
+    both = np.intersect1d(tt[('s', 1e-3)], tt[('s', 1e-4)])
+    a = tt[('p', 1e-3)][np.isin(tt[('s', 1e-3)], both), 1]; b = tt[('p', 1e-4)][np.isin(tt[('s', 1e-4)], both), 1]
+    q = (b/a)[~np.isnan(b/a)]
+    res['V4_time_ratio_thr0.1'] = {'n': int(q.size), 'pct': pct(q), 'expect_first_order': (1000 - np.median(bp[both]))/(100 - np.median(bp[both]))}
+    print('V4 ratio of parting times, offset smaller by 10:', res['V4_time_ratio_thr0.1'])
+    json.dump(res, open(OUT + '/verify.json', 'w'), indent=1)
+
+
+# ------------------------------------------------------------------------------------------------------------- chaos
+def cmd_chaos(units=300.0, n=1000):
+    """Random eye kicks with the map's twin at three offsets: how t* moves when the offset shrinks."""
+    P = np.load(OUT + '/sample.npz')['eye'][:n]; P1 = P[:, 0].copy(); P2 = P[:, 1].copy()
+    nmax = int(math.ceil(units*UNIT/H)); out = {}
+    for d0 in (1e-4, 1e-6, 1e-8):
+        t0 = time.time(); ts, _ = pairs(offset(P1, P2, 'th1', 0.0), offset(P1, P2, 'th1', d0), H, nmax, THR, nmax + 1, 10.0, True)
+        out[d0] = np.where(ts >= 0, ts*H, np.nan); print(f'offset {d0:g}: {time.time()-t0:.0f} s, parted at 0.1 within {units:g} units:', int((ts[:, 1] >= 0).sum()), 'of', n)
+    np.savez(OUT + '/chaos.npz', P1=P1, P2=P2, t4=out[1e-4], t6=out[1e-6], t8=out[1e-8], units=units)
+    a, b, c = out[1e-4], out[1e-6], out[1e-8]
+    ok = ~np.isnan(a[:, 1]) & ~np.isnan(b[:, 1]) & ~np.isnan(c[:, 1]) & ~np.isnan(a[:, 2]) & ~np.isnan(a[:, 0])
+    res = {'n': n, 'units': units, 'parted_at_all_three_offsets': int(ok.sum())}
+    t = a[ok, 1]; s1 = b[ok, 1] - a[ok, 1]; s2 = c[ok, 1] - b[ok, 1]
+    dec = (a[ok, 2] - a[ok, 0])/2                      # time per decade of gap, from the thresholds 0.01 and 1 of the 1e-4 twin
+    res['shift_1e-4_to_1e-6_s_pct'] = pct(s1); res['shift_1e-6_to_1e-8_s_pct'] = pct(s2)
+    res['ratio_t6_over_t4_pct'] = pct(b[ok, 1]/t); res['ratio_t8_over_t4_pct'] = pct(c[ok, 1]/t)
+    res['expect_exponential_from_start'] = {'t6/t4': 5/3, 't8/t4': 7/3}
+    res['expect_shear_theta1_twin'] = {'t6/t4': 1e4, 't8/t4': 1e8}; res['expect_shear_momentum_twin'] = {'t6/t4': 1e2, 't8/t4': 1e4}
+    res['shift1_over_two_decade_times_pct'] = pct(s1/(2*dec)); res['shift2_over_shift1_pct'] = pct(s2/s1)
+    res['shift1_over_two_thirds_tstar_pct'] = pct(s1/(2*t/3))
+    lam = math.log(100)/s1
+    res['lambda_from_shift_1_per_s_pct'] = pct(lam); res['lambda_from_tstar_1_per_s_pct'] = pct(math.log(1000)/t)
+    res['corr_shift1_tstar'] = float(np.corrcoef(s1, t)[0, 1]); res['corr_shift1_two_decades'] = float(np.corrcoef(s1, 2*dec)[0, 1])
+    res['negative_shifts'] = [int((s1 < 0).sum()), int((s2 < 0).sum())]
+    for k, v in res.items(): print(' ', k, v)
+    json.dump(res, open(OUT + '/chaos.json', 'w'), indent=1)
+
+
+# ------------------------------------------------------------------------------------------------------------- pilot
+def cmd_pilot(units, lo, hi):
+    """A small E1: the random eye kicks lo..hi with the map's twin (theta1 = 1e-4), watched `units` units, angles wrapped."""
+    P = np.load(OUT + '/sample.npz')['eye'][lo:hi]; P1 = P[:, 0].copy(); P2 = P[:, 1].copy()
+    nmax = int(math.ceil(units*UNIT/H)); every = 2400          # one record per 1 s
+    t0 = time.time(); ts, G = pairs(offset(P1, P2, 'th1', 0.0), offset(P1, P2, 'th1', 1e-4), H, nmax, THR, every, 10.0, True)
+    np.savez_compressed(f'{OUT}/pilot_{units:g}_{lo}_{hi}.npz', P1=P1, P2=P2, ts=ts, G=G.astype(np.float32), units=units, rec_dt=every*H)
+    print(f'pilot {lo}..{hi}, {units:g} units: {time.time()-t0:.0f} s; not parted at 0.1:', int((ts[:, 1] < 0).sum()), 'of', hi - lo)
+
+
+def pilot_load():
+    import glob
+    fs = sorted(glob.glob(OUT + '/pilot_*.npz'), key=lambda f: int(f.split('_')[-2]))
+    Z = [np.load(f) for f in fs]
+    return (fs, float(Z[0]['units']), float(Z[0]['rec_dt']), np.vstack([z['ts'] for z in Z]), np.vstack([z['G'] for z in Z]),
+            np.concatenate([z['P1'] for z in Z]), np.concatenate([z['P2'] for z in Z]))
+
+
+def cmd_pilottan(lo, hi):
+    """For the pilot kicks that have not parted at 0.1 by the end of the watch: the same watch again with a twin at
+    theta1 = 1e-7, stopped when its gap has grown 10^4 times. Bounded growth means regular motion (kappa, part A).
+    lo, hi count within the list of not-parted kicks."""
+    fs, units, dt, ts, G, P1, P2 = pilot_load()
+    idx = np.where(ts[:, 1] < 0)[0][lo:hi]
+    nmax = int(math.ceil(units*UNIT/H)); every = 2400
+    t0 = time.time(); tt, Gt = pairs(offset(P1[idx], P2[idx], 'th1', 0.0), offset(P1[idx], P2[idx], 'th1', 1e-7), H, nmax,
+                                     np.array([1e-5, 1e-4, 1e-3]), every, 1e-3, True)
+    np.savez_compressed(f'{OUT}/pilottan_{lo}_{hi}.npz', idx=idx, ts=tt, G=Gt.astype(np.float32), rec_dt=every*H)
+    print(f'pilottan {lo}..{hi} ({idx.size} kicks): {time.time()-t0:.0f} s; growth 10^4 reached by', int((tt[:, 2] >= 0).sum()))
+
+
+def cmd_pilotsum():
+    import glob
+    fs, units, dt, ts, G, P1, P2 = pilot_load()
+    n = ts.shape[0]; t = np.where(ts >= 0, ts*H, np.inf)
+    res = {'n': n, 'units': units, 'files': [os.path.basename(f) for f in fs]}
+    e = np.load(A1_EYE, mmap_mode='r'); a1 = np.array([a1_never(p1, p2, e) for p1, p2 in zip(P1, P2)])
+    res['a1_pixel_never'] = int(a1.sum()); res['pilot_never_at_100'] = int((t[:, 1] > 100*UNIT).sum())
+    res['a1_never_and_pilot_never_at_100'] = int((a1 & (t[:, 1] > 100*UNIT)).sum())
+    print(f'{n} kicks; A1 pixel never: {a1.sum()}; this run not parted at 100 units: {res["pilot_never_at_100"]}; both: {res["a1_never_and_pilot_never_at_100"]}')
+    Tg = [10, 30, 100, 300, 1000, 2000, 3000]; Tg = [T for T in Tg if T <= units]
+    print(' T units | N at thr 0.01, 0.1, 1 (share not parted; +- is the binomial standard error)')
+    res['N'] = {}
+    for T in Tg:
+        row = [float((t[:, j] > T*UNIT).mean()) for j in range(3)]; se = [math.sqrt(x*(1-x)/n) for x in row]
+        res['N'][str(T)] = {'N': row, 'se': se}
+        print(f' {T:6g} | ' + '  '.join(f'{x:.4f} +- {s:.4f}' for x, s in zip(row, se)))
+    for j, th in enumerate(THR):
+        late = np.sort(t[(t[:, j] > 100*UNIT) & np.isfinite(t[:, j]), j])/UNIT
+        res[f'late_partings_units_thr{th:g}'] = [float(v) for v in late]
+        print(f'thr {th:g}: partings later than 100 units: {late.size}; in (100,300], (300,1000], (1000,{units:g}]:',
+              int((late <= 300).sum()), int(((late > 300) & (late <= 1000)).sum()), int((late > 1000).sum()))
+    # the kicks that have not parted at 0.1 by the end: the largest gap of the map's twin, and the verdict of the 1e-7 twin
+    nv = np.where(~np.isfinite(t[:, 1]))[0]; F = G[nv]/1e-4; mx = F.max(1)
+    edges = [0, 10, 30, 100, 300, 1000]
+    res['not_parted'] = {'n': int(nv.size), 'max_growth_of_1e-4_twin_hist_edges': edges,
+                         'max_growth_of_1e-4_twin_hist': [int(((mx >= a) & (mx < b)).sum()) for a, b in zip(edges[:-1], edges[1:])],
+                         'crossed_0.01': int(np.isfinite(t[nv, 0]).sum())}
+    print('not parted at 0.1 by the end:', res['not_parted'])
+    verdict = np.full(n, '', dtype=object); verdict[np.isfinite(t[:, 1])] = 'parted'
+    tf = sorted(glob.glob(OUT + '/pilottan_*.npz'), key=lambda f: int(f.split('_')[-2]))
+    if tf:
+        Zt = [np.load(f) for f in tf]; idx = np.concatenate([z['idx'] for z in Zt]); Gt = np.vstack([z['G'] for z in Zt]); tt = np.vstack([z['ts'] for z in Zt])
+        Ft = Gt/1e-7; w = max(1, int(round(16/dt))); Ev = envelope(Ft, w); k5 = max(1, Ev.shape[1]//10)
+        mxt = Ft.max(1); late = Ev[:, -k5:].max(1)/Ev[:, :k5].max(1)
+        grown = tt[:, 2] >= 0; regular = ~grown & (mxt < 30) & (late < 1.2)
+        verdict[idx[grown]] = 'chaotic'; verdict[idx[regular]] = 'regular'; verdict[idx[~grown & ~regular]] = 'unclear'
+        res['tangent'] = {'n': int(idx.size), 'regular_bounded': int(regular.sum()), 'chaotic_grew_1e4': int(grown.sum()),
+                          'unclear': int((~grown & ~regular).sum()), 'regular_maxF_pct': pct(mxt[regular]), 'regular_late_over_early_pct': pct(late[regular]),
+                          'unclear_maxF': [float(v) for v in np.sort(mxt[~grown & ~regular])], 'unclear_late_over_early': [float(v) for v in late[~grown & ~regular][np.argsort(mxt[~grown & ~regular])]],
+                          'chaotic_time_to_1e4_units_pct': pct(tt[grown, 2]*H/UNIT),
+                          'regular_share_of_all': float(regular.sum()/n), 'regular_share_se': math.sqrt(regular.mean()*idx.size/n*(1 - regular.mean()*idx.size/n)/n)}
+        print('twin at 1e-7 on the not-parted kicks:', res['tangent'])
+        # the 1e-4 twin's largest gap, by verdict
+        mm = dict(zip(nv, mx))
+        for v in ('regular', 'chaotic', 'unclear'):
+            a = np.array([mm[i] for i in idx[[verdict[j] == v for j in idx]]])
+            if a.size: res[f'max_growth_1e-4_twin_{v}_pct'] = pct(a); print(f'   largest growth factor of the 1e-4 twin, {v} ({a.size}):', pct(a), 'max', float(a.max()))
+    en = kick_energy(P1, P2); res['by_energy'] = []
+    print(' kick energy J | kicks | not parted at 100 | at the end | regular | chaotic | unclear')
+    for lo, hi in [(0, 9.8), (9.8, 39.2), (39.2, 80), (80, 160), (160, 400), (400, 2000)]:
+        m = (en >= lo) & (en < hi)
+        row = [lo, hi, int(m.sum()), int((t[m, 1] > 100*UNIT).sum()), int((~np.isfinite(t[m, 1])).sum())] + [int((verdict[m] == v).sum()) for v in ('regular', 'chaotic', 'unclear')]
+        res['by_energy'].append(row); print(f' {lo:6.1f}-{hi:6.1f} | ' + ' | '.join(f'{v:4d}' for v in row[2:]))
+    np.savez(OUT + '/pilot_verdict.npz', P1=P1, P2=P2, t=t, verdict=verdict.astype(str))
+    json.dump(res, open(OUT + '/pilot.json', 'w'), indent=1)
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'nt': cmd_nt()
     elif cmd == 'sample': cmd_sample()
     elif cmd == 'triple': cmd_triple(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), *(sys.argv[6:7]))
     elif cmd == 'growth': cmd_growth(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), *(sys.argv[5:6]))
+    elif cmd == 'kappa': cmd_kappa()
+    elif cmd == 'verify': cmd_verify()
+    elif cmd == 'chaos': cmd_chaos()
+    elif cmd == 'pilot': cmd_pilot(float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))
+    elif cmd == 'pilottan': cmd_pilottan(int(sys.argv[2]), int(sys.argv[3]))
+    elif cmd == 'pilotsum': cmd_pilotsum()
     else: raise SystemExit('unknown command ' + cmd)
