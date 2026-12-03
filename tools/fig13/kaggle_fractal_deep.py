@@ -125,6 +125,7 @@ def bounds(nstep, cps):
 def gpu_run(P1, P2, nstep, h, thr, cps, tag):
     """For kicks (P1, P2): TS (n, K) int32 first-passage steps, GM (n, C) float32 largest gap up to each checkpoint step in cps.
     Returns TS, GM, work (pendulum steps really integrated). Tiles are shared between the GPUs; finished kicks leave the GPU."""
+    assert 1 <= len(thr) <= KMAX and list(thr) == sorted(thr) and len(set(cps)) == len(cps)
     n = P1.size; K = len(thr); Cn = len(cps); TS = np.full((n, K), -1, np.int32); GM = np.zeros((n, Cn), np.float32)
     tile = max(1, min(RUN['tile'], -(-n // NGPU))); tiles = [(a, min(n, a + tile)) for a in range(0, n, tile)]
     lock = threading.Lock(); done = [0]; work = [0]; err = []; bnd = bounds(nstep, cps); thr2 = np.array(thr, np.float64) ** 2
@@ -160,6 +161,7 @@ def gpu_run(P1, P2, nstep, h, thr, cps, tag):
                     f'({w / max(time.time() - t, 1e-9):.3e} pendulum steps a second); {done[0]}/{n} kicks ({100 * done[0] / n:.0f} %)')
         except Exception as e:
             import traceback; err.append(traceback.format_exc())
+            with lock: tiles.clear()
     th = [threading.Thread(target=worker, args=(d,)) for d in range(NGPU)]
     for t in th: t.start()
     for t in th: t.join()
