@@ -47,6 +47,8 @@ heading, figure, picture, canvas, input, link, equation number, paragraph, scrip
 - Rule (notes/history-removal/STATE.md, line 30): commits carry Numa's name, no co-author line or session link. My earlier branch
   commits carry those lines; rewriting them needs Numa's yes, so the plan is a squash merge with a clean message (main never sees them).
 
+- PR #231 (ff153aa, attribution off) merged in too (d674a6a); it touched nothing under public/, so the page tests above still hold.
+
 ## Coordination
 - 3 Dec: message sent to the fractal session (branch, files). Reply: subpage `public/simulations/fig13/fractal-time.html`, title
   provisional; it will not edit the main page itself. Agreed: I merge first and leave the link out; the fractal session adds the
