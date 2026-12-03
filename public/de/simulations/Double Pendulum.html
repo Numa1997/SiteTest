@@ -15,7 +15,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/Double Pendulum.html, commit d4d9596f" />
+    <meta name="translated-from" content="English public/simulations/Double Pendulum.html, commit 41c36e1e" />
   </head>
 <body>
     <header class="sim-top">
@@ -116,6 +116,53 @@
             </aside>
         </div>
 
+        <div class="sim__grid" id="film-grid">
+            <figure class="stage">
+                <div class="stage__canvas" id="film-box" style="--ar: 1 / 1; --ar-m: 1 / 1;">
+                    <video id="film-v" muted loop playsinline preload="auto" aria-label="Überschlagszeit-Film: für jeden Start, wie lange es dauert, bis ein Stab über den höchsten Punkt geht" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: fill; image-rendering: pixelated;"></video>
+                    <canvas id="film-mark" aria-hidden="true"></canvas>
+                </div>
+                <figcaption class="stage__cap">
+                    <span><b>Fig. 2b</b> · wo das Pendel überschlägt, gefilmt entlang einer Kurve durch seine Parameter · einmal auf Kaggle berechnet, <span class="tx">\(\theta_1\)</span> nach rechts, <span class="tx">\(\theta_2\)</span> nach oben, beide −180° … 180°</span>
+                    <span id="film-cap">…</span>
+                </figcaption>
+                <p class="stage__cap" id="film-pin" hidden></p>
+            </figure>
+
+            <aside class="panel" aria-label="Filmsteuerung">
+                <div class="panel__group">
+                    <p class="panel__label">Film entlang einer Kurve</p>
+                    <select class="sel" id="film-curve" aria-label="Kurve durch den Parameterraum">
+                        <option value="mass">Sand rieselt in die untere Masse</option>
+                        <option value="length">Der untere Stab wächst</option>
+                        <option value="ring">Einmal rund um die Massen-Längen-Ebene</option>
+                        <option value="push">Jede Richtung eines Anstoßes</option>
+                        <option value="octave">Die beiden Töne bleiben eine Oktave auseinander</option>
+                    </select>
+                    <div class="curve__plot"><canvas id="film-plane" aria-label="Die Kurve in ihrer Parameterebene, mit dem Punkt des gezeigten Bildes" style="position: absolute; inset: 0; width: 100%; height: 100%;"></canvas></div>
+                    <div class="actions">
+                        <button type="button" class="btn" id="film-play">Pause</button>
+                        <button type="button" class="btn btn--ghost" id="film-swing" disabled>Diesen Start schwingen lassen</button>
+                    </div>
+                    <label class="ctl">
+                        <span class="ctl__row"><span>Punkt auf der Kurve</span><output id="film-f-out" for="film-f"></output></span>
+                        <input type="range" id="film-f" min="0" max="239" step="1" value="0">
+                    </label>
+                    <label class="switch"><span>Einen Start ablesen · Klick heftet an</span><input type="checkbox" id="film-read"></label>
+                </div>
+                <dl class="readouts">
+                    <div class="wide"><dt>Parameter an diesem Punkt</dt><dd id="film-r-m">—</dd></div>
+                    <div><dt>Gespeicherter erster Überschlag</dt><dd id="film-r-k">—</dd></div>
+                    <div><dt>RK4 der Seite jetzt</dt><dd id="film-r-live" class="is-accent">—</dd></div>
+                </dl>
+                <ul class="legend">
+                    <li><canvas id="film-bar" style="width: 120px; height: 10px;" aria-hidden="true"></canvas>erster Überschlag 0,05 s … 10 s (log.)</li>
+                    <li><span class="sw sw--dot" style="background: rgb(16, 20, 26);"></span>kein Überschlag in 10 s</li>
+                </ul>
+                <details class="curve__why"><summary>Was gespeichert und was gezeichnet ist</summary><p>Das Pendel hat mehr Parameter, als ein Bild Achsen hat. Jedes Pixel ist ein Start: θ₁ nach rechts, θ₂ nach oben, jedes halbe Grad. Die übrigen Parameter (das Massenverhältnis, das Längenverhältnis, die beiden Anfangswinkelgeschwindigkeiten) sind durch eine Kurve verbunden, oben in ihrer eigenen Ebene gezeichnet; der Film ist die Reise entlang dieser Kurve. An jedem von 240 Punkten der Kurve hat Kaggle alle 518 400 Starts mit dem eigenen Verfahren dieser Seite (RK4, h = 1/600 s, 64 Bit) 10 s lang gerechnet und den Schritt gespeichert, bei dem ein Stab zum ersten Mal über den höchsten Punkt ging. Der Film zeigt diese Karten als Farbe; er ist ein H.264-Video, seine Farben weichen also leicht von den gespeicherten Werten ab, und das Modell hat diese Abweichung gemessen. Der Film wird gestreamt und nicht per Fingerabdruck geprüft; jede Karte, die Sie ablesen, wird vor der Verwendung per SHA-256 geprüft. „Einen Start ablesen“ heftet einen Start auf ganzen Grad an, rechnet ihn hier mit dem eigenen Code der Seite nach und vergleicht; „Diesen Start schwingen lassen“ übergibt seine genauen Werte an die Live-Simulation oben (die Schieberegler zeigen dann die nächste Stufe).</p></details>
+            </aside>
+        </div>
+
         <article class="paper" id="paper" aria-labelledby="paper-title">
             <header class="paper__head">
                 <p class="paper__kicker">Skript · Abb. 2 · klassische Mechanik</p>
@@ -135,7 +182,8 @@
                         <li><a href="#p-chaos"><span>6</span>Chaos</a></li>
                         <li><a href="#p-rk4"><span>7</span>Schritt für Schritt gelöst</a></li>
                         <li><a href="#p-screen"><span>8</span>Von Metern zu Pixeln</a></li>
-                        <li><a href="#p-limits"><span>9</span>Was das Modell weglässt</a></li>
+                        <li><a href="#p-films"><span>9</span>Wo es überschlägt: Filme entlang von Kurven</a></li>
+                        <li><a href="#p-limits"><span>10</span>Was das Modell weglässt</a></li>
                     </ol>
                 </nav>
                 <div class="paper__body">
@@ -410,8 +458,23 @@
                         <p>Die weinrote Spur der unteren Kugel wird auf einer eigenen durchsichtigen Ebene gezeichnet, mit einem kurzen Segment pro RK4-Schritt, und bei jedem Bild um den Faktor \((1-0.008)^{60\,\Delta t}\) abgedunkelt, wobei \(\Delta t\) die reale Zeit seit dem letzten Bild ist. Im Prinzip halbiert sich ihre Helligkeit alle \(\ln 2/(60\,|\ln 0.992|)\approx 1.4\ \mathrm{s}\). Der Bildschirm speichert die Transparenz jedoch nur in ganzen Schritten von 1/255, und die winzigen Abdunkelungsschritte werden weggerundet. Auf einem Bildschirm mit sechzig Bildern pro Sekunde fällt die Spur in etwa 1.6 s auf die Hälfte und hört dann bei etwa einem Viertel ihrer Stärke auf zu verblassen, sodass überall dort, wo Kugel 2 war, ein blasser Schleier bleibt, bis <em>Spur löschen</em> oder ein Neustart erfolgt; auf schnelleren Bildschirmen hört das Verblassen früher auf. Kugel 1 wird mit einem Radius von 8 Bildschirmpixeln gezeichnet. Kugel 2 hat den Radius \(8(m_2/m_1)^{1/3}\) Bildschirmpixel, wie bei zwei Kugeln aus demselben Material, deren Masse mit der dritten Potenz des Radius wächst; er wird zwischen 4 und 17 Pixeln gehalten.</p>
                     </section>
 
+                    <section class="psec" id="p-films">
+                        <h3><span class="psec__n">09</span>Wo es überschlägt: Filme entlang von Kurven</h3>
+                        <p class="psec__lead">Ein Kind auf der Schaukel stellt zuerst eine Frage: Komme ich über den höchsten Punkt? Beim Doppelpendel hängt die Antwort davon ab, wo man loslässt, und sie ändert sich von einem Grad zum nächsten. Fig. 2b unter der Live-Abbildung zeigt die Antwort für eine halbe Million Starts auf einmal, und wie sie sich ändert, wenn sich das Pendel selbst ändert.</p>
+                        <p>Abschnitt 6 hat gezeigt, warum die Live-Abbildung nicht durch gespeicherte Läufe ersetzt werden kann. Zwei Starts im Abstand \(d_0\) entfernen sich wie \(d_0\,e^{\lambda t}\) mit \(\lambda \approx 1.4\ \mathrm{s^{-1}}\); nach 20 s ist der Abstand um \(e^{28}\approx 10^{12}\) gewachsen: Kein Lauf zwischen zwei gespeicherten lässt sich aus ihnen gewinnen, und die Schieberegler erreichen etwa \(8\times 10^{12}\) verschiedene Starts. Bei einer Welle ist es anders. Ihre Gleichung ist linear, Lösungen addieren sich, und ein gespeicherter Ring dient jeder Quelle; hier hat jeder Start seine eigene Geschichte. Deshalb behält die Seite ihre Live-Rechnung, und vorab berechnet wird etwas, das der Browser nie in einem Bild schaffen könnte: eine Karte über die Starts.</p>
+                        <p>Man halte das Pendel fest und lasse es bei \((\theta_1, \theta_2)\) aus der Ruhe los. Man verfolge es 10 s lang mit genau dem Verfahren aus Abschnitt 7 und notiere den ersten Augenblick, in dem ein Stab über den höchsten Punkt geht, \(|\theta_1| > \pi\) oder \(|\theta_2| > \pi\). Das macht man für jeden Start auf einem Gitter von einem halben Grad, \(720 \times 720 = 518\,400\) Pendel, und färbt jeden Punkt nach dieser Zeit: hell für einen frühen Überschlag, dunkles Weinrot für einen späten, Blauschwarz für keinen innerhalb von 10 s. Dieses Bild ist ein Einzelbild von Fig. 2b.</p>
+                        <p>Ein Teil des Bildes ist allein durch die Energie entschieden. Aus der Ruhe losgelassen hat das Pendel \(E = V(\theta_1, \theta_2)\), und um einen Stab über den höchsten Punkt zu bringen, muss es eine Lage erreichen, in der dieser Stab bei \(\pi\) steht. Die niedrigsten solchen Lagen ergeben zwei Schwellen,</p>
+                        \[ V_1^{*} = (m_1+m_2)\,g\,l_1 - m_2\,g\,l_2, \qquad V_2^{*} = -(m_1+m_2)\,g\,l_1 + m_2\,g\,l_2 , \tag{14} \]
+                        <p>für den oberen und den unteren Stab. Ein Start mit \(E < \min(V_1^{*}, V_2^{*})\) kann nie überschlagen: Das ist die glatte dunkle Insel in der Mitte jedes Bildes. Außerhalb erlaubt die Energie einen Überschlag, erzwingt ihn aber nicht, und dort ist die Grenze zwischen früh, spät und nie in immer feinere Fäden zerrissen, das Bild des Chaos aus Abschnitt 6.</p>
+                        <p>Das Pendel hat mehr Parameter, als ein Bild Achsen hat: das Massenverhältnis, das Längenverhältnis und die beiden Anfangswinkelgeschwindigkeiten. Ein Film verbindet sie durch eine Kurve durch diesen Raum, eine Vorschrift \(p(u)\), \(0 \le u \le 1\), und zeigt die Karte an 240 Punkten entlang der Kurve. Bei zwei Parametern ist die Kurve ein Weg in einer Ebene, neben dem Film gezeichnet, mit einem Punkt beim gezeigten Bild; bei vier ist sie immer noch ein Weg und beschreibt eine bestimmte Beziehung zwischen allen vieren. Fünf Kurven werden gefilmt: die untere Masse wächst von einem Zehntel auf das Zehnfache der oberen (Sand rieselt hinein); der untere Stab wächst von einem Fünftel auf das Fünffache; eine geschlossene Schleife rund um die ganze Massen-Längen-Ebene; jede Richtung eines Anfangsstoßes von 5 rad/s; und die Kurve, auf der die beiden Töne der kleinen Schwingungen aus Abschnitt 5 genau eine Oktave auseinander bleiben.</p>
+                        <p>★ Die Oktavkurve. Man linearisiere um die Lage, in der beide Stäbe hängen, wie in Abschnitt 5, mit \(x = \Omega^2 l_1/g\), \(\lambda = l_2/l_1\) und \(\mu = m_2/m_1\). Die Bedingung \(\det(K - \Omega^2 M) = 0\) wird zu \(\lambda x^2 - (1+\mu)(1+\lambda)\,x + (1+\mu) = 0\), deren beide Wurzeln \((x_+ + x_-)^2/(x_+ x_-) = (1+\mu)(1+\lambda)^2/\lambda\) erfüllen. Ein Frequenzverhältnis von 2 heißt \(x_+/x_- = 4\), wofür die linke Seite \(25/4\) ist, also</p>
+                        \[ \frac{m_2}{m_1} = \frac{25}{4}\,\frac{\lambda}{(1+\lambda)^2} - 1 , \qquad 0.295 \le \lambda \le 3.387 . \tag{15} \]
+                        <p>Für gleiche Massen und Stäbe ergibt dieselbe Rechnung \(x_+/x_- = 3+2\sqrt2\), ein Verhältnis \(1+\sqrt2 = 2.414\), den Wert aus Abschnitt 5; das ist eine Probe der Formel.</p>
+                        <p>Jeder Film wird einmal auf der Grafikkarte von Kaggle berechnet: \(240 \times 518\,400\) Pendel mit je 6000 RK4-Schritten, etwa \(7.5\times 10^{11}\) Schritte, die etwa 8000 s pro Film dauerten. Bevor ein Film gespeichert wird, prüft sich das Modell selbst: Kein Start unterhalb der Schwellen (14) hat überschlagen; die Karte bleibt gleich bei \(\theta \to -\theta\) (mit \(\omega \to -\omega\)); 48 zufällige Starts ergeben genau denselben Schritt, wenn eine schlichte Kopie des RK4 dieser Seite sie nachrechnet; und dieselbe Karte mit halbem Schritt stimmt auf jedem achten Pixel überein. Der Film selbst ist ein komprimiertes Video, seine Farben weichen also leicht von den gespeicherten Werten ab; die gespeicherten Werte werden aus den Karten gelesen, nie aus dem Bild. Schalten Sie „Einen Start ablesen“ ein und klicken Sie auf einen Punkt: Die Seite zeigt den gespeicherten Schritt, rechnet denselben Start in Ihrem Browser mit ihrem eigenen Code nach und vergleicht das Pixel des Films mit der Farbe des gespeicherten Werts. „Diesen Start schwingen lassen“ übergibt diesen Start an das Live-Pendel oben.</p>
+                    </section>
+
                     <section class="psec" id="p-limits">
-                        <h3><span class="psec__n">09</span>Was das Modell weglässt</h3>
+                        <h3><span class="psec__n">10</span>Was das Modell weglässt</h3>
                         <p>Echte Stäbe haben Masse und verteilen sie über ihre Länge. Ein Doppelpendel aus zwei massiven Stäben gehorcht Gleichungen derselben Art wie unsere, mit anderen Zahlen vor den Termen, weil jeder Stab dann sein eigenes Trägheitsmoment um den Drehpunkt hat. Echte Gelenke und die Luft nehmen bei jeder Schwingung auch ein wenig Energie weg. Ein echtes Doppelpendel wird daher langsamer, sein Taumeln beruhigt sich zu kleinen regelmäßigen Schwingungen, und diese klingen ab; das Modell behält ohne Reibung seine Energie für immer. Im Modell dürfen die Kugeln außerdem einander und den Drehpunkt durchdringen, wo echte Stäbe zusammenstoßen würden.</p>
                         <p>Die letzte Einschränkung liegt beim Rechner, nicht beim Modell. Nach etwa fünfzehn bis zwanzig Ljapunow-Zeiten (\(1/\lambda \approx 0.7\ \mathrm{s}\) je; 10 bis 14 s beim Standardstart) ist der berechnete Weg nicht mehr der genaue Weg von diesem Start. Verglichen mit einer Rechnung mit achtmal kleineren Schritten weicht der Weg der Seite nach 10.9 s um einen Millimeter ab und nach 14.3 s um 10 cm. Er bleibt ein getreues Beispiel dafür, wie sich das Pendel bewegen kann, nur nicht der Weg, den dieser Start erzeugen würde. Mittelwerte über viele Schwingungen sind meist robust, verdienen aber trotzdem eine Prüfung: Halbieren Sie den Schritt, verlängern Sie den Lauf und prüfen Sie, ob sie gleich bleiben.</p>
                         <div class="pbox pbox--ex">
@@ -913,12 +976,15 @@
             Sim.data.check[name] = function () { return twinPositionCheck(i); };
             Sim.data.drawn[name] = function () { return twinPixel(i < 2 ? 1 : 2); };
         });
+        window.__dpLive = { flipStep: function (a, b, q, kmax) { var keep = [m2, l2], s = [a, b, q.w1, q.w2], k, r = 65535; m2 = q.m2; l2 = q.l2; for (k = 1; k <= kmax; k++) { s = rk4(s, H); if (!(isFinite(s[0]) && isFinite(s[1]) && isFinite(s[2]) && isFinite(s[3]))) { r = 65534; break; } if (Math.abs(s[0]) > Math.PI || Math.abs(s[1]) > Math.PI) { r = k; break; } } m2 = keep[0]; l2 = keep[1]; return r; },
+            swing: function (d1, d2, q) { mass.set(q.ln_m); len.set(q.ln_l); th1.set(d1); th2.set(d2); w1.set(q.w1); w2.set(q.w2); restart(); m2 = q.m2; l2 = q.l2; state = [d1 * Math.PI / 180, d2 * Math.PI / 180, q.w1, q.w2]; twin = twinBox.checked ? [state[0] + EPS, state[1], state[2], state[3]] : null; E0 = energy(state); ds.set('m2', m2); ds.set('l2', l2); ds.set('E0', E0); ds.set('th1_0', state[0]); ds.set('th2_0', state[1]); ds.set('w1_0', state[2]); ds.set('w2_0', state[3]); layout(); clearTrail(); clk.set(true); } };
         restart();
         resize();
         diagnostics(0);
         Sim.onResize(stage, resize);
     })();
     </script>
+    <script src="../../scripts/simdata.js"></script><script src="../../scripts/dp-film.js"></script>
     <script src="../../scripts/datalog.js"></script>
 </body>
 </html>

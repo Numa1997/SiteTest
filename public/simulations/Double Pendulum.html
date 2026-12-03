@@ -113,6 +113,53 @@
             </aside>
         </div>
 
+        <div class="sim__grid" id="film-grid">
+            <figure class="stage">
+                <div class="stage__canvas" id="film-box" style="--ar: 1 / 1; --ar-m: 1 / 1;">
+                    <video id="film-v" muted loop playsinline preload="auto" aria-label="Flip-time film: for every start, how long until a rod passes over the top" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: fill; image-rendering: pixelated;"></video>
+                    <canvas id="film-mark" aria-hidden="true"></canvas>
+                </div>
+                <figcaption class="stage__cap">
+                    <span><b>Fig. 2b</b> · where the pendulum flips, filmed along a curve through its parameters · computed once on Kaggle, <span class="tx">\(\theta_1\)</span> across, <span class="tx">\(\theta_2\)</span> up, both −180° … 180°</span>
+                    <span id="film-cap">…</span>
+                </figcaption>
+                <p class="stage__cap" id="film-pin" hidden></p>
+            </figure>
+
+            <aside class="panel" aria-label="Film controls">
+                <div class="panel__group">
+                    <p class="panel__label">Film along a curve</p>
+                    <select class="sel" id="film-curve" aria-label="Curve through the parameter space">
+                        <option value="mass">Sand pours into the lower bob</option>
+                        <option value="length">The lower rod grows</option>
+                        <option value="ring">Once round the mass–length plane</option>
+                        <option value="push">Every direction of a push</option>
+                        <option value="octave">The two tones stay an octave apart</option>
+                    </select>
+                    <div class="curve__plot"><canvas id="film-plane" aria-label="The curve in its parameter plane, with the point of the frame shown" style="position: absolute; inset: 0; width: 100%; height: 100%;"></canvas></div>
+                    <div class="actions">
+                        <button type="button" class="btn" id="film-play">Pause</button>
+                        <button type="button" class="btn btn--ghost" id="film-swing" disabled>Swing this start</button>
+                    </div>
+                    <label class="ctl">
+                        <span class="ctl__row"><span>Point on the curve</span><output id="film-f-out" for="film-f"></output></span>
+                        <input type="range" id="film-f" min="0" max="239" step="1" value="0">
+                    </label>
+                    <label class="switch"><span>Read a start · click to pin</span><input type="checkbox" id="film-read"></label>
+                </div>
+                <dl class="readouts">
+                    <div class="wide"><dt>Parameters at this point</dt><dd id="film-r-m">—</dd></div>
+                    <div><dt>Stored first flip</dt><dd id="film-r-k">—</dd></div>
+                    <div><dt>Page’s RK4 now</dt><dd id="film-r-live" class="is-accent">—</dd></div>
+                </dl>
+                <ul class="legend">
+                    <li><canvas id="film-bar" style="width: 120px; height: 10px;" aria-hidden="true"></canvas>first flip 0.05 s … 10 s (log)</li>
+                    <li><span class="sw sw--dot" style="background: rgb(16, 20, 26);"></span>no flip in 10 s</li>
+                </ul>
+                <details class="curve__why"><summary>What is stored and what is drawn</summary><p>The pendulum has more parameters than a picture has axes. Each pixel is one start: θ₁ across, θ₂ up, every half degree. The other parameters (the mass ratio, the length ratio, the two starting angular velocities) are tied together by one curve, drawn above in its own plane; the film is the trip along it. At each of 240 points of the curve Kaggle ran all 518 400 starts with this page’s own method (RK4, h = 1/600 s, 64-bit) for 10 s and stored the step at which a rod first passed over the top. The film shows those maps as colour; it is an H.264 video, so its colours differ slightly from the stored values, and the model measured that gap. The film is streamed, not checked by fingerprint; every map you read is checked by SHA-256 before it is used. Read a start pins a whole-degree start, runs it again here with the page’s own code, and compares; Swing this start hands its exact values to the live simulation above (the sliders then show the nearest step).</p></details>
+            </aside>
+        </div>
+
         <article class="paper" id="paper" aria-labelledby="paper-title">
             <header class="paper__head">
                 <p class="paper__kicker">Lecture note · Fig. 2 · classical mechanics</p>
@@ -132,7 +179,8 @@
                         <li><a href="#p-chaos"><span>6</span>Chaos</a></li>
                         <li><a href="#p-rk4"><span>7</span>Solving it step by step</a></li>
                         <li><a href="#p-screen"><span>8</span>From metres to pixels</a></li>
-                        <li><a href="#p-limits"><span>9</span>What the model leaves out</a></li>
+                        <li><a href="#p-films"><span>9</span>Where it flips: films along curves</a></li>
+                        <li><a href="#p-limits"><span>10</span>What the model leaves out</a></li>
                     </ol>
                 </nav>
                 <div class="paper__body">
@@ -418,8 +466,23 @@
                         <p>The burgundy trail of the lower ball is drawn on its own transparent layer, one short segment per RK4 step, and dimmed every picture by the factor \((1-0.008)^{60\,\Delta t}\), where \(\Delta t\) is the real time since the last picture. In principle its brightness halves every \(\ln 2/(60\,|\ln 0.992|)\approx 1.4\ \mathrm{s}\). The screen, though, stores transparency in whole steps of 1/255, and the tiny dimming steps get rounded away. On a screen drawing sixty pictures a second, the trail falls to half in about 1.6 s and then stops fading at about a quarter of its strength, leaving a faint haze wherever ball 2 has been until <em>Clear trail</em> or a restart; on faster screens it stops fading sooner. Ball 1 is drawn with a radius of 8 screen pixels. Ball 2 has radius \(8(m_2/m_1)^{1/3}\) screen pixels, as for two balls of the same material, whose mass grows with the cube of the radius; it is kept between 4 and 17 pixels.</p>
                     </section>
 
+                    <section class="psec" id="p-films">
+                        <h3><span class="psec__n">09</span>Where it flips: films along curves</h3>
+                        <p class="psec__lead">A child on a swing asks one question before anything else: will I go over the top? For the double pendulum the answer depends on where you let go, and it changes from one degree to the next. Fig. 2b, under the live figure, shows the answer for half a million starts at once, and how it changes when the pendulum itself changes.</p>
+                        <p>Section 6 showed why the live figure cannot be replaced by stored runs. Two starts \(d_0\) apart separate as \(d_0\,e^{\lambda t}\) with \(\lambda \approx 1.4\ \mathrm{s^{-1}}\), so after 20 s the gap has grown by \(e^{28}\approx 10^{12}\): no run between two stored ones can be made from them, and the sliders reach about \(8\times 10^{12}\) different starts. A wave is different. Its equation is linear, solutions add, and one stored ring serves every source; here each start is its own history. So the page keeps its live computation, and what is computed in advance is something the browser could never do in a frame: a map over the starts.</p>
+                        <p>Fix the pendulum and let it go from rest at \((\theta_1, \theta_2)\). Follow it for 10 s with exactly the method of section 7 and note the first moment one rod passes over the top, \(|\theta_1| > \pi\) or \(|\theta_2| > \pi\). Do that for every start on a grid of half a degree, \(720 \times 720 = 518\,400\) pendulums, and colour each point by that time: light for an early flip, dark wine for a late one, blue-black for none within 10 s. That picture is one frame of Fig. 2b.</p>
+                        <p>Part of the picture is decided by energy alone. Released from rest, the pendulum has \(E = V(\theta_1, \theta_2)\), and to put a rod over the top it must reach a configuration with that rod at \(\pi\). The lowest such configurations give two thresholds,</p>
+                        \[ V_1^{*} = (m_1+m_2)\,g\,l_1 - m_2\,g\,l_2, \qquad V_2^{*} = -(m_1+m_2)\,g\,l_1 + m_2\,g\,l_2 , \tag{14} \]
+                        <p>for the upper and the lower rod. A start with \(E < \min(V_1^{*}, V_2^{*})\) can never flip: that is the smooth dark island in the middle of every frame. Outside it energy allows a flip but does not force one, and there the boundary between early, late and never is torn into ever finer filaments, the picture of the chaos of section 6.</p>
+                        <p>The pendulum has more parameters than a picture has axes: the mass ratio, the length ratio and the two starting angular velocities. A film ties them together by one curve through that space, a rule \(p(u)\), \(0 \le u \le 1\), and shows the map at 240 points along it. With two parameters the curve is a path in a plane, drawn beside the film with a dot at the frame shown; with four it is still one path, and it describes one particular relationship between all of them. Five curves are filmed: the lower mass growing from a tenth to ten times the upper (sand pouring in); the lower rod growing from a fifth to five times; a closed loop round the whole mass–length plane; every direction of a starting push of 5 rad/s; and the curve on which the two small-swing tones of section 5 stay exactly an octave apart.</p>
+                        <p>★ The octave curve. Linearise about both rods hanging, as in section 5, with \(x = \Omega^2 l_1/g\), \(\lambda = l_2/l_1\) and \(\mu = m_2/m_1\). The condition \(\det(K - \Omega^2 M) = 0\) becomes \(\lambda x^2 - (1+\mu)(1+\lambda)\,x + (1+\mu) = 0\), whose two roots satisfy \((x_+ + x_-)^2/(x_+ x_-) = (1+\mu)(1+\lambda)^2/\lambda\). A frequency ratio of 2 means \(x_+/x_- = 4\), for which the left side is \(25/4\), so</p>
+                        \[ \frac{m_2}{m_1} = \frac{25}{4}\,\frac{\lambda}{(1+\lambda)^2} - 1 , \qquad 0.295 \le \lambda \le 3.387 . \tag{15} \]
+                        <p>For equal masses and rods the same algebra gives \(x_+/x_- = 3+2\sqrt2\), a ratio \(1+\sqrt2 = 2.414\), the value of section 5, which is a check on the formula.</p>
+                        <p>Each film is computed once on Kaggle's graphics card: \(240 \times 518\,400\) pendulums of 6000 RK4 steps each, about \(7.5\times 10^{11}\) steps, which took about 8000 s per film. Before a film is stored the model checks itself: no start below the thresholds (14) flipped; the map is unchanged when \(\theta \to -\theta\) (with \(\omega \to -\omega\)); 48 random starts give exactly the same step when run again by a plain copy of this page's RK4; and the same map at half the step agrees on every eighth pixel. The film itself is a compressed video, so its colours differ slightly from the stored values; the stored values are read from the maps, never from the picture. Switch on Read a start and click a point: the page shows the stored step, runs the same start again in your browser with its own code, and compares the film's pixel with the colour of the stored value. Swing this start hands that start to the live pendulum above.</p>
+                    </section>
+
                     <section class="psec" id="p-limits">
-                        <h3><span class="psec__n">09</span>What the model leaves out</h3>
+                        <h3><span class="psec__n">10</span>What the model leaves out</h3>
                         <p>Real rods have mass and spread it along their length. A double pendulum made of two solid bars obeys equations of the same kind as ours, with different numbers in front of the terms, because each bar then has its own moment of inertia about its pivot. Real joints and air also take a little energy on every swing. A real double pendulum therefore slows down, its tumbling calms into small regular swings, and these die away; the model, without friction, keeps its energy for ever. In the model the balls may also pass through each other and through the pivot, where real rods would collide.</p>
                         <p>The last limitation is the computer's, not the model's. After some fifteen to twenty Lyapunov times (\(1/\lambda \approx 0.7\ \mathrm{s}\) each; 10 to 14 s for the default start), the computed path is no longer the exact path from that start: tested against a computation with steps eight times smaller, the page's path is off by a millimetre after 10.9 s and by 10 cm after 14.3 s. It remains a faithful example of how the pendulum can move, just not the one that start would produce. Averages over many swings are usually robust, but they deserve a check too: halve the step, lengthen the run, and see that they stay.</p>
                         <div class="pbox pbox--ex">
@@ -921,12 +984,15 @@
             Sim.data.check[name] = function () { return twinPositionCheck(i); };
             Sim.data.drawn[name] = function () { return twinPixel(i < 2 ? 1 : 2); };
         });
+        window.__dpLive = { flipStep: function (a, b, q, kmax) { var keep = [m2, l2], s = [a, b, q.w1, q.w2], k, r = 65535; m2 = q.m2; l2 = q.l2; for (k = 1; k <= kmax; k++) { s = rk4(s, H); if (!(isFinite(s[0]) && isFinite(s[1]) && isFinite(s[2]) && isFinite(s[3]))) { r = 65534; break; } if (Math.abs(s[0]) > Math.PI || Math.abs(s[1]) > Math.PI) { r = k; break; } } m2 = keep[0]; l2 = keep[1]; return r; },
+            swing: function (d1, d2, q) { mass.set(q.ln_m); len.set(q.ln_l); th1.set(d1); th2.set(d2); w1.set(q.w1); w2.set(q.w2); restart(); m2 = q.m2; l2 = q.l2; state = [d1 * Math.PI / 180, d2 * Math.PI / 180, q.w1, q.w2]; twin = twinBox.checked ? [state[0] + EPS, state[1], state[2], state[3]] : null; E0 = energy(state); ds.set('m2', m2); ds.set('l2', l2); ds.set('E0', E0); ds.set('th1_0', state[0]); ds.set('th2_0', state[1]); ds.set('w1_0', state[2]); ds.set('w2_0', state[3]); layout(); clearTrail(); clk.set(true); } };
         restart();
         resize();
         diagnostics(0);
         Sim.onResize(stage, resize);
     })();
     </script>
+    <script src="../scripts/simdata.js"></script><script src="../scripts/dp-film.js"></script>
     <script src="../scripts/datalog.js"></script>
 </body>
 </html>
