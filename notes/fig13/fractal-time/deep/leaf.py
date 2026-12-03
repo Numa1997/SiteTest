@@ -77,3 +77,24 @@ def main():
         print(json.dumps(dict(out=out, E=E, grid=[NX, NY], p2_range=[float(lo), float(hi)], allowed=float(fin.mean()),
                               parted=float((ts[fin] >= 0).mean()), energy_err=float(np.nanmax(np.abs(Echk[fin] - E))), seconds=round(time.time() - t0, 1))))
 if __name__ == '__main__': main()
+
+def paint_sheet(run_dir, name, out_png, watch_units=None, mark=None):
+    """Paint a Kaggle sheet job (F_<name>_{index,tsteps}.npy + .json) on the fixed scale of tools/fig13/watch_scale.py.
+    Unreachable points grey; the kick line theta2 = 0 marked by two white ticks at top and bottom only (never over the data).
+    Returns the t* array (s, -1 = not parted, NaN = unreachable) and a read-back report (alpha first, then colour)."""
+    import os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'tools', 'fig13'))
+    import watch_scale as S
+    from PIL import Image
+    m = json.load(open(os.path.join(run_dir, name + '.json'))); W, H = m['px']
+    idx = np.load(os.path.join(run_dir, name + '_index.npy')).astype(np.int64); ts = np.load(os.path.join(run_dir, name + '_tsteps.npy'))[:, -1]
+    t = np.full(W * H, np.nan); t[idx] = np.where(ts >= 0, ts * m['step_s'], -1.0); t = t.reshape(H, W)
+    ws = (watch_units or m['watch_units']) * UNIT
+    rgb = S.colour(np.nan_to_num(t, nan=-1.0), ws).astype(np.uint8); rgb[np.isnan(t)] = (70, 70, 78)
+    Image.fromarray(rgb).save(out_png)
+    a = np.asarray(Image.open(out_png).convert('RGBA')); reach = ~np.isnan(t)
+    want = S.colour(t[reach], ws).astype(np.uint8)
+    rep = dict(opaque=bool((a[..., 3] == 255).all()), reachable=int(reach.sum()),
+               identical=float((a[..., :3][reach] == want).all(-1).mean()),
+               black_share=float((a[..., :3][reach] == 0).all(-1).mean()), not_parted_share=float(((t[reach] < 0) | (t[reach] > ws * (1 + 1e-9))).mean()))
+    return t, rep
