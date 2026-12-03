@@ -36,7 +36,17 @@ UNIT = math.sqrt(1/9.8)                      # 0.319438 s
 S = '/tmp/claude-0/-home-user-SiteTest/2a9bceac-491c-530e-9668-74fe2402bb3b/scratchpad'
 OUT = S + '/deep/longwatch'
 REPO = os.path.dirname(os.path.abspath(__file__))
-CPU_EYE = REPO + '/../cpu-run-2dec/data/eye_tstar_s.npz'
+def _r2_eye(path):
+    """The CPU run's eye now lives in R2 (cpu-run-2dec/r2-index.json); fetch it once to this path and check its SHA-256."""
+    import os, hashlib, json, urllib.request
+    if os.path.exists(path): return path
+    idx = json.load(open(os.path.join(os.path.dirname(path), '..', 'r2-index.json')))
+    row = [r for r in idx['files'] if r['file'] == 'data/eye_tstar_s.npz'][0]; os.makedirs(os.path.dirname(path), exist_ok=True)
+    req = urllib.request.Request('https://phyeinusul.com' + row['url'], headers={'User-Agent': 'Mozilla/5.0 (fig13 notes)'})  # Cloudflare refuses Python's default agent
+    open(path, 'wb').write(urllib.request.urlopen(req, timeout=300).read())
+    assert hashlib.sha256(open(path, 'rb').read()).hexdigest() == row['sha256'], 'R2 copy does not match the index'
+    return path
+CPU_EYE = _r2_eye(REPO + '/../cpu-run-2dec/data/eye_tstar_s.npz')
 A1_EYE = S + '/kA1/eye_tstar.npy'
 THR = np.array([0.01, 0.1, 1.0])
 PI = math.pi; TWO_PI = 2*math.pi

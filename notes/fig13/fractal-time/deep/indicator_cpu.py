@@ -40,7 +40,17 @@ NTHREADS = 3
 SCRATCH = '/tmp/claude-0/-home-user-SiteTest/2a9bceac-491c-530e-9668-74fe2402bb3b/scratchpad/deep'
 OUT = os.path.join(SCRATCH, 'indicator')
 LINE_FILE = os.path.join(SCRATCH, 'cut_z4_h1.npz')
-EYE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cpu-run-2dec', 'data', 'eye_tstar_s.npz')
+def _r2_eye(path):
+    """The CPU run's eye now lives in R2 (cpu-run-2dec/r2-index.json); fetch it once to this path and check its SHA-256."""
+    import os, hashlib, json, urllib.request
+    if os.path.exists(path): return path
+    idx = json.load(open(os.path.join(os.path.dirname(path), '..', 'r2-index.json')))
+    row = [r for r in idx['files'] if r['file'] == 'data/eye_tstar_s.npz'][0]; os.makedirs(os.path.dirname(path), exist_ok=True)
+    req = urllib.request.Request('https://phyeinusul.com' + row['url'], headers={'User-Agent': 'Mozilla/5.0 (fig13 notes)'})  # Cloudflare refuses Python's default agent
+    open(path, 'wb').write(urllib.request.urlopen(req, timeout=300).read())
+    assert hashlib.sha256(open(path, 'rb').read()).hexdigest() == row['sha256'], 'R2 copy does not match the index'
+    return path
+EYE_FILE = _r2_eye(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cpu-run-2dec', 'data', 'eye_tstar_s.npz'))
 EYE_W, EYE_H, EYE_NX, EYE_NY = 28.8, 16.2, 480, 270  # the CPU eye: window in kg m^2/s and its grid
 BLUE, ORANGE, AQUA, INK, GREY = '#257de0', '#f47230', '#00b894', '#191919', '#8a8a8a'
 

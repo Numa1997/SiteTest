@@ -6,6 +6,12 @@ uses the same pendulum, kick, twin, step, threshold and watch as the Kaggle runs
 resolution: 480 × 270 kicks per picture. It covers three windows, and one of them (`edge1`) is a window that A1 and A2 do not
 have: it was chosen automatically to sit on the border.
 
+## Where the data and the film are (since 3 December 2026)
+
+The three `.npz` arrays and the MP4 are no longer in the repository. They are in Cloudflare R2, bucket `phyein-usul-runs`, under
+`data/fig13/fractal-time/2026-12-03/cpu-run-2dec/`, served at `https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-03/cpu-run-2dec/<file>`. `r2-index.json` beside this README lists each key with its
+size and SHA-256; every object was downloaded again after upload and matched. `measurements-cpu.json` and `film/fractal-time/data.json` stay here.
+
 ## What one number means
 
 For each kick (p₁, p₂), given to the pendulum while it hangs still, the run integrates:
@@ -26,13 +32,13 @@ This is the same definition as A1 and A2 at threshold 0.1.
 |---|---|
 | `code/kern.py` | The integrator: numba on the CPU, float64, one pair per kick, stopping at t\*. Run as `python3 kern.py NAME c1 c2 width height nx ny`. |
 | `code/render.py` | The painter (`picture`) and the border measures (`fractal_numbers`, see below). Needs the house fonts as `.ttf`, converted from `public/fonts/*.woff2` with fontTools. |
-| `data/eye_tstar_s.npz` | The eye: centre (0, 0), 28.8 × 16.2 kg·m²/s. |
-| `data/zoom1_tstar_s.npz` | A window inside the chaotic region: centre (2.046805, 3.987946), 1 × 0.5625. This is the centre of A1's zoom 1, but with a different width; A1's zoom 1 is 8 wide. |
-| `data/edge1_tstar_s.npz` | A window on the border: centre (−12.09, −4.56), 1 × 0.5625. Chosen automatically as the 17 × 10-pixel block of the eye with the most border pixels and a never-part share nearest 50 % (`edge1` scores 0.52). |
+| `data/eye_tstar_s.npz` (in R2) | The eye: centre (0, 0), 28.8 × 16.2 kg·m²/s. |
+| `data/zoom1_tstar_s.npz` (in R2) | A window inside the chaotic region: centre (2.046805, 3.987946), 1 × 0.5625. This is the centre of A1's zoom 1, but with a different width; A1's zoom 1 is 8 wide. |
+| `data/edge1_tstar_s.npz` (in R2) | A window on the border: centre (−12.09, −4.56), 1 × 0.5625. Chosen automatically as the 17 × 10-pixel block of the eye with the most border pixels and a never-part share nearest 50 % (`edge1` scores 0.52). |
 | `data/measurements-cpu.json` | All numbers quoted below, plus the parting time of the example kick. |
 | `pictures/*.png` | The three pictures with the fixed colour scale described below. |
 | `film/fractal-time-cpu.html` | The film page "When does the twin part?". It reads `film/fractal-time/` (pictures and `data.json`). Its relative paths to fonts and to the published map assumed `tools/fig13/gift/`, so it plays from there only. |
-| `media/fig13-when-does-the-twin-part.mp4` | The rendered film: 262 s, 1920 × 1080, 8 scenes, all 9 in-page checks passing. |
+| `media/fig13-when-does-the-twin-part.mp4` (in R2) | The rendered film: 262 s, 1920 × 1080, 8 scenes, all 9 in-page checks passing. |
 
 Each `.npz` holds:
 

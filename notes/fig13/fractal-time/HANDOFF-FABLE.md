@@ -27,7 +27,7 @@ Every number must be traceable to a file and a definition, and all new data is a
 5. `notes/fig13/fractal-time/measurements.json`: A1's numbers. `cpu-run-2dec/data/measurements-cpu.json`: the CPU run's.
 6. `notes/fig13/fractal-time/sources.md`: Heyl 2008; Bender et al. 2009; Parker et al. 2021; 2swap 2025, each read in full.
 7. `tools/fig13/kaggle_fractal_time.py`: the GPU kernel (numba-CUDA, float64, RK4, a GPU-against-CPU check). Build on it.
-8. `cpu-run-2dec/media/fig13-when-does-the-twin-part.mp4`: the CPU run's film. The earlier Kaggle film (`fractal-time.mp4`,
+8. `cpu-run-2dec/media/fig13-when-does-the-twin-part.mp4` (since 3 December in R2, see `cpu-run-2dec/r2-index.json`): the CPU run's film. The earlier Kaggle film (`fractal-time.mp4`,
    67.7 MB) was removed from the branch on 3 December 2026 at the user's request; its page `tools/fig13/gift/fractal-time.html`
    stays, and the file can be read back with `git show 457e167:notes/fig13/fractal-time/media/fractal-time.mp4`.
 9. The arrays: the private Kaggle dataset `numakoudsie/fig13-divergence-time-fractal`, version 2 (files `A1_*`, `A2_*`).

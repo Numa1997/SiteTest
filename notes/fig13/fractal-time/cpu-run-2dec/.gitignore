@@ -1,0 +1,4 @@
+# Data and media of this run live in R2 (r2-index.json); local downloads stay out of git.
+*.npz
+*.mp4
+.r2-readback.tmp

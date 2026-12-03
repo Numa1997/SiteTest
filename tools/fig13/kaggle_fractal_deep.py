@@ -68,7 +68,7 @@ MASKS = {'tail': MASK_B64, 'b2': '@@MASK_B2@@', 'b3': '@@MASK_B3@@'}
 RUN['note'] = VERSIONS[VERSION]['note']; JOBS = VERSIONS[VERSION]['jobs']
 if os.environ.get('FIG13_JOBS'): JOBS = json.loads(os.environ['FIG13_JOBS'])
 if SMOKE: RUN.update(chunk_steps=40, tile=300, check_half=(3.0, 1.7), check_thresholds=[1.0002e-4, 1.02e-4, 2.6e-4], check_watch_units=0.6, check_checkpoints=[0.11, 0.33])
-# E0: 4,096 kicks of the CPU run's eye (notes/fig13/fractal-time/cpu-run-2dec/data/eye_tstar_s.npz: centre (0, 0), 28.8 x 16.2,
+# E0: 4,096 kicks of the CPU run's eye (R2 data/fig13/fractal-time/2026-12-03/cpu-run-2dec/data/eye_tstar_s.npz, index notes/fig13/fractal-time/cpu-run-2dec/r2-index.json: centre (0, 0), 28.8 x 16.2,
 # 480 x 270, threshold 0.1, watch 100 units, step h), flat index (j * 129600) // 4096 for j = 0 ... 4095, and its stored t* as steps
 # (int32, -1 = never), zlib + base64. Written by tools/fig13/measure_fractal_deep.py e0pack.
 E0_GRID = dict(centre=[0.0, 0.0], width=28.8, px=[480, 270], n=4096)

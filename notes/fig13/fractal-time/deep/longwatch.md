@@ -632,5 +632,5 @@ speak against it.
 | scratch `…/megno.json` | section 8, MEGNO |
 | scratch `…/papers/` | the papers and their text extracts |
 
-Inputs read, not changed: `../cpu-run-2dec/data/eye_tstar_s.npz`; A1's eye
+Inputs read, not changed: `../cpu-run-2dec/data/eye_tstar_s.npz` (since 3 December in R2: `https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-03/cpu-run-2dec/data/eye_tstar_s.npz`, see `../cpu-run-2dec/r2-index.json`); A1's eye
 `/tmp/claude-0/-home-user-SiteTest/2a9bceac-491c-530e-9668-74fe2402bb3b/scratchpad/kA1/eye_tstar.npy`.
