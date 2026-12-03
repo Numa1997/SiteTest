@@ -162,3 +162,13 @@ until it reset. Only `indicator.md` finished; `longwatch.md` is a partial draft;
   - merge checks all true: 1,035,096 kicks;
   - unshear read-back: opaque, every inside pixel equals its stored colour (1.0), black share = never share = 0.2498.
 - Fact: border3's parted kicks of v5 part only between 50.28 s and 95.7 s (none within 100 units = 31.9 s).
+
+## More GPU: Kaggle, Colab (looked up 3 December, about 18:10 Berlin)
+- GPU time left this week after ratio run 3 (8,886 s) and t2 (at most about 9,400 s): about 250 s. Kaggle renews 30 h on 5 December, 01:00 Berlin.
+- Kaggle sells no GPU hours. Its own blog says that linking a Colab Pro or Pro+ subscription adds 15 or 30 GPU hours a week on Kaggle
+  (kaggle.com/blog/level-up-your-compute-more-gpu-hours-on-kaggle-wit; called an experimental promotion; still to be confirmed on Kaggle's current pages).
+- Google's colab-mcp (github.com/googlecolab/colab-mcp, README read): "bridging your local agent to a Colab session in the browser". The client
+  must run locally on the user's device. It cannot work from this cloud session alone. It needs Claude Code on Numa's computer, with
+  Colab open in his browser and the runtime set to T4 by hand.
+- The kernel is portable: it writes to FIG13_OUT (default /kaggle/working) and counts the GPUs. A Colab T4 is one GPU, half the speed of
+  Kaggle's two.
