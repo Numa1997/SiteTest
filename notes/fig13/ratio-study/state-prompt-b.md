@@ -102,6 +102,11 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
 - 3 December 2026, 15:02 Berlin: run 3 still shows no output (version 3 output empty, session status empty). Quota used 89468.0 s
   both at 14:18 and at 15:02 (85545.4 s at the start), nothing reserved. Not known whether it runs, waits or failed; asked the user
   to look at the notebook page.
+- 3 December 2026, 17:07 Berlin: run 3 is RUNNING (checked myself; the fractal session saw it flip from {} at 15:23). It waited in
+  Kaggle's queue from 11:36 to 15:20; Kaggle bills the quota only at the end (used stays 89468.0 s while running). Expected end
+  15:20 + 8903.5 s = about 17:48 Berlin plus setup. Agreement with the fractal session: no new Kaggle GPU launch from either
+  session until its t2 (fig-13-fractal-tail v2, queued) has finished; tell it before any version 4 or retry; if run 3 errors,
+  decide the remaining quota together (about 18532 s left before both runs are billed; refresh 5 December 01:00 Berlin).
 
 ## What is left (in order)
 
