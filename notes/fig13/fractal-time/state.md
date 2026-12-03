@@ -15,9 +15,9 @@ Also record Heyl's flip time (first |θ| ≥ π).
 - Kaggle run A1 (notebook `numakoudsie/fig-13-divergence-time-and-ratio-study`, v1, script `tools/fig13/kaggle_ratio_study.py`
   of the withdrawn handoff, branch fig13-ratio-study), started 2 December 2026 23:09 Berlin: t* at gap 0.01, 0.1, 1 with the same
   twin, step and T_max; whole map 3840 × 2160, six zooms 1920 × 1080, eye 3840 × 2160. No flip time. Prompt A uses its t* (gap 0.1).
-- Kaggle run A2: notebook `numakoudsie/fig-13-fractal-time` v1 (`tools/fig13/kaggle_fractal_time.py`, t* and flip time; map
-  1920 x 1080, six zooms, eye 3840 x 2160), started 3 December 2026 about 01:51 Berlin after refusals at 23:12, 00:19, 00:50, 01:20
-  (both GPU slots full). Worst case 13,556 s, so it ends by about 05:40 Berlin.
+- Kaggle run A2: notebook `numakoudsie/fig-13-fractal-time` v2 (v1 at 01:51 ran an empty script: launched without code text) (`tools/fig13/kaggle_fractal_time.py`, t* and flip time; map
+  1920 x 1080, six zooms, eye 3840 x 2160), started 3 December 2026 about 02:22 Berlin (v2) after refusals at 23:12, 00:19, 00:50, 01:20
+  (both GPU slots full). Worst case 13,556 s, so it ends by about 06:10 Berlin.
 
 ## Files (this branch)
 - `tools/fig13/kaggle_fractal_time.py`: t* and flip time per kick, numba-CUDA float64, GPU/CPU check (identical on the simulator).
