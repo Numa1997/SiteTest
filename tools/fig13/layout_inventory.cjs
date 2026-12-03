@@ -16,7 +16,7 @@ const crypto = require('crypto');
     await page.waitForTimeout(4000);                       // KaTeX, the catalogue and the ratio maps draw themselves
     const inv = await page.evaluate(() => {
         const norm = s => (s || '').replace(/\s+/g, ' ').trim();
-        const src = el => el.getAttribute('src') || el.getAttribute('data-src') || '';
+        const src = el => el.dataset.map ? 'map:' + el.dataset.map : (el.getAttribute('src') || el.getAttribute('data-src') || '').replace(/^blob:.*/, 'blob:');   // a stored map is shown as a blob: URL named in data-map
         const q = s => Array.from(document.querySelectorAll(s));
         const hook = o => o ? Object.keys(o).sort() : null;
         // text blocks: the innermost block elements, so each sentence is counted once

@@ -1,6 +1,8 @@
 /* Fig. 13, section #ratios: how the chaos map changes with the pendulum's proportions.
    Nothing about the pendulum is computed here. The maps were computed on Kaggle by tools/fig13/kaggle_ratio_study.py and painted by
-   notes/fig13/ratio-study/paint.py; images/fig13/ratios/maps.json holds every number shown (coefficients, thresholds, the streak
+   notes/fig13/ratio-study/paint.py. The pictures and maps.json live in Cloudflare R2 and arrive through the Worker under /r2/
+   (notes/fig13/ratio-study/r2_store.py); data/fig13/ratios/index.json in the repository holds each file's size and SHA-256, and every
+   file is checked against it before it is used. maps.json holds every number shown (coefficients, thresholds, the streak
    angle, the chaotic share, the watch). The overlays are drawn from those stored numbers with the formulas of the lecture note:
    energy K = (B p1^2 - 2 C p1 p2 + A p2^2) / (2 (A B - C^2)), fold-through border K = (p1 + p2)^2 / (2 I_f).
    Nothing reacts to the pointer passing over the figures: only the sliders change them, and the words below a figure are
@@ -8,7 +10,7 @@
 (function () {
   'use strict';
   var root = document.getElementById('ratios'); if (!root) return;
-  var BASE = '../images/fig13/ratios/';
+  var INDEX = '../data/fig13/ratios/index.json', R2 = '/r2/', files = {}, pics = {};
   /* mu and lam: nine values from 1/4 to 4 in factors of sqrt 2; the file names carry them as Python's '{:g}' writes them (6 digits) */
   var GRID = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map(function (k) { return Math.pow(2, k / 2); }), MID = 4, FACT = [0.5, 0.75, 1, 1.5, 2];
   var GLAB = ['1/4', '1/(2√2)', '1/2', '1/√2', '1', '√2', '2', '2√2', '4'];
@@ -111,7 +113,7 @@
       var fig = t[0], mp = t[1];
       if (!mp) return;
       var img = q(fig, 'img');
-      if (shown[t[2]] !== mp.name) { img.src = BASE + mp.name + '.webp'; shown[t[2]] = mp.name; drawOverlay(fig, mp); }
+      if (shown[t[2]] !== mp.name) { shown[t[2]] = mp.name; drawOverlay(fig, mp); showPic(fig, img, t[2], mp.name); }
     });
     /* the slider's coloured fill up to its thumb (sim.css reads --p; these sliders are not Sim.slider, so it is set here) */
     ['rat-mu', 'rat-lam', 'rat-tau', 'rat-off', 'rat-m', 'rat-l', 'rat-g'].forEach(function (id) {
@@ -174,9 +176,34 @@
     note(fig, others.length ? 'One knob at a time was computed: ' + others.map(function (k) { return k === 'm' ? 'the mass' : k === 'l' ? 'the length' : 'gravity'; }).join(' and ') + ' went back.' : '');
   }
 
+  /* one stored file from R2, checked against the SHA-256 and size of the index before use */
+  function verified(rel) {
+    var f = files[rel];
+    if (!f) return Promise.reject(new Error('not in the index: ' + rel));
+    return fetch(R2 + f.key).then(function (r) { if (!r.ok) throw new Error(rel + ': HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(function (buf) {
+        if (buf.byteLength !== f.size) throw new Error(rel + ': size ' + buf.byteLength + ', index ' + f.size);
+        return crypto.subtle.digest('SHA-256', buf).then(function (d) {
+          var hex = Array.prototype.map.call(new Uint8Array(d), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+          if (hex !== f.sha256) throw new Error(rel + ': SHA-256 differs from the index');
+          return buf;
+        });
+      });
+  }
+  function showPic(fig, img, which, name) {
+    if (!pics[name]) pics[name] = verified('pictures/' + name + '.webp').then(function (buf) {
+      return URL.createObjectURL(new Blob([buf], { type: 'image/webp' }));
+    });
+    pics[name].then(function (u) { if (shown[which] === name) { img.src = u; img.dataset.map = name; } })
+      .catch(function (err) { console.error(err); delete pics[name]; if (shown[which] === name) { img.removeAttribute('src'); delete img.dataset.map; note(fig, 'This stored map could not be loaded or did not match its fingerprint.'); } });
+  }
+
   function start() {
     if (store) return;
-    fetch(BASE + 'maps.json').then(function (r) { return r.json(); }).then(function (j) {
+    fetch(INDEX).then(function (r) { return r.json(); }).then(function (ix) {
+      ix.files.forEach(function (f) { files[f.file] = f; });
+      return verified('maps.json');
+    }).then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); }).then(function (j) {
       store = j; j.maps.forEach(function (m) { byName[m.name] = m; });
       bind('rat-mu', 'mu', 'nat', natMove); bind('rat-lam', 'lam', 'nat', natMove); bind('rat-tau', 'tau', 'nat', natMove); bind('rat-off', 'off', 'nat', natMove);
       bind('rat-m', 'm', 'si', siMove); bind('rat-l', 'l', 'si', siMove); bind('rat-g', 'g', 'si', siMove);
@@ -210,6 +237,6 @@
     io.observe(root);
   } else start();
 
-  window.__fig13ratios = { state: st, store: function () { return store; }, shown: shown, natName: natName, siName: siName,
+  window.__fig13ratios = { state: st, files: function () { return files; }, store: function () { return store; }, shown: shown, natName: natName, siName: siName,
     set: function (k, v) { var id = 'rat-' + k; document.getElementById(id).value = v; document.getElementById(id).dispatchEvent(new Event('input')); document.getElementById(id).dispatchEvent(new Event('change')); } };
 })();

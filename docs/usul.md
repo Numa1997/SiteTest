@@ -45,6 +45,8 @@ owner switched R2 on on 13 November 2026. What changed and what did not:
 - Cost (checked 14 November 2026, [R2 pricing](https://developers.cloudflare.com/r2/pricing/)): the free tier is 10 GB-month of storage, 1 million writes and 10 million reads a month, and no charge for traffic out.
   Above 10 GB it is $0.015 per GB-month. The measured size is stated in the Fig. 15 doc.
 
+Since 3 December 2026 the script also allows `data/fig13/…` (the folder `fig13` added to `DATA_FOLDERS` in `worker/r2.js`, next to fig12, fig16, schrodinger-sphere, resonant-tunnelling and sims): the Fig. 13 proportions study keeps all its files there ([fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md)). Uploads from a cloud session go through the Cloudflare REST API with the token the proxy adds (`notes/fig13/ratio-study/r2_store.py`).
+
 Since 23 November 2026 the same script also answers `/rel/<tag>/<file>.pack`: large simulation data that the Kaggle line stored
 as files of a GitHub release of this repository (`sims-<sim>-<date>`; [kaggle-sims.md](kaggle-sims.md), "Large data"). It fetches the
 file from GitHub, passes a `Range` request through and sends the same headers as for `/r2/`. Anything else under `/rel/` is a 404.
@@ -117,6 +119,16 @@ the root `index.html` byte for byte (status 200, title "Numa Koudsie · Notebook
 shows unstyled and its links do not resolve. Pages ignores `public/_headers`, so the backup carries the meta-tag
 security layer below and GitHub's own headers (it sends `Strict-Transport-Security: max-age=31556952`, measured 29 October
 2026), but not the framing, nosniff, permissions and opener rules of `_headers`.
+
+**Why it failed, and the fix (3 December 2026).** From 25 November 2026 every "pages build and deployment" run failed and GitHub
+e-mailed Numa "Run failed" on each push. GitHub Pages ran Jekyll over the whole repository, and Jekyll reads `{{ ... }}` in any
+Markdown file as its own template language: `notes/sims/engine/neon/N-6.md` (added 25 November) quotes a GitHub Actions expression
+`${{ (inputs.mode == ...) && format(...) }}` that Jekyll cannot parse, and the build stopped (log of run 47162654659, job
+"build": "Liquid Exception ... in notes/sims/engine/neon/N-6.md"). The backup therefore stayed at its 25 November state. The empty
+file `.nojekyll` at the root of the repository tells GitHub Pages to publish the files as they are, without Jekyll, so no text in
+any note can break it again. Side effect: `.md` files on the backup are served as plain text instead of being turned into HTML.
+The repository's files total 1.01 GB (`git ls-tree -r -l HEAD | awk '{s+=$4} END {print s}'`), at GitHub Pages' limit of 1 GB
+for a published site; if the backup grows past it, the deploy step will fail for that reason instead.
 
 ## Security
 

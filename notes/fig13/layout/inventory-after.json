@@ -6502,6 +6502,7 @@
    "worker"
   ],
   "__fig13ratios": [
+   "files",
    "natName",
    "set",
    "shown",
@@ -11838,8 +11839,8 @@
   "68",
   "69"
  ],
- "url": "http://localhost:8811/simulations/momentum-spirographs.html",
- "when": "2026-12-03T17:40:00.629Z",
+ "url": "http://localhost:8812/simulations/momentum-spirographs.html",
+ "when": "2026-12-03T18:18:33.955Z",
  "errors": [],
  "counts": {
   "sections": 54,

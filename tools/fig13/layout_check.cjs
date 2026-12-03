@@ -20,7 +20,9 @@ const { chromium } = require('playwright');
         await page.evaluate(([i, j]) => { __fig13ratios.set('mu', i); __fig13ratios.set('lam', j); }, [i, j]);
         const r = await page.evaluate(async () => {
             const img = document.querySelector('#rat-nat img'); await img.decode().catch(() => {});
-            return { want: __fig13ratios.natName(), src: img.src.split('/').pop(), nw: img.naturalWidth, svg: document.querySelector('#rat-nat svg').dataset.drawn };
+            for (let k = 0; k < 100 && img.dataset.map !== __fig13ratios.natName(); k++) await new Promise(r => setTimeout(r, 100));   // fetched from R2, checked, then shown
+            await img.decode().catch(() => {});
+            return { want: __fig13ratios.natName(), src: img.dataset.map + '.webp', nw: img.naturalWidth, svg: document.querySelector('#rat-nat svg').dataset.drawn };
         });
         if (r.src !== r.want + '.webp' || r.nw !== 1280 || r.svg !== r.want) bad.push([i, j, r]);
     }
@@ -34,7 +36,7 @@ const { chromium } = require('playwright');
     res.scaleTaps = scale;
     await page.evaluate(() => ['mu', 'lam'].forEach(k => __fig13ratios.set(k, 4)));
     // 3. pointer sweep: nothing may change
-    const snap = () => page.evaluate(() => JSON.stringify([__fig13ratios.natName(), __fig13ratios.siName(), document.querySelector('#rat-nat .rat__say').textContent, document.querySelector('#rat-si .rat__say').textContent, document.querySelector('#rat-nat img').src]));
+    const snap = () => page.evaluate(() => JSON.stringify([__fig13ratios.natName(), __fig13ratios.siName(), document.querySelector('#rat-nat .rat__say').textContent, document.querySelector('#rat-si .rat__say').textContent, document.querySelector('#rat-nat img').dataset.map]));
     await page.waitForTimeout(400);                     // the last words of the slider moves above arrive within 250 ms
     const s0 = await snap();
     for (const sel of ['#rat-nat .rat__pic', '#rat-si .rat__pic', '#rat-nat .rat__knobs']) {

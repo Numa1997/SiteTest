@@ -6408,6 +6408,7 @@
    "worker"
   ],
   "__fig13ratios": [
+   "files",
    "natName",
    "set",
    "shown",
@@ -6534,8 +6535,8 @@
   },
   {
    "tag": "output",
-   "hash": "f54d597f509a",
-   "head": "t = 4.0 s"
+   "hash": "5359c4bece45",
+   "head": "t = 4.3 s"
   },
   {
    "tag": "figcaption",
@@ -11700,7 +11701,7 @@
   "69"
  ],
  "url": "https://phyeinusul.com/simulations/momentum-spirographs.html",
- "when": "2026-12-03T17:27:49.022Z",
+ "when": "2026-12-03T18:18:28.770Z",
  "errors": [],
  "counts": {
   "sections": 54,

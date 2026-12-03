@@ -38,13 +38,22 @@ heading, figure, picture, canvas, input, link, equation number, paragraph, scrip
   `tools/redirects.py --check` (`public/_redirects` out of date).
 - Screenshots and a 24.6 s recording in the scratchpad `show/` folder, sent to Numa.
 
+## Main moved (3 Dec, evening)
+- PR #230 (merge fd1445a): the #ratios pictures live in Cloudflare R2 under /r2/, shown as blob: URLs with img.dataset.map; the repository
+  keeps public/data/fig13/ratios/index.json. Merged into this branch; only docs/files.md conflicted (regenerated).
+- Tests now name pictures by dataset.map; local servers proxy /r2/ to the live site (scratchpad serve.cjs). All checks pass on public/
+  and dist/ at 390 and 1440 px. Before-inventory retaken from the live page with #230 (old one kept as inventory-before-11ca5dc.json):
+  nothing removed.
+- Rule (notes/history-removal/STATE.md, line 30): commits carry Numa's name, no co-author line or session link. My earlier branch
+  commits carry those lines; rewriting them needs Numa's yes, so the plan is a squash merge with a clean message (main never sees them).
+
 ## Coordination
 - 3 Dec: message sent to the fractal session (branch, files). Reply: subpage `public/simulations/fig13/fractal-time.html`, title
   provisional; it will not edit the main page itself. Agreed: I merge first and leave the link out; the fractal session adds the
   contents link (at the marked comment) and the pointer paragraph at #zoom-title in its own merge. Its title is a question: flagged.
 
 ## What is left
-1. Numa's yes (or changes).  2. Then: PR via gh api (REST), merge, wait for Cloudflare, live inventory + diff, report.
+1. Numa's yes (or changes).  2. Then: PR via gh api (REST), squash merge with a clean message, wait for Cloudflare, live inventory + diff, report.
 3. (Fractal-time link: added by the fractal session in its merge.)
 
 ## Commits

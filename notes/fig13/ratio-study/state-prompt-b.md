@@ -145,6 +145,15 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   fig13-page-layout) started on Numa's order to organise the Fig. 13 page with a before/after inventory proving nothing is lost;
   it waits for Numa's yes before merging. Still open: the 97 raw .npy arrays are only in this session's scratchpad; private
   Kaggle dataset pending Numa's yes.
+- 3 December 2026, evening (Numa: "All files should be on cloudflare ... everything means everything"): every file of the study is in
+  Cloudflare R2, bucket phyein-usul-runs, keys data/fig13/ratios/2026-12-03/: 97 pictures, maps.json, 97 raw arrays (.npy), both Kaggle
+  runs' maps.json and progress.log, post_run3.py's merged index, measures and contact sheet; 202 files, 366 352 434 bytes, each read
+  back after upload and its SHA-256 matched (notes/fig13/ratio-study/r2_store.py). The repository keeps only
+  public/data/fig13/ratios/index.json; the 97 pictures left public/images/fig13/ratios/. worker/r2.js allows data/fig13/. The page
+  fetches maps.json and every picture through /r2/ and checks size and SHA-256 before use; a mismatch clears the picture and says so
+  (tested with one altered file). Local test with a /r2/ stand-in: 81 of 81 positions. The signed Kaggle download links were not stored.
+  Correction: commits on this work carry Numa's name only, no co-author line or session link (notes/history-removal/STATE.md line 30);
+  my earlier commits followed an automatic attribution note of the Claude Code program instead, which was wrong.
 
 ## What is left (in order)
 
@@ -182,7 +191,7 @@ Never: `tools/fig13/gift/`, `notes/fig13/handoff-film-rework.md`, `notes/fig13/c
 - Page: house design; teaching voice (everyday picture, then model, then mathematics); no question-and-answer format; the display
   reads stored values only; nothing reacts to the pointer merely crossing; English only.
 - No file over 24 MB under `public/`. No secrets in the repository. No description of the user as a person in any file.
-- Commits end with the attribution lines of this session.
+- Commits carry Numa's name as author, with no co-author line and no session link (notes/history-removal/STATE.md line 30).
 
 ## Commits
 

@@ -1,6 +1,6 @@
 # Fig. 13 layout: inventory before and after
 
-Before: https://phyeinusul.com/simulations/momentum-spirographs.html (2026-12-03T17:27:49.022Z). After: http://localhost:8811/simulations/momentum-spirographs.html (2026-12-03T17:40:00.629Z).
+Before: https://phyeinusul.com/simulations/momentum-spirographs.html (2026-12-03T18:18:28.770Z). After: http://localhost:8812/simulations/momentum-spirographs.html (2026-12-03T18:18:33.955Z).
 
 Every item of the page before must be on the page after; a moved item counts as present (compared as multisets).
 An `<output>` holds a live reading (the clock t, a slider value): outputs are counted, their words not compared.
@@ -24,7 +24,7 @@ An `<output>` holds a live reading (the clock t, a slider value): outputs are co
 
 Test hook `window.__fig13`: before ['D', 'advance', 'energy', 'foldsThrough', 'goTo', 'mapValue', 'pause', 'sect', 'state', 'strikeAt', 'strikeKE', 'worker'], after ['D', 'advance', 'energy', 'foldsThrough', 'goTo', 'mapValue', 'pause', 'sect', 'state', 'strikeAt', 'strikeKE', 'worker']; missing: none.
 
-Test hook `window.__fig13ratios`: before ['natName', 'set', 'shown', 'siName', 'state', 'store'], after ['natName', 'set', 'shown', 'siName', 'state', 'store']; missing: none.
+Test hook `window.__fig13ratios`: before ['files', 'natName', 'set', 'shown', 'siName', 'state', 'store'], after ['files', 'natName', 'set', 'shown', 'siName', 'state', 'store']; missing: none.
 
 Page errors: before 0, after 0.
 
