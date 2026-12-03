@@ -6,7 +6,7 @@
 #   python3 longwatch_cpu.py triple KIND EPS D0 UNITS [nowrap]   base + twin at EPS + twin at D0: gaps and second-order remainder
 #   python3 longwatch_cpu.py growth KIND D0 UNITS [nowrap]       base + twin at D0: gap record
 #   python3 longwatch_cpu.py kappa                   fit the growth laws from the stored records, predict parting times
-#   python3 longwatch_cpu.py verify                  integrate a small sample to its predicted shear parting time
+#   python3 longwatch_cpu.py verify [V1 V2 V3 V4]    integrate a small sample to its predicted shear parting time
 #   python3 longwatch_cpu.py chaos                   random eye kicks at offsets 1e-4, 1e-6, 1e-8: the shift of t*
 #   python3 longwatch_cpu.py pilot UNITS LO HI       random eye kicks LO..HI watched UNITS units (a small E1)
 #   python3 longwatch_cpu.py pilottan LO HI          the not-parted pilot kicks LO..HI again with a twin at 1e-7 (regular or chaotic?)
@@ -279,9 +279,10 @@ def envelope(X, w=W_ENV):
 
 
 def line_fit(E, rec_dt, w=W_ENV, skip=2):
-    """Least-squares straight line through the envelope values against the window mid-times, the first `skip` windows
-    left out. Returns intercept, slope (per second) and R^2 for every kick."""
-    tm = (np.arange(E.shape[1]) + .5)*w*rec_dt
+    """Least-squares straight line through the envelope values against the window end-times (a growing gap has its
+    largest value at the end of the window), the first `skip` windows left out. Returns intercept, slope (per second)
+    and R^2 for every kick."""
+    tm = (np.arange(E.shape[1]) + 1.0)*w*rec_dt
     X = np.column_stack([np.ones(E.shape[1] - skip), tm[skip:]])
     Y = E[:, skip:].T
     coef, *_ = np.linalg.lstsq(X, Y, rcond=None)
@@ -367,6 +368,24 @@ def cmd_kappa():
             res[f'F_{kind}_{d0:g}_{names[g]}'] = {'end_factor_wrap_pct': pct(ew[m]), 'end_factor_nowrap_pct': pct(en[m]),
                                                  'ratio_nowrap_over_wrap_pct': pct(en[m]/ew[m]), 'max_abs_gap_difference_pct': pct(dif[m])}
             print(f'   {kind} {d0:g} {names[g]}:', res[f'F_{kind}_{d0:g}_{names[g]}'])
+    # G. the chaotic sample kicks: when the 1e-7 twin has grown 1000 times (what the map's twin needs to part), against A1's verdict
+    e = np.load(A1_EYE, mmap_mode='r'); a1n = np.array([a1_never(p1, p2, e) for p1, p2 in zip(P1, P2)])
+    first = np.array([(np.argmax(f >= 1e3) + 1)*dt if (f >= 1e3).any() else np.inf for f in F1])/UNIT
+    print('G. time (units) at which the 1e-7 twin has grown 1000 times, for the kicks A1 stored as never (watch 100 units)')
+    for g in (0, 1):
+        m = (grp == g) & a1n; f = first[m]
+        res[f'G_{names[g]}'] = {'a1_never': int(m.sum()), 'regular': int((reg & m).sum()), 'chaotic': int((cha & m).sum()), 'unclear': int((m & ~reg & ~cha).sum()),
+                                'grown_1000x_by_100_300_1000_units': [int((f <= u).sum()) for u in (100, 300, 1000)],
+                                'times_units_sorted': [float(v) for v in np.sort(f[np.isfinite(f)])]}
+        print(f'   {names[g]}:', res[f'G_{names[g]}'])
+    # H. what the map's twin (1e-4) shows on regular kicks at the end of this watch, and the model's envelope at longer watches
+    y = np.load(fname('triple', 'th1', 1e-7, 1e-4)); Fend = envelope(y['G'][:, 1]/1e-4)[:, -1]
+    for g in (0, 1):
+        m = reg & (grp == g)
+        res[f'H_{names[g]}'] = {'measured_growth_factor_at_1000_units_pct': pct(Fend[m]), 'measured_max': float(Fend[m].max()),
+                                'model_b_plus_c_d0_t_at_300_1000_3000_units_median': [float(np.median(bth[m] + c[m]*1e-4*u*UNIT)) for u in (300, 1000, 3000)],
+                                'model_at_3000_units_max': float((bth[m] + c[m]*1e-4*3000*UNIT).max())}
+        print(f'H. {names[g]}: the 1e-4 twin on regular kicks:', res[f'H_{names[g]}'])
     np.savez(OUT + '/kappa.npz', P1=P1, P2=P2, grp=grp, reg=reg, cha=cha, bth=bth, c=c, kp=kp, bp=bp, energy=kick_energy(P1, P2))
     json.dump(res, open(OUT + '/kappa.json', 'w'), indent=1)
 
@@ -379,9 +398,10 @@ def run_to(P1, P2, kind, d0, thr, cap_s):
     return np.where(ts >= 0, ts*H, np.nan)
 
 
-def cmd_verify():
+def cmd_verify(parts=('V1', 'V2', 'V3', 'V4')):
     k = np.load(OUT + '/kappa.npz'); P1, P2, grp, reg, bth, c, kp, bp = (k[n] for n in ['P1', 'P2', 'grp', 'reg', 'bth', 'c', 'kp', 'bp'])
-    res = {}; rng = np.random.default_rng(7)
+    res = json.load(open(OUT + '/verify.json')) if os.path.exists(OUT + '/verify.json') else {}
+    rng = np.random.default_rng(7)
     def one(name, idx, kind, d0, thr, cap_s, pred):
         t0 = time.time(); tm = run_to(P1[idx], P2[idx], kind, d0, thr, cap_s)
         r = {'n': int(idx.size), 'kind': kind, 'd0': d0, 'thr': list(thr), 'cap_s': cap_s, 'kicks': idx.tolist(),
@@ -393,39 +413,41 @@ def cmd_verify():
         res[name] = r
         print(name, {a: b for a, b in r.items() if a not in ('kicks', 'pred_s', 'meas_s')})
         return tm
-    thr = (0.01, 0.1)
-    # V1. the map's own twin (theta1, 1e-4) on the far regular kicks with the largest c
-    idx = np.where(reg & (grp == 1))[0]; idx = idx[np.argsort(-c[idx])][:8]
-    pred = np.column_stack([(th - bth[idx]*1e-4)/(c[idx]*1e-8) for th in thr])
-    one('V1_far_theta1_1e-4', idx, 'th1', 1e-4, thr, 1.4*pred.max(), pred)
-    # V2. far regular kicks, theta1 twin at 1e-3 and at 1e-3/sqrt(10): the time should grow tenfold
+    thr = (0.01, 0.1); tt = {}
     far = np.where(reg & (grp == 1) & (c > 150))[0]
-    tt = {}
-    for d0 in (1e-3, 1e-3/math.sqrt(10)):
-        pred = np.column_stack([(th - bth[far]*d0)/(c[far]*d0*d0) for th in thr])
-        tt[d0] = one(f'V2_far_theta1_{d0:.4g}', far, 'th1', d0, thr, 1.5*pred.max(), pred)
-    q = tt[1e-3/math.sqrt(10)][:, 1]/tt[1e-3][:, 1]; q = q[~np.isnan(q)]
-    res['V2_time_ratio_thr0.1'] = {'n': int(q.size), 'pct': pct(q), 'expect_second_order': 10.0, 'expect_first_order': math.sqrt(10)}
-    print('V2 ratio of parting times, offset smaller by sqrt(10):', res['V2_time_ratio_thr0.1'])
-    # V3. centre regular kicks, theta1 twin at 1e-2 and 1e-2/sqrt(10)
     cen = np.where(reg & (grp == 0) & (c > 1.0) & (c < 4.0))[0]; cen = np.sort(rng.choice(cen, 24, replace=False))
-    for d0 in (1e-2, 1e-2/math.sqrt(10)):
-        pred = np.column_stack([(th - bth[cen]*d0)/(c[cen]*d0*d0) for th in thr])
-        tt[d0] = one(f'V3_centre_theta1_{d0:.4g}', cen, 'th1', d0, thr, 1.5*np.nanmax(pred), pred)
-    q = tt[1e-2/math.sqrt(10)][:, 1]/tt[1e-2][:, 1]; q = q[~np.isnan(q)]
-    res['V3_time_ratio_thr0.1'] = {'n': int(q.size), 'pct': pct(q), 'expect_second_order_no_first_order_part': 10.0}
-    print('V3 ratio of parting times, offset smaller by sqrt(10):', res['V3_time_ratio_thr0.1'])
-    # V4. momentum twin (p1) at 1e-3 and 1e-4 on regular kicks of both groups: the time should grow tenfold
-    sel = np.r_[cen, far[::4]]
-    for d0 in (1e-3, 1e-4):
-        pred = np.column_stack([(th/d0 - bp[sel])/kp[sel] for th in thr])
-        ok = pred[:, 1] < 2500
-        tt[('p', d0)] = one(f'V4_p1_{d0:g}', sel[ok], 'p1', d0, thr, 1.5*pred[ok].max(), pred[ok]); tt[('s', d0)] = sel[ok]
-    both = np.intersect1d(tt[('s', 1e-3)], tt[('s', 1e-4)])
-    a = tt[('p', 1e-3)][np.isin(tt[('s', 1e-3)], both), 1]; b = tt[('p', 1e-4)][np.isin(tt[('s', 1e-4)], both), 1]
-    q = (b/a)[~np.isnan(b/a)]
-    res['V4_time_ratio_thr0.1'] = {'n': int(q.size), 'pct': pct(q), 'expect_first_order': (1000 - np.median(bp[both]))/(100 - np.median(bp[both]))}
-    print('V4 ratio of parting times, offset smaller by 10:', res['V4_time_ratio_thr0.1'])
+    if 'V1' in parts:
+        # V1. the map's own twin (theta1, 1e-4) on the far regular kicks with the largest c
+        idx = np.where(reg & (grp == 1))[0]; idx = idx[np.argsort(-c[idx])][:8]
+        pred = np.column_stack([(th - bth[idx]*1e-4)/(c[idx]*1e-8) for th in thr])
+        one('V1_far_theta1_1e-4', idx, 'th1', 1e-4, thr, 1.4*pred.max(), pred)
+    if 'V2' in parts:
+        # V2. far regular kicks, theta1 twin at 1e-3 and at 1e-3/sqrt(10): the time should grow tenfold
+        for d0 in (1e-3, 1e-3/math.sqrt(10)):
+            pred = np.column_stack([(th - bth[far]*d0)/(c[far]*d0*d0) for th in thr])
+            tt[d0] = one(f'V2_far_theta1_{d0:.4g}', far, 'th1', d0, thr, 1.5*pred.max(), pred)
+        q = tt[1e-3/math.sqrt(10)][:, 1]/tt[1e-3][:, 1]; q = q[~np.isnan(q)]
+        res['V2_time_ratio_thr0.1'] = {'n': int(q.size), 'pct': pct(q), 'expect_second_order': 10.0, 'expect_first_order': math.sqrt(10)}
+        print('V2 ratio of parting times, offset smaller by sqrt(10):', res['V2_time_ratio_thr0.1'])
+    if 'V3' in parts:
+        # V3. centre regular kicks, theta1 twin at 1e-2 and 1e-2/sqrt(10)
+        for d0 in (1e-2, 1e-2/math.sqrt(10)):
+            pred = np.column_stack([(th - bth[cen]*d0)/(c[cen]*d0*d0) for th in thr])
+            tt[d0] = one(f'V3_centre_theta1_{d0:.4g}', cen, 'th1', d0, thr, 1.5*np.nanmax(pred), pred)
+        q = tt[1e-2/math.sqrt(10)][:, 1]/tt[1e-2][:, 1]; q = q[~np.isnan(q)]
+        res['V3_time_ratio_thr0.1'] = {'n': int(q.size), 'pct': pct(q), 'expect_second_order_no_first_order_part': 10.0}
+        print('V3 ratio of parting times, offset smaller by sqrt(10):', res['V3_time_ratio_thr0.1'])
+    if 'V4' in parts:
+        # V4. momentum twin (p1) at 1e-4 and 1e-5 on regular kicks of both groups: the time should grow tenfold.
+        # Only kicks whose predicted time at 1e-5 is below 2500 s and whose bounded part b d0 is below a tenth of the threshold.
+        sel = np.r_[cen, far[::3]]
+        predb = (0.1/1e-5 - bp[sel])/kp[sel]; sel = sel[(predb < 2500) & (bp[sel]*1e-4 < 0.01)]
+        for d0 in (1e-4, 1e-5):
+            pred = np.column_stack([(th/d0 - bp[sel])/kp[sel] for th in thr])
+            tt[d0] = one(f'V4_p1_{d0:g}', sel, 'p1', d0, thr, 1.5*pred.max(), pred)
+        q = tt[1e-5][:, 1]/tt[1e-4][:, 1]; q = q[~np.isnan(q)]
+        res['V4_time_ratio_thr0.1'] = {'n': int(q.size), 'pct': pct(q), 'expect_first_order_pct': pct((1e4 - bp[sel])/(1e3 - bp[sel]))}
+        print('V4 ratio of parting times, offset smaller by 10:', res['V4_time_ratio_thr0.1'])
     json.dump(res, open(OUT + '/verify.json', 'w'), indent=1)
 
 
@@ -551,7 +573,7 @@ if __name__ == '__main__':
     elif cmd == 'triple': cmd_triple(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), *(sys.argv[6:7]))
     elif cmd == 'growth': cmd_growth(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), *(sys.argv[5:6]))
     elif cmd == 'kappa': cmd_kappa()
-    elif cmd == 'verify': cmd_verify()
+    elif cmd == 'verify': cmd_verify(tuple(sys.argv[2:]) or ('V1', 'V2', 'V3', 'V4'))
     elif cmd == 'chaos': cmd_chaos()
     elif cmd == 'pilot': cmd_pilot(float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))
     elif cmd == 'pilottan': cmd_pilottan(int(sys.argv[2]), int(sys.argv[3]))
