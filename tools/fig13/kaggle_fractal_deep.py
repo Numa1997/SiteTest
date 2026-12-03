@@ -38,6 +38,10 @@ RUN = dict(commit=os.environ.get('FIG13_COMMIT', 'see notes/fig13/fractal-time/d
 # (mixed_centre below). PIC: what every picture job shares.
 PIC = dict(px=[3840, 2160], watch_units=300.0, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300])
 VERSIONS = {
+    's1': dict(note='s1: the leaf, the sheet theta1 = 0 at the energy of border window 2, 3840 x 2160, watched to 1000 units', jobs=[
+        dict(kind='check'),
+        dict(kind='sheet', exp='L1', name='sheet_E91_4k', E=91.06026670154392, branch=-1.0, px=[3840, 2160], watch_units=1000.0, step_mult=2,
+             thresholds=[0.01, 0.1], checkpoints=[300])]),
     'v3': dict(note='v3: checks, E0, and A1 zoom 4 again at 3840 x 2160 with a watch of 300 units', jobs=[
         dict(kind='check'), dict(kind='e0'),
         dict(kind='window', exp='E5', name='zoom4long', centre=[5.404650052, 2.027496781], width=1 / 64, **PIC)]),
@@ -144,7 +148,7 @@ def bounds(nstep, cps):
     b = set(range(RUN['chunk_steps'], nstep, RUN['chunk_steps'])) | set(c for c in cps if c <= nstep) | {nstep}
     return sorted(b)
 
-def gpu_run(P1, P2, nstep, h, thr, cps, tag):
+def gpu_run(P1, P2, nstep, h, thr, cps, tag, T2=None):
     """For kicks (P1, P2): TS (n, K) int32 first-passage steps, GM (n, C) float32 largest gap up to each checkpoint step in cps.
     Returns TS, GM, work (pendulum steps really integrated). Tiles are shared between the GPUs; finished kicks leave the GPU."""
     assert 1 <= len(thr) <= KMAX and list(thr) == sorted(thr) and len(set(cps)) == len(cps)
@@ -153,6 +157,7 @@ def gpu_run(P1, P2, nstep, h, thr, cps, tag):
     lock = threading.Lock(); done = [0]; work = [0]; err = []; bnd = bounds(nstep, cps); thr2 = np.array(thr, np.float64) ** 2
     def run_tile(a, b, dthr2):
         idx = np.arange(a, b); Q = np.zeros((b - a, 8)); Q[:, 2] = P1[a:b]; Q[:, 3] = P2[a:b]; Q[:, 4] = DTH; Q[:, 6] = P1[a:b]; Q[:, 7] = P2[a:b]
+        if T2 is not None: Q[:, 1] = T2[a:b]; Q[:, 5] = T2[a:b]                     # start with the lower rod at theta2 (sheet jobs)
         dQ = cuda.to_device(Q); dT = cuda.to_device(np.full((b - a, K), -1, np.int32)); dG = cuda.to_device(np.zeros(b - a)); k = 0; ci = 0; w = 0
         for nb in bnd:
             advance[(idx.size + 255) // 256, 256](dQ, dT, dG, dthr2, k, nb - k, h); cuda.synchronize(); w += 2 * idx.size * (nb - k); k = nb
@@ -205,10 +210,10 @@ def rk4_c(q1, q2, p1, p2, h):
     return (q1 + h / 6 * (a1 + 2 * b1 + 2 * c1 + d1), q2 + h / 6 * (a2 + 2 * b2 + 2 * c2 + d2),
             p1 + h / 6 * (a3 + 2 * b3 + 2 * c3 + d3), p2 + h / 6 * (a4 + 2 * b4 + 2 * c4 + d4))
 @njit(parallel=True)
-def cpu_run(P1, P2, nstep, h, dth, thr2, cps):
+def cpu_run(P1, P2, nstep, h, dth, thr2, cps, T2):
     n = P1.size; K = thr2.size; Cn = cps.size; TS = -np.ones((n, K), np.int32); GM = np.zeros((n, Cn), np.float32)
     for i in prange(n):
-        q1 = 0.0; q2 = 0.0; p1 = P1[i]; p2 = P2[i]; r1 = dth; r2 = 0.0; s1 = P1[i]; s2 = P2[i]; lev = 0; gx = 0.0; ci = 0
+        q1 = 0.0; q2 = T2[i]; p1 = P1[i]; p2 = P2[i]; r1 = dth; r2 = T2[i]; s1 = P1[i]; s2 = P2[i]; lev = 0; gx = 0.0; ci = 0
         for k in range(1, nstep + 1):
             q1, q2, p1, p2 = rk4_c(q1, q2, p1, p2, h); r1, r2, s1, s2 = rk4_c(r1, r2, s1, s2, h)
             g2 = (q1 - r1) ** 2 + (q2 - r2) ** 2 + (p1 - s1) ** 2 + (p2 - s2) ** 2
@@ -243,7 +248,7 @@ def job_check(job):
     h, nstep, cu, cps = plan(j); thr = RUN['check_thresholds']
     gpu_run(P1[:64], P2[:64], 100, h, thr, [100], 'compile')
     t = time.time(); TS, GM, w = gpu_run(P1, P2, nstep, h, thr, cps, 'check'); tg = time.time() - t
-    t = time.time(); TC, GC = cpu_run(P1, P2, nstep, h, DTH, np.array(thr) ** 2, np.array(cps, np.int64)); tc = time.time() - t
+    t = time.time(); TC, GC = cpu_run(P1, P2, nstep, h, DTH, np.array(thr) ** 2, np.array(cps, np.int64), np.zeros(P1.size)); tc = time.time() - t
     rel = np.abs(GM - GC) / np.maximum(GC, 1e-30)
     r = dict(kicks=int(P1.size), thresholds=thr, parted_share=[float((TC[:, c] >= 0).mean()) for c in range(3)], identical_share=[float((TS[:, c] == TC[:, c]).mean()) for c in range(3)],
              max_step_diff=[int(np.abs(TS[:, c] - TC[:, c]).max()) for c in range(3)], gapmax_largest_relative_diff=float(rel.max()),
@@ -339,9 +344,43 @@ def job_nest(job):
             log(f"{job['name']}{lv + 2}: centre {c[0]:.12g}, {c[1]:.12g} (most mixed block of the window before: score {sc:.3f}, border share {b:.3f}, not parted {nv:.3f})")
             save_json(f"F_{job['exp']}_{job['name']}_centres.json", dict(rule=mixed_centre.__doc__, first_centre=job['centre'], widths=ws, chosen=chosen))
 
+def sheet_grid(E, branch, W, Hh):
+    """The Poincare section theta1 = 0 at energy E (J above rest): theta2 across [-pi, pi], p2 up over the reachable range, p1 from the
+    energy with sign(omega1) = branch. Returns T2, P1, P2 (flat, row 0 = largest p2) and the reachable mask (notes/fig13/fractal-time/deep/leaf.md)."""
+    def p1_of(t2, p2):
+        c = np.cos(t2); det = A * B - (C * c) ** 2; Ek = E - U2 * (1 - np.cos(t2))
+        disc = (C * c * p2) ** 2 - B * (A * p2 ** 2 - 2 * det * Ek)
+        with np.errstate(invalid='ignore'): return (C * c * p2 + branch * np.sqrt(np.where(disc >= 0, disc, np.nan))) / B
+    pp = np.linspace(-60, 60, 24001); ok = np.zeros(pp.size, bool)
+    for tt in np.linspace(-np.pi, np.pi, 721): ok |= np.isfinite(p1_of(tt, pp))
+    lo, hi = pp[ok].min() - 0.005, pp[ok].max() + 0.005
+    t2 = -np.pi + (np.arange(W) + .5) / W * 2 * np.pi; p2 = hi - (np.arange(Hh) + .5) / Hh * (hi - lo)
+    T2, P2 = np.meshgrid(t2, p2); P1 = p1_of(T2, P2); return T2.ravel(), P1.ravel(), P2.ravel(), np.isfinite(P1.ravel()), (float(lo), float(hi))
+
+def job_sheet(job):
+    """t* on the sheet theta1 = 0 at one energy: the leaf of phase space the kicks of that energy are the line theta2 = 0 of."""
+    W, Hh = job['px']; h, nstep, cu, cps = plan(job); thr = job['thresholds']; name = f"F_{job['exp']}_{job['name']}"
+    T2, P1, P2, ok, (lo, hi) = sheet_grid(job['E'], job['branch'], W, Hh); sel = np.flatnonzero(ok)
+    if SMOKE: sel = sel[:: max(1, sel.size // 256)]
+    log(f"{name}: {sel.size} of {W * Hh} points reachable at E = {job['E']:.6f} J, p2 {lo:.4f} to {hi:.4f}, watch {job['watch_units']:g} units = {nstep} steps")
+    start = now(); t = time.time(); TS, GM, w = gpu_run(P1[sel], P2[sel], nstep, h, thr, cps, name, T2=T2[sel]); secs = time.time() - t
+    np.save(os.path.join(OUT, name + '_index.npy'), sel.astype(np.int32)); np.save(os.path.join(OUT, name + '_tsteps.npy'), TS); np.save(os.path.join(OUT, name + '_gapmax.npy'), GM)
+    rng = np.random.default_rng(7); k = rng.choice(sel.size, min(512, sel.size), replace=False)     # GPU against processor on the sheet
+    TC, _ = cpu_run(P1[sel][k], P2[sel][k], nstep, h, DTH, np.array(thr) ** 2, np.array(cps, np.int64), T2[sel][k])
+    chk = dict(points=int(k.size), identical_share=[float((TS[k, c] == TC[:, c]).mean()) for c in range(len(thr))],
+               max_step_diff=[int(np.abs(TS[k, c] - TC[:, c]).max()) for c in range(len(thr))])
+    tl = TS[:, -1]
+    meta = dict(files=[name + s for s in ('_index.npy', '_tsteps.npy', '_gapmax.npy')], experiment=job['exp'], window=job['name'], kind='sheet',
+                E_J=job['E'], branch=job['branch'], px=[W, Hh], theta2_range=[-math.pi, math.pi], p2_range=[lo, hi],
+                index='flat index row * W + col of each reachable point; row 0 = largest p2, col 0 = theta2 near -pi; theta1 = 0, p1 from E',
+                kicks=int(sel.size), physics=PHYS, step_s=h, watch_units=job['watch_units'], watch_steps=nstep, watch_s=nstep * h, thresholds=thr,
+                checkpoints_units=cu, checkpoints_steps=cps, notebook=RUN.get('notebook', ''), note=RUN['note'], start_berlin=start, end_berlin=now(),
+                run_s=secs, gpu_vs_cpu=chk, not_parted_share=float((tl < 0).mean()))
+    save_json(name + '.json', meta); log(f"saved {name}: not parted {meta['not_parted_share']:.4f}; {secs:.0f} s; GPU vs processor {json.dumps(chk)}")
+
 # ------------------------------------------------------------------ run
 save_json('params.json', dict(PHYS=PHYS, RUN=RUN, VERSION=VERSION, JOBS=JOBS, unit_s=UNIT))
 for job in JOBS:
-    {'check': job_check, 'e0': job_e0, 'window': job_window, 'nest': job_nest, 'mask': job_mask}[job['kind']](job)
+    {'check': job_check, 'e0': job_e0, 'window': job_window, 'nest': job_nest, 'mask': job_mask, 'sheet': job_sheet}[job['kind']](job)
     TIM['total_s'] = time.time() - T0; save_json('timing.json', TIM)
 log('done')
