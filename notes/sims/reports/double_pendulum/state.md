@@ -87,9 +87,11 @@ Task (the user, 25 November 2026): kaggelize the next figure through the NEW eng
   pushed a "failed" status file to main (commits a2e46456 ... 32168cb4). generations.json was not touched, so the page was never
   affected; the rerun replaced the five status files. Lesson for engine/state.md: verify_live.py writes the status file on main even
   when run by hand, so run it only where `python3 -c "import playwright"` works.
-- OPEN, the user's decision: the old Fig. 2 data that nothing plays (GitHub release sims-double_pendulum_gpu-2026-11-23, 7.05 GB;
-  release sims-double_pendulum_smoke-2026-11-23; registry entries double_pendulum (no data), double_pendulum_gpu,
-  double_pendulum_smoke, double_pendulum_film_smoke; their copies in the Kaggle dataset numakoudsie/fig2-double-pendulum stay).
+- DECIDED (the user, 3 December 2026): KEEP the old Fig. 2 data (release sims-double_pendulum_gpu-2026-11-23, 7.05 GB, 360 000
+  starts x 20 s with twins, columns theta, omega, alpha, twin angles, log10 d; the smoke release; the registry entries). Reason: training
+  and testing data for a physics-informed or learned model of the pendulum (the alpha columns label the force law at about 1e9 states;
+  the twin runs give the error-growth yardstick). Do not delete. Limit to remember: chaos (lambda about 1.4 per second) makes any
+  learned model part from a single run after a few seconds; long horizons can only be judged statistically.
 - Then, in this order: (1) GPU hours left; Run workflow double_pendulum_film_smoke with a monitor; read bench and checks.
   (2) Full runs one by one, mass first; if the five together exceed half the GPU hours left, ask with the numbers.
   (3) Page against real data: three-way proof, screenshots; docs (docs/simulations/fig02-double-pendulum.md, kaggle-sims.md row,

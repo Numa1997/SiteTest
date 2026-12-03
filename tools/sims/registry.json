@@ -67,7 +67,8 @@
    "page_url": "https://phyeinusul.com/simulations/Double%20Pendulum.html",
    "dataset_subtitle": "Fig. 2 Double Pendulum: every Kaggle run behind the page, as the site plays it",
    "dataset_about": "Two rods, two masses, chaos: the swing computed on Kaggle's GPU with the page's own RK4 (step 1/600 s, 64-bit) for every start the page offers, 20 s each, stored as packs of int16 frames.",
-   "free_disk": true
+   "free_disk": true,
+   "keep": "Kept on purpose (the user, 3 December 2026): training and test data for a physics-informed or learned model of the double pendulum. No page plays it; do not delete."
   },
   "double_pendulum_gpu": {
    "dataset": "numakoudsie/fig2-double-pendulum",
@@ -88,7 +89,8 @@
    "page_url": "https://phyeinusul.com/simulations/Double%20Pendulum.html",
    "dataset_subtitle": "Fig. 2 Double Pendulum: every Kaggle run behind the page, as the site plays it",
    "dataset_about": "Two rods, two masses, chaos: the swing computed on Kaggle's GPU with the page's own RK4 (step 1/600 s, 64-bit) for every start the page offers, 20 s each, stored as packs of int16 frames.",
-   "free_disk": true
+   "free_disk": true,
+   "keep": "Kept on purpose (the user, 3 December 2026): training and test data for a physics-informed or learned model of the double pendulum. No page plays it; do not delete."
   },
   "coupled": {
    "model": "tools/sims/coupled.py",
