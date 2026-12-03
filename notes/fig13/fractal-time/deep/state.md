@@ -172,3 +172,13 @@ until it reset. Only `indicator.md` finished; `longwatch.md` is a partial draft;
   Colab open in his browser and the runtime set to T4 by hand.
 - The kernel is portable: it writes to FIG13_OUT (default /kaggle/working) and counts the GPUs. A Colab T4 is one GPU, half the speed of
   Kaggle's two.
+
+## Handover from the mother session (3 December, 18:25 Berlin)
+- The mother session (ratio study) has finished. It is on main through PR #226 (11ca5dc2). It needs no GPU now or later, so the GPU agreement has ended.
+- Numa's decision, as passed on by the mother: this work becomes its own subpage of Fig. 13, which clearly extends it and is linked from the Fig. 13 page.
+  New files only; on the main page, only the link changes.
+- A layout session (session_01DGmqipomDeAB6DKu4FipMC, branch fig13-page-layout) reorganises momentum-spirographs.html. It owns that file,
+  including the link and a pointer paragraph at #zoom-title. Agreed path: public/simulations/fig13/fractal-time.html, with assets in
+  public/simulations/fig13/fractal-time/. I do not edit momentum-spirographs.html. Nothing goes to main before Numa judges the pictures (handoff rule).
+- Publishing, when Numa says yes: merge with the latest main, npm run build, test in a browser at 390 and 1440 px, open a PR and merge it by gh api REST,
+  verify live, update docs/simulations/fig13-momentum-spirographs.md and tools/inventory.py. No file over 24 MB under public/.
