@@ -67,7 +67,8 @@
    "page_url": "https://phyeinusul.com/simulations/Double%20Pendulum.html",
    "dataset_subtitle": "Fig. 2 Double Pendulum: every Kaggle run behind the page, as the site plays it",
    "dataset_about": "Two rods, two masses, chaos: the swing computed on Kaggle's GPU with the page's own RK4 (step 1/600 s, 64-bit) for every start the page offers, 20 s each, stored as packs of int16 frames.",
-   "free_disk": true
+   "free_disk": true,
+   "keep": "Kept on purpose (the user, 3 December 2026): training and test data for a physics-informed or learned model of the double pendulum. No page plays it; do not delete."
   },
   "double_pendulum_gpu": {
    "dataset": "numakoudsie/fig2-double-pendulum",
@@ -88,7 +89,8 @@
    "page_url": "https://phyeinusul.com/simulations/Double%20Pendulum.html",
    "dataset_subtitle": "Fig. 2 Double Pendulum: every Kaggle run behind the page, as the site plays it",
    "dataset_about": "Two rods, two masses, chaos: the swing computed on Kaggle's GPU with the page's own RK4 (step 1/600 s, 64-bit) for every start the page offers, 20 s each, stored as packs of int16 frames.",
-   "free_disk": true
+   "free_disk": true,
+   "keep": "Kept on purpose (the user, 3 December 2026): training and test data for a physics-informed or learned model of the double pendulum. No page plays it; do not delete."
   },
   "coupled": {
    "model": "tools/sims/coupled.py",
@@ -168,13 +170,21 @@
     "film.json",
     "film.mp4"
    ],
-   "about_files": "Flip-time film of Fig. 2 along the curve \"mass\" (Sand pours into the lower bob): 240 maps of 720 x 720 starts, film.mp4, poster.png, film.json. Manual: started by Run workflow once the smoke run has measured the time.",
+   "about_files": "Flip-time film of Fig. 2 along the curve \"mass\" (Sand pours into the lower bob): 240 maps of 720 x 720 starts, film.mp4, poster.png, film.json. Manual: computed only by Run workflow (each run takes about 2.5 h of GPU).",
    "store": "r2",
    "shards": 1,
    "format": 1,
    "gpu": true,
    "manual": true,
-   "pages": [],
+   "pages": [
+    {
+     "path": "/simulations/Double%20Pendulum.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 1100,
+     "probe": "(()=>{const sel=document.getElementById('film-curve');if(!sel)return {error:'no film figure on the page'};if(sel.value!=='mass'){sel.value='mass';sel.dispatchEvent(new Event('change'));return {waiting:true};}const s=window.__simData&&window.__simData.all&&window.__simData.all['double_pendulum_film_mass'];if(!s)return {waiting:true};if(s.err)return {error:s.err};const f=window.__dpFilm;if(!s.sha_ok||!s.gen||!f||!f.hdr)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,curve:f.hdr.curve.key,frames:f.hdr.params.frames,video_ready:document.getElementById('film-v').readyState};})()"
+    }
+   ],
    "dataset": "numakoudsie/fig2-double-pendulum",
    "dataset_title": "Fig. 2 Double Pendulum: simulation data",
    "figure": "Fig. 2 Double Pendulum",
@@ -189,13 +199,21 @@
     "film.json",
     "film.mp4"
    ],
-   "about_files": "Flip-time film of Fig. 2 along the curve \"length\" (The lower rod grows): 240 maps of 720 x 720 starts, film.mp4, poster.png, film.json. Manual: started by Run workflow once the smoke run has measured the time.",
+   "about_files": "Flip-time film of Fig. 2 along the curve \"length\" (The lower rod grows): 240 maps of 720 x 720 starts, film.mp4, poster.png, film.json. Manual: computed only by Run workflow (each run takes about 2.5 h of GPU).",
    "store": "r2",
    "shards": 1,
    "format": 1,
    "gpu": true,
    "manual": true,
-   "pages": [],
+   "pages": [
+    {
+     "path": "/simulations/Double%20Pendulum.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 1100,
+     "probe": "(()=>{const sel=document.getElementById('film-curve');if(!sel)return {error:'no film figure on the page'};if(sel.value!=='length'){sel.value='length';sel.dispatchEvent(new Event('change'));return {waiting:true};}const s=window.__simData&&window.__simData.all&&window.__simData.all['double_pendulum_film_length'];if(!s)return {waiting:true};if(s.err)return {error:s.err};const f=window.__dpFilm;if(!s.sha_ok||!s.gen||!f||!f.hdr)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,curve:f.hdr.curve.key,frames:f.hdr.params.frames,video_ready:document.getElementById('film-v').readyState};})()"
+    }
+   ],
    "dataset": "numakoudsie/fig2-double-pendulum",
    "dataset_title": "Fig. 2 Double Pendulum: simulation data",
    "figure": "Fig. 2 Double Pendulum",
@@ -210,13 +228,21 @@
     "film.json",
     "film.mp4"
    ],
-   "about_files": "Flip-time film of Fig. 2 along the curve \"ring\" (Once round the mass-length plane): 240 maps of 720 x 720 starts, film.mp4, poster.png, film.json. Manual: started by Run workflow once the smoke run has measured the time.",
+   "about_files": "Flip-time film of Fig. 2 along the curve \"ring\" (Once round the mass-length plane): 240 maps of 720 x 720 starts, film.mp4, poster.png, film.json. Manual: computed only by Run workflow (each run takes about 2.5 h of GPU).",
    "store": "r2",
    "shards": 1,
    "format": 1,
    "gpu": true,
    "manual": true,
-   "pages": [],
+   "pages": [
+    {
+     "path": "/simulations/Double%20Pendulum.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 1100,
+     "probe": "(()=>{const sel=document.getElementById('film-curve');if(!sel)return {error:'no film figure on the page'};if(sel.value!=='ring'){sel.value='ring';sel.dispatchEvent(new Event('change'));return {waiting:true};}const s=window.__simData&&window.__simData.all&&window.__simData.all['double_pendulum_film_ring'];if(!s)return {waiting:true};if(s.err)return {error:s.err};const f=window.__dpFilm;if(!s.sha_ok||!s.gen||!f||!f.hdr)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,curve:f.hdr.curve.key,frames:f.hdr.params.frames,video_ready:document.getElementById('film-v').readyState};})()"
+    }
+   ],
    "dataset": "numakoudsie/fig2-double-pendulum",
    "dataset_title": "Fig. 2 Double Pendulum: simulation data",
    "figure": "Fig. 2 Double Pendulum",
@@ -231,13 +257,21 @@
     "film.json",
     "film.mp4"
    ],
-   "about_files": "Flip-time film of Fig. 2 along the curve \"push\" (Every direction of a push): 240 maps of 720 x 720 starts, film.mp4, poster.png, film.json. Manual: started by Run workflow once the smoke run has measured the time.",
+   "about_files": "Flip-time film of Fig. 2 along the curve \"push\" (Every direction of a push): 240 maps of 720 x 720 starts, film.mp4, poster.png, film.json. Manual: computed only by Run workflow (each run takes about 2.5 h of GPU).",
    "store": "r2",
    "shards": 1,
    "format": 1,
    "gpu": true,
    "manual": true,
-   "pages": [],
+   "pages": [
+    {
+     "path": "/simulations/Double%20Pendulum.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 1100,
+     "probe": "(()=>{const sel=document.getElementById('film-curve');if(!sel)return {error:'no film figure on the page'};if(sel.value!=='push'){sel.value='push';sel.dispatchEvent(new Event('change'));return {waiting:true};}const s=window.__simData&&window.__simData.all&&window.__simData.all['double_pendulum_film_push'];if(!s)return {waiting:true};if(s.err)return {error:s.err};const f=window.__dpFilm;if(!s.sha_ok||!s.gen||!f||!f.hdr)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,curve:f.hdr.curve.key,frames:f.hdr.params.frames,video_ready:document.getElementById('film-v').readyState};})()"
+    }
+   ],
    "dataset": "numakoudsie/fig2-double-pendulum",
    "dataset_title": "Fig. 2 Double Pendulum: simulation data",
    "figure": "Fig. 2 Double Pendulum",
@@ -252,13 +286,21 @@
     "film.json",
     "film.mp4"
    ],
-   "about_files": "Flip-time film of Fig. 2 along the curve \"octave\" (The two tones stay an octave apart): 240 maps of 720 x 720 starts, film.mp4, poster.png, film.json. Manual: started by Run workflow once the smoke run has measured the time.",
+   "about_files": "Flip-time film of Fig. 2 along the curve \"octave\" (The two tones stay an octave apart): 240 maps of 720 x 720 starts, film.mp4, poster.png, film.json. Manual: computed only by Run workflow (each run takes about 2.5 h of GPU).",
    "store": "r2",
    "shards": 1,
    "format": 1,
    "gpu": true,
    "manual": true,
-   "pages": [],
+   "pages": [
+    {
+     "path": "/simulations/Double%20Pendulum.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 1100,
+     "probe": "(()=>{const sel=document.getElementById('film-curve');if(!sel)return {error:'no film figure on the page'};if(sel.value!=='octave'){sel.value='octave';sel.dispatchEvent(new Event('change'));return {waiting:true};}const s=window.__simData&&window.__simData.all&&window.__simData.all['double_pendulum_film_octave'];if(!s)return {waiting:true};if(s.err)return {error:s.err};const f=window.__dpFilm;if(!s.sha_ok||!s.gen||!f||!f.hdr)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,curve:f.hdr.curve.key,frames:f.hdr.params.frames,video_ready:document.getElementById('film-v').readyState};})()"
+    }
+   ],
    "dataset": "numakoudsie/fig2-double-pendulum",
    "dataset_title": "Fig. 2 Double Pendulum: simulation data",
    "figure": "Fig. 2 Double Pendulum",

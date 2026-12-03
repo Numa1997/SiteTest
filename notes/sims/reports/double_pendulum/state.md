@@ -47,6 +47,51 @@ Task (the user, 25 November 2026): kaggelize the next figure through the NEW eng
   RK4 rerun 12/12, pixel within the measured gap 12/12 (largest 17). Pixel tolerance now read from film.json (p99, at least 8).
 - Mass film: Run workflow double_pendulum_film_mass dispatched 23:34:06 Berlin, GitHub run 46528373539 (waited behind the smoke run's
   live check), under a monitor.
+- MASS FILM DONE: notebook v21, Tesla T4, landed on main 02:06:47 Berlin 1 December (data commit 06e31053), live check passed
+  02:11. Checks: energy-forbidden flips 0, mirror 1.0, GPU vs page RK4 48/48, step halving 1.0 (8 100 px, all within 0.05 s), film gap
+  mean 2.1 / p99 30. GPU 8 012 s (1.07e-8 s per start-step; bound was 9 030), Kaggle wall 8 108 s, carrying about 800 s
+  (8 908 s from start to landing). 243 files, 256 172 401 bytes in R2 (film.mp4 7 116 432). Flipped share 0.779 / 0.575 / 0.443
+  at m2/m1 = 0.1 / 1 / 10.
+- Page against the full mass film (all 240 maps downloaded, SHA-256 equal; served locally): 40 pins on 5 frames at 1600 and 390 px:
+  stored step = the page's RK4 rerun 40/40, pixel within the measured gap 40/40 (largest 22 of allowed 30), no page errors.
+- Length film: dispatched 02:07:21 Berlin, GitHub run 46550773953, started 02:11, under a monitor. Expected Kaggle wall about 8 108 s
+  (same grid and steps as mass) plus carrying about 800 s.
+- LENGTH FILM DONE: notebook v22, landed 04:44 Berlin 1 December. Checks: energy-forbidden 0, mirror 1.0, GPU vs page RK4 48/48,
+  step halving 1.0, film gap mean 2.0 / p99 26. GPU 8 201 s, Kaggle wall 8 275 s. Flipped share 0.693 / 0.573 / 0.491 at
+  l2/l1 = 0.2 / 1 / 5. The user decided (1 December, about 03:00): publish only when all five films are done.
+- RING FILM DONE: notebook v23, live_ok, ended 07:19 Berlin 1 December. Checks: energy-forbidden 0, mirror 1.0, GPU vs page RK4
+  48/48, step halving 1.0, film gap mean 2.0 / p99 31. GPU 8 344 s.
+- MISTAKE: after starting the ring film no monitor was armed, so nothing woke this session when it landed; push and octave were not
+  started until 2 December 20:26 Berlin (about 37 h lost). Rule for the rest: every dispatched run gets a monitor at once, and the
+  next run is queued behind the current one so the line never waits for this session.
+- 2 December: GPU used 25 892 s of 108 000 (22.8 h left, resets 5 December 01:00 Berlin). Push dispatched 20:26:52 Berlin (run
+  46951954418, running); octave queued behind it 20:27:57 (run 46952167089). Expected: push lands about 22:55, octave about 01:25
+  Berlin (each about 8 300 s on Kaggle plus about 800 s storing, measured on the first three films). Monitor armed.
+- PUSH DONE: v24, landed 22:58 Berlin 2 December, live check passed 23:04. Checks all passed, mirror pairs f / f+120 identical,
+  GPU 7 998 s, film gap 1.9 / 27. Flipped share 0.985 / 0.872 / 0.985 at u = 0, 1/4, 1/2.
+- OCTAVE DONE: v25, landed before 01:41 Berlin 3 December, live check passed. Checks all passed, octave_ratio 8.9e-16, GPU 8 096 s,
+  film gap 1.8 / 24. Flipped share 0.691 / 0.621 / 0.478 (l2/l1 = 0.295 / 1 / 3.387).
+- ALL FIVE FILMS EXIST. Page test 3 December (local copy of the site, every file SHA-256 checked): 76 pins on the five curves at
+  1600 and 390 px and on the German and Arabic pages: stored step = the page's RK4 rerun 76/76, pixel within the measured gap 76/76
+  (largest 23), no page errors, no sideways scroll on the phone, pointer sweep with Read off changes nothing, words rewritten 19 times in
+  5 s while playing (3.8 per second), 47 KaTeX nodes in section 9 and no raw \( left. Fix found by the test: dp-film.js took the data
+  root as '../', wrong on /de/ and /ar/ pages; now derived from its own script address.
+- Registry: pages and probes switched on for the five curves. docs/kaggle-sims.md row, PLAN.md row 2 updated.
+- LIVE (3 December 2026): PR 223 merged 01:47:10 Berlin (merge 7b06d63f), on phyeinusul.com at 01:48. Live page test in headless
+  Chromium: 32 pins on the five curves at 1600 and 390 px, English, German, Arabic: stored = page RK4 rerun 32/32, pixel within the
+  measured gap 32/32 (largest 23), no page errors, pointer sweep changes nothing, 19 text rewrites in 5 s (3.8 per second), 47 KaTeX
+  nodes in section 9, no sideways scroll on the phone.
+- Engine live checks (tools/sims/verify_live.py, run from this session 02:01-02:11 Berlin): all five passed (96 maps hashed through
+  /r2/, the rest by range, the page probe sha_ok true with each film's code commit); status files live_ok.
+  MISTAKE first: the same checks were run at 01:49 without Python Playwright in this container; each failed at the page step and
+  pushed a "failed" status file to main (commits a2e46456 ... 32168cb4). generations.json was not touched, so the page was never
+  affected; the rerun replaced the five status files. Lesson for engine/state.md: verify_live.py writes the status file on main even
+  when run by hand, so run it only where `python3 -c "import playwright"` works.
+- DECIDED (the user, 3 December 2026): KEEP the old Fig. 2 data (release sims-double_pendulum_gpu-2026-11-23, 7.05 GB, 360 000
+  starts x 20 s with twins, columns theta, omega, alpha, twin angles, log10 d; the smoke release; the registry entries). Reason: training
+  and testing data for a physics-informed or learned model of the pendulum (the alpha columns label the force law at about 1e9 states;
+  the twin runs give the error-growth yardstick). Do not delete. Limit to remember: chaos (lambda about 1.4 per second) makes any
+  learned model part from a single run after a few seconds; long horizons can only be judged statistically.
 - Then, in this order: (1) GPU hours left; Run workflow double_pendulum_film_smoke with a monitor; read bench and checks.
   (2) Full runs one by one, mass first; if the five together exceed half the GPU hours left, ask with the numbers.
   (3) Page against real data: three-way proof, screenshots; docs (docs/simulations/fig02-double-pendulum.md, kaggle-sims.md row,
