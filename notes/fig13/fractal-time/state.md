@@ -22,6 +22,7 @@ Also record Heyl's flip time (first |θ| ≥ π).
 ## Files (this branch)
 - `tools/fig13/kaggle_fractal_time.py`: t* and flip time per kick, numba-CUDA float64, GPU/CPU check (identical on the simulator).
 - `tools/fig13/render_fractal_time.py`: `paint` (PNGs) and `measure` (box dimension, uncertainty exponent, fat fit).
+- `notes/fig13/fractal-time/handoff-cowork.md`: handoff for a new (Cowork) session: where everything is, colours, a prompt.
 - `notes/fig13/fractal-time/storyboard.md`: the film's storyboard (the user said yes, 2 December 2026).
 - `notes/fig13/fractal-time/sources.md`: the four sources, read in full.
 - `tools/fig13/gift/fractal-time.html`: the film on the real arrays; 48 checks pass.
