@@ -7508,7 +7508,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/layout/inventory-before.json`](../notes/fig13/layout/inventory-before.json) | 227.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/layout/inventory-report-11ca5dc.md`](../notes/fig13/layout/inventory-report-11ca5dc.md) | 3.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/layout/inventory-report.md`](../notes/fig13/layout/inventory-report.md) | 3.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/layout/state.md`](../notes/fig13/layout/state.md) | 5.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/layout/state.md`](../notes/fig13/layout/state.md) | 5.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 
 </details>
 
