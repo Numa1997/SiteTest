@@ -1,3 +1,9 @@
+## Lesson of 3 December 2026 (Fig. 2 session)
+- tools/sims/verify_live.py pushes the status file to main even when run by hand. Run by hand in a container without Python Playwright,
+  it failed at the page step and wrote "failed" into five status files (commits a2e46456 ... 32168cb4); rerun with Playwright installed,
+  all five passed and wrote live_ok. Before running it by hand: python3 -c "import playwright" (pip install playwright==<the Node
+  version>, CHROMIUM=/opt/pw-browsers/chromium-1243/chrome-linux*/chrome).
+
 ## FIRST REAL RUN ON R2: PASSED (30 November 2026, recorded by the Fig. 2 session)
 - Run workflow sims_smoke, GitHub run 46525621645, started 23:17 Berlin by the engine session, watched by the Fig. 2 session's monitor.
   Kaggle notebook version 19 (queued 101 s, ran 7 s), 100 041 bytes stored in R2 as sims/sims_smoke/2026-11-30-v19/, data commit

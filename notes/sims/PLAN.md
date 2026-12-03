@@ -60,7 +60,7 @@ Checked page by page (which scripts each page loads, and whether they compute or
 | Order | Simulation | Page |
 |---|---|---|
 | 1 | Fig. 1 Wave interference | `public/simulations/Circular Wave Interference Visualization.html` · **plays data from Kaggle since 23 November 2026**: generation 2, model `tools/sims/wave_interference2.py` (notebook version 4, code 708802d, data commit 17db10b); the page blends the stored rings, so every slider keeps its old step; verified live 23 November 2026 (live check, sweep 2.8 % of frames behind); generation 1 removed ([study](reports/wave_interference/study.md)) |
-| 2 | Fig. 2 Double pendulum chaos | `public/simulations/Double Pendulum.html` |
+| 2 | Fig. 2 Double pendulum chaos | `public/simulations/Double Pendulum.html` · **flip-time films from Kaggle since 3 December 2026** (Fig. 2b, five curves through the parameter space, stored in R2; the live figure still computes in the browser, by the user's rule for chaotic simulations, [chaos-and-storage.md](chaos-and-storage.md)); [state](reports/double_pendulum/state.md) |
 | 3 | Fig. 3 Double-slit interference | `public/simulations/Interactive Double-Slit Experiment Visualization.html` |
 | 4 | Fig. 4 Transverse and longitudinal waves | `public/simulations/Transverse and longitudinal waves.html` |
 | 5 | Fig. 5 Circular water waves | `public/simulations/water-wave.html` |

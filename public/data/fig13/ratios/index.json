@@ -1,0 +1,1424 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/ratios/2026-12-03/",
+ "note": "Fig. 13 proportions study: 97 maps (Kaggle runs 2 and 3). Pictures as painted by paint.py, the raw float32 arrays (mean capped twin gap d, 720 x 1280), the Kaggle outputs and the checks of post_run3.py. Every object was read back after upload and matched this size and SHA-256.",
+ "total_bytes": 366352434,
+ "files": [
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.25-lam0.25.webp",
+   "file": "pictures/nat-mu0.25-lam0.25.webp",
+   "kind": "picture",
+   "size": 31228,
+   "sha256": "87880d9e5a1c46a8ae82f96fe3f5544d45318838824182aecd61aa1e8a55be22"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.25-lam0.5.webp",
+   "file": "pictures/nat-mu0.25-lam0.5.webp",
+   "kind": "picture",
+   "size": 50368,
+   "sha256": "661e2b11421b99f81cfd2fd7507f63903ff29f74c87cf964a0e33cbcb70ac2eb"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.25-lam1.webp",
+   "file": "pictures/nat-mu0.25-lam1.webp",
+   "kind": "picture",
+   "size": 76678,
+   "sha256": "01a68e64055116f6c4906e53c000b1a5be0ff84d3aa1a1e4f084f62993df3096"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.25-lam2.webp",
+   "file": "pictures/nat-mu0.25-lam2.webp",
+   "kind": "picture",
+   "size": 104122,
+   "sha256": "80da64a62f93a853251c00dbfe584a2c4e7a42dfd1d5eb3468cc1615f4a6127c"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.25-lam4.webp",
+   "file": "pictures/nat-mu0.25-lam4.webp",
+   "kind": "picture",
+   "size": 92590,
+   "sha256": "82f4fada122fb801a9d72470384add78f506400c1542d0b3a99602fe40b9e2b8"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.5-lam0.25.webp",
+   "file": "pictures/nat-mu0.5-lam0.25.webp",
+   "kind": "picture",
+   "size": 34496,
+   "sha256": "7c13d2569471cdbcc0342044322bd8ddff0306887c6aedb941c358bd51d3da32"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.5-lam0.5.webp",
+   "file": "pictures/nat-mu0.5-lam0.5.webp",
+   "kind": "picture",
+   "size": 50476,
+   "sha256": "8ffb0fe20bdab56fa21a90b16dd7036555c30f259f20b89710fb17320706dd85"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.5-lam1.webp",
+   "file": "pictures/nat-mu0.5-lam1.webp",
+   "kind": "picture",
+   "size": 74932,
+   "sha256": "bf478dd47d8d9dca07a474348b42eb8fc6947e4df620e087e0d6c0270b6cc317"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.5-lam2.webp",
+   "file": "pictures/nat-mu0.5-lam2.webp",
+   "kind": "picture",
+   "size": 95182,
+   "sha256": "3059506584f17315f60bd03102679653321c31368510b2d9dfeb97adc3d846e8"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.5-lam4.webp",
+   "file": "pictures/nat-mu0.5-lam4.webp",
+   "kind": "picture",
+   "size": 68866,
+   "sha256": "cc08d76c84175d7e67b9cb0e80c03da249e93ddf4ad050ab803f29d5f6f28d90"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1-lam0.25.webp",
+   "file": "pictures/nat-mu1-lam0.25.webp",
+   "kind": "picture",
+   "size": 35594,
+   "sha256": "803ddd9143c96defd3e975fe7b69518ba2337c3d2fec66e0fcb4cb82590b6f2e"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1-lam0.5.webp",
+   "file": "pictures/nat-mu1-lam0.5.webp",
+   "kind": "picture",
+   "size": 51350,
+   "sha256": "995595f3827ab8e026b2b32b2c42696e641231793be9eab5aa5e8f4e139edf98"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1-lam1.webp",
+   "file": "pictures/nat-mu1-lam1.webp",
+   "kind": "picture",
+   "size": 72736,
+   "sha256": "373c342e5352f861cfafe137223f47f80fd7219774fb0b98215ea846ee244655"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1-lam2.webp",
+   "file": "pictures/nat-mu1-lam2.webp",
+   "kind": "picture",
+   "size": 88708,
+   "sha256": "52cd245d7c89c57f6fc95e057af042811c33078ccb3cdd624ee6fd5b4fc95cba"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1-lam4.webp",
+   "file": "pictures/nat-mu1-lam4.webp",
+   "kind": "picture",
+   "size": 58482,
+   "sha256": "743ce18fd60db5c455bd4e13c1adff3124f3b4aa2a9748585532ca68680a40a8"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2-lam0.25.webp",
+   "file": "pictures/nat-mu2-lam0.25.webp",
+   "kind": "picture",
+   "size": 36886,
+   "sha256": "aea9ff3d8e39ee15567658b05d592a7ea42aa7835b82ff2ffa92183f35daf77d"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2-lam0.5.webp",
+   "file": "pictures/nat-mu2-lam0.5.webp",
+   "kind": "picture",
+   "size": 50594,
+   "sha256": "a087174048a8a0326a3477bfe198c8626fd1bc4402a50be81cdab8a0e3f227df"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2-lam1.webp",
+   "file": "pictures/nat-mu2-lam1.webp",
+   "kind": "picture",
+   "size": 72688,
+   "sha256": "5d4cafe99a6b3dcaeb1c4ae11bfa351fcf6398880ca57748e175c0cc35a18aa6"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2-lam2.webp",
+   "file": "pictures/nat-mu2-lam2.webp",
+   "kind": "picture",
+   "size": 87568,
+   "sha256": "61d22e535401d5d21cc06f9844572c41b485fa5abc64b133602967dff9064b42"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2-lam4.webp",
+   "file": "pictures/nat-mu2-lam4.webp",
+   "kind": "picture",
+   "size": 60076,
+   "sha256": "9e3b418d4f610e98ecd82afca4cb24886233970516a7095d00047a3061a98a40"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu4-lam0.25.webp",
+   "file": "pictures/nat-mu4-lam0.25.webp",
+   "kind": "picture",
+   "size": 38868,
+   "sha256": "f5c093461b9b5ea3c1bc13295213206b2879ba74526188651f562c8173fdba67"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu4-lam0.5.webp",
+   "file": "pictures/nat-mu4-lam0.5.webp",
+   "kind": "picture",
+   "size": 52616,
+   "sha256": "d66683562589ada3cbe19efd825a4e423b67d2114f086f1a0f44d99a47efd2e3"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu4-lam1.webp",
+   "file": "pictures/nat-mu4-lam1.webp",
+   "kind": "picture",
+   "size": 77748,
+   "sha256": "6db4dc8f7ef4c20651c19270740fc6f03039e78bc46d761b83b33aa37a5d5a77"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu4-lam2.webp",
+   "file": "pictures/nat-mu4-lam2.webp",
+   "kind": "picture",
+   "size": 95944,
+   "sha256": "8c8801f96c26a5f08e794939722b71fa01bdd3f5a9b93baaad6d2d8863eeaff5"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu4-lam4.webp",
+   "file": "pictures/nat-mu4-lam4.webp",
+   "kind": "picture",
+   "size": 83510,
+   "sha256": "3ecb0f72f689915b16e1257728bb2168a71d7f32cd7ce5818b79512c5cbae091"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-tau-half.webp",
+   "file": "pictures/nat-tau-half.webp",
+   "kind": "picture",
+   "size": 46088,
+   "sha256": "87c0d662347008a43ea2a746bed835d6feece0144a44f5bef16d189c3771c01e"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-tau-x4.webp",
+   "file": "pictures/nat-tau-x4.webp",
+   "kind": "picture",
+   "size": 74524,
+   "sha256": "f16205f4e2104de5c7f66129eb4cbce2b28c3c7ecedb140668fb6fbe7188cb3c"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-offset-1e-6.webp",
+   "file": "pictures/nat-offset-1e-6.webp",
+   "kind": "picture",
+   "size": 41060,
+   "sha256": "7916b27e8ea751acc9e5037dea19243699dbdd6beb511a0590de0790500f74ec"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-default.webp",
+   "file": "pictures/si-default.webp",
+   "kind": "picture",
+   "size": 109972,
+   "sha256": "c989b08d73272c80c514786c7745281e2bb4399175ef490535eb66a536c905a7"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-m0.5.webp",
+   "file": "pictures/si-m0.5.webp",
+   "kind": "picture",
+   "size": 40360,
+   "sha256": "09c85104e898b59258425b03054f8551974a0a2e9d025b7a14c7e641c5f50b8f"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-l0.5.webp",
+   "file": "pictures/si-l0.5.webp",
+   "kind": "picture",
+   "size": 26574,
+   "sha256": "0ae2b675b59a2308874fbf8bef1d4aa896e8b3a127b050852770650ef2bb4fad"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-g0.5.webp",
+   "file": "pictures/si-g0.5.webp",
+   "kind": "picture",
+   "size": 59006,
+   "sha256": "b8786bcbae3eed9ca66ac38eeb435d519a85c3a007694387ad890b905a1a3b44"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-m0.75.webp",
+   "file": "pictures/si-m0.75.webp",
+   "kind": "picture",
+   "size": 70712,
+   "sha256": "f873ff4c3fba8475ea818d4437829e9f430ac330abea724ed67793acf9673926"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-l0.75.webp",
+   "file": "pictures/si-l0.75.webp",
+   "kind": "picture",
+   "size": 59386,
+   "sha256": "8cdf1056da082d3dc45d96b062a71a50398959810e21c315b1b09c8b049fd63e"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-g0.75.webp",
+   "file": "pictures/si-g0.75.webp",
+   "kind": "picture",
+   "size": 84910,
+   "sha256": "c80eae4e57b88010b0cf25b216d34218584aa4a66fdf3ff05ea0088d5f26e7da"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-m1.5.webp",
+   "file": "pictures/si-m1.5.webp",
+   "kind": "picture",
+   "size": 200616,
+   "sha256": "5a102fcf38343cad63c8094f461c08b60b3bd0df67b70e19851c184e79df5b09"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-l1.5.webp",
+   "file": "pictures/si-l1.5.webp",
+   "kind": "picture",
+   "size": 254348,
+   "sha256": "7d170a129b528210792067ff870c139d165d928e7f40b937017a0c937306beae"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-g1.5.webp",
+   "file": "pictures/si-g1.5.webp",
+   "kind": "picture",
+   "size": 153134,
+   "sha256": "04b78faafef216ef43d28aabe563114aec9c706e013218ff34387d1406188123"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-m2.webp",
+   "file": "pictures/si-m2.webp",
+   "kind": "picture",
+   "size": 310548,
+   "sha256": "06b18fa696775b32728a264f22d34a27a96677747d71c94dbfb491b9f84f295f"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-l2.webp",
+   "file": "pictures/si-l2.webp",
+   "kind": "picture",
+   "size": 625872,
+   "sha256": "32795c98753108a33dc9a1f62eaa73ffac7c0667b61ac322209fb71067fa2db0"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/si-g2.webp",
+   "file": "pictures/si-g2.webp",
+   "kind": "picture",
+   "size": 190958,
+   "sha256": "25a521fb60f9d9c7132a869acbd4ef4b2dfce52eea0c96449ef081b858f7d067"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.25-lam0.353553.webp",
+   "file": "pictures/nat-mu0.25-lam0.353553.webp",
+   "kind": "picture",
+   "size": 39526,
+   "sha256": "99be0929b5010fbf6a19468fe1d685c1a81a1f768ce4e2a7853969a39428b260"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.25-lam0.707107.webp",
+   "file": "pictures/nat-mu0.25-lam0.707107.webp",
+   "kind": "picture",
+   "size": 62226,
+   "sha256": "c61d709afc431f93c6b9cade3b6c45c2efaaf18038edc49d3e123b13188bcb9d"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.25-lam1.41421.webp",
+   "file": "pictures/nat-mu0.25-lam1.41421.webp",
+   "kind": "picture",
+   "size": 94244,
+   "sha256": "5ef4933dd097774381674fef8cab12b7ce45d89d268a07d6313bb638c09dc729"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.25-lam2.82843.webp",
+   "file": "pictures/nat-mu0.25-lam2.82843.webp",
+   "kind": "picture",
+   "size": 103902,
+   "sha256": "83c20dd5abedeac17878c014b745f1dcdcf9711b5fb1879494592fed497d51a2"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.353553-lam0.25.webp",
+   "file": "pictures/nat-mu0.353553-lam0.25.webp",
+   "kind": "picture",
+   "size": 33586,
+   "sha256": "ac20888ead47b70b3b8cc06c55bc4ed7b66de438f890fb770bcb66e7e0ec558e"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.353553-lam0.353553.webp",
+   "file": "pictures/nat-mu0.353553-lam0.353553.webp",
+   "kind": "picture",
+   "size": 40776,
+   "sha256": "dee2f54100fd75002cc2fb15cc4665138c508844c2066f6f1966a5d90a9caaaa"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.353553-lam0.5.webp",
+   "file": "pictures/nat-mu0.353553-lam0.5.webp",
+   "kind": "picture",
+   "size": 50646,
+   "sha256": "63ef8acd3dd8a91696425c5bfef1321301f37bd688b5509e26c854758e8bdce9"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.353553-lam0.707107.webp",
+   "file": "pictures/nat-mu0.353553-lam0.707107.webp",
+   "kind": "picture",
+   "size": 62834,
+   "sha256": "fa5a9d86ddb2a000f26487d58f7f53921a82bc1fdfab68752fdee3fde50f8a74"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.353553-lam1.webp",
+   "file": "pictures/nat-mu0.353553-lam1.webp",
+   "kind": "picture",
+   "size": 75346,
+   "sha256": "afb224f4386b75ae6af790aeb047e04e062f68e7e191439195b18b0509d6836f"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.353553-lam1.41421.webp",
+   "file": "pictures/nat-mu0.353553-lam1.41421.webp",
+   "kind": "picture",
+   "size": 91156,
+   "sha256": "f55fd6481ce755dcd00cd76a279bb85003b807a32402fffabdf83a0c1551a24b"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.353553-lam2.webp",
+   "file": "pictures/nat-mu0.353553-lam2.webp",
+   "kind": "picture",
+   "size": 101014,
+   "sha256": "11f7b229fc98aa008368aa027ce0f738134360bfa1acb02ba705249c415b5322"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.353553-lam2.82843.webp",
+   "file": "pictures/nat-mu0.353553-lam2.82843.webp",
+   "kind": "picture",
+   "size": 96328,
+   "sha256": "647f58ee0d306a948a201e79cc8e55c16e411ee3e6b71fa171d58b054d6e5d6d"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.353553-lam4.webp",
+   "file": "pictures/nat-mu0.353553-lam4.webp",
+   "kind": "picture",
+   "size": 80094,
+   "sha256": "8766840c0e5dde43ab841aba906dc6b2e1405627d1302119b4cfbba74843194e"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.5-lam0.353553.webp",
+   "file": "pictures/nat-mu0.5-lam0.353553.webp",
+   "kind": "picture",
+   "size": 41612,
+   "sha256": "5cb3b95e051f32bebb14418730e306356a3fdadb0621e51e89983b9fbde5655b"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.5-lam0.707107.webp",
+   "file": "pictures/nat-mu0.5-lam0.707107.webp",
+   "kind": "picture",
+   "size": 62938,
+   "sha256": "40b83d88bfa57e5aee35d60cff38ed9aaa637de9b1853d2ba3178df4047a8e20"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.5-lam1.41421.webp",
+   "file": "pictures/nat-mu0.5-lam1.41421.webp",
+   "kind": "picture",
+   "size": 88484,
+   "sha256": "389089d5fd46219154dd53f5412298acea64a3743d0629936b6fac29367273b3"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.5-lam2.82843.webp",
+   "file": "pictures/nat-mu0.5-lam2.82843.webp",
+   "kind": "picture",
+   "size": 87604,
+   "sha256": "853a09191ad4d92d0f7a82e2738c0bbab3dd71ff78d216a40271863bd81ac902"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.707107-lam0.25.webp",
+   "file": "pictures/nat-mu0.707107-lam0.25.webp",
+   "kind": "picture",
+   "size": 34938,
+   "sha256": "249a7be54c60b7f8c4434c0e6ee67438863cf71f6b7a4d0d67a8efb1682d3f8e"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.707107-lam0.353553.webp",
+   "file": "pictures/nat-mu0.707107-lam0.353553.webp",
+   "kind": "picture",
+   "size": 42082,
+   "sha256": "af911041388b1b8f29b465bb77b37fbb3d6f04573d561f9f480aa612f9676d1a"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.707107-lam0.5.webp",
+   "file": "pictures/nat-mu0.707107-lam0.5.webp",
+   "kind": "picture",
+   "size": 50794,
+   "sha256": "dc0019484142c1f7ed12c49932cfb20e76abba32b684e5cb1dbbed0e848dce30"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.707107-lam0.707107.webp",
+   "file": "pictures/nat-mu0.707107-lam0.707107.webp",
+   "kind": "picture",
+   "size": 62202,
+   "sha256": "2633b303164d219afe6e84166360ce0c00c5baf4bc2d0fa28a29a0e9e3004617"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.707107-lam1.webp",
+   "file": "pictures/nat-mu0.707107-lam1.webp",
+   "kind": "picture",
+   "size": 73738,
+   "sha256": "09a8525e9093f242f6ba68bcc7b5376226ae4396c7708648939a34aab071eaa0"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.707107-lam1.41421.webp",
+   "file": "pictures/nat-mu0.707107-lam1.41421.webp",
+   "kind": "picture",
+   "size": 86538,
+   "sha256": "b71583fea8413f3dffe278993ee0780398b3f6695c51ab471114de94ea581bdb"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.707107-lam2.webp",
+   "file": "pictures/nat-mu0.707107-lam2.webp",
+   "kind": "picture",
+   "size": 91614,
+   "sha256": "2a44c71cd507cea44d2a23660aca5c68bda0c8035e7cd03ff524c312a4d1ff51"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.707107-lam2.82843.webp",
+   "file": "pictures/nat-mu0.707107-lam2.82843.webp",
+   "kind": "picture",
+   "size": 81442,
+   "sha256": "98deab5b48e7cfe1833a7ac4820c596a2bc7dc268a002651600b0edcbf936f75"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu0.707107-lam4.webp",
+   "file": "pictures/nat-mu0.707107-lam4.webp",
+   "kind": "picture",
+   "size": 62466,
+   "sha256": "dda0b401b95701568f5d03438703ed84f4fa5f075915e74ef91a08eb6f515337"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1-lam0.353553.webp",
+   "file": "pictures/nat-mu1-lam0.353553.webp",
+   "kind": "picture",
+   "size": 42278,
+   "sha256": "88e12c60eae9c97fbace8bcfda9855160be490cbefbe033e1f430aa0afdae8cc"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1-lam0.707107.webp",
+   "file": "pictures/nat-mu1-lam0.707107.webp",
+   "kind": "picture",
+   "size": 61668,
+   "sha256": "bd6ad2364cacdc0bba913370e01063c51640c42e8ad4823402725ad86b419b8b"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1-lam1.41421.webp",
+   "file": "pictures/nat-mu1-lam1.41421.webp",
+   "kind": "picture",
+   "size": 84870,
+   "sha256": "03cb1998f691eca2e2619d41580081042f5c74828147449e170aa594d16a3842"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1-lam2.82843.webp",
+   "file": "pictures/nat-mu1-lam2.82843.webp",
+   "kind": "picture",
+   "size": 76926,
+   "sha256": "70f05c7914665a41d5851be8cc40be4bd04dbe3ea31385791f8927371a083e5a"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1.41421-lam0.25.webp",
+   "file": "pictures/nat-mu1.41421-lam0.25.webp",
+   "kind": "picture",
+   "size": 36260,
+   "sha256": "12453a9ed960d2bf2651541b2d3d1226527875989eec70abc1977432efdf4fc1"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1.41421-lam0.353553.webp",
+   "file": "pictures/nat-mu1.41421-lam0.353553.webp",
+   "kind": "picture",
+   "size": 42024,
+   "sha256": "244986126508516793360080a6c1bd65cad54f04d8e0380be2845b78d52b9ccc"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1.41421-lam0.5.webp",
+   "file": "pictures/nat-mu1.41421-lam0.5.webp",
+   "kind": "picture",
+   "size": 50682,
+   "sha256": "5b28cc588ec95daa411d1dc138bd55647ed7deb037a93f7496857b60ad4c02bc"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1.41421-lam0.707107.webp",
+   "file": "pictures/nat-mu1.41421-lam0.707107.webp",
+   "kind": "picture",
+   "size": 61720,
+   "sha256": "846ee632bf4750f943ac23273776d460fa886672cda272bbc5adb18b281ba333"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1.41421-lam1.webp",
+   "file": "pictures/nat-mu1.41421-lam1.webp",
+   "kind": "picture",
+   "size": 72312,
+   "sha256": "89df1c610c44209b77806fa0a1f0878d4eea98c5c74ffaca480f900fc4737d37"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1.41421-lam1.41421.webp",
+   "file": "pictures/nat-mu1.41421-lam1.41421.webp",
+   "kind": "picture",
+   "size": 84104,
+   "sha256": "1cf996e76a185a3c44c0cf44381a679e3221b8336883a726b62961df1e851da5"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1.41421-lam2.webp",
+   "file": "pictures/nat-mu1.41421-lam2.webp",
+   "kind": "picture",
+   "size": 87298,
+   "sha256": "e58aac68e19b58a276685ba32f379fc7b90938afeb2ab95b91248edb2794a2a6"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1.41421-lam2.82843.webp",
+   "file": "pictures/nat-mu1.41421-lam2.82843.webp",
+   "kind": "picture",
+   "size": 73992,
+   "sha256": "10de1b1c5f558b0eb8bd824adb5f527fef7671eb3fa8b52af3a59c0cc62d47bf"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu1.41421-lam4.webp",
+   "file": "pictures/nat-mu1.41421-lam4.webp",
+   "kind": "picture",
+   "size": 57296,
+   "sha256": "d78fbb4fc3faf2664808aba0c23f45c54c3ab733f59bff8dbdf2fc761741e481"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2-lam0.353553.webp",
+   "file": "pictures/nat-mu2-lam0.353553.webp",
+   "kind": "picture",
+   "size": 42466,
+   "sha256": "48a160a84a026c5f871b7ead260ba02b3fe35d800f7803b91f00bcbccd37d1d0"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2-lam0.707107.webp",
+   "file": "pictures/nat-mu2-lam0.707107.webp",
+   "kind": "picture",
+   "size": 61958,
+   "sha256": "087dee6946260e1f24d272c914168e7a5eaa52b9471a43ef80971fdc11fcd892"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2-lam1.41421.webp",
+   "file": "pictures/nat-mu2-lam1.41421.webp",
+   "kind": "picture",
+   "size": 84334,
+   "sha256": "34235bead96df673eee4b475cea046a19f52be950c79a38c3f7d784f19502dfa"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2-lam2.82843.webp",
+   "file": "pictures/nat-mu2-lam2.82843.webp",
+   "kind": "picture",
+   "size": 73866,
+   "sha256": "4c76e542c3f5f257f74decb1bddc8301146d55cd5184aa8686aea4d1824c1595"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2.82843-lam0.25.webp",
+   "file": "pictures/nat-mu2.82843-lam0.25.webp",
+   "kind": "picture",
+   "size": 37866,
+   "sha256": "3136d2724f06a31964195ce1a44bb49ee10b0027f2a951db6e3ad1930723c473"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2.82843-lam0.353553.webp",
+   "file": "pictures/nat-mu2.82843-lam0.353553.webp",
+   "kind": "picture",
+   "size": 43518,
+   "sha256": "65679a896ee06636a06f343144650e7210c730f7019700e925aaa46c34246141"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2.82843-lam0.5.webp",
+   "file": "pictures/nat-mu2.82843-lam0.5.webp",
+   "kind": "picture",
+   "size": 50534,
+   "sha256": "7292db1551fc6cf5d0d84e55d87a1c24db4454515eb65375379b1b43a6a5daf3"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2.82843-lam0.707107.webp",
+   "file": "pictures/nat-mu2.82843-lam0.707107.webp",
+   "kind": "picture",
+   "size": 62124,
+   "sha256": "cda3a540d52b7ef6a1f53e5a9c2f992835fbbae7cffe78aab1aa7c1dc86b0437"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2.82843-lam1.webp",
+   "file": "pictures/nat-mu2.82843-lam1.webp",
+   "kind": "picture",
+   "size": 73896,
+   "sha256": "8efa4bdc1be116de8c36603d512758acd300f34adac51eba23ab0216a0ac0555"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2.82843-lam1.41421.webp",
+   "file": "pictures/nat-mu2.82843-lam1.41421.webp",
+   "kind": "picture",
+   "size": 86728,
+   "sha256": "eedba6306c292513decc58f089047249cc95de1b9bec7ece8c4c4ef63beb882c"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2.82843-lam2.webp",
+   "file": "pictures/nat-mu2.82843-lam2.webp",
+   "kind": "picture",
+   "size": 88632,
+   "sha256": "a867c56be02761c9af012e8e848bf47421930bf30203116f7e085b9e2fa3b403"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2.82843-lam2.82843.webp",
+   "file": "pictures/nat-mu2.82843-lam2.82843.webp",
+   "kind": "picture",
+   "size": 76108,
+   "sha256": "883f3195c3f90524021ba0f9a861d3a9b6e09e42210875739ec6367280511b32"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu2.82843-lam4.webp",
+   "file": "pictures/nat-mu2.82843-lam4.webp",
+   "kind": "picture",
+   "size": 70036,
+   "sha256": "bc5b537131f9e75159658c05f108ca26b4f3d7e0a690f8421d38229d54501ea7"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu4-lam0.353553.webp",
+   "file": "pictures/nat-mu4-lam0.353553.webp",
+   "kind": "picture",
+   "size": 44564,
+   "sha256": "9676a81776ff346016be4bccb304230b3a58b38569e17ada2b3e14386e761695"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu4-lam0.707107.webp",
+   "file": "pictures/nat-mu4-lam0.707107.webp",
+   "kind": "picture",
+   "size": 63620,
+   "sha256": "364ef4eeddf376040c8a7a110f69cafc43a1a79f1a9b9ff7c961811f75f62125"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu4-lam1.41421.webp",
+   "file": "pictures/nat-mu4-lam1.41421.webp",
+   "kind": "picture",
+   "size": 89830,
+   "sha256": "1471d814adbe0165706c081edbbba43917f248d593967b1e3c94e46eb3e5a3ef"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/pictures/nat-mu4-lam2.82843.webp",
+   "file": "pictures/nat-mu4-lam2.82843.webp",
+   "kind": "picture",
+   "size": 91302,
+   "sha256": "04907b1508c1ae43800549655c57b992c9cc9e366ea5eca42de1fc9363d9a49f"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/maps.json",
+   "file": "maps.json",
+   "kind": "page index",
+   "size": 79062,
+   "sha256": "6d4139cd19bd7991ccd4e629c5d790edb4c8e584620a00307536abab0acbbdb5"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.25-lam0.25.npy",
+   "file": "arrays/nat-mu0.25-lam0.25.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "9a96170170fe8b684e3d2ea1b17853d8b142cf322f22f28b1d6cefb18bbb41a2"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.25-lam0.5.npy",
+   "file": "arrays/nat-mu0.25-lam0.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "0f8362a7a031a1943898753330f317e1ccd3dcbe67de9e2daf11f5cbc40d1cc2"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.25-lam1.npy",
+   "file": "arrays/nat-mu0.25-lam1.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "e3388a82bbb9676dff46310321595aeee688535a0a06642068ef923ddc6587fd"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.25-lam2.npy",
+   "file": "arrays/nat-mu0.25-lam2.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "5719b33ce4dd0a5d1f37c72fdccc0840c7c75950b849dcdecbc91be87f777873"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.25-lam4.npy",
+   "file": "arrays/nat-mu0.25-lam4.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "2cf89ce2df985393092bbc8907429c80945b48987a57b5e97c5e48601dd3b8c9"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.5-lam0.25.npy",
+   "file": "arrays/nat-mu0.5-lam0.25.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "9eedbb7bca9685f476d11516b5442002f8b72bcf942f90aa751eb9a86333be0b"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.5-lam0.5.npy",
+   "file": "arrays/nat-mu0.5-lam0.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "2b1bd7baecd5d9410182b76500468bd09494ab79567299650348ff861739ad34"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.5-lam1.npy",
+   "file": "arrays/nat-mu0.5-lam1.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "984b5aa3553a9223ce1384696d8e4bf55ae19e828dd15c32a6c2861763cb02ed"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.5-lam2.npy",
+   "file": "arrays/nat-mu0.5-lam2.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "4b83b238cf0a2f4077abe34b8920a6d79e3bb721fb73db759c89363613eae4c9"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.5-lam4.npy",
+   "file": "arrays/nat-mu0.5-lam4.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "f22a681533da8ec6f7a29064a38c4609f073ef96165f602a4042a9305fc7c460"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1-lam0.25.npy",
+   "file": "arrays/nat-mu1-lam0.25.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "8300c9e8fa37f88ad931ebb22bf7ad4ad65b3a9d0b0aeca6effdc41c90c8b38b"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1-lam0.5.npy",
+   "file": "arrays/nat-mu1-lam0.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "b760967cf7c164373149a86c69bac354b06de6e6c3e719ebda98b8d5b990d75e"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1-lam1.npy",
+   "file": "arrays/nat-mu1-lam1.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "18045dc245df202ae3fe7655f45dc5f724fe3cc612496cb2e8d33fe3fcf12c79"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1-lam2.npy",
+   "file": "arrays/nat-mu1-lam2.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "549f7af2a1febcc676fcc582d2b9b1755eaab626f39ff9e80e85ca40cee042d2"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1-lam4.npy",
+   "file": "arrays/nat-mu1-lam4.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "3e696be47948dd8fcd7d341bc426cdd9f9340a0110783dc3dd577a4d2413d449"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2-lam0.25.npy",
+   "file": "arrays/nat-mu2-lam0.25.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "760ce4cdc98543057697bc77c8a8e04cd715838a0b5b3dff657071b36a1ff8cf"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2-lam0.5.npy",
+   "file": "arrays/nat-mu2-lam0.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "4a508495a9d962d7c33b478de565990c420528a6006ed4c57b246a5cac521f23"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2-lam1.npy",
+   "file": "arrays/nat-mu2-lam1.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "47b6c1ea4397c6046778996b07f496505a98005308f2dac2610bd7e5f0347913"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2-lam2.npy",
+   "file": "arrays/nat-mu2-lam2.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "86ff675a3eb5f14db71876676cca045d099c9bcb83500c7866e853d810c8f3f5"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2-lam4.npy",
+   "file": "arrays/nat-mu2-lam4.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "fc8143385d12bcaef144033f85c605611f8dc737bfc1d9f94f58f5bb228d21b9"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu4-lam0.25.npy",
+   "file": "arrays/nat-mu4-lam0.25.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "2e7ed5d67caa223cb0db4b6bd8cd83279eff2c2c63b70a01f24a3ddc5ec9b2e3"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu4-lam0.5.npy",
+   "file": "arrays/nat-mu4-lam0.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "2ca17afa613d09b37134662b2be2f28bf7b1adb28da5775b1f8640dfd43af803"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu4-lam1.npy",
+   "file": "arrays/nat-mu4-lam1.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "9f99fdd5f1840c72cce856c9873bb3350c4e308cf5a93c827a1042237eea8537"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu4-lam2.npy",
+   "file": "arrays/nat-mu4-lam2.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "ca589f02a0cd121da77b98f805e834eb7936642ef38d9c282f0e39a7c6520ccd"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu4-lam4.npy",
+   "file": "arrays/nat-mu4-lam4.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "a3dd7b387c4faedc44733b1b2af125f7d9ccb9145279e18be438528b8b6e2f6f"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-tau-half.npy",
+   "file": "arrays/nat-tau-half.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "35502927f7546799df8305b4a14812c6793a1dca4c32564ba8a2b7a86347845e"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-tau-x4.npy",
+   "file": "arrays/nat-tau-x4.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "d281561b8a3bfb5c6377d7ae8cc27a7069ad93f4b054e254da8d6718366e1e5f"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-offset-1e-6.npy",
+   "file": "arrays/nat-offset-1e-6.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "27a077c877dd26c112adfd5891b8aa0f76bc8425837b2ffa010554b3a4e18bab"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-default.npy",
+   "file": "arrays/si-default.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "d50e0c33171ff989badbae0ac04306c9b46053497ad17303e7f82c404d2dfdc8"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-m0.5.npy",
+   "file": "arrays/si-m0.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "7b1b9474f41b91e95fd92cf380e204f445ae69485409e1bf05188a684fd8ebbd"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-l0.5.npy",
+   "file": "arrays/si-l0.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "2fe2ecb0a9f2155d53b0fb9188efde5bdd253a2df5437ba8ea9d0405a0aaa8b6"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-g0.5.npy",
+   "file": "arrays/si-g0.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "766598640f24118060d37ce3e17d631fd54e5b20ed60fd94f6fdf5bb474d4cd2"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-m0.75.npy",
+   "file": "arrays/si-m0.75.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "e215c5720ac2de71e6e661fcfe74b51f2b0dba91d553963a68f46c308541c0b7"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-l0.75.npy",
+   "file": "arrays/si-l0.75.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "a9636bc3b7067b8dbd896fa53f521142893abd90841376a3bcc8325209323ddb"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-g0.75.npy",
+   "file": "arrays/si-g0.75.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "372ca739f0e14eeb66d15ebb84c653da76ff89251870ce78f6d42529b7a14466"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-m1.5.npy",
+   "file": "arrays/si-m1.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "8d5805753f9c48b193626a79277aa0ff43df8d26356f623e6c49b7d95971ad42"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-l1.5.npy",
+   "file": "arrays/si-l1.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "e4d40613188e8f6a16920f2ef23af8e6ccd8299b89f67177a92dd56531838bd1"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-g1.5.npy",
+   "file": "arrays/si-g1.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "4557190432a274f76497d39929f3ee1022801e56100a4109760ad58f0b714a1d"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-m2.npy",
+   "file": "arrays/si-m2.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "14968653da9c4dea5f7755c1d06be99953d6a27798bf35a60e48d9805554f88c"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-l2.npy",
+   "file": "arrays/si-l2.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "f51375f8e5cfd3987b83f273c7864cb5ffdb918c9c4fa8f32e8304365ae45f83"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/si-g2.npy",
+   "file": "arrays/si-g2.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "ac054a60c6a372ee04fbaf0cf50c2bd5396a49a5f902c5222b97f46ba07e239e"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.25-lam0.353553.npy",
+   "file": "arrays/nat-mu0.25-lam0.353553.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "21b6cfdf71903669fd367ccd7a8a7b8229537c8607f27a117ee29366b290905b"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.25-lam0.707107.npy",
+   "file": "arrays/nat-mu0.25-lam0.707107.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "4519b5661fc87aebac1c87f3628795172e950320ea94c4650a04088c95680e4f"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.25-lam1.41421.npy",
+   "file": "arrays/nat-mu0.25-lam1.41421.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "3eba6328042cfa6403bd3656de9710d3bd267910c4c3da48faa572f67095ec4d"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.25-lam2.82843.npy",
+   "file": "arrays/nat-mu0.25-lam2.82843.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "03604b7e3920b765c343465a73d677f4ce937820541e37bdc1b80dcd2e05df52"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.353553-lam0.25.npy",
+   "file": "arrays/nat-mu0.353553-lam0.25.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "96ffb55adbd5cf3f6cc8669bfec0f8e47824ec27112b4cedb251432f446df800"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.353553-lam0.353553.npy",
+   "file": "arrays/nat-mu0.353553-lam0.353553.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "7b60897b00b68bbf405fe5924e9978b89aa19a4f9587356950415a5d10990cf8"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.353553-lam0.5.npy",
+   "file": "arrays/nat-mu0.353553-lam0.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "6dee6ad0bda91a5bc869d2b95f4b70fa24be76129d0a61176d005023475690ba"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.353553-lam0.707107.npy",
+   "file": "arrays/nat-mu0.353553-lam0.707107.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "36e00f9809f3196c325dcaa18d2172ab675d078936224325396f36605ce4e8b3"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.353553-lam1.npy",
+   "file": "arrays/nat-mu0.353553-lam1.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "1c726d2eace26f02ac6de9684db48055da9e60ccb745c6097eb95dd67e390127"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.353553-lam1.41421.npy",
+   "file": "arrays/nat-mu0.353553-lam1.41421.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "4c8865013dfe28df3a1fb75bc62f962bc40acf23b6d074d2348b250a619f81df"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.353553-lam2.npy",
+   "file": "arrays/nat-mu0.353553-lam2.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "09dfa22bf8020e697e863398302878e9476639b704485549a69e7c35cf7bd3be"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.353553-lam2.82843.npy",
+   "file": "arrays/nat-mu0.353553-lam2.82843.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "fb8dbd4b69f0245ad5878d748169537c582ca45536402437a1eeb2a85a68e4da"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.353553-lam4.npy",
+   "file": "arrays/nat-mu0.353553-lam4.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "5f0985edb451f2a564019fceb101d3af9d3ead6e0bb9df351ac0b84686e48d41"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.5-lam0.353553.npy",
+   "file": "arrays/nat-mu0.5-lam0.353553.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "ccad33e2a306f94881bb3622126a27406b5197c2c5e7683374ef89f0e5ea28b4"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.5-lam0.707107.npy",
+   "file": "arrays/nat-mu0.5-lam0.707107.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "4be7dd759501883f4cb66be5e6917f7bef65b47e766962da68e4b7fad59d6394"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.5-lam1.41421.npy",
+   "file": "arrays/nat-mu0.5-lam1.41421.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "880c62d469939d252a951eb601cec2819bc18e16bfcacd3dc6eee2c517da7c1d"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.5-lam2.82843.npy",
+   "file": "arrays/nat-mu0.5-lam2.82843.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "09ceea974055bf9e7ff2d411bee5ebdb54a92aa849a1ff53893c7967025baadb"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.707107-lam0.25.npy",
+   "file": "arrays/nat-mu0.707107-lam0.25.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "7ea103c38efc92cefcf564ffc9b8441ca2d8212d0cd31fa36bba2b62937668fa"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.707107-lam0.353553.npy",
+   "file": "arrays/nat-mu0.707107-lam0.353553.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "80da6df151943f0ca3301f7d9712eb6bb9323e228fa9b32640ef17235f12dd16"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.707107-lam0.5.npy",
+   "file": "arrays/nat-mu0.707107-lam0.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "6d3782904f02de6814c1090d2583e4b922ba1879519c5e4fb1abc19bdcde54c7"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.707107-lam0.707107.npy",
+   "file": "arrays/nat-mu0.707107-lam0.707107.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "e53ab85e49dfe2f63bc54b601351a289a37f444f41a0096e6cfcf7ca70df9bef"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.707107-lam1.npy",
+   "file": "arrays/nat-mu0.707107-lam1.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "2568943afdca91f4636583c922198da4e341c0c521dd9a6afc681f571bfa4e92"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.707107-lam1.41421.npy",
+   "file": "arrays/nat-mu0.707107-lam1.41421.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "9d8f40abb8f2ac7dbd72065f4140b4d00cff28a51abad3b93d20a6717d512360"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.707107-lam2.npy",
+   "file": "arrays/nat-mu0.707107-lam2.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "a220019fda8ab907320224448f8e63fbd2de95a40aa2542263963640ea050c44"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.707107-lam2.82843.npy",
+   "file": "arrays/nat-mu0.707107-lam2.82843.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "c091a2288a0922983fccc6efc04db848c75dc4d03b1e1803f30b5a0b17a88e2e"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu0.707107-lam4.npy",
+   "file": "arrays/nat-mu0.707107-lam4.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "6ec37a0935662cadff1731a83f5fe1893e6887c1cb6116adb23fb597f8f5c8f6"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1-lam0.353553.npy",
+   "file": "arrays/nat-mu1-lam0.353553.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "ae7fa773a6e9ae8c2e17efdf6d00980ab03692ee390d082f137c8b563ab2e8dd"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1-lam0.707107.npy",
+   "file": "arrays/nat-mu1-lam0.707107.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "164a3e11310eeae680e6e4649cdf6c27764e2625a3cf969caddc7ee0faac925a"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1-lam1.41421.npy",
+   "file": "arrays/nat-mu1-lam1.41421.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "7f620df2673f234d42e46f5c58dc8b4610d9bc2031f2818865cdfc7a2178954d"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1-lam2.82843.npy",
+   "file": "arrays/nat-mu1-lam2.82843.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "b3923dc5ef7904f923811e6f123418c56134d7f6deefaa8d0ef35b66452cb21b"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1.41421-lam0.25.npy",
+   "file": "arrays/nat-mu1.41421-lam0.25.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "b4375fd27bc4149e73c7d477642c7b1bd15b8cddb30487d67bd84f986b6ad8fd"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1.41421-lam0.353553.npy",
+   "file": "arrays/nat-mu1.41421-lam0.353553.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "383b5034cdbc9bb64ab2067fbc762c6529a9e3a5a5dfc64e49be2fefb490ade9"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1.41421-lam0.5.npy",
+   "file": "arrays/nat-mu1.41421-lam0.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "6397cac1b9d36e9abc7fbf0f9a328b14921e6c330647e28f863b96cd54c97e25"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1.41421-lam0.707107.npy",
+   "file": "arrays/nat-mu1.41421-lam0.707107.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "deb67130052ebfa7afca3c0c3d3cefeda77b1e9659928747f389efdaea46009f"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1.41421-lam1.npy",
+   "file": "arrays/nat-mu1.41421-lam1.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "c97dbf9631e42fd6db8716ae66858346ebf27c5068ec524f286986e16591d96f"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1.41421-lam1.41421.npy",
+   "file": "arrays/nat-mu1.41421-lam1.41421.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "e8946a67f024ca21cdd1c9c1a19502f07759cbae445d72c871a4d3a360538b82"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1.41421-lam2.npy",
+   "file": "arrays/nat-mu1.41421-lam2.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "846b2ce2671509e24f3ac179d7e6392bc914f443010ca490eaf98b27c77344b3"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1.41421-lam2.82843.npy",
+   "file": "arrays/nat-mu1.41421-lam2.82843.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "8cc2b74b3cb723ca1869588c90df211c70c1283abbdd7d85101216ad7503cd90"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu1.41421-lam4.npy",
+   "file": "arrays/nat-mu1.41421-lam4.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "52baeceef0e6d649677dd9ac6a5857aba814de78eaae12e3ae09d6eaec43f1ca"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2-lam0.353553.npy",
+   "file": "arrays/nat-mu2-lam0.353553.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "e644997b06dcca880761338e06580c224be4f7574aa47258e525b0f942da315a"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2-lam0.707107.npy",
+   "file": "arrays/nat-mu2-lam0.707107.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "51a2c81375af5aa8b75c0d1ae6c048a4a5a7cbddf8521afa8fbfcfac3062def8"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2-lam1.41421.npy",
+   "file": "arrays/nat-mu2-lam1.41421.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "b42c88ca7e8d5de2c375bd61f37e41b543da6bb1f9ef9e6d0a787311c3e089cc"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2-lam2.82843.npy",
+   "file": "arrays/nat-mu2-lam2.82843.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "a96cadfeed4e7c8eceed1448fd12489501d5fb89285773970a7999622b466bc7"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2.82843-lam0.25.npy",
+   "file": "arrays/nat-mu2.82843-lam0.25.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "8b26af83bb90e0ae2f2d1bb1c7d380413a074589b98ffd3a7d042ca5f9c0548d"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2.82843-lam0.353553.npy",
+   "file": "arrays/nat-mu2.82843-lam0.353553.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "4d85ff8844a1f742881049507d4b7088152e18e264060096ad707b547d4ad366"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2.82843-lam0.5.npy",
+   "file": "arrays/nat-mu2.82843-lam0.5.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "3dc7122e5092ff7b2f962551eec6fa9e20ded52eb8117f34e50ea73b5c474542"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2.82843-lam0.707107.npy",
+   "file": "arrays/nat-mu2.82843-lam0.707107.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "895edbaa460ea10666650274910aa55e0aaba50fcb6fb409b2a2bb823ed761cb"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2.82843-lam1.npy",
+   "file": "arrays/nat-mu2.82843-lam1.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "9955df9903a0acf342da0b589d291df43fab8af9f8fa0e3506883961c65cac5d"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2.82843-lam1.41421.npy",
+   "file": "arrays/nat-mu2.82843-lam1.41421.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "a6293f099f8f365ce58f3201a1f1b0bcd4500e276377856e027f67151824d8c6"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2.82843-lam2.npy",
+   "file": "arrays/nat-mu2.82843-lam2.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "0adbd9a6f993a83664fe486843d1b3badf97ba337627ff8f1971aa57b7f9cf5d"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2.82843-lam2.82843.npy",
+   "file": "arrays/nat-mu2.82843-lam2.82843.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "895f48134264c39fef66796e1cd9c1a77a6e2bd6a0dbe38050f28f7f17f5a07b"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu2.82843-lam4.npy",
+   "file": "arrays/nat-mu2.82843-lam4.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "7f408d7333861ef216c600282d0760a28bbd9ebd232b3f884c6ba7bb47100779"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu4-lam0.353553.npy",
+   "file": "arrays/nat-mu4-lam0.353553.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "c0bee05d453497a4832247c692a1c677fecdf82b878e632da1d130a131ee6066"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu4-lam0.707107.npy",
+   "file": "arrays/nat-mu4-lam0.707107.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "64c8a4f01e7e2875b14698cfcef6ee88a8a75dcbab17026f4f5b75f2ac76344d"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu4-lam1.41421.npy",
+   "file": "arrays/nat-mu4-lam1.41421.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "6ec00a1021a9d538d15e80f046431e620fc21a3afe582bc83f0f547256fb0be6"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/arrays/nat-mu4-lam2.82843.npy",
+   "file": "arrays/nat-mu4-lam2.82843.npy",
+   "kind": "array",
+   "size": 3686528,
+   "sha256": "f2c054de93046f39b8c0567a8cc8fe0de79319181ed46bf1ee2219bbd59c2e17"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/kaggle/run2-maps.json",
+   "file": "kaggle/run2-maps.json",
+   "kind": "kaggle",
+   "size": 22934,
+   "sha256": "167417d9e71b583578ffe77a164210bd5c88c49f9b571ae2e28a09f6883c74a9"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/kaggle/run2-progress.log",
+   "file": "kaggle/run2-progress.log",
+   "kind": "kaggle",
+   "size": 4089,
+   "sha256": "1e30706a1cbda7ea85a0520e56f2ed549116540ff3b43bb860c95d67ad40fd63"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/kaggle/run3-maps.json",
+   "file": "kaggle/run3-maps.json",
+   "kind": "kaggle",
+   "size": 37191,
+   "sha256": "816bad064b2505ec30659c783a677d0007ab28f4b8c80bddd496e6f9cc0066ac"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/kaggle/run3-progress.log",
+   "file": "kaggle/run3-progress.log",
+   "kind": "kaggle",
+   "size": 5838,
+   "sha256": "217600cda7841b234cf6e1c9367b00b148aff87ad7907a5719b4f913818cca65"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/checks/merged-maps.json",
+   "file": "checks/merged-maps.json",
+   "kind": "check",
+   "size": 61356,
+   "sha256": "8b5bbd30767ee2d76f35e1989a0d6471c7f726e3aabff8c0c36ed7e95be2f2ec"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/checks/measures.json",
+   "file": "checks/measures.json",
+   "kind": "check",
+   "size": 22058,
+   "sha256": "b762a872c56fb778c21430d48b99707db4c44b3a60c5ca1a832f82c114f25bc1"
+  },
+  {
+   "key": "data/fig13/ratios/2026-12-03/checks/sheet.png",
+   "file": "checks/sheet.png",
+   "kind": "check",
+   "size": 765374,
+   "sha256": "d95c23b15af051960db1afbb78894beced1f8fa06b3e85af843962d129a61774"
+  }
+ ]
+}

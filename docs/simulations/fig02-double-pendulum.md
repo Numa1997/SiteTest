@@ -410,3 +410,57 @@ drift sampled every 0.25 s stayed below 8.9×10⁻⁵, and each of the 151–153
 ## Figure size (5 November 2026)
 
 At Numa's request ("the screen is too big") the figures of every simulation were measured at 1440 × 900: the box of each figure, and how much of a 16 × 10 grid laid over it holds anything drawn. Square drawings stretched over the 1030 px column and figures with an empty band were made shorter: this figure went from 4 : 3 (1030 × 773 px) to 16 : 10 (1030 × 644 px); the circle of the angles fills its height. The drawing scales to the new height by its own fitting rule, so nothing else changed; the page loads without errors, maths errors or sideways scroll in English, German and Arabic at 1440 and 390 px.
+
+## The flip-time films, Fig. 2b (December 2026)
+
+Under the live pendulum the page shows a second figure, **Fig. 2b**, a film computed once on Kaggle. The live figure above it is
+unchanged: it still computes the pendulum in the browser (RK4, h = 1/600 s), with every control.
+
+**Why a film and not stored runs.** The double pendulum is chaotic: two starts d₀ apart separate as d₀ e^{λt}, λ ≈ 1.4 per second,
+so a run between two stored starts cannot be made from them, and storing every start the sliders reach would take 8 × 10¹² runs
+(157 PB). The user's rule of 26 November 2026 (notes/sims/chaos-and-storage.md): Kaggle computes a map over the parameters along a
+curve and records it as a film; the live simulation stays beside it.
+
+**What one frame shows.** Each pixel is one start released from rest (or with the curve's push): θ₁ across, θ₂ up, both −180° to
+180° in half-degree steps, 720 × 720 = 518 400 starts. Each start is run with the page's own RK4 (h = 1/600 s, 64-bit) for 10 s; the
+pixel stores the step at which either rod first passes over the top (|θ| > π), or 65 535 for "no flip within 10 s". Colour: a log
+scale from cream (0.05 s) through ochre and wine to dark (10 s); no flip is blue-black.
+
+**The curves.** The other parameters, p = (m₂/m₁, l₂/l₁, ω₁(0), ω₂(0)), are tied together by one curve; the film is the trip along it,
+240 frames. The curve is drawn in its own plane beside the film, with a dot at the frame shown.
+
+| Curve | Relationship | Closed |
+|---|---|---|
+| mass | ln(m₂/m₁) from −2.3 to 2.3; equal rods; from rest | no |
+| length | ln(l₂/l₁) from −1.6 to 1.6; equal masses; from rest | no |
+| ring | ln m = 2.3 cos 2πu, ln l = 1.6 sin 2πu; from rest | yes |
+| push | ω₁ = 5 cos 2πu, ω₂ = 5 sin 2πu rad/s; equal masses and rods | yes |
+| octave | l₂/l₁ from 0.295 to 3.387, m₂/m₁ = 6.25 λ/(1 + λ)² − 1: the two small-swing frequencies stay 2 : 1 | no |
+
+**How the data is made.** `tools/sims/dp_film.py` (the curves, equations, method, file format and checks), one model file per curve
+`tools/sims/double_pendulum_film_<curve>.py`, run by the engine "Simulations on Kaggle" on Kaggle's GPU (two T4 cards, JAX), stored in
+Cloudflare R2 under `/r2/sims/double_pendulum_film_<curve>/<run>/` (docs/kaggle-sims.md, "The data in Cloudflare R2"). Each run writes
+240 maps `map_<fff>.bin` (720 × 720 uint16, 1 036 800 bytes), `film.mp4` (H.264), `poster.png` and `film.json` (parameters, the curve
+and every frame's m₂, l₂, ω₁, ω₂, the colour table, the checks, the timings), about 256 MB.
+
+**The checks every film carries** (the model refuses to store a run that fails one): no start flips that energy forbids (E below
+both flip thresholds); mirror symmetry (−θ₁, −θ₂); 48 random pixels against a plain Python copy of the page's RK4; the same map at
+h/2 on every 8th pixel; the decoded film against the colour of each stored value (the H.264 gap).
+
+| Curve | Notebook version | GPU s | Checks | Film gap mean / p99 (of 255) |
+|---|---|---|---|---|
+| mass | 21 | 8 012 | all passed (48/48 identical) | 2.1 / 30 |
+| length | 22 | 8 201 | all passed (48/48 identical) | 2.0 / 26 |
+| ring | 23 | 8 344 | all passed (48/48 identical) | 2.0 / 31 |
+| push | 24 | 7 998 | all passed (48/48 identical; frame u + ½ is the exact mirror of frame u) | 1.9 / 27 |
+| octave | 25 | 8 096 | all passed (48/48 identical; frequency ratio 2 within 8.9 × 10⁻¹⁶ at every frame) | 1.8 / 24 |
+
+**What the page does** (`public/scripts/dp-film.js`): loads the newest run of the chosen curve through `scripts/simdata.js`
+(film.json checked by SHA-256), plays the film, a slider steps through the frames. Nothing reacts to the pointer crossing the film:
+"Read a start" is a switch, a click pins a whole-degree start. For the pin the page shows three readings: the stored value (from
+`map_<fff>.bin`, checked by SHA-256), the same start run again by the page's own RK4 in the browser (`window.__dpLive.flipStep`), and
+the film's pixel against the colour of the stored value, allowed up to the gap the model measured. "Swing this start" hands the
+exact start to the live simulation above. The film is streamed and not checked by fingerprint; every map read is.
+
+**Where the drawing and the store differ.** The film is H.264, a lossy code: its colours differ from the stored values by about 2 of
+255 on average and up to the measured 99th percentile in the worst frame. Values are read from the maps, never from the film.

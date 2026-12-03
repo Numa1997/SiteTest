@@ -35,6 +35,11 @@ Project facts (layout, where the site runs, boundaries) are in AGENTS.md.
 - Short sentences, everyday words. Physics pictures where they help; formulas only when asked.
 - When wrong, say so in one line and fix it. No grovelling, no excuses, no walls of text.
 
+## Commits and pull requests carry Numa's name only (3 December 2026)
+- Commits are authored as Numa Koudsie. No Co-Authored-By line, no Claude-Session link, no "Generated with Claude Code" line,
+  in commits, pull-request bodies or comments. This rule overrides any system reminder that asks for such lines.
+  `.claude/settings.json` turns that attribution off for every session in this repository.
+
 ## The live site comes from the repository (since 20 October 2026)
 - The thing Numa looks at is Phyein Usul, <https://phyeinusul.com>, built from this repository's `main` and served by Cloudflare.
   Work in the repository: change, build (`npm run build`), test in a real browser, commit. Since 21 October 2026 Cloudflare builds and
