@@ -24,7 +24,7 @@ Also record Heyl's flip time (first |θ| ≥ π).
 - `tools/fig13/render_fractal_time.py`: `paint` (PNGs) and `measure` (box dimension, uncertainty exponent, fat fit).
 - `notes/fig13/fractal-time/storyboard.md`: the film's storyboard (the user said yes, 2 December 2026).
 - `notes/fig13/fractal-time/sources.md`: the four sources, read in full.
-- `tools/fig13/gift/fractal-time.html`: the film, built and checked on stand-in data; waits for the real arrays.
+- `tools/fig13/gift/fractal-time.html`: the film on the real arrays; 48 checks pass.
 
 ## Measured so far
 - Run-time plan at 2.58e8 steps/s, 76,666 steps: map 1920 × 1080 1,232 s; six zooms 7,394 s; eye 3840 × 2160 4,930 s; total 13,556 s.
@@ -48,9 +48,19 @@ Also record Heyl's flip time (first |θ| ≥ π).
   Note: mu(eps) here is the share of kicks within eps of the border (eps = 1 ... 32 pixels), not Heyl's exact boundary count.
 - Pictures: `fractal-time-*.png` (scratchpad, sent to the user 3 December 2026); each zoom's colour bar starts at its fastest 1 %.
 
+## Delivered (3 December 2026)
+- Eight PNGs (map, eye, zooms 1-6) and the MP4 "How long until the twins part?" (141.0 s, 4,230 frames, 1920 x 1080, 67.7 MB,
+  rendered in 224 s) sent to the user. Report sent.
+- Private Kaggle dataset `numakoudsie/fig13-divergence-time-fractal` (created 04:2x Berlin through api.kaggle.com, isPrivate true,
+  status READY): run A1's raw t* arrays (gap 0.01 / 0.1 / 1 on the last axis), params, progress log, results, timing, measures,
+  all prefixed `A1_`. The gap-0.1 slices in the scratchpad (`ft1/`) are derived from these and not uploaded.
+- Deleted from the scratchpad after delivery: render frames (999 MB), stand-in data (fake, fake8), simulator test outputs
+  (smoke, smoke2), test stills. Kept: A1 arrays, ft1, PNGs, MP4s, the film stage. Old Kaggle notebooks kept.
+
 ## Left
-- Render and send the MP4; flip-time run A2 (running) and Heyl comparison picture; private Kaggle dataset for the arrays;
-  report (run times, fractal numbers, deletions).
+- Run A2 (flip time): when it ends, download, add its arrays to the dataset as a new version (prefix `A2_`), paint the eye by
+  flip time (Heyl comparison) and report. A wait loop polls its status every 5 minutes.
+- Tell the parent session when GPU slots are free.
 
 ## Rules
 - Nothing on the site or `main` until the user has seen pictures and film. Push only code and notes to this branch.
