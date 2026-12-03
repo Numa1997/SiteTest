@@ -65,3 +65,26 @@ band ends where the line becomes tangent to the island, or where the island shri
 ## 5. Status
 
 Results are entered below as they come.
+
+### Result 1: the sheet at 91.06 J (3 December 2026, 20:05 Berlin, CPU, 581 s)
+- Grid 480 × 270 over θ₂ ∈ [−π, π] and p₂ ∈ [−7.79, 7.79]; 97.3 % of the points can be reached at this energy; watch 300 units (95.8 s);
+  branch ω₁ < 0. Largest energy error of the start points 8.5e-14 J. File: scratchpad `leaf/section_E91_480.npz`, picture `leaf/section_E91.png`.
+- Parted within 95.8 s: 89.6 % of the reachable points.
+- Check against the kick map: the two columns nearest θ₂ = 0 (θ₂ = ±0.0065 rad) give the same verdict (parted within 95.8 s or not) as the
+  stored eye map along the same 201 kicks, 99.5 % and 98.5 % (nearest eye pixel; the columns sit 0.0065 rad off the line).
+- What the sheet shows: black islands of regular motion (a large one at the bottom, two lens-shaped ones on either side, a thin one
+  lying along θ₂ = 0 in the upper half), and a sea whose colours are swept into folded filaments: the stable manifolds.
+
+### Result 2: why θ = 0 is a special slice (algebra)
+The map R: (θ, p, t) → (−θ, p, −t) is a reversing symmetry. H(−θ, p) = H(θ, p) because M depends on cos(θ₁ − θ₂) and U on cos θ;
+∂H/∂p is even in θ and ∂H/∂θ odd. So if x(t) is a motion, R x(−t) is one too. Its fixed set {θ = 0} is exactly the plane of kicks.
+
+So every kicked motion is symmetric: its past is the mirror image of its future, x(−t) = R x(t). The plane of kicks is not an arbitrary slice but the
+symmetry plane of the dynamics. On each sheet Σ_E, R acts as (θ₂, p₂) → (−θ₂, p₂) and reverses the return map; the kick line θ₂ = 0 is
+the sheet's symmetry line. Consequences, seen in the picture:
+- islands and the regular set are exactly mirror-symmetric about θ₂ = 0, while t* (a forward-time quantity) is only nearly so;
+- islands around symmetric periodic orbits sit on the line and are often long and thin along it. The kick line then runs down the length
+  of an island, which shows up in the kick map as a smooth black band that ends where the island ends.
+
+The larger space Numa felt: the kick plane is the symmetry plane inside each 3-D energy shell. Any start with θ ≠ 0 lies off it and
+shows the two missing directions.
