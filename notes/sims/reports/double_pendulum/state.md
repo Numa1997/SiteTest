@@ -71,7 +71,12 @@ Task (the user, 25 November 2026): kaggelize the next figure through the NEW eng
   GPU 7 998 s, film gap 1.9 / 27. Flipped share 0.985 / 0.872 / 0.985 at u = 0, 1/4, 1/2.
 - OCTAVE DONE: v25, landed before 01:41 Berlin 3 December, live check passed. Checks all passed, octave_ratio 8.9e-16, GPU 8 096 s,
   film gap 1.8 / 24. Flipped share 0.691 / 0.621 / 0.478 (l2/l1 = 0.295 / 1 / 3.387).
-- ALL FIVE FILMS EXIST. Next: page test with all five, registry pages, merge, live verification, docs, question on old data, report.
+- ALL FIVE FILMS EXIST. Page test 3 December (local copy of the site, every file SHA-256 checked): 76 pins on the five curves at
+  1600 and 390 px and on the German and Arabic pages: stored step = the page's RK4 rerun 76/76, pixel within the measured gap 76/76
+  (largest 23), no page errors, no sideways scroll on the phone, pointer sweep with Read off changes nothing, words rewritten 19 times in
+  5 s while playing (3.8 per second), 47 KaTeX nodes in section 9 and no raw \( left. Fix found by the test: dp-film.js took the data
+  root as '../', wrong on /de/ and /ar/ pages; now derived from its own script address.
+- Registry: pages and probes switched on for the five curves. docs/kaggle-sims.md row, PLAN.md row 2 updated.
 - Then, in this order: (1) GPU hours left; Run workflow double_pendulum_film_smoke with a monitor; read bench and checks.
   (2) Full runs one by one, mass first; if the five together exceed half the GPU hours left, ask with the numbers.
   (3) Page against real data: three-way proof, screenshots; docs (docs/simulations/fig02-double-pendulum.md, kaggle-sims.md row,

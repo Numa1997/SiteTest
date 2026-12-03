@@ -6,6 +6,7 @@
 (function () {
     'use strict';
     var T = window._t || function (s) { return s; };
+    var ROOT = (document.currentScript && document.currentScript.src || '').replace(/scripts\/dp-film\.js.*$/, '') || '../';   // the site root, also from /de/ and /ar/ pages
     var box = document.getElementById('film-box'), video = document.getElementById('film-v'), mark = document.getElementById('film-mark');
     var slider = document.getElementById('film-f'), fOut = document.getElementById('film-f-out'), playBtn = document.getElementById('film-play');
     var readBox = document.getElementById('film-read'), swingBtn = document.getElementById('film-swing'), strip = document.getElementById('film-pin');
@@ -156,7 +157,7 @@
 
     function load(key) {
         hdr = S.hdr = null; S.pin = null; S.err = null; S.curve = key; swingBtn.disabled = true; strip.hidden = !readBox.checked; rK.textContent = rL.textContent = '—';
-        return SimData.open('double_pendulum_film_' + key, { format: 1, base: '../', host: box }).then(function (gen) {
+        return SimData.open('double_pendulum_film_' + key, { format: 1, base: ROOT, host: box }).then(function (gen) {
             g = gen; S.gen = { date: gen.date, version: gen.version, commit: gen.commit, run: gen.entry && gen.entry.run };
             return g.file('film.json');
         }).then(function (buf) {
