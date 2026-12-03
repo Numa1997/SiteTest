@@ -118,6 +118,16 @@ shows unstyled and its links do not resolve. Pages ignores `public/_headers`, so
 security layer below and GitHub's own headers (it sends `Strict-Transport-Security: max-age=31556952`, measured 29 October
 2026), but not the framing, nosniff, permissions and opener rules of `_headers`.
 
+**Why it failed, and the fix (3 December 2026).** From 25 November 2026 every "pages build and deployment" run failed and GitHub
+e-mailed Numa "Run failed" on each push. GitHub Pages ran Jekyll over the whole repository, and Jekyll reads `{{ ... }}` in any
+Markdown file as its own template language: `notes/sims/engine/neon/N-6.md` (added 25 November) quotes a GitHub Actions expression
+`${{ (inputs.mode == ...) && format(...) }}` that Jekyll cannot parse, and the build stopped (log of run 47162654659, job
+"build": "Liquid Exception ... in notes/sims/engine/neon/N-6.md"). The backup therefore stayed at its 25 November state. The empty
+file `.nojekyll` at the root of the repository tells GitHub Pages to publish the files as they are, without Jekyll, so no text in
+any note can break it again. Side effect: `.md` files on the backup are served as plain text instead of being turned into HTML.
+The repository's files total 1.01 GB (`git ls-tree -r -l HEAD | awk '{s+=$4} END {print s}'`), at GitHub Pages' limit of 1 GB
+for a published site; if the backup grows past it, the deploy step will fail for that reason instead.
+
 ## Security
 
 Two layers, both in the repository:
