@@ -147,3 +147,18 @@ until it reset. Only `indicator.md` finished; `longwatch.md` is a partial draft;
   about 9,400 s (budget 2.6 h) is about 18,300 s, against 18,532 s left. It fits with little margin. No other GPU run is possible before the 5 December 01:00 refresh.
 - Each t2 job (border3, then border2) writes its own files when it finishes, so if the run is cut short, the first window survives.
 - 16:5x Berlin: messaged the mother session with these facts. I asked it to launch nothing on the GPU until t2 has finished, and to tell me before any launch.
+
+## t2 running; the post-run toolkit is ready (3 December, 17:30 Berlin)
+- t2 (`fig-13-fractal-tail` v2) left Kaggle's queue between 17:18 and 17:24 Berlin: status RUNNING at 17:24. The ratio study's run 3 also
+  RUNNING. Expected t2 end at most 2.6 h after start, so by about 20:00 Berlin. A watch every 5 min runs until it ends.
+- New `tools/fig13/fractal_deep_post.py`, written before the data and tested on stand-in data:
+  - merge: tail into window on the 2x2 sub-grid, with checks (all tail kicks were unparted, on the sub-grid, cover every unparted
+    sub-grid kick, none parts before 300 units);
+  - shares: parted share against the watch;
+  - unshear: the window on spin and fold axes. Each pixel takes the nearest stored kick's t*, with no blending, and there is a read-back test;
+  - viewer: the slider page, built through watch_viewer.py;
+  - filmdata: frames and data.json for the film, to be used only after the storyboard's yes.
+- Self-test on the real border3 window (12.5 s; the stand-in tail times are random):
+  - merge checks all true: 1,035,096 kicks;
+  - unshear read-back: opaque, every inside pixel equals its stored colour (1.0), black share = never share = 0.2498.
+- Fact: border3's parted kicks of v5 part only between 50.28 s and 95.7 s (none within 100 units = 31.9 s).
