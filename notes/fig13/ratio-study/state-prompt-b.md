@@ -79,6 +79,16 @@ Nothing of this study. Fig. 13 on `main` is as the Cowork session and the fracta
   colour step, 0.5/255; commit b82516d0). 05:48: RUNNING; Kaggle shows no log while a script runs, so the GPU check and the speed
   are known only at the end. Expected finish from the earlier measured 2.58e8 steps/s: 05:43 + 7022 s = about 07:40 Berlin.
 
+- 3 December 2026, run 2 COMPLETE: 41 maps in 6947.7 s (05:43:25 to 07:39:13 Berlin); estimate was 7022.1 s. Two Tesla T4.
+  GPU check passed: largest change of v over 4096 strikes 3.07e-6 (limit 1.96e-3), 0 strikes on another colour step; raw
+  differences as in run 1 (regular 1.20e-8, median 2.35e-11, all 1.39e-5). Measured speed 2.6047e8 pendulum steps a second.
+  Chaotic share (v > 0.5): si-default 5.52 %, nat grid 1.69 % to 4.32 %, si sliders 1.27 % (l 0.5) to 17.79 % (l 2).
+  Downloaded to the scratchpad (run2/): 41 .npy, maps.json, progress.log, 145 MB. Not yet in a Kaggle dataset.
+- Pixel check of si-default against public/images/fig13/chaos-map-rods-P20.png, painted with tools/fig13/map_png.py's rule:
+  921597 of 921600 pixels identical in all four channels; 3 pixels differ by 1 unit of 255 (largest, row 356 column 1054:
+  ours 221 155 163 244, published 221 155 164 245, v = 0.9477). Cause: the arrays are stored as float32 and the published
+  map was painted from float64, so a value lying at a rounding edge falls the other way. Covered area identical (10.0288 %).
+
 ## What is left (in order)
 
 1. Step 0: reading (done 2 December 2026), this file (done), the Wolfram check of the derivation (`tools/fig13/ratio_study_check.wl`),
