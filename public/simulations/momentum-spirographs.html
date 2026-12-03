@@ -296,6 +296,25 @@
         .fam__steps { flex: 1 1 auto; }
         .fam__steps button { flex: 1 1 0; min-width: 40px; padding: 0 6px; }
         @media (max-width: 760px) { .fam__fig { margin: 0 -16px; border-radius: 0; border-left: 0; border-right: 0; } .fam__bar .fam__right { margin-left: 0; } }
+        /* The pendulum's proportions (scripts/fig13-ratios.js) */
+        .rat__pair { display: grid; grid-template-columns: 1fr; gap: 18px; margin: 18px 0 0; }
+        @media (min-width: 1100px) { .rat__pair { grid-template-columns: 1fr 1fr; } }
+        .rat__head { margin: 0; padding: 12px 14px 0; font: 500 12.5px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(245,241,234,.7); }
+        .rat__title { margin: 2px 0 0; padding: 0 14px 8px; font: 400 24px/1.2 var(--serif, 'Instrument Serif', serif); color: #fff6ea; }
+        .rat__pic { position: relative; background: #140d10; }
+        .rat__pic img { display: block; width: 100%; aspect-ratio: 16 / 9; }
+        .rat__pic svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .rat__knobs { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 10px 14px; border-top: 1px solid rgba(245,241,234,.14); }
+        .rat__knob { display: grid; grid-template-columns: 7.5em 1fr 5.5em; gap: 10px; align-items: center; min-height: 44px; font: 13px/1.3 var(--mono); color: rgba(245,241,234,.9); }
+        .rat__knob input { width: 100%; min-height: 44px; margin: 0; accent-color: #e2a2aa; touch-action: pan-y; }
+        .rat__knob output { text-align: right; font-variant-numeric: tabular-nums; color: #fff6ea; }
+        .rat__knob.is-off label, .rat__knob.is-off output { color: rgba(245,241,234,.5); }
+        .rat__note { margin: 0; padding: 0 14px 10px; min-height: 1.6em; font: 12.5px/1.5 var(--mono); color: #ffd27a; }
+        .rat__read { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 14px; margin: 0; padding: 10px 14px; border-top: 1px solid rgba(245,241,234,.14); font: 13px/1.45 var(--mono); color: rgba(245,241,234,.9); }
+        .rat__read dt { color: rgba(245,241,234,.6); font-size: 11.5px; letter-spacing: .04em; }
+        .rat__read dd { margin: 0; color: #fff6ea; font-variant-numeric: tabular-nums; }
+        @media (max-width: 640px) { .rat__knob { grid-template-columns: 6.2em 1fr 4.8em; } }
+        @media (max-width: 760px) { .rat__pair .fam__fig { margin: 0 -16px; } }
         .inside { margin: 40px 0 0; }
         .inside__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: stretch; }
         .inside__grid > .station { margin: 0; display: flex; flex-direction: column; }
@@ -363,7 +382,7 @@
                 <div class="f13__introside">
                     <p class="dedication">To Rim</p>
                     <ul class="onpage" aria-label="On this page">
-                        <li><a href="#eye">The eye</a></li><li><a href="#straight">The eye, straightened</a></li><li><a href="#families">The repeating motions</a></li><li><a href="#zoom-title">The fractal</a></li><li><a href="#catalogue">The catalogue</a></li><li><a href="#butterfly">The butterfly</a></li><li><a href="#hunt">The hunt for periodic orbits</a></li><li><a href="#catch">The catch</a></li><li><a href="#films">The films</a></li><li><a href="#paper">All the theory</a></li>
+                        <li><a href="#eye">The eye</a></li><li><a href="#straight">The eye, straightened</a></li><li><a href="#families">The repeating motions</a></li><li><a href="#zoom-title">The fractal</a></li><li><a href="#catalogue">The catalogue</a></li><li><a href="#ratios">Other proportions</a></li><li><a href="#butterfly">The butterfly</a></li><li><a href="#hunt">The hunt for periodic orbits</a></li><li><a href="#catch">The catch</a></li><li><a href="#films">The films</a></li><li><a href="#paper">All the theory</a></li>
                     </ul>
                 </div>
             </div>
@@ -726,6 +745,47 @@ determinant = 3/√7 = 1.134</pre>
             <p class="cat__next">The stations below take a few of them further: the butterfly in three pictures, the hunt that found the first fourteen, and a motor that catches a chaotic pendulum onto any of them.</p>
         </section>
 
+        <section class="fam" id="ratios" aria-labelledby="rat-title">
+            <p class="act">The pendulum's proportions</p>
+            <h2 id="rat-title">Change the pendulum, keep the question</h2>
+            <p class="act__lede">Every picture so far belongs to one pendulum: two equal rods, 1 kg and 1 m each. Change the pendulum and the map changes with it. But a pendulum has five numbers (two masses, two lengths and gravity), and only two of them shape its map.</p>
+            <p>A photograph taken from twice as far away shows the same street, only smaller. Pendulums behave the same way. Make both rods twice as long and the motion is the same motion, only larger and slower. Make both twice as heavy and nothing changes but the size of the push needed. Stronger gravity runs the same motion faster, and a faster motion needs a harder push. What does change the motion is the pendulum's shape: how heavy the lower rod is compared with the upper one, μ = m₂/m₁, and how long it is, λ = l₂/l₁. The two figures below show this from both sides. On the left you change the shape. On the right you change the three knobs that only rescale it, read in kilograms, metres and seconds.</p>
+            <div class="rat__pair">
+                <figure class="fam__fig" id="rat-nat">
+                    <p class="rat__head">What shapes the map</p>
+                    <p class="rat__title">The shape: μ and λ</p>
+                    <div class="rat__pic"><img alt="The chaos map of the chosen pendulum on spin and fold axes: dark strikes repeat, bright ones are chaotic; circles of equal energy and two lines are drawn over it." decoding="async"><svg viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+                    <div class="rat__knobs">
+                        <div class="rat__knob"><label for="rat-mu">μ = m₂/m₁</label><input type="range" id="rat-mu" min="0" max="8" step="1" value="4"><output for="rat-mu"></output></div>
+                        <div class="rat__knob"><label for="rat-lam">λ = l₂/l₁</label><input type="range" id="rat-lam" min="0" max="8" step="1" value="4"><output for="rat-lam"></output></div>
+                        <div class="rat__knob"><label for="rat-tau">watch τ</label><input type="range" id="rat-tau" min="0" max="2" step="1" value="1"><output for="rat-tau"></output></div>
+                        <div class="rat__knob"><label for="rat-off">twin offset</label><input type="range" id="rat-off" min="0" max="1" step="1" value="1"><output for="rat-off"></output></div>
+                    </div>
+                    <p class="rat__note" aria-live="polite"></p>
+                    <dl class="rat__read"></dl>
+                    <div class="fam__say"><p class="rat__say"></p></div>
+                    <figcaption class="fam__cap">Across: spin, X = (p₁ + p₂)/√(2I<sub>s</sub>); up: fold, Y = p<sub>Δ</sub>/√(2μ<sub>f</sub>), both in √(m₁gl₁), where p<sub>Δ</sub> is the momentum of the bend at the elbow; I<sub>s</sub> is the moment of inertia of the pendulum held straight and μ<sub>f</sub> that of the bend (the μ of the sections above; here μ is the mass ratio). On these axes a strike's energy is X² + Y², so the circles are the three energies, in m₁gl₁: the dashed one is 1 + 2μ, the largest solid one 1 + 2μ + μλ, the other solid one μλ; their values stand in the readout below the sliders. Each window is cut to its own pendulum: the largest circle always reaches a quarter of the way to the top edge, so every map shows strikes up to 16 times its top energy at the edge and about 67 times in the corners: very hard kicks, for which the swing through gravity's highest point costs 1/16 of the energy or less, and there the lines show. The two lines stand at ±α from the spin axis, with cos²α = I<sub>f</sub>/I<sub>s</sub>, I<sub>f</sub> the moment of inertia of the pendulum folded back on itself. The chaotic share counts the pixels of each window, and each window is cut to its own pendulum, so two shares compare regions of the same relative energy, not of the same size. Watch τ is in units of √(l₁/g); 20.87 is the 6.67 s of the other maps. Other watch times and the other offset were computed for equal rods only.</figcaption>
+                </figure>
+                <figure class="fam__fig" id="rat-si">
+                    <p class="rat__head">What only rescales it</p>
+                    <p class="rat__title">The units: m, l and g</p>
+                    <div class="rat__pic"><img alt="The chaos map on the page's own axes, the two momenta in kilogram metres squared per second, for the chosen mass, length and gravity; ellipses of equal energy and the two fold lines are drawn over it." decoding="async"><svg viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+                    <div class="rat__knobs">
+                        <div class="rat__knob"><label for="rat-m">mass m</label><input type="range" id="rat-m" min="0" max="4" step="1" value="2"><output for="rat-m"></output></div>
+                        <div class="rat__knob"><label for="rat-l">length l</label><input type="range" id="rat-l" min="0" max="4" step="1" value="2"><output for="rat-l"></output></div>
+                        <div class="rat__knob"><label for="rat-g">gravity g</label><input type="range" id="rat-g" min="0" max="4" step="1" value="2"><output for="rat-g"></output></div>
+                    </div>
+                    <p class="rat__note" aria-live="polite"></p>
+                    <dl class="rat__read"></dl>
+                    <div class="fam__say"><p class="rat__say"></p></div>
+                    <figcaption class="fam__cap">Across: p₁ from −35.6 to 35.6 kg·m²/s; up: p₂ from −20 to 20, as on the sheet at the top of the page. Both rods share the mass m and the length l. Every map is watched for 6.67 s and its twin starts 0.0001 rad apart. Only one knob was computed away from 1 kg, 1 m, 9.8 m/s² at a time. A lighter or shorter pendulum moves faster under the same strike, so its map is computed with a shorter step, more steps in the same 6.67 s; the readout gives their number. The three ellipses are the energies mgl, 3mgl and 4mgl (the dashed one is 3mgl), whose values in joules stand in the readout; the two blue lines are where the elbow folds through.</figcaption>
+                </figure>
+            </div>
+            <p><b>Why the units seem to matter.</b> The pendulum on the right is always two equal rods, so its shape never changes, yet its map does. Three choices made by us, not by the pendulum, cause that. First, the axes are fixed in kg·m²/s: a heavier or longer pendulum, or one under stronger gravity, needs a harder push for the same motion, so the same point on the paper means a gentler strike, and the eye grows. Second, the watch is fixed at 6.67 s: with stronger gravity or shorter rods the pendulum's own clock runs faster, so 6.67 s holds more of its swings and the twins have longer, in the pendulum's own time, to part. Third, the gap between the twins adds radians to kg·m²/s. Change the unit of momentum and the same motion gives a different gap, so the brightness changes although the motion does not.</p>
+            <p><b>What the shape does.</b> The lean of the eye, its width and the angle of its two lines are all set by μ and λ. On the page's own axes the eye lies along the direction of strike that costs least energy, the direction in which the pendulum carries most inertia. A short lower rod carries little of it, and the eye lies almost flat (3° to 7° at λ = 1/4); a long lower rod carries most of it, so a push on the lower rod is cheap and the eye stands up (63° to 68° at λ = 4). Equal rods give the 22.5° of the eye above. The lines sit where a very hard kick has just enough energy to fold the elbow through. That happens when the strike carries more than I<sub>s</sub>/I<sub>f</sub> times its spin energy, where I<sub>s</sub> and I<sub>f</sub> are the moments of inertia of the pendulum held straight and held folded. For equal rods this fraction is 4, and the lines stand at 60°. Very hard means here that the strike's energy is many times the 1 + 2μ + μλ that gravity can give or take.</p>
+            <p class="act__next">The derivation of every formula in this section is in the lecture note below, <a href="#n-ratios">"Other proportions"</a>, and is checked line by line in <code>tools/fig13/ratio_study_check.wl</code>.</p>
+        </section>
+
         <section class="inside" id="inside" aria-labelledby="inside-title">
             <h2 id="inside-title">Inside Fig. 13</h2>
             <p>One cell of the sheet, the strike (3.557, 12.211), draws a butterfly. Everything built around it runs here, on this page, computed live in your browser. Open one; the sheet above pauses while it runs, and opening another closes the first.</p>
@@ -775,39 +835,40 @@ determinant = 3/√7 = 1.134</pre>
                         <li><a href="#n-x"><span>6</span>The two streaks</a></li>
                         <li><a href="#n-straight"><span>7</span>Why the eye leans, and how to read it straight</a></li>
                         <li><a href="#n-sixty"><span>8</span>The streaks at 60° from pure spin</a></li>
-                        <li><a href="#n-cells"><span>9</span>Reading the cells</a></li>
-                        <li><a href="#n-method"><span>10</span>How the page computes it</a></li>
-                        <li><a href="#n-screen"><span>11</span>Equation to screen</a></li>
-                        <li><a href="#n-limits"><span>12</span>Limits and what comes next</a></li>
-                        <li><a href="#n-src"><span>13</span>Sources and thanks</a></li>
+                        <li><a href="#n-ratios"><span>9</span>Other proportions: two numbers, not five</a></li>
+                        <li><a href="#n-cells"><span>10</span>Reading the cells</a></li>
+                        <li><a href="#n-method"><span>11</span>How the page computes it</a></li>
+                        <li><a href="#n-screen"><span>12</span>Equation to screen</a></li>
+                        <li><a href="#n-limits"><span>13</span>Limits and what comes next</a></li>
+                        <li><a href="#n-src"><span>14</span>Sources and thanks</a></li>
                         <li class="toc-part">Part II · One cell becomes the butterfly</li>
-                        <li><a href="#d-plane"><span>14</span>The plane the motion lives in</a></li>
-                        <li><a href="#d-waves"><span>15</span>The waves and the straight lines</a></li>
-                        <li><a href="#d-turn"><span>16</span>Turning the paper</a></li>
-                        <li><a href="#d-needs"><span>17</span>What the butterfly needs</a></li>
-                        <li><a href="#b-numbers"><span>18</span>The butterfly as a machine: its strike, its speeds, its forces</a></li>
+                        <li><a href="#d-plane"><span>15</span>The plane the motion lives in</a></li>
+                        <li><a href="#d-waves"><span>16</span>The waves and the straight lines</a></li>
+                        <li><a href="#d-turn"><span>17</span>Turning the paper</a></li>
+                        <li><a href="#d-needs"><span>18</span>What the butterfly needs</a></li>
+                        <li><a href="#b-numbers"><span>19</span>The butterfly as a machine: its strike, its speeds, its forces</a></li>
                         <li class="toc-part">Part III · The flower hunt: which strikes close</li>
-                        <li><a href="#h-petal"><span>19</span>Where a lobe comes from</a></li>
-                        <li><a href="#h-g0"><span>20</span>Without gravity, one number decides</a></li>
-                        <li><a href="#h-g"><span>21</span>With gravity: closed orbits</a></li>
-                        <li><a href="#h-bfly"><span>22</span>The butterfly</a></li>
-                        <li><a href="#h-check"><span>23</span>How we know</a></li>
-                        <li><a href="#h-src"><span>24</span>Sources and thanks</a></li>
+                        <li><a href="#h-petal"><span>20</span>Where a lobe comes from</a></li>
+                        <li><a href="#h-g0"><span>21</span>Without gravity, one number decides</a></li>
+                        <li><a href="#h-g"><span>22</span>With gravity: closed orbits</a></li>
+                        <li><a href="#h-bfly"><span>23</span>The butterfly</a></li>
+                        <li><a href="#h-check"><span>24</span>How we know</a></li>
+                        <li><a href="#h-src"><span>25</span>Sources and thanks</a></li>
                         <li class="toc-part">Part IV · Catching the butterfly with a motor</li>
-                        <li><a href="#c-picture"><span>25</span>The picture</a></li>
-                        <li><a href="#c-model"><span>26</span>The machine and its equations</a></li>
-                        <li><a href="#c-target"><span>27</span>The target: an unstable periodic orbit</a></li>
-                        <li><a href="#c-levers"><span>28</span>The motor's two levers</a></li>
-                        <li><a href="#c-pump"><span>29</span>Pump and steer</a></li>
-                        <li><a href="#c-wait"><span>30</span>Wait, and the mirror butterfly</a></li>
-                        <li><a href="#c-catch"><span>31</span>The catch: feedback designed on the orbit</a></li>
-                        <li><a href="#c-release"><span>32</span>Hold, let go, and miss</a></li>
-                        <li><a href="#c-flowers"><span>33</span>Rotating orbits: the same motor, a different lock</a></li>
-                        <li><a href="#c-program"><span>34</span>The program</a></li>
-                        <li><a href="#c-checks"><span>35</span>Checks and measurements</a></li>
-                        <li><a href="#c-screen"><span>36</span>Equation to screen</a></li>
-                        <li><a href="#c-limits"><span>37</span>Limits and the next model</a></li>
-                        <li><a href="#c-src"><span>38</span>Further reading</a></li>
+                        <li><a href="#c-picture"><span>26</span>The picture</a></li>
+                        <li><a href="#c-model"><span>27</span>The machine and its equations</a></li>
+                        <li><a href="#c-target"><span>28</span>The target: an unstable periodic orbit</a></li>
+                        <li><a href="#c-levers"><span>29</span>The motor's two levers</a></li>
+                        <li><a href="#c-pump"><span>30</span>Pump and steer</a></li>
+                        <li><a href="#c-wait"><span>31</span>Wait, and the mirror butterfly</a></li>
+                        <li><a href="#c-catch"><span>32</span>The catch: feedback designed on the orbit</a></li>
+                        <li><a href="#c-release"><span>33</span>Hold, let go, and miss</a></li>
+                        <li><a href="#c-flowers"><span>34</span>Rotating orbits: the same motor, a different lock</a></li>
+                        <li><a href="#c-program"><span>35</span>The program</a></li>
+                        <li><a href="#c-checks"><span>36</span>Checks and measurements</a></li>
+                        <li><a href="#c-screen"><span>37</span>Equation to screen</a></li>
+                        <li><a href="#c-limits"><span>38</span>Limits and the next model</a></li>
+                        <li><a href="#c-src"><span>39</span>Further reading</a></li>
                     </ol>
                 </nav>
                 <div class="paper__body">
@@ -1039,8 +1100,56 @@ determinant = 3/√7 = 1.134</pre>
                         <div class="pbox"><span class="pbox__t">Key result · the 60°</span><p>On the table the elbow moves in the valley \(L^2/2I(\Delta)\) of (31) and folds through when \(E > L^2/2I_f\), (32), which is (8). Because a folded pair of equal rods has a quarter of the straight stick's inertia, this is \(Y^2 > 3X^2\): the two streaks lie at exactly \(\pm60^\circ\) from a pure spin, (33), and at \(\arccos\sqrt{I_f/I_s}\) for other rods.</p></div>
                     </section>
 
+                    <section class="psec" id="n-ratios">
+                        <h3><span class="psec__n">09</span>Other proportions: two numbers, not five</h3>
+                        <p class="psec__lead">Why only the mass ratio and the length ratio shape the map, and how the eye, its lean and its lines follow from them.</p>
+                        <p>A model railway is built at 1:87 and still looks like a railway. A double pendulum scales the same way, only more strictly. Make both rods twice as long and every motion is the same motion, larger and slower. Make both twice as heavy and every motion is the same motion, struck twice as hard. Make gravity stronger and the same motion runs faster. What these three changes cannot alter is the pendulum's shape: how heavy and how long the lower rod is compared with the upper one. This section shows that those two ratios,</p>
+                        \[ \mu = \frac{m_2}{m_1},\qquad \lambda = \frac{l_2}{l_1}, \tag{34} \]
+                        <p>are the only numbers the map depends on, once momentum, energy and time are measured in the pendulum's own units. In this section \(\mu\) is the mass ratio. The fold inertia, written \(\mu\) in sections 7 and 8, is written \(\mu_f\) here. Three more letters change meaning: \(\lambda\) is the length ratio, not the eigenvalues \(\lambda_\pm\) of section 6; \(\alpha\) is the angle of the eye's two lines, not the 138.6° of (14); and \(a\) is the weight of the upper angle in (39), not the \(a = -(B + C)/I_s\) of section 7. Two inertias are easy to confuse: \(\mu_f\) is the inertia of the bend, and \(I_f\) is the moment of inertia of the whole pendulum folded back on itself.</p>
+                        <p><b>The machine.</b> Two uniform rods hang from a pin, the upper of mass \(m_1\) and length \(l_1\), the lower of mass \(m_2\) and length \(l_2\) hung from the end of the upper. Their centres sit at \(\tfrac12 l_1\) along the upper rod and at \(l_1 + \tfrac12 l_2\) along the arm. Adding the motion of each centre and each rod's turning about its centre (\(\tfrac1{12}ml^2\)) gives the kinetic energy \(T = \tfrac12\,\dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta}\) with</p>
+                        \[ M = \begin{pmatrix} \tfrac13 l_1^2(m_1 + 3m_2) & \tfrac12 l_1l_2m_2\cos(\theta_1 - \theta_2)\\ \tfrac12 l_1l_2m_2\cos(\theta_1 - \theta_2) & \tfrac13 l_2^2m_2 \end{pmatrix},\qquad V = -\tfrac g2\big[l_1(m_1 + 2m_2)\cos\theta_1 + l_2m_2\cos\theta_2\big]. \tag{35} \]
+                        <p>For two rods of 1 kg and 1 m these are the \(A = \tfrac43\), \(B = \tfrac13\), \(C = \tfrac12\ \mathrm{kg\,m^2}\) and \(U_1 = 14.7\), \(U_2 = 4.9\ \mathrm J\) of section 2. The strike, as there, is two hammer blows lasting no time: the angles do not move during it, and just after it the momenta are \(\mathbf p = M(0)\,\dot{\boldsymbol\theta}\).</p>
+                        <p><b>The pendulum's own units.</b> Measure mass in \(m_1\), length in \(l_1\) and time in \(\sqrt{l_1/g}\), the time a stone takes to fall about half a rod's length. Then momentum is measured in \(m_1\sqrt{g\,l_1^3}\) and energy in \(m_1g\,l_1\), and every coefficient becomes a number that holds only \(\mu\) and \(\lambda\):</p>
+                        \[ A = \frac{1 + 3\mu}{3},\quad B = \frac{\mu\lambda^2}{3},\quad C = \frac{\mu\lambda}{2},\qquad U_1 = \frac{1 + 2\mu}{2},\quad U_2 = \frac{\mu\lambda}{2}. \tag{36} \]
+                        <p>To see that nothing else survives, write momentum and time in these units, \(p = m_1\sqrt{g\,l_1^3}\,\tilde p\) and \(t = \sqrt{l_1/g}\,\tilde t\), and leave the angles alone. Then \(M = m_1l_1^2\tilde M\), and the energy \(H = \tfrac12\mathbf p^{\top}M^{-1}\mathbf p + V\) becomes \(m_1g\,l_1\tilde H\), where \(\tilde H\) holds only the numbers (36). Hamilton's equations \(\dot\theta = \partial H/\partial p\), \(\dot p = -\partial H/\partial\theta\) pick up the same factor \(\sqrt{g/l_1}\) on both sides and become</p>
+                        \[ \frac{d\theta}{d\tilde t} = \frac{\partial\tilde H}{\partial\tilde p},\qquad \frac{d\tilde p}{d\tilde t} = -\frac{\partial\tilde H}{\partial\theta}. \]
+                        <p>The strike starts both pendulums hanging, with momenta \(\tilde{\mathbf p}\); the twin starts \(10^{-4}\) rad away in \(\theta_1\), an angle and so the same in any units. The gap \(d\) of (6) adds angle gaps to momentum gaps; measured with momenta in \(m_1\sqrt{g\,l_1^3}\) it is the same number for both. So two pendulums with the same \(\mu\) and \(\lambda\) have the same map once their axes, their watch and the momentum part of the gap are all read in their own units, and the left-hand maps on the page are computed exactly so, with \(m_1 = l_1 = g = 1\). That is the whole content of "two numbers, not five". The strike's energy, (4) in these units, is</p>
+                        \[ K = \frac{6\,\big(\lambda^2\mu\,p_1^2 - 3\lambda\mu\,p_1p_2 + (1 + 3\mu)\,p_2^2\big)}{\lambda^2\mu\,(4 + 3\mu)}, \tag{37} \]
+                        <p>which for \(\mu = \lambda = 1\) is \(\tfrac67p_1^2 - \tfrac{18}7p_1p_2 + \tfrac{24}7p_2^2\), as before.</p>
+                        <p><b>The three energies of the eye.</b> The lower rod can go over the top once the strike carries its own rise, \(2U_2\); the upper rod once it carries \(2U_1\); both together once it carries \(2(U_1 + U_2)\). In the pendulum's units:</p>
+                        \[ 2U_2 = \mu\lambda,\qquad 2U_1 = 1 + 2\mu,\qquad 2(U_1 + U_2) = 1 + 2\mu + \mu\lambda\qquad (\text{times } m_1g\,l_1). \tag{38} \]
+                        <p>For equal rods these are 1, 3 and 4, that is 9.8, 29.4 and 39.2 J. A short, light lower rod (\(\mu\lambda\) small) shrinks the pupil almost to nothing: such a rod goes over the top with a small strike.</p>
+                        <p><b>Spin and fold for any rods.</b> As in section 7, turn the pair of angles into the angle of the whole pendulum, \(\varphi\), and the bend of the elbow, \(\Delta = \theta_2 - \theta_1\). The right blend is the one that makes the hanging pendulum's mass matrix diagonal:</p>
+                        \[ \varphi = a\,\theta_1 + (1 - a)\,\theta_2,\qquad a = \frac{A + C}{A + B + 2C} = \frac{2 + 3(2 + \lambda)\mu}{2 + 2(3 + 3\lambda + \lambda^2)\mu}. \tag{39} \]
+                        <p>For equal rods \(a = \tfrac{11}{16}\). The two inertias are \(I_s = A + B + 2C\), the pendulum held straight, and \(\mu_f = (AB - C^2)/I_s\) for the bend; the momenta are \(L = p_1 + p_2\) and \(p_\Delta = a\,p_2 - (1 - a)\,p_1\). With \(X = L/\sqrt{2I_s}\) and \(Y = p_\Delta/\sqrt{2\mu_f}\) the strike's energy is \(K = X^2 + Y^2\): on these axes every pendulum's eye is drawn with circles. The lean of the eye on the page's own axes comes from the shear of section 7, whose amount is</p>
+                        \[ \frac CB = \frac{3}{2\lambda}. \tag{40} \]
+                        <p>The mass ratio has dropped out of the shear, but not out of the tilt the reader sees. On the page's axes the eye lies along the long axis of the energy ellipse (4): the direction of strike that costs least energy, which is the direction in which the pendulum carries most inertia. That axis stands at an angle \(\theta\) from the \(p_1\) axis with</p>
+                        \[ \tan 2\theta = \frac{2C}{A - B} = \frac{3\mu\lambda}{1 + 3\mu - \mu\lambda^2}, \]
+                        <p>taking \(2\theta\) between 0° and 180°. Equal rods give \(\tan 2\theta = 1\), \(\theta = 22.5°\), the lean of section 7. A short lower rod (\(\lambda = 1/4\)) holds little of the inertia and the eye lies almost flat, at 3° to 7° over the range of \(\mu\); a long one (\(\lambda = 4\)) holds most of it, a push on the lower rod is the cheap direction, and the eye stands at 63° to 68°. The shear \(C/B\) is one factor of the split of section 7 and only that; the tilt also contains the stretch, which depends on \(\mu\).</p>
+                        <p>As \(\lambda\) shrinks to zero the tie \(C = \mu\lambda/2\) shrinks with it, but the shear \(C/B = 3/(2\lambda)\) grows without bound: the tie never becomes small compared with the lower rod's own inertia \(B\). So no member of this family comes close to the machine with no tie at all, \(C = 0\), whose ellipses do not lean and whose map has no streaks. That machine is a different one, such as a lower rod hung at its middle.</p>
+                        <p><b>The two lines for any rods.</b> The argument of section 8 holds word for word. For very hard kicks, where the strike's energy is many times the \(1 + 2\mu + \mu\lambda\) that gravity can give or take, energy and \(L\) are nearly kept, and the least energy the pendulum needs to bend its elbow to \(\Delta\) at angular momentum \(L\) is \(L^2/2I(\Delta)\) with \(I(\Delta) = A + B + 2C\cos\Delta\). It folds through when \(K > L^2/2I_f\), \(I_f = A + B - 2C\), and the border on the spin and fold axes is the pair of lines at \(\pm\alpha\) from the spin axis, with</p>
+                        \[ \cos^2\alpha = \frac{I_f}{I_s} = \frac{1 + 3\mu + \mu\lambda^2 - 3\mu\lambda}{1 + 3\mu + \mu\lambda^2 + 3\mu\lambda}. \tag{41} \]
+                        <p>The numerator, \(1 + \mu(\lambda^2 - 3\lambda + 3)\), is positive for every \(\mu\) and \(\lambda\), since \(\lambda^2 - 3\lambda + 3\) has no real root: a folded pendulum never loses all its inertia, and \(\alpha\) stays below \(90^\circ\). The table gives \(\alpha\) for five of the nine values of each ratio in the figure <a href="#ratios">Change the pendulum, keep the question</a> above; the figure also has the four values between them, each a factor \(\sqrt2\) from its neighbours.</p>
+                        <table class="ptab">
+                            <thead><tr><th>\(\mu\) \ \(\lambda\)</th><th>1/4</th><th>1/2</th><th>1</th><th>2</th><th>4</th></tr></thead>
+                            <tbody>
+                            <tr><th>1/4</th><td>26.0°</td><td>35.8°</td><td>47.6°</td><td>57.2°</td><td>55.9°</td></tr>
+                            <tr><th>1/2</th><td>30.5°</td><td>41.8°</td><td>54.7°</td><td>63.4°</td><td>58.5°</td></tr>
+                            <tr><th>1</th><td>33.9°</td><td>46.2°</td><td>60.0°</td><td>67.8°</td><td>60.0°</td></tr>
+                            <tr><th>2</th><td>36.1°</td><td>49.1°</td><td>63.4°</td><td>70.5°</td><td>60.8°</td></tr>
+                            <tr><th>4</th><td>37.4°</td><td>50.8°</td><td>65.5°</td><td>72.1°</td><td>61.2°</td></tr>
+                            </tbody></table>
+                        <p>Two pendulums of different shape, \((\mu, \lambda) = (1, 1)\) and \((1, 4)\), both have their lines at exactly \(60^\circ\): by (41) \(I_s = 4I_f\) for both.</p>
+                        <p><b>Where the lines open widest.</b> Write \(P = 1 + 3\mu + \mu\lambda^2\); then (41) reads \(\cos^2\alpha = (P - 3\mu\lambda)/(P + 3\mu\lambda)\), which is smallest, and \(\alpha\) largest, where \(\lambda/P\) is largest. Setting the derivative to zero gives \(P = 2\mu\lambda^2\), that is</p>
+                        \[ \lambda_{\max} = \sqrt{3 + 1/\mu}, \]
+                        <p>2 for equal masses (hence the 67.8° in the middle row), 2.65 for a light lower rod (\(\mu = 1/4\)), 1.80 for a heavy one (\(\mu = 4\)). On either side the lines close up. A very short or a very long lower rod, and a very light one, all give \(3\mu\lambda \ll P\), so \(I_f \to I_s\) and \(\alpha \to 0\): folding then costs almost nothing beyond spinning, and the two lines fall onto the spin axis. The first two energies of (38) also trade places when the lower rod is long: \(\mu\lambda > 1 + 2\mu\) once \(\lambda > 2 + 1/\mu\), as at \(\mu = \lambda = 4\), where they are 16 and 9.</p>
+                        <p><b>A worked example.</b> Take a lower rod twice as heavy and half as long as the upper, \(\mu = 2\), \(\lambda = \tfrac12\). By (36), \(A = \tfrac73\), \(B = \tfrac16\), \(C = \tfrac12\). The energies (38) are \(\mu\lambda = 1\), \(1 + 2\mu = 5\) and 6. The inertias are \(I_s = \tfrac73 + \tfrac16 + 1 = \tfrac72\) and \(I_f = \tfrac73 + \tfrac16 - 1 = \tfrac32\), so by (41) \(\cos^2\alpha = \tfrac37\) and \(\alpha = 49.1^\circ\), the entry in the table. The weight of (39) is \(a = (A + C)/I_s = \tfrac{17}{21}\) and the bend's inertia \(\mu_f = (AB - C^2)/I_s = \tfrac{5}{126}\). On the page's axes the eye tilts by \(\theta\) with \(\tan 2\theta = 3/6.5\), \(\theta = 12.4^\circ\): a short lower rod, so a nearly flat eye. For a real pendulum of 1 kg and 1 m above, 2 kg and 0.5 m below, multiply energies by \(m_1gl_1 = 9.8\ \mathrm J\): 9.8, 49 and 58.8 J.</p>
+                        <p><b>What the units do on the page.</b> The right-hand figure of <a href="#ratios">Change the pendulum, keep the question</a> keeps the page's own axes, kg·m²/s, and its own watch, 6.67 s, and changes the mass, the length or gravity of two equal rods. The shape is then always \(\mu = \lambda = 1\), yet the map changes, for three reasons that belong to how we measure, not to the pendulum. A strike of fixed size in kg·m²/s is \(p/(m\sqrt{g\,l^3})\) in the pendulum's units, so heavier or longer rods, or stronger gravity, make the same point a gentler strike and the eye grows on the paper. A watch of 6.67 s is \(6.67\sqrt{g/l}\) in the pendulum's own time, so stronger gravity or shorter rods let the twins part for longer. Gravity therefore does two things at once: it enlarges the eye and lengthens the watch. And the gap between twins adds an angle to a momentum: change the unit of momentum and the same pair of motions gives another gap, so the brightness changes too.</p>
+                        <div class="pbox"><span class="pbox__t">Key result · proportions</span><p>In units of \(m_1\), \(l_1\) and \(\sqrt{l_1/g}\) a pair of uniform rods depends only on \(\mu = m_2/m_1\) and \(\lambda = l_2/l_1\), (36). The eye's energies are \(\mu\lambda\), \(1 + 2\mu\) and \(1 + 2\mu + \mu\lambda\), (38); its tilt on the page's axes is \(\theta\), \(\tan 2\theta = 3\mu\lambda/(1 + 3\mu - \mu\lambda^2)\), which depends on both, while the shear \(3/(2\lambda)\) of section 7's split is free of \(\mu\), (40); its lines stand at \(\pm\alpha\) with \(\cos^2\alpha = I_f/I_s\), (41). Every formula of this section is checked symbolically in <code>tools/fig13/ratio_study_check.wl</code>.</p></div>
+                    </section>
+
                     <section class="psec" id="n-cells">
-                        <h3><span class="psec__n">09</span>Reading the cells</h3>
+                        <h3><span class="psec__n">10</span>Reading the cells</h3>
                         <p class="psec__lead">Four kinds of drawing, and where on the sheet each lives.</p>
                         <ul>
                             <li><b>Rings.</b> Upper right and lower left of the steep streak, towards the corners where \(p_1\) and \(p_2\) have the same sign. The elbow does not fold through; the arm stays nearly straight and the whole pendulum whirls round the pin like a single long rod. The tip stays near the 2 m circle.</li>
@@ -1052,7 +1161,7 @@ determinant = 3/√7 = 1.134</pre>
                     </section>
 
                     <section class="psec" id="n-method">
-                        <h3><span class="psec__n">10</span>How the page computes it</h3>
+                        <h3><span class="psec__n">11</span>How the page computes it</h3>
                         <p class="psec__lead">A hundred pendulums integrated live, and a photographic plate that forgets.</p>
                         <p><b>Integration.</b> Each pendulum's four numbers are advanced by the classical fourth-order Runge–Kutta method with the step \(h = 1/4500\ \mathrm{s} = 0.222\ \mathrm{ms}\); the error of one step falls as \(h^5\). The step is fixed, so the hardest strikes, which move fastest, are the least accurate. Measured by running this page for 10 s of motion: the energy of the median pendulum has changed by \(2\times10^{-5}\ \mathrm{J}\); the worst is the corner strike \((-32,\ 18)\) with 0.14 J out of 3450 J, a relative error of \(4\times10^{-5}\). For a regular pendulum such an error only shifts the timing slightly. For a chaotic one any error grows like the twins' distance, so after a few seconds the drawn tangle is one possible tangle, not the one an exact computation would draw; what stays true is its kind.</p>
                         <p><b>The plate.</b> The tip is recorded every fifth step, 900 points a second. Each short piece of path deposits light on the pixels it crosses, the same amount per unit length, so a place the tip visits ten times is ten times as exposed: the brightness counts passes, as on a long-exposure photograph. Every frame the whole plate fades by \(e^{-\Delta t/\tau}\); the <em>trail memory</em> \(\tau\) (1.5 s by default) is how long the plate remembers. The exposure \(D\) is turned into colour through \(\ln(1 + D/D_0)\), which keeps both faint single passes and bright crossings visible.</p>
@@ -1060,7 +1169,7 @@ determinant = 3/√7 = 1.134</pre>
                     </section>
 
                     <section class="psec" id="n-screen">
-                        <h3><span class="psec__n">11</span>Equation to screen</h3>
+                        <h3><span class="psec__n">12</span>Equation to screen</h3>
                         <ul>
                             <li><b>A cell's place</b>: the strike. The small numbers along the left edge are \(p_2\) of each row, those along the bottom \(p_1\) of each column, in kg·m²/s.</li>
                             <li><b>A cell's drawing</b>: equation (5), the tip in metres; the pin is the cell's centre; 2 m is 0.4 of the cell's shorter side. <em>Rods</em>, in the bar under the figure, draws the two rods themselves.</li>
@@ -1078,7 +1187,7 @@ determinant = 3/√7 = 1.134</pre>
                     </section>
 
                     <section class="psec" id="n-limits">
-                        <h3><span class="psec__n">12</span>Limits and what comes next</h3>
+                        <h3><span class="psec__n">13</span>Limits and what comes next</h3>
                         <p>The pendulum has no friction and the strike is instantaneous. The sheet shows one slice of the four-dimensional state space, the pendulums that start hanging still; a pendulum released from a raised position is not on it. The map's verdict depends on its 6.67 s and on the threshold \(v > 0.5\); it is a finite-time measure, not a Lyapunov exponent. The argument for the streaks is the standard picture of chaos near a separatrix, supported here by measurement, not proved for this system. The section of the pinned pendulum is one cut, at \(\theta_1 = 0\); a motion whose upper rod seldom passes straight down fills it slowly. Next: the same map for point masses and unequal rods, and the stable partners of the butterflies.</p>
                         <div class="pbox pbox--ex">
                             <span class="pbox__t">Problems</span>
@@ -1095,7 +1204,7 @@ determinant = 3/√7 = 1.134</pre>
                     </section>
 
                     <section class="psec" id="n-src">
-                        <h3><span class="psec__n">13</span>Sources and thanks</h3>
+                        <h3><span class="psec__n">14</span>Sources and thanks</h3>
                         <ul class="prefs">
                             <li>2swap, <a href="https://www.youtube.com/watch?v=dtjb2OhEQcU">“Double Pendulums are Chaoticn’t”</a> (2025), 7:08 to 7:20, and his open-source renderer swaptube. The picture of spirographs across momentum space and the twin-distance map are his; this page reproduces them from the equations and adds the explanation of the map's parts.</li>
                             <li>J. S. Heyl, <a href="https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf">“The Double Pendulum Fractal”</a> (2008): the rod equations and the energy argument for which rod can flip, equation (7).</li>
@@ -1111,41 +1220,41 @@ determinant = 3/√7 = 1.134</pre>
                         <p>One strike of the sheet draws a butterfly. This part looks at that one pendulum: the wall its tip moves in, the two waves that are its height and its sideways position, how turning the paper makes a wave into the butterfly, and what the machine does in numbers. The dashboard above (<a href="#butterfly">The butterfly</a>) shows it; the film "built by hand" draws it with a ruler.</p>
                     </div>
             <section class="psec" id="d-plane">
-                <h3><span class="psec__n">14</span>The plane the motion lives in</h3>
+                <h3><span class="psec__n">15</span>The plane the motion lives in</h3>
                 <p>Hold a torch level and let a bicycle wheel turn in front of a wall: the shadow of a spoke tip on the floor slides to and fro, its shadow on the side wall goes up and down. Neither shadow is a circle; both are waves. The circle is only seen from the front.</p>
                 <p>Put the front view in numbers. Call the sideways position \(x\) and the height \(h\), both in metres, and write the point as one complex number,</p>
-                \[ z = x + i\,h . \tag{34} \]
+                \[ z = x + i\,h . \tag{42} \]
                 <p>The plane of \(z\) is not an abstraction here: it is the wall the motion happens in. For a point on a wheel of radius \(r\) turning at angular speed \(\omega\),</p>
-                \[ z(t) = r\,e^{i\omega t},\qquad x = r\cos\omega t,\qquad h = r\sin\omega t . \tag{35} \]
+                \[ z(t) = r\,e^{i\omega t},\qquad x = r\cos\omega t,\qquad h = r\sin\omega t . \tag{43} \]
                 <p>For the double pendulum of two rods of length \(l\), each angle measured from straight down, the lower rod's tip sits at \(x = l(\sin\theta_1+\sin\theta_2)\), \(h = -l(\cos\theta_1+\cos\theta_2)\). Since \(-i\,e^{i\theta} = \sin\theta - i\cos\theta\),</p>
-                \[ z(t) = -i\,l\left(e^{i\theta_1(t)} + e^{i\theta_2(t)}\right). \tag{36} \]
+                \[ z(t) = -i\,l\left(e^{i\theta_1(t)} + e^{i\theta_2(t)}\right). \tag{44} \]
                 <p>The two rods are two rotating arrows added head to tail; the plane on the left of the figure is the real wall the pendulum swings in. Nothing about it is a momentum picture: the kick \((p_1,p_2)\) only chooses which motion happens (<a href="#sheet">Fig. 13</a>).</p>
             </section>
 
             <section class="psec" id="d-waves">
-                <h3><span class="psec__n">15</span>The waves and the straight lines</h3>
-                <p>The height \(h = \operatorname{Im} z\) is drawn against time to the right of the plane, at the same height scale, the newest instant at the left edge and earlier ones further right. The line joining the moving point to the head of that wave is horizontal at every instant, because both ends are at the same \(h\). The sideways position \(x = \operatorname{Re} z\) is drawn below the plane, time running downward, and joined by a vertical line, because both ends share \(x\). For the wheel these are the sine and the cosine of (35).</p>
+                <h3><span class="psec__n">16</span>The waves and the straight lines</h3>
+                <p>The height \(h = \operatorname{Im} z\) is drawn against time to the right of the plane, at the same height scale, the newest instant at the left edge and earlier ones further right. The line joining the moving point to the head of that wave is horizontal at every instant, because both ends are at the same \(h\). The sideways position \(x = \operatorname{Re} z\) is drawn below the plane, time running downward, and joined by a vertical line, because both ends share \(x\). For the wheel these are the sine and the cosine of (43).</p>
             </section>
 
             <section class="psec" id="d-turn">
-                <h3><span class="psec__n">16</span>Turning the paper</h3>
+                <h3><span class="psec__n">17</span>Turning the paper</h3>
                 <p>Give every instant a third coordinate, the time axis: \(\tau = k\,a\), where \(a\) is how long ago the instant was and \(k\) is a scale in pixels per second. The motion becomes a curve in space, \((x, h, \tau)\): a helix for the wheel. Each panel is a view of that one curve. Turn the view by \(\varphi\) about the vertical axis through the middle of the panel, \(\tau_c\):</p>
-                \[ \text{screen } x = \tau_c + (\tau-\tau_c)\cos\varphi + x\sin\varphi,\qquad \text{screen } y = h . \tag{37} \]
+                \[ \text{screen } x = \tau_c + (\tau-\tau_c)\cos\varphi + x\sin\varphi,\qquad \text{screen } y = h . \tag{45} \]
                 <p>At \(\varphi = 0\) the panel shows \((\tau, h)\), the wave. At \(\varphi = 90^\circ\) the time axis points at the reader, every \(\tau\) lands on the same place, and the panel shows \((x, h)\): the circle, or the butterfly. In between, the wave is seen at a slant and looks like a spring. The height never changes under this turn, so the horizontal line stays horizontal throughout. The panel below turns the same way about a horizontal axis, keeping \(x\), so its line stays vertical.</p>
                 <p>The turn is a rotation, so it is undone by turning back: a circle seen edge-on along time is a wave, and a wave seen end-on along time is a circle. Which picture appears depends only on where one looks from.</p>
             </section>
 
             <section class="psec" id="d-needs">
-                <h3><span class="psec__n">17</span>What the butterfly needs</h3>
+                <h3><span class="psec__n">18</span>What the butterfly needs</h3>
                 <p>The butterfly is the pendulum kicked with \(p = (3.557, 12.211)\) kg·m²/s from hanging still. Its state returns to the start after \(T = 2.659\) s (to about \(10^{-11}\), found by Newton's method on Hamilton's equations; see <a href="#hunt">The Hunt for Periodic Orbits</a>), so its path closes after 24 lobes. It is shown here at a quarter of real speed. In a frictionless model it repeats for ever; a real one loses energy to friction, and this orbit is weakly unstable (a small error grows by about 2 % per lap), so it drifts after a minute or two.</p>
             </section>
 
                     <section class="psec" id="b-numbers">
-                        <h3><span class="psec__n">18</span>The butterfly as a machine: its strike, its speeds, its forces</h3>
+                        <h3><span class="psec__n">19</span>The butterfly as a machine: its strike, its speeds, its forces</h3>
                         <p class="psec__lead">One cell of the sheet, moved by a few thousandths of its strike until the drawing closes. Here is what that pendulum does, in numbers one could measure on a bench.</p>
                         <p><b>The strike.</b> The butterfly is the pendulum struck from hanging still with \(p^* = (3.557313,\ 12.211005)\ \mathrm{kg\,m^2/s}\). In the hammer picture of section 2 this is two blows: \(12.21\ \mathrm{N\,s}\) forwards on the free end of the lower rod, which gives \((12.21,\ 12.21)\), and \(8.65\ \mathrm{N\,s}\) backwards on the elbow, which gives \((-8.65,\ 0)\). One blow alone cannot do it: a blow on the lower rod at the distance \(r\) below the elbow gives \(p_2/p_1 = r/l\), and the butterfly needs \(p_2/p_1 = 3.43\), a point 3.43 m down a rod that is 1 m long.</p>
                         <p>The speeds follow from the momenta. With both rods hanging, \(\cos(\theta_1 - \theta_2) = 1\), and solving the two definitions of section 2 for the angular speeds gives</p>
-                        \[ \dot\theta_1 = \frac{Bp_1 - Cp_2}{AB - C^2} = -25.30\ \mathrm{rad/s},\qquad \dot\theta_2 = \frac{Ap_2 - Cp_1}{AB - C^2} = +74.59\ \mathrm{rad/s}. \tag{38} \]
+                        \[ \dot\theta_1 = \frac{Bp_1 - Cp_2}{AB - C^2} = -25.30\ \mathrm{rad/s},\qquad \dot\theta_2 = \frac{Ap_2 - Cp_1}{AB - C^2} = +74.59\ \mathrm{rad/s}. \tag{46} \]
                         <p>The upper rod starts backwards at 4.0 turns a second, the lower rod forwards at 11.9 turns a second. The strike supplies \(K = 410.38\ \mathrm{J}\) by (4), so the energy is \(E^* = K - 19.6 = 390.78\ \mathrm{J}\).</p>
                         <p><b>One lap.</b> After \(T = 2.659405\ \mathrm{s}\) the pendulum is back in its starting state, the lower rod exactly 24 turns further on. In between, the two rods do very different things. The upper rod behaves like a slow pendulum: it swings out to \(\pm156.7^\circ\) and back, never over the top, its speed between \(-32.7\) and \(+33.1\ \mathrm{rad/s}\). The lower rod behaves like a spinner: it never stops and never reverses, turning at 44.7 to 74.6 rad/s, 9.0 turns a second on average. The tip moves at 38 to 52 m/s, the speed of a car on a motorway. The top pin has to hold all this: it pulls with about 0.9 kN on average and with up to 4.3 kN, 220 times the weight of the two rods (19.6 N).</p>
                         <p><b>Why the drawing is a butterfly.</b> Each time the elbow is straight, the tip is at its full reach \(2l\), in the direction of the upper rod: that is the end of a lobe. The lower rod overtakes the upper one 24 times a lap, so there are 24 lobes, and each points where the upper rod pointed at that moment. The upper rod swings like a pendulum, slow at its turning points, so the lobes crowd together there: the outermost ones lie at \(\pm135.6^\circ\) from straight down. Those two crowds are the wings. If the upper rod went over the top, the lobes would go all the way round and the drawing would be a rotating orbit.</p>
@@ -1159,54 +1268,54 @@ determinant = 3/√7 = 1.134</pre>
                         <p>A double pendulum that hangs still and is kicked once draws a curve with the tip of its lower rod. For most kicks the curve never closes. We show that the tip draws one lobe each time the arms fold through, that without gravity a single number, the kick's direction, decides how far each new lobe turns, and that a rotating orbit closes when that turn is a rational part of a full circle. With gravity we find the closed rotating orbits exactly, as periodic orbits, by Newton's method, and we measure which of them survive a small push. A butterfly turns out to be a pendulum inside the pendulum: the direction of the lobes swings back and forth about straight down.</p>
                     </div>
                     <section class="psec" id="h-petal">
-                        <h3><span class="psec__n">19</span>Where a lobe comes from</h3>
+                        <h3><span class="psec__n">20</span>Where a lobe comes from</h3>
                         <p class="psec__lead">Put your forearm in line with your upper arm and your hand is as far from your shoulder as it can be. Fold the elbow all the way and your hand comes back to the shoulder. A double pendulum does the same with its tip.</p>
                         <p>Each rod has length \(l\), the upper rod makes the angle \(\theta_1\) with the downward vertical and the lower rod the angle \(\theta_2\). The tip is the sum of two arrows of length \(l\). Written as a complex number, with the real axis pointing down and the imaginary axis pointing right,</p>
-                        \[ z_{\text{tip}} = l\,e^{i\theta_1} + l\,e^{i\theta_2} = 2l\cos\frac{\Delta}{2}\;e^{i\psi}, \qquad \Delta = \theta_1 - \theta_2,\quad \psi = \frac{\theta_1 + \theta_2}{2}. \tag{39} \]
+                        \[ z_{\text{tip}} = l\,e^{i\theta_1} + l\,e^{i\theta_2} = 2l\cos\frac{\Delta}{2}\;e^{i\psi}, \qquad \Delta = \theta_1 - \theta_2,\quad \psi = \frac{\theta_1 + \theta_2}{2}. \tag{47} \]
                         <p>To see the second form, take \(e^{i\psi}\) out of both terms: what is left is \(l(e^{i\Delta/2} + e^{-i\Delta/2}) = 2l\cos(\Delta/2)\). So the tip lies at the distance \(2l\,|\cos(\Delta/2)|\) from the pivot. When the arms line up (\(\Delta = 0\) or a whole number of turns) the tip is on the rim, \(2l\) away. When they fold (\(\Delta = \pi\)) the tip is at the pivot.</p>
                         <p>If the angle between the arms keeps turning, the tip runs out to the rim, back through the pivot, out to the rim on the other side, and so on. One full turn of \(\Delta\) draws one lobe, a loop through the centre. The tip of that lobe lies in the direction of the lower rod at the moment the arms are lined up. Call \(\delta\) the angle the lower rod turns between two such moments. Then the next lobe tip is \(\delta\) further round, and the rotating orbit closes after \(k\) lobes exactly when</p>
-                        \[ \frac{\delta}{2\pi} = \frac{q}{k} \pmod 1, \qquad q, k \text{ whole numbers with no common factor}. \tag{40} \]
+                        \[ \frac{\delta}{2\pi} = \frac{q}{k} \pmod 1, \qquad q, k \text{ whole numbers with no common factor}. \tag{48} \]
                         <p>Every pendulum on this page starts hanging straight down, \(\theta_1 = \theta_2 = 0\). The arms are lined up, so the start is itself a lobe tip: every rotating orbit here has a lobe pointing straight down. The arms fold through only for some kicks. For the others \(\Delta\) rocks back and forth without reaching \(\pi\), the tip never passes the pivot, and the pendulum draws rings instead of lobes.</p>
                     </section>
 
                     <section class="psec" id="h-g0">
-                        <h3><span class="psec__n">20</span>Without gravity, one number decides</h3>
+                        <h3><span class="psec__n">21</span>Without gravity, one number decides</h3>
                         <p class="psec__lead">A hard kick makes gravity a small correction. So first switch gravity off.</p>
                         <p>Without gravity the pendulum is a free, jointed stick spinning about the pivot. Nothing outside twists it, so its total angular momentum \(p_1 + p_2\) stays constant. It also has no length scale in time: if a motion \(\theta(t)\) is possible with the kick \(\mathbf p\), then \(\theta(\lambda t)\) is possible with the kick \(\lambda\mathbf p\), because every term of the kinetic energy scales with \(\lambda^2\). Kick twice as hard and the same curve is drawn twice as fast. So \(\delta\) depends only on the direction of the kick, the angle \(\alpha\) in \(\mathbf p = |\mathbf p|(\cos\alpha, \sin\alpha)\).</p>
                         <p>Whether the arms fold through follows from energy alone. At the start, for two equal uniform rods of mass \(m\), the energy is \(E = \tfrac{6}{7ml^2}(p_1^2 - 3p_1p_2 + 4p_2^2)\). To fold, the stick must spin with its arms folded, where its moment of inertia about the pivot is smallest, \(\tfrac23 ml^2\). Spinning with the angular momentum \(p_1+p_2\) then costs \(\tfrac{3(p_1+p_2)^2}{4ml^2}\), the way a skater pulling in her arms spins faster and must supply energy to do so. The arms fold through when the kick provides more than that:</p>
-                        \[ 3p_1^2 - 114\,p_1p_2 + 75\,p_2^2 > 0 . \tag{41} \]
+                        \[ 3p_1^2 - 114\,p_1p_2 + 75\,p_2^2 > 0 . \tag{49} \]
                         <p>The edge of this region is two straight lines through the origin, \(p_1 = (19 \mp 4\sqrt{21})\,p_2\), which is \(p_1 = 0.6697\,p_2\) and \(p_1 = 37.33\,p_2\). They are the two arms of the X in Fig. 13's chaos map.</p>
-                        <p>We integrate one turn of \(\Delta\) for 1800 kick directions, 0.1° apart, and read off \(\delta(\alpha)\). It is the curve in the bench's chart. Solving (40) on it gives 80 directions for rotating orbits of 2 to 12 lobes.</p>
+                        <p>We integrate one turn of \(\Delta\) for 1800 kick directions, 0.1° apart, and read off \(\delta(\alpha)\). It is the curve in the bench's chart. Solving (48) on it gives 80 directions for rotating orbits of 2 to 12 lobes.</p>
                         <div class="pbox"><span class="pbox__t">Key result · without gravity</span><p>A rotating orbit's shape is fixed by the direction of the kick alone. Its size in time is set by the strength of the kick. Closed rotating orbits sit at the directions where \(\delta/2\pi\) is a fraction \(q/k\).</p></div>
                     </section>
 
                     <section class="psec" id="h-g">
-                        <h3><span class="psec__n">21</span>With gravity: closed orbits</h3>
+                        <h3><span class="psec__n">22</span>With gravity: closed orbits</h3>
                         <p class="psec__lead">Gravity spoils both symmetries: the time scaling and the freedom to turn the rotating orbit. A closed rotating orbit must now be found as a whole orbit.</p>
                         <p>A rotating orbit of \(k\) lobes is closed if, after \(k\) turns of \(\Delta\), the pendulum is back where it started: hanging straight down, \(\theta_2\) a whole number of turns, with the same momenta. Energy is conserved, so once \(p_1\) matches, \(p_2\) matches too. That leaves two conditions for the two unknowns of the kick:</p>
-                        \[ F(p_1, p_2) = \Bigl( \theta_2(t_k) - 2\pi n,\;\; p_1(t_k) - p_1(0) \Bigr) = (0,\,0), \tag{42} \]
-                        <p>where \(t_k\) is the moment of the \(k\)-th alignment. We solve (42) by Newton's method, starting from the gravity-free rotating orbit at a kick strength of 18 or 30 kg·m²/s, and integrate with an eighth-order Runge–Kutta method (DOP853) at a relative tolerance of \(10^{-11}\). Every orbit in the garden closes to better than \(10^{-9}\).</p>
-                        <div class="pbox"><span class="pbox__t">Example 21.1 · the seven-lobe daisy</span><p>The kick \(\mathbf p = (-28.032,\ 0.476)\) kg·m²/s gives the energy \(E = 689.0\) J, 17.6 times the 39.2 J it takes to lift both rods straight up. The tip draws seven lobes and returns in \(T = 0.794\) s; after seven lobes the state differs from the start by \(1.8\times10^{-11}\).</p></div>
+                        \[ F(p_1, p_2) = \Bigl( \theta_2(t_k) - 2\pi n,\;\; p_1(t_k) - p_1(0) \Bigr) = (0,\,0), \tag{50} \]
+                        <p>where \(t_k\) is the moment of the \(k\)-th alignment. We solve (50) by Newton's method, starting from the gravity-free rotating orbit at a kick strength of 18 or 30 kg·m²/s, and integrate with an eighth-order Runge–Kutta method (DOP853) at a relative tolerance of \(10^{-11}\). Every orbit in the garden closes to better than \(10^{-9}\).</p>
+                        <div class="pbox"><span class="pbox__t">Example 22.1 · the seven-lobe daisy</span><p>The kick \(\mathbf p = (-28.032,\ 0.476)\) kg·m²/s gives the energy \(E = 689.0\) J, 17.6 times the 39.2 J it takes to lift both rods straight up. The tip draws seven lobes and returns in \(T = 0.794\) s; after seven lobes the state differs from the start by \(1.8\times10^{-11}\).</p></div>
                         <p>A closed orbit is useful only if it survives a small push. Watch the moments when the arms line up: the state there is \((\theta_2, p_1)\), and one rotating orbit is a map of that plane onto itself. Its Jacobian \(J\) has determinant 1, because Hamiltonian motion keeps phase-space area. If \(|\operatorname{tr} J| < 2\), nearby kicks circle the orbit and draw nearly the same picture: the orbit is <em>stable</em>. If \(|\operatorname{tr} J| > 2\), nearby kicks run away from it and the picture smears within a few periods: <em>unstable</em>. Within 0.01 of 2 our finite differences cannot tell, and we say <em>neutral</em>. This is common at high energy, where gravity is weak and almost a whole family of kicks nearly closes. In the garden the 3-lobe rotating orbit at \(\mathbf p = (24.42,\ 0.00)\) has \(\operatorname{tr} J = 1.96\): stable. The 7-lobe rotating orbit at \((7.51,\ 12.34)\) has \(\operatorname{tr} J = -14.8\): it is there on purpose, so you can watch an unstable rotating orbit fall apart.</p>
                     </section>
 
                     <section class="psec" id="h-bfly">
-                        <h3><span class="psec__n">22</span>The butterfly</h3>
+                        <h3><span class="psec__n">23</span>The butterfly</h3>
                         <p class="psec__lead">A butterfly is a rotating orbit that cannot decide where to point.</p>
                         <p>Take the kick \(\mathbf p = (3.556,\ 10)\), a cell of the video's grid. Its lobe tips point, in order, 57°, 97°, 119°, 126°, 121°, 104°, 74°, 33°, −14°, … from straight down. Each lobe lands close to the previous one: the lower rod turns by almost a whole turn between lobes, so \(\delta/2\pi\) is close to 0, the one-lobe resonance. Without gravity the lobes would creep round the circle at a steady rate. Gravity pulls the lobe direction towards straight down, so it swings about the bottom like a pendulum, out to \(\pm126°\) and back. A pendulum is slowest at its turning points, so the lobes pile up there: two dense fans, left and right. Those are the wings.</p>
-                        <p>Along the line \(p_1 = 3.556\) every kick from \(p_2 = 7.0\) to \(17.9\) is caught in this swing (89 of 161 kicks, 0.1 apart). The wings open between about \(\pm123°\) and \(\pm165°\), widest for the hardest kicks, and one swing takes between 10 and 45 lobes. When one swing takes a whole number \(N\) of lobes, the butterfly closes. It is then a periodic orbit with \(N\) turns of \(\Delta\), and (42) finds it.</p>
-                        <div class="pbox"><span class="pbox__t">Example 22.1 · the 24-lobe butterfly</span><p>\(\mathbf p = (3.557,\ 12.211)\) kg·m²/s, \(E = 390.8\) J. The lobe direction swings out to \(\pm135.6°\), the tip draws 24 lobes and returns in \(T = 2.659\) s; the state closes to \(9\times10^{-12}\). Its trace is 2.000: neutral.</p></div>
+                        <p>Along the line \(p_1 = 3.556\) every kick from \(p_2 = 7.0\) to \(17.9\) is caught in this swing (89 of 161 kicks, 0.1 apart). The wings open between about \(\pm123°\) and \(\pm165°\), widest for the hardest kicks, and one swing takes between 10 and 45 lobes. When one swing takes a whole number \(N\) of lobes, the butterfly closes. It is then a periodic orbit with \(N\) turns of \(\Delta\), and (50) finds it.</p>
+                        <div class="pbox"><span class="pbox__t">Example 23.1 · the 24-lobe butterfly</span><p>\(\mathbf p = (3.557,\ 12.211)\) kg·m²/s, \(E = 390.8\) J. The lobe direction swings out to \(\pm135.6°\), the tip draws 24 lobes and returns in \(T = 2.659\) s; the state closes to \(9\times10^{-12}\). Its trace is 2.000: neutral.</p></div>
                         <p>The butterflies with 12, 14 and 16 lobes have traces of 2.39, 2.17 and 2.04: unstable. This is expected. Resonant closed orbits come in pairs, one stable and one unstable (the Poincaré–Birkhoff theorem), and Newton's method found the unstable member of each of these three pairs. Their stable partners are not yet computed.</p>
                     </section>
 
                     <section class="psec" id="h-check">
-                        <h3><span class="psec__n">23</span>How we know</h3>
-                        <p>The model is the compound double pendulum of two equal uniform rods, \(m = 1\) kg, \(l = 1\) m, \(g = 9.8\) m/s². For two equal rods its equations reduce exactly to 2swap's and to Heyl's (checked with SymPy); the energy, the fold-through lines (41) and the small-swing frequencies were checked again with Wolfram. The search runs in <code>tools/fig13/hunt.py</code>, the stability in <code>hunt_inspect.py</code>, the butterflies in <code>butterfly.py</code>. The fold-through edges found by integration, 0.0262 and 0.9791 rad, agree with (41), 0.0268 and 0.9807 rad, to one scan step. The page itself integrates with its own fourth-order Runge–Kutta at \(h = 1/9000\) s on the bench and \(1/4500\) s in the garden. On the bench it measures \(\delta/2\pi\) for the 7-lobe rotating orbit at \((-30.04,\ 2.52)\) within \(4\times10^{-5}\) of \(4/7\) over 64 lobes: the browser confirms the closure the offline search found.</p>
+                        <h3><span class="psec__n">24</span>How we know</h3>
+                        <p>The model is the compound double pendulum of two equal uniform rods, \(m = 1\) kg, \(l = 1\) m, \(g = 9.8\) m/s². For two equal rods its equations reduce exactly to 2swap's and to Heyl's (checked with SymPy); the energy, the fold-through lines (49) and the small-swing frequencies were checked again with Wolfram. The search runs in <code>tools/fig13/hunt.py</code>, the stability in <code>hunt_inspect.py</code>, the butterflies in <code>butterfly.py</code>. The fold-through edges found by integration, 0.0262 and 0.9791 rad, agree with (49), 0.0268 and 0.9807 rad, to one scan step. The page itself integrates with its own fourth-order Runge–Kutta at \(h = 1/9000\) s on the bench and \(1/4500\) s in the garden. On the bench it measures \(\delta/2\pi\) for the 7-lobe rotating orbit at \((-30.04,\ 2.52)\) within \(4\times10^{-5}\) of \(4/7\) over 64 lobes: the browser confirms the closure the offline search found.</p>
                         <p>What is not shown yet: the stable partners of the three unstable butterflies, rotating orbits of 6 and of 9 to 12 lobes with gravity (Newton's method did not converge from our starting kicks), and the same hunt for point masses and unequal rods.</p>
                     </section>
 
                     <section class="psec" id="h-src">
-                        <h3><span class="psec__n">24</span>Sources and thanks</h3>
+                        <h3><span class="psec__n">25</span>Sources and thanks</h3>
                         <ul class="prefs">
                             <li>2swap, <a href="https://www.youtube.com/watch?v=dtjb2OhEQcU">“Double Pendulums are Chaoticn’t”</a> (2025), and his open-source renderer swaptube. The picture of spirographs across momentum space is his idea; this page is our own derivation and computation.</li>
                             <li>J. S. Heyl, <a href="https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf">“The Double Pendulum Fractal”</a> (2008), the rod equations and the energy argument for flips, linked in 2swap’s video description.</li>
@@ -1220,119 +1329,119 @@ determinant = 3/√7 = 1.134</pre>
                         <p>The butterfly is a periodic orbit of the double pendulum: struck from rest with \(p = (3.557, 12.211)\ \mathrm{kg\,m^2/s}\), it returns to its start after \(T = 2.659\ \mathrm{s}\) with the lower rod 24 turns further on. It is unstable, but barely: an error grows by a factor 1.0198 a lap. We show how a single motor at the top pin, acting as a torque \(\tau\) on the upper rod, can bring the pendulum from anywhere into this orbit. Two exact identities carry the method: the motor changes the energy at the rate \(\tau\,\dot\theta_1\) and the total angular momentum at the rate \(\tau\) minus gravity's torque. With them the motor pumps the energy to the butterfly's 390.8 J and sizes the slow swing; then it waits, motor off, for the free motion to pass close; then a feedback designed on the orbit itself, a periodic linear-quadratic regulator, catches and holds it; then it lets go. A miss drains the pendulum back into chaos for a fresh try. Measured on 300 random starts (three sets of 100): all caught and held, half of them within 18 s after the motor switches on, the slowest after 229 s.</p>
                     </div>
                     <section class="psec" id="c-picture">
-                        <h3><span class="psec__n">25</span>The picture</h3>
+                        <h3><span class="psec__n">26</span>The picture</h3>
                         <p class="psec__lead">A child on a playground swing who wants to go higher does not fight the swing. She waits for the right moment in each swing and pushes a little, in step with the motion. And a juggler does not grab a falling club anywhere: he lets it come to his hand and then closes his fingers.</p>
                         <p>Catching the butterfly is both of these. The double pendulum is a slow pendulum (the upper rod, swinging out to ±157°) carrying a fast spinner (the lower rod, whirling round 24 times a lap). The motor at the top pin can only push on the upper rod. It pushes in step with the motion to give the pendulum the right energy and the right size of swing, as the child does. Then it lets the motion come close by itself, as the juggler does, and only then holds it with small, quick corrections. When the corrections have done their work, it lets go, and the pendulum keeps drawing the butterfly for minutes on its own, because the orbit is only barely unstable.</p>
                         <p>Two facts make this possible, and both are exact. Torque times angular speed is power: a push on a rod that is turning the same way adds energy, one against the motion takes it away. And a torque at the pin is the only thing besides gravity that changes the pendulum's total angular momentum. Everything below follows from these two facts and from looking at the butterfly as a closed loop in the four-dimensional space of the pendulum's states.</p>
                     </section>
 
                     <section class="psec" id="c-model">
-                        <h3><span class="psec__n">26</span>The machine and its equations</h3>
+                        <h3><span class="psec__n">27</span>The machine and its equations</h3>
                         <p class="psec__lead">Two equal uniform rods, a frictionless pin at the top and one between the rods, gravity, and a motor at the top pin.</p>
                         <p>Each rod has mass \(m = 1\ \mathrm{kg}\) and length \(l = 1\ \mathrm{m}\); \(g = 9.8\ \mathrm{m/s^2}\). The angles \(\theta_1, \theta_2\) are measured from straight down. A uniform rod about its centre has moment of inertia \(I = ml^2/12\), and its centre lies at \(a = l/2\) from its upper end. The kinetic energy is that of the upper rod turning about the pin plus that of the lower rod's centre moving and the lower rod turning about its centre; the potential energy is that of the two centres of mass:</p>
-                        \[ \mathcal L = \tfrac12 A\,\dot\theta_1^2 + \tfrac12 B\,\dot\theta_2^2 + C\cos(\theta_1-\theta_2)\,\dot\theta_1\dot\theta_2 + U_1\cos\theta_1 + U_2\cos\theta_2, \tag{43} \]
-                        \[ A = ma^2 + I + ml^2 = \tfrac43\ \mathrm{kg\,m^2},\quad B = ma^2 + I = \tfrac13\ \mathrm{kg\,m^2},\quad C = mla = \tfrac12\ \mathrm{kg\,m^2},\quad U_1 = g(ma+ml) = 14.7\ \mathrm{N\,m},\quad U_2 = gma = 4.9\ \mathrm{N\,m}. \tag{44} \]
+                        \[ \mathcal L = \tfrac12 A\,\dot\theta_1^2 + \tfrac12 B\,\dot\theta_2^2 + C\cos(\theta_1-\theta_2)\,\dot\theta_1\dot\theta_2 + U_1\cos\theta_1 + U_2\cos\theta_2, \tag{51} \]
+                        \[ A = ma^2 + I + ml^2 = \tfrac43\ \mathrm{kg\,m^2},\quad B = ma^2 + I = \tfrac13\ \mathrm{kg\,m^2},\quad C = mla = \tfrac12\ \mathrm{kg\,m^2},\quad U_1 = g(ma+ml) = 14.7\ \mathrm{N\,m},\quad U_2 = gma = 4.9\ \mathrm{N\,m}. \tag{52} \]
                         <p>The conjugate momenta \(p_i = \partial\mathcal L/\partial\dot\theta_i\) are \(p_1 = A\dot\theta_1 + C\cos(\theta_1-\theta_2)\dot\theta_2\) and \(p_2 = B\dot\theta_2 + C\cos(\theta_1-\theta_2)\dot\theta_1\). Solving this linear pair for the angular speeds and forming \(H = \sum p_i\dot\theta_i - \mathcal L\) gives the Hamiltonian</p>
-                        \[ H = \frac{B\,p_1^2 - 2C\cos(\theta_1-\theta_2)\,p_1p_2 + A\,p_2^2}{2\,\big(AB - C^2\cos^2(\theta_1-\theta_2)\big)} - U_1\cos\theta_1 - U_2\cos\theta_2 . \tag{45} \]
+                        \[ H = \frac{B\,p_1^2 - 2C\cos(\theta_1-\theta_2)\,p_1p_2 + A\,p_2^2}{2\,\big(AB - C^2\cos^2(\theta_1-\theta_2)\big)} - U_1\cos\theta_1 - U_2\cos\theta_2 . \tag{53} \]
                         <p>The motor exerts a torque \(\tau\) between the fixed support and the upper rod. Its virtual work is \(\tau\,\delta\theta_1\), so it enters as a generalised force on \(\theta_1\) only, and Hamilton's equations become</p>
-                        \[ \dot\theta_i = \frac{\partial H}{\partial p_i},\qquad \dot p_1 = -\frac{\partial H}{\partial\theta_1} + \tau,\qquad \dot p_2 = -\frac{\partial H}{\partial\theta_2}. \tag{46} \]
+                        \[ \dot\theta_i = \frac{\partial H}{\partial p_i},\qquad \dot p_1 = -\frac{\partial H}{\partial\theta_1} + \tau,\qquad \dot p_2 = -\frac{\partial H}{\partial\theta_2}. \tag{54} \]
                         <p>One number sets the regime: the energy compared with what gravity can give or take. The potential energy ranges over \(\pm(U_1+U_2) = \pm 19.6\ \mathrm{J}\). The butterfly carries \(E^* = 390.78\ \mathrm{J}\), twenty times more. At such energies gravity steers the motion but does not dominate it; at energies of the order of \(U_1+U_2\) the double pendulum is chaotic almost everywhere. The motor's limit is \(|\tau| \le 60\ \mathrm{N\,m}\), about four times \(U_1\).</p>
                     </section>
 
                     <section class="psec" id="c-target">
-                        <h3><span class="psec__n">27</span>The target: an unstable periodic orbit</h3>
+                        <h3><span class="psec__n">28</span>The target: an unstable periodic orbit</h3>
                         <p class="psec__lead">The butterfly is not a place but a loop: a closed path in the space of states \(s = (\theta_1, \theta_2, p_1, p_2)\).</p>
                         <p>Struck from rest with \(p^* = (3.557313,\ 12.211005)\ \mathrm{kg\,m^2/s}\), that is with angular speeds \(\dot\theta_1 = -25.30\ \mathrm{rad/s}\), \(\dot\theta_2 = +74.59\ \mathrm{rad/s}\), the pendulum returns to exactly its starting state after</p>
-                        \[ s(T) = s(0) + (0,\ 2\pi\cdot 24,\ 0,\ 0),\qquad T = 2.659405\ \mathrm{s}. \tag{47} \]
-                        <p>Equation (47) is a boundary condition in time; the strike was found by Newton's method on it (<code>tools/fig13/butterfly.py</code>), closing to about \(10^{-11}\). Call the orbit \(s^*(t)\).</p>
-                        <p><b>Stability.</b> Follow a nearby state \(s^*(0)+\delta s\) for one lap. To first order the error obeys the variational equation \(\dot{\delta s} = J(s^*(t))\,\delta s\), with \(J = \partial f/\partial s\) the Jacobian of the right-hand side of (46); integrated over a lap it gives the monodromy matrix \(\Phi(T)\), \(\delta s(T) = \Phi(T)\,\delta s(0)\). Its eigenvalues, the Floquet multipliers, computed from the exact Jacobian (SymPy) and DOP853 at relative tolerance \(10^{-12}\), are</p>
-                        \[ \mu = 1.01977,\quad 0.98062,\quad 1 \pm 0.0017i,\qquad \det\Phi(T) = 1 \pm 2\times10^{-12}. \tag{48} \]
-                        <p>The pair near 1 belongs to every periodic orbit of a conservative system: a shift along the orbit stays a shift, and a change of energy changes the period (it would be a Jordan block at exactly 1; the 0.0017 is the numerical splitting of that block). The determinant 1 is Liouville's theorem: the flow keeps phase-space volume. The other pair, \(\mu\) and \(1/\mu\), says the butterfly is a saddle: one direction grows by 1.98 % a lap, one shrinks by the same factor. An error of \(10^{-6}\) needs \(\ln(10^5)/\ln 1.0198 \approx 590\) laps, 26 minutes, to reach 0.1. Measured on the full equations, on 40 pendulums the motor had caught and released (section 35): they stayed within 0.1 of the orbit for 403 s in the median (about 150 laps), the shortest for 41 s, the longest for more than 800 s. That is shorter than the 2 % a lap suggests, because the loop stretches a small error unevenly: within the first few laps it can grow twenty times before the slow growth takes over. One run followed for 1500 laps (66 minutes) kept its wings between 135.55° and 135.83°, never over the top: the exact drawing is lost within minutes, the butterfly shape is not.</p>
+                        \[ s(T) = s(0) + (0,\ 2\pi\cdot 24,\ 0,\ 0),\qquad T = 2.659405\ \mathrm{s}. \tag{55} \]
+                        <p>Equation (55) is a boundary condition in time; the strike was found by Newton's method on it (<code>tools/fig13/butterfly.py</code>), closing to about \(10^{-11}\). Call the orbit \(s^*(t)\).</p>
+                        <p><b>Stability.</b> Follow a nearby state \(s^*(0)+\delta s\) for one lap. To first order the error obeys the variational equation \(\dot{\delta s} = J(s^*(t))\,\delta s\), with \(J = \partial f/\partial s\) the Jacobian of the right-hand side of (54); integrated over a lap it gives the monodromy matrix \(\Phi(T)\), \(\delta s(T) = \Phi(T)\,\delta s(0)\). Its eigenvalues, the Floquet multipliers, computed from the exact Jacobian (SymPy) and DOP853 at relative tolerance \(10^{-12}\), are</p>
+                        \[ \mu = 1.01977,\quad 0.98062,\quad 1 \pm 0.0017i,\qquad \det\Phi(T) = 1 \pm 2\times10^{-12}. \tag{56} \]
+                        <p>The pair near 1 belongs to every periodic orbit of a conservative system: a shift along the orbit stays a shift, and a change of energy changes the period (it would be a Jordan block at exactly 1; the 0.0017 is the numerical splitting of that block). The determinant 1 is Liouville's theorem: the flow keeps phase-space volume. The other pair, \(\mu\) and \(1/\mu\), says the butterfly is a saddle: one direction grows by 1.98 % a lap, one shrinks by the same factor. An error of \(10^{-6}\) needs \(\ln(10^5)/\ln 1.0198 \approx 590\) laps, 26 minutes, to reach 0.1. Measured on the full equations, on 40 pendulums the motor had caught and released (section 36): they stayed within 0.1 of the orbit for 403 s in the median (about 150 laps), the shortest for 41 s, the longest for more than 800 s. That is shorter than the 2 % a lap suggests, because the loop stretches a small error unevenly: within the first few laps it can grow twenty times before the slow growth takes over. One run followed for 1500 laps (66 minutes) kept its wings between 135.55° and 135.83°, never over the top: the exact drawing is lost within minutes, the butterfly shape is not.</p>
                         <div class="pbox"><span class="pbox__t">Why catching is needed at all</span><p>A saddle is never reached by the free motion from outside: the states that flow into it form a thin surface (its stable manifold), and a chaotic or a regular motion crosses near it only now and then. Without friction, nothing can make the free pendulum settle on the butterfly; with friction, it would lose the 390.8 J. Something has to put energy in, choose the swing, and correct the last error: the motor.</p></div>
                     </section>
 
                     <section class="psec" id="c-levers">
-                        <h3><span class="psec__n">28</span>The motor's two levers</h3>
+                        <h3><span class="psec__n">29</span>The motor's two levers</h3>
                         <p class="psec__lead">One torque, two exact effects.</p>
-                        <p><b>Energy.</b> Along a solution of (46),</p>
-                        \[ \frac{dH}{dt} = \sum_i\Big(\frac{\partial H}{\partial\theta_i}\dot\theta_i + \frac{\partial H}{\partial p_i}\dot p_i\Big) = \sum_i\Big(\frac{\partial H}{\partial\theta_i}\frac{\partial H}{\partial p_i} - \frac{\partial H}{\partial p_i}\frac{\partial H}{\partial\theta_i}\Big) + \frac{\partial H}{\partial p_1}\,\tau = \tau\,\dot\theta_1 . \tag{49} \]
+                        <p><b>Energy.</b> Along a solution of (54),</p>
+                        \[ \frac{dH}{dt} = \sum_i\Big(\frac{\partial H}{\partial\theta_i}\dot\theta_i + \frac{\partial H}{\partial p_i}\dot p_i\Big) = \sum_i\Big(\frac{\partial H}{\partial\theta_i}\frac{\partial H}{\partial p_i} - \frac{\partial H}{\partial p_i}\frac{\partial H}{\partial\theta_i}\Big) + \frac{\partial H}{\partial p_1}\,\tau = \tau\,\dot\theta_1 . \tag{57} \]
                         <p>The brackets cancel term by term; what is left is the power of the motor, torque times the angular speed of the rod it drives.</p>
-                        <p><b>Angular momentum.</b> Let \(P = p_1 + p_2\). The kinetic part of (45) depends on the angles only through \(\theta_1-\theta_2\), so its derivatives with respect to \(\theta_1\) and \(\theta_2\) are equal and opposite and drop out of \(\dot p_1 + \dot p_2\):</p>
-                        \[ \frac{dP}{dt} = \tau - U_1\sin\theta_1 - U_2\sin\theta_2 . \tag{50} \]
+                        <p><b>Angular momentum.</b> Let \(P = p_1 + p_2\). The kinetic part of (53) depends on the angles only through \(\theta_1-\theta_2\), so its derivatives with respect to \(\theta_1\) and \(\theta_2\) are equal and opposite and drop out of \(\dot p_1 + \dot p_2\):</p>
+                        \[ \frac{dP}{dt} = \tau - U_1\sin\theta_1 - U_2\sin\theta_2 . \tag{58} \]
                         <p>This is the torque balance about the pin for the whole pendulum: the motor's torque and gravity's torque, nothing else. Without gravity \(P\) would be conserved (Noether's theorem for rotations about the pin).</p>
-                        <p><b>What \(P\) measures.</b> On the butterfly the lower rod spins fast, and the sum \(P\) swings slowly with the upper rod, between 1.23 and 15.77 kg·m²/s each lap. Averaged over a whirl of the lower rod, the term \(U_2\sin\theta_2\) nearly cancels and (50) reads \(\dot P \approx \tau - U_1\sin\theta_1\): \(P\) is the momentum of the slow pendulum. Its largest value over a swing, \(P_{\text{reach}} = \max|P|\), measures how big the swing is; on the butterfly \(P^*_{\text{reach}} = 15.77\ \mathrm{kg\,m^2/s}\).</p>
+                        <p><b>What \(P\) measures.</b> On the butterfly the lower rod spins fast, and the sum \(P\) swings slowly with the upper rod, between 1.23 and 15.77 kg·m²/s each lap. Averaged over a whirl of the lower rod, the term \(U_2\sin\theta_2\) nearly cancels and (58) reads \(\dot P \approx \tau - U_1\sin\theta_1\): \(P\) is the momentum of the slow pendulum. Its largest value over a swing, \(P_{\text{reach}} = \max|P|\), measures how big the swing is; on the butterfly \(P^*_{\text{reach}} = 15.77\ \mathrm{kg\,m^2/s}\).</p>
                     </section>
 
                     <section class="psec" id="c-pump">
-                        <h3><span class="psec__n">29</span>Pump and steer</h3>
+                        <h3><span class="psec__n">30</span>Pump and steer</h3>
                         <p class="psec__lead">First give the pendulum the butterfly's energy and the butterfly's swing.</p>
                         <p>The law the motor follows in this phase is</p>
-                        \[ \tau = \Big(k_E\,(E^*-E) + k_I\,\tfrac{1}{20}\!\int\!(E^*-E)\,dt\Big)\,\dot\theta_1 \;+\; \Big(k_A\,(P^*_{\text{reach}}-P_{\text{reach}}) + k_I\!\int\!(P^*_{\text{reach}}-P_{\text{reach}})\,dt\Big)\,P, \tag{51} \]
+                        \[ \tau = \Big(k_E\,(E^*-E) + k_I\,\tfrac{1}{20}\!\int\!(E^*-E)\,dt\Big)\,\dot\theta_1 \;+\; \Big(k_A\,(P^*_{\text{reach}}-P_{\text{reach}}) + k_I\!\int\!(P^*_{\text{reach}}-P_{\text{reach}})\,dt\Big)\,P, \tag{59} \]
                         <p>clipped to \(|\tau| \le 60\ \mathrm{N\,m}\), with \(k_E = 0.01\), \(k_A = 0.05\), \(k_I = 0.005\) (SI units), \(P_{\text{reach}}\) taken over the last 3 s.</p>
-                        <p><b>The energy term</b> is energy shaping, the method Åström and Furuta used to swing a pendulum up. Alone, it gives by (49) \(\dot E = k_E(E^*-E)\dot\theta_1^2\). With \(V = \tfrac12(E-E^*)^2\),</p>
-                        \[ \dot V = (E-E^*)\,\dot E = -k_E\,(E-E^*)^2\,\dot\theta_1^2 \le 0, \tag{52} \]
+                        <p><b>The energy term</b> is energy shaping, the method Åström and Furuta used to swing a pendulum up. Alone, it gives by (57) \(\dot E = k_E(E^*-E)\dot\theta_1^2\). With \(V = \tfrac12(E-E^*)^2\),</p>
+                        \[ \dot V = (E-E^*)\,\dot E = -k_E\,(E-E^*)^2\,\dot\theta_1^2 \le 0, \tag{60} \]
                         <p>so the energy error never grows and shrinks whenever the upper rod moves: a Lyapunov function. The push is in step with the rod's own motion, like the child on the swing.</p>
-                        <p><b>The swing term</b> pushes along \(P\) when the swing is too small and against it when too big; by (50) it feeds or brakes the slow pendulum. The integrals are memories against a steady error, as in the PID control of Fig. 9: a proportional push alone needs a leftover error to keep pushing. The two terms interact (energy given to the swing is energy taken from the spin, at fixed total), so (51) has no simple Lyapunov proof; it is tuned and measured (section 35).</p>
+                        <p><b>The swing term</b> pushes along \(P\) when the swing is too small and against it when too big; by (58) it feeds or brakes the slow pendulum. The integrals are memories against a steady error, as in the PID control of Fig. 9: a proportional push alone needs a leftover error to keep pushing. The two terms interact (energy given to the swing is energy taken from the spin, at fixed total), so (59) has no simple Lyapunov proof; it is tuned and measured (section 36).</p>
                         <p>When \(|E-E^*| < 5\ \mathrm{J}\) and \(|P_{\text{reach}} - P^*_{\text{reach}}| < 3\ \mathrm{kg\,m^2/s}\), and at least 3 s after the motor started, the pendulum is moving like a butterfly of nearly the right size; its phase, where it is along the loop compared with the spin, is still wrong.</p>
                     </section>
 
                     <section class="psec" id="c-wait">
-                        <h3><span class="psec__n">30</span>Wait, and the mirror butterfly</h3>
+                        <h3><span class="psec__n">31</span>Wait, and the mirror butterfly</h3>
                         <p class="psec__lead">The motor switches off and watches.</p>
                         <p>This is the idea of Ott, Grebogi and Yorke: a motion that wanders near an unstable orbit comes close to it from time to time by itself; one waits for that moment and then uses small corrections only. Here the distance from the orbit is</p>
-                        \[ d(s) = \min_{k,\ \sigma=\pm1}\ \Big(\sum_{i=1}^{4} Q_i\,\big[s_i - \sigma\,s^*_i(t_k)\big]^2\Big)^{1/2},\qquad Q = (1,\ 1,\ 0.05,\ 0.05), \tag{53} \]
+                        \[ d(s) = \min_{k,\ \sigma=\pm1}\ \Big(\sum_{i=1}^{4} Q_i\,\big[s_i - \sigma\,s^*_i(t_k)\big]^2\Big)^{1/2},\qquad Q = (1,\ 1,\ 0.05,\ 0.05), \tag{61} \]
                         <p>with the angles compared modulo \(2\pi\), over the 2400 stored points \(s^*(t_k)\) of the lap: the distance to the nearest point of the loop, whatever the timing. Angles count in radians and momenta in kg·m²/s, with the weight 0.05 because a momentum error of 1 kg·m²/s matters about as much as an angle error of 0.2 rad.</p>
-                        <p><b>The mirror.</b> The Hamiltonian (45) is even: \(H(-\theta,-p) = H(\theta,p)\). So if \(s(t)\) solves (46) with torque \(\tau(t)\), then \(-s(t)\) solves it with \(-\tau(t)\). The mirror butterfly \(-s^*(t)\), the same drawing flipped left to right, is an orbit just as good, held by the same gains with the torque reversed. That is the \(\sigma = \pm1\) in (53). When the distance falls below 0.6, the catch begins. If nothing comes within 0.6 in 12 s, it is a miss (section 32).</p>
+                        <p><b>The mirror.</b> The Hamiltonian (53) is even: \(H(-\theta,-p) = H(\theta,p)\). So if \(s(t)\) solves (54) with torque \(\tau(t)\), then \(-s(t)\) solves it with \(-\tau(t)\). The mirror butterfly \(-s^*(t)\), the same drawing flipped left to right, is an orbit just as good, held by the same gains with the torque reversed. That is the \(\sigma = \pm1\) in (61). When the distance falls below 0.6, the catch begins. If nothing comes within 0.6 in 12 s, it is a miss (section 33).</p>
                     </section>
 
                     <section class="psec" id="c-catch">
-                        <h3><span class="psec__n">31</span>The catch: feedback designed on the orbit<span class="star">★</span></h3>
+                        <h3><span class="psec__n">32</span>The catch: feedback designed on the orbit<span class="star">★</span></h3>
                         <p class="psec__lead">Near the loop the motion is nearly linear, and a linear controller can be designed exactly for it.</p>
                         <p><b>Linearising along the orbit.</b> Divide the lap into \(M = 2400\) steps of \(h = T/M = 1.108\ \mathrm{ms}\), the motor's control period. Over step \(k\), with the torque held constant,</p>
-                        \[ \delta s_{k+1} = \Phi_k\,\delta s_k + b_k\,\tau_k,\qquad \Phi_k = \frac{\partial s_{k+1}}{\partial s_k}\Big|_{s^*},\quad b_k = \frac{\partial s_{k+1}}{\partial\tau}\Big|_{s^*}. \tag{54} \]
-                        <p>The product \(\Phi_{M-1}\cdots\Phi_0\) is the monodromy matrix of (48). The 2400 matrices are periodic in \(k\): the problem is a linear system with periodic coefficients, the discrete twin of Floquet theory.</p>
+                        \[ \delta s_{k+1} = \Phi_k\,\delta s_k + b_k\,\tau_k,\qquad \Phi_k = \frac{\partial s_{k+1}}{\partial s_k}\Big|_{s^*},\quad b_k = \frac{\partial s_{k+1}}{\partial\tau}\Big|_{s^*}. \tag{62} \]
+                        <p>The product \(\Phi_{M-1}\cdots\Phi_0\) is the monodromy matrix of (56). The 2400 matrices are periodic in \(k\): the problem is a linear system with periodic coefficients, the discrete twin of Floquet theory.</p>
                         <p><b>One motor, four directions.</b> The controllability Gramian over one lap,</p>
-                        \[ W = \sum_{k=0}^{M-1} \Phi_{M-1}\cdots\Phi_{k+1}\;b_k\,b_k^{\mathsf T}\;\big(\Phi_{M-1}\cdots\Phi_{k+1}\big)^{\mathsf T} h, \tag{55} \]
+                        \[ W = \sum_{k=0}^{M-1} \Phi_{M-1}\cdots\Phi_{k+1}\;b_k\,b_k^{\mathsf T}\;\big(\Phi_{M-1}\cdots\Phi_{k+1}\big)^{\mathsf T} h, \tag{63} \]
                         <p>is the matrix whose quadratic form tells how much a unit of torque effort moves the end-of-lap state in each direction. Its eigenvalues are \(3.5\times10^{-8},\ 2.6\times10^{-7},\ 2.0\times10^{-5},\ 4.0\times10^{-5}\): all positive, so the pendulum is controllable through the top pin alone, although underactuated; the smallest belongs to a change of the energy (its eigenvector lies within 8° of the gradient of \(H\)), the costliest thing to change.</p>
                         <p><b>The periodic linear-quadratic regulator.</b> Choose the torques to minimise</p>
-                        \[ \mathcal J = \sum_k \Big(\delta s_k^{\mathsf T}\,Q\,h\,\delta s_k + R\,\tau_k^2\Big),\qquad R = 10^{-3}\ \mathrm{(N\,m)^{-2}}, \tag{56} \]
+                        \[ \mathcal J = \sum_k \Big(\delta s_k^{\mathsf T}\,Q\,h\,\delta s_k + R\,\tau_k^2\Big),\qquad R = 10^{-3}\ \mathrm{(N\,m)^{-2}}, \tag{64} \]
                         <p>a balance between the error and the effort. Dynamic programming backwards from the end gives the Riccati recursion for a cost matrix \(\Pi_k\) and the gains,</p>
-                        \[ \Pi_k = Qh + \Phi_k^{\mathsf T}\Pi_{k+1}\Phi_k - \frac{\Phi_k^{\mathsf T}\Pi_{k+1}b_k\;b_k^{\mathsf T}\Pi_{k+1}\Phi_k}{R + b_k^{\mathsf T}\Pi_{k+1}b_k},\qquad K_k = \frac{b_k^{\mathsf T}\Pi_{k+1}\Phi_k}{R + b_k^{\mathsf T}\Pi_{k+1}b_k},\qquad \tau_k = -K_k\,\delta s_k . \tag{57} \]
+                        \[ \Pi_k = Qh + \Phi_k^{\mathsf T}\Pi_{k+1}\Phi_k - \frac{\Phi_k^{\mathsf T}\Pi_{k+1}b_k\;b_k^{\mathsf T}\Pi_{k+1}\Phi_k}{R + b_k^{\mathsf T}\Pi_{k+1}b_k},\qquad K_k = \frac{b_k^{\mathsf T}\Pi_{k+1}\Phi_k}{R + b_k^{\mathsf T}\Pi_{k+1}b_k},\qquad \tau_k = -K_k\,\delta s_k . \tag{65} \]
                         <p>Run backwards around the lap again and again, \(\Pi\) settles on a periodic solution (here after 5 laps); its gains \(K_k\) are the controller. With them, the closed-loop monodromy \(\prod_k(\Phi_k - b_kK_k)\) has all four multipliers of modulus 0.074 to 0.081: an error shrinks to 8 % of itself each lap, where the free orbit would have let it grow by 2 %.</p>
-                        <p><b>Following the loop, not a clock.</b> The reference \(s^*(t_k)\) used in \(\delta s_k = s - \sigma s^*(t_k)\) is re-chosen every step as the nearest point of the loop (53), searching 30 steps around the last one. A clock-locked reference would ask the motor to correct the timing too. The timing can only be changed by changing the energy and waiting while the period shifts, and (55) shows the energy to be the costliest direction; tried, it saturated the motor and lost the pendulum. The re-indexed reference lets the pendulum keep its own timing and corrects only the error across the loop.</p>
-                        <p><b>How far away it can catch.</b> Measured (section 35), from 200 random states at each distance: from 0.1 the catch holds 199 times, from 0.2 171, from 0.3 140, from 0.4 112, from 0.6 62, from 0.8 26. The threshold 0.6 is a trade. A catch tried from that far holds about one time in three, and a slip (distance above 1) is a miss and a new try; but a closer pass is rarer, and waiting for it costs more time than the lost tries (with the threshold at 0.2 only 29 of 40 starts were caught within 400 s).</p>
+                        <p><b>Following the loop, not a clock.</b> The reference \(s^*(t_k)\) used in \(\delta s_k = s - \sigma s^*(t_k)\) is re-chosen every step as the nearest point of the loop (61), searching 30 steps around the last one. A clock-locked reference would ask the motor to correct the timing too. The timing can only be changed by changing the energy and waiting while the period shifts, and (63) shows the energy to be the costliest direction; tried, it saturated the motor and lost the pendulum. The re-indexed reference lets the pendulum keep its own timing and corrects only the error across the loop.</p>
+                        <p><b>How far away it can catch.</b> Measured (section 36), from 200 random states at each distance: from 0.1 the catch holds 199 times, from 0.2 171, from 0.3 140, from 0.4 112, from 0.6 62, from 0.8 26. The threshold 0.6 is a trade. A catch tried from that far holds about one time in three, and a slip (distance above 1) is a miss and a new try; but a closer pass is rarer, and waiting for it costs more time than the lost tries (with the threshold at 0.2 only 29 of 40 starts were caught within 400 s).</p>
                     </section>
 
                     <section class="psec" id="c-release">
-                        <h3><span class="psec__n">32</span>Hold, let go, and miss</h3>
+                        <h3><span class="psec__n">33</span>Hold, let go, and miss</h3>
                         <p class="psec__lead">The motor holds the pendulum at least four laps and until it is within 0.005 of the loop, then switches off.</p>
-                        <p>Held, the corrections shrink below 0.1 N·m; released, the pendulum is free and keeps drawing the butterfly by the slow instability of section 27. Measured on 300 released runs: within 0.005 of the loop at the release by this rule, and four free laps later 0.0017 in the median, nine in ten below 0.016, the worst 0.058.</p>
-                        <p><b>A miss</b> (steering not settled within 12 s, nothing near within 12 s of waiting, or a catch that slips past 1) makes the motor drain the pendulum back down to 60 J with the energy law (51) aimed at 60 J (at most 6 s), and start again. At 60 J the double pendulum is chaotic, and chaos scrambles the next approach: each try is a fresh draw from the many ways of having the right energy and swing. The search is a sequence of independent tries, each with a fair chance.</p>
+                        <p>Held, the corrections shrink below 0.1 N·m; released, the pendulum is free and keeps drawing the butterfly by the slow instability of section 28. Measured on 300 released runs: within 0.005 of the loop at the release by this rule, and four free laps later 0.0017 in the median, nine in ten below 0.016, the worst 0.058.</p>
+                        <p><b>A miss</b> (steering not settled within 12 s, nothing near within 12 s of waiting, or a catch that slips past 1) makes the motor drain the pendulum back down to 60 J with the energy law (59) aimed at 60 J (at most 6 s), and start again. At 60 J the double pendulum is chaotic, and chaos scrambles the next approach: each try is a fresh draw from the many ways of having the right energy and swing. The search is a sequence of independent tries, each with a fair chance.</p>
                     </section>
 
                     <section class="psec" id="c-flowers">
-                        <h3><span class="psec__n">33</span>Rotating orbits: the same motor, a different lock</h3>
+                        <h3><span class="psec__n">34</span>Rotating orbits: the same motor, a different lock</h3>
                         <p class="psec__lead">The hunt for periodic orbits found ten rotating orbits and three more butterflies (<a href="#hunt">The Hunt for Periodic Orbits</a>). The reader can ask the motor for any of them. The rotating orbits need a different law, and it works better than the butterfly's.</p>
-                        <p><b>The picture.</b> A skater in a spin pulls her arms in and turns faster, but nothing pushes her round: how much she turns, her angular momentum, stays what it was. A double pendulum that whirls fast is nearly that skater. Gravity can give or take 39 J at most between the lowest and the highest pose; a rotating orbit carries 262 to 970 J. Gravity is a ripple on it. Without gravity two things would stay exactly constant with the motor off: the energy \(E\), and by (50) the angular momentum about the pin, \(P = p_1 + p_2\).</p>
+                        <p><b>The picture.</b> A skater in a spin pulls her arms in and turns faster, but nothing pushes her round: how much she turns, her angular momentum, stays what it was. A double pendulum that whirls fast is nearly that skater. Gravity can give or take 39 J at most between the lowest and the highest pose; a rotating orbit carries 262 to 970 J. Gravity is a ripple on it. Without gravity two things would stay exactly constant with the motor off: the energy \(E\), and by (58) the angular momentum about the pin, \(P = p_1 + p_2\).</p>
                         <p>Measured on the ten rotating orbits: over a lap \(P\) stays within 1 to 8 % of its mean \(\bar P\) (standard deviation 0.3 to 0.8 against means of 7.6 to 27.3 kg·m²/s). On the butterfly it runs between 1.2 and 15.8. So the orbits fall into two kinds, and <code>design()</code> tells them apart by that spread: <b>swinging</b> (the butterflies: the upper rod swings to and fro) and <b>whirling</b> (the rotating orbits: both rods go round).</p>
                         <p><b>Why two numbers are enough for the picture.</b> Without gravity nothing marks a direction in space. Turn the whole pendulum about the pin by any angle \(\psi\) and it moves exactly as before. So every motion with the rotating orbit's energy and the rotating orbit's \(\bar P\), with the lower rod overtaking the upper one in the same sense, draws <em>the same rotating orbit, turned by some angle</em>. Set \(E\) and \(\bar P\) and the pen already draws the rotating orbit. A third number, the turn \(\psi\), puts it in place.</p>
-                        <p><b>Setting two things with one torque.</b> Take \(\tau = a\,\dot\theta_1 + b\). By (49) and (50), averaged over a few lobes (gravity averages out),</p>
-                        \[ \dot E = a\,\langle\dot\theta_1^2\rangle + b\,\langle\dot\theta_1\rangle,\qquad \dot P = a\,\langle\dot\theta_1\rangle + b . \tag{58} \]
-                        <p>Ask for the energy and the angular momentum to close on their targets at chosen rates, \(\dot E = c_E\,(E^* - E)\) and \(\dot P = c_L\,(P_{\text{ref}} - \langle P\rangle)\), and solve (58):</p>
-                        \[ a = \frac{\dot E - \langle\dot\theta_1\rangle\,\dot P}{\langle\dot\theta_1^2\rangle - \langle\dot\theta_1\rangle^2},\qquad b = \dot P - a\,\langle\dot\theta_1\rangle . \tag{59} \]
-                        <p>The denominator is the unevenness of the upper rod's turning. If the rod turned perfectly evenly it would be zero, and one torque could not set two things: a steady push would change both together and nothing could separate them. The rod speeds up and slows down with each lobe, and that is what the motor uses. In the program \(c_E = 2\ \mathrm{s^{-1}}\), \(c_L = 1.5\ \mathrm{s^{-1}}\), the averages are running means over 0.2 s, and below 0.6 \(E^*\) the motor simply pumps with the energy term of (51). Of the two mirror images the motor takes the one whose lower rod already turns the right way: it holds the upper rod and cannot quickly reverse the lower one.</p>
+                        <p><b>Setting two things with one torque.</b> Take \(\tau = a\,\dot\theta_1 + b\). By (57) and (58), averaged over a few lobes (gravity averages out),</p>
+                        \[ \dot E = a\,\langle\dot\theta_1^2\rangle + b\,\langle\dot\theta_1\rangle,\qquad \dot P = a\,\langle\dot\theta_1\rangle + b . \tag{66} \]
+                        <p>Ask for the energy and the angular momentum to close on their targets at chosen rates, \(\dot E = c_E\,(E^* - E)\) and \(\dot P = c_L\,(P_{\text{ref}} - \langle P\rangle)\), and solve (66):</p>
+                        \[ a = \frac{\dot E - \langle\dot\theta_1\rangle\,\dot P}{\langle\dot\theta_1^2\rangle - \langle\dot\theta_1\rangle^2},\qquad b = \dot P - a\,\langle\dot\theta_1\rangle . \tag{67} \]
+                        <p>The denominator is the unevenness of the upper rod's turning. If the rod turned perfectly evenly it would be zero, and one torque could not set two things: a steady push would change both together and nothing could separate them. The rod speeds up and slows down with each lobe, and that is what the motor uses. In the program \(c_E = 2\ \mathrm{s^{-1}}\), \(c_L = 1.5\ \mathrm{s^{-1}}\), the averages are running means over 0.2 s, and below 0.6 \(E^*\) the motor simply pumps with the energy term of (59). Of the two mirror images the motor takes the one whose lower rod already turns the right way: it holds the upper rod and cannot quickly reverse the lower one.</p>
                         <p><b>Turning the rotating orbit into place.</b> The angle between the rods and the two momenta do not change when the pendulum is turned as a whole. Matching \((\theta_1 - \theta_2,\ p_1,\ p_2)\) to the stored lap gives the place \(k\) on the lap, and then the turn is \(\psi = \theta_1 - \theta_1^*(t_k)\). A little too much angular momentum makes the whole rotating orbit creep forward:</p>
-                        \[ \dot\psi = c_\psi\,\big(\langle P\rangle - \bar P\big). \tag{60} \]
+                        \[ \dot\psi = c_\psi\,\big(\langle P\rangle - \bar P\big). \tag{68} \]
                         <p>\(c_\psi\) is measured once per rotating orbit: strike it slightly differently along the direction \((-\dot\theta_2,\ \dot\theta_1)\) in \((p_1, p_2)\), which leaves the energy alone, run one lap and read the turn. It comes out between 0.58 and 4.46 rad/s per kg·m²/s. So the motor asks for a slightly wrong angular momentum on purpose,</p>
-                        \[ P_{\text{ref}} = \pm\bar P - \frac{k_\psi}{c_\psi}\,\psi,\qquad\text{so that}\qquad \dot\psi = -k_\psi\,\psi,\quad k_\psi = 0.8\ \mathrm{s^{-1}}, \tag{61} \]
-                        <p>never more than 12 % off \(\bar P\). The turn dies away and the detuning with it. This is a phase-locked loop, the circuit that keeps a radio on its station: run a little fast while behind, a little slow while ahead. The rotating orbit counts as caught when the distance (53) falls below 0.2, and as lost above 0.7; a lost rotating orbit still has its energy and angular momentum, so the motor steers on without starting over.</p>
-                        <p><b>Four rotating orbits are caught with the gains of section 31 instead</b>: the 5 lobes at 768 J and at 669 J, the unstable 7 lobes at 313 J and the 8 lobes at 506 J. On these the upper rod stops and turns back during the lap, the turn loop (60) has no steady whirl to work on, and the catch of section 31 takes over at \(d < 0.6\) once \(E\) and \(\bar P\) are set.</p>
-                        <div class="pbox"><span class="pbox__t">Measured · 60 starts for each pattern</span><p>The page's own start and 59 poses as a finger leaves them, <em>Catch it</em> pressed after 4 s; "held" means still caught six seconds (or six laps) later; 300 s allowed. <b>Each of the ten rotating orbits: held in 60 of 60, never needing to start over; half within 2.6 to 5.7 s of the press, the slowest 14 s.</b> The butterflies stay on the wait-and-catch of sections 29 to 32 and are slower: 12 turns 56 of 60 (median 12 s); 18 turns 60 (8 s); 24 turns 60 (21 s, slowest 122 s); 32 turns 60 (35 s, slowest 161 s). For the 24-turn butterfly the first catch holds in about six of ten tries; the others slip and the motor starts over.</p></div>
+                        \[ P_{\text{ref}} = \pm\bar P - \frac{k_\psi}{c_\psi}\,\psi,\qquad\text{so that}\qquad \dot\psi = -k_\psi\,\psi,\quad k_\psi = 0.8\ \mathrm{s^{-1}}, \tag{69} \]
+                        <p>never more than 12 % off \(\bar P\). The turn dies away and the detuning with it. This is a phase-locked loop, the circuit that keeps a radio on its station: run a little fast while behind, a little slow while ahead. The rotating orbit counts as caught when the distance (61) falls below 0.2, and as lost above 0.7; a lost rotating orbit still has its energy and angular momentum, so the motor steers on without starting over.</p>
+                        <p><b>Four rotating orbits are caught with the gains of section 32 instead</b>: the 5 lobes at 768 J and at 669 J, the unstable 7 lobes at 313 J and the 8 lobes at 506 J. On these the upper rod stops and turns back during the lap, the turn loop (68) has no steady whirl to work on, and the catch of section 32 takes over at \(d < 0.6\) once \(E\) and \(\bar P\) are set.</p>
+                        <div class="pbox"><span class="pbox__t">Measured · 60 starts for each pattern</span><p>The page's own start and 59 poses as a finger leaves them, <em>Catch it</em> pressed after 4 s; "held" means still caught six seconds (or six laps) later; 300 s allowed. <b>Each of the ten rotating orbits: held in 60 of 60, never needing to start over; half within 2.6 to 5.7 s of the press, the slowest 14 s.</b> The butterflies stay on the wait-and-catch of sections 30 to 33 and are slower: 12 turns 56 of 60 (median 12 s); 18 turns 60 (8 s); 24 turns 60 (21 s, slowest 122 s); 32 turns 60 (35 s, slowest 161 s). For the 24-turn butterfly the first catch holds in about six of ten tries; the others slip and the motor starts over.</p></div>
                         <p><b>How well they are held.</b> The six rotating orbits on the lock stay within 0.04 to 0.09 of the loop on average (0.18 at worst) with a mean torque of 0.3 to 1.1 N·m: the lock keeps trimming and never quite rests. The four caught with gains settle towards zero torque, like the butterfly. <b>After letting go</b>, 20 s later: the stable rotating orbits (3, 5 and 8 lobes) are still within 0.04; the neutral ones have drifted by up to 0.6 (the rotating orbit turns slowly); the unstable 7-lobe rotating orbit is gone (1.5), as it must be.</p>
                     </section>
 
                     <section class="psec" id="c-program">
-                        <h3><span class="psec__n">34</span>The program</h3>
+                        <h3><span class="psec__n">35</span>The program</h3>
                         <p class="psec__lead">A state machine of five phases, and three computations behind it.</p>
                         <figure class="pfig">
                             <div class="pfig__plate">
@@ -1344,9 +1453,9 @@ determinant = 3/√7 = 1.134</pre>
                                     </g>
                                     <g text-anchor="middle">
                                         <text x="70" y="70" class="acc">1 chaos</text><text x="70" y="92" class="lbl">motor off</text>
-                                        <text x="230" y="70" class="acc">2 pump, steer</text><text x="230" y="92" class="lbl">law (51)</text>
+                                        <text x="230" y="70" class="acc">2 pump, steer</text><text x="230" y="92" class="lbl">law (59)</text>
                                         <text x="390" y="70" class="acc">3 wait</text><text x="390" y="92" class="lbl">motor off, d(s)</text>
-                                        <text x="550" y="70" class="acc">4 catch, hold</text><text x="550" y="92" class="lbl">τ = −K δs, (57)</text>
+                                        <text x="550" y="70" class="acc">4 catch, hold</text><text x="550" y="92" class="lbl">τ = −K δs, (65)</text>
                                         <text x="700" y="70" class="acc">5 let go</text><text x="700" y="92" class="lbl">motor off</text>
                                         <text x="390" y="195" class="acc">miss: drain to 60 J</text><text x="390" y="214" class="lbl">chaos scrambles, try again</text>
                                     </g>
@@ -1362,35 +1471,35 @@ determinant = 3/√7 = 1.134</pre>
                             </div>
                             <figcaption><span class="pfig__n">Fig. 1</span>The phases of <code>Run.prototype.ctrl</code> in <code>pendulum.js</code> (and <code>catch_anywhere</code> in <code>butterfly_control.py</code>). Arrows carry the condition that changes the phase.</figcaption>
                         </figure>
-                        <p><b>Before the film starts</b> (<code>PEND.design()</code>, about 0.1 s in the browser): integrate the butterfly from its strike, store its 2401 states; obtain each \(\Phi_k, b_k\) of (54) by central differences of one control step (\(\varepsilon = 10^{-6}\) in the state, \(10^{-3}\ \mathrm{N\,m}\) in the torque); run the recursion (57) around the lap until \(\Pi\) changes by less than \(10^{-9}\) of itself in a lap; keep the 2400 gain rows \(K_k\).</p>
-                        <p><b>While the film plays</b> (<code>Run.advance</code>): every control step of 1.108 ms, compute the torque from the phase's law, hold it, and integrate (46) over the step with four classical Runge–Kutta sub-steps of 0.277 ms; record the state every four steps for the drawing. The film's clock asks for the state at its own time and the run integrates just ahead of it (0.15 s, so a press is answered at once), so the motion is computed as you watch, never recorded.</p>
+                        <p><b>Before the film starts</b> (<code>PEND.design()</code>, about 0.1 s in the browser): integrate the butterfly from its strike, store its 2401 states; obtain each \(\Phi_k, b_k\) of (62) by central differences of one control step (\(\varepsilon = 10^{-6}\) in the state, \(10^{-3}\ \mathrm{N\,m}\) in the torque); run the recursion (65) around the lap until \(\Pi\) changes by less than \(10^{-9}\) of itself in a lap; keep the 2400 gain rows \(K_k\).</p>
+                        <p><b>While the film plays</b> (<code>Run.advance</code>): every control step of 1.108 ms, compute the torque from the phase's law, hold it, and integrate (54) over the step with four classical Runge–Kutta sub-steps of 0.277 ms; record the state every four steps for the drawing. The film's clock asks for the state at its own time and the run integrates just ahead of it (0.15 s, so a press is answered at once), so the motion is computed as you watch, never recorded.</p>
                         <pre class="notex" style="font:13px/1.55 var(--mono);background:var(--quote);padding:12px 14px;border-radius:6px;overflow-x:auto">for each control step k (h = T/2400):
     E, w1, P      = energy(s), dtheta1/dt, p1 + p2
     reach         = max |P| over the last 3 s
     phase chaos:  tau = 0                                   until the reader presses Catch it or taps a pattern
-    (a rotating orbit: laws (59) and (61) instead of pump and wait; caught at d &lt; 0.2, lost at d &gt; 0.7)
-    phase pump:   tau = law (51)                             -> wait when |E - E*| &lt; 5 J and |reach - 15.77| &lt; 3
-                  (a drain after a miss aims law (51) at 60 J)
-    phase wait:   tau = 0; d, nearest point, mirror sign = (53)  -> catch when d &lt; 0.6, miss after 12 s
-    phase catch:  re-index to the nearest point; tau = -K[k] (s - sign S[k])   (57)
+    (a rotating orbit: laws (67) and (69) instead of pump and wait; caught at d &lt; 0.2, lost at d &gt; 0.7)
+    phase pump:   tau = law (59)                             -> wait when |E - E*| &lt; 5 J and |reach - 15.77| &lt; 3
+                  (a drain after a miss aims law (59) at 60 J)
+    phase wait:   tau = 0; d, nearest point, mirror sign = (61)  -> catch when d &lt; 0.6, miss after 12 s
+    phase catch:  re-index to the nearest point; tau = -K[k] (s - sign S[k])   (65)
                   miss if d &gt; 1; held until the reader presses Let go
                   (the gift film, ?auto=1: on after 6 s, let go after 4 laps when d &lt; 0.005)
     tau = clip(tau, -60, 60) N m
-    integrate (46) over h with 4 RK4 sub-steps, tau held</pre>
+    integrate (54) over h with 4 RK4 sub-steps, tau held</pre>
                     </section>
 
                     <section class="psec" id="c-checks">
-                        <h3><span class="psec__n">35</span>Checks and measurements</h3>
+                        <h3><span class="psec__n">36</span>Checks and measurements</h3>
                         <p class="psec__lead">Every number above was computed, and the browser's code was compared with the reference code.</p>
                         <table class="ptab">
                             <thead><tr><th>Check</th><th>Result</th></tr></thead>
                             <tbody>
                                 <tr><td>Butterfly from its strike, browser (RK4, step ≤ 0.2 ms) against <code>orbit24.json</code> (DOP853)</td><td>angles agree to \(3.9\times10^{-7}\) rad over a lap; closes to \(4\times10^{-7}\)</td></tr>
-                                <tr><td>Energy of the strike, from (45)</td><td>390.7777 J in both codes</td></tr>
+                                <tr><td>Energy of the strike, from (53)</td><td>390.7777 J in both codes</td></tr>
                                 <tr><td>Gains \(K_k\): browser (finite differences) against Python (variational equations)</td><td>equal to three decimals, e.g. \(K_0 = (-0.191, -2.456, 12.395, -15.064)\)</td></tr>
                                 <tr><td>The page's own start: let go from rest at \((\theta_1, \theta_2) = (2.85, 3.0)\) rad (energy 18.9 J, where hanging still is −19.6 J: the lower rod goes over the top 13 times in 6 s). <em>Catch it</em> pressed at 40 moments, every 0.5 s from 1 s to 20.5 s; target the butterfly</td><td>held in all 40 (still caught six laps later); the first catch held in 26, in the others it slipped and the motor started over. From the press to the catch that holds: median 15.7 s, nine in ten within 82 s, slowest 193 s (Node 22, the page's <code>pendulum.js</code>, 12 November 2026)</td></tr>
                                 <tr><td>60 poses as a finger would leave them (tip anywhere within reach, at rest), <em>Catch it</em> pressed 4 s after letting go; target the butterfly</td><td>held in all 60; the first catch held in 30; median 22.3 s, nine in ten within 96 s, slowest 152 s</td></tr>
-                                <tr><td>The other thirteen patterns</td><td>section 33</td></tr>
+                                <tr><td>The other thirteen patterns</td><td>section 34</td></tr>
                                 <tr><td>The time to the catch of one given start</td><td>not a fixed number: chaos amplifies the last digit of the arithmetic, so two browsers disagree, and so does a strike changed by \(10^{-6}\). Only counts over many starts can be compared</td></tr>
                                 <tr><td>Integration step of the controller</td><td>one RK4 step per 1.108 ms lets the free orbit drift \(2\times10^{-3}\) a lap, and an early count of "30 of 30" made that way was withdrawn; four sub-steps: \(4\times10^{-6}\) a lap. The count below was repeated with 8 and with 16 sub-steps: 100 of 100 each time</td></tr>
                                 <tr><td>The catch's basin: a random point of the lap, a random direction, 200 states per distance; held = within 0.005 without slipping past 1</td><td>0.1: 199/200, 0.2: 171/200, 0.3: 140/200, 0.4: 112/200, 0.6: 62/200, 0.8: 26/200</td></tr>
@@ -1404,19 +1513,19 @@ determinant = 3/√7 = 1.134</pre>
                     </section>
 
                     <section class="psec" id="c-screen">
-                        <h3><span class="psec__n">36</span>Equation to screen</h3>
+                        <h3><span class="psec__n">37</span>Equation to screen</h3>
                         <p class="psec__lead">What each drawn thing is.</p>
                         <ul>
                             <li><b>The rods</b>: \(\theta_1, \theta_2\) of the live run; <b>the pen</b> at the tip draws \(x = l(\sin\theta_1+\sin\theta_2)\), \(h = -l(\cos\theta_1+\cos\theta_2)\); the trail is the last 0.8 s while free or searching, the last two laps once caught.</li>
                             <li><b>The motor</b>: six stator coils glow in proportion to the current \(|I| = |\tau|/k_t\); the motor constant \(k_t = 2.5\ \mathrm{N\,m/A}\) is assumed (a direct-drive torque motor; 60 N·m at 24 A); it is not part of the model, which takes the torque as given. The four rotor magnets turn with \(\theta_1\). The arc beside the motor is \(\tau\), its length \(|\tau|/60\ \mathrm{N\,m}\).</li>
                             <li><b>The faint butterfly</b> is \(s^*(t)\), the target; it fades once the pendulum is held.</li>
-                            <li><b>Energy</b> is \(H\) of (45); the bar's mark is \(E^*\). <b>Distance</b> is \(d\) of (53), shown from the waiting phase on.</li>
+                            <li><b>Energy</b> is \(H\) of (53); the bar's mark is \(E^*\). <b>Distance</b> is \(d\) of (61), shown from the waiting phase on.</li>
                             <li><b>The clock</b>: the free pendulum at real speed; the motor at work and the butterfly at half speed (the butterfly's lower rod turns nine times a second); a new try after a miss at double speed. The physics does not change with the clock; only what one second of film shows.</li>
                         </ul>
                     </section>
 
                     <section class="psec" id="c-limits">
-                        <h3><span class="psec__n">37</span>Limits and the next model</h3>
+                        <h3><span class="psec__n">38</span>Limits and the next model</h3>
                         <p class="psec__lead">An ideal pendulum and an ideal motor.</p>
                         <p>The pins have no friction; the motor makes exactly the torque asked, at once, held over each 1.1 ms; the controller knows the state exactly. A real machine needs: friction, which at 9 whirls a second would drain the butterfly within seconds and make the motor work all the time, not only to catch; the motor's electrical dynamics (inductance, back-emf, \(V = R_mI + \Lambda\dot I + k_t\dot\theta_1\), as in Fig. 9) between the command and the torque; measurement, and an observer that estimates \(p_1, p_2\) from encoder angles; and limits on speed. The method has no proof of global success: the measured catch rate is a statistic over 100 starts, not a theorem. Natural next steps are a transverse (orbital) linearisation that removes the timing direction from the design itself (Shiriaev and co-workers), and model-predictive control that plans the approach over a lap instead of waiting for it.</p>
                         <div class="pbox pbox--ex">
@@ -1431,7 +1540,7 @@ determinant = 3/√7 = 1.134</pre>
                     </section>
 
                     <section class="psec" id="c-src">
-                        <h3><span class="psec__n">38</span>Further reading</h3>
+                        <h3><span class="psec__n">39</span>Further reading</h3>
                         <ul class="prefs">
                             <li>K. J. Åström and K. Furuta, <a href="https://doi.org/10.1016/S0005-1098(99)00140-5">“Swinging up a pendulum by energy control”</a>, <i>Automatica</i> 36 (2000) 287–295. The energy law, its Lyapunov function \(V = (E-E_0)^2/2\), and the advice to combine energy control with a catching controller near the target (read).</li>
                             <li>E. Ott, C. Grebogi and J. A. Yorke, <a href="https://doi.org/10.1103/PhysRevLett.64.1196">“Controlling chaos”</a>, <i>Phys. Rev. Lett.</i> 64 (1990) 1196. Waiting for a chaotic motion to come near an unstable periodic orbit and holding it with small corrections (citation checked; the full text could not be opened from this session).</li>
@@ -1451,6 +1560,7 @@ determinant = 3/√7 = 1.134</pre>
     <script src="../scripts/fig13-catalogue-data.js" defer></script>
     <script src="../scripts/fig13-catalogue.js" defer></script>
     <script src="../scripts/fig13-families.js" defer></script>
+    <script src="../scripts/fig13-ratios.js" defer></script>
     <script src="../scripts/fig13-straight.js" defer></script>
 <script>
 (() => {
