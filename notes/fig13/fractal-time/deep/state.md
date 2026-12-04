@@ -243,3 +243,20 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
 - (3) The storyboard is notes/fig13/fractal-time/deep/film-sheet-storyboard.md (16 scenes, about 147 s). Waiting for Numa's yes before
   building (handoff rule).
 - GPU: about 2,200 s left until 5 December 01:00 Berlin; the film needs none (the sheet exists; the examples run on the CPU).
+
+## The film "One line of a larger picture" (4 December 2026, built after Numa's yes)
+- Page tools/fig13/gift/fractal-sheet.html (16 scenes, 148 s), data from tools/fig13/film_sheet_data.py, which reads the eye t* and Kaggle
+  run s1. Its assets (data.json, map.webp, sheet.webp, spine.webp) are in tools/fig13/gift/fractal-sheet/, a git-ignored link to the
+  scratchpad; they go to R2 with an index, like the MP4.
+- Computed facts the film states:
+  - E = 91.06 J; twelve kicks on the half of the ellipse inside the eye picture (p₂ from −2.94 to 7.77), with energies equal to 1e-9.
+  - Example kick (−11.589, −0.901): t* = 3.00 s; the stored map pixel gives 2.96 s.
+  - Energy drift 3.7e-7 J in 10 s.
+  - Mirror: the backward run, flipped, equals the forward run exactly (0 rad). The RK4 step itself keeps the symmetry bit for bit.
+  - Line against map: same verdict for 99.7 % of 1,614 kicks. Black regions of the leaf mirror-matched 99.2 %; t* itself is mirror-identical
+    at only 4.0 % of points (t* is a forward-time quantity).
+  - The island on the line is up to 0.17 rad wide.
+  - Calm strobe example (0, 0, p₁, −6.2) never parts within 958 s, and its 460 dots form a closed loop. The restless example (θ₂ = 1.6, p₂ = 0)
+    parts at 11.9 s, and its 464 dots spread over the sea.
+- Bugs met and fixed: a backward step count came out negative, so the run never moved; and on the full ellipse some kicks lay outside the eye
+  picture (p₁ down to −15.6).

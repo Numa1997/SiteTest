@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One line of a larger picture</title>
+<!-- Explainer film (skill explainer-film), 1080 x 1920, 30 frames a second. Fig. 13, parting-time fractal: the kick map is the mirror line
+     of a stack of leaves (Poincare sections), one per energy. Every number is computed by tools/fig13/film_sheet_data.py from the same
+     equations as the maps, or read from the stored runs; FILM.checks() proves them. Data and pictures are read from ASSETS (default
+     fractal-sheet/ beside this page; ?assets=<url>/ for the copy in R2). Storyboard: notes/fig13/fractal-time/deep/film-sheet-storyboard.md. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#0b0b12; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+#credit { position:absolute; left:42px; top:1860px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:18px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">One line of a larger picture</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+  <div id="credit">Phyein Usul · Fig. 13 · momentum map after 2swap · parting times after Heyl (2008)</div>
+</div>
+<script>
+'use strict';
+// ====================================================================== helpers
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const ASSETS = Q.get('assets') || 'fractal-sheet/';
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', MUTED = '#b9a59b', ACC = '#e2a2aa', DARK = '#0b0b12', BLUE = '#8ce6ff', GOLD = '#fde84a';
+const FPS = 30, W = 1024;
+let D, IMG = {};
+
+// ====================================================================== the scenes: [name, seconds, kicker, title, sentence]
+const SC = [
+    ['one', 7, '1 · ONE PENDULUM', 'Four numbers tell its future', 'Two angles say where the rods are, two spins say how they turn; these four numbers fix everything that follows.'],
+    ['kick', 7, '2 · THE KICK', 'Our map starts from hanging still', 'Every kick starts with both rods hanging straight down, so only the two spins are free: one point on a flat map.'],
+    ['twin', 10, '3 · THE TWIN', 'Colour is the time until a hair grows', 'The twin starts a hair apart; the colour is the time until that hair has grown a thousandfold.'],
+    ['map', 9, '4 · EVERY KICK', 'The map we know', 'Done for every kick, this is the map of parting times we have been looking at.'],
+    ['same', 10, '5 · SAME ENERGY', 'Twelve kicks, one energy', 'Different kicks can carry the same energy; on the map they all sit on one ellipse.'],
+    ['kept', 9, '6 · ENERGY IS KEPT', 'Moving, but on a fence', 'As it swings, its four numbers change but its energy does not, so it can only roam where that energy allows.'],
+    ['crowd', 9, '7 · A WIDER CROWD', 'Straight-hanging starts are rare', 'Most states of this energy have the rods bent; our kicks are only those that start straight, one thin line of them.'],
+    ['strobe', 11, '8 · A STROBE', 'Photograph it at one moment', 'Flash a lamp each time the upper rod passes the bottom; a steady motion leaves its dots on a closed loop.'],
+    ['restless', 9, '9 · A RESTLESS ONE', 'Dots everywhere', 'A chaotic motion never repeats, so its dots spread over a whole region of the page.'],
+    ['leaf', 9, '10 · THE LEAF', 'Colour every start on the page', 'Start a pendulum from every point of this page and colour it by its parting time: this is one leaf.'],
+    ['line', 11, '11 · OUR KICKS ON IT', 'The ellipse is the leaf’s middle line', 'At the flash our kicks have the lower rod straight too, so they all fall on the leaf’s centre line, nowhere else.'],
+    ['mirror', 10, '12 · THE MIRROR', 'Played backwards, it is its own mirror', 'A motion that starts hanging straight, run backwards, is its own mirror image; so the leaf is symmetric about our line.'],
+    ['island', 9, '13 · AN ISLAND ON THE LINE', 'Calm water along the middle', 'Calm motions gather in islands; one lies right along our line, and a band of restless motion cuts through it.'],
+    ['cutoff', 10, '14 · THE CUTOFF', 'Why the black stops dead', 'Our line runs along the island, then leaves it where the band crosses; the island goes on, but off our line.'],
+    ['stack', 10, '15 · A STACK OF LEAVES', 'One leaf for every energy', 'Each energy has its own leaf; our map is the plane through all their middle lines, one thin slice of the whole.'],
+    ['back', 8, '16 · BACK', 'Same map, now in place', 'Nothing in the map changed; we now know it is the mirror line of a much larger picture.'],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+const inS = (name, f) => f >= ST[name][0] && f < ST[name][1];
+const after = (name, f) => f >= ST[name][0];
+
+// ====================================================================== colour: the fixed ice-green-yellow scale (tools/fig13/watch_scale.py)
+function colourOf(t, watch) {
+    if (t < 0 || t > watch * (1 + 1e-9)) return [0, 0, 0];
+    const A = D.scale.anchors, lo = D.scale.t_lo, hi = D.scale.t_hi, pos = s => clamp(Math.log(clamp(s, lo, hi) / lo) / Math.log(hi / lo), 0, 1);
+    const u = pos(t), xs = A.map(a => pos(a[0]));
+    let k = 0; while (k < xs.length - 2 && u > xs[k + 1]) k++;
+    const f = clamp((u - xs[k]) / (xs[k + 1] - xs[k]), 0, 1);
+    return [0, 1, 2].map(c => lerp(A[k][1][c], A[k + 1][1][c], f) * 255);
+}
+const css = (c, a) => `rgba(${c.map(v => Math.round(v)).join(',')},${a === undefined ? 1 : a})`;
+
+// ====================================================================== drawing pieces
+function label(g, txt, x, y, col, size, align) {
+    size = size || 24; g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 10, W - w - 10); y = clamp(y, size + 6, W - 10);
+    g.fillStyle = 'rgba(11,11,18,.8)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y);
+}
+function pend(g, cx, cy, L, a, b, col, lw, alpha) {        // two equal rods hanging from (cx, cy); angles from straight down
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round';
+    const x1 = cx + L * Math.sin(a), y1 = cy + L * Math.cos(a), x2 = x1 + L * Math.sin(b), y2 = y1 + L * Math.cos(b);
+    g.beginPath(); g.moveTo(cx, cy); g.lineTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    g.fillStyle = col; g.beginPath(); g.arc(cx, cy, lw * 0.9, 0, 7); g.fill(); g.beginPath(); g.arc(x1, y1, lw * 0.8, 0, 7); g.fill(); g.restore();
+    return [x1, y1, x2, y2];
+}
+function gauge(g, x, y, w, name, v, vmax, unit, alpha, col) { // a dial as a bar with a marker
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha;
+    g.font = '24px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.fillText(name, x, y);
+    const bx = x, by = y + 16, bw = w, mid = bx + bw / 2; g.strokeStyle = 'rgba(245,241,234,.4)'; g.lineWidth = 2; g.strokeRect(bx, by, bw, 18);
+    g.beginPath(); g.moveTo(mid, by - 4); g.lineTo(mid, by + 22); g.stroke();
+    const px = mid + clamp(v / vmax, -1, 1) * bw / 2; g.fillStyle = col || ACC; g.fillRect(Math.min(mid, px), by + 3, Math.abs(px - mid), 12);
+    g.fillStyle = INK; g.textAlign = 'right'; g.fillText(`${v < 0 ? '−' : ' '}${Math.abs(v).toFixed(2)} ${unit}`, x + w, y); g.textAlign = 'left'; g.restore();
+}
+function ebar(g, x, y, h, E, alpha) {                        // an energy bar standing on (x, y)
+    if (alpha <= 0.01) return; const hh = h * E / 100; g.save(); g.globalAlpha = alpha; g.fillStyle = GOLD; g.fillRect(x - 6, y - hh, 12, hh);
+    g.strokeStyle = 'rgba(245,241,234,.5)'; g.lineWidth = 1.5; g.strokeRect(x - 6, y - h, 12, h); g.restore();
+}
+// boxes: where the map and the leaf sit on the canvas, in canvas pixels
+const BOX = { map: { x: 0, y: 448, w: 1024, h: 576 }, leaf: { x: 0, y: 448, w: 1024, h: 576 } };
+function boxLerp(a, b, f) { return { x: lerp(a.x, b.x, f), y: lerp(a.y, b.y, f), w: lerp(a.w, b.w, f), h: lerp(a.h, b.h, f) }; }
+const mapXY = (bx, p1, p2) => [bx.x + (p1 + 14.4) / 28.8 * bx.w, bx.y + (8.1 - p2) / 16.2 * bx.h];
+const leafXY = (bx, th, p2) => [bx.x + (th + Math.PI) / (2 * Math.PI) * bx.w, bx.y + (D.sheet.p2[1] - p2) / (D.sheet.p2[1] - D.sheet.p2[0]) * bx.h];
+function axes(g, bx, xl, yl, alpha) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.strokeStyle = 'rgba(245,241,234,.55)'; g.lineWidth = 2;
+    g.strokeRect(bx.x + 1, bx.y + 1, bx.w - 2, bx.h - 2);
+    g.beginPath(); g.moveTo(bx.x + bx.w / 2, bx.y); g.lineTo(bx.x + bx.w / 2, bx.y + bx.h); g.moveTo(bx.x, bx.y + bx.h / 2); g.lineTo(bx.x + bx.w, bx.y + bx.h / 2); g.stroke(); g.restore();
+    g.save(); g.globalAlpha = alpha; label(g, xl, bx.x + bx.w - 14, bx.y + bx.h / 2 - 12, INK, 22, 'right'); label(g, yl, bx.x + bx.w / 2 + 12, bx.y + 34, INK, 22); g.restore();
+}
+function dotAt(g, x, y, r, fill, alpha) { if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = fill; g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); g.restore(); }
+function curve(g, pts, col, lw, alpha, dash) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash || []); g.beginPath();
+    pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.restore();
+}
+const frameAt = (arr, t) => arr[clamp(Math.round(t * FPS), 0, arr.length - 1)];
+
+// ====================================================================== what each scene draws
+const EXF = () => D.example.frames;                          // the example kick: [frame][theta1, theta2, p1, p2]
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    const ex = D.example, wt = D.map.watch_s;
+    // ---------- 1-3: the pendulum, its dials, the kick, the twin
+    if (f < ST.map[1]) {
+        const big = 1 - ramp('kick', f, 2.4, 1.2);            // the pendulum shrinks into the top half once the map appears
+        const cx = lerp(300, 220, 1 - big), cy = lerp(120, 220, 1 - big), L = lerp(230, 105, 1 - big);   // after the kick: reach 210 px, clear of the map
+        let a = 0, b = 0, p1 = 0, p2 = 0, show = ramp('one', f, 0.2, 1.2) * (1 - ramp('map', f, 4.5, 1.5));
+        if (after('twin', f)) { const s = frameAt(EXF(), sec('twin', f)); [a, b, p1, p2] = s; }
+        else if (after('kick', f)) { const k = ramp('kick', f, 1.0, 1.2); p1 = ex.p1 * k; p2 = ex.p2 * k; }
+        if (after('twin', f)) { const tw = frameAt(ex.twin, sec('twin', f)); pend(g, cx, cy, L, tw[0], tw[1], BLUE, 9, show * ramp('twin', f, 0.3, 1)); }
+        pend(g, cx, cy, L, a, b, INK, 10, show);
+        // the strike: two arrows on the rods
+        const ka = ramp('kick', f, 0.6, 0.5) * (1 - ramp('kick', f, 2.4, 0.8));
+        if (ka > 0) { g.save(); g.globalAlpha = ka; g.strokeStyle = ACC; g.lineWidth = 6; g.beginPath(); g.arc(cx, cy, L * 0.55, Math.PI / 2 + 0.5, Math.PI / 2 - 0.1, true); g.stroke();
+            g.beginPath(); g.arc(cx, cy + L, L * 0.55, Math.PI / 2 + 0.5, Math.PI / 2 - 0.1, true); g.stroke(); g.restore(); }
+        // dials, right of the pendulum
+        const da = ramp('one', f, 1.2, 1.2) * (1 - ramp('map', f, 4.5, 1.5)), gx = 560, gw = 420;
+        gauge(g, gx, 60, gw, 'θ₁ upper angle', a, Math.PI, 'rad', da * ramp('one', f, 1.2, 0.8));
+        gauge(g, gx, 140, gw, 'θ₂ lower angle', b, Math.PI, 'rad', da * ramp('one', f, 1.6, 0.8));
+        gauge(g, gx, 220, gw, 'p₁ upper spin', p1, 16, '', da * ramp('one', f, 2.0, 0.8), BLUE);
+        gauge(g, gx, 300, gw, 'p₂ lower spin', p2, 16, '', da * ramp('one', f, 2.4, 0.8), BLUE);
+        if (after('kick', f)) { g.save(); g.globalAlpha = da; label(g, 'kg m²/s', gx + gw, 378, MUTED, 20, 'right'); g.restore(); }
+    }
+    // ---------- the map: axes (2), point (2-3), picture (4-5), the ellipse and twelve kicks (5), back (16)
+    const mapA = after('kick', f) ? ramp('kick', f, 3.6, 1.2) * (1 - ramp('kept', f, 0.2, 1.0)) : 0;
+    const mapBack = ramp('back', f, 0.3, 1.5);
+    const lineMap = inS('line', f) ? 1 - ramp('line', f, 8.5, 1.5) : 0;
+    const mapBox = inS('line', f) ? boxLerp(BOX.map, { x: 56, y: 0, w: 910, h: 512 }, ramp('line', f, 0.2, 1.5)) : BOX.map;
+    const mA = Math.max(mapA, mapBack, lineMap * ramp('line', f, 0, 0.6));
+    if (mA > 0.01) {
+        const picA = (after('map', f) ? ramp('map', f, 0.5, 4.0) : 0);
+        axes(g, mapBox, 'p₁ →', 'p₂ ↑', mA * (1 - picA * 0.7));
+        if (picA > 0) {                                         // the picture spreads out from the example's point
+            const [px, py] = mapXY(mapBox, ex.p1, ex.p2), R = picA * 1300;
+            g.save(); g.globalAlpha = mA; g.beginPath(); g.arc(px, py, R, 0, 7); g.clip(); g.drawImage(IMG.map, mapBox.x, mapBox.y, mapBox.w, mapBox.h); g.restore();
+        }
+        const pt = mapXY(mapBox, ex.p1, ex.p2), pa = ramp('kick', f, 4.4, 0.6) * (1 - ramp('same', f, 0.5, 1));
+        const col = after('twin', f) && sec('twin', f) >= ex.tstar ? css(colourOf(ex.tstar, wt)) : (after('map', f) ? css(colourOf(ex.tstar, wt)) : 'rgba(245,241,234,.25)');
+        dotAt(g, pt[0], pt[1], 12, col, pa * mA);
+        // the half-ellipse of 91.06 J and the twelve kicks on it
+        const eA = (after('same', f) ? ramp('same', f, 2.0, 1.4) : 0) * mA;
+        const vis = D.ellipse.minus.filter(p => Math.abs(p[0]) < 14.4 && Math.abs(p[1]) < 8.1).map(p => mapXY(mapBox, p[0], p[1]));
+        curve(g, vis, GOLD, 4, eA);
+        curve(g, D.ellipse.plus.filter(p => Math.abs(p[0]) < 14.4 && Math.abs(p[1]) < 8.1).map(p => mapXY(mapBox, p[0], p[1])), GOLD, 2, eA * 0.45, [8, 8]);
+        D.twelve.forEach((k, i) => { const q = mapXY(mapBox, k.p1, k.p2); dotAt(g, q[0], q[1], 9, css(colourOf(k.tstar, wt)), eA * ramp('same', f, 2.6 + 0.12 * i, 0.4)); });
+    }
+    // ---------- 5: twelve pendulums of the same energy, with their energy bars
+    if (inS('same', f)) {
+        const a = ramp('same', f, 0.4, 1.0), t = Math.max(0, sec('same', f) - 1.5);
+        D.twelve_traj.forEach((tr, i) => { const x = 50 + i * 84, s = frameAt(tr, t); ebar(g, x, 160, 120, D.twelve[i].E, a); pend(g, x, 300, 60, s[0], s[1], INK, 4, a); });
+        g.save(); g.globalAlpha = a; label(g, `each ${D.E.toFixed(2)} J`, 512, 22, GOLD, 22, 'center'); g.restore();
+    }
+    // ---------- 6: one of them swings; four dials move; the energy bar stays
+    if (inS('kept', f)) {
+        const a = ramp('kept', f, 0.6, 1.0) * (1 - ramp('kept', f, 8.0, 0.8)), t = Math.max(0, sec('kept', f) - 1.0), s = frameAt(EXF(), t);
+        pend(g, 300, 512, 220, s[0], s[1], INK, 10, a);
+        gauge(g, 600, 200, 380, 'θ₁', s[0], Math.PI, 'rad', a); gauge(g, 600, 280, 380, 'θ₂', s[1], Math.PI, 'rad', a);
+        gauge(g, 600, 360, 380, 'p₁', s[2], 16, '', a, BLUE); gauge(g, 600, 440, 380, 'p₂', s[3], 16, '', a, BLUE);
+        ebar(g, 790, 900, 300, D.E, a); g.save(); g.globalAlpha = a; label(g, 'energy', 790, 940, GOLD, 22, 'center'); g.restore();
+    }
+    // ---------- 7: a crowd of the same energy; those that start straight are lit
+    if (inS('crowd', f)) {
+        const a = ramp('crowd', f, 0.4, 1.0) * (1 - ramp('crowd', f, 8.0, 0.8)), t = Math.max(0, sec('crowd', f) - 3.0);
+        D.crowd.traj.forEach((tr, i) => {
+            const cx = 102 + (i % 6) * 164, cy = 132 + Math.floor(i / 6) * 186, s = frameAt(tr, t), st = D.crowd.straight[i];
+            const lit = st ? ramp('crowd', f, 1.6, 0.8) : 0;
+            if (lit > 0) { g.save(); g.globalAlpha = a * lit * 0.35; g.fillStyle = ACC; g.beginPath(); g.arc(cx, cy + 60, 78, 0, 7); g.fill(); g.restore(); }
+            pend(g, cx, cy, 58, s[0], s[1], st ? ACC : 'rgba(245,241,234,.75)', 4, a);
+        });
+    }
+    // ---------- 8-10: the strobe, its dots on an empty page, then the coloured leaf
+    const leafOn = after('strobe', f) && f < ST.line[0];
+    if (leafOn) {
+        const bx = BOX.leaf, la = ramp('strobe', f, 0.2, 1.2);
+        if (after('leaf', f)) { g.save(); g.globalAlpha = ramp('leaf', f, 0.8, 3.0); g.drawImage(IMG.sheet, bx.x, bx.y, bx.w, bx.h); g.restore(); }
+        axes(g, bx, 'θ₂ →', 'p₂ ↑', la * (1 - (after('leaf', f) ? ramp('leaf', f, 0.8, 3.0) * 0.7 : 0)));
+        const dotsA = after('leaf', f) ? 1 - ramp('leaf', f, 3.0, 2.5) : 1;
+        const drawDots = (ex2, scene, col, fade) => {
+            if (!after(scene, f)) return 0; const t = sec(scene, f) - 0.8;
+            const T = t < 5 ? t : t < 9.5 ? 5 * Math.exp((t - 5) / 4.5 * Math.log(400 / 5)) : 400;   // 1x for 5 s, then faster and faster
+            let n = 0; g.save(); g.globalAlpha = fade; g.fillStyle = col;
+            for (const d of ex2.dots) { if (d[2] > T) break; n++; const q = leafXY(bx, d[0], d[1]); g.beginPath(); g.arc(q[0], q[1], n <= 12 ? 6 : 3.2, 0, 7); g.fill(); }
+            g.restore(); return n;
+        };
+        const nc = drawDots(D.strobe.calm, 'strobe', ACC, dotsA * (inS('restless', f) ? 0.55 : 1));
+        const nr = drawDots(D.strobe.restless, 'restless', INK, dotsA);
+        // the pendulum under the lamp, top half
+        const which = inS('restless', f) ? D.strobe.restless : D.strobe.calm, scene = inS('restless', f) ? 'restless' : 'strobe';
+        if (inS('strobe', f) || inS('restless', f)) {
+            const t = Math.max(0, sec(scene, f) - 0.8), s = frameAt(which.frames, Math.min(t, 11.9)), pa = ramp(scene, f, 0.3, 0.8) * (1 - ramp(scene, f, sec(scene, ST[scene][1] - 1) - 0.9, 0.8));
+            const flash = t < 5 && which.dots.some(d => Math.abs(d[2] - t) < 0.06);
+            if (flash) { g.save(); g.globalAlpha = 0.18 * pa; g.fillStyle = '#fff6c8'; g.fillRect(0, 0, W, 440); g.restore(); }
+            pend(g, 512, 218, 100, s[0], s[1], INK, 8, pa);
+            if (flash) { g.save(); g.globalAlpha = pa; label(g, 'flash', 512, 410, GOLD, 22, 'center'); g.restore(); }
+            readN = inS('restless', f) ? nr : nc;
+        }
+    }
+    // ---------- 11: the twelve kicks travel from the map's ellipse to the leaf's centre line
+    if (inS('line', f)) {
+        const lb = boxLerp(BOX.leaf, { x: 56, y: 512, w: 910, h: 512 }, ramp('line', f, 0.2, 1.5)), lf = ramp('line', f, 0.6, 1.2);
+        g.save(); g.globalAlpha = lf; g.drawImage(IMG.sheet, lb.x, lb.y, lb.w, lb.h); g.restore();
+        const cl = leafXY(lb, 0, 0)[0]; curve(g, [[cl, lb.y], [cl, lb.y + lb.h]], GOLD, 3, ramp('line', f, 6.6, 1.0) * 0.9, [10, 8]);
+        const mb = { x: 56, y: 0, w: 910, h: 512 };
+        D.twelve.forEach((k, i) => {
+            const m = ramp('line', f, 2.4 + 0.25 * i, 2.2), a = mapXY(mb, k.p1, k.p2), b = leafXY(lb, 0, k.p2);
+            const x = lerp(a[0], b[0], m), y = lerp(a[1], b[1], m) - Math.sin(Math.PI * m) * 60;
+            dotAt(g, x, y, 9, css(colourOf(k.tstar, D.map.watch_s)), ramp('line', f, 1.6, 0.6));
+        });
+    }
+    // ---------- 12: forward and backward-mirrored; the leaf folds about its centre line
+    if (inS('mirror', f)) {
+        const a = ramp('mirror', f, 0.3, 0.8), t = Math.min(4.9, Math.max(0, sec('mirror', f) - 0.8)), s = frameAt(D.mirror.forward, t);
+        pend(g, 290, 205, 95, s[0], s[1], INK, 8, a); pend(g, 734, 205, 95, s[0], s[1], BLUE, 8, a);   // right: the backward run, flipped (= the forward run, check below)
+        g.save(); g.globalAlpha = a; label(g, 'forward', 290, 430, INK, 22, 'center'); label(g, 'backward, mirrored', 734, 430, BLUE, 22, 'center'); g.restore();
+        const bx = BOX.leaf, fold = ramp('mirror', f, 5.2, 2.4), la = ramp('mirror', f, 0.3, 0.8);
+        g.save(); g.globalAlpha = la; g.drawImage(IMG.sheet, IMG.sheet.width / 2, 0, IMG.sheet.width / 2, IMG.sheet.height, bx.x + bx.w / 2, bx.y, bx.w / 2, bx.h); g.restore();
+        // the left half swings over about the centre line: its width shrinks to zero and grows back mirrored
+        const cxl = bx.x + bx.w / 2, sx = Math.cos(Math.PI * fold);
+        g.save(); g.globalAlpha = la * (fold > 0.5 ? 0.55 : 1); g.setTransform(sx, 0, 0, 1, cxl * (1 - sx), 0);
+        g.drawImage(IMG.sheet, 0, 0, IMG.sheet.width / 2, IMG.sheet.height, bx.x, bx.y, bx.w / 2, bx.h); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0);
+        curve(g, [[cxl, bx.y], [cxl, bx.y + bx.h]], GOLD, 3, la * 0.9, [10, 8]);
+    }
+    // ---------- 13-14: into the island on the line; walk up the line
+    if (inS('island', f) || inS('cutoff', f)) {
+        const bx = BOX.leaf, z = inS('island', f) ? ramp('island', f, 0.6, 4.0) : 1, sp = D.sheet.spine;
+        // the window of the spine close-up, in leaf coordinates, grows from its place to fill the canvas
+        const a0 = leafXY(bx, sp.theta2[0], sp.p2[1]), a1 = leafXY(bx, sp.theta2[1], sp.p2[0]);
+        const tx = lerp(a0[0], 0, z), ty = lerp(a0[1], 0, z), tw = lerp(a1[0] - a0[0], W, z), th = lerp(a1[1] - a0[1], W, z);
+        g.save(); g.globalAlpha = 1 - z; g.drawImage(IMG.sheet, bx.x, bx.y, bx.w, bx.h); g.restore();
+        g.drawImage(IMG.spine, tx, ty, tw, th);
+        const cxs = tx + tw * (0 - sp.theta2[0]) / (sp.theta2[1] - sp.theta2[0]);
+        curve(g, [[cxs, ty], [cxs, ty + th]], GOLD, 3, z * 0.9, [10, 8]);
+        if (inS('cutoff', f)) {
+            const u = ramp('cutoff', f, 1.0, 6.5), y = ty + th * (1 - u);
+            // the strip: what the kick map sees along the line, drawn at the left edge, filled up to the walker
+            g.save(); g.fillStyle = 'rgba(11,11,18,.85)'; g.fillRect(0, 0, 92, W); g.restore();
+            const iw = IMG.spine.width, ih = IMG.spine.height, col = Math.round(iw * (0 - sp.theta2[0]) / (sp.theta2[1] - sp.theta2[0]));
+            const hh = th * u; g.drawImage(IMG.spine, col, ih * (1 - u), 1, ih * u, 22, ty + th - hh, 48, hh);
+            g.save(); g.strokeStyle = INK; g.lineWidth = 2; g.strokeRect(22, ty, 48, th); g.restore();
+            dotAt(g, cxs, y, 10, GOLD, 1); dotAt(g, 46, y, 8, GOLD, 1);
+            label(g, 'the map', 46, 30, INK, 20, 'center');
+            const flank = ramp('cutoff', f, 7.8, 1.2); curve(g, [[cxs - 200, y], [cxs + 200, y]], GOLD, 2, flank * 0.8, [6, 6]);
+        }
+    }
+    // ---------- 15: a stack of leaves, one per energy; the kick map is the plane through their centre lines
+    if (inS('stack', f)) {
+        const a = ramp('stack', f, 0.3, 1.2), n = 5, mid = 2;
+        const P = (k, u, v) => [180 + u * 560 + v * 120 + 0, 760 - v * 150 - k * 130 + u * 0];   // oblique page: u across (theta2), v up (p2)
+        for (let k = 0; k < n; k++) {
+            const pa = a * ramp('stack', f, 0.3 + 0.35 * k, 0.8);
+            const c = [P(k, 0, 0), P(k, 1, 0), P(k, 1, 1), P(k, 0, 1)];
+            if (k === mid) { const Wi = IMG.sheet.width, Hi = IMG.sheet.height; g.save(); g.globalAlpha = pa;
+                g.setTransform((c[1][0] - c[0][0]) / Wi, (c[1][1] - c[0][1]) / Wi, (c[0][0] - c[3][0]) / Hi, (c[0][1] - c[3][1]) / Hi, c[3][0], c[3][1]);
+                g.drawImage(IMG.sheet, 0, 0); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); }
+            curve(g, [...c, c[0]], k === mid ? INK : 'rgba(245,241,234,.55)', 2, pa, k === mid ? [] : [8, 8]);
+            g.save(); g.globalAlpha = pa; label(g, k === mid ? `${D.E.toFixed(2)} J (computed)` : 'another energy (not computed)', c[1][0] + 16, c[1][1] + 4, k === mid ? GOLD : MUTED, 20); g.restore();
+        }
+        const pl = ramp('stack', f, 3.6, 1.6);
+        const q = [P(-0.3, 0.5, 0), P(-0.3, 0.5, 1), P(n - 0.7, 0.5, 1), P(n - 0.7, 0.5, 0)];
+        g.save(); g.globalAlpha = 0.28 * pl; g.fillStyle = ACC; g.beginPath(); q.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fill(); g.restore();
+        for (let k = 0; k < n; k++) curve(g, [P(k, 0.5, 0), P(k, 0.5, 1)], GOLD, 4, pl);
+        g.save(); g.globalAlpha = pl; label(g, 'the kick map: through every centre line', 512, 980, ACC, 22, 'center'); g.restore();
+    }
+    // ---------- 16: back to the map, with the ellipse of 91.06 J
+    if (inS('back', f)) {
+        const eA = ramp('back', f, 2.0, 1.2), bx = BOX.map;
+        curve(g, D.ellipse.minus.filter(p => Math.abs(p[0]) < 14.4 && Math.abs(p[1]) < 8.1).map(p => mapXY(bx, p[0], p[1])), GOLD, 4, eA);
+        g.save(); g.globalAlpha = eA; label(g, `one leaf, ${D.E.toFixed(2)} J, sits on this line`, 512, 420, GOLD, 22, 'center'); g.restore();
+    }
+    captions(f); readout(f);
+}
+let readN = 0;
+
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+function readout(f) {
+    const ex = D.example, pct = v => (100 * v).toFixed(1) + ' %'; let t = '';
+    if (inS('one', f)) t = 'θ₁ = 0   θ₂ = 0   p₁ = 0   p₂ = 0';
+    else if (inS('kick', f)) t = `kick: p₁ = ${ex.p1.toFixed(2)}, p₂ = ${ex.p2.toFixed(2)} kg m²/s\nrods start straight: θ₁ = θ₂ = 0`;
+    else if (inS('twin', f)) { const s = Math.min(10, sec('twin', f)), gp = frameAt(ex.gap, s); t = `t = ${s.toFixed(2)} s    gap ${gp < 0.01 ? gp.toExponential(1).replace(/e([+-]\d+)/, (m, k) => ' × 10' + String(+k).replace(/-/, '⁻').replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])) : gp.toFixed(3)}\n` + (s >= ex.tstar ? `parted: t* = ${ex.tstar.toFixed(2)} s (gap 0.1)` : 'not yet 0.1 apart'); }
+    else if (inS('map', f)) t = `${D.map.kicks[0]} × ${D.map.kicks[1]} kicks, each watched ${D.map.watch_s.toFixed(1)} s\nblack: not parted within the watch`;
+    else if (inS('same', f)) t = `twelve kicks, each ${D.E.toFixed(2)} J\nenergy = (6/7)p₁² − (18/7)p₁p₂ + (24/7)p₂²`;
+    else if (inS('kept', f)) t = `energy ${D.E.toFixed(2)} J all the time\nlargest drift in 10 s: ${(ex.energy_drift * 1e7).toFixed(1)} × 10⁻⁷ J`;
+    else if (inS('crowd', f)) t = `${D.crowd.traj.length} pendulums, each ${D.E.toFixed(2)} J\n${D.crowd.straight.filter(x => x).length} start hanging straight (lit)`;
+    else if (inS('strobe', f) || inS('restless', f)) t = `flashes: ${readN}\nat each flash: θ₂ across, p₂ up`;
+    else if (inS('leaf', f)) t = `${D.sheet.points[0]} × ${D.sheet.points[1]} starts, ${D.E.toFixed(2)} J, watched ${D.sheet.watch_s.toFixed(1)} s\nparted within the watch: ${pct(1 - D.sheet.readback.not_parted_share)}`;
+    else if (inS('line', f)) t = `same verdict on the line and on the map:\n${pct(D.line_vs_map.same_verdict_col_right)} of ${D.line_vs_map.kicks} kicks`;
+    else if (inS('mirror', f)) t = `backward run, flipped, minus forward run: ${D.mirror.max_error_rad} rad\ncalm (black) regions mirror-matched: ${pct(D.sheet.mirror_black_agree)}`;
+    else if (inS('island', f)) t = `island on the line: up to ${D.sheet.spine_island_max_width_rad.toFixed(2)} rad wide\nθ₂ from ${D.sheet.spine.theta2[0].toFixed(2)} to ${D.sheet.spine.theta2[1].toFixed(2)} rad`;
+    else if (inS('cutoff', f)) t = 'left strip: the colours along our line,\nwhich is all the kick map sees of this leaf';
+    else if (inS('stack', f)) t = `one leaf computed (${D.E.toFixed(2)} J); others outlined\n4 numbers − 1 energy = 3 dimensions; our map: 2`;
+    else t = 'the kick map: every point is a start\nthat hangs straight, the mirror line of its leaf';
+    if ($('read').textContent !== t) $('read').textContent = t;
+}
+
+// ====================================================================== the film proves its own numbers
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
+    add('twelve kicks have the same energy', D.twelve.every(k => Math.abs(k.E - D.E) < 1e-9), D.twelve.map(k => k.E.toFixed(9)).join(' '));
+    add('the crowd has the same energy', D.crowd.E.every(e => Math.abs(e - D.E) < 1e-9), Math.min(...D.crowd.E) + ' .. ' + Math.max(...D.crowd.E));
+    add('the strobe starts have the same energy', ['calm', 'restless'].every(k => Math.abs(D.strobe[k].E - D.E) < 1e-9), D.strobe.calm.E + ', ' + D.strobe.restless.E);
+    add('energy kept by the integrator (example, 10 s)', D.example.energy_drift < 1e-5, D.example.energy_drift);
+    add('example t* matches the stored map pixel (within 3 %)', Math.abs(D.example.tstar - D.example.map_pixel_tstar) < 0.03 * D.example.tstar, D.example.tstar + ' vs ' + D.example.map_pixel_tstar);
+    add('example gap reaches 0.1 at t*', Math.abs(frameAt(D.example.gap, D.example.tstar) - 0.1) < 0.02, frameAt(D.example.gap, D.example.tstar));
+    add('colour of the example = the Python scale (within 1 of 255: Python stored it truncated)', colourOf(D.example.tstar, D.map.watch_s).every((v, i) => Math.abs(v - D.example.colour[i]) <= 1), colourOf(D.example.tstar, D.map.watch_s).map(Math.round) + ' vs ' + D.example.colour);
+    add('mirror: backward run flipped = forward run', D.mirror.max_error_rad === 0 && D.mirror.max_error_p === 0, D.mirror.max_error_rad + ', ' + D.mirror.max_error_p);
+    add('leaf picture read back identical to the stored t*', D.sheet.readback.identical === 1 && D.sheet.readback.opaque, JSON.stringify(D.sheet.readback));
+    add('the line and the map agree', D.line_vs_map.same_verdict_col_right > 0.99, D.line_vs_map.same_verdict_col_right);
+    add('calm strobe: never parts within 958 s', D.strobe.calm.tstar < 0, D.strobe.calm.tstar);
+    add('restless strobe: parts', D.strobe.restless.tstar > 0, D.strobe.restless.tstar);
+    add('twelve kicks lie inside the map picture', D.twelve.every(k => Math.abs(k.p1) < 14.4 && Math.abs(k.p2) < 8.1), 'ok');
+    SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    return out;
+}
+
+// ====================================================================== start-up
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    D = await (await fetch(ASSETS + 'data.json')).json();
+    await Promise.all([['map', 'map.webp'], ['sheet', 'sheet.webp'], ['spine', 'spine.webp']].map(async ([k, f]) => { const im = new Image(); im.src = ASSETS + f; await im.decode(); IMG[k] = im; }));
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>
