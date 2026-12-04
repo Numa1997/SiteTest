@@ -18,3 +18,21 @@ Findings (facts from the stored maps):
 4. The morph along λ: for a short lower rod the chaos lies between the streaks (an H). For a long lower rod it lies outside them, towards
    the fold axis (a comb). Chaos at pure fold appears only for λ ≥ 1.
 5. A kick mirrored about the spin axis (u → −u) is not equivalent: each map correlates with its own mirror only 0.65 (median).
+
+## The borders of the blue eye (4 December 2026, later)
+Numa's point: the borders of the blue eye are sharply defined, as if the picture wants a complementary element, or is a cut of something
+more fundamental. Literature read: Kaheman, Bramburger, Kutz, Brunton, "Saddle transport and chaos in the double pendulum",
+arXiv:2209.10132 (read: sections 1 to 4.3 in full; 4.4 to 7 not yet). They show that the stable and unstable manifolds ("tubes") of the
+periodic orbits around the two saddles (Down-Up, Up-Down) are codimension-1 surfaces that separate motions passing over a saddle from
+motions turning back, as in the three-body problem. Also found, not yet read: arXiv:2312.13436 (regular and chaotic phase-space fraction)
+and arXiv:2403.07000 (Lagrangian descriptors).
+
+- `itinerary.py`: for 1920 × 1080 kicks of the eye, which rod goes over the top first, second and third, and in which direction (30 s watch).
+  Never flips: 7.22 % (run A2: 7.19 %). First event: lower rod 81.0 %, upper rod 11.8 %.
+- Test of "the blue eye's border is where the itinerary changes": **it is not.** Of the border pixels between parted and not parted
+  (95.8 s), 4.9 % lie within 2 pixels of a first-event border (those cover 5.4 % of the picture: chance level), and 11.8 % within 2 pixels of
+  a first-three-events border (19.1 % of the picture). The itinerary map is a different picture with its own sharp, smooth borders.
+- What does relate: a kick that flips once and never again within 30 s parts in 99.6 % of cases; kicks whose first flip is the upper rod
+  part in 69 % of cases, the lower rod 39 %, no flip 17 %.
+- Next idea, running: `winding.py`, the mean turning rates of the two rods for every kick. On a regular motion these are the torus's two
+  frequencies; the black would then carry a frequency map, with resonances as lines.
