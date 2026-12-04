@@ -233,3 +233,13 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
 
 ## Run s1, the leaf at 91.06 J (fig-13-fractal-tail v3, 21:49 to 22:26 Berlin): COMPLETE, see leaf.md Result 3
 - Downloaded to scratchpad kS1/. GPU time used about 2,230 s, so about 2,200 s are left until the 5 December 01:00 refresh.
+
+## 4 December 2026, after midnight (Berlin)
+- Numa asked for three things: (1) a shared GitHub channel and the findings sent to the ratio-study (mother) session, (2) a renewed
+  explanation of how the kick map sits inside the sheet, and why "leaf", (3) an explainer film (MP4), storyboard first, as a director.
+  The organising (layout) session is not to be messaged for now.
+- (1) Done: branch `fig13-channel`, folder notes/fig13/channel/ (README with rules, 2026-12-04-fractal-time-findings.md), commit 90d58c39;
+  one message to the mother pointing there.
+- (3) The storyboard is notes/fig13/fractal-time/deep/film-sheet-storyboard.md (16 scenes, about 147 s). Waiting for Numa's yes before
+  building (handoff rule).
+- GPU: about 2,200 s left until 5 December 01:00 Berlin; the film needs none (the sheet exists; the examples run on the CPU).
