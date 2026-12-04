@@ -262,3 +262,6 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
   picture (p₁ down to −15.6).
 
 - 22:10 Berlin: the ratio session stored the old 141 s Kaggle film in R2 (data/fig13/fractal-time/2026-12-03/kaggle-run/fractal-time.mp4, 67,706,177 B). I checked it again (SHA-256 matches) and indexed it in notes/fig13/fractal-time/kaggle-run-r2-index.json. Rule: this branch goes to main by squash merge only, because its history carries about 87 MB of MP4.
+- 22:20 Berlin: film rendered: 148.0 s, 1080 x 1920, 4,440 frames, 17.9 MB, no script errors, every film check passing. Stored in R2 with its
+  four assets under data/fig13/fractal-time/2026-12-04/film-sheet/; index notes/fig13/fractal-time/deep/media/film-sheet-r2-index.json.
+  R2 sends no CORS header, so ?assets=<R2 URL> works only when the page is served from phyeinusul.com; locally it reads the linked folder.
