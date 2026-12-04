@@ -260,3 +260,5 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
     parts at 11.9 s, and its 464 dots spread over the sea.
 - Bugs met and fixed: a backward step count came out negative, so the run never moved; and on the full ellipse some kicks lay outside the eye
   picture (p₁ down to −15.6).
+
+- 22:10 Berlin: the ratio session stored the old 141 s Kaggle film in R2 (data/fig13/fractal-time/2026-12-03/kaggle-run/fractal-time.mp4, 67,706,177 B). I checked it again (SHA-256 matches) and indexed it in notes/fig13/fractal-time/kaggle-run-r2-index.json. Rule: this branch goes to main by squash merge only, because its history carries about 87 MB of MP4.
