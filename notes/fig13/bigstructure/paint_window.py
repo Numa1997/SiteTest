@@ -11,7 +11,8 @@ RUN, OUT, TITLE = sys.argv[1], sys.argv[2], sys.argv[3]; sc = int(sys.argv[4]) i
 E = np.load(os.path.join(RUN, 'E.npy')); phi = np.degrees(np.load(os.path.join(RUN, 'phi.npy'))); A = json.load(open(os.path.join(RUN, 'A.json'))); STEP = A['step_s']
 if os.path.exists(os.path.join(RUN, 'tstar_s.npy')):
     T = np.load(os.path.join(RUN, 'tstar_s.npy')).astype(float); WATCH = np.load(os.path.join(RUN, 'watch_s.npy')).astype(float); WS = float(WATCH.max())
-    WLAB = 'watched to 958 s (3000 units) by the tail method: every start to 95.8 s, then every start still together with a parted start within 8 grid points on to 958 s'
+    WLAB = ('watched to 958 s (3000 units): every start to 95.8 s, then EVERY start still together on to 958 s' if os.environ.get('TAIL_ALL') == '1' else
+            'watched to 958 s (3000 units) by the tail method: every start to 95.8 s, then every start still together with a parted start within 8 grid points on to 958 s')
 else:
     TS = np.load(os.path.join(RUN, 'A_tsteps.npy')); T = np.where(TS[..., 1] >= 0, TS[..., 1] * STEP, -1.0); WATCH = np.full(T.shape, A['watch_s']); WS = A['watch_s']
     WLAB = 'watched to 95.8 s (300 units) only so far: the late colours (after 96 s) are still missing'

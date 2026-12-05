@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-844 items in 52 indexes.
+851 items in 53 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -576,6 +576,18 @@ Kaggle run z2 (fig-13-fractal-tail v7, 5 Dec 2026 14:23-15:40 Berlin, 4,562 s, t
 
 - [pictures/z2_zoom2_full.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z2/pictures/z2_zoom2_full.png) · 2.81 MB
 - [pictures/z2_zoom2_mixed.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z2/pictures/z2_zoom2_mixed.png) · 0.40 MB
+
+## runs/r2/kaggle-z3.json (7)
+
+Kaggle run z3 (fig-13-fractal-tail v8, 5 Dec 2026 16:08 Berlin, 4,555 s, two T4): zoom 3, the right edge of the black tree island, E 25-36 J (1,100 rows) x phi 88.5-97.5 deg (1,800 columns), 1,980,000 starts; pass A to 300 units (54.5 % parted), then EVERY start not parted (900,293) to 3000 units (47,491 parted there). Fractal test f(k) (Grebogi et al. uncertainty fraction) in F_Z3_zoom3_B.json: alpha 0.44-0.64 (phi 0.485, E 0.502 over k = 1-128), so box dimension of the border about 1.5. Pictures: fixed scale and contrast view (rank colouring, labelled), a 3 px close-up of the edge, the fractal-test plot, the locator of zooms 1-3 on r1, and the contrast views of zoom 2. Every start read back.
+
+- [pictures/z2_contrast_full.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z3/pictures/z2_contrast_full.png) · 3.77 MB
+- [pictures/z2_contrast_mixed.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z3/pictures/z2_contrast_mixed.png) · 0.54 MB
+- [pictures/z3_closeup.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z3/pictures/z3_closeup.png) · 0.25 MB
+- [pictures/z3_fractal_test.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z3/pictures/z3_fractal_test.png) · 0.12 MB
+- [pictures/z3_zoom3_contrast.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z3/pictures/z3_zoom3_contrast.png) · 1.13 MB
+- [pictures/z3_zoom3_full.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z3/pictures/z3_zoom3_full.png) · 0.88 MB
+- [pictures/zoom_locator.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z3/pictures/zoom_locator.png) · 1.26 MB
 
 ## runs/r2/live-tests-958.json (6)
 

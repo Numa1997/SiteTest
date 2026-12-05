@@ -100,8 +100,12 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 - 16:09 Launched z3 (`fig-13-fractal-tail` v8): edge of the tree island, E 25–36 J × φ 88.5–97.5° (window picked from r1 as the most
   convoluted island border), every unparted start to 958 s, f(k) stored.
 
+- 21:40 z3 done (4,555 s): checked, painted (fixed, contrast, close-up), fractal test plotted: α ≈ 0.44–0.64 < 1 over two decades of
+  shift, so the island border is fractal, D ≈ 1.5 (box dimension of the verdict border at a 958 s watch). Locator of zooms 1–3. All stored
+  (`runs/r2/kaggle-z3.json`) and sent to Numa.
+
 ## Running
-- z3 on Kaggle, launched 16:09 Berlin; worst case about 1.5 h.
+- nothing
 - nothing
 - Films on Kaggle CPU: `fig-13-films` v2, `fig-13-films-ellipse` v1 (both launched 13:02 Berlin).
 - z1 on Kaggle (`fig-13-fractal-tail` v6), started 12:17 Berlin.
