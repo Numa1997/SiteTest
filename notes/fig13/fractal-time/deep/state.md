@@ -283,3 +283,14 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
     identical (the delta form itself is exact).
   - Decision: main motion in double-single (float32 pairs, about 14 digits, own sine and cosine), delta in plain float32.
 - WebGPU works in headless Chromium here with --enable-unsafe-webgpu on a localhost page (adapter swiftshader).
+- Built (5 December): tools/fig13/gift/fractal-live.html and tools/fig13/live_data.py (stored layer: eye, border1-3 at 300 units, every
+  second kick of the 4K grids, int32 steps, in tools/fig13/gift/fractal-live/, a git-ignored link to scratchpad/live/).
+  - WGSL: main motion in double-single with its own sine and cosine (reduction by pi/2 in three parts, series), twin as a 32-bit offset with
+    the cancellation-free difference forces; trig of the main motion is passed to the offset's forces.
+  - Proof on the page: self-test of the arithmetic (sin, cos 2e-15; product, quotient 4e-15 against JavaScript 64-bit); a "prove" button
+    runs 256 stored kicks of the view on the GPU and in 64-bit JavaScript (same operations as the CUDA kernel, constants A = 4/3,
+    B = 1/3, C = 1/2, U1 = 14.700000000000001, U2 = 4.9, threshold 0.1**2); the probe reads its pixel back (alpha first).
+  - Measured in headless Chromium (software GPU SwiftShader), border window 3, watch 300 units, 256 kicks: GPU vs stored same verdict
+    256/256, identical step 240/256, largest gap 3 steps; JavaScript vs stored 256/256 identical. Speed on SwiftShader about 1 million
+    pendulum steps a second (a real GPU is far faster; not measurable here).
+  - Test server: python3 -m http.server 8791 from the repository root; tests in scratchpad/livetest/*.cjs.

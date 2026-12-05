@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parting times, live</title>
+<!-- Fig. 13, prototype (not on the site): the parting-time map of the double pendulum, as a hybrid of stored 64-bit pictures (Kaggle runs v4
+     and v5, every second kick of their 3840 x 2160 grids) and a live computation on the reader's GPU (WebGPU) for any finer window.
+     WebGPU has only 32-bit floats. The main motion is therefore integrated in double-single arithmetic (each number a pair of 32-bit floats,
+     about 14 digits, with its own sine and cosine), and the twin is carried as its offset delta = twin - main in plain 32-bit, with forces
+     f(s + delta) - f(s) written so that no two nearly equal numbers are subtracted. Tests that chose this: notes/fig13/live/*.py and *.json.
+     Stored layer: tools/fig13/live_data.py writes fractal-live/ (tiles.json and int32 step files); ?data=<url>/ reads another copy.
+     State and decisions: notes/fig13/fractal-time/deep/state.md, section "Live browser computation". -->
+<style>
+@font-face { font-family:'Instrument Serif'; src:url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family:'IBM Plex Sans'; src:url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family:'IBM Plex Mono'; src:url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+@font-face { font-family:'Latin Modern Roman'; src:url(../../../public/fonts/lm/lmroman10-regular.woff2) format('woff2'); }
+@font-face { font-family:'Latin Modern Roman'; font-style:italic; src:url(../../../public/fonts/lm/lmroman10-italic.woff2) format('woff2'); }
+:root { --paper:#f5f1ea; --ink:#1c1518; --wine:#7a1f2b; --muted:#6b5d57; --line:#cfc4ba; --plate:#0b0b12; --box:#fbf8f3; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:16px; line-height:1.5; }
+main { max-width:1000px; margin:0 auto; padding:24px 16px 72px; }
+.kicker { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--wine); }
+h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:44px; line-height:1.05; margin:6px 0 10px; }
+h2 { font-family:'Instrument Serif',serif; font-weight:400; font-size:26px; margin:0 0 6px; }
+.lede { color:var(--muted); max-width:72ch; margin:0; }
+figure { margin:18px 0 0; border:1px solid var(--ink); background:var(--plate); }
+#wrap { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; touch-action:none; }
+#cv, #ov { position:absolute; left:0; top:0; width:100%; height:100%; }
+#cv { image-rendering:pixelated; }
+#ov { cursor:grab; }
+#ov.probe { cursor:crosshair; }
+#bar { display:block; width:100%; height:44px; }
+figcaption { font-family:'IBM Plex Mono',monospace; font-size:12px; color:#d9cdc4; padding:6px 10px 8px; border-top:1px solid #2b2733; }
+.row { display:flex; flex-wrap:wrap; gap:6px 8px; margin:12px 0 0; align-items:center; }
+.row .lab { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-right:2px; }
+button, select { font-family:'IBM Plex Mono',monospace; font-size:13px; border:1px solid var(--ink); background:transparent; color:var(--ink); padding:5px 10px; border-radius:0; cursor:pointer; }
+button[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+button:disabled { opacity:.45; cursor:default; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+@media (max-width:760px) { .grid2 { grid-template-columns:1fr; } h1 { font-size:34px; } }
+.box { border:1px solid var(--line); background:var(--box); padding:12px 14px; }
+.box.edge { border-left:3px solid var(--wine); }
+.mono { font-family:'IBM Plex Mono',monospace; font-size:13px; line-height:1.55; white-space:pre-wrap; word-break:break-word; }
+table { border-collapse:collapse; font-family:'IBM Plex Mono',monospace; font-size:12.5px; margin-top:8px; width:100%; }
+th, td { border:1px solid var(--line); padding:3px 7px; text-align:right; }
+th:first-child, td:first-child { text-align:left; }
+details.note { margin-top:14px; border:1px solid var(--line); background:#fff; padding:10px 16px; font-family:'Latin Modern Roman',serif; font-size:18px; line-height:1.45; }
+details.note summary { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--wine); cursor:pointer; }
+details.note p { margin:.7em 0; max-width:70ch; }
+.eq { display:block; text-align:center; margin:.6em 0; font-style:italic; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Fig. 13 · prototype · not on the site</div>
+  <h1>Parting times, computed while you look</h1>
+  <p class="lede">Each point is a kick to the hanging double pendulum: two spins, p₁ across and p₂ up. Its colour is the time until a twin,
+  started with the upper rod turned 0.0001 rad further, is 0.1 away. Black: not apart within the watch. Stored 64-bit pictures are shown
+  at once; when you zoom past them, your GPU computes the finer picture, coarse first, then finer.</p>
+
+  <figure>
+    <div id="wrap"><canvas id="cv"></canvas><canvas id="ov"></canvas></div>
+    <canvas id="bar"></canvas>
+    <figcaption id="cap">loading the stored pictures…</figcaption>
+  </figure>
+
+  <div class="row">
+    <span class="lab">Pointer</span>
+    <button id="mMove" aria-pressed="true">Move</button><button id="mProbe" aria-pressed="false">Probe</button>
+    <span class="lab" style="margin-left:10px">Zoom</span>
+    <button id="zIn">+</button><button id="zOut">−</button><button id="zPin" disabled>×8 at pin</button>
+    <span class="lab" style="margin-left:10px">Go to</span>
+    <button data-go="eye">Eye</button><button data-go="border1">Border 1</button><button data-go="border2">Border 2</button><button data-go="border3">Border 3</button>
+  </div>
+  <div class="row">
+    <span class="lab">Watch</span>
+    <select id="watch"><option value="0">10 units · 3.2 s</option><option value="1">30 units · 9.6 s</option><option value="2" selected>100 units · 31.9 s</option><option value="3">300 units · 95.8 s</option></select>
+    <span class="lab" style="margin-left:10px">Live grid</span>
+    <select id="grid"><option value="480">480 × 270</option><option value="960" selected>960 × 540</option><option value="1920">1920 × 1080</option></select>
+    <span class="lab" style="margin-left:10px">Live</span>
+    <button id="live" aria-pressed="true">auto</button><button id="force">compute this view</button><button id="stop">stop</button>
+  </div>
+
+  <div class="grid2">
+    <div class="box edge"><h2>Pinned kick</h2><div class="mono" id="probe">Switch the pointer to Probe and click the picture to pin a kick.</div>
+      <div class="row"><button id="pinJS" disabled>recompute it in 64-bit JavaScript</button></div></div>
+    <div class="box"><h2>Progress</h2><div class="mono" id="status">–</div></div>
+  </div>
+
+  <div class="box edge" style="margin-top:12px"><h2>Proof</h2>
+    <div class="mono" id="selftest">GPU arithmetic self-test: waiting for WebGPU…</div>
+    <div class="row"><button id="prove" disabled>prove 256 stored kicks of this view</button><span class="mono" id="proveNote"></span></div>
+    <div id="proveOut"></div>
+  </div>
+
+  <details class="note">
+    <summary>How the page computes, and where the picture differs from the numbers</summary>
+    <p>Kick a hanging double pendulum and kick its twin the same way, except that the twin's upper rod starts 0.0001 rad further round.
+    For a while the two swing together. In a calm motion the small difference grows slowly, in proportion to the time; in a restless one
+    it doubles again and again. The colour of a kick is the first moment the two states are 0.1 apart, measured in the four numbers
+    θ₁, θ₂, p₁, p₂ together.</p>
+    <p><i>Stored and live.</i> Four windows were computed once on Kaggle's GPUs in 64-bit arithmetic, 3840 × 2160 kicks each, watched for
+    300 units (95.8 s). The page keeps every second kick of each direction, so each stored number sits on an exact pixel centre of
+    that run and can be computed again. Inside a window, at no more than its resolution, the page draws the stored numbers. Anywhere finer,
+    your GPU computes the view: first every eighth pixel of each direction, then every fourth, every second, and the rest, each pass
+    painting blocks that the next one refines.</p>
+    <p><i>Why plain 32-bit arithmetic fails.</i> A browser's GPU has only 32-bit numbers, about 7 digits. The twin's offset, 0.0001,
+    is then only about 400 rounding steps wide, and subtracting the two motions to get the gap keeps little but rounding noise. Tested on
+    2,000 kicks of the stored eye: 88 % part within 31.9 s in 32-bit against 40 % in 64-bit.</p>
+    <p><i>The two remedies.</i> First, the twin is carried as its own variable, the offset δ = twin − main, and its forces are written as
+    differences that never subtract two nearly equal numbers, for example
+    <span class="eq">sin(x + δ) − sin x = 2 cos(x + δ/2) sin(δ/2),</span>
+    with quotients and products split the same way. Second, the main motion is kept in "double-single" numbers: each a pair of 32-bit
+    numbers, a large part and a small correction, about 14 digits together, with sines and cosines from their series. Tested on the finest
+    stored window: both remedies together agree with the stored verdict for 99.65 % of kicks. The last 0.35 % part close to the end of the
+    watch, where a rounding change of a few steps moves them across it.</p>
+    <p><i>Where the picture and the numbers differ.</i> The stored layer shows each screen pixel the nearest kept kick, so a pixel can
+    stand for a kick up to one kept spacing away. While a live pass runs, a block shows the value of its corner kick until a finer
+    pass replaces it. Colours come in 256 steps of each channel. The pinned kick reports the number itself, and the proof reads the
+    pixel back from the picture.</p>
+  </details>
+</main>
+
+<script>
+'use strict';
+// ================================================================ constants (exactly those of the stored run, tools/fig13/kaggle_fractal_deep.py)
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const DATA = Q.get('data') || 'fractal-live/';
+const A = 1.3333333333333333, B = 0.3333333333333333, C = 0.5, U1 = 14.700000000000001, U2 = 4.9;   // m = 1 kg, l = 1 m, g = 9.8 m/s²
+const H = (0.05 / 120) * 2, DTH = 1e-4, THR2 = 0.1 ** 2, UNIT = Math.sqrt(1 / 9.8);
+const WATCH_UNITS = [10, 30, 100, 300], WATCH_STEPS = WATCH_UNITS.map(u => Math.ceil(u * UNIT / H));   // 3834, 11500, 38333, 114998
+const ANCH = [[0.3, [0.06, 0.07, 0.18]], [3.0, [0.12, 0.22, 0.50]], [20.0, [0.20, 0.50, 0.78]], [96.0, [0.45, 0.75, 0.92]],
+              [300.0, [0.40, 0.85, 0.45]], [958.0, [0.99, 0.91, 0.15]]];                            // tools/fig13/watch_scale.py
+const posT = t => Math.min(1, Math.max(0, Math.log(Math.min(958, Math.max(0.3, t)) / 0.3) / Math.log(958 / 0.3)));
+const AX = ANCH.map(a => posT(a[0]));
+function colourT(t) {                                    // sRGB 0..255, linear interpolation in the scale's position, as np.interp
+  const u = posT(t); let k = 0; while (k < AX.length - 2 && u > AX[k + 1]) k++;
+  const f = AX[k + 1] > AX[k] ? Math.min(1, Math.max(0, (u - AX[k]) / (AX[k + 1] - AX[k]))) : 0;
+  return [0, 1, 2].map(c => Math.round(255 * (ANCH[k][1][c] + f * (ANCH[k + 1][1][c] - ANCH[k][1][c]))));
+}
+const LUT = new Uint8Array(3 * (WATCH_STEPS[3] + 1));
+for (let k = 0; k <= WATCH_STEPS[3]; k++) LUT.set(colourT(k * H), 3 * k);
+const energy = (p1, p2) => (6 / 7) * p1 * p1 - (18 / 7) * p1 * p2 + (24 / 7) * p2 * p2;   // kick energy at theta = 0, joules
+const fmt = (x, d) => (x >= 0 ? ' ' : '') + x.toFixed(d);
+
+// ================================================================ the 64-bit reference, same order of operations as the stored CUDA kernel
+function deriv(q1, q2, p1, p2, o) {
+  const d = q1 - q2, cs = Math.cos(d), sn = Math.sin(d), det = A * B - C * C * cs * cs;
+  const w1 = (B * p1 - C * cs * p2) / det, w2 = (A * p2 - C * cs * p1) / det, e = C * w1 * w2 * sn;
+  o[0] = w1; o[1] = w2; o[2] = -e - U1 * Math.sin(q1); o[3] = e - U2 * Math.sin(q2);
+}
+const K1 = new Float64Array(4), K2 = new Float64Array(4), K3 = new Float64Array(4), K4 = new Float64Array(4);
+function rk4(s) {
+  const h = H; deriv(s[0], s[1], s[2], s[3], K1);
+  deriv(s[0] + .5 * h * K1[0], s[1] + .5 * h * K1[1], s[2] + .5 * h * K1[2], s[3] + .5 * h * K1[3], K2);
+  deriv(s[0] + .5 * h * K2[0], s[1] + .5 * h * K2[1], s[2] + .5 * h * K2[2], s[3] + .5 * h * K2[3], K3);
+  deriv(s[0] + h * K3[0], s[1] + h * K3[1], s[2] + h * K3[2], s[3] + h * K3[3], K4);
+  for (let c = 0; c < 4; c++) s[c] = s[c] + h / 6 * (K1[c] + 2 * K2[c] + 2 * K3[c] + K4[c]);
+}
+function tstepJS(p1, p2, watch) {                        // first step with gap >= 0.1, or -1 within the watch
+  const s = new Float64Array([0, 0, p1, p2]), r = new Float64Array([DTH, 0, p1, p2]);
+  for (let k = 1; k <= watch; k++) {
+    rk4(s); rk4(r);
+    const g2 = (s[0] - r[0]) ** 2 + (s[1] - r[1]) ** 2 + (s[2] - r[2]) ** 2 + (s[3] - r[3]) ** 2;
+    if (g2 >= THR2) return k;
+  }
+  return -1;
+}
+
+// ================================================================ WGSL: double-single main motion, 32-bit offset of the twin
+const f32 = Math.fround;
+const lit = x => { const s = String(f32(x)); return /[.e]/.test(s) ? s : s + '.0'; };
+const ds = x => { const hi = f32(x), lo = f32(x - hi); return `vec2f(${lit(hi)}, ${lit(lo)})`; };
+function horner(name, coefs) {             // df64 polynomial in r2, unrolled
+  let s = `var ${name} = ${ds(coefs[coefs.length - 1])};\n`;
+  for (let n = coefs.length - 2; n >= 0; n--) s += `  ${name} = dadd(dmul(${name}, r2), ${ds(coefs[n])});\n`;
+  return s;
+}
+const fact = n => { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f; };
+const SINC = [...Array(11)].map((_, n) => (n % 2 ? -1 : 1) / fact(2 * n + 1)), COSC = [...Array(11)].map((_, n) => (n % 2 ? -1 : 1) / fact(2 * n));
+const P1 = f32(Math.PI / 2), P2 = f32(Math.PI / 2 - P1), P3 = f32(Math.PI / 2 - P1 - P2 + 6.123233995736766e-17);
+const UNI = `struct Uni { k0: i32, nsteps: i32, watch: i32, n: u32, one: f32, p0: f32, p1: f32, p2: f32 };
+@group(0) @binding(0) var<uniform> U: Uni;
+`;
+const STEP_HEAD = `struct St { a: vec2f, b: vec2f, p: vec2f, q: vec2f, d: vec4f, t: i32, x0: i32, x1: i32, x2: i32 };
+@group(0) @binding(1) var<storage, read_write> S: array<St>;
+@group(0) @binding(2) var<storage, read_write> O: array<i32>;
+`;
+const TEST_HEAD = `@group(0) @binding(1) var<storage, read_write> T: array<vec4f>;
+`;
+const FUNCS = `
+
+fn two_sum(a: f32, b: f32) -> vec2f { let s = (a + b) * U.one; let v = s - a; return vec2f(s, (a - (s - v)) + (b - v)); }
+fn quick(a: f32, b: f32) -> vec2f { let s = (a + b) * U.one; return vec2f(s, b - (s - a)); }
+fn split(a: f32) -> vec2f { let c = (4097.0 * a) * U.one; let hi = c - (c - a); return vec2f(hi, a - hi); }
+fn two_prod(a: f32, b: f32) -> vec2f { let p = (a * b) * U.one; let x = split(a); let y = split(b);
+  return vec2f(p, ((x.x * y.x - p) + x.x * y.y + x.y * y.x) + x.y * y.y); }
+fn dadd(a: vec2f, b: vec2f) -> vec2f { var s = two_sum(a.x, b.x); let t = two_sum(a.y, b.y); s.y = s.y + t.x; s = quick(s.x, s.y); s.y = s.y + t.y; return quick(s.x, s.y); }
+fn dsub(a: vec2f, b: vec2f) -> vec2f { return dadd(a, -b); }
+fn dmul(a: vec2f, b: vec2f) -> vec2f { var p = two_prod(a.x, b.x); p.y = p.y + (a.x * b.y + a.y * b.x); return quick(p.x, p.y); }
+fn dmulf(a: vec2f, b: f32) -> vec2f { var p = two_prod(a.x, b); p.y = p.y + a.y * b; return quick(p.x, p.y); }
+fn ddiv(a: vec2f, b: vec2f) -> vec2f { let q1 = a.x / b.x; let r = dsub(a, dmulf(b, q1)); let q2 = r.x / b.x; let r2 = dsub(r, dmulf(b, q2));
+  let q3 = r2.x / b.x; return dadd(quick(q1, q2), vec2f(q3, 0.0)); }
+fn dsincos(x: vec2f) -> vec4f {          // (sin hi, sin lo, cos hi, cos lo); reduction by pi/2 in three parts, series to r^21 and r^20
+  let k = round(x.x * 0.63661977236758134);
+  var r = dsub(x, two_prod(k, ${lit(P1)}));
+  r = dsub(r, two_prod(k, ${lit(P2)}));
+  r = dsub(r, vec2f(k * ${lit(P3)}, 0.0));
+  let r2 = dmul(r, r);
+  ${horner('sp', SINC)}
+  ${horner('cp', COSC)}
+  let s = dmul(sp, r); let c = cp;
+  let qd = ((i32(k) % 4) + 4) % 4;
+  if (qd == 0) { return vec4f(s, c); }
+  if (qd == 1) { return vec4f(c, -s); }
+  if (qd == 2) { return vec4f(-s, -c); }
+  return vec4f(-c, s);
+}
+struct Fo { ka: vec2f, kb: vec2f, kp: vec2f, kq: vec2f, cd: f32, sd: f32, ca: f32, sa: f32, cb: f32, sb: f32, w1: f32, w2: f32, det: f32 };
+fn force(a: vec2f, b: vec2f, p: vec2f, q: vec2f) -> Fo {
+  let td = dsincos(dsub(a, b)); let ta = dsincos(a); let tb = dsincos(b);
+  let c = td.zw; let s = td.xy;
+  let det = dsub(${ds(A * B)}, dmul(${ds(C * C)}, dmul(c, c)));
+  let Cc = dmul(${ds(C)}, c);
+  let w1 = ddiv(dsub(dmul(${ds(B)}, p), dmul(Cc, q)), det);
+  let w2 = ddiv(dsub(dmul(${ds(A)}, q), dmul(Cc, p)), det);
+  let e = dmul(dmul(${ds(C)}, dmul(w1, w2)), s);
+  var o: Fo;
+  o.ka = w1; o.kb = w2; o.kp = dsub(-e, dmul(${ds(U1)}, ta.xy)); o.kq = dsub(e, dmul(${ds(U2)}, tb.xy));
+  o.cd = c.x; o.sd = s.x; o.ca = ta.z; o.sa = ta.x; o.cb = tb.z; o.sb = tb.x; o.w1 = w1.x; o.w2 = w2.x; o.det = det.x;
+  return o;
+}
+fn ssin(u: f32) -> f32 { let u2 = u * u; return u * (1.0 + u2 * (-0.16666666666666666 + u2 * (0.008333333333333333 + u2 * (-0.0001984126984126984 + u2 * 2.7557319223985893e-6)))); }
+fn scos(u: f32) -> f32 { let u2 = u * u; return 1.0 + u2 * (-0.5 + u2 * (0.041666666666666664 + u2 * (-0.001388888888888889 + u2 * 2.48015873015873e-5))); }
+fn dforce(f: Fo, p: f32, q: f32, dl: vec4f) -> vec4f {   // f(s + delta) - f(s) in 32-bit, no cancellation; trig of s from the main force
+  let A = ${lit(A)}; let B = ${lit(B)}; let C = ${lit(C)}; let CC = ${lit(C * C)};
+  let dd = dl.x - dl.y; let sh = ssin(0.5 * dd); let ch = scos(0.5 * dd);
+  let c = f.cd; let s = f.sd;
+  let dc = -2.0 * (s * ch + c * sh) * sh; let dsn = 2.0 * (c * ch - s * sh) * sh;
+  let ddet = -CC * dc * (2.0 * c + dc); let det2 = f.det + ddet;
+  let dn1 = B * dl.z - C * (dc * q + c * dl.w + dc * dl.w);
+  let dn2 = A * dl.w - C * (dc * p + c * dl.z + dc * dl.z);
+  let dw1 = (dn1 - f.w1 * ddet) / det2; let dw2 = (dn2 - f.w2 * ddet) / det2;
+  let de = C * (dw1 * f.w2 * s + (f.w1 + dw1) * dw2 * s + (f.w1 + dw1) * (f.w2 + dw2) * dsn);
+  let sa = ssin(0.5 * dl.x); let sb = ssin(0.5 * dl.y);
+  let dsa = 2.0 * (f.ca * scos(0.5 * dl.x) - f.sa * sa) * sa; let dsb = 2.0 * (f.cb * scos(0.5 * dl.y) - f.sb * sb) * sb;
+  return vec4f(dw1, dw2, -de - ${lit(U1)} * dsa, de - ${lit(U2)} * dsb);
+}
+`;
+const STEP = `
+@compute @workgroup_size(64) fn step(@builtin(global_invocation_id) g: vec3u) {
+  let i = g.x; if (i >= U.n) { return; }
+  var z = S[i]; if (z.t >= 0) { O[i] = z.t; return; }
+  let h = ${ds(H)}; let hh = ${ds(0.5 * H)}; let h6 = ${ds(H / 6)};
+  let hf = ${lit(H)}; let hhf = ${lit(0.5 * H)}; let h6f = ${lit(H / 6)};
+  for (var j: i32 = 0; j < U.nsteps; j = j + 1) {
+    if (U.k0 + j >= U.watch) { break; }
+    let f1 = force(z.a, z.b, z.p, z.q); let l1 = dforce(f1, z.p.x, z.q.x, z.d);
+    let a2 = dadd(z.a, dmul(hh, f1.ka)); let b2 = dadd(z.b, dmul(hh, f1.kb)); let p2 = dadd(z.p, dmul(hh, f1.kp)); let q2 = dadd(z.q, dmul(hh, f1.kq));
+    let f2 = force(a2, b2, p2, q2); let l2 = dforce(f2, p2.x, q2.x, z.d + hhf * l1);
+    let a3 = dadd(z.a, dmul(hh, f2.ka)); let b3 = dadd(z.b, dmul(hh, f2.kb)); let p3 = dadd(z.p, dmul(hh, f2.kp)); let q3 = dadd(z.q, dmul(hh, f2.kq));
+    let f3 = force(a3, b3, p3, q3); let l3 = dforce(f3, p3.x, q3.x, z.d + hhf * l2);
+    let a4 = dadd(z.a, dmul(h, f3.ka)); let b4 = dadd(z.b, dmul(h, f3.kb)); let p4 = dadd(z.p, dmul(h, f3.kp)); let q4 = dadd(z.q, dmul(h, f3.kq));
+    let f4 = force(a4, b4, p4, q4); let l4 = dforce(f4, p4.x, q4.x, z.d + hf * l3);
+    z.a = dadd(z.a, dmul(h6, dadd(dadd(dadd(f1.ka, 2.0 * f2.ka), 2.0 * f3.ka), f4.ka)));
+    z.b = dadd(z.b, dmul(h6, dadd(dadd(dadd(f1.kb, 2.0 * f2.kb), 2.0 * f3.kb), f4.kb)));
+    z.p = dadd(z.p, dmul(h6, dadd(dadd(dadd(f1.kp, 2.0 * f2.kp), 2.0 * f3.kp), f4.kp)));
+    z.q = dadd(z.q, dmul(h6, dadd(dadd(dadd(f1.kq, 2.0 * f2.kq), 2.0 * f3.kq), f4.kq)));
+    z.d = z.d + h6f * (l1 + 2.0 * l2 + 2.0 * l3 + l4);
+    if (dot(z.d, z.d) >= 0.01) { z.t = U.k0 + j + 1; break; }
+  }
+  S[i] = z; O[i] = z.t;
+}
+`;
+const TEST = `
+@compute @workgroup_size(64) fn selftest(@builtin(global_invocation_id) g: vec3u) {
+  let i = g.x; if (i >= arrayLength(&T) / 4u) { return; }
+  let x = T[4u * i].xy; let y = T[4u * i].zw;
+  T[4u * i + 1u] = dsincos(x);
+  T[4u * i + 2u] = vec4f(dmul(x, y), ddiv(x, y));
+  T[4u * i + 3u] = vec4f(dadd(x, y), dsub(x, y));
+}`;
+// Two modules share the same uniform and functions: 'step' (the pendulums) and 'selftest' (the arithmetic against JavaScript's 64-bit).
+
+// ================================================================ state
+const cv = $('cv'), ov = $('ov'), cx2 = cv.getContext('2d', { willReadFrequently: true }), ox = ov.getContext('2d'), bar = $('bar');
+let tiles = [], view = { cx: 0, cy: 0, w: 28.8 }, Wc = 16 * Math.round((+Q.get('grid') || 960) / 16), Hc = Wc * 9 / 16,   // ?grid=W: any width, for slow GPUs and tests
+    watchI = 2, mode = 'move', pin = null, liveAuto = true;
+let Sv = null, D = null, liveWatch = 0, gen = 0, gpu = null, info = { pass: '-', rate: 0, steps: 0, msg: '' }, dirty = true;
+const viewH = () => view.w * 9 / 16;
+const pAt = (i, j) => [view.cx + ((i + .5) / Wc - .5) * view.w, view.cy - ((j + .5) / Hc - .5) * viewH()];
+
+// ================================================================ stored layer
+async function loadTiles() {
+  const idx = await (await fetch(DATA + 'tiles.json')).json();
+  for (const t of idx.tiles) {
+    const buf = await (await fetch(DATA + t.file)).arrayBuffer();
+    tiles.push({ ...t, cx: t.centre[0], cy: t.centre[1], w: t.width, h: t.height, W: t.px[0], H: t.px[1], data: new Int32Array(buf) });
+  }
+  tiles.sort((a, b) => a.w - b.w);                        // finest first
+}
+function storedAt(p1, p2) {                               // nearest kept kick of the finest window that holds the point
+  for (const t of tiles) {
+    const u = (p1 - t.cx) / t.w + .5, v = .5 - (p2 - t.cy) / t.h;
+    if (u < 0 || u >= 1 || v < 0 || v >= 1) continue;
+    const c = Math.min(t.W - 1, Math.floor(u * t.W)), r = Math.min(t.H - 1, Math.floor(v * t.H));
+    return { t, r, c, v: t.data[r * t.W + c] };
+  }
+  return null;
+}
+function storedEnough() {                                 // a window covers the whole view at its own resolution or finer
+  const x0 = view.cx - view.w / 2, x1 = view.cx + view.w / 2, y0 = view.cy - viewH() / 2, y1 = view.cy + viewH() / 2;
+  return tiles.some(t => x0 >= t.cx - t.w / 2 && x1 <= t.cx + t.w / 2 && y0 >= t.cy - t.h / 2 && y1 <= t.cy + t.h / 2 && view.w / Wc >= 0.999 * t.w / t.W);
+}
+function buildStored() {
+  Sv = new Int32Array(Wc * Hc);
+  for (let j = 0; j < Hc; j++) for (let i = 0; i < Wc; i++) { const [p1, p2] = pAt(i, j); const s = storedAt(p1, p2); Sv[j * Wc + i] = s ? s.v : -3; }
+}
+
+// ================================================================ painting (only reads the stored and live numbers)
+let img = null;
+function valueAt(k) { return D && D[k] !== -2 ? D[k] : Sv[k]; }     // -3: nothing stored, not yet computed
+function paint() {
+  if (!img || img.width !== Wc || img.height !== Hc) img = cx2.createImageData(Wc, Hc);
+  const W = WATCH_STEPS[watchI], px = img.data;
+  for (let k = 0, o = 0; k < Wc * Hc; k++, o += 4) {
+    const v = valueAt(k);
+    if (v >= 0 && v <= W) { px[o] = LUT[3 * v]; px[o + 1] = LUT[3 * v + 1]; px[o + 2] = LUT[3 * v + 2]; }
+    else if (v === -3) { px[o] = 42; px[o + 1] = 40; px[o + 2] = 52; }
+    else { px[o] = 0; px[o + 1] = 0; px[o + 2] = 0; }
+    px[o + 3] = 255;
+  }
+  cx2.putImageData(img, 0, 0); dirty = false;
+}
+function drawBar() {
+  const r = bar.getBoundingClientRect(), dpr = devicePixelRatio || 1; bar.width = Math.round(r.width * dpr); bar.height = Math.round(44 * dpr);
+  const g = bar.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0b0b12'; g.fillRect(0, 0, r.width, 44);
+  const x0 = 10, x1 = r.width - 10, tW = WATCH_STEPS[watchI] * H, xs = t => x0 + (x1 - x0) * posT(t);
+  for (let x = x0; x < x1; x++) {
+    const u = (x - x0) / (x1 - x0), t = 0.3 * Math.pow(958 / 0.3, u), c = colourT(t);
+    g.fillStyle = t <= tW ? `rgb(${c})` : '#2a2834'; g.fillRect(x, 6, 1.5, 14);
+  }
+  g.fillStyle = '#d9cdc4'; g.font = '11px "IBM Plex Mono", monospace'; g.textAlign = 'center';
+  for (const t of [0.3, 1, 3, 10, 30, 96, 300, 958]) { g.fillRect(xs(t), 20, 1, 4); g.fillText(t + ' s', Math.min(x1 - 14, Math.max(x0 + 12, xs(t))), 36); }
+  g.fillStyle = '#e2a2aa'; g.fillRect(xs(tW) - 1, 2, 2, 22);
+}
+
+// ================================================================ overlay: the pinned kick, drawn every frame; text rewritten at most 4 times a second
+function toScreen(p1, p2) { const r = ov.getBoundingClientRect(); return [((p1 - view.cx) / view.w + .5) * r.width, (.5 - (p2 - view.cy) / viewH()) * r.height]; }
+let lastText = 0;
+function frame(now) {
+  if (dirty && Sv) paint();
+  const r = ov.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  if (ov.width !== Math.round(r.width * dpr)) { ov.width = Math.round(r.width * dpr); ov.height = Math.round(r.height * dpr); }
+  ox.setTransform(dpr, 0, 0, dpr, 0, 0); ox.clearRect(0, 0, r.width, r.height);
+  if (pin) {
+    const [x, y] = toScreen(pin.p1, pin.p2);
+    ox.strokeStyle = '#fff'; ox.lineWidth = 1.5; ox.beginPath(); ox.arc(x, y, 7, 0, 2 * Math.PI); ox.stroke();
+    ox.strokeStyle = '#e2a2aa'; ox.beginPath(); ox.moveTo(x - 14, y); ox.lineTo(x - 9, y); ox.moveTo(x + 9, y); ox.lineTo(x + 14, y);
+    ox.moveTo(x, y - 14); ox.lineTo(x, y - 9); ox.moveTo(x, y + 9); ox.lineTo(x, y + 14); ox.stroke();
+  }
+  if (now - lastText > 250) { lastText = now; writeText(); }
+  requestAnimationFrame(frame);
+}
+function pinReport() {
+  if (!pin) return null;
+  const i = Math.floor(((pin.p1 - view.cx) / view.w + .5) * Wc), j = Math.floor((.5 - (pin.p2 - view.cy) / viewH()) * Hc);
+  const inView = i >= 0 && i < Wc && j >= 0 && j < Hc, k = j * Wc + i;
+  const live = inView && D && D[k] !== -2, st = storedAt(pin.p1, pin.p2);
+  let v = live ? D[k] : st ? st.v : null, src;
+  if (live) src = `live, ${gpu ? gpu.name : 'GPU'}, screen pixel (${i}, ${j}) of ${Wc} × ${Hc}`;
+  else if (st) src = `stored 64-bit, window ${st.t.name}, kept kick (row ${st.r}, col ${st.c}) = full grid (${2 * st.r}, ${2 * st.c})`;
+  else src = 'nothing stored here; not computed yet';
+  let rb = '';
+  if (inView && Sv) {                                     // read the drawn pixel back: alpha first, then the colour
+    const d = cx2.getImageData(i, j, 1, 1).data, W = WATCH_STEPS[watchI], val = valueAt(k);
+    const want = val >= 0 && val <= W ? [LUT[3 * val], LUT[3 * val + 1], LUT[3 * val + 2]] : val === -3 ? [42, 40, 52] : [0, 0, 0];
+    rb = d[3] !== 255 ? `pixel read back: alpha ${d[3]}, nothing drawn` :
+      `pixel read back: rgb(${d[0]}, ${d[1]}, ${d[2]}), expected rgb(${want.join(', ')}): ${d[0] === want[0] && d[1] === want[1] && d[2] === want[2] ? 'identical' : 'DIFFERENT'}`;
+  }
+  return { v, src, rb };
+}
+function writeText() {
+  if (pin) {
+    const R = pinReport(), W = WATCH_STEPS[watchI];
+    const tv = R.v == null ? '–' : R.v >= 0 && R.v <= W ? `${(R.v * H).toFixed(4)} s (step ${R.v})` : R.v >= 0 ? `${(R.v * H).toFixed(2)} s, after this watch (black)` : `not apart within ${(W * H).toFixed(1)} s (black)`;
+    $('probe').textContent = `p₁ = ${fmt(pin.p1, 9)} kg m²/s\np₂ = ${fmt(pin.p2, 9)} kg m²/s\nenergy K = ${energy(pin.p1, pin.p2).toFixed(4)} J\n` +
+      `parting time t* = ${tv}\nfrom: ${R.src}\n${R.rb}` + (pin.js ? `\n64-bit JavaScript: ${pin.js}` : '');
+  }
+  const sp = view.w / Wc;
+  $('status').textContent = `view centre (${view.cx.toFixed(9)}, ${view.cy.toFixed(9)})\nwidth ${view.w.toPrecision(6)} kg m²/s, pixel ${sp.toPrecision(3)} kg m²/s` +
+    `\nstored layer: ${storedEnough() ? 'enough for this view' : 'coarser than this view, or missing'}\nlive: ${info.pass}` +
+    (info.rate ? `\n${(info.rate / 1e6).toFixed(2)} million pendulum steps a second (pendulum and twin)` : '') + (info.msg ? '\n' + info.msg : '');
+  const W = WATCH_STEPS[watchI];
+  $('cap').textContent = `p₁ ${(view.cx - view.w / 2).toFixed(6)} … ${(view.cx + view.w / 2).toFixed(6)}  ·  p₂ ${(view.cy - viewH() / 2).toFixed(6)} … ${(view.cy + viewH() / 2).toFixed(6)} kg m²/s  ·  watch ${WATCH_UNITS[watchI]} units = ${(W * H).toFixed(1)} s`;
+}
+
+// ================================================================ WebGPU
+async function initGPU() {
+  if (!navigator.gpu) { $('selftest').textContent = 'WebGPU is not available in this browser: the stored pictures only.'; return; }
+  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+  if (!adapter) { $('selftest').textContent = 'No WebGPU adapter: the stored pictures only.'; return; }
+  const device = await adapter.requestDevice({ requiredLimits: { maxStorageBufferBindingSize: Math.min(adapter.limits.maxStorageBufferBindingSize, 1 << 30), maxBufferSize: Math.min(adapter.limits.maxBufferSize, 1 << 30) } });
+  let name = 'GPU'; try { const ai = adapter.info || (adapter.requestAdapterInfo ? await adapter.requestAdapterInfo() : {}); name = [ai.vendor, ai.architecture, ai.device, ai.description].filter(Boolean).join(' ') || 'GPU'; } catch (e) {}
+  const mStep = device.createShaderModule({ code: UNI + STEP_HEAD + FUNCS + STEP });
+  const mTest = device.createShaderModule({ code: UNI + TEST_HEAD + FUNCS + TEST });
+  for (const [m, nm] of [[mStep, 'step'], [mTest, 'self-test']]) {
+    const ci = await m.getCompilationInfo(); const errs = ci.messages.filter(x => x.type === 'error');
+    if (errs.length) { $('selftest').textContent = `WGSL error in the ${nm} shader: ` + errs.map(e => `line ${e.lineNum}: ${e.message}`).join('\n'); throw new Error('wgsl'); }
+  }
+  gpu = { device, name, pStep: device.createComputePipeline({ layout: 'auto', compute: { module: mStep, entryPoint: 'step' } }),
+          pTest: device.createComputePipeline({ layout: 'auto', compute: { module: mTest, entryPoint: 'selftest' } }) };
+  await selfTest();
+  $('prove').disabled = false;
+}
+async function selfTest() {                               // double-single arithmetic against JavaScript's 64-bit
+  const { device } = gpu, n = 64, X = [], Y = [], hl = x => { const hi = f32(x); return [hi, f32(x - hi)]; };
+  for (let i = 0; i < n; i++) { X.push(i < 48 ? -1000 + 2000 * ((i * 0.618034) % 1) + Math.sqrt(2) * i / 7 : (i - 56) * 0.37 + 1e-3 * Math.E); Y.push(0.7 + 3.3 * ((i * 0.414213) % 1)); }
+  const a = new Float32Array(16 * n);
+  for (let i = 0; i < n; i++) { const [xh, xl] = hl(X[i]), [yh, yl] = hl(Y[i]); a.set([xh, xl, yh, yl], 16 * i); X[i] = xh + xl; Y[i] = yh + yl; }
+  const buf = device.createBuffer({ size: a.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST });
+  device.queue.writeBuffer(buf, 0, a);
+  const rd = device.createBuffer({ size: a.byteLength, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST });
+  const enc = device.createCommandEncoder(), ps = enc.beginComputePass();
+  const ub = device.createBuffer({ size: 32, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }), u = new ArrayBuffer(32); new Float32Array(u)[4] = 1; device.queue.writeBuffer(ub, 0, u);
+  ps.setPipeline(gpu.pTest); ps.setBindGroup(0, device.createBindGroup({ layout: gpu.pTest.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: ub } }, { binding: 1, resource: { buffer: buf } }] }));
+  ps.dispatchWorkgroups(1); ps.end(); enc.copyBufferToBuffer(buf, 0, rd, 0, a.byteLength); device.queue.submit([enc.finish()]);
+  await rd.mapAsync(GPUMapMode.READ); const o = new Float32Array(rd.getMappedRange().slice(0)); rd.unmap();
+  const e = { sin: 0, cos: 0, mul: 0, div: 0, add: 0 };
+  for (let i = 0; i < n; i++) {
+    const b = 16 * i, v = j => o[b + j] + o[b + j + 1];
+    e.sin = Math.max(e.sin, Math.abs(v(4) - Math.sin(X[i]))); e.cos = Math.max(e.cos, Math.abs(v(6) - Math.cos(X[i])));
+    e.mul = Math.max(e.mul, Math.abs(v(8) - X[i] * Y[i]) / Math.abs(X[i] * Y[i])); e.div = Math.max(e.div, Math.abs(v(10) - X[i] / Y[i]) / Math.abs(X[i] / Y[i]));
+    e.add = Math.max(e.add, Math.abs(v(12) - (X[i] + Y[i])) / Math.max(1e-30, Math.abs(X[i] + Y[i])));
+  }
+  const ok = Math.max(e.sin, e.cos) < 1e-12 && Math.max(e.mul, e.div, e.add) < 1e-13;
+  gpu.selftest = { ...e, ok };
+  $('selftest').textContent = `GPU: ${gpu.name}\nDouble-single self-test on 64 numbers up to 1000 rad, against JavaScript's 64-bit:\n` +
+    `largest error  sin ${e.sin.toExponential(1)}, cos ${e.cos.toExponential(1)} (absolute); product ${e.mul.toExponential(1)}, quotient ${e.div.toExponential(1)}, sum ${e.add.toExponential(1)} (relative)\n` +
+    (ok ? 'passed: about 14 digits, as designed' : 'FAILED: this GPU or its compiler does not keep the error terms; live pictures would be wrong, so live computing is switched off');
+  if (!ok) { liveAuto = false; $('live').setAttribute('aria-pressed', 'false'); }
+}
+// Run kicks (P1[n], P2[n]) on the GPU for 'watch' steps; onChunk(T, k0) after every dispatch; returns the step array (-1: not apart).
+async function gpuRun(P1, P2, watch, my, onChunk) {
+  const { device } = gpu, N = P1.length, st = new ArrayBuffer(64 * N), f = new Float32Array(st), iv = new Int32Array(st);
+  for (let n = 0; n < N; n++) {
+    const b = 16 * n, h1 = f32(P1[n]), h2 = f32(P2[n]);
+    f[b + 4] = h1; f[b + 5] = f32(P1[n] - h1); f[b + 6] = h2; f[b + 7] = f32(P2[n] - h2); f[b + 8] = f32(DTH); iv[b + 12] = -1;
+  }
+  const sBuf = device.createBuffer({ size: st.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST });
+  const oBuf = device.createBuffer({ size: 4 * N, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC });
+  const rBuf = device.createBuffer({ size: 4 * N, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST });
+  const uBuf = device.createBuffer({ size: 32, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+  device.queue.writeBuffer(sBuf, 0, st);
+  const bg = device.createBindGroup({ layout: gpu.pStep.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: uBuf } }, { binding: 1, resource: { buffer: sBuf } }, { binding: 2, resource: { buffer: oBuf } }] });
+  let k0 = 0, ns = gpu.ns || 16, T = null;
+  try {
+    while (k0 < watch) {
+      if (my !== null && my !== gen) return null;
+      const u = new ArrayBuffer(32), ui = new Int32Array(u), uf = new Float32Array(u);
+      ui[0] = k0; ui[1] = ns; ui[2] = watch; new Uint32Array(u)[3] = N; uf[4] = 1;
+      device.queue.writeBuffer(uBuf, 0, u);
+      const t0 = performance.now(), enc = device.createCommandEncoder(), ps = enc.beginComputePass();
+      ps.setPipeline(gpu.pStep); ps.setBindGroup(0, bg); ps.dispatchWorkgroups(Math.ceil(N / 64)); ps.end();
+      enc.copyBufferToBuffer(oBuf, 0, rBuf, 0, 4 * N); device.queue.submit([enc.finish()]);
+      await rBuf.mapAsync(GPUMapMode.READ); T = new Int32Array(rBuf.getMappedRange().slice(0)); rBuf.unmap();
+      const dt = performance.now() - t0; let active = 0; for (let n = 0; n < N; n++) if (T[n] < 0) active++;
+      const steps = Math.min(ns, watch - k0); k0 += steps;
+      info.rate = 2 * (active + 1) * steps / (dt / 1000); info.steps += 2 * N * steps;
+      ns = Math.max(4, Math.min(8192, Math.round(ns * Math.min(2, Math.max(0.5, 60 / Math.max(dt, 1)))))); gpu.ns = ns;
+      if (onChunk) onChunk(T, k0);
+      if (active === 0) break;
+      await new Promise(r => setTimeout(r, 0));
+    }
+  } finally { sBuf.destroy(); oBuf.destroy(); uBuf.destroy(); rBuf.destroy(); }
+  return T;
+}
+async function computeView() {
+  if (!gpu || !gpu.selftest || !gpu.selftest.ok) return;
+  const my = ++gen, W = WATCH_STEPS[watchI], N = Wc * Hc;
+  D = new Int32Array(N).fill(-2); liveWatch = W; dirty = true;
+  const covered = new Uint8Array(N), t0 = performance.now(); info.steps = 0;
+  for (const s of [8, 4, 2, 1]) {
+    const idx = []; for (let j = 0; j < Hc; j += s) for (let i = 0; i < Wc; i += s) { const k = j * Wc + i; if (!covered[k]) { covered[k] = 1; idx.push(k); } }
+    const P1 = new Float64Array(idx.length), P2 = new Float64Array(idx.length);
+    idx.forEach((k, n) => { const [a, b] = pAt(k % Wc, Math.floor(k / Wc)); P1[n] = a; P2[n] = b; });
+    const done = new Uint8Array(idx.length);
+    const fill = (k, v) => { const i0 = k % Wc, j0 = Math.floor(k / Wc); for (let j = j0; j < Math.min(Hc, j0 + s); j++) for (let i = i0; i < Math.min(Wc, i0 + s); i++) D[j * Wc + i] = v; };
+    info.pass = `pass ${[8, 4, 2, 1].indexOf(s) + 1} of 4 (every ${s === 1 ? '' : s + 'th '}pixel, ${idx.length.toLocaleString('en')} kicks)`;
+    const T = await gpuRun(P1, P2, W, my, (T, k0) => {
+      let nd = 0; for (let n = 0; n < idx.length; n++) { if (!done[n] && (T[n] >= 0 || k0 >= W)) { done[n] = 1; fill(idx[n], T[n]); } nd += done[n]; }
+      info.pass = `pass ${[8, 4, 2, 1].indexOf(s) + 1} of 4 (every ${s === 1 ? '' : s + 'th '}pixel): ${(100 * k0 / W).toFixed(0)} % of the watch, ${(100 * nd / idx.length).toFixed(1)} % of its kicks settled`;
+      dirty = true;
+    });
+    if (!T) return;
+  }
+  info.pass = `done: ${N.toLocaleString('en')} kicks in ${((performance.now() - t0) / 1000).toFixed(1)} s`; dirty = true;
+}
+let tm = null;
+function viewChanged() {
+  gen++; D = null; buildStored(); dirty = true; info.pass = 'stored layer shown'; info.rate = 0;
+  clearTimeout(tm);
+  if (liveAuto && !storedEnough()) tm = setTimeout(computeView, 450);
+}
+
+// ================================================================ proof: stored, live GPU and 64-bit JavaScript on the same kicks
+async function prove(M = 256) {
+  $('prove').disabled = true; const W = WATCH_STEPS[watchI];
+  const inV = t => !(t.cx + t.w / 2 < view.cx - view.w / 2 || t.cx - t.w / 2 > view.cx + view.w / 2 || t.cy + t.h / 2 < view.cy - viewH() / 2 || t.cy - t.h / 2 > view.cy + viewH() / 2);
+  const t = tiles.find(inV) || tiles[tiles.length - 1];
+  const x0 = Math.max(t.cx - t.w / 2, view.cx - view.w / 2), x1 = Math.min(t.cx + t.w / 2, view.cx + view.w / 2);
+  const y0 = Math.max(t.cy - t.h / 2, view.cy - viewH() / 2), y1 = Math.min(t.cy + t.h / 2, view.cy + viewH() / 2);
+  const c0 = Math.max(0, Math.floor(((x0 - t.cx) / t.w + .5) * t.W)), c1 = Math.min(t.W - 1, Math.floor(((x1 - t.cx) / t.w + .5) * t.W));
+  const r0 = Math.max(0, Math.floor((.5 - (y1 - t.cy) / t.h) * t.H)), r1 = Math.min(t.H - 1, Math.floor((.5 - (y0 - t.cy) / t.h) * t.H));
+  let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const R = [], Cc = [], P1 = new Float64Array(M), P2 = new Float64Array(M), Sd = new Int32Array(M);
+  for (let n = 0; n < M; n++) {
+    const r = r0 + Math.floor(rnd() * (r1 - r0 + 1)), c = c0 + Math.floor(rnd() * (c1 - c0 + 1)); R.push(r); Cc.push(c);
+    P1[n] = t.cx + ((2 * c + .5) / t.full_px[0] - .5) * t.w; P2[n] = t.cy - ((2 * r + .5) / t.full_px[1] - .5) * t.h;
+    const v = t.data[r * t.W + c]; Sd[n] = v >= 0 && v <= W ? v : -1;
+  }
+  $('proveNote').textContent = `window ${t.name}: ${M} kept kicks, watch ${WATCH_UNITS[watchI]} units; GPU running…`;
+  const my = gen; const Tg = await gpuRun(P1, P2, W, null, (T, k0) => { $('proveNote').textContent = `window ${t.name}: GPU ${(100 * k0 / W).toFixed(0)} % of the watch`; });
+  const Tj = new Int32Array(M);
+  for (let n = 0; n < M; n++) { Tj[n] = tstepJS(P1[n], P2[n], W); if (n % 4 === 3) { $('proveNote').textContent = `window ${t.name}: 64-bit JavaScript ${n + 1} of ${M}`; await new Promise(r => setTimeout(r, 0)); } }
+  const cmp = (X, Y) => { let same = 0, ident = 0, both = 0, maxd = 0, maxr = 0;
+    for (let n = 0; n < M; n++) { if ((X[n] >= 0) === (Y[n] >= 0)) same++; if (X[n] === Y[n]) ident++; if (X[n] >= 0 && Y[n] >= 0) { both++; maxd = Math.max(maxd, Math.abs(X[n] - Y[n])); maxr = Math.max(maxr, Math.abs(X[n] - Y[n]) / Y[n]); } }
+    return [same, ident, both, maxd, maxr]; };
+  const rows = [['live GPU (double-single + 32-bit offset) vs stored', cmp(Tg, Sd)], ['64-bit JavaScript vs stored', cmp(Tj, Sd)], ['live GPU vs 64-bit JavaScript', cmp(Tg, Tj)]];
+  const parted = X => (100 * X.filter(v => v >= 0).length / M).toFixed(1) + ' %';
+  $('proveOut').innerHTML = `<table><tr><th>pair (${M} kicks, window ${t.name})</th><th>same verdict</th><th>identical step</th><th>largest step gap</th><th>largest relative gap</th></tr>` +
+    rows.map(([nm, [s, i, b, d, r]]) => `<tr><td>${nm}</td><td>${s} / ${M}</td><td>${i} / ${M}</td><td>${d}</td><td>${r.toExponential(1)}</td></tr>`).join('') +
+    `</table><div class="mono" style="margin-top:6px">parted within the watch: stored ${parted(Sd)}, live GPU ${parted(Tg)}, JavaScript ${parted(Tj)}</div>`;
+  window.LAST_PROOF = { window: t.name, M, watch: W, stored: Array.from(Sd), gpu: Array.from(Tg), js: Array.from(Tj), rows: rows.map(([n, v]) => [n, ...v]) };
+  $('proveNote').textContent = ''; $('prove').disabled = false; return window.LAST_PROOF;
+}
+
+// ================================================================ controls
+function setMode(m) { mode = m; $('mMove').setAttribute('aria-pressed', m === 'move'); $('mProbe').setAttribute('aria-pressed', m === 'probe'); ov.classList.toggle('probe', m === 'probe'); }
+$('mMove').onclick = () => setMode('move'); $('mProbe').onclick = () => setMode('probe');
+function zoom(f, p1 = view.cx, p2 = view.cy) { view = { cx: p1 + (view.cx - p1) * f, cy: p2 + (view.cy - p2) * f, w: view.w * f }; viewChanged(); }
+$('zIn').onclick = () => zoom(0.5); $('zOut').onclick = () => zoom(2);
+$('zPin').onclick = () => { if (pin) { view = { cx: pin.p1, cy: pin.p2, w: view.w / 8 }; viewChanged(); } };
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const t = tiles.find(x => x.name === b.dataset.go); if (t) { view = { cx: t.cx, cy: t.cy, w: t.w }; viewChanged(); } });
+$('watch').onchange = e => { watchI = +e.target.value; drawBar(); dirty = true; if (D && WATCH_STEPS[watchI] > liveWatch) viewChanged(); };
+$('grid').onchange = e => { Wc = +e.target.value; Hc = Wc * 9 / 16; cv.width = Wc; cv.height = Hc; img = null; viewChanged(); };
+$('live').onclick = () => { liveAuto = !liveAuto; $('live').setAttribute('aria-pressed', liveAuto); if (liveAuto) viewChanged(); };
+$('force').onclick = () => computeView(); $('stop').onclick = () => { gen++; info.pass = 'stopped'; };
+$('prove').onclick = () => prove();
+$('pinJS').onclick = async () => { if (!pin) return; const W = WATCH_STEPS[watchI]; pin.js = 'running…'; await new Promise(r => setTimeout(r, 30));
+  const k = tstepJS(pin.p1, pin.p2, W); pin.js = k >= 0 ? `${(k * H).toFixed(4)} s (step ${k})` : `not apart within ${(W * H).toFixed(1)} s`; };
+const evP = e => { const r = ov.getBoundingClientRect(); return [view.cx + ((e.clientX - r.left) / r.width - .5) * view.w, view.cy - ((e.clientY - r.top) / r.height - .5) * viewH()]; };
+let drag = null;
+ov.addEventListener('pointerdown', e => {
+  if (mode === 'probe') { const [p1, p2] = evP(e); pin = { p1, p2 }; $('zPin').disabled = false; $('pinJS').disabled = false; lastText = 0; return; }
+  drag = { x: e.clientX, y: e.clientY, v: { ...view } }; ov.setPointerCapture(e.pointerId); ov.style.cursor = 'grabbing';
+});
+ov.addEventListener('pointermove', e => { if (!drag) return; const r = ov.getBoundingClientRect();
+  view = { ...drag.v, cx: drag.v.cx - (e.clientX - drag.x) / r.width * drag.v.w, cy: drag.v.cy + (e.clientY - drag.y) / r.height * drag.v.w * 9 / 16 };
+  ox.setTransform(1, 0, 0, 1, 0, 0); cv.style.transform = `translate(${e.clientX - drag.x}px, ${e.clientY - drag.y}px)`; });
+ov.addEventListener('pointerup', () => { if (!drag) return; drag = null; cv.style.transform = ''; ov.style.cursor = ''; viewChanged(); });
+ov.addEventListener('wheel', e => { e.preventDefault(); const [p1, p2] = evP(e); zoom(e.deltaY < 0 ? 0.8 : 1.25, p1, p2); }, { passive: false });
+addEventListener('resize', drawBar);
+
+// ================================================================ start
+window.LIVE = { prove, computeView, tstepJS, pinReport, get view() { return view; }, set view(v) { view = { ...v }; viewChanged(); },
+  setPin: (p1, p2) => { pin = { p1, p2 }; $('zPin').disabled = false; $('pinJS').disabled = false; }, get gpu() { return gpu; }, get info() { return info; },
+  get D() { return D; }, get Sv() { return Sv; }, setWatch: i => { $('watch').value = i; $('watch').onchange({ target: $('watch') }); },
+  setGrid: w => { $('grid').value = w; $('grid').onchange({ target: $('grid') }); }, ready: null };
+LIVE.ready = (async () => {
+  cv.width = Wc; cv.height = Hc; drawBar();
+  await loadTiles(); viewChanged(); requestAnimationFrame(frame);
+  try { await initGPU(); } catch (e) { if (!$('selftest').textContent.startsWith('WGSL')) $('selftest').textContent = 'WebGPU failed: ' + e.message; }
+  return true;
+})();
+</script>
+</body>
+</html>
