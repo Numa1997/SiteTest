@@ -1,0 +1,108 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/films/",
+ "note": "Film 'The fixed dome' (tools/fig13/gift/dome.html, 78 s, rendered on Kaggle CPU, fig-13-films-dome v1, 5 Dec 2026): p1^2 vs p2^2; momenta on axes rebuilt at every instant so motion energy = X^2 + Y^2; the energy dome X^2 + Y^2 + Z^2 = E with Z = sqrt(height energy). Checks passed: energy drift 9.1e-6 J; every point on the dome to 9.1e-6 J; R a rotation to 3e-16; spin/fold axes at theta = 0 to 4e-16; dome covered in 60 s: calm 2.8 %, wild 69.1 % of 288 equal patches. Not judged by Numa; not on the site.",
+ "total_bytes": 11985758,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/fig13-fixed-dome.mp4",
+   "file": "fixed-dome/fig13-fixed-dome.mp4",
+   "size": 10182796,
+   "sha256": "feb5e376f1a9b25ccd251e455a593c0fc4d2bbe8dd5b271eca4d26574bb510c5",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/fig13-fixed-dome.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/checks.json",
+   "file": "fixed-dome/checks.json",
+   "size": 1964,
+   "sha256": "dcf42a199585c10f55a95bae8e81064468b282359a507808e177fd3411382522",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/checks.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/progress.log",
+   "file": "fixed-dome/progress.log",
+   "size": 2211,
+   "sha256": "ffb5693972c889ed2141b91b5d58a114f2343323e24f87ba814daada1e61c9bc",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/stills/f00200.png",
+   "file": "fixed-dome/stills/f00200.png",
+   "size": 86420,
+   "sha256": "e3c69726c4e06eca8645c6d186db9bfc26e0142d2e265b9830a0bfbd00c4dfe6",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f00200.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/stills/f00450.png",
+   "file": "fixed-dome/stills/f00450.png",
+   "size": 94301,
+   "sha256": "860e21691a8c24df8cda3bac908339afc03f09258f3adeefdb56b29400fdfe58",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f00450.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/stills/f00700.png",
+   "file": "fixed-dome/stills/f00700.png",
+   "size": 109580,
+   "sha256": "90c29824541db89ac5c6d534e3f67d9138a68e3f294bcdda3b6fd06de358759a",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f00700.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/stills/f00900.png",
+   "file": "fixed-dome/stills/f00900.png",
+   "size": 108971,
+   "sha256": "11ed28986449da6a14cacf42426854c53f677362300ce2a29d508ef1e576bbb3",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f00900.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/stills/f01150.png",
+   "file": "fixed-dome/stills/f01150.png",
+   "size": 145125,
+   "sha256": "9bdcf7c1d923e09f4db963d3054cb796675569c8a3471b800af8b551999f0bbb",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f01150.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/stills/f01400.png",
+   "file": "fixed-dome/stills/f01400.png",
+   "size": 139158,
+   "sha256": "d6cc27f4c7524224b6890ee840699d5d4ed9dc24f697595c93fa1d86710b882a",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f01400.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/stills/f01650.png",
+   "file": "fixed-dome/stills/f01650.png",
+   "size": 176408,
+   "sha256": "420fa2dc2e4c8243619af3494a72f29ad5a1be12c1702a4355dff946c62394b8",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f01650.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/stills/f01900.png",
+   "file": "fixed-dome/stills/f01900.png",
+   "size": 235624,
+   "sha256": "100a80bfe2b9b2aa7e40cc54912099d2e571fab98f3fd5b2f65d27c7e61ac8d4",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f01900.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/stills/f02150.png",
+   "file": "fixed-dome/stills/f02150.png",
+   "size": 234400,
+   "sha256": "75eca89a5e24de0cd28f7a62944b5e33a2399a3946f09ace66a06d8aa44cf464",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f02150.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/stills/f02350.png",
+   "file": "fixed-dome/stills/f02350.png",
+   "size": 234400,
+   "sha256": "75eca89a5e24de0cd28f7a62944b5e33a2399a3946f09ace66a06d8aa44cf464",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f02350.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/fixed-dome/stills/f02550.png",
+   "file": "fixed-dome/stills/f02550.png",
+   "size": 234400,
+   "sha256": "75eca89a5e24de0cd28f7a62944b5e33a2399a3946f09ace66a06d8aa44cf464",
+   "url": "/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f02550.png"
+  }
+ ]
+}

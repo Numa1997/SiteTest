@@ -83,6 +83,12 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 
 - 13:30 z1 downloaded, checked, painted (full window and most mixed block, every start read back), stored in R2 (`runs/r2/kaggle-z1.json`), sent to Numa.
 
+- 14:38 Film "The fixed dome" (`tools/fig13/gift/dome.html`) rendered on Kaggle CPU (`fig-13-films-dome` v1), all checks pass, sent to Numa,
+  stored in R2 (`runs/r2/films-fixed-dome.json`). Numa's question: a plane where the momenta move without the ellipse moving. Answer: axes
+  X, Y = R S(θ) p (S = symmetric root of M(θ)⁻¹/2, R fixed so they are spin/fold at θ = 0) make motion energy X² + Y²; with Z = √V the point
+  rides on the fixed dome X² + Y² + Z² = E; the rim is the kick ring. Dome covered in 60 s: calm 2.8 %, wild 69.1 %.
+  Known defects: in scene 1 the axis label p₂² overlaps the panel title.
+
 ## Running
 - z2 on Kaggle (`fig-13-fractal-tail` v7), launched 14:23:40 Berlin: zoom 2, 5.9 million starts, worst case about 2 h 10 min.
 - Films on Kaggle CPU: `fig-13-films` v2, `fig-13-films-ellipse` v1 (both launched 13:02 Berlin).

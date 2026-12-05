@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-805 items in 47 indexes.
+817 items in 48 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -482,6 +482,23 @@ Two films rendered on Kaggle CPU (5 Dec 2026, notebooks fig-13-films v4 and fig-
 - [two-crowds/stills/f02700.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02700.png) · 0.29 MB
 - [two-crowds/stills/f02900.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02900.png) · 0.29 MB
 - [two-crowds/stills/f03000.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f03000.png) · 0.29 MB
+
+## runs/r2/films-fixed-dome.json (12)
+
+Film 'The fixed dome' (tools/fig13/gift/dome.html, 78 s, rendered on Kaggle CPU, fig-13-films-dome v1, 5 Dec 2026): p1^2 vs p2^2; momenta on axes rebuilt at every instant so motion energy = X^2 + Y^2; the energy dome X^2 + Y^2 + Z^2 = E with Z = sqrt(height energy). Checks passed: energy drift 9.1e-6 J; every point on the dome to 9.1e-6 J; R a rotation to 3e-16; spin/fold axes at theta = 0 to 4e-16; dome covered in 60 s: calm 2.8 %, wild 69.1 % of 288 equal patches. Not judged by Numa; not on the site.
+
+- [fixed-dome/fig13-fixed-dome.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/fig13-fixed-dome.mp4) · 10.18 MB
+- [fixed-dome/stills/f00200.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f00200.png) · 0.09 MB
+- [fixed-dome/stills/f00450.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f00450.png) · 0.09 MB
+- [fixed-dome/stills/f00700.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f00700.png) · 0.11 MB
+- [fixed-dome/stills/f00900.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f00900.png) · 0.11 MB
+- [fixed-dome/stills/f01150.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f01150.png) · 0.15 MB
+- [fixed-dome/stills/f01400.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f01400.png) · 0.14 MB
+- [fixed-dome/stills/f01650.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f01650.png) · 0.18 MB
+- [fixed-dome/stills/f01900.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f01900.png) · 0.24 MB
+- [fixed-dome/stills/f02150.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f02150.png) · 0.23 MB
+- [fixed-dome/stills/f02350.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f02350.png) · 0.23 MB
+- [fixed-dome/stills/f02550.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f02550.png) · 0.23 MB
 
 ## runs/r2/kaggle-r1-3d.json (10)
 
