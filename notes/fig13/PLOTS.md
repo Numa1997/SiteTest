@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-817 items in 48 indexes.
+822 items in 49 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -450,6 +450,16 @@ Film 'One pendulum, many shapes' (tools/fig13/gift/fractal-shapes.html, explaine
 - [fig13-one-pendulum-many-shapes.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-shapes/fig13-one-pendulum-many-shapes.mp4) · 46.19 MB
 - [sheet_1.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-shapes/sheet_1.jpg) · 0.25 MB
 - [sheet_2.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-shapes/sheet_2.jpg) · 0.31 MB
+
+## runs/r2/film-strobe.json (5)
+
+Film 'The strobe' (tools/fig13/gift/fractal-strobe.html, 127 s, 1080x1920, 60 fps): what a Poincare section is, the leaf at 91.06 J, the kick map as the middle line of a book of leaves; assets from film_strobe_data.py; all checks pass
+
+- [assets/eye.webp](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-strobe/assets/eye.webp) · 1.07 MB
+- [assets/leaf.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-strobe/assets/leaf.png) · 2.24 MB
+- [fig13-the-strobe.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-strobe/fig13-the-strobe.mp4) · 21.05 MB
+- [sheet_1.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-strobe/sheet_1.jpg) · 0.16 MB
+- [sheet_2.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-strobe/sheet_2.jpg) · 0.27 MB
 
 ## runs/r2/films-crowds-ellipse.json (27)
 
