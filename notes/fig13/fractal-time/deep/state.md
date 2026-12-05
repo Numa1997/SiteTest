@@ -270,3 +270,16 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
 - Before any workflow or multi-agent fan-out: show Numa the whole plan (each agent's task, how many agents, what they write, rough cost)
   and wait for his yes. A second workflow ("fig13-big-space", 10 agents) was refused by the session's auto-mode permission check
   ("Destructive or Unwanted Actions") while the first plot workflow (wf_840a7216-291, 12 agents) was still running.
+
+## Live browser computation of the parting-time map (5 December 2026, Numa: "in-live browser computation ... hybrid ... shall not be rolled out")
+- Aim: a local prototype page (not on the site, not on main) that shows the stored 64-bit pictures and computes finer windows live on the
+  reader's GPU (WebGPU), progressively, with an on-page proof against the stored values. File: tools/fig13/gift/fractal-live.html (planned).
+- Problem: WebGPU has only 32-bit floats. Tests in notes/fig13/live/ (numba on the CPU, 2,000 random pixels each, results in the .json beside):
+  - plain 32-bit RK4: 51 % same verdict on the eye at 100 units (88 % parted against 40 %). Useless.
+  - 64-bit state, 32-bit forces: 71 %. Useless.
+  - "delta" method: the twin carried as delta = twin - main, its forces f(s+delta) - f(s) written without subtracting nearly equal numbers
+    (sin(x+d) - sin x = 2 cos(x+d/2) sin(d/2), telescoped quotients and products). Eye at 100 units: 100 % same verdict, 87.6 % identical step.
+    Border window 3 (1/64 wide) at 300 units: main forces 32-bit 96.1 %; main forces 64-bit and delta 32-bit 99.65 %; both 64-bit 100 %
+    identical (the delta form itself is exact).
+  - Decision: main motion in double-single (float32 pairs, about 14 digits, own sine and cosine), delta in plain float32.
+- WebGPU works in headless Chromium here with --enable-unsafe-webgpu on a localhost page (adapter swiftshader).
