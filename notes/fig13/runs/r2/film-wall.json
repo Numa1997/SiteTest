@@ -1,0 +1,66 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/film-wall/",
+ "note": "Film 'The wall and the floor' (tools/fig13/gift/fractal-wall.html, 99.5 s, 60 fps) and the still figure 'How the kick map sits in the book of leaves' (wall_figure.py), with the assets from wall_data.py",
+ "total_bytes": 41265607,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/film-wall/fig13-the-wall-and-the-floor.mp4",
+   "file": "fig13-the-wall-and-the-floor.mp4",
+   "size": 32787410,
+   "sha256": "05fef772e1b62289d1edde16af98b620ea1f674107a1f8f868e642def94e95e8",
+   "url": "/r2/data/fig13/fractal-time/runs/film-wall/fig13-the-wall-and-the-floor.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-wall/relation.png",
+   "file": "relation.png",
+   "size": 1401029,
+   "sha256": "efbd59052447be53b987d4ae2005f6d5e041d4b4430b0987a484310934b3decc",
+   "url": "/r2/data/fig13/fractal-time/runs/film-wall/relation.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-wall/relation3d.png",
+   "file": "relation3d.png",
+   "size": 280332,
+   "sha256": "d27c42bba0079a2eb505c7585827bc598a39344c800fea73aefd5b465ff0b0e3",
+   "url": "/r2/data/fig13/fractal-time/runs/film-wall/relation3d.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-wall/assets/wall.png",
+   "file": "assets/wall.png",
+   "size": 484019,
+   "sha256": "462cd59e235e5de3a61653158fef631354e9c07e27cd790deba38ff636090f46",
+   "url": "/r2/data/fig13/fractal-time/runs/film-wall/assets/wall.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-wall/assets/points.bin",
+   "file": "assets/points.bin",
+   "size": 2994780,
+   "sha256": "fcf7ab58d3f6dd41184bc61476bbce3f3e1cd553dcb126aa7e9accdd2d4a5d8c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-wall/assets/points.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-wall/assets/data.json",
+   "file": "assets/data.json",
+   "size": 9473,
+   "sha256": "912c90aee21ceb51d1c1e39e74ce9528615a3fb345774299da22ff47b89b7516",
+   "url": "/r2/data/fig13/fractal-time/runs/film-wall/assets/data.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-wall/assets/eye.webp",
+   "file": "assets/eye.webp",
+   "size": 1069186,
+   "sha256": "8ca3d635061f5c39f5cc43e3fe36c23c97583248d1ec1b6dcef60facba9764b7",
+   "url": "/r2/data/fig13/fractal-time/runs/film-wall/assets/eye.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-wall/assets/leaf.png",
+   "file": "assets/leaf.png",
+   "size": 2239378,
+   "sha256": "56bd145d04429a988be40ca0341db7aacd956637929683a5b41f01a76e323b6c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-wall/assets/leaf.png"
+  }
+ ]
+}

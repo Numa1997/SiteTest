@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-824 items in 50 indexes.
+830 items in 51 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -460,6 +460,17 @@ Film 'The strobe' (tools/fig13/gift/fractal-strobe.html, 127 s, 1080x1920, 60 fp
 - [fig13-the-strobe.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-strobe/fig13-the-strobe.mp4) · 21.05 MB
 - [sheet_1.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-strobe/sheet_1.jpg) · 0.16 MB
 - [sheet_2.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-strobe/sheet_2.jpg) · 0.27 MB
+
+## runs/r2/film-wall.json (6)
+
+Film 'The wall and the floor' (tools/fig13/gift/fractal-wall.html, 99.5 s, 60 fps) and the still figure 'How the kick map sits in the book of leaves' (wall_figure.py), with the assets from wall_data.py
+
+- [assets/eye.webp](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-wall/assets/eye.webp) · 1.07 MB
+- [assets/leaf.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-wall/assets/leaf.png) · 2.24 MB
+- [assets/wall.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-wall/assets/wall.png) · 0.48 MB
+- [fig13-the-wall-and-the-floor.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-wall/fig13-the-wall-and-the-floor.mp4) · 32.79 MB
+- [relation.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-wall/relation.png) · 1.40 MB
+- [relation3d.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-wall/relation3d.png) · 0.28 MB
 
 ## runs/r2/films-crowds-ellipse.json (27)
 
