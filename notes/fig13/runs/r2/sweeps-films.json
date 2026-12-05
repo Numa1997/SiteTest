@@ -1,0 +1,17 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/sweeps-films/",
+ "note": "Smooth sweep films (tools/fig13/sweep_film.py): 60 fps, smootherstep easing (manimlib smooth), cross-fade between computed shapes in linear light, red variant of the fixed scale; watch 31.9 s",
+ "total_bytes": 56455685,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-films/lam48-kick-smooth.mp4",
+   "file": "lam48-kick-smooth.mp4",
+   "size": 56455685,
+   "sha256": "adfbf3639ad0bff21ec66b070a369db3a3da4f43096a1e0338620377eee8659f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-films/lam48-kick-smooth.mp4"
+  }
+ ]
+}

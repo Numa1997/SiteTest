@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-531 items in 34 indexes.
+532 items in 35 indexes.
 
 
 ## fractal-time/cpu-run-2dec/r2-index.json (1)
@@ -419,6 +419,12 @@ Every remaining picture, film and page of the 2-5 December fractal-time session 
 - [swtest/out3d/lam48_kick_stack-turn.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out3d/lam48_kick_stack-turn.mp4) · 5.82 MB
 - [swtest/out3d/lam48_kick_stack.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out3d/lam48_kick_stack.png) · 0.37 MB
 - [wgpu/index.html](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/wgpu/index.html) · 0.00 MB
+
+## runs/r2/sweeps-films.json (1)
+
+Smooth sweep films (tools/fig13/sweep_film.py): 60 fps, smootherstep easing (manimlib smooth), cross-fade between computed shapes in linear light, red variant of the fixed scale; watch 31.9 s
+
+- [lam48-kick-smooth.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/sweeps-films/lam48-kick-smooth.mp4) · 56.46 MB
 
 ## runs/r2/sweeps-pictures.json (206)
 
