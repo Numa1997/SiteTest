@@ -17,6 +17,8 @@ from matplotlib import font_manager as fm
 from matplotlib.colors import ListedColormap, LogNorm, BoundaryNorm
 from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
+import matplotlib.patheffects as pe
+HALO = [pe.Stroke(linewidth=4.0, foreground='#14171f'), pe.Normal()]
 
 REPO = '/home/user/SiteTest'
 SCR = '/tmp/claude-0/-home-user-SiteTest/2a9bceac-491c-530e-9668-74fe2402bb3b/scratchpad'
@@ -197,15 +199,17 @@ shareN = {k: float((NFe == k).mean()) for k in range(4)}; parN = {k: float(Pe[NF
 axL = map_axes(fig, [0.05, 0.30, 0.43, 0.56])
 axL.imshow(NF, extent=EXT, cmap=cmap4, norm=norm4, interpolation='nearest', origin='upper')
 blue_outline(axL, color='#ff4f9a', lw=0.45)
-ellipses(axL, [(9.8, '#ffffff', ':')], lw=1.2)
+_cs = axL.contour(np.linspace(-P1H, P1H, 1601), np.linspace(-P2H, P2H, 901), KK(*np.meshgrid(np.linspace(-P1H, P1H, 1601), np.linspace(-P2H, P2H, 901))), levels=[9.8, 29.4], colors='#ffffff', linewidths=1.6, linestyles=[':', '--'])
+plt.setp(_cs.collections if hasattr(_cs, 'collections') else [_cs], path_effects=HALO)
 axL.add_patch(plt.Rectangle((Z[0], Z[2]), Z[1] - Z[0], Z[3] - Z[2], fill=False, ec='#7fd6ff', lw=2.2))
-axL.text(Z[1], Z[3] + 0.25, 'close-up →', color='#7fd6ff', fontsize=14, ha='right', va='bottom')
+axL.text(Z[1], Z[2] - 0.2, 'close-up (right) ↑', color='#7fd6ff', fontsize=14, ha='right', va='top', bbox=dict(facecolor=BG, alpha=0.85, lw=0, pad=2))
 axL.set_title('whole eye window', fontsize=16, color='#f2f2f2')
 axR = fig.add_axes([0.53, 0.30, 0.43, 0.56])
 axR.imshow(NF[j0:j1, i0:i1], extent=zext, cmap=cmap4, norm=norm4, interpolation='nearest', origin='upper')
 blue_outline(axR, PARTED[J0:J1, I0:I1].astype(float), ext=[p1e[I0] - 0.00375, p1e[I1 - 1] + 0.00375, p2e[J1 - 1] - 0.00375, p2e[J0] + 0.00375], color='#ff4f9a', lw=0.6)
 g1 = np.linspace(Z[0], Z[1], 800); g2 = np.linspace(Z[2], Z[3], 450); G1, G2 = np.meshgrid(g1, g2)
-axR.contour(g1, g2, KK(G1, G2), levels=[9.8, 29.4], colors=['#ffffff'], linewidths=1.6, linestyles=[':', '--'])
+_cs = axR.contour(g1, g2, KK(G1, G2), levels=[9.8, 29.4], colors=['#ffffff'], linewidths=2.0, linestyles=[':', '--'])
+plt.setp(_cs.collections if hasattr(_cs, 'collections') else [_cs], path_effects=HALO)
 axR.set_xlim(Z[0], Z[1]); axR.set_ylim(Z[2], Z[3]); axR.set_aspect('equal')
 axR.set_xlabel('kick to the upper rod  p₁  (kg m²/s)'); axR.set_ylabel('p₂  (kg m²/s)')
 for sp in axR.spines.values(): sp.set_edgecolor('#7fd6ff'); sp.set_linewidth(2)
@@ -213,12 +217,12 @@ axR.set_title(f'close-up p₁ {Z[0]:g} … {Z[1]:g}, p₂ {Z[2]:g} … {Z[3]:g}:
 lab = ['0 flips', '1 flip', '2 flips', '3 or more flips']
 hand = [Patch(facecolor=NC[k], edgecolor='#888', label=f'{lab[k]}:  {100 * shareN[k]:.2f} % of kicks, {100 * parN[k]:.1f} % of them parted') for k in range(4)]
 hand += [Line2D([], [], color='#ff4f9a', lw=1.6, label='outline of the blue region (parted within 95.83 s)'),
-         Line2D([], [], color='white', lw=1.6, ls=':', label='K = 9.8 J (2U₂): lower rod can pass the top'),
-         Line2D([], [], color='white', lw=1.6, ls='--', label='K = 29.4 J (2U₁): upper rod can pass the top')]
+         Line2D([], [], color='white', lw=1.6, ls=':', path_effects=HALO, label='K = 9.8 J (2U₂): lower rod can pass the top'),
+         Line2D([], [], color='white', lw=1.6, ls='--', path_effects=HALO, label='K = 29.4 J (2U₁): upper rod can pass the top')]
 fig.legend(handles=hand, loc='upper left', bbox_to_anchor=(0.05, 0.20), ncol=2, frameon=False, labelspacing=0.9, fontsize=14, columnspacing=3,
            title='times either rod passed straight up within 30 s (the store keeps the first 3, so 3 means 3 or more)', title_fontsize=15)
 fig.text(0.05, 0.955, 'How many times a rod goes over the top in the first 30 s', **TITLE)
-fig.text(0.05, 0.915, 'Almost every kick above 9.8 J flips three or more times. Kicks that flip only once or twice (blue and amber) live on the rim of the pupil, '
+fig.text(0.05, 0.915, f'Of the kicks above 9.8 J, {100 * (NFe[Kef >= 9.8] >= 3).mean():.1f} % flip three or more times. Kicks that flip only once or twice (blue and amber) live on the rim of the pupil, '
          'and nearly all of them part.', **NOTE)
 fig.savefig(os.path.join(OUT, 'D2_flip_count_map.png')); plt.close(fig)
 
@@ -308,7 +312,7 @@ a1.legend(loc='upper left', bbox_to_anchor=(1.02, 1.0), frameon=False, title='fi
 a2.set_xscale('log'); a2.set_xlabel('time of the first flip (s, log scale)'); a2.set_ylabel('kicks per decade\n(share of the class)'); a2.grid(True)
 plt.setp(a1.get_xticklabels(), visible=False)
 for a in (a1, a2): a.set_xlim(0.04, 30); a.set_xticks([0.04, 0.1, 0.3, 1, 3, 10, 30]); a.set_xticklabels(['0.04', '0.1', '0.3', '1', '3', '10', '30'])
-fig.text(0.07, 0.955, 'A late first flip means chaos; an early one does not', **TITLE)
+fig.text(0.07, 0.955, 'A late first flip almost always means chaos; an early one says little', **TITLE)
 fig.text(0.07, 0.93, 'Top: share of kicks whose twin parted within 95.83 s, in 40 bins of the time of the first flip (bins with ≥ 200 eye pixels). '
          'Bottom: how the first-flip times spread within each class.\n'
          'Each backward curve (thin, dashed) lies on its forward mirror (thick): kick −p is the mirror motion of kick p.', **NOTE, va='top')
@@ -376,7 +380,7 @@ feats = [('kick energy K (40 bins)', Kbin),
          ('kick direction φ (36 bins of 10°)', PHbin),
          ('first flip (5 classes)', C1e),
          ('number of flips in 30 s (0–3)', NFe),
-         ('time of the first flip (31 bins)', tbin),
+         ('time of the first flip (31 bins + none)', tbin),
          ('first three flips (itinerary word)', WORD),
          ('a rod reverses (yes / no)', REVe.astype(np.int64)),
          ('itinerary type (4 kinds, D11)', TYPEe),
@@ -452,14 +456,14 @@ words, cnt = np.unique(WORD, return_counts=True)
 o = np.argsort(cnt)[::-1][:16]
 SYM = ['·', 'U+', 'U−', 'L+', 'L−']
 def wrev(w): return bool(reversal(np.array([[w // 25, (w // 5) % 5, w % 5]]))[0])
-def wname(w): a, b, c = w // 25, (w // 5) % 5, w % 5; return (' → '.join(SYM[x] for x in (a, b, c) if x) or 'no flip') + ('  ↺' if wrev(w) else '')
+def wname(w): a, b, c = w // 25, (w // 5) % 5, w % 5; return (' → '.join(SYM[x] for x in (a, b, c) if x) or 'no flip') + ('  (reverses)' if wrev(w) else '')
 fig = plt.figure(figsize=(24, 13.5), dpi=100)
 ax = fig.add_axes([0.16, 0.10, 0.40, 0.76]); ax2 = fig.add_axes([0.60, 0.10, 0.30, 0.76], sharey=ax)
 yy = np.arange(len(o))[::-1]; wl = []
 for y_, i in zip(yy, o):
     w = words[i]; g = WORD == w; sh = cnt[i] / N; pr = Pe[g].mean(); wl.append(dict(word=wname(w), share=float(sh), parted=float(pr)))
     ax.barh(y_, 100 * sh, color=COLS[w // 25], height=0.72); ax.text(100 * sh + 0.2, y_, f'{100 * sh:.1f} %', va='center', fontsize=13)
-    ax2.barh(y_, 100 * pr, color=plt.get_cmap('magma')(0.15 + 0.8 * pr), height=0.72); ax2.text(100 * pr + 1, y_, f'{100 * pr:.0f} %', va='center', fontsize=13)
+    ax2.barh(y_, 100 * pr, color=plt.get_cmap('magma')(0.15 + 0.8 * pr), height=0.72); ax2.text(100 * pr + 1, y_, f'{100 * pr:.1f} %', va='center', fontsize=13)
 ax.set_yticks(yy); ax.set_yticklabels([wname(words[i]) for i in o], fontsize=15)
 ax.set_xlabel('share of all kicks (%)'); ax.grid(axis='x')
 ax2.axvline(100 * res['share_parted'], color='#7fd6ff', ls='--', lw=1.4); ax2.text(100 * res['share_parted'] + 0.5, len(o) - 0.3, f'all kicks {100 * res["share_parted"]:.1f} %', color='#7fd6ff', fontsize=12.5)
@@ -467,8 +471,8 @@ ax2.set_xlim(0, 105); ax2.set_xlabel('share whose twin parted within 95.83 s (%)
 fig.text(0.04, 0.955, 'The sixteen commonest itineraries and how often each ends in chaos', **TITLE)
 fig.text(0.04, 0.93, 'Itinerary = the first three flips within 30 s, in order. U = upper rod, L = lower rod; + forward (angle grows through +180°), − backward. '
          'Bar colour on the left = first flip, as in D1.\n'
-         '↺ = a rod passes the top one way and then the other way.', **NOTE, va='top')
-fig.text(0.04, 0.015, f'These 16 words cover {100 * cnt[o].sum() / N:.1f} % of all kicks; {len(words)} distinct words occur. A word with fewer than three symbols: the rods flipped fewer times in 30 s.', **NOTE)
+         '(reverses) = a rod passes the top one way and then the other way. Right-hand bar colour repeats its length (magma, dark = calm, pale = parted).', **NOTE, va='top')
+fig.text(0.04, 0.015, f'These 16 words cover {100 * cnt[o].sum() / N:.1f} % of all kicks; {len(words)} distinct words occur. A word with fewer than three symbols: the rods flipped fewer times in 30 s.\nMirror words (kick −p) have equal shares; L+ → L− → L− (1.7 %) ties with row 16 and is left out.', **NOTE)
 fig.savefig(os.path.join(OUT, 'D9_commonest_itineraries.png')); plt.close(fig)
 res['D9_top_words'] = wl; res['D9_distinct_words'] = int(len(words))
 
@@ -482,13 +486,15 @@ ax = fig.add_axes([0.07, 0.10, 0.72, 0.74]); cax = fig.add_axes([0.82, 0.10, 0.0
 cmm2 = plt.get_cmap('magma').copy(); cmm2.set_bad('#4a4f5c')
 im = ax.pcolormesh(kb10, tb10, 100 * S10.T, cmap=cmm2, vmin=0, vmax=100, shading='flat')
 ax.set_xscale('log'); ax.set_yscale('log')
-for kv, s_ in ((29.4, '29.4 J upper rod can pass the top'), (39.2, '39.2 J both rods')):
-    ax.axvline(kv, color='#7fd6ff', lw=1.6, ls='--'); ax.text(kv * 0.97, 0.055, s_, color='#7fd6ff', fontsize=13, rotation=90, va='bottom', ha='right')
+for kv, s_ in ((29.4, '29.4 J (2U₁): upper rod can pass the top'), (39.2, '39.2 J: both rods upright')):
+    ax.axvline(kv, color='#7fd6ff', lw=1.6, ls='--'); ax.text(kv * 1.015, 28, s_, color='#7fd6ff', fontsize=13, rotation=90, va='top', ha='left', bbox=dict(facecolor=BG, alpha=0.85, lw=0, pad=2))
 ax.axvline(KFULL, color='#c0c4cf', lw=1.4, ls=':'); ax.text(KFULL * 1.03, 28, f'{KFULL} J: beyond, the window holds\nonly part of each energy ellipse', color='#d0d3dc', fontsize=12.5, va='top')
 ax.set_xticks([10, 20, 30, 50, 100, 200, 500]); ax.set_xticklabels(['10', '20', '30', '50', '100', '200', '500'])
 ax.set_yticks([0.05, 0.1, 0.3, 1, 3, 10, 30]); ax.set_yticklabels(['0.05', '0.1', '0.3', '1', '3', '10', '30'])
 ax.set_xlabel('kick energy K (J, log scale)'); ax.set_ylabel('time of the first flip (s, log scale)')
 cb = fig.colorbar(im, cax=cax); cb.set_label('share whose twin parted within 95.83 s (%)')
+ax.legend(handles=[Patch(facecolor='#4a4f5c', edgecolor='#8a90a0', label='grey: fewer than 30 eye pixels in the bin (mostly none).\n'
+          'The grey stripes at the upper left are first-flip times that\nalmost no kick has, not calm kicks.')], loc='lower left', framealpha=0.9, facecolor=BG, edgecolor='#6b7080', fontsize=13)
 fig.text(0.07, 0.955, 'Energy and hesitation together: where chaos lives among kicks that flip', **TITLE)
 fig.text(0.07, 0.915, f'Kicks that flip within 30 s ({100 * (T1e >= 0).mean():.1f} %), binned by energy (120 bins from 9.8 J) and time of the first flip (100 bins). '
          'Colour = share parted; grey = fewer than 30 eye pixels in the bin.', **NOTE)

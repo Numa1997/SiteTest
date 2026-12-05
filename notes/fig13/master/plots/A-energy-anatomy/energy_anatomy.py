@@ -157,8 +157,8 @@ ax.set_ylabel('kick energy K (J, log scale), 220 log bins')
 cb = fig.colorbar(im, cax=cax); cb.set_label('share of the stored kicks in the bin whose twin parted within 95.83 s (%)', fontsize=14)
 fig.text(0.06, 0.955, 'How much of each energy-direction cell is chaotic within 95.83 s', **TITLE)
 fig.text(0.06, 0.915, 'Bin = 1° of direction × 1/220 of the log energy range 0.1–720 J. Each bin averages every stored kick of the eye window that falls in it. '
-         f'Grey: fewer than 20 stored kicks (outside the window).\nNo stored kick below 4.24 J parts, so the axis starts at 3 J (below {K_GREY:.1f} J every cell would hold fewer than 20 kicks). '
-         f'Columns ending at the grey end at the window edge; the ±60° rays leave it at {K_EXIT60:.0f} J (+60°) and {K_EXIT120:.0f} J (−60°).', **NOTE)
+         f'Grey: fewer than 20 stored kicks (outside the window).\nNo stored kick below 4.24 J parts, so the axis starts at 3 J (below {K_GREY:.1f} J every cell would hold fewer than 20 kicks).'
+         f'\nColumns ending at the grey end at the window edge; the ±60° rays leave it at {K_EXIT60:.0f} J (+60°) and {K_EXIT120:.0f} J (−60°).', **NOTE)
 fig.savefig(os.path.join(OUT, 'A1b_share_parted_on_energy_direction.png')); plt.close(fig)
 
 # ======================= A2: share parted and median t* against K =======================
@@ -299,7 +299,7 @@ def fingers(row, level=0.20):
     return out
 res['A4']['fingers_below_9p8J'] = []
 for b in range(NB4):
-    if kb4[b + 1] > K_LO2 * 1.04: break
+    if kb4[b + 1] > K_LO2: break
     fl = fingers(S4[b]); res['A4']['fingers_below_9p8J'].append(dict(K=round(float(kc4[b]), 2), fingers=fl))
     for f in fl:
         y = math.log10(kc4[b]); a.plot([f['lo'], f['hi']], [y, y], color='#00e5ff', lw=1.6); a.plot(f['centre'], y, 'o', ms=6, mfc='#00e5ff', mec='k')
@@ -372,7 +372,7 @@ for lo, hi, lab, c in BANDS:
     m = (Kf >= lo) & (Kf < hi); ts = np.sort(Tf[m & (Tf >= 0)]); n = m.sum()
     surv = 1 - np.searchsorted(ts, tt, 'right') / n
     a.plot(tt, 100 * surv, color=c, lw=2.6, label=lab)
-    off = {0.0: 2.0, K_LO2: -2.2, K_UP: 1.6, K_BOTH: 2.0}[lo]
+    off = {0.0: 4.5, K_LO2: -2.2, K_UP: 1.6, K_BOTH: 2.0}[lo]
     a.text(W * 0.96, 100 * surv[-1] + off, f'{100 * surv[-1]:.1f} % at 95.83 s', color=c, fontsize=13, ha='right', va='bottom' if off > 0 else 'top')
     res['A6'][lab.split('  ')[0]] = {f'{x:g}s': float(1 - np.searchsorted(ts, x, 'right') / n) for x in (1, 3, 10, 30, W)}
 a.set_xscale('log'); a.set_ylim(0, 101); a.set_xlim(0.3, W); a.grid(True, which='both', alpha=0.5)
@@ -403,7 +403,10 @@ def runs(row):
             e = k
             while e + 1 < len(on) and on[e + 1]: e += 1
             w = row[k:e + 1]; f = fc7[k:e + 1]
-            closed = (k > 0 and not np.isnan(row[k - 1])) and (e < len(on) - 1 and not np.isnan(row[e + 1]))
+            # closed = the two raw bins beyond each end are covered (>= 150 kicks): a run that touches the window edge is cut by it, not by the data
+            # runs that reach the ends of the 30-150 deg range are wide chaotic regions cut by the plot range: skipped
+            if k == 0 or e == len(on) - 1: k = e + 1; continue
+            closed = not np.isnan(row[max(k - 2, 0):k]).any() and not np.isnan(row[e + 1:e + 3]).any()
             out.append(dict(lo=float(f[0] - .25), hi=float(f[-1] + .25), centre=float(np.nansum(f * w) / np.nansum(w)), closed=bool(closed)))
             k = e + 1
         else: k += 1
@@ -418,65 +421,82 @@ def dark_wedge(row):
     while b < len(sm) - 1 and sm[b + 1] < 0.5 and not np.isnan(row[b + 1]): b += 1
     return dict(lo=float(fc7[a] - .25), hi=float(fc7[b] + .25), closed=bool(a > 0 and b < len(sm) - 1 and not np.isnan(row[a - 1]) and not np.isnan(row[b + 1])))
 rows7 = [dict(K=float(kc7[b]), runs=runs(S7[b]), wedge=dark_wedge(S7[b])) for b in range(NB7)]
-def nearest(rr, ref):
-    c = [x for x in rr['runs'] if x['closed']]
+def nearest(rr, ref, tol=10.0):
+    # the closed column whose centre lies within tol degrees of ref (the streak direction), else None
+    c = [x for x in rr['runs'] if x['closed'] and abs(x['centre'] - ref) <= tol]
     return min(c, key=lambda x: abs(x['centre'] - ref)) if c else None
+def cut(rr, ref):
+    # a column cut by the window edge that overlaps the span where the streak sits when measured whole (59-67 deg, or 113-121 deg)
+    lo, hi = (59, 67) if ref == 60 else (113, 121)
+    return any((not x['closed']) and x['hi'] >= lo and x['lo'] <= hi for x in rr['runs'])
 def summ(ref, klo, khi):
     c = [nearest(r, ref) for r in rows7 if klo <= r['K'] < khi]; c = [x for x in c if x]
     if not c: return None
     cen = np.array([x['centre'] for x in c]); wid = np.array([x['hi'] - x['lo'] for x in c])
-    return dict(shells=len(c), centre_mean=float(cen.mean()), centre_min=float(cen.min()), centre_max=float(cen.max()), width_mean=float(wid.mean()),
+    ks = [r['K'] for r in rows7 if klo <= r['K'] < khi and nearest(r, ref)]
+    return dict(shells=len(c), K_first=float(min(ks)), K_last=float(max(ks)), centre_mean=float(cen.mean()), centre_min=float(cen.min()), centre_max=float(cen.max()),
+                width_mean=float(wid.mean()), width_min=float(wid.min()), width_max=float(wid.max()),
+                lo_min=float(min(x['lo'] for x in c)), lo_max=float(max(x['lo'] for x in c)), hi_min=float(min(x['hi'] for x in c)), hi_max=float(max(x['hi'] for x in c)),
                 runs_containing_ref=int(sum(x['lo'] <= ref <= x['hi'] for x in c)))
 wl = [r['wedge'] for r in rows7 if r['wedge'] and r['wedge']['closed'] and r['K'] < K_FULL]
 res['A7'] = dict(rule='K: 40 log bins 30..300 J; folded direction phi mod 180 in 0.5 deg bins; share over the stored kicks of each bin (>= 150 kicks, else gap); '
-                 'chaotic column = contiguous run where the 3-bin running mean share >= 50 %, bounded by covered bins on both sides; centre = share-weighted mean; '
+                 'chaotic column = contiguous run where the 3-bin running mean share >= 50 %, not reaching the ends of the 30-150 deg range; counted only when the two bins beyond each end are covered (not cut by the window edge); '
+                 'streak column = closed column with centre within 10 deg of 60 (or of 120 = the -60 deg streak folded); centre = share-weighted mean; '
                  'regular fold wedge = the run with share < 50 % that contains 90 deg',
-                 column_nearest_60_K78_to_300=summ(60, K_FULL, 300), column_nearest_120_K78_to_300=summ(120, K_FULL, 300),
-                 column_nearest_60_K100_to_160=summ(60, 100, 160), column_nearest_120_K100_to_160=summ(120, 100, 160),
+                 streak60_K78_to_300=summ(60, K_FULL, 300),
+                 streak60_K97_to_137=summ(60, 97, K_EXIT60), streak120_K97_to_164=summ(120, 97, K_EXIT120),
+                 streak60_cut_by_window_K=[round(r['K'], 1) for r in rows7 if cut(r, 60)], streak120_cut_by_window_K=[round(r['K'], 1) for r in rows7 if cut(r, 120)],
+                 max_share_cell_above_K_EXIT120=float(np.nanmax(S7[kc7 > K_EXIT120])),
+                 share_all_kicks_above_180J=float(PRf[Kf >= 180].mean()),
                  fold_wedge_K30_to_78=dict(shells=len(wl), lo_mean=float(np.mean([w['lo'] for w in wl])), lo_min=float(np.min([w['lo'] for w in wl])), lo_max=float(np.max([w['lo'] for w in wl])),
                                          hi_mean=float(np.mean([w['hi'] for w in wl])), hi_min=float(np.min([w['hi'] for w in wl])), hi_max=float(np.max([w['hi'] for w in wl]))) if wl else None,
                  rows=[dict(K=round(r['K'], 1), runs=[dict(lo=x['lo'], hi=x['hi'], centre=round(x['centre'], 2), closed=x['closed']) for x in r['runs']], wedge=r['wedge']) for r in rows7])
 
 fig = plt.figure(figsize=(24, 13.5), dpi=100)
-a = fig.add_axes([0.06, 0.19, 0.50, 0.66]); cax = fig.add_axes([0.565, 0.19, 0.012, 0.66])
+a = fig.add_axes([0.06, 0.22, 0.50, 0.63]); cax = fig.add_axes([0.565, 0.22, 0.012, 0.63])
 cm = plt.get_cmap('magma').copy(); cm.set_bad('#3a3a3a')
 im = a.pcolormesh(fb7, np.log10(kb7), 100 * S7, cmap=cm, vmin=0, vmax=100, shading='flat')
 first = True
 for r in rows7:
     y = math.log10(r['K'])
     for x in r['runs']:
-        if not x['closed']: continue
-        c = '#00e5ff' if abs(x['centre'] - 60) <= abs(x['centre'] - 120) else '#7CFC00'
+        c = '#00e5ff' if abs(x['centre'] - 60) <= 10 else ('#7CFC00' if abs(x['centre'] - 120) <= 10 else '#ffffff')
+        if not x['closed']:
+            a.plot([x['lo'], x['hi']], [y, y], color='#9aa0ad', lw=1.0, ls=(0, (2, 2))); a.plot(x['centre'], y, 'o', ms=5, mfc='none', mec='#cfd3dc'); continue
         a.plot([x['lo'], x['hi']], [y, y], color=c, lw=1.2); a.plot(x['centre'], y, 'o', ms=5, mfc=c, mec='k')
     if r['wedge'] and r['wedge']['closed']:
         a.plot([r['wedge']['lo'], r['wedge']['hi']], [y, y], 'x', color='#ff5c5c', ms=7, mew=2)
-a.plot([], [], 'o-', color='#00e5ff', mfc='#00e5ff', mec='k', label='chaotic column (share ≥ 50 %) nearer 60°: extent and share-weighted centre')
-a.plot([], [], 'o-', color='#7CFC00', mfc='#7CFC00', mec='k', label='chaotic column nearer 120° (the −60° streak folded)')
+a.plot([], [], 'o-', color='#00e5ff', mfc='#00e5ff', mec='k', label='+60° streak: chaotic column (share ≥ 50 %) centred within 10° of 60°, extent and share-weighted centre')
+a.plot([], [], 'o-', color='#7CFC00', mfc='#7CFC00', mec='k', label='−60° streak: chaotic column centred within 10° of 120° (= −60° + 180°)')
+a.plot([], [], 'o-', color='#ffffff', mfc='#ffffff', mec='k', label='other chaotic column (not near either streak)')
+a.plot([], [], 'o', color='#9aa0ad', ls=(0, (2, 2)), mfc='none', mec='#cfd3dc', label='column touching the window edge (cut by the window, not measured)')
 a.plot([], [], 'x', color='#ff5c5c', ms=7, mew=2, label='edges of the regular wedge around the fold (share < 50 %)')
 for v, ls, lab in ((60, '--', '60°'), (120, '--', '120° = −60° + 180°'), (90, ':', 'fold 90°')):
     a.axvline(v, color='w', lw=1.4, ls=ls); a.text(v, math.log10(300) + 0.008, lab, color='w', fontsize=12.5, ha='center', va='bottom')
-for kv, lab, c in THR[1:] + [(K_FULL, f'{K_FULL:.1f} J: above it, part of each circle lies outside the window', '#cfd3dc')]:
-    a.axhline(math.log10(kv), color=c, lw=1.6, ls='-' if kv != K_FULL else '-.')
-    a.text(31, math.log10(kv) + 0.006, lab, color=c, fontsize=12, va='bottom', bbox=dict(facecolor='#0d0f14', alpha=0.7, lw=0, pad=1.2))
+for kv, lab, c in THR[1:] + [(K_FULL, f'{K_FULL:.1f} J: above it, part of each circle lies outside the window', '#cfd3dc'),
+                             (K_EXIT60, f'{K_EXIT60:.0f} J: the +60° ray leaves the window', '#00e5ff'), (K_EXIT120, f'{K_EXIT120:.0f} J: the −60° ray leaves the window', '#7CFC00')]:
+    a.axhline(math.log10(kv), color=c, lw=1.6 if kv < K_EXIT60 else 1.2, ls='-' if kv < K_FULL else ('-.' if kv == K_FULL else ':'))
+    a.text(31 if kv < K_EXIT60 else 31, math.log10(kv) + 0.006, lab, color=c, fontsize=12, va='bottom', bbox=dict(facecolor='#0d0f14', alpha=0.7, lw=0, pad=1.2))
 kt = [30, 40, 50, 70, 100, 150, 200, 300]; a.set_yticks(np.log10(kt)); a.set_yticklabels([f'{v:g}' for v in kt])
 a.set_xticks(np.arange(30, 151, 15)); a.set_xlim(30, 150); a.set_ylim(math.log10(30), math.log10(300))
 a.set_xlabel('direction folded by the mirror symmetry, φ mod 180° (degrees), 0.5° bins'); a.set_ylabel('kick energy K (J, log scale)')
 a.legend(loc='upper left', bbox_to_anchor=(0.0, -0.075), frameon=False, ncol=1, fontsize=12)
 cb = fig.colorbar(im, cax=cax); cb.set_label('share parted within 95.83 s (%)', fontsize=14)
-b2 = fig.add_axes([0.665, 0.19, 0.315, 0.66])
-for (lo, hi), c in zip(((100, 140), (140, 200), (200, 300)), ('#ffb86b', '#ff7aa8', '#e7e7e7')):
+b2 = fig.add_axes([0.665, 0.22, 0.315, 0.63])
+for (lo, hi), c in zip(((100, K_EXIT60), (K_EXIT60, K_EXIT120), (K_EXIT120, 300)), ('#ffb86b', '#ff7aa8', '#e7e7e7')):
     m = (Kf >= lo) & (Kf < hi) & (pfold >= 30) & (pfold < 150)
     n, _ = np.histogram(pfold[m], fb7); k, _ = np.histogram(pfold[m & PRf], fb7)
     with np.errstate(invalid='ignore', divide='ignore'): sp = np.where(n >= 150, k / n, np.nan)
-    b2.plot(fc7, 100 * sp, color=c, lw=1.8, label=f'{lo}–{hi} J')
+    b2.plot(fc7, 100 * sp, color=c, lw=1.8, label=f'{lo:.0f}–{hi:.0f} J')
 for v, ls in ((60, '--'), (120, '--'), (90, ':')): b2.axvline(v, color='w', lw=1.3, ls=ls)
 b2.set_xlim(30, 150); b2.set_xticks(np.arange(30, 151, 30)); b2.set_ylim(0, 105); b2.grid(True, alpha=0.5)
 b2.set_xlabel('φ mod 180° (degrees)'); b2.set_ylabel('share parted within 95.83 s (%)')
-b2.legend(loc='upper center', frameon=True, facecolor='#0d0f14', edgecolor='#6b7080', title='energy shell (directions\nwith ≥150 stored kicks)', title_fontsize=12)
+b2.legend(loc='upper left', bbox_to_anchor=(0.0, -0.1), frameon=False, ncol=3, title='energy shell (0.5° cells with ≥ 150 stored kicks)', title_fontsize=12)
 st = res['A7']
 fig.text(0.06, 0.955, 'Where the chaotic streaks sit in direction, from 30 to 300 J', **TITLE)
 fig.text(0.06, 0.915, 'Left: share parted in each 0.5° × (1/40 of log 30–300 J) cell, kicks φ and φ+180° pooled; grey = fewer than 150 stored kicks (outside the window). '
-         'Right: profiles of three shells.', **NOTE)
+         'Right: profiles of three shells,\n'
+         f'split at {K_EXIT60:.0f} J and {K_EXIT120:.0f} J, where the +60° and −60° rays leave the window. A column with a grey cell within 1° of its end is cut by the window: drawn hollow, not measured.', **NOTE)
 fig.savefig(os.path.join(OUT, 'A7_streaks_against_60_degrees.png')); plt.close(fig)
 
 json.dump(res, open(os.path.join(OUT, 'results.json'), 'w'), indent=1)

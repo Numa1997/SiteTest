@@ -55,3 +55,14 @@ Built in small steps. Each claim is computed (script named) or sourced; inferenc
 
 ## 7. Open and next
 - Draw §6 (both bowls coloured by t*), compute §5, and the family borders against the blue quantitatively.
+
+## 6b. Stacking energies, drawn (`bigspace/bowls3d.py`, 5 December 2026)
+- Release face: V(θ₁, θ₂) as height, painted by the angle map's t*: an egg-crate with its pit at 0 J, saddles at 9.8 J (lower rod up)
+  and 29.4 J (upper rod up), peak 39.2 J. Kick face: K = X² + Y² as height on spin/fold axes, painted by the kick map's t*: a round bowl.
+- From above, on the straightened (spin/fold) axes the black pupil of the kick map is nearly round and sits inside the 9.8 J ring; on the
+  release face the black lies inside the 9.8 J contour except where it runs out along the in-phase family (stable to 22.4 J).
+- Share parted on each energy level (1 J bins): releases rise from 0 below 5 J to 0.94 at 11.5 J and reach 1.00 from 23.5 J to 39.2 J;
+  kicks rise from 0 below 5.5 J to 0.83 at 11.5 J, peak 0.96 at 22.5 J and fall slowly to 0.66 at 59.5 J (towards the regular high-energy
+  limit). (`bigspace/share_vs_energy.json`; kick ellipses lie whole inside the stored window up to 77.8 J.)
+- Answer to "a pyramid?": the stacked figure is two landscapes, not a pyramid: a bowl for kicks and an egg-crate for releases. Inference:
+  their shape is set by the saddles of V; chaos switches on at the first saddle (9.8 J) on both faces.

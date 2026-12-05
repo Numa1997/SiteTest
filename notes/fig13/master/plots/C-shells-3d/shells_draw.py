@@ -70,9 +70,9 @@ def thickness(th2, p2, E, k=8):
     return float(np.median(r))
 TH_THIN, TH_FULL = 0.15, 0.45
 def call(t):
-    if t < TH_THIN: return 'thin curve: regular'
-    if t > TH_FULL: return 'fills an area: chaotic'
-    return 'thick band: unclear'
+    if t < TH_THIN: return 'strobe dots on a thin curve: regular'
+    if t > TH_FULL: return 'strobe dots fill an area: chaotic'
+    return 'strobe dots in a thick band: unclear'
 
 # calibration on the 25 J plane (measured, not assumed)
 rng = np.random.default_rng(1); cal_u = []
@@ -151,10 +151,11 @@ LEG3D = [Line2D([], [], color=KICK_C, lw=4.5, label='all kicks of this energy (�
          Line2D([], [], color=KICK_C, lw=1.2, marker='o', mec='w', ms=9, label='one kicked motion, 40 s (dot = start)'),
          Line2D([], [], color=REL_C, lw=1.2, marker='o', mec='w', ms=9, label='one motion released from rest, 40 s (dot = start)')]
 
+def fth(v): return f'{v:.3f}' if v >= 0.01 else f'{v:.4f}'
 def short(m):
     l = longr[(m['E_target'], m['family'])]; t = m['t_star_s']; tl = l['t_star_s']
     ts = f'twin parts at {t:.1f} s' if t >= 0 else ('twin not parted in 3000 s' if tl < 0 else f'twin parts late, at {tl:.0f} s')
-    return f"{l['call']}\n         thickness {m['thickness']:.2f} (300 s) {l['thickness']:.2f} (3000 s); {ts}"
+    return f"{l['call']}\n         thickness {fth(m['thickness'])} (300 s), {fth(l['thickness'])} (3000 s); {ts}"
 
 files = []
 def save(fig, name):
@@ -196,10 +197,11 @@ fig, axs = plt.subplots(2, 2, figsize=(20, 21))
 for ax, E in zip(axs.ravel(), ENERGIES):
     draw_top(ax, E); ax.set_title(f'E = {E:g} J', **SUB)
 fig.suptitle('The same four shells seen from above: the angles the two rods visit in 40 s', y=.985, **TITLE)
-fig.text(.5, .955, 'A line jumping off one edge comes back on the opposite edge: the angles are drawn wrapped to [−π, π] rad, so a rod going over the top crosses the frame.',
-         ha='center', **NOTE)
+fig.text(.5, .962, 'A line jumping off one edge comes back on the opposite edge: the angles are drawn wrapped to [−π, π] rad, so a rod going over the top crosses the frame.\n'
+         'At 35 J the four hatched corners are one forbidden region around (θ₁, θ₂) = (π, π) (both rods up), cut by the frame.',
+         ha='center', va='top', **NOTE)
 fig.legend(handles=LEGTOP, loc='lower center', ncol=2, fontsize=13.5, bbox_to_anchor=(.5, .005))
-fig.subplots_adjust(left=.06, right=.98, top=.93, bottom=.1, wspace=.15, hspace=.16)
+fig.subplots_adjust(left=.06, right=.98, top=.915, bottom=.1, wspace=.15, hspace=.16)
 save(fig, 'C02_top_views_four_energies.png')
 
 # =============== C03..C06: one energy in detail ===============
@@ -231,7 +233,7 @@ for k, E in enumerate(ENERGIES):
                 f"  start θ₁ = {s[0]:+.3f} rad, θ₂ = {s[1]:+.3f} rad, p₁ = {s[2]:+.3f}, p₂ = {s[3]:+.3f} kg m²/s\n"
                 f"  energy at the start {m['E_start']:.6f} J; largest drift |E(t) − E(0)| {m['energy_drift_max_J']:.1e} J in 300 s\n"
                 f"  twin (θ₁ + 1e-4 rad) parts at: {'not within 300 s' if t < 0 else f'{t:.2f} s'}" + (f" (3000 s run: {'never' if tl < 0 else f'{tl:.0f} s'})" if t < 0 else '') + "\n"
-                f"  strobe thickness {m['thickness']:.3f} ({m['n_strobe']} dots, 300 s), {l['thickness']:.3f} ({l['n_strobe']} dots, 3000 s)")
+                f"  strobe thickness {fth(m['thickness'])} ({m['n_strobe']} dots, 300 s), {fth(l['thickness'])} ({l['n_strobe']} dots, 3000 s)")
     fig.text(0.555, 0.03, row(mk, lk, 'KICK:') + '\n\n' + row(mr, lr, 'RELEASE:'), fontsize=12.5, color='#d8dbe4', va='bottom', linespacing=1.4)
     fig.text(0.555, 0.385, 'Thickness: for each strobe dot, take it and its 8 nearest dots; divide their spread\n'
              'across the long direction by the spread along it; median over dots. Dots on a curve:\n'
@@ -275,7 +277,7 @@ for ax, m in zip(axs.ravel(), [m for m in strobe if m['family'] == 'kick'] + [m 
     col = (KC if m['family'] == 'kick' else RC)[[x['i'] for x in strobe if x['family'] == m['family']].index(m['i'])]
     ax.fill_between(g, -e, e, color='#1b1f29', zorder=0); ax.plot(g, e, color=DOME_C, lw=1); ax.plot(g, -e, color=DOME_C, lw=1)
     c = D[f'cross{m["i"]}']; ax.scatter(c[:, 2], c[:, 4], s=10, color=col, lw=0)
-    ax.scatter([c[0, 2]], [c[0, 4]], s=90, marker='*', color='w', zorder=5)
+    ax.scatter([c[0, 2]], [c[0, 4]], s=150, marker='*', color='w', edgecolor='k', lw=.8, zorder=10)
     ax.set_title(m['label'].replace('th2', 'θ₂').replace('phi', 'φ'), fontsize=13.5)
     ax.text(.03, .04, f"{len(c)} dots  thickness {m['thickness']:.2f}\ntwin parts at {m['t_star_s']:.1f} s", transform=ax.transAxes, fontsize=12, color='#e6e6e6',
             bbox=dict(facecolor='#0d0f14', edgecolor='none', alpha=.8), zorder=8)
@@ -323,7 +325,7 @@ cb.yaxis.set_label_position('right')
 a2.set_title('the same 112 orbits coloured by when their twin (θ₁ + 1e-4 rad) parts', fontsize=16)
 a2.text(0, -.11, 'Fixed Fig. 13 colour scale (tools/fig13/watch_scale.py), watch 300 s, black = not parted. Light panel so that the\n'
         'dark end of the scale stays visible. Red stars = the 6 regular starts. All 112 twins part within 300 s; the 6 regular\n'
-        'ones last (47 to 157 s): on a regular curve a twin drifts apart slowly, not exponentially.\n'
+        'ones last (47 to 157 s). Interpretation: on a regular curve the gap between twins grows about linearly, not exponentially.\n'
         'The regular curves near θ₂ = ±π are one island cut by the frame: θ₂ = −π and +π are the same angle.',
         transform=a2.transAxes, fontsize=12.5, color='#b8bcc8', va='top')
 fig.suptitle('The whole strobe plane of 25 J: a chaotic sea with a few thin regular curves', y=.985, **TITLE)
@@ -342,7 +344,7 @@ t1, t2, _, q = broken(D[f'path{cham["i"]}'], int(round(12 / (H * REC)))); ax.plo
 ax.plot([0, 0], [0, 0], [-p2top(25), p2top(25)], color=KICK_C, lw=4)
 style3d(ax, 25); ax.view_init(18, -35)
 ax.legend(handles=[Line2D([], [], color='#e6e6e6', lw=2, label='edge of the strobe plane θ₁ = 0 inside the 25 J shell'),
-                   Line2D([], [], ls='', marker='o', color='#ff5c8a', label=f"strobe dots of a regular start ({regm['label'].replace('section start ', '').replace('th2', 'θ₂').replace('p2', 'p₂')}): one closed curve"),
+                   Line2D([], [], ls='', marker='o', color='#ff5c8a', label=f"strobe dots of a regular start (θ₂ = {regm['start'][1]:+.3f} rad, p₂ = {regm['start'][3]:.2f} kg m²/s on the plane): one closed curve"),
                    Line2D([], [], ls='', marker='o', color=KICK_C, label='strobe dots of the 25 J kick of C01 (300 s): scattered over the plane'),
                    Line2D([], [], color=KICK_C, lw=1, label='first 12 s of that kicked motion, piercing the plane'),
                    Line2D([], [], color=RIM_C, lw=2.5, label='rim U = 25 J (releases from rest)'),
@@ -365,8 +367,9 @@ ax.axhline(1e-6, color='#c8ccd6', lw=.8, ls=':'); ax.text(3, 1.3e-6, '1e-6 J', c
 ax.legend(loc='lower right', ncol=2, fontsize=12.5)
 ax.grid(True, which='major')
 fig.suptitle('Energy drift of the 8 panel motions: fourth-order Runge-Kutta, step 1/2400 s, 300 s', y=.97, **TITLE)
-fig.text(.06, .9, 'Downward spikes: the error changes sign and passes through zero. The chaotic motions (25 and 35 J) include fast turns and drift more; all stay below 2e-7 J in 300 s, under 5e-9 of E.', **NOTE)
-fig.subplots_adjust(left=.07, right=.98, top=.87, bottom=.09)
+fig.text(.06, .925, 'Downward spikes: the error changes sign and passes through zero. The chaotic motions (15 J kick, 25 and 35 J) drift more than the regular ones;\n'
+         'every one stays below 1.5e-7 J in 300 s, under 5e-9 of its energy E. Solid = kick, dashed = release.', va='top', **NOTE)
+fig.subplots_adjust(left=.07, right=.98, top=.85, bottom=.09)
 save(fig, 'C11_energy_drift.png')
 
 # =============== C12: the classification, every orbit ===============
@@ -415,17 +418,19 @@ for j, E in enumerate(ENERGIES):
         c = D[f'cross{m["i"]}']; ax.scatter(c[:, 2], c[:, 4], s=6, color=KICK_C if fam == 'kick' else REL_C, lw=0, label='first 300 s')
         ax.set_xlim(-PI, PI); ax.set_ylim(-p2top(E) * 1.08, p2top(E) * 1.08)
         ax.set_title(f'E = {E:g} J, {fam}', fontsize=16)
-        ax.text(.03, .03, f"thickness {m['thickness']:.2f} (300 s), {l['thickness']:.2f} (3000 s)\n{l['call']}", transform=ax.transAxes, fontsize=12, color='#e6e6e6',
+        ax.text(.03, .03, f"thickness {fth(m['thickness'])} (300 s), {fth(l['thickness'])} (3000 s)\n{l['call']}", transform=ax.transAxes, fontsize=12, color='#e6e6e6',
                 bbox=dict(facecolor='#0d0f14', edgecolor='none', alpha=.8), zorder=8)
         if l['thickness'] < TH_THIN:                     # zoom on the patch of dots around the first dot: is it a curve?
-            sel = cl[(np.abs(cl[:, 2] - cl[0, 2]) < .3) & (np.abs(cl[:, 4] - cl[0, 4]) < .12 * p2top(E))]
+            if np.ptp(cl[:, 2]) < 1.0 and np.ptp(cl[:, 4]) < .2 * p2top(E): sel = cl          # one small patch: zoom on all of it
+            else: sel = cl[(np.abs(cl[:, 2] - cl[0, 2]) < .3) & (np.abs(cl[:, 4] - cl[0, 4]) < .12 * p2top(E))]   # several spots: the one of the first dot
             x0, x1, y0, y1 = sel[:, 2].min(), sel[:, 2].max(), sel[:, 4].min(), sel[:, 4].max()
             mx, my = .15 * (x1 - x0) + 1e-3, .15 * (y1 - y0) + 1e-3
             ax.add_patch(plt.Rectangle((x0 - mx, y0 - my), x1 - x0 + 2 * mx, y1 - y0 + 2 * my, fill=False, edgecolor='#e6e6e6', lw=1.2, zorder=6))
-            ins = ax.inset_axes([.5, .36, .47, .5]); ins.set_facecolor('#1b1f29')
+            ins = ax.inset_axes([.55, .40, .42, .42]); ins.set_facecolor('#1b1f29')
             ins.scatter(sel[:, 2], sel[:, 4], s=3, color=KICK_C if fam == 'kick' else REL_C, lw=0)
             ins.set_xlim(x0 - mx, x1 + mx); ins.set_ylim(y0 - my, y1 + my); ins.tick_params(labelsize=10.5)
-            ins.text(.5, .04, f'zoom on the white box\n{len(sel)} dots of 3000 s', transform=ins.transAxes, ha='center', fontsize=11, color='#e6e6e6')
+            ins.set_xlabel('θ₂ (rad)', fontsize=11, labelpad=1); ins.set_ylabel('p₂ (kg m²/s)', fontsize=11, labelpad=1)
+            ins.set_title(f'zoom on the white box: {len(sel)} of {len(cl)} dots\nspan {x1 - x0:.3f} rad × {y1 - y0:.4f} kg m²/s', fontsize=10.5, color='#e6e6e6', pad=3)
         if i == 1: ax.set_xlabel('θ₂ at the strobe (rad)')
         if j == 0: ax.set_ylabel('p₂ at the strobe (kg m²/s)')
 fig.legend(handles=axs[0, 0].get_legend_handles_labels()[0], labels=['continued to 3000 s', 'first 300 s'], loc='upper right', fontsize=12, markerscale=4, bbox_to_anchor=(.985, .985))
@@ -442,7 +447,7 @@ for j, E in enumerate(ENERGIES):
         ax = axs[j, i]; m = panel[(E, fam)]; p = D[f'path{m["i"]}'][:N40].astype(float); t = np.arange(len(p)) * H * REC
         ax.plot(t, p[:, 0], color='#ff5c8a', lw=1.2, label='θ₁ upper rod'); ax.plot(t, p[:, 1], color='#7dff8a', lw=1.2, label='θ₂ lower rod')
         for v in (-PI, PI): ax.axhline(v, color='#c8ccd6', lw=.7, ls=':')
-        ax.set_title(f'E = {E:g} J, {fam}: {longr[(E, fam)]["call"]} (strobe, 3000 s)', fontsize=15)
+        ax.set_title(f'E = {E:g} J, {fam}: {longr[(E, fam)]["call"]} (3000 s run)', fontsize=15)
         if i == 0: ax.set_ylabel('angle, not wrapped (rad)')
         ax.grid(True)
 for ax in axs[-1]: ax.set_xlabel('time t (s)')
@@ -454,7 +459,7 @@ save(fig, 'C14_angles_in_time.png')
 
 # =============== C15: the regular island on the kick line at 25 J ===============
 fig = plt.figure(figsize=(24, 12))
-a0 = fig.add_axes([0.05, 0.42, 0.3, 0.45]); a1 = fig.add_axes([0.5, 0.1, 0.45, 0.77])
+a0 = fig.add_axes([0.05, 0.42, 0.3, 0.45]); a1 = fig.add_axes([0.5, 0.16, 0.45, 0.71])
 BOX = (-1.0, 1.0, 1.9, 3.3)
 for ax in (a0, a1):
     ax.fill_between(g, -e, e, color='#1b1f29', zorder=0); ax.plot(g, e, color=DOME_C, lw=1.2); ax.plot(g, -e, color=DOME_C, lw=1.2)
@@ -468,7 +473,7 @@ for m, col in zip(island, icol):
     for ax in (a0, a1): ax.scatter(c[:, 2], c[:, 4], s=2 if ax is a0 else 7, color=col, lw=0, zorder=4)
     a1.scatter([0], [m['start'][3]], s=160, marker='*', color=col, edgecolor='w', zorder=6)
     tt_ = 'twin not parted in 300 s' if m['t_star_s'] < 0 else f"twin parts at {m['t_star_s']:.1f} s"
-    hs.append(Line2D([], [], ls='', marker='o', ms=9, color=col, label=f"p₁ = {m['start'][2]:+.2f}, p₂ = {m['start'][3]:.2f} kg m²/s (φ = {ph:.1f}°): "
+    hs.append(Line2D([], [], ls='', marker='o', ms=9, color=col, label=f"p₁ = {m['start'][2]:+.3f}, p₂ = {m['start'][3]:.2f} kg m²/s (φ = {ph:.1f}°): "
                      f"{len(c)} dots, thickness {m['thickness']:.3f}, {tt_}"))
 a0.add_patch(plt.Rectangle((BOX[0], BOX[2]), BOX[1] - BOX[0], BOX[3] - BOX[2], fill=False, edgecolor='w', lw=1.5, zorder=8))
 a0.set_xlim(-PI, PI); a0.set_ylim(-4.6, 4.6); a0.set_title('whole strobe plane, 25 J (white box = zoom)', fontsize=15)
@@ -479,7 +484,7 @@ fig.legend(handles=hs + [Line2D([], [], ls='', marker='o', ms=6, color='#8a90a0'
                          Line2D([], [], color=KICK_C, ls=':', label='kick line θ₂ = 0: every 25 J kick with ω₁ < 0')],
            loc='lower left', bbox_to_anchor=(0.01, 0.02), fontsize=11.5, ncol=1, title='kicks of 25 J (θ₁ = θ₂ = 0) with spin/fold angle φ', title_fontsize=12.5)
 fig.suptitle('A regular island crosses the kick line at 25 J: kicks inside it trace nested closed curves', y=.975, **TITLE)
-fig.text(.5, .025, 'The yellow and blue curves coincide: one closed curve crosses the kick line twice, so two kicks lie on it.\nThe magenta kick (p₂ = 2.70) lies outside the island and its dots scatter.', fontsize=12.5, color='#b8bcc8')
+fig.text(.5, .015, 'The yellow and blue curves coincide: one closed curve crosses the kick line twice, so two kicks lie on it.\nThe red curve (p₂ = 2.15) is the outermost and runs past the zoom box. The magenta kick (p₂ = 2.70) lies outside the island and its dots scatter.', fontsize=12.5, color='#b8bcc8')
 save(fig, 'C15_island_on_kick_line_E25.png')
 
 # =============== C16: every 25 J kick, by its spin/fold angle ===============
