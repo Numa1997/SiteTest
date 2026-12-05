@@ -67,6 +67,10 @@ VERSIONS = {
         dict(kind='check'),
         dict(kind='rings', exp='Z1', name='zoom1', E0=85.0 + 50.0 / 2400, dE=50.0 / 1200, nE=1200, nphi=1920, phi_deg=[38.0, 58.0], watch_units=300.0,
              tail_units=3000.0, tail_R=8, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
+    'z2': dict(note='z2: zoom 2, the most mixed block of zoom 1 (E 101.6667 ... 111.6667 J x phi 41.3333 ... 45.3333 deg) at 8 times the resolution of z1: 1920 rows x 3072 columns, 300 units, then the tail to 3000 units', jobs=[
+        dict(kind='check'),
+        dict(kind='rings', exp='Z2', name='zoom2', E0=101.6666666667 + 10.0 / 3840, dE=10.0 / 1920, nE=1920, nphi=3072, phi_deg=[41.3333333333, 45.3333333333],
+             watch_units=300.0, tail_units=3000.0, tail_R=8, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
     't1': dict(note='t1: the eye, watched to 3000 units, only the kicks of v4 not parted at 300 units with a parted kick within 8 pixels', jobs=[
         dict(kind='check'),
         dict(kind='mask', exp='E1', name='eye4k_tail3000', centre=[0.0, 0.0], width=28.8, px=[3840, 2160], watch_units=3000.0, step_mult=2,
