@@ -58,8 +58,8 @@ details.note p { margin:.7em 0; max-width:70ch; }
   <h1>Parting times, computed while you look</h1>
   <p class="lede">Each point is a kick to the hanging double pendulum: two spins, p₁ across and p₂ up. Its colour is the time until a twin,
   started with the upper rod turned 0.0001 rad further, is 0.1 away. Black: not apart within the watch. Stored 64-bit pictures are shown
-  at once; when you zoom past them, your GPU computes the finer picture, coarse first, then finer. Watch: 958 s, so the salmon, green
-  and yellow fringe of late partings is drawn.</p>
+  at once; when you zoom past them, your GPU computes the finer picture, coarse first, then finer. Watch: 958 s, so the orange and gold
+  fringe of late partings is drawn.</p>
 
   <figure>
     <div id="wrap"><canvas id="cv"></canvas><canvas id="ov"></canvas></div>
@@ -102,8 +102,8 @@ details.note p { margin:.7em 0; max-width:70ch; }
     For a while the two swing together. In a calm motion the small difference grows slowly, in proportion to the time; in a restless one
     it doubles again and again. The colour of a kick is the first moment the two states are 0.1 apart, measured in the four numbers
     θ₁, θ₂, p₁, p₂ together.</p>
-    <p><i>The colours need a long watch.</i> Dark red marks kicks that part within a few seconds, salmon those that part near 96 s,
-    green near 300 s and yellow near 958 s. The salmon, green and yellow fringe lies along every border, so the page watches for
+    <p><i>The colours need a long watch.</i> Dark red marks kicks that part within a few seconds, orange those that part near 96 s,
+    amber near 300 s and pale gold near 958 s. The orange and gold fringe lies along every border, so the page watches for
     3000 units (958 s) unless you choose a shorter watch; a shorter watch paints that fringe black.</p>
     <p><i>Stored and live.</i> Four windows were computed once on Kaggle's GPUs in 64-bit arithmetic, 3840 × 2160 kicks each, every
     kick watched for 300 units (95.8 s). Two further runs followed the kicks still together at 95.8 s to 3000 units (958 s): in the eye
@@ -139,15 +139,10 @@ const A = 1.3333333333333333, B = 0.3333333333333333, C = 0.5, U1 = 14.700000000
 const H = (0.05 / 120) * 2, DTH = 1e-4, THR2 = 0.1 ** 2, UNIT = Math.sqrt(1 / 9.8);
 const WATCH_UNITS = [10, 30, 100, 300, 1000, 3000], WATCH_STEPS = [3834, 11500, 38333, 114998, 383326, 1149978];   // as the stored runs count them
 const W300 = WATCH_STEPS[3], WMAX = WATCH_STEPS[5], NEAR = 8;   // the tail rule of runs t1/t2: continue a kick past 300 units if a parted kick lies within 8 pixels
-const ANCH = [[0.3, [0.16, 0.04, 0.05]], [3.0, [0.48, 0.08, 0.09]], [20.0, [0.80, 0.18, 0.14]], [96.0, [0.98, 0.56, 0.46]],
-              [300.0, [0.40, 0.85, 0.45]], [958.0, [0.99, 0.91, 0.15]]];                            // tools/fig13/watch_scale.py
+// The fixed scale of tools/fig13/watch_scale.py (warm OKLCH family, 5 December 2026): 256 steps along log t* from 0.3 s to 958 s.
+const SCALE = [[110,0,15],[111,0,15],[113,0,16],[114,0,16],[115,0,16],[116,0,16],[117,0,17],[118,0,17],[119,0,17],[120,0,17],[121,0,18],[123,0,18],[124,1,18],[125,1,19],[126,1,19],[127,1,19],[128,1,19],[129,1,20],[130,1,20],[131,2,20],[133,2,21],[134,2,21],[135,2,21],[136,3,21],[137,3,22],[138,3,22],[139,3,22],[140,4,22],[141,4,23],[142,4,23],[144,5,23],[145,5,23],[146,6,24],[147,6,24],[148,6,24],[149,7,24],[150,7,25],[151,8,25],[152,9,25],[153,9,25],[155,10,26],[156,10,26],[157,11,26],[158,12,26],[159,12,27],[160,13,27],[161,14,27],[162,14,27],[163,15,27],[164,16,28],[165,16,28],[166,17,28],[168,18,28],[169,18,28],[170,19,29],[171,20,29],[172,20,29],[173,21,29],[174,22,29],[175,23,30],[176,23,30],[177,24,30],[178,25,30],[179,26,30],[180,26,30],[181,27,30],[182,28,31],[183,29,31],[184,29,31],[185,30,31],[186,31,31],[187,32,31],[188,33,31],[190,33,32],[191,34,32],[192,35,32],[193,36,32],[194,37,32],[195,37,32],[196,38,32],[197,39,32],[198,40,32],[199,41,32],[200,42,32],[201,42,32],[201,43,32],[202,44,33],[203,45,33],[204,46,33],[205,47,33],[206,48,33],[207,49,33],[208,49,33],[209,50,33],[210,51,33],[211,52,33],[212,53,33],[213,54,33],[214,55,33],[215,56,33],[216,57,33],[217,58,33],[217,59,33],[218,60,33],[219,61,33],[220,62,33],[221,63,33],[222,64,32],[223,65,32],[224,66,32],[224,67,32],[225,68,32],[226,69,32],[227,70,32],[228,71,32],[229,72,32],[229,73,32],[230,74,32],[231,75,32],[232,76,32],[233,77,32],[233,78,32],[234,79,31],[235,80,31],[236,81,31],[237,82,31],[237,83,31],[238,84,31],[239,85,31],[240,86,31],[240,88,31],[241,89,31],[242,90,31],[242,91,31],[243,92,31],[244,93,31],[244,94,31],[245,95,31],[246,96,31],[246,98,31],[247,99,31],[248,100,31],[248,101,31],[249,102,31],[250,103,31],[250,104,31],[251,106,31],[251,107,31],[252,108,31],[253,109,31],[253,110,31],[254,111,32],[254,113,32],[255,114,32],[255,115,33],[255,117,36],[255,119,38],[255,120,40],[255,122,42],[255,123,44],[255,125,46],[255,127,48],[255,128,49],[255,130,51],[255,131,53],[255,133,54],[255,134,56],[255,136,58],[255,137,59],[255,139,61],[255,140,63],[255,141,64],[255,143,66],[255,144,67],[255,146,69],[255,147,70],[255,149,72],[255,150,73],[255,151,75],[255,153,76],[255,154,78],[255,155,79],[255,157,81],[255,158,82],[255,159,83],[255,161,85],[255,162,86],[255,163,88],[255,165,89],[255,166,90],[255,167,92],[255,169,93],[255,170,95],[255,171,96],[255,172,97],[255,174,99],[255,175,100],[255,176,102],[255,177,103],[255,179,104],[255,180,106],[255,181,107],[255,182,109],[255,184,110],[255,185,111],[255,186,113],[255,187,114],[255,189,116],[255,190,117],[255,191,118],[255,192,120],[255,193,121],[255,195,123],[255,196,124],[255,197,125],[255,198,127],[255,199,128],[255,200,130],[255,202,131],[255,203,132],[255,204,134],[255,205,135],[255,206,137],[255,207,138],[255,209,140],[255,210,141],[255,211,143],[255,212,144],[255,213,146],[255,214,147],[255,215,148],[255,217,150],[255,218,152],[255,219,153],[255,220,155],[255,221,156],[255,222,158],[255,223,159],[255,224,161],[255,225,162],[255,227,164],[255,228,166],[255,229,167],[255,230,169],[255,231,171],[255,232,172],[255,233,174],[255,234,176],[255,235,178],[255,236,179],[255,237,181],[255,238,183],[255,239,185],[255,240,187],[255,241,189],[255,242,191]];
 const posT = t => Math.min(1, Math.max(0, Math.log(Math.min(958, Math.max(0.3, t)) / 0.3) / Math.log(958 / 0.3)));
-const AX = ANCH.map(a => posT(a[0]));
-function colourT(t) {                                    // sRGB 0..255, linear interpolation in the scale's position, as np.interp
-  const u = posT(t); let k = 0; while (k < AX.length - 2 && u > AX[k + 1]) k++;
-  const f = AX[k + 1] > AX[k] ? Math.min(1, Math.max(0, (u - AX[k]) / (AX[k + 1] - AX[k]))) : 0;
-  return [0, 1, 2].map(c => Math.round(255 * (ANCH[k][1][c] + f * (ANCH[k + 1][1][c] - ANCH[k][1][c]))));
-}
+function colourT(t) { const u = posT(t) * 255, i = Math.min(254, Math.floor(u)), f = u - i; return [0, 1, 2].map(c => Math.round((1 - f) * SCALE[i][c] + f * SCALE[i + 1][c])); }
 const LUT = new Uint8Array(3 * (WMAX + 1));
 for (let k = 0; k <= WMAX; k++) LUT.set(colourT(k * H), 3 * k);
 const energy = (p1, p2) => (6 / 7) * p1 * p1 - (18 / 7) * p1 * p2 + (24 / 7) * p2 * p2;   // kick energy at theta = 0, joules
@@ -574,7 +569,8 @@ async function prove(M = 256) {
 // ================================================================ controls
 function setMode(m) { mode = m; $('mMove').setAttribute('aria-pressed', m === 'move'); $('mProbe').setAttribute('aria-pressed', m === 'probe'); ov.classList.toggle('probe', m === 'probe'); }
 $('mMove').onclick = () => setMode('move'); $('mProbe').onclick = () => setMode('probe');
-function zoom(f, p1 = view.cx, p2 = view.cy) { view = { cx: p1 + (view.cx - p1) * f, cy: p2 + (view.cy - p2) * f, w: view.w * f }; viewChanged(); }
+const WMIN = 1e-8;   // double-single holds about 14 digits: below about 1e-8 kg m²/s per view, neighbouring pixels at |p| near 10 are no longer distinct starts
+function zoom(f, p1 = view.cx, p2 = view.cy) { if (view.w * f < WMIN) { info.msg = `deepest zoom reached (width ${WMIN} kg m²/s): finer needs a reference orbit and perturbation, not built`; return; } view = { cx: p1 + (view.cx - p1) * f, cy: p2 + (view.cy - p2) * f, w: view.w * f }; viewChanged(); }
 $('zIn').onclick = () => zoom(0.5); $('zOut').onclick = () => zoom(2);
 $('zPin').onclick = () => { if (pin) { view = { cx: pin.p1, cy: pin.p2, w: view.w / 8 }; viewChanged(); } };
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const t = tiles.find(x => x.name === b.dataset.go); if (t) { view = { cx: t.cx, cy: t.cy, w: t.w }; viewChanged(); } });
