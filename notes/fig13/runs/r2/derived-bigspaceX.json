@@ -1,0 +1,59 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/derived/bigspace/X/",
+ "note": "The X as two periodic families: data and pictures",
+ "total_bytes": 2473519,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/derived/bigspace/X/x_black_vs_stability.json",
+   "file": "x_black_vs_stability.json",
+   "size": 309,
+   "sha256": "33e1dcb272c75210f322703f944c9c7f515d6007a4a827f62aca8d02a5346611",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/bigspace/X/x_black_vs_stability.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/bigspace/X/x_families.png",
+   "file": "x_families.png",
+   "size": 981075,
+   "sha256": "e5f42eb43ab6c833a0fb9b9d6abd5fc1115c8b8f3f6389df47e9832af29806e4",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/bigspace/X/x_families.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/bigspace/X/x_on_kick_map.png",
+   "file": "x_on_kick_map.png",
+   "size": 1189730,
+   "sha256": "70a2e5b61ea612f8fc48326750b7314a1cbcefc6d334e75752f2d841ed4f765b",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/bigspace/X/x_on_kick_map.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/bigspace/X/x_poses.png",
+   "file": "x_poses.png",
+   "size": 45655,
+   "sha256": "d94c970193b8120e0db0994b8c96a2db0d0239a5987080cc21177ed20d38f988",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/bigspace/X/x_poses.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/bigspace/X/x_stability.png",
+   "file": "x_stability.png",
+   "size": 90635,
+   "sha256": "331d98276029c2982292eb1a880cdd7d484bae47ec7005036df5d6789be664cc",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/bigspace/X/x_stability.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/bigspace/X/xperiodic.json",
+   "file": "xperiodic.json",
+   "size": 86290,
+   "sha256": "8cb39d6791b58bb5f95d064eb7a94121bab4ddfa2a3462bc1f9df09e341d1798",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/bigspace/X/xperiodic.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/bigspace/X/xstability.json",
+   "file": "xstability.json",
+   "size": 79825,
+   "sha256": "85d218b2bba059166bdf55b640969d9d81b176cca391bab29a57ce2b425b21f6",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/bigspace/X/xstability.json"
+  }
+ ]
+}

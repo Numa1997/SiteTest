@@ -58,7 +58,8 @@ details.note p { margin:.7em 0; max-width:70ch; }
   <h1>Parting times, computed while you look</h1>
   <p class="lede">Each point is a kick to the hanging double pendulum: two spins, p₁ across and p₂ up. Its colour is the time until a twin,
   started with the upper rod turned 0.0001 rad further, is 0.1 away. Black: not apart within the watch. Stored 64-bit pictures are shown
-  at once; when you zoom past them, your GPU computes the finer picture, coarse first, then finer.</p>
+  at once; when you zoom past them, your GPU computes the finer picture, coarse first, then finer. Watch: 958 s, so the light-blue, green
+  and yellow fringe of late partings is drawn.</p>
 
   <figure>
     <div id="wrap"><canvas id="cv"></canvas><canvas id="ov"></canvas></div>
@@ -76,7 +77,7 @@ details.note p { margin:.7em 0; max-width:70ch; }
   </div>
   <div class="row">
     <span class="lab">Watch</span>
-    <select id="watch"><option value="0">10 units · 3.2 s</option><option value="1">30 units · 9.6 s</option><option value="2" selected>100 units · 31.9 s</option><option value="3">300 units · 95.8 s</option></select>
+    <select id="watch"><option value="0">10 units · 3.2 s</option><option value="1">30 units · 9.6 s</option><option value="2">100 units · 31.9 s</option><option value="3">300 units · 95.8 s</option><option value="4">1000 units · 319 s</option><option value="5" selected>3000 units · 958 s</option></select>
     <span class="lab" style="margin-left:10px">Live grid</span>
     <select id="grid"><option value="480">480 × 270</option><option value="960" selected>960 × 540</option><option value="1920">1920 × 1080</option></select>
     <span class="lab" style="margin-left:10px">Live</span>
@@ -101,11 +102,17 @@ details.note p { margin:.7em 0; max-width:70ch; }
     For a while the two swing together. In a calm motion the small difference grows slowly, in proportion to the time; in a restless one
     it doubles again and again. The colour of a kick is the first moment the two states are 0.1 apart, measured in the four numbers
     θ₁, θ₂, p₁, p₂ together.</p>
-    <p><i>Stored and live.</i> Four windows were computed once on Kaggle's GPUs in 64-bit arithmetic, 3840 × 2160 kicks each, watched for
-    300 units (95.8 s). The page keeps every second kick of each direction, so each stored number sits on an exact pixel centre of
-    that run and can be computed again. Inside a window, at no more than its resolution, the page draws the stored numbers. Anywhere finer,
+    <p><i>The colours need a long watch.</i> Dark blue marks kicks that part within a few seconds, light blue those that part near 96 s,
+    green near 300 s and yellow near 958 s. The light-blue, green and yellow fringe lies along every border, so the page watches for
+    3000 units (958 s) unless you choose a shorter watch; a shorter watch paints that fringe black.</p>
+    <p><i>Stored and live.</i> Four windows were computed once on Kaggle's GPUs in 64-bit arithmetic, 3840 × 2160 kicks each, every
+    kick watched for 300 units (95.8 s). Two further runs followed the kicks still together at 95.8 s to 3000 units (958 s): in the eye
+    every such kick with a parted kick within 8 pixels, in border windows 2 and 3 all of them; border window 1 has no such run. The page
+    keeps every second kick of each direction, so each stored number sits on an exact pixel centre of those runs and can be computed again. Inside a window, at no more than its resolution, the page draws the stored numbers. Anywhere finer,
     your GPU computes the view: first every eighth pixel of each direction, then every fourth, every second, and the rest, each pass
-    painting blocks that the next one refines.</p>
+    painting blocks that the next one refines; then, for a watch longer than 95.8 s, it follows on the kicks still together that
+    lie within 8 pixels of a parted one, by the same rule as the stored runs. Kicks still together at 95.8 s with no parted kick that
+    near are drawn black and not followed further; the pinned kick says so.</p>
     <p><i>Why plain 32-bit arithmetic fails.</i> A browser's GPU has only 32-bit numbers, about 7 digits. The twin's offset, 0.0001,
     is then only about 400 rounding steps wide, and subtracting the two motions to get the gap keeps little but rounding noise. Tested on
     2,000 kicks of the stored eye: 88 % part within 31.9 s in 32-bit against 40 % in 64-bit.</p>
@@ -130,7 +137,8 @@ const Q = new URLSearchParams(location.search), $ = id => document.getElementByI
 const DATA = Q.get('data') || 'fractal-live/';
 const A = 1.3333333333333333, B = 0.3333333333333333, C = 0.5, U1 = 14.700000000000001, U2 = 4.9;   // m = 1 kg, l = 1 m, g = 9.8 m/s²
 const H = (0.05 / 120) * 2, DTH = 1e-4, THR2 = 0.1 ** 2, UNIT = Math.sqrt(1 / 9.8);
-const WATCH_UNITS = [10, 30, 100, 300], WATCH_STEPS = WATCH_UNITS.map(u => Math.ceil(u * UNIT / H));   // 3834, 11500, 38333, 114998
+const WATCH_UNITS = [10, 30, 100, 300, 1000, 3000], WATCH_STEPS = [3834, 11500, 38333, 114998, 383326, 1149978];   // as the stored runs count them
+const W300 = WATCH_STEPS[3], WMAX = WATCH_STEPS[5], NEAR = 8;   // the tail rule of runs t1/t2: continue a kick past 300 units if a parted kick lies within 8 pixels
 const ANCH = [[0.3, [0.06, 0.07, 0.18]], [3.0, [0.12, 0.22, 0.50]], [20.0, [0.20, 0.50, 0.78]], [96.0, [0.45, 0.75, 0.92]],
               [300.0, [0.40, 0.85, 0.45]], [958.0, [0.99, 0.91, 0.15]]];                            // tools/fig13/watch_scale.py
 const posT = t => Math.min(1, Math.max(0, Math.log(Math.min(958, Math.max(0.3, t)) / 0.3) / Math.log(958 / 0.3)));
@@ -140,8 +148,8 @@ function colourT(t) {                                    // sRGB 0..255, linear 
   const f = AX[k + 1] > AX[k] ? Math.min(1, Math.max(0, (u - AX[k]) / (AX[k + 1] - AX[k]))) : 0;
   return [0, 1, 2].map(c => Math.round(255 * (ANCH[k][1][c] + f * (ANCH[k + 1][1][c] - ANCH[k][1][c]))));
 }
-const LUT = new Uint8Array(3 * (WATCH_STEPS[3] + 1));
-for (let k = 0; k <= WATCH_STEPS[3]; k++) LUT.set(colourT(k * H), 3 * k);
+const LUT = new Uint8Array(3 * (WMAX + 1));
+for (let k = 0; k <= WMAX; k++) LUT.set(colourT(k * H), 3 * k);
 const energy = (p1, p2) => (6 / 7) * p1 * p1 - (18 / 7) * p1 * p2 + (24 / 7) * p2 * p2;   // kick energy at theta = 0, joules
 const fmt = (x, d) => (x >= 0 ? ' ' : '') + x.toFixed(d);
 
@@ -287,7 +295,7 @@ const TEST = `
 // ================================================================ state
 const cv = $('cv'), ov = $('ov'), cx2 = cv.getContext('2d', { willReadFrequently: true }), ox = ov.getContext('2d'), bar = $('bar');
 let tiles = [], view = { cx: 0, cy: 0, w: 28.8 }, Wc = 16 * Math.round((+Q.get('grid') || 960) / 16), Hc = Wc * 9 / 16,   // ?grid=W: any width, for slow GPUs and tests
-    watchI = 2, mode = 'move', pin = null, liveAuto = true;
+    watchI = 5, mode = 'move', pin = null, liveAuto = true;
 let Sv = null, D = null, liveWatch = 0, gen = 0, gpu = null, info = { pass: '-', rate: 0, steps: 0, msg: '' }, dirty = true;
 const viewH = () => view.w * 9 / 16;
 const pAt = (i, j) => [view.cx + ((i + .5) / Wc - .5) * view.w, view.cy - ((j + .5) / Hc - .5) * viewH()];
@@ -312,7 +320,8 @@ function storedAt(p1, p2) {                               // nearest kept kick o
 }
 function storedEnough() {                                 // a window covers the whole view at its own resolution or finer
   const x0 = view.cx - view.w / 2, x1 = view.cx + view.w / 2, y0 = view.cy - viewH() / 2, y1 = view.cy + viewH() / 2;
-  return tiles.some(t => x0 >= t.cx - t.w / 2 && x1 <= t.cx + t.w / 2 && y0 >= t.cy - t.h / 2 && y1 <= t.cy + t.h / 2 && view.w / Wc >= 0.999 * t.w / t.W);
+  const W = WATCH_STEPS[watchI];
+  return tiles.some(t => t.watch_steps >= W && x0 >= t.cx - t.w / 2 && x1 <= t.cx + t.w / 2 && y0 >= t.cy - t.h / 2 && y1 <= t.cy + t.h / 2 && view.w / Wc >= 0.999 * t.w / t.W);
 }
 function buildStored() {
   Sv = new Int32Array(Wc * Hc);
@@ -329,7 +338,7 @@ function paint() {
     const v = valueAt(k);
     if (v >= 0 && v <= W) { px[o] = LUT[3 * v]; px[o + 1] = LUT[3 * v + 1]; px[o + 2] = LUT[3 * v + 2]; }
     else if (v === -3) { px[o] = 42; px[o + 1] = 40; px[o + 2] = 52; }
-    else { px[o] = 0; px[o + 1] = 0; px[o + 2] = 0; }
+    else { px[o] = 0; px[o + 1] = 0; px[o + 2] = 0; }   // -1 together through the watch; -4 together at 95.8 s and, by the tail rule, not followed further
     px[o + 3] = 255;
   }
   cx2.putImageData(img, 0, 0); dirty = false;
@@ -380,12 +389,14 @@ function pinReport() {
     rb = d[3] !== 255 ? `pixel read back: alpha ${d[3]}, nothing drawn` :
       `pixel read back: rgb(${d[0]}, ${d[1]}, ${d[2]}), expected rgb(${want.join(', ')}): ${d[0] === want[0] && d[1] === want[1] && d[2] === want[2] ? 'identical' : 'DIFFERENT'}`;
   }
-  return { v, src, rb };
+  return { v, src, rb, wmax: live ? liveWatch : st ? st.t.watch_steps : 0 };
 }
 function writeText() {
   if (pin) {
     const R = pinReport(), W = WATCH_STEPS[watchI];
-    const tv = R.v == null ? '–' : R.v >= 0 && R.v <= W ? `${(R.v * H).toFixed(4)} s (step ${R.v})` : R.v >= 0 ? `${(R.v * H).toFixed(2)} s, after this watch (black)` : `not apart within ${(W * H).toFixed(1)} s (black)`;
+    const tv = R.v == null ? '–' : R.v >= 0 && R.v <= W ? `${(R.v * H).toFixed(4)} s (step ${R.v})` : R.v >= 0 ? `${(R.v * H).toFixed(2)} s, after this watch (black)` :
+      R.v === -4 ? `together at ${(W300 * H).toFixed(1)} s; not followed further, since no parted kick lies within ${NEAR} pixels (black)` :
+      R.v === -3 ? 'nothing stored, not computed' : `together through ${(Math.min(W, R.wmax || W) * H).toFixed(1)} s (black)`;
     $('probe').textContent = `p₁ = ${fmt(pin.p1, 9)} kg m²/s\np₂ = ${fmt(pin.p2, 9)} kg m²/s\nenergy K = ${energy(pin.p1, pin.p2).toFixed(4)} J\n` +
       `parting time t* = ${tv}\nfrom: ${R.src}\n${R.rb}` + (pin.js ? `\n64-bit JavaScript: ${pin.js}` : '');
   }
@@ -479,22 +490,43 @@ async function gpuRun(P1, P2, watch, my, onChunk) {
 }
 async function computeView() {
   if (!gpu || !gpu.selftest || !gpu.selftest.ok) return;
-  const my = ++gen, W = WATCH_STEPS[watchI], N = Wc * Hc;
+  const my = ++gen, W = WATCH_STEPS[watchI], W1 = Math.min(W, W300), N = Wc * Hc;
   D = new Int32Array(N).fill(-2); liveWatch = W; dirty = true;
   const covered = new Uint8Array(N), t0 = performance.now(); info.steps = 0;
+  // Stage 1: every pixel to min(watch, 300 units), coarse to fine: every 8th pixel of each direction, then 4th, 2nd, the rest.
   for (const s of [8, 4, 2, 1]) {
     const idx = []; for (let j = 0; j < Hc; j += s) for (let i = 0; i < Wc; i += s) { const k = j * Wc + i; if (!covered[k]) { covered[k] = 1; idx.push(k); } }
     const P1 = new Float64Array(idx.length), P2 = new Float64Array(idx.length);
     idx.forEach((k, n) => { const [a, b] = pAt(k % Wc, Math.floor(k / Wc)); P1[n] = a; P2[n] = b; });
-    const done = new Uint8Array(idx.length);
+    const done = new Uint8Array(idx.length), late = W > W300 ? -4 : -1;
     const fill = (k, v) => { const i0 = k % Wc, j0 = Math.floor(k / Wc); for (let j = j0; j < Math.min(Hc, j0 + s); j++) for (let i = i0; i < Math.min(Wc, i0 + s); i++) D[j * Wc + i] = v; };
-    info.pass = `pass ${[8, 4, 2, 1].indexOf(s) + 1} of 4 (every ${s === 1 ? '' : s + 'th '}pixel, ${idx.length.toLocaleString('en')} kicks)`;
-    const T = await gpuRun(P1, P2, W, my, (T, k0) => {
-      let nd = 0; for (let n = 0; n < idx.length; n++) { if (!done[n] && (T[n] >= 0 || k0 >= W)) { done[n] = 1; fill(idx[n], T[n]); } nd += done[n]; }
-      info.pass = `pass ${[8, 4, 2, 1].indexOf(s) + 1} of 4 (every ${s === 1 ? '' : s + 'th '}pixel): ${(100 * k0 / W).toFixed(0)} % of the watch, ${(100 * nd / idx.length).toFixed(1)} % of its kicks settled`;
-      dirty = true;
+    const nm = `stage 1, pass ${[8, 4, 2, 1].indexOf(s) + 1} of 4 (every ${s === 1 ? '' : s + 'th '}pixel, to ${(W1 * H).toFixed(1)} s)`;
+    info.pass = nm;
+    const T = await gpuRun(P1, P2, W1, my, (T, k0) => {
+      let nd = 0; for (let n = 0; n < idx.length; n++) { if (!done[n] && (T[n] >= 0 || k0 >= W1)) { done[n] = 1; fill(idx[n], T[n] >= 0 ? T[n] : late); } nd += done[n]; }
+      info.pass = `${nm}: ${(100 * k0 / W1).toFixed(0)} % of the watch, ${(100 * nd / idx.length).toFixed(1)} % of its kicks settled`; dirty = true;
     });
     if (!T) return;
+  }
+  // Stage 2 (watch longer than 300 units): continue the pixels still together whose 17 x 17 neighbourhood holds a parted pixel, to the full
+  // watch, as runs t1 and t2 did. They restart from the kick (the states of stage 1 are not kept), which repeats 300 units of work each.
+  if (W > W300) {
+    const parted = new Uint8Array(N); for (let k = 0; k < N; k++) parted[k] = D[k] >= 0 ? 1 : 0;
+    const rowMax = new Uint8Array(N), near = new Uint8Array(N);
+    for (let j = 0; j < Hc; j++) for (let i = 0; i < Wc; i++) { let m = 0; for (let d = -NEAR; d <= NEAR && !m; d++) { const x = i + d; if (x >= 0 && x < Wc && parted[j * Wc + x]) m = 1; } rowMax[j * Wc + i] = m; }
+    for (let j = 0; j < Hc; j++) for (let i = 0; i < Wc; i++) { let m = 0; for (let d = -NEAR; d <= NEAR && !m; d++) { const y = j + d; if (y >= 0 && y < Hc && rowMax[y * Wc + i]) m = 1; } near[j * Wc + i] = m; }
+    const idx = []; for (let k = 0; k < N; k++) if (D[k] === -4 && near[k]) idx.push(k);
+    const P1 = new Float64Array(idx.length), P2 = new Float64Array(idx.length);
+    idx.forEach((k, n) => { const [a, b] = pAt(k % Wc, Math.floor(k / Wc)); P1[n] = a; P2[n] = b; D[k] = -1; });
+    const done = new Uint8Array(idx.length), nm = `stage 2: ${idx.length.toLocaleString('en')} pixels still together next to parted ones, to ${(W * H).toFixed(0)} s`;
+    info.pass = nm; dirty = true;
+    if (idx.length) {
+      const T = await gpuRun(P1, P2, W, my, (T, k0) => {
+        let nd = 0; for (let n = 0; n < idx.length; n++) { if (!done[n] && (T[n] >= 0 || k0 >= W)) { done[n] = 1; D[idx[n]] = T[n]; } nd += done[n]; }
+        info.pass = `${nm}: ${(100 * k0 / W).toFixed(0)} % of the watch, ${(100 * nd / idx.length).toFixed(1)} % settled`; dirty = true;
+      });
+      if (!T) return;
+    }
   }
   info.pass = `done: ${N.toLocaleString('en')} kicks in ${((performance.now() - t0) / 1000).toFixed(1)} s`; dirty = true;
 }
@@ -509,17 +541,19 @@ function viewChanged() {
 async function prove(M = 256) {
   $('prove').disabled = true; const W = WATCH_STEPS[watchI];
   const inV = t => !(t.cx + t.w / 2 < view.cx - view.w / 2 || t.cx - t.w / 2 > view.cx + view.w / 2 || t.cy + t.h / 2 < view.cy - viewH() / 2 || t.cy - t.h / 2 > view.cy + viewH() / 2);
-  const t = tiles.find(inV) || tiles[tiles.length - 1];
+  const t = tiles.find(t => inV(t) && t.watch_steps >= W) || tiles.find(t => t.watch_steps >= W);
   const x0 = Math.max(t.cx - t.w / 2, view.cx - view.w / 2), x1 = Math.min(t.cx + t.w / 2, view.cx + view.w / 2);
   const y0 = Math.max(t.cy - t.h / 2, view.cy - viewH() / 2), y1 = Math.min(t.cy + t.h / 2, view.cy + viewH() / 2);
   const c0 = Math.max(0, Math.floor(((x0 - t.cx) / t.w + .5) * t.W)), c1 = Math.min(t.W - 1, Math.floor(((x1 - t.cx) / t.w + .5) * t.W));
   const r0 = Math.max(0, Math.floor((.5 - (y1 - t.cy) / t.h) * t.H)), r1 = Math.min(t.H - 1, Math.floor((.5 - (y0 - t.cy) / t.h) * t.H));
-  let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  let seed = 12345, skipped = 0; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   const R = [], Cc = [], P1 = new Float64Array(M), P2 = new Float64Array(M), Sd = new Int32Array(M);
   for (let n = 0; n < M; n++) {
     const r = r0 + Math.floor(rnd() * (r1 - r0 + 1)), c = c0 + Math.floor(rnd() * (c1 - c0 + 1)); R.push(r); Cc.push(c);
     P1[n] = t.cx + ((2 * c + .5) / t.full_px[0] - .5) * t.w; P2[n] = t.cy - ((2 * r + .5) / t.full_px[1] - .5) * t.h;
-    const v = t.data[r * t.W + c]; Sd[n] = v >= 0 && v <= W ? v : -1;
+    const v = t.data[r * t.W + c];
+    if (v === -4 && W > W300 || v === -1 && W > t.watch_steps) { n--; if (++skipped > 20 * M) break; continue; }   // not followed this long
+    Sd[n] = v >= 0 && v <= W ? v : -1;
   }
   $('proveNote').textContent = `window ${t.name}: ${M} kept kicks, watch ${WATCH_UNITS[watchI]} units; GPU running…`;
   const my = gen; const Tg = await gpuRun(P1, P2, W, null, (T, k0) => { $('proveNote').textContent = `window ${t.name}: GPU ${(100 * k0 / W).toFixed(0)} % of the watch`; });
@@ -544,7 +578,8 @@ function zoom(f, p1 = view.cx, p2 = view.cy) { view = { cx: p1 + (view.cx - p1) 
 $('zIn').onclick = () => zoom(0.5); $('zOut').onclick = () => zoom(2);
 $('zPin').onclick = () => { if (pin) { view = { cx: pin.p1, cy: pin.p2, w: view.w / 8 }; viewChanged(); } };
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const t = tiles.find(x => x.name === b.dataset.go); if (t) { view = { cx: t.cx, cy: t.cy, w: t.w }; viewChanged(); } });
-$('watch').onchange = e => { watchI = +e.target.value; drawBar(); dirty = true; if (D && WATCH_STEPS[watchI] > liveWatch) viewChanged(); };
+$('watch').onchange = e => { const up = +e.target.value > watchI; watchI = +e.target.value; drawBar(); dirty = true;
+  if (up && (D ? WATCH_STEPS[watchI] > liveWatch : !storedEnough())) viewChanged(); };
 $('grid').onchange = e => { Wc = +e.target.value; Hc = Wc * 9 / 16; cv.width = Wc; cv.height = Hc; img = null; viewChanged(); };
 $('live').onclick = () => { liveAuto = !liveAuto; $('live').setAttribute('aria-pressed', liveAuto); if (liveAuto) viewChanged(); };
 $('force').onclick = () => computeView(); $('stop').onclick = () => { gen++; info.pass = 'stopped'; };
