@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a Trajectory Is</title>
+<!-- Fig. 13 film "What a trajectory is" (5 December 2026, big-space plots session), from the skill explainer-film's template (1080 x 1920, 30 fps).
+     A teaching film for Numa's question: what is drawn, what is the trajectory, what is conserved, and why calm kicks and wild kicks differ.
+     Order: the machine; its four numbers; the trajectory as their record in time; energy = motion + height; the p1-p2 shadow; momenta rescaled
+     so that motion energy is X^2 + Y^2; the height as a third axis Z = sqrt(V), giving the fixed energy dome X^2 + Y^2 + Z^2 = E; the kick map
+     as the dome's rim; a calm and a wild trajectory on the dome; why (regular motion keeps a second conserved quantity and lies on an invariant
+     torus: standard theory, e.g. Wikipedia "Kolmogorov-Arnold-Moser theorem", "Integrable system"; the coverage numbers are measured here).
+     Two pendulums: the first kicks of the crowds in crowds.json (40 J; calm phi 80.86 deg, wild phi 21.09 deg), integrated in the page with the
+     equations and step of the Fig. 13 kernels (tools/fig13/kaggle_fractal_deep.py). FILM.checks() proves every number on screen. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1676px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:26px; line-height:1.5; color:var(--ink2); white-space:pre; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">What a trajectory is</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, f) => a + (b - a) * f;
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#e2a2aa', DARK = '#140d10', BLUE = '#8ce6ff';
+const KCOL = '#ff9d51', VCOL = '#9fd49b';
+const FPS = 30, W = 1024, CALM = BLUE, WILD = ACC;
+
+// [name, seconds, kicker, title, sentence]: the sentence says what is on screen now.
+const SC = [
+    ['machine', 10, '1 · THE MACHINE', 'Two rods, one kick', 'Two equal rods hang straight down. We strike them once; from then on nothing pushes them and nothing rubs.'],
+    ['numbers', 14, '2 · FOUR NUMBERS', 'Two angles, two momenta', 'At every instant four numbers say everything about the pendulum: the angles θ₁, θ₂ of the rods and their momenta p₁, p₂.'],
+    ['path', 12, '3 · THE TRAJECTORY', 'The four numbers in time', 'The trajectory is this record of the four numbers. One kick gives exactly one record; nothing else decides it.'],
+    ['energy', 13, '4 · ENERGY HAS TWO PARTS', 'Motion plus height', 'Motion energy K and height energy V trade back and forth all the time. Their sum stays at 40 J.'],
+    ['shadow', 15, '5 · A SHADOW', 'Only two of the four numbers', 'Here only p₁ and p₂ are drawn. The same spot of this plane can carry different motion energies, because the energy needs the angles too.'],
+    ['round', 15, '6 · ROUND MOMENTA', 'Rescale the momenta', 'Rescale p₁, p₂ at every instant so that motion energy is X² + Y². The point stays inside a fixed circle and touches it only when both rods hang straight.'],
+    ['dome', 15, '7 · ADD THE HEIGHT', 'The energy surface', 'Lift each point by Z = √V. Then X² + Y² + Z² = 40 J at every moment: the whole trajectory lies on this fixed dome.'],
+    ['rim', 13, '8 · THE KICK MAP IS THE RIM', 'Every kick starts on the rim', 'A kick starts with both rods straight down, so on the rim. Coloured by how soon twins part, the rim is one ring of our map.'],
+    ['calm', 14, '9 · A CALM KICK', 'It keeps to a groove', 'Started on a black part of the rim, the trajectory slides back and forth along one narrow groove: 2.8 % of the dome in a minute.'],
+    ['wild', 14, '10 · A WILD KICK', 'It roams the dome', 'Started on a red part of the rim, the trajectory wanders: 69 % of the dome in the same minute.'],
+    ['why', 14, '11 · WHY', 'One rule, or two', 'A calm motion keeps a second hidden quantity besides its energy, which holds it in a groove. A wild one keeps only its energy, so it roams.'],
+    ['end', 11, '12 · WHAT THE COLOURS MEAN', 'Groove or no groove', 'Black on the map: the trajectory has a groove, and twins stay together. Red: no groove, and twins part.'],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+const inS = (f, a, b) => f >= ST[a][0] && f < ST[b || a][1];
+
+// ------------------------------------------------------------------ physics (same equations and step as tools/fig13/kaggle_fractal_deep.py)
+let D, PA, PB, PC, U1, U2, H; const TMAX = 60, SUB = 20; let NS, TR = {}, EMAX = 0, SPH = 0, RORTH = 0, R0ERR = 0, COVER = {}, PAIR = null;
+function deriv(q1, q2, p1, p2, o) {
+    const d = q1 - q2, cs = Math.cos(d), sn = Math.sin(d), det = PA * PB - PC * PC * cs * cs;
+    const w1 = (PB * p1 - PC * cs * p2) / det, w2 = (PA * p2 - PC * cs * p1) / det, e = PC * w1 * w2 * sn;
+    o[0] = w1; o[1] = w2; o[2] = -e - U1 * Math.sin(q1); o[3] = e - U2 * Math.sin(q2);
+}
+const k1 = new Float64Array(4), k2 = new Float64Array(4), k3 = new Float64Array(4), k4 = new Float64Array(4);
+function rk4(y, h) {
+    deriv(y[0], y[1], y[2], y[3], k1);
+    deriv(y[0] + .5 * h * k1[0], y[1] + .5 * h * k1[1], y[2] + .5 * h * k1[2], y[3] + .5 * h * k1[3], k2);
+    deriv(y[0] + .5 * h * k2[0], y[1] + .5 * h * k2[1], y[2] + .5 * h * k2[2], y[3] + .5 * h * k2[3], k3);
+    deriv(y[0] + h * k3[0], y[1] + h * k3[1], y[2] + h * k3[2], y[3] + h * k3[3], k4);
+    for (let i = 0; i < 4; i++) y[i] += h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+}
+const Vof = (q1, q2) => U1 * (1 - Math.cos(q1)) + U2 * (1 - Math.cos(q2));
+function Kof(q1, q2, p1, p2) { const cs = Math.cos(q1 - q2), det = PA * PB - PC * PC * cs * cs; return (PB * p1 * p1 - 2 * PC * cs * p1 * p2 + PA * p2 * p2) / (2 * det); }
+function Sroot(q1, q2) {                                    // symmetric square root of M(theta)^-1 / 2, so that |S p|^2 = K
+    const cs = Math.cos(q1 - q2), det = PA * PB - PC * PC * cs * cs, a = PB / (2 * det), b = -PC * cs / (2 * det), d = PA / (2 * det);
+    const s = Math.sqrt(a * d - b * b), t = Math.sqrt(a + d + 2 * s); return [(a + s) / t, b / t, (d + s) / t];
+}
+const r3 = Math.sqrt(3), r37 = Math.sqrt(3 / 7), SF = [[r3 / 4, r3 / 4], [-5 * r37 / 4, 11 * r37 / 4]]; let R;   // kick map spin/fold axes
+function setR() {
+    const [x, y, z] = Sroot(0, 0), dt = x * z - y * y, Si = [[z / dt, -y / dt], [-y / dt, x / dt]];
+    R = [[SF[0][0] * Si[0][0] + SF[0][1] * Si[1][0], SF[0][0] * Si[0][1] + SF[0][1] * Si[1][1]], [SF[1][0] * Si[0][0] + SF[1][1] * Si[1][0], SF[1][0] * Si[0][1] + SF[1][1] * Si[1][1]]];
+    RORTH = Math.max(Math.abs(R[0][0] ** 2 + R[1][0] ** 2 - 1), Math.abs(R[0][1] ** 2 + R[1][1] ** 2 - 1), Math.abs(R[0][0] * R[0][1] + R[1][0] * R[1][1]));
+}
+function XYZ(q1, q2, p1, p2) { const [x, y, z] = Sroot(q1, q2), u = x * p1 + y * p2, v = y * p1 + z * p2; return [R[0][0] * u + R[0][1] * v, R[1][0] * u + R[1][1] * v, Math.sqrt(Math.max(0, Vof(q1, q2)))]; }
+// one stored sample: theta1, theta2, p1, p2, X, Y, Z, K, V, omega1, omega2
+const NV = 11;
+function simulate() {
+    NS = Math.round(TMAX / (SUB * H)) + 1; setR();
+    for (const p of [[3, 0], [0, 3], [1.7, -2.2]]) { const a = XYZ(0, 0, p[0], p[1]); R0ERR = Math.max(R0ERR, Math.abs(a[0] - SF[0][0] * p[0] - SF[0][1] * p[1]), Math.abs(a[1] - SF[1][0] * p[0] - SF[1][1] * p[1])); }
+    for (const nm of ['calm', 'chaos']) {
+        const c = D.crowds[nm], y = new Float64Array([0, 0, c.p1[0], c.p2[0]]), a = new Float64Array(NS * NV), E0 = Kof(0, 0, y[2], y[3]), cells = new Set(), r = Math.sqrt(E0);
+        for (let s = 0; s < NS; s++) {
+            if (s) for (let k = 0; k < SUB; k++) rk4(y, H);
+            const g = XYZ(y[0], y[1], y[2], y[3]), K = Kof(y[0], y[1], y[2], y[3]), V = Vof(y[0], y[1]), cs = Math.cos(y[0] - y[1]), det = PA * PB - PC * PC * cs * cs;
+            a.set([y[0], y[1], y[2], y[3], g[0], g[1], g[2], K, V, (PB * y[2] - PC * cs * y[3]) / det, (PA * y[3] - PC * cs * y[2]) / det], s * NV);
+            EMAX = Math.max(EMAX, Math.abs(K + V - E0)); SPH = Math.max(SPH, Math.abs(g[0] ** 2 + g[1] ** 2 + g[2] ** 2 - E0));
+            // 12 height bands x 24 sectors: equal areas on a hemisphere (Archimedes: equal heights, equal areas)
+            cells.add(Math.min(11, Math.floor(12 * g[2] / r)) * 24 + Math.floor(24 * (Math.atan2(g[1], g[0]) + Math.PI) / (2 * Math.PI)) % 24);
+        }
+        TR[nm] = { a, E0 }; COVER[nm] = cells.size / 288;
+    }
+    // caption 5: two moments of the calm trajectory with nearly the same p1, p2 but different motion energy
+    const A = TR.calm.a; let best = null;
+    for (let i = 0; i < NS; i += 3) for (let j = i + 60; j < NS; j += 3) {
+        const dp = Math.hypot(A[i * NV + 2] - A[j * NV + 2], A[i * NV + 3] - A[j * NV + 3]); if (dp > 0.12) continue;
+        const dK = Math.abs(A[i * NV + 7] - A[j * NV + 7]); if (!best || dK > best.dK) best = { i, j, dp, dK };
+    }
+    PAIR = best;
+}
+const sm = (nm, t) => { const s = clamp(Math.round(t / (SUB * H)), 0, NS - 1); return [...TR[nm].a.subarray(s * NV, s * NV + NV), s]; };
+const idx = t => clamp(Math.round(t / (SUB * H)), 0, NS - 1);
+
+// ------------------------------------------------------------------ the clock of the simulation, per scene
+function tOf(f) {
+    if (f < ST.shadow[0]) return Math.max(0, (f - ST.machine[0]) / FPS - 2);                 // scenes 1-4: true speed, from 2 s into scene 1
+    if (f < ST.rim[0]) return Math.max(0, (f - ST.shadow[0]) / FPS - 1.5);                  // scenes 5-7: back to the kick, true speed again
+    if (f < ST.calm[0]) return 0;                                                            // scene 8: the start, on the rim
+    return 60 * clamp((sec('calm', f) - 1.5) / 11.5, 0, 1);                                   // scene 9: a minute in 11.5 s (5.2 x)
+}
+function tWild(f) { return f < ST.wild[0] ? 0 : 60 * clamp((sec('wild', f) - 1.5) / 11.5, 0, 1); }
+function speed(f) { return f < ST.rim[0] ? (tOf(f) > 0 ? 1 : 0) : inS(f, 'calm') ? 60 / 11.5 : inS(f, 'wild') ? 60 / 11.5 : 0; }
+
+// ------------------------------------------------------------------ drawing helpers
+function label(g, txt, x, y, col, size, align) {
+    size = size || 24; g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 12, W - w - 12); y = clamp(y, size + 6, W - 14);
+    g.fillStyle = 'rgba(20,13,16,.78)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y);
+}
+function box(g, x, y, w, h, a) { g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.32)'; g.lineWidth = 1.5; g.strokeRect(x + .5, y + .5, w - 1, h - 1); g.restore(); }
+function pendulum(g, s, cx, cy, L, col, lw, a) {
+    if (a <= 0.01) return; const ax = cx + L * Math.sin(s[0]), ay = cy + L * Math.cos(s[0]), bx = ax + L * Math.sin(s[1]), by = ay + L * Math.cos(s[1]);
+    g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(ax, ay); g.lineTo(bx, by); g.stroke();
+    g.fillStyle = INK; g.beginPath(); g.arc(cx, cy, lw * 0.8, 0, 7); g.fill(); g.restore();
+}
+// scene 1-4: the pendulum (left), the four numbers as bars (right), the record in time (below)
+function bars(g, s, a) {
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a; const x0 = 560, w = 420, rows = [['θ₁', s[0], Math.PI, 'rad'], ['θ₂', s[1], Math.PI, 'rad'], ['p₁', s[2], 12, 'kg m²/s'], ['p₂', s[3], 12, 'kg m²/s']];
+    rows.forEach(([nm, v, m, u], i) => {
+        const y = 70 + i * 105, c = x0 + w / 2, vv = i < 2 ? Math.atan2(Math.sin(v), Math.cos(v)) : v, len = clamp(vv / m, -1, 1) * w / 2;
+        g.strokeStyle = 'rgba(245,241,234,.3)'; g.lineWidth = 1.5; g.strokeRect(x0, y, w, 30); g.beginPath(); g.moveTo(c, y - 6); g.lineTo(c, y + 36); g.stroke();
+        g.fillStyle = i < 2 ? INK2 : CALM; g.fillRect(Math.min(c, c + len), y + 4, Math.abs(len), 22);
+        label(g, `${nm} = ${vv >= 0 ? ' ' : '−'}${Math.abs(vv).toFixed(2)} ${u}`, x0, y + 70, INK, 22);
+    });
+    g.restore();
+}
+function strip(g, f, t, a, which) {                          // the last 20 s of the record; which: 'four' or 'energy'
+    if (a <= 0.01) return; const x0 = 20, x1 = 1004, y0 = 540, y1 = 1000, T0 = Math.max(0, t - 20), A = TR.calm.a; g.save(); g.globalAlpha = a;
+    box(g, x0, y0, x1 - x0, y1 - y0, 1); const X = tt => x0 + 70 + (x1 - x0 - 90) * (tt - T0) / 20;
+    const lane = (k, lo, hi, top, bot, col, lab) => {
+        g.strokeStyle = col; g.lineWidth = 2.5; g.beginPath(); let first = true;
+        for (let i = idx(T0); i <= idx(t); i++) { const v = A[i * NV + k], vv = k < 2 ? Math.atan2(Math.sin(v), Math.cos(v)) : v, yy = bot - (bot - top) * (vv - lo) / (hi - lo); first ? g.moveTo(X(i * SUB * H), yy) : g.lineTo(X(i * SUB * H), yy); first = false; }
+        g.stroke(); label(g, lab, x0 + 8, top + 22, col, 20);
+    };
+    if (which === 'four') {
+        lane(0, -Math.PI, Math.PI, y0 + 10, y0 + 110, INK2, 'θ₁'); lane(1, -Math.PI, Math.PI, y0 + 120, y0 + 220, INK2, 'θ₂');
+        lane(2, -12, 12, y0 + 235, y0 + 335, CALM, 'p₁'); lane(3, -12, 12, y0 + 345, y0 + 445, CALM, 'p₂');
+    } else {
+        const top = y0 + 40, bot = y1 - 40, Y = e => bot - (bot - top) * e / 45;
+        g.strokeStyle = 'rgba(245,241,234,.25)'; g.lineWidth = 1; for (const e of [0, 10, 20, 30, 40]) { g.beginPath(); g.moveTo(x0 + 70, Y(e)); g.lineTo(x1 - 20, Y(e)); g.stroke(); label(g, `${e} J`, x0 + 6, Y(e) + 8, MUTED, 18); }
+        for (const [k, col] of [[7, KCOL], [8, VCOL]]) { g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); let first = true; for (let i = idx(T0); i <= idx(t); i++) { const yy = Y(A[i * NV + k]); first ? g.moveTo(X(i * SUB * H), yy) : g.lineTo(X(i * SUB * H), yy); first = false; } g.stroke(); }
+        g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); let first = true; for (let i = idx(T0); i <= idx(t); i++) { const yy = Y(A[i * NV + 7] + A[i * NV + 8]); first ? g.moveTo(X(i * SUB * H), yy) : g.lineTo(X(i * SUB * H), yy); first = false; } g.stroke();
+        label(g, 'K + V (total)', x1 - 230, Y(40) - 12, INK, 20); label(g, 'K (motion)', x1 - 200, y0 + 30, KCOL, 20); label(g, 'V (height)', x1 - 390, y0 + 30, VCOL, 20);
+    }
+    label(g, `time: the last ${Math.min(20, t).toFixed(0)} s`, x1 - 300, y1 - 12, MUTED, 18);
+    g.restore();
+}
+// scenes 5-6: planes. p-plane: +-12 kg m^2/s; X-Y plane: +-8 sqrt(J). Centre (430, 512), half-size 400 px.
+const PC0 = [400, 540], PH = 380;
+const pXY = (u, v, m) => [PC0[0] + PH * u / m, PC0[1] - PH * v / m];
+function plane(g, f, t, a, kind) {
+    if (a <= 0.01) return; const A = TR.calm.a, m = kind === 'p' ? 12 : 8, ku = kind === 'p' ? 2 : 4, kv = kind === 'p' ? 3 : 5; g.save(); g.globalAlpha = a;
+    g.strokeStyle = 'rgba(245,241,234,.22)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(PC0[0] - PH, PC0[1]); g.lineTo(PC0[0] + PH, PC0[1]); g.moveTo(PC0[0], PC0[1] - PH); g.lineTo(PC0[0], PC0[1] + PH); g.stroke();
+    if (kind === 'xy') {                                            // the fixed circle X^2 + Y^2 = 40
+        const r = Math.sqrt(40); g.strokeStyle = INK; g.lineWidth = 3; g.setLineDash([12, 9]); g.beginPath(); for (let i = 0; i <= 160; i++) { const q = pXY(r * Math.cos(i / 80 * Math.PI), r * Math.sin(i / 80 * Math.PI), m); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); g.setLineDash([]);
+        const q = pXY(r * Math.cos(2.4), r * Math.sin(2.4), m); label(g, 'X² + Y² = 40 J: both rods straight down', q[0] - 20, q[1] - 20, INK, 20);
+    }
+    const n = idx(t); g.strokeStyle = CALM; g.lineWidth = 2; g.globalAlpha = 0.75 * a; g.beginPath();
+    for (let i = 0; i <= n; i++) { const q = pXY(A[i * NV + ku], A[i * NV + kv], m); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); g.globalAlpha = a;
+    const s = sm('calm', t), q = pXY(s[ku], s[kv], m);
+    if (kind === 'xy' && s[8] < 0.4) { g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.arc(q[0], q[1], 26, 0, 7); g.stroke(); }
+    g.fillStyle = CALM; g.beginPath(); g.arc(q[0], q[1], 11, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke();
+    if (kind === 'p' && PAIR && t > PAIR.j * SUB * H) {             // the two moments with the same p but different motion energy
+        for (const [k, dy] of [[PAIR.i, -26], [PAIR.j, 34]]) { const qq = pXY(A[k * NV + 2], A[k * NV + 3], m); g.strokeStyle = KCOL; g.lineWidth = 3; g.beginPath(); g.arc(qq[0], qq[1], 16, 0, 7); g.stroke(); label(g, `t = ${(k * SUB * H).toFixed(1)} s: K = ${A[k * NV + 7].toFixed(1)} J`, qq[0] + 24, qq[1] + dy, KCOL, 20); }
+    }
+    label(g, kind === 'p' ? 'p₁ →' : 'X →', PC0[0] + PH - 10, PC0[1] + 34, INK, 20, 'right'); label(g, kind === 'p' ? 'p₂ ↑' : 'Y ↑', PC0[0] + 12, PC0[1] - PH + 22, INK, 20);
+    label(g, kind === 'p' ? 'kg m²/s, −12 … 12' : '√J, −8 … 8', PC0[0] - PH + 6, PC0[1] + PH - 10, MUTED, 18);
+    g.restore();
+}
+// the dome: centre (cx, cy), radius on screen rs; view: m (0 flat disc seen from above, 1 dome), el (elevation), az (turn)
+function P(cx, cy, rs, X, Y, Z, v) { const s = rs / Math.sqrt(40), ca = Math.cos(v.az), sa = Math.sin(v.az), ce = Math.cos(v.el), se = Math.sin(v.el), z = Z * v.m, u = ca * X - sa * Y, w = sa * X + ca * Y; return [cx + s * u, cy - s * (se * w + ce * z)]; }
+function dome(g, cx, cy, rs, v, a, ringA) {
+    if (a <= 0.01) return; const r = Math.sqrt(40); g.save(); g.globalAlpha = a * v.m; g.lineWidth = 1.2;
+    for (let k = 1; k <= 4; k++) { const Z = r * k / 5, rr = Math.sqrt(40 - Z * Z); g.strokeStyle = 'rgba(245,241,234,.2)'; g.beginPath(); for (let i = 0; i <= 96; i++) { const q = P(cx, cy, rs, rr * Math.cos(i / 48 * Math.PI), rr * Math.sin(i / 48 * Math.PI), Z, v); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); }
+    for (let k = 0; k < 12; k++) { const t = k / 6 * Math.PI; g.strokeStyle = 'rgba(245,241,234,.14)'; g.beginPath(); for (let i = 0; i <= 40; i++) { const al = i / 40 * Math.PI / 2, q = P(cx, cy, rs, r * Math.cos(al) * Math.cos(t), r * Math.cos(al) * Math.sin(t), r * Math.sin(al), v); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); }
+    g.restore(); g.save(); g.globalAlpha = a;
+    if (ringA > 0.01) {                                         // the rim coloured by the stored parting times of the 40 J ring
+        const n = D.ring_tstar_s.length; g.lineWidth = 14 * (rs / 400) + 4;
+        for (let j = 0; j < n; j++) { const p0 = (D.ring_phi_deg[j] - 0.4) * Math.PI / 180, p1 = (D.ring_phi_deg[j] + 0.4) * Math.PI / 180, q0 = P(cx, cy, rs, r * Math.cos(p0), r * Math.sin(p0), 0, v), q1 = P(cx, cy, rs, r * Math.cos(p1), r * Math.sin(p1), 0, v);
+            g.globalAlpha = a * ringA; g.strokeStyle = tcol(D.ring_tstar_s[j]); g.beginPath(); g.moveTo(q0[0], q0[1]); g.lineTo(q1[0], q1[1]); g.stroke(); }
+        g.globalAlpha = a;
+    }
+    g.strokeStyle = INK; g.lineWidth = 2.5; g.setLineDash([10, 8]); g.beginPath(); for (let i = 0; i <= 160; i++) { const q = P(cx, cy, rs, r * Math.cos(i / 80 * Math.PI), r * Math.sin(i / 80 * Math.PI), 0, v); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); g.setLineDash([]);
+    g.restore();
+}
+function domeTrail(g, nm, t, cx, cy, rs, v, a, lw) {
+    if (a <= 0.01) return; const A = TR[nm].a, n = idx(t), col = nm === 'calm' ? CALM : WILD; g.save(); g.globalAlpha = 0.6 * a; g.strokeStyle = col; g.lineWidth = lw; g.beginPath();
+    for (let i = 0; i <= n; i++) { const q = P(cx, cy, rs, A[i * NV + 4], A[i * NV + 5], A[i * NV + 6], v); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke();
+    const s = sm(nm, t), q = P(cx, cy, rs, s[4], s[5], s[6], v); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(q[0], q[1], 10, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); g.restore();
+}
+const tcol = t => { if (t < 0) return 'rgb(0,0,0)'; const u = clamp(Math.log(clamp(t, 0.3, 958) / 0.3) / Math.log(958 / 0.3), 0, 1), c = D.lut[Math.round(u * 255)]; return `rgb(${c[0]},${c[1]},${c[2]})`; };
+function viewOne(f) {                                           // the single big dome, scenes 6 (flat) -> 7 (dome) -> 8 (rim)
+    const m = inS(f, 'round') ? 0 : f < ST.round[0] ? 0 : ramp('dome', f, 1.0, 4.0), el = lerp(Math.PI / 2, 0.45, m);
+    const az = f >= ST.dome[0] ? 0.7 * ramp('dome', f, 5.5, 9) + 0.5 * ramp('rim', f, 0, 12) : 0; return { m: f >= ST.rim[0] ? 1 : m, el: f >= ST.rim[0] ? 0.45 : el, az };
+}
+function viewTwo(f) { return { m: 1, el: 0.5, az: 1.2 + 0.6 * ramp('calm', f, 0, 14) + 0.6 * ramp('wild', f, 0, 14) + 0.5 * ramp('why', f, 0, 14) + 0.3 * ramp('end', f, 0, 11) }; }
+
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    const t = tOf(f), s = sm('calm', t);
+    // part A (scenes 1-4): the machine, its numbers, its record, its energy
+    const aA = ramp('machine', f, 0.2, 1.2) * (1 - ramp('shadow', f, 0, 1.0));
+    if (aA > 0.01) {
+        const big = inS(f, 'machine') ? 1 : 1 - ramp('numbers', f, 0, 1.2), cx = lerp(270, 512, big), cy = lerp(250, 300, big), L = lerp(105, 150, big);
+        box(g, lerp(20, 212, big), 20, lerp(500, 600, big), lerp(500, 620, big), aA);
+        pendulum(g, s, cx, cy, L, CALM, 9, aA);
+        if (f < ST.numbers[0] + 3 * FPS) { g.save(); g.globalAlpha = aA * (1 - ramp('numbers', f, 0, 1)); label(g, 'pivot, fixed', cx + 16, cy - 14, MUTED, 20); label(g, 'rods: 1 kg, 1 m each', cx + 40, cy + 2.4 * L, MUTED, 20); g.restore(); }
+        if (f >= ST.numbers[0]) {
+            const ab = ramp('numbers', f, 0.6, 1.2) * aA; bars(g, s, ab);
+            if (ab > 0.01) { g.save(); g.globalAlpha = ab; const ax = cx + L * Math.sin(s[0]), ay = cy + L * Math.cos(s[0]); g.strokeStyle = 'rgba(245,241,234,.35)'; g.setLineDash([5, 5]); g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx, cy + 1.2 * L); g.moveTo(ax, ay); g.lineTo(ax, ay + 0.9 * L); g.stroke(); g.setLineDash([]);
+                label(g, 'θ₁', cx + 10, cy + 0.6 * L, INK, 22); label(g, 'θ₂', ax + 10, ay + 0.5 * L, INK, 22); g.restore(); }
+        }
+        if (f >= ST.path[0]) { const ap = aA * ramp('path', f, 0.4, 1.2), ae = aA * ramp('energy', f, 0.4, 1.2); strip(g, f, t, ap * (1 - ae), 'four'); strip(g, f, t, ae, 'energy'); }
+    }
+    // part B (scenes 5-7): the shadow, the round momenta, the dome; part C (scene 8): the rim
+    const aP = ramp('shadow', f, 0.6, 1.2) * (1 - ramp('round', f, 0, 1.0)), aR = ramp('round', f, 0.6, 1.2) * (1 - (f >= ST.dome[0] ? 0 : 0)) * (1 - ramp('calm', f, 0, 1.0));
+    plane(g, f, t, aP, 'p');
+    if (inS(f, 'round')) plane(g, f, t, aR, 'xy');
+    if (f >= ST.dome[0] && f < ST.calm[0] + FPS) {
+        const v = viewOne(f), a = 1 - ramp('calm', f, 0, 1.0); dome(g, 400, 580, 360, v, a, ramp('rim', f, 1.0, 2.0));
+        domeTrail(g, 'calm', f >= ST.rim[0] ? 0 : t, 400, 580, 360, v, a, 2);
+        if (f >= ST.rim[0]) { const sp = D.crowds.calm.phi_deg * Math.PI / 180, q = P(400, 580, 360, Math.sqrt(40) * Math.cos(sp), Math.sqrt(40) * Math.sin(sp), 0, v); g.save(); g.globalAlpha = a * ramp('rim', f, 4, 1); label(g, 'the calm kick starts here', q[0] + 24, q[1] - 24, CALM, 21); g.restore(); }
+    }
+    if (inS(f, 'shadow', 'rim')) { box(g, 800, 20, 204, 220, 1); pendulum(g, s, 902, 84, 46, CALM, 6, 1); label(g, `t = ${t.toFixed(1)} s`, 812, 228, MUTED, 18); }
+    // part D (scenes 9-12): calm and wild trajectories on the dome, side by side
+    if (f >= ST.calm[0]) {
+        const v = viewTwo(f), a = ramp('calm', f, 0.2, 1.2), tw = tWild(f), ac = a, aw = ramp('wild', f, 0.2, 1.2);
+        dome(g, 256, 380, 220, v, ac, 1); domeTrail(g, 'calm', t, 256, 380, 220, v, ac, 1.6);
+        dome(g, 768, 380, 220, v, aw, 1); if (f >= ST.wild[0]) domeTrail(g, 'chaos', tw, 768, 380, 220, v, aw, 1.2);
+        label(g, `calm kick · φ ${D.crowds.calm.phi_deg.toFixed(1)}°`, 40, 60, CALM, 22); if (aw > 0.01) { g.save(); g.globalAlpha = aw; label(g, `wild kick · φ ${D.crowds.chaos.phi_deg.toFixed(1)}°`, 552, 60, WILD, 22); g.restore(); }
+        pendulum(g, sm('calm', t), 256, 720, 80, CALM, 7, ac); if (aw > 0.01) pendulum(g, sm('chaos', tw), 768, 720, 80, WILD, 7, aw);
+        box(g, 76, 620, 360, 380, ac); if (aw > 0.01) box(g, 588, 620, 360, 380, aw);
+    }
+    captions(f); readout(f, t);
+}
+function readout(f, t) {
+    const s = sm('calm', t), sp = speed(f), head = `t = ${t.toFixed(2)} s` + (sp ? `   (${sp === 1 ? 'true speed' : sp.toFixed(1) + ' × true speed'})` : '');
+    let r;
+    if (f < ST.numbers[0]) r = `${head}\nkick: p₁ = ${D.crowds.calm.p1[0].toFixed(3)}, p₂ = ${D.crowds.calm.p2[0].toFixed(3)} kg m²/s, both rods straight down\nenergy of the kick: ${TR.calm.E0.toFixed(4)} J`;
+    else if (f < ST.path[0]) r = `${head}   ω₁ = ${s[9].toFixed(2)}, ω₂ = ${s[10].toFixed(2)} rad/s (rod speeds)\nmomentum = how much turning the rods carry:\np₁ = (4/3)ω₁ + ½cos(θ₁−θ₂)ω₂ = ${s[2].toFixed(2)} kg m²/s\np₂ = ½cos(θ₁−θ₂)ω₁ + (1/3)ω₂ = ${s[3].toFixed(2)} kg m²/s`;
+    else if (f < ST.energy[0]) r = `${head}\n(θ₁, θ₂, p₁, p₂) = (${s[0].toFixed(2)}, ${s[1].toFixed(2)}, ${s[2].toFixed(2)}, ${s[3].toFixed(2)})\nthe rule that moves them: Hamilton's equations, stepped every 0.83 ms`;
+    else if (f < ST.shadow[0]) r = `${head}\nK = ${s[7].toFixed(3).padStart(7)} J   V = ${s[8].toFixed(3).padStart(7)} J\nK + V = ${(s[7] + s[8]).toFixed(4)} J`;
+    else if (f < ST.round[0]) r = `${head}\np₁ = ${s[2].toFixed(2)}, p₂ = ${s[3].toFixed(2)}   K = ${s[7].toFixed(2)} J\nK = ½ pᵀ M(θ)⁻¹ p: it needs the angles, not only p₁, p₂`;
+    else if (f < ST.dome[0]) r = `${head}\nX = ${s[4].toFixed(2)}, Y = ${s[5].toFixed(2)}   X² + Y² = K = ${s[7].toFixed(2)} J\n= 40 J only when V = 0, both rods straight down (now V = ${s[8].toFixed(2)} J)`;
+    else if (f < ST.rim[0]) r = `${head}\nX² + Y² = ${(s[4] ** 2 + s[5] ** 2).toFixed(3)}   Z² = V = ${(s[6] ** 2).toFixed(3)}\nX² + Y² + Z² = ${(s[4] ** 2 + s[5] ** 2 + s[6] ** 2).toFixed(4)} J`;
+    else if (f < ST.calm[0]) r = `the rim: 512 kicks of 40 J, coloured by the stored parting time\n(black: twins never part in 958 s)   calm kick: φ = ${D.crowds.calm.phi_deg.toFixed(2)}°`;
+    else { const tw = tWild(f), w = sm('chaos', tw); r = `calm t = ${t.toFixed(1)} s   X²+Y²+Z² = ${(s[4] ** 2 + s[5] ** 2 + s[6] ** 2).toFixed(4)} J   dome covered ${f >= ST.wild[0] ? (100 * COVER.calm).toFixed(1) : '…'} %\n` +
+        (f >= ST.wild[0] ? `wild t = ${tw.toFixed(1)} s   X²+Y²+Z² = ${(w[4] ** 2 + w[5] ** 2 + w[6] ** 2).toFixed(4)} J   dome covered ${f >= ST.why[0] ? (100 * COVER.chaos).toFixed(1) : '…'} %` : '') +
+        (f >= ST.end[0] ? `\nstored: calm kick never parts in 958 s; wild kick parts after ${D.crowds.chaos.stored_tstar_s.toFixed(2)} s` : ''); }
+    if ($('read').textContent !== r) $('read').textContent = r;
+}
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
+    add('energy kept over 60 s, drift below 5e-5 J (shown to 4 decimals)', EMAX < 5e-5, EMAX.toExponential(2));
+    add('every point lies on the dome X² + Y² + Z² = E to 5e-5 J', SPH < 5e-5, SPH.toExponential(2));
+    add('R is a rotation', RORTH < 1e-12, RORTH.toExponential(2));
+    add('at θ = 0 the axes X, Y are the kick map spin/fold axes', R0ERR < 1e-12, R0ERR.toExponential(2));
+    add('caption 4: the sum stays at 40 J (start energy of the calm kick)', Math.abs(TR.calm.E0 - 40) < 0.005, TR.calm.E0.toFixed(4));
+    add('caption 5: two moments with nearly the same p (< 0.12 kg m²/s apart) but motion energies more than 5 J apart', PAIR && PAIR.dK > 5, PAIR ? `Δp ${PAIR.dp.toFixed(3)}, ΔK ${PAIR.dK.toFixed(2)} J at t = ${(PAIR.i * SUB * H).toFixed(1)} s and ${(PAIR.j * SUB * H).toFixed(1)} s` : 'none');
+    add('caption 9: the calm trajectory covers 2.8 % of the dome in 60 s', (100 * COVER.calm).toFixed(1) === '2.8', (100 * COVER.calm).toFixed(2));
+    add('caption 10: the wild trajectory covers 69 % of the dome in 60 s', Math.round(100 * COVER.chaos) === 69, (100 * COVER.chaos).toFixed(2));
+    add('caption 8 and 9: the calm kick is black on the stored ring (never parts in 958 s)', D.crowds.calm.stored_tstar_s < 0, D.crowds.calm.stored_tstar_s);
+    add('caption 10: the wild kick is coloured on the stored ring (parts)', D.crowds.chaos.stored_tstar_s > 0, D.crowds.chaos.stored_tstar_s);
+    let pmax = 0, xmax = 0; for (let i = 0; i < NS; i++) { const A = TR.calm.a; pmax = Math.max(pmax, Math.abs(A[i * NV + 2]), Math.abs(A[i * NV + 3])); xmax = Math.max(xmax, Math.abs(A[i * NV + 4]), Math.abs(A[i * NV + 5])); }
+    add('the calm momenta stay inside the drawn ranges (|p| < 12, |X|, |Y| < 8)', pmax < 12 && xmax < 8, `${pmax.toFixed(2)}, ${xmax.toFixed(2)}`);
+    SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    return out;
+}
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    D = await (await fetch('crowds.json')).json();
+    PA = D.physics.A; PB = D.physics.B; PC = D.physics.C; U1 = D.physics.U1; U2 = D.physics.U2; H = D.step_s;
+    simulate();
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>
