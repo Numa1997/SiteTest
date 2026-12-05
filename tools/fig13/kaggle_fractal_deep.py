@@ -26,7 +26,7 @@ PHYS = dict(m=1.0, l=1.0, g=9.8,
             twin_dtheta1=1e-4)               # the twin's offset in theta1, rad
 VERSION = 'v3'                                # which job list below this notebook version runs (the launcher sets this line)
 RUN = dict(commit=os.environ.get('FIG13_COMMIT', 'see notes/fig13/fractal-time/deep/state.md'),
-           budget_s=3.0 * 3600,              # no job starts if half its worst case would pass this
+           budget_s=3.5 * 3600,              # no job starts if half its worst case would pass this
            chunk_steps=2000,                 # steps per kernel call
            tile=1 << 21,                     # most kicks per tile (and never more than half a job)
            compact_below=0.8,                # take finished kicks off the GPU when fewer than this share is still running
@@ -71,6 +71,10 @@ VERSIONS = {
         dict(kind='check'),
         dict(kind='rings', exp='Z2', name='zoom2', E0=101.6666666667 + 10.0 / 3840, dE=10.0 / 1920, nE=1920, nphi=3072, phi_deg=[41.3333333333, 45.3333333333],
              watch_units=300.0, tail_units=3000.0, tail_R=8, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
+    'z3': dict(note='z3: zoom 3, the right edge of the calm island of the tree (the black Christmas tree), E 25 ... 36 J x phi 88.5 ... 97.5 deg, 1100 rows x 1800 columns; 300 units, then EVERY start not parted followed to 3000 units; the fractal test f(k) is stored in the B json', jobs=[
+        dict(kind='check'),
+        dict(kind='rings', exp='Z3', name='zoom3', E0=25.0 + 11.0 / 2200, dE=11.0 / 1100, nE=1100, nphi=1800, phi_deg=[88.5, 97.5], watch_units=300.0,
+             tail_units=3000.0, tail_R=8, tail_all=True, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
     't1': dict(note='t1: the eye, watched to 3000 units, only the kicks of v4 not parted at 300 units with a parted kick within 8 pixels', jobs=[
         dict(kind='check'),
         dict(kind='mask', exp='E1', name='eye4k_tail3000', centre=[0.0, 0.0], width=28.8, px=[3840, 2160], watch_units=3000.0, step_mult=2,
@@ -378,7 +382,7 @@ def job_rings(job):
                  parted_share_by_ring=[float(x) for x in parted.mean(1)])
     save_json(name + '_A.json', metaA); TIM['jobs'][name + '_A'] = dict(run_s=secs, worst_case_s=worst, speed=w / secs)
     log(f"saved {name} pass A: parted within {job['watch_units']:g} units {metaA['parted_share']:.4f}; {secs:.0f} s of a worst case of {worst:.0f} s")
-    sel = tail_select(parted, int(job['tail_R']), job.get('phi_deg') is None); idx = np.flatnonzero(sel.ravel())
+    sel = (~parted) if job.get('tail_all') else tail_select(parted, int(job['tail_R']), job.get('phi_deg') is None)   # tail_all: follow every start not parted; idx = np.flatnonzero(sel.ravel())
     jb = dict(job, watch_units=job['tail_units'], checkpoints=job.get('tail_checkpoints', [])); hb, nb, cub, cpsb = plan(jb); worstb = idx.size * 2 * nb / SPEED[0]
     log(f"{name} pass B: {idx.size} starts not parted with a parted start within {job['tail_R']} grid points (of {int((~parted).sum())} not parted), "
         f"{job['tail_units']:g} units = {nb} steps, worst case {worstb / 60:.1f} min")
@@ -397,6 +401,13 @@ def job_rings(job):
                  tail_parted_within_pass_A_watch=int(((agree >= 0) & (agree * hb <= nstep * h * (1 + 1e-12))).sum()),          # must be 0: pass A said not parted
 
                  tstar='F_..._tstar_s.npy float32 (nE, nphi): t* in s at the last threshold; -1 = not parted within its watch (tail starts: tail_units; others: watch_units)')
+    # Fractal test (Grebogi, McDonald, Ott, Yorke 1983; skill fractal-measurement section 5): f(k) = share of starts whose verdict 'parted within
+    # its watch' differs from the start k grid steps away (along phi, along E). For a smooth border f ~ k^1; f ~ k^alpha with alpha < 1 means a
+    # fractal border of box dimension 2 - alpha. The fit range must be read off the stored f(k), not assumed.
+    Tm = T.reshape(nE, nphi); vd = Tm >= 0; unc = {}
+    for k in (1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128):
+        if k < nphi and k < nE: unc[str(k)] = dict(phi=float((vd[:, k:] != vd[:, :-k]).mean()), E=float((vd[k:, :] != vd[:-k, :]).mean()))
+    metaB['uncertainty_fraction_by_grid_step'] = unc
     save_json(name + '_B.json', metaB); TIM['jobs'][name + '_B'] = dict(run_s=secs, worst_case_s=worstb, speed=wb / max(secs, 1e-9))
     log(f"saved {name} pass B: {metaB['parted_in_tail']} of {idx.size} parted by {job['tail_units']:g} units; lower threshold same step as pass A: {same_lower:.4f}; {secs:.0f} s")
 
