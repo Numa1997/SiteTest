@@ -321,3 +321,12 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
   daughter reports to this session, and this session reports everything to the organiser session "Fig. 13 page: organise and present
   everything, lose nothing" (session_01DGmqipomDeAB6DKu4FipMC). This replaces the earlier "do not message the organiser" for that final report.
   Daughter's finding: the four trunks of the ring stack sit at phi = 60, 120, 240, 300 deg, the separatrix of the gravity-free pendulum.
+
+## 5 December, evening: run 'one' (fig-13-fractal-tail v5)
+- Fact: its output cannot be downloaded any more. The plots session reused `fig-13-fractal-tail` for z1, z2, z3 (v6–v8); Kaggle's
+  ListKernelSessionOutput returns only the latest version's files (z3); passing a version number is ignored (tried two field names).
+- Lesson: download and store a run's outputs before anyone pushes a new version of the same notebook; give each run family its own slug.
+- The CPU copy (same kernel's cpu_frame, same grids) is in R2 (`notes/fig13/runs/r2/one-cpu.json`). Rerun proposed on a new slug
+  `fig-13-one`, waiting for Numa's yes. GPU used this week at 18:50 Berlin: 28,023 s of 108,000 s (resets 12 Dec 01:00 Berlin).
+- New skills read (chaos-computation, fractal-measurement, fractal-plots, fractal-geometry-theory); the plots session already measured the
+  uncertainty exponent on z3: alpha 0.44-0.64, D = 2 - alpha about 1.5 (`RUNS.md` row z3).
