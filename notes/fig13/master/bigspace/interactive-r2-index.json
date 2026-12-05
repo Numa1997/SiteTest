@@ -1,0 +1,17 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-05/interactive/",
+ "note": "Interactive 3-D (Plotly) of the two faces of one energy.",
+ "total_bytes": 5701151,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/interactive/two-faces-interactive.html",
+   "file": "two-faces-interactive.html",
+   "size": 5701151,
+   "sha256": "b54142d5cb2e38fea8050815c32f40de6b0ad0ecfee72b54db5510e8410271dd",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/interactive/two-faces-interactive.html"
+  }
+ ]
+}
