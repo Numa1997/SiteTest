@@ -382,7 +382,9 @@ def job_rings(job):
                  parted_share_by_ring=[float(x) for x in parted.mean(1)])
     save_json(name + '_A.json', metaA); TIM['jobs'][name + '_A'] = dict(run_s=secs, worst_case_s=worst, speed=w / secs)
     log(f"saved {name} pass A: parted within {job['watch_units']:g} units {metaA['parted_share']:.4f}; {secs:.0f} s of a worst case of {worst:.0f} s")
-    sel = (~parted) if job.get('tail_all') else tail_select(parted, int(job['tail_R']), job.get('phi_deg') is None)   # tail_all: follow every start not parted; idx = np.flatnonzero(sel.ravel())
+    # tail_all: follow every start not parted (no neighbourhood rule)
+    sel = (~parted) if job.get('tail_all') else tail_select(parted, int(job['tail_R']), job.get('phi_deg') is None)
+    idx = np.flatnonzero(sel.ravel())
     jb = dict(job, watch_units=job['tail_units'], checkpoints=job.get('tail_checkpoints', [])); hb, nb, cub, cpsb = plan(jb); worstb = idx.size * 2 * nb / SPEED[0]
     log(f"{name} pass B: {idx.size} starts not parted with a parted start within {job['tail_R']} grid points (of {int((~parted).sum())} not parted), "
         f"{job['tail_units']:g} units = {nb} steps, worst case {worstb / 60:.1f} min")

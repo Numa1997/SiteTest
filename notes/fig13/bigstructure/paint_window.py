@@ -16,6 +16,12 @@ else:
     TS = np.load(os.path.join(RUN, 'A_tsteps.npy')); T = np.where(TS[..., 1] >= 0, TS[..., 1] * STEP, -1.0); WATCH = np.full(T.shape, A['watch_s']); WS = A['watch_s']
     WLAB = 'watched to 95.8 s (300 units) only so far: the late colours (after 96 s) are still missing'
 nE, nphi = T.shape; dE = E[1] - E[0]; dp = phi[1] - phi[0]; RGB = S.colour(T, WS).round().astype(np.uint8)
+EQ = os.environ.get('EQ') == '1'          # contrast view: colour by rank of t* among this window's parted starts (equal area per colour)
+if EQ:
+    pm = (T >= 0) & (T <= WATCH * (1 + 1e-9)); v = np.sort(T[pm]); rk = np.searchsorted(v, T[pm], side='right') / max(v.size, 1)
+    RGB = np.zeros(T.shape + (3,), np.uint8); RGB[pm] = S.LUT[np.clip((rk * 255).round().astype(int), 0, 255)]
+    QT = np.percentile(v, [0, 10, 25, 50, 75, 90, 100])
+    WLAB = WLAB + '. CONTRAST VIEW: colours are ranks of t* within this window (equal area per colour), not the fixed scale'
 L, R_, Tp, B = 110, 60, 150, 120; Wpx, Hpx = nphi * sc, nE * sc; FW, FH = L + Wpx + R_, Tp + Hpx + B; BG = '#0b0b12'
 fig = plt.figure(figsize=(FW / 100, FH / 100), dpi=100, facecolor=BG); ax = fig.add_axes([L / FW, B / FH, Wpx / FW, Hpx / FH])
 ax.set_xlim(phi[0] - dp / 2, phi[-1] + dp / 2); ax.set_ylim(E[-1] + dE / 2, E[0] - dE / 2); ax.set_facecolor('k')      # axes, ticks and labels by matplotlib ...
@@ -26,10 +32,16 @@ fig.text(L / FW, 1 - 76 / FH, f'{nE} × {nphi} starts: E {E[0] - dE / 2:g}…{E[
          f'Twin θ₁ + 1e-4 rad, gap 0.1, RK4 step {STEP * 1e3:.4f} ms, float64.', color='w', fontsize=10, va='center')
 fig.text(L / FW, 28 / FH, 'Colour: parting time t*; ' + WLAB + '; black = not parted within the watch.', color='w', fontsize=9.5, va='center', wrap=True)
 cb = fig.add_axes([(L + Wpx - 520) / FW, 1 - 118 / FH, 520 / FW, 18 / FH]); tt = np.geomspace(S.T_LO, S.T_HI, 520)
-cb.imshow(S.colour(tt, S.T_HI)[None].astype(np.uint8), aspect='auto', extent=[math.log10(S.T_LO), math.log10(S.T_HI), 0, 1]); cb.set_yticks([])
-tv = [0.3, 1, 3, 10, 30, 96, 300, 958]; cb.set_xticks([math.log10(x) for x in tv]); cb.set_xticklabels([f'{x:g}' for x in tv], color='w', fontsize=10); cb.tick_params(colors='w')
-fig.text((L + Wpx - 540) / FW, 1 - 109 / FH, 't* (s)', color='w', fontsize=11, ha='right', va='center')
-if WS < 900: cb.axvspan(math.log10(WS), math.log10(S.T_HI), color='k', alpha=0.7)
+if EQ:
+    cb.imshow(S.LUT[None, np.linspace(0, 255, 520).astype(int)], aspect='auto', extent=[0, 1, 0, 1]); cb.set_yticks([])
+    cb.set_xticks([0, .1, .25, .5, .75, .9, 1]); cb.set_xticklabels([f'{q:.0f}' for q in QT], color='w', fontsize=10); cb.tick_params(colors='w')
+    fig.text((L + Wpx - 540) / FW, 1 - 109 / FH, 't* (s), by rank', color='w', fontsize=11, ha='right', va='center')
+else:
+  if True:
+    cb.imshow(S.colour(tt, S.T_HI)[None].astype(np.uint8), aspect='auto', extent=[math.log10(S.T_LO), math.log10(S.T_HI), 0, 1]); cb.set_yticks([])
+    tv = [0.3, 1, 3, 10, 30, 96, 300, 958]; cb.set_xticks([math.log10(x) for x in tv]); cb.set_xticklabels([f'{x:g}' for x in tv], color='w', fontsize=10); cb.tick_params(colors='w')
+    fig.text((L + Wpx - 540) / FW, 1 - 109 / FH, 't* (s)', color='w', fontsize=11, ha='right', va='center')
+    if WS < 900: cb.axvspan(math.log10(WS), math.log10(S.T_HI), color='k', alpha=0.7)
 fig.savefig(OUT, dpi=100, facecolor=BG); plt.close(fig)
 # ... and the starts pasted as whole blocks, one stored colour each, at exact pixel positions (matplotlib would blend block edges)
 pic = np.array(Image.open(OUT).convert('RGBA')); assert pic.shape[:2] == (FH, FW), pic.shape
