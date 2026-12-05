@@ -80,6 +80,7 @@ Already in R2 before 5 December:
 | `master/bigspace/gravity_scaling.py` | (in the note) | gravity is a unit: bit-identical under g' = s g |
 | `master/bigspace/bowls3d.py`, `faces_plotly.py` | `share_vs_energy.json` | share parted per energy: kicks 50 % at 9.5 J, 96 % at 22.5 J, 66 % at 59.5 J; releases 100 % from 23.5 J; the 3-D stack of faces (Christmas trees) |
 | `master/plots/A–F` (workflow of 12 agents with checkers) | each folder's JSON | chaos onset 4.24 J; long blue runs separate families 56–83 %; −ln law only rough (γ ≈ 0.47–0.54); λ carries 75–92 % of the variation |
+| `bigstructure/rings_cpu.py` (big-space session, 5 Dec 03:45 Berlin →) | `bigstructure/rings-preview.json` (when done) | CPU preview of the 3-D energy stack: kicks on whole energy rings E = 0…200 J every 0.5 J × 512 spin/fold angles (205,312 starts), step 2h; pass A to 300 units, pass B (tail) to 3000 units; RUNNING |
 | `notes/fig13/live/precision_test.py`, `mixed_test.py`, `delta_test.py` | the `.json` beside each | 32-bit fails (88 % vs 40 % parted); delta method + double-single main motion: 99.65 % same verdict at border3, 300 units |
 
 ## 4. Browser computation (prototype, not on the site)

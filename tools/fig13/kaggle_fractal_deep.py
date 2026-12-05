@@ -57,6 +57,10 @@ VERSIONS = {
              watch_units=3000.0, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[300, 1000]),
         dict(kind='mask', mask='b2', exp='E1', name='border2_tail3000', centre=[9.93078125, 7.695520833333333], width=1 / 8, px=[3840, 2160],
              watch_units=3000.0, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[300, 1000])]),
+    'r1': dict(note='r1: the energy stack of kicks (the Christmas trees): whole energy rings 0 to 200 J every 0.1 J x 2048 spin/fold angles, 300 units, then the tail (not parted at 300 units, a parted start within 8 grid points) to 3000 units', jobs=[
+        dict(kind='check'),
+        dict(kind='rings', exp='R1', name='rings200', E0=0.0, dE=0.1, nE=2001, nphi=2048, watch_units=300.0, tail_units=3000.0, tail_R=8,
+             step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
     't1': dict(note='t1: the eye, watched to 3000 units, only the kicks of v4 not parted at 300 units with a parted kick within 8 pixels', jobs=[
         dict(kind='check'),
         dict(kind='mask', exp='E1', name='eye4k_tail3000', centre=[0.0, 0.0], width=28.8, px=[3840, 2160], watch_units=3000.0, step_mult=2,
@@ -321,6 +325,68 @@ def job_mask(job):
                 not_parted_share=float((~ok).mean()), parted_within_units={f'{u:g}': float(((tl >= 0) & (tl <= c)).mean()) for u, c in zip(cu, cps)})
     save_json(name + '.json', meta); log(f"saved {name}: of {sel.size} kicks, not parted within the watch {meta['not_parted_share']:.4f}; {secs:.0f} s of a worst case of {worst:.0f} s")
 
+def ring_kicks(E0, dE, nE, nphi):
+    """Kicks on whole energy rings: ring i has E_i = E0 + i dE, angle j has phi_j = 2 pi j / nphi; X = sqrt(E) cos(phi), Y = sqrt(E) sin(phi)
+    on the spin/fold axes; p1 = (11 X - sqrt7 Y)/(4 sqrt3), p2 = (5 X + sqrt7 Y)/(4 sqrt3), so that K(p) = X^2 + Y^2 = E. Flat index i * nphi + j."""
+    E = E0 + dE * np.arange(nE); phi = 2 * np.pi * np.arange(nphi) / nphi; EE, PP = np.meshgrid(E, phi, indexing='ij'); EE = EE.ravel(); PP = PP.ravel()
+    X = np.sqrt(EE) * np.cos(PP); Y = np.sqrt(EE) * np.sin(PP)
+    P1 = (11 * X - math.sqrt(7) * Y) / (4 * math.sqrt(3)); P2 = (5 * X + math.sqrt(7) * Y) / (4 * math.sqrt(3))
+    K = (6 / 7) * P1 ** 2 - (18 / 7) * P1 * P2 + (24 / 7) * P2 ** 2; rel = float((np.abs(K - EE) / np.maximum(EE, 1.0)).max())
+    return E, phi, P1, P2, rel
+
+def tail_select(parted, R):
+    """Starts not parted with a parted start within R grid points (Chebyshev distance on the (ring, angle) grid; the angle is periodic)."""
+    nE, nphi = parted.shape; near = np.zeros_like(parted); pad = np.zeros((nE + 2 * R, nphi), bool); pad[R:R + nE] = parted
+    for di in range(-R, R + 1):
+        rows = pad[R + di:R + di + nE]
+        for dj in range(-R, R + 1): near |= np.roll(rows, dj, axis=1)
+    return (~parted) & near
+
+def job_rings(job):
+    """The energy stack of kicks. Pass A: every start to watch_units. Pass B (the tail of runs t1 and t2): the starts not parted at the last
+    threshold within watch_units that have a parted start within tail_R grid points, from the start again, to tail_units."""
+    name = f"F_{job['exp']}_{job['name']}"; thr = job['thresholds']; nE, nphi = job['nE'], job['nphi']
+    E, phi, P1, P2, rel = ring_kicks(job['E0'], job['dE'], nE, nphi)
+    if rel > 1e-12: raise SystemExit(f'{name}: K(p) differs from E by {rel:.3e} (relative): stopping')
+    h, nstep, cu, cps = plan(job); n = P1.size; worst = n * 2 * nstep / SPEED[0]
+    log(f"{name}: {nE} rings ({E[0]:g} ... {E[-1]:g} J) x {nphi} angles = {n} starts; K(p) = E to {rel:.2e}; pass A {job['watch_units']:g} units = {nstep} steps "
+        f"of {h:.6e} s, worst case {worst / 60:.1f} min")
+    if (time.time() - T0) + 0.5 * worst > RUN['budget_s']: log(f'{name} skipped: half its worst case would pass the time budget'); return
+    start = now(); t = time.time(); TS, GM, w = gpu_run(P1, P2, nstep, h, thr, cps, name + ' pass A'); secs = time.time() - t
+    TS = TS.reshape(nE, nphi, len(thr)); GM = GM.reshape(nE, nphi, len(cps))
+    np.save(os.path.join(OUT, name + '_E.npy'), E); np.save(os.path.join(OUT, name + '_phi.npy'), phi)
+    np.save(os.path.join(OUT, name + '_A_tsteps.npy'), TS); np.save(os.path.join(OUT, name + '_A_gapmax.npy'), GM)
+    parted = TS[..., -1] >= 0
+    metaA = dict(experiment=job['exp'], window=job['name'], kind='rings', E0_J=job['E0'], dE_J=job['dE'], nE=nE, nphi=nphi, K_equals_E_relative=rel,
+                 grid='[i, j]: E_i = E0 + i dE, phi_j = 2 pi j / nphi; X = sqrt(E) cos(phi), Y = sqrt(E) sin(phi); p1 = (11X - sqrt7 Y)/(4 sqrt3), p2 = (5X + sqrt7 Y)/(4 sqrt3)',
+                 physics=PHYS, step_s=h, watch_units=job['watch_units'], watch_steps=nstep, watch_s=nstep * h, thresholds=thr, checkpoints_units=cu,
+                 checkpoints_steps=cps, notebook=RUN.get('notebook', ''), note=RUN['note'], commit=RUN['commit'], start_berlin=start, end_berlin=now(),
+                 run_s=secs, worst_case_s=worst, pendulum_steps=int(w), parted_share=float(parted.mean()),
+                 parted_share_by_ring=[float(x) for x in parted.mean(1)])
+    save_json(name + '_A.json', metaA); TIM['jobs'][name + '_A'] = dict(run_s=secs, worst_case_s=worst, speed=w / secs)
+    log(f"saved {name} pass A: parted within {job['watch_units']:g} units {metaA['parted_share']:.4f}; {secs:.0f} s of a worst case of {worst:.0f} s")
+    sel = tail_select(parted, int(job['tail_R'])); idx = np.flatnonzero(sel.ravel())
+    jb = dict(job, watch_units=job['tail_units'], checkpoints=job.get('tail_checkpoints', [])); hb, nb, cub, cpsb = plan(jb); worstb = idx.size * 2 * nb / SPEED[0]
+    log(f"{name} pass B: {idx.size} starts not parted with a parted start within {job['tail_R']} grid points (of {int((~parted).sum())} not parted), "
+        f"{job['tail_units']:g} units = {nb} steps, worst case {worstb / 60:.1f} min")
+    np.save(os.path.join(OUT, name + '_B_index.npy'), idx.astype(np.int32))
+    if (time.time() - T0) + 0.5 * worstb > RUN['budget_s']: log(f'{name} pass B skipped: half its worst case would pass the time budget'); return
+    if idx.size == 0: log(f'{name} pass B: no tail starts'); return
+    start = now(); t = time.time(); TB, GB, wb = gpu_run(P1[idx], P2[idx], nb, hb, thr, cpsb, name + ' pass B'); secs = time.time() - t
+    np.save(os.path.join(OUT, name + '_B_tsteps.npy'), TB); np.save(os.path.join(OUT, name + '_B_gapmax.npy'), GB)
+    agree = TB[:, -1]; first = TS.reshape(-1, len(thr))[idx]
+    same_lower = float((first[:, 0] == TB[:, 0]).mean())                        # the lower threshold may already have been passed in pass A
+    T = np.where(parted, TS[..., -1] * h, -1.0).ravel(); T[idx] = np.where(TB[:, -1] >= 0, TB[:, -1] * hb, -1.0)
+    np.save(os.path.join(OUT, name + '_tstar_s.npy'), T.reshape(nE, nphi).astype(np.float32))
+    metaB = dict(experiment=job['exp'], window=job['name'], kind='rings tail', tail_R=job['tail_R'], starts=int(idx.size), step_s=hb, watch_units=job['tail_units'],
+                 watch_steps=nb, watch_s=nb * hb, thresholds=thr, checkpoints_units=cub, checkpoints_steps=cpsb, start_berlin=start, end_berlin=now(), run_s=secs,
+                 worst_case_s=worstb, pendulum_steps=int(wb), parted_in_tail=int((agree >= 0).sum()), lower_threshold_step_same_as_pass_A=same_lower,
+                 tail_parted_within_pass_A_watch=int(((agree >= 0) & (agree * hb <= nstep * h * (1 + 1e-12))).sum()),          # must be 0: pass A said not parted
+
+                 tstar='F_..._tstar_s.npy float32 (nE, nphi): t* in s at the last threshold; -1 = not parted within its watch (tail starts: tail_units; others: watch_units)')
+    save_json(name + '_B.json', metaB); TIM['jobs'][name + '_B'] = dict(run_s=secs, worst_case_s=worstb, speed=wb / max(secs, 1e-9))
+    log(f"saved {name} pass B: {metaB['parted_in_tail']} of {idx.size} parted by {job['tail_units']:g} units; lower threshold same step as pass A: {same_lower:.4f}; {secs:.0f} s")
+
 def mixed_centre(notyet, centre, width, shrink):
     """Centre of the most mixed block of a window: the block has the footprint of the next window (1/shrink of this one);
     score = (share of border pixels in the block) x (1 - |2 x share not parted - 1|); a border pixel differs from its left or upper
@@ -381,6 +447,6 @@ def job_sheet(job):
 # ------------------------------------------------------------------ run
 save_json('params.json', dict(PHYS=PHYS, RUN=RUN, VERSION=VERSION, JOBS=JOBS, unit_s=UNIT))
 for job in JOBS:
-    {'check': job_check, 'e0': job_e0, 'window': job_window, 'nest': job_nest, 'mask': job_mask, 'sheet': job_sheet}[job['kind']](job)
+    {'check': job_check, 'e0': job_e0, 'window': job_window, 'nest': job_nest, 'mask': job_mask, 'sheet': job_sheet, 'rings': job_rings}[job['kind']](job)
     TIM['total_s'] = time.time() - T0; save_json('timing.json', TIM)
 log('done')
