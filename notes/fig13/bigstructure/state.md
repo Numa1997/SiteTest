@@ -48,6 +48,17 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   gravity is a small perturbation of a regular machine, and chaos survives only in the layer around its separatrix.
 - 05:05 Messaged the mother session (session_01DGmqim5wwj4D1hdtFbGUn1) with the R2 indexes, the r1 launch and an offer to compute border windows.
 
+- 05:07–05:26 Zoom 1 pass A on the CPU (E 85–135 J × φ 38–58°, 640 × 400): parted within 95.8 s 40.3 %; painted and read back (all 256,000
+  starts exact); stored in R2 (`zoom1-r2-index.json`); sent to Numa.
+- 05:30 Numa: "everything must run on Kaggle", "everything must be saved", report everything to the mother session at the end, which reports
+  to "Fig. 13 page: organise and present everything, lose nothing". Then: "do not stop", "keep going with both in parallel", "resume, don't
+  restart it here as well as on Kaggle". I had killed the zoom 1 tail at 18.7 % (05:36); its partial results were only in memory, so it was
+  relaunched at 05:36:40 from the stored pass A (ends about 06:35). LESSON: long runs must checkpoint partial results so they can be resumed.
+- 05:35 Window option for the GPU rings job (`phi_deg`, non-periodic tail) and VERSION 'z1' (zoom 1 at 1920 × 1200) in
+  `tools/fig13/kaggle_fractal_deep.py`. NOT launched (would duplicate the CPU tail); ready for zoom 2.
+- 05:25 Film "Two crowds at one energy" written: `tools/fig13/gift/crowds.html`, data `crowds.json` from `crowds_data.py` (two crowds of
+  240 kicks at 40 J, calm φ 80.86° none parted, wild φ 21.09° all parted, median t* 3.42 s). Not yet checked or rendered; to be done on Kaggle.
+
 ## Running
 - Zoom 1 on this container's CPU, started 05:06:50 Berlin (Numa: "show me the fractal pattern already, I still don't see it zoomed in enough"):
   `rings_cpu.py W zoom1 85 135 400 38 58 640`, then `B`; scratchpad `zoom1/`. When pass A ends (about 05:30): paint at 95.8 s and show Numa;

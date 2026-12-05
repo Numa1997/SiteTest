@@ -63,6 +63,10 @@ VERSIONS = {
              step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000]),
         dict(kind='rings', exp='R1', name='rings600', E0=200.5, dE=0.5, nE=800, nphi=2048, watch_units=300.0, tail_units=3000.0, tail_R=8,
              step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
+    'z1': dict(note='z1: zoom 1 into the energy stack, the fingers left of the 60 degree trunk: E 85 ... 135 J (1200 rows of 1/24 J, cell centres) x phi 38 ... 58 deg (1920 columns), 300 units, then the tail (a parted start within 8 grid points) to 3000 units; three times finer on each axis than the CPU zoom 1', jobs=[
+        dict(kind='check'),
+        dict(kind='rings', exp='Z1', name='zoom1', E0=85.0 + 50.0 / 2400, dE=50.0 / 1200, nE=1200, nphi=1920, phi_deg=[38.0, 58.0], watch_units=300.0,
+             tail_units=3000.0, tail_R=8, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
     't1': dict(note='t1: the eye, watched to 3000 units, only the kicks of v4 not parted at 300 units with a parted kick within 8 pixels', jobs=[
         dict(kind='check'),
         dict(kind='mask', exp='E1', name='eye4k_tail3000', centre=[0.0, 0.0], width=28.8, px=[3840, 2160], watch_units=3000.0, step_mult=2,
@@ -327,28 +331,31 @@ def job_mask(job):
                 not_parted_share=float((~ok).mean()), parted_within_units={f'{u:g}': float(((tl >= 0) & (tl <= c)).mean()) for u, c in zip(cu, cps)})
     save_json(name + '.json', meta); log(f"saved {name}: of {sel.size} kicks, not parted within the watch {meta['not_parted_share']:.4f}; {secs:.0f} s of a worst case of {worst:.0f} s")
 
-def ring_kicks(E0, dE, nE, nphi):
+def ring_kicks(E0, dE, nE, nphi, phi_deg=None):
     """Kicks on whole energy rings: ring i has E_i = E0 + i dE, angle j has phi_j = 2 pi j / nphi; X = sqrt(E) cos(phi), Y = sqrt(E) sin(phi)
     on the spin/fold axes; p1 = (11 X - sqrt7 Y)/(4 sqrt3), p2 = (5 X + sqrt7 Y)/(4 sqrt3), so that K(p) = X^2 + Y^2 = E. Flat index i * nphi + j."""
-    E = E0 + dE * np.arange(nE); phi = 2 * np.pi * np.arange(nphi) / nphi; EE, PP = np.meshgrid(E, phi, indexing='ij'); EE = EE.ravel(); PP = PP.ravel()
+    E = E0 + dE * np.arange(nE); phi = 2 * np.pi * np.arange(nphi) / nphi
+    if phi_deg is not None: phi = np.radians(phi_deg[0] + (np.arange(nphi) + .5) * (phi_deg[1] - phi_deg[0]) / nphi)   # a window: cell centres, not periodic
+    EE, PP = np.meshgrid(E, phi, indexing='ij'); EE = EE.ravel(); PP = PP.ravel()
     X = np.sqrt(EE) * np.cos(PP); Y = np.sqrt(EE) * np.sin(PP)
     P1 = (11 * X - math.sqrt(7) * Y) / (4 * math.sqrt(3)); P2 = (5 * X + math.sqrt(7) * Y) / (4 * math.sqrt(3))
     K = (6 / 7) * P1 ** 2 - (18 / 7) * P1 * P2 + (24 / 7) * P2 ** 2; rel = float((np.abs(K - EE) / np.maximum(EE, 1.0)).max())
     return E, phi, P1, P2, rel
 
-def tail_select(parted, R):
-    """Starts not parted with a parted start within R grid points (Chebyshev distance on the (ring, angle) grid; the angle is periodic)."""
-    nE, nphi = parted.shape; near = np.zeros_like(parted); pad = np.zeros((nE + 2 * R, nphi), bool); pad[R:R + nE] = parted
+def tail_select(parted, R, periodic=True):
+    """Starts not parted with a parted start within R grid points (Chebyshev distance on the (ring, angle) grid; the angle is periodic
+    for whole rings, padded with 'not parted' for a window)."""
+    nE, nphi = parted.shape; near = np.zeros_like(parted); pad = np.zeros((nE + 2 * R, nphi + 2 * R), bool); pad[R:R + nE, R:R + nphi] = parted
+    if periodic: pad[R:R + nE, :R] = parted[:, -R:]; pad[R:R + nE, R + nphi:] = parted[:, :R]
     for di in range(-R, R + 1):
-        rows = pad[R + di:R + di + nE]
-        for dj in range(-R, R + 1): near |= np.roll(rows, dj, axis=1)
+        for dj in range(-R, R + 1): near |= pad[R + di:R + di + nE, R + dj:R + dj + nphi]
     return (~parted) & near
 
 def job_rings(job):
     """The energy stack of kicks. Pass A: every start to watch_units. Pass B (the tail of runs t1 and t2): the starts not parted at the last
     threshold within watch_units that have a parted start within tail_R grid points, from the start again, to tail_units."""
     name = f"F_{job['exp']}_{job['name']}"; thr = job['thresholds']; nE, nphi = job['nE'], job['nphi']
-    E, phi, P1, P2, rel = ring_kicks(job['E0'], job['dE'], nE, nphi)
+    E, phi, P1, P2, rel = ring_kicks(job['E0'], job['dE'], nE, nphi, job.get('phi_deg'))
     if rel > 1e-12: raise SystemExit(f'{name}: K(p) differs from E by {rel:.3e} (relative): stopping')
     h, nstep, cu, cps = plan(job); n = P1.size; worst = n * 2 * nstep / SPEED[0]
     log(f"{name}: {nE} rings ({E[0]:g} ... {E[-1]:g} J) x {nphi} angles = {n} starts; K(p) = E to {rel:.2e}; pass A {job['watch_units']:g} units = {nstep} steps "
@@ -360,14 +367,14 @@ def job_rings(job):
     np.save(os.path.join(OUT, name + '_A_tsteps.npy'), TS); np.save(os.path.join(OUT, name + '_A_gapmax.npy'), GM)
     parted = TS[..., -1] >= 0
     metaA = dict(experiment=job['exp'], window=job['name'], kind='rings', E0_J=job['E0'], dE_J=job['dE'], nE=nE, nphi=nphi, K_equals_E_relative=rel,
-                 grid='[i, j]: E_i = E0 + i dE, phi_j = 2 pi j / nphi; X = sqrt(E) cos(phi), Y = sqrt(E) sin(phi); p1 = (11X - sqrt7 Y)/(4 sqrt3), p2 = (5X + sqrt7 Y)/(4 sqrt3)',
+                 phi_window_deg=job.get('phi_deg'), grid='[i, j]: E_i = E0 + i dE, phi_j = 2 pi j / nphi (window: phi_j = phi0 + (j + 1/2)(phi1 - phi0)/nphi); X = sqrt(E) cos(phi), Y = sqrt(E) sin(phi); p1 = (11X - sqrt7 Y)/(4 sqrt3), p2 = (5X + sqrt7 Y)/(4 sqrt3)',
                  physics=PHYS, step_s=h, watch_units=job['watch_units'], watch_steps=nstep, watch_s=nstep * h, thresholds=thr, checkpoints_units=cu,
                  checkpoints_steps=cps, notebook=RUN.get('notebook', ''), note=RUN['note'], commit=RUN['commit'], start_berlin=start, end_berlin=now(),
                  run_s=secs, worst_case_s=worst, pendulum_steps=int(w), parted_share=float(parted.mean()),
                  parted_share_by_ring=[float(x) for x in parted.mean(1)])
     save_json(name + '_A.json', metaA); TIM['jobs'][name + '_A'] = dict(run_s=secs, worst_case_s=worst, speed=w / secs)
     log(f"saved {name} pass A: parted within {job['watch_units']:g} units {metaA['parted_share']:.4f}; {secs:.0f} s of a worst case of {worst:.0f} s")
-    sel = tail_select(parted, int(job['tail_R'])); idx = np.flatnonzero(sel.ravel())
+    sel = tail_select(parted, int(job['tail_R']), job.get('phi_deg') is None); idx = np.flatnonzero(sel.ravel())
     jb = dict(job, watch_units=job['tail_units'], checkpoints=job.get('tail_checkpoints', [])); hb, nb, cub, cpsb = plan(jb); worstb = idx.size * 2 * nb / SPEED[0]
     log(f"{name} pass B: {idx.size} starts not parted with a parted start within {job['tail_R']} grid points (of {int((~parted).sum())} not parted), "
         f"{job['tail_units']:g} units = {nb} steps, worst case {worstb / 60:.1f} min")

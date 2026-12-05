@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-565 items in 39 indexes.
+566 items in 40 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -39,6 +39,12 @@ CPU preview of the energy stack of kicks (the Christmas trees), repainted on the
 - [pictures-red/tree_pv_flipped_low.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_pv_flipped_low.png) · 0.35 MB
 - [pictures-red/tree_pv_flipped_side.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_pv_flipped_side.png) · 0.46 MB
 - [pictures-red/tree_pv_upright_side.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_pv_upright_side.png) · 0.35 MB
+
+## bigstructure/zoom1-r2-index.json (1)
+
+Zoom 1 into the energy stack of kicks (CPU, 5 Dec 2026 05:07-05:26 Berlin): E 85-135 J (400 rows of 0.125 J, cell centres) x phi 38-58 deg (640 columns of 0.03125 deg), 256,000 starts, pass A to 300 units only. The tail (pass B, 65,737 starts) was stopped at 18.7 % at 05:36 Berlin on Numa's order that every computation runs on Kaggle; it is to be redone there. Picture watched to 95.8 s only, read back start by start.
+
+- [zoom1/pictures/zoom1_passA_95s.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/zoom1/zoom1/pictures/zoom1_passA_95s.png) · 0.35 MB
 
 ## fractal-time/cpu-run-2dec/r2-index.json (1)
 
