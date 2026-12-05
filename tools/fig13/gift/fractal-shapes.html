@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One pendulum, many shapes</title>
+<!-- Explainer film (skill explainer-film, built from its template; motion after film-motion-and-layout and the hand-animation rules of
+     how-to-video-animation: slow in and out, arcs, gentle anticipation, one thing staged at a time). 1080 x 1920, 60 frames a second.
+     Fig. 13: the parting-time maps of the double pendulum as the lower rod's length, then its mass, changes.
+     Pictures and numbers: tools/fig13/film_shapes_data.py, from the Kaggle sweeps lam48 and mu48 and the equal-rods shape computed on the
+     CPU; read from ASSETS (default shapes/ beside this page). The pendulums that swing are integrated here (RK4, the maps' own step, 64-bit)
+     from the exact starting values of the stored runs, and FILM.checks() compares their parting steps with the stored ones.
+     Between two computed shapes the picture is a cross-fade of their two stored pictures (canvas alpha); the readout says so. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#0d0809; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+#credit { position:absolute; left:42px; top:1866px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:18px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">One pendulum, many shapes</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+  <div id="credit">Phyein Usul · Fig. 13 · momentum map after 2swap · parting times after Heyl (2008)</div>
+</div>
+<script>
+'use strict';
+// ====================================================================== helpers (template)
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const ASSETS = Q.get('assets') || 'shapes/';
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', MUTED = '#b9a59b', ACC = '#ffb07a', DARK = '#0d0809', BLUE = '#8ce6ff';
+const FPS = 60, W = 1024;
+
+// ====================================================================== the scenes: [name, seconds, kicker, title, sentence]
+const SC = [
+    ['one', 7.5, '1 · ONE PENDULUM', 'Two rods, hinged end to end', 'The upper rod hangs from a fixed pivot, the lower rod from its end. Each is 1 m long and weighs 1 kg.'],
+    ['kick', 11.5, '2 · THE TEST', 'Kick it, and kick a twin', 'The blue twin starts with its upper rod turned 0.0001 rad further. We time how long the two stay together.'],
+    ['kickmap', 10, '3 · EVERY KICK', 'One point for every kick', 'Across: how hard both rods are spun together. Up: how hard they are folded against each other. Colour is the parting time; black never parted.'],
+    ['angmap', 10.5, '4 · EVERY RELEASE', 'Or lift it and let go', 'Across is the upper rod’s starting angle, up the lower rod’s. Same test, same colours, no kick.'],
+    ['lamdown', 10.5, '5 · A SHORTER ROD', 'Shorten the lower rod', 'The lower rod shrinks to a quarter of the upper one. Both pictures were computed again for every length on the line.'],
+    ['lamshort', 10, '6 · A QUARTER AS LONG', 'The red closes to a cross', 'Red is where twins part. With a short lower rod fewer kicks part, and the kick at the same point of the map is tested again.'],
+    ['lamup', 12.5, '7 · A LONGER ROD', 'Now lengthen it', 'The lower rod grows to four times the upper one, through the equal rods we began with.'],
+    ['lamlong', 10, '8 · FOUR TIMES AS LONG', 'A wide black centre', 'Kicks in the black centre never part the twins within 32 s. The kick at the same point is tested once more.'],
+    ['lamback', 7.5, '9 · AND BACK', 'Back to equal rods', 'Every length on the way is a stored picture; nothing was lost.'],
+    ['mudown', 9.5, '10 · A LIGHTER ROD', 'Now change its weight', 'Equal lengths again. The lower rod’s mass falls to a quarter of the upper one’s.'],
+    ['muup', 12.5, '11 · A HEAVIER ROD', 'And make it heavy', 'The lower rod’s mass rises to four times the upper one’s.'],
+    ['muback', 7.5, '12 · AND BACK', 'Back to equal weights', 'The 1 m, 1 kg machine again.'],
+    ['end', 9, '13 · WHAT THE SHAPE DOES', 'Every shape has its own map', 'The share of kicks that part within 32 s, over all lengths and over all masses, is in the lines below.'],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+const inScene = (name, f) => f >= ST[name][0] && f < ST[name][1];
+
+// ====================================================================== the machine and its motion (the sweep kernel's own formulas and order)
+const G = 9.8, H = (0.05 / 120) * 2, DTH = 1e-4, THR2 = 0.1 ** 2;
+function machine(mu, lam) {
+    const A = 1 * 1 ** 2 / 3 + mu * 1 ** 2, B = mu * lam ** 2 / 3, C = mu * 1 * lam / 2, U1 = G * (1 * 1 / 2 + mu * 1), U2 = G * mu * lam / 2;
+    return { A, B, C, U1, U2, mu, lam };
+}
+function deriv(P, a, b, p, q, o) {
+    const d = a - b, c = Math.cos(d), sn = Math.sin(d), det = P.A * P.B - P.C * P.C * c * c;
+    const w1 = (P.B * p - P.C * c * q) / det, w2 = (P.A * q - P.C * c * p) / det, e = P.C * w1 * w2 * sn;
+    o[0] = w1; o[1] = w2; o[2] = -e - P.U1 * Math.sin(a); o[3] = e - P.U2 * Math.sin(b);
+}
+const K1 = new Float64Array(4), K2 = new Float64Array(4), K3 = new Float64Array(4), K4 = new Float64Array(4);
+function rk4(P, s, o) {
+    const h = H; deriv(P, s[o], s[o + 1], s[o + 2], s[o + 3], K1);
+    deriv(P, s[o] + .5 * h * K1[0], s[o + 1] + .5 * h * K1[1], s[o + 2] + .5 * h * K1[2], s[o + 3] + .5 * h * K1[3], K2);
+    deriv(P, s[o] + .5 * h * K2[0], s[o + 1] + .5 * h * K2[1], s[o + 2] + .5 * h * K2[2], s[o + 3] + .5 * h * K2[3], K3);
+    deriv(P, s[o] + h * K3[0], s[o + 1] + h * K3[1], s[o + 2] + h * K3[2], s[o + 3] + h * K3[3], K4);
+    for (let c = 0; c < 4; c++) s[o + c] = s[o + c] + h / 6 * (K1[c] + 2 * K2[c] + 2 * K3[c] + K4[c]);
+}
+function energy(P, a, b, p, q) { const c = Math.cos(a - b), det = P.A * P.B - P.C * P.C * c * c; return 0.5 * (P.B * p * p - 2 * P.C * c * p * q + P.A * q * q) / det - P.U1 * Math.cos(a) - P.U2 * Math.cos(b); }
+// A pendulum and its twin from (a, b, p, q): states stored 240 times a second for `show` seconds; the parting step over the whole watch.
+function simulate(P, a, b, p, q, show, nwatch) {
+    const s = new Float64Array([a, b, p, q, a + DTH, b, p, q]), every = 5, n = Math.ceil(show * 240) + 2, st = new Float64Array(8 * n); let step = -1, k = 0;
+    st.set(s, 0); const e0 = energy(P, a, b, p, q); let e1 = e0;
+    for (k = 1; k <= Math.max(nwatch, (n - 1) * every); k++) {
+        rk4(P, s, 0); rk4(P, s, 4);
+        if (k % every === 0 && k / every < n) { st.set(s, 8 * (k / every)); e1 = energy(P, s[0], s[1], s[2], s[3]); }
+        if (step < 0 && k <= nwatch && (s[0] - s[4]) ** 2 + (s[1] - s[5]) ** 2 + (s[2] - s[6]) ** 2 + (s[3] - s[7]) ** 2 >= THR2) step = k;
+        if (k >= (n - 1) * every && (step >= 0 || k >= nwatch)) break;
+    }
+    return { P, st, n, step, drift: Math.abs(e1 - e0), show };
+}
+const TMP = new Float64Array(8);
+function stateAt(S, t) { const x = clamp(t * 240, 0, S.n - 1.0001), i = Math.floor(x), f = x - i; for (let c = 0; c < 8; c++) TMP[c] = S.st[8 * i + c] * (1 - f) + S.st[8 * (i + 1) + c] * f; return TMP; }
+const gapOf = s => Math.sqrt((s[0] - s[4]) ** 2 + (s[1] - s[5]) ** 2 + (s[2] - s[6]) ** 2 + (s[3] - s[7]) ** 2);
+
+// ====================================================================== the state of a frame: which shape, which pendulum, where the camera is
+let D = null, IMG = { lam: { kick: [], angle: [] }, mu: { kick: [], angle: [] } }, SIM = {};
+function shapeNow(f) {                                 // { sw, x }: position x in the list of 49 shapes of sweep sw (24 = equal rods)
+    if (f < ST.mudown[0]) {
+        let x = 24;
+        x = lerp(x, 0, ramp('lamdown', f, 1.4, 7.6)); x = lerp(x, 48, ramp('lamup', f, 1.2, 9.8)); x = lerp(x, 24, ramp('lamback', f, 0.8, 5.2));
+        return { sw: 'lam', x };
+    }
+    let x = 24; x = lerp(x, 0, ramp('mudown', f, 1.4, 6.6)); x = lerp(x, 48, ramp('muup', f, 1.2, 9.8)); x = lerp(x, 24, ramp('muback', f, 0.8, 5.2));
+    return { sw: 'mu', x };
+}
+function paramNow(sh) { const p = D.shapes[sh.sw].param, i = Math.min(47, Math.floor(sh.x)), fr = sh.x - i; return Math.exp((1 - fr) * Math.log(p[i]) + fr * Math.log(p[i + 1])); }
+const TK = 3.2, TRL = 3.4, TS2 = 2.4;                  // when the strike of scene 2, the release of scene 4 and the strikes of scenes 6 and 8 happen
+function pendNow(f) {                                  // what the pendulum does at frame f
+    const sh = shapeNow(f), par = paramNow(sh), lam = sh.sw === 'lam' ? par : 1, mu = sh.sw === 'mu' ? par : 1;
+    const o = { lam, mu, a: 0, b: 0, twin: null, t: null, S: null, alpha: 1 };
+    const run = (S, t) => { const s = stateAt(S, Math.max(0, t)); o.a = s[0]; o.b = s[1]; o.twin = [s[4], s[5]]; o.t = Math.max(0, t); o.S = S; o.gap = gapOf(s); };
+    // a dip of the pendulum's opacity hides each change from one motion to the next
+    const dip = (name, t0) => { const u = (sec(name, f) - t0) / 0.9; return u <= 0 || u >= 1 ? 1 : Math.abs(2 * ease(u) - 1); };
+    if (f < ST.kick[0]) return o;
+    if (f < ST.angmap[0]) { const t = (f - ST.kick[0]) / FPS - TK; if (t > 0) run(SIM.kick, t); o.alpha = f >= ST.kickmap[0] ? 1 : 1; return o; }
+    if (f < ST.lamdown[0]) {
+        const t = sec('angmap', f); o.alpha = dip('angmap', 0.2);
+        if (t < 0.65) run(SIM.kick, (f - ST.kick[0]) / FPS - TK);
+        else if (t < TRL) { o.a = D.release.th1; o.b = D.release.th2; o.twin = [D.release.th1 + DTH, D.release.th2]; o.t = 0; o.S = SIM.rel; o.gap = DTH; o.held = true; }
+        else run(SIM.rel, t - TRL);
+        return o;
+    }
+    if (inScene('lamdown', f)) { const t = sec('lamdown', f); o.alpha = dip('lamdown', 0.1); if (t < 0.55) run(SIM.rel, sec('angmap', f) - TRL); return o; }
+    for (const [name, key, next] of [['lamshort', 'short', 'lamup'], ['lamlong', 'long', 'lamback']]) {
+        if (inScene(name, f)) { const t = sec(name, f) - TS2; if (t > 0) run(SIM[key], t); return o; }
+        if (inScene(next, f)) { const t = sec(next, f); o.alpha = dip(next, 0.05); if (t < 0.5) run(SIM[key], (f - ST[name][0]) / FPS - TS2); return o; }
+    }
+    return o;
+}
+function camNow(f) {                                   // pendulum camera: pivot on the canvas and pixels per metre
+    const u = ramp('kickmap', f, 0.6, 2.6), sh = shapeNow(f), par = paramNow(sh), lam = sh.sw === 'lam' ? par : 1;
+    const big = { x: 512, y: 500, s: 228 }, small = { x: 716, y: 715, s: 148 / (1 + lam) };
+    // the move into its window follows a shallow arc, not a straight line
+    const bulge = Math.sin(Math.PI * u) * 70;
+    return { x: lerp(big.x, small.x, u) + bulge, y: lerp(big.y, small.y, u), s: lerp(big.s, small.s, u), u };
+}
+
+// ====================================================================== drawing
+function label(g, txt, x, y, col, size, align, alpha) {
+    if (alpha !== undefined && alpha <= 0.01) return; size = size || 24; g.save(); if (alpha !== undefined) g.globalAlpha = alpha;
+    g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 12, W - w - 12); y = clamp(y, size + 6, W - 14);
+    g.textAlign = 'left'; g.fillStyle = 'rgba(13,8,9,.80)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y); g.restore();
+}
+function ring(g, x, y, t, r0) { if (t <= 0 || t >= 1) return; g.save(); g.globalAlpha = 0.75 * (1 - t); g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.arc(x, y, (r0 || 12) + 46 * ease(t), 0, 7); g.stroke(); g.restore(); }
+function marker(g, x, y, alpha) {                      // small, translucent, white-edged, at sub-pixel position
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fillStyle = 'rgba(245,241,234,.22)'; g.fill(); g.lineWidth = 2; g.strokeStyle = INK; g.stroke(); g.restore();
+}
+function tips(cam, a, b, lam) { const x1 = cam.x + cam.s * Math.sin(a), y1 = cam.y + cam.s * Math.cos(a); return [x1, y1, x1 + cam.s * lam * Math.sin(b), y1 + cam.s * lam * Math.cos(b)]; }
+function rods(g, cam, a, b, lam, mu, col, alpha, wide) {
+    const [x1, y1, x2, y2] = tips(cam, a, b, lam), w1 = wide, w2 = wide * clamp(Math.sqrt(mu / lam), 0.45, 2.2);
+    g.save(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineCap = 'round';
+    g.lineWidth = w1; g.beginPath(); g.moveTo(cam.x, cam.y); g.lineTo(x1, y1); g.stroke();
+    g.lineWidth = w2; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    g.beginPath(); g.arc(x1, y1, Math.max(w1, w2) * 0.75, 0, 7); g.fillStyle = DARK; g.fill(); g.lineWidth = Math.max(1.5, wide * 0.22); g.strokeStyle = col; g.stroke(); g.restore();
+}
+function strike(g, cam, P, p, q, lam, t, alpha) {      // two arrows that draw back, then dart at the rods; t in seconds, the strike at t = 0
+    if (t < -1.0 || t > 0.9) return;
+    const det = P.A * P.B - P.C * P.C, w1 = (P.B * p - P.C * q) / det, w2 = (P.A * q - P.C * p) / det, wm = Math.max(Math.abs(w1), Math.abs(w2));
+    const a = ease((t + 1.0) / 0.35) * (1 - ease((t - 0.25) / 0.6)) * alpha, back = 16 * ease((t + 0.75) / 0.55) * (1 - ease((t + 0.12) / 0.12)), go = ease((t + 0.12) / 0.18);
+    const arrow = (y, w) => {
+        const dir = Math.sign(w) || 1, len = 46 + 60 * Math.abs(w) / wm, xt = cam.x - dir * (26 - 20 * go), x0 = xt - dir * (len + back) ;
+        g.save(); g.globalAlpha = a; g.strokeStyle = ACC; g.fillStyle = ACC; g.lineWidth = 5; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(x0, y); g.lineTo(xt - dir * 10, y); g.stroke(); g.beginPath(); g.moveTo(xt, y); g.lineTo(xt - dir * 18, y - 10); g.lineTo(xt - dir * 18, y + 10); g.closePath(); g.fill(); g.restore();
+    };
+    arrow(cam.y + cam.s * 0.55, w1); arrow(cam.y + cam.s * (1 + 0.55 * lam), w2);
+}
+function crossfade(g, list, x, dx, dy, w, h, alpha) {  // shapes floor(x) and floor(x) + 1, the second drawn over the first with opacity x - floor(x)
+    if (alpha <= 0.01) return; const i = Math.min(47, Math.floor(x)), fr = x - i; g.save(); g.imageSmoothingEnabled = false;
+    g.globalAlpha = alpha; g.drawImage(list[i], dx, dy, w, h); if (fr > 1e-6) { g.globalAlpha = alpha * fr; g.drawImage(list[i + 1], dx, dy, w, h); } g.restore();
+}
+const KX = 32, KY = 0, KW = 960, KH = 540, AX = 32, AY = 604, AW = 360;      // kick map 1 : 1; release map 360 x 360 (2 x 2 starts per pixel)
+const WIN = { x: 424, y: 560, w: 584, h: 310 }, BAR = { x0: 444, x1: 990, y: 974 };
+function colourBar(g, alpha) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; const top = Math.log(D.watch_s / 0.3) / Math.log(958 / 0.3);
+    for (let x = BAR.x0; x < BAR.x1; x++) { const u = (x - BAR.x0) / (BAR.x1 - BAR.x0) * top, c = D.lut[Math.min(255, Math.round(u * 255))]; g.fillStyle = `rgb(${c})`; g.fillRect(x, BAR.y, 1.5, 14); }
+    g.font = '20px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'center';
+    for (const t of [0.3, 1, 3, 10, 30]) { const x = BAR.x0 + (BAR.x1 - BAR.x0) * Math.log(t / 0.3) / Math.log(D.watch_s / 0.3); g.fillRect(x, BAR.y + 14, 1, 5); g.fillText(t + ' s', clamp(x, BAR.x0 + 22, BAR.x1 - 22), BAR.y + 38); }
+    g.textAlign = 'right'; g.fillText('time until the twins part', BAR.x1, BAR.y - 8);
+    g.restore();
+}
+function numberLine(g, f, alpha) {
+    if (alpha <= 0.01) return; const sh = shapeNow(f), p = D.shapes[sh.sw].param, y = 932, x0 = BAR.x0, x1 = BAR.x1, X = v => x0 + (x1 - x0) * Math.log(v / p[0]) / Math.log(p[48] / p[0]);
+    g.save(); g.globalAlpha = alpha; g.strokeStyle = 'rgba(245,241,234,.5)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y);
+    p.forEach((v, i) => { const big = i === 0 || i === 24 || i === 48, xx = X(v); g.moveTo(xx, y - (big ? 9 : 4)); g.lineTo(xx, y + (big ? 9 : 4)); }); g.stroke();
+    g.font = '20px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'center'; g.fillText('¼', x0 + 6, y - 14); g.fillText('1', X(1), y - 14); g.fillText('4', x1 - 6, y - 14);
+    g.textAlign = 'left'; g.fillStyle = INK; g.fillText(sh.sw === 'lam' ? 'lower rod: length ÷ upper rod’s' : 'lower rod: mass ÷ upper rod’s', x0, y - 38);
+    const xd = X(paramNow(sh)); g.beginPath(); g.arc(xd, y, 8, 0, 7); g.fillStyle = ACC; g.fill(); g.lineWidth = 2; g.strokeStyle = INK; g.stroke(); g.restore();
+}
+
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+
+// ====================================================================== one frame
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    const sh = shapeNow(f), L = IMG[sh.sw], pd = pendNow(f), cam = camNow(f), ex = D.example, exX = KX + ex.i + 0.5, exY = KY + ex.j + 0.5;
+    // the maps
+    const kA = ramp('kickmap', f, 1.6, 2.4), aA = ramp('angmap', f, 0.5, 2.0);
+    crossfade(g, L.kick, sh.x, KX, KY, KW, KH, kA); crossfade(g, L.angle, sh.x, AX, AY, AW, AW, aA);
+    if (kA > 0.01) { label(g, 'fold ↑', KX + 10, KY + 34, INK, 22, 'left', kA); label(g, 'spin →', KX + KW - 10, KY + KH - 14, INK, 22, 'right', kA); }
+    if (aA > 0.01) { label(g, 'lower angle ↑', AX + 8, AY + 30, INK, 20, 'left', aA); label(g, 'upper angle →', AX + AW - 8, AY + AW - 12, INK, 20, 'right', aA); label(g, 'releases from rest', AX, AY - 12, MUTED, 20, 'left', aA); }
+    colourBar(g, ramp('kickmap', f, 3.2, 1.5)); numberLine(g, f, ramp('lamdown', f, 0.2, 1.2));
+    // the example kick's point on the map: one ring when it is named, one at each later strike
+    const mA = ramp('kickmap', f, 4.2, 0.8); marker(g, exX, exY, mA * 0.95);
+    ring(g, exX, exY, (sec('kickmap', f) - 4.2) / 1.5); ring(g, exX, exY, (sec('lamshort', f) - TS2) / 1.5); ring(g, exX, exY, (sec('lamlong', f) - TS2) / 1.5);
+    if (inScene('kickmap', f)) label(g, 'the kick of scene 2', exX + 18, exY - 16, INK, 22, 'left', ramp('kickmap', f, 4.6, 0.8) * (1 - ramp('kickmap', f, 9.2, 0.6)));
+    const rX = AX + (D.release.i + 0.5) / 2, rY = AY + (D.release.j + 0.5) / 2, rA = ramp('angmap', f, 2.2, 0.8); marker(g, rX, rY, rA * 0.95); ring(g, rX, rY, (sec('angmap', f) - 2.2) / 1.5);
+    // the pendulum's window (once it has moved there): a thin frame
+    if (cam.u > 0.02) { g.save(); g.globalAlpha = 0.5 * cam.u; g.strokeStyle = 'rgba(245,241,234,.35)'; g.lineWidth = 1; g.strokeRect(WIN.x + .5, WIN.y + .5, WIN.w, WIN.h); g.restore(); }
+    g.save(); if (cam.u > 0.98) { g.beginPath(); g.rect(WIN.x, WIN.y, WIN.w, WIN.h); g.clip(); }
+    // the lower tip's recent path
+    if (pd.S && pd.t > 0 && !pd.held) {
+        g.save(); g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 2;
+        for (let i = 0; i < 28; i++) { const t0 = pd.t - 1.4 * (i + 1) / 28, t1 = pd.t - 1.4 * i / 28; if (t0 < 0) break;
+            const s0 = stateAt(pd.S, t0), p0 = tips(cam, s0[0], s0[1], pd.lam), s1 = stateAt(pd.S, t1), p1 = tips(cam, s1[0], s1[1], pd.lam);
+            g.globalAlpha = 0.34 * (1 - i / 28) * pd.alpha; g.beginPath(); g.moveTo(p0[2], p0[3]); g.lineTo(p1[2], p1[3]); g.stroke(); }
+        g.restore();
+    }
+    const wide = lerp(13, 8, cam.u);
+    if (pd.held) rods(g, cam, 0, 0, pd.lam, pd.mu, MUTED, 0.22 * pd.alpha, wide);          // a faint ghost of the hanging position while it is held up
+    if (pd.twin) rods(g, cam, pd.twin[0], pd.twin[1], pd.lam, pd.mu, BLUE, 0.95 * pd.alpha, wide);
+    rods(g, cam, pd.a, pd.b, pd.lam, pd.mu, INK, pd.alpha, wide);
+    g.save(); g.globalAlpha = pd.alpha; g.fillStyle = MUTED; g.beginPath(); g.arc(cam.x, cam.y, wide * 0.7, 0, 7); g.fill(); g.restore();
+    // scene 1: name the two rods, one after the other
+    if (f < ST.kick[0] + 40) {
+        const out = 1 - ramp('kick', f, 0.1, 0.5), m1 = [cam.x, cam.y + cam.s * 0.5], m2 = [cam.x, cam.y + cam.s * 1.5];
+        label(g, 'upper rod · 1 m · 1 kg', m1[0] + 34, m1[1] + 8, INK, 26, 'left', ramp('one', f, 1.6, 0.8) * out); ring(g, m1[0], m1[1], (sec('one', f) - 1.6) / 1.4);
+        label(g, 'lower rod · 1 m · 1 kg', m2[0] + 34, m2[1] + 8, INK, 26, 'left', ramp('one', f, 3.2, 0.8) * out); ring(g, m2[0], m2[1], (sec('one', f) - 3.2) / 1.4);
+        label(g, 'hinge', cam.x - 34, cam.y + cam.s + 8, MUTED, 24, 'right', ramp('one', f, 4.6, 0.8) * out);
+    }
+    // the strikes
+    const E = D.example.shapes;
+    strike(g, cam, SIM.kick.P, E.one.p1, E.one.p2, 1, (f - ST.kick[0]) / FPS - TK, 1);
+    strike(g, cam, SIM.short.P, E.short.p1, E.short.p2, E.short.lam, sec('lamshort', f) - TS2, 1); strike(g, cam, SIM.long.P, E.long.p1, E.long.p2, E.long.lam, sec('lamlong', f) - TS2, 1);
+    g.restore();
+    // "apart" label rides on the lower tips once the twins have parted
+    if (pd.S && pd.S.step >= 0 && pd.t >= pd.S.step * H) {
+        const p = tips(cam, pd.a, pd.b, pd.lam), a = ease((pd.t - pd.S.step * H) / 0.5) * pd.alpha; const inW = cam.u > 0.5; label(g, `apart at ${(pd.S.step * H).toFixed(2)} s`, inW ? clamp(p[2] + 16, WIN.x + 12, WIN.x + WIN.w - 236) : p[2] + 16, inW ? clamp(p[3] - 12, WIN.y + 36, WIN.y + WIN.h - 14) : p[3] - 12, ACC, inW ? 22 : 28, 'left', a);
+    }
+    captions(f); readout(f, sh, pd);
+}
+function readout(f, sh, pd) {
+    const R = D.shapes[sh.sw], i = Math.min(47, Math.floor(sh.x)), fr = sh.x - i, pc = v => (100 * v).toFixed(1) + ' %'; let t;
+    const exact = fr < 1e-6 || fr > 1 - 1e-6, n = fr > 0.5 ? i + 1 : i, short = k => k === 24 ? 'the equal rods' : 'shape ' + (k < 24 ? k + 1 : k) + ' of 48';
+    const rod = `lower rod ${pd.lam.toFixed(3)} m, ${pd.mu.toFixed(3)} kg`;
+    const clock = () => `time ${pd.t.toFixed(2)} s · gap ${pd.gap.toFixed(4)} of 0.1`;
+    if (f < ST.kick[0]) t = 'upper rod 1 m, 1 kg\nlower rod 1 m, 1 kg';
+    else if (f < ST.kickmap[0]) t = pd.t === null ? 'two kicks: one to each rod' : clock() + (pd.S.step >= 0 && pd.t >= pd.S.step * H ? `\napart at ${(pd.S.step * H).toFixed(2)} s` : '');
+    else if (f < ST.angmap[0]) t = `one point = one kick · 960 × 540 kicks\nparted within ${D.watch_s.toFixed(1)} s: ${pc(R.parted_kick[24])}`;
+    else if (f < ST.lamdown[0]) t = (pd.S === SIM.rel ? clock() : 'lifted, then let go') + `\nreleases parted within ${D.watch_s.toFixed(1)} s: ${pc(R.parted_angle[24])}`;
+    else if (inScene('lamshort', f) || inScene('lamlong', f)) t = (pd.t === null ? rod : clock() + (pd.S.step >= 0 ? (pd.t >= pd.S.step * H ? ` · apart at ${(pd.S.step * H).toFixed(2)} s` : '') : ` · together at ${D.watch_s.toFixed(0)} s`)) + `\n${R.label[n]} · kicks parted ${pc(R.parted_kick[n])}`;
+    else if (inScene('end', f)) t = `length ¼ … 4: kicks parted ${pc(D.range.lam.kick[0])} … ${pc(D.range.lam.kick[1])}\nmass   ¼ … 4: kicks parted ${pc(D.range.mu.kick[0])} … ${pc(D.range.mu.kick[1])}`;
+    else t = rod + '\n' + (exact ? `${R.label[n]} · kicks parted ${pc(R.parted_kick[n])}` : `cross-fade of ${short(i)} and ${short(i + 1)}`);
+    if ($('read').textContent !== t) $('read').textContent = t;
+}
+
+// ====================================================================== the film proves its own numbers
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) }), E = D.example.shapes;
+    for (const k of ['one', 'short', 'long']) { const key = k === 'one' ? 'kick' : k; add(`example kick, ${k} shape: parting step here = stored`, SIM[key].step === E[k].step, `${SIM[key].step} here, ${E[k].step} stored (${E[k].tstar_s.toFixed(4)} s)`); }
+    add('example release: parting step here = stored', SIM.rel.step === D.release.step, `${SIM.rel.step} here, ${D.release.step} stored`);
+    for (const k of ['kick', 'rel', 'short', 'long']) add(`energy kept by the integrator (${k})`, SIM[k].drift < 1e-5, SIM[k].drift.toExponential(2) + ' J');
+    add('every stored picture was read back identical when written', D.proof.all_identical, D.proof.pictures + ' pictures');
+    add('pictures loaded', ['lam', 'mu'].every(s => ['kick', 'angle'].every(k => IMG[s][k].length === 49 && IMG[s][k].every(im => im.naturalWidth > 0))), '4 × 49');
+    const xs = n => shapeNow(ST[n][1] - 1).x; add('length path: 1 → ¼ → 4 → 1', xs('lamdown') === 0 && xs('lamup') === 48 && xs('lamback') === 24, [xs('lamdown'), xs('lamup'), xs('lamback')]);
+    add('mass path: 1 → ¼ → 4 → 1', xs('mudown') === 0 && xs('muup') === 48 && xs('muback') === 24, [xs('mudown'), xs('muup'), xs('muback')]);
+    add('shapes at the ends: ¼ and 4', Math.abs(D.shapes.lam.param[0] - 0.25) < 1e-12 && Math.abs(D.shapes.lam.param[48] - 4) < 1e-9 && D.shapes.lam.param[24] === 1, [D.shapes.lam.param[0], D.shapes.lam.param[24], D.shapes.lam.param[48]]);
+    add('scene 6 claim: fewer kicks part with the short rod', D.shapes.lam.parted_kick[0] < D.shapes.lam.parted_kick[24], `${D.shapes.lam.parted_kick[0].toFixed(4)} < ${D.shapes.lam.parted_kick[24].toFixed(4)}`);
+    SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5 && words <= 28, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    return out;
+}
+
+// ====================================================================== start-up
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    D = await (await fetch(ASSETS + 'data.json')).json();
+    const load = async n => { const im = new Image(); im.src = ASSETS + n; await im.decode(); return im; };
+    for (const s of ['lam', 'mu']) for (const k of ['kick', 'angle']) IMG[s][k] = await Promise.all(D.shapes[s][k].map(load));
+    const E = D.example.shapes, one = machine(1, 1);
+    SIM.kick = simulate(one, 0, 0, E.one.p1, E.one.p2, SC[1][1] + SC[2][1] + 1, D.nstep);
+    SIM.rel = simulate(one, D.release.th1, D.release.th2, 0, 0, SC[3][1] + 1, D.nstep);
+    SIM.short = simulate(machine(E.short.mu, E.short.lam), 0, 0, E.short.p1, E.short.p2, SC[5][1] + 1, D.nstep);
+    SIM.long = simulate(machine(E.long.mu, E.long.lam), 0, 0, E.long.p1, E.long.p2, SC[7][1] + 1, D.nstep);
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>
