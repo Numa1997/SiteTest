@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-803 items in 46 indexes.
+805 items in 47 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -505,6 +505,13 @@ Pictures of Kaggle run r1 on the warm house scale (5 Dec 2026): the energy stack
 - [pictures/r1_share_0-600J.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_share_0-600J.png) · 0.15 MB
 - [pictures/r1_stack_0-200J.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_stack_0-200J.png) · 2.24 MB
 - [pictures/r1_stack_200-600J.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_stack_200-600J.png) · 0.24 MB
+
+## runs/r2/kaggle-z1.json (2)
+
+Kaggle run z1 (fig-13-fractal-tail v6, 5 Dec 2026 12:17-13:00 Berlin, 2,320 s, two T4): zoom 1 into the energy stack of kicks, E 85-135 J (1,200 rows of 1/24 J, cell centres) x phi 38-58 deg (1,920 columns), 2,304,000 starts; pass A to 300 units, tail of 332,764 starts to 3000 units (106,673 parted there). Checks: GPU = processor on 1,024 kicks; K(p) = E to 1.6e-15; no tail start parted inside pass A; same 95.8 s verdict as the CPU zoom 1 on 99.9996 % of its 256,000 starts. Pictures: the window at one start per pixel and its most mixed block (101.7-111.7 J x 41.3-45.3 deg) at 4 px per start, every start read back.
+
+- [pictures/z1_zoom1_full.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z1/pictures/z1_zoom1_full.png) · 1.58 MB
+- [pictures/z1_zoom1_mixed.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z1/pictures/z1_zoom1_mixed.png) · 0.24 MB
 
 ## runs/r2/live-tests-958.json (6)
 

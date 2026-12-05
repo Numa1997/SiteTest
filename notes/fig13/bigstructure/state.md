@@ -81,6 +81,8 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   versions failed their own checks (captions contradicted by measured spreads; an arbitrary 1e-6 J energy limit): captions corrected.
   Known defect to fix: in the ellipse film the blue trail is hard to see in scene 3. Not judged by Numa; not on the site.
 
+- 13:30 z1 downloaded, checked, painted (full window and most mixed block, every start read back), stored in R2 (`runs/r2/kaggle-z1.json`), sent to Numa.
+
 ## Running
 - Films on Kaggle CPU: `fig-13-films` v2, `fig-13-films-ellipse` v1 (both launched 13:02 Berlin).
 - z1 on Kaggle (`fig-13-fractal-tail` v6), started 12:17 Berlin.
