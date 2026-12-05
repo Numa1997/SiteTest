@@ -18,11 +18,22 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 - 03:45 Read CLAUDE.md, AGENTS.md, BRIEF.md, RUNS.md, bowls3d.py, faces_plotly.py, watch_scale.py, kaggle_fractal_deep.py (kernel), the
   big-space note and the handoff prompt. Installed numba 0.68.1 and plotly in this container.
 
+- 04:00 Pass A of the CPU preview done (922 s): 401 rings 0–200 J every 0.5 J × 512 angles, 300 units. K(p) = E to 2.8e-13 J.
+  Parted within 95.8 s: 37.8 % of all starts. Share per ring: 0 below 5 J, peak 0.96 near 22 J, 0.48 at 80 J, 0.18 at 120 J, 0.07 at 200 J.
+  Arrays in the scratchpad `rings/` (to R2 when pass B is done).
+- 04:05 Pictures at 95.8 s painted (`paint_rings.py`, `tree_pyvista.py`): unrolled stack flipped/upright, 3-D flipped/upright, from above,
+  share against energy. Read-back of 5 starts: alpha 255, colour within 1/255 (matplotlib truncates, the proof rounds).
+  Seen: the tree's head at 5–10 J, crown widest near 40–50 J, then four narrow trunks (at φ ≈ 62°, 122°, 242°, 302°) running on to 200 J.
+- 04:10 GPU job kind `rings` in `tools/fig13/kaggle_fractal_deep.py`, VERSION 'r1' (0–200 J every 0.1 J and 200.5–600 J every 0.5 J,
+  × 2048 angles); smoke-tested with the CUDA simulator. Run card: `runcard-r1.md`. NOT launched: waits for Numa's yes.
+- Installed libosmesa6, libegl1 (apt), pyvista, imageio in this container.
+
 ## Running
-- nothing yet
+- Pass B (tail) of the CPU preview, started 04:00:42 Berlin: 58,807 starts to 3000 units, about 70 min.
 
 ## Next
-1. CPU preview (numba, 4 cores): rings E = 0…200 J every 0.5 J × 512 angles φ; kick from X = √E cos φ, Y = √E sin φ via the inverse
+0. When pass B ends: repaint at 958 s, store arrays and pictures in R2 with an index, run gallery.py, complete the RUNS.md row, show Numa.
+1. (done, pass A) CPU preview (numba, 4 cores): rings E = 0…200 J every 0.5 J × 512 angles φ; kick from X = √E cos φ, Y = √E sin φ via the inverse
    p₁ = (11X − √7Y)/(4√3), p₂ = (5X + √7Y)/(4√3); check K(p) = E to 1e-12; RK4 step 2h, twin θ₁ + 1e-4, gap 0.1; watch 300 units,
    then the tail (not parted at 300 units, a parted start within 8 grid points) to 3000 units if the cost allows. Time a slice first.
    Script: `notes/fig13/bigstructure/rings_cpu.py`.

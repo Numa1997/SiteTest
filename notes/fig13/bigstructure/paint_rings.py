@@ -34,14 +34,15 @@ def colourbar(fig, rect):
 
 # ---------- 1. the unrolled stack: angle phi across, energy down (flipped) or up; one row per ring, one column per angle
 def unrolled(flip, path):
-    fig = plt.figure(figsize=(20, 13), facecolor=BG); ax = fig.add_axes([0.06, 0.13, 0.84, 0.76]); ax.set_facecolor(BG)
+    fig = plt.figure(figsize=(20, 13), dpi=100, facecolor=BG); ax = fig.add_axes([0.06, 0.13, 0.84, 0.76]); ax.set_facecolor(BG)
     img = RGB if flip else RGB[::-1]; ext = [0, 360, E[-1] + 0.25, -0.25] if flip else [0, 360, -0.25, E[-1] + 0.25]
     ax.imshow(img, aspect='auto', extent=ext, interpolation='nearest')
-    for r in REF: ax.axhline(r, color='w', lw=0.6, ls=':', alpha=0.8); ax.text(361, r, f' {r} J', color='w', fontsize=9, va='center')
+    for k_, r in enumerate(REF):
+        ax.axhline(r, color='w', lw=0.6, ls=':', alpha=0.8); ax.text(361 + 14 * (k_ % 2), r, f' {r}', color='w', fontsize=9, va='center')
     ax.set_xlabel('spin/fold angle φ (degrees): φ = 0 pure spin X > 0, φ = 90 pure fold Y > 0', color='w', fontsize=13)
     ax.set_ylabel('kick energy E (J)' + ('  — downward' if flip else ''), color='w', fontsize=13); ax.tick_params(colors='w', labelsize=11)
-    ax.set_xticks(range(0, 361, 45)); ax.set_title(('Flipped: ' if flip else 'Upright: ') + 'the kick bowl unrolled, every energy ring a row', color='w', fontsize=16)
-    fig.text(0.06, 0.015, SUB, color='w', fontsize=10.5); colourbar(fig, [0.55, 0.92, 0.35, 0.025])
+    ax.set_xticks(range(0, 361, 45)); ax.set_title(loc='right', label=('Flipped: ' if flip else 'Upright: ') + 'the kick bowl unrolled, every energy ring a row', color='w', fontsize=16)
+    fig.text(0.06, 0.015, SUB, color='w', fontsize=10.5); colourbar(fig, [0.06, 0.935, 0.4, 0.022])
     fig.savefig(path, dpi=100, facecolor=BG);
     return fig, ax
 # ---------- 2. 3-D: the bowl K = X^2 + Y^2 = E as a surface, energy up or down
@@ -57,7 +58,7 @@ def surface3d(flip, path, el, az, title):
     ax.tick_params(colors='w'); ax.set_xlabel('spin X (√J)', color='w', fontsize=12); ax.set_ylabel('fold Y (√J)', color='w', fontsize=12)
     ax.set_zlabel('energy E (J)' + (', downward' if flip else ''), color='w', fontsize=12)
     if flip:
-        zt = ax.get_zticks(); ax.set_zticks(zt); ax.set_zticklabels([f'{-z:g}' for z in zt])
+        zt = -np.arange(0, E[-1] + 1, 25); ax.set_zticks(zt); ax.set_zticklabels([f'{-z:g}' for z in zt]); ax.set_zlim(-E[-1], 0)
     ax.view_init(el, az); ax.set_title(title, color='w', fontsize=15)
     fig.text(0.03, 0.02, SUB + '\nWhite rings: ' + ', '.join(f'{r}' for r in REF) + ' J.', color='w', fontsize=10)
     fig.savefig(path, dpi=80, facecolor=BG); plt.close(fig)
@@ -92,12 +93,13 @@ if __name__ == '__main__':
     # read-back proof on the flipped unrolled picture: three starts; stored t*, colour recomputed from it, the pixel read back (alpha first)
     from PIL import Image
     im = np.asarray(Image.open(os.path.join(OUT, 'stack_unrolled_flipped.png')).convert('RGBA')); H = im.shape[0]; proof = []
-    rng = np.random.default_rng(5); picks = [(int(i), int(j)) for i, j in zip(rng.integers(0, nE, 3), rng.integers(0, nphi, 3))]
-    picks += [(int(np.argmax((T[:, :] > 300)[:, :].any(1))) if (T > 300).any() else 0, int(np.argmax(T[np.argmax((T > 300).any(1))] > 300)) if (T > 300).any() else 0)]
+    rng = np.random.default_rng(5); par = np.argwhere(T >= 0); nop = np.argwhere(T < 0)
+    picks = [tuple(int(v) for v in par[k]) for k in rng.integers(0, len(par), 4)] + [tuple(int(v) for v in nop[rng.integers(0, len(nop))])]
+    late = np.argwhere(T > 300 * S.UNIT); picks += [tuple(int(v) for v in late[len(late) // 2])] if len(late) else []   # one start of the green/yellow tail
     for i, j in picks:
         x, y = ax.transData.transform(((j + 0.5) * 360 / nphi, E[i])); px, py = int(round(x)), int(round(H - y)); pix = im[py, px]
         want = (S.colour(np.array([T[i, j]]), WS)[0]).round().astype(int)
-        proof.append(dict(ring=i, angle=j, E_J=float(E[i]), phi_deg=float(np.degrees(phi[i * 0 + j])), stored_tstar_s=float(T[i, j]), watch_s=float(WATCH[i, j]),
+        proof.append(dict(ring=i, angle=j, E_J=float(E[i]), phi_deg=float(np.degrees(phi[j])), stored_tstar_s=float(T[i, j]), watch_s=float(WATCH[i, j]),
                           colour_from_stored=want.tolist(), pixel=[int(v) for v in pix], alpha_ok=bool(pix[3] == 255), max_channel_diff=int(np.abs(pix[:3].astype(int) - want).max())))
     plt.close(f); unrolled(False, os.path.join(OUT, 'stack_unrolled_upright.png')); plt.close('all')
     surface3d(True, os.path.join(OUT, 'tree_3d_flipped.png'), 12, -60, 'Flipped: the kick bowl with energy downward — the tree, head (0 J) on top')

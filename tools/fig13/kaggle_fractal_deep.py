@@ -57,9 +57,11 @@ VERSIONS = {
              watch_units=3000.0, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[300, 1000]),
         dict(kind='mask', mask='b2', exp='E1', name='border2_tail3000', centre=[9.93078125, 7.695520833333333], width=1 / 8, px=[3840, 2160],
              watch_units=3000.0, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[300, 1000])]),
-    'r1': dict(note='r1: the energy stack of kicks (the Christmas trees): whole energy rings 0 to 200 J every 0.1 J x 2048 spin/fold angles, 300 units, then the tail (not parted at 300 units, a parted start within 8 grid points) to 3000 units', jobs=[
+    'r1': dict(note='r1: the energy stack of kicks (the Christmas trees): whole energy rings 0 to 200 J every 0.1 J, then 200.5 to 600 J every 0.5 J, x 2048 spin/fold angles, 300 units, then the tail (not parted at 300 units, a parted start within 8 grid points) to 3000 units', jobs=[
         dict(kind='check'),
         dict(kind='rings', exp='R1', name='rings200', E0=0.0, dE=0.1, nE=2001, nphi=2048, watch_units=300.0, tail_units=3000.0, tail_R=8,
+             step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000]),
+        dict(kind='rings', exp='R1', name='rings600', E0=200.5, dE=0.5, nE=800, nphi=2048, watch_units=300.0, tail_units=3000.0, tail_R=8,
              step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
     't1': dict(note='t1: the eye, watched to 3000 units, only the kicks of v4 not parted at 300 units with a parted kick within 8 pixels', jobs=[
         dict(kind='check'),
