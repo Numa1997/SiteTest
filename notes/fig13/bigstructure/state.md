@@ -68,7 +68,15 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 
 - 12:40 3-D views of r1 (0–200 J full, 0–600 J), interactive page, eased 24 s turntable; sent to Numa; stored in R2 (`runs/r2/kaggle-r1-3d.json`).
 
+- 13:00 Numa: the trajectory MP4 (crowds inside and outside the black) and the momentum-ellipse picture were never delivered. Browser
+  rendering in this container is refused (rule: everything on Kaggle), so films are checked and rendered on Kaggle CPU sessions:
+  `tools/fig13/kaggle_film_render.py` (Playwright 1.49.1 + Chromium, internet on) packed by `tools/fig13/kaggle_film_launch.py`.
+  v1 of `fig-13-films` failed (Playwright 1.47 cannot build greenlet on Python 3.13).
+- 13:02 Launched `fig-13-films` v2 (film "Two crowds at one energy", `tools/fig13/gift/crowds.html`) and `fig-13-films-ellipse` v1
+  (new film "The breathing ellipse", `tools/fig13/gift/ellipse.html`: each kick's momentum point against the ellipse p·M(θ)⁻¹·p/2 = E − V(θ)).
+
 ## Running
+- Films on Kaggle CPU: `fig-13-films` v2, `fig-13-films-ellipse` v1 (both launched 13:02 Berlin).
 - z1 on Kaggle (`fig-13-fractal-tail` v6), started 12:17 Berlin.
 - Zoom 1 on this container's CPU, started 05:06:50 Berlin (Numa: "show me the fractal pattern already, I still don't see it zoomed in enough"):
   `rings_cpu.py W zoom1 85 135 400 38 58 640`, then `B`; scratchpad `zoom1/`. When pass A ends (about 05:30): paint at 95.8 s and show Numa;
