@@ -47,9 +47,9 @@ const SC = [
     ['two', 9, '2 · TWO SPOTS', 'One calm, one wild', 'The blue spot sits in a black island. At the pink spot a twin parts after 3.4 s.'],
     ['one', 11, '3 · ONE PENDULUM EACH', 'Kick each spot once', 'Two real pendulums, each started hanging straight with its spot’s kick, shown at true speed.'],
     ['crowd', 9, '4 · A CROWD EACH', '240 kicks, a hair apart', 'Back to the start. Each crowd’s energies differ by at most 0.3 J, so all 240 look like one pendulum.'],
-    ['run', 16, '5 · LET THEM GO', 'One crowd stays together', 'Over 20 seconds the blue crowd still moves as one. The pink crowd fans out into a cloud.'],
-    ['torus', 15, '6 · WHERE THEY ARE', 'Both angles of every pendulum', 'Each dot is one pendulum’s two angles. The blue dots stay on a thin curve; the pink dots spread over the square.'],
-    ['end', 9, '7 · SAME ENERGY', 'A crowd, or a cloud', 'Same machine, same energy. Inside the island a crowd stays a crowd; outside it becomes a cloud.'],
+    ['run', 16, '5 · LET THEM GO', 'One stretches, one scatters', 'After 20 seconds the pink crowd points every way. The blue crowd has only begun to stretch along one line.'],
+    ['torus', 15, '6 · WHERE THEY ARE', 'Both angles of every pendulum', 'Each dot is one pendulum’s two angles. The blue dots stretch slowly along a thin curve; the pink dots cover the square.'],
+    ['end', 11, '7 · SAME ENERGY', 'Stretching, or scattering', 'Same machine, same energy. Inside the island the spread grows in step with time; outside it fills every angle within seconds.'],
 ];
 
 // ====================================================================== KEEP: the clock
@@ -238,8 +238,10 @@ function checks() {
     add('caption 2: blue spot in black (never parted within 958 s)', D.crowds.calm.stored_tstar_s < 0, D.crowds.calm.stored_tstar_s);
     add('stored verdicts: no blue kick parts within 95.8 s, every pink kick does', D.crowds.calm.parted_share === 0 && D.crowds.chaos.parted_share === 1, `${D.crowds.calm.parted_share}, ${D.crowds.chaos.parted_share}`);
     const a20 = spread('calm', 20), b20 = spread('chaos', 20), a60 = spread('calm', 60), b60 = spread('chaos', 60);
-    add('caption 5: at 20 s the blue crowd is together (spread < 0.2 rad), the pink spread (> 1 rad)', a20 < 0.2 && b20 > 1, `blue ${a20.toFixed(3)}, pink ${b20.toFixed(3)} rad`);
-    add('caption 6: at 60 s blue still < 0.5 rad, pink > 1.5 rad', a60 < 0.5 && b60 > 1.5, `blue ${a60.toFixed(3)}, pink ${b60.toFixed(3)} rad`);
+    const even = Math.PI * Math.sqrt(2 / 3);                                   // rms spread of dots spread evenly over the square, 2.565 rad
+    add('caption 5: at 20 s the pink crowd points every way (spread at least 90 % of even, 2.31 rad); blue below 0.5 rad', b20 > 0.9 * even && a20 < 0.5, `blue ${a20.toFixed(3)}, pink ${b20.toFixed(3)} rad, even ${even.toFixed(3)}`);
+    const a40 = spread('calm', 40); add('caption 7: the blue spread grows in step with time (spread / t at 20, 40, 60 s within 25 % of each other)', Math.max(a20 / 20, a40 / 40, a60 / 60) < 1.25 * Math.min(a20 / 20, a40 / 40, a60 / 60), `${(a20 / 20).toFixed(4)}, ${(a40 / 40).toFixed(4)}, ${(a60 / 60).toFixed(4)} rad/s`);
+    add('caption 7: the pink crowd fills every angle (spread at 60 s at least 90 % of even)', b60 > 0.9 * even, `pink ${b60.toFixed(3)} rad`);
     SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
     return out;
 }

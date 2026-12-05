@@ -44,7 +44,7 @@ const SC = [
     ['ring', 9, '1 · HANGING STRAIGHT', 'All kicks of 40 J', 'While both rods hang straight, every momentum pair with 40 J of motion lies on this dashed ellipse.'],
     ['leave', 13, '2 · THE POINT LEAVES', 'The ellipse shrinks and turns', 'As the rods rise, energy turns into height, so the ellipse the momenta must sit on shrinks and turns.'],
     ['long', 16, '3 · A LONGER WATCH', 'Tidy pattern, or scribble', 'Over 60 seconds the blue point draws a tidy pattern. The pink point scribbles in every direction.'],
-    ['kept', 11, '4 · ONLY ONE THING IS KEPT', 'Motion plus height is 40 J', 'Neither point stays on the dashed ellipse, but each always sits on its moving ellipse: the total energy never changes.'],
+    ['kept', 11, '4 · ONLY ONE THING IS KEPT', 'Motion plus height stays fixed', 'Neither point stays on the dashed ellipse, but each always sits on its moving ellipse: the total energy never changes.'],
 ];
 const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
 const sec = (name, f) => (f - ST[name][0]) / FPS;
@@ -164,7 +164,7 @@ function readout(f, t) {
 }
 function checks() {
     const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
-    add('both pendulums keep their energy over 60 s (largest drift, J)', EMAX < 1e-6, EMAX.toExponential(2));
+    add('both pendulums keep their energy over 60 s below the readout last digit, 5e-5 J (largest drift, J)', EMAX < 5e-5, EMAX.toExponential(2));
     add('both start energies are 40 J within 0.15 J', ['calm', 'chaos'].every(n => Math.abs(TR[n].E0 - 40) < 0.15), `${TR.calm.E0.toFixed(4)}, ${TR.chaos.E0.toFixed(4)}`);
     let worst = 0; for (const nm of ['calm', 'chaos']) for (let tt = 0; tt <= 60; tt += 0.5) { const s = st(nm, tt), e = ellipsePts(s[0], s[1], TR[nm].E0);
         for (const p of e) worst = Math.max(worst, Math.abs(Kof(s[0], s[1], p[0], p[1]) - (TR[nm].E0 - Vof(s[0], s[1])))); }
