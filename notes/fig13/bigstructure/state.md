@@ -29,7 +29,7 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 - Installed libosmesa6, libegl1 (apt), pyvista, imageio in this container.
 
 - 04:58 Pass B done (3,476 s): 58,807 tail starts to 3000 units, 2,355 parted there (666 after 300 s). Merged `tstar_s.npy`.
-- 05:10 Pictures at 958 s painted, read back (6 starts, alpha 255, colour within 1/255), cross-checked against the GPU eye (99.1 % same
+- about 05:00 Pictures at 958 s painted, read back (6 starts, alpha 255, colour within 1/255), cross-checked against the GPU eye (99.1 % same
   verdict on 79,872 starts), stored in R2 (index `rings-preview-r2-index.json`, 31 files, 58.6 MB), gallery and RUNS.md updated.
   Four small pictures also in `preview/` in the repository. Summary numbers: `rings-preview.json`.
 - 05:00 Numa (chat): "Yes to the gpu run". Also asked: better colour and animation with the film skills; share data with the mother
@@ -40,6 +40,13 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   private, no internet, timeout 16,200 s. Quota read just before: 10,738 s of 108,000 s used, nothing reserved.
 - The house colour scale is RED since 04:48 (mother session, Numa: "red everywhere"; `animation-notes.md` in this folder). The pictures stored
   at 05:10 are still blue: repaint and store again under new names.
+
+- 05:05 FINDING (`freelimit.py`): with gravity off, a kick's fold angle ψ = θ₁ − θ₂ either swings or turns over; the border (separatrix) is at
+  cos²φ = I(π)/I(0) = (A + B − 2C)/(A + B + 2C) = 1/4, i.e. φ = 60°, 120°, 240°, 300° (numerical scan: between 60–61° and 119–120°).
+  The four trunks of the preview sit there: mean φ of the parted starts at 150–200 J is 61.3°, 120.2°, 241.3°, 300.2°; their width shrinks
+  from 15–25° (100–125 J) to 8–9° (175–200 J); outside them nothing parts above 150 J (0.0–0.06 %). Reading (inference): at high energy
+  gravity is a small perturbation of a regular machine, and chaos survives only in the layer around its separatrix.
+- 05:05 Messaged the mother session (session_01DGmqim5wwj4D1hdtFbGUn1) with the R2 indexes, the r1 launch and an offer to compute border windows.
 
 ## Running
 - r1 on Kaggle (see above). Poll `kernels.KernelsApiService/GetKernelSessionStatus` (curl to api.kaggle.com, as `tools/fig13/sweep_post.py` does) every few minutes;
