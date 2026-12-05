@@ -1,0 +1,1396 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/film-shapes/",
+ "note": "Film 'One pendulum, many shapes' (tools/fig13/gift/fractal-shapes.html, explainer-film template, 128.5 s, 1080x1920, 60 fps) and its assets (film_shapes_data.py); all checks pass",
+ "total_bytes": 64421095,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/fig13-one-pendulum-many-shapes.mp4",
+   "file": "fig13-one-pendulum-many-shapes.mp4",
+   "size": 46187379,
+   "sha256": "e7a38bb03f4200529478c8d3b1c1ec61878893ff7495c2a326fe5f35ac5c0a19",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/fig13-one-pendulum-many-shapes.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/sheet_1.jpg",
+   "file": "sheet_1.jpg",
+   "size": 254787,
+   "sha256": "2425901c9c9ac1a9b654ca74cc072ebaef5061ae1fee562384e143ddd540fe00",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/sheet_1.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/sheet_2.jpg",
+   "file": "sheet_2.jpg",
+   "size": 310688,
+   "sha256": "8afc56085371d60e7fd37bf6f0a3d2592f1d56bf2d763135a4e309fee30f9ca3",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/sheet_2.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/data.json",
+   "file": "assets/data.json",
+   "size": 24133,
+   "sha256": "c5ee59030ad8352a02bbe2175e48b25f5e07b0c4fc32c2428a695a16726c8025",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/data.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_00.webp",
+   "file": "assets/lam_angle_00.webp",
+   "size": 110230,
+   "sha256": "16a41981b7791aab23c2f38694345a4cdc65193a119f6741df797a8fa4875785",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_00.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_01.webp",
+   "file": "assets/lam_angle_01.webp",
+   "size": 110250,
+   "sha256": "45ffb6f62c8d8a848d0acca6afda66fcecd7df8618f05d516f8efb143d9818ba",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_01.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_02.webp",
+   "file": "assets/lam_angle_02.webp",
+   "size": 112570,
+   "sha256": "e0eee8e7ddd7bff128632afe1bd0ce75e155bb8121d18dbbca9bf06b6c75e96c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_02.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_03.webp",
+   "file": "assets/lam_angle_03.webp",
+   "size": 110440,
+   "sha256": "dd12279ab2261bf13157d240ba4962adf5dcef7bf4fa5bc6070aa4364152030e",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_03.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_04.webp",
+   "file": "assets/lam_angle_04.webp",
+   "size": 108200,
+   "sha256": "5e638bd5c25b415d9c0029c668ae45e0dc1ea542742f225f6ea5eae599b1f8c8",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_04.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_05.webp",
+   "file": "assets/lam_angle_05.webp",
+   "size": 108938,
+   "sha256": "aac3f5cb7bdabe231751c9964f1b8835e1d244b8a6b058b1885616aca8c0ea5e",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_05.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_06.webp",
+   "file": "assets/lam_angle_06.webp",
+   "size": 108556,
+   "sha256": "0b1216f0f4644500456a946dbc11a14a1993fb7d72e86a4e2ef1c05c2f473174",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_06.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_07.webp",
+   "file": "assets/lam_angle_07.webp",
+   "size": 108644,
+   "sha256": "1f37ae1ab5f49b6f170fe3c83e95909f04f9d00883bc655cbd680d44c0ba6165",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_07.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_08.webp",
+   "file": "assets/lam_angle_08.webp",
+   "size": 109136,
+   "sha256": "d920c6afce26ed8b0896a1d3fc376ff359dfd4055349af3b61d1039acea0ddbc",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_08.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_09.webp",
+   "file": "assets/lam_angle_09.webp",
+   "size": 110114,
+   "sha256": "15f9e1b078c4309bca335e98f163a9049a866c1f5db7ed42abd807c66d447158",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_09.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_10.webp",
+   "file": "assets/lam_angle_10.webp",
+   "size": 110318,
+   "sha256": "98a6f0386c618590fe571a42fb8234c998f9ba1d08e2f8db5d17b452528d11df",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_10.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_11.webp",
+   "file": "assets/lam_angle_11.webp",
+   "size": 110238,
+   "sha256": "d5bd5dd24c73072bbafeb17226941b9c4ff03b2c5873fdb1fa3508e62c59f9d9",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_11.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_12.webp",
+   "file": "assets/lam_angle_12.webp",
+   "size": 107950,
+   "sha256": "ac2ea3ebb2bd2774b1b57bbc4825b8ee117fe5d8038a6d0a4a347bad45458157",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_12.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_13.webp",
+   "file": "assets/lam_angle_13.webp",
+   "size": 107278,
+   "sha256": "107379cc5026fd8c439e15379d205b62f48ab5e173351c89ab79aa712a25c02a",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_13.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_14.webp",
+   "file": "assets/lam_angle_14.webp",
+   "size": 106506,
+   "sha256": "32e7e18d1a2989145cb80e506a0376c8e57ef4cb38af9335a539daaa1b356e3e",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_14.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_15.webp",
+   "file": "assets/lam_angle_15.webp",
+   "size": 105246,
+   "sha256": "8764414ce5e9e39c34fab9435b9c519cbf6711953d47db42a9c79cc2e123be6b",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_15.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_16.webp",
+   "file": "assets/lam_angle_16.webp",
+   "size": 104782,
+   "sha256": "e2387a29dcea799c6f954f0a780e1f55c282e15294b86dafa7c3a247b9b05bec",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_16.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_17.webp",
+   "file": "assets/lam_angle_17.webp",
+   "size": 104450,
+   "sha256": "346e0d28c95f44721d1859732220ae99f346a887ad5eb1972aa8221543dad656",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_17.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_18.webp",
+   "file": "assets/lam_angle_18.webp",
+   "size": 102838,
+   "sha256": "5751cd075de9b71a3e4ba2ae08e3ad8728cb65098f1201683c0fdf8b0846bb1f",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_18.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_19.webp",
+   "file": "assets/lam_angle_19.webp",
+   "size": 101600,
+   "sha256": "11163c6fce50632f802d09c6d19030c8fb7621428ad8fb0ed5313554229e78f9",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_19.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_20.webp",
+   "file": "assets/lam_angle_20.webp",
+   "size": 100506,
+   "sha256": "84e593da56efa3f2a5e515e2c1f0436af57bed07c5623d1f6b221b1643007c91",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_20.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_21.webp",
+   "file": "assets/lam_angle_21.webp",
+   "size": 99652,
+   "sha256": "9e9cc694b0e869735eed631648b12fdd04c65942e3afd6a1768fb29ee2cb9eca",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_21.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_22.webp",
+   "file": "assets/lam_angle_22.webp",
+   "size": 99118,
+   "sha256": "41f29f64160b1edda819f9015732c06d2957dd2eb0f9263cb1435798510de46b",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_22.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_23.webp",
+   "file": "assets/lam_angle_23.webp",
+   "size": 98858,
+   "sha256": "7712025bad970eb1de3d0cf697c65902b154093f89be62cfaaf2a5dc041c064b",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_23.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_24.webp",
+   "file": "assets/lam_angle_24.webp",
+   "size": 98066,
+   "sha256": "f40108e34457a44f77d1c2ae9ca0e25e3832392c49809bc23d5b989863a93565",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_24.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_25.webp",
+   "file": "assets/lam_angle_25.webp",
+   "size": 96466,
+   "sha256": "40a254f78417b87817df099459d3b6ea140b635875da7155bbec23f26c13dc8d",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_25.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_26.webp",
+   "file": "assets/lam_angle_26.webp",
+   "size": 94838,
+   "sha256": "c7a4d65be6a9596c3eee4cd258f9c6eec6693e4d83b681c88e974cf572ea5596",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_26.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_27.webp",
+   "file": "assets/lam_angle_27.webp",
+   "size": 93612,
+   "sha256": "2666274c920a2f7e2b38ecbe4539a8cefb5a8477c662c2dec872a9644b996767",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_27.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_28.webp",
+   "file": "assets/lam_angle_28.webp",
+   "size": 92864,
+   "sha256": "916210c953545919c685057a57c25ae02d79b88e2ee38ded4ffc6813a94a8b42",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_28.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_29.webp",
+   "file": "assets/lam_angle_29.webp",
+   "size": 91654,
+   "sha256": "7bbda0041ce1fe0fa19852203b87f0a0727e224433c4d649a2a5da392ae7cea3",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_29.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_30.webp",
+   "file": "assets/lam_angle_30.webp",
+   "size": 90552,
+   "sha256": "6149833ed6c0d248e1c5a996f748c7c16002f3abcb517b60635a5438f06d16ac",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_30.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_31.webp",
+   "file": "assets/lam_angle_31.webp",
+   "size": 90068,
+   "sha256": "c6af659287bffafdee9135897aea8a48e24f59757f451fe01284d10a5e9e6c15",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_31.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_32.webp",
+   "file": "assets/lam_angle_32.webp",
+   "size": 90552,
+   "sha256": "66a9d0dfa52b9e32d3c708141ef0bc7e4e97cb460c34c4e9e635a61ed8d43f3c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_32.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_33.webp",
+   "file": "assets/lam_angle_33.webp",
+   "size": 90730,
+   "sha256": "32d5a099107e1b387fe64203f898fa4dbc6063859412e21254732a835b54f2e4",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_33.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_34.webp",
+   "file": "assets/lam_angle_34.webp",
+   "size": 90624,
+   "sha256": "b21f246c991bd4313cfd79bfe9c39e0e9c8a89f3704e75f387b95f7847eb166f",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_34.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_35.webp",
+   "file": "assets/lam_angle_35.webp",
+   "size": 89660,
+   "sha256": "5a94b1901bfee350557cef4d26bcfbb60342a419c63830ae6db55c7c1cf61da9",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_35.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_36.webp",
+   "file": "assets/lam_angle_36.webp",
+   "size": 88976,
+   "sha256": "41e02dfdbfcab90b201349aafb20e0eebcb430bb7cb095cd1ca0b81910d71ce3",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_36.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_37.webp",
+   "file": "assets/lam_angle_37.webp",
+   "size": 90462,
+   "sha256": "9bf5c5ba7656401f96a5b3ecce62c2bdb6cd177f979e3548dbc9c7c858d82d8e",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_37.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_38.webp",
+   "file": "assets/lam_angle_38.webp",
+   "size": 93928,
+   "sha256": "f949a1e92b96c81fbd0625814b493d9bc63369f37c7ec09eccc80f064ffbf4ec",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_38.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_39.webp",
+   "file": "assets/lam_angle_39.webp",
+   "size": 93976,
+   "sha256": "ac3a336f566ef86cbc106cf361d0e0269dec9a9c6de523e393227975a755c7a7",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_39.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_40.webp",
+   "file": "assets/lam_angle_40.webp",
+   "size": 94338,
+   "sha256": "de11bba8b40d8cf1edfc54d199a168e4018e2b8d9083dbf5fe1bdf6f93247e1f",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_40.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_41.webp",
+   "file": "assets/lam_angle_41.webp",
+   "size": 94368,
+   "sha256": "d0586b36cdf9948a81883a8e8207958421f02cbb0977d7d54f5661b8b16de16a",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_41.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_42.webp",
+   "file": "assets/lam_angle_42.webp",
+   "size": 95634,
+   "sha256": "c8622b9a105b25f9ec6d8fb4e9cd8cf07b63679b5af9023606639f6ed28b2faf",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_42.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_43.webp",
+   "file": "assets/lam_angle_43.webp",
+   "size": 95432,
+   "sha256": "3d68556d1135f88d13583fe7b1fb3b13dd5262b7cae0bb3249ae65abddba4a24",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_43.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_44.webp",
+   "file": "assets/lam_angle_44.webp",
+   "size": 94432,
+   "sha256": "a33bc59512457b46bf1ca47a7faa90e543fd66d1d7d24c759a7f481fbe444be2",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_44.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_45.webp",
+   "file": "assets/lam_angle_45.webp",
+   "size": 94468,
+   "sha256": "efa51e1b443108f6e34719f8d8b9b458a97caf1ea207df3dbb87887720cb24c5",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_45.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_46.webp",
+   "file": "assets/lam_angle_46.webp",
+   "size": 92780,
+   "sha256": "2d5ebae06f285fc5bd99dcd19a224598e2e45bed5d0a397d77d91c0774926c5c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_46.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_47.webp",
+   "file": "assets/lam_angle_47.webp",
+   "size": 91654,
+   "sha256": "20bd278a86f79c57e955c873acce15f0a04769b45411cdae11a9e2f2256db3ea",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_angle_47.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_00.webp",
+   "file": "assets/lam_kick_00.webp",
+   "size": 44400,
+   "sha256": "1aa3c16b25f7045252994063e5aeccd1cc81cbae351b923261693f7c662c50d8",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_00.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_01.webp",
+   "file": "assets/lam_kick_01.webp",
+   "size": 45928,
+   "sha256": "ae5dcbb72501056a7eda0774d633e322c9f0fc134f16c6bf84ac14e9bc7d7166",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_01.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_02.webp",
+   "file": "assets/lam_kick_02.webp",
+   "size": 47244,
+   "sha256": "29b9e9f01abeec6b4071491c5c2b7f4ad0968de2f43f8959214100547b730fe7",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_02.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_03.webp",
+   "file": "assets/lam_kick_03.webp",
+   "size": 48574,
+   "sha256": "4019095f71cfd2e714a3351524115b154bd33e77d8991cdb8ba928140a6e9075",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_03.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_04.webp",
+   "file": "assets/lam_kick_04.webp",
+   "size": 49410,
+   "sha256": "9913179f01a5755aa352f6b9b4c948b4ef5728242b759e99091fccd66bb2816c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_04.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_05.webp",
+   "file": "assets/lam_kick_05.webp",
+   "size": 51198,
+   "sha256": "8544d4d8723ac142afedf95dacec32fe7b8144126d10ea117a7dbf859f4c527c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_05.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_06.webp",
+   "file": "assets/lam_kick_06.webp",
+   "size": 53212,
+   "sha256": "38d131afa0e0822487482fa23f86b7cd5ef95049bf3eeb091870462e2771718e",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_06.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_07.webp",
+   "file": "assets/lam_kick_07.webp",
+   "size": 55206,
+   "sha256": "3e3bad2c2d341f327e084a14aa30ddd43f8950fde7a6749e5e580d2f6081dc86",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_07.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_08.webp",
+   "file": "assets/lam_kick_08.webp",
+   "size": 57364,
+   "sha256": "43e52d51fefe447b250ec85d20daae9c76c766830cc5a3f7232089a58b35d1fc",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_08.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_09.webp",
+   "file": "assets/lam_kick_09.webp",
+   "size": 59620,
+   "sha256": "29245eb5a281a9fbaf9bf2dc70f11dfc06f80e1e5bf18a353d021e8fa1ea1f60",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_09.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_10.webp",
+   "file": "assets/lam_kick_10.webp",
+   "size": 61478,
+   "sha256": "4e83cb7e1c0517c37f77036c254bbe927053d62cb7de62a496836204924eb1f5",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_10.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_11.webp",
+   "file": "assets/lam_kick_11.webp",
+   "size": 63274,
+   "sha256": "23707f66191029679b61039f52db9499dd945ef969ed8d134a235e70a6413220",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_11.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_12.webp",
+   "file": "assets/lam_kick_12.webp",
+   "size": 65254,
+   "sha256": "fe13ff50d359c1e7ad856cbca67ff5d46467b574965cbadc9e872aa3d163a684",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_12.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_13.webp",
+   "file": "assets/lam_kick_13.webp",
+   "size": 67088,
+   "sha256": "755e274b04f42362bfe692aa609a734884c89f3fe2bf574977b102375c8d021b",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_13.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_14.webp",
+   "file": "assets/lam_kick_14.webp",
+   "size": 68952,
+   "sha256": "a7752ca48c92fcd050e474b5c903e9cf061af2789378c43a8f6943b7051bede3",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_14.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_15.webp",
+   "file": "assets/lam_kick_15.webp",
+   "size": 70984,
+   "sha256": "5f24c3f478e2209639125bf1e44c961427bbdeb4c23cc69004346845e652028c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_15.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_16.webp",
+   "file": "assets/lam_kick_16.webp",
+   "size": 72952,
+   "sha256": "83d97a7ffddd66634df83027da5d00b9e977d2aafefa60a53792e82e0e6da0f9",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_16.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_17.webp",
+   "file": "assets/lam_kick_17.webp",
+   "size": 75186,
+   "sha256": "8c63bc1ae160b535a19e41ab56739f67ff9ee9613528d51eaed0a5aaba1c13e4",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_17.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_18.webp",
+   "file": "assets/lam_kick_18.webp",
+   "size": 77128,
+   "sha256": "3dd53d354b7a2649e026d62521002372647f10954f101c2f7ce8637891669dae",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_18.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_19.webp",
+   "file": "assets/lam_kick_19.webp",
+   "size": 79222,
+   "sha256": "6d75806676f0210a4df9213676f024ceaed90b4f33fd4f76da4e045cff36574e",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_19.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_20.webp",
+   "file": "assets/lam_kick_20.webp",
+   "size": 80822,
+   "sha256": "ce50c39488b8e16f1649489cb85fd282329d36f71756daa51bee5632023ff47e",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_20.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_21.webp",
+   "file": "assets/lam_kick_21.webp",
+   "size": 82334,
+   "sha256": "5b44f95a4a1ba960cf5b30b9dbfc81b6bbb1d3177484b6f98d30b2a44215ae83",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_21.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_22.webp",
+   "file": "assets/lam_kick_22.webp",
+   "size": 83892,
+   "sha256": "23ed72a04b14b93c478dd9ed5b8327f9ea2ba2b76ddd4327855bcf269ac27473",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_22.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_23.webp",
+   "file": "assets/lam_kick_23.webp",
+   "size": 85816,
+   "sha256": "f4632aeec09f3e0cfac32b10b66f0bd8eb835f85ba421ec7c5c39f4c79b2e0f3",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_23.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_24.webp",
+   "file": "assets/lam_kick_24.webp",
+   "size": 87142,
+   "sha256": "51167d1bf797f5400dac78364ac7cebbca4db4c0de947f7ea66597289abb4b92",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_24.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_25.webp",
+   "file": "assets/lam_kick_25.webp",
+   "size": 88776,
+   "sha256": "a39e8f02944fd4ae1957131bb6299705036b05b1a3612fa1d54e6390ecb98e1f",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_25.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_26.webp",
+   "file": "assets/lam_kick_26.webp",
+   "size": 90198,
+   "sha256": "f5f5dc910d28d307f2fb6a884ce62fce424240e21824eb900af7e8cee0b69e17",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_26.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_27.webp",
+   "file": "assets/lam_kick_27.webp",
+   "size": 91650,
+   "sha256": "f80a007bc6d8054dbb41730969bde2d318a340c799dcd3b7931ef0d9efb6f6ef",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_27.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_28.webp",
+   "file": "assets/lam_kick_28.webp",
+   "size": 93158,
+   "sha256": "c183e244dca015c513e8a6bace97c0ad20d125a3297448d785704f2447be4113",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_28.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_29.webp",
+   "file": "assets/lam_kick_29.webp",
+   "size": 95278,
+   "sha256": "f0d5dee784d1b45b6f2ae8f18586b05836a3a1abd0fbc51b107676780374ee88",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_29.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_30.webp",
+   "file": "assets/lam_kick_30.webp",
+   "size": 95870,
+   "sha256": "c029c1644db009c24630ca1f67d26874ad33a238af2d5574f9eedf7fe1bc30b9",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_30.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_31.webp",
+   "file": "assets/lam_kick_31.webp",
+   "size": 97722,
+   "sha256": "fb329284c0b13719ed16b49a3f348ca18c62cdb9f41b1e6db00574f234a07506",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_31.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_32.webp",
+   "file": "assets/lam_kick_32.webp",
+   "size": 98494,
+   "sha256": "954be60fc69ed0cd5e31c903817abe925446841948e370277a5af1c0dd4d7c93",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_32.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_33.webp",
+   "file": "assets/lam_kick_33.webp",
+   "size": 99090,
+   "sha256": "08d3e17286de2a49639093e668cafaeaa0d8c64998f0663af56c7421f82e877b",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_33.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_34.webp",
+   "file": "assets/lam_kick_34.webp",
+   "size": 99100,
+   "sha256": "490b27634948c4c06bfa5884522a430b287f11d3741ae7c86244e3d504363413",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_34.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_35.webp",
+   "file": "assets/lam_kick_35.webp",
+   "size": 99166,
+   "sha256": "064359f998f11207a20b4135fd6b8f34e04e22109e2da1e9f1d5318aa5eaa0b0",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_35.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_36.webp",
+   "file": "assets/lam_kick_36.webp",
+   "size": 98726,
+   "sha256": "29da4e8273bf39e1a3507dd375dad45106eca866ce0619bf02814086cf02e909",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_36.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_37.webp",
+   "file": "assets/lam_kick_37.webp",
+   "size": 98464,
+   "sha256": "250a96bbcd60f07e2912cecac5c40cb6cb2f56050f64a5d94156b0ed0f4f3478",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_37.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_38.webp",
+   "file": "assets/lam_kick_38.webp",
+   "size": 97596,
+   "sha256": "863e654d53c144fbdeae42a81c41884d0c2eedeb0442ba660289503b633cc7bc",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_38.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_39.webp",
+   "file": "assets/lam_kick_39.webp",
+   "size": 96400,
+   "sha256": "54582826700382048173a6529aa52bd971adfa225529356db499bdb753e79268",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_39.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_40.webp",
+   "file": "assets/lam_kick_40.webp",
+   "size": 94960,
+   "sha256": "73b516f73eb92b8bf2fcef2547d23af5727b125b6670f60eed923ee7f188ef92",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_40.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_41.webp",
+   "file": "assets/lam_kick_41.webp",
+   "size": 93968,
+   "sha256": "9fa00f944eaf8463e8abba0a5678d08c4939155cd61a2e08c9e44dbaf7b05fed",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_41.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_42.webp",
+   "file": "assets/lam_kick_42.webp",
+   "size": 92462,
+   "sha256": "271560b6e95e272eae361238fef26033517d7ed76bc67d3579568dc9c34ad78c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_42.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_43.webp",
+   "file": "assets/lam_kick_43.webp",
+   "size": 90828,
+   "sha256": "ccf234ac31b48442bdc420aa594927b95852945ef979794476e0bd1df66ca438",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_43.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_44.webp",
+   "file": "assets/lam_kick_44.webp",
+   "size": 89584,
+   "sha256": "80bd8f4854bcce07d1b161b25609beb6dfaebb5bb55330d2002cdac843e92967",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_44.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_45.webp",
+   "file": "assets/lam_kick_45.webp",
+   "size": 87854,
+   "sha256": "01642221c087bc114e338a9aba0864dda1badf39865a8dcd3267d69fe87d0ac2",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_45.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_46.webp",
+   "file": "assets/lam_kick_46.webp",
+   "size": 86556,
+   "sha256": "5f08f2da67013e773ec9c17832382c3d75ce7007e203384ffbe7dba112413641",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_46.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_47.webp",
+   "file": "assets/lam_kick_47.webp",
+   "size": 85510,
+   "sha256": "571a09f220fd2b0d5a5c8cecfe4ee050c312defce0243a2873cdcc0b45513fbc",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/lam_kick_47.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_00.webp",
+   "file": "assets/mu_angle_00.webp",
+   "size": 94982,
+   "sha256": "fe494be0ce40c6e90b1a25a8b768335c6ba1dadd18605c851a33db106b216725",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_00.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_01.webp",
+   "file": "assets/mu_angle_01.webp",
+   "size": 94980,
+   "sha256": "52162c54d76d28ad052c6d69efb730eb3404fd60d2aaecefe463c416b456e553",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_01.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_02.webp",
+   "file": "assets/mu_angle_02.webp",
+   "size": 95390,
+   "sha256": "a93593194c93963d80647789a97a7e3f34178cd4093966f14a710882ba8d0a66",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_02.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_03.webp",
+   "file": "assets/mu_angle_03.webp",
+   "size": 95250,
+   "sha256": "aca2af4b114477b55c8a16e131f0d744b3e8968ea959fa5f96b5020e2505122c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_03.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_04.webp",
+   "file": "assets/mu_angle_04.webp",
+   "size": 94786,
+   "sha256": "07f88071260e7c460b712af1096c6799936458662a1d19368b1e27079e8f3929",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_04.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_05.webp",
+   "file": "assets/mu_angle_05.webp",
+   "size": 95242,
+   "sha256": "df6bb057e1d6ed3d340a258653ff3cf096a1bdce10a827ab8a6f66e3a3abf842",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_05.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_06.webp",
+   "file": "assets/mu_angle_06.webp",
+   "size": 94944,
+   "sha256": "96060edf5737ce6596c2a0bdd85c52d0bd3cc254d5feb05a7016300bb081b2f3",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_06.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_07.webp",
+   "file": "assets/mu_angle_07.webp",
+   "size": 95888,
+   "sha256": "defc41f2a50cfefbed693e26ca09e0c4cb63f02c9ad1fe2b22e5c2239c3e2b98",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_07.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_08.webp",
+   "file": "assets/mu_angle_08.webp",
+   "size": 95658,
+   "sha256": "5c5a486683d0bc6a9b10846ab617ba09643b5cdf7abe3493206dccd52f8e33f5",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_08.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_09.webp",
+   "file": "assets/mu_angle_09.webp",
+   "size": 98368,
+   "sha256": "123f9d119e60eb3a27bfddd5bcd31818f80371304477a7b6b8fd87692462d5b9",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_09.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_10.webp",
+   "file": "assets/mu_angle_10.webp",
+   "size": 97354,
+   "sha256": "352f45d5bcf549129e6eed827afbe006072d1f3e5d8cfa3f27d8fe409e0c7c24",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_10.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_11.webp",
+   "file": "assets/mu_angle_11.webp",
+   "size": 96530,
+   "sha256": "ae442fa3d2f0940bd60c33b066fadc55f16c37d05fd3c3236133963d45811bcc",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_11.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_12.webp",
+   "file": "assets/mu_angle_12.webp",
+   "size": 95228,
+   "sha256": "c44434ea8588cfa881e3e63c957063d0ea01877cebb2e045e9f092ca606fe058",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_12.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_13.webp",
+   "file": "assets/mu_angle_13.webp",
+   "size": 94650,
+   "sha256": "d2b3535b17bc70a91f268b7232c0f24f867fcf7b77c356bfcd31d6f2804a8d1c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_13.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_14.webp",
+   "file": "assets/mu_angle_14.webp",
+   "size": 94076,
+   "sha256": "ba65e122f6a480e2de4f3499b508b5fd8308ebd628b6139be877aa01f13c431f",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_14.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_15.webp",
+   "file": "assets/mu_angle_15.webp",
+   "size": 95208,
+   "sha256": "6a2349f0b477417f9c3ae2b96ba08060f58be2c03f3357de02b407f764b62fad",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_15.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_16.webp",
+   "file": "assets/mu_angle_16.webp",
+   "size": 97090,
+   "sha256": "36a9f38dfb5482e91293194a148b3b1aecfbab077a27aca313d27589e49b964b",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_16.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_17.webp",
+   "file": "assets/mu_angle_17.webp",
+   "size": 97610,
+   "sha256": "a882ddbd75ecb2fbb34e840cc52a2168a5ecbf661dbf73a5228e3aa4a2dca0f8",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_17.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_18.webp",
+   "file": "assets/mu_angle_18.webp",
+   "size": 98150,
+   "sha256": "3baef803823bcc6b051302fa3d7311890d6be20b4c0a6f733355a786ff084a29",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_18.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_19.webp",
+   "file": "assets/mu_angle_19.webp",
+   "size": 97338,
+   "sha256": "e0d0baaade8048633d86479580ec8c067dcfc3f0438455836391f65767981fe0",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_19.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_20.webp",
+   "file": "assets/mu_angle_20.webp",
+   "size": 97572,
+   "sha256": "d501fc186cfaefc170a8df4c64f571c2af1905dbbb4a347086f3cbb8c79ca9cf",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_20.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_21.webp",
+   "file": "assets/mu_angle_21.webp",
+   "size": 96798,
+   "sha256": "348154cae5f06032807215641891ad02f154bc17345132b28017b457084ed1ce",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_21.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_22.webp",
+   "file": "assets/mu_angle_22.webp",
+   "size": 97158,
+   "sha256": "f5364615240fb3efc2b94ae3c813782229c4d8751e24e50c158f9cd0cf7eded6",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_22.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_23.webp",
+   "file": "assets/mu_angle_23.webp",
+   "size": 98430,
+   "sha256": "d7d7228a00a1c6810cfbb71b2df61f32304b4cbb25808ffbe9d14a47222a6d52",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_23.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_24.webp",
+   "file": "assets/mu_angle_24.webp",
+   "size": 98254,
+   "sha256": "63eb0aeeb72975676f6ae708198ef637294b6a97f73830beb14e19a23cebd9c3",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_24.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_25.webp",
+   "file": "assets/mu_angle_25.webp",
+   "size": 98364,
+   "sha256": "f31f10a8ce1df3a22f29e9c00cdb6467da13856aeabd3f5e43babebd0e9266e4",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_25.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_26.webp",
+   "file": "assets/mu_angle_26.webp",
+   "size": 98092,
+   "sha256": "c77a56e4aae11e38fbf78e8bfb8d3b7aa075a8de3a888d8134c951342af9aabd",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_26.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_27.webp",
+   "file": "assets/mu_angle_27.webp",
+   "size": 98054,
+   "sha256": "7ecadb196095738fe00f3005f4cd6426c8a614da4d907958f44f51cad529ca02",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_27.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_28.webp",
+   "file": "assets/mu_angle_28.webp",
+   "size": 98548,
+   "sha256": "46545a93250fd146afbb7d2e6b95b07c4f8d29ab81bd64ff596f1b6949a238b2",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_28.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_29.webp",
+   "file": "assets/mu_angle_29.webp",
+   "size": 98444,
+   "sha256": "be4f75d7a6fd192b68d5a07a831a4fd2b3e650e1973d3ac5b52467f1301670f1",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_29.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_30.webp",
+   "file": "assets/mu_angle_30.webp",
+   "size": 99236,
+   "sha256": "32905ff2379052074c86f5aa079c292572cb52bdbc727811d100a339eccee1ca",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_30.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_31.webp",
+   "file": "assets/mu_angle_31.webp",
+   "size": 99004,
+   "sha256": "a1ca70d878b38d33bed0d39a1725bbb0d8669a6888c7563462abb893396d27c0",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_31.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_32.webp",
+   "file": "assets/mu_angle_32.webp",
+   "size": 98624,
+   "sha256": "a7bef238914fb7904b901f7d51c10d077a49da068c1b8f13fd548dd53b007528",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_32.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_33.webp",
+   "file": "assets/mu_angle_33.webp",
+   "size": 99316,
+   "sha256": "526ec02800a1e95c23f4db33bdb4738710f8fbb416a526e95b24e30d23e8c09d",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_33.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_34.webp",
+   "file": "assets/mu_angle_34.webp",
+   "size": 98874,
+   "sha256": "30341d12cdefb90ee0feb9dd2e5ed89c310c9ca75c2f62515ee53313017e4429",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_34.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_35.webp",
+   "file": "assets/mu_angle_35.webp",
+   "size": 99044,
+   "sha256": "b8b9d8bec343282c1b4515b919f6bd07e3857cde08a2dd737477f2fd0517c865",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_35.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_36.webp",
+   "file": "assets/mu_angle_36.webp",
+   "size": 99228,
+   "sha256": "fca106053500ab79df61f62d03054ef4b8ec6c34cb8847f5339c8cdfec4a33dd",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_36.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_37.webp",
+   "file": "assets/mu_angle_37.webp",
+   "size": 99150,
+   "sha256": "3f094584038891fc3dd49095993be039c2743567cb854ac6cbdd73393350c547",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_37.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_38.webp",
+   "file": "assets/mu_angle_38.webp",
+   "size": 98356,
+   "sha256": "dd703795bc5a2f6cb2d128b96a489405941280144ec20efb0cf20557ba46bb88",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_38.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_39.webp",
+   "file": "assets/mu_angle_39.webp",
+   "size": 98688,
+   "sha256": "8c4fe8c55f0d1faf0c965961bac47e6cf31af6dc40ddadf8b4141c2e357a3b79",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_39.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_40.webp",
+   "file": "assets/mu_angle_40.webp",
+   "size": 97988,
+   "sha256": "42f6afd091dcc5ca1b4ec27e2ae557521fe889960ef55a1c75273b2b4d302356",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_40.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_41.webp",
+   "file": "assets/mu_angle_41.webp",
+   "size": 97404,
+   "sha256": "804ef4fbfd55bb207cc3230bbd5070f25bb0cd870795c55e7600a2276ceec3aa",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_41.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_42.webp",
+   "file": "assets/mu_angle_42.webp",
+   "size": 96850,
+   "sha256": "c02b691b4b19f01b85838ca8c6837d364d0830862c10f5a42c3bd8189a786614",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_42.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_43.webp",
+   "file": "assets/mu_angle_43.webp",
+   "size": 96292,
+   "sha256": "4eb28bb61b0e93ae4e7555be856b729de67bb40868e4e6663c746aa18dd1caef",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_43.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_44.webp",
+   "file": "assets/mu_angle_44.webp",
+   "size": 96206,
+   "sha256": "98ea3fe1db8a4237b5381ab7e107099ee2094169ce02407815801a1021528619",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_44.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_45.webp",
+   "file": "assets/mu_angle_45.webp",
+   "size": 95948,
+   "sha256": "fef371eafbbf43886dd88638f9b63d8a42bc754c53ba36a441c4cb9420b2f86d",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_45.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_46.webp",
+   "file": "assets/mu_angle_46.webp",
+   "size": 95654,
+   "sha256": "a3d1dc1f2caa6f472639c296dd6c7f3ff309a51f160fc2276a8b0579156ca517",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_46.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_47.webp",
+   "file": "assets/mu_angle_47.webp",
+   "size": 95420,
+   "sha256": "d83b9524430179eec3ab0f34918f9f6c7e9134ed9fc99a46beacb265668071e2",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_angle_47.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_00.webp",
+   "file": "assets/mu_kick_00.webp",
+   "size": 89468,
+   "sha256": "4b8d5607fde66e47a989180aa4dbed4838fd2a3f96356cc9de8a858c22c00672",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_00.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_01.webp",
+   "file": "assets/mu_kick_01.webp",
+   "size": 89452,
+   "sha256": "c99dd3efd5c46764be1a6d11d7b3850c86f1829ba1d6357167e76da7e09f3ba5",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_01.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_02.webp",
+   "file": "assets/mu_kick_02.webp",
+   "size": 89288,
+   "sha256": "6663fcf634f486cf57017bceec4d45a69dce8f349c723fc3c9fb8c1a396c8874",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_02.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_03.webp",
+   "file": "assets/mu_kick_03.webp",
+   "size": 89634,
+   "sha256": "6bb5620e39e42f293fbcb6c45267d2833548fe158ea1daeb81aae1e445ffdb8e",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_03.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_04.webp",
+   "file": "assets/mu_kick_04.webp",
+   "size": 89578,
+   "sha256": "55ea6f9b4811691c148e26b139debaffd963efa60a9bcaaf64911b2080047ba6",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_04.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_05.webp",
+   "file": "assets/mu_kick_05.webp",
+   "size": 89306,
+   "sha256": "adae8c7eb4534265a7eab4caf0ba0c4b5f146e1b0e8d705877a7f7f047ee3028",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_05.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_06.webp",
+   "file": "assets/mu_kick_06.webp",
+   "size": 89590,
+   "sha256": "e85754b9f8779c4f986e824d92fb07db0bf029d94c388ed8ae14ada89389765d",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_06.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_07.webp",
+   "file": "assets/mu_kick_07.webp",
+   "size": 89474,
+   "sha256": "7948aba8b893c232d96f5756f40e24095df80e98dab07c27ff5aabeb754a905c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_07.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_08.webp",
+   "file": "assets/mu_kick_08.webp",
+   "size": 89718,
+   "sha256": "44d2fd89acbd15994847c52bed7b11a30c9d60c01af353fa08785a06241e5380",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_08.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_09.webp",
+   "file": "assets/mu_kick_09.webp",
+   "size": 90106,
+   "sha256": "65162a45ec7f85e46233b316d675e751e0a232c5f9ef2db881b38550ebccd617",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_09.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_10.webp",
+   "file": "assets/mu_kick_10.webp",
+   "size": 90544,
+   "sha256": "282c506f2f8d8457d1ee01685b3fed5fb5a97a795cd9af2a183fc617662f78dd",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_10.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_11.webp",
+   "file": "assets/mu_kick_11.webp",
+   "size": 90076,
+   "sha256": "91bc6d118d76e3a0836ab95a4d14a3678086add7d307f12abbeaa6368f241dc2",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_11.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_12.webp",
+   "file": "assets/mu_kick_12.webp",
+   "size": 89632,
+   "sha256": "5305b863db126576d0cda4050a8b1d6a6841eeab57971e67f60b3e85945b7c01",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_12.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_13.webp",
+   "file": "assets/mu_kick_13.webp",
+   "size": 89166,
+   "sha256": "f8d7dbd8ad63ed21facbcc8cb6534ca6901607480e71073ca4900b1907a3631b",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_13.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_14.webp",
+   "file": "assets/mu_kick_14.webp",
+   "size": 88796,
+   "sha256": "078df956d5cff10e7f1fa980a15f67d8532c002c49dea17d7d904087eb7dcd7e",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_14.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_15.webp",
+   "file": "assets/mu_kick_15.webp",
+   "size": 88308,
+   "sha256": "88ab01f5d55e77617e38d07d9773a8b196a4b9b0feb08d335a70b2a8a6fc0eb5",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_15.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_16.webp",
+   "file": "assets/mu_kick_16.webp",
+   "size": 88512,
+   "sha256": "987930c107b3c1013f8b30548d7a681cba1c58e876daf93fbe51d55f42b563f3",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_16.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_17.webp",
+   "file": "assets/mu_kick_17.webp",
+   "size": 88384,
+   "sha256": "6351fee92d1e4406d269af252045af9c941e6c38b1795baccaf929a39690f7a1",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_17.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_18.webp",
+   "file": "assets/mu_kick_18.webp",
+   "size": 88236,
+   "sha256": "e6fa41084a5ae159e6c45d40c2130501587c045a76c374863fafebfd0492a85d",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_18.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_19.webp",
+   "file": "assets/mu_kick_19.webp",
+   "size": 87690,
+   "sha256": "6ca20a47c67a3212b31358ce288de200d9aba78b04ca9708779bb283db0ca381",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_19.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_20.webp",
+   "file": "assets/mu_kick_20.webp",
+   "size": 87376,
+   "sha256": "cb73b8e185cba155637bdb9968d2fd0d1f5a5612b38572e893ef77013c0bee01",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_20.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_21.webp",
+   "file": "assets/mu_kick_21.webp",
+   "size": 87248,
+   "sha256": "a9d00c60f3a12b6d280fe70085926fa928fb2bffca98c9a176e0303cdc0021ba",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_21.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_22.webp",
+   "file": "assets/mu_kick_22.webp",
+   "size": 86870,
+   "sha256": "82267a3cdc1697597e34338980d95c3680eb84ad373418e99c62b76ccc4f6605",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_22.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_23.webp",
+   "file": "assets/mu_kick_23.webp",
+   "size": 86488,
+   "sha256": "b2da3077183d0672e5031baafb1ef6b45ce28ce99c1c31b67e502a438b7fb35f",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_23.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_24.webp",
+   "file": "assets/mu_kick_24.webp",
+   "size": 86402,
+   "sha256": "9d45ac176b069c46f16550326604cf71e777f7180c42ebb1e019ea7af042e512",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_24.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_25.webp",
+   "file": "assets/mu_kick_25.webp",
+   "size": 86420,
+   "sha256": "1512d40710c970233c5ccf2b0022df8a8635c154b70eeeadbd784fa9be30d029",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_25.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_26.webp",
+   "file": "assets/mu_kick_26.webp",
+   "size": 86400,
+   "sha256": "3919689d69842ff758c304d7ff272321d60d771310baf4074348477b8236f953",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_26.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_27.webp",
+   "file": "assets/mu_kick_27.webp",
+   "size": 86416,
+   "sha256": "9270f73ded113859c7256a923c68ad839d7be4895fe7bd9d0594d0b8e9bf9263",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_27.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_28.webp",
+   "file": "assets/mu_kick_28.webp",
+   "size": 87440,
+   "sha256": "422887ac6d6b4943847f454df8e5183a241721dfa75671535a978ffa8eef379a",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_28.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_29.webp",
+   "file": "assets/mu_kick_29.webp",
+   "size": 86808,
+   "sha256": "acf33287f0640fb176b325d048decfda1c6190456de3a4a86c272eb55da2bcd3",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_29.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_30.webp",
+   "file": "assets/mu_kick_30.webp",
+   "size": 87144,
+   "sha256": "cfe07414904635f81a87b66f7fe007a0ea59502772eb10fcc67c2c1c735d50e1",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_30.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_31.webp",
+   "file": "assets/mu_kick_31.webp",
+   "size": 86834,
+   "sha256": "332ef635c36307dd7d690d1a2a013a4e75667ec58b153e6b67d26a5618b9ab4d",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_31.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_32.webp",
+   "file": "assets/mu_kick_32.webp",
+   "size": 87084,
+   "sha256": "817e97a9545bfe60e36acf8abd5f08f916079ee09ae8f174c0bc24571a824dca",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_32.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_33.webp",
+   "file": "assets/mu_kick_33.webp",
+   "size": 86816,
+   "sha256": "4fa291d71dd61f3ff3240d543417e48c8dc202cc4ca54223eafbff4df4e2724c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_33.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_34.webp",
+   "file": "assets/mu_kick_34.webp",
+   "size": 86898,
+   "sha256": "782f3c5f7c5f77dc882d9a2fc378168e02b74fade39b7f0f3eb5cfce342d61b5",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_34.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_35.webp",
+   "file": "assets/mu_kick_35.webp",
+   "size": 86824,
+   "sha256": "5c4cbd5d8f580483f9d50bfaeb128d7c6e8aca1687f811ab56c3ff8f5046b653",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_35.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_36.webp",
+   "file": "assets/mu_kick_36.webp",
+   "size": 86822,
+   "sha256": "b631d85799e570d297edf517228168981158234dc34766255037b201364f001f",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_36.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_37.webp",
+   "file": "assets/mu_kick_37.webp",
+   "size": 86932,
+   "sha256": "8e7d922ce7033e3b694f291ac7a9d35f54f7d7eea0932edbbf099c8b5794394d",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_37.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_38.webp",
+   "file": "assets/mu_kick_38.webp",
+   "size": 86880,
+   "sha256": "8375bfede4024451d547a557be055600d51b16c33301612a1cf086be81a42eb5",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_38.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_39.webp",
+   "file": "assets/mu_kick_39.webp",
+   "size": 87056,
+   "sha256": "2756158bc41c17cd07595f1b5ec6ab44a884eb7fa3c2cb3879667c6c8bd916a4",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_39.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_40.webp",
+   "file": "assets/mu_kick_40.webp",
+   "size": 86918,
+   "sha256": "a2996726710d9778e0217d8b8329f399760e21a933dd4d4d45314dde1b8e3261",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_40.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_41.webp",
+   "file": "assets/mu_kick_41.webp",
+   "size": 87132,
+   "sha256": "96cc2033caf7a5b2de5f04c92f3fe11cbcdaa8e73834620cc8c4b4cfbac55e70",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_41.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_42.webp",
+   "file": "assets/mu_kick_42.webp",
+   "size": 86980,
+   "sha256": "14e4b6ee356473e13cb8e1b988437796781536c4d33061cd6ac55476cb8f0768",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_42.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_43.webp",
+   "file": "assets/mu_kick_43.webp",
+   "size": 86820,
+   "sha256": "6b19f4781f8183cad0e45919731401772004105f6708089b849067866c415957",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_43.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_44.webp",
+   "file": "assets/mu_kick_44.webp",
+   "size": 86818,
+   "sha256": "94826afe60de51ac85203689d5de017d5845def04269feb6432a795aef58c511",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_44.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_45.webp",
+   "file": "assets/mu_kick_45.webp",
+   "size": 87112,
+   "sha256": "53940f1d73b8d6e7cf094391d2a33847e919be7979dc7eca54ef61ecbd8d3ebf",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_45.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_46.webp",
+   "file": "assets/mu_kick_46.webp",
+   "size": 87346,
+   "sha256": "090e383d3198e9ce05b7ca8098c5b49a5b51f43235ad2325d6162428be4a469c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_46.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_47.webp",
+   "file": "assets/mu_kick_47.webp",
+   "size": 87146,
+   "sha256": "632986ca5d5e16124133f1ae1fd6dd25839ed413de16d27fcb2dc0eecbe169d7",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/mu_kick_47.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/one_angle.webp",
+   "file": "assets/one_angle.webp",
+   "size": 97806,
+   "sha256": "7e169726dd342d78aab6cf7a5d20e6436e7d32bea088e3edd99b974c1b06719b",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/one_angle.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-shapes/assets/one_kick.webp",
+   "file": "assets/one_kick.webp",
+   "size": 86554,
+   "sha256": "6f3a616b35846633ca308d8b3b44c24fd4aa94073f36cafbf10bcbea264e5573",
+   "url": "/r2/data/fig13/fractal-time/runs/film-shapes/assets/one_kick.webp"
+  }
+ ]
+}
