@@ -1,0 +1,101 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/v5/",
+ "note": "Kaggle run v5: three nested border windows (widths 1, 1/8, 1/64), 3840x2160 each, 300 units",
+ "total_bytes": 597210960,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/F_E5_border1.json",
+   "file": "F_E5_border1.json",
+   "size": 1688,
+   "sha256": "a88a1567a148bfd322511e111d017caf7b5fb609b7d507e38f965da09c7e57f9",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/F_E5_border1.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/F_E5_border1_gapmax.npy",
+   "file": "F_E5_border1_gapmax.npy",
+   "size": 132710528,
+   "sha256": "d5153ce5e094391cbba0ac3bb23aa4a7cbe8fdc2918a11e51b6d453f4f8cdc01",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/F_E5_border1_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/F_E5_border1_tsteps.npy",
+   "file": "F_E5_border1_tsteps.npy",
+   "size": 66355328,
+   "sha256": "12f04c43ffc64989cefb2b31bea5b3290e41fb2b2c2e889d5ca2ec74eb0b691e",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/F_E5_border1_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/F_E5_border2.json",
+   "file": "F_E5_border2.json",
+   "size": 1706,
+   "sha256": "07e46337969550ed75d7787719b5ad1af1381e87b65ac04d9bb66e6887e7d2ba",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/F_E5_border2.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/F_E5_border2_gapmax.npy",
+   "file": "F_E5_border2_gapmax.npy",
+   "size": 132710528,
+   "sha256": "67da95b8dbbad20b3772fdcdda08903e3c395b64e0c70e799e2614547e14acc7",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/F_E5_border2_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/F_E5_border2_tsteps.npy",
+   "file": "F_E5_border2_tsteps.npy",
+   "size": 66355328,
+   "sha256": "303b8b109b51ccd93556f466f6167c4ddeb591bbf2aa787196b95225c74b91c6",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/F_E5_border2_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/F_E5_border3.json",
+   "file": "F_E5_border3.json",
+   "size": 1689,
+   "sha256": "8e291ed99e364b03d264dd77cf5c1db4c1e6fc13ea6d2064dc16ab3a2c09d619",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/F_E5_border3.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/F_E5_border3_gapmax.npy",
+   "file": "F_E5_border3_gapmax.npy",
+   "size": 132710528,
+   "sha256": "d00c115fc3c85d0c3f8e47451ca8b8c568ee858cc77c8f0fddf018a0593ad8c3",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/F_E5_border3_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/F_E5_border3_tsteps.npy",
+   "file": "F_E5_border3_tsteps.npy",
+   "size": 66355328,
+   "sha256": "5633547808bcfc204fa3507302d2a7b6ba0ff16d4c0c34bc496769ee92fb9210",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/F_E5_border3_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/F_E5_border_centres.json",
+   "file": "F_E5_border_centres.json",
+   "size": 864,
+   "sha256": "c4297c770b4bf85ad53ea0816a823d132b026e463faba351067b4c52c5fe1b66",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/F_E5_border_centres.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/params.json",
+   "file": "params.json",
+   "size": 1080,
+   "sha256": "d97c8df9fe3f6cea80aff53fc3508b5f0e1966e4fb5426c4f62c1301095e4fdd",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/params.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/progress.log",
+   "file": "progress.log",
+   "size": 5495,
+   "sha256": "59773d4769d043c3409de7d805d776913285c4287f7e98633e4fb52f83025400",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v5/timing.json",
+   "file": "timing.json",
+   "size": 870,
+   "sha256": "78c8ae6e75bb86e327152ee04fa5517232b0024cdead5efaa8954b65600be050",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v5/timing.json"
+  }
+ ]
+}
