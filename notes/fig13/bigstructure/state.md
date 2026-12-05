@@ -92,7 +92,16 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 - 15:45 z2 done (4,562 s), checked, painted, stored (`runs/r2/kaggle-z2.json`), sent. Caution: 85 % of its tail parted, so the 8-point tail is too narrow here;
   black beside fingers may be unfollowed. Proposed fix: follow every black start of the most mixed block to 958 s (about 109,000 starts, under 10 min of GPU).
 
+- 16:00 Numa: zoom 2 "looks like shit", "where is the fractal", read the new skills (fractal-plots, chaos-computation, fractal-measurement,
+  fractal-geometry-theory). Read all four. Findings: (1) zoom 2's t* sits in 21–585 s, compressed on the fixed scale: a labelled contrast view
+  (rank colouring, `EQ=1 paint_window.py`) shows layered filaments inside the fingers; sent. (2) zoom 2's window was chosen in slow chaos at
+  100 J, where the 8-point tail is too narrow; the place where Hamiltonian theory expects fractal structure is the edge of a calm (KAM) island.
+  (3) The skills' test for a fractal border is the uncertainty exponent (fraction of verdicts that flip under a shift, f ~ ε^α, D = 2 − α).
+- 16:09 Launched z3 (`fig-13-fractal-tail` v8): edge of the tree island, E 25–36 J × φ 88.5–97.5° (window picked from r1 as the most
+  convoluted island border), every unparted start to 958 s, f(k) stored.
+
 ## Running
+- z3 on Kaggle, launched 16:09 Berlin; worst case about 1.5 h.
 - nothing
 - Films on Kaggle CPU: `fig-13-films` v2, `fig-13-films-ellipse` v1 (both launched 13:02 Berlin).
 - z1 on Kaggle (`fig-13-fractal-tail` v6), started 12:17 Berlin.
