@@ -1,0 +1,100 @@
+# Fig. 13 parting-time fractal: every computation, in one place
+
+Branch `fig13-fractal-time`. Written 5 December 2026. Keep it current: one row per computation, added when it starts, completed when it ends.
+
+## How to read the data
+- Arrays and media live in Cloudflare R2 (bucket `phyein-usul-runs`), served at `https://phyeinusul.com/r2/<key>`. Send a User-Agent header;
+  R2 sends no CORS header. Each group has an index in the repository listing every key with its size and SHA-256.
+- The keys of runs that once lived only in a session scratchpad (5 December 2026) are under `data/fig13/fractal-time/runs/`. Their indexes
+  are in `notes/fig13/runs/r2/<group>.json` and were written by `notes/fig13/runs/store_all.py`, which uses `notes/fig13/fractal-time/r2_store.py`:
+  no key is overwritten, and every upload is read back and compared.
+- Common physics of every run: two equal uniform rods, m = 1 kg, l = 1 m, g = 9.8 m/s²; twin θ₁ + 1e-4 rad; threshold 0.1 in the 4-D gap
+  (some runs also 0.01 and 1); RK4 at h = 0.05/120 s ("step h") or 2h ("step 2h"), float64. Unit √(l/g) = 0.31944 s:
+  10 / 30 / 100 / 300 / 1000 / 3000 units = 3.19 / 9.58 / 31.9 / 95.8 / 319 / 958 s.
+- Stored formats:
+  - **`tsteps`**: int32, first step at which the gap reached each threshold, −1 = not within the watch; t* = tsteps × step.
+  - **`gapmax`**: float32, the largest gap up to each checkpoint.
+  - **`*_tstar*.npy`**: float32 seconds.
+  - **Grids**: row 0 = largest p₂, column 0 = smallest p₁, pixel centre = centre + ((i + ½)/N − ½) × extent.
+- The colour scale used everywhere: `tools/fig13/watch_scale.py` (navy 0.3 s, blue 3 s, mid blue 20 s, light blue 96 s, green 300 s,
+  yellow 958 s). **Light blue, green and yellow appear only with a watch of 300 to 3000 units.**
+
+## 1. GPU runs on Kaggle (two T4, about 5.25e8 pendulum steps a second; one T4 2.6e8)
+
+| Run | Notebook, version | When (Berlin) | Kernel | What | Key result | Data in R2 (index) |
+|---|---|---|---|---|---|---|
+| A1 | `fig-13-divergence-time-and-ratio-study` v1 | 2 Dec 23:09 → 3 Dec 02:21, 11,628 s | `kaggle_ratio_study.py` | map 3840×2160, eye 3840×2160, six zooms 1920×1080; step h; 100 units; thresholds 0.01/0.1/1 | never within 31.9 s: map 90.6 %, eye 61.2 %; GPU = CPU on 1,024 kicks | `runs/r2/kaggle-A1.json` (also private Kaggle dataset `numakoudsie/fig13-divergence-time-fractal` v2) |
+| ft1 | derived from A1 (gap 0.1 slices) | 3 Dec | — | t* in seconds for map, eye, zooms; uncertainty measures | box dimension of zooms 1.68–1.71 is the watch's edge, not a physical border (deep finding 1) | `runs/r2/kaggle-ft1.json`; film MP4 `fractal-time/kaggle-run-r2-index.json` |
+| A2 | `fig-13-fractal-time` v2 | 3 Dec 02:22 → 05:06, 9,876 s | `kaggle_fractal_time.py` | map 1920×1080, eye, six zooms; t* and Heyl's flip time | t* identical to A1 in every pixel; eye: 54.6 % flip but never part | `runs/r2/kaggle-A2.json` (also in the private dataset) |
+| v3 | `fig-13-fractal-time` v3 | 3 Dec 06:40 → 06:58, 1,088 s | `kaggle_fractal_deep.py` | A1's zoom 4 at 3840×2160, step 2h, 300 units; E0 check of 4,096 CPU kicks | A1's black stripes were the short watch: 99.77 % part within 95.8 s | `runs/r2/kaggle-v3.json` |
+| v4 | `fig-13-fractal-time` v4 | 3 Dec 07:01 → 07:49, 2,897 s | `kaggle_fractal_deep.py` | **the eye**: centre (0, 0), 28.8 × 16.2, 3840×2160, step 2h, 300 units | not parted within 95.8 s 58.90 %; t* median 5.76 s | `runs/r2/kaggle-v4.json` |
+| t1 | `fig-13-fractal-tail` v1 | 3 Dec 10:54 → 11:34, 2,376 s | `kaggle_fractal_deep.py` | the 523,947 eye kicks not parted at 300 units with a parted kick within 8 px, to **3000 units** | of the eye: 0.729 % part 96–300 s, 0.266 % 300–958 s (the green and yellow) | `runs/r2/kaggle-t1.json` |
+| v5 | `fig-13-fractal-time` v5 | 3 Dec 10:00 → 12:40, 9,593 s | `kaggle_fractal_deep.py` | three nested border windows, widths 1, 1/8, 1/64, 3840×2160, 300 units | each ~50 % parted at 95.8 s; medians 42, 69, 79 s; the black near the border is slow chaos | `runs/r2/kaggle-v5.json` |
+| t2 | `fig-13-fractal-tail` v2 | 3 Dec 17:22 → 18:49, 5,176 s | `kaggle_fractal_deep.py` | border windows 3 and 2: every second kick not parted at 300 units, to **3000 units** | parted at 95.8 / 319 / 958 s: border3 50.1 / 87.3 / 90.7 %, border2 50.1 / 79.1 / 82.4 % | `runs/r2/kaggle-t2.json` |
+| s1 | `fig-13-fractal-tail` v3 | 3 Dec 21:49 → 22:26, about 2,230 s | `kaggle_fractal_deep.py` (`sheet_grid`) | **the leaf**: Poincaré section θ₁ = 0 at E = 91.06 J, branch −1, 3840×2160, to 1000 units | 8,062,820 reachable points; 95.9 % parted within 319 s; island on the mirror line up to 0.17 rad wide | `runs/r2/kaggle-s1.json` |
+| lam48 | `fig-13-fractal-tail` v4 | 5 Dec 02:11 →, budget 4 h, timeout 5 h | `kaggle_sweep.py` SWEEP=lam48 | 48 frames, length ratio λ = 0.25…4 (log), μ = 1; kick map 960×540 on spin/fold axes (R = √(4 E_top)) and angle map 720×720; 100 units; step 2h; 256-kick CPU check | RUNNING at 02:45 | to be stored under `runs/kaggle/lam48/` |
+| mu48 | `fig-13-fractal-time` v6 | 5 Dec 02:11 →, same | `kaggle_sweep.py` SWEEP=mu48 | 48 frames, mass ratio μ = 0.25…4, λ = 1; same grids | RUNNING at 02:45 | to be stored under `runs/kaggle/mu48/` |
+
+Earlier, separate study: the mother session's ratio study, 81 maps over μ × λ (and 16 more), runs `fig-13-ratio-study-maps` v1–v3.
+Data are at `data/fig13/ratios/2026-12-03/`, index `public/data/fig13/ratios/index.json` (on main), and notes in `notes/fig13/ratio-study/`.
+
+## 2. Merged and derived arrays (from the runs above; R2 indexes in `notes/fig13/runs/r2/`)
+
+| File | Made by | What | Index |
+|---|---|---|---|
+| `eye_t_3000.npy` | merge v4 + t1 (`fractal_deep_post.py merge`) | eye t* in s to 958 s, 3840×2160, −1 = not parted (kicks off the border followed to 300 units only) | `derived-deep.json` |
+| `border1_t.npy`, `border2_t.npy`, `border3_t.npy` | v5 | border windows, t* in s, 300 units, 3840×2160 | `derived-deep.json` |
+| `border2_t3000.npy`, `border3_t3000.npy` | merge v5 + t2 | 1920×1080 sub-grid, t* to 958 s | `derived-deep.json` |
+| `z4_t.npy`, `cut_z4_h*.npz`, `cut_summary.npy` | v3; `deep/cut.py` | zoom 4 long watch; the line test of finding 1 (3,072 kicks, h and h/2) | `derived-deep.json` |
+| `watch-*.html`, `readback_borders.json` | `watch_viewer.py` | slider viewers (6 watches) and their pixel read-back proof | `derived-deep.json` |
+| `deep/indicator/*` | `deep/indicator_cpu.py` (CPU) | chaos indicators: classification, Jacobians, shadowing, laws; note `deep/indicator.md` | `derived-indicator.json` |
+| `deep/longwatch/*` | `deep/longwatch_cpu.py` (CPU) | gap growth for offsets 1e-8…1e-2, MEGNO, κ, pilots; note `deep/longwatch.md` | `derived-longwatch.json` |
+| `deep/num/*` | kernel unit tests | threshold, never, hit cases | `derived-num.json` |
+| `leaf/sheet_E91_4k_t.npy`, `section_E91_480.npz` | s1; `deep/leaf.py` (CPU) | the leaf's t*; CPU section at 480 px; note `deep/leaf.md` | `derived-leaf.json` |
+| `ratio/angle_map.npz`, `wind_eye.npz`, `itin_eye.npz`, `out/rescaled.npz` | `notes/fig13/master/*.py` (CPU) | angle map, winding families, itinerary, the 81-map stack rescaled | `derived-master.json` |
+| `shell3d/energy-shell-8J.mp4` | `master/shell3d.py` | energy shell at 8 J in 3-D | `derived-shell3d.json` |
+| `bigspace/X/*` | `master/bigspace/xperiodic.py`, `xstability.py` | the X as two periodic families, their stability | `derived-bigspaceX.json` |
+| live tiles (300 units) | `tools/fig13/live_data.py` (first version) | stored layer of the live page | `live-tiles.json` |
+| live tiles (3000 units) | `tools/fig13/live_data.py` | v4 + t1 eye, v5 border1 (300 only), v5 + t2 borders 2 and 3; codes ≥0 step, −1 together at watch, −4 not followed past 95.8 s | `live-tiles-3000.json` |
+| pictures | painters | `pictures-deep.json` (eye, borders, zooms, 300 vs 3000 units), `pictures-ft1.json` | — |
+
+Already in R2 before 5 December:
+- `fractal-time/cpu-run-2dec/r2-index.json` (the CPU run of 2 December).
+- `fractal-time/kaggle-run-r2-index.json` (the 141 s film).
+- `fractal-time/deep/media/film-sheet-r2-index.json` (the film "One line of a larger picture", 148 s, and its assets).
+- `master/plots-r2-index.json` (23 plots).
+- `master/plots/plots-r2-index.json` (61 plots of sets A–F).
+- `master/bigspace/bowls-r2-index.json` (the two faces of one energy, 3-D, MP4).
+- `master/bigspace/interactive-r2-index.json` (Plotly page).
+- `master/bigspace/plots-r2-index.json`.
+
+## 3. CPU experiments (in the session container; results as JSON in the repository)
+
+| Script | Result file | What it found |
+|---|---|---|
+| `master/overlay.py`, `slices.py` | `master/results-2026-12-04.json` | the 81 maps on energy/E_top and kick direction: walls universal; streaks at u = ±1; pupil edge K/min(2U) median 1.05; calm bay at 1.23 E_top; λ is the main knob |
+| `master/itinerary.py` | `itinerary-results.json` | tube borders are not the blue border (chance level 4.9 %) |
+| `master/winding.py` | `winding-results.json` | 91 % of black is settled winding; blue lies on borders between winding families |
+| `master/angle_map.py` | `angle-map-results.json` | release from rest: parted below 9.8 J 19 %, 9.8–29.4 J 95 %, above 29.4 J 100 % |
+| `master/bigspace/xperiodic.py`, `xstability.py` | `xperiodic.json`, `xstability.json` | in-phase family to 35.9 J (stable to 22.4 J), anti-phase to 38.8 J (stable to 8.23 J); stable kicks 100 % black |
+| `master/bigspace/gravity_scaling.py` | (in the note) | gravity is a unit: bit-identical under g' = s g |
+| `master/bigspace/bowls3d.py`, `faces_plotly.py` | `share_vs_energy.json` | share parted per energy: kicks 50 % at 9.5 J, 96 % at 22.5 J, 66 % at 59.5 J; releases 100 % from 23.5 J; the 3-D stack of faces (Christmas trees) |
+| `master/plots/A–F` (workflow of 12 agents with checkers) | each folder's JSON | chaos onset 4.24 J; long blue runs separate families 56–83 %; −ln law only rough (γ ≈ 0.47–0.54); λ carries 75–92 % of the variation |
+| `notes/fig13/live/precision_test.py`, `mixed_test.py`, `delta_test.py` | the `.json` beside each | 32-bit fails (88 % vs 40 % parted); delta method + double-single main motion: 99.65 % same verdict at border3, 300 units |
+
+## 4. Browser computation (prototype, not on the site)
+- `tools/fig13/gift/fractal-live.html`:
+  - stored 64-bit layer to 958 s, live WebGPU layer, proof panel;
+  - serve with `python3 -m http.server` from the repository root, so the relative paths `../../../public/fonts` and `fractal-live/` resolve;
+  - `fractal-live/` is a git-ignored link: fill it from R2 (`live-tiles-3000.json`) or with `tools/fig13/live_data.py`.
+- Measured with the software GPU SwiftShader in headless Chromium (results in `notes/fig13/fractal-time/deep/state.md`):
+  - double-single arithmetic accurate to 2e-15;
+  - border3, 300 units, 256 kicks: GPU against stored, same verdict 256/256, identical step 240/256, at most 3 steps apart;
+  - 64-bit JavaScript against stored: 256/256 identical.
+
+## 5. Films
+| Film | Page | Length | Stored |
+|---|---|---|---|
+| "How long until the twins part?" (A1 data) | `tools/fig13/gift/fractal-time.html` | 141 s | `fractal-time/kaggle-run-r2-index.json` |
+| "One line of a larger picture" (the leaf) | `tools/fig13/gift/fractal-sheet.html` | 148 s | `fractal-time/deep/media/film-sheet-r2-index.json` |
+| The two faces of one energy (3-D) | `master/bigspace/bowls3d.py` | short | `master/bigspace/bowls-r2-index.json` |
