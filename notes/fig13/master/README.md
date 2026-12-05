@@ -36,3 +36,15 @@ and arXiv:2403.07000 (Lagrangian descriptors).
   part in 69 % of cases, the lower rod 39 %, no flip 17 %.
 - Next idea, running: `winding.py`, the mean turning rates of the two rods for every kick. On a regular motion these are the torus's two
   frequencies; the black would then carry a frequency map, with resonances as lines.
+
+## What fills the black (5 December 2026): `winding.py`, 640 × 360 kicks, 60 s
+Each kick's mean turning rates W₁, W₂ (rad/s) of the two rods, over 60 s and over the first 30 s. Painted: hue = direction of (W₁, W₂),
+white where neither rod turns, dim where the two halves disagree by more than 0.05 rad/s (not settled).
+- Settled: 91.3 % of the black (not parted in 95.8 s), 9.6 % of the blue. So the black is regular motion with steady rhythms; the blue is not.
+- The black is made of a few large families of motion (shares of the black):
+  - neither rod turns, both only swing: 10.2 % (the pupil);
+  - the upper rod swings while the lower rod turns round and round: 36.9 %;
+  - both rods turn: 52.9 %, of which 20.9 % at exactly 1:1 (the two rods turn together as one stick) and 2.8 % at −1:1.
+- In the picture `eye_filled.png` the blue eye lies along the borders between these families: each arm of the blue separates two
+  differently coloured regions. Reading (inference): the blue is the broken border zone between the families of regular motion, where a
+  motion cannot decide which family it belongs to. The black and the blue are complementary.
