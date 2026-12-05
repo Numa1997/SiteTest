@@ -89,8 +89,11 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   rides on the fixed dome X² + Y² + Z² = E; the rim is the kick ring. Dome covered in 60 s: calm 2.8 %, wild 69.1 %.
   Known defects: in scene 1 the axis label p₂² overlaps the panel title.
 
+- 15:45 z2 done (4,562 s), checked, painted, stored (`runs/r2/kaggle-z2.json`), sent. Caution: 85 % of its tail parted, so the 8-point tail is too narrow here;
+  black beside fingers may be unfollowed. Proposed fix: follow every black start of the most mixed block to 958 s (about 109,000 starts, under 10 min of GPU).
+
 ## Running
-- z2 on Kaggle (`fig-13-fractal-tail` v7), launched 14:23:40 Berlin: zoom 2, 5.9 million starts, worst case about 2 h 10 min.
+- nothing
 - Films on Kaggle CPU: `fig-13-films` v2, `fig-13-films-ellipse` v1 (both launched 13:02 Berlin).
 - z1 on Kaggle (`fig-13-fractal-tail` v6), started 12:17 Berlin.
 - Zoom 1 on this container's CPU, started 05:06:50 Berlin (Numa: "show me the fractal pattern already, I still don't see it zoomed in enough"):

@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-822 items in 49 indexes.
+824 items in 50 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -539,6 +539,13 @@ Kaggle run z1 (fig-13-fractal-tail v6, 5 Dec 2026 12:17-13:00 Berlin, 2,320 s, t
 
 - [pictures/z1_zoom1_full.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z1/pictures/z1_zoom1_full.png) · 1.58 MB
 - [pictures/z1_zoom1_mixed.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z1/pictures/z1_zoom1_mixed.png) · 0.24 MB
+
+## runs/r2/kaggle-z2.json (2)
+
+Kaggle run z2 (fig-13-fractal-tail v7, 5 Dec 2026 14:23-15:40 Berlin, 4,562 s, two T4): zoom 2, the most mixed block of zoom 1, E 101.667-111.667 J (1,920 rows) x phi 41.333-45.333 deg (3,072 columns), 5,898,240 starts; pass A to 300 units (28.5 % parted), tail of 879,255 starts to 3000 units (750,396 parted there). Checks: GPU = processor on 1,024 kicks; K = E to 1.5e-15; no tail start parted inside pass A. Caution: the tail followed only starts within 8 grid points of a parted start, and 85 % of those parted, so black next to the coloured fingers may part later than 95.8 s without having been followed. Pictures: whole window at 1 px per start and its most mixed block (104.33-106.33 J x 44.333-45.133 deg) at 3 px, every start read back.
+
+- [pictures/z2_zoom2_full.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z2/pictures/z2_zoom2_full.png) · 2.81 MB
+- [pictures/z2_zoom2_mixed.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z2/pictures/z2_zoom2_mixed.png) · 0.40 MB
 
 ## runs/r2/live-tests-958.json (6)
 
