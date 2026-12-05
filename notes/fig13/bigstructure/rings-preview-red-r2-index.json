@@ -1,0 +1,101 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/cpu/rings-preview/",
+ "note": "CPU preview of the energy stack of kicks (the Christmas trees), repainted on the red house scale of 5 December 2026 from the same stored arrays (arrays in rings-preview-r2-index.json): unrolled stack flipped and upright, 3-D flipped and upright (matplotlib and PyVista), interactive Plotly page, from above, share parted against energy, read-back proof (paint.json). Watched to 958 s by the tail method.",
+ "total_bytes": 21482014,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/bowl_from_above.png",
+   "file": "pictures-red/bowl_from_above.png",
+   "size": 804030,
+   "sha256": "5c26c47030c92ee3a79bfc1257833e136a7a2ed337d2752e7bc29de2cb2af93b",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/bowl_from_above.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/paint.json",
+   "file": "pictures-red/paint.json",
+   "size": 25885,
+   "sha256": "56a052784c4efd507827298b52b854eec06a8b63f609fa7b6784a56505444128",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/paint.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/share_vs_energy_200J.png",
+   "file": "pictures-red/share_vs_energy_200J.png",
+   "size": 179297,
+   "sha256": "9c599694f9f9f410bc0f9f4c230696cfb3ee3b809e41c0c03ebd14d71233ff94",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/share_vs_energy_200J.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/stack_unrolled_flipped.png",
+   "file": "pictures-red/stack_unrolled_flipped.png",
+   "size": 352296,
+   "sha256": "e55fc126e6753de6b32a2133a751b9f3cb06611fb0ce710980094f8fea1580ea",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/stack_unrolled_flipped.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/stack_unrolled_upright.png",
+   "file": "pictures-red/stack_unrolled_upright.png",
+   "size": 347419,
+   "sha256": "32b125c81860df48dcb11874e7a01fd22d3f24a8984fd636c2a0859f1fbd492e",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/stack_unrolled_upright.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_3d_flipped.png",
+   "file": "pictures-red/tree_3d_flipped.png",
+   "size": 229748,
+   "sha256": "8a99be330e48c47ecc2cac8e21cac201dd4d889ef91839b37eca439d3b91f7d0",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_3d_flipped.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_3d_flipped_below.png",
+   "file": "pictures-red/tree_3d_flipped_below.png",
+   "size": 266472,
+   "sha256": "f7baa49a4f3bebbdf1509a2d031f8699391f61fb3f15eb24b1eae152d0a5f00c",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_3d_flipped_below.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_3d_upright.png",
+   "file": "pictures-red/tree_3d_upright.png",
+   "size": 248908,
+   "sha256": "e2cd75a9e95b5ebac90f37c024a7d4430fd847ec2f628710c338b062db66e5ac",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_3d_upright.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_interactive.html",
+   "file": "pictures-red/tree_interactive.html",
+   "size": 17272290,
+   "sha256": "b8c9275e84d87720090020102538ebd9531ea24db94413c1498d2e22eb7bdd22",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_interactive.html"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_pv_flipped_high.png",
+   "file": "pictures-red/tree_pv_flipped_high.png",
+   "size": 588841,
+   "sha256": "ee11b616ce02a567f769d7531dbcfe7aefa4b4d60dc5b3d741717e2a6fc20f07",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_pv_flipped_high.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_pv_flipped_low.png",
+   "file": "pictures-red/tree_pv_flipped_low.png",
+   "size": 352900,
+   "sha256": "172b1806987aaa2ebb470f0ef4d1e434e342c502cf38aaa48fa46a901eb4df91",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_pv_flipped_low.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_pv_flipped_side.png",
+   "file": "pictures-red/tree_pv_flipped_side.png",
+   "size": 462822,
+   "sha256": "92481bf26897e28b9b85a44e88a7d6331d79d4566022bf437451cf8188308448",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_pv_flipped_side.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_pv_upright_side.png",
+   "file": "pictures-red/tree_pv_upright_side.png",
+   "size": 351106,
+   "sha256": "461bfd96fae2f67f2559bbf61d3d12a132d908a9e38b456527b92a285525e6f9",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures-red/tree_pv_upright_side.png"
+  }
+ ]
+}
