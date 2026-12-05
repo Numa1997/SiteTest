@@ -36,8 +36,14 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   session and help it fill the borders and show the fractal zoomed in; the geometry question (which manifold has the physical motion as
   shortest path: the Jacobi metric); is there a lower bound on the blue share as energy rises.
 
+- 05:02:43 Launched r1 on Kaggle: `numakoudsie/fig-13-fractal-time` version 7 (kernelId 149190048), script at commit 17db60b with VERSION = 'r1', two T4,
+  private, no internet, timeout 16,200 s. Quota read just before: 10,738 s of 108,000 s used, nothing reserved.
+- The house colour scale is RED since 04:48 (mother session, Numa: "red everywhere"; `animation-notes.md` in this folder). The pictures stored
+  at 05:10 are still blue: repaint and store again under new names.
+
 ## Running
-- nothing
+- r1 on Kaggle (see above). Poll `kernels.KernelsApiService/GetKernelSessionStatus` (curl to api.kaggle.com, as `tools/fig13/sweep_post.py` does) every few minutes;
+  when complete: download, check, store in R2 (`runs/kaggle/r1/`), paint, gallery, RUNS row.
 
 ## Next
 A. Launch r1 on Kaggle when a GPU slot is free (sweeps hold both until about 06:15 Berlin): read the quota first, push, monitor.

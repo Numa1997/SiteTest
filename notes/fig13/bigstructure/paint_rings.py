@@ -4,8 +4,8 @@
 # Geometry. A kick on ring E at spin/fold angle phi sits at X = sqrt(E) cos(phi), Y = sqrt(E) sin(phi) (units sqrt(J)); its height is its
 # energy E (J). All rings together form the bowl K = X^2 + Y^2 = E. "Flipped" = energy downward: 0 J on top (the tree's head), the
 # highest energy at the bottom (where a base would be).
-# Colour: tools/fig13/watch_scale.py, the fixed Fig. 13 scale (navy 0.3 s, blue 3 s, mid blue 20 s, light blue 96 s, green 300 s,
-# yellow 958 s); black = not parted within the watch of that start.
+# Colour: tools/fig13/watch_scale.py, the fixed Fig. 13 scale (red since 5 December 2026: dark red 0.3 s, red 3 s, bright red 20 s, salmon 96 s,
+# green 300 s, yellow 958 s); black = not parted within the watch of that start.
 import sys, os, json, math
 import numpy as np
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

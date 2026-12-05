@@ -1,4 +1,4 @@
-# Run card r1: the energy stack of kicks on Kaggle's GPUs (waiting for Numa's yes)
+# Run card r1: the energy stack of kicks on Kaggle's GPUs (Numa said yes about 05:00 Berlin; launched 05:02:43 as fig-13-fractal-time v7)
 
 Written 5 December 2026, about 04:10 Berlin. Nothing is launched without Numa's yes.
 
