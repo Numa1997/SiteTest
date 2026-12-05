@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-763 items in 42 indexes.
+766 items in 44 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -450,6 +450,14 @@ Film 'One pendulum, many shapes' (tools/fig13/gift/fractal-shapes.html, explaine
 - [fig13-one-pendulum-many-shapes.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-shapes/fig13-one-pendulum-many-shapes.mp4) · 46.19 MB
 - [sheet_1.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-shapes/sheet_1.jpg) · 0.25 MB
 - [sheet_2.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-shapes/sheet_2.jpg) · 0.31 MB
+
+## runs/r2/kaggle-r1-pictures.json (3)
+
+Pictures of Kaggle run r1 on the warm house scale (5 Dec 2026): the energy stack 0-200 J and 200-600 J, flipped, one start per pixel, watched to 958 s, every start read back (readback.json); share parted against energy to 600 J (with its numbers).
+
+- [pictures/r1_share_0-600J.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_share_0-600J.png) · 0.15 MB
+- [pictures/r1_stack_0-200J.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_stack_0-200J.png) · 2.24 MB
+- [pictures/r1_stack_200-600J.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_stack_200-600J.png) · 0.24 MB
 
 ## runs/r2/live-tests-958.json (6)
 

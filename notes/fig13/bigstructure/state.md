@@ -59,7 +59,15 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 - 05:25 Film "Two crowds at one energy" written: `tools/fig13/gift/crowds.html`, data `crowds.json` from `crowds_data.py` (two crowds of
   240 kicks at 40 J, calm φ 80.86° none parted, wild φ 21.09° all parted, median t* 3.42 s). Not yet checked or rendered; to be done on Kaggle.
 
+- About 05:42 the container restarted while idle: the CPU tail of zoom 1 died at 10.9 %. Nothing runs here any more.
+- 12:17 Launched z1 on Kaggle (`fig-13-fractal-tail` version 6, kernelId 149309055): zoom 1 at 1920 × 1200 with the tail. Quota before: 16,564 s of 108,000 s.
+- 12:20 r1 downloaded (23 files), checked (GPU = processor on 1,024 kicks; K = E to 1.8e-15; tail consistency 0; same verdict as the CPU
+  preview on 99.97 % of 205,312 shared starts), stored in R2 (`runs/r2/kaggle-r1.json`), painted at one start per pixel (every start read back),
+  share against energy to 600 J (`runs/r2/kaggle-r1-pictures.json`); sent to Numa. Share at 958 s: 8.4 % at 200 J, 5.1 % at 400 J, 4.3 % at 600 J.
+- 05:45 Told the mother session Numa's reporting chain (me -> mother -> organiser session "Fig. 13 page: organise and present everything, lose nothing").
+
 ## Running
+- z1 on Kaggle (`fig-13-fractal-tail` v6), started 12:17 Berlin.
 - Zoom 1 on this container's CPU, started 05:06:50 Berlin (Numa: "show me the fractal pattern already, I still don't see it zoomed in enough"):
   `rings_cpu.py W zoom1 85 135 400 38 58 640`, then `B`; scratchpad `zoom1/`. When pass A ends (about 05:30): paint at 95.8 s and show Numa;
   when pass B ends: repaint at 958 s, R2, gallery, RUNS row. Then choose zoom 2 (8× deeper) on the most mixed block.

@@ -1,0 +1,52 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/r1/",
+ "note": "Pictures of Kaggle run r1 on the warm house scale (5 Dec 2026): the energy stack 0-200 J and 200-600 J, flipped, one start per pixel, watched to 958 s, every start read back (readback.json); share parted against energy to 600 J (with its numbers).",
+ "total_bytes": 2698343,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_stack_0-200J.png",
+   "file": "pictures/r1_stack_0-200J.png",
+   "size": 2238810,
+   "sha256": "9a9dcd7257485ececcf7ed4a0f061fa8a5ca6ac9a1a6bff3a815a0bc9759ebce",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_stack_0-200J.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_stack_0-200J.readback.json",
+   "file": "pictures/r1_stack_0-200J.readback.json",
+   "size": 1152,
+   "sha256": "86516e2b211e91df72717670d012d6e671cba03c875c177bfbcc786058fcca9c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_stack_0-200J.readback.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_stack_200-600J.png",
+   "file": "pictures/r1_stack_200-600J.png",
+   "size": 238384,
+   "sha256": "53ee7efc94fea86f7ab24b34f5bae3475912d636817bce97c9d1e11189a86190",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_stack_200-600J.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_stack_200-600J.readback.json",
+   "file": "pictures/r1_stack_200-600J.readback.json",
+   "size": 1154,
+   "sha256": "8f09002f41e3313888aaace6df5798bce8f3bd15feda21676c0436cfa0a924ca",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_stack_200-600J.readback.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_share_0-600J.png",
+   "file": "pictures/r1_share_0-600J.png",
+   "size": 145322,
+   "sha256": "cf9b0c537baf9a3859f6c000eae30dd377c026c0a7321889deb8f3c7f8488530",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_share_0-600J.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_share_0-600J.json",
+   "file": "pictures/r1_share_0-600J.json",
+   "size": 73521,
+   "sha256": "7d774ac066e55dbda7deb7ec89948ad9cb02b184635a33339bcd0eafd17c4c53",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/r1_share_0-600J.json"
+  }
+ ]
+}
