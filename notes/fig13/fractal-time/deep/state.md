@@ -295,3 +295,17 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
     pendulum steps a second (a real GPU is far faster; not measurable here).
   - Test server: python3 -m http.server 8791 from the repository root; tests in scratchpad/livetest/*.cjs.
 - 02:45 Berlin check (waker): both sweeps RUNNING (lam48 in fig-13-fractal-tail, mu48 in fig-13-fractal-time); Kaggle shows no log until a run ends. Next checks 04:00 and 05:30 Berlin.
+
+## Organised and handed on (5 December 2026, 02:30–03:30 Berlin)
+- Everything that lived only in the scratchpad is in R2: 23 groups, every file read back by SHA-256. Indexes are in notes/fig13/runs/r2/.
+  - The groups: Kaggle runs A1, A2, ft1, v3, v4, v5, s1, t1, t2; the derived arrays, including eye_t_3000 and border2/3_t3000; the
+    pictures, including 157 that were missing (pictures-misc).
+  - Inventory: notes/fig13/RUNS.md. Gallery: notes/fig13/PLOTS.md (325 items, written by notes/fig13/runs/gallery.py).
+- Live page: the watch now runs to 3000 units (958 s) by default.
+  - The stored layer merges the tail runs; live computation runs in two stages, the second continuing the undecided pixels next to
+    parted ones, by the t1/t2 rule.
+  - At 958 s on 32 stored border3 kicks: GPU vs stored same verdict 32/32, at most 2 steps apart; JavaScript 32/32 identical.
+- Sweep processing tools/fig13/sweep_post.py, tested on real low-resolution frames (paint read-back identical).
+- New session for the big-space plots: session_01DGmqiqQw4gA9VCdrUa4Zv5, "Fig. 13 big-space plots: the Christmas trees in 3-D", brief
+  notes/fig13/bigstructure/BRIEF.md. First job: the 3-D energy stack on whole rings to 200 J and beyond, at 958 s, flipped, CPU preview
+  first.
