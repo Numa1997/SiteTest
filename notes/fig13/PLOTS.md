@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-563 items in 38 indexes.
+565 items in 39 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -180,6 +180,13 @@ Six checked plot sets (workflow wf_840a7216-291, 5 December 2026): A energy anat
 - [F-shape-plane_F4_thumbnails_zoom.png](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F4_thumbnails_zoom.png) · 1.97 MB
 - [F-shape-plane_F5_which_knob.png](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F5_which_knob.png) · 0.11 MB
 - [F-shape-plane_F6_energy_profiles.png](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F6_energy_profiles.png) · 0.62 MB
+
+## runs/r2/borders.json (2)
+
+Borders drawn and box-counted from stored t* at 958 s (notes/fig13/borders/border_from_stored.py): eye and border window 3
+
+- [border3-958s.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/borders/border3-958s.png) · 0.57 MB
+- [eye-958s.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/borders/eye-958s.png) · 0.50 MB
 
 ## runs/r2/derived-bigspaceX.json (4)
 

@@ -1,0 +1,62 @@
+{
+ "name": "border3-958s",
+ "source": "border3_t3000.npy",
+ "grid": [
+  1920,
+  1080
+ ],
+ "watch_s": 958.315,
+ "parted_share": 0.9074281442901234,
+ "border_share": 0.021107735339506172,
+ "verdict_border_share": 0.011662808641975308,
+ "box_square_px": 1024,
+ "box_sides_px": [
+  1,
+  2,
+  4,
+  8,
+  16,
+  32,
+  64,
+  128,
+  256,
+  512,
+  1024
+ ],
+ "box_counts": [
+  16967,
+  8638,
+  4492,
+  2401,
+  1326,
+  648,
+  232,
+  64,
+  16,
+  4,
+  1
+ ],
+ "fit_sides_px": [
+  4,
+  8,
+  16,
+  32,
+  64,
+  128
+ ],
+ "box_dimension": 1.1946583485296995,
+ "fit_rms_residual": 0.23355491636686293,
+ "local_slopes": [
+  0.9739622773577873,
+  0.943339388806419,
+  0.9037225241701862,
+  0.8565546281178281,
+  1.033015057227964,
+  1.4818690077570522,
+  1.8579809951275723,
+  2.0,
+  2.0,
+  2.0
+ ],
+ "note": "border = jump of ln t* above ln 2 between 4-neighbours, or a change of verdict; finite differences on the stored grid"
+}
