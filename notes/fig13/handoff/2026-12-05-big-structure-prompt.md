@@ -4,126 +4,131 @@ Copy everything below the line into the new session.
 
 ---
 
-You are taking over a research line from earlier sessions in the repository **Numa1997/SiteTest** (Phyein Usul, https://phyeinusul.com).
-Work on the branch **`fig13-fractal-time`**. Pull it first; never work on `main`.
+You continue a research line in the repository **Numa1997/SiteTest** (Phyein Usul, https://phyeinusul.com) for Numa, who holds a
+BSc in physics (computational and theoretical). Work on the branch **`fig13-fractal-time`**: fetch it and check it out. Never work on `main`.
 
-## 0. Read first, in this order (do not skip)
-1. `CLAUDE.md` (Numa's working rules) and `AGENTS.md` (repository facts).
-2. `notes/fig13/fractal-time/deep/state.md`: the append-only state file. It holds every run, every rule Numa set, the R2 notes and the
-   latest results. Read all of it. From now on you keep your own state file as `notes/fig13/bigstructure/state.md` (CLAUDE.md: write the
-   chat's state into the repository first; commit and push it at every step that changes what is live or left).
-3. `notes/fig13/master/what-is-the-big-space.md` (working note, sections 1–7 and 6b) and `notes/fig13/master/README.md`.
-4. `notes/fig13/fractal-time/deep/leaf.md` (the Poincaré section, "fourteen small steps", results 1–3).
-5. The skill `.claude/skills/double-pendulum-momentum-map/` (the map, its axes, the spin-and-fold change of axes, sources read).
-6. `tools/fig13/watch_scale.py`: **the fixed colour scale**. Read section 2 below before you draw anything.
+## Your aim
+Find out what the large structure of the parting-time fractal is. Numa saw **"Christmas trees"** when the energy slices of the map were
+stacked in 3-D, and he had predicted them. Find out what the trunks and branches are, where they start, whether they repeat at smaller
+scales, and how they change with the pendulum's shape. Compute; do not guess.
 
-## 1. The physics, fixed (do not change any of it)
-- Two equal uniform rods, m = 1 kg, l = 1 m, g = 9.8 m/s². Mass matrix A = 4/3, B = 1/3, C = 1/2; U1 = 14.7 (in code 9.8 × 1.5 =
-  14.700000000000001), U2 = 4.9 N m.
-- A kick: both rods hanging straight (θ₁ = θ₂ = 0), momenta p₁, p₂. Kick energy K = (6/7)p₁² − (18/7)p₁p₂ + (24/7)p₂² J.
-  Spin and fold axes X = (√3/4)(p₁ + p₂), Y = (√(3/7)/4)(11p₂ − 5p₁), so K = X² + Y².
-- Measure: t* = first time the twin (θ₁ + 1e-4 rad) is 0.1 away in the 4-D gap (θ₁, θ₂, p₁, p₂). RK4, step 2 × 0.05/120 s, float64.
-  Unit √(l/g) = 0.31944 s: 100 units = 31.9 s, 300 units = 95.8 s, 3000 units = 958 s.
-- Saddle energies: 9.8 J (Down-Up), 29.4 J (Up-Down), 39.2 J (Up-Up). Gravity is only a unit (bit-identical under g' = s g, t' = t/√s, p' = p√s).
-- Two reversing symmetries: R₁ (θ → −θ, t → −t; fixed set: the kick plane) and R₀ (p → −p, t → −t; fixed set: the release plane).
+## 1. Read first, in this order
+1. `CLAUDE.md` (Numa's rules) and `AGENTS.md` (repository facts).
+2. **`notes/fig13/RUNS.md`**: every computation so far. For each: what, when, kernel and version, key result, and the R2 index of its
+   data. Start here for any number or array.
+3. `notes/fig13/fractal-time/deep/state.md`: the append-only log of the deep runs, the rules and the decisions, in time order.
+4. `notes/fig13/master/what-is-the-big-space.md` (working note) and `notes/fig13/master/README.md`: the experiments on "what is this
+   picture a slice of".
+5. `notes/fig13/fractal-time/deep/leaf.md` (the Poincaré section, the "leaf"), `deep/indicator.md`, `deep/longwatch.md`.
+6. The skill `.claude/skills/double-pendulum-momentum-map/` (axes, the spin-and-fold change of axes, sources) and the film skills
+   `.claude/skills/explainer-film/` and the others in `.claude/skills/` for any animation.
+7. `tools/fig13/watch_scale.py`: the colour scale (section 3 below).
 
-## 2. The colours: Numa's standing demand (this was failed once; never again)
-The scale is navy → blue → light blue at 96 s → green at 300 s → yellow at 958 s. **Every picture must be computed long enough that all
-of these colours appear**: a watch of **3000 units (958 s)**, not 100 or 300. A 100-unit picture shows only dark to middle blue and hides
-the light-blue, green and yellow fringe, which is exactly the fine structure of the border. If a full 3000-unit watch costs too much, do
-what run t1/t2 did: compute 300 units for all kicks, then continue to 3000 units only the kicks still together whose neighbourhood
-parted (the "tail"). Say on every picture which watch it shows.
-The last session's live page (`tools/fig13/gift/fractal-live.html`) made exactly this mistake: its stored layer and live watch stop at
-300 units. Fix it first (section 5, task A).
+Keep your own state file, `notes/fig13/bigstructure/state.md`. Write it first and keep it current. Commit and push it at every step that
+changes what is running or what is left. Add every new computation as a row in `notes/fig13/RUNS.md`.
 
-## 3. Where everything is
-- **Kernels and post-processing** (`tools/fig13/`):
-  - `kaggle_fractal_deep.py`: main GPU kernel (versions v4 eye 4K, v5 nested border windows, t1/t2 tails to 3000 units, s1 sheet).
-  - `kaggle_sweep.py`: parameter sweeps over rod-length ratio λ (lam48) and mass ratio μ (mu48), kick map and angle map.
-  - `fractal_deep_post.py`: merge tails, shares, unshear, viewers.
-  - `watch_viewer.py`, `watch_scale.py`: the slider viewers and colour scale.
-  - `live_data.py` with `gift/fractal-live.html`: the live WebGPU page.
-  - `film_sheet_data.py` with `gift/fractal-sheet.html`: the film "One line of a larger picture".
-- **Notes**:
-  - `notes/fig13/fractal-time/` (deep runs, R2 indexes, CPU runs).
-  - `notes/fig13/master/`: the big-space experiments.
-    - Scripts: overlay, slices, itinerary, winding, angle_map, shell3d.
-    - Sub-folders: `bigspace/` (xperiodic, xstability, gravity_scaling, bowls3d, faces_plotly) and `plots/A–F` (68 checked plots, index
-      `plots-r2-index.json`).
-  - `notes/fig13/live/`: float32 precision tests.
-  - `notes/fig13/ratio-study/`: the mother session's 81 maps over pendulum shapes.
-- **Coordination channel**: branch `fig13-channel`, folder `notes/fig13/channel/` (findings between sessions; not for constant chatter).
-- **Data**: arrays and media never go into git. They are in Cloudflare R2, bucket `phyein-usul-runs`, read at
-  `https://phyeinusul.com/r2/<key>` (send a User-Agent header; no CORS header). Every stored file is listed in an `*r2-index.json` next to
-  its notes. Upload with `notes/fig13/fractal-time/r2_store.py PREFIX INDEX NOTE local=rel ...`. The previous session's scratchpad is gone;
-  fetch what you need from R2 by its index.
-- **GPU**: Kaggle, through the REST API at `api.kaggle.com/v1/` (proxy-authenticated; never print or store a token) or the Kaggle tools.
-  - Limits: at most 2 GPU sessions at once; 30 GPU hours a week, refreshed Saturday 01:00 Berlin.
-  - Notebooks: `fig-13-fractal-time`, `fig-13-fractal-tail`, user `numakoudsie`.
-  - Before every launch, show Numa the run card (skill kaggle-gpu-run) and wait for his yes.
+## 2. The physics, fixed
+- **The pendulum.** Two equal uniform rods, m = 1 kg, l = 1 m, g = 9.8 m/s².
+  - Mass matrix A = 4/3, B = 1/3, C = 1/2; U1 = 9.8 × 1.5 = 14.700000000000001 and U2 = 4.9 N m.
+  - The general shape is m₂ = μ, l₂ = λ (see `tools/fig13/kaggle_sweep.py`, `machine()`).
+- **A kick.** Both rods hang straight (θ₁ = θ₂ = 0) and get momenta p₁, p₂.
+  - Kick energy K = (6/7)p₁² − (18/7)p₁p₂ + (24/7)p₂² J.
+  - Spin X = (√3/4)(p₁ + p₂) and fold Y = (√(3/7)/4)(11p₂ − 5p₁), so K = X² + Y².
+- **A release.** The rods start at rest at angles θ₁, θ₂ (the angle map).
+- **The measure.** t* is the first time the twin (θ₁ + 1e-4 rad) is 0.1 away in the 4-D gap (θ₁, θ₂, p₁, p₂).
+  - RK4 in float64, step 2 × 0.05/120 s.
+  - Unit √(l/g) = 0.31944 s: 300 units = 95.8 s, 3000 units = 958 s.
+- **Reference energies.**
+  - Saddles: 9.8 J (lower rod up), 29.4 J (upper rod up), 39.2 J (both up).
+  - Chaos sets in at 4.24 J.
+  - The in-phase periodic family is stable to 22.4 J and exists to 35.9 J; the anti-phase family is stable to 8.23 J and exists to 38.8 J.
+- **Symmetries.** Two reversing symmetries: R₁ (θ → −θ, t → −t; its fixed set is the kick plane) and R₀ (p → −p, t → −t; its fixed set is
+  the release plane). An orbit that meets both is periodic. Gravity is only a unit.
 
-## 4. What is known (results to build on; numbers are in the state file and the JSONs)
-- **The eye** (kick map, 3840 × 2160, 300 units): border windows nest, 1 → 1/8 → 1/64 kg m²/s wide.
-  - Tails to 958 s: border3 50.1 % → 87.3 % → 90.7 % parted at 96, 319 and 958 s.
-  - The −ln law of parting holds only roughly (power law, γ ≈ 0.47–0.54).
-- **The kick plane is one slice of a bigger space.** It is the mirror line (R₁) of a stack of Poincaré sections, one per energy (the
-  "leaf" at 91.06 J: 95.9 % parted within 319 s, an island on the line up to 0.17 rad wide). The film shows this.
-- **The X** of the eye is two families of periodic motions: in-phase (exists up to 35.9 J, stable to 22.4 J) and anti-phase (up to
-  38.8 J, stable to 8.23 J). Stable kicks lie 100 % in black, unstable ones about 4 % in black.
-- **The border is not the tube itinerary** (chance level 4.9 %). 91 % of black is settled winding; the blue lies on borders between
-  winding families. Long blue runs separate families in 56–83 % of cases. Chaos sets in at 4.24 J.
-- **Angle map** (release from rest at θ₁, θ₂): share parted below 9.8 J 19 %, 9.8–29.4 J 95 %, above 29.4 J 100 %.
-- **Energy bowls**, share parted on each energy level:
-  - kicks: 50 % at 9.5 J, peaking at 96 % at 22.5 J, 66 % at 59.5 J;
-  - releases: 100 % from 23.5 J.
-  - In 3-D (energy as height, `bigspace/bowls3d.py`, interactive `faces_plotly.py`) **the stacked faces show tree-like shapes ("Christmas
-    trees") that Numa predicted**. This is the structure to study now.
-- **Shape plane** (81 maps over λ and μ): the walls are universal; λ carries 75–92 % of the variation.
-- **Live browser computation** works: main motion in double-single, twin as a 32-bit offset with cancellation-free difference forces.
-  - Against the stored map, 300 units, border window 3: 256 of 256 same verdict, 240 of 256 identical step.
-  - Plain 32-bit fails (88 % parted against 40 %).
+## 3. Colours: Numa's standing demand (the last session failed it once)
+The scale is navy (0.3 s) → blue (3 s) → mid blue (20 s) → light blue (96 s) → green (300 s) → yellow (958 s). The light-blue, green
+and yellow fringe is the fine structure along every border. **Every picture you make must be watched to 3000 units (958 s), so that all
+these colours appear.**
+- Where the full watch is too costly, use the tail method of runs t1 and t2: watch every start for 300 units, then continue to 3000 units
+  the starts still together that lie within 8 pixels of a parted one.
+- Say on every picture which watch it shows.
+- Two sweeps were launched on 5 December with a watch of only 100 units (section 5). Their frames reach only mid blue, and their labels
+  say so. They need a tail run before they can be called finished pictures.
 
-## 5. The tasks, in order
-A. **Colours first.**
-   - Rebuild the live page's stored layer from the 3000-unit data (`eye_t_3000` = v4 merged with tail t1; border2/3 tails t2; key names
-     in the state file and the R2 indexes) and add watches 1000 and 3000 units.
-   - Live computation in the browser: run 300 units for all pixels, then continue only the undecided pixels next to parted ones to
-     3000 units.
-   - Redo the 3-D bowls and the plots of sets A–F that matter with the 3000-unit watch, so light blue, green and yellow appear.
-   - Show Numa screenshots.
-B. **The Christmas trees.** Find what they are.
-   - Build the 3-D stack of energy slices properly. Put energy on the vertical axis, and on each level the kicks (and, separately, the
-     releases) of that energy, in spin and fold angle coordinates.
-   - Use the full colour scale at 3000 units, fine enough in energy (aim for 0.1 J steps through 0–80 J) and in angle (at least 2048 per
-     ring). Use a GPU run, after a run card.
-   - Measure the trees:
-     - where each trunk stands (which periodic family; check the in-phase and anti-phase families and their bifurcations, and compute
-       new periodic orbits by symmetric shooting with R₀ and R₁);
-     - where branches start (energies, compared with 4.24, 8.23, 9.8, 22.4, 29.4, 35.9, 38.8, 39.2 J);
-     - whether branch tips repeat at smaller scales (self-similarity: box-counting dimension and uncertainty exponent of the border on
-       each slice);
-     - whether the trees bend with the shape knobs λ and μ (use the lam48 and mu48 sweeps).
-   - Literature at textbook and master's level, read whole: Strogatz, Ott (Chaos in Dynamical Systems), Lichtenberg and Lieberman,
-     Meiss (Rev. Mod. Phys. 1992), Lamb and Roberts 1998, Devaney 1976, Heyl 2008, and work on bifurcation trees of periodic orbits in
-     reversible Hamiltonian systems.
-C. **The sweep results.** lam48 (fig-13-fractal-tail v4) and mu48 (fig-13-fractal-time v6) were running on 5 December 2026 from
-   02:11 Berlin.
-   - Download their outputs and store them in R2 with an index.
-   - Make the animations: the eye and the angle map morphing with λ and with μ, fixed colour scale, MP4, made with the skill
-     `explainer-film` (storyboard first).
-D. **The triple pendulum map:** proposed, not yet approved. Ask Numa.
-E. **The live page.** Add adaptive refinement at borders (compute finer only where neighbours disagree) and supersampling. Keep it off
-   the site.
+## 4. What exists (all in `notes/fig13/RUNS.md`, with R2 indexes)
+- **The eye** (kick map, 3840 × 2160) and three nested border windows (widths 1, 1/8, 1/64), all watched to 958 s by tail runs (border 1
+  only to 95.8 s). Merged arrays: `eye_t_3000.npy`, `border2_t3000.npy`, `border3_t3000.npy` (index `notes/fig13/runs/r2/derived-deep.json`).
+- **The leaf** (Poincaré section at 91.06 J, run s1), the angle map, the winding families and the itinerary, the 81-map shape stack of the
+  ratio study, and the X (two periodic families).
+- **The energy bowls**, i.e. the share parted at each energy level: kicks 50 % at 9.5 J, 96 % at 22.5 J, 66 % at 59.5 J; releases 100 %
+  from 23.5 J.
+- **The 3-D stack of the two faces of one energy**: `master/bigspace/bowls3d.py` and `faces_plotly.py`. This is where the Christmas
+  trees appeared. It was computed with a short watch, so redo it with the full one.
+- **68 checked plots** (sets A–F) and three films (see RUNS.md section 5).
+- **A live browser page**, `tools/fig13/gift/fractal-live.html` (prototype, never on the site).
+  - It holds a stored 64-bit layer to 958 s and computes finer windows on the reader's GPU: the main motion in double-single, the twin as
+    a 32-bit offset with cancellation-free difference forces.
+  - Proven against the stored runs at 958 s: same verdict on every kick tested, steps at most 2 apart.
+  - To run it: `python3 -m http.server` from the repository root. Fill `tools/fig13/gift/fractal-live/` from R2 (index
+    `live-tiles-3000.json`) or with `tools/fig13/live_data.py`.
+- **Tools.**
+  - `tools/fig13/kaggle_fractal_deep.py`: GPU kernel for windows, tails, sheets and checks.
+  - `tools/fig13/kaggle_sweep.py`: shape sweeps.
+  - `tools/fig13/fractal_deep_post.py`: merges, viewers, film data.
+  - `tools/fig13/sweep_post.py`: sweep download, check, R2, frames with read-back, MP4s, 3-D stack.
+  - `notes/fig13/runs/store_all.py` and `notes/fig13/fractal-time/r2_store.py`: R2 storage that never overwrites a key and reads every
+    file back.
 
-## 6. Rules (Numa's; they override defaults)
-- Commits authored as Numa Koudsie only; no Co-Authored-By, no session links, no "generated" lines.
-- Nothing goes to the site or `main` until Numa has judged it. This branch merges by squash only (its history holds about 87 MB of MP4).
-- Before any workflow or multi-agent fan-out: show Numa the whole plan (agents, tasks, outputs, rough cost) and wait for his yes.
-- Before any Kaggle launch: a run card and his yes. Never relaunch a failed run without a yes.
-- Never use Firecrawl or other paid crawlers. Metric units. Berlin time.
-- Do not message the organiser (layout) session. The channel is for findings, not constant messages.
-- A data picture is a pipeline: the computation stores each number, and the display only reads it. Prove every picture three ways
-  (stored value, formula recomputed, pixel read back, alpha first).
-- Nothing reacts to the pointer merely crossing a figure; probes are clicked.
-- Measure, don't estimate. Read primary sources whole. One empty search is a fact about that search only.
-- Talk plainly. Short sentences. When wrong, say so in one line and fix it.
+## 5. Running when this prompt was written (5 December 2026, early morning, Berlin)
+- **lam48** (notebook `numakoudsie/fig-13-fractal-tail` v4) and **mu48** (`numakoudsie/fig-13-fractal-time` v6), launched 02:11 Berlin.
+  - Each sweeps 48 shapes (λ, then μ, from 0.25 to 4) and computes the kick map and the angle map, 100-unit watch, 4 h budget.
+  - The previous session handles their end: download, check, R2, frames, MP4s, 3-D stack. Its result is recorded in RUNS.md and the
+    state file. Read those to see whether it finished. If it did not, run
+    `tools/fig13/sweep_post.py download | check | store | paint | film | stack` yourself.
+
+## 6. The next computations (in this order; show Numa each GPU run card and wait for his yes)
+1. **The trees at full colour.** Rebuild the 3-D energy stack:
+   - energy upward, 0 to 80 J in 0.1 J steps;
+   - on each level the kicks of that energy on the spin-and-fold angle (at least 2048 per ring), and separately the releases;
+   - coloured by t* at 3000 units (tail method).
+   This is a GPU run: write a new job kind in `kaggle_fractal_deep.py` and smoke-test it with the CUDA simulator first. View it in 3-D
+   (PyVista off-screen, which needs `apt-get install libosmesa6 libegl1`, and an interactive Plotly page). Send Numa still frames and a
+   turntable MP4.
+2. **Measure the trees.**
+   - Trunks: which periodic family stands under each one? Continue the in-phase and anti-phase families and find new symmetric periodic
+     orbits by shooting between the fixed sets of R₀ and R₁. Track their stability (Floquet multipliers) against energy.
+   - Branch points: at which energies do branches start? Compare with 4.24, 8.23, 9.8, 22.4, 29.4, 35.9, 38.8 and 39.2 J and with the
+     period-doubling and pitchfork bifurcations you find.
+   - Self-similarity: box-counting dimension and uncertainty exponent of the border on each slice, at 958 s (the 100-unit values of A1
+     measured the watch, not the border; see deep finding 1).
+3. **The trees against shape.** Repeat item 1 at a few λ and μ values chosen from the sweeps, to see how trunks and branches bend.
+4. **Tails for the sweeps** (to 3000 units), so their frames carry the full colours.
+5. **A film**, with the skill `explainer-film`: storyboard first, Numa's yes, then the build.
+6. **Ask Numa** whether to begin the triple pendulum map, which was proposed and not yet approved.
+
+**Literature,** at textbook and master's level, read whole, never summarised from a search:
+- Strogatz, *Nonlinear Dynamics and Chaos*.
+- Ott, *Chaos in Dynamical Systems*.
+- Lichtenberg and Lieberman, *Regular and Chaotic Dynamics*.
+- Meiss, Rev. Mod. Phys. 64 (1992).
+- Lamb and Roberts, Physica D 112 (1998).
+- Devaney (1976), on reversible systems.
+- Heyl (2008), on the double pendulum's flip-time fractal.
+- Work on bifurcation trees of symmetric periodic orbits in reversible Hamiltonian systems.
+
+## 7. Numa's rules (they override defaults)
+- Commits are authored as Numa Koudsie only: no Co-Authored-By line, no session link, no "generated" line.
+- Arrays and media never go into git. They go to R2 with an index in the repository.
+- Nothing goes on the site or `main` until Numa has judged it. This branch merges by squash only.
+- Before any workflow or multi-agent fan-out, show Numa the whole plan (agents, tasks, outputs, rough cost) and wait for his yes.
+- Before any Kaggle launch, show a run card (skill kaggle-gpu-run) and wait for his yes. Never relaunch a failed run without a yes.
+  - At most 2 GPU sessions at once.
+  - 30 GPU hours a week, refreshed Saturday 01:00 Berlin.
+  - Kaggle REST: `https://api.kaggle.com/v1/` (the proxy authenticates; never print or store a token); user `numakoudsie`.
+- Finish what you start. Store every result in R2 and RUNS.md before you say you are done. Never leave data only in a scratchpad.
+- Never use Firecrawl or other paid crawlers. Use metric units and Berlin time.
+- Do not message the organiser (layout) session. The coordination branch `fig13-channel` (`notes/fig13/channel/`) is for findings only.
+- A picture is a pipeline: the computation stores each number, and the display only reads it.
+  - Prove every picture three ways: the stored value, the formula recomputed from stored inputs, and the pixel read back (alpha first).
+  - Nothing reacts to the pointer merely crossing a figure; probes are clicked.
+- Measure, don't estimate. Talk plainly, in short sentences. When wrong, say so in one line and fix it.
