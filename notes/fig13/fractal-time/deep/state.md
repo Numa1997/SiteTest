@@ -294,3 +294,4 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
     256/256, identical step 240/256, largest gap 3 steps; JavaScript vs stored 256/256 identical. Speed on SwiftShader about 1 million
     pendulum steps a second (a real GPU is far faster; not measurable here).
   - Test server: python3 -m http.server 8791 from the repository root; tests in scratchpad/livetest/*.cjs.
+- 02:45 Berlin check (waker): both sweeps RUNNING (lam48 in fig-13-fractal-tail, mu48 in fig-13-fractal-time); Kaggle shows no log until a run ends. Next checks 04:00 and 05:30 Berlin.
