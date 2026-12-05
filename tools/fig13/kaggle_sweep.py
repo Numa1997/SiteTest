@@ -20,6 +20,7 @@ SWEEPS = {
     'mu48': dict(note='mass ratio mu = m2/m1 from 1/4 to 4 (48 frames, log-spaced), equal lengths', mu=[float(x) for x in np.geomspace(0.25, 4.0, 48)],
                  lam=[1.0] * 48, kinds=['kick', 'angle']),
 }
+SWEEPS['one'] = dict(note='mu = lam = 1 exactly (the published machine), the frame the films start from', mu=[1.0], lam=[1.0], kinds=['kick', 'angle'])
 RUN = dict(px_kick=[960, 540], px_angle=[720, 720], kfac=4.0, watch_units=100.0, h0=0.05 / 120, step_mult=2, thr=0.1, twin=1e-4, chunk=4000,
            budget_s=4.0 * 3600, check_n=256)
 if SMOKE: RUN.update(px_kick=[32, 18], px_angle=[24, 24], watch_units=6.0, chunk=500, check_n=16)
