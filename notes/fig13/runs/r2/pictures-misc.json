@@ -1,0 +1,1109 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/",
+ "note": "Every remaining picture, film and page of the 2-5 December fractal-time session (contact sheets, look checks, flip pictures, live-page proofs, film stills), paths as in the session scratchpad",
+ "total_bytes": 99565494,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftsheet_5.jpg",
+   "file": "ftsheet_5.jpg",
+   "size": 106174,
+   "sha256": "cbec5565e4f7a4560e3401e215aa27d5621fddd3db800780c2ba1937aa2e4e7b",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftsheet_5.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/proof.html",
+   "file": "proof.html",
+   "size": 1298,
+   "sha256": "f816c8fd10ca53a21b766844ff7ce4403cf926ce2607917d84a5c522f3294a5c",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/proof.html"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/pvtest.png",
+   "file": "pvtest.png",
+   "size": 13502,
+   "sha256": "95af91204305566e6507e409969d0280f7041096681711c3776045e29c63174c",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/pvtest.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftsheet_6.jpg",
+   "file": "ftsheet_6.jpg",
+   "size": 40537,
+   "sha256": "8bf404ac8216db501b7ffcac28a07cdcbfcb1e70356964e48ed5c580aa107a8b",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftsheet_6.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftsheet_4.jpg",
+   "file": "ftsheet_4.jpg",
+   "size": 391430,
+   "sha256": "d724fbd510e169d942940e4cfc774312682af37b551de0bebd91ebbd395e62b2",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftsheet_4.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftsheet_3.jpg",
+   "file": "ftsheet_3.jpg",
+   "size": 458068,
+   "sha256": "da42ec420cab883d0f25e6b720a486009718daceb543c2929778e6587768c800",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftsheet_3.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftsheet_1.jpg",
+   "file": "ftsheet_1.jpg",
+   "size": 183536,
+   "sha256": "a9b89d3fafc91552996bd6b111bb4a03bded9e5a7d563f01b2e035df64110529",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftsheet_1.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/proof-t2-queued.png",
+   "file": "proof-t2-queued.png",
+   "size": 348632,
+   "sha256": "176a88f821c4dc2ef969f813ed1903caad16bc34b9e7dc2230e4c87333cbb686",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/proof-t2-queued.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftsheet_2.jpg",
+   "file": "ftsheet_2.jpg",
+   "size": 271372,
+   "sha256": "afea06e31ffbafff4a6dfd48e7456520acac6e7fd6ece7c5e5f650c682c7fae5",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftsheet_2.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/png2/fractal-time-eye-part-vs-flip.png",
+   "file": "png2/fractal-time-eye-part-vs-flip.png",
+   "size": 2426463,
+   "sha256": "4a84f1843777c2c52d87ee6b7105340fb6bc8cee0d4370e5cb458509940971c3",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/png2/fractal-time-eye-part-vs-flip.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/png2/fractal-time-eye-flip.png",
+   "file": "png2/fractal-time-eye-flip.png",
+   "size": 1055820,
+   "sha256": "fe3bff2d8770abe91be933c57d3675d8c380967f105093863e4f38a5d9b03837",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/png2/fractal-time-eye-flip.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/png2/fractal-time-map.png",
+   "file": "png2/fractal-time-map.png",
+   "size": 578130,
+   "sha256": "c044d7a79683dfd4801f71e4c892681c2a35d854ecf37df7a0f03027bc651841",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/png2/fractal-time-map.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_24.png",
+   "file": "swtest/out/lam48_angle_24.png",
+   "size": 9410,
+   "sha256": "29383236bee958a1ba5796bd4293553a6207fb07907a595aca1b077449b8855e",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_24.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_18.png",
+   "file": "swtest/out/lam48_kick_18.png",
+   "size": 4829,
+   "sha256": "dc4fda28ef724eec0bc4387934707fb832b1c013d034629c2341fcca72001494",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_18.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_12.png",
+   "file": "swtest/out/lam48_angle_12.png",
+   "size": 10687,
+   "sha256": "e6e2fcf9fc7e5d0a96dd67e91db129dd2e2dd25ff9b5ea995ecde8d30e5cedc8",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_12.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_12.png",
+   "file": "swtest/out/lam48_kick_12.png",
+   "size": 4605,
+   "sha256": "42e20f8763bc4e959dd8e514bf101112d428ed0093b103167cd7dd9841336021",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_12.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_00.png",
+   "file": "swtest/out/lam48_angle_00.png",
+   "size": 10309,
+   "sha256": "a33f4c991624c60b2c731136556d1961db6421837042a1c6e8be7133c9020b56",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_00.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_06.png",
+   "file": "swtest/out/lam48_kick_06.png",
+   "size": 4167,
+   "sha256": "d72efdcc10e43b82cee03aa6f20191377c6b03565beeb7596fcde07ea8ea7e49",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_06.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48-angle.mp4",
+   "file": "swtest/out/lam48-angle.mp4",
+   "size": 41212,
+   "sha256": "77896158c010792d723487c4ef09b872ee7485396f08fcaf5ba1446d28c33475",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48-angle.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_30.png",
+   "file": "swtest/out/lam48_angle_30.png",
+   "size": 8684,
+   "sha256": "cd7ca36616ae29d240481987dd378d8587933afaa58d8f17ff52acca90fa5bd3",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_30.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_06.png",
+   "file": "swtest/out/lam48_angle_06.png",
+   "size": 10610,
+   "sha256": "b9e3261005c96071ba1dd66380693fd96d03e6512fd1b34f31e99add5f6f7fc3",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_06.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_18.png",
+   "file": "swtest/out/lam48_angle_18.png",
+   "size": 10276,
+   "sha256": "e9781c892937356e549b42fd84f5bf931dbc3d3c77320e8e8afaf5169e299a8f",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_18.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_30.png",
+   "file": "swtest/out/lam48_kick_30.png",
+   "size": 5269,
+   "sha256": "051a58b2a1ee23a4d9eabc77ca24e6f0a02a11e6a4eb8df3632361aedecbc23d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_30.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_24.png",
+   "file": "swtest/out/lam48_kick_24.png",
+   "size": 5230,
+   "sha256": "7038b5224cc5b0753a456afcb1d1c8c756d53177122a07caa1c0c7a8eecd3d18",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_24.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_42.png",
+   "file": "swtest/out/lam48_kick_42.png",
+   "size": 5008,
+   "sha256": "efd70ab9be55cee2013e71885f8557ccd8c4657fa171f5a41582e38e8d6aef05",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_42.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_36.png",
+   "file": "swtest/out/lam48_angle_36.png",
+   "size": 8225,
+   "sha256": "7112f05fa84818196220ecaca69f642e40c1efad1c01fa744760f27fb745f051",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_36.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_36.png",
+   "file": "swtest/out/lam48_kick_36.png",
+   "size": 5219,
+   "sha256": "799c13a308e6ba2b0122a0e271257ccec10c5886d0b1d1ebbaf68027df7cc2ab",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_36.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48-kick.mp4",
+   "file": "swtest/out/lam48-kick.mp4",
+   "size": 23770,
+   "sha256": "31398b14d2c508c734cc5716b1b5dd1c4fff1a455256526e08f23c61eb03103a",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48-kick.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_42.png",
+   "file": "swtest/out/lam48_angle_42.png",
+   "size": 7707,
+   "sha256": "ae345a23229547f11819881860fef7b40e970e9bc7cd4b47f1c740d77a25029b",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_angle_42.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_00.png",
+   "file": "swtest/out/lam48_kick_00.png",
+   "size": 3810,
+   "sha256": "af2aa9ea650fd2c914814d4d3abb6f482b38bf591a276f3853b41f257ae37e2d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out/lam48_kick_00.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out3d/lam48_kick_stack.png",
+   "file": "swtest/out3d/lam48_kick_stack.png",
+   "size": 373684,
+   "sha256": "6592dd07726dc9063d92bda74624f68e22174cd40907e9048ee1972929332502",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out3d/lam48_kick_stack.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out3d/lam48_angle_stack-turn.mp4",
+   "file": "swtest/out3d/lam48_angle_stack-turn.mp4",
+   "size": 11330348,
+   "sha256": "1a7ed7aa81de3df2637647273ca66ef9ccc7f000db08bd0e15023d982e5c07ab",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out3d/lam48_angle_stack-turn.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out3d/lam48_angle_stack.png",
+   "file": "swtest/out3d/lam48_angle_stack.png",
+   "size": 457003,
+   "sha256": "e25fe53bdb35f230c089a1320eb6e18e2a687850d2015c77e20ef377c5395b8e",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out3d/lam48_angle_stack.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out3d/lam48_kick_stack-turn.mp4",
+   "file": "swtest/out3d/lam48_kick_stack-turn.mp4",
+   "size": 5824979,
+   "sha256": "a5807f54f191f978fb88dcb9ac2f92a6cf68ea07363f3334e9347aaafa925797",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/swtest/out3d/lam48_kick_stack-turn.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/fractal-time.html",
+   "file": "ftstage/fractal-time.html",
+   "size": 32081,
+   "sha256": "0d3e87c36fd6e5f024d3dbe081d3e2bf190216c955f8f646ed495e7374a32864",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/fractal-time.html"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/eye-T10.webp",
+   "file": "ftstage/ft/eye-T10.webp",
+   "size": 610206,
+   "sha256": "16c466ab8aa77f7e549f879e1b0110b2e2143cbe75b52ddf6dd05844df3b04c5",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/eye-T10.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/eye-T30.webp",
+   "file": "ftstage/ft/eye-T30.webp",
+   "size": 3664526,
+   "sha256": "0d8f03bad5a3ed31989421f96c840e0bea14e9b345b35d7153232560eea1a4ff",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/eye-T30.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/zoom0.webp",
+   "file": "ftstage/ft/zoom0.webp",
+   "size": 1071246,
+   "sha256": "f87cf8e236e421d945010f3458ba175291d674133e3a7748e4142a6b79bbfbb8",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/zoom0.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/eye.webp",
+   "file": "ftstage/ft/eye.webp",
+   "size": 4251498,
+   "sha256": "484ca48dd2f6c555f713a0be8b05872911686946ea28bddcd11e901f72a10ab7",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/eye.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/zoom2.webp",
+   "file": "ftstage/ft/zoom2.webp",
+   "size": 1506152,
+   "sha256": "1757c5753c90d1b9cc8333eb91a97327653961fdb7c801792c4edb1175be9774",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/zoom2.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/zoom5.webp",
+   "file": "ftstage/ft/zoom5.webp",
+   "size": 1327670,
+   "sha256": "f8db110ca15c026a250e7c8bb2e43aee30488d8d5113e8b0e84c13fd343bca99",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/zoom5.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/zoom3.webp",
+   "file": "ftstage/ft/zoom3.webp",
+   "size": 1344698,
+   "sha256": "398557596fa8d15d9545bc14fceeec633f65eec8756e4c9cb2c71c790044f266",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/zoom3.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/zoom4.webp",
+   "file": "ftstage/ft/zoom4.webp",
+   "size": 1301360,
+   "sha256": "69a24a635cf0303c470f202d77cc52724cbddac8af17ee1b60be99c059774d1a",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/zoom4.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/zoom1.webp",
+   "file": "ftstage/ft/zoom1.webp",
+   "size": 1440504,
+   "sha256": "82a3d11d402fa8a45dd19a4fc6718b4808caae408ff468d00a8fe389d0262259",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/zoom1.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/map.webp",
+   "file": "ftstage/ft/map.webp",
+   "size": 1273606,
+   "sha256": "6ab46664e886794d61f7cb751e5322026f4d77781d82b492fc47792a2f8a9b81",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ftstage/ft/map.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/wgpu/index.html",
+   "file": "wgpu/index.html",
+   "size": 28,
+   "sha256": "6cd0c9e97374a1210a46b3a928e694b1ea95c994514b56af2656d36121b71666",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/wgpu/index.html"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/bigspace/bowls/interactive_shot.png",
+   "file": "bigspace/bowls/interactive_shot.png",
+   "size": 381006,
+   "sha256": "bdb9fb5bda9040f1803303efd0a50691442e2890de3f5a78b42810b3d7f20946",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/bigspace/bowls/interactive_shot.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ratio/eye_vs_itinerary_small.png",
+   "file": "ratio/eye_vs_itinerary_small.png",
+   "size": 527836,
+   "sha256": "97128cd7b6b31b372443a73e02863b266e8bd85f3e53d1bd9b44011f8400a59e",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ratio/eye_vs_itinerary_small.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ratio/eye_with_first_event_borders_small.png",
+   "file": "ratio/eye_with_first_event_borders_small.png",
+   "size": 466511,
+   "sha256": "33ced3dcfa01c94dc989bb67dbeeed4da62ac091395b6ced850a08b5d92b2c66",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ratio/eye_with_first_event_borders_small.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ratio/itinerary_eye.png",
+   "file": "ratio/itinerary_eye.png",
+   "size": 133793,
+   "sha256": "edc1beccaefba108c24cce50b3ce9ee1b7d3bddd4e525ffdc682b5b0c71fc257",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ratio/itinerary_eye.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ratio/sheet_small.png",
+   "file": "ratio/sheet_small.png",
+   "size": 682850,
+   "sha256": "de7a6bf89223243598fc749a8f9365f524f04d8cf394ad9bde51d4c77ff80af5",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/ratio/sheet_small.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/smoke_s1/sheet.png",
+   "file": "smoke_s1/sheet.png",
+   "size": 598,
+   "sha256": "7232d47e112ac1bc730ab7ada79e09d6a399f7c890352f193a69a2964702e60a",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/smoke_s1/sheet.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/deep-eye.jpg",
+   "file": "look/deep-eye.jpg",
+   "size": 337044,
+   "sha256": "4aac380958e46bd5ab33cf4096e798e101885cba9f54cbd967c1801991e46406",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/deep-eye.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/flipbar.png",
+   "file": "look/flipbar.png",
+   "size": 14954,
+   "sha256": "15cdb16df2fb4c554786d60546f1684952f5697164e71338731a691ec2913fc4",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/flipbar.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/z4ovn.jpg",
+   "file": "look/z4ovn.jpg",
+   "size": 393317,
+   "sha256": "1d5cf570b7b1a5bd351f2a8c7e4ab359454667f34a89e9c1a317959b1383255b",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/z4ovn.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/we-0.png",
+   "file": "look/we-0.png",
+   "size": 661328,
+   "sha256": "f98b96e872429a40295c8d61e34eb90fe831b27a0f668b48b64b2d25df67e2e0",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/we-0.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/wz4m-0.png",
+   "file": "look/wz4m-0.png",
+   "size": 92102,
+   "sha256": "009311cbefec73bf1613cef89f3d3cc0be58395f807882a95b21d63175b8d0cd",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/wz4m-0.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/eyev4.jpg",
+   "file": "look/eyev4.jpg",
+   "size": 235442,
+   "sha256": "d64d13d9c0112b2a4559144b9750e6d080ccee1ceae0a146c567730acfceee9f",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/eyev4.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/z4-crop4x.png",
+   "file": "look/z4-crop4x.png",
+   "size": 297433,
+   "sha256": "d455fac7c7961e13fb91aefdc8db1b3cac683d8e6578c4eb4f2710998056c2dc",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/z4-crop4x.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/c-eye-log.jpg",
+   "file": "look/c-eye-log.jpg",
+   "size": 192330,
+   "sha256": "729c91db3a41b71bebf3a04c2879556c97430cfd79bde2bc71e9283dd22ca69d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/c-eye-log.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/we-5.png",
+   "file": "look/we-5.png",
+   "size": 1303379,
+   "sha256": "c2c3b1c39dbda0e1f9bf3f384fb1bd6b15ebe82678ddcee96d8b25d9eb8c4a1d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/we-5.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/eyev4c.jpg",
+   "file": "look/eyev4c.jpg",
+   "size": 297034,
+   "sha256": "b648719da44cf4a8a7478450537e0c10cdd22634461ef58c71a581860c301fde",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/eyev4c.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/c-eye-rank.jpg",
+   "file": "look/c-eye-rank.jpg",
+   "size": 224759,
+   "sha256": "94577fcb549aaa6626bfce3d301dbe5da0c02f6d9a79170eb07d035d86234bc1",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/c-eye-rank.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/eye-fringe3x.png",
+   "file": "look/eye-fringe3x.png",
+   "size": 658252,
+   "sha256": "896f0242dc0ab36de84edc5ec3e61f12abbc1b5bbab35cb0baf953d4a111ae7b",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/eye-fringe3x.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/chaos-sheet-fine.png",
+   "file": "look/chaos-sheet-fine.png",
+   "size": 106178,
+   "sha256": "6e65d88e854d41ae7e6d47d7b66700eba9689c0afcaa717966ae39a30f879384",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/chaos-sheet-fine.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/ev.jpg",
+   "file": "look/ev.jpg",
+   "size": 179507,
+   "sha256": "fb5a2afebd46dea4b0e0c669e431f8453d2349bb130f0e293710fa4b376bacb0",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/ev.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/pair_small.png",
+   "file": "look/pair_small.png",
+   "size": 684233,
+   "sha256": "b2eb9b129f432f102014756c900f2522ec2aec07ad94453af576f45febf0eb02",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/pair_small.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/c-zoom4-rank.jpg",
+   "file": "look/c-zoom4-rank.jpg",
+   "size": 596180,
+   "sha256": "01770970d8acf73256dae46c4679f6d213ca4361b014998be48cd01dc41715b8",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/c-zoom4-rank.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/deep-band.png",
+   "file": "look/deep-band.png",
+   "size": 32620,
+   "sha256": "a97da6d725327b9d5fe2d77b9981a0495cabb291d63f54ef1845fd7190e5eca9",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/deep-band.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/chaos-eye-fine.png",
+   "file": "look/chaos-eye-fine.png",
+   "size": 328145,
+   "sha256": "1eb7e89c165e497d575bc3138827ed68cebc6b5c890a18ccd8d277dea374debb",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/chaos-eye-fine.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/c-z4crop.png",
+   "file": "look/c-z4crop.png",
+   "size": 274205,
+   "sha256": "239e8854c10617fbb40dd9d3bee94281fe8bd20615e66109142f3f3d72a344a0",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/c-z4crop.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/chaos-zoom3.png",
+   "file": "look/chaos-zoom3.png",
+   "size": 939726,
+   "sha256": "3d7e8e83e14ddeb940e6883a7f485e7ec2c22f8f6fe3aa8c84d6af247c018160",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/chaos-zoom3.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/deep-zoom4.jpg",
+   "file": "look/deep-zoom4.jpg",
+   "size": 894224,
+   "sha256": "244a4ef5632db1adf0d0c3973914abf2d46688604188615e94c777cd3af9f548",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/deep-zoom4.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/chaos-zoom0.png",
+   "file": "look/chaos-zoom0.png",
+   "size": 351278,
+   "sha256": "3dafdad5782c939d2957f76564c4594059c0c5cfd6c4a02ff18f0c718eead906",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/chaos-zoom0.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/wz4m-3.png",
+   "file": "look/wz4m-3.png",
+   "size": 226717,
+   "sha256": "9b2820831cb13c8b3d24e574241a464798233efbd4e360cbcded28592f7feade",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/wz4m-3.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/z6-crop4x.png",
+   "file": "look/z6-crop4x.png",
+   "size": 298298,
+   "sha256": "aadfe336709991073e916d5f235abf29a1664c8b64eb5fe833c8a21e958cf802",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/z6-crop4x.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/borders.jpg",
+   "file": "look/borders.jpg",
+   "size": 546070,
+   "sha256": "a72b2a5c23a7b8cd27920817333c5216b47813251882ea5843eec61b3ef75d87",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/borders.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/wz4-3.png",
+   "file": "look/wz4-3.png",
+   "size": 2011014,
+   "sha256": "ecd5e26da145f5593e4233db5df1b36b7b3af100d1f327ba4203835587b788a0",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/wz4-3.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/deep-zoom6.jpg",
+   "file": "look/deep-zoom6.jpg",
+   "size": 882542,
+   "sha256": "3ad736c5f89d8dddb7a7a806c9b3405faa24ba41b205b5f8a1504680a1e8e5e7",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/deep-zoom6.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/deep-zoom1.jpg",
+   "file": "look/deep-zoom1.jpg",
+   "size": 347128,
+   "sha256": "4cfc9495cffdcddd3206a86ea889b7c32b53c7bd93d49a7b6e944c54edb16b3b",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/deep-zoom1.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/wz4-0.png",
+   "file": "look/wz4-0.png",
+   "size": 115615,
+   "sha256": "f667901f4a540b3c520327e51aff10857fcfb018edf63367c8fd3e99231ebb78",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/look/wz4-0.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/sheet_1.jpg",
+   "file": "dive/sheet_1.jpg",
+   "size": 421182,
+   "sha256": "5b1c6173e60f8f72cc409166275edcb2853b7842b98ec4aae59e22080ef2346d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/sheet_1.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/back.jpg",
+   "file": "dive/back.jpg",
+   "size": 126268,
+   "sha256": "d821a74ee65a2a48e470a45504b7c0f28624a3eeefc78ebfa6b466c052466ba1",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/back.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/sheet_2.jpg",
+   "file": "dive/sheet_2.jpg",
+   "size": 627441,
+   "sha256": "b286b02318bad4bf8cd46b71c66401c3e0160a59e196dc1778ec92dfe68c77cd",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/sheet_2.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c03350.jpg",
+   "file": "dive/stills/c03350.jpg",
+   "size": 372136,
+   "sha256": "8b1e745ad2a92abc3ec23ba1dcdc49f0adaab31067f86ea16926d950be0aae94",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c03350.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c02650.jpg",
+   "file": "dive/stills/c02650.jpg",
+   "size": 468660,
+   "sha256": "f5872e7ec19dc61d0c7da9f71041e28f216c8a310e2d81a1aa2efa65dbd87636",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c02650.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c01300.jpg",
+   "file": "dive/stills/c01300.jpg",
+   "size": 139355,
+   "sha256": "26a1fcb02decac8576af47304495bab2b0ca8792b5879b0efb3d07c9389513d4",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c01300.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c03600.jpg",
+   "file": "dive/stills/c03600.jpg",
+   "size": 142014,
+   "sha256": "996deea30f6350889351a61179beb93382b9ace83b36285461ca19fc9a444ecb",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c03600.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c01100.jpg",
+   "file": "dive/stills/c01100.jpg",
+   "size": 181877,
+   "sha256": "b0d548e63efc505044a480f0495e5641b9d2045aa60f6b3a46db3a7bac8f8894",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c01100.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c03150.jpg",
+   "file": "dive/stills/c03150.jpg",
+   "size": 466053,
+   "sha256": "dc84ee6fdb8ab978ab5618020898dc6faa584d0aca2604102576e2dcd9dc23a7",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c03150.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c00150.jpg",
+   "file": "dive/stills/c00150.jpg",
+   "size": 157118,
+   "sha256": "bd70cd311e88693278a2780729fe7fe6dbaa35b79d73f90feee23600fc91913a",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c00150.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c02100.jpg",
+   "file": "dive/stills/c02100.jpg",
+   "size": 401090,
+   "sha256": "074525c7c7009b95fe9a83eaeea0bb8b832771d455986181ac97efc5c184ebc6",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c02100.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c02400.jpg",
+   "file": "dive/stills/c02400.jpg",
+   "size": 379159,
+   "sha256": "14fc71522713be7d2bc88ad36d287439e44e8ff0700474bd613c15465148c06d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c02400.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c02900.jpg",
+   "file": "dive/stills/c02900.jpg",
+   "size": 468772,
+   "sha256": "4ec3930206dc289e5e6f36b12af8695c4cf4e440ea22533954d15a87a72c6b2d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c02900.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c00450.jpg",
+   "file": "dive/stills/c00450.jpg",
+   "size": 173885,
+   "sha256": "5ea8a396c89e9d3565f7b166b6429351efaf978ef49db114705250f7dda7877e",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c00450.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c00700.jpg",
+   "file": "dive/stills/c00700.jpg",
+   "size": 156725,
+   "sha256": "3d9f8c0ed186242670654ed236a86a886881999bbe2ebbb5b88f223a4558199e",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c00700.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c00900.jpg",
+   "file": "dive/stills/c00900.jpg",
+   "size": 209542,
+   "sha256": "6c84f20b176021e65537f7271a3f0744e5f69a8cb47e045cb5608cf0520c7596",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c00900.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c03500.jpg",
+   "file": "dive/stills/c03500.jpg",
+   "size": 193564,
+   "sha256": "0ed1cc77182636f8a1206932c29c3c857c542614a2c9c2cbe96cb3013ee0294d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c03500.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c01830.jpg",
+   "file": "dive/stills/c01830.jpg",
+   "size": 369418,
+   "sha256": "8cacc3189742ce00cb6dae8fe1f6dde9009c2747ca67458a9f19fc40ab3625b0",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c01830.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c01560.jpg",
+   "file": "dive/stills/c01560.jpg",
+   "size": 339701,
+   "sha256": "61a77c356d344a16647152918d30feef25dc45961507f8efe8272a64f7b5b342",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/stills/c01560.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/st3/c03480.jpg",
+   "file": "dive/st3/c03480.jpg",
+   "size": 160852,
+   "sha256": "422fcba92d760102c9b6d3fd0950236f8069d9f74fa77ff6763e1537778e1706",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/st3/c03480.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/st2/c03450.jpg",
+   "file": "dive/st2/c03450.jpg",
+   "size": 305503,
+   "sha256": "18ec5eae3cd902a8ff925e2a96a2a3ce2c660101f642109150d912685965ea9c",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/st2/c03450.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/st2/c03550.jpg",
+   "file": "dive/st2/c03550.jpg",
+   "size": 147298,
+   "sha256": "1ceebf262e764d9c6b6cc5ccac6407f829f50619d9cc2f1083d6df1a01da289a",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/st2/c03550.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/st2/c03500.jpg",
+   "file": "dive/st2/c03500.jpg",
+   "size": 193564,
+   "sha256": "0ed1cc77182636f8a1206932c29c3c857c542614a2c9c2cbe96cb3013ee0294d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/st2/c03500.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/st2/c03400.jpg",
+   "file": "dive/st2/c03400.jpg",
+   "size": 445471,
+   "sha256": "84629632a9e8f9e4846844e94c6af8b868c8cce75035ae31041e1066aa6a622e",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/dive/st2/c03400.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/shot-border2-1440.png",
+   "file": "deep/shot-border2-1440.png",
+   "size": 1991991,
+   "sha256": "415bca6fdb5a756c6616550cea4f52facc50d3a1de6534ce349a03475258c0fc",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/shot-border2-1440.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/shot-border3-1440.png",
+   "file": "deep/shot-border3-1440.png",
+   "size": 1517572,
+   "sha256": "5416ba91d80b068cc84c38a63bd4d0770713b83167f4f4c433d0516821393828",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/shot-border3-1440.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/col/zoom4-log.png",
+   "file": "deep/col/zoom4-log.png",
+   "size": 2729932,
+   "sha256": "54f5efbe1744d6e7a9b1098fa3740d47ba3ebd06b5212dfa978fbd1d6bb35e5d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/col/zoom4-log.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/col/choices.png",
+   "file": "deep/col/choices.png",
+   "size": 3815151,
+   "sha256": "c31f2b29bc7a34a85772bb736036d308a1577361967a452ec2a51d7d212f5659",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/col/choices.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/col/eye-log.png",
+   "file": "deep/col/eye-log.png",
+   "size": 2005578,
+   "sha256": "f9d8d46b68be179bd9fc8f5bcd0764b4618aa4a713b1c45c69db872874a9c536",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/col/eye-log.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/col/zoom4-rank.png",
+   "file": "deep/col/zoom4-rank.png",
+   "size": 4047243,
+   "sha256": "f0f07a75c2293cdd3cc6bf79fa35461d5cdb93bd31ff5e6a248f777ff35ad067",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/col/zoom4-rank.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/col/eye-rank.png",
+   "file": "deep/col/eye-rank.png",
+   "size": 2147875,
+   "sha256": "c6655e7cd28522c332a5d3baa2287f165f9f337691bba4929845bdf8d1c005cb",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/deep/col/eye-rank.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/fractal-dive.html",
+   "file": "stage/fractal-dive.html",
+   "size": 16562,
+   "sha256": "0c62f8ed6d1acea37c125797783c32a3a1d1e01362a0e8cc5001aba9bd8138a6",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/fractal-dive.html"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-sheet-fine.webp",
+   "file": "stage/img/chaos-sheet-fine.webp",
+   "size": 174030,
+   "sha256": "2a39646ca3d670a82f5ae2b83d3185ee1f4d9ec428aa06f4b245879fb594f4bc",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-sheet-fine.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-zoom5.webp",
+   "file": "stage/img/chaos-zoom5.webp",
+   "size": 684012,
+   "sha256": "4189db722a704d1dd387241a33f21d8fa62f8e85cb7671a2469e8418115a2d9d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-zoom5.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-zoom0.webp",
+   "file": "stage/img/chaos-zoom0.webp",
+   "size": 169948,
+   "sha256": "9145d9d778a613b931196c8869a6d0b615cd66bb9fd38268cbea7a64d820e6f9",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-zoom0.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-zoom1.webp",
+   "file": "stage/img/chaos-zoom1.webp",
+   "size": 523236,
+   "sha256": "ce01356c2e304f0845c66b52ca76a0271bcf9057b21885aeab758a88121484c7",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-zoom1.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-eye-fine.webp",
+   "file": "stage/img/chaos-eye-fine.webp",
+   "size": 465650,
+   "sha256": "d65c89e9e66abf35da37b335cff817e42a9478ae93c4d436a07598d8794d10cc",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-eye-fine.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-zoom3.webp",
+   "file": "stage/img/chaos-zoom3.webp",
+   "size": 711734,
+   "sha256": "e824beadbdfb4235a1db6c0c32ecb5f208527ca8aecfc301e615002091a6a106",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-zoom3.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-zoom4.webp",
+   "file": "stage/img/chaos-zoom4.webp",
+   "size": 697086,
+   "sha256": "3501fdee8ea41b46b5fdb40141aa6af100fbcfc7b9c0b27767b93725a03ccf1b",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-zoom4.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-zoom2.webp",
+   "file": "stage/img/chaos-zoom2.webp",
+   "size": 665736,
+   "sha256": "247a4e32796987bdce33cd938898d262d3a088ba6fa8dc72f86d26254fb2a846",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/stage/img/chaos-zoom2.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/sheet_3.jpg",
+   "file": "film-sheet/sheet_3.jpg",
+   "size": 312943,
+   "sha256": "23d79d7423a6a7328f14a5f21071ffda591a71d77f68920d4f4f0845621b39e0",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/sheet_3.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/sheet_1.jpg",
+   "file": "film-sheet/sheet_1.jpg",
+   "size": 245461,
+   "sha256": "61494e72a1360fb0004316653db909fee216bdd28fdaf3f6e765c1f8e45d61f2",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/sheet_1.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/sheetB_1.jpg",
+   "file": "film-sheet/sheetB_1.jpg",
+   "size": 173016,
+   "sha256": "8ff3932a643f487c221774b01077080aef294a7c22866727023b578295dabcfd",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/sheetB_1.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/strobe_check.png",
+   "file": "film-sheet/strobe_check.png",
+   "size": 687472,
+   "sha256": "7d32529ecd7dd929d0e51835a9521ff09c77b7a60a29d19644a9d5a63c3b86b7",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/strobe_check.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/sheet_2.jpg",
+   "file": "film-sheet/sheet_2.jpg",
+   "size": 269772,
+   "sha256": "1f286e1461b5b5221a6a3601c903687c5524bb595e84ab9e4c94a38cacf03180",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/sheet_2.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/sheetB_2.jpg",
+   "file": "film-sheet/sheetB_2.jpg",
+   "size": 140633,
+   "sha256": "4b8a6a01bcfc6e2195a796bcbe8c495e86c7859e5d1251bdbb67a5ccbdec7d91",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/sheetB_2.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/strip.jpg",
+   "file": "film-sheet/ck/strip.jpg",
+   "size": 142472,
+   "sha256": "81ceca9ff8d7cde5d803776763eeae3597b75e60b5696657630bd30335934f27",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/strip.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f20.jpg",
+   "file": "film-sheet/ck/f20.jpg",
+   "size": 17474,
+   "sha256": "a41ceeeb9974a0a1b918a888cd70de4a20039ecd67459a40498775856c5b9545",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f20.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f140.jpg",
+   "file": "film-sheet/ck/f140.jpg",
+   "size": 8191,
+   "sha256": "519ce5c5c6d35aab4d132d0d4361e65061009296d2672f07f0dea09a60718cae",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f140.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f75.jpg",
+   "file": "film-sheet/ck/f75.jpg",
+   "size": 12986,
+   "sha256": "9822210ec9351eb7959bdd88f5ab2986f38aaa4ec7f05f0f764d1c7237b231ea",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f75.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f60.jpg",
+   "file": "film-sheet/ck/f60.jpg",
+   "size": 18957,
+   "sha256": "85e68f6fcd76d7413a3fefb33b1646a0ba0b266b2c35f2eebe48bf5f91160242",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f60.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f95.jpg",
+   "file": "film-sheet/ck/f95.jpg",
+   "size": 27681,
+   "sha256": "5c54a5be8b9151c867395266987e94c9852a35b63b025e6e7d3d6be88159a1ff",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f95.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f112.jpg",
+   "file": "film-sheet/ck/f112.jpg",
+   "size": 23196,
+   "sha256": "39c4875dcd26fd57f160b83040655a06e585d2bf86fac0777499aba9e6a85c79",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f112.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f125.jpg",
+   "file": "film-sheet/ck/f125.jpg",
+   "size": 24946,
+   "sha256": "8f82bb094f92d464bacc1d34ded2dcb02aa7ef68ddddbcc9a360965babdc6688",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/ck/f125.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c03150.jpg",
+   "file": "film-sheet/stills/c03150.jpg",
+   "size": 201033,
+   "sha256": "a5eed5e798a39720f8d9ee33fa19ea417abbb941857bb574cea2825538d5beb7",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c03150.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c01430.jpg",
+   "file": "film-sheet/stills/c01430.jpg",
+   "size": 91942,
+   "sha256": "eb949ac0a93c63874e99a092bd3f4963c7ab017ca00401133080feb8af301ea3",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c01430.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c00520.jpg",
+   "file": "film-sheet/stills/c00520.jpg",
+   "size": 97943,
+   "sha256": "6611355c73953202de80eb47d209c2084b66f27f53de79d5df16dd5b7c2e2f47",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c00520.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c01650.jpg",
+   "file": "film-sheet/stills/c01650.jpg",
+   "size": 103789,
+   "sha256": "062a4723ab2b976e05f4095f28a130d3626431a2534219f9ee16e3bb8891c7db",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c01650.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c01150.jpg",
+   "file": "film-sheet/stills/c01150.jpg",
+   "size": 187098,
+   "sha256": "1420db448fd84c64dfd77bb0254023e920a8e759bbd51e4c09f2741b2a6f0ee0",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c01150.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c01900.jpg",
+   "file": "film-sheet/stills/c01900.jpg",
+   "size": 79324,
+   "sha256": "e71cc9004093b0b04c98ee0cf1acf8a7da90359c2bfe821ce4186035ed88b606",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c01900.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c02300.jpg",
+   "file": "film-sheet/stills/c02300.jpg",
+   "size": 75101,
+   "sha256": "e34f64e1604ad2772ea2557c75f8e40de55a6c7d9e6620ae2e5ceb40f42dfd15",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c02300.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c04050.jpg",
+   "file": "film-sheet/stills/c04050.jpg",
+   "size": 138675,
+   "sha256": "1e5667b19329bdc25c1319d495e3097d4d3f8398af533860949355369c73fd4b",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c04050.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c00330.jpg",
+   "file": "film-sheet/stills/c00330.jpg",
+   "size": 100205,
+   "sha256": "7460c71d41e0daaef8f94ba75a6a2e5799c39cda66a6fa463e8502bd238e805a",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/stills/c00330.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/st2/c00330.jpg",
+   "file": "film-sheet/st2/c00330.jpg",
+   "size": 98816,
+   "sha256": "c3ffe245b899b71c5f1954b152f67f41b18a76e6e7369927f1d7518ac884b8e5",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/film-sheet/st2/c00330.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/spinfold.png",
+   "file": "post_test/real/spinfold.png",
+   "size": 3995031,
+   "sha256": "bfaae9db6d8750ce821eb250d027736b820e11d171427dc7a38a355d9652e706",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/spinfold.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/viewer.html",
+   "file": "post_test/real/viewer.html",
+   "size": 1020853,
+   "sha256": "bd85cc347fc1056c984e9876740d5dae9514437118195ab7b7fcb3415d6140d5",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/viewer.html"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/spinfold_small.png",
+   "file": "post_test/real/spinfold_small.png",
+   "size": 627413,
+   "sha256": "99fc3c08677a0a61bde3aff17e89e63eee39ccc8f79590519191c73abab5792c",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/spinfold_small.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/film/test_w100.webp",
+   "file": "post_test/real/film/test_w100.webp",
+   "size": 990,
+   "sha256": "3e9ec92007f4f4864dce7551a39eedf49709c268df4fb113147083ac624a54a7",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/film/test_w100.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/film/test_w300.webp",
+   "file": "post_test/real/film/test_w300.webp",
+   "size": 163544,
+   "sha256": "040a4cd498fdf415d1c2c25e2ca93ac742a86ae27ae8a11477ad5a74f60fa29a",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/film/test_w300.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/film/test_spinfold.webp",
+   "file": "post_test/real/film/test_spinfold.webp",
+   "size": 738660,
+   "sha256": "647951e329f926e24dacc4440ea3a8afffdb5aed0df768b4bcc236830e91d8a5",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/film/test_spinfold.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/film/test_w3000.webp",
+   "file": "post_test/real/film/test_w3000.webp",
+   "size": 307470,
+   "sha256": "d10914b99ab326fbed32ba2c0f145a5c5816121aa9e9e8b4eb09a100676183e4",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/film/test_w3000.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/film/test_w1000.webp",
+   "file": "post_test/real/film/test_w1000.webp",
+   "size": 277098,
+   "sha256": "5f38eb863c935a70c9c50fecf088b15e960f608cd16f51657753733f34f0d967",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/post_test/real/film/test_w1000.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/livetest/w3000-border3.png",
+   "file": "livetest/w3000-border3.png",
+   "size": 680598,
+   "sha256": "d40aae8c7721f5f03653bcd63caef6053d81605d0d2bb708ce2755b4c5aaa735",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/livetest/w3000-border3.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/livetest/w3000-eye.png",
+   "file": "livetest/w3000-eye.png",
+   "size": 550646,
+   "sha256": "24a975455ad6ee7b021cd769c7d7e9cfb90e42688ecad0334fc7b8c9273f34b8",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/livetest/w3000-eye.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/livetest/w3000-border2.png",
+   "file": "livetest/w3000-border2.png",
+   "size": 911549,
+   "sha256": "4a89dc2a3d05ee734c69173a908bfad1e60e69a6a45b50084b4d5517e9d52cab",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/livetest/w3000-border2.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/misc-2026-12-05/livetest/w100-border3.png",
+   "file": "livetest/w100-border3.png",
+   "size": 25306,
+   "sha256": "6d67d187f8f663e36cc9e5f3a89682bac21b710647901d07ab112a4c1a230117",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/misc-2026-12-05/livetest/w100-border3.png"
+  }
+ ]
+}
