@@ -255,7 +255,7 @@ for a, (lo, hi, lab, c) in zip(axs, BANDS):
     else: plt.setp(a.get_xticklabels(), visible=False)
 fig.text(0.075, 0.96, 'Which directions part first: share parted within 95.83 s, by direction, in four energy bands', **TITLE)
 fig.text(0.075, 0.915, f'Bands cut at the over-the-top energies of the rods. The top band stops at {K_FULL:.1f} J, the largest energy whose whole circle of directions lies in the eye window,\n'
-         'so every direction is counted equally. The top panel (below 9.8 J) has its own y-scale, 0–40 %; the other three run 0–100 %.', **NOTE)
+         'so every direction is counted equally. The top panel (below 9.8 J) has its own, smaller y-scale; the other three share one scale up to 100 %.', **NOTE)
 fig.savefig(os.path.join(OUT, 'A3_share_vs_direction_by_band.png')); plt.close(fig)
 
 # ======================= A4: where the streaks sit, energy by energy =======================
@@ -281,14 +281,42 @@ res['A4'] = dict(rule='K bins: 40 log bins 3 J .. K_full; directions folded to 0
                             centroid_b=round(r['b']['centroid'], 1), contrast_a=round(r['a']['peak'] - r['a']['base'], 4), contrast_b=round(r['b']['peak'] - r['b']['base'], 4)) for r in peaks])
 
 fig = plt.figure(figsize=(22, 13), dpi=100)
-a = fig.add_axes([0.07, 0.09, 0.53, 0.76]); cax = fig.add_axes([0.605, 0.09, 0.013, 0.76]); b2 = fig.add_axes([0.70, 0.09, 0.28, 0.76], sharey=a)
+a = fig.add_axes([0.07, 0.09, 0.53, 0.76]); cax = fig.add_axes([0.605, 0.09, 0.013, 0.76]); b2 = fig.add_axes([0.725, 0.09, 0.255, 0.76], sharey=a)
 im = a.pcolormesh(fb, np.log10(kb4), 100 * S4, cmap='magma', vmin=0, vmax=100, shading='flat')
 for v, ls, lab in ((60, '--', 'streak 60°'), (120, '--', 'mirror of −60°: 120°'), (90, ':', 'fold 90°')):
     a.axvline(v, color='w', lw=1.4, ls=ls); a.text(v, math.log10(K_FULL) + 0.01, lab, color='w', fontsize=12, ha='center', va='bottom')
-sel = [r for r in peaks if (r['a']['peak'] - r['a']['base']) > 0.05 and r['K'] < 12]
-a.plot([r['a']['phi'] for r in sel], [math.log10(r['K']) for r in sel], 'o', ms=6, mfc='#00e5ff', mec='k', label='direction of highest share in 0–90° (K < 12 J)')
-sel2 = [r for r in peaks if (r['b']['peak'] - r['b']['base']) > 0.05 and r['K'] < 12]
-a.plot([r['b']['phi'] for r in sel2], [math.log10(r['K']) for r in sel2], 's', ms=6, mfc='#7CFC00', mec='k', label='direction of highest share in 90–180° (K < 12 J)')
+# fingers below 9.8 J: contiguous runs of the 5-deg running-mean share >= 20 %, drawn as segments with their share-weighted centre
+def fingers(row, level=0.20):
+    sm = np.convolve(np.r_[row[-2:], row, row[:2]], np.ones(5) / 5, 'valid'); on = sm >= level; out = []; k = 0
+    while k < 180:
+        if on[k]:
+            e = k
+            while e + 1 < 180 and on[e + 1]: e += 1
+            w = row[k:e + 1]; out.append(dict(lo=float(fb[k]), hi=float(fb[e + 1]), centre=round(float(np.sum(fc[k:e + 1] * w) / max(w.sum(), 1e-12)), 1),
+                                              peak=round(float(sm[k:e + 1].max()), 3)))
+            k = e + 1
+        else: k += 1
+    return out
+res['A4']['fingers_below_9p8J'] = []
+for b in range(NB4):
+    if kb4[b + 1] > K_LO2 * 1.04: break
+    fl = fingers(S4[b]); res['A4']['fingers_below_9p8J'].append(dict(K=round(float(kc4[b]), 2), fingers=fl))
+    for f in fl:
+        y = math.log10(kc4[b]); a.plot([f['lo'], f['hi']], [y, y], color='#00e5ff', lw=1.6); a.plot(f['centre'], y, 'o', ms=6, mfc='#00e5ff', mec='k')
+a.plot([], [], 'o-', color='#00e5ff', mfc='#00e5ff', mec='k', label='below 9.8 J: chaotic finger (5° mean share ≥ 20 %), extent and centre')
+# the folded directions that hold no parted kick at all below 9.8 J
+mlow = Kf < K_LO2; nlo, _ = np.histogram(pfold[mlow], fb); klo, _ = np.histogram(pfold[mlow & PRf], fb); slo = klo / np.maximum(nlo, 1)
+res['A4']['share_below_9p8J_folded_1deg'] = [round(float(v), 4) for v in slo]
+z = np.where(slo == 0)[0]; runs0 = []
+for k in z:
+    if runs0 and k == runs0[-1][1]: runs0[-1][1] = k + 1
+    else: runs0.append([k, k + 1])
+res['A4']['zero_share_runs_below_9p8J_deg'] = [(float(fb[x]), float(fb[y])) for x, y in runs0 if y - x >= 3]
+gap = [r for r in res['A4']['zero_share_runs_below_9p8J_deg'] if r[0] <= 60 <= r[1] or abs(r[1] - 60) < 4 or abs(r[0] - 60) < 4]
+res['A4']['share_58_62_below_9p8J'] = float(klo[58:62].sum() / nlo[58:62].sum())
+if gap:
+    g0, g1 = gap[0]; a.annotate(f'no kick below 9.8 J\nparts in {g0:.0f}–{g1:.0f}°', xy=((g0 + g1) / 2, math.log10(6.0)), xytext=((g0 + g1) / 2 - 22, math.log10(3.6)),
+                                color='#ffffff', fontsize=12.5, ha='center', arrowprops=dict(arrowstyle='->', color='w'), bbox=dict(facecolor='#0d0f14', alpha=0.8, lw=0))
 for kv, lab, c in THR: a.axhline(math.log10(kv), color=c, lw=1.6); a.text(2, math.log10(kv) + 0.008, lab, color=c, fontsize=12, va='bottom',
                                                                          bbox=dict(facecolor='#0d0f14', alpha=0.65, lw=0, pad=1.2))
 kt = [3, 5, 7, 10, 15, 20, 30, 50, 70]; a.set_yticks(np.log10(kt)); a.set_yticklabels([f'{v:g}' for v in kt]); a.set_xticks(np.arange(0, 181, 30))
@@ -300,11 +328,11 @@ b2.plot([100 * r['share'] for r in peaks], [math.log10(r['K']) for r in peaks], 
 b2.plot([100 * r['a']['peak'] for r in peaks], [math.log10(r['K']) for r in peaks], color='#00e5ff', lw=1.8, label='best 5° of 0–90°')
 b2.plot([100 * r['b']['peak'] for r in peaks], [math.log10(r['K']) for r in peaks], color='#7CFC00', lw=1.8, ls='--', label='best 5° of 90–180°')
 for kv, lab, c in THR: b2.axhline(math.log10(kv), color=c, lw=1.6)
-b2.set_xlabel('share parted within 95.83 s (%)'); b2.set_xlim(0, 100); b2.grid(True, alpha=0.5); plt.setp(b2.get_yticklabels(), visible=False)
+b2.set_xlabel('share parted within 95.83 s (%)'); b2.set_xlim(0, 100); b2.grid(True, alpha=0.5); b2.tick_params(labelleft=True); b2.set_ylabel('kick energy K (J, log scale)')
 b2.legend(loc='lower right', frameon=True, facecolor='#0d0f14', edgecolor='#6b7080')
 fig.text(0.07, 0.95, 'Where the first chaos appears: direction against energy from 3 to 77.8 J', **TITLE)
-fig.text(0.07, 0.895, f'Left: share parted in 1° × (1/40 of log 3–{K_FULL:.1f} J) cells, directions φ and φ+180° pooled (whole circles only). Dots, below 12 J: the direction of\n'
-         'highest share (5° running mean) in each half, where it stands at least 5 points above the shell median. Right: share in the whole shell and in its best 5° of each half.', **NOTE)
+fig.text(0.07, 0.895, f'Left: share parted in 1° × (1/40 of log 3–{K_FULL:.1f} J) cells, directions φ and φ+180° pooled (whole circles only). Segments, below 9.8 J: each run of\n'
+         'directions whose 5° running-mean share is at least 20 %, with its share-weighted centre. Right: share in the whole shell and in its best 5° in 0–90° and 90–180°.', **NOTE)
 fig.savefig(os.path.join(OUT, 'A4_streak_direction_vs_energy.png')); plt.close(fig)
 
 # ======================= A5: the window as stored, with the energy circles and direction rays drawn on it =======================
