@@ -341,10 +341,12 @@ fig = plt.figure(figsize=(24, 14.6), dpi=100)
 a = fig.add_axes([0.06, 0.08, 0.80, 0.80]); cax = fig.add_axes([0.885, 0.08, 0.018, 0.80])
 a.imshow(rgb, extent=[-P1H, P1H, -P2H, P2H], origin='upper', interpolation='nearest', aspect='equal')
 th = np.linspace(0, 2 * np.pi, 2000)
-for kv, lab, c in THR + [(K_FULL, f'{K_FULL:.1f} J', '#9aa0ad')]:
+KLOW = res['A2']['lowest_K_parted_kick_J']
+for kv, lab, c in [(KLOW, 'lowest', '#b48cff')] + THR + [(K_FULL, f'{K_FULL:.1f} J', '#9aa0ad')]:
     Xc, Yc = np.sqrt(kv) * np.cos(th), np.sqrt(kv) * np.sin(th); s_ = Xc / AX; r_ = Yc / AY; q2_ = (r_ + 5 * s_) / 16; q1_ = s_ - q2_
-    a.plot(q1_, q2_, color=c, lw=2.0, ls='-' if kv != K_FULL else '-.')
-    j = np.argmax(q2_); a.text(q1_[j], q2_[j] + 0.12, f'K = {kv:.1f} J' if kv == K_FULL else f'K = {kv:g} J', color=c, fontsize=12.5, ha='center', va='bottom',
+    a.plot(q1_, q2_, color=c, lw=2.0, ls='-' if kv not in (K_FULL, KLOW) else ('-.' if kv == K_FULL else '--'))
+    j = np.argmax(q2_) if kv != KLOW else np.argmin(q2_)
+    a.text(q1_[j], q2_[j] + (0.12 if kv != KLOW else -0.15), f'K = {kv:.1f} J' if kv == K_FULL else (f'K = {kv:.2f} J: no kick inside parts' if kv == KLOW else f'K = {kv:g} J'), va='bottom' if kv != KLOW else 'top', color=c, fontsize=12.5, ha='center',
                                bbox=dict(facecolor='#0d0f14', alpha=0.6, lw=0, pad=1.2))
 for ang, ls, lab, c in ((0, '-', 'spin 0°', '#ffffff'), (60, '--', 'streak +60°', '#00e5ff'), (-60, '--', 'streak −60°', '#00e5ff'),
                         (90, ':', 'fold +90°', '#ffffff')):
@@ -370,6 +372,8 @@ for lo, hi, lab, c in BANDS:
     m = (Kf >= lo) & (Kf < hi); ts = np.sort(Tf[m & (Tf >= 0)]); n = m.sum()
     surv = 1 - np.searchsorted(ts, tt, 'right') / n
     a.plot(tt, 100 * surv, color=c, lw=2.6, label=lab)
+    off = {0.0: 2.0, K_LO2: -2.2, K_UP: 1.6, K_BOTH: 2.0}[lo]
+    a.text(W * 0.96, 100 * surv[-1] + off, f'{100 * surv[-1]:.1f} % at 95.83 s', color=c, fontsize=13, ha='right', va='bottom' if off > 0 else 'top')
     res['A6'][lab.split('  ')[0]] = {f'{x:g}s': float(1 - np.searchsorted(ts, x, 'right') / n) for x in (1, 3, 10, 30, W)}
 a.set_xscale('log'); a.set_ylim(0, 101); a.set_xlim(0.3, W); a.grid(True, which='both', alpha=0.5)
 a.set_xticks([0.3, 1, 3, 10, 30, W]); a.set_xticklabels(['0.3', '1', '3', '10', '30', '95.83'])
