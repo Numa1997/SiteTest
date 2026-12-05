@@ -32,8 +32,8 @@ Branch `fig13-fractal-time`. Written 5 December 2026. Keep it current: one row p
 | v5 | `fig-13-fractal-time` v5 | 3 Dec 10:00 → 12:40, 9,593 s | `kaggle_fractal_deep.py` | three nested border windows, widths 1, 1/8, 1/64, 3840×2160, 300 units | each ~50 % parted at 95.8 s; medians 42, 69, 79 s; the black near the border is slow chaos | `runs/r2/kaggle-v5.json` |
 | t2 | `fig-13-fractal-tail` v2 | 3 Dec 17:22 → 18:49, 5,176 s | `kaggle_fractal_deep.py` | border windows 3 and 2: every second kick not parted at 300 units, to **3000 units** | parted at 95.8 / 319 / 958 s: border3 50.1 / 87.3 / 90.7 %, border2 50.1 / 79.1 / 82.4 % | `runs/r2/kaggle-t2.json` |
 | s1 | `fig-13-fractal-tail` v3 | 3 Dec 21:49 → 22:26, about 2,230 s | `kaggle_fractal_deep.py` (`sheet_grid`) | **the leaf**: Poincaré section θ₁ = 0 at E = 91.06 J, branch −1, 3840×2160, to 1000 units | 8,062,820 reachable points; 95.9 % parted within 319 s; island on the mirror line up to 0.17 rad wide | `runs/r2/kaggle-s1.json` |
-| lam48 | `fig-13-fractal-tail` v4 | 5 Dec 02:11 →, budget 4 h, timeout 5 h | `kaggle_sweep.py` SWEEP=lam48 | 48 frames, length ratio λ = 0.25…4 (log), μ = 1; kick map 960×540 on spin/fold axes (R = √(4 E_top)) and angle map 720×720; 100 units; step 2h; 256-kick CPU check | RUNNING at 02:45 | to be stored under `runs/kaggle/lam48/` |
-| mu48 | `fig-13-fractal-time` v6 | 5 Dec 02:11 →, same | `kaggle_sweep.py` SWEEP=mu48 | 48 frames, mass ratio μ = 0.25…4, λ = 1; same grids | RUNNING at 02:45 | to be stored under `runs/kaggle/mu48/` |
+| lam48 | `fig-13-fractal-tail` v4 | 5 Dec 02:11 → 03:42, 5,457 s | `kaggle_sweep.py` SWEEP=lam48 | 48 frames, length ratio λ = 0.25…4 (log), μ = 1; kick map 960×540 on spin/fold axes (R = √(4 E_top)) and angle map 720×720; **100 units only (colours to mid blue)**; step 2h | 96/96 frames; GPU = CPU identical on 256 starts of each kind; kick map parted 9.7 % at λ = 0.25, 23.2 % at λ = 1.56, 19.9 % at λ = 4 | `runs/r2/kaggle-lam48.json`; pictures, MP4s, 3-D stack `runs/r2/sweeps-pictures.json` |
+| mu48 | `fig-13-fractal-time` v6 | 5 Dec 02:11 → 03:39, 5,263 s | `kaggle_sweep.py` SWEEP=mu48 | 48 frames, mass ratio μ = 0.25…4, λ = 1; same grids; **100 units only** | 96/96 frames; GPU = CPU identical on 256 starts of each kind | `runs/r2/kaggle-mu48.json`; pictures `runs/r2/sweeps-pictures.json` |
 
 Earlier, separate study: the mother session's ratio study, 81 maps over μ × λ (and 16 more), runs `fig-13-ratio-study-maps` v1–v3.
 Data are at `data/fig13/ratios/2026-12-03/`, index `public/data/fig13/ratios/index.json` (on main), and notes in `notes/fig13/ratio-study/`.
@@ -92,6 +92,8 @@ Already in R2 before 5 December:
   - double-single arithmetic accurate to 2e-15;
   - border3, 300 units, 256 kicks: GPU against stored, same verdict 256/256, identical step 240/256, at most 3 steps apart;
   - 64-bit JavaScript against stored: 256/256 identical.
+
+Processed with `tools/fig13/sweep_post.py` (check, store, paint with read-back: all 192 frames identical; MP4s; 3-D stacks). A tail run to 3000 units for full colours waits for Numa's yes.
 
 ## 5. Films
 | Film | Page | Length | Stored |
