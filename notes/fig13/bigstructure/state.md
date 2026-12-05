@@ -28,10 +28,26 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   × 2048 angles); smoke-tested with the CUDA simulator. Run card: `runcard-r1.md`. NOT launched: waits for Numa's yes.
 - Installed libosmesa6, libegl1 (apt), pyvista, imageio in this container.
 
+- 04:58 Pass B done (3,476 s): 58,807 tail starts to 3000 units, 2,355 parted there (666 after 300 s). Merged `tstar_s.npy`.
+- 05:10 Pictures at 958 s painted, read back (6 starts, alpha 255, colour within 1/255), cross-checked against the GPU eye (99.1 % same
+  verdict on 79,872 starts), stored in R2 (index `rings-preview-r2-index.json`, 31 files, 58.6 MB), gallery and RUNS.md updated.
+  Four small pictures also in `preview/` in the repository. Summary numbers: `rings-preview.json`.
+- 05:00 Numa (chat): "Yes to the gpu run". Also asked: better colour and animation with the film skills; share data with the mother
+  session and help it fill the borders and show the fractal zoomed in; the geometry question (which manifold has the physical motion as
+  shortest path: the Jacobi metric); is there a lower bound on the blue share as energy rises.
+
 ## Running
-- Pass B (tail) of the CPU preview, started 04:00:42 Berlin: 58,807 starts to 3000 units, about 70 min.
+- nothing
 
 ## Next
+A. Launch r1 on Kaggle when a GPU slot is free (sweeps hold both until about 06:15 Berlin): read the quota first, push, monitor.
+B. Answer the high-energy question with numbers: share parted against E to 600 J (r1's rings600), fit the fall-off.
+C. Jacobi-metric picture: the configuration torus with metric (E − V(θ)) × mass matrix; geodesics = motions at energy E.
+D. Better colour and a proper film with the skills `explainer-film`, `film-motion-and-layout`, `physics-in-films` (storyboard first).
+E. Mother session: find it (list_sessions), send the R2 index and what would help its border zooms.
+
+## Older plan (superseded by A–E)
+
 0. When pass B ends: repaint at 958 s, store arrays and pictures in R2 with an index, run gallery.py, complete the RUNS.md row, show Numa.
 1. (done, pass A) CPU preview (numba, 4 cores): rings E = 0…200 J every 0.5 J × 512 angles φ; kick from X = √E cos φ, Y = √E sin φ via the inverse
    p₁ = (11X − √7Y)/(4√3), p₂ = (5X + √7Y)/(4√3); check K(p) = E to 1e-12; RK4 step 2h, twin θ₁ + 1e-4, gap 0.1; watch 300 units,

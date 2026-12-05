@@ -2,8 +2,26 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-538 items in 36 indexes.
+551 items in 37 indexes.
 
+
+## bigstructure/rings-preview-r2-index.json (13)
+
+CPU preview of the energy stack of kicks (the Christmas trees), 5 December 2026: 401 energy rings 0-200 J every 0.5 J x 512 spin/fold angles; pass A to 300 units, tail (pass B) to 3000 units (958 s). arrays/: tsteps, gapmax, merged tstar_s (-1 = not parted within its watch), watch_s. pictures/: unrolled stack flipped and upright, 3-D flipped and upright (matplotlib and PyVista), turntable MP4, interactive Plotly page, from above, share parted against energy, read-back proof (paint.json), cross-check against the stored GPU eye (crosscheck_eye.json). All pictures watched to 958 s by the tail method.
+
+- [pictures/bowl_from_above.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/bowl_from_above.png) · 0.84 MB
+- [pictures/share_vs_energy_200J.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/share_vs_energy_200J.png) · 0.18 MB
+- [pictures/stack_unrolled_flipped.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/stack_unrolled_flipped.png) · 0.37 MB
+- [pictures/stack_unrolled_upright.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/stack_unrolled_upright.png) · 0.37 MB
+- [pictures/tree_3d_flipped.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/tree_3d_flipped.png) · 0.24 MB
+- [pictures/tree_3d_flipped_below.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/tree_3d_flipped_below.png) · 0.27 MB
+- [pictures/tree_3d_upright.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/tree_3d_upright.png) · 0.25 MB
+- [pictures/tree_flipped_turntable.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/tree_flipped_turntable.mp4) · 12.10 MB
+- [pictures/tree_interactive.html](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/tree_interactive.html) · 17.27 MB
+- [pictures/tree_pv_flipped_high.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/tree_pv_flipped_high.png) · 0.61 MB
+- [pictures/tree_pv_flipped_low.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/tree_pv_flipped_low.png) · 0.37 MB
+- [pictures/tree_pv_flipped_side.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/tree_pv_flipped_side.png) · 0.48 MB
+- [pictures/tree_pv_upright_side.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/cpu/rings-preview/pictures/tree_pv_upright_side.png) · 0.37 MB
 
 ## fractal-time/cpu-run-2dec/r2-index.json (1)
 
