@@ -1,7 +1,7 @@
 # Fig. 13: after the parameter sweeps (tools/fig13/kaggle_sweep.py, runs lam48 and mu48): download, check, store in R2, paint, film, 3-D stack.
 # Every picture is painted from the stored t* on the fixed scale of tools/fig13/watch_scale.py, one start per pixel, no smoothing, and
 # read back (alpha first, then every pixel against the colour of its stored t*). The sweeps watched 100 units (31.9 s): their pictures
-# can show only navy to middle blue; every frame says so.
+# can show only the red part of the scale (to about 32 s); every frame says so.
 #
 #   python3 tools/fig13/sweep_post.py download <kernel-slug> <dir>          outputs of the notebook's last run (Kaggle REST, proxy-authenticated)
 #   python3 tools/fig13/sweep_post.py check <dir> <sweep>                   frames complete, shapes, the run's GPU-against-CPU check
@@ -83,7 +83,7 @@ def paint(d, sweep, out):
         val = f['lam'] if sweep == 'lam48' else f['mu']
         g.text((10, H + 6), f"{sym} = {ratio} = {val:.4f}   frame {f['k'] + 1}/48   parted {100 * f['parted']:.1f} %", font=F, fill=(245, 241, 234))
         g.text((10, H + 36), ('kicks: spin X across, fold Y up' if f['kind'] == 'kick' else 'releases from rest: θ₁ across, θ₂ up')
-               + f' · watch {watch_s:.1f} s, colours to mid blue', font=f2, fill=(185, 165, 155))
+               + f' · watch {watch_s:.1f} s, colours only to bright red', font=f2, fill=(185, 165, 155))
         name = f"{sweep}_{f['kind']}_{f['k']:02d}.png"; canvas.save(os.path.join(out, name))
         back = np.asarray(Image.open(os.path.join(out, name)).convert('RGBA'))[:H, :W]          # read back: alpha first, then colour
         proof.append(dict(file=name, opaque=bool((back[..., 3] == 255).all()), identical=float((back[..., :3] == rgb).all(-1).mean()),

@@ -58,7 +58,7 @@ details.note p { margin:.7em 0; max-width:70ch; }
   <h1>Parting times, computed while you look</h1>
   <p class="lede">Each point is a kick to the hanging double pendulum: two spins, p₁ across and p₂ up. Its colour is the time until a twin,
   started with the upper rod turned 0.0001 rad further, is 0.1 away. Black: not apart within the watch. Stored 64-bit pictures are shown
-  at once; when you zoom past them, your GPU computes the finer picture, coarse first, then finer. Watch: 958 s, so the light-blue, green
+  at once; when you zoom past them, your GPU computes the finer picture, coarse first, then finer. Watch: 958 s, so the salmon, green
   and yellow fringe of late partings is drawn.</p>
 
   <figure>
@@ -102,8 +102,8 @@ details.note p { margin:.7em 0; max-width:70ch; }
     For a while the two swing together. In a calm motion the small difference grows slowly, in proportion to the time; in a restless one
     it doubles again and again. The colour of a kick is the first moment the two states are 0.1 apart, measured in the four numbers
     θ₁, θ₂, p₁, p₂ together.</p>
-    <p><i>The colours need a long watch.</i> Dark blue marks kicks that part within a few seconds, light blue those that part near 96 s,
-    green near 300 s and yellow near 958 s. The light-blue, green and yellow fringe lies along every border, so the page watches for
+    <p><i>The colours need a long watch.</i> Dark red marks kicks that part within a few seconds, salmon those that part near 96 s,
+    green near 300 s and yellow near 958 s. The salmon, green and yellow fringe lies along every border, so the page watches for
     3000 units (958 s) unless you choose a shorter watch; a shorter watch paints that fringe black.</p>
     <p><i>Stored and live.</i> Four windows were computed once on Kaggle's GPUs in 64-bit arithmetic, 3840 × 2160 kicks each, every
     kick watched for 300 units (95.8 s). Two further runs followed the kicks still together at 95.8 s to 3000 units (958 s): in the eye
@@ -139,7 +139,7 @@ const A = 1.3333333333333333, B = 0.3333333333333333, C = 0.5, U1 = 14.700000000
 const H = (0.05 / 120) * 2, DTH = 1e-4, THR2 = 0.1 ** 2, UNIT = Math.sqrt(1 / 9.8);
 const WATCH_UNITS = [10, 30, 100, 300, 1000, 3000], WATCH_STEPS = [3834, 11500, 38333, 114998, 383326, 1149978];   // as the stored runs count them
 const W300 = WATCH_STEPS[3], WMAX = WATCH_STEPS[5], NEAR = 8;   // the tail rule of runs t1/t2: continue a kick past 300 units if a parted kick lies within 8 pixels
-const ANCH = [[0.3, [0.06, 0.07, 0.18]], [3.0, [0.12, 0.22, 0.50]], [20.0, [0.20, 0.50, 0.78]], [96.0, [0.45, 0.75, 0.92]],
+const ANCH = [[0.3, [0.16, 0.04, 0.05]], [3.0, [0.48, 0.08, 0.09]], [20.0, [0.80, 0.18, 0.14]], [96.0, [0.98, 0.56, 0.46]],
               [300.0, [0.40, 0.85, 0.45]], [958.0, [0.99, 0.91, 0.15]]];                            // tools/fig13/watch_scale.py
 const posT = t => Math.min(1, Math.max(0, Math.log(Math.min(958, Math.max(0.3, t)) / 0.3) / Math.log(958 / 0.3)));
 const AX = ANCH.map(a => posT(a[0]));
