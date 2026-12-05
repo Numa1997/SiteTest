@@ -317,3 +317,7 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
   Python step 94758; second stage tested where late and early partings mix (576 kicks, 130 s): green kicks appear where stage 1 left
   black. Screenshots runs/r2/live-tests-958.json. This session's work is finished; the big-space plots continue in
   session_01DGmqiqQw4gA9VCdrUa4Zv5.
+- 05:45 Berlin, Numa's reporting order (passed on by the daughter session): everything runs on Kaggle and is saved; when all is done the
+  daughter reports to this session, and this session reports everything to the organiser session "Fig. 13 page: organise and present
+  everything, lose nothing" (session_01DGmqipomDeAB6DKu4FipMC). This replaces the earlier "do not message the organiser" for that final report.
+  Daughter's finding: the four trunks of the ring stack sit at phi = 60, 120, 240, 300 deg, the separatrix of the gravity-free pendulum.
