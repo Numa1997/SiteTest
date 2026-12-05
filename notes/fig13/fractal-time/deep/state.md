@@ -265,3 +265,8 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
 - 22:20 Berlin: film rendered: 148.0 s, 1080 x 1920, 4,440 frames, 17.9 MB, no script errors, every film check passing. Stored in R2 with its
   four assets under data/fig13/fractal-time/2026-12-04/film-sheet/; index notes/fig13/fractal-time/deep/media/film-sheet-r2-index.json.
   R2 sends no CORS header, so ?assets=<R2 URL> works only when the page is served from phyeinusul.com; locally it reads the linked folder.
+
+## Rule from Numa (5 December 2026)
+- Before any workflow or multi-agent fan-out: show Numa the whole plan (each agent's task, how many agents, what they write, rough cost)
+  and wait for his yes. A second workflow ("fig13-big-space", 10 agents) was refused by the session's auto-mode permission check
+  ("Destructive or Unwanted Actions") while the first plot workflow (wf_840a7216-291, 12 agents) was still running.
