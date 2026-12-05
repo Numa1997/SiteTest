@@ -309,3 +309,11 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
 - New session for the big-space plots: session_01DGmqiqQw4gA9VCdrUa4Zv5, "Fig. 13 big-space plots: the Christmas trees in 3-D", brief
   notes/fig13/bigstructure/BRIEF.md. First job: the 3-D energy stack on whole rings to 200 J and beyond, at 958 s, flipped, CPU preview
   first.
+- 04:00–04:45 Berlin: sweeps lam48 (03:42) and mu48 (03:39) COMPLETE, 96/96 frames each, GPU = CPU identical on 256 starts per kind;
+  stored (runs/r2/kaggle-lam48.json, kaggle-mu48.json), 192 frames painted with read-back all identical, MP4s and 3-D stacks
+  (runs/r2/sweeps-pictures.json). Smooth film tools/fig13/sweep_film.py (60 fps, smootherstep as manimlib's "smooth", cross-fade
+  between computed shapes, red variant of the scale at Numa's request): runs/r2/sweeps-films.json.
+- Live page at 958 s, tested in headless Chromium (SwiftShader): zoom x128 on border3 computed live, pinned kick step 94758 = 64-bit
+  Python step 94758; second stage tested where late and early partings mix (576 kicks, 130 s): green kicks appear where stage 1 left
+  black. Screenshots runs/r2/live-tests-958.json. This session's work is finished; the big-space plots continue in
+  session_01DGmqiqQw4gA9VCdrUa4Zv5.

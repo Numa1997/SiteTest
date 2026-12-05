@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-532 items in 35 indexes.
+538 items in 36 indexes.
 
 
 ## fractal-time/cpu-run-2dec/r2-index.json (1)
@@ -200,6 +200,17 @@ Master-picture experiments: angle map, winding, itinerary, rescaled 81-map stack
 Energy shell at 8 J in 3-D
 
 - [energy-shell-8J.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/derived/shell3d/energy-shell-8J.mp4) · 2.59 MB
+
+## runs/r2/live-tests-958.json (6)
+
+Live page at 958 s: stored border3 at 958 s, live zoom x128 (stage 1 and done), second-stage test where late and early partings mix
+
+- [live-stage2-after.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05b/live-stage2-after.png) · 0.21 MB
+- [live-stage2-before.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05b/live-stage2-before.png) · 0.03 MB
+- [live-x128-done.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05b/live-x128-done.png) · 0.21 MB
+- [w3000-border2.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05b/w3000-border2.png) · 0.91 MB
+- [w3000-border3.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05b/w3000-border3.png) · 0.68 MB
+- [w3000-eye.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05b/w3000-eye.png) · 0.55 MB
 
 ## runs/r2/live-tests.json (2)
 
