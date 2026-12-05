@@ -1,0 +1,45 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/live/tiles-300/",
+ "note": "Stored layer of the live page (300 units), every second kick of v4 eye and v5 borders, int32 steps",
+ "total_bytes": 33179824,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/live/tiles-300/border1.i32",
+   "file": "border1.i32",
+   "size": 8294400,
+   "sha256": "da15d185b8a462bc324975b3459fbfed07aac5f182c28f1af579d7c8e7e8b6f6",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tiles-300/border1.i32"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/live/tiles-300/border2.i32",
+   "file": "border2.i32",
+   "size": 8294400,
+   "sha256": "942e873656aea6c33632d34f23e4ab80a17ab8fd232f4a9adb44723491a53dd4",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tiles-300/border2.i32"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/live/tiles-300/border3.i32",
+   "file": "border3.i32",
+   "size": 8294400,
+   "sha256": "5f1ff701b95436b0b3ea70f7b07c5d816310bbde7347187ac80ccf798c515612",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tiles-300/border3.i32"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/live/tiles-300/eye.i32",
+   "file": "eye.i32",
+   "size": 8294400,
+   "sha256": "178450b1b941423862883f05552eda1125637f32bf8eb6b9cd27c8403cdfa214",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tiles-300/eye.i32"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/live/tiles-300/tiles.json",
+   "file": "tiles.json",
+   "size": 2224,
+   "sha256": "604dd173cd5cf4adba84e480ae25fb5c896c917180456d47c738fd77637f3801",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tiles-300/tiles.json"
+  }
+ ]
+}

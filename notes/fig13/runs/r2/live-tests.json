@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/live/tests-2026-12-05/",
+ "note": "Headless Chromium screenshots of the live page tests",
+ "total_bytes": 1525222,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/live/tests-2026-12-05/proof.png",
+   "file": "proof.png",
+   "size": 882360,
+   "sha256": "0cca3b97b313148c50546027ce5fa4457907651882d940bc91408ca34cb9c359",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05/proof.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/live/tests-2026-12-05/stored-eye.png",
+   "file": "stored-eye.png",
+   "size": 642862,
+   "sha256": "7ed0510fecd4399b380799b7a4607b7c7c0040e41aac323f943e4d49a972ef9a",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05/stored-eye.png"
+  }
+ ]
+}
