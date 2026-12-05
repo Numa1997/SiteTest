@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-830 items in 51 indexes.
+844 items in 52 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -520,6 +520,25 @@ Film 'The fixed dome' (tools/fig13/gift/dome.html, 78 s, rendered on Kaggle CPU,
 - [fixed-dome/stills/f02150.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f02150.png) · 0.23 MB
 - [fixed-dome/stills/f02350.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f02350.png) · 0.23 MB
 - [fixed-dome/stills/f02550.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/fixed-dome/stills/f02550.png) · 0.23 MB
+
+## runs/r2/films-what-a-trajectory-is-v1.json (14)
+
+Film 'What a trajectory is', version 1 (tools/fig13/gift/trajectory.html, 160 s, 12 scenes, rendered on Kaggle CPU, fig-13-films-trajectory v1, 5 Dec 2026). All checks passed (energy drift 9.1e-6 J; dome to 9.1e-6 J; same p, motion energies 9.8 J apart at 0.6 s and 41.6 s; dome covered in 60 s: calm 2.78 %, wild 69.10 %). Known defects: three readout lines run off the right edge; scene 3 shows the lower rod's angle unwrapped (421 rad). Fixed in version 2.
+
+- [what-a-trajectory-is/v1/fig13-what-a-trajectory-is.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/fig13-what-a-trajectory-is.mp4) · 32.35 MB
+- [what-a-trajectory-is/v1/stills/f00150.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f00150.png) · 0.07 MB
+- [what-a-trajectory-is/v1/stills/f00500.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f00500.png) · 0.10 MB
+- [what-a-trajectory-is/v1/stills/f00800.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f00800.png) · 0.17 MB
+- [what-a-trajectory-is/v1/stills/f01100.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f01100.png) · 0.20 MB
+- [what-a-trajectory-is/v1/stills/f01450.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f01450.png) · 0.16 MB
+- [what-a-trajectory-is/v1/stills/f01800.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f01800.png) · 0.08 MB
+- [what-a-trajectory-is/v1/stills/f02250.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f02250.png) · 0.10 MB
+- [what-a-trajectory-is/v1/stills/f02700.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f02700.png) · 0.16 MB
+- [what-a-trajectory-is/v1/stills/f03150.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f03150.png) · 0.19 MB
+- [what-a-trajectory-is/v1/stills/f03550.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f03550.png) · 0.14 MB
+- [what-a-trajectory-is/v1/stills/f03950.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f03950.png) · 0.26 MB
+- [what-a-trajectory-is/v1/stills/f04350.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f04350.png) · 0.27 MB
+- [what-a-trajectory-is/v1/stills/f04750.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f04750.png) · 0.27 MB
 
 ## runs/r2/kaggle-r1-3d.json (10)
 

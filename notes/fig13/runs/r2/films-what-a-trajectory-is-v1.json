@@ -1,0 +1,122 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/films/",
+ "note": "Film 'What a trajectory is', version 1 (tools/fig13/gift/trajectory.html, 160 s, 12 scenes, rendered on Kaggle CPU, fig-13-films-trajectory v1, 5 Dec 2026). All checks passed (energy drift 9.1e-6 J; dome to 9.1e-6 J; same p, motion energies 9.8 J apart at 0.6 s and 41.6 s; dome covered in 60 s: calm 2.78 %, wild 69.10 %). Known defects: three readout lines run off the right edge; scene 3 shows the lower rod's angle unwrapped (421 rad). Fixed in version 2.",
+ "total_bytes": 34543824,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/fig13-what-a-trajectory-is.mp4",
+   "file": "what-a-trajectory-is/v1/fig13-what-a-trajectory-is.mp4",
+   "size": 32348636,
+   "sha256": "deae85c705ccb1850ac0c729a463d9537ed0430dcacfc8380ea8a927def3efad",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/fig13-what-a-trajectory-is.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/checks.json",
+   "file": "what-a-trajectory-is/v1/checks.json",
+   "size": 3312,
+   "sha256": "4854eedb0ba36f21a02ace449f7b134bf97030a41d1e582969f036884a8b27f0",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/checks.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/progress.log",
+   "file": "what-a-trajectory-is/v1/progress.log",
+   "size": 3626,
+   "sha256": "030606449d2125182304674facca2c131274a6861697e20b6aee3a24685e797b",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f00150.png",
+   "file": "what-a-trajectory-is/v1/stills/f00150.png",
+   "size": 73687,
+   "sha256": "76f98985ea810d1a5ec2d7f853b126acf56edd6231fd4bd4693a133308416191",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f00150.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f00500.png",
+   "file": "what-a-trajectory-is/v1/stills/f00500.png",
+   "size": 97887,
+   "sha256": "0abbb52d738910d11d2fb88144bfa8998d27a1bb3519001f5e545f9b7352cf2c",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f00500.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f00800.png",
+   "file": "what-a-trajectory-is/v1/stills/f00800.png",
+   "size": 174037,
+   "sha256": "d8838a784fe7e6ba3e36b2f257d38db90f1c3ec6b06c1071b7387643456d0960",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f00800.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f01100.png",
+   "file": "what-a-trajectory-is/v1/stills/f01100.png",
+   "size": 204748,
+   "sha256": "1e94baca6368b72566a5cfe479a72091b3a8c1bb5edcaecdbbec78052955ab55",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f01100.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f01450.png",
+   "file": "what-a-trajectory-is/v1/stills/f01450.png",
+   "size": 162484,
+   "sha256": "8b91bf988eaa014692fe2d3fd5357759b881b40786d7a22663f626c16c78861a",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f01450.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f01800.png",
+   "file": "what-a-trajectory-is/v1/stills/f01800.png",
+   "size": 78063,
+   "sha256": "ecb410a2cc4d95ec3f07093bcd8ce8500cf6dd73f53e599324c9d6d2ff21c01f",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f01800.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f02250.png",
+   "file": "what-a-trajectory-is/v1/stills/f02250.png",
+   "size": 101580,
+   "sha256": "8a7d3556ae3a60ab3e2693ff5a08dd22c3277a12000441d368c86adacba8c22d",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f02250.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f02700.png",
+   "file": "what-a-trajectory-is/v1/stills/f02700.png",
+   "size": 155239,
+   "sha256": "4b59e22abeede96eb4fac46b917c0af43f5f68f6ae5b6e0aa10e30e038f08948",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f02700.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f03150.png",
+   "file": "what-a-trajectory-is/v1/stills/f03150.png",
+   "size": 193675,
+   "sha256": "2cb6654bfcb2811d361ef7e9186c2cd99a49c5d1c9b050d2dd9efe6db649c047",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f03150.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f03550.png",
+   "file": "what-a-trajectory-is/v1/stills/f03550.png",
+   "size": 139612,
+   "sha256": "380513c07ed346f0ac8cab5b5281be3f7ad5be7690c8e02664f70761cfe9f7c9",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f03550.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f03950.png",
+   "file": "what-a-trajectory-is/v1/stills/f03950.png",
+   "size": 262167,
+   "sha256": "5f5c0015ab14ce4899ca9f67927573f2c9c22dcd004e6e6af57c2cb121826eb0",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f03950.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f04350.png",
+   "file": "what-a-trajectory-is/v1/stills/f04350.png",
+   "size": 274333,
+   "sha256": "ff2f7526a11e93f9f79219cbe6476669cd822a7fc09fcce29b005adbff56388c",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f04350.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f04750.png",
+   "file": "what-a-trajectory-is/v1/stills/f04750.png",
+   "size": 270738,
+   "sha256": "6eff5e9f604b6a06268f3a795b5479a23d312b6285ef312bd4c5b11d3ea3bb87",
+   "url": "/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f04750.png"
+  }
+ ]
+}

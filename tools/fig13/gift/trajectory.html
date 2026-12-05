@@ -119,6 +119,7 @@ function simulate() {
 }
 const sm = (nm, t) => { const s = clamp(Math.round(t / (SUB * H)), 0, NS - 1); return [...TR[nm].a.subarray(s * NV, s * NV + NV), s]; };
 const idx = t => clamp(Math.round(t / (SUB * H)), 0, NS - 1);
+const wa = v => Math.atan2(Math.sin(v), Math.cos(v));
 
 // ------------------------------------------------------------------ the clock of the simulation, per scene
 function tOf(f) {
@@ -274,16 +275,16 @@ function readout(f, t) {
     const s = sm('calm', t), sp = speed(f), head = `t = ${t.toFixed(2)} s` + (sp ? `   (${sp === 1 ? 'true speed' : sp.toFixed(1) + ' × true speed'})` : '');
     let r;
     if (f < ST.numbers[0]) r = `${head}\nkick: p₁ = ${D.crowds.calm.p1[0].toFixed(3)}, p₂ = ${D.crowds.calm.p2[0].toFixed(3)} kg m²/s, both rods straight down\nenergy of the kick: ${TR.calm.E0.toFixed(4)} J`;
-    else if (f < ST.path[0]) r = `${head}   ω₁ = ${s[9].toFixed(2)}, ω₂ = ${s[10].toFixed(2)} rad/s (rod speeds)\nmomentum = how much turning the rods carry:\np₁ = (4/3)ω₁ + ½cos(θ₁−θ₂)ω₂ = ${s[2].toFixed(2)} kg m²/s\np₂ = ½cos(θ₁−θ₂)ω₁ + (1/3)ω₂ = ${s[3].toFixed(2)} kg m²/s`;
-    else if (f < ST.energy[0]) r = `${head}\n(θ₁, θ₂, p₁, p₂) = (${s[0].toFixed(2)}, ${s[1].toFixed(2)}, ${s[2].toFixed(2)}, ${s[3].toFixed(2)})\nthe rule that moves them: Hamilton's equations, stepped every 0.83 ms`;
+    else if (f < ST.path[0]) r = `${head}\nrod speeds: ω₁ = ${s[9].toFixed(2)}, ω₂ = ${s[10].toFixed(2)} rad/s\nmomentum = how much turning the rods carry:\np₁ = (4/3)ω₁ + ½cos(θ₁−θ₂)ω₂ = ${s[2].toFixed(2)} kg m²/s\np₂ = ½cos(θ₁−θ₂)ω₁ + (1/3)ω₂ = ${s[3].toFixed(2)} kg m²/s`;
+    else if (f < ST.energy[0]) r = `${head}\n(θ₁, θ₂, p₁, p₂) = (${wa(s[0]).toFixed(2)}, ${wa(s[1]).toFixed(2)}, ${s[2].toFixed(2)}, ${s[3].toFixed(2)})\nangles shown between −π and π (the lower rod turns over)\nthe rule: Hamilton's equations, one step every 0.83 ms`;
     else if (f < ST.shadow[0]) r = `${head}\nK = ${s[7].toFixed(3).padStart(7)} J   V = ${s[8].toFixed(3).padStart(7)} J\nK + V = ${(s[7] + s[8]).toFixed(4)} J`;
     else if (f < ST.round[0]) r = `${head}\np₁ = ${s[2].toFixed(2)}, p₂ = ${s[3].toFixed(2)}   K = ${s[7].toFixed(2)} J\nK = ½ pᵀ M(θ)⁻¹ p: it needs the angles, not only p₁, p₂`;
     else if (f < ST.dome[0]) r = `${head}\nX = ${s[4].toFixed(2)}, Y = ${s[5].toFixed(2)}   X² + Y² = K = ${s[7].toFixed(2)} J\n= 40 J only when V = 0, both rods straight down (now V = ${s[8].toFixed(2)} J)`;
     else if (f < ST.rim[0]) r = `${head}\nX² + Y² = ${(s[4] ** 2 + s[5] ** 2).toFixed(3)}   Z² = V = ${(s[6] ** 2).toFixed(3)}\nX² + Y² + Z² = ${(s[4] ** 2 + s[5] ** 2 + s[6] ** 2).toFixed(4)} J`;
     else if (f < ST.calm[0]) r = `the rim: 512 kicks of 40 J, coloured by the stored parting time\n(black: twins never part in 958 s)   calm kick: φ = ${D.crowds.calm.phi_deg.toFixed(2)}°`;
-    else { const tw = tWild(f), w = sm('chaos', tw); r = `calm t = ${t.toFixed(1)} s   X²+Y²+Z² = ${(s[4] ** 2 + s[5] ** 2 + s[6] ** 2).toFixed(4)} J   dome covered ${f >= ST.wild[0] ? (100 * COVER.calm).toFixed(1) : '…'} %\n` +
-        (f >= ST.wild[0] ? `wild t = ${tw.toFixed(1)} s   X²+Y²+Z² = ${(w[4] ** 2 + w[5] ** 2 + w[6] ** 2).toFixed(4)} J   dome covered ${f >= ST.why[0] ? (100 * COVER.chaos).toFixed(1) : '…'} %` : '') +
-        (f >= ST.end[0] ? `\nstored: calm kick never parts in 958 s; wild kick parts after ${D.crowds.chaos.stored_tstar_s.toFixed(2)} s` : ''); }
+    else { const tw = tWild(f), w = sm('chaos', tw); r = `calm t = ${t.toFixed(1)} s  X²+Y²+Z² = ${(s[4] ** 2 + s[5] ** 2 + s[6] ** 2).toFixed(4)} J  covered ${f >= ST.wild[0] ? (100 * COVER.calm).toFixed(1) : '…'} %\n` +
+        (f >= ST.wild[0] ? `wild t = ${tw.toFixed(1)} s  X²+Y²+Z² = ${(w[4] ** 2 + w[5] ** 2 + w[6] ** 2).toFixed(4)} J  covered ${f >= ST.why[0] ? (100 * COVER.chaos).toFixed(1) : '…'} %` : '') +
+        (f >= ST.end[0] ? `\nstored: calm never parts in 958 s; wild parts at ${D.crowds.chaos.stored_tstar_s.toFixed(2)} s` : ''); }
     if ($('read').textContent !== r) $('read').textContent = r;
 }
 function checks() {
