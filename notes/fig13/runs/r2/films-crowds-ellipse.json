@@ -1,0 +1,227 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/films/",
+ "note": "Two films rendered on Kaggle CPU (5 Dec 2026, notebooks fig-13-films v4 and fig-13-films-ellipse v2, tools/fig13/kaggle_film_render.py): 'Two crowds at one energy' (tools/fig13/gift/crowds.html, 80 s, 2,400 frames) and 'The breathing ellipse' (tools/fig13/gift/ellipse.html, 49 s, 1,470 frames); each with its passed checks (checks.json), log and stills. Not judged by Numa yet; not on the site.",
+ "total_bytes": 30725694,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/fig13-two-crowds.mp4",
+   "file": "two-crowds/fig13-two-crowds.mp4",
+   "size": 20629073,
+   "sha256": "27bc3f974442947763f604f85632f91200b2a1fecbe3f5c8a8059e01986f04b6",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/fig13-two-crowds.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/checks.json",
+   "file": "two-crowds/checks.json",
+   "size": 2667,
+   "sha256": "b80fe3a37c6b85ca7924d7d3d1ebded7a14a0b1aa3ccab99aa4ee10d7fd8f7b3",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/checks.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/progress.log",
+   "file": "two-crowds/progress.log",
+   "size": 2834,
+   "sha256": "02de4b25a7dccd8bc7284312193a396debd6a5d323457e97ea0b2ad24dd34141",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f00135.png",
+   "file": "two-crowds/stills/f00135.png",
+   "size": 195437,
+   "sha256": "27ab5854ba9f0602507eedd5c4f08b28650ca8df73e68a4f8557c8d96c93d6e1",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f00135.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f00405.png",
+   "file": "two-crowds/stills/f00405.png",
+   "size": 199834,
+   "sha256": "0db5c32f11dddf6e2ae9d9e9bc86a41a5c14dfc5f4d96139d0667b569b3079f3",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f00405.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f00600.png",
+   "file": "two-crowds/stills/f00600.png",
+   "size": 69342,
+   "sha256": "3f265037ec3d0f53a7a37fdd797b0147ef56b51b7286d63815915cf938f928be",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f00600.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f00800.png",
+   "file": "two-crowds/stills/f00800.png",
+   "size": 66466,
+   "sha256": "c399678cc0450e97011a891ca5673c6b950e53ea0c36cf652b877d6f31127aa7",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f00800.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f00960.png",
+   "file": "two-crowds/stills/f00960.png",
+   "size": 65619,
+   "sha256": "2bb98575bf65b5ff61b8f43b57e85216045bac9f105f30d2db8d73378ad59e19",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f00960.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f01150.png",
+   "file": "two-crowds/stills/f01150.png",
+   "size": 40665,
+   "sha256": "6e1819ff5c48f5dbeb3bb8a02a6894d82bd426bbf8a9029243cff2de123950fb",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f01150.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f01400.png",
+   "file": "two-crowds/stills/f01400.png",
+   "size": 239237,
+   "sha256": "75ad184e456ff6f184b82e2cdc8496f51df3afb5d065030797e71529383d2fef",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f01400.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f01600.png",
+   "file": "two-crowds/stills/f01600.png",
+   "size": 246381,
+   "sha256": "7dfd75fe7b7863a3a868033093aaec6d35a2dcfc17e9361bb9db57e2d911b9c8",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f01600.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f01800.png",
+   "file": "two-crowds/stills/f01800.png",
+   "size": 284898,
+   "sha256": "2d469e91491195171921cc84f3ae6f1036d207d8b94656723a44b472f3ca1051",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f01800.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f02000.png",
+   "file": "two-crowds/stills/f02000.png",
+   "size": 286534,
+   "sha256": "c1408619783ab269b8cd0380568d313f13910a924e864355c5d2f6dfd70eb1bb",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02000.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f02250.png",
+   "file": "two-crowds/stills/f02250.png",
+   "size": 290177,
+   "sha256": "b74a5471b7a9628da4eb75694c5042340cd77378b2ce8b98308c74c85d5f344e",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02250.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f02450.png",
+   "file": "two-crowds/stills/f02450.png",
+   "size": 290177,
+   "sha256": "b74a5471b7a9628da4eb75694c5042340cd77378b2ce8b98308c74c85d5f344e",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02450.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f02550.png",
+   "file": "two-crowds/stills/f02550.png",
+   "size": 290177,
+   "sha256": "b74a5471b7a9628da4eb75694c5042340cd77378b2ce8b98308c74c85d5f344e",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02550.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f02700.png",
+   "file": "two-crowds/stills/f02700.png",
+   "size": 290177,
+   "sha256": "b74a5471b7a9628da4eb75694c5042340cd77378b2ce8b98308c74c85d5f344e",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02700.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f02900.png",
+   "file": "two-crowds/stills/f02900.png",
+   "size": 290177,
+   "sha256": "b74a5471b7a9628da4eb75694c5042340cd77378b2ce8b98308c74c85d5f344e",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02900.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/two-crowds/stills/f03000.png",
+   "file": "two-crowds/stills/f03000.png",
+   "size": 290177,
+   "sha256": "b74a5471b7a9628da4eb75694c5042340cd77378b2ce8b98308c74c85d5f344e",
+   "url": "/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f03000.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/breathing-ellipse/fig13-breathing-ellipse.mp4",
+   "file": "breathing-ellipse/fig13-breathing-ellipse.mp4",
+   "size": 5187829,
+   "sha256": "b731455889ab8ab76fb831361453c29d9fa41b5322e2cf2ffc1ba19bb0f14682",
+   "url": "/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/fig13-breathing-ellipse.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/breathing-ellipse/checks.json",
+   "file": "breathing-ellipse/checks.json",
+   "size": 1366,
+   "sha256": "8736079a3abccf7edafbefac72bf41591633f996e2a931bd0b1bb9f117077224",
+   "url": "/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/checks.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/breathing-ellipse/progress.log",
+   "file": "breathing-ellipse/progress.log",
+   "size": 1607,
+   "sha256": "f46574cd319e2c0750520ee0891d8295ba64263d9947728a54d6f337534a08b9",
+   "url": "/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00135.png",
+   "file": "breathing-ellipse/stills/f00135.png",
+   "size": 96032,
+   "sha256": "710e4046ab8ddd749a52ca3ef7c4456acca7e657874bfdb149cf091244e25280",
+   "url": "/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00135.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00330.png",
+   "file": "breathing-ellipse/stills/f00330.png",
+   "size": 109148,
+   "sha256": "7270fdf57287a8fd64c34420b395a7f5b5993f21c25c25a011acbcd575b74cce",
+   "url": "/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00330.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00500.png",
+   "file": "breathing-ellipse/stills/f00500.png",
+   "size": 131162,
+   "sha256": "dbf3f90619523b229e00c0a3bc70bd05be35eab83b5c1ad84a390aa1476d47d3",
+   "url": "/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00500.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00640.png",
+   "file": "breathing-ellipse/stills/f00640.png",
+   "size": 139148,
+   "sha256": "7ad64ee1a5c3454b53b2cd288d4a9a9a7ace65a36fc5744694bf8f30d9fc56c0",
+   "url": "/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00640.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00800.png",
+   "file": "breathing-ellipse/stills/f00800.png",
+   "size": 172165,
+   "sha256": "ce7d155d553d9e7ac832b9055acbaff3abec65dca4e10f6366333e7e91df1800",
+   "url": "/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00800.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f01000.png",
+   "file": "breathing-ellipse/stills/f01000.png",
+   "size": 200205,
+   "sha256": "d20dd457636ba60e3989cbf7eb08ae71771672aa55b6cece1b87d6a7a70e14e7",
+   "url": "/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f01000.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f01200.png",
+   "file": "breathing-ellipse/stills/f01200.png",
+   "size": 205661,
+   "sha256": "f6e5543e4de8f0ddc4a02300f1affb653669d55278b5bb64047049f6fa8c9a92",
+   "url": "/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f01200.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f01400.png",
+   "file": "breathing-ellipse/stills/f01400.png",
+   "size": 205661,
+   "sha256": "f6e5543e4de8f0ddc4a02300f1affb653669d55278b5bb64047049f6fa8c9a92",
+   "url": "/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f01400.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f01550.png",
+   "file": "breathing-ellipse/stills/f01550.png",
+   "size": 205661,
+   "sha256": "f6e5543e4de8f0ddc4a02300f1affb653669d55278b5bb64047049f6fa8c9a92",
+   "url": "/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f01550.png"
+  }
+ ]
+}

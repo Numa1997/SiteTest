@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-776 items in 45 indexes.
+803 items in 46 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -450,6 +450,38 @@ Film 'One pendulum, many shapes' (tools/fig13/gift/fractal-shapes.html, explaine
 - [fig13-one-pendulum-many-shapes.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-shapes/fig13-one-pendulum-many-shapes.mp4) · 46.19 MB
 - [sheet_1.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-shapes/sheet_1.jpg) · 0.25 MB
 - [sheet_2.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-shapes/sheet_2.jpg) · 0.31 MB
+
+## runs/r2/films-crowds-ellipse.json (27)
+
+Two films rendered on Kaggle CPU (5 Dec 2026, notebooks fig-13-films v4 and fig-13-films-ellipse v2, tools/fig13/kaggle_film_render.py): 'Two crowds at one energy' (tools/fig13/gift/crowds.html, 80 s, 2,400 frames) and 'The breathing ellipse' (tools/fig13/gift/ellipse.html, 49 s, 1,470 frames); each with its passed checks (checks.json), log and stills. Not judged by Numa yet; not on the site.
+
+- [breathing-ellipse/fig13-breathing-ellipse.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/fig13-breathing-ellipse.mp4) · 5.19 MB
+- [breathing-ellipse/stills/f00135.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00135.png) · 0.10 MB
+- [breathing-ellipse/stills/f00330.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00330.png) · 0.11 MB
+- [breathing-ellipse/stills/f00500.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00500.png) · 0.13 MB
+- [breathing-ellipse/stills/f00640.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00640.png) · 0.14 MB
+- [breathing-ellipse/stills/f00800.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f00800.png) · 0.17 MB
+- [breathing-ellipse/stills/f01000.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f01000.png) · 0.20 MB
+- [breathing-ellipse/stills/f01200.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f01200.png) · 0.21 MB
+- [breathing-ellipse/stills/f01400.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f01400.png) · 0.21 MB
+- [breathing-ellipse/stills/f01550.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/breathing-ellipse/stills/f01550.png) · 0.21 MB
+- [two-crowds/fig13-two-crowds.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/fig13-two-crowds.mp4) · 20.63 MB
+- [two-crowds/stills/f00135.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f00135.png) · 0.20 MB
+- [two-crowds/stills/f00405.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f00405.png) · 0.20 MB
+- [two-crowds/stills/f00600.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f00600.png) · 0.07 MB
+- [two-crowds/stills/f00800.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f00800.png) · 0.07 MB
+- [two-crowds/stills/f00960.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f00960.png) · 0.07 MB
+- [two-crowds/stills/f01150.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f01150.png) · 0.04 MB
+- [two-crowds/stills/f01400.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f01400.png) · 0.24 MB
+- [two-crowds/stills/f01600.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f01600.png) · 0.25 MB
+- [two-crowds/stills/f01800.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f01800.png) · 0.28 MB
+- [two-crowds/stills/f02000.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02000.png) · 0.29 MB
+- [two-crowds/stills/f02250.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02250.png) · 0.29 MB
+- [two-crowds/stills/f02450.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02450.png) · 0.29 MB
+- [two-crowds/stills/f02550.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02550.png) · 0.29 MB
+- [two-crowds/stills/f02700.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02700.png) · 0.29 MB
+- [two-crowds/stills/f02900.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02900.png) · 0.29 MB
+- [two-crowds/stills/f03000.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f03000.png) · 0.29 MB
 
 ## runs/r2/kaggle-r1-3d.json (10)
 

@@ -75,6 +75,12 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 - 13:02 Launched `fig-13-films` v2 (film "Two crowds at one energy", `tools/fig13/gift/crowds.html`) and `fig-13-films-ellipse` v1
   (new film "The breathing ellipse", `tools/fig13/gift/ellipse.html`: each kick's momentum point against the ellipse p·M(θ)⁻¹·p/2 = E − V(θ)).
 
+- 13:20 Both films rendered on Kaggle CPU and sent to Numa: "Two crowds at one energy" (fig-13-films v4, 80 s, all checks pass: page twin
+  parts at step 4027 = stored 4027; blue spread grows in step with time, 0.0179/0.0191/0.0197 rad/s; pink at 97 % of even spread by 20 s) and
+  "The breathing ellipse" (fig-13-films-ellipse v2, 49 s, all checks pass). Stored in R2 (`runs/r2/films-crowds-ellipse.json`). Earlier
+  versions failed their own checks (captions contradicted by measured spreads; an arbitrary 1e-6 J energy limit): captions corrected.
+  Known defect to fix: in the ellipse film the blue trail is hard to see in scene 3. Not judged by Numa; not on the site.
+
 ## Running
 - Films on Kaggle CPU: `fig-13-films` v2, `fig-13-films-ellipse` v1 (both launched 13:02 Berlin).
 - z1 on Kaggle (`fig-13-fractal-tail` v6), started 12:17 Berlin.
