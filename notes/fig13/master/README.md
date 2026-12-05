@@ -48,3 +48,16 @@ white where neither rod turns, dim where the two halves disagree by more than 0.
 - In the picture `eye_filled.png` the blue eye lies along the borders between these families: each arm of the blue separates two
   differently coloured regions. Reading (inference): the blue is the broken border zone between the families of regular motion, where a
   motion cannot decide which family it belongs to. The black and the blue are complementary.
+
+## The angle map (5 December 2026): `angle_map.py`, 400 × 400 starts held at (θ₁, θ₂) and let go from rest, watched 95.8 s
+- Same twin, threshold, step and colour scale as the kick map. Parted: 77.8 %. By energy: below 9.8 J 19.2 % part, 9.8–29.4 J 95.2 %,
+  29.4–39.2 J 100 %. (A release carries at most 39.2 J; the kick map reaches several hundred joules.)
+- Test of "a release is a kick half a lap later": closest approach of each released motion to both rods hanging straight (96 s).
+  Below 9.8 J: 77 % pass within 0.01 rad (median 0.0033 rad); 9.8–29.4 J: 11 % (median 0.095 rad); 29.4–39.2 J: 1.7 % (median 0.30 rad).
+  So at low energy almost every release nearly becomes a kick; in the chaotic range almost none does.
+- The closest-approach map shows a dark X through the centre: releases that pass exactly through hanging straight.
+- Algebra (fact): the motion has two time reversals, R₁: (θ, p, t) → (−θ, p, −t), whose fixed set θ = 0 is the plane of kicks, and
+  R₀: (θ, p, t) → (θ, −p, −t), whose fixed set p = 0 is the plane of releases. A motion that meets both planes is symmetric under both,
+  and so periodic: if it is at rest at t₀ and hanging straight at t₁, it repeats with period 4|t₁ − t₀|. The X is the set of releases on such
+  periodic motions; on the kick map they are curves too. The two eyes are the two mirror planes of the same dynamics, and the periodic
+  motions are where they are joined.
