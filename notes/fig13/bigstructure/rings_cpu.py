@@ -14,6 +14,7 @@
 #           continued from their stored state at 300 units on to 3000 units (958 s). Continuing is bit-identical to a fresh start.
 #   python3 rings_cpu.py time            measure the speed on a few rings
 #   python3 rings_cpu.py A  OUTDIR dE nE nphi
+#   python3 rings_cpu.py W  OUTDIR E0 E1 nE phi0 phi1 nphi     a window of the stack (cell centres; phi in degrees), pass A
 #   python3 rings_cpu.py B  OUTDIR       (reads pass A from OUTDIR)
 import sys, os, json, math, time
 import numpy as np
@@ -100,11 +101,15 @@ if __name__ == '__main__':
     OUTD = sys.argv[2]; os.makedirs(OUTD, exist_ok=True); LOG = open(os.path.join(OUTD, 'progress.log'), 'a')
     def log(s):
         line = f'[{now()} Berlin] {s}'; print(line, flush=True); LOG.write(line + '\n'); LOG.flush()
-    if mode == 'A':
-        dE = float(sys.argv[3]); nE = int(sys.argv[4]); nphi = int(sys.argv[5])
-        E = dE * np.arange(nE); phi = 2 * np.pi * np.arange(nphi) / nphi; EE, PP = np.meshgrid(E, phi, indexing='ij')
+    if mode in ('A', 'W'):
+        if mode == 'A':
+            dE = float(sys.argv[3]); nE = int(sys.argv[4]); nphi = int(sys.argv[5]); E = dE * np.arange(nE); phi = 2 * np.pi * np.arange(nphi) / nphi
+        else:                                                      # a window of the stack: cell centres, E0 ... E1 (J) and phi0 ... phi1 (degrees)
+            E0, E1 = float(sys.argv[3]), float(sys.argv[4]); nE = int(sys.argv[5]); f0, f1 = float(sys.argv[6]), float(sys.argv[7]); nphi = int(sys.argv[8])
+            dE = (E1 - E0) / nE; E = E0 + (np.arange(nE) + .5) * dE; phi = np.radians(f0 + (np.arange(nphi) + .5) * (f1 - f0) / nphi)
+        EE, PP = np.meshgrid(E, phi, indexing='ij')
         p1, p2 = kicks(EE.ravel(), PP.ravel()); err = np.abs(Kenergy(p1, p2) - EE.ravel()); rel = err / np.maximum(EE.ravel(), 1)
-        log(f'pass A: {nE} rings x {nphi} angles, E 0 ... {E[-1]} J; check K(p) = E: largest |K - E| = {err.max():.3e} J, relative {rel.max():.3e}')
+        log(f'pass A: {nE} rings x {nphi} angles, E {E[0]} ... {E[-1]} J; check K(p) = E: largest |K - E| = {err.max():.3e} J, relative {rel.max():.3e}')
         assert rel.max() < 1e-12
         n = p1.size; order = np.random.default_rng(13).permutation(n)          # shuffled so every core gets a fair share of slow starts
         cpsU = [10, 30, 100, 300]; cps = np.array([nsteps(u) for u in cpsU], np.int64)
@@ -115,7 +120,7 @@ if __name__ == '__main__':
         np.save(os.path.join(OUTD, 'A_tsteps.npy'), TS); np.save(os.path.join(OUTD, 'A_gapmax.npy'), GM)
         np.save(os.path.join(OUTD, 'A_state.npy'), Q.reshape(nE, nphi, 8)); np.save(os.path.join(OUTD, 'A_gx.npy'), GX.reshape(nE, nphi))
         np.save(os.path.join(OUTD, 'E.npy'), E); np.save(os.path.join(OUTD, 'phi.npy'), phi)
-        meta = dict(pass_='A', nE=nE, nphi=nphi, dE_J=dE, E_max_J=float(E[-1]), step_s=STEP, watch_units=300, watch_steps=int(cps[-1]),
+        meta = dict(pass_='A', periodic_phi=(mode == 'A'), nE=nE, nphi=nphi, dE_J=dE, E_min_J=float(E[0]), phi_deg=[float(np.degrees(phi[0])), float(np.degrees(phi[-1]))], E_max_J=float(E[-1]), step_s=STEP, watch_units=300, watch_steps=int(cps[-1]),
                     watch_s=float(cps[-1] * STEP), thresholds=THR.tolist(), checkpoints_units=cpsU, checkpoints_steps=cps.tolist(),
                     check_K_equals_E_max_abs_J=float(err.max()), check_K_equals_E_max_rel=float(rel.max()), run_s=secs, end_berlin=now(),
                     parted_share_gap01=float((TS[..., 1] >= 0).mean()), physics=dict(m=m, l=l, g=g, A=A, B=B, C=C, U1=U1, U2=U2, twin_dtheta1=DTH),
@@ -125,10 +130,11 @@ if __name__ == '__main__':
         TS = np.load(os.path.join(OUTD, 'A_tsteps.npy')); Q = np.load(os.path.join(OUTD, 'A_state.npy')); GXa = np.load(os.path.join(OUTD, 'A_gx.npy'))
         nE, nphi = TS.shape[:2]; parted = TS[..., 1] >= 0; R = 8
         near = np.zeros_like(parted)                                             # a parted start within 8 grid points, phi periodic
-        pad = np.zeros((nE + 2 * R, nphi), bool); pad[R:R + nE] = parted
+        per = json.load(open(os.path.join(OUTD, 'A.json'))).get('periodic_phi', True)       # a window is not periodic in phi: pad it instead of wrapping
+        pad = np.zeros((nE + 2 * R, nphi + 2 * R), bool); pad[R:R + nE, R:R + nphi] = parted
+        if per: pad[R:R + nE, :R] = parted[:, -R:]; pad[R:R + nE, R + nphi:] = parted[:, :R]
         for di in range(-R, R + 1):
-            rows = pad[R + di:R + di + nE]
-            for dj in range(-R, R + 1): near |= np.roll(rows, dj, axis=1)
+            for dj in range(-R, R + 1): near |= pad[R + di:R + di + nE, R + dj:R + dj + nphi]
         sel = (~parted) & near; idx = np.flatnonzero(sel.ravel()); n = idx.size
         k0 = nsteps(300); k1 = nsteps(3000); cpsU = [1000, 3000]; cps = np.array([nsteps(u) for u in cpsU], np.int64)
         log(f'pass B: {n} starts not parted at 300 units with a parted start within {R} grid points (of {(~parted).sum()} not parted); to 3000 units')

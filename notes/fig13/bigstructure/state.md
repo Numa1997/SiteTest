@@ -49,6 +49,9 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 - 05:05 Messaged the mother session (session_01DGmqim5wwj4D1hdtFbGUn1) with the R2 indexes, the r1 launch and an offer to compute border windows.
 
 ## Running
+- Zoom 1 on this container's CPU, started 05:06:50 Berlin (Numa: "show me the fractal pattern already, I still don't see it zoomed in enough"):
+  `rings_cpu.py W zoom1 85 135 400 38 58 640`, then `B`; scratchpad `zoom1/`. When pass A ends (about 05:30): paint at 95.8 s and show Numa;
+  when pass B ends: repaint at 958 s, R2, gallery, RUNS row. Then choose zoom 2 (8× deeper) on the most mixed block.
 - r1 on Kaggle (see above). Poll `kernels.KernelsApiService/GetKernelSessionStatus` (curl to api.kaggle.com, as `tools/fig13/sweep_post.py` does) every few minutes;
   when complete: download, check, store in R2 (`runs/kaggle/r1/`), paint, gallery, RUNS row.
 
