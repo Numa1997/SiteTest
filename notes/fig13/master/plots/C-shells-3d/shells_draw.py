@@ -366,10 +366,10 @@ ax.set_xlabel('time t (s)'); ax.set_ylabel('energy error |E(t) − E(0)| (J), sa
 ax.axhline(1e-6, color='#c8ccd6', lw=.8, ls=':'); ax.text(3, 1.3e-6, '1e-6 J', color='#c8ccd6', fontsize=12)
 ax.legend(loc='lower right', ncol=2, fontsize=12.5)
 ax.grid(True, which='major')
-fig.suptitle('Energy drift of the 8 panel motions: fourth-order Runge-Kutta, step 1/2400 s, 300 s', y=.97, **TITLE)
-fig.text(.06, .925, 'Downward spikes: the error changes sign and passes through zero. The chaotic motions (15 J kick, 25 and 35 J) drift more than the regular ones;\n'
+fig.suptitle('Energy drift of the 8 panel motions: fourth-order Runge-Kutta, step 1/2400 s, 300 s', y=.985, **TITLE)
+fig.text(.06, .912, 'Downward spikes: the error changes sign and passes through zero. The chaotic motions (15 J kick, 25 and 35 J) drift more than the regular ones;\n'
          'every one stays below 1.5e-7 J in 300 s, under 5e-9 of its energy E. Solid = kick, dashed = release.', va='top', **NOTE)
-fig.subplots_adjust(left=.07, right=.98, top=.85, bottom=.09)
+fig.subplots_adjust(left=.07, right=.98, top=.835, bottom=.09)
 save(fig, 'C11_energy_drift.png')
 
 # =============== C12: the classification, every orbit ===============
@@ -459,7 +459,7 @@ save(fig, 'C14_angles_in_time.png')
 
 # =============== C15: the regular island on the kick line at 25 J ===============
 fig = plt.figure(figsize=(24, 12))
-a0 = fig.add_axes([0.05, 0.42, 0.3, 0.45]); a1 = fig.add_axes([0.5, 0.16, 0.45, 0.71])
+a0 = fig.add_axes([0.05, 0.42, 0.3, 0.45]); a1 = fig.add_axes([0.5, 0.19, 0.45, 0.68])
 BOX = (-1.0, 1.0, 1.9, 3.3)
 for ax in (a0, a1):
     ax.fill_between(g, -e, e, color='#1b1f29', zorder=0); ax.plot(g, e, color=DOME_C, lw=1.2); ax.plot(g, -e, color=DOME_C, lw=1.2)
@@ -484,7 +484,9 @@ fig.legend(handles=hs + [Line2D([], [], ls='', marker='o', ms=6, color='#8a90a0'
                          Line2D([], [], color=KICK_C, ls=':', label='kick line θ₂ = 0: every 25 J kick with ω₁ < 0')],
            loc='lower left', bbox_to_anchor=(0.01, 0.02), fontsize=11.5, ncol=1, title='kicks of 25 J (θ₁ = θ₂ = 0) with spin/fold angle φ', title_fontsize=12.5)
 fig.suptitle('A regular island crosses the kick line at 25 J: kicks inside it trace nested closed curves', y=.975, **TITLE)
-fig.text(.5, .015, 'The yellow and blue curves coincide: one closed curve crosses the kick line twice, so two kicks lie on it.\nThe red curve (p₂ = 2.15) is the outermost and runs past the zoom box. The magenta kick (p₂ = 2.70) lies outside the island and its dots scatter.', fontsize=12.5, color='#b8bcc8')
+fig.text(.43, .012, 'The yellow and blue curves coincide (blue dots lie a median 0.006 from the yellow ones): one closed curve\n'
+         'crosses the kick line twice, so two kicks lie on it. The red curve (p₂ = 2.15) is the outermost; it crosses the\n'
+         'kick line again at p₂ = 2.65 and runs past the zoom box. The magenta kick (p₂ = 2.70) lies outside the island and its dots scatter.', fontsize=12.5, color='#b8bcc8')
 save(fig, 'C15_island_on_kick_line_E25.png')
 
 # =============== C16: every 25 J kick, by its spin/fold angle ===============

@@ -72,7 +72,7 @@ for a in range(9): ax[1].plot(G, CS[a], 'o-', color=line_cols[a], lw=2, ms=6, la
 for b in range(9): ax[2].plot(G, CS[:, b], 'o-', color=line_cols[b], lw=2, ms=6, label=f'λ = {lab[b]}')
 for x, kn, oth in ((ax[1], 'length ratio λ = l₂ / l₁', 'one line per mass ratio μ'), (ax[2], 'mass ratio μ = m₂ / m₁', 'one line per length ratio λ')):
     x.set_xscale('log', base=2); x.set_xticks(G); x.set_xticklabels(lab); x.set_xlabel(kn); x.set_ylabel('chaotic share (%)'); x.grid(color=GRID, lw=.6)
-    x.axvline(1, color='#7fd8ff', lw=1, ls=':'); x.set_title(f'Chaotic share against {kn.split(" =")[0]}, {oth}', pad=12); x.legend(ncol=3, loc='lower center')
+    x.axvline(1, color='#7fd8ff', lw=1, ls=':'); x.text(.96, CS.max() * 1.02, 'ratio 1\n(equal rods)', color='#7fd8ff', fontsize=12.5, ha='right', va='top'); x.set_title(f'Chaotic share against {kn.split(" =")[0]}, {oth}', pad=12); x.legend(ncol=3, loc='lower center')
     x.set_ylim(0, CS.max() * 1.1)
 fig.text(.5, .005, 'Each map\'s window is X within ±7.11·√E_top across (spin) and Y within ±4·√E_top up (fold), the same in units of E_top for '
          'all 81 shapes, so the shares compare like with like. Blue frame: equal rods. Watch 20.87 √(l₁/g); a pixel counts when its v = log(1000 d)/log 1000 exceeds 0.5.',
@@ -155,21 +155,23 @@ fig.tight_layout(); fig.savefig(f'{out}/F2_streak_angle.png', dpi=100); plt.clos
 
 # ---------- 3. mean v on spin, streak and fold, energies 0.3 .. 3 E_top ----------
 eb = (E >= .3) & (E <= 3)
-bands = (('pure spin |u| ≤ 0.1', np.abs(U) <= .1, 'spin'), ('on the streak ||u| − 1| ≤ 0.05', np.abs(np.abs(U) - 1) <= .05, 'streak'),
-         ('pure fold |u| > 1.9', np.abs(U) > 1.9, 'fold'))
+TOL = 1e-9                                                                                         # float edges of U = linspace(-2, 2, 241): keep each band symmetric in u
+bands = (('pure spin |u| ≤ 0.1', np.abs(U) <= .1 + TOL, 'spin'), ('on the streak ||u| − 1| ≤ 0.05', np.abs(np.abs(U) - 1) <= .05 + TOL, 'streak'),
+         ('pure fold |u| > 1.9', np.abs(U) > 1.9 + TOL, 'fold'))
 BV = {}
 for t, k, n in bands:
     sub = S[:, :, k][:, :, :, eb]; res[f'nan_share_{n}'] = float(np.isnan(sub).mean()); BV[n] = np.nanmean(sub, (2, 3))
     res[f'mean_v_{n}'] = dict(min=float(BV[n].min()), max=float(BV[n].max()), equal_rods=float(BV[n][EQ, EQ]), anova=anova(BV[n]),
-                              u_rows=int(k.sum()), e_steps=int(eb.sum()))
+                              u_rows=int(k.sum()), u_values=[round(float(q), 4) for q in U[k]], e_steps=int(eb.sum()))
 fig, ax = plt.subplots(1, 3, figsize=(30, 9.6))
 for x, (t, k, n) in zip(ax, bands):
-    h = x.imshow(BV[n], origin='lower', cmap=wine, vmin=0, vmax=1); grid_axes(x, f'Mean v {t}'); cell_text(x, BV[n], lambda q: f'{q:.2f}', .6)
+    h = x.imshow(BV[n], origin='lower', cmap=wine, vmin=0, vmax=1); grid_axes(x, f'Mean v, {t} ({int(k.sum())} rows of u)'); cell_text(x, BV[n], lambda q: f'{q:.2f}', .6)
 cb = fig.colorbar(h, cax=fig.add_axes([.935, .2, .01, .66])); cb.set_label('mean map value v (0 calm, 1 twins parted)')
 fig.text(.45, .015, 'Each cell: v of the rescaled map averaged over the direction band named in the title and over energies 0.3 to 3 E_top '
          f'(E_top = 2U₁ + 2U₂, both rods can stand up; {int(eb.sum())} log-spaced energy steps). '
          'Direction u: 0 spin axis, ±1 streak angle α, ±2 fold axis. Blue frame: equal rods.', ha='center', va='bottom', fontsize=12.5, color='#cbb8ad')
-fig.subplots_adjust(left=.045, right=.915, bottom=.14, top=.93, wspace=.3); fig.savefig(f'{out}/F3_spin_streak_fold.png', dpi=100); plt.close(fig)
+fig.suptitle('Chaos by kick direction: mean map value v at 0.3 to 3 E_top along spin, streak and fold, for each of the 81 shapes', fontsize=19, y=.985)
+fig.subplots_adjust(left=.045, right=.915, bottom=.14, top=.88, wspace=.3); fig.savefig(f'{out}/F3_spin_streak_fold.png', dpi=100); plt.close(fig)
 res['streak_minus_fold'] = dict(min=float((BV['streak'] - BV['fold']).min()), max=float((BV['streak'] - BV['fold']).max()))
 
 # ---------- 4. thumbnails of the 81 raw maps: whole window, whole window with guides, and the centre enlarged with guides ----------
@@ -184,14 +186,14 @@ for variant in ('plain', 'guides', 'zoom'):
             x.imshow(ZOOM[(a, b)] if zoom else THUMB[(a, b)], cmap=wine, vmin=0, vmax=1, extent=(-xh, xh, -yh, yh), interpolation='nearest')
             if guides:
                 al = math.radians(AL[a, b]); r0 = 1.35 if zoom else 1.6
-                x.add_patch(Circle((0, 0), 1, fill=False, ec='#9ee6a0', lw=1.1, alpha=.9))
+                x.add_patch(Circle((0, 0), 1, fill=False, ec='#9ee6a0', lw=1.4, alpha=.95))
                 if zoom:
-                    x.add_patch(Circle((0, 0), math.sqrt(2 * m['U2'] / Et), fill=False, ec='#ffd166', lw=1, ls=':'))
-                    x.add_patch(Circle((0, 0), math.sqrt(2 * m['U1'] / Et), fill=False, ec='#c39bff', lw=1, ls=':'))
+                    x.add_patch(Circle((0, 0), math.sqrt(2 * m['U2'] / Et), fill=False, ec='#ffd166', lw=1.8, ls=(0, (1.5, 1.5))))
+                    x.add_patch(Circle((0, 0), math.sqrt(2 * m['U1'] / Et), fill=False, ec='#c39bff', lw=1.8, ls=(0, (1.5, 1.5))))
                 for sg in (1, -1):               # streak directions, drawn only outside the centre so they do not hide it
                     for rr in ((r0, 9), (-9, -r0)):
                         x.plot([rr[0] * math.cos(al), rr[1] * math.cos(al)], [sg * rr[0] * math.sin(al), sg * rr[1] * math.sin(al)],
-                               color='#7fd8ff', lw=.8, ls=(0, (3, 3)), alpha=.75)
+                               color='#7fd8ff', lw=1.4, ls=(0, (3, 2)), alpha=1)
                 x.set_xlim(-xh, xh); x.set_ylim(-yh, yh)
             if (a, b) == (EQ, EQ):
                 for sp in x.spines.values(): sp.set_edgecolor('#7fd8ff'); sp.set_linewidth(4)
@@ -232,6 +234,7 @@ for kk, lb, c in parts:
     w = np.array([s[kk] for s in SH]) * 100; ax.barh(y, w, left=left, color=c, label=lb, height=.62)
     for yy, ll, ww in zip(y, left, w):
         if ww > 4: ax.text(ll + ww / 2, yy, f'{ww:.0f} %', ha='center', va='center', color='#140d10', fontsize=13, weight='bold')
+        else: ax.text(ll + ww / 2, yy + .42, f'{ww:.1f} %', ha='center', va='center', color=c, fontsize=12, weight='bold')
     left += w
 ax.set_yticks(y); ax.set_yticklabels([n for n, _ in Q]); ax.set_xlim(0, 100); ax.set_xlabel('share of the spread across the 81 shapes (% of the sum of squares)')
 ax.set_title('Which knob controls what: the spread of each quantity over the 9 × 9 shapes, split between μ, λ and the two together', pad=12)
@@ -248,10 +251,13 @@ for r, (t, k, n) in enumerate(bands[1:]):
             prof = np.convolve(np.pad(np.nanmean(S[a, b][k], 0), SM // 2, mode='edge'), np.ones(SM) / SM, 'valid')                 # running mean over SM energy steps
             x.semilogx(E, prof, color=line_cols[i], lw=3.6 if i == EQ else 1.7, label=(f'λ = {lab[i]}' if c == 0 else f'μ = {lab[i]}') + (' (equal rods)' if i == EQ else ''),
                        zorder=5 if i == EQ else 3)
+            if r == 0:                                                                                   # switch-on: first energy where the curve exceeds v = 0.1
+                on = E[np.argmax(prof > .1)]; x.plot([on], [.1], 'o', color=line_cols[i], ms=8, mec='#ffffff', mew=.8, zorder=6)
+                res.setdefault('streak_switch_on_v0p1', {})[f'mu={lab[a]},lam={lab[b]}'] = dict(E_on=float(on), twoU2=2 * m['U2'] / Et, twoU1=2 * m['U1'] / Et)
             x.plot([2 * m['U2'] / Et], [1.02], 'v', color=line_cols[i], ms=9, clip_on=False)
             x.plot([2 * m['U1'] / Et], [-.02], '^', color=line_cols[i], ms=9, clip_on=False)
         x.axvline(1, color='#9ee6a0', lw=1.2, ls='--'); x.text(1.05, .93, 'E_top', color='#9ee6a0', fontsize=13)
-        x.axvspan(.3, 3, color='#ffffff', alpha=.05)
+        x.axvspan(.3, 3, color='#ffffff', alpha=.05); x.text(.31, .975, 'band of F3 (0.3–3 E_top)', color='#cbb8ad', fontsize=12, va='top')
         x.grid(color=GRID, lw=.6); x.set_ylim(-.04, 1.04); x.set_xlim(E[0], E[-1])
         x.set_xticks([.03, .1, .3, 1, 3, 10]); x.set_xticklabels(['0.03', '0.1', '0.3', '1', '3', '10'])
         x.set_title(f'{t}: ' + ('length ratio λ varies, μ = 1' if c == 0 else 'mass ratio μ varies, λ = 1'), pad=12)
@@ -259,7 +265,7 @@ for r, (t, k, n) in enumerate(bands[1:]):
         if c == 0: x.set_ylabel('mean v across the direction band')
         if r == 0: x.legend(ncol=3, loc='center left', fontsize=12)
 fig.text(.5, .005, 'Triangles in each curve\'s colour: ▼ at the top edge, energy for the lower rod to go over the top (2U₂ / E_top); '
-         '▲ at the bottom edge, the upper rod (2U₁ / E_top).\nShaded: the 0.3 to 3 E_top band averaged in F3. '
+         '▲ at the bottom edge, the upper rod (2U₁ / E_top). Dots (top row): where each curve first exceeds v = 0.1 (switch-on).\nShaded: the 0.3 to 3 E_top band averaged in F3. '
          f'Each curve: v averaged over the direction band, then a running mean over {SM} energy steps (a factor {(E[1] / E[0]) ** SM:.2f} in energy).',
          ha='center', va='bottom', fontsize=13, color='#cbb8ad')
 fig.tight_layout(rect=(0, .055, 1, 1)); fig.savefig(f'{out}/F6_energy_profiles.png', dpi=100); plt.close(fig)
