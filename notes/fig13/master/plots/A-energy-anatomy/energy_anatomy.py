@@ -111,7 +111,7 @@ res['A1_readback_identical'] = bool(np.array_equal(img[inwin], ws.colour(T[jj[in
 res['A1_out_of_window_share'] = float(1 - inwin.mean())
 
 fig = plt.figure(figsize=(24, 13.5), dpi=100)
-ax = fig.add_axes([0.06, 0.09, 0.80, 0.74]); cax = fig.add_axes([0.885, 0.09, 0.018, 0.74])
+ax = fig.add_axes([0.06, 0.12, 0.80, 0.71]); cax = fig.add_axes([0.885, 0.12, 0.018, 0.71])
 ax.imshow(img.astype(np.uint8), extent=[-180, 180, np.log10(KMIN), np.log10(KMAX)], aspect='auto', interpolation='nearest', origin='upper')
 yt = [0.1, 0.3, 1, 3, 10, 30, 100, 300]
 ax.set_yticks(np.log10(yt)); ax.set_yticklabels([f'{v:g}' for v in yt])
@@ -127,8 +127,8 @@ watch_colorbar(fig, cax, 'parting time t* of the twin (s), fixed Fig. 13 scale; 
 fig.text(0.06, 0.955, 'The blue eye unrolled: every kick placed by its energy and its direction', **TITLE)
 fig.text(0.06, 0.915, 'Each pixel looks up the nearest stored kick of the 3840 × 2160 eye window (p1 ±14.4, p2 ±8.1 kg m²/s); colour = its stored t* at a 95.83 s watch. '
          'Grey = outside the window.', **NOTE)
-fig.text(0.06, 0.012, 'Below about 1 J one stored kick fills many pixels (blocky); above about 100 J one pixel skips stored kicks (nearest sample). Kicks φ and φ+180° are mirror images.\n'
-         f'Columns that end at the grey end at the edge of the stored window, not in the data: the ±60° rays leave the window at {K_EXIT60:.0f} J (+60°) and {K_EXIT120:.0f} J (−60°).', **NOTE)
+fig.text(0.06, 0.010, 'Below about 1 J one stored kick fills many pixels (blocky); above about 100 J one pixel skips stored kicks (nearest sample). Kicks φ and φ+180° are mirror images.\n'
+         f'Columns that end at the grey end at the edge of the stored window, not in the data: the ±60° rays leave the window at {K_EXIT60:.0f} J (+60°) and {K_EXIT120:.0f} J (−60°).', va='bottom', **NOTE)
 fig.savefig(os.path.join(OUT, 'A1_eye_on_energy_direction.png')); plt.close(fig)
 
 # ======================= A1b: share parted on (phi, log K), bin averages over all stored kicks =======================
@@ -138,7 +138,7 @@ cnt, _, _ = np.histogram2d(Kf, PHf, bins=[kb, pb])
 par, _, _ = np.histogram2d(Kf[PRf], PHf[PRf], bins=[kb, pb])
 with np.errstate(invalid='ignore', divide='ignore'): sh2 = np.where(cnt >= 20, par / cnt, np.nan)
 fig = plt.figure(figsize=(24, 13.5), dpi=100)
-ax = fig.add_axes([0.06, 0.09, 0.80, 0.74]); cax = fig.add_axes([0.885, 0.09, 0.018, 0.74])
+ax = fig.add_axes([0.06, 0.09, 0.80, 0.70]); cax = fig.add_axes([0.885, 0.09, 0.018, 0.70])
 cm = plt.get_cmap('magma').copy(); cm.set_bad('#3a3a3a')
 im = ax.pcolormesh(pb, np.log10(kb), sh2 * 100, cmap=cm, vmin=0, vmax=100, shading='flat')
 # expected stored kicks per (1 deg x log bin) cell: area of the cell in (p1, p2) / pixel area; grey below K_GREY (< 20 kicks)
@@ -201,7 +201,11 @@ for tw, c, lw, lab in ((3.0, '#3d5a99', 1.4, 'within 3 s'), (10.0, '#4f86c6', 1.
 a1.set_xscale('log'); a1.set_ylim(-2, 102); a1.set_ylabel('share of kicks whose twin\nhas parted (%)'); a1.grid(True, which='both', alpha=0.5)
 part = good & (cov < 0.995)
 if part.any(): a1.axvspan(K_FULL, KMAX, color='#555b68', alpha=0.25, lw=0)
-a1.text(math.sqrt(K_FULL * KMAX), 50, f'above {K_FULL:.1f} J the\nwindow holds only\npart of each circle', ha='center', va='center', fontsize=12.5, color='#cfd3dc')
+a1.text(math.sqrt(K_FULL * KMAX), 58, f'above {K_FULL:.1f} J the\nwindow holds only\npart of each circle;\nthe +60° and −60°\nrays leave it at\n{K_EXIT60:.0f} J and {K_EXIT120:.0f} J', ha='center', va='center', fontsize=12.5, color='#cfd3dc')
+for a_ in (a1, a2):
+    for kx in (K_EXIT60, K_EXIT120): a_.axvline(kx, color='#00e5ff', lw=1.2, ls=':')
+a1.text(K_EXIT60 * 0.97, 96, '+60° leaves', color='#00e5ff', fontsize=11.5, ha='right', va='top', rotation=90)
+a1.text(K_EXIT120 * 1.03, 96, '−60° leaves', color='#00e5ff', fontsize=11.5, ha='left', va='top', rotation=90)
 a2.fill_between(kc, q10, q90, color='#7ab8e6', alpha=0.22, lw=0, label='10–90 % of parted kicks')
 a2.fill_between(kc, q25, q75, color='#7ab8e6', alpha=0.45, lw=0, label='25–75 %')
 a2.plot(kc, med, color='#ffffff', lw=2.6, label='median t* of parted kicks')
@@ -251,7 +255,7 @@ for a, (lo, hi, lab, c) in zip(axs, BANDS):
     else: plt.setp(a.get_xticklabels(), visible=False)
 fig.text(0.075, 0.96, 'Which directions part first: share parted within 95.83 s, by direction, in four energy bands', **TITLE)
 fig.text(0.075, 0.915, f'Bands cut at the over-the-top energies of the rods. The top band stops at {K_FULL:.1f} J, the largest energy whose whole circle of directions lies in the eye window,\n'
-         'so every direction is counted equally. The y-scale of the lowest band differs from the others.', **NOTE)
+         'so every direction is counted equally. The top panel (below 9.8 J) has its own y-scale, 0–40 %; the other three run 0–100 %.', **NOTE)
 fig.savefig(os.path.join(OUT, 'A3_share_vs_direction_by_band.png')); plt.close(fig)
 
 # ======================= A4: where the streaks sit, energy by energy =======================
