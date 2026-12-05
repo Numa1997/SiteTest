@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-766 items in 44 indexes.
+776 items in 45 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -450,6 +450,21 @@ Film 'One pendulum, many shapes' (tools/fig13/gift/fractal-shapes.html, explaine
 - [fig13-one-pendulum-many-shapes.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-shapes/fig13-one-pendulum-many-shapes.mp4) · 46.19 MB
 - [sheet_1.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-shapes/sheet_1.jpg) · 0.25 MB
 - [sheet_2.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/film-shapes/sheet_2.jpg) · 0.31 MB
+
+## runs/r2/kaggle-r1-3d.json (10)
+
+3-D views of Kaggle run r1 on the warm house scale (5 Dec 2026, notes/fig13/bigstructure/tree_pyvista.py and plotly_rings.py): the flipped kick bowl 0-200 J (all 4.1 million starts) and 0-600 J (0.5 J rings), side, low, high and upright views; a 24 s turntable with an eased camera; an interactive Plotly page (0-200 J, every 5th ring and 2nd angle). Watched to 958 s by the tail method.
+
+- [pictures/3d-0-200J/tree_flipped_turntable_r1.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_flipped_turntable_r1.mp4) · 16.47 MB
+- [pictures/3d-0-200J/tree_interactive_r1.html](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_interactive_r1.html) · 34.38 MB
+- [pictures/3d-0-200J/tree_pv_flipped_high.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_flipped_high.png) · 0.68 MB
+- [pictures/3d-0-200J/tree_pv_flipped_low.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_flipped_low.png) · 0.39 MB
+- [pictures/3d-0-200J/tree_pv_flipped_side.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_flipped_side.png) · 0.54 MB
+- [pictures/3d-0-200J/tree_pv_upright_side.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_upright_side.png) · 0.40 MB
+- [pictures/3d-0-600J/tree_pv_flipped_high.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_flipped_high.png) · 0.40 MB
+- [pictures/3d-0-600J/tree_pv_flipped_low.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_flipped_low.png) · 0.18 MB
+- [pictures/3d-0-600J/tree_pv_flipped_side.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_flipped_side.png) · 0.22 MB
+- [pictures/3d-0-600J/tree_pv_upright_side.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_upright_side.png) · 0.16 MB
 
 ## runs/r2/kaggle-r1-pictures.json (3)
 

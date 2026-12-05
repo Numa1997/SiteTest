@@ -66,6 +66,8 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   share against energy to 600 J (`runs/r2/kaggle-r1-pictures.json`); sent to Numa. Share at 958 s: 8.4 % at 200 J, 5.1 % at 400 J, 4.3 % at 600 J.
 - 05:45 Told the mother session Numa's reporting chain (me -> mother -> organiser session "Fig. 13 page: organise and present everything, lose nothing").
 
+- 12:40 3-D views of r1 (0–200 J full, 0–600 J), interactive page, eased 24 s turntable; sent to Numa; stored in R2 (`runs/r2/kaggle-r1-3d.json`).
+
 ## Running
 - z1 on Kaggle (`fig-13-fractal-tail` v6), started 12:17 Berlin.
 - Zoom 1 on this container's CPU, started 05:06:50 Berlin (Numa: "show me the fractal pattern already, I still don't see it zoomed in enough"):
