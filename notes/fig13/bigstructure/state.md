@@ -213,6 +213,21 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
   * Film render v3: zoom-in good, but the loop left the screen during the zoom-out (pan not tied to zoom). Fixed (window centre moves by
     (1 − 1/z)/(1 − 1/Z)); render v4 submitted.
 
+- 6 Dec 16:55 Berlin, adversarial check of control v3 (workflow wf_66c1b647-439, 3 skeptics; journal in the session's workflows dir):
+  * SURVIVES: capture and hold. All 35 held entry states re-run for 4000 s stay 100 % in B's region; 3 edge ones for 20 000 s too; their
+    16–20 k dots lie on closed curves (nearest-neighbour slope 0.97–1.00, the outer B torus 0.97, an area 0.50), 0.001–0.0045 from B torus dots.
+    25 of 35 land on the outermost stored torus (thin margin). Without the entry kick none stays (λ 1.03–1.27 /s).
+  * CORRECTION (I told Numa wrong): on island B the lower rod does NOT swing. It spins BACKWARDS (~2.6 turns/s, ω₂ < 0 always), phase-locked so
+    its strobe angle stays in |θ₂| < 2.34. The transfer reverses the lower rod's spin. A: forward spin; B: backward spin.
+  * WITHDRAWN: "median 7.00 vs direct 9.51, ratio 0.74, the sea carries it for free". (a) From the calm state there is NO one-kick route to B
+    at all (exit |θ₂| ≥ 3.06, B dots |θ₂| ≤ 2.335); the 9.51 is from another A orbit at the island's edge. (b) Counting failed tries, impulse per
+    success is 44.3 over all 336 tries (4.66× the 9.51), and 10.71 (1.13×) using only the two exit kicks that work (−2.7: 25/40 held, +1.3: 10/16).
+    (c) exit kick is ~89 % of the cost; energy keeping makes the p₁ part dominate (d_max limits only the p₂ step; entry |Δp| 0.41–2.52).
+    (d) time per success 2500–3350 s with the working kicks.
+  * Code defects (to fix in v4): `follow()` never wraps angles, so the twin λ is rounding-dominated (calm orbit 0.0022/0.0346/0.557 /s at
+    d0 1e-6/1e-8/1e-10 over 2400 s) — "λ < 0.05" is not a valid regularity test beyond ~600 s; `run_to_crossing` sets θ₁ = 0 without
+    restoring E (drift up to −0.097 J over long waits). Script comment "B: the lower rod swings" is wrong.
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1): NOT RUNNING. 15:38 UTC check: session status {}, log empty, GPU time_reserved 0 s (quota 39 740 of
   108 000 s used, refresh 12 Dec), so it never started. Not resubmitted: asked Numa (GPU hours). No further timed check scheduled.
