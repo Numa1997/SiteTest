@@ -100,9 +100,9 @@ const wrapA = a => a - 2 * Math.PI * Math.floor((a + Math.PI) / (2 * Math.PI));
 const secBase = (t2, p2) => [SX0 + (SX1 - SX0) * (wrapA(t2 - SHIFT) + Math.PI) / (2 * Math.PI), SY1 - (SY1 - SY0) * (p2 + PMAX) / (2 * PMAX)];
 const secXY = (t2, p2) => {
     const b = secBase(t2, p2); if (VIEW.z === 1) return b;
-    const c = secBase(VIEW.t2, VIEW.p2), w = (VIEW.z - 1) / (VIEW.Z - 1), Xc = (SX0 + SX1) / 2, Yc = (SY0 + SY1) / 2;
+    const c = secBase(VIEW.t2, VIEW.p2), w = (1 - 1 / VIEW.z) / (1 - 1 / VIEW.Z), Xc = (SX0 + SX1) / 2, Yc = (SY0 + SY1) / 2;
     const fx = Xc + (c[0] - Xc) * w, fy = Yc + (c[1] - Yc) * w;
-    return [Xc + VIEW.z * (b[0] - fx), Yc + VIEW.z * (b[1] - fy)];            // z = 1: b itself; z = Z: the zoom point lands on the box centre
+    return [Xc + VIEW.z * (b[0] - fx), Yc + VIEW.z * (b[1] - fy)];            // z = 1: b itself; z = Z: the zoom point on the box centre; between, it moves there monotonically ((1 - z/Z)/(1 - 1/Z) of its offset)
 };
 function sectionFrame(g, a) {
     if (a <= 0.01) return; g.save(); g.globalAlpha = a; box(g, SX0, SY0, SX1 - SX0, SY1 - SY0, 1);
