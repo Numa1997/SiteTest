@@ -147,7 +147,7 @@ function torusPath(g, nm, t, a, col, lw, tmax) {
 
 // ------------------------------------------------------------------ strips for the swing (scene 10)
 function swingStrips(g, f, a) {
-    if (a <= 0.01) return; const t = 60 * clamp((sec('swing', f) - 1.5) / 14, 0, 1), x0 = 90, x1 = 990; g.save(); g.globalAlpha = a;
+    const t = 60 * clamp((sec('swing', f) - 1.5) / 14, 0, 1), x0 = 90, x1 = 990; if (a <= 0.01) return t; g.save(); g.globalAlpha = a;
     const X = tt => x0 + (x1 - x0) * tt / 60;
     // K along each path, on an asinh scale
     const ky0 = 70, ky1 = 450, KY = K => (ky0 + ky1) / 2 - (ky1 - ky0) / 2 * Math.asinh(K / 0.05) / Math.asinh(25 / 0.05);
