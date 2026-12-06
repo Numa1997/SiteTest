@@ -205,6 +205,14 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
     page); readouts shortened (two were cut at the right edge). Render v3 submitted 15:14 UTC with stills inside the zoom.
   * Local headless rendering was refused by the auto-mode classifier; renders go to Kaggle (Numa's rule anyway).
 
+- 6 Dec 16:45 Berlin:
+  * `fig-13-control` v3 (820 s, Kaggle CPU): 336 tries, 81 left A, 35 reached B, 35 held (λ < 0.067/s and > 99 % of dots in B's region for
+    600 s); 0 of the 35 stayed without the entry kick (no-kick λ ≈ 1.1/s). Median total |Δp| 7.00 (min 5.85) vs direct jump 9.51; median wait
+    1336 s, fastest 74 s. Stored: `runs/r2/control-40J.json` (R2 data/fig13/fractal-time/2026-12-06/control-v3/). NOT yet told to Numa:
+    adversarial check running (workflow wf_66c1b647-439: code, stickiness, cost fairness).
+  * Film render v3: zoom-in good, but the loop left the screen during the zoom-out (pan not tied to zoom). Fixed (window centre moves by
+    (1 − 1/z)/(1 − 1/Z)); render v4 submitted.
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1, status empty at 15:14 UTC: queued?), `fig-13-control` v3, `fig-13-films-islands` v3 (Kaggle CPU).
   Collect, check, store in R2, report to Numa, the mother and the organiser.
