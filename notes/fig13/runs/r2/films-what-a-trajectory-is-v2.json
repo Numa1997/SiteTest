@@ -1,0 +1,31 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-06/films-what-a-trajectory-is-v2/",
+ "note": "Film v2 'What a trajectory is' (Kaggle fig-13-films-trajectory): readouts fit, theta2 wrapped; 23 of 23 checks pass",
+ "total_bytes": 32687274,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/films-what-a-trajectory-is-v2/fig13-what-a-trajectory-is.mp4",
+   "file": "fig13-what-a-trajectory-is.mp4",
+   "size": 32316353,
+   "sha256": "60cca5c0b7c77b2aa9a3ffab1cec4baa29bf8a56f35fe5b9080df2f23d207f67",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/films-what-a-trajectory-is-v2/fig13-what-a-trajectory-is.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/films-what-a-trajectory-is-v2/checks.json",
+   "file": "checks.json",
+   "size": 3312,
+   "sha256": "4854eedb0ba36f21a02ace449f7b134bf97030a41d1e582969f036884a8b27f0",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/films-what-a-trajectory-is-v2/checks.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/films-what-a-trajectory-is-v2/contact-sheet.jpg",
+   "file": "contact-sheet.jpg",
+   "size": 367609,
+   "sha256": "b88bb539adbe04b4db74374e6cee0b779778b7c3688b66c06140f984a76d4eb3",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/films-what-a-trajectory-is-v2/contact-sheet.jpg"
+  }
+ ]
+}

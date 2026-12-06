@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-851 items in 54 indexes.
+854 items in 56 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -540,6 +540,13 @@ Film 'What a trajectory is', version 1 (tools/fig13/gift/trajectory.html, 160 s,
 - [what-a-trajectory-is/v1/stills/f04350.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f04350.png) · 0.27 MB
 - [what-a-trajectory-is/v1/stills/f04750.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f04750.png) · 0.27 MB
 
+## runs/r2/films-what-a-trajectory-is-v2.json (2)
+
+Film v2 'What a trajectory is' (Kaggle fig-13-films-trajectory): readouts fit, theta2 wrapped; 23 of 23 checks pass
+
+- [contact-sheet.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/films-what-a-trajectory-is-v2/contact-sheet.jpg) · 0.37 MB
+- [fig13-what-a-trajectory-is.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/films-what-a-trajectory-is-v2/fig13-what-a-trajectory-is.mp4) · 32.32 MB
+
 ## runs/r2/kaggle-r1-3d.json (10)
 
 3-D views of Kaggle run r1 on the warm house scale (5 Dec 2026, notes/fig13/bigstructure/tree_pyvista.py and plotly_rings.py): the flipped kick bowl 0-200 J (all 4.1 million starts) and 0-600 J (0.5 J rings), side, low, high and upright views; a 24 s turntable with an eased camera; an interactive Plotly page (0-200 J, every 5th ring and 2nd angle). Watched to 958 s by the tail method.
@@ -1035,4 +1042,10 @@ Sweeps lam48 and mu48: 192 frames painted on the fixed scale (watch 31.9 s, colo
 - [mu48/mu48_kick_46.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_46.png) · 0.25 MB
 - [mu48/mu48_kick_47.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_47.png) · 0.25 MB
 - [mu48_kick_contact.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48_kick_contact.png) · 0.32 MB
+
+## runs/r2/z3-fractal-tests.json (1)
+
+Zoom 3 fractal tests with controls (fractal_tests.py): flip share along/across strands, cut dimension, four watches, synthetic controls
+
+- [z3_fractal_tests.png](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/z3-fractal-tests/z3_fractal_tests.png) · 0.20 MB
 
