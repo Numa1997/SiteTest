@@ -29,7 +29,9 @@ def shift_pairs(v, ang, k):
     return flip_fraction(v[:, ::-1], di, -dj)
 
 def alpha_fit(f, ks=KS):
-    ok = f > 0; x, y = np.log(ks[ok]), np.log(f[ok]); a, b = np.polyfit(x, y, 1)
+    ok = f > 0
+    if ok.sum() < 2: return float('nan'), []                 # no flips at all (a block that is all one verdict): no exponent
+    x, y = np.log(ks[ok]), np.log(f[ok]); a, b = np.polyfit(x, y, 1)
     return float(a), (np.diff(y) / np.diff(x)).tolist()
 
 def strand_angle(v):

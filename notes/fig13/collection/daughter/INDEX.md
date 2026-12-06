@@ -32,7 +32,7 @@ fixed dome, and what a trajectory is.
 | z1 | Kaggle `fig-13-fractal-tail` v6 | fingers left of the 60° trunk, E 85–135 J × φ 38–58°, 1200 × 1920 | fingers split into thinner fingers with pale late-parting fringes | `kaggle-z1.json` |
 | z2 | Kaggle v7 | most mixed block of z1, 1920 × 3072 | colour compressed (t* 21–585 s); the 8-point tail was too narrow, so some black may be unfollowed | `kaggle-z2.json` |
 | z3 | Kaggle v8 | right edge of the calm tree island, E 25–36 J × φ 88.5–97.5°, 1100 × 1800, every unparted start to 958 s | 54.5 % parted within 95.8 s, 47,491 more by 958 s; fractal test below | `kaggle-z3.json`, tests `z3-fractal-tests.json` |
-| z4 | Kaggle `fig-13-fractal-tail` v9/v10, **queued** (submitted 6 Dec 01:19 and 02:03 Berlin; not started by 02:05) | 10× finer than z3 in its most mixed block: E 32.155–33.254 J × φ 94.3525–95.252°, 1100 × 1800; every 10th row and column on a z3 start | due: does the flat slope of f(k) continue below one z3 pixel? | will be `kaggle-z4.json` (see section 7) |
+| z4 | Kaggle `fig-13-fractal-tail` v10 | 10× finer than z3 in its most mixed block: E 32.155–33.254 J × φ 94.3525–95.252°, 1100 × 1800, every unparted start to 958 s | z3's noise-like pixels resolve into straight stripes of many widths; same verdict as z3 on all 19,800 shared starts; f(k) of z3 and z4 join into one power law | `kaggle-z4.json` |
 | analysis | container, stored arrays only | `fractal_tests.py` on z3; `falloff_fit.py` on r1 shares | below | `z3-fractal-tests.json`; `notes/fig13/bigstructure/falloff_fit.json` |
 
 ## 4. Films (rendered on Kaggle CPU with Playwright, each with numeric checks, stills and an MP4; none judged by Numa, none on the site)
@@ -81,7 +81,8 @@ fixed dome, and what a trajectory is.
     (α = 0.71). The flat local slope rules both out.
   - The structure is not cleanly "Cantor × line": flips along the strands are only 2–3 times rarer than across, with the same exponent.
   - α ≈ 0.43 and the cut dimension D_cut ≈ 0.4 do not satisfy α = 1 − D_cut. That gap is unresolved.
-  - Verdict: D = 2 − α ≈ 1.55 ± 0.1, **suggested, not proven**. Handle: `z3-fractal-tests.json`; `RUNS.md` row z3.
+  - Verdict after z3 alone: D ≈ 1.55 ± 0.1, suggested, not proven. Handle: `z3-fractal-tests.json`.
+  - **z4 (6 Dec), the decisive test:** ten times finer in z3's most mixed block. The flip share f(k) of z3 and z4 lies on one power law: along φ α ≈ 0.47 from 0.1 to 30 z3 pixels (2.5 decades), along E α ≈ 0.40 until f saturates. So the border is fractal over at least 2.5 decades: **D = 2 − α ≈ 1.55 ± 0.05** (Fact: `kaggle-z4.json`, pictures `z3z4_join.png`, `z4_fractal_tests.json`). Still open: the cut dimension is not flat, so α = 1 − D_cut is not met; the border is a stack of straight stripes of many widths, a fractal that looks straight.
 - **Fact: fractals can look straight.** The Cantor-strips control is made of straight parallel stripes, yet any cut across them has
   dimension 0.631: the roughness is in how the stripes are spaced, not in their shape. Handle: `fractal_tests.py`, the function `cantor_strips`.
 - **Fact: a calm trajectory keeps to a groove; a wild one roams.** At 40 J a calm kick covers 2.8 % of the energy dome in 60 s and a wild one
@@ -93,7 +94,7 @@ fixed dome, and what a trajectory is.
   - No for chaotic motions, or for pushes longer than a few parting times (about 25 s at the median): there the map gives odds, not a path.
 
 ## 7. Open items, and what waits for Numa's yes
-1. **z4 (running).** When it finishes:
+1. **z4: done 6 Dec** (see section 6). Was: When it finishes:
    - download the output of `fig-13-fractal-tail` v9 first (the notebook keeps only its latest version's output);
    - check GPU = processor and K = E, and the agreement with z3 on the shared starts;
    - store it in R2 as `runs/r2/kaggle-z4.json`, paint it with read-back, and run `fractal_tests.py` on it;

@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-854 items in 56 indexes.
+858 items in 57 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -595,6 +595,15 @@ Kaggle run z3 (fig-13-fractal-tail v8, 5 Dec 2026 16:08 Berlin, 4,555 s, two T4)
 - [pictures/z3_zoom3_contrast.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z3/pictures/z3_zoom3_contrast.png) · 1.13 MB
 - [pictures/z3_zoom3_full.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z3/pictures/z3_zoom3_full.png) · 0.88 MB
 - [pictures/zoom_locator.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/z3/pictures/zoom_locator.png) · 1.26 MB
+
+## runs/r2/kaggle-z4.json (4)
+
+Kaggle run z4 (fig-13-fractal-tail v10, 6 Dec 2026): zoom 4, ten times finer than z3 in its most mixed block; checks: GPU = processor on 1,024 kicks, K = E to 1.1e-15, same 958 s verdict as z3 on all 19,800 shared starts; fractal tests and the z3-z4 join
+
+- [pictures/z3z4_join.png](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z3z4_join.png) · 0.10 MB
+- [pictures/z4_fractal_tests.png](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_fractal_tests.png) · 0.21 MB
+- [pictures/z4_zoom4_contrast.png](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_zoom4_contrast.png) · 1.41 MB
+- [pictures/z4_zoom4_fixed.png](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_zoom4_fixed.png) · 1.20 MB
 
 ## runs/r2/live-tests-958.json (6)
 

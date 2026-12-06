@@ -1,0 +1,178 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-06/kaggle-z4/",
+ "note": "Kaggle run z4 (fig-13-fractal-tail v10, 6 Dec 2026): zoom 4, ten times finer than z3 in its most mixed block; checks: GPU = processor on 1,024 kicks, K = E to 1.1e-15, same 958 s verdict as z3 on all 19,800 shared starts; fractal tests and the z3-z4 join",
+ "total_bytes": 85381637,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_A.json",
+   "file": "data/F_Z4_zoom4_A.json",
+   "size": 24822,
+   "sha256": "f11e7d4fb4663c55747653276231c357ed1619e8d03ae2744f8cf32be0797ba7",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_A.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_A_gapmax.npy",
+   "file": "data/F_Z4_zoom4_A_gapmax.npy",
+   "size": 31680128,
+   "sha256": "6d118417db808fee098ccf13ded9996fc3cd017adba5a6b98e0de1d5e56db820",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_A_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_A_tsteps.npy",
+   "file": "data/F_Z4_zoom4_A_tsteps.npy",
+   "size": 15840128,
+   "sha256": "ddefd1e841032d8ce5ca84bacd44803bfd3365629c4708bd8cbf7e4fadbb839c",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_A_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_B.json",
+   "file": "data/F_Z4_zoom4_B.json",
+   "size": 1866,
+   "sha256": "9b26e8f7d752456f85ecd6e6bf7c66387a0d2d1b25877a829ca5450a8ff23cec",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_B.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_B_gapmax.npy",
+   "file": "data/F_Z4_zoom4_B_gapmax.npy",
+   "size": 10773696,
+   "sha256": "62a39a22685837f4f3e58d8be01c549aa1b593638804cfbbbe2b397baf70cedd",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_B_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_B_index.npy",
+   "file": "data/F_Z4_zoom4_B_index.npy",
+   "size": 5386912,
+   "sha256": "d6f5e89ff7475fd1de9b71262c8e8607b6edd79e6b5d32a7551571bbee045078",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_B_index.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_B_tsteps.npy",
+   "file": "data/F_Z4_zoom4_B_tsteps.npy",
+   "size": 10773696,
+   "sha256": "eb40ed6866a01db48c6f5064562467f79d19d1be9f38e139871dcdca20239185",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_B_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_E.npy",
+   "file": "data/F_Z4_zoom4_E.npy",
+   "size": 8928,
+   "sha256": "aededa87acc77b48ef09bc0fae7e8ea05e31226bbae938d3e30acf468e2e83ab",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_E.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_phi.npy",
+   "file": "data/F_Z4_zoom4_phi.npy",
+   "size": 14528,
+   "sha256": "1763f00c1c11f8cd5f591692a3e184636ba6d968a62d07b7fe5e45539e897836",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_phi.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_tstar_s.npy",
+   "file": "data/F_Z4_zoom4_tstar_s.npy",
+   "size": 7920128,
+   "sha256": "84d96e044fee2404b6140d47df49ec1647aa8b567468831c4e8949e8a654b830",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/F_Z4_zoom4_tstar_s.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/kaggle_log.txt",
+   "file": "data/kaggle_log.txt",
+   "size": 6316,
+   "sha256": "0b1e19e2a622899d0cff351e218155cc3486e284aec88ec4e63f00181dbf7f91",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/kaggle_log.txt"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/params.json",
+   "file": "data/params.json",
+   "size": 1451,
+   "sha256": "f730074eee7ee561f4a36623207b7e8fc5118deb6d09c6a2ab45d05b4a239049",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/params.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/progress.log",
+   "file": "data/progress.log",
+   "size": 3610,
+   "sha256": "8c9b9e0e5aa41d3512c75a350b838924db600b35db31c9eda25c74787fe008a6",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/timing.json",
+   "file": "data/timing.json",
+   "size": 739,
+   "sha256": "8db4d849283502e1f9fb0a2ed96eaa64df46742cba8afcca082f77f8ef919cce",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/timing.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/data/z4_vs_z3.json",
+   "file": "data/z4_vs_z3.json",
+   "size": 78,
+   "sha256": "733302afcb8411a0d9f6ade0c2c0a2c1e8222b8a9752ec137cde13f800d6e99f",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/data/z4_vs_z3.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_fractal_tests.json",
+   "file": "pictures/z4_fractal_tests.json",
+   "size": 14235,
+   "sha256": "58e67685f7aa8bb88fe09f3b72b6706dafa0ce3047b0d063ec12e38a9c038260",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_fractal_tests.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_fractal_tests.png",
+   "file": "pictures/z4_fractal_tests.png",
+   "size": 206348,
+   "sha256": "b65d8f125239d92d05ca4ff8b9737c9bb38c89ff1c5b778e02f21e359875e8cf",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_fractal_tests.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_vs_z3.json",
+   "file": "pictures/z4_vs_z3.json",
+   "size": 78,
+   "sha256": "733302afcb8411a0d9f6ade0c2c0a2c1e8222b8a9752ec137cde13f800d6e99f",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_vs_z3.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_zoom4_contrast.png",
+   "file": "pictures/z4_zoom4_contrast.png",
+   "size": 1413877,
+   "sha256": "9ff021545283993c9458802d331b5caedd4129ba23d9d68b204f8ea645c9346d",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_zoom4_contrast.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_zoom4_contrast.readback.json",
+   "file": "pictures/z4_zoom4_contrast.readback.json",
+   "size": 1259,
+   "sha256": "da623a8eb8e6fd704622331c3cfaf01f6afa93bf7d51eb70061e30755b17521d",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_zoom4_contrast.readback.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_zoom4_fixed.png",
+   "file": "pictures/z4_zoom4_fixed.png",
+   "size": 1204650,
+   "sha256": "c1a1e13042f6c4852a559310345d225cefabc62e911ce30846c39fff3fc033d0",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_zoom4_fixed.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_zoom4_fixed.readback.json",
+   "file": "pictures/z4_zoom4_fixed.readback.json",
+   "size": 1156,
+   "sha256": "f1adbd07558668de687ea8cb13c75d6f119c026c9d39c3c31f11bfa5d2fe5d1f",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z4_zoom4_fixed.readback.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z3z4_join.json",
+   "file": "pictures/z3z4_join.json",
+   "size": 2881,
+   "sha256": "dafd2ebcaa63dff4b00e296d6303a6c431837beac729887a669cf838d19ec738",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z3z4_join.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z3z4_join.png",
+   "file": "pictures/z3z4_join.png",
+   "size": 100127,
+   "sha256": "485f2499ed203901762eda6e2019d2af4b2e9cc9b4b9cf4c2fd644709a6cc82f",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/kaggle-z4/pictures/z3z4_join.png"
+  }
+ ]
+}

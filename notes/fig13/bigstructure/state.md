@@ -144,15 +144,13 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 - 6 Dec 03:08 Berlin, z4 check: still status {}, empty log, 0 s GPU reserved, GPU used unchanged (28,198 s of 108,000 s this week): queued, not started.
 - 6 Dec 05:09 Berlin: `fig-13-fractal-tail` status RUNNING (started between 03:08 and 05:09). Which version (9 or 10) is unknown; if both run, the second overwrites the output.
 
+- 6 Dec 06:40 Berlin: z4 COMPLETE (v10; v9 never ran). Downloaded first, all checks pass, stored `runs/r2/kaggle-z4.json`, painted (read-back identical on all 1,980,000 starts). z4 (10× finer, most mixed z3 block): the noise-like z3 pixels resolve into straight stripes of many widths; f(k) of z3 and z4 join into one power law: along φ α ≈ 0.47 from 0.1 to 30 z3 pixels (2.5 decades), along E α ≈ 0.40 until f saturates; local α across 0.42–0.45 for k = 1…16 z4 pixels at 958 s and 319 s. D = 2 − α ≈ 1.55 ± 0.05. Open: the cut dimension is not flat (local 0.23–0.93), so α = 1 − D_cut is still not met; at watches ≤ 95.8 s the z4 block looks different (few partings yet).
+
 ## Running
-- z4 RUNNING on Kaggle since about 05:09 Berlin (was queued) (`fig-13-fractal-tail` v9 and v10, the same job; the account's 2 batch GPU slots are taken by queued sessions; about 76 min once started). A scheduled check fires 02:01 Berlin.
-  When done: download v9's output FIRST (the notebook keeps only its latest version's output; do not reuse `fig-13-fractal-tail` before),
-  check GPU = processor and K = E, agreement with z3 on every 10th row and column, R2 with an index (`runs/r2/kaggle-z4.json`), paint
-  (fixed and contrast, read-back), `fractal_tests.py` on z4, then RUNS row, this file, `collection/daughter/INDEX.md`, PLOTS (gallery.py);
-  tell Numa and the mother whether the flat slope of f(k) continues below one z3 pixel (z3 verdict D ≈ 1.55 ± 0.1 is suggested, not proven).
+- nothing
 
 ## Next (handoff)
-1. z4, as above.
+1. z4: done (see 06:40). Remaining question: why the cut dimension is not flat.
 2. Waiting for Numa's verdict: films crowds, ellipse, dome, trajectory v2 (none on the site). Known defects to fix after his verdict, then
    re-render on Kaggle: dome scene 1 (p₂² label over the title), ellipse scene 3 (blue trail hard to see).
 3. Needs Numa's yes: the mother's trunk-edge window (960 × 540 at 100–150 J, tail to 958 s) on a notebook other than z4's; rings above 600 J;
