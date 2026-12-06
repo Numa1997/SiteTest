@@ -249,7 +249,7 @@ for nm, st in (('calm', calm), ('wild', wild)):
 gk = np.searchsorted(tg, P['geo_T']); FILM['geodesic_calm'] = dict(rows='t, th1, th2', pts=np.c_[tg[:gk:4], Yg[0][:gk:4], Yg[1][:gk:4]].round(6).tolist())
 FILM['orbits'] = dict(lyapunov=lam.round(5).tolist(), lyapunov_jlc=lamJ.round(5).tolist(), K_rms=Krms.round(5).tolist(), action_rel_spread=np.nan_to_num(Isp, nan=-1).round(5).tolist(),
                       hits=[Hh[i, :nh[i], :2].round(4).tolist() for i in range(S.shape[0])], starts=S.round(6).tolist())
-FILM['K_grid_256'] = Ks.round(6).tolist(); FILM['checks'] = CHECKS; FILM['params'] = P
+FILM['K_grid_256'] = Ks.round(6).tolist(); FILM['checks'] = CHECKS; FILM['params'] = P; FILM['physics'] = dict(A=A, B=B, C=C, U1=U1, U2=U2)
 json.dump(FILM, open(f'{OUT}/topology_film.json', 'w'))
 log('film data: ' + json.dumps({k: CHECKS[k] for k in CHECKS if k.startswith('film_')}))
 json.dump(dict(params=P, checks=CHECKS, total_s=time.time() - T0), open(f'{OUT}/checks.json', 'w'), indent=1)
