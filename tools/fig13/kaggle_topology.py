@@ -89,6 +89,37 @@ def make_orbits(Kfun):
         return H, nh, lam, lamJ, dEmax, Km, Krms, Kneg, Iav, Isp
     return orbits
 
+
+def make_series(Kfun):
+    @njit
+    def series(st, nstep, h, d0, every, E):
+        """one orbit: rows (t, th1, th2, p1, p2, K, ln growth of the Jacobi field so far, ln growth of the twin gap so far) every 'every' steps,
+        and the lower rod's action |integral p2 dth2| over each full turn"""
+        q1, q2, p1, p2 = st[0], st[1], st[2], st[3]; r1, r2, s1, s2 = q1 + d0, q2, p1, p2
+        out = np.empty((nstep // every + 1, 8)); J = 1.0; Jp = 0.0; accJ = 0.0; acc = 0.0
+        K0 = Kfun(q1, q2, E); w0 = 2.0 * (E - (U1 * (1 - math.cos(q1)) + U2 * (1 - math.cos(q2))))
+        out[0] = (0.0, q1, q2, p1, p2, K0, 0.0, 0.0); m = 1; turns = np.zeros(nstep // 100 + 2); nt = 0; act = 0.0; t0 = q2
+        for k in range(1, nstep + 1):
+            nq1, nq2, np1, np2 = rk4(q1, q2, p1, p2, h); r1, r2, s1, s2 = rk4(r1, r2, s1, s2, h)
+            K1 = Kfun(nq1, nq2, E); w1 = 2.0 * (E - (U1 * (1 - math.cos(nq1)) + U2 * (1 - math.cos(nq2))))
+            Km_ = 0.5 * (K0 + K1); wm = 0.5 * (w0 + w1)
+            a1 = w0 * Jp; b1 = -w0 * K0 * J
+            a2 = wm * (Jp + 0.5 * h * b1); b2 = -wm * Km_ * (J + 0.5 * h * a1)
+            a3 = wm * (Jp + 0.5 * h * b2); b3 = -wm * Km_ * (J + 0.5 * h * a2)
+            a4 = w1 * (Jp + h * b3); b4 = -w1 * K1 * (J + h * a3)
+            J += h / 6 * (a1 + 2 * a2 + 2 * a3 + a4); Jp += h / 6 * (b1 + 2 * b2 + 2 * b3 + b4)
+            act += 0.5 * (p2 + np2) * (nq2 - q2)
+            if abs(nq2 - t0) >= 2 * math.pi:
+                turns[nt] = abs(act); nt += 1; act = 0.0; t0 = nq2
+            q1, q2, p1, p2 = nq1, nq2, np1, np2; K0 = K1; w0 = w1
+            if k % every == 0:
+                dd = math.sqrt((r1 - q1) ** 2 + (r2 - q2) ** 2 + (s1 - p1) ** 2 + (s2 - p2) ** 2); acc += math.log(dd / d0)
+                r1 = q1 + (r1 - q1) * d0 / dd; r2 = q2 + (r2 - q2) * d0 / dd; s1 = p1 + (s1 - p1) * d0 / dd; s2 = p2 + (s2 - p2) * d0 / dd
+                nrm = math.sqrt(J * J + Jp * Jp); accJ += math.log(nrm); J /= nrm; Jp /= nrm
+                out[m] = (k * h, q1, q2, p1, p2, K1, accJ, acc); m += 1
+        return out[:m], turns[:nt]
+    return series
+
 @njit
 def path(s, nstep, h, every):
     q1, q2, p1, p2 = s[0], s[1], s[2], s[3]; out = np.empty((nstep // every + 1, 5)); out[0] = (0.0, q1, q2, p1, p2); m = 1
@@ -208,5 +239,18 @@ ax[1].plot(wrap(pw[:, 1]), wrap(pw[:, 2]), ',', color='#ff9d51'); ax[1].plot(wra
 ax[1].set_xlabel('θ₁'); ax[1].set_ylabel('θ₂'); ax[1].set_title('curvature K of the Jacobi metric (red < 0); paths: calm black, wild orange'); plt.colorbar(im, ax=ax[1])
 ax[2].scatter(lam, lamJ, s=10, c=lam, cmap='inferno'); mx = max(lam.max(), lamJ.max()) * 1.05; ax[2].plot([0, mx], [0, mx], 'k:'); ax[2].set_xlabel('Lyapunov exponent from the twin (1/s)'); ax[2].set_ylabel('exponent from J\'\' + K J = 0 along the orbit (1/s)'); ax[2].set_title('geometry alone predicts the chaos')
 fig.tight_layout(); fig.savefig(f'{OUT}/topology_40J.png', dpi=90)
+series = make_series(K_math); FILM = {}
+for nm, st in (('calm', calm), ('wild', wild)):
+    sr, tu = series(st, int(round(P['path_T'] / P['h'])), P['h'], P['lyap_d0'], P['path_every'], E)
+    FILM[nm] = dict(rows='t, th1, th2, p1, p2, K, lnJ, ln_twin', every_s=P['path_every'] * P['h'], series=sr.round(6).tolist(), action_per_turn=tu.round(6).tolist())
+    CHECKS[f'film_{nm}_action_rel_spread'] = float(tu.std() / tu.mean()) if tu.size > 2 else None
+    CHECKS[f'film_{nm}_lnJ_rate'] = float(sr[-1, 6] / sr[-1, 0]); CHECKS[f'film_{nm}_twin_rate'] = float(sr[-1, 7] / sr[-1, 0])
+    CHECKS[f'film_{nm}_K_rms'] = float(sr[:, 5].std())
+gk = np.searchsorted(tg, P['geo_T']); FILM['geodesic_calm'] = dict(rows='t, th1, th2', pts=np.c_[tg[:gk:4], Yg[0][:gk:4], Yg[1][:gk:4]].round(6).tolist())
+FILM['orbits'] = dict(lyapunov=lam.round(5).tolist(), lyapunov_jlc=lamJ.round(5).tolist(), K_rms=Krms.round(5).tolist(), action_rel_spread=np.nan_to_num(Isp, nan=-1).round(5).tolist(),
+                      hits=[Hh[i, :nh[i], :2].round(4).tolist() for i in range(S.shape[0])], starts=S.round(6).tolist())
+FILM['K_grid_256'] = Ks.round(6).tolist(); FILM['checks'] = CHECKS; FILM['params'] = P
+json.dump(FILM, open(f'{OUT}/topology_film.json', 'w'))
+log('film data: ' + json.dumps({k: CHECKS[k] for k in CHECKS if k.startswith('film_')}))
 json.dump(dict(params=P, checks=CHECKS, total_s=time.time() - T0), open(f'{OUT}/checks.json', 'w'), indent=1)
 log('done ' + json.dumps(CHECKS))
