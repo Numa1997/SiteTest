@@ -146,7 +146,7 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 
 - 6 Dec 06:40 Berlin: z4 COMPLETE (v10; v9 never ran). Downloaded first, all checks pass, stored `runs/r2/kaggle-z4.json`, painted (read-back identical on all 1,980,000 starts). z4 (10× finer, most mixed z3 block): the noise-like z3 pixels resolve into straight stripes of many widths; f(k) of z3 and z4 join into one power law: along φ α ≈ 0.47 from 0.1 to 30 z3 pixels (2.5 decades), along E α ≈ 0.40 until f saturates; local α across 0.42–0.45 for k = 1…16 z4 pixels at 958 s and 319 s. D = 2 − α ≈ 1.55 ± 0.05. Open: the cut dimension is not flat (local 0.23–0.93), so α = 1 − D_cut is still not met; at watches ≤ 95.8 s the z4 block looks different (few partings yet).
 
-- 6 Dec 07:10 Berlin. Numa: "solve and resolve all of them". All six open problems:
+- 6 Dec 14:30 Berlin. Numa: "solve and resolve all of them". All six open problems:
   1. Cut dimension SOLVED (`cut_resolution.py`): the old estimator (boxes around the switches of one grid) was biased low near the grid
      (sub-grid stripes are sampled at random and look like scattered points, D = 0). Right measure: switches on a fixed cut against grid step,
      using z4 thinned by m (= the same run on an m-times coarser grid). Controls: 1-D Cantor 0.615 (true 0.631); smooth stripes: local slope
@@ -161,9 +161,9 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   4. Third proof leg: ALREADY IN HAND, now recorded: the CPU preview (numba, independent code) and r1 (GPU) agree on 99.97 % of 205,312 shared starts;
      every Kaggle run re-integrates 1,024 kicks on the processor (identical); z3 and z4 agree on 100 % of 19,800 shared starts.
   5. Films: dome label moved below the panel title (y0 + 68), ellipse scene-3 trail thicker and brighter; re-render on Kaggle CPU:
-     `fig-13-films-dome` v2, `fig-13-films-ellipse` v3 (launched 07:00).
+     `fig-13-films-dome` v2, `fig-13-films-ellipse` v3 (launched about 14:20).
   6. Mother's trunk-edge window: job w1 (E 100–150 J × φ 64.5–67.5°, 540 × 960, the sharp right edge of the 60° trunk, every unparted start to 958 s),
-     notebook `fig-13-trunk-edge` v1, queued 06:55 Berlin.
+     notebook `fig-13-trunk-edge` v1, queued about 14:10 Berlin.
 
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1, queued), films dome v2 and ellipse v3 (Kaggle CPU). Collect, check, store, report.
