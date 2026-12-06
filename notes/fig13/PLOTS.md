@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-851 items in 53 indexes.
+851 items in 54 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)

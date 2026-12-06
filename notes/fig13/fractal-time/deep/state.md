@@ -330,3 +330,6 @@ Numa asked for this judgement to be written "into memory". It was put into CLAUD
   `fig-13-one`, waiting for Numa's yes. GPU used this week at 18:50 Berlin: 28,023 s of 108,000 s (resets 12 Dec 01:00 Berlin).
 - New skills read (chaos-computation, fractal-measurement, fractal-plots, fractal-geometry-theory); the plots session already measured the
   uncertainty exponent on z3: alpha 0.44-0.64, D = 2 - alpha about 1.5 (`RUNS.md` row z3).
+- 6 Dec 01:05-01:08 Berlin: 'one' rerun on its own notebook `fig-13-one` v1 (166 s, two T4). Same as the CPU copy on 1,036,799 of
+  1,036,800 starts; one kick start parts one step earlier (rounding at the 0.1 crossing). Stored: `runs/r2/kaggle-one.json`,
+  comparison `runs/one/kaggle-vs-cpu.json` (tools/fig13/one_compare.py). Open item closed.
