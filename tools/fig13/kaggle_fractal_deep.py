@@ -75,6 +75,10 @@ VERSIONS = {
         dict(kind='check'),
         dict(kind='rings', exp='Z3', name='zoom3', E0=25.0 + 11.0 / 2200, dE=11.0 / 1100, nE=1100, nphi=1800, phi_deg=[88.5, 97.5], watch_units=300.0,
              tail_units=3000.0, tail_R=8, tail_all=True, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
+    'z4': dict(note='z4: zoom 4, ten times finer than z3 on both axes, inside the most mixed 110 x 180 block of z3 (z3 rows 715-824, columns 1170-1349): E 32.155 ... 33.254 J every 0.001 J x phi 94.3525 ... 95.252 deg every 0.0005 deg (cell centres), 1100 rows x 1800 columns; every 10th row and column falls on a z3 start; 300 units, then EVERY start not parted followed to 3000 units', jobs=[
+        dict(kind='check'),
+        dict(kind='rings', exp='Z4', name='zoom4', E0=32.155, dE=0.001, nE=1100, nphi=1800, phi_deg=[94.35225, 95.25225], watch_units=300.0,
+             tail_units=3000.0, tail_R=8, tail_all=True, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
     't1': dict(note='t1: the eye, watched to 3000 units, only the kicks of v4 not parted at 300 units with a parted kick within 8 pixels', jobs=[
         dict(kind='check'),
         dict(kind='mask', exp='E1', name='eye4k_tail3000', centre=[0.0, 0.0], width=28.8, px=[3840, 2160], watch_units=3000.0, step_mult=2,
