@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The watch runs</title>
+<!-- Explainer film (skill explainer-film; storyboard notes/fig13/collection/mother/growth-film-storyboard.md). 1080 x 1920, 60 frames a second.
+     Fig. 13: a map of chaos grown second by second. A clock hand T runs from 0.3 s to 958 s in equal ratios; a start is lit, in its colour on
+     the fixed scale of tools/fig13/watch_scale.py, once T has passed its stored parting time t*. Nothing is recomputed for display: the
+     pictures are the stored t* (one start per pixel) and their stored colours, from tools/fig13/film_watch_data.py (ASSETS, default watch/).
+     The two example kicks are integrated here (RK4, the maps' step 2 x 0.05/120 s, 64-bit) and must part at the stored step. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#0d0809; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+#credit { position:absolute; left:42px; top:1866px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:18px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">The watch runs</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+  <div id="credit">Phyein Usul · Fig. 13 · runs v4 + t1 (map), r1 (wall), s1 (leaf)</div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const ASSETS = Q.get('assets') || 'watch/';
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#ffb07a', DARK = '#0d0809';
+const FPS = 60, W = 1024;
+
+// ====================================================================== the scenes (storyboard: growth-film-storyboard.md)
+const SC = [
+    ['one', 5.5, '1 · ONE PENDULUM', 'Two rods, hanging still', 'Two equal rods, one metre and one kilogram each, hang from a pin. Nothing moves yet.'],
+    ['kick', 6.5, '2 · THE KICK', 'One kick, two numbers', 'A sudden blow sets both rods spinning. How hard each spins is one number: its angular momentum.'],
+    ['energy', 6, '3 · ITS ENERGY', 'The kick carries energy', 'The kick’s energy depends on both spins and on how they pull on each other through the joint.'],
+    ['twin', 6, '4 · THE TWIN', 'A copy, a hair apart', 'A twin gets the same kick, but its upper rod starts a tenth of a millimetre further round.'],
+    ['gap', 10, '5 · THE GAP', 'Watch the hair grow', 'We measure how far apart the two are, in angles and spins together. Watch it grow.'],
+    ['part', 7, '6 · THE PARTING', 'A stopwatch stops', 'When the gap is a thousand times its start, the twins have parted. That moment is the kick’s parting time.'],
+    ['why', 9, '7 · WHY TIME', 'Fast growth, short time', 'On a log scale the gap climbs, on average, along a straight line. The steeper it climbs, the sooner the twins part.'],
+    ['calm', 9, '8 · A CALM KICK', 'Same energy, no parting', 'Kick the rods the other way, with the same energy, and the twins stay side by side for sixteen minutes.'],
+    ['every', 8, '9 · EVERY KICK', 'One point per kick', 'Do this for 8.3 million kicks and colour each by its parting time. Black: never parted.'],
+    ['hand', 5.5, '10 · THE HAND', 'Start the clock again', 'Now hide everything and light each kick only once our clock passes its parting time.'],
+    ['first', 9, '11 · THE FIRST SECONDS', 'Chaos appears in threads', 'In the first three seconds, five kicks in a hundred part. They lie on thin threads, not at random.'],
+    ['ten', 8, '12 · TEN SECONDS', 'Most chaos is fast', 'By ten seconds a third of all kicks have parted. Almost all the chaos there is, is quick.'],
+    ['fringe', 12, '13 · THE SLOW FRINGE', 'The edges come last', 'The last kicks to part hug the edges of the calm islands. There, a hair decides, but slowly.'],
+    ['wall', 12, '14 · THE WALL', 'Energy up, the same story', 'Turn each oval of equal energy into a row. On this wall the hand lights the same threads, then fringes.'],
+    ['floor', 12, '15 · THE FLOOR', 'One energy, seen from above', 'At one energy the map lies flat. Its middle line is the wall’s row: 98\u00a0% same verdict.'],
+    ['matter', 9, '16 · WHY IT MATTERS', 'How long a forecast lasts', 'Every forecast fails once its small errors have grown. This map says, kick by kick, how long that takes.'],
+    ['back', 6.5, '17 · AND BACK', 'The whole map, at rest', 'Nothing was added or removed: the same stored map, shown in the order the twins part.'],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+const inScene = (name, f) => f >= ST[name][0] && f < ST[name][1];
+const before = (name, f) => f < ST[name][0];
+const sceneOf = f => { let k = SC.findIndex(s => f < ST[s[0]][1]); return k < 0 ? SC.length - 1 : k; };
+
+// ====================================================================== the machine (kaggle_fractal_deep.py's constants, step and order)
+const A = 1.3333333333333333, B = 0.3333333333333333, C = 0.5, U1 = 14.700000000000001, U2 = 4.9, H = (0.05 / 120) * 2, DTH = 1e-4, THR2 = 0.1 ** 2;
+function deriv(a, b, p, q, o) { const d = a - b, c = Math.cos(d), sn = Math.sin(d), det = A * B - C * C * c * c; const w1 = (B * p - C * c * q) / det, w2 = (A * q - C * c * p) / det, e = C * w1 * w2 * sn; o[0] = w1; o[1] = w2; o[2] = -e - U1 * Math.sin(a); o[3] = e - U2 * Math.sin(b); }
+const K1 = new Float64Array(4), K2 = new Float64Array(4), K3 = new Float64Array(4), K4 = new Float64Array(4);
+function rk4(s, o) { const h = H; deriv(s[o], s[o + 1], s[o + 2], s[o + 3], K1);
+    deriv(s[o] + .5 * h * K1[0], s[o + 1] + .5 * h * K1[1], s[o + 2] + .5 * h * K1[2], s[o + 3] + .5 * h * K1[3], K2);
+    deriv(s[o] + .5 * h * K2[0], s[o + 1] + .5 * h * K2[1], s[o + 2] + .5 * h * K2[2], s[o + 3] + .5 * h * K2[3], K3);
+    deriv(s[o] + h * K3[0], s[o + 1] + h * K3[1], s[o + 2] + h * K3[2], s[o + 3] + h * K3[3], K4);
+    for (let c = 0; c < 4; c++) s[o + c] = s[o + c] + h / 6 * (K1[c] + 2 * K2[c] + 2 * K3[c] + K4[c]); }
+function energy(a, b, p, q) { const c = Math.cos(a - b), det = A * B - C * C * c * c; return (B * p * p - 2 * C * c * p * q + A * q * q) / (2 * det) + U1 * (1 - Math.cos(a)) + U2 * (1 - Math.cos(b)); }
+const Kin = (p1, p2) => (6 / 7) * p1 * p1 - (18 / 7) * p1 * p2 + (24 / 7) * p2 * p2;
+// One kick and its twin: states 240 times a second for `show` s, the gap at every step (as its largest value per `bin` s), the parting step.
+function pair(p1, p2, run, show, bin) {
+    const s = new Float64Array([0, 0, p1, p2, DTH, 0, p1, p2]), n = Math.ceil(show * 240) + 2, st = new Float64Array(8 * n), every = Math.round(1 / (240 * H));
+    const nb = Math.ceil(run / bin) + 1, gap = new Float64Array(nb); st.set(s, 0); gap[0] = DTH; let step = -1, gmax = DTH;
+    const e0 = energy(0, 0, p1, p2), nrun = Math.ceil(run / H); let drift = 0;
+    for (let k = 1; k <= nrun; k++) {
+        rk4(s, 0); rk4(s, 4); const g2 = (s[0] - s[4]) ** 2 + (s[1] - s[5]) ** 2 + (s[2] - s[6]) ** 2 + (s[3] - s[7]) ** 2, g = Math.sqrt(g2);
+        if (step < 0 && g2 >= THR2) step = k; gmax = Math.max(gmax, g); const bi = Math.min(nb - 1, Math.floor(k * H / bin)); if (g > gap[bi]) gap[bi] = g;
+        if (k % every === 0 && k / every < n) st.set(s, 8 * (k / every));
+        if (k % 50000 === 0) drift = Math.max(drift, Math.abs(energy(s[0], s[1], s[2], s[3]) - e0) / e0);
+    }
+    drift = Math.max(drift, Math.abs(energy(s[0], s[1], s[2], s[3]) - e0) / e0);
+    return { st, n, gap, bin, step, gmax, drift, e0 };
+}
+const TMP = new Float64Array(8);
+function stateAt(M, t) { const x = clamp(t * 240, 0, M.n - 1.0001), i = Math.floor(x), f = x - i; for (let c = 0; c < 8; c++) TMP[c] = M.st[8 * i + c] * (1 - f) + M.st[8 * (i + 1) + c] * f; return TMP; }
+
+// ====================================================================== stored pictures, lit by the hand
+let D = null, EX = {}, PIC = {}, PTS = null, NP = 0;
+// A picture: t* per start (NaN = none), its colour; `live` is redrawn only when T changes; `full` is the picture at its whole watch.
+function makePic(name, tbuf, cbuf) {
+    const m = D[name], w = m.w, h = m.h, t = new Float32Array(tbuf), c = new Uint8Array(cbuf);
+    const live = document.createElement('canvas'); live.width = w; live.height = h; const lg = live.getContext('2d'), img = lg.createImageData(w, h);
+    const full = document.createElement('canvas'); full.width = w; full.height = h; const fg = full.getContext('2d'), fimg = fg.createImageData(w, h);
+    const parted = []; let n = 0;
+    for (let i = 0; i < w * h; i++) {
+        const v = t[i]; if (Number.isNaN(v)) continue; n++; if (v >= 0) parted.push(v);
+        const k = 4 * i; img.data[k + 3] = 255; fimg.data[k] = c[3 * i]; fimg.data[k + 1] = c[3 * i + 1]; fimg.data[k + 2] = c[3 * i + 2]; fimg.data[k + 3] = 255;
+    }
+    fg.putImageData(fimg, 0, 0); const sorted = Float32Array.from(parted).sort();
+    return { name, w, h, t, c, live, lg, img, full, n, sorted, T: -1 };
+}
+function litShare(P, T) { let lo = 0, hi = P.sorted.length; while (lo < hi) { const m = (lo + hi) >> 1; if (P.sorted[m] <= T) lo = m + 1; else hi = m; } return lo / P.n; }
+function lightAt(P, T) {                                     // one comparison per start; the canvas is rebuilt only when T changes
+    if (P.T === T) return P.live; const d = P.img.data, t = P.t, c = P.c;
+    for (let i = 0, n = P.w * P.h; i < n; i++) { const v = t[i]; if (Number.isNaN(v)) continue; const k = 4 * i, on = v >= 0 && v <= T; d[k] = on ? c[3 * i] : 0; d[k + 1] = on ? c[3 * i + 1] : 0; d[k + 2] = on ? c[3 * i + 2] : 0; }
+    P.lg.putImageData(P.img, 0, 0); P.T = T; return P.live;
+}
+function drawPic(g, P, T, box, alpha) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.imageSmoothingEnabled = false;
+    g.drawImage(T === null ? P.full : lightAt(P, T), box.x, box.y, box.w, box.h); g.strokeStyle = 'rgba(245,241,234,.28)'; g.lineWidth = 1; g.strokeRect(box.x - .5, box.y - .5, box.w + 1, box.h + 1); g.restore();
+}
+
+// ====================================================================== geometry
+const EYEB = { x: 32, y: 150, w: 960, h: 540 };                 // the kick map: p1 -14.4..14.4 across, p2 8.1..-8.1 down
+const eyeXY = (p1, p2) => [EYEB.x + (p1 + 14.4) / 28.8 * EYEB.w, EYEB.y + (8.1 - p2) / 16.2 * EYEB.h];
+const WALLB = { x: 32, y: 110, w: 960, h: 600 }, WALLS = { x: 32, y: 40, w: 960, h: 330 };   // the wall: p2 -PM..PM across, E 200..0 down
+const FLOORB = { x: 112, y: 440, w: 800, h: 450 };              // the floor: theta2 -pi..pi across, p2 7.795..-7.795 down
+const lerpBox = (a, b, u) => ({ x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), w: lerp(a.w, b.w, u), h: lerp(a.h, b.h, u) });
+let PM = 11.547005383792516;
+const wallXY = (box, p2, E) => [box.x + (p2 + PM) / (2 * PM) * box.w, box.y + (200 - E) / 200 * box.h];
+const PEN = { x: 250, y: 60, s: 150 };
+const GP = { x: 110, y: 470, w: 860, h: 420 };                  // the gap plot: log10 gap -5..0 up
+const SB = y => ({ x: 70, y, w: 884, h: 26 });                   // the colour scale and the hand
+const T_LO = 0.3, T_HI = 958.315;
+const posT = t => clamp(Math.log(t / T_LO) / Math.log(958 / T_LO), 0, 1);
+
+// ====================================================================== drawing helpers
+function label(g, txt, x, y, col, size, align, alpha) {
+    if (alpha !== undefined && alpha <= 0.01) return; size = size || 22; g.save(); if (alpha !== undefined) g.globalAlpha = alpha;
+    g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width; let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+    x0 = clamp(x0, 10, W - w - 10); y = clamp(y, size + 6, W - 12); g.fillStyle = 'rgba(13,8,9,.82)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y); g.restore();
+}
+function ring(g, x, y, t, r0) { if (t <= 0 || t >= 1) return; g.save(); g.globalAlpha = 0.8 * (1 - t); g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, (r0 || 10) + 46 * ease(t), 0, 7); g.stroke(); g.restore(); }
+const lutCol = t => { const u = posT(t) * 255, i = clamp(Math.floor(u), 0, 254), f = u - i, a = D.lut[i], b = D.lut[i + 1]; return `rgb(${Math.round(a[0] + (b[0] - a[0]) * f)},${Math.round(a[1] + (b[1] - a[1]) * f)},${Math.round(a[2] + (b[2] - a[2]) * f)})`; };
+function pendulum(g, a, b, alpha, col, w) {
+    if (alpha <= 0.01) return; const x1 = PEN.x + PEN.s * Math.sin(a), y1 = PEN.y + PEN.s * Math.cos(a), x2 = x1 + PEN.s * Math.sin(b), y2 = y1 + PEN.s * Math.cos(b);
+    g.save(); g.globalAlpha = alpha; g.lineCap = 'round'; g.strokeStyle = col || INK; g.lineWidth = w || 13;
+    g.beginPath(); g.moveTo(PEN.x, PEN.y); g.lineTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    g.beginPath(); g.arc(x1, y1, 8, 0, 7); g.fillStyle = DARK; g.fill(); g.lineWidth = 2.5; g.stroke();
+    g.beginPath(); g.arc(PEN.x, PEN.y, 8, 0, 7); g.fillStyle = MUTED; g.fill(); g.restore();
+}
+function spinArrow(g, cx, cy, r, sign, alpha, txt) {                // a curved arrow around a joint: the spin of one rod
+    if (alpha <= 0.01) return; const a0 = Math.PI * 0.15, a1 = Math.PI * 0.85, from = sign < 0 ? a1 : a0, to = sign < 0 ? a0 : a1;
+    g.save(); g.globalAlpha = alpha; g.strokeStyle = ACC; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, r, Math.min(from, to), Math.max(from, to)); g.stroke();
+    const ex = cx + r * Math.cos(to), ey = cy + r * Math.sin(to), tx = -Math.sin(to) * (sign < 0 ? -1 : 1), ty = Math.cos(to) * (sign < 0 ? -1 : 1);
+    g.fillStyle = ACC; g.beginPath(); g.moveTo(ex + 14 * tx, ey + 14 * ty); g.lineTo(ex - 9 * ty, ey + 9 * tx); g.lineTo(ex + 9 * ty, ey - 9 * tx); g.closePath(); g.fill(); g.restore();
+    label(g, txt, cx + r + 22, cy + 8, ACC, 24, 'left', alpha);
+}
+// the gap plot: time 0..tmax across, log10 gap -5..0 up
+function gpXY(t, gap, tmax) { return [GP.x + t / tmax * GP.w, GP.y + GP.h - (Math.log10(Math.max(gap, 1e-5)) + 5) / 5 * GP.h]; }
+function gapFrame(g, tmax, alpha) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.strokeStyle = 'rgba(245,241,234,.3)'; g.lineWidth = 1; g.strokeRect(GP.x + .5, GP.y + .5, GP.w, GP.h);
+    g.font = '19px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'right';
+    for (let e = -5; e <= 0; e++) { const y = gpXY(0, 10 ** e, 1)[1]; g.fillRect(GP.x - 6, y, 6, 1); g.fillText(e === 0 ? '1' : `1e${e}`, GP.x - 10, y + 6); }
+    g.textAlign = 'center'; const ticks = tmax > 100 ? [0, 200, 400, 600, 800, 958] : [0, 2, 4, 6, 8];
+    for (const t of ticks) { const x = gpXY(t, 1, tmax)[0]; g.fillRect(x, GP.y + GP.h, 1, 6); g.fillText(`${t} s`, x, GP.y + GP.h + 26); }
+    const y1 = gpXY(0, 0.1, 1)[1]; g.setLineDash([8, 7]); g.strokeStyle = ACC; g.beginPath(); g.moveTo(GP.x, y1); g.lineTo(GP.x + GP.w, y1); g.stroke(); g.setLineDash([]); g.restore();
+    label(g, 'gap 0.1: parted', GP.x + GP.w - 6, y1 - 10, ACC, 19, 'right', alpha); label(g, '↑ gap (log scale)', GP.x, GP.y - 14, INK2, 20, 'left', alpha);
+}
+function gapCurve(g, M, tUpTo, tmax, alpha, col, lw) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.strokeStyle = col || INK; g.lineWidth = lw || 2.5; g.beginPath();
+    const nb = Math.min(M.gap.length, Math.floor(tUpTo / M.bin) + 1); for (let i = 0; i < nb; i++) { const q = gpXY(Math.min(i * M.bin, tUpTo), M.gap[i], tmax); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
+    g.stroke(); g.restore();
+}
+function scaleBar(g, y, T, alpha, text) {                          // the fixed colour scale; right of the hand is not yet lit
+    if (alpha <= 0.01) return; const b = SB(y); g.save(); g.globalAlpha = alpha;
+    for (let i = 0; i < b.w; i++) { g.fillStyle = lutCol(T_LO * (958 / T_LO) ** (i / (b.w - 1))); g.fillRect(b.x + i, b.y, 1.5, b.h); }
+    const xh = b.x + posT(T) * b.w; g.fillStyle = 'rgba(13,8,9,.78)'; g.fillRect(xh, b.y, b.x + b.w - xh, b.h);
+    g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'center';
+    for (const [t, s] of [[0.3, '0.3 s'], [1, '1'], [3, '3'], [10, '10'], [30, '30'], [100, '100'], [300, '300'], [958, '958 s']]) { const x = b.x + posT(t) * b.w; g.fillRect(x, b.y + b.h, 1, 6); g.fillText(s, x, b.y + b.h + 25); }
+    g.fillStyle = INK; g.beginPath(); g.moveTo(xh, b.y - 3); g.lineTo(xh - 11, b.y - 20); g.lineTo(xh + 11, b.y - 20); g.closePath(); g.fill(); g.fillRect(xh - 1, b.y - 3, 2, b.h + 6); g.restore();
+    label(g, text || `T = ${fmtT(T)}`, xh, b.y - 28, INK, 22, 'center', alpha);
+}
+const fmtT = T => T < 10 ? `${T.toFixed(2)} s` : T < 100 ? `${T.toFixed(1)} s` : `${T.toFixed(0)} s`;
+function eyeAxes(g, alpha) { label(g, 'p₁ (upper rod) →', EYEB.x + EYEB.w - 6, EYEB.y + EYEB.h + 34, INK2, 20, 'right', alpha); label(g, '↑ p₂ (lower rod)', EYEB.x + 4, EYEB.y - 12, INK2, 20, 'left', alpha); }
+function wallAxes(g, box, alpha) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'left';
+    for (const E of [50, 100, 150]) { const q = wallXY(box, -PM, E); g.fillText(E + ' J', q[0] + 8, q[1] + 6); } g.restore();
+    label(g, '↑ energy E', box.x + 4, box.y - 12, INK2, 20, 'left', alpha); label(g, 'p₂ (lower rod) →', box.x + box.w - 6, box.y + box.h + 32, INK2, 20, 'right', alpha);
+}
+// the morph: every 4th left-swinging kick of the map moves from (p1, p2) on the map to (p2, E) on the wall, on a shallow arc
+let MIMG = null, MOC = null;
+function morph(g, u, alpha) {
+    if (alpha <= 0.01) return; if (!MIMG) { MIMG = g.createImageData(W, W); MOC = document.createElement('canvas'); MOC.width = W; MOC.height = W; }
+    const px = MIMG.data; px.fill(0); const P = PTS.f, RGB = PTS.c;
+    for (let i = 0; i < NP; i++) {
+        const s0 = eyeXY(P[3 * i], P[3 * i + 1]), s1 = wallXY(WALLB, P[3 * i + 1], P[3 * i + 2]);
+        const x = lerp(s0[0], s1[0], u) + Math.sin(Math.PI * u) * 0.08 * (s1[1] - s0[1]), y = lerp(s0[1], s1[1], u) - Math.sin(Math.PI * u) * 0.08 * (s1[0] - s0[0]);
+        const xi = Math.round(x), yi = Math.round(y);
+        for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) { const X = xi + dx, Y = yi + dy; if (X < 0 || Y < 0 || X >= W || Y >= W) continue; const k = 4 * (Y * W + X); px[k] = RGB[3 * i]; px[k + 1] = RGB[3 * i + 1]; px[k + 2] = RGB[3 * i + 2]; px[k + 3] = 255; }
+    }
+    MOC.getContext('2d').putImageData(MIMG, 0, 0); g.save(); g.globalAlpha = alpha; g.drawImage(MOC, 0, 0); g.restore();
+}
+// four small pictures for scene 16
+function card(g, x, y, w, h, title, kind, alpha) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.strokeStyle = 'rgba(245,241,234,.35)'; g.lineWidth = 1.5; g.strokeRect(x, y, w, h);
+    const cx = x + w / 2, cy = y + h / 2 - 24; g.strokeStyle = ACC; g.fillStyle = ACC; g.lineWidth = 3;
+    if (kind === 'weather') { for (let k = 0; k < 4; k++) { g.beginPath(); for (let i = 0; i <= 60; i++) { const xx = x + 40 + i / 60 * (w - 80), yy = cy - 60 + k * 38 + 14 * Math.sin(i / 60 * 2 * Math.PI + k * 0.8); i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); } }
+    if (kind === 'orbit') { g.beginPath(); g.ellipse(cx, cy, 150, 70, -0.3, 0, 7); g.stroke(); g.beginPath(); g.arc(cx - 40, cy + 10, 16, 0, 7); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(cx + 132, cy - 52, 8, 0, 7); g.fill(); }
+    if (kind === 'sea') { g.globalAlpha = alpha * 0.9; g.beginPath(); for (let i = 0; i <= 80; i++) { const a = i / 80 * 2 * Math.PI, r = 62 + 18 * Math.sin(3 * a) + 10 * Math.cos(5 * a); const xx = cx + 1.6 * r * Math.cos(a), yy = cy + r * Math.sin(a); i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.fill();
+        g.strokeStyle = INK2; g.lineWidth = 2; for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(cx - 190, cy + 105 + 10 * k); g.bezierCurveTo(cx - 60, cy + 70 + 10 * k, cx + 60, cy + 140 + 10 * k, cx + 190, cy + 95 + 10 * k); g.stroke(); } }
+    if (kind === 'arm') { g.strokeStyle = INK; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - 90, cy + 80); g.lineTo(cx - 10, cy - 30); g.lineTo(cx + 100, cy - 10); g.stroke(); g.fillStyle = MUTED; g.fillRect(cx - 130, cy + 80, 80, 14); g.beginPath(); g.arc(cx - 10, cy - 30, 9, 0, 7); g.fillStyle = DARK; g.fill(); g.strokeStyle = ACC; g.lineWidth = 3; g.stroke(); }
+    g.restore(); label(g, title, cx, y + h - 26, INK, 24, 'center', alpha);
+}
+
+// ====================================================================== the clock hand T(f) and the examples' time
+function handT(f) {
+    if (f < ST.first[0]) return T_LO;
+    if (f < ST.ten[0]) return T_LO * 10 ** ramp('first', f, 1.0, 6.5);
+    if (f < ST.fringe[0]) return 3 * (10 / 3) ** ramp('ten', f, 0.8, 5.5);
+    if (f < ST.wall[0]) return 10 * (T_HI / 10) ** ramp('fringe', f, 1.0, 9.5);
+    if (f < ST.floor[0]) return sec('wall', f) < 5.0 ? T_HI : T_LO * (T_HI / T_LO) ** ramp('wall', f, 5.6, 5.6);
+    if (f < ST.matter[0]) return T_LO * (D.floor.watch_s / T_LO) ** ramp('floor', f, 2.4, 7.4);
+    return T_HI;
+}
+function wildT(f) {                                         // seconds of the wild kick's motion shown at frame f
+    const ts = EX.wild.step * H;
+    if (f < ST.gap[0]) return 0; if (f < ST.part[0]) return clamp(sec('gap', f) - 1.5, 0, 4.5);
+    return 4.5 + clamp(sec('part', f) - 0.3, 0, ts - 4.5);
+}
+
+// ====================================================================== one frame
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    const k = sceneOf(f), name = SC[k][0], wild = EX.wild, calm = EX.calm, ts = wild.step * H;
+    // ---------------- scenes 1-8: the pendulum, its twin, the gap
+    if (k <= 7) {
+        const penA = 1 - (name === 'calm' ? 0 : 0), calmU = name === 'calm' ? ramp('calm', f, 0.2, 1.0) : 0;
+        const tw = wildT(f), tc = name === 'calm' ? Math.max(0, sec('calm', f) - 1.2) : 0;
+        const S = name === 'calm' ? stateAt(calm, tc) : stateAt(wild, tw);
+        const twinA = k >= 3 ? ramp('twin', f, 0.6, 1.2) : 0;
+        if (twinA > 0.01) pendulum(g, S[4], S[5], 0.75 * twinA, ACC, 9);
+        pendulum(g, S[0], S[1], penA, INK, 13);
+        if (name === 'calm') label(g, `kick (${calm.p1.toFixed(2)}, ${calm.p2.toFixed(2)})`, 520, 120, INK2, 22, 'left', ramp('calm', f, 0.6, 0.8));
+        // scene 2: the kick, two spins
+        const kA = inScene('kick', f) ? ramp('kick', f, 0.6, 1.0) * (1 - ramp('kick', f, 5.6, 0.8)) : 0;
+        spinArrow(g, PEN.x, PEN.y + PEN.s * 0.55, 46, Math.sign(wild.p1), kA * ramp('kick', f, 0.6, 1), `p₁ = ${wild.p1.toFixed(2)} kg m²/s`);
+        spinArrow(g, PEN.x, PEN.y + PEN.s * 1.55, 46, Math.sign(wild.p2), kA * ramp('kick', f, 1.8, 1), `p₂ = +${wild.p2.toFixed(2)} kg m²/s`);
+        // scene 3: the energy bar
+        const eA = inScene('energy', f) ? ramp('energy', f, 0.5, 0.8) * (1 - ramp('energy', f, 5.2, 0.6)) : 0;
+        if (eA > 0.01) { const fill = ramp('energy', f, 1.0, 2.5), x0 = 520, y0 = 150, w0 = 440; g.save(); g.globalAlpha = eA; g.strokeStyle = 'rgba(245,241,234,.4)'; g.strokeRect(x0, y0, w0, 34); g.fillStyle = ACC; g.fillRect(x0, y0, w0 * fill * wild.E / 100, 34); g.restore();
+            label(g, `E = ${(wild.E * fill).toFixed(1)} J`, x0, y0 - 16, INK, 26, 'left', eA); label(g, '0 J', x0, y0 + 64, MUTED, 18, 'left', eA); label(g, '100 J', x0 + w0, y0 + 64, MUTED, 18, 'right', eA); }
+        // scene 4: the twin's hair
+        const hA = inScene('twin', f) ? ramp('twin', f, 1.6, 0.8) * (1 - ramp('twin', f, 5.2, 0.6)) : 0;
+        if (hA > 0.01) { const tip = [PEN.x, PEN.y + 2 * PEN.s]; ring(g, tip[0], tip[1], (sec('twin', f) - 1.6) / 1.6, 12); label(g, 'twin: upper rod +0.0001 rad', 520, 140, ACC, 24, 'left', hA); label(g, '= 0.1 mm at the end of the rod', 520, 178, INK2, 22, 'left', hA); label(g, 'drawn on top: you cannot see it', 520, 216, MUTED, 20, 'left', hA); }
+        // scenes 5-8: the gap plot
+        const plotA = k >= 4 ? ramp('gap', f, 0.4, 1.0) : 0;
+        if (plotA > 0.01) {
+            const tmax = name === 'calm' ? lerp(8, T_HI, ramp('calm', f, 0.6, 1.6)) : 8;
+            gapFrame(g, tmax, plotA);
+            const wildA = name === 'calm' ? 1 - ramp('calm', f, 0.2, 0.8) : 1;
+            gapCurve(g, wild, name === 'calm' ? 8 : tw, tmax, plotA * wildA, INK, 2.5);
+            if (name === 'calm') gapCurve(g, calm, (T_HI) * ramp('calm', f, 2.0, 5.5), tmax, 1, INK2, 2);
+            if (tw > 0 && name !== 'calm') { const q = gpXY(tw, wild.gap[Math.min(wild.gap.length - 1, Math.floor(tw / wild.bin))], tmax); g.save(); g.fillStyle = INK; g.beginPath(); g.arc(q[0], q[1], 6, 0, 7); g.fill(); g.restore(); }
+        }
+        // scene 6: the stopwatch stops; the kick takes its colour
+        const pA = k >= 5 && k <= 6 ? ramp('part', f, 1.8, 0.6) : 0;
+        if (pA > 0.01) { const q = gpXY(ts, 0.1, 8); ring(g, q[0], q[1], (sec('part', f) - 1.8) / 1.4, 10);
+            g.save(); g.globalAlpha = pA; g.fillStyle = lutCol(ts); g.beginPath(); g.arc(820, 150, 44, 0, 7); g.fill(); g.restore();
+            label(g, `t* = ${ts.toFixed(2)} s`, 820, 240, INK, 28, 'center', pA); label(g, 'its colour', 820, 86, MUTED, 19, 'center', pA); }
+        // scene 7: the straight line, its slope
+        const wA = name === 'why' ? ramp('why', f, 0.8, 1.2) : 0;
+        if (wA > 0.01) { const a = gpXY(0, DTH, 8), b = gpXY(ts, 0.1, 8), u = ramp('why', f, 0.8, 2.0); g.save(); g.globalAlpha = wA; g.strokeStyle = ACC; g.lineWidth = 3.5; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(lerp(a[0], b[0], u), lerp(a[1], b[1], u)); g.stroke(); g.restore();
+            label(g, `slope: ln 1000 / ${ts.toFixed(2)} s = ${(Math.log(1000) / ts).toFixed(2)} per second`, GP.x + 20, GP.y + 40, ACC, 22, 'left', ramp('why', f, 2.6, 0.8)); }
+        if (name === 'calm') { const u = ramp('calm', f, 7.4, 0.8); label(g, `largest gap in 958 s: ${calm.gmax.toFixed(4)}`, GP.x + 20, GP.y + 40, INK2, 22, 'left', u); }
+    }
+    // ---------------- scenes 9-13 and 17: the map
+    const mapA = k === 8 ? ramp('every', f, 1.6, 1.6) : (k >= 9 && k <= 12) ? 1 : k === 13 ? 1 - ramp('wall', f, 0.4, 0.6) : k === 16 ? ramp('back', f, 0.2, 1.2) : 0;
+    if (mapA > 0.01) {
+        const T = handT(f), fullA = k === 8 ? 1 : k === 9 ? 1 - ramp('hand', f, 0.6, 1.4) : k === 16 ? 1 : 0;
+        if (k >= 9 && k <= 13) drawPic(g, PIC.eye, T, EYEB, mapA);
+        if (fullA > 0.01) drawPic(g, PIC.eye, null, EYEB, mapA * fullA);
+        eyeAxes(g, mapA);
+        if (k >= 9 && k <= 13) scaleBar(g, 780, T, mapA * ramp('hand', f, 1.0, 1.0));
+        if (k === 16) scaleBar(g, 780, T_HI, mapA);
+        if (k === 8) { for (const [M, t0, txt] of [[wild, 0.2, `parted at ${ts.toFixed(2)} s`], [calm, 0.9, 'not parted in 958 s']]) { const q = eyeXY(M.p1, M.p2), a = ramp('every', f, t0, 0.5);
+            g.save(); g.globalAlpha = a; g.fillStyle = M === wild ? lutCol(ts) : '#000'; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fill(); g.stroke(); g.restore(); ring(g, q[0], q[1], (sec('every', f) - t0) / 1.2, 10); label(g, txt, q[0] + 18, q[1] - 16, INK, 21, 'left', a * (1 - ramp('every', f, 6.6, 0.8))); } }
+        if (k === 12) label(g, 'black far from any border: watched 95.8 s', EYEB.x + 8, EYEB.y + EYEB.h - 14, MUTED, 18, 'left', ramp('fringe', f, 9.0, 0.8));
+    }
+    // ---------------- scene 14: the map bends into the wall; the hand runs again
+    if (k === 13) {
+        const mu = ramp('wall', f, 0.4, 3.4); morph(g, mu, 1 - ramp('wall', f, 4.0, 0.8));
+        const wA = ramp('wall', f, 3.6, 0.8), T = handT(f);
+        if (sec('wall', f) < 5.0) drawPic(g, PIC.wall, null, WALLB, wA); else { drawPic(g, PIC.wall, T, WALLB, 1); drawPic(g, PIC.wall, null, WALLB, 1 - ramp('wall', f, 5.0, 0.6)); }
+        wallAxes(g, WALLB, wA); scaleBar(g, 800, T, ramp('wall', f, 5.0, 0.6));
+    }
+    // ---------------- scene 15: the wall moves up; the floor slides in; the hand runs on the floor
+    if (k === 14) {
+        const u = ramp('floor', f, 0.2, 1.6), box = lerpBox(WALLB, WALLS, u); drawPic(g, PIC.wall, null, box, 1 - 0.35 * u); wallAxes(g, box, 1 - u);
+        const fA = ramp('floor', f, 1.2, 1.0), T = handT(f); drawPic(g, PIC.floor, T, FLOORB, fA);
+        const EL = D.floor.E, r = Math.sqrt(2 * EL / 3), a = wallXY(box, -r, EL), b = wallXY(box, r, EL), lA = ramp('floor', f, 1.6, 0.8);
+        g.save(); g.globalAlpha = lA; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+        const fx = FLOORB.x + FLOORB.w / 2, fy0 = FLOORB.y + (7.795 - r) / 15.59 * FLOORB.h, fy1 = FLOORB.y + (7.795 + r) / 15.59 * FLOORB.h; g.setLineDash([10, 6]); g.beginPath(); g.moveTo(fx, fy0); g.lineTo(fx, fy1); g.stroke(); g.restore();
+        label(g, `wall row ${EL.toFixed(2)} J`, b[0] + 12, b[1] + 8, INK, 20, 'left', lA); label(g, 'floor: the leaf at 91.06 J', FLOORB.x, FLOORB.y - 14, INK2, 20, 'left', fA);
+        label(g, 'its middle line θ₂ = 0', fx + 12, fy0 - 10, INK, 20, 'left', lA); label(g, 'θ₂ (lower rod at the flash) →', FLOORB.x + FLOORB.w, FLOORB.y - 14, INK2, 19, 'right', fA);
+        scaleBar(g, 960, T, fA);
+    }
+    // ---------------- scene 16: four pictures
+    if (k === 15) {
+        const a = n => ramp('matter', f, 0.4 + 0.5 * n, 0.8) * (1 - ramp('matter', f, 8.2, 0.6));
+        card(g, 40, 60, 460, 420, 'weather forecasts', 'weather', a(0)); card(g, 524, 60, 460, 420, 'asteroid orbits', 'orbit', a(1));
+        card(g, 40, 520, 460, 420, 'oil on the sea', 'sea', a(2)); card(g, 524, 520, 460, 420, 'linked arms, cranes', 'arm', a(3));
+    }
+    captions(f); readout(f, k);
+}
+function captions(f) {
+    const k = sceneOf(f), t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+const pct = v => `${(100 * v).toFixed(1)} %`;
+function readout(f, k) {
+    const wild = EX.wild, calm = EX.calm, ts = wild.step * H; let t;
+    if (k === 0) t = `θ₁ = 0   θ₂ = 0   (rods straight down)`;
+    else if (k === 1) t = `p₁ = ${wild.p1.toFixed(2)}   p₂ = +${wild.p2.toFixed(2)}  kg m²/s`;
+    else if (k === 2) t = `E = (6/7)p₁² − (18/7)p₁p₂ + (24/7)p₂²\n  = ${wild.E.toFixed(2)} J`;
+    else if (k === 3) t = `Δθ₁ = 0.0001 rad`;
+    else if (k <= 5) { const tw = wildT(f), g = wild.gap[Math.min(wild.gap.length - 1, Math.floor(tw / wild.bin))]; t = `t = ${tw.toFixed(2)} s   gap = ${g.toExponential(2)}${k === 5 && tw >= ts - 1e-9 ? `\nparted at step ${wild.step.toLocaleString('en')}: t* = ${ts.toFixed(4)} s (stored: ${D.examples.wild.tstar.toFixed(4)} s)` : ''}`; }
+    else if (k === 6) t = `gap ≈ 0.0001 · e^(σt)  ⇒  t* = ln 1000 / σ ≈ 6.9 / σ\nσ = ${(Math.log(1000) / ts).toFixed(3)} per second`;
+    else if (k === 7) t = `p₁ = ${calm.p1.toFixed(2)}   p₂ = ${calm.p2.toFixed(2)}   E = ${calm.E.toFixed(2)} J\ngap never reached 0.1 in 958 s (largest ${calm.gmax.toFixed(4)})`;
+    else if (k === 8) t = `${D.eye.full_starts.toLocaleString('en')} kicks computed; shown: ${PIC.eye.n.toLocaleString('en')}, one per pixel`;
+    else if (k <= 12) { const T = handT(f); t = `T = ${fmtT(T)}   lit ${pct(litShare(PIC.eye, T))} of the kicks shown`; }
+    else if (k === 13) { const T = handT(f); t = sec('wall', f) < 5.0 ? `each kick: (p₁, p₂) → (p₂, E); rings every 0.2 J to 200 J (run r1)` : `wall: T = ${fmtT(T)}   lit ${pct(litShare(PIC.wall, T))}`; }
+    else if (k === 14) { const T = handT(f), sv = Object.values(D.leaf_vs_wall.rings).map(v => v.same_verdict); t = `floor: T = ${fmtT(T)}   lit ${pct(litShare(PIC.floor, T))} of ${PIC.floor.n.toLocaleString('en')}\nwall row and middle line: ${(100 * Math.min(...sv)).toFixed(1)}–${(100 * Math.max(...sv)).toFixed(1)} % same verdict`; }
+    else if (k === 15) t = `t* ≈ 6.9 / σ: the time until small errors have grown 1000 times`;
+    else t = `T = 958 s   lit ${pct(litShare(PIC.eye, T_HI))} of the kicks shown`;
+    if ($('read').textContent !== t) $('read').textContent = t;
+}
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) }), wild = EX.wild, calm = EX.calm, ex = D.examples;
+    const stored = Math.round(ex.wild.tstar / H); add('wild kick: page parts at the stored step', wild.step === stored, `page step ${wild.step}, stored ${stored} (t* ${ex.wild.tstar} s)`);
+    add('calm kick: no parting within 958 s in the page', calm.step < 0 && calm.gmax < 0.1, `largest gap ${calm.gmax.toExponential(3)}`);
+    add('same energy for both kicks (to 0.3 J)', Math.abs(wild.E - calm.E) < 0.3, `${wild.E.toFixed(3)} J, ${calm.E.toFixed(3)} J`);
+    add('energy kept by the integrator: largest relative change (calm over 958 s, wild over 8 s)', calm.drift < 1e-4 && wild.drift < 1e-6, `${calm.drift.toExponential(1)} (${(1000 * calm.drift * calm.e0).toFixed(1)} mJ of ${calm.e0.toFixed(1)} J), ${wild.drift.toExponential(1)}`);
+    for (const nm of ['eye', 'wall', 'floor']) {
+        const P = PIC[nm], m = D[nm]; let worst = 0; for (const [T, v] of Object.entries(m.lit)) worst = Math.max(worst, Math.abs(litShare(P, Number(T)) - v));
+        add(`${nm}: lit shares counted in the page = the data script's counts`, worst < 1e-9, `largest difference ${worst.toExponential(1)}`);
+        add(`${nm}: stored arrays read back identical`, m.readback, m.t + ', ' + m.rgb);
+        add(`${nm}: starts shown`, P.n === m.starts, `${P.n} of ${m.starts}`);
+    }
+    for (const nm of ['eye', 'floor']) { const m = D[nm]; let worst = 0; for (const [T, v] of Object.entries(m.lit)) worst = Math.max(worst, Math.abs(v - m.full_lit[T])); add(`${nm}: one start per pixel against all stored starts`, worst < 0.005, `largest difference ${(100 * worst).toFixed(2)} points`); }
+    // lit pixels must carry exactly their stored colour, unlit ones black (read back from the live canvas)
+    const P = PIC.eye, T = 10, cv = lightAt(P, T), px = cv.getContext('2d').getImageData(0, 0, P.w, P.h).data; let bad = 0, transparent = 0;
+    for (let i = 0; i < P.w * P.h; i++) { const v = P.t[i]; if (px[4 * i + 3] !== 255) { transparent++; continue; } const on = v >= 0 && v <= T; for (let c = 0; c < 3; c++) if (px[4 * i + c] !== (on ? P.c[3 * i + c] : 0)) { bad++; break; } }
+    add('eye at T = 10 s: every pixel read back = stored colour if lit, black if not (alpha first)', bad === 0 && transparent === 0, `${bad} wrong, ${transparent} transparent`);
+    SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5 && words <= 28, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    return out;
+}
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    D = await (await fetch(ASSETS + 'data.json')).json(); PM = D.wall.p2[1];
+    const bin = async n => (await fetch(ASSETS + n)).arrayBuffer();
+    for (const nm of ['eye', 'wall', 'floor']) PIC[nm] = makePic(nm, await bin(D[nm].t), await bin(D[nm].rgb));
+    const buf = await bin(D.points.file); NP = D.points.n; PTS = { f: new Float32Array(buf, 0, 3 * NP), c: new Uint8Array(buf, 12 * NP, 3 * NP) };
+    const ex = D.examples;
+    EX.wild = Object.assign(pair(ex.wild.p1, ex.wild.p2, 8, 8, 1 / 60), { p1: ex.wild.p1, p2: ex.wild.p2, E: ex.wild.E });
+    EX.calm = Object.assign(pair(ex.calm.p1, ex.calm.p2, T_HI, 10, 0.5), { p1: ex.calm.p1, p2: ex.calm.p2, E: ex.calm.E });
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, fps: FPS, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>

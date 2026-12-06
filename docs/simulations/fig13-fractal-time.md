@@ -13,8 +13,9 @@ parting time t*.
 3. **Paint**: `measure_fractal_deep.py paint`, `sweep_post.py paint` (`paint_fractal_deep.py` is the older viridis painter), one start per pixel on the scale of `watch_scale.py` (dark red 0.3 s to pale yellow
    958 s, black = not parted), every picture read back against the stored t*.
 4. **Films**: data scripts (`film_*_data.py`, `wall_data.py`, `gift/crowds_data.py`) and pages in `tools/fig13/gift/` (`fractal-*.html`,
-   `crowds.html`, `dome.html`, `ellipse.html`, `trajectory.html`), rendered by `gift/render_film_fps.cjs` or on Kaggle by
-   `kaggle_film_launch.py` + `kaggle_film_render.py`.
+   `crowds.html`, `dome.html`, `ellipse.html`, `trajectory.html`, `fractal-watch.html` with `film_watch_data.py`), rendered by `gift/render_film_fps.cjs`
+   or on Kaggle by `kaggle_film_launch.py` + `kaggle_film_render.py` (the renderer uses the page's FILM.fps, else 30; large data can be fetched
+   from an R2 index instead of packed into the notebook).
 5. **Live prototype**: `gift/fractal-live.html` with tiles from `live_data.py`.
 
 ## Where everything is listed

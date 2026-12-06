@@ -73,6 +73,8 @@ def sim_doc(fig, sid):
 
 # (pattern, description, doc). The first matching pattern wins. A description may be a function of the regex match.
 RULES = [
+    (r'tools/fig13/film_watch_data\.py', 'Fig. 13 parting time: data of the film The watch runs: eye, wall and floor t* with their colours, one start per pixel, the two example kicks, lit shares, read back.', 'docs/simulations/fig13-fractal-time.md'),
+    (r'tools/fig13/gift/fractal-watch\.html', 'Fig. 13 parting time: film source: The watch runs (a clock hand lights each kick when its twins part; 17 scenes, 60 fps).', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/film_shapes_data\.py', 'Fig. 13 parting time: data and checks of the film One pendulum, many shapes (frames from the lambda and mu sweeps).', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/film_sheet_data\.py', 'Fig. 13 parting time: data and checks of the film One line of a larger picture (the leaf).', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/film_strobe_data\.py', 'Fig. 13 parting time: data of the film The strobe: leaf and eye pictures averaged in linear light, read back, and the probe steps.', 'docs/simulations/fig13-fractal-time.md'),
