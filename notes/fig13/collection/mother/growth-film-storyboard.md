@@ -47,8 +47,9 @@ line: the wall's 91 J row is the floor's middle line θ₂ = 0. Measured: the sa
 (`tools/fig13/wall_data.py`, `data.json` key `leaf_vs_wall`).
 
 **What the fringes measure.** At the edge of the black tree island (run z3, the daughter session's measurement), the fraction of kicks
-whose verdict flips under a nudge of size ε falls only like ε^α with α ≈ 0.5. So making the start 100 times more precise cuts the risk of a
-wrong forecast only 10 times. The border's box dimension is D = 2 − α ≈ 1.5: more than a line, less than an area.
+whose verdict flips under a nudge of size ε falls like ε^α with α ≈ 0.4–0.5 over 1.2 decades. If that holds, making the start 100 times
+more precise cuts the risk of a wrong forecast only about 10 times, and the border's box dimension is D = 2 − α ≈ 1.55 ± 0.1. The daughter
+session's own verdict (6 Dec): suggested, not proven; run z4, ten times finer, is testing it. The film may state this only after z4.
 
 ## 3. Applications (where "how long until a forecast fails" is the question)
 
