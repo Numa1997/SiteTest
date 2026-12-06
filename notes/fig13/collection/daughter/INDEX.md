@@ -32,7 +32,7 @@ fixed dome, and what a trajectory is.
 | z1 | Kaggle `fig-13-fractal-tail` v6 | fingers left of the 60° trunk, E 85–135 J × φ 38–58°, 1200 × 1920 | fingers split into thinner fingers with pale late-parting fringes | `kaggle-z1.json` |
 | z2 | Kaggle v7 | most mixed block of z1, 1920 × 3072 | colour compressed (t* 21–585 s); the 8-point tail was too narrow, so some black may be unfollowed | `kaggle-z2.json` |
 | z3 | Kaggle v8 | right edge of the calm tree island, E 25–36 J × φ 88.5–97.5°, 1100 × 1800, every unparted start to 958 s | 54.5 % parted within 95.8 s, 47,491 more by 958 s; fractal test below | `kaggle-z3.json`, tests `z3-fractal-tests.json` |
-| z4 | Kaggle v9, **running** (launched 6 Dec 01:19 Berlin) | 10× finer than z3 in its most mixed block: E 32.155–33.254 J × φ 94.3525–95.252°, 1100 × 1800; every 10th row and column on a z3 start | due: does the flat slope of f(k) continue below one z3 pixel? | will be `kaggle-z4.json` (see section 7) |
+| z4 | Kaggle `fig-13-fractal-tail` v9/v10, **queued** (submitted 6 Dec 01:19 and 02:03 Berlin; not started by 02:05) | 10× finer than z3 in its most mixed block: E 32.155–33.254 J × φ 94.3525–95.252°, 1100 × 1800; every 10th row and column on a z3 start | due: does the flat slope of f(k) continue below one z3 pixel? | will be `kaggle-z4.json` (see section 7) |
 | analysis | container, stored arrays only | `fractal_tests.py` on z3; `falloff_fit.py` on r1 shares | below | `z3-fractal-tests.json`; `notes/fig13/bigstructure/falloff_fit.json` |
 
 ## 4. Films (rendered on Kaggle CPU with Playwright, each with numeric checks, stills and an MP4; none judged by Numa, none on the site)

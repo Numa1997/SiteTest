@@ -136,8 +136,14 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 - What ran locally, not on Kaggle (Numa: everything on Kaggle): the CPU preview and CPU zoom 1 (before that rule), the paintings, 3-D renders,
   read-backs, fractal tests and fits on stored arrays (analysis only, no new pendulum integration since the rule). Long runs must checkpoint.
 
+- 6 Dec 02:05 Berlin, z4 check: no run had started. `fig-13-fractal-tail` returns status {} (other notebooks return COMPLETE), 0 s GPU
+  reserved, empty log; version 9 holds the z4 source. Resubmitted as v10 (same request): still {}. A fresh notebook `fig-13-z4` was refused:
+  "Maximum batch GPU session count of 2 reached." So two GPU batch sessions are queued on the account and none is running: most likely
+  z4 v9 and v10 (if both run, about 2 × 76 min GPU; the notebook keeps only the latest version's output). The cancel API needs a session ID
+  that no reachable endpoint lists, so nothing was cancelled. Numa can see and cancel queued versions on kaggle.com (notebook page, Versions).
+
 ## Running
-- z4 on Kaggle GPU (`fig-13-fractal-tail` v9, launched 6 Dec 01:19 Berlin, about 76 min once started). A scheduled check fires 02:01 Berlin.
+- z4 QUEUED on Kaggle (`fig-13-fractal-tail` v9 and v10, the same job; the account's 2 batch GPU slots are taken by queued sessions; about 76 min once started). A scheduled check fires 02:01 Berlin.
   When done: download v9's output FIRST (the notebook keeps only its latest version's output; do not reuse `fig-13-fractal-tail` before),
   check GPU = processor and K = E, agreement with z3 on every 10th row and column, R2 with an index (`runs/r2/kaggle-z4.json`), paint
   (fixed and contrast, read-back), `fractal_tests.py` on z4, then RUNS row, this file, `collection/daughter/INDEX.md`, PLOTS (gallery.py);
