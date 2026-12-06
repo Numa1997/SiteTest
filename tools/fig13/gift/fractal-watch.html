@@ -307,7 +307,7 @@ function renderFrame(f) {
         g.save(); g.globalAlpha = lA; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
         const fx = FLOORB.x + FLOORB.w / 2, fy0 = FLOORB.y + (7.795 - r) / 15.59 * FLOORB.h, fy1 = FLOORB.y + (7.795 + r) / 15.59 * FLOORB.h; g.setLineDash([10, 6]); g.beginPath(); g.moveTo(fx, fy0); g.lineTo(fx, fy1); g.stroke(); g.restore();
         label(g, `wall row ${EL.toFixed(2)} J`, b[0] + 12, b[1] + 8, INK, 20, 'left', lA); label(g, 'floor: the leaf at 91.06 J', FLOORB.x, FLOORB.y - 14, INK2, 20, 'left', fA);
-        label(g, 'its middle line θ₂ = 0', fx + 12, fy0 - 10, INK, 20, 'left', lA); label(g, 'θ₂ (lower rod at the flash) →', FLOORB.x + FLOORB.w, FLOORB.y - 14, INK2, 19, 'right', fA);
+        label(g, 'its middle line θ₂ = 0', fx + 12, fy1 + 24, INK, 20, 'left', lA); label(g, 'θ₂ (lower rod at the flash) →', FLOORB.x + FLOORB.w, FLOORB.y - 14, INK2, 19, 'right', fA);
         scaleBar(g, 960, T, fA);
     }
     // ---------------- scene 16: four pictures

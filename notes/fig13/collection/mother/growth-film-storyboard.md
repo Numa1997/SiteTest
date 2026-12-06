@@ -2,7 +2,7 @@
 
 Written 6 December 2026 by the mother session, following the skill `film-storyboard`. Built the same day as
 `tools/fig13/gift/fractal-watch.html` (data `tools/fig13/film_watch_data.py`, R2 index `notes/fig13/runs/r2/film-watch.json`); scenes 1 and 10
-were lengthened to 5.5 s (reading time), so the film runs 137 s. The film counts the starts it shows (one per pixel), so its wall shares are
+were lengthened to 5.5 s (reading time), so the film runs 141 s. The film counts the starts it shows (one per pixel), so its wall shares are
 those of the left-swinging half: 24.6 % at 10 s, 33.5 % at 958 s. Every number below was read from
 stored arrays on 6 December 2026 (the command is at the end), never from a picture.
 
