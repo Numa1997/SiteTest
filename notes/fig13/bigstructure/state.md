@@ -178,6 +178,21 @@ Plan:
  C. Control across the sea (targeting with tiny kicks), after the research workflow reports.
 Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: methods, Jacobi metric, control.
 
+- 6 Dec 15:40 Berlin, topology work so far:
+  * `fig-13-topology` v1–v3 (Kaggle CPU, `tools/fig13/kaggle_topology.py`), 290 orbits × 600 s at 40 J. Checks: curvature symbolic vs finite
+    differences 1.2e-5; geodesic of 2(E − V)M vs physical path 3.0e-5 rad over 10 s; energy drift 8.7e-5 J. Results: 37 island orbits, 253 sea;
+    exponent from J″ + K J = 0 / twin rate: median 0.997, corr 0.998 (a theorem confirmed, proves the geometry code); K spread along the path
+    islands 0.021 vs sea 0.95; lower rod's action per turn spread islands 3.2 % vs sea 50 %. WITHDRAWN: "share of time on K < 0 vs chaos,
+    r = −0.98" (two clusters, not a trend). Stored `runs/r2/topology-40J.json`.
+  * CORRECTION: the calm kick lies on the TOP island (section dots p₂ ≈ 3.1–3.3, the lower rod spins round), not the bottom one; the bottom island
+    (p₂ ≈ −2.4…−4.8, |θ₂| < 2.3) is a different stable motion (the lower rod swings, never turns over). I said "bottom" to Numa earlier: wrong.
+  * Research workflow (wf_474b6fd8-816): sources confirmed (Albu-Schäffer & Sachtler eq. 10; Casetti-Pettini-Cohen eqs. 39–40; their eq. 41 is off
+    by 2 for this metric; Kaheman-Kutz-Brunton 2022 tubes); plan: doughnuts, Jacobi geometry, transfer across the sea.
+  * Film "Islands in a sea" (`tools/fig13/gift/islands.html`, 13 scenes, 199 s), data `topology_film.json` in R2; all claim checks pass
+    headless (geodesic check uses Hermite interpolation with exact ω = M⁻¹p); render `fig-13-films-islands` v1 on Kaggle CPU (data fetched from R2).
+  * Control (`tools/fig13/kaggle_control.py`, `fig-13-control` v1 running): top island (spinning) → bottom island (swinging) with two energy-keeping
+    kicks at strobe moments; direct jump needs |Δp| = 10.19; verified captures, the no-entry-kick control, success rate.
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1, queued), films dome v2 and ellipse v3 (Kaggle CPU). Collect, check, store, report.
 
