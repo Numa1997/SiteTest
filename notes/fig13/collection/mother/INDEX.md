@@ -70,9 +70,11 @@ Derived arrays (merges, borders, leaf, live tiles): `RUNS.md` section 2. Earlier
   on one line, with the same verdict on 98.0–98.2 % of that line; the eye on the wall agrees with run r1 on 97.8 %; the right-swinging half is
   the mirror image (99.95 % same verdict). Handle: `tools/fig13/wall_data.py`, `data.json` keys `leaf_vs_wall`, `eye_on_wall`, `mirror`.
 - Fact: box counts of the border bend (local slope 1.2 → 1.8), so no dimension is claimed from them. Handle: `border_from_stored.py`.
-- Fact (daughter session, run z3, revised 6 Dec with controls): the local slope of the uncertainty fraction is flat at 0.39–0.47 only over
-  1.2 decades (k = 1…16), so D ≈ 1.55 ± 0.1 is suggested, not proven; the whole-range fit can be faked by many smooth stripes. Run z4
-  (ten times finer) is testing it. Handle: `RUNS.md` rows z3, z4; `notes/fig13/runs/r2/z3-fractal-tests.json`.
+- Fact (daughter session, runs z3 + z4, 6 Dec): z4, ten times finer inside z3's most mixed block, agrees with z3 on all 19,800 shared
+  starts. z3's noise-like pixels resolve into straight stripes of many widths, and the flip share f(k) of z3 and z4 lies on one power law:
+  α ≈ 0.47 along φ over 2.5 decades (0.1 to 30 z3 pixels), α ≈ 0.40 along E until it saturates. So D = 2 − α ≈ 1.55 ± 0.05: the island
+  border is fractal over at least 2.5 decades. Still open: the cut dimension is not flat, so α = 1 − D_cut is not met. Handle: `RUNS.md`
+  rows z3, z4; `notes/fig13/runs/r2/kaggle-z4.json` (pictures `z3z4_join.png`, `z4_zoom4_fixed.png`); `daughter/INDEX.md` section 6.
 - Fact: 32-bit GPU arithmetic gives a wrong map (88 % vs 40 % parted); a double-single main motion with a 32-bit difference gives 99.65 % the
   same verdict. Handle: `notes/fig13/live/*.json`.
 - Inference: t* ≈ ln(1000)/σ, so the map is a finite-time Lyapunov exponent map read backwards. Not yet checked kick by kick.

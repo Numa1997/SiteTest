@@ -46,10 +46,10 @@ p₁ = 1.5 p₂ ∓ (7/12)√((24/7)E − (36/7)p₂²); the minus root swings t
 line: the wall's 91 J row is the floor's middle line θ₂ = 0. Measured: the same verdict on 98.0 to 98.2 % of the line
 (`tools/fig13/wall_data.py`, `data.json` key `leaf_vs_wall`).
 
-**What the fringes measure.** At the edge of the black tree island (run z3, the daughter session's measurement), the fraction of kicks
-whose verdict flips under a nudge of size ε falls like ε^α with α ≈ 0.4–0.5 over 1.2 decades. If that holds, making the start 100 times
-more precise cuts the risk of a wrong forecast only about 10 times, and the border's box dimension is D = 2 − α ≈ 1.55 ± 0.1. The daughter
-session's own verdict (6 Dec): suggested, not proven; run z4, ten times finer, is testing it. The film may state this only after z4.
+**What the fringes measure.** At the edge of the black tree island (runs z3 and z4, the daughter session's measurement), the fraction
+of kicks whose verdict flips under a nudge of size ε falls like ε^α with α ≈ 0.47 over 2.5 decades. So making the start 100 times more
+precise cuts the risk of a wrong forecast only about 9 times (100^0.47 ≈ 8.7), and the border's box dimension is D = 2 − α ≈ 1.55 ± 0.05:
+more than a line, less than an area. Open: the cut dimension is not flat, so α = 1 − D_cut is not met; the film states D with that caveat.
 
 ## 3. Applications (where "how long until a forecast fails" is the question)
 
