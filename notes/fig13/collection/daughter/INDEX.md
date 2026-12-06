@@ -71,7 +71,7 @@ fixed dome, and what a trajectory is.
   separatrix (the KAM picture). The chaotic share should then go to zero. There is no singularity.
 - **Fact: the fall-off.** The share parting within 958 s falls from 8.4 % at 200 J to 4.3 % at 600 J. On 150–600 J the best of three fits
   is s = 0.036 + 487·E^(−1.73) (rms 0.0032; a pure power law gives 0.0045, an exponential 0.0075).
-  - Inference, untested: the 3.6 % "floor" may be twins parting by shear rather than by chaos. On a regular motion the 1e-4 offset changes
+  - Tested 6 Dec (`shear_test.json`): the ratio t(0.1)/t(0.01) is 1.5 for exponential growth and 10 for linear drift; at 500–600 J the median is 2.1 and 18 % are shear-like, so ≈ 82 % of the floor is chaos (≈ 3.5 % of a ring at 600 J). Earlier guess, kept for the record: the 3.6 % "floor" may be twins parting by shear rather than by chaos. On a regular motion the 1e-4 offset changes
     the frequency slightly, and at about 25 rad/s that drifts about 2 rad in 958 s, which is more than the 0.1 gap.
   - Handle: `notes/fig13/bigstructure/falloff_fit.json`.
 - **Fact: is the island border fractal? (z3, revised 6 Dec with controls)**
@@ -82,7 +82,7 @@ fixed dome, and what a trajectory is.
   - The structure is not cleanly "Cantor × line": flips along the strands are only 2–3 times rarer than across, with the same exponent.
   - α ≈ 0.43 and the cut dimension D_cut ≈ 0.4 do not satisfy α = 1 − D_cut. That gap is unresolved.
   - Verdict after z3 alone: D ≈ 1.55 ± 0.1, suggested, not proven. Handle: `z3-fractal-tests.json`.
-  - **z4 (6 Dec), the decisive test:** ten times finer in z3's most mixed block. The flip share f(k) of z3 and z4 lies on one power law: along φ α ≈ 0.47 from 0.1 to 30 z3 pixels (2.5 decades), along E α ≈ 0.40 until f saturates. So the border is fractal over at least 2.5 decades: **D = 2 − α ≈ 1.55 ± 0.05** (Fact: `kaggle-z4.json`, pictures `z3z4_join.png`, `z4_fractal_tests.json`). Still open: the cut dimension is not flat, so α = 1 − D_cut is not met; the border is a stack of straight stripes of many widths, a fractal that looks straight.
+  - **z4 (6 Dec), the decisive test:** ten times finer in z3's most mixed block. The flip share f(k) of z3 and z4 lies on one power law: along φ α ≈ 0.47 from 0.1 to 30 z3 pixels (2.5 decades), along E α ≈ 0.40 until f saturates. So the border is fractal over at least 2.5 decades: **D = 2 − α ≈ 1.55 ± 0.05** (Fact: `kaggle-z4.json`, pictures `z3z4_join.png`, `z4_fractal_tests.json`). Cut dimension (6 Dec, `cut_resolution.py`, validated on Cantor 0.615 vs 0.631 and smooth stripes): switches on a fixed cut against grid step give D_cut 0.57 along E and 0.52 along φ, matching 1 − α (0.60, 0.53); the earlier gap was a biased estimator. The border is a stack of straight stripes of many widths, a fractal that looks straight.
 - **Fact: fractals can look straight.** The Cantor-strips control is made of straight parallel stripes, yet any cut across them has
   dimension 0.631: the roughness is in how the stripes are spaced, not in their shape. Handle: `fractal_tests.py`, the function `cantor_strips`.
 - **Fact: a calm trajectory keeps to a groove; a wild one roams.** At 40 J a calm kick covers 2.8 % of the energy dome in 60 s and a wild one

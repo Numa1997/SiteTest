@@ -1,0 +1,38 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-06/open-problems/",
+ "note": "Open problems of the big-space session solved 6 Dec: cut dimension by grid refinement (with Cantor and smooth controls), z4 watch dependence, shear test of the high-energy floor",
+ "total_bytes": 84877,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/open-problems/cut_resolution.png",
+   "file": "cut_resolution.png",
+   "size": 79415,
+   "sha256": "ad48b76eac49fd86328f1eaada3d8b1152ab12904e1ad9badbabde2c68ec737a",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/open-problems/cut_resolution.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/open-problems/cut_resolution.json",
+   "file": "cut_resolution.json",
+   "size": 2683,
+   "sha256": "6ac747ce07dbc083df44163d332c4a4c8240cad859a122538ab68518e09dc89f",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/open-problems/cut_resolution.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/open-problems/z4_watch_flips.json",
+   "file": "z4_watch_flips.json",
+   "size": 860,
+   "sha256": "6856d6746b9e368b0fea695946a360dae24c36e686c0180a47e36c1ae9107fb6",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/open-problems/z4_watch_flips.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/open-problems/shear_test.json",
+   "file": "shear_test.json",
+   "size": 1919,
+   "sha256": "f03e1c6c202a8029d92e489a64d50f17ca3872c22e0bf9364968d27253379c5a",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/open-problems/shear_test.json"
+  }
+ ]
+}

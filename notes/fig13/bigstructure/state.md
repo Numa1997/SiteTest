@@ -146,8 +146,27 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 
 - 6 Dec 06:40 Berlin: z4 COMPLETE (v10; v9 never ran). Downloaded first, all checks pass, stored `runs/r2/kaggle-z4.json`, painted (read-back identical on all 1,980,000 starts). z4 (10× finer, most mixed z3 block): the noise-like z3 pixels resolve into straight stripes of many widths; f(k) of z3 and z4 join into one power law: along φ α ≈ 0.47 from 0.1 to 30 z3 pixels (2.5 decades), along E α ≈ 0.40 until f saturates; local α across 0.42–0.45 for k = 1…16 z4 pixels at 958 s and 319 s. D = 2 − α ≈ 1.55 ± 0.05. Open: the cut dimension is not flat (local 0.23–0.93), so α = 1 − D_cut is still not met; at watches ≤ 95.8 s the z4 block looks different (few partings yet).
 
+- 6 Dec 07:10 Berlin. Numa: "solve and resolve all of them". All six open problems:
+  1. Cut dimension SOLVED (`cut_resolution.py`): the old estimator (boxes around the switches of one grid) was biased low near the grid
+     (sub-grid stripes are sampled at random and look like scattered points, D = 0). Right measure: switches on a fixed cut against grid step,
+     using z4 thinned by m (= the same run on an m-times coarser grid). Controls: 1-D Cantor 0.615 (true 0.631); smooth stripes: local slope
+     falls to 0.06–0.10 on fine grids. Data: D_cut 0.55–0.59 along E (1 − α_E = 0.60), 0.50–0.55 along φ (1 − α_φ = 0.53), flat to the finest
+     grid; z3's own switch count 23.5 = z4 thinned to z3's grid 23.3. The α/D_cut gap is closed: D = 1 + D_cut = 2 − α ≈ 1.55.
+  2. z4 short watches EXPLAINED (`z4_watch_flips.json`): at 95.8 s, 99 % of flipping neighbour pairs are a start that parted in the last half of
+     the watch beside one that parts later anyway: the short-watch border is a moving front of parting times inside the chaotic stripes, not
+     the calm/chaos border. The exponent is the same at 319 s and 958 s (local α 0.42–0.45).
+  3. High-energy floor TESTED (`shear_test.py`, `shear_test.json`): t(0.1)/t(0.01) is 1.5 for exponential growth, 10 for linear drift. 15–30 J: 1.49.
+     500–600 J: median 2.1, 18 % above 5 (shear-like, mostly late partings). So about 82 % of the share at 500–600 J is chaos: chaotic share ≈ 3.5 %
+     at 600 J, not yet falling to zero; whether it does needs rings above 600 J.
+  4. Third proof leg: ALREADY IN HAND, now recorded: the CPU preview (numba, independent code) and r1 (GPU) agree on 99.97 % of 205,312 shared starts;
+     every Kaggle run re-integrates 1,024 kicks on the processor (identical); z3 and z4 agree on 100 % of 19,800 shared starts.
+  5. Films: dome label moved below the panel title (y0 + 68), ellipse scene-3 trail thicker and brighter; re-render on Kaggle CPU:
+     `fig-13-films-dome` v2, `fig-13-films-ellipse` v3 (launched 07:00).
+  6. Mother's trunk-edge window: job w1 (E 100–150 J × φ 64.5–67.5°, 540 × 960, the sharp right edge of the 60° trunk, every unparted start to 958 s),
+     notebook `fig-13-trunk-edge` v1, queued 06:55 Berlin.
+
 ## Running
-- nothing
+- w1 trunk edge (`fig-13-trunk-edge` v1, queued), films dome v2 and ellipse v3 (Kaggle CPU). Collect, check, store, report.
 
 ## Next (handoff)
 1. z4: done (see 06:40). Remaining question: why the cut dimension is not flat.
