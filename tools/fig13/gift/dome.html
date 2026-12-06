@@ -157,7 +157,7 @@ function sqPanel(g, nm, f, t, a) {
     const s1 = st(nm, t), n = s1[7], A = TR[nm].a, from = Math.max(0, Math.round(trailFrom(f, t) / (SUB * H))); g.strokeStyle = col; g.lineWidth = 2; g.globalAlpha = 0.7 * a; g.beginPath();
     for (let k = from; k <= n; k++) { const q = sqP(nm, A[k * 7 + 2] ** 2, A[k * 7 + 3] ** 2); k === from ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); } g.stroke();
     g.globalAlpha = a; const q = sqP(nm, s1[2] ** 2, s1[3] ** 2); g.fillStyle = col; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fill();
-    g.restore(); g.save(); g.globalAlpha = a; label(g, 'p₁² →', x0 + 470, y0 + 500, INK, 19, 'right'); label(g, 'p₂² ↑', x0 + 48, y0 + 34, INK, 19); g.restore();
+    g.restore(); g.save(); g.globalAlpha = a; label(g, 'p₁² →', x0 + 470, y0 + 500, INK, 19, 'right'); label(g, 'p₂² ↑', x0 + 52, y0 + 68, INK, 19); g.restore();
 }
 function domePanel(g, nm, f, t, a) {
     if (a <= 0.01) return; const view = viewAt(f), col = nm === 'calm' ? CALM : WILD, A = TR[nm].a, s1 = st(nm, t), n = s1[7];

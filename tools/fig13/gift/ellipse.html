@@ -118,7 +118,7 @@ function panel(g, nm, f, t, a) {
     if (f >= ST.leave[0]) {                                                                           // the trail of the momentum point
         const n = s[4], A = TR[nm].a, from = Math.max(0, n - (f < ST.long[0] ? 400 : 4000)), pts = [];
         for (let k = from; k <= n; k += 1) pts.push([A[k * 4 + 2], A[k * 4 + 3]]);
-        if (pts.length > 1) poly(g, nm, pts, col, f < ST.long[0] ? 2.5 : 1.2, (f < ST.long[0] ? 0.8 : 0.55) * a);
+        if (pts.length > 1) poly(g, nm, pts, col, f < ST.long[0] ? 2.5 : 2.0, (f < ST.long[0] ? 0.8 : 0.85) * a);     // scene 3: thicker and brighter (the thin blue trail was hard to see)
     }
     const eA = f >= ST.leave[0] ? ramp('leave', f, 0.6, 1.2) : 0;                                    // the ellipse of this moment
     if (eA > 0.01) poly(g, nm, ellipsePts(s[0], s[1], TR[nm].E0), col, 4, eA * a);
