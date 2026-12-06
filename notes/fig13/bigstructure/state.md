@@ -119,8 +119,12 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
     not proven; the decisive test is a finer grid (does the flat slope continue below one z3 pixel?).
   Stored `runs/r2/z3-fractal-tests.json`.
 
+- 01:19 Numa: "Sure". Launched z4 (`fig-13-fractal-tail` v9, commit d89b509): 10× finer than z3 inside its most mixed block (z3 rows 715–824,
+  cols 1170–1349; there f(1) = 0.22, slope 0.23: noise-like at z3 scale). Every 10th row/col coincides with a z3 start (check: verdict agreement).
+
 ## Running
-- nothing
+- z4 on Kaggle GPU since 01:19 Berlin (expected about 76 min). When done: download (output of v9 only, the notebook keeps no older versions),
+  check, R2, paint (fixed and contrast), fractal_tests on z4, agreement with z3 on shared starts, RUNS row, tell Numa.
 - Films on Kaggle CPU: `fig-13-films` v2, `fig-13-films-ellipse` v1 (both launched 13:02 Berlin).
 - z1 on Kaggle (`fig-13-fractal-tail` v6), started 12:17 Berlin.
 - Zoom 1 on this container's CPU, started 05:06:50 Berlin (Numa: "show me the fractal pattern already, I still don't see it zoomed in enough"):
