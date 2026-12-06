@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-06/z3-fractal-tests/",
+ "note": "Zoom 3 fractal tests with controls (fractal_tests.py): flip share along/across strands, cut dimension, four watches, synthetic controls",
+ "total_bytes": 210108,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/z3-fractal-tests/fractal_tests.json",
+   "file": "fractal_tests.json",
+   "size": 14338,
+   "sha256": "151e2d8590186e2fff3ded0ce02c72b6e770d33635405973c365c2ccdaa3dd87",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/z3-fractal-tests/fractal_tests.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/z3-fractal-tests/z3_fractal_tests.png",
+   "file": "z3_fractal_tests.png",
+   "size": 195770,
+   "sha256": "99990f99ed3f5d1628aa5dfa1a9aa7e21313df6cc14cdeb61a70aa69e319848e",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/z3-fractal-tests/z3_fractal_tests.png"
+  }
+ ]
+}

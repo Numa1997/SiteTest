@@ -104,8 +104,22 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   shift, so the island border is fractal, D ≈ 1.5 (box dimension of the verdict border at a 958 s watch). Locator of zooms 1–3. All stored
   (`runs/r2/kaggle-z3.json`) and sent to Numa.
 
+- 6 Dec 01:10 Berlin. Numa: "try out everything… loop twice… fractals might look straight… I doubt your work". `fractal_tests.py` on the stored z3 verdicts
+  (no new integration), with controls of known answer. Loop 1 caught my own faults: the Cantor control was aliased (7 levels, gaps < 1 px), the
+  smooth control gave no cut points, and no control for noise or for many smooth stripes. Loop 2 (controls fixed, local slopes, 4 quarters):
+  - controls: 6 smooth stripes → local α ≈ 0.9–1, D_cut ≈ 0 (correct); Cantor strips → D_cut local 0.63 at ε 4–16 px (correct); BUT 60 smooth random
+    stripes give a whole-range fit α = 0.34, D_cut = 0.27 and smooth + 0.5 % noise gives α = 0.71: a whole-range fit can fake a fractal.
+    Their tell: local slopes not flat (≈ 1 at small k, then dropping; or rising from ≈ 0.5).
+  - z3, every watch: local α across the strands flat at 0.39–0.47 for k = 1–16 px (1.2 decades), rising to 0.6–0.88 at k = 24–128 (crossover to
+    the smooth large island edge). Noise + smooth fails (predicts f(16) = 0.12, measured 0.065). D_cut local 0.24–0.29 at ε = 1–2 px, 0.37–0.43 at 4–16 px.
+    Watch 31.9 → 958 s: exponents unchanged within ± 0.05 (parted 49.5 → 56.9 %). Quarters: α 0.36–0.74, D_cut 0.20–0.49.
+  - Corrections to the 21:40 entry: (a) "two decades" was the whole-range fit; the flat power law spans 1.2 decades; (b) the border is NOT cleanly
+    "Cantor × line": f along the strands is only 2–3 × smaller than across, with the same exponent (0.44–0.50 along); (c) α ≈ 0.43 and D_cut ≈ 0.4 do
+    not satisfy α = 1 − D_cut (would need 0.6): an unresolved 0.15–0.2 gap. Verdict: fractal-like scaling over 1.2 decades, D = 2 − α ≈ 1.55 ± 0.1,
+    not proven; the decisive test is a finer grid (does the flat slope continue below one z3 pixel?).
+  Stored `runs/r2/z3-fractal-tests.json`.
+
 ## Running
-- nothing
 - nothing
 - Films on Kaggle CPU: `fig-13-films` v2, `fig-13-films-ellipse` v1 (both launched 13:02 Berlin).
 - z1 on Kaggle (`fig-13-fractal-tail` v6), started 12:17 Berlin.
@@ -116,6 +130,8 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   when complete: download, check, store in R2 (`runs/kaggle/r1/`), paint, gallery, RUNS row.
 
 ## Next
+0. Propose to Numa: z4, a 10× finer grid (1100 × 1800) in one z3 block with the flat slope, every unparted start to 958 s, same cost as z3
+   (about 76 min GPU); run fractal_tests on it. Fetch trajectory film v2. Mother's trunk-edge window (100–150 J). Report to mum when done.
 A. Launch r1 on Kaggle when a GPU slot is free (sweeps hold both until about 06:15 Berlin): read the quota first, push, monitor.
 B. Answer the high-energy question with numbers: share parted against E to 600 J (r1's rings600), fit the fall-off.
 C. Jacobi-metric picture: the configuration torus with metric (E − V(θ)) × mass matrix; geodesics = motions at energy E.
