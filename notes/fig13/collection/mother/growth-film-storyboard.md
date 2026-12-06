@@ -1,6 +1,9 @@
 # Storyboard: "The watch runs" (Fig. 13, growth film)
 
-Written 6 December 2026 by the mother session, following the skill `film-storyboard`. Not built yet. Every number below was read from
+Written 6 December 2026 by the mother session, following the skill `film-storyboard`. Built the same day as
+`tools/fig13/gift/fractal-watch.html` (data `tools/fig13/film_watch_data.py`, R2 index `notes/fig13/runs/r2/film-watch.json`); scenes 1 and 10
+were lengthened to 5.5 s (reading time), so the film runs 137 s. The film counts the starts it shows (one per pixel), so its wall shares are
+those of the left-swinging half: 24.6 % at 10 s, 33.5 % at 958 s. Every number below was read from
 stored arrays on 6 December 2026 (the command is at the end), never from a picture.
 
 The film's one idea: **a map of chaos can be grown, second by second.** We run one stopwatch hand across every kick at once and light
@@ -82,7 +85,7 @@ These are context for scene 16. Each is a source to read in full before the capt
 | 11 | THE FIRST SECONDS | Chaos appears in threads | T runs 0.3 → 3 s; dark red specks, then threads | In the first three seconds, five kicks in a hundred part. They lie on thin threads, not at random. | `T = 3 s   lit 4.7 %` | 9 |
 | 12 | TEN SECONDS | Most chaos is fast | T runs 3 → 10 s; the threads widen into sheets | By ten seconds a third of all kicks have parted. Almost all the chaos there is, is quick. | `T = 10 s   lit 31.0 %` | 8 |
 | 13 | THE SLOW FRINGE | The edges come last | T runs 10 → 958 s; amber and yellow creep along the black islands | The last kicks to part hug the edges of the calm islands. There, a hair decides, but slowly. | `T = 958 s   lit 42.1 %` | 12 |
-| 14 | THE WALL | Energy up, the same story | the left-swinging half bends into the wall (p₂ across, E up); the hand runs again | Turn each oval of equal energy into a row. On this wall the hand lights the same threads, then fringes. | `T = 10 s 28.2 % … 958 s 39.0 %` | 12 |
+| 14 | THE WALL | Energy up, the same story | the left-swinging half bends into the wall (p₂ across, E up); the hand runs again | Turn each oval of equal energy into a row. On this wall the hand lights the same threads, then fringes. | `T = 10 s 24.6 % … 958 s 33.5 %` (left half, as shown) | 12 |
 | 15 | THE FLOOR | One energy, seen from above | the floor at 91.06 J slides in under the wall; their shared line glows; the hand runs once more | At one energy the map lies flat. Its middle line is the wall's row: 98 % same verdict. | `T = 10 s 44.7 % … 319 s 95.9 %` | 12 |
 | 16 | WHY IT MATTERS | How long a forecast lasts | four small pictures: a weather map, an asteroid orbit, an oil slick, a robot arm | Every forecast fails once its small errors have grown. This map says, kick by kick, how long that takes. | — | 9 |
 | 17 | AND BACK | The whole map, at rest | the hand returns to 958 s; the eye; the pendulum | Nothing was added or removed: the same stored map, shown in the order the twins part. | `958 s  42.1 %` | 6.5 |

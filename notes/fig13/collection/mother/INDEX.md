@@ -48,7 +48,7 @@ Derived arrays (merges, borders, leaf, live tiles): `RUNS.md` section 2. Earlier
 | Sweep films (λ, μ) | `tools/fig13/sweep_post.py film` | short | the map morphing with a ratio | `notes/fig13/runs/r2/sweeps-films.json` |
 | Still figure: how the kick map sits in the book of leaves | `tools/fig13/wall_figure.py` → `relation.png` | — | panels A–D | `notes/fig13/runs/r2/film-wall.json` |
 | Live page (prototype) | `tools/fig13/gift/fractal-live.html` | — | stored 64-bit map to 958 s plus live WebGPU zoom, probe, proof | `notes/fig13/runs/r2/live-tiles-3000.json`, `live-tests-958.json` |
-| Storyboard (not built): The watch runs | `notes/fig13/collection/mother/growth-film-storyboard.md` | 136 s planned | the map grown by a clock hand | — |
+| The watch runs | `tools/fig13/gift/fractal-watch.html` (storyboard `collection/mother/growth-film-storyboard.md`) | 137 s, 60 fps | the map grown by a clock hand: fast chaos first, slow fringes last; wall and floor | data `notes/fig13/runs/r2/film-watch.json`; MP4 rendered on Kaggle (`fig-13-film-watch`) |
 
 ## 5. Tools (one line each; all in `tools/fig13/` unless stated)
 - `kaggle_fractal_deep.py`: the main Kaggle kernel (maps, windows, rings, sheets, tails); `kaggle_sweep.py`: shape sweeps.
@@ -80,7 +80,7 @@ Derived arrays (merges, borders, leaf, live tiles): `RUNS.md` section 2. Earlier
 - Inference: t* ≈ ln(1000)/σ, so the map is a finite-time Lyapunov exponent map read backwards. Not yet checked kick by kick.
 
 ## 7. Open items, and what waits for Numa's yes
-- Build the growth film from its storyboard (no GPU).
+- The growth film is built (6 Dec); it waits for Numa's verdict before it goes anywhere.
 - A 3000-unit tail for the λ and μ sweeps (they watched 100 units, so their colours stop at orange): needs a yes and a run card.
 - Other floors than 91.06 J (only that leaf is computed): a Kaggle run.
 - A 4K version of the films, rendered on Kaggle: only when the current work is done (Numa, 5 December).
