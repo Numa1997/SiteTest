@@ -1,0 +1,52 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-06/films-fixed/",
+ "note": "Re-rendered films (6 Dec, Kaggle CPU): The fixed dome v2 (scene-1 label p2^2 moved below the panel title; 13/13 checks) and The breathing ellipse v3 (scene-3 trail thicker and brighter; 9/9 checks)",
+ "total_bytes": 15785806,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/films-fixed/fixed-dome/fig13-fixed-dome.mp4",
+   "file": "fixed-dome/fig13-fixed-dome.mp4",
+   "size": 10175524,
+   "sha256": "cb04d1cb67919c2e5b5ab004f8afd056890ef1a9d3c4bfcb07a191608ac46e63",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/films-fixed/fixed-dome/fig13-fixed-dome.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/films-fixed/fixed-dome/checks.json",
+   "file": "fixed-dome/checks.json",
+   "size": 1964,
+   "sha256": "dcf42a199585c10f55a95bae8e81064468b282359a507808e177fd3411382522",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/films-fixed/fixed-dome/checks.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/films-fixed/fixed-dome/contact-sheet.jpg",
+   "file": "fixed-dome/contact-sheet.jpg",
+   "size": 210284,
+   "sha256": "460554008788c803b0417d35e2bdbdc24c7b92821fda9d552fc65763fe484f41",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/films-fixed/fixed-dome/contact-sheet.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/films-fixed/breathing-ellipse/fig13-breathing-ellipse.mp4",
+   "file": "breathing-ellipse/fig13-breathing-ellipse.mp4",
+   "size": 5196380,
+   "sha256": "120363d63e5a9db6fd237b2d0e592f85945a7592eca87b57ade3a4ee6d53d418",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/films-fixed/breathing-ellipse/fig13-breathing-ellipse.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/films-fixed/breathing-ellipse/checks.json",
+   "file": "breathing-ellipse/checks.json",
+   "size": 1366,
+   "sha256": "8736079a3abccf7edafbefac72bf41591633f996e2a931bd0b1bb9f117077224",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/films-fixed/breathing-ellipse/checks.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/films-fixed/breathing-ellipse/contact-sheet.jpg",
+   "file": "breathing-ellipse/contact-sheet.jpg",
+   "size": 200288,
+   "sha256": "f6c34f2594b257be0f0d91107feac780664fd93ac6ef35c6fb7c225d9e59f571",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/films-fixed/breathing-ellipse/contact-sheet.jpg"
+  }
+ ]
+}

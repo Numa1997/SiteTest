@@ -111,7 +111,7 @@ Processed with `tools/fig13/sweep_post.py` (check, store, paint with read-back: 
 | "One line of a larger picture" (the leaf) | `tools/fig13/gift/fractal-sheet.html` | 148 s | `fractal-time/deep/media/film-sheet-r2-index.json` |
 | The two faces of one energy (3-D) | `master/bigspace/bowls3d.py` | short | `master/bigspace/bowls-r2-index.json` |
 | "Two crowds at one energy" (big-space session) | `tools/fig13/gift/crowds.html` (data `crowds.json` from `crowds_data.py`) | 80 s | `runs/r2/films-crowds-ellipse.json`; not judged by Numa, not on the site |
-| "The breathing ellipse" (big-space session) | `tools/fig13/gift/ellipse.html` | 49 s | `runs/r2/films-crowds-ellipse.json`; known defect: the blue trail is hard to see in scene 3; not judged by Numa |
-| "The fixed dome" (big-space session) | `tools/fig13/gift/dome.html` | 78 s | `runs/r2/films-fixed-dome.json`; known defect: in scene 1 the label p₂² overlaps the panel title; not judged by Numa |
+| "The breathing ellipse" (big-space session) | `tools/fig13/gift/ellipse.html` | 49 s | `runs/r2/films-crowds-ellipse.json`; fixed 6 Dec (v3, trail thicker and brighter, 9/9 checks): `runs/r2/films-dome-ellipse-fixed.json`; not judged by Numa |
+| "The fixed dome" (big-space session) | `tools/fig13/gift/dome.html` | 78 s | `runs/r2/films-fixed-dome.json`; fixed 6 Dec (v2, label below the title, 13/13 checks): `runs/r2/films-dome-ellipse-fixed.json`; not judged by Numa |
 | "What a trajectory is" v1 (big-space session) | `tools/fig13/gift/trajectory.html` | 160 s | `runs/r2/films-what-a-trajectory-is-v1.json`; superseded by v2 (readouts overflowed, θ₂ unwrapped) |
 | "What a trajectory is" v2 (big-space session) | `tools/fig13/gift/trajectory.html` | 160 s, 12 scenes | `runs/r2/films-what-a-trajectory-is-v2.json`; 23/23 checks pass; sent to Numa 6 Dec, not yet judged, not on the site |

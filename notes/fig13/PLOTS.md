@@ -2,7 +2,7 @@
 
 Written by `notes/fig13/runs/gallery.py` from the R2 indexes; run it again after any upload. Links open from phyeinusul.com
 (R2 bucket `phyein-usul-runs`, served under `/r2/`). Arrays are listed in `notes/fig13/RUNS.md`, not here.
-858 items in 57 indexes.
+863 items in 60 indexes.
 
 
 ## bigstructure/rings-preview-r2-index.json (13)
@@ -504,6 +504,15 @@ Two films rendered on Kaggle CPU (5 Dec 2026, notebooks fig-13-films v4 and fig-
 - [two-crowds/stills/f02900.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f02900.png) · 0.29 MB
 - [two-crowds/stills/f03000.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/stills/f03000.png) · 0.29 MB
 
+## runs/r2/films-dome-ellipse-fixed.json (4)
+
+Re-rendered films (6 Dec, Kaggle CPU): The fixed dome v2 (scene-1 label p2^2 moved below the panel title; 13/13 checks) and The breathing ellipse v3 (scene-3 trail thicker and brighter; 9/9 checks)
+
+- [breathing-ellipse/contact-sheet.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/films-fixed/breathing-ellipse/contact-sheet.jpg) · 0.20 MB
+- [breathing-ellipse/fig13-breathing-ellipse.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/films-fixed/breathing-ellipse/fig13-breathing-ellipse.mp4) · 5.20 MB
+- [fixed-dome/contact-sheet.jpg](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/films-fixed/fixed-dome/contact-sheet.jpg) · 0.21 MB
+- [fixed-dome/fig13-fixed-dome.mp4](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/films-fixed/fixed-dome/fig13-fixed-dome.mp4) · 10.18 MB
+
 ## runs/r2/films-fixed-dome.json (12)
 
 Film 'The fixed dome' (tools/fig13/gift/dome.html, 78 s, rendered on Kaggle CPU, fig-13-films-dome v1, 5 Dec 2026): p1^2 vs p2^2; momenta on axes rebuilt at every instant so motion energy = X^2 + Y^2; the energy dome X^2 + Y^2 + Z^2 = E with Z = sqrt(height energy). Checks passed: energy drift 9.1e-6 J; every point on the dome to 9.1e-6 J; R a rotation to 3e-16; spin/fold axes at theta = 0 to 4e-16; dome covered in 60 s: calm 2.8 %, wild 69.1 % of 288 equal patches. Not judged by Numa; not on the site.
@@ -622,6 +631,12 @@ Headless Chromium screenshots of the live page tests
 
 - [proof.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05/proof.png) · 0.88 MB
 - [stored-eye.png](https://phyeinusul.com/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05/stored-eye.png) · 0.64 MB
+
+## runs/r2/open-problems-6dec.json (1)
+
+Open problems of the big-space session solved 6 Dec: cut dimension by grid refinement (with Cantor and smooth controls), z4 watch dependence, shear test of the high-energy floor
+
+- [cut_resolution.png](https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/open-problems/cut_resolution.png) · 0.08 MB
 
 ## runs/r2/pictures-deep.json (26)
 
