@@ -141,6 +141,7 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   "Maximum batch GPU session count of 2 reached." So two GPU batch sessions are queued on the account and none is running: most likely
   z4 v9 and v10 (if both run, about 2 × 76 min GPU; the notebook keeps only the latest version's output). The cancel API needs a session ID
   that no reachable endpoint lists, so nothing was cancelled. Numa can see and cancel queued versions on kaggle.com (notebook page, Versions).
+- 6 Dec 03:08 Berlin, z4 check: still status {}, empty log, 0 s GPU reserved, GPU used unchanged (28,198 s of 108,000 s this week): queued, not started.
 
 ## Running
 - z4 QUEUED on Kaggle (`fig-13-fractal-tail` v9 and v10, the same job; the account's 2 batch GPU slots are taken by queued sessions; about 76 min once started). A scheduled check fires 02:01 Berlin.
