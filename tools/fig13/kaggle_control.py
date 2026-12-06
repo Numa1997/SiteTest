@@ -14,7 +14,7 @@ import os, json, math, time
 import numpy as np
 OUT = os.environ.get('FIG13_OUT', '/kaggle/working'); os.makedirs(OUT, exist_ok=True)
 SMOKE = os.environ.get('FIG13_SMOKE') == '1'
-P = dict(E=40.0, h=0.05 / 60, T_island=600.0, n_th2=24, n_p2=12, exit_kicks=[1.0, 1.3, 1.6, 1.8, 2.0, 2.4, 2.7], exit_crossings=40, T_wait=900.0,
+P = dict(E=40.0, h=0.05 / 60, T_island=600.0, n_th2=24, n_p2=12, exit_kicks=[1.0, 1.3, 1.6, 1.8, 2.0, 2.4, 2.7], exit_crossings=40, T_wait=3000.0,
          d_max=0.3, th2_tol=0.004, T_verify=600.0, d0=1e-8, lyap_every=120)
 if SMOKE: P.update(T_island=40.0, exit_kicks=[1.8, 2.4], exit_crossings=4, T_wait=120.0, T_verify=40.0)
 A, B, C = 4 / 3, 1 / 3, 1 / 2; U1, U2 = 14.7, 4.9; T0 = time.time(); E = P['E']
@@ -149,7 +149,7 @@ for ie, s0 in enumerate(exits):
             t = 0.0; s = sk; res = dict(exit=ie, exit_kick=sg * dk, exit_dp=dpe, captured=False, left_A=False)
             while t < P['T_wait']:
                 s, dt, ok = run_to_crossing(s, h, kmax); t += dt
-                if not ok: break
+                if not ok: continue                                              # no section crossing within 5 s (upper rod over the top): keep going, test nothing
                 if s[3] < 0.6 or s[3] > 4.9: res['left_A'] = True              # outside A's band of dots (p2 0.78 ... 4.78): off the island
                 m = np.abs(wrap(Bdots[:, 0] - s[1])) < P['th2_tol']
                 if not m.any(): continue

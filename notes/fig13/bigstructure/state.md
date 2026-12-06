@@ -193,8 +193,21 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
   * Control (`tools/fig13/kaggle_control.py`, `fig-13-control` v1 running): top island (spinning) → bottom island (swinging) with two energy-keeping
     kicks at strobe moments; direct jump needs |Δp| = 10.19; verified captures, the no-entry-kick control, success rate.
 
+- 6 Dec 16:15 Berlin:
+  * Control v2 (`fig-13-control` v2): 336 tries, 56 left island A, 0 reached B. CAUSE FOUND (a bug, not physics): `run_to_crossing`
+    returns ok = False when 5 s pass without an upward crossing of θ₁ = 0 (upper rod over the top or hanging near it), and the capture loop
+    did `break`, ending every try at its first such gap. Replayed 12 escaped tries with the gap skipped: 2 reach B within 900 s (265 s, 224 s).
+    Fix: `continue` instead of `break`; T_wait 900 → 3000 s. Smoke run passes. `fig-13-control` v3 submitted 15:11 UTC.
+  * Film "Islands in a sea" v2 render (`fig-13-films-islands` v2): 26/26 checks, but the contact sheet showed scenes 2–3 empty: the calm loop
+    is tiny (θ₂ 3.063–3.220, p₂ 3.104–3.302) and centred on θ₂ = π, the seam of the strip, so it was split into two specks on the edges.
+    Fix in `islands.html`: the strip is centred on θ₂ = π in scenes 2–4 (lower rod upright at the centre) and eased back to 0 in scene 5;
+    a camera zoom ×16 onto the loop in scenes 2–3 with a 0.05 grid; caption 3 states the measured "within 4.5° of straight up" (computed in the
+    page); readouts shortened (two were cut at the right edge). Render v3 submitted 15:14 UTC with stills inside the zoom.
+  * Local headless rendering was refused by the auto-mode classifier; renders go to Kaggle (Numa's rule anyway).
+
 ## Running
-- w1 trunk edge (`fig-13-trunk-edge` v1, queued), films dome v2 and ellipse v3 (Kaggle CPU). Collect, check, store, report.
+- w1 trunk edge (`fig-13-trunk-edge` v1, status empty at 15:14 UTC: queued?), `fig-13-control` v3, `fig-13-films-islands` v3 (Kaggle CPU).
+  Collect, check, store in R2, report to Numa, the mother and the organiser.
 
 ## Next (handoff)
 1. z4: done (see 06:40). Remaining question: why the cut dimension is not flat.

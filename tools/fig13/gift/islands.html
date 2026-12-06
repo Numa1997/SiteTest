@@ -54,7 +54,7 @@ let FD, NUM = {};
 const SC = [
     ['two', 13, '1 · TWO KICKS', 'A calm kick and a wild one', () => 'The same two kicks as in the last film, both with 40 J. The left one stays calm; the right one goes wild.'],
     ['strobe', 16, '2 · A STROBE', 'One dot per swing', () => 'Each time the upper rod swings down through vertical, we mark the lower rod: its angle θ₂ across, its momentum p₂ up.'],
-    ['loop', 13, '3 · A CLOSED CURVE', 'The calm dots draw a line', () => `${NUM.calmHits} swings of the calm kick: every dot lands on the same thin closed curve.`],
+    ['loop', 13, '3 · A CLOSED CURVE', 'The calm dots draw a line', () => `${NUM.calmHits} swings of the calm kick: every dot lands on the same thin closed curve, the lower rod within ${NUM.calmUp}° of straight up.`],
     ['spray', 13, '4 · THE WILD KICK', 'The wild dots spray', () => `${NUM.wildHits} swings of the wild kick: the dots land everywhere and never form a curve.`],
     ['many', 17, `5 · ${'290'} KICKS`, 'Islands in a sea', () => `Each kick of 40 J leaves its dots. Calm ones draw closed curves, the islands (${NUM.nReg} kicks); wild ones fill the sea around them (${NUM.nCha}).`],
     ['donut', 18, '6 · THE DOUGHNUT', 'A calm motion lives on a ring', () => 'Lower rod’s angle around the ring, upper rod’s angle and momentum across the tube: the calm motion winds around one doughnut and never leaves it.'],
@@ -93,16 +93,31 @@ function pendulum(g, r, cx, cy, L, col, lw, a) {
 
 // ------------------------------------------------------------------ the section plane (th2 across, p2 up)
 let SX0 = 70, SX1 = 994, SY0 = 60, SY1 = 900, PMAX = 5.6;
-const secXY = (t2, p2) => [SX0 + (SX1 - SX0) * (t2 + Math.PI) / (2 * Math.PI), SY1 - (SY1 - SY0) * (p2 + PMAX) / (2 * PMAX)];
+// SHIFT: the theta2 value drawn at the centre of the strip (pi in scenes 2-4, where the calm loop sits at the lower rod upright, eased to 0 in
+// scene 5). VIEW: a camera zoom by VIEW.z about the point (VIEW.t2, VIEW.p2), carried to the centre of the box as the zoom grows.
+let SHIFT = 0; const VIEW = { z: 1, t2: Math.PI, p2: 0, Z: 1 };
+const wrapA = a => a - 2 * Math.PI * Math.floor((a + Math.PI) / (2 * Math.PI));
+const secBase = (t2, p2) => [SX0 + (SX1 - SX0) * (wrapA(t2 - SHIFT) + Math.PI) / (2 * Math.PI), SY1 - (SY1 - SY0) * (p2 + PMAX) / (2 * PMAX)];
+const secXY = (t2, p2) => {
+    const b = secBase(t2, p2); if (VIEW.z === 1) return b;
+    const c = secBase(VIEW.t2, VIEW.p2), w = (VIEW.z - 1) / (VIEW.Z - 1), Xc = (SX0 + SX1) / 2, Yc = (SY0 + SY1) / 2;
+    const fx = Xc + (c[0] - Xc) * w, fy = Yc + (c[1] - Yc) * w;
+    return [Xc + VIEW.z * (b[0] - fx), Yc + VIEW.z * (b[1] - fy)];            // z = 1: b itself; z = Z: the zoom point lands on the box centre
+};
 function sectionFrame(g, a) {
     if (a <= 0.01) return; g.save(); g.globalAlpha = a; box(g, SX0, SY0, SX1 - SX0, SY1 - SY0, 1);
     g.strokeStyle = 'rgba(245,241,234,.16)'; g.lineWidth = 1; for (const t2 of [-Math.PI / 2, 0, Math.PI / 2]) { const q = secXY(t2, 0); g.beginPath(); g.moveTo(q[0], SY0); g.lineTo(q[0], SY1); g.stroke(); }
     const q0 = secXY(0, 0); g.beginPath(); g.moveTo(SX0, q0[1]); g.lineTo(SX1, q0[1]); g.stroke();
-    label(g, 'θ₂ →  (−π … π, the lower rod’s angle)', SX0 + 6, SY1 + 40, INK, 20); label(g, 'p₂ ↑ (kg m²/s)', SX0 + 10, SY0 + 30, INK, 20);
+    if (VIEW.z > 2) {                                                          // zoomed: a fine grid every 0.05 (rad across, kg m²/s up) shows the scale
+        g.save(); g.beginPath(); g.rect(SX0, SY0, SX1 - SX0, SY1 - SY0); g.clip(); g.strokeStyle = `rgba(245,241,234,${0.12 * clamp((VIEW.z - 2) / 4, 0, 1)})`;
+        for (let k = -8; k <= 8; k++) { const q = secXY(VIEW.t2 + 0.05 * k, VIEW.p2 + 0.05 * k); g.beginPath(); g.moveTo(q[0], SY0); g.lineTo(q[0], SY1); g.moveTo(SX0, q[1]); g.lineTo(SX1, q[1]); g.stroke(); }
+        g.restore();
+    }
+    label(g, SHIFT > Math.PI / 2 ? 'θ₂ →  (0 … 2π; at the centre, π: the lower rod points up)' : 'θ₂ →  (−π … π, the lower rod’s angle)', SX0 + 6, SY1 + 40, INK, 20); label(g, 'p₂ ↑ (kg m²/s)', SX0 + 10, SY0 + 30, INK, 20);
     g.restore();
 }
 function dots(g, i, n, col, a, rad) {                              // the first n stored crossings of orbit i
-    if (a <= 0.01 || n <= 0) return; const hh = FD.orbits.hits[i]; g.save(); g.globalAlpha = a; g.fillStyle = col; const r = rad || 2.4;
+    if (a <= 0.01 || n <= 0) return; const hh = FD.orbits.hits[i]; g.save(); g.beginPath(); g.rect(SX0, SY0, SX1 - SX0, SY1 - SY0); g.clip(); g.globalAlpha = a; g.fillStyle = col; const r = rad || 2.4;
     for (let k = 0; k < Math.min(n, hh.length); k++) { const q = secXY(hh[k][0], hh[k][1]); g.fillRect(q[0] - r / 2, q[1] - r / 2, r, r); } g.restore();
 }
 
@@ -213,6 +228,9 @@ function renderFrame(f) {
     if (a1 > 0.01) { const t = tTwo(f); box(g, 20, 120, 480, 520, a1); box(g, 524, 120, 480, 520, a1); pendulum(g, row('calm', t), 260, 300, 120, CALM, 9, a1); pendulum(g, row('wild', t), 764, 300, 120, WILD, 9, a1);
         g.save(); g.globalAlpha = a1; label(g, 'calm kick · φ 80.9°', 36, 160, CALM, 22); label(g, 'wild kick · φ 21.1°', 540, 160, WILD, 22); g.restore(); }
     // scenes 2-5: the section
+    // the strip is centred on theta2 = pi until scene 5 eases it back to 0; scenes 2-3 zoom x VIEW.Z onto the calm loop and back out
+    SHIFT = f < ST.many[0] ? Math.PI : Math.PI * (1 - ramp('many', f, 0, 2.5));
+    { const u = ramp('strobe', f, 7, 4) * (1 - ramp('loop', f, 8.5, 3.5)); VIEW.Z = 16; VIEW.t2 = Math.PI; VIEW.p2 = NUM.calmP2mid; VIEW.z = Math.pow(VIEW.Z, u); }
     if (inS(f, 'strobe', 'many')) {
         const a = ramp('strobe', f, 0.6, 1.2) * (1 - ramp('donut', f, 0, 1.0)); sectionFrame(g, a);
         if (f < ST.many[0]) { dots(g, 0, hitsShown(f, 'calm'), CALM, a * (inS(f, 'spray') ? 1 - 0.6 * ramp('spray', f, 0, 1) : 1), 4); dots(g, 1, hitsShown(f, 'wild'), WILD, a, 3.2); }
@@ -251,8 +269,8 @@ function renderFrame(f) {
 function readout(f, tS) {
     let r;
     if (f < ST.strobe[0]) { const t = tTwo(f), a = row('calm', t), b = row('wild', t); r = `t = ${t.toFixed(2)} s   (true speed)\ncalm: T + V = ${(Tof(a[1], a[2], a[3], a[4]) + Vof(a[1], a[2])).toFixed(4)} J\nwild: T + V = ${(Tof(b[1], b[2], b[3], b[4]) + Vof(b[1], b[2])).toFixed(4)} J`; }
-    else if (f < ST.spray[0]) { const n = hitsShown(f, 'calm'); r = `calm kick: ${n} dots${f < ST.loop[0] ? ` in ${tTwo(f).toFixed(1)} s` : ` (of ${NUM.calmHits} in 600 s)`}\na dot = (θ₂, p₂) at the instant θ₁ = 0 with the upper rod moving right\ncurve test: neighbour distances shrink as 1/n${'¹'} (slope ${NUM.slopeCalm})`; }
-    else if (f < ST.many[0]) r = `wild kick: ${hitsShown(f, 'wild')} dots (of ${NUM.wildHits} in 600 s)\ncurve test: neighbour distances shrink as 1/n^${NUM.slopeWild} (an area: 0.5)`;
+    else if (f < ST.spray[0]) { const n = hitsShown(f, 'calm'); r = `calm kick: ${n} dots${f < ST.loop[0] ? ` in ${tTwo(f).toFixed(1)} s` : ` (of ${NUM.calmHits} in 600 s)`}\na dot = (θ₂, p₂) when θ₁ = 0, upper rod moving right\n${VIEW.z > 1.05 ? `view ×${VIEW.z.toFixed(1)}; grid every 0.05` : `curve test: gaps shrink as 1/n^${NUM.slopeCalm} (curve 1)`}`; }
+    else if (f < ST.many[0]) r = `wild kick: ${hitsShown(f, 'wild')} dots (of ${NUM.wildHits} in 600 s)\ncurve test: gaps shrink as 1/n^${NUM.slopeWild} (area 0.5)`;
     else if (f < ST.donut[0]) r = `290 kicks of 40 J, 600 s each, ${NUM.totHits} dots\nislands (blue): ${NUM.nReg} kicks, twin rate below 0.1 /s\nsea (orange): ${NUM.nCha} kicks, twin rate ${NUM.chaMin}–${NUM.chaMax} /s`;
     else if (f < ST.rule[0]) r = `x = (1 + ${TA.toFixed(2)}·θ₁)cos θ₂,  y = (1 + ${TA.toFixed(2)}·θ₁)sin θ₂,  z = ${TB.toFixed(3)}·p₁\nthe calm motion: |θ₁| ≤ ${NUM.calmT1} rad, |p₁| ≤ ${NUM.calmP1} kg m²/s, θ₂ turns`;
     else if (f < ST.ruler[0]) r = `action per turn, first 60 s: calm ${NUM.actCalmMean} J s ± ${NUM.actCalm} %\nwild ${NUM.actWildMean} J s ± ${NUM.actWild} %\nenergy is the first rule; this is the second`;
@@ -305,7 +323,10 @@ function prepare() {
     const kc = SER.calm.map(r => r[5]), kw = SER.wild.map(r => r[5]);
     const slopeC = nnSlope(o.hits[0]), slopeW = nnSlope(o.hits[1]);
     const lastC = SER.calm[NSER - 1], lastW = SER.wild[NSER - 1];
-    NUM = { calmHits: o.hits[0].length, wildHits: o.hits[1].length, nReg: reg.length, nCha: cha.length, nOrb: n, totHits: o.hits.reduce((a, h) => a + h.length, 0),
+    // the calm loop on the strip: its middle p2 (the zoom point) and how far theta2 strays from pi (lower rod upright), from the stored dots
+    const hc = o.hits[0], upDev = Math.max(...hc.map(h => Math.abs(wrapA(h[0] - Math.PI)))), p2s = hc.map(h => h[1]);
+    const calmP2mid = (Math.min(...p2s) + Math.max(...p2s)) / 2;
+    NUM = { calmUp: (upDev * 180 / Math.PI).toFixed(1), calmP2mid, calmHits: o.hits[0].length, wildHits: o.hits[1].length, nReg: reg.length, nCha: cha.length, nOrb: n, totHits: o.hits.reduce((a, h) => a + h.length, 0),
         chaMin: Math.min(...xs).toFixed(2), chaMax: Math.max(...xs).toFixed(2), slopeCalm: slopeC.toFixed(2), slopeWild: slopeW.toFixed(2),
         actCalm: (100 * sd(acc) / (acc.reduce((a, b) => a + b, 0) / acc.length)).toFixed(1), actWild: (100 * sd(acw) / (acw.reduce((a, b) => a + b, 0) / acw.length)).toFixed(0),
         actCalmMean: (acc.reduce((a, b) => a + b, 0) / acc.length).toFixed(2), actWildMean: (acw.reduce((a, b) => a + b, 0) / acw.length).toFixed(2),
