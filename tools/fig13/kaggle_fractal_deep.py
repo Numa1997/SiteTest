@@ -79,6 +79,10 @@ VERSIONS = {
         dict(kind='check'),
         dict(kind='rings', exp='Z4', name='zoom4', E0=32.155, dE=0.001, nE=1100, nphi=1800, phi_deg=[94.35225, 95.25225], watch_units=300.0,
              tail_units=3000.0, tail_R=8, tail_all=True, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
+    'w1': dict(note='w1: the right edge of the 60 degree trunk of the energy stack (asked by the mother session): E 100 ... 150 J (540 rows) x phi 64.5 ... 67.5 deg (960 columns), cell centres; 300 units, then EVERY start not parted followed to 3000 units; f(k) stored in the B json', jobs=[
+        dict(kind='check'),
+        dict(kind='rings', exp='W1', name='trunkedge', E0=100.0 + 50.0 / 1080, dE=50.0 / 540, nE=540, nphi=960, phi_deg=[64.5, 67.5], watch_units=300.0,
+             tail_units=3000.0, tail_R=8, tail_all=True, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
     't1': dict(note='t1: the eye, watched to 3000 units, only the kicks of v4 not parted at 300 units with a parted kick within 8 pixels', jobs=[
         dict(kind='check'),
         dict(kind='mask', exp='E1', name='eye4k_tail3000', centre=[0.0, 0.0], width=28.8, px=[3840, 2160], watch_units=3000.0, step_mult=2,
