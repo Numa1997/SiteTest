@@ -228,6 +228,10 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
     d0 1e-6/1e-8/1e-10 over 2400 s) — "λ < 0.05" is not a valid regularity test beyond ~600 s; `run_to_crossing` sets θ₁ = 0 without
     restoring E (drift up to −0.097 J over long waits). Script comment "B: the lower rod swings" is wrong.
 
+- 6 Dec 17:00 Berlin: film "Islands in a sea" render v4 (26/26 checks, zoom ×16 onto the calm loop now smooth both ways) stored
+  `runs/r2/films-islands.json` and SENT to Numa (not on the site; awaiting his verdict). The film says nothing about island B, so the
+  "B swings" error does not touch it.
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1): NOT RUNNING. 15:38 UTC check: session status {}, log empty, GPU time_reserved 0 s (quota 39 740 of
   108 000 s used, refresh 12 Dec), so it never started. Not resubmitted: asked Numa (GPU hours). No further timed check scheduled.
