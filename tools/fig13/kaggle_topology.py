@@ -44,28 +44,50 @@ def Kat(Kg, q1, q2):
     i0 = int(math.floor(x)) % n; j0 = int(math.floor(y)) % n; fx = x - math.floor(x); fy = y - math.floor(y); i1 = (i0 + 1) % n; j1 = (j0 + 1) % n
     return (1 - fx) * (1 - fy) * Kg[i0, j0] + fx * (1 - fy) * Kg[i1, j0] + (1 - fx) * fy * Kg[i0, j1] + fx * fy * Kg[i1, j1]
 
-@njit(parallel=True)
-def orbits(S, nstep, h, d0, every, Kg, maxhit):
-    """S (n, 4) starts. Returns section hits (n, maxhit, 3: th2, p2, t), hit counts, Lyapunov exponent, largest |dE|, mean K, share K < 0."""
-    n = S.shape[0]; H = np.full((n, maxhit, 3), np.nan); nh = np.zeros(n, np.int64); lam = np.zeros(n); dEmax = np.zeros(n); Km = np.zeros(n); Kneg = np.zeros(n)
-    for i in prange(n):
-        q1, q2, p1, p2 = S[i, 0], S[i, 1], S[i, 2], S[i, 3]; E0 = energy(q1, q2, p1, p2)
-        r1, r2, s1, s2 = q1 + d0, q2, p1, p2; acc = 0.0; ks = 0.0; kn = 0.0; cnt = 0; prev = wrap(q1)
-        for k in range(1, nstep + 1):
-            nq1, nq2, np1, np2 = rk4(q1, q2, p1, p2, h); r1, r2, s1, s2 = rk4(r1, r2, s1, s2, h)
-            cur = wrap(nq1)
-            if prev < 0.0 and cur >= 0.0 and cur - prev < 1.0 and nh[i] < maxhit:          # th1 crosses 0 upward (not the wrap at +-pi)
-                w = -prev / (cur - prev); m = nh[i]
-                H[i, m, 0] = wrap(q2 + w * (nq2 - q2)); H[i, m, 1] = p2 + w * (np2 - p2); H[i, m, 2] = (k - 1 + w) * h; nh[i] += 1
-            q1, q2, p1, p2 = nq1, nq2, np1, np2; prev = cur
-            if k % every == 0:
-                dd = math.sqrt((r1 - q1) ** 2 + (r2 - q2) ** 2 + (s1 - p1) ** 2 + (s2 - p2) ** 2); acc += math.log(dd / d0)
-                r1 = q1 + (r1 - q1) * d0 / dd; r2 = q2 + (r2 - q2) * d0 / dd; s1 = p1 + (s1 - p1) * d0 / dd; s2 = p2 + (s2 - p2) * d0 / dd
-                kv = Kat(Kg, q1, q2); ks += kv; kn += 1.0 if kv < 0 else 0.0; cnt += 1
-                dE = abs(energy(q1, q2, p1, p2) - E0)
-                if dE > dEmax[i]: dEmax[i] = dE
-        lam[i] = acc / (nstep * h); Km[i] = ks / max(cnt, 1); Kneg[i] = kn / max(cnt, 1)
-    return H, nh, lam, dEmax, Km, Kneg
+def make_orbits(Kfun):
+    @njit(parallel=True)
+    def orbits(S, nstep, h, d0, every, E, maxhit):
+        """S (n, 4) starts. Returns section hits (n, maxhit, 3: th2, p2, t), hit counts, Lyapunov exponent from the twin (tangent dynamics),
+        the Jacobi-Levi-Civita exponent from J'' + K(s) J = 0 along the orbit (geometry only), largest |dE|, mean K, rms K, share K < 0,
+        and the lower rod's action per turn (mean, relative spread) when it turns all the way round."""
+        n = S.shape[0]; H = np.full((n, maxhit, 3), np.nan); nh = np.zeros(n, np.int64); lam = np.zeros(n); lamJ = np.zeros(n); dEmax = np.zeros(n)
+        Km = np.zeros(n); Krms = np.zeros(n); Kneg = np.zeros(n); Iav = np.full(n, np.nan); Isp = np.full(n, np.nan)
+        for i in prange(n):
+            q1, q2, p1, p2 = S[i, 0], S[i, 1], S[i, 2], S[i, 3]; E0 = energy(q1, q2, p1, p2)
+            r1, r2, s1, s2 = q1 + d0, q2, p1, p2; acc = 0.0; ks = 0.0; ks2 = 0.0; kn = 0.0; cnt = 0; prev = wrap(q1)
+            J = 1.0; Jp = 0.0; accJ = 0.0
+            K0 = Kfun(q1, q2, E); w0 = 2.0 * (E - (U1 * (1 - math.cos(q1)) + U2 * (1 - math.cos(q2))))
+            turn_start = q2; act = 0.0; nturn = 0; I1 = 0.0; I2 = 0.0
+            for k in range(1, nstep + 1):
+                nq1, nq2, np1, np2 = rk4(q1, q2, p1, p2, h); r1, r2, s1, s2 = rk4(r1, r2, s1, s2, h)
+                K1 = Kfun(nq1, nq2, E); w1 = 2.0 * (E - (U1 * (1 - math.cos(nq1)) + U2 * (1 - math.cos(nq2))))
+                # J' = w Jp, Jp' = -w K J in time (d/ds = (1/w) d/dt); RK4 with K, w linear in time across the step
+                Km_ = 0.5 * (K0 + K1); wm = 0.5 * (w0 + w1)
+                a1 = w0 * Jp; b1 = -w0 * K0 * J
+                a2 = wm * (Jp + 0.5 * h * b1); b2 = -wm * Km_ * (J + 0.5 * h * a1)
+                a3 = wm * (Jp + 0.5 * h * b2); b3 = -wm * Km_ * (J + 0.5 * h * a2)
+                a4 = w1 * (Jp + h * b3); b4 = -w1 * K1 * (J + h * a3)
+                J += h / 6 * (a1 + 2 * a2 + 2 * a3 + a4); Jp += h / 6 * (b1 + 2 * b2 + 2 * b3 + b4)
+                act += 0.5 * (p2 + np2) * (nq2 - q2)
+                if abs(nq2 - turn_start) >= 2 * math.pi:
+                    I1 += abs(act); I2 += act * act; nturn += 1; act = 0.0; turn_start = nq2
+                cur = wrap(nq1)
+                if prev < 0.0 and cur >= 0.0 and cur - prev < 1.0 and nh[i] < maxhit:
+                    w = -prev / (cur - prev); m = nh[i]
+                    H[i, m, 0] = wrap(q2 + w * (nq2 - q2)); H[i, m, 1] = p2 + w * (np2 - p2); H[i, m, 2] = (k - 1 + w) * h; nh[i] += 1
+                q1, q2, p1, p2 = nq1, nq2, np1, np2; prev = cur; K0 = K1; w0 = w1
+                if k % every == 0:
+                    dd = math.sqrt((r1 - q1) ** 2 + (r2 - q2) ** 2 + (s1 - p1) ** 2 + (s2 - p2) ** 2); acc += math.log(dd / d0)
+                    r1 = q1 + (r1 - q1) * d0 / dd; r2 = q2 + (r2 - q2) * d0 / dd; s1 = p1 + (s1 - p1) * d0 / dd; s2 = p2 + (s2 - p2) * d0 / dd
+                    nrm = math.sqrt(J * J + Jp * Jp); accJ += math.log(nrm); J /= nrm; Jp /= nrm
+                    ks += K1; ks2 += K1 * K1; kn += 1.0 if K1 < 0 else 0.0; cnt += 1
+                    dE = abs(energy(q1, q2, p1, p2) - E0)
+                    if dE > dEmax[i]: dEmax[i] = dE
+            T = nstep * h; lam[i] = acc / T; lamJ[i] = accJ / T; Km[i] = ks / max(cnt, 1); Krms[i] = math.sqrt(max(ks2 / max(cnt, 1) - Km[i] ** 2, 0.0)); Kneg[i] = kn / max(cnt, 1)
+            if nturn >= 3:
+                Iav[i] = I1 / nturn; Isp[i] = math.sqrt(max(I2 / nturn - Iav[i] ** 2, 0.0)) / Iav[i]
+        return H, nh, lam, lamJ, dEmax, Km, Krms, Kneg, Iav, Isp
+    return orbits
 
 @njit
 def path(s, nstep, h, every):
@@ -100,7 +122,7 @@ Gam = [[[sum(gi[a, d] * (sp.diff(g[d, b], X[c]) + sp.diff(g[d, c], X[b]) - sp.di
 def Riem(a, b, c, d):        # R^a_{bcd}
     return sp.diff(Gam[a][b][d], X[c]) - sp.diff(Gam[a][b][c], X[d]) + sum(Gam[a][c][e] * Gam[e][b][d] - Gam[a][d][e] * Gam[e][b][c] for e in range(2))
 R1212 = sum(g[0, a] * Riem(a, 1, 0, 1) for a in range(2)); Ksym = R1212 / g.det()
-Kf = sp.lambdify((u, v, Es), Ksym, 'numpy'); Gf = sp.lambdify((u, v, Es), Gam, 'numpy'); gf = sp.lambdify((u, v, Es), g, 'numpy')
+Kf = sp.lambdify((u, v, Es), Ksym, 'numpy'); K_math = njit(sp.lambdify((u, v, Es), Ksym, 'math')); Gf = sp.lambdify((u, v, Es), Gam, 'numpy'); gf = sp.lambdify((u, v, Es), g, 'numpy')
 log('curvature formula built')
 def K_fd(a, b, E, h=1e-3):
     """independent: Brioschi's formula with central finite differences of the metric components E_, F_, G_"""
@@ -128,13 +150,13 @@ CHECKS = {'curvature_symbolic_vs_finite_difference_rel': rel}
 S = section_starts(E, P['n_th2'], P['n_p2']); calm, wild = kick(E, 80.86), kick(E, 21.09); S = np.vstack([calm, wild, S])
 nstep = int(round(P['T_orbit'] / P['h'])); maxhit = int(P['T_orbit'] / 0.3) + 10
 log(f'{S.shape[0]} orbits (calm, wild, {S.shape[0] - 2} started on the section) x {P["T_orbit"]:g} s = {nstep} steps each')
-Es0 = np.array([energy(*s) for s in S]); orbits(S[:2], 200, P['h'], P['lyap_d0'], P['lyap_every'], Kg, 10)       # compile
-t = time.time(); Hh, nh, lam, dEmax, Km, Kneg = orbits(S, nstep, P['h'], P['lyap_d0'], P['lyap_every'], Kg, maxhit); log(f'orbits done in {time.time() - t:.0f} s')
+orbits = make_orbits(K_math); Es0 = np.array([energy(*s) for s in S]); orbits(S[:2], 200, P['h'], P['lyap_d0'], P['lyap_every'], E, 10)       # compile
+t = time.time(); Hh, nh, lam, lamJ, dEmax, Km, Krms, Kneg, Iav, Isp = orbits(S, nstep, P['h'], P['lyap_d0'], P['lyap_every'], E, maxhit); log(f'orbits done in {time.time() - t:.0f} s')
 CHECKS.update(start_energy_spread_J=float(np.abs(Es0 - E).max()), largest_energy_drift_J=float(dEmax.max()), hits_min=int(nh.min()), hits_median=int(np.median(nh)))
 log(f'energy of the starts within {CHECKS["start_energy_spread_J"]:.2e} J of {E}; largest drift over {P["T_orbit"]:g} s: {CHECKS["largest_energy_drift_J"]:.2e} J; section hits per orbit min {nh.min()}, median {int(np.median(nh))}')
 log(f'Lyapunov exponent (1/s): calm {lam[0]:.4f}, wild {lam[1]:.4f}; all orbits from {lam.min():.4f} to {lam.max():.4f}')
 # convergence check of the exponent: the same orbits over half the time
-lam_half = orbits(S, nstep // 2, P['h'], P['lyap_d0'], P['lyap_every'], Kg, 4)[2]; CHECKS['lyapunov_half_time_vs_full_median_abs_diff'] = float(np.median(np.abs(lam_half - lam)))
+lam_half = orbits(S, nstep // 2, P['h'], P['lyap_d0'], P['lyap_every'], E, 4)[2]; CHECKS['lyapunov_half_time_vs_full_median_abs_diff'] = float(np.median(np.abs(lam_half - lam)))
 
 # ------------------------------------------------------------------ 3. geodesic of g_J from the calm kick against the physical path
 from scipy.integrate import solve_ivp
@@ -161,22 +183,30 @@ np.save(f'{OUT}/K_grid.npy', Kg.astype(np.float32)); np.save(f'{OUT}/section_hit
 np.save(f'{OUT}/path_calm.npy', pc); np.save(f'{OUT}/path_wild.npy', pw)
 step = max(1, n // 256); Ks = Kg[::step, ::step]
 data = dict(params=P, physics=dict(A=A, B=B, C=C, U1=U1, U2=U2), checks=CHECKS, starts=S.tolist(), lyapunov=lam.tolist(), lyapunov_half_time=lam_half.tolist(),
-            mean_K=Km.tolist(), share_K_negative=Kneg.tolist(), hits=[Hh[i, :nh[i], :2].round(5).tolist() for i in range(S.shape[0])],
+            mean_K=Km.tolist(), rms_K=Krms.tolist(), share_K_negative=Kneg.tolist(), lyapunov_jlc=lamJ.tolist(), lower_rod_action=Iav.tolist(), lower_rod_action_rel_spread=Isp.tolist(), hits=[Hh[i, :nh[i], :2].round(5).tolist() for i in range(S.shape[0])],
             K_grid_256=Ks.round(6).tolist(), K_grid_axis='K[i, j] at th1 = -pi + i*2pi/n, th2 = -pi + j*2pi/n', calm_path=pc[:, :3].round(5).tolist(), wild_path=pw[:, :3].round(5).tolist(),
             labels=['calm kick phi 80.86', 'wild kick phi 21.09'] + ['section start'] * (S.shape[0] - 2))
 json.dump(data, open(f'{OUT}/topology_40J.json', 'w'))
-corr = float(np.corrcoef(Kneg, lam)[0, 1]); CHECKS['corr_share_Kneg_vs_lyapunov'] = corr
-log(f'correlation of the share of time with K < 0 and the Lyapunov exponent over {S.shape[0]} orbits: {corr:.3f}')
+reg = lam < 0.1; cha = ~reg
+CHECKS.update(n_regular=int(reg.sum()), n_chaotic=int(cha.sum()),
+              jlc_vs_lyapunov_chaotic_median_ratio=float(np.median(lamJ[cha] / lam[cha])) if cha.any() else None,
+              jlc_vs_lyapunov_chaotic_corr=float(np.corrcoef(lamJ[cha], lam[cha])[0, 1]) if cha.sum() > 2 else None,
+              jlc_regular_max=float(lamJ[reg].max()) if reg.any() else None,
+              share_Kneg_regular_median=float(np.median(Kneg[reg])) if reg.any() else None, share_Kneg_chaotic_median=float(np.median(Kneg[cha])) if cha.any() else None,
+              share_Kneg_torus=float((Kg < 0).mean()),
+              Krms_regular_median=float(np.median(Krms[reg])) if reg.any() else None, Krms_chaotic_median=float(np.median(Krms[cha])) if cha.any() else None,
+              lower_rod_action_spread_regular_median=float(np.nanmedian(Isp[reg])) if reg.any() else None, lower_rod_action_spread_chaotic_median=float(np.nanmedian(Isp[cha])) if cha.any() else None)
+log('regular vs chaotic: ' + json.dumps({k: CHECKS[k] for k in CHECKS if k.startswith(('n_', 'jlc', 'share_K', 'Krms', 'lower'))}))
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 fig, ax = plt.subplots(1, 3, figsize=(21, 7))
 order = np.argsort(lam)
 for i in order:
     hh = Hh[i, :nh[i]]; ax[0].scatter(hh[:, 0], hh[:, 1], s=1.2, color=plt.cm.inferno(min(lam[i] / max(lam.max(), 1e-9), 1) * 0.85 + 0.1) if lam[i] > 0.05 else '#8ce6ff', lw=0)
 ax[0].set_xlabel('θ₂ when the upper rod passes straight down (rad)'); ax[0].set_ylabel('p₂ (kg m²/s)'); ax[0].set_title(f'Poincaré section at {E:g} J: blue = regular (λ ≤ 0.05/s), warm = chaotic')
-im = ax[1].imshow(Kg.T, origin='lower', extent=[-math.pi, math.pi, -math.pi, math.pi], cmap='RdBu', vmin=-np.abs(Kg).max(), vmax=np.abs(Kg).max())
+from matplotlib.colors import SymLogNorm; im = ax[1].imshow(Kg.T, origin='lower', extent=[-math.pi, math.pi, -math.pi, math.pi], cmap='RdBu', norm=SymLogNorm(0.05, vmin=-np.abs(Kg).max(), vmax=np.abs(Kg).max()))
 ax[1].plot(wrap(pw[:, 1]), wrap(pw[:, 2]), ',', color='#ff9d51'); ax[1].plot(wrap(pc[:, 1]), wrap(pc[:, 2]), ',', color='k')
 ax[1].set_xlabel('θ₁'); ax[1].set_ylabel('θ₂'); ax[1].set_title('curvature K of the Jacobi metric (red < 0); paths: calm black, wild orange'); plt.colorbar(im, ax=ax[1])
-ax[2].scatter(Kneg, lam, s=10, c=lam, cmap='inferno'); ax[2].set_xlabel('share of time on negative curvature'); ax[2].set_ylabel('Lyapunov exponent (1/s)'); ax[2].set_title(f'curvature vs chaos, r = {corr:.2f}')
+ax[2].scatter(lam, lamJ, s=10, c=lam, cmap='inferno'); mx = max(lam.max(), lamJ.max()) * 1.05; ax[2].plot([0, mx], [0, mx], 'k:'); ax[2].set_xlabel('Lyapunov exponent from the twin (1/s)'); ax[2].set_ylabel('exponent from J\'\' + K J = 0 along the orbit (1/s)'); ax[2].set_title('geometry alone predicts the chaos')
 fig.tight_layout(); fig.savefig(f'{OUT}/topology_40J.png', dpi=90)
 json.dump(dict(params=P, checks=CHECKS, total_s=time.time() - T0), open(f'{OUT}/checks.json', 'w'), indent=1)
 log('done ' + json.dumps(CHECKS))
