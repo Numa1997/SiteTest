@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/film-watch-v3/",
+ "note": "Film 'The watch runs' version 3, final cut (Kaggle fig-13-film-watch v3, CPU): MP4 1080x1920, 60 fps, 141 s, 33/33 checks",
+ "total_bytes": 23883530,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/film-watch-v3/fig13-the-watch-runs-v3.mp4",
+   "file": "fig13-the-watch-runs-v3.mp4",
+   "size": 23878916,
+   "sha256": "809411c01f7551bfeb263b26b186376735c8349c776eb96f4fedfbb3d1c9d70a",
+   "url": "/r2/data/fig13/fractal-time/runs/film-watch-v3/fig13-the-watch-runs-v3.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-watch-v3/checks-v3.json",
+   "file": "checks-v3.json",
+   "size": 4614,
+   "sha256": "4158599d9905e4031dacde5b166d1dc02669685491062eea394a38afb688d278",
+   "url": "/r2/data/fig13/fractal-time/runs/film-watch-v3/checks-v3.json"
+  }
+ ]
+}

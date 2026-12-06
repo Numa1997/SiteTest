@@ -48,7 +48,7 @@ Derived arrays (merges, borders, leaf, live tiles): `RUNS.md` section 2. Earlier
 | Sweep films (λ, μ) | `tools/fig13/sweep_post.py film` | short | the map morphing with a ratio | `notes/fig13/runs/r2/sweeps-films.json` |
 | Still figure: how the kick map sits in the book of leaves | `tools/fig13/wall_figure.py` → `relation.png` | — | panels A–D | `notes/fig13/runs/r2/film-wall.json` |
 | Live page (prototype) | `tools/fig13/gift/fractal-live.html` | — | stored 64-bit map to 958 s plus live WebGPU zoom, probe, proof | `notes/fig13/runs/r2/live-tiles-3000.json`, `live-tests-958.json` |
-| The watch runs | `tools/fig13/gift/fractal-watch.html` (storyboard `collection/mother/growth-film-storyboard.md`) | 141 s, 60 fps | the map grown by a clock hand: fast chaos first, slow fringes last; wall and floor | data `notes/fig13/runs/r2/film-watch.json`; MP4 rendered on Kaggle (`fig-13-film-watch`) |
+| The watch runs | `tools/fig13/gift/fractal-watch.html` (storyboard `collection/mother/growth-film-storyboard.md`) | 141 s, 60 fps | the map grown by a clock hand: fast chaos first, slow fringes last; wall and floor | data `notes/fig13/runs/r2/film-watch.json`; MP4 final cut `notes/fig13/runs/r2/film-watch-v3.json` (v1, v2 kept: `film-watch-v1.json`, `film-watch-v2.json`), rendered on Kaggle CPU (`fig-13-film-watch` v1–v3) |
 
 ## 5. Tools (one line each; all in `tools/fig13/` unless stated)
 - `kaggle_fractal_deep.py`: the main Kaggle kernel (maps, windows, rings, sheets, tails); `kaggle_sweep.py`: shape sweeps.
