@@ -16,8 +16,8 @@ Branch `fig13-fractal-time`. Written 5 December 2026. Keep it current: one row p
   - **`gapmax`**: float32, the largest gap up to each checkpoint.
   - **`*_tstar*.npy`**: float32 seconds.
   - **Grids**: row 0 = largest p₂, column 0 = smallest p₁, pixel centre = centre + ((i + ½)/N − ½) × extent.
-- The colour scale used everywhere: `tools/fig13/watch_scale.py` (navy 0.3 s, blue 3 s, mid blue 20 s, light blue 96 s, green 300 s,
-  yellow 958 s). **Light blue, green and yellow appear only with a watch of 300 to 3000 units.**
+- The colour scale used everywhere since 5 December: `tools/fig13/watch_scale.py`, warm OKLCH (dark red 0.3 s, red 3 s, orange 20 s, amber 96 s,
+  light amber 300 s, pale yellow 958 s; black = not parted). **Amber to pale yellow appear only with a watch of 300 to 3000 units.** Older rows say blue/green/yellow for the same seconds.
 
 ## 1. GPU runs on Kaggle (two T4, about 5.25e8 pendulum steps a second; one T4 2.6e8)
 
