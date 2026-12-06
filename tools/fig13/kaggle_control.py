@@ -14,9 +14,9 @@ import os, json, math, time
 import numpy as np
 OUT = os.environ.get('FIG13_OUT', '/kaggle/working'); os.makedirs(OUT, exist_ok=True)
 SMOKE = os.environ.get('FIG13_SMOKE') == '1'
-P = dict(E=40.0, h=0.05 / 60, T_island=600.0, n_th2=24, n_p2=12, exit_kicks=[0.15, 0.25, 0.35, 0.5, 0.7], exit_crossings=40, T_wait=900.0,
+P = dict(E=40.0, h=0.05 / 60, T_island=600.0, n_th2=24, n_p2=12, exit_kicks=[1.0, 1.3, 1.6, 1.8, 2.0, 2.4, 2.7], exit_crossings=40, T_wait=900.0,
          d_max=0.3, th2_tol=0.004, T_verify=600.0, d0=1e-8, lyap_every=120)
-if SMOKE: P.update(T_island=40.0, exit_kicks=[0.3, 0.5], exit_crossings=4, T_wait=120.0, T_verify=40.0)
+if SMOKE: P.update(T_island=40.0, exit_kicks=[1.8, 2.4], exit_crossings=4, T_wait=120.0, T_verify=40.0)
 A, B, C = 4 / 3, 1 / 3, 1 / 2; U1, U2 = 14.7, 4.9; T0 = time.time(); E = P['E']
 def log(m): print(f'[{time.time() - T0:8.1f} s] {m}', flush=True)
 from numba import njit, prange
@@ -120,7 +120,14 @@ for a in Adots:
         if d < best[0]: best = (d, (a, Bdots[m][j]))
 def dp_of(t2, p2a, p2b):
     p1a = p1_on_section(t2, p2a, E); p1b = p1_on_section(t2, p2b, E); return math.hypot(p1b - p1a, p2b - p2a)
-direct = dp_of(best[1][0][0], best[1][0][1], best[1][1][1]) if best[1] is not None else float('nan')
+# the smallest direct jump: over all A dots and B dots at the same th2 (within 4 th2_tol), the smallest |dp| that is defined (both ends reachable)
+best = (np.inf, None)
+for a in Adots:
+    m = np.flatnonzero(np.abs(wrap(Bdots[:, 0] - a[0])) < P['th2_tol'] * 4)
+    for j in m:
+        v = dp_of(a[0], a[1], Bdots[j, 1])
+        if np.isfinite(v) and v < best[0]: best = (v, (a, Bdots[j]))
+direct = best[0] if best[1] is not None else float('nan')
 CHECKS['direct_jump_dp'] = direct; log(f'the smallest direct jump A -> B (one vertical kick at the same th2): |dp| = {direct:.3f} kg m^2/s')
 
 # ------------------------------------------------------------------ 2. the transfers
@@ -139,10 +146,11 @@ for ie, s0 in enumerate(exits):
         for sg in (1, -1):
             sk, dpe = kicked(s0, sg * dk)
             if sk is None: continue
-            t = 0.0; s = sk; res = dict(exit=ie, exit_kick=sg * dk, exit_dp=dpe, captured=False)
+            t = 0.0; s = sk; res = dict(exit=ie, exit_kick=sg * dk, exit_dp=dpe, captured=False, left_A=False)
             while t < P['T_wait']:
                 s, dt, ok = run_to_crossing(s, h, kmax); t += dt
                 if not ok: break
+                if s[3] < 0.6 or s[3] > 4.9: res['left_A'] = True              # outside A's band of dots (p2 0.78 ... 4.78): off the island
                 m = np.abs(wrap(Bdots[:, 0] - s[1])) < P['th2_tol']
                 if not m.any(): continue
                 j = np.argmin(np.abs(Bdots[m, 1] - s[3])); d = Bdots[m][j, 1] - s[3]
@@ -171,7 +179,7 @@ for r in cap:
     r.update(kicked_lyapunov=float(lk), kicked_onB=onB(Hk), kicked_nearB=nearB(Hk), kicked_dots=Hk.round(4).tolist(), kicked_energy_error=float(dEk), nokick_lyapunov=float(ln_), nokick_onB=onB(Hn),
              held=bool(lk < max(0.05, 4.0 / P['T_verify']) and onB(Hk) > 0.99))
 held = [r for r in cap if r['held']]
-CHECKS.update(tries=len(tries), reached=len(cap), held=len(held), success_rate=len(held) / max(len(tries), 1),
+CHECKS.update(tries=len(tries), left_A=int(sum(r['left_A'] for r in tries)), reached=len(cap), held=len(held), success_rate=len(held) / max(len(tries), 1),
               nokick_stayed=int(sum(r['nokick_onB'] > 0.99 and r['nokick_lyapunov'] < max(0.05, 4.0 / P['T_verify']) for r in cap)),
               total_dp_median=float(np.median([r['total_dp'] for r in held])) if held else None, total_dp_min=float(min(r['total_dp'] for r in held)) if held else None,
               wait_median_s=float(np.median([r['wait_s'] for r in held])) if held else None, wait_min_s=float(min(r['wait_s'] for r in held)) if held else None,
