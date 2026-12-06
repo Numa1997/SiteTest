@@ -30,7 +30,7 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 
 - 04:58 Pass B done (3,476 s): 58,807 tail starts to 3000 units, 2,355 parted there (666 after 300 s). Merged `tstar_s.npy`.
 - about 05:00 Pictures at 958 s painted, read back (6 starts, alpha 255, colour within 1/255), cross-checked against the GPU eye (99.1 % same
-  verdict on 79,872 starts), stored in R2 (index `rings-preview-r2-index.json`, 31 files, 58.6 MB), gallery and RUNS.md updated.
+  verdict on 79,872 starts), stored in R2 (index `rings-preview-r2-index.json`, 29 files, 58.6 MB; the red repaint adds 13 in `rings-preview-red-r2-index.json`), gallery and RUNS.md updated.
   Four small pictures also in `preview/` in the repository. Summary numbers: `rings-preview.json`.
 - 05:00 Numa (chat): "Yes to the gpu run". Also asked: better colour and animation with the film skills; share data with the mother
   session and help it fill the borders and show the fractal zoomed in; the geometry question (which manifold has the physical motion as
@@ -122,32 +122,35 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
 - 01:19 Numa: "Sure". Launched z4 (`fig-13-fractal-tail` v9, commit d89b509): 10× finer than z3 inside its most mixed block (z3 rows 715–824,
   cols 1170–1349; there f(1) = 0.22, slope 0.23: noise-like at z3 scale). Every 10th row/col coincides with a z3 start (check: verdict agreement).
 
+- (5 Dec) Film "What a trajectory is" v1 (Kaggle CPU, `fig-13-films-trajectory` v1): stored `runs/r2/films-what-a-trajectory-is-v1.json`;
+  defects: readouts overflowed, θ₂ shown unwrapped. v2 launched with fixes.
+- 6 Dec 01:25 Trajectory film v2 fetched: new render (md5 differs from v1), 23/23 checks pass, contact sheet checked (readouts fit, θ₂ wrapped);
+  stored `runs/r2/films-what-a-trajectory-is-v2.json`, sent to Numa.
+- 6 Dec 01:30 Numa: "Prepare to wrap up". Mother: write `notes/fig13/collection/daughter/INDEX.md` (8 sections), commit, send the hash.
+  Ran a wrap-up audit (workflow, 3 agents: user asks vs delivered, records vs files, completeness critic). Fixed: stale RUNS rows (CPU zoom 1,
+  'one'), five film rows, r1 3-D and red-repaint indexes, this file's Running/Next.
+- 6 Dec 01:35 High-energy fall-off fitted from stored r1 shares (`falloff_fit.py`, `falloff_fit.json`): on 150…600 J the best of three models is
+  s = 0.036 + 487 E^-1.73 (rms 0.0032; pure power 0.0045; exponential 0.0075). Inference, untested: the 3.6 % floor may be twins parting by
+  shear (regular motions whose frequencies differ by the 1e-4 offset: about 25 rad/s × 1e-4 × 958 s ≈ 2 rad > 0.1), not chaos. Test: are the
+  high-energy t* linear-growth partings (gap ∝ t) or exponential? Read gap checkpoints of r1 at 400–600 J.
+- What ran locally, not on Kaggle (Numa: everything on Kaggle): the CPU preview and CPU zoom 1 (before that rule), the paintings, 3-D renders,
+  read-backs, fractal tests and fits on stored arrays (analysis only, no new pendulum integration since the rule). Long runs must checkpoint.
+
 ## Running
-- z4 on Kaggle GPU since 01:19 Berlin (expected about 76 min). When done: download (output of v9 only, the notebook keeps no older versions),
-  check, R2, paint (fixed and contrast), fractal_tests on z4, agreement with z3 on shared starts, RUNS row, tell Numa.
-- Films on Kaggle CPU: `fig-13-films` v2, `fig-13-films-ellipse` v1 (both launched 13:02 Berlin).
-- z1 on Kaggle (`fig-13-fractal-tail` v6), started 12:17 Berlin.
-- Zoom 1 on this container's CPU, started 05:06:50 Berlin (Numa: "show me the fractal pattern already, I still don't see it zoomed in enough"):
-  `rings_cpu.py W zoom1 85 135 400 38 58 640`, then `B`; scratchpad `zoom1/`. When pass A ends (about 05:30): paint at 95.8 s and show Numa;
-  when pass B ends: repaint at 958 s, R2, gallery, RUNS row. Then choose zoom 2 (8× deeper) on the most mixed block.
-- r1 on Kaggle (see above). Poll `kernels.KernelsApiService/GetKernelSessionStatus` (curl to api.kaggle.com, as `tools/fig13/sweep_post.py` does) every few minutes;
-  when complete: download, check, store in R2 (`runs/kaggle/r1/`), paint, gallery, RUNS row.
+- z4 on Kaggle GPU (`fig-13-fractal-tail` v9, launched 6 Dec 01:19 Berlin, about 76 min once started). A scheduled check fires 02:01 Berlin.
+  When done: download v9's output FIRST (the notebook keeps only its latest version's output; do not reuse `fig-13-fractal-tail` before),
+  check GPU = processor and K = E, agreement with z3 on every 10th row and column, R2 with an index (`runs/r2/kaggle-z4.json`), paint
+  (fixed and contrast, read-back), `fractal_tests.py` on z4, then RUNS row, this file, `collection/daughter/INDEX.md`, PLOTS (gallery.py);
+  tell Numa and the mother whether the flat slope of f(k) continues below one z3 pixel (z3 verdict D ≈ 1.55 ± 0.1 is suggested, not proven).
 
-## Next
-0. Propose to Numa: z4, a 10× finer grid (1100 × 1800) in one z3 block with the flat slope, every unparted start to 958 s, same cost as z3
-   (about 76 min GPU); run fractal_tests on it. Fetch trajectory film v2. Mother's trunk-edge window (100–150 J). Report to mum when done.
-A. Launch r1 on Kaggle when a GPU slot is free (sweeps hold both until about 06:15 Berlin): read the quota first, push, monitor.
-B. Answer the high-energy question with numbers: share parted against E to 600 J (r1's rings600), fit the fall-off.
-C. Jacobi-metric picture: the configuration torus with metric (E − V(θ)) × mass matrix; geodesics = motions at energy E.
-D. Better colour and a proper film with the skills `explainer-film`, `film-motion-and-layout`, `physics-in-films` (storyboard first).
-E. Mother session: find it (list_sessions), send the R2 index and what would help its border zooms.
-
-## Older plan (superseded by A–E)
-
-0. When pass B ends: repaint at 958 s, store arrays and pictures in R2 with an index, run gallery.py, complete the RUNS.md row, show Numa.
-1. (done, pass A) CPU preview (numba, 4 cores): rings E = 0…200 J every 0.5 J × 512 angles φ; kick from X = √E cos φ, Y = √E sin φ via the inverse
-   p₁ = (11X − √7Y)/(4√3), p₂ = (5X + √7Y)/(4√3); check K(p) = E to 1e-12; RK4 step 2h, twin θ₁ + 1e-4, gap 0.1; watch 300 units,
-   then the tail (not parted at 300 units, a parted start within 8 grid points) to 3000 units if the cost allows. Time a slice first.
-   Script: `notes/fig13/bigstructure/rings_cpu.py`.
-2. Pictures: flipped view first, upright view, share parted against energy, slices from above; proof of each.
-3. GPU run card for the full run (E every 0.1 J, ≥ 2048 angles, tail to 3000 units) as a new job kind in `tools/fig13/kaggle_fractal_deep.py`.
+## Next (handoff)
+1. z4, as above.
+2. Waiting for Numa's verdict: films crowds, ellipse, dome, trajectory v2 (none on the site). Known defects to fix after his verdict, then
+   re-render on Kaggle: dome scene 1 (p₂² label over the title), ellipse scene 3 (blue trail hard to see).
+3. Needs Numa's yes: the mother's trunk-edge window (960 × 540 at 100–150 J, tail to 958 s) on a notebook other than z4's; rings above 600 J;
+   the Jacobi-metric picture (curvature over θ₁, θ₂).
+4. Shear test of the high-energy floor (stored r1 gap checkpoints; local analysis, minutes).
+5. Third proof leg of the CPU preview (re-integrate about 10 stored starts, compare t*): a small run, on Kaggle per Numa's rule.
+6. Docs: `tools/inventory.py --check` lists 35 undescribed files in tools/fig13 (9 from this session: kaggle_fractal_deep.py,
+   kaggle_film_launch.py, kaggle_film_render.py, gift/crowds.html, crowds.json, crowds_data.py, dome.html, ellipse.html, trajectory.html);
+   `inventory.py` is shared, so left to the organiser session to add rules and a docs page.
