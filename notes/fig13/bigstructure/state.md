@@ -214,7 +214,9 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
     (1 − 1/z)/(1 − 1/Z)); render v4 submitted.
 
 ## Running
-- w1 trunk edge (`fig-13-trunk-edge` v1, status empty at 15:14 UTC: queued?), `fig-13-control` v3, `fig-13-films-islands` v3 (Kaggle CPU).
+- w1 trunk edge (`fig-13-trunk-edge` v1): NOT RUNNING. 15:38 UTC check: session status {}, log empty, GPU time_reserved 0 s (quota 39 740 of
+  108 000 s used, refresh 12 Dec), so it never started. Not resubmitted: asked Numa (GPU hours). No further timed check scheduled.
+  Also, `fig-13-control` v3, `fig-13-films-islands` v3 (Kaggle CPU).
   Collect, check, store in R2, report to Numa, the mother and the organiser.
 
 ## Next (handoff)
