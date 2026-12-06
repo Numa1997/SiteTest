@@ -8,7 +8,7 @@ import sys, os, json, zlib, base64
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 page, name, slug, out, stills = sys.argv[1:6]
 d = os.path.dirname(page)
-extra = {'tools/fig13/gift/crowds.html': ['tools/fig13/gift/crowds.json'], 'tools/fig13/gift/ellipse.html': ['tools/fig13/gift/crowds.json'], 'tools/fig13/gift/dome.html': ['tools/fig13/gift/crowds.json'], 'tools/fig13/gift/trajectory.html': ['tools/fig13/gift/crowds.json'], 'tools/fig13/gift/islands.html': ['tools/fig13/gift/topology_film.json']}.get(page, [])
+extra = {'tools/fig13/gift/crowds.html': ['tools/fig13/gift/crowds.json'], 'tools/fig13/gift/ellipse.html': ['tools/fig13/gift/crowds.json'], 'tools/fig13/gift/dome.html': ['tools/fig13/gift/crowds.json'], 'tools/fig13/gift/trajectory.html': ['tools/fig13/gift/crowds.json']}.get(page, [])
 fonts = ['public/fonts/instrument-serif/instrument-serif-400-latin.woff2', 'public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2',
          'public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2']
 files = {rel: base64.b64encode(open(os.path.join(REPO, rel), 'rb').read()).decode() for rel in [page] + extra + fonts}
