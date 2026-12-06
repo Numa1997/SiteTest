@@ -142,9 +142,10 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   z4 v9 and v10 (if both run, about 2 × 76 min GPU; the notebook keeps only the latest version's output). The cancel API needs a session ID
   that no reachable endpoint lists, so nothing was cancelled. Numa can see and cancel queued versions on kaggle.com (notebook page, Versions).
 - 6 Dec 03:08 Berlin, z4 check: still status {}, empty log, 0 s GPU reserved, GPU used unchanged (28,198 s of 108,000 s this week): queued, not started.
+- 6 Dec 05:09 Berlin: `fig-13-fractal-tail` status RUNNING (started between 03:08 and 05:09). Which version (9 or 10) is unknown; if both run, the second overwrites the output.
 
 ## Running
-- z4 QUEUED on Kaggle (`fig-13-fractal-tail` v9 and v10, the same job; the account's 2 batch GPU slots are taken by queued sessions; about 76 min once started). A scheduled check fires 02:01 Berlin.
+- z4 RUNNING on Kaggle since about 05:09 Berlin (was queued) (`fig-13-fractal-tail` v9 and v10, the same job; the account's 2 batch GPU slots are taken by queued sessions; about 76 min once started). A scheduled check fires 02:01 Berlin.
   When done: download v9's output FIRST (the notebook keeps only its latest version's output; do not reuse `fig-13-fractal-tail` before),
   check GPU = processor and K = E, agreement with z3 on every 10th row and column, R2 with an index (`runs/r2/kaggle-z4.json`), paint
   (fixed and contrast, read-back), `fractal_tests.py` on z4, then RUNS row, this file, `collection/daughter/INDEX.md`, PLOTS (gallery.py);
