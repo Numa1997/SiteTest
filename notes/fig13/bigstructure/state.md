@@ -165,6 +165,19 @@ and the answer to "what happens as the energy keeps rising?" (share parted again
   6. Mother's trunk-edge window: job w1 (E 100–150 J × φ 64.5–67.5°, 540 × 960, the sharp right edge of the 60° trunk, every unparted start to 958 s),
      notebook `fig-13-trunk-edge` v1, queued about 14:10 Berlin.
 
+## New aim (Numa, 6 Dec about 14:45 Berlin): the topology of stable and chaotic motions
+"Generalize this and find a topology that visualizes the trajectories that are stable, local, while others are not … the space whose shortest
+path is the physical path … validate it immediately … look up current methods, use the skills … how to build a machine that brings the double
+pendulum from one stable state into another across the chaotic sea." Numa is happy with the trajectory film v2: keep that simplicity.
+Plan:
+ A. Kaggle CPU notebook `fig-13-topology` (`tools/fig13/kaggle_topology.py`): at 40 J (the films' energy) (1) Poincaré section θ₁ = 0, ω₁ > 0 in
+    (θ₂, p₂) for a grid of orbits started on the section plus the calm and wild kicks, 600 s each, with the largest Lyapunov exponent of each;
+    (2) the Jacobi metric g_J = 2(E − V) M on the angle torus: Gaussian curvature K by sympy (Brioschi), mean K and share of time K < 0 along
+    each orbit against its Lyapunov exponent; (3) validation: a geodesic of g_J integrated from the calm kick reproduces the physical path.
+ B. Film from that data (explainer-film skill), checks in the page, render on Kaggle CPU.
+ C. Control across the sea (targeting with tiny kicks), after the research workflow reports.
+Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: methods, Jacobi metric, control.
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1, queued), films dome v2 and ellipse v3 (Kaggle CPU). Collect, check, store, report.
 
