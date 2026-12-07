@@ -21,3 +21,17 @@ parting time t*.
 ## Where everything is listed
 - `notes/fig13/collection/`: the wrap-up of both sessions (`mother/INDEX.md`, `daughter/INDEX.md`), the starting point for the subpage.
 - `notes/fig13/RUNS.md`: one row per computation; `notes/fig13/PLOTS.md`: every stored picture.
+
+## The full tails and the combined film (7 December 2026)
+- The audit of 7 December (`notes/fig13/collection/films/audit/AUDIT.md`) found that runs t1, r1, z1, z2 and t2 followed to 3000 units only the
+  starts within 8 grid points of a parted start (t2: every second one); all other starts not parted at 300 units were never watched past
+  95.8 s yet were labelled 958 s. `kaggle_tails_launch.py` builds the mask of exactly those starts (never one already computed) and the
+  Kaggle GPU request; `kaggle_fractal_deep.py` has the jobs `f-eye1`, `f-eye2` (mask jobs on the eye) and `f-r200` (new job kind `ringsmask`).
+  Run card: `notes/fig13/collection/films/runcard-full-tails.md`.
+- `kaggle_cpu_launch.py` runs any data script on a Kaggle CPU session with its inputs fetched from R2 (SHA-256 checked); the first use is
+  `film_combined_data.py` (stored: `notes/fig13/runs/r2/film-combined-data.json`).
+- `gift/fractal-watch-wall.html` is the combined film: the three films play unchanged in iframes, scene by scene; the page hides their captions,
+  writes its own (corrected per the audit), draws the new scenes on an overlay canvas from stored data, and joins all checks. Until the full
+  tails are merged it refuses a final render; `?draft=1` (from `kaggle_combined_launch.py ... draft`) renders stills only, stamped DRAFT.
+  `kaggle_film_render.py` stops after the stills when the page sets `FILM.stillsOnly`.
+

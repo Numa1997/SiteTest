@@ -74,6 +74,11 @@ def sim_doc(fig, sid):
 # (pattern, description, doc). The first matching pattern wins. A description may be a function of the regex match.
 RULES = [
     (r'tools/fig13/film_watch_data\.py', 'Fig. 13 parting time: data of the film The watch runs: eye, wall and floor t* with their colours, one start per pixel, the two example kicks, lit shares, read back.', 'docs/simulations/fig13-fractal-time.md'),
+    (r'tools/fig13/gift/fractal-watch-wall\.html', 'Fig. 13 parting time: film source: One kick, one map, one book (the watch, strobe and wall films joined in iframes, corrected captions, new scenes; 41 scenes, 60 fps).', 'docs/simulations/fig13-fractal-time.md'),
+    (r'tools/fig13/film_combined_data\.py', "Fig. 13 parting time: data of the combined film's new scenes from the stored leaf (shares on lines beside the middle, mirror share, islands crossing it); runs on Kaggle CPU.", 'docs/simulations/fig13-fractal-time.md'),
+    (r'tools/fig13/kaggle_combined_launch\.py', 'Fig. 13 parting time: writes the Kaggle CPU render request of the combined film (pages, fonts, R2 assets of the three films; draft = stills only).', 'docs/simulations/fig13-fractal-time.md'),
+    (r'tools/fig13/kaggle_cpu_launch\.py', 'Fig. 13 parting time: wraps one data script into a Kaggle CPU notebook whose inputs are fetched from R2 and checked by SHA-256.', 'docs/simulations/fig13-fractal-time.md'),
+    (r'tools/fig13/kaggle_tails_launch\.py', 'Fig. 13 parting time: builds the mask of starts never watched past 300 units (eye, rings 0-200 J) and the Kaggle GPU request that follows them to 3000 units.', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/gift/fractal-watch\.html', 'Fig. 13 parting time: film source: The watch runs (a clock hand lights each kick when its twins part; 17 scenes, 60 fps).', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/film_shapes_data\.py', 'Fig. 13 parting time: data and checks of the film One pendulum, many shapes (frames from the lambda and mu sweeps).', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/film_sheet_data\.py', 'Fig. 13 parting time: data and checks of the film One line of a larger picture (the leaf).', 'docs/simulations/fig13-fractal-time.md'),
