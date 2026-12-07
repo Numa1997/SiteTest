@@ -36,3 +36,23 @@ parting time t*.
   `kaggle_film_render.py` stops after the stills when the page sets `FILM.stillsOnly`.
 - `merge_full_tails.py` (Kaggle CPU) writes `eye_t_full.npy` and `rings200_tstar_full.npy`; `film_watch_data.py`, `wall_data.py` and
   `film_strobe_data.py` read them instead of the old arrays when present, and the watch film then drops its "watched 95.8 s" label.
+
+## Islands, the Jacobi metric and the film "One pendulum, one ruler" (big-space session, 6–7 December 2026)
+- `kaggle_topology.py` (Kaggle CPU, run `fig-13-topology`): at 40 J the strobe section θ₁ = 0, ω₁ > 0 of 290 motions (the calm and wild
+  kicks from hanging, plus 288 starts on the strobe plane), 600 s each, with twin rates; the Jacobi metric g = 2(E − V)M, its Gaussian
+  curvature (sympy, checked by finite differences) and the check that its geodesic retraces the real path; film series of both kicks.
+  Stored: `notes/fig13/runs/r2/topology-40J.json`. Its twin rate uses unwrapped angles, which reads island orbits up to 0.04 /s
+  (sea 0.88 /s and up, so the split stands).
+- `kaggle_control.py` (Kaggle CPU, run `fig-13-control`): carries the pendulum from the top island (lower rod spinning forward) to the
+  bottom island (lower rod spinning backwards) with an exit kick, a free drift through the sea and an entry kick, each a vertical step on the
+  strobe that keeps 40 J; checks the hold, the same run without the entry kick, and the cost per success counting failed tries. v4 wraps the
+  twin's angles and restores 40 J at each landing on the strobe. Stored: `notes/fig13/runs/r2/control-40J.json` (v3).
+- `kaggle_islands_film_data.py` (Kaggle CPU, run `fig-13-islands-film-data`): every number of the film from one source (topology v3), with
+  31 checks: the algebra in sympy (p = Mω, Maupertuis, the ellipse as the metric's unit circle, what p₁ + p₂ and p₂ are), the curvature
+  re-derived by Brioschi, the dome map, the Floquet test of the calm swing, one bottom-island motion. Writes `gift/islands_combined.json`
+  (gitignored; `notes/fig13/runs/r2/islands-film-data.json`).
+- `gift/islands-combined.html`: the film "One pendulum, one ruler" (23 scenes, 365 s): the machine and its momenta, the breathing ellipse,
+  the dome, the strobe and its islands, the Jacobi metric (light, Maupertuis, geodesic, "the ellipse was the ruler"), curvature, the swing and
+  why islands hold (a steady beat that misses resonance). It reads only the data file; FILM.checks() recomputes the claims. Rendered by
+  `kaggle_film_launch.py` with the R2 index. `gift/islands.html`, `ellipse.html` and `dome.html` are superseded by it (their errors are
+  listed at their tops). Storyboard, verification of every corrected claim and the check scripts: `notes/fig13/collection/islands-film/`.
