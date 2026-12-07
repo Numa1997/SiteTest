@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-08/islands-film-data-v4/",
+ "note": "Data of the film 'A ruler for the pendulum' (ruler.html): Kaggle CPU fig-13-islands-film-data v4, 37/37 checks; adds bent paths measured on the ruler (the real path is the shortest of 380 bends), fans of nine neighbours (aim step 0.02 rad), the swing's portrait (blue bounded, pink a thousandfold in 8 s)",
+ "total_bytes": 5591046,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/islands-film-data-v4/islands_combined.json",
+   "file": "islands_combined.json",
+   "size": 5586955,
+   "sha256": "7afd82fb49bd49131e0b98c63cfc9e862c00505e528a36a53e8dbb0131d3b1e2",
+   "url": "/r2/data/fig13/fractal-time/2026-12-08/islands-film-data-v4/islands_combined.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/islands-film-data-v4/checks.json",
+   "file": "checks.json",
+   "size": 4091,
+   "sha256": "43a9af9f75c6f2f28a06b586a559ae4fff5ff191585d32be64d45e9b55aefcff",
+   "url": "/r2/data/fig13/fractal-time/2026-12-08/islands-film-data-v4/checks.json"
+  }
+ ]
+}

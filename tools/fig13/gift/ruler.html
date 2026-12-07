@@ -7,8 +7,8 @@
 <!-- Fig. 13 film "A ruler for the pendulum" (7-8 December 2026, big-space plots session). The rework of the failed "One pendulum, one ruler":
      the ellipse, the dome and the islands films in one story, one step per scene (Numa: any number of scenes; what counts is that each is
      understood), the algebra computed on the pendulum with its own numbers, the Jacobi metric worked through on one real step.
-     Every stored number comes from islands_combined.json (tools/fig13/kaggle_islands_film_data.py v3 on Kaggle, one source: fig-13-topology v3;
-     R2 index notes/fig13/runs/r2/islands-film-data-v3.json). Numbers computed on screen (V, T, p, the step's action and length) are computed by
+     Every stored number comes from islands_combined.json (tools/fig13/kaggle_islands_film_data.py, run v4 on Kaggle, one source: fig-13-topology v3;
+     R2 index notes/fig13/runs/r2/islands-film-data-v4.json). Numbers computed on screen (V, T, p, the step's action and length) are computed by
      the page from the stored state with the formulas shown, and FILM.checks() compares them with the stored ones.
      Corrections carried: notes/fig13/collection/islands-film/VERIFICATION.md. 1080 x 1920, 30 fps. -->
 <style>
@@ -114,7 +114,9 @@ function label(g, txt, x, y, col, size, align) {
     let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 12, W - w - 12); y = clamp(y, size + 6, W - 14);
     g.fillStyle = 'rgba(20,13,16,.78)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y);
 }
-function text(g, txt, x, y, col, size, a, font) { if (a <= 0.01) return; g.save(); g.globalAlpha = a; g.font = `${size}px ${font || '"IBM Plex Mono", monospace'}`; g.fillStyle = col || INK; g.fillText(txt, x, y); g.restore(); }
+// TEXTR: the right-most edge any canvas text reached (a test reads it: nothing may pass the canvas width)
+let TEXTR = 0;
+function text(g, txt, x, y, col, size, a, font) { if (a <= 0.01) return; g.save(); g.globalAlpha = a; g.font = `${size}px ${font || '"IBM Plex Mono", monospace'}`; g.fillStyle = col || INK; TEXTR = Math.max(TEXTR, x + g.measureText(txt).width); g.fillText(txt, x, y); g.restore(); }
 // algebra, one line at a time: each line [text, colour, size] rises in at t0 + i * step
 function calc(g, L, f, name, a, x, y0, dy, t0, step) { L.forEach((l, i) => { const b = a * ramp(name, f, t0 + i * step, 0.8); text(g, l[0], x, y0 + i * dy + (1 - b) * 10, l[1] || INK, l[2] || 28, b); }); }
 function box(g, x, y, w, h, a) { if (a <= 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.32)'; g.lineWidth = 1.5; g.strokeRect(x + .5, y + .5, w - 1, h - 1); g.restore(); }
@@ -205,7 +207,7 @@ function momStage(g, f, a) {
     g.restore();
     if (inS(f, 'allowed')) { const r = row('calm', t), w = omega(r), res = Math.abs(Tof(r) - (E - Vof(r[1], r[2])));
         calc(g, [[`V at this pose = ${r[C_.V].toFixed(2)} J`, VCOL, 31], [`T = 40 − V = 40 − ${r[C_.V].toFixed(2)} = ${(E - r[C_.V]).toFixed(2)} J`, KCOL, 35],
-            [`the ellipse: all (p₁, p₂) with motion energy ${(E - r[C_.V]).toFixed(2)} J`, INK, 29], [`the point lies on it: T(p) − (40 − V) = ${res.toExponential(0)} J`, MUTED, 26]], f, 'allowed', a, 152, 812, 60, 2.0, 1.9); }
+            [`the ellipse: all (p₁, p₂) with motion energy ${(E - r[C_.V]).toFixed(2)} J`, INK, 26], [`the point lies on it: T(p) − (40 − V) = ${res.toExponential(0)} J`, MUTED, 26]], f, 'allowed', a, 152, 812, 60, 2.0, 1.9); }
     return t;
 }
 // ---- round momenta and the dome: one camera for both kicks
@@ -410,7 +412,7 @@ function portrait(g, nm, t, a, cx, cy, half, lim, perTurnUpTo) {
     const S = FD.swing[nm], jm = FD.swing.calm.Jp_abs_max, n = clamp(Math.round(t / DT), 0, S.series.length - 1), Pq = (J, Jp) => [cx + half * J / lim, cy - half * (Jp / jm) / lim], col = nm === 'calm' ? CALM : WILD;
     box(g, cx - half, cy - half, 2 * half, 2 * half, a); g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.16)'; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - half, cy); g.lineTo(cx + half, cy); g.moveTo(cx, cy - half); g.lineTo(cx, cy + half); g.stroke();
     label(g, 'gap J →', cx + half - 110, cy + 30, MUTED, 18); label(g, 'its rate of change ↑', cx + 8, cy - half + 28, MUTED, 18); g.restore();
-    g.save(); g.beginPath(); g.rect(cx - half, cy - half, 2 * half, 2 * half); g.clip(); const pts = []; for (let k = 0; k <= n; k++) pts.push(Pq(S.series[k][1], S.series[k][2])); poly(g, pts, col, 2.2, a * 0.8);
+    g.save(); g.beginPath(); g.rect(cx - half, cy - half, 2 * half, 2 * half); g.clip(); const pts = []; for (let k = 0; k <= n; k++) pts.push(Pq(S.series[k][1], S.series[k][2])); poly(g, pts, col, 1.8, a * 0.55);
     if (nm === 'calm') for (const p of S.per_turn) if (p[0] <= perTurnUpTo) dot(g, Pq(p[1], p[2]), 5, INK, a);
     dot(g, Pq(S.series[n][1], S.series[n][2]), 8, col, a, true); dot(g, Pq(1, 0), 5, KCOL, a); g.restore();
     g.save(); g.globalAlpha = a; label(g, 'start', Pq(1, 0)[0] + 10, Pq(1, 0)[1] - 10, KCOL, 18); g.restore(); return S.series[n];
@@ -440,8 +442,13 @@ function nbStage(g, f, a) {
         label(g, `dashed: each full turn of the lower rod, every ${(1 / FD.kicks.calm.lower_rod_turn_rate).toFixed(3)} s`, 90, 520, MUTED, 19); g.restore(); }
     if (inS(f, 'portc')) { const s = sec('portc', f); t = s < 8.5 ? 6 * clamp((s - 1.5) / 6.5, 0, 1) : 6; const up = s < 8.5 ? t : lerp(6, 60, ramp('portc', f, 8.5, 5)); const cur = portrait(g, 'calm', t, a, 512, 470, 400, 1.25, up);
         g.save(); g.globalAlpha = a; label(g, 'white dots: the swing once per turn of the lower rod', 112, 910, INK, 20); label(g, `shown: ${up < 6.01 ? `${t.toFixed(1)} s` : `${up.toFixed(0)} s`} of motion;  gap now ${fx(cur[1], 2)} × its start`, 112, 950, MUTED, 20); g.restore(); t = up; }
-    if (inS(f, 'portw')) { t = 8 * clamp((sec('portw', f) - 1.5) / 11, 0, 1); stiffStrip(g, 'wild', Math.min(3, t), a, 60, 400, 0); const cur = portrait(g, 'wild', t, a, 512, 720, 280, 1.25 * 4, -1);
-        g.save(); g.globalAlpha = a; label(g, `t = ${t.toFixed(1)} s:  gap ${Math.abs(cur[1]) >= 100 ? Math.abs(cur[1]).toFixed(0) : fx(cur[1], 1)} × its start`, 112, 440, WILD, 22); label(g, 'frame: ±5 × the start', 560, 1012, MUTED, 18); g.restore(); }
+    if (inS(f, 'portw')) { t = 8 * clamp((sec('portw', f) - 1.5) / 11, 0, 1); stiffStrip(g, 'wild', Math.min(3, t), a, 60, 400, 0);
+        // the largest gap so far (running maximum of |J|, taken by the page from the stored swing), pink against blue, in powers of ten
+        const x0 = 90, x1 = 990, y0 = 500, y1 = 960, X = tt => x0 + (x1 - x0) * tt / 8, Y = v => y1 - 30 - (y1 - y0 - 70) * Math.log10(Math.max(v, 1)) / 3.2, n = Math.round(t / DT);
+        strip(g, x0, y0, x1, y1, a, 'largest gap so far, × its start   (time → , 8 s)'); g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.18)'; g.lineWidth = 1;
+        for (const v of [1, 10, 100, 1000]) { g.beginPath(); g.moveTo(x0, Y(v)); g.lineTo(x1, Y(v)); g.stroke(); label(g, `${v}`, 14, Y(v) + 7, MUTED, 17); } g.restore();
+        for (const [nm, col] of [['calm', CALM], ['wild', WILD]]) { const S = FD.swing[nm].series, pts = []; let mx = 0; for (let k = 0; k <= Math.min(n, S.length - 1); k++) { mx = Math.max(mx, Math.abs(S[k][1])); pts.push([X(S[k][0]), Y(mx)]); } poly(g, pts, col, 4, a); if (nm === 'wild') { g.save(); g.globalAlpha = a; label(g, `pink: ${mx >= 100 ? mx.toFixed(0) : mx.toFixed(1)} ×`, Math.min(pts[pts.length - 1][0] + 12, 800), pts[pts.length - 1][1] - 14, WILD, 24); g.restore(); } else { g.save(); g.globalAlpha = a; label(g, `blue: ${mx.toFixed(2)} ×`, 110, Y(1) - 16, CALM, 22); g.restore(); } }
+        g.save(); g.globalAlpha = a; label(g, `t = ${t.toFixed(1)} s`, x1 - 150, y1 - 12, MUTED, 18); g.restore(); }
     if (inS(f, 'end')) { torusFrame(g, a, 1); wrapPoly(g, serPath('wild'), NSER - 1, WILD, 1.4, a * 0.9); wrapPoly(g, serPath('calm'), NSER - 1, CALM, 3, a);
         g.save(); g.globalAlpha = a; label(g, `blue: the swing only turns; largest gap in a minute ${NUM.calmJmax} × its start`, TX0 + 10, TY0 + 70, CALM, 19); label(g, `pink: thrown outward; twins part at ${NUM.wildRate} per second`, TX0 + 10, TY0 + 104, WILD, 19); g.restore(); }
     return t;
@@ -476,13 +483,13 @@ function readout(f, t) {
     else if (f < ST.speeds[0]) r = `t = ${t.toFixed(2)} s, frozen\nθ₁ = ${fx(deg(wa(rc[1])), 1)}° = ${fx(wa(rc[1]), 3)} rad\nθ₂ = ${fx(deg(wa(rc[2])), 1)}° = ${fx(wa(rc[2]), 3)} rad`;
     else if (f < ST.height[0]) { const w = omega(rc); r = `t = ${t.toFixed(2)} s, frozen\nω₁ = ${fx(w[0], 2)} rad/s   (upper rod)\nω₂ = ${fx(w[1], 2)} rad/s   (lower rod)`; }
     else if (f < ST.motion[0]) r = `t = ${t.toFixed(2)} s, frozen\nV = height energy, in joules\nhighest possible: both rods up, 2·14.7 + 2·4.9 = ${(2 * U1 + 2 * U2).toFixed(1)} J`;
-    else if (f < ST.kept[0]) r = `t = ${t.toFixed(2)} s, frozen\nT = motion energy, in joules\nA: both rods turn about the pivot;  B: lower rod about the elbow`;
+    else if (f < ST.kept[0]) r = `t = ${t.toFixed(2)} s, frozen\nT = motion energy, in joules\nA: both rods about the pivot;  B: lower rod about the elbow`;
     else if (f < ST.mom[0]) r = `t = ${t.toFixed(2)} s   (true speed)\nT + V = ${rc[C_.T].toFixed(2)} + ${rc[C_.V].toFixed(2)} = ${(rc[C_.T] + rc[C_.V]).toFixed(4)} J\nlargest drift over the whole minute: ${NUM.drift} J`;
     else if (f < ST.plane[0]) r = `t = ${t.toFixed(2)} s, frozen\nmomentum: kg m²/s;  what p₁ + p₂ and p₂ are was checked\nsymbolically from the rods’ own velocities`;
     else if (f < ST.allowed[0]) r = `t = ${t.toFixed(2)} s   (half speed)\np₁ = ${fx(rc[3], 3)},  p₂ = ${fx(rc[4], 3)} kg m²/s`;
     else if (f < ST.kick[0]) r = `t = ${t.toFixed(2)} s, frozen\nin symbols: ½·pᵀ M⁻¹ p = 40 − V\nM = the masses A, B and the tie C cos(θ₁ − θ₂)`;
     else if (f < ST.breathe[0]) r = `t = 0: rods straight, V = 0, T = 40 J\nblue kick: p = (${fx(k.calm.p[0], 3)}, ${fx(k.calm.p[1], 3)}) kg m²/s\npink kick: p = (${fx(k.wild.p[0], 3)}, ${fx(k.wild.p[1], 3)}) kg m²/s`;
-    else if (f < ST.minute[0]) r = `t = ${t.toFixed(2)} s;  size against the dashed: blue ${rc[C_.area].toFixed(2)}, pink ${rw[C_.area].toFixed(2)}\ntilt of the long axis: blue ${fx(rc[C_.tilt], 1)}°, pink ${fx(rw[C_.tilt], 1)}°  (at most 22.5°)\nsize ∝ (40 − V)·√det M;  tilt from the fold θ₁ − θ₂`;
+    else if (f < ST.minute[0]) r = `t = ${t.toFixed(2)} s;  size against the dashed: blue ${rc[C_.area].toFixed(2)}, pink ${rw[C_.area].toFixed(2)}\ntilt of the long axis: blue ${fx(rc[C_.tilt], 1)}°, pink ${fx(rw[C_.tilt], 1)}° (at most 22.5°)\nsize ∝ (40 − V)·√det M;  tilt from the fold θ₁ − θ₂`;
     else if (f < ST.round[0]) r = `t = ${t.toFixed(1)} s\nblue: ${rc[C_.T].toFixed(2)} + ${rc[C_.V].toFixed(2)} = ${(rc[C_.T] + rc[C_.V]).toFixed(4)} J\npink: ${rw[C_.T].toFixed(2)} + ${rw[C_.V].toFixed(2)} = ${(rw[C_.T] + rw[C_.V]).toFixed(4)} J`;
     else if (f < ST.radius[0]) { const [x, y, z] = minvsqrt(Math.cos(rc[1] - rc[2])); r = `t = 2.00 s, frozen (rewound)\n(X, Y) = R·S·p,  S = (M⁻¹/2)^½ = [${(x / Math.SQRT2).toFixed(3)} ${fx(y / Math.SQRT2, 3)}; ${fx(y / Math.SQRT2, 3)} ${(z / Math.SQRT2).toFixed(3)}]\nblue: X² + Y² = ${(rc[7] * rc[7] + rc[8] * rc[8]).toFixed(2)} J = T;  R is a fixed turn`; }
     else if (f < ST.lift[0]) r = `t = ${t.toFixed(2)} s\nblue: radius² = ${rc[C_.T].toFixed(2)} J = 40 − ${rc[C_.V].toFixed(2)}\npink: radius² = ${rw[C_.T].toFixed(2)} J = 40 − ${rw[C_.V].toFixed(2)}`;
@@ -493,7 +500,7 @@ function readout(f, t) {
     else if (f < ST.two[0]) r = `${FD.strobe.n_kicks} kicks + ${NUM.nStrobe} motions started on the strobe, 600 s each\nislands (blue): ${NUM.nReg} motions;  sea (orange): ${NUM.nSea}\nsea twins part at ${NUM.seaMin} to ${NUM.seaMax} per second`;
     else if (f < ST.donut[0]) r = `top island: blue kick, lower rod ${NUM.calmTurns} turns in 60 s\nbottom island: lower rod ${NUM.botTurns} turns in 60 s\n(its ω₂ is never positive: always backwards)`;
     else if (f < ST.map[0]) r = `blue: upper rod within ${k.calm.upper_rod_max_deg.toFixed(1)}°; one lower-rod turn per swing\na closed ring of dots: a second kept quantity beside energy\nthis doughnut is what held blue in its band on the dome`;
-    else if (f < ST.ab[0]) r = `t = ${t.toFixed(2)} s   (slowed)\nthe map wraps: θ₂ = π and θ₂ = −π are the same pose\nthe lower rod keeps turning, so the path leaves the top and re-enters`;
+    else if (f < ST.ab[0]) r = `t = ${t.toFixed(2)} s   (slowed)\nthe map wraps: θ₂ = π and θ₂ = −π are the same pose\nthe lower rod keeps turning: the path re-enters from below`;
     else if (f < ST.step[0]) r = `A: the pose at t = ${FD.bend.t0.toFixed(1)} s;  B: at t = ${FD.bend.t1.toFixed(1)} s\nblue: the pendulum’s path;  dashed: three other lines`;
     else if (f < ST.geom[0]) r = `at A:  ω = (${fx(WA_[0], 2)}, ${fx(WA_[1], 2)}) rad/s\n       p = (${fx(RA[3], 3)}, ${fx(RA[4], 3)}) kg m²/s`;
     else if (f < ST.ruler[0]) r = `at A:  V = ${Vof(RA[1], RA[2]).toFixed(2)} J,  T = 40 − V = ${(E - Vof(RA[1], RA[2])).toFixed(2)} J\nplain length: with M, the masses;  weight: from the pose only`;
@@ -510,7 +517,7 @@ function readout(f, t) {
     else if (f < ST.portc[0]) r = `blue spring: from ${NUM.ktMinC} to ${NUM.ktMaxC} per s²\n${NUM.rhyC} % of it at ${NUM.beat} beats per second and overtones\n= the lower rod’s turns per second`;
     else if (f < ST.portw[0]) r = `turn per beat: ${NUM.turnDeg}°  (resonance needs 0° or 180°)\nlargest gap in the whole minute: ${NUM.calmJmax} × its start`;
     else if (f < ST.end[0]) r = `pink spring: only ${NUM.rhyW} % in its four strongest beats\nswing over a minute: e^${NUM.strW};  real twins part at ${NUM.wildRate} /s`;
-    else r = `blue: beat ${NUM.beat} per s, turn ${NUM.turnDeg}°, gap at most ${NUM.calmJmax} ×\npink: no beat, twins part at ${NUM.wildRate} per second\ndata: Kaggle run fig-13-islands-film-data v3`;
+    else r = `blue: beat ${NUM.beat} per s, turn ${NUM.turnDeg}°, gap at most ${NUM.calmJmax} ×\npink: no beat, twins part at ${NUM.wildRate} per second\ndata: Kaggle run fig-13-islands-film-data v4`;
     if ($('read').textContent !== r) $('read').textContent = r;
 }
 
@@ -585,7 +592,7 @@ function fit() { const cw = document.documentElement.clientWidth, ch = document.
     FD = await (await fetch('islands_combined.json')).json();
     prepare(); makeKimg();
     await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
-    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks, textRight: () => TEXTR };
     renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
     if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
 })();
