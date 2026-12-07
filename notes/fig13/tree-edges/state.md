@@ -30,11 +30,20 @@ black goes: is it bounded, does it end, what is at its edges.
 - [x] Read CLAUDE.md and the brief.
 - [x] Branch checked out at origin tip df54582. Repo-local git author set to Numa Koudsie (global config said "Claude").
 - [x] This state file written.
-- [ ] Read sources: `tools/fig13/kaggle_fractal_deep.py`, `notes/fig13/RUNS.md` (r1), `notes/fig13/collection/daughter/INDEX.md` §2–3,
-      `notes/fig13/bigstructure/state.md`, `falloff_fit.json`, `shear_test.json`, `notes/fig13/PLOTS.md` (flipped).
-- [ ] Check Kaggle GPU quota.
-- [ ] Small local step-size test at high E (drift, halved step).
-- [ ] Run card for Numa.
+- [x] Numa, 16:4x: no GPU for this; it is a test for upper bounds / further bifurcations. Do it on the container CPU (4 cores).
+- [x] Read the r1 kernel (`tools/fig13/kaggle_fractal_deep.py`): physics, RK4, thresholds 0.01/0.1, unit sqrt(l/g) = 0.3194 s, step 2h.
+- [x] Wrote `tools/fig13/tree_edges/ring_cpu.py`: same physics on CPU (numba), one ring, EVERY start to the end of the watch,
+      also stores energy drift. Timing: 128 starts x 300 units at 600 J = 4.6 s incl. compile.
+- [x] r1 600 J data fetched from the site store (phyeinusul.com/r2/...), sha256 matches the index.
+- [ ] RUNNING: 600 J full ring, 2048 starts, 3000 units (958 s), step 2h -> scratchpad r600_full.npz. Compare start by start with r1.
+- [ ] Then: step test at high E (drift, halved step), then a few energies above 600 J (1000, 2000, 5000 J) and share vs watch time.
+- [ ] Later reading: `RUNS.md` r1, `INDEX.md` 2-3, `bigstructure/state.md`, `shear_test.json`, `PLOTS.md` (flipped).
+
+## Facts so far
+- Stored r1 share parted by 958 s at 600 J: 0.042969 = 88/2048 (`falloff_fit.json` share_at).
+- Correction of my chat estimate: the pure power-law fit (c E^-b, b = 0.79) predicts 0.70 % at 5000 J and 2.5 % at 1000 J
+  (`falloff_fit.json` extrapolate_*), not 0.1 %. Still far from the floor fit's 3.6 %, so a few hundred starts per energy separate them.
+- Energy drift at 600 J, step 2h, 95.8 s, 128 starts: median 8.2e-5, max 1.35e-3 (relative).
 
 ## What is live
 Nothing new. No runs launched, nothing on `main` or the site from this session.
