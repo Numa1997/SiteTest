@@ -30,6 +30,11 @@ Three tasks from the mother session "Fig. 13 fractal time", one at a time, each 
   three missing geometric steps listed there. The combined storyboard (`combined-storyboard.md`) is superseded: rewrite it from the audit.
 - Mother session pushed `notes/fig13/runs/r2/sweeps-films-mu48.json` (the smooth mass-ratio film is stored).
 
+- 7 Dec 14:48: message from the big-space session (daughter): it is combining its three films in `notes/fig13/collection/islands-film/`
+  and `tools/fig13/gift/islands-combined.html`, and will not touch `notes/fig13/collection/films/`. Do not touch its files. Its two
+  corrections (in `notes/fig13/bigstructure/state.md`): on island B of the 40 J section the lower rod spins backwards (about 2.6 turns/s,
+  phase-locked), it does not swing; the claim "transfer costs 7.00 vs 9.51" is withdrawn.
+
 ## Left to do
 - A: rewrite the storyboard from the audit (v2), show Numa; read a source on reversible maps (Roberts and Quispel 1992 or Lamb and Roberts 1998); build
   `tools/fig13/gift/fractal-watch-wall.html`; check; contact sheet; render on Kaggle CPU; MP4 to R2; index in `notes/fig13/runs/r2/`.
