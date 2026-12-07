@@ -13,9 +13,16 @@ Later, when Numa says it is done, the organiser thread places it on the Fig. 13 
 - Commits authored as Numa Koudsie, no co-author or session lines (CLAUDE.md). Branch `fig13-film-c` off `fig13-fractal-time`;
   fig13-fractal-time reaches main by squash merge only. No MP4 in git: the MP4 goes to R2 with an index in `notes/fig13/runs/r2/`.
 - Black means "not parted within the watch of N s", never "never" (audit/AUDIT.md, last section).
-- Web: skill web-tool-ladder, free tools first, never Firecrawl. Do not message other sessions.
+- Web: skill web-tool-ladder, free tools first, never Firecrawl. Do not message other sessions, not even the Fig. 13 page session:
+  the coordinator passes Film C on (Numa, 7 Dec 23:24 Berlin).
+- Every output in R2 exactly once; nothing duplicated in git, project files or elsewhere (Numa, 7 Dec 23:24 Berlin).
+- Never use Numa's computer for files (coordinator, 7 Dec 23:22 Berlin). The copy left in C:\Users\ASUS\colab\filmC-data before that
+  rule is a duplicate of R2 objects; Numa may delete it.
 
 ## Network (this container)
+- R2 route used: a temporary branch `film-transit-c` holding the MP4 (two parts under 100 MB) and the workflow `film-to-r2.yml`;
+  on push it runs tools/sims/r2.py (from main) with the repository's R2 secrets, reads the object back, checks the SHA-256, then
+  deletes the branch. GitHub releases are refused for this session type.
 - phyeinusul.com, api.cloudflare.com, kaggle: blocked (proxy 403). Numa's computer (DESKTOP-4TJD6U7, Desktop Commander) reaches
   phyeinusul.com; data downloaded there into C:\Users\ASUS\colab\filmC-data and staged here; SHA-256 equal to the R2 indexes
   (`film-data-full-eye.json` watch/*, `islands-film-data-v4.json` islands_combined.json).
@@ -33,3 +40,7 @@ Later, when Numa says it is done, the organiser thread places it on the Fig. 13 
 
 ## Where things stand
 - 7 Dec ~23:00 Berlin: sources read, data fetched, storyboard in the page's scene list. Building.
+- 7 Dec 23:30 Berlin: page committed (815f60f), checks pass; rendered 16,320 frames (no script errors); MP4 544.0 s, 191,096,215 bytes,
+  SHA-256 f42b6be3…223cdc; contact sheet looked at. R2 key `data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4`,
+  index `notes/fig13/runs/r2/film-c.json`, row 10 in `media/fig13-films/README.md`.
+- Left: confirm the R2 run, PR into fig13-fractal-time, Numa judges the film. Nothing on the site until judged.

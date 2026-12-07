@@ -69,7 +69,8 @@ parting time t*.
   captions and lower panels, and writes its own captions and readouts. New on screen, counted in the page from the watch film's stored array:
   the parted share by kick energy (below 4 J 1 of 12,304 kicks; 4 to 9.8 J 22 %, none within 6.67 s; 9.8 to 40 J 89.5 %; above 200 J 0.27 %),
   drawn as ellipses of equal energy on the map. The border's dimension 1.55 ± 0.05 is quoted from run z4. Its checks join every source film's
-  checks; state in `notes/fig13/collection/film-c/state.md`.
+  checks; state in `notes/fig13/collection/film-c/state.md`. The rendered MP4 (191 MB) is in R2 only, index
+  `notes/fig13/runs/r2/film-c.json`.
 - `gift/ruler.html`: the film "A ruler for the pendulum" (40 scenes, 543 s), the rework after Numa rejected `islands-combined.html`. One step per
   scene: the machine, V, T and p computed on a frozen pose with its numbers; the momentum ellipse; round momenta and the dome; the strobe and
   its islands; the map of poses; one real step's action p·dθ shown equal to weight × plain length, which defines the ruler
