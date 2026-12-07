@@ -14,6 +14,7 @@ def store(path, key, strict=True):
 if R['mode'] == 'fetch':
     d = 'transit/raw'; os.makedirs(d, exist_ok=True)
     subprocess.run(['kaggle', 'kernels', 'output', R['kernel'], '-p', d], check=True)
+    if not os.path.exists(f"{d}/S_{R['sweep']}.json"): raise SystemExit(f"no output from {R['kernel']} yet: the Kaggle run has not finished (got: {os.listdir(d)})")
     sw = R['sweep']; M = json.load(open(f'{d}/S_{sw}.json')); kick = [f for f in M['frames'] if f['kind'] == 'kick']
     assert M['sweep'] == sw and len(kick) == R['frames'], (M['sweep'], len(kick))
     for k, c in M['checks'].items(): assert c['identical'] == 1.0, ('GPU against CPU not identical', k, c)
