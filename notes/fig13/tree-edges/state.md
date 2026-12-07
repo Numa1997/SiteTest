@@ -89,3 +89,18 @@ regions, and stay in the stable one. Question: how fast does black eat red as E 
 Answer given (from the table above): chaotic share s = c/E, c = 176 parted / (2048 * 15/4800 J^-1) = 27.5 +- 2.1 J = 0.70 eps * E
 (eps = 39.2 J / E). Ring area in (X, Y) between E and E+dE is pi dE, so chaotic AREA up to E grows like pi c ln E (never stops, slowly);
 stable area grows like pi E. Trunk width: in angle ~ 1/E, in momentum (arc sqrt E * dphi) ~ 1/sqrt E.
+
+## Review asked by Numa (7 Dec, ~17:35-18:30): "I don't trust your algebra; go through the literature; step by step"
+- Algebra: `tools/fig13/tree_edges/check_algebra.py`, sympy, 16 steps, all PASS (energy, 39.2 J, L conserved without gravity, hill
+  L^2/2I(psi), edge at 60 deg, rates at the fold ratio sqrt(7/12), ring area).
+- Literature read in full: Dullin 1994 (no-gravity limit integrable, stretched stable, folded unstable; not analysed further there);
+  Cabrera-Leonel-Marti arXiv:2312.13436; Jimenez-Lopez & Garcia-Garrido arXiv:2403.07000 (exponential fit, asymptote unknown);
+  Shevchenko arXiv:1312.7099 (layer width linear in perturbation at fixed frequency ratio). Copies: scratchpad lit/ (not in git).
+- Step-by-step note for Numa: `notes/fig13/tree-edges/derivation.md` (sections 0-8).
+- NEW MEASUREMENT (trunk windows, 768 starts each, 600-19200 J, half step; `data/w*.npz`, `windows_summary.json`,
+  `tools/fig13/tree_edges/window_cpu.py`, `analyze_windows.py`): parted width split by ratio t(0.1)/t(0.01):
+  fast (chaos) ~ E^-0.885 +- 0.025; drift (linear, regular) flat at 0.28-0.30 deg for 60+120 from 2400 to 19200 J; all ~ E^-0.68 (bad fit).
+- CORRECTION: "share = 27.5 J / E = 0.70 eps" is withdrawn. Pure 1/E is not confirmed (4.6 sigma, counting error only).
+- Finger 84.9 deg at 1200 J: zoom 80-90 deg, 1024 starts, none parted; 22 starts (84.83-85.03) reach gap 0.01 only.
+- The first windows job was cut by the 30 min background limit after 11 of 13; the last two were rerun.
+- Open: why -0.885 and not -1; a real Lyapunov exponent (renormalised twin) would separate chaos from drift without the ratio cut.

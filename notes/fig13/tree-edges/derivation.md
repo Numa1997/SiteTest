@@ -87,5 +87,73 @@ So 1/E is a prediction to be measured, not a theorem.
 - A difference to keep in mind: the papers measure the chaotic fraction of the whole energy surface; we measure the fraction of kicks
   from rest (the ring). The two need not have the same number, but both are governed by the same layer.
 
-## 8. The measurements
-(filled in below as the runs finish)
+## 8. The measurements  (Fact: `data/windows_summary.json`, made by `python3 tools/fig13/tree_edges/analyze_windows.py notes/fig13/tree-edges/data`)
+
+### 8.1 How it was measured
+- Whole rings are 96 to 99 % black, so most of a ring's starts tell nothing. Instead: 768 starts packed into a window around 60 degrees and
+  768 around 120 degrees, at 600, 1200, 2400, 4800, 9600 and 19 200 J. The window is 16 degrees wide at 600 J and halves with each
+  doubling of the energy (0.5 degrees at 19 200 J).
+- Same machine, same twin (0.0001 rad), same parting gap (0.1) as run r1. Scaled with energy so that rings can be compared: step
+  0.4167 ms x sqrt(600/E), watch = the number of turns that 958 s is at 600 J, momentum part of the gap divided by sqrt(E/600).
+  Every start is followed to the end of its watch. Energy drift over the watch: at most 0.024 % in any window.
+- **Width** = (number of parted starts) x (angle between neighbouring starts), in degrees, for the 60 and the 120 degree trunk added.
+  The other two trunks (240, 300) are exact mirror images (kick p -> -p).
+
+### 8.2 Two ways of parting
+The run stores two times for each start: when the twins were 0.01 apart and when they were 0.1 apart.
+- If the gap grows by a fixed factor per second (exponential: chaos), 0.01 -> 0.1 takes only a little longer: the ratio of the two
+  times is about 1.5.
+- If the gap grows by a fixed amount per second (two regular motions with slightly different periods drifting apart, like two clocks
+  that tick at slightly different rates), the ratio is 10.
+Classes: **fast** (ratio below 2.5), **mixed** (2.5 to 5), **drift** (above 5). Drift is not chaos: both twins move regularly.
+
+### 8.3 The numbers
+| E (J) | all parted (deg) | fast | mixed | drift |
+|---|---|---|---|---|
+| 600 | 5.79 +- 0.35 | 3.40 +- 0.27 | 1.27 +- 0.16 | 1.13 +- 0.15 |
+| 1200 | 2.95 +- 0.18 | 1.54 +- 0.13 | 0.82 +- 0.09 | 0.58 +- 0.08 |
+| 2400 | 1.57 +- 0.09 | 1.01 +- 0.07 | 0.27 +- 0.04 | 0.30 +- 0.04 |
+| 4800 | 0.96 +- 0.05 | 0.48 +- 0.04 | 0.19 +- 0.02 | 0.29 +- 0.03 |
+| 9600 | 0.67 +- 0.03 | 0.25 +- 0.02 | 0.12 +- 0.01 | 0.30 +- 0.02 |
+| 19 200 | 0.49 +- 0.02 | 0.16 +- 0.01 | 0.06 +- 0.01 | 0.28 +- 0.01 |
+
+(+- is the counting error only.) Fits of width = const x E^b over the six energies:
+- all parted: b = -0.68 +- 0.02, a bad fit (chi2 41 for 4 degrees of freedom): it is not one power law.
+- fast: b = -0.885 +- 0.025, a fair fit (chi2 5.9 for 4).
+- drift: falls from 600 to 2400 J, then stays at 0.28 to 0.30 degrees from 2400 to 19 200 J.
+
+### 8.4 What this says about the 1/E law
+- **Fact:** the chaotic (fast) part of the trunk shrinks by a factor 0.54 per doubling of the energy on average (E^-0.885). A pure 1/E
+  would be 0.50. The difference is 4.6 counting errors, so pure 1/E is not confirmed. It is not far off either.
+- **Fact:** there is a second, thinner band where the twins part by slow drift. Its width stops shrinking at about 0.29 degrees for the
+  two trunks together, i.e. 2 x 0.29 / 360 = 0.16 % of a ring. Above about 5000 J this band is the larger part of what "parts".
+- **Inference:** the drift band is the regular motion right next to the 60 degree edge. There the elbow's period changes very steeply
+  with the distance from the edge (it takes "for ever" exactly on it), so two twins a hair apart tick at different rates and drift
+  apart in proportion to time. Its width is set by the test itself (twin offset, gap, number of turns), which the scaling keeps the
+  same at every energy; that is why it does not shrink. It is a property of the ruler, not a region of chaos.
+- **Inference:** this is why whole-ring counts fall more slowly than 1/E (my four rings: E^-0.88; r1's fit on 150-600 J: E^-0.79) and
+  why r1's fit wanted a floor: the count mixes a shrinking chaotic layer with a band of drift that does not shrink.
+  Not checked: r1 used a fixed watch in seconds and an absolute gap, so its drift band need not be the same size.
+- **Open:** why the fast part goes like E^-0.885 and not E^-1. Candidates, none tested: (a) the ratio cut at 2.5 moves some chaotic
+  starts with a long calm prelude into "mixed"; fast + mixed together give E^-0.88 as well, so this is not it; (b) the windows at 4800
+  and 19 200 J are cut by the window edge (a parted start within 0.001 degrees of the edge), which undercounts at high energy and
+  would make the true fall even slower; (c) the first-order theory has logarithmic corrections near an edge (the phase term
+  ln(32/|w|) in the separatrix map), which would bend a 1/E law slightly; (d) resonance fingers near the trunk.
+- **Opinion:** the honest statement today is "the chaotic share falls roughly like E^-0.9 between 600 and 19 200 J, close to but
+  measurably slower than 1/E; the cause of the difference is not known".
+
+### 8.5 What survives, and what I got wrong
+- Survives: the chaos sits on the 60 / 120 / 240 / 300 degree edges at every energy measured; it keeps thinning up to 19 200 J with no
+  sign of stopping; black (regular motion) takes over.
+- Wrong: "share = 27.5 J / E" and "chaotic share = 0.70 eps". Those came from four rings with 14 to 90 parted starts each, counted
+  drift as chaos, and the exponent was assumed, not measured. Replace by the table above.
+- In ring terms (4 trunks = 2 x the widths above, out of 360 degrees): chaotic (fast + mixed) share 2.6 % at 600 J, 0.37 % at 4800 J,
+  0.12 % at 19 200 J; drift band 0.16 % at high energy; everything else regular.
+
+### 8.6 The "finger" at 84.9 degrees, 1200 J  (Fact: `data/finger1200_84.npz`)
+In the coarse ring run one start at 84.9 degrees (and its mirror at 264.9) parted. Zoom: 1024 starts from 80 to 90 degrees at the finer
+step, same watch (678 s). **None parted** (gap 0.1). 22 starts in a strip 84.83 to 85.03 degrees reached the gap 0.01, the rest did not.
+So at this resolution there is no chaotic finger there: there is a 0.2 degree strip where the twins drift apart faster than around it
+without parting. The single parted start of the ring run was at twice the step (energy drift up to 1.4 % there, 0.05 % here), so it
+does not count as evidence. Inference: a resonance between the turning of the stick and the wobble of the elbow sits there; whether it
+carries a chaotic layer too thin for 0.01 degree spacing is not known.
