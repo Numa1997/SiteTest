@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Breathing Ellipse</title>
-<!-- SUPERSEDED (7 Dec 2026) by islands-combined.html ('One pendulum, one ruler'). Known errors here, verified in notes/fig13/collection/islands-film/VERIFICATION.md (V8): 'the ellipse shrinks and turns' (folding rocks it by ±22.5° and can enlarge it 1.5 times; the calm ellipse is larger than the dashed one 69 % of the time); 'only one thing is kept' (false for the calm kick). Do not reuse its captions. -->
+<!-- CORRECTED IN PLACE (7 Dec 2026, Numa preferred the originals to the combined film): scene 2 now says height shrinks the ellipse and folding rocks it (±22.5°) and can enlarge it, with size and tilt computed in the readout; scene 4 no longer says only one thing is kept (V8 in notes/fig13/collection/islands-film/VERIFICATION.md); the speed factor shows only while the clock runs. -->
 <!-- Fig. 13 film "The breathing ellipse" (5 December 2026, big-space plots session), from the skill explainer-film's template (1080 x 1920,
      30 frames a second). It answers Numa's question: a kick of 40 J starts on the ellipse K(p) = 40 J; does its momentum point stay on it?
      The page integrates two pendulums (the first kick of each crowd in crowds.json: calm phi 80.86 deg, wild phi 21.09 deg) with the
@@ -43,9 +43,9 @@ const FPS = 30, W = 1024, CALM = BLUE, WILD = ACC;
 
 const SC = [
     ['ring', 9, '1 · HANGING STRAIGHT', 'All kicks of 40 J', 'While both rods hang straight, every momentum pair with 40 J of motion lies on this dashed ellipse.'],
-    ['leave', 13, '2 · THE POINT LEAVES', 'The ellipse shrinks and turns', 'As the rods rise, energy turns into height, so the ellipse the momenta must sit on shrinks and turns.'],
+    ['leave', 13, '2 · THE POINT LEAVES', 'Height shrinks it, folding rocks it', 'Rising rods take energy from motion, so the ellipse shrinks. Folding the rods changes the masses each push moves, so it rocks and can grow.'],
     ['long', 16, '3 · A LONGER WATCH', 'Tidy pattern, or scribble', 'Over 60 seconds the blue point draws a tidy pattern. The pink point scribbles in every direction.'],
-    ['kept', 11, '4 · ONLY ONE THING IS KEPT', 'Motion plus height stays fixed', 'Neither point stays on the dashed ellipse, but each always sits on its moving ellipse: the total energy never changes.'],
+    ['kept', 12, '4 · ENERGY IS KEPT', 'Motion plus height stays fixed', 'Each point always sits on its own moving ellipse: total energy never changes. The blue one also keeps a hidden second quantity.'],
 ];
 const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
 const sec = (name, f) => (f - ST[name][0]) / FPS;
@@ -95,7 +95,8 @@ function tPhys(f) {
     if (f < ST.kept[0]) return 4 + 56 * clamp((sec('long', f) - 1.5) / 13.5, 0, 1);       // 56 s in 13.5 s: 4.1 x
     return 60;
 }
-const speed = f => f >= ST.leave[0] && f < ST.long[0] ? 0.4 : f >= ST.long[0] && f < ST.kept[0] ? 56 / 13.5 : 0;
+// the speed factor is printed only while the clock runs (it is held still for the first seconds of scenes 2 and 3)
+const speed = f => f >= ST.leave[0] && f < ST.long[0] ? (sec('leave', f) > 2 && sec('leave', f) < 12 ? 0.4 : 0) : f >= ST.long[0] && f < ST.kept[0] ? (sec('long', f) > 1.5 && sec('long', f) < 15 ? 56 / 13.5 : 0) : 0;
 
 // ------------------------------------------------------------ drawing: two momentum planes side by side, each with a small pendulum
 const PAN = { calm: [0, 0], chaos: [524, 0] }, PR = 13, PS = 500 / (2 * PR);       // p from -13 to 13 kg m^2/s across 500 px
@@ -157,10 +158,14 @@ function renderFrame(f) {
 }
 function readout(f, t) {
     const v = nm => { const s = st(nm, t); return [Kof(s[0], s[1], s[2], s[3]), Vof(s[0], s[1]), Kof(0, 0, s[2], s[3])]; }, b = v('calm'), p = v('chaos'), sp = speed(f);
+    // size of the moving ellipse against the dashed one: area ∝ (E − V)·√det M(θ); tilt of its long axis: ½·atan(2C cos(θ₁−θ₂) / (A − B))
+    const sz = nm => { const s = st(nm, t), c = Math.cos(s[0] - s[1]); return (TR[nm].E0 - Vof(s[0], s[1])) * Math.sqrt(PA * PB - PC * PC * c * c) / (TR[nm].E0 * Math.sqrt(PA * PB - PC * PC)); };
+    const tl = nm => { const s = st(nm, t); return 0.5 * Math.atan2(2 * PC * Math.cos(s[0] - s[1]), PA - PB) * 180 / Math.PI; };
     const s = `t = ${t.toFixed(2)} s   ${sp ? `(${sp.toFixed(2)} × true speed)` : ''}\n` +
         `blue  motion ${b[0].toFixed(2).padStart(6)} + height ${b[1].toFixed(2).padStart(5)} = ${(b[0] + b[1]).toFixed(4)} J\n` +
         `pink  motion ${p[0].toFixed(2).padStart(6)} + height ${p[1].toFixed(2).padStart(5)} = ${(p[0] + p[1]).toFixed(4)} J\n` +
-        `K(p) as if hanging straight:  blue ${b[2].toFixed(1)} J   pink ${p[2].toFixed(1)} J`;
+        (f >= ST.leave[0] && f < ST.long[0] ? `size against dashed: blue ${sz('calm').toFixed(2)}, pink ${sz('chaos').toFixed(2)};  tilt ${tl('calm').toFixed(1)}°, ${tl('chaos').toFixed(1)}°`
+          : `K(p) as if hanging straight:  blue ${b[2].toFixed(1)} J   pink ${p[2].toFixed(1)} J`);
     if ($('read').textContent !== s) $('read').textContent = s;
 }
 function checks() {
@@ -174,6 +179,9 @@ function checks() {
     add('caption 4: the points leave the dashed ellipse (largest |K(p) - 40| J over the 60 s)', off > 5, off.toFixed(2));
     let inside = 0; for (let tt = 0; tt <= 60; tt += 0.5) for (const nm of ['calm', 'chaos']) { const s = st(nm, tt); inside = Math.max(inside, Math.abs(s[2]) / PR, Math.abs(s[3]) / PR); }
     add('the momenta stay inside the drawn axes (largest |p| / 13)', inside < 1, inside.toFixed(3));
+    let amax = 0, amin = 9, tmx = 0; for (let tt = 0; tt <= 60; tt += 0.05) for (const nm of ['calm', 'chaos']) { const s = st(nm, tt), c = Math.cos(s[0] - s[1]), a = (TR[nm].E0 - Vof(s[0], s[1])) * Math.sqrt(PA * PB - PC * PC * c * c) / (TR[nm].E0 * Math.sqrt(PA * PB - PC * PC)); if (nm === 'calm') amax = Math.max(amax, a); amin = Math.min(amin, a); tmx = Math.max(tmx, Math.abs(0.5 * Math.atan2(2 * PC * c, PA - PB) * 180 / Math.PI)); }
+    add('caption 2: the ellipse can grow (the blue one is larger than the dashed one at times) and shrinks (smallest size)', amax > 1 && amin < 0.5, `blue largest ${amax.toFixed(3)}, smallest of both ${amin.toFixed(3)}`);
+    add('caption 2: it rocks by at most 22.5° (½·atan(2C/(A − B)) = 22.5° exactly)', tmx <= 22.5 + 1e-9 && tmx > 22, tmx.toFixed(3));
     SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
     return out;
 }
