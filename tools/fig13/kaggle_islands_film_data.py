@@ -215,7 +215,7 @@ FILM['bend'] = dict(t0=TB0, t1=TB1, path=Pb[::20].round(6).tolist(), u=ub[::20].
 def Msqrt(c):
     a, b, d_ = A, C * c, B; s_ = math.sqrt(a * d_ - b * b); t_ = math.sqrt(a + d_ + 2 * s_); return np.array([[(a + s_) / t_, b / t_], [b / t_, (d_ + s_) / t_]])
 FILM['fan'] = {}
-for name, TF, dstep in (('calm', 1.0, 0.03), ('wild', 1.0, 0.03)):
+for name, TF, dstep in (('calm', 1.0, 0.02), ('wild', 1.0, 0.02)):
     r = RAW[name][int(round(TF * 100))]; q = r[1:3].copy(); cq = math.cos(q[0] - q[1]); Mh = Msqrt(cq); u0 = np.linalg.solve(Mh, r[3:5])
     Vq = U1 * (1 - math.cos(q[0])) + U2 * (1 - math.cos(q[1])); u0 *= math.sqrt(2 * (E - Vq)) / np.linalg.norm(u0)          # exactly on the 40 J shell
     paths = []; nst = int(round(6.0 / h)); ev = int(round(0.01 / h))

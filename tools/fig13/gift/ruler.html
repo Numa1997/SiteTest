@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Ruler for the Pendulum</title>
+<!-- Fig. 13 film "A ruler for the pendulum" (7-8 December 2026, big-space plots session). The rework of the failed "One pendulum, one ruler":
+     the ellipse, the dome and the islands films in one story, one step per scene (Numa: any number of scenes; what counts is that each is
+     understood), the algebra computed on the pendulum with its own numbers, the Jacobi metric worked through on one real step.
+     Every stored number comes from islands_combined.json (tools/fig13/kaggle_islands_film_data.py v3 on Kaggle, one source: fig-13-topology v3;
+     R2 index notes/fig13/runs/r2/islands-film-data-v3.json). Numbers computed on screen (V, T, p, the step's action and length) are computed by
+     the page from the stored state with the formulas shown, and FILM.checks() compares them with the stored ones.
+     Corrections carried: notes/fig13/collection/islands-film/VERIFICATION.md. 1080 x 1920, 30 fps. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1676px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:26px; line-height:1.5; color:var(--ink2); white-space:pre; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">A ruler for the pendulum</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, f) => a + (b - a) * f;
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#e2a2aa', DARK = '#140d10', BLUE = '#8ce6ff';
+const KCOL = '#ff9d51', VCOL = '#9fd49b';
+const FPS = 30, W = 1024, CALM = BLUE, WILD = ACC, SEA = KCOL, ISLB = VCOL, PI = Math.PI;
+const wa = v => Math.atan2(Math.sin(v), Math.cos(v)), deg = v => v * 180 / PI;
+const fx = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d), pn = (v, d) => v < 0 ? `(−${Math.abs(v).toFixed(d)})` : v.toFixed(d);
+
+let FD, NUM = {};
+// [key, seconds, kicker, title, sentence]. One step per scene; the sentence says what is on screen now.
+const SC = [
+    ['hang', 9, 'THE MACHINE', 'Two rods and one kick', () => 'Two equal rods, each 1 kg and 1 m long, hang from a pivot. One kick sets them moving. Nothing pushes them afterwards.'],
+    ['angles', 9, 'THE POSE', 'Where it is: two angles', () => 'Each rod’s angle is measured from straight down: θ₁ for the upper rod, θ₂ for the lower. Two numbers fix the pose.'],
+    ['speeds', 9, 'THE SPEEDS', 'How it moves: two speeds', () => 'Each angle changes at its own rate, ω₁ and ω₂, in radians per second. Pose and speeds together are the whole state.'],
+    ['height', 13, 'HEIGHT ENERGY', 'Height stores energy', () => 'Lifting the rods costs energy. The upper rod’s angle lifts both rods, so it counts three times as much as the lower rod’s.'],
+    ['motion', 14, 'MOTION ENERGY', 'Motion carries energy', () => 'Each rod’s turning carries energy, and a third term ties them together: when both turn, each drags the other.'],
+    ['kept', 13, 'ENERGY IS KEPT', 'The sum never changes', () => 'As the pendulum moves, energy flows between motion and height. Their sum stays at the 40 J the kick gave.'],
+    ['mom', 14, 'MOMENTUM', 'How hard each angle is carried', () => 'Each angle has a momentum. It mixes both speeds, because the rods are tied. Motion energy is half of momentum times speed, summed.'],
+    ['plane', 12, 'THE MOMENTUM PLANE', 'One point for the momenta', () => 'Plot p₁ across and p₂ up. The pendulum’s two momenta are now one moving point.'],
+    ['allowed', 14, 'ALLOWED MOMENTA', 'Where the point may be', () => 'Freeze the pose. Its height energy is fixed, so the motion energy must be the rest of the 40 J. The momenta with that energy form an ellipse.'],
+    ['kick', 13, 'THE KICK', 'Every kick of 40 J', () => 'At the start the rods hang straight, and no energy is height. Every possible 40 J kick is a point on this ellipse. We follow two.'],
+    ['breathe', 16, 'THE ELLIPSE BREATHES', 'Height shrinks it, folding rocks it', () => 'Rising rods take energy from motion, so the ellipse shrinks. Folding the rods changes how they drag each other, so it rocks and can grow.'],
+    ['minute', 13, 'A MINUTE', 'Tidy, or a scribble', () => 'Over a minute the blue point repeats a tidy figure. The pink point scribbles everywhere. Each sits on its own moving ellipse at every instant.'],
+    ['round', 14, 'ROUND MOMENTA', 'Make the ellipse a circle', () => 'Rewind. Stretch and turn the momentum plane until the moving ellipse is a circle. In the new axes X and Y, motion energy is simply X² + Y².'],
+    ['radius', 13, 'ONE PICTURE', 'The circle breathes with height', () => 'The circle’s radius squared is the motion energy: 40 J minus the height. High pose, small circle. Both kicks now share one picture.'],
+    ['lift', 14, 'ADD THE HEIGHT', 'A dome that never moves', () => 'Raise each point by Z, the square root of its height energy. Then X² + Y² + Z² is always 40 J: both points ride one fixed dome.'],
+    ['dome', 15, 'A MINUTE ON THE DOME', 'A band, or everywhere', () => 'Blue keeps to a thin band. Pink wanders over most of the dome. Something holds blue in.'],
+    ['flash', 14, 'A STROBE', 'One dot per flash', () => 'Flash a light each time the upper rod passes straight down, moving right. At each flash, mark the lower rod’s angle and its momentum.'],
+    ['loop', 14, 'A CLOSED LOOP', 'The dots close a loop', () => `Flash for ten minutes: ${NUM.calmHits} dots. Every one lands on the same closed loop, with the lower rod within ${NUM.upDev}° of straight up.`],
+    ['spray', 12, 'THE PINK KICK', 'Its dots spray', () => 'The pink kick’s dots land all over the strip and never close into a curve.'],
+    ['many', 15, 'MANY MOTIONS', 'Islands in a sea', () => `Two kicks and ${NUM.nStrobe} more motions, all at 40 J. Tidy ones draw closed curves: islands. Wild ones fill the sea between them.`],
+    ['two', 13, 'TWO ISLANDS', 'Two steady spins', () => 'On the top island the lower rod spins forward. On the bottom island it spins backwards, in step with the upper rod.'],
+    ['donut', 15, 'THE DOUGHNUT', 'Why the dots close', () => 'The blue motion winds around one doughnut in its space of states and never leaves it. The strobe cuts the doughnut in a ring.'],
+    ['map', 13, 'A MAP OF POSES', 'The motion as a path', () => 'Now set the momenta aside. Put θ₁ across and θ₂ up: every pose is a point, and the motion draws a path.'],
+    ['ab', 13, 'A QUESTION', 'Why this path?', () => 'Take two poses on the path, A and B. Countless lines join them. At 40 J the pendulum takes just this one. What singles it out?'],
+    ['step', 14, 'ONE STEP', 'The action of a step', () => 'Follow the pendulum from A for a hundredth of a second. Multiply each momentum by the change of its angle, and add. This is the step’s action.'],
+    ['geom', 15, 'THE SAME NUMBER', 'From shape and place alone', () => 'Measure the step’s plain length with the masses M. Multiply by a weight set by the pose alone. The product is the very same action.'],
+    ['ruler', 13, 'A RULER', 'Action is a length', () => 'So a path’s action is its length on a ruler that changes from pose to pose. No clock appears in it: only the path’s shape and place.'],
+    ['tissot', 14, 'THE RULER, DRAWN', 'Small where the pendulum is fast', () => 'Each small ellipse holds all the steps of one ruler length. Low poses move fast: their ellipses are small, so each step there counts for more.'],
+    ['bend', 17, 'THE TEST', 'Bend the path, and it grows', () => 'Measure the real path from A to B on this ruler. Then bend it any way. Every bent path is longer: the real path is the shortest.'],
+    ['straight', 14, 'STRAIGHT ON', 'The pendulum goes straight', () => 'Start at A along the path and keep going straight on the ruler. That line, computed from the ruler alone, retraces the real motion.'],
+    ['one', 16, 'ONE OBJECT', 'Three pictures of one ruler', () => 'The moving ellipse, the breathing circle and the ruler’s small ellipse are one thing, the masses and the motion energy, seen three ways.'],
+    ['fanc', 13, 'NEIGHBOURS', 'Beside the blue path', () => `Start nine pendulums at one pose with the same energy, aimed ${NUM.fanDeg}° apart. On the map their paths stay in one narrow ribbon.`],
+    ['fanw', 12, 'NEIGHBOURS', 'Beside the pink path', () => 'Do the same on the pink path. Within a second the nine paths part company and scatter over the map.'],
+    ['curv', 13, 'CURVED GROUND', 'Domes and saddles', () => 'The ruler makes the map curved. On dome-like ground, blue, straight lines lean together. On saddle-like ground, red, they lean apart.'],
+    ['swing', 14, 'THE GAP', 'The gap is a swing', () => 'Call the gap between two neighbours J. Along the path it obeys J″ = −K·J: a swing whose spring is the curvature underfoot.'],
+    ['check', 13, 'A CHECK', 'Checked on every sea motion', () => `For all ${NUM.nSea} sea motions, the growth rate of this swing matches the rate at which real twins part. The geometry is right.`],
+    ['beat', 15, 'BLUE’S SPRING', 'It beats steadily', () => 'Under the blue path the spring swings between stiff and negative. But it repeats exactly, once for every turn of the lower rod.'],
+    ['portc', 16, 'BLUE’S SWING', 'It only turns', () => `Plot the gap against its rate of change. Each beat turns the swing by about ${NUM.turnDeg}°, never a half or full turn, so pushes never add up.`],
+    ['portw', 15, 'PINK’S SWING', 'It is thrown outward', () => `Under the pink path the spring jumps with no steady beat. The swing is thrown outward again and again: the gap grows ${NUM.wildGrow} in eight seconds.`],
+    ['end', 15, 'WHAT HELD BLUE IN', 'A swing that only turns', () => 'Blue’s band on the dome, its closed loop and its doughnut go with one fact: its neighbours ride a swing that only turns. Pink’s is thrown out.'],
+];
+SC.forEach((s, i) => { s[2] = `${i + 1} · ${s[2]}`; });
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS, dur = name => (ST[name][1] - ST[name][0]) / FPS;
+const ramp = (name, f, t0, d) => ease((sec(name, f) - t0) / d);
+const inS = (f, a, b) => f >= ST[a][0] && f < ST[b || a][1];
+const fade = (f, a, b) => ramp(a, f, 0.5, 1.1) * (b ? 1 - ramp(b, f, 0, 0.9) : 1);       // a stage: in at its first scene, out at the start of scene b
+
+// ------------------------------------------------------------------ stored rows: t th1 th2 p1 p2 V T X Y Z area tilt K kt lnJ lnT (every 0.01 s)
+const C_ = { t: 0, q1: 1, q2: 2, p1: 3, p2: 4, V: 5, T: 6, X: 7, Y: 8, Z: 9, area: 10, tilt: 11, K: 12, kt: 13, lnJ: 14, lnT: 15 };
+let DT = 0.01, SER = {}, NSER, PA, PB, PC, U1, U2, E, RM;
+const row = (nm, t) => SER[nm][clamp(Math.round(t / DT), 0, NSER - 1)];
+const Vof = (q1, q2) => U1 * (1 - Math.cos(q1)) + U2 * (1 - Math.cos(q2));
+function omega(r) { const cs = Math.cos(r[1] - r[2]), det = PA * PB - PC * PC * cs * cs; return [(PB * r[3] - PC * cs * r[4]) / det, (PA * r[4] - PC * cs * r[3]) / det]; }
+function Tof(r) { const w = omega(r); return 0.5 * (r[3] * w[0] + r[4] * w[1]); }
+function msqrt(c) { const a = PA, b = PC * c, d = PB, s = Math.sqrt(a * d - b * b), t = Math.sqrt(a + d + 2 * s); return [(a + s) / t, b / t, (d + s) / t]; }          // M^(1/2) = [[x, y], [y, z]]
+function minvsqrt(c) { const [x, y, z] = msqrt(c), dt = x * z - y * y; return [z / dt, -y / dt, x / dt]; }                                                         // M^(-1/2)
+function XYof(r) { const [x, y, z] = minvsqrt(Math.cos(r[1] - r[2])), u = (x * r[3] + y * r[4]) / Math.SQRT2, v = (y * r[3] + z * r[4]) / Math.SQRT2; return [RM[0][0] * u + RM[0][1] * v, RM[1][0] * u + RM[1][1] * v]; }
+const XYp = (c, p1, p2) => { const [x, y, z] = minvsqrt(c), u = (x * p1 + y * p2) / Math.SQRT2, v = (y * p1 + z * p2) / Math.SQRT2; return [RM[0][0] * u + RM[0][1] * v, RM[1][0] * u + RM[1][1] * v]; };
+
+// ------------------------------------------------------------------ drawing helpers
+function label(g, txt, x, y, col, size, align) {
+    size = size || 24; g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 12, W - w - 12); y = clamp(y, size + 6, W - 14);
+    g.fillStyle = 'rgba(20,13,16,.78)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y);
+}
+function text(g, txt, x, y, col, size, a, font) { if (a <= 0.01) return; g.save(); g.globalAlpha = a; g.font = `${size}px ${font || '"IBM Plex Mono", monospace'}`; g.fillStyle = col || INK; g.fillText(txt, x, y); g.restore(); }
+// algebra, one line at a time: each line [text, colour, size] rises in at t0 + i * step
+function calc(g, L, f, name, a, x, y0, dy, t0, step) { L.forEach((l, i) => { const b = a * ramp(name, f, t0 + i * step, 0.8); text(g, l[0], x, y0 + i * dy + (1 - b) * 10, l[1] || INK, l[2] || 28, b); }); }
+function box(g, x, y, w, h, a) { if (a <= 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.32)'; g.lineWidth = 1.5; g.strokeRect(x + .5, y + .5, w - 1, h - 1); g.restore(); }
+function poly(g, pts, col, lw, a, dash) { if (a <= 0.01 || pts.length < 2) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw; if (dash) g.setLineDash(dash); g.beginPath(); pts.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); g.restore(); }
+function dot(g, q, r, col, a, ring) { if (a <= 0.01) return; g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(q[0], q[1], r, 0, 7); g.fill(); if (ring) { g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); } g.restore(); }
+function pendulum(g, r, cx, cy, L, col, lw, a) {
+    if (a <= 0.01) return [cx, cy]; const ax = cx + L * Math.sin(r[1]), ay = cy + L * Math.cos(r[1]), bx = ax + L * Math.sin(r[2]), by = ay + L * Math.cos(r[2]);
+    g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(ax, ay); g.lineTo(bx, by); g.stroke();
+    g.fillStyle = INK; g.beginPath(); g.arc(cx, cy, lw * 0.8, 0, 7); g.fill(); g.restore(); return [ax, ay, bx, by];
+}
+function arrow(g, x0, y0, x1, y1, col, lw, a) {
+    if (a <= 0.01) return; const an = Math.atan2(y1 - y0, x1 - x0), h = 6 + 2.2 * lw; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - h * Math.cos(an - 0.4), y1 - h * Math.sin(an - 0.4)); g.lineTo(x1 - h * Math.cos(an + 0.4), y1 - h * Math.sin(an + 0.4)); g.closePath(); g.fill(); g.restore();
+}
+
+// ================================================================== ACT I: the machine (scenes hang .. mom)
+const T_F = 2.5, T_G = 11.5;                                        // the two frozen instants (chosen for a clear pose)
+function tMach(f) { if (f < ST.angles[0]) return clamp(sec('hang', f) - 3, 0, T_F); if (f < ST.kept[0]) return T_F; if (f < ST.mom[0]) return T_F + clamp(sec('kept', f) - 1.5, 0, T_G - T_F); return T_G; }
+function machine(g, f, a) {
+    // the pendulum is large while it is the only thing on screen, and moves up and shrinks to make room when algebra is computed below it
+    const mk = inS(f, 'height', 'motion') ? ramp('height', f, 0, 1.6) * (1 - ramp('motion', f, dur('motion') - 1.6, 1.5)) : inS(f, 'mom') ? ramp('mom', f, 0, 1.6) : 0;
+    const t = tMach(f), r = row('calm', t), cx = lerp(420, 380, mk), cy = lerp(230, 130, mk), L = lerp(290, 200, mk), w = omega(r), [ax, ay, bx, by] = pendulum(g, r, cx, cy, L, CALM, 14, a);
+    if (a <= 0.01) return t;
+    const aAng = inS(f, 'angles') ? ramp('angles', f, 0.8, 1.2) * (1 - ramp('angles', f, dur('angles') - 0.6, 0.5)) : 0, aSp = inS(f, 'speeds') ? ramp('speeds', f, 0.8, 1.2) * (1 - ramp('speeds', f, dur('speeds') - 0.6, 0.5)) : inS(f, 'mom') ? ramp('mom', f, 0.5, 1) : 0;
+    if (aAng > 0.01) { g.save(); g.globalAlpha = a * aAng; g.strokeStyle = 'rgba(245,241,234,.4)'; g.setLineDash([8, 8]); g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx, cy + 150); g.moveTo(ax, ay); g.lineTo(ax, ay + 150); g.stroke(); g.setLineDash([]); g.strokeStyle = INK; g.lineWidth = 2.5;
+        const a1 = wa(r[1]), a2 = wa(r[2]); g.beginPath(); g.arc(cx, cy, 100, PI / 2, PI / 2 - a1, a1 > 0); g.stroke(); g.beginPath(); g.arc(ax, ay, 86, PI / 2, PI / 2 - a2, a2 > 0); g.stroke();
+        label(g, `θ₁ = ${fx(deg(a1), 1)}°`, cx + 120 * Math.sin(a1 / 2) + (a1 > 0 ? 16 : -190), cy + 120 * Math.cos(a1 / 2) + 34, INK, 28);
+        label(g, `θ₂ = ${fx(deg(a2), 1)}°`, ax + 104 * Math.sin(a2 / 2) + (a2 > 0 ? 16 : -200), ay + 104 * Math.cos(a2 / 2) + 34, INK, 28); g.restore(); }
+    if (aSp > 0.01) {                                              // speeds: an arrow at each rod's far end, across the rod, as long as the speed
+        const tip = (x, y, th, om, col, lab) => { const s = 8.0 * om, dx = Math.cos(th), dy = -Math.sin(th); arrow(g, x, y, x + s * dx, y + s * dy, col, 6, a * aSp); g.save(); g.globalAlpha = a * aSp; label(g, lab, x + s * dx + (s * dx >= 0 ? 14 : -280), y + s * dy + (s * dy > 0 ? 34 : -12), col, 26); g.restore(); };
+        tip(ax, ay, r[1], w[0], KCOL, `ω₁ = ${fx(w[0], 2)} rad/s`); tip(bx, by, r[2], w[1], KCOL, `ω₂ = ${fx(w[1], 2)} rad/s`);
+    }
+    // the energy column: height (green) from below, motion (orange) on top; together 40 J
+    const aV = inS(f, 'height', 'mom') ? ramp('height', f, 0.8, 1.2) : 0, aT = inS(f, 'motion', 'mom') ? ramp('motion', f, 0.8, 1.2) : 0;
+    if (aV > 0.01) { const bx0 = 890, by0 = lerp(760, 540, mk), by1 = 110, sc = (by0 - by1) / E, vh = sc * r[C_.V], th = sc * r[C_.T]; box(g, bx0, by1, 80, by0 - by1, a * aV);
+        g.save(); g.globalAlpha = a * aV; g.fillStyle = VCOL; g.fillRect(bx0 + 4, by0 - vh, 72, vh); label(g, `V ${r[C_.V].toFixed(2)} J`, bx0 - 12, by0 - Math.max(vh / 2, 6) + 8, VCOL, 24, 'right');
+        label(g, '40 J', bx0 + 4, by1 - 12, MUTED, 20); label(g, '0', bx0 + 30, by0 + 30, MUTED, 20);
+        g.globalAlpha = a * aT; g.fillStyle = KCOL; g.fillRect(bx0 + 4, by0 - vh - th, 72, th); label(g, `T ${r[C_.T].toFixed(2)} J`, bx0 - 12, by0 - vh - th / 2 + 8, KCOL, 24, 'right'); g.restore(); }
+    const cs = Math.cos(r[1] - r[2]), q1 = wa(r[1]), q2 = wa(r[2]);
+    if (inS(f, 'height')) { const v1 = U1 * (1 - Math.cos(q1)), v2 = U2 * (1 - Math.cos(q2));
+        calc(g, [['V = 14.7·(1 − cos θ₁) + 4.9·(1 − cos θ₂)', INK, 36], [`  = 14.7·(1 − cos ${pn(deg(q1), 1)}°) + 4.9·(1 − cos ${pn(deg(q2), 1)}°)`, INK2, 29],
+            [`  = ${v1.toFixed(2)} + ${v2.toFixed(2)} = ${(v1 + v2).toFixed(2)} J`, VCOL, 40], ['14.7 = 9.8·(½ + 1): θ₁ lifts the upper rod’s middle', MUTED, 26], ['       and the whole lower rod.     4.9 = 9.8·½', MUTED, 26]], f, 'height', a, 50, 690, 76, 2.0, 1.5); }
+    if (inS(f, 'motion')) { const t1 = PA * w[0] * w[0], t2 = 2 * PC * cs * w[0] * w[1], t3 = PB * w[1] * w[1];
+        calc(g, [['T = ½·(A ω₁² + 2C cos(θ₁−θ₂) ω₁ω₂ + B ω₂²)', INK, 35], ['A = 4/3,  B = 1/3,  C = 1/2  kg m²   (two uniform rods)', MUTED, 26],
+            [`  = ½·(4/3·${pn(w[0], 2)}² + 2·½·${pn(cs, 3)}·${pn(w[0], 2)}·${pn(w[1], 2)} + 1/3·${pn(w[1], 2)}²)`, INK2, 24],
+            [`  = ½·(${t1.toFixed(2)} ${t2 < 0 ? '−' : '+'} ${Math.abs(t2).toFixed(2)} + ${t3.toFixed(2)}) = ${(0.5 * (t1 + t2 + t3)).toFixed(2)} J`, KCOL, 38], ['the middle term is the tie between the rods', MUTED, 26]], f, 'motion', a, 50, 690, 76, 2.0, 1.6); }
+    if (inS(f, 'mom')) { const p1 = PA * w[0] + PC * cs * w[1], p2 = PC * cs * w[0] + PB * w[1];
+        calc(g, [[`p₁ = A ω₁ + C cos(θ₁−θ₂) ω₂ = ${fx(p1, 3)} kg m²/s`, INK, 33], [`p₂ = C cos(θ₁−θ₂) ω₁ + B ω₂ = ${fx(p2, 3)} kg m²/s`, INK, 33],
+            ['p₁ + p₂: turning momentum of both rods about the pivot', MUTED, 26], ['p₂: turning momentum of the lower rod about the elbow', MUTED, 26],
+            [`T = ½·(p₁ω₁ + p₂ω₂) = ½·(${fx(p1 * w[0], 2)} ${p2 * w[1] < 0 ? '−' : '+'} ${Math.abs(p2 * w[1]).toFixed(2)}) = ${(0.5 * (p1 * w[0] + p2 * w[1])).toFixed(2)} J`, KCOL, 31]], f, 'mom', a, 50, 690, 76, 1.8, 1.7); }
+    return t;
+}
+
+// ================================================================== ACT II: the momentum plane (scenes plane .. minute), then round (round .. dome)
+const PR = 13;                                                      // axes from -13 to 13 kg m²/s
+const BIG = [152, 40, 720], PL = { calm: [20, 150, 480], wild: [524, 150, 480] };
+function panelGeom(nm, f) { const m = f >= ST.kick[0] ? ramp('kick', f, 0.4, 2.2) : 0; return nm === 'calm' ? BIG.map((v, i) => lerp(v, PL.calm[i], m)) : PL.wild; }
+const pS = (G, p1, p2) => [G[0] + G[2] / 2 + G[2] / 2 * p1 / PR, G[1] + G[2] / 2 - G[2] / 2 * p2 / PR];
+function ellipseP(c, T2) { const [x, y, z] = msqrt(c), rad = Math.sqrt(T2), out = []; for (let k = 0; k <= 96; k++) { const s = k / 48 * PI, u = rad * Math.cos(s), v = rad * Math.sin(s); out.push([x * u + y * v, y * u + z * v]); } return out; }   // p^T M^-1 p = T2
+function tMom(f) {
+    if (f < ST.allowed[0]) return T_G + 0.5 * clamp(sec('plane', f) - 1.5, 0, 9); if (f < ST.kick[0]) return T_G + 4.5;
+    if (f < ST.breathe[0]) return 0; if (f < ST.minute[0]) return 6 * clamp((sec('breathe', f) - 2) / 12, 0, 1); return 6 + 54 * clamp((sec('minute', f) - 1) / 10, 0, 1);
+}
+function momStage(g, f, a) {
+    const t = tMom(f); if (a <= 0.01) return t;
+    const two = f >= ST.kick[0], aW = two ? ramp('kick', f, 1.5, 1.5) : 0, moving = inS(f, 'allowed') ? ramp('allowed', f, 1.5, 1.5) * (1 - ramp('allowed', f, dur('allowed') - 0.7, 0.6)) : f >= ST.breathe[0] ? ramp('breathe', f, 0.6, 1.2) : 0;
+    const fresh = inS(f, 'kick') ? ramp('kick', f, 0.2, 0.9) : inS(f, 'allowed') ? 1 - ramp('allowed', f, dur('allowed') - 0.7, 0.6) : 1;      // the point leaves at the end of 'allowed' and returns at t = 0
+    for (const nm of two ? ['calm', 'wild'] : ['calm']) {
+        const G = panelGeom(nm, f), col = nm === 'calm' ? CALM : WILD, al = a * (nm === 'wild' ? aW : 1), r = row(nm, t); if (al <= 0.01) continue;
+        box(g, G[0], G[1], G[2], G[2], al); g.save(); g.beginPath(); g.rect(G[0], G[1], G[2], G[2]); g.clip(); g.globalAlpha = al;
+        g.strokeStyle = 'rgba(245,241,234,.14)'; g.lineWidth = 1; g.beginPath(); g.moveTo(G[0], G[1] + G[2] / 2); g.lineTo(G[0] + G[2], G[1] + G[2] / 2); g.moveTo(G[0] + G[2] / 2, G[1]); g.lineTo(G[0] + G[2] / 2, G[1] + G[2]); g.stroke(); g.restore();
+        g.save(); g.beginPath(); g.rect(G[0], G[1], G[2], G[2]); g.clip();
+        const aK = two ? ramp('kick', f, 1.0, 1.5) : 0; poly(g, ellipseP(1, 2 * E).map(p => pS(G, p[0], p[1])), INK, 2, al * aK, [8, 7]);                       // the kick ellipse: rods straight
+        poly(g, ellipseP(Math.cos(r[1] - r[2]), 2 * (E - r[C_.V])).map(p => pS(G, p[0], p[1])), col, 4, al * moving);
+        const tr = inS(f, 'plane') ? 3 : inS(f, 'allowed') ? 3 : inS(f, 'kick') ? 0 : inS(f, 'breathe') ? 6 : 60, n = clamp(Math.round(t / DT), 0, NSER - 1), k0 = Math.max(0, n - Math.round(tr / DT));
+        if (tr > 0) { const pts = []; for (let k = k0; k <= n; k++) pts.push(pS(G, SER[nm][k][3], SER[nm][k][4])); poly(g, pts, col, inS(f, 'minute') ? 1.2 : 1.8, al * 0.55 * fresh); }
+        dot(g, pS(G, r[3], r[4]), 9, col, al * fresh, true); g.restore();
+        g.save(); g.globalAlpha = al; label(g, 'p₁ →', G[0] + G[2] - 74, G[1] + G[2] / 2 + 30, MUTED, 18); label(g, 'p₂ ↑', G[0] + G[2] / 2 + 8, G[1] + 30, MUTED, 18);
+        if (two) label(g, nm === 'calm' ? 'blue kick' : 'pink kick', G[0] + 10, G[1] + G[2] - 14, col, 20); g.restore();
+        if (two) { const mm = ramp('kick', f, 0.4, 2.2); pendulum(g, r, lerp(G[0] + G[2] - 70, G[0] + G[2] / 2, mm), lerp(G[1] + G[2] - 130, 850, mm), lerp(G[2] / 13, 78, mm), col, lerp(5, 8, mm), al * fresh); }
+        else pendulum(g, r, G[0] + G[2] - 80, G[1] + G[2] - 150, G[2] / 13, col, 6, al * fresh);
+    }
+    g.save(); g.globalAlpha = a;
+    if (inS(f, 'plane')) label(g, 'axes: −13 to 13 kg m²/s; the trail shows the last 3 s', 152, 800, MUTED, 24);
+    if (inS(f, 'kick')) { g.globalAlpha = a * ramp('kick', f, 2.5, 1); label(g, 'dashed: every momentum pair with 40 J of motion, rods straight', 30, 672, INK, 22); }
+    if (f >= ST.breathe[0]) label(g, 'thick: the momenta allowed at this instant;  dashed: at the start', 30, 672, INK, 22);
+    g.restore();
+    if (inS(f, 'allowed')) { const r = row('calm', t), w = omega(r), res = Math.abs(Tof(r) - (E - Vof(r[1], r[2])));
+        calc(g, [[`V at this pose = ${r[C_.V].toFixed(2)} J`, VCOL, 31], [`T = 40 − V = 40 − ${r[C_.V].toFixed(2)} = ${(E - r[C_.V]).toFixed(2)} J`, KCOL, 35],
+            [`the ellipse: all (p₁, p₂) with motion energy ${(E - r[C_.V]).toFixed(2)} J`, INK, 29], [`the point lies on it: T(p) − (40 − V) = ${res.toExponential(0)} J`, MUTED, 26]], f, 'allowed', a, 152, 812, 60, 2.0, 1.9); }
+    return t;
+}
+// ---- round momenta and the dome: one camera for both kicks
+function domeP(X, Y, Z, v, cx, cy, s) { const ca = Math.cos(v.az), sa = Math.sin(v.az), u = ca * X - sa * Y, w = sa * X + ca * Y; return [cx + s * u, cy - s * (Z * Math.cos(v.el) + w * Math.sin(v.el))]; }
+function tRound(f) { if (f < ST.radius[0]) return 2; if (f < ST.lift[0]) return 2 + 4 * clamp((sec('radius', f) - 3) / 9, 0, 1); if (f < ST.dome[0]) return 6 + 4 * clamp((sec('lift', f) - 1) / 12, 0, 1); return 10 + 50 * clamp((sec('dome', f) - 1) / 11, 0, 1); }
+function roundStage(g, f, a) {
+    const t = tRound(f); if (a <= 0.01) return t;
+    const u = inS(f, 'round') ? ramp('round', f, 2.5, 6) : 1, m = f >= ST.radius[0] ? ramp('radius', f, 0.4, 2.4) : 0, li = f >= ST.lift[0] ? ramp('lift', f, 1, 5) : 0;
+    const v = { el: f >= ST.lift[0] ? lerp(PI / 2, 0.42, ramp('lift', f, 1, 6)) : PI / 2, az: (f >= ST.lift[0] ? 0.35 * ramp('lift', f, 1, 8) : 0) + (f >= ST.dome[0] ? 0.55 * ramp('dome', f, 0, 14) : 0) };
+    const cyR = lerp(390, 500, m) + 70 * li, sR = lerp(34, 60, m), rE = Math.sqrt(E);
+    // the fixed dome's wire, its rim and the highest reachable height
+    if (li > 0.01) { g.save(); g.globalAlpha = a * 0.3 * li; g.strokeStyle = INK; g.lineWidth = 1;
+        for (let b = 1; b < 6; b++) { const z = rE * b / 6, rr = Math.sqrt(E - z * z); g.beginPath(); for (let k = 0; k <= 96; k++) { const q = domeP(rr * Math.cos(k / 48 * PI), rr * Math.sin(k / 48 * PI), z * li, v, 512, cyR, sR); k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); }
+        for (let j = 0; j < 12; j++) { const ph = j / 6 * PI; g.beginPath(); for (let k = 0; k <= 30; k++) { const la = k / 30 * PI / 2, q = domeP(rE * Math.cos(la) * Math.cos(ph), rE * Math.cos(la) * Math.sin(ph), rE * Math.sin(la) * li, v, 512, cyR, sR); k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); }
+        const zt = Math.sqrt(2 * U1 + 2 * U2), rt = Math.sqrt(E - zt * zt), top = []; for (let k = 0; k <= 96; k++) top.push(domeP(rt * Math.cos(k / 48 * PI), rt * Math.sin(k / 48 * PI), zt * li, v, 512, cyR, sR)); g.restore(); poly(g, top, VCOL, 2, a * li, [6, 6]); }
+    for (const nm of ['wild', 'calm']) {
+        const col = nm === 'calm' ? CALM : WILD, G = PL[nm], cx = lerp(nm === 'calm' ? 260 : 764, 512, m), r = row(nm, t), c = Math.cos(r[1] - r[2]), Zn = r[C_.Z] * li;
+        const mix = (p1, p2, X, Y, Z) => { const A = pS(G, p1, p2), B = domeP(X, Y, Z, v, cx, cyR, sR); return [lerp(A[0], B[0], u), lerp(A[1], B[1], u)]; };
+        box(g, G[0], G[1], G[2], G[2], a * (1 - m)); pendulum(g, r, G[0] + G[2] / 2, 850, 78, col, 8, a * (1 - m));
+        poly(g, ellipseP(1, 2 * E).map(p => pS(G, p[0], p[1])), INK, 2, a * (1 - u), [8, 7]);
+        const rim = []; for (let k = 0; k <= 96; k++) rim.push(domeP(rE * Math.cos(k / 48 * PI), rE * Math.sin(k / 48 * PI), 0, v, cx, cyR, sR)); poly(g, rim, INK, 2, a * u, [8, 7]);
+        poly(g, ellipseP(c, 2 * (E - r[C_.V])).map(p => { const q = XYp(c, p[0], p[1]); return mix(p[0], p[1], q[0], q[1], Zn); }), col, f >= ST.dome[0] ? 2 : 4, a * (f >= ST.dome[0] ? 0.6 : 1));
+        const n = clamp(Math.round(t / DT), 0, NSER - 1), tr = f >= ST.dome[0] ? lerp(2.5, 60, ramp('dome', f, 0, 1)) : 2, k0 = Math.max(0, n - Math.round(tr / DT)), pts = [];
+        for (let k = k0; k <= n; k++) { const s = SER[nm][k]; pts.push(mix(s[3], s[4], s[7], s[8], s[9] * li)); } poly(g, pts, col, f >= ST.dome[0] ? 1.2 : 2, a * 0.6);
+        dot(g, mix(r[3], r[4], r[7], r[8], Zn), 9, col, a, true);
+    }
+    g.save(); g.globalAlpha = a;
+    if (inS(f, 'round')) { label(g, (u < 0.5 ? 'axes: p₁ →, p₂ ↑' : 'axes: X →, Y ↑ (in √J)') + ';  dashed: 40 J of motion;  thick: now', 30, 672, INK, 22); }
+    else if (f < ST.lift[0]) label(g, 'dashed rim: X² + Y² = 40 J;  thick circles: X² + Y² = 40 − V now', 30, 960, INK, 20);
+    else label(g, 'green dashed: the highest pose the rods can reach, Z = √39.2', 30, 990, VCOL, 20);
+    g.restore(); return t;
+}
+
+// ================================================================== ACT IV: the strobe (scenes flash .. two) and the doughnut
+let SX0 = 70, SX1 = 994, SY0 = 60, SY1 = 900, PMAX = 5.6, SHIFT = 0; const VIEW = { z: 1, t2: PI, p2: 0, Z: 16 };
+const wrapA = a => a - 2 * PI * Math.floor((a + PI) / (2 * PI));
+const secBase = (t2, p2) => [SX0 + (SX1 - SX0) * (wrapA(t2 - SHIFT) + PI) / (2 * PI), SY1 - (SY1 - SY0) * (p2 + PMAX) / (2 * PMAX)];
+const secXY = (t2, p2) => {
+    const b = secBase(t2, p2); if (VIEW.z === 1) return b;
+    const c = secBase(VIEW.t2, VIEW.p2), w = (1 - 1 / VIEW.z) / (1 - 1 / VIEW.Z), Xc = (SX0 + SX1) / 2, Yc = (SY0 + SY1) / 2, fxx = Xc + (c[0] - Xc) * w, fyy = Yc + (c[1] - Yc) * w;
+    return [Xc + VIEW.z * (b[0] - fxx), Yc + VIEW.z * (b[1] - fyy)];
+};
+let CROSS = [];
+const tFlash = f => f < ST.loop[0] ? 4 * clamp((sec('flash', f) - 3) / 10, 0, 1) : 4 + 56 * clamp((sec('loop', f) - 0.5) / 3.5, 0, 1);
+function hitsCalm(f) { const N = FD.strobe.hits[0].length; if (f >= ST.spray[0]) return N; const t = tFlash(f), n = CROSS.filter(k => k * DT <= t).length; return t < 60 ? n : Math.round(lerp(n, N, ramp('loop', f, 4.5, 4.5))); }
+function sectionFrame(g, a) {
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a; box(g, SX0, SY0, SX1 - SX0, SY1 - SY0, 1);
+    g.save(); g.beginPath(); g.rect(SX0, SY0, SX1 - SX0, SY1 - SY0); g.clip();
+    g.strokeStyle = 'rgba(245,241,234,.16)'; g.lineWidth = 1; for (const t2 of [-PI / 2, 0, PI / 2]) { const q = secXY(t2, 0); g.beginPath(); g.moveTo(q[0], SY0); g.lineTo(q[0], SY1); g.stroke(); }
+    const q0 = secXY(0, 0); g.beginPath(); g.moveTo(SX0, q0[1]); g.lineTo(SX1, q0[1]); g.stroke();
+    if (VIEW.z > 2) { g.strokeStyle = `rgba(245,241,234,${0.12 * clamp((VIEW.z - 2) / 4, 0, 1)})`;
+        for (let k = -8; k <= 8; k++) { const q = secXY(VIEW.t2 + 0.05 * k, VIEW.p2 + 0.05 * k); g.beginPath(); g.moveTo(q[0], SY0); g.lineTo(q[0], SY1); g.moveTo(SX0, q[1]); g.lineTo(SX1, q[1]); g.stroke(); } }
+    g.restore();
+    label(g, SHIFT > PI / 2 ? 'θ₂ →  (0 … 2π; at the centre, π: the lower rod points up)' : 'θ₂ →  (−π … π, the lower rod’s angle)', SX0 + 6, SY1 + 40, INK, 20); label(g, 'p₂ ↑ (kg m²/s)', SX0 + 10, SY0 + 30, INK, 20);
+    g.restore();
+}
+function dots(g, i, n, col, a, rad) {
+    if (a <= 0.01 || n <= 0) return; const hh = FD.strobe.hits[i]; g.save(); g.beginPath(); g.rect(SX0, SY0, SX1 - SX0, SY1 - SY0); g.clip(); g.globalAlpha = a; g.fillStyle = col; const r = rad || 2.4;
+    for (let k = 0; k < Math.min(n, hh.length); k++) { const q = secXY(hh[k][0], hh[k][1]); g.fillRect(q[0] - r / 2, q[1] - r / 2, r, r); } g.restore();
+}
+function strobeStage(g, f, a) {
+    SHIFT = f < ST.many[0] ? PI : PI * (1 - ramp('many', f, 0, 2.5));
+    VIEW.t2 = PI; VIEW.p2 = FD.strobe.calm_p2_mid; VIEW.z = f < ST.spray[0] ? Math.pow(VIEW.Z, 1 - ramp('loop', f, 9.5, 3.2)) : 1;
+    if (a <= 0.01) return 0; sectionFrame(g, a); let t = 0;
+    if (f < ST.many[0]) {
+        const nC = hitsCalm(f); dots(g, 0, nC, CALM, a * (inS(f, 'spray') ? 1 - 0.6 * ramp('spray', f, 0, 1) : 1), VIEW.z > 4 ? 5 : 4);
+        if (inS(f, 'spray')) dots(g, 1, Math.round(FD.strobe.hits[1].length * ramp('spray', f, 1.0, 8)), WILD, a, 3.2);
+        if (f < ST.spray[0]) { t = tFlash(f); const r = row('calm', t); box(g, 720, 70, 262, 300, a); g.save(); g.globalAlpha = a * 0.9; g.fillStyle = 'rgba(20,13,16,.85)'; g.fillRect(721, 71, 260, 298); g.restore();
+            // the flash: for 0.2 s of motion after each crossing, a ring at the pivot and a ring at the new dot
+            const kc = CROSS.filter(k => k * DT <= t).pop(), age = kc === undefined ? 9 : t - kc * DT, fl = inS(f, 'flash') && age < 0.2 ? 1 - age / 0.2 : 0;
+            if (fl > 0) { g.save(); g.globalAlpha = a * fl; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.arc(851, 150, 20 + 40 * (1 - fl), 0, 7); g.stroke();
+                const hq = FD.strobe.hits[0][Math.max(0, nC - 1)], q = secXY(hq[0], hq[1]); g.beginPath(); g.arc(q[0], q[1], 8 + 30 * (1 - fl), 0, 7); g.stroke(); g.restore(); }
+            pendulum(g, r, 851, 150, 62, CALM, 6, a); g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.35)'; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(851, 150); g.lineTo(851, 290); g.stroke(); label(g, `t = ${t.toFixed(2)} s`, 734, 356, MUTED, 18); g.restore(); }
+        else { t = 60 * clamp((sec('spray', f) - 1) / 9, 0, 1); box(g, 760, 70, 220, 240, a); pendulum(g, row('wild', t), 870, 140, 52, WILD, 6, a); }
+    } else {
+        const o = FD.strobe, n = inS(f, 'many') ? Math.round(o.lyapunov.length * ramp('many', f, 1.0, 9)) : o.lyapunov.length, hl = inS(f, 'two') ? ramp('two', f, 0.5, 1.5) : 0;
+        for (let i = 0; i < n; i++) { const k = ORDER[i], isl = o.island[k], colr = !isl ? SEA : hl > 0.5 ? (o.isA[k] ? CALM : ISLB) : CALM; dots(g, k, 1e9, colr, a * (isl ? 0.95 : 0.55 * (1 - 0.6 * hl)), isl ? 2.2 : 1.6); }
+        if (inS(f, 'two')) { const b = a * ramp('two', f, 1.5, 1.5); t = clamp(sec('two', f) - 2, 0, 12) * 0.5; const BI = FD.bottom_island.series, rb = BI[clamp(Math.round(t / DT), 0, BI.length - 1)];
+            g.save(); g.globalAlpha = b; g.fillStyle = 'rgba(20,13,16,.92)'; g.fillRect(250, 330, 240, 260); g.fillRect(534, 330, 240, 260); g.restore();
+            box(g, 250, 330, 240, 260, b); pendulum(g, row('calm', t), 370, 400, 56, CALM, 6, b); box(g, 534, 330, 240, 260, b); pendulum(g, rb, 654, 400, 56, ISLB, 6, b);
+            g.save(); g.globalAlpha = b; label(g, 'top island: forward', 262, 365, CALM, 18); label(g, 'bottom island: backwards', 546, 365, ISLB, 18); label(g, 'both at half speed', 400, 620, MUTED, 17); g.restore(); }
+    }
+    return t;
+}
+let TA, TB;
+function torusP(t1, t2, p1, v, cx, cy, s) { const rr = 1 + TA * t1, x = rr * Math.cos(t2), y = rr * Math.sin(t2), z = TB * p1, ca = Math.cos(v.az), sa = Math.sin(v.az), u = ca * x - sa * y, w = sa * x + ca * y; return [cx + s * u, cy - s * (Math.sin(v.el) * w + Math.cos(v.el) * z)]; }
+function donutStage(g, f, a) {
+    const t = 60 * clamp((sec('donut', f) - 1.5) / 9, 0, 1); if (a <= 0.01) return t;
+    const v = { el: 0.62 - 0.25 * ramp('donut', f, 2, 10), az: 0.4 + 1.4 * ramp('donut', f, 0, 15) }, n = clamp(Math.round(t / DT), 0, NSER - 1), A = SER.calm, ring = [], pts = [[]];
+    for (let k = 0; k <= 120; k++) ring.push(torusP(0, k / 60 * PI, 0, v, 512, 470, 290)); poly(g, ring, INK, 1.5, a * 0.35, [8, 8]);
+    for (let k = 0; k <= n; k += 2) pts[0].push(torusP(wa(A[k][1]), A[k][2], A[k][3], v, 512, 470, 290)); poly(g, pts[0], CALM, 1.5, a * 0.6);
+    const cut = ramp('donut', f, 10, 2); for (const k of CROSS) if (k <= n) dot(g, torusP(0, A[k][2], A[k][3], v, 512, 470, 290), 4.5, INK, a * cut);
+    dot(g, torusP(wa(A[n][1]), A[n][2], A[n][3], v, 512, 470, 290), 9, CALM, a);
+    g.save(); g.globalAlpha = a; label(g, 'around the ring: θ₂, the lower rod turning', 40, 900, INK, 20); label(g, 'across the tube: θ₁ and p₁, the upper rod swinging', 40, 940, INK, 20);
+    g.globalAlpha = a * cut; label(g, 'white: the strobe moments, a closed ring on the doughnut', 40, 980, INK, 20); g.restore();
+    box(g, 800, 40, 200, 220, a); pendulum(g, row('calm', t), 900, 100, 48, CALM, 6, a); return t;
+}
+
+// ================================================================== ACT V: the map of poses and the ruler (scenes map .. one)
+const TX0 = 112, TX1 = 912, TY0 = 60, TY1 = 860;
+const torXY = (t1, t2) => [TX0 + (TX1 - TX0) * (wa(t1) + PI) / (2 * PI), TY1 - (TY1 - TY0) * (wa(t2) + PI) / (2 * PI)];
+const LW = { c1: 0, c2: 0, hw: 2.1, x0: 212, y0: 40, size: 600 };
+const lwXY = (t1, t2) => [LW.x0 + LW.size / 2 + (t1 - LW.c1) * LW.size / (2 * LW.hw), LW.y0 + LW.size / 2 - (t2 - LW.c2) * LW.size / (2 * LW.hw)];
+let KIMG = null;
+const kcol = K => { const u = Math.asinh(K / 0.05) / Math.asinh(25 / 0.05); return u >= 0 ? [lerp(20, 120, u), lerp(13, 190, u), lerp(16, 240, u)] : [lerp(20, 235, -u), lerp(13, 90, -u), lerp(16, 85, -u)]; };
+function makeKimg() { const G = FD.jacobi.K_grid_256, n = G.length, c = document.createElement('canvas'); c.width = n; c.height = n; const g = c.getContext('2d'), im = g.createImageData(n, n);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const col = kcol(G[i][j]), p = ((n - 1 - j) * n + i) * 4; im.data[p] = col[0]; im.data[p + 1] = col[1]; im.data[p + 2] = col[2]; im.data[p + 3] = 255; } g.putImageData(im, 0, 0); KIMG = c; }
+function torusFrame(g, a, showK) {
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a;
+    if (showK > 0.01) { g.globalAlpha = a * showK; g.imageSmoothingEnabled = true; g.drawImage(KIMG, TX0, TY0, TX1 - TX0, TY1 - TY0); g.globalAlpha = a; }
+    box(g, TX0, TY0, TX1 - TX0, TY1 - TY0, 1); label(g, 'θ₁ → (−π … π, upper rod)', TX0, TY1 + 40, INK, 20); label(g, 'θ₂ ↑ (lower rod)', TX0 + 8, TY0 + 30, INK, 20); g.restore();
+}
+function wrapPoly(g, P, n, col, lw, a) {                             // a path of poses on the wrapped map, broken at the seams
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'round'; g.beginPath(); let prev = null;
+    for (let k = 0; k <= n; k++) { const q = torXY(P(k)[0], P(k)[1]); (prev === null || Math.abs(q[0] - prev[0]) > 300 || Math.abs(q[1] - prev[1]) > 300) ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); prev = q; } g.stroke(); g.restore();
+}
+const serPath = nm => k => [SER[nm][k][1], SER[nm][k][2]];
+// the ruler's small ellipse at a pose: all steps dθ with 2(E − V)·dθᵀ M dθ = rho², i.e. dθ = rho/√(2(E − V)) · M^(-1/2)·(cos s, sin s)
+const RHO = 0.7;
+function tissotPts(t1, t2, rho) { const w = 2 * (E - Vof(t1, t2)), [x, y, z] = minvsqrt(Math.cos(t1 - t2)), s0 = rho / Math.sqrt(w), out = []; for (let k = 0; k <= 48; k++) { const s = k / 24 * PI, u = s0 * Math.cos(s), v = s0 * Math.sin(s); out.push([x * u + y * v, y * u + z * v]); } return out; }
+function tissotAxes(t1, t2, rho) { const c = Math.cos(t1 - t2), tr = PA + PB, dt = PA * PB - PC * PC * c * c, di = Math.sqrt(tr * tr / 4 - dt), s0 = rho / Math.sqrt(2 * (E - Vof(t1, t2))); return [s0 / Math.sqrt(tr / 2 + di), s0 / Math.sqrt(tr / 2 - di)]; }
+function tissotGrid(g, a, XY, pxPerRad, pts, clipBox) {
+    if (a <= 0.01) return; g.save(); g.beginPath(); g.rect(...clipBox); g.clip();
+    for (const [t1, t2] of pts) { const c = XY(t1, t2);
+        if (2 * (E - Vof(t1, t2)) < 8) { dot(g, c, 3, MUTED, a * 0.7); continue; }
+        poly(g, tissotPts(t1, t2, RHO).map(d => [c[0] + d[0] * pxPerRad, c[1] - d[1] * pxPerRad]), INK2, 1.6, a * 0.85); }
+    g.restore();
+}
+const GRID12 = []; for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) GRID12.push([-PI + (i + 0.5) * PI / 6, -PI + (j + 0.5) * PI / 6]);
+let LGRID = [], BP, BU, RA, WA_, DTH;                                  // the stretch A → B (unwrapped), its u, the row at A, its speeds, the step
+function bentPath(e1, e2) { return BP.map((p, k) => { const b = Math.sin(PI * BU[k]); return [p[0] + e1 * b, p[1] + e2 * b]; }); }
+function Lat(arr, e) { const eps = FD.bend.eps, x = clamp((e - eps[0]) / (eps[1] - eps[0]), 0, eps.length - 1), i = Math.min(eps.length - 2, Math.floor(x)); return lerp(arr[i], arr[i + 1], x - i); }
+function bendNow(f) { const s = sec('bend', f); if (s >= 2.5 && s < 7.5) return [0.25 * Math.sin(2 * PI * (s - 2.5) / 5), 0]; if (s >= 8.5 && s < 13.5) return [0, 0.25 * Math.sin(2 * PI * (s - 8.5) / 5)]; return [0, 0]; }
+function localFrame(g, a, tis) {
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a; g.fillStyle = DARK; g.fillRect(LW.x0, LW.y0, LW.size, LW.size); g.restore(); box(g, LW.x0, LW.y0, LW.size, LW.size, a);
+    tissotGrid(g, a * tis, lwXY, LW.size / (2 * LW.hw), LGRID, [LW.x0, LW.y0, LW.size, LW.size]);
+    g.save(); g.globalAlpha = a; label(g, 'θ₁ →', LW.x0 + LW.size - 70, LW.y0 + LW.size - 12, MUTED, 18); label(g, 'θ₂ ↑', LW.x0 + 8, LW.y0 + 28, MUTED, 18); label(g, 'close-up of the map', LW.x0 + LW.size - 216, LW.y0 + 28, MUTED, 18); g.restore();
+}
+function abMarks(g, a) { const A = lwXY(BP[0][0], BP[0][1]), B = lwXY(BP[BP.length - 1][0], BP[BP.length - 1][1]); dot(g, A, 9, INK, a); dot(g, B, 9, INK, a); g.save(); g.globalAlpha = a; label(g, 'A', A[0] - 44, A[1] + 8, INK, 26); label(g, 'B', B[0] + 18, B[1] + 8, INK, 26); g.restore(); }
+function mapStage(g, f, a) {
+    let t = 0; if (a <= 0.01) return t;
+    const local = inS(f, 'ab', 'ruler') ? ramp('ab', f, 2.0, 1.5) * (1 - ramp('ruler', f, 9.5, 2)) : inS(f, 'bend') ? ramp('bend', f, 0.3, 1.2) * (1 - ramp('bend', f, dur('bend') - 1.2, 1)) : 0, full = 1 - local;
+    // ---- the whole map
+    if (full > 0.01 && !inS(f, 'one')) { const af = a * full, tis = f >= ST.ruler[0] && f < ST.one[0] ? (inS(f, 'ruler') ? ramp('ruler', f, 10, 2) : 1) : 0; torusFrame(g, af, 0);
+        tissotGrid(g, af * tis * (inS(f, 'straight') ? 0.45 : 1), torXY, (TX1 - TX0) / (2 * PI), GRID12, [TX0, TY0, TX1 - TX0, TY1 - TY0]);
+        if (inS(f, 'map')) { t = 4 * clamp((sec('map', f) - 1.5) / 10, 0, 1); const n = Math.round(t / DT); wrapPoly(g, serPath('calm'), n, CALM, 4, af); dot(g, torXY(SER.calm[n][1], SER.calm[n][2]), 9, CALM, af, true);
+            g.save(); g.globalAlpha = af * 0.92; g.fillStyle = DARK; g.fillRect(700, 70, 200, 210); g.restore(); box(g, 700, 70, 200, 210, af); pendulum(g, SER.calm[n], 800, 130, 46, CALM, 6, af); }
+        else if (inS(f, 'ab', 'tissot') || inS(f, 'bend')) { wrapPoly(g, serPath('calm'), 400, CALM, 3, af * 0.8); if (inS(f, 'ab')) { const c0 = torXY(LW.c1 - LW.hw, LW.c2 + LW.hw), s = LW.hw * 2 * (TX1 - TX0) / (2 * PI); box(g, c0[0], c0[1], s, s, af * ramp('ab', f, 0.8, 1)); } }
+        if (inS(f, 'tissot')) { const hi = (t1, t2, lab, dx, dy) => { const c = torXY(t1, t2); poly(g, tissotPts(t1, t2, RHO).map(d => [c[0] + d[0] * (TX1 - TX0) / (2 * PI), c[1] - d[1] * (TX1 - TX0) / (2 * PI)]), KCOL, 3, af * ramp('tissot', f, 4, 1.5)); g.save(); g.globalAlpha = af * ramp('tissot', f, 4, 1.5); label(g, lab, c[0] + dx, c[1] + dy, KCOL, 20); g.restore(); };
+            hi(PI / 12, PI / 12, 'low pose: fast', 30, 60); hi(PI / 12 + PI / 2, PI / 12 + PI / 3, 'higher pose: slower', 40, -50); g.save(); g.globalAlpha = af; label(g, 'grey dots: near the top the ruler almost vanishes (V near 40 J)', TX0, TY1 + 80, MUTED, 19); g.restore(); }
+        if (inS(f, 'straight')) { t = 10 * clamp((sec('straight', f) - 1.5) / 9, 0, 1); const n = Math.round(t / DT); wrapPoly(g, serPath('calm'), n, CALM, 8, af);
+            const G = FD.jacobi.geodesic_calm.pts, m = G.filter(p => p[0] <= t).length; g.save(); g.setLineDash([10, 8]); wrapPoly(g, k => [G[k][1], G[k][2]], Math.max(0, m - 1), INK, 2.5, af); g.restore();
+            g.save(); g.globalAlpha = af; label(g, 'thick blue: the real motion', TX0 + 10, TY0 + 70, CALM, 20); label(g, 'dashed white: straight on the ruler, from the same start', TX0 + 10, TY0 + 104, INK, 20); g.restore(); }
+    }
+    // ---- the close-up around A and B
+    if (local > 0.01) { const al = a * local, tis = f >= ST.ruler[0] ? (inS(f, 'ruler') ? ramp('ruler', f, 5.5, 2) : 1) : 0; localFrame(g, al, tis);
+        g.save(); g.beginPath(); g.rect(LW.x0, LW.y0, LW.size, LW.size); g.clip();
+        if (inS(f, 'ab')) { const b = ramp('ab', f, 6, 1.5); poly(g, bentPath(0.25, 0).map(p => lwXY(p[0], p[1])), MUTED, 2.5, al * b, [8, 7]); poly(g, bentPath(-0.2, 0.15).map(p => lwXY(p[0], p[1])), MUTED, 2.5, al * b, [8, 7]); poly(g, bentPath(0.1, -0.25).map(p => lwXY(p[0], p[1])), MUTED, 2.5, al * b, [8, 7]); }
+        if (inS(f, 'bend')) { const e = bendNow(f); if (e[0] || e[1]) poly(g, bentPath(e[0], e[1]).map(p => lwXY(p[0], p[1])), KCOL, 4, al); }
+        poly(g, BP.map(p => lwXY(p[0], p[1])), CALM, 5, al); g.restore(); abMarks(g, al);
+        if (inS(f, 'step', 'geom')) { const A = lwXY(BP[0][0], BP[0][1]), sc = 6 * LW.size / (2 * LW.hw), b = inS(f, 'step') ? ramp('step', f, 1.5, 1.2) : 1; arrow(g, A[0], A[1], A[0] + DTH[0] * sc, A[1] - DTH[1] * sc, KCOL, 6, al * b);
+            g.save(); g.globalAlpha = al * b; label(g, 'the step dθ, drawn 6× longer', A[0] + DTH[0] * sc + 16, A[1] - DTH[1] * sc + 4, KCOL, 19); g.restore(); }
+        const pd = RA[3] * DTH[0] + RA[4] * DTH[1], cs = Math.cos(RA[1] - RA[2]), ell = Math.sqrt(PA * DTH[0] * DTH[0] + 2 * PC * cs * DTH[0] * DTH[1] + PB * DTH[1] * DTH[1]), VA = Vof(RA[1], RA[2]), wgt = Math.sqrt(2 * (E - VA));
+        if (inS(f, 'step')) calc(g, [[`dθ = (ω₁, ω₂)·0.01 s = (${fx(DTH[0], 4)}, ${fx(DTH[1], 4)}) rad`, INK, 27], [`p·dθ = p₁dθ₁ + p₂dθ₂`, INK, 28],
+            [`     = ${fx(RA[3], 3)}·${fx(DTH[0], 4)} + ${fx(RA[4], 3)}·${fx(DTH[1], 4)}`, INK2, 26], [`     = ${pd.toFixed(4)} J s`, KCOL, 34], ['momentum × distance: the action of the step', MUTED, 23]], f, 'step', al, 60, 706, 60, 3.0, 1.7);
+        if (inS(f, 'geom')) calc(g, [[`plain length  ℓ = √(dθᵀ M dθ) = ${ell.toFixed(4)}`, INK, 27], [`weight  w = √(2·(40 − V)) = √(2·(40 − ${VA.toFixed(2)})) = ${wgt.toFixed(3)}`, INK, 26],
+            [`w·ℓ = ${wgt.toFixed(3)} × ${ell.toFixed(4)} = ${(wgt * ell).toFixed(4)} J s`, KCOL, 34], [`p·dθ was ${pd.toFixed(4)} J s: the same`, VCOL, 28], ['why: ℓ = √(2T)·dt and w = √(2T), so w·ℓ = 2T·dt = p·dθ', MUTED, 23]], f, 'geom', al, 60, 706, 60, 2.0, 2.0);
+        if (inS(f, 'ruler')) calc(g, [['ds² = 2·(40 − V(θ)) · dθᵀ M(θ) dθ', CALM, 36], ['the ruler: weight × plain length, at every pose', INK2, 26], ['action of a path = its length on this ruler', INK, 30], ['(mathematicians call it the Jacobi metric)', MUTED, 24]], f, 'ruler', al * (1 - ramp('ruler', f, 9.5, 1.5)), 60, 716, 66, 1.2, 1.6);
+        if (inS(f, 'bend')) { const e = bendNow(f), B = FD.bend, Ln = e[0] ? Lat(B.L_th1, e[0]) : e[1] ? Lat(B.L_th2, e[1]) : B.L_real, x0 = 150, x1 = 874, y0 = 980, y1 = 740, Lmax = Math.max(...B.L_th1, ...B.L_th2);
+            const PX = ee => x0 + (x1 - x0) * (ee + 0.25) / 0.5, PY = L => y0 - (y0 - y1) * (L - B.L_real) / (Lmax - B.L_real) * 0.9;
+            box(g, x0 - 20, y1 - 30, x1 - x0 + 40, y0 - y1 + 50, al); poly(g, B.eps.map((ee, k) => [PX(ee), PY(B.L_th1[k])]), INK2, 2, al * ramp('bend', f, 2.5, 0.5)); poly(g, B.eps.map((ee, k) => [PX(ee), PY(B.L_th2[k])]), MUTED, 2, al * ramp('bend', f, 8.5, 0.5));
+            dot(g, [PX(e[0] || e[1]), PY(Ln)], 8, e[0] || e[1] ? KCOL : CALM, al, true); g.save(); g.globalAlpha = al; label(g, 'length on the ruler (J s) ↑   against the bend →', x0 - 8, y1 - 2, MUTED, 18);
+            label(g, `real path ${B.L_real.toFixed(3)}`, PX(0) - 100, y0 + 8, CALM, 19); g.restore(); }
+    }
+    // ---- three pictures of one ruler
+    if (inS(f, 'one')) { t = 6 * clamp((sec('one', f) - 2) / 12, 0, 1); const r = row('calm', t), c = Math.cos(r[1] - r[2]), Tn = E - r[C_.V], w = omega(r), bx = [28, 362, 696], by = 170, S = 300;
+        ['momenta  (p₁, p₂)', 'round momenta  (X, Y)', 'steps  (dθ₁, dθ₂)'].forEach((lab, i) => { box(g, bx[i], by, S, S, a); g.save(); g.globalAlpha = a; label(g, lab, bx[i] + 8, by - 14, INK, 20); g.restore(); });
+        const P1 = (p1, p2) => [bx[0] + S / 2 + p1 * S / 26, by + S / 2 - p2 * S / 26], P2 = (X, Y) => [bx[1] + S / 2 + X * S / 14, by + S / 2 - Y * S / 14], P3 = (d1, d2) => [bx[2] + S / 2 + d1 * 300, by + S / 2 - d2 * 300];
+        poly(g, ellipseP(c, 2 * Tn).map(p => P1(p[0], p[1])), CALM, 4, a); dot(g, P1(r[3], r[4]), 8, CALM, a, true);
+        const ci = [], rim = []; for (let k = 0; k <= 96; k++) { ci.push(P2(Math.sqrt(Tn) * Math.cos(k / 48 * PI), Math.sqrt(Tn) * Math.sin(k / 48 * PI))); rim.push(P2(Math.sqrt(E) * Math.cos(k / 48 * PI), Math.sqrt(E) * Math.sin(k / 48 * PI))); }
+        poly(g, rim, INK, 1.5, a * 0.6, [6, 6]); poly(g, ci, CALM, 4, a); dot(g, P2(r[7], r[8]), 8, CALM, a, true);
+        poly(g, tissotPts(r[1], r[2], 1).map(d => P3(d[0], d[1])), CALM, 4, a); dot(g, P3(w[0] / (2 * Tn), w[1] / (2 * Tn)), 8, CALM, a, true);
+        pendulum(g, r, 512, 560, 70, CALM, 8, a);
+        calc(g, [[`motion energy now:  40 − V = ${Tn.toFixed(2)} J`, KCOL, 32], ['momenta:  pᵀ M⁻¹ p = 2·(40 − V)', INK, 27], ['round:    X² + Y² = 40 − V', INK, 27], ['steps of ruler length 1:  2·(40 − V)·dθᵀ M dθ = 1', INK, 27]], f, 'one', a, 60, 800, 56, 2.0, 1.6); }
+    return t;
+}
+
+// ================================================================== ACT VI: neighbours, curvature, the swing
+function fanDraw(g, nm, tf, a) { const F = FD.fan[nm], n = clamp(Math.round(tf / F.every_s), 0, F.paths[0].length - 1); for (let j = 0; j < F.n; j++) wrapPoly(g, k => F.paths[j][k], n, j === 4 ? (nm === 'calm' ? CALM : WILD) : (nm === 'calm' ? '#c9f1ff' : '#f3cdd2'), j === 4 ? 2.6 : 1.3, a * (j === 4 ? 1 : 0.75));
+    if (n < F.paths[0].length - 1) for (let j = 0; j < F.n; j++) dot(g, torXY(F.paths[j][n][0], F.paths[j][n][1]), 4, nm === 'calm' ? CALM : WILD, a); }
+function strip(g, x0, y0, x1, y1, a, title) { box(g, x0, y0, x1 - x0, y1 - y0, a); g.save(); g.globalAlpha = a; label(g, title, x0 + 6, y0 + 28, INK, 18); g.restore(); }
+function curve(g, A, col, k, t, X, Y, lw, a, bx) { const n = clamp(Math.round(t / DT), 0, A.length - 1), pts = []; for (let j = 0; j <= n; j++) pts.push([X(A[j][0]), Y(A[j][k])]); g.save(); g.beginPath(); g.rect(...bx); g.clip(); poly(g, pts, col, lw, a); g.restore(); }
+function stiffStrip(g, nm, t, a, y0, y1, marks) {
+    const x0 = 90, x1 = 990, tmax = 3, X = tt => x0 + (x1 - x0) * tt / tmax, Y = v => (y0 + y1) / 2 - (y1 - y0) / 2 * v / 300, col = nm === 'calm' ? CALM : WILD;
+    strip(g, x0, y0, x1, y1, a, `${nm === 'calm' ? 'blue' : 'pink'} path: the spring in real time, K·(2T)², per s², first 3 s`); g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.18)'; g.lineWidth = 1;
+    for (const v of [-200, -100, 0, 100, 200]) { g.beginPath(); g.moveTo(x0, Y(v)); g.lineTo(x1, Y(v)); g.stroke(); label(g, `${v}`, 14, Y(v) + 7, MUTED, 16); } g.restore();
+    curve(g, SER[nm], col, C_.kt, t, X, Y, 3, a, [x0, y0, x1 - x0, y1 - y0]);
+    if (marks > 0.01) { const P = 1 / FD.kicks.calm.lower_rod_turn_rate; g.save(); g.globalAlpha = a * marks; g.strokeStyle = 'rgba(245,241,234,.5)'; g.setLineDash([6, 8]); for (let tt = P; tt <= tmax; tt += P) { g.beginPath(); g.moveTo(X(tt), y0 + 40); g.lineTo(X(tt), y1); g.stroke(); } g.restore(); }
+    return X;
+}
+function portrait(g, nm, t, a, cx, cy, half, lim, perTurnUpTo) {
+    const S = FD.swing[nm], jm = FD.swing.calm.Jp_abs_max, n = clamp(Math.round(t / DT), 0, S.series.length - 1), Pq = (J, Jp) => [cx + half * J / lim, cy - half * (Jp / jm) / lim], col = nm === 'calm' ? CALM : WILD;
+    box(g, cx - half, cy - half, 2 * half, 2 * half, a); g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.16)'; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - half, cy); g.lineTo(cx + half, cy); g.moveTo(cx, cy - half); g.lineTo(cx, cy + half); g.stroke();
+    label(g, 'gap J →', cx + half - 110, cy + 30, MUTED, 18); label(g, 'its rate of change ↑', cx + 8, cy - half + 28, MUTED, 18); g.restore();
+    g.save(); g.beginPath(); g.rect(cx - half, cy - half, 2 * half, 2 * half); g.clip(); const pts = []; for (let k = 0; k <= n; k++) pts.push(Pq(S.series[k][1], S.series[k][2])); poly(g, pts, col, 2.2, a * 0.8);
+    if (nm === 'calm') for (const p of S.per_turn) if (p[0] <= perTurnUpTo) dot(g, Pq(p[1], p[2]), 5, INK, a);
+    dot(g, Pq(S.series[n][1], S.series[n][2]), 8, col, a, true); dot(g, Pq(1, 0), 5, KCOL, a); g.restore();
+    g.save(); g.globalAlpha = a; label(g, 'start', Pq(1, 0)[0] + 10, Pq(1, 0)[1] - 10, KCOL, 18); g.restore(); return S.series[n];
+}
+function nbStage(g, f, a) {
+    let t = 0; if (a <= 0.01) return t;
+    if (inS(f, 'fanc', 'curv')) { const showK = inS(f, 'curv') ? ramp('curv', f, 0.8, 2.5) : 0; torusFrame(g, a, showK);
+        const tc = inS(f, 'fanc') ? 6 * clamp((sec('fanc', f) - 1.5) / 10, 0, 1) : 6, tw = inS(f, 'fanc') ? -1 : inS(f, 'fanw') ? 6 * clamp((sec('fanw', f) - 1.5) / 9, 0, 1) : 6; t = inS(f, 'fanw') ? tw : tc;
+        fanDraw(g, 'calm', tc, a * (inS(f, 'fanw') ? 0.45 : 1)); if (tw >= 0) fanDraw(g, 'wild', tw, a);
+        const s0 = FD.fan.calm.paths[4][0], q = torXY(s0[0], s0[1]); dot(g, q, 7, INK, a * (inS(f, 'fanc') ? 1 : 0.5));
+        if (inS(f, 'fanw')) { const w0 = FD.fan.wild.paths[4][0]; dot(g, torXY(w0[0], w0[1]), 7, INK, a); }
+        if (inS(f, 'curv')) { g.save(); g.globalAlpha = a * showK; label(g, 'blue ground: dome (K > 0)    red ground: saddle (K < 0)', TX0 + 10, TY0 + 70, INK, 20); g.restore(); } }
+    if (inS(f, 'swing')) { t = 60 * clamp((sec('swing', f) - 1.5) / 11, 0, 1); const x0 = 90, x1 = 990, y0 = 60, y1 = 500, X = tt => x0 + (x1 - x0) * tt / 60, KY = K => (y0 + y1) / 2 - (y1 - y0) / 2 * Math.asinh(K / 0.05) / Math.asinh(25 / 0.05);
+        strip(g, x0, y0, x1, y1, a, 'curvature K under the path, per (J s)²  (compressed scale)'); g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.18)'; g.lineWidth = 1;
+        for (const K of [-10, -1, -0.1, 0, 0.1, 1]) { g.beginPath(); g.moveTo(x0, KY(K)); g.lineTo(x1, KY(K)); g.stroke(); label(g, `${K}`, 14, KY(K) + 7, MUTED, 16); } label(g, `t = ${t.toFixed(1)} s`, x1 - 160, y1 - 12, MUTED, 18); g.restore();
+        curve(g, SER.wild, WILD, C_.K, t, X, KY, 1.6, a, [x0, y0, x1 - x0, y1 - y0]); curve(g, SER.calm, CALM, C_.K, t, X, KY, 3, a, [x0, y0, x1 - x0, y1 - y0]);
+        const b = a * ramp('swing', f, 2.5, 1.5), yb = 720, p1 = [], p2 = []; for (let k = 0; k <= 200; k++) { p1.push([120 + 4 * k, yb - 60 * Math.sin(k / 40)]); p2.push([120 + 4 * k, yb + 50 - 60 * Math.sin(k / 40) + 30 * Math.sin(k / 25)]); }
+        poly(g, p1, INK, 3, b); poly(g, p2, MUTED, 3, b); for (const k of [40, 100, 160]) { poly(g, [p1[k], p2[k]], ACC, 2, b); g.save(); g.globalAlpha = b; label(g, 'J', p1[k][0] + 8, (p1[k][1] + p2[k][1]) / 2 + 8, ACC, 20); g.restore(); }
+        g.save(); g.globalAlpha = b; label(g, 'sketch: two neighbouring paths; J is the gap across them', 90, 880, MUTED, 19); label(g, '″ means: twice the rate of change per unit of ruler length', 90, 920, MUTED, 19); g.restore(); }
+    if (inS(f, 'check')) { const x0 = 140, x1 = 940, y0 = 80, y1 = 880, M = 1.5, P2 = (x, y) => [x0 + (x1 - x0) * x / M, y1 - (y1 - y0) * y / M], o = FD.strobe, n = Math.round(o.lyapunov.length * ramp('check', f, 1.0, 6));
+        box(g, x0, y0, x1 - x0, y1 - y0, a); poly(g, [P2(0, 0), P2(M, M)], INK, 1.5, a * 0.5, [8, 8]); g.save(); g.globalAlpha = a;
+        for (const v of [0, 0.5, 1, 1.5]) { label(g, v.toFixed(1), P2(v, 0)[0] - 14, y1 + 32, MUTED, 18); label(g, v.toFixed(1), x0 - 64, P2(0, v)[1] + 7, MUTED, 18); }
+        for (let i = 0; i < n; i++) { const q = P2(o.lyapunov[i], o.lyapunov_jlc[i]); g.fillStyle = o.island[i] ? MUTED : SEA; g.beginPath(); g.arc(q[0], q[1], 5, 0, 7); g.fill(); }
+        label(g, 'rate at which real twins part (per second) →', x0 + 100, y1 + 64, INK, 20); label(g, '↑ growth rate of the swing (per second)', x0 + 10, y0 + 30, INK, 20); label(g, 'orange: sea motions;  grey: island motions, both rates near 0', x0 + 10, y0 + 64, MUTED, 18); g.restore(); }
+    if (inS(f, 'beat')) { t = 3 * clamp((sec('beat', f) - 1.5) / 11, 0, 1); const X = stiffStrip(g, 'calm', t, a, 60, 470, ramp('beat', f, 5, 1.5)); poly(g, [[X(t), 100], [X(t), 470]], INK, 1.5, a * 0.7);
+        box(g, 362, 540, 300, 330, a); pendulum(g, row('calm', t), 512, 620, 78, CALM, 8, a); g.save(); g.globalAlpha = a; label(g, `t = ${t.toFixed(2)} s   (slowed)`, 380, 852, MUTED, 18);
+        label(g, `dashed: each full turn of the lower rod, every ${(1 / FD.kicks.calm.lower_rod_turn_rate).toFixed(3)} s`, 90, 520, MUTED, 19); g.restore(); }
+    if (inS(f, 'portc')) { const s = sec('portc', f); t = s < 8.5 ? 6 * clamp((s - 1.5) / 6.5, 0, 1) : 6; const up = s < 8.5 ? t : lerp(6, 60, ramp('portc', f, 8.5, 5)); const cur = portrait(g, 'calm', t, a, 512, 470, 400, 1.25, up);
+        g.save(); g.globalAlpha = a; label(g, 'white dots: the swing once per turn of the lower rod', 112, 910, INK, 20); label(g, `shown: ${up < 6.01 ? `${t.toFixed(1)} s` : `${up.toFixed(0)} s`} of motion;  gap now ${fx(cur[1], 2)} × its start`, 112, 950, MUTED, 20); g.restore(); t = up; }
+    if (inS(f, 'portw')) { t = 8 * clamp((sec('portw', f) - 1.5) / 11, 0, 1); stiffStrip(g, 'wild', Math.min(3, t), a, 60, 400, 0); const cur = portrait(g, 'wild', t, a, 512, 720, 280, 1.25 * 4, -1);
+        g.save(); g.globalAlpha = a; label(g, `t = ${t.toFixed(1)} s:  gap ${Math.abs(cur[1]) >= 100 ? Math.abs(cur[1]).toFixed(0) : fx(cur[1], 1)} × its start`, 112, 440, WILD, 22); label(g, 'frame: ±5 × the start', 560, 1012, MUTED, 18); g.restore(); }
+    if (inS(f, 'end')) { torusFrame(g, a, 1); wrapPoly(g, serPath('wild'), NSER - 1, WILD, 1.4, a * 0.9); wrapPoly(g, serPath('calm'), NSER - 1, CALM, 3, a);
+        g.save(); g.globalAlpha = a; label(g, `blue: the swing only turns; largest gap in a minute ${NUM.calmJmax} × its start`, TX0 + 10, TY0 + 70, CALM, 19); label(g, `pink: thrown outward; twins part at ${NUM.wildRate} per second`, TX0 + 10, TY0 + 104, WILD, 19); g.restore(); }
+    return t;
+}
+
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); el.children[0].textContent = SC[k][2]; el.children[1].textContent = SC[k][3]; el.children[2].textContent = SC[k][4](); }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.setLineDash([]); g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    let t = 0;
+    if (f < ST.plane[1]) { const a = ramp('hang', f, 0.2, 1.2) * (1 - ramp('plane', f, 0, 0.9)); if (f < ST.plane[0] || a > 0.01) t = machine(g, Math.min(f, ST.plane[0] - 1), a); }
+    if (inS(f, 'plane', 'minute') || inS(f, 'round') && sec('round', f) < 1) { const tm = momStage(g, Math.min(f, ST.round[0] - 1), fade(f, 'plane', 'round')); if (f >= ST.plane[0] && f < ST.round[0]) t = tm; }
+    if (inS(f, 'round', 'dome') || inS(f, 'flash') && sec('flash', f) < 1) { const tr = roundStage(g, Math.min(f, ST.flash[0] - 1), fade(f, 'round', 'flash')); if (f < ST.flash[0]) t = tr; }
+    if (inS(f, 'flash', 'two') || inS(f, 'donut') && sec('donut', f) < 1) { const ts = strobeStage(g, Math.min(f, ST.donut[0] - 1), fade(f, 'flash', 'donut')); if (f < ST.donut[0]) t = ts; }
+    if (inS(f, 'donut') || inS(f, 'map') && sec('map', f) < 1) { const td = donutStage(g, Math.min(f, ST.map[0] - 1), fade(f, 'donut', 'map')); if (f < ST.map[0]) t = td; }
+    if (inS(f, 'map', 'one') || inS(f, 'fanc') && sec('fanc', f) < 1) { const tm = mapStage(g, Math.min(f, ST.fanc[0] - 1), fade(f, 'map', 'fanc')); if (f < ST.fanc[0]) t = tm; }
+    if (f >= ST.fanc[0]) {                                           // the last act cross-fades scene by scene where the picture changes
+        const cut = ['swing', 'check', 'beat', 'portc', 'portw', 'end']; let a = ramp('fanc', f, 0.5, 1.1);
+        for (const c of cut) { if (inS(f, c)) a = ramp(c, f, 0.5, 1.0); const k = SC.findIndex(s => s[0] === c), prev = SC[k - 1][0]; if (inS(f, prev)) a *= 1 - ramp(prev, f, dur(prev) - 0.5, 0.45); }
+        t = nbStage(g, f, a);
+    }
+    captions(f); readout(f, t);
+}
+function readout(f, t) {
+    let r = ''; const k = FD.kicks, rc = row('calm', t), rw = row('wild', t);
+    if (f < ST.angles[0]) r = `t = ${t.toFixed(2)} s   (true speed)\nrods: uniform, 1 kg, 1 m;  g = 9.8 m/s²`;
+    else if (f < ST.speeds[0]) r = `t = ${t.toFixed(2)} s, frozen\nθ₁ = ${fx(deg(wa(rc[1])), 1)}° = ${fx(wa(rc[1]), 3)} rad\nθ₂ = ${fx(deg(wa(rc[2])), 1)}° = ${fx(wa(rc[2]), 3)} rad`;
+    else if (f < ST.height[0]) { const w = omega(rc); r = `t = ${t.toFixed(2)} s, frozen\nω₁ = ${fx(w[0], 2)} rad/s   (upper rod)\nω₂ = ${fx(w[1], 2)} rad/s   (lower rod)`; }
+    else if (f < ST.motion[0]) r = `t = ${t.toFixed(2)} s, frozen\nV = height energy, in joules\nhighest possible: both rods up, 2·14.7 + 2·4.9 = ${(2 * U1 + 2 * U2).toFixed(1)} J`;
+    else if (f < ST.kept[0]) r = `t = ${t.toFixed(2)} s, frozen\nT = motion energy, in joules\nA: both rods turn about the pivot;  B: lower rod about the elbow`;
+    else if (f < ST.mom[0]) r = `t = ${t.toFixed(2)} s   (true speed)\nT + V = ${rc[C_.T].toFixed(2)} + ${rc[C_.V].toFixed(2)} = ${(rc[C_.T] + rc[C_.V]).toFixed(4)} J\nlargest drift over the whole minute: ${NUM.drift} J`;
+    else if (f < ST.plane[0]) r = `t = ${t.toFixed(2)} s, frozen\nmomentum: kg m²/s;  what p₁ + p₂ and p₂ are was checked\nsymbolically from the rods’ own velocities`;
+    else if (f < ST.allowed[0]) r = `t = ${t.toFixed(2)} s   (half speed)\np₁ = ${fx(rc[3], 3)},  p₂ = ${fx(rc[4], 3)} kg m²/s`;
+    else if (f < ST.kick[0]) r = `t = ${t.toFixed(2)} s, frozen\nin symbols: ½·pᵀ M⁻¹ p = 40 − V\nM = the masses A, B and the tie C cos(θ₁ − θ₂)`;
+    else if (f < ST.breathe[0]) r = `t = 0: rods straight, V = 0, T = 40 J\nblue kick: p = (${fx(k.calm.p[0], 3)}, ${fx(k.calm.p[1], 3)}) kg m²/s\npink kick: p = (${fx(k.wild.p[0], 3)}, ${fx(k.wild.p[1], 3)}) kg m²/s`;
+    else if (f < ST.minute[0]) r = `t = ${t.toFixed(2)} s;  size against the dashed: blue ${rc[C_.area].toFixed(2)}, pink ${rw[C_.area].toFixed(2)}\ntilt of the long axis: blue ${fx(rc[C_.tilt], 1)}°, pink ${fx(rw[C_.tilt], 1)}°  (at most 22.5°)\nsize ∝ (40 − V)·√det M;  tilt from the fold θ₁ − θ₂`;
+    else if (f < ST.round[0]) r = `t = ${t.toFixed(1)} s\nblue: ${rc[C_.T].toFixed(2)} + ${rc[C_.V].toFixed(2)} = ${(rc[C_.T] + rc[C_.V]).toFixed(4)} J\npink: ${rw[C_.T].toFixed(2)} + ${rw[C_.V].toFixed(2)} = ${(rw[C_.T] + rw[C_.V]).toFixed(4)} J`;
+    else if (f < ST.radius[0]) { const [x, y, z] = minvsqrt(Math.cos(rc[1] - rc[2])); r = `t = 2.00 s, frozen (rewound)\n(X, Y) = R·S·p,  S = (M⁻¹/2)^½ = [${(x / Math.SQRT2).toFixed(3)} ${fx(y / Math.SQRT2, 3)}; ${fx(y / Math.SQRT2, 3)} ${(z / Math.SQRT2).toFixed(3)}]\nblue: X² + Y² = ${(rc[7] * rc[7] + rc[8] * rc[8]).toFixed(2)} J = T;  R is a fixed turn`; }
+    else if (f < ST.lift[0]) r = `t = ${t.toFixed(2)} s\nblue: radius² = ${rc[C_.T].toFixed(2)} J = 40 − ${rc[C_.V].toFixed(2)}\npink: radius² = ${rw[C_.T].toFixed(2)} J = 40 − ${rw[C_.V].toFixed(2)}`;
+    else if (f < ST.dome[0]) r = `t = ${t.toFixed(2)} s;  Z = √V\nblue: ${rc[C_.T].toFixed(2)} + ${(rc[C_.Z] * rc[C_.Z]).toFixed(2)} = ${(rc[C_.T] + rc[C_.Z] * rc[C_.Z]).toFixed(3)} J\npink: ${rw[C_.T].toFixed(2)} + ${(rw[C_.Z] * rw[C_.Z]).toFixed(2)} = ${(rw[C_.T] + rw[C_.Z] * rw[C_.Z]).toFixed(3)} J`;
+    else if (f < ST.flash[0]) r = `t = ${t.toFixed(1)} s\n${t >= 60 ? `dome covered in the minute (288 equal patches):\nblue ${NUM.coverC} %,  pink ${NUM.coverW} %` : 'how much of the dome each covers:\nshown when the minute is complete'}`;
+    else if (f < ST.spray[0]) { const n = hitsCalm(f); r = `blue kick: ${n} ${n === 1 ? 'dot' : 'dots'}${t < 60 ? ` in ${t.toFixed(2)} s` : ` of ${NUM.calmHits} (600 s)`}\na dot = (θ₂, p₂) when θ₁ = 0 and ω₁ > 0\n${VIEW.z > 1.05 ? `view ×${VIEW.z.toFixed(1)}; grid every 0.05` : `dots on a curve: test value ${NUM.slopeC} (curve 1, area 0.5)`}`; }
+    else if (f < ST.many[0]) r = `pink kick: ${Math.round(FD.strobe.hits[1].length * ramp('spray', f, 1.0, 8))} dots of ${NUM.wildHits} (600 s)\nthe same test gives ${NUM.slopeW}: an area, not a curve`;
+    else if (f < ST.two[0]) r = `${FD.strobe.n_kicks} kicks + ${NUM.nStrobe} motions started on the strobe, 600 s each\nislands (blue): ${NUM.nReg} motions;  sea (orange): ${NUM.nSea}\nsea twins part at ${NUM.seaMin} to ${NUM.seaMax} per second`;
+    else if (f < ST.donut[0]) r = `top island: blue kick, lower rod ${NUM.calmTurns} turns in 60 s\nbottom island: lower rod ${NUM.botTurns} turns in 60 s\n(its ω₂ is never positive: always backwards)`;
+    else if (f < ST.map[0]) r = `blue: upper rod within ${k.calm.upper_rod_max_deg.toFixed(1)}°; one lower-rod turn per swing\na closed ring of dots: a second kept quantity beside energy\nthis doughnut is what held blue in its band on the dome`;
+    else if (f < ST.ab[0]) r = `t = ${t.toFixed(2)} s   (slowed)\nthe map wraps: θ₂ = π and θ₂ = −π are the same pose\nthe lower rod keeps turning, so the path leaves the top and re-enters`;
+    else if (f < ST.step[0]) r = `A: the pose at t = ${FD.bend.t0.toFixed(1)} s;  B: at t = ${FD.bend.t1.toFixed(1)} s\nblue: the pendulum’s path;  dashed: three other lines`;
+    else if (f < ST.geom[0]) r = `at A:  ω = (${fx(WA_[0], 2)}, ${fx(WA_[1], 2)}) rad/s\n       p = (${fx(RA[3], 3)}, ${fx(RA[4], 3)}) kg m²/s`;
+    else if (f < ST.ruler[0]) r = `at A:  V = ${Vof(RA[1], RA[2]).toFixed(2)} J,  T = 40 − V = ${(E - Vof(RA[1], RA[2])).toFixed(2)} J\nplain length: with M, the masses;  weight: from the pose only`;
+    else if (f < ST.tissot[0]) r = `the same ruler at every pose\nits units: joule seconds (J s)`;
+    else if (f < ST.bend[0]) { const lo = tissotAxes(PI / 12, PI / 12, RHO), hi = tissotAxes(PI / 12 + PI / 2, PI / 12 + PI / 3, RHO); r = `each ellipse: steps of ruler length ${RHO} J s\nlow pose: ${lo[0].toFixed(3)} by ${lo[1].toFixed(3)} rad\nhigher pose: ${hi[0].toFixed(3)} by ${hi[1].toFixed(3)} rad`; }
+    else if (f < ST.straight[0]) { const e = bendNow(f), B = FD.bend, L = e[0] ? Lat(B.L_th1, e[0]) : e[1] ? Lat(B.L_th2, e[1]) : B.L_real; r = `real path:  ${B.L_real.toFixed(3)} J s   (its action: ${B.L_action.toFixed(3)})\nbent path:  ${L.toFixed(3)} J s   (+${(L - B.L_real).toFixed(3)})\n${NUM.nBends} bends tried: none shorter`; }
+    else if (f < ST.one[0]) r = `t = ${t.toFixed(1)} s;  largest gap between the two lines: ${NUM.geoGap} rad\nthe clock comes back: dt = ds / (2·(40 − V))\nstraight always; shortest for short stretches`;
+    else if (f < ST.fanc[0]) r = `t = ${t.toFixed(2)} s   (slowed)\nthe dot on each curve: the blue kick now\nall three breathe together`;
+    else if (f < ST.fanw[0]) r = `t = ${t.toFixed(1)} s after the start of the nine\nribbon: within ${NUM.ribbon} rad of the middle path over 6 s\nthey drift along the ribbon, not across it`;
+    else if (f < ST.curv[0]) r = `t = ${t.toFixed(1)} s after the start of the nine\nsame start pose, same 40 J, aims ${NUM.fanDeg}° apart`;
+    else if (f < ST.swing[0]) r = `curvature K of the ruler: ${NUM.Kmin} to ${NUM.Kmax} per (J s)²\nsaddle on ${NUM.Kneg} % of the map\nblue path on saddles ${NUM.calmSad} % of its time, pink ${NUM.wildSad} %`;
+    else if (f < ST.check[0]) r = `t = ${t.toFixed(1)} s\nK > 0: the spring pulls the gap back\nK < 0: it pushes the gap away`;
+    else if (f < ST.beat[0]) r = `${NUM.nSea} sea motions: swing rate / twin rate, median ${NUM.ratio}\nin two dimensions the swing is the motion’s own\nspread, rewritten (Casetti, Pettini, Cohen 2000)`;
+    else if (f < ST.portc[0]) r = `blue spring: from ${NUM.ktMinC} to ${NUM.ktMaxC} per s²\n${NUM.rhyC} % of it at ${NUM.beat} beats per second and overtones\n= the lower rod’s turns per second`;
+    else if (f < ST.portw[0]) r = `turn per beat: ${NUM.turnDeg}°  (resonance needs 0° or 180°)\nlargest gap in the whole minute: ${NUM.calmJmax} × its start`;
+    else if (f < ST.end[0]) r = `pink spring: only ${NUM.rhyW} % in its four strongest beats\nswing over a minute: e^${NUM.strW};  real twins part at ${NUM.wildRate} /s`;
+    else r = `blue: beat ${NUM.beat} per s, turn ${NUM.turnDeg}°, gap at most ${NUM.calmJmax} ×\npink: no beat, twins part at ${NUM.wildRate} per second\ndata: Kaggle run fig-13-islands-film-data v3`;
+    if ($('read').textContent !== r) $('read').textContent = r;
+}
+
+// ------------------------------------------------------------------ numbers and checks
+let ORDER, CHK = [];
+function Kfd(t1, t2) {
+    const comp = (a, b) => { const w = 2 * (E - Vof(a, b)); return [w * PA, w * PC * Math.cos(a - b), w * PB]; }, h = 1e-3;
+    const d = (i, a, b, k) => (comp(a + (k === 0 ? h : 0), b + (k === 1 ? h : 0))[i] - comp(a - (k === 0 ? h : 0), b - (k === 1 ? h : 0))[i]) / (2 * h);
+    const dd = (i, a, b, k, l) => { const e = (s1, s2) => comp(a + (k === 0 ? s1 * h : 0) + (l === 0 ? s2 * h : 0), b + (k === 1 ? s1 * h : 0) + (l === 1 ? s2 * h : 0))[i]; return (e(1, 1) - e(1, -1) - e(-1, 1) + e(-1, -1)) / (4 * h * h); };
+    const [Ee, Fe, Ge] = comp(t1, t2), Eu = d(0, t1, t2, 0), Ev = d(0, t1, t2, 1), Fu = d(1, t1, t2, 0), Fv = d(1, t1, t2, 1), Gu = d(2, t1, t2, 0), Gv = d(2, t1, t2, 1), Evv = dd(0, t1, t2, 1, 1), Guu = dd(2, t1, t2, 0, 0), Fuv = dd(1, t1, t2, 0, 1);
+    const det3 = m => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+    const M1 = [[-Evv / 2 + Fuv - Guu / 2, Eu / 2, Fu - Ev / 2], [Fv - Gu / 2, Ee, Fe], [Gv / 2, Fe, Ge]], M2 = [[0, Ev / 2, Gu / 2], [Ev / 2, Ee, Fe], [Gu / 2, Fe, Ge]];
+    return (det3(M1) - det3(M2)) / (Ee * Ge - Fe * Fe) ** 2;
+}
+const med = a => { const s = [...a].sort((x, y) => x - y); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
+function prepare() {
+    const ph = FD.physics; PA = ph.A; PB = ph.B; PC = ph.C; U1 = ph.U1; U2 = ph.U2; E = ph.E; RM = ph.R;
+    SER = FD.series; NSER = Math.min(SER.calm.length, SER.wild.length); DT = SER.calm[1][0] - SER.calm[0][0];
+    for (let k = 1; k < NSER; k++) { const a = wa(SER.calm[k - 1][1]), b = wa(SER.calm[k][1]); if (a < 0 && b >= 0 && b - a < 1) CROSS.push(k); }
+    const o = FD.strobe, n = o.lyapunov.length, reg = [], sea = []; for (let i = 0; i < n; i++) (o.island[i] ? reg : sea).push(i); ORDER = [...sea, ...reg];
+    let t1m = 0, p1m = 0; for (const r of SER.calm) { t1m = Math.max(t1m, Math.abs(wa(r[1]))); p1m = Math.max(p1m, Math.abs(r[3])); } TA = 0.38 / t1m; TB = 0.38 / p1m;
+    // the stretch A → B and the step at A
+    BP = FD.bend.path; BU = FD.bend.u; LW.c1 = (Math.min(...BP.map(p => p[0])) + Math.max(...BP.map(p => p[0]))) / 2; LW.c2 = (Math.min(...BP.map(p => p[1])) + Math.max(...BP.map(p => p[1]))) / 2;
+    for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) LGRID.push([LW.c1 + i * 0.5, LW.c2 + j * 0.5]);
+    RA = SER.calm[Math.round(FD.bend.t0 / DT)]; WA_ = omega(RA); DTH = [WA_[0] * 0.01, WA_[1] * 0.01];
+    // the page's own recomputation of what the stored rows hold
+    let emax = 0, dres = 0, tres = 0, ares = 0, xyres = 0;
+    for (const nm of ['calm', 'wild']) for (const r of SER[nm]) { const T = Tof(r), V = Vof(r[1], r[2]), c = Math.cos(r[1] - r[2]), q = XYof(r); emax = Math.max(emax, Math.abs(T + V - E)); tres = Math.max(tres, Math.abs(T - r[6]) + Math.abs(V - r[5]));
+        dres = Math.max(dres, Math.abs(r[7] * r[7] + r[8] * r[8] - T)); xyres = Math.max(xyres, Math.hypot(q[0] - r[7], q[1] - r[8]));
+        ares = Math.max(ares, Math.abs((E - V) * Math.sqrt(PA * PB - PC * PC * c * c) / (E * Math.sqrt(PA * PB - PC * PC)) - r[10]) + Math.abs(0.5 * Math.atan2(2 * PC * c, PA - PB) * 180 / PI - r[11])); }
+    const herm = (a, b, w, i) => { const da = omega(a)[i] * DT, db = omega(b)[i] * DT, w2 = w * w, w3 = w2 * w, bi = a[1 + i] + wa(b[1 + i] - a[1 + i]); return (2 * w3 - 3 * w2 + 1) * a[1 + i] + (w3 - 2 * w2 + w) * da + (-2 * w3 + 3 * w2) * bi + (w3 - w2) * db; };
+    let gg = 0; for (const p of FD.jacobi.geodesic_calm.pts) { const k = Math.min(NSER - 2, Math.floor(p[0] / DT)), w = p[0] / DT - k, a = SER.calm[k], b = SER.calm[k + 1]; gg = Math.max(gg, Math.hypot(wa(p[1] - herm(a, b, w, 0)), wa(p[2] - herm(a, b, w, 1)))); }
+    let kr = 0; const G = FD.jacobi.K_grid_256, ng = G.length; for (let s = 0; s < 24; s++) { const i = (s * 37 + 5) % ng, j = (s * 91 + 11) % ng; kr = Math.max(kr, Math.abs(Kfd(-PI + i * 2 * PI / ng, -PI + j * 2 * PI / ng) - G[i][j]) / Math.max(Math.abs(G[i][j]), 1e-2)); }
+    const ratio = sea.map(i => o.lyapunov_jlc[i] / o.lyapunov[i]), xs = sea.map(i => o.lyapunov[i]), kc = FD.kicks.calm, kw = FD.kicks.wild, BI = FD.bottom_island, lastW = SER.wild[NSER - 1], B = FD.bend;
+    // the page's own length of the real stretch and of two bends, from the stored poses (midpoint rule, as the notebook)
+    const jlen = P => { let L = 0; for (let k = 1; k < P.length; k++) { const m1 = (P[k][0] + P[k - 1][0]) / 2, m2 = (P[k][1] + P[k - 1][1]) / 2, d1 = P[k][0] - P[k - 1][0], d2 = P[k][1] - P[k - 1][1]; L += Math.sqrt(2 * (E - Vof(m1, m2)) * (PA * d1 * d1 + 2 * PC * Math.cos(m1 - m2) * d1 * d2 + PB * d2 * d2)); } return L; };
+    const Lp = jlen(BP), Lb1 = jlen(bentPath(0.25, 0)), Lb2 = jlen(bentPath(0, -0.25));
+    const pd = RA[3] * DTH[0] + RA[4] * DTH[1], csA = Math.cos(RA[1] - RA[2]), wl = Math.sqrt(2 * (E - Vof(RA[1], RA[2]))) * Math.sqrt(PA * DTH[0] * DTH[0] + 2 * PC * csA * DTH[0] * DTH[1] + PB * DTH[1] * DTH[1]);
+    const grow = FD.swing.wild.J_abs_max;
+    NUM = { upDev: o.calm_upright_dev_deg.toFixed(1), nStrobe: n - o.n_kicks, nReg: reg.length, nSea: sea.length, calmHits: o.hits[0].length, wildHits: o.hits[1].length,
+        seaMin: Math.min(...xs).toFixed(2), seaMax: Math.max(...xs).toFixed(2), slopeC: o.slope_calm.toFixed(2), slopeW: o.slope_wild.toFixed(2), calmTurns: kc.lower_rod_turns.toFixed(1), botTurns: fx(BI.lower_rod_turns_60s, 1),
+        drift: emax.toExponential(1), coverC: (100 * kc.dome_cover_60s).toFixed(1), coverW: (100 * kw.dome_cover_60s).toFixed(1), geoGap: gg.toExponential(1),
+        Kmin: fx(FD.jacobi.K_min, 1), Kmax: FD.jacobi.K_max.toFixed(2), Kneg: (100 * FD.jacobi.K_saddle_share).toFixed(0), calmSad: (100 * kc.K_saddle_share).toFixed(0), wildSad: (100 * kw.K_saddle_share).toFixed(0),
+        ratio: med(ratio).toFixed(3), ktMinC: fx(kc.stiffness_min, 0), ktMaxC: kc.stiffness_max.toFixed(0), rhyC: (100 * kc.rhythm_share).toFixed(0), rhyW: (100 * kw.rhythm_share).toFixed(0), beat: kc.rhythm_lines_hz[0].toFixed(2),
+        strW: kw.swing_ln_stretch_1_59s.toFixed(0), wildRate: (lastW[15] / lastW[0]).toFixed(2), fanDeg: (FD.fan.calm.step_rad * 180 / PI).toFixed(1), ribbon: FD.fan.calm.ribbon_rad.toFixed(2),
+        turnDeg: FD.swing.calm.turn_angle_deg[0].toFixed(0), calmJmax: FD.swing.calm.J_abs_max.toFixed(2), wildGrow: grow >= 1000 ? 'a thousandfold' : `${Math.round(grow)}-fold`, nBends: (B.eps.length - 1) * 2 + B.random_bends };
+    const add = (name, pass, value) => CHK.push({ name, pass: !!pass, value: String(value) });
+    add('stored notebook: every check passed', Object.values(FD.checks).every(c => c.ok), `${Object.values(FD.checks).filter(c => c.ok).length} / ${Object.keys(FD.checks).length}`);
+    add('scenes 4–7: the page’s own V, T and p formulas give the stored V and T on every row (6-decimal rounding gap, J)', tres < 1e-4 && emax < 2e-4, `${tres.toExponential(1)}, energy ${emax.toExponential(1)}`);
+    add('scene 11: stored ellipse size and tilt equal the page’s formulas; blue grows beyond the dashed; tilt at most 22.5°', ares < 1e-4 && kc.area_max > 1 && Math.max(Math.abs(kc.tilt_min), Math.abs(kw.tilt_max)) <= 22.5 + 1e-9, `${ares.toExponential(1)}, blue size ${kc.area_min.toFixed(3)}–${kc.area_max.toFixed(3)}`);
+    add('scene 13: the page’s own round map R·S·p gives the stored X, Y; X² + Y² = T', xyres < 1e-4 && dres < 1e-4, `${xyres.toExponential(1)}, ${dres.toExponential(1)}`);
+    add('scene 16: blue covers little of the dome, pink most', kc.dome_cover_60s < 0.1 && kw.dome_cover_60s > 0.5, `${NUM.coverC} %, ${NUM.coverW} %`);
+    add('scenes 18–19: blue dots on a curve, pink dots an area; lower rod within 5° of upright', o.slope_calm > 0.85 && o.slope_wild < 0.65 && o.calm_upright_dev_deg < 5, `${o.slope_calm.toFixed(3)}, ${o.slope_wild.toFixed(3)}, ${NUM.upDev}°`);
+    add('scenes 20–21: 2 kicks + 288 strobe starts; bottom island spins backwards, top forwards', o.n_kicks === 2 && n === 290 && BI.lower_rod_turns_60s < -10 && BI.w2_positive_share === 0 && kc.lower_rod_turns > 10, `${NUM.botTurns}, ${NUM.calmTurns}`);
+    add('scenes 25–26: the step’s action p·dθ equals weight × plain length (relative difference; the stored row keeps 40 J to 1.4e-6)', Math.abs(pd - wl) / pd < 2e-6, (Math.abs(pd - wl) / pd).toExponential(1));
+    add('scene 29: the page’s own length of the real stretch equals the stored one, and its two bends are longer', Math.abs(Lp - B.L_real) / B.L_real < 2e-3 && Lb1 > Lp && Lb2 > Lp, `${Lp.toFixed(3)} vs ${B.L_real.toFixed(3)}; bends ${Lb1.toFixed(3)}, ${Lb2.toFixed(3)}`);
+    add('scene 29: no stored bend is shorter than the real path; length = action within 0.2 %', Math.min(...B.L_th1, ...B.L_th2) >= B.L_real - 1e-9 && B.random_smallest_excess > 0 && Math.abs(B.L_real - B.L_action) / B.L_action < 2e-3, `min excess ${B.random_smallest_excess.toExponential(1)} J s`);
+    add('scene 30: the straight line of the ruler retraces the stored motion (page recomputes the gap, rad)', gg < 1e-3, gg.toExponential(2));
+    add('scene 32: the nine blue neighbours stay in a ribbon; scene 33: the pink ones scatter', FD.fan.calm.ribbon_rad < 0.3 && FD.fan.wild.gap_at_s['6'] > 3, `${NUM.ribbon} rad; pink gap ${FD.fan.wild.gap_at_s['6'].toFixed(0)} rad`);
+    add('scene 34: stored curvature equals the page’s own finite-difference curvature (24 poses, relative)', kr < 1e-3, kr.toExponential(2));
+    add('scene 36: swing rate / twin rate within 0.03 of 1 over the sea motions', Math.abs(med(ratio) - 1) < 0.03, med(ratio).toFixed(4));
+    add('scenes 37–38: blue spring regular, swing bounded (|trace| < 2), gap never above 2 × its start in the minute', kc.rhythm_share > 0.9 && kc.floquet_traces.every(x => Math.abs(x) < 2) && FD.swing.calm.J_abs_max < 2, `${NUM.rhyC} %, turn ${NUM.turnDeg}°, ${NUM.calmJmax} ×`);
+    add('scene 39: pink spring irregular; its gap grows at least a thousandfold in 8 s', kw.rhythm_share < 0.5 && grow >= 1000, `${NUM.rhyW} %, ${grow.toExponential(2)}`);
+    add('the doughnut tube stays inside the ring', TA * t1m < 0.99, (TA * t1m).toFixed(2));
+    SC.forEach(sc => { const words = sc[4]().split(/\s+/).length; add(`scene ${sc[0]}: at most 28 words, and time to read them (${words} words)`, words <= 28 && sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+}
+const checks = () => CHK;
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    FD = await (await fetch('islands_combined.json')).json();
+    prepare(); makeKimg();
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>
