@@ -35,7 +35,7 @@ we need to know when they get unstable.
 - `tree-flipped.png`: the flipped tree, 0–19 200 J.
 - `long-watch.png`: the long watches (section 4), redrawn by `tools/fig13/tree_edges/plot_long.py`.
 
-## 4. Long watches (filled in when the run ends)
+## 4. Long watches (stopped unfinished)
 Planned: whole rings (2048 kick angles) at 600, 200, 80 and 2400 J, every start watched to 10 000 s (10.4 x r1), twin 1e-4 rad,
 gap 0.1 absolute (as r1), step 0.4167 ms (half r1), state saved every 500 s. Stopped by Numa after repeated deaths of the job.
 
