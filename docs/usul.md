@@ -26,8 +26,6 @@ can hold up to 20 000 files of at most 25 MiB each on the free plan
 29 October 2026, after this branch removed six unused figures (`npm run build && find dist -type f | wc -l`). Numa's decision, 20 October 2026: stay on the
 free plan; dynamic features (for example a shared live counter) are for later and would need server code (Workers, D1).
 
-Protection against floods and runaway cost (rate limit on `/r2/` and `/rel/`, spending limit): see [security.md](security.md).
-
 ## The run store (R2, since 14 November 2026)
 
 Fig. 15's second generation holds about 3700 run files, several GB: too much for the repository (and for the 25 MiB-per-file,

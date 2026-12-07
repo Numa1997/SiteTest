@@ -11,11 +11,6 @@
   // an asset, served as before.
   "main": "worker/r2.js",
   "r2_buckets": [{ "binding": "RUNS", "bucket_name": "phyein-usul-runs" }],
-  // Flood guard (7 December 2026, docs/security.md): at most 1200 requests a minute from one visitor address to /r2/ and /rel/, the
-  // only paths that run this script and read R2. The heaviest real use measured is 112 a minute (a reader jumping both sliders of
-  // resonant-tunnelling every 250 ms); 1200 leaves room for a classroom behind one address. Counts are per Cloudflare location and
-  // approximate. A refused request costs one Worker request and no R2 read.
-  "ratelimits": [{ "name": "FLOOD", "namespace_id": "1001", "simple": { "limit": 1200, "period": 60 } }],
   "workers_dev": true,
   "routes": [
     { "pattern": "phyeinusul.com", "custom_domain": true },
