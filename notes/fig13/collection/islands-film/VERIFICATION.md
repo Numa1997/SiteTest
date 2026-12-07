@@ -49,7 +49,8 @@ Command: `python3 notes/fig13/collection/islands-film/checks/p01_swing.py tools/
 
 ## 6. "calm: twins never part" (islands scene 13 label, `islands.html:265`) — Refuted for the minute shown, but "never" is too strong
 
-- Calm twins' gap over 0–60 s (stored ln_twin): 1.2, 2.3, 1.6, 3.0, 1.3, 1.5 times the start at t = 1, 5, 10, 20, 40, 60 s; no trend
+- Calm twins' gap over 0–60 s (stored ln_twin): 1.2, 2.3, 1.6, 3.0, 1.3, 1.5 times the start at t = 1, 5, 10, 20, 40, 60 s; the largest over every
+  stored row is 4.7 times (ln 1.54, `kaggle_islands_film_data.py` twin_ln_max; corrected 7 Dec: six sampled times had shown only 3.0); no trend
   (slope 0.0002 /s). Over 600 s the stored rate 0.010 /s means about 400 times the start (still 4e-6 rad from 1e-8). Say "stay together".
 
 ## 7. Units and the growth strip (islands scene 10) — Confirmed wrong

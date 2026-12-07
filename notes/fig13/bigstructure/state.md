@@ -248,6 +248,12 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
   meaning of p₁+p₂ and p₂, curvature re-derived by Brioschi, Floquet, bottom island spins backwards −2.66 turns/s); smoke 31/31;
   Kaggle `fig-13-islands-film-data` v1 submitted 15:40 UTC.
 
+- 7 Dec 17:30 Berlin: film data stored (`runs/r2/islands-film-data.json`, Kaggle `fig-13-islands-film-data` v2, 31/31, identical to the smoke run;
+  v1 failed: the site answers Python's default user agent with 403). Film page `tools/fig13/gift/islands-combined.html` ("One pendulum, one ruler",
+  23 scenes, 365 s) built from it; headless: all checks pass, no script errors; contact sheets looked at, fixed: readout overflows (scenes 13, 21),
+  label overlap (17), faint glass (14), scene-12 insets moved off the islands, the geodesic check unwraps wrapped angles. Render
+  `fig-13-films-combined` v1 submitted on Kaggle CPU. Correction recorded: calm twins' largest gap over the minute is 4.7×, not 3.0×.
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1): NOT RUNNING. 15:38 UTC check: session status {}, log empty, GPU time_reserved 0 s (quota 39 740 of
   108 000 s used, refresh 12 Dec), so it never started. Not resubmitted: asked Numa (GPU hours). No further timed check scheduled.
