@@ -50,6 +50,13 @@ Three tasks from the mother session "Fig. 13 fractal time", one at a time, each 
 - 7 Dec: storyboard v2 written (`combined-storyboard.md`): 40 scenes, about 6 min 20 s, three films (watch, strobe, wall) + new scenes;
   numbers marked ⟨f⟩ wait for the full tails. Still to audit before building: the strobe film's 24 orbits and probes (S5-S7).
 
+- 7 Dec ~17:30 Berlin: combined film page built: `tools/fig13/gift/fractal-watch-wall.html` (three films in iframes, own captions,
+  overlays for scenes 7, 9, 29, 34-36; 41 scenes, 382 s). Data of scenes 34-36 computed on Kaggle CPU (`fig-13-film-combined-data`),
+  stored (`notes/fig13/runs/r2/film-combined-data.json`): 22 of 2,414 black regions cross the middle line and hold 57 % of the black.
+  Draft stills rendering on Kaggle CPU: `numakoudsie/fig-13-film-combined` v1 (launcher `tools/fig13/kaggle_combined_launch.py ... draft`).
+  After the full tails: merge job (sets combined/data.json eye_full_watch; regenerates watch/strobe/wall data on merged arrays), then the
+  final render. The privacy hook refuses a command that holds the git email next to a curl: keep commits and web calls in separate calls.
+
 ## Left to do
 - A: rewrite the storyboard from the audit (v2), show Numa; read a source on reversible maps (Roberts and Quispel 1992 or Lamb and Roberts 1998); build
   `tools/fig13/gift/fractal-watch-wall.html`; check; contact sheet; render on Kaggle CPU; MP4 to R2; index in `notes/fig13/runs/r2/`.
