@@ -82,6 +82,11 @@ Three tasks from the mother session "Fig. 13 fractal time", one at a time, each 
   notes/fig13/collection/films/draft4-contact-sheet.jpg). Reminder trig_011pyDedK82vSqzuYHejFWzY at 22:25 Berlin: collect r200, merge eye +
   rings, refresh, FINAL render (fig-13-film-combined-final), store MP4, send to Numa.
 
+- 7 Dec 21:51: the mother says the daughter session (session_01DGmqiqQw4gA9VCdrUa4Zv5) will revise fractal-strobe, fractal-sheet,
+  fractal-shapes, the sweep films and fractal-time; fractal-watch and fractal-wall stay mine. I told the daughter what my combined film needs
+  from fractal-strobe.html (scene keys, leaf geometry, globals, strobe/ data) and asked it to keep them or tell me first (or keep a v1 copy).
+  Before the final render: check git log of tools/fig13/gift/fractal-strobe.html for changes since 43e13e4.
+
 ## Left to do
 - A: rewrite the storyboard from the audit (v2), show Numa; read a source on reversible maps (Roberts and Quispel 1992 or Lamb and Roberts 1998); build
   `tools/fig13/gift/fractal-watch-wall.html`; check; contact sheet; render on Kaggle CPU; MP4 to R2; index in `notes/fig13/runs/r2/`.
