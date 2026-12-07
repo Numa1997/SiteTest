@@ -1,7 +1,8 @@
 # Why "One pendulum, one ruler" failed (7 December 2026, after Numa's verdict)
 
 Measured against the film skill's own rules (`.claude/skills/explainer-film/references/storyboard.md`) and the model "Why the map is an eye":
-- **Length and load.** The rule: 12 to 16 scenes, 90 to 130 s. Mine: 23 scenes, 365 s, three films' worth of ideas in one.
+- **Load per scene, not length.** (Numa, 7 Dec: the number of scenes and the length do not matter; understanding does. The skill is
+  updated.) My scenes each carried several new ideas at once; the fix is more scenes, each with one step, not fewer.
 - **One new thing per scene, broken.** Scene 2 put eight lines of algebra on screen at once; scene 15 six. Algebra was shown as static text,
   not computed on the object with its numbers changing (the eye film changes its matrix number by number while the picture moves).
 - **Captions too long.** The rule: at most 28 words. Mine: 40 (scene 2), 34 (scene 9), 33 (scene 14), and symbols the film had not shown.

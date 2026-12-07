@@ -46,7 +46,8 @@ Write the sentence so it is true of what is on screen at that moment. Say the ca
 | The way back | 8 |
 
 Check each scene: seconds must be at least 0.24 times the words of the sentence plus 1.5, and at least 1.5 s longer than its
-longest motion, so the picture rests before the caption leaves. A film of 12 to 16 scenes runs 90 to 130 seconds.
+longest motion, so the picture rests before the caption leaves. There is no limit on scenes or length (Numa, 7 December 2026): add as many
+scenes as understanding needs. The test is whether the viewer understands every scene, not how long the film is.
 
 ## The readout
 

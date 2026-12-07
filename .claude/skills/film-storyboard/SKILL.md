@@ -67,7 +67,8 @@ nothing for a hair to decide" teaches; "this is the regular region" does not.
 | The way back | 8 |
 
 A scene lasts at least 0.24 s per word of its sentence plus 1.5 s, and its longest motion ends at least 1.5 s before it does.
-12 to 16 scenes make 90 to 130 seconds, which is about what a viewer gives.
+There is no limit on the number of scenes or the length (Numa, 7 December 2026). The only test is whether the viewer understands every
+scene: add as many scenes as the idea needs, each one new thing, each derived from the one before.
 
 ## The readout
 
