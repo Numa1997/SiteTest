@@ -82,3 +82,10 @@ Step 2h*sqrt(600/E), watch = same turns as 958 s at 600 J (678 / 479 / 339 s), m
 - Share vs watch fraction 0.5 -> 1.0: 3.76->4.39 %, 1.86->2.20 %, 1.03->1.32 %, 0.59->0.68 %: still rising at every E.
 - Step: drift at scaled 2h reaches 1.5 % (max), median 0.1 %. Half step at 4800 J: drift max 0.048 %; parted 13 vs 14, 11 in common,
   3 starts change verdict (edge of trunk). Final numbers need the half step.
+
+## Numa's aim (7 Dec, ~17:40) - REMEMBER
+Black = stable (calm), red/colour = chaotic. The research aims at the stable region: always find the path between chaotic and stable
+regions, and stay in the stable one. Question: how fast does black eat red as E grows; do stable regions keep growing?
+Answer given (from the table above): chaotic share s = c/E, c = 176 parted / (2048 * 15/4800 J^-1) = 27.5 +- 2.1 J = 0.70 eps * E
+(eps = 39.2 J / E). Ring area in (X, Y) between E and E+dE is pi dE, so chaotic AREA up to E grows like pi c ln E (never stops, slowly);
+stable area grows like pi E. Trunk width: in angle ~ 1/E, in momentum (arc sqrt E * dphi) ~ 1/sqrt E.
