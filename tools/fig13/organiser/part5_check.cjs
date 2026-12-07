@@ -1,7 +1,7 @@
 // Part V of the Fig. 13 note in headless Chromium (organiser thread, 7 December 2026).
 // Usage: node tools/fig13/organiser/part5_check.cjs <url> <width> <shot-dir>
 // The note is typeset only once it comes near the viewport, so the check scrolls to it and waits for KaTeX first.
-// Checks: no page errors; every Part V equation typeset by KaTeX with no error and no raw \( left; equation tags 70 to 87 present once;
+// Checks: no page errors; every Part V equation typeset by KaTeX with no error and no raw \( left; equation tags 70 to 90 present once;
 // both contents lists lead to existing ids; the two film figures carry their R2 sources; the chip of film 14 opens the panel with
 // part 14, whose page reports ready; no horizontal overflow. Screenshots of each Part V section.
 const { chromium } = require('playwright');
@@ -35,6 +35,6 @@ const { chromium } = require('playwright');
   console.log('film 14 part page:', fr ? fr.url().replace(/^.*fig13\//, '') : 'not loaded', JSON.stringify(st));
   await p.locator('#films').screenshot({ path: `${dir}/${w}-films.png` });
   console.log('errors', errors.length, errors.slice(0, 3));
-  const ok = !errors.length && r.sections === 14 && !r.raw.length && !r.kerr && r.tags5.length === 18 && new Set(r.tags5).size === 18 && !r.dead.length && r.vids.length === 2 && r.overflow <= 0 && r.list14 && st && st.ready;
+  const ok = !errors.length && r.sections === 15 && !r.raw.length && !r.kerr && r.tags5.length === 21 && new Set(r.tags5).size === 21 && !r.dead.length && r.vids.length === 2 && r.overflow <= 0 && r.list14 && st && st.ready;
   console.log(ok ? 'ALL PASS' : 'FAIL'); await b.close(); process.exit(ok ? 0 : 1);
 })();
