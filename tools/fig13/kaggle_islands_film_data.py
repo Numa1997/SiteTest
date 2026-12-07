@@ -23,7 +23,8 @@ CHK = {}
 def log(m): print(f'[{time.time() - T0:7.1f} s] {m}', flush=True)
 def check(name, ok, value): CHK[name] = dict(ok=bool(ok), value=value); log(f'{"PASS" if ok else "FAIL"} {name}: {value}')
 
-raw = open(SRC, 'rb').read() if SRC else urllib.request.urlopen(URL, timeout=120).read()
+# the site refuses Python's default user agent (HTTP 403, 7 Dec 2026), so send one as kaggle_film_render.py does
+raw = open(SRC, 'rb').read() if SRC else urllib.request.urlopen(urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0 (fig13 film data)'}), timeout=300).read()
 check('source_sha256', hashlib.sha256(raw).hexdigest().startswith(SHA), hashlib.sha256(raw).hexdigest()[:16])
 D = json.loads(raw)
 
