@@ -43,6 +43,10 @@ Three tasks from the mother session "Fig. 13 fractal time", one at a time, each 
   recount every share, update films and audit. Rest of the run card (rings600, z1, z2, t2) after the quota refresh on 12 Dec.
 - No more local physics computation (Numa, 7 Dec): the audit's local recomputations stay as they are; everything new runs on Kaggle.
 
+- 7 Dec 16:21 Berlin: reminder set for 19:15 Berlin (trigger trig_01CNu92wFpZAczibLEAjtC4Q): collect eye runs, store, launch r200.
+  Numa: keep working on the film meanwhile; never wait idle on a computation (now in CLAUDE.md). Film numbers that depend on the full
+  tails are placeholders until the runs land.
+
 ## Left to do
 - A: rewrite the storyboard from the audit (v2), show Numa; read a source on reversible maps (Roberts and Quispel 1992 or Lamb and Roberts 1998); build
   `tools/fig13/gift/fractal-watch-wall.html`; check; contact sheet; render on Kaggle CPU; MP4 to R2; index in `notes/fig13/runs/r2/`.

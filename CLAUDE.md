@@ -26,6 +26,10 @@ Project facts (layout, where the site runs, boundaries) are in AGENTS.md.
 - Measure numbers instead of estimating them. Example: the Fig. 1 field grid is 360 × 162 = 58 320 points on a
   1280–1600 px wide screen, 360 × 360 at 880 px; measured in headless Chromium, not guessed.
 
+## Never wait idle on a computation (Numa, 7 December 2026)
+- When work is blocked on a computation (a Kaggle run, a queue, a download), assume the run will come out right and carry on with every part
+  of the work that does not depend on it. Set a reminder to collect the result, and queue what can be queued. Fill in the numbers when they arrive.
+
 ## Build when the request is clear
 - "Display the data in a table" is a build request. Build it, test it in a real browser, show screenshots,
   commit. Do not answer a clear build request with option lists, theory or questions.
