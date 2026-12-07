@@ -83,6 +83,22 @@ VERSIONS = {
         dict(kind='check'),
         dict(kind='rings', exp='W1', name='trunkedge', E0=100.0 + 50.0 / 1080, dE=50.0 / 540, nE=540, nphi=960, phi_deg=[64.5, 67.5], watch_units=300.0,
              tail_units=3000.0, tail_R=8, tail_all=True, step_mult=2, thresholds=[0.01, 0.1], checkpoints=[10, 30, 100, 300], tail_checkpoints=[1000])]),
+    # f*: the full tails (7 December 2026, Numa: "redo all computations on Kaggle"). Runs t1 and r1 followed to 3000 units only the starts
+    # within 8 grid points of a parted start; every other start not parted at 300 units was never watched past 300 units but was shown black.
+    # These jobs follow exactly those starts (the mask, built by tools/fig13/kaggle_tails_launch.py from the stored arrays) from the start
+    # again to 3000 units, with the same physics, step and thresholds as t1 and r1. Run card: notes/fig13/collection/films/runcard-full-tails.md.
+    'f-eye1': dict(note='f-eye1: the eye, first half (by flat index) of the starts not parted at 300 units that t1 did not follow, to 3000 units', jobs=[
+        dict(kind='check'),
+        dict(kind='mask', exp='F1', name='eye4k_fulltail_a', centre=[0.0, 0.0], width=28.8, px=[3840, 2160], watch_units=3000.0, step_mult=2,
+             thresholds=[0.01, 0.1], checkpoints=[300, 1000])]),
+    'f-eye2': dict(note='f-eye2: the eye, second half (by flat index) of the starts not parted at 300 units that t1 did not follow, to 3000 units', jobs=[
+        dict(kind='check'),
+        dict(kind='mask', exp='F1', name='eye4k_fulltail_b', centre=[0.0, 0.0], width=28.8, px=[3840, 2160], watch_units=3000.0, step_mult=2,
+             thresholds=[0.01, 0.1], checkpoints=[300, 1000])]),
+    'f-r200': dict(note='f-r200: the rings 0-200 J of r1, the starts not parted at 300 units that r1 pass B did not follow, to 3000 units', jobs=[
+        dict(kind='check'),
+        dict(kind='ringsmask', exp='F2', name='rings200_fulltail', E0=0.0, dE=0.1, nE=2001, nphi=2048, watch_units=3000.0, step_mult=2,
+             thresholds=[0.01, 0.1], checkpoints=[300, 1000])]),
     't1': dict(note='t1: the eye, watched to 3000 units, only the kicks of v4 not parted at 300 units with a parted kick within 8 pixels', jobs=[
         dict(kind='check'),
         dict(kind='mask', exp='E1', name='eye4k_tail3000', centre=[0.0, 0.0], width=28.8, px=[3840, 2160], watch_units=3000.0, step_mult=2,
@@ -367,6 +383,27 @@ def tail_select(parted, R, periodic=True):
         for dj in range(-R, R + 1): near |= pad[R + di:R + di + nE, R + dj:R + dj + nphi]
     return (~parted) & near
 
+def job_ringsmask(job):
+    """Only the ring starts where MASK is true (flat index i * nphi + j), from the start to watch_units. Same files as a mask job."""
+    name = f"F_{job['exp']}_{job['name']}"; thr = job['thresholds']; nE, nphi = job['nE'], job['nphi']
+    E, phi, P1, P2, rel = ring_kicks(job['E0'], job['dE'], nE, nphi, job.get('phi_deg'))
+    if rel > 1e-12: raise SystemExit(f'{name}: K(p) differs from E by {rel:.3e} (relative): stopping')
+    mask = np.unpackbits(np.frombuffer(zlib.decompress(base64.b64decode(MASKS[job.get('mask', 'tail')])), np.uint8))[:nE * nphi].astype(bool)
+    sel = np.flatnonzero(mask); h, nstep, cu, cps = plan(job); worst = sel.size * 2 * nstep / SPEED[0]
+    if (time.time() - T0) + 0.5 * worst > RUN['budget_s']: log(f'{name} skipped: half its worst case would pass the time budget'); return
+    log(f"{name}: {sel.size} of {nE} x {nphi} ring starts, watch {job['watch_units']:g} units = {nstep} steps of {h:.6e} s, worst case {worst / 60:.1f} min")
+    start = now(); t = time.time(); TS, GM, w = gpu_run(P1[sel], P2[sel], nstep, h, thr, cps, name); secs = time.time() - t
+    np.save(os.path.join(OUT, name + '_index.npy'), sel.astype(np.int32)); np.save(os.path.join(OUT, name + '_tsteps.npy'), TS); np.save(os.path.join(OUT, name + '_gapmax.npy'), GM)
+    tl = TS[:, -1]; ok = tl >= 0
+    meta = dict(files=[name + s for s in ('_index.npy', '_tsteps.npy', '_gapmax.npy')], experiment=job['exp'], window=job['name'], kind='rings mask',
+                E0_J=job['E0'], dE_J=job['dE'], nE=nE, nphi=nphi, K_equals_E_relative=rel, index='flat index i * nphi + j of each computed start',
+                kicks=int(sel.size), physics=PHYS, step_s=h, watch_units=job['watch_units'], watch_steps=nstep, watch_s=nstep * h, thresholds=thr,
+                checkpoints_units=cu, checkpoints_steps=cps, tsteps='int32 (n, K), -1 = not within the watch', gapmax='float32 (n, C)',
+                notebook=RUN.get('notebook', ''), note=RUN['note'], start_berlin=start, end_berlin=now(), run_s=secs, worst_case_s=worst,
+                pendulum_steps=int(w), not_parted_share=float((~ok).mean()),
+                parted_within_units={f'{u:g}': float(((tl >= 0) & (tl <= c)).mean()) for u, c in zip(cu, cps)})
+    save_json(name + '.json', meta); log(f"saved {name}: of {sel.size} starts, not parted within the watch {meta['not_parted_share']:.4f}; {secs:.0f} s")
+
 def job_rings(job):
     """The energy stack of kicks. Pass A: every start to watch_units. Pass B (the tail of runs t1 and t2): the starts not parted at the last
     threshold within watch_units that have a parted start within tail_R grid points, from the start again, to tail_units."""
@@ -481,6 +518,6 @@ def job_sheet(job):
 # ------------------------------------------------------------------ run
 save_json('params.json', dict(PHYS=PHYS, RUN=RUN, VERSION=VERSION, JOBS=JOBS, unit_s=UNIT))
 for job in JOBS:
-    {'check': job_check, 'e0': job_e0, 'window': job_window, 'nest': job_nest, 'mask': job_mask, 'sheet': job_sheet, 'rings': job_rings}[job['kind']](job)
+    {'check': job_check, 'e0': job_e0, 'window': job_window, 'nest': job_nest, 'mask': job_mask, 'sheet': job_sheet, 'rings': job_rings, 'ringsmask': job_ringsmask}[job['kind']](job)
     TIM['total_s'] = time.time() - T0; save_json('timing.json', TIM)
 log('done')
