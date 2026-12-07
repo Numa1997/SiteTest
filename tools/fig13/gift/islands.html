@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islands in a Sea</title>
+<!-- SUPERSEDED (7 Dec 2026) by islands-combined.html ('One pendulum, one ruler'). Known errors here, verified in notes/fig13/collection/islands-film/VERIFICATION.md: '290 kicks' (2 kicks + 288 strobe starts, V3); 'the same two kicks as in the last film' (wild kick differs, V4); '∮p₂dθ₂' (not a closed loop, V5); 'K barely moves / nothing pumps the swing' (wrong mechanism: steady beat, V1); 'geometry alone predicts the chaos' (a check, sea orbits only, V2); 'twins never part' (V6); K unit '1/m²·J⁻¹' and the overflowing strip (V7). Do not reuse its captions. -->
+<!-- Fig. 13 film "Islands in a sea" (6 December 2026, big-space plots session), the sequel to "What a trajectory is", built from it (1080 x 1920, 30 fps).
+     Numa's question: a topology that shows which motions are stable and local and which are not; the space whose shortest paths are the
+     physical paths; why the stable ones are stable. Order: the two 40 J kicks; a strobe (Poincare section th1 = 0, w1 > 0, drawn in th2, p2);
+     the calm dots close into a curve, the wild dots spray; 290 kicks give islands in a sea; the calm motion drawn on its doughnut (the lower
+     rod's angle around the ring, the upper rod's angle and momentum across the tube); the second kept quantity (the lower rod's action per
+     turn); the Jacobi metric 2(E - V) M, whose geodesics are the physical paths; its curvature (domes and saddles); the swing J'' + K J = 0;
+     the proof (its growth rate equals the twins' parting rate for every kick); why islands hold (the curvature along the path barely changes).
+     Every number is read from topology_film.json (in R2: notes/fig13/runs/r2/topology-40J.json; not in git), written by tools/fig13/kaggle_topology.py on Kaggle (run fig-13-topology v3); the page draws
+     only. FILM.checks() re-checks the claims from the stored numbers with its own code: energy, curve-or-area, geodesic, curvature, rates.
+     Sources for the theory: Casetti, Pettini, Cohen, Phys. Rep. 337 (2000) 237, eqs. (39)-(40) (arXiv cond-mat/9912092); Albu-Schaeffer and
+     Sachtler, arXiv 2211.08165, eq. (10). -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1676px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:26px; line-height:1.5; color:var(--ink2); white-space:pre; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">Islands in a sea</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, f) => a + (b - a) * f;
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#e2a2aa', DARK = '#140d10', BLUE = '#8ce6ff';
+const KCOL = '#ff9d51', VCOL = '#9fd49b';
+const FPS = 30, W = 1024, CALM = BLUE, WILD = ACC, SEA = KCOL;
+const wa = v => Math.atan2(Math.sin(v), Math.cos(v));
+
+// the stored data and the numbers the captions quote (filled at load from topology_film.json; nothing is typed in by hand)
+let FD, NUM = {};
+// [name, seconds, kicker, title, sentence]: the sentence says what is on screen now. Sentences with numbers are functions of NUM.
+const SC = [
+    ['two', 13, '1 · TWO KICKS', 'A calm kick and a wild one', () => 'The same two kicks as in the last film, both with 40 J. The left one stays calm; the right one goes wild.'],
+    ['strobe', 16, '2 · A STROBE', 'One dot per swing', () => 'Each time the upper rod swings down through vertical, we mark the lower rod: its angle θ₂ across, its momentum p₂ up.'],
+    ['loop', 13, '3 · A CLOSED CURVE', 'The calm dots draw a line', () => `${NUM.calmHits} swings of the calm kick: every dot lands on the same thin closed curve, the lower rod within ${NUM.calmUp}° of straight up.`],
+    ['spray', 13, '4 · THE WILD KICK', 'The wild dots spray', () => `${NUM.wildHits} swings of the wild kick: the dots land everywhere and never form a curve.`],
+    ['many', 17, `5 · ${'290'} KICKS`, 'Islands in a sea', () => `Each kick of 40 J leaves its dots. Calm ones draw closed curves, the islands (${NUM.nReg} kicks); wild ones fill the sea around them (${NUM.nCha}).`],
+    ['donut', 18, '6 · THE DOUGHNUT', 'A calm motion lives on a ring', () => 'Lower rod’s angle around the ring, upper rod’s angle and momentum across the tube: the calm motion winds around one doughnut and never leaves it.'],
+    ['rule', 16, '7 · THE SECOND RULE', 'One more quantity is kept', () => `Every full turn of the lower rod carries the same action ∮p₂dθ₂: for the calm kick it varies by ${NUM.actCalm} %, for the wild one by ${NUM.actWild} %.`],
+    ['ruler', 17, '8 · A NEW RULER', 'The path is the straightest line', () => 'Measure each step with the metric 2(E − V)·M. On this curved surface the real path of the pendulum is a geodesic, a straightest line.'],
+    ['curv', 15, '9 · DOMES AND SADDLES', 'How the surface bends', () => 'Blue: the surface bends like a dome, and nearby straight lines close in. Red: like a saddle, and they spread apart.'],
+    ['swing', 18, '10 · A SWING', 'Neighbours ride a swing', () => 'The gap J between two neighbouring paths obeys J″ + K·J = 0: a swing whose stiffness K changes along the way. Calm: K barely moves. Wild: K jumps.'],
+    ['proof', 15, '11 · THE PROOF', 'Geometry alone predicts the chaos', () => `For all ${NUM.nOrb} kicks, the growth rate from the swing equals the rate at which real twins part: median ratio ${NUM.ratio}.`],
+    ['why', 16, '12 · WHY ISLANDS HOLD', 'Nothing pumps the swing', () => `Along an island path K stays almost constant (spread ${NUM.krmsReg}), so the swing is never pumped. In the sea it jumps (spread ${NUM.krmsCha}), and neighbours part.`],
+    ['end', 12, '13 · DOUGHNUT OR SEA', 'Two kinds of motion', () => 'Calm: a doughnut, two kept rules, a steady ride. Wild: one rule, a jumping ride, the whole sea.'],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+const inS = (f, a, b) => f >= ST[a][0] && f < ST[b || a][1];
+
+// ------------------------------------------------------------------ stored series: rows (t, th1, th2, p1, p2, K, lnJ, ln_twin) every DT s
+let DT, SER = {}, NSER;
+const row = (nm, t) => SER[nm][clamp(Math.round(t / DT), 0, NSER - 1)];
+let PA, PB, PC, U1, U2, E;
+const Vof = (q1, q2) => U1 * (1 - Math.cos(q1)) + U2 * (1 - Math.cos(q2));
+function Tof(q1, q2, p1, p2) { const cs = Math.cos(q1 - q2), det = PA * PB - PC * PC * cs * cs; return (PB * p1 * p1 - 2 * PC * cs * p1 * p2 + PA * p2 * p2) / (2 * det); }
+
+// ------------------------------------------------------------------ drawing helpers
+function label(g, txt, x, y, col, size, align) {
+    size = size || 24; g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 12, W - w - 12); y = clamp(y, size + 6, W - 14);
+    g.fillStyle = 'rgba(20,13,16,.78)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y);
+}
+function box(g, x, y, w, h, a) { if (a <= 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.32)'; g.lineWidth = 1.5; g.strokeRect(x + .5, y + .5, w - 1, h - 1); g.restore(); }
+function pendulum(g, r, cx, cy, L, col, lw, a) {
+    if (a <= 0.01) return; const ax = cx + L * Math.sin(r[1]), ay = cy + L * Math.cos(r[1]), bx = ax + L * Math.sin(r[2]), by = ay + L * Math.cos(r[2]);
+    g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(ax, ay); g.lineTo(bx, by); g.stroke();
+    g.fillStyle = INK; g.beginPath(); g.arc(cx, cy, lw * 0.8, 0, 7); g.fill(); g.restore();
+}
+
+// ------------------------------------------------------------------ the section plane (th2 across, p2 up)
+let SX0 = 70, SX1 = 994, SY0 = 60, SY1 = 900, PMAX = 5.6;
+// SHIFT: the theta2 value drawn at the centre of the strip (pi in scenes 2-4, where the calm loop sits at the lower rod upright, eased to 0 in
+// scene 5). VIEW: a camera zoom by VIEW.z about the point (VIEW.t2, VIEW.p2), carried to the centre of the box as the zoom grows.
+let SHIFT = 0; const VIEW = { z: 1, t2: Math.PI, p2: 0, Z: 1 };
+const wrapA = a => a - 2 * Math.PI * Math.floor((a + Math.PI) / (2 * Math.PI));
+const secBase = (t2, p2) => [SX0 + (SX1 - SX0) * (wrapA(t2 - SHIFT) + Math.PI) / (2 * Math.PI), SY1 - (SY1 - SY0) * (p2 + PMAX) / (2 * PMAX)];
+const secXY = (t2, p2) => {
+    const b = secBase(t2, p2); if (VIEW.z === 1) return b;
+    const c = secBase(VIEW.t2, VIEW.p2), w = (1 - 1 / VIEW.z) / (1 - 1 / VIEW.Z), Xc = (SX0 + SX1) / 2, Yc = (SY0 + SY1) / 2;
+    const fx = Xc + (c[0] - Xc) * w, fy = Yc + (c[1] - Yc) * w;
+    return [Xc + VIEW.z * (b[0] - fx), Yc + VIEW.z * (b[1] - fy)];            // z = 1: b itself; z = Z: the zoom point on the box centre; between, it moves there monotonically ((1 - z/Z)/(1 - 1/Z) of its offset)
+};
+function sectionFrame(g, a) {
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a; box(g, SX0, SY0, SX1 - SX0, SY1 - SY0, 1);
+    g.strokeStyle = 'rgba(245,241,234,.16)'; g.lineWidth = 1; for (const t2 of [-Math.PI / 2, 0, Math.PI / 2]) { const q = secXY(t2, 0); g.beginPath(); g.moveTo(q[0], SY0); g.lineTo(q[0], SY1); g.stroke(); }
+    const q0 = secXY(0, 0); g.beginPath(); g.moveTo(SX0, q0[1]); g.lineTo(SX1, q0[1]); g.stroke();
+    if (VIEW.z > 2) {                                                          // zoomed: a fine grid every 0.05 (rad across, kg m²/s up) shows the scale
+        g.save(); g.beginPath(); g.rect(SX0, SY0, SX1 - SX0, SY1 - SY0); g.clip(); g.strokeStyle = `rgba(245,241,234,${0.12 * clamp((VIEW.z - 2) / 4, 0, 1)})`;
+        for (let k = -8; k <= 8; k++) { const q = secXY(VIEW.t2 + 0.05 * k, VIEW.p2 + 0.05 * k); g.beginPath(); g.moveTo(q[0], SY0); g.lineTo(q[0], SY1); g.moveTo(SX0, q[1]); g.lineTo(SX1, q[1]); g.stroke(); }
+        g.restore();
+    }
+    label(g, SHIFT > Math.PI / 2 ? 'θ₂ →  (0 … 2π; at the centre, π: the lower rod points up)' : 'θ₂ →  (−π … π, the lower rod’s angle)', SX0 + 6, SY1 + 40, INK, 20); label(g, 'p₂ ↑ (kg m²/s)', SX0 + 10, SY0 + 30, INK, 20);
+    g.restore();
+}
+function dots(g, i, n, col, a, rad) {                              // the first n stored crossings of orbit i
+    if (a <= 0.01 || n <= 0) return; const hh = FD.orbits.hits[i]; g.save(); g.beginPath(); g.rect(SX0, SY0, SX1 - SX0, SY1 - SY0); g.clip(); g.globalAlpha = a; g.fillStyle = col; const r = rad || 2.4;
+    for (let k = 0; k < Math.min(n, hh.length); k++) { const q = secXY(hh[k][0], hh[k][1]); g.fillRect(q[0] - r / 2, q[1] - r / 2, r, r); } g.restore();
+}
+
+// ------------------------------------------------------------------ the doughnut: x = (R + a th1) cos th2, y = (R + a th1) sin th2, z = b p1
+let TA, TB;
+function torusP(t1, t2, p1, v, cx, cy, s) {
+    const rr = 1 + TA * t1, x = rr * Math.cos(t2), y = rr * Math.sin(t2), z = TB * p1, ca = Math.cos(v.az), sa = Math.sin(v.az), ce = Math.cos(v.el), se = Math.sin(v.el);
+    const u = ca * x - sa * y, w = sa * x + ca * y; return [cx + s * u, cy - s * (se * w + ce * z)];
+}
+function donut(g, nm, t, v, a, col, lw, cx, cy, s) {
+    if (a <= 0.01) return; const n = clamp(Math.round(t / DT), 0, NSER - 1), A = SER[nm]; g.save(); g.globalAlpha = 0.7 * a; g.strokeStyle = col; g.lineWidth = lw; g.beginPath();
+    let prev = null;
+    for (let k = 0; k <= n; k += 2) { const r = A[k], t1 = wa(r[1]); const q = torusP(t1, r[2], r[3], v, cx, cy, s); (prev === null || Math.abs(t1 - prev) > 1.5) ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); prev = t1; }
+    g.stroke(); const r = A[n], q = torusP(wa(r[1]), r[2], r[3], v, cx, cy, s); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fill(); g.restore();
+}
+function ring(g, v, a, cx, cy, s) {                               // the centre circle of the ring (th1 = 0, p1 = 0) as a guide
+    if (a <= 0.01) return; g.save(); g.globalAlpha = 0.35 * a; g.strokeStyle = INK; g.setLineDash([8, 8]); g.lineWidth = 1.5; g.beginPath();
+    for (let k = 0; k <= 120; k++) { const q = torusP(0, k / 60 * Math.PI, 0, v, cx, cy, s); k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); g.restore();
+}
+
+// ------------------------------------------------------------------ the angle torus (th1 across, th2 up) and its curvature
+const TX0 = 112, TX1 = 912, TY0 = 60, TY1 = 860;
+const torXY = (t1, t2) => [TX0 + (TX1 - TX0) * (wa(t1) + Math.PI) / (2 * Math.PI), TY1 - (TY1 - TY0) * (wa(t2) + Math.PI) / (2 * Math.PI)];
+let KIMG = null;
+const kcol = K => { const u = Math.asinh(K / 0.05) / Math.asinh(25 / 0.05); return u >= 0 ? [lerp(20, 120, u), lerp(13, 190, u), lerp(16, 240, u)] : [lerp(20, 235, -u), lerp(13, 90, -u), lerp(16, 85, -u)]; };
+function makeKimg() {
+    const n = FD.K_grid_256.length, c = document.createElement('canvas'); c.width = n; c.height = n; const g = c.getContext('2d'), im = g.createImageData(n, n);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const col = kcol(FD.K_grid_256[i][j]), p = ((n - 1 - j) * n + i) * 4; im.data[p] = col[0]; im.data[p + 1] = col[1]; im.data[p + 2] = col[2]; im.data[p + 3] = 255; }
+    g.putImageData(im, 0, 0); KIMG = c;
+}
+function torusFrame(g, a, showK) {
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a;
+    if (showK > 0.01) { g.globalAlpha = a * showK; g.imageSmoothingEnabled = true; g.drawImage(KIMG, TX0, TY0, TX1 - TX0, TY1 - TY0); g.globalAlpha = a; }
+    box(g, TX0, TY0, TX1 - TX0, TY1 - TY0, 1); label(g, 'θ₁ → (−π … π, upper rod)', TX0, TY1 + 40, INK, 20); label(g, 'θ₂ ↑ (lower rod)', TX0 + 8, TY0 + 30, INK, 20);
+    g.restore();
+}
+function torusPath(g, nm, t, a, col, lw, tmax) {
+    if (a <= 0.01) return; const n = clamp(Math.round(t / DT), 0, NSER - 1), A = SER[nm]; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); let prev = null;
+    for (let k = 0; k <= n; k++) { const q = torXY(A[k][1], A[k][2]); (prev === null || Math.abs(q[0] - prev[0]) > 300 || Math.abs(q[1] - prev[1]) > 300) ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); prev = q; }
+    g.stroke(); g.restore();
+}
+
+// ------------------------------------------------------------------ strips for the swing (scene 10)
+function swingStrips(g, f, a) {
+    const t = 60 * clamp((sec('swing', f) - 1.5) / 14, 0, 1), x0 = 90, x1 = 990; if (a <= 0.01) return t; g.save(); g.globalAlpha = a;
+    const X = tt => x0 + (x1 - x0) * tt / 60;
+    // K along each path, on an asinh scale
+    const ky0 = 70, ky1 = 450, KY = K => (ky0 + ky1) / 2 - (ky1 - ky0) / 2 * Math.asinh(K / 0.05) / Math.asinh(25 / 0.05);
+    box(g, x0, ky0, x1 - x0, ky1 - ky0, 1); g.strokeStyle = 'rgba(245,241,234,.18)'; g.lineWidth = 1;
+    for (const K of [-10, -1, -0.1, 0, 0.1, 1, 10]) { g.beginPath(); g.moveTo(x0, KY(K)); g.lineTo(x1, KY(K)); g.stroke(); label(g, `${K}`, 14, KY(K) + 7, MUTED, 16); }
+    for (const [nm, col] of [['wild', WILD], ['calm', CALM]]) { const A = SER[nm], n = clamp(Math.round(t / DT), 0, NSER - 1); g.strokeStyle = col; g.lineWidth = nm === 'calm' ? 3 : 1.6; g.beginPath(); for (let k = 0; k <= n; k++) { const q = [X(A[k][0]), KY(A[k][5])]; k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); }
+    label(g, 'curvature K along the path (1/m²·J⁻¹ units of the metric)', x0 + 6, ky0 + 28, INK, 19);
+    // growth of the gap: swing (lnJ) and twins (ln_twin), in powers of ten
+    const gy0 = 520, gy1 = 900, GMAX = 32, GY = v => gy1 - (gy1 - gy0) * v / GMAX;
+    box(g, x0, gy0, x1 - x0, gy1 - gy0, 1); g.strokeStyle = 'rgba(245,241,234,.18)';
+    for (const v of [0, 10, 20, 30]) { g.beginPath(); g.moveTo(x0, GY(v)); g.lineTo(x1, GY(v)); g.stroke(); label(g, `10^${v}`, 14, GY(v) + 7, MUTED, 16); }
+    for (const [nm, k, col, lw, dash] of [['wild', 7, WILD, 4, []], ['wild', 6, INK, 2, [10, 8]], ['calm', 7, CALM, 4, []], ['calm', 6, INK, 2, [10, 8]]]) {
+        const A = SER[nm], n = clamp(Math.round(t / DT), 0, NSER - 1); g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath();
+        for (let j = 0; j <= n; j++) { const q = [X(A[j][0]), GY(Math.max(0, A[j][k]) / Math.LN10)]; j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); g.setLineDash([]);
+    }
+    label(g, 'how far neighbours drift apart: solid = real twins, dashed = the swing J″ + K·J = 0', x0 + 6, gy0 + 28, INK, 18);
+    label(g, `t = ${t.toFixed(1)} s`, x1 - 160, gy1 - 12, MUTED, 18);
+    g.restore(); return t;
+}
+
+// ------------------------------------------------------------------ the proof scatter (scene 11)
+function proof(g, f, a) {
+    if (a <= 0.01) return; const x0 = 140, x1 = 940, y0 = 80, y1 = 880, M = 1.5, P2 = (x, y) => [x0 + (x1 - x0) * x / M, y1 - (y1 - y0) * y / M], o = FD.orbits, n = Math.round(o.lyapunov.length * ramp('proof', f, 1.0, 6));
+    g.save(); g.globalAlpha = a; box(g, x0, y0, x1 - x0, y1 - y0, 1); g.strokeStyle = 'rgba(245,241,234,.4)'; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(...P2(0, 0)); g.lineTo(...P2(M, M)); g.stroke(); g.setLineDash([]);
+    for (const v of [0, 0.5, 1, 1.5]) { label(g, v.toFixed(1), P2(v, 0)[0] - 14, y1 + 32, MUTED, 18); label(g, v.toFixed(1), x0 - 64, P2(0, v)[1] + 7, MUTED, 18); }
+    for (let i = 0; i < n; i++) { const q = P2(o.lyapunov[i], o.lyapunov_jlc[i]); g.fillStyle = o.lyapunov[i] < 0.1 ? CALM : SEA; g.beginPath(); g.arc(q[0], q[1], 5, 0, 7); g.fill(); }
+    label(g, 'rate at which real twins part (1/s) →', x0 + 140, y1 + 64, INK, 20); label(g, '↑ rate from the swing equation (1/s)', x0 + 10, y0 + 30, INK, 20);
+    g.restore();
+}
+
+// ------------------------------------------------------------------ the action per turn (scene 7)
+function actionBars(g, f, a) {
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a; const x0 = 90, x1 = 990;
+    for (const [nm, col, y0, y1] of [['calm', CALM, 80, 440], ['wild', WILD, 520, 880]]) {
+        const ac = FD[nm].action_per_turn, n = Math.round(ac.length * ramp('rule', f, 1.0, 8)), mx = Math.max(...FD.calm.action_per_turn, ...FD.wild.action_per_turn) * 1.1, bw = (x1 - x0) / Math.max(ac.length, 1);
+        box(g, x0, y0, x1 - x0, y1 - y0, 1); g.fillStyle = col; for (let k = 0; k < n; k++) { const h = (y1 - y0 - 40) * ac[k] / mx; g.fillRect(x0 + k * bw + 1, y1 - h, Math.max(1, bw - 2), h); }
+        label(g, `${nm === 'calm' ? 'calm' : 'wild'} kick: ∮p₂dθ₂ for each full turn of the lower rod (J s), first 60 s`, x0 + 6, y0 + 28, col, 19);
+    }
+    g.restore();
+}
+
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); el.children[0].textContent = SC[k][2]; el.children[1].textContent = SC[k][3]; el.children[2].textContent = SC[k][4](); }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+
+// the clock of the stored motions per scene
+function tTwo(f) { return f < ST.strobe[0] ? Math.max(0, sec('two', f) - 2) : f < ST.loop[0] ? 60 * clamp((sec('strobe', f) - 1.5) / 13, 0, 1) : 60; }
+function tWildS(f) { return 60 * clamp((sec('spray', f) - 1) / 10, 0, 1); }
+const hitsShown = (f, nm) => {
+    const i = nm === 'calm' ? 0 : 1, N = FD.orbits.hits[i].length;
+    if (nm === 'calm') { if (f < ST.strobe[0]) return 0; if (f < ST.loop[0]) return FD.calmHitsAt(tTwo(f)); return Math.round(lerp(FD.calmHitsAt(60), N, ramp('loop', f, 0.5, 9))); }
+    if (f < ST.spray[0]) return 0; return Math.round(N * ramp('spray', f, 1.0, 10));
+};
+
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    // scene 1: the two pendulums, big
+    const a1 = ramp('two', f, 0.2, 1.2) * (1 - ramp('strobe', f, 0, 1.0));
+    if (a1 > 0.01) { const t = tTwo(f); box(g, 20, 120, 480, 520, a1); box(g, 524, 120, 480, 520, a1); pendulum(g, row('calm', t), 260, 300, 120, CALM, 9, a1); pendulum(g, row('wild', t), 764, 300, 120, WILD, 9, a1);
+        g.save(); g.globalAlpha = a1; label(g, 'calm kick · φ 80.9°', 36, 160, CALM, 22); label(g, 'wild kick · φ 21.1°', 540, 160, WILD, 22); g.restore(); }
+    // scenes 2-5: the section
+    // the strip is centred on theta2 = pi until scene 5 eases it back to 0; scenes 2-3 zoom x VIEW.Z onto the calm loop and back out
+    SHIFT = f < ST.many[0] ? Math.PI : Math.PI * (1 - ramp('many', f, 0, 2.5));
+    { const u = ramp('strobe', f, 7, 4) * (1 - ramp('loop', f, 8.5, 3.5)); VIEW.Z = 16; VIEW.t2 = Math.PI; VIEW.p2 = NUM.calmP2mid; VIEW.z = Math.pow(VIEW.Z, u); }
+    if (inS(f, 'strobe', 'many')) {
+        const a = ramp('strobe', f, 0.6, 1.2) * (1 - ramp('donut', f, 0, 1.0)); sectionFrame(g, a);
+        if (f < ST.many[0]) { dots(g, 0, hitsShown(f, 'calm'), CALM, a * (inS(f, 'spray') ? 1 - 0.6 * ramp('spray', f, 0, 1) : 1), 4); dots(g, 1, hitsShown(f, 'wild'), WILD, a, 3.2); }
+        else { const o = FD.orbits, n = Math.round(o.lyapunov.length * ramp('many', f, 1.0, 9));
+            for (let i = 0; i < n; i++) dots(g, ORDER[i], 1e9, o.lyapunov[ORDER[i]] < 0.1 ? CALM : SEA, a * (o.lyapunov[ORDER[i]] < 0.1 ? 0.95 : 0.55), o.lyapunov[ORDER[i]] < 0.1 ? 2.2 : 1.6); }
+        if (inS(f, 'strobe') || inS(f, 'loop')) { const t = tTwo(f); box(g, 760, 70, 220, 240, a); pendulum(g, row('calm', t), 870, 140, 52, CALM, 6, a); g.save(); g.globalAlpha = a; label(g, `t = ${t.toFixed(1)} s`, 772, 300, MUTED, 18); g.restore(); }
+        if (inS(f, 'spray')) { const t = tWildS(f); box(g, 760, 70, 220, 240, a); pendulum(g, row('wild', t), 870, 140, 52, WILD, 6, a); }
+    }
+    // scenes 6-7: the doughnut, then the action per turn
+    if (inS(f, 'donut', 'rule')) {
+        const a = ramp('donut', f, 0.6, 1.2) * (1 - ramp('rule', f, 0, 1.0)), v = { el: 0.62 - 0.25 * ramp('donut', f, 2, 12), az: 0.4 + 1.4 * ramp('donut', f, 0, 18) }, t = 60 * clamp((sec('donut', f) - 1.5) / 14, 0, 1);
+        ring(g, v, a, 512, 470, 290); donut(g, 'calm', t, v, a, CALM, 1.6, 512, 470, 290);
+        g.save(); g.globalAlpha = a; label(g, 'around the ring: θ₂, the lower rod turning', 40, 900, INK, 20); label(g, 'across the tube: θ₁ and p₁, the upper rod swinging', 40, 940, INK, 20); g.restore();
+        box(g, 800, 40, 200, 220, a); pendulum(g, row('calm', t), 900, 100, 48, CALM, 6, a);
+    }
+    if (inS(f, 'rule')) actionBars(g, f, ramp('rule', f, 0.6, 1.2) * (1 - ramp('ruler', f, 0, 1.0)));
+    // scenes 8-9: the angle torus, the path, the geodesic, the curvature
+    if (inS(f, 'ruler', 'curv')) {
+        const a = ramp('ruler', f, 0.6, 1.2) * (1 - ramp('swing', f, 0, 1.0)), showK = inS(f, 'curv') ? ramp('curv', f, 0.5, 2.0) : 0, t = inS(f, 'ruler') ? 10 * clamp((sec('ruler', f) - 1.5) / 10, 0, 1) : 60 * clamp((sec('curv', f) - 1) / 12, 0, 1);
+        torusFrame(g, a, showK);
+        if (inS(f, 'ruler')) { torusPath(g, 'calm', t, a, CALM, 8); const G = FD.geodesic_calm.pts, n = G.filter(p => p[0] <= t).length; g.save(); g.globalAlpha = a; g.strokeStyle = INK; g.lineWidth = 2.5; g.setLineDash([10, 8]); g.beginPath(); let prev = null;
+            for (let k = 0; k < n; k++) { const q = torXY(G[k][1], G[k][2]); (prev === null || Math.abs(q[1] - prev[1]) > 300) ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); prev = q; } g.stroke(); g.setLineDash([]);
+            label(g, 'thick blue: the real path in time', TX0 + 10, TY0 + 70, CALM, 20); label(g, 'dashed white: the straightest line of the new ruler', TX0 + 10, TY0 + 104, INK, 20); g.restore(); }
+        else { torusPath(g, 'wild', t, a, WILD, 1.4); torusPath(g, 'calm', t, a, CALM, 3); }
+    }
+    // scene 10: the swing; 11: the proof; 12-13: why, end
+    let tS = 0; if (inS(f, 'swing')) tS = swingStrips(g, f, ramp('swing', f, 0.6, 1.2) * (1 - ramp('proof', f, 0, 1.0)));
+    if (inS(f, 'proof')) proof(g, f, ramp('proof', f, 0.6, 1.2) * (1 - ramp('why', f, 0, 1.0)));
+    if (f >= ST.why[0]) {
+        const a = ramp('why', f, 0.6, 1.2), t = 60 * clamp((sec('why', f) - 1) / 14, 0, 1) + (inS(f, 'end') ? 0 : 0);
+        torusFrame(g, a, 1); torusPath(g, 'wild', f >= ST.end[0] ? 60 : t, a * 0.9, WILD, 1.4); torusPath(g, 'calm', f >= ST.end[0] ? 60 : t, a, CALM, 3);
+        if (f >= ST.end[0]) { const b = ramp('end', f, 0.5, 1.5); g.save(); g.globalAlpha = b; label(g, `calm: K spread ${NUM.krmsCalm}, twins: never part`, TX0 + 10, TY0 + 70, CALM, 20); label(g, `wild: K spread ${NUM.krmsWild}, twins part at ${NUM.wildRate} /s`, TX0 + 10, TY0 + 104, WILD, 20); g.restore(); }
+    }
+    captions(f); readout(f, tS);
+}
+function readout(f, tS) {
+    let r;
+    if (f < ST.strobe[0]) { const t = tTwo(f), a = row('calm', t), b = row('wild', t); r = `t = ${t.toFixed(2)} s   (true speed)\ncalm: T + V = ${(Tof(a[1], a[2], a[3], a[4]) + Vof(a[1], a[2])).toFixed(4)} J\nwild: T + V = ${(Tof(b[1], b[2], b[3], b[4]) + Vof(b[1], b[2])).toFixed(4)} J`; }
+    else if (f < ST.spray[0]) { const n = hitsShown(f, 'calm'); r = `calm kick: ${n} dots${f < ST.loop[0] ? ` in ${tTwo(f).toFixed(1)} s` : ` (of ${NUM.calmHits} in 600 s)`}\na dot = (θ₂, p₂) when θ₁ = 0, upper rod moving right\n${VIEW.z > 1.05 ? `view ×${VIEW.z.toFixed(1)}; grid every 0.05` : `curve test: gaps shrink as 1/n^${NUM.slopeCalm} (curve 1)`}`; }
+    else if (f < ST.many[0]) r = `wild kick: ${hitsShown(f, 'wild')} dots (of ${NUM.wildHits} in 600 s)\ncurve test: gaps shrink as 1/n^${NUM.slopeWild} (area 0.5)`;
+    else if (f < ST.donut[0]) r = `290 kicks of 40 J, 600 s each, ${NUM.totHits} dots\nislands (blue): ${NUM.nReg} kicks, twin rate below 0.1 /s\nsea (orange): ${NUM.nCha} kicks, twin rate ${NUM.chaMin}–${NUM.chaMax} /s`;
+    else if (f < ST.rule[0]) r = `x = (1 + ${TA.toFixed(2)}·θ₁)cos θ₂,  y = (1 + ${TA.toFixed(2)}·θ₁)sin θ₂,  z = ${TB.toFixed(3)}·p₁\nthe calm motion: |θ₁| ≤ ${NUM.calmT1} rad, |p₁| ≤ ${NUM.calmP1} kg m²/s, θ₂ turns`;
+    else if (f < ST.ruler[0]) r = `action per turn, first 60 s: calm ${NUM.actCalmMean} J s ± ${NUM.actCalm} %\nwild ${NUM.actWildMean} J s ± ${NUM.actWild} %\nenergy is the first rule; this is the second`;
+    else if (f < ST.curv[0]) r = `ds² = 2(E − V)·(A dθ₁² + 2C cos(θ₁−θ₂) dθ₁dθ₂ + B dθ₂²)\nlargest gap, geodesic vs real path over 10 s: ${NUM.geoGap} rad\nre-timed by dt = ds / (2(E − V))`;
+    else if (f < ST.swing[0]) r = `K from ${NUM.Kmin} to ${NUM.Kmax}; saddle (K < 0) on ${NUM.Kneg} % of the torus\ncurvature: symbolic vs finite differences agree to ${NUM.Kchk}\nevery angle is allowed at 40 J (highest V: 39.2 J)`;
+    else if (f < ST.proof[0]) r = `t = ${tS.toFixed(1)} s\nK spread along the path: calm ${NUM.krmsCalm}, wild ${NUM.krmsWild}\nwild: swing ${NUM.jWild} /s, twins ${NUM.tWild} /s`;
+    else if (f < ST.why[0]) r = `${NUM.nCha} wild kicks: rate from the swing / twin rate, median ${NUM.ratio}\ncorrelation ${NUM.corr}; the ${NUM.nReg} island kicks: swing rate ≤ ${NUM.jReg} /s\nexact in two dimensions (Casetti et al. 2000, eq. 39)`;
+    else r = `median K spread along the path: islands ${NUM.krmsReg}, sea ${NUM.krmsCha}\nmedian spread of the action per turn: islands ${NUM.actReg} %, sea ${NUM.actCha} %\nstored by run fig-13-topology v3 on Kaggle`;
+    if ($('read').textContent !== r) $('read').textContent = r;
+}
+
+// ------------------------------------------------------------------ numbers and checks, all from the stored data
+let ORDER, CHK = [];
+function nnSlope(hh) {                                             // mean nearest-neighbour distance of the first n dots against n: 1 for a curve, 0.5 for an area
+    const pts = hh.map(p => [(p[0] + Math.PI) / (2 * Math.PI), (p[1] + PMAX) / (2 * PMAX)]), mean = n => { let s = 0; for (let i = 0; i < n; i++) { let b = 1e9; for (let j = 0; j < n; j++) if (j !== i) { const dx = Math.abs(pts[i][0] - pts[j][0]), d = Math.hypot(Math.min(dx, 1 - dx), pts[i][1] - pts[j][1]); if (d < b) b = d; } s += b; } return s / n; };
+    const n1 = Math.floor(pts.length / 8), n2 = pts.length; return -Math.log(mean(n2) / mean(n1)) / Math.log(n2 / n1);
+}
+function Kfd(t1, t2) {                                             // independent: Brioschi with finite differences of g = 2(E - V)M
+    const comp = (a, b) => { const w = 2 * (E - Vof(a, b)); return [w * PA, w * PC * Math.cos(a - b), w * PB]; }, h = 1e-3;
+    const d = (i, a, b, k) => (comp(a + (k === 0 ? h : 0), b + (k === 1 ? h : 0))[i] - comp(a - (k === 0 ? h : 0), b - (k === 1 ? h : 0))[i]) / (2 * h);
+    const dd = (i, a, b, k, l) => { const e = (s1, s2) => comp(a + (k === 0 ? s1 * h : 0) + (l === 0 ? s2 * h : 0), b + (k === 1 ? s1 * h : 0) + (l === 1 ? s2 * h : 0))[i]; return (e(1, 1) - e(1, -1) - e(-1, 1) + e(-1, -1)) / (4 * h * h); };
+    const [Ee, Fe, Ge] = comp(t1, t2), Eu = d(0, t1, t2, 0), Ev = d(0, t1, t2, 1), Fu = d(1, t1, t2, 0), Fv = d(1, t1, t2, 1), Gu = d(2, t1, t2, 0), Gv = d(2, t1, t2, 1), Evv = dd(0, t1, t2, 1, 1), Guu = dd(2, t1, t2, 0, 0), Fuv = dd(1, t1, t2, 0, 1);
+    const det3 = m => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+    const M1 = [[-Evv / 2 + Fuv - Guu / 2, Eu / 2, Fu - Ev / 2], [Fv - Gu / 2, Ee, Fe], [Gv / 2, Fe, Ge]], M2 = [[0, Ev / 2, Gu / 2], [Ev / 2, Ee, Fe], [Gu / 2, Fe, Ge]];
+    return (det3(M1) - det3(M2)) / (Ee * Ge - Fe * Fe) ** 2;
+}
+const med = a => { const s = [...a].sort((x, y) => x - y); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
+const sd = a => { const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / a.length); };
+function prepare() {
+    // the machine's definition (identical in every Fig. 13 kernel): uniform rods 1 kg, 1 m; A = 4/3, B = 1/3, C = 1/2; U1 = 14.7, U2 = 4.9 N m
+    const ph = FD.physics || { A: 4 / 3, B: 1 / 3, C: 1 / 2, U1: 14.7, U2: 4.9 }; PA = ph.A; PB = ph.B; PC = ph.C; U1 = ph.U1; U2 = ph.U2; E = FD.params.E;
+    for (const nm of ['calm', 'wild']) SER[nm] = FD[nm].series; DT = FD.calm.every_s; NSER = Math.min(SER.calm.length, SER.wild.length);
+    // dots of the calm kick within the first t seconds: the stored series gives the crossings' times (th1 crossing 0 upward)
+    const ct = []; for (let k = 1; k < NSER; k++) { const a = wa(SER.calm[k - 1][1]), b = wa(SER.calm[k][1]); if (a < 0 && b >= 0 && b - a < 1) ct.push(SER.calm[k][0]); }
+    FD.calmHitsAt = t => ct.filter(x => x <= t).length;
+    const o = FD.orbits, n = o.lyapunov.length, reg = [], cha = []; for (let i = 0; i < n; i++) (o.lyapunov[i] < 0.1 ? reg : cha).push(i);
+    ORDER = [...cha, ...reg];                                     // the sea first, the islands drawn on top
+    let emax = 0; for (const nm of ['calm', 'wild']) for (const r of SER[nm]) emax = Math.max(emax, Math.abs(Tof(r[1], r[2], r[3], r[4]) + Vof(r[1], r[2]) - E));
+    let t1m = 0, p1m = 0; for (const r of SER.calm) { t1m = Math.max(t1m, Math.abs(wa(r[1]))); p1m = Math.max(p1m, Math.abs(r[3])); } TA = 0.38 / t1m; TB = 0.38 / p1m;
+    // geodesic vs path, from the stored points (linear interpolation of the stored series)
+    // cubic Hermite between stored samples, with the exact angular speeds w = M(theta)^-1 p (straight lines would err by ~1e-3 rad at 10 ms spacing)
+    const om = r => { const cs = Math.cos(r[1] - r[2]), det = PA * PB - PC * PC * cs * cs; return [(PB * r[3] - PC * cs * r[4]) / det, (PA * r[4] - PC * cs * r[3]) / det]; };
+    const herm = (a, b, w, i) => { const da = om(a)[i] * DT, db = om(b)[i] * DT, w2 = w * w, w3 = w2 * w; return (2 * w3 - 3 * w2 + 1) * a[1 + i] + (w3 - 2 * w2 + w) * da + (-2 * w3 + 3 * w2) * b[1 + i] + (w3 - w2) * db; };
+    let gg = 0; for (const p of FD.geodesic_calm.pts) { const k = Math.min(NSER - 2, Math.floor(p[0] / DT)), w = p[0] / DT - k, a = SER.calm[k], b = SER.calm[k + 1]; gg = Math.max(gg, Math.hypot(p[1] - herm(a, b, w, 0), p[2] - herm(a, b, w, 1))); }
+    // curvature: stored grid nodes vs the page's own finite differences
+    let kr = 0; const ng = FD.K_grid_256.length; for (let s = 0; s < 24; s++) { const i = (s * 37 + 5) % ng, j = (s * 91 + 11) % ng, t1 = -Math.PI + i * 2 * Math.PI / ng, t2 = -Math.PI + j * 2 * Math.PI / ng, Ks = FD.K_grid_256[i][j], Kp = Kfd(t1, t2); kr = Math.max(kr, Math.abs(Kp - Ks) / Math.max(Math.abs(Ks), 1e-2)); }
+    const ratio = cha.map(i => o.lyapunov_jlc[i] / o.lyapunov[i]), xs = cha.map(i => o.lyapunov[i]), ys = cha.map(i => o.lyapunov_jlc[i]);
+    const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length; let sxy = 0, sxx = 0, syy = 0; xs.forEach((x, k) => { sxy += (x - mx) * (ys[k] - my); sxx += (x - mx) ** 2; syy += (ys[k] - my) ** 2; });
+    const corr = sxy / Math.sqrt(sxx * syy), acc = FD.calm.action_per_turn, acw = FD.wild.action_per_turn;
+    const kc = SER.calm.map(r => r[5]), kw = SER.wild.map(r => r[5]);
+    const slopeC = nnSlope(o.hits[0]), slopeW = nnSlope(o.hits[1]);
+    const lastC = SER.calm[NSER - 1], lastW = SER.wild[NSER - 1];
+    // the calm loop on the strip: its middle p2 (the zoom point) and how far theta2 strays from pi (lower rod upright), from the stored dots
+    const hc = o.hits[0], upDev = Math.max(...hc.map(h => Math.abs(wrapA(h[0] - Math.PI)))), p2s = hc.map(h => h[1]);
+    const calmP2mid = (Math.min(...p2s) + Math.max(...p2s)) / 2;
+    NUM = { calmUp: (upDev * 180 / Math.PI).toFixed(1), calmP2mid, calmHits: o.hits[0].length, wildHits: o.hits[1].length, nReg: reg.length, nCha: cha.length, nOrb: n, totHits: o.hits.reduce((a, h) => a + h.length, 0),
+        chaMin: Math.min(...xs).toFixed(2), chaMax: Math.max(...xs).toFixed(2), slopeCalm: slopeC.toFixed(2), slopeWild: slopeW.toFixed(2),
+        actCalm: (100 * sd(acc) / (acc.reduce((a, b) => a + b, 0) / acc.length)).toFixed(1), actWild: (100 * sd(acw) / (acw.reduce((a, b) => a + b, 0) / acw.length)).toFixed(0),
+        actCalmMean: (acc.reduce((a, b) => a + b, 0) / acc.length).toFixed(2), actWildMean: (acw.reduce((a, b) => a + b, 0) / acw.length).toFixed(2),
+        calmT1: t1m.toFixed(2), calmP1: p1m.toFixed(2), geoGap: gg.toExponential(1), Kmin: Math.min(...FD.K_grid_256.flat()).toFixed(1), Kmax: Math.max(...FD.K_grid_256.flat()).toFixed(2),
+        Kneg: (100 * FD.K_grid_256.flat().filter(v => v < 0).length / ng / ng).toFixed(0), Kchk: kr.toExponential(0),
+        krmsCalm: sd(kc).toFixed(3), krmsWild: sd(kw).toFixed(2), jWild: (lastW[6] / lastW[0]).toFixed(2), tWild: (lastW[7] / lastW[0]).toFixed(2), wildRate: (lastW[7] / lastW[0]).toFixed(2),
+        ratio: med(ratio).toFixed(3), corr: corr.toFixed(3), jReg: Math.max(...reg.map(i => o.lyapunov_jlc[i])).toFixed(3),
+        krmsReg: med(reg.map(i => o.K_rms[i])).toFixed(3), krmsCha: med(cha.map(i => o.K_rms[i])).toFixed(2),
+        actReg: (100 * med(reg.map(i => o.action_rel_spread[i]).filter(v => v >= 0))).toFixed(1), actCha: (100 * med(cha.map(i => o.action_rel_spread[i]).filter(v => v >= 0))).toFixed(0) };
+    const add = (name, pass, value) => CHK.push({ name, pass: !!pass, value: String(value) });
+    add('stored series: energy of every stored point within 2e-4 J of 40 J (page recomputes T + V)', emax < 2e-4, emax.toExponential(2));
+    add('the calm kick is on an island (twin rate below 0.1 /s) and the wild kick in the sea', o.lyapunov[0] < 0.1 && o.lyapunov[1] > 0.5, `${o.lyapunov[0].toFixed(4)}, ${o.lyapunov[1].toFixed(3)}`);
+    add('caption 3: the calm dots lie on a curve (neighbour slope above 0.85)', slopeC > 0.85, slopeC.toFixed(3));
+    add('caption 4: the wild dots fill an area (neighbour slope below 0.65)', slopeW < 0.65, slopeW.toFixed(3));
+    add('caption 7: the calm action per turn varies far less than the wild one', +NUM.actCalm * 5 < +NUM.actWild, `${NUM.actCalm} % vs ${NUM.actWild} %`);
+    add('caption 8: the geodesic retraces the stored path (page recomputes the gap, below 1e-3 rad)', gg < 1e-3, gg.toExponential(2));
+    add('scene 9: stored curvature grid equals the page’s own finite-difference curvature (24 nodes, below 1e-3 relative)', kr < 1e-3, kr.toExponential(2));
+    add('caption 11: median ratio swing rate / twin rate within 0.03 of 1 (page recomputes from the stored rates)', Math.abs(med(ratio) - 1) < 0.03, med(ratio).toFixed(4));
+    add('caption 11: correlation of the two rates above 0.99', corr > 0.99, corr.toFixed(4));
+    add('caption 12: K spread along island paths is less than a tenth of the sea’s', +NUM.krmsReg * 10 < +NUM.krmsCha, `${NUM.krmsReg} vs ${NUM.krmsCha}`);
+    add('stored notebook checks: energy drift over 600 s below 1e-3 J', FD.checks.largest_energy_drift_J < 1e-3, FD.checks.largest_energy_drift_J.toExponential(2));
+    add('stored notebook checks: geodesic gap below 1e-4 rad, curvature symbolic vs FD below 1e-4', FD.checks.geodesic_vs_physical_path_max_rad < 1e-4 && FD.checks.curvature_symbolic_vs_finite_difference_rel < 1e-4, `${FD.checks.geodesic_vs_physical_path_max_rad.toExponential(2)}, ${FD.checks.curvature_symbolic_vs_finite_difference_rel.toExponential(2)}`);
+    add('the doughnut tube stays inside the ring (|a·θ₁| < 1)', TA * t1m < 0.99, (TA * t1m).toFixed(2));
+    SC.forEach(sc => { const words = sc[4]().split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+}
+const checks = () => CHK;
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    FD = await (await fetch('topology_film.json')).json();
+    prepare(); makeKimg();
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-04/film-sheet/",
+ "note": "Film 'One line of a larger picture' (148 s, 1080 x 1920) and the assets its page reads (tools/fig13/gift/fractal-sheet.html?assets=https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-04/film-sheet/). Each object read back after upload and matched.",
+ "total_bytes": 20954947,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-04/film-sheet/fig13-one-line-of-a-larger-picture.mp4",
+   "file": "fig13-one-line-of-a-larger-picture.mp4",
+   "size": 17866187,
+   "sha256": "11e79f7921a721147ac97a87a46232ccfc9e47a8a9954d771c580712edd18fbb",
+   "url": "/r2/data/fig13/fractal-time/2026-12-04/film-sheet/fig13-one-line-of-a-larger-picture.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-04/film-sheet/data.json",
+   "file": "data.json",
+   "size": 392782,
+   "sha256": "e8bb92822cc51b0d0f4a06365d604ada8269e7d6eb796d2ddef646fcbd8e3ccf",
+   "url": "/r2/data/fig13/fractal-time/2026-12-04/film-sheet/data.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-04/film-sheet/map.webp",
+   "file": "map.webp",
+   "size": 1071306,
+   "sha256": "0800b0eec2b6230ff790be9314d9bf9da0d668d177437e95075cc378225ec929",
+   "url": "/r2/data/fig13/fractal-time/2026-12-04/film-sheet/map.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-04/film-sheet/sheet.webp",
+   "file": "sheet.webp",
+   "size": 1459988,
+   "sha256": "26ee59f73ee6637f04a8bf33a045f9bb0762bd5f705b9eacb1246680a6ce3b38",
+   "url": "/r2/data/fig13/fractal-time/2026-12-04/film-sheet/sheet.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-04/film-sheet/spine.webp",
+   "file": "spine.webp",
+   "size": 164684,
+   "sha256": "e05ad1c78c0311aad27510fe8b2fb767b9ad5021d556d9206b1af61103bd4c37",
+   "url": "/r2/data/fig13/fractal-time/2026-12-04/film-sheet/spine.webp"
+  }
+ ]
+}

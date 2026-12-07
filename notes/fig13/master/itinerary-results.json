@@ -1,0 +1,28 @@
+{
+ "first event": {
+  "itinerary_border_share_of_all_pixels": 0.022973572530864197,
+  "within_2px_share_of_all_pixels": 0.054245756172839506,
+  "share_of_parting_border_within_2px": 0.049318801089918256
+ },
+ "first three events": {
+  "itinerary_border_share_of_all_pixels": 0.10087625385802469,
+  "within_2px_share_of_all_pixels": 0.19067660108024692,
+  "share_of_parting_border_within_2px": 0.11792077132676587
+ },
+ "first-event borders lying within 2 px of the parting border": 0.06624963264620681,
+ "parting border share of pixels": 0.023008294753086418,
+ "parted share by first event": {
+  "none": 0.17020779359525653,
+  "upper +": 0.691029248184257,
+  "upper -": 0.6891071779100962,
+  "lower +": 0.39136715837714103,
+  "lower -": 0.39216748803673895
+ },
+ "parted share by second event (given a first)": {
+  "none": 0.9959543949981611,
+  "upper +": 0.5161572484816478,
+  "upper -": 0.5156208740427779,
+  "lower +": 0.39880477477439846,
+  "lower -": 0.4002325289965051
+ }
+}

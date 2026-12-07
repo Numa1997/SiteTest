@@ -1,0 +1,276 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/derived/deep/num/",
+ "note": "Numerical kernel tests (threshold, never, hit cases)",
+ "total_bytes": 97660,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/__pycache__/common.cpython-313.pyc",
+   "file": "__pycache__/common.cpython-313.pyc",
+   "size": 1381,
+   "sha256": "6bc93157a79df6d8ac4014c14d236f843358961803e66802c2d110f1a673dab9",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/__pycache__/common.cpython-313.pyc"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/cmp.py",
+   "file": "cmp.py",
+   "size": 2986,
+   "sha256": "0561e23e21f60ccbacafb142b80a5f3f57084e349aa5c95461765648011c74de",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/cmp.py"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/common.py",
+   "file": "common.py",
+   "size": 809,
+   "sha256": "5181f920b1b7090845ee4463e23c3786f22fe451578ed769250c9a52d4f513c4",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/common.py"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/e0cpu.out",
+   "file": "e0cpu.out",
+   "size": 606,
+   "sha256": "39b0f12a11d35e8338eda2b6a8389bf4ef8bfa9fb6de43e87362445a35318913",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/e0cpu.out"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/e0cpu.py",
+   "file": "e0cpu.py",
+   "size": 1459,
+   "sha256": "012a7ccd8fc80962d91e91ccb2902e4292dd4621cab840fb88b748b4412af692",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/e0cpu.py"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/explore.py",
+   "file": "explore.py",
+   "size": 1543,
+   "sha256": "120ab3fc7d7c57fb91462118e03275d7498504c1e67721066184b62b769f4293",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/explore.py"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/jobs2.json",
+   "file": "jobs2.json",
+   "size": 1038,
+   "sha256": "d8c86fbed207dac553f80c691aeafbf23c64f1210b9d2ce70cdbef572f8fb00f",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/jobs2.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/mkjobs.py",
+   "file": "mkjobs.py",
+   "size": 1193,
+   "sha256": "1c76e32e1994b478e11d91803246b7b0070ade85bdd29d87484f740ea16d774e",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/mkjobs.py"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T1_mixed.json",
+   "file": "out1/F_T1_mixed.json",
+   "size": 2080,
+   "sha256": "9e72e890fb25d6bb8253cdf89f2d4d484f33cc4a58d0786621526e174c1b8ba9",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T1_mixed.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T1_mixed_gapmax.npy",
+   "file": "out1/F_T1_mixed_gapmax.npy",
+   "size": 12928,
+   "sha256": "42a17678c206b587b392060ef11c0b44110d5a57fc7f21e201435aa295ebf6ce",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T1_mixed_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T1_mixed_tsteps.npy",
+   "file": "out1/F_T1_mixed_tsteps.npy",
+   "size": 3968,
+   "sha256": "0060b0ed0bc735f9627888e0253645e566f98febf53d0f317b4407b57e1155ba",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T1_mixed_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T2_allpart.json",
+   "file": "out1/F_T2_allpart.json",
+   "size": 1710,
+   "sha256": "ef94a13d1aaecb4152dacc4cd7041630ee11da8cbc51921638359c57dde15264",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T2_allpart.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T2_allpart_gapmax.npy",
+   "file": "out1/F_T2_allpart_gapmax.npy",
+   "size": 5248,
+   "sha256": "843e042f38fa4a3fcf6024997e7756b1e7146ed3356f107846d05d066291a013",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T2_allpart_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T2_allpart_tsteps.npy",
+   "file": "out1/F_T2_allpart_tsteps.npy",
+   "size": 2688,
+   "sha256": "766c97024301a3fbf4f45038ecdefce696a622481f4542cd118459bdca35266e",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T2_allpart_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T3_k4.json",
+   "file": "out1/F_T3_k4.json",
+   "size": 1603,
+   "sha256": "9e4dd1b826dc4cf239863ed8ac8f9950c836c500ef4f2817f71f8606c04c7e65",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T3_k4.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T3_k4_gapmax.npy",
+   "file": "out1/F_T3_k4_gapmax.npy",
+   "size": 548,
+   "sha256": "ad4582abc88dc3f5ae02d1f98aaad760816848840cf4bd87e9a6b33d6ad16eba",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T3_k4_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T3_k4_tsteps.npy",
+   "file": "out1/F_T3_k4_tsteps.npy",
+   "size": 688,
+   "sha256": "f5b21f52b7e9745260c8054a558b7ee9765d9c60b5177b3f602024c361876179",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T3_k4_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T4_k1nocp.json",
+   "file": "out1/F_T4_k1nocp.json",
+   "size": 1479,
+   "sha256": "cb9d118f91ec7cf0e3686508efbcc785dea2a344638e846673f6d4e847d39421",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T4_k1nocp.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T4_k1nocp_gapmax.npy",
+   "file": "out1/F_T4_k1nocp_gapmax.npy",
+   "size": 272,
+   "sha256": "3a7ec95d2be0bc059a4c5a7ce22f26ed611d4f9c1c584732bfc6ae0c6a38df4b",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T4_k1nocp_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T4_k1nocp_tsteps.npy",
+   "file": "out1/F_T4_k1nocp_tsteps.npy",
+   "size": 272,
+   "sha256": "2e1a11866f1368a656b33bccaa0a29fb19b9df8ca37d3ce66edcb7c6251e645e",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T4_k1nocp_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T5_never.json",
+   "file": "out1/F_T5_never.json",
+   "size": 1686,
+   "sha256": "50ddff5c4149b471e29b0259f2d444dd345fefeb54e83e191832b8c93a0ac0cc",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T5_never.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T5_never_gapmax.npy",
+   "file": "out1/F_T5_never_gapmax.npy",
+   "size": 640,
+   "sha256": "71acd4bdc1654171e9abbea0879981acf520ddb3f83ab3a26e643cc5c1543b8e",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T5_never_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/F_T5_never_tsteps.npy",
+   "file": "out1/F_T5_never_tsteps.npy",
+   "size": 384,
+   "sha256": "64477b200ee411ff8c456ad43778012df1eb05a6e778cd45cd4f4169e923743e",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/F_T5_never_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/params.json",
+   "file": "out1/params.json",
+   "size": 2436,
+   "sha256": "35f699fab3b7bd066e59f550ab0467c12b69ef6015b64037bc9a9a8f9c04198f",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/params.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/progress.log",
+   "file": "out1/progress.log",
+   "size": 2940,
+   "sha256": "73a2c94064328375d3ba6d7d5220c15478f598df6dfef2cac054766ddfe489b6",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out1/timing.json",
+   "file": "out1/timing.json",
+   "size": 728,
+   "sha256": "a6b606d207e6df11ea8c65876ad97b90b4c2193507b00fba89a16d9bdbac589a",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out1/timing.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out2/F_UA_hit.json",
+   "file": "out2/F_UA_hit.json",
+   "size": 1855,
+   "sha256": "14c882b3feb6c54b7f4c650a9ec559039cc1e99d18deadf0178c21a526c3fe73",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out2/F_UA_hit.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out2/F_UA_hit_gapmax.npy",
+   "file": "out2/F_UA_hit_gapmax.npy",
+   "size": 7808,
+   "sha256": "0af347b3d67f826ccc899ee805b9e966b29487039dedfbbeead31026c150b673",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out2/F_UA_hit_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out2/F_UA_hit_tsteps.npy",
+   "file": "out2/F_UA_hit_tsteps.npy",
+   "size": 2688,
+   "sha256": "e297eacef1a85f08cfd669a9d16b1ecf47c7ee22222e189d62c31634e3d2ad35",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out2/F_UA_hit_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out2/F_UB_hit.json",
+   "file": "out2/F_UB_hit.json",
+   "size": 1905,
+   "sha256": "3b4fd140cbedcef27e198df4eefb99b50aa9bc46882dd16e5b2a52b2f798b8e3",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out2/F_UB_hit.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out2/F_UB_hit_gapmax.npy",
+   "file": "out2/F_UB_hit_gapmax.npy",
+   "size": 9088,
+   "sha256": "3882b7e066293ebbce4ecd2cc1f0c80a43297a8670e1c7da6d8cc2427f9642a5",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out2/F_UB_hit_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out2/F_UB_hit_tsteps.npy",
+   "file": "out2/F_UB_hit_tsteps.npy",
+   "size": 2688,
+   "sha256": "e6a7e3b75e848490159b4a2519ee3dd94703935532ab2a009aa71d1ba4c8c852",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out2/F_UB_hit_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out2/F_UC_hit.json",
+   "file": "out2/F_UC_hit.json",
+   "size": 1909,
+   "sha256": "f666e0b87ac54ef6e0536cf535ed33c191d6f2e6153da3bb95e19b3b524a48f2",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out2/F_UC_hit.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out2/F_UC_hit_gapmax.npy",
+   "file": "out2/F_UC_hit_gapmax.npy",
+   "size": 9088,
+   "sha256": "6bc8907daaf472b9a6884f4b1a3d986b1edd0d76e9b74c39b012e47befb42b90",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out2/F_UC_hit_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out2/F_UC_hit_tsteps.npy",
+   "file": "out2/F_UC_hit_tsteps.npy",
+   "size": 2688,
+   "sha256": "eac7ddb891c507dd02784e41715bab3c694d07e74e9105e7f188a2d06dddbe22",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out2/F_UC_hit_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out2/params.json",
+   "file": "out2/params.json",
+   "size": 1985,
+   "sha256": "a692df6b4b801f309b2a1e90d8dd8517ace0e8679794ea94cacc82b6681b61de",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out2/params.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out2/progress.log",
+   "file": "out2/progress.log",
+   "size": 2197,
+   "sha256": "49a2b52670065e9c57009169c11b00781e7b857c841d3eb98ade9084c50eb068",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out2/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/num/out2/timing.json",
+   "file": "out2/timing.json",
+   "size": 448,
+   "sha256": "2fe43943d292d176143f459234ccac7dab060bf737b81b1b231040440e41a6fa",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/num/out2/timing.json"
+  }
+ ]
+}

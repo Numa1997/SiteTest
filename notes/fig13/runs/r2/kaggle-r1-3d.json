@@ -1,0 +1,80 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/r1/",
+ "note": "3-D views of Kaggle run r1 on the warm house scale (5 Dec 2026, notes/fig13/bigstructure/tree_pyvista.py and plotly_rings.py): the flipped kick bowl 0-200 J (all 4.1 million starts) and 0-600 J (0.5 J rings), side, low, high and upright views; a 24 s turntable with an eased camera; an interactive Plotly page (0-200 J, every 5th ring and 2nd angle). Watched to 958 s by the tail method.",
+ "total_bytes": 53812759,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_flipped_high.png",
+   "file": "pictures/3d-0-200J/tree_pv_flipped_high.png",
+   "size": 677925,
+   "sha256": "5df90b800a9f0d5cbe6c72eab7714c0d9a2f4326ac2f5716b9551bd2bbe151cd",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_flipped_high.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_flipped_low.png",
+   "file": "pictures/3d-0-200J/tree_pv_flipped_low.png",
+   "size": 394502,
+   "sha256": "d0b7267ddcf17913a7dca96601690af8754dbd35a90909f6e463f2708a0ed28a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_flipped_low.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_flipped_side.png",
+   "file": "pictures/3d-0-200J/tree_pv_flipped_side.png",
+   "size": 537305,
+   "sha256": "8a07417a1922afdd7d45e01ea6d36a6f65ec1716beac228c660ed0f1c0417a1b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_flipped_side.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_upright_side.png",
+   "file": "pictures/3d-0-200J/tree_pv_upright_side.png",
+   "size": 400900,
+   "sha256": "aac2dc6e6c70a0ba3733dc4c320dbb3448a1a442425419f3e63ebdcd599fe004",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_upright_side.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_interactive_r1.html",
+   "file": "pictures/3d-0-200J/tree_interactive_r1.html",
+   "size": 34380459,
+   "sha256": "d761ed4266b144a17bef3c86d4a8d570548f7aea0e3373625a71a2bbacce604f",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_interactive_r1.html"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_flipped_turntable_r1.mp4",
+   "file": "pictures/3d-0-200J/tree_flipped_turntable_r1.mp4",
+   "size": 16472208,
+   "sha256": "0f763969ca3cc64217c4723920490dc7a7179c2c729e5e9e7fc8cb2d58face64",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_flipped_turntable_r1.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_flipped_high.png",
+   "file": "pictures/3d-0-600J/tree_pv_flipped_high.png",
+   "size": 395044,
+   "sha256": "d63accb0e6a6234317e31ef95c4da7373f39cd6c05e56daff3daea595c00232d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_flipped_high.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_flipped_low.png",
+   "file": "pictures/3d-0-600J/tree_pv_flipped_low.png",
+   "size": 180837,
+   "sha256": "7d995fcf10a6aa6bc70ff219200672594f55b676e16675235c091136747778c2",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_flipped_low.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_flipped_side.png",
+   "file": "pictures/3d-0-600J/tree_pv_flipped_side.png",
+   "size": 216919,
+   "sha256": "b884de76303b8466df9f8f1a6021dbcd47c58eebec899731fdd2d90bf93f1ab8",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_flipped_side.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_upright_side.png",
+   "file": "pictures/3d-0-600J/tree_pv_upright_side.png",
+   "size": 156660,
+   "sha256": "9dada75e71478be76c7dbe1c3d12f482ab71dff514a490755cbb0eb498852be3",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_upright_side.png"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/A1/",
+ "note": "Kaggle run A1 (kaggle_fractal_time.py first version): eye, sheet and six zooms, t* in seconds at thresholds 0.01/0.1/1, watch 100 units",
+ "total_bytes": 348379400,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/A1/eye_tstar.npy",
+   "file": "eye_tstar.npy",
+   "size": 99532928,
+   "sha256": "da237e80a3a6e4b751f29bbe935b2fd4cb5e6d5d95dfd48e699fcc2377c89d3e",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/A1/eye_tstar.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/A1/params.json",
+   "file": "params.json",
+   "size": 981,
+   "sha256": "fd5ae46d7f60056390f693a7b1816d6e6e8e0dabc9b700918f5a0dece7d8448f",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/A1/params.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/A1/progress.log",
+   "file": "progress.log",
+   "size": 6438,
+   "sha256": "1b3a53d5369119f7b48e725faba3a7757b67abd95fcaa991e4185fb66700c656",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/A1/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/A1/results.json",
+   "file": "results.json",
+   "size": 5528,
+   "sha256": "8ba2f327155d08d85ebb8dc21acdf5e35a03129dd8113f2ee4f285c50e40db4b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/A1/results.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/A1/sheet_tstar.npy",
+   "file": "sheet_tstar.npy",
+   "size": 99532928,
+   "sha256": "575dfbec66c63253fa8915560ee1a714fcb7ba1030a3d97b9a418ec4b020f94b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/A1/sheet_tstar.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/A1/timing.json",
+   "file": "timing.json",
+   "size": 629,
+   "sha256": "cb5f29eeeac33809e13478bccb75a75eabaded9711ead9ea2d97e6bf70fbdac4",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/A1/timing.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/A1/zoom0_tstar.npy",
+   "file": "zoom0_tstar.npy",
+   "size": 24883328,
+   "sha256": "c69bbcc7574e04aff8b4592859890edeb9a26ffe14f52218be22997f29eca0fd",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/A1/zoom0_tstar.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/A1/zoom1_tstar.npy",
+   "file": "zoom1_tstar.npy",
+   "size": 24883328,
+   "sha256": "d38dc599c381bb438e2fcf9ce61373289a4e4a00edc6f049a2e6c4d69ccc48cb",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/A1/zoom1_tstar.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/A1/zoom2_tstar.npy",
+   "file": "zoom2_tstar.npy",
+   "size": 24883328,
+   "sha256": "10ba146ef88e79fb558fd68ebbbccb54efcf3a47a17211a5cf9d3b66081a581c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/A1/zoom2_tstar.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/A1/zoom3_tstar.npy",
+   "file": "zoom3_tstar.npy",
+   "size": 24883328,
+   "sha256": "df3fedb3bfbdb593d2ad27f5004b8a0d485476a0a2cd7b4f7dc45ace8f0ee5a7",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/A1/zoom3_tstar.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/A1/zoom4_tstar.npy",
+   "file": "zoom4_tstar.npy",
+   "size": 24883328,
+   "sha256": "6d0c637cb82b69a5e7a2b5cbed862424b928adb208a79bad688f445f18fec00e",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/A1/zoom4_tstar.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/A1/zoom5_tstar.npy",
+   "file": "zoom5_tstar.npy",
+   "size": 24883328,
+   "sha256": "e0dad509895890535677b389702250b8497c7f2da617f7dab6d3bc91de43fd4c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/A1/zoom5_tstar.npy"
+  }
+ ]
+}

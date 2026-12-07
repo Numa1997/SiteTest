@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/derived/shell3d/",
+ "note": "Energy shell at 8 J in 3-D",
+ "total_bytes": 2592362,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/derived/shell3d/energy-shell-8J.mp4",
+   "file": "energy-shell-8J.mp4",
+   "size": 2591831,
+   "sha256": "52c1865ac8fbf3840ddc7be913d14ddfbd8c71188296456a34158bfee2fd0e8c",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/shell3d/energy-shell-8J.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/shell3d/shell3d.json",
+   "file": "shell3d.json",
+   "size": 531,
+   "sha256": "1cf6b8318a31abb7e3ef4e1e35b7f7eb528dcfcf08726f721792f5dfab1deea2",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/shell3d/shell3d.json"
+  }
+ ]
+}

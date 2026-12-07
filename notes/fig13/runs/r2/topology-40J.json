@@ -1,0 +1,66 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-06/topology-40J/",
+ "note": "Topology at 40 J (Kaggle fig-13-topology v1 and v3, 6 Dec 2026): Poincare section of 290 orbits x 600 s, Lyapunov and Jacobi-Levi-Civita exponents, Jacobi-metric curvature grid, calm and wild series; the data of the film Islands in a sea",
+ "total_bytes": 19597306,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/topology-40J/topology_film.json",
+   "file": "topology_film.json",
+   "size": 3701319,
+   "sha256": "898befbfe037176fdb6553c313a74beddfc826fdb4974edac9a30991ad712239",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/topology-40J/topology_film.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/topology-40J/K_grid.npy",
+   "file": "K_grid.npy",
+   "size": 4194432,
+   "sha256": "cd3e03aa28462a94fe3080052e63505c5157e4cb4df9ac09cc5b22cdcf3bf928",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/topology-40J/K_grid.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/topology-40J/section_hits.npy",
+   "file": "section_hits.npy",
+   "size": 6994928,
+   "sha256": "db1472d2fbd19930f045f12355496396a02dad1032baf9423a99b0105ffc5b50",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/topology-40J/section_hits.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/topology-40J/starts.npy",
+   "file": "starts.npy",
+   "size": 9408,
+   "sha256": "c263f0849df74448300340df8e54e5d561dd355c07168affd85493b84b659795",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/topology-40J/starts.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/topology-40J/checks.json",
+   "file": "checks.json",
+   "size": 1645,
+   "sha256": "1842b06c881bdf1deba95e5aae78ebc250e9f6f053f45635019c685ff1f1c30a",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/topology-40J/checks.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/topology-40J/topology_40J.png",
+   "file": "topology_40J.png",
+   "size": 773871,
+   "sha256": "dc28d002ada03585779360556a02df3b92c5a9bb4636d8c016c2c63e3a3d3216",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/topology-40J/topology_40J.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/topology-40J/topology_40J.json",
+   "file": "topology_40J.json",
+   "size": 3283129,
+   "sha256": "fb5341922985daaf0fa8fd016b4122a6d37995243f3d1934aba88a42109d7da8",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/topology-40J/topology_40J.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/topology-40J/v1/topology_40J_v1.png",
+   "file": "v1/topology_40J_v1.png",
+   "size": 638574,
+   "sha256": "e6f025cf1a35d20037f9a894c02c01aa9fb70aa63a72cdc9ea5201617291d121",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/topology-40J/v1/topology_40J_v1.png"
+  }
+ ]
+}

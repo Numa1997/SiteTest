@@ -1,0 +1,80 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/cpu/zoom1/",
+ "note": "Zoom 1 into the energy stack of kicks (CPU, 5 Dec 2026 05:07-05:26 Berlin): E 85-135 J (400 rows of 0.125 J, cell centres) x phi 38-58 deg (640 columns of 0.03125 deg), 256,000 starts, pass A to 300 units only. The tail (pass B, 65,737 starts) was stopped at 18.7 % at 05:36 Berlin on Numa's order that every computation runs on Kaggle; it is to be redone there. Picture watched to 95.8 s only, read back start by start.",
+ "total_bytes": 24939996,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/A.json",
+   "file": "zoom1/arrays/A.json",
+   "size": 991,
+   "sha256": "3637f9c0357fd2ed568b805df3147874a0bb4e12926fc2d3a26c618148106a24",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/A.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/A_gapmax.npy",
+   "file": "zoom1/arrays/A_gapmax.npy",
+   "size": 4096128,
+   "sha256": "8561b3cb502fec2c12aa1101d99a9585ebd584f54c719883df5ef56f459b91ac",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/A_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/A_gx.npy",
+   "file": "zoom1/arrays/A_gx.npy",
+   "size": 2048128,
+   "sha256": "17857ea652e78ca1a55392028c2f4fbb49af00fe0478969586ca5b686e133aaf",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/A_gx.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/A_state.npy",
+   "file": "zoom1/arrays/A_state.npy",
+   "size": 16384128,
+   "sha256": "6d07380dadf20be72f9c9a2db38badd30bf60ac54f98e7488c3847be527b81a8",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/A_state.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/A_tsteps.npy",
+   "file": "zoom1/arrays/A_tsteps.npy",
+   "size": 2048128,
+   "sha256": "fabdeef32479514cb4262cec04fa90e68b559f634e023458d853e55f93c38562",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/A_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/E.npy",
+   "file": "zoom1/arrays/E.npy",
+   "size": 3328,
+   "sha256": "cb91a5bf4535250296b217ffa277a3b51e95ca99f7443ae97bf5dc91b0ce32f5",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/E.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/phi.npy",
+   "file": "zoom1/arrays/phi.npy",
+   "size": 5248,
+   "sha256": "5c45c7d559584887578dba4f0afa0e262aca369cd1fe676c9ff7515a960ff774",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/phi.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/progress.log",
+   "file": "zoom1/arrays/progress.log",
+   "size": 6247,
+   "sha256": "e3923463c9e04f39d984200c4bac65c4036fe3067c926f68625c2279cb63d9bc",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/zoom1/zoom1/arrays/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/zoom1/zoom1/pictures/zoom1_passA_95s.png",
+   "file": "zoom1/pictures/zoom1_passA_95s.png",
+   "size": 346571,
+   "sha256": "221715112090e07606838a7bc4fbea907668f0073b575b4ce28d8a00dca70af4",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/zoom1/zoom1/pictures/zoom1_passA_95s.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/cpu/zoom1/zoom1/pictures/zoom1_passA_95s.readback.json",
+   "file": "zoom1/pictures/zoom1_passA_95s.readback.json",
+   "size": 1099,
+   "sha256": "16b825193b6850dbfd56858abddaca0a8f2bc8fcd648cf49dd742d4e3e98616c",
+   "url": "/r2/data/fig13/fractal-time/runs/cpu/zoom1/zoom1/pictures/zoom1_passA_95s.readback.json"
+  }
+ ]
+}

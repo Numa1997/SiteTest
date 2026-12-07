@@ -1,0 +1,115 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/film-data-full-eye/",
+ "note": "Data of the watch, strobe and wall films and of the combined film rebuilt on Kaggle CPU (numakoudsie/fig-13-film-data-refresh v1, tools/fig13/film_data_refresh.py) from the fully watched eye (derived-full.json); rings still r1 (their full tail f-r200 is running); folders watch/, strobe/, wall/, combined/",
+ "total_bytes": 24421721,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/combined/data.json",
+   "file": "combined/data.json",
+   "size": 168558,
+   "sha256": "16eab520c5e6b0ac9fcfca2a555687dbb7795b65736e78e5c03285fb944416a9",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/combined/data.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/strobe/data.json",
+   "file": "strobe/data.json",
+   "size": 9011,
+   "sha256": "ac0a17e70cca951bfe5cc59de81c16c7440cecda68463a3e52c36b6e1bb01929",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/strobe/data.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/strobe/eye.webp",
+   "file": "strobe/eye.webp",
+   "size": 1076862,
+   "sha256": "383152a81770ebd06067948f7d75b6968419c40474cc8dc2922e1db7f0b05502",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/strobe/eye.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/strobe/leaf.png",
+   "file": "strobe/leaf.png",
+   "size": 2239378,
+   "sha256": "56bd145d04429a988be40ca0341db7aacd956637929683a5b41f01a76e323b6c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/strobe/leaf.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/wall/data.json",
+   "file": "wall/data.json",
+   "size": 9472,
+   "sha256": "a8c8bf2e6f44494067222a79693f641d1de2c3777e6ae0ba384ac621b514af2c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/wall/data.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/wall/points.bin",
+   "file": "wall/points.bin",
+   "size": 2994780,
+   "sha256": "014d2997e697dac5f180945ea5184c4f2e5b6fcd08217bf4b05ba78c1f56274d",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/wall/points.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/wall/wall.png",
+   "file": "wall/wall.png",
+   "size": 484019,
+   "sha256": "462cd59e235e5de3a61653158fef631354e9c07e27cd790deba38ff636090f46",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/wall/wall.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/watch/data.json",
+   "file": "watch/data.json",
+   "size": 12093,
+   "sha256": "1ffc8e5d730231251651939f6c0ff227d91829f0b9a6d2afc48b5bfdf8d9986d",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/watch/data.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/watch/eye_rgb.bin",
+   "file": "watch/eye_rgb.bin",
+   "size": 1555200,
+   "sha256": "b95fdfc20aceb49a2de6c9394316f586985eb6476a57b4a5545f7009be76c8b4",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/watch/eye_rgb.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/watch/eye_t.bin",
+   "file": "watch/eye_t.bin",
+   "size": 2073600,
+   "sha256": "a817035700430ea70ca2d64b35f0d33a33e00c431b767e986c46b15d12a5c713",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/watch/eye_t.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/watch/floor_rgb.bin",
+   "file": "watch/floor_rgb.bin",
+   "size": 1555200,
+   "sha256": "c946c8f0a5dad249b1ffca2d2a4ea511a644c37a5494f1cd05bd1c767b38333d",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/watch/floor_rgb.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/watch/floor_t.bin",
+   "file": "watch/floor_t.bin",
+   "size": 2073600,
+   "sha256": "611f2c66be7e23c32d63c9bc37c0359152465524314844196789d99cad7b1c50",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/watch/floor_t.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/watch/points.bin",
+   "file": "watch/points.bin",
+   "size": 2994780,
+   "sha256": "014d2997e697dac5f180945ea5184c4f2e5b6fcd08217bf4b05ba78c1f56274d",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/watch/points.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/watch/wall_rgb.bin",
+   "file": "watch/wall_rgb.bin",
+   "size": 3075072,
+   "sha256": "0914fd426a6e62bd8e46c73d0ad6f4f54279eb3b417a307b1339cc862f1e8e2e",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/watch/wall_rgb.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-data-full-eye/watch/wall_t.bin",
+   "file": "watch/wall_t.bin",
+   "size": 4100096,
+   "sha256": "51f87632f8b1122cde96995b0ea138edcf5363a923bf9193b3a2b8b916ffc130",
+   "url": "/r2/data/fig13/fractal-time/runs/film-data-full-eye/watch/wall_t.bin"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/s1/",
+ "note": "Kaggle run s1: the leaf (Poincare section theta1 = 0) at E = 91.06 J, 3840x2160, watched to 1000 units",
+ "total_bytes": 161262548,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/s1/F_L1_sheet_E91_4k.json",
+   "file": "F_L1_sheet_E91_4k.json",
+   "size": 1281,
+   "sha256": "649c08fa53dab464a5f9b5f97e62e2f52136133a1d908152eec184b8f4c565fe",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/s1/F_L1_sheet_E91_4k.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/s1/F_L1_sheet_E91_4k_gapmax.npy",
+   "file": "F_L1_sheet_E91_4k_gapmax.npy",
+   "size": 64502688,
+   "sha256": "ee3f8b14c90d703de1852ccc5431459bd5849ec002f7421868ea4f7b9b6ecfbc",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/s1/F_L1_sheet_E91_4k_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/s1/F_L1_sheet_E91_4k_index.npy",
+   "file": "F_L1_sheet_E91_4k_index.npy",
+   "size": 32251408,
+   "sha256": "b4a1444106137afb359f9735e2182dfcddd04d83d5d8b1c78d3e107204cbfa0f",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/s1/F_L1_sheet_E91_4k_index.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/s1/F_L1_sheet_E91_4k_tsteps.npy",
+   "file": "F_L1_sheet_E91_4k_tsteps.npy",
+   "size": 64502688,
+   "sha256": "0b45fa9bb79eb39358df72f034a94e96deb9b7f856f053e4913d4a2bd9f8e786",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/s1/F_L1_sheet_E91_4k_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/s1/params.json",
+   "file": "params.json",
+   "size": 988,
+   "sha256": "c94c0bc36588b909ceae5ea3440861ee2216555e2d4dffd447e3810a16a3bc20",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/s1/params.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/s1/progress.log",
+   "file": "progress.log",
+   "size": 3002,
+   "sha256": "6a34498f20bf94f7628ec285ca004e98c0154b8c73fca5b9fbb1ddb5101a763d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/s1/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/s1/timing.json",
+   "file": "timing.json",
+   "size": 493,
+   "sha256": "83de8bc6a9e18c189dd170f343942ef341b62fac05b68bda6d08ec35e8de7a55",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/s1/timing.json"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/v3/",
+ "note": "Kaggle run v3 (kaggle_fractal_deep.py): zoom 4 watched long, CPU eye sample check",
+ "total_bytes": 199089751,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v3/F_E0_cpu_eye_sample.json",
+   "file": "F_E0_cpu_eye_sample.json",
+   "size": 366,
+   "sha256": "11ec032a40ab73c18b2d0d4a1a7197704e8bf33468f2235aa7f4ad278d00820b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v3/F_E0_cpu_eye_sample.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v3/F_E0_cpu_eye_sample_tsteps.npy",
+   "file": "F_E0_cpu_eye_sample_tsteps.npy",
+   "size": 16512,
+   "sha256": "878f4d44a75254959051b7d04e088217baf3fcb458e87f9d41ca1d0a37487058",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v3/F_E0_cpu_eye_sample_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v3/F_E5_zoom4long.json",
+   "file": "F_E5_zoom4long.json",
+   "size": 1683,
+   "sha256": "0c5d4b73f44a5cf6543799c6bd3e58626e8ab03846f3e1f516c3846e7262e245",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v3/F_E5_zoom4long.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v3/F_E5_zoom4long_gapmax.npy",
+   "file": "F_E5_zoom4long_gapmax.npy",
+   "size": 132710528,
+   "sha256": "a2e7804e43fefda91a6b2cfa4d788ff347e92f32a1732960f847c06f156e86c0",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v3/F_E5_zoom4long_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v3/F_E5_zoom4long_tsteps.npy",
+   "file": "F_E5_zoom4long_tsteps.npy",
+   "size": 66355328,
+   "sha256": "7e2a78decc5f0429e396eac2b90ef2a44940efcfe798813b971d4294a5f5bd40",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v3/F_E5_zoom4long_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v3/params.json",
+   "file": "params.json",
+   "size": 1019,
+   "sha256": "08528d9504dcc89a7df4dc32c79321bba6d061b1e72e8c26c586149491ea9255",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v3/params.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v3/progress.log",
+   "file": "progress.log",
+   "size": 3491,
+   "sha256": "7e34721acabdc630d26361ae39553cdf81e617b83e3ffd38962fc23739eb91b1",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v3/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v3/timing.json",
+   "file": "timing.json",
+   "size": 824,
+   "sha256": "ce099a71c89d78850e7bcc6a61f55b849a7a2d9a987e6281eace4cac3dfd669b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v3/timing.json"
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Breathing Ellipse</title>
+<!-- CORRECTED IN PLACE (7 Dec 2026, Numa preferred the originals to the combined film): scene 2 now says height shrinks the ellipse and folding rocks it (±22.5°) and can enlarge it, with size and tilt computed in the readout; scene 4 no longer says only one thing is kept (V8 in notes/fig13/collection/islands-film/VERIFICATION.md); the speed factor shows only while the clock runs. -->
+<!-- Fig. 13 film "The breathing ellipse" (5 December 2026, big-space plots session), from the skill explainer-film's template (1080 x 1920,
+     30 frames a second). It answers Numa's question: a kick of 40 J starts on the ellipse K(p) = 40 J; does its momentum point stay on it?
+     The page integrates two pendulums (the first kick of each crowd in crowds.json: calm phi 80.86 deg, wild phi 21.09 deg) with the
+     equations and step of the Fig. 13 kernels, stores them by time, and draws at each moment the ellipse on which the momenta must lie:
+     p^T M(theta)^-1 p / 2 = E - V(theta). It proves its numbers in FILM.checks(). -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1676px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:26px; line-height:1.5; color:var(--ink2); white-space:pre; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">The breathing ellipse</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', MUTED = '#b9a59b', ACC = '#e2a2aa', DARK = '#140d10', BLUE = '#8ce6ff';
+const FPS = 30, W = 1024, CALM = BLUE, WILD = ACC;
+
+const SC = [
+    ['ring', 9, '1 · HANGING STRAIGHT', 'All kicks of 40 J', 'While both rods hang straight, every momentum pair with 40 J of motion lies on this dashed ellipse.'],
+    ['leave', 13, '2 · THE POINT LEAVES', 'Height shrinks it, folding rocks it', 'Rising rods take energy from motion, so the ellipse shrinks. Folding the rods changes the masses each push moves, so it rocks and can grow.'],
+    ['long', 16, '3 · A LONGER WATCH', 'Tidy pattern, or scribble', 'Over 60 seconds the blue point draws a tidy pattern. The pink point scribbles in every direction.'],
+    ['kept', 12, '4 · ENERGY IS KEPT', 'Motion plus height stays fixed', 'Each point always sits on its own moving ellipse: total energy never changes. The blue one also keeps a hidden second quantity.'],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+
+// ------------------------------------------------------------ physics (same equations and step as tools/fig13/kaggle_fractal_deep.py)
+let D, PA, PB, PC, U1, U2, H;
+const TMAX = 60, SUB = 20; let NS, TR = {}, EMAX = 0, ONEL = 0;
+function deriv(q1, q2, p1, p2, o) {
+    const d = q1 - q2, cs = Math.cos(d), sn = Math.sin(d), det = PA * PB - PC * PC * cs * cs;
+    const w1 = (PB * p1 - PC * cs * p2) / det, w2 = (PA * p2 - PC * cs * p1) / det, e = PC * w1 * w2 * sn;
+    o[0] = w1; o[1] = w2; o[2] = -e - U1 * Math.sin(q1); o[3] = e - U2 * Math.sin(q2);
+}
+const k1 = new Float64Array(4), k2 = new Float64Array(4), k3 = new Float64Array(4), k4 = new Float64Array(4);
+function rk4(y, h) {
+    deriv(y[0], y[1], y[2], y[3], k1);
+    deriv(y[0] + .5 * h * k1[0], y[1] + .5 * h * k1[1], y[2] + .5 * h * k1[2], y[3] + .5 * h * k1[3], k2);
+    deriv(y[0] + .5 * h * k2[0], y[1] + .5 * h * k2[1], y[2] + .5 * h * k2[2], y[3] + .5 * h * k2[3], k3);
+    deriv(y[0] + h * k3[0], y[1] + h * k3[1], y[2] + h * k3[2], y[3] + h * k3[3], k4);
+    for (let i = 0; i < 4; i++) y[i] += h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+}
+const Vof = (q1, q2) => U1 * (1 - Math.cos(q1)) + U2 * (1 - Math.cos(q2));
+function Kof(q1, q2, p1, p2) { const cs = Math.cos(q1 - q2), det = PA * PB - PC * PC * cs * cs; return (PB * p1 * p1 - 2 * PC * cs * p1 * p2 + PA * p2 * p2) / (2 * det); }
+function simulate() {
+    NS = Math.round(TMAX / (SUB * H)) + 1;
+    for (const nm of ['calm', 'chaos']) {
+        const c = D.crowds[nm], y = new Float64Array([0, 0, c.p1[0], c.p2[0]]), a = new Float64Array(NS * 4), E0 = Kof(0, 0, y[2], y[3]);
+        for (let s = 0; s < NS; s++) {
+            if (s) for (let k = 0; k < SUB; k++) rk4(y, H);
+            a.set(y, s * 4); EMAX = Math.max(EMAX, Math.abs(Kof(y[0], y[1], y[2], y[3]) + Vof(y[0], y[1]) - E0));
+        }
+        TR[nm] = { a, E0 };
+    }
+}
+const st = (nm, t) => { const s = clamp(Math.round(t / (SUB * H)), 0, NS - 1), a = TR[nm].a; return [a[s * 4], a[s * 4 + 1], a[s * 4 + 2], a[s * 4 + 3], s]; };
+// the ellipse of allowed momenta at angles (q1, q2) and energy E: p^T M^-1 p / 2 = E - V, drawn as p = sqrt(2(E - V)) M^(1/2) (cos s, sin s)
+function ellipsePts(q1, q2, E) {
+    const cs = Math.cos(q1 - q2), a = PA, b = PB, c = PC * cs, r = Math.max(0, 2 * (E - Vof(q1, q2)));
+    const tr = a + b, dt = a * b - c * c, disc = Math.sqrt(Math.max(0, tr * tr / 4 - dt)), l1 = tr / 2 + disc, l2 = tr / 2 - disc;
+    const ang = Math.abs(c) < 1e-15 ? (a >= b ? 0 : Math.PI / 2) : Math.atan2(l1 - a, c), ux = Math.cos(ang), uy = Math.sin(ang);
+    const out = []; for (let i = 0; i <= 180; i++) { const s = i / 180 * 2 * Math.PI, x = Math.sqrt(l1 * r) * Math.cos(s), y = Math.sqrt(l2 * r) * Math.sin(s); out.push([ux * x - uy * y, uy * x + ux * y]); }
+    return out;
+}
+function tPhys(f) {
+    if (f < ST.leave[0]) return 0;
+    if (f < ST.long[0]) return 4 * clamp((sec('leave', f) - 2) / 10, 0, 1);              // 4 s in 10 s: 0.4 x true speed, to see the ellipse breathe
+    if (f < ST.kept[0]) return 4 + 56 * clamp((sec('long', f) - 1.5) / 13.5, 0, 1);       // 56 s in 13.5 s: 4.1 x
+    return 60;
+}
+// the speed factor is printed only while the clock runs (it is held still for the first seconds of scenes 2 and 3)
+const speed = f => f >= ST.leave[0] && f < ST.long[0] ? (sec('leave', f) > 2 && sec('leave', f) < 12 ? 0.4 : 0) : f >= ST.long[0] && f < ST.kept[0] ? (sec('long', f) > 1.5 && sec('long', f) < 15 ? 56 / 13.5 : 0) : 0;
+
+// ------------------------------------------------------------ drawing: two momentum planes side by side, each with a small pendulum
+const PAN = { calm: [0, 0], chaos: [524, 0] }, PR = 13, PS = 500 / (2 * PR);       // p from -13 to 13 kg m^2/s across 500 px
+const scr = (nm, p1, p2) => [PAN[nm][0] + 250 + PS * p1, PAN[nm][1] + 250 - PS * p2];
+function label(g, txt, x, y, col, size, align) {
+    size = size || 24; g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 12, W - w - 12); y = clamp(y, size + 6, W - 14);
+    g.fillStyle = 'rgba(20,13,16,.78)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y);
+}
+function poly(g, nm, pts, col, lw, alpha, dash) {
+    g.save(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash || []); g.beginPath();
+    pts.forEach((p, i) => { const q = scr(nm, p[0], p[1]); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.stroke(); g.restore();
+}
+function panel(g, nm, f, t, a) {
+    const [x0, y0] = PAN[nm], col = nm === 'calm' ? CALM : WILD; g.save(); g.globalAlpha = a;
+    g.save(); g.beginPath(); g.rect(x0, y0, 500, 500); g.clip();
+    g.strokeStyle = 'rgba(245,241,234,.35)'; g.lineWidth = 1.5; g.strokeRect(x0 + 1, y0 + 1, 498, 498);
+    g.strokeStyle = 'rgba(245,241,234,.2)'; g.beginPath(); g.moveTo(x0 + 250, y0 + 8); g.lineTo(x0 + 250, y0 + 492); g.moveTo(x0 + 8, y0 + 250); g.lineTo(x0 + 492, y0 + 250); g.stroke();
+    poly(g, nm, ellipsePts(0, 0, 40), INK, 2, 0.75 * a, [10, 8]);                                    // the kick ellipse K(p) = 40 J
+    const s = st(nm, t);
+    if (f >= ST.leave[0]) {                                                                           // the trail of the momentum point
+        const n = s[4], A = TR[nm].a, from = Math.max(0, n - (f < ST.long[0] ? 400 : 4000)), pts = [];
+        for (let k = from; k <= n; k += 1) pts.push([A[k * 4 + 2], A[k * 4 + 3]]);
+        if (pts.length > 1) poly(g, nm, pts, col, f < ST.long[0] ? 2.5 : 2.0, (f < ST.long[0] ? 0.8 : 0.85) * a);     // scene 3: thicker and brighter (the thin blue trail was hard to see)
+    }
+    const eA = f >= ST.leave[0] ? ramp('leave', f, 0.6, 1.2) : 0;                                    // the ellipse of this moment
+    if (eA > 0.01) poly(g, nm, ellipsePts(s[0], s[1], TR[nm].E0), col, 4, eA * a);
+    const q = scr(nm, s[2], s[3]); g.fillStyle = col; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke();
+    // the pendulum itself, small, in the lower right corner of the panel
+    const px = x0 + 410, py = y0 + 360, L = 42, ax = px + L * Math.sin(s[0]), ay = py + L * Math.cos(s[0]), bx = ax + L * Math.sin(s[1]), by = ay + L * Math.cos(s[1]);
+    g.fillStyle = 'rgba(20,13,16,.85)'; g.fillRect(px - 92, py - 92, 184, 184); g.strokeStyle = 'rgba(245,241,234,.3)'; g.strokeRect(px - 92, py - 92, 184, 184);
+    g.strokeStyle = col; g.lineWidth = 5; g.beginPath(); g.moveTo(px, py); g.lineTo(ax, ay); g.lineTo(bx, by); g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(px, py, 4, 0, 7); g.fill();
+    g.restore();
+    label(g, nm === 'calm' ? `calm kick · φ ${D.crowds.calm.phi_deg.toFixed(1)}°` : `wild kick · φ ${D.crowds.chaos.phi_deg.toFixed(1)}°`, x0 + 16, y0 + 36, col, 21);
+    label(g, 'p₁ →', x0 + 488, y0 + 274, INK, 19, 'right'); label(g, 'p₂ ↑', x0 + 258, y0 + 72, INK, 19);
+    g.restore();
+}
+function legend(g, a) {
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a;
+    g.setLineDash([10, 8]); g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(40, 600); g.lineTo(110, 600); g.stroke(); g.setLineDash([]);
+    label(g, 'kicks of 40 J, rods hanging straight:  K(p) = 40 J', 128, 610, INK, 22);
+    g.lineWidth = 4; g.strokeStyle = CALM; g.beginPath(); g.moveTo(40, 660); g.lineTo(72, 660); g.stroke(); g.strokeStyle = WILD; g.beginPath(); g.moveTo(78, 660); g.lineTo(110, 660); g.stroke();
+    label(g, 'allowed momenta at this moment:  K = 40 J − V(θ)', 128, 670, INK, 22);
+    label(g, 'axes: p₁, p₂ in kg m²/s, from −13 to 13', 40, 730, MUTED, 20);
+    g.restore();
+}
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1); window.__f = f;
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    const t = tPhys(f), a = ramp('ring', f, 0.2, 1.4);
+    panel(g, 'calm', f, t, a); panel(g, 'chaos', f, t, a); legend(g, a);
+    captions(f); readout(f, t);
+}
+function readout(f, t) {
+    const v = nm => { const s = st(nm, t); return [Kof(s[0], s[1], s[2], s[3]), Vof(s[0], s[1]), Kof(0, 0, s[2], s[3])]; }, b = v('calm'), p = v('chaos'), sp = speed(f);
+    // size of the moving ellipse against the dashed one: area ∝ (E − V)·√det M(θ); tilt of its long axis: ½·atan(2C cos(θ₁−θ₂) / (A − B))
+    const sz = nm => { const s = st(nm, t), c = Math.cos(s[0] - s[1]); return (TR[nm].E0 - Vof(s[0], s[1])) * Math.sqrt(PA * PB - PC * PC * c * c) / (TR[nm].E0 * Math.sqrt(PA * PB - PC * PC)); };
+    const tl = nm => { const s = st(nm, t); return 0.5 * Math.atan2(2 * PC * Math.cos(s[0] - s[1]), PA - PB) * 180 / Math.PI; };
+    const s = `t = ${t.toFixed(2)} s   ${sp ? `(${sp.toFixed(2)} × true speed)` : ''}\n` +
+        `blue  motion ${b[0].toFixed(2).padStart(6)} + height ${b[1].toFixed(2).padStart(5)} = ${(b[0] + b[1]).toFixed(4)} J\n` +
+        `pink  motion ${p[0].toFixed(2).padStart(6)} + height ${p[1].toFixed(2).padStart(5)} = ${(p[0] + p[1]).toFixed(4)} J\n` +
+        (f >= ST.leave[0] && f < ST.long[0] ? `size against dashed: blue ${sz('calm').toFixed(2)}, pink ${sz('chaos').toFixed(2)};  tilt ${tl('calm').toFixed(1)}°, ${tl('chaos').toFixed(1)}°`
+          : `K(p) as if hanging straight:  blue ${b[2].toFixed(1)} J   pink ${p[2].toFixed(1)} J`);
+    if ($('read').textContent !== s) $('read').textContent = s;
+}
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
+    add('both pendulums keep their energy over 60 s below the readout last digit, 5e-5 J (largest drift, J)', EMAX < 5e-5, EMAX.toExponential(2));
+    add('both start energies are 40 J within 0.15 J', ['calm', 'chaos'].every(n => Math.abs(TR[n].E0 - 40) < 0.15), `${TR.calm.E0.toFixed(4)}, ${TR.chaos.E0.toFixed(4)}`);
+    let worst = 0; for (const nm of ['calm', 'chaos']) for (let tt = 0; tt <= 60; tt += 0.5) { const s = st(nm, tt), e = ellipsePts(s[0], s[1], TR[nm].E0);
+        for (const p of e) worst = Math.max(worst, Math.abs(Kof(s[0], s[1], p[0], p[1]) - (TR[nm].E0 - Vof(s[0], s[1])))); }
+    add('every drawn ellipse is the set p^T M^-1 p / 2 = E - V (largest residual, J)', worst < 1e-9, worst.toExponential(2));
+    let off = 0; for (const nm of ['calm', 'chaos']) for (let tt = 0.5; tt <= 60; tt += 0.5) { const s = st(nm, tt); off = Math.max(off, Math.abs(Kof(0, 0, s[2], s[3]) - 40)); }
+    add('caption 4: the points leave the dashed ellipse (largest |K(p) - 40| J over the 60 s)', off > 5, off.toFixed(2));
+    let inside = 0; for (let tt = 0; tt <= 60; tt += 0.5) for (const nm of ['calm', 'chaos']) { const s = st(nm, tt); inside = Math.max(inside, Math.abs(s[2]) / PR, Math.abs(s[3]) / PR); }
+    add('the momenta stay inside the drawn axes (largest |p| / 13)', inside < 1, inside.toFixed(3));
+    let amax = 0, amin = 9, tmx = 0; for (let tt = 0; tt <= 60; tt += 0.05) for (const nm of ['calm', 'chaos']) { const s = st(nm, tt), c = Math.cos(s[0] - s[1]), a = (TR[nm].E0 - Vof(s[0], s[1])) * Math.sqrt(PA * PB - PC * PC * c * c) / (TR[nm].E0 * Math.sqrt(PA * PB - PC * PC)); if (nm === 'calm') amax = Math.max(amax, a); amin = Math.min(amin, a); tmx = Math.max(tmx, Math.abs(0.5 * Math.atan2(2 * PC * c, PA - PB) * 180 / Math.PI)); }
+    add('caption 2: the ellipse can grow (the blue one is larger than the dashed one at times) and shrinks (smallest size)', amax > 1 && amin < 0.5, `blue largest ${amax.toFixed(3)}, smallest of both ${amin.toFixed(3)}`);
+    add('caption 2: it rocks by at most 22.5° (½·atan(2C/(A − B)) = 22.5° exactly)', tmx <= 22.5 + 1e-9 && tmx > 22, tmx.toFixed(3));
+    SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    return out;
+}
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    D = await (await fetch('crowds.json')).json();
+    PA = D.physics.A; PB = D.physics.B; PC = D.physics.C; U1 = D.physics.U1; U2 = D.physics.U2; H = D.step_s;
+    simulate();
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>

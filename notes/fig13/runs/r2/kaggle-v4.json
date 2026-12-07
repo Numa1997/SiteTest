@@ -1,0 +1,52 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/v4/",
+ "note": "Kaggle run v4: the eye 3840x2160, centre (0,0), 28.8 kg m2/s wide, 300 units; tsteps int32 (H,W,2) thresholds 0.01/0.1, gapmax at 10/30/100/300 units",
+ "total_bytes": 199071938,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v4/F_E5_eye4k.json",
+   "file": "F_E5_eye4k.json",
+   "size": 1628,
+   "sha256": "0cae7f5abbfa3138cfdcb0eac9cb70117c820a11a7ce40c27e0668170304373d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v4/F_E5_eye4k.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v4/F_E5_eye4k_gapmax.npy",
+   "file": "F_E5_eye4k_gapmax.npy",
+   "size": 132710528,
+   "sha256": "27e9d9b7d345171d141669a53d618665207049b2b32d2a6a9a92d01197789da4",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v4/F_E5_eye4k_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v4/F_E5_eye4k_tsteps.npy",
+   "file": "F_E5_eye4k_tsteps.npy",
+   "size": 66355328,
+   "sha256": "19ffb322986a5917a7eace5c1079610c13a22167c4f3407dc9118e595eb5304a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v4/F_E5_eye4k_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v4/params.json",
+   "file": "params.json",
+   "size": 965,
+   "sha256": "aa03811c1a643f4785391af40ff1112d5a9e7159f13269a2ea141d75edf7ff4c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v4/params.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v4/progress.log",
+   "file": "progress.log",
+   "size": 2874,
+   "sha256": "437fcfbba306c610fa73cd16c06d8ec5fde9db411872e4d2ec61140a9d708d70",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v4/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/v4/timing.json",
+   "file": "timing.json",
+   "size": 615,
+   "sha256": "4fed8a46d82e01e14122cd5c232e570bf4176051d070fd5bd446767ec71db267",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/v4/timing.json"
+  }
+ ]
+}

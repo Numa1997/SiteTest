@@ -1,0 +1,17 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-03/kaggle-run/",
+ "note": "The earlier Kaggle film of the parting-time fractal (141 s), once added in 457e1672 and removed in 6ba84638 (so it is only in the branch history). Stored in R2 by the ratio-study session on 4 December 2026; size and SHA-256 checked again by the fractal session through https://phyeinusul.com/r2/<key>.",
+ "total_bytes": 67706177,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-03/kaggle-run/fractal-time.mp4",
+   "file": "fractal-time.mp4",
+   "size": 67706177,
+   "sha256": "105f2dddb37ff970aaf12ffec345444d4acfca1ac7e25d98fcb23a7fe276be3f",
+   "url": "/r2/data/fig13/fractal-time/2026-12-03/kaggle-run/fractal-time.mp4"
+  }
+ ]
+}

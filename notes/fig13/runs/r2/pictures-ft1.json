@@ -1,0 +1,108 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/pictures/ft1/",
+ "note": "Pictures of the first fractal-time run",
+ "total_bytes": 41915787,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/fractal-time-eye-T10.png",
+   "file": "fractal-time-eye-T10.png",
+   "size": 1552264,
+   "sha256": "c8a6edd84fc5189e184b247ceb334d36c7aa6450513c6b5e188a2ec99ab3c4b6",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/fractal-time-eye-T10.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/fractal-time-eye-T30.png",
+   "file": "fractal-time-eye-T30.png",
+   "size": 5882280,
+   "sha256": "577fa8a304147f4ced8adb8cc161dff0e3a1e15926c2aa8ec9841ee0911cf25d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/fractal-time-eye-T30.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/fractal-time-eye.png",
+   "file": "fractal-time-eye.png",
+   "size": 7101054,
+   "sha256": "044f903de0c95fedaf5a6927090f49bd60b230bf5bf678f0576331f40d4e1014",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/fractal-time-eye.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/fractal-time-map.png",
+   "file": "fractal-time-map.png",
+   "size": 2073222,
+   "sha256": "b31279e8d3fad22a1cfeeb05fe21f0421f556a0eff71ca3417b51b5ee75d0d84",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/fractal-time-map.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/fractal-time-zoom0.png",
+   "file": "fractal-time-zoom0.png",
+   "size": 1846571,
+   "sha256": "7684020f01f6dae4727a4e9727c89aae1dcf2088c58da1cd76469ef049ff83a6",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/fractal-time-zoom0.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/fractal-time-zoom1.png",
+   "file": "fractal-time-zoom1.png",
+   "size": 3508832,
+   "sha256": "c133b2c8f95322269e54a0427851cd892a31a6066de9ff173ad1c8cbe8119ed8",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/fractal-time-zoom1.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/fractal-time-zoom2.png",
+   "file": "fractal-time-zoom2.png",
+   "size": 3705093,
+   "sha256": "c87081da91c5f31d4a393cfd20de03a410a987b253443df605a27f74c51cc5e8",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/fractal-time-zoom2.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/fractal-time-zoom3.png",
+   "file": "fractal-time-zoom3.png",
+   "size": 3777437,
+   "sha256": "6702bd090cfc4551de13619c3b42780e092cd6b91d9672a0b3f4a389ba42e75c",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/fractal-time-zoom3.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/fractal-time-zoom4.png",
+   "file": "fractal-time-zoom4.png",
+   "size": 4050875,
+   "sha256": "b512498bdac6a8924d409bdf99f3d722e23ca37808d51881f8edd6a53ff374f5",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/fractal-time-zoom4.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/fractal-time-zoom5.png",
+   "file": "fractal-time-zoom5.png",
+   "size": 4126502,
+   "sha256": "705fe6c4c824a912b21fd29363ae8c67ccbfebc2c1f6cb9aaabbb9ffb3b8e29f",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/fractal-time-zoom5.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/look-eye.png",
+   "file": "look-eye.png",
+   "size": 737010,
+   "sha256": "680c7f73f0aa83a4d9b1c0639536ba06f01f8c8f8485db35ca037d5615802f5d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/look-eye.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/look-map.png",
+   "file": "look-map.png",
+   "size": 252966,
+   "sha256": "1d67e9f80a22868e5e24e5da6ab576db6efb894858134b26dd47921eb69702e0",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/look-map.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/look-zoom1.png",
+   "file": "look-zoom1.png",
+   "size": 1433412,
+   "sha256": "62ca7893ad9b224cc073f670353ab1ec10012dcc1e8d81213cc9a44a5102708b",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/look-zoom1.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/ft1/look-zoom4.png",
+   "file": "look-zoom4.png",
+   "size": 1868269,
+   "sha256": "42b4fd2db76207e5f65a8ce02c15c26eb088b22ebb18c77563ead781a8487752",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/ft1/look-zoom4.png"
+  }
+ ]
+}

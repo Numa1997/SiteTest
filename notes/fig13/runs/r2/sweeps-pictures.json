@@ -1,0 +1,1494 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/sweeps-pictures/",
+ "note": "Sweeps lam48 and mu48: 192 frames painted on the fixed scale (watch 31.9 s, colours to mid blue) with read-back proof.json, morph MP4s (kick, angle), 3-D stacks over the shape parameter (PNG, turntable MP4, npy)",
+ "total_bytes": 215327606,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48_kick_contact.png",
+   "file": "mu48_kick_contact.png",
+   "size": 317601,
+   "sha256": "71888eb2ae1fe6b18a853bc1e5b427c4fe7f59e457da8f1cbfc4bf6c4b8bb84d",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48_kick_contact.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48_kick_contact.png",
+   "file": "lam48_kick_contact.png",
+   "size": 282278,
+   "sha256": "3ba4465eee5d6b47eae7750931a6fa0e9fe0b3fe11538785010922bb04a2ac5f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48_kick_contact.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_15.png",
+   "file": "mu48/mu48_angle_15.png",
+   "size": 653653,
+   "sha256": "ac1f4b78c6e29eac224924c2eeb13e30fdc59c88d1d516ec1dc51705453fda13",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_15.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_25.png",
+   "file": "mu48/mu48_kick_25.png",
+   "size": 265666,
+   "sha256": "fd06df8d81fb29868d4f49872757a431bb7cc51a3a2c38807df56274a619dc99",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_25.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_28.png",
+   "file": "mu48/mu48_kick_28.png",
+   "size": 264171,
+   "sha256": "ba25bb694825ea4ab0e9150cde3978a5c49d8e90d7abe69171497bc14a294722",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_28.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_13.png",
+   "file": "mu48/mu48_kick_13.png",
+   "size": 279861,
+   "sha256": "74f5ada56611a8ff7549b4db9844aebf3ae3a365f8c9acc8bd47199ffbf3f157",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_13.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_36.png",
+   "file": "mu48/mu48_kick_36.png",
+   "size": 257589,
+   "sha256": "02ab4431c61ba50b692cf640e377750909775480924d199a96171e4db08eb789",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_36.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_32.png",
+   "file": "mu48/mu48_kick_32.png",
+   "size": 260295,
+   "sha256": "86c9c516c5bfe54d82c88549ec04620c0245743b597b26ea439c2679fb20bb5c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_32.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_33.png",
+   "file": "mu48/mu48_angle_33.png",
+   "size": 667186,
+   "sha256": "eda83f6caf34cd6bfc024bbfba66f0b226ad37251be3da3368e0c1073558d009",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_33.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_03.png",
+   "file": "mu48/mu48_angle_03.png",
+   "size": 658283,
+   "sha256": "a6399114b9849d6b87942793df01b206c128b7a26355017580c6c7c516b8c474",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_03.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_06.png",
+   "file": "mu48/mu48_angle_06.png",
+   "size": 653103,
+   "sha256": "01f0e647f96dfee9c7d8bdb7f9498aa2c6171c5a74641b58e2e897b69398062c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_06.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_35.png",
+   "file": "mu48/mu48_angle_35.png",
+   "size": 660934,
+   "sha256": "fb891c3cb86cd4e4ec864c69dea53225df76f3215d44a250827e9de7ea4b3e84",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_35.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_29.png",
+   "file": "mu48/mu48_kick_29.png",
+   "size": 263499,
+   "sha256": "9991e7c36eae89f21b7a37091da2209df597ec6bbab9d59413050bbee3c04cb6",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_29.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_37.png",
+   "file": "mu48/mu48_kick_37.png",
+   "size": 258140,
+   "sha256": "f123ecf42c3d203f8b93298b27037a2c4fb47d6da499c508b650cc7c37990e10",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_37.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_18.png",
+   "file": "mu48/mu48_kick_18.png",
+   "size": 274786,
+   "sha256": "a68c0a4af32717a5bb25d7bfd9fbff15d1e8462e065ea7bc14c6c58cb64d1410",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_18.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_02.png",
+   "file": "mu48/mu48_kick_02.png",
+   "size": 283476,
+   "sha256": "e05b5d250a30bb6a575b2bce3dbbb6eaf44f6f2121f0173bbfc3737903e05095",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_02.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_08.png",
+   "file": "mu48/mu48_angle_08.png",
+   "size": 658751,
+   "sha256": "bf0809a01407947617987d37855f3cef0e368265b2307871d4a9fae18ca00abb",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_08.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_19.png",
+   "file": "mu48/mu48_angle_19.png",
+   "size": 672007,
+   "sha256": "1f70f58e8a4e111b11dc25e227a85aba460d54f1387e819267eda14bd2470ec3",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_19.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_40.png",
+   "file": "mu48/mu48_angle_40.png",
+   "size": 641906,
+   "sha256": "8a119d734bafeabd7245b27a1ec4c281acf54caec24b880da95ee0839609a120",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_40.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_22.png",
+   "file": "mu48/mu48_kick_22.png",
+   "size": 268422,
+   "sha256": "0fba654d70f0315fa333690756f939ab306f27d1017fab9b7e5932a8e0016223",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_22.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_39.png",
+   "file": "mu48/mu48_angle_39.png",
+   "size": 648480,
+   "sha256": "15101081b44fedb9375a23439c5d539300e17b1de82632ac70688efa30a1d3a3",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_39.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_26.png",
+   "file": "mu48/mu48_angle_26.png",
+   "size": 674924,
+   "sha256": "8d615042dfe1ec3c1c38e32c3887dc7c43698b1258c3bd0069aef9d718ee0e1e",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_26.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_47.png",
+   "file": "mu48/mu48_angle_47.png",
+   "size": 607655,
+   "sha256": "41f98ea9b857e42aac8f2672a1adbea9bae22cd030853e91473d0fb048d2018c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_47.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_13.png",
+   "file": "mu48/mu48_angle_13.png",
+   "size": 651794,
+   "sha256": "d6c73f96f2f65396c18c5183a428bc47aa848f87a9f4791926a373957093af8c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_13.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_09.png",
+   "file": "mu48/mu48_angle_09.png",
+   "size": 670701,
+   "sha256": "bebf2d1eb9c0eeac7ff4d085238faac4bcb0ac2b1fadec8847a98ab48a9fffc4",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_09.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_35.png",
+   "file": "mu48/mu48_kick_35.png",
+   "size": 258641,
+   "sha256": "8c097269d14172ecd1d95266c38667f9adaebfc7bffe0ec24d6105bc5abb998f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_35.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_46.png",
+   "file": "mu48/mu48_kick_46.png",
+   "size": 253989,
+   "sha256": "caa497e88080ac0d0335d451ae6f0dbfa83bb81b27ce574d57bbeeea0f9a3b59",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_46.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_08.png",
+   "file": "mu48/mu48_kick_08.png",
+   "size": 283085,
+   "sha256": "fb0ba294fb7ddf739507ab4d832c1d03bbc7f6c9686a9ae7b7774c6a2b0ad147",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_08.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_12.png",
+   "file": "mu48/mu48_kick_12.png",
+   "size": 281950,
+   "sha256": "c8d5b3d8b867615c7a9a7e38dc582d2ddec4bce7694499d3194733cf3366d394",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_12.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/proof.json",
+   "file": "mu48/proof.json",
+   "size": 15473,
+   "sha256": "e89d2ad59ce908d6a0317c8abadac6aaf8952be8d4f3ed93e854e41c34761c53",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/proof.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_28.png",
+   "file": "mu48/mu48_angle_28.png",
+   "size": 673896,
+   "sha256": "b60dc07f3c829180aec7a11b49d80277767278d35d08757fd6c00410c62f2f20",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_28.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_23.png",
+   "file": "mu48/mu48_angle_23.png",
+   "size": 678289,
+   "sha256": "59ca270c079acae0bbbec2cba1d9fa24d41274e95d7a46f46adcd28221bf8368",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_23.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_47.png",
+   "file": "mu48/mu48_kick_47.png",
+   "size": 251724,
+   "sha256": "02e17b38e403e56d2d6baf7c90149ca43bacf3033ab49a4223a95345e37e005a",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_47.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_00.png",
+   "file": "mu48/mu48_kick_00.png",
+   "size": 283372,
+   "sha256": "d58272b45a799d1e041cd836f027abe1d7ef58807a1dbd7b7472355d276bc27c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_00.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_05.png",
+   "file": "mu48/mu48_angle_05.png",
+   "size": 652541,
+   "sha256": "ef55157d4dc35fe1ac3e31947bce4dd375f5c36171c9ae3cdf7e23cec790326d",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_05.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_20.png",
+   "file": "mu48/mu48_kick_20.png",
+   "size": 270455,
+   "sha256": "d8f5facf6645b5ad85638acb494212adb231bea82258497ddb105802e5419108",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_20.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_43.png",
+   "file": "mu48/mu48_angle_43.png",
+   "size": 628206,
+   "sha256": "f45b913f94d28cc5ac45d309e17f922696b5aa4521bbe37931234cd93d472f6f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_43.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_15.png",
+   "file": "mu48/mu48_kick_15.png",
+   "size": 277057,
+   "sha256": "0f6cb1d33208aa7b2123e96a6cf581d9972c2706ca9a2ee7475c9e2146a71440",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_15.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_17.png",
+   "file": "mu48/mu48_kick_17.png",
+   "size": 275615,
+   "sha256": "b9f1d104143ad2c8419baf767b896f4a0e0c648e94063e3a8fdc881d664c085b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_17.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_26.png",
+   "file": "mu48/mu48_kick_26.png",
+   "size": 264271,
+   "sha256": "5d7f678e7ac46f51d7bb008d2ca02e993a53ceeae477be0d106a560ae5764ea1",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_26.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48-angle.mp4",
+   "file": "mu48/mu48-angle.mp4",
+   "size": 11925477,
+   "sha256": "3c213a168f277c22d0bbec41e7e3a9b4f37573e08ff8001366efbc94ab3749a0",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48-angle.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_10.png",
+   "file": "mu48/mu48_angle_10.png",
+   "size": 670514,
+   "sha256": "53484357023d3924e95fa793c60ec0cd48d169f9fcba7a5d6098056eeba68cab",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_10.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_04.png",
+   "file": "mu48/mu48_angle_04.png",
+   "size": 652614,
+   "sha256": "13d79f7bd414ac73199316c1f27ae461299c02951b1dd7b90729bfbba69bb678",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_04.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_25.png",
+   "file": "mu48/mu48_angle_25.png",
+   "size": 677671,
+   "sha256": "adc6ae9e1c6fa5648a413ef022c16644d6d8cf7ecdc0f79e72e6a737d64521e0",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_25.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_27.png",
+   "file": "mu48/mu48_angle_27.png",
+   "size": 676476,
+   "sha256": "cad30729488f394df4cdad77263b197051d0bdc6aa3015810b7cd1a53145f32b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_27.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_22.png",
+   "file": "mu48/mu48_angle_22.png",
+   "size": 672767,
+   "sha256": "9a9364a995ce9929057c1717c547985e3d448e912b9084f2b64a127471befe80",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_22.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_11.png",
+   "file": "mu48/mu48_kick_11.png",
+   "size": 282823,
+   "sha256": "604940cb1868a57e3f63ba53b657c92bdae13bc454433320441a58d70c780240",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_11.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_17.png",
+   "file": "mu48/mu48_angle_17.png",
+   "size": 672352,
+   "sha256": "ee5a6e28cfe1bfa18bce50435ae0b93465873b9bf3bd64d9a577e0832b7dce86",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_17.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_38.png",
+   "file": "mu48/mu48_angle_38.png",
+   "size": 653719,
+   "sha256": "1d0ffc647928f5e45b11eacab4da9e380443bab76dc81068cb1f1153b2de4a9c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_38.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_05.png",
+   "file": "mu48/mu48_kick_05.png",
+   "size": 283062,
+   "sha256": "83731dc4e7e8c2c6183165b255db205da62b296712796095f33257cbd889ab7c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_05.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_44.png",
+   "file": "mu48/mu48_angle_44.png",
+   "size": 622675,
+   "sha256": "91e2243b1537a71cad6db62393920c098da8ca2a02669f1e7a02a5f08b76b811",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_44.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_45.png",
+   "file": "mu48/mu48_kick_45.png",
+   "size": 255146,
+   "sha256": "4878464c85fe2f337acbefa39a80a0e1c02887afcf068c1056f56e1568f25c7d",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_45.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_39.png",
+   "file": "mu48/mu48_kick_39.png",
+   "size": 257286,
+   "sha256": "22e63c777c6efcd4e32d7b170845d1e334d123073474afae2302070dc0d4fba1",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_39.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_04.png",
+   "file": "mu48/mu48_kick_04.png",
+   "size": 283912,
+   "sha256": "b4efb311c2267eeafc1f39f101e07b343ee07e877f3821f05377e9fd93c91886",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_04.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_34.png",
+   "file": "mu48/mu48_kick_34.png",
+   "size": 259330,
+   "sha256": "ff98a9c94c4a489048c3d8ea412a9c2067953edb85a838b30e7317bd9978fd64",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_34.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_16.png",
+   "file": "mu48/mu48_angle_16.png",
+   "size": 664732,
+   "sha256": "f9b924674f51bf73dc85eef20682277db7cf765b7ca6ff57eb678dd678458c4b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_16.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_14.png",
+   "file": "mu48/mu48_kick_14.png",
+   "size": 277539,
+   "sha256": "b30dd9d56b9704f0e2b3f0798b9ba9c6c6dea12ebfd61d0fb39f484e9950876d",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_14.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_27.png",
+   "file": "mu48/mu48_kick_27.png",
+   "size": 264997,
+   "sha256": "0d9ea2647c0c4a5869b1be9894236044cb1d3018ce98e1cc7524c3e17162b277",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_27.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_37.png",
+   "file": "mu48/mu48_angle_37.png",
+   "size": 659697,
+   "sha256": "949ccf46bc39b6eb2395301f431f8f9d4c11218174a84b3b43fbe72f2ed9e143",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_37.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_10.png",
+   "file": "mu48/mu48_kick_10.png",
+   "size": 284245,
+   "sha256": "8dbce140a2369c20835f765004a53037bd4c2d7e73519659a4e3c67debc70e3f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_10.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_43.png",
+   "file": "mu48/mu48_kick_43.png",
+   "size": 254632,
+   "sha256": "e87074b337d344d16b702129d758210171036683e7c16c97da3f64c342c35acb",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_43.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_02.png",
+   "file": "mu48/mu48_angle_02.png",
+   "size": 654559,
+   "sha256": "8ffcc82d7fe3b9fc169d4de4f7fa8877d8fedd20b3395209712d1469e468a565",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_02.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_42.png",
+   "file": "mu48/mu48_angle_42.png",
+   "size": 631229,
+   "sha256": "c122b1a8ddfc3eb150771caf16d9ed40f4ada59bfffb67d0adcb743b0d3cba42",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_42.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_19.png",
+   "file": "mu48/mu48_kick_19.png",
+   "size": 272814,
+   "sha256": "93e9be2218ef1c0080ce0606ab37ad8bedcd8fa7f614627d5b7ba3b42d4c22ab",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_19.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_14.png",
+   "file": "mu48/mu48_angle_14.png",
+   "size": 651207,
+   "sha256": "f876621964de16f7ab8e601fcae30fd2057a0188f7b40f8a6b5cbfdce7505b02",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_14.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_07.png",
+   "file": "mu48/mu48_kick_07.png",
+   "size": 282317,
+   "sha256": "7c2b8071ad0fe927244a29683a109e91cd5e86377644116747b5a12840fc3ca9",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_07.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_30.png",
+   "file": "mu48/mu48_angle_30.png",
+   "size": 671830,
+   "sha256": "9452129a36fdc10813f712280ba16e6e18c8fe3980e95b23777e405fb9c2b0c0",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_30.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_38.png",
+   "file": "mu48/mu48_kick_38.png",
+   "size": 257735,
+   "sha256": "41643c7f8a6da528360bd396bee93e59fb8ea0440c0d8af0b718879c1c036ade",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_38.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_16.png",
+   "file": "mu48/mu48_kick_16.png",
+   "size": 276867,
+   "sha256": "6b4ed97111b80641eb78ee4932c4358b3fe3150725cd8b740e1ffb1f6242c642",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_16.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_01.png",
+   "file": "mu48/mu48_angle_01.png",
+   "size": 656639,
+   "sha256": "8b5b6eb64a052aa7c673ca44400c7fcd24388f43edac0f2f066ec5ea415e451b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_01.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_31.png",
+   "file": "mu48/mu48_angle_31.png",
+   "size": 670064,
+   "sha256": "c785a9cba4aeaccff80c22ce249cfa4121d48e4a029656d5f391ebc1f3cc95a7",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_31.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_24.png",
+   "file": "mu48/mu48_kick_24.png",
+   "size": 265528,
+   "sha256": "c6afacbbb68350a0c0ccc76de3a573ff6f48389c77e46cb59ed512840fd9b6f5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_24.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_00.png",
+   "file": "mu48/mu48_angle_00.png",
+   "size": 662345,
+   "sha256": "fb48f897fc0f162d9719e4451c0111f8b59e9b05c2829d33b5de15b586ae20c4",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_00.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_18.png",
+   "file": "mu48/mu48_angle_18.png",
+   "size": 674079,
+   "sha256": "34343d3c88209161b242f0338a5a731f8466c7b4134c9e1f2294415054e80e1f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_18.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_42.png",
+   "file": "mu48/mu48_kick_42.png",
+   "size": 255591,
+   "sha256": "4fc3ec78e952808e508d041abfce7f1515074d921388d3bd6390b3b29ae26538",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_42.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_03.png",
+   "file": "mu48/mu48_kick_03.png",
+   "size": 283830,
+   "sha256": "48c2ed555671ca4f56db36f1658e3fca6cc40c4fb712aa9a731adbdc57027dc2",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_03.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_06.png",
+   "file": "mu48/mu48_kick_06.png",
+   "size": 283273,
+   "sha256": "a7826a8941748e4c1665d03bd1f823fb15913ee184f41afda1078b277405a566",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_06.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_23.png",
+   "file": "mu48/mu48_kick_23.png",
+   "size": 266347,
+   "sha256": "36603240e3d0617a2f205fbf3f7244d2f5636923f058e3312eda7cef6545fae1",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_23.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_01.png",
+   "file": "mu48/mu48_kick_01.png",
+   "size": 284225,
+   "sha256": "2c0fb089a4991940bb80866854dd8c57294dca0888b0724b57a03d09dd0c428c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_01.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_41.png",
+   "file": "mu48/mu48_angle_41.png",
+   "size": 638507,
+   "sha256": "50d345a8c01258f833bff1e873944c0e3fc88ed6f87dde7d8b85a258a3849418",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_41.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_46.png",
+   "file": "mu48/mu48_angle_46.png",
+   "size": 611428,
+   "sha256": "8bff1b2204493268b9c61ce37fb017975516dd69471b8d26d40b226d28bc0772",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_46.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_45.png",
+   "file": "mu48/mu48_angle_45.png",
+   "size": 619317,
+   "sha256": "18d98856093af3a74be7555d875ced6938196662d86f7b0edb64eab343dc21fa",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_45.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_09.png",
+   "file": "mu48/mu48_kick_09.png",
+   "size": 284299,
+   "sha256": "6b737c78e7e142cc6faf499e756b160d6ea448d5d45b779ebeb574fe9e099e29",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_09.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_36.png",
+   "file": "mu48/mu48_angle_36.png",
+   "size": 660333,
+   "sha256": "3881429b6e411d6f290cf45e957b1a243bd4234afb33ecc6071b282e505043a1",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_36.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_20.png",
+   "file": "mu48/mu48_angle_20.png",
+   "size": 672142,
+   "sha256": "cc2cf4edff6da2a559813b1a128d7ae5d071e35f3c63788f8faaac23cf41a1e4",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_20.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_40.png",
+   "file": "mu48/mu48_kick_40.png",
+   "size": 255659,
+   "sha256": "9111679461b468d9d50c2c04210838f93d2d9be07bad4819d30a2e9239b905e5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_40.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_31.png",
+   "file": "mu48/mu48_kick_31.png",
+   "size": 261560,
+   "sha256": "dbd355fa1958626ed45e01415d7a38d6da870a4270fa9b927a8224d702219b26",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_31.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_41.png",
+   "file": "mu48/mu48_kick_41.png",
+   "size": 255788,
+   "sha256": "be6dd7cf68d3fe15ff3436229e0997a3003311b3ebcafce3c0f8d5e57b26cbcc",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_41.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_21.png",
+   "file": "mu48/mu48_kick_21.png",
+   "size": 270159,
+   "sha256": "1138c12ab960a99cf16ad50f752629bf99ca9dcea68077c5e9296bb243a4d5b9",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_21.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_29.png",
+   "file": "mu48/mu48_angle_29.png",
+   "size": 672001,
+   "sha256": "ec9694890bd0c6ac96790f397d05d587f43a6bd87b8258d55fae58f0c3c580b3",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_29.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_11.png",
+   "file": "mu48/mu48_angle_11.png",
+   "size": 664644,
+   "sha256": "29d340a3afa3a893022028090ad7f28304555392b5a4aaafd39a40f17f5453f8",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_11.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_30.png",
+   "file": "mu48/mu48_kick_30.png",
+   "size": 262912,
+   "sha256": "07b3381ab20f93ea7c92955eafed33d421bf6dc8ef5da767e0d3c9fd02852b3b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_30.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_21.png",
+   "file": "mu48/mu48_angle_21.png",
+   "size": 672855,
+   "sha256": "1afb8ab78e0a7967fbbe81838cab6cbf3e4d9f4525a9244641be40cf524c50ba",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_21.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_12.png",
+   "file": "mu48/mu48_angle_12.png",
+   "size": 656190,
+   "sha256": "45c0aed49a1cc8b694226efae1446ae2cfbd74a85a0fd4a8b5040e57cf19399c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_12.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_33.png",
+   "file": "mu48/mu48_kick_33.png",
+   "size": 259457,
+   "sha256": "a73b348fe976cd60d926af98a541d4f66bc50b2f90ebf6d8e1bd0e037dd43dac",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_33.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_34.png",
+   "file": "mu48/mu48_angle_34.png",
+   "size": 664195,
+   "sha256": "3d5a972fbb7c0e7dc409e17b43a38ccba3378e6c6d1198e8e6ad04d9f0b61400",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_34.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_44.png",
+   "file": "mu48/mu48_kick_44.png",
+   "size": 254036,
+   "sha256": "5a8e34c1a5e9ad31d5fb4ad06f8a1bc4fb0ece35b5d1033d6368078776ca1dc8",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_kick_44.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_32.png",
+   "file": "mu48/mu48_angle_32.png",
+   "size": 669042,
+   "sha256": "8c388aa3f66e40cac95a4a7ecdc12954bdce963d043d9be1143bad244c22435f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_32.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_24.png",
+   "file": "mu48/mu48_angle_24.png",
+   "size": 679691,
+   "sha256": "50e7a326b4ce6b926d243b7748e5bf50e1c70079f2e56d210b05787f8cecb38a",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_24.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48-kick.mp4",
+   "file": "mu48/mu48-kick.mp4",
+   "size": 6183524,
+   "sha256": "cd835c21c525f4259ec0ab4360fc34daf429481272d518724b03d2c6764d673b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48-kick.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_07.png",
+   "file": "mu48/mu48_angle_07.png",
+   "size": 657937,
+   "sha256": "e86f1ee6d2042a12d1da0462cec13f9866545a5722a3953e555dcd40c05dd94f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/mu48_angle_07.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/3d/mu48_angle_stack-turn.mp4",
+   "file": "mu48/3d/mu48_angle_stack-turn.mp4",
+   "size": 16761588,
+   "sha256": "7d0524a45900ff237aa106aeb18b01beafcfb9ab6830925a60e4e9ab639598d2",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/3d/mu48_angle_stack-turn.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/3d/mu48_kick_stack.png",
+   "file": "mu48/3d/mu48_kick_stack.png",
+   "size": 596303,
+   "sha256": "a67609b6332cad1ad9b58609c04e4db958a2fcef819c6c185d89c7c0b40d64c4",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/3d/mu48_kick_stack.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/3d/mu48_kick_stack.npy",
+   "file": "mu48/3d/mu48_kick_stack.npy",
+   "size": 6220928,
+   "sha256": "c959ec09188717996868eac7c621e185bfa5673854c34fbdbcb4c45954abf756",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/3d/mu48_kick_stack.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/3d/mu48_kick_stack-turn.mp4",
+   "file": "mu48/3d/mu48_kick_stack-turn.mp4",
+   "size": 13220644,
+   "sha256": "0756544ab21e83126154f9aa0fef1ccfea98cce2925ca70ee4e34e55d98e72d6",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/3d/mu48_kick_stack-turn.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/3d/mu48_angle_stack.png",
+   "file": "mu48/3d/mu48_angle_stack.png",
+   "size": 599907,
+   "sha256": "ecc611b776bdb45785959e18929546ddef0c15ce4c35c4036aad0eb70a43b899",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/3d/mu48_angle_stack.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/mu48/3d/mu48_angle_stack.npy",
+   "file": "mu48/3d/mu48_angle_stack.npy",
+   "size": 6220928,
+   "sha256": "9fd2e517cb71e8494601a0858635d9676ec18e45f99ea2ac2bb9f8c8fbf8aaf2",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/mu48/3d/mu48_angle_stack.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_44.png",
+   "file": "lam48/lam48_kick_44.png",
+   "size": 278090,
+   "sha256": "374745984b72f0c092b701ccd00fc0fbeb84a3926a074232d4ebb519bd2590a2",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_44.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_04.png",
+   "file": "lam48/lam48_angle_04.png",
+   "size": 702891,
+   "sha256": "33230533f93552c0b89a97b150f7f4d397663459ed3137c8ac5078e81e2d8075",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_04.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_47.png",
+   "file": "lam48/lam48_kick_47.png",
+   "size": 268702,
+   "sha256": "bdcac06c23aab11aae20cc351139fcecd0f0e052757b336e6cc9bb4502ec3d1c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_47.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_26.png",
+   "file": "lam48/lam48_kick_26.png",
+   "size": 276643,
+   "sha256": "6bbaa23db17e2a48baca9f5ba455a978829d55708c4d9371572c25b105ccbefd",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_26.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_24.png",
+   "file": "lam48/lam48_angle_24.png",
+   "size": 675040,
+   "sha256": "ca2a94887a1ed89162fde55545aebc39ec987ff4db3b1789017a24f580e05d0e",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_24.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_25.png",
+   "file": "lam48/lam48_angle_25.png",
+   "size": 663848,
+   "sha256": "eb45a97b04121b5dcd15b7c2f27525194856f3a5323e93d60232664b7e6a69e3",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_25.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_08.png",
+   "file": "lam48/lam48_kick_08.png",
+   "size": 185167,
+   "sha256": "e35d872826aa7f11cdb9155fb5b4c23dc8c2c5240e09ed52fc387aa78df17fbc",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_08.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_28.png",
+   "file": "lam48/lam48_kick_28.png",
+   "size": 282148,
+   "sha256": "14d2c47becad9e5489d937d6be150407e606fc230fe0b5328fbf3ddb1f9457c4",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_28.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_18.png",
+   "file": "lam48/lam48_kick_18.png",
+   "size": 241221,
+   "sha256": "0a82fb2b16e9cfca01af00b37e3f408a886a63e5a6167971e37263c7d668bf98",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_18.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_47.png",
+   "file": "lam48/lam48_angle_47.png",
+   "size": 551098,
+   "sha256": "fd736ab5941ab79b8b6240ce83b5762a0fbe77f5e8a7d74fc1af56a6ce326a5d",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_47.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_33.png",
+   "file": "lam48/lam48_kick_33.png",
+   "size": 297971,
+   "sha256": "214570df52373fa8838ddfb89e6ccdf7c53ccf2c57e00273d1664293c986451b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_33.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_32.png",
+   "file": "lam48/lam48_angle_32.png",
+   "size": 609751,
+   "sha256": "873157e167f00773b8227e7aacf05f45e5f5ae11ba24df7133d48eb10e9682ba",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_32.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_12.png",
+   "file": "lam48/lam48_angle_12.png",
+   "size": 716319,
+   "sha256": "691ed03a14ce4932fb7ec77f45a5d3eb60eaf4032fcbf81871fbed335701b258",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_12.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_11.png",
+   "file": "lam48/lam48_kick_11.png",
+   "size": 202353,
+   "sha256": "d56b0f75ba986b2316c9e038b6533954735514c570094f0ccd6376a7f7cddfb2",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_11.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_22.png",
+   "file": "lam48/lam48_angle_22.png",
+   "size": 683905,
+   "sha256": "15777d56fdde6a6425941ecb80a7b70654dcdd900252e4f1fa7417f4287aed2f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_22.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_43.png",
+   "file": "lam48/lam48_kick_43.png",
+   "size": 281879,
+   "sha256": "94fd172e3cd3730e38ccffb44d9336a2393011a505c29d725d33b59540afb1e5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_43.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_23.png",
+   "file": "lam48/lam48_kick_23.png",
+   "size": 265206,
+   "sha256": "3c06e3433492dc3fa312b447385a80486d03ca0226e366ee35aa1dc7e85e1848",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_23.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_20.png",
+   "file": "lam48/lam48_kick_20.png",
+   "size": 252428,
+   "sha256": "d0569f956ab0564f057cf3318a3943515fe481d915ab251f4a9effd409847454",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_20.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_12.png",
+   "file": "lam48/lam48_kick_12.png",
+   "size": 208048,
+   "sha256": "8fd0077a628babfee79a86e3f131e219c81efaf03e8b21944f525474a518f0d5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_12.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_46.png",
+   "file": "lam48/lam48_angle_46.png",
+   "size": 557271,
+   "sha256": "8eac0533677ffce4847caa69b81cf85b144c5f74f4ffd1aa29e631eb71b4aee2",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_46.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_37.png",
+   "file": "lam48/lam48_angle_37.png",
+   "size": 585936,
+   "sha256": "03af32d8f05d10aa5d8cfbc87fac510e4732a611c7a71d8b1a1fcc4454c011fd",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_37.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_00.png",
+   "file": "lam48/lam48_angle_00.png",
+   "size": 701775,
+   "sha256": "689a876a0a623e032ffddab771ec7a502e501454527689323f6b1bbbd7609250",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_00.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_06.png",
+   "file": "lam48/lam48_kick_06.png",
+   "size": 174606,
+   "sha256": "2e4d90b69b64dd3885457c515e70e25f8139be068af2da59acef3f891f9e5beb",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_06.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_11.png",
+   "file": "lam48/lam48_angle_11.png",
+   "size": 722344,
+   "sha256": "cfee82c5a7ded847a72fcd5333390b43f4d4954ce1a4d63da73594e073cad3ca",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_11.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_26.png",
+   "file": "lam48/lam48_angle_26.png",
+   "size": 649315,
+   "sha256": "7c45d020e88ed8b884e5d8e7e9d60f2394ed308a6b44d73af89c22e244161784",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_26.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_03.png",
+   "file": "lam48/lam48_angle_03.png",
+   "size": 704155,
+   "sha256": "93751f0c374051b0fac9ed0d61ad3bf8d790a32293a848a6ebdb622f09604f9f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_03.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/proof.json",
+   "file": "lam48/proof.json",
+   "size": 15620,
+   "sha256": "6476ca57ad917f68297fe0ac80db6e0aa55207eaf943ddd776c7d0bfd33a8a6e",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/proof.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_14.png",
+   "file": "lam48/lam48_angle_14.png",
+   "size": 711760,
+   "sha256": "a8130180303342353d5e92c29b616eb94fa9116d8103383c8b021913442e72df",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_14.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_02.png",
+   "file": "lam48/lam48_kick_02.png",
+   "size": 157709,
+   "sha256": "dfb4891579cf6daf638d6a0535784bb28a6d03622749ef1b4ab29cfaa01b6399",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_02.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_14.png",
+   "file": "lam48/lam48_kick_14.png",
+   "size": 219202,
+   "sha256": "39462449a954531aa68770e3977184f0b56ea8163269b0e1ac9b93809350275c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_14.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_22.png",
+   "file": "lam48/lam48_kick_22.png",
+   "size": 260847,
+   "sha256": "d8531e9d70183854672da3c8c3ceede02be04eb059e84e142721ff93d6dea0fc",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_22.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_05.png",
+   "file": "lam48/lam48_kick_05.png",
+   "size": 168625,
+   "sha256": "8198ee43c91f60ca62a00a9b0f3ddf58651b40324dec27b22b5803b527468053",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_05.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_07.png",
+   "file": "lam48/lam48_kick_07.png",
+   "size": 179320,
+   "sha256": "6fcef92859ae0229e257aefc883b5b7f029db9d6fb337b31f9837d0f0f2514b4",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_07.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_04.png",
+   "file": "lam48/lam48_kick_04.png",
+   "size": 164296,
+   "sha256": "2ea95b240464444404a4c28e977eae3ee07125985d1f5b43ed8c4bff88535d81",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_04.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_13.png",
+   "file": "lam48/lam48_kick_13.png",
+   "size": 213054,
+   "sha256": "65bcb41cfc15c19c5d1eeb4e1efc2f387abca1c44edfa175492802b6957a3eb0",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_13.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_20.png",
+   "file": "lam48/lam48_angle_20.png",
+   "size": 694094,
+   "sha256": "5167e3f66883e398df127ba8dd849002c8b95c024992c10a9bc6d5e549191542",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_20.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_16.png",
+   "file": "lam48/lam48_kick_16.png",
+   "size": 230629,
+   "sha256": "7cbaffa5792b4d8f4c895302df15d170b8302ff9a528dc45fe05be8c2da66f90",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_16.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_10.png",
+   "file": "lam48/lam48_angle_10.png",
+   "size": 720103,
+   "sha256": "ce6b16ff02f349cf1b94646688891bc6ea1b2a4555c3aa9c5875cffcd1d2a619",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_10.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48-angle.mp4",
+   "file": "lam48/lam48-angle.mp4",
+   "size": 13660712,
+   "sha256": "8506498c788b796035a115875f0074247e20ffb0334a982b0c347cdac2a77160",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48-angle.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_45.png",
+   "file": "lam48/lam48_angle_45.png",
+   "size": 562397,
+   "sha256": "e4dc73c7f0a8af6710688f889f2e6a3fdee76cc994fd5629f4fc9722348abbb1",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_45.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_44.png",
+   "file": "lam48/lam48_angle_44.png",
+   "size": 562995,
+   "sha256": "ed916b58249bc5ecc6bbaa12c4ddeed5752b20223c1242134894ce2e215ce2e6",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_44.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_27.png",
+   "file": "lam48/lam48_angle_27.png",
+   "size": 642424,
+   "sha256": "a67540b456cea9ff528660c68859c859e5172a6f7acbd82d960fa799d466ea99",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_27.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_23.png",
+   "file": "lam48/lam48_angle_23.png",
+   "size": 681693,
+   "sha256": "b29b0832ec7d992cc1d5846ed8855d47de80db1a4c906ead85dbd4c1e381d4b5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_23.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_38.png",
+   "file": "lam48/lam48_angle_38.png",
+   "size": 602306,
+   "sha256": "14bb8dd52e0cc2d7a09e8bf3ffe9d1ab065b14330daf4c6b9a1a646061e6c732",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_38.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_30.png",
+   "file": "lam48/lam48_angle_30.png",
+   "size": 621336,
+   "sha256": "bc46d697c014e06a4f823ce7317842dde17e2ec84fcf37e2e301ea69bfe93d38",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_30.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_35.png",
+   "file": "lam48/lam48_angle_35.png",
+   "size": 591483,
+   "sha256": "a5cce999eba1ced8b4cea766be40bb3ed8c856ae1d76386727703c71ad2de4fa",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_35.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_35.png",
+   "file": "lam48/lam48_kick_35.png",
+   "size": 299041,
+   "sha256": "839f159136c853e95e81889c69f9c7ce7ce13a3b7e96f60ccefd5f484ffb1ac1",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_35.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_27.png",
+   "file": "lam48/lam48_kick_27.png",
+   "size": 279724,
+   "sha256": "7ce8add8e526451cb87a34332b0233eae35b27823fab44d1e60e074b16d3e519",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_27.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_06.png",
+   "file": "lam48/lam48_angle_06.png",
+   "size": 712694,
+   "sha256": "58562714fa6a31f485d37b900f43501aeb08bf98ba43061c21bc1c28f52a2747",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_06.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_18.png",
+   "file": "lam48/lam48_angle_18.png",
+   "size": 702726,
+   "sha256": "8335daa6fd65968445e0ac872fc7fb41f0d99d6652926409a4e216d6c152b8f0",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_18.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_41.png",
+   "file": "lam48/lam48_angle_41.png",
+   "size": 584421,
+   "sha256": "249d87b5759d5cd2f1fa7cb33411d067d1691e361fbbc120228fcca0d266fbad",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_41.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_41.png",
+   "file": "lam48/lam48_kick_41.png",
+   "size": 285069,
+   "sha256": "c42c5742638d38f04284b2eab6d547041488333fa932425430065952490beca3",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_41.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_05.png",
+   "file": "lam48/lam48_angle_05.png",
+   "size": 707970,
+   "sha256": "030a162e8ffe4af84426a5d49b7d356e30d26a7bd2b38fa5a3896bc4978e0505",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_05.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_30.png",
+   "file": "lam48/lam48_kick_30.png",
+   "size": 290783,
+   "sha256": "5f60f7fc274feaff629b0406afe0bc995277a446a54ea74aeebe2398865e34dc",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_30.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_17.png",
+   "file": "lam48/lam48_angle_17.png",
+   "size": 707507,
+   "sha256": "c8f1d7f3c454d838b1f3f932728d0a20970cd5fcf0f9ba82549c8dfcbb258990",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_17.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_08.png",
+   "file": "lam48/lam48_angle_08.png",
+   "size": 718366,
+   "sha256": "207c5bc1475fdd4298faa4f51261d38ac611effb42134c42c16da1e8bb8c9b18",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_08.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_24.png",
+   "file": "lam48/lam48_kick_24.png",
+   "size": 268766,
+   "sha256": "ea2ba8c08fabbe78b97c786b3b30b55f3d4e6df9b37e9b01a6240d5a77dd6fda",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_24.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_21.png",
+   "file": "lam48/lam48_angle_21.png",
+   "size": 688982,
+   "sha256": "8b6e464769548f92bc50f1a43c96adbc619ff73f88bea9f4f84577aad058641c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_21.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_10.png",
+   "file": "lam48/lam48_kick_10.png",
+   "size": 197490,
+   "sha256": "879922ac3ccf3a117d6e396216c4c25b85641c4ac98fab3bb1ff5159db05810b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_10.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_42.png",
+   "file": "lam48/lam48_kick_42.png",
+   "size": 282964,
+   "sha256": "25b88f53fe7f967406da2561a28be5d1a749406bae9f490441e7ae40c7837caa",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_42.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_01.png",
+   "file": "lam48/lam48_kick_01.png",
+   "size": 153692,
+   "sha256": "f7e71b80104e6237d424d4578f52a6d1411c8143c67fa756cf7832884987e27f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_01.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_21.png",
+   "file": "lam48/lam48_kick_21.png",
+   "size": 256000,
+   "sha256": "d3c40dceadbc569ca01b3b73535e2e6ddae84f1d39754ebaf85a5879d5d8ac13",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_21.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_09.png",
+   "file": "lam48/lam48_kick_09.png",
+   "size": 191197,
+   "sha256": "50871ea745390b511517b4893ca0b07b2d8a38cff48eb086470d67d942c94b73",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_09.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_15.png",
+   "file": "lam48/lam48_kick_15.png",
+   "size": 225334,
+   "sha256": "b905daa34316d03a6b108148a12e0b24386630c7bd92fd9776a582e172ac1def",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_15.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_40.png",
+   "file": "lam48/lam48_kick_40.png",
+   "size": 287959,
+   "sha256": "fe58979b85ba259a6fbd9f00d8195934fef67ab18cd05b4ef87b8ffc913b1570",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_40.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_31.png",
+   "file": "lam48/lam48_angle_31.png",
+   "size": 613570,
+   "sha256": "12a0c7ee9118cde45ad97c2ff26355fe64d9366e1a38171e4b53dfa06bdc6067",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_31.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_03.png",
+   "file": "lam48/lam48_kick_03.png",
+   "size": 161659,
+   "sha256": "e2591c8d499ef59866d82249dae9214500630a615382ddbf09b86d4c5480b4e0",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_03.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_36.png",
+   "file": "lam48/lam48_angle_36.png",
+   "size": 581877,
+   "sha256": "8b553fcacc6c811eb294834fa45725e0783afeb4d89019d8d3b2a9f4cb068259",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_36.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_36.png",
+   "file": "lam48/lam48_kick_36.png",
+   "size": 297772,
+   "sha256": "ece3362e0bc94c4b641d84a0b501cb0afd6ae5714391c6cfd4d2f192f4f9b9a8",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_36.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_39.png",
+   "file": "lam48/lam48_kick_39.png",
+   "size": 291074,
+   "sha256": "aa285abd3b7a3e662afa32b31d98e314832222e3079cd8662b860b9efc3c0830",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_39.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48-kick.mp4",
+   "file": "lam48/lam48-kick.mp4",
+   "size": 5893233,
+   "sha256": "279ae9f204a37447616f9219645bb7d9ce337906d51dceac918c04dedd6f5b73",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48-kick.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_42.png",
+   "file": "lam48/lam48_angle_42.png",
+   "size": 578670,
+   "sha256": "ebea8062a8238aedc6e7680a7b65577c9f988fec4721c2613238cc14b9b284e5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_42.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_39.png",
+   "file": "lam48/lam48_angle_39.png",
+   "size": 598899,
+   "sha256": "f2fde40574bf226e352934b81c028bffb065111c1978c9e564d479fc6766b24c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_39.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_00.png",
+   "file": "lam48/lam48_kick_00.png",
+   "size": 149697,
+   "sha256": "59d4b33008c3dcd5f680cb8e2668f2f8cc7c51b8342adb398596e8b7fab3bae3",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_00.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_46.png",
+   "file": "lam48/lam48_kick_46.png",
+   "size": 271463,
+   "sha256": "e2c5e2788ac4b918f1bc931d787710a12842e449009c067eeabe970d5253d24c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_46.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_38.png",
+   "file": "lam48/lam48_kick_38.png",
+   "size": 294846,
+   "sha256": "6b3046b2014109ae4804c6096dd5bf8bf57868e56629727512707087b69a9e2b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_38.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_28.png",
+   "file": "lam48/lam48_angle_28.png",
+   "size": 639597,
+   "sha256": "a5466027d5e44fa5342fc722b93b95e729ed15df5ee5a4eae030922b293e14b7",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_28.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_32.png",
+   "file": "lam48/lam48_kick_32.png",
+   "size": 295940,
+   "sha256": "a8d18ff819b46c7c2f0e76fdad50bbe8240658f8f8c6ccaea76d5f5e0f8f72a6",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_32.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_19.png",
+   "file": "lam48/lam48_kick_19.png",
+   "size": 247208,
+   "sha256": "15753bbd793ed0f24b125bf46d653dda7c8358ffa983cfe8b270c80343385d3b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_19.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_34.png",
+   "file": "lam48/lam48_angle_34.png",
+   "size": 600700,
+   "sha256": "63c5f05e3757486906240a67cdc602bb6d9bbaec3b92c6cfa7f1b26f1bca8f5c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_34.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_29.png",
+   "file": "lam48/lam48_kick_29.png",
+   "size": 287252,
+   "sha256": "77bc2b2e37d6ae31b7429f8035fc9071e27e9fc15a95e873dee4d816489673fc",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_29.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_07.png",
+   "file": "lam48/lam48_angle_07.png",
+   "size": 714142,
+   "sha256": "f3db0e580e8eeaf0d37602b02647b30888e9aac345f99c6ea8a5c5a80004ba10",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_07.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_09.png",
+   "file": "lam48/lam48_angle_09.png",
+   "size": 721121,
+   "sha256": "ff47c8dd1973cc84af157fc1d67aab7126753018443097e32e2061d98a84e2d2",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_09.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_34.png",
+   "file": "lam48/lam48_kick_34.png",
+   "size": 298338,
+   "sha256": "de6ca2f3385c36940439f81b191c502591e2260d2bf156eb38cc3481309a1c70",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_34.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_40.png",
+   "file": "lam48/lam48_angle_40.png",
+   "size": 589089,
+   "sha256": "e2ebfc9a5ae0dc13c31f338e030510e90e60ae560a9cf0c420cb50cc274d0791",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_40.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_01.png",
+   "file": "lam48/lam48_angle_01.png",
+   "size": 703168,
+   "sha256": "fd81ef17407f55adca203358611015cbae40533531e8d09c9b47713dbe59b533",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_01.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_31.png",
+   "file": "lam48/lam48_kick_31.png",
+   "size": 294176,
+   "sha256": "42387e4205287027ef19df6f16096d3099d46d084e1d829ce9f9dbbaca5115b3",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_31.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_16.png",
+   "file": "lam48/lam48_angle_16.png",
+   "size": 709305,
+   "sha256": "902504acb1c12766ba093bc908f92011e80bdef236093db2f66f9f3be8673a05",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_16.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_33.png",
+   "file": "lam48/lam48_angle_33.png",
+   "size": 606618,
+   "sha256": "298c8d713d37fdb44528d182cfb9dadb279f7e6834951aff44c60d29bfbfb34f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_33.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_19.png",
+   "file": "lam48/lam48_angle_19.png",
+   "size": 698182,
+   "sha256": "029afbd0b16e57086664750adc6d074f2e1bdee63ab5387ab26b0d8d2fa146cf",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_19.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_25.png",
+   "file": "lam48/lam48_kick_25.png",
+   "size": 272195,
+   "sha256": "6714309158e4dfd1268e71ea3eb351e68a8ac303656afe60ef070a767d1d47d1",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_25.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_15.png",
+   "file": "lam48/lam48_angle_15.png",
+   "size": 710003,
+   "sha256": "c988925138c2b03cff2ea2be3d725165d42f1250b5b085bf6268511092afcf82",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_15.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_17.png",
+   "file": "lam48/lam48_kick_17.png",
+   "size": 235295,
+   "sha256": "fe52a7ef0e3058a1c7a4571d917a47bd4186d695ceafc86f7a7abcb97955f9a4",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_17.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_29.png",
+   "file": "lam48/lam48_angle_29.png",
+   "size": 630933,
+   "sha256": "0df352cf05ddc909181a43c010582e6e6ae6457c9b4b2764e442f17b0be3faa5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_29.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_43.png",
+   "file": "lam48/lam48_angle_43.png",
+   "size": 567786,
+   "sha256": "cd48b363505d581fa21897f5f452f3aa0288182fd9908fb5faf51219fb545c77",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_43.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_37.png",
+   "file": "lam48/lam48_kick_37.png",
+   "size": 296301,
+   "sha256": "f64e3ca3b9feb130772657dcd3ab1a588ebce8fb1d7d2532bfb2133e96a0db80",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_37.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_02.png",
+   "file": "lam48/lam48_angle_02.png",
+   "size": 713342,
+   "sha256": "fe8c76bef79bd79c2871f522daaa8f617cf0ed75d493f32e76b35ca8505a16b3",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_02.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_13.png",
+   "file": "lam48/lam48_angle_13.png",
+   "size": 714555,
+   "sha256": "b6a6d275783d4d6c6d34c5237a1d72c8973480f0464754d1a27a235f0ef5692a",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_angle_13.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_45.png",
+   "file": "lam48/lam48_kick_45.png",
+   "size": 275063,
+   "sha256": "7cb202f9fbd14ef7fbc43893f53e51af97a05386267b14b9a257ed1a6ecd7071",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/lam48_kick_45.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/3d/lam48_angle_stack.npy",
+   "file": "lam48/3d/lam48_angle_stack.npy",
+   "size": 6220928,
+   "sha256": "3b34ef7717d985e591272d4791e2010e9a0c02e7db2c3f3fd64e86e8dc4dd317",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/3d/lam48_angle_stack.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/3d/lam48_kick_stack.png",
+   "file": "lam48/3d/lam48_kick_stack.png",
+   "size": 598903,
+   "sha256": "ad389adecf42d70aea5ae54d60a3761e3ca901954ea0ce1fe6925aba5cd397ee",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/3d/lam48_kick_stack.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/3d/lam48_angle_stack-turn.mp4",
+   "file": "lam48/3d/lam48_angle_stack-turn.mp4",
+   "size": 18668290,
+   "sha256": "9c54ae6406f55dd6ba410a25fdd3f0e2475a77aeb84846414b45664df9b8a038",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/3d/lam48_angle_stack-turn.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/3d/lam48_kick_stack.npy",
+   "file": "lam48/3d/lam48_kick_stack.npy",
+   "size": 6220928,
+   "sha256": "aa89126b1542abbc621cd415d9fb57420ad7a9f47c79599155e838481f5dc786",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/3d/lam48_kick_stack.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/3d/lam48_angle_stack.png",
+   "file": "lam48/3d/lam48_angle_stack.png",
+   "size": 633053,
+   "sha256": "16f084d7942f905b61f468c13a6c81260978be6a3be74c129246557964f1492b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/3d/lam48_angle_stack.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-pictures/lam48/3d/lam48_kick_stack-turn.mp4",
+   "file": "lam48/3d/lam48_kick_stack-turn.mp4",
+   "size": 13351191,
+   "sha256": "b7c395bf0434623394f1822ebddfe44edca4541ef02be842aebbd10caccc3959",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-pictures/lam48/3d/lam48_kick_stack-turn.mp4"
+  }
+ ]
+}

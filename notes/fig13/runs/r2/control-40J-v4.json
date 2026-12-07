@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-07/control-v4/",
+ "note": "fig-13-control v4 (Kaggle CPU): wrapped twin, energy restored at each landing; 336 tries, 79 left A, 30 caught and held 600 s, all 30 held 2400 s (wrapped twin rate at most 0.0049 /s); 0 held without the entry kick; one-kick route from the calm state's 40 exit points: 0; impulse per success 12.34 counting failures of the two working exit kicks, 51.5 over all tries",
+ "total_bytes": 989118,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-07/control-v4/control_40J.json",
+   "file": "control_40J.json",
+   "size": 987728,
+   "sha256": "5eeeacba446a730236749801a8b3a7f6fde2a5d52f5f77f96d81cc6e066a1cf2",
+   "url": "/r2/data/fig13/fractal-time/2026-12-07/control-v4/control_40J.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-07/control-v4/checks.json",
+   "file": "checks.json",
+   "size": 1390,
+   "sha256": "d4e463cdd1fc20ec2ba66f5cf1f93d647c2d382e63f021d6bc21e1c001d19ca0",
+   "url": "/r2/data/fig13/fractal-time/2026-12-07/control-v4/checks.json"
+  }
+ ]
+}

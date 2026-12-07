@@ -1,0 +1,21 @@
+{
+ "window": "border3_300_mainf64_deltaf64",
+ "centre": [
+  9.98546875,
+  7.6834765625
+ ],
+ "width": 0.015625,
+ "watch_s": 95.83166666666668,
+ "n": 2000,
+ "variant": "main state float64 (browser: float32 pair) with float32 forces; twin carried as delta in float32 with cancellation-free difference forces",
+ "same_verdict": 1.0,
+ "parted": [
+  0.496,
+  0.496
+ ],
+ "identical_step": 1.0,
+ "within_1pct": 1.0,
+ "within_10pct": 1.0,
+ "median_rel": 2.365171314742618e-08,
+ "disagree": []
+}

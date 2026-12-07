@@ -1,0 +1,52 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-05/bowls/",
+ "note": "The two faces of one energy: release landscape V and kick bowl K painted by t*, from above and in 3-D, share parted against energy, rotating film.",
+ "total_bytes": 4277011,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/bowls/both_faces_from_above.png",
+   "file": "both_faces_from_above.png",
+   "size": 1151154,
+   "sha256": "4b1928dac784373671b78a9eee37b8a9854d3430f91471994c6756ebcedc346b",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/bowls/both_faces_from_above.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/bowls/both_faces.png",
+   "file": "both_faces.png",
+   "size": 186569,
+   "sha256": "84f033411cff726d5b952264416a1009315d6867e3fb1ed1cda7dd33736dc105",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/bowls/both_faces.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/bowls/release_landscape.png",
+   "file": "release_landscape.png",
+   "size": 273507,
+   "sha256": "1fbc2850d6683a0c2cb0355812af879ef39710f2132831e82172c5ce7c6bb813",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/bowls/release_landscape.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/bowls/kick_bowl.png",
+   "file": "kick_bowl.png",
+   "size": 191500,
+   "sha256": "c5159143a79980cad20b9b0b047314ef99221893ead9de22d2f2feae90499eff",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/bowls/kick_bowl.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/bowls/share_vs_energy.png",
+   "file": "share_vs_energy.png",
+   "size": 77481,
+   "sha256": "56484caccdbca8ea371a1f074472e667deaf54e7c1bd946fbb80347bed1e5fd0",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/bowls/share_vs_energy.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/bowls/two-faces-of-one-energy.mp4",
+   "file": "two-faces-of-one-energy.mp4",
+   "size": 2396800,
+   "sha256": "34177386d163e285cde91a085222ead1d0d3fd6c2c6020665b11213c3dbf2bc9",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/bowls/two-faces-of-one-energy.mp4"
+  }
+ ]
+}

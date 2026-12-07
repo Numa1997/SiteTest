@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-07/islands-film-data/",
+ "note": "Data of the combined film (ellipse + dome + islands), Kaggle CPU fig-13-islands-film-data v2 (227 s, 31/31 checks), script tools/fig13/kaggle_islands_film_data.py; one source topology_film.json (fig-13-topology v3); identical to the local smoke run",
+ "total_bytes": 4996465,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-07/islands-film-data/islands_combined.json",
+   "file": "islands_combined.json",
+   "size": 4993243,
+   "sha256": "c4ae272394888e6ebb744f8674642cf51e36951751cb18e0190ae906419d62f3",
+   "url": "/r2/data/fig13/fractal-time/2026-12-07/islands-film-data/islands_combined.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-07/islands-film-data/checks.json",
+   "file": "checks.json",
+   "size": 3222,
+   "sha256": "aec384e3c616df2974f05c86dc8971ec4a66eaeff1b50b9f39dce2d2ae04b966",
+   "url": "/r2/data/fig13/fractal-time/2026-12-07/islands-film-data/checks.json"
+  }
+ ]
+}

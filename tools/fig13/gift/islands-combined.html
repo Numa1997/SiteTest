@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Pendulum, One Ruler</title>
+<!-- REJECTED by Numa (7 Dec 2026): not understandable, no flow, algebra not computed, Jacobi metric not worked through. Replaced by ruler.html ('A ruler for the pendulum'). Kept for the record only. -->
+<!-- Fig. 13 combined film "One pendulum, one ruler" (7 December 2026, big-space plots session): "The breathing ellipse", "The fixed dome" and
+     "Islands in a sea" in one film, corrected and completed (1080 x 1920, 30 fps). Storyboard: notes/fig13/collection/islands-film/STORYBOARD.md;
+     every correction: notes/fig13/collection/islands-film/VERIFICATION.md.
+     Every number is read from islands_combined.json (R2 index notes/fig13/runs/r2/islands-film-data.json; not in git), written by
+     tools/fig13/kaggle_islands_film_data.py on Kaggle (run fig-13-islands-film-data v2, 31/31 checks) from one source, the stored run
+     fig-13-topology v3: one start per kick (the exact 40 J ring points, phi 80.86 and 21.09 deg), one RK4 integrator, step 0.05/60 s.
+     The page draws only. FILM.checks() re-checks the claims from the stored numbers with its own code.
+     Theory: Maupertuis-Jacobi (the abbreviated action at fixed energy is the length on the metric 2(E - V) M); Casetti, Pettini, Cohen,
+     Phys. Rep. 337 (2000) 237 (the Jacobi-Levi-Civita equation, exact for two degrees of freedom); Floquet theory for a periodically pushed swing. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1676px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:26px; line-height:1.5; color:var(--ink2); white-space:pre; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">One pendulum, one ruler</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, f) => a + (b - a) * f;
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#e2a2aa', DARK = '#140d10', BLUE = '#8ce6ff';
+const KCOL = '#ff9d51', VCOL = '#9fd49b';
+const FPS = 30, W = 1024, CALM = BLUE, WILD = ACC, SEA = KCOL, ISLB = VCOL;
+const wa = v => Math.atan2(Math.sin(v), Math.cos(v));
+
+// the stored data and the numbers the captions quote (filled at load from islands_combined.json; nothing typed by hand)
+let FD, NUM = {};
+// [name, seconds, kicker, title, sentence]: the sentence says what is on screen now. Sentences with numbers are functions of NUM.
+const SC = [
+    ['machine', 14, '1 · THE MACHINE', 'Two rods, two angles', () => 'Two uniform rods of 1 kg and 1 m. Each angle is measured from straight down. Lifting the rods stores height energy V.'],
+    ['mom', 18, '2 · MOMENTA', 'What p₁ and p₂ are', () => 'The momenta are p = Mω. The coupling C cos(θ₁ − θ₂) lets one rod push the other. p₁ + p₂ is the turning momentum of both rods about the pivot; p₂ that of the lower rod about the elbow.'],
+    ['kick', 14, '3 · THE KICK', 'Every 40 J kick', () => 'With the rods hanging straight, every kick that gives 40 J of motion lies on this ellipse. A kick is one angle φ around it.'],
+    ['breathe', 16, '4 · THE ELLIPSE BREATHES', 'Height shrinks it, folding rocks it', () => 'Height takes energy from motion, so the ellipse shrinks. Folding the rods changes M: the ellipse rocks by up to ±22.5° and grows up to 1.5 times.'],
+    ['kept', 14, '5 · ENERGY IS KEPT', 'On its ellipse, always', () => 'Neither point stays on the dashed ellipse, but each always sits on its own moving one: motion plus height never changes.'],
+    ['round', 16, '6 · ROUND MOMENTA', 'Axes that follow the shape', () => 'At each instant the momentum axes are redrawn so that motion energy is X² + Y². Every moving ellipse becomes a circle.'],
+    ['dome', 15, '7 · ADD THE HEIGHT', 'A dome that never moves', () => 'Height becomes a third axis, Z = √V. Both motions ride this one fixed dome; its rim is the kick ellipse made round.'],
+    ['minute', 16, '8 · A MINUTE ON THE DOME', 'A band, or everywhere', () => 'The calm motion keeps to a narrow band; the wild one wanders over most of the dome.'],
+    ['strobe', 18, '9 · A STROBE', 'One dot per swing', () => `Each time the upper rod passes the bottom moving right, we mark the lower rod's angle and momentum. The calm dots close into a small loop, the lower rod within ${NUM.upDev}° of straight up.`],
+    ['spray', 12, '10 · THE WILD KICK', 'The dots spray', () => 'The wild dots land everywhere and never close into a curve.'],
+    ['many', 16, '11 · 290 MOTIONS', 'Islands in a sea', () => `Two kicks and ${NUM.nStrobe} motions started on the strobe, all at 40 J. Calm ones draw closed curves: islands (${NUM.nReg}). Wild ones fill the sea (${NUM.nSea}).`],
+    ['two', 14, '12 · TWO ISLANDS', 'Two steady spins', () => 'On the top island the lower rod spins forward; on the bottom one it spins backwards, in step with the upper rod.'],
+    ['donut', 16, '13 · A SECOND RULE', 'Why the dots close', () => 'A calm motion keeps a second hidden quantity besides energy, so it winds around one doughnut. The strobe cuts the doughnut, and the dots close.'],
+    ['light', 16, '14 · A LESSON FROM LIGHT', 'Paths that take the best route', () => 'Light bends toward denser glass, along the path whose optical length is stationary. At fixed energy a pendulum does the same, if each step is weighed by how fast it may move there.'],
+    ['maup', 20, '15 · MAUPERTUIS', 'The weight of a step', () => 'Along a real motion, momentum times step equals √(2(E − V)) times the step\'s length measured with M. That product is the step\'s length on a new ruler.'],
+    ['jacobi', 18, '16 · THE JACOBI METRIC', 'The path is a straightest line', () => 'On this ruler the real path is a geodesic: the straightest line between its points. The clock comes back from dt = ds / (2(E − V)).'],
+    ['one', 16, '17 · ONE OBJECT', 'The ellipse was the ruler', () => 'The moving ellipse is the unit circle of this ruler in momentum space, and the dome makes it round. The three pictures are one geometry.'],
+    ['curv', 15, '18 · DOMES AND SADDLES', 'How the ground bends', () => 'On a dome nearby straight lines close in; on a saddle they spread apart.'],
+    ['swing', 16, '19 · A SWING', 'Neighbours ride a swing', () => 'The gap J between two neighbouring paths obeys J″ + K·J = 0, primes along the ruler\'s length: a swing whose stiffness is the curvature under the path.'],
+    ['check', 15, '20 · A CHECK', 'Geometry and motion agree', () => `In two dimensions this swing is the motion's own spread, rewritten. Over the ${NUM.nSea} sea motions the two rates agree: median ratio ${NUM.ratio}.`],
+    ['beat', 20, '21 · WHY ISLANDS HOLD', 'A steady beat', () => `The calm path is on saddles ${NUM.calmSad} % of the time, and its swing is pushed hard, but at one steady beat, ${NUM.beat} times a second, that misses resonance.`],
+    ['noise', 16, '22 · WHY THE SEA SPREADS', 'No beat at all', () => 'The wild path\'s pushes come at no steady beat, so the swing grows and twins part.'],
+    ['end', 14, '23 · TWO KINDS OF MOTION', 'Beat or noise', () => 'Calm: a doughnut, two kept rules, a steady beat, twins together. Wild: one rule, no beat, the whole sea.'],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+const inS = (f, a, b) => f >= ST[a][0] && f < ST[b || a][1];
+const fade = (f, a, b) => ramp(a, f, 0.6, 1.2) * (1 - ramp(b, f, 0, 1.0));            // in over scene a, out at the start of scene b
+
+// ------------------------------------------------------------------ stored series: t th1 th2 p1 p2 V T X Y Z area_ratio tilt_deg K stiffness_t lnJ ln_twin
+const C_ = { t: 0, q1: 1, q2: 2, p1: 3, p2: 4, V: 5, T: 6, X: 7, Y: 8, Z: 9, area: 10, tilt: 11, K: 12, kt: 13, lnJ: 14, lnT: 15 };
+let DT = 0.01, SER = {}, NSER, PA, PB, PC, U1, U2, E, RM;
+const row = (nm, t) => SER[nm][clamp(Math.round(t / DT), 0, NSER - 1)];
+const Vof = (q1, q2) => U1 * (1 - Math.cos(q1)) + U2 * (1 - Math.cos(q2));
+function Tof(q1, q2, p1, p2) { const cs = Math.cos(q1 - q2), det = PA * PB - PC * PC * cs * cs; return (PB * p1 * p1 - 2 * PC * cs * p1 * p2 + PA * p2 * p2) / (2 * det); }
+function msqrt(c) { const a = PA, b = PC * c, d = PB, s = Math.sqrt(a * d - b * b), t = Math.sqrt(a + d + 2 * s); return [(a + s) / t, b / t, (d + s) / t]; }   // M^(1/2), symmetric
+
+// ------------------------------------------------------------------ drawing helpers
+function label(g, txt, x, y, col, size, align) {
+    size = size || 24; g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 12, W - w - 12); y = clamp(y, size + 6, W - 14);
+    g.fillStyle = 'rgba(20,13,16,.78)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y);
+}
+function text(g, txt, x, y, col, size, font, a) { if (a <= 0.01) return; g.save(); g.globalAlpha = a; g.font = `${size}px ${font || '"IBM Plex Mono", monospace'}`; g.fillStyle = col || INK; g.fillText(txt, x, y); g.restore(); }
+function box(g, x, y, w, h, a) { if (a <= 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.32)'; g.lineWidth = 1.5; g.strokeRect(x + .5, y + .5, w - 1, h - 1); g.restore(); }
+function pendulum(g, r, cx, cy, L, col, lw, a) {
+    if (a <= 0.01) return; const ax = cx + L * Math.sin(r[1]), ay = cy + L * Math.cos(r[1]), bx = ax + L * Math.sin(r[2]), by = ay + L * Math.cos(r[2]);
+    g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(ax, ay); g.lineTo(bx, by); g.stroke();
+    g.fillStyle = INK; g.beginPath(); g.arc(cx, cy, lw * 0.8, 0, 7); g.fill(); g.restore();
+}
+
+// ------------------------------------------------------------------ scene 1: the machine, with its two angles and its height
+function machine(g, f, a) {
+    const t = clamp(sec('machine', f) - 2.5, 0, 11); if (a <= 0.01) return t; const r = row('calm', t), cx = 400, cy = 260, L = 230;
+    const ax = cx + L * Math.sin(r[1]), ay = cy + L * Math.cos(r[1]);
+    g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.35)'; g.setLineDash([8, 8]); g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx, cy + 150); g.moveTo(ax, ay); g.lineTo(ax, ay + 150); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = INK; g.lineWidth = 2.5;
+    g.beginPath(); g.arc(cx, cy, 95, Math.PI / 2, Math.PI / 2 - wa(r[1]), wa(r[1]) > 0); g.stroke();
+    g.beginPath(); g.arc(ax, ay, 95, Math.PI / 2, Math.PI / 2 - wa(r[2]), wa(r[2]) > 0); g.stroke(); g.restore();
+    pendulum(g, r, cx, cy, L, CALM, 12, a);
+    g.save(); g.globalAlpha = a; label(g, 'θ₁', cx + 110 * Math.sin(wa(r[1]) / 2) - 10, cy + 110 * Math.cos(wa(r[1]) / 2) + 40, INK, 26);
+    label(g, 'θ₂', ax + 110 * Math.sin(wa(r[2]) / 2) - 10, ay + 110 * Math.cos(wa(r[2]) / 2) + 40, INK, 26);
+    // the height bar: V from 0 to the highest 39.2 J
+    const bx = 860, by0 = 860, by1 = 120, vh = (by0 - by1) * r[C_.V] / (2 * U1 + 2 * U2); box(g, bx, by1, 70, by0 - by1, 1);
+    g.fillStyle = VCOL; g.fillRect(bx + 4, by0 - vh, 62, vh); label(g, 'V', bx + 22, by1 - 14, VCOL, 24); label(g, `${(2 * U1 + 2 * U2).toFixed(1)} J`, bx - 10, by1 + 30, MUTED, 18, 'right');
+    label(g, '0 J', bx - 10, by0, MUTED, 18, 'right'); g.restore(); return t;
+}
+
+// ------------------------------------------------------------------ scenes 2 and 15: algebra, one line at a time
+function lines(g, L, f, name, a, y0, dy, t0, step) {
+    if (a <= 0.01) return; L.forEach((l, i) => { const b = a * ramp(name, f, t0 + i * step, 0.9); text(g, l[0], 60, y0 + i * dy + (1 - b) * 12, l[1] || INK, l[2] || 32, l[3], b); });
+}
+
+// ------------------------------------------------------------------ momentum panels: the moving ellipse p^T M^-1 p = 2(E - V)
+const PP = { calm: [20, 150], wild: [524, 150] }, PS = 480, PR = 13;
+const pXY = (nm, p1, p2) => [PP[nm][0] + PS / 2 + PS / 2 * p1 / PR, PP[nm][1] + PS / 2 - PS / 2 * p2 / PR];
+function ellipsePts(c, rad) { const [x, y, z] = msqrt(c), out = []; for (let k = 0; k <= 120; k++) { const s = k / 60 * Math.PI, u = rad * Math.cos(s), v = rad * Math.sin(s); out.push([x * u + y * v, y * u + z * v]); } return out; }
+function momPanel(g, nm, t, a, opt) {
+    if (a <= 0.01) return; const col = nm === 'calm' ? CALM : WILD, [x0, y0] = PP[nm]; box(g, x0, y0, PS, PS, a);
+    g.save(); g.globalAlpha = a; g.beginPath(); g.rect(x0, y0, PS, PS); g.clip();
+    g.strokeStyle = 'rgba(245,241,234,.14)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y0 + PS / 2); g.lineTo(x0 + PS, y0 + PS / 2); g.moveTo(x0 + PS / 2, y0); g.lineTo(x0 + PS / 2, y0 + PS); g.stroke();
+    // the kick ellipse (rods straight): p^T M(0)^-1 p = 2E
+    g.strokeStyle = INK; g.setLineDash([8, 7]); g.lineWidth = 2; g.beginPath(); ellipsePts(1, Math.sqrt(2 * E)).forEach((p, k) => { const q = pXY(nm, p[0], p[1]); k ? g.lineTo(...q) : g.moveTo(...q); }); g.stroke(); g.setLineDash([]);
+    const r = row(nm, t);
+    if (opt.moving > 0.01) { g.globalAlpha = a * opt.moving; g.strokeStyle = col; g.lineWidth = 4; g.beginPath(); ellipsePts(Math.cos(r[1] - r[2]), Math.sqrt(2 * (E - r[C_.V]))).forEach((p, k) => { const q = pXY(nm, p[0], p[1]); k ? g.lineTo(...q) : g.moveTo(...q); }); g.stroke(); g.globalAlpha = a; }
+    if (opt.trail) { const n = clamp(Math.round(t / DT), 0, NSER - 1), k0 = Math.max(0, n - Math.round(opt.trail / DT)); g.strokeStyle = col; g.globalAlpha = a * 0.55; g.lineWidth = 1.4; g.beginPath();
+        for (let k = k0; k <= n; k++) { const q = pXY(nm, SER[nm][k][3], SER[nm][k][4]); k > k0 ? g.lineTo(...q) : g.moveTo(...q); } g.stroke(); g.globalAlpha = a; }
+    const q = pXY(nm, r[3], r[4]); g.fillStyle = col; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke();
+    g.restore(); g.save(); g.globalAlpha = a;
+    label(g, `${nm} kick · φ ${FD.kicks[nm].phi_deg.toFixed(2)}°`, x0 + 10, y0 + 32, col, 20); label(g, 'p₁ →', x0 + PS - 70, y0 + PS / 2 + 30, MUTED, 18); label(g, 'p₂ ↑', x0 + PS / 2 + 8, y0 + 64, MUTED, 18);
+    if (opt.pend) pendulum(g, r, x0 + PS - 70, y0 + PS - 120, 40, col, 5, a);
+    g.restore();
+}
+
+// ------------------------------------------------------------------ the dome: X^2 + Y^2 + Z^2 = E, seen from azimuth az and elevation el
+function domeP(X, Y, Z, v, cx, cy, s) { const ca = Math.cos(v.az), sa = Math.sin(v.az), u = ca * X - sa * Y, w = sa * X + ca * Y; return [cx + s * u, cy - s * (Z * Math.cos(v.el) + w * Math.sin(v.el))]; }
+function domeWire(g, v, a, lift, cx, cy, s) {
+    if (a <= 0.01) return; const r = Math.sqrt(E); g.save(); g.globalAlpha = a * 0.35; g.strokeStyle = INK; g.lineWidth = 1;
+    for (let b = 1; b < 6; b++) { const z = r * b / 6, rr = Math.sqrt(r * r - z * z); g.beginPath(); for (let k = 0; k <= 96; k++) { const q = domeP(rr * Math.cos(k / 48 * Math.PI), rr * Math.sin(k / 48 * Math.PI), z * lift, v, cx, cy, s); k ? g.lineTo(...q) : g.moveTo(...q); } g.stroke(); }
+    for (let m = 0; m < 12; m++) { const ph = m / 6 * Math.PI; g.beginPath(); for (let k = 0; k <= 30; k++) { const la = k / 30 * Math.PI / 2, q = domeP(r * Math.cos(la) * Math.cos(ph), r * Math.cos(la) * Math.sin(ph), r * Math.sin(la) * lift, v, cx, cy, s); k ? g.lineTo(...q) : g.moveTo(...q); } g.stroke(); }
+    // the rim (the kick ring made round), and the highest reachable height Z = sqrt(39.2)
+    g.globalAlpha = a; g.setLineDash([8, 7]); g.lineWidth = 2; g.beginPath(); for (let k = 0; k <= 96; k++) { const q = domeP(r * Math.cos(k / 48 * Math.PI), r * Math.sin(k / 48 * Math.PI), 0, v, cx, cy, s); k ? g.lineTo(...q) : g.moveTo(...q); } g.stroke();
+    if (lift > 0.5) { const zt = Math.sqrt(2 * U1 + 2 * U2), rt = Math.sqrt(r * r - zt * zt); g.strokeStyle = VCOL; g.globalAlpha = a * (lift - 0.5) * 2; g.beginPath(); for (let k = 0; k <= 96; k++) { const q = domeP(rt * Math.cos(k / 48 * Math.PI), rt * Math.sin(k / 48 * Math.PI), zt * lift, v, cx, cy, s); k ? g.lineTo(...q) : g.moveTo(...q); } g.stroke(); }
+    g.setLineDash([]); g.restore();
+}
+function domeTrail(g, nm, t, trail, v, a, lift, cx, cy, s, lw) {
+    if (a <= 0.01) return; const n = clamp(Math.round(t / DT), 0, NSER - 1), k0 = Math.max(0, n - Math.round(trail / DT)), A = SER[nm], col = nm === 'calm' ? CALM : WILD;
+    g.save(); g.globalAlpha = a * 0.6; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); for (let k = k0; k <= n; k += 1) { const q = domeP(A[k][7], A[k][8], A[k][9] * lift, v, cx, cy, s); k > k0 ? g.lineTo(...q) : g.moveTo(...q); } g.stroke();
+    const q = domeP(A[n][7], A[n][8], A[n][9] * lift, v, cx, cy, s); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); g.restore();
+}
+
+// ------------------------------------------------------------------ the strobe plane (th2 across, p2 up), with the shift and zoom of the islands film
+let SX0 = 70, SX1 = 994, SY0 = 60, SY1 = 900, PMAX = 5.6, SHIFT = 0; const VIEW = { z: 1, t2: Math.PI, p2: 0, Z: 1 };
+const wrapA = a => a - 2 * Math.PI * Math.floor((a + Math.PI) / (2 * Math.PI));
+const secBase = (t2, p2) => [SX0 + (SX1 - SX0) * (wrapA(t2 - SHIFT) + Math.PI) / (2 * Math.PI), SY1 - (SY1 - SY0) * (p2 + PMAX) / (2 * PMAX)];
+const secXY = (t2, p2) => {
+    const b = secBase(t2, p2); if (VIEW.z === 1) return b;
+    const c = secBase(VIEW.t2, VIEW.p2), w = (1 - 1 / VIEW.z) / (1 - 1 / VIEW.Z), Xc = (SX0 + SX1) / 2, Yc = (SY0 + SY1) / 2;
+    const fx = Xc + (c[0] - Xc) * w, fy = Yc + (c[1] - Yc) * w;
+    return [Xc + VIEW.z * (b[0] - fx), Yc + VIEW.z * (b[1] - fy)];            // z = 1: b itself; z = Z: the zoom point on the box centre; between, it moves there monotonically
+};
+function sectionFrame(g, a) {
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a; box(g, SX0, SY0, SX1 - SX0, SY1 - SY0, 1);
+    g.save(); g.beginPath(); g.rect(SX0, SY0, SX1 - SX0, SY1 - SY0); g.clip();
+    g.strokeStyle = 'rgba(245,241,234,.16)'; g.lineWidth = 1; for (const t2 of [-Math.PI / 2, 0, Math.PI / 2]) { const q = secXY(t2, 0); g.beginPath(); g.moveTo(q[0], SY0); g.lineTo(q[0], SY1); g.stroke(); }
+    const q0 = secXY(0, 0); g.beginPath(); g.moveTo(SX0, q0[1]); g.lineTo(SX1, q0[1]); g.stroke();
+    if (VIEW.z > 2) { g.strokeStyle = `rgba(245,241,234,${0.12 * clamp((VIEW.z - 2) / 4, 0, 1)})`;
+        for (let k = -8; k <= 8; k++) { const q = secXY(VIEW.t2 + 0.05 * k, VIEW.p2 + 0.05 * k); g.beginPath(); g.moveTo(q[0], SY0); g.lineTo(q[0], SY1); g.moveTo(SX0, q[1]); g.lineTo(SX1, q[1]); g.stroke(); } }
+    g.restore();
+    label(g, SHIFT > Math.PI / 2 ? 'θ₂ →  (0 … 2π; at the centre, π: the lower rod points up)' : 'θ₂ →  (−π … π, the lower rod’s angle)', SX0 + 6, SY1 + 40, INK, 20); label(g, 'p₂ ↑ (kg m²/s)', SX0 + 10, SY0 + 30, INK, 20);
+    g.restore();
+}
+function dots(g, i, n, col, a, rad) {
+    if (a <= 0.01 || n <= 0) return; const hh = FD.strobe.hits[i]; g.save(); g.beginPath(); g.rect(SX0, SY0, SX1 - SX0, SY1 - SY0); g.clip(); g.globalAlpha = a; g.fillStyle = col; const r = rad || 2.4;
+    for (let k = 0; k < Math.min(n, hh.length); k++) { const q = secXY(hh[k][0], hh[k][1]); g.fillRect(q[0] - r / 2, q[1] - r / 2, r, r); } g.restore();
+}
+
+// ------------------------------------------------------------------ the doughnut: x = (1 + a th1) cos th2, y = (1 + a th1) sin th2, z = b p1
+let TA, TB;
+function torusP(t1, t2, p1, v, cx, cy, s) {
+    const rr = 1 + TA * t1, x = rr * Math.cos(t2), y = rr * Math.sin(t2), z = TB * p1, ca = Math.cos(v.az), sa = Math.sin(v.az), ce = Math.cos(v.el), se = Math.sin(v.el);
+    const u = ca * x - sa * y, w = sa * x + ca * y; return [cx + s * u, cy - s * (se * w + ce * z)];
+}
+function donut(g, t, v, a, cx, cy, s, cut) {
+    if (a <= 0.01) return; const n = clamp(Math.round(t / DT), 0, NSER - 1), A = SER.calm; g.save(); g.globalAlpha = 0.6 * a; g.strokeStyle = CALM; g.lineWidth = 1.5; g.beginPath(); let prev = null;
+    for (let k = 0; k <= n; k += 2) { const r = A[k], t1 = wa(r[1]); const q = torusP(t1, r[2], r[3], v, cx, cy, s); (prev === null || Math.abs(t1 - prev) > 1.5) ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); prev = t1; }
+    g.stroke();
+    if (cut > 0.01) { g.globalAlpha = a * cut; g.fillStyle = INK; for (const k of CROSS) if (k <= n) { const r = A[k], q = torusP(0, r[2], r[3], v, cx, cy, s); g.beginPath(); g.arc(q[0], q[1], 4.5, 0, 7); g.fill(); } }
+    const r = A[n], q = torusP(wa(r[1]), r[2], r[3], v, cx, cy, s); g.globalAlpha = a; g.fillStyle = CALM; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fill(); g.restore();
+}
+function ring(g, v, a, cx, cy, s) {
+    if (a <= 0.01) return; g.save(); g.globalAlpha = 0.35 * a; g.strokeStyle = INK; g.setLineDash([8, 8]); g.lineWidth = 1.5; g.beginPath();
+    for (let k = 0; k <= 120; k++) { const q = torusP(0, k / 60 * Math.PI, 0, v, cx, cy, s); k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); g.restore();
+}
+
+// ------------------------------------------------------------------ scene 14: a computed light ray through glass whose index grows downward (schematic)
+function light(g, f, a) {
+    if (a <= 0.01) return; const x0 = 80, x1 = 944, y0 = 120, y1 = 820, nOf = y => 1 + 0.9 * (y - y0) / (y1 - y0);
+    g.save(); g.globalAlpha = a; for (let y = y0; y < y1; y += 4) { const u = (y - y0) / (y1 - y0); g.fillStyle = `rgba(140,230,255,${(0.06 + 0.42 * u).toFixed(3)})`; g.fillRect(x0, y, x1 - x0, 4); }
+    box(g, x0, y0, x1 - x0, y1 - y0, 1);
+    // Snell: n(y) sin(angle from the vertical) is constant along the ray; start at the left, aimed slightly upward-right
+    const pts = []; let x = x0 + 20, y = y0 + 520, th = 1.05, inv = nOf(y) * Math.sin(th), dir = -1, ds = 2;
+    for (let k = 0; k < 4000 && x < x1 - 20; k++) { pts.push([x, y]); const s = inv / nOf(y); if (s >= 1) dir = 1; const sn = Math.min(1, s), cs = Math.sqrt(1 - sn * sn); x += ds * sn; y += ds * cs * dir; }
+    const n = Math.round(pts.length * ramp('light', f, 1.5, 7)); g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); for (let k = 0; k < n; k++) k ? g.lineTo(...pts[k]) : g.moveTo(...pts[k]); g.stroke();
+    if (n > 1 && ramp('light', f, 9, 1.5) > 0.01) { const e = pts[pts.length - 1]; g.globalAlpha = a * ramp('light', f, 9, 1.5); g.setLineDash([10, 9]); g.strokeStyle = MUTED; g.lineWidth = 2; g.beginPath(); g.moveTo(...pts[0]); g.lineTo(...e); g.stroke(); g.setLineDash([]); g.globalAlpha = a; }
+    label(g, 'thin glass, light travels fast', x0 + 14, y0 + 40, INK, 20); label(g, 'dense glass, light travels slow', x0 + 14, y1 - 18, INK, 20);
+    label(g, 'schematic: index n = 1 + 0.9·depth; the ray obeys Snell, n·sin = constant', x0, y1 + 46, MUTED, 18);
+    g.restore();
+}
+
+// ------------------------------------------------------------------ the angle torus (th1 across, th2 up), the curvature image, paths and the geodesic
+const TX0 = 112, TX1 = 912, TY0 = 60, TY1 = 860;
+const torXY = (t1, t2) => [TX0 + (TX1 - TX0) * (wa(t1) + Math.PI) / (2 * Math.PI), TY1 - (TY1 - TY0) * (wa(t2) + Math.PI) / (2 * Math.PI)];
+let KIMG = null;
+const kcol = K => { const u = Math.asinh(K / 0.05) / Math.asinh(25 / 0.05); return u >= 0 ? [lerp(20, 120, u), lerp(13, 190, u), lerp(16, 240, u)] : [lerp(20, 235, -u), lerp(13, 90, -u), lerp(16, 85, -u)]; };
+function makeKimg() {
+    const G = FD.jacobi.K_grid_256, n = G.length, c = document.createElement('canvas'); c.width = n; c.height = n; const g = c.getContext('2d'), im = g.createImageData(n, n);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const col = kcol(G[i][j]), p = ((n - 1 - j) * n + i) * 4; im.data[p] = col[0]; im.data[p + 1] = col[1]; im.data[p + 2] = col[2]; im.data[p + 3] = 255; }
+    g.putImageData(im, 0, 0); KIMG = c;
+}
+function torusFrame(g, a, showK) {
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a;
+    if (showK > 0.01) { g.globalAlpha = a * showK; g.imageSmoothingEnabled = true; g.drawImage(KIMG, TX0, TY0, TX1 - TX0, TY1 - TY0); g.globalAlpha = a; }
+    box(g, TX0, TY0, TX1 - TX0, TY1 - TY0, 1); label(g, 'θ₁ → (−π … π, upper rod)', TX0, TY1 + 40, INK, 20); label(g, 'θ₂ ↑ (lower rod)', TX0 + 8, TY0 + 30, INK, 20);
+    g.restore();
+}
+function torusPath(g, nm, t, a, col, lw) {
+    if (a <= 0.01) return; const n = clamp(Math.round(t / DT), 0, NSER - 1), A = SER[nm]; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); let prev = null;
+    for (let k = 0; k <= n; k++) { const q = torXY(A[k][1], A[k][2]); (prev === null || Math.abs(q[0] - prev[0]) > 300 || Math.abs(q[1] - prev[1]) > 300) ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); prev = q; }
+    g.stroke(); g.restore();
+}
+function geodesic(g, t, a) {
+    if (a <= 0.01) return; const G = FD.jacobi.geodesic_calm.pts, n = G.filter(p => p[0] <= t).length; g.save(); g.globalAlpha = a; g.strokeStyle = INK; g.lineWidth = 2.5; g.setLineDash([10, 8]); g.beginPath(); let prev = null;
+    for (let k = 0; k < n; k++) { const q = torXY(G[k][1], G[k][2]); (prev === null || Math.abs(q[1] - prev[1]) > 300 || Math.abs(q[0] - prev[0]) > 300) ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); prev = q; } g.stroke(); g.setLineDash([]); g.restore();
+}
+
+// ------------------------------------------------------------------ time strips: K along the path; the stiffness in real time; the growth of gaps
+function strip(g, x0, y0, x1, y1, a, title) { box(g, x0, y0, x1 - x0, y1 - y0, a); g.save(); g.globalAlpha = a; label(g, title, x0 + 6, y0 + 28, INK, 18); g.restore(); }
+function curve(g, nm, col, k, tmax, t, X, Y, lw, a, y0, y1, x0) {
+    const n = clamp(Math.round(t / DT), 0, NSER - 1), A = SER[nm]; g.save(); g.globalAlpha = a; g.beginPath(); g.rect(x0, y0, W, y1 - y0); g.clip(); g.strokeStyle = col; g.lineWidth = lw; g.beginPath();
+    for (let j = 0; j <= n && A[j][0] <= tmax; j++) { const q = [X(A[j][0]), Y(A[j][k])]; j ? g.lineTo(...q) : g.moveTo(...q); } g.stroke(); g.restore();
+}
+function swingStrip(g, f, a) {
+    const t = 60 * clamp((sec('swing', f) - 1.5) / 12, 0, 1); if (a <= 0.01) return t; const x0 = 90, x1 = 990, X = tt => x0 + (x1 - x0) * tt / 60;
+    const y0 = 60, y1 = 520, KY = K => (y0 + y1) / 2 - (y1 - y0) / 2 * Math.asinh(K / 0.05) / Math.asinh(25 / 0.05);
+    strip(g, x0, y0, x1, y1, a, 'curvature K under the path, (J s)⁻²  (asinh scale)'); g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.18)'; g.lineWidth = 1;
+    for (const K of [-10, -1, -0.1, 0, 0.1, 1]) { g.beginPath(); g.moveTo(x0, KY(K)); g.lineTo(x1, KY(K)); g.stroke(); label(g, `${K}`, 14, KY(K) + 7, MUTED, 16); } g.restore();
+    curve(g, 'wild', WILD, C_.K, 60, t, X, KY, 1.6, a, y0, y1, x0); curve(g, 'calm', CALM, C_.K, 60, t, X, KY, 3, a, y0, y1, x0);
+    // a picture of the swing: two neighbouring straightest lines and the gap J between them
+    g.save(); g.globalAlpha = a * ramp('swing', f, 3, 1.5); const yb = 760; g.strokeStyle = INK; g.lineWidth = 3;
+    g.beginPath(); for (let k = 0; k <= 200; k++) { const xx = 120 + 4 * k, yy = yb - 60 * Math.sin(k / 40); k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke();
+    g.strokeStyle = MUTED; g.beginPath(); for (let k = 0; k <= 200; k++) { const xx = 120 + 4 * k, yy = yb + 50 - 60 * Math.sin(k / 40) + 30 * Math.sin(k / 25); k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke();
+    for (const k of [40, 100, 160]) { const xx = 120 + 4 * k, ya = yb - 60 * Math.sin(k / 40), yc = yb + 50 - 60 * Math.sin(k / 40) + 30 * Math.sin(k / 25); g.strokeStyle = ACC; g.lineWidth = 2; g.beginPath(); g.moveTo(xx, ya); g.lineTo(xx, yc); g.stroke(); label(g, 'J', xx + 8, (ya + yc) / 2 + 8, ACC, 20); }
+    label(g, 'schematic: two neighbouring paths; J = the gap across them', 90, 900, MUTED, 18); g.restore();
+    g.save(); g.globalAlpha = a; label(g, `t = ${t.toFixed(1)} s`, x1 - 160, y1 - 12, MUTED, 18); g.restore(); return t;
+}
+function beatStrips(g, f, a, which) {
+    if (a <= 0.01) return; const nm = which, tmax = 3, t = tmax * clamp((sec(which === 'calm' ? 'beat' : 'noise', f) - 1.5) / 8, 0, 1), x0 = 90, x1 = 990, X = tt => x0 + (x1 - x0) * tt / tmax;
+    const y0 = 60, y1 = 480, KMX = 300, Y = v => (y0 + y1) / 2 - (y1 - y0) / 2 * v / KMX, col = nm === 'calm' ? CALM : WILD;
+    strip(g, x0, y0, x1, y1, a, `${nm} path: the swing's stiffness in real time, K·(2T)², s⁻², first 3 s`); g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.18)'; g.lineWidth = 1;
+    for (const v of [-200, -100, 0, 100, 200]) { g.beginPath(); g.moveTo(x0, Y(v)); g.lineTo(x1, Y(v)); g.stroke(); label(g, `${v}`, 14, Y(v) + 7, MUTED, 16); } g.restore();
+    curve(g, nm, col, C_.kt, tmax, t, X, Y, 3, a, y0, y1, x0);
+    if (nm === 'calm') { g.save(); g.globalAlpha = a * ramp('beat', f, 9, 1.2); const P = 1 / FD.kicks.calm.lower_rod_turn_rate; g.strokeStyle = 'rgba(245,241,234,.45)'; g.setLineDash([6, 8]);
+        for (let tt = 0; tt <= tmax; tt += P) { g.beginPath(); g.moveTo(X(tt), y0 + 40); g.lineTo(X(tt), y1); g.stroke(); } g.setLineDash([]); label(g, `dashed: one turn of the lower rod, every ${P.toFixed(3)} s`, x0 + 6, y1 + 40, MUTED, 18); g.restore(); }
+}
+function growthStrip(g, f, a) {
+    const t = 60 * clamp((sec('noise', f) - 1.5) / 12, 0, 1); if (a <= 0.01) return t; const x0 = 90, x1 = 990, X = tt => x0 + (x1 - x0) * tt / 60;
+    const y0 = 560, y1 = 960, GMAX = 36, GY = v => y1 - (y1 - y0) * Math.max(0, v) / Math.LN10 / GMAX;
+    strip(g, x0, y0, x1, y1, a, 'stretch of neighbours, accumulated (twins shrunk back every 0.1 s)'); g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.18)';
+    for (const v of [0, 10, 20, 30]) { const yy = y1 - (y1 - y0) * v / GMAX; g.beginPath(); g.moveTo(x0, yy); g.lineTo(x1, yy); g.stroke(); label(g, `10^${v}`, 14, yy + 7, MUTED, 16); } g.restore();
+    curve(g, 'wild', WILD, C_.lnT, 60, t, X, GY, 4, a, y0, y1, x0); curve(g, 'wild', INK, C_.lnJ, 60, t, X, GY, 2, a, y0, y1, x0); curve(g, 'calm', CALM, C_.lnT, 60, t, X, GY, 4, a, y0, y1, x0);
+    g.save(); g.globalAlpha = a; label(g, 'pink: wild twins   white: wild swing J″ + K·J = 0   blue: calm twins', x0 + 6, y0 + 60, INK2, 17); label(g, `t = ${t.toFixed(1)} s`, x1 - 160, y1 - 12, MUTED, 18); g.restore(); return t;
+}
+function proofScatter(g, f, a) {
+    if (a <= 0.01) return; const x0 = 140, x1 = 940, y0 = 80, y1 = 880, M = 1.5, P2 = (x, y) => [x0 + (x1 - x0) * x / M, y1 - (y1 - y0) * y / M], o = FD.strobe, n = Math.round(o.lyapunov.length * ramp('check', f, 1.0, 6));
+    g.save(); g.globalAlpha = a; box(g, x0, y0, x1 - x0, y1 - y0, 1); g.strokeStyle = 'rgba(245,241,234,.4)'; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(...P2(0, 0)); g.lineTo(...P2(M, M)); g.stroke(); g.setLineDash([]);
+    for (const v of [0, 0.5, 1, 1.5]) { label(g, v.toFixed(1), P2(v, 0)[0] - 14, y1 + 32, MUTED, 18); label(g, v.toFixed(1), x0 - 64, P2(0, v)[1] + 7, MUTED, 18); }
+    for (let i = 0; i < n; i++) { const q = P2(o.lyapunov[i], o.lyapunov_jlc[i]); g.fillStyle = o.island[i] ? MUTED : SEA; g.beginPath(); g.arc(q[0], q[1], 5, 0, 7); g.fill(); }
+    label(g, 'rate at which real twins part (1/s) →', x0 + 140, y1 + 64, INK, 20); label(g, '↑ rate from the swing equation (1/s)', x0 + 10, y0 + 30, INK, 20);
+    label(g, 'orange: sea; grey: islands (both rates near 0)', x0 + 10, y0 + 64, MUTED, 18); g.restore();
+}
+
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); el.children[0].textContent = SC[k][2]; el.children[1].textContent = SC[k][3]; el.children[2].textContent = SC[k][4](); }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+
+// clocks of the stored motions per scene
+const tBreathe = f => inS(f, 'breathe') ? 8 * clamp((sec('breathe', f) - 2) / 12, 0, 1) : inS(f, 'kept') ? 8 + 52 * clamp((sec('kept', f) - 1) / 11, 0, 1) : 0;
+const tRound = f => 8 * clamp((sec('round', f) - 2) / 12, 0, 1);
+const tMinute = f => 60 * clamp((sec('minute', f) - 1) / 12, 0, 1);
+const tStrobe = f => 60 * clamp((sec('strobe', f) - 1.5) / 8, 0, 1);
+let CROSS = [];
+const hitsShown = (f, nm) => {
+    const i = nm === 'calm' ? 0 : 1, N = FD.strobe.hits[i].length;
+    if (nm === 'calm') { if (f < ST.strobe[0]) return 0; const t = tStrobe(f); return t < 60 ? CROSS.filter(k => k * DT <= t).length : Math.round(lerp(CROSS.length, N, ramp('strobe', f, 9.5, 5))); }
+    if (f < ST.spray[0]) return 0; return Math.round(N * ramp('spray', f, 1.0, 8));
+};
+
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    let tm = 0;
+    // Act I: the machine, the momenta, the kick, the breathing ellipse
+    if (f < ST.kick[0]) {
+        const a = ramp('machine', f, 0.2, 1.2) * (1 - ramp('mom', f, 0, 1.0)); if (inS(f, 'machine')) tm = machine(g, f, a);
+        if (inS(f, 'mom')) { const b = ramp('mom', f, 0.6, 1.0) * (1 - ramp('kick', f, 0, 1.0)); pendulum(g, row('calm', sec('mom', f) * 0.5), 860, 120, 60, CALM, 6, b);
+            lines(g, [['L = ½ ωᵀ M ω − V', INK, 36], ['M = [ A   C cos(θ₁−θ₂) ;  C cos(θ₁−θ₂)   B ]', INK2, 26], [`A = 4/3,  B = 1/3,  C = 1/2 kg m²  (two uniform rods)`, MUTED, 24],
+                ['p = ∂L/∂ω = M ω', INK, 36], ['p₁ + p₂ = turning momentum of both rods, about the pivot', CALM, 24], ['p₂ = turning momentum of the lower rod, about the elbow', CALM, 24],
+                ['T = ½ ωᵀ M ω = ½ pᵀ M⁻¹ p   (motion energy)', INK, 30], ['E = T + V = 40 J, fixed', VCOL, 30]], f, 'mom', b, 270, 82, 1.0, 1.3); }
+    }
+    if (inS(f, 'kick', 'kept')) {
+        const a = fade(f, 'kick', 'round'), mv = inS(f, 'kick') ? 0 : ramp('breathe', f, 0.6, 1.2), t = tBreathe(f), tr = inS(f, 'kept') ? 60 : 8;
+        for (const nm of ['calm', 'wild']) momPanel(g, nm, t, a, { moving: mv, trail: inS(f, 'kick') ? 0 : tr, pend: !inS(f, 'kick') });
+        if (inS(f, 'kick')) { g.save(); g.globalAlpha = a; label(g, 'dashed: ½ pᵀ M(0)⁻¹ p = 40 J, the rods hanging straight', 40, 700, INK, 20);
+            label(g, 'X = (√3/4)(p₁ + p₂),   Y = (√(3/7)/4)(11p₂ − 5p₁),   X² + Y² = T at θ = 0', 40, 760, INK2, 20); label(g, 'a kick:  X = √E cos φ,   Y = √E sin φ', 40, 810, INK2, 20); g.restore(); }
+        else { g.save(); g.globalAlpha = a; label(g, 'thick: ½ pᵀ M(θ)⁻¹ p = E − V, the momenta allowed now', 40, 700, INK, 20); g.restore(); }
+    }
+    // Act II: round momenta and the dome (one dome, both motions)
+    if (inS(f, 'round', 'minute')) {
+        const a = fade(f, 'round', 'strobe'), lift = inS(f, 'round') ? 0 : ramp('dome', f, 0.5, 5), el = inS(f, 'round') ? Math.PI / 2 : lerp(Math.PI / 2, 0.42, ramp('dome', f, 0.5, 6)), v = { az: 0.35 * ramp('dome', f, 0.5, 6) + (inS(f, 'minute') ? 0.5 * ramp('minute', f, 0, 14) : 0), el };
+        const t = inS(f, 'round') ? tRound(f) : inS(f, 'dome') ? 8 : tMinute(f), trail = inS(f, 'minute') ? (t >= 60 ? 60 : t) : 1.5;
+        domeWire(g, v, a, lift, 512, inS(f, 'round') ? 480 : 560, 66);
+        if (inS(f, 'round')) { g.save(); g.globalAlpha = a; for (const nm of ['calm', 'wild']) { const r = row(nm, t), rr = Math.sqrt(r[C_.T]); g.strokeStyle = nm === 'calm' ? CALM : WILD; g.lineWidth = 3; g.beginPath();
+            for (let k = 0; k <= 96; k++) { const q = domeP(rr * Math.cos(k / 48 * Math.PI), rr * Math.sin(k / 48 * Math.PI), 0, v, 512, 480, 66); k ? g.lineTo(...q) : g.moveTo(...q); } g.stroke(); } g.restore(); }
+        for (const nm of ['wild', 'calm']) domeTrail(g, nm, t, trail, v, a, lift, 512, inS(f, 'round') ? 480 : 560, 66, inS(f, 'minute') ? 1.4 : 2.5);
+        g.save(); g.globalAlpha = a; if (inS(f, 'round')) { label(g, 'X →', 900, 500, MUTED, 20); label(g, 'Y ↑', 520, 60, MUTED, 20); label(g, 'dashed: the rim, X² + Y² = 40 J; thick: X² + Y² = T now', 40, 960, INK, 20); }
+        else { label(g, 'green dashed: the highest reachable height, Z = √39.2', 40, 960, VCOL, 20); } g.restore();
+    }
+    // Act III: the strobe, the sea, two islands, the doughnut
+    SHIFT = f < ST.many[0] ? Math.PI : Math.PI * (1 - ramp('many', f, 0, 2.5));
+    { const u = ramp('strobe', f, 5, 3.5) * (1 - ramp('strobe', f, 14, 3.5)); VIEW.Z = 16; VIEW.t2 = Math.PI; VIEW.p2 = FD.strobe.calm_p2_mid; VIEW.z = Math.pow(VIEW.Z, u); }
+    if (inS(f, 'strobe', 'two')) {
+        const a = fade(f, 'strobe', 'donut'); sectionFrame(g, a);
+        if (f < ST.many[0]) { dots(g, 0, hitsShown(f, 'calm'), CALM, a * (inS(f, 'spray') ? 1 - 0.6 * ramp('spray', f, 0, 1) : 1), 4); dots(g, 1, hitsShown(f, 'wild'), WILD, a, 3.2); }
+        else { const o = FD.strobe, n = inS(f, 'many') ? Math.round(o.lyapunov.length * ramp('many', f, 1.0, 9)) : o.lyapunov.length, hl = inS(f, 'two') ? ramp('two', f, 0.5, 1.5) : 0;
+            for (let i = 0; i < n; i++) { const k = ORDER[i], isl = o.island[k], colr = !isl ? SEA : hl > 0.5 ? (o.isA[k] ? CALM : ISLB) : CALM; dots(g, k, 1e9, colr, a * (isl ? 0.95 : 0.55 * (1 - 0.6 * hl)), isl ? 2.2 : 1.6); } }
+        if (inS(f, 'strobe')) { const t = tStrobe(f); box(g, 760, 70, 220, 240, a); pendulum(g, row('calm', t), 870, 140, 52, CALM, 6, a); g.save(); g.globalAlpha = a; label(g, `t = ${t.toFixed(1)} s`, 772, 300, MUTED, 18); g.restore(); }
+        if (inS(f, 'spray')) { const t = 60 * clamp((sec('spray', f) - 1) / 9, 0, 1); box(g, 760, 70, 220, 240, a); pendulum(g, row('wild', t), 870, 140, 52, WILD, 6, a); }
+        if (inS(f, 'two')) { const b = a * ramp('two', f, 1.5, 1.5), t = clamp(sec('two', f) - 2, 0, 12) * 0.5, BI = FD.bottom_island.series, rb = BI[clamp(Math.round(t / DT), 0, BI.length - 1)];
+            // two insets in the open sea between the islands, on a dark backing
+            g.save(); g.globalAlpha = b; g.fillStyle = 'rgba(20,13,16,.92)'; g.fillRect(250, 330, 240, 260); g.fillRect(534, 330, 240, 260); g.restore();
+            box(g, 250, 330, 240, 260, b); pendulum(g, row('calm', t), 370, 400, 56, CALM, 6, b); box(g, 534, 330, 240, 260, b); pendulum(g, rb, 654, 400, 56, ISLB, 6, b);
+            g.save(); g.globalAlpha = b; label(g, 'top island: forward', 262, 365, CALM, 18); label(g, 'bottom island: backwards', 546, 365, ISLB, 18); label(g, 'both at half speed', 400, 620, MUTED, 17); g.restore(); }
+    }
+    if (inS(f, 'donut')) {
+        const a = fade(f, 'donut', 'light'), v = { el: 0.62 - 0.25 * ramp('donut', f, 2, 10), az: 0.4 + 1.4 * ramp('donut', f, 0, 16) }, t = 60 * clamp((sec('donut', f) - 1.5) / 9, 0, 1);
+        ring(g, v, a, 512, 470, 290); donut(g, t, v, a, 512, 470, 290, ramp('donut', f, 10, 2));
+        g.save(); g.globalAlpha = a; label(g, 'around the ring: θ₂, the lower rod turning', 40, 900, INK, 20); label(g, 'across the tube: θ₁ and p₁, the upper rod swinging', 40, 940, INK, 20);
+        g.globalAlpha = a * ramp('donut', f, 10, 2); label(g, 'white: the strobe moments (θ₁ = 0), a closed ring on the doughnut', 40, 980, INK, 20); g.restore();
+        box(g, 800, 40, 200, 220, a); pendulum(g, row('calm', t), 900, 100, 48, CALM, 6, a);
+    }
+    // Act IV: light, Maupertuis, the Jacobi metric, one object
+    if (inS(f, 'light')) light(g, f, fade(f, 'light', 'maup'));
+    if (inS(f, 'maup')) { const b = fade(f, 'maup', 'jacobi');
+        lines(g, [['at fixed energy E, nature makes stationary  S₀ = ∫ p · dθ', INK, 28], ['along a motion:  p · dθ = ωᵀ M ω dt = 2T dt', INK, 30], ['and  √(dθᵀ M dθ) = √(ωᵀ M ω) dt = √(2T) dt', INK, 30],
+            ['so  p · dθ = √(2T) · √(dθᵀ M dθ)', INK, 30], ['        = √(2(E − V)) · √(dθᵀ M dθ)   (T = E − V)', VCOL, 30], ['        = ds,   with  ds² = 2(E − V) dθᵀ M dθ', CALM, 32],
+            ['S₀ is the length of the path on this ruler:', INK2, 26], ['the real path makes its length stationary, a geodesic', INK2, 26]], f, 'maup', b, 120, 104, 1.0, 1.7); }
+    if (inS(f, 'jacobi')) { const a = fade(f, 'jacobi', 'one'), t = 10 * clamp((sec('jacobi', f) - 1.5) / 10, 0, 1); torusFrame(g, a, 0); torusPath(g, 'calm', t, a, CALM, 8); geodesic(g, t, a);
+        g.save(); g.globalAlpha = a; label(g, 'thick blue: the real path in time', TX0 + 10, TY0 + 70, CALM, 20); label(g, 'dashed white: the straightest line of the ruler, same start', TX0 + 10, TY0 + 104, INK, 20); g.restore(); }
+    if (inS(f, 'one')) { const a = fade(f, 'one', 'curv'), t = 4 * clamp((sec('one', f) - 1) / 13, 0, 1); momPanel(g, 'calm', t, a, { moving: 1, trail: 0, pend: false });
+        const v = { az: 0, el: Math.PI / 2 }; g.save(); g.globalAlpha = a; box(g, 524, 150, 480, 480, 1); g.restore(); domeWire(g, v, a, 0, 764, 390, 34); domeTrail(g, 'calm', t, 0.5, v, a, 0, 764, 390, 34, 2);
+        g.save(); g.globalAlpha = a; const r = row('calm', t), rr = Math.sqrt(r[C_.T]); g.strokeStyle = CALM; g.lineWidth = 4; g.beginPath(); for (let k = 0; k <= 96; k++) { const q = domeP(rr * Math.cos(k / 48 * Math.PI), rr * Math.sin(k / 48 * Math.PI), 0, v, 764, 390, 34); k ? g.lineTo(...q) : g.moveTo(...q); } g.stroke();
+        label(g, 'left, momenta: pᵀ g⁻¹ p = 1,  g = 2(E − V) M', 40, 690, CALM, 22); label(g, 'right, round axes: X² + Y² = E − V', 40, 730, CALM, 22);
+        text(g, 'the breathing ellipse = the unit circle of the Jacobi metric', 40, 820, INK, 30, '"Instrument Serif", serif', ramp('one', f, 4, 1.5)); g.restore(); }
+    // Act V: curvature, the swing, the check, the beat, the noise, the end
+    if (inS(f, 'curv')) { const a = fade(f, 'curv', 'swing'), t = 60 * clamp((sec('curv', f) - 1) / 12, 0, 1); torusFrame(g, a, ramp('curv', f, 0.5, 2)); torusPath(g, 'wild', t, a, WILD, 1.4); torusPath(g, 'calm', t, a, CALM, 3);
+        g.save(); g.globalAlpha = a; label(g, 'blue: dome (K > 0)   red: saddle (K < 0)', TX0 + 10, TY0 + 70, INK, 20); g.restore(); }
+    if (inS(f, 'swing')) tm = swingStrip(g, f, fade(f, 'swing', 'check'));
+    if (inS(f, 'check')) proofScatter(g, f, fade(f, 'check', 'beat'));
+    if (inS(f, 'beat')) beatStrips(g, f, fade(f, 'beat', 'noise'), 'calm');
+    if (inS(f, 'noise')) { const a = fade(f, 'noise', 'end'); beatStrips(g, f, a, 'wild'); tm = growthStrip(g, f, a); }
+    if (inS(f, 'end')) { const a = ramp('end', f, 0.6, 1.2); torusFrame(g, a, 1); torusPath(g, 'wild', 60, a * 0.9, WILD, 1.4); torusPath(g, 'calm', 60, a, CALM, 3);
+        g.save(); g.globalAlpha = a; label(g, `calm: steady beat, twins within ${NUM.calmTwinMax}× over the minute`, TX0 + 10, TY0 + 70, CALM, 20); label(g, `wild: no beat, twins part at ${NUM.wildRate} /s`, TX0 + 10, TY0 + 104, WILD, 20); g.restore(); }
+    captions(f); readout(f, tm);
+}
+function readout(f, tm) {
+    let r = '';
+    const k = FD.kicks;
+    if (f < ST.mom[0]) { const rr = row('calm', tm); r = `t = ${tm.toFixed(2)} s   (true speed)\nθ₁ = ${(wa(rr[1]) * 180 / Math.PI).toFixed(1)}°,  θ₂ = ${(wa(rr[2]) * 180 / Math.PI).toFixed(1)}°\nV = 14.7(1 − cos θ₁) + 4.9(1 − cos θ₂) = ${rr[C_.V].toFixed(2)} J`; }
+    else if (f < ST.kick[0]) r = `each line checked symbolically (sympy), all true:\np = Mω; T = ½pᵀM⁻¹p; p₁ + p₂ and p₂ from the rods' own\nvelocities; M from two uniform rods`;
+    else if (f < ST.breathe[0]) r = `p₁ = (11X − √7 Y)/(4√3),  p₂ = (5X + √7 Y)/(4√3)\ncalm: p = (${k.calm.p[0].toFixed(3)}, ${k.calm.p[1].toFixed(3)}),  wild: (${k.wild.p[0].toFixed(3)}, ${k.wild.p[1].toFixed(3)}) kg m²/s\nboth: T = ${k.calm.kick_energy.toFixed(4)} J`;
+    else if (f < ST.kept[0]) { const t = tBreathe(f), a = row('calm', t), b = row('wild', t); r = `t = ${t.toFixed(2)} s;  size against the dashed: calm ${a[C_.area].toFixed(2)}, wild ${b[C_.area].toFixed(2)}\ntilt of the long axis: calm ${a[C_.tilt].toFixed(1)}°, wild ${b[C_.tilt].toFixed(1)}°\nsize ∝ (E − V)·√det M;  tilt set by θ₁ − θ₂ only`; }
+    else if (f < ST.round[0]) { const t = tBreathe(f), a = row('calm', t), b = row('wild', t); r = `t = ${t.toFixed(1)} s\ncalm ${a[C_.T].toFixed(2)} + ${a[C_.V].toFixed(2)} = ${(a[C_.T] + a[C_.V]).toFixed(4)} J; wild ${b[C_.T].toFixed(2)} + ${b[C_.V].toFixed(2)} = ${(b[C_.T] + b[C_.V]).toFixed(4)} J\nlargest drift over 60 s: calm ${NUM.driftC}, wild ${NUM.driftW} J`; }
+    else if (f < ST.dome[0]) r = `(X, Y) = R S(θ) p,  S = (M⁻¹/2)^½,  R a fixed turn\ninverse: p = S⁻¹ Rᵀ (X, Y);  X² + Y² = T to ${NUM.domeRes} J\nX, Y are pure spin and pure fold only with the rods in line`;
+    else if (f < ST.minute[0]) r = `X² + Y² + Z² = E = 40 J,  radius √40 = ${Math.sqrt(E).toFixed(2)} √J\nhighest reachable Z = √39.2 = ${Math.sqrt(2 * U1 + 2 * U2).toFixed(2)} √J:\nthe small cap above it is never reached`;
+    else if (f < ST.strobe[0]) { const t = tMinute(f); r = `t = ${t.toFixed(1)} s\n${t >= 60 ? `dome covered in 60 s (288 patches): calm ${NUM.coverC} %, wild ${NUM.coverW} %` : 'dome coverage: shown when the minute is complete'}`; }
+    else if (f < ST.spray[0]) { const n = hitsShown(f, 'calm'); r = `calm kick: ${n} dots${tStrobe(f) < 60 ? ` in ${tStrobe(f).toFixed(1)} s` : ` (of ${NUM.calmHits} in 600 s)`}\na dot = (θ₂, p₂) when θ₁ = 0, upper rod moving right\n${VIEW.z > 1.05 ? `view ×${VIEW.z.toFixed(1)}; grid every 0.05` : `curve test: gaps shrink as 1/n^${NUM.slopeC} (curve 1)`}`; }
+    else if (f < ST.many[0]) r = `wild kick: ${hitsShown(f, 'wild')} dots (of ${NUM.wildHits} in 600 s)\ncurve test: gaps shrink as 1/n^${NUM.slopeW} (area 0.5)`;
+    else if (f < ST.two[0]) r = `${FD.strobe.n_kicks} kicks + ${NUM.nStrobe} strobe starts, 600 s each, ${NUM.totHits} dots\nislands (blue): ${NUM.nReg}, twin rate below 0.1 /s\nsea (orange): ${NUM.nSea}, twin rate ${NUM.seaMin}–${NUM.seaMax} /s`;
+    else if (f < ST.donut[0]) r = `top island (${NUM.nA}): calm kick, lower rod ${NUM.calmTurns} turns in 60 s\nbottom island (${NUM.nB}): lower rod ${NUM.botTurns} turns in 60 s\n(ω₂ > 0 in ${NUM.botPos} % of the time: always backwards)`;
+    else if (f < ST.light[0]) r = `calm: |θ₁| ≤ ${k.calm.upper_rod_max_deg.toFixed(1)}°, one lower-rod turn per swing\n∫p₂dθ₂ per turn: calm ±${NUM.actC} %, wild ±${NUM.actW} %\n(a stand-in; the closed strobe ring is the evidence)`;
+    else if (f < ST.maup[0]) r = `optics (Fermat): ∫ n dl is stationary\nmechanics (Maupertuis): ∫ √(2(E − V))·√(dθᵀ M dθ) stationary\nn is played by √(2(E − V)): large where motion is fast`;
+    else if (f < ST.jacobi[0]) r = `every line checked symbolically (sympy): all true\nstationary, not always shortest: past a focal point\na geodesic need not be the shortest route`;
+    else if (f < ST.one[0]) r = `ds² = 2(E − V)·(A dθ₁² + 2C cos(θ₁−θ₂) dθ₁dθ₂ + B dθ₂²)\nlargest gap, geodesic vs real path over 10 s: ${NUM.geoGap} rad\nunits: s in J s;  re-timed by dt = ds / (2(E − V))`;
+    else if (f < ST.curv[0]) r = `pᵀ g⁻¹ p = pᵀ M⁻¹ p / (2(E − V)) = 1 on the energy shell\nso the moving ellipse is the ruler's unit circle\n40 J > 39.2 J: the ruler never vanishes; every pose reachable`;
+    else if (f < ST.swing[0]) r = `Gaussian curvature K of the ruler: ${NUM.Kmin} to ${NUM.Kmax} (J s)⁻²\nsaddle (K < 0) on ${NUM.Kneg} % of the torus\nre-derived by Brioschi, agrees with the stored grid`;
+    else if (f < ST.check[0]) r = `t = ${tm.toFixed(1)} s\n″ = d²/ds², s the ruler's length;  J = gap across the path\ncalm path on saddles ${NUM.calmSad} % of the time, wild ${NUM.wildSad} %`;
+    else if (f < ST.beat[0]) r = `${NUM.nSea} sea motions: swing rate / twin rate, median ${NUM.ratio}\ncorrelation ${NUM.corr}: a check that the geometry code is right\n(exact in 2-D: Casetti, Pettini, Cohen 2000)`;
+    else if (f < ST.noise[0]) r = `calm stiffness ${NUM.ktMinC} to ${NUM.ktMaxC} s⁻²; ${NUM.rhyC} % at ${NUM.beat} Hz + overtones\nFloquet, one turn: trace ${NUM.floq}\n(between −2 and 2: bounded); stretch over 58 s e^${NUM.strC}`;
+    else if (f < ST.end[0]) r = `t = ${tm.toFixed(1)} s\nwild stiffness: only ${NUM.rhyW} % in its four strongest lines\nswing e^${NUM.strW} in 58 s (${NUM.swW} /s), twins ${NUM.wildRate} /s`;
+    else r = `calm: beat ${NUM.beat} Hz, trace ${NUM.floq}, twins within ${NUM.calmTwinMax}×\nwild: no beat, twins part at ${NUM.wildRate} /s\ndata: Kaggle run fig-13-islands-film-data v2, 31/31 checks`;
+    if ($('read').textContent !== r) $('read').textContent = r;
+}
+
+// ------------------------------------------------------------------ numbers and checks, all from the stored data
+let ORDER, CHK = [];
+function Kfd(t1, t2) {                                             // independent: Brioschi with finite differences of g = 2(E - V)M
+    const comp = (a, b) => { const w = 2 * (E - Vof(a, b)); return [w * PA, w * PC * Math.cos(a - b), w * PB]; }, h = 1e-3;
+    const d = (i, a, b, k) => (comp(a + (k === 0 ? h : 0), b + (k === 1 ? h : 0))[i] - comp(a - (k === 0 ? h : 0), b - (k === 1 ? h : 0))[i]) / (2 * h);
+    const dd = (i, a, b, k, l) => { const e = (s1, s2) => comp(a + (k === 0 ? s1 * h : 0) + (l === 0 ? s2 * h : 0), b + (k === 1 ? s1 * h : 0) + (l === 1 ? s2 * h : 0))[i]; return (e(1, 1) - e(1, -1) - e(-1, 1) + e(-1, -1)) / (4 * h * h); };
+    const [Ee, Fe, Ge] = comp(t1, t2), Eu = d(0, t1, t2, 0), Ev = d(0, t1, t2, 1), Fu = d(1, t1, t2, 0), Fv = d(1, t1, t2, 1), Gu = d(2, t1, t2, 0), Gv = d(2, t1, t2, 1), Evv = dd(0, t1, t2, 1, 1), Guu = dd(2, t1, t2, 0, 0), Fuv = dd(1, t1, t2, 0, 1);
+    const det3 = m => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+    const M1 = [[-Evv / 2 + Fuv - Guu / 2, Eu / 2, Fu - Ev / 2], [Fv - Gu / 2, Ee, Fe], [Gv / 2, Fe, Ge]], M2 = [[0, Ev / 2, Gu / 2], [Ev / 2, Ee, Fe], [Gu / 2, Fe, Ge]];
+    return (det3(M1) - det3(M2)) / (Ee * Ge - Fe * Fe) ** 2;
+}
+const med = a => { const s = [...a].sort((x, y) => x - y); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
+function prepare() {
+    const ph = FD.physics; PA = ph.A; PB = ph.B; PC = ph.C; U1 = ph.U1; U2 = ph.U2; E = ph.E; RM = ph.R;
+    SER = FD.series; NSER = Math.min(SER.calm.length, SER.wild.length); DT = SER.calm[1][0] - SER.calm[0][0];
+    // the calm kick's strobe moments within the stored minute: th1 crossing 0 upward
+    for (let k = 1; k < NSER; k++) { const a = wa(SER.calm[k - 1][1]), b = wa(SER.calm[k][1]); if (a < 0 && b >= 0 && b - a < 1) CROSS.push(k); }
+    const o = FD.strobe, n = o.lyapunov.length, reg = [], sea = []; for (let i = 0; i < n; i++) (o.island[i] ? reg : sea).push(i); ORDER = [...sea, ...reg];
+    let t1m = 0, p1m = 0; for (const r of SER.calm) { t1m = Math.max(t1m, Math.abs(wa(r[1]))); p1m = Math.max(p1m, Math.abs(r[3])); } TA = 0.38 / t1m; TB = 0.38 / p1m;
+    // page's own recomputations from the stored rows
+    let emax = { calm: 0, wild: 0 }, dres = 0, ares = 0, tres = 0;
+    for (const nm of ['calm', 'wild']) for (const r of SER[nm]) {
+        const T = Tof(r[1], r[2], r[3], r[4]), V = Vof(r[1], r[2]), c = Math.cos(r[1] - r[2]); emax[nm] = Math.max(emax[nm], Math.abs(T + V - E));
+        dres = Math.max(dres, Math.abs(r[7] * r[7] + r[8] * r[8] - T)); tres = Math.max(tres, Math.abs(T - r[6]) + Math.abs(V - r[5]));
+        ares = Math.max(ares, Math.abs((E - V) * Math.sqrt(PA * PB - PC * PC * c * c) / (E * Math.sqrt(PA * PB - PC * PC)) - r[10]) + Math.abs(0.5 * Math.atan2(2 * PC * c, PA - PB) * 180 / Math.PI - r[11]));
+    }
+    const om = r => { const cs = Math.cos(r[1] - r[2]), det = PA * PB - PC * PC * cs * cs; return [(PB * r[3] - PC * cs * r[4]) / det, (PA * r[4] - PC * cs * r[3]) / det]; };
+    // the stored angles are wrapped to (-pi, pi]: unwrap b against a before interpolating
+    const herm = (a, b, w, i) => { const da = om(a)[i] * DT, db = om(b)[i] * DT, w2 = w * w, w3 = w2 * w, bi = a[1 + i] + wa(b[1 + i] - a[1 + i]); return (2 * w3 - 3 * w2 + 1) * a[1 + i] + (w3 - 2 * w2 + w) * da + (-2 * w3 + 3 * w2) * bi + (w3 - w2) * db; };
+    let gg = 0; for (const p of FD.jacobi.geodesic_calm.pts) { const k = Math.min(NSER - 2, Math.floor(p[0] / DT)), w = p[0] / DT - k, a = SER.calm[k], b = SER.calm[k + 1]; gg = Math.max(gg, Math.hypot(wa(p[1] - herm(a, b, w, 0)), wa(p[2] - herm(a, b, w, 1)))); }
+    let kr = 0; const G = FD.jacobi.K_grid_256, ng = G.length; for (let s = 0; s < 24; s++) { const i = (s * 37 + 5) % ng, j = (s * 91 + 11) % ng, t1 = -Math.PI + i * 2 * Math.PI / ng, t2 = -Math.PI + j * 2 * Math.PI / ng; kr = Math.max(kr, Math.abs(Kfd(t1, t2) - G[i][j]) / Math.max(Math.abs(G[i][j]), 1e-2)); }
+    const ratio = sea.map(i => o.lyapunov_jlc[i] / o.lyapunov[i]), xs = sea.map(i => o.lyapunov[i]), ys = sea.map(i => o.lyapunov_jlc[i]);
+    const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length; let sxy = 0, sxx = 0, syy = 0; xs.forEach((x, q) => { sxy += (x - mx) * (ys[q] - my); sxx += (x - mx) ** 2; syy += (ys[q] - my) ** 2; });
+    const corr = sxy / Math.sqrt(sxx * syy), kc = FD.kicks.calm, kw = FD.kicks.wild, BI = FD.bottom_island;
+    const calmTwin = Math.max(...SER.calm.map(r => r[15])), lastW = SER.wild[NSER - 1];
+    NUM = { upDev: o.calm_upright_dev_deg.toFixed(1), nStrobe: n - o.n_kicks, nReg: reg.length, nSea: sea.length, nA: o.isA.filter(x => x).length, nB: o.isB.filter(x => x).length,
+        calmHits: o.hits[0].length, wildHits: o.hits[1].length, totHits: o.hits.reduce((a, h) => a + h.length, 0), seaMin: Math.min(...xs).toFixed(2), seaMax: Math.max(...xs).toFixed(2),
+        slopeC: o.slope_calm.toFixed(2), slopeW: o.slope_wild.toFixed(2), calmTurns: kc.lower_rod_turns.toFixed(1), botTurns: BI.lower_rod_turns_60s.toFixed(1), botPos: (100 * BI.w2_positive_share).toFixed(0),
+        actC: (100 * kc.action_rel_spread).toFixed(1), actW: (100 * kw.action_rel_spread).toFixed(0), driftC: emax.calm.toExponential(1), driftW: emax.wild.toExponential(1), domeRes: dres.toExponential(0),
+        coverC: (100 * kc.dome_cover_60s).toFixed(1), coverW: (100 * kw.dome_cover_60s).toFixed(1), geoGap: gg.toExponential(1),
+        Kmin: FD.jacobi.K_min.toFixed(1), Kmax: FD.jacobi.K_max.toFixed(2), Kneg: (100 * FD.jacobi.K_saddle_share).toFixed(0),
+        calmSad: (100 * kc.K_saddle_share).toFixed(0), wildSad: (100 * kw.K_saddle_share).toFixed(0), ratio: med(ratio).toFixed(3), corr: corr.toFixed(3),
+        ktMinC: kc.stiffness_min.toFixed(0), ktMaxC: kc.stiffness_max.toFixed(0), rhyC: (100 * kc.rhythm_share).toFixed(0), rhyW: (100 * kw.rhythm_share).toFixed(0), beat: kc.rhythm_lines_hz[0].toFixed(3),
+        floq: kc.floquet_traces.map(x => x.toFixed(2)).join(', '), strC: kc.swing_ln_stretch_1_59s.toFixed(2), strW: kw.swing_ln_stretch_1_59s.toFixed(1), swW: (kw.swing_ln_stretch_1_59s / 58).toFixed(2),
+        wildRate: (lastW[15] / lastW[0]).toFixed(2), calmTwinMax: Math.exp(calmTwin).toFixed(1) };
+    const add = (name, pass, value) => CHK.push({ name, pass: !!pass, value: String(value) });
+    add('stored notebook: all 31 checks passed', Object.values(FD.checks).every(c => c.ok), `${Object.values(FD.checks).filter(c => c.ok).length} / ${Object.keys(FD.checks).length}`);
+    add('page: energy of every stored row within 2e-4 J of 40 J', Math.max(emax.calm, emax.wild) < 2e-4, `${emax.calm.toExponential(2)}, ${emax.wild.toExponential(2)}`);
+    add('page: stored T and V equal the page’s own (rows stored to 6 decimals: a rounding gap up to 1e-4 J)', tres < 1e-4, tres.toExponential(1));
+    add('page: X² + Y² = T on every stored row (round momenta, scene 6; 6-decimal rounding gap up to 1e-4 J; exact to 6e-14 J in the notebook)', dres < 1e-4, dres.toExponential(1));
+    add('page: stored ellipse size and tilt equal the page’s own formulas (scene 4; 6-decimal rounding gap up to 1e-4)', ares < 1e-4, ares.toExponential(1));
+    add('scene 4: calm ellipse larger than the dashed one part of the time; tilt within ±22.5°', kc.area_max > 1 && Math.max(Math.abs(kc.tilt_min), Math.abs(kc.tilt_max), Math.abs(kw.tilt_min), Math.abs(kw.tilt_max)) <= 22.5 + 1e-9, `calm size ${kc.area_min.toFixed(3)}–${kc.area_max.toFixed(3)}`);
+    add('scene 9: the calm dots lie on a curve; scene 10: the wild dots fill an area', o.slope_calm > 0.85 && o.slope_wild < 0.65, `${o.slope_calm.toFixed(3)}, ${o.slope_wild.toFixed(3)}`);
+    add('scene 11: 2 kicks + 288 strobe starts', o.n_kicks === 2 && n === 290, `${o.n_kicks} + ${n - o.n_kicks}`);
+    add('scene 12: bottom island spins backwards (ω₂ never positive), top island forwards', BI.lower_rod_turns_60s < -10 && BI.w2_positive_share === 0 && kc.lower_rod_turns > 10, `${NUM.botTurns}, ${NUM.calmTurns}`);
+    add('scene 16: the geodesic retraces the stored path (page recomputes the gap, below 1e-3 rad)', gg < 1e-3, gg.toExponential(2));
+    add('scene 18: stored curvature grid equals the page’s own finite-difference curvature (24 nodes, below 1e-3 relative)', kr < 1e-3, kr.toExponential(2));
+    add('scene 20: median swing rate / twin rate within 0.03 of 1 over the sea motions; correlation above 0.99', Math.abs(med(ratio) - 1) < 0.03 && corr > 0.99, `${med(ratio).toFixed(4)}, ${corr.toFixed(4)}`);
+    add('scene 21: calm path on saddles more than half the time, beat regular, Floquet bounded', kc.K_saddle_share > 0.5 && kc.rhythm_share > 0.9 && kc.floquet_traces.every(x => Math.abs(x) < 2), `${NUM.calmSad} %, ${NUM.rhyC} %, ${NUM.floq}`);
+    add('scene 22: wild stiffness irregular; swing rate within 5 % of the twin rate', kw.rhythm_share < 0.5 && Math.abs(kw.swing_ln_stretch_1_59s / 58 / (lastW[15] / lastW[0]) - 1) < 0.05, `${NUM.rhyW} %, ${NUM.swW} vs ${NUM.wildRate}`);
+    add('scene 23: calm twins stay within 5× of their start over the minute', Math.exp(calmTwin) < 5, NUM.calmTwinMax);
+    add('scene 22: the growth strip holds the largest stretch (36 decades)', Math.max(...SER.wild.map(r => Math.max(r[14], r[15]))) / Math.LN10 < 36, (Math.max(...SER.wild.map(r => Math.max(r[14], r[15]))) / Math.LN10).toFixed(1));
+    add('the doughnut tube stays inside the ring (|a·θ₁| < 1)', TA * t1m < 0.99, (TA * t1m).toFixed(2));
+    SC.forEach(sc => { const words = sc[4]().split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+}
+const checks = () => CHK;
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    FD = await (await fetch('islands_combined.json')).json();
+    prepare(); makeKimg();
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>

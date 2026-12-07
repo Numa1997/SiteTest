@@ -1,0 +1,367 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/derived/deep/longwatch/",
+ "note": "CPU long-watch studies: gap growth, MEGNO, kappa, pilots, triple offsets",
+ "total_bytes": 41837534,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/chaos.json",
+   "file": "chaos.json",
+   "size": 1730,
+   "sha256": "939b26f8003fd01c60dd64371a225a76b40c0c9347d677e5dc17c69bf035f9e8",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/chaos.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/chaos.npz",
+   "file": "chaos.npz",
+   "size": 89452,
+   "sha256": "1371a673b49fcb73a954a2389134d537d5ff3166a6e56b831c9c6495a4ab6255",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/chaos.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/ex1.py",
+   "file": "ex1.py",
+   "size": 1398,
+   "sha256": "919bd9301edf74a0bbdf324a6ebde3d44d0648a6fc860d52afcbb525c104d932",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/ex1.py"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/ex2.py",
+   "file": "ex2.py",
+   "size": 1551,
+   "sha256": "fea2778dada9ffe9394983751de8128456d9a8522a482ebae0687e5358e8720b",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/ex2.py"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/ex3.py",
+   "file": "ex3.py",
+   "size": 925,
+   "sha256": "df4ecd902fb1683c278000bb348912203b1a821f1bbdbde6464d2dfd67654664",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/ex3.py"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/explore.py",
+   "file": "explore.py",
+   "size": 1037,
+   "sha256": "0b8a0b0d7a444c29fc1d66bec1c470d86f3bd98057904256adca00102a671c08",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/explore.py"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/explore2.py",
+   "file": "explore2.py",
+   "size": 795,
+   "sha256": "5e234c194c1e64b7eaa1d40420f16ffcb60c02739fddd24399eb611fb350ac46",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/explore2.py"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/growth.log",
+   "file": "growth.log",
+   "size": 1770,
+   "sha256": "7de6a48624343cfcc34475527f2136d7425689455be77bd6fb214128526b5adb",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/growth.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/growth_p1_0.0001.npz",
+   "file": "growth_p1_0.0001.npz",
+   "size": 1455991,
+   "sha256": "7ad2639a9205dc4bf70d02c06b9fa16b23f55f5836c8dce9593db74895fa9bce",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/growth_p1_0.0001.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/growth_p1_1e-06.npz",
+   "file": "growth_p1_1e-06.npz",
+   "size": 1464757,
+   "sha256": "59f428e320bd688d8955dce263204c7d9b788b676d560038ec02f00aa8acd190",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/growth_p1_1e-06.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/growth_p1_1e-08.npz",
+   "file": "growth_p1_1e-08.npz",
+   "size": 1462849,
+   "sha256": "3e6240166a30991677ed25d861cf516fe1202ca622b5ec482dfc1137e55cfc9b",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/growth_p1_1e-08.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/growth_p1_1e-08_nowrap.npz",
+   "file": "growth_p1_1e-08_nowrap.npz",
+   "size": 1462789,
+   "sha256": "bd17d2dacf0e6eedf9ebaf27b159c8a3ae8269e2cde29a40aac1d685c1407d9b",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/growth_p1_1e-08_nowrap.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/growth_p2_1e-06.npz",
+   "file": "growth_p2_1e-06.npz",
+   "size": 1462871,
+   "sha256": "496262dc9644500ba7393ce3f90c665a615cbbd506d52b72fb2fb0fee9091954",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/growth_p2_1e-06.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/growth_th1_0.0001.npz",
+   "file": "growth_th1_0.0001.npz",
+   "size": 1445089,
+   "sha256": "c6f47c3bfb43334d054bf67aa05f837895b8a0c1cc382b7bc2ca1199c6a0055d",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/growth_th1_0.0001.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/growth_th1_0.0001_nowrap.npz",
+   "file": "growth_th1_0.0001_nowrap.npz",
+   "size": 1445092,
+   "sha256": "b573b9efed2fffa02789d571ee6c31ac95cf6f8bd1a4d8dc147a3e683e04643c",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/growth_th1_0.0001_nowrap.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/growth_th1_1e-06.npz",
+   "file": "growth_th1_1e-06.npz",
+   "size": 1433866,
+   "sha256": "cab45813ce271da94fedb37f89a265b875ca753f5c5c27fa44d8af74afe4f7d7",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/growth_th1_1e-06.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/growth_th1_1e-08.npz",
+   "file": "growth_th1_1e-08.npz",
+   "size": 1435410,
+   "sha256": "e0759ad0c83d0dc263aad1c23b4f89c22d762f19af0165cc7336dd8af4ba318a",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/growth_th1_1e-08.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/growth_th1_1e-08_nowrap.npz",
+   "file": "growth_th1_1e-08_nowrap.npz",
+   "size": 1448880,
+   "sha256": "578fcea9d155d526933c8c4416abed2b92c5ed1e2bef81be7d1aa0f2ab5a9af0",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/growth_th1_1e-08_nowrap.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/kappa.json",
+   "file": "kappa.json",
+   "size": 21502,
+   "sha256": "e975d1439087ec59cb7fe6f7afb96109e108fba1672c0b5ca924c28c0574c2eb",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/kappa.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/kappa.npz",
+   "file": "kappa.npz",
+   "size": 22196,
+   "sha256": "9d8ee32eb3b6194d1ce68c2b815f7f5c621727c46f7d5f1fecdb2e967eb5eca0",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/kappa.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/look.py",
+   "file": "look.py",
+   "size": 932,
+   "sha256": "0ec7e80486c580b32c2e256269d890e691a1114ce761099577ad094da5af4c0d",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/look.py"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/megno.json",
+   "file": "megno.json",
+   "size": 1493,
+   "sha256": "170ee4d6a4c97af00fd81e0b03a425e4292cbc9b4d5f6374c2a1903ba5d69514",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/megno.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_p1_0.0001_1000.npz",
+   "file": "nowrap/growth_p1_0.0001_1000.npz",
+   "size": 711331,
+   "sha256": "0321cd101c347af38d6c4da2da6d0cedc78d6f2f42d20dc155efb85528050093",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_p1_0.0001_1000.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_p1_1e-06_1000.npz",
+   "file": "nowrap/growth_p1_1e-06_1000.npz",
+   "size": 709792,
+   "sha256": "c7ff1f52146f3883ae0877f4f2b086cd982f1411d05e45e3d74a0f1bfcfc979e",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_p1_1e-06_1000.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_th1_0.0001_1000.npz",
+   "file": "nowrap/growth_th1_0.0001_1000.npz",
+   "size": 680014,
+   "sha256": "f2f7c6d0fee183280f391ffeaf13ba779c879050f5ceed741f2e7a26c461da21",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_th1_0.0001_1000.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_th1_0.001_1000.npz",
+   "file": "nowrap/growth_th1_0.001_1000.npz",
+   "size": 681444,
+   "sha256": "5eff0c048fdbe07a680de0212872a6ebbcc3ef675406c3ca988dfec3669bba72",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_th1_0.001_1000.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_th1_0.003_1000.npz",
+   "file": "nowrap/growth_th1_0.003_1000.npz",
+   "size": 685465,
+   "sha256": "5747fdb0192cdf3aced8751a3cc02dc07bad1181d09814a1cc287fdaf303d1d9",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_th1_0.003_1000.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_th1_0.01_1000.npz",
+   "file": "nowrap/growth_th1_0.01_1000.npz",
+   "size": 692423,
+   "sha256": "aa671961d997632a23ca1c9b8482f7c6e6e4eefe08651248a4bf8b76530732ea",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_th1_0.01_1000.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_th1_1e-06_1000.npz",
+   "file": "nowrap/growth_th1_1e-06_1000.npz",
+   "size": 675529,
+   "sha256": "c00cb0a650215457b36c5f9efb8fad49141b6801cadaf498d0bbe75477965ed7",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_th1_1e-06_1000.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_th1_1e-08_1000.npz",
+   "file": "nowrap/growth_th1_1e-08_1000.npz",
+   "size": 691308,
+   "sha256": "8bd2ad24c3f9d90dc7a7311cd1fa8c40e35b3dda1251a4c64649289d2919c5c6",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/nowrap/growth_th1_1e-08_1000.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/nt.json",
+   "file": "nt.json",
+   "size": 5828,
+   "sha256": "884bfc8f15c487aadc4f307355fc7b8f8a90d1c9cb6b9825d69b8847796dc30c",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/nt.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/old/longwatch_cpu_0539.py",
+   "file": "old/longwatch_cpu_0539.py",
+   "size": 13780,
+   "sha256": "cfc97050ca9d3e69a6a4b2628f66486ec967d174de528419b7f4a9fd95564d02",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/old/longwatch_cpu_0539.py"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/old/sample.npz",
+   "file": "old/sample.npz",
+   "size": 21542,
+   "sha256": "ec7665ca152344f623d39690a7202021084ede060087a4992f379ea84a80bcff",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/old/sample.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/pilot.json",
+   "file": "pilot.json",
+   "size": 9473,
+   "sha256": "db7f0062e1617cc5c615a11418cfc19129e604de192d0e43d437f70f4ec03bcc",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/pilot.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/pilot_3000_0_250.npz",
+   "file": "pilot_3000_0_250.npz",
+   "size": 539147,
+   "sha256": "c2609ae4eab19290cb506e707e2ba0336a3ff2143dba40379f05a1a456881889",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/pilot_3000_0_250.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/pilot_3000_250_500.npz",
+   "file": "pilot_3000_250_500.npz",
+   "size": 529224,
+   "sha256": "eabce3857b57e6451311b1c71db464dfc94b0ef87d0849cc3b3e33e19996dec4",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/pilot_3000_250_500.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/pilot_3000_500_750.npz",
+   "file": "pilot_3000_500_750.npz",
+   "size": 519438,
+   "sha256": "f0d79ecc6a268fe8793a875b86b7ff6c4a60980bdc223584f0db5aee8c603668",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/pilot_3000_500_750.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/pilot_3000_750_1000.npz",
+   "file": "pilot_3000_750_1000.npz",
+   "size": 480584,
+   "sha256": "7de9e84ec4afc643245868947d62e3df1fa6db5e8f1bf908b32dae3e218d4529",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/pilot_3000_750_1000.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/pilottan_0_200.npz",
+   "file": "pilottan_0_200.npz",
+   "size": 651413,
+   "sha256": "492c951a731859dbf69603d75c489bd3f0bc698cb735a0ff4d2e345f1160214c",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/pilottan_0_200.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/pilottan_200_400.npz",
+   "file": "pilottan_200_400.npz",
+   "size": 647287,
+   "sha256": "b604ef7977a845b882e50a3d459be9e5721205140f1802c1b53702752cfb40da",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/pilottan_200_400.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/pilottan_400_600.npz",
+   "file": "pilottan_400_600.npz",
+   "size": 535653,
+   "sha256": "68db1eeb2afb8c1b9235471d6e2686b03839e8c7d4d24775f1419cb033755968",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/pilottan_400_600.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/pilotverdict.npz",
+   "file": "pilotverdict.npz",
+   "size": 132974,
+   "sha256": "a23d8b2afe4eadc6bb9ab32403db5d946a352e0466d4b66a76d7a06fd3b742b8",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/pilotverdict.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/run2.log",
+   "file": "run2.log",
+   "size": 7851,
+   "sha256": "9958a1770cf82280cee38c550d25ad25cfd9046a680017aaf4b27e71162e5a51",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/run2.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/run3.log",
+   "file": "run3.log",
+   "size": 3073,
+   "sha256": "dc36d5b2f8d377b5acd9cc9022d63c034b34da1f86778418799032d6553eb816",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/run3.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/sample.npz",
+   "file": "sample.npz",
+   "size": 37542,
+   "sha256": "6768462f4fffe16e748ae0842172a36235290edbe694255fe2bc601dc36cb07c",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/sample.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/triple_th1_1e-07_0.0001.npz",
+   "file": "triple_th1_1e-07_0.0001.npz",
+   "size": 4364860,
+   "sha256": "425bf700004f3c797c2650edfd4d683a0c36c574b4c5cced19919640a4b1bcfa",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/triple_th1_1e-07_0.0001.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/triple_th1_1e-07_0.001.npz",
+   "file": "triple_th1_1e-07_0.001.npz",
+   "size": 4368126,
+   "sha256": "a4ca88f730b6beab2fd5fa3b5dc11e6661a58df68158779a5f38cd8841515ddd",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/triple_th1_1e-07_0.001.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/triple_th1_1e-07_0.003.npz",
+   "file": "triple_th1_1e-07_0.003.npz",
+   "size": 4366889,
+   "sha256": "4dcf1d74387eeae97d604a21b02181450188aa6fc122f2ec52bf815b6af61205",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/triple_th1_1e-07_0.003.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/triple_th1_1e-07_0.01.npz",
+   "file": "triple_th1_1e-07_0.01.npz",
+   "size": 4370949,
+   "sha256": "a101c3936f7ac655a161d9b2c2e428378d46958c139b622317d79b80859ad575",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/triple_th1_1e-07_0.01.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/verify.json",
+   "file": "verify.json",
+   "size": 37224,
+   "sha256": "48ba4f975a91434707e9ec9e42b3f8914ac085f90eb32f33bf32b667d0c1f33a",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/verify.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/longwatch/verify.log",
+   "file": "verify.log",
+   "size": 4996,
+   "sha256": "4e2b67406d6ad73646e303ee9eca46bb2ceb86d7c070ea66a73d34c827dc4574",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/longwatch/verify.log"
+  }
+ ]
+}

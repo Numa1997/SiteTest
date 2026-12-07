@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-07/films-combined/",
+ "note": "film 'One pendulum, one ruler' (islands-combined.html: ellipse + dome + islands combined and corrected, 23 scenes, 365 s), render fig-13-films-combined v1 on Kaggle CPU, 40/40 checks; not judged by Numa; known defect: scene 14 readout line 3 cut at its last word",
+ "total_bytes": 40743903,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-07/films-combined/fig13-one-pendulum-one-ruler.mp4",
+   "file": "fig13-one-pendulum-one-ruler.mp4",
+   "size": 40737905,
+   "sha256": "359d3e3a5d58b7f22f8cd1b6d30a89af92c78e9bf74c00fe1cb08752a5fa03dc",
+   "url": "/r2/data/fig13/fractal-time/2026-12-07/films-combined/fig13-one-pendulum-one-ruler.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-07/films-combined/checks.json",
+   "file": "checks.json",
+   "size": 5998,
+   "sha256": "a6660faaeb06844c1f8dbedeb5bcc99dd360d1289f93f0575dd1c9e89d6563cd",
+   "url": "/r2/data/fig13/fractal-time/2026-12-07/films-combined/checks.json"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/one-cpu/",
+ "note": "mu = lam = 1 exactly on the sweeps' grids (tools/fig13/sweep_shape1.py, CPU numba, the sweep kernel's own cpu_frame): kick 960x540, angle 720x720, t* s, watch 100 units",
+ "total_bytes": 4148985,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/one-cpu/S_one_kick.npy",
+   "file": "S_one_kick.npy",
+   "size": 2073728,
+   "sha256": "3efe379a7b52fd149445e338e3a9f5995063edf3d64be17e546042358831ca7d",
+   "url": "/r2/data/fig13/fractal-time/runs/one-cpu/S_one_kick.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/one-cpu/S_one_angle.npy",
+   "file": "S_one_angle.npy",
+   "size": 2073728,
+   "sha256": "32427a0b84e70c81ccdb1c576c9d92531e75b1a5b8217f5579586826f40cb329",
+   "url": "/r2/data/fig13/fractal-time/runs/one-cpu/S_one_angle.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/one-cpu/S_one.json",
+   "file": "S_one.json",
+   "size": 1529,
+   "sha256": "f20c9a2443decde795732e8e82f5614d67394fbbd3dd04e8a04383f49444aa2d",
+   "url": "/r2/data/fig13/fractal-time/runs/one-cpu/S_one.json"
+  }
+ ]
+}

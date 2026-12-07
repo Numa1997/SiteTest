@@ -1,0 +1,192 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/pictures/deep/",
+ "note": "Pictures painted from the deep runs (eye, borders, zooms, 300 vs 3000 units)",
+ "total_bytes": 64877368,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/A1-eye.png",
+   "file": "A1-eye.png",
+   "size": 7803356,
+   "sha256": "e87cf6cbcc0566fe7c0a501b2121c1ac233f2b20b91a6bababb81130b7c17101",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/A1-eye.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/A1-map.png",
+   "file": "A1-map.png",
+   "size": 2178020,
+   "sha256": "b7bd76706948076b88787216250bf436e1582aa87467681bf79b9e5082d89f9b",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/A1-map.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/A1-zoom1.png",
+   "file": "A1-zoom1.png",
+   "size": 1976895,
+   "sha256": "4449d89f4dc16b36eff1e516c9b67983a71d694903e8fc5b481ebfe72875e3c8",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/A1-zoom1.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/A1-zoom2.png",
+   "file": "A1-zoom2.png",
+   "size": 3580732,
+   "sha256": "bc173f515e35bd6f1412785718bf7d7bf0e2b0d182992b75fca198f4bf99c477",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/A1-zoom2.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/A1-zoom3.png",
+   "file": "A1-zoom3.png",
+   "size": 3760278,
+   "sha256": "cb12778166115f8f1b7d31ebf42c1aaa9f3d83d97cd27223ab44a898d66acdc7",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/A1-zoom3.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/A1-zoom4.png",
+   "file": "A1-zoom4.png",
+   "size": 3722457,
+   "sha256": "d6bafbaf48627b37846c5eab8ff6b7c7d4200f7903776fdaa94ca53dbabea648",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/A1-zoom4.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/A1-zoom5.png",
+   "file": "A1-zoom5.png",
+   "size": 3940027,
+   "sha256": "f6738c5e7071acfa033a5db022ac4f4b1fc0d104944828d962697c3aee7368d1",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/A1-zoom5.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/A1-zoom6.png",
+   "file": "A1-zoom6.png",
+   "size": 4041635,
+   "sha256": "30e9ab5681b6feda907ce5ee664968f4bfe5896cba115998a3dfb3e3d1d4d254",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/A1-zoom6.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/F_E5_eye4k-viridis.png",
+   "file": "F_E5_eye4k-viridis.png",
+   "size": 1796341,
+   "sha256": "6812ac6f45ae4381a2e177beb46342aa99c2f804a9afdaa827ae2f43947cac89",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/F_E5_eye4k-viridis.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/F_E5_zoom4long-viridis.png",
+   "file": "F_E5_zoom4long-viridis.png",
+   "size": 3605533,
+   "sha256": "91496f560c7305cb43c505f22c6b11b239d71fee17dee27a4cd76488518411f8",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/F_E5_zoom4long-viridis.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/border1.png",
+   "file": "border1.png",
+   "size": 2202038,
+   "sha256": "8ede79f6456a610fd657add501b3ea43418dde1bdc155016628b402b4adad201",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/border1.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/border2.png",
+   "file": "border2.png",
+   "size": 1418369,
+   "sha256": "43bf6464a82444dea43f32a50dacfe29c540ba35c88fa6651d71df78780d20b2",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/border2.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/border2_300_vs_3000_small.png",
+   "file": "border2_300_vs_3000_small.png",
+   "size": 1261639,
+   "sha256": "165a27f24854119562bd9e89f3f95b283cfabbb6c1414830637d301c03c8e66d",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/border2_300_vs_3000_small.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/border2_w300.png",
+   "file": "border2_w300.png",
+   "size": 871575,
+   "sha256": "06a3bc362a7803b030eafee351d59f6eff274766c4e9021b8d7d7955ef8883ae",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/border2_w300.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/border2_w3000.png",
+   "file": "border2_w3000.png",
+   "size": 2179240,
+   "sha256": "ba3b79e8ec86ed8a1acf06cc71723ba3e438a83be7056faedea26a4f10c4c6a7",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/border2_w3000.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/border3.png",
+   "file": "border3.png",
+   "size": 362772,
+   "sha256": "c83f75029dd1a8f455a2d340974daf302d79abf08dc3f20a32b35ffaf22e5b9e",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/border3.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/border3_300_vs_3000_small.png",
+   "file": "border3_300_vs_3000_small.png",
+   "size": 511557,
+   "sha256": "f84a3b9055ff704edc43cfc50ad19e70fa2587414d720a72f858a89a9007fd86",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/border3_300_vs_3000_small.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/border3_w300.png",
+   "file": "border3_w300.png",
+   "size": 184251,
+   "sha256": "dec7847463a00466a09748806fe8df5b89f94775782ab580e970049466589b3f",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/border3_w300.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/border3_w3000.png",
+   "file": "border3_w3000.png",
+   "size": 852384,
+   "sha256": "03fe9c27a21adfa4f086cf3956c30d4530037ec10d64e4bf988fd220202d9452",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/border3_w3000.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/cut-zoom4-row500.png",
+   "file": "cut-zoom4-row500.png",
+   "size": 165712,
+   "sha256": "a053ce8f8ed4836f8de37fd719a4bf7641c58ceb97808829a1063e6da4e91185",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/cut-zoom4-row500.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/eye-slow-border-4x.png",
+   "file": "eye-slow-border-4x.png",
+   "size": 224168,
+   "sha256": "43c28c8dc5a26004d1ab616d545d1d36a967bfbd1d603df6805279abc79dbd44",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/eye-slow-border-4x.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/eye-v4-3840.png",
+   "file": "eye-v4-3840.png",
+   "size": 7799912,
+   "sha256": "c350d95cb7ccb6dc20a2ebed242ada73bad3a1f1a931cd01c56d207187ab610b",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/eye-v4-3840.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/eye-v4-border-crop.png",
+   "file": "eye-v4-border-crop.png",
+   "size": 639703,
+   "sha256": "fd0513c5cd75306d7cb72bc39279ca7900e482e8ca51b44b382eab7820a98b99",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/eye-v4-border-crop.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/eye-v4.png",
+   "file": "eye-v4.png",
+   "size": 2197355,
+   "sha256": "2afe4cec03c997b0a1677d6b0b46a4c0be7a72350f4d53741f2f81e328c31454",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/eye-v4.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/zoom4-old-vs-new-crop.png",
+   "file": "zoom4-old-vs-new-crop.png",
+   "size": 437352,
+   "sha256": "127f096773b8accb391d65894e7a4ac5855ad55540b3b1b0101ccd79a1d96f03",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/zoom4-old-vs-new-crop.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/pictures/deep/zoom4-old-vs-new.png",
+   "file": "zoom4-old-vs-new.png",
+   "size": 7164067,
+   "sha256": "17b4f6b49c01b0b5b264418ef64b455aa9bbbdbc4b7459e991601d3eb873380b",
+   "url": "/r2/data/fig13/fractal-time/runs/pictures/deep/zoom4-old-vs-new.png"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-08/films-tree-cpu-preview/",
+ "note": "Christmas tree turntable, CPU preview (the flipped energy stack, turned); before 8 Dec its only copy was media/fig13-films/08-christmas-tree-turntable-cpu-preview.mp4 in git (commit 5ca8f45). Moved to R2 so that git holds no film.",
+ "total_bytes": 12103119,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/films-tree-cpu-preview/fig13-christmas-tree-turntable-cpu-preview.mp4",
+   "file": "fig13-christmas-tree-turntable-cpu-preview.mp4",
+   "size": 12103119,
+   "sha256": "213458dc294efbef797a21518145da3f5c26734cc9f43de0d8f0a7376557f71d",
+   "url": "/r2/data/fig13/fractal-time/2026-12-08/films-tree-cpu-preview/fig13-christmas-tree-turntable-cpu-preview.mp4"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/t2/",
+ "note": "Kaggle run t2: tails of border windows 3 and 2 to 3000 units (every second kick not parted at 300 units)",
+ "total_bytes": 49716881,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/t2/F_E1_border2_tail3000.json",
+   "file": "F_E1_border2_tail3000.json",
+   "size": 1253,
+   "sha256": "3997f8a273e451f846293dd0ca9b0a93550172076dee2ebcb090d2f9eb14faab",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/t2/F_E1_border2_tail3000.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/t2/F_E1_border2_tail3000_gapmax.npy",
+   "file": "F_E1_border2_tail3000_gapmax.npy",
+   "size": 12429956,
+   "sha256": "a9cfe94a0a6003e325fe7d3a7ff9302596bfcf425b3aac0f20b1d5a62f9d5e53",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/t2/F_E1_border2_tail3000_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/t2/F_E1_border2_tail3000_index.npy",
+   "file": "F_E1_border2_tail3000_index.npy",
+   "size": 4143404,
+   "sha256": "abb24b15c34fc6edb75e0e8a3aabdf18c6b263dc4b3965530d9fc0d9c2224582",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/t2/F_E1_border2_tail3000_index.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/t2/F_E1_border2_tail3000_tsteps.npy",
+   "file": "F_E1_border2_tail3000_tsteps.npy",
+   "size": 8286680,
+   "sha256": "2f911de2d22d49a9ce6404567f3b037059f32188d99bd78c37297cb8be7f19cd",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/t2/F_E1_border2_tail3000_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/t2/F_E1_border3_tail3000.json",
+   "file": "F_E1_border3_tail3000.json",
+   "size": 1255,
+   "sha256": "3b7d975fe47163d7df1a57e8b51bff76a02bba9616e1dcf47f78b8b8d21816ff",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/t2/F_E1_border3_tail3000.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/t2/F_E1_border3_tail3000_gapmax.npy",
+   "file": "F_E1_border3_tail3000_gapmax.npy",
+   "size": 12421280,
+   "sha256": "4cdc68acf163f289125759c246c798a81a531051671f51a6ae1930982cf765ce",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/t2/F_E1_border3_tail3000_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/t2/F_E1_border3_tail3000_index.npy",
+   "file": "F_E1_border3_tail3000_index.npy",
+   "size": 4140512,
+   "sha256": "f05e2db2bb0648b1b1fd8d26b8098ab659ea8b73bb7fa37c09547d94deaeb86b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/t2/F_E1_border3_tail3000_index.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/t2/F_E1_border3_tail3000_tsteps.npy",
+   "file": "F_E1_border3_tail3000_tsteps.npy",
+   "size": 8280896,
+   "sha256": "1df459da31a008fea63ff7878b544b7d2a9a3c99b142da740536d9210807a66c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/t2/F_E1_border3_tail3000_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/t2/log.txt",
+   "file": "log.txt",
+   "size": 6409,
+   "sha256": "b1888090e12007aa96fe8abb4260358d6c8d24d40cb0c3d47a6afec9af434030",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/t2/log.txt"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/t2/params.json",
+   "file": "params.json",
+   "size": 1400,
+   "sha256": "ea4cc4bda8c3c00201e976e4681b14d22adab9004678cb12a3e6a01fe55fa4a7",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/t2/params.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/t2/progress.log",
+   "file": "progress.log",
+   "size": 3348,
+   "sha256": "58a12be0385227ddb7d1cb9a7c2fcbfe050d48c35d91d68afcabeb3ad3a3fedc",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/t2/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/t2/timing.json",
+   "file": "timing.json",
+   "size": 488,
+   "sha256": "4b69521741720d08ceb83f286bc3d8ee29b3ecb590feed15fe466fc2506a8dc0",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/t2/timing.json"
+  }
+ ]
+}
