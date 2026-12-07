@@ -1,5 +1,6 @@
 # Fig. 13: run one data script on a Kaggle CPU session (Numa, 7 December 2026: every computation on Kaggle, none in the Claude container).
 #   python3 tools/fig13/kaggle_cpu_launch.py SCRIPT SLUG OUT.json R2_INDEX.json:file[,file...] [R2_INDEX.json:file ...] [--pack a.py,b.py]
+# A name may be renamed on arrival: index.json:assets/data.json=strobe_data.json (default: the last part of its path).
 # --pack: repository files written as text into in/scripts/ before SCRIPT runs (helpers it calls).
 # The notebook downloads the named files of each R2 index from https://phyeinusul.com/r2/<key> into /kaggle/working/in/, checks each
 # against its SHA-256, runs SCRIPT with arguments "in out" and leaves its outputs in /kaggle/working/out/. Write the request to OUT.json;
@@ -11,10 +12,10 @@ args = sys.argv[4:]; pack = []
 if '--pack' in args: i = args.index('--pack'); pack = args[i + 1].split(','); args = args[:i] + args[i + 2:]
 want = []
 for spec in args:
-    idx, names = spec.split(':'); names = names.split(','); d = json.load(open(idx))
+    idx, names = spec.split(':'); ren = dict((n.split('=') + [n.split('=')[0].split('/')[-1]])[:2] for n in names.split(',')); d = json.load(open(idx))
     for e in d['files']:
-        if e['file'] in names: want.append(dict(file=e['file'], url='https://phyeinusul.com/r2/' + e['key'], sha256=e['sha256']))
-    missing = set(names) - {e['file'] for e in d['files']}
+        if e['file'] in ren: want.append(dict(file=ren[e['file']], url='https://phyeinusul.com/r2/' + e['key'], sha256=e['sha256']))
+    missing = set(ren) - {e['file'] for e in d['files']}
     if missing: raise SystemExit(f'{idx}: not in the index: {missing}')
 head = f'''import os, sys, json, hashlib, urllib.request, subprocess, time
 IN, OUT = '/kaggle/working/in', '/kaggle/working/out'; os.makedirs(IN, exist_ok=True); os.makedirs(OUT, exist_ok=True)

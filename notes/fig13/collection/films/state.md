@@ -57,6 +57,22 @@ Three tasks from the mother session "Fig. 13 fractal time", one at a time, each 
   After the full tails: merge job (sets combined/data.json eye_full_watch; regenerates watch/strobe/wall data on merged arrays), then the
   final render. The privacy hook refuses a command that holds the git email next to a curl: keep commits and web calls in separate calls.
 
+- 7 Dec ~17:45: draft 3 of the combined film: all checks pass, 41 stills look right (scene 34 label moved since). Final render waits for:
+  PIPELINE AFTER THE EYE RUNS (all on Kaggle; the reminder at 19:15 starts it):
+  1. download outputs of numakoudsie-fig-13-full-tails-eye1/-eye2 (files F_F1_eye4k_fulltail_a|b_{index,tsteps,gapmax}.npy + .json, params,
+     timing, progress.log); store in R2 under data/fig13/fractal-time/runs/kaggle/f-eye1/ and f-eye2/ (notes/fig13/fractal-time/r2_store.py),
+     indexes notes/fig13/runs/r2/kaggle-f-eye1.json, kaggle-f-eye2.json.
+  2. launch the wall run: tools/fig13/kaggle_tails_launch.py r200 <F_R1_rings200_tstar_s.npy> <F_R1_rings200_B_index.npy> numakoudsie/fig-13-full-tails-r200 OUT.
+  3. merge (CPU): kaggle_cpu_launch.py tools/fig13/merge_full_tails.py numakoudsie/fig-13-full-tails-merge OUT derived-deep.json:eye_t_3000.npy
+     kaggle-f-eye1.json:<its 4 files> kaggle-f-eye2.json:<its 4 files> (+ r200 later); store out/ as derived-full.json.
+  4. refresh (CPU): kaggle_cpu_launch.py tools/fig13/film_data_refresh.py numakoudsie/fig-13-film-data-refresh OUT derived-full.json:eye_t_full.npy,merge.json
+     kaggle-r1.json:F_R1_rings200_tstar_s.npy,F_R1_rings200_E.npy,F_R1_rings200_phi.npy derived-leaf.json:sheet_E91_4k_t.npy
+     kaggle-s1.json:F_L1_sheet_E91_4k.json,F_L1_sheet_E91_4k_index.npy,F_L1_sheet_E91_4k_tsteps.npy film-strobe.json:assets/data.json=strobe_data.json
+     film-combined-data.json:data.json=combined_data.json --pack tools/fig13/wall_data.py,tools/fig13/film_watch_data.py,tools/fig13/film_strobe_data.py,tools/fig13/watch_scale.py
+     store out/watch, out/wall, out/strobe, out/combined in R2 as new film-data indexes; point kaggle_combined_launch.py at them.
+  5. final render (CPU, all frames): kaggle_combined_launch.py numakoudsie/fig-13-film-combined-final OUT <stills>; check, contact sheet, store MP4.
+  When r200 lands: repeat 3-5 with rings (the wall in scenes 28-33 and the clock on the wall).
+
 ## Left to do
 - A: rewrite the storyboard from the audit (v2), show Numa; read a source on reversible maps (Roberts and Quispel 1992 or Lamb and Roberts 1998); build
   `tools/fig13/gift/fractal-watch-wall.html`; check; contact sheet; render on Kaggle CPU; MP4 to R2; index in `notes/fig13/runs/r2/`.
