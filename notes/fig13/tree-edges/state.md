@@ -104,3 +104,10 @@ stable area grows like pi E. Trunk width: in angle ~ 1/E, in momentum (arc sqrt 
 - Finger 84.9 deg at 1200 J: zoom 80-90 deg, 1024 starts, none parted; 22 starts (84.83-85.03) reach gap 0.01 only.
 - The first windows job was cut by the 30 min background limit after 11 of 13; the last two were rerun.
 - Open: why -0.885 and not -1; a real Lyapunov exponent (renormalised twin) would separate chaos from drift without the ratio cut.
+
+## SETTLED (7 Dec ~19:05): Lyapunov exponent on the 12 trunk windows (`lyap_cpu.py`, angles wrapped; `analyze_lyap.py`)
+- Two clean humps of lambda (regular 0.001-0.01 /s, chaos 1.6-4 /s), empty gap 0.25-0.40; threshold 0.316 (0.1 or 1.0 give the same).
+- Chaotic width (60+120 deg) ~ E^(-0.866 +- 0.021), chi2 2.4/4; 1/E excluded at 6.4 sigma. Ring share 2.43 % (600 J) -> 0.12 % (19200 J).
+- Parting-test "drift" = 86 % regular; "not parted" = 0 chaotic.
+- Figure: `notes/fig13/tree-edges/tree-edges.png` (4 panels). Full write-up: `notes/fig13/tree-edges/derivation.md` (sections 0-9).
+- Final report: `notes/fig13/tree-edges/REPORT.md`. Mother session (Fig. 13 big-space plots, session_01DGmqiqQw4gA9VCdrUa4Zv5) told.

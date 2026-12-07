@@ -53,7 +53,7 @@ def width(E, k):
     v = sum(x['width_deg'][k] if k != 'chaos' else x['width_deg']['fast'] + x['width_deg']['mixed'] for x in w)
     n = sum(x['counts'][k] if k != 'chaos' else x['counts']['fast'] + x['counts']['mixed'] for x in w)
     return v, v / np.sqrt(max(n, 1))
-for k, col, lab in (('all', INK, 'all parted'), ('chaos', RED, 'fast + mixed (exponential parting)'), ('drift', BLU, 'drift (linear parting)')):
+for k, col, lab in (('all', INK, 'all parted'), ('chaos', RED, 'fast + mixed (exponential parting)'), ('drift', BLU, 'drift (linear parting): flat at 0.29 deg')):
     pts = [(E,) + width(E, k) for E in Es if width(E, k)[0]]
     E_, w_, e_ = np.array(pts).T; a.errorbar(E_, w_, e_, color=col, marker='o', ms=4, lw=1.2, capsize=2, label=lab)
 LS = f'{D}/lyap_summary.json'
@@ -64,7 +64,6 @@ if os.path.exists(LS):
 e = np.array([500, 25000]); a.plot(e, 5.8 * 600 / e, color=GRY, ls='--', lw=1, label='slope of 1/E')
 a.set_xscale('log'); a.set_yscale('log'); a.set_xlabel('kick energy E (J)'); a.set_ylabel('trunk width, 60 + 120 deg (deg)')
 a.legend(frameon=False, fontsize=7.5, loc='lower left'); a.set_title('C. How fast the trunks thin', loc='left', **TF)
-a.text(3000, 0.215, 'drift band stops thinning at 0.29 deg', fontsize=7.5, color=BLU, ha='left', va='top')
 
 # D: Lyapunov exponent across the trunk
 a = ax[1, 1]; cm = plt.get_cmap('viridis'); any_ = False
@@ -80,7 +79,7 @@ if any_:
 else: a.text(.5, .5, 'Lyapunov run still going', transform=a.transAxes, ha='center')
 a.set_xlabel('(phi - 60 deg) x E / 600 J'); a.set_ylabel('Lyapunov exponent / sqrt(E/600 J)  (1/s)')
 a.set_title('D. Chaos measured directly', loc='left', **TF)
-if any_: a.text(-8.2, 2.5e-4, 'regular: about 0.003 /s (should fall to 0 with longer watch)\nchaotic: about 3 /s', fontsize=7.5, color=GRY)
+
 fig.text(.01, -.012, 'Fig. 13 tree edges, 7 Dec 2026. Equal rods 1 kg, 1 m; g = 9.8 m/s^2. Twin 1e-4 rad, gap 0.1. Watch = turns of 958 s at 600 J. '
-         'Data: notes/fig13/tree-edges/data. Script: tools/fig13/tree_edges/plot_tree_edges.py', fontsize=6.5, color=GRY)
+         'D: dotted line = chaos threshold 0.316 /s.\nData: notes/fig13/tree-edges/data. Script: tools/fig13/tree_edges/plot_tree_edges.py', fontsize=6.5, color=GRY)
 fig.savefig(OUT, facecolor=fig.get_facecolor(), bbox_inches='tight', pad_inches=.25); print('wrote', OUT)

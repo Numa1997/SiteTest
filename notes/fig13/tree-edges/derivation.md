@@ -157,3 +157,60 @@ So at this resolution there is no chaotic finger there: there is a 0.2 degree st
 without parting. The single parted start of the ring run was at twice the step (energy drift up to 1.4 % there, 0.05 % here), so it
 does not count as evidence. Inference: a resonance between the turning of the stick and the wobble of the elbow sits there; whether it
 carries a chaotic layer too thin for 0.01 degree spacing is not known.
+
+## 9. Settled with the Lyapunov exponent  (Fact: `data/lyap_summary.json`, `data/lyap_report.txt`;
+`python3 tools/fig13/tree_edges/analyze_lyap.py notes/fig13/tree-edges/data`)
+
+### 9.1 What was measured
+The parting test (sections 8.2-8.3) needed a cut on a ratio of two times to tell chaos from drift. The standard measure needs no such
+cut: the **largest Lyapunov exponent** lambda, the rate at which a tiny difference grows, e^(lambda t). Method (Benettin): a twin starts
+1e-8 away; every 200 steps the distance is measured, its logarithm added up, and the twin pulled back to 1e-8 along the same direction.
+lambda = (sum of logarithms) / time. For regular motion it goes to 0 as the watch gets longer (like ln t / t); for chaos it stays at a
+positive value. Same 12 windows, same 9216 starts, same step and watch as section 8. lambda is quoted in units of the turning rate
+(divided by sqrt(E/600)), so that energies can be compared. Script `tools/fig13/tree_edges/lyap_cpu.py`.
+
+A trap found and fixed on the way (Fact, `lyapdiag.py` run in the session): the angles of a fast-turning pendulum reach 20 000 rad over
+the watch. A difference of 1e-8 between two such numbers keeps only 4 of its digits, and the lost digits act like noise that grows:
+a start at 52 degrees, plainly regular, showed lambda = 0.07 /s. With the whole turns taken off both twins at every pull-back, the same
+start gives 0.002 /s. All results below are with the fix.
+
+### 9.2 Two kinds of motion, cleanly apart
+Histogram of lambda over all 9216 starts: one hump at 0.001 to 0.01 /s (regular, finite-watch remainder), one hump at 1.6 to 4 /s
+(chaos), and between them an empty bin (0.25 to 0.40 /s) with almost nothing near it. Threshold 0.316 /s. Moving it to 0.1 or to
+1.0 /s changes the result below by less than its error (exponent -0.881 and -0.875).
+
+Comparison with the parting test (all windows): fast -> 1078 chaotic, 47 regular; mixed -> 382 chaotic, 66 regular;
+drift -> 134 chaotic, 798 regular; not parted -> 0 chaotic, 6711 regular. So "drift" was mostly regular, as inferred in 8.4, and the
+ratio cut was right about 9 times in 10. No start that failed to part is chaotic.
+
+### 9.3 The answer
+| E (J) | chaotic width, 60 + 120 deg trunks (deg) | chaotic share of a ring (4 trunks) | lambda of chaos (turning-rate units, 1/s) |
+|---|---|---|---|
+| 600 | 4.38 +- 0.30 | 2.43 % | 2.68 |
+| 1200 | 2.39 +- 0.16 | 1.33 % | 2.52 |
+| 2400 | 1.36 +- 0.08 | 0.76 % | 2.23 |
+| 4800 | 0.66 +- 0.04 | 0.37 % | 2.05 |
+| 9600 | 0.39 +- 0.02 | 0.22 % | 1.82 |
+| 19 200 | 0.22 +- 0.01 | 0.12 % | 1.72 |
+
+- **Chaotic width = const x E^(-0.866 +- 0.021).** chi2 = 2.4 for 4 degrees of freedom: one power law fits all six energies.
+  Local slopes between neighbours: -0.88, -0.81, -1.04, -0.74, -0.83 (each +- 0.11 to 0.14), no trend.
+- **Pure 1/E is excluded**: 6.4 standard errors (counting error only).
+- No chaotic start touches a window edge: the layer is measured whole.
+- The chaos itself also weakens slowly: its lambda per turn falls like E^(-0.135).
+- Per doubling of the energy the chaotic layer keeps 0.55 of its width (1/E would keep 0.50). Stable motion gains for ever; the chaotic
+  share heads to zero and does not level off up to 19 200 J.
+
+### 9.4 Why not exactly 1/E  (Inference, not tested)
+First-order theory (section 6) gives width proportional to eps at a fixed frequency ratio. Two things in the measured numbers point to
+a logarithmic correction rather than a different law: (a) the exponent is steady from 600 to 19 200 J, (b) lambda per turn falls slowly,
+which is what the separatrix map predicts when the layer gets thinner (motion near a separatrix slows like ln(1/width)). A width
+proportional to eps x ln(1/eps)^k, or a layer whose growth rate per crossing falls like 1/ln, would look like E^-0.87 over 1.5 decades.
+Telling these apart needs either the next order of the theory or energies far above 19 200 J (CPU: about 3 min per window per
+energy at any energy, since the step scales with the turns).
+
+### 9.5 Limits
+- Finite watch: lambda is measured over the same number of turns at every energy; a chaotic layer that a start enters only after the
+  watch is not seen. This affects all energies alike.
+- Starts are kicks from rest (q1 = q2 = 0), a 2-D slice of the 3-D energy surface. The papers of section 7 sample other slices.
+- Errors quoted are counting errors; the step was halved and energy drift is below 0.03 % everywhere, so step error is not the limit.
