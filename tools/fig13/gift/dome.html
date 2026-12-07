@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Fixed Dome</title>
-<!-- SUPERSEDED (7 Dec 2026) by islands-combined.html ('One pendulum, one ruler'). Known errors here, verified in notes/fig13/collection/islands-film/VERIFICATION.md (V9): 'spin X / fold Y' labels hold only with the rods in line; the 60 s coverage is printed before the minute is drawn; its wild kick is not the islands film's (V4). Do not reuse its captions. -->
+<!-- CORRECTED IN PLACE (7 Dec 2026, Numa preferred the originals to the combined film): the axes are labelled X and Y, and the readout says they are pure spin and fold only with the rods in line; the 60 s coverage appears only when the minute is complete; the speed label shows only while the clock runs (V9 in notes/fig13/collection/islands-film/VERIFICATION.md). Its kicks are the crowds' first members, as in the ellipse and trajectory films. -->
 <!-- Fig. 13 film "The fixed dome" (5 December 2026, big-space plots session), from the skill explainer-film's template (1080 x 1920, 30 fps).
      Numa asked for a plane on which the momenta move without the ellipse moving. The answer drawn here:
        1. his p1^2 against p2^2 (it moves: K = p^T M(theta)^-1 p / 2 has a cross term and depends on the fold angle);
@@ -111,7 +111,8 @@ function tPhys(f) {
     if (f < ST.end[0]) return 60 * clamp((sec('long', f) - 1) / 14, 0, 1);                        // 60 s in 14 s
     return 60;
 }
-const speed = f => f >= ST.sq[0] + 3 * FPS && f < ST.long[0] ? 0.35 : f >= ST.long[0] && f < ST.end[0] ? 60 / 14 : 0;
+// the speed factor is printed only while the clock runs
+const speed = f => f >= ST.sq[0] + 3 * FPS && f < ST.long[0] ? 0.35 : f >= ST.long[0] && f < ST.end[0] ? (sec('long', f) > 1 && sec('long', f) < 15 ? 60 / 14 : 0) : 0;
 function trailFrom(f, t) { return f < ST.long[0] ? Math.max(0, t - 2.5) : 0; }                    // a short tail first, the whole minute later
 
 // ---------------------------------------------------------------- drawing
@@ -166,7 +167,7 @@ function domePanel(g, nm, f, t, a) {
     const from = Math.max(0, Math.round(trailFrom(f, t) / (SUB * H))); g.save(); g.globalAlpha = (f < ST.long[0] ? 0.8 : 0.45) * a; g.strokeStyle = col; g.lineWidth = f < ST.long[0] ? 2.2 : 1.1; g.beginPath();
     for (let k = from; k <= n; k++) { const q = P(nm, A[k * 7 + 4], A[k * 7 + 5], A[k * 7 + 6], view); k === from ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); } g.stroke(); g.restore();
     const q = P(nm, s1[4], s1[5], s1[6], view); g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); g.restore();
-    g.save(); g.globalAlpha = a * (1 - view.m); label(g, 'spin X →', PAN[nm][0] + 486, PAN[nm][1] + 490, INK, 19, 'right'); label(g, 'fold Y ↑', PAN[nm][0] + 258, PAN[nm][1] + 70, INK, 19); g.restore();
+    g.save(); g.globalAlpha = a * (1 - view.m); label(g, 'X →', PAN[nm][0] + 486, PAN[nm][1] + 490, INK, 19, 'right'); label(g, 'Y ↑', PAN[nm][0] + 258, PAN[nm][1] + 70, INK, 19); g.restore();
 }
 function pendulum(g, nm, t, a) {
     const s = st(nm, t), col = nm === 'calm' ? CALM : WILD, px = PAN[nm][0] + 250, py = 640, L = 62;
@@ -198,7 +199,8 @@ function readout(f, t) {
     if (f < ST.xy[0]) s += `blue  p₁² ${(st('calm', t)[2] ** 2).toFixed(1).padStart(6)}   p₂² ${(st('calm', t)[3] ** 2).toFixed(1).padStart(6)}\npink  p₁² ${(st('chaos', t)[2] ** 2).toFixed(1).padStart(6)}   p₂² ${(st('chaos', t)[3] ** 2).toFixed(1).padStart(6)}\nthe energy needs p₁·p₂ and the fold angle, not only p₁², p₂²`;
     else s += `blue  X²+Y² ${(b[0] ** 2 + b[1] ** 2).toFixed(2).padStart(6)} + Z² ${(b[2] ** 2).toFixed(2).padStart(5)} = ${(b[0] ** 2 + b[1] ** 2 + b[2] ** 2).toFixed(4)} J\n` +
               `pink  X²+Y² ${(p[0] ** 2 + p[1] ** 2).toFixed(2).padStart(6)} + Z² ${(p[2] ** 2).toFixed(2).padStart(5)} = ${(p[0] ** 2 + p[1] ** 2 + p[2] ** 2).toFixed(4)} J\n` +
-              (f >= ST.long[0] ? `dome covered in 60 s:  blue ${(100 * COVER.calm).toFixed(0)} %   pink ${(100 * COVER.chaos).toFixed(0)} %` : `X²+Y² = motion energy,  Z² = height energy`);
+              (f >= ST.long[0] ? (t >= 60 ? `dome covered in 60 s:  blue ${(100 * COVER.calm).toFixed(0)} %   pink ${(100 * COVER.chaos).toFixed(0)} %` : `dome covered: shown when the minute is complete`)
+               : f < ST.dome[0] ? `(X, Y) = R·S(θ)·p,  S = (M⁻¹/2)^½;  spin and fold only with rods in line` : `X²+Y² = motion energy,  Z² = height energy`);
     if ($('read').textContent !== s) $('read').textContent = s;
 }
 function checks() {
