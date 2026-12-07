@@ -111,3 +111,15 @@ stable area grows like pi E. Trunk width: in angle ~ 1/E, in momentum (arc sqrt 
 - Parting-test "drift" = 86 % regular; "not parted" = 0 chaotic.
 - Figure: `notes/fig13/tree-edges/tree-edges.png` (4 panels). Full write-up: `notes/fig13/tree-edges/derivation.md` (sections 0-9).
 - Final report: `notes/fig13/tree-edges/REPORT.md`. Mother session (Fig. 13 big-space plots, session_01DGmqiqQw4gA9VCdrUa4Zv5) told.
+
+## Honest review asked by Numa (7 Dec, evening): what was achieved against the task
+Task: flip the tree, push it to more energies and longer watches, find where the black goes / is it bounded / what is at its edges.
+- NOT DONE: the flipped tree picture (stack with energy running the other way, as in PLOTS.md pictures/stack_unrolled_flipped.png)
+  was never drawn, extended or even opened. Orientation never asked.
+- NOT DONE: longer watches (question 2). The watch was never lengthened beyond 958 s; at higher E it was shortened in seconds
+  (same turns). Only "share vs fraction of the watch" at fixed watch was reported.
+- NOT DONE: a picture of the tree's edges at high energy (question 3); only 4 coarse rings and narrow windows around 2 of 4 trunks.
+- NOT DONE: anything below 600 J, where the tree's body and its trunk ends are.
+- DONE: CPU line matching r1 at 600 J start by start; trunk width by Lyapunov exponent ~ E^-0.866 +- 0.021 (600-19200 J);
+  r1 floor rejected; drift-band explanation (inference, not checked on r1's data); algebra check; literature; documentation.
+- The 60 deg edge was already in the skill double-pendulum-momentum-map (line 54); my derivation re-checked it, it is not new.
