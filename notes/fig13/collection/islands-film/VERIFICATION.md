@@ -90,3 +90,11 @@ Command: `python3 notes/fig13/collection/islands-film/checks/p01_swing.py tools/
 - `notes/fig13/bigstructure/state.md:188`: the "swings" line marked corrected (the history stays, flagged).
 - `notes/fig13/runs/r2/control-40J.json` note: the 7.00 vs 9.51 comparison marked withdrawn.
 - Check: `grep -rn -i "lower rod swings and\|never turns over\|for free;" tools/fig13 notes/fig13/runs` returns nothing.
+
+## 12. Twin rates of the topology run use unwrapped angles — a known limitation, no film number affected
+
+- `tools/fig13/kaggle_topology.py` measures the twin gap on unwrapped angles, as control v3 did. Over 600 s this reads island orbits up to
+  0.04 /s instead of about 0.001–0.006 /s (control v4 test, wrapped: calm kick 0.0013 /s at 600 s and 0.0003 /s at 2400 s, the same for
+  d0 = 1e-6 and 1e-8). Sea orbits read 0.88 /s and up, so the island/sea split (threshold 0.1 /s) stands. The combined film shows the
+  island rates only as "near 0" (grey dots, scene 20) and its calm-twin numbers come from the 60 s film series, where the angles stay below
+  about 1000 rad (rounding 2e-13 against an offset of 1e-8). Fix for any later topology run: the wrapped twin of control v4.
