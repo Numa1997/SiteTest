@@ -35,6 +35,14 @@ Three tasks from the mother session "Fig. 13 fractal time", one at a time, each 
   corrections (in `notes/fig13/bigstructure/state.md`): on island B of the 40 J section the lower rod spins backwards (about 2.6 turns/s,
   phase-locked), it does not swing; the claim "transfer costs 7.00 vs 9.51" is withdrawn.
 
+- 7 Dec ~15:30 Berlin: Numa: "Redo all computations on Kaggle", nothing computed locally, no money spent. LAUNCHED (code c113805):
+  Kaggle `numakoudsie/numakoudsie-fig-13-full-tails-eye1` v1 (kernelId 150287022) and `...-eye2` v1 (150287031), two T4 each, the 4,361,866
+  eye starts never followed past 300 units, to 3000 units; expected about 2.9 h each. `...-r200` (1,994,237 ring starts) was REFUSED:
+  Kaggle allows 2 GPU sessions at once; push it (`push_r200.json`, rebuilt by `tools/fig13/kaggle_tails_launch.py r200 ...`) when one
+  finishes. Download each output before anything else is pushed to that notebook. Then: store in R2, merge into new full-watch arrays,
+  recount every share, update films and audit. Rest of the run card (rings600, z1, z2, t2) after the quota refresh on 12 Dec.
+- No more local physics computation (Numa, 7 Dec): the audit's local recomputations stay as they are; everything new runs on Kaggle.
+
 ## Left to do
 - A: rewrite the storyboard from the audit (v2), show Numa; read a source on reversible maps (Roberts and Quispel 1992 or Lamb and Roberts 1998); build
   `tools/fig13/gift/fractal-watch-wall.html`; check; contact sheet; render on Kaggle CPU; MP4 to R2; index in `notes/fig13/runs/r2/`.
