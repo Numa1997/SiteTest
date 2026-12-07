@@ -1,122 +1,103 @@
-# Storyboard: "The watch runs, the wall and the floor" (Fig. 13, combined film)
+# Storyboard v2: "One kick, one map, one book" (Fig. 13, combined film)
 
-Written 7 December 2026, following the skill `film-storyboard`. Sources: the storyboard of "The watch runs"
-(`notes/fig13/collection/mother/growth-film-storyboard.md`, built as `tools/fig13/gift/fractal-watch.html`, 141 s) and the scene list `SC`
-of "The wall and the floor" (`tools/fig13/gift/fractal-wall.html`, 99.5 s). To be built as `tools/fig13/gift/fractal-watch-wall.html`.
-1080 × 1920, 60 frames a second, captioned, no sound. Every number below is read from stored arrays; the new ones were counted on
-7 December 2026 (command at the end).
+Version 2, 7 December 2026, rewritten from the audit (`audit/AUDIT.md`) after Numa asked for deeper insights, simpler steps, more time,
+no jumped steps, no invented objects, and no claim the data do not carry. Version 1 is in git history (commit b0b867d).
+To be built as `tools/fig13/gift/fractal-watch-wall.html` from three existing films, every object taken from them:
+- W = "The watch runs" (`fractal-watch.html`), S = "The strobe" (`fractal-strobe.html`), F = "The wall and the floor" (`fractal-wall.html`).
+1080 × 1920, 60 frames a second, captioned, no sound. Rendered on Kaggle CPU only.
 
-## 1. What changes against the two films
+## Rules this film keeps (from the audit)
+1. Black is always "not parted within N s", N the watch that pixel really had. Never "never".
+2. Numbers marked ⟨f⟩ wait for the full-tail runs (f-eye1, f-eye2, f-r200, launched 7 December). The film is built with the values
+   the merged arrays give then; until then the page reads them from data.json and the check fails if a value is still a placeholder.
+3. Every printed number is read from stored arrays and recounted by the page's own checks; the film is not rendered while a check fails.
+4. Mirror and shared-line statements say "nearly", with the measured share, and why (the twin is not mirrored; 0.04 J and 0.0008 rad).
 
-- Film 1 keeps scenes 1 to 13 whole (101.5 s): pendulum, kick, energy, twin, gap, parting, why time, calm kick, every kick, the hand,
-  first seconds, ten seconds, slow fringe.
-- Film 1's scenes 14 (the wall, flat) and 15 (the floor slides in) are cut: film 2 does both in 3-D and slower. The one thing film 1's
-  scene 14 had that film 2 lacks, the hand running again on the wall, moves into film 2's wall scene.
-- Film 2's scene 1 ("Our map, every kick coloured") is cut: film 1 has just ended on that very picture. Film 2 starts at its scene 2.
-- Film 2's last scene ("Our map is that wall", fold back) and film 1's last scene ("The whole map, at rest") merge into one ending.
-- Film 1's scene 16 ("How long a forecast lasts") moves to just before the ending.
-- New: two scenes after "the same line" answer Numa's question: why the floor, seen from above, shows so much less black than our map.
+## The scenes
 
-## 2. The new scenes: the physics they rest on
+Part I · One kick (from W, the pendulum drawn three times larger than in W: it used a tenth of the frame's height)
 
-**The question.** On the floor (the leaf at 91.06 J) 95.9 % of states part within 319 s. On our map's 91 J row only about 40 % do.
-Same pendulum, same energy, same watch. Why?
+| # | From | Kicker | Title | Sentence | Readout | s |
+|---|---|---|---|---|---|---|
+| 1 | W1 | ONE PENDULUM | Two rods, hanging still | Two equal rods, one metre and one kilogram each, hang from a pin. Nothing moves yet. | `θ₁ = 0  θ₂ = 0` | 5.5 |
+| 2 | W2 | THE KICK | One kick, two numbers | A sudden blow sets both rods spinning. How hard each spins is one number: its angular momentum. | `p₁ = −6.00  p₂ = +2.00 kg m²/s` | 6.5 |
+| 3 | W3 | ITS ENERGY | The kick carries energy | The kick's energy depends on both spins and on how they pull on each other through the joint. | `E = 75.4 J` | 6 |
+| 4 | W4 | THE TWIN | A copy, a hair apart | A twin gets the same kick, but its upper rod starts a tenth of a millimetre further round. | `Δθ₁ = 0.0001 rad` | 6 |
+| 5 | W5 | THE GAP | Watch the hair grow | We measure how far apart the two are, in angles and spins together. Watch it grow. | `t, gap` live | 10 |
+| 6 | W6 | THE PARTING | A stopwatch stops | When the gap is a thousand times its start, the twins have parted. That moment is the kick's parting time. | `t* = 5.99 s` (stored) | 7 |
+| 7 | W7, corrected | WHY TIME | It climbs in bursts | On a log scale the gap climbs in bursts, about a straight line. The twins part when one burst first reaches the mark. | `fitted slope 0.83 per s  ·  first burst over 0.1 at 5.99 s` | 10 |
+| 8 | W8, corrected | A CALM KICK | Same energy, other fate | Kick the rods the other way, with the same energy to 0.3 %. In 958 s the gap grows only sixteen times. | `gap 0.0001 → 0.0016 in 958 s` | 9 |
+| 9 | **new insight**, W's gap plot | TWO KINDS OF GROWTH | Doubling or drifting | Chaos multiplies the gap by the same factor every second. Calm only adds to it, like two runners at nearly the same pace. | `wild: ×2.3 per second  ·  calm: ×16 in 958 s` | 10 |
 
-**Fact (counted on the stored leaf, run s1, 7 December 2026).** Share of states that part within 319 s, on lines of the leaf parallel to
-its middle line θ₂ = 0:
+Part II · Every kick (from W)
 
-| distance from the middle line (rad) | 0 | 0.01 | 0.02 | 0.05 | 0.1 | 0.2 | 0.5 | whole leaf |
-|---|---|---|---|---|---|---|---|---|
-| parted | 40.4 % | 51 % | 73 % | 76 % | 80 % | 84 % | 96 % | 95.9 % |
+| # | From | Kicker | Title | Sentence | Readout | s |
+|---|---|---|---|---|---|---|
+| 10 | W9, corrected | EVERY KICK | One point per kick | Do this for 8.3 million kicks and colour each by its parting time. Black: not parted within 958 s. | `8,294,400 kicks, each watched 958 s ⟨f⟩` | 9 |
+| 11 | W10 | THE HAND | Start the clock again | Now hide everything and light each kick only once our clock passes its parting time. | `T = 0.3 s  lit 0.00 %` | 5.5 |
+| 12 | W11 | THE FIRST SECONDS | Chaos appears in threads | In the first three seconds, five kicks in a hundred part. They lie on thin threads, not at random. | `T = 3 s  lit 4.7 %` | 9 |
+| 13 | W12 | TEN SECONDS | Most chaos is fast | By ten seconds a third of all kicks have parted. Almost all the chaos there is, is quick. | `T = 10 s  lit 31.0 %` | 8 |
+| 14 | W13 | THE SLOW FRINGE | The edges come last | The last kicks to part hug the edges of the calm islands. There, a hair decides, but slowly. | `T = 958 s  lit ⟨f⟩ %` | 12 |
+| 15 | **new**, the same map | WHAT BLACK MEANS | Not yet, not never | Black kicks did not part in sixteen minutes. Their twins still drift, slowly, like the calm kick of scene 8. | `black: ⟨f⟩ % of kicks, each watched 958 s` | 8 |
 
-Both sides agree to 0.7 points. The brief from the mother session gave 40.1 % for the middle line; I count 40.4 % on the column nearest
-θ₂ = 0 of the same array. The leaf is 3840 columns wide over 2π, so 0.02 rad is 12 columns: the narrow black band on the middle line is resolved.
+Part III · The flash (from S, scenes S1 to S9: the steps the wall film skipped)
 
-**Fact (counted).** Fold the leaf over its middle line, θ₂ → −θ₂: 99.81 % of states have the same verdict as their mirror partner.
+| # | From | Kicker | Title | Sentence | s |
+|---|---|---|---|---|---|
+| 16 | S1 | FOUR DIALS | Four numbers tell its future | Two angles say where the rods are, two momenta how fast they turn. Read all four and the rest of the motion is fixed. | 9.5 |
+| 17 | S2 | ENERGY LOCKS ONE | Only three dials are free | No friction, so the energy never changes. Read three dials and the fourth is forced. | 8.5 |
+| 18 | S3 | TOO MUCH TO WATCH | Watched all the time: a tangle | Plot the lower rod's angle and momentum at every instant and you get a scribble. | 8 |
+| 19 | S4 | THE STROBE | Flash only at one moment | Each time the upper rod swings through straight down, to the left, note the lower rod's angle and momentum. One flash, one dot. | 14 |
+| 20 | S5 | A CALM MOTION | Its dots fall on a loop | A calm motion returns near the same states again and again, so its dots trace closed rings. | 10 |
+| 21 | S6 | A RESTLESS MOTION | Its dots spray everywhere | A chaotic motion of the same energy never repeats, so its dots scatter over a whole region. | 10 |
+| 22 | S7 | MANY MOTIONS | Islands in a sea | Twenty-four motions, all at 91 J. Calm ones draw nested rings, the islands; restless ones fill the sea around them. | 11 |
+| 23 | S8, corrected | EVERY POINT A START | The leaf | Every point of this sheet is a full state of 91 J. Start a pendulum and its twin there; colour the point by when they part. Readout: `8,062,820 starts · watched 319 s · not parted in 319 s: 4.1 %` (S said "never parted") | 11 |
+| 24 | S9 | WHERE KICKS LIVE | Kicks lie on the middle line | A kick starts with both rods straight down: a flash moment, lower angle zero. That is the vertical middle line. | 10 |
 
-**The mechanism, formally.** The equations of motion keep their form under R: (θ₁, θ₂, p₁, p₂, t) → (−θ₁, −θ₂, p₁, p₂, −t). Reason: the
-energy H contains the angles only through cos θ₁, cos θ₂ and cos(θ₁ − θ₂), so H is even in the angles; then θ̇ = ∂H/∂p is even in θ and
-ṗ = −∂H/∂θ is odd, and reversing both the angles and time maps solutions onto solutions. Physical picture: film the pendulum, play the film
-backwards and look at it in a mirror; what you see is again a motion the pendulum can make. R keeps θ₁ = 0 and keeps the direction of the
-upper rod's swing, so it maps the leaf onto itself as the reflection (θ₂, p₂) → (−θ₂, p₂), and turns the leaf's step-forward map into its
-step-backward map. Its fixed line, the states R leaves alone, is θ₂ = 0: exactly the kicks, both rods straight down.
+Part IV · The wall (from F, with its missing steps put in)
 
-**Inference (standard in the theory of reversible maps; to be checked against a source read whole before the build, see §6).** A motion
-that crosses the fixed line twice is periodic and mirror-symmetric. Many calm islands surround such symmetric periodic motions, and an
-island around a symmetric motion is itself mirror-symmetric, so the fixed line runs through its middle. Our map lies exactly on that line,
-so it cuts every such island through its widest part: it oversamples calm. A line half a radian to the side grazes the islands or misses them.
-Caveat: there is a second symmetry line on the leaf (the fixed set of "R then one step"), and islands centred on it need not sit on θ₂ = 0;
-the film says "many islands", not "all".
+| # | From | Kicker | Title | Sentence | Readout | s |
+|---|---|---|---|---|---|---|
+| 25 | F2a, **new step** | THE STILL LINE | Where the upper rod waits | On the blue line the kick spins the lower rod, yet leaves the upper one at rest. Right of it the upper rod swings left. | `ω₁ = 0  ⇔  p₂ = (2/3) p₁` | 9 |
+| 26 | F2b, corrected | TWO HALVES | A mirror, nearly | The left half is the right half spun backwards. Only the twin is not mirrored, so we keep one half. | `same verdict on 99.95 % ⟨f⟩` | 9 |
+| 27 | F3 | ONE ENERGY, ONE RING | Kicks of equal energy | Energy grows with the square of each spin, so the kicks of 30, 60 or 91 J lie on one ellipse each. | `E = (6/7)p₁² − (18/7)p₁p₂ + (24/7)p₂²` | 9 |
+| 28 | F4 | ENERGY UP | Straighten the rings | Keep p₂ across and put energy up. Every point moves; every ellipse becomes one straight row. | `(p₁, p₂) → (p₂, E)` | 12 |
+| 29 | **new step**, F's wall | THE BOWL'S EDGE | Spinning costs energy | To give the lower rod the spin p₂ costs at least 1.5 p₂² joules. Below that edge no kick exists. | `E ≥ 1.5 p₂²` | 8 |
+| 30 | F5 + W14's hand | THE WALL | Every energy, one row | The rings computed for every energy to 200 J fill the picture. Run the clock again: the same threads first, then fringes. | `T = 10 s 28.2 % … 958 s ⟨f⟩ %` | 14 |
+| 31 | F6, corrected | STAND IT UP | A third direction | Add the lower rod's angle at the flash, θ₂, across the floor. Our map stands where θ₂ is zero: a wall. | `space: θ₂ at the flash, p₂, E` | 10 |
+| 32 | F7 | THE LEAF | The 91 J row opens | The leaf of 91 J lies flat at that height. It meets the wall in one line: the wall's 91 J row. | `E = 91.06 J` | 12 |
+| 33 | F8, corrected | NEARLY THE SAME LINE | Same verdict, 98 % | Along that line wall and leaf hold nearly the same starts, 0.04 J and 0.0008 rad apart, enough to change a few. | `same verdict 98.0–98.2 %  ·  times within ×1.23 (median)` | 10 |
 
-**Physical picture for the caption.** Beads threaded on a string. The calm islands are the beads; the mirror line is the string. A cut along
-the string goes through every bead at its fattest. A cut a finger's width beside the string meets only the big ones. Our map is the cut along
-the string.
+Part V · Why the floor has so little black (new: Numa's question)
 
-**In the pendulum's own terms.** The calm motions are close to the pendulum's own swinging patterns (both rods together, or against each other),
-and those pass through the straight-down position with both rods at once. A kick from straight down lands you near them.
+| # | From | Kicker | Title | Sentence | Readout | s |
+|---|---|---|---|---|---|---|
+| 34 | **new**, S's leaf face-on | FROM ABOVE | Why so little black? | On the middle line four states in ten part within 319 s. Half a radian aside, almost all do. Our kicks all lie on that line. | `θ₂ = 0: 40 %  0.02: 73 %  0.5: 96 %  whole leaf: 96 %` | 12 |
+| 35 | **new**, same leaf, folded | THE MIRROR | Play it backwards | Run a motion backwards in a mirror and it is a motion again. On the leaf that mirror is the middle line. | `fold θ₂ → −θ₂: same verdict 99.8 %` | 11 |
+| 36 | **new**, same leaf, island outlines | BEADS ON A STRING | Calm sits on the mirror | Many calm islands sit on the mirror line like beads on a string. Our map cuts every bead through its widest part. | `islands crossing θ₂ = 0: ⟨count⟩` | 11 |
+| 37 | S12 | WHAT WE SAW | Our map is one cut | Where a band of our map stops dead, an island leaves the middle line. On its page the island goes on. | — | 9 |
 
-## 3. The scenes
+Part VI · Ending
 
-25 scenes, 243.5 s (about 4 minutes). Captions: kicker, title of at most six words, one sentence of at most 28 words. Readout: one mono line.
-Scenes marked "film 1" or "film 2" are taken over unchanged (same drawing code, same caption) unless the row says otherwise.
+| # | From | Kicker | Title | Sentence | s |
+|---|---|---|---|---|---|
+| 38 | F9 | EVERY HEIGHT | A floor at every energy | Each energy has its own leaf, and each meets the wall in its own row. Only the 91 J leaf is computed so far. | 10 |
+| 39 | W16 | WHY IT MATTERS | How long a forecast lasts | Every forecast fails once its small errors have grown. This map says, kick by kick, how long that takes. | 9 |
+| 40 | F10 + W17 | AND BACK | Our map, at rest | Fold the rows back into ellipses, add the mirror half: the same stored map, shown in the order the twins part. | 12 |
 
-| # | From | Kicker | Title | On screen | Sentence | Readout | s |
-|---|---|---|---|---|---|---|---|
-| 1 | film 1 · 1 | ONE PENDULUM | Two rods, hanging still | the pendulum, large | Two equal rods, one metre and one kilogram each, hang from a pin. Nothing moves yet. | `θ₁ = 0  θ₂ = 0` | 5.5 |
-| 2 | film 1 · 2 | THE KICK | One kick, two numbers | arrows p₁, p₂ | (as film 1) | `p₁ = −6.0  p₂ = 2.0 kg m²/s` | 6.5 |
-| 3 | film 1 · 3 | ITS ENERGY | The kick carries energy | energy bar | (as film 1) | `E = 75.4 J` | 6 |
-| 4 | film 1 · 4 | THE TWIN | A copy, a hair apart | twin, zoom 0.1 mm | (as film 1) | `Δθ₁ = 0.0001 rad` | 6 |
-| 5 | film 1 · 5 | THE GAP | Watch the hair grow | both swing; log plot | (as film 1) | `gap` live | 10 |
-| 6 | film 1 · 6 | THE PARTING | A stopwatch stops | gap reaches 0.1 | (as film 1) | `t* = 5.99 s` | 7 |
-| 7 | film 1 · 7 | WHY TIME | Fast growth, short time | slope on the log plot | (as film 1) | `t* = 6.9 / slope` | 9 |
-| 8 | film 1 · 8 | A CALM KICK | Same energy, no parting | the calm twin pair | (as film 1) | `t* > 958 s` | 9 |
-| 9 | film 1 · 9 | EVERY KICK | One point per kick | the full map | (as film 1) | `8,294,400 kicks` | 8 |
-| 10 | film 1 · 10 | THE HAND | Start the clock again | map black, hand | (as film 1) | `T = 0.3 s  lit 0.00 %` | 5.5 |
-| 11 | film 1 · 11 | THE FIRST SECONDS | Chaos appears in threads | T 0.3 → 3 s | (as film 1) | `T = 3 s  lit 4.7 %` | 9 |
-| 12 | film 1 · 12 | TEN SECONDS | Most chaos is fast | T 3 → 10 s | (as film 1) | `T = 10 s  lit 31.0 %` | 8 |
-| 13 | film 1 · 13 | THE SLOW FRINGE | The edges come last | T 10 → 958 s | (as film 1) | `T = 958 s  lit 42.1 %` | 12 |
-| 14 | film 2 · 2 | TWO HALVES | Swinging left, swinging right | blue line splits the map; one half fades | (as film 2) | `mirror: same verdict 100 %` (stored check) | 10 |
-| 15 | film 2 · 3 | ONE ENERGY, ONE RING | Kicks of equal energy | ellipses at 30, 60, 91 J | (as film 2) | `E = 30, 60, 91 J` | 8 |
-| 16 | film 2 · 4 | ENERGY UP | Straighten the rings | every point moves (p₁, p₂) → (p₂, E) | (as film 2) | `E = (6/7)p₁² − (18/7)p₁p₂ + (24/7)p₂²` | 12 |
-| 17 | film 2 · 5 + film 1 · 14 | THE WALL | Every energy, one row | the r1 wall fills; then the hand runs once on it, 0.3 → 958 s (lengthened from 9 s) | The rings computed for every energy to 200 J fill the picture. Run the clock again: the same threads first, then fringes. | `T = 10 s 28.2 % … 958 s 39.0 %` | 14 |
-| 18 | film 2 · 6 | STAND IT UP | The wall stands in a space | the view tilts; θ₂ axis appears | (as film 2) | `θ₂ = 0` | 10 |
-| 19 | film 2 · 7 | THE LEAF | The 91 J row opens | the floor at 91.06 J | (as film 2) | `E = 91.06 J` | 12 |
-| 20 | film 2 · 8 | THE SAME LINE | Same states, same colours | the shared line glows | (as film 2) | `same verdict 98 %` | 10 |
-| 21 | **new** | FROM ABOVE | Why so little black? | the camera rises until the floor is seen face-on (θ₂ across, p₂ up); the middle line glows; a second line slides sideways from it and stops at 0.01, 0.02, 0.05, 0.1, 0.5 rad; beside it a bar fills with the parted share | On the middle line, four states in ten part. Half a radian aside, almost all do. Our kicks all lie on that middle line. | `θ₂ = 0: 40 %  0.02: 73 %  0.5: 96 %  whole: 96 %` | 12 |
-| 22 | **new** | THE MIRROR | Calm sits on the mirror | the floor folds over its middle line, left half onto right, and back; then a few calm islands are outlined, the middle line running through each | Play a motion backwards in a mirror: it is a motion again. Calm islands sit on that mirror line like beads on a string; our map cuts through them. | `fold θ₂ → −θ₂: same verdict 99.8 %` | 12 |
-| 23 | film 2 · 9 | EVERY HEIGHT | A floor at every energy | ghost floors at other heights | (as film 2) | — | 10 |
-| 24 | film 1 · 16 | WHY IT MATTERS | How long a forecast lasts | four small pictures | (as film 1) | — | 9 |
-| 25 | film 2 · 10 + film 1 · 17 | AND BACK | Our map, at rest | the floor sinks away, the wall lies down, rows fold back into ellipses, the mirror half returns; the hand stands at 958 s | Fold the rows back into ellipses and add the mirror half: the same stored map, shown in the order the twins part. | `958 s  42.1 %` | 12 |
+Total: Part I 70 s, II 51.5 s, III 92.5 s, IV 93 s, V 43 s, VI 31 s = **381 s, about 6 min 20 s**.
 
-Total: 101.5 (scenes 1–13) + 10 + 8 + 12 + 14 + 10 + 12 + 10 + 12 + 12 + 10 + 9 + 12 = 243.5 s, about 4 minutes.
+## What is new against the three films, and where each claim comes from
+- Scene 7: fitted slope 0.83 per second, scatter ×1.8 (audit item 4). Scene 8: ×16 in 958 s; scene 9: ×2.3 per second from the same fit
+  (audit item 7). The page computes both from its own integration of the two stored example kicks and checks them against these values.
+- Scene 15: black redefined; the share waits for the full tails.
+- Scene 25: ω₁ = (B p₁ − C p₂)/det with B = 1/3, C = 1/2 at θ = 0, so ω₁ = 0 on p₂ = (2/3) p₁ (kernel `deriv`, audit).
+- Scene 29: the lowest energy at given p₂ is min over p₁ of K(p₁, p₂) = 1.5 p₂² (set ∂K/∂p₁ = 0: p₁ = 1.5 p₂).
+- Scenes 34 and 35: counted on the stored leaf (`state.md`, 7 December). Scene 36: Inference until (a) a source on reversible maps is read
+  whole (Roberts and Quispel 1992, or Lamb and Roberts 1998) and (b) a symmetric periodic orbit at 91.06 J is found on Kaggle and shown to
+  cross θ₂ = 0 twice per period; the island outlines are the black connected regions of the stored leaf crossing θ₂ = 0, wider than 0.05 rad.
+- Scene 37 answers the same question from the strobe film's side: the map's black bands are the islands' cuts.
 
-Timing check (at least 0.24 s per word + 1.5 s): scene 22 has 27 words, needs 8.0 s, has 12; scene 25 has 24 words, needs 7.3 s, has 12;
-scene 17 has 22 words, needs 6.8 s, has 14 (the hand needs the rest). Every taken-over scene keeps the timing it already passed.
-
-## 4. Data each new or changed scene reads
-
-| Scene | Array | R2 index |
-|---|---|---|
-| 17 (hand on the wall) | per-pixel parting time of the wall, from run r1 via `wall_data.py` (needs a t* layer, not only the colour PNG: add `wall_t.bin`, float32) | `kaggle-r1.json`, `film-wall.json` |
-| 21 | the leaf `sheet_E91_4k_t.npy`, downsampled for the page, and the seven shares above, written by the builder into `data.json` | `derived-leaf.json` |
-| 22 | the same leaf; island outlines: the black connected regions crossing θ₂ = 0 that are wider than 0.05 rad, found in the stored array | `derived-leaf.json` |
-
-Each share on screen is stored in `data.json` by the builder and checked by the page against a recount of the pixels it draws (check
-alpha before colour).
-
-## 5. Open choices for Numa (one decision at a time; my default in brackets)
-
-1. Length: about 4 minutes, against 1 to 2 for a usual explainer. (Keep it: it is two films joined, and Numa liked both as they are.)
-
-## 6. Before building
-
-- Read whole one source on reversible maps and symmetric periodic orbits (Roberts and Quispel, "Chaos and time-reversal symmetry",
-  Physics Reports 216 (1992); or Lamb and Roberts, "Time-reversal symmetry in dynamical systems: a survey", Physica D 112 (1998)) and
-  turn the Inference of §2 into Fact or correct it.
-- Find one symmetric periodic orbit at 91.06 J (a calm island's centre on θ₂ = 0) and check that it crosses θ₂ = 0 twice per period.
-
-## Reproduce the new numbers
-
-    python3 -I -c "import numpy as np, math; t=np.load('sheet_E91_4k_t.npy'); H,W=t.shape; th=-math.pi+(np.arange(W)+.5)/W*2*math.pi;
-    r=~np.isnan(t); p=r&(t>=0)&(t<=319.43833); [print(d, p[r[:,j],j].mean()) for d in (0,.01,.02,.05,.1,.2,.5) for j in [int(np.argmin(abs(th-d)))]];
-    m=t[:,::-1]; b=r&~np.isnan(m); print(((t>=0)==(m>=0))[b].mean())"
+## Data
+W: `film_watch_data.py` (eye, wall, floor, examples); S: `film_strobe_data.py` (leaf, eye, probes, 24 orbits); F: `wall_data.py` (wall, morph
+points). After the full tails land: rerun the three data scripts on the merged arrays (on Kaggle CPU), then build.

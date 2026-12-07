@@ -47,6 +47,9 @@ Three tasks from the mother session "Fig. 13 fractal time", one at a time, each 
   Numa: keep working on the film meanwhile; never wait idle on a computation (now in CLAUDE.md). Film numbers that depend on the full
   tails are placeholders until the runs land.
 
+- 7 Dec: storyboard v2 written (`combined-storyboard.md`): 40 scenes, about 6 min 20 s, three films (watch, strobe, wall) + new scenes;
+  numbers marked ⟨f⟩ wait for the full tails. Still to audit before building: the strobe film's 24 orbits and probes (S5-S7).
+
 ## Left to do
 - A: rewrite the storyboard from the audit (v2), show Numa; read a source on reversible maps (Roberts and Quispel 1992 or Lamb and Roberts 1998); build
   `tools/fig13/gift/fractal-watch-wall.html`; check; contact sheet; render on Kaggle CPU; MP4 to R2; index in `notes/fig13/runs/r2/`.
