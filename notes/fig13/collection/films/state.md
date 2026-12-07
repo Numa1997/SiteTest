@@ -93,6 +93,13 @@ Three tasks from the mother session "Fig. 13 fractal time", one at a time, each 
   check that this disclosure is on screen. My mistake, said to Numa: I pushed computing over the free option (relabel) without offering both.
   FINAL render launched on Kaggle CPU: numakoudsie/fig-13-film-combined-final v1.
 
+- 7 Dec ~23:00 Berlin: Numa: Kaggle generates DATA only; videos render here. The combined film rendered in this container (render script
+  /tmp scratch render.cjs: 4 browsers, 14.2 min, 22,920 frames, 144/144 checks) and SENT to Numa; stored: notes/fig13/runs/r2/film-combined.json.
+  The Kaggle render fig-13-film-combined-final is redundant (cannot be cancelled from here). Wall job f-r200: almost certainly never ran
+  (empty status, no log, no quota used); not relaunched, waiting for Numa ("1" run it, "2" keep the label). Task B: book3d.html done.
+  Task C: shapes.html done (lam48, mu48 repainted: sweeps-curves.json); curve A (cdiag48) computing on Kaggle GPU fig-13-curve; then paint
+  frames on Kaggle CPU and render its film HERE with tools/fig13/sweep_film.py.
+
 ## Left to do
 - A: rewrite the storyboard from the audit (v2), show Numa; read a source on reversible maps (Roberts and Quispel 1992 or Lamb and Roberts 1998); build
   `tools/fig13/gift/fractal-watch-wall.html`; check; contact sheet; render on Kaggle CPU; MP4 to R2; index in `notes/fig13/runs/r2/`.

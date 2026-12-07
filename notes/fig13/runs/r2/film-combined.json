@@ -1,0 +1,31 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/film-combined/",
+ "note": "Film 'One kick, one map, one book' (tools/fig13/gift/fractal-watch-wall.html): the watch, strobe and wall films joined with corrected captions and new scenes; 382 s, 1080x1920, 60 fps, 41 scenes; data film-data-full-eye.json (map fully watched to 958 s; wall rings as run r1, labelled); rendered in the Claude container (4 browsers, 14.2 min), 144/144 checks pass (checks.json)",
+ "total_bytes": 72855577,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/film-combined/fig13-one-kick-one-map-one-book.mp4",
+   "file": "fig13-one-kick-one-map-one-book.mp4",
+   "size": 72351767,
+   "sha256": "c978c6e6e4ae3070a153de561898f341d3d0b4351272579b732563acf7f4a962",
+   "url": "/r2/data/fig13/fractal-time/runs/film-combined/fig13-one-kick-one-map-one-book.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-combined/checks.json",
+   "file": "checks.json",
+   "size": 17914,
+   "sha256": "307e79aee3fcd58139cde379f8b00c89943ee5816ef9d994db5be8445dca993f",
+   "url": "/r2/data/fig13/fractal-time/runs/film-combined/checks.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-combined/contact.jpg",
+   "file": "contact.jpg",
+   "size": 485896,
+   "sha256": "61c14bf36d91039811765f6272e59d5c260e5d2339fcb192eb875ca95b71da5c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-combined/contact.jpg"
+  }
+ ]
+}
