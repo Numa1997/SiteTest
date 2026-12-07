@@ -19,7 +19,11 @@ def down2(rgb, ok):                                          # mean of the reach
     l = lin(rgb / 255.0) * ok[..., None]; n = ok.astype(float)
     S = l[0::2, 0::2] + l[1::2, 0::2] + l[0::2, 1::2] + l[1::2, 1::2]; N = n[0::2, 0::2] + n[1::2, 0::2] + n[0::2, 1::2] + n[1::2, 1::2]
     out = np.round(255 * srgb(S / np.maximum(N, 1)[..., None])).astype(np.uint8); return out, N
-old = json.load(open(os.path.join(SP, 'film-sheet/assets/data.json')))
+_fs = os.path.join(SP, 'film-sheet/assets/data.json')
+if os.path.exists(_fs): old = json.load(open(_fs))
+else:   # 7 Dec 2026: film-sheet's data.json is not in R2; the four values this script takes from it were copied into the stored strobe data
+    _st = json.load(open(os.path.join(SP, 'strobe-old/data.json')))   # R2 film-strobe/assets/data.json; line_vs_map is a 95.8 s verdict, unchanged by the full tails
+    old = dict(E=_st['E'], sheet=dict(theta2=_st['leaf']['theta2'], p2=_st['leaf']['p2']), line_vs_map=_st['line_vs_map'], strobe=dict(calm=dict(start=_st['calm'])))
 leaf = np.load(os.path.join(SP, 'leaf/sheet_E91_4k_t.npy')); WL = 319.43833333333333
 reach = ~np.isnan(leaf); rgb = np.round(WS.colour(np.nan_to_num(leaf, nan=-1.0), WL)).astype(np.uint8)
 lrgb, N = down2(rgb, reach); alpha = np.where(N > 0, 255, 0).astype(np.uint8)

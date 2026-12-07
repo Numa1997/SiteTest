@@ -171,8 +171,8 @@ function drawAbove(g, s) {
     const d = s < 2.0 ? 0 : lerp(k ? stops[k - 1] : 0, stops[k], u), a = ease((s - 1.8) / 0.6); if (a <= 0) return;
     const xd = LX(Math.max(d, 0.003)); g.save(); g.globalAlpha = a; g.strokeStyle = ACC; g.lineWidth = 3; g.setLineDash([10, 7]); g.beginPath(); g.moveTo(xd, LY(7.795)); g.lineTo(xd, LY(-7.795)); g.stroke(); g.restore();
     const row = CD.lines.find(r => r.d === stops[k]), share = 0.5 * (row.left.parted + row.right.parted);
-    g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(13,8,9,.85)'; g.fillRect(560, 400, 420, 64); g.font = '24px "IBM Plex Mono", monospace'; g.fillStyle = ACC;
-    g.fillText(`θ₂ = ±${stops[k].toFixed(2)} rad: ${(100 * share).toFixed(0)} % parted`, 576, 442); g.restore();
+    g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(13,8,9,.85)'; g.fillRect(292, 300, 460, 64); g.font = '26px "IBM Plex Mono", monospace'; g.fillStyle = ACC; g.textAlign = 'center';
+    g.fillText(`θ₂ = ±${stops[k].toFixed(2)} rad: ${(100 * share).toFixed(0)} % parted`, 522, 343); g.restore();
 }
 function drawFold(g, s) {                        // the left half of the leaf turns over the middle line onto the right half, and back
     const u = s < 5.5 ? ease((s - 0.8) / 3.5) : 1 - ease((s - 7.0) / 3.0); midLine(g, 1, INK, 3); if (u <= 0.002 || !LEAFIMG) return;
