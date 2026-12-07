@@ -262,6 +262,12 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
   one-kick route; impulse per success 12.34 (working kicks) / 51.5 (all tries). Tree-edges session reported (commit d7595da, REPORT.md);
   it committed data arrays into git (rule: R2 + index). Kaggle status API rate-limited (429) by my 75-90 s watchers: poll less often.
 
+- 7 Dec 21:50 Berlin, NUMA'S VERDICT on "One pendulum, one ruler": a failure ("not insightful at a single bit", "the original versions were so much
+  better", no stream, not smooth or captivating, no computed algebra, no working-through of the Jacobi metric, "not an educational video by any
+  standard"). Orders: revise everything I did; talk to my mother session (session_01DGmqim5wwj4D1hdtFbGUn1) and to NO other session; revise all
+  the films the mother made that she points me at; look at them properly and fill their gaps. Asked the mother for the exact list, what is wrong,
+  what Numa liked, and the model film. Waiting for her answer before touching any film.
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1): NOT RUNNING. 15:38 UTC check: session status {}, log empty, GPU time_reserved 0 s (quota 39 740 of
   108 000 s used, refresh 12 Dec), so it never started. Not resubmitted: asked Numa (GPU hours). No further timed check scheduled.
