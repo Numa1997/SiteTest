@@ -22,7 +22,6 @@ def sh(*a, cwd=None, check=True): return subprocess.run(a, cwd=cwd, check=check,
 def log(m): print(time.strftime('%H:%M:%S'), m, flush=True)
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 def push_and_wait(tree, msg):
-    head = sh('git', 'rev-parse', 'HEAD', cwd=tree) if os.path.exists(os.path.join(tree, '.git')) else None
     sh('git', 'add', '-A', cwd=tree); sh('git', '-c', 'user.name=Numa Koudsie', '-c', 'user.email=numakoudsie@gmail.com', 'commit', '-qm', msg, cwd=tree)
     sha_c = sh('git', 'rev-parse', 'HEAD', cwd=tree)
     for i in range(4):
