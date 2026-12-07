@@ -2,6 +2,7 @@
 import json, os, sys, hashlib, subprocess, glob
 sys.path.insert(0, 'transit'); import r2
 R = json.load(open('transit/request.json')); dry = R.get('dry', False)
+if R['mode'] == 'delete': open('transit/delete-branch', 'w').close(); print('failed transit branch: delete'); raise SystemExit(0)
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 def store(path, key, strict=True):
     s, n = sha(path), os.path.getsize(path)
