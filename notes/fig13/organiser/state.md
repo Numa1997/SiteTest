@@ -34,3 +34,9 @@ Everything in PLAN.md.
 - `tools/redirects.py --check` was already failing on main before this work; left alone.
 - Coming through the coordinator: Film C and curve B; slots planned in PLAN.md.
 - Next: commit, PR, squash-merge, live check.
+
+## Film C start-here (7 December 2026, 23:5x Berlin)
+- Prepared on branch claude/project-thread-8tgbro, NOT merged: the coordinator asked to wait until Numa has judged Film C.
+- #start card + five parts with times and links; film 15 = watch-wall.html?which=c; poster 15.webp; psec__seen lines in Part V.
+- Checks: start links all resolve, no overflow, film 15 opens in the panel and reports ready (1440 and 390 px); part5_check ALL PASS.
+- Curve B: still on Kaggle; slot in PLAN.md.

@@ -401,3 +401,16 @@ sections 40 to 53, equations (70) to (87), after Part IV. Source: `tools/fig13/o
   film sources present, film 14 opens in the panel and reports ready, no horizontal overflow. Passed at 1440 and 390 px on 7 December 2026.
   `tools/fig13/layout_check.cjs` cannot run in a cloud session: it waits for the ratio maps, which come from R2.
 
+## Start here: Film C (prepared 7 December 2026, published only after Numa has judged the film)
+
+Film C, *A swing you can't predict* (9:04, 50 scenes, five parts, 1080 × 1920; source `tools/fig13/gift/swing.html` on the branch
+`fig13-film-c`; R2 only, `data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4`, index
+`notes/fig13/runs/r2/film-c.json`, SHA-256 f42b6be3…) is the film for a reader with no physics, so it opens the page:
+- `#start`, between the title and the sheet: a film card (opens film 15 in the films panel) and the five parts with their start times
+  (0:00, 1:25, 2:17, 5:18, 7:53, summed from the scene lengths of `swing.html`), each linked to the places that explain it: part 1 the
+  sheet and §41; part 2 the eye, §41, §46; part 3 §42, §44, §51; part 4 §45, §47, §48; part 5 the catch and Part IV. "Start here" leads
+  the "On this page" list.
+- Film 15 of the films panel, played by `fig13/watch-wall.html?which=c` (the same page as film 14; its table `FILMS` holds the R2 key,
+  poster and length of each recorded film). Poster `images/fig13/films/15.webp`, drawn by `tools/fig13/organiser/poster15.html`.
+- In Part V, seven sections (40, 41, 42, 46, 47, 48, 51) carry a line `psec__seen` naming the part of film 15 that shows them in pictures.
+

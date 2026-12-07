@@ -245,6 +245,17 @@
         .filmcard__s { display: block; font-size: 15px; line-height: 1.5; color: rgba(245,241,234,.8); }
         .filmcard__p { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 14px; border-radius: 8px; background: #e2a2aa; color: #140d10; font: 500 14px var(--mono); }
         .filmcard__p svg { width: 16px; height: 16px; fill: currentColor; }
+        /* start here: Film C at the top of the page, each of its five parts tied to the sections that derive it */
+        .f13start { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 8px 32px; align-items: start; margin: 0 0 28px; }
+        .f13start .filmcard { margin: 0; }
+        .f13start ol { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.45; }
+        .f13start li { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 4px 10px; padding: 7px 0; border-top: 1px solid var(--line, #e0d6c6); }
+        .f13start li b { font: 500 12px var(--mono); color: var(--muted, #7a6a5e); padding-top: 3px; }
+        .f13start li span { color: var(--muted, #7a6a5e); font-size: 13.5px; }
+        .f13start li span a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+        .f13start li time { font: 12px var(--mono); color: var(--muted, #7a6a5e); padding-top: 3px; }
+        @media (max-width: 860px) { .f13start { grid-template-columns: 1fr; } }
+        .psec__seen { margin: -4px 0 14px; font-size: 14px; font-style: italic; color: var(--muted, #7a6a5e); }
         .fam { margin: 40px 0 0; }
         .fam > h2 { font-family: var(--serif); font-size: 30px; font-weight: 400; margin: 0 0 6px; color: var(--ink); }
         .fam > h3 { font-family: var(--serif); font-size: 24px; font-weight: 400; margin: 34px 0 6px; color: var(--ink); }
@@ -393,13 +404,24 @@
             <h1>Spirographs in Momentum Space<span class="dot">.</span></h1>
         </div>
 
+        <section class="f13start" id="start" aria-label="Start here">
+            <button type="button" class="filmcard" data-film="15"><img src="../images/fig13/films/15.webp" alt="" width="480" height="853"><span><span class="filmcard__k">Start here · Film 15 · 9 min 4 s</span><span class="filmcard__t">A swing you can’t predict</span><span class="filmcard__s">No physics needed. A pendulum and its twin, a hair apart, part ways; some swings stay calm; a map of every kick, and why its calm islands hold. Everything below explains one part of it.</span><span class="filmcard__p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Watch the film</span></span></button>
+            <ol aria-label="The five parts of the film, and where the page explains each">
+                <li><b>1</b><div>A swing you can’t predict<br><span>explained in <a href="#sheet">the sheet</a> and <a href="#t-time">section 41</a>, the parting time</span></div><time>0:00</time></li>
+                <li><b>2</b><div>Some swings are calm<br><span><a href="#eye">the eye</a>, <a href="#t-time">section 41</a> (two runners), <a href="#t-islands">section 46</a>, islands</span></div><time>1:25</time></li>
+                <li><b>3</b><div>A map of every kick<br><span><a href="#t-eye">section 42</a>, <a href="#t-wall">44</a>, the wall, <a href="#t-border">51</a>, the fractal border</span></div><time>2:17</time></li>
+                <li><b>4</b><div>Why calm swings stay calm<br><span><a href="#t-dome">section 45</a>, the dome, <a href="#t-ruler">47</a>, the ruler, <a href="#t-curve">48</a>, curvature</span></div><time>5:18</time></li>
+                <li><b>5</b><div>Why it matters<br><span><a href="#catch">the catch</a> and <a href="#part-iv">Part IV</a>, catching chaos with a motor</span></div><time>7:53</time></li>
+            </ol>
+        </section>
+
         <div class="f13">
             <div class="f13__intro">
                 <p class="sim__lede">A hundred double pendulums hang still, and each is given a different kick. The tip of each one draws its own curve: a tidy rosette where the motion is regular, a tangle where it is chaotic. Every curve is computed live from Hamilton's equations.</p>
                 <div class="f13__introside">
                     <p class="dedication">To Rim</p>
                     <ul class="onpage" aria-label="On this page">
-                        <li><a href="#films">The films</a></li><li><a href="#part-v">The parting time</a></li><li><a href="#eye">The eye</a></li><li><a href="#straight">The eye, straightened</a></li><li><a href="#sixty">The lashes at 60°</a></li><li><a href="#families">The repeating motions</a></li><li><a href="#zoom-title">The fractal</a></li><li><a href="#catalogue">The catalogue</a></li><li><a href="#ratios">Other proportions</a></li><li><a href="#butterfly">The butterfly</a></li><li><a href="#hunt">The hunt for periodic orbits</a></li><li><a href="#catch">The catch</a></li><li><a href="#paper">All the theory</a></li>
+                        <li><a href="#start">Start here</a></li><li><a href="#films">The films</a></li><li><a href="#part-v">The parting time</a></li><li><a href="#eye">The eye</a></li><li><a href="#straight">The eye, straightened</a></li><li><a href="#sixty">The lashes at 60°</a></li><li><a href="#families">The repeating motions</a></li><li><a href="#zoom-title">The fractal</a></li><li><a href="#catalogue">The catalogue</a></li><li><a href="#ratios">Other proportions</a></li><li><a href="#butterfly">The butterfly</a></li><li><a href="#hunt">The hunt for periodic orbits</a></li><li><a href="#catch">The catch</a></li><li><a href="#paper">All the theory</a></li>
                         <!-- fractal-time subpage (fractal session, branch fig13-fractal-time): its link goes here, after "The fractal" -->
                     </ul>
                 </div>
@@ -525,7 +547,7 @@
         <section class="films" id="films" aria-labelledby="films-title">
             <header class="films__head">
                 <h2 id="films-title" class="films__title"><img src="../images/fig13/reem-night.svg" alt="For رِيمْ" class="films__reem"><img src="../images/fig13/farashatuki-night.svg" alt="فَرَاشَتُكِ" class="films__far"></h2>
-                <p class="films__sub">Fourteen films: thirteen drawn live in your browser while they play (the gift, the butterfly built by hand, the catch, and the pictures around them) and the fourteenth, the parting-time map, played from its recording.</p>
+                <p class="films__sub">Fifteen films: thirteen drawn live in your browser while they play (the gift, the butterfly built by hand, the catch, and the pictures around them) and two played from their recordings, the parting-time map and the start-here film for anyone.</p>
             </header>
             <div class="films__body is-tall" id="films-body">
                 <div class="films__stage" id="films-stage">
@@ -546,6 +568,7 @@
                     <li><button type="button" data-part="12" class="is-tall"><img src="../images/fig13/films/12.webp" alt="" loading="lazy" width="480" height="853"><span class="films__t"><b class="films__n">12</b>The eye, derived step by step</span><span class="films__len">7:25</span></button></li>
                     <li><button type="button" data-part="13" class="is-tall"><img src="../images/fig13/films/13.webp" alt="" loading="lazy" width="480" height="853"><span class="films__t"><b class="films__n">13</b>A ruler for the pendulum: ellipse, dome, islands</span><span class="films__len">9:03</span></button></li>
                     <li><button type="button" data-part="14" class="is-tall"><img src="../images/fig13/films/14.webp" alt="" loading="lazy" width="480" height="853"><span class="films__t"><b class="films__n">14</b>One kick, one map, one book: the parting time</span><span class="films__len">6:22</span></button></li>
+                    <li><button type="button" data-part="15" class="is-tall"><img src="../images/fig13/films/15.webp" alt="" loading="lazy" width="480" height="853"><span class="films__t"><b class="films__n">15</b>A swing you can’t predict: start here</span><span class="films__len">9:04</span></button></li>
                 </ol>
             </div>
             <div class="films__foot"><button type="button" class="films__close" id="films-close" hidden>Close the film</button></div>
@@ -1593,6 +1616,7 @@ determinant = 3/√7 = 1.134</pre>
                     <section class="psec" id="t-picture">
                         <h3><span class="psec__n">40</span>The picture: twins and a stopwatch</h3>
                         <p class="psec__lead">Drop two leaves side by side into a mountain stream. In a calm pool they drift together for minutes, slowly drawing apart. Over the rapids they are a metre apart within seconds.</p>
+                        <p class="psec__seen">In pictures, without the mathematics: <a href="#start">film 15</a>, part 1, “A swing you can’t predict”, from 0:00.</p>
                         <p>The double pendulum is a stream of that kind, with pools and rapids. Strike it, and strike its twin the same way, except that the twin's upper rod starts turned by a ten-thousandth of a radian: 0.1 mm at the end of a 1 m rod, less than the thickness of a hair. Then start a stopwatch and stop it when the twins are clearly in different places. The reading is the <em>parting time</em> \(t^*\) of that strike.</p>
                         <p>Part I painted each strike by a yes or no, parted or not within 6.67 s. Here every strike gets its time, and the colour runs through the whole range: dark red for a pair that parts in a third of a second, through orange, to a pale yellow for one that holds together for 958 s, about 16 minutes. Black marks a strike whose twins had not parted when the watch ended. Black does not mean "never". It means "not within this watch", and every picture in this part says which watch it used.</p>
                         <p>The result is one of the most surprising pictures on this site. The map is not two-valued. Most chaos is fast. But at the edge of every calm island there is a fringe that parts late, and inside the fringe a finer fringe that parts later still. The map has structure in time as well as in space. The sections below derive why, measure it, and say where the measurement stops.</p>
@@ -1601,6 +1625,7 @@ determinant = 3/√7 = 1.134</pre>
                     <section class="psec" id="t-time">
                         <h3><span class="psec__n">41</span>The parting time and the Lyapunov exponent<span class="star">★</span></h3>
                         <p class="psec__lead">A savings account and a pair of runners: the two ways a small difference can grow.</p>
+                        <p class="psec__seen">In pictures, without the mathematics: <a href="#start">film 15</a>, part 2, “Some swings are calm”, from 1:25.</p>
                         <p><b>The definition.</b> Let \(s = (\theta_1, \theta_2, p_1, p_2)\) be the state of the pendulum and \(s'\) that of its twin, which starts at \(s'(0) = s(0) + (10^{-4}, 0, 0, 0)\). Both obey equations (3). Their gap is the plain distance between the four numbers, the angles in radians and the momenta in kg·m²/s:</p>
                         \[ \delta(t) = \sqrt{\delta\theta_1^2 + \delta\theta_2^2 + \delta p_1^2 + \delta p_2^2}\,,\qquad t^* = \min\{\,t : \delta(t) \ge 0.1\,\}. \tag{70} \]
                         <p>The threshold 0.1 is a thousand times the starting gap. The equations are integrated by fourth-order Runge–Kutta in 64-bit arithmetic with the step \(h = 0.05/120 = 0.417\) ms (or \(2h\)). The natural clock of a rod of length \(l\) is \(\tau = \sqrt{l/g} = 0.31944\) s, and the watches are counted in it: 100, 300, 1000 and 3000 units are 31.9, 95.8, 319 and 958 s.</p>
@@ -1616,6 +1641,7 @@ determinant = 3/√7 = 1.134</pre>
                     <section class="psec" id="t-eye">
                         <h3><span class="psec__n">42</span>The eye at 958 s, and a watch that fakes structure</h3>
                         <p class="psec__lead">A long exposure shows stars that a short one misses. A short one can also invent shapes that are not there.</p>
+                        <p class="psec__seen">In pictures, without the mathematics: <a href="#start">film 15</a>, part 3, “A map of every kick”, from 2:17.</p>
                         <p>The eye of Part I was recomputed at 3840 × 2160 strikes, 8 294 400 twin pairs, on two Kaggle T4 graphics cards in 64-bit arithmetic, every run checked strike by strike against the processor on its own sample (run v4). First every strike was watched 95.8 s. Then the strikes still together were followed to 958 s: first only those near a parted strike (run t1), then, on 7 December, every one of them (runs f-eye1 and f-eye2, 4 361 866 strikes). How much of the eye has parted grows with the watch:</p>
                         <figure class="pfig">
                             <div class="pfig__plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="Share of the eye parted against the length of the watch"><rect x="70" y="22" width="626" height="262" fill="none" stroke="#d9d0c2"/><line x1="70.0" y1="284" x2="70.0" y2="289" stroke="#6f655f"/><text class="tick" x="70.0" y="303" text-anchor="middle">0.3</text><line x1="158.5" y1="284" x2="158.5" y2="289" stroke="#6f655f"/><text class="tick" x="158.5" y="303" text-anchor="middle">1</text><line x1="239.2" y1="284" x2="239.2" y2="289" stroke="#6f655f"/><text class="tick" x="239.2" y="303" text-anchor="middle">3</text><line x1="327.7" y1="284" x2="327.7" y2="289" stroke="#6f655f"/><text class="tick" x="327.7" y="303" text-anchor="middle">10</text><line x1="408.5" y1="284" x2="408.5" y2="289" stroke="#6f655f"/><text class="tick" x="408.5" y="303" text-anchor="middle">30</text><line x1="497.0" y1="284" x2="497.0" y2="289" stroke="#6f655f"/><text class="tick" x="497.0" y="303" text-anchor="middle">100</text><line x1="577.7" y1="284" x2="577.7" y2="289" stroke="#6f655f"/><text class="tick" x="577.7" y="303" text-anchor="middle">300</text><line x1="666.2" y1="284" x2="666.2" y2="289" stroke="#6f655f"/><text class="tick" x="666.2" y="303" text-anchor="middle">1000</text><line x1="65" y1="284.0" x2="70" y2="284.0" stroke="#6f655f"/><text class="tick" x="62" y="288.0" text-anchor="end">0 %</text><line x1="65" y1="231.6" x2="70" y2="231.6" stroke="#6f655f"/><text class="tick" x="62" y="235.6" text-anchor="end">10 %</text><line x1="65" y1="179.2" x2="70" y2="179.2" stroke="#6f655f"/><text class="tick" x="62" y="183.2" text-anchor="end">20 %</text><line x1="65" y1="126.8" x2="70" y2="126.8" stroke="#6f655f"/><text class="tick" x="62" y="130.8" text-anchor="end">30 %</text><line x1="65" y1="74.4" x2="70" y2="74.4" stroke="#6f655f"/><text class="tick" x="62" y="78.4" text-anchor="end">40 %</text><line x1="65" y1="22.0" x2="70" y2="22.0" stroke="#6f655f"/><text class="tick" x="62" y="26.0" text-anchor="end">50 %</text><text x="383.0" y="328" text-anchor="middle">length of the watch, in seconds (logarithmic)</text><line x1="239.2" y1="259.5" x2="239.2" y2="284.0" stroke="#d9d0c2" stroke-dasharray="3 4"/><line x1="327.7" y1="121.4" x2="327.7" y2="284.0" stroke="#d9d0c2" stroke-dasharray="3 4"/><line x1="493.8" y1="68.6" x2="493.8" y2="284.0" stroke="#d9d0c2" stroke-dasharray="3 4"/><line x1="663.0" y1="63.2" x2="663.0" y2="284.0" stroke="#d9d0c2" stroke-dasharray="3 4"/><polyline fill="none" stroke="#7a1f2b" stroke-width="2" points="239.2,259.5 327.7,121.4 493.8,68.6 663.0,63.2"/><circle cx="239.2" cy="259.5" r="4.5" fill="#1c1518"/><text x="231.2" y="248.5" text-anchor="end">4.68 %</text><circle cx="327.7" cy="121.4" r="4.5" fill="#1c1518"/><text x="319.7" y="110.4" text-anchor="end">31.04 %</text><circle cx="493.8" cy="68.6" r="4.5" fill="#1c1518"/><text x="485.8" y="57.6" text-anchor="end">41.10 %</text><circle cx="663.0" cy="63.2" r="4.5" fill="#1c1518"/><text x="655.0" y="52.2" text-anchor="end">42.13 %</text></svg></div>
@@ -1664,6 +1690,7 @@ determinant = 3/√7 = 1.134</pre>
                     <section class="psec" id="t-islands">
                         <h3><span class="psec__n">46</span>Islands and the sea</h3>
                         <p class="psec__lead">A second kept quantity, besides energy, is a rail the motion cannot leave.</p>
+                        <p class="psec__seen">In pictures, without the mathematics: <a href="#start">film 15</a>, part 2, “Some swings are calm”, from 1:25.</p>
                         <p>At 40 J the strobe of section 44 was flashed for 600 s on two strikes and on 288 further motions started on the leaf (Kaggle run <code>fig-13-islands-film-data</code> v4). The calm strike, at the angle \(\varphi = 80.86°\) on the energy ring, leaves its dots on one closed loop, with the lower rod always within 4.5° of straight up. The wild strike, at \(\varphi = 21.09°\), scatters its dots over an area. A box-counting test on the dots scores 0.94 for the calm one (a curve scores 1) and 0.50 for the wild one (an area scores 0.5). Of the 290 motions, 37 draw closed loops, the <em>islands</em>, and 253 scatter, the <em>sea</em> (Fact: <code>islands_combined.json</code>, key <code>strobe</code>).</p>
                         <p>There are two islands. On the top one, island A, which holds the calm strike, the lower rod turns forward over the top 163 times a minute while the upper rod rocks within 24°. On the bottom one, island B, the lower rod turns backwards, −2.66 turns a second, and \(\dot\theta_2\) is never positive in the minute recorded: it is locked to the upper rod's swing (Fact: same file, <code>bottom_island</code>).</p>
                         <p><b>Why a loop.</b> A closed loop of dots means a second quantity, besides the energy, that does not change along the motion. Two kept quantities in four dimensions leave a two-dimensional surface, and a bounded surface on which a steady flow runs without stopping is a torus, a doughnut (the Liouville–Arnold theorem). The strobe's plane cuts the doughnut in a ring, and the calm motion's dots fall on that ring. This is the doughnut of (72): its two angles are the rhythms \(\varphi_1, \varphi_2\). The KAM theorem says that many such doughnuts of an orderly motion survive a small push; between them, where the rhythms resonate, the push breaks them, and the sea forms. Why the doughnut around island A survives a push that is not small is the question of section 48.</p>
@@ -1672,6 +1699,7 @@ determinant = 3/√7 = 1.134</pre>
                     <section class="psec" id="t-ruler">
                         <h3><span class="psec__n">47</span>A ruler for the pendulum: the Jacobi metric<span class="star">★</span></h3>
                         <p class="psec__lead">Light crossing from air into water bends, because it takes the path of least time. A pendulum with fixed energy takes the path of least length, if the ruler is chosen right.</p>
+                        <p class="psec__seen">In pictures, without the mathematics: <a href="#start">film 15</a>, part 4, “Why calm swings stay calm”, from 5:18.</p>
                         <p>Put the momenta aside and look only at the pose \((\theta_1, \theta_2)\), a point on a map. As the pendulum moves the point draws a path. Between two poses A and B of the path countless lines can be drawn; at 40 J the pendulum takes one. What singles it out?</p>
                         <p><b>The action of a step.</b> Over a short step \(d\theta\) the reduced action is \(p \cdot d\theta\). With \(p = M\dot\theta\) and \(d\theta = \dot\theta\,dt\),</p>
                         \[ p\cdot d\theta = \dot\theta^{\mathsf T}M\dot\theta\,dt = 2T\,dt . \tag{78} \]
@@ -1688,6 +1716,7 @@ determinant = 3/√7 = 1.134</pre>
                     <section class="psec" id="t-curve">
                         <h3><span class="psec__n">48</span>Curvature, the swing and the beat<span class="star">★</span></h3>
                         <p class="psec__lead">Two people walk north from the equator side by side, each perfectly straight, and meet at the pole. On a sphere, straight lines lean together; on a saddle they lean apart.</p>
+                        <p class="psec__seen">In pictures, without the mathematics: <a href="#start">film 15</a>, part 4, “Why calm swings stay calm”, from 5:18.</p>
                         <p><b>The Jacobi equation.</b> Follow two neighbouring geodesics and call \(J(s)\) their gap, measured across the path. On a curved two-dimensional surface with Gaussian curvature \(K\), the gap obeys</p>
                         \[ \frac{d^2J}{ds^2} + K(s)\,J = 0 . \tag{81} \]
                         <p>It is a swing whose spring is the curvature underfoot. Where \(K > 0\), on dome-like ground, the spring pulls the gap back. Where \(K < 0\), on a saddle, it pushes it away. The ruler (80) makes the map curved; on a grid of 1024² poses at 40 J its curvature runs from −21.4 to +1.12 per (J·s)², and 42.7 % of the map is saddle (Fact: <code>jacobi.K_min</code>, <code>K_max</code>, <code>K_saddle_share</code>). In two dimensions (81) is the twins' gap itself, written in the ruler's own length. For all 253 sea motions the growth rate of the swing matches the rate at which real twins part: median ratio 0.997, correlation 0.998 (Fact: <code>strobe.jlc_ratio_median_sea</code>, <code>jlc_corr_sea</code>; the method is Casetti, Pettini and Cohen 2000). The geometry is the dynamics.</p>
@@ -1727,6 +1756,7 @@ determinant = 3/√7 = 1.134</pre>
                     <section class="psec" id="t-border">
                         <h3><span class="psec__n">51</span>Into a border: a fractal that looks straight<span class="star">★</span></h3>
                         <p class="psec__lead">A coastline measured with a 100 km ruler is shorter than one measured with a 1 km ruler, because the small ruler follows the bays. How the length grows as the ruler shrinks is the coastline's dimension.</p>
+                        <p class="psec__seen">In pictures, without the mathematics: <a href="#start">film 15</a>, part 3, “A map of every kick”, from 2:17.</p>
                         <p><b>The uncertainty exponent.</b> Take a border in a plane between strikes that part and strikes that do not. Cover it with boxes of side \(k\); a smooth line needs \(N(k) \propto k^{-1}\) of them, a fractal border \(N(k) \propto k^{-D}\) with \(1 < D < 2\). Now shift every strike by \(k\) and ask whether its verdict flips. It can flip only if the strike lies within about \(k\) of the border, so the share of flips is the area near the border divided by the whole:</p>
                         \[ f(k) \approx \frac{N(k)\,k^2}{\text{area}} \propto k^{2 - D} = k^{\alpha},\qquad D = 2 - \alpha . \tag{86} \]
                         <p>A smooth border gives \(\alpha = 1\). A smaller \(\alpha\) means a rougher border, where a better aim helps less: halving the error of a strike removes only \(1 - 2^{-\alpha}\) of the wrong verdicts. This is the final-state sensitivity of Grebogi, McDonald, Ott and Yorke. Its virtue here is that it needs no picture of the border, only verdicts on a grid.</p>
