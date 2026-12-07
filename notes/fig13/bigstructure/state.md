@@ -268,6 +268,10 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
   the films the mother made that she points me at; look at them properly and fill their gaps. Asked the mother for the exact list, what is wrong,
   what Numa liked, and the model film. Waiting for her answer before touching any film.
 
+- 7 Dec 21:55 Berlin: the mother answered (list of her films, their gaps, the model). Plan written: `notes/fig13/collection/islands-film/REVISION-PLAN.md`
+  (fix my original films in place, a new Jacobi-metric film, then the mother's strobe, sheet, shapes, sweeps; watch and wall belong to another
+  session and are left alone).
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1): NOT RUNNING. 15:38 UTC check: session status {}, log empty, GPU time_reserved 0 s (quota 39 740 of
   108 000 s used, refresh 12 Dec), so it never started. Not resubmitted: asked Numa (GPU hours). No further timed check scheduled.
