@@ -30,5 +30,5 @@ line = [l for l in src.splitlines() if l.startswith('VERSION = ')][0]
 src = src.replace(line, f"VERSION = '{version}'", 1).replace("'@@MASK_B64@@'", repr(b64), 1)
 compile(src, 'kernel', 'exec')
 json.dump(dict(slug=slug, text=src, language='python', kernelType='script', isPrivate=True, enableGpu=True, enableInternet=True,
-               machineShape='NvidiaTeslaT4', sessionTimeoutSeconds=43200, kernelExecutionType='SaveAndRunAll', newTitle=slug), open(out, 'w'))
+               machineShape='NvidiaTeslaT4', sessionTimeoutSeconds=43200, kernelExecutionType='SaveAndRunAll', newTitle=slug.split('/')[-1]), open(out, 'w'))
 print(out, version, int(mm.sum()), 'starts,', len(src), 'characters')

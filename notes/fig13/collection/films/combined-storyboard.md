@@ -74,7 +74,7 @@ Part V · Why the floor has so little black (new: Numa's question)
 |---|---|---|---|---|---|---|
 | 34 | **new**, S's leaf face-on | FROM ABOVE | Why so little black? | On the middle line four states in ten part within 319 s. Half a radian aside, almost all do. Our kicks all lie on that line. | `θ₂ = 0: 40 %  0.02: 73 %  0.5: 96 %  whole leaf: 96 %` | 12 |
 | 35 | **new**, same leaf, folded | THE MIRROR | Play it backwards | Run a motion backwards in a mirror and it is a motion again. On the leaf that mirror is the middle line. | `fold θ₂ → −θ₂: same verdict 99.8 %` | 11 |
-| 36 | **new**, same leaf, island outlines | BEADS ON A STRING | Calm sits on the mirror | Many calm islands sit on the mirror line like beads on a string. Our map cuts every bead through its widest part. | `islands crossing θ₂ = 0: ⟨count⟩` | 11 |
+| 36 | **new**, same leaf, island outlines | BEADS ON A STRING | Calm sits on the mirror | The big calm islands sit on the mirror line like beads on a string, so our map cuts each bead through its middle. | `black regions crossing the middle line: 22 of 2,414; they hold 57 % of all black` (Fact, Kaggle CPU 7 Dec, `film-combined-data.json`) | 11 |
 | 37 | S12 | WHAT WE SAW | Our map is one cut | Where a band of our map stops dead, an island leaves the middle line. On its page the island goes on. | — | 9 |
 
 Part VI · Ending

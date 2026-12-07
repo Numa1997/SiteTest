@@ -46,6 +46,7 @@ with sync_playwright() as pw:
     for f in STILLS:
         pg.evaluate(f'renderFrame({f})'); st.screenshot(path=os.path.join(OUT, 'stills', f'f{f:05d}.png'))
     log(f'{len(STILLS)} stills saved')
+    if pg.evaluate('!!FILM.stillsOnly'): log('stills only (a draft): no frames, no MP4'); b.close(); raise SystemExit(0)
     t = time.time()
     for f in range(total):
         pg.evaluate(f'renderFrame({f})'); st.screenshot(path=os.path.join(fr, f'{f:05d}.jpg'), type='jpeg', quality=92)

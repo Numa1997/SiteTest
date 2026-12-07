@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One kick, one map, one book</title>
+<!-- Explainer film (skill explainer-film), Fig. 13: "The watch runs", "The strobe" and "The wall and the floor" joined into one film, with
+     corrected captions and new scenes (storyboard notes/fig13/collection/films/combined-storyboard.md, audit .../films/audit/AUDIT.md).
+     The three films are played unchanged inside iframes, scene by scene, at their own frames (their own drawing, data and checks); this
+     page hides their captions and draws its own, and draws the new scenes on an overlay canvas from stored data only:
+       strobe/leaf.png (the leaf, from tools/fig13/film_strobe_data.py) and combined/data.json (tools/fig13/film_combined_data.py, Kaggle CPU).
+     1080 x 1920, 60 frames a second. FILM.checks() = this page's checks + every check of the three films.
+     Gate: until the full-tail runs land (combined/data.json "eye_full_watch": true), every number marked pending fails its check and the
+     renderer refuses to render, unless the page is opened as a draft (?draft=1), which stamps every frame DRAFT. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#0d0809; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+iframe { position:absolute; left:0; top:0; width:1080px; height:1920px; border:0; opacity:0; background:transparent; }
+#ov { position:absolute; left:28px; top:150px; pointer-events:none; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+#credit { position:absolute; left:42px; top:1866px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:18px; color:var(--muted); }
+#draft { position:absolute; right:40px; top:52px; font-family:'IBM Plex Mono',monospace; font-size:26px; color:#ff6b5a; letter-spacing:.2em; display:none; }
+.cover { position:absolute; left:0; width:1080px; background:var(--bg); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <iframe id="fW" src="fractal-watch.html?film=1"></iframe>
+  <iframe id="fS" src="fractal-strobe.html?film=1"></iframe>
+  <iframe id="fF" src="fractal-wall.html?film=1"></iframe>
+  <div class="cover" style="top:0;height:140px"></div>
+  <div class="cover" style="top:1180px;height:740px"></div>
+  <canvas id="ov" width="1024" height="1024"></canvas>
+  <h1 id="h1">One kick, one map, one book</h1>
+  <div id="draft">DRAFT</div>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+  <div id="credit">Phyein Usul · Fig. 13 · runs v4 + t1 + f (map), r1 (rings), s1 (leaf) · three films joined</div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const DRAFT = Q.has('draft');
+const FPS = 60, W = 1024, INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#ffb07a', BLUE = '#5aa2ff';
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, f) => a + (b - a) * f;
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const FR = { W: $('fW'), S: $('fS'), F: $('fF') };
+const ev = (k, s) => FR[k].contentWindow.eval(s);
+let CD = null, LEAFIMG = null;
+const PENDING = '⟨pending⟩';
+
+// ====================================================================== the scenes
+// [key, seconds, film, source scene, source start s (or 'end' = hold the last frame), kicker, title, sentence, readout, overlay]
+// readout: undefined = copy the film's own readout line; a function f(u) -> text; overlay: a function (g, u, sec) on the overlay canvas.
+const SC = [
+ // Part I: one kick (The watch runs, scenes 1-8)
+ ['one', 5.5, 'W', 'one', 0, 'ONE PENDULUM', 'Two rods, hanging still', 'Two equal rods, one metre and one kilogram each, hang from a pin. Nothing moves yet.'],
+ ['kick', 6.5, 'W', 'kick', 0, 'THE KICK', 'One kick, two numbers', 'A sudden blow sets both rods spinning. How hard each spins is one number: its angular momentum.'],
+ ['energy', 6, 'W', 'energy', 0, 'ITS ENERGY', 'The kick carries energy', 'The kick’s energy depends on both spins and on how they pull on each other through the joint.'],
+ ['twin', 6, 'W', 'twin', 0, 'THE TWIN', 'A copy, a hair apart', 'A twin gets the same kick, but its upper rod starts a tenth of a millimetre further round.'],
+ ['gap', 10, 'W', 'gap', 0, 'THE GAP', 'Watch the hair grow', 'We measure how far apart the two are, in angles and spins together. Watch it grow.'],
+ ['part', 7, 'W', 'part', 0, 'THE PARTING', 'A stopwatch stops', 'When the gap is a thousand times its start, the twins have parted. That moment is the kick’s parting time.'],
+ ['why', 10, 'W', 'part', 'end', 'WHY TIME', 'It climbs in bursts', 'On a log scale the gap climbs in bursts, about a straight line. The twins part when one burst first reaches the mark.',
+   () => `fitted slope ${FIT.slope.toFixed(2)} per second  ·  that line reaches 0.1 at ${FIT.tline.toFixed(1)} s\nthe first burst over 0.1 came at ${FIT.ts.toFixed(2)} s`, (g, u, s) => drawFit(g, s)],
+ ['calm', 9, 'W', 'calm', 0, 'A CALM KICK', 'Same energy, other fate', 'Kick the rods the other way, with the same energy to 0.3 %. In 958 s the gap grows only sixteen times.'],
+ ['grow', 10, 'W', 'calm', 'end', 'TWO KINDS OF GROWTH', 'Doubling or drifting', 'Chaos multiplies the gap by the same factor every second. Calm only adds to it, like two runners at nearly the same pace.',
+   () => `wild: ×${Math.exp(FIT.slope).toFixed(1)} per second (fitted)  ·  calm: ×${(CALM.gmax / 1e-4).toFixed(0)} in 958 s`, (g, u, s) => drawGrowth(g, s)],
+ // Part II: every kick (The watch runs, scenes 9-13)
+ ['every', 9, 'W', 'every', 0, 'EVERY KICK', 'One point per kick', 'Do this for 8.3 million kicks and colour each by its parting time. Black: not parted within 958 s.',
+   () => `8,294,400 kicks, each watched 958 s ${fullWatch() ? '' : PENDING}`],
+ ['hand', 5.5, 'W', 'hand', 0, 'THE HAND', 'Start the clock again', 'Now hide everything and light each kick only once our clock passes its parting time.'],
+ ['first', 9, 'W', 'first', 0, 'THE FIRST SECONDS', 'Chaos appears in threads', 'In the first three seconds, five kicks in a hundred part. They lie on thin threads, not at random.'],
+ ['ten', 8, 'W', 'ten', 0, 'TEN SECONDS', 'Most chaos is fast', 'By ten seconds a third of all kicks have parted. Almost all the chaos there is, is quick.'],
+ ['fringe', 12, 'W', 'fringe', 0, 'THE SLOW FRINGE', 'The edges come last', 'The last kicks to part hug the edges of the calm islands. There, a hair decides, but slowly.'],
+ ['black', 8, 'W', 'fringe', 'end', 'WHAT BLACK MEANS', 'Not yet, not never', 'Black kicks did not part in sixteen minutes. Their twins still drift, slowly, like the calm kick before.',
+   () => `black: ${(100 * (1 - ev('W', 'litShare(PIC.eye, T_HI)'))).toFixed(1)} % of the kicks shown, each watched 958 s ${fullWatch() ? '' : PENDING}`],
+ // Part III: the flash (The strobe, scenes 1-9)
+ ['dials', 9.5, 'S', 'dials', 0, 'FOUR DIALS', 'Four numbers tell its future', 'Two angles say where the rods are, two momenta how fast they turn. Read all four and the rest of the motion is fixed.'],
+ ['locks', 8.5, 'S', 'energy', 0, 'ENERGY LOCKS ONE', 'Only three dials are free', 'No friction, so the energy never changes. Read three dials and the fourth is forced.'],
+ ['tangle', 8, 'S', 'tangle', 0, 'TOO MUCH TO WATCH', 'Watched all the time: a tangle', 'Plot the lower rod’s angle and momentum at every instant and you get a scribble.'],
+ ['strobe', 14, 'S', 'strobe', 0, 'THE STROBE', 'Flash only at one moment', 'Each time the upper rod swings through straight down, to the left, note the lower rod’s angle and momentum. One flash, one dot.'],
+ ['loop', 10, 'S', 'loop', 0, 'A CALM MOTION', 'Its dots fall on a loop', 'A calm motion returns near the same states again and again, so its dots trace closed rings.'],
+ ['spray', 10, 'S', 'spray', 0, 'A RESTLESS MOTION', 'Its dots spray everywhere', 'A chaotic motion of the same energy never repeats, so its dots scatter over a whole region.'],
+ ['many', 11, 'S', 'many', 0, 'MANY MOTIONS', 'Islands in a sea', 'Twenty-four motions, all at 91 J. Calm ones draw nested rings, the islands; restless ones fill the sea around them.'],
+ ['leaf', 11, 'S', 'leaf', 0, 'EVERY POINT A START', 'The leaf', 'Every point of this sheet is a full state of 91 J. Start a pendulum and its twin there; colour the point by when they part.',
+   () => `${CD.states.toLocaleString('en')} starts · each watched 319 s\nnot parted within 319 s: ${(100 * (1 - CD.parted_whole)).toFixed(1)} % (black)`],
+ ['centre', 10, 'S', 'centre', 0, 'WHERE KICKS LIVE', 'Kicks lie on the middle line', 'A kick starts with both rods straight down: a flash moment, lower angle zero. That is the vertical middle line.'],
+ // Part IV: the wall (The wall and the floor, with its missing steps)
+ ['still', 9, 'F', 'half', 0, 'THE STILL LINE', 'Where the upper rod waits', 'On the blue line the kick spins the lower rod, yet leaves the upper one at rest. Right of it the upper rod swings left.',
+   () => `on the blue line ω₁ = 0:  p₁/3 − p₂/2 = 0,  so  p₂ = (2/3) p₁`],
+ ['halves', 9, 'F', 'half', 'end', 'TWO HALVES', 'A mirror, nearly', 'The left half is the right half spun backwards. Only the twin is not mirrored, so we keep one half.',
+   () => `p → −p: same verdict on ${(100 * ev('F', 'D.mirror.same_verdict')).toFixed(2)} % of kicks\n(the twin starts at θ₁ + 0.0001, its mirror would need θ₁ − 0.0001)`],
+ ['rings', 9, 'F', 'rings', 0, 'ONE ENERGY, ONE RING', 'Kicks of equal energy', 'Energy grows with the square of each spin, so the kicks of 30, 60 or 91 J lie on one ellipse each.'],
+ ['unbend', 12, 'F', 'unbend', 0, 'ENERGY UP', 'Straighten the rings', 'Keep p₂ across and put energy up. Every point moves; every ellipse becomes one straight row.'],
+ ['edge', 8, 'F', 'wall', 0, 'THE BOWL’S EDGE', 'Spinning costs energy', 'To give the lower rod the spin p₂ costs at least 1.5 p₂² joules. Below that edge no kick exists.',
+   () => `cheapest kick for a given p₂: p₁ = 1.5 p₂,  E = 1.5 p₂²`, (g, u, s) => drawEdge(g, s)],
+ ['clock', 10, 'W', 'wall', 5.0, 'THE CLOCK ON THE WALL', 'Every energy, one row', 'The rings computed for every energy to 200 J fill the picture. Run the clock again: the same threads first, then fringes.'],
+ ['stand', 10, 'F', 'stand', 0, 'STAND IT UP', 'A third direction', 'Add the lower rod’s angle at the flash, θ₂, across the floor. Our map stands where θ₂ is zero: a wall.'],
+ ['floor', 12, 'F', 'floor', 0, 'THE LEAF', 'The 91 J row opens', 'The leaf of 91 J lies flat at that height. It meets the wall in one line: the wall’s 91 J row.'],
+ ['line', 10, 'F', 'line', 0, 'NEARLY THE SAME LINE', 'Same verdict, 98 %', 'Along that line wall and leaf hold nearly the same starts, 0.04 J and 0.0008 rad apart, enough to change a few.',
+   () => { const r = Object.values(ev('F', 'D.leaf_vs_wall.rings')); return `same verdict ${(100 * Math.min(...r.map(v => v.same_verdict))).toFixed(1)}–${(100 * Math.max(...r.map(v => v.same_verdict))).toFixed(1)} %  ·  parting times differ ×${Math.min(...r.map(v => v.median_ratio_parting)).toFixed(2)}–${Math.max(...r.map(v => v.median_ratio_parting)).toFixed(2)} (median)`; }],
+ // Part V: why the floor has so little black (new)
+ ['above', 12, 'S', 'end', 2.5, 'FROM ABOVE', 'Why so little black?', 'On the middle line four states in ten part within 319 s. Half a radian aside, almost all do. Our kicks all lie on that line.',
+   () => { const L = d => CD.lines.find(r => r.d === d); const p = r => (50 * (r.left.parted + r.right.parted)).toFixed(0) + ' %';
+           return `parted within 319 s, on the line θ₂ = ±d:\nd = 0: ${p(L(0))}   0.02: ${p(L(0.02))}   0.5: ${p(L(0.5))}   whole leaf: ${(100 * CD.parted_whole).toFixed(0)} %`; }, (g, u, s) => drawAbove(g, s)],
+ ['mirror', 11, 'S', 'end', 2.5, 'THE MIRROR', 'Play it backwards', 'Run a motion backwards in a mirror and it is a motion again. On the leaf that mirror is the middle line.',
+   () => `fold θ₂ → −θ₂: same verdict on ${(100 * CD.mirror.same_verdict).toFixed(1)} % of the leaf`, (g, u, s) => drawFold(g, s)],
+ ['beads', 11, 'S', 'end', 2.5, 'BEADS ON A STRING', 'Calm sits on the mirror', 'The big calm islands sit on the mirror line like beads on a string, so our map cuts each bead through its middle.',
+   () => `black regions crossing the middle line: ${CD.islands.regions_crossing_middle} of ${CD.islands.regions}\nthey hold ${(100 * CD.islands.black_share_in_regions_crossing_middle).toFixed(0)} % of all black on the leaf`, (g, u, s) => drawBeads(g, s)],
+ ['cut', 9, 'S', 'end', 0, 'WHAT WE SAW', 'Our map is one cut', 'Where a band of our map stops dead, an island leaves the middle line. On its page the island goes on.'],
+ // Part VI: ending
+ ['floors', 10, 'F', 'floors', 0, 'EVERY HEIGHT', 'A floor at every energy', 'Each energy has its own leaf, and each meets the wall in its own row. Only the 91 J leaf is computed so far.'],
+ ['matter', 9, 'W', 'matter', 0, 'WHY IT MATTERS', 'How long a forecast lasts', 'Every forecast fails once its small errors have grown. This map says, kick by kick, how long that takes.'],
+ ['fold', 11, 'F', 'back', 0, 'AND BACK', 'Our map, at rest', 'Fold the rows back into ellipses, add the mirror half: the same stored map, shown in the order the twins part.'],
+ ['rest', 6.5, 'W', 'back', 0, 'AND BACK', 'Our map, at rest', 'Fold the rows back into ellipses, add the mirror half: the same stored map, shown in the order the twins part.'],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sceneOf = f => { const k = SC.findIndex(s => f < ST[s[0]][1]); return k < 0 ? SC.length - 1 : k; };
+const fullWatch = () => !!(CD && CD.eye_full_watch);
+
+// the source frame of a scene at combined frame f: play from the start time, or hold the last frame
+function sourceFrame(k, f) {
+    const [key, , film, sc, start] = SC[k], S = ev(film, `ST[${JSON.stringify(sc)}]`), t = (f - ST[key][0]) / FPS;
+    if (start === 'end') return S[1] - 1;
+    return Math.min(S[1] - 1, S[0] + Math.round((start + t) * FPS));
+}
+
+// ====================================================================== new drawing (overlay), from the films' own geometry and data
+let FIT = null, CALM = null;
+function fitWild() {                             // least squares of ln(gap) against time, over the wild kick's own stored gap bins up to t*
+    const M = ev('W', 'EX.wild'), H = ev('W', 'H'), ts = M.step * H; let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (let i = 1; i < M.gap.length; i++) { const t = i * M.bin; if (t > ts || !(M.gap[i] > 0)) continue; const y = Math.log(M.gap[i]); n++; sx += t; sy += y; sxx += t * t; sxy += t * y; }
+    const slope = (n * sxy - sx * sy) / (n * sxx - sx * sx), icpt = (sy - slope * sx) / n;
+    FIT = { slope, icpt, ts, tline: (Math.log(0.1) - icpt) / slope, n }; CALM = ev('W', 'EX.calm');
+}
+function drawFit(g, s) {                         // on the watch film's gap plot (time 0..8 s): the fitted straight line
+    const u = ease((s - 0.8) / 2.2), t1 = lerp(0, Math.min(8, FIT.tline), u); if (u <= 0) return;
+    const gp = (t, y) => FR.W.contentWindow.gpXY(t, y, 8);
+    g.save(); g.strokeStyle = ACC; g.lineWidth = 3.5; g.setLineDash([12, 8]); g.beginPath();
+    for (let i = 0; i <= 60; i++) { const t = t1 * i / 60, q = gp(t, Math.exp(FIT.icpt + FIT.slope * t)); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
+    g.stroke(); g.restore();
+}
+function drawGrowth(g, s) {                      // on the 958 s gap plot: where chaos at the fitted rate would be
+    const u = ease((s - 1.0) / 2.0); if (u <= 0) return; const gp = (t, y) => FR.W.contentWindow.gpXY(t, y, ev('W', 'T_HI'));
+    g.save(); g.globalAlpha = u; g.strokeStyle = ACC; g.lineWidth = 3.5; g.setLineDash([12, 8]); g.beginPath();
+    for (let i = 0; i <= 80; i++) { const t = FIT.tline * i / 80, q = gp(t, 1e-4 * Math.exp(FIT.slope * t)); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
+    g.stroke(); g.setLineDash([]); const q = gp(FIT.tline, 0.1); g.font = '22px "IBM Plex Mono", monospace'; g.fillStyle = ACC; g.fillText(`chaos at ${FIT.slope.toFixed(2)}/s: 0.1 in ${FIT.tline.toFixed(0)} s`, q[0] + 16, q[1] - 14);
+    g.restore();
+}
+function drawEdge(g, s) {                        // on the wall face-on: the curve E = 1.5 p2^2, the lowest energy for each p2
+    const u = ease((s - 1.5) / 2.0); if (u <= 0) return; const V = FR.F.contentWindow.view(0), PM = ev('F', 'PM');
+    g.save(); g.globalAlpha = u; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); let first = true;
+    for (let i = 0; i <= 200; i++) { const p2 = -PM + 2 * PM * i / 200, E = 1.5 * p2 * p2; if (E > 200) { first = true; continue; } const q = FR.F.contentWindow.sp(V, 0, p2, E); first ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); first = false; }
+    g.stroke(); g.font = '22px "IBM Plex Mono", monospace'; g.fillStyle = INK; const q = FR.F.contentWindow.sp(V, 0, 6.5, 1.5 * 42.25); g.fillText('E = 1.5 p₂²', q[0] + 18, q[1] + 6); g.restore();
+}
+// the leaf face-on, the strobe film's flat page: theta2 -pi..pi across x 52..992, p2 7.795..-7.795 down y 488..1000 (canvas pixels)
+const LX = t2 => 522 + t2 * 940 / (2 * Math.PI), LY = p2 => 744 - p2 * 512 / 15.59;
+function midLine(g, a, col, lw) { g.save(); g.globalAlpha = a; g.strokeStyle = col || INK; g.lineWidth = lw || 3; g.beginPath(); g.moveTo(LX(0), LY(7.795)); g.lineTo(LX(0), LY(-7.795)); g.stroke(); g.restore(); }
+function drawAbove(g, s) {
+    midLine(g, ease((s - 0.4) / 0.8), INK, 3);
+    const stops = [0, 0.02, 0.05, 0.1, 0.5], k = clamp(Math.floor((s - 2.0) / 1.8), 0, stops.length - 1), u = ease(((s - 2.0) - 1.8 * k) / 0.9);
+    const d = s < 2.0 ? 0 : lerp(k ? stops[k - 1] : 0, stops[k], u), a = ease((s - 1.8) / 0.6); if (a <= 0) return;
+    const xd = LX(Math.max(d, 0.003)); g.save(); g.globalAlpha = a; g.strokeStyle = ACC; g.lineWidth = 3; g.setLineDash([10, 7]); g.beginPath(); g.moveTo(xd, LY(7.795)); g.lineTo(xd, LY(-7.795)); g.stroke(); g.restore();
+    const row = CD.lines.find(r => r.d === stops[k]), share = 0.5 * (row.left.parted + row.right.parted);
+    g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(13,8,9,.85)'; g.fillRect(560, 400, 420, 64); g.font = '24px "IBM Plex Mono", monospace'; g.fillStyle = ACC;
+    g.fillText(`θ₂ = ±${stops[k].toFixed(2)} rad: ${(100 * share).toFixed(0)} % parted`, 576, 442); g.restore();
+}
+function drawFold(g, s) {                        // the left half of the leaf turns over the middle line onto the right half, and back
+    const u = s < 5.5 ? ease((s - 0.8) / 3.5) : 1 - ease((s - 7.0) / 3.0); midLine(g, 1, INK, 3); if (u <= 0.002 || !LEAFIMG) return;
+    const sx = Math.cos(Math.PI * u);           // 1: in place, -1: lying on the right half
+    g.save(); g.globalAlpha = 0.55 + 0.35 * Math.sin(Math.PI * u); g.translate(LX(0), 0); g.scale(sx, 1); g.translate(-LX(0), 0);
+    g.drawImage(LEAFIMG, 0, 0, 960, 1080, LX(-Math.PI), LY(7.795), LX(0) - LX(-Math.PI), LY(-7.795) - LY(7.795)); g.restore();
+}
+function drawBeads(g, s) {
+    midLine(g, 1, INK, 4); const a = ease((s - 0.8) / 1.5); if (a <= 0) return; const O = CD.islands.outlines;
+    g.save(); g.strokeStyle = BLUE; g.lineWidth = 3;
+    O.forEach((o, i) => { const ai = a * ease((s - 0.8 - 0.25 * i) / 0.8); if (ai <= 0) return; g.globalAlpha = ai; g.beginPath(); o.outline.forEach((p, j) => j ? g.lineTo(LX(p[0]), LY(p[1])) : g.moveTo(LX(p[0]), LY(p[1]))); g.closePath(); g.stroke(); });
+    g.restore();
+}
+
+// ====================================================================== one frame
+let shownFilm = null;
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1); const k = sceneOf(f), sc = SC[k], key = sc[0], film = sc[2], s = (f - ST[key][0]) / FPS;
+    // a cross-fade of 0.4 s where the film changes
+    const prev = k > 0 ? SC[k - 1] : null, xf = prev && prev[2] !== film ? ease(s / 0.4) : 1;
+    for (const nm of ['W', 'S', 'F']) FR[nm].style.opacity = '0';
+    if (xf < 1) { FR[prev[2]].contentWindow.renderFrame(sourceFrame(k - 1, ST[prev[0]][1] - 1)); FR[prev[2]].style.opacity = String(1 - xf); }
+    FR[film].contentWindow.renderFrame(sourceFrame(k, f)); FR[film].style.opacity = String(xf);
+    const g = $('ov').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, W);
+    if (sc[9]) sc[9](g, s / sc[1], s);
+    captions(f, k); readout(f, k);
+}
+function captions(f, k) {
+    const sc = SC[k], t = (f - ST[sc[0]][0]) / FPS, left = (ST[sc[0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    const same = k > 0 && SC[k - 1][7] === sc[7];                 // a scene that continues the sentence of the one before keeps it up
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); el.children[0].textContent = `${k + 1} · ${sc[5]}`; el.children[1].textContent = sc[6]; el.children[2].textContent = sc[7]; }
+    const nextSame = k < SC.length - 1 && SC[k + 1][7] === sc[7];
+    for (let i = 0; i < 3; i++) { const up = same ? 1 : ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last || nextSame ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+function readout(f, k) {
+    const r = SC[k][8]; let t;
+    if (typeof r === 'function') t = r(); else t = FR[SC[k][2]].contentDocument.getElementById('read').textContent;
+    if ($('read').textContent !== t) $('read').textContent = t;
+}
+
+// ====================================================================== checks
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
+    for (const nm of ['W', 'S', 'F']) for (const c of FR[nm].contentWindow.FILM.checks()) out.push({ name: `[${nm}] ${c.name}`, pass: c.pass, value: c.value });
+    add('the full tails have landed: every black kick of the map watched 958 s', fullWatch() || DRAFT, fullWatch() ? 'yes' : DRAFT ? 'NO (draft render: frames stamped DRAFT)' : 'no: run f-eye1, f-eye2 not merged yet');
+    add('fitted slope of the wild kick near the audit value 0.83 per second (a4_gaps.py)', Math.abs(FIT.slope - 0.83) < 0.08, `${FIT.slope.toFixed(3)} per second from ${FIT.n} bins`);
+    add('calm kick: gap grew less than 20 times in 958 s', CALM.gmax / 1e-4 < 20, (CALM.gmax / 1e-4).toFixed(1));
+    add('leaf numbers: whole-leaf share = the strobe film’s stored share', Math.abs(CD.parted_whole - ev('S', 'D.leaf.parted')) < 1e-9, `${CD.parted_whole} vs ${ev('S', 'D.leaf.parted')}`);
+    add('leaf numbers: the two sides of each line agree to 2 points', CD.lines.every(r => Math.abs(r.left.parted - r.right.parted) < 0.02), CD.lines.map(r => (100 * Math.abs(r.left.parted - r.right.parted)).toFixed(2)).join(', '));
+    add('beads: every island outline crosses the middle line', CD.islands.outlines.every(o => o.outline.some(p => p[0] < 0) && o.outline.some(p => p[0] > 0)), `${CD.islands.outlines.length} outlines`);
+    SC.forEach((sc, i) => { const words = sc[7].split(/\s+/).length, same = i > 0 && SC[i - 1][7] === sc[7]; add(`scene ${i + 1} ${sc[0]}: time to read (${words} words)`, same || (sc[1] >= 0.24 * words + 1.5 && words <= 28), `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    for (const [i, sc] of SC.entries()) { if (typeof sc[8] !== 'function') continue; const t = sc[8](); add(`scene ${i + 1} ${sc[0]}: readout has no pending number`, DRAFT || !t.includes(PENDING), t.replace(/\n/g, ' / ')); }
+    return out;
+}
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit); if (DRAFT) $('draft').style.display = 'block';
+    const ready = nm => new Promise(res => { const poll = () => { try { if (FR[nm].contentWindow.__ready === true) return res(); } catch (e) {} setTimeout(poll, 100); }; poll(); });
+    await Promise.all(['W', 'S', 'F'].map(ready));
+    for (const nm of ['W', 'S', 'F']) { const d = FR[nm].contentDocument, st = d.createElement('style'); st.textContent = '#h1, .cap, #read, #credit { visibility: hidden !important; }'; d.head.appendChild(st); }
+    CD = await (await fetch('combined/data.json')).json();
+    LEAFIMG = new Image(); LEAFIMG.src = 'strobe/leaf.png'; await LEAFIMG.decode();
+    fitWild();
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, fps: FPS, scenes: ST, checks, stillsOnly: DRAFT };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+})();
+</script>
+</body>
+</html>
