@@ -239,6 +239,15 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
   section. ALL mistakes corrected; none may appear (e.g. "island B: the lower rod swings" — truth: it spins backwards). Another session is
   combining a different set of films. Groundwork workflow wf_4ecddbbd-aa7 running (3 film audits, Jacobi derivation, mistakes ledger, 2 verifiers).
 
+- 7 Dec 16:40 Berlin: verification of all 11 groundwork points done by hand (`notes/fig13/collection/islands-film/VERIFICATION.md`, scripts in
+  `checks/`); wrong wording removed from my files; storyboard written (`STORYBOARD.md`, 23 scenes, 5 acts, Jacobi act new). Numa then:
+  "Flip the Christmas tree ... more energies and more computation ... see the edges of it ... using a new session". Deployed session
+  session_01DGmqipgionS8NUrZTs59KA "Fig. 13: the edges of the Christmas tree (more energies, longer watch)", brief
+  `notes/fig13/handoff/2026-12-07-tree-edges-prompt.md` (step-size, watch-length and tail traps; run card and Numa's yes before GPU; no subagents).
+  Step 2 (data) started: `tools/fig13/kaggle_islands_film_data.py` (one source topology_film.json from R2, 31 checks incl. symbolic algebra,
+  meaning of p₁+p₂ and p₂, curvature re-derived by Brioschi, Floquet, bottom island spins backwards −2.66 turns/s); smoke 31/31;
+  Kaggle `fig-13-islands-film-data` v1 submitted 15:40 UTC.
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1): NOT RUNNING. 15:38 UTC check: session status {}, log empty, GPU time_reserved 0 s (quota 39 740 of
   108 000 s used, refresh 12 Dec), so it never started. Not resubmitted: asked Numa (GPU hours). No further timed check scheduled.
