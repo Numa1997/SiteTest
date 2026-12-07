@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The book in 3-D</title>
+<!-- Fig. 13, task B (notes/fig13/handoff/2026-12-07-films-and-parameters-prompt.md): a 3-D viewer the reader turns and zooms.
+     Two spaces, one stored start per point, colours on the fixed scale of tools/fig13/watch_scale.py (the LUT in data.json):
+       Book (theta2, p2, E): the wall (the left-swinging kicks, p2 across, energy up, at theta2 = 0; run r1 rings) and the floor (the leaf at
+       91.06 J, run s1), meeting in one line.
+       Bowl (p1, p2, E): every kick of the map (runs v4 + t1 + f-eye1 + f-eye2) lifted to its own energy E = K(p1, p2): the energy stack.
+     Data: the films' data rebuilt from the fully watched eye (R2 index notes/fig13/runs/r2/film-data-full-eye.json, folder watch/):
+     eye_t.bin, wall_t.bin, floor_t.bin (float32 t* in s, -1 = not parted within the watch, NaN = no start) and data.json (grids, LUT).
+     Nothing is computed here except where each stored start is drawn. A slider sets the watch T: a start is coloured if t* <= T, else black.
+     Reading a point is a tool switched on by the reader (click to pin; values in the panel; nothing reacts to the pointer crossing). -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#1b1718; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; --line:rgba(245,241,234,.25); }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; }
+#wrap { display:flex; flex-direction:column; height:100%; }
+header { padding:16px 20px 8px; }
+h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:40px; margin:0; line-height:1.05; }
+.sub { color:var(--ink2); font-size:16px; margin-top:6px; max-width:900px; }
+#bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding:8px 20px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--ink2); }
+#bar button { font-family:inherit; font-size:14px; background:transparent; color:var(--ink); border:1px solid var(--line); padding:6px 10px; cursor:pointer; }
+#bar button.on { border-color:var(--accent); color:var(--accent); }
+#bar input[type=range] { width:240px; }
+#main { flex:1; position:relative; min-height:300px; }
+#cv { position:absolute; inset:0; width:100%; height:100%; display:block; }
+#panel { padding:10px 20px 14px; border-top:1px solid var(--line); font-family:'IBM Plex Mono',monospace; font-size:14px; line-height:1.55; color:var(--ink2); white-space:pre-wrap; min-height:4.7em; }
+#scale { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+@media (max-width: 600px) { #bar input[type=range] { width:150px; } #scale canvas { width:150px; } h1 { font-size:32px; } #bar, #panel, header, #note { padding-left:16px; padding-right:16px; } }
+html, body { overflow-x:hidden; }
+#scale canvas { width:240px; height:12px; border:1px solid var(--line); }
+#note { font-size:13px; color:var(--muted); padding:0 20px 12px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+<header>
+  <h1>The book in 3-D</h1>
+  <div class="sub">Turn with the mouse or a finger, zoom with the wheel or a pinch. Every point is one stored start; its colour is how soon its twin parts.</div>
+</header>
+<div id="bar">
+  <span>space</span><button id="bBook" class="on">book (θ₂, p₂, E)</button><button id="bBowl">bowl (p₁, p₂, E)</button>
+  <label><input type="checkbox" id="cWall" checked> wall</label><label><input type="checkbox" id="cFloor" checked> floor</label>
+  <span id="scale">watch T <input type="range" id="sT" min="0" max="1000" value="1000"><span id="tT">958 s</span><canvas id="lutc" width="240" height="12"></canvas></span>
+  <button id="bProbe">read a point: off</button>
+</div>
+<div id="main"><canvas id="cv"></canvas></div>
+<div id="panel">Switch "read a point" on, then click a point to pin it. Its stored values appear here.</div>
+<div id="note"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), ASSETS = Q.get('assets') || 'watch/', $ = id => document.getElementById(id);
+const T_LO = 0.3, T_HI = 958.315, K = (p1, p2) => (6 / 7) * p1 * p1 - (18 / 7) * p1 * p2 + (24 / 7) * p2 * p2;
+const posT = t => Math.min(1, Math.max(0, Math.log(Math.min(T_HI, Math.max(T_LO, t)) / T_LO) / Math.log(T_HI / T_LO)));
+let D, LUT, SETS = {}, T = T_HI, probeOn = false, PIN = null;
+// screen scale of the three axes (world units): theta2 or p1 across, E up, p2 in depth
+const SX = { book: 1 / Math.PI, bowl: 1 / 14.4 }, SY = 1.2 / 200, SZ = 1 / 11.547;
+function lutRGB(t) { const u = posT(t) * 255, i = Math.min(254, Math.floor(u)), f = u - i, a = LUT[i], b = LUT[i + 1]; return [(a[0] + (b[0] - a[0]) * f) / 255, (a[1] + (b[1] - a[1]) * f) / 255, (a[2] + (b[2] - a[2]) * f) / 255]; }
+function makeSet(name, t, place, watch) {           // place(i) -> [x, y, z] in world units, or null where there is no start
+    const pos = [], src = [];
+    for (let i = 0; i < t.length; i++) { const v = t[i]; if (Number.isNaN(v)) continue; const q = place(i); if (!q) continue; pos.push(q[0], q[1], q[2]); src.push(i); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    const col = new Float32Array(src.length * 3); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const m = new THREE.PointsMaterial({ size: 0.0045, vertexColors: true, sizeAttenuation: true });
+    const pts = new THREE.Points(g, m); pts.userData = { name, t, src, watch, col };
+    return pts;
+}
+function recolour(set) {                            // one comparison per start: coloured if t* <= T (and within its own watch), else black
+    const { t, src, col, watch } = set.userData, TT = Math.min(T, watch);
+    for (let k = 0; k < src.length; k++) { const v = t[src[k]], on = v >= 0 && v <= TT; if (on) { const c = lutRGB(v); col[3 * k] = c[0]; col[3 * k + 1] = c[1]; col[3 * k + 2] = c[2]; } else { col[3 * k] = col[3 * k + 1] = col[3 * k + 2] = 0; } }
+    set.geometry.attributes.color.needsUpdate = true;
+}
+// ---------------------------------------------------------------- the scene
+const cv = $('cv'), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(Math.min(2, devicePixelRatio));
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1b1718);
+const cam = new THREE.PerspectiveCamera(40, 1, 0.01, 50); cam.position.set(1.9, 1.3, 2.4);
+const ctl = new THREE.OrbitControls(cam, cv); ctl.target.set(0, 0.55, 0); ctl.enableDamping = true; ctl.update();
+const GROUPS = { book: new THREE.Group(), bowl: new THREE.Group() }; scene.add(GROUPS.book); scene.add(GROUPS.bowl);
+let MODE = 'book';
+function axisLabel(txt, x, y, z, grp) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d'); g.font = '30px "IBM Plex Mono", monospace'; g.fillStyle = '#d9cdc4'; g.fillText(txt, 6, 42);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); s.position.set(x, y, z); s.scale.set(0.8, 0.1, 1); s.center.set(0, 0.5); grp.add(s);
+}
+function box(grp, xr) {                              // light frame lines: the floor of the space and the energy axis
+    const L = new THREE.LineBasicMaterial({ color: 0x8a7c75 }), v = [];
+    const x0 = -1, x1 = 1, z0 = -1, z1 = 1, y1 = 200 * SY; [[x0, 0, z0, x1, 0, z0], [x1, 0, z0, x1, 0, z1], [x1, 0, z1, x0, 0, z1], [x0, 0, z1, x0, 0, z0], [x0, 0, z0, x0, y1, z0]].forEach(a => v.push(...a));
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); grp.add(new THREE.LineSegments(g, L));
+    for (const E of [0, 50, 100, 150, 200]) axisLabel(`${E} J`, x0 - 0.02, E * SY, z0, grp);
+}
+function resize() { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener('resize', resize);
+function setMode(m) { MODE = m; GROUPS.book.visible = m === 'book'; GROUPS.bowl.visible = m === 'bowl'; $('bBook').classList.toggle('on', m === 'book'); $('bBowl').classList.toggle('on', m === 'bowl');
+    $('cWall').parentElement.style.display = $('cFloor').parentElement.style.display = m === 'book' ? '' : 'none'; PIN = null; marker.visible = false; $('panel').textContent = 'Switch "read a point" on, then click a point to pin it. Its stored values appear here.'; note(); }
+function note() {
+    $('note').textContent = MODE === 'book'
+        ? 'Book: θ₂ is the lower rod’s angle at the flash (upper rod straight down, swinging left), p₂ its momentum, E the energy. The wall is our kick map at θ₂ = 0 (left-swinging kicks; run r1 rings every 0.2 J to 200 J). The floor is the leaf at 91.06 J (run s1, watched 319 s, every 4th state each way). Wall black: watched 958 s near coloured starts, 95.8 s deep inside (its full tail was not computed).'
+        : 'Bowl: every kick of the map (every 4th each way, 518,400) at the height of its own energy E = (6/7)p₁² − (18/7)p₁p₂ + (24/7)p₂², up to 200 J. Watched 958 s each (runs v4 + t1 + f-eye1 + f-eye2).';
+}
+// ---------------------------------------------------------------- the probe: switched on by the reader, click to pin
+const marker = new THREE.Mesh(new THREE.SphereGeometry(0.012, 16, 12), new THREE.MeshBasicMaterial({ color: 0x5aa2ff })); marker.visible = false; scene.add(marker);
+const ray = new THREE.Raycaster(); ray.params.Points.threshold = 0.01;
+let down = null;
+cv.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+cv.addEventListener('pointerup', e => {
+    if (!probeOn || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;      // a drag turns the view; a click pins
+    const r = cv.getBoundingClientRect(), m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(m, cam);
+    const cand = GROUPS[MODE].children.filter(o => o.isPoints && o.visible), hit = ray.intersectObjects(cand)[0]; if (!hit) return;
+    PIN = { set: hit.object, k: hit.index }; const p = hit.object.geometry.attributes.position; marker.position.set(p.getX(hit.index), p.getY(hit.index), p.getZ(hit.index)); marker.visible = true; readPin();
+});
+function readPin() {
+    if (!PIN) return; const u = PIN.set.userData, i = u.src[PIN.k], v = u.t[i], nm = u.name, G = D[nm === 'bowl' ? 'eye' : nm], w = G.w, h = G.h, r = Math.floor(i / w), c = i % w;
+    let where;
+    if (nm === 'wall') { const p2 = G.p2[0] + (c + .5) / w * (G.p2[1] - G.p2[0]), E = G.E[0] + (r) / (h - 1) * (G.E[1] - G.E[0]); where = `wall (θ₂ = 0): p₂ = ${p2.toFixed(3)} kg m²/s, E = ${E.toFixed(1)} J`; }
+    else if (nm === 'floor') { const t2 = G.theta2[0] + (c + .5) / w * (G.theta2[1] - G.theta2[0]), p2 = G.p2[1] - (r + .5) / h * (G.p2[1] - G.p2[0]); where = `floor (E = 91.06 J): θ₂ = ${t2.toFixed(3)} rad, p₂ = ${p2.toFixed(3)} kg m²/s`; }
+    else { const p1 = G.p1[0] + (c + .5) / w * (G.p1[1] - G.p1[0]), p2 = G.p2[1] - (r + .5) / h * (G.p2[1] - G.p2[0]); where = `kick: p₁ = ${p1.toFixed(3)}, p₂ = ${p2.toFixed(3)} kg m²/s, E = ${K(p1, p2).toFixed(2)} J`; }
+    const verdict = v >= 0 ? `parted at t* = ${v.toFixed(3)} s (stored)` : `not parted within its watch (stored −1)`;
+    const txt = `${where}\n${verdict}\nstored array ${nm === 'bowl' ? 'eye' : nm}_t.bin, row ${r}, column ${c}`;
+    if ($('panel').textContent !== txt) $('panel').textContent = txt;
+}
+// ---------------------------------------------------------------- load the stored data
+(async () => {
+    resize(); note();
+    D = await (await fetch(ASSETS + 'data.json')).json(); LUT = D.lut;
+    const bin = async n => new Float32Array(await (await fetch(ASSETS + n)).arrayBuffer());
+    const lc = $('lutc').getContext('2d'); for (let i = 0; i < 240; i++) { const c = LUT[Math.round(i / 239 * 255)]; lc.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; lc.fillRect(i, 0, 1, 12); }
+    const W = D.wall, wt = await bin(W.t);                       // wall: column -> p2, row -> E (200 at row 0)
+    SETS.wall = makeSet('wall', wt, i => { const r = Math.floor(i / W.w), c = i % W.w, p2 = W.p2[0] + (c + .5) / W.w * (W.p2[1] - W.p2[0]), E = W.E[0] + r / (W.h - 1) * (W.E[1] - W.E[0]); return [0, E * SY, p2 * SZ]; }, W.watch_s);
+    const F = D.floor, ft = await bin(F.t);                       // floor: column -> theta2, row -> p2 (top = largest)
+    SETS.floor = makeSet('floor', ft, i => { const r = Math.floor(i / F.w), c = i % F.w, t2 = F.theta2[0] + (c + .5) / F.w * (F.theta2[1] - F.theta2[0]), p2 = F.p2[1] - (r + .5) / F.h * (F.p2[1] - F.p2[0]); return [t2 * SX.book, F.E * SY, p2 * SZ]; }, F.watch_s);
+    const Ey = D.eye, et = await bin(Ey.t);                       // bowl: each kick at its own energy
+    SETS.bowl = makeSet('bowl', et, i => { const r = Math.floor(i / Ey.w), c = i % Ey.w, p1 = Ey.p1[0] + (c + .5) / Ey.w * (Ey.p1[1] - Ey.p1[0]), p2 = Ey.p2[1] - (r + .5) / Ey.h * (Ey.p2[1] - Ey.p2[0]), E = K(p1, p2); return E > 200 ? null : [p1 * SX.bowl, E * SY, p2 * SZ]; }, Ey.watch_s);
+    GROUPS.book.add(SETS.wall, SETS.floor); GROUPS.bowl.add(SETS.bowl); box(GROUPS.book); box(GROUPS.bowl);
+    axisLabel('θ₂ →', 1.02, 0, 1, GROUPS.book); axisLabel('p₂ →', -1, 0, 1.04, GROUPS.book); axisLabel('E ↑', -1, 1.26, -1, GROUPS.book);
+    axisLabel('p₁ →', 1.02, 0, 1, GROUPS.bowl); axisLabel('p₂ →', -1, 0, 1.04, GROUPS.bowl); axisLabel('E ↑', -1, 1.26, -1, GROUPS.bowl);
+    Object.values(SETS).forEach(recolour); setMode('book');
+    $('bBook').onclick = () => setMode('book'); $('bBowl').onclick = () => setMode('bowl');
+    $('cWall').onchange = e => { SETS.wall.visible = e.target.checked; }; $('cFloor').onchange = e => { SETS.floor.visible = e.target.checked; };
+    $('sT').oninput = e => { T = T_LO * (T_HI / T_LO) ** (e.target.value / 1000); $('tT').textContent = T < 10 ? `${T.toFixed(2)} s` : `${T.toFixed(0)} s`; Object.values(SETS).forEach(recolour); };
+    $('bProbe').onclick = () => { probeOn = !probeOn; $('bProbe').textContent = `read a point: ${probeOn ? 'on' : 'off'}`; $('bProbe').classList.toggle('on', probeOn); if (!probeOn) { PIN = null; marker.visible = false; } };
+    let last = 0; (function loop(ts) { requestAnimationFrame(loop); ctl.update(); R.render(scene, cam); if (ts - last > 250) { readPin(); last = ts; } })(0);
+    window.__ready = true;
+    window.VIEW = { SETS, setMode, cam, ctl, counts: () => Object.fromEntries(Object.entries(SETS).map(([k, s]) => [k, s.userData.src.length])) };
+})();
+</script>
+</body>
+</html>

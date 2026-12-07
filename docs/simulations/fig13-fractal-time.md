@@ -56,3 +56,5 @@ parting time t*.
   why islands hold (a steady beat that misses resonance). It reads only the data file; FILM.checks() recomputes the claims. Rendered by
   `kaggle_film_launch.py` with the R2 index. `gift/islands.html`, `ellipse.html` and `dome.html` are superseded by it (their errors are
   listed at their tops). Storyboard, verification of every corrected claim and the check scripts: `notes/fig13/collection/islands-film/`.
+- `gift/book3d.html` (task B, 7 December 2026): a 3-D viewer of the stored wall, floor and kick bowl (data folder `watch/`, R2 index
+  `film-data-full-eye.json`); tested in headless Chromium at 1400 and 390 px: point counts equal the stored starts, the probe reads the stored t*.

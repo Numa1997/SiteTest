@@ -74,6 +74,7 @@ def sim_doc(fig, sid):
 # (pattern, description, doc). The first matching pattern wins. A description may be a function of the regex match.
 RULES = [
     (r'tools/fig13/film_watch_data\.py', 'Fig. 13 parting time: data of the film The watch runs: eye, wall and floor t* with their colours, one start per pixel, the two example kicks, lit shares, read back.', 'docs/simulations/fig13-fractal-time.md'),
+    (r'tools/fig13/gift/book3d\.html', 'Fig. 13 parting time: 3-D viewer the reader turns and zooms: the book (wall and floor in theta2, p2, E) and the bowl (every kick at its energy), from stored t* only, with a watch slider and a click-to-pin probe (three.js 0.128.0).', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/gift/fractal-watch-wall\.html', 'Fig. 13 parting time: film source: One kick, one map, one book (the watch, strobe and wall films joined in iframes, corrected captions, new scenes; 41 scenes, 60 fps).', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/film_combined_data\.py', "Fig. 13 parting time: data of the combined film's new scenes from the stored leaf (shares on lines beside the middle, mirror share, islands crossing it); runs on Kaggle CPU.", 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/kaggle_combined_launch\.py', 'Fig. 13 parting time: writes the Kaggle CPU render request of the combined film (pages, fonts, R2 assets of the three films; draft = stills only).', 'docs/simulations/fig13-fractal-time.md'),
