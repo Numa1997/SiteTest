@@ -368,7 +368,7 @@
 
     function figuresInCatalog() { var seen = {}, n = 0; (window.SIMULATIONS || []).forEach(function (x) { if (!seen[x.fig]) { seen[x.fig] = 1; n++; } }); return n; }
     /* "7 projects, 4 shown here"; without a known total, the cards on the page */
-    function ofAll(shown, all, one, many) { return all ? plural(all, one, many) + (shown && shown < all ? ', ' + T('{n} shown here', { n: shown }) : '') : plural(shown, one, many); }
+    function ofAll(shown, all, one, many) { return all ? plural(all, one, many) + (shown && shown < all ? T(', {n} shown here', { n: shown }) : '') : plural(shown, one, many); }
     function projectsLine(sec) {
         var line = sec.querySelector('.fs-counts'), shown = count(sec, 'article'); if (!line || !window.fetch || !window.DOMParser) return;
         fetch('portfolios.html').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {

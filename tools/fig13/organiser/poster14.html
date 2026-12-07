@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: IS; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2); }
+@font-face { font-family: PS; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2); }
+@font-face { font-family: PM; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2); }
+html,body{margin:0;background:#0e0a0b;width:1080px;height:1920px;overflow:hidden;color:#f5f1ea}
+h1{font:400 76px/1.05 IS;margin:0;position:absolute;left:44px;top:44px;right:44px}
+.k{position:absolute;left:44px;font:500 26px PM;letter-spacing:.14em;text-transform:uppercase;color:#e2a2aa}
+.t{position:absolute;left:44px;right:44px;font:400 36px/1.35 PS;color:#d9cfc6}
+svg{position:absolute;left:0;top:0}
+.m{font:26px PM;fill:#b9a59b}
+</style></head><body>
+<h1>One kick, one map, one book</h1>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#6e000f"/><stop offset=".286" stop-color="#bd211f"/><stop offset=".546" stop-color="#f25a1f"/><stop offset=".765" stop-color="#ff9d51"/><stop offset=".912" stop-color="#ffca83"/><stop offset="1" stop-color="#fff2bf"/></linearGradient></defs>
+<g transform="translate(540 760)">
+ <circle r="330" fill="none" stroke="#3a2a2e" stroke-width="2"/>
+ <g id="arc"></g>
+ <line x1="0" y1="0" x2="-205" y2="205" stroke="#f5f1ea" stroke-width="6" stroke-linecap="round"/>
+ <circle r="14" fill="#f5f1ea"/>
+ <text class="m" x="0" y="-352" text-anchor="middle">0.3 s</text>
+ <text class="m" x="-262" y="292" text-anchor="end">958 s</text>
+</g>
+<rect x="44" y="1240" width="992" height="40" fill="url(#g)"/>
+<text class="m" x="44" y="1320">0.3 s</text><text class="m" x="300" y="1320">3 s</text><text class="m" x="580" y="1320">20 s</text><text class="m" x="790" y="1320">96 s</text><text class="m" x="1036" y="1320" text-anchor="end">958 s</text>
+</svg>
+<div class="k" style="top:1400px">Film 14 · 6:22</div>
+<div class="t" style="top:1450px">A clock hand lights each kick when its twins part: fast chaos first, the fringes of the calm islands last. Then the map stands up as a wall in a book of strobe sections.</div>
+<script>
+// the colour scale of tools/fig13/watch_scale.py at its six stops (even in log t*), drawn round the clock from 0.3 s (top) to 958 s (225 deg)
+const S=[[0,'#6e000f'],[.286,'#bd211f'],[.546,'#f25a1f'],[.765,'#ff9d51'],[.912,'#ffca83'],[1,'#fff2bf']];
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function col(u){for(let i=1;i<S.length;i++)if(u<=S[i][0]){const a=hx(S[i-1][1]),b=hx(S[i][1]),w=(u-S[i-1][0])/(S[i][0]-S[i-1][0]);return`rgb(${a.map((x,k)=>Math.round(x+(b[k]-x)*w))})`;}return S[5][1];}
+const g=document.getElementById('arc'),N=120,A=225*Math.PI/180;
+for(let k=0;k<N;k++){const a0=k/N*A,a1=(k+1.05)/N*A,p=document.createElementNS('http://www.w3.org/2000/svg','path');
+p.setAttribute('d',`M${300*Math.sin(a0)} ${-300*Math.cos(a0)} A300 300 0 0 1 ${300*Math.sin(a1)} ${-300*Math.cos(a1)}`);
+p.setAttribute('fill','none');p.setAttribute('stroke',col((k+.5)/N));p.setAttribute('stroke-width','44');g.appendChild(p);}
+</script></body></html>

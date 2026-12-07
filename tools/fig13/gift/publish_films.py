@@ -5,6 +5,7 @@
     tools/fig13/gift/together.html    -> public/simulations/fig13/together.html  (the phone layout on a portrait screen)
     tools/fig13/gift/dive.html        -> public/simulations/fig13/dive.html      (phone first)
     tools/fig13/gift/eye.html         -> public/simulations/fig13/eye.html       (why the map is an eye; reads images/fig13/chaos-sheet-fine.webp)
+    tools/fig13/gift/ruler.html       -> public/simulations/fig13/ruler.html     (a ruler for the pendulum; reads fig13/ruler/islands_combined.json)
     tools/fig13/gift/reem.html, construction.html, catch.html -> live-gift.html, live-construction.html, live-catch.html, played one after
     the other, drawn live, by public/simulations/fig13/film.html and reem.html (written by film_page.py)
     plus orbit24.json and dive/dive.json, dive/dive.bin (run dive_data.py first if dive.bin is missing).
@@ -22,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 SRC, DST = ROOT / 'tools/fig13/gift', ROOT / 'public/simulations/fig13'
 FILMS = {'butterfly3d.html': 'bell.html', 'morph.html': 'turning.html', 'together.html': 'together.html', 'dive.html': 'dive.html',
          'reem.html': 'live-gift.html', 'construction.html': 'live-construction.html', 'catch.html': 'live-catch.html',
-         'eye.html': 'eye.html', 'axes.html': 'axes.html', 'derive.html': 'derive.html'}   # axes, derive: films 11 and 12 (1 December 2026)   # eye.html: why the map is an eye (film 10 of the panel, 27 November 2026)   # the last three, live, are played in order by film.html
+         'eye.html': 'eye.html', 'axes.html': 'axes.html', 'derive.html': 'derive.html', 'ruler.html': 'ruler.html'}   # ruler: film 13, A ruler for the pendulum (8 December 2026)   # axes, derive: films 11 and 12 (1 December 2026)   # eye.html: why the map is an eye (film 10 of the panel, 27 November 2026)   # the last three, live, are played in order by film.html
 ref = (ROOT / 'public/simulations/flower-hunt.html').read_text().split('\n')
 CSP = next(l for l in ref if 'Content-Security-Policy' in l).strip()
 REF = next(l for l in ref if 'name="referrer"' in l).strip()
@@ -42,6 +43,7 @@ GUARD = {
     'eye.html': [['#h1', 1000, 0, 1], ['.cap', 996, 470, 0], ['#read', 996, 200, 0]],
     'axes.html': [['#h1', 1000, 0, 1], ['.cap', 996, 470, 0], ['#read', 996, 200, 0]],
     'derive.html': [['#h1', 780, 0, 1], ['.cap', 996, 380, 0]],
+    'ruler.html': [['#h1', 1000, 0, 1], ['.cap', 996, 470, 0], ['#read', 996, 200, 0]],
 }
 # A film's stage is 1080 or 1920 px wide but shown much smaller on a phone (about a third). Its canvas was sized stage x devicePixelRatio:
 # on a phone with ratio 3 that is 3240 x 5760 px, nine times more pixels than the screen shows. The published copy caps the ratio to what
@@ -77,6 +79,7 @@ DST.mkdir(parents=True, exist_ok=True)
 for src, dst in FILMS.items():
     s = (SRC / src).read_text()
     s = s.replace('../../../public/', '../../')
+    if src == 'ruler.html': s = s.replace("fetch('islands_combined.json')", "fetch('ruler/islands_combined.json')"); assert 'ruler/islands_combined.json' in s   # its data sits in fig13/ruler/
     assert '../../../' not in s, src
     s = s.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + CSP + '\n' + REF, 1)
     if not dst.startswith('live-'): s = s.replace('<body>', '<body>\n' + BACK, 1)
@@ -88,6 +91,11 @@ shutil.copy(SRC / 'orbit24.json', DST / 'orbit24.json')
 for f in ('reem.json', 'pendulum.js'): shutil.copy(SRC / f, DST / f)   # the motion itself is computed live by pendulum.js
 (DST / 'fonts').mkdir(exist_ok=True)
 for f in ('instrument-sans-400.woff2', 'instrument-sans-500.woff2', 'OFL-InstrumentSans.txt'): shutil.copy(SRC / 'fonts' / f, DST / 'fonts' / f)
+# the data of film 13 (5.6 MB, written by tools/fig13/kaggle_islands_film_data.py on Kaggle; R2 index notes/fig13/runs/r2/islands-film-data-v4.json on
+# branch fig13-fractal-time); not kept in tools/, the published copy stays
+(DST / 'ruler').mkdir(exist_ok=True)
+if (SRC / 'islands_combined.json').exists(): shutil.copy(SRC / 'islands_combined.json', DST / 'ruler' / 'islands_combined.json')
+assert (DST / 'ruler' / 'islands_combined.json').exists()
 for f in ('dive.json', 'dive.bin'):
     if (SRC / 'dive' / f).exists(): shutil.copy(SRC / 'dive' / f, DST / 'dive' / f)      # dive.bin is not kept in tools/ (dive_data.py makes it); the published copy stays
     assert (DST / 'dive' / f).exists(), f

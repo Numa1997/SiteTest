@@ -61,6 +61,9 @@ parting time t*.
 - Task C (7 December 2026): `kaggle_sweep.py` has the curves `cdiag48` (mu = lam, 1/4 to 4) and `canti48` (mu = s, lam = 1/s); `cdiag48` runs as
   Kaggle `numakoudsie/fig-13-curve`. `paint_sweep_frames.py` repaints sweep kick maps on the warm scale; `gift/shapes.html` is the slider page;
   `sweep_film.py` now draws the pendulum at each shape and names both ratios; `sweep_film_job.py` runs it on Kaggle CPU.
+- `tree_edges/`: scripts of the tree-edges study (the edges of the Christmas tree): CPU ring and window runs, long watches, Lyapunov and
+  window analyses and their plots. Results, errors and how to continue are in `notes/fig13/tree-edges/HANDOFF.md`.
+- `media/fig13-films/README.md` (repository root): the list of every Fig. 13 film with its R2 link and index; no MP4 is kept in git.
 - `gift/swing.html`: Film C, "A swing you can't predict" (7 December 2026; 50 scenes, 544 s, 1080 × 1920, 30 fps), for a viewer with no
   physics and no context, in five parts: a swing you can't predict, some swings are calm, a map of every kick (with a dive into its border),
   why calm swings stay calm, why it matters and catching chaos. Like `fractal-watch-wall.html` it plays six films unchanged in iframes
