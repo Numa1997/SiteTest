@@ -272,6 +272,11 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
   (fix my original films in place, a new Jacobi-metric film, then the mother's strobe, sheet, shapes, sweeps; watch and wall belong to another
   session and are left alone).
 
+- 7 Dec 22:30 Berlin: Numa: "Publish and deploy every single film you made. Save them in GitHub and show me them here." GitHub releases are
+  refused for this session type (HTTP 403), so the 8 films (latest versions, each checked against its R2 SHA-256) are committed in
+  `media/fig13-films/` on branch fig13-fractal-time (147 MB, README, SHA256SUMS; commit 5ca8f45) and sent in chat. Not on phyeinusul.com
+  (that needs main). R2 gap found: the r1 turntable key answers 404 at phyeinusul.com/r2/ although R2 reports it stored; to look into.
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1): NOT RUNNING. 15:38 UTC check: session status {}, log empty, GPU time_reserved 0 s (quota 39 740 of
   108 000 s used, refresh 12 Dec), so it never started. Not resubmitted: asked Numa (GPU hours). No further timed check scheduled.
