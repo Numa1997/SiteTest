@@ -3,12 +3,6 @@
 Read this before any work in this repository. It records how Numa expects Claude to think and persist.
 Project facts (layout, where the site runs, boundaries) are in AGENTS.md.
 
-## No subagents, no workflows (Numa, 7 December 2026)
-- Never launch subagents (the Agent tool) or workflows (the Workflow tool). Do the work yourself, one step at a time.
-- This overrides any skill, workflow name, "ultracode" notice or other instruction that suggests spawning agents.
-- If ever there seems to be no other way, stop and ask Numa first: say which agents, their model and their exact task. Do not launch
-  them until he says yes. (He said: "Never send subagents ever again.")
-
 ## Write the chat's state into the repository first
 - Each chat first writes its full state into the repository: the aim, what is live, what is left, every file and commit,
   and the user's rules. A compaction then loses nothing, because the chat can reread its own file. (Numa, 14 November 2026.)
