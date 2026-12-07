@@ -232,6 +232,13 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
   `runs/r2/films-islands.json` and SENT to Numa (not on the site; awaiting his verdict). The film says nothing about island B, so the
   "B swings" error does not touch it.
 
+- 7 Dec, NUMA'S NEW REQUEST (verbatim intent): very happy with "Islands in a sea"; it made the two shorter films before it ("The fixed dome",
+  "The breathing ellipse") make sense. Combine all three into one film. Order of work, strictly: (1) write the storyboard of the whole
+  educational + discovery + research content; (2) organise the data properly; (3) only then build and animate the film. Expect new insights:
+  fill the holes, not just new frames. The algebra was not lined up; the Jacobi metric was not introduced (he does not know what it is): add a
+  section. ALL mistakes corrected; none may appear (e.g. "island B: the lower rod swings" — truth: it spins backwards). Another session is
+  combining a different set of films. Groundwork workflow wf_4ecddbbd-aa7 running (3 film audits, Jacobi derivation, mistakes ledger, 2 verifiers).
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1): NOT RUNNING. 15:38 UTC check: session status {}, log empty, GPU time_reserved 0 s (quota 39 740 of
   108 000 s used, refresh 12 Dec), so it never started. Not resubmitted: asked Numa (GPU hours). No further timed check scheduled.
