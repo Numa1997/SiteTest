@@ -1,0 +1,31 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/derived/full/",
+ "note": "The eye with every start not parted watched 3000 units (958.315 s): eye_t_full.npy = eye_t_3000.npy (v4 + t1) + f-eye1 + f-eye2, merged on Kaggle CPU (numakoudsie/fig-13-full-tails-merge v1, tools/fig13/merge_full_tails.py); 3,264 more kicks parted, share parted 42.129 % (was 42.090 %); merge.json holds every check",
+ "total_bytes": 33180415,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/derived/full/eye_t_full.npy",
+   "file": "eye_t_full.npy",
+   "size": 33177728,
+   "sha256": "94277f4fb48cfc48da5e3edb0bee0bea58ebd120fa3a2ae59cfcb865fd70276b",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/full/eye_t_full.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/full/merge.json",
+   "file": "merge.json",
+   "size": 661,
+   "sha256": "80eec87b2a842582e0cfd2a0f2442596fd04f5e401ef388e234cdb8c0819cd4d",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/full/merge.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/full/merge_log.json",
+   "file": "merge_log.json",
+   "size": 2026,
+   "sha256": "ae474e075dd910d71ece8e1a9e7a37c10db8de7ce25234060b4771456d8e3475",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/full/merge_log.json"
+  }
+ ]
+}
