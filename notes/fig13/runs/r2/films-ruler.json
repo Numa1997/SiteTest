@@ -1,0 +1,17 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-08/films-ruler/",
+ "note": "Film 13 / media film 9: A ruler for the pendulum (ellipse, dome and islands in one film; 40 scenes, 9:03, 1080x1920, 30 fps, 16290 frames, H.264 crf 18). Rendered locally in headless Chromium from tools/fig13/gift/ruler.html with the data of Kaggle fig-13-islands-film-data v4; 57 page checks pass.",
+ "total_bytes": 53132567,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/films-ruler/09-a-ruler-for-the-pendulum.mp4",
+   "file": "09-a-ruler-for-the-pendulum.mp4",
+   "size": 53132567,
+   "sha256": "a2378959f5795cfc7a4de605a71e4e05ce5e9fbc446cb0c2783794f91ccb0674",
+   "url": "/r2/data/fig13/fractal-time/2026-12-08/films-ruler/09-a-ruler-for-the-pendulum.mp4"
+  }
+ ]
+}
