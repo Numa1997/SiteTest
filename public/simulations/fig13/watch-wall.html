@@ -11,7 +11,9 @@
      maps, so it plays the MP4 rendered from them (R2 index notes/fig13/runs/r2/film-combined.json on that branch, SHA-256 c978c6e6...).
      Hand-written, not generated. It speaks the films panel's protocol (fig13/gallery.html): window.__ready, FILM.frames() at 30 frames a
      second, renderFrame(f). The panel advances f 30 times a second while it plays; the video plays by itself and is moved to f only when
-     the two differ by more than half a second (a seek, a jump), and it pauses when the panel stops calling. -->
+     the two differ by more than half a second (a seek, a jump), and it pauses when the panel stops calling.
+     Since 7 December 2026 it also plays film 15 (?which=c): Film C, "A swing you can't predict", 9:04, 50 scenes, for a viewer with no
+     physics (tools/fig13/gift/swing.html on branch fig13-film-c; R2 index notes/fig13/runs/r2/film-c.json, SHA-256 f42b6be3...). -->
 <style>
 html, body { margin: 0; height: 100%; background: #140d10; overflow: hidden; }
 :root[data-theme="light"] body { background: #f5f1ea; }
@@ -20,16 +22,23 @@ video { display: block; width: 1080px; height: 1920px; object-fit: contain; back
 </style>
 </head>
 <body>
-<video id="v" playsinline preload="auto" poster="../../images/fig13/films/14.webp" src="/r2/data/fig13/fractal-time/runs/film-combined/fig13-one-kick-one-map-one-book.mp4"></video>
+<video id="v" playsinline preload="auto"></video>
 <p id="note">The film is stored at phyeinusul.com/r2/; it plays on the site itself.</p>
 <script>
 'use strict';
 const FPS = 30, v = document.getElementById('v'), Q = new URLSearchParams(location.search);
+// the recorded films: R2 key, poster, length in seconds (used only if the video cannot load)
+const FILMS = {
+    a: { src: '/r2/data/fig13/fractal-time/runs/film-combined/fig13-one-kick-one-map-one-book.mp4', poster: '14.webp', s: 382, title: 'One kick, one map, one book' },
+    c: { src: '/r2/data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4', poster: '15.webp', s: 544, title: 'A swing you can’t predict' }
+};
+const F = FILMS[Q.get('which')] || FILMS.a;
+v.poster = '../../images/fig13/films/' + F.poster; v.src = F.src; document.title = F.title;
 document.documentElement.dataset.theme = Q.get('theme') || 'dark';
 let total = 0, lastCall = 0, lastF = null, lastT = 0;
 window.FILM = { frames: () => total || 1, restarts: 0 };
 v.addEventListener('loadedmetadata', () => { total = Math.round(v.duration * FPS); window.__ready = true; });
-v.addEventListener('error', () => { document.getElementById('note').style.display = 'block'; total = 382 * FPS; window.__ready = true; });
+v.addEventListener('error', () => { document.getElementById('note').style.display = 'block'; total = F.s * FPS; window.__ready = true; });
 function play() { if (!v.paused) return; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); }
 window.renderFrame = function (f) {
     const now = performance.now(), want = f / FPS;
