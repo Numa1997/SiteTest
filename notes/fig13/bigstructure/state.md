@@ -257,6 +257,11 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
 - 7 Dec 17:30 Berlin: render `fig-13-films-combined` v1 done (40/40 checks, no script errors, 23 middle stills looked at); stored
   `runs/r2/films-combined.json`; SENT to Numa. Known defect: scene 14 readout line 3 cut at its last word. Not on the site.
 
+- 7 Dec 19:45 Berlin: film v2 (`runs/r2/films-combined-v2.json`, 40/40) sent to Numa. Control v4 (`runs/r2/control-40J-v4.json`): 30/336
+  caught and held 600 s, all 30 held 2400 s with the wrapped twin (≤ 0.0049 /s); 0 without the entry kick; 0 of 40 calm exit points have a
+  one-kick route; impulse per success 12.34 (working kicks) / 51.5 (all tries). Tree-edges session reported (commit d7595da, REPORT.md);
+  it committed data arrays into git (rule: R2 + index). Kaggle status API rate-limited (429) by my 75-90 s watchers: poll less often.
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1): NOT RUNNING. 15:38 UTC check: session status {}, log empty, GPU time_reserved 0 s (quota 39 740 of
   108 000 s used, refresh 12 Dec), so it never started. Not resubmitted: asked Numa (GPU hours). No further timed check scheduled.
