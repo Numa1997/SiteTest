@@ -16,7 +16,7 @@ import sys, os, json, time, shutil, subprocess, hashlib
 import numpy as np
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sweep, kernel = sys.argv[1], sys.argv[2]; dry = '--dry' in sys.argv
-BR = f'transit-sweep-{sweep}' + ('-dry' if dry else ''); W = f'/tmp/sweep_land_{sweep}'; RAWP = f'data/fig13/fractal-time/runs/kaggle/{sweep}/'
+BR = f'transit-sweep-{sweep}-' + time.strftime('%H%M%S') + ('-dry' if dry else ''); W = f'/tmp/sweep_land_{sweep}'; RAWP = f'data/fig13/fractal-time/runs/kaggle/{sweep}/'
 PNGP = f'data/fig13/fractal-time/runs/sweeps-curves-{sweep}/'; GH = 'repos/Numa1997/SiteTest'
 def sh(*a, cwd=None, check=True): return subprocess.run(a, cwd=cwd, check=check, capture_output=True, text=True).stdout.strip()
 def log(m): print(time.strftime('%H:%M:%S'), m, flush=True)
