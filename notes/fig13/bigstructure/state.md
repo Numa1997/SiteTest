@@ -254,6 +254,9 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
   label overlap (17), faint glass (14), scene-12 insets moved off the islands, the geodesic check unwraps wrapped angles. Render
   `fig-13-films-combined` v1 submitted on Kaggle CPU. Correction recorded: calm twins' largest gap over the minute is 4.7×, not 3.0×.
 
+- 7 Dec 17:30 Berlin: render `fig-13-films-combined` v1 done (40/40 checks, no script errors, 23 middle stills looked at); stored
+  `runs/r2/films-combined.json`; SENT to Numa. Known defect: scene 14 readout line 3 cut at its last word. Not on the site.
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1): NOT RUNNING. 15:38 UTC check: session status {}, log empty, GPU time_reserved 0 s (quota 39 740 of
   108 000 s used, refresh 12 Dec), so it never started. Not resubmitted: asked Numa (GPU hours). No further timed check scheduled.
