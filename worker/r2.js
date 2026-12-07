@@ -186,9 +186,25 @@ async function serveR2(request, env, rawKey) {
   return new Response(obj.body, { status: 206, headers: h });
 }
 
+// Flood guard (docs/security.md). Only /r2/ and /rel/ run this script for more than a pass-through: every request there is billed as a
+// Worker request, and every /r2/ request reads R2 (also billed). One visitor address may make at most FLOOD's limit (wrangler.jsonc)
+// in a minute; beyond it the answer is 429 before R2 or GitHub is touched. Static pages never reach this check.
+async function flooded(request, env) {
+  if (!env.FLOOD) return false;   // no binding (an old local setup): serve as before
+  const who = request.headers.get('cf-connecting-ip') || 'unknown';
+  const { success } = await env.FLOOD.limit({ key: who });
+  return !success;
+}
+
+function floodResponse() {
+  return noStoreError('too many requests: wait a minute and reload', 429, { 'retry-after': '60' });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const guarded = url.pathname.startsWith('/rel/') || url.pathname.startsWith('/r2/') || request.url.includes('/r2/');
+    if (guarded && await flooded(request, env)) return floodResponse();
     if (url.pathname.startsWith('/rel/')) return release(request, url.pathname.slice(5));
     // Read the raw path before URL normalization so any unencoded ".." segment is rejected instead of collapsed.
     const rawPath = request.url.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]*/, '').split(/[?#]/)[0];
