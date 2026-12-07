@@ -87,3 +87,28 @@ four sentences that claim a little too much, one circular formula, and three mis
 picture and object, corrects those sentences, inserts the missing steps (one per scene, slowly), and adds the insights above: the calm
 drift is slow (item 7), the map is sharp only to the twin's size (items 2 and 3), and why the floor has so little black (the mirror line,
 storyboard §2).
+
+## Scan of every stored run and every film for the same false label (7 December 2026, after Numa: "scan the data again")
+Read from each run's own record in `notes/fig13/runs/r2/` and the film pages in `tools/fig13/gift/`. Nothing recomputed.
+
+### Runs whose black starts were not all watched as long as their label says
+| Run | Label | Truth | Fix |
+|---|---|---|---|
+| t1 + v4, the eye | "watched 958 s" | 4,361,866 of 4,803,279 black starts watched only to 95.8 s | running on Kaggle (f-eye1, f-eye2) |
+| r1 rings200 (the wall; also `kaggle-r1-pictures`, `kaggle-r1-3d`: "watched to 958 s") | 958 s | 1,994,237 black starts only to 95.8 s | f-r200, waits for a GPU slot |
+| r1 rings600 | 958 s | about 1,425,000 only to 95.8 s | after 12 Dec |
+| z1, z2 | "tail to 3000 units" | only starts within 8 grid points followed (z2: about 3.34 M not) | after 12 Dec |
+| t2, border windows 2 and 3 | 3000 units | every second unparted start only | after 12 Dec |
+| `borders.json` (box counts at 958 s, eye and border window 3) | 958 s | built on the incomplete eye and t2 | redo after the runs |
+Honest as labelled: s1 (leaf, every point to 319 s), z3, z4, w1 (every unparted start followed), v4/v5 as 300-unit runs, A1, A2, ft1, the
+sweeps lam48, mu48, one (100 units, said so).
+
+### Film texts that say more than was computed
+- `fractal-watch.html`: "Black: never parted"; the hand to 958 s with "lit 42.1 %" over pixels mostly watched 95.8 s.
+- `fractal-wall.html`: "kick map: 3840 × 2160 kicks, watched 958 s"; "map and wall agree (same verdict at 958 s)".
+- `fractal-time.html`: "Some twins never part", "They never part", "never parts" (watched 100 units or less): "never" claims beyond the watch.
+- `fractal-shapes.html`: "black never parted" (watched 32 s).
+- `crowds.html` (daughter): "Black never parts" (its 512 kicks were watched to 958 s: "never" still claims beyond the watch).
+- `fractal-live.html`: "Two further runs followed the kicks still together at 95.8 s to 3000 units": only those near a parted kick.
+Rule from now on, in every film and page: black = "not parted within the watch of N s", with N the watch of that very pixel; never "never".
+The live site (public/) carries none of these claims (grep, 7 December 2026).
