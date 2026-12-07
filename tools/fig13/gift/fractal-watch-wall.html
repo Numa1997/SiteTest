@@ -70,8 +70,8 @@ const SC = [
  ['gap', 10, 'W', 'gap', 0, 'THE GAP', 'Watch the hair grow', 'We measure how far apart the two are, in angles and spins together. Watch it grow.'],
  ['part', 7, 'W', 'part', 0, 'THE PARTING', 'A stopwatch stops', 'When the gap is a thousand times its start, the twins have parted. That moment is the kick’s parting time.'],
  ['why', 10, 'W', 'part', 'end', 'WHY TIME', 'It climbs in bursts', 'On a log scale the gap climbs in bursts, about a straight line. The twins part when one burst first reaches the mark.',
-   () => `fitted slope ${FIT.slope.toFixed(2)} per second  ·  that line reaches 0.1 at ${FIT.tline.toFixed(1)} s\nthe first burst over 0.1 came at ${FIT.ts.toFixed(2)} s`, (g, u, s) => drawFit(g, s)],
- ['calm', 9, 'W', 'calm', 0, 'A CALM KICK', 'Same energy, other fate', 'Kick the rods the other way, with the same energy to 0.3 %. In 958 s the gap grows only sixteen times.'],
+   () => `fitted slope ${FIT.slope.toFixed(2)} /s · line reaches 0.1 at ${FIT.tline.toFixed(1)} s\nfirst burst over 0.1 at ${FIT.ts.toFixed(2)} s`, (g, u, s) => drawFit(g, s)],
+ ['calm', 9, 'W', 'calm', 0, 'A CALM KICK', 'Same energy, other fate', 'Kick the rods the other way, with the same energy to 0.3 %. In 958 s the gap grows only seventeen times.'],
  ['grow', 10, 'W', 'calm', 'end', 'TWO KINDS OF GROWTH', 'Doubling or drifting', 'Chaos multiplies the gap by the same factor every second. Calm only adds to it, like two runners at nearly the same pace.',
    () => `wild: ×${Math.exp(FIT.slope).toFixed(1)} per second (fitted)  ·  calm: ×${(CALM.gmax / 1e-4).toFixed(0)} in 958 s`, (g, u, s) => drawGrowth(g, s)],
  // Part II: every kick (The watch runs, scenes 9-13)
@@ -98,7 +98,7 @@ const SC = [
  ['still', 9, 'F', 'half', 0, 'THE STILL LINE', 'Where the upper rod waits', 'On the blue line the kick spins the lower rod, yet leaves the upper one at rest. Right of it the upper rod swings left.',
    () => `on the blue line ω₁ = 0:  p₁/3 − p₂/2 = 0,  so  p₂ = (2/3) p₁`],
  ['halves', 9, 'F', 'half', 'end', 'TWO HALVES', 'A mirror, nearly', 'The left half is the right half spun backwards. Only the twin is not mirrored, so we keep one half.',
-   () => `p → −p: same verdict on ${(100 * ev('F', 'D.mirror.same_verdict')).toFixed(2)} % of kicks\n(the twin starts at θ₁ + 0.0001, its mirror would need θ₁ − 0.0001)`],
+   () => `p → −p: same verdict on ${(100 * ev('F', 'D.mirror.same_verdict')).toFixed(2)} % of kicks\nthe twin is not mirrored: +0.0001 rad, not −0.0001`],
  ['rings', 9, 'F', 'rings', 0, 'ONE ENERGY, ONE RING', 'Kicks of equal energy', 'Energy grows with the square of each spin, so the kicks of 30, 60 or 91 J lie on one ellipse each.'],
  ['unbend', 12, 'F', 'unbend', 0, 'ENERGY UP', 'Straighten the rings', 'Keep p₂ across and put energy up. Every point moves; every ellipse becomes one straight row.'],
  ['edge', 8, 'F', 'wall', 0, 'THE BOWL’S EDGE', 'Spinning costs energy', 'To give the lower rod the spin p₂ costs at least 1.5 p₂² joules. Below that edge no kick exists.',
@@ -107,7 +107,7 @@ const SC = [
  ['stand', 10, 'F', 'stand', 0, 'STAND IT UP', 'A third direction', 'Add the lower rod’s angle at the flash, θ₂, across the floor. Our map stands where θ₂ is zero: a wall.'],
  ['floor', 12, 'F', 'floor', 0, 'THE LEAF', 'The 91 J row opens', 'The leaf of 91 J lies flat at that height. It meets the wall in one line: the wall’s 91 J row.'],
  ['line', 10, 'F', 'line', 0, 'NEARLY THE SAME LINE', 'Same verdict, 98 %', 'Along that line wall and leaf hold nearly the same starts, 0.04 J and 0.0008 rad apart, enough to change a few.',
-   () => { const r = Object.values(ev('F', 'D.leaf_vs_wall.rings')); return `same verdict ${(100 * Math.min(...r.map(v => v.same_verdict))).toFixed(1)}–${(100 * Math.max(...r.map(v => v.same_verdict))).toFixed(1)} %  ·  parting times differ ×${Math.min(...r.map(v => v.median_ratio_parting)).toFixed(2)}–${Math.max(...r.map(v => v.median_ratio_parting)).toFixed(2)} (median)`; }],
+   () => { const r = Object.values(ev('F', 'D.leaf_vs_wall.rings')); return `same verdict ${(100 * Math.min(...r.map(v => v.same_verdict))).toFixed(1)}–${(100 * Math.max(...r.map(v => v.same_verdict))).toFixed(1)} %\nparting times differ ×${Math.min(...r.map(v => v.median_ratio_parting)).toFixed(2)}–${Math.max(...r.map(v => v.median_ratio_parting)).toFixed(2)} (median)`; }],
  // Part V: why the floor has so little black (new)
  ['above', 12, 'S', 'end', 2.5, 'FROM ABOVE', 'Why so little black?', 'On the middle line four states in ten part within 319 s. Half a radian aside, almost all do. Our kicks all lie on that line.',
    () => { const L = d => CD.lines.find(r => r.d === d); const p = r => (50 * (r.left.parted + r.right.parted)).toFixed(0) + ' %';
@@ -153,14 +153,14 @@ function drawGrowth(g, s) {                      // on the 958 s gap plot: where
     const u = ease((s - 1.0) / 2.0); if (u <= 0) return; const gp = (t, y) => FR.W.contentWindow.gpXY(t, y, ev('W', 'T_HI'));
     g.save(); g.globalAlpha = u; g.strokeStyle = ACC; g.lineWidth = 3.5; g.setLineDash([12, 8]); g.beginPath();
     for (let i = 0; i <= 80; i++) { const t = FIT.tline * i / 80, q = gp(t, 1e-4 * Math.exp(FIT.slope * t)); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
-    g.stroke(); g.setLineDash([]); const q = gp(FIT.tline, 0.1); g.font = '22px "IBM Plex Mono", monospace'; g.fillStyle = ACC; g.fillText(`chaos at ${FIT.slope.toFixed(2)}/s: 0.1 in ${FIT.tline.toFixed(0)} s`, q[0] + 16, q[1] - 14);
+    g.stroke(); g.setLineDash([]); const GPb = ev('W', 'GP'); g.font = '22px "IBM Plex Mono", monospace'; g.fillStyle = 'rgba(13,8,9,.85)'; g.fillRect(GPb.x + 12, GPb.y + 62, 520, 34); g.fillStyle = ACC; g.fillText(`dashed: chaos at ${FIT.slope.toFixed(2)}/s, 0.1 in ${FIT.tline.toFixed(0)} s`, GPb.x + 20, GPb.y + 86);
     g.restore();
 }
 function drawEdge(g, s) {                        // on the wall face-on: the curve E = 1.5 p2^2, the lowest energy for each p2
-    const u = ease((s - 1.5) / 2.0); if (u <= 0) return; const V = FR.F.contentWindow.view(0), PM = ev('F', 'PM');
+    const u = ease((s - 1.5) / 2.0); if (u <= 0) return; const V = FR.F.contentWindow.view(0), PM = ev('F', 'PM'), sp = ev('F', 'sp');
     g.save(); g.globalAlpha = u; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); let first = true;
-    for (let i = 0; i <= 200; i++) { const p2 = -PM + 2 * PM * i / 200, E = 1.5 * p2 * p2; if (E > 200) { first = true; continue; } const q = FR.F.contentWindow.sp(V, 0, p2, E); first ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); first = false; }
-    g.stroke(); g.font = '22px "IBM Plex Mono", monospace'; g.fillStyle = INK; const q = FR.F.contentWindow.sp(V, 0, 6.5, 1.5 * 42.25); g.fillText('E = 1.5 p₂²', q[0] + 18, q[1] + 6); g.restore();
+    for (let i = 0; i <= 200; i++) { const p2 = -PM + 2 * PM * i / 200, E = 1.5 * p2 * p2; if (E > 200) { first = true; continue; } const q = sp(V, 0, p2, E); first ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); first = false; }
+    g.stroke(); g.font = '22px "IBM Plex Mono", monospace'; g.fillStyle = INK; const q = sp(V, 0, 6.5, 1.5 * 42.25); g.fillText('E = 1.5 p₂²', q[0] + 18, q[1] + 6); g.restore();
 }
 // the leaf face-on, the strobe film's flat page: theta2 -pi..pi across x 52..992, p2 7.795..-7.795 down y 488..1000 (canvas pixels)
 const LX = t2 => 522 + t2 * 940 / (2 * Math.PI), LY = p2 => 744 - p2 * 512 / 15.59;
@@ -224,7 +224,7 @@ function checks() {
     add('leaf numbers: the two sides of each line agree to 2 points', CD.lines.every(r => Math.abs(r.left.parted - r.right.parted) < 0.02), CD.lines.map(r => (100 * Math.abs(r.left.parted - r.right.parted)).toFixed(2)).join(', '));
     add('beads: every island outline crosses the middle line', CD.islands.outlines.every(o => o.outline.some(p => p[0] < 0) && o.outline.some(p => p[0] > 0)), `${CD.islands.outlines.length} outlines`);
     SC.forEach((sc, i) => { const words = sc[7].split(/\s+/).length, same = i > 0 && SC[i - 1][7] === sc[7]; add(`scene ${i + 1} ${sc[0]}: time to read (${words} words)`, same || (sc[1] >= 0.24 * words + 1.5 && words <= 28), `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
-    for (const [i, sc] of SC.entries()) { if (typeof sc[8] !== 'function') continue; const t = sc[8](); add(`scene ${i + 1} ${sc[0]}: readout has no pending number`, DRAFT || !t.includes(PENDING), t.replace(/\n/g, ' / ')); }
+    for (const [i, sc] of SC.entries()) { if (typeof sc[8] !== 'function') continue; const t = sc[8](), longest = Math.max(...t.replace(' ' + PENDING, '').split('\n').map(l => [...l].length)); add(`scene ${i + 1} ${sc[0]}: readout lines fit (at most 58 characters)`, longest <= 58, longest); add(`scene ${i + 1} ${sc[0]}: readout has no pending number`, DRAFT || !t.includes(PENDING), t.replace(/\n/g, ' / ')); }
     return out;
 }
 window.renderFrame = renderFrame;

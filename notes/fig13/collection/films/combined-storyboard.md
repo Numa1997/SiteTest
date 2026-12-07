@@ -26,8 +26,8 @@ Part I · One kick (from W, the pendulum drawn three times larger than in W: it 
 | 5 | W5 | THE GAP | Watch the hair grow | We measure how far apart the two are, in angles and spins together. Watch it grow. | `t, gap` live | 10 |
 | 6 | W6 | THE PARTING | A stopwatch stops | When the gap is a thousand times its start, the twins have parted. That moment is the kick's parting time. | `t* = 5.99 s` (stored) | 7 |
 | 7 | W7, corrected | WHY TIME | It climbs in bursts | On a log scale the gap climbs in bursts, about a straight line. The twins part when one burst first reaches the mark. | `fitted slope 0.83 per s  ·  first burst over 0.1 at 5.99 s` | 10 |
-| 8 | W8, corrected | A CALM KICK | Same energy, other fate | Kick the rods the other way, with the same energy to 0.3 %. In 958 s the gap grows only sixteen times. | `gap 0.0001 → 0.0016 in 958 s` | 9 |
-| 9 | **new insight**, W's gap plot | TWO KINDS OF GROWTH | Doubling or drifting | Chaos multiplies the gap by the same factor every second. Calm only adds to it, like two runners at nearly the same pace. | `wild: ×2.3 per second  ·  calm: ×16 in 958 s` | 10 |
+| 8 | W8, corrected | A CALM KICK | Same energy, other fate | Kick the rods the other way, with the same energy to 0.3 %. In 958 s the gap grows only seventeen times. | `gap 0.0001 → 0.0017 in 958 s` | 9 |
+| 9 | **new insight**, W's gap plot | TWO KINDS OF GROWTH | Doubling or drifting | Chaos multiplies the gap by the same factor every second. Calm only adds to it, like two runners at nearly the same pace. | `wild: ×2.3 per second  ·  calm: ×17 in 958 s` | 10 |
 
 Part II · Every kick (from W)
 

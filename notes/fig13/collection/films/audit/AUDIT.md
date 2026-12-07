@@ -112,3 +112,8 @@ sweeps lam48, mu48, one (100 units, said so).
 - `fractal-live.html`: "Two further runs followed the kicks still together at 95.8 s to 3000 units": only those near a parted kick.
 Rule from now on, in every film and page: black = "not parted within the watch of N s", with N the watch of that very pixel; never "never".
 The live site (public/) carries none of these claims (grep, 7 December 2026).
+
+### Correction to item 7 (7 December 2026, from the combined film's draft on Kaggle)
+`a4_gaps.py` sampled the calm gap once per second and found a largest gap of 1.56 × 10⁻³; the watch film's page takes the largest gap at
+every step and finds 1.74 × 10⁻³ (its own check, "calm kick: no parting within 958 s"). The growth in 958 s is ×17, not ×16; the
+power-law shape (log-log slope about 0.35) was read from the same once-per-second samples and stays an estimate.
