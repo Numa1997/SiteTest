@@ -2938,5 +2938,7 @@
  "the method failed": "das Verfahren versagte",
  "the page’s RK4 (h = 1/600 s) from θ₁, θ₂ and the frame’s stored m₂, l₂, ω₁, ω₂": "das RK4 der Seite (h = 1/600 s) aus θ₁, θ₂ und den gespeicherten m₂, l₂, ω₁, ω₂ des Bildes",
  "the page’s RK4 now: ": "RK4 der Seite jetzt: ",
- "the same step": "derselbe Schritt"
+ "the same step": "derselbe Schritt",
+ "A hundred double pendulums hang still and each is kicked differently; the tip of each draws its own curve, a tidy rosette where the motion is regular, a tangle where it is chaotic, laid over the chaos map of momentum space, whose glow is an eye: a calm pupil, a chaotic iris and two lashes, all drawn by energy. Follow one kick to the butterfly, a closed orbit found by Newton’s method; build it by hand from its two waveforms; and watch a motor at the top pin catch a chaotic pendulum, set it on the butterfly and let go, computed live.": "Hundert Doppelpendel hängen still, und jedes erhält einen anderen Stoß; die Spitze jedes Pendels zeichnet ihre eigene Kurve, eine ordentliche Rosette, wo die Bewegung regulär ist, ein Knäuel, wo sie chaotisch ist, über der Chaoskarte des Impulsraums, deren Leuchten ein Auge ist: eine ruhige Pupille, eine chaotische Iris und zwei Wimpern, alle von der Energie gezeichnet. Folgen Sie einem Stoß bis zum Schmetterling, einer geschlossenen Bahn, gefunden mit dem Newton-Verfahren; bauen Sie ihn von Hand aus seinen zwei Wellenformen; und sehen Sie zu, wie ein Motor am oberen Gelenk ein chaotisches Pendel einfängt, es auf den Schmetterling setzt und loslässt, live berechnet.",
+ ", {n} shown here": ", {n} hier gezeigt"
 }
