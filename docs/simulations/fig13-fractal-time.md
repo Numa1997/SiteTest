@@ -58,3 +58,6 @@ parting time t*.
   listed at their tops). Storyboard, verification of every corrected claim and the check scripts: `notes/fig13/collection/islands-film/`.
 - `gift/book3d.html` (task B, 7 December 2026): a 3-D viewer of the stored wall, floor and kick bowl (data folder `watch/`, R2 index
   `film-data-full-eye.json`); tested in headless Chromium at 1400 and 390 px: point counts equal the stored starts, the probe reads the stored t*.
+- Task C (7 December 2026): `kaggle_sweep.py` has the curves `cdiag48` (mu = lam, 1/4 to 4) and `canti48` (mu = s, lam = 1/s); `cdiag48` runs as
+  Kaggle `numakoudsie/fig-13-curve`. `paint_sweep_frames.py` repaints sweep kick maps on the warm scale; `gift/shapes.html` is the slider page;
+  `sweep_film.py` now draws the pendulum at each shape and names both ratios; `sweep_film_job.py` runs it on Kaggle CPU.

@@ -1,4 +1,4 @@
-# Fig. 13: a smooth film of a parameter sweep (lam48 or mu48), 60 frames a second; the map at whole-pixel scale (1920 x 1080 for the kick map), a 120 px band below.
+# Fig. 13: a smooth film of a parameter sweep (lam48, mu48, or a curve such as cdiag48), with the pendulum drawn at each shape, 60 frames a second; the map at whole-pixel scale (1920 x 1080 for the kick map), a 120 px band below.
 # Motion as in 3Blue1Brown's manim (one tracked value drives every element; a number line with a riding dot shows it): the parameter moves continuously, eased by smootherstep 6u^5 - 15u^4 + 10u^3 (manimlib's "smooth"),
 # slow at both ends, there and back. Between two computed shapes the picture is a cross-fade of their two stored maps in linear light,
 # weighted by the position between them; the label says "cross-fade" whenever the picture is not one computed shape. Each computed map is
@@ -18,14 +18,15 @@ def font(size, mono=True):
     ttf = f'/tmp/plex-{"mono" if mono else "sans"}-400.ttf'
     if not os.path.exists(ttf):
         from fontTools.ttLib import TTFont
-        f = TTFont(os.path.join(REPO, 'public/fonts', 'ibm-plex-mono/ibm-plex-mono-400-latin.woff2' if mono else 'ibm-plex-sans/ibm-plex-sans-400-latin.woff2'))
+        f = TTFont(os.path.join(os.environ.get('FIG13_FONTS', os.path.join(REPO, 'public/fonts')), 'ibm-plex-mono/ibm-plex-mono-400-latin.woff2' if mono else 'ibm-plex-sans/ibm-plex-sans-400-latin.woff2'))
         f.flavor = None; f.save(ttf)
     return ImageFont.truetype(ttf, size)
 
 def main(d, sweep, kind, out, one_way=20.0, fps=60):
     m = json.load(open(os.path.join(d, f'S_{sweep}.json'))); watch_s = m['RUN']['watch_units'] * math.sqrt(1 / m['g'])
     fr = sorted([f for f in m['frames'] if f['kind'] == kind], key=lambda r: r['k']); K = len(fr)
-    par = np.array([f['lam'] if sweep == 'lam48' else f['mu'] for f in fr]); name = 'length ratio l2/l1' if sweep == 'lam48' else 'mass ratio m2/m1'
+    par = np.array([f['lam'] if sweep == 'lam48' else f['mu'] for f in fr]); name = {'lam48': 'length ratio l2/l1', 'mu48': 'mass ratio m2/m1'}.get(sweep, 's')
+    MU = np.array([f['mu'] for f in fr]); LAM = np.array([f['lam'] for f in fr])          # both ratios of every computed shape (task C, 7 Dec 2026)
     lin = [to_lin(colour(np.load(os.path.join(d, f['file'])), watch_s).astype(float)) for f in fr]   # linear light of each computed map
     H, W = lin[0].shape[:2]; sc = max(1, 1920 // W); pw, ph = W * sc, H * sc; SW = pw; SH = ph + 190; x0, y0 = 0, 0   # whole pixels: each start an sc x sc block
     F1, F2, F3 = font(30), font(22), font(40, mono=False)
@@ -43,7 +44,15 @@ def main(d, sweep, kind, out, one_way=20.0, fps=60):
         frame = np.zeros((SH, SW, 3), np.uint8); frame[:] = (11, 11, 18)
         frame[y0:y0 + ph, x0:x0 + pw] = pic.repeat(sc, 0).repeat(sc, 1)
         im = Image.fromarray(frame); g = ImageDraw.Draw(im); ty = y0 + ph + 14
-        g.text((x0 + 24, ty), f'{name} = {val:.4f}', font=F3, fill=(245, 241, 234))
+        mu_v = math.exp((1 - f) * math.log(MU[k]) + f * math.log(MU[k + 1])); lam_v = math.exp((1 - f) * math.log(LAM[k]) + f * math.log(LAM[k + 1]))
+        g.text((x0 + 24, ty), f'lower rod: length {lam_v:.3f} m, mass {mu_v:.3f} kg', font=F3, fill=(245, 241, 234))
+        # the pendulum at this shape, top left over the map: upper rod 1 m and 1 kg (white), lower rod lam_v m (length to scale), its width
+        # growing as the square root of its mass mu_v (orange); the scale is fixed, so lengths compare across the whole film
+        px0, py0, S = x0 + 40, y0 + 40, 84; g.rectangle([px0 - 20, py0 - 20, px0 + 300, py0 + S * (1 + LAM.max()) + 30], fill=(13, 8, 9), outline=(90, 80, 78))
+        cx = px0 + 90; g.line([cx, py0, cx, py0 + S], fill=(245, 241, 234), width=10)
+        g.line([cx, py0 + S, cx, py0 + S * (1 + lam_v)], fill=(255, 176, 122), width=int(max(3, min(26, 9 * math.sqrt(mu_v)))))
+        g.ellipse([cx - 7, py0 - 7, cx + 7, py0 + 7], fill=(185, 165, 155)); g.ellipse([cx - 7, py0 + S - 7, cx + 7, py0 + S + 7], fill=(13, 8, 9), outline=(245, 241, 234), width=2)
+        g.text((cx + 26, py0 + S * 0.4), '1 m, 1 kg', font=F2, fill=(217, 205, 196)); g.text((cx + 26, py0 + S * (1 + lam_v / 2)), f'{lam_v:.2f} m\n{mu_v:.2f} kg', font=F2, fill=(255, 176, 122))
         g.text((x0 + 24, ty + 52), (f'computed shape {kk + 1} of {K}' if exact else f'cross-fade of computed shapes {k + 1} and {k + 2}')
                + f'   ·   watch {watch_s:.1f} s', font=F2, fill=(217, 205, 196))
         bx = x0 + pw - 700; im.paste(Image.fromarray(bar), (bx, ty + 8)); used = int(600 * pos(watch_s))
