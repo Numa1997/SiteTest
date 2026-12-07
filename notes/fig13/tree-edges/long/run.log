@@ -1,2 +1,4 @@
 {"E": 600.0, "chunk": 0, "t_end_s": 500.0, "parted": 69, "share": 0.03369140625, "drift_median": 1.3601766413463181e-05, "drift_max": 0.00022175020160223834, "seconds": 164.6, "at": "21:55:10 Berlin"}
 restarted 22:09 after the container restart killed the job; continues from saved state
+restarted 22:31
+relaunched as tracked background task 22:31

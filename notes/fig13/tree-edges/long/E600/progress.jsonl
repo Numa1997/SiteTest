@@ -4,3 +4,4 @@
 {"E": 600.0, "chunk": 3, "t_end_s": 2000.0, "parted": 89, "share": 0.04345703125, "drift_median": 5.216520836465101e-05, "drift_max": 0.0008850823425721427, "seconds": 170.8, "at": "22:17:44 Berlin"}
 {"E": 600.0, "chunk": 4, "t_end_s": 2500.0, "parted": 91, "share": 0.04443359375, "drift_median": 6.430329878658845e-05, "drift_max": 0.0011058344524385198, "seconds": 170.1, "at": "22:20:34 Berlin"}
 {"E": 600.0, "chunk": 5, "t_end_s": 3000.0, "parted": 97, "share": 0.04736328125, "drift_median": 7.672399208236887e-05, "drift_max": 0.0013263490215429862, "seconds": 169.9, "at": "22:23:24 Berlin"}
+{"E": 600.0, "chunk": 6, "t_end_s": 3500.0, "parted": 103, "share": 0.05029296875, "drift_median": 8.812909527241192e-05, "drift_max": 0.0015466589065308279, "seconds": 163.1, "at": "22:26:07 Berlin"}
