@@ -38,3 +38,54 @@ Command: `python3 notes/fig13/collection/islands-film/checks/p01_swing.py tools/
   `kick(40, φ)`. Calm: |Δp| = 1.08e-3, paths stay within 0.1 rad for 60 s. Wild: |Δp| = 6.5e-4, paths more than 0.1 rad apart from t = 1.9 s.
 - Command: `python3 notes/fig13/collection/islands-film/checks/p04_kicks.py`
 - Fix: the combined film uses one start per kick and one integrator throughout.
+
+## 5. "One more quantity is kept: every full turn of the lower rod carries the same action ∮p₂dθ₂" (islands scene 7) — Confirmed overstated
+
+- `tools/fig13/kaggle_topology.py:112-114`: the code sums p₂ dθ₂ over each stretch in which θ₂ advances 2π. That stretch is not a closed loop
+  in phase space (θ₁ and p₁ differ at its ends), so "∮" is wrong; it is a per-turn integral. It is nearly constant on the calm path
+  (spread 0.4 %) because that motion is locked 1 : 1 (one lower-rod turn per upper-rod swing, 2.716 Hz both, point 1).
+- The clean evidence of a second conserved quantity is the closed curve on the strobe (nearest-neighbour slope 0.99 against 0.5 for an area):
+  the curve is a level line of that hidden quantity. The combined film says this, and shows the per-turn integral only as "nearly the same".
+
+## 6. "calm: twins never part" (islands scene 13 label, `islands.html:265`) — Refuted for the minute shown, but "never" is too strong
+
+- Calm twins' gap over 0–60 s (stored ln_twin): 1.2, 2.3, 1.6, 3.0, 1.3, 1.5 times the start at t = 1, 5, 10, 20, 40, 60 s; no trend
+  (slope 0.0002 /s). Over 600 s the stored rate 0.010 /s means about 400 times the start (still 4e-6 rad from 1e-8). Say "stay together".
+
+## 7. Units and the growth strip (islands scene 10) — Confirmed wrong
+
+- `islands.html:172` labels K in "1/m²·J⁻¹". With M in kg m² = J s², ds² = 2(E − V) dθᵀ M dθ is in J² s², s in J s, K in (J s)⁻².
+- `islands.html:174`: strip drawn to 10³² with no clip; the wild curves pass 32 decades at 54.6 s (twins) and 55.2 s (swing), end at 35.0 and
+  34.4 decades. The twins are shrunk back every 120 steps; the curve is the accumulated stretch, not a distance. The film never said so.
+
+## 8. Ellipse film: "The ellipse shrinks and turns" (scene 2) and "Only one thing is kept" (scene 4) — Confirmed wrong
+
+- Area of the momentum ellipse relative to the hanging-straight one: (E − V)√det M / (E √det M₀), det M = 4/9 − cos²(θ₁−θ₂)/4 runs 7/36…4/9
+  (`checks/pJ_algebra.py`, step 6). Calm path: 0.755…1.375, larger than the dashed ellipse 69 % of the time (height never above 9.8 J).
+  Wild: 0.026…1.375, larger 22 % of the time.
+- It never turns round; its long axis rocks between −22.5° and +22.5° from the p₁ axis (½ arctan(2C/(A − B)) = 22.5° exactly), set only by the
+  fold angle θ₁ − θ₂, not by height. Height shrinks it; folding fattens it (up to 1.51 times).
+- "Only one thing is kept" is false for the calm kick (point 5).
+
+## 9. Dome film — Confirmed, three defects
+
+- `dome.html:167`: "spin X" and "fold Y" are pure spin and pure fold only when the rods are in line (R fixed by R S(0) = the spin/fold matrix).
+- `dome.html:200`: "dome covered in 60 s" is printed from the first frame of scene 5, before the minute is drawn.
+- `trajectory.html:60` (the film the dome builds on): "Black on the map: the trajectory has a groove" — black means only that the twins did not
+  part within the map's watch at its threshold. Not used in the combined film.
+
+## 10. Holes (never defined on screen): p, φ, M, V, K; K used for both motion energy and curvature; the Jacobi metric not derived
+
+- Design items, answered in the storyboard: T for motion energy, K only for curvature; every symbol defined where it first appears.
+- The Jacobi metric, checked step by step: `python3 notes/fig13/collection/islands-film/checks/pJ_algebra.py` (all steps True):
+  p = Mω; T = ½pᵀM⁻¹p; p·dq = 2T dt = √(2(E − V)) √(dqᵀM dq) on the shell, so the abbreviated action is ∫ds_J with ds_J² = 2(E − V) dqᵀM dq
+  (Maupertuis: real paths make it stationary, they are the geodesics); ds_J = 2T dt; and pᵀg_J⁻¹p = 1: the breathing ellipse is the unit
+  circle of the Jacobi metric. Highest V = 39.2 J < 40 J, so the metric never vanishes.
+
+## 11. Wrong wording still in files — fixed 7 Dec
+
+- `tools/fig13/kaggle_control.py` header: island B "swings and never turns over" → spins backwards; "the sea carries it for free" → costs time,
+  not cheaper counting failures.
+- `notes/fig13/bigstructure/state.md:188`: the "swings" line marked corrected (the history stays, flagged).
+- `notes/fig13/runs/r2/control-40J.json` note: the 7.00 vs 9.51 comparison marked withdrawn.
+- Check: `grep -rn -i "lower rod swings and\|never turns over\|for free;" tools/fig13 notes/fig13/runs` returns nothing.

@@ -6,8 +6,8 @@
 # Poincare section of the run fig-13-topology still applies. On the section a kick is therefore a vertical step: th2 fixed, p2 -> p2 + d, p1 from
 # the energy on the branch w1 > 0. Its size is |dp| = sqrt(dp1^2 + dp2^2) in kg m^2/s.
 # Islands (from the section, recomputed here): A = the top island that holds the calm kick (phi 80.86 deg): its dots have p2 > 0 and the lower rod
-# turns all the way round (spinning); B = the bottom island: dots with p2 < 0, th2 within about +-2.3 rad, the lower rod swings and never turns over. Plan (targeting, Shinbrot, Ott, Grebogi, Yorke 1990): an exit kick pushes the calm state off A into the sea; the sea
-# carries it for free; at the first strobe dot whose th2 lies over B, if a vertical step of at most d_max lands on a stored B dot, an entry kick
+# turns all the way round (spinning); B = the bottom island: dots with p2 < 0, th2 within about +-2.3 rad, the lower rod spins BACKWARDS (about 2.6 turns/s, w2 < 0 always), phase-locked so that its strobe angle stays within the band (checked 7 Dec 2026). Plan (targeting, Shinbrot, Ott, Grebogi, Yorke 1990): an exit kick pushes the calm state off A into the sea; the sea
+# carries it with no impulse spent (but costs time; counting failed tries a transfer is NOT cheaper than one direct kick); at the first strobe dot whose th2 lies over B, if a vertical step of at most d_max lands on a stored B dot, an entry kick
 # makes that step. Checks: (1) captured runs stay on B for 600 s (Lyapunov rate < 0.05 /s, all later dots with p2 < 0 and on B's curves);
 # (2) the same runs without the entry kick do not stay (B's region: p2 < 0, |th2| < 2.45); (3) the success rate over all tries; (4) cost against the one direct vertical jump A -> B.
 import os, json, math, time

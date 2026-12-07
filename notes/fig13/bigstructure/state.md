@@ -185,7 +185,7 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
     islands 0.021 vs sea 0.95; lower rod's action per turn spread islands 3.2 % vs sea 50 %. WITHDRAWN: "share of time on K < 0 vs chaos,
     r = −0.98" (two clusters, not a trend). Stored `runs/r2/topology-40J.json`.
   * CORRECTION: the calm kick lies on the TOP island (section dots p₂ ≈ 3.1–3.3, the lower rod spins round), not the bottom one; the bottom island
-    (p₂ ≈ −2.4…−4.8, |θ₂| < 2.3) is a different stable motion (the lower rod swings, never turns over). I said "bottom" to Numa earlier: wrong.
+    (p₂ ≈ −2.4…−4.8, |θ₂| < 2.3) is a different stable motion ([CORRECTED 6 Dec 16:55: not a swing; the lower rod spins backwards, phase-locked]). I said "bottom" to Numa earlier: wrong.
   * Research workflow (wf_474b6fd8-816): sources confirmed (Albu-Schäffer & Sachtler eq. 10; Casetti-Pettini-Cohen eqs. 39–40; their eq. 41 is off
     by 2 for this metric; Kaheman-Kutz-Brunton 2022 tubes); plan: doughnuts, Jacobi geometry, transfer across the sea.
   * Film "Islands in a sea" (`tools/fig13/gift/islands.html`, 13 scenes, 199 s), data `topology_film.json` in R2; all claim checks pass
