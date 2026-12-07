@@ -78,6 +78,10 @@ Three tasks from the mother session "Fig. 13 fractal time", one at a time, each 
   numakoudsie/fig-13-full-tails-r200 v1 (1,994,237 starts, about 2.7 h). Eye merge LAUNCHED on CPU: numakoudsie/fig-13-full-tails-merge v1.
   Status calls were rate-limited (429) for a while: poll at most every few minutes; ListKernelSessionOutput still answered.
 
+- 7 Dec 19:40: eye merged (42.129 %), films' data rebuilt (film-data-full-eye.json), draft 4 checked (contact sheet
+  notes/fig13/collection/films/draft4-contact-sheet.jpg). Reminder trig_011pyDedK82vSqzuYHejFWzY at 22:25 Berlin: collect r200, merge eye +
+  rings, refresh, FINAL render (fig-13-film-combined-final), store MP4, send to Numa.
+
 ## Left to do
 - A: rewrite the storyboard from the audit (v2), show Numa; read a source on reversible maps (Roberts and Quispel 1992 or Lamb and Roberts 1998); build
   `tools/fig13/gift/fractal-watch-wall.html`; check; contact sheet; render on Kaggle CPU; MP4 to R2; index in `notes/fig13/runs/r2/`.
