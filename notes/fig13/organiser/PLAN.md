@@ -50,3 +50,7 @@ It answers "change the pendulum, keep the question", so it joins section `#ratio
   with its derivation (A, B, C and U1, U2 as functions of the rod ratio) before the pictures are read;
 - the 48 maps stay in R2; the page reads their index from R2.
 Until each arrives the slots are empty: nothing placeholder goes on the live page.
+
+## Curve B, prepared (7 December 2026, late)
+Section 53 written (derivation, eqs 88 to 90), station #shapes wired to R2 (curve B switches itself on), curve_b.py ready. On arrival:
+curve_b.py on the stored frames.json, Figure 53.1 and the reading into section 53, build_page.py, PR, merge, live check.

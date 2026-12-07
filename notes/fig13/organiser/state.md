@@ -40,3 +40,6 @@ Everything in PLAN.md.
 - #start card + five parts with times and links; film 15 = watch-wall.html?which=c; poster 15.webp; psec__seen lines in Part V.
 - Checks: start links all resolve, no overflow, film 15 opens in the panel and reports ready (1440 and 390 px); part5_check ALL PASS.
 - Curve B: still on Kaggle; slot in PLAN.md.
+
+## Curve B prepared (7 December 2026, late)
+- Section 53 (eqs 88-90), station #shapes reading R2 (curve B switches on by itself), curve_b.py checks + figure. Waiting for canti48 frames in R2.

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Change the pendulum's shape</title>
 <!-- Fig. 13, task C: the kick map as the lower rod changes its length and mass. A slider (or Play) walks along one curve of shapes; the
@@ -9,11 +11,15 @@
      shapes (Kaggle sweeps lam48, mu48, cdiag48), and the slider snaps to them; nothing between two frames is invented.
      Data: curves/<sweep>/frames.json + kick_KK.png, painted on the fixed warm scale by tools/fig13/paint_sweep_frames.py (Kaggle CPU) from the
      stored t* (R2 indexes notes/fig13/runs/r2/kaggle-lam48.json, kaggle-mu48.json, kaggle-cdiag48.json; pictures: sweeps-curves.json).
-     Every map was watched 100 units = 31.9 s only: black = not parted within 31.9 s; the colours stop at orange. -->
+     Every map was watched 100 units = 31.9 s only: black = not parted within 31.9 s; the colours stop at orange.
+     7 December 2026 (organiser thread): moved here from tools/fig13/gift/ (one copy only) and put on the Fig. 13 page, section #ratios, as
+     the station "Walk along a curve of shapes" (?embed=1: no title, the page is told its height). Each curve reads its own R2 folder
+     (table CURVES); a fourth curve, canti48 (curve B: mu = s, lam = 1/s, so m2 l2 = m1 l1), is listed and switches itself on as soon as
+     its frames.json is in R2, with no change here. ?data=<folder>/ reads every curve from <folder><curve>/ instead (local tests). -->
 <style>
-@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
-@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; src: url(../../fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
 :root { --bg:#1b1718; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; --line:rgba(245,241,234,.25); }
 html, body { margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow-x:hidden; }
 main { max-width:1200px; margin:0 auto; padding:18px 20px 30px; }
@@ -35,6 +41,7 @@ button:disabled { opacity:.4; cursor:default; }
 #read { font-family:'IBM Plex Mono',monospace; font-size:15px; line-height:1.6; color:var(--ink2); white-space:pre-wrap; margin-top:10px; }
 #bar { width:100%; height:14px; display:block; margin-top:8px; }
 .cap { font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--muted); margin-top:4px; }
+html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6px; }
 #note { font-size:14px; color:var(--muted); margin-top:14px; max-width:900px; line-height:1.5; }
 </style>
 </head>
@@ -44,7 +51,7 @@ button:disabled { opacity:.4; cursor:default; }
   <div class="sub">Move the bar, or press Play. The lower rod changes; the map of how soon twin pendulums part changes with it.</div>
   <div class="row">
     <span>which change</span>
-    <button data-c="lam48">length only (λ)</button><button data-c="mu48">mass only (μ)</button><button data-c="cdiag48">length and mass together</button>
+    <button data-c="lam48">length only (λ)</button><button data-c="mu48">mass only (μ)</button><button data-c="cdiag48">length and mass together</button><button data-c="canti48">short and heavy to long and light</button>
     <button id="play">▶ Play</button>
   </div>
   <div id="sliderBox"><input type="range" id="s" min="0" max="47" step="1" value="23"><div id="ticks"></div></div>
@@ -60,17 +67,22 @@ button:disabled { opacity:.4; cursor:default; }
 </main>
 <script>
 'use strict';
-const Q = new URLSearchParams(location.search), DATA = Q.get('data') || 'curves/', $ = id => document.getElementById(id);
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id), R2 = '/r2/data/fig13/fractal-time/runs/';
+// where each curve's frames live (R2, one copy each; indexes notes/fig13/runs/r2/sweeps-curves*.json); ?data= overrides for a local test
+const CURVES = { lam48: R2 + 'sweeps-curves/lam48/', mu48: R2 + 'sweeps-curves/mu48/', cdiag48: R2 + 'sweeps-curves-cdiag48/cdiag48/', canti48: R2 + 'sweeps-curves-canti48/canti48/' };
+const LUT = Q.get('data') ? Q.get('data') + 'lut.json' : R2 + 'sweeps-curves/lut.json';
+const base = c => Q.get('data') ? Q.get('data') + c + '/' : CURVES[c], ORDER = ['cdiag48', 'canti48', 'lam48', 'mu48'];
+if (Q.get('embed') === '1') document.documentElement.classList.add('embed');
 const SW = {}, imgs = {}; let CUR = null, k = 23, playing = false, dir = 1, timer = null;
 async function load(c) {
     if (SW[c]) return SW[c];
-    try { const r = await fetch(DATA + c + '/frames.json'); if (!r.ok) throw 0; SW[c] = await r.json(); } catch (e) { SW[c] = null; }
+    try { const r = await fetch(base(c) + 'frames.json'); if (!r.ok) throw 0; SW[c] = await r.json(); } catch (e) { SW[c] = null; }
     return SW[c];
 }
-function frameImg(c, i) { const key = c + i; if (!imgs[key]) { const im = new Image(); im.src = DATA + c + '/' + SW[c].frames[i].file; imgs[key] = im; } return imgs[key]; }
+function frameImg(c, i) { const key = c + i; if (!imgs[key]) { const im = new Image(); im.src = base(c) + SW[c].frames[i].file; imgs[key] = im; } return imgs[key]; }
 function ticks() {
     const T = $('ticks'); T.innerHTML = ''; if (!CUR) return; const F = SW[CUR].frames;
-    for (const i of [0, 12, 23, 35, 47]) { const f = F[i], s = CUR === 'mu48' ? f.mu : f.lam, sp = document.createElement('span'); sp.style.left = (i / 47 * 100) + '%'; sp.textContent = s.toFixed(2); T.appendChild(sp); }
+    for (const i of [0, 12, 23, 35, 47]) { const f = F[i], s = CUR === 'mu48' ? f.mu : f.lam, sp = document.createElement('span'); sp.style.left = (i / 47 * 100) + '%'; sp.textContent = (CUR === 'mu48' ? 'μ ' : 'λ ') + s.toFixed(2); T.appendChild(sp); }
 }
 function pendulum(mu, lam) {                                         // upper rod 1 m; lower rod lam m; thickness grows with mass
     const g = $('pen').getContext('2d'), W = 300, H = 420; g.clearRect(0, 0, W, H);
@@ -85,7 +97,7 @@ function show() {
     if (!CUR) return; const F = SW[CUR].frames, f = F[k]; $('s').value = k;
     pendulum(f.mu, f.lam); const im = frameImg(CUR, k); $('map').src = im.src;
     for (const j of [k + 1, k + 2, k - 1]) if (j >= 0 && j < 48) frameImg(CUR, j);            // load the neighbours ahead
-    const txt = `shape ${k + 1} of 48 (computed)\nlength ratio λ = l₂/l₁ = ${f.lam.toFixed(3)}\nmass ratio   μ = m₂/m₁ = ${f.mu.toFixed(3)}\nparted within 31.9 s: ${(100 * f.parted).toFixed(1)} % of kicks`;
+    const txt = `shape ${k + 1} of 48 (computed)\nlength ratio λ = l₂/l₁ = ${f.lam.toFixed(3)}\nmass ratio   μ = m₂/m₁ = ${f.mu.toFixed(3)}\nparted within 31.9 s: ${(100 * f.parted).toFixed(1)} % of kicks` + (CUR === 'canti48' ? `\nμλ = m₂l₂/m₁l₁ = ${(f.mu * f.lam).toFixed(3)} (held at 1)` : '');
     if ($('read').textContent !== txt) $('read').textContent = txt;
 }
 async function choose(c) {
@@ -95,12 +107,16 @@ function step() { k += dir; if (k >= 47 || k <= 0) { k = Math.max(0, Math.min(47
 $('play').onclick = () => { playing = !playing; $('play').textContent = playing ? '❚❚ Pause' : '▶ Play'; $('play').classList.toggle('on', playing); clearInterval(timer); if (playing) timer = setInterval(step, 260); };
 $('s').oninput = e => { k = Number(e.target.value); show(); };
 (async () => {
+    if (document.documentElement.classList.contains('embed') && parent !== window) {      // the Fig. 13 page sizes its frame to this page
+        const tell = () => parent.postMessage({ fig13: 'height', h: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom + scrollY) + 8 }, location.origin);
+        new ResizeObserver(tell).observe(document.querySelector('main')); tell();
+    }
     const bar = $('bar').getContext('2d');
-    for (const c of ['lam48', 'mu48', 'cdiag48']) { const d = await load(c), b = document.querySelector(`[data-c="${c}"]`); if (!d) { b.disabled = true; b.title = 'not computed yet'; } else b.onclick = () => choose(c); }
-    const first = ['cdiag48', 'lam48', 'mu48'].find(c => SW[c]); if (!first) { $('read').textContent = 'no stored frames found in ' + DATA; return; }
+    for (const c of ORDER) { const d = await load(c), b = document.querySelector(`[data-c="${c}"]`); if (!d) { b.disabled = true; b.title = 'still being computed: it appears here by itself once its maps are stored'; b.textContent += ' · computing'; } else b.onclick = () => choose(c); }
+    const want = Q.get('curve'), first = SW[want] ? want : ORDER.find(c => SW[c]); if (!first) { $('read').textContent = 'no stored frames found'; window.__ready = true; return; }
     // the colour bar: the fixed scale's own 256 colours (curves/lut.json = the LUT of tools/fig13/watch_scale.py, as stored with the films' data),
     // drawn from 0.3 s to the 31.9 s these maps were watched
-    try { const L = await (await fetch(DATA + 'lut.json')).json(), top = Math.log(31.9438 / 0.3) / Math.log(958 / 0.3);
+    try { const L = await (await fetch(LUT)).json(), top = Math.log(31.9438 / 0.3) / Math.log(958 / 0.3);
           for (let i = 0; i < 900; i++) { const c = L[Math.round(i / 899 * top * 255)]; bar.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; bar.fillRect(i, 0, 1, 14); } } catch (e) {}
     await choose(first); window.__ready = true;
 })();

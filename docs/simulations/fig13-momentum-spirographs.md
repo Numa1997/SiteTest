@@ -380,7 +380,7 @@ overflow, no errors.
 ## Part V: the parting time (7 December 2026, organiser thread)
 
 The fractal-time work (branch `fig13-fractal-time`: the watches, the tree edges, the ruler) is written up as Part V of the page's note,
-sections 40 to 53, equations (70) to (87), after Part IV. Source: `tools/fig13/organiser/part5.html`, written with its final numbers;
+sections 40 to 54, equations (70) to (90), after Part IV. Source: `tools/fig13/organiser/part5.html`, written with its final numbers;
 `build_page.py` reads it as Part V without shifting and asserts that its first equation follows Part IV's last. Plan and state:
 `notes/fig13/organiser/PLAN.md`, `state.md`.
 
@@ -390,7 +390,7 @@ sections 40 to 53, equations (70) to (87), after Part IV. Source: `tools/fig13/o
   reversal t → −t (73 to 75). 45 The dome X² + Y² + Z² = E (76, 77). 46 Islands, the Hill/Floquet trace (0.40, 78.4°). 47★ The Jacobi
   ruler, Maupertuis (78 to 80). 48★ Curvature and J″ + KJ = 0 (81, 82). 49 Film B (film 13) in the note. 50★ The Christmas tree: the
   ring X² + Y² = K (83), the four trunks at cos²φ = 1/4 (84), width ∝ E^(−0.866 ± 0.021) (85, Figure 50.1). 51★ The fractal border:
-  uncertainty exponent, D = 2 − α ≈ 1.55 ± 0.05 (86, 87). 52 What is known and what is not. 53 Problems and sources.
+  uncertainty exponent, D = 2 − α ≈ 1.55 ± 0.05 (86, 87). 52 How we know. 53 Curve B (added below). 54 Problems and sources.
 - Figures 42.1 and 50.1 are SVGs written by `tools/fig13/organiser/part5_figures.py` from `lyap_summary.json`, read with `git show` from
   `notes/fig13/tree-edges/data/` on `fig13-fractal-time` (one copy only, no duplicate on `main`); it refits the width exponent and asserts it equals the stored fit.
 - Both films sit in the note as `<video>` figures (class `pfig--film`, styled inline on the page) with a button that opens them in the
@@ -413,4 +413,16 @@ Film C, *A swing you can't predict* (9:04, 50 scenes, five parts, 1080 × 1920; 
 - Film 15 of the films panel, played by `fig13/watch-wall.html?which=c` (the same page as film 14; its table `FILMS` holds the R2 key,
   poster and length of each recorded film). Poster `images/fig13/films/15.webp`, drawn by `tools/fig13/organiser/poster15.html`.
 - In Part V, seven sections (40, 41, 42, 46, 47, 48, 51) carry a line `psec__seen` naming the part of film 15 that shows them in pictures.
+
+## Curve B: short and heavy to long and light (prepared 7 December 2026, maps still computing)
+
+- Section 53 of the note (`#t-curve-b`, equations 88 to 90): the curve μλ = 1 (m₂l₂ = m₁l₁, sweep `canti48`, s = μ from 1/4 to 4).
+  On it C = U₂ = 1/2 stay fixed, B = 1/(3s) and A, U₁ grow; top energy 2 + 2s (24.5 to 98 J); the two rhythms of (90) run from
+  0.580, 1.453 (ratio 2.50) at s = 1/4 to 0.960, 4.685 (ratio 4.88) at s = 4, in √(g/l₁). What the maps will show is written as expectation.
+- Station `#shapes` in section `#ratios`: `fig13/shapes.html?embed=1` (moved from `tools/fig13/gift/`; one copy). Its table `CURVES` names
+  each curve's R2 folder: `sweeps-curves/lam48/`, `sweeps-curves/mu48/`, `sweeps-curves-cdiag48/cdiag48/`, `sweeps-curves-canti48/canti48/`.
+  A curve whose `frames.json` is missing shows "computing" and is disabled; once the frames are stored in R2 it switches on with no change.
+- When the maps land: fetch `frames.json` from the site, run `python3 tools/fig13/organiser/curve_b.py frames.json` (checks 48 frames,
+  μλ = 1, monotone s over [1/4, 4], read-back, watch 31.9 s, E_top; writes `fig-curveb.svg`, the parted share against s), then replace the
+  "has not finished yet" sentence of section 53 with the reading and the figure, and run `build_page.py`.
 
