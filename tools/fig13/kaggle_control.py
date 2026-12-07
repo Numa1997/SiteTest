@@ -15,8 +15,8 @@ import numpy as np
 OUT = os.environ.get('FIG13_OUT', '/kaggle/working'); os.makedirs(OUT, exist_ok=True)
 SMOKE = os.environ.get('FIG13_SMOKE') == '1'
 P = dict(E=40.0, h=0.05 / 60, T_island=600.0, n_th2=24, n_p2=12, exit_kicks=[1.0, 1.3, 1.6, 1.8, 2.0, 2.4, 2.7], exit_crossings=40, T_wait=3000.0,
-         d_max=0.3, th2_tol=0.004, T_verify=600.0, d0=1e-8, lyap_every=120)
-if SMOKE: P.update(T_island=40.0, exit_kicks=[1.8, 2.4], exit_crossings=4, T_wait=120.0, T_verify=40.0)
+         d_max=0.3, th2_tol=0.004, T_verify=600.0, T_long=2400.0, d0=1e-8, lyap_every=120)
+if SMOKE: P.update(T_island=40.0, exit_kicks=[1.8, 2.4], exit_crossings=4, T_wait=120.0, T_verify=40.0, T_long=80.0)
 A, B, C = 4 / 3, 1 / 3, 1 / 2; U1, U2 = 14.7, 4.9; T0 = time.time(); E = P['E']
 def log(m): print(f'[{time.time() - T0:8.1f} s] {m}', flush=True)
 from numba import njit, prange
@@ -57,6 +57,10 @@ def run_to_crossing(s, h, kmax):
         if prev < 0.0 and cur >= 0.0 and cur - prev < 1.0:
             w = -prev / (cur - prev); hh = w * h
             a1, a2, a3, a4 = rk4(q1, q2, p1, p2, hh)                        # land exactly near the section with a partial step
+            # v4 (7 Dec): setting th1 = 0 exactly moved the energy by up to 5.5e-4 J per landing (-0.097 J over long waits); restore E with p1
+            # on the w1 > 0 branch (the same rule as the kicks); the change in p1 is of the size of the leftover th1 (about 1e-5)
+            p1e = p1_on_section(wrap(a2), a4, E)
+            if p1e == p1e: a3 = p1e
             return np.array([0.0, wrap(a2), a3, a4]), (k - 1) * h + hh, True
         q1, q2, p1, p2 = n1, n2, m1, m2; prev = cur
     return np.array([q1, q2, p1, p2]), kmax * h, False
@@ -72,8 +76,12 @@ def follow(s, h, nstep, d0, every, maxhit):
             w = -prev / (cur - prev); H[nh, 0] = wrap(q2 + w * (n2 - q2)); H[nh, 1] = p2 + w * (m2 - p2); nh += 1
         q1, q2, p1, p2 = n1, n2, m1, m2; prev = cur
         if k % every == 0:
-            dd = math.sqrt((r1 - q1) ** 2 + (r2 - q2) ** 2 + (r3 - p1) ** 2 + (r4 - p2) ** 2); acc += math.log(dd / d0)
-            r1 = q1 + (r1 - q1) * d0 / dd; r2 = q2 + (r2 - q2) * d0 / dd; r3 = p1 + (r3 - p1) * d0 / dd; r4 = p2 + (r4 - p2) * d0 / dd
+            # v4 (7 Dec): the twin offset is measured across the wrap and both angles are brought back to (-pi, pi]; unwrapped angles grew to
+            # 4e4 rad and rounding then dominated the 1e-8 offset (the rate read 0.03-0.06 /s for island orbits instead of about 0.006)
+            d1 = wrap(r1 - q1); d2 = wrap(r2 - q2); d3 = r3 - p1; d4 = r4 - p2
+            dd = math.sqrt(d1 * d1 + d2 * d2 + d3 * d3 + d4 * d4); acc += math.log(dd / d0)
+            q1 = wrap(q1); q2 = wrap(q2); prev = wrap(q1)
+            r1 = q1 + d1 * d0 / dd; r2 = q2 + d2 * d0 / dd; r3 = p1 + d3 * d0 / dd; r4 = p2 + d4 * d0 / dd
             e = abs(energy(q1, q2, p1, p2) - E0)
             if e > dE: dE = e
     return H[:nh], acc / (nstep * h), dE
@@ -118,6 +126,7 @@ for a in Adots:
     if m.any():
         j = np.argmin(np.abs(Bdots[m, 1] - a[1])); d = abs(Bdots[m][j, 1] - a[1])
         if d < best[0]: best = (d, (a, Bdots[m][j]))
+def wrap_np(x): return (x + np.pi) % (2 * np.pi) - np.pi
 def dp_of(t2, p2a, p2b):
     p1a = p1_on_section(t2, p2a, E); p1b = p1_on_section(t2, p2b, E); return math.hypot(p1b - p1a, p2b - p2a)
 # the smallest direct jump: over all A dots and B dots at the same th2 (within 4 th2_tol), the smallest |dp| that is defined (both ends reachable)
@@ -184,6 +193,20 @@ CHECKS.update(tries=len(tries), left_A=int(sum(r['left_A'] for r in tries)), rea
               total_dp_median=float(np.median([r['total_dp'] for r in held])) if held else None, total_dp_min=float(min(r['total_dp'] for r in held)) if held else None,
               wait_median_s=float(np.median([r['wait_s'] for r in held])) if held else None, wait_min_s=float(min(r['wait_s'] for r in held)) if held else None,
               cost_ratio_median=float(np.median([r['total_dp'] for r in held]) / direct) if held else None)
+# v4 (7 Dec): the long hold test (every held capture followed 2400 s with the wrapped twin), the fair cost (impulse spent over ALL tries,
+# per success), and whether any one-kick route from the calm state's exit points exists at all (a B dot within 4 th2_tol at the same th2)
+nl = int(P['T_long'] / h); ml = int(P['T_long'] * 3.2) + 10
+for r in held:
+    Hl, ll, dEl = follow(np.array(r['entry_state']), h, nl, P['d0'], P['lyap_every'], ml)
+    r.update(long_lyapunov=float(ll), long_onB=float(np.mean((Hl[:, 1] < 0) & (np.abs(Hl[:, 0]) < 2.45))) if len(Hl) else 0.0, long_energy_error=float(dEl))
+spent_all = float(sum(r['exit_dp'] + (r.get('entry_dp', 0.0) if r['captured'] else 0.0) for r in tries))
+work = sorted(set(r['exit_kick'] for r in held)); tw = [r for r in tries if r['exit_kick'] in work]
+spent_work = float(sum(r['exit_dp'] + (r.get('entry_dp', 0.0) if r['captured'] else 0.0) for r in tw))
+one_kick = int(sum(np.any(np.abs(wrap_np(Bdots[:, 0] - e[1])) < 4 * P['th2_tol']) for e in exits))
+CHECKS.update(long_held=int(sum(r['long_onB'] > 0.99 and r['long_lyapunov'] < 0.05 for r in held)), long_lyapunov_max=float(max([r['long_lyapunov'] for r in held], default=float('nan'))),
+              impulse_per_success_all_tries=spent_all / max(len(held), 1), impulse_per_success_working_kicks=spent_work / max(len(held), 1), working_exit_kicks=work,
+              exit_points_with_a_one_kick_route=one_kick, n_exit_points=len(exits))
+CHECKS.pop('cost_ratio_median', None)          # withdrawn (6 Dec): the direct jump is not available from the calm state; see impulse_per_success_*
 log('checks ' + json.dumps(CHECKS))
 # one example for the film: the fastest held transfer, with its full path
 if held:
