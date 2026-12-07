@@ -131,3 +131,5 @@ Task: flip the tree, push it to more energies and longer watches, find where the
   `run_long.sh` CONTINUES from the last chunk; to go past 10 000 s raise n_chunks. Per-chunk parting times kept (`chunk_*_ts.npz`).
 - Progress per ring: `long/E<E>/progress.jsonl` (share parted against watch time). Expected: about 55 min per ring at 600 and 200 J,
   less at 80 J, about 2 h at 2400 J: all done near 02:30 Berlin.
+
+## ENDED (7 Dec ~22:40 Berlin) by Numa. All jobs killed, all scheduled checks deleted. Read HANDOFF.md.

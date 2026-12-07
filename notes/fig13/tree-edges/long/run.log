@@ -2,3 +2,4 @@
 restarted 22:09 after the container restart killed the job; continues from saved state
 restarted 22:31
 relaunched as tracked background task 22:31
+stopped by Numa 22:32; not finished
