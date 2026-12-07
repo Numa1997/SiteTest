@@ -112,11 +112,19 @@ function resolveRange(r2Range, size) {
   return { first, last: first + length - 1, length };
 }
 
+// Media kinds keep their own type, so that a page's <video> or <img> (and a reader who opens the link) can play or show them; every
+// other file is served as plain bytes (added 7 December 2026 for the Fig. 13 films, which are MP4 files in R2).
+const MEDIA = { mp4: 'video/mp4', webm: 'video/webm', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', json: 'application/json' };
+function contentType(key) {
+  const m = /\.([a-z0-9]+)$/.exec(key.toLowerCase());
+  return (m && MEDIA[m[1]]) || 'application/octet-stream';
+}
+
 function objectHeaders(obj, length) {
   const h = new Headers();
   obj.writeHttpMetadata(h);
   h.set('etag', obj.httpEtag);
-  h.set('content-type', 'application/octet-stream');
+  h.set('content-type', contentType(obj.key));
   h.set('x-content-type-options', 'nosniff');
   h.set('accept-ranges', 'bytes');
   h.set('cache-control', 'public, max-age=31536000, immutable'); // a key is never overwritten: a new run gets a new address

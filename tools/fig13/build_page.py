@@ -7,6 +7,9 @@ four notes; this script joins them into one article with one numbering of sectio
     Part II   one cell becomes the butterfly         public/simulations/butterfly-dashboard.html (its note) + tools/fig13/butterfly_note.html
     Part III  the flower hunt                        public/simulations/flower-hunt.html         (its note)
     Part IV   catching the butterfly                 tools/fig13/catch_note_body.html            (also the body of butterfly-catch.html)
+    Part V    the parting time                       tools/fig13/organiser/part5.html            (written with its final numbers, sections
+                                                     40 to 53 and equations 70 to 87, so it is not shifted; its two figures are the
+                                                     SVGs of tools/fig13/organiser/part5_figures.py, put in at @FIG_WATCH@ and @FIG_WIDTH@)
 
 In each part after the first, \\tag{n}, references "(n)" to that part's own equations, "section n" and "Example n.m" are shifted; links
 to the other Fig. 13 pages become links to their place on this page; ids are checked to be unique. In butterfly_note.html a reference
@@ -53,6 +56,8 @@ def build():
     Bn = read('tools/fig13/butterfly_note.html')
     H = article(read('public/simulations/flower-hunt.html'))
     C = article(read('tools/fig13/catch_note_body.html'))
+    V = read('tools/fig13/organiser/part5.html').replace('@FIG_WATCH@', read('tools/fig13/organiser/fig-watch.svg')).replace('@FIG_WIDTH@', read('tools/fig13/organiser/fig-width.svg'))
+    V_lead = re.search(r'<h3 class="ppart-title">.*?</h3>\s*<p>(.*?)</p>', V, flags=re.S).group(1)
     dsec = sections(D)
     for i, key in enumerate(('d-plane', 'd-waves', 'd-turn', 'd-needs')):          # the dashboard's note has no ids and plain numbers
         dsec[i] = dsec[i].replace('<section class="psec">', '<section class="psec" id="%s">' % key, 1)
@@ -62,6 +67,7 @@ def build():
         ('II', 'One cell becomes the butterfly', 'One strike of the sheet draws a butterfly. This part looks at that one pendulum: the wall its tip moves in, the two waves that are its height and its sideways position, how turning the paper makes a wave into the butterfly, and what the machine does in numbers. The dashboard above (<a href="#butterfly">The butterfly</a>) shows it; the film "built by hand" draws it with a ruler.', dsec + sections(Bn), None),
         ('III', 'The flower hunt: which strikes close', abstract(H), sections(H), None),
         ('IV', 'Catching the butterfly with a motor', abstract(C), sections(C), None),
+        ('V', 'The parting time: a fractal in time', V_lead, sections(V), None),
     ]
     out_secs, toc, n_sec, n_eq = [], [], 0, 0
     for key, title, lead, secs, _ in parts:
@@ -70,6 +76,10 @@ def build():
         # the dashboard's four sections and the butterfly section number their equations separately: shift each source by what came before
         groups = [secs] if key != 'II' else [secs[:4], secs[4:]]
         sec_off = n_sec if key != 'I' else 0
+        if key == 'V':                                  # already numbered: check that it starts where Part IV ends, shift nothing
+            tags = sorted({int(t) for s in secs for t in re.findall(r'\\tag\{(\d+)\}', s)})
+            assert tags[0] == n_eq + 1, (tags[0], n_eq)
+            blocks = [shift(s, 0, 0, set()) for s in secs]; n_eq += len(tags); groups = []
         for g in groups:
             tags = {int(t) for s in g for t in re.findall(r'\\tag\{(\d+)\}', s)}
             for s in g:
@@ -88,7 +98,9 @@ def build():
     head_I = I[:I.index('<div class="paper__grid">')]
     head_I = head_I.replace('Everywhere else a hard strike makes gravity a small correction, and the tip draws a ring or a rosette.</div>',
                             'Everywhere else a hard strike makes gravity a small correction, and the tip draws a ring or a rosette. The note has four parts: the sheet and the eye; the one strike that draws a butterfly; the hunt for the strikes whose drawings close; and the motor that takes a chaotic pendulum, sets it on the butterfly and lets go.</div>')
-    assert 'four parts' in head_I
+    head_I = head_I.replace('The note has four parts: the sheet and the eye; the one strike that draws a butterfly; the hunt for the strikes whose drawings close; and the motor that takes a chaotic pendulum, sets it on the butterfly and lets go.',
+                            'The note has five parts: the sheet and the eye; the one strike that draws a butterfly; the hunt for the strikes whose drawings close; the motor that takes a chaotic pendulum, sets it on the butterfly and lets go; and the parting time, how long twins take to part, timed for millions of strikes and watched for up to 958 s, which shows calm islands with fractal edges, the place of the strikes among all motions, a ruler (the Jacobi metric) that explains why calm motions stay calm, and chaos that survives at high energy only on four thinning trunks.')
+    assert 'five parts' in head_I
     art = (head_I + '<div class="paper__grid">\n                <nav class="paper__toc" aria-label="Contents">\n                    <p>Contents</p>\n                    <ol>\n'
            + '\n'.join(toc) + '\n                    </ol>\n                </nav>\n                <div class="paper__body">\n\n' + body + '                </div>\n            </div>\n        ')
     ids = re.findall(r'\sid="([^"]+)"', art); dup = {i for i in ids if ids.count(i) > 1}

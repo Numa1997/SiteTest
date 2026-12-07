@@ -164,9 +164,10 @@ MORE = [['dive.html', 'from a kick to a butterfly', 1080, 1920], ['together.html
 EYE = ['eye.html', 'why the map is an eye', 1080, 1920]
 AXES = ['axes.html', 'spin and fold in a real pendulum', 1080, 1920]
 DERIVE = ['derive.html', 'the eye, derived step by step', 1080, 1920]
+WATCHWALL = ['watch-wall.html', 'one kick, one map, one book', 1080, 1920]   # 7 December 2026: film 14, played from its MP4 in R2 (not live); the page is hand-written
 RULER = ['ruler.html', 'a ruler for the pendulum', 1080, 1920]   # 8 December 2026: the ellipse, the dome, the islands and the Jacobi metric, one story   # 27 November 2026: the chaos map built strike by strike, then straightened   # the other Fig. 13 films (publish_films.py), all drawn live
 # the films panel of the Fig. 13 page (20 November 2026): every film, the six pictures also in their wide layout
-GALLERY = ALL + [MORE[0], MORE[1], ['together.html?scene=wide', 'one motion, six pictures (wide)', 1920, 1080]] + MORE[2:] + [EYE, AXES, DERIVE, RULER]
+GALLERY = ALL + [MORE[0], MORE[1], ['together.html?scene=wide', 'one motion, six pictures (wide)', 1920, 1080]] + MORE[2:] + [EYE, AXES, DERIVE, RULER, WATCHWALL]
 PAGES = {   # file: (title, parts)
     'film.html': ('For رِيمْ: the whole film, live', ALL + MORE),
     'reem.html': ('For رِيمْ', ALL + MORE),
