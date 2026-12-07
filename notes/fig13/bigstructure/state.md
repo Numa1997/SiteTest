@@ -277,6 +277,15 @@ Research workflow `fig13-topology-research` (run wf_474b6fd8-816) is running: me
   `media/fig13-films/` on branch fig13-fractal-time (147 MB, README, SHA256SUMS; commit 5ca8f45) and sent in chat. Not on phyeinusul.com
   (that needs main). R2 gap found: the r1 turntable key answers 404 at phyeinusul.com/r2/ although R2 reports it stored; to look into.
 
+- 8 Dec 00:40 Berlin: Numa: "fucking do it then", then "i dont wanna see anything before the video. god forbids your video has any errors or
+  lacking in any way". MAIN TASK = one combined film of ellipse + dome + islands, understandable, algebra computed, Jacobi worked through.
+  Built `tools/fig13/gift/ruler.html` "A ruler for the pendulum" (40 scenes, 543 s; as-built storyboard `islands-film/STORYBOARD-2-as-built.md`).
+  Data script v3/v4 additions: bent paths on the ruler (real path shortest of 380 bends, t = 1.0–1.2 s), fans of nine neighbours (step 0.02 rad,
+  ribbon 0.23 rad), the swing's portrait (blue |J| ≤ 1.03 in 60 s, 78° per beat; pink ×1098 in 8 s). Kaggle `fig-13-islands-film-data` v4 37/37,
+  identical to local; stored `runs/r2/islands-film-data-v4.json`. Page: 57 checks pass, readouts and canvas algebra measured (no overflow),
+  stills of all 40 scenes looked at. Render `fig-13-films-ruler` v1 submitted (16 290 frames, about 55 min). NEXT: download, checks, contact
+  sheets of all 40 stills, fix anything, store in R2, send the MP4 to Numa. Old ellipse/dome page fixes stay; islands-combined.html marked rejected.
+
 ## Running
 - w1 trunk edge (`fig-13-trunk-edge` v1): NOT RUNNING. 15:38 UTC check: session status {}, log empty, GPU time_reserved 0 s (quota 39 740 of
   108 000 s used, refresh 12 Dec), so it never started. Not resubmitted: asked Numa (GPU hours). No further timed check scheduled.

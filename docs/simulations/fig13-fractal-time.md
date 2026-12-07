@@ -61,3 +61,8 @@ parting time t*.
 - Task C (7 December 2026): `kaggle_sweep.py` has the curves `cdiag48` (mu = lam, 1/4 to 4) and `canti48` (mu = s, lam = 1/s); `cdiag48` runs as
   Kaggle `numakoudsie/fig-13-curve`. `paint_sweep_frames.py` repaints sweep kick maps on the warm scale; `gift/shapes.html` is the slider page;
   `sweep_film.py` now draws the pendulum at each shape and names both ratios; `sweep_film_job.py` runs it on Kaggle CPU.
+- `gift/ruler.html`: the film "A ruler for the pendulum" (40 scenes, 543 s), the rework after Numa rejected `islands-combined.html`. One step per
+  scene: the machine, V, T and p computed on a frozen pose with its numbers; the momentum ellipse; round momenta and the dome; the strobe and
+  its islands; the map of poses; one real step's action p·dθ shown equal to weight × plain length, which defines the ruler
+  ds² = 2(40 − V) dθᵀM dθ (drawn as small ellipses over the map); the real path measured against 380 bent copies; neighbours, curvature, and
+  the swing's portrait. Reads `islands_combined.json` of `kaggle_islands_film_data.py` run v4 (adds the bent paths, the fans, the swing).
