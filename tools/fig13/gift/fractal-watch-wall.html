@@ -218,6 +218,7 @@ function checks() {
     const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
     for (const nm of ['W', 'S', 'F']) for (const c of FR[nm].contentWindow.FILM.checks()) out.push({ name: `[${nm}] ${c.name}`, pass: c.pass, value: c.value });
     add('the full tails have landed: every black kick of the map watched 958 s', fullWatch() || DRAFT, fullWatch() ? 'yes' : DRAFT ? 'NO (draft render: frames stamped DRAFT)' : 'no: run f-eye1, f-eye2 not merged yet');
+    add('the full tails of the rings have landed: every black start of the wall watched 958 s', DRAFT || !!(CD.merge && CD.merge.rings200), CD.merge && CD.merge.rings200 ? 'yes' : DRAFT ? 'NO (draft)' : 'no: run f-r200 not merged yet');
     add('fitted slope of the wild kick near the audit value 0.83 per second (a4_gaps.py)', Math.abs(FIT.slope - 0.83) < 0.08, `${FIT.slope.toFixed(3)} per second from ${FIT.n} bins`);
     add('calm kick: gap grew less than 20 times in 958 s', CALM.gmax / 1e-4 < 20, (CALM.gmax / 1e-4).toFixed(1));
     add('leaf numbers: whole-leaf share = the strobe film’s stored share', Math.abs(CD.parted_whole - ev('S', 'D.leaf.parted')) < 1e-9, `${CD.parted_whole} vs ${ev('S', 'D.leaf.parted')}`);

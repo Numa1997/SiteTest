@@ -18,10 +18,9 @@ def take(index, folder, strip='', only=None):
         if strip and not f.startswith(strip): continue
         if only and f not in only: continue
         remote.append(dict(rel=G + folder + f[len(strip):], url='https://phyeinusul.com/r2/' + e['key'], sha256=e['sha256']))
-take('film-watch.json', 'watch/')
-take('film-strobe.json', 'strobe/', 'assets/')
-take('film-wall.json', 'wall/', 'assets/')
-take('film-combined-data.json', 'combined/')
+DATA = os.environ.get('FIG13_FILM_DATA', 'film-data-full-eye.json')   # the films' data rebuilt from the full tails (film_data_refresh.py)
+for folder in ('watch/', 'strobe/', 'wall/', 'combined/'): take(DATA, folder, folder)
+take(DATA, 'wall/', 'strobe/', only={'strobe/eye.webp', 'strobe/leaf.png'})   # the wall film reads the same eye and leaf pictures
 files.update(__page__=pages[0] + ('?draft=1&' if draft else ''), __name__='fig13-one-kick-one-map-one-book' + ('-draft' if draft else ''),
              __stills__=[int(x) for x in stills.split(',')], __remote__=remote)
 blob = base64.b64encode(zlib.compress(json.dumps(files).encode(), 9)).decode()
