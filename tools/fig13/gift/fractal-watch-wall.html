@@ -96,7 +96,7 @@ const SC = [
  ['centre', 10, 'S', 'centre', 0, 'WHERE KICKS LIVE', 'Kicks lie on the middle line', 'A kick starts with both rods straight down: a flash moment, lower angle zero. That is the vertical middle line.'],
  // Part IV: the wall (The wall and the floor, with its missing steps)
  ['still', 9, 'F', 'half', 0, 'THE STILL LINE', 'Where the upper rod waits', 'On the blue line the kick spins the lower rod, yet leaves the upper one at rest. Right of it the upper rod swings left.',
-   () => `on the blue line ω₁ = 0:  p₁/3 − p₂/2 = 0,  so  p₂ = (2/3) p₁`],
+   () => `blue line: ω₁ = 0  ⇔  p₁/3 = p₂/2  ⇔  p₂ = (2/3) p₁`],
  ['halves', 9, 'F', 'half', 'end', 'TWO HALVES', 'A mirror, nearly', 'The left half is the right half spun backwards. Only the twin is not mirrored, so we keep one half.',
    () => `p → −p: same verdict on ${(100 * ev('F', 'D.mirror.same_verdict')).toFixed(2)} % of kicks\nthe twin is not mirrored: +0.0001 rad, not −0.0001`],
  ['rings', 9, 'F', 'rings', 0, 'ONE ENERGY, ONE RING', 'Kicks of equal energy', 'Energy grows with the square of each spin, so the kicks of 30, 60 or 91 J lie on one ellipse each.'],
