@@ -67,3 +67,18 @@ Nothing new. No runs launched, nothing on `main` or the site from this session.
 - Inference to test: gravity turns that separatrix into a chaotic layer of width ~ eps (Melnikov, frequency ratio fixed because every
   rate scales as sqrt E). So: trunks stay at 60/120/240/300 deg for all E, thinning like 1/E; share ~ c/E, no floor, no end.
 - Fair comparison across E needs a watch in turns (rate ~ sqrt E), and a gap threshold made relative (p ~ sqrt E).
+
+## Scaled rings 1200 / 2400 / 4800 J (done 7 Dec ~17:30; `data/s*.npz`, `data/summary.json`, `tools/fig13/tree_edges/analyze.py`)
+Step 2h*sqrt(600/E), watch = same turns as 958 s at 600 J (678 / 479 / 339 s), momentum gap / sqrt(E/600). 2048 starts each, ~190 s each.
+| E (J) | parted | share | E x share (J) | Poisson 1 sigma | core trunk at 60 deg |
+| 600 | 90 | 4.39 % | 26.4 | 2.8 | 56.25-61.52 |
+| 1200 | 45 | 2.20 % | 26.4 | 3.9 | 59.24-60.64 |
+| 2400 | 27 | 1.32 % | 31.6 | 6.1 | 59.59-60.47 |
+| 4800 | 14 | 0.68 % | 32.8 | 8.8 | 59.94-60.47 (+61.0) |
+- Fit share ~ E^b: b = -0.88 (count-weighted -0.89). E x share constant within 1 sigma: consistent with 1/E (inference: separatrix layer ~ eps).
+- Floor fit predicts 3.62 % at 4800 J (74 starts); measured 14. Floor rejected. (Caveat: gap and watch scaled beyond 600 J, not r1's.)
+- Every parted start is near a trunk OR in an exact mirror pair (phi, phi+180): 84.9/264.9 (1200), 83.1/263.1 and 114.8/294.8 (2400),
+  306.2 (600). Off-trunk fingers: inference = resonance layers inside the regular region. Not yet examined.
+- Share vs watch fraction 0.5 -> 1.0: 3.76->4.39 %, 1.86->2.20 %, 1.03->1.32 %, 0.59->0.68 %: still rising at every E.
+- Step: drift at scaled 2h reaches 1.5 % (max), median 0.1 %. Half step at 4800 J: drift max 0.048 %; parted 13 vs 14, 11 in common,
+  3 starts change verdict (edge of trunk). Final numbers need the half step.
