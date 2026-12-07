@@ -50,3 +50,20 @@ Nothing new. No runs launched, nothing on `main` or the site from this session.
 
 ## Files and commits of this session
 - `notes/fig13/tree-edges/state.md` (this file).
+
+## 600 J check against r1 (done 7 Dec, ~17:10)
+- CPU ring 600 J, 2048 starts, every start to 3000 units (958 s), step 2h: 184 s on 4 cores. `data/r600_full.npz`, `data/r600_full.json`.
+- Parted (gap 0.1): 90 of 2048 = 4.39 %. r1 (neighbour tail): 88. Both 87; t* identical (<1 ms) for 85, 2 differ (max 4.7 s);
+  1 only r1; 3 only mine (t* 684, 723, 794 s: late, beyond r1's 95.8 s pass A).
+- Energy drift by 958 s at step 2h: median 8.0e-4, max 1.32 % -> step must shrink for long/high-E watches.
+- EVERY parted start lies within ~5 deg of phi = 60, 120, 240, 300 deg (56.2-61.6, 117.1-121.6 ...).
+
+## Physics frame (Numa asked for dimensional analysis first)
+- One dimensionless number: eps = (gravity energy scale)/(kick energy) ~ 39.2 J / E (39.2 J = 2(U1+U2), both rods up). 600 J: 0.065.
+- eps -> 0: gravity-free double rod. Energy depends only on q1-q2, so L = p1 + p2 is conserved: 2 dof, 2 integrals, integrable.
+- Free rod at fixed L: effective potential for the elbow angle = L^2 / (2 I(psi)), I(psi) = 5/3 + cos psi (straight 8/3, folded 2/3).
+  Start straight (psi = 0). Folds through iff E > 3L^2/4. On the ring L = 4X/sqrt3, E = X^2 + Y^2 -> iff |cos phi| < 1/2: phi = 60 deg
+  exactly is the free rod's separatrix (agrees with the skill double-pendulum-momentum-map, "fold^2 > 3 spin^2").
+- Inference to test: gravity turns that separatrix into a chaotic layer of width ~ eps (Melnikov, frequency ratio fixed because every
+  rate scales as sqrt E). So: trunks stay at 60/120/240/300 deg for all E, thinning like 1/E; share ~ c/E, no floor, no end.
+- Fair comparison across E needs a watch in turns (rate ~ sqrt E), and a gap threshold made relative (p ~ sqrt E).
