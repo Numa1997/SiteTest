@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/sweeps-films-cdiag48/",
+ "note": "Film of curve A (cdiag48, mu = lam from 1/4 to 4): tools/fig13/sweep_film.py with the pendulum drawn at each shape, rendered in the Claude container, 1920x1270, 60 fps, 43 s, there and back, cross-fades labelled, watch 31.9 s",
+ "total_bytes": 63080043,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-films-cdiag48/cdiag48-kick-smooth.mp4",
+   "file": "cdiag48-kick-smooth.mp4",
+   "size": 62246213,
+   "sha256": "090a99a589a211f76fc7e41a42b7a98ec7c9ac40c24c6fc244d00bffa646b521",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-films-cdiag48/cdiag48-kick-smooth.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-films-cdiag48/contact.png",
+   "file": "contact.png",
+   "size": 833830,
+   "sha256": "5b31aa6768a7bd75b2682472b1ddfbeb3dbb7026f9db9392d094718ebac522be",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-films-cdiag48/contact.png"
+  }
+ ]
+}
