@@ -79,3 +79,17 @@ coverage number before the minute ends; "spin/fold" axes at every pose; "the low
 
 One start per kick (one source of truth), one integrator, one data file for the whole film, written by one script, with its checks; stored in
 R2 with an index in git; every **D** above read from it.
+
+## As built (7 December 2026): `tools/fig13/gift/islands-combined.html`, "One pendulum, one ruler"
+
+Built scene for scene from this storyboard (23 scenes, 365 s). Every **D** number is now read from `islands_combined.json`
+(Kaggle `fig-13-islands-film-data` v2, 31/31 checks). Where the built film differs from the plan above:
+- Title: "One pendulum, one ruler".
+- Calm twins: largest gap over the minute 4.7 times the start (the plan's 3 came from six sampled times; corrected in VERIFICATION.md V6).
+- Dome coverage after the full minute: calm 2.8 %, wild 82.6 % (the old dome film's 69 % came from a different wild start, V4).
+- Curve test: slopes 0.944 (calm) and 0.495 (wild) with the data script's nearest-neighbour method (the old page's own method gave 0.99 / 0.53).
+- Scene 12 shows the bottom island's own pendulum: lower rod −159.8 turns in 60 s, ω₂ never positive.
+- Scene 14 (light) is a computed Snell ray through a schematic glass, labelled schematic on screen.
+- Scenes 21–22 show the swing's stiffness in real time K·(2T)² over the first 3 s (the beat), not its spectrum; the spectral share is in the
+  readout (97 % calm, 27 % wild).
+- Readouts measured in the browser on every 10th frame: widest line 967 of 996 px.

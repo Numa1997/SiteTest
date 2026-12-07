@@ -42,6 +42,8 @@ fixed dome, and what a trajectory is.
 | The breathing ellipse | `tools/fig13/gift/ellipse.html` | 49 s | why the momentum ellipse K = const wiggles: energy moves between motion and height, so it is not conserved alone | `films-crowds-ellipse.json` |
 | The fixed dome | `tools/fig13/gift/dome.html` | 78 s | momenta drawn on axes rebuilt at each instant so motion energy = X² + Y²; with Z = √V the state lies on the fixed dome X² + Y² + Z² = E | `films-fixed-dome.json` |
 | What a trajectory is (v2) | `tools/fig13/gift/trajectory.html` | 160 s, 12 scenes | the four numbers in time, motion plus height, the dome, calm vs wild: a calm kick covers 2.8 % of the dome in 60 s, a wild one 69.1 %; 23/23 checks pass | `films-what-a-trajectory-is-v2.json` (v1: `…-v1.json`, superseded) |
+| Islands in a sea (SUPERSEDED) | `tools/fig13/gift/islands.html` | 199 s | strobe, islands and sea, doughnut, Jacobi metric, curvature, swing; its errors V1–V7 are listed in `notes/fig13/collection/islands-film/VERIFICATION.md` | `films-islands.json` |
+| **One pendulum, one ruler** (7 Dec) | `tools/fig13/gift/islands-combined.html` (data from `kaggle_islands_film_data.py`) | 365 s, 23 scenes | ellipse + dome + islands combined and corrected: momenta defined, the ellipse breathes (height shrinks, folding rocks ±22.5°), the dome, two islands (forward and backward spins), the Jacobi metric derived (light, Maupertuis, geodesic, the ellipse as its unit circle), curvature, why islands hold (a steady 2.716 Hz beat, Floquet trace 0.40) | `films-combined.json` |
 | 3-D tree | `notes/fig13/bigstructure/tree_pyvista.py`, `plotly_rings.py` | 24 s turntable + interactive HTML | the flipped energy stack 0–200 J and 0–600 J, eased camera | `kaggle-r1-3d.json` |
 
 ## 5. Tools (one line each)
@@ -100,16 +102,16 @@ fixed dome, and what a trajectory is.
    - store it in R2 as `runs/r2/kaggle-z4.json`, paint it with read-back, and run `fractal_tests.py` on it;
    - update the RUNS row, `state.md`, this index and `PLOTS.md`;
    - tell Numa and the mother whether the flat slope continues. The z3 verdict may change.
-2. **Waiting for Numa's verdict on the four films.** Known defects, to fix after his verdict and then re-render on Kaggle:
+2. **Done 7 Dec:** the ellipse and dome films are superseded by "One pendulum, one ruler" (sent 7 Dec, waiting for Numa's verdict). Old defects, now moot:
    - dome, scene 1: the p₂² label overlaps the panel title;
    - ellipse, scene 3: the blue trail is hard to see.
 3. **Needs Numa's yes:**
    - the mother's trunk-edge window (960 × 540 at 100–150 J, tail to 958 s), on a notebook other than z4's;
-   - rings above 600 J;
-   - the Jacobi-metric picture.
+   - rings above 600 J: handed to the session "Fig. 13: the edges of the Christmas tree" (7 Dec, brief `notes/fig13/handoff/2026-12-07-tree-edges-prompt.md`);
+   - the Jacobi-metric picture: done (topology run and the combined film).
 4. **Shear test of the high-energy floor** (stored r1 gap checkpoints; analysis only).
 5. **Third proof leg of the CPU preview:** re-integrate about 10 stored starts. A small run, on Kaggle by Numa's rule.
-6. **Docs (for the organiser):** `python3 tools/inventory.py --check` lists 35 undescribed files under `tools/fig13/`. Nine are this
+6. **Docs: done 7 Dec for this session's newer files** (rules in `inventory.py` for the combined film, islands film, topology, control and film-data kernels; section in `docs/simulations/fig13-fractal-time.md`). Earlier note: `python3 tools/inventory.py --check` lists 35 undescribed files under `tools/fig13/`. Nine are this
    session's: `kaggle_fractal_deep.py`, `kaggle_film_launch.py`, `kaggle_film_render.py`, `gift/crowds.html`, `crowds.json`,
    `crowds_data.py`, `dome.html`, `ellipse.html`, `trajectory.html`. `inventory.py` is shared, so I left it untouched.
 
@@ -121,3 +123,14 @@ fixed dome, and what a trajectory is.
 5. **Zooming into a border:** z1 → z3 (→ z4). Show the fractal test with its controls and say plainly what is shown and what is not.
    Include "fractals can look straight" with the Cantor-strips picture.
 6. **How we know:** K = E, GPU = processor, read-backs, the controls, and the data links.
+
+## 9. Islands, control and the combined film (6–7 December 2026)
+- Topology at 40 J (`fig-13-topology` v3): 37 island and 253 sea motions on the strobe; top island A (lower rod spins forward, holds the calm
+  kick), bottom island B (lower rod spins backwards, −2.66 turns/s, phase-locked).
+- Why islands hold (measured, replaces the withdrawn "nothing pumps the swing"): the calm path is on saddles 57 % of the time and its swing is
+  pushed from −164 to +265 s⁻², but 97 % of that push comes at one beat (2.716 Hz, the lower rod's turn rate); Floquet trace over one turn
+  0.40, so neighbours stay bounded. The sea has no beat (27 % in its strongest lines).
+- Control (`fig-13-control` v3): 35 of 336 tries caught and held on island B; none without the entry kick. Withdrawn: "cheaper than a
+  direct kick" (no one-kick route exists from the calm state; counting failures a success costs 10.7). v4 (wrapped twin, energy restored per
+  landing, 2400 s hold, fair costs) run on 7 Dec.
+- Every correction and its command: `notes/fig13/collection/islands-film/VERIFICATION.md`; storyboard and as-built notes: `STORYBOARD.md`.
