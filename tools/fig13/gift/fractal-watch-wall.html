@@ -103,7 +103,8 @@ const SC = [
  ['unbend', 12, 'F', 'unbend', 0, 'ENERGY UP', 'Straighten the rings', 'Keep p₂ across and put energy up. Every point moves; every ellipse becomes one straight row.'],
  ['edge', 8, 'F', 'wall', 0, 'THE BOWL’S EDGE', 'Spinning costs energy', 'To give the lower rod the spin p₂ costs at least 1.5 p₂² joules. Below that edge no kick exists.',
    () => `cheapest kick for a given p₂: p₁ = 1.5 p₂,  E = 1.5 p₂²`, (g, u, s) => drawEdge(g, s)],
- ['clock', 10, 'W', 'wall', 5.0, 'THE CLOCK ON THE WALL', 'Every energy, one row', 'The rings computed for every energy to 200 J fill the picture. Run the clock again: the same threads first, then fringes.'],
+ ['clock', 10, 'W', 'wall', 5.0, 'THE CLOCK ON THE WALL', 'Every energy, one row', 'The rings computed for every energy to 200 J fill the picture. Run the clock again: the same threads first, then fringes.',
+   () => FR.W.contentDocument.getElementById('read').textContent.split('\n')[0] + '\nwall black: 958 s near the edges, 95.8 s deep inside'],
  ['stand', 10, 'F', 'stand', 0, 'STAND IT UP', 'A third direction', 'Add the lower rod’s angle at the flash, θ₂, across the floor. Our map stands where θ₂ is zero: a wall.'],
  ['floor', 12, 'F', 'floor', 0, 'THE LEAF', 'The 91 J row opens', 'The leaf of 91 J lies flat at that height. It meets the wall in one line: the wall’s 91 J row.'],
  ['line', 10, 'F', 'line', 0, 'NEARLY THE SAME LINE', 'Same verdict, 98 %', 'Along that line wall and leaf hold nearly the same starts, 0.04 J and 0.0008 rad apart, enough to change a few.',
@@ -218,7 +219,7 @@ function checks() {
     const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
     for (const nm of ['W', 'S', 'F']) for (const c of FR[nm].contentWindow.FILM.checks()) out.push({ name: `[${nm}] ${c.name}`, pass: c.pass, value: c.value });
     add('the full tails have landed: every black kick of the map watched 958 s', fullWatch() || DRAFT, fullWatch() ? 'yes' : DRAFT ? 'NO (draft render: frames stamped DRAFT)' : 'no: run f-eye1, f-eye2 not merged yet');
-    add('the full tails of the rings have landed: every black start of the wall watched 958 s', DRAFT || !!(CD.merge && CD.merge.rings200), CD.merge && CD.merge.rings200 ? 'yes' : DRAFT ? 'NO (draft)' : 'no: run f-r200 not merged yet');
+    add('the wall says how long its black was watched (rings not followed to 958 s everywhere: run f-r200 cancelled by Numa, 7 Dec)', SC.find(x => x[0] === 'clock')[8]().includes('95.8 s deep inside'), 'readout of scene clock');
     add('fitted slope of the wild kick near the audit value 0.83 per second (a4_gaps.py)', Math.abs(FIT.slope - 0.83) < 0.08, `${FIT.slope.toFixed(3)} per second from ${FIT.n} bins`);
     add('calm kick: gap grew less than 20 times in 958 s', CALM.gmax / 1e-4 < 20, (CALM.gmax / 1e-4).toFixed(1));
     add('leaf numbers: whole-leaf share = the strobe film’s stored share', Math.abs(CD.parted_whole - ev('S', 'D.leaf.parted')) < 1e-9, `${CD.parted_whole} vs ${ev('S', 'D.leaf.parted')}`);

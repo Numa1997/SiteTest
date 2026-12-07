@@ -87,6 +87,12 @@ Three tasks from the mother session "Fig. 13 fractal time", one at a time, each 
   from fractal-strobe.html (scene keys, leaf geometry, globals, strobe/ data) and asked it to keep them or tell me first (or keep a v1 copy).
   Before the final render: check git log of tools/fig13/gift/fractal-strobe.html for changes since 43e13e4.
 
+- 7 Dec ~22:00: Numa: CANCEL the wall run (f-r200) - not worth the GPU quota. I cannot cancel it: the session's Kaggle key lacks
+  kernelSessions.cancel (connector and REST both 403); Numa cancels it on kaggle.com. Reminder trig_011pyDedK82vSqzuYHejFWzY deleted.
+  The wall keeps run r1's rings; scene 'clock' says "wall black: 958 s near the edges, 95.8 s deep inside"; the rings gate replaced by a
+  check that this disclosure is on screen. My mistake, said to Numa: I pushed computing over the free option (relabel) without offering both.
+  FINAL render launched on Kaggle CPU: numakoudsie/fig-13-film-combined-final v1.
+
 ## Left to do
 - A: rewrite the storyboard from the audit (v2), show Numa; read a source on reversible maps (Roberts and Quispel 1992 or Lamb and Roberts 1998); build
   `tools/fig13/gift/fractal-watch-wall.html`; check; contact sheet; render on Kaggle CPU; MP4 to R2; index in `notes/fig13/runs/r2/`.
