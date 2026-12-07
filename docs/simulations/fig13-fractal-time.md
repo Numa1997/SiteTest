@@ -34,4 +34,5 @@ parting time t*.
   writes its own (corrected per the audit), draws the new scenes on an overlay canvas from stored data, and joins all checks. Until the full
   tails are merged it refuses a final render; `?draft=1` (from `kaggle_combined_launch.py ... draft`) renders stills only, stamped DRAFT.
   `kaggle_film_render.py` stops after the stills when the page sets `FILM.stillsOnly`.
-
+- `merge_full_tails.py` (Kaggle CPU) writes `eye_t_full.npy` and `rings200_tstar_full.npy`; `film_watch_data.py`, `wall_data.py` and
+  `film_strobe_data.py` read them instead of the old arrays when present, and the watch film then drops its "watched 95.8 s" label.

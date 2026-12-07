@@ -4,11 +4,15 @@
 # this energy); the eye (eye_t_3000.npy, v4 + t1, 958 s); the checked numbers of the earlier leaf film (film-sheet/assets/data.json).
 # Writes: leaf.png (1920 x 1080, 2 x 2 states per pixel averaged in linear light; unreachable pixels transparent), eye.webp (1920 x 1080,
 # same averaging), data.json. Every picture is read back and compared with the colours it was painted from.
+# Full tails (7 December 2026): if deep/eye_t_full.npy and r1/rings200_tstar_full.npy exist (tools/fig13/merge_full_tails.py), they are
+# read instead of eye_t_3000.npy and F_R1_rings200_tstar_s.npy: every start not parted is then watched the whole 958 s.
 import sys, os, json, math
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import watch_scale as WS
 SP, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
+EYEF = os.path.join(SP, 'deep/eye_t_full.npy'); FULL = os.path.exists(EYEF); EYEF = EYEF if FULL else os.path.join(SP, 'deep/eye_t_3000.npy')
+RINGF = os.path.join(SP, 'r1/rings200_tstar_full.npy'); RINGF = RINGF if os.path.exists(RINGF) else os.path.join(SP, 'r1/F_R1_rings200_tstar_s.npy')
 lin = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 srgb = lambda l: np.where(l <= 0.0031308, 12.92 * l, 1.055 * np.clip(l, 0, None) ** (1 / 2.4) - 0.055)
 def down2(rgb, ok):                                          # mean of the reachable states of each 2 x 2 block, in linear light
@@ -21,7 +25,7 @@ reach = ~np.isnan(leaf); rgb = np.round(WS.colour(np.nan_to_num(leaf, nan=-1.0),
 lrgb, N = down2(rgb, reach); alpha = np.where(N > 0, 255, 0).astype(np.uint8)
 Image.fromarray(np.dstack([lrgb, alpha]), 'RGBA').save(os.path.join(OUT, 'leaf.png'), optimize=True)
 back = np.asarray(Image.open(os.path.join(OUT, 'leaf.png')).convert('RGBA')); ok_leaf = bool((back[..., :3][alpha > 0] == lrgb[alpha > 0]).all() and (back[..., 3] == alpha).all())
-eye = np.load(os.path.join(SP, 'deep/eye_t_3000.npy')); WE = 958.315
+eye = np.load(EYEF); WE = 958.315
 ergb, _ = down2(np.round(WS.colour(eye, WE)).astype(np.uint8), np.ones(eye.shape, bool))
 Image.fromarray(ergb, 'RGB').save(os.path.join(OUT, 'eye.webp'), lossless=True, quality=100, method=4)
 back = np.asarray(Image.open(os.path.join(OUT, 'eye.webp')).convert('RGB')); ok_eye = bool((back == ergb).all())

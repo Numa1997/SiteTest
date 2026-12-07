@@ -7,10 +7,14 @@
 # the wall (run r1, as wall_data.py: rows every 0.2 J from 200 J down to 0, 1024 columns of p2), the floor (the leaf at 91.06 J, run s1,
 # 319 s; every 4th state of 3840 x 2160 -> 960 x 540). Also: the two example kicks at exact eye pixel centres, with their stored t*,
 # and the share lit at each watch, counted on the full stored arrays and on the subsampled ones the film shows.
+# Full tails (7 December 2026): if deep/eye_t_full.npy and r1/rings200_tstar_full.npy exist (tools/fig13/merge_full_tails.py), they are
+# read instead of eye_t_3000.npy and F_R1_rings200_tstar_s.npy: every start not parted is then watched the whole 958 s.
 import sys, os, json, math, shutil
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import watch_scale as WS
 SP, WD, OUT = sys.argv[1:4]; os.makedirs(OUT, exist_ok=True)
+EYEF = os.path.join(SP, 'deep/eye_t_full.npy'); FULL = os.path.exists(EYEF); EYEF = EYEF if FULL else os.path.join(SP, 'deep/eye_t_3000.npy')
+RINGF = os.path.join(SP, 'r1/rings200_tstar_full.npy'); RINGF = RINGF if os.path.exists(RINGF) else os.path.join(SP, 'r1/F_R1_rings200_tstar_s.npy')
 A, B, C = 4 / 3, 1 / 3, 0.5; WEYE = 958.315; WLEAF = 319.43833333333333
 K = lambda p1, p2: (6 / 7) * p1 ** 2 - (18 / 7) * p1 * p2 + (24 / 7) * p2 ** 2
 WATCHES = [0.3, 1, 3, 10, 20, 31.9438, 95.8315, 319.438, 958.315]
@@ -24,11 +28,11 @@ def save(name, t, watch):
     return dict(t=name + '_t.bin', rgb=name + '_rgb.bin', h=int(t.shape[0]), w=int(t.shape[1]), watch_s=watch, readback=ok,
                 starts=int((~np.isnan(t)).sum()), lit={f'{T:g}': share(t, T) for T in WATCHES if T <= watch * 1.0001})
 # ---------------------------------------------------------------- the eye
-eye = np.load(os.path.join(SP, 'deep/eye_t_3000.npy')); H0, W0 = eye.shape
+eye = np.load(EYEF); H0, W0 = eye.shape
 D['eye'] = save('eye', eye[2::4, 2::4], WEYE); D['eye'].update(p1=[-14.4, 14.4], p2=[-8.1, 8.1], full_lit={f'{T:g}': share(eye, T) for T in WATCHES}, full_starts=int(eye.size),
-    note='kicks far from any border were followed to 300 units (95.8 s) only; those near a border (within 8 px of a parted kick) to 3000 units (958 s)')
+    full_watch=FULL, note=('every kick not parted was watched 3000 units (958 s): runs v4 + t1 + f-eye1 + f-eye2' if FULL else 'kicks far from any border were followed to 300 units (95.8 s) only; those near a border (within 8 px of a parted kick) to 3000 units (958 s)'))
 # ---------------------------------------------------------------- the wall (same construction as wall_data.py)
-t = np.load(os.path.join(SP, 'r1/F_R1_rings200_tstar_s.npy')); Er = np.load(os.path.join(SP, 'r1/F_R1_rings200_E.npy')); ph = np.load(os.path.join(SP, 'r1/F_R1_rings200_phi.npy'))
+t = np.load(RINGF); Er = np.load(os.path.join(SP, 'r1/F_R1_rings200_E.npy')); ph = np.load(os.path.join(SP, 'r1/F_R1_rings200_phi.npy'))
 NC, EMAX = 1024, 200.0; PM = math.sqrt(2 * EMAX / 3); p2c = -PM + (np.arange(NC) + .5) / NC * 2 * PM
 rows = list(range(len(Er) - 1, -1, -2)); wall = np.full((len(rows), NC), np.nan)
 def p_of(E, phi):

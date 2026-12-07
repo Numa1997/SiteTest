@@ -11,18 +11,22 @@
 # 91.06 J (leaf/sheet_E91_4k_t.npy, run s1, 319 s). Writes: wall.png (1024 x 1001, p2 in [-P, P] across, E 200 -> 0 J down, transparent
 # where no kick exists), points.bin (morph: p1, p2, E as float32 and colour as uint8 for every 4th kick of the eye's omega1 < 0 half),
 # data.json (the checks and every number the film states), relation.png (the still figure).
+# Full tails (7 December 2026): if deep/eye_t_full.npy and r1/rings200_tstar_full.npy exist (tools/fig13/merge_full_tails.py), they are
+# read instead of eye_t_3000.npy and F_R1_rings200_tstar_s.npy: every start not parted is then watched the whole 958 s.
 import sys, os, json, math
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import watch_scale as WS
 SP, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
+EYEF = os.path.join(SP, 'deep/eye_t_full.npy'); FULL = os.path.exists(EYEF); EYEF = EYEF if FULL else os.path.join(SP, 'deep/eye_t_3000.npy')
+RINGF = os.path.join(SP, 'r1/rings200_tstar_full.npy'); RINGF = RINGF if os.path.exists(RINGF) else os.path.join(SP, 'r1/F_R1_rings200_tstar_s.npy')
 A, B, C = 4 / 3, 1 / 3, 0.5; WSEC = 958.315; WLEAF = 319.43833333333333
 K = lambda p1, p2: (6 / 7) * p1 ** 2 - (18 / 7) * p1 * p2 + (24 / 7) * p2 ** 2
 def p_of(E, phi):                                            # spin/fold angle -> momenta: X = sqrt(E) cos phi, Y = sqrt(E) sin phi
     X, Y = np.sqrt(E) * np.cos(phi), np.sqrt(E) * np.sin(phi); return (11 * X - math.sqrt(7) * Y) / (4 * math.sqrt(3)), (5 * X + math.sqrt(7) * Y) / (4 * math.sqrt(3))
 D = {}
 # ---------------------------------------------------------------- the wall from run r1
-t = np.load(os.path.join(SP, 'r1/F_R1_rings200_tstar_s.npy')); Er = np.load(os.path.join(SP, 'r1/F_R1_rings200_E.npy')); ph = np.load(os.path.join(SP, 'r1/F_R1_rings200_phi.npy'))
+t = np.load(RINGF); Er = np.load(os.path.join(SP, 'r1/F_R1_rings200_E.npy')); ph = np.load(os.path.join(SP, 'r1/F_R1_rings200_phi.npy'))
 NC, EMAX = 1024, 200.0; PM = math.sqrt(2 * EMAX / 3); p2c = -PM + (np.arange(NC) + .5) / NC * 2 * PM
 rows = list(range(len(Er) - 1, -1, -2)); wall_t = np.full((len(rows), NC), np.nan)
 def branch_row(k):                                           # ring k: omega1 < 0 kicks, sorted by p2
@@ -48,7 +52,7 @@ for k in (int(np.argmin(np.abs(Er - EL))) - 1, int(np.argmin(np.abs(Er - EL))), 
     res[f'{Er[k]:.1f}'] = dict(points=int(ok.sum()), same_verdict=float((a == b).mean()), median_ratio_parting=float(np.exp(np.median(lr))) if both.any() else None)
 D['leaf_vs_wall'] = dict(leaf_E=EL, watch_s=WLEAF, rings=res, note='verdict = parted within 319 s; rings are 0.1 J apart, so none is exactly at 91.06 J')
 # ---------------------------------------------------------------- check 2: the eye's omega1 > 0 half is the mirror of its omega1 < 0 half
-eye = np.load(os.path.join(SP, 'deep/eye_t_3000.npy')); mir = eye[::-1, ::-1]
+eye = np.load(EYEF); mir = eye[::-1, ::-1]
 D['mirror'] = dict(identical=float((eye == mir).mean()), same_verdict=float(((eye > 0) == (mir > 0)).mean()))
 # ---------------------------------------------------------------- check 3: the eye on the wall: kicks of the eye, mapped to (p2, E), against the wall picture
 s = 4; Hh, Ww = eye.shape; jj, ii = np.mgrid[s // 2:Hh:s, s // 2:Ww:s]; P1 = -14.4 + (ii + .5) / Ww * 28.8; P2 = 8.1 - (jj + .5) / Hh * 16.2; TT = eye[jj, ii]

@@ -290,7 +290,7 @@ function renderFrame(f) {
         if (k === 16) scaleBar(g, 780, T_HI, mapA);
         if (k === 8) { for (const [M, t0, txt] of [[wild, 0.2, `parted at ${ts.toFixed(2)} s`], [calm, 0.9, 'not parted in 958 s']]) { const q = eyeXY(M.p1, M.p2), a = ramp('every', f, t0, 0.5);
             g.save(); g.globalAlpha = a; g.fillStyle = M === wild ? lutCol(ts) : '#000'; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fill(); g.stroke(); g.restore(); ring(g, q[0], q[1], (sec('every', f) - t0) / 1.2, 10); label(g, txt, q[0] + 18, q[1] - 16, INK, 21, 'left', a * (1 - ramp('every', f, 6.6, 0.8))); } }
-        if (k === 12) label(g, 'black far from any border: watched 95.8 s', EYEB.x + 8, EYEB.y + EYEB.h - 14, MUTED, 18, 'left', ramp('fringe', f, 9.0, 0.8));
+        if (k === 12 && !D.eye.full_watch) label(g, 'black far from any border: watched 95.8 s', EYEB.x + 8, EYEB.y + EYEB.h - 14, MUTED, 18, 'left', ramp('fringe', f, 9.0, 0.8));
     }
     // ---------------- scene 14: the map bends into the wall; the hand runs again
     if (k === 13) {
