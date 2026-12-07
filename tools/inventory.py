@@ -114,6 +114,7 @@ RULES = [
     (r'docs/.+\.md', lambda m: 'Documentation: ' + heading(m.group(0)) + '.', None),
     (r'\.gitignore', 'Files git leaves out: Python caches, node_modules, build output.', 'docs/files.md'),
     (r'\.nojekyll', 'Empty on purpose: tells the GitHub Pages backup to publish the files as they are, without Jekyll (Jekyll failed on template-like text in notes from 25 November 2026).', 'docs/usul.md'),
+    (r'notes/security/00-state\.md', 'State of the session that guarded the site and its Cloudflare bill (7 December 2026): what is billable, the flood limit on /r2/ and /rel/, what is left for the dashboard.', 'docs/security.md'),
     (r'notes/home/scenes-fix-(state|handoff)\.md', lambda m: {'state': 'State of the session that fixed the home page scenes (23 November 2026): rules, decisions, progress.', 'handoff': "The user's handoff for fixing the home page scenes: what was added, what was wrong, the steps."}[m.group(1)], 'docs/scripts/bg-scenes.md'),
     (r'notes/home/scenes/(before|after)/counts\.json', lambda m: 'Forest counts (trees, grown, clouds) read from the home page over 60 s at three widths, ' + m.group(1) + ' the fix of 23 November 2026.', 'docs/scripts/bg-scenes.md'),
     (r'notes/home/scenes/(cost)\.cjs', 'Measures what one frame of a scene costs to draw (mean and worst milliseconds inside its draw()), on the live site or a local build.', 'docs/scripts/bg-scenes.md'),

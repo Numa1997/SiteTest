@@ -2992,5 +2992,7 @@
  "the method failed": "أخفقت الطريقة",
  "the page’s RK4 (h = 1/600 s) from θ₁, θ₂ and the frame’s stored m₂, l₂, ω₁, ω₂": "RK4 الصفحة (h = 1/600 ث) من θ₁ وθ₂ وقيم m₂ وl₂ وω₁ وω₂ المخزَّنة للإطار",
  "the page’s RK4 now: ": "RK4 الصفحة الآن: ",
- "the same step": "الخطوة نفسها"
+ "the same step": "الخطوة نفسها",
+ "A hundred double pendulums hang still and each is kicked differently; the tip of each draws its own curve, a tidy rosette where the motion is regular, a tangle where it is chaotic, laid over the chaos map of momentum space, whose glow is an eye: a calm pupil, a chaotic iris and two lashes, all drawn by energy. Follow one kick to the butterfly, a closed orbit found by Newton’s method; build it by hand from its two waveforms; and watch a motor at the top pin catch a chaotic pendulum, set it on the butterfly and let go, computed live.": "مئة نوّاس مزدوج معلّقة ساكنة، يُضرَب كلٌّ منها ضربة مختلفة؛ فيرسم طرف كلّ واحد منها منحناه الخاصّ، وردة منتظمة حيث الحركة منتظمة، وخيوطًا متشابكة حيث الحركة فوضوية، فوق خريطة الفوضى في فضاء الزخم، التي يبدو توهّجها عينًا: بؤبؤ هادئ، وقزحية فوضوية، ورمشان، وكلّها ترسمها الطاقة. تتبَّع ضربة واحدة حتى الفراشة، وهي مدار مغلق وُجد بطريقة نيوتن؛ وابنِها بيدك من موجتَيها؛ وشاهد محرّكًا عند المفصل العلوي يلتقط نوّاسًا فوضويًّا، فيضعه على الفراشة ثم يتركه، والحساب يجري حيًّا.",
+ ", {n} shown here": "، المعروض هنا: {n}"
 }
