@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Crowds, One Energy</title>
+<!-- Fig. 13 film "Two crowds at one energy" (5 December 2026, big-space plots session). Built from the skill explainer-film's template
+     (1080 x 1920, 30 frames a second). Data: crowds.json, written by crowds_data.py from the CPU ring preview (R2 index
+     notes/fig13/bigstructure/rings-preview-r2-index.json). The page integrates all 480 pendulums itself (same equations and step as the
+     Fig. 13 kernels) before the first frame, stores them by time, and proves its numbers in FILM.checks(). -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">Two crowds at one energy</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+</div>
+<script>
+'use strict';
+// ====================================================================== KEEP: helpers
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', MUTED = '#b9a59b', ACC = '#e2a2aa', DARK = '#140d10', BLUE = '#8ce6ff';
+const FPS = 30, W = 1024;
+const CALM = BLUE, WILD = ACC;
+
+// ====================================================================== the scenes
+const SC = [
+    ['ring', 9, '1 · ONE ENERGY', 'Every kick of 40 J', 'Each mark on this ring is one kick of 40 J, coloured by how soon its twin parts. Black never parts.'],
+    ['two', 9, '2 · TWO SPOTS', 'One calm, one wild', 'The blue spot sits in a black island. At the pink spot a twin parts after 3.4 s.'],
+    ['one', 11, '3 · ONE PENDULUM EACH', 'Kick each spot once', 'Two real pendulums, each started hanging straight with its spot’s kick, shown at true speed.'],
+    ['crowd', 9, '4 · A CROWD EACH', '240 kicks, a hair apart', 'Back to the start. Each crowd’s energies differ by at most 0.3 J, so all 240 look like one pendulum.'],
+    ['run', 16, '5 · LET THEM GO', 'One stretches, one scatters', 'After 20 seconds the pink crowd points every way. The blue crowd has only begun to stretch along one line.'],
+    ['torus', 15, '6 · WHERE THEY ARE', 'Both angles of every pendulum', 'Each dot is one pendulum’s two angles. The blue dots stretch slowly along a thin curve; the pink dots cover the square.'],
+    ['end', 11, '7 · SAME ENERGY', 'Stretching, or scattering', 'Same machine, same energy. Inside the island the spread grows in step with time; outside it fills every angle within seconds.'],
+];
+
+// ====================================================================== KEEP: the clock
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+
+// ====================================================================== the physics (same equations as tools/fig13/kaggle_fractal_deep.py)
+let D, PA, PB, PC, U1, U2, H;                                           // data and machine
+const TMAX = 60, SUB = 20;                                              // seconds simulated; RK4 steps per stored sample (h = 1/1200 s)
+let NS, ANG, E0S, EMAX, TWIN = {};                                      // samples, angles (pendulum, sample, 2), start energies, worst drift
+function deriv(q1, q2, p1, p2, o) {
+    const d = q1 - q2, cs = Math.cos(d), sn = Math.sin(d), det = PA * PB - PC * PC * cs * cs;
+    const w1 = (PB * p1 - PC * cs * p2) / det, w2 = (PA * p2 - PC * cs * p1) / det, e = PC * w1 * w2 * sn;
+    o[0] = w1; o[1] = w2; o[2] = -e - U1 * Math.sin(q1); o[3] = e - U2 * Math.sin(q2);
+}
+const k1 = new Float64Array(4), k2 = new Float64Array(4), k3 = new Float64Array(4), k4 = new Float64Array(4);
+function rk4(y, h) {
+    deriv(y[0], y[1], y[2], y[3], k1);
+    deriv(y[0] + .5 * h * k1[0], y[1] + .5 * h * k1[1], y[2] + .5 * h * k1[2], y[3] + .5 * h * k1[3], k2);
+    deriv(y[0] + .5 * h * k2[0], y[1] + .5 * h * k2[1], y[2] + .5 * h * k2[2], y[3] + .5 * h * k2[3], k3);
+    deriv(y[0] + h * k3[0], y[1] + h * k3[1], y[2] + h * k3[2], y[3] + h * k3[3], k4);
+    for (let i = 0; i < 4; i++) y[i] += h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+}
+function energy(y) {
+    const cs = Math.cos(y[0] - y[1]), det = PA * PB - PC * PC * cs * cs;
+    return (PB * y[2] * y[2] - 2 * PC * cs * y[2] * y[3] + PA * y[3] * y[3]) / (2 * det) + U1 * (1 - Math.cos(y[0])) + U2 * (1 - Math.cos(y[1]));
+}
+function simulate() {
+    const N = D.N, all = [...D.crowds.calm.p1.map((p, i) => [p, D.crowds.calm.p2[i]]), ...D.crowds.chaos.p1.map((p, i) => [p, D.crowds.chaos.p2[i]])];
+    NS = Math.round(TMAX / (SUB * H)) + 1; ANG = new Float32Array(all.length * NS * 2); E0S = new Float64Array(all.length); EMAX = 0;
+    const y = new Float64Array(4);
+    all.forEach(([p1, p2], n) => {
+        y[0] = 0; y[1] = 0; y[2] = p1; y[3] = p2; E0S[n] = energy(y);
+        for (let s = 0; s < NS; s++) {
+            if (s) for (let k = 0; k < SUB; k++) rk4(y, H);
+            ANG[(n * NS + s) * 2] = y[0]; ANG[(n * NS + s) * 2 + 1] = y[1];
+            if (s % 60 === 0) EMAX = Math.max(EMAX, Math.abs(energy(y) - E0S[n]));
+        }
+    });
+    // the twin of each crowd's first kick, as in the Fig. 13 runs: theta1 + 1e-4 rad, gap 0.1 in (theta1, theta2, p1, p2), 300 units
+    const nmax = Math.ceil(300 * Math.sqrt(1 / 9.8) / H);
+    for (const nm of ['calm', 'chaos']) {
+        const c = D.crowds[nm], a = new Float64Array([0, 0, c.p1[0], c.p2[0]]), b = new Float64Array([1e-4, 0, c.p1[0], c.p2[0]]); let k = 0, hit = -1;
+        while (k < nmax) { rk4(a, H); rk4(b, H); k++; if ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2 + (a[3] - b[3]) ** 2 >= 0.01) { hit = k; break; } }
+        TWIN[nm] = { steps: hit, stored: c.tstar_s[0] < 0 ? -1 : Math.round(c.tstar_s[0] / H), nmax };
+    }
+}
+const wrap = a => a - 2 * Math.PI * Math.floor((a + Math.PI) / (2 * Math.PI));
+function angAt(n, t) { const s = clamp(Math.round(t / (SUB * H)), 0, NS - 1), i = (n * NS + s) * 2; return [ANG[i], ANG[i + 1]]; }
+function spread(crowd, t) {                                  // rms distance (rad) of the crowd's angles from their circular mean
+    const off = crowd === 'calm' ? 0 : D.N; let s1 = 0, c1 = 0, s2 = 0, c2 = 0; const A = [];
+    for (let i = 0; i < D.N; i++) { const a = angAt(off + i, t); A.push(a); s1 += Math.sin(a[0]); c1 += Math.cos(a[0]); s2 += Math.sin(a[1]); c2 += Math.cos(a[1]); }
+    const m1 = Math.atan2(s1, c1), m2 = Math.atan2(s2, c2); let r = 0;
+    for (const a of A) r += wrap(a[0] - m1) ** 2 + wrap(a[1] - m2) ** 2;
+    return Math.sqrt(r / D.N);
+}
+
+// ====================================================================== the state of a frame
+function tPhys(f) {                                          // the simulated time shown in this frame (s)
+    if (f < ST.one[0]) return 0;
+    if (f < ST.crowd[0]) return clamp(sec('one', f) - 1.5, 0, 9);             // true speed
+    if (f < ST.run[0]) return 0;
+    if (f < ST.torus[0]) return 20 * clamp((sec('run', f) - 1.5) / 13, 0, 1); // 20 s in 13 s: 1.54 x true speed
+    if (f < ST.end[0]) return 20 + 40 * clamp((sec('torus', f) - 1.5) / 12, 0, 1);  // 40 s in 12 s: 3.33 x
+    return 60;
+}
+function speed(f) { return f >= ST.one[0] && f < ST.crowd[0] ? 1 : f >= ST.run[0] && f < ST.torus[0] ? 20 / 13 : f >= ST.torus[0] && f < ST.end[0] ? 40 / 12 : 0; }
+const colourOf = t => { if (t < 0) return 'rgb(0,0,0)'; const u = clamp(Math.log(clamp(t, 0.3, 958) / 0.3) / Math.log(958 / 0.3), 0, 1), c = D.lut[Math.round(u * 255)]; return `rgb(${c[0]},${c[1]},${c[2]})`; };
+
+// ====================================================================== drawing
+function label(g, txt, x, y, col, size, align) {
+    size = size || 24; g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 12, W - w - 12); y = clamp(y, size + 6, W - 14);
+    g.textAlign = 'left'; g.fillStyle = 'rgba(20,13,16,.78)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y);
+}
+function softRing(g, x, y, t, col) { if (t <= 0 || t >= 1) return; g.save(); g.globalAlpha = 0.8 * (1 - t); g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 18 + 60 * ease(t), 0, 7); g.stroke(); g.restore(); }
+// the 40 J ring on the spin/fold plane: X = sqrt(E) cos(phi) across, Y = sqrt(E) sin(phi) up
+const RC = [512, 500], RR = 330;
+const ringXY = phiDeg => [RC[0] + RR * Math.cos(phiDeg * Math.PI / 180), RC[1] - RR * Math.sin(phiDeg * Math.PI / 180)];
+function drawRing(g, a) {
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a;
+    g.strokeStyle = 'rgba(245,241,234,.35)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(RC[0] - 440, RC[1]); g.lineTo(RC[0] + 440, RC[1]); g.moveTo(RC[0], RC[1] + 440); g.lineTo(RC[0], RC[1] - 440); g.stroke();
+    const n = D.ring_tstar_s.length, dphi = 2 * Math.PI / n;
+    for (let j = 0; j < n; j++) {
+        const p = D.ring_phi_deg[j] * Math.PI / 180; g.strokeStyle = colourOf(D.ring_tstar_s[j]); g.lineWidth = 46;
+        g.beginPath(); g.arc(RC[0], RC[1], RR, -(p + dphi * 0.6), -(p - dphi * 0.6), false); g.stroke();
+    }
+    g.strokeStyle = 'rgba(245,241,234,.55)'; g.lineWidth = 1.5; g.beginPath(); g.arc(RC[0], RC[1], RR + 24, 0, 7); g.stroke(); g.beginPath(); g.arc(RC[0], RC[1], RR - 24, 0, 7); g.stroke();
+    label(g, 'spin X →', RC[0] + 430, RC[1] + 40, INK, 24, 'right'); label(g, 'fold Y ↑', RC[0] + 14, RC[1] - 420, INK, 24);
+    label(g, 'kicks of 40 J:  X² + Y² = 40', RC[0], RC[1] + 6, MUTED, 22, 'center');
+    g.restore();
+}
+function legend(g, a) {                                       // the colour bar under the ring
+    if (a <= 0.01) return; g.save(); g.globalAlpha = a; const x0 = 212, x1 = 812, y = 930;
+    for (let i = 0; i < 300; i++) { const t = 0.3 * Math.pow(958 / 0.3, i / 299); g.fillStyle = colourOf(t); g.fillRect(x0 + i * 2, y, 2.5, 20); }
+    g.font = '20px "IBM Plex Mono", monospace'; g.fillStyle = INK; g.textAlign = 'center';
+    [0.3, 3, 30, 300, 958].forEach(t => g.fillText(String(t), x0 + 600 * Math.log(t / 0.3) / Math.log(958 / 0.3), y + 46));
+    g.textAlign = 'left'; g.fillText('twin parts after (s)', x0, y - 12); g.restore();
+}
+function spot(g, phiDeg, col, a, txt, dx) {
+    if (a <= 0.01) return; const [x, y] = ringXY(phiDeg); g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 30, 0, 7); g.stroke();
+    g.restore(); g.save(); g.globalAlpha = a; label(g, txt, x + dx, y + 8, col, 24, dx < 0 ? 'right' : 'left'); g.restore();
+}
+// pendulum panels: left calm, right wild; pivot at the panel centre; 1 m drawn as 104 px
+const PAN = { calm: [0, 0], chaos: [524, 0] }, PS = 104;
+function panelFrame(g, nm, a, title) {
+    const [x, y] = PAN[nm]; g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.4)'; g.lineWidth = 1.5; g.strokeRect(x + 1, y + 1, 498, 498);
+    g.restore(); g.save(); g.globalAlpha = a; label(g, title, x + 16, y + 36, nm === 'calm' ? CALM : WILD, 22); g.restore();
+}
+function rods(g, nm, th1, th2, col, lw, alpha, bob) {
+    const [x, y] = PAN[nm], px = x + 250, py = y + 250, ax = px + PS * Math.sin(th1), ay = py + PS * Math.cos(th1), bx = ax + PS * Math.sin(th2), by = ay + PS * Math.cos(th2);
+    g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(px, py); g.lineTo(ax, ay); g.lineTo(bx, by); g.stroke();
+    if (bob) { g.fillStyle = col; g.beginPath(); g.arc(bx, by, bob, 0, 7); g.fill(); }
+}
+function crowdPendulums(g, nm, t, a, nShown) {
+    if (a <= 0.01) return; const off = nm === 'calm' ? 0 : D.N, col = nm === 'calm' ? CALM : WILD; g.save();
+    for (let i = 0; i < nShown; i++) { const q = angAt(off + i, t); rods(g, nm, q[0], q[1], col, 2, 0.16 * a, 0); }
+    for (let i = 0; i < nShown; i++) { const q = angAt(off + i, t), [x, y] = PAN[nm], bx = x + 250 + PS * (Math.sin(q[0]) + Math.sin(q[1])), by = y + 250 + PS * (Math.cos(q[0]) + Math.cos(q[1])); g.globalAlpha = 0.75 * a; g.fillStyle = col; g.fillRect(bx - 2, by - 2, 4, 4); }
+    g.fillStyle = INK; g.globalAlpha = a; g.beginPath(); g.arc(PAN[nm][0] + 250, PAN[nm][1] + 250, 5, 0, 7); g.fill(); g.restore();
+}
+// angle squares under the pendulums: theta1 across, theta2 up, both from -pi to pi
+const TOR = { calm: [0, 524], chaos: [524, 524] };
+function torus(g, nm, t, a) {
+    if (a <= 0.01) return; const [x, y] = TOR[nm], off = nm === 'calm' ? 0 : D.N, col = nm === 'calm' ? CALM : WILD; g.save(); g.globalAlpha = a;
+    g.strokeStyle = 'rgba(245,241,234,.4)'; g.lineWidth = 1.5; g.strokeRect(x + 1, y + 1, 498, 498);
+    g.strokeStyle = 'rgba(245,241,234,.18)'; g.beginPath(); g.moveTo(x + 250, y + 10); g.lineTo(x + 250, y + 490); g.moveTo(x + 10, y + 250); g.lineTo(x + 490, y + 250); g.stroke();
+    g.fillStyle = col; for (let i = 0; i < D.N; i++) { const q = angAt(off + i, t), u = x + 250 + 235 * wrap(q[0]) / Math.PI, v = y + 250 - 235 * wrap(q[1]) / Math.PI; g.fillRect(u - 2.5, v - 2.5, 5, 5); }
+    g.restore(); g.save(); g.globalAlpha = a; label(g, 'θ₁ →', x + 486, y + 486, INK, 20, 'right'); label(g, 'θ₂ ↑', x + 16, y + 34, INK, 20); label(g, '±π', x + 486, y + 34, MUTED, 18, 'right'); g.restore();
+}
+
+// ====================================================================== KEEP: captions
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+
+// ====================================================================== one frame
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    const t = tPhys(f);
+    // scenes 1-2: the ring, its colour bar, the two spots; it fades as the pendulums come in
+    const ringA = ramp('ring', f, 0.2, 1.6) * (1 - ramp('one', f, 0, 1.4));
+    drawRing(g, ringA); legend(g, ringA);
+    const sA = ramp('two', f, 0.6, 1.0) * (1 - ramp('one', f, 0, 1.4));
+    spot(g, D.crowds.calm.phi_deg, CALM, sA, 'calm', -44); spot(g, D.crowds.chaos.phi_deg, WILD, sA, 'wild', 40);
+    if (f >= ST.two[0] && f < ST.one[0]) { const c = ringXY(D.crowds.calm.phi_deg), w = ringXY(D.crowds.chaos.phi_deg); softRing(g, c[0], c[1], (sec('two', f) - 0.8) / 1.6, CALM); softRing(g, w[0], w[1], (sec('two', f) - 3.2) / 1.6, WILD); }
+    // from scene 3: the two pendulum panels
+    const pA = ramp('one', f, 0.8, 1.2);
+    if (pA > 0.01) {
+        panelFrame(g, 'calm', pA, `calm · φ ${D.crowds.calm.phi_deg.toFixed(1)}°`); panelFrame(g, 'chaos', pA, `wild · φ ${D.crowds.chaos.phi_deg.toFixed(1)}°`);
+        if (f < ST.crowd[0]) {
+            g.save(); for (const nm of ['calm', 'chaos']) { const q = angAt(nm === 'calm' ? 0 : D.N, t); rods(g, nm, q[0], q[1], nm === 'calm' ? CALM : WILD, 7, pA, 13); } g.restore();
+        } else {
+            const nShown = f < ST.run[0] ? Math.max(1, Math.round(D.N * ramp('crowd', f, 0.8, 3.5))) : D.N;
+            crowdPendulums(g, 'calm', t, 1, nShown); crowdPendulums(g, 'chaos', t, 1, nShown);
+        }
+    }
+    // scene 6 on: where the angles are
+    const tA = f >= ST.torus[0] ? ramp('torus', f, 0.2, 1.3) : 0;
+    torus(g, 'calm', t, tA); torus(g, 'chaos', t, tA);
+    captions(f); readout(f, t);
+}
+function readout(f, t) {
+    let s;
+    if (f < ST.one[0]) s = `ring: 512 kicks of 40 J, each watched to 958 s\nblue spot φ ${D.crowds.calm.phi_deg.toFixed(2)}°: never parts   pink spot φ ${D.crowds.chaos.phi_deg.toFixed(2)}°: parts at ${D.crowds.chaos.stored_tstar_s.toFixed(2)} s`;
+    else if (f < ST.crowd[0]) s = `t = ${t.toFixed(2)} s   (true speed)\none pendulum each, energy 40 J`;
+    else {
+        const sp = speed(f), a = spread('calm', t), b = spread('chaos', t);
+        s = `t = ${t.toFixed(2)} s   ${sp ? `(${sp.toFixed(2)} × true speed)` : '(held)'}\nspread of the angles:  blue ${a.toFixed(3)} rad   pink ${b.toFixed(3)} rad`;
+    }
+    if ($('read').textContent !== s) $('read').textContent = s;
+}
+
+// ====================================================================== the film proves its own numbers
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
+    add('every pendulum keeps its energy over 60 s, drift below 5e-5 J, a millionth of 40 J (largest drift, J)', EMAX < 5e-5, EMAX.toExponential(2));
+    const k = [...E0S]; add('all 480 start energies within 39.85 ... 40.15 J (caption: differ by at most 0.3 J)', Math.min(...k) > 39.85 && Math.max(...k) < 40.15 && Math.max(...k) - Math.min(...k) <= 0.3, `${Math.min(...k).toFixed(4)} ... ${Math.max(...k).toFixed(4)}`);
+    add('page twin of the pink first kick parts within 3 steps of the stored kernel', TWIN.chaos.steps > 0 && Math.abs(TWIN.chaos.steps - TWIN.chaos.stored) <= 3, `page ${TWIN.chaos.steps} steps, stored ${TWIN.chaos.stored}`);
+    add('page twin of the blue first kick does not part within 300 units, as stored', TWIN.calm.steps < 0 && TWIN.calm.stored < 0, `page ${TWIN.calm.steps}, stored ${TWIN.calm.stored}, watched ${TWIN.calm.nmax} steps`);
+    add('caption 2: pink spot parts after 3.4 s (stored t*)', Math.abs(D.crowds.chaos.stored_tstar_s - 3.4) < 0.05, D.crowds.chaos.stored_tstar_s);
+    add('caption 2: blue spot in black (never parted within 958 s)', D.crowds.calm.stored_tstar_s < 0, D.crowds.calm.stored_tstar_s);
+    add('stored verdicts: no blue kick parts within 95.8 s, every pink kick does', D.crowds.calm.parted_share === 0 && D.crowds.chaos.parted_share === 1, `${D.crowds.calm.parted_share}, ${D.crowds.chaos.parted_share}`);
+    const a20 = spread('calm', 20), b20 = spread('chaos', 20), a60 = spread('calm', 60), b60 = spread('chaos', 60);
+    const even = Math.PI * Math.sqrt(2 / 3);                                   // rms spread of dots spread evenly over the square, 2.565 rad
+    add('caption 5: at 20 s the pink crowd points every way (spread at least 90 % of even, 2.31 rad); blue below 0.5 rad', b20 > 0.9 * even && a20 < 0.5, `blue ${a20.toFixed(3)}, pink ${b20.toFixed(3)} rad, even ${even.toFixed(3)}`);
+    const a40 = spread('calm', 40); add('caption 7: the blue spread grows in step with time (spread / t at 20, 40, 60 s within 25 % of each other)', Math.max(a20 / 20, a40 / 40, a60 / 60) < 1.25 * Math.min(a20 / 20, a40 / 40, a60 / 60), `${(a20 / 20).toFixed(4)}, ${(a40 / 40).toFixed(4)}, ${(a60 / 60).toFixed(4)} rad/s`);
+    add('caption 7: the pink crowd fills every angle (spread at 60 s at least 90 % of even)', b60 > 0.9 * even, `pink ${b60.toFixed(3)} rad`);
+    SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    return out;
+}
+
+// ====================================================================== KEEP: start-up
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    D = await (await fetch('crowds.json')).json();
+    PA = D.physics.A; PB = D.physics.B; PC = D.physics.C; U1 = D.physics.U1; U2 = D.physics.U2; H = D.step_s;
+    simulate();
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>

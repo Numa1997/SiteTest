@@ -1,0 +1,13 @@
+{
+ "variant": "main state float64 (browser: float32 pair) with float32 forces; twin carried as delta in float32 with cancellation-free difference forces",
+ "same_verdict": 1.0,
+ "parted": [
+  0.3965,
+  0.3965
+ ],
+ "identical_step": 0.8764186633039092,
+ "within_1pct": 1.0,
+ "within_10pct": 1.0,
+ "median_rel": 2.2082184463692187e-08,
+ "disagree_stored_tstar": []
+}

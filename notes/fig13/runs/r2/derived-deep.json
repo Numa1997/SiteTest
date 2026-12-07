@@ -1,0 +1,171 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/derived/deep/",
+ "note": "Merged and derived arrays: eye_t_3000 (v4 + t1, t* s, watch 958 s), border1-3_t (v5, 300 units), border2/3_t3000 (t2 merged), z4_t, cuts, read-back proofs, run cards",
+ "total_bytes": 200292914,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/border1_t.npy",
+   "file": "border1_t.npy",
+   "size": 33177728,
+   "sha256": "0d8441d6f1d190d1aaa67407bf786c98c58cf56b096ed3f9f99677ffb6ec7ad4",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/border1_t.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/border2_t.npy",
+   "file": "border2_t.npy",
+   "size": 33177728,
+   "sha256": "87c802a014baa2bb283f5a8c14022d235249faeb960d6ca9e0f1279b02301583",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/border2_t.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/border2_t3000.npy",
+   "file": "border2_t3000.npy",
+   "size": 8294528,
+   "sha256": "22f98d5d8cfad3aab231b4329b5b9a29a84a50a4a0718fcd32f25d0fc92249de",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/border2_t3000.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/border3_t.npy",
+   "file": "border3_t.npy",
+   "size": 33177728,
+   "sha256": "2b262f85510f916c99934aae674b797c31dad0a27b227eb1ae85dc2a7444ec67",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/border3_t.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/border3_t3000.npy",
+   "file": "border3_t3000.npy",
+   "size": 8294528,
+   "sha256": "11f375882d5f27910a7d1b525996dc78a6a372f5acaf2e9f8647acdf01c0aad4",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/border3_t3000.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/cut_summary.npy",
+   "file": "cut_summary.npy",
+   "size": 24704,
+   "sha256": "16644a8496c725161c58f9f0a927f3ce103924b3164b7e37ee2b020a939a4a59",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/cut_summary.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/eye_t_3000.npy",
+   "file": "eye_t_3000.npy",
+   "size": 33177728,
+   "sha256": "f07db6881c4d4266aa007cb648f72c508867a65a0d5d022c7fd08b1a0cd19fba",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/eye_t_3000.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/z4_t.npy",
+   "file": "z4_t.npy",
+   "size": 33177728,
+   "sha256": "fb0ad971af7902738953d4f18bc18e2a72aaf7e05fb165ebd8b31b893f55f7a2",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/z4_t.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/cut_z4_h0.25.npz",
+   "file": "cut_z4_h0.25.npz",
+   "size": 2422454,
+   "sha256": "d6e9bd90a01ff069f49e476b44b51cdffefa81d99dc410791773ad0013269502",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/cut_z4_h0.25.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/cut_z4_h0.5.npz",
+   "file": "cut_z4_h0.5.npz",
+   "size": 2422454,
+   "sha256": "6b82f41009e1ff303f74d5136d84a4824c0972e3c14cfdb16841ef487f2ef115",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/cut_z4_h0.5.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/cut_z4_h1.npz",
+   "file": "cut_z4_h1.npz",
+   "size": 2422454,
+   "sha256": "2fd285eca3e1607257c74f64142a33b971f78b198d4eaf5abc845847e1d14a61",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/cut_z4_h1.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/cut_z4_h2.npz",
+   "file": "cut_z4_h2.npz",
+   "size": 2422454,
+   "sha256": "37a00d8945c91ec1cb0c3ecc847223acc72c79b72ddf715329e00a3b11fa1583",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/cut_z4_h2.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/readback_borders.json",
+   "file": "readback_borders.json",
+   "size": 1580,
+   "sha256": "31323174bdc99624b7ff1add82b94481b49b6c5ecc33942e939f33938f7b980d",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/readback_borders.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/save_s1.json",
+   "file": "save_s1.json",
+   "size": 37869,
+   "sha256": "7149b495b58d880226d932baf1c279985ab475a0aee6dcbe1b64c4aa6affcfdc",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/save_s1.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/save_t1.json",
+   "file": "save_t1.json",
+   "size": 171100,
+   "sha256": "5b0899b41d877405580688303aade18afc934164455a2e55f118232a54b518c1",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/save_t1.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/save_t2.json",
+   "file": "save_t2.json",
+   "size": 197103,
+   "sha256": "22e17927848d9e7f5f41adfe27e3b723acd9ce1e61c251a33adeb4046577838e",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/save_t2.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/save_v3.json",
+   "file": "save_v3.json",
+   "size": 27392,
+   "sha256": "e4350d5634ec020d70c77e5f2c3609740ea976ecba63e618953f4e344eb61f6f",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/save_v3.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/save_v4.json",
+   "file": "save_v4.json",
+   "size": 30334,
+   "sha256": "35186a3c580b1f3e0cac7bb43b7761f27f3867defa9a6f1ed09afbee29bcb429",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/save_v4.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/save_v5.json",
+   "file": "save_v5.json",
+   "size": 30362,
+   "sha256": "cc492030685a142f1d0052c1e2f3c029b0373418eee19b439fa6a6d75a0fe1ce",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/save_v5.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/watch-border2.html",
+   "file": "watch-border2.html",
+   "size": 2658935,
+   "sha256": "c708b5d1bb43ffc138857efcd8e3a7ae8ca3ed8c32c874f23ef512e0b6641333",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/watch-border2.html"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/watch-border3.html",
+   "file": "watch-border3.html",
+   "size": 815428,
+   "sha256": "c74a527be4754a980e40dfa083d2739b64245c48f429d251a60b2c0e30410d4f",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/watch-border3.html"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/watch-eye.html",
+   "file": "watch-eye.html",
+   "size": 2479028,
+   "sha256": "9417459258f70ff428ea4f4e48b07c56797373fc8c064ecd544c3bd9743ab3f6",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/watch-eye.html"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/deep/watch-zoom4.html",
+   "file": "watch-zoom4.html",
+   "size": 1651567,
+   "sha256": "1762afe61587241bb624eb149c0ffb46eab4f5536a2f2074b4da074ec660cef6",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/deep/watch-zoom4.html"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "E": 600.0,
+ "nphi": 2048,
+ "h_s": 0.0004166666666666667,
+ "chunk_s": 500.0,
+ "steps_per_chunk": 1200000,
+ "thresholds": [
+  0.01,
+  0.1
+ ],
+ "twin_dtheta1": 0.0001,
+ "note": "phi_j = 2 pi j / nphi; kick X = sqrt(E) cos phi, Y = sqrt(E) sin phi; t* = ts * h_s"
+}

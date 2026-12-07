@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/film-combined-data/",
+ "note": "Combined film, scenes 34-36 (Kaggle CPU fig-13-film-combined-data v1, 7 Dec 2026, tools/fig13/film_combined_data.py on the leaf of run s1): parted share on lines at distance d from theta2 = 0, mirror verdict share, black regions of the leaf and which cross the middle line (22 of 2,414, holding 57 % of the black), outlines of the 13 crossing regions wider than 0.05 rad",
+ "total_bytes": 182608,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/film-combined-data/data.json",
+   "file": "data.json",
+   "size": 167993,
+   "sha256": "06147a318630b1eb22fd88b3e75eb65d3fef8ed116b9eed482019c7984e8ee9c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-combined-data/data.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-combined-data/log.json",
+   "file": "log.json",
+   "size": 14615,
+   "sha256": "3f9827ea6c882f986482411026df71bd4fa1c9813d0bf671c31e5331c919402e",
+   "url": "/r2/data/fig13/fractal-time/runs/film-combined-data/log.json"
+  }
+ ]
+}

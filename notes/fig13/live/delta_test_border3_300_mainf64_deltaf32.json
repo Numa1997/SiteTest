@@ -1,0 +1,50 @@
+{
+ "window": "border3_300_mainf64_deltaf32",
+ "centre": [
+  9.98546875,
+  7.6834765625
+ ],
+ "width": 0.015625,
+ "watch_s": 95.83166666666668,
+ "n": 2000,
+ "variant": "main state float64 (browser: float32 pair) with float32 forces; twin carried as delta in float32 with cancellation-free difference forces",
+ "same_verdict": 0.9965,
+ "parted": [
+  0.4955,
+  0.496
+ ],
+ "identical_step": 0.35728744939271256,
+ "within_1pct": 0.9939271255060729,
+ "within_10pct": 0.9979757085020243,
+ "median_rel": 1.009527278924395e-05,
+ "disagree": [
+  [
+   73.14749908447266,
+   -1.0
+  ],
+  [
+   95.6875,
+   -1.0
+  ],
+  [
+   -1.0,
+   95.68083333333334
+  ],
+  [
+   95.8308334350586,
+   -1.0
+  ],
+  [
+   -1.0,
+   77.26833333333335
+  ],
+  [
+   -1.0,
+   95.66250000000001
+  ],
+  [
+   93.36666870117188,
+   -1.0
+  ]
+ ]
+}

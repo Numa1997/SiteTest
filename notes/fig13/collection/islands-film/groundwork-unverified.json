@@ -1,0 +1,1095 @@
+{
+ "note": "Raw, UNVERIFIED output of workflow wf_4ecddbbd-aa7 (7 Dec 2026): 3 film audits, Jacobi derivation, mistakes ledger, 2 verifiers. Not trusted: every point is to be rechecked by hand before use.",
+ "results": [
+  {
+   "film": "tools/fig13/gift/ellipse.html, \"The breathing ellipse\" (193 lines; last changed in commit 0874f6e, where the scene-3 trail was made thicker). It has 4 scenes: 9 + 13 + 16 + 11 = 49 s at 30 fps (ellipse.html:43-49). The page integrates two pendulums with RK4 at the step stored in crowds.json, step_s = 1/1200 s = 2h with h = 0.05/120 (rings_cpu.py:28). Each starts from the first kick of its crowd in crowds.json: calm p = (-0.78850, 3.11004), wild p = (8.50036, 5.12813) kg m²/s, angles 0. The page stores a sample every 20 steps (1/60 s) up to 60 s (ellipse.html:55,71-81). Each moment it draws the momentum point and the ellipse p^T M(θ)^-1 p / 2 = E - V(θ) (ellipse.html:84-90).\n\nThe physics constants come from crowds.json \"physics\": A = 4/3, B = 1/3, C = 1/2 (kg m²), U1 = 14.7 J, U2 = 4.9 J. I checked them against the code: rings_cpu.py:26-27 takes m = 1 kg, l = 1 m, g = 9.8 m/s² (kaggle_fractal_deep.py:4,24). I also re-derived them with sympy from two uniform rods (scratch: /tmp/claude-0/s/145572802776/scratchpad/groundwork/ellipse_sym.py), which gives M = m l² [[4/3, cos(θ1-θ2)/2], [cos(θ1-θ2)/2, 1/3]] and V = m g l (4 - 3cos θ1 - cos θ2)/2.\n\nThe equations in the page (ellipse.html:56-60) match Hamilton's equations: sympy reproduces dH/dθ1 = C ω1 ω2 sin(θ1-θ2). The ellipse drawing p = √(2(E-V)) M^½ (cos s, sin s) is also correct.\n\nI reran both orbits in Python with the same equations and step (scratch: /tmp/claude-0/s/145572802776/scratchpad/groundwork/ellipse_num.py, 0.5 s CPU). Results:\n- Energy drift: calm 9.1e-6 J, wild 1.1e-6 J.\n- Start energies: calm E0 = 40.00110 J, wild E0 = 40.00646 J.\n- Start angles φ recomputed from p: 80.854° and 21.092°.\n- Largest |p|/13: 0.794 (the wild kick).\n- K(0,p), the energy the same momenta would have with the rods straight: calm 36.1 to 114.3 J, wild 0.81 to 205.7 J.\n\nAll the film's own checks would pass. But two captions are wrong or overstated (scene 2 \"shrinks\", scene 4 \"only one thing\"), and the film never defines p, φ, M, V, K(θ,p) or the link to the Jacobi metric.",
+   "scenes": [
+    {
+     "id": "1 ring (0-9 s, ellipse.html:44)",
+     "shows": "Two square momentum panels: left 'calm', right 'wild'. Axes p1 → and p2 ↑, -13 to 13 kg m²/s across 500 px (ellipse.html:100,132). In each panel: the dashed kick ellipse K(0,p) = 40 J (ellipse.html:116), the momentum point at t = 0, and a small inset pendulum hanging straight (ellipse.html:127-129). A legend explains the two curves and the axis units (ellipse.html:135-143). The moving ellipse is hidden (eA = 0 before scene 2, ellipse.html:123).",
+     "caption": "1 · HANGING STRAIGHT / All kicks of 40 J / While both rods hang straight, every momentum pair with 40 J of motion lies on this dashed ellipse.",
+     "numbers": "Panel labels 'calm kick · φ 80.9°' and 'wild kick · φ 21.1°' come from crowds.json crowds.calm.phi_deg = 80.859375 and crowds.chaos.phi_deg = 21.09375 (ellipse.html:131). These are the grid angles of the crowd centres; the first kick sits 0.00055 √J off-centre, at φ = 80.854° and 21.092° (my rerun). The legend says 'K(p) = 40 J' and 'axes −13 to 13' (constants at ellipse.html:100,116,138-141). Readout (ellipse.html:157-163): t = 0.00 s; blue motion 40.00 + height 0.00 = 40.0011 J; pink 40.01 + 0.00 = 40.0065 J; 'K(p) as if hanging straight: blue 40.0 J, pink 40.0 J'. These come from Kof/Vof evaluated on the page's own integration (ellipse.html:69-70). The 0.0011 J and 0.0065 J above 40 come from the crowd disc of radius R = 0.012 √J (crowds_data.py:17,22-24), which is why check 2 allows 0.15 J (ellipse.html:168)."
+    },
+    {
+     "id": "2 leave (9-22 s, ellipse.html:45)",
+     "shows": "Time runs from 0 to 4 s, played in seconds 2-12 of the scene (0.4 × true speed, ellipse.html:93). The moving ellipse of allowed momenta fades in (ramp 0.6-1.8 s, ellipse.html:123-124), drawn thick in the kick's colour. The momentum point leaves the dashed ellipse and draws a trail of the last 400 samples (6.67 s, so the whole run so far, ellipse.html:119-121). The inset pendulums move.",
+     "caption": "2 · THE POINT LEAVES / The ellipse shrinks and turns / As the rods rise, energy turns into height, so the ellipse the momenta must sit on shrinks and turns.",
+     "numbers": "The readout reads '(0.40 × true speed)' for the whole scene (ellipse.html:97), including the first 2 s, when t is held at 0. At t = 4 s (my rerun): calm K 37.42 + V 2.58, K(0,p) 94.2 J; wild K 33.97 + V 6.04, K(0,p) 54.3 J. Over 0-4 s, the moving ellipse's area divided by the dashed ellipse's area: calm 0.755 to 1.375, larger than the dashed one 69 % of the time; wild 0.055 to 1.347."
+    },
+    {
+     "id": "3 long (22-38 s, ellipse.html:46)",
+     "shows": "Time runs from 4 to 60 s, played in seconds 1.5-15 of the scene (56 s in 13.5 s, ellipse.html:94). The trail is now the last 4000 samples (66.7 s, so the whole 60 s), thinner and brighter (ellipse.html:119-121). The moving ellipse and the inset pendulums keep running.",
+     "caption": "3 · A LONGER WATCH / Tidy pattern, or scribble / Over 60 seconds the blue point draws a tidy pattern. The pink point scribbles in every direction.",
+     "numbers": "The readout reads '(4.15 × true speed)' = 56/13.5 (ellipse.html:97), including the first 1.5 s, when t is held at 4 s. Over the 60 s (my rerun): blue p1 runs -2.45 to -0.37 and p2 3.10 to 4.81; the upper rod rocks within ±0.42 rad (±24°) while the lower rod turns forward 163 times (2.72 turns/s), as on the top island of state.md:203-204. Pink p1 runs -10.33 to 9.26 and p2 -5.10 to 5.13; the upper rod went over the top 22.3 times backwards, and V rose to 39.2 J of 40."
+    },
+    {
+     "id": "4 kept (38-49 s, ellipse.html:47)",
+     "shows": "Time is frozen at t = 60 s (ellipse.html:95). Both full trails, the moving ellipses of t = 60 s, and the dashed kick ellipse.",
+     "caption": "4 · ONLY ONE THING IS KEPT / Motion plus height stays fixed / Neither point stays on the dashed ellipse, but each always sits on its moving ellipse: the total energy never changes.",
+     "numbers": "Readout at t = 60.00 s (my rerun): blue motion 39.96 + height 0.04 = 40.0011 J; pink 7.46 + 32.54 = 40.0065 J; 'K(p) as if hanging straight: blue 40.9 J, pink 13.4 J'. The claims are proven by checks() (ellipse.html:165-177): largest energy drift < 5e-5 J (measured 9.1e-6); start energies within 0.15 J of 40; drawn-ellipse residual < 1e-9 J; largest |K(0,p) - 40| > 5 J (measured 74.3 blue, 165.7 pink); largest |p|/13 < 1 (measured 0.794); reading time ≥ 0.24 s per word + 1.5 s for every scene."
+    }
+   ],
+   "findings": [
+    {
+     "where": "Scene 2 caption, ellipse.html:45",
+     "claim": "'The ellipse shrinks and turns … As the rods rise, energy turns into height, so the ellipse … shrinks and turns.'",
+     "problem": "This is false for the calm kick, and it mixes up two causes. (1) The ellipse's area is π·2(E−V)·√det M(θ), with det M = AB − C²cos²(θ1−θ2), which runs from 7/36 (rods in line) to 4/9 (rods at right angles). So at the same height the ellipse is up to √(16/7) = 1.51 times larger when the rods fold to 90°. The calm kick's lower rod spins (2.7 turns/s), so its ellipse is LARGER than the dashed one 69 % of the time (area ratio 0.755 to 1.375), and its height energy never exceeds 9.8 J. Only the wild kick mostly shrinks (area ratio down to 0.02). (2) The turning does not come from rising. It depends only on the fold angle θ1 − θ2, through the off-diagonal entry C cos(θ1−θ2). The major axis rocks between +22.5° and −22.5° about the p1 axis (exactly: tan 22.5° = √2 − 1 at cos = ±1, 0° at cos = 0). It never turns round.",
+     "kind": "error",
+     "fix": "Say two separate things. 'Height takes energy from motion, so the ellipse shrinks (size ∝ √(E − V)). Folding the rods changes the mass matrix, so the ellipse rocks by up to ±22.5° and gets fatter: at a right angle it is 1.5 times larger in area. For the blue kick the folding wins: its ellipse is often bigger than the dashed one.' Show √(E−V) and the fold angle on screen.",
+     "evidence": "sympy: eigenvalues of M are 5/6 ± ½√(1 + cos²δ), and the major-axis tan at δ = 0 is √2 − 1 (scratch ellipse_sym.py and the inline sympy run). Rerun (ellipse_num.py plus the follow-up run): calm area ratio 0.755–1.375 with 69 % above 1 over 0–4 s, V max 9.81 J; wild 0.055–1.347; over 60 s, calm 0.755–1.375 and wild 0.020–1.375. Area formula from ellipse.html:86-88 (semi-axes √(λ±·2(E−V)))."
+    },
+    {
+     "id_note": "",
+     "where": "Scene 4 title, ellipse.html:47",
+     "claim": "'4 · ONLY ONE THING IS KEPT'",
+     "problem": "This is overstated for the blue kick, and it contradicts the islands work. Energy is the only quantity kept for EVERY motion. But the calm kick lies on a KAM torus of the top island, and there a second quantity is kept (an action). That is exactly why its pattern is tidy. state.md:200-201 measured the lower rod's action per turn: spread 3.2 % on islands against 50 % in the sea. The film gives energy alone as the reason, and that cannot tell the tidy pattern from the scribble.",
+     "kind": "error",
+     "fix": "'Energy is kept by every motion. The blue motion keeps a second, hidden quantity too (it lives on a doughnut, a torus), so its pattern is tidy. The pink one keeps only energy, so it scribbles.' This also bridges into the islands section.",
+     "evidence": "state.md:198-201 (topology results: action per turn spread 3.2 % vs 50 %); state.md:203-204 (calm kick on the top island, lower rod spins); rerun: calm upper rod within ±0.42 rad, lower rod +163 turns in 60 s."
+    },
+    {
+     "where": "Readout line 4, ellipse.html:162; legend, ellipse.html:138",
+     "claim": "'K(p) as if hanging straight: blue … J, pink … J'",
+     "problem": "Without explanation this number misleads. It reaches 114 J for blue and 206 J for pink, while the total energy is 40 J. It is not an energy the pendulum has: it is ½ pᵀM(0)⁻¹p evaluated at the wrong angles. The notation K(p) also hides the fact that K depends on θ through M(θ). The legend writes 'K(p) = 40 J' for the dashed curve and 'K = 40 J − V(θ)' for the moving one, so one symbol carries two meanings.",
+     "kind": "unclear",
+     "fix": "Write K(θ,p) = ½ pᵀM(θ)⁻¹p everywhere. Call the dashed curve K(0,p) = E. Label the readout 'what these momenta would carry if the rods were straight (not a real energy)'. Or drop the line and show the fold angle instead.",
+     "evidence": "Rerun: calm K(0,p) runs 36.1–114.3 J (above 40 J 97 % of the time), wild 0.81–205.7 J; ellipse.html:70,158,162."
+    },
+    {
+     "where": "Whole film (no scene defines them)",
+     "claim": "Axes p1, p2 'in kg m²/s'; 'motion' and 'height'",
+     "problem": "Hole. p1 and p2 are never defined. They are the canonical momenta p = M(θ)θ̇, not the angular momenta of the separate rods. p1 + p2 is the total angular momentum about the top pivot, and p2 = Bω2 + C cos(θ1−θ2)ω1. The angles θ1, θ2 (absolute, from the downward vertical), M(θ), A, B, C, V, U1, U2 and the kinetic energy K(θ,p) are never written. 'Height' is V measured from hanging straight, in J. A physics graduate cannot rebuild the ellipse equation from what is on screen.",
+     "kind": "hole",
+     "fix": "Add an opening card with the chain: Lagrangian, then p = Mθ̇, then K = ½pᵀM⁻¹p, then the energy shell (see 'algebra'). State the units: M in kg m² (m = 1 kg, l = 1 m), p in kg m²/s, U1 = 3mgl/2 = 14.7 J, U2 = mgl/2 = 4.9 J.",
+     "evidence": "sympy derivation from two uniform rods (ellipse_sym.py) gives M and V; rings_cpu.py:26-27; kaggle_fractal_deep.py:4."
+    },
+    {
+     "where": "Panel labels, ellipse.html:131",
+     "claim": "'calm kick · φ 80.9°', 'wild kick · φ 21.1°'",
+     "problem": "Hole. φ is never defined. It is the spin/fold angle: X = √E cos φ, Y = √E sin φ, p1 = (11X − √7 Y)/(4√3), p2 = (5X + √7 Y)/(4√3) (rings_cpu.py:6-7,74-77). The inverse is never stated: X = (√3/4)(p1 + p2) and Y = (√21/28)(−5p1 + 11p2). So X is the total angular momentum scaled by √3/4. The spin direction (Y = 0) is rigid rotation, ω1 = ω2. The fold direction (X = 0) has zero total angular momentum.",
+     "kind": "hole",
+     "fix": "Define φ once, with the map and its inverse, and mark the spin and fold axes on the dashed ellipse (the dashed ellipse is the circle X² + Y² = E in those axes).",
+     "evidence": "sympy: Tᵀ M(0)⁻¹ T / 2 = I; T⁻¹ = [[√3/4, √3/4], [−5√21/28, 11√21/28]]; ω for the spin column = (√3/2, √3/2); the fold column p = (−√21/12, √21/12) (ellipse_sym.py)."
+    },
+    {
+     "where": "Scene 3 caption, ellipse.html:46; labels 'calm'/'wild'",
+     "claim": "'the blue point draws a tidy pattern. The pink point scribbles in every direction.' / 'calm kick', 'wild kick'",
+     "problem": "Hole. The film never says how calm and wild were decided. In fact: a crowd of 240 kicks within 0.012 √J of each start, twins offset by 1e-4 rad. None of the calm crowd parted within 958 s; all of the wild crowd parted, median t* 3.42 s (crowds_data.py:2-8; crowds.json parted_share 0.0 and 1.0). It also never says what the tidy blue motion physically is: the upper rod rocks ±24° while the lower rod spins forward at 2.7 turns/s. 'Every direction' is loose: the pink point covers p1 from −10.3 to 9.3 and p2 from −5.1 to 5.1, inside the ellipse bound.",
+     "kind": "unclear",
+     "fix": "Add one line: 'blue: the lower rod spins forward 2.7 turns a second while the upper rod rocks ±24°; pink: the upper rod goes over the top 22 times in 60 s'. Name the criterion that makes a motion calm.",
+     "evidence": "crowds.json crowds.calm.parted_share 0.0 and crowds.chaos.parted_share 1.0, tstar_median_s 3.4217; rerun: θ1 within ±0.42 rad, θ2 +163 turns (calm); θ1 −22.3 turns (wild)."
+    },
+    {
+     "where": "Readout speed, ellipse.html:93-97",
+     "claim": "'(0.40 × true speed)' during scene 2, '(4.15 × true speed)' during scene 3",
+     "problem": "Small error. speed() gives the factor for the whole scene, but tPhys holds t still for the first 2 s of scene 2 and the first 1.5 s of scene 3, and after the end of scene 2's run. While the clock is frozen, the readout still claims a playback speed.",
+     "kind": "error",
+     "fix": "Show the speed only while the clock moves (when the derivative of tPhys is nonzero); otherwise write 'paused'.",
+     "evidence": "ellipse.html:93 (clamp((sec − 2)/10)), ellipse.html:94 (clamp((sec − 1.5)/13.5)), ellipse.html:97 (a constant per scene)."
+    },
+    {
+     "where": "Whole film; the bridge to the dome and islands films",
+     "claim": "(missing) what the breathing ellipse is, geometrically",
+     "problem": "Hole, and the most useful one to fill. The moving ellipse pᵀM⁻¹p = 2(E − V) is exactly the unit circle of the inverse Jacobi metric: pᵀ g_J⁻¹ p = 1 with g_J = 2(E − V)M, the convention of islands.html:12,291. The same metric measures path length: along the motion ds_J/dt = 2(E − V), so Jacobi length = ∫p·dθ (Maupertuis' action). The dome film's change of axes X,Y = R S(θ)p with S = (M⁻¹/2)^½ turns every ellipse into the circle X² + Y² = E − V; adding Z = √V gives the sphere X² + Y² + Z² = E (dome.html:12). None of this links the three films now.",
+     "kind": "hole",
+     "fix": "After scene 4, add one step: 'This ellipse is the ruler of a curved map of the angles: the Jacobi metric 2(E − V)M. Momenta of the allowed size are exactly its unit length; straighten each ellipse into a circle (dome); the paths are the straightest lines (geodesics) of that map (islands).'",
+     "evidence": "sympy: pᵀ(2(E−V)M)⁻¹p − K/(E−V) = 0; g_J(θ̇,θ̇) = (2K)² on the shell; p·θ̇ = 2K (inline sympy run). islands.html:12,291; dome.html:12; state.md:85-89."
+    },
+    {
+     "where": "Comment, ellipse.html:9 and :53; crowds_data.py:4",
+     "claim": "'same equations and step as tools/fig13/kaggle_fractal_deep.py'; 'calm phi 80.86 deg (grid angle nearest 81.2)'",
+     "problem": "Note on the data. The step is the picture step 2h = 1/1200 s (rings_cpu.py:28; crowds.json step_s); kaggle_fractal_deep.py measures with h and draws pictures with 2h (lines 15-16). The calm angle 81.2109375° lies exactly halfway between the grid angles 80.859375° and 81.5625°, and argmin took the first. The stored phi_deg is the crowd centre; the film's kick is crowd member 0, offset by 0.00055 √J (φ 80.854°).",
+     "kind": "ok-but-note",
+     "fix": "In the organised data, record each film start as an exact (θ1, θ2, p1, p2) plus E and φ of that exact kick, and give the step as 2h = 1/1200 s.",
+     "evidence": "crowds_data.py:28-29; crowds.json ring_phi_deg spacing 0.703125°; rerun φ from p = 80.8545°, 21.0920°."
+    },
+    {
+     "where": "checks(), ellipse.html:169-171",
+     "claim": "'every drawn ellipse is the set pᵀM⁻¹p/2 = E − V (largest residual)'",
+     "problem": "This check tests only the drawing routine against its own formula. Caption 4's claim, 'each always sits on its moving ellipse', is proven by the energy-drift check (9.1e-6 J), not by this one. The film does not say so.",
+     "kind": "ok-but-note",
+     "fix": "Name the energy check as the proof of caption 4. Add a direct check: |K(θ(t),p(t)) − (E0 − V(θ(t)))| over all samples (= the drift).",
+     "evidence": "ellipse.html:167,169-171; rerun drift 9.09e-6 J (calm) and 1.07e-6 J (wild)."
+    },
+    {
+     "where": "Scene 1 caption, ellipse.html:44",
+     "claim": "'every momentum pair with 40 J of motion lies on this dashed ellipse'",
+     "problem": "Correct (K(0,p) = (6/7)p1² − (18/7)p1p2 + (24/7)p2², checked with sympy). It does not say why the set is an ellipse: M(0)⁻¹ is positive definite (det M(0) = 7/36 > 0), so the level set of the quadratic form is an ellipse. The semi-axes are √(2E λ±) = 11.10 and 3.18 kg m²/s, with the major axis at 22.5°.",
+     "kind": "ok-but-note",
+     "fix": "One line: 'motion energy is a positive quadratic in p, so a fixed amount of it is an ellipse; its axes are the mass matrix's eigen-directions'.",
+     "evidence": "sympy: K0 = 6p1²/7 − 18p1p2/7 + 24p2²/7; semi-axes 11.10 and 3.178 at 40 J."
+    }
+   ],
+   "algebra": "I checked every step below with sympy (scratch: /tmp/claude-0/s/145572802776/scratchpad/groundwork/ellipse_sym.py and the inline runs).\n\n0. Machine and coordinates. Two equal uniform rods: mass m = 1 kg, length l = 1 m, g = 9.8 m/s². θ1 and θ2 are the absolute angles of the upper and lower rod, measured from the downward vertical. θ̇ = (ω1, ω2), in rad/s.\n\n1. Kinetic energy. T = ½ θ̇ᵀ M(θ) θ̇, with M(θ) = [[A, C cos(θ1−θ2)], [C cos(θ1−θ2), B]] in kg m².\n   A = m l²/3 + m l² = 4/3 (the upper rod about the pivot, plus the lower rod's mass at the joint).\n   B = m l²/12 + m (l/2)² = 1/3 (the lower rod about the joint).\n   C = m l · l/2 = 1/2.\n   det M = AB − C² cos²(θ1−θ2), between 7/36 and 4/9, always > 0.\n\n2. Potential energy, measured from hanging straight. V(θ) = U1(1 − cos θ1) + U2(1 − cos θ2), with U1 = (m/2 + m) g l = 14.7 J and U2 = (m/2) g l = 4.9 J. 0 ≤ V ≤ 2(U1 + U2) = 39.2 J.\n\n3. Lagrangian. L = T − V.\n\n4. Momenta. p = ∂L/∂θ̇ = M(θ) θ̇, so p1 = A ω1 + C cos(θ1−θ2) ω2 and p2 = C cos(θ1−θ2) ω1 + B ω2, in kg m²/s. p1 + p2 is the total angular momentum about the pivot. Inverse: θ̇ = M⁻¹p, with M⁻¹ = (1/det M) [[B, −C cos], [−C cos, A]].\n\n5. Kinetic energy in momenta. Substitute θ̇ = M⁻¹p into T: K(θ,p) = ½ pᵀ M(θ)⁻¹ p = (B p1² − 2C cos(θ1−θ2) p1 p2 + A p2²) / (2 det M).\n\n6. Hamiltonian and its equations. H(θ,p) = K(θ,p) + V(θ).\n   θ̇ = ∂H/∂p = M⁻¹p = (ω1, ω2).\n   ṗ1 = −∂H/∂θ1 = −C ω1 ω2 sin(θ1−θ2) − U1 sin θ1.\n   ṗ2 = +C ω1 ω2 sin(θ1−θ2) − U2 sin θ2.\n   These are the page's equations (ellipse.html:56-60). H = E is conserved.\n\n7. Energy shell. H = E means K(θ,p) = E − V(θ). Fix the angles, and the allowed momenta form an ellipse: pᵀ M(θ)⁻¹ p = 2(E − V(θ)), which needs V ≤ E. As the angles move, this is the breathing ellipse.\n\n8. Its shape. The eigenvalues of M are λ± = 5/6 ± ½√(1 + cos²(θ1−θ2)) (kg m²). The semi-axes are √(2(E − V) λ±), lying along the eigenvectors of M. The major axis points at angle α from the p1 axis, with tan α = (λ+ − A)/(C cos(θ1−θ2)): α = ±22.5° when the rods are in line (tan 22.5° = √2 − 1), and 0° at a right angle. The area is 2π(E − V)√det M.\n   Two causes, kept apart: height (V) changes the size through √(E − V); folding (θ1 − θ2) rocks the ellipse and changes its fatness, up to √(16/7) = 1.51 times in area. Parametrisation: p = √(2(E − V)) M^½ (cos s, sin s).\n\n9. Kicks: the dashed ellipse. θ = 0, V = 0, cos(θ1−θ2) = 1, M(0)⁻¹ = [[12/7, −18/7], [−18/7, 48/7]], so K(0,p) = (6/7)p1² − (18/7)p1p2 + (24/7)p2² = E. Semi-axes at 40 J: 11.10 and 3.18 kg m²/s.\n\n10. Spin/fold axes, which make the dashed ellipse a circle. X = √E cos φ, Y = √E sin φ, and p = T(X, Y) with T = [[11, −√7], [5, √7]] / (4√3), so that Tᵀ M(0)⁻¹ T / 2 = I and K(0,p) = X² + Y².\n   Inverse: X = (√3/4)(p1 + p2), proportional to the total angular momentum; Y = (√21/28)(−5p1 + 11p2).\n   The spin axis (Y = 0) is rigid rotation, ω1 = ω2. The fold axis (X = 0) has p1 + p2 = 0.\n   φ is the kick's angle on this circle: calm 80.86°, wild 21.09°.\n\n11. The point leaves the dashed ellipse. Along the motion, K(θ(t),p(t)) = E − V(θ(t)), but K(0,p(t)) ≠ E in general, because M(θ) ≠ M(0). It can exceed E: 114 J for blue, 206 J for pink.\n\n12. Straighten every ellipse: the dome film. Let S(θ) be the symmetric square root of M(θ)⁻¹/2, and R a fixed rotation chosen so the axes are spin/fold at θ = 0. With (X, Y) = R S(θ) p we get X² + Y² = K(θ,p). Inverse: p = √2 M(θ)^½ Rᵀ(X, Y). Adding Z = √V(θ) gives X² + Y² + Z² = E: a fixed sphere of radius √E, whose rim (Z = 0) is the kick circle.\n\n13. Jacobi metric: the ellipse as a ruler on the angles. Define g_J(θ) = 2(E − V(θ)) M(θ), a metric on the (θ1, θ2) torus wherever V < E.\n   (a) The allowed momenta are exactly its unit covectors: pᵀ g_J⁻¹ p = pᵀM⁻¹p / (2(E − V)) = 1. This is step 7 rewritten.\n   (b) Along the motion, g_J(θ̇, θ̇) = 2(E − V) · 2K = (2(E − V))², so the Jacobi arc length grows as ds_J = 2(E − V) dt = p·θ̇ dt. The Jacobi length of a path is therefore Maupertuis' abbreviated action ∫ p·dθ.\n   (c) Maupertuis/Jacobi principle: at fixed E, the physical paths are the geodesics (straightest lines) of g_J. In the new time s_J they are traced at unit speed.\n   (d) The Gaussian curvature K_J of g_J governs how nearby paths spread: J″ + K_J J = 0 along the geodesic (islands film; state.md:197-199).\n\n14. What is conserved. Every motion keeps H = E (one quantity: a 3-dimensional energy shell in the 4-dimensional (θ, p) space). Island motions (blue) also keep, approximately, an action, so they lie on 2-dimensional tori: a tidy pattern. Sea motions (pink) keep only E: a scribble."
+  },
+  {
+   "film": "tools/fig13/gift/dome.html \"The fixed dome\" (6 scenes, 78 s at 30 fps; scene table at dome.html:46-53), plus the dome part of tools/fig13/gift/trajectory.html \"What a trajectory is\", scenes 5-12 (trajectory.html:53-60). Both pages integrate the same two kicks in the page: member 0 of each crowd in crowds.json. Calm: p = (-0.78850, 3.11004), K0 = 40.0011 J, crowd centre phi 80.859375 deg. Wild: p = (8.50036, 5.12813), K0 = 40.0065 J, centre phi 21.09375 deg. Integration is RK4 with h = 1/1200 s, and a sample is stored every 20 steps (1/60 s), for 60 s (dome.html:59-105). Physics constants read from crowds.json: A = 4/3, B = 1/3, C = 1/2, U1 = 14.7, U2 = 4.9 (checked with python). They match uniform 1 kg, 1 m rods with g = 9.8 m/s^2; sympy derivation in /tmp/claude-0/s/145572802776/scratchpad/groundwork/dome_sym.py. Everything I re-derived or re-ran is in /tmp/claude-0/s/145572802776/scratchpad/groundwork/: dome_sym.py, dome_num.py, calm_range.py, cover_reg.py and angmom.py.",
+   "scenes": [
+    {
+     "id": "dome 1 · sq (0-13 s)",
+     "shows": "Two panels: calm (blue) on the left, wild (pink) on the right. Each plots p1^2 across against p2^2 up, on a 0-110 scale with no tick values and no units. Each panel carries the dashed 40 J kick ring for theta = 0, mapped into squared momenta as two arcs (dome.html:149-160), the moving point with a 2.5 s tail, and a small pendulum below. The clock is held at 0 for 3 s, then runs at 0.35 x true speed (dome.html:107-113).",
+     "caption": "'1 · YOUR IDEA FIRST' / 'p₁² against p₂²' / 'Each point is one pendulum’s squared momenta. The dashed curve is the 40 J kick ring. The points leave it, so this plane does not hold still.' (dome.html:47)",
+     "numbers": "Panel titles 'calm kick · φ 80.9°' and 'wild kick · φ 21.1°', from crowds.json crowds.calm/chaos.phi_deg (dome.html:188). Readout line 1: t in s and '(0.35 × true speed)' (dome.html:196). Readout lines 2-3: p1^2 and p2^2 of each pendulum, from the in-page integration (dome.html:197). Readout line 4: 'the energy needs p₁·p₂ and the fold angle, not only p₁², p₂²'. Ring radius 40 J is hard-coded (dome.html:155). Check: the largest |K_theta=0(p) - 40| over 0.5-17 s is 74.1 J calm and 157.5 J wild (dome_num.py)."
+    },
+    {
+     "id": "dome 2 · why (13-22 s)",
+     "shows": "The same p^2 panels as scene 1. Nothing new is drawn: aSq fades only when scene 3 starts (dome.html:185).",
+     "caption": "'2 · WHY IT MOVES' / 'Height and shape' / 'Part of the energy becomes height, and how momenta make motion depends on how folded the pendulum is.' (dome.html:48)",
+     "numbers": "Same readout as scene 1. No formula is shown for K, M(theta) or V."
+    },
+    {
+     "id": "dome 3 · xy (22-35 s)",
+     "shows": "Seen from above: the flat disc in the axes (X, Y) = R S(theta) p. The dashed rim X^2+Y^2 = 40, the points with tails, and axis labels 'spin X →' and 'fold Y ↑' (dome.html:162-168).",
+     "caption": "'3 · ROUND MOMENTA' / 'Axes that follow the shape' / 'Here the axes are rebuilt at every instant so that motion energy is X² + Y². The kick ring is now the rim, and it never moves.' (dome.html:49)",
+     "numbers": "Readout: 'X²+Y² a + Z² b = c J' for each pendulum, with c = 40.0011 (blue) and 40.0065 (pink), shown to 4 decimals (dome.html:198-199), and 'X²+Y² = motion energy, Z² = height energy'. Z is not drawn yet, but Z^2 is already in the readout."
+    },
+    {
+     "id": "dome 4 · dome (35-50 s)",
+     "shows": "The view tilts from elevation 90 deg to 0.42 rad over 1-5 s, and the wireframe hemisphere of radius sqrt(40) appears: 4 circles of equal height and 12 meridians. The point is lifted by Z = sqrt(V). From 5 s the camera turns (dome.html:123-143).",
+     "caption": "'4 · ADD THE HEIGHT' / 'A dome that never moves' / 'Lift each point by Z = √(height energy). Then X² + Y² + Z² = 40 J at every moment: the point rides on this fixed dome.' (dome.html:50)",
+     "numbers": "Same sum readout: 40.0011 J and 40.0065 J. Physical time reaches about 16.5 s at 0.35 x (dome.html:109). Check: the largest |X^2+Y^2+Z^2 - E0| over 60 s is below 5e-5 J (dome.html:206); I measured about 1e-5 J (dome_num.py)."
+    },
+    {
+     "id": "dome 5 · long (50-66 s)",
+     "shows": "The whole 60 s trail on each dome, 60 s played in 14 s, with the camera turning (dome.html:110, 124).",
+     "caption": "'5 · A MINUTE OF MOTION' / 'A band, or the whole dome' / 'The trails show 60 seconds. The blue point keeps to a narrow band; the pink point wanders over most of the dome.' (dome.html:51)",
+     "numbers": "Readout: '(4.29 × true speed)' and 'dome covered in 60 s: blue 3 % pink 69 %' (toFixed(0), dome.html:200). Coverage is the share of 288 equal-area patches (12 equal-height bands x 24 sectors) that the samples visit (dome.html:101). Exact values: 8/288 = 2.78 % and 199/288 = 69.10 %, reproduced in dome_num.py."
+    },
+    {
+     "id": "dome 6 · end (66-78 s)",
+     "shows": "The final picture, held: both domes with their full one-minute trails.",
+     "caption": "'6 · WHY' / 'One rule, or two' / 'The calm motion keeps a second hidden quantity, so it is confined. The wild motion keeps only its energy, so it roams.' (dome.html:52)",
+     "numbers": "Same coverage readout, at t = 60 s."
+    },
+    {
+     "id": "trajectory 5 · shadow",
+     "shows": "The calm trajectory in the (p1, p2) plane, ±12 kg m^2/s. Two moments are circled where p is nearly the same but K differs (trajectory.html:181-199).",
+     "caption": "'Only two of the four numbers': 'Here only p₁ and p₂ are drawn. The same spot of this plane can carry different motion energies, because the energy needs the angles too.' (trajectory.html:53)",
+     "numbers": "Δp < 0.12 and ΔK > 5 J at two stored times, found by a search in the page (trajectory.html:112-118, check at 297). Readout: 'K = ½ pᵀ M(θ)⁻¹ p: it needs the angles' (trajectory.html:281). M(θ) is not defined on screen."
+    },
+    {
+     "id": "trajectory 6 · round",
+     "shows": "The X-Y plane, ±8 √J, with the fixed circle X^2+Y^2 = 40 labelled 'both rods straight down'. A ring is drawn around the point when V < 0.4 J.",
+     "caption": "'Rescale the momenta': 'Rescale p₁, p₂ at every instant so that motion energy is X² + Y². The point stays inside a fixed circle and touches it only when both rods hang straight.' (trajectory.html:54)",
+     "numbers": "Readout: X, Y, 'X² + Y² = K', and '= 40 J only when V = 0 (now V = …)' (trajectory.html:282)."
+    },
+    {
+     "id": "trajectory 7 · dome",
+     "shows": "The disc rises into the dome, then turns.",
+     "caption": "Title 'The energy surface': 'Lift each point by Z = √V. Then X² + Y² + Z² = 40 J at every moment: the whole trajectory lies on this fixed dome.' (trajectory.html:55)",
+     "numbers": "Readout: X²+Y², Z² = V and their sum to 4 decimals (trajectory.html:283)."
+    },
+    {
+     "id": "trajectory 8 · rim",
+     "shows": "The rim coloured by the stored parting times of the 512 ring kicks (crowds.json ring_tstar_s, LUT). An arrow marks 'the calm kick starts here'.",
+     "caption": "'Every kick starts on the rim': 'A kick starts with both rods straight down, so on the rim. Coloured by how soon twins part, the rim is one ring of our map.' (trajectory.html:56)",
+     "numbers": "'512 kicks of 40 J', 'black: twins never part in 958 s', 'calm kick: φ = 80.86°' (trajectory.html:284). ring_watch_s is 958.315 in crowds.json."
+    },
+    {
+     "id": "trajectory 9-10 · calm, wild",
+     "shows": "Two domes with the 60 s trails, each played in 11.5 s (5.2 x true speed), and the pendulums below.",
+     "caption": "Calm: 'slides back and forth along one narrow groove: 2.8 % of the dome in a minute.' Wild: 'wanders: 69 % of the dome in the same minute.' (trajectory.html:57-58)",
+     "numbers": "Coverage 2.8 % and 69.1 % (trajectory.html:285-286, checks at 298-299). The sum is shown to 4 decimals."
+    },
+    {
+     "id": "trajectory 11-12 · why, end",
+     "shows": "The domes keep turning.",
+     "caption": "'A calm motion keeps a second hidden quantity besides its energy, which holds it in a groove. A wild one keeps only its energy, so it roams.' / 'Black on the map: the trajectory has a groove, and twins stay together. Red: no groove, and twins part.' (trajectory.html:59-60)",
+     "numbers": "'stored: calm never parts in 958 s; wild parts at 3.36 s' (crowds.json chaos.stored_tstar_s = 3.3642; trajectory.html:287)."
+    }
+   ],
+   "findings": [
+    {
+     "where": "trajectory.html:55 (scene 7 title)",
+     "claim": "'The energy surface' (the dome)",
+     "problem": "The energy surface H = E is a 3-dimensional set inside the 4-dimensional state space (theta1, theta2, p1, p2). The dome is its image under a 4-to-3 map whose image is the 2-dimensional cap X^2+Y^2+Z^2 = E. The map forgets where on the curve V(theta) = Z^2 the angles lie. So the dome is a shadow of the energy surface, not the surface itself.",
+     "kind": "error",
+     "fix": "Title it 'A shadow of the energy surface'. Say once that one dome point stands for many states (every pair of angles with the same height V), so trails may cross on the dome without breaking determinism.",
+     "evidence": "Definition of the map: dome.html:87-90 and trajectory.html:94. Z depends on (theta1, theta2) only through V = U1(1-cos th1) + U2(1-cos th2) (dome.html:73)."
+    },
+    {
+     "where": "dome.html:52 (scene 6) and trajectory.html:57,59 (scenes 9, 11)",
+     "claim": "'keeps a second hidden quantity, so it is confined' / 'which holds it in a groove' / 'narrow band'",
+     "problem": "Overstated cause. A second conserved quantity confines the orbit to a 2-dimensional torus inside the 3-dimensional shell. The image of that torus on the 2-dimensional dome is in general an area, not a narrow band. Regular orbits measured on the dome cover 2.8 %, 3.5 %, 5.9 %, 8.0 % and 8.7 % of the 288 patches. The calm kick's band is narrow because it sits near the centre of its island: its loop on the Poincaré section is tiny (state.md:200). Also, a non-integrable system has no global second quantity. It has a local one: the label of the torus (its action), and it exists only inside the islands. What does separate the two kinds of orbit is growth. Regular coverage stops growing (calm: 2.8 % at 60, 120, 300 and 600 s). Chaotic coverage keeps growing (wild: 69 → 91 → 94 → 97 %; two other sea orbits reach 98 % at 600 s).",
+     "kind": "error",
+     "fix": "Say: 'A calm motion keeps a second quantity as well as its energy, so it lies on a doughnut (torus) and its trace on the dome stops spreading. A wild motion keeps only its energy, and its trace keeps spreading until it covers nearly the whole dome.' Show coverage against time (60/120/300/600 s) in place of the single 60 s number. Explain the narrow band by the calm kick lying close to the island's central periodic motion.",
+     "evidence": "python3 dome_num.py 600: calm cover {60: 2.78, 120: 2.78, 300: 2.78, 600: 2.78} %, wild {60: 69.1, 120: 90.6, 300: 94.4, 600: 96.9} %. python3 cover_reg.py, on topology_film.json orbits: 0 → 2.8/2.8; 9 → 8.7/8.7; 12 → 3.5/3.5; 206 → 8.0/8.0; 98 → 5.9/5.9; sea orbits 1 → 72.2/97.9 and 2 → 80.2/97.6 (% at 60 s / 600 s). state.md:200: calm loop θ₂ 3.063–3.220, p₂ 3.104–3.302."
+    },
+    {
+     "where": "dome.html:168 (scene 3 axis labels)",
+     "claim": "'spin X →', 'fold Y ↑'",
+     "problem": "X and Y are pure spin and pure fold only when the rods are in line (psi = theta1 - theta2 = 0), because R was fixed so that R S(0) equals the spin/fold matrix. For psi ≠ 0, S(psi) changes and the axes no longer line up with spin and fold. A motion with both rods turning together (omega1 = omega2) points at -0.64° from X when psi = 60°, -6.86° at 120° and -17.11° at 180°. The calm lower rod spins round 163 times a minute, so psi sweeps every value.",
+     "kind": "error",
+     "fix": "Label the axes 'X' and 'Y' and say 'spin and fold when the rods are in line'. Or show the tilt.",
+     "evidence": "dome_num.py output: 'psi=180.0 spin-motion direction -17.11 deg'. calm_range.py: theta2 makes 162.98 turns in 60 s and omega2 ≥ 14.15 rad/s. The setR construction is at dome.html:81-86."
+    },
+    {
+     "where": "dome.html:50 (caption 4) against dome.html:198-199 (readout)",
+     "claim": "'X² + Y² + Z² = 40 J at every moment', while the readout shows 40.0011 J (blue) and 40.0065 J (pink)",
+     "problem": "The film integrates crowd member 0, which is 0.00055 √J off the ring point, not the crowd centre. Its energy is 40.0011 J or 40.0065 J. The rim and the dome are drawn at radius √40 (dome.html:133, 145), and the panel title gives the centre φ. A careful viewer sees the 4-decimal sum disagree with the caption.",
+     "kind": "error",
+     "fix": "Start the two film pendulums exactly on the ring: (X, Y) = √40 (cos φ, sin φ) with φ = 80.859375° and 21.09375°, mapped back to p with the inverse below. The readout then shows 40.0000 J. Or round the readout to 2 decimals and state the start energy.",
+     "evidence": "crowds.json: calm K_J[0] = 40.001100901501815, chaos K_J[0] = 40.00646426372271. dome_num.py: φ of kick 0 = 80.8545° and 21.0920°, offset 0.000548 √J from the ring point."
+    },
+    {
+     "where": "trajectory.html:60 (scene 12)",
+     "claim": "'Black on the map: the trajectory has a groove, and twins stay together.'",
+     "problem": "Black means only that the twins did not part within the 958 s watch, at the map's threshold. It is not proof of regular motion: slowly diverging (sticky) chaos can also stay black. The notes say so for zoom 2: 'black beside fingers may be unfollowed'.",
+     "kind": "error",
+     "fix": "Say 'Black: the twins did not part in 958 s, which is what a groove gives. Red: they parted.'",
+     "evidence": "crowds.json ring_watch_s = 958.315. state.md:92-93 (z2 caution). State.md:220-229 also shows twin-rate tests to be rounding-dominated beyond about 600 s."
+    },
+    {
+     "where": "dome.html:47 (caption 1)",
+     "claim": "'The points leave it, so this plane does not hold still.'",
+     "problem": "Wrong reasoning. The plane does hold still. What moves is the energy curve: at each instant the allowed momenta satisfy ½ pᵀM(θ)⁻¹p = E − V(θ), and that curve's shape (through ψ) and size (through V) change. Squaring the momenta also loses the sign of p1·p2, so one curve becomes two arcs (dome.html:153), while the caption says 'the dashed curve'.",
+     "kind": "unclear",
+     "fix": "Say: 'The dashed curve is where 40 J kicks start, with the rods hanging straight. Once the rods move, the curve the point must lie on changes shape and size, so the point leaves the dashed curve.' Draw the instantaneous curve E − V(θ) as well (the breathing ellipse).",
+     "evidence": "dome.html:153-156. The scene-1 check measures max |K_θ=0(p) − 40| = 74.1 J (calm) and 157.5 J (wild) over 0.5–17 s (dome_num.py; check at dome.html:209-210)."
+    },
+    {
+     "where": "dome.html:48 (scene 2) and dome.html:185",
+     "claim": "'Height and shape' explained in words only",
+     "problem": "Nothing new is drawn: the scene-1 p² panels stay until scene 3 starts. Neither K = ½ pᵀM(θ)⁻¹p, nor M(θ) with its cos(θ1 − θ2), nor V = U1(1 − cos θ1) + U2(1 − cos θ2) appears anywhere in the dome film. The 'why' is asserted, not shown.",
+     "kind": "hole",
+     "fix": "Show the two terms: V(θ) as a bar, and the breathing ellipse ½ pᵀM(θ)⁻¹p = E − V(θ) moving around the point (the content of the ellipse film). Write M(θ), K and V with their numbers (steps 1–5 of the algebra).",
+     "evidence": "dome.html:185 (aSq = ramp(sq)·(1 − ramp(xy))). The readout for f < ST.xy is unchanged (dome.html:197)."
+    },
+    {
+     "where": "dome.html:49 (scene 3); trajectory.html:54 ('Rescale')",
+     "claim": "'axes rebuilt at every instant' / 'Rescale p₁, p₂'",
+     "problem": "The map (X, Y) = R S(ψ) p is never shown, and neither are S, R, the inverse or the units (√J). It is not a rescaling. S(ψ) is the symmetric square root of M(θ)⁻¹/2: a ψ-dependent shear, stretch and turn. R is a fixed rotation by −29.26° (det +1). The choice is not unique: any rotation Q(θ) S p also gives K = X² + Y². The film fixes Q = R, so that at ψ = 0 the axes are the kick map's spin and fold axes.",
+     "kind": "hole",
+     "fix": "Present steps 9–11 of the algebra: the spin/fold map at θ = 0 with its inverse, S(ψ) = (N + √det N · I)/√(tr N + 2√det N) with N = M⁻¹/2, R = SF·S(0)⁻¹, and the inverse p = S(ψ)⁻¹ Rᵀ (X, Y). State the unit √J. Animate it as a linear map (linear-map-animation skill).",
+     "evidence": "dome.html:76-90. sympy confirms S² = N (dome_sym.py: zero matrices). dome_num.py: det R = 1.0000, angle −29.262°."
+    },
+    {
+     "where": "dome.html:188 (panel titles)",
+     "claim": "'calm kick · φ 80.9°', 'wild kick · φ 21.1°'",
+     "problem": "φ is never defined in this film. It is the angle of the kick on the 40 J ring in the spin/fold plane: (X, Y) = √E (cos φ, sin φ) at θ = 0. φ = 0 is a pure spin strike (the rods turn together as a straight stick). φ = 90° is a pure fold strike (p1 + p2 = 0: no total angular momentum about the pivot).",
+     "kind": "hole",
+     "fix": "Define φ when the kick ring is shown. Say that X ∝ p1 + p2 is the total angular momentum about the pivot and Y ∝ ω2 − ω1 is the fold rate.",
+     "evidence": "dome_num.py reproduces φ = atan2(Y, X) = 80.85° and 21.09° from crowds.json p1, p2. angmom.py (sympy): p1 + p2 = angular momentum about the pivot, p2 = lower rod's angular momentum about the elbow (both differences 0). The skill double-pendulum-momentum-map SKILL.md:42 gives X = (p1+p2)/√(2 I_s) and Y = √(μ/2)(ω2 − ω1)."
+    },
+    {
+     "where": "dome.html:50 (scene 4)",
+     "claim": "'Lift each point by Z = √(height energy)'",
+     "problem": "V, U1, U2 and g are never given. The unit of Z (√J) is missing. Two facts are not said: (a) the horizontal circles of the dome are exactly the breathing ellipses of the ellipse film, made round (X² + Y² = E − V); (b) V ≤ 2(U1 + U2) = 39.2 J < 40 J, so the cap above Z = √39.2 = 6.261 √J is never reached, and the Jacobi factor E − V is never zero at this energy.",
+     "kind": "hole",
+     "fix": "Give V = U1(1 − cos θ1) + U2(1 − cos θ2), with U1 = (3/2) m g L = 14.7 J and U2 = ½ m g L = 4.9 J (m = 1 kg, L = 1 m, g = 9.8 m/s²). Show that a slice at height Z is the ellipse of the earlier film, now round. Mark the unreachable cap.",
+     "evidence": "dome_sym.py: V = 2Lgm − (3/2)Lgm cos θ1 − ½Lgm cos θ2; U1 = 14.7, U2 = 4.9. crowds.json physics U1 = 14.700000000000001, U2 = 4.9."
+    },
+    {
+     "where": "dome.html:51 and 200; trajectory.html:57-58 and 285-286",
+     "claim": "Coverage 'blue 3 %' (dome) versus '2.8 %' (trajectory); 'most of the dome'",
+     "problem": "The same number is rounded differently in the two films. The measure is never explained on screen: the share of 288 equal-area patches, 12 bands of equal height × 24 sectors, which have equal areas by Archimedes' hat-box theorem. Nor is it said that the 60 s value is a snapshot: the wild value grows to 97 % by 600 s.",
+     "kind": "unclear",
+     "fix": "Use one rounding (2.8 % and 69 %), say once what is counted, and show coverage against time (see the 'second hidden quantity' finding).",
+     "evidence": "dome.html:101, 200; trajectory.html:108, 298-299; dome_num.py 600."
+    },
+    {
+     "where": "dome.html (whole) and trajectory.html:57",
+     "claim": "The calm trail is a 'narrow band' or 'groove', with no physical picture of what the calm pendulum does",
+     "problem": "Hole: the film never says what the calm motion is. Measured: the upper rod stays within ±24.2°, the lower rod spins forward all the time (ω2 ≥ 14.1 rad/s, 163 turns in 60 s), Z ≤ 3.13 √J (V ≤ 9.8 J), and the dome direction stays between 47° and 81°. This matches the corrected note: the calm kick is on the top island, where the lower rod spins round (state.md:187).",
+     "kind": "hole",
+     "fix": "Say: 'Calm: the upper rod rocks gently while the lower rod spins round and round, so the point stays low on the dome, on the fold side.'",
+     "evidence": "python3 calm_range.py: 'max|theta1| deg 24.22, Z range 0.0 3.13, XY angle range 47.37 80.85, min omega2 14.15'."
+    },
+    {
+     "where": "dome.html:194-200 and trajectory.html:279",
+     "claim": "'the rule: Hamilton's equations, one step every 0.83 ms'",
+     "problem": "Hamilton's equations are named but never written, and the dome film does not name them at all. A graduate cannot connect the moving point to a rule.",
+     "kind": "hole",
+     "fix": "Write θ̇ = M(θ)⁻¹p, ṗ1 = −C ω1 ω2 sin ψ − U1 sin θ1, ṗ2 = +C ω1 ω2 sin ψ − U2 sin θ2, solved with RK4 at h = 1/1200 s.",
+     "evidence": "dome.html:60-64. sympy: −∂H/∂θ1 and −∂H/∂θ2 match the code exactly (dome_sym.py 'dp1 check 0', 'dp2 check 0')."
+    },
+    {
+     "where": "dome.html (whole): the Jacobi metric is absent",
+     "claim": "No link from the dome to the Jacobi metric of 'Islands in a sea'",
+     "problem": "Hole the user named. The dome already contains the Jacobi factor: on the shell, X² + Y² = K = E − V. Along a motion the Jacobi length grows as ds_J = 2K dt = 2(X² + Y²) dt = p·dθ. So the dome is the natural place to introduce it.",
+     "kind": "hole",
+     "fix": "Add steps 14–15 of the algebra as a section: the metric 2(E − V)M on the angle torus, the length rate 2K, and Maupertuis: the physical paths are its shortest (geodesic) paths. State that the convention g_J = 2(E − V)M is the one checked in kaggle_topology.py (geodesic against physical path, 3.0e-5 rad over 10 s).",
+     "evidence": "angmom.py and algebra step 14: dθᵀM dθ = θ̇ᵀMθ̇ dt² = 2K dt², so 2(E − V)·2K dt² = 4K² dt². state.md:174-176, 182-183 (geodesic check 3.0e-5 rad). state.md:190 (one source's eq. 41 differs by a factor of 2 for this metric)."
+    },
+    {
+     "where": "dome.html:207 (check 'R is a rotation')",
+     "claim": "R is a rotation",
+     "problem": "The check tests only RᵀR = I, which a reflection also passes. The claim is true (det R = +1, angle −29.26°), but the check does not prove it.",
+     "kind": "ok-but-note",
+     "fix": "Add det R = +1 to the check.",
+     "evidence": "dome_num.py: 'det R= 0.9999999999999998 angle deg -29.262'."
+    },
+    {
+     "where": "trajectory.html:278 (scene 2 readout)",
+     "claim": "'momentum = how much turning the rods carry'",
+     "problem": "Vague. Precisely: p1 + p2 is the total angular momentum of both rods about the pivot, and p2 is the lower rod's angular momentum about the elbow. That is what makes X ∝ p1 + p2 the 'spin' axis.",
+     "kind": "unclear",
+     "fix": "Use the precise meaning: one line, plus a picture.",
+     "evidence": "angmom.py (sympy): Lpivot − (p1 + p2) = 0 and Lelbow − p2 = 0."
+    },
+    {
+     "where": "trajectory.html:279",
+     "claim": "'angles shown between −π and π (the lower rod turns over)'",
+     "problem": "No error. It agrees with the corrected notes: the calm orbit is on the top island, where the lower rod spins round (state.md:187-188). The withdrawn 'lower rod swings' claim is about island B in the control work (state.md:220-221, 229) and appears in neither dome.html nor trajectory.html. 'swing' does appear in act3.html and axes.html, but there it describes the gravity-free elbow at 55°, a different and correct statement (SKILL.md:55).",
+     "kind": "ok-but-note",
+     "fix": "When merging, never call island B 'swinging'. Island A: the lower rod spins forward. Island B: it spins backward.",
+     "evidence": "grep -n -i swing on tools/fig13/gift/*.html: no hit in dome.html or trajectory.html. calm_range.py: ω2 ≥ 14.1 rad/s throughout."
+    },
+    {
+     "where": "dome.html:58-113 (physics and clock)",
+     "claim": "Equations, step, speeds, energy drift, sphere check, scene-1 range",
+     "problem": "These were checked and are correct. M, V, U1, U2 follow from uniform 1 kg, 1 m rods with g = 9.8. The spin/fold matrix SF and its inverse (dome.html:155) are exact. The 0.35 × speed gives 16.45 s of physics by the end of scene 4, as the comment says. The largest p² in 17 s is 104.3 (< 110). Energy drift is 9.1e-6 J (calm) and 1.1e-6 J (wild) over 60 s. Over 600 s the calm drift grows to 8.7e-5 J, so a longer combined film would fail the 5e-5 J limit.",
+     "kind": "ok-but-note",
+     "fix": "If the combined film shows more than 60 s, recheck the drift limit or use a smaller step.",
+     "evidence": "dome_sym.py (M, V, K, SF, SF⁻¹). dome_num.py 60 and 600 (maxp2 104.34, Edrift 9.09e-6 / 1.07e-6 at 60 s, 8.69e-5 calm at 600 s)."
+    }
+   ],
+   "algebra": "Chain of formulas for the combined film, in order. Each step follows from the one before. All of it was checked with sympy or python, in /tmp/claude-0/s/145572802776/scratchpad/groundwork/ (dome_sym.py, angmom.py, dome_num.py).\n\n0. Machine and symbols. Two uniform rods, mass m = 1 kg and length L = 1 m each; g = 9.8 m/s². θ1 and θ2 are each rod's angle from straight down (rad). ω_i = dθ_i/dt (rad/s). The fold angle is ψ = θ1 − θ2.\n\n1. Kinetic energy. T = ½ ωᵀ M(θ) ω, with M(θ) = [[A, C cos ψ], [C cos ψ, B]] in kg m². The entries come from the rods:\n   A = (1/3 + 1) m L² = 4/3 (upper rod about the pivot, plus the lower rod's mass carried at the elbow);\n   B = (1/12 + 1/4) m L² = 1/3 (lower rod about its own end);\n   C = ½ m L² = 1/2.\n   det M = Δ(ψ) = AB − C² cos²ψ = 4/9 − ¼ cos²ψ. This lies between 7/36 and 4/9, so it is always positive.\n\n2. Height energy. V(θ) = U1 (1 − cos θ1) + U2 (1 − cos θ2), with U1 = (3/2) m g L = 14.7 J and U2 = ½ m g L = 4.9 J. V = 0 only when both rods hang straight down. The largest value is V_max = 2(U1 + U2) = 39.2 J.\n\n3. Lagrangian and momenta. ℒ = T − V. The momenta are p = ∂ℒ/∂ω = M(θ) ω, in kg m²/s. Written out:\n   p1 = (4/3) ω1 + ½ cos ψ · ω2;\n   p2 = ½ cos ψ · ω1 + (1/3) ω2.\n   Meaning: p1 + p2 is the total angular momentum about the pivot, and p2 is the lower rod's angular momentum about the elbow. The inverse is ω = M⁻¹ p, with M⁻¹ = (1/Δ) [[B, −C cos ψ], [−C cos ψ, A]].\n\n4. Motion energy in momenta. K = ½ ωᵀ M ω = ½ pᵀ M(θ)⁻¹ p = (B p1² − 2C cos ψ · p1 p2 + A p2²) / (2Δ). It needs p1·p2 and ψ, not only p1² and p2². The Hamiltonian is H(θ, p) = K + V.\n\n5. Hamilton's equations (the rule). dθ/dt = ∂H/∂p = M⁻¹ p. dp/dt = −∂H/∂θ:\n   dp1/dt = −C ω1 ω2 sin ψ − U1 sin θ1;\n   dp2/dt = +C ω1 ω2 sin ψ − U2 sin θ2.\n   These are solved with RK4 at h = 1/1200 s. H = E is kept along the motion.\n\n6. Energy shell. The states with ½ pᵀ M(θ)⁻¹ p = E − V(θ) form a 3-dimensional surface in the 4-dimensional space (θ1, θ2, p1, p2). Fix the angles θ, and the allowed momenta form an ellipse in the (p1, p2) plane. Its shape is set by ψ (through M⁻¹) and its size by E − V(θ). This is the breathing ellipse.\n\n7. Kick ring. A kick starts with θ = 0, so V = 0 and K = E. The ring of 40 J kicks is ½ pᵀ M(0)⁻¹ p = (6/7)(p1² − 3 p1 p2 + 4 p2²) = 40 J.\n\n8. Spin and fold axes at θ = 0. Let I_s = A + B + 2C = 8/3 and μ = det M(0) / I_s = 7/96.\n   X = (p1 + p2)/√(2 I_s) = (√3/4)(p1 + p2);\n   Y = √(μ/2)(ω2 − ω1) = (√3/(4√7))(−5 p1 + 11 p2).\n   Inverse: p1 = (11X − √7 Y)/(4√3), p2 = (5X + √7 Y)/(4√3).\n   Then K(θ = 0) = X² + Y², with X and Y in √J. On the ring, (X, Y) = √E (cos φ, sin φ). φ = 0 is a pure spin strike: Y = 0, both rods turn as one stick, p ∝ (11, 5). φ = 90° is a pure fold strike: p1 + p2 = 0. The film's kicks are φ = 80.86° (calm) and 21.09° (wild).\n\n9. Round momenta for every θ. Let N(ψ) = M(θ)⁻¹/2, which is symmetric and positive definite. Let S(ψ) = N^{1/2}, its symmetric square root: S = (N + √det N · I) / √(tr N + 2√det N). Then |S p|² = pᵀ N p = K. Any rotation Q gives the same property, so fix one: Q = R = SF · S(0)⁻¹, where SF is the matrix of step 8. R is a rotation (det +1) by −29.26°.\n   (X, Y) = R S(ψ) p, with inverse p = S(ψ)⁻¹ Rᵀ (X, Y), where S⁻¹ = (2M)^{1/2}.\n   Now K = X² + Y² for every θ. X and Y are exactly spin and fold only at ψ = 0. A pure-spin motion tilts off the X axis by −0.6° at ψ = 60°, −6.9° at 120° and −17.1° at 180°.\n\n10. The ellipse made round. Under step 9 the breathing ellipse of step 6 becomes the circle X² + Y² = E − V(θ). Its shape is fixed; its radius depends only on the height V.\n\n11. The dome. Let Z = √V(θ) (√J), so 0 ≤ Z ≤ √39.2 = 6.261. Then X² + Y² + Z² = K + V = E: the point lies on the hemisphere of radius √E (√40 = 6.325 √J).\n   - Each slice at height Z is the round ellipse of step 10.\n   - The rim, Z = 0, means V = 0: both rods straight down. It is the kick ring of step 7, mapped onto the spin/fold circle of step 8.\n   - The cap Z > 6.261 is never reached at 40 J.\n   - The map (θ1, θ2, p1, p2) → (X, Y, Z) is many-to-one: it keeps V but forgets which angles give it. So the dome is a shadow of the 3-dimensional shell, and trails on it may cross.\n\n12. Measuring a trace. Cut the dome into 12 bands of equal height and 24 equal sectors. Bands of equal height on a sphere have equal areas (Archimedes), so these are 288 patches of equal area. Coverage is the share of patches visited. Measured: calm 2.8 % at 60, 120, 300 and 600 s; wild 69, 91, 94 and 97 %. Other island orbits stay fixed between 3.5 % and 8.7 %; sea orbits reach 98 % by 600 s.\n\n13. Jacobi metric (new section). On the shell, E − V = K = X² + Y²: the dome's horizontal radius squared. On the angle torus, define a distance by\n   ds_J² = 2 (E − V(θ)) dθᵀ M(θ) dθ.\n   Along a motion, dθ = ω dt and dθᵀ M dθ = 2K dt². So ds_J² = 2K · 2K dt² = 4K² dt², and ds_J = 2K dt = p·dθ: Maupertuis' action. The Jacobi length grows fastest at the rim (all energy is motion) and slowest high on the dome. Because E = 40 J > V_max = 39.2 J, the factor E − V ≥ 0.8 J everywhere: the metric is defined on the whole torus, with no forbidden region.\n\n14. Jacobi–Maupertuis. At fixed E, the physical paths θ(t) are the geodesics of g_J = 2(E − V)M: the shortest paths in this distance. This was checked in kaggle_topology.py: geodesic against physical path, 3.0e-5 rad over 10 s (state.md:182). Nearby geodesics spread or focus by J″ + K_G J = 0, where K_G is the Gaussian curvature of g_J. This links to Islands in a sea.\n\n15. Regular against chaotic. A regular (island) orbit keeps a second, local quantity: the label of its torus, its action. So it lies on a 2-dimensional torus inside the 3-dimensional shell, and its trace on the dome stops growing. A chaotic orbit keeps only E; it fills a 3-dimensional region of the shell, and its trace keeps spreading toward the whole dome. On the 40 J kick ring, black on the map means the twins did not part within 958 s. That is consistent with a torus, but it is not proof of one."
+  },
+  {
+   "derivation": "Everything below was checked by sympy and numerics in /tmp/claude-0/s/145572802776/scratchpad/groundwork/jacobi.py and extra.py (both run, 26 s of CPU in total).\n\n0. The machine (from the code, not from the brief). Two equal uniform rods, m = 1 kg, l = 1 m, g = 9.8 m/s². θ1 and θ2 are absolute angles from straight down (tools/fig13/kaggle_topology.py:2-3,17). Mass matrix M(θ) = [[A, C cos(θ1−θ2)], [C cos(θ1−θ2), B]], with A = 4/3, B = 1/3, C = 1/2 kg m². Height energy V = U1(1−cos θ1) + U2(1−cos θ2), with U1 = 14.7 J and U2 = 4.9 J. The same equations appear in deriv() at kaggle_topology.py:22-26 and dome.html:61-65. The brief's numbers match the code.\n\n1. The Lagrangian. L = ½ θ̇ᵀ M θ̇ − V. The momenta are p = ∂L/∂θ̇ = M θ̇, in kg m²/s (J s). The motion energy is T = ½ θ̇ᵀ M θ̇ = ½ pᵀ M⁻¹ p, and p·θ̇ = θ̇ᵀ M θ̇ = 2T.\n\n2. Fix the energy. On every motion, E = T + V = 40 J, so T = E − V(θ). The kinetic energy at a point is set by where the pendulum is.\n\n3. Maupertuis' principle. Among all paths between two configurations that all have energy E, the real one makes the abbreviated action W = ∫ p·dθ stationary. The travel time is left free. Hamilton's principle is different: it fixes the times and allows any energy. This is the statement in Wikipedia 'Maupertuis's principle', and in Casetti–Pettini–Cohen (CPC) eq. 8: δ∫2T dt = 0.\n\n4. Rewrite p·dθ in terms of geometry only. Along the path, dθ = θ̇ dt and p = M θ̇, so p·dθ = θ̇ᵀMθ̇ dt = 2T dt. Write |dθ|_M = √(dθᵀ M dθ) = √(2T) dt. Then p·dθ = √(2T)·√(2T) dt = √(2(E−V)) · √(dθᵀ M dθ). Time has dropped out; only the position θ and the step dθ remain. (sympy: √(2T)·√(2T) = 2T.)\n\n5. The Jacobi metric. Define a new length for a small step: ds² = 2(E−V(θ)) · dθᵀ M(θ) dθ, that is g_J = 2(E−V) M. Then W = ∫ ds, so the real paths are the curves of stationary g_J-length: the geodesics, the straightest lines. This is CPC eq. 9-11 (for M = identity), and their Theorem (p. 7) for a general M. The code uses the same metric (kaggle_topology.py:7,149-150).\n\n6. Re-timing. On a real path, ds = √(2(E−V)) · √(2(E−V)) dt = 2(E−V) dt. So dt = ds / (2(E−V)), which is CPC eq. 11: ds² = 4(E−V)² dt². The code uses exactly this factor: the clock integrand 1/(2(E − V)) in solve_ivp (kaggle_topology.py:200), and w = 2(E−V) as ds/dt in the Jacobi-field loop (kaggle_topology.py:59,63,100,104).\n- Stored check: the geodesic of g_J launched from the calm kick and re-timed this way stays within 2.97e-5 rad of the real path over 10 s, with unit speed kept to 3.9e-10 (topology_film.json → checks.geodesic_vs_physical_path_max_rad and geodesic_unit_speed_max_dev).\n- Along the calm path, ds/dt averages 69.11 J; along the wild path, 40.25 J. Over 60 s the Jacobi lengths are 4146.5 J s and 2414.7 J s (my RK4 run of the film's equations, h = 1/1200 s, energy drift below 1e-5 J).\n\n7. Units. g_J has units J × kg m² = J² s², because kg m² = J s². So s is measured in J s (an action), and the curvature K in 1/(J s)² = J⁻² s⁻². This is also why W = ∫ds is an action.\n\n8. A factor-2 convention to state on screen. Some texts use g = (E−V) M (CPC Theorem, φ = log(E−V)). Others use 2(E−V) M (CPC eq. 9, our code). Both have the same geodesics. But with (E−V)M, s shrinks by √2, K doubles, and dt = ds/(2(E−V)) becomes dt = ds/(√2 (E−V)). sympy shows CPC eq. 41 is the scalar curvature 2K for g = (E−V)·identity, and twice that for 2(E−V)·identity (extra.py). It also assumes a flat kinetic metric, which ours is not (see curvature_and_swing). Use the code's convention 2(E−V)M everywhere.",
+   "picture": "Light in glass (Fermat). Light takes the path of least optical length ∫ n dl, and it bends toward the side where the refractive index n is higher. Step 5 has exactly this form, with n(θ) = √(2(E−V(θ))) and dl = |dθ|_M. So the pendulum's path is a light ray in a medium whose index is high where the pendulum is fast (low height energy) and low where it is slow (high up). The ray bends toward the fast, low region. That is the everyday fact that a thrown ball's path curves downhill.\n\nWhy a fast region counts as \"longer\": the ruler is stretched by √(kinetic energy). A degree of swing near the bottom, where the pendulum moves fast, counts as a long step. The same degree near the top counts as a short one. This is Newton's and Maupertuis' particle optics. In wave optics light is slow where n is high, but here the pendulum is fast where n is high. The ray shapes agree; only the clock differs. That is why step 6 (dt = ds/(2(E−V))) is needed.\n\nThe ball on a landscape. Jacobi's trick erases the landscape V. There is no force any more, only a curved surface on which the ball coasts straight ahead, and all of the gravity sits in the shape of the surface. Teach it as \"from a hilly floor to a curved floor with no hills\".\n\nWhere the ruler shrinks to nothing. g_J = 0 where V = E, the turning points, where all energy is height and the motion stops. There every direction has zero length and the geometry breaks down. The highest height energy here is both rods straight up: V_max = 2U1 + 2U2 = 29.4 + 9.8 = 39.2 J (measured on a 1024² grid: 39.2). At E = 40 J the factor 2(E−V) never falls below 2 × 0.8 = 1.6 J. Every configuration is allowed, and the metric is smooth on the whole torus. Below 39.2 J a forbidden region would appear around the double-upright position, with an edge where the metric vanishes.",
+   "link_to_dome": "The dome film (dome.html:8-12,48-50) builds, at every instant, axes with X² + Y² = T, the motion energy (X, Y = R S(θ) p, with S the square root of M⁻¹/2), and Z = √V. Since T + V = E, the point rides on the fixed sphere X² + Y² + Z² = E = 40 J, of radius √40 = 6.325 √J. The page checks this to 5e-5 J (dome.html:99,206).\n\nThe precise link:\n1. The horizontal distance of the dome point from the vertical axis is r = √(X²+Y²) = √(E−V) = √T.\n2. The Jacobi stretching factor (the refractive index of the picture section) is n = √(2(E−V)) = √2 · r. So the dome directly shows how strongly the ruler is stretched at each moment. Near the rim (Z = 0, both rods hanging, V = 0) r is largest and the ruler is stretched most. Toward the top r shrinks.\n3. The clock: ds/dt = 2(E−V) = 2r² = 2(X²+Y²). Twice the squared horizontal radius of the dome point is the rate at which Jacobi length is used up.\n4. The metric would vanish only at the pole (r = 0, V = E). The highest point the pendulum can reach is Z_max = √39.2 = 6.261 against the pole at 6.325. A small cap within 8.1° of the pole (cos = √(39.2/40) = 0.98995) can never be reached. The smallest r is √0.8 = 0.894 √J, so the stretching factor never drops below √1.6 = 1.26 √J. \"At 40 J the metric never vanishes\" is the same statement as \"the point never reaches the pole\".\n5. The calm path keeps V ≤ 9.81 J (my run; topology_film.json calm series). So Z ≤ 3.13 and r ≥ 5.49: the calm point stays in a band next to the rim. That is the \"narrow band\" of dome scene 5, now read as \"the ruler is stretched by between 5.49·√2 and 6.32·√2\".\n\nWhat the dome does not show: the dome's horizontal plane is momentum, so the dome is not the Jacobi surface. The Jacobi surface lives on the angle torus (θ1, θ2). The dome supplies its stretching factor at the current point only. Say this so viewers do not take the dome's roundness for the Jacobi curvature.",
+   "curvature_and_swing": "1. Gaussian curvature. A 2-D metric has one curvature number per point, K. A small triangle on the surface has angles summing to π + K × area. K > 0 is a dome: straight lines from one point come back together, like meridians. K < 0 is a saddle: they fan apart. The code computes K from the full Riemann tensor (R_1212/det g, kaggle_topology.py:147-157) and checks it against an independent finite-difference Brioschi formula, agreeing to 1.15e-5 (stored checks).\n\n2. New insight: two sources of curvature. Because g_J = e^{2f} M with f = ½ ln(2(E−V)), K_J = (K_M − Δ_M f)/(2(E−V)) (checked against the direct formula to 1.2e-11).\n- The bare machine's own kinetic metric is curved. sympy gives exactly K_M = (7/72) cos(θ1−θ2)/(det M)² = 126 cos(θ1−θ2)/(16 − 9cos²(θ1−θ2))² per kg m², ranging from −2.571 to +2.571. It is a dome when the rods are folded less than 90° from each other and a saddle when folded more.\n- The landscape term alone is negative on only 14.9 % of the torus. Adding the machine's own curvature brings the total to 42.7 %.\n- So CPC's statement after eq. 41 (\"R < 0 only if ΔV < 0\") holds only for a flat kinetic metric, not for this pendulum.\n\n3. Numbers at 40 J. Grid 1024², my lambdify of the same sympy K, equal to the stored 256² grid to 5.3e-7.\n- K runs from −21.36 (both rods straight up, (π, π)) to +1.125 (near θ1 = −2.89, θ2 = 2.68), in units of 1/(J s)².\n- K < 0 on 42.72 % of the torus (stored share_Kneg_torus 0.4272).\n- K at both hanging (0, 0) is +0.0413; at upper down, lower up (0, π) it is −0.0449; at (π, 0) it is −0.1026.\n\n4. The swing equation. Follow a path and a neighbour started a hair apart at the same energy. Their sideways gap J, measured with the Jacobi ruler and as a function of Jacobi arc length s, obeys J'' + K(s) J = 0 (CPC eq. 39-40, K = R/2). In 2-D this is exact for the sideways part; the part along the path only grows linearly. It is a swing whose stiffness is the curvature under it. K > 0 pulls the gap back and makes it oscillate (sin √K s). K < 0 pushes it out (sinh √(−K) s) (CPC eq. 38). In time, use d/ds = (1/(2(E−V))) d/dt, as the code does (kaggle_topology.py:60-69).\n\n5. Why the sign of K alone does not decide stability (CPC p. 13, cases a and b, and eq. 43). A swing pumped at the right rhythm grows even though it is always pulled back. Pure-cosine test (extra.py): K(s) = K̄ + K1 cos(Ws) with K̄ = W²/4 and K1 = 0.3K̄, so K > 0 everywhere. The gap still grows by ×1.26 each period (|trace| 2.06 > 2). The reverse also happens: an oscillating stiffness can hold a gap that a steady negative stiffness would throw out, like Kapitza's pendulum held upright by a shaking pivot.\n\n6. New, measured: the island holds although it spends most of its time on saddles.\n- The calm path over 60 s spends 56.8 % of its time on K < 0 (52.7 % of its Jacobi length).\n- Its K swings from −0.0449 to +0.0413 about a slightly negative mean (−0.00329 per arc length, −0.00507 per time).\n- The stored share for all 37 island orbits is 0.569, against 0.395 for the 253 sea orbits (checks.share_Kneg_regular_median and share_Kneg_chaotic_median). Islands sit on saddles more, not less.\n- Why the swing stays bounded: K completes one dome→saddle→dome cycle per turn of the lower rod. The period is 25.44 J s ≈ 0.368 s, and the lower rod makes 162.98 turns in 60 s = 2.72 turns/s, which matches.\n- Solving J'' + K J = 0 along the real calm K(s) gives ln-growth −0.375 over 60 s (rate −0.006/s, the same as stored film_calm_lnJ_rate). With K frozen at its mean, the same equation gives ln-growth +237 over 60 s (3.95/s).\n- Pure-cosine model with the calm numbers (K̄ = −0.00329, K1 = 0.0287, W = 0.247): stable (|trace| 0.375). Without the wobble: unstable (|trace| 4.53). With the wobble but K̄ = 0: unstable, inside a resonance tongue (|trace| 2.28).\n- So the island holds because its mean, wobble size and rhythm sit in a stable window of a pumped swing. The film should say \"the ride stays regular and lands in a calm window\", not \"K stays almost constant\" and not \"no saddles\".\n- Sea: the wild path's K jumps from −10.46 to +1.12 (std 0.742). Its swing grows at 1.306/s against the twin rate of 1.324/s.",
+   "numbers": [
+    {
+     "what": "Highest height energy V_max (both rods up) = 2U1+2U2",
+     "value": "39.2 J (1024² grid max 39.2); min E−V at 40 J = 0.8 J, so 2(E−V) ≥ 1.6 J",
+     "command": "python3 /tmp/claude-0/s/145572802776/scratchpad/groundwork/jacobi.py"
+    },
+    {
+     "what": "Re-timing factor ds/dt on a real path",
+     "value": "2(E−V) exactly (sympy: sqrt(2T)*sqrt(2T) = 2T); code kaggle_topology.py:200 uses 1/(2(E−V))",
+     "command": "jacobi.py"
+    },
+    {
+     "what": "Units",
+     "value": "g_J in J² s²; s in J s; K in 1/(J s)² = J⁻² s⁻²",
+     "command": "dimensional analysis: J·kg m², kg m² = J s²"
+    },
+    {
+     "what": "Curvature of the bare kinetic metric M",
+     "value": "K_M = (7/72) cos(θ1−θ2)/det(M)² = 126 cos/(16−9cos²)², range −2.571 to +2.571 per kg m²",
+     "command": "jacobi.py (sympy simplify; difference to 7/72 form = 0)"
+    },
+    {
+     "what": "Jacobi curvature K at 40 J, range",
+     "value": "−21.36 at (π,π) to +1.125 at (−2.89, 2.68)",
+     "command": "jacobi.py (1024² grid, lambdify of the code's sympy K)"
+    },
+    {
+     "what": "Share of the torus with K < 0",
+     "value": "42.72 % (landscape term alone: 14.9 %)",
+     "command": "jacobi.py; stored checks.share_Kneg_torus = 0.4272"
+    },
+    {
+     "what": "K at landmark positions",
+     "value": "(0,0) +0.0413; (0,π) −0.0449; (π,0) −0.1026; (π,π) −21.36",
+     "command": "jacobi.py"
+    },
+    {
+     "what": "My grid vs stored K_grid_256",
+     "value": "max abs diff 5.3e-7",
+     "command": "jacobi.py"
+    },
+    {
+     "what": "Calm kick 60 s: share of time on K < 0",
+     "value": "56.83 % (stored series: 56.89 %); share of Jacobi length 52.67 %",
+     "command": "jacobi.py (RK4 h=1/1200 s, drift −8.7e-6 J); python3 -c on topology_film.json calm series col 5"
+    },
+    {
+     "what": "Calm: K along path",
+     "value": "mean −0.00507 (time), −0.00329 (arc length), std 0.0203, min −0.0449, max +0.0413",
+     "command": "jacobi.py"
+    },
+    {
+     "what": "Calm: swing J growth over 60 s",
+     "value": "real K: ln −0.375 (−0.006/s); K frozen at mean: ln +237 (3.95/s)",
+     "command": "jacobi.py"
+    },
+    {
+     "what": "Calm: rhythm of K",
+     "value": "period 25.44 J s ≈ 0.368 s = one lower-rod turn (162.98 turns in 60 s, 2.72/s); θ1 within ±0.423 rad",
+     "command": "jacobi.py FFT; extra.py"
+    },
+    {
+     "what": "Islands vs sea, median share of time on K < 0 (290 orbits, 600 s)",
+     "value": "islands 0.569, sea 0.395",
+     "command": "topology_film.json checks.share_Kneg_regular_median / share_Kneg_chaotic_median"
+    },
+    {
+     "what": "Wild kick 60 s",
+     "value": "K from −10.46 to +1.117, std 0.742; share K<0 40.9 %; J rate 1.306/s vs twin 1.324/s",
+     "command": "jacobi.py; stored film_wild_lnJ_rate / film_wild_twin_rate"
+    },
+    {
+     "what": "Jacobi length over 60 s and mean ds/dt",
+     "value": "calm 4146.5 J s (69.11 J); wild 2414.7 J s (40.25 J)",
+     "command": "jacobi.py"
+    },
+    {
+     "what": "Mathieu model, calm numbers",
+     "value": "with wobble |trace| 0.375 (stable); no wobble 4.53 (unstable); wobble but mean 0: 2.28 (unstable)",
+     "command": "python3 extra.py"
+    },
+    {
+     "what": "Pumped swing with K > 0 everywhere",
+     "value": "K̄ = W²/4, K1 = 0.3K̄: growth ×1.26 per period",
+     "command": "extra.py"
+    },
+    {
+     "what": "Dome link",
+     "value": "n = √(2(E−V)) = √2·r with r = √(X²+Y²); ds/dt = 2r²; Z_max 6.261 vs pole 6.325 (unreachable cap 8.1°); r_min 0.894 √J; calm path V ≤ 9.81 J ⇒ r ≥ 5.49",
+     "command": "arithmetic from jacobi.py V_max; calm series"
+    },
+    {
+     "what": "CPC eq. 41 factor",
+     "value": "equals 2K for g=(E−V)δ; twice 2K for g=2(E−V)δ",
+     "command": "extra.py (sympy)"
+    },
+    {
+     "what": "Stored geometry checks",
+     "value": "geodesic vs real path 2.97e-5 rad over 10 s; K symbolic vs finite difference 1.15e-5; J-rate/twin-rate median 0.997, corr 0.998",
+     "command": "topology_film.json checks"
+    }
+   ],
+   "pitfalls": "Mistakes found in the current films and notes. None may carry into the combined film.\n\n1. Wrong units for K. islands.html:172 labels the curvature \"(1/m²·J⁻¹ units of the metric)\". The right unit is 1/(J s)² = J⁻² s⁻², because s is measured in J s.\n\n2. Wrong reason for the islands. islands.html:66 (\"Along an island path K stays almost constant … so the swing is never pumped\") gives the wrong cause. The calm K wobbles by ±0.04 about a negative mean of −0.003, so its spread is 4–6 times its mean. A constant K at that mean would blow up at 3.95/s. The island holds because the regular once-per-turn wobble keeps the swing in a stable window (Kapitza-like). Saying \"small spread compared with the sea (0.021 vs 0.95)\" is true; saying \"constant\" is not.\n\n3. Saddles do not cause chaos. islands.html:63 (\"Red: like a saddle, and they spread apart\") is true only while the path is on the saddle. Islands spend more time on K < 0 (median 0.569) than the sea does (0.395). Never imply that saddles cause chaos. The earlier claim of r = −0.98 between K < 0 share and chaos was already withdrawn (notes/fig13/bigstructure/state.md:185).\n\n4. CPC eq. 41 does not apply as written. It is in the (E−V) convention and assumes a flat kinetic metric. Here M is curved (K_M = (7/72)cos/det²), so \"negative K only where ΔV < 0\" is false for this pendulum. Do not quote it.\n\n5. The factor-2 convention. With g = 2(E−V)M: ds = 2(E−V) dt, and K is half the value it has in the (E−V)M convention. Never mix the two.\n\n6. J needs care. J'' + K J = 0 is exact only in 2-D, only for the sideways component, and only in Jacobi arc length s, not in time. In time, use J̇ = w J_s and J̇_s = −w K J with w = 2(E−V).\n\n7. The dome is not the Jacobi surface. The dome lives in momentum plus √V; the Jacobi surface is the angle torus. The dome shows only the stretching factor at the current point.\n\n8. \"The metric vanishes at turning points\" is true in general but never happens at 40 J. Say so; do not draw a forbidden region.\n\n9. Island B (from the ledger, state.md:220-229). The lower rod spins backwards there; it does not swing. Also, the calm kick is on the top island, A, where the lower rod spins forward (state.md:187).\n\n10. Sources. Albu-Schäffer & Sachtler, arXiv 2211.08165: I read only the abstract, which does not mention the Jacobi metric. Cite it only for periodic orbits of the double pendulum unless someone reads its eq. 10. I could not open the CPC PDF with WebFetch (it returned binary), so I took the saved PDF from WebFetch's saved result and converted it with pdftotext. Eqs. 8-14, 37-43 and the Theorem were read there.",
+   "sources": [
+    "L. Casetti, M. Pettini, E. G. D. Cohen, 'Geometric approach to Hamiltonian dynamics and statistical mechanics', Phys. Rep. 337 (2000) 237, arXiv cond-mat/9912092. Read: eqs. 7-14, Theorem p. 7 (g = e^φ a, φ = log(E−V)), eqs. 37-43 and the parametric-instability discussion p. 13-14. PDF converted with pdftotext to /tmp/claude-0/s/145572802776/scratchpad/groundwork/dl/cpc.txt, lines 395-470 and 785-900.",
+    "Wikipedia, 'Maupertuis's principle' (fetched with WebFetch 2026-12-07): abbreviated action ∫p·dq at fixed energy, endpoint times free, Jacobi form ∫√(2(E−V)) ds with ds² = dq M dq.",
+    "A. Albu-Schäffer, A. Sachtler, arXiv 2211.08165 (abstract only): periodic orbits of the double pendulum. The abstract does not mention the Jacobi metric.",
+    "/home/user/SiteTest/tools/fig13/kaggle_topology.py:2-3,7,10,17,22-26,59-69,100-104,147-157,199-209",
+    "/home/user/SiteTest/tools/fig13/gift/islands.html:54-66,172,277-281",
+    "/home/user/SiteTest/tools/fig13/gift/dome.html:8-12,48-50,61-65,99,206",
+    "/home/user/SiteTest/tools/fig13/gift/topology_film.json (keys: calm, wild, geodesic_calm, orbits, K_grid_256, checks, params; calm/wild series rows t, th1, th2, p1, p2, K, lnJ, ln_twin every 0.01 s for 60 s)",
+    "/home/user/SiteTest/notes/fig13/bigstructure/state.md:182-190,220-229,234-240",
+    "Scripts run: /tmp/claude-0/s/145572802776/scratchpad/groundwork/jacobi.py and /tmp/claude-0/s/145572802776/scratchpad/groundwork/extra.py"
+   ]
+  },
+  {
+   "film": "tools/fig13/gift/islands.html (\"Islands in a sea\", 13 scenes, 199 s at 30 fps), data tools/fig13/gift/topology_film.json (local, gitignored per tools/fig13/gift/.gitignore:7; sha256 in notes/fig13/runs/r2/topology-40J.json), written by tools/fig13/kaggle_topology.py (Kaggle fig-13-topology v3). The JSON has no 'physics' key, so the page falls back to its typed defaults A=4/3, B=1/3, C=1/2, U1=14.7, U2=4.9 (islands.html:304). Those defaults match the kernel (kaggle_topology.py:17), and I re-derived them from two uniform rods with sympy. All numbers below were recomputed from the JSON with my scripts in /tmp/claude-0/s/145572802776/scratchpad/groundwork/ (isl_nums.py, isl_page.py, isl_floq.py, isl_donut.py, isl_sym.py, isl_rods.py).\n\nOverall: the numbers on screen are read correctly from the data. The problems are elsewhere. (1) The explanation of why islands hold (scenes 10 and 12) has the mechanism backwards. (2) Scene 11 overstates the proof and says \"all 290\" for a median taken over 253. (3) \"290 kicks\", \"never part\", \"kept action\" and the K unit are wrong. (4) The doughnut does not show what the caption says. (5) The Jacobi metric, the strobe coordinates, φ and J″ are used without being introduced. There is also one drawing defect: the growth curves leave their box in scene 10.",
+   "scenes": [
+    {
+     "id": "1 two (13 s)",
+     "shows": "Two big double pendulums side by side, playing the stored 60 s series at true speed: calm (blue, left) and wild (pink, right).",
+     "caption": "1 · TWO KICKS / A calm kick and a wild one / The same two kicks as in the last film, both with 40 J. The left one stays calm; the right one goes wild.",
+     "numbers": "Labels 'φ 80.9°' and 'φ 21.1°' are typed by hand (islands.html:229); the kernel uses 80.86 and 21.09 (kaggle_topology.py:181). The readout shows t in seconds and T+V for each pendulum, which the page recomputes from the stored rows (islands.html:271). Recomputed: within 4.3e-5 J of 40 J (isl_page.py). φ is never defined on screen."
+    },
+    {
+     "id": "2 strobe (16 s)",
+     "shows": "Strobe plane, θ₂ across (centred on π), p₂ up (±5.6). The calm dots appear as the calm kick's upward crossings of θ₁ = 0 are reached in its 60 s series. A small pendulum is inset. From 7 s the camera zooms ×16 onto the calm loop and a 0.05 grid appears.",
+     "caption": "2 · A STROBE / One dot per swing / Each time the upper rod swings down through vertical, we mark the lower rod: its angle θ₂ across, its momentum p₂ up.",
+     "numbers": "Readout: 'calm kick: n dots in t s'. n is counted from upward θ₁ crossings in the stored series (islands.html:307-308): 163 in 60 s. Then 'view ×z; grid every 0.05'. The zoom point is the p₂ midpoint of the stored calm hits, 3.20 (hits span p₂ 3.104-3.303, θ₂ ±π about π)."
+    },
+    {
+     "id": "3 loop (13 s)",
+     "shows": "Inside the zoom, all 1630 calm dots fill in a thin closed loop. Then the camera zooms back out.",
+     "caption": "3 · A CLOSED CURVE / The calm dots draw a line / 1630 swings of the calm kick: every dot lands on the same thin closed curve, the lower rod within 4.5° of straight up.",
+     "numbers": "calmHits = 1630 = orbits.hits[0].length, over 600 s. calmUp = 4.5° = largest |θ₂ − π| of the stored hits; recomputed 4.497° (isl_nums.py). Readout: 'curve test: gaps shrink as 1/n^0.99 (curve 1)', from nnSlope (islands.html:287-290); recomputed 0.993."
+    },
+    {
+     "id": "4 spray (13 s)",
+     "shows": "Calm dots dim. The wild kick's 259 section dots spray over the strip. Wild pendulum inset.",
+     "caption": "4 · THE WILD KICK / The wild dots spray / 259 swings of the wild kick: the dots land everywhere and never form a curve.",
+     "numbers": "wildHits = 259 in 600 s. Readout: 'gaps shrink as 1/n^0.53 (area 0.5)'; recomputed 0.528."
+    },
+    {
+     "id": "5 many (17 s)",
+     "shows": "The strip re-centres on θ₂ = 0. All 290 orbits' dots are drawn, the sea (orange) first and the islands (blue) on top.",
+     "caption": "5 · 290 KICKS / Islands in a sea / Each kick of 40 J leaves its dots. Calm ones draw closed curves, the islands (37 kicks); wild ones fill the sea around them (253).",
+     "numbers": "'290' is typed by hand in the kicker (islands.html:59) and in the readout (islands.html:274). nReg 37 and nCha 253 come from the split λ < 0.1 /s. Readout: totHits 105 272; sea rate 0.88-1.34 /s (recomputed 0.885-1.341). Island λ is at most 0.040, so the threshold sits in a clean gap."
+    },
+    {
+     "id": "6 donut (18 s)",
+     "shows": "A 3-D doughnut with x = (1 + a·θ₁)cos θ₂, y = (1 + a·θ₁)sin θ₂, z = b·p₁. A dashed centre ring and the calm 60 s trail wind round it while the view turns. Small pendulum inset.",
+     "caption": "6 · THE DOUGHNUT / A calm motion lives on a ring / Lower rod’s angle around the ring, upper rod’s angle and momentum across the tube: the calm motion winds around one doughnut and never leaves it.",
+     "numbers": "Readout: a = 0.90 and b = 0.155. These are display scales, 0.38/max|θ₁| and 0.38/max|p₁| (islands.html:312), and the screen does not say they are arbitrary. |θ₁| ≤ 0.42 rad and |p₁| ≤ 2.45 kg m²/s, from the 60 s calm series (recomputed 0.423, 2.450)."
+    },
+    {
+     "id": "7 rule (16 s)",
+     "shows": "Two bar charts: ∫p₂dθ₂ for each full turn of the lower rod in the first 60 s, calm (162 bars) and wild (62 bars).",
+     "caption": "7 · THE SECOND RULE / One more quantity is kept / Every full turn of the lower rod carries the same action ∮p₂dθ₂: for the calm kick it varies by 0.4 %, for the wild one by 33 %.",
+     "numbers": "actCalm = 100·sd/mean of calm.action_per_turn = 0.36 % → '0.4'. actWild = 33 %. Readout means: 25.31 J s and 19.81 J s, from kaggle_topology.py:111-113 (series)."
+    },
+    {
+     "id": "8 ruler (17 s)",
+     "shows": "A flat angle square (θ₁ across, θ₂ up, each −π…π). Over 10 s the calm path is drawn (thick blue), and on top of it the stored geodesic of 2(E−V)M (dashed white).",
+     "caption": "8 · A NEW RULER / The path is the straightest line / Measure each step with the metric 2(E − V)·M. On this curved surface the real path of the pendulum is a geodesic, a straightest line.",
+     "numbers": "Readout: ds² = 2(E−V)(A dθ₁² + 2C cos(θ₁−θ₂)dθ₁dθ₂ + B dθ₂²) (correct). 'Largest gap, geodesic vs real path over 10 s: 1.0e-4 rad' is the page's own Hermite-interpolated gap (islands.html:314-317; recomputed 1.0e-4). The notebook's own gap is 3.0e-5 rad (checks.geodesic_vs_physical_path_max_rad). 'Re-timed by dt = ds/(2(E−V))' is correct (verified, see algebra)."
+    },
+    {
+     "id": "9 curv (15 s)",
+     "shows": "The curvature map K(θ₁,θ₂) fades in under the square (blue K>0, red K<0, asinh colour scale). The wild and calm paths are drawn over 60 s.",
+     "caption": "9 · DOMES AND SADDLES / How the surface bends / Blue: the surface bends like a dome, and nearby straight lines close in. Red: like a saddle, and they spread apart.",
+     "numbers": "Readout: K from −21.4 to 1.12 (recomputed: −21.36 at both rods up, +1.124 near (−2.90, 2.67)), with no unit given. Saddle on 43 % of the torus (0.428). Symbolic vs page finite differences agree to Kchk (page, 24 nodes); the kernel's check is 1.15e-5. 'Every angle is allowed at 40 J (highest V: 39.2 J)' is correct: 2(U₁+U₂) = 39.2."
+    },
+    {
+     "id": "10 swing (18 s)",
+     "shows": "Top strip: K(t) along the calm and wild paths over 60 s (asinh scale, ticks −10…10). Bottom strip: accumulated growth in powers of ten. Solid lines are the twin (ln_twin), dashed lines the swing (lnJ), for both kicks.",
+     "caption": "10 · A SWING / Neighbours ride a swing / The gap J between two neighbouring paths obeys J″ + K·J = 0: a swing whose stiffness K changes along the way. Calm: K barely moves. Wild: K jumps.",
+     "numbers": "Strip label: 'curvature K along the path (1/m²·J⁻¹ units of the metric)'. This unit is wrong. Readout: K spread calm 0.020, wild 0.74 (sd of stored K in the 60 s series); wild swing 1.31 /s, twins 1.32 /s (last row lnJ/t and ln_twin/t)."
+    },
+    {
+     "id": "11 proof (15 s)",
+     "shows": "Scatter of twin rate (x) against swing rate (y) for all 290 orbits, with a diagonal. Blue = island, orange = sea.",
+     "caption": "11 · THE PROOF / Geometry alone predicts the chaos / For all 290 kicks, the growth rate from the swing equals the rate at which real twins part: median ratio 0.997.",
+     "numbers": "nOrb = 290. The ratio median 0.997 and correlation 0.998 are taken over the 253 sea orbits only (islands.html:320-321); recomputed 0.9969 and 0.9980. Readout: island swing rate ≤ 0.021 /s (recomputed 0.0207); 'exact in two dimensions (Casetti et al. 2000, eq. 39)'."
+    },
+    {
+     "id": "12 why (16 s)",
+     "shows": "Curvature map with the calm and wild paths drawn over 60 s.",
+     "caption": "12 · WHY ISLANDS HOLD / Nothing pumps the swing / Along an island path K stays almost constant (spread 0.021), so the swing is never pumped. In the sea it jumps (spread 0.95), and neighbours part.",
+     "numbers": "krmsReg 0.021 and krmsCha 0.95 are medians of orbits.K_rms (recomputed 0.0205 and 0.954), with no unit given. Readout: action spread islands 3.2 % and sea 50 % (medians of action_rel_spread over 600 s)."
+    },
+    {
+     "id": "13 end (12 s)",
+     "shows": "Same map with both full paths and two labels.",
+     "caption": "13 · DOUGHNUT OR SEA / Two kinds of motion / Calm: a doughnut, two kept rules, a steady ride. Wild: one rule, a jumping ride, the whole sea.",
+     "numbers": "Labels: 'calm: K spread 0.020, twins: never part' and 'wild: K spread 0.74, twins part at 1.32 /s'. The 1.32 comes from the 60 s series; scene 11 uses λ = 1.16 from 600 s for the same kick."
+    }
+   ],
+   "findings": [
+    {
+     "where": "scene 12 caption (islands.html:66), scene 10 caption 'Calm: K barely moves' (islands.html:64), header comment islands.html:13",
+     "claim": "Island paths are stable because K stays almost constant along them, so the swing is never pumped.",
+     "problem": "The mechanism is backwards. Along the calm path K has mean −0.0051 and sd 0.0203 (J s)⁻². It spends 57 % of its time on saddles (K<0), and its sd is 4 times its mean. If K were frozen at its mean, the swing J″+KJ=0 would grow at 4.9 /s, faster than the wild kick's 1.3 /s. With the real, rapidly alternating K it does not grow (−0.002 /s). Measured in units that matter, K is not 'almost constant': sd(K)·(Δs per swing)² ≈ 13. The calm path is stable because K alternates between dome and saddle twice per swing in a stable rhythm. This is Floquet/Mathieu stability, the same idea as strong (alternating-gradient) focusing. Island paths also spend more time on saddles than sea paths do (median share 0.57 vs 0.40). The small 'spread' of island K mostly says that island paths stay away from the top, where 2(E−V) falls to 2 J and K reaches −10.",
+     "kind": "error",
+     "fix": "Replace with: 'Along an island path, dome and saddle alternate in a steady rhythm, about twice per swing, and a steady alternation focuses neighbours back, as alternating lenses do. Frozen at its average (a gentle saddle), the same path would part at 4.9 /s. In the sea the rhythm breaks: the path passes near the top, where K plunges to −10, and neighbours part.' Show the frozen-mean comparison on screen. Give K with its unit (J s)⁻².",
+     "evidence": "isl_floq.py on topology_film.json calm series: 'K mean -0.0051 mean 2(E-V) 69.11; rate with stored K(t): -0.0017 /s; rate with K frozen at its mean: 4.9076 /s; sd(K)*(mean w*swing period)^2 = 13.1'; wild frozen mean 9.99 /s vs 1.29 /s. isl_nums.py: calm K min −0.0449, max 0.0413, share<0 0.569; wild 2(E−V) min 2.050, K min −10.44. checks: share_Kneg_regular_median 0.569, share_Kneg_chaotic_median 0.395."
+    },
+    {
+     "where": "scene 11 caption (islands.html:65); header islands.html:13 ('for every kick')",
+     "claim": "For all 290 kicks, the growth rate from the swing equals the twin rate: median ratio 0.997.",
+     "problem": "The median and correlation are computed over the 253 sea orbits only (islands.html:320, cha.map). For the 37 island orbits both rates are below 0.041 /s, at the resolution of a 600 s run, and their ratio ranges from −0.245 to 0.809, so they are not 'equal'.",
+     "kind": "error",
+     "fix": "'For the 253 sea orbits the two rates agree: median ratio 0.997, correlation 0.998. For the 37 island orbits both are zero within what 600 s can resolve (below 0.04 /s).'",
+     "evidence": "isl_nums.py: 'median ratio cha 0.9969; corr 0.9980'; 'reg only median 0.347, range -0.245..0.809'; island λ ≤ 0.0403, island swing rate ≤ 0.0207."
+    },
+    {
+     "where": "scene 11 title 'Geometry alone predicts the chaos' (islands.html:65)",
+     "claim": "Geometry alone predicts the chaos.",
+     "problem": "Overstated. J″+KJ=0 in two dimensions is an exact rewriting of the linearised motion normal to the path on the energy shell. Equal exponents are therefore a theorem being confirmed, not a prediction. K must also be read along the actual orbit, which needs the dynamics. state.md itself calls this 'a theorem confirmed, proves the geometry code'. The ratio's tightness (0.997) is better than the exponents' own convergence (half-time vs full-time median difference 0.025 /s), because both are finite-time exponents of the same orbit.",
+     "kind": "error",
+     "fix": "Title: 'Two ways to measure the same spreading'. Caption: 'Read off the curvature along each path and solve the swing: you get the same rate at which real twins part. The geometry is a faithful picture of the chaos.'",
+     "evidence": "notes/fig13/bigstructure/state.md, 15:40 entry ('a theorem confirmed, proves the geometry code'); checks.lyapunov_half_time_vs_full_median_abs_diff = 0.0254."
+    },
+    {
+     "where": "scene 13 label (islands.html:265)",
+     "claim": "calm: twins never part",
+     "problem": "False. The calm twin rate is 0.0064 /s over 60 s and λ = 0.010 /s over 600 s. On an island, twins drift apart slowly, roughly in proportion to time (shear), not exponentially. The crowds film already measured this: 'blue spread grows in step with time'.",
+     "kind": "error",
+     "fix": "'calm: twins drift apart slowly, in step with time'.",
+     "evidence": "checks.film_calm_twin_rate 0.00637; orbits.lyapunov[0] 0.01004 (isl_nums.py); state.md 13:20 entry (crowds film: 'blue spread grows in step with time, 0.0179/0.0191/0.0197 rad/s')."
+    },
+    {
+     "where": "scene 10 strip label (islands.html:172)",
+     "claim": "curvature K along the path (1/m²·J⁻¹ units of the metric)",
+     "problem": "Wrong unit. Angles carry no unit, and M is in kg m² = J s². So ds² = 2(E−V)·dθᵀMdθ is in J²s², s is in J s, and K = R₁₂₁₂/det g is in (J s)⁻². The other K numbers on screen (scenes 9, 10, 12, 13) have no unit at all.",
+     "kind": "error",
+     "fix": "Label 'curvature K, in 1/(J s)²'. Give the same unit wherever a K value or K spread appears.",
+     "evidence": "ds/dt = 2(E−V) (verified in isl_sym.py: unit speed 1.0 with q' = q̇/(2(E−V))); kaggle_topology.py:200 re-times by dt = ds/(2(E−V))."
+    },
+    {
+     "where": "scene 5 kicker '290 KICKS', caption 'Each kick of 40 J…' (islands.html:59); readout '290 kicks of 40 J' (islands.html:274); 'the 37 island kicks' (islands.html:280)",
+     "claim": "The 290 orbits are 290 kicks of 40 J.",
+     "problem": "Only two of them are kicks from the hanging rest position (calm and wild). The other 288 start on the strobe plane itself, with θ₁ = 0, θ₂ on a 24-point grid, p₂ on a 12-point grid, and p₁ taken from the energy (ω₁ > 0). Their lower rod starts at any angle. Calling them kicks blurs the earlier films' definition of a kick.",
+     "kind": "error",
+     "fix": "'290 motions of 40 J: our two kicks, and 288 started on the strobe plane at evenly spread points (θ₂, p₂)'.",
+     "evidence": "kaggle_topology.py:135-145 (section_starts) and :181 (S = [calm, wild, section starts]); isl_page.py: 'section starts th1 all 0: True distinct th2 24'."
+    },
+    {
+     "where": "scene 10 lower strip (islands.html:174-179)",
+     "claim": "Growth drawn on a 0…10^32 scale inside the box.",
+     "problem": "Drawing defect. By 60 s the wild curves reach ln = 78.3 (swing) and 79.4 (twins), which is 34.0 and 34.5 decades, above GMAX = 32. The function draws with no clip, so in about the last 4 s of the sweep (from t ≈ 55.8 s) both curves rise about 30 px above the box top (y ≈ 490 vs 520), into the gap between the strips.",
+     "kind": "error",
+     "fix": "Set GMAX to 36 and add ticks to 10^35, or clip to the box. Add a check that every drawn value lies inside its box.",
+     "evidence": "checks.film_wild_lnJ_rate 1.3058 and film_wild_twin_rate 1.3238 × 60 s; GY(v) = 900 − 380·v/32 gives 490 for v = 34.5."
+    },
+    {
+     "where": "scene 7 caption (islands.html:61), scene 13 caption 'two kept rules'",
+     "claim": "One more quantity is kept: every full turn of the lower rod carries the same action ∮p₂dθ₂.",
+     "problem": "Overstated, and the ∮ symbol is wrong. The code integrates p₂dθ₂ over each stretch in which θ₂ advances 2π (kaggle_topology.py:111-113). That stretch is not a closed loop: θ₁ and p₁ do not return. So it is not the action of the torus, which is the integral of p·dθ (both terms) around a closed cycle on the torus. It is only nearly constant on islands: 0.36 % for the calm kick over 60 s, but a median of 3.2 % over the islands' 600 s runs. 'The same' and 'kept' claim exact conservation.",
+     "kind": "error",
+     "fix": "'A second quantity is nearly kept: the area ∫p₂dθ₂ swept in each turn of the lower rod changes by only 0.4 % (calm) against 33 % (wild). On an island the motion lies on a doughnut, and the true kept quantity is its action, ∮p·dθ around the doughnut, divided by 2π; this per-turn area is a stand-in for it.' Use ∫, not ∮.",
+     "evidence": "kaggle_topology.py:111-113; isl_nums.py: calm 162 turns, sd/mean 0.0036; checks.lower_rod_action_spread_regular_median 0.0324."
+    },
+    {
+     "where": "scene 6 (islands.html:60, 243-248)",
+     "claim": "The calm motion winds around one doughnut and never leaves it.",
+     "problem": "Misleading. The calm kick is phase-locked 1:1: in 60 s the lower rod makes 163 turns and the upper rod 163 upward passes. At every strobe the lower rod is within 4.5° of upright. In the drawn doughnut (ring = θ₂, tube = θ₁, p₁), the tube angle at a given θ₂ is almost fixed (circular concentration 0.94-0.998), and the trail covers about 19 % of the surface. What the viewer sees is a single closed ribbon winding once round the tube per circuit, not a doughnut surface. The true invariant torus of the calm motion is a thin tube around that 1:1 periodic orbit, and the small loop of scene 3 is its cut by the strobe plane. The film never says the lower rod spins (2.7 turns/s) nor that the island is a 1:1 resonance. Also, a and b are arbitrary display scales, and p₂ is fixed by energy up to a branch (the calm path stays on p₂ > 0).",
+     "kind": "error",
+     "fix": "Say: 'The calm kick is locked: the lower rod spins exactly once for each swing of the upper rod (163 and 163 in 60 s). That is why its strobe dots all sit near upright. The locked motion is one closed loop. The calm motion stays in a thin tube around it, and the small loop of scene 3 is that tube cut by the strobe.' Draw the ribbon and the thin tube, and state that a and b only scale the picture.",
+     "evidence": "isl_nums.py: calm 'th2 unwrapped 0.0 -> 1024.0 = 163.0 turns', 'upward crossings in 60 s 163', calm hits p₂ 3.104-3.303, up-dev 4.497°; isl_donut.py: concentration per θ₂ bin 0.941-0.998, 'share of doughnut cells visited 0.190'; state.md 15:40 CORRECTION (calm on the top island, lower rod spins round)."
+    },
+    {
+     "where": "scene 8 (islands.html:62, readout :277)",
+     "claim": "Measure each step with 2(E−V)·M; the real path is a geodesic.",
+     "problem": "This is the hole the user names: the Jacobi metric appears with no derivation. M, E and V are never defined on screen, there is no reason why 2(E−V) multiplies M, no link to the momentum ellipse of the earlier film, and no statement of what 'curved surface' means (the flat square carries a non-flat ruler).",
+     "kind": "hole",
+     "fix": "Insert a derivation section (see the algebra field). On the energy shell p·dθ = √(2(E−V))·√(dθᵀM dθ), so the action ∫p·dθ is a length with ds² = 2(E−V)dθᵀMdθ. Maupertuis: real paths make this length stationary, so they are geodesics. Optical picture: refractive index n(θ) = √(2(E−V)) = the size of the breathing ellipse, so the pendulum moves like light through glass that is dense near the bottom and thin near the top. Re-timing: dt = ds/(2(E−V)). Say the square stays flat on screen, but its ruler changes from place to place, and that is what curvature means.",
+     "evidence": "isl_sym.py: geodesic equation of g_J with q' = q̇/(2(E−V)) equals Newton's: '[-0.10137402 -0.03393472]' both ways, unit speed 1.0. checks.geodesic_vs_physical_path_max_rad 2.97e-5."
+    },
+    {
+     "where": "scene 10 caption and strips (islands.html:64, 181)",
+     "claim": "The gap J between two neighbouring paths obeys J″ + K·J = 0; solid = real twins, dashed = the swing.",
+     "problem": "Several undefined steps. ″ is d²/ds² along the geodesic length s (J s), not time. J is the perpendicular distance between neighbouring paths of the same energy, measured with the Jacobi ruler. The time form needs dJ/dt = 2(E−V)J′. The plotted numbers are accumulated growth factors of an infinitesimal gap, renormalised every 0.1 s. They are not real distances: real twins 1e-8 apart would saturate after about 8 decades, not reach 10^34.",
+     "kind": "hole",
+     "fix": "Define s, J and the time conversion on screen. Label the strip 'growth of a tiny gap (renormalised), powers of ten'.",
+     "evidence": "kaggle_topology.py:64-70 (J' = wJp, Jp' = −wKJ with w = 2(E−V)) and :80-82 (renormalisation every lyap_every = 120 steps = 0.1 s)."
+    },
+    {
+     "where": "scene 2 caption and readout (islands.html:56, 272)",
+     "claim": "We mark the lower rod: its angle θ₂ across, its momentum p₂ up.",
+     "problem": "Several holes. p₂ is the canonical momentum ∂L/∂θ̇₂ = C cos(θ₁−θ₂)θ̇₁ + Bθ̇₂. Physically it is the lower rod's angular momentum about the elbow, not 'its momentum'. Nothing says why (θ₂, p₂) is the right pair: on the plane θ₁ = 0 the energy fixes p₁, and this pair keeps areas under the return map, which is why islands and sea can be compared by area. 'Swings down through vertical' counts only the rightward passes (ω₁ > 0), so it gives one dot per full swing period.",
+     "kind": "hole",
+     "fix": "'p₂: the lower rod's angular momentum about the elbow (and p₁ + p₂ is the whole pendulum's angular momentum about the pivot). On this plane energy fixes p₁, so two numbers suffice; the map from one dot to the next keeps areas.'",
+     "evidence": "isl_rods.py: 'p2 - L_lower(about elbow, lab velocities) = 0', 'p1+p2 - L_total(pivot) = 0'; kaggle_topology.py:75 (prev < 0 ≤ cur: rightward crossings only)."
+    },
+    {
+     "where": "scene 1 labels (islands.html:229)",
+     "claim": "calm kick · φ 80.9°, wild kick · φ 21.1°",
+     "problem": "φ is never defined. The kick map and its inverse are not stated.",
+     "kind": "hole",
+     "fix": "State: at rest, hanging, the kick gives p with ½pᵀM(0)⁻¹p = X² + Y² = E, where X = √E cos φ and Y = √E sin φ. Then p₁ = (11X − √7Y)/(4√3) and p₂ = (5X + √7Y)/(4√3). Inverse: X = √3(p₁+p₂)/4, Y = √21(11p₂ − 5p₁)/28. Calm: p = (−0.789, 3.110) J s; wild: p = (8.500, 5.128) J s.",
+     "evidence": "kaggle_topology.py:131-133; isl_sym.py: 'T at theta=0 in X,Y: X**2 + Y**2', inverse {X: √3p1/4+√3p2/4, Y: −5√21p1/28+11√21p2/28}, calm [-0.7895, 3.1096], wild [8.4999, 5.1277]."
+    },
+    {
+     "where": "scenes 10, 12, 13 'K spread' numbers",
+     "claim": "K spread calm 0.020 / islands 0.021 vs wild 0.74 / sea 0.95.",
+     "problem": "No unit is given, and the comparison is confounded. Sea paths reach the top region (2(E−V) as low as 2.05 J, K as low as −10.4), while the calm path keeps 2(E−V) between 60 and 80 J. The spread mostly measures where a path goes, not why it is stable (see the first finding).",
+     "kind": "unclear",
+     "fix": "Give the unit (J s)⁻² and say: 'the sea paths reach the top, where the ruler shrinks and K plunges'.",
+     "evidence": "isl_nums.py: calm 2(E−V) 60.383..80.000; wild 2.050..80.000, K min −10.44."
+    },
+    {
+     "where": "scene 3 caption (islands.html:57)",
+     "claim": "1630 swings of the calm kick … the lower rod within 4.5° of straight up.",
+     "problem": "The 600 s time span appears only in the readout. 'Within 4.5° of straight up' holds at the strobe moments only, while the lower rod spins at 2.7 turns/s.",
+     "kind": "unclear",
+     "fix": "'1630 swings in 600 s … each time the upper rod passes the bottom, the lower rod is within 4.5° of straight up.'",
+     "evidence": "orbits.hits[0] length 1630; T_orbit 600 (kaggle_topology.py:15)."
+    },
+    {
+     "where": "scene 8 readout (islands.html:277) vs stored checks",
+     "claim": "largest gap, geodesic vs real path over 10 s: 1.0e-4 rad",
+     "problem": "This number is the page's interpolation of 0.01-s samples. The notebook's direct comparison gives 3.0e-5 rad. Both are honest, but the readout does not say which it is. The test covers one orbit (calm) for 10 s.",
+     "kind": "ok-but-note",
+     "fix": "Show both: 'geodesic vs path, calm kick, 10 s: 3.0e-5 rad (notebook); 1.0e-4 rad re-read from the stored samples'.",
+     "evidence": "isl_page.py 'geo gap page 1.0e-04'; checks.geodesic_vs_physical_path_max_rad 2.97e-5."
+    },
+    {
+     "where": "islands.html header line 8; kaggle_topology.py:7",
+     "claim": "the space whose shortest paths are the physical paths",
+     "problem": "Geodesics make length stationary. They are shortest only between points closer than the first conjugate point, which domes bring on. The film's word 'straightest' is right; 'shortest' is not in general.",
+     "kind": "ok-but-note",
+     "fix": "In the combined film say 'straightest; shortest between nearby points'.",
+     "evidence": "Standard Jacobi-Maupertuis principle; kaggle_topology.py:7 itself says 'geodesics'."
+    },
+    {
+     "where": "kaggle_topology.py:8-9 comment; withdrawn claim in state.md",
+     "claim": "negative curvature spreads neighbouring geodesics apart (mean K and share of time K < 0 against the Lyapunov exponent)",
+     "problem": "state.md withdrew the claim 'share of time on K<0 vs chaos, r = −0.98'. The data in fact show island paths on saddles more often than sea paths (0.57 vs 0.40). The combined film must not suggest 'saddle means chaos' along a path.",
+     "kind": "ok-but-note",
+     "fix": "Keep the local statement in scene 9, and pair it at once with the alternation mechanism of the first finding.",
+     "evidence": "state.md 15:40 'WITHDRAWN: share of time on K < 0 vs chaos, r = −0.98'; checks share_Kneg_regular_median 0.569, share_Kneg_chaotic_median 0.395."
+    },
+    {
+     "where": "scene 13 label (islands.html:265) vs scene 11 scatter",
+     "claim": "wild: twins part at 1.32 /s",
+     "problem": "1.32 /s is the 60 s series rate (checks.film_wild_twin_rate). The scatter plots λ = 1.16 /s from 600 s for the same kick. Two rates for one kick, with no time span named.",
+     "kind": "unclear",
+     "fix": "Quote one rate with its span, for example 'λ = 1.16 /s (600 s)'.",
+     "evidence": "isl_nums.py: wild lam 1.16222, film twin rate 1.3238."
+    },
+    {
+     "where": "kaggle_topology.py:57 (twin offset)",
+     "claim": "twin started d0 = 1e-8 away in θ₁",
+     "problem": "For the 288 orbits started on the plane, shifting θ₁ alone moves the twin off the energy shell (by up to 4.4e-7 J), because T depends on cos(θ₁−θ₂). For the two kicks at θ = 0 the shift is second order. This is harmless for the sea, but it adds to the slow island drift.",
+     "kind": "ok-but-note",
+     "fix": "Mention it in the methods paragraph, or start twins on the shell.",
+     "evidence": "isl_page.py: 'twin energy offset at section starts: max 4.4e-07 J'."
+    },
+    {
+     "where": "islands.html:51, 59, 229, 274",
+     "claim": "nothing is typed in by hand",
+     "problem": "'290' and 'φ 80.9° / 21.1°' are typed by hand.",
+     "kind": "ok-but-note",
+     "fix": "Read them from FD (orbits.lyapunov.length; the kick angles in the JSON).",
+     "evidence": "islands.html:59 `${'290'}`, :229, :274."
+    },
+    {
+     "where": "islands.html:313",
+     "claim": "comment 'linear interpolation of the stored series'",
+     "problem": "Stale comment: the code on the next line uses cubic Hermite interpolation.",
+     "kind": "ok-but-note",
+     "fix": "Delete the stale line.",
+     "evidence": "islands.html:313-316."
+    }
+   ],
+   "algebra": "Units: m = 1 kg, l = 1 m, g = 9.8 m/s². Angles θ₁ (upper rod) and θ₂ (lower rod) are measured from the downward vertical, in rad. ω = θ̇ in rad/s. ψ = θ₁ − θ₂.\n\n1. Kinetic energy. Two uniform rods: the upper turns about the pivot (I = ml²/3); the lower moves its centre and turns (I_cm = ml²/12). This gives T = ½ ωᵀ M(θ) ω with M = ml² [[A, C cos ψ], [C cos ψ, B]], A = 4/3, B = 1/3, C = 1/2 (kg m²). Potential: V = U₁(1 − cos θ₁) + U₂(1 − cos θ₂), U₁ = (3/2)mgl = 14.7 J, U₂ = ½mgl = 4.9 J. V is 0 hanging and 39.2 J with both rods up. [sympy, isl_rods.py: M and V reproduced; kaggle_topology.py:3, 17]\n\n2. Lagrangian L = T − V. Momenta p = ∂L/∂ω = M ω, in J s = kg m²/s: p₁ = Aω₁ + C cos ψ ω₂, p₂ = C cos ψ ω₁ + Bω₂. Meaning: p₁ + p₂ is the whole pendulum's angular momentum about the pivot; p₂ is the lower rod's angular momentum about the elbow [isl_rods.py]. Inverse: ω = M⁻¹p, with M⁻¹ = (1/Δ)[[B, −C cos ψ], [−C cos ψ, A]], Δ = AB − C² cos²ψ ≥ 7/36 > 0.\n\n3. Energy in momenta: H = T + V = ½ pᵀM⁻¹p + V = (B p₁² − 2C cos ψ p₁p₂ + A p₂²)/(2Δ) + V. Hamilton's equations: θ̇ = M⁻¹p; ṗ₁ = −e − U₁ sin θ₁, ṗ₂ = +e − U₂ sin θ₂, with e = C ω₁ω₂ sin ψ. [kaggle_topology.py:23-26, 36-38]\n\n4. Energy shell. Fix E = 40 J. The 4-D phase space (θ₁, θ₂, p₁, p₂) shrinks to a 3-D shell. At each pose θ the allowed momenta form the ellipse pᵀM⁻¹p = 2(E − V(θ)) (the breathing ellipse). Every pose is allowed because E > 39.2 J.\n\n5. Kicks and φ. From hanging rest (θ = 0), write ½pᵀM(0)⁻¹p = X² + Y² = E with X = √E cos φ, Y = √E sin φ. Then p₁ = (11X − √7Y)/(4√3), p₂ = (5X + √7Y)/(4√3). Inverse: X = √3(p₁ + p₂)/4, Y = √21(11p₂ − 5p₁)/28. Calm φ = 80.86° gives p = (−0.789, 3.110) J s; wild φ = 21.09° gives (8.500, 5.128) J s. [isl_sym.py; kaggle_topology.py:131-133]\n\n6. Fixed dome (for any θ). Let S(θ) be the symmetric square root of M(θ)⁻¹/2 and R a fixed rotation, chosen so that at θ = 0 the axes are X, Y of step 5. Set (X, Y) = R S(θ) p, so that X² + Y² = T. Inverse: p = S(θ)⁻¹ Rᵀ (X, Y). With Z = √V, the state rides on the fixed dome X² + Y² + Z² = E. [state.md 14:38]\n\n7. Strobe (Poincaré section). Σ = {θ₁ = 0 mod 2π, ω₁ > 0}. On Σ the energy fixes p₁ given (θ₂, p₂): p₁ = (C c p₂ + √disc)/B, with c = cos θ₂, disc = (C c p₂)² − B(A p₂² − 2Δ(E − U₂(1 − c))) ≥ 0 [kaggle_topology.py:139-144]. So (θ₂, p₂) are coordinates on Σ. The return map (θ₂, p₂) → (θ₂′, p₂′) keeps areas, because it is canonical. A regular motion lies on a 2-D torus in the 3-D shell and cuts Σ in a closed curve. A chaotic one fills an area. Test: the mean nearest-neighbour gap of n dots falls as n⁻¹ for a curve and n^(−1/2) for an area. Calm 0.99, wild 0.53.\n\n8. Twins (Lyapunov exponent). λ = lim (1/t) Σ ln(dₖ/d₀), with d₀ = 1e-8, renormalised every 0.1 s, t = 600 s. Islands have λ ≤ 0.040 /s and the sea 0.885-1.341 /s; the split at 0.1 /s sits in a clean gap. The calm kick is a 1:1 lock: the lower rod turns once per upper swing (163 : 163 in 60 s). On an island a second quantity is kept: the torus action I = (1/2π)∮ p·dθ around a cycle of the torus. The film's stand-in is ∫p₂dθ₂ per lower-rod turn: 0.36 % spread for calm, 33 % for wild.\n\n9. Jacobi metric (the new section). On the shell, p·θ̇ = ωᵀMω = 2T = 2(E − V). Hence p·dθ = √(2(E − V)) · √(dθᵀM dθ). Define the ruler ds² = 2(E − V) dθᵀM dθ, that is g_J = 2(E − V) M, so the abbreviated action is W = ∫p·dθ = ∫ds.\nMaupertuis-Jacobi principle: among paths of energy E between two poses, the real one makes W stationary, so it is a geodesic of g_J: straightest, and shortest between nearby points. Optical picture: n(θ) = √(2(E − V)) = |p| measured with M⁻¹, the size of the breathing ellipse. The pendulum moves like light in glass with index n.\nClock: ds/dt = 2(E − V), so dt = ds/(2(E − V)). Units: s in J s, g_J in J²s².\n[isl_sym.py: geodesic equation = Newton at a test state, unit speed 1.000; notebook gap 3.0e-5 rad over 10 s]\n\n10. Curvature. For g_J = f M with f = 2(E − V): K_J = (K_M − Δ_M ln √f)/f. Here K_M = 126 cos ψ/(81 cos⁴ψ − 288 cos²ψ + 256) is the curvature of the machine's own kinetic ruler, and Δ_M is the Laplacian of M. [isl_sym.py: equal to R₁₂₁₂/det g at two test points.] Units: (J s)⁻². At 40 J: K = +0.0413 hanging, −21.36 both up; the range is −21.4 to +1.12; K < 0 on 42.8 % of the angle torus.\n\n11. Geodesic deviation. Let J(s) be the perpendicular gap between neighbouring geodesics of the same energy, in J s. Then J″ + K(s) J = 0, with ′ = d/ds; this is exact on a 2-D surface. In time: dJ/dt = f J′, dJ′/dt = −f K J [kaggle_topology.py:64-70]. Constant K > 0: J oscillates. Constant K < 0: J grows like e^(√(−K)·s).\n\n12. Exponent from geometry. λ_J = lim (1/t) ln ‖(J, J′)‖ equals λ, because step 11 is the linearised motion normal to the path. Measured on the 253 sea orbits: median ratio 0.997, correlation 0.998. On the 37 islands both are ≤ 0.04 /s.\n\n13. Why islands hold (corrected). Along the calm path K alternates (−0.045 … +0.041, mean −0.0051 (J s)⁻²). Frozen at its mean, step 11 would give growth at 4.9 /s; the real alternation gives about 0 (Floquet/Mathieu stability, like alternating-gradient focusing). Sea paths pass near the top, where f falls to 2 J and K to −10, and the rhythm breaks."
+  },
+  {
+   "mistakes": [
+    {
+     "said": "Island B (the bottom island of the 40 J section, p2 < 0): 'the lower rod swings and never turns over'; the control carries the pendulum 'top island (spinning) -> bottom island (swinging)'.",
+     "truth": "On island B the lower rod spins BACKWARDS without stopping, about 2.6 turns/s, with ω2 < 0 at all times. It is phase-locked, so at each strobe its angle stays within |θ2| < 2.34. On island A it spins forwards, about 2.5–2.7 turns/s. In both, the upper rod only swings. The transfer A -> B reverses the lower rod's spin. New, exact point: B is A seen in a mirror. H is unchanged under (θ, p) -> (−θ, −p). If the calm orbit's downward crossings of θ1 = 0 are mirrored, they land at θ2 −0.16…0.37, p2 −3.45…−3.11, which is inside B's region. Island A looks different only because the section keeps ω1 > 0 alone.",
+     "where_said": "tools/fig13/kaggle_control.py header; notes/fig13/bigstructure/state.md 6 Dec 15:40 entries; told to Numa",
+     "still_present_in": [
+      "tools/fig13/kaggle_control.py:9",
+      "notes/fig13/bigstructure/state.md:188",
+      "notes/fig13/bigstructure/state.md:193"
+     ],
+     "evidence": "Correction recorded at notes/fig13/bigstructure/state.md:220-221 and :229. Recomputed (scratchpad an3.py, RK4 h = 0.05/60 s, 10 s from stored starts in tools/fig13/gift/topology_film.json). B orbits 98, 74, 206: lower rod −2.672, −2.566, −2.572 turns/s; ω2 between −23.2 and −12.6 rad/s, never positive; |θ1| ≤ 1.06. A orbits 0 (calm) and 9: +2.718 and +2.543 turns/s, ω2 between 12.4 and 23.4. Mirror test (an4.py): calm crossings with ω1 < 0, mirrored, lie at a median distance of 0.165 from stored B dots and inside B's band (B dots: p2 −4.82…−2.41, |θ2| ≤ 2.34; an1.py)."
+    },
+    {
+     "said": "The calm kick (φ 80.86°) lies on the bottom island.",
+     "truth": "The calm kick lies on the TOP island A. Its section dots have p2 3.10–3.30, centred on θ2 = π (|θ2 − π| ≤ 0.08): the lower rod points up each time the upper rod passes straight down. It is a 1:1 lock: one lower-rod turn per upper-rod period of 0.368 s (163 crossings and 163.0 turns in 60 s).",
+     "where_said": "said to Numa in chat (notes/fig13/bigstructure/state.md:188: 'I said \"bottom\" to Numa earlier: wrong')",
+     "still_present_in": [],
+     "evidence": "notes/fig13/bigstructure/state.md:187-188. topology_film.json orbit 0: p2 3.10..3.30, θ2 − π within ±0.08 (an1.py, scratchpad check). 163 upward crossings in 60 s gives a period of 0.368 s, and θ2 grows 1024.0 rad = 163.0 turns (an2.py, an4.py). The code already says 'top island' correctly at tools/fig13/kaggle_control.py:8 and asserts it at :109."
+    },
+    {
+     "said": "The share of time an orbit spends on negative curvature (K < 0) tracks its chaos, r = −0.98. Implied mechanism in the code header: negative curvature spreads neighbouring geodesics apart, so it drives chaos.",
+     "truth": "WITHDRAWN: the r comes from two clusters, not a trend. The data run the other way from the naive picture. Island orbits spend MORE time on K < 0 (median 0.57) than sea orbits (0.40). The calm path's mean curvature along its length is negative (−0.0033), the wild one's about zero (−0.0010). Sign or mean of K does not separate calm from wild.",
+     "where_said": "fig-13-topology v1–v3 report (notes/fig13/bigstructure/state.md 6 Dec 15:40)",
+     "still_present_in": [
+      "tools/fig13/kaggle_topology.py:8-9"
+     ],
+     "evidence": "Withdrawal at notes/fig13/bigstructure/state.md:185-186. Stored checks in tools/fig13/gift/topology_film.json: share_Kneg_regular_median 0.569, share_Kneg_chaotic_median 0.395 (an1.py). Mean K weighted by length along the path: calm −0.00328, wild −0.00103 (an7.py)."
+    },
+    {
+     "said": "Transfer A -> B: 'median total |Δp| 7.00 vs direct jump 9.51, ratio 0.74, the sea carries it for free'.",
+     "truth": "WITHDRAWN. (a) The calm state has no one-kick route to B at all. Its dots sit at |θ2| ≥ 3.06; B's dots at |θ2| ≤ 2.34. The 9.51 is a jump from a different A orbit at the island's edge. (b) Counting the failed tries, the impulse per success is 44.3 over all 336 tries, 4.66× the 9.51. Using only the two exit kicks that work (−2.7: 25/40 held; +1.3: 10/16) it is 10.71, 1.13×. (c) The exit kick is about 89 % of the cost. (d) Each success takes 2500–3350 s. Nothing comes 'for free'.",
+     "where_said": "fig-13-control v3 result (state.md 6 Dec 16:45), its R2 index note, script header",
+     "still_present_in": [
+      "tools/fig13/kaggle_control.py:9-10",
+      "tools/fig13/kaggle_control.py:114-131",
+      "tools/fig13/kaggle_control.py:186",
+      "notes/fig13/runs/r2/control-40J.json:6",
+      "notes/fig13/bigstructure/state.md:210"
+     ],
+     "evidence": "Withdrawal at notes/fig13/bigstructure/state.md:222-226. Gap between the islands checked on the stored dots (an1.py): calm θ2 within ±0.08 of π; B max |θ2| = 2.34 (orbit 206). The direct jump in tools/fig13/kaggle_control.py:124-130 is the smallest over ALL A dots, not from the calm state. :186 still computes cost_ratio_median, the withdrawn 0.74."
+    },
+    {
+     "said": "'Held on B' = twin Lyapunov rate < 0.05 /s over 600 s, and 'regular/island' = twin rate < 0.1 /s, both measured with a twin.",
+     "truth": "follow() in the control script and orbits() in the topology script never wrap the angles. θ2 grows to about 10^4 rad, so float64 rounding swamps a 1e-8 offset. The measured rate then depends on the offset rather than on the motion. Recomputed for the calm kick over 600 s: unwrapped 0.0013 / 0.0046 / 0.314 /s at d0 = 1e-6 / 1e-8 / 1e-10; wrapped 0.0013 / 0.0013 / 0.0017. Over 2400 s the unwrapped values were 0.0022 / 0.0346 / 0.557. The 600 s verdicts happen to survive, and the hold was confirmed another way (4000 s runs, 20 000 s runs, closed curves). Still, the island rates quoted (calm 0.0100 /s in topology_film.json) are rounding, not physics, and 'λ < 0.05' is not a valid test beyond about 600 s. The header also promises 'all later dots … on B's curves', but held only tests the region p2 < 0, |θ2| < 2.45: nearB is computed and not used.",
+     "where_said": "tools/fig13/kaggle_control.py, tools/fig13/kaggle_topology.py, control v3 report",
+     "still_present_in": [
+      "tools/fig13/kaggle_control.py:11",
+      "tools/fig13/kaggle_control.py:65-79",
+      "tools/fig13/kaggle_control.py:102",
+      "tools/fig13/kaggle_control.py:180",
+      "tools/fig13/kaggle_topology.py:57-81"
+     ],
+     "evidence": "Recorded at notes/fig13/bigstructure/state.md:227-228; hold confirmed independently at :217-219. Recomputed in scratchpad an5.py (numba 0.68.1, same RK4 and renormalisation every 120 steps): the six numbers above. Stored calm rate 0.01004 in topology_film.json (an1.py)."
+    },
+    {
+     "said": "run_to_crossing lands 'exactly on the section' (θ1 set to 0).",
+     "truth": "It sets θ1 = 0 after an interpolated sub-step without restoring the energy. Over long waits the drift reaches −0.097 J. The energy-keeping kick recomputes p1 from E = 40, which hides the drift only at kick moments.",
+     "where_said": "tools/fig13/kaggle_control.py",
+     "still_present_in": [
+      "tools/fig13/kaggle_control.py:51-62"
+     ],
+     "evidence": "notes/fig13/bigstructure/state.md:228-229; code tools/fig13/kaggle_control.py:58-60 (returns [0.0, wrap(a2), a3, a4] with no energy fix)."
+    },
+    {
+     "said": "Islands film: '290 KICKS … Each kick of 40 J leaves its dots … the islands (37 kicks) … the sea (253)'; readout '290 kicks of 40 J'; 'For all 290 kicks'.",
+     "truth": "Only 2 of the 290 orbits are kicks, meaning starts with both rods hanging straight (θ1 = θ2 = 0). The other 288 start ON the section, with θ1 = 0, θ2 on a 24-point grid, p2 across its range and p1 from the energy. They are 'motions of 40 J', not kicks, and most cannot be reached by a kick from rest.",
+     "where_said": "tools/fig13/gift/islands.html (film 'Islands in a sea')",
+     "still_present_in": [
+      "tools/fig13/gift/islands.html:10",
+      "tools/fig13/gift/islands.html:59",
+      "tools/fig13/gift/islands.html:65",
+      "tools/fig13/gift/islands.html:274"
+     ],
+     "evidence": "tools/fig13/kaggle_topology.py:135-145 (section_starts: θ1 = 0, θ2 grid) and :181 (S = calm, wild, then section starts). Count of starts with θ1 = θ2 = 0 in topology_film.json: 2 of 290 (an1.py)."
+    },
+    {
+     "said": "Islands film scene 1: 'The same two kicks as in the last film'.",
+     "truth": "Not for the wild kick. The islands film uses φ = 80.86° and 21.09° (kaggle_topology.py). 'What a trajectory is', the dome and the ellipse films use the crowds.json kicks, φ = 80.859375° and 21.09375°. The two wild kicks differ by 0.00375° and their angles part by more than 0.1 rad after 3.6 s. After that they are different pendulums. The two calm kicks stay together for 600 s. The combined film must use one pair of kicks from one source.",
+     "where_said": "tools/fig13/gift/islands.html",
+     "still_present_in": [
+      "tools/fig13/gift/islands.html:55",
+      "tools/fig13/kaggle_topology.py:181",
+      "tools/fig13/kaggle_control.py:94"
+     ],
+     "evidence": "crowds.json phi_deg: calm 80.859375, chaos 21.09375 (python read of tools/fig13/gift/crowds.json). Loaded at tools/fig13/gift/trajectory.html:311 and dome.html:221. kaggle_topology.py:181 uses kick(E, 80.86) and kick(E, 21.09). Scratchpad an6.py: wild pair parts (angle gap > 0.1 rad) at 3.575 s; calm pair never within 600 s."
+    },
+    {
+     "said": "Islands film scene 11 'THE PROOF — Geometry alone predicts the chaos: for all 290 kicks the growth rate from the swing equals the rate at which real twins part, median ratio 0.997'.",
+     "truth": "The ratio 0.997 and correlation 0.998 are computed only over the 253 sea orbits. For the 37 island orbits both rates are near zero and the twin rate is rounding (see the unwrapped-twin entry). In two dimensions, J″ + K J = 0 for the normal deviation is exact. It is also fed K along the true trajectory, so the match is an identity that checks the code, not a prediction by geometry alone. The note itself says so ('a theorem confirmed, proves the geometry code').",
+     "where_said": "tools/fig13/gift/islands.html",
+     "still_present_in": [
+      "tools/fig13/gift/islands.html:65",
+      "tools/fig13/gift/islands.html:320"
+     ],
+     "evidence": "notes/fig13/bigstructure/state.md:184-185. tools/fig13/kaggle_topology.py:221-224 (ratio and corr over cha only); islands.html:320 (ratio = cha.map …). Stored checks jlc_vs_lyapunov_chaotic_median_ratio 0.99689, corr 0.99805, n_chaotic 253 (an1.py)."
+    },
+    {
+     "said": "Islands film scene 12 'WHY ISLANDS HOLD — Nothing pumps the swing: along an island path K stays almost constant (spread 0.021), so the swing is never pumped; in the sea it jumps (0.95)'.",
+     "truth": "The causal story is wrong. Along the calm path the length-weighted mean curvature is NEGATIVE (−0.0033). If K were frozen at that mean, neighbours would part at about √0.0033 × ⟨ds/dt⟩ = 3.96 /s, three times faster than the wild kick really parts (1.32 /s). The calm motion is stable BECAUSE K oscillates: a parametric, Kapitza-like stabilisation. Also, all 37 island orbits, on A and on B, have the same K spread of 0.020–0.021. That spread is just the sweep of K(θ1 ≈ 0, θ2) as the lower rod spins (K(0,0) = +0.041, K(0,π) = −0.045). The sea's large spread comes from passes near both-rods-up, where E − V ≈ 1 J and K reaches −10.4 (minimum −21.4 at (π,π)). The K spread is a sign of visiting the top, not a measured cause of chaos.",
+     "where_said": "tools/fig13/gift/islands.html; state.md 6 Dec 15:40 ('K spread … islands 0.021 vs sea 0.95' as an explanation)",
+     "still_present_in": [
+      "tools/fig13/gift/islands.html:66",
+      "tools/fig13/gift/islands.html:281",
+      "tools/fig13/gift/islands.html:349"
+     ],
+     "evidence": "Scratchpad an7.py on topology_film.json series: calm time-mean K −0.00507, length-mean −0.00328, ⟨ds/dt⟩ 69.11 J, giving a constant-K rate of 3.96 /s; stored calm J rate −0.0062 /s (bounded). Wild: length-mean K −0.00103, stored rate 1.306 /s. an2.py: wild K min −10.44 where E − V min = 1.025 J; K grid min −21.36 at (π, π), K(0,0) = 0.0413, K(0,π) = −0.0449. an1.py: K_rms of every island orbit 0.020–0.021, sea minimum 0.62."
+    },
+    {
+     "said": "Islands film scene 10: 'The gap J between two neighbouring paths obeys J″ + K·J = 0: a swing whose stiffness K changes along the way', drawn against time t in seconds.",
+     "truth": "The primes are derivatives along the arc length s of the Jacobi metric, with ds/dt = 2(E − V), not along time. In time the same equation reads J̈ − (ẇ/w) J̇ + w² K J = 0 with w = 2(E − V). The stiffness felt in time is w²K = 4(E − V)²K, which along the calm path runs from −164 to +265 /s², so calm motion is not 'K barely moves' in time. The film never says which clock the swing runs on. This is one of the algebra holes Numa named.",
+     "where_said": "tools/fig13/gift/islands.html",
+     "still_present_in": [
+      "tools/fig13/gift/islands.html:64",
+      "tools/fig13/gift/islands.html:181"
+     ],
+     "evidence": "Code integrates in time with d/ds = (1/w) d/dt: tools/fig13/kaggle_topology.py:64-70. Time form derived from J″ = (1/w²)J̈ − (ẇ/w³)J̇. Range of w²K along the stored calm series: −163.7 to 264.5 (an7.py)."
+    },
+    {
+     "said": "Units of the curvature axis: 'curvature K along the path (1/m²·J⁻¹ units of the metric)'.",
+     "truth": "g_J = 2(E − V)M has units J·kg·m² = (kg·m²/s)², so arc length s has units of action (J·s). The Gaussian curvature K therefore has units 1/(J·s)² = s²/(kg²·m⁴), not 1/(m²·J).",
+     "where_said": "tools/fig13/gift/islands.html scene 10 label",
+     "still_present_in": [
+      "tools/fig13/gift/islands.html:172"
+     ],
+     "evidence": "Metric g = 2(E − V)·M with M in kg·m² (A = 4/3 etc. for m = 1 kg, l = 1 m: tools/fig13/kaggle_topology.py:2-3,150-151); K = R_1212/det g (kaggle_topology.py:155) scales as 1/g."
+    },
+    {
+     "said": "The letter K means motion (kinetic) energy in the ellipse, dome and trajectory films and the notes, and Gaussian curvature in the islands film.",
+     "truth": "One symbol for two quantities. A combined film that shows 'K = 40 J − V' and then 'K from −21.4 to 1.12' will confuse. Use T (or E_kin) for motion energy and K for curvature, or K_G.",
+     "where_said": "films ellipse, dome, trajectory vs islands; daughter INDEX",
+     "still_present_in": [
+      "tools/fig13/gift/ellipse.html:138",
+      "tools/fig13/gift/ellipse.html:140",
+      "tools/fig13/gift/ellipse.html:162",
+      "tools/fig13/gift/trajectory.html:52",
+      "tools/fig13/gift/dome.html:153",
+      "notes/fig13/collection/daughter/INDEX.md:20",
+      "notes/fig13/collection/daughter/INDEX.md:42",
+      "tools/fig13/gift/islands.html:63-66",
+      "tools/fig13/gift/islands.html:172",
+      "tools/fig13/gift/islands.html:278-279"
+     ],
+     "evidence": "grep of the files listed (lines quoted above)."
+    },
+    {
+     "said": "Ellipse film scene 4: 'ONLY ONE THING IS KEPT — motion plus height stays fixed', said of both the calm and the wild point.",
+     "truth": "For the calm kick this contradicts the other three films. The calm motion lies on an island torus and keeps a second quantity as well (dome scene 6, trajectory scene 11, islands scene 7). Only the wild motion keeps just its energy.",
+     "where_said": "tools/fig13/gift/ellipse.html",
+     "still_present_in": [
+      "tools/fig13/gift/ellipse.html:47"
+     ],
+     "evidence": "Contradicting captions: tools/fig13/gift/dome.html:52, tools/fig13/gift/trajectory.html:59, tools/fig13/gift/islands.html:61. Calm is regular: stored twin rate 0.010 and J rate −0.006 /s, against wild 1.32 /s (topology_film.json checks, an1.py)."
+    },
+    {
+     "said": "Ellipse film scene 2: 'As the rods rise, energy turns into height, so the ellipse … shrinks and turns'. INDEX: the ellipse wiggles because 'energy moves between motion and height'.",
+     "truth": "Two separate causes. The size of the ellipse comes from height: its semi-axes scale with √(2(E − V)). Its shape and tilt come only from the fold angle θ1 − θ2, through M(θ) = [[A, C cos(θ1 − θ2)], [C cos(θ1 − θ2), B]]. Rods rising does not turn it; folding does. The dome film already says this correctly ('Height and shape').",
+     "where_said": "tools/fig13/gift/ellipse.html; notes/fig13/collection/daughter/INDEX.md",
+     "still_present_in": [
+      "tools/fig13/gift/ellipse.html:45",
+      "notes/fig13/collection/daughter/INDEX.md:42"
+     ],
+     "evidence": "ellipsePts in tools/fig13/gift/ellipse.html:84-89: tilt and eigenvalues use only c = C·cos(q1 − q2); radius r = 2(E − V). Correct wording in tools/fig13/gift/dome.html:49."
+    },
+    {
+     "said": "Islands film scene 7 'THE SECOND RULE — One more quantity is kept: every full turn of the lower rod carries the same action ∮p2 dθ2'.",
+     "truth": "The per-turn integral of p2 dθ2 along the path is not the kept quantity, and it is not 'the same': it varies by 0.4 % (calm) and by a median of 3.2 % on island orbits. The quantity a torus keeps is its action, an integral of p1 dθ1 + p2 dθ2 over a closed loop on the torus. The calm per-turn value is nearly constant mainly because the calm motion is close to a 1:1 locked periodic orbit, so one lower-rod turn nearly closes the loop. The caption states sameness and then a variation, and it does not define the action.",
+     "where_said": "tools/fig13/gift/islands.html",
+     "still_present_in": [
+      "tools/fig13/gift/islands.html:61"
+     ],
+     "evidence": "Stored checks: film_calm_action_rel_spread 0.0036, lower_rod_action_spread_regular_median 0.032, chaotic 0.50 (an1.py). Per-turn integral of p2 dθ2 only: tools/fig13/kaggle_topology.py:71-73, 111-113. 1:1 lock: 163 crossings and 163.0 turns in 60 s (an4.py, an2.py)."
+    },
+    {
+     "said": "Trajectory film last scene: 'Black on the map: the trajectory has a groove, and twins stay together. Red: no groove, and twins part.'",
+     "truth": "Black means 'not parted within the watch' (95.8 s or 958 s), not 'regular'. Near borders much black is slow chaos, or starts never followed (z2). Some red at high energy is regular motion whose twins drift apart by shear: at 500–600 J about 18 % of partings look like shear. Colour and groove agree mostly, not by definition.",
+     "where_said": "tools/fig13/gift/trajectory.html",
+     "still_present_in": [
+      "tools/fig13/gift/trajectory.html:60"
+     ],
+     "evidence": "notes/fig13/RUNS.md:32 (v5: 'the black near the border is slow chaos'), RUNS.md:41 (z2: 'black beside the fingers may be unfollowed, not calm'), notes/fig13/bigstructure/state.md:158-160 (shear test: 18 % shear-like at 500–600 J)."
+    },
+    {
+     "said": "Dome and trajectory films: 'a calm kick covers 2.8 % of the dome in 60 s, a wild one 69.1 %', given as a property of the motion.",
+     "truth": "The numbers depend on a choice of axes. (X, Y) = R·S(θ)·p uses the symmetric square root S of M⁻¹/2. Any rotation Q(θ) applied after it also gives X² + Y² = motion energy, but moves points around the dome. Sector coverage, 288 cells including 24 azimuth sectors, is therefore not unique. The map from the 3-D energy surface to the 2-D dome also loses the angles. The calm-versus-wild contrast is fair; the percentages need 'with these axes'.",
+     "where_said": "tools/fig13/gift/dome.html, trajectory.html, INDEX, state.md",
+     "still_present_in": [
+      "tools/fig13/gift/trajectory.html:57-58",
+      "tools/fig13/gift/dome.html:200",
+      "notes/fig13/collection/daughter/INDEX.md:88",
+      "notes/fig13/bigstructure/state.md:89"
+     ],
+     "evidence": "tools/fig13/gift/dome.html:76-90 (Sroot = symmetric root, fixed R, XYZ) and :100-101 (coverage: 12 bands × 24 azimuth sectors). |Q S p|² = |S p|² for any rotation Q."
+    },
+    {
+     "said": "Topology picture title: 'blue = regular (λ ≤ 0.05/s)'.",
+     "truth": "The run classifies regular as λ < 0.1 /s (and the film uses 0.1). The 0.05 is only a colour cut. No orbit falls between the two (islands at most 0.040, sea at least 0.885), but the labels disagree.",
+     "where_said": "tools/fig13/kaggle_topology.py",
+     "still_present_in": [
+      "tools/fig13/kaggle_topology.py:235-236"
+     ],
+     "evidence": "tools/fig13/kaggle_topology.py:221 (reg = lam < 0.1); islands.html:316 (< 0.1). Rates: an1.py (reg max 0.0403, cha min 0.8848)."
+    },
+    {
+     "said": "Control: 'left A' = p2 outside 0.6 … 4.9.",
+     "truth": "Island A is a patch centred on θ2 = π (|θ2 − π| ≤ 1.42), not a band across all θ2. A sea state with p2 in 0.6–4.9 but θ2 near 0 counts as 'still on A', so left_A undercounts.",
+     "where_said": "tools/fig13/kaggle_control.py",
+     "still_present_in": [
+      "tools/fig13/kaggle_control.py:153"
+     ],
+     "evidence": "Stored A orbits' |θ2 − π| ranges: calm ±0.08, outermost (orbits 9, 285) −1.30…1.42 (scratchpad check of topology_film.json)."
+    },
+    {
+     "said": "Casetti-Pettini-Cohen eq. (41), as written, used for the Jacobi-metric exponent.",
+     "truth": "Recorded correction: for this metric their eq. 41 is off by a factor 2. Eqs. 39–40, the exact 2-D Jacobi equation, are the ones used and cited. Nothing in the repository uses eq. 41.",
+     "where_said": "research workflow wf_474b6fd8-816",
+     "still_present_in": [],
+     "evidence": "notes/fig13/bigstructure/state.md:189-190; islands.html:16 and :280 cite eqs. 39–40 only (grep). Not re-derived here: the paper was not opened in this pass."
+    },
+    {
+     "said": "Records that are now out of date: the dome scene-1 label and ellipse scene-3 trail 'to fix after his verdict'; shear test and third proof leg 'to do'; 'the α/D_cut gap is unresolved' and 'cut dimension not flat'; r1's high-energy floor 'untested'.",
+     "truth": "All are done or solved. Dome v2 and ellipse v3 were re-rendered 6 Dec with the fixes. The shear test was run (about 82 % of the 500–600 J floor is chaos). The third proof leg is in hand. The cut-dimension gap was closed (D_cut 0.55–0.59 along E, 0.50–0.55 along φ; D = 1.55).",
+     "where_said": "state.md 'Next'; daughter INDEX §6–7; RUNS.md rows r1, z4",
+     "still_present_in": [
+      "notes/fig13/bigstructure/state.md:249-251",
+      "notes/fig13/bigstructure/state.md:254-255",
+      "notes/fig13/collection/daughter/INDEX.md:83",
+      "notes/fig13/collection/daughter/INDEX.md:103-105",
+      "notes/fig13/collection/daughter/INDEX.md:110-111",
+      "notes/fig13/RUNS.md:39",
+      "notes/fig13/RUNS.md:43"
+     ],
+     "evidence": "Fixed or solved per notes/fig13/RUNS.md:114-115 (dome v2, ellipse v3) and notes/fig13/bigstructure/state.md:150-162 (cut dimension, shear test, third proof leg)."
+    },
+    {
+     "said": "'One row in RUNS.md per computation'; the daughter INDEX lists 'everything it did'.",
+     "truth": "Neither file has rows for fig-13-topology v1–v3, fig-13-control v1–v3, or the film 'Islands in a sea' v1–v4, although their data are in R2 (topology-40J.json, control-40J.json, films-islands.json). The data behind the combined film are therefore not catalogued where the rules say.",
+     "where_said": "rule at notes/fig13/bigstructure/state.md:9",
+     "still_present_in": [
+      "notes/fig13/RUNS.md",
+      "notes/fig13/collection/daughter/INDEX.md"
+     ],
+     "evidence": "grep -niE 'topology|control|islands' on both files finds only fractal-test 'controls' and 'tree island' (no topology, control-run or islands-film rows). The R2 indexes exist: notes/fig13/runs/r2/topology-40J.json, control-40J.json, films-islands.json."
+    },
+    {
+     "said": "Film and run defects found earlier and already fixed (for the record).",
+     "truth": "Fixed, and none still in the code. (1) Crowds and ellipse films: early captions contradicted their own measured spreads, and an arbitrary 1e-6 J energy limit was used. (2) Trajectory v1: readouts overflowed and θ2 was shown unwrapped. (3) Islands v2: the calm loop sat on the θ2 = π seam and split into two specks; fixed by centring on π and a ×16 zoom. (4) Islands v3: the loop left the screen on zoom-out; fixed by tying pan to zoom. (5) Control v2: the capture loop did 'break' on a 5 s gap without a crossing, so 0 of 56 escapes reached B; fixed with 'continue' and T_wait 3000 s.",
+     "where_said": "notes/fig13/bigstructure/state.md",
+     "still_present_in": [],
+     "evidence": "notes/fig13/bigstructure/state.md:80-81, :125-128, :197-205, :213-214. Fix visible at tools/fig13/kaggle_control.py:152 (continue) and :17 (T_wait 3000)."
+    }
+   ]
+  },
+  {
+   "verdict": "flawed",
+   "problems": [
+    {
+     "item": "curvature_and_swing 6 and pitfall 2: 'the island holds because its mean, wobble size and rhythm sit in a stable window of a pumped swing (Kapitza-like)'",
+     "problem": "This gets cause and effect backwards, and the model does not fit the real behaviour. In 2-D, J'' + K J = 0 is just the linearised motion on the energy shell written in Jacobi arc length. A bounded J therefore re-states regularity; it does not cause it. The cause is the invariant torus, the second kept quantity. Also, on a KAM torus the sideways gap generically grows linearly (shear between neighbouring tori). That is the marginal case, a Floquet multiplier of 1 with a Jordan block. The pure-cosine Mathieu proxy instead gives an elliptic, strictly bounded swing (|trace| 0.39, multiplier modulus exactly 1.0000). So 'lands in a stable window' overstates it. The Kapitza analogy is also only marginal: W^2/K1 = 0.061/0.0287 ≈ 2.1, not >> 1. Present the Mathieu numbers as an illustration of why a wobbling stiffness can hold a gap, not as the reason the island exists.",
+     "evidence": "My Floquet run /tmp/claude-0/s/145572802776/scratchpad/groundwork/adv/mat.py: calm (K̄=-0.00329, K1=0.0287, W=2π/25.44=0.247) trace -0.392, max |eigenvalue| 1.0000000000002 (elliptic); no wobble 4.53; mean 0 gives 2.29; Kapitza effective stiffness K̄+K1²/(2W²)=+0.00346. Stored film_calm_twin_rate +0.0064/s and ln_twin at 60 s = +0.382 (topology_film.json calm series col 7) fit slow marginal growth, not a bounded elliptic swing. The derivation's own 'the same as stored film_calm_lnJ_rate' (-0.0062) is a finite-time number, not an exponent."
+    },
+    {
+     "item": "islands.html 'THE PROOF' scene (not listed in pitfalls)",
+     "problem": "'Geometry alone predicts the chaos' overstates the result. In 2-D the Jacobi equation is exactly the linearised flow, so the median ratio of 0.997 between the J rate and the twin rate checks an identity and the code. It is not an independent prediction. The notes already call it 'a theorem confirmed'. The combined film must not carry the word 'predicts'.",
+     "evidence": "tools/fig13/gift/islands.html:65; notes/fig13/bigstructure/state.md:184 ('a theorem confirmed, proves the geometry code'); CPC cond-mat/9912092 eqs. 39-40 (cpc.txt lines ~820-835)."
+    },
+    {
+     "item": "pitfall 2 (incomplete list of the 'K constant' error)",
+     "problem": "The same wrong claim appears in two more places that the pitfalls do not cite. Scene 10's caption says 'Calm: K barely moves', and the page header comment says 'why islands hold (the curvature along the path barely changes)'. Both must go, along with line 66.",
+     "evidence": "grep: tools/fig13/gift/islands.html:64 'Calm: K barely moves. Wild: K jumps.'; islands.html:13 'why islands hold (the curvature along the path barely changes)'. Calm K: mean -0.00507, std 0.0203, min -0.0449, max +0.0413 (my read of topology_film.json calm series col 5)."
+    },
+    {
+     "item": "pitfall 9 / sources: where the 'lower rod swings on island B' error lives",
+     "problem": "The pitfall cites only state.md. The wrong statement is still in the code: the comment in kaggle_control.py says B is where 'the lower rod swings and never turns over'. The combined film's data step draws on kaggle_control.py, so this comment is a live source of the mistake the user named, and it must be listed and not copied. (The calm kick on island A, lower rod spinning forward, is confirmed: 162.98 forward turns in 60 s.)",
+     "evidence": "tools/fig13/kaggle_control.py:9; notes/fig13/bigstructure/state.md:220-221,229; topology_film.json calm series: (th2[end]-th2[0])/2π = +162.975."
+    },
+    {
+     "item": "pitfall 10 / sources: Albu-Schäffer & Sachtler eq. 10",
+     "problem": "The derivation says only the abstract was read and that it does not mention the Jacobi metric. But the existing film cites that paper's eq. (10) as a theory source, and the notes say 'sources confirmed (Albu-Schäffer & Sachtler eq. 10)'. One of the two claims is wrong. Until someone reads eq. 10 in full, both citations must be removed or downgraded. The pitfall names neither location.",
+     "evidence": "tools/fig13/gift/islands.html:16-17 ('Albu-Schaeffer and Sachtler, arXiv 2211.08165, eq. (10)'); notes/fig13/bigstructure/state.md:189; derivation sources entry 3 ('abstract only')."
+    },
+    {
+     "item": "picture: 'Light takes the path of least optical length'",
+     "problem": "Overstated. Fermat's and Maupertuis' principles make the length stationary, not least. Jacobi geodesics stop being minimising past conjugate points, which come quickly where K > 0. Step 3 of the derivation correctly says 'stationary'; the picture should too.",
+     "evidence": "derivation step 3 vs picture paragraph 1; CPC eq. 8 (cpc.txt ~line 398) states δA = 0, not a minimum."
+    },
+    {
+     "item": "derivation step 8 / numbers 'CPC eq. 41 factor': 'twice that for 2(E−V)·identity'",
+     "problem": "The wording is ambiguous and reads as the wrong direction. Doubling the metric halves the curvature. For g = 2(E−V)δ the true scalar curvature is R = eq41/2, so eq. 41 equals 2R = 4K. As written, 'twice that' can be read as R being twice eq. 41. Also worth stating: CPC's own eq. 9 uses the 2(E−V) convention, so eq. 41 contradicts the paper's own eq. 9 by a factor of 2. It is not simply 'in the (E−V) convention'.",
+     "evidence": "Analytic: g=c(E−V)δ, K = [ΔV/(E−V)² + (∇V)²/(E−V)³]/(2c), so R=2K=eq41/c. CPC eq. 9 gij=2[E−V]δij and eq. 41 (cpc.txt lines ~405 and ~862). My sympy /tmp/claude-0/s/145572802776/scratchpad/groundwork/adv/chk.py: K(2(E−V)M)/K((E−V)M) = 0.5."
+    },
+    {
+     "item": "curvature_and_swing 2: 'landscape term alone is negative on only 14.9 %'",
+     "problem": "The number is correct, but it is easy to misread as CPC's flat-metric curvature. It is the term −Δ_M f/(2(E−V)) with the Laplacian of the curved M. The curvature of 2(E−V)·identity, which is CPC's own setting, is negative on 19.5 %. State which one is meant, or the film will mix two different 'landscape only' shares.",
+     "evidence": "chk.py on a 1024² grid: landscape-only (Δ_M) share 0.14914; 2(E−V)·identity share 0.19480; conformal formula vs direct K max diff 5.5e-11; total share 0.42722."
+    }
+   ]
+  },
+  {
+   "verdict": "flawed",
+   "problems": [
+    {
+     "item": "Ellipse audit, finding 'Scene 3 caption … calm/wild' (crowd verdict)",
+     "problem": "The audit says that none of the calm crowd parted 'within 958 s'. That is wrong. crowds_data.py checks each crowd only up to 300 units, which is 95.8 s. 958 s is the watch of the ring map's tail pass, not of the crowds. The fix it proposes ('name the criterion') would therefore quote the wrong watch length.",
+     "evidence": "tools/fig13/gift/crowds_data.py:8 ('watch 300 units'), :31 (cps = nsteps(10,30,100,300)), :33 (K.run(..., 0, int(cps[-1]), ...)); notes/fig13/bigstructure/rings_cpu.py:12-14 (pass A: 300 units = 95.8 s; pass B: 3000 units = 958 s) and :24 (nsteps)."
+    },
+    {
+     "item": "Dome audit fix for trajectory.html:60 ('Black: the twins did not part in 958 s'); also trajectory.html:284 itself, which no auditor flagged",
+     "problem": "The 958 s watch covers only the black starts that have a parted start within 8 grid points (pass B). Every other black start on the ring was watched for 300 units = 95.8 s. So the readout 'black: twins never part in 958 s' (trajectory.html:284) and the auditor's replacement sentence both overstate the watch for most black points. The single number ring_watch_s = 958.315 in crowds.json hides the per-start watch that rings_cpu.py stores. I could not check which watch the 40 J calm point got, because the watch_s arrays are in R2 and not local.",
+     "evidence": "rings_cpu.py:12-14; rings_cpu.py ~line 150 (B mode: sel = (~parted) & near; watch = where(sel, nsteps(3000)*STEP, nsteps(300)*STEP), saved as watch_s.npy); crowds_data.py:26 hard-codes ring_watch_s=958.315; trajectory.html:284."
+    },
+    {
+     "item": "Missed by all three audits: islands.html:55, caption 1 'The same two kicks as in the last film'",
+     "problem": "False for the wild kick. islands.html reads kicks that kaggle_topology.py builds as exact ring points at φ = 80.86° and 21.09°. ellipse.html and dome.html integrate crowd member 0 from crowds.json, which is a different start (|Δp| = 1.1e-3 calm, 6.5e-4 wild). I re-ran both starts with the films' RK4 step. The two wild motions are more than 0.1 rad apart in angle by t = 1.9 s, and 35.7 rad apart by 10 s. So the islands film's 'wild kick' is a different motion from the one in the ellipse and dome films. The calm pair stays within 0.0044 rad over 10 s. The islands auditor printed both sets of p values without noticing.",
+     "evidence": "kaggle_topology.py:131-133 (kick), :181 (calm, wild = kick(E, 80.86), kick(E, 21.09)); topology_film.json orbits.starts[0:2] = (-0.789485, 3.109599), (8.499877, 5.127699); crowds.json member 0 = (-0.788503, 3.110040), (8.500363, 5.128134); ellipse.html:72 and dome.html:93 use c.p1[0], c.p2[0]. Run: python3 /tmp/claude-0/s/145572802776/scratchpad/groundwork/adv_check.py → chaos 'first t gap>0.1 rad 1.917', 'max gap 10s 35.68'; calm max gap 0.0044."
+    },
+    {
+     "item": "Ellipse audit, wild-kick per-trajectory numbers ('θ1 −22.3 turns', 'the upper rod goes over the top 22 times in 60 s')",
+     "problem": "My re-run with the same equations, step and start gives net turns of θ1 +3.62 and θ2 +22.71 over 60 s. That contradicts '−22.3 turns of θ1'; the auditor probably swapped the rods. 'Over the top 22 times' is also a count claim made from a net winding number. More generally, one chaotic orbit's 60 s numbers cannot be reproduced across implementations. With λ ≈ 1.2–1.3 /s, a 1e-16 difference between JS Math.sin and numpy grows to order 1 within about 30 s. Any per-orbit wild number for 30–60 s (turns, the 69 % coverage) must be measured by the film page itself and stored with the data, not taken from a Python re-run.",
+     "evidence": "adv_check.py output 'chaos … net turns th1 3.6209 th2 22.7144'; λ: topology_film.json checks.film_wild_twin_rate 1.3238."
+    },
+    {
+     "item": "Missed in the dome audit: speed readout while the clock is frozen (dome.html:107-110)",
+     "problem": "The ellipse auditor found this bug in ellipse.html. dome.html has the same one, and the dome auditor missed it. In scene 5, tPhys holds t at 0 for the first 1 s (clamp((sec('long') − 1)/14)), and the readout still shows '(4.29 × true speed)'.",
+     "evidence": "dome.html:109 (60*clamp((sec('long', f) - 1) / 14, 0, 1)); dome.html:112 (speed constant 60/14 for the whole scene); dome.html:195 (readout prints sp)."
+    },
+    {
+     "item": "Missed in the dome audit: scene 5 readout claims the 60 s coverage before 60 s has been shown",
+     "problem": "From the first frame of scene 5 the readout prints 'dome covered in 60 s: blue 3 %, pink 69 %'. At that moment the trail starts at t = 0 and needs 14 s more to reach 60 s. The number is right, but it is shown before the picture supports it.",
+     "evidence": "dome.html:200 (f >= ST.long[0] → COVER printed); dome.html:109 (t sweeps 0→60 over 1–15 s of the scene)."
+    },
+    {
+     "item": "Islands audit, finding on the scene 10 growth strip",
+     "problem": "The defect is confirmed, but the timing is wrong. The curves cross 10^32 at t = 54.6 s (twins) and 55.2 s (swing), not 55.8 s. They end at 10^34.5 and 10^34.0.",
+     "evidence": "python on topology_film.json wild series: 'over 32 at t 55.19' (lnJ) and '54.56' (ln_twin); last values 34.03 and 34.50 decades; islands.html:174 (GMAX = 32, no clip)."
+    },
+    {
+     "item": "Islands audit, 'The JSON has no physics key' (data provenance not followed up)",
+     "problem": "True, but the audit missed the cause. The stored data came from the kaggle_topology.py of commit b76d766. The line that writes FILM['physics'] was added in 066bd0a, after the run. So the script at HEAD is not byte-for-byte the script that wrote the data. The data file's sha256 does match the R2 index. When the data is organised, record the producing commit (b76d766) next to the sha.",
+     "evidence": "git show b76d766:tools/fig13/kaggle_topology.py line 252 has no FILM['physics']; git show 066bd0a adds it; sha256sum topology_film.json = 898befbf…2239, equal to notes/fig13/runs/r2/topology-40J.json."
+    },
+    {
+     "item": "The 'lower rod swings' mistake still stands in the sources (no audit flagged it)",
+     "problem": "The dome auditor correctly found no 'swing' error in dome.html or trajectory.html. But the wrong claim is still written, uncorrected, in two places the combined film will draw on. state.md:187-188 says the bottom island is where 'the lower rod swings, never turns over' (a later entry corrects it: it spins backwards). kaggle_control.py:9 says 'B … the lower rod swings and never turns over'. The user demands that this mistake never appear again. The mistakes ledger must mark both lines.",
+     "evidence": "notes/fig13/bigstructure/state.md:187-188 against :220-221 and :229; tools/fig13/kaggle_control.py:9; grep -n -i swing on the four films: in islands.html 'swing' appears only for the upper rod and the J'' swing (lines 56-66, 246)."
+    },
+    {
+     "item": "Ellipse audit: wrong or incomplete citations",
+     "problem": "'rings_cpu.py:26-28' is cited with no path, but the file is notes/fig13/bigstructure/rings_cpu.py, not under tools/fig13. The topology results ('action per turn 3.2 % vs 50 %', 'calm kick on the top island') are cited as state.md:198-204. They are at state.md:181-188; lines 198-204 are the film-render entries.",
+     "evidence": "git ls-files | grep rings_cpu → notes/fig13/bigstructure/rings_cpu.py; state.md:181-188 (topology results and CORRECTION); state.md:196-204 (control v2 and islands render)."
+    },
+    {
+     "item": "Missed in the dome audit, scene 1 (dome.html:153-156): the p² plane cannot test the claim",
+     "problem": "Squaring loses the sign of p1·p2, so the kick ring folds into two arcs. A point can sit on the dashed arc even though K(0,p) ≠ 40 J, when the sign of its p1·p2 belongs to the other arc. Leaving the curve shows something, but sitting on it proves nothing. The check at dome.html:209-210 measures K(0,p) directly, not what the picture shows.",
+     "evidence": "dome.html:153 (both signs of p1 p2: two arcs) and dome.html:209-210 (check uses Kof(0,0,p1,p2))."
+    },
+    {
+     "item": "Confirmed findings (listed so the merge can rely on them)",
+     "problem": "Several audit findings hold up under my own checks, so the merge can use them. Ellipse: the calm ellipse area ratio is 0.755–1.375, above 1 for 69 % of the time; K(0,p) runs 36.1–114.3 J (calm) and 0.84–206.6 J (wild); the axis tilt is ±22.5°. Dome: det R = +1, R turns by −29.26°, and a pure-spin motion tilts −0.64°, −6.86° and −17.11° at ψ = 60°, 120° and 180°. Islands: calm K mean −0.0051, sd 0.0203; frozen-mean growth 4.92 /s; K changes sign 326 times in 60 s (2 per upper swing, 163 swings); calm upper rod within ±0.423 rad, lower rod 162.98 turns; median ratio and correlation computed over the 253 sea orbits only; 290 = 2 kicks + 288 section starts; the K label unit is wrong; ∮ is used where ∫ is meant. The algebra used in the islands audit is right: K_M = 126 cosψ/(81cos⁴ψ − 288cos²ψ + 256), and K_J is 0.04133 hanging and −21.36 with both rods up. One addition for the islands film: the calm twin rate λ = 0.0100 /s over 600 s is about ln(600)/600 = 0.0107. That is what linear (shear) growth gives, which supports replacing 'twins never part' with 'they drift apart slowly'.",
+     "evidence": "adv_check.py (area ratio, K(0,p), turns, R, tilt); python on topology_film.json (K stats, sign changes 326, frozen rate 4.919); adv_km.py (sympy: K_M matches at 4 points, KJ 0.041330 and −21.3616); islands.html:320-327 (ratio and corr over cha); kaggle_topology.py:111-113 (open-stretch ∫p₂dθ₂)."
+    }
+   ]
+  }
+ ]
+}

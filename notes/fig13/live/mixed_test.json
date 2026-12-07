@@ -1,0 +1,11 @@
+{
+ "variant": "state float64 (df64 in browser), forces float32",
+ "same_verdict": 0.7105,
+ "parted": [
+  0.685,
+  0.3965
+ ],
+ "within_1pct": 0.9696969696969697,
+ "within_10pct": 0.9886363636363636,
+ "median_rel": 3.367404590955618e-08
+}

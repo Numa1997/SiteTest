@@ -1,0 +1,52 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/live/tests-2026-12-05b/",
+ "note": "Live page at 958 s: stored border3 at 958 s, live zoom x128 (stage 1 and done), second-stage test where late and early partings mix",
+ "total_bytes": 2594518,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/live/tests-2026-12-05b/w3000-border3.png",
+   "file": "w3000-border3.png",
+   "size": 680598,
+   "sha256": "d40aae8c7721f5f03653bcd63caef6053d81605d0d2bb708ce2755b4c5aaa735",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05b/w3000-border3.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/live/tests-2026-12-05b/w3000-border2.png",
+   "file": "w3000-border2.png",
+   "size": 911549,
+   "sha256": "4a89dc2a3d05ee734c69173a908bfad1e60e69a6a45b50084b4d5517e9d52cab",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05b/w3000-border2.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/live/tests-2026-12-05b/w3000-eye.png",
+   "file": "w3000-eye.png",
+   "size": 550646,
+   "sha256": "24a975455ad6ee7b021cd769c7d7e9cfb90e42688ecad0334fc7b8c9273f34b8",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05b/w3000-eye.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/live/tests-2026-12-05b/live-x128-done.png",
+   "file": "live-x128-done.png",
+   "size": 211209,
+   "sha256": "2e63d96e32cb8646ddf09aec38d20f452c6c41490965287ad14222e03b5ebfcd",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05b/live-x128-done.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/live/tests-2026-12-05b/live-stage2-before.png",
+   "file": "live-stage2-before.png",
+   "size": 27906,
+   "sha256": "14ec8288864ce97e96f694e9164c2c47836dc5a62284fa0fe557263be44b2fd6",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05b/live-stage2-before.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/live/tests-2026-12-05b/live-stage2-after.png",
+   "file": "live-stage2-after.png",
+   "size": 212610,
+   "sha256": "f140b54e5ebe80730291c7e5278a98ccd589695fd14f636f4ec3a5a41de75245",
+   "url": "/r2/data/fig13/fractal-time/runs/live/tests-2026-12-05b/live-stage2-after.png"
+  }
+ ]
+}

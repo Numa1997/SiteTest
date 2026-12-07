@@ -1,0 +1,66 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/film-watch/",
+ "note": "Film 'The watch runs' (tools/fig13/gift/fractal-watch.html): its data from tools/fig13/film_watch_data.py (eye, wall, floor t* and colours one start per pixel, morph points, data.json)",
+ "total_bytes": 17439674,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/film-watch/data.json",
+   "file": "data.json",
+   "size": 12126,
+   "sha256": "fcf1b7865564bb986f9222adb51a745dd835b2b0c239d05ac370b6367ae227f9",
+   "url": "/r2/data/fig13/fractal-time/runs/film-watch/data.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-watch/eye_rgb.bin",
+   "file": "eye_rgb.bin",
+   "size": 1555200,
+   "sha256": "8a620f20e359e67ccd9eb48768c624050300ffb6e991236719dcb8493cc73b47",
+   "url": "/r2/data/fig13/fractal-time/runs/film-watch/eye_rgb.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-watch/eye_t.bin",
+   "file": "eye_t.bin",
+   "size": 2073600,
+   "sha256": "9b783abd97e4b9dddeb5717a850410ed6df5e857498bfd14859ea9e814e784ae",
+   "url": "/r2/data/fig13/fractal-time/runs/film-watch/eye_t.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-watch/floor_rgb.bin",
+   "file": "floor_rgb.bin",
+   "size": 1555200,
+   "sha256": "c946c8f0a5dad249b1ffca2d2a4ea511a644c37a5494f1cd05bd1c767b38333d",
+   "url": "/r2/data/fig13/fractal-time/runs/film-watch/floor_rgb.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-watch/floor_t.bin",
+   "file": "floor_t.bin",
+   "size": 2073600,
+   "sha256": "611f2c66be7e23c32d63c9bc37c0359152465524314844196789d99cad7b1c50",
+   "url": "/r2/data/fig13/fractal-time/runs/film-watch/floor_t.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-watch/points.bin",
+   "file": "points.bin",
+   "size": 2994780,
+   "sha256": "fcf7ab58d3f6dd41184bc61476bbce3f3e1cd553dcb126aa7e9accdd2d4a5d8c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-watch/points.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-watch/wall_rgb.bin",
+   "file": "wall_rgb.bin",
+   "size": 3075072,
+   "sha256": "0914fd426a6e62bd8e46c73d0ad6f4f54279eb3b417a307b1339cc862f1e8e2e",
+   "url": "/r2/data/fig13/fractal-time/runs/film-watch/wall_rgb.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-watch/wall_t.bin",
+   "file": "wall_t.bin",
+   "size": 4100096,
+   "sha256": "51f87632f8b1122cde96995b0ea138edcf5363a923bf9193b3a2b8b916ffc130",
+   "url": "/r2/data/fig13/fractal-time/runs/film-watch/wall_t.bin"
+  }
+ ]
+}

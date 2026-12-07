@@ -1,13 +1,14 @@
 ---
 name: explainer-film
-description: Make a short explanatory animation (an "explainer film", 1 to 2 minutes, captioned, no sound) that teaches one idea in physics, mathematics or data, as a live HTML page that is also rendered to an MP4. Use this skill whenever the user asks for an animation, a film, a video, a clip, a "small cute video", an animated explanation, or says "animate this", "show how it is built", "make a film of this figure", "explain it in an animation", or wants a picture transformed, populated or zoomed step by step, even if they do not use the word film. Also use it to revise or extend an existing film made this way.
+description: Make an explanatory animation (an "explainer film", as long as understanding needs, captioned, no sound) that teaches one idea in physics, mathematics or data, as a live HTML page that is also rendered to an MP4. Use this skill whenever the user asks for an animation, a film, a video, a clip, a "small cute video", an animated explanation, or says "animate this", "show how it is built", "make a film of this figure", "explain it in an animation", or wants a picture transformed, populated or zoomed step by step, even if they do not use the word film. Also use it to revise or extend an existing film made this way.
 compatibility: Needs a browser that can be driven from a script (Node with Playwright and Chromium) to check and render, ffmpeg to encode, and Python with Pillow for contact sheets. Without them the film page still works when opened in a browser; say which steps could not be run.
 ---
 
 # Explainer film
 
 A film here is one HTML page that can draw any frame on request, plus an MP4 rendered from it. It teaches one idea to someone
-who has not seen it before. The viewer watches on a phone, cannot pause to ask, and gives it about two minutes.
+who has not seen it before. The viewer watches on a phone and cannot pause to ask. Length and the number of scenes are free (Numa,
+7 December 2026): what matters is that every scene is understood, so add scenes wherever a step would otherwise be skipped.
 
 The films that were liked had three things in common, and everything below serves them:
 

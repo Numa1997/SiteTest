@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change the pendulum's shape</title>
+<!-- Fig. 13, task C: the kick map as the lower rod changes its length and mass. A slider (or Play) walks along one curve of shapes; the
+     page shows the pendulum at that shape and the stored kick map computed for it. Only stored frames are shown: each curve has 48 computed
+     shapes (Kaggle sweeps lam48, mu48, cdiag48), and the slider snaps to them; nothing between two frames is invented.
+     Data: curves/<sweep>/frames.json + kick_KK.png, painted on the fixed warm scale by tools/fig13/paint_sweep_frames.py (Kaggle CPU) from the
+     stored t* (R2 indexes notes/fig13/runs/r2/kaggle-lam48.json, kaggle-mu48.json, kaggle-cdiag48.json; pictures: sweeps-curves.json).
+     Every map was watched 100 units = 31.9 s only: black = not parted within 31.9 s; the colours stop at orange. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#1b1718; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; --line:rgba(245,241,234,.25); }
+html, body { margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow-x:hidden; }
+main { max-width:1200px; margin:0 auto; padding:18px 20px 30px; }
+h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:42px; margin:0; line-height:1.05; }
+.sub { color:var(--ink2); font-size:17px; margin:8px 0 14px; max-width:900px; }
+.row { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--ink2); }
+button { font-family:'IBM Plex Mono',monospace; font-size:14px; background:transparent; color:var(--ink); border:1px solid var(--line); padding:7px 11px; cursor:pointer; }
+button.on { border-color:var(--accent); color:var(--accent); }
+button:disabled { opacity:.4; cursor:default; }
+#sliderBox { margin:14px 0 6px; }
+#s { width:100%; accent-color:#ffb07a; height:28px; }
+#ticks { position:relative; height:20px; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--muted); }
+#ticks span { position:absolute; transform:translateX(-50%); }
+#stage { display:grid; grid-template-columns: 300px 1fr; gap:16px; margin-top:14px; align-items:start; }
+@media (max-width: 760px) { #stage { grid-template-columns: 1fr; } h1 { font-size:32px; } main { padding:14px 16px 24px; } }
+.box { border:1px solid var(--line); padding:10px; }
+#pen { width:100%; height:auto; display:block; }
+#map { width:100%; height:auto; display:block; image-rendering:pixelated; background:#000; }
+#read { font-family:'IBM Plex Mono',monospace; font-size:15px; line-height:1.6; color:var(--ink2); white-space:pre-wrap; margin-top:10px; }
+#bar { width:100%; height:14px; display:block; margin-top:8px; }
+.cap { font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--muted); margin-top:4px; }
+#note { font-size:14px; color:var(--muted); margin-top:14px; max-width:900px; line-height:1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Change the pendulum’s shape</h1>
+  <div class="sub">Move the bar, or press Play. The lower rod changes; the map of how soon twin pendulums part changes with it.</div>
+  <div class="row">
+    <span>which change</span>
+    <button data-c="lam48">length only (λ)</button><button data-c="mu48">mass only (μ)</button><button data-c="cdiag48">length and mass together</button>
+    <button id="play">▶ Play</button>
+  </div>
+  <div id="sliderBox"><input type="range" id="s" min="0" max="47" step="1" value="23"><div id="ticks"></div></div>
+  <div id="stage">
+    <div class="box"><canvas id="pen" width="300" height="420"></canvas><div id="read"></div></div>
+    <div class="box"><img id="map" alt="kick map at this shape"><canvas id="bar" width="900" height="14"></canvas>
+      <div class="cap">colour: parting time 0.3 s (dark red) … 31.9 s (orange) · black: not parted within 31.9 s · axes: spin X across, fold Y up</div></div>
+  </div>
+  <div id="note">Each curve has 48 computed shapes; the bar snaps to them and shows only stored maps, painted on the fixed scale and read back
+    pixel by pixel. Every map was watched 31.9 s, so its black means “not parted within 31.9 s”, nothing more. Axes: each kick is drawn on
+    its spin and fold axes, on which the kick’s energy is X² + Y²; the window grows with the shape so that it always reaches four times
+    the energy needed to turn both rods over the top.</div>
+</main>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), DATA = Q.get('data') || 'curves/', $ = id => document.getElementById(id);
+const SW = {}, imgs = {}; let CUR = null, k = 23, playing = false, dir = 1, timer = null;
+async function load(c) {
+    if (SW[c]) return SW[c];
+    try { const r = await fetch(DATA + c + '/frames.json'); if (!r.ok) throw 0; SW[c] = await r.json(); } catch (e) { SW[c] = null; }
+    return SW[c];
+}
+function frameImg(c, i) { const key = c + i; if (!imgs[key]) { const im = new Image(); im.src = DATA + c + '/' + SW[c].frames[i].file; imgs[key] = im; } return imgs[key]; }
+function ticks() {
+    const T = $('ticks'); T.innerHTML = ''; if (!CUR) return; const F = SW[CUR].frames;
+    for (const i of [0, 12, 23, 35, 47]) { const f = F[i], s = CUR === 'mu48' ? f.mu : f.lam, sp = document.createElement('span'); sp.style.left = (i / 47 * 100) + '%'; sp.textContent = s.toFixed(2); T.appendChild(sp); }
+}
+function pendulum(mu, lam) {                                         // upper rod 1 m; lower rod lam m; thickness grows with mass
+    const g = $('pen').getContext('2d'), W = 300, H = 420; g.clearRect(0, 0, W, H);
+    const s = 90, x0 = 70, y0 = 30, x1 = x0, y1 = y0 + s, y2 = y1 + s * lam;
+    g.lineCap = 'round'; g.strokeStyle = '#f5f1ea'; g.lineWidth = 10; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    g.strokeStyle = '#ffb07a'; g.lineWidth = Math.max(3, Math.min(28, 10 * Math.sqrt(mu))); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1, y2); g.stroke();
+    g.fillStyle = '#b9a59b'; g.beginPath(); g.arc(x0, y0, 7, 0, 7); g.fill(); g.fillStyle = '#1b1718'; g.strokeStyle = '#f5f1ea'; g.lineWidth = 2.5; g.beginPath(); g.arc(x1, y1, 7, 0, 7); g.fill(); g.stroke();
+    g.font = '16px "IBM Plex Mono", monospace'; g.fillStyle = '#d9cdc4'; g.fillText('upper rod', x0 + 26, y0 + s / 2 - 8); g.fillText('1 m · 1 kg', x0 + 26, y0 + s / 2 + 12);
+    const ly = Math.min(H - 30, y1 + s * lam / 2); g.fillStyle = '#ffb07a'; g.fillText('lower rod', x0 + 30, ly - 8); g.fillText(`${lam.toFixed(2)} m · ${mu.toFixed(2)} kg`, x0 + 30, ly + 12);
+}
+function show() {
+    if (!CUR) return; const F = SW[CUR].frames, f = F[k]; $('s').value = k;
+    pendulum(f.mu, f.lam); const im = frameImg(CUR, k); $('map').src = im.src;
+    for (const j of [k + 1, k + 2, k - 1]) if (j >= 0 && j < 48) frameImg(CUR, j);            // load the neighbours ahead
+    const txt = `shape ${k + 1} of 48 (computed)\nlength ratio λ = l₂/l₁ = ${f.lam.toFixed(3)}\nmass ratio   μ = m₂/m₁ = ${f.mu.toFixed(3)}\nparted within 31.9 s: ${(100 * f.parted).toFixed(1)} % of kicks`;
+    if ($('read').textContent !== txt) $('read').textContent = txt;
+}
+async function choose(c) {
+    const d = await load(c); if (!d) return; CUR = c; document.querySelectorAll('[data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === c)); ticks(); show();
+}
+function step() { k += dir; if (k >= 47 || k <= 0) { k = Math.max(0, Math.min(47, k)); dir = -dir; } show(); }
+$('play').onclick = () => { playing = !playing; $('play').textContent = playing ? '❚❚ Pause' : '▶ Play'; $('play').classList.toggle('on', playing); clearInterval(timer); if (playing) timer = setInterval(step, 260); };
+$('s').oninput = e => { k = Number(e.target.value); show(); };
+(async () => {
+    const bar = $('bar').getContext('2d');
+    for (const c of ['lam48', 'mu48', 'cdiag48']) { const d = await load(c), b = document.querySelector(`[data-c="${c}"]`); if (!d) { b.disabled = true; b.title = 'not computed yet'; } else b.onclick = () => choose(c); }
+    const first = ['cdiag48', 'lam48', 'mu48'].find(c => SW[c]); if (!first) { $('read').textContent = 'no stored frames found in ' + DATA; return; }
+    // the colour bar: the fixed scale's own 256 colours (curves/lut.json = the LUT of tools/fig13/watch_scale.py, as stored with the films' data),
+    // drawn from 0.3 s to the 31.9 s these maps were watched
+    try { const L = await (await fetch(DATA + 'lut.json')).json(), top = Math.log(31.9438 / 0.3) / Math.log(958 / 0.3);
+          for (let i = 0; i < 900; i++) { const c = L[Math.round(i / 899 * top * 255)]; bar.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; bar.fillRect(i, 0, 1, 14); } } catch (e) {}
+    await choose(first); window.__ready = true;
+})();
+</script>
+</body>
+</html>

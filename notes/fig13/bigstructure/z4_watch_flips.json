@@ -1,0 +1,30 @@
+{
+ "100": {
+  "watch_s": 31.94382828194082,
+  "parted": 0.018844949494949494,
+  "f1": 0.002831867354160348,
+  "share_parted_member_in_last_half": 1.0,
+  "share_other_parts_later_within_958": 1.0
+ },
+ "300": {
+  "watch_s": 95.83148484582247,
+  "parted": 0.3198393939393939,
+  "f1": 0.09300677383479931,
+  "share_parted_member_in_last_half": 0.9899448871109758,
+  "share_other_parts_later_within_958": 0.9984944506647245
+ },
+ "1000": {
+  "watch_s": 319.43828281940824,
+  "parted": 0.5522661616161616,
+  "f1": 0.07159134566777879,
+  "share_parted_member_in_last_half": 0.7515216562398498,
+  "share_other_parts_later_within_958": 0.6046730027820536
+ },
+ "3000": {
+  "watch_s": 958.3148484582247,
+  "parted": 0.6172146464646464,
+  "f1": 0.07902487109493479,
+  "share_parted_member_in_last_half": 0.39732100021109595,
+  "share_other_parts_later_within_958": 0.0
+ }
+}

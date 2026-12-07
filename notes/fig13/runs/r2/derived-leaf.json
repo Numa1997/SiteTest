@@ -1,0 +1,73 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/derived/leaf/",
+ "note": "The leaf at 91.06 J: t* array (s1), CPU section, crops",
+ "total_bytes": 52825033,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/derived/leaf/sheet_E91_4k_t.npy",
+   "file": "sheet_E91_4k_t.npy",
+   "size": 33177728,
+   "sha256": "8194522354287ec4e3ae0621ee25e31376586c595c97da18101bbae58ce721c7",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/leaf/sheet_E91_4k_t.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/leaf/section_E91_480.npz",
+   "file": "section_E91_480.npz",
+   "size": 1693280,
+   "sha256": "17e6ad17b4a0d5e34e0eb80d50959f122af9dec0a6b61e4201754965f6bc6381",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/leaf/section_E91_480.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/leaf/crop_island.png",
+   "file": "crop_island.png",
+   "size": 543931,
+   "sha256": "bc2a46a03ace1f5d3941605187b4d967c2b716b4a9cd455a8b372038eecf7079",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/leaf/crop_island.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/leaf/crop_lens.png",
+   "file": "crop_lens.png",
+   "size": 590936,
+   "sha256": "6725ca3b7a77650ff9db25baacb571e2b4e8c54dfc102bba8f848136aaf6f325",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/leaf/crop_lens.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/leaf/crop_spine.png",
+   "file": "crop_spine.png",
+   "size": 175355,
+   "sha256": "3a2409dfb25b5e8a1f92a6f3b8ceaea90d6d85b16f68e423bae63c901dac4129",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/leaf/crop_spine.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/leaf/section_E91.png",
+   "file": "section_E91.png",
+   "size": 274414,
+   "sha256": "fb867a062d60e3da33af3a0dc20bff47b64f9a960a6fbaafbd53c8c518503da4",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/leaf/section_E91.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/leaf/sheet_E91_4k_w1000.png",
+   "file": "sheet_E91_4k_w1000.png",
+   "size": 7294284,
+   "sha256": "97b96c72cd19237b9f4ca793330153f1c1fbe0315d01bf03c52c8f80dd0a9746",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/leaf/sheet_E91_4k_w1000.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/leaf/sheet_E91_4k_w1000_half.png",
+   "file": "sheet_E91_4k_w1000_half.png",
+   "size": 2423175,
+   "sha256": "40b16af8085da7a5672a738a0cd560d2ffd84c1f537061aa1588d106ad442570",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/leaf/sheet_E91_4k_w1000_half.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/leaf/sheet_E91_4k_w300.png",
+   "file": "sheet_E91_4k_w300.png",
+   "size": 6651930,
+   "sha256": "cacced72144b85bd8969599381995cd8395b1d4ed1597707aa87ec8d97682ae5",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/leaf/sheet_E91_4k_w300.png"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-07/films-combined-v2/",
+ "note": "film 'One pendulum, one ruler' v2 (render fig-13-films-combined v2, 40/40 checks; readouts shortened, no line overflows on every 10th frame, widest 967 of 996 px); supersedes films-combined.json (v1, scene 14 line cut); not judged by Numa",
+ "total_bytes": 40731721,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-07/films-combined-v2/fig13-one-pendulum-one-ruler.mp4",
+   "file": "fig13-one-pendulum-one-ruler.mp4",
+   "size": 40725723,
+   "sha256": "b1d006f5b1c6a170f9c1cdb61efdce3c2a4cd544bb0c10be25acc1eb61e84ae6",
+   "url": "/r2/data/fig13/fractal-time/2026-12-07/films-combined-v2/fig13-one-pendulum-one-ruler.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-07/films-combined-v2/checks.json",
+   "file": "checks.json",
+   "size": 5998,
+   "sha256": "a6660faaeb06844c1f8dbedeb5bcc99dd360d1289f93f0575dd1c9e89d6563cd",
+   "url": "/r2/data/fig13/fractal-time/2026-12-07/films-combined-v2/checks.json"
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/r1/",
+ "note": "Kaggle run r1 (fig-13-fractal-time v7, 5 Dec 2026 05:02-06:37 Berlin, 5,649 s, two T4): the energy stack of kicks. rings200: E 0-200 J every 0.1 J x 2048 spin/fold angles (4,098,048 starts); rings600: E 200.5-600 J every 0.5 J x 2048 (1,638,400). Pass A to 300 units, tail (556,390 and 128,969 starts) to 3000 units. *_tstar_s.npy float32 (nE, nphi) merged t* in s, -1 = not parted within its watch (958 s for tail starts, 95.8 s otherwise); *_B_index.npy flat indices of the tail starts. Checks: GPU = processor on 1,024 kicks; K(p) = E to 1.8e-15; no tail start parted inside pass A's watch; same verdict as the CPU preview on 99.97 % of the 205,312 shared starts.",
+ "total_bytes": 174439907,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_A.json",
+   "file": "F_R1_rings200_A.json",
+   "size": 32099,
+   "sha256": "de2a9144150f01ee6982b0bb2a9d4e6a943eb36b9856177650414608a3a7e083",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_A.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_A_gapmax.npy",
+   "file": "F_R1_rings200_A_gapmax.npy",
+   "size": 65568896,
+   "sha256": "2d9225451d748ec6ae2766548509813a2cf26d5f1e2adeab460e9537bb74025a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_A_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_A_tsteps.npy",
+   "file": "F_R1_rings200_A_tsteps.npy",
+   "size": 32784512,
+   "sha256": "a2f69c55e4e81cfe2af6741b8256c476d1a6ebfdf3edaaaf598da09158bcba6c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_A_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_B.json",
+   "file": "F_R1_rings200_B.json",
+   "size": 800,
+   "sha256": "0de37e399539cb2d481ed32b1d53e9278df57ab7df9c62e6dd43d75b4fd48139",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_B.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_B_gapmax.npy",
+   "file": "F_R1_rings200_B_gapmax.npy",
+   "size": 4451248,
+   "sha256": "bd070afab29171d12ed0ad78839514d0588cdc863e0fa70c6c1bce0906352d4a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_B_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_B_index.npy",
+   "file": "F_R1_rings200_B_index.npy",
+   "size": 2225688,
+   "sha256": "9200633bbdf8619d1a46f24f9ae2bdd5db0b0303fd8e2e7562f22b9de1b496da",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_B_index.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_B_tsteps.npy",
+   "file": "F_R1_rings200_B_tsteps.npy",
+   "size": 4451248,
+   "sha256": "22f8d1cfaad23c3c064bc1b23a8ec9ea2ad8bd7c6321d5067041c72f741d7a65",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_B_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_E.npy",
+   "file": "F_R1_rings200_E.npy",
+   "size": 16136,
+   "sha256": "3d63d9f03dd164832d819af08c9111644a23a61acee26142fdf7eec641734af4",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_E.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_phi.npy",
+   "file": "F_R1_rings200_phi.npy",
+   "size": 16512,
+   "sha256": "b3561b535f8ba3c1ea70661382146810c54888ee8508cc09055959734730073c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_phi.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_tstar_s.npy",
+   "file": "F_R1_rings200_tstar_s.npy",
+   "size": 16392320,
+   "sha256": "357c355bfbb714351d60372dcf2f114c0d638363b4a0791c8ba4abb574e96c90",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings200_tstar_s.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_A.json",
+   "file": "F_R1_rings600_A.json",
+   "size": 13615,
+   "sha256": "d197ae622c2edf69ad640cea3f5d31f085f4ae6086711c8f223c3321fd74a9e0",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_A.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_A_gapmax.npy",
+   "file": "F_R1_rings600_A_gapmax.npy",
+   "size": 26214528,
+   "sha256": "9084055b9eed48b42e7a042e4bb766032d860c19ca77d9dfab190bbcd6373490",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_A_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_A_tsteps.npy",
+   "file": "F_R1_rings600_A_tsteps.npy",
+   "size": 13107328,
+   "sha256": "4e515b60a446a80624bf8aac563ddade2e221160d7f40fffa68c58ec1c6b40a6",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_A_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_B.json",
+   "file": "F_R1_rings600_B.json",
+   "size": 794,
+   "sha256": "a38609e778b17071841b9f8495d8c8bb77b06376ca6bb2ec0201268636e83ff5",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_B.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_B_gapmax.npy",
+   "file": "F_R1_rings600_B_gapmax.npy",
+   "size": 1031880,
+   "sha256": "8527c55d5eef1350f8672b96a5f2b9e077712c3e410527a2af56fb89b95590d5",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_B_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_B_index.npy",
+   "file": "F_R1_rings600_B_index.npy",
+   "size": 516004,
+   "sha256": "541f2657e8acd0a69c08d355797fe42d0e189248f5a7a097e6c1528ee6467eea",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_B_index.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_B_tsteps.npy",
+   "file": "F_R1_rings600_B_tsteps.npy",
+   "size": 1031880,
+   "sha256": "fdbc40911469e6a38f5b100eb82c95ab4734a4185c6b62adbfbddb5c1a9ff711",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_B_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_E.npy",
+   "file": "F_R1_rings600_E.npy",
+   "size": 6528,
+   "sha256": "deccf417d03148dc83774df8f3edf27706370041c2267555e3edf51b08eb3035",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_E.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_phi.npy",
+   "file": "F_R1_rings600_phi.npy",
+   "size": 16512,
+   "sha256": "b3561b535f8ba3c1ea70661382146810c54888ee8508cc09055959734730073c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_phi.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_tstar_s.npy",
+   "file": "F_R1_rings600_tstar_s.npy",
+   "size": 6553728,
+   "sha256": "db1cb528e854505c38b99df844bf106f064f57e85a58997c562cc5a558f65841",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/F_R1_rings600_tstar_s.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/params.json",
+   "file": "params.json",
+   "size": 1624,
+   "sha256": "bfb96f70aedbbaf81a1068ab7137e08f4963f7b05a560b7c0d7c74c62c19d6f3",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/params.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/progress.log",
+   "file": "progress.log",
+   "size": 5027,
+   "sha256": "025a2d74b4bcb89214e3e9e5abeee7d752208c3dac54efb19cb2fb5cb71a2f9a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/r1/timing.json",
+   "file": "timing.json",
+   "size": 1000,
+   "sha256": "e2bd77cea7826e886f8f1fc81b02dd32fcc190ff6f69ed624e715db97d4c53ff",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/r1/timing.json"
+  }
+ ]
+}

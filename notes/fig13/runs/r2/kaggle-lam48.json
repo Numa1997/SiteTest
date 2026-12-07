@@ -1,0 +1,710 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/lam48/",
+ "note": "Kaggle sweep lam48 (tools/fig13/kaggle_sweep.py): length ratio lam = l2/l1 from 1/4 to 4 (48 frames, log-spaced), equal masses; kick map 960x540 on spin/fold axes and angle map 720x720, t* float32 s, watch 100 units",
+ "total_bytes": 199168940,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48.json",
+   "file": "S_lam48.json",
+   "size": 60489,
+   "sha256": "32fc9893cedfaec6c5ced5234acca8da556ec7ee166ccb8425734e505c6a5782",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_00.npy",
+   "file": "S_lam48_angle_00.npy",
+   "size": 2073728,
+   "sha256": "4a19365d98fbb00d7e47d5c190134670b473844efff837d7e0b4103be0b5cdb2",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_00.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_01.npy",
+   "file": "S_lam48_angle_01.npy",
+   "size": 2073728,
+   "sha256": "a15cce443c0fe482e8caeb0dd2b842ae66b84e94d77ed3ed53d3e28020587a89",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_01.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_02.npy",
+   "file": "S_lam48_angle_02.npy",
+   "size": 2073728,
+   "sha256": "ef394fc5e562361939a6b3c37ad059f50c23d8abbf580ce97b9e556a5064abc1",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_02.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_03.npy",
+   "file": "S_lam48_angle_03.npy",
+   "size": 2073728,
+   "sha256": "b9be58600f9d7ab47a60ff2fee42f52090fab4d15f43d87b49a9293456f6bb81",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_03.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_04.npy",
+   "file": "S_lam48_angle_04.npy",
+   "size": 2073728,
+   "sha256": "fd8c9c8f77936665b7e86de9d3c3453369af76ceb65819c2a4cb2fc0484579b9",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_04.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_05.npy",
+   "file": "S_lam48_angle_05.npy",
+   "size": 2073728,
+   "sha256": "3bc86de214c7835a3fd2eaea634ea19810b211436599d25d00b93f951343ce9c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_05.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_06.npy",
+   "file": "S_lam48_angle_06.npy",
+   "size": 2073728,
+   "sha256": "29a0be6680414cc23fedf9ca6f2023de1517e429d6edcf6e6005c695064d7dd2",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_06.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_07.npy",
+   "file": "S_lam48_angle_07.npy",
+   "size": 2073728,
+   "sha256": "e4a13375442c348afe6e1b5b1a1069fa3bc5b580266cc004ca3418afba95a818",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_07.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_08.npy",
+   "file": "S_lam48_angle_08.npy",
+   "size": 2073728,
+   "sha256": "ab9f39fddeb5b3579d1671e6512f95e677544a3962300a93f48f660056d84478",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_08.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_09.npy",
+   "file": "S_lam48_angle_09.npy",
+   "size": 2073728,
+   "sha256": "75d30b780450ea1005f5d83c86a93bd54f8d652c7ae525335e2c9cf826c63499",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_09.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_10.npy",
+   "file": "S_lam48_angle_10.npy",
+   "size": 2073728,
+   "sha256": "e8514600162301b89f98e5131f12a3a029c18c4788f38e54b38531acec5a2366",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_10.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_11.npy",
+   "file": "S_lam48_angle_11.npy",
+   "size": 2073728,
+   "sha256": "10275ffc8d3680207138b8a49093dca0d6d4bdd9832ee9d93cf3433252dfed2d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_11.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_12.npy",
+   "file": "S_lam48_angle_12.npy",
+   "size": 2073728,
+   "sha256": "b2ec4c14320499d3ddd0255a872a435ab543ac55178bc9a8ead0db5a43bbfcee",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_12.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_13.npy",
+   "file": "S_lam48_angle_13.npy",
+   "size": 2073728,
+   "sha256": "f4c44cdd67da9a61d8f42950b2999069c13de416ca37e4af7bde483530d7d03e",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_13.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_14.npy",
+   "file": "S_lam48_angle_14.npy",
+   "size": 2073728,
+   "sha256": "e7474146d02605a39d73788331b86b13fbaeff498451184a0b425b03ede551f7",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_14.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_15.npy",
+   "file": "S_lam48_angle_15.npy",
+   "size": 2073728,
+   "sha256": "f2c3d7af6b6cda3297314862770d6259998bc8779ed528c37f9e1dc04fd509e7",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_15.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_16.npy",
+   "file": "S_lam48_angle_16.npy",
+   "size": 2073728,
+   "sha256": "ab26f370c3834257995be49bfcc9dee57ae7406fef24b771ece0dc20556eab2e",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_16.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_17.npy",
+   "file": "S_lam48_angle_17.npy",
+   "size": 2073728,
+   "sha256": "30490f2f74608eb44c57e1d558f4df5cb7a072bd057312469aede6172095deb4",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_17.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_18.npy",
+   "file": "S_lam48_angle_18.npy",
+   "size": 2073728,
+   "sha256": "ea7ef1f5fc02972de6ee1ab87dbe978ab3d632e2cff24038e387ac72db0f1f03",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_18.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_19.npy",
+   "file": "S_lam48_angle_19.npy",
+   "size": 2073728,
+   "sha256": "af94d9d5070c31a713641d5d58a631e2b51afc44e3098a410e217625710deb75",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_19.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_20.npy",
+   "file": "S_lam48_angle_20.npy",
+   "size": 2073728,
+   "sha256": "746889225daf3e5cb094d4d86908a9e634975d6cc02b586bf4c089516b5f217b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_20.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_21.npy",
+   "file": "S_lam48_angle_21.npy",
+   "size": 2073728,
+   "sha256": "7dff645b86b68d06726ebc85405ba81f05f0255bb4ad0a8f7db83ef1c72383cd",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_21.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_22.npy",
+   "file": "S_lam48_angle_22.npy",
+   "size": 2073728,
+   "sha256": "0f1cd13481b9519cabb45b6f36e31edc7d94d64824be3333142840e361c3a3e0",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_22.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_23.npy",
+   "file": "S_lam48_angle_23.npy",
+   "size": 2073728,
+   "sha256": "5cff1065a9ab4ccc2958fa85286f5ba10f03a25ab29fe6c0f0696427c10ac88c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_23.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_24.npy",
+   "file": "S_lam48_angle_24.npy",
+   "size": 2073728,
+   "sha256": "6b52f4a63bfd768ef67ee38bb5a478fbeed5aac041a4e87f3a4f401761b41d3b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_24.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_25.npy",
+   "file": "S_lam48_angle_25.npy",
+   "size": 2073728,
+   "sha256": "5d3300aaff7719cda7006bb2dceb0bd9f87e2d632998880fff317316db3a4e41",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_25.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_26.npy",
+   "file": "S_lam48_angle_26.npy",
+   "size": 2073728,
+   "sha256": "a2cae1baa7413fab8cbee0c4c321258768fedb40ecf314e91ef130318fe365f0",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_26.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_27.npy",
+   "file": "S_lam48_angle_27.npy",
+   "size": 2073728,
+   "sha256": "cbf6790b11345b616d6f97ce7c76276f9baa70c39a80b88982e96ceb7b97a424",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_27.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_28.npy",
+   "file": "S_lam48_angle_28.npy",
+   "size": 2073728,
+   "sha256": "075464dca5d90c86425fa083bac440669fcf312be3fbcbf3c89a96262d0afd80",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_28.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_29.npy",
+   "file": "S_lam48_angle_29.npy",
+   "size": 2073728,
+   "sha256": "7580dbc1a194df933e84e0b273b2737b19505ae08e53777e2ddfa932eea6a188",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_29.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_30.npy",
+   "file": "S_lam48_angle_30.npy",
+   "size": 2073728,
+   "sha256": "eebfb8988482a158bec73dd9f970273814f9687f862a1afa039822c13f6cb302",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_30.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_31.npy",
+   "file": "S_lam48_angle_31.npy",
+   "size": 2073728,
+   "sha256": "ecd6109661457b81cb1de1f3cbad2c8dc972ab0b4e06469bc8d919039270e1f7",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_31.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_32.npy",
+   "file": "S_lam48_angle_32.npy",
+   "size": 2073728,
+   "sha256": "e4c763a2bbef162e1a897f9733413a584f4753c807482ba1d06199a4246f418b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_32.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_33.npy",
+   "file": "S_lam48_angle_33.npy",
+   "size": 2073728,
+   "sha256": "5a0a2cc518abfe5ee6eb0d4221528da8243c15341a9af9a8030779ec79c1c47e",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_33.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_34.npy",
+   "file": "S_lam48_angle_34.npy",
+   "size": 2073728,
+   "sha256": "cff072b0ef617eb5e03990fccdf272e1c6578f7412a3f9c9d0ff941bac3feb8b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_34.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_35.npy",
+   "file": "S_lam48_angle_35.npy",
+   "size": 2073728,
+   "sha256": "3ac52bfcc16f2ca119518877a85dd26dab78f29569cd32581bd1825b699cd6a6",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_35.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_36.npy",
+   "file": "S_lam48_angle_36.npy",
+   "size": 2073728,
+   "sha256": "fac041b9caac6a8ed01b9389fd5377a7aa04a120cc6ddfe11ed869e5de2371e5",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_36.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_37.npy",
+   "file": "S_lam48_angle_37.npy",
+   "size": 2073728,
+   "sha256": "a82eff0c5fe501653f84c19ad9f7afe28b2e98a135216cb4ee4ab07632ab9e9c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_37.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_38.npy",
+   "file": "S_lam48_angle_38.npy",
+   "size": 2073728,
+   "sha256": "f7c5a2a24097511151a53aa03eca7ec1fa6823fe157125be0c6f8b38e9dd2907",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_38.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_39.npy",
+   "file": "S_lam48_angle_39.npy",
+   "size": 2073728,
+   "sha256": "8c63c9c05a931c0adf41a6019d8cb3eba591309e24d2c0b2686294a109fd6985",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_39.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_40.npy",
+   "file": "S_lam48_angle_40.npy",
+   "size": 2073728,
+   "sha256": "27cf297e5de72e27d49565736815489561baa69a9def1558863b8fa20743609f",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_40.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_41.npy",
+   "file": "S_lam48_angle_41.npy",
+   "size": 2073728,
+   "sha256": "523cb49d49764aa2c9669d43ffa81b84de146334d58717447077c0036802f28b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_41.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_42.npy",
+   "file": "S_lam48_angle_42.npy",
+   "size": 2073728,
+   "sha256": "728e6cc4e7953d63d52627aaa278a4168e57d861fbfa1284a195bcd9e31f9e0d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_42.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_43.npy",
+   "file": "S_lam48_angle_43.npy",
+   "size": 2073728,
+   "sha256": "935b122e334c8bec7b8ae1ee7b11af9ce64f61d7955a136e41efaa3c5f60582c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_43.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_44.npy",
+   "file": "S_lam48_angle_44.npy",
+   "size": 2073728,
+   "sha256": "ca46054c095a9d4d3ecb0d25ed80fdf0b41a92c0052d17624b9b5771ffb57f8d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_44.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_45.npy",
+   "file": "S_lam48_angle_45.npy",
+   "size": 2073728,
+   "sha256": "29900ad2113e7d9ab2a94937ff2a939eb141d508c5e42565c8fc6947a2c9d100",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_45.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_46.npy",
+   "file": "S_lam48_angle_46.npy",
+   "size": 2073728,
+   "sha256": "f1733d05c6be7b35332cad2db4da78b71d17ede56ebcbc0151953c3a4c1207c5",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_46.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_47.npy",
+   "file": "S_lam48_angle_47.npy",
+   "size": 2073728,
+   "sha256": "7ec4abe16829f0db1e0f7a915360bf99ac87fa3e9673ed5f099f6b5161ab1c41",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_angle_47.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_00.npy",
+   "file": "S_lam48_kick_00.npy",
+   "size": 2073728,
+   "sha256": "7ffdf7db19cfe0b64a14bf34a38f54a76c1f5cc342d30b57e95ab612442112cc",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_00.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_01.npy",
+   "file": "S_lam48_kick_01.npy",
+   "size": 2073728,
+   "sha256": "806a569687a7a18cfa85a03c55a1217072555e7d6574394f96ba17930d61bc34",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_01.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_02.npy",
+   "file": "S_lam48_kick_02.npy",
+   "size": 2073728,
+   "sha256": "9de579e896170291e83edef6c76de2e319a48c5cea902e6bc078db3e535971e4",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_02.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_03.npy",
+   "file": "S_lam48_kick_03.npy",
+   "size": 2073728,
+   "sha256": "adbecad764db06a555f3451737e38fbd2af7a549b5746ff8b4d08e80c75a0be1",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_03.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_04.npy",
+   "file": "S_lam48_kick_04.npy",
+   "size": 2073728,
+   "sha256": "ebd0ff5e439fa8ea0480b091a76837615221f1180f4d4e50e5a76b21112a8103",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_04.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_05.npy",
+   "file": "S_lam48_kick_05.npy",
+   "size": 2073728,
+   "sha256": "b374ba6b20942a12794c840301a8b57a731448b1ad662487e11ffb9cd2024726",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_05.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_06.npy",
+   "file": "S_lam48_kick_06.npy",
+   "size": 2073728,
+   "sha256": "327b748897baf544c32bbfc6a89bd557891563c3b6c1b1d5497789b4550af188",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_06.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_07.npy",
+   "file": "S_lam48_kick_07.npy",
+   "size": 2073728,
+   "sha256": "d05f18283843d825f4253a5f68a816b7bb99275d53b0d7320be045c38d3bfb56",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_07.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_08.npy",
+   "file": "S_lam48_kick_08.npy",
+   "size": 2073728,
+   "sha256": "1ee0ac3f93fd4e5c417c72ba4054628ecf2897bacdb09465731f8acd9385c935",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_08.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_09.npy",
+   "file": "S_lam48_kick_09.npy",
+   "size": 2073728,
+   "sha256": "675050dc3a1dd1b4b098fdc592753a9baa3070098ab527482f6121c0af2c9757",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_09.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_10.npy",
+   "file": "S_lam48_kick_10.npy",
+   "size": 2073728,
+   "sha256": "86ce67b54b69452122caed7f6500a8428dbf1e5fd78d431ff2578a4023918b71",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_10.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_11.npy",
+   "file": "S_lam48_kick_11.npy",
+   "size": 2073728,
+   "sha256": "97bd9ced07c3268b7766b5debf35e19572ae84aa7fde6397ff837b8527caf719",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_11.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_12.npy",
+   "file": "S_lam48_kick_12.npy",
+   "size": 2073728,
+   "sha256": "e95508c0417f17ba7597771ebe18096eef11108de886ce95e3639f68f9057fa0",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_12.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_13.npy",
+   "file": "S_lam48_kick_13.npy",
+   "size": 2073728,
+   "sha256": "88e485a32b3f166ed37f5f721629ecf385378749554c2712cdf139220cced4b3",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_13.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_14.npy",
+   "file": "S_lam48_kick_14.npy",
+   "size": 2073728,
+   "sha256": "3269b1aca6766664244e9e742d14b3bc3821a87bf211caf12dc8138b6aa93808",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_14.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_15.npy",
+   "file": "S_lam48_kick_15.npy",
+   "size": 2073728,
+   "sha256": "c130cfd88144e750d4ccde62c62f30483affaa11cf2378cdccc6a4030064dadb",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_15.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_16.npy",
+   "file": "S_lam48_kick_16.npy",
+   "size": 2073728,
+   "sha256": "a2fb70a716c522cf860d3b38f527f52702219fab6d18432ca80f259b031a1e21",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_16.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_17.npy",
+   "file": "S_lam48_kick_17.npy",
+   "size": 2073728,
+   "sha256": "a56266cccf4a4d18d7a1b5fcb9b6497fa03023721218976cd98aff799d239199",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_17.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_18.npy",
+   "file": "S_lam48_kick_18.npy",
+   "size": 2073728,
+   "sha256": "62f138efc2513b59c54292a24e20d93a83deab7b7baeece737f6b1416d070bfe",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_18.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_19.npy",
+   "file": "S_lam48_kick_19.npy",
+   "size": 2073728,
+   "sha256": "10a7e539a83f47c066ad94efccd83ac8e86d7fc9c7b6687e7f583dd14b7bec54",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_19.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_20.npy",
+   "file": "S_lam48_kick_20.npy",
+   "size": 2073728,
+   "sha256": "e879e95e966eede9838e226e4ee457115b0a11aaefc1cf6e0666f6700d0715df",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_20.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_21.npy",
+   "file": "S_lam48_kick_21.npy",
+   "size": 2073728,
+   "sha256": "aa04e37fd12f46b2734b9ead449f843fd471bc5fa7d49285fd670626da70160a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_21.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_22.npy",
+   "file": "S_lam48_kick_22.npy",
+   "size": 2073728,
+   "sha256": "525ced2737088d6c19515f5fbf9f576676ce29c1c8e8cf7580afe4ee3b1db35f",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_22.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_23.npy",
+   "file": "S_lam48_kick_23.npy",
+   "size": 2073728,
+   "sha256": "58ba45b6ed3b573506e8f30d36e290c67f5f6a5b82ad3879572e922e432f91cb",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_23.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_24.npy",
+   "file": "S_lam48_kick_24.npy",
+   "size": 2073728,
+   "sha256": "3805b388d8dc967d21280fa70c0e48f4438535eea0f896d1621c61cbcd732e63",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_24.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_25.npy",
+   "file": "S_lam48_kick_25.npy",
+   "size": 2073728,
+   "sha256": "5568cdab1f62de8e16d993514c8faf7ae6bcac88d5c46f601ac023eb5d8ef639",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_25.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_26.npy",
+   "file": "S_lam48_kick_26.npy",
+   "size": 2073728,
+   "sha256": "448f6d2cb68882b758efbecaa1a8c146f8b35cdf42fe6f9af01ec62e7acc187a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_26.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_27.npy",
+   "file": "S_lam48_kick_27.npy",
+   "size": 2073728,
+   "sha256": "6500a99535f5984b18bc7dcd82a0daaeaffaf50d07fa71aa2c14aa8410c10297",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_27.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_28.npy",
+   "file": "S_lam48_kick_28.npy",
+   "size": 2073728,
+   "sha256": "aec23af3b84a8152ff08df30fa582a0498f3995874cdc7c7b39ae5a73df97451",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_28.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_29.npy",
+   "file": "S_lam48_kick_29.npy",
+   "size": 2073728,
+   "sha256": "f5f2d57460723fd431c8f9c1a8e325a8e9b26d53f2d37f62eb109def93b36f98",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_29.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_30.npy",
+   "file": "S_lam48_kick_30.npy",
+   "size": 2073728,
+   "sha256": "7701e1f4be927bf524362e4e889cd0d65fdf4b7f3d13961fdf1b5d155b7b6b60",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_30.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_31.npy",
+   "file": "S_lam48_kick_31.npy",
+   "size": 2073728,
+   "sha256": "78d8169c97f73356679ba6610a4d6f2d4e9fd6ab202ef98ee16488384d95ab37",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_31.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_32.npy",
+   "file": "S_lam48_kick_32.npy",
+   "size": 2073728,
+   "sha256": "e57c641691f77bb81b4ee76884c3df4704bf7b051aff78ccf1ef713f401be6b0",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_32.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_33.npy",
+   "file": "S_lam48_kick_33.npy",
+   "size": 2073728,
+   "sha256": "d7f6fdd0b1c368a5a8478215e6d9e05066684bc0f08089a1167fc7214ad0ce1b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_33.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_34.npy",
+   "file": "S_lam48_kick_34.npy",
+   "size": 2073728,
+   "sha256": "7ffc7577ab8194a46ec2a118911318c3ab54f7f243ba2a8275aa13fc70202214",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_34.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_35.npy",
+   "file": "S_lam48_kick_35.npy",
+   "size": 2073728,
+   "sha256": "4efb0c0ede63be529828295db4e51b4893161c071760e90230aeee093edef8e8",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_35.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_36.npy",
+   "file": "S_lam48_kick_36.npy",
+   "size": 2073728,
+   "sha256": "abc8d49300af88ead3e6ced4ac2e3f8ac3a1d26c036728881afd6e9a8fe41fc6",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_36.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_37.npy",
+   "file": "S_lam48_kick_37.npy",
+   "size": 2073728,
+   "sha256": "d2026f9381c0842c6c220d8ad2146242219b0a8fc9d92d77661d48b000c6660b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_37.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_38.npy",
+   "file": "S_lam48_kick_38.npy",
+   "size": 2073728,
+   "sha256": "929ed5345b3e5eecd899fa9cb50b03d3e2c7f542e16a950a365a201e6acbf578",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_38.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_39.npy",
+   "file": "S_lam48_kick_39.npy",
+   "size": 2073728,
+   "sha256": "87a9f7147ad1f4414b8d4766bd9d81e18e1b09cbad4fe4e0c02c635196314ec8",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_39.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_40.npy",
+   "file": "S_lam48_kick_40.npy",
+   "size": 2073728,
+   "sha256": "d4391923b581e96e07a29569ac7f3ea9266a4292aeecdafb22f5a939022799f7",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_40.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_41.npy",
+   "file": "S_lam48_kick_41.npy",
+   "size": 2073728,
+   "sha256": "be99c27cc362ec4a612f573bb8bc76722839f5725965a7d867b84558c16df3ab",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_41.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_42.npy",
+   "file": "S_lam48_kick_42.npy",
+   "size": 2073728,
+   "sha256": "28fd2ccf2aa88a8e5343de466f80a39c66b54e0efc3f88661d0db5927ba2c63b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_42.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_43.npy",
+   "file": "S_lam48_kick_43.npy",
+   "size": 2073728,
+   "sha256": "c0a6f63d64f068923493a19e17ad2472292e30f3b985b033c2b4a3914b28b7cc",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_43.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_44.npy",
+   "file": "S_lam48_kick_44.npy",
+   "size": 2073728,
+   "sha256": "4401de92a1a1c53dcf66cbce002b34e43c0570398d92888c7ce60477bb1415d6",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_44.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_45.npy",
+   "file": "S_lam48_kick_45.npy",
+   "size": 2073728,
+   "sha256": "dad153aeef45ddcc66339051786235a95cc9c8ab40a9267e62d9ba74bd449728",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_45.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_46.npy",
+   "file": "S_lam48_kick_46.npy",
+   "size": 2073728,
+   "sha256": "0e4dd582b8ebe4c0bb01583e375f8723c778b0bc4a5aea4050a60f6045f0b01d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_46.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_47.npy",
+   "file": "S_lam48_kick_47.npy",
+   "size": 2073728,
+   "sha256": "7071f74a7ade6aa31ee111c50e46c3805e1d9e5774e0ae7a9eac42ea7cee2c4b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/S_lam48_kick_47.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/log.txt",
+   "file": "log.txt",
+   "size": 18840,
+   "sha256": "3062251543491a3258630a026f088de64f89fab48f1f0dabb8b313f213fa80b5",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/log.txt"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/progress.log",
+   "file": "progress.log",
+   "size": 11666,
+   "sha256": "b9d95d8755e958b289343cf518f8c5a082baf70f5a440f2250a851c30cee0180",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/lam48/timing.json",
+   "file": "timing.json",
+   "size": 57,
+   "sha256": "0dedce9d7c08eb86124c6d6d98443006898973953a06604471eacf984953fa70",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/lam48/timing.json"
+  }
+ ]
+}

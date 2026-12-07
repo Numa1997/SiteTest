@@ -1,0 +1,26 @@
+{
+ "watch_s": 31.944166666666668,
+ "n": 2000,
+ "f64_vs_stored": {
+  "same_verdict": 1.0,
+  "parted_share": [
+   0.3965,
+   0.3965
+  ],
+  "identical": 1.0,
+  "within_1pct": 1.0,
+  "within_10pct": 1.0,
+  "median_rel": 1.9624481820865478e-08
+ },
+ "f32_vs_f64": {
+  "same_verdict": 0.5125,
+  "parted_share": [
+   0.883,
+   0.3965
+  ],
+  "identical": 0.03409090909090909,
+  "within_1pct": 0.6313131313131313,
+  "within_10pct": 0.821969696969697,
+  "median_rel": 0.002957628067742332
+ }
+}

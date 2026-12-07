@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-06/control-v3/",
+ "note": "fig-13-control v3 (Kaggle CPU, 820 s): top island -> bottom island at 40 J with two energy-keeping strobe kicks; 336 tries, 81 left A, 35 reached and held B, 0 held without the entry kick; median total |dp| 7.00 (the comparison with the direct jump 9.51 is WITHDRAWN: from the calm state no one-kick route exists, and counting failures a transfer costs 10.7 per success, see state.md 6 Dec 16:55)",
+ "total_bytes": 1062434,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/control-v3/control_40J.json",
+   "file": "control_40J.json",
+   "size": 1061308,
+   "sha256": "7881718567fbf01778d7df2941e92029b5f36a552e4e9cf069b59d616b8e3a37",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/control-v3/control_40J.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/control-v3/checks.json",
+   "file": "checks.json",
+   "size": 1126,
+   "sha256": "adecb8278b163a520d94e1ec301801240ee4a47458f6071a5d482848fd7fb717",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/control-v3/checks.json"
+  }
+ ]
+}

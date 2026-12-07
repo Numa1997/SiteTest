@@ -1,0 +1,52 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/film-strobe/",
+ "note": "Film 'The strobe' (tools/fig13/gift/fractal-strobe.html, 127 s, 1080x1920, 60 fps): what a Poincare section is, the leaf at 91.06 J, the kick map as the middle line of a book of leaves; assets from film_strobe_data.py; all checks pass",
+ "total_bytes": 24796266,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/film-strobe/fig13-the-strobe.mp4",
+   "file": "fig13-the-strobe.mp4",
+   "size": 21048175,
+   "sha256": "bb87a0c4b544a3ee2c074a019aa634683630c455aa03228db20b3b43f7278897",
+   "url": "/r2/data/fig13/fractal-time/runs/film-strobe/fig13-the-strobe.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-strobe/sheet_1.jpg",
+   "file": "sheet_1.jpg",
+   "size": 161274,
+   "sha256": "27d24cda33becc82423fa4fc0ba2f57d1a2caa73a29ab30a21a9af98312ae547",
+   "url": "/r2/data/fig13/fractal-time/runs/film-strobe/sheet_1.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-strobe/sheet_2.jpg",
+   "file": "sheet_2.jpg",
+   "size": 269242,
+   "sha256": "a3c48c887b290277df29e51bb89996601a9ccec8cb74caab52eb09be953086c9",
+   "url": "/r2/data/fig13/fractal-time/runs/film-strobe/sheet_2.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-strobe/assets/data.json",
+   "file": "assets/data.json",
+   "size": 9011,
+   "sha256": "ac0a17e70cca951bfe5cc59de81c16c7440cecda68463a3e52c36b6e1bb01929",
+   "url": "/r2/data/fig13/fractal-time/runs/film-strobe/assets/data.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-strobe/assets/eye.webp",
+   "file": "assets/eye.webp",
+   "size": 1069186,
+   "sha256": "8ca3d635061f5c39f5cc43e3fe36c23c97583248d1ec1b6dcef60facba9764b7",
+   "url": "/r2/data/fig13/fractal-time/runs/film-strobe/assets/eye.webp"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-strobe/assets/leaf.png",
+   "file": "assets/leaf.png",
+   "size": 2239378,
+   "sha256": "56bd145d04429a988be40ca0341db7aacd956637929683a5b41f01a76e323b6c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-strobe/assets/leaf.png"
+  }
+ ]
+}

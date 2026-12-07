@@ -1,0 +1,17 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-07/film-c/",
+ "note": "Film C, 'A swing you can't predict' (tools/fig13/gift/swing.html): a film for a viewer with no physics, in 5 parts and 50 scenes, joined from six existing films (catch, fractal-watch, crowds, fractal-dive, ruler, trajectory) with its own captions; 544.0 s, 1080x1920, 30 fps, 16320 frames, H.264 crf 18. Data: film-data-full-eye.json (map watched to 958 s) and islands-film-data-v4.json; no new computation. Rendered in the Claude container (4 browsers, about 8 min, no script errors); all page checks pass. Carried to R2 by the temporary workflow film-to-r2.yml on branch film-transit-c (deleted after storing), with tools/sims/r2.py (read back, SHA-256 checked).",
+ "total_bytes": 191096215,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4",
+   "file": "fig13-a-swing-you-cant-predict.mp4",
+   "size": 191096215,
+   "sha256": "f42b6be309a7f28bcce04a3ff1ca92f97f648d934141fb87f66f73bc80223cdc",
+   "url": "/r2/data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4"
+  }
+ ]
+}

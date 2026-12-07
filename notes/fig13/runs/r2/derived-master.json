@@ -1,0 +1,101 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/derived/master/",
+ "note": "Master-picture experiments: angle map, winding, itinerary, rescaled 81-map stack, overlay, slices",
+ "total_bytes": 21033052,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/angle_map.npz",
+   "file": "angle_map.npz",
+   "size": 1361151,
+   "sha256": "3c5533694714f5cec1163f80c745ac7008986963b69b90a3af37c0bfd68453de",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/angle_map.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/itin_eye.npz",
+   "file": "itin_eye.npz",
+   "size": 7531865,
+   "sha256": "bcbc72d259a0b8ad575601a94da26a8c0310584dcdb72b421c775486fee2663c",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/itin_eye.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/wind_eye.npz",
+   "file": "wind_eye.npz",
+   "size": 3455709,
+   "sha256": "595535fab33aab6e8b18d921843f54d2bda3447ca9776ea0ccde3ee3775c8473",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/wind_eye.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/maps.json",
+   "file": "maps.json",
+   "size": 79062,
+   "sha256": "6d4139cd19bd7991ccd4e629c5d790edb4c8e584620a00307536abab0acbbdb5",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/maps.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/out/cuts.png",
+   "file": "out/cuts.png",
+   "size": 166093,
+   "sha256": "e086af58a71f79d166242ecbd1c87d544987cb5db6796a624f6054cfa0d15a95",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/out/cuts.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/out/grid81_rescaled.png",
+   "file": "out/grid81_rescaled.png",
+   "size": 2203446,
+   "sha256": "c60a0baa280e671e2cfac046dd4a1e7d1264cb54e4e460ad32dbaec6f4d1bc64",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/out/grid81_rescaled.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/out/mean_and_spread.png",
+   "file": "out/mean_and_spread.png",
+   "size": 663094,
+   "sha256": "c6154279bbe148ec666c25f4cda1fbc122bf8359deebf5d25129021193cee7aa",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/out/mean_and_spread.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/out/morph_lam.png",
+   "file": "out/morph_lam.png",
+   "size": 717544,
+   "sha256": "69cb616baab317e5da6daa9df539b3de87989e3b543f901280663830fe3e8388",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/out/morph_lam.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/out/overlay.json",
+   "file": "out/overlay.json",
+   "size": 27068,
+   "sha256": "08251fb772def623ed500cbb5c2d8437d3fb495e8faee59fdd39f64e9c3cae2a",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/out/overlay.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/out/profiles.png",
+   "file": "out/profiles.png",
+   "size": 644046,
+   "sha256": "46335a43f870ad9af1458406931dc3d19649dccb30f6312ce2a2bb2716305057",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/out/profiles.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/out/pupil_and_likeness.png",
+   "file": "out/pupil_and_likeness.png",
+   "size": 69209,
+   "sha256": "0ee4b631d725808a22810ef67a47cd012715af3ccd0a9de85a3af0252e4ee29e",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/out/pupil_and_likeness.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/out/rescaled.npz",
+   "file": "out/rescaled.npz",
+   "size": 4113160,
+   "sha256": "bda2d29a6c989cf1e36170445f8aa4f59c1f8baee21438d2eaf9327ce38778a1",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/out/rescaled.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/derived/master/out/slices.json",
+   "file": "out/slices.json",
+   "size": 1605,
+   "sha256": "2965eeaeae5ad351e3b70639cdb3da60d45e0de8c79d46b660da1f09e73df68f",
+   "url": "/r2/data/fig13/fractal-time/runs/derived/master/out/slices.json"
+  }
+ ]
+}

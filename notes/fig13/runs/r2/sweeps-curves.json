@@ -1,0 +1,703 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/sweeps-curves/",
+ "note": "Kick maps of the shape sweeps lam48 and mu48 repainted on the fixed warm scale for the slider page tools/fig13/gift/shapes.html (Kaggle CPU numakoudsie/fig-13-paint-sweeps v1, tools/fig13/paint_sweep_frames.py), 48 + 48 frames, every pixel read back identical; lut.json = the scale's 256 colours; watch 31.9 s",
+ "total_bytes": 20600000,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/frames.json",
+   "file": "lam48/frames.json",
+   "size": 16184,
+   "sha256": "9f1c7d510ddcff5f005df894ea9e44fa6a3803319219f1f7c8ad6f9793ec88d5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/frames.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_00.png",
+   "file": "lam48/kick_00.png",
+   "size": 122931,
+   "sha256": "ed48ff3db0540407649eb4d268ffbefe26b8abe5e6b7552350d5bfe35af2ccdf",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_00.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_01.png",
+   "file": "lam48/kick_01.png",
+   "size": 126752,
+   "sha256": "23dc654bc5e8b2101b83c4c6aa44bbe4b42cf0596d99819b202084e4fa7f611e",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_01.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_02.png",
+   "file": "lam48/kick_02.png",
+   "size": 130292,
+   "sha256": "ed2575233d00275d3edab5e92e8704c18f23eae71bb785e00216e396746146fb",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_02.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_03.png",
+   "file": "lam48/kick_03.png",
+   "size": 133216,
+   "sha256": "4285eae31475178ffdff4b227fafbe78fb70573400f432f4b1dd68db1efbe538",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_03.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_04.png",
+   "file": "lam48/kick_04.png",
+   "size": 135599,
+   "sha256": "a540c5b85a5073ae569e03f1ef33c8334a3da79247cc1d27d14cfd076ee079de",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_04.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_05.png",
+   "file": "lam48/kick_05.png",
+   "size": 139300,
+   "sha256": "03c3913e38c75246cea344803d7c191b2f1b81ff4abe39548516f0aeab36e5ca",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_05.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_06.png",
+   "file": "lam48/kick_06.png",
+   "size": 144384,
+   "sha256": "43032ffa11f8000ee8795d7b105532f804bf38c62fe7d9e6fb1561ae7c1605ac",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_06.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_07.png",
+   "file": "lam48/kick_07.png",
+   "size": 149237,
+   "sha256": "3c3750527ec046d99304cbed88e537a123de03d47bcff6e5ca6961a7d8729736",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_07.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_08.png",
+   "file": "lam48/kick_08.png",
+   "size": 154163,
+   "sha256": "c87e46f5303493648d6df39707c1e94ae6818ed37179f4594f5350e11b4e05e5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_08.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_09.png",
+   "file": "lam48/kick_09.png",
+   "size": 159538,
+   "sha256": "65703edc7377c94f23b9674607eb2da66661edb7bc4138c080eb5b952227dff3",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_09.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_10.png",
+   "file": "lam48/kick_10.png",
+   "size": 164601,
+   "sha256": "98f3ae857aaaf96d6db6b4c26add5764f5d123aae3b4b109a001a27aa1985a9e",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_10.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_11.png",
+   "file": "lam48/kick_11.png",
+   "size": 169006,
+   "sha256": "dec5395ab28b5dd536e71612f8af8f2f7f8d76e77b5878bd817660b814c96efa",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_11.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_12.png",
+   "file": "lam48/kick_12.png",
+   "size": 174398,
+   "sha256": "5870e1d8a02692e6b84473b2fff73ee4e4e14f86eaaad22c2bbe162daedc627d",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_12.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_13.png",
+   "file": "lam48/kick_13.png",
+   "size": 178090,
+   "sha256": "a453d10a2c2b1fd98f598633cf7b5c5f193d4ea22f4069ece95a51bbae850ea5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_13.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_14.png",
+   "file": "lam48/kick_14.png",
+   "size": 183337,
+   "sha256": "dab337c91b2ae10ae5403e3dd5905f1372710ed4d0a0195cab69c8cd2b70abb1",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_14.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_15.png",
+   "file": "lam48/kick_15.png",
+   "size": 188468,
+   "sha256": "2a4b5c724c4bb4f2c12d02f55ee09fb2cafd182afb2c1f912229defe40a6b053",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_15.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_16.png",
+   "file": "lam48/kick_16.png",
+   "size": 192909,
+   "sha256": "d437b8706b447cdcee33a8d1192dbee92bd6e34f41b57f6901f6bbb8acf08327",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_16.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_17.png",
+   "file": "lam48/kick_17.png",
+   "size": 196943,
+   "sha256": "20786e08436e00a059c1167686899f5fdd2f83d67e369f4f2dba575b0394bb63",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_17.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_18.png",
+   "file": "lam48/kick_18.png",
+   "size": 201076,
+   "sha256": "4ad2baebd8fb0abb62f062539a0bf6f831e79f0604b5a29722fd16a9ce0c04ba",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_18.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_19.png",
+   "file": "lam48/kick_19.png",
+   "size": 205924,
+   "sha256": "d4eb12af1cab419a048a4101e1bdf139af6735e9cfe4fc52252cd5a1dbd9d3d6",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_19.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_20.png",
+   "file": "lam48/kick_20.png",
+   "size": 210199,
+   "sha256": "351654d992536f4eafc281c3ecb9e99ab9964283b0e23d2705e9e86dcebc667b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_20.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_21.png",
+   "file": "lam48/kick_21.png",
+   "size": 213236,
+   "sha256": "20e2aeea9c63033e03198d661f6ab624984d3eb5d4bb88ec67a2a55aeb3f7653",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_21.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_22.png",
+   "file": "lam48/kick_22.png",
+   "size": 217605,
+   "sha256": "bfbfd6015c9865439c45f5286561500da158bc240bf52bf98b2274fbfb043ab5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_22.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_23.png",
+   "file": "lam48/kick_23.png",
+   "size": 221129,
+   "sha256": "049604cf20e8c10880b82ed9956b948c585d87795122b53eed639f554775491a",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_23.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_24.png",
+   "file": "lam48/kick_24.png",
+   "size": 223763,
+   "sha256": "8005a8b173796575d66f22c6b92ba9732c9d4a3f0ec9970bf9404dbe7e68a1dd",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_24.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_25.png",
+   "file": "lam48/kick_25.png",
+   "size": 226483,
+   "sha256": "df21d1759653d08882dedb56719cd85ba0d12b961091c6c0040f4eb965687104",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_25.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_26.png",
+   "file": "lam48/kick_26.png",
+   "size": 229864,
+   "sha256": "fd64cb81e23c549aa06400c8b7dcdd790ce1f3037369a5e36f4ce3bf421024e6",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_26.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_27.png",
+   "file": "lam48/kick_27.png",
+   "size": 232764,
+   "sha256": "2d204f96cf44babdd7bdfa6146b5291e6b13cc39ddd7dfb54be0369b6197808d",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_27.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_28.png",
+   "file": "lam48/kick_28.png",
+   "size": 235509,
+   "sha256": "b88730f0390efb1b4cff600ac1f2a1a0af930b03dd7099093d98687d32f1e00c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_28.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_29.png",
+   "file": "lam48/kick_29.png",
+   "size": 239199,
+   "sha256": "afaf7b75a3a04295c4f0b202ead68b246a2024eea7bfcee55aa8e8d173e7aa38",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_29.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_30.png",
+   "file": "lam48/kick_30.png",
+   "size": 241923,
+   "sha256": "a9c3b5f3e486310eb6a4a0d69a65c1d4dd90879b5906a84a5dbe51bb3be8a425",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_30.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_31.png",
+   "file": "lam48/kick_31.png",
+   "size": 245107,
+   "sha256": "877c63f310fc4e021953ee3a9fd51dd2fa5475e6b89e9fbec472f650c2c3dc49",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_31.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_32.png",
+   "file": "lam48/kick_32.png",
+   "size": 246200,
+   "sha256": "50ed5652af9d211438e662e4bb5e2e659fad6578fcc8d8b3160faa0b78807da7",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_32.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_33.png",
+   "file": "lam48/kick_33.png",
+   "size": 247798,
+   "sha256": "85270f53c5ed50f113283086b4360445a9cbec73ad0b156c6f6150eaa01ff74b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_33.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_34.png",
+   "file": "lam48/kick_34.png",
+   "size": 247701,
+   "sha256": "606e2f4fd821a7b8899d3920fb9b50407fd953cab114c1d233417335335f6c7e",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_34.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_35.png",
+   "file": "lam48/kick_35.png",
+   "size": 248006,
+   "sha256": "cffb9d9c1ed9019d5447bdf87ce4f97e257c6df00abaa7a9590d860d949e4ba8",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_35.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_36.png",
+   "file": "lam48/kick_36.png",
+   "size": 246524,
+   "sha256": "93250cb8af91952002893faf49465b65485dcbae7faee11d0708d97a51b1c8ff",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_36.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_37.png",
+   "file": "lam48/kick_37.png",
+   "size": 245645,
+   "sha256": "af6fb8b572560e522dfdea06e1cc31368aca2d57585b8408f1d5d914447d87fb",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_37.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_38.png",
+   "file": "lam48/kick_38.png",
+   "size": 243703,
+   "sha256": "201a905154f567b5d3516850b2e533296ed86b99debcd61babc3032636dff067",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_38.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_39.png",
+   "file": "lam48/kick_39.png",
+   "size": 240583,
+   "sha256": "0764ad03ddbed5aae134f4a68a395f6d830b1db700b73b3a30a4b30d7a5f0708",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_39.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_40.png",
+   "file": "lam48/kick_40.png",
+   "size": 237983,
+   "sha256": "e30f67b30870f8a138b0d759dd91d1a5e8b5d8d9ef76fb6e2132f37d653671d5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_40.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_41.png",
+   "file": "lam48/kick_41.png",
+   "size": 234992,
+   "sha256": "5e82deeca787414b907f60892600aa63b4772a8656e185ec08eaba7d3bed9d57",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_41.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_42.png",
+   "file": "lam48/kick_42.png",
+   "size": 232540,
+   "sha256": "764a60485dc7f5cd3f957ff3068d3242f812c7cf688319071cbe4c13d8f2feb1",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_42.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_43.png",
+   "file": "lam48/kick_43.png",
+   "size": 231273,
+   "sha256": "709ea89f9fea9e48763dea920b8ddfbf5b88e43fffb4679aa27ed78214ab3b6e",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_43.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_44.png",
+   "file": "lam48/kick_44.png",
+   "size": 228084,
+   "sha256": "b2abe2e4dac3f7d7ca231108419276689c0ddd352a9c4d1c8491f32f8110d723",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_44.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_45.png",
+   "file": "lam48/kick_45.png",
+   "size": 224457,
+   "sha256": "981c0055568b030caf5f98aff37b569e4611c8307a317b87ae81e2a4c500b32d",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_45.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_46.png",
+   "file": "lam48/kick_46.png",
+   "size": 221612,
+   "sha256": "bbd7b34340478918bf078aa17947dae7d9446955c752cf3eb67f6bae5bb34589",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_46.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_47.png",
+   "file": "lam48/kick_47.png",
+   "size": 220015,
+   "sha256": "0ad07502e3a83059540ee1710546d8c60861dd1759d5613f7d664c60f566c6ce",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lam48/kick_47.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/lut.json",
+   "file": "lut.json",
+   "size": 3975,
+   "sha256": "9cc20325f9cef3ce98a197cc1b2bb85207651c346f33f52865feba88f6738ac1",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/lut.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/frames.json",
+   "file": "mu48/frames.json",
+   "size": 16140,
+   "sha256": "a6784d5aabd698f2e5fa338ddcdf5892d15c979d39092f0962ce5aa0e0a9d1a8",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/frames.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_00.png",
+   "file": "mu48/kick_00.png",
+   "size": 237071,
+   "sha256": "482627b7d46800c675ab3c3777f0d9b29763974d6ede36341239f20ac15d3299",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_00.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_01.png",
+   "file": "mu48/kick_01.png",
+   "size": 237327,
+   "sha256": "08eb6397c32203410343e653b04222703932d4a427a722da3e6b47b0c4b25375",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_01.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_02.png",
+   "file": "mu48/kick_02.png",
+   "size": 236731,
+   "sha256": "500641efd174733328257e67f7bca1a2f1d331fceac04cc0e64ed4f50830eadc",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_02.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_03.png",
+   "file": "mu48/kick_03.png",
+   "size": 236823,
+   "sha256": "62fcca0e35301c131aabfba61c2483597227f6879eefd74e08ef9b4f83f23899",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_03.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_04.png",
+   "file": "mu48/kick_04.png",
+   "size": 236865,
+   "sha256": "3e378f9dfc71a9dddbe66092227f485ed6a73a73dd3935b778681755d38607d0",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_04.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_05.png",
+   "file": "mu48/kick_05.png",
+   "size": 235776,
+   "sha256": "fb90aca7d9abd5f891442ca9ab8c0101c1eb5f08f386b7ded0f2e3fa47514316",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_05.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_06.png",
+   "file": "mu48/kick_06.png",
+   "size": 236011,
+   "sha256": "c29ecd5fd9cc6e2e4b5c79820206f048714163ce0e348aab364c89376ada9c96",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_06.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_07.png",
+   "file": "mu48/kick_07.png",
+   "size": 236247,
+   "sha256": "c14b3e00eddeb7f2c092b5358733472acbb84fdc928b94c665462f2761e13e7c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_07.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_08.png",
+   "file": "mu48/kick_08.png",
+   "size": 236478,
+   "sha256": "fef55712494785a12a6d66cb80657c2a263cfa6ab8b9c35e9a8e107732f8572d",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_08.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_09.png",
+   "file": "mu48/kick_09.png",
+   "size": 237430,
+   "sha256": "10c2f74794b266204712bb1f35de9c0b30798d0b7101b3e5c93fdfe0e56cc37a",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_09.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_10.png",
+   "file": "mu48/kick_10.png",
+   "size": 237760,
+   "sha256": "730d351bab7d21c56a4abbe43171979533d7fb2ecd271f724ecd64482124b25c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_10.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_11.png",
+   "file": "mu48/kick_11.png",
+   "size": 236682,
+   "sha256": "ae8d0d5987d6938a2d49fb59135b5513c51fa3266c74729abc2ea2ce173903d6",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_11.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_12.png",
+   "file": "mu48/kick_12.png",
+   "size": 235262,
+   "sha256": "feb87df87f0b9e79241d53085bec91afd637c06ad1dbcdb4365a5ade9fc81180",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_12.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_13.png",
+   "file": "mu48/kick_13.png",
+   "size": 233452,
+   "sha256": "b616eb57c3ac2fc99fcd84ef52b3db66e8704ee6f59ba8b2fb917eebb50b80f8",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_13.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_14.png",
+   "file": "mu48/kick_14.png",
+   "size": 231936,
+   "sha256": "d44c7b1b68298cf174406a684c51b3ca63f46329c1eeb7117c6c9d89034db3ed",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_14.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_15.png",
+   "file": "mu48/kick_15.png",
+   "size": 230997,
+   "sha256": "290dae7cfa87524599d2c58c533b86120f9a904d6136534a797a2abfe41121b4",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_15.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_16.png",
+   "file": "mu48/kick_16.png",
+   "size": 230716,
+   "sha256": "a733e85feac1703157eab94a99f775f7a0bb2d8e303a75fe9b8e0c5e1524a272",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_16.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_17.png",
+   "file": "mu48/kick_17.png",
+   "size": 230201,
+   "sha256": "344a8f697875c449a9b699a16b33cd1e86f51659888f69fe324ae37499ef7dd8",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_17.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_18.png",
+   "file": "mu48/kick_18.png",
+   "size": 228744,
+   "sha256": "a753f10f2f0651761cf1057a238f95c9fef28877f372918e36fb3e7a294ab228",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_18.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_19.png",
+   "file": "mu48/kick_19.png",
+   "size": 227122,
+   "sha256": "06f4799347a97ea423abd0ae5a7ce85c84367c0b65287cf222dd5410b97fb3df",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_19.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_20.png",
+   "file": "mu48/kick_20.png",
+   "size": 225838,
+   "sha256": "c26742ee736a7f1034e31e7cbc09936c41af8f758d01078ae8287d83699503b5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_20.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_21.png",
+   "file": "mu48/kick_21.png",
+   "size": 225163,
+   "sha256": "8ed194b5d4d3b3327a07402e155084005ad61c6553aa20cbb772ad7652d5ad79",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_21.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_22.png",
+   "file": "mu48/kick_22.png",
+   "size": 224092,
+   "sha256": "2e013c414a090d7783c3823d84bb85fcb6595ed7d59e0619dab44914e95b6c43",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_22.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_23.png",
+   "file": "mu48/kick_23.png",
+   "size": 222311,
+   "sha256": "32aa8468ebd094a97ad5a8079198f458f18b55bd8fe872b287714038bb86150a",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_23.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_24.png",
+   "file": "mu48/kick_24.png",
+   "size": 221549,
+   "sha256": "983e6cf634a0b0d418b28ab7cd2de19f388dc76c987854deb1615ccc724fbc9e",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_24.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_25.png",
+   "file": "mu48/kick_25.png",
+   "size": 221387,
+   "sha256": "8b18d765cf6a7b0cce930453b6173e08181a1cea712f17a266b5402f3e910644",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_25.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_26.png",
+   "file": "mu48/kick_26.png",
+   "size": 220577,
+   "sha256": "2c63c56e3dcba0eb2d49ee3889a491eb6a4f5a84b7b555f50235dafab177eb09",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_26.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_27.png",
+   "file": "mu48/kick_27.png",
+   "size": 220511,
+   "sha256": "7bd2aaf1f6dfc492949f73d8f0505651ec06fd6804562da9f77231302fc4f3ce",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_27.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_28.png",
+   "file": "mu48/kick_28.png",
+   "size": 220563,
+   "sha256": "592ff0e67f9a395282bc7a85b86e5723f222d2ce904f235a77f4458c5102bf72",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_28.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_29.png",
+   "file": "mu48/kick_29.png",
+   "size": 220126,
+   "sha256": "e806950a012576cd831c99214b06e144aa96aef44307edc802c80c9b017012fb",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_29.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_30.png",
+   "file": "mu48/kick_30.png",
+   "size": 219210,
+   "sha256": "16d22c8a6ea1c425e2b36a277c454a5683f1b8cfadd01bca13c757e404fd7480",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_30.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_31.png",
+   "file": "mu48/kick_31.png",
+   "size": 218337,
+   "sha256": "a65c7c46bcaf2c61ee1c7d96f39420b5db7526d704d0d622d7ab1e2ef8d6da1a",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_31.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_32.png",
+   "file": "mu48/kick_32.png",
+   "size": 217267,
+   "sha256": "c8b0338ae62cc1f35ebd3dd06aa2e7ee72febfb15c2b4c73b3545f94740af72b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_32.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_33.png",
+   "file": "mu48/kick_33.png",
+   "size": 217181,
+   "sha256": "4d708875281744726678788a1d7ab6d90e4fd6c80795456e3fc680d578d421da",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_33.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_34.png",
+   "file": "mu48/kick_34.png",
+   "size": 216620,
+   "sha256": "883b766b71fc8c138e9d6233bc48743c02fcb5859ce15228182e78f4640a2daf",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_34.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_35.png",
+   "file": "mu48/kick_35.png",
+   "size": 215881,
+   "sha256": "4845ea921598371cce8db915df302a8dec7338c43c1e7206ad98ddef25584f15",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_35.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_36.png",
+   "file": "mu48/kick_36.png",
+   "size": 215301,
+   "sha256": "2121414fb0abdc51717f4864200fee34d84671338d7b98e3f3d9efe6ad35234e",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_36.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_37.png",
+   "file": "mu48/kick_37.png",
+   "size": 215597,
+   "sha256": "10a24756da75b7b495700f563a30ae14ce399a889657bfd4766daa1dc1eedf80",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_37.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_38.png",
+   "file": "mu48/kick_38.png",
+   "size": 214922,
+   "sha256": "57fb7d7dbee361dfbf5b822a06b8c4113554f5a919919bf4253c3b98fe103cb4",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_38.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_39.png",
+   "file": "mu48/kick_39.png",
+   "size": 215207,
+   "sha256": "e90c17e155fbd7c037b8952e577e4d66e224a564d6bf14089c9f81bcc37f6ebb",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_39.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_40.png",
+   "file": "mu48/kick_40.png",
+   "size": 214264,
+   "sha256": "62a578b00f06733429254c01918b195cb0ab2f5a751da1b99306ca8c4472acac",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_40.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_41.png",
+   "file": "mu48/kick_41.png",
+   "size": 214121,
+   "sha256": "c96b46a76b7e6408824b25b4258cc38577d21c09f27986184cdefdd96a192574",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_41.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_42.png",
+   "file": "mu48/kick_42.png",
+   "size": 213367,
+   "sha256": "75534075922e211ff91e361c60c17911b78e25751c7c0deabc4cac1377ca3d6f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_42.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_43.png",
+   "file": "mu48/kick_43.png",
+   "size": 212535,
+   "sha256": "2ecdcb59c8a0205672dd71dcdfcbf4f91dbae2ffaf27487cf1fcde1d0c63ddee",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_43.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_44.png",
+   "file": "mu48/kick_44.png",
+   "size": 212337,
+   "sha256": "f5b183fd42bcc8a3574ee213ba351f81079b6ad5f9a333b1c2ba399637ac5e27",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_44.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_45.png",
+   "file": "mu48/kick_45.png",
+   "size": 213139,
+   "sha256": "81ee716fd7f3fefaa289e14100f0c229e48b23f14e53e4eb2e8700f5d8b5fc72",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_45.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_46.png",
+   "file": "mu48/kick_46.png",
+   "size": 211805,
+   "sha256": "af7747a81598efb96edefabe1b7169b4ee1754a09606de7317ac416d8489fb8e",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_46.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_47.png",
+   "file": "mu48/kick_47.png",
+   "size": 210801,
+   "sha256": "a4fc81769d0f703f2b712a65b94d86bd57259b05515dae994d9f07a291aeba94",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves/mu48/kick_47.png"
+  }
+ ]
+}

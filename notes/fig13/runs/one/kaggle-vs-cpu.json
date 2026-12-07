@@ -1,0 +1,49 @@
+{
+ "kaggle": "/tmp/claude-0/-home-user-SiteTest/2a9bceac-491c-530e-9668-74fe2402bb3b/scratchpad/kOneR",
+ "cpu": "/tmp/claude-0/-home-user-SiteTest/2a9bceac-491c-530e-9668-74fe2402bb3b/scratchpad/shape1",
+ "step_s": 0.0008333333333333334,
+ "kinds": {
+  "kick": {
+   "shape": [
+    540,
+    960
+   ],
+   "starts": 518400,
+   "identical": 0.9999980709876544,
+   "same_verdict": 1.0,
+   "parted_kaggle": 0.2012866512345679,
+   "parted_cpu": 0.2012866512345679,
+   "max_diff_s": 0.0008335113525390625,
+   "max_diff_steps": 1.000213623046875,
+   "differing": 1
+  },
+  "angle": {
+   "shape": [
+    720,
+    720
+   ],
+   "starts": 518400,
+   "identical": 1.0,
+   "same_verdict": 1.0,
+   "parted_kaggle": 0.7473090277777777,
+   "parted_cpu": 0.7473090277777777,
+   "max_diff_s": 0.0,
+   "max_diff_steps": 0.0,
+   "differing": 0
+  }
+ },
+ "kaggle_checks": {
+  "kick": {
+   "starts": 256,
+   "identical": 1.0,
+   "max_step_diff": 0,
+   "parted": 0.19921875
+  },
+  "angle": {
+   "starts": 256,
+   "identical": 1.0,
+   "max_step_diff": 0,
+   "parted": 0.7265625
+  }
+ }
+}

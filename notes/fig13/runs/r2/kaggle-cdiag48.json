@@ -1,0 +1,374 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/cdiag48/",
+ "note": "Kaggle sweep cdiag48 (numakoudsie/fig-13-curve v1, two T4, 7 Dec 2026, 3,484 s; tools/fig13/kaggle_sweep.py): curve mu = lam = s from 1/4 to 4, 48 frames log-spaced, kick map 960x540 on spin/fold axes, t* float32 s, watch 100 units (31.9 s); GPU = CPU identical on 256 starts",
+ "total_bytes": 99589467,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48.json",
+   "file": "S_cdiag48.json",
+   "size": 33899,
+   "sha256": "e8a6c1744bc601d8768fe854d804d967c33cbc733f4719dd594377170dd9e0e3",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_00.npy",
+   "file": "S_cdiag48_kick_00.npy",
+   "size": 2073728,
+   "sha256": "03864586f812e953413150a7f3408d76eccd97819c32b80a6710b0b0845dbb87",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_00.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_01.npy",
+   "file": "S_cdiag48_kick_01.npy",
+   "size": 2073728,
+   "sha256": "beced09ac8b42cdb70fd0c05a0945cb14d5be748ee25353e09f0fec0a000a20f",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_01.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_02.npy",
+   "file": "S_cdiag48_kick_02.npy",
+   "size": 2073728,
+   "sha256": "2f92ae33934d1f121809e1e58abad8bb8d791c5d7fafe187e2aab9bc560e45a2",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_02.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_03.npy",
+   "file": "S_cdiag48_kick_03.npy",
+   "size": 2073728,
+   "sha256": "085c12541d7371b18dea55e68475d6c5d94c5122cfe1a835ae9463f0e169b1b7",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_03.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_04.npy",
+   "file": "S_cdiag48_kick_04.npy",
+   "size": 2073728,
+   "sha256": "2d6c4fa09ab5501e4d20e8c9b4efdedc7f14795137acc5008f2372786711a8ce",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_04.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_05.npy",
+   "file": "S_cdiag48_kick_05.npy",
+   "size": 2073728,
+   "sha256": "7f83a6109cded23c00c5862ad0faca3bcce8bf05ab2a77f95bd81f0de2a3e8ef",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_05.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_06.npy",
+   "file": "S_cdiag48_kick_06.npy",
+   "size": 2073728,
+   "sha256": "c43fbc0ebc3fa7b3ce8af293dcc5f071baf79043a3cd8dd8696f4d508bac979d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_06.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_07.npy",
+   "file": "S_cdiag48_kick_07.npy",
+   "size": 2073728,
+   "sha256": "06cb6f8bc3cf7e89ffd1ea3c2bdc419389b74eebf41bb8d30fdf996c72887145",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_07.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_08.npy",
+   "file": "S_cdiag48_kick_08.npy",
+   "size": 2073728,
+   "sha256": "23d3730890c6806fe2c349b70390b41ef123084f7580e1e796a10ca3b1eeb27d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_08.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_09.npy",
+   "file": "S_cdiag48_kick_09.npy",
+   "size": 2073728,
+   "sha256": "4d0b42d35ae014424c709bb70187e7f78bc7b5d0d3c1831f12fef1b3f1f70548",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_09.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_10.npy",
+   "file": "S_cdiag48_kick_10.npy",
+   "size": 2073728,
+   "sha256": "724f54914a1e102a9502b771c8d88e7b1f93e202d5b017405a1bb67f54d3209a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_10.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_11.npy",
+   "file": "S_cdiag48_kick_11.npy",
+   "size": 2073728,
+   "sha256": "2f5cfb4d212e06510376dce78fff7e6e11ded4a692bb1fdd0399991796728fab",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_11.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_12.npy",
+   "file": "S_cdiag48_kick_12.npy",
+   "size": 2073728,
+   "sha256": "c091a815d93b0ce281778bf3e98f2b537e5d143a25e0749f54d054d5561688cf",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_12.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_13.npy",
+   "file": "S_cdiag48_kick_13.npy",
+   "size": 2073728,
+   "sha256": "d81ce9fa4e64815e79940b0aab34c7fcf992b9658e2e0994369da1ba49ae0d71",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_13.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_14.npy",
+   "file": "S_cdiag48_kick_14.npy",
+   "size": 2073728,
+   "sha256": "faed00011171cd9ed496edbc50afddf44257f7d847649b900d06dbb91021dce1",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_14.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_15.npy",
+   "file": "S_cdiag48_kick_15.npy",
+   "size": 2073728,
+   "sha256": "3ee3c08507f9c46fa50a26f480c25e07260020bd1b5998754aaf6d59e6a66a67",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_15.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_16.npy",
+   "file": "S_cdiag48_kick_16.npy",
+   "size": 2073728,
+   "sha256": "89622da1a58c0759253354e9df8c67b14b767d912961a5cff64d15673c32450d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_16.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_17.npy",
+   "file": "S_cdiag48_kick_17.npy",
+   "size": 2073728,
+   "sha256": "4d965dc6eeebaa65f0f4647fd048dbfb51355528846e080f7e44f89e9d02d16a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_17.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_18.npy",
+   "file": "S_cdiag48_kick_18.npy",
+   "size": 2073728,
+   "sha256": "62303d11684c73aea012650cb62544b1ceb55967fe6f89ca9e0950b0be95ca0e",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_18.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_19.npy",
+   "file": "S_cdiag48_kick_19.npy",
+   "size": 2073728,
+   "sha256": "20f8d6e6a251f30ee679e1b214c503774e38be4417834259b6a04efe27df9d92",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_19.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_20.npy",
+   "file": "S_cdiag48_kick_20.npy",
+   "size": 2073728,
+   "sha256": "089c96c9e0fc77e588f1605d79b347b3438a8cb8fc319b49fada5142274c3646",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_20.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_21.npy",
+   "file": "S_cdiag48_kick_21.npy",
+   "size": 2073728,
+   "sha256": "6c806bb1ee50a66ae22f3faa5fdea4f1ea6a7374f6ea8206d58decf21c026012",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_21.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_22.npy",
+   "file": "S_cdiag48_kick_22.npy",
+   "size": 2073728,
+   "sha256": "2421bf302361f6f3ed42dbb8760a5e5570e9d3d238183e58898bf3a5e40f700d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_22.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_23.npy",
+   "file": "S_cdiag48_kick_23.npy",
+   "size": 2073728,
+   "sha256": "b3956012d14a0f6b9dc2d1124ab5145d6e4d09cae8add05e9142ab5b2aa44c79",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_23.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_24.npy",
+   "file": "S_cdiag48_kick_24.npy",
+   "size": 2073728,
+   "sha256": "56c5c8d8cb08a28b4018b5de5eda8ede69772e4c3cdae68b36fef596ccfcddab",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_24.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_25.npy",
+   "file": "S_cdiag48_kick_25.npy",
+   "size": 2073728,
+   "sha256": "3f5c4cd9ea496e08310588e9678c5d730715bb4303ca8fefd780b5fe256dc1b6",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_25.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_26.npy",
+   "file": "S_cdiag48_kick_26.npy",
+   "size": 2073728,
+   "sha256": "fcf15f6ff366084ee3b033d744ee71e29a99b4eaaae4c56abedb02b6f0c24ec6",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_26.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_27.npy",
+   "file": "S_cdiag48_kick_27.npy",
+   "size": 2073728,
+   "sha256": "94fe1b0558636a72935c7665f3dd7a46adb5c347f9960d5b9980d416eb5a1ff5",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_27.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_28.npy",
+   "file": "S_cdiag48_kick_28.npy",
+   "size": 2073728,
+   "sha256": "aace583fbd111bc7424bedb31f2bd40f4be8f445f9892189f4937ae08360bb63",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_28.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_29.npy",
+   "file": "S_cdiag48_kick_29.npy",
+   "size": 2073728,
+   "sha256": "92b09716479f45a33136831221775160b5b937057a24fccc67ef0a07fabb0356",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_29.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_30.npy",
+   "file": "S_cdiag48_kick_30.npy",
+   "size": 2073728,
+   "sha256": "a8275b7c2daaa6f5b78950f67230372ba93f0e0edca17fe0fcd0ee590ab8ad35",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_30.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_31.npy",
+   "file": "S_cdiag48_kick_31.npy",
+   "size": 2073728,
+   "sha256": "1822d623abd85b691c792ca3e10a43e60ebd3b3a4a41d8cbfcf467c18d8d49d1",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_31.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_32.npy",
+   "file": "S_cdiag48_kick_32.npy",
+   "size": 2073728,
+   "sha256": "977bac999f167da991f5545de9299a27f0af121c8b89cd6762a1d7d1ab76c1e6",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_32.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_33.npy",
+   "file": "S_cdiag48_kick_33.npy",
+   "size": 2073728,
+   "sha256": "ab4116dab0232d95252cb74a4d4089cfaad70882f28b10a0cd22e1179e83eed3",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_33.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_34.npy",
+   "file": "S_cdiag48_kick_34.npy",
+   "size": 2073728,
+   "sha256": "f7aef2a2ab5954aeda3175c1718e1db2312f51bb50ef6a204d84848267dbe0ab",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_34.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_35.npy",
+   "file": "S_cdiag48_kick_35.npy",
+   "size": 2073728,
+   "sha256": "4ac99cc8496069af1943a518a7492ad87ff45adc2b70a920db9571234bde047b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_35.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_36.npy",
+   "file": "S_cdiag48_kick_36.npy",
+   "size": 2073728,
+   "sha256": "5a3b64f7aa8cb18826a0bfdf46161c6ce31398c51eb689260486bc6f4067b684",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_36.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_37.npy",
+   "file": "S_cdiag48_kick_37.npy",
+   "size": 2073728,
+   "sha256": "fbdfff4c9b9a3a0e6b6ca3a5182356093e2b5e773e8bea14d92de5b06699d5f5",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_37.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_38.npy",
+   "file": "S_cdiag48_kick_38.npy",
+   "size": 2073728,
+   "sha256": "81f270455665087415f0ae0a3a934767e5d84fad39d9d988a3e909107e7e50a9",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_38.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_39.npy",
+   "file": "S_cdiag48_kick_39.npy",
+   "size": 2073728,
+   "sha256": "687b7a1851214ac0126d1227d0e001b689120171aefeac38744b3fdb830e9b1d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_39.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_40.npy",
+   "file": "S_cdiag48_kick_40.npy",
+   "size": 2073728,
+   "sha256": "f2f97638af5404f802e50669b2e4d24f9a1e7127eb602ae8983086e47ec39b69",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_40.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_41.npy",
+   "file": "S_cdiag48_kick_41.npy",
+   "size": 2073728,
+   "sha256": "207d6731eb6f01c37ebfaf702446b794879d0146abf29283373c1ce7e931933d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_41.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_42.npy",
+   "file": "S_cdiag48_kick_42.npy",
+   "size": 2073728,
+   "sha256": "76aae45f4aa4e67ba82177a7a0f377f90eb1961a09e9033b020de25f4086ff7a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_42.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_43.npy",
+   "file": "S_cdiag48_kick_43.npy",
+   "size": 2073728,
+   "sha256": "3789434604b7becddd6bd68b9fe284cf7d20db5565d71a2de198fa2a87490a4c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_43.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_44.npy",
+   "file": "S_cdiag48_kick_44.npy",
+   "size": 2073728,
+   "sha256": "9b503afe9a8e0e4657342e5a740012caf966fdf81cd6fb0fe28f1a30342bef6a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_44.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_45.npy",
+   "file": "S_cdiag48_kick_45.npy",
+   "size": 2073728,
+   "sha256": "99bf4b41c04d2678919809ee9b2cae12e80fc610a19123fcc0f08b08f0c98d76",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_45.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_46.npy",
+   "file": "S_cdiag48_kick_46.npy",
+   "size": 2073728,
+   "sha256": "8aa27e30e5ae6c966e852b5b299f10a625e9dfdb5357e3a31657f53ec73ee7a3",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_46.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_47.npy",
+   "file": "S_cdiag48_kick_47.npy",
+   "size": 2073728,
+   "sha256": "6e528253ca50b419b603598d70ed3bc58ff3eab90414c2a626f37263ee38ccd3",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/S_cdiag48_kick_47.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/log.json",
+   "file": "log.json",
+   "size": 10420,
+   "sha256": "ff704f6d4da8d1219e0f70339b115b72c97ace44dcb85d6a3f53afea702209ee",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/log.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/progress.log",
+   "file": "progress.log",
+   "size": 6145,
+   "sha256": "da0524667ac0d083feb826d8685c9e72ae8aeb9c1d62b956922e856efe6407b2",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/cdiag48/timing.json",
+   "file": "timing.json",
+   "size": 59,
+   "sha256": "703119614b65e2ab93b9bf74e3b13f3509bd64d5d62b54c7dad4fb1386fae475",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/cdiag48/timing.json"
+  }
+ ]
+}

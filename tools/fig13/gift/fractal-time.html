@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long until the twins part?</title>
+<!-- Explainer film (1920 x 1080, 30 frames a second), Fig. 13 of Phyein Usul: the divergence-time fractal.
+     Storyboard: notes/fig13/fractal-time/storyboard.md. Pictures and numbers are read from ft/ beside this page, written by
+     tools/fig13/render_fractal_time.py film FOLDER ft (from the Kaggle run of tools/fig13/kaggle_fractal_time.py or kaggle_ratio_study.py).
+     The two example kicks are integrated here, with the same RK4 step as the Kaggle kernel, and checked against Kaggle's value. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(fonts/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(fonts/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(fonts/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1920px; height:1080px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:40px; top:120px; }
+#h1 { position:absolute; left:42px; top:34px; font-family:'Instrument Serif',serif; font-size:56px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:1370px; top:150px; width:510px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:20px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:54px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:28px; line-height:1.45; color:var(--ink2); margin-top:20px; }
+#read { position:absolute; left:42px; top:870px; width:1840px; font-family:'IBM Plex Mono',monospace; font-size:24px; line-height:1.6; color:var(--ink2); white-space:pre; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">How long until the twins part?</h1>
+  <canvas id="cv" width="1280" height="720"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+</div>
+<script>
+'use strict';
+// ====================================================================== helpers (template)
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#e2a2aa', DARK = '#140d10', GOLD = '#ffd27a', TWIN = '#8ce6ff';
+const FPS = 30, CW = 1280, CH = 720, ASP = CW / CH;
+const DIR = 'ft/';
+
+// ====================================================================== the physics of the examples (same model and step as the Kaggle kernel)
+const M = 1, L = 1, G = 9.8, H = 0.05 / 120, DTH = 1e-4;
+const A_ = M * 0.25 + M / 12 + M, B_ = M * 0.25 + M / 12, C_ = M * 0.5, U1 = G * 1.5 * M, U2 = G * 0.5 * M;
+function deriv(q1, q2, p1, p2) {
+    const d = q1 - q2, cs = Math.cos(d), sn = Math.sin(d), det = A_ * B_ - C_ * C_ * cs * cs;
+    const w1 = (B_ * p1 - C_ * cs * p2) / det, w2 = (A_ * p2 - C_ * cs * p1) / det, e = C_ * w1 * w2 * sn;
+    return [w1, w2, -e - U1 * Math.sin(q1), e - U2 * Math.sin(q2)];
+}
+function rk4(s, h) {
+    const a = deriv(s[0], s[1], s[2], s[3]);
+    const b = deriv(s[0] + .5 * h * a[0], s[1] + .5 * h * a[1], s[2] + .5 * h * a[2], s[3] + .5 * h * a[3]);
+    const c = deriv(s[0] + .5 * h * b[0], s[1] + .5 * h * b[1], s[2] + .5 * h * b[2], s[3] + .5 * h * b[3]);
+    const d = deriv(s[0] + h * c[0], s[1] + h * c[1], s[2] + h * c[2], s[3] + h * c[3]);
+    return [0, 1, 2, 3].map(i => s[i] + h / 6 * (a[i] + 2 * b[i] + 2 * c[i] + d[i]));
+}
+const KE = (p1, p2) => (6 / 7) * p1 * p1 - (18 / 7) * p1 * p2 + (24 / 7) * p2 * p2;     // the kick's energy, J
+// integrate a kick and its twin to T_max; keep a sample every SAMP steps (state of both, gap) and the exact first step with gap >= THR
+const SAMP = 24;
+function simulate(p, nstep, thr) {
+    let s = [0, 0, p[0], p[1]], r = [DTH, 0, p[0], p[1]], tstar = -1; const S = [], D = [];
+    for (let k = 0; k <= nstep; k++) {
+        const g = Math.hypot(s[0] - r[0], s[1] - r[1], s[2] - r[2], s[3] - r[3]);
+        if (tstar < 0 && k > 0 && g * g >= thr * thr) tstar = k;
+        if (k % SAMP === 0) { S.push([s[0], s[1], r[0], r[1]]); D.push(g); }
+        if (k < nstep) { s = rk4(s, H); r = rk4(r, H); }
+    }
+    return { S, D, tstar: tstar < 0 ? -1 : tstar * H };
+}
+
+// ====================================================================== data from the run (filled at start-up)
+let DATA, SC, ST = {}, TOTAL = 0, FAST, CALM, KEYS, IMG = {};
+const ZT = ['Dark tongues of calm kicks reach into a sea of quick partings.', 'The edge of each tongue is made of thinner tongues.',
+    'And their edges have thinner tongues again.', 'Late partings, in dark wine, crowd along every edge.',
+    'The window is now two thousandths of a unit wide: two kicks no hand could tell apart.',
+    'This is 291,271 times closer than the whole map, and the border is still ragged.'];
+const pc = x => (100 * x).toFixed(1) + ' %';
+function scenes() {
+    const W = DATA.windows, Mx = DATA.measures, deep = ['zoom2', 'zoom3', 'zoom4', 'zoom5'].map(n => Mx[n].T100.box_dimension);
+    const dmin = Math.min(...deep), dmax = Math.max(...deep);
+    const s = [
+        ['kick', 8, '1 · ONE KICK', 'A pendulum, struck once', 'Two rods, one metre and one kilogram each, hang from a pin. We give them a single kick and let go.'],
+        ['twin', 8, '2 · ITS TWIN', 'The same kick, a hair apart', 'Its twin gets the same kick, but its upper rod starts turned by a ten-thousandth of a radian: a hair no eye can see.'],
+        ['gap', 11, '3 · THE GAP', 'How far apart they are', 'We measure how far apart the two are, in angle and momentum together. When the gap reaches 0.1, the twins have parted.'],
+        ['calm', 9, '4 · A CALM KICK', 'Some twins never part', `This kick carries almost the same energy, yet the two swing side by side for the whole watch of ${DATA.tmax.toFixed(2)} seconds. They never part.`],
+        ['dot', 9, '5 · ONE POINT', 'Each kick becomes a dot', 'Every kick is one point of a plane: across the kick on the upper rod, up the kick on the lower rod. Its colour is the parting time.'],
+        ['map', 11, '6 · THE WHOLE MAP', `${(W.map.W * W.map.H / 1e6).toFixed(1)} million kicks`, `Dark kicks never part within the watch; bright ones part within a few seconds. Even at the corners, gravity holds at most ${(100 * 39.2 / KE(W.map.half[0], -W.map.half[1])).toFixed(2)} % of a kick's energy.`],
+        ['eye', 10, '7 · THE EYE', 'Where parting begins', 'Inside the first ring, 9.8 joules, no rod can go over the top and nothing parts. Beyond it, colour floods in.'],
+        ...ZT.map((t, i) => ['z' + i, 7, `${8 + i} · ZOOM ${i + 1}`, i ? `${Math.pow(8, i).toLocaleString('en-US')} times closer` : 'Into the border', t]),
+        ['fractal', 13, '14 · IS IT A FRACTAL?', 'Measured, not guessed', `We count the boxes the border touches at every size. In zooms 3 to 6 its dimension stays between ${dmin.toFixed(2)} and ${dmax.toFixed(2)}: more than a line, less than an area, the same at every depth.`],
+        ['longer', 10, '15 · WATCH LONGER', 'The picture grows with time', 'Watch only ten units and most of the eye looks calm. Watch a hundred and late partings fill in its border.'],
+        ['credits', 10, '16 · WHO DID THIS FIRST', 'Earlier pictures of this kind', 'Heyl coloured starting angles by the time until a rod first flips over. 2swap drew the plane of kicks by how far twins drift. New here: the time at which twins part.'],
+    ];
+    return s;
+}
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+const inScene = (name, f) => f >= ST[name][0] && f < ST[name][1];
+
+// ====================================================================== colours: the ramp of render_fractal_time.py (night -> wine -> rose -> cream)
+const STOPS = [[0, 20, 13, 16], [.25, 46, 18, 28], [.5, 122, 31, 43], [.72, 196, 96, 112], [.88, 226, 162, 170], [1, 255, 240, 226]];
+function rampRGB(u) { for (let i = 1; i < STOPS.length; i++) if (u <= STOPS[i][0]) { const a = STOPS[i - 1], b = STOPS[i], f = (u - a[0]) / (b[0] - a[0]); return [1, 2, 3].map(c => Math.round(lerp(a[c], b[c], f))); } return STOPS[5].slice(1); }
+function tColour(t, tmax, lo) {
+    lo = lo || DATA.t_lo; if (t < 0 || t > tmax + 1e-9) return rampRGB(0);
+    const s = clamp(Math.log(Math.max(t, 1e-9) / lo) / Math.log(tmax / lo), 0, 1); return rampRGB(DATA.u_late + (1 - DATA.u_late) * (1 - s));
+}
+const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+
+// ====================================================================== camera over the plane of kicks: depth d through map (0), eye (1), zooms (2..7)
+function depth(f) {
+    if (f < ST.eye[0]) return 0;
+    let d = ramp('eye', f, 0.3, 5);
+    for (let k = 0; k < 6; k++) d += ramp('z' + k, f, 0.2, 4.5);
+    return d;
+}
+function view(d) {
+    const k = Math.min(KEYS.length - 2, Math.floor(d)), u = d - k, A = KEYS[k], B = KEYS[k + 1];
+    const h = Math.exp(lerp(Math.log(A.hy), Math.log(B.hy), u)), w = (A.hy - h) / (A.hy - B.hy);
+    return { c: [lerp(A.c[0], B.c[0], w), lerp(A.c[1], B.c[1], w)], h, k, u };
+}
+let V, S;
+const scr = (x, y) => [CW / 2 + S * (x - V.c[0]), CH / 2 - S * (y - V.c[1])];
+function picture(g, img, c, hx, hy, alpha) {
+    if (alpha <= 0.003) return; const a = scr(c[0] - hx, c[1] + hy), b = scr(c[0] + hx, c[1] - hy);
+    g.save(); g.globalAlpha = alpha; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(img, a[0], a[1], b[0] - a[0], b[1] - a[1]); g.restore();
+}
+function frameRect(g, K, alpha) {
+    if (alpha <= 0.01) return; const a = scr(K.c[0] - K.hx, K.c[1] + K.hy), b = scr(K.c[0] + K.hx, K.c[1] - K.hy);
+    g.save(); g.globalAlpha = alpha; g.strokeStyle = GOLD; g.lineWidth = 3; g.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); g.restore();
+}
+function label(g, txt, x, y, col, size, align) {
+    size = size || 22; g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 10, CW - w - 10); y = clamp(y, size + 6, CH - 12);
+    g.textAlign = 'left'; g.fillStyle = 'rgba(20,13,16,.8)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y);
+}
+// the energy ring K = E: p = sqrt(2E) L u, L the Cholesky factor of the hanging mass matrix [[4/3, 1/2], [1/2, 1/3]]
+const L11 = Math.sqrt(4 / 3), L21 = 0.5 / L11, L22 = Math.sqrt(1 / 3 - L21 * L21);
+function ringPts(E) { const r = Math.sqrt(2 * E), pts = []; for (let i = 0; i <= 240; i++) { const a = i / 240 * 2 * Math.PI, u = Math.cos(a), v = Math.sin(a); pts.push([r * L11 * u, r * (L21 * u + L22 * v)]); } return pts; }
+
+// ====================================================================== the pendulum and the gap graph (scenes 1-4)
+function physTime(f) {                      // seconds of motion shown, by scene
+    if (inScene('kick', f)) return Math.max(0, sec('kick', f) - 2.4);
+    if (inScene('twin', f)) return Math.max(0, sec('twin', f) - 1.6) * 0.5;
+    if (inScene('gap', f)) return Math.max(0, sec('gap', f) - 1.2) * (FAST.tstar + 2.2) / 8.5;
+    if (inScene('calm', f)) return Math.min(DATA.tmax, Math.max(0, sec('calm', f) - 1.0) * DATA.tmax / 7);
+    return 0;
+}
+function drawPendulum(g, ox, oy, sc, q1, q2, col, alpha, lw) {
+    const e = [ox + sc * Math.sin(q1), oy + sc * Math.cos(q1)], t = [e[0] + sc * Math.sin(q2), e[1] + sc * Math.cos(q2)];
+    g.save(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineCap = 'round'; g.lineWidth = lw; g.beginPath(); g.moveTo(ox, oy); g.lineTo(e[0], e[1]); g.lineTo(t[0], t[1]); g.stroke();
+    g.fillStyle = col; g.beginPath(); g.arc(e[0], e[1], lw * 0.9, 0, 7); g.fill(); g.restore();
+}
+function sample(sim, t) { const x = t / (H * SAMP), i = clamp(Math.floor(x), 0, sim.S.length - 2), u = clamp(x - i, 0, 1); return sim.S[i].map((v, j) => lerp(v, sim.S[i + 1][j], u)); }
+function gapAt(sim, t) { const x = t / (H * SAMP), i = clamp(Math.floor(x), 0, sim.D.length - 2), u = clamp(x - i, 0, 1); return Math.exp(lerp(Math.log(sim.D[i] + 1e-12), Math.log(sim.D[i + 1] + 1e-12), u)); }
+function graph(g, sim, t, tspan, alpha, x0, y0, w, h) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha;
+    const gx = s => x0 + s / tspan * w, gy = d => y0 + h - (Math.log10(Math.max(d, 1e-6)) + 5) / 6 * h;   // log10 d from -5 to 1
+    g.strokeStyle = 'rgba(245,241,234,.35)'; g.lineWidth = 1; g.strokeRect(x0, y0, w, h);
+    g.font = '20px "IBM Plex Mono", monospace'; g.fillStyle = MUTED;
+    for (let e = -5; e <= 1; e++) { g.fillText(e === 0 ? '1' : e === 1 ? '10' : '1e' + e, x0 - 70, gy(Math.pow(10, e)) + 6); }
+    const step = tspan > 20 ? 10 : tspan > 8 ? 2 : 1;
+    for (let s = 0; s <= tspan + 1e-9; s += step) g.fillText(s + ' s', gx(s) - 14, y0 + h + 28);
+    g.strokeStyle = GOLD; g.setLineDash([8, 6]); g.beginPath(); g.moveTo(x0, gy(0.1)); g.lineTo(x0 + w, gy(0.1)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = GOLD; g.fillText('gap 0.1: parted', x0 + 12, gy(0.1) - 10);
+    g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); const n = Math.min(sim.D.length - 1, Math.floor(t / (H * SAMP)));
+    for (let i = 0; i <= n; i++) { const s = i * H * SAMP, X = gx(s), Y = gy(sim.D[i]); i ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.stroke();
+    if (sim.tstar > 0 && t >= sim.tstar) { const X = gx(sim.tstar), Y = gy(0.1); g.fillStyle = ACC; g.beginPath(); g.arc(X, Y, 8, 0, 7); g.fill(); label(g, `t* = ${sim.tstar.toFixed(3)} s`, X + 14, Y - 16, ACC, 22); }
+    g.restore();
+}
+function drawExample(g, f) {
+    const t = physTime(f), calm = inScene('calm', f), sim = calm ? CALM : FAST, st = sample(sim, t);
+    const showTwin = !inScene('kick', f), gA = inScene('gap', f) ? ramp('gap', f, 0.3, 1.2) : calm ? 1 : 0;
+    const ox = gA > 0 ? 300 : 640, oy = 300, sc = 130;
+    // the pin and a faint circle of reach
+    g.save(); g.strokeStyle = 'rgba(245,241,234,.12)'; g.beginPath(); g.arc(ox, oy, 2 * sc, 0, 7); g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(ox, oy, 6, 0, 7); g.fill(); g.restore();
+    if (showTwin) drawPendulum(g, ox, oy, sc, st[2], st[3], TWIN, 0.75, 9);
+    drawPendulum(g, ox, oy, sc, st[0], st[1], INK, 1, 9);
+    // the kick, as two arrows, before the motion starts (scene 1)
+    if (inScene('kick', f)) { const a = ramp('kick', f, 1, 0.8) * (1 - ramp('kick', f, 2.3, 0.4));
+        if (a > 0.01) { g.save(); g.globalAlpha = a; g.strokeStyle = ACC; g.fillStyle = ACC; g.lineWidth = 5;
+            [[ox, oy + sc / 2, FAST.p[0]], [ox, oy + 1.5 * sc, FAST.p[1]]].forEach(([x, y, p]) => { const len = 26 * p; g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y); g.stroke(); g.beginPath(); g.moveTo(x + len, y); g.lineTo(x + len - Math.sign(len) * 16, y - 9); g.lineTo(x + len - Math.sign(len) * 16, y + 9); g.fill(); });
+            g.restore(); } }
+    if (gA > 0) graph(g, sim, t, calm ? DATA.tmax : FAST.tstar + 2.2, gA, 690, 70, 540, 520);
+    if (calm && t >= DATA.tmax - 1e-6) label(g, 'never parts', 1000, 620, INK2, 24);
+}
+
+// ====================================================================== the plane of kicks (scenes 5 onward)
+function drawPlane(g, f) {
+    let d = depth(f); V = view(d); S = CH / (2 * V.h);
+    const k = V.k, A = KEYS[k], B = KEYS[k + 1];
+    if (f < ST.map[0]) {                                     // scene 5: empty plane with axes and the two dots
+        g.fillStyle = DARK; g.fillRect(0, 0, CW, CH);
+    } else if (inScene('map', f)) {                          // scene 6: the map fills in row by row
+        const r = ramp('map', f, 0.6, 6); const a = scr(-A.hx, A.hy), b = scr(A.hx, -A.hy);
+        g.save(); g.beginPath(); g.rect(a[0], a[1], b[0] - a[0], (b[1] - a[1]) * r); g.clip(); picture(g, A.img, A.c, A.hx, A.hy, 1); g.restore();
+    } else if (f >= ST.longer[0]) {                          // scene 15: the eye at T = 10, 30, 100 units
+        const E = KEYS[1]; V = { c: E.c, h: E.hy }; S = CH / (2 * V.h);
+        const a30 = ramp('longer', f, 3, 1.5), a100 = ramp('longer', f, 6, 1.5);
+        picture(g, IMG.eyeT10, E.c, E.hx, E.hy, 1); picture(g, IMG.eyeT30, E.c, E.hx, E.hy, a30); picture(g, E.img, E.c, E.hx, E.hy, a100);
+        return;
+    } else {
+        picture(g, A.img, A.c, A.hx, A.hy, 1); picture(g, B.img, B.c, B.hx, B.hy, ease((d - k) / 0.35));
+        const kr = Math.round(d), rest = clamp(1 - Math.abs(d - kr) / 0.12, 0, 1);
+        if (kr + 1 < KEYS.length && f < ST.fractal[0]) frameRect(g, KEYS[kr + 1], rest * ramp('eye', f, 6.5, 1));
+    }
+    // axes on the first two plane scenes
+    const ax = (inScene('dot', f) ? ramp('dot', f, 0.3, 1.2) : 0) + (inScene('map', f) ? 1 - ramp('map', f, 7, 1.5) : 0);
+    if (ax > 0.01) {
+        g.save(); g.globalAlpha = ax * 0.8; g.strokeStyle = INK; g.lineWidth = 1.5; g.setLineDash([6, 8]);
+        let a = scr(-40, 0), b = scr(40, 0); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); a = scr(0, -25); b = scr(0, 25); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.restore();
+        g.globalAlpha = ax; let q = scr(24, 0); label(g, 'p1, kick on the upper rod →', q[0], q[1] + 40, INK, 22); q = scr(0, 17.5); label(g, 'p2, kick on the lower rod ↑', q[0] + 14, q[1], INK, 22); g.globalAlpha = 1;
+    }
+    // the two example kicks as dots (scenes 5 and 6)
+    const dA = inScene('dot', f) ? ramp('dot', f, 1.5, 1) : inScene('map', f) ? 1 - ramp('map', f, 6, 1.5) : 0;
+    if (dA > 0.01) [[FAST, 'parts at ' + FAST.tstar.toFixed(2) + ' s'], [CALM, 'never parts']].forEach(([E, txt], i) => {
+        const q = scr(E.p[0], E.p[1]); g.save(); g.globalAlpha = dA; g.fillStyle = rgb(tColour(E.tstar, DATA.tmax)); g.strokeStyle = INK; g.lineWidth = 2.5;
+        g.beginPath(); g.arc(q[0], q[1], 11, 0, 7); g.fill(); g.stroke(); g.restore(); g.globalAlpha = dA; label(g, txt, q[0] - 20, q[1] + (i ? 40 : -18), INK, 22, 'right'); g.globalAlpha = 1; });
+    // energy rings in the eye scene
+    const eA = inScene('eye', f) ? ramp('eye', f, 5.5, 1.2) : 0;
+    if (eA > 0.01) [[9.8, 'lower rod over the top, 9.8 J'], [29.4, 'upper rod over the top, 29.4 J'], [39.2, 'both upright, 39.2 J']].forEach(([E, txt], i) => {
+        const pts = ringPts(E); g.save(); g.globalAlpha = eA; g.strokeStyle = [GOLD, '#ffe9b8', '#fff'][i]; g.lineWidth = 2; g.setLineDash([10, 7]); g.beginPath();
+        pts.forEach((p, j) => { const q = scr(p[0], p[1]); j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.stroke(); g.restore();
+        const rt = pts.reduce((m, p) => p[0] > m[0] ? p : m); const q = scr(rt[0], rt[1]); g.globalAlpha = eA; label(g, txt, q[0] + 12, q[1] + 8, GOLD, 20); g.globalAlpha = 1; });
+}
+// the colour bar, under the picture on the plane scenes
+function colourBar(g, f, tmax, lo) {
+    const x0 = 60, x1 = CW - 290, y = CH - 54, n = x1 - x0;
+    g.save(); g.fillStyle = 'rgba(20,13,16,.85)'; g.fillRect(0, CH - 96, CW, 96);
+    for (let i = 0; i < n; i++) { const t = lo * Math.exp(i / n * Math.log(tmax / lo)); g.fillStyle = rgb(tColour(t, tmax, lo)); g.fillRect(x0 + i, y - 24, 1, 22); }
+    g.fillStyle = rgb(rampRGB(0)); g.strokeStyle = MUTED; g.fillRect(CW - 170, y - 24, 50, 22); g.strokeRect(CW - 170, y - 24, 50, 22);
+    g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = INK;
+    [lo, 2, 5, 10, 15, 20, tmax].filter(v => v === lo || v === tmax || (v > lo * 1.25 && v < tmax * 0.8)).forEach(v => { const X = x0 + Math.log(v / lo) / Math.log(tmax / lo) * n; g.fillText((v === tmax ? v.toFixed(2) : String(+v.toPrecision(3))) + ' s', X - 16, y + 20); });
+    g.fillText('never', CW - 172, y + 20); g.fillStyle = MUTED; g.fillText('parting time t*, log scale', x0, y - 32); g.restore();
+}
+// the measurement scene: two log-log plots from the stored numbers
+function plots(g, f) {
+    const a = ramp('fractal', f, 0.8, 1.5); if (a <= 0.01) return; const m = DATA.measures.zoom5.T100;
+    g.save(); g.globalAlpha = a; g.fillStyle = DARK; g.fillRect(0, 0, CW, CH - 96);
+    const panel = (x0, xs, ys, xl, yl, title, fit) => {
+        const w = 520, h = 380, y0 = 120, lx = xs.map(Math.log10), ly = ys.map(Math.log10);
+        const xmin = Math.min(...lx), xmax = Math.max(...lx), ymin = Math.min(...ly), ymax = Math.max(...ly);
+        const X = v => x0 + (v - xmin) / (xmax - xmin || 1) * w, Y = v => y0 + h - (v - ymin) / (ymax - ymin || 1) * h;
+        g.strokeStyle = 'rgba(245,241,234,.35)'; g.strokeRect(x0, y0, w, h); g.fillStyle = INK; g.font = '22px "IBM Plex Mono", monospace'; g.fillText(title, x0, y0 - 20);
+        g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.fillText('→ ' + xl, x0, y0 + h + 30); g.fillText('↑ ' + yl, x0, y0 + h + 56);
+        if (fit) { g.strokeStyle = GOLD; g.lineWidth = 2; g.beginPath(); g.moveTo(X(xmin), Y(fit(xmin))); g.lineTo(X(xmax), Y(fit(xmax))); g.stroke(); }
+        g.fillStyle = ACC; lx.forEach((v, i) => { g.beginPath(); g.arc(X(v), Y(ly[i]), 7, 0, 7); g.fill(); });
+    };
+    const sz = m.box_sizes_px.map(s => s * DATA.windows.zoom5.pixel), nb = m.box_counts;
+    const bi = 0; panel(110, sz, nb, 'box size, kg·m²/s (log)', 'boxes on the border (log)', `zoom 6: box dimension ${m.box_dimension.toFixed(3)}`,
+        v => Math.log10(nb[bi]) - m.box_dimension * (v - Math.log10(sz[bi])));
+    panel(680, m.eps, m.uncertain, 'ε, kg·m²/s (log)', 'share uncertain (log)', `zoom 6: uncertainty exponent ${m.uncertainty_exponent.toFixed(3)}`,
+        v => Math.log10(m.uncertain[0]) + m.uncertainty_exponent * (v - Math.log10(m.eps[0])));
+    g.restore();
+}
+function credits(g, f) {
+    const a = ramp('credits', f, 0.4, 1.2); if (a <= 0.01) return;
+    g.save(); g.globalAlpha = a; g.fillStyle = DARK; g.fillRect(0, 0, CW, CH);
+    const L = [['J. S. Heyl, "The Double Pendulum Fractal", preprint, University of British Columbia (2008)', 'same two rods at rest over their angles; time to first flip; fat border μ(0) ≈ 0.057'],
+        ['C. M. Bender, J. Feinberg, D. W. Hook, D. J. Weir, Pramana 73, 453 (2009)', 'point masses, a symplectic Gauss–Legendre method, then complex phase space'],
+        ['J. P. Parker, D. Goluskin, G. M. Vasil, Chaos 31, 103102 (2021)', 'flip times to t = 100; proofs that some starts cannot flip before t = 6'],
+        ['2swap, "Double Pendulums are Chaoticn\'t" and swaptube (2025)', 'the plane of kicks and the twin offset by 0.0001 rad']];
+    L.forEach(([h, s], i) => { g.font = '26px "IBM Plex Sans", sans-serif'; g.fillStyle = INK; g.fillText(h, 60, 110 + i * 140); g.font = '22px "IBM Plex Mono", monospace'; g.fillStyle = INK2; g.fillText(s, 60, 150 + i * 140); });
+    g.font = '24px "IBM Plex Sans", sans-serif'; g.fillStyle = ACC; g.fillText('New here: kicks given to the hanging pendulum, coloured by the time at which a twin parts.', 60, 680);
+    g.restore();
+}
+
+// ====================================================================== captions (template) and the frame
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = DARK; g.fillRect(0, 0, CW, CH);
+    g.save(); g.beginPath(); g.rect(0, 0, CW, CH); g.clip();
+    if (f < ST.dot[0]) drawExample(g, f);
+    else { drawPlane(g, f); if (f < ST.credits[0]) { const longer = inScene('longer', f), K = longer ? KEYS[1] : KEYS[clamp(Math.round(depth(f)), 0, KEYS.length - 1)];
+        colourBar(g, f, longer ? [10, 30, 100][Math.min(2, Math.floor(sec('longer', f) / 3))] * DATA.unit : DATA.tmax, DATA.windows[K.name].t_lo); } }
+    if (inScene('fractal', f)) plots(g, f);
+    if (inScene('credits', f)) credits(g, f);
+    g.restore(); captions(f); readout(f);
+}
+function readout(f) {
+    let t = '';
+    const W = DATA.windows;
+    if (f < ST.dot[0]) {
+        const calm = inScene('calm', f), E = calm ? CALM : FAST, s = physTime(f);
+        t = `kick p1 = ${E.p[0].toFixed(5)}, p2 = ${E.p[1].toFixed(5)} kg·m²/s · energy ${KE(E.p[0], E.p[1]).toFixed(2)} J · time ${s.toFixed(2)} s`;
+        if (!inScene('kick', f)) t += `\ntwin: upper rod + 0.0001 rad · gap ${gapAt(E, s).toExponential(2)}` + (E.tstar > 0 ? (s >= E.tstar ? ` · parted at t* = ${E.tstar.toFixed(3)} s = ${(E.tstar / DATA.unit).toFixed(2)} units` : '') : (s >= DATA.tmax - 1e-6 ? ' · never parted' : ''));
+    } else if (f < ST.map[0]) t = 'plane of kicks: p1 across, p2 up, in kg·m²/s';
+    else if (f < ST.eye[0]) t = `whole map: ${W.map.W} × ${W.map.H} kicks, p1 ±${W.map.half[0].toFixed(2)}, p2 ±${W.map.half[1].toFixed(2)} kg·m²/s\nnever parts: ${pc(W.map.never)} · median t* of those that part: ${W.map.median.toFixed(2)} s`;
+    else if (f < ST.fractal[0]) {
+        const v = V, K = KEYS[clamp(Math.round(depth(f)), 1, KEYS.length - 1)], w = DATA.windows[K.name];
+        const dec = Math.max(2, Math.ceil(-Math.log10(v.h)) + 2), fx = x => (Math.abs(x) < 0.5 * Math.pow(10, -dec) ? 0 : x).toFixed(dec);
+        t = `centre p1 = ${fx(v.c[0])}, p2 = ${fx(v.c[1])} kg·m²/s · ${Math.round(KEYS[0].hy / v.h).toLocaleString('en-US')} × closer than the map\n${K.label}: ${w.W} × ${w.H} kicks · never parts ${pc(w.never)} · median t* ${w.median.toFixed(2)} s`;
+    } else if (f < ST.longer[0]) {
+        const Mx = DATA.measures, z = ['zoom2', 'zoom3', 'zoom4', 'zoom5'], e = Mx.eye.T100, ff = e.fat_fit || {};
+        t = `box dimension, zooms 3–6: ${z.map(n => Mx[n].T100.box_dimension.toFixed(3)).join(', ')} · uncertainty exponent α: ${z.map(n => Mx[n].T100.uncertainty_exponent.toFixed(3)).join(', ')}\nthe eye, Heyl's fit μ(ε) = Aε^β + μ(0): μ(0) = ${(100 * ff.mu0).toFixed(2)} % ± ${(100 * ff.mu0_err).toFixed(2)} % of its area, β = ${ff.beta.toFixed(3)} ± ${ff.beta_err.toFixed(3)}`;
+    } else if (f < ST.credits[0]) t = `eye, never parts: watched 10 units (${(10 * DATA.unit).toFixed(2)} s) ${pc(W.eye.never_T10)} · 30 units (${(30 * DATA.unit).toFixed(2)} s) ${pc(W.eye.never_T30)} · 100 units (${DATA.tmax.toFixed(2)} s) ${pc(W.eye.never)}`;
+    else t = 'computed on two Tesla T4 graphics cards, float64, RK4 with h = 0.05/120 s';
+    if ($('read').textContent !== t) $('read').textContent = t;
+}
+
+// ====================================================================== checks
+function readNever(img) {                                     // share of pixels painted the 'never' colour
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    const a = g.getImageData(0, 0, c.width, c.height).data, n0 = rampRGB(0); let n = 0, op = 0;
+    for (let i = 0; i < a.length; i += 4) { if (a[i + 3] === 255) op++; if (Math.abs(a[i] - n0[0]) <= 2 && Math.abs(a[i + 1] - n0[1]) <= 2 && Math.abs(a[i + 2] - n0[2]) <= 2) n++; }
+    return { never: n / (a.length / 4), opaque: op / (a.length / 4) };
+}
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
+    add('fast kick: t* in the page equals Kaggle\'s value for its pixel (within 0.01 s)', Math.abs(FAST.tstar - DATA.examples.fast.kaggle_tstar) <= 0.01, `${FAST.tstar.toFixed(5)} vs ${DATA.examples.fast.kaggle_tstar}`);
+    add('calm kick: never parts in the page and in Kaggle', CALM.tstar < 0 && DATA.examples.calm.kaggle_tstar < 0, `${CALM.tstar} vs ${DATA.examples.calm.kaggle_tstar}`);
+    add('the two examples carry almost the same energy (within 0.1 J)', Math.abs(KE(...FAST.p) - KE(...CALM.p)) < 0.1, `${KE(...FAST.p).toFixed(3)} and ${KE(...CALM.p).toFixed(3)} J`);
+    [9.8, 29.4, 39.2].forEach(E => { const err = Math.max(...ringPts(E).map(p => Math.abs(KE(p[0], p[1]) - E))); add(`energy ring ${E} J lies on K = ${E} J`, err < 1e-9, err.toExponential(1)); });
+    KEYS.forEach(K => { const r = readNever(K.img), w = DATA.windows[K.name]; add(`${K.label}: picture drawn (all pixels opaque)`, r.opaque === 1, r.opaque); add(`${K.label}: never-share from pixels equals stored ${pc(w.never)}`, Math.abs(r.never - w.never) < 0.005, pc(r.never)); });
+    for (let k = 0; k + 1 < KEYS.length; k++) { const A = KEYS[k], B = KEYS[k + 1]; add(`${B.label} lies inside ${A.label}`, Math.abs(B.c[0] - A.c[0]) + B.hx <= A.hx + 1e-12 && Math.abs(B.c[1] - A.c[1]) + B.hy <= A.hy + 1e-12, 'nested'); }
+    add('deepest magnification is 291,271', Math.round(KEYS[0].hy / KEYS[KEYS.length - 1].hy) === 291271, (KEYS[0].hy / KEYS[KEYS.length - 1].hy).toFixed(1));
+    let worst = 0; for (let f = ST.eye[0]; f < ST.fractal[0]; f++) { const v = view(depth(f)), K = KEYS[v.k]; worst = Math.max(worst, (Math.abs(v.c[0] - K.c[0]) + v.h * ASP) / K.hx, (Math.abs(v.c[1] - K.c[1]) + v.h) / K.hy); }
+    add('every dive frame: the view lies inside the picture under it', worst <= 1 + 1e-9, worst.toFixed(6));
+    add('T_max = 100 units is 31.94 s', Math.abs(DATA.tmax - 100 * Math.sqrt(1 / 9.8)) < 1e-6, DATA.tmax.toFixed(5));
+    SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    return out;
+}
+
+// ====================================================================== start-up
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1920, ch / 1080); $('stage').style.transform = `translate(${Math.max(0, (cw - 1920 * s) / 2)}px, 0) scale(${s})`; }
+const load = src => { const i = new Image(); i.src = DIR + src; return i.decode().then(() => i); };
+(async () => {
+    fit(); addEventListener('resize', fit);
+    DATA = await (await fetch(DIR + 'data.json')).json();
+    const W = DATA.windows;
+    KEYS = [{ name: 'map', label: 'whole map' }, { name: 'eye', label: 'the eye' }, ...[0, 1, 2, 3, 4, 5].map(i => ({ name: 'zoom' + i, label: 'zoom ' + (i + 1) }))]
+        .map(K => Object.assign(K, { c: W[K.name].centre, hx: W[K.name].half[0], hy: W[K.name].half[1] }));
+    await Promise.all(KEYS.map(K => load(K.name + '.webp').then(i => { K.img = i; })));
+    IMG.eyeT10 = await load('eye-T10.webp'); IMG.eyeT30 = await load('eye-T30.webp');
+    const nstep = Math.ceil(DATA.tmax / H);
+    FAST = Object.assign(simulate(DATA.examples.fast.p, nstep, DATA.threshold), { p: DATA.examples.fast.p });
+    CALM = Object.assign(simulate(DATA.examples.calm.p, nstep, DATA.threshold), { p: DATA.examples.calm.p });
+    SC = scenes(); SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>

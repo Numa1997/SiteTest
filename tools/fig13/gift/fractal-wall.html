@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The wall and the floor</title>
+<!-- Explainer film (skill explainer-film, from its template; motion after film-motion-and-layout and how-to-video-animation).
+     1080 x 1920, 60 frames a second. Fig. 13: how the whole kick map fits into the book of leaves.
+     A kick (p1, p2) is renamed (p2, E, side): E = K(p1, p2), side = the sign of omega1. The left-swinging half of the map, drawn with p2
+     across and E up, is the plane theta2 = 0 of the space (theta2, p2, E): the wall. The leaf at 91.06 J is the horizontal plane at that
+     height: a floor. They meet on one line. Every kick point of the morph moves from (p1, p2) to (p2, K(p1, p2)) exactly; the wall picture
+     is run r1; the leaf is run s1; the map is runs v4 + t1. Data from tools/fig13/wall_data.py (ASSETS, default wall/ beside this page). -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#0d0809; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+#credit { position:absolute; left:42px; top:1866px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:18px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">The wall and the floor</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+  <div id="credit">Phyein Usul · Fig. 13 · runs v4 + t1 (map), r1 (rings), s1 (leaf)</div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const ASSETS = Q.get('assets') || 'wall/';
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#ffb07a', DARK = '#0d0809', BLUE = '#5aa2ff';
+const FPS = 60, W = 1024;
+const SC = [
+    ['map', 7.5, '1 · OUR MAP', 'Every kick, coloured', 'Both rods start straight down. Across: the upper rod’s momentum p₁; up: the lower rod’s, p₂.'],
+    ['half', 10, '2 · TWO HALVES', 'Swinging left, swinging right', 'Right of the blue line the upper rod starts swinging left. The other half is its mirror image, so we keep one half.'],
+    ['rings', 8, '3 · ONE ENERGY, ONE RING', 'Kicks of equal energy', 'All kicks of 30, 60 or 91 J lie on one ellipse each.'],
+    ['unbend', 12, '4 · ENERGY UP', 'Straighten the rings', 'Keep p₂ across and put energy up. Every point moves; every ellipse becomes one straight row.'],
+    ['wall', 9, '5 · THE WALL', 'Every energy, one row', 'The rings computed for every energy to 200 J fill the picture. This is our map, rearranged.'],
+    ['stand', 10, '6 · STAND IT UP', 'The wall stands in a space', 'Add the lower rod’s angle θ₂ as a third direction. Our map is the wall at θ₂ = 0.'],
+    ['floor', 12, '7 · THE LEAF', 'The 91 J row opens', 'The strobe sheet of 91 J lies flat at that height. It meets the wall in one line: the wall’s 91 J row.'],
+    ['line', 10, '8 · THE SAME LINE', 'Same states, same colours', 'Along that line each point of the wall and of the leaf is the same pendulum, so the colours agree.'],
+    ['floors', 10, '9 · EVERY HEIGHT', 'A floor at every energy', 'Each energy has its own leaf, and each meets the wall in its own row. Only the 91 J leaf is computed so far.'],
+    ['back', 11, '10 · AND BACK', 'Our map is that wall', 'Fold the rows back into ellipses and add the mirror half: the map we began with.'],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+const inScene = (name, f) => f >= ST[name][0] && f < ST[name][1];
+const A = 4 / 3, B = 1 / 3, C = 0.5;
+const K = (p1, p2) => (6 / 7) * p1 * p1 - (18 / 7) * p1 * p2 + (24 / 7) * p2 * p2;
+let D, WALL, LEAF, EYE, PTS, NP, EL, PM;
+// ---------------------------------------------------------------- frames of reference on the canvas
+const EYEB = { x: 32, y: 210, w: 960, h: 540 };              // the map: p1 -14.4..14.4 across, p2 8.1..-8.1 down
+const eyeXY = (p1, p2) => [EYEB.x + (p1 + 14.4) / 28.8 * EYEB.w, EYEB.y + (8.1 - p2) / 16.2 * EYEB.h];
+// The space (theta2, p2, E) seen in parallel projection: screen = O + th*ex + p2*ey + E*ez. Flat: the wall face-on (theta2 edge-on).
+function view(u) {
+    const sx = 860 / (2 * 11.547), sy = 900 / 200;
+    const flat = { O: [552, 975], ex: [0, 0], ey: [sx, 0], ez: [0, -sy] };
+    const tilt = { O: [470, 900], ex: [-62, 50], ey: [sx * 0.86, -sx * 0.20], ez: [0, -sy * 0.86] };
+    const L = (a, b) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+    return { O: L(flat.O, tilt.O), ex: L(flat.ex, tilt.ex), ey: L(flat.ey, tilt.ey), ez: L(flat.ez, tilt.ez) };
+}
+const sp = (V, th, p2, E) => [V.O[0] + th * V.ex[0] + p2 * V.ey[0] + E * V.ez[0], V.O[1] + th * V.ex[1] + p2 * V.ey[1] + E * V.ez[1]];
+function wallImage(g, V, alpha, Elo, Ehi) {                   // the wall picture (u: p2 -PM..PM, v: E 200..0), clipped to Elo..Ehi
+    if (alpha <= 0.01) return; const iw = WALL.width, ih = WALL.height;
+    const a = V.ey[0] * 2 * PM / iw, b = V.ey[1] * 2 * PM / iw, c = -V.ez[0] * 200 / (ih - 1), d = -V.ez[1] * 200 / (ih - 1);
+    const e = V.O[0] - PM * V.ey[0] + 200 * V.ez[0], ff = V.O[1] - PM * V.ey[1] + 200 * V.ez[1];
+    g.save(); g.globalAlpha = alpha; g.setTransform(a, b, c, d, e, ff); g.imageSmoothingEnabled = true;
+    const v0 = (200 - Ehi) / 200 * (ih - 1), v1 = (200 - Elo) / 200 * (ih - 1); g.beginPath(); g.rect(0, v0, iw, v1 - v0); g.clip(); g.drawImage(WALL, 0, 0); g.restore();
+}
+function leafImage(g, V, E, alpha, side) {                   // the leaf (u: theta2 -pi..pi, v: p2 7.795..-7.795) at height E; side -1 back, +1 front
+    if (alpha <= 0.01) return; const iw = LEAF.width, ih = LEAF.height;
+    const a = V.ex[0] * 2 * Math.PI / iw, b = V.ex[1] * 2 * Math.PI / iw, c = -V.ey[0] * 15.59 / ih, d = -V.ey[1] * 15.59 / ih;
+    const e = V.O[0] - Math.PI * V.ex[0] + 7.795 * V.ey[0] + E * V.ez[0], ff = V.O[1] - Math.PI * V.ex[1] + 7.795 * V.ey[1] + E * V.ez[1];
+    g.save(); g.globalAlpha = alpha; g.setTransform(a, b, c, d, e, ff); g.imageSmoothingEnabled = true; g.beginPath(); side < 0 ? g.rect(0, 0, iw / 2, ih) : g.rect(iw / 2, 0, iw / 2, ih); g.clip(); g.drawImage(LEAF, 0, 0); g.restore();
+}
+function floorOutline(g, V, E, alpha, col) {
+    if (alpha <= 0.01) return; const r = Math.sqrt(2 * E / 3), pts = [];
+    for (let i = 0; i <= 80; i++) { const t = -Math.PI + 2 * Math.PI * i / 80; pts.push(sp(V, t, Math.sqrt(Math.max(0, 2 * B * (E - 4.9 * (1 - Math.cos(t))))), E)); }
+    for (let i = 80; i >= 0; i--) { const t = -Math.PI + 2 * Math.PI * i / 80; pts.push(sp(V, t, -Math.sqrt(Math.max(0, 2 * B * (E - 4.9 * (1 - Math.cos(t))))), E)); }
+    g.save(); g.globalAlpha = alpha; g.strokeStyle = col || INK2; g.lineWidth = 1.5; g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.stroke(); g.restore();
+}
+function label(g, txt, x, y, col, size, align, alpha) {
+    if (alpha !== undefined && alpha <= 0.01) return; size = size || 22; g.save(); if (alpha !== undefined) g.globalAlpha = alpha;
+    g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width; let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+    x0 = clamp(x0, 10, W - w - 10); y = clamp(y, size + 6, W - 12); g.fillStyle = 'rgba(13,8,9,.82)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y); g.restore();
+}
+function row(g, V, E, alpha, lw, dash) {
+    if (alpha <= 0.01) return; const r = Math.sqrt(2 * E / 3), a = sp(V, 0, -r, E), b = sp(V, 0, r, E);
+    g.save(); g.globalAlpha = alpha; g.strokeStyle = INK; g.lineWidth = lw || 2; g.setLineDash(dash || []); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.restore();
+}
+function ellipse(g, E, alpha, lw, dash, leftOnly) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.strokeStyle = INK; g.lineWidth = lw || 2; g.setLineDash(dash || []); g.beginPath(); let pen = false;
+    for (let i = 0; i <= 720; i++) {
+        const ph = 2 * Math.PI * i / 720, X = Math.sqrt(E) * Math.cos(ph), Y = Math.sqrt(E) * Math.sin(ph), p1 = (11 * X - Math.sqrt(7) * Y) / (4 * Math.sqrt(3)), p2 = (5 * X + Math.sqrt(7) * Y) / (4 * Math.sqrt(3));
+        const ok = Math.abs(p1) <= 14.4 && Math.abs(p2) <= 8.1 && (!leftOnly || B * p1 - C * p2 < 0); const q = eyeXY(p1, p2);
+        if (ok) { pen ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); pen = true; } else pen = false;
+    }
+    g.stroke(); g.restore();
+}
+// ---------------------------------------------------------------- the morph: every 4th kick of the left half, from (p1, p2) to (p2, E)
+let IMG = null;
+function morph(g, u, alpha) {
+    if (alpha <= 0.01) return; if (!IMG) IMG = g.createImageData(W, W); const px = IMG.data; px.fill(0);
+    const V = view(0), P = PTS.f, RGB = PTS.c;
+    for (let i = 0; i < NP; i++) {
+        const p1 = P[3 * i], p2 = P[3 * i + 1], E = P[3 * i + 2], s0 = eyeXY(p1, p2), s1 = sp(V, 0, p2, E);
+        // a shallow arc: points travel on a curve, not a straight line
+        const x = lerp(s0[0], s1[0], u) + Math.sin(Math.PI * u) * 0.08 * (s1[1] - s0[1]), y = lerp(s0[1], s1[1], u) - Math.sin(Math.PI * u) * 0.08 * (s1[0] - s0[0]);
+        const xi = Math.round(x), yi = Math.round(y);
+        for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) { const X = xi + dx, Y = yi + dy; if (X < 0 || Y < 0 || X >= W || Y >= W) continue; const k = 4 * (Y * W + X); px[k] = RGB[3 * i]; px[k + 1] = RGB[3 * i + 1]; px[k + 2] = RGB[3 * i + 2]; px[k + 3] = 255; }
+    }
+    const oc = morph.oc || (morph.oc = document.createElement('canvas')); oc.width = W; oc.height = W; oc.getContext('2d').putImageData(IMG, 0, 0);
+    g.save(); g.globalAlpha = alpha; g.drawImage(oc, 0, 0); g.restore();
+}
+function eyeAxes(g, alpha) {
+    if (alpha <= 0.01) return; label(g, 'p₁ (upper rod) →', EYEB.x + EYEB.w - 6, EYEB.y + EYEB.h + 34, INK2, 20, 'right', alpha); label(g, '↑ p₂ (lower rod)', EYEB.x + 4, EYEB.y - 12, INK2, 20, 'left', alpha);
+}
+function wallAxes(g, V, alpha) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.font = '19px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'right';
+    for (const E of [0, 50, 100, 150, 200]) { const q = sp(V, 0, -PM, E); g.fillRect(q[0] - 6, q[1], 6, 1); g.fillText(E + ' J', q[0] - 9, q[1] + 6); }
+    g.textAlign = 'center'; for (const v of [-10, -5, 0, 5, 10]) { const q = sp(V, 0, v, 0); g.fillRect(q[0], q[1], 1, 6); g.fillText(String(v), q[0], q[1] + 24); }
+    g.restore(); const t = sp(V, 0, -PM, 200); label(g, '↑ energy E', t[0] + 4, t[1] - 10, INK2, 20, 'left', alpha); const r = sp(V, 0, PM, 0); label(g, 'p₂ (lower rod) →', r[0], r[1] + 50, INK2, 20, 'right', alpha);
+}
+// ---------------------------------------------------------------- one frame
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    const backU = ramp('back', f, 1.0, 6.5), mU = ramp('unbend', f, 1.0, 9) * (1 - backU);
+    // the map: whole at first, then its right-swinging half dims; it hands over to the moving points
+    const eyeA = ramp('map', f, 0.2, 1.5) * (1 - ramp('unbend', f, 0.6, 0.6)) + ramp('back', f, 7.2, 1.2), dimA = ramp('half', f, 2.0, 1.5) * (1 - ramp('back', f, 7.6, 1.6));
+    if (eyeA > 0.01) {
+        g.save(); g.globalAlpha = clamp(eyeA, 0, 1); g.drawImage(EYE, EYEB.x, EYEB.y, EYEB.w, EYEB.h);
+        if (dimA > 0.01) {                                            // dim the right-swinging side: above the line p1 = 1.5 p2 in the picture
+            g.globalAlpha = 0.72 * dimA * clamp(eyeA, 0, 1); g.fillStyle = DARK; g.beginPath(); const a = eyeXY(-14.4, -14.4 / 1.5), b = eyeXY(14.4, 14.4 / 1.5);
+            g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(EYEB.x + EYEB.w, EYEB.y + EYEB.h); g.lineTo(EYEB.x, EYEB.y + EYEB.h); g.closePath();
+            g.save(); g.clip(); g.fillRect(EYEB.x, EYEB.y, EYEB.w, EYEB.h); g.restore();
+        }
+        g.restore(); eyeAxes(g, clamp(eyeA, 0, 1));
+        const lA = ramp('half', f, 0.6, 1.2) * clamp(eyeA, 0, 1); if (lA > 0.01) { const a = eyeXY(-12.15, -8.1), b = eyeXY(12.15, 8.1); g.save(); g.globalAlpha = lA; g.strokeStyle = BLUE; g.lineWidth = 3; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.restore(); }
+        label(g, 'upper rod swinging left: kept', eyeXY(-13.8, 4)[0], eyeXY(-13.8, 7.2)[1], INK, 21, 'left', ramp('half', f, 3.2, 0.8) * clamp(eyeA, 0, 1) * (1 - ramp('unbend', f, 0, 0.6)));
+        label(g, 'swinging right: the mirror image', eyeXY(13.8, -7)[0], eyeXY(13.8, -7.2)[1], INK2, 21, 'right', ramp('half', f, 4.4, 0.8) * clamp(eyeA, 0, 1) * (1 - ramp('unbend', f, 0, 0.6)));
+        const rA = ramp('rings', f, 0.4, 1.2) * (1 - ramp('unbend', f, 0.6, 0.8));
+        ellipse(g, 30, rA * ramp('rings', f, 0.4, 0.8), 1.6, [3, 5], true); ellipse(g, 60, rA * ramp('rings', f, 1.4, 0.8), 1.8, [10, 6], true); ellipse(g, EL, rA * ramp('rings', f, 2.4, 0.8), 3, [], true);
+        for (const [E, t0] of [[30, 0.4], [60, 1.4], [EL, 2.4]]) { const ph = 2.25, X = Math.sqrt(E) * Math.cos(ph), Y = Math.sqrt(E) * Math.sin(ph), q = eyeXY((11 * X - Math.sqrt(7) * Y) / (4 * Math.sqrt(3)), (5 * X + Math.sqrt(7) * Y) / (4 * Math.sqrt(3))); label(g, `${E.toFixed(E % 1 ? 2 : 0)} J`, q[0] - 8, q[1] - 10, INK, 21, 'right', rA * ramp('rings', f, t0 + 0.4, 0.6)); }
+    }
+    // the moving kicks, both ways
+    const morphA = (f >= ST.unbend[0] && f < ST.wall[0] + 90 ? 1 : 0) * (1 - ramp('wall', f, 0.3, 1.2)) + (f >= ST.back[0] ? ramp('back', f, 0, 0.6) * (1 - ramp('back', f, 7.6, 1.0)) : 0);
+    if (morphA > 0.01) morph(g, f >= ST.back[0] ? 1 - backU : mU, morphA);
+    // the wall and the floor in the space (theta2, p2, E)
+    const tiltU = ramp('stand', f, 0.8, 5.5) * (1 - ramp('back', f, 0.2, 1.0)), V = view(tiltU);
+    const wallA = ramp('wall', f, 0.3, 1.5) * (1 - ramp('back', f, 0.8, 0.8)), unbendRows = ramp('unbend', f, 7.5, 1.5) * (1 - ramp('stand', f, 0.3, 1));
+    const floorE = inScene('floors', f) ? lerp(lerp(EL, 30, ramp('floors', f, 1.4, 2.5)), 160, ramp('floors', f, 4.6, 3.2)) : EL;
+    const leafA = ramp('floor', f, 1.0, 3.0) * (1 - ramp('floors', f, 0.2, 1.0)) * (1 - ramp('back', f, 0, 0.6));
+    wallImage(g, V, wallA, 0, EL); leafImage(g, V, EL, leafA * 0.96, -1); wallImage(g, V, wallA, EL, 200); leafImage(g, V, EL, leafA * 0.96, 1);
+    if (inScene('floors', f)) { floorOutline(g, V, floorE, ramp('floors', f, 0.4, 0.8), ACC); row(g, V, floorE, 1, 3); label(g, `${floorE.toFixed(0)} J: a floor, its leaf not computed`, sp(V, 0, Math.sqrt(2 * floorE / 3), floorE)[0] + 16, sp(V, 0, Math.sqrt(2 * floorE / 3), floorE)[1] - 8, ACC, 21, 'left', ramp('floors', f, 0.6, 0.6)); }
+    wallAxes(g, V, wallA * (1 - tiltU) + unbendRows * 0);
+    if (mU > 0.01 && f < ST.wall[0] + 60) wallAxes(g, view(0), ramp('unbend', f, 6, 1.2));
+    // rows of 30, 60 and 91 J on the wall
+    const rowsA = Math.max(unbendRows, ramp('wall', f, 1.0, 1.0) * (1 - ramp('stand', f, 0.2, 0.8)));
+    row(g, view(0), 30, rowsA * 0.9, 1.6, [3, 5]); row(g, view(0), 60, rowsA * 0.9, 1.8, [10, 6]); row(g, view(0), EL, rowsA, 3);
+    for (const E of [30, 60, EL]) { const q = sp(view(0), 0, Math.sqrt(2 * E / 3), E); label(g, `${E.toFixed(E % 1 ? 2 : 0)} J`, q[0] + 14, q[1] + 7, INK, 21, 'left', rowsA); }
+    // the meeting line and its labels
+    const lineA = ramp('floor', f, 3.6, 1.0) * (1 - ramp('floors', f, 0.2, 0.6)) * (1 - ramp('back', f, 0, 0.6));
+    if (lineA > 0.01) { row(g, V, EL, lineA, 4); const q = sp(V, 0, Math.sqrt(2 * EL / 3), EL); label(g, 'wall row 91.06 J = leaf middle line', q[0] + 16, q[1] - 12, INK, 21, 'left', lineA); }
+    if (tiltU > 0.3 && f < ST.back[0]) {
+        const a = clamp((tiltU - 0.3) / 0.4, 0, 1), qw = sp(V, 0, -PM, 185); label(g, 'wall: θ₂ = 0, our map', qw[0], qw[1], INK2, 21, 'left', a);
+        const qx = sp(V, Math.PI, 0, EL); label(g, 'θ₂ →', qx[0] - 30, qx[1] + 30, INK2, 20, 'right', a * ramp('floor', f, 1.2, 1));
+        const ql = sp(V, -Math.PI, 7.795, EL); label(g, 'floor: the leaf at 91.06 J', ql[0], ql[1] - 14, INK2, 21, 'left', leafA);
+    }
+    // the same line, side by side (scene 8): the wall row and the leaf column as two strips
+    const sA = ramp('line', f, 0.8, 1.2) * (1 - ramp('line', f, 8.6, 0.8));
+    if (sA > 0.01) {
+        g.save(); g.globalAlpha = sA; g.fillStyle = 'rgba(13,8,9,.92)'; g.fillRect(40, 40, 944, 250); g.restore(); const x0 = 90, x1 = 934, r = Math.sqrt(2 * EL / 3);
+        g.save(); g.globalAlpha = sA; g.imageSmoothingEnabled = false;
+        const v = (200 - EL) / 200 * (WALL.height - 1), u0 = (-r + PM) / (2 * PM) * WALL.width, u1 = (r + PM) / (2 * PM) * WALL.width; g.drawImage(WALL, u0, v, u1 - u0, 1, x0, 90, x1 - x0, 60);
+        const lu = LEAF.width / 2 - 1, lv0 = (7.795 - r) / 15.59 * LEAF.height, lv1 = (7.795 + r) / 15.59 * LEAF.height;
+        g.translate(x1, 200); g.rotate(Math.PI / 2); g.drawImage(LEAF, lu, lv0, 2, lv1 - lv0, 0, 0, 60, x1 - x0); g.restore();
+        label(g, 'wall, row 91 J (run r1)', x0, 82, INK2, 20, 'left', sA); label(g, 'leaf, middle line θ₂ = 0 (run s1)', x0, 276, INK2, 20, 'left', sA);
+        label(g, `p₂ = −${r.toFixed(2)}`, x0, 172, MUTED, 18, 'left', sA); label(g, `p₂ = +${r.toFixed(2)}`, x1, 172, MUTED, 18, 'right', sA);
+    }
+    captions(f); readout(f, mU, floorE);
+}
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+function readout(f, mU, floorE) {
+    let t; const lv = D.leaf_vs_wall.rings, sv = Object.values(lv).map(v => v.same_verdict);
+    if (f < ST.half[0]) t = `kick map: 3840 × 2160 kicks, watched 958 s`;
+    else if (f < ST.rings[0]) t = `left side: B p₁ − C p₂ < 0 (ω₁ < 0)\nmirror p → −p: same verdict on ${(100 * D.mirror.same_verdict).toFixed(2)} % of kicks`;
+    else if (f < ST.unbend[0]) t = `E = (6/7)p₁² − (18/7)p₁p₂ + (24/7)p₂²`;
+    else if (f < ST.wall[0]) t = `each kick: (p₁, p₂) → (p₂, E)    ${(100 * mU).toFixed(0)} % of the way\n${NP.toLocaleString('en')} kicks shown (every 4th)`;
+    else if (f < ST.stand[0]) t = `rings: every 0.1 J to 200 J, 2,048 kicks each (run r1)\nmap and wall agree on ${(100 * D.eye_on_wall.same_verdict).toFixed(1)} % of ${D.eye_on_wall.points.toLocaleString('en')} kicks`;
+    else if (f < ST.floor[0]) t = `space: θ₂ (lower rod angle at the flash), p₂, E`;
+    else if (f < ST.line[0]) t = `leaf: 8,062,820 states of 91.06 J (run s1)\nmeeting line: θ₂ = 0, E = 91.06 J`;
+    else if (f < ST.floors[0]) t = `same verdict on the line: ${(100 * Math.min(...sv)).toFixed(1)}–${(100 * Math.max(...sv)).toFixed(1)} % of ${Object.values(lv)[0].points.toLocaleString('en')} states\n(nearest rings 91.0, 91.1, 91.2 J)`;
+    else if (f < ST.back[0]) t = `floor at ${floorE.toFixed(1)} J meets the wall at row ${floorE.toFixed(1)} J`;
+    else t = `each row (p₂, E) → back to its kick (p₁, p₂)`;
+    if ($('read').textContent !== t) $('read').textContent = t;
+}
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) }), P = PTS.f;
+    let worst = 0, side = 0; for (let i = 0; i < NP; i += 97) { worst = Math.max(worst, Math.abs(K(P[3 * i], P[3 * i + 1]) - P[3 * i + 2])); if (B * P[3 * i] - C * P[3 * i + 1] >= 0) side++; }
+    add('every moving kick lands at its own energy: |K(p1, p2) - E|', worst < 1e-3, worst.toExponential(1) + ' J (float32 storage)');
+    add('every moving kick has the upper rod swinging left', side === 0, side + ' on the wrong side');
+    let edge = 0; for (let i = 0; i < NP; i += 97) if (P[3 * i + 1] ** 2 > 2 * P[3 * i + 2] / 3 + 1e-3) edge++; add('every kick lies inside the wall: p2² ≤ 2E/3 (the leaf edge at θ2 = 0)', edge === 0, edge + ' outside');
+    add('map and wall agree (same verdict at 958 s)', D.eye_on_wall.same_verdict > 0.97, (100 * D.eye_on_wall.same_verdict).toFixed(2) + ' %');
+    const sv = Object.values(D.leaf_vs_wall.rings).map(v => v.same_verdict); add('leaf middle line and wall row agree (same verdict at 319 s)', Math.min(...sv) > 0.97, sv.map(v => (100 * v).toFixed(1)).join(', ') + ' %');
+    add('mirror: the right half is the left half turned through p → −p', D.mirror.same_verdict > 0.999, (100 * D.mirror.same_verdict).toFixed(3) + ' % same verdict');
+    add('the wall picture read back identical', D.proof.wall_readback, 'wall.png');
+    SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5 && words <= 28, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    return out;
+}
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    D = await (await fetch(ASSETS + 'data.json')).json(); EL = D.leaf.E; PM = D.wall.p2[1];
+    const load = async n => { const im = new Image(); im.src = ASSETS + n; await im.decode(); return im; };
+    WALL = await load(D.wall.file); LEAF = await load(D.leaf.file); EYE = await load('eye.webp');
+    const buf = await (await fetch(ASSETS + D.points.file)).arrayBuffer(); NP = D.points.n; PTS = { f: new Float32Array(buf, 0, 3 * NP), c: new Uint8Array(buf, 12 * NP, 3 * NP) };
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>

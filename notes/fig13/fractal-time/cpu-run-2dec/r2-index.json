@@ -1,0 +1,38 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-03/cpu-run-2dec/",
+ "note": "Fig. 13 parting-time fractal, CPU run of 2-3 December 2026 (README.md beside this index): the rendered film and the three t* arrays. Each object was read back after upload and matched this size and SHA-256.",
+ "total_bytes": 20223921,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-03/cpu-run-2dec/media/fig13-when-does-the-twin-part.mp4",
+   "file": "media/fig13-when-does-the-twin-part.mp4",
+   "size": 19455301,
+   "sha256": "390d2dc9a3c25487415528c63c177041fc25bbc4f228f5c7cd2bb27b2407cbdf",
+   "url": "/r2/data/fig13/fractal-time/2026-12-03/cpu-run-2dec/media/fig13-when-does-the-twin-part.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-03/cpu-run-2dec/data/eye_tstar_s.npz",
+   "file": "data/eye_tstar_s.npz",
+   "size": 170059,
+   "sha256": "828a0ecbe52a924e5421702f4b2b0dc1c60dfbc467dd05c34d290dfdcb848f78",
+   "url": "/r2/data/fig13/fractal-time/2026-12-03/cpu-run-2dec/data/eye_tstar_s.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-03/cpu-run-2dec/data/edge1_tstar_s.npz",
+   "file": "data/edge1_tstar_s.npz",
+   "size": 241583,
+   "sha256": "cd273bf047c756aedbfb198837d56f9bb91bf244378f699c184d31c7e3b11766",
+   "url": "/r2/data/fig13/fractal-time/2026-12-03/cpu-run-2dec/data/edge1_tstar_s.npz"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-03/cpu-run-2dec/data/zoom1_tstar_s.npz",
+   "file": "data/zoom1_tstar_s.npz",
+   "size": 356978,
+   "sha256": "c30dd7ed36706d15f068e6346d40d86b26e3d5ccb8e1864b3755c1c0276e35ae",
+   "url": "/r2/data/fig13/fractal-time/2026-12-03/cpu-run-2dec/data/zoom1_tstar_s.npz"
+  }
+ ]
+}

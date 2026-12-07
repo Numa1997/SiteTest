@@ -1,0 +1,52 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/one/",
+ "note": "Kaggle sweep one (tools/fig13/kaggle_sweep.py): mu = lam = 1 exactly (the published machine), the frame the films start from; kick map 960x540 on spin/fold axes and angle map 720x720, t* float32 s, watch 100 units",
+ "total_bytes": 4152629,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/one/S_one.json",
+   "file": "S_one.json",
+   "size": 1780,
+   "sha256": "4d8b6f97caa15d473b0df7a0d784e567b185069c1526867e21e885ea80e765d6",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/one/S_one.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/one/S_one_angle_00.npy",
+   "file": "S_one_angle_00.npy",
+   "size": 2073728,
+   "sha256": "32427a0b84e70c81ccdb1c576c9d92531e75b1a5b8217f5579586826f40cb329",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/one/S_one_angle_00.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/one/S_one_kick_00.npy",
+   "file": "S_one_kick_00.npy",
+   "size": 2073728,
+   "sha256": "16ce349c4de49b1f12d59d25394cf6d262d135e2c30b58964df624a12f42ee3d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/one/S_one_kick_00.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/one/log.txt",
+   "file": "log.txt",
+   "size": 2487,
+   "sha256": "a490890ec4feabb1a6bf10a9bfd856aea94633f98a2b90437fafdee16bcbdb00",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/one/log.txt"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/one/progress.log",
+   "file": "progress.log",
+   "size": 848,
+   "sha256": "d8edbdc996ea75f8927ba1a0e0ed5cf250b5d544517e1bc7d808f9c994b9d153",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/one/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/one/timing.json",
+   "file": "timing.json",
+   "size": 58,
+   "sha256": "09c5634c666608ef9f14ad6b109cb909e12a2032203a05bd871d0d4d2b5466f9",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/one/timing.json"
+  }
+ ]
+}

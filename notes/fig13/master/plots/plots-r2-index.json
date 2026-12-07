@@ -1,0 +1,437 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-05/plotsets/",
+ "note": "Six checked plot sets (workflow wf_840a7216-291, 5 December 2026): A energy anatomy, B families of motion, C energy shells and strobes, D itineraries, E the border law, F the plane of pendulum shapes. Every number re-derived by a separate checker.",
+ "total_bytes": 35159362,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A1_eye_on_energy_direction.png",
+   "file": "A-energy-anatomy_A1_eye_on_energy_direction.png",
+   "size": 952487,
+   "sha256": "96edbd105bed215f7ff0677753e12ed7059af56f7e510d6adef40dce56800ec5",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A1_eye_on_energy_direction.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A1b_share_parted_on_energy_direction.png",
+   "file": "A-energy-anatomy_A1b_share_parted_on_energy_direction.png",
+   "size": 267926,
+   "sha256": "b0cb30f29161036fec00cc4d075cf4c6d2ebd27263a59e1b677328db1cb77b84",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A1b_share_parted_on_energy_direction.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A2_share_and_tstar_vs_energy.png",
+   "file": "A-energy-anatomy_A2_share_and_tstar_vs_energy.png",
+   "size": 385338,
+   "sha256": "0a09f7e2336f9f572fe1a6519a21e53bff0b8e4a8ae8bcb18f5a1df94e74b164",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A2_share_and_tstar_vs_energy.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A3_share_vs_direction_by_band.png",
+   "file": "A-energy-anatomy_A3_share_vs_direction_by_band.png",
+   "size": 288159,
+   "sha256": "7a342facb2b9f40b6173f49e412f2d9db18c2e8c5ecfc8c97c2205ada25e9528",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A3_share_vs_direction_by_band.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A4_streak_direction_vs_energy.png",
+   "file": "A-energy-anatomy_A4_streak_direction_vs_energy.png",
+   "size": 281229,
+   "sha256": "7b341667b350d6bb678a6288fcb3fdbded43fda607df30a8d34d9322dad2c5ce",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A4_streak_direction_vs_energy.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A5_eye_with_energy_circles_and_rays.png",
+   "file": "A-energy-anatomy_A5_eye_with_energy_circles_and_rays.png",
+   "size": 2174478,
+   "sha256": "348413647e88362dbe29de4de4d21a911366f5d8ac3ab36452b123a68299b7d8",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A5_eye_with_energy_circles_and_rays.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A6_survival_by_energy_band.png",
+   "file": "A-energy-anatomy_A6_survival_by_energy_band.png",
+   "size": 242489,
+   "sha256": "babaa10c7a2470f556c01a52cca10dfc5132f5e21eba3d4f1800dbf46500f15a",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A6_survival_by_energy_band.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A7_streaks_against_60_degrees.png",
+   "file": "A-energy-anatomy_A7_streaks_against_60_degrees.png",
+   "size": 431568,
+   "sha256": "968d8d98bddf1b342a06187526119559ca5b6c20ef375797c5c2e2b4deeb0b0f",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/A-energy-anatomy_A7_streaks_against_60_degrees.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/B-families_B1_family_map.png",
+   "file": "B-families_B1_family_map.png",
+   "size": 553646,
+   "sha256": "45c2a1fb918e1f42f82dcf6c6b8c5c89e471d4b2714a6a83c4889fe04e7cd336",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/B-families_B1_family_map.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/B-families_B2_parting_time_and_families.png",
+   "file": "B-families_B2_parting_time_and_families.png",
+   "size": 1003891,
+   "sha256": "70abd124208949f0a6b3c581f6b3e2db85d152c5c6a3e4a898f27c219d7cd6b6",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/B-families_B2_parting_time_and_families.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/B-families_B3_ratio_histogram.png",
+   "file": "B-families_B3_ratio_histogram.png",
+   "size": 362484,
+   "sha256": "50620834d893c41fd187a97ec29f88e8fcda772de9c1492543c844a508582e9f",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/B-families_B3_ratio_histogram.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/B-families_B4_rate_plane.png",
+   "file": "B-families_B4_rate_plane.png",
+   "size": 654628,
+   "sha256": "b2adf71051dd7b033b92459c553733b2076cac3ce9371fdb327d70a9d444444f",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/B-families_B4_rate_plane.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/B-families_B5_families_at_blue_edge.png",
+   "file": "B-families_B5_families_at_blue_edge.png",
+   "size": 235461,
+   "sha256": "e5e306a42ac957dc4d850a97f6b27c8cf4137248a8e623986ff4463254797047",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/B-families_B5_families_at_blue_edge.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/B-families_B6_borders_vs_distance.png",
+   "file": "B-families_B6_borders_vs_distance.png",
+   "size": 206092,
+   "sha256": "4a44082039a670601fed202a4e380be65a45259a2d797f6898048bfec00b8155",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/B-families_B6_borders_vs_distance.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/B-families_B7_family_shares_by_region.png",
+   "file": "B-families_B7_family_shares_by_region.png",
+   "size": 136553,
+   "sha256": "b8d371e9dbd77d662e34029f5934c8314c46c5ca3ab1ac20e10af3199330fabf",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/B-families_B7_family_shares_by_region.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/B-families_B8_does_blue_separate_families.png",
+   "file": "B-families_B8_does_blue_separate_families.png",
+   "size": 296038,
+   "sha256": "a530f0f572081021de69d6915181c35f20c854ed8847b6560da5590042ff3308",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/B-families_B8_does_blue_separate_families.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C01_shells3d_four_energies.png",
+   "file": "C-shells-3d_C01_shells3d_four_energies.png",
+   "size": 1660927,
+   "sha256": "274c9f396b8cfb95b9d1b0cc362cca041dcb95f2adc8e1a7f1b8a4ae28c1cdd1",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C01_shells3d_four_energies.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C02_top_views_four_energies.png",
+   "file": "C-shells-3d_C02_top_views_four_energies.png",
+   "size": 1548656,
+   "sha256": "a183f233baa6787926e840e1d514eefcce418dd019f2c397fbd546ced65ead5c",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C02_top_views_four_energies.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C03_shell_E05_detail.png",
+   "file": "C-shells-3d_C03_shell_E05_detail.png",
+   "size": 639539,
+   "sha256": "b873f7882d27568294c6c057ed78c5c5752ce8d800751b4e8d55a0f1ce0c1d2f",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C03_shell_E05_detail.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C04_shell_E15_detail.png",
+   "file": "C-shells-3d_C04_shell_E15_detail.png",
+   "size": 801346,
+   "sha256": "7461139c3b2121ffb71dfd96b5ce39c2d7176588d8086fa5c9ce383f84ed01b6",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C04_shell_E15_detail.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C05_shell_E25_detail.png",
+   "file": "C-shells-3d_C05_shell_E25_detail.png",
+   "size": 1277612,
+   "sha256": "55325a33b3839bf93ba9f3ab8b33ad67a5622b838fcbf2471aef31623a1c35e3",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C05_shell_E25_detail.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C06_shell_E35_detail.png",
+   "file": "C-shells-3d_C06_shell_E35_detail.png",
+   "size": 1427254,
+   "sha256": "84751a868c24bcf59533e64230643d5ae17aab1fbeb24c9578b59a13c0350a98",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C06_shell_E35_detail.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C07_strobe_E25_16_starts.png",
+   "file": "C-shells-3d_C07_strobe_E25_16_starts.png",
+   "size": 417277,
+   "sha256": "cf465f60b888d1c403ad37d8f1b0c2fcb8331bcc84672317983d391a8e0969a4",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C07_strobe_E25_16_starts.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C08_strobe_E25_one_by_one.png",
+   "file": "C-shells-3d_C08_strobe_E25_one_by_one.png",
+   "size": 501186,
+   "sha256": "4beecb58414e19e87db580d53843d6c5ed13930e5cf7ae634af7c6ce4a2fd766",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C08_strobe_E25_one_by_one.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C09_strobe_E25_whole_plane.png",
+   "file": "C-shells-3d_C09_strobe_E25_whole_plane.png",
+   "size": 847196,
+   "sha256": "46e7e362add3411bfb8f3d6eb1a72c9f0524a3f01d9af367627df0ea257bb2df",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C09_strobe_E25_whole_plane.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C10_strobe_plane_inside_shell_E25.png",
+   "file": "C-shells-3d_C10_strobe_plane_inside_shell_E25.png",
+   "size": 603650,
+   "sha256": "c07842c3805e33e4044407567b3a6d9e69afb653ad1d4e5a531de974bcaebf02",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C10_strobe_plane_inside_shell_E25.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C11_energy_drift.png",
+   "file": "C-shells-3d_C11_energy_drift.png",
+   "size": 555980,
+   "sha256": "e38854954125080857f6882c9967eb185a0dd7dc8dd0819e4fde87aabf6fb04a",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C11_energy_drift.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C12_thickness_vs_parting_time.png",
+   "file": "C-shells-3d_C12_thickness_vs_parting_time.png",
+   "size": 236711,
+   "sha256": "58b2308fb2b581847a31d84a175dce91b283a6593c784f7f90d62b41b59e0e85",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C12_thickness_vs_parting_time.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C13_strobe_panel_motions_3000s.png",
+   "file": "C-shells-3d_C13_strobe_panel_motions_3000s.png",
+   "size": 528704,
+   "sha256": "b0c4de3a217da68d424b3e003b419c7bc1d1bea36e18601118a26af33d20a3cb",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C13_strobe_panel_motions_3000s.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C14_angles_in_time.png",
+   "file": "C-shells-3d_C14_angles_in_time.png",
+   "size": 668149,
+   "sha256": "6c787a8fd865aa5d8967d14507a4be3cf56e7e7eaa7367ad508edf90eebe4560",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C14_angles_in_time.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C15_island_on_kick_line_E25.png",
+   "file": "C-shells-3d_C15_island_on_kick_line_E25.png",
+   "size": 511929,
+   "sha256": "3771dbecb78dfe9cac5796befa7c1231be85eb25f9cbd6f2ad2519af1d9438be",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C15_island_on_kick_line_E25.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C16_all_kicks_E25_by_angle.png",
+   "file": "C-shells-3d_C16_all_kicks_E25_by_angle.png",
+   "size": 220864,
+   "sha256": "39df2d236a87e5a6a3e3bb210f49ac8820331868d5c512bdf55f3165b7da1952",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/C-shells-3d_C16_all_kicks_E25_by_angle.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D10_energy_and_first_flip_time.png",
+   "file": "D-itinerary_D10_energy_and_first_flip_time.png",
+   "size": 201847,
+   "sha256": "acd41fa59fd7056ca5bea7d954fe61b25196ab562383c3acaf82d150e9ef6a36",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D10_energy_and_first_flip_time.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D11_reversal_by_energy.png",
+   "file": "D-itinerary_D11_reversal_by_energy.png",
+   "size": 243479,
+   "sha256": "293fbe12440dde865d8a25368294d8013b154741ee00c9061c5d87d59e5deb95",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D11_reversal_by_energy.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D12_itinerary_type_map.png",
+   "file": "D-itinerary_D12_itinerary_type_map.png",
+   "size": 517398,
+   "sha256": "a0735411cdd4f8368a48525587579a2b972e47f10a8a2c1e6ec3678587340792",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D12_itinerary_type_map.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D1_first_flip_map.png",
+   "file": "D-itinerary_D1_first_flip_map.png",
+   "size": 527139,
+   "sha256": "8ee91451fa482b5176ff666edfcbb9bd7cf97e872a00f874be4c7284369f880e",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D1_first_flip_map.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D1b_first_flip_zoom.png",
+   "file": "D-itinerary_D1b_first_flip_zoom.png",
+   "size": 447730,
+   "sha256": "e98e9c59c59854a23f78084fdcec6e7dac3e61eb9e8c0616c0aa0268e839bd10",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D1b_first_flip_zoom.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D2_flip_count_map.png",
+   "file": "D-itinerary_D2_flip_count_map.png",
+   "size": 510799,
+   "sha256": "59ba82baec30fa9f8bc9d91c62b0adaf92c212b8021e4d31f6b9296a4618afa8",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D2_flip_count_map.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D3_tstar_by_itinerary.png",
+   "file": "D-itinerary_D3_tstar_by_itinerary.png",
+   "size": 304455,
+   "sha256": "a708b865a59463dc0a1a2a1e20e1ddcbfaa1d55b3d181e9a73c7045d6d62ac6e",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D3_tstar_by_itinerary.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D4_first_flip_time_map.png",
+   "file": "D-itinerary_D4_first_flip_time_map.png",
+   "size": 489925,
+   "sha256": "98fd8aafe8f5d7da763f56ddbedcc9f7fb86bf6a297c810c98e29a856baa1f13",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D4_first_flip_time_map.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D5_parted_vs_first_flip_time.png",
+   "file": "D-itinerary_D5_parted_vs_first_flip_time.png",
+   "size": 307636,
+   "sha256": "2450605868747c033f13a3b96ff806d4058f1e79019cf467da5380ecdb6c74dd",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D5_parted_vs_first_flip_time.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D6_first_two_flips_matrix.png",
+   "file": "D-itinerary_D6_first_two_flips_matrix.png",
+   "size": 240566,
+   "sha256": "ba9273ccc225fd24ecf4836d958ef94a4242856420570fd253e6653462722b10",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D6_first_two_flips_matrix.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D7_what_predicts_parting.png",
+   "file": "D-itinerary_D7_what_predicts_parting.png",
+   "size": 306986,
+   "sha256": "888d2a237982078583ee12225886701d81637e7713d5ff298920b987e2368c48",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D7_what_predicts_parting.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D8_classes_vs_energy.png",
+   "file": "D-itinerary_D8_classes_vs_energy.png",
+   "size": 307684,
+   "sha256": "1d56901ddff0ea88b3567b7dcb0cce23cfa2684d9a4acb46fd75f6e8f221fd01",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D8_classes_vs_energy.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D9_commonest_itineraries.png",
+   "file": "D-itinerary_D9_commonest_itineraries.png",
+   "size": 230618,
+   "sha256": "59a88fed07987896e78879e364b942bbcff629cd0c836583757976cb3f9e29a1",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/D-itinerary_D9_commonest_itineraries.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E1-border2-tstar-vs-distance.png",
+   "file": "E-border-law_E1-border2-tstar-vs-distance.png",
+   "size": 453984,
+   "sha256": "119a6d9eb9587da835a63e9e93666d879347700d987a469ed768b7541e826092",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E1-border2-tstar-vs-distance.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E1-border3-tstar-vs-distance.png",
+   "file": "E-border-law_E1-border3-tstar-vs-distance.png",
+   "size": 467695,
+   "sha256": "dbca58a87f1ef99f983ab12954664c844a0712fa18192bbf6d8e26f1db65f50e",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E1-border3-tstar-vs-distance.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E2-tstar-histograms.png",
+   "file": "E-border-law_E2-tstar-histograms.png",
+   "size": 251433,
+   "sha256": "ef92af8afaba2f926d74def04ee30470272dd4c35564b9d43059766d15f44f5b",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E2-tstar-histograms.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E3-border2-black-band-crop.png",
+   "file": "E-border-law_E3-border2-black-band-crop.png",
+   "size": 885017,
+   "sha256": "914f7f53cce8a661f74d1705319e5794fb0460d3e26d833794955cc46f115059",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E3-border2-black-band-crop.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E3-border3-black-band-crop.png",
+   "file": "E-border-law_E3-border3-black-band-crop.png",
+   "size": 726881,
+   "sha256": "fd000f83a824789923c1c5dcf58e33cbab68d69b267524205989f2532377865f",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E3-border3-black-band-crop.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E4-both-windows-physical-distance.png",
+   "file": "E-border-law_E4-both-windows-physical-distance.png",
+   "size": 283892,
+   "sha256": "499324260442a2112409b8dada629244552f3e26f7f2a1bba89de57d10e05be7",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E4-both-windows-physical-distance.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E5-slope-against-watch.png",
+   "file": "E-border-law_E5-slope-against-watch.png",
+   "size": 404492,
+   "sha256": "663d5bfb693175613e0666096938b287c5d2ead21f75a14d05bafb2ef230dc5c",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E5-slope-against-watch.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E6-resolution-test.png",
+   "file": "E-border-law_E6-resolution-test.png",
+   "size": 285112,
+   "sha256": "08ab9f71bfbecc93e7a990366a9e8b24aeb370bfb89c28d7e2aa2d6ad0a43701",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/E-border-law_E6-resolution-test.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F1_chaotic_share.png",
+   "file": "F-shape-plane_F1_chaotic_share.png",
+   "size": 421741,
+   "sha256": "0308e4c16336915863aa36a43f32f1585b0e73e76aaac7b664082a19e2c342eb",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F1_chaotic_share.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F2_streak_angle.png",
+   "file": "F-shape-plane_F2_streak_angle.png",
+   "size": 497037,
+   "sha256": "885e2105b971448939be7c41c85829b4e0bd91d451771aace9283daf998e2f63",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F2_streak_angle.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F3_spin_streak_fold.png",
+   "file": "F-shape-plane_F3_spin_streak_fold.png",
+   "size": 426520,
+   "sha256": "cacf4eff3dc7c831dc90f39da2a380a0a0696dc99f7a412d6d21dd23f0250d48",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F3_spin_streak_fold.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F4_thumbnails_guides.png",
+   "file": "F-shape-plane_F4_thumbnails_guides.png",
+   "size": 936814,
+   "sha256": "682d85c3250ff6547f7df7cdbef3d79568c5a2cfbd73b914a5cabb995e28c0f9",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F4_thumbnails_guides.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F4_thumbnails_plain.png",
+   "file": "F-shape-plane_F4_thumbnails_plain.png",
+   "size": 868156,
+   "sha256": "7ea8cee8e27737bdb504984b0c93a88eaa9a8202deb3c928b8e51caacb7690a2",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F4_thumbnails_plain.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F4_thumbnails_zoom.png",
+   "file": "F-shape-plane_F4_thumbnails_zoom.png",
+   "size": 1965339,
+   "sha256": "1f009101639c04ec181661e99b901e64eb765708753b5e7b892f681833c9c8ca",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F4_thumbnails_zoom.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F5_which_knob.png",
+   "file": "F-shape-plane_F5_which_knob.png",
+   "size": 106578,
+   "sha256": "57c9d21a54cbd54fb43a855b397c5b3a0460cbd488f0b18fc5eec86ae5847847",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F5_which_knob.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F6_energy_profiles.png",
+   "file": "F-shape-plane_F6_energy_profiles.png",
+   "size": 622962,
+   "sha256": "b1e2bb76c35d905c5a8869f1fa886a504ffe000f88c92f89e0a27ad74d55914d",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plotsets/F-shape-plane_F6_energy_profiles.png"
+  }
+ ]
+}

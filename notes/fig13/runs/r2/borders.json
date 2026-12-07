@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/borders/",
+ "note": "Borders drawn and box-counted from stored t* at 958 s (notes/fig13/borders/border_from_stored.py): eye and border window 3",
+ "total_bytes": 1071712,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/borders/eye-958s.png",
+   "file": "eye-958s.png",
+   "size": 497790,
+   "sha256": "0c9ca2bb393b6a5710afd637a910768821474249a2a2143b3a88da57c1fc942e",
+   "url": "/r2/data/fig13/fractal-time/runs/borders/eye-958s.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/borders/border3-958s.png",
+   "file": "border3-958s.png",
+   "size": 573922,
+   "sha256": "925e7d891742b4fd7462324d5ced9e594da1aa6c4567d109e3b68988c375012f",
+   "url": "/r2/data/fig13/fractal-time/runs/borders/border3-958s.png"
+  }
+ ]
+}

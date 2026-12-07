@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The strobe</title>
+<!-- Explainer film (skill explainer-film, from its template; motion after film-motion-and-layout and how-to-video-animation: slow in
+     and out, arcs, one thing staged at a time, a soft ring on what is named). 1080 x 1920, 60 frames a second.
+     Fig. 13: what a Poincare section ("leaf") is, from the four dials of the double pendulum, and where the kick map sits in it.
+     Every motion shown is integrated here (RK4, the maps' step, 64-bit). The strobe dots are the moments the upper rod passes straight
+     down with omega1 < 0, the branch of the stored leaf (Kaggle run s1, E = 91.06 J). The leaf and eye pictures come from
+     tools/fig13/film_strobe_data.py (ASSETS, default strobe/ beside this page). FILM.checks() proves the numbers. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#0d0809; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+#credit { position:absolute; left:42px; top:1866px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:18px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">The strobe</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+  <div id="credit">Phyein Usul · Fig. 13 · the section after Poincaré · momentum map after 2swap</div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const ASSETS = Q.get('assets') || 'strobe/';
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#ffb07a', DARK = '#0d0809', BLUE = '#8ce6ff', GOLD = '#ffd27a';
+const FPS = 60, W = 1024;
+
+// ====================================================================== the scenes
+const SC = [
+    ['dials', 9.5, '1 · FOUR DIALS', 'Four numbers tell its future', 'Two angles say where the rods are, two momenta how fast they turn. Read all four and the rest of the motion is fixed.'],
+    ['energy', 8.5, '2 · ENERGY LOCKS ONE', 'Only three dials are free', 'No friction, so the energy never changes. Read three dials and the fourth is forced.'],
+    ['tangle', 8, '3 · TOO MUCH TO WATCH', 'Watched all the time: a tangle', 'Plot the lower rod’s angle and momentum at every instant and you get a scribble.'],
+    ['strobe', 14, '4 · THE STROBE', 'Flash only at one moment', 'Each time the upper rod swings through straight down, to the left, note the lower rod’s angle and momentum. One flash, one dot.'],
+    ['loop', 10, '5 · A CALM MOTION', 'Its dots fall on a loop', 'A calm motion returns near the same states again and again, so its dots trace closed rings.'],
+    ['spray', 10, '6 · A RESTLESS MOTION', 'Its dots spray everywhere', 'A chaotic motion of the same energy never repeats, so its dots scatter over a whole region.'],
+    ['many', 11, '7 · MANY MOTIONS', 'Islands in a sea', 'Twenty-four motions, all at 91 J. Calm ones draw nested rings, the islands; restless ones fill the sea around them.'],
+    ['leaf', 11, '8 · EVERY POINT A START', 'The leaf', 'Every point of this sheet is a full state of 91 J. Start a pendulum and its twin there; colour the point by when they part.'],
+    ['centre', 10, '9 · WHERE KICKS LIVE', 'Kicks lie on the middle line', 'A kick starts with both rods straight down: a flash moment, lower angle zero. That is the vertical middle line.'],
+    ['match', 12, '10 · OUR MAP', 'One ellipse, one line', 'The kicks of 91 J form an ellipse on our map. Carried to the leaf, they land on its middle line with the same colours.'],
+    ['book', 14, '11 · A BOOK OF LEAVES', 'One page for every energy', 'Each energy has its own leaf. Stacked, they make a book; our kick map cuts through the middle line of every page.'],
+    ['end', 9, '12 · WHAT WE SAW', 'Our map is one cut', 'Where a band of our map stops dead, an island leaves the middle line. On its page the island goes on.'],
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+const inScene = (name, f) => f >= ST[name][0] && f < ST[name][1];
+const before = (name, f) => f < ST[name][0];
+
+// ====================================================================== the machine (kaggle_fractal_deep.py's constants and order)
+const A = 1.3333333333333333, B = 0.3333333333333333, C = 0.5, U1 = 14.700000000000001, U2 = 4.9, H = (0.05 / 120) * 2, DTH = 1e-4, THR2 = 0.1 ** 2;
+function deriv(a, b, p, q, o) { const d = a - b, c = Math.cos(d), sn = Math.sin(d), det = A * B - C * C * c * c; const w1 = (B * p - C * c * q) / det, w2 = (A * q - C * c * p) / det, e = C * w1 * w2 * sn; o[0] = w1; o[1] = w2; o[2] = -e - U1 * Math.sin(a); o[3] = e - U2 * Math.sin(b); }
+const K1 = new Float64Array(4), K2 = new Float64Array(4), K3 = new Float64Array(4), K4 = new Float64Array(4);
+function rk4(s, o) { const h = H; deriv(s[o], s[o + 1], s[o + 2], s[o + 3], K1);
+    deriv(s[o] + .5 * h * K1[0], s[o + 1] + .5 * h * K1[1], s[o + 2] + .5 * h * K1[2], s[o + 3] + .5 * h * K1[3], K2);
+    deriv(s[o] + .5 * h * K2[0], s[o + 1] + .5 * h * K2[1], s[o + 2] + .5 * h * K2[2], s[o + 3] + .5 * h * K2[3], K3);
+    deriv(s[o] + h * K3[0], s[o + 1] + h * K3[1], s[o + 2] + h * K3[2], s[o + 3] + h * K3[3], K4);
+    for (let c = 0; c < 4; c++) s[o + c] = s[o + c] + h / 6 * (K1[c] + 2 * K2[c] + 2 * K3[c] + K4[c]); }
+function energy(a, b, p, q) { const c = Math.cos(a - b), det = A * B - C * C * c * c; return (B * p * p - 2 * C * c * p * q + A * q * q) / (2 * det) + U1 * (1 - Math.cos(a)) + U2 * (1 - Math.cos(b)); }
+function p1On(E, t2, p2) {                               // the leaf's p1: upper rod straight down, energy E, omega1 < 0 (leaf.md, section 2)
+    const c = Math.cos(t2), det = A * B - C * C * c * c, K = E - U2 * (1 - c), D = (C * c * p2) ** 2 - B * (A * p2 * p2 - 2 * det * K);
+    return D < 0 ? NaN : (C * c * p2 - Math.sqrt(D)) / B;
+}
+const p2Max = (E, t2) => Math.sqrt(Math.max(0, 2 * B * (E - U2 * (1 - Math.cos(t2)))));   // edge of the leaf: D = 0
+const wrap = x => x - 2 * Math.PI * Math.floor((x + Math.PI) / (2 * Math.PI));
+// One motion: states stored 240 times a second for `show` s, strobe dots for `run` s (wrapped theta2, p2, time), optional twin.
+function motion(a, b, p, q, show, run, twin) {
+    const s = new Float64Array([a, b, p, q, a + DTH, b, p, q]), every = 5, n = Math.ceil(show * 240) + 2, st = new Float64Array(4 * n), dots = [];
+    st.set(s.subarray(0, 4), 0); let step = -1; const e0 = energy(a, b, p, q); let pa = s[0], pb = s[1], pq = s[3], drift = 0;
+    const nrun = Math.ceil(run / H), ntw = twin || 0;
+    for (let k = 1; k <= Math.max(nrun, ntw); k++) {
+        rk4(s, 0); if (k <= ntw && step < 0) { rk4(s, 4); if ((s[0] - s[4]) ** 2 + (s[1] - s[5]) ** 2 + (s[2] - s[6]) ** 2 + (s[3] - s[7]) ** 2 >= THR2) step = k; }
+        if (k % every === 0 && k / every < n) st.set(s.subarray(0, 4), 4 * (k / every));
+        if (k <= nrun) {
+            const w0 = wrap(pa), w1 = wrap(s[0]);
+            if (w0 > 0 && w1 <= 0 && w0 - w1 < 1) { const f = w0 / (w0 - w1); dots.push(wrap(pb + f * (s[1] - pb)), pq + f * (s[3] - pq), (k - 1 + f) * H); }
+            pa = s[0]; pb = s[1]; pq = s[3];
+        }
+        if (k % 20000 === 0) drift = Math.max(drift, Math.abs(energy(s[0], s[1], s[2], s[3]) - e0));
+    }
+    drift = Math.max(drift, Math.abs(energy(s[0], s[1], s[2], s[3]) - e0));
+    return { st, n, dots: Float64Array.from(dots), step, drift, e0 };
+}
+const TMP = new Float64Array(4);
+function stateAt(M, t) { const x = clamp(t * 240, 0, M.n - 1.0001), i = Math.floor(x), f = x - i; for (let c = 0; c < 4; c++) TMP[c] = M.st[4 * i + c] * (1 - f) + M.st[4 * (i + 1) + c] * f; return TMP; }
+const nDots = (M, t) => { let lo = 0, hi = M.dots.length / 3; while (lo < hi) { const m = (lo + hi) >> 1; if (M.dots[3 * m + 2] <= t) lo = m + 1; else hi = m; } return lo; };
+
+// ====================================================================== geometry of the frame
+let D = null, LEAF = null, EYE = null, EYEPX = null, SIM = {};
+const SX0 = 52, SX1 = 992, SY0 = 488, SY1 = 1000;          // the flat sheet: theta2 -pi..pi across, p2 +7.795..-7.795 down
+// A page is drawn through (X0, sx, kx, Yb, ky): screen x = X0 + sx theta2 + kx p2, y = Yb - ky p2.
+const FLAT = () => ({ X0: (SX0 + SX1) / 2, sx: (SX1 - SX0) / (2 * Math.PI), kx: 0, Yb: (SY0 + SY1) / 2, ky: (SY1 - SY0) / 15.59 });
+const BOOKE = [20, 50, 91.06026670154392, 150];
+function pageMap(E, u) {                                   // u = 0 flat (only the 91 J page), u = 1 the book
+    const f = FLAT(), yb = 900 - (E - 20) / (150 - 20) * 640;
+    return { X0: lerp(f.X0, 500, u), sx: lerp(f.sx, 118, u), kx: lerp(0, 26, u), Yb: lerp(f.Yb, yb, u), ky: lerp(f.ky, 8.5, u) };
+}
+const onPage = (P, t2, p2) => [P.X0 + P.sx * t2 + P.kx * p2, P.Yb - P.ky * p2];
+function pageImage(g, img, P, alpha) {                     // the leaf picture (1920 x 1080 over theta2 -pi..pi, p2 7.795..-7.795) through a page map
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.imageSmoothingEnabled = true;
+    const a = P.sx * 2 * Math.PI / 1920, c = -P.kx * 15.59 / 1080, e = P.X0 - P.sx * Math.PI + P.kx * 7.795, d = P.ky * 15.59 / 1080, ff = P.Yb - P.ky * 7.795;
+    g.setTransform(a, 0, c, d, e, ff); g.drawImage(img, 0, 0); g.restore();
+}
+function pageOutline(g, E, P, alpha, col) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.strokeStyle = col || 'rgba(245,241,234,.55)'; g.lineWidth = 1.5; g.beginPath();
+    for (let i = 0; i <= 120; i++) { const t = -Math.PI + 2 * Math.PI * i / 120, q = onPage(P, t, p2Max(E, t)); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
+    for (let i = 120; i >= 0; i--) { const t = -Math.PI + 2 * Math.PI * i / 120, q = onPage(P, t, -p2Max(E, t)); g.lineTo(q[0], q[1]); }
+    g.closePath(); g.stroke(); g.restore();
+}
+function dotsOn(g, M, P, t, col, r, alpha, from) {
+    if (alpha <= 0.01 || !M) return; const n = nDots(M, t); g.save(); g.globalAlpha = alpha; g.fillStyle = col;
+    for (let i = from || 0; i < n; i++) { const q = onPage(P, M.dots[3 * i], M.dots[3 * i + 1]); g.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r); }
+    g.restore();
+}
+function label(g, txt, x, y, col, size, align, alpha) {
+    if (alpha !== undefined && alpha <= 0.01) return; size = size || 24; g.save(); if (alpha !== undefined) g.globalAlpha = alpha;
+    g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 10, W - w - 10); y = clamp(y, size + 6, W - 12);
+    g.fillStyle = 'rgba(13,8,9,.82)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y); g.restore();
+}
+function ring(g, x, y, t, r0) { if (t <= 0 || t >= 1) return; g.save(); g.globalAlpha = 0.75 * (1 - t); g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.arc(x, y, (r0 || 10) + 40 * ease(t), 0, 7); g.stroke(); g.restore(); }
+
+// the pendulum, its pivot and scale
+const PEN = { x: 245, y: 222, s: 100 };
+function pendulum(g, a, b, alpha, col, w, lift) {
+    if (alpha <= 0.01) return; const x1 = PEN.x + PEN.s * Math.sin(a), y1 = PEN.y + PEN.s * Math.cos(a), x2 = x1 + PEN.s * Math.sin(b), y2 = y1 + PEN.s * Math.cos(b);
+    g.save(); g.globalAlpha = alpha; g.lineCap = 'round'; g.strokeStyle = col || INK; g.lineWidth = w || 11;
+    g.beginPath(); g.moveTo(PEN.x, PEN.y); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = lift || col || INK; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    g.beginPath(); g.arc(x1, y1, 8, 0, 7); g.fillStyle = DARK; g.fill(); g.lineWidth = 2.5; g.strokeStyle = col || INK; g.stroke();
+    g.beginPath(); g.arc(PEN.x, PEN.y, 7, 0, 7); g.fillStyle = MUTED; g.fill(); g.restore();
+}
+function dial(g, cx, cy, name, val, lo, hi, unit, alpha, locked) {
+    if (alpha <= 0.01) return; const r = 74, a0 = -Math.PI * 1.25, a1 = Math.PI * 0.25, u = clamp((val - lo) / (hi - lo), 0, 1), an = a0 + (a1 - a0) * u;
+    g.save(); g.globalAlpha = alpha; g.lineWidth = 3; g.strokeStyle = 'rgba(245,241,234,.35)'; g.beginPath(); g.arc(cx, cy, r, a0, a1); g.stroke();
+    for (let i = 0; i <= 8; i++) { const t = a0 + (a1 - a0) * i / 8; g.beginPath(); g.moveTo(cx + (r - 8) * Math.cos(t), cy + (r - 8) * Math.sin(t)); g.lineTo(cx + r * Math.cos(t), cy + r * Math.sin(t)); g.stroke(); }
+    g.strokeStyle = locked ? GOLD : ACC; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + (r - 14) * Math.cos(an), cy + (r - 14) * Math.sin(an)); g.stroke();
+    g.beginPath(); g.arc(cx, cy, 6, 0, 7); g.fillStyle = INK; g.fill();
+    g.font = '22px "IBM Plex Mono", monospace'; g.fillStyle = INK; g.textAlign = 'center'; g.fillText(name, cx, cy + 46); g.fillStyle = locked ? GOLD : INK2; g.fillText(`${val >= 0 ? ' ' : '−'}${Math.abs(val).toFixed(2)} ${unit}`, cx, cy + 72);
+    if (locked) { g.font = '19px "IBM Plex Mono", monospace'; g.fillText('forced by energy', cx, cy - r - 8); } g.restore();
+}
+function axes(g, alpha) {                                   // the flat sheet's frame, ticks and names
+    if (alpha <= 0.01) return; const P = FLAT(); g.save(); g.globalAlpha = alpha; g.strokeStyle = 'rgba(245,241,234,.3)'; g.lineWidth = 1; g.strokeRect(SX0 + .5, SY0 + .5, SX1 - SX0, SY1 - SY0);
+    g.font = '19px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'center';
+    for (const [t, s] of [[-Math.PI, '−π'], [-Math.PI / 2, '−π/2'], [0, '0'], [Math.PI / 2, 'π/2'], [Math.PI, 'π']]) { const x = onPage(P, t, 0)[0]; g.fillRect(x, SY1, 1, 6); g.fillText(s, x, SY1 + 22); }
+    g.textAlign = 'right'; for (const v of [-6, -3, 0, 3, 6]) { const y = onPage(P, 0, v)[1]; g.fillRect(SX0 - 6, y, 6, 1); g.fillText(String(v), SX0 - 9, y + 6); }
+    g.restore(); label(g, 'lower rod angle θ₂ (rad) at the flash →', SX1 - 4, SY0 - 10, INK2, 20, 'right', alpha); label(g, '↑ lower rod momentum p₂', SX0 + 4, SY0 - 10, INK2, 20, 'left', alpha);
+}
+function eyeMap() { return { x: 152, y: 14, w: 720, h: 405 }; }   // the kick map in the top half (scene 10)
+const eyeXY = (p1, p2) => { const m = eyeMap(); return [m.x + (p1 + 14.4) / 28.8 * m.w, m.y + (8.1 - p2) / 16.2 * m.h]; };
+
+// ====================================================================== time inside the motions
+const T_REAL = () => SC[0][1] + SC[1][1] + SC[2][1];           // seconds of the calm motion shown in real time before the strobe
+function calmTime(f) {
+    if (f < ST.strobe[0]) return (f - ST.dials[0]) / FPS;
+    if (f < ST.loop[0]) return T_REAL() + 0.75 * sec('strobe', f);
+    const t0 = T_REAL() + 0.75 * SC[3][1], u = ramp('loop', f, 0.4, 8); return t0 + (D_RUN - t0) * (Math.exp(4 * u) - 1) / (Math.exp(4) - 1);
+}
+function wildTime(f) { if (f < ST.spray[0]) return 0; const t = sec('spray', f); if (t < 2.4) return t; const u = ramp('spray', f, 2.4, 6.8); return 2.4 + (D_RUN - 2.4) * (Math.exp(4 * u) - 1) / (Math.exp(4) - 1); }
+const N0 = () => nDots(SIM.calm, T_REAL());      // the strobe is switched on at the start of scene 4: earlier crossings are not flashes
+const D_RUN = 600, MANY_RUN = 300, BOOK_RUN = 200;
+const manyTime = f => f < ST.many[0] ? 0 : MANY_RUN * (Math.exp(4 * ramp('many', f, 0.8, 7.5)) - 1) / (Math.exp(4) - 1);
+
+// ====================================================================== one frame
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    const bookU = ramp('book', f, 1.0, 5.5) * (1 - ramp('end', f, 0.4, 3.5)), P91 = pageMap(D.E, bookU), topA = 1 - ramp('match', f, 0.1, 1.2) * (1 - ramp('book', f, 0, 0.1) * 0);
+    // ---- the top: pendulum and its four dials (scenes 1 to 9), the kick map (scene 10)
+    const showTop = f < ST.match[0], tc = calmTime(f), tw = wildTime(f);
+    let a = 0, b = 0, p = D.calm[2], q = D.calm[3], who = 'calm', pa = 1;
+    if (f < ST.spray[0]) { const s = stateAt(SIM.calm, tc); a = s[0]; b = s[1]; p = s[2]; q = s[3]; pa = f >= ST.loop[0] ? 1 - ramp('loop', f, 1.5, 1.5) : 1; }
+    else if (f < ST.many[0]) { const s = stateAt(SIM.wild, tw); a = s[0]; b = s[1]; p = s[2]; q = s[3]; who = 'wild'; pa = ramp('spray', f, 0.1, 0.8) * (1 - ramp('spray', f, 2.2, 1.5)); }
+    else if (f < ST.centre[0]) pa = 0;
+    else { a = 0; b = 0; pa = ramp('centre', f, 1.2, 1.0) * (1 - ramp('match', f, 0, 0.8)); }
+    if (showTop) {
+        const dA = ramp('dials', f, 0.4, 1.4) * (1 - ramp('loop', f, 1.5, 1.5));
+        pendulum(g, a, b, pa, INK, 11);
+        // the strobe lamp: a glow and a frozen ghost at each flash (scenes 4 to 6)
+        if (f >= ST.strobe[0] && f < ST.many[0]) {
+            const M = who === 'calm' ? SIM.calm : SIM.wild, t = who === 'calm' ? tc : tw, n = nDots(M, t);
+            if (n > (who === 'calm' ? N0() : 0)) { const tf = M.dots[3 * (n - 1) + 2], age = (t - tf) / (who === 'calm' && f < ST.loop[0] ? 0.75 : 1);
+                if (age < 0.7 && pa > 0.05) { const s = stateAt(M, tf); g.save(); g.globalAlpha = 0.35 * (1 - age / 0.7) * pa; g.fillStyle = '#fff6d8'; g.beginPath(); g.arc(PEN.x, PEN.y + PEN.s, 150, 0, 7); g.fill(); g.restore(); pendulum(g, s[0], s[1], 0.85 * (1 - age / 0.7) * pa, GOLD, 13); } }
+        }
+        if (inScene('dials', f) || inScene('energy', f) || inScene('tangle', f) || inScene('strobe', f) || inScene('loop', f)) {
+            const lock = ramp('energy', f, 1.2, 1.2);
+            dial(g, 600, 112, 'upper angle θ₁', wrap(a), -Math.PI, Math.PI, 'rad', dA * ramp('dials', f, 0.4, 1), false);
+            dial(g, 860, 112, 'lower angle θ₂', wrap(b), -Math.PI, Math.PI, 'rad', dA * ramp('dials', f, 1.2, 1), false);
+            dial(g, 600, 322, 'upper momentum p₁', p, -22, 22, '', dA * ramp('dials', f, 2.0, 1), lock > 0.5);
+            dial(g, 860, 322, 'lower momentum p₂', q, -12, 12, '', dA * ramp('dials', f, 2.8, 1), false);
+            if (lock > 0.01) { g.save(); g.globalAlpha = lock * dA; g.strokeStyle = GOLD; g.lineWidth = 2; g.setLineDash([6, 6]); g.strokeRect(518, 226, 164, 200); g.restore(); }
+        }
+        // the moment the strobe waits for: upper rod straight down, marked
+        if (inScene('strobe', f)) { const k = ramp('strobe', f, 0.3, 1.0) * (1 - ramp('strobe', f, 6, 1)); g.save(); g.globalAlpha = 0.8 * k; g.strokeStyle = GOLD; g.setLineDash([5, 7]); g.lineWidth = 2; g.beginPath(); g.moveTo(PEN.x, PEN.y); g.lineTo(PEN.x, PEN.y + PEN.s + 40); g.stroke(); g.restore(); label(g, 'flash: upper rod straight down', 16, PEN.y + PEN.s + 122, GOLD, 21, 'left', k); }
+        if (inScene('centre', f)) {                                              // a kick: both rods straight, two arrows
+            const k = ramp('centre', f, 1.6, 0.8) * (1 - ramp('match', f, 0, 0.6)); label(g, 'both rods straight down', PEN.x + 40, PEN.y + 120, INK, 22, 'left', k);
+            g.save(); g.globalAlpha = k; g.strokeStyle = ACC; g.fillStyle = ACC; g.lineWidth = 5; for (const y of [PEN.y + 50, PEN.y + 150]) { g.beginPath(); g.moveTo(PEN.x - 110, y); g.lineTo(PEN.x - 26, y); g.stroke(); g.beginPath(); g.moveTo(PEN.x - 14, y); g.lineTo(PEN.x - 32, y - 10); g.lineTo(PEN.x - 32, y + 10); g.fill(); } g.restore();
+        }
+    }
+    // the kick map with the ellipse of 91 J (scene 10)
+    const eA = ramp('match', f, 0.6, 1.4) * (1 - ramp('book', f, 0, 1.0));
+    if (eA > 0.01) {
+        const m = eyeMap(); g.save(); g.globalAlpha = eA; g.drawImage(EYE, m.x, m.y, m.w, m.h); g.restore();
+        label(g, 'our kick map: spins p₁ across, p₂ up', m.x + 6, m.y + 28, INK2, 20, 'left', eA);
+        const k = ramp('match', f, 2.0, 1.2); g.save(); g.globalAlpha = eA * k; g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); ELL.forEach((e, i) => { const s = eyeXY(e.p1, e.p2); i ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1]); }); g.stroke(); g.restore();
+        label(g, 'all kicks of 91 J', eyeXY(ELL[0].p1, ELL[0].p2)[0] + 20, eyeXY(ELL[0].p1, ELL[0].p2)[1] - 14, INK, 20, 'left', eA * k * (1 - ramp('match', f, 4.0, 0.6)));
+    }
+    // ---- the sheet
+    const sheetA = ramp('tangle', f, 0.2, 1.2);
+    if (f < ST.book[0] || bookU < 1) axes(g, sheetA * (1 - bookU));
+    if (sheetA > 0.01) pageOutline(g, D.E, P91, sheetA * 0.8, 'rgba(245,241,234,.5)');
+    if (inScene('tangle', f)) {                                                // the continuous scribble of (theta2, p2)
+        const t1 = calmTime(f), k = ramp('tangle', f, 0.8, 1.2); g.save(); g.globalAlpha = 0.55 * k; g.strokeStyle = INK2; g.lineWidth = 1.2; g.beginPath();
+        let prev = null; for (let t = Math.max(0, t1 - 12); t <= t1; t += 1 / 120) { const s = stateAt(SIM.calm, t), xy = onPage(P91, wrap(s[1]), s[3]); if (prev && Math.abs(xy[0] - prev[0]) < 400) g.lineTo(xy[0], xy[1]); else g.moveTo(xy[0], xy[1]); prev = xy; } g.stroke(); g.restore();
+    }
+    const leafA = ramp('leaf', f, 0.6, 2.4);
+    pageImage(g, LEAF, P91, leafA);
+    const dotsA = 1 - ramp('leaf', f, 2.6, 2.0);
+    if (f >= ST.strobe[0] && dotsA > 0.01) {
+        const tCalm = f >= ST.spray[0] ? D_RUN : tc, early = f < ST.loop[0];
+        dotsOn(g, SIM.calm, P91, tCalm, GOLD, early ? 4 : 1.6, dotsA * (f >= ST.many[0] ? 0.55 : 1), N0());
+        if (early) { const n = nDots(SIM.calm, tc); for (let i = N0(); i < n; i++) { const q2 = onPage(P91, SIM.calm.dots[3 * i], SIM.calm.dots[3 * i + 1]), age = (tc - SIM.calm.dots[3 * i + 2]) / 0.75; ring(g, q2[0], q2[1], age / 1.2); } }
+        if (f >= ST.spray[0]) dotsOn(g, SIM.wild, P91, f >= ST.many[0] ? D_RUN : tw, BLUE, 1.6, dotsA * (f >= ST.many[0] ? 0.55 : 1));
+        if (f >= ST.many[0]) { const tm = manyTime(f); SIM.many.forEach(M => dotsOn(g, M, P91, tm, INK, 1.2, dotsA * 0.85)); }
+    }
+    if (inScene('strobe', f) && sec('strobe', f) < 6.5) { const n = nDots(SIM.calm, tc); if (n > N0()) { const q2 = onPage(P91, SIM.calm.dots[3 * N0()], SIM.calm.dots[3 * N0() + 1]); label(g, 'first flash: one dot', q2[0] + 16, q2[1] - 14, GOLD, 21, 'left', ramp('strobe', f, 2.0, 0.6) * (1 - ramp('strobe', f, 5.6, 0.6))); } }
+    // ---- the middle line (scenes 9 to 12)
+    const cA = ramp('centre', f, 0.4, 1.2);
+    if (cA > 0.01) {
+        const pulse = 0.65 + 0.35 * Math.sin(sec('centre', f) * 3);
+        if (bookU < 0.999) { const a0 = onPage(P91, 0, p2Max(D.E, 0)), a1 = onPage(P91, 0, -p2Max(D.E, 0)); g.save(); g.globalAlpha = cA * (inScene('centre', f) ? pulse : 0.9) * (1 - bookU); g.strokeStyle = INK; g.lineWidth = 3; g.setLineDash([10, 6]); g.beginPath(); g.moveTo(a0[0], a0[1]); g.lineTo(a1[0], a1[1]); g.stroke(); g.restore(); }
+        label(g, 'θ₂ = 0: the kicks of 91 J', onPage(P91, 0, 0)[0] + 18, onPage(P91, 0, 4.6)[1], INK, 21, 'left', cA * (1 - ramp('match', f, 4.2, 0.6)) * (1 - bookU));
+    }
+    // ---- the kicks fly from the ellipse to the middle line (scene 10)
+    if (inScene('match', f)) {
+        for (let i = 0; i < ELL.length; i += 3) {
+            const e = ELL[i], u = ramp('match', f, 3.6 + 2.2 * i / ELL.length, 2.2); if (u <= 0) continue;
+            const s0 = eyeXY(e.p1, e.p2), s1 = onPage(P91, 0, e.p2), bulge = Math.sin(Math.PI * u) * 90, x = lerp(s0[0], s1[0], u) + bulge, y = lerp(s0[1], s1[1], u);
+            g.save(); g.fillStyle = `rgb(${e.rgb})`; g.strokeStyle = INK; g.lineWidth = 1.2; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.stroke(); g.restore();
+        }
+    }
+    // ---- the book (scene 11): pages of other energies, their strobe dots, and the plane through the middle lines
+    if (bookU > 0.001) {
+        const order = BOOKE.map((E, i) => i).sort((i, j) => BOOKE[i] - BOOKE[j]);
+        for (const i of order) {
+            const E = BOOKE[i], P = pageMap(E, bookU), main = Math.abs(E - D.E) < 1e-6, pa2 = main ? 1 : bookU;
+            pageOutline(g, E, P, pa2, main ? 'rgba(245,241,234,.7)' : 'rgba(245,241,234,.45)');
+            if (!main) SIM.book[i].forEach(M => dotsOn(g, M, P, BOOK_RUN, INK2, 1.0, 0.8 * bookU));
+            const t0 = onPage(P, 0, p2Max(E, 0)), t1 = onPage(P, 0, -p2Max(E, 0)); g.save(); g.globalAlpha = pa2 * 0.95; g.strokeStyle = ACC; g.lineWidth = 3; g.beginPath(); g.moveTo(t0[0], t0[1]); g.lineTo(t1[0], t1[1]); g.stroke(); g.restore();
+            label(g, `${E.toFixed(E % 1 ? 2 : 0)} J`, onPage(P, Math.PI, 0)[0] + 14, onPage(P, Math.PI, 0)[1] + 6, INK2, 20, 'left', bookU);
+        }
+        // the plane through every middle line: our kick map's place in the book
+        const k = ramp('book', f, 6.5, 2.0) * (1 - ramp('end', f, 0.4, 2)); if (k > 0.01) {
+            const lo = pageMap(BOOKE[0], bookU), hi = pageMap(BOOKE[3], bookU), a0 = onPage(lo, 0, p2Max(BOOKE[0], 0)), a1 = onPage(lo, 0, -p2Max(BOOKE[0], 0)), b0 = onPage(hi, 0, p2Max(BOOKE[3], 0)), b1 = onPage(hi, 0, -p2Max(BOOKE[3], 0));
+            g.save(); g.globalAlpha = 0.22 * k; g.fillStyle = ACC; g.beginPath(); g.moveTo(a0[0], a0[1]); g.lineTo(a1[0], a1[1]); g.lineTo(b1[0], b1[1]); g.lineTo(b0[0], b0[1]); g.closePath(); g.fill(); g.restore();
+            label(g, 'our kick map: the middle lines of all pages', 40, 990, ACC, 22, 'left', k);
+        }
+        label(g, 'energy ↑', 40, 120, INK2, 22, 'left', bookU);
+    }
+    captions(f); readout(f, tc, tw);
+}
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+function readout(f, tc, tw) {
+    let t; const E = D.E.toFixed(2);
+    if (f < ST.energy[0]) t = `time ${tc.toFixed(2)} s`;
+    else if (f < ST.tangle[0]) { const s = stateAt(SIM.calm, tc); t = `energy ${energy(s[0], s[1], s[2], s[3]).toFixed(4)} J at ${tc.toFixed(2)} s\nfree dials: 3 of 4`; }
+    else if (f < ST.strobe[0]) t = `time ${tc.toFixed(2)} s · 4 dials → 3 free → still a tangle`;
+    else if (f < ST.spray[0]) t = `time ${tc.toFixed(1)} s · flashes ${nDots(SIM.calm, tc) - N0()}${f >= ST.loop[0] ? ' · sped up' : ''}`;
+    else if (f < ST.many[0]) t = `time ${tw.toFixed(1)} s · flashes ${nDots(SIM.wild, tw)} · sped up`;
+    else if (f < ST.leaf[0]) t = `24 motions × ${MANY_RUN} s · energy ${E} J each`;
+    else if (f < ST.centre[0]) t = `${D.leaf.states.toLocaleString('en')} starts · watched ${D.leaf.watch_s.toFixed(0)} s\nnever parted: ${(100 * D.leaf.never).toFixed(1)} % (black)`;
+    else if (f < ST.match[0]) t = `kick: θ₁ = 0, θ₂ = 0 → the line θ₂ = 0`;
+    else if (f < ST.book[0]) t = `kicks of ${E} J compared: ${D.line_vs_map.kicks.toLocaleString('en')}\nsame verdict on the line and the map: ${(100 * D.line_vs_map.same_verdict_col_left).toFixed(1)} %`;
+    else if (f < ST.end[0]) t = `pages: ${BOOKE.map(e => e.toFixed(e % 1 ? 2 : 0)).join(', ')} J (strobe dots; 91.06 J coloured)`;
+    else t = `leaf at ${E} J · upper rod through the bottom, swinging left`;
+    if ($('read').textContent !== t) $('read').textContent = t;
+}
+
+// ====================================================================== the film proves its numbers
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) }), P = D.probes;
+    add('calm motion: twin together for the stored 319 s, as the leaf says', SIM.calm.step < 0 && P.calm.step < 0, `here ${SIM.calm.step}, stored ${P.calm.step}`);
+    add('restless motion: parting step here = stored leaf pixel', SIM.wild.step === P.wild.step, `here ${SIM.wild.step}, stored ${P.wild.step} (${(P.wild.step * H).toFixed(3)} s)`);
+    add('calm start on the 91.06 J energy', Math.abs(SIM.calm.e0 - D.E) < 1e-9, (SIM.calm.e0 - D.E).toExponential(1));
+    add('restless start on the 91.06 J energy', Math.abs(SIM.wild.e0 - D.E) < 1e-9, (SIM.wild.e0 - D.E).toExponential(1));
+    add('energy kept over 600 s, relative to 91 J (calm, restless): below 1e-5, the step of the stored runs', SIM.calm.drift / D.E < 1e-5 && SIM.wild.drift / D.E < 1e-5, `${SIM.calm.drift.toExponential(1)}, ${SIM.wild.drift.toExponential(1)} J`);
+    const inside = M => { for (let i = 0; i < M.dots.length; i += 3) if (Math.abs(M.dots[i + 1]) > p2Max(D.E, M.dots[i]) + 1e-6) return false; return true; };
+    add('every 91 J strobe dot lies inside the leaf', inside(SIM.calm) && inside(SIM.wild) && SIM.many.every(inside), 'checked against p₂² ≤ 2B(E − U₂(1 − cos θ₂))');
+    const area = M => { const s = new Set(); for (let i = 0; i < M.dots.length; i += 3) s.add(Math.floor((M.dots[i] + Math.PI) * 6) + ',' + Math.floor((M.dots[i + 1] + 8) * 3)); return s.size; };
+    add('restless dots cover more of the sheet than calm dots', area(SIM.wild) > 3 * area(SIM.calm), `${area(SIM.wild)} cells against ${area(SIM.calm)}`);
+    add('pictures read back identical when written', D.proof.leaf_readback && D.proof.eye_readback, 'leaf, eye');
+    SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5 && words <= 28, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    return out;
+}
+
+// ====================================================================== start-up
+let ELL = [];
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    D = await (await fetch(ASSETS + 'data.json')).json();
+    const load = async n => { const im = new Image(); im.src = ASSETS + n; await im.decode(); return im; };
+    LEAF = await load(D.leaf.file); EYE = await load(D.eye.file);
+    const oc = document.createElement('canvas'); oc.width = EYE.width; oc.height = EYE.height; const ox = oc.getContext('2d'); ox.drawImage(EYE, 0, 0); EYEPX = ox.getImageData(0, 0, oc.width, oc.height).data;
+    // the 91 J kicks on the branch of this leaf (omega1 < 0) that lie inside the stored eye; their colours read from the eye picture
+    for (let i = 0; i < 720; i++) {
+        const ph = 2 * Math.PI * i / 720, X = Math.sqrt(D.E) * Math.cos(ph), Y = Math.sqrt(D.E) * Math.sin(ph), p1 = (11 * X - Math.sqrt(7) * Y) / (4 * Math.sqrt(3)), p2 = (5 * X + Math.sqrt(7) * Y) / (4 * Math.sqrt(3));
+        if (B * p1 - C * p2 >= 0 || Math.abs(p1) > 14.4 || Math.abs(p2) > 8.1) continue;
+        const u = Math.min(EYE.width - 1, Math.floor((p1 + 14.4) / 28.8 * EYE.width)), v = Math.min(EYE.height - 1, Math.floor((8.1 - p2) / 16.2 * EYE.height)), k = 4 * (v * EYE.width + u);
+        ELL.push({ p1, p2, rgb: [EYEPX[k], EYEPX[k + 1], EYEPX[k + 2]] });
+    }
+    ELL.sort((a, b) => a.p2 - b.p2);
+    const P = D.probes, cp1 = p1On(D.E, P.calm.theta2, P.calm.p2), wp1 = p1On(D.E, P.wild.theta2, P.wild.p2), showCalm = T_REAL() + 0.75 * SC[3][1] + 2;
+    SIM.calm = motion(0, P.calm.theta2, cp1, P.calm.p2, showCalm, D_RUN, P.calm.watch_steps);
+    SIM.wild = motion(0, P.wild.theta2, wp1, P.wild.p2, 8, D_RUN, P.wild.watch_steps);
+    // twenty-four motions of 91 J: starts across the leaf, theta1 = 0, omega1 < 0
+    SIM.many = []; for (const t2 of [-2.6, -1.9, -1.2, -0.5, 0.5, 1.2, 1.9, 2.6]) for (const fr of [-0.55, 0.05, 0.6]) { const p2 = fr * p2Max(D.E, t2); SIM.many.push(motion(0, t2, p1On(D.E, t2, p2), p2, 0, MANY_RUN, 0)); }
+    SIM.book = BOOKE.map(E => Math.abs(E - D.E) < 1e-6 ? [] : [-2.4, -1.2, 0.6, 1.8].flatMap(t2 => [-0.5, 0.4].map(fr => { const p2 = fr * p2Max(E, t2); return motion(0, t2, p1On(E, t2, p2), p2, 0, BOOK_RUN, 0); })));
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>

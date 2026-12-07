@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-06/films-islands/",
+ "note": "SUPERSEDED 7 Dec 2026 by films-combined.json (One pendulum, one ruler); known errors listed in notes/fig13/collection/islands-film/VERIFICATION.md (V1-V7). film 'Islands in a sea' (islands.html, 13 scenes, 199 s), render fig-13-films-islands v4 on Kaggle CPU, 26/26 checks; zoom x16 onto the calm loop; not judged by Numa",
+ "total_bytes": 16186128,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/films-islands/fig13-islands-in-a-sea.mp4",
+   "file": "fig13-islands-in-a-sea.mp4",
+   "size": 16182275,
+   "sha256": "0c5bc19f7b6a118529b0c4198e3bdadc2682d442b68802120945d088071fe0d1",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/films-islands/fig13-islands-in-a-sea.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-06/films-islands/checks.json",
+   "file": "checks.json",
+   "size": 3853,
+   "sha256": "689d588fc15e7dd0f0eaf182a8d199ad44491bb1cf27dccfa309b27b2f6c4498",
+   "url": "/r2/data/fig13/fractal-time/2026-12-06/films-islands/checks.json"
+  }
+ ]
+}

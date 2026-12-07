@@ -1,0 +1,171 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/2026-12-05/plots/",
+ "note": "Plots of the Fig. 13 'master picture' experiments (4-5 December 2026): itinerary, families of motion, angle map, rescaled ratio maps, energy shell in 3-D, the leaf at 91 J, border windows. Each read back after upload and matched.",
+ "total_bytes": 30251042,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/ratio_eye_vs_itinerary.png",
+   "file": "ratio_eye_vs_itinerary.png",
+   "size": 1756147,
+   "sha256": "9a0feee46d62efad2b2b5060566df9c8b65b559fd8f6d9d8cc53d64fa1c2c9a4",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/ratio_eye_vs_itinerary.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/ratio_eye_filled.png",
+   "file": "ratio_eye_filled.png",
+   "size": 308181,
+   "sha256": "6155342591b6c433c2176913fa046d1ddb5959328266dd52abd37b183f1e6135",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/ratio_eye_filled.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/ratio_winding_eye.png",
+   "file": "ratio_winding_eye.png",
+   "size": 290906,
+   "sha256": "b4d066fcf7f2e8b748fda23766660a205df698def5966a4f39dadbea2a6c0a01",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/ratio_winding_eye.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/ratio_angle_vs_kick.png",
+   "file": "ratio_angle_vs_kick.png",
+   "size": 814410,
+   "sha256": "babd15bb5acc2079aa61c5a7f1dbf375cca5710718c5afe9e7222b18a6ea7569",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/ratio_angle_vs_kick.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/ratio_angle_closest.png",
+   "file": "ratio_angle_closest.png",
+   "size": 795013,
+   "sha256": "939a5ff2c1305779a70d4ca438fcbec30cf1dd83cedc02164c00c0237d2fe9fd",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/ratio_angle_closest.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/ratio_eye_with_first_event_borders.png",
+   "file": "ratio_eye_with_first_event_borders.png",
+   "size": 1644998,
+   "sha256": "4fdb220c91078628e3461d62339694647137f7f06d6abc593dfb6222bd8b11ec",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/ratio_eye_with_first_event_borders.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/ratio_out_grid81_rescaled.png",
+   "file": "ratio_out_grid81_rescaled.png",
+   "size": 2203446,
+   "sha256": "c60a0baa280e671e2cfac046dd4a1e7d1264cb54e4e460ad32dbaec6f4d1bc64",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/ratio_out_grid81_rescaled.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/ratio_out_mean_and_spread.png",
+   "file": "ratio_out_mean_and_spread.png",
+   "size": 663094,
+   "sha256": "c6154279bbe148ec666c25f4cda1fbc122bf8359deebf5d25129021193cee7aa",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/ratio_out_mean_and_spread.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/ratio_out_morph_lam.png",
+   "file": "ratio_out_morph_lam.png",
+   "size": 717544,
+   "sha256": "69cb616baab317e5da6daa9df539b3de87989e3b543f901280663830fe3e8388",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/ratio_out_morph_lam.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/ratio_out_cuts.png",
+   "file": "ratio_out_cuts.png",
+   "size": 166093,
+   "sha256": "e086af58a71f79d166242ecbd1c87d544987cb5db6796a624f6054cfa0d15a95",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/ratio_out_cuts.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/ratio_out_profiles.png",
+   "file": "ratio_out_profiles.png",
+   "size": 644046,
+   "sha256": "46335a43f870ad9af1458406931dc3d19649dccb30f6312ce2a2bb2716305057",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/ratio_out_profiles.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/ratio_out_pupil_and_likeness.png",
+   "file": "ratio_out_pupil_and_likeness.png",
+   "size": 69209,
+   "sha256": "0ee4b631d725808a22810ef67a47cd012715af3ccd0a9de85a3af0252e4ee29e",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/ratio_out_pupil_and_likeness.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/shell3d_shell3d.png",
+   "file": "shell3d_shell3d.png",
+   "size": 168533,
+   "sha256": "1e8d846e988e58a237dc174b44bf7d4d0687b017e6000a45e9c175cb3eb72051",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/shell3d_shell3d.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/shell3d_shell3d_top.png",
+   "file": "shell3d_shell3d_top.png",
+   "size": 113545,
+   "sha256": "fb60a8c0c919cb49e866f230c012cdd1b755c8b173ac526977cbafba7d0038b0",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/shell3d_shell3d_top.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/shell3d_energy-shell-8J.mp4",
+   "file": "shell3d_energy-shell-8J.mp4",
+   "size": 2591831,
+   "sha256": "52c1865ac8fbf3840ddc7be913d14ddfbd8c71188296456a34158bfee2fd0e8c",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/shell3d_energy-shell-8J.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/leaf_sheet_E91_4k_w1000.png",
+   "file": "leaf_sheet_E91_4k_w1000.png",
+   "size": 7294284,
+   "sha256": "97b96c72cd19237b9f4ca793330153f1c1fbe0315d01bf03c52c8f80dd0a9746",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/leaf_sheet_E91_4k_w1000.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/leaf_sheet_E91_4k_w300.png",
+   "file": "leaf_sheet_E91_4k_w300.png",
+   "size": 6651930,
+   "sha256": "cacced72144b85bd8969599381995cd8395b1d4ed1597707aa87ec8d97682ae5",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/leaf_sheet_E91_4k_w300.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/leaf_crop_spine.png",
+   "file": "leaf_crop_spine.png",
+   "size": 175355,
+   "sha256": "3a2409dfb25b5e8a1f92a6f3b8ceaea90d6d85b16f68e423bae63c901dac4129",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/leaf_crop_spine.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/leaf_crop_island.png",
+   "file": "leaf_crop_island.png",
+   "size": 543931,
+   "sha256": "bc2a46a03ace1f5d3941605187b4d967c2b716b4a9cd455a8b372038eecf7079",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/leaf_crop_island.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/leaf_crop_lens.png",
+   "file": "leaf_crop_lens.png",
+   "size": 590936,
+   "sha256": "6725ca3b7a77650ff9db25baacb571e2b4e8c54dfc102bba8f848136aaf6f325",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/leaf_crop_lens.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/leaf_section_E91.png",
+   "file": "leaf_section_E91.png",
+   "size": 274414,
+   "sha256": "fb867a062d60e3da33af3a0dc20bff47b64f9a960a6fbaafbd53c8c518503da4",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/leaf_section_E91.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/deep_png_border2_300_vs_3000_small.png",
+   "file": "deep_png_border2_300_vs_3000_small.png",
+   "size": 1261639,
+   "sha256": "165a27f24854119562bd9e89f3f95b283cfabbb6c1414830637d301c03c8e66d",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/deep_png_border2_300_vs_3000_small.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-05/plots/deep_png_border3_300_vs_3000_small.png",
+   "file": "deep_png_border3_300_vs_3000_small.png",
+   "size": 511557,
+   "sha256": "f84a3b9055ff704edc43cfc50ad19e70fa2587414d720a72f858a89a9007fd86",
+   "url": "/r2/data/fig13/fractal-time/2026-12-05/plots/deep_png_border3_300_vs_3000_small.png"
+  }
+ ]
+}
