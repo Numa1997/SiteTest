@@ -123,3 +123,11 @@ Task: flip the tree, push it to more energies and longer watches, find where the
 - DONE: CPU line matching r1 at 600 J start by start; trunk width by Lyapunov exponent ~ E^-0.866 +- 0.021 (600-19200 J);
   r1 floor rejected; drift-band explanation (inference, not checked on r1's data); algebra check; literature; documentation.
 - The 60 deg edge was already in the skill double-pendulum-momentum-map (line 54); my derivation re-checked it, it is not new.
+
+## LONG WATCHES RUNNING (started 7 Dec 21:52 Berlin; Numa: "run for more than 1000 s, save the runs, the stable regions matter")
+- `tools/fig13/tree_edges/ring_long.py` + `run_long.sh`, detached (setsid nohup), log `notes/fig13/tree-edges/long/run.log`.
+- Rings 600, 200, 80, 2400 J (in that order), 2048 starts, watch 10 000 s (10.4 x r1), chunks of 500 s, thresholds as r1 (absolute).
+- Step 0.4167 ms (half r1) up to 600 J, x sqrt(600/E) above. Full state (kick + twin) saved after every chunk -> re-running
+  `run_long.sh` CONTINUES from the last chunk; to go past 10 000 s raise n_chunks. Per-chunk parting times kept (`chunk_*_ts.npz`).
+- Progress per ring: `long/E<E>/progress.jsonl` (share parted against watch time). Expected: about 55 min per ring at 600 and 200 J,
+  less at 80 J, about 2 h at 2400 J: all done near 02:30 Berlin.
