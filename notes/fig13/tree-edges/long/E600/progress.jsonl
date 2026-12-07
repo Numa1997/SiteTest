@@ -1,1 +1,2 @@
 {"E": 600.0, "chunk": 0, "t_end_s": 500.0, "parted": 69, "share": 0.03369140625, "drift_median": 1.3601766413463181e-05, "drift_max": 0.00022175020160223834, "seconds": 164.6, "at": "21:55:10 Berlin"}
+{"E": 600.0, "chunk": 1, "t_end_s": 1000.0, "parted": 77, "share": 0.03759765625, "drift_median": 2.65973470273669e-05, "drift_max": 0.0004430493099228747, "seconds": 176.0, "at": "22:12:04 Berlin"}
