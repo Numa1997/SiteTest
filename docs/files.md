@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-7355 files, 1005.1 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+7357 files, 1010.8 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -12,7 +12,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Pages under public/](#pages-under-public) | 7 |
 | [German pages (generated)](#german-pages-generated) | 17 |
 | [Arabic pages (generated)](#arabic-pages-generated) | 17 |
-| [Simulation pages](#simulation-pages) | 46 |
+| [Simulation pages](#simulation-pages) | 48 |
 | [Walkthroughs](#walkthroughs) | 36 |
 | [Ledgers of the data panel](#ledgers-of-the-data-panel) | 5 |
 | [Shared scripts](#shared-scripts) | 45 |
@@ -24,7 +24,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [IBM Plex, Instrument Serif, and the Arabic faces](#ibm-plex-instrument-serif-and-the-arabic-faces) | 61 |
 | [Thumbnails](#thumbnails) | 19 |
 | [Figures of Double Pendulum under Control](#figures-of-double-pendulum-under-control) | 4 |
-| [Logo](#logo) | 36 |
+| [Logo](#logo) | 37 |
 | [The CV page](#the-cv-page) | 4 |
 | [Project copy: Droplet Collection](#project-copy-droplet-collection) | 11 |
 | [Project copy: Rotor Pendula](#project-copy-rotor-pendula) | 2 |
@@ -41,8 +41,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [The site’s Worker (Cloudflare)](#the-sites-worker-cloudflare) | 1 |
 | [GitHub Actions workflows](#github-actions-workflows) | 4 |
 | [GitHub Actions building blocks used by the workflows](#github-actions-building-blocks-used-by-the-workflows) | 1 |
-| [Documentation](#documentation) | 52 |
-| [Tools](#tools) | 416 |
+| [Documentation](#documentation) | 51 |
+| [Tools](#tools) | 417 |
 | [Translation tables](#translation-tables) | 54 |
 | [Claude Code project settings](#claude-code-project-settings) | 1 |
 | [Agents of the lecture-note review](#agents-of-the-lecture-note-review) | 7 |
@@ -50,7 +50,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Working notes of project 07, the electron beam](#working-notes-of-project-07-the-electron-beam) | 52 |
 | [Working notes of the Rotor Pendula study](#working-notes-of-the-rotor-pendula-study) | 86 |
 | [Working notes of the Droplet Collection study](#working-notes-of-the-droplet-collection-study) | 123 |
-| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 972 |
+| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 971 |
 
 ## Repository root
 
@@ -68,7 +68,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tailwind.config.js`](../tailwind.config.js) | 155 B | Tailwind settings (template; unused by the site). | [build-and-deploy.md](build-and-deploy.md) |
 | [`tsconfig.json`](../tsconfig.json) | 485 B | TypeScript settings for src/ (template; unused by the site). | [build-and-deploy.md](build-and-deploy.md) |
 | [`vite.config.ts`](../vite.config.ts) | 226 B | Vite settings: relative base, output folder from the platform. | [build-and-deploy.md](build-and-deploy.md) |
-| [`wrangler.jsonc`](../wrangler.jsonc) | 1.8 kB | Cloudflare settings: the Worker phyein-usul, the dist/ folder, the custom domains phyeinusul.com and www. | [usul.md](usul.md) |
+| [`wrangler.jsonc`](../wrangler.jsonc) | 1.2 kB | Cloudflare settings: the Worker phyein-usul, the dist/ folder, the custom domains phyeinusul.com and www. | [usul.md](usul.md) |
 
 ## Pages under public/
 
@@ -152,7 +152,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/simulations/fig13/fonts/OFL-InstrumentSans.txt`](../public/simulations/fig13/fonts/OFL-InstrumentSans.txt) | 4.4 kB | Instrument Sans for the live films (copied by publish_films.py): OFL-InstrumentSans.txt. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/fonts/instrument-sans-400.woff2`](../public/simulations/fig13/fonts/instrument-sans-400.woff2) | 15.5 kB | Instrument Sans for the live films (copied by publish_films.py): instrument-sans-400.woff2. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/fonts/instrument-sans-500.woff2`](../public/simulations/fig13/fonts/instrument-sans-500.woff2) | 16.0 kB | Instrument Sans for the live films (copied by publish_films.py): instrument-sans-500.woff2. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`public/simulations/fig13/gallery.html`](../public/simulations/fig13/gallery.html) | 12.3 kB | Fig. 13: the player of the films panel, ten films in turn; generated by tools/fig13/gift/film_page.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`public/simulations/fig13/gallery.html`](../public/simulations/fig13/gallery.html) | 12.3 kB | Fig. 13: the player of the films panel, thirteen films in turn; generated by tools/fig13/gift/film_page.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/live-catch.html`](../public/simulations/fig13/live-catch.html) | 35.8 kB | Fig. 13 live film (generated by publish_films.py; do not edit): catch, played by film.html. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/live-construction.html`](../public/simulations/fig13/live-construction.html) | 23.3 kB | Fig. 13 live film (generated by publish_films.py; do not edit): construction, played by film.html. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/live-gift.html`](../public/simulations/fig13/live-gift.html) | 25.0 kB | Fig. 13 live film (generated by publish_films.py; do not edit): gift, played by film.html. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -160,6 +160,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/simulations/fig13/pendulum.js`](../public/simulations/fig13/pendulum.js) | 25.2 kB | Fig. 13: the double pendulum and the motor controller computed live in the browser (the films reem, construction, catch); copied to the site by publish_films.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/reem.html`](../public/simulations/fig13/reem.html) | 12.0 kB | Fig. 13 film player (generated by tools/fig13/gift/film_page.py; do not edit): the eight films in order, drawn live, starting with the gift For رِيمْ (?part=k starts at part k). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/reem.json`](../public/simulations/fig13/reem.json) | 56.8 kB | Arrows (Fourier terms) and outlines of the words of the gift film, written by tools/fig13/gift/reem_data.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`public/simulations/fig13/ruler.html`](../public/simulations/fig13/ruler.html) | 85.5 kB | Fig. 13 film that plays live in the browser, generated by tools/fig13/gift/publish_films.py from tools/fig13/gift/ruler.html; do not edit. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`public/simulations/fig13/ruler/islands_combined.json`](../public/simulations/fig13/ruler/islands_combined.json) | 5.59 MB | Data of film 13 (A ruler for the pendulum), copied by publish_films.py: the Kaggle output fig-13-islands-film-data v4 (rows every 0.01 s for the two kicks, strobe points of 290 motions, the Jacobi bend test, neighbours and curvature). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/straightening-derivation.pdf`](../public/simulations/fig13/straightening-derivation.pdf) | 1.22 MB | Fig. 13: the lecture notes on the eye as a 17-page PDF, linked from sections #eye and #straight; a copy of notes/fig13/derivation/straightening.pdf. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/together.html`](../public/simulations/fig13/together.html) | 29.1 kB | Fig. 13 film that plays live in the browser, generated by tools/fig13/gift/publish_films.py from tools/fig13/gift/together.html; do not edit. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/turning.html`](../public/simulations/fig13/turning.html) | 20.4 kB | Fig. 13 film that plays live in the browser, generated by tools/fig13/gift/publish_films.py from tools/fig13/gift/morph.html; do not edit. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -167,7 +169,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/simulations/guinness-cart-control.html`](../public/simulations/guinness-cart-control.html) | 81.3 kB | Fig. 16 · A Pint of Guinness on a Cart Built to Carry It: the simulation, its data panel, walkthrough and lecture note. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
 | [`public/simulations/guinness-kaggle.html`](../public/simulations/guinness-kaggle.html) | 297.1 kB | Fig. 12 · A Pint of Guinness on a One-Wheel Cart: the simulation, its data panel, walkthrough and lecture note. | [fig12-guinness-kaggle.md](simulations/fig12-guinness-kaggle.md) |
 | [`public/simulations/living-scenes.html`](../public/simulations/living-scenes.html) | 101.7 kB | Fig. 17 · Living Scenes: the thirteen scenes of bg-scenes.js one at a time, their knobs and stored readouts, and the lecture note (section 2: the spinners). | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
-| [`public/simulations/momentum-spirographs.html`](../public/simulations/momentum-spirographs.html) | 414.7 kB | Fig. 13 · Spirographs in Momentum Space: a live grid of double pendulums, each kicked with the (p1, p2) of its cell, drawn as long exposures over the chaos map. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`public/simulations/momentum-spirographs.html`](../public/simulations/momentum-spirographs.html) | 415.1 kB | Fig. 13 · Spirographs in Momentum Space: a live grid of double pendulums, each kicked with the (p1, p2) of its cell, drawn as long exposures over the chaos map. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/pendulum-control.html`](../public/simulations/pendulum-control.html) | 208.3 kB | Fig. 11 · Double Pendulum under Control: the simulation, its data panel, walkthrough and lecture note. | [fig11-pendulum-control.md](simulations/fig11-pendulum-control.md) |
 | [`public/simulations/phasor-sums.html`](../public/simulations/phasor-sums.html) | 273.4 kB | Fig. 7 · Phasor Sums: the simulation, its data panel, walkthrough and lecture note. | [fig07-phasor-sums.md](simulations/fig07-phasor-sums.md) |
 | [`public/simulations/resonant-tunnelling.html`](../public/simulations/resonant-tunnelling.html) | 71.9 kB | Fig. 15 · Resonant Tunnelling: the simulation, its data panel, walkthrough and lecture note. | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
@@ -5473,6 +5475,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/images/fig13/films/10.webp`](../public/images/fig13/films/10.webp) | 44.5 kB | Fig. 13: still of film 10 for the films panel, from the film itself (tools/fig13/film_posters.cjs). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/images/fig13/films/11.webp`](../public/images/fig13/films/11.webp) | 21.3 kB | Fig. 13: still of film 11 for the films panel, from the film itself (tools/fig13/film_posters.cjs). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/images/fig13/films/12.webp`](../public/images/fig13/films/12.webp) | 17.0 kB | Fig. 13: still of film 12 for the films panel, from the film itself (tools/fig13/film_posters.cjs). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`public/images/fig13/films/13.webp`](../public/images/fig13/films/13.webp) | 28.6 kB | Fig. 13: still of film 13 for the films panel, from the film itself (tools/fig13/film_posters.cjs). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/images/fig13/films/2.webp`](../public/images/fig13/films/2.webp) | 38.2 kB | Fig. 13: still of film 2 for the films panel, from the film itself (tools/fig13/film_posters.cjs). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/images/fig13/films/3.webp`](../public/images/fig13/films/3.webp) | 29.8 kB | Fig. 13: still of film 3 for the films panel, from the film itself (tools/fig13/film_posters.cjs). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/images/fig13/films/4.webp`](../public/images/fig13/films/4.webp) | 36.3 kB | Fig. 13: still of film 4 for the films panel, from the film itself (tools/fig13/film_posters.cjs). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -5928,7 +5931,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`worker/r2.js`](../worker/r2.js) | 10.3 kB | The site’s Worker: serves the large stored runs from the R2 bucket RUNS under /r2/ (Fig. 15 generation 2) and large simulation data from GitHub releases under /rel/ (byte ranges passed through); every other path is an asset, as before. | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
+| [`worker/r2.js`](../worker/r2.js) | 9.3 kB | The site’s Worker: serves the large stored runs from the R2 bucket RUNS under /r2/ (Fig. 15 generation 2) and large simulation data from GitHub releases under /rel/ (byte ranges passed through); every other path is an asset, as before. | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
 
 ## GitHub Actions workflows
 
@@ -5979,7 +5982,6 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/scripts/twoway.md`](scripts/twoway.md) | 7.5 kB | Documentation: public/scripts/twoway.js. | [twoway.md](scripts/twoway.md) |
 | [`docs/scripts/walk.md`](scripts/walk.md) | 28.0 kB | Documentation: public/scripts/walk/*.js. | [walk.md](scripts/walk.md) |
 | [`docs/scripts/wave3d-view.md`](scripts/wave3d-view.md) | 4.4 kB | Documentation: `public/scripts/wave3d-view.js` · the lit 3D views of Fig. 14. | [wave3d-view.md](scripts/wave3d-view.md) |
-| [`docs/security.md`](security.md) | 2.6 kB | Documentation: Security and cost protection (since 7 December 2026). | [security.md](security.md) |
 | [`docs/simulations/fig01-wave-sources.md`](simulations/fig01-wave-sources.md) | 49.7 kB | Documentation: Fig. 1 · Wave Interference. | [fig01-wave-sources.md](simulations/fig01-wave-sources.md) |
 | [`docs/simulations/fig02-double-pendulum.md`](simulations/fig02-double-pendulum.md) | 59.2 kB | Documentation: Fig. 2 · Double Pendulum. | [fig02-double-pendulum.md](simulations/fig02-double-pendulum.md) |
 | [`docs/simulations/fig03-double-slit.md`](simulations/fig03-double-slit.md) | 47.9 kB | Documentation: Fig. 3 · Double-Slit Interference. | [fig03-double-slit.md](simulations/fig03-double-slit.md) |
@@ -5993,14 +5995,14 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/simulations/fig11-double-inverted-pendulum.md`](simulations/fig11-double-inverted-pendulum.md) | 61.0 kB | Documentation: Project 05 · Balancing Two Rods on a Cart (Fig. 11 from 3 to 4 November 2026). | [fig11-double-inverted-pendulum.md](simulations/fig11-double-inverted-pendulum.md) |
 | [`docs/simulations/fig11-pendulum-control.md`](simulations/fig11-pendulum-control.md) | 28.8 kB | Documentation: Fig. 11 · Double Pendulum under Control (Fig. 11 again since 4 November 2026; a project from 3 to 4 November). | [fig11-pendulum-control.md](simulations/fig11-pendulum-control.md) |
 | [`docs/simulations/fig12-beer-slosh.md`](simulations/fig12-beer-slosh.md) | 88.1 kB | Documentation: Fig. 12 · A Pint of Guinness on a One-Wheel Cart (`public/simulations/beer-slosh.html`, DELETED 18 November 2026). | [fig12-beer-slosh.md](simulations/fig12-beer-slosh.md) |
-| [`docs/simulations/fig13-momentum-spirographs.md`](simulations/fig13-momentum-spirographs.md) | 67.5 kB | Documentation: Fig. 13 · Spirographs in Momentum Space, the Flower Hunt, the dashboard and the films. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`docs/simulations/fig13-momentum-spirographs.md`](simulations/fig13-momentum-spirographs.md) | 70.2 kB | Documentation: Fig. 13 · Spirographs in Momentum Space, the Flower Hunt, the dashboard and the films. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`docs/simulations/fig14-schrodinger-sphere.md`](simulations/fig14-schrodinger-sphere.md) | 32.0 kB | Documentation: Fig. 14 · A Wave Packet Meets a Sphere. | [fig14-schrodinger-sphere.md](simulations/fig14-schrodinger-sphere.md) |
 | [`docs/simulations/fig15-resonant-tunnelling.md`](simulations/fig15-resonant-tunnelling.md) | 16.2 kB | Documentation: Fig. 15 · Resonant Tunnelling (3D). | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
 | [`docs/simulations/fig16-guinness-cart-control.md`](simulations/fig16-guinness-cart-control.md) | 19.0 kB | Documentation: Fig. 16 · A Pint of Guinness on a Cart Built to Carry It. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
 | [`docs/simulations/fig17-living-scenes.md`](simulations/fig17-living-scenes.md) | 3.5 kB | Documentation: Fig. 17 · Living Scenes. | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
 | [`docs/simulations/project06-rods-in-liquid.md`](simulations/project06-rods-in-liquid.md) | 9.7 kB | Documentation: Project 06 · Balancing Two Rods in a Liquid. | [project06-rods-in-liquid.md](simulations/project06-rods-in-liquid.md) |
 | [`docs/styles.md`](styles.md) | 55.7 kB | Documentation: Stylesheets: `public/styles/`. | [styles.md](styles.md) |
-| [`docs/usul.md`](usul.md) | 16.4 kB | Documentation: Phyein Usul · the website at phyeinusul.com. | [usul.md](usul.md) |
+| [`docs/usul.md`](usul.md) | 16.3 kB | Documentation: Phyein Usul · the website at phyeinusul.com. | [usul.md](usul.md) |
 
 ## Tools
 
@@ -6103,7 +6105,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/fig13/gift/farashatuki.py`](../tools/fig13/gift/farashatuki.py) | 7.4 kB | Fig. 13 gift: فَرَاشَتُكِ written in the hand of the traced رِيمْ (rejected by Numa: disconnected letters). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/farashatuki_trace.py`](../tools/fig13/gift/farashatuki_trace.py) | 4.0 kB | Fig. 13 gift: traces فَرَاشَتُكِ from the Diwani plate Numa chose (gold on a dark board) into farashatuki.json. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/farashatuki_v2.py`](../tools/fig13/gift/farashatuki_v2.py) | 8.0 kB | Fig. 13 gift: three compositions of فَرَاشَتُكِ in that hand (shown, not used). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`tools/fig13/gift/film_page.py`](../tools/fig13/gift/film_page.py) | 14.8 kB | Fig. 13: writes public/simulations/fig13/film.html, the whole gift drawn live. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/gift/film_page.py`](../tools/fig13/gift/film_page.py) | 14.9 kB | Fig. 13: writes public/simulations/fig13/film.html, the whole gift drawn live. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/fonts/Amiri-Regular.ttf`](../tools/fig13/gift/fonts/Amiri-Regular.ttf) | 431.1 kB | Amiri (Khaled Hosny; SIL Open Font License 1.1), the Naskh of فَرَاشَتُكِ in the gift film and the master model of qalam2/3.py: the font. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/fonts/NotoNastaliqUrdu-wght.ttf`](../tools/fig13/gift/fonts/NotoNastaliqUrdu-wght.ttf) | 690.3 kB | Noto Nastaliq Urdu, the calligraphy font of the gift film (Google Fonts, SIL Open Font License 1.1): the font. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/fonts/OFL-Amiri.txt`](../tools/fig13/gift/fonts/OFL-Amiri.txt) | 4.4 kB | Amiri (Khaled Hosny; SIL Open Font License 1.1), the Naskh of فَرَاشَتُكِ in the gift film and the master model of qalam2/3.py: its licence. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -6116,7 +6118,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/fig13/gift/orbit24.json`](../tools/fig13/gift/orbit24.json) | 172.8 kB | The closed 24-petal butterfly orbit, written by orbit.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/pendulum.js`](../tools/fig13/gift/pendulum.js) | 25.2 kB | Fig. 13: the double pendulum and the motor controller computed live in the browser (the films reem, construction, catch); copied to the site by publish_films.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/plate.py`](../tools/fig13/gift/plate.py) | 1.7 kB | Fig. 13 gift calligraphy: the traced word as gold-on-navy and paper plates. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`tools/fig13/gift/publish_films.py`](../tools/fig13/gift/publish_films.py) | 7.4 kB | Fig. 13 films: copies the films into public/simulations/fig13/ where they play live. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/gift/publish_films.py`](../tools/fig13/gift/publish_films.py) | 8.4 kB | Fig. 13 films: copies the films into public/simulations/fig13/ where they play live. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/qalam.py`](../tools/fig13/gift/qalam.py) | 6.1 kB | Fig. 13 gift calligraphy: a simulated reed pen and a first hand-made sketch of the name (superseded). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/qalam2.py`](../tools/fig13/gift/qalam2.py) | 5.6 kB | Fig. 13 gift calligraphy: reed strokes over a master model, a mirror composition (rejected by Numa). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/qalam3.py`](../tools/fig13/gift/qalam3.py) | 3.3 kB | Fig. 13 gift calligraphy: reed re-inking of a whole word (falls short of the model; kept as a record). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -6126,6 +6128,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/fig13/gift/reem_ref.json`](../tools/fig13/gift/reem_ref.json) | 9.4 kB | The outlines of رِيمْ traced from the reference plate Numa chose (ref_trace.py); the source of the name in the gift film. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/ref_trace.py`](../tools/fig13/gift/ref_trace.py) | 3.3 kB | Fig. 13 gift calligraphy: vector outlines of the ink in the reference plate Numa chose. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/render.cjs`](../tools/fig13/gift/render.cjs) | 2.2 kB | Fig. 13 films: renders a film page frame by frame in headless Chromium (needs a local server on port 8766). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/gift/ruler.html`](../tools/fig13/gift/ruler.html) | 83.4 kB | Fig. 13 film 13 source, "A ruler for the pendulum" (1080 x 1920, 40 scenes, 9:03): the ellipse, dome and islands films in one story, with the algebra computed on screen and the Jacobi metric derived step by step; reads islands_combined.json; 57 checks. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/skeleton.py`](../tools/fig13/gift/skeleton.py) | 3.3 kB | Fig. 13 gift calligraphy: centre lines of a word in a model font. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/gift/together.html`](../tools/fig13/gift/together.html) | 26.9 kB | Fig. 13 film source (six pictures on one clock, wide and phone layouts); render.cjs writes its frames. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/hunt.py`](../tools/fig13/hunt.py) | 8.1 kB | Fig. 13 generator: the flower hunt: g = 0 theory, scans and Newton's method for closed orbits. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -6181,7 +6184,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/i18n/ingest.py`](../tools/i18n/ingest.py) | 1.9 kB | Stores checked translations made outside the tables (page pieces, script strings, walkthrough prose). | [i18n.md](i18n.md) |
 | [`tools/i18n/package.json`](../tools/i18n/package.json) | 285 B | The parser wrap.cjs needs (acorn); npm install --prefix tools/i18n. | [i18n.md](i18n.md) |
 | [`tools/i18n/wrap.cjs`](../tools/i18n/wrap.cjs) | 3.7 kB | Wraps the reader-visible strings of a page's scripts in _t(), with a JavaScript parser (acorn). | [i18n.md](i18n.md) |
-| [`tools/inventory.py`](../tools/inventory.py) | 160.3 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
+| [`tools/inventory.py`](../tools/inventory.py) | 161.1 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
 | [`tools/kaggle/figures/build.py`](../tools/kaggle/figures/build.py) | 10.3 kB | One Kaggle notebook per figure: writes each figure notebook (every job of the figure in one table, JOB = check verifies the figure dataset, any job name reruns it with the stored code at its pinned commit) and its kernel-metadata.json. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb) | 7.0 kB | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json) | 421 B | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
@@ -7899,7 +7902,6 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/scenes17/figs.py`](../notes/scenes17/figs.py) | 7.1 kB | Fig. 17 section 2: plots the three SVG figures of the spinners note from the formulas and the stored spinners.json. | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
 | [`notes/scenes17/page.cjs`](../notes/scenes17/page.cjs) | 3.1 kB | Fig. 17 browser check: errors, sideways scroll, every scene drawn (alpha first), readouts, at 1600 and 390 px and with reduced motion. | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
 | [`notes/scenes17/state.md`](../notes/scenes17/state.md) | 4.7 kB | State of the Fig. 17 work (Living Scenes, from 26 November 2026): the ask, decisions, scene order, what is live and what is left. | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
-| [`notes/security/00-state.md`](../notes/security/00-state.md) | 1.5 kB | State of the session that guarded the site and its Cloudflare bill (7 December 2026): what is billable, the flood limit on /r2/ and /rel/, what is left for the dashboard. | [security.md](security.md) |
 | [`notes/sims/ENGINE-PROMPT.md`](../notes/sims/ENGINE-PROMPT.md) | 34.5 kB | The prompt for the session that rebuilds the engine Simulations on Kaggle: fully automated, every simulation's data in Cloudflare R2. | [kaggle-sims.md](kaggle-sims.md) |
 | [`notes/sims/KAGGELIZE-PROMPT.md`](../notes/sims/KAGGELIZE-PROMPT.md) | 21.8 kB | The prompt that moves one simulation (its only variable) to data computed once on Kaggle: learn the page, derive the physics in Wolfram, design the data without cuts, write the model, measure CPU against GPU, compute through the engine, play, compare, publish, clean up. | [PLAN.md](../notes/sims/PLAN.md) |
 | [`notes/sims/PLAN.md`](../notes/sims/PLAN.md) | 8.3 kB | Plan of the simulations moved to Kaggle: specify, generate once on Kaggle, store, play, document; order and state. | [PLAN.md](../notes/sims/PLAN.md) |
