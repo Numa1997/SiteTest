@@ -5,6 +5,7 @@
 # shows (storyboard notes/fig13/collection/islands-film/STORYBOARD.md, verification VERIFICATION.md): the page only reads.
 # New computation here: (a) symbolic checks of the algebra (momenta, Jacobi metric, what p1 + p2 and p2 are); (b) the curvature re-derived
 # independently and compared with the stored K along the paths; (c) one bottom-island motion integrated for 60 s with the same RK4 and step.
+# v3 (7 Dec, section 5b): bent paths measured on the ruler, fans of neighbouring motions, the swing's own portrait, for the reworked film.
 # Outputs: islands_combined.json (the film's data) and checks.json. Machine: two uniform rods, m = 1 kg, l = 1 m, g = 9.8 m/s^2.
 import os, sys, json, math, time, hashlib, urllib.request
 import numpy as np
@@ -187,6 +188,75 @@ FILM['bottom_island'] = dict(index=int(iB), start=starts[iB].tolist(), lyapunov=
 check('bottom_island_spins_backwards', turnsB < -10 and (Bs[:, 6] > 0).mean() == 0, f'lower rod {turnsB:.1f} turns in 60 s ({turnsB / 60:.2f} /s), omega2 > 0 in {(Bs[:, 6] > 0).mean():.3f} of samples')
 calmk = FILM['kicks']['calm']
 check('top_island_spins_forward', calmk['lower_rod_turns'] > 10, f"calm kick: lower rod {calmk['lower_rod_turns']:.1f} turns in 60 s; upper rod within {calmk['upper_rod_max_deg']:.1f} deg")
+
+# ------------------------------------------------------------------ 5b. (v3, 7 Dec) the ruler worked through: bent paths, fans, the swing's portrait
+def jlen(th):
+    """length of a polyline of poses on the ruler ds^2 = 2(E - V) dth^T M dth (midpoint rule), in J s"""
+    m = (th[1:] + th[:-1]) / 2; dth = th[1:] - th[:-1]; cc = np.cos(m[:, 0] - m[:, 1]); VV = U1 * (1 - np.cos(m[:, 0])) + U2 * (1 - np.cos(m[:, 1]))
+    return float(np.sum(np.sqrt(2 * (E - VV) * (A * dth[:, 0] ** 2 + 2 * C * cc * dth[:, 0] * dth[:, 1] + B * dth[:, 1] ** 2))))
+RAW = {k: np.array(D[k]['series']) for k in ('calm', 'wild')}
+TB0, TB1 = 1.0, 1.2
+Xc = RAW['calm']; k0, k1 = int(round(TB0 * 100)), int(round(TB1 * 100)); tb = Xc[k0:k1 + 1, 0]; thb = np.unwrap(Xc[:, 1:3], axis=0)[k0:k1 + 1]
+csb = CubicSpline(tb, thb); tt = np.linspace(TB0, TB1, 2001); Pb = csb(tt); ub = (tt - TB0) / (TB1 - TB0)
+cb = np.cos(Xc[k0:k1 + 1, 1] - Xc[k0:k1 + 1, 2]); detb = A * B - (C * cb) ** 2
+Tb = (B * Xc[k0:k1 + 1, 3] ** 2 - 2 * C * cb * Xc[k0:k1 + 1, 3] * Xc[k0:k1 + 1, 4] + A * Xc[k0:k1 + 1, 4] ** 2) / (2 * detb)
+Lreal = jlen(Pb); Lact = float(np.trapezoid(2 * Tb, tb)) if hasattr(np, 'trapezoid') else float(np.trapz(2 * Tb, tb))
+eps = np.linspace(-0.25, 0.25, 41); bump = np.sin(np.pi * ub)[:, None]
+L1 = [jlen(Pb + e * bump * np.array([1.0, 0.0])) for e in eps]; L2 = [jlen(Pb + e * bump * np.array([0.0, 1.0])) for e in eps]
+rng = np.random.default_rng(7); worst = 1e9
+for _ in range(300):
+    a = rng.normal(size=(3, 2)) * 0.05; bend = sum(np.sin((j + 1) * np.pi * ub)[:, None] * a[j] for j in range(3)); worst = min(worst, jlen(Pb + bend) - Lreal)
+check('ruler_length_equals_action', abs(Lreal - Lact) < 2e-3 * Lact, f'length on the ruler {Lreal:.4f} J s, sum of 2T dt {Lact:.4f} J s (stretch t = {TB0}..{TB1} s of the calm path)')
+check('real_path_is_shortest_on_stretch', min(L1) >= Lreal - 1e-9 and min(L2) >= Lreal - 1e-9 and int(np.argmin(L1)) == 20 and int(np.argmin(L2)) == 20 and worst > 0,
+      f'41 bends each way: none shorter; 300 random three-wave bends: smallest excess {worst:.2e} J s')
+FILM['bend'] = dict(t0=TB0, t1=TB1, path=Pb[::20].round(6).tolist(), u=ub[::20].round(6).tolist(), eps=eps.round(6).tolist(), L_th1=L1, L_th2=L2, L_real=Lreal, L_action=Lact,
+                    random_bends=300, random_smallest_excess=float(worst))
+
+def Msqrt(c):
+    a, b, d_ = A, C * c, B; s_ = math.sqrt(a * d_ - b * b); t_ = math.sqrt(a + d_ + 2 * s_); return np.array([[(a + s_) / t_, b / t_], [b / t_, (d_ + s_) / t_]])
+FILM['fan'] = {}
+for name, TF, dstep in (('calm', 1.0, 0.03), ('wild', 1.0, 0.03)):
+    r = RAW[name][int(round(TF * 100))]; q = r[1:3].copy(); cq = math.cos(q[0] - q[1]); Mh = Msqrt(cq); u0 = np.linalg.solve(Mh, r[3:5])
+    Vq = U1 * (1 - math.cos(q[0])) + U2 * (1 - math.cos(q[1])); u0 *= math.sqrt(2 * (E - Vq)) / np.linalg.norm(u0)          # exactly on the 40 J shell
+    paths = []; nst = int(round(6.0 / h)); ev = int(round(0.01 / h))
+    for j in range(-4, 5):
+        dl = j * dstep; Rr = np.array([[math.cos(dl), -math.sin(dl)], [math.sin(dl), math.cos(dl)]]); pj = Mh @ (Rr @ u0); y = np.array([q[0], q[1], pj[0], pj[1]]); rows_ = []
+        for kk in range(nst + 1):
+            if kk % ev == 0: rows_.append([y[0], y[1]])
+            if kk < nst: y = rk4(y)
+        paths.append(np.array(rows_))
+    P_ = np.array(paths); gap = np.sqrt(((P_ - P_[4]) ** 2).sum(-1)).max(0)                                           # largest plain distance of any neighbour from the middle path
+    # ribbon: how far the neighbours' curves lie from the middle CURVE (nearest point, wrapped angles), whatever the time along it
+    wr = lambda a: (a + np.pi) % (2 * np.pi) - np.pi; mid = P_[4]; rib = 0.0
+    for j in (0, 8):
+        for pt in P_[j][::5]: rib = max(rib, float(np.sqrt((wr(mid - pt) ** 2).sum(-1)).min()))
+    FILM['fan'][name] = dict(t_start=TF, step_rad=dstep, n=9, every_s=0.01, paths=P_.round(5).tolist(), gap_at_s={str(x): float(gap[int(x * 100)]) for x in (0.5, 1, 2, 3, 4, 6)}, ribbon_rad=rib)
+    log(f'fan {name}: largest gap from the middle path ' + json.dumps(FILM['fan'][name]['gap_at_s']))
+check('fan_calm_ribbon_narrow', FILM['fan']['calm']['ribbon_rad'] < 0.3, f"outer neighbours' curves stay within {FILM['fan']['calm']['ribbon_rad']:.3f} rad of the middle curve over 6 s (wild: {FILM['fan']['wild']['ribbon_rad']:.3f})")
+check('fan_calm_stays_wild_spreads', FILM['fan']['calm']['gap_at_s']['6'] < 1.5 and FILM['fan']['wild']['gap_at_s']['6'] > 3.0,
+      f"largest gap after 6 s: calm {FILM['fan']['calm']['gap_at_s']['6']:.2f} rad, wild {FILM['fan']['wild']['gap_at_s']['6']:.2f} rad (unwrapped angles)")
+
+FILM['swing'] = {}
+for name, tmax in (('calm', 60.0), ('wild', 8.0)):
+    X_ = RAW[name]; t_, q1_, q2_, p1_, p2_, K_ = X_[:, :6].T; c_ = np.cos(q1_ - q2_); det_ = A * B - (C * c_) ** 2
+    T_ = (B * p1_ ** 2 - 2 * C * c_ * p1_ * p2_ + A * p2_ ** 2) / (2 * det_); s_ = cumulative_trapezoid(2 * T_, t_, initial=0); Ksp = CubicSpline(s_, K_)
+    n_ = int(round(tmax * 100)); J, Jp = 1.0, 0.0; out_ = [[0.0, 1.0, 0.0]]
+    for k in range(n_):
+        ds_ = s_[k + 1] - s_[k]; m_ = max(2, int(math.ceil(ds_ / 0.002))); hs_ = ds_ / m_; g_ = Ksp(s_[k] + hs_ / 2 * np.arange(2 * m_ + 1))
+        for i in range(m_):
+            ka, kb, kc = g_[2 * i], g_[2 * i + 1], g_[2 * i + 2]
+            a1, b1 = Jp, -ka * J; a2, b2 = Jp + hs_ / 2 * b1, -kb * (J + hs_ / 2 * a1); a3, b3 = Jp + hs_ / 2 * b2, -kb * (J + hs_ / 2 * a2); a4, b4 = Jp + hs_ * b3, -kc * (J + hs_ * a3)
+            J += hs_ / 6 * (a1 + 2 * a2 + 2 * a3 + a4); Jp += hs_ / 6 * (b1 + 2 * b2 + 2 * b3 + b4)
+        out_.append([float(t_[k + 1]), J, Jp])
+    O_ = np.array(out_); sw = dict(cols=['t', 'J', 'dJ/ds'], series=O_.tolist(), J_abs_max=float(np.abs(O_[:, 1]).max()), Jp_abs_max=float(np.abs(O_[:, 2]).max()))
+    if name == 'calm':
+        th2u = np.unwrap(q2_); turns_ = (th2u[:n_ + 1] - th2u[0]) / (2 * np.pi); nt_ = int(abs(turns_[-1])); sg = 1.0 if turns_[-1] > 0 else -1.0
+        tk = np.interp(np.arange(1, nt_ + 1), sg * turns_, t_[:n_ + 1]); sw['per_turn'] = np.column_stack([tk, np.interp(tk, O_[:, 0], O_[:, 1]), np.interp(tk, O_[:, 0], O_[:, 2])]).tolist()
+        tr_ = FILM['kicks']['calm']['floquet_traces']; sw['turn_angle_deg'] = [float(np.degrees(np.arccos(x / 2))) for x in tr_]
+        check('calm_swing_bounded_60s', sw['J_abs_max'] < 20, f"largest |J| over 60 s {sw['J_abs_max']:.2f} (start 1); gap turns {sw['turn_angle_deg'][0]:.1f} deg per lower-rod turn")
+    else:
+        check('wild_swing_grows', sw['J_abs_max'] > 1e3, f"largest |J| within 8 s {sw['J_abs_max']:.3g} (start 1)")
+    FILM['swing'][name] = sw
 
 # ------------------------------------------------------------------ 6. Jacobi pieces and save
 FILM['jacobi'] = dict(geodesic_calm=D['geodesic_calm'], geodesic_gap_rad=D['checks']['geodesic_vs_physical_path_max_rad'], K_grid_256=np.round(Kgrid[::4, ::4], 6).tolist(),
