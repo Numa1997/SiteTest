@@ -73,6 +73,11 @@ Three tasks from the mother session "Fig. 13 fractal time", one at a time, each 
   5. final render (CPU, all frames): kaggle_combined_launch.py numakoudsie/fig-13-film-combined-final OUT <stills>; check, contact sheet, store MP4.
   When r200 lands: repeat 3-5 with rings (the wall in scenes 28-33 and the clock on the wall).
 
+- 7 Dec 19:30 Berlin: f-eye1 and f-eye2 COMPLETE (finished 18:48; GPU = CPU on 1,024; none parted within 300 units; 0.075 % of
+  their starts parted by 958 s, about 3,270 kicks). Stored: notes/fig13/runs/r2/kaggle-f-eye1.json, kaggle-f-eye2.json. Wall run LAUNCHED:
+  numakoudsie/fig-13-full-tails-r200 v1 (1,994,237 starts, about 2.7 h). Eye merge LAUNCHED on CPU: numakoudsie/fig-13-full-tails-merge v1.
+  Status calls were rate-limited (429) for a while: poll at most every few minutes; ListKernelSessionOutput still answered.
+
 ## Left to do
 - A: rewrite the storyboard from the audit (v2), show Numa; read a source on reversible maps (Roberts and Quispel 1992 or Lamb and Roberts 1998); build
   `tools/fig13/gift/fractal-watch-wall.html`; check; contact sheet; render on Kaggle CPU; MP4 to R2; index in `notes/fig13/runs/r2/`.

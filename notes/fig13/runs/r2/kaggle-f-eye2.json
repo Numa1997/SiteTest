@@ -1,0 +1,66 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/f-eye2/",
+ "note": "Kaggle run f-eye2 (numakoudsie/numakoudsie-fig-13-full-tails-eye2 v1, two T4, 7 Dec 2026): the eye's starts not parted at 300 units that t1 never followed, half b of 4,361,866 (2,180,933), from the start to 3000 units (958.315 s); GPU = CPU on 1,024 kicks; none parted within 300 units; 0.075 % parted by 3000 units",
+ "total_bytes": 52353231,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/f-eye2/F_F1_eye4k_fulltail_b.json",
+   "file": "F_F1_eye4k_fulltail_b.json",
+   "size": 1241,
+   "sha256": "f68bb8b1ef0894b8840d05b3981910c01b5eda89b99fff8803de5804c8c0cfa4",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/f-eye2/F_F1_eye4k_fulltail_b.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/f-eye2/F_F1_eye4k_fulltail_b_gapmax.npy",
+   "file": "F_F1_eye4k_fulltail_b_gapmax.npy",
+   "size": 26171324,
+   "sha256": "5e8f506af0f3fc1b05d604bf5e80a296f841000104398eb71e0f957e28a4fd2b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/f-eye2/F_F1_eye4k_fulltail_b_gapmax.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/f-eye2/F_F1_eye4k_fulltail_b_index.npy",
+   "file": "F_F1_eye4k_fulltail_b_index.npy",
+   "size": 8723860,
+   "sha256": "3deaca13a4809ec2c3c4561eaa8f032b93589395feae3290a1e26411560b9d03",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/f-eye2/F_F1_eye4k_fulltail_b_index.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/f-eye2/F_F1_eye4k_fulltail_b_tsteps.npy",
+   "file": "F_F1_eye4k_fulltail_b_tsteps.npy",
+   "size": 17447592,
+   "sha256": "ecf0fcbf9eae40b4413e9c05c8cea65dc2f728434ba489d89bbceac2eba48e13",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/f-eye2/F_F1_eye4k_fulltail_b_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/f-eye2/log.json",
+   "file": "log.json",
+   "size": 5077,
+   "sha256": "c2e274cf2d8510c986a439120d7d8e99612da3f461ab89b26c393e9acc63e320",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/f-eye2/log.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/f-eye2/params.json",
+   "file": "params.json",
+   "size": 1032,
+   "sha256": "9edafec2321cb6969e652fbde1448815a61b5ab0960a9387a081d67a460a878e",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/f-eye2/params.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/f-eye2/progress.log",
+   "file": "progress.log",
+   "size": 2612,
+   "sha256": "0272255e3f1a543bb2912cd38a6060ea9c6f81f92be585403ff5c25c59f7a6ef",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/f-eye2/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/f-eye2/timing.json",
+   "file": "timing.json",
+   "size": 493,
+   "sha256": "a249316f7c769a8cd508ff143d1462a2014f72ad8f4f9097de88349e276f1342",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/f-eye2/timing.json"
+  }
+ ]
+}
