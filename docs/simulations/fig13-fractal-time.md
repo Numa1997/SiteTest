@@ -65,6 +65,19 @@ parting time t*.
   a temporary branch `transit-sweep-*` runs `sweep_land.yml` / `sweep_land_act.py` on GitHub Actions (Kaggle download, checks, R2 store with read-back,
   then the branch deletes itself), the frames are painted in the container, and `sweep_land_test.cjs` tests `gift/shapes.html` in headless Chromium.
   The slider page has four curves and scales the pendulum so the longest lower rod of a curve fits.
+- `tree_edges/`: scripts of the tree-edges study (the edges of the Christmas tree): CPU ring and window runs, long watches, Lyapunov and
+  window analyses and their plots. Results, errors and how to continue are in `notes/fig13/tree-edges/HANDOFF.md`.
+- `media/fig13-films/README.md` (repository root): the list of every Fig. 13 film with its R2 link and index; no MP4 is kept in git.
+- `gift/swing.html`: Film C, "A swing you can't predict" (7 December 2026; 50 scenes, 544 s, 1080 × 1920, 30 fps), for a viewer with no
+  physics and no context, in five parts: a swing you can't predict, some swings are calm, a map of every kick (with a dive into its border),
+  why calm swings stay calm, why it matters and catching chaos. Like `fractal-watch-wall.html` it plays six films unchanged in iframes
+  (`catch.html?auto=1`, `fractal-watch.html` with the fully watched map of `film-data-full-eye.json`, `crowds.html`,
+  `divestage/fractal-dive.html` made by `notes/fig13/ratio-study/film/make_stage.sh`, `ruler.html`, `trajectory.html`), hides their titles,
+  captions and lower panels, and writes its own captions and readouts. New on screen, counted in the page from the watch film's stored array:
+  the parted share by kick energy (below 4 J 1 of 12,304 kicks; 4 to 9.8 J 22 %, none within 6.67 s; 9.8 to 40 J 89.5 %; above 200 J 0.27 %),
+  drawn as ellipses of equal energy on the map. The border's dimension 1.55 ± 0.05 is quoted from run z4. Its checks join every source film's
+  checks; state in `notes/fig13/collection/film-c/state.md`. The rendered MP4 (191 MB) is in R2 only, index
+  `notes/fig13/runs/r2/film-c.json`.
 - `gift/ruler.html`: the film "A ruler for the pendulum" (40 scenes, 543 s), the rework after Numa rejected `islands-combined.html`. One step per
   scene: the machine, V, T and p computed on a frozen pose with its numbers; the momentum ellipse; round momenta and the dome; the strobe and
   its islands; the map of poses; one real step's action p·dθ shown equal to weight × plain length, which defines the ruler

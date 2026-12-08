@@ -9,6 +9,7 @@ they were removed as duplicates of R2. Their old blobs remain in the branch hist
 
 | # | Film | Size | R2 link | Index |
 |---|---|---|---|---|
+| 10 | **A swing you can't predict** (Film C, for a viewer with no physics; `tools/fig13/gift/swing.html`; 9:04, 50 scenes, 1080 × 1920) | 191.1 MB | <https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4> | `notes/fig13/runs/r2/film-c.json` |
 | 9 | **A ruler for the pendulum** (`tools/fig13/gift/ruler.html`) | 53.1 MB | <https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/films-ruler/09-a-ruler-for-the-pendulum.mp4> | `notes/fig13/runs/r2/films-ruler.json` |
 | 1 | Two crowds at one energy. | 20.6 MB | <https://phyeinusul.com/r2/data/fig13/fractal-time/runs/films/two-crowds/fig13-two-crowds.mp4> | `notes/fig13/runs/r2/films-crowds-ellipse.json` |
 | 2 | The breathing ellipse (v3). Known errors in this render (corrected in film 9). | 5.2 MB | <https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-06/films-fixed/breathing-ellipse/fig13-breathing-ellipse.mp4> | `notes/fig13/runs/r2/films-dome-ellipse-fixed.json` |

@@ -3,7 +3,7 @@
   "src": "Web Audio API",
   "tr": "Web Audio API"
  },
- "01cab6d863f6": {
+ "5533cd282327": {
   "src": "Arabic <span class=\"lvl\">native</span> · English <span class=\"lvl\">C2</span> · German <span class=\"lvl\">C1</span>",
   "tr": "العربية <span class=\"lvl\">اللغة الأم</span> · الإنجليزية <span class=\"lvl\">C2</span> · الألمانية <span class=\"lvl\">C1</span>"
  },
@@ -898,5 +898,21 @@
  "9a4a72e0e3a6": {
   "src": "<b>The paper globes</b> in the right margin hang on threads in a wind that blows down the page with a street of vortices in it; the thin lines are the wind's own lines, and each passing vortex swings the globes aside while gravity brings them back. The motion was computed once on Kaggle and is played here, not computed.",
   "tr": "<b>كُرات الورق</b> في الهامش الأيمن معلّقة بخيوط في ريحٍ تهبّ نزولًا على الصفحة وتحمل معها صفًّا من الدوّامات؛ الخطوط الرفيعة هي خطوط الريح نفسها، وكلّ دوّامة تمرّ تدفع الكرات جانبًا ثم تعيدها الجاذبيّة إلى مكانها. حُسبت الحركة مرّةً واحدة على Kaggle، وهي هنا تُعرض ولا تُحسب."
+ },
+ "3fa796528521": {
+  "src": "02.2023 – present <span class=\"tag\">current</span> <span class=\"tag tag--soft\">full-time</span>",
+  "tr": "02.2023 – حتى الآن <span class=\"tag\">حاليًّا</span> <span class=\"tag tag--soft\">دوام كامل</span>"
+ },
+ "5fd1685d61a3": {
+  "src": "Management &amp; Database Storage",
+  "tr": "الإدارة وتخزين قواعد البيانات"
+ },
+ "307bd4705388": {
+  "src": "Management of daily operations, staff and stock",
+  "tr": "إدارة العمل اليومي والموظفين والمخزون"
+ },
+ "f7b89e826c77": {
+  "src": "Database design and storage for inventory, sales and supplier records",
+  "tr": "تصميم قواعد البيانات وتخزين سجلات المخزون والمبيعات والموردين"
  }
 }

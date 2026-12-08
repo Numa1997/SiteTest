@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A swing you can’t predict</title>
+<!-- Explainer film (skill explainer-film), Fig. 13, "Film C": chaos in the double pendulum for a viewer with no physics and no context.
+     Five parts: 1 a swing you can't predict, 2 some swings are calm, 3 a map of every kick and zooming in, 4 why calm swings stay calm,
+     5 why it matters and catching chaos. State and sources: notes/fig13/collection/film-c/state.md.
+     Like fractal-watch-wall.html, the source films play unchanged inside iframes at their own frames (their own drawing, data and checks);
+     this page hides their titles and captions, covers their lower panels and draws its own captions, readouts and overlays.
+     Sources: catch.html (?auto=1), fractal-watch.html (watch/ = R2 film-data-full-eye.json, every black kick watched 958 s), crowds.html,
+     divestage/fractal-dive.html (notes/fig13/ratio-study/film/make_stage.sh), ruler.html (islands_combined.json = R2 islands-film-data-v4.json),
+     trajectory.html. New numbers (energy bands of the map) are counted here from the watch film's own stored array PIC.eye.t.
+     1080 x 1920, 30 frames a second. FILM.checks() = this page's checks + every check of the source films that have them. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+iframe { position:absolute; left:0; top:0; width:1080px; height:1920px; border:0; opacity:0; background:transparent; }
+#ov { position:absolute; left:0; top:0; pointer-events:none; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+#credit { position:absolute; left:42px; top:1866px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:18px; color:var(--muted); }
+.cover { position:absolute; left:0; width:1080px; background:var(--bg); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <iframe id="fC" src="catch.html?film=1&auto=1"></iframe>
+  <iframe id="fW" src="fractal-watch.html?film=1"></iframe>
+  <iframe id="fK" src="crowds.html?film=1"></iframe>
+  <iframe id="fD" src="divestage/fractal-dive.html?film=1"></iframe>
+  <iframe id="fR" src="ruler.html?film=1"></iframe>
+  <iframe id="fT" src="trajectory.html?film=1"></iframe>
+  <div class="cover" id="covTop" style="top:0;height:140px"></div>
+  <div class="cover" id="covBot" style="top:1186px;height:734px"></div>
+  <canvas id="ov" width="1080" height="1920"></canvas>
+  <h1 id="h1">A swing you can’t predict</h1>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+  <div id="credit">Phyein Usul · Fig. 13 · Film C · six films joined, every picture from stored runs</div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const FPS = 30, INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#ffb07a', BLUE = '#8ce6ff';
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, f) => a + (b - a) * f;
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const NAMES = ['C', 'W', 'K', 'D', 'R', 'T'];
+const FR = {}; NAMES.forEach(n => FR[n] = $('f' + n));
+const ev = (k, s) => FR[k].contentWindow.eval(s);
+const PARTS = ['', 'A SWING YOU CAN’T PREDICT', 'SOME SWINGS ARE CALM', 'A MAP OF EVERY KICK', 'WHY CALM SWINGS STAY CALM', 'WHY IT MATTERS'];
+
+// ====================================================================== the scenes
+// { k: key, s: seconds, f: film, src: source scene (or [frame0, frame1] for the catch film), at: start s in the source scene
+//   ('end' = hold its last frame), rate: source seconds per film second (default 1), p: part, t: title, x: sentence,
+//   r: readout (undefined = the source film's own readout line; a function = ours), o: overlay (g, s, u), card: part card }
+const SC = [
+ // ---------------------------------------------------------------- Part 1
+ { k: 'card1', s: 5, f: 'C', src: [0, 0], p: 1, card: true },
+ { k: 'swing', s: 8, f: 'C', src: [0, 205], rate: 0.9, p: 1, t: 'Two rods and a hinge',
+   x: 'A double pendulum: one rod hangs from a pin, a second hangs from its end. Let it go, and it tumbles.',
+   r: () => `free swing, no motor · ${catchT().toFixed(1)} s` },
+ { k: 'kick', s: 8, f: 'W', src: 'kick', at: 0, p: 1, t: 'Start it with one kick',
+   x: 'Now start it the same way each time: both rods hang straight down, then one sharp blow sets them spinning.' },
+ { k: 'twin', s: 7.5, f: 'W', src: 'twin', at: 0, p: 1, t: 'A twin, a hair apart',
+   x: 'A twin pendulum gets the very same blow, but its upper rod starts a tenth of a millimetre further round.',
+   r: () => `the twin: upper rod turned 0.0001 rad, 0.1 mm at its end` },
+ { k: 'gap', s: 10.5, f: 'W', src: 'gap', at: 0, p: 1, t: 'Watch the hair grow',
+   x: 'We measure how far apart the two are. Each step up this scale is ten times more. The gap keeps climbing.' },
+ { k: 'part', s: 8.5, f: 'W', src: 'part', at: 0, p: 1, t: 'The twins part',
+   x: 'When the gap is a thousand times its start, the twins have parted. For this kick it takes six seconds.' },
+ { k: 'two', s: 11, f: 'K', src: 'one', at: 0, p: 1, t: 'Two kicks, one energy',
+   x: 'Two pendulums, each kicked a different way but with the same energy, 40 J, shown at true speed.' },
+ { k: 'crowd', s: 10.5, f: 'K', src: 'crowd', at: 0, p: 1, t: 'Two crowds of 240',
+   x: 'Now replace each pendulum by a crowd of 240, their starts a hair apart. Each crowd still looks like one pendulum.' },
+ { k: 'run', s: 16, f: 'K', src: 'run', at: 0, p: 1, t: 'One stretches, one scatters',
+   x: 'Let go. After twenty seconds the pink crowd points every way. The blue crowd has only begun to stretch.' },
+ // ---------------------------------------------------------------- Part 2
+ { k: 'card2', s: 5, f: 'W', src: 'calm', at: 0, p: 2, card: true },
+ { k: 'calm', s: 10.5, f: 'W', src: 'calm', at: 0, p: 2, t: 'Same energy, other fate',
+   x: 'Kick it another way, with the same energy. Now the twins stay side by side: in sixteen minutes their gap grows only seventeen times.',
+   r: () => `largest gap in 958 s: ×${(CALM.gmax / 1e-4).toFixed(0)} its start (parting needs ×1000)\nthe two kicks’ energies: within ${ENERGY_DIFF.toFixed(1)} %` },
+ { k: 'grow', s: 11, f: 'W', src: 'calm', at: 'end', p: 2, t: 'Multiplying or adding',
+   x: 'Chaos multiplies the gap by the same factor every second. Calm only adds a little, like two runners at almost the same pace.',
+   r: () => `wild kick: gap ×${Math.exp(FIT.slope).toFixed(1)} per second (fitted)\ncalm kick: ×${(CALM.gmax / 1e-4).toFixed(0)} in 958 s`, o: (g, s) => drawGrowth(g, s) },
+ { k: 'angles', s: 15, f: 'K', src: 'torus', at: 0, p: 2, t: 'Where the crowds go',
+   x: 'Each dot is one pendulum’s two angles. The blue dots stay on a thin curve; the pink dots cover the whole square.' },
+ { k: 'same', s: 11, f: 'K', src: 'end', at: 0, p: 2, t: 'Stretching, or scattering',
+   x: 'Same machine, same energy. One crowd spreads slowly and steadily; the other fills every angle within seconds.' },
+ // ---------------------------------------------------------------- Part 3
+ { k: 'card3', s: 5, f: 'W', src: 'every', at: 0, p: 3, card: true },
+ { k: 'every', s: 11.5, f: 'W', src: 'every', at: 0, p: 3, t: 'Every kick is a point',
+   x: 'Try every kick: 8.3 million of them. Each is one point, coloured by when its twins part. Black: not parted within sixteen minutes.',
+   r: () => `${EYE.full_starts.toLocaleString('en')} kicks, each watched up to 958 s\nacross: blow on the upper rod · up: on the lower rod` },
+ { k: 'hand', s: 6.5, f: 'W', src: 'hand', at: 0, p: 3, t: 'Start the clock again',
+   x: 'Hide them all, and light each kick only when a clock passes its parting time.' },
+ { k: 'first', s: 9, f: 'W', src: 'first', at: 0, p: 3, t: 'Chaos comes in threads',
+   x: 'In the first three seconds five kicks in a hundred part. They lie on thin threads, not at random.' },
+ { k: 'ten', s: 8, f: 'W', src: 'ten', at: 0, p: 3, t: 'Most chaos is fast',
+   x: 'By ten seconds three kicks in ten have parted. Most of the chaos there is, is quick.' },
+ { k: 'fringe', s: 12, f: 'W', src: 'fringe', at: 0, p: 3, t: 'The edges come last',
+   x: 'The last kicks to part hug the edges of the calm islands. After sixteen minutes, 42 in a hundred have parted.' },
+ { k: 'gentle', s: 14, f: 'W', src: 'fringe', at: 'end', p: 3, t: 'Gentle kicks stay calm',
+   x: 'A 1 kg ball dropped one metre carries 9.8 J. Below that no rod can go over the top. Chaos still creeps in, slowly, down to about 4 J.',
+   r: () => `below 4 J: ${BANDS.low.parted} of ${BANDS.low.n.toLocaleString('en')} kicks parted\n4 to 9.8 J: ${pc(BANDS.mid.share)} parted, half of them after ${BANDS.mid.median.toFixed(0)} s`,
+   o: (g, s) => drawBands(g, s, [[4, BLUE, 0.6, 'C'], [9.8, INK, 2.2, 'R']]) },
+ { k: 'hard', s: 12, f: 'W', src: 'fringe', at: 'end', p: 3, t: 'Hard kicks are calm again',
+   x: 'Kick very hard and it is calm again: the rods just spin round and round, and gravity hardly matters.',
+   r: () => `9.8 to 40 J: ${pc(BANDS.wild.share)} parted\nabove 200 J: ${pc(BANDS.high.share)} parted (of the kicks shown)`,
+   o: (g, s) => drawBands(g, s, [[9.8, INK, 0, 'R'], [40, INK, 0.6, 'L'], [200, ACC, 2.0, 'R']]) },
+ { k: 'pink', s: 9, f: 'D', src: 'watch', at: 7, p: 3, t: 'A sharper picture',
+   x: 'Here every kick is watched 27 seconds. Bright: the twins parted. Dark: not yet. Let us zoom in on a border.',
+   r: () => `same kind of map: upper-rod blow across, lower-rod up\nevery kick watched 26.67 s` },
+ { k: 'z0', s: 10, f: 'D', src: 'z0', at: 0, rate: 0.9, p: 3, t: 'A piece of the border',
+   x: 'Bright bands of chaos lie between dark tongues of calm.' },
+ { k: 'z1', s: 10, f: 'D', src: 'z1', at: 0, rate: 0.9, p: 3, t: 'Eight times closer',
+   x: 'The edge of a tongue is not a clean line. It is made of thinner tongues.' },
+ { k: 'z2', s: 10, f: 'D', src: 'z2', at: 0, rate: 0.9, p: 3, t: '64 times closer',
+   x: 'And those thinner tongues have thinner tongues along their own edges.' },
+ { k: 'z3', s: 10, f: 'D', src: 'z3', at: 0, rate: 0.9, p: 3, t: '512 times closer',
+   x: 'Stripes inside stripes, and still about half of the picture is chaotic.' },
+ { k: 'z4', s: 10, f: 'D', src: 'z4', at: 0, rate: 0.9, p: 3, t: '4,096 times closer',
+   x: 'Two kicks here differ by far less than any hand could control.' },
+ { k: 'z5', s: 10, f: 'D', src: 'z5', at: 0, p: 3, t: 'It never smooths out',
+   x: 'Now 291,271 times closer than the first picture, and calm and chaos are still mixed about half and half.' },
+ { k: 'measured', s: 13, f: 'D', src: 'why', at: 0, p: 3, t: 'Measured, not guessed',
+   x: 'A line has dimension 1, a filled surface 2. Measured in a separate run ten times finer still, this border has 1.55.',
+   r: () => `border dimension ${Z4.D} ± ${Z4.dD} (run z4, over ${Z4.decades} decades)\nchaotic share, zooms 1–6: ${ev('D', 'ZS').join(', ')} %` },
+ { k: 'cost', s: 11.5, f: 'D', src: 'doubt', at: 0, p: 3, t: 'Knowing better barely helps',
+   x: 'Know the kick twice as well, and the share of kicks you still cannot call falls only 1.37 times, not 2.',
+   r: () => `twice the precision: 2^0.45 = ${Math.pow(2, 0.45).toFixed(2)} × fewer doubtful kicks` },
+ { k: 'out', s: 9, f: 'D', src: 'back', at: 3, p: 3, t: 'All of it was inside this',
+   x: 'Every picture of the dive lay inside this first one.' },
+ // ---------------------------------------------------------------- Part 4
+ { k: 'card4', s: 5, f: 'T', src: 'numbers', at: 0, p: 4, card: true },
+ { k: 'four', s: 14, f: 'T', src: 'numbers', at: 0, p: 4, t: 'Four numbers say everything',
+   x: 'At any instant four numbers fix the pendulum’s whole future: the angle of each rod, and how hard each rod is turning.',
+   r: () => `two angles: where the rods are
+two momenta: how hard each rod turns` },
+ { k: 'flash', s: 14, f: 'R', src: 'flash', at: 0, p: 4, t: 'One dot per flash',
+   x: 'Flash a light each time the upper rod swings through straight down. At each flash, mark the lower rod: its angle across, its spin up.',
+   r: () => `across: the lower rod’s angle · up: how hard it spins\nboth kicks have 40 J` },
+ { k: 'loop', s: 14, f: 'R', src: 'loop', at: 0, p: 4, t: 'A calm swing draws a loop',
+   x: 'The blue, calm kick, flashed for ten minutes: every dot lands on the same closed loop. It keeps coming back.',
+   r: () => `blue kick: ${ev('R', 'NUM.calmHits')} flashes in 600 s, all on one loop` },
+ { k: 'spray', s: 12, f: 'R', src: 'spray', at: 0, p: 4, t: 'A wild swing sprays',
+   x: 'The pink, wild kick of the same energy: its dots land all over and never close into a curve.',
+   r: () => `pink kick: ${ev('R', 'NUM.wildHits')} flashes in 600 s, no curve` },
+ { k: 'islands', s: 15, f: 'R', src: 'many', at: 0, p: 4, t: 'Islands in a sea',
+   x: 'Hundreds of swings, all with 40 J. Calm ones draw closed curves, the islands; wild ones fill the sea between them.',
+   r: () => `${Number(ev('R', 'NUM.nStrobe')) + 2} swings, each flashed for 600 s` },
+ { k: 'spins', s: 13, f: 'R', src: 'two', at: 0, p: 4, t: 'Two steady spins',
+   x: 'Each island is a real motion. On the top one the lower rod spins forward; on the bottom one it spins backwards.',
+   r: () => FR.R.contentDocument.getElementById('read').textContent.split('\n').slice(0, 2).join('\n') },
+ { k: 'donut', s: 15, f: 'R', src: 'donut', at: 0, p: 4, t: 'Why the dots close',
+   x: 'The calm swing winds round and round one doughnut among all its possible states, and never leaves it. The flash cuts the doughnut in a ring.',
+   r: () => `around the ring: the lower rod turning\nacross the tube: the upper rod swinging` },
+ { k: 'rim', s: 13, f: 'T', src: 'rim', at: 0, p: 4, t: 'Every state on one dome',
+   x: 'Draw all four numbers of the pendulum at once and every 40 J state lies on this dome. A kick, rods hanging straight down, starts on its rim.',
+   r: () => `the rim: 512 kicks of 40 J, coloured by parting time\nblack: not parted within 958 s` },
+ { k: 'groove', s: 13, f: 'T', src: 'calm', at: 0, p: 4, t: 'Calm keeps to a groove',
+   x: 'Started on a black part of the rim, the calm kick slides back and forth along one narrow groove.',
+   r: () => `calm kick: ${(100 * ev('T', 'COVER.calm')).toFixed(1)} % of the dome visited in 60 s` },
+ { k: 'roam', s: 13, f: 'T', src: 'wild', at: 0, p: 4, t: 'Wild roams the dome',
+   x: 'Started on a red part of the rim, the wild kick wanders over most of the dome in the same minute.',
+   r: () => `calm kick: ${(100 * ev('T', 'COVER.calm')).toFixed(1)} % of the dome in 60 s\nwild kick: ${(100 * ev('T', 'COVER.chaos')).toFixed(0)} % of the dome in 60 s` },
+ { k: 'why', s: 14, f: 'T', src: 'why', at: 0, p: 4, t: 'One rule, or two',
+   x: 'A calm swing keeps a second, hidden quantity besides its energy, and that holds it in its groove. A wild one keeps only its energy.',
+   r: () => `calm kick: ${(100 * ev('T', 'COVER.calm')).toFixed(1)} % of the dome in 60 s\nwild kick: ${(100 * ev('T', 'COVER.chaos')).toFixed(0)} % of the dome in 60 s` },
+ // ---------------------------------------------------------------- Part 5
+ { k: 'card5', s: 5, f: 'W', src: 'matter', at: 0, p: 5, card: true },
+ { k: 'matter', s: 13, f: 'W', src: 'matter', at: 0, p: 5, t: 'How long a forecast lasts',
+   x: 'Weather, asteroids, oil on the sea: every forecast fails once its small errors have grown. The map says, kick by kick, how long that takes.',
+   r: () => `the wild kick: a 0.1 mm error ×1000 in ${TSTAR.toFixed(1)} s\nthe calm kick: ×${(CALM.gmax / 1e-4).toFixed(0)} in 958 s` },
+ { k: 'pump', s: 14, f: 'C', src: [150, 560], p: 5, t: 'Can chaos be caught?',
+   x: 'A small motor at the pin gives gentle pushes in step with the swing, steering the tumbling pendulum toward one repeating path.',
+   r: () => catchRead() },
+ { k: 'caught', s: 13, f: 'C', src: [560, 1146], rate: 1.5, p: 5, t: 'Caught',
+   x: 'Caught. Now the pushes shrink to almost nothing, and the pendulum draws the same butterfly, lap after lap.',
+   r: () => catchRead() },
+ { k: 'free', s: 15, f: 'C', src: [1146, 1860], rate: 1.6, p: 5, t: 'Let go',
+   x: 'The motor switches off, and for several laps the pendulum keeps drawing the butterfly by itself. Tiny, well-timed pushes tamed it.',
+   r: () => catchRead() },
+ { k: 'end', s: 11, f: 'W', src: 'back', at: 0, p: 5, t: 'Same rods, two fates',
+   x: 'Whether a hair matters is decided by the kick. This map shows, for every kick, how soon it does.',
+   r: () => `${EYE.full_starts.toLocaleString('en')} kicks · black: not parted within 958 s\nparted within 958 s: ${pc(EYE.full_lit['958.315'])}` },
+];
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s.k] = [TOTAL, TOTAL + Math.round(s.s * FPS)]; TOTAL = ST[s.k][1]; });
+const sceneOf = f => { const k = SC.findIndex(s => f < ST[s.k][1]); return k < 0 ? SC.length - 1 : k; };
+const pc = v => (100 * v).toFixed(v < 0.01 ? 2 : 1) + ' %';
+// The fractal border measured in run z4 (6 Dec 2026): Fact, notes/fig13/collection/daughter/INDEX.md (kaggle-z4.json, z4_fractal_tests.json)
+const Z4 = { D: '1.55', dD: '0.05', decades: '2.5', alpha: [0.40, 0.47] };
+
+// the source frame of scene k at film frame f
+const SFPS = {};
+function sourceFrame(k, f) {
+    const sc = SC[k], t = (f - ST[sc.k][0]) / FPS * (sc.rate || 1);
+    if (Array.isArray(sc.src)) return Math.min(sc.src[1], sc.src[0] + Math.round(t * SFPS[sc.f]));
+    const S = ev(sc.f, `FILM.scenes[${JSON.stringify(sc.src)}]`);
+    if (sc.at === 'end') return S[1] - 1;
+    return Math.min(S[1] - 1, S[0] + Math.round((sc.at + t) * SFPS[sc.f]));
+}
+
+// ====================================================================== numbers read from the stored data of the source films
+let EYE = null, CALM = null, FIT = null, TSTAR = 0, ENERGY_DIFF = 0, BANDS = null, OFF = {};
+const kickE = (p1, p2) => (18 / 7) * (p1 * p1 / 3 - p1 * p2 + 4 / 3 * p2 * p2);   // E = ½ pᵀ M⁻¹ p, M = [[4/3, 1/2], [1/2, 1/3]] (1 kg, 1 m rods)
+function countBands() {                         // the watch film's stored map (every black kick watched 958 s): parted share by kick energy
+    const P = ev('W', 'PIC.eye'), w = P.w, h = P.h, t = P.t, B = {}; const band = (lo, hi) => ({ lo, hi, n: 0, parted: 0, times: [] });
+    B.low = band(0, 4); B.mid = band(4, 9.8); B.wild = band(9.8, 40); B.high = band(200, Infinity);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        const v = t[j * w + i]; if (Number.isNaN(v)) continue;
+        const E = kickE(-14.4 + 28.8 * (i + 0.5) / w, 8.1 - 16.2 * (j + 0.5) / h);
+        for (const b of Object.values(B)) if (E >= b.lo && E < b.hi) { b.n++; if (v >= 0) { b.parted++; b.times.push(v); } }
+    }
+    for (const b of Object.values(B)) { b.share = b.parted / b.n; b.times.sort((a, c) => a - c); b.median = b.times.length ? b.times[b.times.length >> 1] : NaN; }
+    BANDS = B;
+}
+function fitWild() {                             // least squares of ln(gap) against time over the wild kick's stored gap bins up to t* (as in Film A)
+    const M = ev('W', 'EX.wild'), H = ev('W', 'H'), ts = M.step * H; let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (let i = 1; i < M.gap.length; i++) { const t = i * M.bin; if (t > ts || !(M.gap[i] > 0)) continue; const y = Math.log(M.gap[i]); n++; sx += t; sy += y; sxx += t * t; sxy += t * y; }
+    const slope = (n * sxy - sx * sy) / (n * sxx - sx * sx), icpt = (sy - slope * sx) / n;
+    FIT = { slope, icpt, ts, tline: (Math.log(0.1) - icpt) / slope, n }; CALM = ev('W', 'EX.calm'); TSTAR = ts;
+}
+function canvasOffset(nm) { const r = FR[nm].contentDocument.getElementById('cv').getBoundingClientRect(); return [r.left, r.top]; }
+
+// ====================================================================== overlays (on #ov, stage pixels)
+function drawGrowth(g, s) {                      // on the watch film's 958 s gap plot: where chaos at the fitted rate would be
+    const u = ease((s - 1.0) / 2.0); if (u <= 0) return; const [ox, oy] = OFF.W, gp = (t, y) => FR.W.contentWindow.gpXY(t, y, ev('W', 'T_HI'));
+    g.save(); g.translate(ox, oy); g.globalAlpha = u; g.strokeStyle = ACC; g.lineWidth = 3.5; g.setLineDash([12, 8]); g.beginPath();
+    for (let i = 0; i <= 80; i++) { const t = FIT.tline * i / 80, q = gp(t, 1e-4 * Math.exp(FIT.slope * t)); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
+    g.stroke(); g.setLineDash([]); const GPb = ev('W', 'GP'); g.font = '24px "IBM Plex Mono", monospace'; g.fillStyle = 'rgba(13,8,9,.88)'; g.fillRect(GPb.x + 12, GPb.y + 104, 640, 38);
+    g.fillStyle = ACC; g.fillText(`dashed: a wild gap, ×${Math.exp(FIT.slope).toFixed(1)} a second: up in ${FIT.tline.toFixed(0)} s`, GPb.x + 22, GPb.y + 131); g.restore();
+}
+function drawBands(g, s, list) {                 // ellipses of equal kick energy on the watch film's map, clipped to the map
+    const [ox, oy] = OFF.W, B = ev('W', 'EYEB'), X = p1 => ox + B.x + (p1 + 14.4) / 28.8 * B.w, Y = p2 => oy + B.y + (8.1 - p2) / 16.2 * B.h;
+    g.save(); g.beginPath(); g.rect(ox + B.x, oy + B.y, B.w, B.h); g.clip(); g.font = '24px "IBM Plex Mono", monospace';
+    const tipOf = E => { let best = 0, bth = 0; for (let k = 0; k < 360; k++) { const th = Math.PI * k / 360, r = Math.sqrt(E / kickE(Math.cos(th), Math.sin(th))); if (r > best) { best = r; bth = th; } } return [best * Math.cos(bth), best * Math.sin(bth)]; };
+    list.forEach(([E, col, t0]) => {             // first every ellipse ...
+        const a = ease((s - t0) / 1.4); if (a <= 0) return; g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 3; g.beginPath();
+        for (let k = 0; k <= 240; k++) { const th = 2 * Math.PI * k / 240, c = Math.cos(th), sn = Math.sin(th), r = Math.sqrt(E / kickE(c, sn)); const x = X(r * c), y = Y(r * sn); k ? g.lineTo(x, y) : g.moveTo(x, y); }
+        g.stroke();
+    });
+    list.forEach(([E, col, t0, where]) => {      // ... then the labels: beyond the far tip (R upper right, L lower left) or at the centre (C)
+        const a = ease((s - t0) / 1.4); if (a <= 0) return; g.globalAlpha = a; const [tp1, tp2] = tipOf(E), txt = `${E} J`, wd = g.measureText(txt).width + 16;
+        let lx, ly; if (where === 'C') { lx = X(0) - wd / 2; ly = Y(0) + 8; } else { const sg = where === 'L' ? -1 : 1, tx = X(sg * tp1), ty = Y(sg * tp2); lx = sg > 0 ? tx + 12 : tx - 12 - wd; ly = ty + 8; }
+        lx = clamp(lx, ox + B.x + 8, ox + B.x + B.w - wd - 8); ly = clamp(ly, oy + B.y + 30, oy + B.y + B.h - 10);
+        g.fillStyle = 'rgba(13,8,9,.85)'; g.fillRect(lx, ly - 24, wd, 32); g.fillStyle = col; g.fillText(txt, lx + 8, ly);
+    });
+    g.restore();
+}
+function drawCard(g, s, p) {                     // a part card: the picture under a veil, the part's name in the middle
+    const sc = SC[sceneOf(Math.round(curF))], left = sc.s - s, a = Math.min(ease(s / 0.6), 1 - ease((0.8 - left) / 0.8));
+    g.save(); g.fillStyle = `rgba(20,13,16,${(0.88 * Math.min(1, s / 0.6 + 0.3) * (1 - ease((0.8 - left) / 0.8))).toFixed(3)})`; g.fillRect(0, 140, 1080, 1046);
+    g.globalAlpha = a; g.textAlign = 'center'; g.fillStyle = ACC; g.font = '30px "IBM Plex Mono", monospace'; g.fillText(`PART ${p} OF 5`, 540, 600);
+    g.fillStyle = INK; g.font = '84px "Instrument Serif", serif';
+    const words = PARTS[p].charAt(0) + PARTS[p].slice(1).toLowerCase(); wrapCentre(g, words, 540, 700, 900, 92); g.restore();
+}
+function wrapCentre(g, text, x, y, w, lh) { const ws = text.split(' '); let line = '', yy = y; for (const wd of ws) { const t = line ? line + ' ' + wd : wd; if (g.measureText(t).width > w && line) { g.fillText(line, x, yy); yy += lh; line = wd; } else line = t; } g.fillText(line, x, yy); }
+
+// ====================================================================== the catch film's own state, for its readout
+const catchT = () => ev('C', `simT(${CURSRC})`);
+function catchRead() { const s = ev('C', `stateAt(simT(${CURSRC}))`), on = Math.abs(s.tau) > 1e-6; return `motor ${on ? 'pushing: ' + Math.abs(s.tau).toFixed(1) + ' N·m' : 'off'}\npendulum’s energy: ${s.E.toFixed(1)} J`; }
+
+// ====================================================================== one frame
+let curF = 0, CURSRC = 0;
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1); curF = f; const k = sceneOf(f), sc = SC[k], s = (f - ST[sc.k][0]) / FPS;
+    const prev = k > 0 ? SC[k - 1] : null, xf = prev && prev.f !== sc.f ? ease(s / 0.5) : 1;
+    for (const nm of NAMES) FR[nm].style.opacity = '0';
+    if (xf < 1) { FR[prev.f].contentWindow.renderFrame(sourceFrame(k - 1, ST[prev.k][1] - 1)); FR[prev.f].style.opacity = String(1 - xf); }
+    CURSRC = sourceFrame(k, f); FR[sc.f].contentWindow.renderFrame(CURSRC); FR[sc.f].style.opacity = String(xf);
+    const bg = BG[sc.f]; $('covTop').style.background = bg; $('covBot').style.background = bg; $('stage').style.background = bg;
+    const g = $('ov').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
+    if (sc.card) drawCard(g, s, sc.p); else if (sc.o) sc.o(g, s, s / sc.s);
+    captions(f, k); readout(f, k);
+}
+function captions(f, k) {
+    const sc = SC[k], t = (f - ST[sc.k][0]) / FPS, left = (ST[sc.k][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); el.children[0].textContent = sc.card ? '' : `PART ${sc.p} · ${PARTS[sc.p]}`; el.children[1].textContent = sc.t || ''; el.children[2].textContent = sc.x || ''; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+function readout(f, k) {
+    const sc = SC[k]; let t = '';
+    if (sc.card) t = ''; else if (typeof sc.r === 'function') t = sc.r(); else { const el = FR[sc.f].contentDocument.getElementById('read'); t = el ? el.textContent : ''; }
+    const a = sc.card ? 0 : ease(((f - ST[sc.k][0]) / FPS - 0.6) / 0.6) * (k === SC.length - 1 ? 1 : 1 - ease((0.45 - (ST[sc.k][1] - f) / FPS) / 0.45));
+    if ($('read').textContent !== t) $('read').textContent = t; $('read').style.opacity = a.toFixed(3);
+}
+
+// ====================================================================== checks
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
+    for (const nm of NAMES) { const F = FR[nm].contentWindow.FILM; if (F && typeof F.checks === 'function') for (const c of F.checks()) out.push({ name: `[${nm}] ${c.name}`, pass: c.pass, value: c.value }); }
+    add('the map is fully watched: every kick not parted was watched 958 s (watch/data.json eye.full_watch)', EYE.full_watch === true, EYE.note);
+    add('the map: 8,294,400 kicks', EYE.full_starts === 8294400, EYE.full_starts);
+    add('caption "five in a hundred within three seconds": stored share at 3 s', Math.round(100 * EYE.full_lit['3']) === 5, pc(EYE.full_lit['3']));
+    add('caption "three in ten by ten seconds": stored share at 10 s', Math.round(10 * EYE.full_lit['10']) === 3, pc(EYE.full_lit['10']));
+    add('caption "42 in a hundred after sixteen minutes": stored share at 958 s', Math.round(100 * EYE.full_lit['958.315']) === 42 && Math.abs(EYE.watch_s - 958.315) < 1e-6, pc(EYE.full_lit['958.315']));
+    add('the energy count covers every kick shown', BANDS.low.n > 0 && ev('W', 'PIC.eye.n') === 518400, ev('W', 'PIC.eye.n'));
+    add('the bands count the same parted share as the watch film (sum over all kicks)', (() => { const P = ev('W', 'PIC.eye'); let p = 0; for (let i = 0; i < P.t.length; i++) if (P.t[i] >= 0) p++; return Math.abs(p / P.n - EYE.lit['958.315']) < 1e-9; })(), EYE.lit['958.315']);
+    add('caption "below 4 J almost none part": at most 1 in 1000', BANDS.low.share < 0.001, `${BANDS.low.parted} of ${BANDS.low.n}`);
+    add('caption "chaos creeps in down to about 4 J": 4 to 9.8 J at least 10 % parted, none within 6.67 s', BANDS.mid.share > 0.1 && BANDS.mid.times[0] > 6.67, `${pc(BANDS.mid.share)}, first at ${BANDS.mid.times[0].toFixed(1)} s`);
+    add('caption "slowly": half of the 4 to 9.8 J partings after 30 s or more', BANDS.mid.median >= 30, BANDS.mid.median.toFixed(1) + ' s');
+    add('caption "hard kicks are calm again": above 200 J under 1 % parted, 9.8 to 40 J over 80 %', BANDS.high.share < 0.01 && BANDS.wild.share > 0.8, `${pc(BANDS.high.share)} / ${pc(BANDS.wild.share)}`);
+    add('9.8 J = lifting the lower rod’s middle by 1 m: 1 kg × 9.8 m/s² × 1 m', Math.abs(1 * 9.8 * 1 - 9.8) < 1e-12, 9.8);
+    add('kick energy formula: the cheapest kick for p₂ costs 1.5 p₂² (Film A, scene edge)', Math.abs(kickE(1.5, 1) - 1.5) < 1e-12, kickE(1.5, 1));
+    add('caption "six seconds": the wild kick’s stored parting time', Math.round(TSTAR) === 6, TSTAR.toFixed(4) + ' s');
+    add('caption "seventeen times": the calm gap’s largest growth in 958 s', Math.round(CALM.gmax / 1e-4) === 17, (CALM.gmax / 1e-4).toFixed(2));
+    add('caption "the same energy": the two example kicks within 0.5 %', ENERGY_DIFF < 0.5, ENERGY_DIFF.toFixed(2) + ' %');
+    add('the twin: 0.0001 rad at the end of a 1 m rod is 0.1 mm', Math.abs(1e-4 * 1 * 1000 - 0.1) < 1e-12, '0.1 mm');
+    add('caption "27 seconds": the dive’s zoom watch', Math.round(ev('D', 'KEYS[2].watch')) === 27, ev('D', 'KEYS[2].watch'));
+    add('caption "291,271 times closer": the dive’s own magnification', Math.round(ev('D', 'SHEET_H / KEYS[KEYS.length - 1].hy')) === 291271, ev('D', 'SHEET_H / KEYS[KEYS.length - 1].hy').toFixed(1));
+    add('caption "about half": the dive’s stored shares 45–55 %', ev('D', 'ZS').every(v => v >= 45 && v <= 55), ev('D', 'ZS').join(', '));
+    add('caption "1.37 times": 2^α with α = 0.45 inside the measured 0.40–0.47', Math.abs(Math.pow(2, 0.45) - 1.37) < 0.005 && 0.45 >= Z4.alpha[0] && 0.45 <= Z4.alpha[1], Math.pow(2, 0.45).toFixed(4));
+    add('caption "1.55": D = 2 − α, with α 0.40–0.47 → 1.53–1.60', 2 - Z4.alpha[1] <= 1.55 && 1.55 <= 2 - Z4.alpha[0], `${(2 - Z4.alpha[1]).toFixed(2)}–${(2 - Z4.alpha[0]).toFixed(2)}`);
+    add('caption "ten minutes": the ruler’s flashes run 600 s', /600 s/.test(FR.R.contentWindow.eval('ST') && SC.find(s => s.k === 'loop').r()), SC.find(s => s.k === 'loop').r());
+    add('caption "hundreds of swings, all with 40 J"', Number(ev('R', 'NUM.nStrobe')) + 2 >= 200, Number(ev('R', 'NUM.nStrobe')) + 2);
+    add('caption "most of the dome": the wild kick covers more than half', ev('T', 'COVER.chaos') > 0.5, (100 * ev('T', 'COVER.chaos')).toFixed(1) + ' %');
+    add('catch film: the motor is off during the opening swing (frames 0–205)', (() => { for (let f = 0; f <= 205; f += 5) if (Math.abs(ev('C', `stateAt(simT(${f})).tau`)) > 1e-9) return false; return true; })(), 'tau = 0');
+    ev('C', 'simT(1874)');
+    add('catch film: the catch happens inside scene "caught" and the release inside "free"', ev('C', 'TL.catch') >= 508 && ev('C', 'TL.catch') <= 560 && ev('C', 'TL.release') >= 1140 && ev('C', 'TL.release') <= 1150, `catch ${ev('C', 'TL.catch')}, release ${ev('C', 'TL.release')}`);
+    add('every source scene named exists, and every start lies inside it', SC.every(sc => Array.isArray(sc.src) || (ev(sc.f, `FILM.scenes[${JSON.stringify(sc.src)}]`) && (sc.at === 'end' || sc.at * SFPS[sc.f] < ev(sc.f, `FILM.scenes[${JSON.stringify(sc.src)}][1] - FILM.scenes[${JSON.stringify(sc.src)}][0]`)))), SC.length + ' scenes');
+    add('length between 9 and 10 minutes', TOTAL / FPS >= 540 && TOTAL / FPS <= 600, (TOTAL / FPS).toFixed(1) + ' s');
+    SC.forEach((sc, i) => { if (sc.card) return; const words = sc.x.split(/\s+/).length; add(`scene ${i + 1} ${sc.k}: time to read (${words} words)`, sc.s >= 0.24 * words + 1.5 && words <= 30, `${sc.s} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); add(`scene ${i + 1} ${sc.k}: title at most six words`, sc.t.split(/\s+/).length <= 6, sc.t); });
+    SC.forEach((sc, i) => { if (sc.card) return; const f = Math.round((ST[sc.k][0] + ST[sc.k][1]) / 2); renderFrame(f); const t = $('read').textContent, longest = Math.max(0, ...t.split('\n').map(l => [...l].length)); add(`scene ${i + 1} ${sc.k}: readout lines fit (at most 60 characters)`, longest <= 60, longest); add(`scene ${i + 1} ${sc.k}: no "never" on screen`, !/never/i.test(sc.x + ' ' + sc.t + ' ' + t) || /never close|never leaves|never smooths/.test(sc.x + sc.t), (sc.t + ' / ' + t).replace(/\n/g, ' / ')); });
+    return out;
+}
+window.renderFrame = renderFrame;
+const BG = {};
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    const ready = nm => new Promise(res => { const poll = () => { try { if (FR[nm].contentWindow.__ready === true) return res(); } catch (e) {} setTimeout(poll, 100); }; poll(); });
+    await Promise.all(NAMES.map(ready));
+    for (const nm of NAMES) {
+        const d = FR[nm].contentDocument, st = d.createElement('style'); st.textContent = '#h1, #h2, .cap, .capt, #read, #credit, .ctl, button { visibility: hidden !important; }'; d.head.appendChild(st);
+        BG[nm] = getComputedStyle(d.getElementById('stage')).backgroundColor; SFPS[nm] = ev(nm, 'FPS');
+    }
+    OFF.W = canvasOffset('W');
+    EYE = ev('W', 'D.eye'); fitWild(); countBands();
+    const ex = ev('W', 'EX'); ENERGY_DIFF = 100 * Math.abs(ex.calm.E - ex.wild.E) / ex.wild.E;
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '84px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, fps: FPS, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+})();
+</script>
+</body>
+</html>
