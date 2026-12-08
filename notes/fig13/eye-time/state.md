@@ -103,3 +103,5 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
 - Open: "between" (class 3) is painted on the chaos scale; shear also parts early, not only late.
 - Test sheets in R2 (run 48119574734, read back): data/fig13/fractal-time/2026-12-08/eye-in-time/v3-test-sheet-1.jpg (e5be4134...),
   v3-test-sheet-2.jpg (a5e53468...). Full render waits for Numa's go-ahead (standing rule: test stills first).
+
+- 8 Dec 23:04 Berlin: Numa chose "Hold" on the render card. Nothing renders; stills stay in R2 for review. Wait for his word.
