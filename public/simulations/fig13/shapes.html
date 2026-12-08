@@ -6,16 +6,24 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Change the pendulum's shape</title>
-<!-- Fig. 13, task C: the kick map as the lower rod changes its length and mass. A slider (or Play) walks along one curve of shapes; the
-     page shows the pendulum at that shape and the stored kick map computed for it. Only stored frames are shown: each curve has 48 computed
-     shapes (Kaggle sweeps lam48, mu48, cdiag48), and the slider snaps to them; nothing between two frames is invented.
-     Data: curves/<sweep>/frames.json + kick_KK.png, painted on the fixed warm scale by tools/fig13/paint_sweep_frames.py (Kaggle CPU) from the
-     stored t* (R2 indexes notes/fig13/runs/r2/kaggle-lam48.json, kaggle-mu48.json, kaggle-cdiag48.json; pictures: sweeps-curves.json).
-     Every map was watched 100 units = 31.9 s only: black = not parted within 31.9 s; the colours stop at orange.
-     7 December 2026 (organiser thread): moved here from tools/fig13/gift/ (one copy only) and put on the Fig. 13 page, section #ratios, as
-     the station "Walk along a curve of shapes" (?embed=1: no title, the page is told its height). Each curve reads its own R2 folder
-     (table CURVES); a fourth curve, canti48 (curve B: mu = s, lam = 1/s, so m2 l2 = m1 l1), is listed and switches itself on as soon as
-     its frames.json is in R2, with no change here. ?data=<folder>/ reads every curve from <folder><curve>/ instead (local tests). -->
+<!-- Fig. 13, task C: the kick map as the lower rod changes its mass ratio mu = m2/m1 and its length ratio lam = l2/l1.
+     Two independent bars, mu and lam (and a small (mu, lam) plane that can be dragged to move both at once), choose any shape from
+     1/4 to 4 in each. The page shows the STORED kick map nearest to that shape (distance measured in log mu, log lam) and says how far
+     the shape shown is from the shape asked for. Nothing between stored maps is computed or blended into a new map.
+     Stored maps: four curves of 48 computed shapes each, painted on the fixed warm scale (Kaggle sweeps lam48: mu = 1; mu48: lam = 1;
+     cdiag48: mu = lam; canti48: mu lam = 1). In the (mu, lam) plane they are four straight lines through (1, 1) in log axes, so a
+     shape away from them is shown by its nearest stored neighbour: up to a factor 1.7 off in mu or lam (worst case, between two lines
+     at the edge of the range). The plane picture shows every stored shape as a dot.
+     Smoothness (8 December 2026): the 192 stored PNGs are 40.5 MB, about 32 s on a 10 Mbit/s phone line, so a first drag used to outrun
+     them (measured: 5 of 48 maps seen in a 3 s sweep). Each map now also has a small copy (WebP 640 x 360, quality 80, 3.3 MB for all
+     192, tools/fig13/shape_previews.py, R2 sweeps-curves-previews/, index notes/fig13/runs/r2/sweeps-curves-previews.json). The page
+     fetches all small copies first, nearest shapes first, then the PNGs; while a bar moves it shows the small copy, and when the bar rests
+     the stored PNG replaces it. A new picture is drawn once into one of two stacked canvases, which fades in over the other in 0.14 s
+     (a CSS opacity transition). After the fade the top canvas holds exactly the stored PNG (window.__check() reads the pixels back).
+     Phone: the two bars sit directly under the map, so thumb and map are on screen together at 390 px.
+     Data: curves/<sweep>/frames.json + kick_KK.png (R2 indexes notes/fig13/runs/r2/sweeps-curves*.json); ?data=<folder>/ reads every
+     curve from <folder><curve>/ and the colour table from <folder>lut.json instead (local tests). ?embed=1: no title; the parent page is
+     told this page's height. Every map was watched 100 units = 31.9 s only: black = not parted within 31.9 s; the colours stop at orange. -->
 <style>
 @font-face { font-family: 'Instrument Serif'; src: url(../../fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
 @font-face { font-family: 'IBM Plex Sans'; src: url(../../fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
@@ -25,45 +33,77 @@ html, body { margin:0; background:var(--bg); color:var(--ink); font-family:'IBM 
 main { max-width:1200px; margin:0 auto; padding:18px 20px 30px; }
 h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:42px; margin:0; line-height:1.05; }
 .sub { color:var(--ink2); font-size:17px; margin:8px 0 14px; max-width:900px; }
-.row { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--ink2); }
+.row { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--ink2); }
 button { font-family:'IBM Plex Mono',monospace; font-size:14px; background:transparent; color:var(--ink); border:1px solid var(--line); padding:7px 11px; cursor:pointer; }
 button.on { border-color:var(--accent); color:var(--accent); }
 button:disabled { opacity:.4; cursor:default; }
-#sliderBox { margin:14px 0 6px; }
-#s { width:100%; accent-color:#ffb07a; height:28px; }
-#ticks { position:relative; height:20px; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--muted); }
-#ticks span { position:absolute; transform:translateX(-50%); }
-#stage { display:grid; grid-template-columns: 300px 1fr; gap:16px; margin-top:14px; align-items:start; }
-@media (max-width: 760px) { #stage { grid-template-columns: 1fr; } h1 { font-size:32px; } main { padding:14px 16px 24px; } }
-.box { border:1px solid var(--line); padding:10px; }
-#pen { width:100%; height:auto; display:block; }
-#map { width:100%; height:auto; display:block; image-rendering:pixelated; background:#000; }
-#read { font-family:'IBM Plex Mono',monospace; font-size:15px; line-height:1.6; color:var(--ink2); white-space:pre-wrap; margin-top:10px; }
-#bar { width:100%; height:14px; display:block; margin-top:8px; }
+#stage { display:grid; grid-template-columns: minmax(0, 1fr) 300px; gap:16px; align-items:start; }
+#mapcol { min-width:0; }
+#maps { position:relative; width:100%; aspect-ratio:16 / 9; background:#000; }
+.map { position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .14s linear; }
+.map.top { z-index:2; } .map.under { z-index:1; opacity:1; transition:none; }
+#bar { width:100%; height:12px; display:block; margin-top:6px; }
 .cap { font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--muted); margin-top:4px; }
-html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6px; }
+.knob { margin-top:10px; }
+.knob .lab { display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:15px; color:var(--ink2); }
+.knob .lab b { color:var(--accent); font-weight:400; }
+.knob input { width:100%; margin:4px 0 0; accent-color:#ffb07a; height:34px; touch-action:pan-y; }
+.ticks { position:relative; height:18px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin:0 11px; }
+.ticks span { position:absolute; transform:translateX(-50%); }
+#side { display:flex; flex-direction:column; gap:12px; }
+.box { border:1px solid var(--line); padding:10px; }
+#plane { width:100%; height:auto; display:block; touch-action:none; cursor:crosshair; }
+#pen { width:100%; height:auto; display:block; }
+#read { font-family:'IBM Plex Mono',monospace; font-size:14px; line-height:1.55; color:var(--ink2); white-space:pre-wrap; }
+#load { font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--muted); }
+#walk { margin-top:12px; }
 #note { font-size:14px; color:var(--muted); margin-top:14px; max-width:900px; line-height:1.5; }
+#note summary { cursor:pointer; color:var(--ink2); }
+@media (max-width: 760px) {
+  h1 { font-size:32px; } main { padding:12px 12px 24px; }
+  #stage { grid-template-columns: 1fr; gap:10px; }
+  #side { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  #side .wide { grid-column: 1 / -1; }
+  #pen { max-height:260px; object-fit:contain; }
+}
+html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Change the pendulum’s shape</h1>
-  <div class="sub">Move the bar, or press Play. The lower rod changes; the map of how soon twin pendulums part changes with it.</div>
-  <div class="row">
-    <span>which change</span>
-    <button data-c="lam48">length only (λ)</button><button data-c="mu48">mass only (μ)</button><button data-c="cdiag48">length and mass together</button><button data-c="canti48">short and heavy to long and light</button>
-    <button id="play">▶ Play</button>
-  </div>
-  <div id="sliderBox"><input type="range" id="s" min="0" max="47" step="1" value="23"><div id="ticks"></div></div>
+  <div class="sub">Move the two bars, one for the lower rod’s mass and one for its length, or drag the point in the small square to move both at once. The map of how soon twin pendulums part changes with the shape.</div>
   <div id="stage">
-    <div class="box"><canvas id="pen" width="300" height="420"></canvas><div id="read"></div></div>
-    <div class="box"><img id="map" alt="kick map at this shape"><canvas id="bar" width="900" height="14"></canvas>
-      <div class="cap">colour: parting time 0.3 s (dark red) … 31.9 s (orange) · black: not parted within 31.9 s · axes: spin X across, fold Y up</div></div>
+    <div id="mapcol">
+      <div id="maps"><canvas class="map" width="960" height="540" aria-label="kick map of the shape shown"></canvas><canvas class="map" width="960" height="540" aria-hidden="true"></canvas></div>
+      <canvas id="bar" width="900" height="12"></canvas>
+      <div class="cap">colour: parting time 0.3 s (dark red) … 31.9 s (orange) · black: not parted within 31.9 s · across: spin X, up: fold Y</div>
+      <div class="knob"><div class="lab"><label for="mu">mass ratio μ = m₂/m₁</label><b id="muv"></b></div>
+        <input type="range" id="mu" min="-2" max="2" step="0.005" value="0"><div class="ticks" id="mut"></div></div>
+      <div class="knob"><div class="lab"><label for="lam">length ratio λ = l₂/l₁</label><b id="lamv"></b></div>
+        <input type="range" id="lam" min="-2" max="2" step="0.005" value="0"><div class="ticks" id="lamt"></div></div>
+      <div class="row" id="walk"><span>walk a curve</span>
+        <button data-c="lam48">length only</button><button data-c="mu48">mass only</button><button data-c="cdiag48">both together</button><button data-c="canti48">short heavy → long light</button>
+        <button id="play">▶ Play</button></div>
+    </div>
+    <div id="side">
+      <div class="box"><canvas id="plane" width="300" height="300" aria-label="the (μ, λ) plane: dots are the computed shapes"></canvas>
+        <div class="cap">dots: the 192 computed shapes · ring: your shape · filled: the map shown</div></div>
+      <div class="box"><canvas id="pen" width="300" height="420"></canvas></div>
+      <div class="box wide"><div id="read"></div><div id="load"></div></div>
+    </div>
   </div>
-  <div id="note">Each curve has 48 computed shapes; the bar snaps to them and shows only stored maps, painted on the fixed scale and read back
-    pixel by pixel. Every map was watched 31.9 s, so its black means “not parted within 31.9 s”, nothing more. Axes: each kick is drawn on
-    its spin and fold axes, on which the kick’s energy is X² + Y²; the window grows with the shape so that it always reaches four times
-    the energy needed to turn both rods over the top.</div>
+  <details id="note"><summary>What the picture is, and what it is not</summary>
+    <p>The bars choose any shape from μ = 1/4 to 4 and λ = 1/4 to 4. Only 192 shapes were computed: 48 along each of four lines in the
+    small square (λ alone, μ alone, both equal, and μλ = 1). The map shown is always the stored map of the computed shape nearest to the
+    one you chose; the readout gives both shapes and how far apart they are. Away from the four lines that gap reaches a factor of about
+    1.7 in μ or λ, so there the map belongs to a neighbouring shape, not to yours. While a bar moves, the page shows a small copy of each stored map (640 × 360
+    pixels, compressed; its colours differ from the stored map's by 2.4 of 255 on average at most), so that the pictures keep up with a
+    finger on a phone; when the bar rests, the stored map itself replaces it. When the picture changes, the old one fades into the new
+    one over 0.14 s; that fade is a passage between two stored maps, not a computed map, and when it ends the picture is the stored map
+    pixel for pixel. Every map was watched 31.9 s, so its black means “not parted within 31.9 s”, nothing more. Each kick is drawn on
+    its spin and fold axes, on which its energy is X² + Y²; the window grows with the shape so that it always reaches four times the
+    energy needed to turn both rods over the top.</p></details>
 </main>
 <script>
 'use strict';
@@ -71,55 +111,189 @@ const Q = new URLSearchParams(location.search), $ = id => document.getElementByI
 // where each curve's frames live (R2, one copy each; indexes notes/fig13/runs/r2/sweeps-curves*.json); ?data= overrides for a local test
 const CURVES = { lam48: R2 + 'sweeps-curves/lam48/', mu48: R2 + 'sweeps-curves/mu48/', cdiag48: R2 + 'sweeps-curves-cdiag48/cdiag48/', canti48: R2 + 'sweeps-curves-canti48/canti48/' };
 const LUT = Q.get('data') ? Q.get('data') + 'lut.json' : R2 + 'sweeps-curves/lut.json';
-const base = c => Q.get('data') ? Q.get('data') + c + '/' : CURVES[c], ORDER = ['cdiag48', 'canti48', 'lam48', 'mu48'];
+const base = c => Q.get('data') ? Q.get('data') + c + '/' : CURVES[c];
+const prev = c => Q.get('data') ? Q.get('data') + 'prev/' + c + '/' : R2 + 'sweeps-curves-previews/' + c + '/';   // the small moving pictures (tools/fig13/shape_previews.py)
+const NAMES = { lam48: 'length only', mu48: 'mass only', cdiag48: 'both together', canti48: 'short heavy → long light' };
+const FADE = Q.has('fade') ? Number(Q.get('fade')) : 140, DECODE_AHEAD = 12, KEEP = 40, PARALLEL = 6;
 if (Q.get('embed') === '1') document.documentElement.classList.add('embed');
-const SW = {}, imgs = {}; let CUR = null, k = 23, playing = false, dir = 1, timer = null;
-async function load(c) {
-    if (SW[c]) return SW[c];
-    try { const r = await fetch(base(c) + 'frames.json'); if (!r.ok) throw 0; SW[c] = await r.json(); } catch (e) { SW[c] = null; }
-    return SW[c];
+
+const SH = [];                 // every stored shape: { c, i, mu, lam, u, v, f, L: { p: preview layer, f: stored PNG layer } }
+let U = 0, V = 0, lastInput = -1e9;   // the asked shape: u = log2 mu, v = log2 lam
+let target = null, shown = null, shownLayer = null, fadeStart = -1e9, fading = false, dirty = true;
+const layer = url => ({ url, blob: null, bmp: null, decoding: null, req: false });
+
+// ---------- data -----------------------------------------------------------------------------------------------------------------
+async function loadCurve(c) {
+    try { const r = await fetch(base(c) + 'frames.json'); if (!r.ok) throw 0; const d = await r.json();
+          d.frames.forEach((f, i) => SH.push({ c, i, mu: f.mu, lam: f.lam, u: Math.log2(f.mu), v: Math.log2(f.lam), f,
+              L: { p: layer(prev(c) + f.file.replace('.png', '.webp')), f: layer(base(c) + f.file) } }));
+          return true; } catch (e) { return false; }
 }
-function frameImg(c, i) { const key = c + i; if (!imgs[key]) { const im = new Image(); im.src = base(c) + SW[c].frames[i].file; imgs[key] = im; } return imgs[key]; }
-function ticks() {
-    const T = $('ticks'); T.innerHTML = ''; if (!CUR) return; const F = SW[CUR].frames;
-    for (const i of [0, 12, 23, 35, 47]) { const f = F[i], s = CUR === 'mu48' ? f.mu : f.lam, sp = document.createElement('span'); sp.style.left = (i / 47 * 100) + '%'; sp.textContent = (CUR === 'mu48' ? 'μ ' : 'λ ') + s.toFixed(2); T.appendChild(sp); }
+const d2 = (s, u, v) => (s.u - u) ** 2 + (s.v - v) ** 2;
+const has = s => s.L.p.blob || s.L.f.blob;
+function nearest(u, v, needBlob) {
+    let best = null, bd = Infinity;
+    for (const s of SH) { if (needBlob && !has(s)) continue; const d = d2(s, u, v); if (d < bd - 1e-12) { bd = d; best = s; } }
+    return best;
+}
+let fetching = 0, fetched = { p: 0, f: 0 };
+function pump() {                                       // every preview first (3.3 MB), then every stored PNG (40.5 MB); nearest first
+    while (fetching < PARALLEL) {
+        let best = null, bd = Infinity, which = null;
+        for (const k of ['p', 'f']) { for (const s of SH) if (!s.L[k].blob && !s.L[k].req) { const d = d2(s, U, V); if (d < bd) { bd = d; best = s; } }
+                                      if (best) { which = k; break; } }
+        if (!best) return;
+        const l = best.L[which]; l.req = true; fetching++;
+        fetch(l.url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+            .then(b => { l.blob = b; fetched[which]++; })
+            .catch(e => { console.error('picture', l.url, e); l.req = false; l.failed = (l.failed || 0) + 1; })
+            .finally(() => { fetching--; showLoad(); retarget(); if (!(l.failed > 2)) pump(); });
+    }
+}
+function decode(l) {                                    // bitmap from the stored bytes, off the main thread
+    if (l.bmp || l.decoding || !l.blob) return l.decoding;
+    l.decoding = createImageBitmap(l.blob).then(b => { l.bmp = b; l.decoding = null; dirty = true; return b; })
+        .catch(e => { console.error('decode', l.url, e); l.decoding = null; });
+    return l.decoding;
+}
+const moving = () => performance.now() - lastInput < 180;
+function decodeAround() {                               // previews for the next few shapes; at rest, the PNG of the target and its neighbours
+    const order = SH.filter(has).sort((a, b) => d2(a, U, V) - d2(b, U, V));
+    order.slice(0, DECODE_AHEAD).forEach(s => decode(s.L.p));
+    if (!moving()) { if (target) decode(target.L.f); order.slice(0, 3).forEach(s => decode(s.L.f)); }   // PNGs only at rest: no big decode mid-drag
+    for (const k of ['p', 'f']) {
+        const held = SH.filter(s => s.L[k].bmp && s !== shown && s !== target).sort((a, b) => d2(a, U, V) - d2(b, U, V));
+        held.slice(k === 'p' ? KEEP : 8).forEach(s => { s.L[k].bmp.close(); s.L[k].bmp = null; });
+    }
+}
+
+// ---------- choosing and drawing ---------------------------------------------------------------------------------------------------
+function retarget() {
+    const t = nearest(U, V, true); if (!t) return;
+    if (t !== target) target = t;
+    decodeAround(); dirty = true;
+}
+let restTimer = null, topI = 0;
+// Two stacked canvases: a new stored picture is drawn ONCE into the lower one, which then becomes the top one and fades in over the
+// old (a CSS opacity transition, run by the compositor, so a drag costs one picture draw per change, not one per display frame).
+const C = [...document.querySelectorAll('.map')], X = C.map(c => c.getContext('2d'));
+function frame(now) {
+    if (target) {
+        const want = target.L.f.bmp ? 'f' : target.L.p.bmp ? 'p' : null;   // the stored PNG when it is ready, else its small copy
+        if (want && (target !== shown || want !== shownLayer)) {
+            const moved = target !== shown; shown = target; shownLayer = want;
+            const n = 1 - topI, l = shown.L[want]; X[n].imageSmoothingQuality = 'high'; X[n].drawImage(l.bmp, 0, 0, C[n].width, C[n].height);
+            C[topI].className = 'map under'; C[n].className = 'map top'; C[n].style.transition = FADE ? '' : 'none'; C[n].style.opacity = 0; void C[n].offsetWidth; C[n].style.opacity = 1;
+            topI = n; fadeStart = now; window.__frames = (window.__frames || 0) + 1;
+            if (moved) paintSide(); else readout();
+        }
+    }
+    fading = now - fadeStart < FADE + 40;
+    requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ---------- the side: plane, pendulum, readout -------------------------------------------------------------------------------------
+const P = $('plane').getContext('2d'), PW = 300, PAD = 34, px = u => PAD + (u + 2) / 4 * (PW - PAD - 10), py = v => PW - PAD - (v + 2) / 4 * (PW - PAD - 10);
+function paintPlane() {
+    P.clearRect(0, 0, PW, PW); P.strokeStyle = 'rgba(245,241,234,.18)'; P.lineWidth = 1; P.font = '12px "IBM Plex Mono", monospace'; P.fillStyle = '#b9a59b';
+    for (const [t, l] of [[-2, '¼'], [-1, '½'], [0, '1'], [1, '2'], [2, '4']]) {
+        P.beginPath(); P.moveTo(px(t), py(-2)); P.lineTo(px(t), py(2)); P.moveTo(px(-2), py(t)); P.lineTo(px(2), py(t)); P.stroke();
+        P.textAlign = 'center'; P.fillText(l, px(t), PW - PAD + 16); P.textAlign = 'right'; P.fillText(l, PAD - 6, py(t) + 4);
+    }
+    P.textAlign = 'center'; P.fillText('μ', px(2) - 4, PW - 4); P.save(); P.translate(10, py(2) + 8); P.fillText('λ', 0, 0); P.restore();
+    for (const s of SH) { P.fillStyle = has(s) ? 'rgba(245,241,234,.75)' : 'rgba(245,241,234,.25)'; P.fillRect(px(s.u) - 1.5, py(s.v) - 1.5, 3, 3); }
+    if (shown) { P.strokeStyle = 'rgba(255,176,122,.7)'; P.beginPath(); P.moveTo(px(U), py(V)); P.lineTo(px(shown.u), py(shown.v)); P.stroke();
+                 P.fillStyle = '#ffb07a'; P.beginPath(); P.arc(px(shown.u), py(shown.v), 5, 0, 7); P.fill(); }
+    P.strokeStyle = '#f5f1ea'; P.lineWidth = 2; P.beginPath(); P.arc(px(U), py(V), 8, 0, 7); P.stroke();
 }
 function pendulum(mu, lam) {                                         // upper rod 1 m; lower rod lam m; thickness grows with mass
-    const g = $('pen').getContext('2d'), W = 300, H = 420; g.clearRect(0, 0, W, H);
-    const s = 90, x0 = 70, y0 = 30, x1 = x0, y1 = y0 + s, y2 = y1 + s * lam;
-    g.lineCap = 'round'; g.strokeStyle = '#f5f1ea'; g.lineWidth = 10; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
-    g.strokeStyle = '#ffb07a'; g.lineWidth = Math.max(3, Math.min(28, 10 * Math.sqrt(mu))); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1, y2); g.stroke();
-    g.fillStyle = '#b9a59b'; g.beginPath(); g.arc(x0, y0, 7, 0, 7); g.fill(); g.fillStyle = '#1b1718'; g.strokeStyle = '#f5f1ea'; g.lineWidth = 2.5; g.beginPath(); g.arc(x1, y1, 7, 0, 7); g.fill(); g.stroke();
-    g.font = '16px "IBM Plex Mono", monospace'; g.fillStyle = '#d9cdc4'; g.fillText('upper rod', x0 + 26, y0 + s / 2 - 8); g.fillText('1 m · 1 kg', x0 + 26, y0 + s / 2 + 12);
-    const ly = Math.min(H - 30, y1 + s * lam / 2); g.fillStyle = '#ffb07a'; g.fillText('lower rod', x0 + 30, ly - 8); g.fillText(`${lam.toFixed(2)} m · ${mu.toFixed(2)} kg`, x0 + 30, ly + 12);
+    const c = $('pen').getContext('2d'), W = 300, H = 420; c.clearRect(0, 0, W, H);
+    const s = Math.min(90, (H - 60) / (1 + 4)), x0 = 70, y0 = 30, x1 = x0, y1 = y0 + s, y2 = y1 + s * lam;   // one scale: the 4 m lower rod still fits (fix 6f753e71)
+    c.lineCap = 'round'; c.strokeStyle = '#f5f1ea'; c.lineWidth = 10; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+    c.strokeStyle = '#ffb07a'; c.lineWidth = Math.max(3, Math.min(28, 10 * Math.sqrt(mu))); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1, y2); c.stroke();
+    c.fillStyle = '#b9a59b'; c.beginPath(); c.arc(x0, y0, 7, 0, 7); c.fill(); c.fillStyle = '#1b1718'; c.strokeStyle = '#f5f1ea'; c.lineWidth = 2.5; c.beginPath(); c.arc(x1, y1, 7, 0, 7); c.fill(); c.stroke();
+    c.font = '16px "IBM Plex Mono", monospace'; c.fillStyle = '#d9cdc4'; c.fillText('upper rod', x0 + 26, y0 + s / 2 - 8); c.fillText('1 m · 1 kg', x0 + 26, y0 + s / 2 + 12);
+    const ly = Math.min(H - 30, y1 + s * lam / 2); c.fillStyle = '#ffb07a'; c.fillText('lower rod', x0 + 30, ly - 8); c.fillText(`${lam.toFixed(2)} m · ${mu.toFixed(2)} kg`, x0 + 30, ly + 12);
 }
-function show() {
-    if (!CUR) return; const F = SW[CUR].frames, f = F[k]; $('s').value = k;
-    pendulum(f.mu, f.lam); const im = frameImg(CUR, k); $('map').src = im.src;
-    for (const j of [k + 1, k + 2, k - 1]) if (j >= 0 && j < 48) frameImg(CUR, j);            // load the neighbours ahead
-    const txt = `shape ${k + 1} of 48 (computed)\nlength ratio λ = l₂/l₁ = ${f.lam.toFixed(3)}\nmass ratio   μ = m₂/m₁ = ${f.mu.toFixed(3)}\nparted within 31.9 s: ${(100 * f.parted).toFixed(1)} % of kicks` + (CUR === 'canti48' ? `\nμλ = m₂l₂/m₁l₁ = ${(f.mu * f.lam).toFixed(3)} (held at 1)` : '');
+const fmt = x => x >= 1 ? x.toFixed(2) : x.toFixed(3);
+let lastText = 0, textTimer = null;
+function readout() {                                                 // words at most 4 times a second; the picture every frame
+    const now = performance.now();
+    if (now - lastText < 250) { if (!textTimer) textTimer = setTimeout(() => { textTimer = null; readout(); }, 250 - (now - lastText)); return; }
+    lastText = now; if (!shown) return; const s = shown, gap = Math.sqrt(d2(s, U, V)), f = 2 ** gap;
+    const txt = `you chose  μ ${fmt(2 ** U)} · λ ${fmt(2 ** V)}\nmap shown  μ ${fmt(s.mu)} · λ ${fmt(s.lam)}\n  shape ${s.i + 1} of 48, “${NAMES[s.c]}”\n` +
+        (gap < 0.02 ? 'a computed shape' : `off by a factor ${f.toFixed(2)}`) +
+        `\nparted within 31.9 s: ${(100 * s.f.parted).toFixed(1)} %` +
+        (shownLayer === 'f' ? '\npicture: the stored map' : '\npicture: small copy while moving');
     if ($('read').textContent !== txt) $('read').textContent = txt;
 }
-async function choose(c) {
-    const d = await load(c); if (!d) return; CUR = c; document.querySelectorAll('[data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === c)); ticks(); show();
+function paintSide() { if (shown) pendulum(shown.mu, shown.lam); paintPlane(); readout(); }
+function showLoad() {
+    const n = SH.length, t = fetched.p < n ? `loading: ${fetched.p} of ${n} moving copies (nearest first)` : fetched.f < n ? `all ${n} moving copies here · stored maps ${fetched.f} of ${n}` : `all ${n} stored maps loaded`;
+    if (!showLoad.t || performance.now() - showLoad.t > 250 || fetched.f === n) { showLoad.t = performance.now(); $('load').textContent = t; paintPlane(); }
 }
-function step() { k += dir; if (k >= 47 || k <= 0) { k = Math.max(0, Math.min(47, k)); dir = -dir; } show(); }
-$('play').onclick = () => { playing = !playing; $('play').textContent = playing ? '❚❚ Pause' : '▶ Play'; $('play').classList.toggle('on', playing); clearInterval(timer); if (playing) timer = setInterval(step, 260); };
-$('s').oninput = e => { k = Number(e.target.value); show(); };
+
+// ---------- controls ---------------------------------------------------------------------------------------------------------------
+function setShape(u, v, fromBars) {
+    U = Math.max(-2, Math.min(2, u)); V = Math.max(-2, Math.min(2, v)); lastInput = performance.now();
+    clearTimeout(restTimer); restTimer = setTimeout(retarget, 200);         // at rest: fetch-order and the stored PNGs around here
+    if (!fromBars) { $('mu').value = U; $('lam').value = V; }
+    $('muv').textContent = fmt(2 ** U); $('lamv').textContent = fmt(2 ** V);
+    retarget(); paintPlane(); readout();
+}
+function stopPlay() { if (playing) $('play').click(); }
+$('mu').addEventListener('input', e => { stopPlay(); setShape(Number(e.target.value), V, true); });
+$('lam').addEventListener('input', e => { stopPlay(); setShape(U, Number(e.target.value), true); });
+{
+    const pl = $('plane'); let drag = false;
+    const at = e => { const r = pl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * PW, y = (e.clientY - r.top) / r.height * PW;
+                      setShape((x - PAD) / (PW - PAD - 10) * 4 - 2, (PW - PAD - y) / (PW - PAD - 10) * 4 - 2); };
+    pl.addEventListener('pointerdown', e => { drag = true; pl.setPointerCapture(e.pointerId); stopPlay(); at(e); });
+    pl.addEventListener('pointermove', e => { if (drag) at(e); });
+    pl.addEventListener('pointerup', () => { drag = false; }); pl.addEventListener('pointercancel', () => { drag = false; });
+}
+for (const [id, vals] of [['mut', 1], ['lamt', 1]]) for (const [t, l] of [[-2, '1/4'], [-1, '1/2'], [0, '1'], [1, '2'], [2, '4']]) {
+    const sp = document.createElement('span'); sp.style.left = ((t + 2) / 4 * 100) + '%'; sp.textContent = l; $(id).appendChild(sp); }
+let curve = 'cdiag48', playing = false, k = 0, dir = 1, timer = null;
+function walkTo(c, i) { const s = SH.find(x => x.c === c && x.i === i); if (s) setShape(s.u, s.v); }
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+    curve = b.dataset.c; document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b));
+    const cur = SH.filter(s => s.c === curve); k = cur.reduce((bi, s) => d2(s, U, V) < d2(cur[bi], U, V) ? s.i : bi, 0); walkTo(curve, k);
+    if (!playing) $('play').click();
+});
+$('play').onclick = () => {
+    playing = !playing; $('play').textContent = playing ? '❚❚ Pause' : '▶ Play'; $('play').classList.toggle('on', playing); clearInterval(timer);
+    if (playing) { document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x.dataset.c === curve));
+                   timer = setInterval(() => { k += dir; if (k >= 47 || k <= 0) { k = Math.max(0, Math.min(47, k)); dir = -dir; } walkTo(curve, k); }, 180); }
+};
+
+// ---------- start --------------------------------------------------------------------------------------------------------------------
 (async () => {
     if (document.documentElement.classList.contains('embed') && parent !== window) {      // the Fig. 13 page sizes its frame to this page
         const tell = () => parent.postMessage({ fig13: 'height', h: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom + scrollY) + 8 }, location.origin);
         new ResizeObserver(tell).observe(document.querySelector('main')); tell();
     }
-    const bar = $('bar').getContext('2d');
-    for (const c of ORDER) { const d = await load(c), b = document.querySelector(`[data-c="${c}"]`); if (!d) { b.disabled = true; b.title = 'still being computed: it appears here by itself once its maps are stored'; b.textContent += ' · computing'; } else b.onclick = () => choose(c); }
-    const want = Q.get('curve'), first = SW[want] ? want : ORDER.find(c => SW[c]); if (!first) { $('read').textContent = 'no stored frames found'; window.__ready = true; return; }
-    // the colour bar: the fixed scale's own 256 colours (curves/lut.json = the LUT of tools/fig13/watch_scale.py, as stored with the films' data),
-    // drawn from 0.3 s to the 31.9 s these maps were watched
-    try { const L = await (await fetch(LUT)).json(), top = Math.log(31.9438 / 0.3) / Math.log(958 / 0.3);
-          for (let i = 0; i < 900; i++) { const c = L[Math.round(i / 899 * top * 255)]; bar.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; bar.fillRect(i, 0, 1, 14); } } catch (e) {}
-    await choose(first); window.__ready = true;
+    const ok = await Promise.all(Object.keys(CURVES).map(loadCurve));
+    Object.keys(CURVES).forEach((c, j) => { if (!ok[j]) { const b = document.querySelector(`[data-c="${c}"]`); b.disabled = true; b.title = 'still being computed'; } });
+    if (!SH.length) { $('read').textContent = 'no stored maps found'; window.__ready = true; return; }
+    const mu0 = Number(Q.get('mu')) || 1, lam0 = Number(Q.get('lam')) || 1;
+    setShape(Math.log2(mu0), Math.log2(lam0)); showLoad(); pump();
+    try { const L = await (await fetch(LUT)).json(), top = Math.log(31.9438 / 0.3) / Math.log(958 / 0.3), bar = $('bar').getContext('2d');
+          for (let i = 0; i < 900; i++) { const c = L[Math.round(i / 899 * top * 255)]; bar.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; bar.fillRect(i, 0, 1, 12); } } catch (e) {}
+    const wait = () => new Promise(r => { const t = () => (shown && shownLayer && !fading) ? r() : setTimeout(t, 30); t(); });
+    await wait(); window.__ready = true;
 })();
+// test hooks: the state, and a read-back of the canvas against the stored PNG of the map shown
+window.__nearest = (u, v) => { const s = nearest(u, v, false); return s && { c: s.c, i: s.i }; };
+window.__state = () => ({ U, V, shown: shown && { c: shown.c, i: shown.i, mu: shown.mu, lam: shown.lam }, layer: shownLayer, target: target && { c: target.c, i: target.i }, fading, fetched: fetched.f, previews: fetched.p, total: SH.length,
+                          bitmaps: SH.filter(s => s.L.p.bmp).length + SH.filter(s => s.L.f.bmp).length });
+window.__check = async () => {
+    if (!shown || fading || shownLayer !== 'f') return null; const b = await createImageBitmap(shown.L.f.blob), M = C[topI], c = document.createElement('canvas'); c.width = M.width; c.height = M.height;
+    const x = c.getContext('2d'); x.drawImage(b, 0, 0, M.width, M.height); const A = x.getImageData(0, 0, c.width, c.height).data, B = X[topI].getImageData(0, 0, c.width, c.height).data;
+    let diff = 0, opaque = 0; for (let i = 0; i < A.length; i += 4) { if (B[i + 3] === 255) opaque++; if (A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2] || A[i + 3] !== B[i + 3]) diff++; }
+    return { pixels: A.length / 4, opaque, differing: diff, w: b.width, h: b.height };
+};
 </script>
 </body>
 </html>

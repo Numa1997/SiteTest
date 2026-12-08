@@ -422,6 +422,17 @@ Film C, *A swing you can't predict* (9:04, 50 scenes, five parts, 1080 × 1920; 
 - Station `#shapes` in section `#ratios`: `fig13/shapes.html?embed=1` (moved from `tools/fig13/gift/`; one copy). Its table `CURVES` names
   each curve's R2 folder: `sweeps-curves/lam48/`, `sweeps-curves/mu48/`, `sweeps-curves-cdiag48/cdiag48/`, `sweeps-curves-canti48/canti48/`.
   A curve whose `frames.json` is missing shows "computing" and is disabled; once the frames are stored in R2 it switches on with no change.
+- 8 December 2026, rebuilt (Numa: laggy, no second bar, bar far above the map on a phone): two independent bars, μ = m₂/m₁ and λ = l₂/l₁,
+  each from 1/4 to 4 on a log scale, and a small (μ, λ) square that can be dragged to move both at once. The page shows the stored map of the
+  computed shape nearest to the chosen one (distance in log μ, log λ) and says how far off it is: the 192 computed shapes lie on four lines
+  through (1, 1), so away from them the gap reaches a factor of about 1.7. The bars sit directly under the map (390 px: map, colour bar and both
+  bars within the top 437 px of the screen). Smoothness: 192 small copies (`tools/fig13/shape_previews.py`, WebP 640 × 360, 3.3 MB, R2
+  `data/fig13/fractal-time/runs/sweeps-curves-previews/`, index `notes/fig13/runs/r2/sweeps-curves-previews.json`) arrive first and are shown
+  while a bar moves; the stored PNG (40.5 MB in all) replaces the copy when the bar rests. Each new picture is drawn once into one of two stacked
+  canvases that fades in over 0.14 s (CSS opacity). Read-back: after the fade the canvas equals the stored PNG in all 518 400 pixels.
+  Measured on an emulated phone (390 px, 10 Mbit/s, 80 ms, processor 4× slower), a 3 s sweep of λ through 48 shapes right after opening:
+  before, 5 of 48 maps were ever seen; after, 44 to 46 of 48, median 25 to 38 ms from the bar's move to its map. With all pictures loaded:
+  48 of 48, median 8 to 13 ms. Play walks one of the four curves and moves both bars with it.
 - The maps landed on 8 December 2026 (Kaggle `numakoudsie/fig-13-curve-b`; R2 `data/fig13/fractal-time/runs/kaggle/canti48/` and
   `data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/`). Section 53 now gives the reading and Figure 53.1 (`fig-curveb.svg`, slot
   `@FIG_CURVEB@` in `build_page.py`): the share parted within 31.9 s falls at every step, 29.0 % at s = 1/4, 20.4 % at s = 0.97, 9.9 % at s = 4.
