@@ -72,3 +72,14 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
 - 14:48 Berlin: Numa halted everything (render stopped at 1,765 frames of the ramp version). 15:02: approved test stills only.
   New scale (I own it): tools/fig13/scale/fig13_scale.py -> R2 data/fig13/scale-tests/2026-12-08/fig13-scale.json (index
   notes/fig13/runs/r2/fig13-scale-test.json); stills via tools/fig13/scale/stills.html. Film NOT re-rendered; waiting for Numa on the stills.
+
+## 8 Dec 15:11-15:30 Berlin: scale v2 and the film on it (brief 14:11Z; no further approval needed for the film)
+- Scale v2: tools/fig13/scale/fig13_scale_v2.py -> R2 data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json (+ bar-v2.png,
+  eye-2000s-600J-phone-v2.png; index notes/fig13/runs/r2/fig13-scale-v2.json; stills from tools/fig13/scale/stills_v2.html).
+  s = 0.06 + 0.94 (1 - 0.7 F - 0.3 G) to 2000 s (re-weighted: v1 gave s2000 = 0.047 < 0.06), tail 0.06/(1+log10(t/2000 s)).
+  Contrast vs black 958 s 1.526, 2000 s 1.492, 20 000 s 1.461 (below the asked 1.5); coordinator 15:17: keep v2 frozen, no #62000e.
+- Film eye-in-time-v2.html now reads fig13-scale-v2.json from ASSETS (copied into eyet/data2); bar dark (left) -> yellow (right);
+  legend scene 6 rewritten in plain words with a magnified dark-end bar to 10^5 s; checks: recorded colours, independent CIELAB
+  evaluation of every strike (largest gap 0.92/255), contrast record. sheared13.py takes the scale JSON. 42 checks pass.
+- Render 15:18 Berlin into scratch v2/final5 -> eye-in-time-2d-3d.mp4; to R2 data/fig13/fractal-time/2026-12-08/eye-in-time/.
+  Old films untouched. Not on the site until Numa judges it.
