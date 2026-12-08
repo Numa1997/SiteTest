@@ -1,0 +1,34 @@
+# Template for a TEMPORARY workflow (tools/fig13/sweep_land.py copies it to .github/workflows/ on a transit branch, never to main).
+# Why: the Claude cloud container cannot reach Kaggle or Cloudflare; GitHub Actions can, with the repository's secrets.
+# Reads transit/request.json:
+#   mode "fetch": download the Kaggle kernel's output, check it, store every file in R2 once (tools/sims/r2.py from main: never overwrite,
+#                 read back, compare SHA-256), commit the files to this branch for painting in the container, write transit/fetched.json.
+#   mode "store": store every file listed in transit/manifest.json in R2 once (same checks), then delete this branch.
+#   "dry": true  -> no upload: each key is downloaded from R2 and compared with the local file (proves keys, secrets and bytes).
+name: sweep to R2
+on:
+  push:
+    branches: ['transit-sweep-*', 'film-transit-*']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install boto3==1.40.70 kaggle==2.2.5 six numpy
+      - env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          git fetch --depth=1 origin main && git show origin/main:tools/sims/r2.py > transit/r2.py
+          python3 transit/act.py
+      - if: success()
+        run: |
+          git config user.name "Numa Koudsie"; git config user.email "170558205+Numa1997@users.noreply.github.com"
+          if [ -f transit/delete-branch ]; then git push origin --delete "$GITHUB_REF_NAME"; else
+            git add -A transit && git commit -qm "transit: fetched" && git push origin HEAD:"$GITHUB_REF_NAME"; fi

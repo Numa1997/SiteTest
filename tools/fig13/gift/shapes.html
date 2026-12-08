@@ -6,9 +6,9 @@
 <title>Change the pendulum's shape</title>
 <!-- Fig. 13, task C: the kick map as the lower rod changes its length and mass. A slider (or Play) walks along one curve of shapes; the
      page shows the pendulum at that shape and the stored kick map computed for it. Only stored frames are shown: each curve has 48 computed
-     shapes (Kaggle sweeps lam48, mu48, cdiag48), and the slider snaps to them; nothing between two frames is invented.
+     shapes (Kaggle sweeps lam48, mu48, cdiag48, canti48), and the slider snaps to them; nothing between two frames is invented.
      Data: curves/<sweep>/frames.json + kick_KK.png, painted on the fixed warm scale by tools/fig13/paint_sweep_frames.py (Kaggle CPU) from the
-     stored t* (R2 indexes notes/fig13/runs/r2/kaggle-lam48.json, kaggle-mu48.json, kaggle-cdiag48.json; pictures: sweeps-curves.json).
+     stored t* (R2 indexes notes/fig13/runs/r2/kaggle-lam48.json, kaggle-mu48.json, kaggle-cdiag48.json, kaggle-canti48.json; pictures: sweeps-curves.json).
      Every map was watched 100 units = 31.9 s only: black = not parted within 31.9 s; the colours stop at orange. -->
 <style>
 @font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
@@ -44,7 +44,7 @@ button:disabled { opacity:.4; cursor:default; }
   <div class="sub">Move the bar, or press Play. The lower rod changes; the map of how soon twin pendulums part changes with it.</div>
   <div class="row">
     <span>which change</span>
-    <button data-c="lam48">length only (λ)</button><button data-c="mu48">mass only (μ)</button><button data-c="cdiag48">length and mass together</button>
+    <button data-c="lam48">length only (λ)</button><button data-c="mu48">mass only (μ)</button><button data-c="cdiag48">length and mass together</button><button data-c="canti48">short heavy to long light</button>
     <button id="play">▶ Play</button>
   </div>
   <div id="sliderBox"><input type="range" id="s" min="0" max="47" step="1" value="23"><div id="ticks"></div></div>
@@ -70,11 +70,12 @@ async function load(c) {
 function frameImg(c, i) { const key = c + i; if (!imgs[key]) { const im = new Image(); im.src = DATA + c + '/' + SW[c].frames[i].file; imgs[key] = im; } return imgs[key]; }
 function ticks() {
     const T = $('ticks'); T.innerHTML = ''; if (!CUR) return; const F = SW[CUR].frames;
-    for (const i of [0, 12, 23, 35, 47]) { const f = F[i], s = CUR === 'mu48' ? f.mu : f.lam, sp = document.createElement('span'); sp.style.left = (i / 47 * 100) + '%'; sp.textContent = s.toFixed(2); T.appendChild(sp); }
+    for (const i of [0, 12, 23, 35, 47]) { const f = F[i], s = CUR === 'mu48' || CUR === 'canti48' ? f.mu : f.lam, sp = document.createElement('span'); sp.style.left = (i / 47 * 100) + '%'; sp.textContent = (CUR === 'canti48' ? 'μ ' : '') + s.toFixed(2); T.appendChild(sp); }
 }
 function pendulum(mu, lam) {                                         // upper rod 1 m; lower rod lam m; thickness grows with mass
     const g = $('pen').getContext('2d'), W = 300, H = 420; g.clearRect(0, 0, W, H);
-    const s = 90, x0 = 70, y0 = 30, x1 = x0, y1 = y0 + s, y2 = y1 + s * lam;
+    const lmax = CUR ? Math.max(...SW[CUR].frames.map(f => f.lam)) : 1;           // one scale per curve, so the longest lower rod still fits
+    const s = Math.min(90, (H - 60) / (1 + lmax)), x0 = 70, y0 = 30, x1 = x0, y1 = y0 + s, y2 = y1 + s * lam;
     g.lineCap = 'round'; g.strokeStyle = '#f5f1ea'; g.lineWidth = 10; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
     g.strokeStyle = '#ffb07a'; g.lineWidth = Math.max(3, Math.min(28, 10 * Math.sqrt(mu))); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1, y2); g.stroke();
     g.fillStyle = '#b9a59b'; g.beginPath(); g.arc(x0, y0, 7, 0, 7); g.fill(); g.fillStyle = '#1b1718'; g.strokeStyle = '#f5f1ea'; g.lineWidth = 2.5; g.beginPath(); g.arc(x1, y1, 7, 0, 7); g.fill(); g.stroke();
@@ -96,8 +97,8 @@ $('play').onclick = () => { playing = !playing; $('play').textContent = playing 
 $('s').oninput = e => { k = Number(e.target.value); show(); };
 (async () => {
     const bar = $('bar').getContext('2d');
-    for (const c of ['lam48', 'mu48', 'cdiag48']) { const d = await load(c), b = document.querySelector(`[data-c="${c}"]`); if (!d) { b.disabled = true; b.title = 'not computed yet'; } else b.onclick = () => choose(c); }
-    const first = ['cdiag48', 'lam48', 'mu48'].find(c => SW[c]); if (!first) { $('read').textContent = 'no stored frames found in ' + DATA; return; }
+    for (const c of ['lam48', 'mu48', 'cdiag48', 'canti48']) { const d = await load(c), b = document.querySelector(`[data-c="${c}"]`); if (!d) { b.disabled = true; b.title = 'not computed yet'; } else b.onclick = () => choose(c); }
+    const first = ['cdiag48', 'canti48', 'lam48', 'mu48'].find(c => SW[c]); if (!first) { $('read').textContent = 'no stored frames found in ' + DATA; return; }
     // the colour bar: the fixed scale's own 256 colours (curves/lut.json = the LUT of tools/fig13/watch_scale.py, as stored with the films' data),
     // drawn from 0.3 s to the 31.9 s these maps were watched
     try { const L = await (await fetch(DATA + 'lut.json')).json(), top = Math.log(31.9438 / 0.3) / Math.log(958 / 0.3);

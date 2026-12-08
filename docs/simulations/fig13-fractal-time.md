@@ -61,6 +61,10 @@ parting time t*.
 - Task C (7 December 2026): `kaggle_sweep.py` has the curves `cdiag48` (mu = lam, 1/4 to 4) and `canti48` (mu = s, lam = 1/s); `cdiag48` runs as
   Kaggle `numakoudsie/fig-13-curve`. `paint_sweep_frames.py` repaints sweep kick maps on the warm scale; `gift/shapes.html` is the slider page;
   `sweep_film.py` now draws the pendulum at each shape and names both ratios; `sweep_film_job.py` runs it on Kaggle CPU.
+  `canti48` ran as Kaggle `numakoudsie/fig-13-curve-b` (8 Dec). `sweep_land.py SWEEP KERNEL [--dry]` takes a finished sweep to R2 in one command:
+  a temporary branch `transit-sweep-*` runs `sweep_land.yml` / `sweep_land_act.py` on GitHub Actions (Kaggle download, checks, R2 store with read-back,
+  then the branch deletes itself), the frames are painted in the container, and `sweep_land_test.cjs` tests `gift/shapes.html` in headless Chromium.
+  The slider page has four curves and scales the pendulum so the longest lower rod of a curve fits.
 - `tree_edges/`: scripts of the tree-edges study (the edges of the Christmas tree): CPU ring and window runs, long watches, Lyapunov and
   window analyses and their plots. Results, errors and how to continue are in `notes/fig13/tree-edges/HANDOFF.md`.
 - `media/fig13-films/README.md` (repository root): the list of every Fig. 13 film with its R2 link and index; no MP4 is kept in git.
