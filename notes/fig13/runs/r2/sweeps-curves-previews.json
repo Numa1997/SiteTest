@@ -1,0 +1,1739 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/sweeps-curves-previews/",
+ "note": "Moving previews of the 192 shape-slider kick maps (640 x 360, WebP quality 80) made by tools/fig13/shape_previews.py from the stored PNGs (indexes sweeps-curves.json, sweeps-curves-cdiag48.json, canti48). Shown only while a bar moves; the PNG is shown when it rests. Colour error per channel against the PNG reduced the same way: see each file.",
+ "total_bytes": 3349552,
+ "worst_mean_abs_diff": 2.422,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_00.webp",
+   "file": "lam48/kick_00.webp",
+   "of": "lam48/kick_00.png",
+   "size": 11646,
+   "sha256": "0256f02eea317076495c35f25194f534a141aeb94cdf36a56d21500a0359dbb4",
+   "mean_abs_diff": 1.135,
+   "p99_abs_diff": 23
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_01.webp",
+   "file": "lam48/kick_01.webp",
+   "of": "lam48/kick_01.png",
+   "size": 12060,
+   "sha256": "e2d30e285e14fc7bc2fa5ce962b0bcd272099b0b67aefd4505b790e09c76125a",
+   "mean_abs_diff": 1.182,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_02.webp",
+   "file": "lam48/kick_02.webp",
+   "of": "lam48/kick_02.png",
+   "size": 12502,
+   "sha256": "31c06d4906b9bbbabcc30e6b8ada738137553e140d1dfbf1afed8a8213012d10",
+   "mean_abs_diff": 1.204,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_03.webp",
+   "file": "lam48/kick_03.webp",
+   "of": "lam48/kick_03.png",
+   "size": 12428,
+   "sha256": "d2426584cb88dd4f3471c600b12766c0d60bf9c98854d13fa18bbfcdaf598515",
+   "mean_abs_diff": 1.218,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_04.webp",
+   "file": "lam48/kick_04.webp",
+   "of": "lam48/kick_04.png",
+   "size": 12496,
+   "sha256": "dce4d6fe4df3d60d040aaa59a77f6f64105fa440be90f744825f546f0e4efbce",
+   "mean_abs_diff": 1.225,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_05.webp",
+   "file": "lam48/kick_05.webp",
+   "of": "lam48/kick_05.png",
+   "size": 12754,
+   "sha256": "0c628c163cedf5948c81d79203ba1513a5e9720d77ce553051b5bc3cba0ad0ed",
+   "mean_abs_diff": 1.247,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_06.webp",
+   "file": "lam48/kick_06.webp",
+   "of": "lam48/kick_06.png",
+   "size": 12796,
+   "sha256": "21136a20c10c6fb9ad9086dd284b94c472ee3b1bd8ff2b5f8b83b5c280462cf3",
+   "mean_abs_diff": 1.267,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_07.webp",
+   "file": "lam48/kick_07.webp",
+   "of": "lam48/kick_07.png",
+   "size": 13020,
+   "sha256": "5a8acb369cf7602c783dd22ded5473f2a744ecb0207e90968bc059c056034dc9",
+   "mean_abs_diff": 1.296,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_08.webp",
+   "file": "lam48/kick_08.webp",
+   "of": "lam48/kick_08.png",
+   "size": 13202,
+   "sha256": "be9e334fdee6a06ac019073a8e8ee993430ab7deb2b885bc16aba489f6a07085",
+   "mean_abs_diff": 1.325,
+   "p99_abs_diff": 25
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_09.webp",
+   "file": "lam48/kick_09.webp",
+   "of": "lam48/kick_09.png",
+   "size": 13290,
+   "sha256": "1934bcba3ce9f51a1b898719dd71f5bba0d30d925c3d857d2b338fe2d0edc746",
+   "mean_abs_diff": 1.353,
+   "p99_abs_diff": 25
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_10.webp",
+   "file": "lam48/kick_10.webp",
+   "of": "lam48/kick_10.png",
+   "size": 13548,
+   "sha256": "c28cc764f435d6830136f9852c1fe7bec170222b308b5bc429208dbbe2412c16",
+   "mean_abs_diff": 1.365,
+   "p99_abs_diff": 25
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_11.webp",
+   "file": "lam48/kick_11.webp",
+   "of": "lam48/kick_11.png",
+   "size": 14012,
+   "sha256": "2961a22d4b4a9acbf27b06aaaa62fa867a9c064ad514cbb4bb5dbb83f0474383",
+   "mean_abs_diff": 1.424,
+   "p99_abs_diff": 26
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_12.webp",
+   "file": "lam48/kick_12.webp",
+   "of": "lam48/kick_12.png",
+   "size": 14452,
+   "sha256": "bbff1c53145e657613515b0ab40e659cf2c02545bdf94c549bf8cc0859508659",
+   "mean_abs_diff": 1.467,
+   "p99_abs_diff": 26
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_13.webp",
+   "file": "lam48/kick_13.webp",
+   "of": "lam48/kick_13.png",
+   "size": 14604,
+   "sha256": "199b0f924942ce0644888a98bd30e996bd3cd5cbfe6b6af31c59894447dc2cac",
+   "mean_abs_diff": 1.511,
+   "p99_abs_diff": 26
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_14.webp",
+   "file": "lam48/kick_14.webp",
+   "of": "lam48/kick_14.png",
+   "size": 14836,
+   "sha256": "497762b1d51ec12ada859a38ffb45bcdc7d794e0b05485c19fa1b24cbb9a467f",
+   "mean_abs_diff": 1.546,
+   "p99_abs_diff": 26
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_15.webp",
+   "file": "lam48/kick_15.webp",
+   "of": "lam48/kick_15.png",
+   "size": 15698,
+   "sha256": "4fbcc4a0db60c155b7d13e1bf502fae0daedbb01b45acaa11d4d5cb165ab454f",
+   "mean_abs_diff": 1.592,
+   "p99_abs_diff": 27
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_16.webp",
+   "file": "lam48/kick_16.webp",
+   "of": "lam48/kick_16.png",
+   "size": 16058,
+   "sha256": "e7a14b41d4d750b69d4406128cb63579173e0e26be6a439cee13692dcd9ba146",
+   "mean_abs_diff": 1.623,
+   "p99_abs_diff": 27
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_17.webp",
+   "file": "lam48/kick_17.webp",
+   "of": "lam48/kick_17.png",
+   "size": 16362,
+   "sha256": "b6760a299a1d651d4585c93dfd151285d06fb4b390a86b8065f76a76dec0cb6e",
+   "mean_abs_diff": 1.649,
+   "p99_abs_diff": 27
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_18.webp",
+   "file": "lam48/kick_18.webp",
+   "of": "lam48/kick_18.png",
+   "size": 16760,
+   "sha256": "e5a27acd66bdc1a66f815ddf448b44472c1eedd6db1a501a60d8cceb4542f5fe",
+   "mean_abs_diff": 1.693,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_19.webp",
+   "file": "lam48/kick_19.webp",
+   "of": "lam48/kick_19.png",
+   "size": 17476,
+   "sha256": "9cb51f6010176a770c9427b7189d10dcc2e9739603a12d6407e708335bff2a2c",
+   "mean_abs_diff": 1.764,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_20.webp",
+   "file": "lam48/kick_20.webp",
+   "of": "lam48/kick_20.png",
+   "size": 17818,
+   "sha256": "1e3713f376b42c6977e4a7700205ba811464075a85319f4a5e6ce6334754543c",
+   "mean_abs_diff": 1.788,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_21.webp",
+   "file": "lam48/kick_21.webp",
+   "of": "lam48/kick_21.png",
+   "size": 18134,
+   "sha256": "9e71eee16c221fdffb192e9e3b742887d3410c73d62594422f65552fc65760dc",
+   "mean_abs_diff": 1.81,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_22.webp",
+   "file": "lam48/kick_22.webp",
+   "of": "lam48/kick_22.png",
+   "size": 18366,
+   "sha256": "876abc16b15e7f33020eb3431b9bfd8569e4c1773cba9e1565f696077caa42f9",
+   "mean_abs_diff": 1.85,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_23.webp",
+   "file": "lam48/kick_23.webp",
+   "of": "lam48/kick_23.png",
+   "size": 18502,
+   "sha256": "d78ad51c5337b79f323b7d09b98c82506865dd286839139ac419d4de512ee052",
+   "mean_abs_diff": 1.848,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_24.webp",
+   "file": "lam48/kick_24.webp",
+   "of": "lam48/kick_24.png",
+   "size": 18402,
+   "sha256": "a746e2dbbadf3a38151c12c68cfa0763c3b1b5044701e500ea3a5fd63c54a62b",
+   "mean_abs_diff": 1.845,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_25.webp",
+   "file": "lam48/kick_25.webp",
+   "of": "lam48/kick_25.png",
+   "size": 18392,
+   "sha256": "ee17af9fe72c801534d93fd5b979a2ca662683465b0e9d59d7fcbe8760b5d15a",
+   "mean_abs_diff": 1.846,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_26.webp",
+   "file": "lam48/kick_26.webp",
+   "of": "lam48/kick_26.png",
+   "size": 18582,
+   "sha256": "40748a390de27c680f2c473dfbce9761365fe3ffde688587b7520c6bd1d8cbc0",
+   "mean_abs_diff": 1.851,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_27.webp",
+   "file": "lam48/kick_27.webp",
+   "of": "lam48/kick_27.png",
+   "size": 18550,
+   "sha256": "c156db7480ad1b496f14797c7353c4accd2bb74fd44fa2dc058ad2d68db420e3",
+   "mean_abs_diff": 1.842,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_28.webp",
+   "file": "lam48/kick_28.webp",
+   "of": "lam48/kick_28.png",
+   "size": 18104,
+   "sha256": "fbc67961b98006b90bb020553b27a23dc907f89185baa3f2a90d930f06cfa862",
+   "mean_abs_diff": 1.854,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_29.webp",
+   "file": "lam48/kick_29.webp",
+   "of": "lam48/kick_29.png",
+   "size": 17942,
+   "sha256": "f08b92a9982c56255f7d39a32d5ba132b68653db120ebbc42aac019f09a0963b",
+   "mean_abs_diff": 1.865,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_30.webp",
+   "file": "lam48/kick_30.webp",
+   "of": "lam48/kick_30.png",
+   "size": 18406,
+   "sha256": "5fbf32ad71592a7a2b34ae6e73bad96b5eb5b83e5c291370f869265cddb9da28",
+   "mean_abs_diff": 1.885,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_31.webp",
+   "file": "lam48/kick_31.webp",
+   "of": "lam48/kick_31.png",
+   "size": 18616,
+   "sha256": "05cd29298708eaeb91a6ece2185bb2a60f86b03802ebf2b0a8ec0d1666865486",
+   "mean_abs_diff": 1.89,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_32.webp",
+   "file": "lam48/kick_32.webp",
+   "of": "lam48/kick_32.png",
+   "size": 18636,
+   "sha256": "f436f900600ff04f923be6e1537df65aa18a8fe4b5598bde3734fad3d513921b",
+   "mean_abs_diff": 1.887,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_33.webp",
+   "file": "lam48/kick_33.webp",
+   "of": "lam48/kick_33.png",
+   "size": 18802,
+   "sha256": "452a92dfcb12d200b5c6a8e2f1a4e0dbf955a524fa9fc600f6c68f96fe0e261d",
+   "mean_abs_diff": 1.893,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_34.webp",
+   "file": "lam48/kick_34.webp",
+   "of": "lam48/kick_34.png",
+   "size": 18738,
+   "sha256": "d12239ee6f21c239eeaca9eecabe788c6c8038117a8ce2ac9237e7c0a044abaa",
+   "mean_abs_diff": 1.926,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_35.webp",
+   "file": "lam48/kick_35.webp",
+   "of": "lam48/kick_35.png",
+   "size": 18562,
+   "sha256": "85a2df23ab4da680a524e66ee9e524c9990ca4987ba8a22978e0e5a4e047d3c3",
+   "mean_abs_diff": 1.888,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_36.webp",
+   "file": "lam48/kick_36.webp",
+   "of": "lam48/kick_36.png",
+   "size": 18920,
+   "sha256": "2ccd7de42a5d40a326e181edec9b5931c6f722d5a059d80a55f0dff9e8bc9b28",
+   "mean_abs_diff": 1.92,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_37.webp",
+   "file": "lam48/kick_37.webp",
+   "of": "lam48/kick_37.png",
+   "size": 19074,
+   "sha256": "1bf3cfbe170759163bdffbaac742a220c852a6197be2d5c27b5d37a576b2cb27",
+   "mean_abs_diff": 1.927,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_38.webp",
+   "file": "lam48/kick_38.webp",
+   "of": "lam48/kick_38.png",
+   "size": 19156,
+   "sha256": "78a3d22db58d8628fb270db1c25f0866d851850709d3379519b4f25e39d632f1",
+   "mean_abs_diff": 1.928,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_39.webp",
+   "file": "lam48/kick_39.webp",
+   "of": "lam48/kick_39.png",
+   "size": 19092,
+   "sha256": "5c5879439c9a6250608c0ef84cf660c792336aab2a1c913e1199d2a6e624fde6",
+   "mean_abs_diff": 1.917,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_40.webp",
+   "file": "lam48/kick_40.webp",
+   "of": "lam48/kick_40.png",
+   "size": 18918,
+   "sha256": "9b9cec82746f4124e17706513c6944e412ddf907f4643803ca99eda497a7ed33",
+   "mean_abs_diff": 1.924,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_41.webp",
+   "file": "lam48/kick_41.webp",
+   "of": "lam48/kick_41.png",
+   "size": 19372,
+   "sha256": "f18672890a677709a7bafed54f595a3fbfbebb55e61b9dbc3b84cf06532d7bd0",
+   "mean_abs_diff": 1.944,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_42.webp",
+   "file": "lam48/kick_42.webp",
+   "of": "lam48/kick_42.png",
+   "size": 19462,
+   "sha256": "c4a57752567033db2c9bb3443c211a7d9aafd23d6288f793d37a18b98cdb29f8",
+   "mean_abs_diff": 1.957,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_43.webp",
+   "file": "lam48/kick_43.webp",
+   "of": "lam48/kick_43.png",
+   "size": 19988,
+   "sha256": "810934c6a8758f0125f7efe85bf83657a70dfd9e4d16ecc9a6e087822cc0bae1",
+   "mean_abs_diff": 2.013,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_44.webp",
+   "file": "lam48/kick_44.webp",
+   "of": "lam48/kick_44.png",
+   "size": 19984,
+   "sha256": "110a186bac1a9d5c256f622359073c83c79c1d100912510ec0a053b6dba5c4c2",
+   "mean_abs_diff": 2.015,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_45.webp",
+   "file": "lam48/kick_45.webp",
+   "of": "lam48/kick_45.png",
+   "size": 19970,
+   "sha256": "f7653de9645315e55240579c5fa305033a2c1cd620e11d4428c72d9a2e0a251a",
+   "mean_abs_diff": 2.017,
+   "p99_abs_diff": 31
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_46.webp",
+   "file": "lam48/kick_46.webp",
+   "of": "lam48/kick_46.png",
+   "size": 20292,
+   "sha256": "201242ba2b7e172acc48fed52bd9559e2ec85cbedf10c542b95b5a9ab4754bae",
+   "mean_abs_diff": 2.01,
+   "p99_abs_diff": 31
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/lam48/kick_47.webp",
+   "file": "lam48/kick_47.webp",
+   "of": "lam48/kick_47.png",
+   "size": 20194,
+   "sha256": "96bf33a3aecb41a3f8ce53baab165606827ba161124b115b6dcbab1fa0374caa",
+   "mean_abs_diff": 2.03,
+   "p99_abs_diff": 31
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_00.webp",
+   "file": "mu48/kick_00.webp",
+   "of": "mu48/kick_00.png",
+   "size": 20118,
+   "sha256": "685d547afe7e556724e3bee142fbae54770c3ec46ad8a109f202a1585fe33c53",
+   "mean_abs_diff": 2.024,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_01.webp",
+   "file": "mu48/kick_01.webp",
+   "of": "mu48/kick_01.png",
+   "size": 19932,
+   "sha256": "d12735dd89e0c765f6564ea8a597f8dd3d7375e837be372d77ae6e7a4f3aaf56",
+   "mean_abs_diff": 2.032,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_02.webp",
+   "file": "mu48/kick_02.webp",
+   "of": "mu48/kick_02.png",
+   "size": 19654,
+   "sha256": "8da0a7e7414ffa1b753ad82148dcfa9994bec64a545de68f92c9ad809de241fe",
+   "mean_abs_diff": 2.03,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_03.webp",
+   "file": "mu48/kick_03.webp",
+   "of": "mu48/kick_03.png",
+   "size": 19932,
+   "sha256": "dd96e632ea6b66bbdc27d0c385f2c118bdeac0d42c6a032622a7588b8efc99ab",
+   "mean_abs_diff": 2.016,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_04.webp",
+   "file": "mu48/kick_04.webp",
+   "of": "mu48/kick_04.png",
+   "size": 19640,
+   "sha256": "c4276511e11e735ab95c15fbb984271fe8a3837d89fbfea7f1285b9b45053d9d",
+   "mean_abs_diff": 2.004,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_05.webp",
+   "file": "mu48/kick_05.webp",
+   "of": "mu48/kick_05.png",
+   "size": 19640,
+   "sha256": "6ca004cbf3c624e8bd15d81797908b5ccdbd303ebf6d1636f572c436413e8ac0",
+   "mean_abs_diff": 1.991,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_06.webp",
+   "file": "mu48/kick_06.webp",
+   "of": "mu48/kick_06.png",
+   "size": 19486,
+   "sha256": "b3a56b5e661bd72cce5b03cbbb243f9fce150c569bd648ac0af9db0e66e1bfb9",
+   "mean_abs_diff": 2.002,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_07.webp",
+   "file": "mu48/kick_07.webp",
+   "of": "mu48/kick_07.png",
+   "size": 19772,
+   "sha256": "9ea4dd12d10aad5b204893c5386cc2238f34cfef5ec00762875c8bc295cfa803",
+   "mean_abs_diff": 1.997,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_08.webp",
+   "file": "mu48/kick_08.webp",
+   "of": "mu48/kick_08.png",
+   "size": 19828,
+   "sha256": "2d170c7444b30474b5d0bba9d6c5926176af71402c1912344e810f3aa549b71d",
+   "mean_abs_diff": 2.025,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_09.webp",
+   "file": "mu48/kick_09.webp",
+   "of": "mu48/kick_09.png",
+   "size": 19684,
+   "sha256": "7dfd137a3361e09e00792885d92e8bfcb64e5e74269e0f76ccbd9c89d854c16a",
+   "mean_abs_diff": 2.003,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_10.webp",
+   "file": "mu48/kick_10.webp",
+   "of": "mu48/kick_10.png",
+   "size": 19310,
+   "sha256": "a3b1409090490146caf3d2779d0bab5ae05daa9a533427e2c01af7e27788937f",
+   "mean_abs_diff": 1.975,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_11.webp",
+   "file": "mu48/kick_11.webp",
+   "of": "mu48/kick_11.png",
+   "size": 19590,
+   "sha256": "306981faffac3223c5055648813495efc9dc4a686a3eaf1776b38262cbe082e6",
+   "mean_abs_diff": 1.953,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_12.webp",
+   "file": "mu48/kick_12.webp",
+   "of": "mu48/kick_12.png",
+   "size": 19054,
+   "sha256": "2527c9a3ed42fac6b09bd094badc469e56bf598d609dd05d28a3ec736b7f4609",
+   "mean_abs_diff": 1.938,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_13.webp",
+   "file": "mu48/kick_13.webp",
+   "of": "mu48/kick_13.png",
+   "size": 18952,
+   "sha256": "49f4c98e48fe20fa55c406bee42b8e5752ee5a9df40426f5fc9ab6d48217b7f5",
+   "mean_abs_diff": 1.912,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_14.webp",
+   "file": "mu48/kick_14.webp",
+   "of": "mu48/kick_14.png",
+   "size": 18834,
+   "sha256": "7836032463c21dbbf071e2f8bd08947acce15ffc17dcb052a19ebf8c49212d18",
+   "mean_abs_diff": 1.901,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_15.webp",
+   "file": "mu48/kick_15.webp",
+   "of": "mu48/kick_15.png",
+   "size": 18736,
+   "sha256": "c3a3342194ac9af166ce636ef37e9687528a79eb3c62c19712165da44d434a95",
+   "mean_abs_diff": 1.893,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_16.webp",
+   "file": "mu48/kick_16.webp",
+   "of": "mu48/kick_16.png",
+   "size": 18692,
+   "sha256": "89015d7bcee3a98c8fd583307e4b0317fdee5c854e3f8753ab30fa03f5550ddc",
+   "mean_abs_diff": 1.884,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_17.webp",
+   "file": "mu48/kick_17.webp",
+   "of": "mu48/kick_17.png",
+   "size": 18428,
+   "sha256": "af062ebdb9dbf27278c0c59ece40d5302f7fa9377e2f61c0dc46ff48b743eba6",
+   "mean_abs_diff": 1.874,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_18.webp",
+   "file": "mu48/kick_18.webp",
+   "of": "mu48/kick_18.png",
+   "size": 18306,
+   "sha256": "abde7e53cb88168bf178ebd1cb77ea90c7f58feef02b02bc96e3752c5445b5d2",
+   "mean_abs_diff": 1.869,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_19.webp",
+   "file": "mu48/kick_19.webp",
+   "of": "mu48/kick_19.png",
+   "size": 18408,
+   "sha256": "0bc98fb657cac55d9163da859468d488eff6878f60b9ee8b0eae35e3cf9ba795",
+   "mean_abs_diff": 1.85,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_20.webp",
+   "file": "mu48/kick_20.webp",
+   "of": "mu48/kick_20.png",
+   "size": 18176,
+   "sha256": "c463625c0e0bd9d2fd3e1cc7069bcfdd6a3e379cf965734b1dce258e227c5f64",
+   "mean_abs_diff": 1.843,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_21.webp",
+   "file": "mu48/kick_21.webp",
+   "of": "mu48/kick_21.png",
+   "size": 18536,
+   "sha256": "16876bdd3d2d3f5d1f9a69bd948bc65f4d6e21f4e8de6ba210071474ca305f56",
+   "mean_abs_diff": 1.867,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_22.webp",
+   "file": "mu48/kick_22.webp",
+   "of": "mu48/kick_22.png",
+   "size": 18538,
+   "sha256": "56f40700e1ab31de83aafb4ebca2e4fdb6f82e0350eadfb594cae6ae32624599",
+   "mean_abs_diff": 1.853,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_23.webp",
+   "file": "mu48/kick_23.webp",
+   "of": "mu48/kick_23.png",
+   "size": 18314,
+   "sha256": "957661ed99d4e087f6886e6eda306c64e38e5116560e105b8ba9f2ace5a9a417",
+   "mean_abs_diff": 1.842,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_24.webp",
+   "file": "mu48/kick_24.webp",
+   "of": "mu48/kick_24.png",
+   "size": 18546,
+   "sha256": "1fffd4ca86cc6efe65f59d37de9de63de7cc051bfee4e280f15662a78b066b54",
+   "mean_abs_diff": 1.841,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_25.webp",
+   "file": "mu48/kick_25.webp",
+   "of": "mu48/kick_25.png",
+   "size": 18490,
+   "sha256": "fe05fce6158bc2414d71b24dc398d72cd4721fdef9cbf381424c15892d5a9419",
+   "mean_abs_diff": 1.849,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_26.webp",
+   "file": "mu48/kick_26.webp",
+   "of": "mu48/kick_26.png",
+   "size": 18214,
+   "sha256": "2f7e95ab684b92200b2af3473e13d69250db786a7fff582eebd6c40973ee24fe",
+   "mean_abs_diff": 1.828,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_27.webp",
+   "file": "mu48/kick_27.webp",
+   "of": "mu48/kick_27.png",
+   "size": 18264,
+   "sha256": "ae6d19cd5453beb0dcede771fb71bfd002eb091ade8c8721bacfa332048ef3ea",
+   "mean_abs_diff": 1.828,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_28.webp",
+   "file": "mu48/kick_28.webp",
+   "of": "mu48/kick_28.png",
+   "size": 18220,
+   "sha256": "cf7584eb50eb93b10943ee466ad8f77afe524f02ec14112604d61ccb4ed52bc3",
+   "mean_abs_diff": 1.826,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_29.webp",
+   "file": "mu48/kick_29.webp",
+   "of": "mu48/kick_29.png",
+   "size": 18086,
+   "sha256": "2be9c2622691763e77a1da663f74ceaf9eb3032c2e57da9d95e78f1397e0e3a4",
+   "mean_abs_diff": 1.824,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_30.webp",
+   "file": "mu48/kick_30.webp",
+   "of": "mu48/kick_30.png",
+   "size": 17876,
+   "sha256": "61ac8ca906cd43aeea3ee05a3339e9862933188ac993310f2362663b6a5bde53",
+   "mean_abs_diff": 1.812,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_31.webp",
+   "file": "mu48/kick_31.webp",
+   "of": "mu48/kick_31.png",
+   "size": 17764,
+   "sha256": "5fa490074bd0bf02e903f1a665a0f694b82fff26f9bc412129489262efa1ce8f",
+   "mean_abs_diff": 1.788,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_32.webp",
+   "file": "mu48/kick_32.webp",
+   "of": "mu48/kick_32.png",
+   "size": 17840,
+   "sha256": "4f9331f80559a88ebe58cb03c5ce28a4f327cd620218a699907e770bc22b64d6",
+   "mean_abs_diff": 1.802,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_33.webp",
+   "file": "mu48/kick_33.webp",
+   "of": "mu48/kick_33.png",
+   "size": 17606,
+   "sha256": "862877767704f7bbf0b1c44366f9a105a7e3751a68697f3a53ba210d4b61c41b",
+   "mean_abs_diff": 1.777,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_34.webp",
+   "file": "mu48/kick_34.webp",
+   "of": "mu48/kick_34.png",
+   "size": 17672,
+   "sha256": "90e199777f3d97206fe1ae2dbe963b02ee50f1174952723e4254b8262bd930eb",
+   "mean_abs_diff": 1.764,
+   "p99_abs_diff": 27
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_35.webp",
+   "file": "mu48/kick_35.webp",
+   "of": "mu48/kick_35.png",
+   "size": 17880,
+   "sha256": "ee7568ff80655eff74a96e78a86561ec9c57183774733ccde10c298e3f389846",
+   "mean_abs_diff": 1.785,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_36.webp",
+   "file": "mu48/kick_36.webp",
+   "of": "mu48/kick_36.png",
+   "size": 17724,
+   "sha256": "1779880d4f9f03215e7020373e3ee95a9cec1343f86b89332176abb27c446972",
+   "mean_abs_diff": 1.776,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_37.webp",
+   "file": "mu48/kick_37.webp",
+   "of": "mu48/kick_37.png",
+   "size": 18078,
+   "sha256": "5eee430a649151fba08a93416760a1f3dc0bbc75444e3e92a3e04119316cf794",
+   "mean_abs_diff": 1.803,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_38.webp",
+   "file": "mu48/kick_38.webp",
+   "of": "mu48/kick_38.png",
+   "size": 18086,
+   "sha256": "8a548fd757392fe696be9840d0958cac2d4337dd0efd85fdedd5954cb7f7628d",
+   "mean_abs_diff": 1.799,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_39.webp",
+   "file": "mu48/kick_39.webp",
+   "of": "mu48/kick_39.png",
+   "size": 17956,
+   "sha256": "1b64afbd58bcfb2114cf05ac01dee890c3a9ed4c63aad576821f9dd1ea5f0816",
+   "mean_abs_diff": 1.806,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_40.webp",
+   "file": "mu48/kick_40.webp",
+   "of": "mu48/kick_40.png",
+   "size": 18086,
+   "sha256": "af6b03acacb8495416179da379c0f5bc43f73e1a46f9e96387ba9563bd47ad47",
+   "mean_abs_diff": 1.791,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_41.webp",
+   "file": "mu48/kick_41.webp",
+   "of": "mu48/kick_41.png",
+   "size": 18236,
+   "sha256": "ea58c5e88594ca5aad0d511c23a212bac94377b1a1202843cdf2cce52a68002f",
+   "mean_abs_diff": 1.809,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_42.webp",
+   "file": "mu48/kick_42.webp",
+   "of": "mu48/kick_42.png",
+   "size": 18244,
+   "sha256": "05f801d22f1490f290f2baa5cbc96f226cf95a353e2a0117464abb179c5fba4e",
+   "mean_abs_diff": 1.806,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_43.webp",
+   "file": "mu48/kick_43.webp",
+   "of": "mu48/kick_43.png",
+   "size": 18104,
+   "sha256": "26d326dc0ed5da6885aaf44a5a3c58eacca16025765d466d34bf430acb28db13",
+   "mean_abs_diff": 1.801,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_44.webp",
+   "file": "mu48/kick_44.webp",
+   "of": "mu48/kick_44.png",
+   "size": 18368,
+   "sha256": "5f6df79c4a5a1fa7cc19e83217598fca0f39d9082780af06c586bba942f69e23",
+   "mean_abs_diff": 1.817,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_45.webp",
+   "file": "mu48/kick_45.webp",
+   "of": "mu48/kick_45.png",
+   "size": 18346,
+   "sha256": "cedb0afd496d29bad89898fd5c3273af98e02cc81677b9dfcd64f4996de41c46",
+   "mean_abs_diff": 1.821,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_46.webp",
+   "file": "mu48/kick_46.webp",
+   "of": "mu48/kick_46.png",
+   "size": 18212,
+   "sha256": "829c57ef153bfd24e51910dbdb5a7bbbd5139e43019e750430063a8d4554b943",
+   "mean_abs_diff": 1.813,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/mu48/kick_47.webp",
+   "file": "mu48/kick_47.webp",
+   "of": "mu48/kick_47.png",
+   "size": 18100,
+   "sha256": "8c3d351078e3553537e4f2eb395656e470d3b5bbe7a5847d839d8041765ddc39",
+   "mean_abs_diff": 1.816,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_00.webp",
+   "file": "cdiag48/kick_00.webp",
+   "of": "cdiag48/kick_00.png",
+   "size": 10772,
+   "sha256": "c9b6e59043303792de2546e2f44833e1425cc17462d0a361755f1754cc7e05aa",
+   "mean_abs_diff": 1.072,
+   "p99_abs_diff": 23
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_01.webp",
+   "file": "cdiag48/kick_01.webp",
+   "of": "cdiag48/kick_01.png",
+   "size": 11098,
+   "sha256": "95ca30f1c51e86d16b24ff5c19776e1ad85e25f4b27caa0f532037be7653fa42",
+   "mean_abs_diff": 1.121,
+   "p99_abs_diff": 23
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_02.webp",
+   "file": "cdiag48/kick_02.webp",
+   "of": "cdiag48/kick_02.png",
+   "size": 11794,
+   "sha256": "2502f5f63ab824abf9ce981486b1d30b6feac97f5bc9cab8cbaf70a11e94f5e9",
+   "mean_abs_diff": 1.167,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_03.webp",
+   "file": "cdiag48/kick_03.webp",
+   "of": "cdiag48/kick_03.png",
+   "size": 12260,
+   "sha256": "585430019652f5540bdad81bb8b4a76f56dd0521d5add5a91aac494b33a71362",
+   "mean_abs_diff": 1.217,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_04.webp",
+   "file": "cdiag48/kick_04.webp",
+   "of": "cdiag48/kick_04.png",
+   "size": 12586,
+   "sha256": "af1f973bffe01cf0f9a2f20a1bb54017f60294476941c3f3bb6abb277949b00b",
+   "mean_abs_diff": 1.261,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_05.webp",
+   "file": "cdiag48/kick_05.webp",
+   "of": "cdiag48/kick_05.png",
+   "size": 12556,
+   "sha256": "2184ce6e99ffa27dd664fcb1d4950d88bd98778950793185df47a79ca209f963",
+   "mean_abs_diff": 1.267,
+   "p99_abs_diff": 25
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_06.webp",
+   "file": "cdiag48/kick_06.webp",
+   "of": "cdiag48/kick_06.png",
+   "size": 13036,
+   "sha256": "9bebf265c89278e5d84fd79deec3980589343b3b96da010920769ecf7b188984",
+   "mean_abs_diff": 1.308,
+   "p99_abs_diff": 25
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_07.webp",
+   "file": "cdiag48/kick_07.webp",
+   "of": "cdiag48/kick_07.png",
+   "size": 13162,
+   "sha256": "afccdcb66933d30d0d80189dd0cb97055de2a74093d708cbd573d7d5ac176081",
+   "mean_abs_diff": 1.347,
+   "p99_abs_diff": 26
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_08.webp",
+   "file": "cdiag48/kick_08.webp",
+   "of": "cdiag48/kick_08.png",
+   "size": 13598,
+   "sha256": "27836e7819f8a508d2c7b3b9d2d64030fb8657923589da3b9884a85bdb6dd4da",
+   "mean_abs_diff": 1.383,
+   "p99_abs_diff": 26
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_09.webp",
+   "file": "cdiag48/kick_09.webp",
+   "of": "cdiag48/kick_09.png",
+   "size": 14026,
+   "sha256": "f49004606ff28f9cb536f620ff5355b21aaf876e11ccd77fc47891511d4c2ac1",
+   "mean_abs_diff": 1.432,
+   "p99_abs_diff": 26
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_10.webp",
+   "file": "cdiag48/kick_10.webp",
+   "of": "cdiag48/kick_10.png",
+   "size": 14276,
+   "sha256": "f964599d32efd48b116ddc1793bcfe2186b076a2b0dafc7fa83325ada857a962",
+   "mean_abs_diff": 1.47,
+   "p99_abs_diff": 27
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_11.webp",
+   "file": "cdiag48/kick_11.webp",
+   "of": "cdiag48/kick_11.png",
+   "size": 14580,
+   "sha256": "f4978cb62f9af1f62937fa70cb14b1d799b5f838a7dcf3975ddd189702286b63",
+   "mean_abs_diff": 1.519,
+   "p99_abs_diff": 27
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_12.webp",
+   "file": "cdiag48/kick_12.webp",
+   "of": "cdiag48/kick_12.png",
+   "size": 14892,
+   "sha256": "c26646525cd31abd40087f910d5d5a7f43ad2b38bf37ed86d9a78d8fb1be9a16",
+   "mean_abs_diff": 1.58,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_13.webp",
+   "file": "cdiag48/kick_13.webp",
+   "of": "cdiag48/kick_13.png",
+   "size": 15214,
+   "sha256": "dda00bd98e91d8744302de4c4994f405f1a946fdfd2404aef96a99883af30fa3",
+   "mean_abs_diff": 1.573,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_14.webp",
+   "file": "cdiag48/kick_14.webp",
+   "of": "cdiag48/kick_14.png",
+   "size": 15394,
+   "sha256": "99eee9a29fb67ae15a1bdd92bc881767c2bd629e029375a68aae4e9a70770612",
+   "mean_abs_diff": 1.591,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_15.webp",
+   "file": "cdiag48/kick_15.webp",
+   "of": "cdiag48/kick_15.png",
+   "size": 15926,
+   "sha256": "4ca257f6d1ed84a22ff6576ec41a66428b03c143375f4ca490a5d08ad2b1d096",
+   "mean_abs_diff": 1.623,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_16.webp",
+   "file": "cdiag48/kick_16.webp",
+   "of": "cdiag48/kick_16.png",
+   "size": 16236,
+   "sha256": "fcd469ae1aae133cfbcf28842aa7503b37fd131954079e6def808e727dfa7a14",
+   "mean_abs_diff": 1.676,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_17.webp",
+   "file": "cdiag48/kick_17.webp",
+   "of": "cdiag48/kick_17.png",
+   "size": 16790,
+   "sha256": "bc7d53c06158d3a7f41d8cc08bec0025102ede34e9ca72b848460db3c1b48a1c",
+   "mean_abs_diff": 1.699,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_18.webp",
+   "file": "cdiag48/kick_18.webp",
+   "of": "cdiag48/kick_18.png",
+   "size": 17048,
+   "sha256": "e9d26c8f1860b6554b502058524a052c633c49721cec94c36fe204de3b0c7cdc",
+   "mean_abs_diff": 1.731,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_19.webp",
+   "file": "cdiag48/kick_19.webp",
+   "of": "cdiag48/kick_19.png",
+   "size": 17264,
+   "sha256": "79b2504c21371f9243c6ed3cbeb28eb3cb3578b73c7981dfca179da7d6e1286c",
+   "mean_abs_diff": 1.761,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_20.webp",
+   "file": "cdiag48/kick_20.webp",
+   "of": "cdiag48/kick_20.png",
+   "size": 18326,
+   "sha256": "a3f297fec66be2fa421d03355fce11f92fd555869bbdf1e358132d93498bc3ec",
+   "mean_abs_diff": 1.8,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_21.webp",
+   "file": "cdiag48/kick_21.webp",
+   "of": "cdiag48/kick_21.png",
+   "size": 17924,
+   "sha256": "7f16bf1862ec03581d7dced5a26eb368d68dd64a6ae305d780f63abe8b04e7f3",
+   "mean_abs_diff": 1.817,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_22.webp",
+   "file": "cdiag48/kick_22.webp",
+   "of": "cdiag48/kick_22.png",
+   "size": 18354,
+   "sha256": "9e7476f66e2fefc60a95122b994e1460553d0330f3a5177d7663b8b405beff53",
+   "mean_abs_diff": 1.827,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_23.webp",
+   "file": "cdiag48/kick_23.webp",
+   "of": "cdiag48/kick_23.png",
+   "size": 18418,
+   "sha256": "4435bc4dc201ab2d146fd71d6ff735c7d4fe0f326cade6bc7651078450a64d27",
+   "mean_abs_diff": 1.822,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_24.webp",
+   "file": "cdiag48/kick_24.webp",
+   "of": "cdiag48/kick_24.png",
+   "size": 18362,
+   "sha256": "c1312d524711457314cb4f270df64f5055e6de3cb04cfc162d378544f42049ea",
+   "mean_abs_diff": 1.838,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_25.webp",
+   "file": "cdiag48/kick_25.webp",
+   "of": "cdiag48/kick_25.png",
+   "size": 18168,
+   "sha256": "1b3ba10310e5e6bee05c576171ce7451b8b65bb4d4e03aecadd2bdc23a794521",
+   "mean_abs_diff": 1.826,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_26.webp",
+   "file": "cdiag48/kick_26.webp",
+   "of": "cdiag48/kick_26.png",
+   "size": 18622,
+   "sha256": "b3f61af04d16198a8a098badefb731e30ddcb01bbcc36830abe6cbeb070a501c",
+   "mean_abs_diff": 1.848,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_27.webp",
+   "file": "cdiag48/kick_27.webp",
+   "of": "cdiag48/kick_27.png",
+   "size": 18446,
+   "sha256": "924fb62d36145832e4287f269831e72eeca0cacbedfefedae20432e72c0fca5d",
+   "mean_abs_diff": 1.824,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_28.webp",
+   "file": "cdiag48/kick_28.webp",
+   "of": "cdiag48/kick_28.png",
+   "size": 18426,
+   "sha256": "39845d1748309f06b6ef142bc27fe464aa3ae2ba1cdee920da40268ab190d2be",
+   "mean_abs_diff": 1.859,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_29.webp",
+   "file": "cdiag48/kick_29.webp",
+   "of": "cdiag48/kick_29.png",
+   "size": 18878,
+   "sha256": "71ba2dc40152f20a304810a1082e84fa9ee69fd08a30f7fac93de1a01d3eeeae",
+   "mean_abs_diff": 1.88,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_30.webp",
+   "file": "cdiag48/kick_30.webp",
+   "of": "cdiag48/kick_30.png",
+   "size": 18938,
+   "sha256": "43af4dca0d5f5bc375388a5d0e11c943a160cbe5a8407835e0b783a695a8af1a",
+   "mean_abs_diff": 1.886,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_31.webp",
+   "file": "cdiag48/kick_31.webp",
+   "of": "cdiag48/kick_31.png",
+   "size": 18650,
+   "sha256": "b958948e38ca6ed12a1b9195b3b8f21028c5fb1e5b15303ba719fdd3ba889940",
+   "mean_abs_diff": 1.901,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_32.webp",
+   "file": "cdiag48/kick_32.webp",
+   "of": "cdiag48/kick_32.png",
+   "size": 18874,
+   "sha256": "4aa6517543166d7f66aad8221bb6e5eb92ebd35c49b72fbfff689be6a46c981d",
+   "mean_abs_diff": 1.868,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_33.webp",
+   "file": "cdiag48/kick_33.webp",
+   "of": "cdiag48/kick_33.png",
+   "size": 18792,
+   "sha256": "4bc3411e5c303c70bdddd924e9010a43586a15f17f446d05c03ab95fe37bff04",
+   "mean_abs_diff": 1.92,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_34.webp",
+   "file": "cdiag48/kick_34.webp",
+   "of": "cdiag48/kick_34.png",
+   "size": 18714,
+   "sha256": "16f29fd617cb91e6330d6ae7bb2c5636cc32a2812405b6d068b32f903149187a",
+   "mean_abs_diff": 1.859,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_35.webp",
+   "file": "cdiag48/kick_35.webp",
+   "of": "cdiag48/kick_35.png",
+   "size": 18488,
+   "sha256": "1fc6a9a23d0f4d5c6087b5e79cd7ed621723259de27bf38f726e4c5347c4df50",
+   "mean_abs_diff": 1.885,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_36.webp",
+   "file": "cdiag48/kick_36.webp",
+   "of": "cdiag48/kick_36.png",
+   "size": 18848,
+   "sha256": "2e6ab4a1198e3dec043058a3e4e2adacf3f41fc358cd4ff4124117b295448cff",
+   "mean_abs_diff": 1.899,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_37.webp",
+   "file": "cdiag48/kick_37.webp",
+   "of": "cdiag48/kick_37.png",
+   "size": 18930,
+   "sha256": "e138b8a7a47eccd0abaabccd76e4fa2b51d7c78caf22aae6978640a4b888cc81",
+   "mean_abs_diff": 1.89,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_38.webp",
+   "file": "cdiag48/kick_38.webp",
+   "of": "cdiag48/kick_38.png",
+   "size": 19076,
+   "sha256": "359774e17f82175ecc6a2b8e6015f5aca8d356f427d98ab447b7ec81a2ea4dbb",
+   "mean_abs_diff": 1.884,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_39.webp",
+   "file": "cdiag48/kick_39.webp",
+   "of": "cdiag48/kick_39.png",
+   "size": 19038,
+   "sha256": "ff3fa772b84dc191cf2ba4ad9eab9098a03cb711f86ac9392d6ec82830153034",
+   "mean_abs_diff": 1.89,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_40.webp",
+   "file": "cdiag48/kick_40.webp",
+   "of": "cdiag48/kick_40.png",
+   "size": 19460,
+   "sha256": "da87fee2db6453eabe521960936a6b72b89293656828f5f6e065f19dda374046",
+   "mean_abs_diff": 1.931,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_41.webp",
+   "file": "cdiag48/kick_41.webp",
+   "of": "cdiag48/kick_41.png",
+   "size": 19718,
+   "sha256": "5f372d0ad4f91f308ea0c123b3e9f7129b06734d429b118a5eb277625f200f90",
+   "mean_abs_diff": 1.941,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_42.webp",
+   "file": "cdiag48/kick_42.webp",
+   "of": "cdiag48/kick_42.png",
+   "size": 19732,
+   "sha256": "f116573996d33563d3a4cd72f85d6459d4c4bb38caa0e305e990501820496c4c",
+   "mean_abs_diff": 1.941,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_43.webp",
+   "file": "cdiag48/kick_43.webp",
+   "of": "cdiag48/kick_43.png",
+   "size": 19494,
+   "sha256": "d8f31ed530afd25f1aac86335c69cc593830cc07aefa1b98b6a1b78c89ea9136",
+   "mean_abs_diff": 1.914,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_44.webp",
+   "file": "cdiag48/kick_44.webp",
+   "of": "cdiag48/kick_44.png",
+   "size": 19704,
+   "sha256": "322b129460cf1e4f8496a5f94a767ab5c40edc82334371592342187df3397a98",
+   "mean_abs_diff": 1.934,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_45.webp",
+   "file": "cdiag48/kick_45.webp",
+   "of": "cdiag48/kick_45.png",
+   "size": 19692,
+   "sha256": "4fa2d2e6decc4460bfc1044ff6d851e3234634ee9a4eba90f7c08fc7a774a90f",
+   "mean_abs_diff": 1.925,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_46.webp",
+   "file": "cdiag48/kick_46.webp",
+   "of": "cdiag48/kick_46.png",
+   "size": 19176,
+   "sha256": "58e0ca304679fe5046091f7c9cb5d3f90b747c3a6efc09f7cae4cdb6c4c2df1e",
+   "mean_abs_diff": 1.894,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/cdiag48/kick_47.webp",
+   "file": "cdiag48/kick_47.webp",
+   "of": "cdiag48/kick_47.png",
+   "size": 19178,
+   "sha256": "756d6f2436b34db0c742ea00db2f44458e4171b43f8d967785f04438c1b78cf5",
+   "mean_abs_diff": 1.872,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_00.webp",
+   "file": "canti48/kick_00.webp",
+   "of": "canti48/kick_00.png",
+   "size": 23382,
+   "sha256": "7b3e530440a954319ac798c50485f89b6d4dd37068c046994dd008b437ad1a63",
+   "mean_abs_diff": 2.422,
+   "p99_abs_diff": 31
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_01.webp",
+   "file": "canti48/kick_01.webp",
+   "of": "canti48/kick_01.png",
+   "size": 22452,
+   "sha256": "ebbac0530651ff7417e545bca81ecbc9bcc1e45e037cc7545bebb015f7426d74",
+   "mean_abs_diff": 2.304,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_02.webp",
+   "file": "canti48/kick_02.webp",
+   "of": "canti48/kick_02.png",
+   "size": 22408,
+   "sha256": "3e5137844f611c84325ac59690a874f951eab4bd768dbda715f006de6293c809",
+   "mean_abs_diff": 2.271,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_03.webp",
+   "file": "canti48/kick_03.webp",
+   "of": "canti48/kick_03.png",
+   "size": 21624,
+   "sha256": "edfccc44865c5296bc0acb9df54c6ac52e09e663fc9f8a2ca55f44abf19f931e",
+   "mean_abs_diff": 2.228,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_04.webp",
+   "file": "canti48/kick_04.webp",
+   "of": "canti48/kick_04.png",
+   "size": 21478,
+   "sha256": "6066484a1393ba2854a796e179740bed6ee81fc4ceaf28d6d793af22e2bafb26",
+   "mean_abs_diff": 2.18,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_05.webp",
+   "file": "canti48/kick_05.webp",
+   "of": "canti48/kick_05.png",
+   "size": 21040,
+   "sha256": "dea7d86a31f2e85ecdf2298a7e4bc626fab9d15f6845e47ecf41744c923b15ef",
+   "mean_abs_diff": 2.151,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_06.webp",
+   "file": "canti48/kick_06.webp",
+   "of": "canti48/kick_06.png",
+   "size": 21000,
+   "sha256": "97af7c9c8538e69c7beab8daab9f03a201257f8bead950f298f29a874d129e58",
+   "mean_abs_diff": 2.131,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_07.webp",
+   "file": "canti48/kick_07.webp",
+   "of": "canti48/kick_07.png",
+   "size": 20652,
+   "sha256": "040729e0f1d02f2a129ec4f13099cc569b855df8fb2326563fd1eed626a9654c",
+   "mean_abs_diff": 2.136,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_08.webp",
+   "file": "canti48/kick_08.webp",
+   "of": "canti48/kick_08.png",
+   "size": 20524,
+   "sha256": "3636aaa9ff7a39f419f902e2820508de5ab75c572e1978a6d0c7c4c9d08f6fee",
+   "mean_abs_diff": 2.116,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_09.webp",
+   "file": "canti48/kick_09.webp",
+   "of": "canti48/kick_09.png",
+   "size": 20540,
+   "sha256": "05764de2b404ad01e8ce8a48215dc18ddbf53cc6b1460490f5f89abb5abcf823",
+   "mean_abs_diff": 2.127,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_10.webp",
+   "file": "canti48/kick_10.webp",
+   "of": "canti48/kick_10.png",
+   "size": 20820,
+   "sha256": "8ae22a6be9d9da7692f70378cf42479ed89c1c5a43c7569646f0e522a8e8c917",
+   "mean_abs_diff": 2.14,
+   "p99_abs_diff": 30
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_11.webp",
+   "file": "canti48/kick_11.webp",
+   "of": "canti48/kick_11.png",
+   "size": 20320,
+   "sha256": "c1adfda6f430f53ed43119c86079e946f3c151ab4d7f68c84160057b69c90b43",
+   "mean_abs_diff": 2.089,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_12.webp",
+   "file": "canti48/kick_12.webp",
+   "of": "canti48/kick_12.png",
+   "size": 20462,
+   "sha256": "3fd3800f22ce9e23dbd0ceca5ac7ac889d7044fe3f36e522088a13949fa3e771",
+   "mean_abs_diff": 2.103,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_13.webp",
+   "file": "canti48/kick_13.webp",
+   "of": "canti48/kick_13.png",
+   "size": 20102,
+   "sha256": "273a5f014e9b0d36113a8248414efac3deecc83447dee6efc08a785409291d4f",
+   "mean_abs_diff": 2.083,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_14.webp",
+   "file": "canti48/kick_14.webp",
+   "of": "canti48/kick_14.png",
+   "size": 19728,
+   "sha256": "7db215a7cc2f9ef82fcdc9d5be6c8ff7e89ce85cf3af654ffe42199d64a3d910",
+   "mean_abs_diff": 2.019,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_15.webp",
+   "file": "canti48/kick_15.webp",
+   "of": "canti48/kick_15.png",
+   "size": 20252,
+   "sha256": "b41d5a01ffb9c6c5bede0d59e938b798f18fedd845f45920c8ecb9c2573acebc",
+   "mean_abs_diff": 2.057,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_16.webp",
+   "file": "canti48/kick_16.webp",
+   "of": "canti48/kick_16.png",
+   "size": 19642,
+   "sha256": "0e945a5956728992c2ab1293eb99f6686e525a8ea3caf0baa48cc679df70938c",
+   "mean_abs_diff": 1.978,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_17.webp",
+   "file": "canti48/kick_17.webp",
+   "of": "canti48/kick_17.png",
+   "size": 18728,
+   "sha256": "71a7d43eeba7a20b0785f9ad4088381bb76258aa0f72dfa0f5898b990d4d06a2",
+   "mean_abs_diff": 1.926,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_18.webp",
+   "file": "canti48/kick_18.webp",
+   "of": "canti48/kick_18.png",
+   "size": 18416,
+   "sha256": "2a381355a238b64c125f6ae710cbbb04c82dead7ddaa2a1fb7f44f35874fa0a9",
+   "mean_abs_diff": 1.902,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_19.webp",
+   "file": "canti48/kick_19.webp",
+   "of": "canti48/kick_19.png",
+   "size": 18548,
+   "sha256": "65cc303c2cf56b564b063d622b5e9ec50454f2b88416fb4c148b6223cd1d59e4",
+   "mean_abs_diff": 1.87,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_20.webp",
+   "file": "canti48/kick_20.webp",
+   "of": "canti48/kick_20.png",
+   "size": 18624,
+   "sha256": "e5d53b55c5207915350865a9b3e4c081facc31cb9e5338f6c80159719eed9020",
+   "mean_abs_diff": 1.863,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_21.webp",
+   "file": "canti48/kick_21.webp",
+   "of": "canti48/kick_21.png",
+   "size": 18024,
+   "sha256": "e0e4dd4b0d799c09d33ff9a5dbb3efccb9d9e22ace2c75a190ca178095884605",
+   "mean_abs_diff": 1.854,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_22.webp",
+   "file": "canti48/kick_22.webp",
+   "of": "canti48/kick_22.png",
+   "size": 18692,
+   "sha256": "439635be19a5251d83ff9047e215dc7d53eed5cba2142c66ce6f1a599c7a4bde",
+   "mean_abs_diff": 1.866,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_23.webp",
+   "file": "canti48/kick_23.webp",
+   "of": "canti48/kick_23.png",
+   "size": 18314,
+   "sha256": "91c33ecaf4e1f6f1178eebb5902ce09d7657d1433f2bb3ba591215a6395a74c8",
+   "mean_abs_diff": 1.857,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_24.webp",
+   "file": "canti48/kick_24.webp",
+   "of": "canti48/kick_24.png",
+   "size": 18476,
+   "sha256": "e78ceb6f72270cc918c4d2a4e2be831181f24893b670c85805aed1d54023846e",
+   "mean_abs_diff": 1.848,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_25.webp",
+   "file": "canti48/kick_25.webp",
+   "of": "canti48/kick_25.png",
+   "size": 18720,
+   "sha256": "ac8302651a1bae49ab1ee6aab3bc2c1e1973f5f40a4dc8625461ced9d387408e",
+   "mean_abs_diff": 1.844,
+   "p99_abs_diff": 29
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_26.webp",
+   "file": "canti48/kick_26.webp",
+   "of": "canti48/kick_26.png",
+   "size": 18254,
+   "sha256": "8711ee9a16b51d7564d21b201c4de10c1b4ca46d62f5787673a6d0bf737d6649",
+   "mean_abs_diff": 1.789,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_27.webp",
+   "file": "canti48/kick_27.webp",
+   "of": "canti48/kick_27.png",
+   "size": 17626,
+   "sha256": "2d25a3fdbb75467295229953aa35687c2ae92e10d247160afca07b4482150f56",
+   "mean_abs_diff": 1.758,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_28.webp",
+   "file": "canti48/kick_28.webp",
+   "of": "canti48/kick_28.png",
+   "size": 17008,
+   "sha256": "b89ff25dd433fa7f37e376cdd6a6597a242755cc6f82de899321316e0dbfa9ab",
+   "mean_abs_diff": 1.698,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_29.webp",
+   "file": "canti48/kick_29.webp",
+   "of": "canti48/kick_29.png",
+   "size": 16584,
+   "sha256": "744dd9e17f549f25beadcf92ea69d9d3ef695f4fbdb174047c2e799c7e969ab9",
+   "mean_abs_diff": 1.678,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_30.webp",
+   "file": "canti48/kick_30.webp",
+   "of": "canti48/kick_30.png",
+   "size": 16284,
+   "sha256": "44e0db9c10eb25297a15bed05acc46b044e5c91da64d2f64d9ec5ce0ffcf0f94",
+   "mean_abs_diff": 1.65,
+   "p99_abs_diff": 28
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_31.webp",
+   "file": "canti48/kick_31.webp",
+   "of": "canti48/kick_31.png",
+   "size": 15658,
+   "sha256": "014651b2261eb82997f7d337a50e55b93185b11f2b7ab9a55bfd1fdb51703314",
+   "mean_abs_diff": 1.595,
+   "p99_abs_diff": 27
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_32.webp",
+   "file": "canti48/kick_32.webp",
+   "of": "canti48/kick_32.png",
+   "size": 15320,
+   "sha256": "b384b8c705ff562cc0c1cbd6e7caac21e645fa8575b9c7f973430071bf72db85",
+   "mean_abs_diff": 1.564,
+   "p99_abs_diff": 27
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_33.webp",
+   "file": "canti48/kick_33.webp",
+   "of": "canti48/kick_33.png",
+   "size": 14912,
+   "sha256": "0f5e85fbb7c0f2316fb7aad5081ba0d4eb28b271f37058cfa26b68b86624a9a4",
+   "mean_abs_diff": 1.519,
+   "p99_abs_diff": 26
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_34.webp",
+   "file": "canti48/kick_34.webp",
+   "of": "canti48/kick_34.png",
+   "size": 14508,
+   "sha256": "37e3338cd7f8e40269335e030208510c494473f7388a4a0be2968d5960dc28a9",
+   "mean_abs_diff": 1.461,
+   "p99_abs_diff": 25
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_35.webp",
+   "file": "canti48/kick_35.webp",
+   "of": "canti48/kick_35.png",
+   "size": 14304,
+   "sha256": "893bf8dd768c164b9396d944c815ffc1886d3133091bdac609b7304cc8883247",
+   "mean_abs_diff": 1.403,
+   "p99_abs_diff": 25
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_36.webp",
+   "file": "canti48/kick_36.webp",
+   "of": "canti48/kick_36.png",
+   "size": 13870,
+   "sha256": "8336403f41a7aeff1b853d78730c39007230137943ed84f31e85a630929d001d",
+   "mean_abs_diff": 1.38,
+   "p99_abs_diff": 25
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_37.webp",
+   "file": "canti48/kick_37.webp",
+   "of": "canti48/kick_37.png",
+   "size": 13726,
+   "sha256": "3b59341a985eb00d32541c100eb49aa5246e474c4b4f29e0344eb72bef21de6c",
+   "mean_abs_diff": 1.365,
+   "p99_abs_diff": 25
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_38.webp",
+   "file": "canti48/kick_38.webp",
+   "of": "canti48/kick_38.png",
+   "size": 13438,
+   "sha256": "0e7ba9c8f2bf13c058d6f26f4d9e96757cc86034cab7d8e9f350c10454d7a6d9",
+   "mean_abs_diff": 1.345,
+   "p99_abs_diff": 25
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_39.webp",
+   "file": "canti48/kick_39.webp",
+   "of": "canti48/kick_39.png",
+   "size": 12904,
+   "sha256": "d31361888ce5e1b0bdc69ca06aa7bdc83a4caea201221f79a511ae2ffa266fd1",
+   "mean_abs_diff": 1.289,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_40.webp",
+   "file": "canti48/kick_40.webp",
+   "of": "canti48/kick_40.png",
+   "size": 12908,
+   "sha256": "66af4072eb032aee5c7eda7d8d66d35d2b5da28329b114e04db4e6204ccc71c0",
+   "mean_abs_diff": 1.265,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_41.webp",
+   "file": "canti48/kick_41.webp",
+   "of": "canti48/kick_41.png",
+   "size": 12842,
+   "sha256": "9ad84e19ada53a6c7311d484aad121579ba4ca1f3d6b2c7a749055898b4ddc1e",
+   "mean_abs_diff": 1.264,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_42.webp",
+   "file": "canti48/kick_42.webp",
+   "of": "canti48/kick_42.png",
+   "size": 12610,
+   "sha256": "e74fa2ae60b1edb86bfff679854191035caa2821f7f28842b1922d512e99a538",
+   "mean_abs_diff": 1.244,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_43.webp",
+   "file": "canti48/kick_43.webp",
+   "of": "canti48/kick_43.png",
+   "size": 12552,
+   "sha256": "8aff1894106f684ee0429051fa052335240320d8cc286f7549112009b507a1a3",
+   "mean_abs_diff": 1.222,
+   "p99_abs_diff": 24
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_44.webp",
+   "file": "canti48/kick_44.webp",
+   "of": "canti48/kick_44.png",
+   "size": 12208,
+   "sha256": "345511fbc7935affa0021a1232666cd4007337b962e1b09c616175d474bfb220",
+   "mean_abs_diff": 1.191,
+   "p99_abs_diff": 23
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_45.webp",
+   "file": "canti48/kick_45.webp",
+   "of": "canti48/kick_45.png",
+   "size": 12098,
+   "sha256": "027a1b8d5f9e64d61c661d783b4fbf7e40e60083262cc7a1e556ef732311ca56",
+   "mean_abs_diff": 1.171,
+   "p99_abs_diff": 23
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_46.webp",
+   "file": "canti48/kick_46.webp",
+   "of": "canti48/kick_46.png",
+   "size": 11758,
+   "sha256": "6b5cf02961db1303ee40eb024dabbca1f56c62ad76aac5adb9c357e54e438fbf",
+   "mean_abs_diff": 1.142,
+   "p99_abs_diff": 23
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-previews/canti48/kick_47.webp",
+   "file": "canti48/kick_47.webp",
+   "of": "canti48/kick_47.png",
+   "size": 11746,
+   "sha256": "9945586a5a04cb98afa982951d6bb92389b6c195bd97d9c9dc77a7b0f9728ca2",
+   "mean_abs_diff": 1.121,
+   "p99_abs_diff": 23
+  }
+ ]
+}
