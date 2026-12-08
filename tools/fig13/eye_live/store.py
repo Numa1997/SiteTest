@@ -22,8 +22,14 @@ for p in sorted(glob.glob(f'{RUN}/ckpt/k*.npz')):
     if kk <= k and kk % 1200000 == 0 and f'k{kk:010d}' not in done: files.append((p, f'state/k{kk:010d}.npz'))
 for p in sorted(glob.glob(f'{RUN}/pics/t*.png')):
     if os.path.basename(p)[:-4] not in done and int(os.path.basename(p)[1:-4]) <= round(k * phys.HRUN): files.append((p, 'pics/' + os.path.basename(p)))
-files.append((f'{RUN}/run.log', f'logs/run-k{k:010d}.log'))
+for p in sorted(glob.glob(f'{RUN}/pics/t*.json')):      # the numbers of each picture (live.py), marker <stem>_json
+    if os.path.basename(p)[:-5] + '_json' not in done and int(os.path.basename(p)[1:-5]) <= round(k * phys.HRUN): files.append((p, 'pics/' + os.path.basename(p)))
+for p in sorted(glob.glob(f'{RUN}/stream/c*.bin') + glob.glob(f'{RUN}/stream/c*.json')):   # the parting stream (live.py), marker stream_<name>
+    if 'stream_' + os.path.basename(p) not in done and int(os.path.basename(p)[1:7]) * 240000 <= k: files.append((p, 'stream/' + os.path.basename(p)))
+if os.environ.get('EYELIVE_LOG', '1') != '0':
+    files.append((f'{RUN}/run.log', f'logs/run-k{k:010d}-{time.strftime("%H%M%S")}.log'))   # stamped: two uploads at one step never share a key
 if os.path.exists(f'{RUN}/check2000.json') and 'check2000' not in done: files.append((f'{RUN}/check2000.json', 'checks/check2000.json'))
+if not files: log('nothing new to send'); raise SystemExit(0)
 W = f'/tmp/eyelive-transit-{k}'; shutil.rmtree(W, ignore_errors=True); os.makedirs(f'{W}/transit/f'); os.makedirs(f'{W}/.github/workflows')
 sh('git', 'init', '-q', W); sh('git', 'checkout', '-q', '--orphan', 'x', cwd=W)
 sh('git', 'show', '2f7fc6cf:.github/workflows/fetch.yml', cwd=REPO)  # proves the template exists
@@ -52,6 +58,8 @@ while time.time() - t0 < 3600:
         if r[0]['conclusion'] != 'success': log(f"workflow {r[0]['conclusion']}: {r[0]['html_url']}"); raise SystemExit(1)
         for f, (src, rel) in zip(man, files):
             stem = os.path.basename(rel).rsplit('.', 1)[0] if not rel.startswith('setup') else 'setup'
+            if rel.endswith('.json') and rel.startswith('pics/'): stem += '_json'
+            if rel.startswith('stream/'): stem = 'stream_' + os.path.basename(rel)
             if rel.startswith('logs/'): continue
             json.dump(dict(f, url='https://phyeinusul.com/r2/' + f['key'], workflow=r[0]['html_url']), open(f'{RUN}/stored/{stem}.json', 'w'), indent=1)
         log(f"stored in R2: {r[0]['html_url']}"); shutil.rmtree(W, ignore_errors=True); raise SystemExit(0)

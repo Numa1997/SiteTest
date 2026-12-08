@@ -2,34 +2,30 @@
 
 Aim (Numa, 8 Dec 14:37 Berlin): a watch of the straightened eye that never restarts, keeps its full state (pendulum + twin, 8 float64
 per kick) safe, and runs on past 2000 s (3600 s, 7200 s, beyond), shown live with the clock and the Fig. 13 colour scale; error measured,
-and late partings proven physical.
-Rules: nothing runs until Numa says start (coordinator 14:48 Berlin; Numa tapped "Don't start yet" 14:50 Berlin). R2 only, each file once; no duplicates in git; never Numa's computer;
-Kaggle only with his yes (quota nearly spent); no Firecrawl; web via skill web-tool-ladder; one-line reply per milestone; no frequent polling.
+and late partings proven physical. Added (coordinator brief, 15:11 Berlin): time data first, colours later; classify every parting as
+chaos or shear and never paint shear as chaos; predict shear onset; threshold 0.1 unchanged; pictures on frozen scale v2.
+Rules: R2 only, each file once; no duplicates in git; never Numa's computer; Kaggle only with his yes; no Firecrawl; web via skill
+web-tool-ladder; one line per milestone (Berlin times); no frequent polling; commits as Numa Koudsie with no Claude lines.
 
-## Facts gathered
-- Stored run eyetime1 (index notes/fig13/runs/r2/kaggle-eyetime1.json): parting steps to 2000 s for 571,253 eye kicks and 1,335,994 wide
-  kicks; 1,809,336 never parted within 2000 s. No end states were saved, so every continuation must start again from the kick.
-- Fetched to the container (transit branch film-transit-eyelive-fetch, workflow run 48073211257, SHA-256 all match); branch asked to delete
-  itself (commit ae2db35e).
-- Container: 4 cores Xeon 2.3 GHz with AVX-512, 15 GB. Kernel tools/fig13/eye_live/dp_kernel.c: 20 M kick-steps/s scalar, 110 M with
-  vector sin/cos (libmvec) — measured on 4,096 kicks x 20,000 steps, 8 Dec 14:42 Berlin.
+## Live (8 Dec)
+- Hold lifted 15:11 Berlin. Checks run (container: /home/claude/work/eyelive/checks/checks.json): stored-run agreement 95.1 % identical
+  steps (sticky kicks differ), kernels 99.9 %, resume bit-identical, energy loss of RK4 at the stored step up to 2.5 % by 2000 s ->
+  integrator changed to RK4 at h/2 = 0.417 ms with energy projection (error ~3e-12).
+- Run run1 in the container: /home/claude/work/eyelive/run1, log run1.out, started 15:17 Berlin, 205,892 kicks (512 grid to 600 J).
+  t = 200 s at 15:34 Berlin: together 172,361; chaos 25,895, shear 1,930, between 5,706. Paused there (test), resumed 15:34 with --pictures.
+  Rate ~0.21 s pendulum time per s. Expected Berlin times: 500 s ~16:00 (first R2 upload), 2000 s ~18:00, 3600 s ~20:05, 7200 s ~01:00 (9 Dec).
+- R2 keys: data/fig13/fractal-time/eye-live/v1/{setup/setup.npz, state/k<step>.npz (every 500 s), pics/t<seconds 7 digits>.png
+  (every 100 s), logs/run-k<step>.log, checks/check2000.json}. Link form https://phyeinusul.com/r2/<key>.
+- Viewer page merged to main 8 Dec 15:42 Berlin (PR 252): https://phyeinusul.com/simulations/fig13/eye-live (unlisted, not linked from
+  the Fig. 13 page; placement is the organiser's call via the coordinator).
 
-## Plan (waiting for Numa's start)
-- Grid 512 x 512 of the straightened view to 600 J: 205,892 kicks; 137,761 + 10,681 of them are exactly eyetime1 wide kicks (pixel 3i+1),
-  57,450 lie in the eye window (fresh). Skip the 10,681 known-parted except 3,000 kept as a check.
-- Phase A 0 -> 2000 s (rebuild the lost state; check parting steps against storage), phase B onward without end.
-- Checkpoint: every 100 s of pendulum time locally (new read-only file + SHA-256), every 500 s to R2 under
-  data/fig13/fractal-time/eye-live/v1/ (new key each time). Resume from the newest valid checkpoint.
-- Per kick at every 100 s: log10 gap (linear = regular shear, exponential = chaos), energy drift. Lyapunov sample: 1,024 kicks, twin renormalised every 1 s.
-- Pictures: map in the Fig. 13 scale + panel "parted after 2000 s"; a site page shows the newest.
+## Left
+- Verify the first upload (container: run1/stored/*.json, eyelive/store.log) after 500 s; check the picture key answers.
+- 2000 s: one line on the eyetime1 audit (run1/check2000.json); where shear partings lie; shear onset estimate t ~ 2000 s x 0.1/gap.
+- Milestone lines at 3600 s and 7200 s with R2 links. Write the R2 index notes/fig13/runs/r2/eye-live-v1.json.
+- If the container is replaced: refetch inputs (eyetime1 via transit), fetch the newest state/k*.npz from R2, and resume with engine.py.
 
 ## Files
-- tools/fig13/eye_live/dp_kernel.c (kernel), phys.py (constants, energy, grid, colour scale), engine.py (run/resume/checkpoint/2000 s
-  check/Lyapunov sample), checks.py (6 error tests), picture.py (phone picture, two panels + scale), store.py (R2 via orphan transit branch).
-  All written and syntax-checked; NONE run (hold).
-- notes/fig13/eye-live/error-control.md: method, literature (Tao 2016, Hammel et al. 1987, Calvo-Hairer 1995, Stachowiak-Okada 2006).
-- Stored inputs in the container: /home/claude/work/eyelive/in (re-fetch via transit if the container is new).
-
-## On start (when Numa says so)
-1. python3 checks.py RUN/checks (about 10 min), report in one line. 2. nohup python3 engine.py RUN & ; silent self-checks.
-3. Viewer page on the site (public/, unlisted) reading the newest R2 picture. 4. Replies at 2000 s check, 3600 s, 7200 s.
+- tools/fig13/eye_live/: dp_kernel.c, phys.py, engine.py, checks.py, picture.py, store.py (see docs/simulations/fig13-fractal-time.md).
+- notes/fig13/eye-live/error-control.md: method, literature, classifier, shear estimate.
+- public/simulations/fig13/eye-live.html: the viewer.

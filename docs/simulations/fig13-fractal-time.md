@@ -50,9 +50,15 @@ parting time t*.
 - Every 100 s of pendulum time: a read-only checkpoint (8 float64 per kick, the three crossing steps, class, energies, gaps) and, with
   `--pictures`, `picture.py` draws one portrait picture on the frozen Fig. 13 scale v2. Every 500 s `store.py` sends the new checkpoints
   (one per 500 s), pictures and the log to R2 under `data/fig13/fractal-time/eye-live/v1/` (each key once).
-- `public/simulations/fig13/eye-live.html` shows the newest stored picture: it asks R2 for `pics/t<seconds>.png` with HEAD requests (100 s,
-  200 s, 400 s, ... until one is missing, then halves the gap), looks again every 60 s, and has a slider back through every earlier picture.
-  It draws nothing itself. State of the run: `notes/fig13/eye-live/state.md`.
+- `live.py` runs beside the engine, in its own process, and never touches it. From each pair of checkpoints it writes one chunk of the
+  parting stream, `stream/c<seq>.bin` (the starting points that parted in that 100 s: uint32 pixel, uint32 parting step, uint8 class,
+  sorted by step) and `stream/c<seq>.json` (the stretch, the counts, the wall-clock time of the checkpoint, the compute rate, the last upload
+  latency), plus `pics/t<s>.json`, the numbers of each picture; then sends what is new to R2 with `store.py`, one upload at a time.
+- `public/simulations/fig13/eye-live.html` plays the eye as a stream: it finds the newest chunk with HEAD requests, loads all of them, and
+  lights each pixel at its parting time in scale v2 (shear blue-grey). It plays at the measured compute rate, a buffer of 100 s plus
+  rate x (upload latency + 120 s) behind the frontier, so it never waits; it looks for new chunks every 30 s. Buttons: live, x10, x100,
+  from 0 s. If the container restarts, the engine and live.py must be started again (engine.py resumes from the newest checkpoint).
+  State of the run: `notes/fig13/eye-live/state.md`.
 
 ## Islands, the Jacobi metric and the film "One pendulum, one ruler" (big-space session, 6–7 December 2026)
 - `kaggle_topology.py` (Kaggle CPU, run `fig-13-topology`): at 40 J the strobe section θ₁ = 0, ω₁ > 0 of 290 motions (the calm and wild
