@@ -1,0 +1,353 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/sweeps-curves-canti48/",
+ "note": "Kick maps of canti48 painted on the fixed warm scale for the slider page tools/fig13/gift/shapes.html (in the Claude container, tools/fig13/sweep_land.py), 48 frames, every pixel read back identical; watch 31.9 s",
+ "total_bytes": 10538064,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/frames.json",
+   "file": "canti48/frames.json",
+   "size": 16880,
+   "sha256": "e716937adfdef119f7d772282b0e35fe75bff1d22cdd9aef7f6bcfa341938b30",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/frames.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_00.png",
+   "file": "canti48/kick_00.png",
+   "size": 302307,
+   "sha256": "63b9c990876cb5bf99dfc9d9421b6208187389cf89cc8cb88650f922cbc36489",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_00.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_01.png",
+   "file": "canti48/kick_01.png",
+   "size": 299116,
+   "sha256": "d8b39f1d4da385cb7cbf57110146b110cdc190be3eae01dba7a9f25f3fccb64f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_01.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_02.png",
+   "file": "canti48/kick_02.png",
+   "size": 296366,
+   "sha256": "3187f34d9bfbadb133a9c26e3cb29e04c188e016d33ec91cd7ba89b1156f158a",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_02.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_03.png",
+   "file": "canti48/kick_03.png",
+   "size": 292315,
+   "sha256": "c1a9770a93e7faa35e871bb39376cde4bc0e93271723d0d76a0674988b8167e6",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_03.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_04.png",
+   "file": "canti48/kick_04.png",
+   "size": 289450,
+   "sha256": "b958e92c6c535ea51129e470b277f52c8da2be9f773b5cbc133c3b2c11ef4f02",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_04.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_05.png",
+   "file": "canti48/kick_05.png",
+   "size": 287129,
+   "sha256": "cc1aed679e4b7a30437c6e7866760795fde88df3d64e61a53ce6be05b1a3a891",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_05.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_06.png",
+   "file": "canti48/kick_06.png",
+   "size": 285012,
+   "sha256": "709f911daf088a0420f393eb8326a135fe7160ceba1e64f1c79c509b9bc6e7ed",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_06.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_07.png",
+   "file": "canti48/kick_07.png",
+   "size": 282523,
+   "sha256": "a2691aaadb95576684ee8f5e33f1b79f21102811f1f7ece5618e79d057adac20",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_07.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_08.png",
+   "file": "canti48/kick_08.png",
+   "size": 280203,
+   "sha256": "6754f4ade97ad9ff5284337ba449e8890c90f4dbc2e2562b0a1968cc73883948",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_08.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_09.png",
+   "file": "canti48/kick_09.png",
+   "size": 278782,
+   "sha256": "24cec25e566d7463d6292ab0a64c54ee3224734f39c942a74f2fea463c805b5a",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_09.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_10.png",
+   "file": "canti48/kick_10.png",
+   "size": 276572,
+   "sha256": "a46261af2a66107bda8659633d2b74009de545d9f54b8b837023d88e8a2bdf9c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_10.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_11.png",
+   "file": "canti48/kick_11.png",
+   "size": 274154,
+   "sha256": "dc24f368e00f191618ecef8e1407ea1294682525b628cb01cf48bc609826f45e",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_11.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_12.png",
+   "file": "canti48/kick_12.png",
+   "size": 271709,
+   "sha256": "e3430b3a024172f3c42a3c1640bc8bd43899631166f7a104fa19dc0de96935a6",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_12.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_13.png",
+   "file": "canti48/kick_13.png",
+   "size": 269376,
+   "sha256": "3c74f8e7a39a5bf7c1b949cb0e85da110397313e9f7250ea57e5c178710b60f3",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_13.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_14.png",
+   "file": "canti48/kick_14.png",
+   "size": 265850,
+   "sha256": "50f274eaaf6f24de8fb10421e92c01a93752a266614bdf7044f80d14ef66202c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_14.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_15.png",
+   "file": "canti48/kick_15.png",
+   "size": 264294,
+   "sha256": "ea91300684e62f42f143f5ed25651729ca4e14d4cd50701ff2fedc59914b7339",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_15.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_16.png",
+   "file": "canti48/kick_16.png",
+   "size": 260810,
+   "sha256": "706c139050ef982c5e1a2e9061b406d9c7adec7ac8590f732663162a2e3ed776",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_16.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_17.png",
+   "file": "canti48/kick_17.png",
+   "size": 253258,
+   "sha256": "dfb056f3e648c4c7ae6f8e585126c0d7f55a9aa24190abcb4a817147ecd39216",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_17.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_18.png",
+   "file": "canti48/kick_18.png",
+   "size": 246889,
+   "sha256": "789f55ad74baec11a7d9af97eeb45411778e4a3941399b530962d723fa321a2c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_18.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_19.png",
+   "file": "canti48/kick_19.png",
+   "size": 240864,
+   "sha256": "b7968a8373d8fe02a66c847912697b34aabe6a36b22113ed6d366014e369d144",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_19.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_20.png",
+   "file": "canti48/kick_20.png",
+   "size": 238342,
+   "sha256": "dc333944888aa67c0fafa756c633247342cd963c5d6fae360545c23e6461156d",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_20.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_21.png",
+   "file": "canti48/kick_21.png",
+   "size": 233218,
+   "sha256": "bda4b9f7917c36de401d89cd3e56821424be3ba0d18250e2081b210f89e4a644",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_21.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_22.png",
+   "file": "canti48/kick_22.png",
+   "size": 228770,
+   "sha256": "89efbcb414823c94fbae7d5964adfcea54c03133c2657cc0e676b1773ed8376f",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_22.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_23.png",
+   "file": "canti48/kick_23.png",
+   "size": 224372,
+   "sha256": "66efe7da542b49f43cf6d79991acd8161dfba14c8e6ca76ebf1fc2693d48f02d",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_23.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_24.png",
+   "file": "canti48/kick_24.png",
+   "size": 220218,
+   "sha256": "92139d1d0ed11f58ed467b0e34954b118ebbb1bc7d050db130ef636bb42c8bb6",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_24.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_25.png",
+   "file": "canti48/kick_25.png",
+   "size": 217042,
+   "sha256": "6c3441c258ec32b2fe8c43462f9e06549212b2b163ff989e1cf4e951646dbf2e",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_25.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_26.png",
+   "file": "canti48/kick_26.png",
+   "size": 213246,
+   "sha256": "7ed3b29a794898b8292689bf2917352f6dbde0b05f3477e9ebde494587b412f1",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_26.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_27.png",
+   "file": "canti48/kick_27.png",
+   "size": 208946,
+   "sha256": "17c39b87e593129292730e7ce1576bcadf020145949ff3d158ccb1bb2be9ee53",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_27.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_28.png",
+   "file": "canti48/kick_28.png",
+   "size": 204121,
+   "sha256": "36c971858dafdd0c7162d8da8a7a8f22d485f0a85e260f2ce599c41767b8a27b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_28.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_29.png",
+   "file": "canti48/kick_29.png",
+   "size": 199573,
+   "sha256": "beb2ee288d7757096459d641ec2be91b691acb1cadbc209a5e9b600e6973c8e8",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_29.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_30.png",
+   "file": "canti48/kick_30.png",
+   "size": 195755,
+   "sha256": "1123b752481363981a2ac549ff5b8d82ca2f569c4ab401195aae39b6836214ab",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_30.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_31.png",
+   "file": "canti48/kick_31.png",
+   "size": 192015,
+   "sha256": "d15be313e8217f20cfdc3bf4d4b4f10a8e580026b2629995475eda01ee9d45ed",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_31.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_32.png",
+   "file": "canti48/kick_32.png",
+   "size": 187924,
+   "sha256": "2e53f04292e9be081833bd00c0fb2c138e7360cacb5da380f84aa9a104c00176",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_32.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_33.png",
+   "file": "canti48/kick_33.png",
+   "size": 181840,
+   "sha256": "ada2e35465cd16d4ec1c9c9cdbbe8a11144abc64c7d2c1b104db7db0aadf1353",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_33.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_34.png",
+   "file": "canti48/kick_34.png",
+   "size": 175172,
+   "sha256": "7346f591bebf3474eb587c6a296fa20b0ec9e37aac7c45fc27b931b0b2a5d5cd",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_34.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_35.png",
+   "file": "canti48/kick_35.png",
+   "size": 169399,
+   "sha256": "593751b8a91001dc9c6970f0828b1308a1b1aa44852f2a08ce3a46352ec82123",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_35.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_36.png",
+   "file": "canti48/kick_36.png",
+   "size": 163744,
+   "sha256": "2e60744ab9d473fb6e5c53d5e2b4de84dbcd7ab88f3d64527557793dd1af5d99",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_36.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_37.png",
+   "file": "canti48/kick_37.png",
+   "size": 158789,
+   "sha256": "89c9944cf6100ae5e246ff0cb210f797109b238b63567356bf5dc62c96312ce9",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_37.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_38.png",
+   "file": "canti48/kick_38.png",
+   "size": 153705,
+   "sha256": "2084f6bedad66025b8bd77230a481ecc6f18bb9e9af5f37cf7500cef4274f7df",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_38.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_39.png",
+   "file": "canti48/kick_39.png",
+   "size": 149751,
+   "sha256": "d0c29b9b1221f3e806a5392fb9ccf9a7ac61826d03462f1e16af324b62eb535a",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_39.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_40.png",
+   "file": "canti48/kick_40.png",
+   "size": 146522,
+   "sha256": "93fac98a0a2668a3a222b0f6029d78ad66f1ab7d568b04bbef36331e209c1e78",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_40.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_41.png",
+   "file": "canti48/kick_41.png",
+   "size": 143560,
+   "sha256": "cb85fbedd60d580ee8c66eac8cb974551bf2d5a92e69276eab9c021ecec10bd7",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_41.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_42.png",
+   "file": "canti48/kick_42.png",
+   "size": 140861,
+   "sha256": "2e484dee262d49ca8e7f497017f64e09b7494b26cc754a72f54b1a83671e414c",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_42.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_43.png",
+   "file": "canti48/kick_43.png",
+   "size": 138184,
+   "sha256": "1cc9d441a5fd00c12f9772d258099502e4c9efa977d66fdb494dc22fd75399fa",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_43.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_44.png",
+   "file": "canti48/kick_44.png",
+   "size": 134939,
+   "sha256": "a7ef4a1c695822a19bfa66895344b201b469a9d78cad5d9e2fd814488ba73bc5",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_44.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_45.png",
+   "file": "canti48/kick_45.png",
+   "size": 131113,
+   "sha256": "015ae422c1c0b4354ac793edd0df6ffcce9c42a5632cc80efe4286c13ab96848",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_45.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_46.png",
+   "file": "canti48/kick_46.png",
+   "size": 128203,
+   "sha256": "c6d80b29b221828c6c8eba52a06140d05fc7c298d8ea7f2a2d6a49f92215b1ff",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_46.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_47.png",
+   "file": "canti48/kick_47.png",
+   "size": 124881,
+   "sha256": "1b44f1659ae9facaee00dcc2c09e81bf0ce859e5a7e26e077e09152a97aa4d68",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/kick_47.png"
+  }
+ ]
+}
