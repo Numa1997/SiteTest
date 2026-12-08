@@ -91,24 +91,25 @@ function scenes() {
         ['stay', 9.5, '3 · ANOTHER STRIKE', 'Here the twins stay together', `A gentler strike. The twin never leaves it, so you see one pendulum. ${calmTxt}`],
         ['map', 10, '4 · EVERY STRIKE', 'Every strike is a point', 'Across: the push on the upper rod. Up: the push on the lower rod. Our two strikes are two points; every other point is another strike.'],
         ['stand', 12.5, '5 · STAND IT UP', 'Redraw it upright', 'Slide, stretch and turn the paper until equal energies lie on circles. Across is now spin: both rods turning together. Up: the bend of the elbow.'],
-        ['clock2', 10, '6 · THE CLOCK', 'Start a clock, light each point', 'All points start black. When a strike and its twin part, its point lights up in the colour the clock shows at that moment.'],
-        ['sec2', 12.5, '7 · THE FIRST SECOND', 'Chaos starts on two lines', 'In the first second only a few strikes part, all dark red, along two lines at 60 degrees, where the elbow just folds over.'],
-        ['ten2', 11, '8 · TEN SECONDS', 'Most chaos is quick', `By ten seconds, ${pct0(m10.share)} of the strikes between 9.8 and 39.2 joules have parted. Red fills that ring.`],
-        ['hund2', 11.5, '9 · A HUNDRED SECONDS', 'Slower chaos creeps inward', 'From 10 to 100 seconds the new points are orange, and some lie below 9.8 joules, where no rod can go over the top.'],
-        ['far2', 11.5, '10 · TO 958 SECONDS', 'Out to 600 joules', 'Zoom out to harder strikes. Up to 958 seconds the new points turn amber, then pale gold. The earlier films stopped here.'],
-        ['late2', 16, `11 · TO ${end} SECONDS`, 'What the long wait adds', late ? `After 958 seconds the colour turns blue. Earlier points are dimmed: ${big(late)} more strikes part, ${near} of them near the 60-degree lines.` : `From 958 to ${end} seconds no more strikes part.`],
-        ['read2', 15, '12 · READ THE COLOURS', 'One colour, one stretch of time', 'Each stretch of the bar, in turn, lights only the strikes that parted then. The colour of a point is its parting time.'],
-        ['height', 12, '13 · A THIRD AXIS', 'Height: how soon it parted', 'Tilt the map. Height will show how soon the twins parted: the sooner, the taller. The ruler: 0.3 s at the top, never on the floor.'],
-        ['rise', 11, '14 · THE HEIGHT', 'Colour and height agree', 'Each point rises. Height and colour show the same parting time: tall and red parted soon, low and pale or blue parted late.'],
-        ['clock3', 8, '15 · THE CLOCK AGAIN', 'The same clock, in 3-D', 'Everything sinks. Each point rises when the clock reaches its parting time, to the height the ruler gives.'],
-        ['grow3', 16, '16 · RISING', 'Soon and tall, late and low', 'The first partings stand up first and highest. Each later one rises later and lower, because it parted later.'],
-        ['beyond', 13, `17 · TO ${end} SECONDS`, 'The long wait, in 3-D', `From 958 to ${end} seconds the late strikes rise, blue and low, just above the floor of the calm ones.`],
-        ['calm', 9.5, '18 · WHAT STAYS CALM', 'The floor that never rose', `${pct0(1 - mEnd)} of the strikes never parted in ${end} seconds. Their twins still swing side by side.`],
-        ['flip', 14, '19 · TURN IT OVER', 'Now height is waiting time', `The same strikes, height reversed: the longer a strike took to part, the higher it stands. Not parted in ${end} seconds: the flat grey top.`],
-        ['clock4', 16, '20 · THE CLOCK, ONCE MORE', 'Calm rises, chaos stays behind', 'Run the clock again. Every point not yet parted rises with it; a point that parts stops where it is. Chaos is left as canyons.'],
-        ['plateau', 11, '21 · THE PLATEAU', `Not parted within ${end} seconds`, `At ${end} seconds the ${pct0(1 - mEnd)} that never parted lift to the grey top. The blue strikes just below it parted late.`],
-        ['curve', 11, '22 · THE CURVE', 'Fast, then almost nothing', 'The share of strikes parted, against the clock on a stretched scale: a steep climb before ten seconds, then a slow creep.'],
-        ['whole', 13, '23 · ONE MAP, TWO LANDSCAPES', 'The same data, turned over', 'Flip back. Tall for soon or tall for late: the same strikes and colours as the flat map, each point one strike.'],
+        ['scale', 16, '6 · THE COLOURS', 'Colour is the parting time', 'Yellow parted first, red for most, darkest red last. Black: never parted within 2000 seconds. Equal steps along the bar are equal factors of time.'],
+        ['clock2', 10, '7 · THE CLOCK', 'Start a clock, light each point', 'All points start black. When a strike and its twin part, its point lights up in the colour of that moment on the bar.'],
+        ['sec2', 12.5, '8 · THE FIRST SECOND', 'Chaos starts on two lines', 'In the first second only a few strikes part, yellow to orange, along two lines at 60 degrees, where the elbow just folds over.'],
+        ['ten2', 11, '9 · TEN SECONDS', 'Most chaos is quick', `By ten seconds, ${pct0(m10.share)} of the strikes between 9.8 and 39.2 joules have parted. Bright red fills that ring.`],
+        ['hund2', 11.5, '10 · A HUNDRED SECONDS', 'Slower chaos creeps inward', 'From 10 to 100 seconds the new points are a deeper red, and some lie below 9.8 joules, where no rod can go over the top.'],
+        ['far2', 11.5, '11 · TO 958 SECONDS', 'Out to 600 joules', 'Zoom out to harder strikes. Up to 958 seconds the new points grow darker red still. The earlier films stopped here.'],
+        ['late2', 16, `12 · TO ${end} SECONDS`, 'What the long wait adds', late ? `Earlier points are dimmed and the late ones ringed: ${big(late)} more strikes part, very dark red, ${near} of them near the 60-degree lines.` : `From 958 to ${end} seconds no more strikes part.`],
+        ['read2', 15, '13 · READ THE COLOURS', 'One colour, one stretch of time', 'Each stretch of the bar, in turn, lights only the strikes that parted then. The colour of a point is its parting time.'],
+        ['height', 12, '14 · A THIRD AXIS', 'Height: how soon it parted', 'Tilt the map. Height will show how soon the twins parted: the sooner, the taller. The ruler: 0.3 s at the top, never on the floor.'],
+        ['rise', 11, '15 · THE HEIGHT', 'Colour and height agree', 'Each point rises. Height and colour show the same parting time: tall and yellow-red parted soon, low and dark red parted late.'],
+        ['clock3', 8, '16 · THE CLOCK AGAIN', 'The same clock, in 3-D', 'Everything sinks. Each point rises when the clock reaches its parting time, to the height the ruler gives.'],
+        ['grow3', 16, '17 · RISING', 'Soon and tall, late and low', 'The first partings stand up first and highest. Each later one rises later and lower, because it parted later.'],
+        ['beyond', 13, `18 · TO ${end} SECONDS`, 'The long wait, in 3-D', `From 958 to ${end} seconds the late strikes rise, dark red and low, just above the black floor of the calm ones.`],
+        ['calm', 9.5, '19 · WHAT STAYS CALM', 'The floor that never rose', `${pct0(1 - mEnd)} of the strikes never parted in ${end} seconds. Their twins still swing side by side.`],
+        ['flip', 14, '20 · TURN IT OVER', 'Now height is waiting time', `The same strikes, height reversed: the longer a strike took to part, the higher it stands. Not parted in ${end} seconds: the flat black top.`],
+        ['clock4', 16, '21 · THE CLOCK, ONCE MORE', 'Calm rises, chaos stays behind', 'Run the clock again. Every point not yet parted rises with it; a point that parts stops where it is. Chaos is left as canyons.'],
+        ['plateau', 11, '22 · THE PLATEAU', `Not parted within ${end} seconds`, `At ${end} seconds the ${pct0(1 - mEnd)} that never parted lift to the black top. The dark red strikes just below it parted late.`],
+        ['curve', 11, '23 · THE CURVE', 'Fast, then almost nothing', 'The share of strikes parted, against the clock on a stretched scale: a steep climb before ten seconds, then a slow creep.'],
+        ['whole', 13, '24 · ONE MAP, TWO LANDSCAPES', 'The same data, turned over', 'Flip back. Tall for soon or tall for late: the same strikes and colours as the flat map, each point one strike.'],
     ];
 }
 const sec = (name, f) => (f - ST[name][0]) / FPS;
@@ -180,7 +181,7 @@ void main() {
     vec3 col = lit ? texelFetch(uC, ivec2(i, j), 0).rgb : uFloor;
     if (lit && (t < uBand.x || t > uBand.y)) col *= mix(1.0, 0.16, uDim);
     // a gentle light: enough to show the relief, not enough to change how a colour reads
-    float lam = 0.80 + 0.32 * max(dot(normalize(vNrm), uLight), 0.0);
+    float lam = 1.0;
     o = vec4(col * mix(1.0, lam, uRelief), 1.0);
 }`;
 let GL, PROG, FIELD = {}, LOC = {};
@@ -281,7 +282,7 @@ function cam(f) {
     mv('az', 120, 'calm', 0.0, 9.5); mv('tilt', 62, 'flip', 0.5, 5.0); mv('az', 170, 'flip', 0.0, 14.0); mv('az', 230, 'clock4', 0.0, 16.0);
     mv('az', 270, 'plateau', 0.0, 11.0); mv('az', 310, 'curve', 0.0, 11.0); mv('az', 384, 'whole', 0.0, 13.0); mv('tilt', 56, 'whole', 0.0, 6.0);
     const flip = ramp('flip', f, 1.5, 5.0) * (1 - ramp('whole', f, 1.0, 6.0)), gap = 0.10 * (after('clock4', f) && !after('plateau', f) ? 0 : 1) * (after('clock4', f) ? ramp('plateau', f, 0.8, 3.0) : 1);
-    const fRGB = [0, 1, 2].map(i => lerp(lerp(0, [32, 24, 27][i], fl), [92, 88, 94][i], flip));
+    const fRGB = [0, 0, 0];
     return { c, Hs: hf * c.hv, Hfull: HF * c.hv, relief, floor: fRGB, flip, gap };
 }
 // the dimming of the flat map: the late stretch alone, then one stretch of the bar at a time
@@ -323,23 +324,32 @@ function rgb2oklab(c) {
     const l = Math.cbrt(0.4122214708 * lin[0] + 0.5363325363 * lin[1] + 0.0514459929 * lin[2]), m = Math.cbrt(0.2119034982 * lin[0] + 0.6806995451 * lin[1] + 0.1073969566 * lin[2]), s = Math.cbrt(0.0883024619 * lin[0] + 0.2817188376 * lin[1] + 0.6299787005 * lin[2]);
     return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
 }
-const LATE0 = [0.88, -0.05, -0.07], LATE1 = [0.68, -0.045, -0.155];
-function lateRGB(t) { const u = clamp(Math.log(t / T_OLD) / Math.log(Math.max(T_END, T_OLD * 1.001) / T_OLD), 0, 1); return oklab2rgb(...[0, 1, 2].map(i => lerp(LATE0[i], LATE1[i], u))); }
-function colT(t) {
-    if (t > T_OLD) return `rgb(${lateRGB(t).join(',')})`;
+// the Fig. 13 colour scale (Numa, 8 Dec 2026), the same in every part: never parted = black; parted: s = ln(t / 0.3 s) / ln(10000 s / 0.3 s),
+// clamped to 0..1, stops in sRGB at s 0 yellow #ffe94a, s 0.2 red #e8101a (2.4 s), s 1 dark red #400006 (10 000 s); linear between stops
+const S_HI = 10000, STOPS = [[0, [255, 233, 74]], [0.2, [232, 16, 26]], [1, [64, 0, 6]]];
+const scaleS = t => clamp(Math.log(Math.max(t, 1e-9) / 0.3) / Math.log(S_HI / 0.3), 0, 1);
+function fig13RGB(t) {
+    if (!(t >= 0)) return [0, 0, 0]; const s = scaleS(t), k = s <= 0.2 ? 0 : 1, [s0, c0] = STOPS[k], [s1, c1] = STOPS[k + 1], u = (s - s0) / (s1 - s0);
+    return [0, 1, 2].map(i => Math.round(c0[i] + (c1[i] - c0[i]) * u));
+}
+const colT = t => `rgb(${fig13RGB(t).join(',')})`;
+function colOld(t) {
     const u = posOld(t) * 255, i = clamp(Math.floor(u), 0, 254), f = u - i, a = D.lut[i], b = D.lut[i + 1];
     return `rgb(${Math.round(a[0] + (b[0] - a[0]) * f)},${Math.round(a[1] + (b[1] - a[1]) * f)},${Math.round(a[2] + (b[2] - a[2]) * f)})`;
 }
 const SB = { x: 70, y: 968, w: 884, h: 20 };
-function scaleBar(g, T, alpha, hand, band) {
-    if (alpha <= 0.01) return; const b = SB; g.save(); g.globalAlpha = alpha; g.fillStyle = 'rgba(13,8,9,.75)'; g.fillRect(b.x - 50, b.y - 30, b.w + 100, b.h + 62);
-    for (let i = 0; i < b.w; i++) { g.fillStyle = colT(T_LO * (T_END / T_LO) ** (i / (b.w - 1))); g.fillRect(b.x + i, b.y, 1.5, b.h); }
-    const xh = b.x + posT(T) * b.w; if (hand) { g.fillStyle = 'rgba(13,8,9,.8)'; g.fillRect(xh, b.y, b.x + b.w - xh, b.h); }
-    g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'center';
-    const ticks = [[0.3, '0.3 s'], [1, '1'], [10, '10'], [100, '100']].concat(T_END > 1000 ? [[958, '958'], [T_END, `${Math.round(T_END)} s`]] : [[T_END, '958 s']]);
-    for (const [t, s] of ticks) { const x = b.x + posT(t) * b.w; g.fillRect(x, b.y + b.h, 1, 6); g.fillText(s, x, b.y + b.h + 24); }
-    if (band >= 0) { const b0 = b.x + posT(Math.max(BANDS[band][0], T_LO)) * b.w, b1 = b.x + posT(Math.min(BANDS[band][1], T_END)) * b.w; g.strokeStyle = ACC; g.lineWidth = 3; g.strokeRect(b0 - 2, b.y - 5, b1 - b0 + 4, b.h + 10); }
-    if (T_END > 1000) { const x = b.x + posT(T_OLD) * b.w; g.fillStyle = INK; g.fillRect(x - 1, b.y - 6, 2, b.h + 12); }
+function scaleBar(g, T, alpha, hand, band, B0) {
+    if (alpha <= 0.01) return; const b = B0 || SB, X = t => b.x + scaleS(t) * b.w; g.save(); g.globalAlpha = alpha; g.fillStyle = 'rgba(13,8,9,.75)'; g.fillRect(b.x - 64, b.y - 30, b.w + 114, b.h + 62);
+    for (let i = 0; i < b.w; i++) { g.fillStyle = colT(0.3 * (S_HI / 0.3) ** (i / (b.w - 1))); g.fillRect(b.x + i, b.y, 1.5, b.h); }
+    // never parted: black, with an outline so it shows on the dark page
+    g.fillStyle = '#000'; g.fillRect(b.x - 54, b.y, 34, b.h); g.strokeStyle = MUTED; g.lineWidth = 1; g.strokeRect(b.x - 54.5, b.y - .5, 35, b.h + 1);
+    // beyond this watch (2000 s .. 10 000 s): on the scale, not in the data
+    const xe = X(T_END); g.fillStyle = 'rgba(13,8,9,.55)'; g.fillRect(xe, b.y, b.x + b.w - xe, b.h);
+    const xh = X(T); if (hand) { g.fillStyle = 'rgba(13,8,9,.8)'; g.fillRect(xh, b.y, Math.max(0, xe - xh), b.h); }
+    g.font = '17px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'center';
+    for (const [t, s] of [[0.3, '0.3 s'], [1, '1'], [10, '10'], [100, '100'], [1000, '1000'], [T_END, `${Math.round(T_END)}`], [S_HI, '10⁴ s']]) { const x = X(t); g.fillRect(x, b.y + b.h, 1, 6); g.fillText(s, x, b.y + b.h + 24); }
+    g.fillText('never', b.x - 37, b.y - 8);
+    if (band >= 0) { const b0 = X(Math.max(BANDS[band][0], T_LO)), b1 = X(Math.min(BANDS[band][1], T_END)); g.strokeStyle = ACC; g.lineWidth = 3; g.strokeRect(b0 - 2, b.y - 5, b1 - b0 + 4, b.h + 10); }
     if (hand) { g.fillStyle = INK; g.beginPath(); g.moveTo(xh, b.y - 3); g.lineTo(xh - 10, b.y - 18); g.lineTo(xh + 10, b.y - 18); g.closePath(); g.fill(); g.fillRect(xh - 1, b.y - 3, 2, b.h + 6); }
     g.restore();
 }
@@ -432,7 +442,7 @@ function glowFirst(g, C, T, Hs, alpha) {
     for (const k of FIRSTLIST) {
         const v = P.t[k]; if (v > T) break; const i = k % P.n, j = Math.floor(k / P.n), X = -P.R + (i + .5) * c, Y = P.R - (j + .5) * c;
         const s = clamp(Math.log(T_END / Math.max(v, 0.3)) / Math.log(T_END / 0.3), 0, 1), r = ease(Math.log(T / v) / Math.log(1.6)), h = Hs * (0.12 + 0.88 * s) * r;
-        const q = proj(C, X, Y, h); if (!q) continue; const rad = 6, gr = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], rad), col = `${P.c[3 * k]},${P.c[3 * k + 1]},${P.c[3 * k + 2]}`;
+        const q = proj(C, X, Y, h); if (!q) continue; const rad = 6, gr = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], rad), col = `${P.pc[3 * k]},${P.pc[3 * k + 1]},${P.pc[3 * k + 2]}`;
         gr.addColorStop(0, `rgba(${col},${(0.5 * Math.min(1, 300 / FIRSTLIST.length)).toFixed(3)})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(q[0] - rad, q[1] - rad, 2 * rad, 2 * rad);
     }
     g.restore();
@@ -441,11 +451,10 @@ function glowFirst(g, C, T, Hs, alpha) {
 // the late partings, dimmed neighbours around them: each gets a halo in its own (blue) colour
 let LATELIST;
 function glowLate(g, C, T, Hs, alpha) {
-    if (alpha <= 0.01) return; const P = PIC.wide, c = 2 * P.R / P.n; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = alpha;
+    if (alpha <= 0.01) return; const P = PIC.wide, c = 2 * P.R / P.n; g.save(); g.globalAlpha = alpha;
     for (const k of LATELIST) {
         const v = P.t[k]; if (v > T) break; const i = k % P.n, j = Math.floor(k / P.n), X = -P.R + (i + .5) * c, Y = P.R - (j + .5) * c;
-        const r = ease(Math.log(T / v) / Math.log(1.6)), q = proj(C, X, Y, hgtOf(v, Hs) * r); if (!q) continue; const rad = 5, col = `${P.pc[3 * k]},${P.pc[3 * k + 1]},${P.pc[3 * k + 2]}`;
-        const gr = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], rad); gr.addColorStop(0, `rgba(${col},0.45)`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(q[0] - rad, q[1] - rad, 2 * rad, 2 * rad);
+        const r = ease(Math.log(T / v) / Math.log(1.6)), q = proj(C, X, Y, hgtOf(v, Hs) * r); if (!q) continue; g.strokeStyle = 'rgba(245,241,234,0.22)'; g.lineWidth = 1; g.beginPath(); g.arc(q[0], q[1], 4, 0, 7); g.stroke();
     }
     g.restore();
 }
@@ -463,7 +472,7 @@ function ruler(g, C, Hs, alpha) {
         const q = proj(C, b[0], b[1], hgtOf(t, Hs)); if (!q) continue;
         g.fillStyle = colT(t); g.fillRect(q[0] - 14, q[1] - 4, 12, 8); g.fillStyle = INK; g.fillRect(q[0], q[1] - 1, 9, 2); g.fillText(s, q[0] + 16, q[1]);
     }
-    g.fillStyle = MUTED; g.fillText('never', p0[0] + 16, p0[1]);
+    g.fillStyle = '#000'; g.fillRect(p0[0] - 14, p0[1] - 4, 12, 8); g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(p0[0] - 14.5, p0[1] - 4.5, 13, 9); g.fillStyle = MUTED; g.fillText('never', p0[0] + 16, p0[1]);
     g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = ACC; g.textBaseline = 'alphabetic'; g.fillText('↑ parted sooner', p1[0] - 14, p1[1] - 30);
     g.restore();
 }
@@ -482,8 +491,23 @@ function rulerLate(g, C, Hs, alpha) {
         const q = proj(C, b[0], b[1], hLateOf(t, Hs)); if (!q) continue;
         g.fillStyle = colT(t); g.fillRect(q[0] - 14, q[1] - 4, 12, 8); g.fillStyle = INK; g.fillRect(q[0], q[1] - 1, 9, 2); if (s) g.fillText(s, q[0] + 16, q[1]);
     }
-    g.fillStyle = 'rgb(92,88,94)'; g.fillRect(p1[0] - 14, p1[1] - 5, 12, 10); g.fillStyle = INK; g.fillText(`not parted in ${Math.round(T_END)} s`, p1[0] + 16, p1[1]);
+    g.fillStyle = '#000'; g.fillRect(p1[0] - 14, p1[1] - 5, 12, 10); g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(p1[0] - 14.5, p1[1] - 5.5, 13, 11); g.fillStyle = INK; g.fillText(`not parted in ${Math.round(T_END)} s`, p1[0] + 16, p1[1]);
     g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = ACC; g.textBaseline = 'alphabetic'; g.fillText('↑ parted later', p1[0] - 14, p1[1] - 30);
+    g.restore();
+}
+
+// the scale, said in full: rule, formula, ticks in real times, black for never, why logarithmic
+function legend(g, f) {
+    const a = ramp('scale', f, 0.3, 1.0) * (1 - ramp('scale', f, 15.2, 0.8)); if (a <= 0.01) return;
+    g.save(); g.globalAlpha = 0.86 * a; g.fillStyle = DARK; g.fillRect(0, 0, W, W); g.restore();
+    const B = { x: 120, y: 250, w: 840, h: 46 }; scaleBar(g, T_END, a, false, -1, B);
+    const P = PIC.wide, s10 = litShare(P, 10), lines = [
+        ['colour of a strike that parted at time t:', INK], ['s = ln(t / 0.3 s) / ln(10 000 s / 0.3 s)', ACC],
+        ['s = 0: yellow (0.3 s)   s = 0.2: red (2.4 s)', INK2], ['s = 1: dark red (10 000 s, beyond this watch)', INK2],
+        [`this watch ends at ${Math.round(T_END)} s: s = ${scaleS(T_END).toFixed(3)}`, INK2], [`black: never parted within ${Math.round(T_END)} s`, INK],
+        ['why stretched: ' + pct1(s10) + ' of all strikes part within 10 s.', INK], [`On a bar linear in seconds up to ${Math.round(T_END)} s they would`, INK2], [`all crowd into its first ${(100 * 10 / T_END).toFixed(1)} %.`, INK2]];
+    g.save(); g.globalAlpha = a; g.font = '25px "IBM Plex Mono", monospace'; g.textAlign = 'left';
+    lines.forEach(([txt, col], i) => { const u = ramp('scale', f, 0.8 + 0.5 * i, 0.8); g.globalAlpha = a * u; g.fillStyle = col; g.fillText(txt, 90, 400 + i * 52 + (i >= 6 ? 30 : 0)); });
     g.restore();
 }
 
@@ -531,10 +555,11 @@ function renderFrame(f) {
         // notes in a fixed place, top left under the clock
         const note = (txt, a) => label(og, txt, 20, 92, INK, 21, 'left', a);
         if (name === 'clock2') note('black: not parted (yet)', ramp('clock2', f, 2.0, 1.0));
-        if (name === 'late2') note('blue: parted after 958 s · earlier ones dimmed', ramp('late2', f, 1.2, 1.0) * (1 - ramp('late2', f, 14.6, 1.0)));
+        if (name === 'scale') legend(og, f);
+        if (name === 'late2') note('rings: parted after 958 s · earlier ones dimmed', ramp('late2', f, 1.2, 1.0) * (1 - ramp('late2', f, 14.6, 1.0)));
         if (name === 'read2' && B.i >= 0) note(`lit: parted ${BANDS[B.i][2]} · the rest dimmed`, B.dim);
         if (name === 'rise' || name === 'height') note('height and colour: the same parting time', ramp('height', f, 6.0, 1.0));
-        if (name === 'flip' || name === 'clock4' || name === 'plateau') note(`height reversed · grey top: not parted in ${Math.round(T_END)} s`, ramp('flip', f, 2.0, 1.0));
+        if (name === 'flip' || name === 'clock4' || name === 'plateau') note(`height reversed · black top: not parted in ${Math.round(T_END)} s`, ramp('flip', f, 2.0, 1.0));
         if (name === 'whole') note(V.flip > 0.5 ? 'tall: parted later' : 'tall: parted sooner', 1);
         if (name !== 'curve' && inPlay) label(og, `clock ${fmtT(T)}`, 20, 50, INK, 30, 'left', ramp('clock2', f, 0.3, 0.8) * (1 - ramp('curve', f, 0, 0.6)) + ramp('whole', f, 0, 0.6));
         // the third axis, from the tilt to the last turn
@@ -564,7 +589,7 @@ function readout(f, k, T, V) {
     else if (name === 'read2') { const B = bandAt(f); if (B.i >= 0) { const b = BANDS[B.i], c = (litShare(P, Math.min(b[1], T_END)) - litShare(P, b[0])) * n; t = `parted ${b[2]}: ${big(c)} strikes (${pct1(c / n)} of all)\nclock ${fmtT(T)}`; } else t = `clock ${fmtT(T)}   parted ${pct1(litShare(P, T))} of ${big(n)}`; }
     else if (name === 'height') t = `height = how soon the twins parted\ntop: 0.3 s   floor: never within ${Math.round(T_END)} s`;
     else if (name === 'rise') t = `tallest: parted at 0.3 s   lowest raised: ${Math.round(T_END)} s\nfloor: never parted`;
-    else if (name === 'flip') t = `height = how long until the twins parted\nlow: 0.3 s   grey top: not parted within ${Math.round(T_END)} s`;
+    else if (name === 'flip') t = `height = how long until the twins parted\nlow: 0.3 s   black top: not parted within ${Math.round(T_END)} s`;
     else if (name === 'plateau') t = `not parted within ${Math.round(T_END)} s: ${big((1 - litShare(P, T_END)) * n)} strikes (${pct1(1 - litShare(P, T_END))})\nparted after 958 s, just below: ${big(D.late.n)}`;
     else if (name === 'curve') t = `parted at 10 s: ${pct1(litShare(P, 10))}   at 958 s: ${pct1(litShare(P, T_OLD))}\nat ${Math.round(T_END)} s: ${pct1(litShare(P, T_END))}`;
     else {
@@ -607,12 +632,16 @@ function checks() {
         }
         add(`surface from above, T = ${fmtT(T)}, view ±${hv}: pixels read back = stored colours`, n > 1000 && bad === 0 && tr === 0, `${n} pixels, ${bad} wrong (more than 1 of 255), ${tr} transparent`);
     }
-    for (const nm of ['wide', 'inner']) { const P = PIC[nm]; let same = 0, early = 0, late = 0, bad = 0; for (let i = 0; i < P.n * P.n; i++) { const v = P.t[i]; if (!(v >= 0)) continue;
-        if (v <= T_OLD) { early++; if (P.pc[3 * i] === P.c[3 * i] && P.pc[3 * i + 1] === P.c[3 * i + 1] && P.pc[3 * i + 2] === P.c[3 * i + 2]) same++; } else { late++; const r = lateRGB(v); if (r.some((x, c) => x !== P.pc[3 * i + c])) bad++; } }
-      add(`${nm}: colours to 958 s = the stored house scale; after 958 s = the blue scale`, same === early && bad === 0, `${same} of ${early} stored colours kept; ${late} late, ${bad} wrong`); }
-    { const gold = rgb2oklab(D.lut[255]); let dmin = 9; for (let i = 0; i <= 50; i++) { const t = T_OLD * (T_END / T_OLD) ** (i / 50), o = rgb2oklab(lateRGB(t)); dmin = Math.min(dmin, Math.hypot(o[0] - gold[0], o[1] - gold[1], o[2] - gold[2])); }
-      const a = rgb2oklab(lateRGB(T_OLD * 1.0001)), z = rgb2oklab(lateRGB(T_END)), lumOK = a[0] > z[0];
-      add('blue scale: every late colour stands apart from the last gold (OKLab distance)', dmin > 0.1 && lumOK, `smallest distance ${dmin.toFixed(3)} (house rule for "fast vs black": 0.37); lightness falls ${a[0].toFixed(2)} → ${z[0].toFixed(2)}`); }
+    // the scale itself: stops, the place of 2000 s, never = black; every strike coloured by it (an independent evaluation of the stops)
+    { const hx = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), eq = (a, b) => a.every((v, i) => v === b[i]);
+      const ok = eq(fig13RGB(0.3), hx('#ffe94a')) && eq(fig13RGB(0.3 * (S_HI / 0.3) ** 0.2), hx('#e8101a')) && eq(fig13RGB(S_HI), hx('#400006')) && eq(fig13RGB(-1), [0, 0, 0]);
+      add('colour scale: stops #ffe94a, #e8101a, #400006 at s 0, 0.2, 1; never parted black', ok && Math.abs(scaleS(2000) - 0.845) < 0.0005, `2000 s at s = ${scaleS(2000).toFixed(4)}, 958 s at ${scaleS(958).toFixed(3)}, 10 s at ${scaleS(10).toFixed(3)}`); }
+    for (const nm of ['wide', 'inner']) { const P = PIC[nm]; let bad = 0, n = 0; for (let i = 0; i < P.n * P.n; i += 3) { const v = P.t[i]; if (Number.isNaN(v)) continue; n++;
+        let ref = [0, 0, 0]; if (v >= 0) { const sv = Math.min(1, Math.max(0, Math.log(v / 0.3) / Math.log(10000 / 0.3))); ref = sv <= 0.2 ? [255 + (232 - 255) * sv / 0.2, 233 + (16 - 233) * sv / 0.2, 74 + (26 - 74) * sv / 0.2] : [232 + (64 - 232) * (sv - 0.2) / 0.8, 16 + (0 - 16) * (sv - 0.2) / 0.8, 26 + (6 - 26) * (sv - 0.2) / 0.8]; }
+        if (ref.some((x, c) => Math.abs(Math.round(x) - P.pc[3 * i + c]) > 0)) bad++; }
+      add(`${nm}: every strike in the colour of its parting time on the scale`, bad === 0 && n > 1000, `${n} strikes tested, ${bad} wrong`); }
+    { const lum = c => { const l = c.map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; }, cr = t => (lum(fig13RGB(t)) + 0.05) / 0.05;
+      add('measured: contrast of the late colours against black (for the record)', true, `958 s ${cr(958).toFixed(2)}:1, 2000 s ${cr(2000).toFixed(2)}:1, 10 s ${cr(10).toFixed(2)}:1, 0.3 s ${cr(0.3).toFixed(2)}:1`); }
     add('strikes parted after 958 s: count = stats.json', LATELIST.length === D.late.n, `${LATELIST.length} (stats ${D.late.n})`);
     { let e = 0; for (const t of [0.3, 1, 10, 100, 1000, T_END]) { const sv = clamp(Math.log(T_END / Math.max(t, 0.3)) / Math.log(T_END / 0.3), 0, 1); e = Math.max(e, Math.abs(hgtOf(t, 1) - (0.12 + 0.88 * sv))); }
       { let e2 = 0; for (const t of [0.3, 1, 10, 100, 1000, T_END]) e2 = Math.max(e2, Math.abs(hLateOf(t, 1) - (0.05 + 0.85 * clamp(Math.log(Math.max(t, 0.3) / 0.3) / Math.log(T_END / 0.3), 0, 1))));
@@ -633,7 +662,7 @@ function fit() { const cw = document.documentElement.clientWidth, ch = document.
     PIC.inner = makePic('inner', D.inner.R, await bin('inner_t.bin'), await bin('inner_rgb.bin'));
     PIC.wide = makePic('wide', D.wide.R, await bin('wide_t.bin'), await bin('wide_rgb.bin'));
     // page colours: the stored house scale to 958 s, the blue scale after
-    for (const P of [PIC.inner, PIC.wide]) { const pc = new Uint8Array(P.c); for (let i = 0; i < P.n * P.n; i++) { const v = P.t[i]; if (v > T_OLD) pc.set(lateRGB(v), 3 * i); } P.pc = pc; }
+    for (const P of [PIC.inner, PIC.wide]) { const pc = new Uint8Array(P.c.length); for (let i = 0; i < P.n * P.n; i++) pc.set(fig13RGB(P.t[i]), 3 * i); P.pc = pc; }
     // a 256 x 256 copy of the wide picture (every 6th strike) for the locator, so that lighting it each frame is cheap
     { const P = PIC.wide, m = 256, st = P.n / m, t = new Float32Array(m * m), c = new Uint8Array(3 * m * m);
       for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) { const k = Math.floor((j + .5) * st) * P.n + Math.floor((i + .5) * st); t[j * m + i] = P.t[k]; c.set(P.pc.subarray(3 * k, 3 * k + 3), 3 * (j * m + i)); }
@@ -645,7 +674,7 @@ function fit() { const cw = document.documentElement.clientWidth, ch = document.
     FIRSTC = centroid(PIC.wide, v => v >= 0 && v <= 1.5, true); LATEC = centroid(PIC.wide, v => v > T_OLD, true);
     // where the late partings lie: share within 5 degrees of the 60-degree lines (folded into one quarter)
     { const P = PIC.wide, c = 2 * P.R / P.n; let n = 0, near = 0; for (let j = 0; j < P.n; j++) for (let i = 0; i < P.n; i++) { if (!(P.t[j * P.n + i] > T_OLD)) continue; const X = -P.R + (i + .5) * c, Y = P.R - (j + .5) * c, a = Math.abs(Math.atan2(Math.abs(Y), Math.abs(X)) * 180 / Math.PI); n++; if (Math.abs(a - 60) < 5) near++; } LATEINFO = { n, near: n ? near / n : 0 }; }
-    setupGL(); setupMatrix(); SHEAR = new Image(); SHEAR.src = ASSETS + 'sheared.png'; await SHEAR.decode();
+    setupGL(); setupMatrix(); SHEAR = new Image(); SHEAR.src = ASSETS + 'sheared13.png'; await SHEAR.decode();
     SC = scenes(); TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
     $('credit').textContent = `Phyein Usul · Fig. 13 · stored eye (runs v4, t1, f-eye1, f-eye2)${D.source.run ? ' + run fig-13-eye-in-time' : ' · 958 s data only'}`;
     await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));

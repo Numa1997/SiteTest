@@ -61,3 +61,9 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
   top-down end, no dive), part 3 3-D reversed (19-21): height = log parting time (0.3 s low, 2000 s at 0.90), unparted points ride the
   clock, never parted = grey plateau at 1.00 (gap 0.10 above 2000 s), own ruler; morph between the two (scene 23 flips back). 23 scenes,
   272 s, 44 checks. Frames 0-1590 of the stopped render verified identical and reused.
+- 14:38 Berlin: Numa rejected the orange. New Fig. 13 scale (same spec as the slider thread; watch_scale.py NOT edited here):
+  never parted #000000; s = ln(t/0.3 s)/ln(10000 s/0.3 s) clamped; sRGB stops s0 #ffe94a, s0.2 #e8101a, s1 #400006; 2000 s at s 0.845.
+  In the page: fig13RGB(); colours built from t (stored rgb not used); bar 0.3 s..10^4 s with black swatch, beyond 2000 s shaded;
+  legend scene 6 with the formula and why log (12.2 % part within 10 s). Lighting off (colours exact in 3-D). Plateau black.
+  Map/straightening picture: tools/fig13/eye_time/sheared13.py -> sheared13.png (stored eye + rerun eye kicks to 2000 s).
+  Measured contrast vs black: 958 s 1.70:1, 2000 s 1.51:1 (reported to the coordinator, not changed here). 24 scenes, 288 s.
