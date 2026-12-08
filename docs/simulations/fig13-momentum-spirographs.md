@@ -428,4 +428,9 @@ Film C, *A swing you can't predict* (9:04, 50 scenes, five parts, 1080 × 1920; 
 - `curve_b.py` takes either the stored `frames.json` (all checks) or `--log` with the Kaggle run log's 48 lines
   (`S_canti48_kick_NN.npy: mu .. lam .., parted ..`; read-back and E_top need `frames.json` and are skipped). The figure was drawn from the log,
   because R2 and the site are not reachable from a cloud container; the numbers agree with the R2 index `notes/fig13/runs/r2/sweeps-curves-canti48.json` (branch `fig13-fractal-time`).
+- Figure 53.2 (8 December 2026): the film of curve B, `<video class="is-wide">` playing
+  `/r2/data/fig13/fractal-time/runs/sweeps-films-canti48/canti48-kick-smooth.mp4` (43 s, 1920 × 1270, 69 MB; index
+  `notes/fig13/runs/r2/sweeps-films-canti48.json` on `fig13-fractal-time`), with a link to its contact sheet. No copy in git, no poster:
+  `preload="metadata"` and `#t=0.5` show its first frame. The page's CSS `.pfig--film video.is-wide` gives landscape films their own aspect
+  ratio. It is not in the films panel, whose films are portrait 9:16. `part5_check.cjs` now expects three Part V videos.
 
