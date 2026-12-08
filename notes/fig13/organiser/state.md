@@ -43,3 +43,9 @@ Everything in PLAN.md.
 
 ## Curve B prepared (7 December 2026, late)
 - Section 53 (eqs 88-90), station #shapes reading R2 (curve B switches on by itself), curve_b.py checks + figure. Waiting for canti48 frames in R2.
+
+## 8 December 2026: curve B read
+- canti48 landed (coordinator, 00:52 UTC). Shares taken from the Kaggle run log of numakoudsie/fig-13-curve-b (R2 and the site are not
+  reachable from the cloud container; the temp-workflow route was refused). `curve_b.py --log` passes; Figure 53.1 = fig-curveb.svg.
+- Section 53: expectation then reading: 29.0 % (s = 1/4) → 20.4 % (s = 0.97) → 9.9 % (s = 4), falling at every step.
+- Left: confirm live that the slider's canti48 button is enabled (needs a browser that reaches phyeinusul.com).

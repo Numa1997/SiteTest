@@ -414,15 +414,18 @@ Film C, *A swing you can't predict* (9:04, 50 scenes, five parts, 1080 × 1920; 
   poster and length of each recorded film). Poster `images/fig13/films/15.webp`, drawn by `tools/fig13/organiser/poster15.html`.
 - In Part V, seven sections (40, 41, 42, 46, 47, 48, 51) carry a line `psec__seen` naming the part of film 15 that shows them in pictures.
 
-## Curve B: short and heavy to long and light (prepared 7 December 2026, maps still computing)
+## Curve B: short and heavy to long and light (prepared 7 December 2026, maps read 8 December 2026)
 
 - Section 53 of the note (`#t-curve-b`, equations 88 to 90): the curve μλ = 1 (m₂l₂ = m₁l₁, sweep `canti48`, s = μ from 1/4 to 4).
   On it C = U₂ = 1/2 stay fixed, B = 1/(3s) and A, U₁ grow; top energy 2 + 2s (24.5 to 98 J); the two rhythms of (90) run from
-  0.580, 1.453 (ratio 2.50) at s = 1/4 to 0.960, 4.685 (ratio 4.88) at s = 4, in √(g/l₁). What the maps will show is written as expectation.
+  0.580, 1.453 (ratio 2.50) at s = 1/4 to 0.960, 4.685 (ratio 4.88) at s = 4, in √(g/l₁). The expectation (short, heavy parts least) is stated first, then what the 48 maps show.
 - Station `#shapes` in section `#ratios`: `fig13/shapes.html?embed=1` (moved from `tools/fig13/gift/`; one copy). Its table `CURVES` names
   each curve's R2 folder: `sweeps-curves/lam48/`, `sweeps-curves/mu48/`, `sweeps-curves-cdiag48/cdiag48/`, `sweeps-curves-canti48/canti48/`.
   A curve whose `frames.json` is missing shows "computing" and is disabled; once the frames are stored in R2 it switches on with no change.
-- When the maps land: fetch `frames.json` from the site, run `python3 tools/fig13/organiser/curve_b.py frames.json` (checks 48 frames,
-  μλ = 1, monotone s over [1/4, 4], read-back, watch 31.9 s, E_top; writes `fig-curveb.svg`, the parted share against s), then replace the
-  "has not finished yet" sentence of section 53 with the reading and the figure, and run `build_page.py`.
+- The maps landed on 8 December 2026 (Kaggle `numakoudsie/fig-13-curve-b`; R2 `data/fig13/fractal-time/runs/kaggle/canti48/` and
+  `data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/`). Section 53 now gives the reading and Figure 53.1 (`fig-curveb.svg`, slot
+  `@FIG_CURVEB@` in `build_page.py`): the share parted within 31.9 s falls at every step, 29.0 % at s = 1/4, 20.4 % at s = 0.97, 9.9 % at s = 4.
+- `curve_b.py` takes either the stored `frames.json` (all checks) or `--log` with the Kaggle run log's 48 lines
+  (`S_canti48_kick_NN.npy: mu .. lam .., parted ..`; read-back and E_top need `frames.json` and are skipped). The figure was drawn from the log,
+  because R2 and the site are not reachable from a cloud container; the numbers agree with the R2 index `notes/fig13/runs/r2/sweeps-curves-canti48.json` (branch `fig13-fractal-time`).
 

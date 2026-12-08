@@ -9,7 +9,7 @@ four notes; this script joins them into one article with one numbering of sectio
     Part IV   catching the butterfly                 tools/fig13/catch_note_body.html            (also the body of butterfly-catch.html)
     Part V    the parting time                       tools/fig13/organiser/part5.html            (written with its final numbers, sections
                                                      40 to 53 and equations 70 to 87, so it is not shifted; its two figures are the
-                                                     SVGs of tools/fig13/organiser/part5_figures.py, put in at @FIG_WATCH@ and @FIG_WIDTH@)
+                                                     SVGs of tools/fig13/organiser/part5_figures.py, put in at @FIG_WATCH@ and @FIG_WIDTH@; curve_b.py's SVG at @FIG_CURVEB@)
 
 In each part after the first, \\tag{n}, references "(n)" to that part's own equations, "section n" and "Example n.m" are shifted; links
 to the other Fig. 13 pages become links to their place on this page; ids are checked to be unique. In butterfly_note.html a reference
@@ -56,7 +56,7 @@ def build():
     Bn = read('tools/fig13/butterfly_note.html')
     H = article(read('public/simulations/flower-hunt.html'))
     C = article(read('tools/fig13/catch_note_body.html'))
-    V = read('tools/fig13/organiser/part5.html').replace('@FIG_WATCH@', read('tools/fig13/organiser/fig-watch.svg')).replace('@FIG_WIDTH@', read('tools/fig13/organiser/fig-width.svg'))
+    V = read('tools/fig13/organiser/part5.html').replace('@FIG_WATCH@', read('tools/fig13/organiser/fig-watch.svg')).replace('@FIG_WIDTH@', read('tools/fig13/organiser/fig-width.svg')).replace('@FIG_CURVEB@', read('tools/fig13/organiser/fig-curveb.svg'))
     V_lead = re.search(r'<h3 class="ppart-title">.*?</h3>\s*<p>(.*?)</p>', V, flags=re.S).group(1)
     dsec = sections(D)
     for i, key in enumerate(('d-plane', 'd-waves', 'd-turn', 'd-needs')):          # the dashboard's note has no ids and plain numbers
