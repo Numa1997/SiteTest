@@ -1,0 +1,2908 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/sweeps-v2/",
+ "scale": {
+  "key": "data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json",
+  "sha256": "0df61f080b3af93a880d2842decbde926ff2f10e2a1f327335a73476d2b79b5f",
+  "what": "Fig. 13 colour scale of parting time, version 2 (8 Dec 2026). Up to 2000 s: s = 0.06 + 0.94 (1 - 0.7 F - 0.3 G), frozen at 64 knots in ln t; after 2000 s: s = 0.06 / (1 + log10(t / 2000 s)); colour from stops interpolated in CIELAB (1024-entry table, index round(s * 1023)); never parted = black #000000.",
+  "rule": "s linear in ln t between the knots, clamped at the ends; colour = lut_1024[round(1023 s)]; never parted within the watch = #000000"
+ },
+ "note": "Shape-slider kick maps (17 x 17 grid, 285 maps of 480 x 270; four lines of 48, 960 x 540) painted on the scale named in 'scale', from the stored t* arrays (indexes kaggle-grid17.json, kaggle-lam48.json, kaggle-mu48.json, kaggle-cdiag48.json; canti48 in kaggle/canti48/). Read by public/simulations/fig13/shapes.html.",
+ "total_bytes": 70294628,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_000.png",
+   "file": "grid17/kick_000.png",
+   "size": 33854,
+   "sha256": "e1fe1c4384d1ed54efcc0f9db0ed589a2df380f068fc80dea936e4958b548f01"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_001.png",
+   "file": "grid17/kick_001.png",
+   "size": 42844,
+   "sha256": "db5b662aa9d986a003210f868839a0b9dbcccadb47a1b00e8e44360978c3b8a3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_002.png",
+   "file": "grid17/kick_002.png",
+   "size": 53249,
+   "sha256": "620f05b9cf5dd8893b6ce40cc0c0fe63acaaa005e43c46f20e5f789625642935"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_003.png",
+   "file": "grid17/kick_003.png",
+   "size": 65916,
+   "sha256": "c3b89ae023a16bbf78c264ae3b9ba76fb95365ae59759115bcf7e9fb7a817cb9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_004.png",
+   "file": "grid17/kick_004.png",
+   "size": 79681,
+   "sha256": "45072818528fef477911529a6d84b670059f777d172a6dd5bb1abbb3e22bb759"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_005.png",
+   "file": "grid17/kick_005.png",
+   "size": 95331,
+   "sha256": "747548d1e0a16e80985cc063c528183e479d3b6b7f82fd498c3fb2f6d05d25dd"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_006.png",
+   "file": "grid17/kick_006.png",
+   "size": 106419,
+   "sha256": "ec82cde768756cd38cebea52c3bd0a807358a18323e1fcf4a4467da8117050f6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_007.png",
+   "file": "grid17/kick_007.png",
+   "size": 110361,
+   "sha256": "bd0d0e918045d46c1207569cf6f244e5274b4122343f391db6c0b0c5782099a0"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_008.png",
+   "file": "grid17/kick_008.png",
+   "size": 106109,
+   "sha256": "86d5e56762f9f087218c6a285d748e41ee9685cf44144228da4d7272368a2a58"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_009.png",
+   "file": "grid17/kick_009.png",
+   "size": 36923,
+   "sha256": "9ae67653b19ecf525b15c0610721d8c5d7c085c65934e42253073aaf2d9ad86b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_010.png",
+   "file": "grid17/kick_010.png",
+   "size": 44187,
+   "sha256": "72a32c56aa3c434de76fe1f543ed93ed3556fdc9fcb88c27204b6b1418213a62"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_011.png",
+   "file": "grid17/kick_011.png",
+   "size": 53880,
+   "sha256": "323487f8664094a66ad97d513c6cb94fba7d896a60327dc6b0bf3523586cd385"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_012.png",
+   "file": "grid17/kick_012.png",
+   "size": 66574,
+   "sha256": "da13544cdbbb5ea6a1540ad276e94b8d6ce12c4fa97780c2f83ec9a02afc12ce"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_013.png",
+   "file": "grid17/kick_013.png",
+   "size": 79007,
+   "sha256": "113069285a755c91585c85baa6358a57ce6380eed9cd1957b93b2784e28eaebd"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_014.png",
+   "file": "grid17/kick_014.png",
+   "size": 90983,
+   "sha256": "7f8cedff6e7a8a38d00875ea1d3b55294c01802a05af4ef09a6c0cfa07b003d3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_015.png",
+   "file": "grid17/kick_015.png",
+   "size": 99178,
+   "sha256": "15872ff0ba7c964c53e1ae986aaa06aabfa97327adc620a5cf778c1aff8d1903"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_016.png",
+   "file": "grid17/kick_016.png",
+   "size": 99941,
+   "sha256": "44965775e1441ee7411553d5ec3d3ea2db10fd04d38f4e90d4ecdf271a4a098d"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_017.png",
+   "file": "grid17/kick_017.png",
+   "size": 93976,
+   "sha256": "4fe4c66f475432c0397f9557f689d2041e9ea2f5c9e9e5ed42265479163e260e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_018.png",
+   "file": "grid17/kick_018.png",
+   "size": 37822,
+   "sha256": "4ca45502dcf5c7a3ce6440b201de9a1799cde3b91a4f225d248dcb8bf5d3e2ce"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_019.png",
+   "file": "grid17/kick_019.png",
+   "size": 45221,
+   "sha256": "7ff445e95cd1af10757f949a9cf0089ed0d999f097039de106284359220ea490"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_020.png",
+   "file": "grid17/kick_020.png",
+   "size": 54401,
+   "sha256": "45fde4efa485c6faa9c9c4ba79b4109f27ccad9ac1550cf88fb336c36e0970c1"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_021.png",
+   "file": "grid17/kick_021.png",
+   "size": 65883,
+   "sha256": "6fb292774bcc2c7317dcb32bbcf2e25a1fcb62cae7d58c775a1e0b71229e9ebf"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_022.png",
+   "file": "grid17/kick_022.png",
+   "size": 78657,
+   "sha256": "2e298f274ded863c5c44b84ae16b128e721b4c196fa9322ce44f49147b4331dd"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_023.png",
+   "file": "grid17/kick_023.png",
+   "size": 88028,
+   "sha256": "6eb1337f797fb7a96cac9f19e30b0aacd2511c89bb62b192cb5cd10780e54198"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_024.png",
+   "file": "grid17/kick_024.png",
+   "size": 93699,
+   "sha256": "bfc9512991f7c139f23efc3843eb1b549fcbc8a726e2db3e5d9ccc7c3e3976c6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_025.png",
+   "file": "grid17/kick_025.png",
+   "size": 92154,
+   "sha256": "763d532878d366ba0da8fb64d35f5e4f05ebc6667a81912a05dc03ba8f9eb3c9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_026.png",
+   "file": "grid17/kick_026.png",
+   "size": 86977,
+   "sha256": "e38917f6d84624e620f555f66408b232537c40ca30a719b469fa2e1e93d0a687"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_027.png",
+   "file": "grid17/kick_027.png",
+   "size": 38268,
+   "sha256": "fb4e6bfca6fe71a849815b09f34b5fdf8b2275be08e5bb9937062ab3d84f7bd7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_028.png",
+   "file": "grid17/kick_028.png",
+   "size": 46054,
+   "sha256": "43a1581432319d368666ea7a2a397833807de5add777f34932664775f05018b8"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_029.png",
+   "file": "grid17/kick_029.png",
+   "size": 55330,
+   "sha256": "d399f941429a5c23579a2f661adf15f9844fdc79e9181cb52986e0101b26f562"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_030.png",
+   "file": "grid17/kick_030.png",
+   "size": 64993,
+   "sha256": "38c992a2e6746c91df77e155721a3715173f9ffd0988a05888a0249eb73cea4d"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_031.png",
+   "file": "grid17/kick_031.png",
+   "size": 76388,
+   "sha256": "628595e26a021e481246031bcd5ae51382bacaab2a8639138168c0ef13dfecdd"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_032.png",
+   "file": "grid17/kick_032.png",
+   "size": 84954,
+   "sha256": "7e2ecef7b63ec01b96db366ed0c90e0fc283263108130ba18fe56cc8f97be8e1"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_033.png",
+   "file": "grid17/kick_033.png",
+   "size": 89825,
+   "sha256": "2ccdcffcd9e39454417b97ff99024502c9268490aa972c6101bb6bafa023e25f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_034.png",
+   "file": "grid17/kick_034.png",
+   "size": 87386,
+   "sha256": "fcfd2d8515648daf30803dba1d92e581acd35db237d7b8c325b6e806c912b587"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_035.png",
+   "file": "grid17/kick_035.png",
+   "size": 80687,
+   "sha256": "622f3bc7e6f262ece913dbac8671e982e2202181eb27cca1f4e950630afaae80"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_036.png",
+   "file": "grid17/kick_036.png",
+   "size": 38010,
+   "sha256": "86acf03344e7a09ab7f8c7d794a2b80693febfe2d3aadcf4cda5c677da6aa909"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_037.png",
+   "file": "grid17/kick_037.png",
+   "size": 45739,
+   "sha256": "1a36760b95611314d39f22ca1a03f7d0aced9800495130cd5c901a06c3e020e5"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_038.png",
+   "file": "grid17/kick_038.png",
+   "size": 55066,
+   "sha256": "1766af0b6d2232d442aad1a06b488f97a6e8878c83024a80938cd53e22334f6a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_039.png",
+   "file": "grid17/kick_039.png",
+   "size": 64882,
+   "sha256": "6bb3886e39395eb66f88a9bc9a81dae5a9cb487763efb1e0f8d35310f60671a6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_040.png",
+   "file": "grid17/kick_040.png",
+   "size": 73603,
+   "sha256": "9977e000ed5dbb3642091aece458fa10da462e414819d08a38ad705709344d99"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_041.png",
+   "file": "grid17/kick_041.png",
+   "size": 80949,
+   "sha256": "4b30a8358720bb264d63ad952aaf139be2f04160e2f400c13f2113347b6c7e10"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_042.png",
+   "file": "grid17/kick_042.png",
+   "size": 83801,
+   "sha256": "2e27e9a4e03db85e3aa7d75b7952399e6739713368989e151597bc65593d400a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_043.png",
+   "file": "grid17/kick_043.png",
+   "size": 80893,
+   "sha256": "b7eb5b5b2121e213a6753ff5a8011e58c3e6a08e8f99fe0a4230ae9313b2ef2e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_044.png",
+   "file": "grid17/kick_044.png",
+   "size": 75903,
+   "sha256": "74b0f4ef9deda3d20e7c041c26e2dfae56194ff06eec8d829edef79a2868ca1f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_045.png",
+   "file": "grid17/kick_045.png",
+   "size": 38131,
+   "sha256": "e48d17628570679fea12bfedb1b268754349f2c76e1e50dec5b21b46bf736f49"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_046.png",
+   "file": "grid17/kick_046.png",
+   "size": 45147,
+   "sha256": "981a4dbf02b8b0f59ff1b9021365d345ede1a22ce1c7e153ecb4f821fcac101b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_047.png",
+   "file": "grid17/kick_047.png",
+   "size": 54668,
+   "sha256": "aca3d65da9ab1af0c5400b961022bb41c0a9aba4b21f936869fa0de4455bd868"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_048.png",
+   "file": "grid17/kick_048.png",
+   "size": 63860,
+   "sha256": "df1e214d727c5228075f990ef8a0e351c59e8bb800f9516eeb150ad8c108c877"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_049.png",
+   "file": "grid17/kick_049.png",
+   "size": 72387,
+   "sha256": "bf657925078fa75369d1d62e37f0072eab061d73b9339ac908e0c3e1128a97b7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_050.png",
+   "file": "grid17/kick_050.png",
+   "size": 77993,
+   "sha256": "81c7e82b59ebeb2b72d65704715b9d5ca158621ebafd0d62bd52e4a9bbd3cfaa"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_051.png",
+   "file": "grid17/kick_051.png",
+   "size": 80398,
+   "sha256": "09d06f82463ec87b6922aae85592ec13e44ede98327f7d8bd5183df9f2b8c994"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_052.png",
+   "file": "grid17/kick_052.png",
+   "size": 77953,
+   "sha256": "3f0f05466a702be06433310b5596e215d4e3662bcf6fb998dcb853abce62bbce"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_053.png",
+   "file": "grid17/kick_053.png",
+   "size": 73787,
+   "sha256": "04bebe0849b44d37eeaf6ae977ea718feea8c748f591a13db04b4266982cbd31"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_054.png",
+   "file": "grid17/kick_054.png",
+   "size": 38578,
+   "sha256": "71451825dbf1374f8fbabca6bf8ce8874d2b16466edb3ccf03132e23766c5b30"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_055.png",
+   "file": "grid17/kick_055.png",
+   "size": 44967,
+   "sha256": "3676e78a5d4240ac114f86105029b56f8ed89be5ab3ea832edd209cc984be84f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_056.png",
+   "file": "grid17/kick_056.png",
+   "size": 53311,
+   "sha256": "0d02f55fbfae582253db66eaea651d192b07103d711319d520a5219ff13887c4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_057.png",
+   "file": "grid17/kick_057.png",
+   "size": 63714,
+   "sha256": "a49332bb1660e2e67af02bf63893d90e3af6de886bbe623b23338affe9d2f9e7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_058.png",
+   "file": "grid17/kick_058.png",
+   "size": 71287,
+   "sha256": "08895db73af1fd8de3ec9cd9db7a3ad9fd271932ab2d8e82e449fe15c5632851"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_059.png",
+   "file": "grid17/kick_059.png",
+   "size": 76521,
+   "sha256": "3cb6f4892bcb47532f1d9054f4b5fa0190f526e92afbfacb658be10d6687fd20"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_060.png",
+   "file": "grid17/kick_060.png",
+   "size": 78766,
+   "sha256": "a18a1df6594eadde88f99077723ed6e713a31fe4068b77f8224277052989cbd7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_061.png",
+   "file": "grid17/kick_061.png",
+   "size": 75891,
+   "sha256": "aa4ab40dbd7a61287f6c24f7bac11ae9759c84e9ad96382d80c12a1aa5e1afec"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_062.png",
+   "file": "grid17/kick_062.png",
+   "size": 71825,
+   "sha256": "8705a718f7161ef91f0f4bf8ee20f39f3452ba40b7b54954f09afa3afb9b98c0"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_063.png",
+   "file": "grid17/kick_063.png",
+   "size": 38258,
+   "sha256": "92649a3e8eb9362130ba6807e79f966351830a8f13ab09c05b7836ef96ad8b11"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_064.png",
+   "file": "grid17/kick_064.png",
+   "size": 44585,
+   "sha256": "3435795d3363db57c300eefc0f4febe5c72b54f353c7a17743831dd6b11f38a9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_065.png",
+   "file": "grid17/kick_065.png",
+   "size": 51732,
+   "sha256": "ccc3c3ed7bd23becc096431eb872511e397d0b5f998bc0efcaed053a349a72d7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_066.png",
+   "file": "grid17/kick_066.png",
+   "size": 62368,
+   "sha256": "4860ae6adb93ffa5dfe3eb2485ae5cbcad8f6ff2ca2e19e465c9d07c890e7a13"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_067.png",
+   "file": "grid17/kick_067.png",
+   "size": 69861,
+   "sha256": "4d1de1005b165d5a8f422841dbb8f66d196971c5cd3bd1d52aa26ad4cc58eecf"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_068.png",
+   "file": "grid17/kick_068.png",
+   "size": 75252,
+   "sha256": "4d8930fe6a418b6d6e2124745e443075dfd93c77ad71fd7a1f3f5952f08dd428"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_069.png",
+   "file": "grid17/kick_069.png",
+   "size": 77026,
+   "sha256": "1f843e68ee45fb7645f75a712184cdd5421a6aec5dff989bb9dd524bb4c16fed"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_070.png",
+   "file": "grid17/kick_070.png",
+   "size": 74519,
+   "sha256": "5ed1ce7659666445e034c3618e4353bb5405504c58c5bf190e1810ad1f82c1d6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_071.png",
+   "file": "grid17/kick_071.png",
+   "size": 70658,
+   "sha256": "66bd63a4853bd2eec126f345e6da83e8a3c5746b91df588916a9e8cbb428f255"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_072.png",
+   "file": "grid17/kick_072.png",
+   "size": 37661,
+   "sha256": "fff1007da3d78576c14c9abfc30b8d68c3d44f01d2fb6b7e6fb3ae6423c066f3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_073.png",
+   "file": "grid17/kick_073.png",
+   "size": 44265,
+   "sha256": "670565097d704f3fc1329bb6f69cde303957f3537d083a1e685cc96bc5a56815"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_074.png",
+   "file": "grid17/kick_074.png",
+   "size": 51380,
+   "sha256": "5bfec2307291003aa43f8d768a8ba8d6c7462d855f6c20bf765214d99c02ee2a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_075.png",
+   "file": "grid17/kick_075.png",
+   "size": 61124,
+   "sha256": "1830976cec4c5bf48da22bf4094691ad87dc4b548ff8864525b738ec5ed33cd8"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_076.png",
+   "file": "grid17/kick_076.png",
+   "size": 69572,
+   "sha256": "7d880afe46958075f394c82565cf5756fd8500725e1b496910fcf08842159101"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_077.png",
+   "file": "grid17/kick_077.png",
+   "size": 73839,
+   "sha256": "355f26e99475f38e99d4d866a597c504509b8212bfe68928004bf7a3cb3fecf6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_078.png",
+   "file": "grid17/kick_078.png",
+   "size": 75085,
+   "sha256": "5d8b4d815202bc8c2bcf376a02dd3d7c2705fb60de7b6f052a3447c3fd7514e9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_079.png",
+   "file": "grid17/kick_079.png",
+   "size": 73202,
+   "sha256": "a80768a0d414647580771468be8c2b9ebcaa20107d576dd615de6d7a38b11bc3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_080.png",
+   "file": "grid17/kick_080.png",
+   "size": 69700,
+   "sha256": "8a29879f29df33c0820f87bbbffbba4ca9f77583b26accd554082f49a3ae2255"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_081.png",
+   "file": "grid17/kick_081.png",
+   "size": 38040,
+   "sha256": "1fd33181ca090efb107921777f2ee4f6a7856984a7cbd7d68152a21cc78c588d"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_082.png",
+   "file": "grid17/kick_082.png",
+   "size": 47443,
+   "sha256": "717b8894c4e4354cd07dab85f599ebf8382fe1a200c9a5739b0ea9291ba0a8f6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_083.png",
+   "file": "grid17/kick_083.png",
+   "size": 60052,
+   "sha256": "a492b50c102425886fda6055e9c88d3a689ea0170a0dd2e7d39a084ecc16bff3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_084.png",
+   "file": "grid17/kick_084.png",
+   "size": 72255,
+   "sha256": "3806b0d8d37b146683a1e447d1480a0cd661ea2c81d2c1efcea10c3ab8a9f0e0"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_085.png",
+   "file": "grid17/kick_085.png",
+   "size": 87837,
+   "sha256": "5d545476ca486e9eaeee1b51be9ac882b59edaae7e3b9a8433b933fc1c11e8fe"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_086.png",
+   "file": "grid17/kick_086.png",
+   "size": 101398,
+   "sha256": "f36b27dff69c8b9099da6a7673d71d22212f7e1191b8a68920ca1d22e458cfd0"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_087.png",
+   "file": "grid17/kick_087.png",
+   "size": 109988,
+   "sha256": "1beb6fae45bfdac2320526e872b4e439a4d43bb7d8691a77bc2172d30a00e3c8"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_088.png",
+   "file": "grid17/kick_088.png",
+   "size": 109758,
+   "sha256": "1053271e28cde0536d91ab872cdf298e571944c4738e59036273d8bfbbb11835"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_089.png",
+   "file": "grid17/kick_089.png",
+   "size": 35609,
+   "sha256": "8c409ec14d6003fc15d44c21cb5aa8d8f2803bf49a025af6c4afbb1f0bde4fda"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_090.png",
+   "file": "grid17/kick_090.png",
+   "size": 39488,
+   "sha256": "af696933c3bbdec04c5a101848f93afb8f2955b7f5a33702859763c892b39260"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_091.png",
+   "file": "grid17/kick_091.png",
+   "size": 44084,
+   "sha256": "b4db08ac927be8be6d94659ffedeb65ca88b0ea94f453a32e7b6326b2ab317fa"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_092.png",
+   "file": "grid17/kick_092.png",
+   "size": 47968,
+   "sha256": "e326c52b483f2b40fb0e72e73d922a103f48822346d97213c3aa777037cda128"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_093.png",
+   "file": "grid17/kick_093.png",
+   "size": 53696,
+   "sha256": "ecce95050c29707a8818b98203aa4a83567d21c0539a996dd22ad60e5d5d8f3e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_094.png",
+   "file": "grid17/kick_094.png",
+   "size": 59993,
+   "sha256": "60693bcf03abe7b38559385abf00c2b9fd5905a22662a019a99ea345102748d4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_095.png",
+   "file": "grid17/kick_095.png",
+   "size": 66439,
+   "sha256": "5c4a24e381595eabc9f19cb28e527fbebcfc811f912c7b582479fb2c26d6db71"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_096.png",
+   "file": "grid17/kick_096.png",
+   "size": 72512,
+   "sha256": "2d10721c5920d8c29826b602f107bcaeaf54a3e5172538854cdad18683a48ea4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_097.png",
+   "file": "grid17/kick_097.png",
+   "size": 79217,
+   "sha256": "feeed7dac7b1c2c9210cdb8a11560d824d4f42298e5113cb3dcf200ea5c07819"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_098.png",
+   "file": "grid17/kick_098.png",
+   "size": 86250,
+   "sha256": "538704f8db1b1be068d4ad6e1b46e00cf0c180b5ef0c258efb5218ce0c621d59"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_099.png",
+   "file": "grid17/kick_099.png",
+   "size": 93044,
+   "sha256": "e10d147c560b8b7346d485e4a4ff66c121f9258daaf0da117db627d330b6a7f4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_100.png",
+   "file": "grid17/kick_100.png",
+   "size": 98208,
+   "sha256": "4af5f0c566dbd5872bbe4db4d96804ba07417e5fc402a2f045690abb83d80ab7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_101.png",
+   "file": "grid17/kick_101.png",
+   "size": 102446,
+   "sha256": "9a0374f7b9a6df7f1653ac44486bd690c8d78bb63c4fe9d67dd006dc8ba52831"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_102.png",
+   "file": "grid17/kick_102.png",
+   "size": 105021,
+   "sha256": "a161fa2da0f23d1310b9c3a9f0d908b1ff75051f507617ebdf274675bfea71bf"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_103.png",
+   "file": "grid17/kick_103.png",
+   "size": 104803,
+   "sha256": "720a7a989928ddac542b79c953221a995362685da6aa0b41b74de5cf0221cf9d"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_104.png",
+   "file": "grid17/kick_104.png",
+   "size": 102873,
+   "sha256": "3e003d9cf040094d281bb76b749c9a0f68f74c167798c56d5f57fc7affdde1f9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_105.png",
+   "file": "grid17/kick_105.png",
+   "size": 99417,
+   "sha256": "d0a70c959123d9aef8bc98c38f4efb2980ae40cb6f4ed5d43e5b0b463cc0cd09"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_106.png",
+   "file": "grid17/kick_106.png",
+   "size": 40475,
+   "sha256": "16d8e8acd8e2e83b4948179d3f4204d9984dce2cf281e379dde72445ca094d27"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_107.png",
+   "file": "grid17/kick_107.png",
+   "size": 48880,
+   "sha256": "c599afc752721ed38618a15a0f63109cc2e6f6a429471958c33f8ee0b8a558d4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_108.png",
+   "file": "grid17/kick_108.png",
+   "size": 60203,
+   "sha256": "9b8bf07f2a54aad8713c8526470a3eb74f0d253842db849326d68eb19a905170"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_109.png",
+   "file": "grid17/kick_109.png",
+   "size": 73080,
+   "sha256": "6f18942276fc75cecc07190bbfa7616a2a643219fa69978da29b96a994a7bb23"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_110.png",
+   "file": "grid17/kick_110.png",
+   "size": 85229,
+   "sha256": "c6ba06849ef3ffb7ab9e004126125e02dd484bbd91f28e4caca23e228f8ba7e6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_111.png",
+   "file": "grid17/kick_111.png",
+   "size": 95337,
+   "sha256": "d5d664da9fed1668e383f5435e1f927c41be5a0bce30201be5fbd70d71213c1b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_112.png",
+   "file": "grid17/kick_112.png",
+   "size": 100701,
+   "sha256": "436bf260b3b4ed9282456cf678b5d97aca7d76b2c88b6706af8a05d98edb9372"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_113.png",
+   "file": "grid17/kick_113.png",
+   "size": 97358,
+   "sha256": "3ca7460a43da8ebdab6720f45ef46b4ab3ca9e7d465a435f8f569cc6452255f0"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_114.png",
+   "file": "grid17/kick_114.png",
+   "size": 37422,
+   "sha256": "f8438b03c4f0c3a30a3a983b6687a2c0155476542d5eedd4fb9234e29d856292"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_115.png",
+   "file": "grid17/kick_115.png",
+   "size": 41033,
+   "sha256": "c3a3f11ff668a6525a18e3e0c6bbce99d1236dfef443425259c034745183a441"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_116.png",
+   "file": "grid17/kick_116.png",
+   "size": 44757,
+   "sha256": "5d808a51c76d524528a6c315218b486cce2bc3cfbf0ebd56476fce10505d8fed"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_117.png",
+   "file": "grid17/kick_117.png",
+   "size": 49727,
+   "sha256": "349221367652d394c5c08b4b4303991c4448908cb3b0ee31d4277d3ff229a960"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_118.png",
+   "file": "grid17/kick_118.png",
+   "size": 53996,
+   "sha256": "bf4791ba8d308497a2a045a22ef19118c2cf62858e8d2b961f9f4ec9b41a4835"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_119.png",
+   "file": "grid17/kick_119.png",
+   "size": 59992,
+   "sha256": "5a01465bd02aa7bba2eeff757921dffde0a93caa674ef7c92f1b05419ffa4c5a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_120.png",
+   "file": "grid17/kick_120.png",
+   "size": 66371,
+   "sha256": "08c363ccdcba5f84e0f6f1e387490ce797593f8fa17f35257cd619a7c7fd3aac"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_121.png",
+   "file": "grid17/kick_121.png",
+   "size": 73212,
+   "sha256": "4ef0aca715e6856c6a4fc4710681d433d2be3c3b8d03f1b34c67afa44b6f1e40"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_122.png",
+   "file": "grid17/kick_122.png",
+   "size": 79077,
+   "sha256": "c8723efa4a72f3f84b185b6836ba3ae4c8ab8b41e53bfeec93af7cdf4aee579b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_123.png",
+   "file": "grid17/kick_123.png",
+   "size": 84116,
+   "sha256": "c23b0e9bab9bd0cb59e01c7e40ebb5f336f7e85ce1712be945adc90c62243bef"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_124.png",
+   "file": "grid17/kick_124.png",
+   "size": 88890,
+   "sha256": "43077ee58822664b2124094c03746b558bf04bff66c203b77eb479422b079d54"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_125.png",
+   "file": "grid17/kick_125.png",
+   "size": 92849,
+   "sha256": "cec511929f9d1ae656bbc71220a83ddad7134296bba2ae614b6801ae21c0de20"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_126.png",
+   "file": "grid17/kick_126.png",
+   "size": 95995,
+   "sha256": "959d776c7ac845ea170c83866304870e116a5581e89481a55df7b6d45f404476"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_127.png",
+   "file": "grid17/kick_127.png",
+   "size": 96891,
+   "sha256": "edd70ac20aeedf86bd4135cc39d6887248eca2a0ccce162ea4710279fc9de640"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_128.png",
+   "file": "grid17/kick_128.png",
+   "size": 95984,
+   "sha256": "45857cdc3fbb9e2278e194306fec05f52b90f334fd03600e906c2fc3b2a41ed4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_129.png",
+   "file": "grid17/kick_129.png",
+   "size": 93192,
+   "sha256": "8ea91d2ebab37fc3e8afba4cb158bef38e630a81ead38f53ec46d8027272cdab"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_130.png",
+   "file": "grid17/kick_130.png",
+   "size": 89778,
+   "sha256": "4fb9661b4ad1862e840e0655fe11a5e22847779437f67a1503cbc75b17ae205e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_131.png",
+   "file": "grid17/kick_131.png",
+   "size": 41997,
+   "sha256": "ecf4d3497dbcc40d224ca21f3bf03e6c7235cf5c6f0f0b19be456410f904c965"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_132.png",
+   "file": "grid17/kick_132.png",
+   "size": 49932,
+   "sha256": "05491d837361c0b549a75da29259ff9becf05dace8526b98a35552c3bf3cdd39"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_133.png",
+   "file": "grid17/kick_133.png",
+   "size": 59794,
+   "sha256": "8c3a2ba219978f613b83d4edabf39ad3ed8c6c0e72500252e29e52e50573919e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_134.png",
+   "file": "grid17/kick_134.png",
+   "size": 72393,
+   "sha256": "fa6b3ff08d713767075835a8a2251fee28454522afa6cced2d7a272630c7af31"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_135.png",
+   "file": "grid17/kick_135.png",
+   "size": 83949,
+   "sha256": "7f9352c1e00270efb152471d922e526e72e9b6302139d6bc9152599ec66ce3c7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_136.png",
+   "file": "grid17/kick_136.png",
+   "size": 91294,
+   "sha256": "0ca0d757725bec64492a3de8fe3b9b6aa67d93884a86a84dd8052dd035ed0d90"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_137.png",
+   "file": "grid17/kick_137.png",
+   "size": 93553,
+   "sha256": "e8361b8f6ac7b606164137f978d5a3fc4e52ea58bc25b790f8efb5f47fb577a3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_138.png",
+   "file": "grid17/kick_138.png",
+   "size": 89658,
+   "sha256": "b2b9c08e986f0e248581ea8e4f11e7b4f7ae3febaa8f75c5c6d679315178e968"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_139.png",
+   "file": "grid17/kick_139.png",
+   "size": 37907,
+   "sha256": "2e70670a998cc6f76d046cf8659073c64331ec5911dbf74aab1399aacf6c5a2c"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_140.png",
+   "file": "grid17/kick_140.png",
+   "size": 41899,
+   "sha256": "3f226e29a037fa284783fe7635e2dd4602f5958efc0dbbed017147359432391a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_141.png",
+   "file": "grid17/kick_141.png",
+   "size": 45795,
+   "sha256": "d0a0d0dfdaba427796b56354ff3fa9e09463a0456283994d13f72547975bb059"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_142.png",
+   "file": "grid17/kick_142.png",
+   "size": 50015,
+   "sha256": "307810c3349a424d8a91062292d8ca42f5fb368c88242672366f0e8d7f0d7671"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_143.png",
+   "file": "grid17/kick_143.png",
+   "size": 55238,
+   "sha256": "83e980838613187407f50448ec63ba5a0e0364ec814fcd662cf6da2be62efe45"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_144.png",
+   "file": "grid17/kick_144.png",
+   "size": 60036,
+   "sha256": "ef3ea04e2e6a2562612cc7f0528369669e017c354d88132a16e9bb2b68f367ee"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_145.png",
+   "file": "grid17/kick_145.png",
+   "size": 65420,
+   "sha256": "db7b7b1d71cbcd7fb9ad801616fe8dfeca92180df02b589c9645689c13b9d034"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_146.png",
+   "file": "grid17/kick_146.png",
+   "size": 71737,
+   "sha256": "b59e36db53151171e3301fa836e61ff4f367f5cb2496e5f0222ffc9e6e6e0e75"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_147.png",
+   "file": "grid17/kick_147.png",
+   "size": 77167,
+   "sha256": "a7b8816a44ff099f61b183f6b6927a2edb8489b31a01af4b836bc54ea9d23c36"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_148.png",
+   "file": "grid17/kick_148.png",
+   "size": 82327,
+   "sha256": "59e3aca3652f80c965f89664ba49346e6cb8e9a36036bb9885ecc223635e0c1a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_149.png",
+   "file": "grid17/kick_149.png",
+   "size": 87470,
+   "sha256": "ef9901d6c956b6d50bcf6f1a3c58ca3ad65ff7fe281393ccae4356815912575c"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_150.png",
+   "file": "grid17/kick_150.png",
+   "size": 90122,
+   "sha256": "0cc6469df67c4af87b0005de908985e0474953652b7fa7e218e1c2e3823cbef7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_151.png",
+   "file": "grid17/kick_151.png",
+   "size": 92500,
+   "sha256": "2da8f94da2754c02fb4bb86c2fa506b611511cf38a8986e918339e4989ef27b7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_152.png",
+   "file": "grid17/kick_152.png",
+   "size": 92053,
+   "sha256": "ef5757b523bc9e99c5d95a01f860aa31453e097298f3ef4a8c62d68bfcf34eed"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_153.png",
+   "file": "grid17/kick_153.png",
+   "size": 90403,
+   "sha256": "d172f7f98971f14d67c2714495d19d81975081f285578586d76fa67284d12cf0"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_154.png",
+   "file": "grid17/kick_154.png",
+   "size": 88198,
+   "sha256": "c6b33a72ea0a85003681860d22bb77b9b028eff414ab1a340411289ca828a8ee"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_155.png",
+   "file": "grid17/kick_155.png",
+   "size": 85012,
+   "sha256": "0a3fec3a75881159387edb9041485ab9355a113867896b680f504c4f20ec32c2"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_156.png",
+   "file": "grid17/kick_156.png",
+   "size": 41610,
+   "sha256": "5d5092dd400bddb87d2c41af3453f058d5d1d66e00e1e0e2ae03321c44572a8f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_157.png",
+   "file": "grid17/kick_157.png",
+   "size": 50458,
+   "sha256": "f0ad432aeaabbdf273943e30aca977442da89daa9c2fcc35f63fcadd1195b930"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_158.png",
+   "file": "grid17/kick_158.png",
+   "size": 60483,
+   "sha256": "52df460c650dd8ac8a04a0bdfd22731ffa4cace02db3568b9e8ea762a88f9968"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_159.png",
+   "file": "grid17/kick_159.png",
+   "size": 70638,
+   "sha256": "81ca28eb9d31b9076951432d391b86d0b799db930f05001c9f6c4ff09e6485f3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_160.png",
+   "file": "grid17/kick_160.png",
+   "size": 80065,
+   "sha256": "e9edc8feed936b41651c8a9c022f7ec689d1652ee5b25987a5c1b2b70d97bc2e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_161.png",
+   "file": "grid17/kick_161.png",
+   "size": 88357,
+   "sha256": "5d62157db6efe4c246aacd23925e8269ca4d600632f61c4a58013bf71908ce68"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_162.png",
+   "file": "grid17/kick_162.png",
+   "size": 89939,
+   "sha256": "84b7750c6209b337fe7f9364c78ee2b96ca2ac2c032c7f6ae90e10cdf53d3cf0"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_163.png",
+   "file": "grid17/kick_163.png",
+   "size": 83994,
+   "sha256": "7fdf83f2a91012b4157263cd9e6b4d0ba2dc2d849a2cbd8c34645ef0f1146609"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_164.png",
+   "file": "grid17/kick_164.png",
+   "size": 38353,
+   "sha256": "6cb4de45c43f9b5d10a10695a4650fc1b8a507e167429a3fdfd128cfed56afb4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_165.png",
+   "file": "grid17/kick_165.png",
+   "size": 41596,
+   "sha256": "ca327feae8e75350bb4271b8969d9c8cbc34765d46a4b7a4b217616c3b04ed01"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_166.png",
+   "file": "grid17/kick_166.png",
+   "size": 45755,
+   "sha256": "ed0c1dae1396972876a66faa270cf7a3cbeb43323d87bd58c18bba5f2859594f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_167.png",
+   "file": "grid17/kick_167.png",
+   "size": 50698,
+   "sha256": "890ad755f2860518c9016a809714e5d817f2f861c5671a69604832e5d4557c0b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_168.png",
+   "file": "grid17/kick_168.png",
+   "size": 55147,
+   "sha256": "5355028a858e133acc545deea777dae3bbcd9c2c5d5ddaa326d29821c2946170"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_169.png",
+   "file": "grid17/kick_169.png",
+   "size": 60342,
+   "sha256": "0a0d76bf4b57e1e39108416a303466b9d1076db470cfc5424884c021b800c333"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_170.png",
+   "file": "grid17/kick_170.png",
+   "size": 65039,
+   "sha256": "78710799ae55e6ecb3adea344e8eb959c99d03465cdc010cfbf7c86519e21dcc"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_171.png",
+   "file": "grid17/kick_171.png",
+   "size": 69949,
+   "sha256": "62b19944907bee5d6820a47431575466f93468702a5413b9cd1251c7b0f7d485"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_172.png",
+   "file": "grid17/kick_172.png",
+   "size": 75028,
+   "sha256": "f1fb359d44d9d24f673c6fd5e3a0a74ae1d4e988d22ad9f558fb6e49a5926c48"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_173.png",
+   "file": "grid17/kick_173.png",
+   "size": 79029,
+   "sha256": "beedcb0a8a80d452f2976c60051ce3d246f1ed88043d9aee04901d8aa7f45f9e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_174.png",
+   "file": "grid17/kick_174.png",
+   "size": 82010,
+   "sha256": "31061358e32f14e7796061fc002c61a2d602debd2931ac4f8faa0caa44c64b40"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_175.png",
+   "file": "grid17/kick_175.png",
+   "size": 85204,
+   "sha256": "a7c32c81a638c98be2353d274a06571cb808a84b69ff4da8612b5f9e7bc83eff"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_176.png",
+   "file": "grid17/kick_176.png",
+   "size": 86769,
+   "sha256": "4312a231bdc4e640f7043e9e345d8a90459743bcf0a0e785c131df8f8c3e9577"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_177.png",
+   "file": "grid17/kick_177.png",
+   "size": 86405,
+   "sha256": "50a3b38f20c84820406c4f97ae3e529a0517cd346b8803e5dd36e1fe81704848"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_178.png",
+   "file": "grid17/kick_178.png",
+   "size": 83505,
+   "sha256": "89cd9b52a09d1e0c6568dc33204b406e13f681b0de2962e9e0852ae2b7ae45e9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_179.png",
+   "file": "grid17/kick_179.png",
+   "size": 80523,
+   "sha256": "40b5a5df7754d9e6b4839bdb44057decd3ee7f60c5959e210c450e1c1314dc0a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_180.png",
+   "file": "grid17/kick_180.png",
+   "size": 77516,
+   "sha256": "51a6dec6a9ac0d5f30973fe35d81c0700fd6a263f3e6b3e5d4dc5df347a119ea"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_181.png",
+   "file": "grid17/kick_181.png",
+   "size": 41857,
+   "sha256": "72aea463c6d9398fb16cd25754ecf737c7efc8e2f751941dc5e4b08001b4eede"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_182.png",
+   "file": "grid17/kick_182.png",
+   "size": 50483,
+   "sha256": "06866b25222ed198e796c4114565225d92fce3079ba1a2a148ba391e329c3710"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_183.png",
+   "file": "grid17/kick_183.png",
+   "size": 60158,
+   "sha256": "3e2086ae60e3d6540af0f7d4ce771f3d07b8b7e4ded557f614c4e01a0a44d3b4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_184.png",
+   "file": "grid17/kick_184.png",
+   "size": 69806,
+   "sha256": "a9f6ed05ddd58b62b81fae809e03e68539390a1e621f9474d5052dc055379c4b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_185.png",
+   "file": "grid17/kick_185.png",
+   "size": 77415,
+   "sha256": "451d56695683868ff51f05adefc33942b1799966e5e4724d7f69cb4fb014a277"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_186.png",
+   "file": "grid17/kick_186.png",
+   "size": 83304,
+   "sha256": "7f74da0c6205c2920cd216fe06ca5a81f8c278a65bb019ddd3dea6a9fb83384b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_187.png",
+   "file": "grid17/kick_187.png",
+   "size": 83378,
+   "sha256": "72eee053679988b55681c1894112360190702fe8476a6e3601f85b59ad9d9f8a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_188.png",
+   "file": "grid17/kick_188.png",
+   "size": 78550,
+   "sha256": "93045282691ed057bc75bf48a3036473e4484091d0d7458a06df2412d526dea2"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_189.png",
+   "file": "grid17/kick_189.png",
+   "size": 38693,
+   "sha256": "b91a35c39d27b322b7761e22fe3a5b1b61f7601b00e24b72fde711ef74f965c3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_190.png",
+   "file": "grid17/kick_190.png",
+   "size": 41981,
+   "sha256": "36a7c7cbef95ba5fd59385005daf47f8aa511be39c2238be96322cbc6bd6ac24"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_191.png",
+   "file": "grid17/kick_191.png",
+   "size": 45122,
+   "sha256": "6321102ae351057e3a17442df025aa442b68c89b9fee40a1901ef8339b9f3a6c"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_192.png",
+   "file": "grid17/kick_192.png",
+   "size": 49898,
+   "sha256": "a585ceecc762eb843d41e826194889c436c8812599c76a2a1fbd23ba0a38eaa3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_193.png",
+   "file": "grid17/kick_193.png",
+   "size": 55138,
+   "sha256": "f1d82d56ab05fcff043149dd004bfaa258ec0c7f3fce6d6aeefaee3e99e8e523"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_194.png",
+   "file": "grid17/kick_194.png",
+   "size": 60129,
+   "sha256": "f53e1259648bf2a88ba2260ff01f3440ea8540e8459f4c6d84f392f70053cb43"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_195.png",
+   "file": "grid17/kick_195.png",
+   "size": 64365,
+   "sha256": "88778b209ef116f178a82689ff75a31880a2aea31ef7d03aec939525d86d3f17"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_196.png",
+   "file": "grid17/kick_196.png",
+   "size": 69458,
+   "sha256": "84bc81d8df99c5c235699f01359a53859a5d3cd6ae86d44b86776cb30ba7b27e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_197.png",
+   "file": "grid17/kick_197.png",
+   "size": 73178,
+   "sha256": "47e9c9d8ad822ff845f51f2d13e94f5758fd3b7c94571b0f20b98b152290acf0"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_198.png",
+   "file": "grid17/kick_198.png",
+   "size": 76092,
+   "sha256": "8680bf13551b3f8b539ff72b6c287a6b1710efa106dcd5936c55894b9ae36434"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_199.png",
+   "file": "grid17/kick_199.png",
+   "size": 79073,
+   "sha256": "e1f4c98c770e14ea535bab0359d5532ca75ed49b2a0a6cbcd5b61f5fc492ccc8"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_200.png",
+   "file": "grid17/kick_200.png",
+   "size": 81481,
+   "sha256": "6174f7e63b1b9637a7a9e3e26ed556ae477be645058e4d4cc2f7e2fb7a19a546"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_201.png",
+   "file": "grid17/kick_201.png",
+   "size": 81689,
+   "sha256": "a6541a60bb96e8fe045ffb2bf38415f8cf2e1be0fe87bec3bd19da1819d421a8"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_202.png",
+   "file": "grid17/kick_202.png",
+   "size": 80968,
+   "sha256": "ba115bc03e3ce7fb2ff3ba35ac8f9d938b402073ac627e3b9a9a5e80557fb20f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_203.png",
+   "file": "grid17/kick_203.png",
+   "size": 79018,
+   "sha256": "a5d053ab24027789c89c6065563bb904b90a7748c7066f66b4201c717bea8b11"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_204.png",
+   "file": "grid17/kick_204.png",
+   "size": 77150,
+   "sha256": "559ab02063b1454e7ccc0ea1b5e71ce7b99b7e75448cb67aab21fd1facab696d"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_205.png",
+   "file": "grid17/kick_205.png",
+   "size": 75391,
+   "sha256": "25e002f7f6a10e9b7d0c3e542ca1aaf810d05ded7f3166a86ff0e2cae23c4c13"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_206.png",
+   "file": "grid17/kick_206.png",
+   "size": 41746,
+   "sha256": "0daf26b0d0445e39b999d11ef3ec49f6d5daedff6758f3eb1b2cce24edc183ea"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_207.png",
+   "file": "grid17/kick_207.png",
+   "size": 49208,
+   "sha256": "0b3038e8d11023de73250a62de80e6e3ee142051feb5ce36f34ff85ab601f1d7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_208.png",
+   "file": "grid17/kick_208.png",
+   "size": 59831,
+   "sha256": "002f7c932609f6cd84ddb78b7545c962a95b5404b1f6b8be558118594d360f39"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_209.png",
+   "file": "grid17/kick_209.png",
+   "size": 68461,
+   "sha256": "a0c4ab5ac60789685d318a65cfc33bea490fff683b0a4fe1b75d531a8447886e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_210.png",
+   "file": "grid17/kick_210.png",
+   "size": 75739,
+   "sha256": "a135e16b516fbe8973f53aab08af7bec1f599319f6b0b76cf56837d71f19da3b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_211.png",
+   "file": "grid17/kick_211.png",
+   "size": 80108,
+   "sha256": "7c84277d57755c95fe9c8af19d06c3a40668f2657d6924be520e37743916f95b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_212.png",
+   "file": "grid17/kick_212.png",
+   "size": 79244,
+   "sha256": "b036f167fb3645618a7e8f5c00d9622aa1027929e759a36ca55f29c39dd1d7d6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_213.png",
+   "file": "grid17/kick_213.png",
+   "size": 75948,
+   "sha256": "b771b8541a5b1ff8aa11e86950486b4d7069b3161c6781823b9811d7228eccce"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_214.png",
+   "file": "grid17/kick_214.png",
+   "size": 38352,
+   "sha256": "a7c9020976acf7ab9f0da307abde5e6b8b3f7683719baa098fb9ca85fb51fa1b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_215.png",
+   "file": "grid17/kick_215.png",
+   "size": 41785,
+   "sha256": "7260ee046f7124f473852123191228baad9539c41de3e7da15c1c00e321c0b04"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_216.png",
+   "file": "grid17/kick_216.png",
+   "size": 44772,
+   "sha256": "be2529e364fc0bb3ede6164272f005de3f6160c95addbcc705780de9dbf30c40"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_217.png",
+   "file": "grid17/kick_217.png",
+   "size": 48983,
+   "sha256": "312dfee9d2bf8a810b1982ed7e56fde22710f28605471d844824644b1f648247"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_218.png",
+   "file": "grid17/kick_218.png",
+   "size": 53905,
+   "sha256": "44110ab6789476c200e8a00d76a12214fe652d69ac9b0012297774bd9e3b2cbe"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_219.png",
+   "file": "grid17/kick_219.png",
+   "size": 59466,
+   "sha256": "2517c939d395d59ade61f3a8a760cc8d69951907941636c9514b1eb50cce1829"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_220.png",
+   "file": "grid17/kick_220.png",
+   "size": 63831,
+   "sha256": "804e6c624ed3d7d28e9943645cf664be6716c029dd068a66e261d45c7313e229"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_221.png",
+   "file": "grid17/kick_221.png",
+   "size": 68178,
+   "sha256": "d064bd3403a2d962db18dee8ac6f11bbf5b49dddf3e8fc6a64ce88018b75a4c5"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_222.png",
+   "file": "grid17/kick_222.png",
+   "size": 71905,
+   "sha256": "5ef5baca3c3a9d37c7e50d6d1bb0f98a90d44d87bb309484f623532cb16f0fff"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_223.png",
+   "file": "grid17/kick_223.png",
+   "size": 74935,
+   "sha256": "94e2ff3d66adfb38c655acb764c606aac8594764250b3c5afbf1fbfb329d30b6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_224.png",
+   "file": "grid17/kick_224.png",
+   "size": 77895,
+   "sha256": "737a014185c515783e8d4759abf8a3f0af30ef4a39a7f09fefd44706ed1d05e3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_225.png",
+   "file": "grid17/kick_225.png",
+   "size": 79593,
+   "sha256": "7b0d30df3cf7b86f5f25412f695795730893ecee31f7bf34ee9a08dcf99dd004"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_226.png",
+   "file": "grid17/kick_226.png",
+   "size": 79745,
+   "sha256": "19317b7d564c7c33e8820fa78122b4754717c09aca90ffe02b1798eaf2cd4a24"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_227.png",
+   "file": "grid17/kick_227.png",
+   "size": 78596,
+   "sha256": "dc6b3d42f393844db6b9b3b542150a5302a64bb677b17e5d081a2da653ab2608"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_228.png",
+   "file": "grid17/kick_228.png",
+   "size": 76905,
+   "sha256": "6101050eb7f4026d852d09700b31b12d04e84068ac432d4253771201702679b8"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_229.png",
+   "file": "grid17/kick_229.png",
+   "size": 75244,
+   "sha256": "fee92a9d168e86ceae614a48f2b6d2d8798ea883899ce393640bac03e623256f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_230.png",
+   "file": "grid17/kick_230.png",
+   "size": 72476,
+   "sha256": "84710bfc10917a569e26d3a6dbdbf568174fd8cd0a9282a36654a58233fc679e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_231.png",
+   "file": "grid17/kick_231.png",
+   "size": 41676,
+   "sha256": "f90f6d7e2889ce15d9e3131073216f84325800328801fbb02812d6835d15a73f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_232.png",
+   "file": "grid17/kick_232.png",
+   "size": 48504,
+   "sha256": "78e313acb7cc43bd6b73208045c2aba5b085795074f2cabf18f3a512a24f7e8a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_233.png",
+   "file": "grid17/kick_233.png",
+   "size": 58738,
+   "sha256": "c3449c189bfa9c242ace3701577b65505014f8427d12d904672ba0c9d72aa722"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_234.png",
+   "file": "grid17/kick_234.png",
+   "size": 68056,
+   "sha256": "13f1aa1fa05ba1e65e28a959bbef45290d5bcea271933055a8e20bb8bbdf6224"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_235.png",
+   "file": "grid17/kick_235.png",
+   "size": 73939,
+   "sha256": "6e363f1fd15212965343fa60d7339eff07e59cefab485332ff755c877e0d2e56"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_236.png",
+   "file": "grid17/kick_236.png",
+   "size": 78539,
+   "sha256": "8d10fe7f5d84d55fb07b23a838a54f82ad6782d37a51e3646114c91153b6da5f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_237.png",
+   "file": "grid17/kick_237.png",
+   "size": 77345,
+   "sha256": "e0fed0f77c22a35ad4b6cc5191c43d046bc2d8b5b62627d9cf75b6f75934c0fd"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_238.png",
+   "file": "grid17/kick_238.png",
+   "size": 74295,
+   "sha256": "95ef04af8d26e2a26cf2d47fc311b8e42679492da958ba6cdb1394d4c17bb0be"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_239.png",
+   "file": "grid17/kick_239.png",
+   "size": 38848,
+   "sha256": "db8f02afb2e070208ad25e57ec627033bd91be7c4e7f16e620f55930007029bc"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_240.png",
+   "file": "grid17/kick_240.png",
+   "size": 41519,
+   "sha256": "46516222f7a718f25f7187c1c0f0ebb6cf93663c40896ffb3f913e5e34782e59"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_241.png",
+   "file": "grid17/kick_241.png",
+   "size": 44669,
+   "sha256": "7447920a9a69065f7c02e05841b0576218b6cf1f6955a579790e9deacf515d4b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_242.png",
+   "file": "grid17/kick_242.png",
+   "size": 48015,
+   "sha256": "7cca4b53fab38a5a835b9192cb8ac745e9dd40544355eeaee851783c39f1b33d"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_243.png",
+   "file": "grid17/kick_243.png",
+   "size": 52386,
+   "sha256": "2a3506cc23028aea80b0d8cda42ed5356d7855bbdb9b30202c7c240f09f6ab3f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_244.png",
+   "file": "grid17/kick_244.png",
+   "size": 57741,
+   "sha256": "4a7e7f4c29625c62dcb0a9180df4e71a99158486f66cee8e7d04e8051acc71c9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_245.png",
+   "file": "grid17/kick_245.png",
+   "size": 63521,
+   "sha256": "b13c3a6e1a0a0cee4290b82a7c8b7f11a5d2476ce4c05269396d217c91dd4a8d"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_246.png",
+   "file": "grid17/kick_246.png",
+   "size": 67515,
+   "sha256": "f5ff0d407cdf0773bf3981211ab244b7e48c6a90c304935a5dcb8bf0eaf4d199"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_247.png",
+   "file": "grid17/kick_247.png",
+   "size": 70992,
+   "sha256": "774a39e9d883b0c1844068b611b7b460f5161e7de84d45cc7c3a36fa7c107a86"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_248.png",
+   "file": "grid17/kick_248.png",
+   "size": 73015,
+   "sha256": "bde5f13c61ce920ca4a0b563578db49308f7b8fde7f3c949b022f04345c11a56"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_249.png",
+   "file": "grid17/kick_249.png",
+   "size": 75790,
+   "sha256": "0d5a590d8220c1421d1afbc5e07e971c498b7c6dab3cfe439de811bde447f529"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_250.png",
+   "file": "grid17/kick_250.png",
+   "size": 77364,
+   "sha256": "e5260a53cfe14a7302f2ced9a847e275c8dccc0adc8592259d09d0ba6ab0776c"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_251.png",
+   "file": "grid17/kick_251.png",
+   "size": 77510,
+   "sha256": "a1623c16d86ad341274560d27cdc479a963a1f96afc19ec7b8966726a560a072"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_252.png",
+   "file": "grid17/kick_252.png",
+   "size": 76691,
+   "sha256": "0d7749a18b408c561bb9db2f79bcf7b83aa495def3060e5c7bacc55cae689421"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_253.png",
+   "file": "grid17/kick_253.png",
+   "size": 74773,
+   "sha256": "70d0a2be0c95a09046f27fafd7af12354ce4e016ff829ab0f4d69faa85382096"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_254.png",
+   "file": "grid17/kick_254.png",
+   "size": 73365,
+   "sha256": "b932d52b5a6a28b9cae5c80a97148a002eb642ed985a775a10b8febf5e66c860"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_255.png",
+   "file": "grid17/kick_255.png",
+   "size": 70663,
+   "sha256": "b4df8ea49fe2786f86a785a5b2eafc632708fe8ba23fdce0b6a0ccb087b7d300"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_256.png",
+   "file": "grid17/kick_256.png",
+   "size": 41906,
+   "sha256": "72c0973185d64f7a76bbfd453388bff3db9ddcfbeba991e427ba0f03e0d3358a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_257.png",
+   "file": "grid17/kick_257.png",
+   "size": 47939,
+   "sha256": "5a5d2fc84abfb3964b35414e1a7d5393b0621b7dda07e4dc47c7d1e543cf8560"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_258.png",
+   "file": "grid17/kick_258.png",
+   "size": 57144,
+   "sha256": "a21e813e9e1749d333e6d765620ce2de6ce906636b639c7d37e185c895b9c730"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_259.png",
+   "file": "grid17/kick_259.png",
+   "size": 67066,
+   "sha256": "ef70a4e6a7f10f0eeb0ae9755a82056bfed7ff6201dbe324cd955b3186ee99b6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_260.png",
+   "file": "grid17/kick_260.png",
+   "size": 72811,
+   "sha256": "fd58c89653e993f6e6143b3dc7970a29fc6b1579cc2c9802066034dee0be1bf7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_261.png",
+   "file": "grid17/kick_261.png",
+   "size": 76664,
+   "sha256": "92128fd9cb1d51ad20839874cf0d1371e4e3dcdb9f5c0da1d54b40cb76c191a0"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_262.png",
+   "file": "grid17/kick_262.png",
+   "size": 75852,
+   "sha256": "76d7359f0de5d731c55cb373a833a1bf8d44c688e83955ce50eec8b35af96bdf"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_263.png",
+   "file": "grid17/kick_263.png",
+   "size": 73085,
+   "sha256": "7a0a4a68c9f7a3423b6211f017e5ea85125a5e483f3eace1e3535110a2f6350b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_264.png",
+   "file": "grid17/kick_264.png",
+   "size": 38228,
+   "sha256": "bb1b6d0596d53f9a3e0bb3b109e2f0bc1fd9e089e16c8f20f549ebbf2e25eb5c"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_265.png",
+   "file": "grid17/kick_265.png",
+   "size": 41763,
+   "sha256": "c65f1bd10b5ddb9700acca4fbb637dc4d1c5a86278b652bb9b0862220f923c26"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_266.png",
+   "file": "grid17/kick_266.png",
+   "size": 44437,
+   "sha256": "57347068d8cd6d4820680b7e9ffedcbbda494b047d5403018d97e5d796cadf5f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_267.png",
+   "file": "grid17/kick_267.png",
+   "size": 47626,
+   "sha256": "d088b7f04a3686aa79ab59e225f9beb45a9a641e4824bf3a1670d2abbf1b9a25"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_268.png",
+   "file": "grid17/kick_268.png",
+   "size": 51851,
+   "sha256": "63b27f9546a5097f83851fc49618cafdfe5232d282dbde8f6526b71357fb6091"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_269.png",
+   "file": "grid17/kick_269.png",
+   "size": 55901,
+   "sha256": "d9082485207006ca851aa79bafa9f644ea2d46395e1a9f560db3367153f62446"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_270.png",
+   "file": "grid17/kick_270.png",
+   "size": 61446,
+   "sha256": "de50e3871aa8b65d168e4be4e0791d13acb270828668ecefda611ed44e440f37"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_271.png",
+   "file": "grid17/kick_271.png",
+   "size": 66589,
+   "sha256": "498ae9ae780c1cb77522d9789963ef235b4c576d5ca07f9ecd0e10f5d16413fc"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_272.png",
+   "file": "grid17/kick_272.png",
+   "size": 70036,
+   "sha256": "fd73a875be822524fd9e1f66c5163510c9f01987d926cb0801ffc6be8cad7a63"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_273.png",
+   "file": "grid17/kick_273.png",
+   "size": 72059,
+   "sha256": "eb16193dc387dcfebb74ce7f764884ef4f0e8c18ab15e1eb2e456b196850b222"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_274.png",
+   "file": "grid17/kick_274.png",
+   "size": 74665,
+   "sha256": "0b39f08a76400fe5a3a9b1dfecca4eee1f3a16a595334c2d62c1b8e1de9b6ad0"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_275.png",
+   "file": "grid17/kick_275.png",
+   "size": 75737,
+   "sha256": "51f0de4459aca8c0123354276a6f00a2a7cde31256834d712e528506d09fa435"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_276.png",
+   "file": "grid17/kick_276.png",
+   "size": 76281,
+   "sha256": "ff763474ff682309761ee08fdaabec43d8d1c3c0eb9e389ffe0cf80c89ea653c"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_277.png",
+   "file": "grid17/kick_277.png",
+   "size": 75392,
+   "sha256": "e4c92092eef5859522cc025b115b083c7eb998ff6e32f508cf3fcab4d4fd43cb"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_278.png",
+   "file": "grid17/kick_278.png",
+   "size": 73743,
+   "sha256": "91e7cdd686b29bcc3626f7f527d7e9bd21cc4b19c03292c3818ac8d594f27786"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_279.png",
+   "file": "grid17/kick_279.png",
+   "size": 72804,
+   "sha256": "6425755cf7a018395882163b9ca059d09e4fd19faf1e891767d4bd5ab43c91ac"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_280.png",
+   "file": "grid17/kick_280.png",
+   "size": 70131,
+   "sha256": "77e9c17b8ff955932165f173886a21da2c33abe74146d05afc2eaea9df5d947a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_281.png",
+   "file": "grid17/kick_281.png",
+   "size": 41486,
+   "sha256": "dcbaf971c38657ff5110ab9523fd038d074a0cf67b620daa82c1640114fb0cf5"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_282.png",
+   "file": "grid17/kick_282.png",
+   "size": 47433,
+   "sha256": "296341ae3fa13977425d3b2f6802398adb87e73ef81915d8d102d850d37e9f3d"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_283.png",
+   "file": "grid17/kick_283.png",
+   "size": 55640,
+   "sha256": "7a4a68d15543171e6414d1471c94e7612cb98e178bd72372543051d88b26f4fc"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/kick_284.png",
+   "file": "grid17/kick_284.png",
+   "size": 65874,
+   "sha256": "0a5fe58889b6920388cc0ec1a49d065f3a3d42044f5f95536d348fa57f120704"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_00.png",
+   "file": "lam48/kick_00.png",
+   "size": 143103,
+   "sha256": "ef16e48ed65d60727d3e4b9df03d754c923489c00eed80a2c22ae34f4cdb7686"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_01.png",
+   "file": "lam48/kick_01.png",
+   "size": 147904,
+   "sha256": "ecbea8bc66ecbb873bf68d3dbfc35c07afe36c4df1d4099e40e8abd3487261fa"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_02.png",
+   "file": "lam48/kick_02.png",
+   "size": 152386,
+   "sha256": "abf89899ee3746f5717f4702bf5e6bfd136b642263e69b9a1ae013be96db75b8"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_03.png",
+   "file": "lam48/kick_03.png",
+   "size": 156247,
+   "sha256": "fb36b35dc90cade1571feb0496d8fb2a9fed3d174278583be19e1f3599b0d58f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_04.png",
+   "file": "lam48/kick_04.png",
+   "size": 159664,
+   "sha256": "5d537e3bf5b2970819b1b0c9c2a7594b9c579587d42924fa696cb2452e9e77b6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_05.png",
+   "file": "lam48/kick_05.png",
+   "size": 165132,
+   "sha256": "880235c732133e141d88ad4651123c4447d5f0fb02e78571aeb19d2532fbea55"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_06.png",
+   "file": "lam48/kick_06.png",
+   "size": 171692,
+   "sha256": "70e38cca078e58a521bb9e86de595659091adabe9f64aa2b221eac7e2ed87af2"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_07.png",
+   "file": "lam48/kick_07.png",
+   "size": 177944,
+   "sha256": "b61e6fb97e7f37acb620a8339bcab1bdf5f2e0d66c8376a36f2c1bc31ca414f1"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_08.png",
+   "file": "lam48/kick_08.png",
+   "size": 184190,
+   "sha256": "cc08eb22de521c37353a22d3e035a1f49e0857b9eb070ec285bb9bd39c201796"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_09.png",
+   "file": "lam48/kick_09.png",
+   "size": 190789,
+   "sha256": "1df6dd71fcff78797f49557992ae9996046d60e460eb15985516c387af0e67e6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_10.png",
+   "file": "lam48/kick_10.png",
+   "size": 197265,
+   "sha256": "06dd44d6f8a297fb49e894af6af1e52953d2c934806af8c870af8aac6c44359b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_11.png",
+   "file": "lam48/kick_11.png",
+   "size": 202828,
+   "sha256": "37014b7f3e5b90f0a3867af33da035efc998c3f764f4a95cd2de6293c937abce"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_12.png",
+   "file": "lam48/kick_12.png",
+   "size": 209404,
+   "sha256": "13d49b66ec203f48e5804e59a54b97730eafed9af42a2278b7fd2a48b5bfcca8"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_13.png",
+   "file": "lam48/kick_13.png",
+   "size": 214702,
+   "sha256": "3ec0f88963a802282d2c91e2152f257d9998a8b0422470bfceba531a2e9ae9a1"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_14.png",
+   "file": "lam48/kick_14.png",
+   "size": 221094,
+   "sha256": "01629135d65ff5881e46093dc7a34a476dc8f771322502abd4c9f181e7c2b701"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_15.png",
+   "file": "lam48/kick_15.png",
+   "size": 228036,
+   "sha256": "15e1bae837cd192e5c8f092cc641bd5df4b9db4b0a19a582721e3a5431653aa2"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_16.png",
+   "file": "lam48/kick_16.png",
+   "size": 234075,
+   "sha256": "ee0f02889b812387a1ed71f21956b39a803046cd268f13777ee49d046ec4b4b9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_17.png",
+   "file": "lam48/kick_17.png",
+   "size": 240249,
+   "sha256": "0d9581ff743d30e14813bb93dada43f8b412b0c34db2e9252c189f6bd1c07720"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_18.png",
+   "file": "lam48/kick_18.png",
+   "size": 246234,
+   "sha256": "89859c63828b3535d2c283fd6abc013522b42afc0b6989ad7312e6ac0f2ca8b3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_19.png",
+   "file": "lam48/kick_19.png",
+   "size": 252881,
+   "sha256": "017ae8622688180573fbaab3ff05938889180aebe7eb91650c78dacb0ccaa18f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_20.png",
+   "file": "lam48/kick_20.png",
+   "size": 258937,
+   "sha256": "eab2cfa17dbea3b34c0055b582215c27a040f4454685310e2d01a93bfe8d8f87"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_21.png",
+   "file": "lam48/kick_21.png",
+   "size": 264069,
+   "sha256": "8672d896d78df85552b588d1454f5cac991d3066af7de6d7c3d98ae6607c85d5"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_22.png",
+   "file": "lam48/kick_22.png",
+   "size": 269851,
+   "sha256": "b7de3291bbb6c6493736a474d4b573c18c92e9cffc9a801044aa75a1d2f5e800"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_23.png",
+   "file": "lam48/kick_23.png",
+   "size": 276108,
+   "sha256": "ea6253ffe1142115d8a900b4029989828c707a5b50a4606553a50343f9d4705c"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_24.png",
+   "file": "lam48/kick_24.png",
+   "size": 280198,
+   "sha256": "c343619cc3dbbe0136d20c53a2693b13a2aaa5cea61aa1a3706ce7e60ca7fed3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_25.png",
+   "file": "lam48/kick_25.png",
+   "size": 285172,
+   "sha256": "857907a79470c42ebb3349a8fb42cfba92974d2b474b36181f4a005e8a1d0541"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_26.png",
+   "file": "lam48/kick_26.png",
+   "size": 290189,
+   "sha256": "2d5d83a85c55c206d6ab36c0192d4a7c9248870c9ad8777ce34856ed65333dd4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_27.png",
+   "file": "lam48/kick_27.png",
+   "size": 294880,
+   "sha256": "422db460a01b04b2c60f83b6d932e028dcecdf03a3964633ab9c23c8c3c757a1"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_28.png",
+   "file": "lam48/kick_28.png",
+   "size": 298762,
+   "sha256": "e711e0d9d60a28ec702157af31392b8d56d64baa4220f8640bebf4eb1b6d1d74"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_29.png",
+   "file": "lam48/kick_29.png",
+   "size": 303339,
+   "sha256": "36e6d909f2953bd9ee2a3b1b649229023606286155d8e463afdc71ae9165c429"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_30.png",
+   "file": "lam48/kick_30.png",
+   "size": 307426,
+   "sha256": "d584c43b9bdfa189d39f0e527d73e6a00ddf269063b559ac5f78ef07c4227ac4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_31.png",
+   "file": "lam48/kick_31.png",
+   "size": 310817,
+   "sha256": "499bd1b2efc8a72baec60dfc0aeb04da9b4598be05773b92fac5339d3498dbec"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_32.png",
+   "file": "lam48/kick_32.png",
+   "size": 313474,
+   "sha256": "fb89f79b84f859425fe4266aee701236f6f61bf0384472b4e51c1c9f489c1c88"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_33.png",
+   "file": "lam48/kick_33.png",
+   "size": 315726,
+   "sha256": "8fdcc4f29e43d323c207f08f578ca864e9b4c08a92b4ca6a16b4b4641725b286"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_34.png",
+   "file": "lam48/kick_34.png",
+   "size": 315818,
+   "sha256": "48e8d2bcaaef3241546ae134a2984861f30f6faaa1f62d4618d53752a0a3fb1d"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_35.png",
+   "file": "lam48/kick_35.png",
+   "size": 316940,
+   "sha256": "f265d0446c31695434ef72c0ba5ca394a521237e8249069beea207ffefd62e2f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_36.png",
+   "file": "lam48/kick_36.png",
+   "size": 316416,
+   "sha256": "f16e92453867dc7c7eea3ceb3272582723d1322e4f8bf2632ab8c46a6aac96b6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_37.png",
+   "file": "lam48/kick_37.png",
+   "size": 315696,
+   "sha256": "926d335795d6ae9abd32d5cc601a56821c5841bd0732cee18e663c689f790165"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_38.png",
+   "file": "lam48/kick_38.png",
+   "size": 314294,
+   "sha256": "530b2310239e19b816272b9e2a42863f358b633aadd63b2571c63c6788429a84"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_39.png",
+   "file": "lam48/kick_39.png",
+   "size": 310987,
+   "sha256": "532792c57ad8d7cc6781a1925c62b824e0a821e5edacd0e750eb3b86bf3bcb1f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_40.png",
+   "file": "lam48/kick_40.png",
+   "size": 308036,
+   "sha256": "d74d0707a0f28a1aa26d870c0787dc5437a3146f80ba25877b0d925677bb2b89"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_41.png",
+   "file": "lam48/kick_41.png",
+   "size": 304342,
+   "sha256": "3a45aea39c495bb8e394929ce035329e39cdf50ea75ea7527905a96b323d3f5e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_42.png",
+   "file": "lam48/kick_42.png",
+   "size": 301242,
+   "sha256": "d8592a05a65cd67ab2e90a3980176d443a7285f54124c053476db5e85a99a0fb"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_43.png",
+   "file": "lam48/kick_43.png",
+   "size": 299243,
+   "sha256": "93cfb91a0b7e5688a9a35348ce1f099fd6cbd7b3aebb848c8db03c6d445d4cbd"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_44.png",
+   "file": "lam48/kick_44.png",
+   "size": 294741,
+   "sha256": "f91bc27675bb2ad01967fe8c6bd65060098503fa724f76a4b76c71575196f451"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_45.png",
+   "file": "lam48/kick_45.png",
+   "size": 290830,
+   "sha256": "ec2fa6b3a8bf5d99ab08947d1922bdaa1c100636edacd12591eea0f03b79c24b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_46.png",
+   "file": "lam48/kick_46.png",
+   "size": 287447,
+   "sha256": "0398510c5e491a03b7fb8d07e29f00abae1a4df1688bd343f0988c2fab1c2c9f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/kick_47.png",
+   "file": "lam48/kick_47.png",
+   "size": 284856,
+   "sha256": "0435738bfa0d151f21fab8b8b2f3bd5dcbc06f1b2de817ed04c6054b27e88473"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_00.png",
+   "file": "mu48/kick_00.png",
+   "size": 301277,
+   "sha256": "727ad74aa3e319fbe58f3c81f03b06159c8930ab0f2b5f9091b7ef79c5687b03"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_01.png",
+   "file": "mu48/kick_01.png",
+   "size": 300779,
+   "sha256": "d7c755ed3d6fc77f441716c37ccd68089f92d22c57f7b72764b2f9b84c54c3a5"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_02.png",
+   "file": "mu48/kick_02.png",
+   "size": 300344,
+   "sha256": "0e5b5322bd90f505454e08e0a4a4122f8be7bd631fee719471a8326cc770a768"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_03.png",
+   "file": "mu48/kick_03.png",
+   "size": 300167,
+   "sha256": "3183a198bac0dcf0c4e60d4ff274f1447216114bfd7fb4d07aeddbd422f33c57"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_04.png",
+   "file": "mu48/kick_04.png",
+   "size": 299632,
+   "sha256": "bdb8d8feb497b46502d5c7cb3637bf916e37966fc02070eac53591e6b0faaf26"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_05.png",
+   "file": "mu48/kick_05.png",
+   "size": 299168,
+   "sha256": "23a811b4771bce8d818e89b984db94f5ab9f4ba8f8c04dd732f4c8dcb84b9753"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_06.png",
+   "file": "mu48/kick_06.png",
+   "size": 298912,
+   "sha256": "410bc634af036b720d02af6c7501210048deb859610124ea7f4d83bc8179620a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_07.png",
+   "file": "mu48/kick_07.png",
+   "size": 298446,
+   "sha256": "cb539b7896fd9831940ffbbfc248a381498fc99dc89f7a7ee474964a7c9cabb4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_08.png",
+   "file": "mu48/kick_08.png",
+   "size": 298958,
+   "sha256": "8c2fc95db1f76ab51dacac526cb69794f0faccfbbfd67a9aee0b24e6a0f7f79b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_09.png",
+   "file": "mu48/kick_09.png",
+   "size": 300043,
+   "sha256": "89007a8c3cbe74e1ac0a7f38f0d9a113e579a60238f90dce93c25df08c352f89"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_10.png",
+   "file": "mu48/kick_10.png",
+   "size": 300810,
+   "sha256": "3364b5354623ef55b365ee50898b6d6724819ed667b0b515ce5dafc30eb7e941"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_11.png",
+   "file": "mu48/kick_11.png",
+   "size": 299518,
+   "sha256": "b6a944a179b3a395450026d616d9d1163cb5bc751119c82331f32929b3015fd2"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_12.png",
+   "file": "mu48/kick_12.png",
+   "size": 297455,
+   "sha256": "4ef08f3519b589161b10dd299649a51f947a911e5b214890b729bc322b7fabca"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_13.png",
+   "file": "mu48/kick_13.png",
+   "size": 295166,
+   "sha256": "8c6b30befd73527b82b5990c2a521406033037fb3f770a93db4b79c35df60e23"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_14.png",
+   "file": "mu48/kick_14.png",
+   "size": 293042,
+   "sha256": "db45f27dfbbe50b2d92ae714fae0fe31a7a675c919cc79994618861ef826f5c1"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_15.png",
+   "file": "mu48/kick_15.png",
+   "size": 291366,
+   "sha256": "b43a319280baae225c38a3cc7ac2d2fc60893452724b5655bce977df539f63f7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_16.png",
+   "file": "mu48/kick_16.png",
+   "size": 291153,
+   "sha256": "a10dc66446f86a65e0483eb58addbf25a833db068a18bbd093e8d1f219f276bd"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_17.png",
+   "file": "mu48/kick_17.png",
+   "size": 289830,
+   "sha256": "b06405ddc64212a0abc92f8d3dec230f60d4c81a663207b5a522622a671320a9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_18.png",
+   "file": "mu48/kick_18.png",
+   "size": 288367,
+   "sha256": "44b413e6a35dfa2532b8c09e808dd82f617e7b26e523d11d94a21f8544c2b07a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_19.png",
+   "file": "mu48/kick_19.png",
+   "size": 285997,
+   "sha256": "93dc64a9b2ecabb6b23e8819b4a3d66c9e69a215d5555905603240f309101f15"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_20.png",
+   "file": "mu48/kick_20.png",
+   "size": 283951,
+   "sha256": "3e95b5f25e0457c2be5007337cba4e0a910720a6a7d6f278bc238483c8c54dec"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_21.png",
+   "file": "mu48/kick_21.png",
+   "size": 282685,
+   "sha256": "79b0be029620cf00480f4e5222abd06e11d121e867c8346969b5572ced0fd2c2"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_22.png",
+   "file": "mu48/kick_22.png",
+   "size": 280507,
+   "sha256": "7082d54e6fb111530f23c189acdc9ef5287f4eac26efe28e76f3ba6a4c37be83"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_23.png",
+   "file": "mu48/kick_23.png",
+   "size": 278401,
+   "sha256": "9015bc6f3b14d065c286a4c4fa8b1b8c2994dd998091c2a72bdd1b2af0c83260"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_24.png",
+   "file": "mu48/kick_24.png",
+   "size": 276731,
+   "sha256": "7bcdfe7e0583fad1484509b71e09dcf51760ee4bbf5cc1a5b6524221bbbbf2f1"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_25.png",
+   "file": "mu48/kick_25.png",
+   "size": 276509,
+   "sha256": "78e713e9d89beddd15c33931a7a44191b5ecb96055c1cd42960826a66c0b8c68"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_26.png",
+   "file": "mu48/kick_26.png",
+   "size": 274944,
+   "sha256": "ff6b58164fecdedff865911143cdc2d5f4a0c46513766937e073969eb8a9f173"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_27.png",
+   "file": "mu48/kick_27.png",
+   "size": 274698,
+   "sha256": "da92948f7cc6fceed3de4e72403cef89470c928609f87cd05b1e6bfabaffdd8a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_28.png",
+   "file": "mu48/kick_28.png",
+   "size": 274018,
+   "sha256": "9ef06243ba3bc0a66fb93c46feff992acaec0b2811cfd9ccb9f03be410b3860d"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_29.png",
+   "file": "mu48/kick_29.png",
+   "size": 273042,
+   "sha256": "b115ae42bbcd553478dfb1b3750b202d9b2ef381b6758bcf58ec51fe2e0aafcb"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_30.png",
+   "file": "mu48/kick_30.png",
+   "size": 271546,
+   "sha256": "fc87d0f62bcf93a87208fd85dbb2934f2984f60a96e3b79b16dd280fc5f11276"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_31.png",
+   "file": "mu48/kick_31.png",
+   "size": 269834,
+   "sha256": "41fa0449c174351d9cfb429e157297f6254ce0f8d971b2641657fe1b5cc01355"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_32.png",
+   "file": "mu48/kick_32.png",
+   "size": 268848,
+   "sha256": "0dacee7c1a0b5c745aa3fdcca0f01929cee4e61026744df7b08eb3d4d83ca197"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_33.png",
+   "file": "mu48/kick_33.png",
+   "size": 267962,
+   "sha256": "cbeb66f29303ca741aa20811383556787b72093e1dc6e47346eb6e934c34f8a3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_34.png",
+   "file": "mu48/kick_34.png",
+   "size": 267111,
+   "sha256": "f7ba0516edcb484d6e94846aa0a8ec9ee71c2a4da26570a2b3241106f1e844d6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_35.png",
+   "file": "mu48/kick_35.png",
+   "size": 266019,
+   "sha256": "07fc0a98f5fcd51bdb823dcb23abf1967f520f751ff2d17f3b898272d9702c0b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_36.png",
+   "file": "mu48/kick_36.png",
+   "size": 265135,
+   "sha256": "a58d38a33292000d76f2242665febe7e90c087a4df0f33bdc060bdbfc7335a65"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_37.png",
+   "file": "mu48/kick_37.png",
+   "size": 264863,
+   "sha256": "5131fea33f58f5556d9766dac25717210563a87851bfac9541af596bb6aeed0a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_38.png",
+   "file": "mu48/kick_38.png",
+   "size": 264081,
+   "sha256": "47adb4eb8a115619ffbc7a9265c1d050fc98daf733f335d97091bde82c33fbe6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_39.png",
+   "file": "mu48/kick_39.png",
+   "size": 263481,
+   "sha256": "0591746eeb09360ec4ddfe7e05eadfcd6a2628da29404d11e077cc2f26f09d48"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_40.png",
+   "file": "mu48/kick_40.png",
+   "size": 261961,
+   "sha256": "144c5f489440b74b9702d5d7ed915f5d078eb0a24c522c20d1feb60b28ef9e37"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_41.png",
+   "file": "mu48/kick_41.png",
+   "size": 261288,
+   "sha256": "cc94e2ef798ccc6f5e103324025c369739df339d800b81b3343b25b79420dac8"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_42.png",
+   "file": "mu48/kick_42.png",
+   "size": 260746,
+   "sha256": "aca61b3ba1c40681d2d9ae04c424d8eac7304c390f113d3dd8a783dbdebde560"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_43.png",
+   "file": "mu48/kick_43.png",
+   "size": 259059,
+   "sha256": "ff9a8ab168154ccda6481baa81920c3aa9401a04143555d9ae3c13d99e3d23e6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_44.png",
+   "file": "mu48/kick_44.png",
+   "size": 257939,
+   "sha256": "3bc5a6492c7df782667d0bd71fb297a1b05a50992706f75fb4bad4bf3f322070"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_45.png",
+   "file": "mu48/kick_45.png",
+   "size": 258821,
+   "sha256": "2b356939afd5bb6624722c4b21845f5b38c2ec7b95983874e83c63dd6b22754e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_46.png",
+   "file": "mu48/kick_46.png",
+   "size": 257168,
+   "sha256": "67c4cb54343e51a0183d0a7ba28a9255540084caecccb542eec7d0e57a74f9f3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/kick_47.png",
+   "file": "mu48/kick_47.png",
+   "size": 255482,
+   "sha256": "3a73c4e5c2b3c8c088252104af64a8a94dcbce1a29a20fb9efe7d6aaf32922a9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_00.png",
+   "file": "cdiag48/kick_00.png",
+   "size": 125986,
+   "sha256": "b5c5ca3b710e5af7964032273ce848f096e59c5754b880db5f8d341e519f2645"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_01.png",
+   "file": "cdiag48/kick_01.png",
+   "size": 132428,
+   "sha256": "3185af17ea2585a3158c34118a5ffa7d3baea2945aa663827d900c7fde729b1a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_02.png",
+   "file": "cdiag48/kick_02.png",
+   "size": 139661,
+   "sha256": "cc06d0871c90e0caf56efca5eb9268901dd6cc3db37b8f7af066dce6e8359949"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_03.png",
+   "file": "cdiag48/kick_03.png",
+   "size": 147170,
+   "sha256": "01f2dd7ca5c9e646dc89f9559084760323f8e95aede1ef0c635074985f677625"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_04.png",
+   "file": "cdiag48/kick_04.png",
+   "size": 153465,
+   "sha256": "4659de294e731a6904836a434b0286f36af7ce0781b9af982dc6828dd2287c1a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_05.png",
+   "file": "cdiag48/kick_05.png",
+   "size": 159803,
+   "sha256": "0d6836e78b89d17c6916644c4e73f44b9868fbd3dcf71bca4807c40cd8d59d58"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_06.png",
+   "file": "cdiag48/kick_06.png",
+   "size": 166666,
+   "sha256": "ad76ab24023816b787fa8c10ed93c3a9736f393c593c0e517502ca7624a17b26"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_07.png",
+   "file": "cdiag48/kick_07.png",
+   "size": 173318,
+   "sha256": "05eda8c72de7700c51ee054f0bbc92c378c5b6c8b5135520f81e80cc7465e4b4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_08.png",
+   "file": "cdiag48/kick_08.png",
+   "size": 180487,
+   "sha256": "6f4d7a072724eeb2b37b40b3443966836873e92f4d6a7cd98331c5a001188855"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_09.png",
+   "file": "cdiag48/kick_09.png",
+   "size": 187744,
+   "sha256": "4e2a1ec5fb6d9ab1d7c6a2eeaf87d5ec703bc02fddc83897e90df23a068ec7ff"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_10.png",
+   "file": "cdiag48/kick_10.png",
+   "size": 194740,
+   "sha256": "5adb678ed04bfbfcd53b89149e874670429c78e3e0b74d15887782e3e3270378"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_11.png",
+   "file": "cdiag48/kick_11.png",
+   "size": 201324,
+   "sha256": "c65a42b6c9949f9a8bf6aad122687fd4641af94c995e8ef70d20fe612b2e9afc"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_12.png",
+   "file": "cdiag48/kick_12.png",
+   "size": 207038,
+   "sha256": "d9f675da771515830e6737eafbe7c99bab865a38d79c5fdc22584857a6fcbdea"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_13.png",
+   "file": "cdiag48/kick_13.png",
+   "size": 213965,
+   "sha256": "3853534cdc1cae0c986376ecd5e79112bd4b3cf967b32e1c457706a3521ced1b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_14.png",
+   "file": "cdiag48/kick_14.png",
+   "size": 220275,
+   "sha256": "658a46ed91a77472c495c4fc7cbd3c59192d9cf0c95d572e5fccbdbaa35730dd"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_15.png",
+   "file": "cdiag48/kick_15.png",
+   "size": 227571,
+   "sha256": "8957be1091ab56cc28a2e83bb024050ac60eaafed72e7e50c69ecdaadeafe648"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_16.png",
+   "file": "cdiag48/kick_16.png",
+   "size": 233926,
+   "sha256": "ee266ffb67fb4fe0cdffdd92e6aeddbcc71cf387082b205ea7eefe0be485d90f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_17.png",
+   "file": "cdiag48/kick_17.png",
+   "size": 241024,
+   "sha256": "b9c9ce72584353c54a4fb1b024793573ee941ced88d11eb6da26ab77cd49fa0e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_18.png",
+   "file": "cdiag48/kick_18.png",
+   "size": 247641,
+   "sha256": "241e0f96ca614e700d85f3fdf0ca85c40d2c563d77311e3fa4e7c095633b43fd"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_19.png",
+   "file": "cdiag48/kick_19.png",
+   "size": 252744,
+   "sha256": "bdd51241a16758acd94af71c090303c3241701831136da362ef58106e57db642"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_20.png",
+   "file": "cdiag48/kick_20.png",
+   "size": 259921,
+   "sha256": "60aed81246754815357096ea9703649198878b51fce26cc1940eea094ec41219"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_21.png",
+   "file": "cdiag48/kick_21.png",
+   "size": 265274,
+   "sha256": "7e8655ab91138df038934f0244f4f20793ca32dbfca85efb90e4ecd8b41038dd"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_22.png",
+   "file": "cdiag48/kick_22.png",
+   "size": 271075,
+   "sha256": "29d1e6a0e9be03180008602cd8f1148b3d1a313ce36e1fdaaac4c2f58ca6a4d9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_23.png",
+   "file": "cdiag48/kick_23.png",
+   "size": 275305,
+   "sha256": "8b4dceba67490cd394f995a228418d722b43c8e033fa1f769b7ba7cc1fb5a876"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_24.png",
+   "file": "cdiag48/kick_24.png",
+   "size": 279962,
+   "sha256": "92c0dff2fc61f69c7f41a08c4035cb4d3c36390790b9c6dc3a97c8b81c4c7bee"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_25.png",
+   "file": "cdiag48/kick_25.png",
+   "size": 282164,
+   "sha256": "8d38e6944f5b08313a78a15f542bc54d09a8f428d0439ead1e83e0405f6e1a46"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_26.png",
+   "file": "cdiag48/kick_26.png",
+   "size": 285132,
+   "sha256": "71c037757fc4b3a6898580ef047bc428fa66302f4964791115e79d5cb3905247"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_27.png",
+   "file": "cdiag48/kick_27.png",
+   "size": 287617,
+   "sha256": "705d54f737b84716f3154db6136aec46ef70ed5c69a4ccca6c078d311a280158"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_28.png",
+   "file": "cdiag48/kick_28.png",
+   "size": 290610,
+   "sha256": "bb7fc225878ebf6818625362aac87f10601a15a811c57d4cdec80ce78f262108"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_29.png",
+   "file": "cdiag48/kick_29.png",
+   "size": 293082,
+   "sha256": "d102042b0165494f80e72315737f83697ea2de80f10c2ed77e34f314b6991c9e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_30.png",
+   "file": "cdiag48/kick_30.png",
+   "size": 295059,
+   "sha256": "728dcc0a68e1bcf4820e50795a10f3ffb851c5244efc8c5bad1ec805554c55cb"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_31.png",
+   "file": "cdiag48/kick_31.png",
+   "size": 295593,
+   "sha256": "d8cdf9fd0593920b87129f7c1662fed4544fcd176f6f0ab6b36c851ca837b75f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_32.png",
+   "file": "cdiag48/kick_32.png",
+   "size": 298146,
+   "sha256": "d8dfd261d0f80a7faa30247f64879b5001b02efc774d06d8d739d4a6713d82c7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_33.png",
+   "file": "cdiag48/kick_33.png",
+   "size": 296332,
+   "sha256": "2690d10915a97ad9c95f671b0ce8c330a3dbd6617945c022135018dbac0a50a1"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_34.png",
+   "file": "cdiag48/kick_34.png",
+   "size": 296732,
+   "sha256": "dfe17771efe6f87f18363b3ca4395475807b347ce48cf4121ba24cd4f9a9d89b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_35.png",
+   "file": "cdiag48/kick_35.png",
+   "size": 294165,
+   "sha256": "9838781ab9b583fbdfd478b457c6c8de7ac2dc32981e8f4e434fb0b6c2173817"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_36.png",
+   "file": "cdiag48/kick_36.png",
+   "size": 292049,
+   "sha256": "19df182ed2a70421cb7661baa6f3bea47beff955231e77edd7cf74ae0c9f2675"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_37.png",
+   "file": "cdiag48/kick_37.png",
+   "size": 288553,
+   "sha256": "29f169de673c75b2af0e27ef1e04a84497e3be3f04c7919c742192c87d3d1bd6"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_38.png",
+   "file": "cdiag48/kick_38.png",
+   "size": 285799,
+   "sha256": "8b64f6bbbc8f65dbee54db97400dbc5fe9bb4fbbcc19b2a0cd555f563d42fd99"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_39.png",
+   "file": "cdiag48/kick_39.png",
+   "size": 282113,
+   "sha256": "53d42a4f1334cb1b173cfe1c6b06b330b3e34b4f55014238fb2b09a88fc85e68"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_40.png",
+   "file": "cdiag48/kick_40.png",
+   "size": 278884,
+   "sha256": "0c5f377a828ef5cef8150aab29c7df98d55d38cd98ca3644531a361d67e03c02"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_41.png",
+   "file": "cdiag48/kick_41.png",
+   "size": 275559,
+   "sha256": "b8e3c7316151394b3a63f71b90feb580c5ce859e66081d8ea18cae2f45f34769"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_42.png",
+   "file": "cdiag48/kick_42.png",
+   "size": 272263,
+   "sha256": "b641a08df6f5761348fbd8c95c11aac3ae5f996ef7d469f99d01df2668cef4f8"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_43.png",
+   "file": "cdiag48/kick_43.png",
+   "size": 268864,
+   "sha256": "1957289e4a735ce5bc7269847f0e4686de4a8d13a96c05d423dc614aa9cc3b0b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_44.png",
+   "file": "cdiag48/kick_44.png",
+   "size": 266959,
+   "sha256": "558c21561bad8ca8d2593247244010430093ce83370ed3df3a3286e89084e1ad"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_45.png",
+   "file": "cdiag48/kick_45.png",
+   "size": 263943,
+   "sha256": "d627bd080964d7469da0d5cb2f9ed37113b3c73e903c4b9e71b29e44e19deea8"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_46.png",
+   "file": "cdiag48/kick_46.png",
+   "size": 259886,
+   "sha256": "a25753a4b08b0f179e2183dbddd38fcff69bd6d60c0c4c8ac1e8932127b1bae1"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/kick_47.png",
+   "file": "cdiag48/kick_47.png",
+   "size": 254819,
+   "sha256": "68c5933dd619f3ab859b53476f9467dbec5bcbf854e99efb08f5a1d521b440cd"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_00.png",
+   "file": "canti48/kick_00.png",
+   "size": 403138,
+   "sha256": "3f8cf94ce5423c9c87ca3f46d9900d22766be0358e469a520ec72634d9873453"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_01.png",
+   "file": "canti48/kick_01.png",
+   "size": 399313,
+   "sha256": "550b2eaa99c9394a844d11335f1d785a7ffa8725237719b2e5abfbab39eca2df"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_02.png",
+   "file": "canti48/kick_02.png",
+   "size": 394806,
+   "sha256": "7736eeec9da9fbae8922c1af17f5009fc9efb8317f1209bf114854c7a0870c9c"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_03.png",
+   "file": "canti48/kick_03.png",
+   "size": 390153,
+   "sha256": "8b5eeff5542b4a075b3c66f3171b6c4dccfba8cc8b45666249088424fde85c13"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_04.png",
+   "file": "canti48/kick_04.png",
+   "size": 386061,
+   "sha256": "8539ea7f2392e488338332dfde55db94966491c34f9f67027d1d88af0fe83237"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_05.png",
+   "file": "canti48/kick_05.png",
+   "size": 383360,
+   "sha256": "e84d0f293395dab1eda717b7c2de791c57ee981fe66e94089bbd2a4b5a4cd3e9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_06.png",
+   "file": "canti48/kick_06.png",
+   "size": 379382,
+   "sha256": "f52f273d0020940699ea82ce8d7a0517b466475c9924d2e98ad5c512f1f8f549"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_07.png",
+   "file": "canti48/kick_07.png",
+   "size": 375610,
+   "sha256": "a48058271fb8c22f23c04d4937f33eeacba5cc86eab48f7f758069fa76d98b8c"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_08.png",
+   "file": "canti48/kick_08.png",
+   "size": 371350,
+   "sha256": "9c568dd6598050d92f945760d4aaed62daf8a0bb11e041c50dc2ca46da1fca20"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_09.png",
+   "file": "canti48/kick_09.png",
+   "size": 367775,
+   "sha256": "88fcafb018f65b106e72a491f728e075abaefca423ca80687de537159e3af809"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_10.png",
+   "file": "canti48/kick_10.png",
+   "size": 363385,
+   "sha256": "57d1fb557931cf09d59d01c95521ca3b8929df516413ce4f1483afb86fb94583"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_11.png",
+   "file": "canti48/kick_11.png",
+   "size": 359033,
+   "sha256": "45204ba2cf7add16dc23e3dfe2824b0d4c5bfeafcaeba8ba55363f5904808dbb"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_12.png",
+   "file": "canti48/kick_12.png",
+   "size": 354427,
+   "sha256": "addcde14190b95d3dd1c8898c1ff50923fbb17f00cad258d8f4814b75047c981"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_13.png",
+   "file": "canti48/kick_13.png",
+   "size": 350912,
+   "sha256": "6badab8834e9897d939aea4c5af27ed3da0d2effe16723bc427960d41ab83f87"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_14.png",
+   "file": "canti48/kick_14.png",
+   "size": 345017,
+   "sha256": "9dbdeaa7c642c63bf8513942a9535492487bd927f0787ca5f8de37c1a49f86ef"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_15.png",
+   "file": "canti48/kick_15.png",
+   "size": 341382,
+   "sha256": "7c607694903878f9719e9918a7c8a67c70e4ab09ee93d19efc39e4b69e0573ff"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_16.png",
+   "file": "canti48/kick_16.png",
+   "size": 335920,
+   "sha256": "d988062e880bb1ac4acde95dc0a5a0688e1c0344d7bb106c317c3ec0e0cb29e9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_17.png",
+   "file": "canti48/kick_17.png",
+   "size": 326173,
+   "sha256": "7324d8a5bd50076c62d8510950ec35f6aeaf758bb6e28c06f526064225f65dae"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_18.png",
+   "file": "canti48/kick_18.png",
+   "size": 316762,
+   "sha256": "a6812311df21adb236fc43e8de9d73f43c0066235809db106ca68d48b3703fbc"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_19.png",
+   "file": "canti48/kick_19.png",
+   "size": 308485,
+   "sha256": "9e06e24dfce756e5c7bc82db823cd9811e370b972e3e89a3072f49b132a38702"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_20.png",
+   "file": "canti48/kick_20.png",
+   "size": 303118,
+   "sha256": "5b161da1f2cc91524340a18059d85092d3e9b8e5fc51519194513ec5ea70edf7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_21.png",
+   "file": "canti48/kick_21.png",
+   "size": 295384,
+   "sha256": "03c23d0964e409a59a8ad53f12bd97d051a1f9c76ec87a4d19bbe6c7e2ff0f73"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_22.png",
+   "file": "canti48/kick_22.png",
+   "size": 288281,
+   "sha256": "c415856a545f955884a268a872d917c9b4991d29689e367565c746b34c2fef4e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_23.png",
+   "file": "canti48/kick_23.png",
+   "size": 281210,
+   "sha256": "43b99e0faf43a9eedc8f3e1b870c08134176efba7ab245bdefff954909f2d5eb"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_24.png",
+   "file": "canti48/kick_24.png",
+   "size": 274962,
+   "sha256": "ade5d9ad32226db8883cb0a59e6ea5ba8c9f2d40369abd349b1d344a42af0135"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_25.png",
+   "file": "canti48/kick_25.png",
+   "size": 268575,
+   "sha256": "88ef47b85615de75db4260ad30cba4a4911914b144b9e0d7c3a4525482a61c2c"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_26.png",
+   "file": "canti48/kick_26.png",
+   "size": 263499,
+   "sha256": "e0273bd5577d93c64e65798ef90e0787401dc2c70612cccadd3415ea471c49f0"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_27.png",
+   "file": "canti48/kick_27.png",
+   "size": 256666,
+   "sha256": "e5f27339d4eb065f64100832aac13345bc6e195bdbcb6cf42c6c4d4c39bf8c8f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_28.png",
+   "file": "canti48/kick_28.png",
+   "size": 250031,
+   "sha256": "737873e47c4e7a52123ba397353b693a6affdb0ce1c61f0fc5878c121053c2f7"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_29.png",
+   "file": "canti48/kick_29.png",
+   "size": 243096,
+   "sha256": "de3c904469360f638c3a685fe07bc6ac875d1fbf4353dedb05e4b8fa171e7541"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_30.png",
+   "file": "canti48/kick_30.png",
+   "size": 236706,
+   "sha256": "6c65fe79ebacef565c82d63889392e0fc3e38f44cc5c97d06bb1f011e01c68fa"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_31.png",
+   "file": "canti48/kick_31.png",
+   "size": 231496,
+   "sha256": "cacc8cee0ac35d469f2c0fad9c0e9d500c04cf8501b3b0dd18b6ce9a896806c3"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_32.png",
+   "file": "canti48/kick_32.png",
+   "size": 225478,
+   "sha256": "567e53c9e9b4d2a1d49f36469470c5a53033f035876ad4522a3f5b4098cc5310"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_33.png",
+   "file": "canti48/kick_33.png",
+   "size": 217169,
+   "sha256": "b6b9a9e7e15a80b8187ca0bec03cb93c408923a9cc1aa167f1b3e6323feec987"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_34.png",
+   "file": "canti48/kick_34.png",
+   "size": 208390,
+   "sha256": "8dd98dc11de1ebf140971de2910d72218c7898c826a20a46cbe7f73ef4fbf35b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_35.png",
+   "file": "canti48/kick_35.png",
+   "size": 200893,
+   "sha256": "0b251b38270c957121bddab3f77220945b199fe15c62713ffbdc14727dbc754b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_36.png",
+   "file": "canti48/kick_36.png",
+   "size": 192877,
+   "sha256": "a1f7e7bff2662055288854fb09084df5615392bb9f22cf7b5edf6d0a9e3f8a7a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_37.png",
+   "file": "canti48/kick_37.png",
+   "size": 186570,
+   "sha256": "78aba4f0f58666aaa222bfdd39f090d4558d8f1ffe7d8e20200e7783d2e87a2f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_38.png",
+   "file": "canti48/kick_38.png",
+   "size": 180591,
+   "sha256": "2d557bfafa07f93fe786cd4e49d4ef89e03bb1910217b2d62f69bffd162f3dd9"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_39.png",
+   "file": "canti48/kick_39.png",
+   "size": 175357,
+   "sha256": "c954cc144476c4d00e01ed8f6f7eb9f908d31195275a4d7550572b5bf44835dc"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_40.png",
+   "file": "canti48/kick_40.png",
+   "size": 170960,
+   "sha256": "c68d9bad225d6cf26f645d4782825af552148907beb5b5c66697f12b6ffb3b3d"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_41.png",
+   "file": "canti48/kick_41.png",
+   "size": 166838,
+   "sha256": "2895e299b6d6a652f27a0e4fff4bf0d4ad4ba4b51020c4a124c3d058c3521495"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_42.png",
+   "file": "canti48/kick_42.png",
+   "size": 163153,
+   "sha256": "1a9839998345c6393399502dddcb303c32e339f061aa2178625d015ebb888c3a"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_43.png",
+   "file": "canti48/kick_43.png",
+   "size": 159343,
+   "sha256": "fa5cf2b2e5e3fcd8e91c637dcf5f024b5d8c494100e5aa865262c38cbc6f9c0e"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_44.png",
+   "file": "canti48/kick_44.png",
+   "size": 155441,
+   "sha256": "5580784aabc849f0e24e17abe1314ae91b1b41a5e2284333371b014b66080e76"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_45.png",
+   "file": "canti48/kick_45.png",
+   "size": 150731,
+   "sha256": "78b4484c76dbdcf53ca7800fcbe47488a2e9a0953cddbcfe45388688d27beaba"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_46.png",
+   "file": "canti48/kick_46.png",
+   "size": 146416,
+   "sha256": "121d54c1cc147e9a01ce4e60ddf66c2185451769ec9c2d7b3f302d0d1f0d0ad5"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/kick_47.png",
+   "file": "canti48/kick_47.png",
+   "size": 141507,
+   "sha256": "faa5cc398ee0efc51e2a6f026019bf236b67c2bafb0ffcf320386a19b5bc5966"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/grid17/frames.json",
+   "file": "grid17/frames.json",
+   "size": 105661,
+   "sha256": "967b4e5bee5c91abbc5180a24c12f984b9a40c65f8dfb7a477f87232be170d8f"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/lam48/frames.json",
+   "file": "lam48/frames.json",
+   "size": 16785,
+   "sha256": "6279295cea6aaea92a198edd79cd61cc31a72c119160ee772b85d76dc38cbe30"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/mu48/frames.json",
+   "file": "mu48/frames.json",
+   "size": 16741,
+   "sha256": "971546aa8c0fbef2b0a0be99340b9f63bb2be3cc23fd942a78bcffdcd396374b"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/cdiag48/frames.json",
+   "file": "cdiag48/frames.json",
+   "size": 17421,
+   "sha256": "220e449aacd73bebcc2480d3350163a9c4265bc90340567786d4606d1862a011"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2/canti48/frames.json",
+   "file": "canti48/frames.json",
+   "size": 17481,
+   "sha256": "2577488ba1b440d104cd0e337e82f1cd065196dd0d1e3f12f6efb3e76049cedb"
+  }
+ ]
+}
