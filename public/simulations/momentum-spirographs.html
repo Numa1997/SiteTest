@@ -1790,15 +1790,81 @@ determinant = 3/√7 = 1.134</pre>
                         <p class="psec__lead">A seesaw stays balanced when a heavy child sits near the middle and a light one sits far out. Swap a short, heavy lower rod for a long, light one in the same way, and half of the pendulum does not notice.</p>
                         <p>Section 9 showed that the map depends on two numbers only, the mass ratio \(\mu = m_2/m_1\) and the length ratio \(\lambda = l_2/l_1\) of (34). The slider of <a href="#ratios">"Change the pendulum"</a> walks along three curves in that plane: \(\lambda\) alone, \(\mu\) alone, and \(\mu = \lambda\), where the lower rod grows longer and heavier together. This section is about a fourth curve, on which the lower rod grows longer while it grows lighter by the same factor:</p>
                         \[ \mu\lambda = 1,\qquad\text{that is}\qquad m_2\,l_2 = m_1\,l_1;\qquad \mu = s,\ \ \lambda = \frac1s,\ \ \tfrac14 \le s \le 4 . \tag{88} \]
-                        <p>At \(s = 4\) the lower rod is a quarter of a metre long and weighs 4 kg, a compact weight on a string. At \(s = \tfrac14\) it is 4 m long and weighs a quarter of a kilogram, a long whip. The equal rods of every earlier section sit in the middle, at \(s = 1\). The run that computes the 48 maps along this curve (sweep <code>canti48</code>, watched 31.9 s, the same scale as the other three curves) has not finished yet. Its maps will appear in the slider by themselves once they are stored, and the reading of them will be added here.</p>
+                        <p>At \(s = 4\) the lower rod is a quarter of a metre long and weighs 4 kg, a compact weight on a string. At \(s = \tfrac14\) it is 4 m long and weighs a quarter of a kilogram, a long whip. The equal rods of every earlier section sit in the middle, at \(s = 1\). The 48 maps along this curve (sweep <code>canti48</code>, \(s\) spaced evenly on a logarithmic scale, each map watched 31.9 s, the same scale as the other three curves) are in the slider as its fourth curve; what they show is at the end of this section.</p>
                         <p><b>What stays fixed.</b> Put \(\mu\lambda = 1\) into the coefficients (36), in the pendulum's own units (mass \(m_1\), length \(l_1\), energy \(m_1 g\,l_1\)):</p>
                         \[ C = \frac{\mu\lambda}{2} = \frac12,\qquad U_2 = \frac{\mu\lambda}{2} = \frac12,\qquad B = \frac{\mu\lambda^2}{3} = \frac{1}{3s},\qquad A = \frac{1 + 3s}{3},\qquad U_1 = \frac{1 + 2s}{2}. \tag{89} \]
                         <p>The product \(m_2 l_2\) is the lower rod's weight times its length. It sets two things: how hard gravity twists the lower rod (its height energy \(U_2\)), and how hard the two rods pull on each other through the elbow (the coupling \(C\)). Both stay at their equal-rod values along the whole curve. Two things change. The lower rod's own sluggishness, \(B = m_2 l_2^2/3\), falls as the rod gets shorter, because a short rod is quick to turn even when it is heavy. And the upper rod carries the lower rod's mass at its tip, so \(A\) and \(U_1\) grow with \(s\). The energy needed to turn both rods over the top, \(2(U_1 + U_2) = 2 + 2s\) by (38), runs from 24.5 J at \(s = \tfrac14\) through 39.2 J to 98 J at \(s = 4\) (for \(m_1 = 1\) kg, \(l_1 = 1\) m, \(g = 9.8\ \mathrm{m/s^2}\)). The shear of the eye, \(C/B = 3/(2\lambda) = \tfrac32 s\) by (40), grows sixteenfold along the curve, from 0.375 to 6.</p>
                         <p><b>The two rhythms.</b> A pendulum struck gently swings in a mix of two steady rhythms, its normal modes. Near the hanging state \(\cos(\theta_1 - \theta_2) \approx 1\), the energy is \(\tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta} + \tfrac12 U_1\theta_1^2 + \tfrac12 U_2\theta_2^2\), and a motion \(\boldsymbol\theta \propto \cos\omega t\) needs \(\det(\mathrm{diag}(U_1, U_2) - \omega^2 M) = 0\), that is \((AB - C^2)\,\omega^4 - (AU_2 + BU_1)\,\omega^2 + U_1U_2 = 0\). On the curve, with (89),</p>
                         \[ \frac{3s + 4}{36\,s}\,\omega^4 - \frac{3s^2 + 3s + 1}{6\,s}\,\omega^2 + \frac{1 + 2s}{4} = 0\qquad (\omega\ \text{in}\ \sqrt{g/l_1}). \tag{90} \]
                         <p>At \(s = 1\) its roots are \(\omega = 0.856\) and \(2.295\), the two rhythms of equal rods. At \(s = \tfrac14\) they are 0.580 and 1.453, a ratio of 2.50; at \(s = 4\) they are 0.960 and 4.685, a ratio of 4.88. The short, heavy lower rod rattles almost five times as fast as the whole pendulum sways. The long, light one swings at only two and a half times the pace of the whole.</p>
-                        <p><b>What to look for in the maps.</b> These are expectations, to be tested by the 48 maps, not results. Where the two rhythms are far apart, the fast rattle averages out over one slow sway, and calm motions should be easier to keep: wider calm islands at small energy near \(s = 4\). Near \(s = \tfrac14\) the rhythms are closer and the pupil, \(2U_2 = 1\), is the same size in energy as everywhere on the curve, while the top energy shrinks to 2.5, so a strike of a given size is relatively harder there and chaos should set in earlier. The slider shows each map on its own spin and fold axes, \(X^2 + Y^2 = K\), with the window reaching four times the top energy, so the eyes along the curve can be compared shape for shape.</p>
-                        <div class="pbox"><span class="pbox__t">Key result</span><p>On the curve \(m_2 l_2 = m_1 l_1\) the coupling and the lower rod's height energy stay fixed (89); only the inertias move. The ratio of the two rhythms (90) runs from 2.50 for a long, light lower rod to 4.88 for a short, heavy one.</p></div>
+                        <p><b>What the maps show.</b> Before the run, the expectation was this: where the two rhythms are far apart, the fast rattle averages out over one slow sway and calm motions are easier to keep, so the short, heavy end should part least; at the long, light end the rhythms are closer and chaos should set in earlier. The 48 maps bear it out. On each map, count the strikes whose twins part within the 31.9 s watch. That share falls at every one of the 47 steps along the curve: 29.0 % at \(s = \tfrac14\) (lower rod 4 m, 0.25 kg), 20.4 % next to the equal rods (\(s = 0.97\)), 9.9 % at \(s = 4\) (lower rod 0.25 m, 4 kg), about five points less for every doubling of \(s\) (Figure 53.1). The fall happens although the top energy rises fourfold along the way, from 2.5 to 10 in units of \(m_1 g\,l_1\), and each map's window grows with it. More energy did not buy more chaos here (Fact: the Kaggle run <code>numakoudsie/fig-13-curve-b</code>, 8 December 2026, its stored maps under <code>data/fig13/fractal-time/runs/kaggle/canti48/</code> and the index <code>notes/fig13/runs/r2/sweeps-curves-canti48.json</code> on the branch <code>fig13-fractal-time</code>). That the spread of the rhythms is the cause is an inference from (90), not yet a test: a curve that holds the rhythm ratio fixed while the energy changes would test it. The slider shows each map on its own spin and fold axes, \(X^2 + Y^2 = K\), with the window reaching four times the top energy, so the eyes along the curve can be compared shape for shape.</p>
+                        <figure class="pfig">
+                            <div class="pfig__plate"><svg viewBox="0 0 640 300" role="img" aria-label="Share of kicks parted within 31.9 s against s along curve B" style="width:100%;max-width:640px;height:auto;font:12px 'IBM Plex Mono',monospace">
+<rect x="64" y="20" width="556" height="232" fill="none" stroke="#bfb2a3"/>
+<line x1="64.0" y1="252" x2="64.0" y2="257" stroke="#7a6a5e"/><text x="64.0" y="271" text-anchor="middle" fill="#7a6a5e">¼</text>
+<line x1="203.0" y1="252" x2="203.0" y2="257" stroke="#7a6a5e"/><text x="203.0" y="271" text-anchor="middle" fill="#7a6a5e">½</text>
+<line x1="342.0" y1="252" x2="342.0" y2="257" stroke="#7a6a5e"/><text x="342.0" y="271" text-anchor="middle" fill="#7a6a5e">1</text>
+<line x1="481.0" y1="252" x2="481.0" y2="257" stroke="#7a6a5e"/><text x="481.0" y="271" text-anchor="middle" fill="#7a6a5e">2</text>
+<line x1="620.0" y1="252" x2="620.0" y2="257" stroke="#7a6a5e"/><text x="620.0" y="271" text-anchor="middle" fill="#7a6a5e">4</text>
+<text x="56" y="256.0" text-anchor="end" fill="#7a6a5e">0 %</text>
+<text x="56" y="198.0" text-anchor="end" fill="#7a6a5e">10 %</text>
+<text x="56" y="140.0" text-anchor="end" fill="#7a6a5e">20 %</text>
+<text x="56" y="82.0" text-anchor="end" fill="#7a6a5e">30 %</text>
+<text x="56" y="24.0" text-anchor="end" fill="#7a6a5e">40 %</text>
+<line x1="342.0" y1="20" x2="342.0" y2="252" stroke="#bfb2a3" stroke-dasharray="4 4"/>
+<polyline points="64.0,83.7 75.8,85.0 87.7,87.1 99.5,88.9 111.3,90.2 123.2,91.7 135.0,93.5 146.8,95.2 158.7,97.1 170.5,98.2 182.3,100.4 194.1,102.0 205.9,103.7 217.8,104.9 229.6,106.7 241.5,108.5 253.3,109.9 265.1,113.8 276.9,117.8 288.8,121.5 300.6,123.8 312.4,126.8 324.3,130.4 336.1,133.5 347.9,136.5 359.7,139.0 371.6,141.4 383.4,144.1 395.2,147.1 407.1,150.0 418.9,152.5 430.7,155.0 442.6,157.9 454.4,161.0 466.2,164.7 478.0,168.1 489.9,171.7 501.7,174.6 513.5,177.2 525.4,179.7 537.2,181.7 549.0,183.9 560.9,185.4 572.7,187.1 584.5,188.7 596.3,190.8 608.2,192.8 620.0,194.4" fill="none" stroke="#8c1d2c" stroke-width="2"/>
+<circle cx="64.0" cy="83.7" r="2.5" fill="#8c1d2c"/>
+<circle cx="75.8" cy="85.0" r="2.5" fill="#8c1d2c"/>
+<circle cx="87.7" cy="87.1" r="2.5" fill="#8c1d2c"/>
+<circle cx="99.5" cy="88.9" r="2.5" fill="#8c1d2c"/>
+<circle cx="111.3" cy="90.2" r="2.5" fill="#8c1d2c"/>
+<circle cx="123.2" cy="91.7" r="2.5" fill="#8c1d2c"/>
+<circle cx="135.0" cy="93.5" r="2.5" fill="#8c1d2c"/>
+<circle cx="146.8" cy="95.2" r="2.5" fill="#8c1d2c"/>
+<circle cx="158.7" cy="97.1" r="2.5" fill="#8c1d2c"/>
+<circle cx="170.5" cy="98.2" r="2.5" fill="#8c1d2c"/>
+<circle cx="182.3" cy="100.4" r="2.5" fill="#8c1d2c"/>
+<circle cx="194.1" cy="102.0" r="2.5" fill="#8c1d2c"/>
+<circle cx="205.9" cy="103.7" r="2.5" fill="#8c1d2c"/>
+<circle cx="217.8" cy="104.9" r="2.5" fill="#8c1d2c"/>
+<circle cx="229.6" cy="106.7" r="2.5" fill="#8c1d2c"/>
+<circle cx="241.5" cy="108.5" r="2.5" fill="#8c1d2c"/>
+<circle cx="253.3" cy="109.9" r="2.5" fill="#8c1d2c"/>
+<circle cx="265.1" cy="113.8" r="2.5" fill="#8c1d2c"/>
+<circle cx="276.9" cy="117.8" r="2.5" fill="#8c1d2c"/>
+<circle cx="288.8" cy="121.5" r="2.5" fill="#8c1d2c"/>
+<circle cx="300.6" cy="123.8" r="2.5" fill="#8c1d2c"/>
+<circle cx="312.4" cy="126.8" r="2.5" fill="#8c1d2c"/>
+<circle cx="324.3" cy="130.4" r="2.5" fill="#8c1d2c"/>
+<circle cx="336.1" cy="133.5" r="2.5" fill="#8c1d2c"/>
+<circle cx="347.9" cy="136.5" r="2.5" fill="#8c1d2c"/>
+<circle cx="359.7" cy="139.0" r="2.5" fill="#8c1d2c"/>
+<circle cx="371.6" cy="141.4" r="2.5" fill="#8c1d2c"/>
+<circle cx="383.4" cy="144.1" r="2.5" fill="#8c1d2c"/>
+<circle cx="395.2" cy="147.1" r="2.5" fill="#8c1d2c"/>
+<circle cx="407.1" cy="150.0" r="2.5" fill="#8c1d2c"/>
+<circle cx="418.9" cy="152.5" r="2.5" fill="#8c1d2c"/>
+<circle cx="430.7" cy="155.0" r="2.5" fill="#8c1d2c"/>
+<circle cx="442.6" cy="157.9" r="2.5" fill="#8c1d2c"/>
+<circle cx="454.4" cy="161.0" r="2.5" fill="#8c1d2c"/>
+<circle cx="466.2" cy="164.7" r="2.5" fill="#8c1d2c"/>
+<circle cx="478.0" cy="168.1" r="2.5" fill="#8c1d2c"/>
+<circle cx="489.9" cy="171.7" r="2.5" fill="#8c1d2c"/>
+<circle cx="501.7" cy="174.6" r="2.5" fill="#8c1d2c"/>
+<circle cx="513.5" cy="177.2" r="2.5" fill="#8c1d2c"/>
+<circle cx="525.4" cy="179.7" r="2.5" fill="#8c1d2c"/>
+<circle cx="537.2" cy="181.7" r="2.5" fill="#8c1d2c"/>
+<circle cx="549.0" cy="183.9" r="2.5" fill="#8c1d2c"/>
+<circle cx="560.9" cy="185.4" r="2.5" fill="#8c1d2c"/>
+<circle cx="572.7" cy="187.1" r="2.5" fill="#8c1d2c"/>
+<circle cx="584.5" cy="188.7" r="2.5" fill="#8c1d2c"/>
+<circle cx="596.3" cy="190.8" r="2.5" fill="#8c1d2c"/>
+<circle cx="608.2" cy="192.8" r="2.5" fill="#8c1d2c"/>
+<circle cx="620.0" cy="194.4" r="2.5" fill="#8c1d2c"/>
+<text x="342.0" y="292" text-anchor="middle" fill="#3b2f2a">s = μ = 1/λ: long and light (left) to short and heavy (right)</text></svg></div>
+                            <figcaption><span class="pfig__n">Figure 53.1</span>Share of the 518 400 strikes on each map (960 × 540) whose twins part within 31.9 s, against \(s\) on a logarithmic axis, for the 48 maps of curve B; the dashed line marks the equal rods. Drawn by <code>tools/fig13/organiser/curve_b.py</code> from the shares the Kaggle run recorded for each map.</figcaption>
+                        </figure>
+                        <div class="pbox"><span class="pbox__t">Key result</span><p>On the curve \(m_2 l_2 = m_1 l_1\) the coupling and the lower rod's height energy stay fixed (89); only the inertias move. The ratio of the two rhythms (90) runs from 2.50 for a long, light lower rod to 4.88 for a short, heavy one. Along the same walk the share of strikes that part within 31.9 s falls from 29.0 % to 9.9 %, at every step: the short, heavy lower rod is the calmest, though it carries the most energy.</p></div>
                     </section>
 
                     <section class="psec" id="t-limits">
