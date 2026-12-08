@@ -37,6 +37,23 @@ parting time t*.
 - `merge_full_tails.py` (Kaggle CPU) writes `eye_t_full.npy` and `rings200_tstar_full.npy`; `film_watch_data.py`, `wall_data.py` and
   `film_strobe_data.py` read them instead of the old arrays when present, and the watch film then drops its "watched 95.8 s" label.
 
+## The endless eye watch (8 December 2026)
+- `tools/fig13/eye_live/` follows every kick of the straightened eye to 600 J (205,892 kicks on a 512 x 512 grid; pixel (i, j) is pixel
+  (3i+1, 3j+1) of the stored 1536 grid) with its twin, without end, on the processor of a Claude cloud container. `engine.py RUN [--pictures]`
+  runs it; a file RUN/PAUSE stops it after the next checkpoint, and starting it again resumes from the newest checkpoint whose SHA-256 matches.
+- Integrator: RK4 at 0.42 ms (half the stored step) with a projection onto the energy surface after every step. The stored step lost up to
+  2.5 % of the energy by 2000 s on regular orbits (`checks.py`, test 4), which shifts their frequencies; with the projection the error stays
+  near 3e-12. Chaotic divergence itself is measured, never corrected (`notes/fig13/eye-live/error-control.md`).
+- `dp_kernel.c` records the first crossings of the twin gap at 1e-3, 1e-2 and 1e-1. The growth ratio (t3 - t2)/(t2 - t1) is 1 for
+  exponential growth and 10 for linear growth: chaos at 2 or less, shear (two regular orbits drifting apart in phase) at 5 or more. Shear
+  partings are painted blue-grey, never on the chaos scale.
+- Every 100 s of pendulum time: a read-only checkpoint (8 float64 per kick, the three crossing steps, class, energies, gaps) and, with
+  `--pictures`, `picture.py` draws one portrait picture on the frozen Fig. 13 scale v2. Every 500 s `store.py` sends the new checkpoints
+  (one per 500 s), pictures and the log to R2 under `data/fig13/fractal-time/eye-live/v1/` (each key once).
+- `public/simulations/fig13/eye-live.html` shows the newest stored picture: it asks R2 for `pics/t<seconds>.png` with HEAD requests (100 s,
+  200 s, 400 s, ... until one is missing, then halves the gap), looks again every 60 s, and has a slider back through every earlier picture.
+  It draws nothing itself. State of the run: `notes/fig13/eye-live/state.md`.
+
 ## Islands, the Jacobi metric and the film "One pendulum, one ruler" (big-space session, 6–7 December 2026)
 - `kaggle_topology.py` (Kaggle CPU, run `fig-13-topology`): at 40 J the strobe section θ₁ = 0, ω₁ > 0 of 290 motions (the calm and wild
   kicks from hanging, plus 288 starts on the strobe plane), 600 s each, with twin rates; the Jacobi metric g = 2(E − V)M, its Gaussian

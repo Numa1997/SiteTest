@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The eye, watched without end</title>
+<!-- Fig. 13, the endless eye watch (thread "Watch the eye live beyond 2000 s", 8 December 2026). Shows the newest picture the running
+     engine has stored in R2 and lets the reader step back through every earlier one. The engine (tools/fig13/eye_live/engine.py, runs in a
+     Claude cloud container) paints one picture every 100 s of pendulum time (tools/fig13/eye_live/picture.py) and sends them to R2 in
+     batches every 500 s of pendulum time, under data/fig13/fractal-time/eye-live/v1/pics/t<seconds, 7 digits>.png. Keys are never
+     overwritten, so this page finds the newest by asking R2 (HEAD requests to /r2/, same origin) for t = 100 s, 200 s, 400 s, ...
+     until one is missing, then halving the gap; a missing key answers 404 with no-store, so a later look sees new pictures. The page
+     looks again every 60 s. It draws nothing itself: every pixel is the engine's picture. Notes: notes/fig13/eye-live/. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#1b1718; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; --line:rgba(245,241,234,.25); }
+html, body { margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; }
+main { max-width:720px; margin:0 auto; padding:18px 16px 40px; }
+h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:40px; margin:0; line-height:1.05; }
+.sub { color:var(--ink2); font-size:16px; margin:8px 0 14px; }
+.row { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--ink2); margin:10px 0; }
+button { font-family:'IBM Plex Mono',monospace; font-size:14px; background:transparent; color:var(--ink); border:1px solid var(--line); padding:7px 11px; cursor:pointer; }
+button:disabled { opacity:.4; cursor:default; }
+input[type=range] { flex:1 1 100%; accent-color:var(--accent); }
+#pic { width:100%; height:auto; display:block; background:#0e0e12; min-height:200px; }
+#clock { color:var(--accent); }
+details { color:var(--ink2); font-size:15px; margin-top:16px; line-height:1.5; }
+summary { cursor:pointer; color:var(--ink); }
+a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>The eye, watched without end</h1>
+<p class="sub">Every kick of the straightened eye, out to 600 J, watched with its twin, without end. The picture is the newest the running computation has stored.</p>
+<div class="row"><span id="clock">looking for pictures…</span><span id="status"></span></div>
+<div class="row"><input id="slider" type="range" min="1" max="1" value="1" disabled aria-label="watch clock"></div>
+<div class="row"><button id="prev" disabled>◀ 100 s</button><button id="next" disabled>100 s ▶</button><button id="newest" disabled>newest</button></div>
+<img id="pic" alt="The newest picture of the endless watch">
+<p class="row"><a id="raw" href="#">open this picture alone</a></p>
+<details>
+<summary>What the picture shows</summary>
+<p>Each pixel is one kick of the double pendulum: spin across, fold up, energy rising outwards to 600 J. A twin starts 0.0001 rad ahead in the upper angle. A kick is parted once pendulum and twin are 0.1 apart in angles and momenta together.</p>
+<p>The top panel colours each parted kick by its parting time on the frozen Fig. 13 scale v2, printed under the picture: yellow is earliest, then deep red, and after 2000 s an open dark-red tail. Black means not parted yet.</p>
+<p>Blue-grey kicks parted without chaos. Their twin gap grew in a straight line, the drift of two regular orbits turning at slightly different rates. The run times the gap at 0.001, 0.01 and 0.1 to tell the two apart.</p>
+<p>The lower panel marks only what parted after 2000 s.</p>
+<p>The clock is pendulum time. The computation advances about 0.2 s of it per second of real time on four processor cores. It keeps the full state of every kick, saved every 100 s, so it never starts again from zero.</p>
+</details>
+</main>
+<script>
+const BASE = '/r2/data/fig13/fractal-time/eye-live/v1/pics/', STEP = 100;
+const key = (i) => BASE + 't' + String(i * STEP).padStart(7, '0') + '.png';
+const $ = (id) => document.getElementById(id);
+let newest = 0, shown = 0, follow = true;
+async function has(i) {
+  try { const r = await fetch(key(i), { method: 'HEAD', cache: 'no-store' }); return r.ok; } catch (e) { return false; }
+}
+async function findNewest(from) {
+  // newest index i with a picture: grow the step until a gap, then halve it
+  let lo = from, hi = 0, step = 1;
+  if (lo > 0 && !(await has(lo))) lo = 0;
+  while (true) { const i = lo + step; if (await has(i)) { lo = i; step *= 2; } else { hi = i; break; } if (step > 1 << 20) break; }
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (await has(mid)) lo = mid; else hi = mid; }
+  return lo;
+}
+function show(i) {
+  if (i < 1 || i > newest) return;
+  shown = i; $('pic').src = key(i); $('raw').href = key(i);
+  $('clock').textContent = 'watch clock ' + (i * STEP).toLocaleString('en-GB') + ' s' + (i === newest ? ' (newest)' : '');
+  $('slider').value = i; $('prev').disabled = i <= 1; $('next').disabled = i >= newest;
+}
+async function poll() {
+  const n = await findNewest(newest);
+  if (n > newest) { newest = n; $('slider').max = n; for (const b of ['slider', 'newest']) $(b).disabled = false; if (follow) show(n); }
+  $('status').textContent = newest ? 'pictures up to ' + (newest * STEP).toLocaleString('en-GB') + ' s; checked ' + new Date().toLocaleTimeString('en-GB') : 'no picture stored yet; checked ' + new Date().toLocaleTimeString('en-GB');
+  if (newest && shown) $('next').disabled = shown >= newest;
+}
+$('slider').addEventListener('input', (e) => { follow = +e.target.value === newest; show(+e.target.value); });
+$('prev').addEventListener('click', () => { follow = false; show(shown - 1); });
+$('next').addEventListener('click', () => { show(shown + 1); follow = shown === newest; });
+$('newest').addEventListener('click', () => { follow = true; show(newest); });
+poll(); setInterval(poll, 60000);
+</script>
+</body>
+</html>
