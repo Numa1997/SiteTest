@@ -445,6 +445,22 @@ Film C, *A swing you can't predict* (9:04, 50 scenes, five parts, 1080 × 1920; 
   a factor 1.13 from a computed one; on a tie the sharper line map wins. Grid maps are drawn enlarged twice; the read-back draws the stored PNG
   the same way and finds all 518 400 pixels identical. Measured (390 px, emulated phone, both bars moving off the lines, 48 steps in 3 s):
   0 frames over 50 ms, median 13 ms from a move to its map.
+- 8 December 2026, afternoon (Numa on his phone: still laggy, can look much better; and: no orange, a new colour scale). Measured cause, with
+  6× processor slowdown, 1.6 Mbit/s and a real finger drag: the page's own 2-D canvas work (74 stalls over 50 ms in one drag, even with every
+  picture cached) and pictures that jumped between computed shapes and between sharp and soft copies. The station now draws with WebGL:
+  the maps are textures sampled NEAREST; while a bar moves, the chosen shape lies in one grid cell and the picture is a dissolve of the
+  cell's four computed maps (each map pixel shows ONE of the four, chosen by a fixed noise pattern against the bilinear weights; no colour
+  mixed or invented). On release the bars glide (0.26 s) to the nearest computed shape and the picture is its stored map;
+  `window.__check()` renders it at its own size and finds every pixel equal to the stored PNG. Stalls over 50 ms in the same drag: 28 warm,
+  39 cold (before 74 warm). Loading: grid copies first, nearest first, then grid PNGs, then line copies; line PNGs only near the shape.
+- Colour scale yr (Numa, 8 December 2026): `tools/fig13/watch_scale.py` keeps the old scale and adds `colour_yr`: black = not parted;
+  s = ln(t/0.3 s)/ln(10 000 s/0.3 s) clamped to 0..1; sRGB linear between s = 0 #ffe94a, 0.15 #ff6b5e (1.4 s), 0.40 #e00f1a (19 s), 1 #6a0010 (stops fixed by Numa: one ramp black, dark red, red, light red, yellow). A 31.9 s watch
+  ends at s = 0.448. `tools/fig13/shape_yr.py` repaints all 477 maps from the stored t* arrays (grid: R2 `kaggle/grid17/`; lines: read
+  back from R2 by `act.py` mode `raw`), reads every PNG back (identical), checks the parted share against the old `frames.json`, and makes
+  the small copies (worst mean colour error 3.1 of 255). R2 `.../runs/sweeps-yr/<set>/` and `.../runs/sweeps-yr-previews/<set>/`
+  (indexes `notes/fig13/runs/r2/sweeps-yr.json`, `sweeps-yr-previews.json`); the station reads only these. Under the map: the bar of
+  scale yr from 0.3 s to 31.9 s with real times, a black square "not parted in 31.9 s", and below the station the rule in words.
+  At equal rods the bulk of parted kicks (10–90 % between 2.7 and 15.5 s) lands at s = 0.21–0.38, from light red #f7544d to red #e31720.
 - The maps landed on 8 December 2026 (Kaggle `numakoudsie/fig-13-curve-b`; R2 `data/fig13/fractal-time/runs/kaggle/canti48/` and
   `data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/`). Section 53 now gives the reading and Figure 53.1 (`fig-curveb.svg`, slot
   `@FIG_CURVEB@` in `build_page.py`): the share parted within 31.9 s falls at every step, 29.0 % at s = 1/4, 20.4 % at s = 0.97, 9.9 % at s = 4.

@@ -38,3 +38,26 @@ def colour(t, watch_s):
     t = np.asarray(t, float); u = pos(t) * 255; i = np.clip(np.floor(u).astype(int), 0, 254); f = (u - i)[..., None]
     rgb = (1 - f) * LUT[i] + f * LUT[i + 1]
     rgb[(t < 0) | (t > watch_s * (1 + 1e-9))] = 0; return rgb
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Scale "yr" (Numa, 8 December 2026: "no orange"; stops fixed by Numa the same afternoon as one continuous ramp
+# black, dark red, red, light red, yellow; relayed by the coordinator, the same in every Fig. 13 thread).
+# For ALL Fig. 13 parting-time pictures from 8 December 2026 on. The scale above stays unchanged: earlier maps and films were painted with it.
+#   never parted within the watch: pure black #000000;
+#   parted: position s = ln(t / 0.3 s) / ln(10000 s / 0.3 s), clamped to 0..1 (domain fixed at 0.3 s .. 10 000 s, whatever the watch);
+#   colour interpolated linearly in sRGB (0..255) between the stops  s = 0 (0.3 s) yellow #ffe94a,  s = 0.15 (1.43 s) light red #ff6b5e,
+#   s = 0.40 (19.2 s) red #e00f1a,  s = 1 (10 000 s) dark red #6a0010.  Earliest partings yellow, latest dark red, never parted black.
+# A watch of 100 units = 31.94 s ends at s = 0.448. Change a stop only together with the other threads (coordinator).
+YR_T_LO, YR_T_HI = 0.3, 10000.0
+YR_STOPS = [(0.0, (0xff, 0xe9, 0x4a)), (0.15, (0xff, 0x6b, 0x5e)), (0.40, (0xe0, 0x0f, 0x1a)), (1.0, (0x6a, 0x00, 0x10))]
+def yr_pos(t):
+    """position s on scale yr of parting times t (s): ln(t/0.3)/ln(10000/0.3), clamped to 0..1"""
+    t = np.asarray(t, float); return np.clip(np.log(np.clip(t, 1e-12, None) / YR_T_LO) / math.log(YR_T_HI / YR_T_LO), 0, 1)
+def yr_of_pos(s):
+    """sRGB 0..255 (float) at positions s, linear between the stops"""
+    s = np.asarray(s, float); xs = np.array([a for a, _ in YR_STOPS]); C = np.array([c for _, c in YR_STOPS], float)
+    return np.stack([np.interp(s, xs, C[:, k]) for k in range(3)], -1)
+def colour_yr(t, watch_s):
+    """sRGB 0..255 (float) of each t* (s) on scale yr; black where t < 0 (not parted) or t > watch_s"""
+    t = np.asarray(t, float); rgb = yr_of_pos(yr_pos(t)); rgb[(t < 0) | (t > watch_s * (1 + 1e-9))] = 0; return rgb
+YR_LUT = np.round(yr_of_pos(np.linspace(0, 1, 256))).astype(np.uint8)   # 256 steps along s, for colour bars and viewers

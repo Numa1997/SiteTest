@@ -7,64 +7,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Change the pendulum's shape</title>
 <!-- Fig. 13, task C: the kick map as the lower rod changes its mass ratio mu = m2/m1 and its length ratio lam = l2/l1.
-     Two independent bars, mu and lam (and a small (mu, lam) plane that can be dragged to move both at once), choose any shape from
-     1/4 to 4 in each. The page shows the STORED kick map nearest to that shape (distance measured in log mu, log lam) and says how far
-     the shape shown is from the shape asked for. Nothing between stored maps is computed or blended into a new map.
-     Stored maps: four curves of 48 computed shapes each, painted on the fixed warm scale (Kaggle sweeps lam48: mu = 1; mu48: lam = 1;
-     cdiag48: mu = lam; canti48: mu lam = 1). In the (mu, lam) plane they are four straight lines through (1, 1) in log axes, so a
-     shape away from them is shown by its nearest stored neighbour: up to a factor 1.7 off in mu or lam (worst case, between two lines
-     at the edge of the range). The plane picture shows every stored shape as a dot.
-     Smoothness (8 December 2026): the 192 stored PNGs are 40.5 MB, about 32 s on a 10 Mbit/s phone line, so a first drag used to outrun
-     them (measured: 5 of 48 maps seen in a 3 s sweep). Each map now also has a small copy (WebP 640 x 360, quality 80, 3.3 MB for all
-     192, tools/fig13/shape_previews.py, R2 sweeps-curves-previews/, index notes/fig13/runs/r2/sweeps-curves-previews.json). The page
-     fetches all small copies first, nearest shapes first, then the PNGs; while a bar moves it shows the small copy, and when the bar rests
-     the stored PNG replaces it. A new picture is drawn once into one of two stacked canvases, which fades in over the other in 0.14 s
-     (a CSS opacity transition). After the fade the top canvas holds exactly the stored PNG (window.__check() reads the pixels back).
-     Phone: the two bars sit directly under the map, so thumb and map are on screen together at 390 px.
-     Data: curves/<sweep>/frames.json + kick_KK.png (R2 indexes notes/fig13/runs/r2/sweeps-curves*.json); ?data=<folder>/ reads every
-     curve from <folder><curve>/ and the colour table from <folder>lut.json instead (local tests). ?embed=1: no title; the parent page is
-     told this page's height. Every map was watched 100 units = 31.9 s only: black = not parted within 31.9 s; the colours stop at orange. -->
+     Two bars, mu and lam (1/4 to 4, log scale), and a small (mu, lam) square that moves both at once.
+     Stored maps (all computed on Kaggle; painted 8 December 2026 on scale yr of tools/fig13/watch_scale.py by tools/fig13/shape_yr.py from the stored t*, one start per pixel, no smoothing; R2 sweeps-yr/, index notes/fig13/runs/r2/sweeps-yr.json):
+       the 17 x 17 grid mu = 2^(i/4-2), lam = 2^(j/4-2) (285 of 289 shapes, 480 x 270; R2 sweeps-yr/grid17/) and four lines of
+       48 shapes (960 x 540; R2 sweeps-yr/{lam48,mu48,cdiag48,canti48}/); small copies in sweeps-yr-previews/<set>/.
+     Drawing (rebuilt 8 December 2026 after Numa found the slider laggy on his phone; measured cause: the page's own 2-D canvas work, 74
+     stalls over 50 ms in one drag at 6x CPU, and pictures that jumped 17 times per bar between sharp and soft copies):
+       * one WebGL canvas, the maps as textures sampled NEAREST, so every screen pixel shows a stored map pixel;
+       * while a bar moves, the asked shape lies in one cell of the grid; the picture is a DISSOLVE of the cell's four computed maps:
+         each map pixel (480 x 270 cells) shows the colour of ONE of the four maps, chosen by a fixed noise threshold against the
+         bilinear weights of the four corners. No colour is mixed or invented: every pixel is a stored value of one neighbour;
+       * when the finger lifts, the bars glide (0.26 s) to the nearest computed shape (grid or line) and the picture becomes that stored
+         map, pixel for pixel (window.__check() renders it at its own size and compares every pixel with the stored PNG);
+       * Play walks one of the four lines continuously, dissolving between consecutive computed shapes on it.
+     Loading: the small copies of the grid first (WebP 320 x 180, 1.7 MB), nearest first, then the grid PNGs (16 MB), then the line
+     copies; a line PNG only near the reader's shape. The side pictures are redrawn at most once per display frame, the words at most
+     four times a second, in boxes of fixed height (nothing below them moves).
+     ?data=<folder>/ reads every set from <folder><set>/, small copies from <folder>prev/<set>/ (the colour bar is drawn from the scale's formula, no table)
+     (local tests). ?embed=1: no title; the parent page is told this page's height. Every map was watched 100 units = 31.9 s only. -->
 <style>
 @font-face { font-family: 'Instrument Serif'; src: url(../../fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
 @font-face { font-family: 'IBM Plex Sans'; src: url(../../fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
 @font-face { font-family: 'IBM Plex Mono'; src: url(../../fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
-:root { --bg:#1b1718; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; --line:rgba(245,241,234,.25); }
-html, body { margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow-x:hidden; }
+:root { --bg:#1b1718; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; --line:rgba(245,241,234,.22); --track:rgba(245,241,234,.16); }
+html, body { margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow-x:hidden; -webkit-tap-highlight-color:transparent; }
 main { max-width:1200px; margin:0 auto; padding:18px 20px 30px; }
 h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:42px; margin:0; line-height:1.05; }
-.sub { color:var(--ink2); font-size:17px; margin:8px 0 14px; max-width:900px; }
-.row { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--ink2); }
-button { font-family:'IBM Plex Mono',monospace; font-size:14px; background:transparent; color:var(--ink); border:1px solid var(--line); padding:7px 11px; cursor:pointer; }
+.sub { color:var(--ink2); font-size:17px; margin:8px 0 14px; max-width:900px; line-height:1.4; }
+#stage { display:grid; grid-template-columns: minmax(0, 1fr) 300px; gap:18px; align-items:start; }
+#mapcol { min-width:0; }
+#maps { position:relative; width:100%; aspect-ratio:16 / 9; background:#000; overflow:hidden; }
+#map { position:absolute; inset:0; width:100%; height:100%; display:block; image-rendering:pixelated; }
+#legend { display:grid; grid-template-columns: minmax(0, 1fr) auto; gap:12px; align-items:start; margin-top:8px; }
+#bar { width:100%; height:12px; display:block; }
+.lt { position:relative; height:16px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink2); }
+.lt span { position:absolute; transform:translateX(-50%); top:2px; white-space:nowrap; }
+.lt span::before { content:''; position:absolute; left:50%; top:-5px; width:1px; height:4px; background:var(--muted); }
+.lt span.first { transform:none; } .lt span.first::before { left:0; } .lt span.last { transform:translateX(-100%); } .lt span.last::before { left:100%; }
+.never { display:flex; gap:7px; align-items:start; font-family:'IBM Plex Mono',monospace; font-size:12px; line-height:1.3; color:var(--ink2); }
+.never i { width:12px; height:12px; background:#000; outline:1px solid var(--line); flex:none; }
+.rule { max-width:900px; font-size:14px; line-height:1.55; color:var(--ink2); margin:16px 0 0; }
+.rule b { font-weight:400; color:var(--ink); }
+.cap { font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+/* the bars: drawn by the page, so the whole track takes a finger, not only the thumb; marks at the 17 computed values */
+.knob { margin-top:12px; }
+.knob .lab { display:flex; justify-content:space-between; align-items:baseline; font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--ink2); }
+.knob .lab b { color:var(--accent); font-weight:400; font-size:18px; font-variant-numeric:tabular-nums; }
+.sl { position:relative; height:44px; touch-action:pan-y; cursor:pointer; outline:none; margin:0 12px; }
+.sl .tr { position:absolute; left:0; right:0; top:21px; height:2px; background:var(--track); }
+.sl .fill { position:absolute; left:0; top:21px; height:2px; background:var(--accent); }
+.sl .mk { position:absolute; top:17px; width:1px; height:10px; background:rgba(245,241,234,.35); }
+.sl .mk.big { height:14px; top:15px; background:rgba(245,241,234,.6); }
+.sl .th { position:absolute; top:10px; width:24px; height:24px; margin-left:-12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 6px rgba(255,176,122,.16); }
+.sl:focus-visible .th { box-shadow:0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
+.sl.drag .th { box-shadow:0 0 0 10px rgba(255,176,122,.22); }
+.ticks { position:relative; height:16px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin:0 12px; }
+.ticks span { position:absolute; transform:translateX(-50%); }
+#walk { display:flex; gap:8px; align-items:center; margin-top:14px; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink2); overflow-x:auto; scrollbar-width:none; }
+#walk::-webkit-scrollbar { display:none; }
+#walk span { white-space:nowrap; }
+button { font-family:'IBM Plex Mono',monospace; font-size:13px; background:transparent; color:var(--ink); border:1px solid var(--line); padding:8px 11px; cursor:pointer; white-space:nowrap; flex:none; }
 button.on { border-color:var(--accent); color:var(--accent); }
 button:disabled { opacity:.4; cursor:default; }
-#stage { display:grid; grid-template-columns: minmax(0, 1fr) 300px; gap:16px; align-items:start; }
-#mapcol { min-width:0; }
-#maps { position:relative; width:100%; aspect-ratio:16 / 9; background:#000; }
-.map { position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .14s linear; }
-.map.top { z-index:2; } .map.under { z-index:1; opacity:1; transition:none; }
-#bar { width:100%; height:12px; display:block; margin-top:6px; }
-.cap { font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--muted); margin-top:4px; }
-.knob { margin-top:10px; }
-.knob .lab { display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:15px; color:var(--ink2); }
-.knob .lab b { color:var(--accent); font-weight:400; }
-.knob input { width:100%; margin:4px 0 0; accent-color:#ffb07a; height:34px; touch-action:pan-y; }
-.ticks { position:relative; height:18px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin:0 11px; }
-.ticks span { position:absolute; transform:translateX(-50%); }
+button:active { opacity:.72; }
 #side { display:flex; flex-direction:column; gap:12px; }
 .box { border:1px solid var(--line); padding:10px; }
 #plane { width:100%; height:auto; display:block; touch-action:none; cursor:crosshair; }
 #pen { width:100%; height:auto; display:block; }
-#read { font-family:'IBM Plex Mono',monospace; font-size:14px; line-height:1.55; color:var(--ink2); white-space:pre-wrap; }
-#load { font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--muted); }
-#walk { margin-top:12px; }
-#note { font-size:14px; color:var(--muted); margin-top:14px; max-width:900px; line-height:1.5; }
+#read { font-family:'IBM Plex Mono',monospace; font-size:13.5px; line-height:1.55; color:var(--ink2); white-space:pre; overflow:hidden; height:calc(5 * 1.55em); }
+#load { font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--muted); height:1.5em; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#note { font-size:14px; color:var(--muted); margin-top:16px; max-width:900px; line-height:1.55; }
 #note summary { cursor:pointer; color:var(--ink2); }
 @media (max-width: 760px) {
-  h1 { font-size:32px; } main { padding:12px 12px 24px; }
-  #stage { grid-template-columns: 1fr; gap:10px; }
+  h1 { font-size:32px; } main { padding:12px 12px 24px; } .sub { font-size:16px; }
+  #maps { margin:0 -12px; width:auto; }                     /* the map runs edge to edge on a phone */
+  #stage { grid-template-columns: 1fr; gap:12px; }
   #side { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
   #side .wide { grid-column: 1 / -1; }
-  #pen { max-height:260px; object-fit:contain; }
+  #read { font-size:12.5px; }
+  #walk { flex-wrap:wrap; overflow:visible; } #walk span { flex-basis:100%; }
+  .lt span.opt { display:none; }
 }
 html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6px; }
 </style>
@@ -75,202 +97,297 @@ html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6
   <div class="sub">Move the two bars, one for the lower rod’s mass and one for its length, or drag the point in the small square to move both at once. The map of how soon twin pendulums part changes with the shape.</div>
   <div id="stage">
     <div id="mapcol">
-      <div id="maps"><canvas class="map" width="960" height="540" aria-label="kick map of the shape shown"></canvas><canvas class="map" width="960" height="540" aria-hidden="true"></canvas></div>
-      <canvas id="bar" width="900" height="12"></canvas>
-      <div class="cap">colour: parting time 0.3 s (dark red) … 31.9 s (orange) · black: not parted within 31.9 s · across: spin X, up: fold Y</div>
-      <div class="knob"><div class="lab"><label for="mu">mass ratio μ = m₂/m₁</label><b id="muv"></b></div>
-        <input type="range" id="mu" min="-2" max="2" step="0.005" value="0"><div class="ticks" id="mut"></div></div>
-      <div class="knob"><div class="lab"><label for="lam">length ratio λ = l₂/l₁</label><b id="lamv"></b></div>
-        <input type="range" id="lam" min="-2" max="2" step="0.005" value="0"><div class="ticks" id="lamt"></div></div>
-      <div class="row" id="walk"><span>walk a curve</span>
+      <div id="maps"><canvas id="map" width="960" height="540" aria-label="kick map of the shape shown"></canvas></div>
+      <div id="legend"><div><canvas id="bar" width="900" height="12" aria-hidden="true"></canvas><div class="lt" id="barT"></div></div>
+        <div class="never"><i></i><span>not parted<br>in 31.9 s</span></div></div>
+      <div class="knob"><div class="lab"><span id="mul">mass ratio μ = m₂/m₁</span><b id="muv"></b></div>
+        <div class="sl" id="mu" role="slider" tabindex="0" aria-labelledby="mul" aria-valuemin="0.25" aria-valuemax="4"><div class="tr"></div><div class="fill"></div><div class="th"></div></div>
+        <div class="ticks" id="mut"></div></div>
+      <div class="knob"><div class="lab"><span id="laml">length ratio λ = l₂/l₁</span><b id="lamv"></b></div>
+        <div class="sl" id="lam" role="slider" tabindex="0" aria-labelledby="laml" aria-valuemin="0.25" aria-valuemax="4"><div class="tr"></div><div class="fill"></div><div class="th"></div></div>
+        <div class="ticks" id="lamt"></div></div>
+      <div id="walk"><span>walk a line</span>
         <button data-c="lam48">length only</button><button data-c="mu48">mass only</button><button data-c="cdiag48">both together</button><button data-c="canti48">short heavy → long light</button>
         <button id="play">▶ Play</button></div>
     </div>
     <div id="side">
-      <div class="box"><canvas id="plane" width="300" height="300" aria-label="the (μ, λ) plane: dots are the computed shapes"></canvas>
-        <div class="cap"><span id="dots">dots: the computed shapes</span> · ring: your shape · filled: the map shown</div></div>
-      <div class="box"><canvas id="pen" width="300" height="420"></canvas></div>
+      <div class="box"><canvas id="plane" width="300" height="300" aria-label="the (μ, λ) square: dots are the computed shapes"></canvas>
+        <div class="cap" id="dots">dots: the computed shapes</div></div>
+      <div class="box"><canvas id="pen" width="300" height="300"></canvas></div>
       <div class="box wide"><div id="read"></div><div id="load"></div></div>
     </div>
   </div>
+  <p class="rule"><b>How to read the colours.</b> Each pixel is one kick: across, the spin X; up, the fold Y. Its colour says how soon
+    the twins part, on a logarithmic bar: the place is s = ln(t ÷ 0.3 s) ÷ ln(10 000 s ÷ 0.3 s), running from yellow at 0.3 s (s = 0) through light red at 1.4 s (s = 0.15)
+    and red at 19 s (s = 0.40) to dark red at 10 000 s (s = 1). These maps were watched 31.9 s, where s = 0.448, so the bar above stops just past red.
+    Black: the twins did not part within 31.9 s.</p>
   <details id="note"><summary>What the picture is, and what it is not</summary>
-    <p>The bars choose any shape from μ = 1/4 to 4 and λ = 1/4 to 4. First, 192 shapes were computed: 48 along each of four lines in the
-    small square (λ alone, μ alone, both equal, and μλ = 1). The map shown is always the stored map of the computed shape nearest to the
-    one you chose; the readout gives both shapes and how far apart they are. With the four lines alone, away from them that gap reaches a factor of about
-    1.7 in μ or λ, so there the map belongs to a neighbouring shape, not to yours.<span id="gridnote"></span> While a bar moves, the page shows a small copy of each stored map (640 × 360
-    pixels for the lines, 320 × 180 for the grid, compressed; its colours differ from the stored map's by 2.4 of 255 on average at most, 3.1 for the grid), so that the pictures keep up with a
-    finger on a phone; when the bar rests, the stored map itself replaces it. When the picture changes, the old one fades into the new
-    one over 0.14 s; that fade is a passage between two stored maps, not a computed map, and when it ends the picture is the stored map
-    pixel for pixel. Every map was watched 31.9 s, so its black means “not parted within 31.9 s”, nothing more. Each kick is drawn on
-    its spin and fold axes, on which its energy is X² + Y²; the window grows with the shape so that it always reaches four times the
-    energy needed to turn both rods over the top.</p></details>
+    <p>The bars choose any shape from μ = 1/4 to 4 and λ = 1/4 to 4. Not every shape was computed. The computed ones are a grid of
+    17 × 17 shapes, μ and λ in steps of a factor 2^(1/4) ≈ 1.19 (285 of the 289; the run stopped at its time limit before four shapes
+    at μ = 4), and four lines of 48 shapes each through μ = λ = 1 (λ alone, μ alone, both equal, and μλ = 1). The marks on the bars and
+    the dots in the small square are the computed values.</p>
+    <p>While you move a bar, your shape lies between four computed shapes of the grid. The picture is then a dissolve of their four maps:
+    every pixel shows the colour that one of the four maps has there, the nearer the map the more of its pixels, chosen by a fixed
+    pattern. No colour is mixed or invented, but a dissolve is not a computed map: it shows the passage from one computed map to the
+    next. When you let go, the bars move to the nearest computed shape and the picture is that shape’s stored map, pixel for pixel.</p>
+    <p>The first pictures to arrive are small copies of the grid maps (320 × 180 pixels, compressed; their colours differ from the stored
+    maps by at most 3.1 of 255 on average); each is replaced by the stored map as soon as that has arrived. The grid maps have 480 × 270
+    pixels, the line maps 960 × 540. Every map was watched 31.9 s, so its black means “not parted within 31.9 s”, nothing more. Each kick
+    is drawn on its spin and fold axes, on which its energy is X² + Y²; the window grows with the shape so that it always reaches four
+    times the energy needed to turn both rods over the top.</p></details>
 </main>
 <script>
 'use strict';
 const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id), R2 = '/r2/data/fig13/fractal-time/runs/';
-// where each curve's frames live (R2, one copy each; indexes notes/fig13/runs/r2/sweeps-curves*.json); ?data= overrides for a local test
-const CURVES = { lam48: R2 + 'sweeps-curves/lam48/', mu48: R2 + 'sweeps-curves/mu48/', cdiag48: R2 + 'sweeps-curves-cdiag48/cdiag48/', canti48: R2 + 'sweeps-curves-canti48/canti48/',
-                 grid17: R2 + 'sweeps-grid17/grid17/' };   // the 17 x 17 grid over the whole plane (Kaggle numakoudsie/fig-13-shape-grid; 480 x 270 maps)
-const LUT = Q.get('data') ? Q.get('data') + 'lut.json' : R2 + 'sweeps-curves/lut.json';
-const base = c => Q.get('data') ? Q.get('data') + c + '/' : CURVES[c];
-const prev = c => Q.get('data') ? Q.get('data') + 'prev/' + c + '/' : R2 + (c === 'grid17' ? 'sweeps-grid17-previews/' : 'sweeps-curves-previews/') + c + '/';   // the small moving pictures (tools/fig13/shape_previews.py)
-const NAMES = { lam48: 'length only', mu48: 'mass only', cdiag48: 'both together', canti48: 'short heavy → long light', grid17: '17 × 17 grid' };
-const FADE = Q.has('fade') ? Number(Q.get('fade')) : 140, DECODE_AHEAD = 12, KEEP = 40, PARALLEL = 6;
+// where each set of stored maps lives (R2, one copy each; indexes notes/fig13/runs/r2/sweeps-*.json); ?data= overrides for a local test
+// all maps painted on scale yr (8 December 2026) by tools/fig13/shape_yr.py: R2 sweeps-yr/<set>/, small copies sweeps-yr-previews/<set>/
+const SETS = ['grid17', 'lam48', 'mu48', 'cdiag48', 'canti48'];
+const base = c => (Q.get('data') || R2 + 'sweeps-yr/') + c + '/';
+const prev = c => (Q.get('data') ? Q.get('data') + 'prev/' : R2 + 'sweeps-yr-previews/') + c + '/';
+const NAMES = { lam48: 'length only', mu48: 'mass only', cdiag48: 'both together', canti48: 'short heavy → long light' };
+const PARALLEL = 4, GLIDE = 260, IDLE = 700;
 if (Q.get('embed') === '1') document.documentElement.classList.add('embed');
 
-const SH = [];                 // every stored shape: { c, i, mu, lam, u, v, f, L: { p: preview layer, f: stored PNG layer } }
-let U = 0, V = 0, lastInput = -1e9;   // the asked shape: u = log2 mu, v = log2 lam
-let target = null, shown = null, shownLayer = null, fadeStart = -1e9, fading = false, dirty = true;
-const layer = url => ({ url, blob: null, bmp: null, decoding: null, req: false });
-
 // ---------- data -----------------------------------------------------------------------------------------------------------------
-async function loadCurve(c) {
+const SH = [], GRID = [];      // every stored shape { c, i, u, v, mu, lam, f, L: { p: small copy, f: stored PNG } }; GRID[i][j] -> shape
+for (let i = 0; i < 17; i++) GRID.push(new Array(17).fill(null));
+const layer = url => ({ url, blob: null, bmp: null, decoding: null, req: false, tex: null });
+async function loadSet(c) {
     try { const r = await fetch(base(c) + 'frames.json'); if (!r.ok) throw 0; const d = await r.json();
-          d.frames.forEach((f, i) => SH.push({ c, i, mu: f.mu, lam: f.lam, u: Math.log2(f.mu), v: Math.log2(f.lam), f,
-              L: { p: layer(prev(c) + f.file.replace('.png', '.webp')), f: layer(base(c) + f.file) } }));
+          d.frames.forEach((f, i) => { const s = { c, i, mu: f.mu, lam: f.lam, u: Math.log2(f.mu), v: Math.log2(f.lam), f,
+              L: { p: layer(prev(c) + f.file.replace('.png', '.webp')), f: layer(base(c) + f.file) } };
+              SH.push(s); if (c === 'grid17') GRID[f.ij[0]][f.ij[1]] = s; });
           return true; } catch (e) { return false; }
 }
 const d2 = (s, u, v) => (s.u - u) ** 2 + (s.v - v) ** 2;
-const has = s => s.L.p.blob || s.L.f.blob;
-function nearest(u, v, needBlob) {
-    let best = null, bd = Infinity;
-    for (const s of SH) { if (needBlob && !has(s)) continue; const d = d2(s, u, v);
-        if (d < bd - 1e-9 || (d < bd + 1e-9 && best && best.c === 'grid17' && s.c !== 'grid17')) { bd = Math.min(d, bd); best = s; } }   // a tie goes to the sharper line map (960 x 540)
-    return best;
+const ready = s => s.L.f.bmp || s.L.p.bmp;                       // a picture of it can be drawn now
+const has = s => s.L.f.blob || s.L.p.blob;
+function nearest(u, v, test) { let b = null, bd = Infinity; for (const s of SH) { if (test && !test(s)) continue; const d = d2(s, u, v);
+    if (d < bd - 1e-9 || (d < bd + 1e-9 && b && b.c === 'grid17' && s.c !== 'grid17')) { bd = Math.min(d, bd); b = s; } } return b; }   // a tie goes to the sharper line map
+
+// what to fetch next: grid copies, grid PNGs, line copies (nearest first), and a line PNG only near the reader's shape
+let fetching = 0; const got = { gp: 0, gf: 0, lp: 0, lf: 0 };
+function nextFetch() {
+    const near = (k, test) => { let b = null, bd = Infinity; for (const s of SH) { const l = s.L[k]; if (l.blob || l.req || (l.failed > 2) || !test(s)) continue;
+                                const d = d2(s, U, V); if (d < bd) { bd = d; b = s; } } return b && { s: b, k, d: bd }; };
+    return near('p', s => s.c === 'grid17') || near('f', s => s.c === 'grid17') || near('p', s => s.c !== 'grid17')
+        || (n => n && n.d < 0.09 ? n : null)(near('f', s => s.c !== 'grid17'));
 }
-let fetching = 0, fetched = { p: 0, f: 0 };
-function pump() {                                       // every preview first (3.3 MB), then every stored PNG (40.5 MB); nearest first
+function pump() {
     while (fetching < PARALLEL) {
-        let best = null, bd = Infinity, which = null;
-        for (const k of ['p', 'f']) { for (const s of SH) if (!s.L[k].blob && !s.L[k].req) { const d = d2(s, U, V); if (d < bd) { bd = d; best = s; } }
-                                      if (best) { which = k; break; } }
-        if (!best) return;
-        const l = best.L[which]; l.req = true; fetching++;
+        const n = nextFetch(); if (!n) return; const l = n.s.L[n.k]; l.req = true; fetching++;
         fetch(l.url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
-            .then(b => { l.blob = b; fetched[which]++; })
+            .then(b => { l.blob = b; got[(n.s.c === 'grid17' ? 'g' : 'l') + n.k]++; want(); })
             .catch(e => { console.error('picture', l.url, e); l.req = false; l.failed = (l.failed || 0) + 1; })
-            .finally(() => { fetching--; showLoad(); retarget(); if (!(l.failed > 2)) pump(); });
+            .finally(() => { fetching--; showLoad(); pump(); });
     }
 }
-function decode(l) {                                    // bitmap from the stored bytes, off the main thread
-    if (l.bmp || l.decoding || !l.blob) return l.decoding;
-    l.decoding = createImageBitmap(l.blob).then(b => { l.bmp = b; l.decoding = null; dirty = true; return b; })
-        .catch(e => { console.error('decode', l.url, e); l.decoding = null; });
-    return l.decoding;
+// bitmaps: decoded off the main thread, kept only near the reader's shape
+function decode(l) {
+    if (l.bmp || l.decoding || !l.blob) return;
+    l.decoding = createImageBitmap(l.blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+        .then(b => { l.bmp = b; l.decoding = null; dirty = true; }).catch(e => { console.error('decode', l.url, e); l.decoding = null; });
 }
-const moving = () => performance.now() - lastInput < 180;
-function decodeAround() {                               // previews for the next few shapes; at rest, the PNG of the target and its neighbours
-    const order = SH.filter(has).sort((a, b) => d2(a, U, V) - d2(b, U, V));
-    order.slice(0, DECODE_AHEAD).forEach(s => decode(s.L.p));
-    if (!moving()) { if (target) decode(target.L.f); order.slice(0, 3).forEach(s => decode(s.L.f)); }   // PNGs only at rest: no big decode mid-drag
-    for (const k of ['p', 'f']) {
-        const held = SH.filter(s => s.L[k].bmp && s !== shown && s !== target).sort((a, b) => d2(a, U, V) - d2(b, U, V));
-        held.slice(k === 'p' ? KEEP : 8).forEach(s => { s.L[k].bmp.close(); s.L[k].bmp = null; });
-    }
+function want() {                                              // decode what the next frames may need; let go of the rest
+    const near = SH.filter(has).sort((a, b) => d2(a, U, V) - d2(b, U, V)).slice(0, 14);
+    for (const s of near) decode(s.L.f.blob ? s.L.f : s.L.p);
+    for (const s of set) decode(s.s.L.f.blob ? s.s.L.f : s.s.L.p);
+    if (playLine) for (const s of SH) if (s.c === playLine && Math.abs(s.i - playK) < 4) decode(s.L.f.blob ? s.L.f : s.L.p);
+    const keep = new Set([...near, ...set.map(x => x.s)]);
+    for (const s of SH) for (const k of ['p', 'f']) { const l = s.L[k];
+        if ((l.bmp || l.tex) && !keep.has(s) && !(playLine && s.c === playLine && Math.abs(s.i - playK) < 4)) {
+            const far = d2(s, U, V) > 0.12; if (far || k === 'p' && s.L.f.bmp) { if (l.bmp) { l.bmp.close(); l.bmp = null; } if (l.tex) { gl && gl.deleteTexture(l.tex); l.tex = null; } } } }
 }
 
-// ---------- choosing and drawing ---------------------------------------------------------------------------------------------------
-function retarget() {
-    const t = nearest(U, V, true); if (!t) return;
-    if (t !== target) target = t;
-    decodeAround(); dirty = true;
+// ---------- the reader's shape and the set of maps that make the picture -------------------------------------------------------
+let U = 0, V = 0;                // asked shape, u = log2 mu, v = log2 lam
+let set = [];                    // [{ s, w }]: the maps of the picture and their weights (sum 1)
+let resting = false, settled = null, glide = null, dirty = true, lastMove = -1e9;
+function gridSet(u, v) {                                         // the four computed grid shapes around (u, v), bilinear weights
+    const fi = Math.max(0, Math.min(16, (u + 2) * 4)), fj = Math.max(0, Math.min(16, (v + 2) * 4));
+    const i0 = Math.min(15, Math.floor(fi)), j0 = Math.min(15, Math.floor(fj)), a = fi - i0, b = fj - j0, out = [];
+    for (const [di, dj, w] of [[0, 0, (1 - a) * (1 - b)], [1, 0, a * (1 - b)], [0, 1, (1 - a) * b], [1, 1, a * b]]) {
+        const s = GRID[i0 + di][j0 + dj]; if (s && w > 1e-6) out.push({ s, w }); }
+    return out;
 }
-let restTimer = null, topI = 0;
-// Two stacked canvases: a new stored picture is drawn ONCE into the lower one, which then becomes the top one and fades in over the
-// old (a CSS opacity transition, run by the compositor, so a drag costs one picture draw per change, not one per display frame).
-const C = [...document.querySelectorAll('.map')], X = C.map(c => c.getContext('2d'));
+function drawable(list) {                                        // keep the maps that can be drawn now; weights sum to 1
+    const ok = list.filter(x => ready(x.s)), W = ok.reduce((t, x) => t + x.w, 0);
+    if (ok.length && W > 0) return ok.map(x => ({ s: x.s, w: x.w / W }));
+    const n = nearest(U, V, ready); return n ? [{ s: n, w: 1 }] : [];
+}
+function compose() {                                             // the picture for the present state
+    let list;
+    if (playLine) { const k = Math.floor(playK), f = playK - k, a = SH.find(s => s.c === playLine && s.i === k), b = SH.find(s => s.c === playLine && s.i === Math.min(47, k + 1));
+                    list = [{ s: a, w: 1 - f }, { s: b, w: f }].filter(x => x.s && x.w > 1e-6); }
+    else if (glide) { const t = glide.t, g = gridSet(U, V).map(x => ({ s: x.s, w: x.w * (1 - t) })); list = glide.to.c === 'grid17' ? g : [...g, { s: glide.to, w: t }];
+                      if (glide.to.c === 'grid17') { list = list.filter(x => x.s !== glide.to); list.push({ s: glide.to, w: 1 - list.reduce((q, x) => q + x.w, 0) }); } }
+    else if (settled) list = [{ s: settled, w: 1 }];
+    else list = gridSet(U, V);
+    if (!list.length) { const n = nearest(U, V); list = n ? [{ s: n, w: 1 }] : []; }
+    set = drawable(list.sort((a, b) => b.w - a.w).slice(0, 4));
+}
+
+// ---------- drawing: WebGL, nearest sampling, a dissolve by a fixed noise threshold ----------------------------------------------
+const cv = $('map'); let gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'low-power' }), prog, uni = {};
+const VS = 'attribute vec2 p; varying vec2 t; void main(){ t = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }';
+const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 t; uniform sampler2D t0, t1, t2, t3; uniform vec4 cw;
+float ign(vec2 c) { return fract(52.9829189 * fract(dot(c, vec2(.06711056, .00583715)))); }   // a fixed noise, one value per 480 x 270 cell
+void main() { float r = ign(floor(t * vec2(480., 270.))); vec4 c;
+  if (r < cw.x) c = texture2D(t0, t); else if (r < cw.y) c = texture2D(t1, t); else if (r < cw.z) c = texture2D(t2, t); else c = texture2D(t3, t);
+  gl_FragColor = vec4(c.rgb, 1.); }`;
+function glInit() {
+    const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
+    prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    ['t0', 't1', 't2', 't3'].forEach((n, k) => gl.uniform1i(gl.getUniformLocation(prog, n), k)); uni.cw = gl.getUniformLocation(prog, 'cw');
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+}
+try { if (gl) glInit(); } catch (e) { console.error('webgl', e); gl = null; }
+const c2 = gl ? null : cv.getContext('2d');                       // without WebGL: the heaviest map alone, no dissolve
+function tex(s) {                                                // the stored PNG when decoded, else its small copy
+    const l = s.L.f.bmp ? s.L.f : s.L.p; if (!l.bmp) return null;
+    if (!l.tex) { l.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, l.tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, l.bmp);
+        for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v); }
+    return l.tex;
+}
+function render(w, h) {                                          // draws `set` into the bound framebuffer of size w x h
+    if (!set.length) return false;
+    if (!gl) { const s = set[0].s, l = s.L.f.bmp ? s.L.f : s.L.p; c2.imageSmoothingEnabled = false; c2.drawImage(l.bmp, 0, 0, cv.width, cv.height); return true; }
+    const T = set.map(x => tex(x.s)); if (T.some(x => !x)) return false;
+    let acc = 0; const cw = [0, 0, 0, 1];
+    for (let k = 0; k < 4; k++) { acc += set[k] ? set[k].w : 0; cw[k] = k === set.length - 1 || k === 3 ? 1.0001 : acc; }
+    for (let k = 0; k < 4; k++) { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, T[Math.min(k, T.length - 1)]); }
+    gl.viewport(0, 0, w, h); gl.uniform4fv(uni.cw, cw); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return true;
+}
+function fit() {                                                 // the canvas has one buffer pixel per screen pixel (at most 2400 wide)
+    const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 3), w = Math.min(2400, Math.round(r.width * dpr)), h = Math.round(w * 9 / 16);
+    if (w > 0 && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; dirty = true; }
+}
+new ResizeObserver(fit).observe($('maps'));
+let drawn = '', side = '', frames = 0;
 function frame(now) {
-    if (target) {
-        const want = target.L.f.bmp ? 'f' : target.L.p.bmp ? 'p' : null;   // the stored PNG when it is ready, else its small copy
-        if (want && (target !== shown || want !== shownLayer)) {
-            const moved = target !== shown; shown = target; shownLayer = want;
-            const n = 1 - topI, l = shown.L[want]; X[n].imageSmoothingQuality = 'high'; X[n].drawImage(l.bmp, 0, 0, C[n].width, C[n].height);
-            C[topI].className = 'map under'; C[n].className = 'map top'; C[n].style.transition = FADE ? '' : 'none'; C[n].style.opacity = 0; void C[n].offsetWidth; C[n].style.opacity = 1;
-            topI = n; fadeStart = now; window.__frames = (window.__frames || 0) + 1;
-            if (moved) paintSide(); else readout();
-        }
+    if (glide) { glide.t = Math.min(1, (now - glide.t0) / GLIDE); const e = 1 - (1 - glide.t) ** 3;
+                 U = glide.u0 + (glide.to.u - glide.u0) * e; V = glide.v0 + (glide.to.v - glide.v0) * e; showBars(); dirty = true;
+                 if (glide.t >= 1) { settled = glide.to; U = settled.u; V = settled.v; glide = null; resting = true; showBars(); want(); pump(); } }
+    if (playLine) { playK += playDir * (now - (playT || now)) / 1000 * 7; playT = now; if (playK >= 47) { playK = 47; playDir = -1; } if (playK <= 0) { playK = 0; playDir = 1; }
+                    const k = Math.floor(playK), f = playK - k, a = SH.find(s => s.c === playLine && s.i === k), b = SH.find(s => s.c === playLine && s.i === Math.min(47, k + 1)) || a;
+                    if (a) { U = a.u + (b.u - a.u) * f; V = a.v + (b.v - a.v) * f; showBars(); } dirty = true; }
+    if (!resting && !glide && !playLine && !dragging && now - lastMove > IDLE) settle();
+    if (dirty) { dirty = false; compose();
+        const key = set.map(x => (x.s.L.f.bmp ? 'f' : 'p') + x.s.c + x.s.i + ':' + x.w.toFixed(4)).join() + cv.width;
+        if (key !== drawn) { if (gl) gl.bindFramebuffer(gl.FRAMEBUFFER, null); if (render(cv.width, cv.height)) { drawn = key; frames++; } else dirty = true; }
+        const sk = U.toFixed(4) + V.toFixed(4) + set.map(x => x.s.c + x.s.i + x.w.toFixed(2)).join();
+        if (sk !== side) { side = sk; paintPlane(); pendulum(2 ** U, 2 ** V); readout(); }
     }
-    fading = now - fadeStart < FADE + 40;
     requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
-// ---------- the side: plane, pendulum, readout -------------------------------------------------------------------------------------
+// ---------- input: the two bars, the square, the lines ---------------------------------------------------------------------------
+let dragging = false;
+function move(u, v) {                                            // the reader moves: the picture follows at once, a dissolve of the grid
+    stopPlay(); glide = null; settled = null; resting = false;
+    U = Math.max(-2, Math.min(2, u)); V = Math.max(-2, Math.min(2, v)); lastMove = performance.now(); dirty = true; showBars(); want(); pump();
+}
+function settle() {                                              // the finger lifted: glide to the nearest computed shape that has a picture
+    if (resting || glide || playLine) return; const to = nearest(U, V, s => ready(s) || has(s)) || nearest(U, V); if (!to) return;
+    decode(to.L.f.blob ? to.L.f : to.L.p); glide = { to, u0: U, v0: V, t0: performance.now(), t: 0 }; dirty = true;
+}
+const pos = (el, x) => { const r = el.getBoundingClientRect(); return Math.max(-2, Math.min(2, (x - r.left) / r.width * 4 - 2)); };
+function showBars() {
+    for (const [id, val] of [['mu', U], ['lam', V]]) { const el = $(id), p = ((val + 2) / 4 * 100) + '%';
+        el.querySelector('.th').style.left = p; el.querySelector('.fill').style.width = p;
+        el.setAttribute('aria-valuenow', (2 ** val).toFixed(3)); el.setAttribute('aria-valuetext', fmt(2 ** val)); }
+    $('muv').textContent = fmt(2 ** U); $('lamv').textContent = fmt(2 ** V);
+}
+for (const id of ['mu', 'lam']) {
+    const el = $(id), set1 = x => id === 'mu' ? move(x, V) : move(U, x);
+    for (let k = 0; k <= 16; k++) { const m = document.createElement('i'); m.className = 'mk' + (k % 4 ? '' : ' big'); m.style.left = (k / 16 * 100) + '%'; el.insertBefore(m, el.querySelector('.th')); }
+    el.addEventListener('pointerdown', e => { dragging = true; el.classList.add('drag'); el.setPointerCapture(e.pointerId); set1(pos(el, e.clientX)); e.preventDefault(); });
+    el.addEventListener('pointermove', e => { if (dragging && el.hasPointerCapture(e.pointerId)) set1(pos(el, e.clientX)); });
+    const up = () => { if (!el.classList.contains('drag')) return; dragging = false; el.classList.remove('drag'); settle(); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+    el.addEventListener('keydown', e => { const d = { ArrowRight: .25, ArrowUp: .25, ArrowLeft: -.25, ArrowDown: -.25 }[e.key]; if (d === undefined) return;
+        e.preventDefault(); const cur = id === 'mu' ? U : V; set1(Math.round((cur + d) * 4) / 4); });
+}
+{
+    const pl = $('plane'); let drag = false;
+    const at = e => { const r = pl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * PW, y = (e.clientY - r.top) / r.height * PW;
+                      move((x - PAD) / (PW - PAD - 10) * 4 - 2, (PW - PAD - y) / (PW - PAD - 10) * 4 - 2); };
+    pl.addEventListener('pointerdown', e => { drag = dragging = true; pl.setPointerCapture(e.pointerId); at(e); });
+    pl.addEventListener('pointermove', e => { if (drag) at(e); });
+    const up = () => { if (!drag) return; drag = dragging = false; settle(); };
+    pl.addEventListener('pointerup', up); pl.addEventListener('pointercancel', up);
+}
+for (const [id] of [['mut'], ['lamt']]) for (const [t, l] of [[-2, '1/4'], [-1, '1/2'], [0, '1'], [1, '2'], [2, '4']]) {
+    const sp = document.createElement('span'); sp.style.left = ((t + 2) / 4 * 100) + '%'; sp.textContent = l; $(id).appendChild(sp); }
+let curve = 'cdiag48', playLine = null, playK = 0, playDir = 1, playT = 0;
+function startPlay() { const cur = SH.filter(s => s.c === curve); if (!cur.length) return;
+    playK = cur.reduce((bi, s) => d2(s, U, V) < d2(cur[bi], U, V) ? s.i : bi, 0); playLine = curve; playT = 0; glide = null; settled = null; resting = false;
+    $('play').textContent = '❚❚ Pause'; $('play').classList.add('on'); document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x.dataset.c === curve)); want(); pump(); }
+function stopPlay() { if (!playLine) return; playLine = null; $('play').textContent = '▶ Play'; $('play').classList.remove('on'); lastMove = -1e9; }
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { curve = b.dataset.c; stopPlay(); startPlay(); });
+$('play').onclick = () => playLine ? stopPlay() : startPlay();
+
+// ---------- the side: square, pendulum, words ------------------------------------------------------------------------------------
 const P = $('plane').getContext('2d'), PW = 300, PAD = 34, px = u => PAD + (u + 2) / 4 * (PW - PAD - 10), py = v => PW - PAD - (v + 2) / 4 * (PW - PAD - 10);
 function paintPlane() {
-    P.clearRect(0, 0, PW, PW); P.strokeStyle = 'rgba(245,241,234,.18)'; P.lineWidth = 1; P.font = '12px "IBM Plex Mono", monospace'; P.fillStyle = '#b9a59b';
+    P.clearRect(0, 0, PW, PW); P.strokeStyle = 'rgba(245,241,234,.14)'; P.lineWidth = 1; P.font = '12px "IBM Plex Mono", monospace'; P.fillStyle = '#b9a59b';
     for (const [t, l] of [[-2, '¼'], [-1, '½'], [0, '1'], [1, '2'], [2, '4']]) {
         P.beginPath(); P.moveTo(px(t), py(-2)); P.lineTo(px(t), py(2)); P.moveTo(px(-2), py(t)); P.lineTo(px(2), py(t)); P.stroke();
         P.textAlign = 'center'; P.fillText(l, px(t), PW - PAD + 16); P.textAlign = 'right'; P.fillText(l, PAD - 6, py(t) + 4);
     }
     P.textAlign = 'center'; P.fillText('μ', px(2) - 4, PW - 4); P.save(); P.translate(10, py(2) + 8); P.fillText('λ', 0, 0); P.restore();
-    for (const s of SH) { const g17 = s.c === 'grid17', r = g17 ? 1 : 1.5;
-        P.fillStyle = has(s) ? (g17 ? 'rgba(255,176,122,.75)' : 'rgba(245,241,234,.75)') : 'rgba(245,241,234,.25)'; P.fillRect(px(s.u) - r, py(s.v) - r, 2 * r, 2 * r); }
-    if (shown) { P.strokeStyle = 'rgba(255,176,122,.7)'; P.beginPath(); P.moveTo(px(U), py(V)); P.lineTo(px(shown.u), py(shown.v)); P.stroke();
-                 P.fillStyle = '#ffb07a'; P.beginPath(); P.arc(px(shown.u), py(shown.v), 5, 0, 7); P.fill(); }
+    for (const s of SH) { const g = s.c === 'grid17', r = g ? 1.2 : 1;
+        P.fillStyle = has(s) ? (g ? 'rgba(245,241,234,.62)' : 'rgba(245,241,234,.4)') : 'rgba(245,241,234,.16)'; P.fillRect(px(s.u) - r, py(s.v) - r, 2 * r, 2 * r); }
+    P.fillStyle = '#ffb07a'; for (const x of set) { P.beginPath(); P.arc(px(x.s.u), py(x.s.v), 1.5 + 4.5 * Math.sqrt(x.w), 0, 7); P.fill(); }
     P.strokeStyle = '#f5f1ea'; P.lineWidth = 2; P.beginPath(); P.arc(px(U), py(V), 8, 0, 7); P.stroke();
 }
-function pendulum(mu, lam) {                                         // upper rod 1 m; lower rod lam m; thickness grows with mass
-    const c = $('pen').getContext('2d'), W = 300, H = 420; c.clearRect(0, 0, W, H);
-    const s = Math.min(90, (H - 60) / (1 + 4)), x0 = 70, y0 = 30, x1 = x0, y1 = y0 + s, y2 = y1 + s * lam;   // one scale: the 4 m lower rod still fits (fix 6f753e71)
-    c.lineCap = 'round'; c.strokeStyle = '#f5f1ea'; c.lineWidth = 10; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
-    c.strokeStyle = '#ffb07a'; c.lineWidth = Math.max(3, Math.min(28, 10 * Math.sqrt(mu))); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1, y2); c.stroke();
-    c.fillStyle = '#b9a59b'; c.beginPath(); c.arc(x0, y0, 7, 0, 7); c.fill(); c.fillStyle = '#1b1718'; c.strokeStyle = '#f5f1ea'; c.lineWidth = 2.5; c.beginPath(); c.arc(x1, y1, 7, 0, 7); c.fill(); c.stroke();
-    c.font = '16px "IBM Plex Mono", monospace'; c.fillStyle = '#d9cdc4'; c.fillText('upper rod', x0 + 26, y0 + s / 2 - 8); c.fillText('1 m · 1 kg', x0 + 26, y0 + s / 2 + 12);
-    const ly = Math.min(H - 30, y1 + s * lam / 2); c.fillStyle = '#ffb07a'; c.fillText('lower rod', x0 + 30, ly - 8); c.fillText(`${lam.toFixed(2)} m · ${mu.toFixed(2)} kg`, x0 + 30, ly + 12);
+function pendulum(mu, lam) {                                     // upper rod 1 m; lower rod lam m (4 m still fits); thickness grows with mass
+    const c = $('pen').getContext('2d'), W = 300, H = 300; c.clearRect(0, 0, W, H);
+    const s = (H - 30) / 5, x0 = 40, y0 = 16, y1 = y0 + s, y2 = y1 + s * lam;
+    c.lineCap = 'round'; c.strokeStyle = '#f5f1ea'; c.lineWidth = 9; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0, y1); c.stroke();
+    c.strokeStyle = '#ffb07a'; c.lineWidth = Math.max(3, Math.min(26, 9 * Math.sqrt(mu))); c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, y2); c.stroke();
+    c.fillStyle = '#b9a59b'; c.beginPath(); c.arc(x0, y0, 6, 0, 7); c.fill(); c.fillStyle = '#1b1718'; c.strokeStyle = '#f5f1ea'; c.lineWidth = 2.5; c.beginPath(); c.arc(x0, y1, 6, 0, 7); c.fill(); c.stroke();
+    c.font = '24px "IBM Plex Mono", monospace'; c.fillStyle = '#d9cdc4'; c.fillText('upper', x0 + 30, y0 + s / 2 - 2); c.fillText('1 m, 1 kg', x0 + 30, y0 + s / 2 + 24);
+    const ly = Math.min(H - 34, y1 + 34 + Math.max(0, s * lam / 2 - 34)); c.fillStyle = '#ffb07a'; c.fillText('lower', x0 + 34, ly - 2); c.fillText(`${fmt(lam)} m`, x0 + 34, ly + 24); c.fillText(`${fmt(mu)} kg`, x0 + 34, ly + 50);
 }
 const fmt = x => x >= 1 ? x.toFixed(2) : x.toFixed(3);
+const where = s => s.c === 'grid17' ? `grid (${s.f.ij[0] + 1}, ${s.f.ij[1] + 1}) of 17 × 17` : `line “${NAMES[s.c]}”, ${s.i + 1} of 48`;
 let lastText = 0, textTimer = null;
-function readout() {                                                 // words at most 4 times a second; the picture every frame
+function readout() {                                             // words at most 4 times a second, always 5 lines (no jumps below)
     const now = performance.now();
     if (now - lastText < 250) { if (!textTimer) textTimer = setTimeout(() => { textTimer = null; readout(); }, 250 - (now - lastText)); return; }
-    lastText = now; if (!shown) return; const s = shown, gap = Math.sqrt(d2(s, U, V)), f = 2 ** gap;
-    const where = s.c === 'grid17' ? `  grid shape (${s.f.ij[0] + 1}, ${s.f.ij[1] + 1}) of 17 × 17, 480 × 270 px` : `  shape ${s.i + 1} of 48, “${NAMES[s.c]}”`;
-    const txt = `you chose  μ ${fmt(2 ** U)} · λ ${fmt(2 ** V)}\nmap shown  μ ${fmt(s.mu)} · λ ${fmt(s.lam)}\n${where}\n` +
-        (gap < 0.02 ? 'a computed shape' : `off by a factor ${f.toFixed(2)}`) +
-        `\nparted within 31.9 s: ${(100 * s.f.parted).toFixed(1)} %` +
-        (shownLayer === 'f' ? '\npicture: the stored map' : '\npicture: small copy while moving');
+    lastText = now; if (!set.length) return; const top = set[0].s, one = set.length === 1;
+    const txt = (one && resting ? `computed shape  μ ${fmt(top.mu)} · λ ${fmt(top.lam)}` : `your shape  μ ${fmt(2 ** U)} · λ ${fmt(2 ** V)}`) + '\n' +
+        (one ? `map: ${where(top)}` : `map: a dissolve of ${set.length} computed maps`) + '\n' +
+        (one ? `${top.c === 'grid17' ? '480 × 270' : '960 × 540'} px, ${top.L.f.bmp ? 'the stored map' : 'small copy, stored map coming'}` : `largest share ${Math.round(100 * set[0].w)} %: μ ${fmt(top.mu)} · λ ${fmt(top.lam)}`) + '\n' +
+        `parted within 31.9 s: ${one ? (100 * top.f.parted).toFixed(1) + ' %' : '–'}` + '\n' +
+        (one && resting ? 'at rest on this computed shape' : playLine ? 'walking the line' : 'moving: lift to settle');
     if ($('read').textContent !== txt) $('read').textContent = txt;
 }
-function paintSide() { if (shown) pendulum(shown.mu, shown.lam); paintPlane(); readout(); }
 function showLoad() {
-    const n = SH.length, t = fetched.p < n ? `loading: ${fetched.p} of ${n} moving copies (nearest first)` : fetched.f < n ? `all ${n} moving copies here · stored maps ${fetched.f} of ${n}` : `all ${n} stored maps loaded`;
-    if (!showLoad.t || performance.now() - showLoad.t > 250 || fetched.f === n) { showLoad.t = performance.now(); $('load').textContent = t; paintPlane(); }
+    const ng = SH.filter(s => s.c === 'grid17').length, nl = SH.length - ng;
+    const t = got.gp < ng ? `loading the grid: ${got.gp} of ${ng} small copies (nearest first)` : got.gf < ng ? `grid: stored maps ${got.gf} of ${ng} · lines: copies ${got.lp} of ${nl}` :
+              got.lp < nl ? `grid: all ${ng} stored maps · lines: copies ${got.lp} of ${nl}` : `all ${ng} grid maps and ${nl} line copies here`;
+    if (!showLoad.t || performance.now() - showLoad.t > 250) { showLoad.t = performance.now(); $('load').textContent = t; side = ''; dirty = true; }
 }
 
-// ---------- controls ---------------------------------------------------------------------------------------------------------------
-function setShape(u, v, fromBars) {
-    U = Math.max(-2, Math.min(2, u)); V = Math.max(-2, Math.min(2, v)); lastInput = performance.now();
-    clearTimeout(restTimer); restTimer = setTimeout(retarget, 200);         // at rest: fetch-order and the stored PNGs around here
-    if (!fromBars) { $('mu').value = U; $('lam').value = V; }
-    $('muv').textContent = fmt(2 ** U); $('lamv').textContent = fmt(2 ** V);
-    retarget(); paintPlane(); readout();
-}
-function stopPlay() { if (playing) $('play').click(); }
-$('mu').addEventListener('input', e => { stopPlay(); setShape(Number(e.target.value), V, true); });
-$('lam').addEventListener('input', e => { stopPlay(); setShape(U, Number(e.target.value), true); });
-{
-    const pl = $('plane'); let drag = false;
-    const at = e => { const r = pl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * PW, y = (e.clientY - r.top) / r.height * PW;
-                      setShape((x - PAD) / (PW - PAD - 10) * 4 - 2, (PW - PAD - y) / (PW - PAD - 10) * 4 - 2); };
-    pl.addEventListener('pointerdown', e => { drag = true; pl.setPointerCapture(e.pointerId); stopPlay(); at(e); });
-    pl.addEventListener('pointermove', e => { if (drag) at(e); });
-    pl.addEventListener('pointerup', () => { drag = false; }); pl.addEventListener('pointercancel', () => { drag = false; });
-}
-for (const [id, vals] of [['mut', 1], ['lamt', 1]]) for (const [t, l] of [[-2, '1/4'], [-1, '1/2'], [0, '1'], [1, '2'], [2, '4']]) {
-    const sp = document.createElement('span'); sp.style.left = ((t + 2) / 4 * 100) + '%'; sp.textContent = l; $(id).appendChild(sp); }
-let curve = 'cdiag48', playing = false, k = 0, dir = 1, timer = null;
-function walkTo(c, i) { const s = SH.find(x => x.c === c && x.i === i); if (s) setShape(s.u, s.v); }
-document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
-    curve = b.dataset.c; document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b));
-    const cur = SH.filter(s => s.c === curve); k = cur.reduce((bi, s) => d2(s, U, V) < d2(cur[bi], U, V) ? s.i : bi, 0); walkTo(curve, k);
-    if (!playing) $('play').click();
-});
-$('play').onclick = () => {
-    playing = !playing; $('play').textContent = playing ? '❚❚ Pause' : '▶ Play'; $('play').classList.toggle('on', playing); clearInterval(timer);
-    if (playing) { document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x.dataset.c === curve));
-                   timer = setInterval(() => { k += dir; if (k >= 47 || k <= 0) { k = Math.max(0, Math.min(47, k)); dir = -dir; } walkTo(curve, k); }, 180); }
-};
+// ---------- the colour bar: the scale yr itself, from its formula (tools/fig13/watch_scale.py), over the part these maps use ----------
+const YR = [[0, [0xff, 0xe9, 0x4a]], [0.15, [0xff, 0x6b, 0x5e]], [0.4, [0xe0, 0x0f, 0x1a]], [1, [0x6a, 0x00, 0x10]]], WATCH = 31.9438;
+const yrPos = t => Math.max(0, Math.min(1, Math.log(t / 0.3) / Math.log(10000 / 0.3)));
+const yrRGB = s => { let k = 0; while (k < YR.length - 2 && s > YR[k + 1][0]) k++; const [a, A] = YR[k], [b, B] = YR[k + 1], f = (s - a) / (b - a); return A.map((x, j) => Math.round(x + (B[j] - x) * f)); };
+{   const bar = $('bar').getContext('2d'), top = yrPos(WATCH);
+    for (let i = 0; i < 900; i++) { const c = yrRGB(i / 899 * top); bar.fillStyle = `rgb(${c})`; bar.fillRect(i, 0, 1, 12); }
+    for (const [t, l, cls] of [[0.3, '0.3 s', 'first'], [1.43, '1.4 s'], [5, '5 s'], [19.2, '19 s', 'opt'], [WATCH, '31.9 s', 'last']]) {
+        const sp = document.createElement('span'); sp.textContent = l; if (cls) sp.className = cls; sp.style.left = (yrPos(t) / top * 100) + '%'; $('barT').appendChild(sp); } }
 
 // ---------- start --------------------------------------------------------------------------------------------------------------------
 (async () => {
@@ -278,28 +395,29 @@ $('play').onclick = () => {
         const tell = () => parent.postMessage({ fig13: 'height', h: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom + scrollY) + 8 }, location.origin);
         new ResizeObserver(tell).observe(document.querySelector('main')); tell();
     }
-    const ok = await Promise.all(Object.keys(CURVES).map(loadCurve));
-    Object.keys(CURVES).forEach((c, j) => { const b = document.querySelector(`[data-c="${c}"]`); if (!ok[j] && b) { b.disabled = true; b.title = 'still being computed'; } });
+    const ok = await Promise.all(SETS.map(loadSet));
+    SETS.forEach((c, j) => { const b = document.querySelector(`[data-c="${c}"]`); if (!ok[j] && b) { b.disabled = true; b.title = 'not available'; } });
     const ng = SH.filter(s => s.c === 'grid17').length;
-    $('dots').textContent = `dots: the ${SH.length} computed shapes` + (ng ? ` (${SH.length - ng} on four lines, ${ng} on the 17 × 17 grid)` : '');
-    if (ng) $('gridnote').textContent = ` Since 8 December the square is also filled by ${ng === 289 ? 'a grid of 289 computed shapes, 17 × 17' : ng + ' computed shapes of a 17 × 17 grid (the run stopped at its time limit before the rest)'}, μ and λ in steps of a factor 2^(1/4) ≈ 1.19, so no chosen shape is more than a factor of about 1.13 from a computed one. Their maps have a quarter of the pixels (480 × 270) and the same 31.9 s watch.`;
+    $('dots').textContent = `dots: ${SH.length} computed shapes · filled: the maps in the picture`;
     if (!SH.length) { $('read').textContent = 'no stored maps found'; window.__ready = true; return; }
     const mu0 = Number(Q.get('mu')) || 1, lam0 = Number(Q.get('lam')) || 1;
-    setShape(Math.log2(mu0), Math.log2(lam0)); showLoad(); pump();
-    try { const L = await (await fetch(LUT)).json(), top = Math.log(31.9438 / 0.3) / Math.log(958 / 0.3), bar = $('bar').getContext('2d');
-          for (let i = 0; i < 900; i++) { const c = L[Math.round(i / 899 * top * 255)]; bar.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; bar.fillRect(i, 0, 1, 12); } } catch (e) {}
-    const wait = () => new Promise(r => { const t = () => (shown && shownLayer && !fading) ? r() : setTimeout(t, 30); t(); });
+    U = Math.log2(mu0); V = Math.log2(lam0); showBars(); want(); pump(); settle(); showLoad();
+    const wait = () => new Promise(r => { const t = () => (resting && drawn) ? r() : (settle(), setTimeout(t, 30)); t(); });
     await wait(); window.__ready = true;
 })();
-// test hooks: the state, and a read-back of the canvas against the stored PNG of the map shown
-window.__nearest = (u, v) => { const s = nearest(u, v, false); return s && { c: s.c, i: s.i }; };
-window.__state = () => ({ U, V, shown: shown && { c: shown.c, i: shown.i, mu: shown.mu, lam: shown.lam }, layer: shownLayer, target: target && { c: target.c, i: target.i }, fading, fetched: fetched.f, previews: fetched.p, total: SH.length,
-                          bitmaps: SH.filter(s => s.L.p.bmp).length + SH.filter(s => s.L.f.bmp).length });
-window.__check = async () => {
-    if (!shown || fading || shownLayer !== 'f') return null; const b = await createImageBitmap(shown.L.f.blob), M = C[topI], c = document.createElement('canvas'); c.width = M.width; c.height = M.height;
-    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, M.width, M.height); const A = x.getImageData(0, 0, c.width, c.height).data, B = X[topI].getImageData(0, 0, c.width, c.height).data;
-    let diff = 0, opaque = 0; for (let i = 0; i < A.length; i += 4) { if (B[i + 3] === 255) opaque++; if (A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2] || A[i + 3] !== B[i + 3]) diff++; }
-    return { pixels: A.length / 4, opaque, differing: diff, w: b.width, h: b.height };
+// test hooks: the state, and a read-back of the picture at rest against the stored PNG
+window.__nearest = (u, v) => { const s = nearest(u, v); return s && { c: s.c, i: s.i }; };
+window.__state = () => ({ U, V, resting, gl: !!gl, frames, set: set.map(x => ({ c: x.s.c, i: x.s.i, w: +x.w.toFixed(4), layer: x.s.L.f.bmp ? 'f' : 'p' })), got: { ...got }, total: SH.length,
+                          bitmaps: SH.filter(s => s.L.p.bmp).length + SH.filter(s => s.L.f.bmp).length, canvas: [cv.width, cv.height] });
+window.__check = async () => {                                   // render the settled map at its own size and compare every pixel with the PNG
+    if (!resting || set.length !== 1 || !set[0].s.L.f.bmp || !gl) return null; const s = set[0].s, b = await createImageBitmap(s.L.f.blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), w = b.width, h = b.height;
+    const fb = gl.createFramebuffer(), t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); render(w, h);
+    const A = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, A); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb); gl.deleteTexture(t); drawn = ''; dirty = true;
+    const c = new OffscreenCanvas(w, h), x = c.getContext('2d'); x.drawImage(b, 0, 0); const B = x.getImageData(0, 0, w, h).data;
+    let diff = 0, drawnPx = 0; for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { const a = ((h - 1 - y) * w + i) * 4, q = (y * w + i) * 4;   // GL rows run bottom up
+        if (A[a + 3] === 255) drawnPx++; if (A[a] !== B[q] || A[a + 1] !== B[q + 1] || A[a + 2] !== B[q + 2]) diff++; }
+    return { map: s.c + ':' + s.i, pixels: w * h, opaque: drawnPx, differing: diff, w, h };
 };
 </script>
 </body>

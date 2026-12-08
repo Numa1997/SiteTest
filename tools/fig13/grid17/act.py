@@ -6,6 +6,9 @@
 #                 file in R2 under data/fig13/fractal-time/runs/kaggle/grid17/ (tools/sims/r2.py: never overwrite, read back, SHA-256),
 #                 then commit the maps and the record (not the large state files) back to this branch for painting in the container.
 #   mode "store": store every file of transit/manifest.json in R2 the same way, then delete this branch.
+#   mode "raw":   read the stored parting-time maps of the four lines (kaggle/<line>/S_<line>_kick_KK.npy and S_<line>.json) back from R2
+#                 and commit them to this branch as one compressed archive per line, for repainting in the container (8 December 2026:
+#                 the slider's new colour scale is painted from the stored t*, never by changing picture colours).
 import json, os, sys, hashlib, subprocess
 import numpy as np
 sys.path.insert(0, 'transit'); import r2
@@ -32,6 +35,15 @@ if R['mode'] == 'fetch':
     for x in os.listdir(d):
         if x.endswith('.npz'): os.remove(os.path.join(d, x))
     json.dump(dict(request=R, files=rows), open('transit/fetched.json', 'w'), indent=1)
+elif R['mode'] == 'raw':
+    os.makedirs('transit/raw', exist_ok=True); cl = r2.client()
+    for c in R['lines']:
+        P = f'data/fig13/fractal-time/runs/kaggle/{c}/'; meta = cl.get_object(Bucket=r2.BUCKET, Key=P + f'S_{c}.json')['Body'].read()
+        M = json.loads(meta); arrs = {}
+        for f in M['frames']:
+            if f['kind'] != 'kick': continue
+            b = cl.get_object(Bucket=r2.BUCKET, Key=P + f['file'])['Body'].read(); open('/tmp/x.npy', 'wb').write(b); arrs[f['file'][:-4]] = np.load('/tmp/x.npy')
+        np.savez_compressed(f'transit/raw/{c}.npz', **arrs); open(f'transit/raw/S_{c}.json', 'wb').write(meta); print(c, len(arrs), 'maps', flush=True)
 elif R['mode'] == 'store':
     rows = [store(os.path.join('transit', f['path']), f['key']) for f in json.load(open('transit/manifest.json'))['files']]
     open('transit/delete-branch', 'w').close()
