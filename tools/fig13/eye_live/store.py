@@ -19,9 +19,9 @@ files = []
 if 'setup' not in done: files.append(('setup.npz', 'setup/setup.npz'))
 for p in sorted(glob.glob(f'{RUN}/ckpt/k*.npz')):
     kk = int(os.path.basename(p)[1:-4])
-    if kk <= k and kk % 600000 == 0 and f'k{kk:010d}' not in done: files.append((p, f'state/k{kk:010d}.npz'))
+    if kk <= k and kk % 1200000 == 0 and f'k{kk:010d}' not in done: files.append((p, f'state/k{kk:010d}.npz'))
 for p in sorted(glob.glob(f'{RUN}/pics/t*.png')):
-    if os.path.basename(p)[:-4] not in done and int(os.path.basename(p)[1:-4]) <= round(k * phys.H): files.append((p, 'pics/' + os.path.basename(p)))
+    if os.path.basename(p)[:-4] not in done and int(os.path.basename(p)[1:-4]) <= round(k * phys.HRUN): files.append((p, 'pics/' + os.path.basename(p)))
 files.append((f'{RUN}/run.log', f'logs/run-k{k:010d}.log'))
 if os.path.exists(f'{RUN}/check2000.json') and 'check2000' not in done: files.append((f'{RUN}/check2000.json', 'checks/check2000.json'))
 W = f'/tmp/eyelive-transit-{k}'; shutil.rmtree(W, ignore_errors=True); os.makedirs(f'{W}/transit/f'); os.makedirs(f'{W}/.github/workflows')

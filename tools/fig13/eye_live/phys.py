@@ -10,7 +10,11 @@ m, l, g = 1.0, 1.0, 9.8
 a_ = l / 2; I_ = m * l ** 2 / 12
 A = m * a_ ** 2 + I_ + m * l ** 2; B = m * a_ ** 2 + I_; C = m * l * a_
 U1 = g * (m * a_ + m * l); U2 = g * m * a_
-H = 2 * 0.05 / 120                      # s, the step of every Fig. 13 parting-time run
+H = 2 * 0.05 / 120                      # s, the step of every Fig. 13 parting-time run (RK4, no projection)
+# The endless watch uses half that step with an energy projection after every step (checks of 8 Dec 2026, notes/fig13/eye-live/
+# error-control.md): plain RK4 at H loses up to 0.4 % of the energy in 300 s at 600 J and 2.5 % in 2000 s; at H/2 with projection the
+# energy holds to 2e-12 and the twin gap agrees with a run at H/8 to 3e-2 in log10 at every energy up to 600 J.
+HRUN = H / 2
 TWIN = 1e-4                             # rad, the twin's head start in the upper angle
 THR = 0.1                               # gap at which the twins count as parted
 Mi = np.linalg.inv(np.array([[A, C], [C, B]])); Is = A + B + 2 * C; MU = (A * B - C * C) / Is
@@ -31,13 +35,32 @@ def kernel(variant='fast'):
         flags = ['-O3', '-march=native', '-mprefer-vector-width=512', '-ffast-math'] if variant == 'fast' else ['-O2']
         subprocess.run(['gcc', *flags, '-fopenmp', '-fPIC', '-shared', src, '-o', so, '-lm'], check=True)
     L = ct.CDLL(so); L.setp(*[ct.c_double(x) for x in (A, B, C, U1, U2)])
-    L.advance.argtypes = [ct.c_void_p, ct.c_void_p, ct.c_int64, ct.c_int64, ct.c_int64, ct.c_double, ct.c_double]
+    L.advance.argtypes = [ct.c_void_p] * 5 + [ct.c_int64] * 3 + [ct.c_double] * 4; L.setproj.argtypes = [ct.c_int]
     return L
 
-def advance(L, S, TS, k0, nsteps, h=H, thr=THR):
-    """Advance the kicks of S (8, n) float64 C-contiguous, TS (n,) int64 (-1 = still together) by nsteps from step k0, in place."""
+THR_A, THR_B = 1e-3, 1e-2          # the two earlier gap marks that time the growth law
+
+def advance(L, S, TS, k0, nsteps, h=H, thr=THR, T1=None, T2=None, E0=None):
+    """Advance the kicks of S (8, n) float64 C-contiguous, TS (n,) int64 (-1 = still together) by nsteps from step k0, in place.
+    T1, T2 (n,) int64: first steps at gap 1e-3 and 1e-2 (-1 = not yet), updated in place; scratch arrays when not given."""
     n = S.shape[1]; assert n % LANE == 0 and S.flags.c_contiguous and S.dtype == np.float64 and TS.dtype == np.int64
-    L.advance(S.ctypes.data, TS.ctypes.data, n, int(k0), int(nsteps), float(h), float(thr) ** 2)
+    if T1 is None: T1 = np.full(n, -1, np.int64)
+    if T2 is None: T2 = np.full(n, -1, np.int64)
+    if E0 is None: L.setproj(0); E0 = np.zeros(2 * n)               # no projection
+    else: L.setproj(1); E0 = np.ascontiguousarray(E0, np.float64); assert E0.shape == (2 * n,)   # energies of pendulum, then twin
+    L.advance(S.ctypes.data, TS.ctypes.data, T1.ctypes.data, T2.ctypes.data, E0.ctypes.data, n, int(k0), int(nsteps), float(h), float(thr) ** 2,
+              THR_A ** 2, THR_B ** 2)
+
+def growth_ratio(T1, T2, TS):
+    """(t3 - t2)/(t2 - t1) of the three gap crossings 1e-3, 1e-2, 1e-1: about 1 = exponential growth (chaos), about 10 = linear (shear).
+    NaN where a crossing is missing or two coincide."""
+    t1, t2, t3 = (np.where(x >= 0, x, np.nan).astype(float) for x in (T1, T2, TS))
+    with np.errstate(invalid='ignore', divide='ignore'): return (t3 - t2) / (t2 - t1)
+
+# A parting counts as SHEAR (two regular orbits drifting apart in phase, not chaos) when the growth ratio is at least SHEAR_R; as CHAOS
+# when it is at most CHAOS_R; in between it is marked mixed. Linear growth gives 10 (from 1e-4: (0.0999-0.0099)/(0.0099-0.0009) = 10.0),
+# quadratic 3.2, exponential 1.
+SHEAR_R, CHAOS_R = 5.0, 2.0
 
 def energy(q1, q2, p1, p2):
     """Total energy (J), zero with both rods hanging still: kinetic 1/2 p^T M^-1 p + potential U1 (1 - cos q1) + U2 (1 - cos q2)."""

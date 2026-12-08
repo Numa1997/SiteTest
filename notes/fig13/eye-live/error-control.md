@@ -41,3 +41,15 @@
 - Considered: explicit symplectic for non-separable H (Tao 2016, extended phase space; bound O(T h^l omega) on integrable systems), implicit
   midpoint / Gauss collocation. Better for decades of drift, but they would change every parting step against storage. Opinion: switch only
   if the measured RK4 energy error ever approaches 1e-8.
+
+## Telling shear from chaos for every parting (added 8 Dec, coordinator's brief from Numa's 15:11 Berlin message)
+- The kernel records three first-crossing steps of the twin gap: t1 at 1e-3, t2 at 1e-2, t3 at 1e-1 (the parting). The growth ratio
+  r = (t3 - t2)/(t2 - t1) is 1 for exponential growth (each factor 10 takes the same ln 10 / lambda), 10.0 for linear growth from 1e-4
+  ((0.0999 - 0.0099)/(0.0099 - 0.0009)), 10^(1/p) for growth like t^p. Stored per kick with the parting step.
+  Class: chaos r <= 2, shear r >= 5, between otherwise. Shear partings are never painted as chaos.
+- The parting threshold 0.1 is kept unchanged (continuity with every stored Fig. 13 run); the class flag carries the distinction.
+- Shear onset, first estimate (to be replaced by the measured gaps at 2000 s): the twin starts 1e-4 rad ahead in the upper angle with the
+  same momenta, so its energy differs by U1 (1 - cos 1e-4) = 7.4e-8 J. Its frequency differs by (d omega / d E) x 7.4e-8. For a swing with
+  omega ~ 3 rad/s at E ~ 10 J, d omega / d E ~ 0.3 /(J s) gives 2e-8 rad/s, so a phase gap of 0.1 takes ~5e6 s; for whirling at 600 J
+  (omega ~ 25 rad/s, d omega / d E ~ omega / 2E) ~ 7e7 s. Near island edges and separatrices d omega / d E grows without bound, so shear
+  partings appear there first, possibly within 1e4 s. Measured estimate per kick at 2000 s: t_shear ~ 2000 s x 0.1 / gap(2000 s).

@@ -20,8 +20,10 @@ def log(m): print(f'[{time.time() - T0:7.1f} s] {m}', flush=True)
 def pad(p1, p2):
     n = p1.size; m = -(-n // phys.LANE) * phys.LANE; P1 = np.zeros(m); P2 = np.zeros(m); P1[:n] = p1; P2[:n] = p2
     return np.ascontiguousarray(phys.start_state(P1, P2)), n
+LAST = {}
 def run(L, p1, p2, nsteps, h=H, thr=phys.THR):
-    S, n = pad(p1, p2); TS = np.full(S.shape[1], -1, np.int64); phys.advance(L, S, TS, 0, nsteps, h, thr); return S[:, :n], TS[:n]
+    S, n = pad(p1, p2); TS = np.full(S.shape[1], -1, np.int64); T1 = TS.copy(); T2 = TS.copy()
+    phys.advance(L, S, TS, 0, nsteps, h, thr, T1=T1, T2=T2); LAST.update(T1=T1[:n], T2=T2[:n]); return S[:, :n], TS[:n]
 # the stored kicks (wide grid of eyetime1)
 J = json.load(open(f'{a.stored}/eyetime1__ET.json')); wi = np.load(f'{a.stored}/eyetime1__ET_wide_index.npy'); wt = np.load(f'{a.stored}/eyetime1__ET_wide_tsteps.npy')
 NW = 1536; Rr = math.sqrt(600); xs = -Rr + (np.arange(NW) + .5) / NW * 2 * Rr; X = xs[wi % NW]; Y = -xs[wi // NW]
@@ -33,6 +35,9 @@ s1 = np.concatenate([rng.choice(parted, 3000, replace=False), rng.choice(never, 
 _, ts = run(Lf, P1[s1], P2[s1], 2400000); d = np.abs(ts - wt[s1])[(ts >= 0) & (wt[s1] >= 0)]
 R['stored'] = dict(kicks=int(s1.size), identical=float((ts == wt[s1]).mean()), max_step_diff=int(d.max()) if d.size else 0,
                    parted_both=int(d.size), only_stored=int(((wt[s1] >= 0) & (ts < 0)).sum()), only_here=int(((wt[s1] < 0) & (ts >= 0)).sum()))
+r = phys.growth_ratio(LAST['T1'], LAST['T2'], ts); r = r[np.isfinite(r)]
+R['stored']['growth_ratio'] = dict(n=int(r.size), median=float(np.median(r)), p10=float(np.percentile(r, 10)), p90=float(np.percentile(r, 90)),
+                                   chaos=int((r <= phys.CHAOS_R).sum()), shear=int((r >= phys.SHEAR_R).sum()))
 log(f"1 stored: {R['stored']}")
 # 2 kernels
 early = parted[wt[parted] <= 360000]; s2 = np.concatenate([rng.choice(early, 700, replace=False), rng.choice(never, 300, replace=False)])
