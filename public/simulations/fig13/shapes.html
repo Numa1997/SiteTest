@@ -88,17 +88,17 @@ html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6
     </div>
     <div id="side">
       <div class="box"><canvas id="plane" width="300" height="300" aria-label="the (μ, λ) plane: dots are the computed shapes"></canvas>
-        <div class="cap">dots: the 192 computed shapes · ring: your shape · filled: the map shown</div></div>
+        <div class="cap"><span id="dots">dots: the computed shapes</span> · ring: your shape · filled: the map shown</div></div>
       <div class="box"><canvas id="pen" width="300" height="420"></canvas></div>
       <div class="box wide"><div id="read"></div><div id="load"></div></div>
     </div>
   </div>
   <details id="note"><summary>What the picture is, and what it is not</summary>
-    <p>The bars choose any shape from μ = 1/4 to 4 and λ = 1/4 to 4. Only 192 shapes were computed: 48 along each of four lines in the
+    <p>The bars choose any shape from μ = 1/4 to 4 and λ = 1/4 to 4. First, 192 shapes were computed: 48 along each of four lines in the
     small square (λ alone, μ alone, both equal, and μλ = 1). The map shown is always the stored map of the computed shape nearest to the
-    one you chose; the readout gives both shapes and how far apart they are. Away from the four lines that gap reaches a factor of about
-    1.7 in μ or λ, so there the map belongs to a neighbouring shape, not to yours. While a bar moves, the page shows a small copy of each stored map (640 × 360
-    pixels, compressed; its colours differ from the stored map's by 2.4 of 255 on average at most), so that the pictures keep up with a
+    one you chose; the readout gives both shapes and how far apart they are. With the four lines alone, away from them that gap reaches a factor of about
+    1.7 in μ or λ, so there the map belongs to a neighbouring shape, not to yours.<span id="gridnote"></span> While a bar moves, the page shows a small copy of each stored map (640 × 360
+    pixels for the lines, 320 × 180 for the grid, compressed; its colours differ from the stored map's by 2.4 of 255 on average at most), so that the pictures keep up with a
     finger on a phone; when the bar rests, the stored map itself replaces it. When the picture changes, the old one fades into the new
     one over 0.14 s; that fade is a passage between two stored maps, not a computed map, and when it ends the picture is the stored map
     pixel for pixel. Every map was watched 31.9 s, so its black means “not parted within 31.9 s”, nothing more. Each kick is drawn on
@@ -109,11 +109,12 @@ html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6
 'use strict';
 const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id), R2 = '/r2/data/fig13/fractal-time/runs/';
 // where each curve's frames live (R2, one copy each; indexes notes/fig13/runs/r2/sweeps-curves*.json); ?data= overrides for a local test
-const CURVES = { lam48: R2 + 'sweeps-curves/lam48/', mu48: R2 + 'sweeps-curves/mu48/', cdiag48: R2 + 'sweeps-curves-cdiag48/cdiag48/', canti48: R2 + 'sweeps-curves-canti48/canti48/' };
+const CURVES = { lam48: R2 + 'sweeps-curves/lam48/', mu48: R2 + 'sweeps-curves/mu48/', cdiag48: R2 + 'sweeps-curves-cdiag48/cdiag48/', canti48: R2 + 'sweeps-curves-canti48/canti48/',
+                 grid17: R2 + 'sweeps-grid17/grid17/' };   // the 17 x 17 grid over the whole plane (Kaggle numakoudsie/fig-13-shape-grid; 480 x 270 maps)
 const LUT = Q.get('data') ? Q.get('data') + 'lut.json' : R2 + 'sweeps-curves/lut.json';
 const base = c => Q.get('data') ? Q.get('data') + c + '/' : CURVES[c];
-const prev = c => Q.get('data') ? Q.get('data') + 'prev/' + c + '/' : R2 + 'sweeps-curves-previews/' + c + '/';   // the small moving pictures (tools/fig13/shape_previews.py)
-const NAMES = { lam48: 'length only', mu48: 'mass only', cdiag48: 'both together', canti48: 'short heavy → long light' };
+const prev = c => Q.get('data') ? Q.get('data') + 'prev/' + c + '/' : R2 + (c === 'grid17' ? 'sweeps-grid17-previews/' : 'sweeps-curves-previews/') + c + '/';   // the small moving pictures (tools/fig13/shape_previews.py)
+const NAMES = { lam48: 'length only', mu48: 'mass only', cdiag48: 'both together', canti48: 'short heavy → long light', grid17: '17 × 17 grid' };
 const FADE = Q.has('fade') ? Number(Q.get('fade')) : 140, DECODE_AHEAD = 12, KEEP = 40, PARALLEL = 6;
 if (Q.get('embed') === '1') document.documentElement.classList.add('embed');
 
@@ -202,7 +203,8 @@ function paintPlane() {
         P.textAlign = 'center'; P.fillText(l, px(t), PW - PAD + 16); P.textAlign = 'right'; P.fillText(l, PAD - 6, py(t) + 4);
     }
     P.textAlign = 'center'; P.fillText('μ', px(2) - 4, PW - 4); P.save(); P.translate(10, py(2) + 8); P.fillText('λ', 0, 0); P.restore();
-    for (const s of SH) { P.fillStyle = has(s) ? 'rgba(245,241,234,.75)' : 'rgba(245,241,234,.25)'; P.fillRect(px(s.u) - 1.5, py(s.v) - 1.5, 3, 3); }
+    for (const s of SH) { const g17 = s.c === 'grid17', r = g17 ? 1 : 1.5;
+        P.fillStyle = has(s) ? (g17 ? 'rgba(255,176,122,.75)' : 'rgba(245,241,234,.75)') : 'rgba(245,241,234,.25)'; P.fillRect(px(s.u) - r, py(s.v) - r, 2 * r, 2 * r); }
     if (shown) { P.strokeStyle = 'rgba(255,176,122,.7)'; P.beginPath(); P.moveTo(px(U), py(V)); P.lineTo(px(shown.u), py(shown.v)); P.stroke();
                  P.fillStyle = '#ffb07a'; P.beginPath(); P.arc(px(shown.u), py(shown.v), 5, 0, 7); P.fill(); }
     P.strokeStyle = '#f5f1ea'; P.lineWidth = 2; P.beginPath(); P.arc(px(U), py(V), 8, 0, 7); P.stroke();
@@ -222,7 +224,8 @@ function readout() {                                                 // words at
     const now = performance.now();
     if (now - lastText < 250) { if (!textTimer) textTimer = setTimeout(() => { textTimer = null; readout(); }, 250 - (now - lastText)); return; }
     lastText = now; if (!shown) return; const s = shown, gap = Math.sqrt(d2(s, U, V)), f = 2 ** gap;
-    const txt = `you chose  μ ${fmt(2 ** U)} · λ ${fmt(2 ** V)}\nmap shown  μ ${fmt(s.mu)} · λ ${fmt(s.lam)}\n  shape ${s.i + 1} of 48, “${NAMES[s.c]}”\n` +
+    const where = s.c === 'grid17' ? `  grid shape (${s.f.ij[0] + 1}, ${s.f.ij[1] + 1}) of 17 × 17, 480 × 270 px` : `  shape ${s.i + 1} of 48, “${NAMES[s.c]}”`;
+    const txt = `you chose  μ ${fmt(2 ** U)} · λ ${fmt(2 ** V)}\nmap shown  μ ${fmt(s.mu)} · λ ${fmt(s.lam)}\n${where}\n` +
         (gap < 0.02 ? 'a computed shape' : `off by a factor ${f.toFixed(2)}`) +
         `\nparted within 31.9 s: ${(100 * s.f.parted).toFixed(1)} %` +
         (shownLayer === 'f' ? '\npicture: the stored map' : '\npicture: small copy while moving');
@@ -275,7 +278,10 @@ $('play').onclick = () => {
         new ResizeObserver(tell).observe(document.querySelector('main')); tell();
     }
     const ok = await Promise.all(Object.keys(CURVES).map(loadCurve));
-    Object.keys(CURVES).forEach((c, j) => { if (!ok[j]) { const b = document.querySelector(`[data-c="${c}"]`); b.disabled = true; b.title = 'still being computed'; } });
+    Object.keys(CURVES).forEach((c, j) => { const b = document.querySelector(`[data-c="${c}"]`); if (!ok[j] && b) { b.disabled = true; b.title = 'still being computed'; } });
+    const ng = SH.filter(s => s.c === 'grid17').length;
+    $('dots').textContent = `dots: the ${SH.length} computed shapes` + (ng ? ` (${SH.length - ng} on four lines, ${ng} on the 17 × 17 grid)` : '');
+    if (ng) $('gridnote').textContent = ` Since 8 December the square is also filled by ${ng === 289 ? 'a grid of 289 computed shapes, 17 × 17' : ng + ' computed shapes of a 17 × 17 grid (the run stopped at its time limit before the rest)'}, μ and λ in steps of a factor 2^(1/4) ≈ 1.19, so no chosen shape is more than a factor of about 1.13 from a computed one. Their maps have a quarter of the pixels (480 × 270) and the same 31.9 s watch.`;
     if (!SH.length) { $('read').textContent = 'no stored maps found'; window.__ready = true; return; }
     const mu0 = Number(Q.get('mu')) || 1, lam0 = Number(Q.get('lam')) || 1;
     setShape(Math.log2(mu0), Math.log2(lam0)); showLoad(); pump();
@@ -290,7 +296,7 @@ window.__state = () => ({ U, V, shown: shown && { c: shown.c, i: shown.i, mu: sh
                           bitmaps: SH.filter(s => s.L.p.bmp).length + SH.filter(s => s.L.f.bmp).length });
 window.__check = async () => {
     if (!shown || fading || shownLayer !== 'f') return null; const b = await createImageBitmap(shown.L.f.blob), M = C[topI], c = document.createElement('canvas'); c.width = M.width; c.height = M.height;
-    const x = c.getContext('2d'); x.drawImage(b, 0, 0, M.width, M.height); const A = x.getImageData(0, 0, c.width, c.height).data, B = X[topI].getImageData(0, 0, c.width, c.height).data;
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, M.width, M.height); const A = x.getImageData(0, 0, c.width, c.height).data, B = X[topI].getImageData(0, 0, c.width, c.height).data;
     let diff = 0, opaque = 0; for (let i = 0; i < A.length; i += 4) { if (B[i + 3] === 255) opaque++; if (A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2] || A[i + 3] !== B[i + 3]) diff++; }
     return { pixels: A.length / 4, opaque, differing: diff, w: b.width, h: b.height };
 };

@@ -14,9 +14,9 @@ for meta_file in sorted(glob.glob(os.path.join(IN, 'S_*.json'))):
     frames = []; ok_all = True
     for f in sorted((x for x in M['frames'] if x['kind'] == 'kick'), key=lambda x: x['k']):
         t = np.load(os.path.join(IN, f['file'])); rgb = np.round(WS.colour(np.nan_to_num(t, nan=-1.0), watch)).astype(np.uint8)
-        name = f"kick_{f['k']:02d}.png"; Image.fromarray(rgb, 'RGB').save(os.path.join(OUT, sweep, name), optimize=True)
+        name = f"kick_{f['k']:03d}.png" if 'ij' in f else f"kick_{f['k']:02d}.png"; Image.fromarray(rgb, 'RGB').save(os.path.join(OUT, sweep, name), optimize=True)
         back = np.asarray(Image.open(os.path.join(OUT, sweep, name)).convert('RGB')); ok = bool((back == rgb).all()); ok_all &= ok
-        frames.append(dict(k=f['k'], file=name, mu=f['mu'], lam=f['lam'], E_top=f['E_top'], R=f['grid']['R'], X=f['grid']['X'], Y=f['grid']['Y'],
+        frames.append(dict(k=f['k'], file=name, mu=f['mu'], lam=f['lam'], **({'ij': f['ij']} if 'ij' in f else {}), E_top=f['E_top'], R=f['grid']['R'], X=f['grid']['X'], Y=f['grid']['Y'],
                            parted=float((t >= 0).mean()), readback=ok))
     json.dump(dict(sweep=sweep, note=M['note'], watch_s=watch, scale='tools/fig13/watch_scale.py (warm, 0.3 s to 958 s; this watch uses up to 31.9 s)',
                    axes=f['grid'].get('axes', ''), frames=frames, readback_all=ok_all), open(os.path.join(OUT, sweep, 'frames.json'), 'w'), indent=1)
