@@ -59,6 +59,13 @@ parting time t*.
   rate x (upload latency + 120 s) behind the frontier, so it never waits; it looks for new chunks every 30 s. Buttons: live, x10, x100,
   from 0 s. If the container restarts, the engine and live.py must be started again (engine.py resumes from the newest checkpoint).
   State of the run: `notes/fig13/eye-live/state.md`.
+- From 2100 s to 7200 s (Numa, 8 December: stop at 7200 s; run on Kaggle CPU, resumed from R2), because the container is shut down
+  a few minutes after its thread goes quiet. `transit.py store LOCAL=REL` puts a file in R2 (the 2100 s checkpoint went first);
+  `kaggle_launch.py` builds the Kaggle script from `kaggle_watch.py`, which clones this repository at a pinned commit, downloads setup,
+  checkpoint and scale v2 from R2 with SHA-256 checks, runs `engine.py --no-upload --stop-s 7200` (asking it to stop at a checkpoint
+  before Kaggle's 12 h limit), runs `live.py` once with `EYELIVE_NO_UPLOAD=1 EYELIVE_ONCE=1`, and writes `land.json` (file, key, SHA-256).
+  After the run, `transit.py kaggle OWNER/KERNEL TAG` stores those files in R2 under the same keys as before (checkpoints every 500 s and
+  the last, pictures and their numbers, stream chunks, log, timing); the player then catches up in one step.
 
 ## Islands, the Jacobi metric and the film "One pendulum, one ruler" (big-space session, 6–7 December 2026)
 - `kaggle_topology.py` (Kaggle CPU, run `fig-13-topology`): at 40 J the strobe section θ₁ = 0, ω₁ > 0 of 290 motions (the calm and wild
