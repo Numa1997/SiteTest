@@ -25,12 +25,25 @@ SWEEPS['cdiag48'] = dict(note='curve: mu = lam = s, s from 1/4 to 4 (48 frames, 
                          mu=[float(x) for x in np.geomspace(0.25, 4.0, 48)], lam=[float(x) for x in np.geomspace(0.25, 4.0, 48)], kinds=['kick'])
 SWEEPS['canti48'] = dict(note='curve: mu = s, lam = 1/s, s from 1/4 to 4 (48 frames, log-spaced): a short heavy lower rod turns into a long light one',
                          mu=[float(x) for x in np.geomspace(0.25, 4.0, 48)], lam=[float(x) for x in 1.0 / np.geomspace(0.25, 4.0, 48)], kinds=['kick'])
+# Shape grid (8 December 2026, thread "Fix the shape slider"; Numa: fill the (mu, lam) plane for the two-bar slider): 17 x 17 shapes,
+# mu = 2^(i/4 - 2), lam = 2^(j/4 - 2), i, j = 0..16 (1/4 to 4 in factors of 2^(1/4)), kick maps 480 x 270 (a quarter of the pixels of the
+# curves), the same watch (100 units = 31.9 s), step, twin and threshold as the four curves, so the 192 curve maps stay valid beside it.
+# Order: the 81 shapes of the 9 x 9 sub-grid (even i, j) first, then the other 208, so a stop at the time budget still leaves an even grid.
+# Every kick not parted within the watch keeps its final state (pendulum and twin, 8 float64) in S_grid17_state_KKK.npz, so a longer watch
+# can continue from there instead of starting again.
+_G17 = [(i, j) for i in range(0, 17, 2) for j in range(0, 17, 2)] + [(i, j) for i in range(17) for j in range(17) if i % 2 or j % 2]
+SWEEPS['grid17'] = dict(note='grid: mu = 2^(i/4-2), lam = 2^(j/4-2), i, j = 0..16 (17 x 17 = 289 shapes, 9 x 9 sub-grid first), kick maps 480 x 270',
+                        mu=[2.0 ** (i / 4 - 2) for i, j in _G17], lam=[2.0 ** (j / 4 - 2) for i, j in _G17], ij=_G17, kinds=['kick'], keep_state=True)
 SWEEPS['one'] = dict(note='mu = lam = 1 exactly (the published machine), the frame the films start from', mu=[1.0], lam=[1.0], kinds=['kick', 'angle'])
 RUN = dict(px_kick=[960, 540], px_angle=[720, 720], kfac=4.0, watch_units=100.0, h0=0.05 / 120, step_mult=2, thr=0.1, twin=1e-4, chunk=4000,
            budget_s=4.0 * 3600, check_n=256)
+if SWEEP == 'grid17': RUN.update(px_kick=[480, 270], budget_s=5400.0)   # budget: the quota left after the eye run's worst case, with margin
 if SMOKE: RUN.update(px_kick=[32, 18], px_angle=[24, 24], watch_units=6.0, chunk=500, check_n=16)
 if SMOKE:
-    for v in SWEEPS.values(): v['mu'] = v['mu'][::47]; v['lam'] = v['lam'][::47]
+    for v in SWEEPS.values():
+        st = 47 if len(v['mu']) == 48 else 100
+        v['mu'] = v['mu'][::st]; v['lam'] = v['lam'][::st]
+        if 'ij' in v: v['ij'] = v['ij'][::st]
 G = 9.8; T0 = time.time()
 def now(): return time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(time.time() + 3600)) + ' Berlin'
 def log(m):
@@ -83,20 +96,22 @@ def advance(Q, TS, k0, nsteps, h, thr2, A, B, C, U1, U2):
         if (a2 - a) ** 2 + (b2 - b) ** 2 + (p2 - p) ** 2 + (q2 - q) ** 2 >= thr2: TS[i] = k0 + k; break
     Q[i, 0] = a; Q[i, 1] = b; Q[i, 2] = p; Q[i, 3] = q; Q[i, 4] = a2; Q[i, 5] = b2; Q[i, 6] = p2; Q[i, 7] = q2
 
-def gpu_frame(T1, T2, P1, P2, P, nstep, h):
+def gpu_frame(T1, T2, P1, P2, P, nstep, h, state=False):
     n = T1.size; Q = np.zeros((n, 8)); Q[:, 0] = T1; Q[:, 1] = T2; Q[:, 2] = P1; Q[:, 3] = P2; Q[:, 4] = T1 + RUN['twin']; Q[:, 5] = T2; Q[:, 6] = P1; Q[:, 7] = P2
     TS = np.full(n, -1, np.int64); idx = np.arange(n); dQ = cuda.to_device(Q); dT = cuda.to_device(TS); k = 0
     while k < nstep:
         m = min(RUN['chunk'], nstep - k)
         advance[(idx.size + 255) // 256, 256](dQ, dT, k, m, h, RUN['thr'] ** 2, P['A'], P['B'], P['C'], P['U1'], P['U2']); cuda.synchronize(); k += m
         ts = dT.copy_to_host(); act = ts < 0
-        if not act.any(): TS[idx] = ts; break
+        if not act.any(): TS[idx] = ts; idx = idx[:0]; break
         if act.mean() < 0.6:                                           # take finished starts off the GPU
             TS[idx[~act]] = ts[~act]; keep = np.flatnonzero(act); Qh = dQ.copy_to_host()[keep]; idx = idx[keep]
             dQ = cuda.to_device(Qh); dT = cuda.to_device(np.full(keep.size, -1, np.int64))
     else:
         TS[idx] = dT.copy_to_host()
-    return TS
+    if not state: return TS
+    Qe = dQ.copy_to_host() if idx.size else np.zeros((0, 8)); left = TS[idx] < 0 if idx.size else np.zeros(0, bool)
+    return TS, idx[left].astype(np.int32), Qe[:idx.size][left]
 
 @njit(parallel=True)
 def cpu_frame(T1, T2, P1, P2, nstep, h, thr2, A, B, C, U1, U2, twin):
@@ -147,10 +162,14 @@ def main():
                     if time.time() - T0 > RUN['budget_s']: log('time budget reached; stopping'); jobs.clear(); return
                     k, kind = jobs.pop(0)
                 P = machine(sw['mu'][k], sw['lam'][k]); T1, T2, P1, P2, gm = grid(kind, P); t = time.time()
-                TS = gpu_frame(T1, T2, P1, P2, P, nstep, h); W, H = gm['px']
-                tstar = np.where(TS >= 0, TS * h, -1.0).astype(np.float32).reshape(H, W); name = f'S_{SWEEP}_{kind}_{k:02d}.npy'
+                if sw.get('keep_state'):
+                    TS, sidx, sQ = gpu_frame(T1, T2, P1, P2, P, nstep, h, state=True)
+                    np.savez(os.path.join(OUT, f'S_{SWEEP}_state_{k:03d}.npz'), idx=sidx, Q=sQ, steps=np.int64(nstep), h=np.float64(h))
+                else: TS = gpu_frame(T1, T2, P1, P2, P, nstep, h)
+                W, H = gm['px']
+                tstar = np.where(TS >= 0, TS * h, -1.0).astype(np.float32).reshape(H, W); name = f'S_{SWEEP}_{kind}_{k:03d}.npy' if 'ij' in sw else f'S_{SWEEP}_{kind}_{k:02d}.npy'
                 np.save(os.path.join(OUT, name), tstar)
-                rec = dict(file=name, kind=kind, k=k, mu=sw['mu'][k], lam=sw['lam'][k], **P, grid=gm, parted=float((TS >= 0).mean()), seconds=time.time() - t, gpu=dev)
+                rec = dict(file=name, kind=kind, k=k, mu=sw['mu'][k], lam=sw['lam'][k], **({'ij': sw['ij'][k]} if 'ij' in sw else {}), **P, grid=gm, parted=float((TS >= 0).mean()), seconds=time.time() - t, gpu=dev)
                 with lock:
                     meta['frames'].append(rec); json.dump(meta, open(os.path.join(OUT, f'S_{SWEEP}.json'), 'w'), indent=1)
                 log(f'{name}: mu {rec["mu"]:.4f} lam {rec["lam"]:.4f}, parted {rec["parted"]:.4f}, {rec["seconds"]:.0f} s on GPU {dev}')
