@@ -16,8 +16,13 @@ web-tool-ladder; one line per milestone (Berlin times); no frequent polling; com
   Rate ~0.21 s pendulum time per s. Expected Berlin times: 500 s ~16:00 (first R2 upload), 2000 s ~18:00, 3600 s ~20:05, 7200 s ~01:00 (9 Dec).
 - R2 keys: data/fig13/fractal-time/eye-live/v1/{setup/setup.npz, state/k<step>.npz (every 500 s), pics/t<seconds 7 digits>.png
   (every 100 s), logs/run-k<step>.log, checks/check2000.json}. Link form https://phyeinusul.com/r2/<key>.
-- Viewer page merged to main 8 Dec 15:42 Berlin (PR 252): https://phyeinusul.com/simulations/fig13/eye-live (unlisted, not linked from
-  the Fig. 13 page; placement is the organiser's call via the coordinator).
+- Container restarted by itself ~15:55 Berlin and killed the engine; resumed 16:01 from k0000960000 (400 s, SHA checked). After any
+  restart run tools/fig13/eye_live/ensure.sh (copy in container at /home/claude/work/eyelive/tools/): starts engine.py and live.py if absent.
+  A silent send_later check every 30 min runs it.
+- Live player (Numa's "buffered stream", coordinator 15:57 Berlin), PR 253 on main 16:03 Berlin: https://phyeinusul.com/simulations/fig13/eye-live
+  live.py writes stream/c<seq>.bin/.json from each pair of checkpoints (seq = step/240000) and uploads via store.py. Page replays the eye
+  from the stream at the compute rate, buffer = 100 s + rate x (latency + 120 s). Unlisted; placement is the organiser's call.
+- A 5-min picture cadence would need an engine restart; the auto-mode check refused pausing the run, and the stream made it unnecessary.
 
 ## Left
 - Verify the first upload (container: run1/stored/*.json, eyelive/store.log) after 500 s; check the picture key answers.
