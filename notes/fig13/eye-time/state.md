@@ -67,3 +67,5 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
   legend scene 6 with the formula and why log (12.2 % part within 10 s). Lighting off (colours exact in 3-D). Plateau black.
   Map/straightening picture: tools/fig13/eye_time/sheared13.py -> sheared13.png (stored eye + rerun eye kicks to 2000 s).
   Measured contrast vs black: 958 s 1.70:1, 2000 s 1.51:1 (reported to the coordinator, not changed here). 24 scenes, 288 s.
+- 14:45 Berlin: Numa fixed the ramp: black, dark red, red, light red, yellow. Stops s0 #ffe94a, s0.15 #ff6b5e, s0.40 #e00f1a, s1 #6a0010.
+  Bar now runs black (left) to yellow (right), time running right to left. Contrast vs black: 958 s 2.33:1, 2000 s 2.07:1, 10 s 4.74:1.

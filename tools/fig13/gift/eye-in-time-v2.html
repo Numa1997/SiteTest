@@ -93,14 +93,14 @@ function scenes() {
         ['stand', 12.5, '5 · STAND IT UP', 'Redraw it upright', 'Slide, stretch and turn the paper until equal energies lie on circles. Across is now spin: both rods turning together. Up: the bend of the elbow.'],
         ['scale', 16, '6 · THE COLOURS', 'Colour is the parting time', 'Yellow parted first, red for most, darkest red last. Black: never parted within 2000 seconds. Equal steps along the bar are equal factors of time.'],
         ['clock2', 10, '7 · THE CLOCK', 'Start a clock, light each point', 'All points start black. When a strike and its twin part, its point lights up in the colour of that moment on the bar.'],
-        ['sec2', 12.5, '8 · THE FIRST SECOND', 'Chaos starts on two lines', 'In the first second only a few strikes part, yellow to orange, along two lines at 60 degrees, where the elbow just folds over.'],
-        ['ten2', 11, '9 · TEN SECONDS', 'Most chaos is quick', `By ten seconds, ${pct0(m10.share)} of the strikes between 9.8 and 39.2 joules have parted. Bright red fills that ring.`],
+        ['sec2', 12.5, '8 · THE FIRST SECOND', 'Chaos starts on two lines', 'In the first second only a few strikes part, yellow, along two lines at 60 degrees, where the elbow just folds over.'],
+        ['ten2', 11, '9 · TEN SECONDS', 'Most chaos is quick', `By ten seconds, ${pct0(m10.share)} of the strikes between 9.8 and 39.2 joules have parted. Light red and red fill that ring.`],
         ['hund2', 11.5, '10 · A HUNDRED SECONDS', 'Slower chaos creeps inward', 'From 10 to 100 seconds the new points are a deeper red, and some lie below 9.8 joules, where no rod can go over the top.'],
         ['far2', 11.5, '11 · TO 958 SECONDS', 'Out to 600 joules', 'Zoom out to harder strikes. Up to 958 seconds the new points grow darker red still. The earlier films stopped here.'],
         ['late2', 16, `12 · TO ${end} SECONDS`, 'What the long wait adds', late ? `Earlier points are dimmed and the late ones ringed: ${big(late)} more strikes part, very dark red, ${near} of them near the 60-degree lines.` : `From 958 to ${end} seconds no more strikes part.`],
         ['read2', 15, '13 · READ THE COLOURS', 'One colour, one stretch of time', 'Each stretch of the bar, in turn, lights only the strikes that parted then. The colour of a point is its parting time.'],
         ['height', 12, '14 · A THIRD AXIS', 'Height: how soon it parted', 'Tilt the map. Height will show how soon the twins parted: the sooner, the taller. The ruler: 0.3 s at the top, never on the floor.'],
-        ['rise', 11, '15 · THE HEIGHT', 'Colour and height agree', 'Each point rises. Height and colour show the same parting time: tall and yellow-red parted soon, low and dark red parted late.'],
+        ['rise', 11, '15 · THE HEIGHT', 'Colour and height agree', 'Each point rises. Height and colour show the same parting time: tall and yellow or light red parted soon, low and dark red late.'],
         ['clock3', 8, '16 · THE CLOCK AGAIN', 'The same clock, in 3-D', 'Everything sinks. Each point rises when the clock reaches its parting time, to the height the ruler gives.'],
         ['grow3', 16, '17 · RISING', 'Soon and tall, late and low', 'The first partings stand up first and highest. Each later one rises later and lower, because it parted later.'],
         ['beyond', 13, `18 · TO ${end} SECONDS`, 'The long wait, in 3-D', `From 958 to ${end} seconds the late strikes rise, dark red and low, just above the black floor of the calm ones.`],
@@ -324,12 +324,13 @@ function rgb2oklab(c) {
     const l = Math.cbrt(0.4122214708 * lin[0] + 0.5363325363 * lin[1] + 0.0514459929 * lin[2]), m = Math.cbrt(0.2119034982 * lin[0] + 0.6806995451 * lin[1] + 0.1073969566 * lin[2]), s = Math.cbrt(0.0883024619 * lin[0] + 0.2817188376 * lin[1] + 0.6299787005 * lin[2]);
     return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
 }
-// the Fig. 13 colour scale (Numa, 8 Dec 2026), the same in every part: never parted = black; parted: s = ln(t / 0.3 s) / ln(10000 s / 0.3 s),
-// clamped to 0..1, stops in sRGB at s 0 yellow #ffe94a, s 0.2 red #e8101a (2.4 s), s 1 dark red #400006 (10 000 s); linear between stops
-const S_HI = 10000, STOPS = [[0, [255, 233, 74]], [0.2, [232, 16, 26]], [1, [64, 0, 6]]];
+// the Fig. 13 colour scale (Numa, 8 Dec 2026, second version), the same in every part. One ramp: black (never parted), dark red (latest),
+// red, light red, yellow (earliest). s = ln(t / 0.3 s) / ln(10000 s / 0.3 s) clamped to 0..1; sRGB stops s 0 #ffe94a, s 0.15 #ff6b5e,
+// s 0.40 #e00f1a, s 1 #6a0010; linear between stops
+const S_HI = 10000, STOPS = [[0, [255, 233, 74]], [0.15, [255, 107, 94]], [0.40, [224, 15, 26]], [1, [106, 0, 16]]];
 const scaleS = t => clamp(Math.log(Math.max(t, 1e-9) / 0.3) / Math.log(S_HI / 0.3), 0, 1);
 function fig13RGB(t) {
-    if (!(t >= 0)) return [0, 0, 0]; const s = scaleS(t), k = s <= 0.2 ? 0 : 1, [s0, c0] = STOPS[k], [s1, c1] = STOPS[k + 1], u = (s - s0) / (s1 - s0);
+    if (!(t >= 0)) return [0, 0, 0]; const s = scaleS(t); let k = 0; while (k < STOPS.length - 2 && s > STOPS[k + 1][0]) k++; const [s0, c0] = STOPS[k], [s1, c1] = STOPS[k + 1], u = (s - s0) / (s1 - s0);
     return [0, 1, 2].map(i => Math.round(c0[i] + (c1[i] - c0[i]) * u));
 }
 const colT = t => `rgb(${fig13RGB(t).join(',')})`;
@@ -339,17 +340,17 @@ function colOld(t) {
 }
 const SB = { x: 70, y: 968, w: 884, h: 20 };
 function scaleBar(g, T, alpha, hand, band, B0) {
-    if (alpha <= 0.01) return; const b = B0 || SB, X = t => b.x + scaleS(t) * b.w; g.save(); g.globalAlpha = alpha; g.fillStyle = 'rgba(13,8,9,.75)'; g.fillRect(b.x - 64, b.y - 30, b.w + 114, b.h + 62);
-    for (let i = 0; i < b.w; i++) { g.fillStyle = colT(0.3 * (S_HI / 0.3) ** (i / (b.w - 1))); g.fillRect(b.x + i, b.y, 1.5, b.h); }
+    if (alpha <= 0.01) return; const b = B0 || SB, X = t => b.x + (1 - scaleS(t)) * b.w; g.save(); g.globalAlpha = alpha; g.fillStyle = 'rgba(13,8,9,.75)'; g.fillRect(b.x - 64, b.y - 30, b.w + 114, b.h + 62);
+    for (let i = 0; i < b.w; i++) { g.fillStyle = colT(0.3 * (S_HI / 0.3) ** (1 - i / (b.w - 1))); g.fillRect(b.x + i, b.y, 1.5, b.h); }
     // never parted: black, with an outline so it shows on the dark page
     g.fillStyle = '#000'; g.fillRect(b.x - 54, b.y, 34, b.h); g.strokeStyle = MUTED; g.lineWidth = 1; g.strokeRect(b.x - 54.5, b.y - .5, 35, b.h + 1);
     // beyond this watch (2000 s .. 10 000 s): on the scale, not in the data
-    const xe = X(T_END); g.fillStyle = 'rgba(13,8,9,.55)'; g.fillRect(xe, b.y, b.x + b.w - xe, b.h);
-    const xh = X(T); if (hand) { g.fillStyle = 'rgba(13,8,9,.8)'; g.fillRect(xh, b.y, Math.max(0, xe - xh), b.h); }
+    const xe = X(T_END); g.fillStyle = 'rgba(13,8,9,.55)'; g.fillRect(b.x, b.y, xe - b.x, b.h);
+    const xh = X(T); if (hand) { g.fillStyle = 'rgba(13,8,9,.8)'; g.fillRect(xe, b.y, Math.max(0, xh - xe), b.h); }
     g.font = '17px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'center';
-    for (const [t, s] of [[0.3, '0.3 s'], [1, '1'], [10, '10'], [100, '100'], [1000, '1000'], [T_END, `${Math.round(T_END)}`], [S_HI, '10⁴ s']]) { const x = X(t); g.fillRect(x, b.y + b.h, 1, 6); g.fillText(s, x, b.y + b.h + 24); }
+    for (const [t, s] of [[0.3, '0.3 s'], [1, '1'], [10, '10'], [100, '100'], [1000, ''], [T_END, `${Math.round(T_END)}`], [S_HI, '10⁴ s']]) { const x = X(t); g.fillRect(x, b.y + b.h, 1, 6); g.fillText(s, x, b.y + b.h + 24); }
     g.fillText('never', b.x - 37, b.y - 8);
-    if (band >= 0) { const b0 = X(Math.max(BANDS[band][0], T_LO)), b1 = X(Math.min(BANDS[band][1], T_END)); g.strokeStyle = ACC; g.lineWidth = 3; g.strokeRect(b0 - 2, b.y - 5, b1 - b0 + 4, b.h + 10); }
+    if (band >= 0) { const b1 = X(Math.max(BANDS[band][0], T_LO)), b0 = X(Math.min(BANDS[band][1], T_END)); g.strokeStyle = ACC; g.lineWidth = 3; g.strokeRect(b0 - 2, b.y - 5, b1 - b0 + 4, b.h + 10); }
     if (hand) { g.fillStyle = INK; g.beginPath(); g.moveTo(xh, b.y - 3); g.lineTo(xh - 10, b.y - 18); g.lineTo(xh + 10, b.y - 18); g.closePath(); g.fill(); g.fillRect(xh - 1, b.y - 3, 2, b.h + 6); }
     g.restore();
 }
@@ -503,11 +504,11 @@ function legend(g, f) {
     const B = { x: 120, y: 250, w: 840, h: 46 }; scaleBar(g, T_END, a, false, -1, B);
     const P = PIC.wide, s10 = litShare(P, 10), lines = [
         ['colour of a strike that parted at time t:', INK], ['s = ln(t / 0.3 s) / ln(10 000 s / 0.3 s)', ACC],
-        ['s = 0: yellow (0.3 s)   s = 0.2: red (2.4 s)', INK2], ['s = 1: dark red (10 000 s, beyond this watch)', INK2],
+        ['black: never, then dark red (latest), red,', INK2], ['light red, yellow (earliest)', INK2], ['s 0 yellow (0.3 s)  0.15 light red (1.4 s)', INK2], ['s 0.40 red (20 s)  1 dark red (10 000 s)', INK2],
         [`this watch ends at ${Math.round(T_END)} s: s = ${scaleS(T_END).toFixed(3)}`, INK2], [`black: never parted within ${Math.round(T_END)} s`, INK],
         ['why stretched: ' + pct1(s10) + ' of all strikes part within 10 s.', INK], [`On a bar linear in seconds up to ${Math.round(T_END)} s they would`, INK2], [`all crowd into its first ${(100 * 10 / T_END).toFixed(1)} %.`, INK2]];
     g.save(); g.globalAlpha = a; g.font = '25px "IBM Plex Mono", monospace'; g.textAlign = 'left';
-    lines.forEach(([txt, col], i) => { const u = ramp('scale', f, 0.8 + 0.5 * i, 0.8); g.globalAlpha = a * u; g.fillStyle = col; g.fillText(txt, 90, 400 + i * 52 + (i >= 6 ? 30 : 0)); });
+    lines.forEach(([txt, col], i) => { const u = ramp('scale', f, 0.8 + 0.5 * i, 0.8); g.globalAlpha = a * u; g.fillStyle = col; g.fillText(txt, 70, 390 + i * 50 + (i >= 8 ? 26 : 0)); });
     g.restore();
 }
 
@@ -634,10 +635,10 @@ function checks() {
     }
     // the scale itself: stops, the place of 2000 s, never = black; every strike coloured by it (an independent evaluation of the stops)
     { const hx = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), eq = (a, b) => a.every((v, i) => v === b[i]);
-      const ok = eq(fig13RGB(0.3), hx('#ffe94a')) && eq(fig13RGB(0.3 * (S_HI / 0.3) ** 0.2), hx('#e8101a')) && eq(fig13RGB(S_HI), hx('#400006')) && eq(fig13RGB(-1), [0, 0, 0]);
-      add('colour scale: stops #ffe94a, #e8101a, #400006 at s 0, 0.2, 1; never parted black', ok && Math.abs(scaleS(2000) - 0.845) < 0.0005, `2000 s at s = ${scaleS(2000).toFixed(4)}, 958 s at ${scaleS(958).toFixed(3)}, 10 s at ${scaleS(10).toFixed(3)}`); }
+      const at = s => 0.3 * (S_HI / 0.3) ** s, ok = eq(fig13RGB(0.3), hx('#ffe94a')) && eq(fig13RGB(at(0.15)), hx('#ff6b5e')) && eq(fig13RGB(at(0.40)), hx('#e00f1a')) && eq(fig13RGB(S_HI), hx('#6a0010')) && eq(fig13RGB(-1), [0, 0, 0]);
+      add('colour scale: stops #ffe94a, #ff6b5e, #e00f1a, #6a0010 at s 0, 0.15, 0.40, 1; never parted black', ok && Math.abs(scaleS(2000) - 0.845) < 0.0005, `2000 s at s = ${scaleS(2000).toFixed(4)}, 958 s at ${scaleS(958).toFixed(3)}, 10 s at ${scaleS(10).toFixed(3)}`); }
     for (const nm of ['wide', 'inner']) { const P = PIC[nm]; let bad = 0, n = 0; for (let i = 0; i < P.n * P.n; i += 3) { const v = P.t[i]; if (Number.isNaN(v)) continue; n++;
-        let ref = [0, 0, 0]; if (v >= 0) { const sv = Math.min(1, Math.max(0, Math.log(v / 0.3) / Math.log(10000 / 0.3))); ref = sv <= 0.2 ? [255 + (232 - 255) * sv / 0.2, 233 + (16 - 233) * sv / 0.2, 74 + (26 - 74) * sv / 0.2] : [232 + (64 - 232) * (sv - 0.2) / 0.8, 16 + (0 - 16) * (sv - 0.2) / 0.8, 26 + (6 - 26) * (sv - 0.2) / 0.8]; }
+        let ref = [0, 0, 0]; if (v >= 0) { const sv = Math.min(1, Math.max(0, Math.log(v / 0.3) / Math.log(10000 / 0.3))), Sx = [0, 0.15, 0.40, 1], Cx = [[255, 233, 74], [255, 107, 94], [224, 15, 26], [106, 0, 16]]; let j = 0; while (j < 2 && sv > Sx[j + 1]) j++; const u = (sv - Sx[j]) / (Sx[j + 1] - Sx[j]); ref = [0, 1, 2].map(c => Cx[j][c] + (Cx[j + 1][c] - Cx[j][c]) * u); }
         if (ref.some((x, c) => Math.abs(Math.round(x) - P.pc[3 * i + c]) > 0)) bad++; }
       add(`${nm}: every strike in the colour of its parting time on the scale`, bad === 0 && n > 1000, `${n} strikes tested, ${bad} wrong`); }
     { const lum = c => { const l = c.map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; }, cr = t => (lum(fig13RGB(t)) + 0.05) / 0.05;
