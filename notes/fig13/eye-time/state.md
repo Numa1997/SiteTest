@@ -95,3 +95,11 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
   page and in the watch's own kernel (exact build), checked 16:12 Berlin.
 - When 2000 s lands: tools/fig13/eye_time/build_v3.sh <work>; then store as data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-v3.mp4
   (+ sheared13-v3.png) via a film-transit branch; index in notes/fig13/runs/r2/eye-in-time-film.json; reply with link and time.
+
+## 8 Dec 18:35 Berlin: v3 test stills on the real 2000 s checkpoint (no render yet)
+- CHECK_ONLY build on state/k0004800000.npz: all checks pass (first strike page step 4138 = stored 1.72417 s; watch classes match).
+- Classes of 205,892 strikes at 2000 s: chaos 26,188; shear 2,324; between 5,822; unmeasured 0; parted 34,334 (16.68 %).
+  After 958 s: 301 part (238 shear, 41 chaos). Shear by 1 s: 103; by 10 s: 1,422; by 958 s: 2,086. First second: 531 strikes, at 60.3 deg.
+- Open: "between" (class 3) is painted on the chaos scale; shear also parts early, not only late.
+- Test sheets in R2 (run 48119574734, read back): data/fig13/fractal-time/2026-12-08/eye-in-time/v3-test-sheet-1.jpg (e5be4134...),
+  v3-test-sheet-2.jpg (a5e53468...). Full render waits for Numa's go-ahead (standing rule: test stills first).
