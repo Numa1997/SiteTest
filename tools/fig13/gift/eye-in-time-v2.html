@@ -104,8 +104,11 @@ function scenes() {
         ['grow3', 16, '16 · RISING', 'Soon and tall, late and low', 'The first partings stand up first and highest. Each later one rises later and lower, because it parted later.'],
         ['beyond', 13, `17 · TO ${end} SECONDS`, 'The long wait, in 3-D', `From 958 to ${end} seconds the late strikes rise, blue and low, just above the floor of the calm ones.`],
         ['calm', 9.5, '18 · WHAT STAYS CALM', 'The floor that never rose', `${pct0(1 - mEnd)} of the strikes never parted in ${end} seconds. Their twins still swing side by side.`],
-        ['curve', 11, '19 · THE CURVE', 'Fast, then almost nothing', 'The share of strikes parted, against the clock on a stretched scale: a steep climb before ten seconds, then a slow creep.'],
-        ['whole', 12, '20 · THE WHOLE', `The eye, watched ${end} seconds`, 'One more turn, then straight down: the flat map again, each point one strike, its colour its parting time.'],
+        ['flip', 14, '19 · TURN IT OVER', 'Now height is waiting time', `The same strikes, height reversed: the longer a strike took to part, the higher it stands. Not parted in ${end} seconds: the flat grey top.`],
+        ['clock4', 16, '20 · THE CLOCK, ONCE MORE', 'Calm rises, chaos stays behind', 'Run the clock again. Every point not yet parted rises with it; a point that parts stops where it is. Chaos is left as canyons.'],
+        ['plateau', 11, '21 · THE PLATEAU', `Not parted within ${end} seconds`, `At ${end} seconds the ${pct0(1 - mEnd)} that never parted lift to the grey top. The blue strikes just below it parted late.`],
+        ['curve', 11, '22 · THE CURVE', 'Fast, then almost nothing', 'The share of strikes parted, against the clock on a stretched scale: a steep climb before ten seconds, then a slow creep.'],
+        ['whole', 13, '23 · ONE MAP, TWO LANDSCAPES', 'The same data, turned over', 'Flip back. Tall for soon or tall for late: the same strikes and colours as the flat map, each point one strike.'],
     ];
 }
 const sec = (name, f) => (f - ST[name][0]) / FPS;
@@ -141,14 +144,19 @@ let FIRSTC, LATEC, LATEINFO;
 // ====================================================================== WebGL: the surface. One vertex per stored strike; height from the clock; colour from the nearest strike
 const VS = `#version 300 es
 precision highp float; precision highp int;
-uniform highp sampler2D uT; uniform int uN, uStride; uniform float uR, uClock, uTend, uHs; uniform mat4 uPV;
+uniform highp sampler2D uT; uniform int uN, uStride; uniform float uR, uClock, uTend, uHs, uFlip, uGap; uniform mat4 uPV;
 out vec2 vXY; out vec3 vNrm; out float vNo;
 float tAt(int i, int j) { return texelFetch(uT, ivec2(clamp(i, 0, uN - 1), clamp(j, 0, uN - 1)), 0).r; }
+// u: where a time lies on the log scale from 0.3 s to the end of the watch
+float ulog(float t) { return clamp(log(max(t, 0.3) / 0.3) / log(uTend / 0.3), 0.0, 1.0); }
 float hgt(float t) {
-    if (t < 0.0 || t > uClock) return 0.0;
-    float s = clamp(log(uTend / max(t, 0.3)) / log(uTend / 0.3), 0.0, 1.0);
-    float r = smoothstep(0.0, 1.0, log(uClock / max(t, 1e-6)) / log(1.6));
-    return uHs * (0.12 + 0.88 * s) * r;
+    if (t < -2.5) return 0.0;
+    bool lit = t >= 0.0 && t <= uClock;
+    // tall = parted sooner (rising once the clock passes t*)
+    float soon = lit ? uHs * (0.12 + 0.88 * (1.0 - ulog(t))) * smoothstep(0.0, 1.0, log(uClock / max(t, 1e-6)) / log(1.6)) : 0.0;
+    // tall = parted later: a point not parted yet rides the clock; once parted it stays at its t*; never parted: the plateau above the end
+    float late = lit ? uHs * (0.05 + 0.85 * ulog(t)) : uHs * (0.05 + 0.85 * ulog(uClock) + uGap);
+    return mix(soon, late, uFlip);
 }
 void main() {
     int k = uStride, i = min((gl_VertexID / 2) * k, uN - 1), j = min((gl_InstanceID + (gl_VertexID % 2)) * k, uN - 1);
@@ -181,7 +189,7 @@ function setupGL() {
     const sh = (type, src) => { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s)); return s; };
     PROG = g.createProgram(); g.attachShader(PROG, sh(g.VERTEX_SHADER, VS)); g.attachShader(PROG, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(PROG);
     if (!g.getProgramParameter(PROG, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(PROG));
-    for (const u of ['uStride', 'uT', 'uC', 'uN', 'uR', 'uClock', 'uTend', 'uHs', 'uPV', 'uCut', 'uRelief', 'uFloor', 'uLight', 'uBand', 'uDim']) LOC[u] = g.getUniformLocation(PROG, u);
+    for (const u of ['uStride', 'uT', 'uC', 'uN', 'uR', 'uClock', 'uTend', 'uHs', 'uPV', 'uCut', 'uRelief', 'uFloor', 'uLight', 'uBand', 'uDim', 'uFlip', 'uGap']) LOC[u] = g.getUniformLocation(PROG, u);
     g.bindVertexArray(g.createVertexArray());
     for (const nm of ['inner', 'wide']) {
         const P = PIC[nm], n = P.n, tt = new Float32Array(n * n), rgba = new Uint8Array(4 * n * n);
@@ -217,10 +225,10 @@ function floorAt(C, sx, sy) {
     const nx = sx / W * 2 - 1, ny = 1 - sy / W * 2, dir = [0, 1, 2].map(i => -C.z[i] + nx * TANH * C.x[i] + ny * TANH * C.y[i]);
     if (dir[2] > -1e-4) return null; const s = -C.eye[2] / dir[2]; return [C.eye[0] + s * dir[0], C.eye[1] + s * dir[1]];
 }
-function drawSurface(C, T, Hs, relief, floorRGB, band, dim) {
-    band = band || [-1, 1e9]; dim = dim || 0;
+function drawSurface(C, T, Hs, relief, floorRGB, band, dim, flip, gap) {
+    band = band || [-1, 1e9]; dim = dim || 0; flip = flip || 0; gap = gap || 0;
     const g = GL; g.viewport(0, 0, W, W); g.clearColor(13 / 255, 8 / 255, 9 / 255, 1); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.enable(g.DEPTH_TEST); g.useProgram(PROG);
-    g.uniformMatrix4fv(LOC.uPV, false, new Float32Array(C.PV)); g.uniform1f(LOC.uClock, T); g.uniform1f(LOC.uTend, T_END); g.uniform1f(LOC.uHs, Hs); g.uniform1f(LOC.uRelief, relief); g.uniform2f(LOC.uBand, band[0], band[1]); g.uniform1f(LOC.uDim, dim);
+    g.uniformMatrix4fv(LOC.uPV, false, new Float32Array(C.PV)); g.uniform1f(LOC.uClock, T); g.uniform1f(LOC.uTend, T_END); g.uniform1f(LOC.uHs, Hs); g.uniform1f(LOC.uRelief, relief); g.uniform2f(LOC.uBand, band[0], band[1]); g.uniform1f(LOC.uDim, dim); g.uniform1f(LOC.uFlip, flip); g.uniform1f(LOC.uGap, gap);
     g.uniform3f(LOC.uFloor, ...floorRGB.map(v => v / 255)); const L = [-0.45, 0.55, 0.70], ll = Math.hypot(...L); g.uniform3f(LOC.uLight, ...L.map(v => v / ll));
     for (const nm of ['wide', 'inner']) {
         const F = FIELD[nm], n = F.P.n; g.uniform1i(LOC.uN, n); g.uniform1f(LOC.uR, F.P.R); g.uniform1i(LOC.uCut, 0);
@@ -245,6 +253,8 @@ function clockT(f) {
     if (after('clock3', f)) T = logRamp(T_END, z, ramp('clock3', f, 0.8, 2.6));
     if (after('grow3', f)) T = logRamp(z, T_OLD, ramp('grow3', f, 0.8, 13.5));
     if (after('beyond', f)) T = logRamp(T_OLD, T_END, ramp('beyond', f, 1.0, 9.5));
+    if (after('clock4', f)) T = logRamp(T_END, z, ramp('clock4', f, 0.6, 1.6));
+    if (after('clock4', f)) T = logRamp(z, T_END, ramp('clock4', f, 2.6, 12.6));
     return T;
 }
 // the share of the final height (half-width of the view) the quickest strike stands
@@ -267,10 +277,12 @@ function cam(f) {
     mv('tx', 0, 'grow3', 7.0, 5.0); mv('ty', 0, 'grow3', 7.0, 5.0); mv('hv', 28, 'grow3', 7.0, 5.0); mv('az', 40, 'grow3', 7.0, 9.0);
     mv('tx', LATEC[0], 'beyond', 0.5, 3.5); mv('ty', LATEC[1], 'beyond', 0.5, 3.5); mv('hv', 14, 'beyond', 0.5, 3.5); mv('tilt', 58, 'beyond', 0.5, 3.5);
     mv('tx', 0, 'beyond', 9.0, 3.2); mv('ty', 0, 'beyond', 9.0, 3.2); mv('hv', 28, 'beyond', 9.0, 3.2);
-    mv('az', 120, 'calm', 0.0, 9.5); mv('az', 200, 'curve', 0.0, 11.0); mv('az', 360, 'whole', 0.0, 7.5);
-    mv('tilt', 0, 'whole', 6.0, 4.5); mv('hv', 26, 'whole', 6.0, 4.5);
-    hf = lerp(hf, 0, ramp('whole', f, 6.0, 4.5)); relief = lerp(relief, 0, ramp('whole', f, 6.0, 4.5)); fl = lerp(fl, 0, ramp('whole', f, 6.0, 4.5));
-    return { c, Hs: hf * c.hv, Hfull: HF * c.hv, relief, floor: [0, 1, 2].map(i => lerp(0, [32, 24, 27][i], fl)) };
+    // calm, then the reversed landscape: oblique all the way (no look straight down), a slow turn
+    mv('az', 120, 'calm', 0.0, 9.5); mv('tilt', 62, 'flip', 0.5, 5.0); mv('az', 170, 'flip', 0.0, 14.0); mv('az', 230, 'clock4', 0.0, 16.0);
+    mv('az', 270, 'plateau', 0.0, 11.0); mv('az', 310, 'curve', 0.0, 11.0); mv('az', 384, 'whole', 0.0, 13.0); mv('tilt', 56, 'whole', 0.0, 6.0);
+    const flip = ramp('flip', f, 1.5, 5.0) * (1 - ramp('whole', f, 1.0, 6.0)), gap = 0.10 * (after('clock4', f) && !after('plateau', f) ? 0 : 1) * (after('clock4', f) ? ramp('plateau', f, 0.8, 3.0) : 1);
+    const fRGB = [0, 1, 2].map(i => lerp(lerp(0, [32, 24, 27][i], fl), [92, 88, 94][i], flip));
+    return { c, Hs: hf * c.hv, Hfull: HF * c.hv, relief, floor: fRGB, flip, gap };
 }
 // the dimming of the flat map: the late stretch alone, then one stretch of the bar at a time
 const BANDS = [[0, 1, '0.3–1 s'], [1, 10, '1–10 s'], [10, 100, '10–100 s'], [100, T_OLD, '100–958 s'], [T_OLD, 1e9, '958–2000 s']];
@@ -456,6 +468,25 @@ function ruler(g, C, Hs, alpha) {
     g.restore();
 }
 
+// the reversed landscape: height of a strike that parted at t (0.3 s low, the end of the watch high); never parted: the plateau above it
+const ulogJS = t => clamp(Math.log(Math.max(t, 0.3) / 0.3) / Math.log(T_END / 0.3), 0, 1);
+const hLateOf = (t, Hs) => Hs * (0.05 + 0.85 * ulogJS(t)), PLATEAU = 0.05 + 0.85 + 0.10;
+function rulerLate(g, C, Hs, alpha) {
+    if (alpha <= 0.01 || !(Hs > 0)) return; const b = floorAt(C, 120, 880); if (!b) return;
+    const p0 = proj(C, b[0], b[1], 0), p1 = proj(C, b[0], b[1], Hs * PLATEAU), p9 = proj(C, b[0], b[1], hLateOf(T_END, Hs)); if (!p0 || !p1 || !p9) return;
+    g.save(); g.globalAlpha = alpha; g.fillStyle = 'rgba(13,8,9,.78)'; g.fillRect(p1[0] - 24, p1[1] - 52, 300, p0[1] - p1[1] + 84);
+    g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p9[0], p9[1]); g.stroke();
+    g.setLineDash([4, 5]); g.beginPath(); g.moveTo(p9[0], p9[1]); g.lineTo(p1[0], p1[1]); g.stroke(); g.setLineDash([]);
+    g.font = '19px "IBM Plex Mono", monospace'; g.textBaseline = 'middle';
+    for (const [t, s] of [[0.3, '0.3 s'], [1, ''], [10, '10 s'], [100, '100 s'], [1000, '1000 s'], [T_END, '']]) {
+        const q = proj(C, b[0], b[1], hLateOf(t, Hs)); if (!q) continue;
+        g.fillStyle = colT(t); g.fillRect(q[0] - 14, q[1] - 4, 12, 8); g.fillStyle = INK; g.fillRect(q[0], q[1] - 1, 9, 2); if (s) g.fillText(s, q[0] + 16, q[1]);
+    }
+    g.fillStyle = 'rgb(92,88,94)'; g.fillRect(p1[0] - 14, p1[1] - 5, 12, 10); g.fillStyle = INK; g.fillText(`not parted in ${Math.round(T_END)} s`, p1[0] + 16, p1[1]);
+    g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = ACC; g.textBaseline = 'alphabetic'; g.fillText('↑ parted later', p1[0] - 14, p1[1] - 30);
+    g.restore();
+}
+
 // ====================================================================== one frame
 const PX = 512, PY = 250, PS = 190, STRIDE_PX = Number(Q.get("stride") || 2.0);
 function pendulumScenes(g, f, name) {
@@ -480,7 +511,7 @@ function renderFrame(f) {
     const k = sceneOf(f), name = SC[k][0], T = clockT(f), og = $('ov').getContext('2d'); og.clearRect(0, 0, W, W);
     const glA = ramp('stand', f, 9.6, 1.4); $('gl').style.opacity = glA.toFixed(3);
     const V = cam(f), C = camera(V.c);
-    if (glA > 0.001) { const B = bandAt(f); drawSurface(C, T, V.Hs, V.relief, V.floor, B.band, B.dim); }
+    if (glA > 0.001) { const B = bandAt(f); drawSurface(C, T, V.Hs, V.relief, V.floor, B.band, B.dim, V.flip, V.gap); }
     if (k <= 2) { pendulumScenes(og, f, name); }
     else {
         const inPlay = after('clock2', f), B = bandAt(f);
@@ -503,9 +534,11 @@ function renderFrame(f) {
         if (name === 'late2') note('blue: parted after 958 s · earlier ones dimmed', ramp('late2', f, 1.2, 1.0) * (1 - ramp('late2', f, 14.6, 1.0)));
         if (name === 'read2' && B.i >= 0) note(`lit: parted ${BANDS[B.i][2]} · the rest dimmed`, B.dim);
         if (name === 'rise' || name === 'height') note('height and colour: the same parting time', ramp('height', f, 6.0, 1.0));
+        if (name === 'flip' || name === 'clock4' || name === 'plateau') note(`height reversed · grey top: not parted in ${Math.round(T_END)} s`, ramp('flip', f, 2.0, 1.0));
+        if (name === 'whole') note(V.flip > 0.5 ? 'tall: parted later' : 'tall: parted sooner', 1);
         if (name !== 'curve' && inPlay) label(og, `clock ${fmtT(T)}`, 20, 50, INK, 30, 'left', ramp('clock2', f, 0.3, 0.8) * (1 - ramp('curve', f, 0, 0.6)) + ramp('whole', f, 0, 0.6));
         // the third axis, from the tilt to the last turn
-        ruler(og, C, V.Hfull, ramp('height', f, 2.5, 1.2) * (1 - ramp('whole', f, 5.0, 1.5)) * (name === 'curve' ? 0.2 : 1));
+        { const ra = ramp('height', f, 2.5, 1.2) * (name === 'curve' ? 0.2 : 1); ruler(og, C, V.Hfull, ra * clamp(1 - 2 * V.flip, 0, 1)); rulerLate(og, C, V.Hfull, ra * clamp(2 * V.flip - 1, 0, 1)); }
         if (name !== 'curve' && inPlay) scaleBar(og, T, ramp('clock2', f, 0.8, 1.2), true, B.i);
         const zoomed = V.c.hv < 20 && inPlay; locator(og, C, T, zoomed ? 1 : 0);
         drawCurve(og, f);
@@ -531,6 +564,8 @@ function readout(f, k, T, V) {
     else if (name === 'read2') { const B = bandAt(f); if (B.i >= 0) { const b = BANDS[B.i], c = (litShare(P, Math.min(b[1], T_END)) - litShare(P, b[0])) * n; t = `parted ${b[2]}: ${big(c)} strikes (${pct1(c / n)} of all)\nclock ${fmtT(T)}`; } else t = `clock ${fmtT(T)}   parted ${pct1(litShare(P, T))} of ${big(n)}`; }
     else if (name === 'height') t = `height = how soon the twins parted\ntop: 0.3 s   floor: never within ${Math.round(T_END)} s`;
     else if (name === 'rise') t = `tallest: parted at 0.3 s   lowest raised: ${Math.round(T_END)} s\nfloor: never parted`;
+    else if (name === 'flip') t = `height = how long until the twins parted\nlow: 0.3 s   grey top: not parted within ${Math.round(T_END)} s`;
+    else if (name === 'plateau') t = `not parted within ${Math.round(T_END)} s: ${big((1 - litShare(P, T_END)) * n)} strikes (${pct1(1 - litShare(P, T_END))})\nparted after 958 s, just below: ${big(D.late.n)}`;
     else if (name === 'curve') t = `parted at 10 s: ${pct1(litShare(P, 10))}   at 958 s: ${pct1(litShare(P, T_OLD))}\nat ${Math.round(T_END)} s: ${pct1(litShare(P, T_END))}`;
     else {
         const extra = (name === 'late2' || name === 'beyond') ? `\nparted after 958 s: ${big(Math.max(0, litShare(P, T) - litShare(P, T_OLD)) * n)}` : name === 'hund2' && minK(T) ? `\nlowest energy parted so far: ${minK(T).toFixed(2)} J` : '';
@@ -580,6 +615,8 @@ function checks() {
       add('blue scale: every late colour stands apart from the last gold (OKLab distance)', dmin > 0.1 && lumOK, `smallest distance ${dmin.toFixed(3)} (house rule for "fast vs black": 0.37); lightness falls ${a[0].toFixed(2)} → ${z[0].toFixed(2)}`); }
     add('strikes parted after 958 s: count = stats.json', LATELIST.length === D.late.n, `${LATELIST.length} (stats ${D.late.n})`);
     { let e = 0; for (const t of [0.3, 1, 10, 100, 1000, T_END]) { const sv = clamp(Math.log(T_END / Math.max(t, 0.3)) / Math.log(T_END / 0.3), 0, 1); e = Math.max(e, Math.abs(hgtOf(t, 1) - (0.12 + 0.88 * sv))); }
+      { let e2 = 0; for (const t of [0.3, 1, 10, 100, 1000, T_END]) e2 = Math.max(e2, Math.abs(hLateOf(t, 1) - (0.05 + 0.85 * clamp(Math.log(Math.max(t, 0.3) / 0.3) / Math.log(T_END / 0.3), 0, 1))));
+        add('reversed ruler: marks at the surface heights; plateau above the end of the watch', e2 < 1e-12 && PLATEAU > hLateOf(T_END, 1) + 0.05, `largest difference ${e2.toExponential(1)}; ${Math.round(T_END)} s at ${hLateOf(T_END, 1).toFixed(2)}, plateau at ${PLATEAU.toFixed(2)} of the full height`); }
       add('ruler marks stand at the heights the surface gives', e < 1e-12, `largest difference ${e.toExponential(1)}; 1000 s at ${hgtOf(1000, 1).toFixed(3)}, 0.3 s at ${hgtOf(0.3, 1).toFixed(3)} of the full height`); }
     add('the run: GPU = processor, stored eye kicks recomputed to the step', !D.source.run || (D.checks.run.gpu_cpu.identical === 1 && D.checks.run.stored_eye.identical === 1), D.source.run ? JSON.stringify({ gpu_cpu: D.checks.run.gpu_cpu.identical, stored: D.checks.run.stored_eye.identical }) : '958 s data only (no run yet)');
     add('first partings (to 1.5 s) lie near the 60° lines', Math.abs(Math.atan2(FIRSTC[1], FIRSTC[0]) * 180 / Math.PI - 60) < 8, `mean place ${FIRSTC[0].toFixed(2)}, ${FIRSTC[1].toFixed(2)}: ${(Math.atan2(FIRSTC[1], FIRSTC[0]) * 180 / Math.PI).toFixed(1)}°, ${FIRSTC[2]} strikes; stats p5-p95 ${D.first_second.abs_angle_p5_p50_p95.map(v => v.toFixed(1)).join(', ')}°`);

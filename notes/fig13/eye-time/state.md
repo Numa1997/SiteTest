@@ -54,3 +54,10 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
 - 3-D: scene "A third axis" states height = how soon the twins parted (sooner = taller), with a ruler standing on the floor marked
   0.3 s ... 1000 s and "never", each mark in its colour; relief 0.36 of the view half-width; light weakened (0.80 + 0.32 n.L).
 - Height kept as soonness, not time: with height = time the never-parted strikes would need infinite height.
+
+## 8 Dec 14:30 Berlin: corrected brief (Numa via coordinator), one film in three parts
+- Stopped at 14:25 on Numa's order (render at 1,591 frames), resumed 14:28 with the corrected brief. No GPU; all from stored data.
+- eye-in-time-v2.html now: part 1 flat 2-D eye in time (scenes 6-12), part 2 3-D taller = sooner (13-18, oblique only; no
+  top-down end, no dive), part 3 3-D reversed (19-21): height = log parting time (0.3 s low, 2000 s at 0.90), unparted points ride the
+  clock, never parted = grey plateau at 1.00 (gap 0.10 above 2000 s), own ruler; morph between the two (scene 23 flips back). 23 scenes,
+  272 s, 44 checks. Frames 0-1590 of the stopped render verified identical and reused.
