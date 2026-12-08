@@ -24,6 +24,12 @@ web-tool-ladder; one line per milestone (Berlin times); no frequent polling; com
   from the stream at the compute rate, buffer = 100 s + rate x (latency + 120 s). Unlisted; placement is the organiser's call.
 - A 5-min picture cadence would need an engine restart; the auto-mode check refused pausing the run, and the stream made it unnecessary.
 
+- 2000 s reached 18:28 Berlin (8 Dec): together 171,558; chaos 26,188; shear 2,324; between 5,822; energy error 3.8e-11. Audit
+  (R2 checks/check2000.json): 96.6 % of partings before 100 s within 1 s; 831 stored partings (median 479 J, stored at median 1,184 s)
+  do not happen here, gaps ~10^-2.3: inference, artefacts of the stored run's energy loss. Shear map and linear-growth forecast:
+  notes/fig13/eye-live/analysis-2000.json (tools/fig13/eye_live/analyse2000.py). Container kept awake by a background keepalive task.
+  Next: 3600 s ~20:30 Berlin, 7200 s ~01:00.
+
 ## Left
 - Verify the first upload (container: run1/stored/*.json, eyelive/store.log) after 500 s; check the picture key answers.
 - 2000 s: one line on the eyetime1 audit (run1/check2000.json); where shear partings lie; shear onset estimate t ~ 2000 s x 0.1/gap.
