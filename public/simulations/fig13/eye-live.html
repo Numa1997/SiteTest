@@ -6,85 +6,176 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>The eye, watched without end</title>
-<!-- Fig. 13, the endless eye watch (thread "Watch the eye live beyond 2000 s", 8 December 2026). Shows the newest picture the running
-     engine has stored in R2 and lets the reader step back through every earlier one. The engine (tools/fig13/eye_live/engine.py, runs in a
-     Claude cloud container) paints one picture every 100 s of pendulum time (tools/fig13/eye_live/picture.py) and sends them to R2 in
-     batches every 500 s of pendulum time, under data/fig13/fractal-time/eye-live/v1/pics/t<seconds, 7 digits>.png. Keys are never
-     overwritten, so this page finds the newest by asking R2 (HEAD requests to /r2/, same origin) for t = 100 s, 200 s, 400 s, ...
-     until one is missing, then halving the gap; a missing key answers 404 with no-store, so a later look sees new pictures. The page
-     looks again every 60 s. It draws nothing itself: every pixel is the engine's picture. Notes: notes/fig13/eye-live/. -->
+<title>The eye, watched live</title>
+<!-- Fig. 13, the endless eye watch played as a stream (thread "Watch the eye live beyond 2000 s", 8 December 2026).
+     The engine (tools/fig13/eye_live/engine.py, in a Claude cloud container) writes a read-only checkpoint every 100 s of pendulum time;
+     live.py turns each pair of checkpoints into a chunk of the stream: the starting points that parted in that stretch, with their exact
+     parting step and class (data/fig13/fractal-time/eye-live/v1/stream/c<seq>.bin and .json in R2, each key written once). This page
+     finds the newest chunk with HEAD requests (c000001, c000002, c000004, ... until one is missing, then halving), loads every chunk,
+     and replays the picture: each pixel turns from black to its colour on the frozen Fig. 13 scale v2 at its parting time, shear partings
+     blue-grey (92, 110, 138). Playback runs at the measured compute rate, a buffer behind the frontier so that it never stalls:
+     buffer = 100 s (one chunk) + rate x (upload latency + 120 s). New chunks are looked for every 30 s and appended. Nothing is computed
+     here but the drawing; every colour comes from the stored parting step through the scale's own function and 1024-colour table. -->
 <style>
 @font-face { font-family: 'Instrument Serif'; src: url(../../fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
 @font-face { font-family: 'IBM Plex Sans'; src: url(../../fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
 @font-face { font-family: 'IBM Plex Mono'; src: url(../../fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
-:root { --bg:#1b1718; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; --line:rgba(245,241,234,.25); }
+:root { --bg:#0e0e12; --ink:#f5f1ea; --ink2:#c9c2bb; --muted:#8f8a86; --accent:#ffe94a; --line:rgba(245,241,234,.22); }
 html, body { margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; }
-main { max-width:720px; margin:0 auto; padding:18px 16px 40px; }
-h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:40px; margin:0; line-height:1.05; }
-.sub { color:var(--ink2); font-size:16px; margin:8px 0 14px; }
-.row { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--ink2); margin:10px 0; }
-button { font-family:'IBM Plex Mono',monospace; font-size:14px; background:transparent; color:var(--ink); border:1px solid var(--line); padding:7px 11px; cursor:pointer; }
-button:disabled { opacity:.4; cursor:default; }
-input[type=range] { flex:1 1 100%; accent-color:var(--accent); }
-#pic { width:100%; height:auto; display:block; background:#0e0e12; min-height:200px; }
-#clock { color:var(--accent); }
-details { color:var(--ink2); font-size:15px; margin-top:16px; line-height:1.5; }
+main { max-width:760px; margin:0 auto; padding:14px 14px 36px; }
+h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:34px; margin:0; line-height:1.05; }
+.sub { color:var(--ink2); font-size:15px; margin:6px 0 10px; line-height:1.4; }
+#clock { font-family:'IBM Plex Mono',monospace; font-size:28px; color:var(--accent); margin:6px 0 2px; }
+.small { font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--muted); line-height:1.5; }
+#eye { width:100%; aspect-ratio:1; display:block; image-rendering:pixelated; margin:6px 0; }
+#bar { width:100%; height:64px; display:block; margin-top:8px; }
+.row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+button { font-family:'IBM Plex Mono',monospace; font-size:13px; background:transparent; color:var(--ink); border:1px solid var(--line); padding:6px 10px; cursor:pointer; }
+button.on { border-color:var(--accent); color:var(--accent); }
+details { color:var(--ink2); font-size:14.5px; margin-top:12px; line-height:1.5; }
 summary { cursor:pointer; color:var(--ink); }
-a { color:var(--accent); }
 </style>
 </head>
 <body>
 <main>
-<h1>The eye, watched without end</h1>
-<p class="sub">Every kick of the straightened eye, out to 600 J, watched with its twin, without end. The picture is the newest the running computation has stored.</p>
-<div class="row"><span id="clock">looking for pictures…</span><span id="status"></span></div>
-<div class="row"><input id="slider" type="range" min="1" max="1" value="1" disabled aria-label="watch clock"></div>
-<div class="row"><button id="prev" disabled>◀ 100 s</button><button id="next" disabled>100 s ▶</button><button id="newest" disabled>newest</button></div>
-<img id="pic" alt="The newest picture of the endless watch">
-<p class="row"><a id="raw" href="#">open this picture alone</a></p>
+<h1>The eye, watched live</h1>
+<p class="sub">Each pixel is one starting point of the double pendulum. It stays black until the pendulum and its twin part, then takes the colour of that moment.</p>
+<div id="clock">loading…</div>
+<div class="small" id="buffer"></div>
+<canvas id="eye" width="512" height="512"></canvas>
+<div class="small" id="counts"></div>
+<div class="row"><button id="live" class="on">live</button><button id="x10">×10</button><button id="x100">×100</button><button id="from0">from 0 s</button></div>
+<canvas id="bar"></canvas>
+<div class="small" id="rule"></div>
+<p class="small" id="phase"></p>
 <details>
-<summary>What the picture shows</summary>
-<p>Each pixel is one kick of the double pendulum: spin across, fold up, energy rising outwards to 600 J. A twin starts 0.0001 rad ahead in the upper angle. A kick is parted once pendulum and twin are 0.1 apart in angles and momenta together.</p>
-<p>The top panel colours each parted kick by its parting time on the frozen Fig. 13 scale v2, printed under the picture: yellow is earliest, then deep red, and after 2000 s an open dark-red tail. Black means not parted yet.</p>
-<p>Blue-grey kicks parted without chaos. Their twin gap grew in a straight line, the drift of two regular orbits turning at slightly different rates. The run times the gap at 0.001, 0.01 and 0.1 to tell the two apart.</p>
-<p>The lower panel marks only what parted after 2000 s.</p>
-<p>The clock is pendulum time. The computation advances about 0.2 s of it per second of real time on four processor cores. It keeps the full state of every kick, saved every 100 s, so it never starts again from zero.</p>
+<summary>How this picture is made</summary>
+<p>The computation runs ahead of you. It follows every starting point of the straightened eye, out to 600 J, together with a twin started 0.0001 rad away, and keeps the full state of both in 64-bit numbers, saved every 100 s of pendulum time. The moment the two are 0.1 apart, that starting point has parted, and its parting time is stored to the step (0.42 ms).</p>
+<p>Every 100 s of pendulum time the new partings are sent out as a small file, and this page replays them: each pixel lights up at its own parting time. The page plays at the speed the computer computes, about 0.2 s of pendulum time per second, and stays a few minutes behind the newest result, like a video stream, so it never has to wait.</p>
+<p>Two kinds of parting. In chaos the gap between the twins grows by equal factors in equal times; those pixels take the colour of the scale. In shear the gap grows in a straight line, because two regular motions turn at slightly different rates and slowly drift apart; those pixels are blue-grey, never on the chaos scale.</p>
 </details>
 </main>
 <script>
-const BASE = '/r2/data/fig13/fractal-time/eye-live/v1/pics/', STEP = 100;
-const key = (i) => BASE + 't' + String(i * STEP).padStart(7, '0') + '.png';
-const $ = (id) => document.getElementById(id);
-let newest = 0, shown = 0, follow = true;
-async function has(i) {
-  try { const r = await fetch(key(i), { method: 'HEAD', cache: 'no-store' }); return r.ok; } catch (e) { return false; }
+const R2 = '/r2/data/fig13/fractal-time/eye-live/v1/stream/', SCALE = '/r2/data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json';
+const SHEAR = [92, 110, 138], MARGIN = 120, CHUNK_S = 100, $ = (id) => document.getElementById(id);
+let K, LUT, N = 512, H = 0.0008333333333333334 / 2;
+// the scale's own function, copied verbatim from fig13-scale-v2.json (functions.javascript)
+function fig13S(t, knots, sTail = 0.06, tEnd = 2000) {
+    if (!(t >= 0)) return null;
+    if (t > tEnd) return sTail / (1 + Math.log10(t / tEnd));
+    const x = Math.log(Math.max(t, knots[0][0]));
+    for (let i = 0; i < knots.length - 1; i++) { const [t0, s0] = knots[i], [t1, s1] = knots[i + 1];
+        if (x <= Math.log(t1)) { const u = (x - Math.log(t0)) / (Math.log(t1) - Math.log(t0)); return s0 + (s1 - s0) * u; } }
+    return knots[knots.length - 1][1];
 }
-async function findNewest(from) {
-  // newest index i with a picture: grow the step until a gap, then halve it
-  let lo = from, hi = 0, step = 1;
-  if (lo > 0 && !(await has(lo))) lo = 0;
-  while (true) { const i = lo + step; if (await has(i)) { lo = i; step *= 2; } else { hi = i; break; } if (step > 1 << 20) break; }
-  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (await has(mid)) lo = mid; else hi = mid; }
+function fig13RGB(t, knots, lut) { const s = fig13S(t, knots); return s === null ? [0, 0, 0] : lut[Math.min(lut.length - 1, Math.max(0, Math.round(s * (lut.length - 1))))]; }
+const pack = (c) => (0xff000000 | (c[2] << 16) | (c[1] << 8) | c[0]) >>> 0;
+const key = (s) => R2 + 'c' + String(s).padStart(6, '0');
+// ---- stream state
+let pix = new Uint32Array(0), stp = new Uint32Array(0), cls = new Uint8Array(0), col = new Uint32Array(0), nEv = 0;
+let chunks = [], meta = null, total = 0;
+async function has(s) { try { return (await fetch(key(s) + '.json', { method: 'HEAD', cache: 'no-store' })).ok; } catch (e) { return false; } }
+async function newestSeq(from) {
+  let lo = from, step = 1, hi;
+  while (true) { const i = lo + step; if (await has(i)) { lo = i; step *= 2; } else { hi = i; break; } }
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (await has(m)) lo = m; else hi = m; }
   return lo;
 }
-function show(i) {
-  if (i < 1 || i > newest) return;
-  shown = i; $('pic').src = key(i); $('raw').href = key(i);
-  $('clock').textContent = 'watch clock ' + (i * STEP).toLocaleString('en-GB') + ' s' + (i === newest ? ' (newest)' : '');
-  $('slider').value = i; $('prev').disabled = i <= 1; $('next').disabled = i >= newest;
+function append(buf, m) {
+  const e = m.events, u = new Uint32Array(buf, 0, 2 * e), c = new Uint8Array(buf, 8 * e, e);
+  const grow = (a, T) => { const b = new T(nEv + e); b.set(a.subarray(0, nEv)); return b; };
+  pix = grow(pix, Uint32Array); stp = grow(stp, Uint32Array); cls = grow(cls, Uint8Array); col = grow(col, Uint32Array);
+  for (let i = 0; i < e; i++) {
+    pix[nEv + i] = u[i]; stp[nEv + i] = u[e + i]; cls[nEv + i] = c[i];
+    col[nEv + i] = pack(c[i] === 2 ? SHEAR : fig13RGB(u[e + i] * m.h_s, K, LUT));
+  }
+  nEv += e; chunks.push(m); meta = m; H = m.h_s; total = m.starting_points;
 }
-async function poll() {
-  const n = await findNewest(newest);
-  if (n > newest) { newest = n; $('slider').max = n; for (const b of ['slider', 'newest']) $(b).disabled = false; if (follow) show(n); }
-  $('status').textContent = newest ? 'pictures up to ' + (newest * STEP).toLocaleString('en-GB') + ' s; checked ' + new Date().toLocaleTimeString('en-GB') : 'no picture stored yet; checked ' + new Date().toLocaleTimeString('en-GB');
-  if (newest && shown) $('next').disabled = shown >= newest;
+async function load(s) {
+  const [m, b] = await Promise.all([fetch(key(s) + '.json', { cache: 'no-store' }).then(r => r.json()), fetch(key(s) + '.bin', { cache: 'no-store' }).then(r => r.arrayBuffer())]);
+  if (b.byteLength !== 9 * m.events) throw new Error('chunk ' + s + ': ' + b.byteLength + ' bytes, expected ' + 9 * m.events);
+  return [m, b];
 }
-$('slider').addEventListener('input', (e) => { follow = +e.target.value === newest; show(+e.target.value); });
-$('prev').addEventListener('click', () => { follow = false; show(shown - 1); });
-$('next').addEventListener('click', () => { show(shown + 1); follow = shown === newest; });
-$('newest').addEventListener('click', () => { follow = true; show(newest); });
-poll(); setInterval(poll, 60000);
+async function catchUp() {
+  const top = await newestSeq(chunks.length);
+  for (let s = chunks.length + 1; s <= top; s += 6) {          // six at a time, appended in order
+    const got = await Promise.all(Array.from({ length: Math.min(6, top - s + 1) }, (_, i) => load(s + i)));
+    for (const [m, b] of got) append(b, m);
+  }
+}
+// ---- picture
+const ctx = $('eye').getContext('2d'), img = ctx.createImageData(N, N), px = new Uint32Array(img.data.buffer);
+let inside, ptr = 0, nCh = 0, nSh = 0, nBe = 0;
+function blank() {
+  const R = Math.sqrt(meta.Kmax_J); inside = new Uint8Array(N * N);
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = -R + (j + .5) / N * 2 * R, y = -(-R + (i + .5) / N * 2 * R);
+    if (x * x + y * y <= meta.Kmax_J) { inside[i * N + j] = 1; px[i * N + j] = 0xff000000; } else px[i * N + j] = 0;
+  }
+  ptr = 0; nCh = nSh = nBe = 0;
+}
+function advanceTo(t) {
+  const k = t / H;
+  if (ptr > 0 && stp[ptr - 1] > k) blank();
+  while (ptr < nEv && stp[ptr] <= k) { px[pix[ptr]] = col[ptr]; const c = cls[ptr]; if (c === 2) nSh++; else if (c === 3) nBe++; else nCh++; ptr++; }
+  ctx.putImageData(img, 0, 0);
+}
+// ---- clock: live = the frontier minus a buffer, at the measured compute rate
+let tp = 0, mode = 'live', speed = 1, lastFrame = performance.now(), lastText = 0;
+const rate = () => (meta && meta.rate_s_per_s) || 0.21;
+const latency = () => (meta && meta.last_upload_latency_s) || 150;
+const buffer = () => CHUNK_S + rate() * (latency() + MARGIN);
+const frontier = () => meta.t1_s + rate() * Math.max(0, Date.now() / 1000 - meta.written_unix);
+const liveT = () => Math.min(frontier() - buffer(), meta.t1_s);
+function frame(now) {
+  const dt = Math.min(0.5, (now - lastFrame) / 1000); lastFrame = now;
+  if (meta) {
+    const tl = Math.max(0, liveT());
+    if (mode === 'live') tp += dt * rate() * (1 + Math.max(-0.5, Math.min(0.5, (tl - tp) / 30)));
+    else { tp += dt * rate() * speed; if (tp >= tl) setMode('live'); }
+    tp = Math.max(0, Math.min(tp, meta.t1_s));
+    advanceTo(tp);
+    if (now - lastText > 250) { lastText = now; text(tl); drawBar(); }
+  }
+  requestAnimationFrame(frame);
+}
+const fmt = (x) => Math.round(x).toLocaleString('en-GB');
+function text(tl) {
+  $('clock').textContent = 't = ' + tp.toFixed(1) + ' s';
+  const behind = frontier() - tp, waits = tp >= meta.t1_s - 1e-6 && mode === 'live';
+  $('buffer').textContent = (waits ? 'waiting for the next part of the stream · ' : '') + 'computed up to about ' + fmt(frontier()) + ' s · you are ' + fmt(behind) + ' s of pendulum time (' + Math.round(behind / rate() / 60) + ' min) behind · computing ' + rate().toFixed(3) + ' s per s' + (mode !== 'live' ? ' · playing ×' + speed : '');
+  $('counts').textContent = 'parted: chaos ' + fmt(nCh) + ' · shear ' + fmt(nSh) + ' · in between ' + fmt(nBe) + ' · not parted ' + fmt(total - nCh - nSh - nBe);
+  $('phase').textContent = tp < 2000 ? 'Until 2000 s this is the stored watch computed again from 0 s, now with every parting told chaos or shear. After 2000 s nobody has seen it.' : 'Past 2000 s: no earlier run has watched this far.';
+}
+// ---- the scale bar: 0.3 s to 20 000 s, even in ln t
+const bar = $('bar'), bctx = bar.getContext('2d'), T0 = 0.3, T1 = 20000;
+function drawBar() {
+  const d = window.devicePixelRatio || 1, Wc = bar.clientWidth, Hc = 64;
+  if (bar.width !== Math.round(Wc * d)) { bar.width = Math.round(Wc * d); bar.height = Math.round(Hc * d); }
+  bctx.setTransform(d, 0, 0, d, 0, 0);
+  const x0 = 58, w = Wc - x0 - 22, xOf = (t) => x0 + Math.log(t / T0) / Math.log(T1 / T0) * w;
+  bctx.clearRect(0, 0, Wc, Hc); bctx.fillStyle = '#000'; bctx.fillRect(0, 14, 40, 22); bctx.strokeStyle = '#555'; bctx.strokeRect(0.5, 14.5, 39, 21);
+  for (let i = 0; i < w; i++) { const c = fig13RGB(T0 * Math.pow(T1 / T0, i / (w - 1)), K, LUT); bctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; bctx.fillRect(x0 + i, 14, 1.5, 22); }
+  bctx.font = '11px "IBM Plex Mono", monospace'; bctx.fillStyle = '#c9c2bb'; bctx.textAlign = 'center'; bctx.fillText('never', 20, 52);
+  for (const t of [0.3, 10, 100, 1000, 2000, 20000]) { const x = xOf(t); bctx.fillRect(x, 36, 1, 5);
+    bctx.fillText((t < 1000 ? t : t / 1000 + 'k') + ' s', x + (t === 2000 ? 12 : t === 1000 ? -12 : t === 0.3 ? 6 : 0), t === 2000 ? 62 : 52); }
+  if (tp > T0) { const x = xOf(Math.min(tp, T1)); bctx.fillStyle = '#fff'; bctx.beginPath(); bctx.moveTo(x, 13); bctx.lineTo(x - 6, 2); bctx.lineTo(x + 6, 2); bctx.fill(); }
+}
+function setMode(m, s) {
+  mode = m; speed = s || 1;
+  for (const [id, on] of [['live', m === 'live'], ['x10', m !== 'live' && speed === 10], ['x100', m !== 'live' && speed === 100], ['from0', false]]) $(id).classList.toggle('on', on);
+}
+$('live').onclick = () => { setMode('live'); tp = Math.max(0, liveT()); };
+$('x10').onclick = () => setMode('fast', 10);
+$('x100').onclick = () => setMode('fast', 100);
+$('from0').onclick = () => { tp = 0; setMode('fast', 100); };
+(async () => {
+  const J = await fetch(SCALE).then(r => r.json()); K = J.knots; LUT = J.lut_1024;
+  $('rule').innerHTML = 'Colour of the parting time (frozen Fig. 13 scale v2): up to 2000 s, s = 0.06 + 0.94 (1 − 0.7 F − 0.3 G), where F is the share of stored partings by t and G = ln(t / 0.3 s) / ln(2000 s / 0.3 s); after 2000 s, s = 0.06 / (1 + log<sub>10</sub>(t / 2000 s)), never black. Black: not parted yet. Blue-grey: shear.';
+  await catchUp(); if (!meta) { $('clock').textContent = 'no stream stored yet'; setTimeout(() => location.reload(), 60000); return; }
+  blank(); tp = Math.max(0, liveT()); requestAnimationFrame(frame);
+  setInterval(() => catchUp().catch(() => {}), 30000);
+})().catch((e) => { $('clock').textContent = 'could not load the stream: ' + e.message; });
 </script>
 </body>
 </html>
