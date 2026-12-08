@@ -1,61 +1,84 @@
-# Fig. 13, film "The eye, straight, in time" (tools/fig13/gift/eye-in-time.html): its data, all from one stored array; nothing is integrated here.
-#   python3 tools/fig13/eye_time/eye_time_data.py <eye_t_full.npy> <out dir>
-# In: eye_t_full.npy (R2 data/fig13/fractal-time/runs/derived/full/, index notes/fig13/runs/r2/derived-full.json): parting time t* in s of every
-#     kick of the eye, 3840 x 2160 kicks, p1 in +-14.4, p2 in +-8.1 kg m^2/s, row 0 at p2 = +8.1; -1 = not parted within 958.315 s.
-# The film lights a kick when its clock T passes t*. Out:
-#   sheared.png        the eye as struck at the whole watch, every second kick (1920 x 1080), colours of tools/fig13/watch_scale.py
-#   straight_t.bin     float32 1024 x 1024: t* of the stored kick under each pixel of the straightened view (spin X across, fold Y up,
-#                      X, Y in +-R), row-major, rows top to bottom; NaN where the stored window has no kick
-#   straight_rgb.bin   uint8 r, g, b of that kick on the fixed scale
-#   stats.json         share parted by T and the lowest energy parted by T, counted on all 8,294,400 stored kicks; checks
-# Straightening (tools/fig13/spin_fold.py, public/scripts/fig13-straight.js): X = (p1 + p2) / sqrt(2 Is), Y = sqrt(mu/2) (w2 - w1), w = M^-1 p,
-# so that the kick's energy is K = X^2 + Y^2.
+# Fig. 13, film "The eye, straight, in time" (tools/fig13/gift/eye-in-time.html): its data, all from stored arrays; nothing is integrated here.
+#   python3 tools/fig13/eye_time/eye_time_data.py <eye_t_full.npy> <run dir or -> <out dir>
+# In: eye_t_full.npy (R2 data/fig13/fractal-time/runs/derived/full/, index notes/fig13/runs/r2/derived-full.json): t* in s of every kick of
+#     the 4K eye (3840 x 2160, p1 in +-14.4, p2 in +-8.1, row 0 at p2 = +8.1), -1 = not parted within 958.315 s.
+#     run dir: the output of Kaggle run fig-13-eye-in-time (tools/fig13/eye_time/kaggle_eyetime.py): ET.json, ET_{eye,wide}_{index,tsteps}.npy.
+#     The eye kicks it reran replace their -1 by their t* within 2000 s; its fresh kicks fill the wide view outside the stored window.
+#     With "-" the film is built on the 958 s data alone (the wide view then holds only the stored window).
+# Out (one start per pixel, row-major, rows top to bottom; spin X across, fold Y up; the kick's energy is K = X^2 + Y^2):
+#   inner_t.bin / inner_rgb.bin  1024 x 1024, X, Y in +-9.6: the stored eye kick under each pixel (its cell holds the pixel centre)
+#   wide_t.bin  / wide_rgb.bin   1536 x 1536, X, Y in +-sqrt(600), only K <= 600 J: the stored eye kick under the pixel, else the fresh kick
+#                                at the pixel centre (the same grid as the run)
+#   float32 t* in s, -1 = not parted within the watch, NaN = no kick (outside the window or the disc, or not computed);
+#   rgb: the fixed scale of tools/fig13/watch_scale.py up to 958 s; partings after 958.315 s in one colour of their own (LATE).
+#   sheared.png  the eye as struck (every second kick, 1920 x 1080) on the 958 s data, for the opening scenes
+#   stats.json   shares lit by T on the shown pixels, the lowest energy lit by T, per-band shares, checks
 import sys, os, json, math
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); import watch_scale as WS
-SRC, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
-A, B, C = 4 / 3, 1 / 3, 1 / 2; M = np.array([[A, C], [C, B]]); Mi = np.linalg.inv(M); Is = A + B + 2 * C; mu = np.linalg.det(M) / Is
+SRC, RUN, OUT = sys.argv[1:4]; os.makedirs(OUT, exist_ok=True)
+A, B, C = 4 / 3, 1 / 3, 1 / 2; Mi = np.linalg.inv(np.array([[A, C], [C, B]])); Is = A + B + 2 * C; mu = (A * B - C * C) / Is
 TM = np.vstack([np.array([1, 1]) / np.sqrt(2 * Is), np.sqrt(mu / 2) * (Mi[1] - Mi[0])]); TI = np.linalg.inv(TM)
-WATCH, HX, HY, R, N = 958.315, 14.4, 8.1, 9.6, 1024
-t = np.load(SRC); H, W = t.shape; assert (H, W) == (2160, 3840) and t.dtype == np.float32
-p1 = -HX + (np.arange(W) + .5) / W * 2 * HX; p2 = HY - (np.arange(H) + .5) / H * 2 * HY; P1, P2 = np.meshgrid(p1, p2)
-X = TM[0, 0] * P1 + TM[0, 1] * P2; Y = TM[1, 0] * P1 + TM[1, 1] * P2; K = X * X + Y * Y
-Kp = 0.5 * (Mi[0, 0] * P1 * P1 + 2 * Mi[0, 1] * P1 * P2 + Mi[1, 1] * P2 * P2)
-chk = dict(K_equals_X2_plus_Y2=float(np.abs(K - Kp).max()), T=TM.tolist())
-# the eye as struck, every second kick
-sh = t[::2, ::2]; Image.fromarray(np.round(WS.colour(sh, WATCH)).astype(np.uint8)).save(os.path.join(OUT, 'sheared.png'))
-# the straightened view: the stored kick whose cell holds the pixel centre
-Xs = -R + (np.arange(N) + .5) / N * 2 * R; Ys = R - (np.arange(N) + .5) / N * 2 * R; GX, GY = np.meshgrid(Xs, Ys)
-q1 = TI[0, 0] * GX + TI[0, 1] * GY; q2 = TI[1, 0] * GX + TI[1, 1] * GY
-col = np.floor((q1 + HX) / (2 * HX) * W).astype(int); row = np.floor((HY - q2) / (2 * HY) * H).astype(int)
-ins = (col >= 0) & (col < W) & (row >= 0) & (row < H)
-st = np.full((N, N), np.nan, np.float32); st[ins] = t[row[ins], col[ins]]
-st.tofile(os.path.join(OUT, 'straight_t.bin'))
-rgb = np.round(WS.colour(np.nan_to_num(st, nan=-1.0), WATCH)).astype(np.uint8); rgb[~ins] = 0; rgb.tofile(os.path.join(OUT, 'straight_rgb.bin'))
-back = np.fromfile(os.path.join(OUT, 'straight_t.bin'), np.float32).reshape(N, N)
-chk['straight_readback'] = bool(np.array_equal(back, st, equal_nan=True))
-# the kick under a pixel is the one whose centre is nearest: its distance in X, Y is at most half a cell diagonal
-cx = -HX + (col[ins] + .5) / W * 2 * HX; cy = HY - (row[ins] + .5) / H * 2 * HY
-dX = TM[0, 0] * cx + TM[0, 1] * cy - GX[ins]; dY = TM[1, 0] * cx + TM[1, 1] * cy - GY[ins]; chk['pixel_to_kick_max_XY'] = float(np.hypot(dX, dY).max())
-# shares and the lowest energy parted, by T, on every stored kick (64-bit comparisons)
-td = t.astype(np.float64).ravel(); Kf = K.ravel(); par = td >= 0; order = np.argsort(td[par], kind='stable'); ts = td[par][order]
-cumK = np.minimum.accumulate(Kf[par][order]); n = td.size
-TG = np.exp(np.linspace(math.log(0.3), math.log(WATCH), 721)).tolist()
-MIL = [0.3, 0.5, 1, 1.5, 2, 3, 5, 10, 20, 30, 50, 95.83166666666668, 300, 958.315]
-def at(T): k = int(np.searchsorted(ts, T, side='right')); return k, (float(cumK[k - 1]) if k else None)
-disc = Kf <= 77.76
-def band(lo, hi, T): m = (Kf >= lo) & (Kf < hi); return float(((td[m] >= 0) & (td[m] <= T)).mean())
-gpar = st[~np.isnan(st)].astype(np.float64)
-S = dict(source='eye_t_full.npy sha256 94277f4fb48cfc48da5e3edb0bee0bea58ebd120fa3a2ae59cfcb865fd70276b', watch_s=WATCH, kicks=n, R=R, N=N,
-         window=dict(p1=[-HX, HX], p2=[-HY, HY]), disc_K=77.76, checks=chk,
-         grid=dict(T=TG, share=[at(T)[0] / n for T in TG], minK=[at(T)[1] for T in TG],
-                   share_view=[float(((gpar >= 0) & (gpar <= T)).mean()) for T in TG]),
-         milestones={f'{T:g}': dict(parted=at(T)[0], share=at(T)[0] / n, minK=at(T)[1], disc=float(((td[disc] >= 0) & (td[disc] <= T)).mean()),
-                                   K0_9_8=band(0, 9.8, T), K9_8_20=band(9.8, 20, T), K20_39_2=band(20, 39.2, T), K39_2_77_76=band(39.2, 77.76, T)) for T in MIL},
-         first=dict(t=float(ts[0]), K=float(Kf[par][order][0])))
-ang = np.degrees(np.arctan2(Y, X)).ravel(); a = np.where(ang > 90, ang - 180, np.where(ang <= -90, ang + 180, ang))
-m1 = par & (td <= 1.0); S['by_1s'] = dict(n=int(m1.sum()), abs_angle_p5_p50_p95=np.percentile(np.abs(a[m1]), [5, 50, 95]).tolist(), K_p5_p50_p95=np.percentile(Kf[m1], [5, 50, 95]).tolist())
-pp = par & (Kf < 9.8); S['pupil'] = dict(kicks=int((Kf < 9.8).sum()), parted=int(pp.sum()), first_t=float(td[pp].min()), t_p5_p50_p95=np.percentile(td[pp], [5, 50, 95]).tolist())
-json.dump(S, open(os.path.join(OUT, 'stats.json'), 'w'), indent=1)
-print(json.dumps(dict(checks=chk, first=S['first'], by_1s=S['by_1s'], pupil=S['pupil'], ms={k: (v['parted'], round(100 * v['share'], 3), v['minK']) for k, v in S['milestones'].items()}), indent=0))
+W958, HX, HY = 958.315, 14.4, 8.1; LATE = (255, 250, 236)
+t = np.load(SRC).astype(np.float64); H, W = t.shape; assert (H, W) == (2160, 3840)
+flat = t.ravel().copy(); WATCH = W958; chk = {}
+if RUN != '-':
+    M = json.load(open(os.path.join(RUN, 'ET.json'))); h = M['step_s']; WATCH = M['watch_s']
+    ei = np.load(os.path.join(RUN, 'ET_eye_index.npy')).astype(np.int64); es = np.load(os.path.join(RUN, 'ET_eye_tsteps.npy')).astype(np.int64)
+    assert (es != -2).all(), 'eye kicks not all computed'
+    assert (flat[ei] < 0).all(), 'a rerun eye kick had parted in the stored data'
+    et = np.where(es >= 0, es * h, -1.0); assert not ((et >= 0) & (et <= W958 * (1 + 1e-12))).any(), 'a rerun eye kick parted within 958 s'
+    flat[ei] = et; chk['eye_rerun'] = dict(kicks=int(ei.size), parted_958_2000=int((et >= 0).sum()))
+    chk['run'] = M['checks']; chk['run_finished'] = M.get('finished'); chk['run_total_s'] = M.get('total_s')
+    rerun = np.zeros(flat.size, bool); rerun[ei] = True
+else:
+    rerun = None
+def view(N, R, Kmax=None):
+    xs = -R + (np.arange(N) + .5) / N * 2 * R; GX, GY = np.meshgrid(xs, -xs)
+    q1 = TI[0, 0] * GX + TI[0, 1] * GY; q2 = TI[1, 0] * GX + TI[1, 1] * GY
+    col = np.floor((q1 + HX) / (2 * HX) * W).astype(np.int64); row = np.floor((HY - q2) / (2 * HY) * H).astype(np.int64)
+    ins = (col >= 0) & (col < W) & (row >= 0) & (row < H); K = GX ** 2 + GY ** 2
+    disc = np.ones_like(ins) if Kmax is None else K <= Kmax; v = np.full((N, N), np.nan); f = (row * W + col)[ins & disc]
+    v[ins & disc] = flat[f]
+    if rerun is not None:            # a stored kick that never parted and was not rerun is known only to 958 s: it cannot be shown to 2000 s
+        unk = (flat[f] < 0) & ~rerun[f]; vv = v[ins & disc]; vv[unk] = np.nan; v[ins & disc] = vv; chk[f'unknown_{N}'] = int(unk.sum())
+    return v, ins, disc, K
+def colour(v):
+    rgb = np.round(WS.colour(np.nan_to_num(v, nan=-1.0), W958)).astype(np.uint8); late = v > W958 * (1 + 1e-12); rgb[late] = LATE; rgb[np.isnan(v)] = 0; return rgb
+def save(name, v):
+    v = v.astype(np.float32); v.tofile(os.path.join(OUT, name + '_t.bin')); colour(v.astype(np.float64)).tofile(os.path.join(OUT, name + '_rgb.bin'))
+    back = np.fromfile(os.path.join(OUT, name + '_t.bin'), np.float32).reshape(v.shape); chk[name + '_readback'] = bool(np.array_equal(back, v, equal_nan=True))
+inner, _, _, Ki = view(1024, 9.6); save('inner', inner)
+RW = math.sqrt(600.0); wide, wins, wdisc, Kw = view(1536, RW, 600.0)
+if RUN != '-':
+    wi = np.load(os.path.join(RUN, 'ET_wide_index.npy')).astype(np.int64); ws = np.load(os.path.join(RUN, 'ET_wide_tsteps.npy')).astype(np.int64)
+    fresh = (~wins & wdisc).ravel(); assert np.array_equal(np.flatnonzero(fresh), np.sort(wi)), 'the run grid differs from this grid'
+    wv = wide.ravel(); wv[wi] = np.where(ws >= 0, ws * h, np.where(ws == -1, -1.0, np.nan)); wide = wv.reshape(wide.shape)
+    chk['wide_fresh'] = dict(kicks=int(wi.size), computed=int((ws != -2).sum()), parted=int((ws >= 0).sum()))
+save('wide', wide)
+Image.fromarray(colour(np.where(t[::2, ::2] > W958, -1.0, t[::2, ::2]))).save(os.path.join(OUT, 'sheared.png'))
+# stats on the shown pixels
+TG = np.exp(np.linspace(math.log(0.3), math.log(WATCH), 721))
+def stats(v, K):
+    m = ~np.isnan(v); x = v[m].astype(np.float64); k = K[m]; par = x >= 0; o = np.argsort(x[par], kind='stable'); ts = x[par][o]; cumK = np.minimum.accumulate(k[par][o])
+    n = x.size; idx = np.searchsorted(ts, TG, side='right')
+    return dict(kicks=int(n), share=(idx / n).tolist(), minK=[float(cumK[i - 1]) if i else None for i in idx], _x=x, _k=k)
+Si, Sw = stats(inner, Ki), stats(wide, Kw)
+MIL = [0.5, 1, 2, 3, 5, 10, 20, 30, 50, 100, 300, W958, 1500, WATCH]
+def at(S, T, lo=0, hi=1e9):
+    m = (S['_k'] >= lo) & (S['_k'] < hi); x = S['_x'][m]; return dict(n=int(m.sum()), lit=int(((x >= 0) & (x <= T)).sum()), share=float(((x >= 0) & (x <= T)).mean()) if m.any() else None)
+bands = [(0, 9.8), (9.8, 39.2), (39.2, 77.76), (77.76, 200), (200, 400), (400, 600.0001)]
+out = dict(source=dict(eye='eye_t_full.npy sha256 94277f4fb48cfc48da5e3edb0bee0bea58ebd120fa3a2ae59cfcb865fd70276b', run=RUN != '-'), watch_s=WATCH, stored_watch_s=W958,
+           late_rgb=LATE, lut=WS.LUT.tolist(), T=TM.tolist(), inner=dict(N=1024, R=9.6, kicks=Si['kicks']), wide=dict(N=1536, R=RW, Kmax=600.0, kicks=Sw['kicks']), checks=chk,
+           grid=dict(T=TG.tolist(), wide_share=Sw['share'], wide_minK=Sw['minK'], inner_share=Si['share'], inner_minK=Si['minK']),
+           milestones={f'{T:g}': dict(wide=at(Sw, T), inner=at(Si, T), bands={f'{a:g}-{b:g}': at(Sw, T, a, b) for a, b in bands}) for T in MIL})
+# where the first partings lie (shown pixels of the wide view)
+X = np.meshgrid(-RW + (np.arange(1536) + .5) / 1536 * 2 * RW, -(-RW + (np.arange(1536) + .5) / 1536 * 2 * RW))
+ang = np.degrees(np.arctan2(X[1], X[0])); a = np.where(ang > 90, ang - 180, np.where(ang <= -90, ang + 180, ang))[~np.isnan(wide)]
+x = Sw['_x']; m1 = (x >= 0) & (x <= 1)
+out['first_second'] = dict(n=int(m1.sum()), abs_angle_p5_p50_p95=np.percentile(np.abs(a[m1]), [5, 50, 95]).tolist() if m1.any() else None)
+late = x > W958 * (1 + 1e-12); out['late'] = dict(n=int(late.sum()), K_p5_p50_p95=np.percentile(Sw['_k'][late], [5, 50, 95]).tolist() if late.any() else None)
+json.dump(out, open(os.path.join(OUT, 'stats.json'), 'w'), indent=1)
+print(json.dumps(dict(checks=chk, inner=out['inner'], wide=out['wide'], first=out['first_second'], late=out['late'],
+                      ms={k: (round(100 * v['wide']['share'], 3), round(100 * v['inner']['share'], 3)) for k, v in out['milestones'].items()}), indent=0))

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The eye, in time</title>
+<!-- Explainer film (skill explainer-film). 1080 x 1920, 30 frames a second. Fig. 13: the eye of kicks, straightened (spin across, fold up,
+     energy = spin^2 + fold^2), lit by a clock that runs from 0.3 s to the end of the watch. A kick is lit, in its colour on the fixed scale
+     of tools/fig13/watch_scale.py, once the clock has passed its stored parting time t*; partings after 958.315 s (the end of the earlier
+     pictures) get a colour of their own. Nothing is recomputed for display: every picture is a stored t* array, one start per pixel, from
+     tools/fig13/eye_time/eye_time_data.py (ASSETS, default eyetime/). Numbers in captions and readouts are read from its stats.json. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#0d0809; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#ffb07a; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+#credit { position:absolute; left:42px; top:1866px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:18px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">The eye, in time</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+  <div id="credit"></div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const ASSETS = Q.get('assets') || 'eyetime/';
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#ffb07a', BLUE = '#8ce6ff', DARK = '#0d0809', NOKICK = '#2a2224';
+const FPS = 30, W = 1024, T_LO = 0.3, T_OLD = 958.315;
+let D = null, SC = [], ST = {}, TOTAL = 0, PIC = {}, SHEAR = null, T_END = T_OLD;
+
+// ====================================================================== numbers read from stats.json, used in captions
+const pct0 = v => `${Math.round(100 * v)} %`, pct1 = v => `${(100 * v).toFixed(1)} %`, big = n => n.toLocaleString('en');
+const ms = T => D.milestones[String(+T.toPrecision(6)).replace(/\.0+$/, '')] || D.milestones[`${T}`];
+function scenes() {
+    const late = D.late.n, end = D.watch_s, m10 = ms(10).bands['9.8-39.2'], mOld = ms(T_OLD).wide, mEnd = ms(end).wide, ratio = 600 / 77.76;
+    return [
+        ['eye', 8, '1 · THE EYE', 'The picture you know', 'Each dot is one strike given to a hanging double pendulum. Across: the push on the upper rod. Up: the push on the lower rod.'],
+        ['stand', 11, '2 · STAND IT UP', 'Redraw it upright', 'Slide, stretch and turn the paper until strikes of equal energy lie on circles. Across is now spin; up, the bend of the elbow.'],
+        ['colour', 9, '3 · THE COLOUR', 'Colour is a parting time', 'Each strike is run twice, the copy a hair apart. The colour says when the two parted. Black: they never did.'],
+        ['wide', 10, '4 · HARDER STRIKES', 'Out to 600 joules', `The further out, the harder the strike. This run reaches 600 joules, ${ratio.toFixed(1)} times the edge of the earlier picture.`],
+        ['clock', 7.5, '5 · THE CLOCK', 'Start the clock at zero', 'Hide every dot. Each lights up when the clock passes its parting time. The clock runs faster and faster.'],
+        ['first', 11, '6 · THE FIRST SECOND', 'Chaos starts on two lines', 'The first strikes to part lie along the lines at 60 degrees: there the elbow only just folds over, and a hair decides.'],
+        ['ten', 10, '7 · TEN SECONDS', 'Most chaos is quick', `By ten seconds, ${pct0(m10.share)} of the strikes between 9.8 and 39.2 joules have parted: most of that ring is lit.`],
+        ['pupil', 12, '8 · THE PUPIL', 'Slow chaos creeps inward', 'Below 9.8 joules no rod can go over the top. Yet some strikes there part too, slowly: the lowest lit energy keeps falling.'],
+        ['old', 9, '9 · 958 SECONDS', 'Where the earlier films stopped', `At 958 seconds, ${pct1(mOld.share)} of the strikes shown have parted. The earlier pictures ended here.`],
+        ['beyond', 13, `10 · TO ${Math.round(end)} SECONDS`, 'What the long wait adds', `From 958 to ${Math.round(end)} seconds, ${big(late)} more strikes part, drawn in white: ${pct1(late / D.wide.kicks)} of all the strikes shown.`],
+        ['calm', 9, '11 · WHAT STAYS CALM', 'Calm, after the whole watch', `${pct0(1 - mEnd.share)} of the strikes never parted in ${Math.round(end)} seconds. Their twins still swing side by side.`],
+        ['curve', 11, '12 · THE CURVE', 'Fast, then almost nothing', 'The share of strikes parted, against the clock on a stretched scale: a steep climb before ten seconds, then a slow creep.'],
+        ['end', 8, '13 · THE WHOLE', `The eye, watched ${Math.round(end)} seconds`, 'Every dot is one strike, coloured by when its copy parted from it. The harder the strike, the further from the centre.'],
+    ];
+}
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+const sceneOf = f => { let k = SC.findIndex(s => f < ST[s[0]][1]); return k < 0 ? SC.length - 1 : k; };
+
+// ====================================================================== the straightening: X = T p; T = Q R (turn . stretch . shear)
+let TM, TI, ROT, R11, R22, SHR, TH;
+function setupMatrix() {
+    TM = D.T; const det = TM[0][0] * TM[1][1] - TM[0][1] * TM[1][0]; TI = [[TM[1][1] / det, -TM[0][1] / det], [-TM[1][0] / det, TM[0][0] / det]];
+    // Gram-Schmidt on the columns of T: Q R with positive diagonal
+    const c1 = [TM[0][0], TM[1][0]], c2 = [TM[0][1], TM[1][1]]; R11 = Math.hypot(c1[0], c1[1]); const q1 = [c1[0] / R11, c1[1] / R11];
+    const r12 = q1[0] * c2[0] + q1[1] * c2[1]; const v = [c2[0] - r12 * q1[0], c2[1] - r12 * q1[1]]; R22 = Math.hypot(v[0], v[1]); SHR = r12 / R11; TH = Math.atan2(q1[1], q1[0]);
+}
+const mul = (a, b) => [[a[0][0] * b[0][0] + a[0][1] * b[1][0], a[0][0] * b[0][1] + a[0][1] * b[1][1]], [a[1][0] * b[0][0] + a[1][1] * b[1][0], a[1][0] * b[0][1] + a[1][1] * b[1][1]]];
+function morphM(u1, u2, u3) {
+    const sh = [[1, SHR * u1], [0, 1]], st = [[lerp(1, R11, u2), 0], [0, lerp(1, R22, u2)]], c = Math.cos(TH * u3), s = Math.sin(TH * u3);
+    return mul([[c, -s], [s, c]], mul(st, sh));
+}
+// screen of a point: centre + S * M x, y up
+const scrM = (M, S, x, y) => [W / 2 + S * (M[0][0] * x + M[0][1] * y), W / 2 - S * (M[1][0] * x + M[1][1] * y)];
+
+// ====================================================================== stored pictures, lit by the clock
+function makePic(name, R, tbuf, cbuf) {
+    const n = Math.round(Math.sqrt(tbuf.byteLength / 4)), t = new Float32Array(tbuf), c = new Uint8Array(cbuf);
+    const live = document.createElement('canvas'); live.width = n; live.height = n; const lg = live.getContext('2d'), img = lg.createImageData(n, n);
+    const parted = []; let cnt = 0;
+    for (let i = 0; i < n * n; i++) { const v = t[i]; if (Number.isNaN(v)) continue; cnt++; if (v >= 0) parted.push(v); img.data[4 * i + 3] = 255; }
+    return { name, n, R, t, c, live, lg, img, cnt, sorted: Float32Array.from(parted).sort(), T: -1 };
+}
+function litShare(P, T) { let lo = 0, hi = P.sorted.length; while (lo < hi) { const m = (lo + hi) >> 1; if (P.sorted[m] <= T) lo = m + 1; else hi = m; } return lo / P.cnt; }
+function litCount(P, T) { return litShare(P, T) * P.cnt; }
+function lightAt(P, T) {
+    if (P.T === T) return P.live; const d = P.img.data, t = P.t, c = P.c;
+    for (let i = 0, n = P.n * P.n; i < n; i++) { const v = t[i]; if (Number.isNaN(v)) continue; const k = 4 * i, on = v >= 0 && v <= T; d[k] = on ? c[3 * i] : 0; d[k + 1] = on ? c[3 * i + 1] : 0; d[k + 2] = on ? c[3 * i + 2] : 0; }
+    P.lg.putImageData(P.img, 0, 0); P.T = T; return P.live;
+}
+// draw a straight picture (covers X, Y in +-R) for a view of half-width hv
+function drawStraight(g, P, T, hv, alpha) {
+    if (alpha <= 0.01) return; const S = W / 2 / hv, x0 = W / 2 - P.R * S, w = 2 * P.R * S;
+    g.save(); g.globalAlpha = alpha; g.imageSmoothingEnabled = w > P.n * 1.2 ? false : true; g.drawImage(lightAt(P, T), x0, x0, w, w); g.restore();
+}
+function drawEye(g, T, hv, alpha) {            // the wide disc, then the finer inner picture over it
+    drawStraight(g, PIC.wide, T, hv, alpha); if (hv < 16) drawStraight(g, PIC.inner, T, hv, alpha * clamp((16 - hv) / 4, 0, 1));
+}
+// the sheared picture (p1 in +-14.4 across, p2 in +-8.1 up) through matrix M at scale S
+function drawSheared(g, M, S, alpha) {
+    if (alpha <= 0.01) return; const hx = 14.4, hy = 8.1, kx = 2 * hx / SHEAR.width, ky = 2 * hy / SHEAR.height;
+    g.save(); g.globalAlpha = alpha; g.imageSmoothingEnabled = true;
+    g.setTransform(S * M[0][0] * kx, -S * M[1][0] * kx, -S * M[0][1] * ky, S * M[1][1] * ky, W / 2 + S * (-M[0][0] * hx + M[0][1] * hy), W / 2 - S * (-M[1][0] * hx + M[1][1] * hy));
+    g.drawImage(SHEAR, 0, 0); g.restore();
+}
+
+// ====================================================================== drawing helpers
+function label(g, txt, x, y, col, size, align, alpha) {
+    if (alpha !== undefined && alpha <= 0.01) return; size = size || 22; g.save(); if (alpha !== undefined) g.globalAlpha = alpha;
+    g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width; let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+    x0 = clamp(x0, 10, W - w - 10); y = clamp(y, size + 6, W - 12); g.fillStyle = 'rgba(13,8,9,.82)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); g.fillStyle = col || INK; g.fillText(txt, x0, y); g.restore();
+}
+// a circle of equal energy K (in the straight frame), drawn through M at scale S
+function energyCurve(g, M, S, K, alpha, col, dash) {
+    if (alpha <= 0.01) return; const r = Math.sqrt(K); g.save(); g.globalAlpha = alpha; g.strokeStyle = col || 'rgba(255,255,255,.85)'; g.lineWidth = 2.5; if (dash) g.setLineDash(dash); g.beginPath();
+    for (let i = 0; i <= 360; i++) { const a = i / 360 * 2 * Math.PI, X = r * Math.cos(a), Y = r * Math.sin(a), p1 = TI[0][0] * X + TI[0][1] * Y, p2 = TI[1][0] * X + TI[1][1] * Y, q = scrM(M, S, p1, p2); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
+    g.stroke(); g.restore();
+}
+// a straight line through the centre at angle ang (degrees from the spin axis, straight frame), drawn through M
+function ray(g, M, S, ang, len, alpha, col, dash) {
+    if (alpha <= 0.01) return; const X = len * Math.cos(ang * Math.PI / 180), Y = len * Math.sin(ang * Math.PI / 180);
+    const p = [TI[0][0] * X + TI[0][1] * Y, TI[1][0] * X + TI[1][1] * Y], a = scrM(M, S, -p[0], -p[1]), b = scrM(M, S, p[0], p[1]);
+    g.save(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = 2.5; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.restore();
+}
+const posT = t => clamp(Math.log(Math.max(t, T_LO) / T_LO) / Math.log(T_END / T_LO), 0, 1);
+const posOld = t => clamp(Math.log(Math.max(t, T_LO) / T_LO) / Math.log(958 / T_LO), 0, 1);
+function colT(t) {
+    if (t > T_OLD) return `rgb(${D.late_rgb.join(',')})`;
+    const u = posOld(t) * 255, i = clamp(Math.floor(u), 0, 254), f = u - i, a = D.lut[i], b = D.lut[i + 1];
+    return `rgb(${Math.round(a[0] + (b[0] - a[0]) * f)},${Math.round(a[1] + (b[1] - a[1]) * f)},${Math.round(a[2] + (b[2] - a[2]) * f)})`;
+}
+const SB = { x: 70, y: 960, w: 884, h: 22 };
+function scaleBar(g, T, alpha, hand) {                  // the colour scale from 0.3 s to the end of the watch, log; right of the clock not yet lit
+    if (alpha <= 0.01) return; const b = SB; g.save(); g.globalAlpha = alpha;
+    for (let i = 0; i < b.w; i++) { g.fillStyle = colT(T_LO * (T_END / T_LO) ** (i / (b.w - 1))); g.fillRect(b.x + i, b.y, 1.5, b.h); }
+    const xh = b.x + posT(T) * b.w; if (hand) { g.fillStyle = 'rgba(13,8,9,.8)'; g.fillRect(xh, b.y, b.x + b.w - xh, b.h); }
+    g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'center';
+    const ticks = [[0.3, '0.3 s'], [1, '1'], [10, '10'], [100, '100'], [958, '958']].concat(T_END > 1000 ? [[T_END, `${Math.round(T_END)} s`]] : []);
+    for (const [t, s] of ticks) { const x = b.x + posT(t) * b.w; g.fillRect(x, b.y + b.h, 1, 6); g.fillText(s, x, b.y + b.h + 24); }
+    if (hand) { g.fillStyle = INK; g.beginPath(); g.moveTo(xh, b.y - 3); g.lineTo(xh - 10, b.y - 18); g.lineTo(xh + 10, b.y - 18); g.closePath(); g.fill(); g.fillRect(xh - 1, b.y - 3, 2, b.h + 6); }
+    g.restore();
+}
+const fmtT = T => T < 10 ? `${T.toFixed(2)} s` : T < 100 ? `${T.toFixed(1)} s` : `${T.toFixed(0)} s`;
+function axesStraight(g, hv, alpha) {
+    label(g, 'spin →', W - 16, W / 2 - 14, INK2, 22, 'right', alpha); label(g, '↑ fold (bend of the elbow)', W / 2 + 14, 34, INK2, 22, 'left', alpha);
+}
+function circlesStraight(g, hv, list, alpha) {
+    const S = W / 2 / hv, I = [[1, 0], [0, 1]];
+    for (const [K, txt, col, dash] of list) {
+        const TT = [[TM[0][0], TM[0][1]], [TM[1][0], TM[1][1]]];      // energy curves are circles in the straight frame: draw them through T
+        energyCurve(g, TT, S, K, alpha, col, dash); const r = Math.sqrt(K) * S;
+        if (r < W / 2 - 20) label(g, txt, W / 2 + r * 0.72 + 8, W / 2 - r * 0.72 - 6, col || INK, 20, 'left', alpha);
+    }
+}
+function lashes(g, hv, alpha) { const S = W / 2 / hv, TT = D.T; for (const a of [60, -60]) ray(g, TT, S, a, 40, alpha, BLUE, [10, 8]); label(g, '60°', W / 2 + 0.5 * W / 2 * 0.5 + 40, W / 2 - 0.5 * W / 2 * 0.866 - 20, BLUE, 22, 'left', alpha); }
+
+// ====================================================================== the clock T(f) and the camera hv(f)
+const logRamp = (a, b, u) => a * (b / a) ** u;
+function clockT(f) {
+    const k = sceneOf(f), n = SC[k][0];
+    if (k <= 3) return T_OLD;
+    if (n === 'clock') return T_LO * 0.999;
+    if (n === 'first') return logRamp(T_LO, 1.5, ramp('first', f, 1.5, 7.5));
+    if (n === 'ten') return logRamp(1.5, 10, ramp('ten', f, 0.6, 6.5));
+    if (n === 'pupil') return logRamp(10, 100, ramp('pupil', f, 2.6, 7.4));
+    if (n === 'old') return logRamp(100, T_OLD, ramp('old', f, 0.6, 5.6));
+    if (n === 'beyond') return logRamp(T_OLD, T_END, ramp('beyond', f, 1.2, 8.5));
+    return T_END;
+}
+const HV_IN = 9.6;
+function viewHV(f) {
+    let h = HV_IN; const RW = PIC.wide.R + 0.4;
+    h = lerp(h, RW, ramp('wide', f, 0.8, 5.0));
+    h = lerp(h, 15, ramp('clock', f, 2.8, 3.0));
+    h = lerp(h, HV_IN, ramp('pupil', f, 0.4, 2.4));
+    h = lerp(h, 6.0, ramp('pupil', f, 3.0, 3.0));
+    h = lerp(h, RW, ramp('old', f, 0.4, 3.6));
+    return h;
+}
+
+// ====================================================================== one frame
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    const k = sceneOf(f), name = SC[k][0], T = clockT(f);
+    if (k <= 1) {
+        // scenes 1-2: the sheared picture, then the three moves; everything drawn on it goes through the same matrix
+        const u1 = ramp('stand', f, 0.8, 2.4), u2 = ramp('stand', f, 3.4, 2.2), u3 = ramp('stand', f, 5.8, 2.6);
+        const M = morphM(u1, u2, u3), S = lerp(W / 28.8, W / 2 / HV_IN, ramp('stand', f, 0.8, 7.6)), a0 = ramp('eye', f, 0.2, 1.2);
+        drawSheared(g, M, S, a0 * (1 - ramp('stand', f, 8.6, 1.2)));
+        drawStraight(g, PIC.inner, T_OLD, HV_IN, ramp('stand', f, 8.6, 1.2));
+        const cA = a0 * ramp('eye', f, 2.0, 1.0);
+        energyCurve(g, M, S, 9.8, cA, 'rgba(255,255,255,.85)'); energyCurve(g, M, S, 39.2, cA, 'rgba(255,255,255,.85)');
+        ray(g, M, S, 0, 30, cA * 0.8, MUTED, [6, 6]); ray(g, M, S, 90, 30, cA * 0.8, MUTED, [6, 6]);
+        const lab = 1 - ramp('stand', f, 0.4, 0.6), lab2 = ramp('stand', f, 8.8, 1.0);
+        label(g, 'push on the upper rod →', W - 16, W / 2 + 300, INK2, 21, 'right', a0 * lab); label(g, '↑ push on the lower rod', 20, 120, INK2, 21, 'left', a0 * lab);
+        const e1 = scrM(M, S, TI[0][0] * 3.13 * 0.7 + TI[0][1] * 3.13 * 0.7, TI[1][0] * 3.13 * 0.7 + TI[1][1] * 3.13 * 0.7);
+        label(g, '9.8 J', e1[0] + 10, e1[1] - 8, INK, 20, 'left', cA); axesStraight(g, HV_IN, lab2);
+    } else {
+        const hv = viewHV(f), S = W / 2 / hv;
+        const full = name === 'colour' || name === 'wide';
+        const dark = name === 'clock' ? 1 - ramp('clock', f, 1.0, 1.8) : 1;
+        if (full) drawEye(g, T_OLD, hv, 1);
+        else { drawEye(g, T, hv, 1); if (name === 'clock') drawEye(g, T_OLD, hv, dark); }
+        axesStraight(g, hv, 1);
+        const circ = [[9.8, '9.8 J'], [39.2, '39.2 J']];
+        if (hv > 15) circ.push([200, '200 J'], [600, '600 J']);
+        circlesStraight(g, hv, circ, name === 'curve' ? 0.3 : 0.75);
+        if (name === 'wide') label(g, 'edge of the earlier picture: 77.8 J', W / 2, W / 2 + Math.sqrt(77.76) * S + 30, MUTED, 20, 'center', ramp('wide', f, 5.5, 1.0) * (1 - ramp('wide', f, 8.8, 0.6)));
+        if (name === 'wide') energyCurve(g, D.T, S, 77.76, ramp('wide', f, 5.5, 1.0) * (1 - ramp('wide', f, 8.8, 0.6)), MUTED, [6, 6]);
+        if (name === 'first') {
+            // a glow so that the few first partings (single dots) can be seen on a phone; the dots under it are the stored ones
+            g.save(); g.globalCompositeOperation = 'lighter'; g.filter = 'blur(3px)'; drawStraight(g, PIC.wide, T, hv, 1); drawStraight(g, PIC.wide, T, hv, 1); g.restore();
+            lashes(g, hv, ramp('first', f, 6.0, 1.2));
+        }
+        if (name === 'pupil') {
+            const mk = minK(T); if (mk) { energyCurve(g, D.T, S, mk, ramp('pupil', f, 2.8, 0.8), BLUE, [8, 6]); label(g, `lowest lit: ${mk.toFixed(2)} J`, W / 2, W / 2 + Math.sqrt(mk) * S + 32, BLUE, 22, 'center', ramp('pupil', f, 2.8, 0.8)); }
+        }
+        const colA = name === 'colour' ? ramp('colour', f, 0.8, 1.2) : (k >= 4 ? 1 : 0);
+        if (name === 'colour') { label(g, 'black: the twins never parted', 20, W - 90, INK, 22, 'left', ramp('colour', f, 3.0, 1.0)); }
+        if (k >= 2 && name !== 'curve') scaleBar(g, k >= 4 ? T : T_END, colA, k >= 4);
+        if (name === 'beyond') label(g, `white: parted after 958 s`, 20, W - 90, INK, 22, 'left', ramp('beyond', f, 2.0, 1.0));
+        if (name === 'curve') drawCurve(g, f);
+    }
+    captions(f); readout(f, k, T);
+}
+function minK(T) { const G = D.grid; let lo = 0, hi = G.T.length - 1; if (T < G.T[0]) return null; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (G.T[m] <= T) lo = m; else hi = m - 1; } return G.wide_minK[lo]; }
+// the curve: share lit (shown strikes) against log time, drawn over a dimmed picture
+const CB = { x: 110, y: 230, w: 820, h: 520 };
+function drawCurve(g, f) {
+    const a = ramp('curve', f, 0.3, 1.0), u = ramp('curve', f, 1.2, 6.0); g.save(); g.globalAlpha = 0.78 * a; g.fillStyle = DARK; g.fillRect(0, 0, W, W); g.restore();
+    g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.35)'; g.lineWidth = 1; g.strokeRect(CB.x + .5, CB.y + .5, CB.w, CB.h);
+    const X = t => CB.x + posT(t) * CB.w, Y = s => CB.y + CB.h - s / 0.5 * CB.h;
+    g.font = '19px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'right';
+    for (const s of [0, 0.1, 0.2, 0.3, 0.4, 0.5]) { g.fillRect(CB.x - 6, Y(s), 6, 1); g.fillText(`${Math.round(100 * s)} %`, CB.x - 10, Y(s) + 6); }
+    g.textAlign = 'center'; for (const t of [0.3, 1, 10, 100].concat(T_END > 1000 ? [958, T_END] : [T_END])) { g.fillRect(X(t), CB.y + CB.h, 1, 6); g.fillText(t === 0.3 ? '0.3 s' : t === T_END ? `${Math.round(t)} s` : `${t}`, X(t), CB.y + CB.h + 28); }
+    g.setLineDash([6, 6]); g.strokeStyle = MUTED; g.beginPath(); g.moveTo(X(958), CB.y); g.lineTo(X(958), CB.y + CB.h); g.stroke(); g.setLineDash([]);
+    const G = D.grid, n = Math.max(2, Math.round(u * G.T.length)); g.strokeStyle = ACC; g.lineWidth = 3.5; g.beginPath();
+    for (let i = 0; i < n; i++) { const x = X(G.T[i]), y = Y(G.wide_share[i]); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore();
+    label(g, '↑ share of strikes parted', CB.x, CB.y - 18, INK2, 21, 'left', a); label(g, 'clock (stretched scale) →', CB.x + CB.w, CB.y + CB.h + 64, INK2, 21, 'right', a);
+    label(g, 'earlier films end', X(958) - 8, CB.y + 30, MUTED, 19, 'right', a);
+}
+function captions(f) {
+    const k = sceneOf(f), t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+function readout(f, k, T) {
+    const name = SC[k][0], P = PIC.wide, n = P.cnt; let t;
+    if (name === 'eye') t = `stored eye: 3840 × 2160 strikes, watched ${T_OLD.toFixed(0)} s`;
+    else if (name === 'stand') { const u1 = ramp('stand', f, 0.8, 2.4), u2 = ramp('stand', f, 3.4, 2.2), u3 = ramp('stand', f, 5.8, 2.6);
+        t = `slide ${(SHR * u1).toFixed(2)}   stretch ${lerp(1, R11, u2).toFixed(2)} × ${lerp(1, R22, u2).toFixed(2)}   turn ${(TH * u3 * 180 / Math.PI).toFixed(1)}°\nenergy = spin² + fold²`; }
+    else if (name === 'colour') t = `twin: upper rod 0.0001 rad further round\nparted: the two differ by 0.1, a thousand times the start`;
+    else if (name === 'wide') t = `${big(n)} strikes shown, one per dot\nwatched ${Math.round(T_END)} s each`;
+    else if (k >= 4 && name !== 'curve') {
+        const lit = litShare(P, T), extra = name === 'beyond' ? `\nparted after 958 s: ${big(Math.round(litCount(P, T) - litCount(P, T_OLD)))}` : name === 'pupil' && minK(T) ? `\nlowest energy parted so far: ${minK(T).toFixed(2)} J` : '';
+        t = `clock ${fmtT(T)}   parted ${pct1(lit)} of ${big(n)}${extra}`;
+    }
+    else if (name === 'curve') t = `parted at 10 s: ${pct1(litShare(P, 10))}   at 958 s: ${pct1(litShare(P, T_OLD))}\nat ${Math.round(T_END)} s: ${pct1(litShare(P, T_END))}`;
+    else t = '';
+    if ($('read').textContent !== t) $('read').textContent = t;
+}
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
+    // the straightening: Q R = T, and energy = X^2 + Y^2 for p from the energy formula
+    const M = morphM(1, 1, 1); let e = 0; for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) e = Math.max(e, Math.abs(M[i][j] - TM[i][j]));
+    add('three moves at full progress = the straightening matrix', e < 1e-12, `largest difference ${e.toExponential(1)}; slide ${SHR.toFixed(4)}, turn ${(TH * 180 / Math.PI).toFixed(3)}°`);
+    let ek = 0; const A = 4 / 3, B = 1 / 3, C = 0.5, dt = A * B - C * C;
+    for (let i = 0; i < 200; i++) { const p1 = Math.sin(i) * 20, p2 = Math.cos(1.7 * i) * 9, K = (B * p1 * p1 - 2 * C * p1 * p2 + A * p2 * p2) / (2 * dt), X = TM[0][0] * p1 + TM[0][1] * p2, Y = TM[1][0] * p1 + TM[1][1] * p2; ek = Math.max(ek, Math.abs(K - X * X - Y * Y) / Math.max(K, 1)); }
+    add('energy of a strike = spin² + fold² (200 strikes)', ek < 1e-12, `largest relative difference ${ek.toExponential(1)}`);
+    // counts in the page = the data script's counts
+    for (const nm of ['wide', 'inner']) {
+        const P = PIC[nm], G = D.grid; let worst = 0; for (let i = 0; i < G.T.length; i += 7) worst = Math.max(worst, Math.abs(litShare(P, G.T[i]) - G[nm + '_share'][i]));
+        add(`${nm}: shares lit counted in the page = stats.json`, worst < 1e-9, `largest difference ${worst.toExponential(1)}`);
+        add(`${nm}: starts shown = stats.json`, P.cnt === D[nm].kicks, `${P.cnt} of ${D[nm].kicks}`);
+        add(`${nm}: stored array read back identical`, D.checks[nm + '_readback'], nm + '_t.bin');
+    }
+    // read back pixels at T = 10 s and at the end: lit = stored colour, unlit black, no kick transparent (alpha first)
+    for (const T of [10, T_END]) {
+        const P = PIC.wide, cv = lightAt(P, T), px = cv.getContext('2d').getImageData(0, 0, P.n, P.n).data; let bad = 0, tr = 0;
+        for (let i = 0; i < P.n * P.n; i++) { const v = P.t[i]; if (Number.isNaN(v)) { if (px[4 * i + 3] !== 0) bad++; continue; } if (px[4 * i + 3] !== 255) { tr++; continue; } const on = v >= 0 && v <= T; for (let c = 0; c < 3; c++) if (px[4 * i + c] !== (on ? P.c[3 * i + c] : 0)) { bad++; break; } }
+        add(`wide at T = ${fmtT(T)}: every pixel read back (alpha first)`, bad === 0 && tr === 0, `${bad} wrong, ${tr} transparent`);
+    }
+    // the colours: a strike parted after 958 s carries the late colour, every other its scale colour
+    { const P = PIC.wide; let bad = 0, late = 0; for (let i = 0; i < P.n * P.n; i++) { const v = P.t[i]; if (!(v > T_OLD)) continue; late++; for (let c = 0; c < 3; c++) if (P.c[3 * i + c] !== D.late_rgb[c]) { bad++; break; } }
+      add('strikes parted after 958 s: late colour', bad === 0 && late === D.late.n, `${late} late (stats ${D.late.n}), ${bad} wrong`); }
+    add('the run: GPU = processor, stored eye kicks recomputed to the step', !D.source.run || (D.checks.run.gpu_cpu.identical === 1 && D.checks.run.stored_eye.identical === 1), D.source.run ? JSON.stringify({ gpu_cpu: D.checks.run.gpu_cpu.identical, stored: D.checks.run.stored_eye.identical }) : '958 s data only (no run yet)');
+    add('the run: no rerun strike parted within 958 s', !D.source.run || D.checks.run.eye_none_within_stored.parted_within_958s === 0, D.source.run ? JSON.stringify(D.checks.run.eye_none_within_stored) : '958 s data only');
+    SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5 && words <= 28, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    return out;
+}
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    D = await (await fetch(ASSETS + 'stats.json')).json(); T_END = D.watch_s; setupMatrix();
+    const bin = async n => (await fetch(ASSETS + n)).arrayBuffer();
+    PIC.inner = makePic('inner', D.inner.R, await bin('inner_t.bin'), await bin('inner_rgb.bin'));
+    PIC.wide = makePic('wide', D.wide.R, await bin('wide_t.bin'), await bin('wide_rgb.bin'));
+    SHEAR = new Image(); SHEAR.src = ASSETS + 'sheared.png'; await SHEAR.decode();
+    SC = scenes(); TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+    $('credit').textContent = `Phyein Usul · Fig. 13 · stored eye (runs v4, t1, f-eye1, f-eye2)${D.source.run ? ' + run fig-13-eye-in-time' : ' · 958 s data only'}`;
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, fps: FPS, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>

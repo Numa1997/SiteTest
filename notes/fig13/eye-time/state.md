@@ -21,3 +21,9 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
 ## Left
 1. Collect the run (transit workflow: kaggle output -> R2 -> branch), merge, check (rerun eye kicks part > 958 s; r1 rings agree).
 2. Film with the 2000 s / 600 J data; checks; render; R2; report R2 paths to the coordinator.
+
+## 8 Dec, 03:20 Berlin
+- Film page tools/fig13/gift/eye-in-time.html built on the 958 s data (13 scenes, 128.5 s, 25 checks pass, no script errors). Data at
+  tools/fig13/gift/eyetime/ (symlink to scratch, git-excluded); the final run drops in by rerunning eye_time_data.py with the run dir.
+- Numa: no 10-minute polling. Checks only at 03:25 (startup tests), 08:05 (expected finish 07:10-08:05) and 09:40 Berlin (6.6 h cap).
+- No resume from saved tiles yet: a crash means relaunch from zero (add a resume step first).
