@@ -81,5 +81,5 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
 - Film eye-in-time-v2.html now reads fig13-scale-v2.json from ASSETS (copied into eyet/data2); bar dark (left) -> yellow (right);
   legend scene 6 rewritten in plain words with a magnified dark-end bar to 10^5 s; checks: recorded colours, independent CIELAB
   evaluation of every strike (largest gap 0.92/255), contrast record. sheared13.py takes the scale JSON. 42 checks pass.
-- Render 15:18 Berlin into scratch v2/final5 -> eye-in-time-2d-3d.mp4; to R2 data/fig13/fractal-time/2026-12-08/eye-in-time/.
+- Rendered 15:18-15:36 Berlin (8640 frames), encoded crf 23 (84.5 MB). R2: data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-2d-3d.mp4 + sheared13-v2.png (run 48084533842, read back). Awaiting Numa.
   Old films untouched. Not on the site until Numa judges it.

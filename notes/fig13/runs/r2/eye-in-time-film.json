@@ -54,5 +54,23 @@
    "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/sheared.png"
   }
  ],
- "stored_by": "GitHub Actions on transit branch film-transit-eyetime-film (self-deleting), read back and SHA-256 checked"
+ "stored_by": "GitHub Actions on transit branch film-transit-eyetime-film (self-deleting), read back and SHA-256 checked",
+ "v2_scale_film": {
+  "what": "eye in time, 2-D then 3-D (sooner = taller) then 3-D reversed (later = taller), 24 scenes, 288 s, 1080x1920, crf 23, on Fig. 13 colour scale v2 (fig13-scale-v2.json); 42 checks pass",
+  "made_by": "tools/fig13/gift/eye-in-time-v2.html (commit 410f8df) + tools/fig13/eye_time/render_par.cjs; sheared13-v2.png by tools/fig13/eye_time/sheared13.py with the v2 JSON",
+  "uploaded": "GitHub Actions run 48084533842, transit branch film-transit-eyetime-v2 (deleted itself); read back, SHA-256 matched",
+  "files": [
+   {
+    "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-2d-3d.mp4",
+    "bytes": 84486128,
+    "sha256": "89112a318c186b4c28cd69636b4972d63a92da1bfc52fecd524a7fa7fb16aeee"
+   },
+   {
+    "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/sheared13-v2.png",
+    "bytes": 1980628,
+    "sha256": "2997ded5a41c1d19f66bfb081a3e0d2c2b6a6934f384e506b70570fb2aec7c0b"
+   }
+  ],
+  "status": "awaiting Numa's judgement; not on the site"
+ }
 }
