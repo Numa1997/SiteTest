@@ -27,3 +27,13 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
   tools/fig13/gift/eyetime/ (symlink to scratch, git-excluded); the final run drops in by rerunning eye_time_data.py with the run dir.
 - Numa: no 10-minute polling. Checks only at 03:25 (startup tests), 08:05 (expected finish 07:10-08:05) and 09:40 Berlin (6.6 h cap).
 - No resume from saved tiles yet: a crash means relaunch from zero (add a resume step first).
+
+## 8 Dec, 3-D film (Numa via coordinator: "beautiful, 3-D, zooms that make sense", every skill)
+- tools/fig13/gift/eye-in-time-3d.html: WebGL2 surface, one vertex per stored strike, height = how quickly the twins parted
+  (H (0.12 + 0.88 s), s = log(T_end/t*)/log(T_end/0.3)), rising when the clock passes t*; colours from the nearest strike, exact from above
+  (read-back check). 15 scenes, 161 s: pendulum + twin (integrated in page with the run's step; parts at the stored step 3331), map, colour,
+  rise, clock, first second (fly to the 60° lashes), ten s, pupil, out to 600 J, beyond 958 s, calm, curve, top-down end. Locator inset.
+- Render: tools/fig13/eye_time/render_par.cjs URL OUT 4 --mp4 X (4 browsers, about 0.6 s a frame; resumes).
+- Skills loaded: explainer-film, film-storyboard, film-motion-and-layout, film-check-and-render, physics-in-films, how-to-video-animation,
+  fractal-plots, fig13-project-rules.
+- The run does NOT save final states at 2000 s (only parting steps). A later run could add 8 float64 per unparted kick (<= 122 MB).
