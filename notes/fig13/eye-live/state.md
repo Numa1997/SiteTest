@@ -35,6 +35,9 @@ web-tool-ladder; one line per milestone (Berlin times); no frequent polling; com
 - 19:38 Berlin check: reclaimed again before the next checkpoint (2200 s needs ~7.5 min of compute), so restarts gain nothing.
   30-min checks stopped. Run frozen at 2100 s (container ckpt k0005040000; R2 holds state/k0004800000 = 2000 s) until Numa picks a host.
 
+- Numa, 8 Dec 23:02 Berlin (via coordinator): run to 7200 s and stop there; no longer endless. ensure.sh passes --stop-s 7200.
+  Resumed here 23:03 Berlin from 2100 s; 5,100 s left = ~6.4 h of compute at 0.22 s/s. Host still open (card re-posted, GitHub Actions recommended).
+
 ## Left
 - Verify the first upload (container: run1/stored/*.json, eyelive/store.log) after 500 s; check the picture key answers.
 - 2000 s: one line on the eyetime1 audit (run1/check2000.json); where shear partings lie; shear onset estimate t ~ 2000 s x 0.1/gap.
