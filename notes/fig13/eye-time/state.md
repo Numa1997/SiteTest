@@ -83,3 +83,15 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
   evaluation of every strike (largest gap 0.92/255), contrast record. sheared13.py takes the scale JSON. 42 checks pass.
 - Rendered 15:18-15:36 Berlin (8640 frames), encoded crf 23 (84.5 MB). R2: data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-2d-3d.mp4 + sheared13-v2.png (run 48084533842, read back). Awaiting Numa.
   Old films untouched. Not on the site until Numa judges it.
+
+## 8 Dec 16:15 Berlin: film v3 prepared on the endless eye watch (coordinator brief 15:55 Berlin)
+- Aim: redraw the film from the energy-corrected watch (thread "Watch the eye live beyond 2000 s", R2 data/fig13/fractal-time/eye-live/v1/)
+  the moment its 2000 s checkpoint exists (state/k0004800000.npz, due ~18:00 Berlin); shear partings in blue-grey (92, 110, 138) with the
+  legend "regular orbit, separated by shear, not chaos" in all parts; scale v2 unchanged; every caption number from the new data.
+- Resolution: 512 x 512 throughout (the old 1536 data has no shear flags). Inner view = crop of the same grid (no seam; only wide drawn).
+- Files: tools/fig13/eye_time/eye_live_data.py (loader), fetch_r2.sh (R2 -> container, branch deletes itself), build_v3.sh (fetch, data,
+  checks, render, crf 23), tools/fig13/gift/eye-in-time-v3.html (v3 page; v2 page untouched). Tested on stand-in data and the real setup.npz.
+- The page integrates its examples at the watch's step 0.4167 ms with the same energy projection: first strike parts at step 4138 in the
+  page and in the watch's own kernel (exact build), checked 16:12 Berlin.
+- When 2000 s lands: tools/fig13/eye_time/build_v3.sh <work>; then store as data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-v3.mp4
+  (+ sheared13-v3.png) via a film-transit branch; index in notes/fig13/runs/r2/eye-in-time-film.json; reply with link and time.
