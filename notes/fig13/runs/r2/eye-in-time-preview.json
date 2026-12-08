@@ -1,0 +1,10 @@
+{
+  "what": "Preview of the 3-D film 'The eye, in time' rendered on the stored 958 s data only (before the 2000 s Kaggle run eyetime1 lands). For judging look, camera and pace; the final film replaces it.",
+  "page": "tools/fig13/gift/eye-in-time-3d.html (commit before the glow and lighting edits of 8 Dec 03:45 Berlin)",
+  "files": [
+    {"key": "data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-3d-preview-958s.mp4", "bytes": 38903142,
+     "sha256": "dd28c52c76cbf664bbb8eabb16318a1004597986b083eada506b52a5b3cdf03f", "duration_s": 172.5, "size": "1080x1920, 30 fps, libx264 crf 24",
+     "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-3d-preview-958s.mp4"}
+  ],
+  "stored_by": "GitHub Actions run 47972539528 on transit branch film-transit-eyetime-preview (deleted), read back and SHA-256 checked"
+}
