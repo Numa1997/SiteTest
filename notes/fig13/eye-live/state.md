@@ -32,6 +32,8 @@ web-tool-ladder; one line per milestone (Berlin times); no frequent polling; com
 - Keepalive task ended at its 2 h limit 18:34 Berlin; container reclaimed minutes later (engine last wrote 2100 s at 18:35).
   Restart check 19:06 Berlin found uptime 1 min; resumed from k0005040000 (2100 s, SHA checked). Without a long-lived host the
   run only advances while the thread is active, so milestone times no longer hold. Where the run lives is on Numa's decision card.
+- 19:38 Berlin check: reclaimed again before the next checkpoint (2200 s needs ~7.5 min of compute), so restarts gain nothing.
+  30-min checks stopped. Run frozen at 2100 s (container ckpt k0005040000; R2 holds state/k0004800000 = 2000 s) until Numa picks a host.
 
 ## Left
 - Verify the first upload (container: run1/stored/*.json, eyelive/store.log) after 500 s; check the picture key answers.
