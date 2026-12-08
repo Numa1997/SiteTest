@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fig. 13 colour scale v2: test stills</title>
+<!-- Test stills of the Fig. 13 parting-time colour scale version 2 (tools/fig13/scale/fig13_scale_v2.py -> fig13-scale-v2.json).
+     ?which=a : the flat straightened eye at 2000 s out to 600 J (wide view, inner view where it has strikes), phone portrait 1080 x 1920, bar below.
+     ?which=b : the bar alone, 1920 x 1080, ticks at their true places on the scale.
+     Colour of a strike: s from the 64 knots (linear in ln t) up to 2000 s, the open tail s = 0.06 / (1 + log10(t / 2000 s)) after, then the 1024-entry table built in CIELAB; never parted: black. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+html, body { margin: 0; background: #0d0809; }
+canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), WHICH = Q.get('which') || 'a', DIR = Q.get('data') || 'data/';
+const INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#ffb07a', BG = '#0d0809';
+let SC;
+function sOf(t) {
+    const k = SC.knots, x = Math.log(t);
+    if (t > SC.t_end) return SC.s_tail / (1 + Math.log10(t / SC.t_end));
+    if (x <= Math.log(k[0][0])) return k[0][1]; if (x >= Math.log(k[k.length - 1][0])) return k[k.length - 1][1];
+    let i = 0; while (Math.log(k[i + 1][0]) < x) i++; const x0 = Math.log(k[i][0]), x1 = Math.log(k[i + 1][0]), u = (x - x0) / (x1 - x0); return k[i][1] + (k[i + 1][1] - k[i][1]) * u;
+}
+const rgbS = s => SC.lut_1024[Math.max(0, Math.min(1023, Math.round(s * 1023)))];
+const rgbT = t => t >= 0 ? rgbS(sOf(t)) : [0, 0, 0];
+const css = c => `rgb(${c.join(',')})`;
+function bar(g, x, y, w, h, ticks, big) {
+    for (let i = 0; i < w; i++) { g.fillStyle = css(rgbS(i / (w - 1))); g.fillRect(x + i, y, 1.5, h); }
+    const sw = big ? 90 : 50; g.fillStyle = '#000'; g.fillRect(x - sw - (big ? 40 : 22), y, sw, h); g.strokeStyle = MUTED; g.lineWidth = 1.5; g.strokeRect(x - sw - (big ? 40 : 22) + .5, y + .5, sw - 1, h - 1);
+    g.font = `${big ? 26 : 20}px "IBM Plex Mono", monospace`; g.textAlign = 'center'; g.fillStyle = INK2;
+    g.fillText('never', x - sw / 2 - (big ? 40 : 22), y + h + (big ? 40 : 30)); g.fillText('parted', x - sw / 2 - (big ? 40 : 22), y + h + (big ? 72 : 54));
+    let up = false;
+    for (const [t, lab] of ticks) { const xs = x + sOf(t) * w; g.fillStyle = INK; g.fillRect(xs - 1, y + h, 2, big ? 16 : 10); g.fillRect(xs - 1, y - (big ? 16 : 0), 2, big ? 16 : 0);
+        g.fillStyle = INK2; g.fillText(lab, xs, big ? (up ? y - 28 : y + h + 44) : y + h + 30); if (big) up = !up; }
+}
+(async () => {
+    SC = await (await fetch(DIR + 'fig13-scale-v2.json')).json();
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '30px "IBM Plex Sans"'].map(s => document.fonts.load(s)));
+    const c = document.getElementById('c'), g = c.getContext('2d');
+    if (WHICH === 'a') {
+        c.width = 1080; c.height = 1920; g.fillStyle = BG; g.fillRect(0, 0, 1080, 1920);
+        const st = await (await fetch(DIR + 'stats.json')).json(), wt = new Float32Array(await (await fetch(DIR + 'wide_t.bin')).arrayBuffer()), it = new Float32Array(await (await fetch(DIR + 'inner_t.bin')).arrayBuffer());
+        const Wn = st.wide.N, Rw = st.wide.R, In = st.inner.N, Ri = st.inner.R, S = 1040, X0 = 20, Y0 = 170, img = g.createImageData(S, S);
+        for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
+            const X = -Rw + (px + .5) / S * 2 * Rw, Y = Rw - (py + .5) / S * 2 * Rw; let v = NaN;
+            if (Math.abs(X) < Ri && Math.abs(Y) < Ri) { const i = Math.floor((X + Ri) / (2 * Ri) * In), j = Math.floor((Ri - Y) / (2 * Ri) * In); v = it[j * In + i]; }
+            if (Number.isNaN(v)) { const i = Math.floor((X + Rw) / (2 * Rw) * Wn), j = Math.floor((Rw - Y) / (2 * Rw) * Wn); v = wt[j * Wn + i]; }
+            const k = 4 * (py * S + px); if (Number.isNaN(v)) { img.data[k] = 13; img.data[k + 1] = 8; img.data[k + 2] = 9; } else { const q = rgbT(v); img.data[k] = q[0]; img.data[k + 1] = q[1]; img.data[k + 2] = q[2]; } img.data[k + 3] = 255;
+        }
+        g.putImageData(img, X0, Y0);
+        const cx = X0 + S / 2, cy = Y0 + S / 2, k = S / (2 * Rw); g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 1.5; g.font = '19px "IBM Plex Mono", monospace'; g.fillStyle = INK2; g.textAlign = 'left';
+        for (const K of [9.8, 39.2, 200, 600]) { const r = Math.sqrt(K) * k; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); g.fillText(`${K} J`, cx + r * 0.72 + 6, cy - r * 0.70 - 6); }
+        g.fillStyle = INK; g.font = '62px "Instrument Serif", serif'; g.fillText('When the twins part', 40, 96);
+        g.font = '22px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.fillText('straightened eye · out to 600 J · watched 2000 s · scale v2 test', 40, 140);
+        g.font = '20px "IBM Plex Mono", monospace'; g.fillStyle = INK2; g.fillText('spin →', 960, cy - 10); g.fillText('↑ fold', cx + 10, Y0 + 26);
+        bar(g, 150, 1290, 880, 44, [[0.3, '0.3 s'], [3, '3'], [10, '10'], [100, '100'], [2000, '2000 s']], false);
+        g.font = '30px "IBM Plex Sans", sans-serif'; g.fillStyle = INK; g.textAlign = 'left';
+        const lines = ['Each point is one strike of the hanging pendulum. Its colour', 'says when the strike and its twin parted: yellow soonest, then', 'orange, light red and red, dark red latest. Black only for', 'never parted within the 2000 seconds watched.'];
+        lines.forEach((l, i) => g.fillText(l, 42, 1450 + i * 44));
+        const n = st.wide.kicks; let p = 0; for (const v of wt) if (v >= 0) p++;
+        g.font = '24px "IBM Plex Mono", monospace'; g.fillStyle = INK2;
+        g.fillText(`${p.toLocaleString('en')} of ${n.toLocaleString('en')} strikes parted (${(100 * p / n).toFixed(1)} %)`, 42, 1690);
+        g.fillText('colour: 70 % share of partings + 30 % log time; after 2000 s a', 42, 1730); g.fillText('reserved dark-red band, thinner each factor of 10, never black', 42, 1766);
+        g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.fillText('Phyein Usul · Fig. 13 · stored eye + run fig-13-eye-in-time · scale fig13-scale-v2.json', 42, 1880);
+    } else {
+        c.width = 1920; c.height = 1080; g.fillStyle = BG; g.fillRect(0, 0, 1920, 1080);
+        g.fillStyle = INK; g.font = '64px "Instrument Serif", serif'; g.textAlign = 'left'; g.fillText('The colour of a parting time', 80, 120);
+        bar(g, 240, 300, 1600, 130, [[0.3, '0.3 s'], [1, '1 s'], [3, '3 s'], [10, '10 s'], [30, '30 s'], [100, '100 s'], [300, '300 s'], [1000, '1000 s'], [2000, '2000 s']], true);
+        // the dark end magnified: s from 0 to 0.12 spread over the same width, ticks out to 10^5 s
+        const zx = 240, zy = 580, zw = 1600, zh = 70, zs = 0.12;
+        for (let i = 0; i < zw; i++) { g.fillStyle = css(rgbS(zs * i / (zw - 1))); g.fillRect(zx + i, zy, 1.5, zh); }
+        g.strokeStyle = MUTED; g.lineWidth = 1.5; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(240, 430 + 46); g.lineTo(zx, zy); g.moveTo(240 + zs * 1600, 430 + 46); g.lineTo(zx + zw, zy); g.stroke(); g.setLineDash([]);
+        g.font = '24px "IBM Plex Mono", monospace'; g.textAlign = 'center';
+        for (const [t, lab] of [[1000, '1000 s'], [2000, '2000 s'], [5000, '5000'], [1e4, '10⁴ s'], [1e5, '10⁵ s']]) { const xs = zx + sOf(t) / zs * zw; g.fillStyle = INK; g.fillRect(xs - 1, zy + zh, 2, 14); g.fillStyle = INK2; g.fillText(lab, xs, zy + zh + 42); }
+        g.textAlign = 'left'; g.fillStyle = MUTED; g.font = '20px "IBM Plex Mono", monospace'; g.fillText('below: the dark end, magnified 8×. After 2000 s each factor of 10 gets a thinner slice; the colour never reaches black.', zx, zy + zh + 84);
+        g.font = '30px "IBM Plex Sans", sans-serif'; g.fillStyle = INK; g.textAlign = 'left';
+        g.fillText('Rule: time runs on a log scale. Colour is spent where partings are crowded (70 %: equal shares of the partings seen', 80, 810);
+        g.fillText('to 2000 s) plus even steps of log time (30 %). After 2000 s a reserved dark-red band. Black only for never parted.', 80, 854);
+        g.font = '22px "IBM Plex Mono", monospace'; g.fillStyle = INK2;
+        g.fillText('t ≤ 2000 s: s = 0.06 + 0.94 (1 − 0.7 F − 0.3 G)   F: share of parted strikes with t* ≤ t   G = ln(t / 0.3 s) / ln(2000 s / 0.3 s)', 80, 912);
+        g.fillText('t > 2000 s: s = 0.06 / (1 + log10(t / 2000 s))       stops at s = 0, 0.2, 0.4, 0.6, 0.8, 1:', 80, 948);
+        g.fillText('#5a000c #6a0010 #d01020 #ff6b5e #ff9a2e #ffe94a, interpolated in CIELAB', 80, 984);
+        g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.fillText(`share of the bar: 1–10 s ${(100 * (sOf(1) - sOf(10))).toFixed(1)} %, 10–100 s ${(100 * (sOf(10) - sOf(100))).toFixed(1)} %, 100–1000 s ${(100 * (sOf(100) - sOf(1000))).toFixed(1)} %, 1000–2000 s ${(100 * (sOf(1000) - sOf(2000))).toFixed(1)} %, 2000–20 000 s ${(100 * (sOf(2000) - sOf(2e4))).toFixed(1)} %, beyond ${(100 * sOf(2e4)).toFixed(1)} %`, 80, 1044);
+    }
+    window.__ready = true;
+})();
+</script>
+</body>
+</html>
