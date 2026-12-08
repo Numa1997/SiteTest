@@ -37,6 +37,11 @@ web-tool-ladder; one line per milestone (Berlin times); no frequent polling; com
 
 - Numa, 8 Dec 23:02 Berlin (via coordinator): run to 7200 s and stop there; no longer endless. ensure.sh passes --stop-s 7200.
   Resumed here 23:03 Berlin from 2100 s; 5,100 s left = ~6.4 h of compute at 0.22 s/s. Host still open (card re-posted, GitHub Actions recommended).
+- Numa tapped "Kaggle CPU, resumed from R2" (23:03 Berlin). R2 now holds state/k0005040000.npz (2100 s). Local run stopped (RUN/PAUSE).
+  Rehearsal in the container 2100 -> 2200 s: 541 s wall, 7 files in land.json, chunk 22 with 42 partings, picture drawn.
+  Kaggle run kaggle1 launched 23:23 Berlin: https://www.kaggle.com/code/numakoudsie/fig-13-eye-watch-to-7200 (v1, CPU, private, 12 h
+  timeout, code at main 1eb90fad). Expected end ~06:00-07:15 Berlin (9 Dec) at 0.19-0.22 s/s; it stops itself by 10:25 at the latest.
+  Landing: python3 tools/fig13/eye_live/transit.py kaggle numakoudsie/fig-13-eye-watch-to-7200 kaggle1, then check the player.
 
 ## Left
 - Verify the first upload (container: run1/stored/*.json, eyelive/store.log) after 500 s; check the picture key answers.
