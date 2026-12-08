@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-7744 files, 1017.1 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+7746 files, 1017.1 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -42,7 +42,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [GitHub Actions workflows](#github-actions-workflows) | 4 |
 | [GitHub Actions building blocks used by the workflows](#github-actions-building-blocks-used-by-the-workflows) | 1 |
 | [Documentation](#documentation) | 52 |
-| [Tools](#tools) | 509 |
+| [Tools](#tools) | 510 |
 | [Lists of films stored in R2 (no media files in git)](#lists-of-films-stored-in-r2-no-media-files-in-git) | 2 |
 | [Translation tables](#translation-tables) | 54 |
 | [Claude Code project settings](#claude-code-project-settings) | 1 |
@@ -51,7 +51,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Working notes of project 07, the electron beam](#working-notes-of-project-07-the-electron-beam) | 52 |
 | [Working notes of the Rotor Pendula study](#working-notes-of-the-rotor-pendula-study) | 86 |
 | [Working notes of the Droplet Collection study](#working-notes-of-the-droplet-collection-study) | 123 |
-| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1257 |
+| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1258 |
 
 ## Repository root
 
@@ -6090,11 +6090,12 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/fig13/closed_stability.py`](../tools/fig13/closed_stability.py) | 5.0 kB | Fig. 13: the closed orbits of the sheet: family lines by sign changes between neighbouring strikes, exact strikes by bisection, stability index, and the catalogue data file. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/derivation_figs.py`](../tools/fig13/derivation_figs.py) | 31.9 kB | Fig. 13: the figures of the lecture notes on the eye as SVG, drawn from the formulas; with --page the same drawings written inline into the Fig. 13 page. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/derivation_numbers.py`](../tools/fig13/derivation_numbers.py) | 8.2 kB | Fig. 13: every number of the lecture notes on the eye (straightening.md), computed exactly in SymPy with checks that raise if a formula fails. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/eye_live/analyse2000.py`](../tools/fig13/eye_live/analyse2000.py) | 2.9 kB | Fig. 13 endless eye watch: at a checkpoint, the partings by energy band (chaos, shear, between) and the shear-onset forecast for the points still together, if their gaps keep growing in a straight line. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/eye_live/checks.py`](../tools/fig13/eye_live/checks.py) | 7.0 kB | Fig. 13 endless eye watch: the six error tests run before the launch (against the stored run, fast against exact kernel, step halving, energy, time reversal, resume). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/eye_live/dp_kernel.c`](../tools/fig13/eye_live/dp_kernel.c) | 5.0 kB | Fig. 13 endless eye watch: the C kernel (RK4, vector sin and cos, OpenMP) that advances pendulum and twin, records the gap crossings 1e-3, 1e-2, 1e-1 and projects onto the energy surface. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/eye_live/engine.py`](../tools/fig13/eye_live/engine.py) | 11.2 kB | Fig. 13 endless eye watch: the engine. Follows 205,892 kicks of the straightened eye and their twins without end (RK4 at 0.42 ms with energy projection), a read-only checkpoint every 100 s, pictures, pause and resume from the newest checkpoint whose SHA-256 matches. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/eye_live/ensure.sh`](../tools/fig13/eye_live/ensure.sh) | 1.0 kB | Fig. 13 endless eye watch: after a container restart, starts engine.py (resumes from the newest checkpoint) and live.py again if they are not running, unless RUN/PAUSE exists. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
-| [`tools/fig13/eye_live/live.py`](../tools/fig13/eye_live/live.py) | 6.2 kB | Fig. 13 endless eye watch: the live side, in its own process: turns each pair of checkpoints into a chunk of the parting stream (pixel, parting step, class) and the numbers of each picture, and sends them to R2. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
+| [`tools/fig13/eye_live/live.py`](../tools/fig13/eye_live/live.py) | 6.6 kB | Fig. 13 endless eye watch: the live side, in its own process: turns each pair of checkpoints into a chunk of the parting stream (pixel, parting step, class) and the numbers of each picture, and sends them to R2. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/eye_live/phys.py`](../tools/fig13/eye_live/phys.py) | 7.0 kB | Fig. 13 endless eye watch: constants, the straightening matrix, the kick grid, energy, growth ratio (chaos or shear) and the loader that compiles dp_kernel.c. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/eye_live/picture.py`](../tools/fig13/eye_live/picture.py) | 6.2 kB | Fig. 13 endless eye watch: one portrait picture at a clock time, on the frozen scale v2, shear partings blue-grey, the after-2000 s panel, the scale bar and its formula. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/eye_live/store.py`](../tools/fig13/eye_live/store.py) | 6.0 kB | Fig. 13 endless eye watch: sends checkpoints, pictures and logs to R2 through a temporary transit branch and its workflow; never overwrites a key. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
@@ -6293,7 +6294,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/i18n/ingest.py`](../tools/i18n/ingest.py) | 1.9 kB | Stores checked translations made outside the tables (page pieces, script strings, walkthrough prose). | [i18n.md](i18n.md) |
 | [`tools/i18n/package.json`](../tools/i18n/package.json) | 285 B | The parser wrap.cjs needs (acorn); npm install --prefix tools/i18n. | [i18n.md](i18n.md) |
 | [`tools/i18n/wrap.cjs`](../tools/i18n/wrap.cjs) | 3.7 kB | Wraps the reader-visible strings of a page's scripts in _t(), with a JavaScript parser (acorn). | [i18n.md](i18n.md) |
-| [`tools/inventory.py`](../tools/inventory.py) | 180.0 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
+| [`tools/inventory.py`](../tools/inventory.py) | 180.3 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
 | [`tools/kaggle/figures/build.py`](../tools/kaggle/figures/build.py) | 10.3 kB | One Kaggle notebook per figure: writes each figure notebook (every job of the figure in one table, JOB = check verifies the figure dataset, any job name reruns it with the stored code at its pinned commit) and its kernel-metadata.json. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb) | 7.0 kB | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json) | 421 B | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
@@ -7639,7 +7640,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 |---|---|---|---|
 | [`notes/fig13/check.md`](../notes/fig13/check.md) | 25.6 kB | Fig. 13: the derivation checker's table of equations and numbers. | [notes.md](notes.md) |
 
-<details><summary>142 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
+<details><summary>143 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
@@ -7687,8 +7688,9 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/derivation/figs/twelve.svg`](../notes/fig13/derivation/figs/twelve.svg) | 6.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/derivation/straightening.md`](../notes/fig13/derivation/straightening.md) | 61.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/derivation/straightening.pdf`](../notes/fig13/derivation/straightening.pdf) | 1.22 MB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/eye-live/analysis-2000.json`](../notes/fig13/eye-live/analysis-2000.json) | 1.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/eye-live/error-control.md`](../notes/fig13/eye-live/error-control.md) | 5.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/eye-live/state.md`](../notes/fig13/eye-live/state.md) | 3.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/eye-live/state.md`](../notes/fig13/eye-live/state.md) | 4.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/fractal-time/HANDOFF-FABLE.md`](../notes/fig13/fractal-time/HANDOFF-FABLE.md) | 17.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/fractal-time/cpu-run-2dec/.gitignore`](../notes/fig13/fractal-time/cpu-run-2dec/.gitignore) | 119 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/fractal-time/cpu-run-2dec/README.md`](../notes/fig13/fractal-time/cpu-run-2dec/README.md) | 6.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |

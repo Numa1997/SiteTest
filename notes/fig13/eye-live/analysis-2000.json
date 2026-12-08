@@ -1,0 +1,120 @@
+{
+ "t_s": 2000.0000000000002,
+ "step": 4800000,
+ "starting_points": 205892,
+ "together": 171558,
+ "chaos": 26188,
+ "shear": 2324,
+ "between": 5822,
+ "bands": [
+  {
+   "K_J": [
+    0,
+    9.8
+   ],
+   "points": 3372,
+   "together": 2899,
+   "chaos": 397,
+   "shear": 14,
+   "between": 62
+  },
+  {
+   "K_J": [
+    9.8,
+    29.4
+   ],
+   "points": 6724,
+   "together": 643,
+   "chaos": 4967,
+   "shear": 198,
+   "between": 916
+  },
+  {
+   "K_J": [
+    29.4,
+    39.2
+   ],
+   "points": 3336,
+   "together": 398,
+   "chaos": 2244,
+   "shear": 140,
+   "between": 554
+  },
+  {
+   "K_J": [
+    39.2,
+    100
+   ],
+   "points": 20888,
+   "together": 8384,
+   "chaos": 9660,
+   "shear": 670,
+   "between": 2174
+  },
+  {
+   "K_J": [
+    100,
+    300
+   ],
+   "points": 68640,
+   "together": 61364,
+   "chaos": 5528,
+   "shear": 574,
+   "between": 1174
+  },
+  {
+   "K_J": [
+    300,
+    600.0
+   ],
+   "points": 102932,
+   "together": 97870,
+   "chaos": 3392,
+   "shear": 728,
+   "between": 942
+  }
+ ],
+ "K_percentiles_10_50_90": {
+  "shear": [
+   30.8,
+   126.1,
+   521.6
+  ],
+  "chaos": [
+   19.0,
+   65.8,
+   352.5
+  ],
+  "together": [
+   118.5,
+   337.5,
+   548.1
+  ]
+ },
+ "shear_parting_time_percentiles_s": [
+  1.6,
+  6.2,
+  981.2
+ ],
+ "shear_parted_after_1000_s": 230,
+ "gap_now_percentiles_log10": {
+  "together": [
+   -3.9,
+   -3.3,
+   -2.3
+  ]
+ },
+ "forecast_if_linear_growth": {
+  "parted_by": {
+   "3600 s": 15,
+   "7200 s": 174,
+   "20000 s": 5039,
+   "100000 s": 37843,
+   "1000000 s": 113203,
+   "10000000 s": 158626
+  },
+  "never_grew": 8745,
+  "median_t_s": 451232.8170001835
+ },
+ "rule": "onset t = (0.1 - 1e-4) / v with v = (gap(T) - 1e-4) / T; valid for straight-line growth only"
+}

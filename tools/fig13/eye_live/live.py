@@ -21,6 +21,13 @@ def ckpt(k): return f'{RUN}/ckpt/k{k:010d}.npz'
 def write_json(path, rec):
     tmp = path + '.part'; json.dump(rec, open(tmp, 'w'), indent=1); os.replace(tmp, path)
 
+def rate(seq):
+    """Pendulum seconds computed per wall second: 100 s over the shortest of the last three checkpoint intervals (a restart of the
+    container only lengthens an interval, so the shortest one is the machine's own pace)."""
+    dt = [os.path.getmtime(ckpt(s * MARK)) - os.path.getmtime(ckpt((s - 1) * MARK)) for s in range(max(2, seq - 2), seq + 1)]
+    dt = [d for d in dt if d > 0]
+    return MARK * phys.HRUN / min(dt) if dt else None
+
 while True:
     # ---- stream chunks, in order; each from two checkpoints that both exist
     seq = len(glob.glob(f'{RUN}/stream/c*.json')) + 1
@@ -43,7 +50,7 @@ while True:
             between=int((cls == 3).sum()), unmeasured=int((cls == 4).sum()),
             checkpoint=os.path.basename(ckpt(k1)), checkpoint_sha256=open(ckpt(k1)[:-4] + '.sha256').read().strip(),
             written_unix=w1, written_utc=time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime(w1)),
-            rate_s_per_s=(MARK * phys.HRUN / (w1 - w0)) if w0 and w1 > w0 else None, last_upload_latency_s=latency))
+            rate_s_per_s=rate(seq), last_upload_latency_s=latency))
         log(f'stream chunk {seq}: ({k0 * phys.HRUN:g}, {k1 * phys.HRUN:g}] s, {idx.size} partings'); seq += 1
     # ---- numbers of each picture the engine draws
     for png in sorted(glob.glob(f'{RUN}/pics/t*.png')):
