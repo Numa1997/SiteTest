@@ -69,3 +69,6 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
   Measured contrast vs black: 958 s 1.70:1, 2000 s 1.51:1 (reported to the coordinator, not changed here). 24 scenes, 288 s.
 - 14:45 Berlin: Numa fixed the ramp: black, dark red, red, light red, yellow. Stops s0 #ffe94a, s0.15 #ff6b5e, s0.40 #e00f1a, s1 #6a0010.
   Bar now runs black (left) to yellow (right), time running right to left. Contrast vs black: 958 s 2.33:1, 2000 s 2.07:1, 10 s 4.74:1.
+- 14:48 Berlin: Numa halted everything (render stopped at 1,765 frames of the ramp version). 15:02: approved test stills only.
+  New scale (I own it): tools/fig13/scale/fig13_scale.py -> R2 data/fig13/scale-tests/2026-12-08/fig13-scale.json (index
+  notes/fig13/runs/r2/fig13-scale-test.json); stills via tools/fig13/scale/stills.html. Film NOT re-rendered; waiting for Numa on the stills.
