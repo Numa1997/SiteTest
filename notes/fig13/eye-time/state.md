@@ -37,3 +37,10 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
 - Skills loaded: explainer-film, film-storyboard, film-motion-and-layout, film-check-and-render, physics-in-films, how-to-video-animation,
   fractal-plots, fig13-project-rules.
 - The run does NOT save final states at 2000 s (only parting steps). A later run could add 8 float64 per unparted kick (<= 122 MB).
+
+## 8 Dec, final film (2000 s, 600 J)
+- Run eyetime1 done (5.37 h, 1,907,247 kicks); index notes/fig13/runs/r2/kaggle-eyetime1.json. Film data rebuilt with eye_time_data.py.
+- Page tools/fig13/gift/eye-in-time-3d.html: 16 scenes, 172.5 s, 33 checks pass. Rendered 5175 frames in this container (737 s, 4 browsers).
+- Stored in R2 (index notes/fig13/runs/r2/eye-in-time-film.json): the MP4 (libx264 crf 23, 66.6 MB) and the film data
+  (stats.json, inner_t/rgb.bin, wide_t/rgb.bin, sheared.png) under data/fig13/fractal-time/2026-12-08/eye-in-time/.
+- Waiting on Numa's judgement. Not on the site. If he likes it: film_page.py list, publish, docs.
