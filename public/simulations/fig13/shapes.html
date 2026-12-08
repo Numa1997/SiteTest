@@ -86,6 +86,9 @@ button:active { opacity:.72; }
   #side .wide { grid-column: 1 / -1; }
   #read { font-size:12.5px; }
   #walk { flex-wrap:wrap; overflow:visible; } #walk span { flex-basis:100%; }
+  .sl { height:52px; } .sl .tr, .sl .fill { top:25px; } .sl .mk { top:21px; } .sl .mk.big { top:19px; }
+  .sl .th { top:12px; width:28px; height:28px; margin-left:-14px; }   /* finger-sized: 28 px thumb, 52 px touch band */
+  .sub { font-size:15px; margin-bottom:10px; }
   .lt span.opt { display:none; }
 }
 html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6px; }
@@ -272,6 +275,10 @@ function fit() {                                                 // the canvas h
 }
 new ResizeObserver(fit).observe($('maps'));
 let drawn = '', side = '', frames = 0;
+function warm() {                                                // upload at most one decoded map per frame, so a move never waits on several uploads
+    if (!gl) return; for (const s of SH) { const l = s.L.f.bmp ? s.L.f : s.L.p; if (l.bmp && !l.tex) { tex(s); return; } }
+}
+let sideT = -1e9; const SIDE_MS = 50;                           // the side pictures follow at up to 20 per second; the map at every frame
 function frame(now) {
     if (glide) { glide.t = Math.min(1, (now - glide.t0) / GLIDE); const e = 1 - (1 - glide.t) ** 3;
                  U = glide.u0 + (glide.to.u - glide.u0) * e; V = glide.v0 + (glide.to.v - glide.v0) * e; showBars(); dirty = true;
@@ -284,8 +291,9 @@ function frame(now) {
         const key = set.map(x => (x.s.L.f.bmp ? 'f' : 'p') + x.s.c + x.s.i + ':' + x.w.toFixed(4)).join() + cv.width;
         if (key !== drawn) { if (gl) gl.bindFramebuffer(gl.FRAMEBUFFER, null); if (render(cv.width, cv.height)) { drawn = key; frames++; } else dirty = true; }
         const sk = U.toFixed(4) + V.toFixed(4) + set.map(x => x.s.c + x.s.i + x.w.toFixed(2)).join();
-        if (sk !== side) { side = sk; paintPlane(); pendulum(2 ** U, 2 ** V); readout(); }
+        if (sk !== side) { if (now - sideT >= SIDE_MS || resting) { side = sk; sideT = now; paintPlane(); pendulum(2 ** U, 2 ** V); readout(); } else dirty = true; }
     }
+    else warm();
     requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -338,7 +346,15 @@ $('play').onclick = () => playLine ? stopPlay() : startPlay();
 
 // ---------- the side: square, pendulum, words ------------------------------------------------------------------------------------
 const P = $('plane').getContext('2d'), PW = 300, PAD = 34, px = u => PAD + (u + 2) / 4 * (PW - PAD - 10), py = v => PW - PAD - (v + 2) / 4 * (PW - PAD - 10);
+let planeBg = null, planeBgN = -1;                               // the still part of the square (axes, dots), redrawn only when a map arrives
 function paintPlane() {
+    const n = SH.reduce((a, s) => a + (has(s) ? 1 : 0), 0);
+    if (n !== planeBgN) { planeBgN = n; planeBg = planeBg || Object.assign(document.createElement('canvas'), { width: PW, height: PW }); paintPlaneBg(planeBg.getContext('2d')); }
+    P.clearRect(0, 0, PW, PW); P.drawImage(planeBg, 0, 0);
+    P.fillStyle = '#ffb07a'; for (const x of set) { P.beginPath(); P.arc(px(x.s.u), py(x.s.v), 1.5 + 4.5 * Math.sqrt(x.w), 0, 7); P.fill(); }
+    P.strokeStyle = '#f5f1ea'; P.lineWidth = 2; P.beginPath(); P.arc(px(U), py(V), 8, 0, 7); P.stroke();
+}
+function paintPlaneBg(P) {
     P.clearRect(0, 0, PW, PW); P.strokeStyle = 'rgba(245,241,234,.14)'; P.lineWidth = 1; P.font = '12px "IBM Plex Mono", monospace'; P.fillStyle = '#b9a59b';
     for (const [t, l] of [[-2, '¼'], [-1, '½'], [0, '1'], [1, '2'], [2, '4']]) {
         P.beginPath(); P.moveTo(px(t), py(-2)); P.lineTo(px(t), py(2)); P.moveTo(px(-2), py(t)); P.lineTo(px(2), py(t)); P.stroke();
@@ -347,8 +363,6 @@ function paintPlane() {
     P.textAlign = 'center'; P.fillText('μ', px(2) - 4, PW - 4); P.save(); P.translate(10, py(2) + 8); P.fillText('λ', 0, 0); P.restore();
     for (const s of SH) { const g = s.c === 'grid17', r = g ? 1.2 : 1;
         P.fillStyle = has(s) ? (g ? 'rgba(245,241,234,.62)' : 'rgba(245,241,234,.4)') : 'rgba(245,241,234,.16)'; P.fillRect(px(s.u) - r, py(s.v) - r, 2 * r, 2 * r); }
-    P.fillStyle = '#ffb07a'; for (const x of set) { P.beginPath(); P.arc(px(x.s.u), py(x.s.v), 1.5 + 4.5 * Math.sqrt(x.w), 0, 7); P.fill(); }
-    P.strokeStyle = '#f5f1ea'; P.lineWidth = 2; P.beginPath(); P.arc(px(U), py(V), 8, 0, 7); P.stroke();
 }
 function pendulum(mu, lam) {                                     // upper rod 1 m; lower rod lam m (4 m still fits); thickness grows with mass
     const c = $('pen').getContext('2d'), W = 300, H = 300; c.clearRect(0, 0, W, H);
