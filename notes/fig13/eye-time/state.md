@@ -1,0 +1,23 @@
+# The eye, straight, in time: state (thread "Animate the eye evolving in time", 8 Dec 2026)
+
+Aim (Numa, 8 Dec 02:40 and 02:45 Berlin): one last computation and one last film: the eye graph evolving in watch time, in the
+straightened (spin/fold) coordinates, with the watch clock; watch at least 2000 s; include higher energies; use all stored data.
+Rules: R2 only, each file once; nothing on Numa's computer; Kaggle for data only, film rendered in the container; report to the
+coordinator only (no other session); fig13-fractal-time to main by squash; no Firecrawl; poll external jobs every 10 min.
+
+## Data
+- Stored: eye_t_full.npy (R2 derived/full, 3840 x 2160, t* to 958.315 s, sha 94277f4f...), fetched via transit branch.
+  Checked: 15 kicks re-integrated in JS part at exactly the stored step.
+- New run: Kaggle numakoudsie/fig-13-eye-in-time v1 (launched 02:59 Berlin, two T4, budget 6.6 h), script
+  tools/fig13/eye_time/kaggle_eyetime.py, built by eyetime_launch.py; inputs R2 data/fig13/fractal-time/runs/kaggle/eyetime1/eyetime_inputs.npz
+  (sha 64a853e7...). Kicks: 571,253 eye kicks not parted by 958 s (rerun 0-2000 s) + 1,335,994 fresh kicks of the 1536 x 1536 straightened
+  view (R = sqrt(600), K <= 600 J) outside the stored window. Watch 2,400,000 steps of 8.333e-4 s = 2000 s.
+- Quota at launch: 76,041 s of 108,000 s used (8.9 h left; reset 12 Dec 01:00 Berlin). Estimate 4.2-5.1 h.
+
+## Film
+- Data for the 958 s version: tools/fig13/eye_time/eye_time_data.py -> straight_t.bin etc. (scratch, to R2 with the film).
+- Page: tools/fig13/gift/eye-in-time.html (in progress).
+
+## Left
+1. Collect the run (transit workflow: kaggle output -> R2 -> branch), merge, check (rerun eye kicks part > 958 s; r1 rings agree).
+2. Film with the 2000 s / 600 J data; checks; render; R2; report R2 paths to the coordinator.
