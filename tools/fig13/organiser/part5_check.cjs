@@ -35,6 +35,6 @@ const { chromium } = require('playwright');
   console.log('film 14 part page:', fr ? fr.url().replace(/^.*fig13\//, '') : 'not loaded', JSON.stringify(st));
   await p.locator('#films').screenshot({ path: `${dir}/${w}-films.png` });
   console.log('errors', errors.length, errors.slice(0, 3));
-  const ok = !errors.length && r.sections === 15 && !r.raw.length && !r.kerr && r.tags5.length === 21 && new Set(r.tags5).size === 21 && !r.dead.length && r.vids.length === 2 && r.overflow <= 0 && r.list14 && st && st.ready;
+  const ok = !errors.length && r.sections === 15 && !r.raw.length && !r.kerr && r.tags5.length === 21 && new Set(r.tags5).size === 21 && !r.dead.length && r.vids.length === 3 && r.overflow <= 0 && r.list14 && st && st.ready;
   console.log(ok ? 'ALL PASS' : 'FAIL'); await b.close(); process.exit(ok ? 0 : 1);
 })();
