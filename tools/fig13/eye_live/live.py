@@ -7,6 +7,7 @@
 # the checkpoint was written, the measured compute rate and the latency of the last upload. seq = step / 240000, so c000001 is 0-100 s.
 # The player page public/simulations/fig13/eye-live.html replays the picture from these files a safe buffer behind the frontier.
 # Also writes pics/t<s>.json, the numbers of each picture the engine draws. Everything new goes to R2 with store.py, one upload at a time.
+# EYELIVE_NO_UPLOAD=1 skips the upload (Kaggle run, landed afterwards by transit.py); EYELIVE_ONCE=1 with it makes one pass and exits.
 import glob, json, os, subprocess, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,6 +17,8 @@ os.makedirs(f'{RUN}/stream', exist_ok=True)
 def log(m): print(time.strftime('%Y-%m-%d %H:%M:%S UTC'), '[live]', m, flush=True)
 G = np.load(f'{RUN}/setup.npz'); sel = G['sel'].astype(np.uint32); n = sel.size; N = int(G['N']); Kmax = float(G['Kmax'])
 up = None; up_started = None; up_newest = None; latency = None
+NO_UPLOAD = os.environ.get('EYELIVE_NO_UPLOAD') == '1'   # on Kaggle: build the stream and picture numbers only; R2 comes after the run
+ONCE = os.environ.get('EYELIVE_ONCE') == '1'             # one pass over what exists, then exit
 
 def ckpt(k): return f'{RUN}/ckpt/k{k:010d}.npz'
 def write_json(path, rec):
@@ -24,13 +27,18 @@ def write_json(path, rec):
 def rate(seq):
     """Pendulum seconds computed per wall second: 100 s over the shortest of the last three checkpoint intervals (a restart of the
     container only lengthens an interval, so the shortest one is the machine's own pace)."""
-    dt = [os.path.getmtime(ckpt(s * MARK)) - os.path.getmtime(ckpt((s - 1) * MARK)) for s in range(max(2, seq - 2), seq + 1)]
+    dt = [os.path.getmtime(ckpt(s * MARK)) - os.path.getmtime(ckpt((s - 1) * MARK)) for s in range(max(2, seq - 2), seq + 1)
+          if os.path.exists(ckpt(s * MARK)) and os.path.exists(ckpt((s - 1) * MARK))]
     dt = [d for d in dt if d > 0]
     return MARK * phys.HRUN / min(dt) if dt else None
 
 while True:
     # ---- stream chunks, in order; each from two checkpoints that both exist
-    seq = len(glob.glob(f'{RUN}/stream/c*.json')) + 1
+    have = sorted(glob.glob(f'{RUN}/stream/c*.json'))
+    if have: seq = int(os.path.basename(have[-1])[1:7]) + 1
+    else:    # a run resumed elsewhere (Kaggle) starts its stream after its first checkpoint, which an earlier stream already covers
+        ks = sorted(int(os.path.basename(p)[1:-4]) for p in glob.glob(f'{RUN}/ckpt/k*.npz'))
+        seq = ks[0] // MARK + 1 if ks else 1
     while os.path.exists(ckpt(seq * MARK)):
         k1, k0 = seq * MARK, (seq - 1) * MARK
         z = np.load(ckpt(k1)); TS = z['TS']; cls = z['cls'].astype(np.uint8)
@@ -69,7 +77,9 @@ while True:
             latency = time.time() - up_newest; log(f'upload done; chunk latency {latency:.0f} s')
         else: log(f'upload exit {up.returncode}; retry next round')
         up = None
-    if up is None:
+    if up is None and NO_UPLOAD:
+        if ONCE: break
+    elif up is None:
         ks = sorted(int(os.path.basename(p)[1:-4]) for p in glob.glob(f'{RUN}/ckpt/k*.npz'))
         done = {os.path.basename(p)[:-5] for p in glob.glob(f'{RUN}/stored/*.json')}
         pend = [p for p in glob.glob(f'{RUN}/stream/c*.bin') + glob.glob(f'{RUN}/stream/c*.json') if 'stream_' + os.path.basename(p) not in done]
