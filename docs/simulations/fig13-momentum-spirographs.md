@@ -433,6 +433,18 @@ Film C, *A swing you can't predict* (9:04, 50 scenes, five parts, 1080 × 1920; 
   Measured on an emulated phone (390 px, 10 Mbit/s, 80 ms, processor 4× slower), a 3 s sweep of λ through 48 shapes right after opening:
   before, 5 of 48 maps were ever seen; after, 44 to 46 of 48, median 25 to 38 ms from the bar's move to its map. With all pictures loaded:
   48 of 48, median 8 to 13 ms. Play walks one of the four curves and moves both bars with it.
+- 8 December 2026, the 17 × 17 grid (Numa: don't wait, run the computation, make it smooth): Kaggle `numakoudsie/fig-13-shape-grid` v1
+  (`tools/fig13/kaggle_sweep.py`, sweep `grid17`, 2 × T4, 04:03 to 05:34 Berlin, 38 s per map) computed μ = 2^(i/4−2), λ = 2^(j/4−2),
+  i, j = 0..16, kick maps 480 × 270, same 31.9 s watch, step, twin and threshold as the four curves; the 9 × 9 sub-grid first. It stopped at
+  its time budget with 285 of 289 shapes (missing: (i, j) = (16, 9), (16, 11), (16, 13), (16, 15)). GPU and processor identical on 256 test
+  kicks. Every kick not parted keeps its final state (pendulum and twin, 8 float64) so a longer watch can continue. Landing:
+  `tools/fig13/grid17/act.py` + `land.yml` on a transit branch (raw maps, states and logs in R2 `.../runs/kaggle/grid17/`, index
+  `notes/fig13/runs/r2/kaggle-grid17.json`); painted in the container with `tools/fig13/paint_sweep_frames.py` (read back identical), small copies
+  320 × 180 with `shape_previews.py <in> <out> grid17`; R2 `.../runs/sweeps-grid17/grid17/` and `.../runs/sweeps-grid17-previews/grid17/`
+  (indexes `sweeps-grid17.json`, `sweeps-grid17-previews.json`). The station now chooses among 477 shapes; no chosen shape is more than about
+  a factor 1.13 from a computed one; on a tie the sharper line map wins. Grid maps are drawn enlarged twice; the read-back draws the stored PNG
+  the same way and finds all 518 400 pixels identical. Measured (390 px, emulated phone, both bars moving off the lines, 48 steps in 3 s):
+  0 frames over 50 ms, median 13 ms from a move to its map.
 - The maps landed on 8 December 2026 (Kaggle `numakoudsie/fig-13-curve-b`; R2 `data/fig13/fractal-time/runs/kaggle/canti48/` and
   `data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/`). Section 53 now gives the reading and Figure 53.1 (`fig-curveb.svg`, slot
   `@FIG_CURVEB@` in `build_page.py`): the share parted within 31.9 s falls at every step, 29.0 % at s = 1/4, 20.4 % at s = 0.97, 9.9 % at s = 4.

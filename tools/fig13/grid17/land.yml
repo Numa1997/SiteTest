@@ -1,0 +1,26 @@
+# TEMPORARY workflow (copied to .github/workflows/ on a branch film-transit-grid17-* only, never on main): runs tools/fig13/grid17/act.py.
+name: grid17 to R2
+on: { push: { branches: ['film-transit-grid17-*'] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install boto3==1.40.70 kaggle==2.2.5 six numpy
+      - env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          git fetch --depth=1 origin main && git show origin/main:tools/sims/r2.py > transit/r2.py
+          python3 transit/act.py
+      - if: success()
+        run: |
+          git config user.name "Numa Koudsie"; git config user.email "170558205+Numa1997@users.noreply.github.com"
+          if [ -f transit/delete-branch ]; then git push origin --delete "$GITHUB_REF_NAME"; else
+            git add -A transit && git commit -qm "transit: fetched" && git push origin HEAD:"$GITHUB_REF_NAME"; fi
