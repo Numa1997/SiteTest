@@ -458,9 +458,25 @@ Film C, *A swing you can't predict* (9:04, 50 scenes, five parts, 1080 × 1920; 
   ends at s = 0.448. `tools/fig13/shape_yr.py` repaints all 477 maps from the stored t* arrays (grid: R2 `kaggle/grid17/`; lines: read
   back from R2 by `act.py` mode `raw`), reads every PNG back (identical), checks the parted share against the old `frames.json`, and makes
   the small copies (worst mean colour error 3.1 of 255). R2 `.../runs/sweeps-yr/<set>/` and `.../runs/sweeps-yr-previews/<set>/`
-  (indexes `notes/fig13/runs/r2/sweeps-yr.json`, `sweeps-yr-previews.json`); the station reads only these. Under the map: the bar of
+  (same file names as `sweeps-v2/`; no index kept, see below). Under the map: the bar of
   scale yr from 0.3 s to 31.9 s with real times, a black square "not parted in 31.9 s", and below the station the rule in words.
   At equal rods the bulk of parted kicks (10–90 % between 2.7 and 15.5 s) lands at s = 0.21–0.38, from light red #f7544d to red #e31720.
+  Stored in R2 `sweeps-yr/` and `sweeps-yr-previews/` once (959 files, the first stops #e8101a and #400006), then superseded the same afternoon;
+  never read by the live page; kept until Numa decides about deleting them.
+- Colour scale v2 (Numa, 8 December 2026, made in the eye-film thread: `tools/fig13/scale/fig13_scale_v2.py`, R2
+  `data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json`, SHA-256 0df61f08…): up to 2000 s, s = 0.06 + 0.94 (1 − 0.7 F − 0.3 G) frozen at
+  64 knots in ln t (F the share of parted kicks of the wide 600 J eye, G the log time), an open tail after 2000 s; colour from a 1024-entry
+  CIELAB table from #5a000c (latest) to #ffe94a (earliest); never parted black. `tools/fig13/shape_paint.py <scale json> <key> sweeps-v2 …`
+  repaints all 477 maps from the stored t* with it exactly (asserting the scale's own reference function gives the same colours), reads every
+  PNG back (identical) and makes the small copies (worst mean colour error 3.4 of 255). R2 `.../runs/sweeps-v2/<set>/` and
+  `.../runs/sweeps-v2-previews/<set>/` (indexes `notes/fig13/runs/r2/sweeps-v2.json`, `sweeps-v2-previews.json`); the station reads these and
+  fetches the scale JSON from R2 to draw its colour bar: vertical, beside the map and as tall as it, 0.3 s (top) to the 31.9 s watch (bottom),
+  ticks at real times (0.3, 1, 3, 10, 31.9 s; 1 s hidden on a phone); under the map a black square "not parted within 31.9 s" and one line
+  with the rule. At equal rods the bulk (2.7–15.5 s) runs from #ffa632 to #b50a1c. A test still of this map on the first frozen scale:
+  R2 `data/fig13/scale-tests/2026-12-08/shape-slider-mu1-lam1-still.png` (+ `.json`).
+- Smoothness after the colour work (same finger drag, cold cache, 6× CPU, 1.6 Mbit/s): frame time median 17 ms, 95th percentile 50 ms,
+  worst 67–83 ms, 17–28 of about 460 frames over 50 ms; long tasks 28–35 (live page before: 74). The side pictures follow at most 20 times a
+  second and at most one map texture is uploaded per display frame; the bars' thumbs are 28 px and their touch band 52 px on a phone.
 - The maps landed on 8 December 2026 (Kaggle `numakoudsie/fig-13-curve-b`; R2 `data/fig13/fractal-time/runs/kaggle/canti48/` and
   `data/fig13/fractal-time/runs/sweeps-curves-canti48/canti48/`). Section 53 now gives the reading and Figure 53.1 (`fig-curveb.svg`, slot
   `@FIG_CURVEB@` in `build_page.py`): the share parted within 31.9 s falls at every step, 29.0 % at s = 1/4, 20.4 % at s = 0.97, 9.9 % at s = 4.
