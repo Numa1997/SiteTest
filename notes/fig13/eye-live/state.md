@@ -3,7 +3,7 @@
 Aim (Numa, 8 Dec 14:37 Berlin): a watch of the straightened eye that never restarts, keeps its full state (pendulum + twin, 8 float64
 per kick) safe, and runs on past 2000 s (3600 s, 7200 s, beyond), shown live with the clock and the Fig. 13 colour scale; error measured,
 and late partings proven physical.
-Rules: nothing runs until Numa says start (coordinator, 14:48 Berlin). R2 only, each file once; no duplicates in git; never Numa's computer;
+Rules: nothing runs until Numa says start (coordinator 14:48 Berlin; Numa tapped "Don't start yet" 14:50 Berlin). R2 only, each file once; no duplicates in git; never Numa's computer;
 Kaggle only with his yes (quota nearly spent); no Firecrawl; web via skill web-tool-ladder; one-line reply per milestone; no frequent polling.
 
 ## Facts gathered
@@ -24,4 +24,12 @@ Kaggle only with his yes (quota nearly spent); no Firecrawl; web via skill web-t
 - Pictures: map in the Fig. 13 scale + panel "parted after 2000 s"; a site page shows the newest.
 
 ## Files
-- tools/fig13/eye_live/dp_kernel.c, phys.py (written; engine.py, checks.py, picture.py, store.py next).
+- tools/fig13/eye_live/dp_kernel.c (kernel), phys.py (constants, energy, grid, colour scale), engine.py (run/resume/checkpoint/2000 s
+  check/Lyapunov sample), checks.py (6 error tests), picture.py (phone picture, two panels + scale), store.py (R2 via orphan transit branch).
+  All written and syntax-checked; NONE run (hold).
+- notes/fig13/eye-live/error-control.md: method, literature (Tao 2016, Hammel et al. 1987, Calvo-Hairer 1995, Stachowiak-Okada 2006).
+- Stored inputs in the container: /home/claude/work/eyelive/in (re-fetch via transit if the container is new).
+
+## On start (when Numa says so)
+1. python3 checks.py RUN/checks (about 10 min), report in one line. 2. nohup python3 engine.py RUN & ; silent self-checks.
+3. Viewer page on the site (public/, unlisted) reading the newest R2 picture. 4. Replies at 2000 s check, 3600 s, 7200 s.
