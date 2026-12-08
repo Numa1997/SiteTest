@@ -66,7 +66,7 @@ def render(path, G, t, clock, step_now=None, cls=None):
     d.rectangle((M, yb, M + 80, yb + 39), fill=(0, 0, 0), outline=(90, 90, 96)); d.text((M + 4, yb + 44), 'never', font=Fm, fill=DIM)
     for tk in (0.3, 10, 100, 1000, 2000, 20000, 200000):
         x = xof(tk); d.line((x, yb + 40, x, yb + 50), fill=INK, width=2)
-        d.text((x - 20, yb + 52), (f'{tk:g}' if tk < 1000 else f'{tk/1000:g}k') + ' s', font=Fm, fill=INK)
+        d.text((x - 20, yb + (74 if tk == 2000 else 52)), (f'{tk:g}' if tk < 1000 else f'{tk/1000:g}k') + ' s', font=Fm, fill=INK)   # 2k one row lower: it sits next to 1k
     xc = xof(min(max(clock, 0.3), 2e5)); d.polygon([(xc, yb - 2), (xc - 9, yb - 18), (xc + 9, yb - 18)], fill=(255, 255, 255))
     d.text((xc - 30, yb - 44), 'now', font=Fm, fill=INK)
     S = scale(); sa = S['J']['measured']['s_at']
