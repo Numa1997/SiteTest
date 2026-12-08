@@ -44,3 +44,13 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
 - Stored in R2 (index notes/fig13/runs/r2/eye-in-time-film.json): the MP4 (libx264 crf 23, 66.6 MB) and the film data
   (stats.json, inner_t/rgb.bin, wide_t/rgb.bin, sheared.png) under data/fig13/fractal-time/2026-12-08/eye-in-time/.
 - Waiting on Numa's judgement. Not on the site. If he likes it: film_page.py list, publish, docs.
+
+## 8 Dec afternoon, revised film (Numa: "show me the 2-D plot evolving in time", "say what the third dimension is", "careful with the shading")
+- Page tools/fig13/gift/eye-in-time-v2.html (from eye-in-time-3d.html): 20 scenes, 230 s, 40 checks pass. Old film in R2 untouched.
+- New 2-D act (scenes 6-12): flat straightened eye to 600 J, unlit (colours exact), clock on screen 0 -> 2000 s; first second (60° lines),
+  10 s, 100 s (pupil), 958 s (zoom out), 958-2000 s with earlier points dimmed and late ones haloed; then one stretch of the bar at a time.
+- Colour: house scale (watch_scale.py) to 958 s unchanged; after 958 s a blue OKLab scale (light ice -> sky blue), min OKLab distance
+  0.157 from the last gold. Same colours in 2-D and 3-D (texture built in the page; read-back checks against it).
+- 3-D: scene "A third axis" states height = how soon the twins parted (sooner = taller), with a ruler standing on the floor marked
+  0.3 s ... 1000 s and "never", each mark in its colour; relief 0.36 of the view half-width; light weakened (0.80 + 0.32 n.L).
+- Height kept as soonness, not time: with height = time the never-parted strikes would need infinite height.
