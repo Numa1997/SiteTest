@@ -97,7 +97,7 @@ function scenes() {
         ['ten', 11, '9 · TEN SECONDS', 'Most chaos is quick', `Back out. By ten seconds, ${pct0(m10.share)} of the strikes between 9.8 and 39.2 joules have parted: most of that ring stands.`],
         ['pupil', 12.5, '10 · THE PUPIL', 'Slow chaos creeps inward', 'Below 9.8 joules no rod can go over the top. Yet some strikes there part too, slowly: the lowest energy lit keeps falling.'],
         ['hard', 12.5, '11 · HARDER STRIKES', 'Out to 600 joules', 'Further out, harder strikes. The earlier pictures stopped at the dashed circle, 77.8 joules. The clock reaches 958 seconds.'],
-        ['beyond', 13, `12 · TO ${end} SECONDS`, 'What the long wait adds', `From 958 to ${end} seconds, ${big(late)} more strikes part, drawn white: ${pct1(late / PIC.wide.cnt)} of all shown. They are low: they parted late.`],
+        ['beyond', 13, `12 · TO ${end} SECONDS`, 'What the long wait adds', LATEINFO.n ? `From 958 to ${end} seconds, ${big(late)} more strikes part, drawn white and low. ${LATEINFO.near >= 0.5 ? 'Over half' : `${pct0(LATEINFO.near)}`} lie within 5 degrees of the 60-degree lines.` : `From 958 to ${end} seconds no more strikes part.`],
         ['calm', 9.5, '13 · WHAT STAYS CALM', 'The floor that never rose', `${pct0(1 - mEnd)} of the strikes never parted in ${end} seconds. Their twins still swing side by side.`],
         ['curve', 11, '14 · THE CURVE', 'Fast, then almost nothing', 'The share of strikes parted, against the clock on a stretched scale: a steep climb before ten seconds, then a slow creep.'],
         ['whole', 12, '15 · THE WHOLE', `The eye, watched ${end} seconds`, 'One more turn around it, then straight down: the flat picture again, every point one strike, its colour its parting time.'],
@@ -131,7 +131,7 @@ function centroid(P, test, quarter) {
     for (let j = 0; j < P.n; j++) for (let i = 0; i < P.n; i++) { const v = P.t[j * P.n + i]; if (!test(v)) continue; const X = -P.R + (i + .5) * c, Y = P.R - (j + .5) * c; if (quarter && (X < 0 || Y < 0)) continue; sx += X; sy += Y; n++; }
     return n ? [sx / n, sy / n, n] : [0, 0, 0];
 }
-let FIRSTC, LATEC;
+let FIRSTC, LATEC, LATEINFO;
 
 // ====================================================================== WebGL: the surface. One vertex per stored strike; height from the clock; colour from the nearest strike
 const VS = `#version 300 es
@@ -177,7 +177,9 @@ function setupGL() {
     g.bindVertexArray(g.createVertexArray());
     for (const nm of ['inner', 'wide']) {
         const P = PIC[nm], n = P.n, tt = new Float32Array(n * n), rgba = new Uint8Array(4 * n * n);
-        for (let k = 0; k < n * n; k++) { const v = P.t[k]; tt[k] = Number.isNaN(v) ? -3 : v; rgba[4 * k] = P.c[3 * k]; rgba[4 * k + 1] = P.c[3 * k + 1]; rgba[4 * k + 2] = P.c[3 * k + 2]; rgba[4 * k + 3] = 255; }
+        for (let k = 0; k < n * n; k++) { const v = P.t[k]; tt[k] = Number.isNaN(v) ? -3 : v;
+            // a wide strike lying where the finer inner picture has a strike is left out (the inner one is drawn); elsewhere the wide one stays
+            if (nm === 'wide') { const c = 2 * P.R / n, X = -P.R + (k % n + .5) * c, Y = P.R - (Math.floor(k / n) + .5) * c; if (Math.abs(X) < 9.6 && Math.abs(Y) < 9.6) { const ki = texelOf(PIC.inner, X, Y); if (ki >= 0 && !Number.isNaN(PIC.inner.t[ki])) tt[k] = -3; } } rgba[4 * k] = P.c[3 * k]; rgba[4 * k + 1] = P.c[3 * k + 1]; rgba[4 * k + 2] = P.c[3 * k + 2]; rgba[4 * k + 3] = 255; }
         const tex = (ifmt, fmt, type, data) => { const x = g.createTexture(); g.bindTexture(g.TEXTURE_2D, x); g.pixelStorei(g.UNPACK_ALIGNMENT, 1); g.texImage2D(g.TEXTURE_2D, 0, ifmt, n, n, 0, fmt, type, data);
             for (const [p, v] of [[g.TEXTURE_MIN_FILTER, g.NEAREST], [g.TEXTURE_MAG_FILTER, g.NEAREST], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, p, v); return x; };
         FIELD[nm] = { P, t: tex(g.R32F, g.RED, g.FLOAT, tt), c: tex(g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, rgba) };
@@ -212,7 +214,7 @@ function drawSurface(C, T, Hs, relief, floorRGB) {
     g.uniformMatrix4fv(LOC.uPV, false, new Float32Array(C.PV)); g.uniform1f(LOC.uClock, T); g.uniform1f(LOC.uTend, T_END); g.uniform1f(LOC.uHs, Hs); g.uniform1f(LOC.uRelief, relief);
     g.uniform3f(LOC.uFloor, ...floorRGB.map(v => v / 255)); const L = [-0.45, 0.55, 0.70], ll = Math.hypot(...L); g.uniform3f(LOC.uLight, ...L.map(v => v / ll));
     for (const nm of ['wide', 'inner']) {
-        const F = FIELD[nm], n = F.P.n; g.uniform1i(LOC.uN, n); g.uniform1f(LOC.uR, F.P.R); g.uniform1i(LOC.uCut, nm === 'wide' ? 1 : 0);
+        const F = FIELD[nm], n = F.P.n; g.uniform1i(LOC.uN, n); g.uniform1f(LOC.uR, F.P.R); g.uniform1i(LOC.uCut, 0);
         g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, F.t); g.uniform1i(LOC.uT, 0); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, F.c); g.uniform1i(LOC.uC, 1);
         // one vertex per strike while a strike covers more than about a pixel; farther away every second or third strike carries the mesh
         // (the colour of every pixel is still read from its own strike)
@@ -326,9 +328,9 @@ function drawCurve(g, f) {
     const a = ramp('curve', f, 0.3, 1.0) * (1 - ramp('whole', f, 0.0, 1.2)), u = ramp('curve', f, 1.2, 6.0); if (a <= 0.01) return;
     g.save(); g.globalAlpha = 0.8 * a; g.fillStyle = DARK; g.fillRect(0, 0, W, W); g.restore();
     g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.35)'; g.lineWidth = 1; g.strokeRect(CB.x + .5, CB.y + .5, CB.w, CB.h);
-    const X = t => CB.x + posT(t) * CB.w, Y = s => CB.y + CB.h - s / 0.5 * CB.h;
+    const top = Math.ceil(Math.max(...D.grid.wide_share) / 0.05 + 0.2) * 0.05, X = t => CB.x + posT(t) * CB.w, Y = s => CB.y + CB.h - s / top * CB.h;
     g.font = '19px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'right';
-    for (const s of [0, 0.1, 0.2, 0.3, 0.4, 0.5]) { g.fillRect(CB.x - 6, Y(s), 6, 1); g.fillText(`${Math.round(100 * s)} %`, CB.x - 10, Y(s) + 6); }
+    for (let s = 0; s <= top + 1e-9; s += 0.05) { g.fillRect(CB.x - 6, Y(s), 6, 1); g.fillText(`${Math.round(100 * s)} %`, CB.x - 10, Y(s) + 6); }
     g.textAlign = 'center'; for (const t of [0.3, 1, 10, 100].concat(T_END > 1000 ? [958, T_END] : [T_END])) { g.fillRect(X(t), CB.y + CB.h, 1, 6); g.fillText(t === 0.3 ? '0.3 s' : t === T_END ? `${Math.round(t)} s` : `${t}`, X(t), CB.y + CB.h + 28); }
     if (T_END > 1000) { g.setLineDash([6, 6]); g.strokeStyle = MUTED; g.beginPath(); g.moveTo(X(958), CB.y); g.lineTo(X(958), CB.y + CB.h); g.stroke(); g.setLineDash([]); }
     const G = D.grid, n = Math.max(2, Math.round(u * G.T.length)); g.strokeStyle = ACC; g.lineWidth = 3.5; g.beginPath();
@@ -380,8 +382,8 @@ function glowFirst(g, C, T, Hs, alpha) {
     for (const k of FIRSTLIST) {
         const v = P.t[k]; if (v > T) break; const i = k % P.n, j = Math.floor(k / P.n), X = -P.R + (i + .5) * c, Y = P.R - (j + .5) * c;
         const s = clamp(Math.log(T_END / Math.max(v, 0.3)) / Math.log(T_END / 0.3), 0, 1), r = ease(Math.log(T / v) / Math.log(1.6)), h = Hs * (0.12 + 0.88 * s) * r;
-        const q = proj(C, X, Y, h); if (!q) continue; const rad = 9, gr = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], rad), col = `${P.c[3 * k]},${P.c[3 * k + 1]},${P.c[3 * k + 2]}`;
-        gr.addColorStop(0, `rgba(${col},0.55)`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(q[0] - rad, q[1] - rad, 2 * rad, 2 * rad);
+        const q = proj(C, X, Y, h); if (!q) continue; const rad = 6, gr = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], rad), col = `${P.c[3 * k]},${P.c[3 * k + 1]},${P.c[3 * k + 2]}`;
+        gr.addColorStop(0, `rgba(${col},${(0.5 * Math.min(1, 300 / FIRSTLIST.length)).toFixed(3)})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(q[0] - rad, q[1] - rad, 2 * rad, 2 * rad);
     }
     g.restore();
 }
@@ -515,7 +517,9 @@ function fit() { const cw = document.documentElement.clientWidth, ch = document.
     P_FAST = kickAt(P_FAST0); P_CALM = kickAt(P_CALM0);
     SIM.fast = simulate(P_FAST, 11); SIM.calm = simulate(P_CALM, 9);
     { const P = PIC.wide, L = []; for (let k = 0; k < P.n * P.n; k++) { const v = P.t[k]; if (v >= 0 && v <= 1.5) L.push(k); } L.sort((a, b) => P.t[a] - P.t[b]); FIRSTLIST = L; }
-    FIRSTC = centroid(PIC.wide, v => v >= 0 && v <= 1.5, true); LATEC = centroid(PIC.wide, v => v > T_OLD, false);
+    FIRSTC = centroid(PIC.wide, v => v >= 0 && v <= 1.5, true); LATEC = centroid(PIC.wide, v => v > T_OLD, true);
+    // where the late partings lie: share within 5 degrees of the 60-degree lines (folded into one quarter)
+    { const P = PIC.wide, c = 2 * P.R / P.n; let n = 0, near = 0; for (let j = 0; j < P.n; j++) for (let i = 0; i < P.n; i++) { if (!(P.t[j * P.n + i] > T_OLD)) continue; const X = -P.R + (i + .5) * c, Y = P.R - (j + .5) * c, a = Math.abs(Math.atan2(Math.abs(Y), Math.abs(X)) * 180 / Math.PI); n++; if (Math.abs(a - 60) < 5) near++; } LATEINFO = { n, near: n ? near / n : 0 }; }
     setupGL(); setupMatrix(); SHEAR = new Image(); SHEAR.src = ASSETS + 'sheared.png'; await SHEAR.decode();
     SC = scenes(); TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
     $('credit').textContent = `Phyein Usul · Fig. 13 · stored eye (runs v4, t1, f-eye1, f-eye2)${D.source.run ? ' + run fig-13-eye-in-time' : ' · 958 s data only'}`;
