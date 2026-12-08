@@ -98,7 +98,7 @@ html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6
     small square (λ alone, μ alone, both equal, and μλ = 1). The map shown is always the stored map of the computed shape nearest to the
     one you chose; the readout gives both shapes and how far apart they are. With the four lines alone, away from them that gap reaches a factor of about
     1.7 in μ or λ, so there the map belongs to a neighbouring shape, not to yours.<span id="gridnote"></span> While a bar moves, the page shows a small copy of each stored map (640 × 360
-    pixels for the lines, 320 × 180 for the grid, compressed; its colours differ from the stored map's by 2.4 of 255 on average at most), so that the pictures keep up with a
+    pixels for the lines, 320 × 180 for the grid, compressed; its colours differ from the stored map's by 2.4 of 255 on average at most, 3.1 for the grid), so that the pictures keep up with a
     finger on a phone; when the bar rests, the stored map itself replaces it. When the picture changes, the old one fades into the new
     one over 0.14 s; that fade is a passage between two stored maps, not a computed map, and when it ends the picture is the stored map
     pixel for pixel. Every map was watched 31.9 s, so its black means “not parted within 31.9 s”, nothing more. Each kick is drawn on
@@ -134,7 +134,8 @@ const d2 = (s, u, v) => (s.u - u) ** 2 + (s.v - v) ** 2;
 const has = s => s.L.p.blob || s.L.f.blob;
 function nearest(u, v, needBlob) {
     let best = null, bd = Infinity;
-    for (const s of SH) { if (needBlob && !has(s)) continue; const d = d2(s, u, v); if (d < bd - 1e-12) { bd = d; best = s; } }
+    for (const s of SH) { if (needBlob && !has(s)) continue; const d = d2(s, u, v);
+        if (d < bd - 1e-9 || (d < bd + 1e-9 && best && best.c === 'grid17' && s.c !== 'grid17')) { bd = Math.min(d, bd); best = s; } }   // a tie goes to the sharper line map (960 x 540)
     return best;
 }
 let fetching = 0, fetched = { p: 0, f: 0 };

@@ -1,0 +1,3454 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/grid17/",
+ "note": "Raw output of Kaggle notebook numakoudsie/fig-13-shape-grid v1 (8 Dec 2026, 2 x T4, 04:03-05:34 Berlin): 285 of 289 kick maps S_grid17_kick_KKK.npy (float32 t* in s, -1 = not parted in the 31.9 s watch, 270 x 480), final states of every unparted kick S_grid17_state_KKK.npz (idx, Q = pendulum and twin, 8 float64, steps, h) so a longer watch can continue, S_grid17.json (parameters, checks: GPU = CPU identical on 256 kicks), logs. Checked and stored by tools/fig13/grid17/act.py.",
+ "total_bytes": 2193091607,
+ "files": [
+  {
+   "file": "S_grid17.json",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17.json",
+   "size": 203716,
+   "sha256": "92bce8b602acac9d0dfa92df5cbe242e648b2897739d3ee9ef0ca85cd0f5ff55"
+  },
+  {
+   "file": "S_grid17_kick_000.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_000.npy",
+   "size": 518528,
+   "sha256": "ca73888d697065aaa83b762edd91481221df0607e57e189096cf2795f0d42af8"
+  },
+  {
+   "file": "S_grid17_kick_001.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_001.npy",
+   "size": 518528,
+   "sha256": "efdfcb2711fce2bf3a36ec62b151f3359c02e3dc498d628f7612009f60f11f56"
+  },
+  {
+   "file": "S_grid17_kick_002.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_002.npy",
+   "size": 518528,
+   "sha256": "5eda7773487b6df170f8834eda7649adb177eff678bdd8f4687d832156f86754"
+  },
+  {
+   "file": "S_grid17_kick_003.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_003.npy",
+   "size": 518528,
+   "sha256": "37493199a863b775f3657b3b42cef779bac13ae03c3126dfe1fb085e6cc26eaf"
+  },
+  {
+   "file": "S_grid17_kick_004.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_004.npy",
+   "size": 518528,
+   "sha256": "d48dc3ec7c25d625bb19bfbe9669020d4103d1815db4eb35003a18070ab8d1f9"
+  },
+  {
+   "file": "S_grid17_kick_005.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_005.npy",
+   "size": 518528,
+   "sha256": "df13071d613bfd5991d4f6ab00a2d0501042f62601c7fba0b8e593c3a7473856"
+  },
+  {
+   "file": "S_grid17_kick_006.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_006.npy",
+   "size": 518528,
+   "sha256": "03c7560c5a16b3f89991a58e3286052dfdf39a646b93ecd24cbe4853a1114647"
+  },
+  {
+   "file": "S_grid17_kick_007.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_007.npy",
+   "size": 518528,
+   "sha256": "f9d7d059fc76dbbccc5d2722c5eb614aef4814737da1cd763aa9f5f79647887e"
+  },
+  {
+   "file": "S_grid17_kick_008.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_008.npy",
+   "size": 518528,
+   "sha256": "6793aeed8ff442e7fd80f12f1b9248a7e63518c4915bb78871d9379e13de212d"
+  },
+  {
+   "file": "S_grid17_kick_009.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_009.npy",
+   "size": 518528,
+   "sha256": "123aa3f750e7fbf3f27957389dec371df8c74bb73928950ecd400a1e23029c54"
+  },
+  {
+   "file": "S_grid17_kick_010.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_010.npy",
+   "size": 518528,
+   "sha256": "076989176e5f4e87d90a509e5648ca918d7e5c1533317146bcd5d299c06ca3ce"
+  },
+  {
+   "file": "S_grid17_kick_011.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_011.npy",
+   "size": 518528,
+   "sha256": "9ee7bf86c029ed6746f771ccd96abe1b48250cbdb3b471356dd0b14591dedae4"
+  },
+  {
+   "file": "S_grid17_kick_012.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_012.npy",
+   "size": 518528,
+   "sha256": "f03b983dce04dc062cbbeb7c9403addc23af1603d590fa5c16b5b331a2e18850"
+  },
+  {
+   "file": "S_grid17_kick_013.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_013.npy",
+   "size": 518528,
+   "sha256": "29e44d1b4f7b9f715f86a18c0fb90613ec99caebd77041a5197024183fe10198"
+  },
+  {
+   "file": "S_grid17_kick_014.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_014.npy",
+   "size": 518528,
+   "sha256": "68dbfdcb4926e7b2e616424e2a56d7332602bd6181f81cf061973364de29263a"
+  },
+  {
+   "file": "S_grid17_kick_015.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_015.npy",
+   "size": 518528,
+   "sha256": "5c40d3afc85013c8c7fc03c636a3ed70835725b05d5a33319d1929dcc06e15e0"
+  },
+  {
+   "file": "S_grid17_kick_016.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_016.npy",
+   "size": 518528,
+   "sha256": "a80f879c280a3f02cae10136c10cd66a66e1ec670aeded2a9d844006d053dfd6"
+  },
+  {
+   "file": "S_grid17_kick_017.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_017.npy",
+   "size": 518528,
+   "sha256": "3122c7e3a056e5d520eda6e011f315003a87c8fa98c793d67a677975afc44226"
+  },
+  {
+   "file": "S_grid17_kick_018.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_018.npy",
+   "size": 518528,
+   "sha256": "824c7babfeaedf8af8b4b4c78a200696e591a5d8c4d60d890067261df71ba07d"
+  },
+  {
+   "file": "S_grid17_kick_019.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_019.npy",
+   "size": 518528,
+   "sha256": "37c482e5a2b3dafea5e1ef3531493536cb87b5b9dcb2921f7490f58ff6e4c865"
+  },
+  {
+   "file": "S_grid17_kick_020.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_020.npy",
+   "size": 518528,
+   "sha256": "cb700ebe0468ef1d6bd5a3895ab540b4406ae65aaf28ffcc06cd6ef2bcb83c0d"
+  },
+  {
+   "file": "S_grid17_kick_021.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_021.npy",
+   "size": 518528,
+   "sha256": "64bb8dac0796f0a381bef32fab909478dc768facc832e50eac0112a5c005b1c6"
+  },
+  {
+   "file": "S_grid17_kick_022.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_022.npy",
+   "size": 518528,
+   "sha256": "341e1d85ed2452f4165377e566a453bff46cba6b67fb8f43c024aa7f69504dd4"
+  },
+  {
+   "file": "S_grid17_kick_023.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_023.npy",
+   "size": 518528,
+   "sha256": "e411a4c42a35d475c6964f74fa9fdab73485b54599e802f346bd7a1e343165ff"
+  },
+  {
+   "file": "S_grid17_kick_024.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_024.npy",
+   "size": 518528,
+   "sha256": "ed2c2f28b6ecdbc565636904d95ecc0736b271e56af5b60aa4c45a9274d7322c"
+  },
+  {
+   "file": "S_grid17_kick_025.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_025.npy",
+   "size": 518528,
+   "sha256": "d60fbd2ecd548e61e63cac0bc3c5dca82fef779a98b36328da7a21827f1226cf"
+  },
+  {
+   "file": "S_grid17_kick_026.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_026.npy",
+   "size": 518528,
+   "sha256": "3cea14bfff1e102f871f2fafbc36c92636a5dc4b80a5b8412420b356eaa9aa8a"
+  },
+  {
+   "file": "S_grid17_kick_027.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_027.npy",
+   "size": 518528,
+   "sha256": "0c5bd026c40e95f6aac4fcd9790245454a96f91b2fa53d52abe25c18f674ecb4"
+  },
+  {
+   "file": "S_grid17_kick_028.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_028.npy",
+   "size": 518528,
+   "sha256": "16a7eaf45ad86d85686fe0a44f042c32ac05130a33b1944f6f78c4be7682e211"
+  },
+  {
+   "file": "S_grid17_kick_029.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_029.npy",
+   "size": 518528,
+   "sha256": "dd0c5946dc7eb49851bb7673fb2caeee08b1cdc94a4c81984a8b471734e05f26"
+  },
+  {
+   "file": "S_grid17_kick_030.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_030.npy",
+   "size": 518528,
+   "sha256": "58a4c16f5fc4ce6bfaa5c19de75e674579b225530943e0864751f26411c3e5c5"
+  },
+  {
+   "file": "S_grid17_kick_031.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_031.npy",
+   "size": 518528,
+   "sha256": "06018c7164a3816f2cae3d7e6cfb0ca9011f2e54b4c1a43c12fa0e896249748c"
+  },
+  {
+   "file": "S_grid17_kick_032.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_032.npy",
+   "size": 518528,
+   "sha256": "b7d1495b3a5bdab4b99c727f1588075c0e1ee625bcba7917ebca5ef912ef6e47"
+  },
+  {
+   "file": "S_grid17_kick_033.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_033.npy",
+   "size": 518528,
+   "sha256": "eb25601f238f3755cd11aaca97c3e3be0c8eddc6ee32e3ce8cfdfd12e8cf17fc"
+  },
+  {
+   "file": "S_grid17_kick_034.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_034.npy",
+   "size": 518528,
+   "sha256": "c8d843365a31728ef86b918f97fdca71c72da0775275445504fc7cc7320991aa"
+  },
+  {
+   "file": "S_grid17_kick_035.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_035.npy",
+   "size": 518528,
+   "sha256": "db923e6d1ddc6f8189d78b684586c676dc756acc05af9a439ecaccb430eea9f4"
+  },
+  {
+   "file": "S_grid17_kick_036.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_036.npy",
+   "size": 518528,
+   "sha256": "d28a98af1fbb7987d0e09cb7fbf56b1c2534cc78368400ae524347cc3b29fa93"
+  },
+  {
+   "file": "S_grid17_kick_037.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_037.npy",
+   "size": 518528,
+   "sha256": "567326ff1418f3c46c54d8059d92654d7bfb245198b0c907a789e105b7425169"
+  },
+  {
+   "file": "S_grid17_kick_038.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_038.npy",
+   "size": 518528,
+   "sha256": "25d40f6eddcb702f6d65a7323c45098576ee86ec2dbe03127be22ff0bf931ab7"
+  },
+  {
+   "file": "S_grid17_kick_039.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_039.npy",
+   "size": 518528,
+   "sha256": "8194c3c759269c94841e836ed2908b13c73d04246701a961ef36c1c62d44ba09"
+  },
+  {
+   "file": "S_grid17_kick_040.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_040.npy",
+   "size": 518528,
+   "sha256": "49e05a607baa8033943f3951cdb2dc661992785b556de996bca350e4a6514389"
+  },
+  {
+   "file": "S_grid17_kick_041.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_041.npy",
+   "size": 518528,
+   "sha256": "06b203d9d76aca978301fd7c2ffdcc1e3517c1250fa0bfcc2df10b0a93c97c71"
+  },
+  {
+   "file": "S_grid17_kick_042.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_042.npy",
+   "size": 518528,
+   "sha256": "2ab0097d6fb0c101a05973ce6e13125969ad41926a6a502d7a7b67ba2a75d24f"
+  },
+  {
+   "file": "S_grid17_kick_043.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_043.npy",
+   "size": 518528,
+   "sha256": "66f93558878d6220be2de0776df0722d7e4e0e0d646e6686d3e5413258e071a6"
+  },
+  {
+   "file": "S_grid17_kick_044.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_044.npy",
+   "size": 518528,
+   "sha256": "b379ef37c547b35b944dabe84a81fa098b0e592a2ed6ebda1fbe812396986fb3"
+  },
+  {
+   "file": "S_grid17_kick_045.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_045.npy",
+   "size": 518528,
+   "sha256": "3d3730ee42c1114624e875621292bbe1346bd96d604ea72f0611e03f758173f3"
+  },
+  {
+   "file": "S_grid17_kick_046.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_046.npy",
+   "size": 518528,
+   "sha256": "bf38f3d5806ae582b3bfc51f5a90a73e9c632cedb63f7cd1cda081eb32c73dd7"
+  },
+  {
+   "file": "S_grid17_kick_047.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_047.npy",
+   "size": 518528,
+   "sha256": "f38449a46d836c09fc28f767dbdc4136df569ed827000b5cc94789173fa9075b"
+  },
+  {
+   "file": "S_grid17_kick_048.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_048.npy",
+   "size": 518528,
+   "sha256": "c0f2ecca9e85216fcfd5953bcfbc28e906ecb55973307a71ffbb8283c61b60c4"
+  },
+  {
+   "file": "S_grid17_kick_049.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_049.npy",
+   "size": 518528,
+   "sha256": "11e956a23cd047150bd1f54e5b5538a94dfbce223839118369c44fe83083fde9"
+  },
+  {
+   "file": "S_grid17_kick_050.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_050.npy",
+   "size": 518528,
+   "sha256": "adc3c8942ceb01b96f2299307484c0053d92ea3e2079280b74eae2c6cd7af342"
+  },
+  {
+   "file": "S_grid17_kick_051.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_051.npy",
+   "size": 518528,
+   "sha256": "b391056c8dff669a8eaa69264acb6e18a8a4a0d3f2362e25fe37b500222cc34a"
+  },
+  {
+   "file": "S_grid17_kick_052.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_052.npy",
+   "size": 518528,
+   "sha256": "a23d0c9bd8ee86ef9d3f4f1f73257350bc9db057870831393a04ad704b7c63e1"
+  },
+  {
+   "file": "S_grid17_kick_053.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_053.npy",
+   "size": 518528,
+   "sha256": "b7cc834863dc79eb08f06eea1e53f2f13a4cab75f11e4c5bc42345725937c6f9"
+  },
+  {
+   "file": "S_grid17_kick_054.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_054.npy",
+   "size": 518528,
+   "sha256": "389a74aeee9a959c90ad1abad49bf26ccbcdb0e1ac43f37ecf3a155154453f4c"
+  },
+  {
+   "file": "S_grid17_kick_055.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_055.npy",
+   "size": 518528,
+   "sha256": "130fea60b4b06ffe44823c9962b215f7f65419716c714b0b823ef44df8fe34d7"
+  },
+  {
+   "file": "S_grid17_kick_056.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_056.npy",
+   "size": 518528,
+   "sha256": "4fbf573cb5e4fee5ad12a01a0e251f70db8206f9a57564ad25ccce75a84818e0"
+  },
+  {
+   "file": "S_grid17_kick_057.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_057.npy",
+   "size": 518528,
+   "sha256": "bd81ad5aedc617fe5ede5e2d0c60ac82e7427e1f9a290f85b47cb16a7d4535fd"
+  },
+  {
+   "file": "S_grid17_kick_058.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_058.npy",
+   "size": 518528,
+   "sha256": "5988927a409da48d017269f8fcef4fe34c2696e3e5418b0047805eab9b68f6c9"
+  },
+  {
+   "file": "S_grid17_kick_059.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_059.npy",
+   "size": 518528,
+   "sha256": "e691c9ad20a4fef67337c8e6e81301c3b2d5713b7354d2e5fe54c129742073b6"
+  },
+  {
+   "file": "S_grid17_kick_060.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_060.npy",
+   "size": 518528,
+   "sha256": "fba0beb9c0df72e9870fbbcec5b2c9fcc9669f7bc1b81e2f7901f4ed5a2ff958"
+  },
+  {
+   "file": "S_grid17_kick_061.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_061.npy",
+   "size": 518528,
+   "sha256": "b537254a7cd9b349e08bb6b1c01ccc5298b2222f73525073477ef4b5d804d455"
+  },
+  {
+   "file": "S_grid17_kick_062.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_062.npy",
+   "size": 518528,
+   "sha256": "5d7b7e84248f9a4a37072e0fd7a201682fa8768c9367354db612c0005b2fc48a"
+  },
+  {
+   "file": "S_grid17_kick_063.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_063.npy",
+   "size": 518528,
+   "sha256": "0e2359265fd22c19054acea05b1cd76e3efe3e0018f1085098c2c87b2bd4a6dd"
+  },
+  {
+   "file": "S_grid17_kick_064.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_064.npy",
+   "size": 518528,
+   "sha256": "738609f99e4456a557411992f3ea9f1ab00803ae28ad031fcf96ccb46180b737"
+  },
+  {
+   "file": "S_grid17_kick_065.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_065.npy",
+   "size": 518528,
+   "sha256": "35b1d5b50c8b2dfaa33b6e385fe9505eeaed135cc628a8600f9fc02d8b8ab7c5"
+  },
+  {
+   "file": "S_grid17_kick_066.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_066.npy",
+   "size": 518528,
+   "sha256": "c24477632e2184f0131a3596fa26c38360434aabbf889932019e365bda764d78"
+  },
+  {
+   "file": "S_grid17_kick_067.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_067.npy",
+   "size": 518528,
+   "sha256": "2d9a635f4c849ed429f9d43ac4c95679d02e3d9d662723ee97a6ad8f693dda67"
+  },
+  {
+   "file": "S_grid17_kick_068.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_068.npy",
+   "size": 518528,
+   "sha256": "fecc56cb89f941bbf3df041ef5f45b5164dc71ee84cb6f38236f87d2532784f9"
+  },
+  {
+   "file": "S_grid17_kick_069.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_069.npy",
+   "size": 518528,
+   "sha256": "03d0ae659c52af828622292298606b4cf4435da654c2e7251cca52bd4e6833aa"
+  },
+  {
+   "file": "S_grid17_kick_070.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_070.npy",
+   "size": 518528,
+   "sha256": "447b8d85bcd6c6881dde7c4339c36e59bc5022b4481c026aad7334317e338deb"
+  },
+  {
+   "file": "S_grid17_kick_071.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_071.npy",
+   "size": 518528,
+   "sha256": "56bb91796ee5e9af95726a7ddd251f62e5fa2d363abb3d4ca59b8109d109024a"
+  },
+  {
+   "file": "S_grid17_kick_072.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_072.npy",
+   "size": 518528,
+   "sha256": "3f273224543d1fa0265477dd95339b3acbfea2dd72452267f20314242f77b758"
+  },
+  {
+   "file": "S_grid17_kick_073.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_073.npy",
+   "size": 518528,
+   "sha256": "3028131bbcd04cdd8caa886b346c7f6fee4f2801ba8a768b3bb1efd16fa9af01"
+  },
+  {
+   "file": "S_grid17_kick_074.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_074.npy",
+   "size": 518528,
+   "sha256": "8236fa798d1f29ced52ad46214253986d300fcc9d8977ff3f8e2fffc6ec148ab"
+  },
+  {
+   "file": "S_grid17_kick_075.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_075.npy",
+   "size": 518528,
+   "sha256": "019000e559f86317788db04938eb53aac1a6556a65731075f75f349e24ce2560"
+  },
+  {
+   "file": "S_grid17_kick_076.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_076.npy",
+   "size": 518528,
+   "sha256": "cce58c899723793f9f1ef983bd246274f86478b2e70d136376a3b3230334ff91"
+  },
+  {
+   "file": "S_grid17_kick_077.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_077.npy",
+   "size": 518528,
+   "sha256": "a8898a0daa292ee756c5a30febf0a901f15606c678f97e09098cc6cc60f92956"
+  },
+  {
+   "file": "S_grid17_kick_078.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_078.npy",
+   "size": 518528,
+   "sha256": "f69b0664bbc7aaa97363ce14ef1083283ae6599bb69a8219f1e82697330a2662"
+  },
+  {
+   "file": "S_grid17_kick_079.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_079.npy",
+   "size": 518528,
+   "sha256": "600589c5951feea1359808e6d4abad6217afb8d0edbd84c27b23a1c718f5a1ae"
+  },
+  {
+   "file": "S_grid17_kick_080.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_080.npy",
+   "size": 518528,
+   "sha256": "10643a86ce02df6e8d7c18ba9aa82ce8451528ea1f3b62a7f2275256face1e7d"
+  },
+  {
+   "file": "S_grid17_kick_081.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_081.npy",
+   "size": 518528,
+   "sha256": "140703f95863c0c1fd7012158a02cd96d3aeb37bc3c260cdfb779815517279f7"
+  },
+  {
+   "file": "S_grid17_kick_082.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_082.npy",
+   "size": 518528,
+   "sha256": "25685ae81d46e210c1b1ff5ac6738308f8fb73eaa5c9a0b84048efa28496236a"
+  },
+  {
+   "file": "S_grid17_kick_083.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_083.npy",
+   "size": 518528,
+   "sha256": "46673388deb077a425bf21f7b2984b8dd78a05ceb8f332a1eb53fec55c8d7dd7"
+  },
+  {
+   "file": "S_grid17_kick_084.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_084.npy",
+   "size": 518528,
+   "sha256": "3f6585c3a6fa29231985c80e158fd81e5b7e4158e49bcb7bee43ed1c4ce302ed"
+  },
+  {
+   "file": "S_grid17_kick_085.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_085.npy",
+   "size": 518528,
+   "sha256": "4f1291762146f7aa5a3a034366457ccd409c617d70ad4c5666c5bdfa9bc1a78e"
+  },
+  {
+   "file": "S_grid17_kick_086.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_086.npy",
+   "size": 518528,
+   "sha256": "06822cd0a5ca05400957ebf31f4ea75907a2e8e274f154dc44810d3c055f8e4e"
+  },
+  {
+   "file": "S_grid17_kick_087.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_087.npy",
+   "size": 518528,
+   "sha256": "faeaaf4aa60edd262e93130bf51b57c5b667b6b9dc402586f39ebfbdb8a5a155"
+  },
+  {
+   "file": "S_grid17_kick_088.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_088.npy",
+   "size": 518528,
+   "sha256": "99482756f6bf7f37cedccb9ae4d7b3103998dd3590ac7a3cd690f7170b1c5214"
+  },
+  {
+   "file": "S_grid17_kick_089.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_089.npy",
+   "size": 518528,
+   "sha256": "1d2deec3ab6da199ad9405f530872f34ef0eb4eec0c7ad96ad96fb806fa9fbb1"
+  },
+  {
+   "file": "S_grid17_kick_090.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_090.npy",
+   "size": 518528,
+   "sha256": "0580f5f2fce22a4ab14dcce5834074441aa86a9b2efb9139cc321b1ad06eb27d"
+  },
+  {
+   "file": "S_grid17_kick_091.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_091.npy",
+   "size": 518528,
+   "sha256": "db92c689f5109badef55a84da5919573ff15e16fae9a03af7aba33e2f993bdf5"
+  },
+  {
+   "file": "S_grid17_kick_092.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_092.npy",
+   "size": 518528,
+   "sha256": "c15cb39a01a1c6364917679c807dbb919b63ea01610f0556e588e04224bba9c3"
+  },
+  {
+   "file": "S_grid17_kick_093.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_093.npy",
+   "size": 518528,
+   "sha256": "aa63ac25db9410f4b1ed699b85ac59e90a26053eb0f173be33a81026aa8e183e"
+  },
+  {
+   "file": "S_grid17_kick_094.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_094.npy",
+   "size": 518528,
+   "sha256": "4c9fc451da69b1b9d8acb8d8d98cad70c4a6f7c0b08b858c277785f90f7d3f56"
+  },
+  {
+   "file": "S_grid17_kick_095.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_095.npy",
+   "size": 518528,
+   "sha256": "10eb14b2a69d3682cd06bd87cc197e55b9b1e9ea24e0850df7f6c755962dc98b"
+  },
+  {
+   "file": "S_grid17_kick_096.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_096.npy",
+   "size": 518528,
+   "sha256": "aaa0080241aeddfcaee5c59966d39c51781dce7879cda2568a0abd251ca1a9b3"
+  },
+  {
+   "file": "S_grid17_kick_097.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_097.npy",
+   "size": 518528,
+   "sha256": "d7d9a3fd61df613d2a928cc23bc6acd556c9a114b41a72d49613d255feb1c71d"
+  },
+  {
+   "file": "S_grid17_kick_098.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_098.npy",
+   "size": 518528,
+   "sha256": "6810a9fa6c179b585457f48dbc362f903013442c541fceaa71fbb74c2a5ea579"
+  },
+  {
+   "file": "S_grid17_kick_099.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_099.npy",
+   "size": 518528,
+   "sha256": "4fec3370b86412d9e98febb04be6ec3202f83f0248259167b9b1d88f6dce19ed"
+  },
+  {
+   "file": "S_grid17_kick_100.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_100.npy",
+   "size": 518528,
+   "sha256": "2bdf3290612ba8c544d41a50c7988f286a01ba7f5bfacf8e8107a3d3cfbc4056"
+  },
+  {
+   "file": "S_grid17_kick_101.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_101.npy",
+   "size": 518528,
+   "sha256": "60cb1e123cf5da3b44592af36ceb96ec96b5302f6962738e03b6a0d4f7805bc0"
+  },
+  {
+   "file": "S_grid17_kick_102.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_102.npy",
+   "size": 518528,
+   "sha256": "cd108bb6940c611fdec2126a8ed73bea4fe027578799100a4c921ee4e92b5486"
+  },
+  {
+   "file": "S_grid17_kick_103.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_103.npy",
+   "size": 518528,
+   "sha256": "46eb2e1a3b2165f89bf8c71c1b910e080c7c161d35873cbf3a492d0b9131a898"
+  },
+  {
+   "file": "S_grid17_kick_104.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_104.npy",
+   "size": 518528,
+   "sha256": "553a7e03b14ad54c01938f7f0ec7110f112a0b281d9b240343094d7784f408a8"
+  },
+  {
+   "file": "S_grid17_kick_105.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_105.npy",
+   "size": 518528,
+   "sha256": "0ac6171d7bad9f94160e9c418a275b208172d6f78441820e6cf7cc23635d6c39"
+  },
+  {
+   "file": "S_grid17_kick_106.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_106.npy",
+   "size": 518528,
+   "sha256": "2b4060dffc3f1c177f7e433bff5ba97d486d41aa89f463a70e492a0a0f63610a"
+  },
+  {
+   "file": "S_grid17_kick_107.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_107.npy",
+   "size": 518528,
+   "sha256": "aec337ec2bf946656c8eca7354f40ba9822a9060a6c4530559db606ef638de3e"
+  },
+  {
+   "file": "S_grid17_kick_108.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_108.npy",
+   "size": 518528,
+   "sha256": "c91ed8e20fc885e63aec75bf8837cb9aa6854c92eb1e0895348f99030d72036c"
+  },
+  {
+   "file": "S_grid17_kick_109.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_109.npy",
+   "size": 518528,
+   "sha256": "d416d6d2fa142d35f755903100fa4456b61030d07130235036248b8ae17dc1f4"
+  },
+  {
+   "file": "S_grid17_kick_110.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_110.npy",
+   "size": 518528,
+   "sha256": "7f3e2dd4c2f47d3395589d833ec7150b55f328dc58c2e2f425cabc26e491c085"
+  },
+  {
+   "file": "S_grid17_kick_111.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_111.npy",
+   "size": 518528,
+   "sha256": "4d6bdda4689ab52b28089f2d69fbd32a35335d33f2e106e1aea026010cf5d0da"
+  },
+  {
+   "file": "S_grid17_kick_112.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_112.npy",
+   "size": 518528,
+   "sha256": "1f77a03a84fd9abc4ec507cf8d8bbe3dcd30999a37afbc1ec6fd4903b84afd5a"
+  },
+  {
+   "file": "S_grid17_kick_113.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_113.npy",
+   "size": 518528,
+   "sha256": "7210a33eaf5cc3023f34d27f79be077192e73edbef58cdba9683384a5ba56403"
+  },
+  {
+   "file": "S_grid17_kick_114.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_114.npy",
+   "size": 518528,
+   "sha256": "f8ead15d47dfd0aa1da744ca75969396cd21330cb3de23f4d87040062e850268"
+  },
+  {
+   "file": "S_grid17_kick_115.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_115.npy",
+   "size": 518528,
+   "sha256": "b2daad07388d1f54421c6402010b011dbd273d9b9e2998a82e75f2e47ccf3dcc"
+  },
+  {
+   "file": "S_grid17_kick_116.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_116.npy",
+   "size": 518528,
+   "sha256": "8a92d59a7107aa12f11d32b2cf33169453b666bc5cf22b1f5605bb9874f100cd"
+  },
+  {
+   "file": "S_grid17_kick_117.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_117.npy",
+   "size": 518528,
+   "sha256": "e60a50af221b505d1d270434c8ab37efbd48ddeefa5be8dbb959659b8c1cad71"
+  },
+  {
+   "file": "S_grid17_kick_118.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_118.npy",
+   "size": 518528,
+   "sha256": "3a327d36434c11d7ef5d1a71f0c5ee932f90e6d59be12f2c43da53fd19acc776"
+  },
+  {
+   "file": "S_grid17_kick_119.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_119.npy",
+   "size": 518528,
+   "sha256": "aa94fbeab9c198139b6d0cde8026992961b1dde0ebce2d339f46f7d3f531e6d8"
+  },
+  {
+   "file": "S_grid17_kick_120.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_120.npy",
+   "size": 518528,
+   "sha256": "d0b16b2cddfc859ea3d1a0174622b6101b6e459bbdc3e8a212d6ccadac74dcb5"
+  },
+  {
+   "file": "S_grid17_kick_121.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_121.npy",
+   "size": 518528,
+   "sha256": "724544cf99377ea08fef3c6b79a2cb30cfbce743d511234022507f088920b1ab"
+  },
+  {
+   "file": "S_grid17_kick_122.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_122.npy",
+   "size": 518528,
+   "sha256": "73331ff7a9aa201b05efbb01c302d5b7f91163222558b91302f7ef9afadd5f98"
+  },
+  {
+   "file": "S_grid17_kick_123.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_123.npy",
+   "size": 518528,
+   "sha256": "873c5ebe66e390012d8566e96fe53a54a87f9ad311294341240c00eb117063c1"
+  },
+  {
+   "file": "S_grid17_kick_124.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_124.npy",
+   "size": 518528,
+   "sha256": "b0d7e27cc398913cc19bc2af87b5ac629b051229b798263958e7c7291f01dc20"
+  },
+  {
+   "file": "S_grid17_kick_125.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_125.npy",
+   "size": 518528,
+   "sha256": "aede0fc019b0e37f0c9badb5c27bb17fdb65988c6a2b92cdfff7c4e498804060"
+  },
+  {
+   "file": "S_grid17_kick_126.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_126.npy",
+   "size": 518528,
+   "sha256": "2c3b0a588d6626586d843359bfd342dfa209852408edaad88e3844829e16b379"
+  },
+  {
+   "file": "S_grid17_kick_127.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_127.npy",
+   "size": 518528,
+   "sha256": "473f9eb97d0f1d20382c4502b2eea0db99ea7a30d0a90e3dc4791809f02dd9b7"
+  },
+  {
+   "file": "S_grid17_kick_128.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_128.npy",
+   "size": 518528,
+   "sha256": "0df62f2447678d4fc88e1469bee7e469ce131b95014e047f2e5c2915d74c80fb"
+  },
+  {
+   "file": "S_grid17_kick_129.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_129.npy",
+   "size": 518528,
+   "sha256": "07e8e71e4037c4eb9e667a12ff942a9d9d85d1b8ebd977a9887f5a0ed797e9d5"
+  },
+  {
+   "file": "S_grid17_kick_130.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_130.npy",
+   "size": 518528,
+   "sha256": "09292602ec7a93af04f1c47ca7ba6337d759b95e4e5b683fc4d7a37f765f8753"
+  },
+  {
+   "file": "S_grid17_kick_131.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_131.npy",
+   "size": 518528,
+   "sha256": "b2270ba8a818d6438821ebbd399be9cfb91011cb65368b878dcf7bf0552a30d9"
+  },
+  {
+   "file": "S_grid17_kick_132.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_132.npy",
+   "size": 518528,
+   "sha256": "0105c885b01fb18fd696b12eaa3f4beca78625d116cec4ac498fe9867b09fcec"
+  },
+  {
+   "file": "S_grid17_kick_133.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_133.npy",
+   "size": 518528,
+   "sha256": "a47ef5ea385a70554f33b942f2c04cb46895c06de74f7eb36d7780485176cd34"
+  },
+  {
+   "file": "S_grid17_kick_134.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_134.npy",
+   "size": 518528,
+   "sha256": "e55b344ee55672b6fb3c91e4f45d6487d60518247436485d7182926c4358170b"
+  },
+  {
+   "file": "S_grid17_kick_135.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_135.npy",
+   "size": 518528,
+   "sha256": "83273ed6d61f371d8ff890e86f7b5c065d5f95eb4b2d1216773d3e07b2643491"
+  },
+  {
+   "file": "S_grid17_kick_136.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_136.npy",
+   "size": 518528,
+   "sha256": "639a1a69c329995e217e96fd8196d15248de4c619f0edc4a9b9ea10d56b488b9"
+  },
+  {
+   "file": "S_grid17_kick_137.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_137.npy",
+   "size": 518528,
+   "sha256": "715c4824d1920f3b6c1e116bd8f3efb47af0b2eb72010b81ed6f8a10a45a36b7"
+  },
+  {
+   "file": "S_grid17_kick_138.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_138.npy",
+   "size": 518528,
+   "sha256": "82a52d870cfb473dfb3705344b434e4e66d14cabb5851532056dd100b317763d"
+  },
+  {
+   "file": "S_grid17_kick_139.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_139.npy",
+   "size": 518528,
+   "sha256": "23a8c1d1f70e410cc9dc62f755c9604cb31e51e743aa880b3a8f1bc144a168b5"
+  },
+  {
+   "file": "S_grid17_kick_140.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_140.npy",
+   "size": 518528,
+   "sha256": "4a4b32e529a5e907f97af90795390fa61baf648ce1b7bd4c3a1f0a584b0df62b"
+  },
+  {
+   "file": "S_grid17_kick_141.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_141.npy",
+   "size": 518528,
+   "sha256": "bbd21c7564d34d718a1aa6a6b5fb9676e4d0fd084c1ad68cb587d9dca83f744e"
+  },
+  {
+   "file": "S_grid17_kick_142.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_142.npy",
+   "size": 518528,
+   "sha256": "2317a197078e40564d5a8c5d4cea1d22aac0a02a97d1a63177492f03579ffb95"
+  },
+  {
+   "file": "S_grid17_kick_143.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_143.npy",
+   "size": 518528,
+   "sha256": "634744e36a010a72b4d3751094c40614256cdec3a0d9ca87e85b366642a5fc42"
+  },
+  {
+   "file": "S_grid17_kick_144.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_144.npy",
+   "size": 518528,
+   "sha256": "a5fe7296329d742ad083d5117d585c5bead9c08d224e01fd1630fc13cfcf1862"
+  },
+  {
+   "file": "S_grid17_kick_145.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_145.npy",
+   "size": 518528,
+   "sha256": "4dc1a7892f102c02a5e76591f83bd1f66de3313dc4da9a76381230c2007a1d79"
+  },
+  {
+   "file": "S_grid17_kick_146.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_146.npy",
+   "size": 518528,
+   "sha256": "949107e2ba5b4c217231b7ae7edab0d142456c6d2112a3a9082fb7dfde97ec40"
+  },
+  {
+   "file": "S_grid17_kick_147.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_147.npy",
+   "size": 518528,
+   "sha256": "2476e644f63b52333bcdaf84ab0045a1e7084b905f52cde2c0a8588f05e3e87c"
+  },
+  {
+   "file": "S_grid17_kick_148.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_148.npy",
+   "size": 518528,
+   "sha256": "4916b48061a386b05b5dbfe745adb126f003d0cf3b2bf278090727382f0e58cf"
+  },
+  {
+   "file": "S_grid17_kick_149.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_149.npy",
+   "size": 518528,
+   "sha256": "2b497b643dc941c67e36fe6b73539d7aade1fd4f26d1c553ac74fa8b6347f16e"
+  },
+  {
+   "file": "S_grid17_kick_150.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_150.npy",
+   "size": 518528,
+   "sha256": "74537deac2abff9339dba2e3e248b55187f749ee4642003662e477b84eb3cc8c"
+  },
+  {
+   "file": "S_grid17_kick_151.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_151.npy",
+   "size": 518528,
+   "sha256": "d93d81e8083f930658832e48fa677f016b6ff7ea3f0159003f1d0ff5b635bc6b"
+  },
+  {
+   "file": "S_grid17_kick_152.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_152.npy",
+   "size": 518528,
+   "sha256": "a2da7576f9814d7ab9cf417414a72a1362c34c6725871fee01d8c22d37fa8bf1"
+  },
+  {
+   "file": "S_grid17_kick_153.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_153.npy",
+   "size": 518528,
+   "sha256": "29f5090c5934983d127a09d468187a6039151a12c76e4b7eb896cbb10c8923f8"
+  },
+  {
+   "file": "S_grid17_kick_154.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_154.npy",
+   "size": 518528,
+   "sha256": "4060b241e5c4d72132a9daecf8db6749d008e534df97e01c77e3c06a10c572ce"
+  },
+  {
+   "file": "S_grid17_kick_155.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_155.npy",
+   "size": 518528,
+   "sha256": "33c740333e040848731795fc4a0359380c0d8a9169508266e312505a85403559"
+  },
+  {
+   "file": "S_grid17_kick_156.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_156.npy",
+   "size": 518528,
+   "sha256": "5d4efdbd088f129d2160227d2e97c1d41b9a8942dde9228721775ac8980bc371"
+  },
+  {
+   "file": "S_grid17_kick_157.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_157.npy",
+   "size": 518528,
+   "sha256": "f71d6e545728edc976d1f28c950d68e75cc58ed8ffc2a3d7585cb073cf8e8efd"
+  },
+  {
+   "file": "S_grid17_kick_158.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_158.npy",
+   "size": 518528,
+   "sha256": "078910b1ccdc9fef9d9f5b89d6f26272eba6f552a9807a77c19ca942bda2eb43"
+  },
+  {
+   "file": "S_grid17_kick_159.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_159.npy",
+   "size": 518528,
+   "sha256": "95cad37538d473b18b20aa753c0f08ea8601d8921d31e0fc3427620c71ef6e01"
+  },
+  {
+   "file": "S_grid17_kick_160.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_160.npy",
+   "size": 518528,
+   "sha256": "37774ad32df0fecbf3c66832b351e69fe1935a894e13b18fadb956c760ccac9a"
+  },
+  {
+   "file": "S_grid17_kick_161.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_161.npy",
+   "size": 518528,
+   "sha256": "b20e87d31c223e841cb0fb4d626ecb460538cc05e7d4e47b54bba9a3e6ae976b"
+  },
+  {
+   "file": "S_grid17_kick_162.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_162.npy",
+   "size": 518528,
+   "sha256": "7eb5f71cc5e6c74f14e716a32d3ae84e77cd7d398fbf0d2e3d6b341b8886bd7d"
+  },
+  {
+   "file": "S_grid17_kick_163.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_163.npy",
+   "size": 518528,
+   "sha256": "39f7a4aa728d59362f0854958e96070eb81d29f1a5d15ad2a4c95f907a925b66"
+  },
+  {
+   "file": "S_grid17_kick_164.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_164.npy",
+   "size": 518528,
+   "sha256": "2c271cbae98406fa45b8c0346e0a400a2b91622186fcb59c9218d81b2a869158"
+  },
+  {
+   "file": "S_grid17_kick_165.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_165.npy",
+   "size": 518528,
+   "sha256": "38db1a4e1ae0b42946d129629f65a69d797daeb0295f0de9eb415248715f40d0"
+  },
+  {
+   "file": "S_grid17_kick_166.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_166.npy",
+   "size": 518528,
+   "sha256": "f8c1fd81b1eee9d6ac30c7439d14f2ca54008d01d6cafc1bfd03e00a7c9ba927"
+  },
+  {
+   "file": "S_grid17_kick_167.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_167.npy",
+   "size": 518528,
+   "sha256": "ea009299d3fec3ba6ca4e9da7a8cf0643741a13cdd9e7efa52d83f43d4f3aa36"
+  },
+  {
+   "file": "S_grid17_kick_168.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_168.npy",
+   "size": 518528,
+   "sha256": "c3c3ea3b337ade46c2f1d1e5fc8dec912e346b494d984e1087ca8cbfd44366f4"
+  },
+  {
+   "file": "S_grid17_kick_169.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_169.npy",
+   "size": 518528,
+   "sha256": "92af8bfc8acad87a414ce00e6c5328feaaefdf7575dc71d56567e8215d313849"
+  },
+  {
+   "file": "S_grid17_kick_170.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_170.npy",
+   "size": 518528,
+   "sha256": "f5a482f3478a34987d79d3dd4c33bce4bb577c373954ce8830cabba9dab30878"
+  },
+  {
+   "file": "S_grid17_kick_171.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_171.npy",
+   "size": 518528,
+   "sha256": "15b2c60623d8aba0a1e9746eb4a775d3b1a091b33f1e0b3787e97546ec7bb79c"
+  },
+  {
+   "file": "S_grid17_kick_172.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_172.npy",
+   "size": 518528,
+   "sha256": "b2555f02070d2308c3383c00bf9bd21e3b6b9553907033feb88eff4e24f55c9f"
+  },
+  {
+   "file": "S_grid17_kick_173.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_173.npy",
+   "size": 518528,
+   "sha256": "ff568c191e58be240ed6aace474d1cf282ab01e2d9817c3bb0a45eb93311dd91"
+  },
+  {
+   "file": "S_grid17_kick_174.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_174.npy",
+   "size": 518528,
+   "sha256": "b06d4f55ecadc3e83540f85b2ba5f5c9c1a1087c9cb7362a3a715058832065ce"
+  },
+  {
+   "file": "S_grid17_kick_175.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_175.npy",
+   "size": 518528,
+   "sha256": "3de3a7f35fd4b5432904846b7c5ce9aba9198ed392cb4f622654a4aecf2a7013"
+  },
+  {
+   "file": "S_grid17_kick_176.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_176.npy",
+   "size": 518528,
+   "sha256": "a666485841280f774fd01986ca0223e70b9adf3bb03212dc61c994543333042a"
+  },
+  {
+   "file": "S_grid17_kick_177.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_177.npy",
+   "size": 518528,
+   "sha256": "a66f19e845b40a66408442c546fc527393266ff9d8ea586ff9d3431beecad635"
+  },
+  {
+   "file": "S_grid17_kick_178.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_178.npy",
+   "size": 518528,
+   "sha256": "4f21a1cfcfb9b7a3cd30df01a76621e6f4e7866af8cc70badea0f7ef3e904c2f"
+  },
+  {
+   "file": "S_grid17_kick_179.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_179.npy",
+   "size": 518528,
+   "sha256": "c64b787a43ca504323e63ad6b41752a88f72886e2a2cd1ba24340e4201c71c57"
+  },
+  {
+   "file": "S_grid17_kick_180.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_180.npy",
+   "size": 518528,
+   "sha256": "02fc9469707d4e88f5bfa2e03c2a1bbfb2c7523d00bc77b509876e422b1b7dde"
+  },
+  {
+   "file": "S_grid17_kick_181.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_181.npy",
+   "size": 518528,
+   "sha256": "3a1e4725fddb2b3b06d5bb41212786520b1c87a092c768a9fd791c4592513c38"
+  },
+  {
+   "file": "S_grid17_kick_182.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_182.npy",
+   "size": 518528,
+   "sha256": "d5b3b72c585575bc15d3c9e4ac15e0101359c8903f3fdf446f36d070b4743921"
+  },
+  {
+   "file": "S_grid17_kick_183.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_183.npy",
+   "size": 518528,
+   "sha256": "71e1991538bbe159f32339b735ed822bb851de66213e61f9f44b4b2e3b508758"
+  },
+  {
+   "file": "S_grid17_kick_184.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_184.npy",
+   "size": 518528,
+   "sha256": "d66010b6e807d3b848df5a9a32e197a34e26d7cbdf95f319edd9adfd1695e005"
+  },
+  {
+   "file": "S_grid17_kick_185.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_185.npy",
+   "size": 518528,
+   "sha256": "ce54838090b8c96eaa841b2362666f3275440a275e80114a11e4f046e999e14f"
+  },
+  {
+   "file": "S_grid17_kick_186.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_186.npy",
+   "size": 518528,
+   "sha256": "9da489c7a527ec2aed76adf56384b23e9779e5726f9e1001292deb0a9ab065b5"
+  },
+  {
+   "file": "S_grid17_kick_187.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_187.npy",
+   "size": 518528,
+   "sha256": "e7f757d2ef7c7f020207f04a979c8c094ac934b8b42bc5f59d8eab0bbdc607d8"
+  },
+  {
+   "file": "S_grid17_kick_188.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_188.npy",
+   "size": 518528,
+   "sha256": "24fa1ff9e0207c83daf68b45738e6fde9378694a8f229e7b290303630f1f3679"
+  },
+  {
+   "file": "S_grid17_kick_189.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_189.npy",
+   "size": 518528,
+   "sha256": "b3511d2281825a9ad6fd31b6d09f546967660b8c9d9fc0930a1cfb16cce8fa9b"
+  },
+  {
+   "file": "S_grid17_kick_190.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_190.npy",
+   "size": 518528,
+   "sha256": "4127656c3c97817a3cf5d171b8994426d678924c2f9f0e247417356b7e67691e"
+  },
+  {
+   "file": "S_grid17_kick_191.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_191.npy",
+   "size": 518528,
+   "sha256": "fba8fbf01dbfaadc8c61203951f57129e7fbbba02adcfa13c3521455115b7cf3"
+  },
+  {
+   "file": "S_grid17_kick_192.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_192.npy",
+   "size": 518528,
+   "sha256": "a5d4ab409e33f79534f5f9aee77a079fe06fb0cb186106a364816e1356dcb178"
+  },
+  {
+   "file": "S_grid17_kick_193.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_193.npy",
+   "size": 518528,
+   "sha256": "10961bdfce5a8b789a50dc0a83dbfe8250297ac84595282b287825082fda8d79"
+  },
+  {
+   "file": "S_grid17_kick_194.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_194.npy",
+   "size": 518528,
+   "sha256": "5dda26ea50a6345f707b5a4d62e1b2eba145382513823bbd1139995306466623"
+  },
+  {
+   "file": "S_grid17_kick_195.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_195.npy",
+   "size": 518528,
+   "sha256": "4423bf41599de7c0aebdb9540835999564dda079dc2c47e9f477da0f831458da"
+  },
+  {
+   "file": "S_grid17_kick_196.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_196.npy",
+   "size": 518528,
+   "sha256": "a9b5b815cbd25ac4c7fc767f4a7cb2df6d06b6e4e1905fc832e521e0f1a24d6d"
+  },
+  {
+   "file": "S_grid17_kick_197.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_197.npy",
+   "size": 518528,
+   "sha256": "13ab3f3351cd06e8821457a0a072e4a1cbea3554ff1009cadba49f3817583661"
+  },
+  {
+   "file": "S_grid17_kick_198.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_198.npy",
+   "size": 518528,
+   "sha256": "1f9160a0c0166699b2897e3c2bbd9276117dab3d352fd2a29ee172e33efb6fdc"
+  },
+  {
+   "file": "S_grid17_kick_199.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_199.npy",
+   "size": 518528,
+   "sha256": "a32f8d59202d8c2113e0a517162286d6eb1a8088bdfb4464de840f8382709687"
+  },
+  {
+   "file": "S_grid17_kick_200.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_200.npy",
+   "size": 518528,
+   "sha256": "795e28669fdb1e67c93ee18b6b1eaf87fd087aa860e5987f177c940080a354b2"
+  },
+  {
+   "file": "S_grid17_kick_201.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_201.npy",
+   "size": 518528,
+   "sha256": "c9da59b7d2105d9ff64295bddfeacc7268fc656d05d4f6fb0d5b92bd9eb6abde"
+  },
+  {
+   "file": "S_grid17_kick_202.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_202.npy",
+   "size": 518528,
+   "sha256": "05eb5255b01b9ea2a5c2d41ee1b19bf16364b7dc6a4e3e6ddbc204792dde222b"
+  },
+  {
+   "file": "S_grid17_kick_203.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_203.npy",
+   "size": 518528,
+   "sha256": "c61b14d36b3dae3b8a9002f537b448e2e54e41ccf8a112a67520112795b7fb96"
+  },
+  {
+   "file": "S_grid17_kick_204.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_204.npy",
+   "size": 518528,
+   "sha256": "8bb87b07a40d295d6cbb884219ccb7a73eec9e0349aeab42f17d991ce23b1bcd"
+  },
+  {
+   "file": "S_grid17_kick_205.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_205.npy",
+   "size": 518528,
+   "sha256": "67b1df3df488bfbc8893461f4904059bef40e94fc9bfd0ac2cdd14f17319492f"
+  },
+  {
+   "file": "S_grid17_kick_206.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_206.npy",
+   "size": 518528,
+   "sha256": "e86bd8d7d80edfa839ba436a2994091e01994ca33caf7654cc28d13ad69ae017"
+  },
+  {
+   "file": "S_grid17_kick_207.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_207.npy",
+   "size": 518528,
+   "sha256": "b6cb8efd06d887e07dc0cac19de1553dd74e9624a61ed0fbd5378f5a47ffec8d"
+  },
+  {
+   "file": "S_grid17_kick_208.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_208.npy",
+   "size": 518528,
+   "sha256": "dad04e49aa504d5fa40137277ba8597e1c32cfa6ff6a987d57ed204f77fff20c"
+  },
+  {
+   "file": "S_grid17_kick_209.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_209.npy",
+   "size": 518528,
+   "sha256": "e088cb624c541247829591f35a437cdba42263b0083cf8d4a3ce63db2c3b010b"
+  },
+  {
+   "file": "S_grid17_kick_210.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_210.npy",
+   "size": 518528,
+   "sha256": "a40e276d6a8e6a2e31fa724d53c12a044f5e0e0d219c47998db15a00ea41d250"
+  },
+  {
+   "file": "S_grid17_kick_211.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_211.npy",
+   "size": 518528,
+   "sha256": "a80bc1c46eec9c8301861edf854bc0775f4463c7a7ed51e4a7f3a803d269ad7c"
+  },
+  {
+   "file": "S_grid17_kick_212.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_212.npy",
+   "size": 518528,
+   "sha256": "d8daa5f89e2383fe837725c2a74bb9a14d6e0b98492a8baeae1c5ef97fdedff8"
+  },
+  {
+   "file": "S_grid17_kick_213.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_213.npy",
+   "size": 518528,
+   "sha256": "2c796a6ee5b19b4a0fc6120c66142415878c2020c99035bb87db682d565af64c"
+  },
+  {
+   "file": "S_grid17_kick_214.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_214.npy",
+   "size": 518528,
+   "sha256": "efd6ee640fe84d0df5236500d011a90d1bd611fd0de3f783159edb092f909feb"
+  },
+  {
+   "file": "S_grid17_kick_215.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_215.npy",
+   "size": 518528,
+   "sha256": "ac37f116ed0417615d44f7cf1efd3871a51a9d68bb5702adb538fa6d476d6d4c"
+  },
+  {
+   "file": "S_grid17_kick_216.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_216.npy",
+   "size": 518528,
+   "sha256": "536fb99fc682cafde7132edd7e16258ea03d275ba08df80eae89b54645402620"
+  },
+  {
+   "file": "S_grid17_kick_217.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_217.npy",
+   "size": 518528,
+   "sha256": "7966471a40660c7790cc3f7c598580309d4fecc8a7cace9e30a47c17c399a2ae"
+  },
+  {
+   "file": "S_grid17_kick_218.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_218.npy",
+   "size": 518528,
+   "sha256": "e795b6f061279c7b51e1037461cf10e1664f86398e3971e0aa18ba1368c5e380"
+  },
+  {
+   "file": "S_grid17_kick_219.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_219.npy",
+   "size": 518528,
+   "sha256": "57f7dd37a8cf8654ea7184f2e4032705792ac5086a4701265fb4dca72556d7ef"
+  },
+  {
+   "file": "S_grid17_kick_220.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_220.npy",
+   "size": 518528,
+   "sha256": "d9ad8914f6dee972b7f357f519b3044a2a130bab506538e390ee21e7bf546705"
+  },
+  {
+   "file": "S_grid17_kick_221.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_221.npy",
+   "size": 518528,
+   "sha256": "bf6d6b5277d18cef308405a15b15c22ac6f3bac8840b2c91d7e01e12d0a44088"
+  },
+  {
+   "file": "S_grid17_kick_222.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_222.npy",
+   "size": 518528,
+   "sha256": "0740fcda02f6ea7381d4779c4da5140ea7665a10f3b008e1d655123501bfe1d9"
+  },
+  {
+   "file": "S_grid17_kick_223.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_223.npy",
+   "size": 518528,
+   "sha256": "43efdbf0c25e092af6bc68e7f07579b1068214073b2a3015600a98a948ec2bf3"
+  },
+  {
+   "file": "S_grid17_kick_224.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_224.npy",
+   "size": 518528,
+   "sha256": "af69854e7ce7254eba684c45b9ce0dbfa3c00a042d760dd9ec0d569fe52d7330"
+  },
+  {
+   "file": "S_grid17_kick_225.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_225.npy",
+   "size": 518528,
+   "sha256": "725b601a20a29d810f74a96dabd9999515d4a27f48873d0b1256f804ff59e130"
+  },
+  {
+   "file": "S_grid17_kick_226.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_226.npy",
+   "size": 518528,
+   "sha256": "628c2fa3b07407e0a374b57a1cdd8e036b755dda26377c134c83315c33c37e36"
+  },
+  {
+   "file": "S_grid17_kick_227.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_227.npy",
+   "size": 518528,
+   "sha256": "76451b7b7f7d39efaa2f54a4e5ea7c4fe73ea85c330d29b64ecc6123ace1734b"
+  },
+  {
+   "file": "S_grid17_kick_228.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_228.npy",
+   "size": 518528,
+   "sha256": "e774d58c018dbfab1c6b49f0c9268a95bdc715ec7f4ace966b517d30a378d88a"
+  },
+  {
+   "file": "S_grid17_kick_229.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_229.npy",
+   "size": 518528,
+   "sha256": "43557086ee6dcd355325fac63183db9cb75c90b4a0b2e8281883b07fb6f550db"
+  },
+  {
+   "file": "S_grid17_kick_230.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_230.npy",
+   "size": 518528,
+   "sha256": "f23220de545c1c9ab9c0c8800f7eddc10c6f22dc2d30b1ff936cde0aa365f6b7"
+  },
+  {
+   "file": "S_grid17_kick_231.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_231.npy",
+   "size": 518528,
+   "sha256": "1d47d6441c10b19028dad71b1469b94300016040590b8b850c5e8f165df899fc"
+  },
+  {
+   "file": "S_grid17_kick_232.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_232.npy",
+   "size": 518528,
+   "sha256": "1823144e07eb6475c554a58364070a241b73db41a50f40666f4184e3d28583c9"
+  },
+  {
+   "file": "S_grid17_kick_233.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_233.npy",
+   "size": 518528,
+   "sha256": "8bf2365d5558da89521c304dadf452afba2ea1f936cfde052c5ea729b368d08a"
+  },
+  {
+   "file": "S_grid17_kick_234.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_234.npy",
+   "size": 518528,
+   "sha256": "f734c93c4363c01ca6dc98a9c7002a2be69252038505ab6f6acf0df10fc730cc"
+  },
+  {
+   "file": "S_grid17_kick_235.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_235.npy",
+   "size": 518528,
+   "sha256": "840dc375cd393e3bf4d1cb9633f46385de30241dbf2d5445b4894741f82c40ca"
+  },
+  {
+   "file": "S_grid17_kick_236.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_236.npy",
+   "size": 518528,
+   "sha256": "3c84de4395d19c521310b444b4ad183932a11fc771395eec073519b4a44ca70c"
+  },
+  {
+   "file": "S_grid17_kick_237.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_237.npy",
+   "size": 518528,
+   "sha256": "93c95680472c7fcd6d3e67b2fb00b1202faf04406985f68b844b2956a6d5b40a"
+  },
+  {
+   "file": "S_grid17_kick_238.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_238.npy",
+   "size": 518528,
+   "sha256": "5d8038609cd3b7b0dd2a020674aa08afea09da20a9f225d94b5d08ccc3fc5695"
+  },
+  {
+   "file": "S_grid17_kick_239.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_239.npy",
+   "size": 518528,
+   "sha256": "cda0a5063c8682b9784341562845d5f7e7e1b4fc6e61dea85606e1d0ac0585b0"
+  },
+  {
+   "file": "S_grid17_kick_240.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_240.npy",
+   "size": 518528,
+   "sha256": "98159eca7dad371fcb7b7506bcec0a22a3b0de5b70fefae3931f78f049f60b41"
+  },
+  {
+   "file": "S_grid17_kick_241.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_241.npy",
+   "size": 518528,
+   "sha256": "1f9a103ee4e4035bade288894e5cc5dc0b81619a079ac8c7918b25182d71c67f"
+  },
+  {
+   "file": "S_grid17_kick_242.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_242.npy",
+   "size": 518528,
+   "sha256": "67f1897600a7e7cf9aa3406712d39b3d8b30d352d4cf4853e7a0fff7088cff93"
+  },
+  {
+   "file": "S_grid17_kick_243.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_243.npy",
+   "size": 518528,
+   "sha256": "67d6d5fc8a7f1db9b9d5310e2053511a3b3f6616956408513a392d9beebee418"
+  },
+  {
+   "file": "S_grid17_kick_244.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_244.npy",
+   "size": 518528,
+   "sha256": "1bc861d8dc1f4ee6cfbd3c949d814a68dd981f535fd4c7a56ff1f4538330f0c1"
+  },
+  {
+   "file": "S_grid17_kick_245.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_245.npy",
+   "size": 518528,
+   "sha256": "9c147982e42f179ae6eaa8072b1b40daec35691e28eff2d292a68aecc82a246b"
+  },
+  {
+   "file": "S_grid17_kick_246.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_246.npy",
+   "size": 518528,
+   "sha256": "2635a7e2ccdd9653d5217f2d069701b5fb7625574488763dff98051256368975"
+  },
+  {
+   "file": "S_grid17_kick_247.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_247.npy",
+   "size": 518528,
+   "sha256": "d6cca92df1d3543d02c8c3933ed82bb52b6ba5546ec3ba2931c149077fcd20ed"
+  },
+  {
+   "file": "S_grid17_kick_248.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_248.npy",
+   "size": 518528,
+   "sha256": "e931a4f06e894747df25ed2db4a2bb23cf60821d78e068f16fafff4e15075a91"
+  },
+  {
+   "file": "S_grid17_kick_249.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_249.npy",
+   "size": 518528,
+   "sha256": "58482fadccf9deffbc68d5d9bc17867c99996f06152b4160161972698824e149"
+  },
+  {
+   "file": "S_grid17_kick_250.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_250.npy",
+   "size": 518528,
+   "sha256": "ccc60c3bb62d0bcb0019bce1fb80c9efd6f9cb5dc760de31f4637a3f5f3686b4"
+  },
+  {
+   "file": "S_grid17_kick_251.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_251.npy",
+   "size": 518528,
+   "sha256": "2e6b94f22195b006323fa6a9391d95b6af13b226f32c403f16bd484693c7f2cf"
+  },
+  {
+   "file": "S_grid17_kick_252.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_252.npy",
+   "size": 518528,
+   "sha256": "66ef61776e9bd600a2f18a76023c4c685dc299cb686e2d721245017737bab33a"
+  },
+  {
+   "file": "S_grid17_kick_253.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_253.npy",
+   "size": 518528,
+   "sha256": "c89badce448c3500e987a85873c4f403a75684bbf20ee5e6def5e07390b81ab3"
+  },
+  {
+   "file": "S_grid17_kick_254.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_254.npy",
+   "size": 518528,
+   "sha256": "ed4c84a8cdc78a20d8378d5ca23921347e9f5d57cd5b971443ed5742777afe23"
+  },
+  {
+   "file": "S_grid17_kick_255.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_255.npy",
+   "size": 518528,
+   "sha256": "3a4edd6d099fceb195ef6bd9dc908f652048132cb7f343cdd38f056b8d1749ac"
+  },
+  {
+   "file": "S_grid17_kick_256.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_256.npy",
+   "size": 518528,
+   "sha256": "7d46009f2a72bebb7ff544d80b606f7d0e5b8a9869e60d439ced7a9afaba7c31"
+  },
+  {
+   "file": "S_grid17_kick_257.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_257.npy",
+   "size": 518528,
+   "sha256": "9efa6b8fa839ea9d6fa78bbf03d5ef0b722203fe341add937bd3fd90e5504c8a"
+  },
+  {
+   "file": "S_grid17_kick_258.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_258.npy",
+   "size": 518528,
+   "sha256": "0026a7f12130079fb946667a3e23a9369d912471c3cf41e3bcb3b1875439baf3"
+  },
+  {
+   "file": "S_grid17_kick_259.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_259.npy",
+   "size": 518528,
+   "sha256": "eacd65a7192f5c6c07f676555c78cd1303dbc14896c4665f7cc454ca126dc221"
+  },
+  {
+   "file": "S_grid17_kick_260.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_260.npy",
+   "size": 518528,
+   "sha256": "adf96d95a9747172ef7464c9740ada0d174576c60cf1ae49ed886bc71455b0e0"
+  },
+  {
+   "file": "S_grid17_kick_261.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_261.npy",
+   "size": 518528,
+   "sha256": "16d7a1a74ee28c5ebb33396a0415f513d751e0a2d9e2ce93129854d25ae441d7"
+  },
+  {
+   "file": "S_grid17_kick_262.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_262.npy",
+   "size": 518528,
+   "sha256": "d50c3416533bdcf11f0099db27d24fda09e659e552d74c4f416eec60fe87046a"
+  },
+  {
+   "file": "S_grid17_kick_263.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_263.npy",
+   "size": 518528,
+   "sha256": "e8ab17c198b953020aab75b4b6ce0aad2401d462a8624cdc1feae86e795ddc43"
+  },
+  {
+   "file": "S_grid17_kick_264.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_264.npy",
+   "size": 518528,
+   "sha256": "04af897d9855fa41476d452601c726c6f2c73b43a46acad6500dcd0bdf52d10c"
+  },
+  {
+   "file": "S_grid17_kick_265.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_265.npy",
+   "size": 518528,
+   "sha256": "cf7cd13f4e1d7abf871f26bfe81144e5c52ad62f94ded0aebd29ef64d960ab9b"
+  },
+  {
+   "file": "S_grid17_kick_266.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_266.npy",
+   "size": 518528,
+   "sha256": "2034e5bf31ac49983969df7574e43b689fbe227d40d35b080e9d6456cd30fb28"
+  },
+  {
+   "file": "S_grid17_kick_267.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_267.npy",
+   "size": 518528,
+   "sha256": "82d48510064943c351d6d86da22f9c5d548b820ff1678d8282fcc555a890e94d"
+  },
+  {
+   "file": "S_grid17_kick_268.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_268.npy",
+   "size": 518528,
+   "sha256": "9f9329d5ab6be88c40c8f0ee77e2a3e196de79bee0622b400ebe633a4bfba5f0"
+  },
+  {
+   "file": "S_grid17_kick_269.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_269.npy",
+   "size": 518528,
+   "sha256": "999f441a58963e74afc230587b54b9521cbcf15898c626bc3efaf77c7461a849"
+  },
+  {
+   "file": "S_grid17_kick_270.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_270.npy",
+   "size": 518528,
+   "sha256": "fb9c5488e2017ab4e29626919158a62b9f23d3c2196fd5bdc4cbe76c01e8a146"
+  },
+  {
+   "file": "S_grid17_kick_271.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_271.npy",
+   "size": 518528,
+   "sha256": "29946371af20c7135637eb7a9ee4caf6824b4c0875427c5e7d06ccf0e7d6f5f7"
+  },
+  {
+   "file": "S_grid17_kick_272.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_272.npy",
+   "size": 518528,
+   "sha256": "b221d658929b16e4b0e2cfcec1f6121c2a5e56e6f66292944dd2396322a33a20"
+  },
+  {
+   "file": "S_grid17_kick_273.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_273.npy",
+   "size": 518528,
+   "sha256": "ba310345f7bac52b11a2a0c382d65e3e5fe2918d0c6a1a88a86a2b023d8407a2"
+  },
+  {
+   "file": "S_grid17_kick_274.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_274.npy",
+   "size": 518528,
+   "sha256": "3099a9c33a5bc8ae79d5f53375e247a5ef763200957cb0c0edc6bd6aa7cf3dc9"
+  },
+  {
+   "file": "S_grid17_kick_275.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_275.npy",
+   "size": 518528,
+   "sha256": "10495894ac4e92e5f58016d6bd8c89cf8af4d211fad2762b32e9694925158c61"
+  },
+  {
+   "file": "S_grid17_kick_276.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_276.npy",
+   "size": 518528,
+   "sha256": "6667907fac79f34b116b3ac9b3cf74bd2629d6dcb5b39150fa4c267e6c7a176b"
+  },
+  {
+   "file": "S_grid17_kick_277.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_277.npy",
+   "size": 518528,
+   "sha256": "c818032482a79bfdd406a9c8c5740c83d9c38151e334ba520a563526191666bf"
+  },
+  {
+   "file": "S_grid17_kick_278.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_278.npy",
+   "size": 518528,
+   "sha256": "27c557749d762811a01f87a8c051f4a12f9e68d94a6504e92113b2a61bcc8561"
+  },
+  {
+   "file": "S_grid17_kick_279.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_279.npy",
+   "size": 518528,
+   "sha256": "80bbb78a3d826dc356904c46494c766b314e3809491f24b5aaba9770074bd59b"
+  },
+  {
+   "file": "S_grid17_kick_280.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_280.npy",
+   "size": 518528,
+   "sha256": "3de8848ddf142b34bf9a296ea9a440d4773e1cf0acf683d530fb43c813a7c580"
+  },
+  {
+   "file": "S_grid17_kick_281.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_281.npy",
+   "size": 518528,
+   "sha256": "9da415f598f387f4980dc91446fb4b9b8f706927b49f1829b9999865a850fbdd"
+  },
+  {
+   "file": "S_grid17_kick_282.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_282.npy",
+   "size": 518528,
+   "sha256": "f30d86a5d5341c2c2372bdc8d1da232ab87611ed36618fd65d2a8770ccd758c9"
+  },
+  {
+   "file": "S_grid17_kick_283.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_283.npy",
+   "size": 518528,
+   "sha256": "a34d4dc951c3327895940fea59f737d0ddc1fc0ec42f3f50d822c21eb7e01131"
+  },
+  {
+   "file": "S_grid17_kick_284.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_kick_284.npy",
+   "size": 518528,
+   "sha256": "4b8989aa0007d1ffa128e6aa51c0fc364492928642e936b9302a88e2c49fc557"
+  },
+  {
+   "file": "S_grid17_state_000.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_000.npz",
+   "size": 8070954,
+   "sha256": "706e329a4bba44403e5444d6c40b6af6a07b955f3815294acd252c2e3589712e"
+  },
+  {
+   "file": "S_grid17_state_001.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_001.npz",
+   "size": 7871374,
+   "sha256": "c9988368e88661c1b75f3b5d29bfb5ea23e643c06931104cd7e0114195a821db"
+  },
+  {
+   "file": "S_grid17_state_002.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_002.npz",
+   "size": 7630246,
+   "sha256": "f01b40408ba56cca242ab75b33d0caea877d3b945497fec5b255786f088c198d"
+  },
+  {
+   "file": "S_grid17_state_003.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_003.npz",
+   "size": 7340158,
+   "sha256": "2ae6f5699550d6182466c2a37633712fb721cac04e88bbce34efcf8e4b02624b"
+  },
+  {
+   "file": "S_grid17_state_004.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_004.npz",
+   "size": 6983702,
+   "sha256": "023c82a040747dab0e6b2a2eb043c6fc92538d7a0584513931f576128c9b608f"
+  },
+  {
+   "file": "S_grid17_state_005.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_005.npz",
+   "size": 6535242,
+   "sha256": "a75bb4253ecf9a16bfeeb3490c2fe901068d2da9c698fb327b60343fbdd1cdfc"
+  },
+  {
+   "file": "S_grid17_state_006.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_006.npz",
+   "size": 6234274,
+   "sha256": "a5d40908c198ea9e74c4e614c4ee54d5b9f83c6b95d31d95f5df122793187ca7"
+  },
+  {
+   "file": "S_grid17_state_007.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_007.npz",
+   "size": 6158182,
+   "sha256": "df3977374f03bdbf00e259b79c094ed67377549092b41667a24480860ee23d37"
+  },
+  {
+   "file": "S_grid17_state_008.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_008.npz",
+   "size": 6256238,
+   "sha256": "c50bebd4d2df47df9aa83f0eb0ac92f529c918381f7d89274502d40762112d8e"
+  },
+  {
+   "file": "S_grid17_state_009.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_009.npz",
+   "size": 8000574,
+   "sha256": "a5ef1aa2a5c4b962418b5158a2834afd57186c6053481804a3ec857571d746ac"
+  },
+  {
+   "file": "S_grid17_state_010.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_010.npz",
+   "size": 7822142,
+   "sha256": "61d1c45a803c0f68233430d0be82465112d3c027447c92f3c394036353c948b6"
+  },
+  {
+   "file": "S_grid17_state_011.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_011.npz",
+   "size": 7609302,
+   "sha256": "8b73b71b7692b0ba2da6c2f46618a0a8468591d0096cb01752e146d2653bb878"
+  },
+  {
+   "file": "S_grid17_state_012.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_012.npz",
+   "size": 7303098,
+   "sha256": "120aa417b44a402fbdeb6e73dcc5b59a8e5dcf3d2cf1c39bc86b9f874cfeb1df"
+  },
+  {
+   "file": "S_grid17_state_013.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_013.npz",
+   "size": 6992882,
+   "sha256": "bc6b01a3044f76d4426c624c8658fc622f84d5a64109235dd0e19ced978d06ba"
+  },
+  {
+   "file": "S_grid17_state_014.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_014.npz",
+   "size": 6653630,
+   "sha256": "1ba82ea1538c0b30867567f73ff41d4a55e25f5540b1d3277d6f60a2a46ca047"
+  },
+  {
+   "file": "S_grid17_state_015.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_015.npz",
+   "size": 6421750,
+   "sha256": "5d451f10018f8f4fd6b8117d35b9bbd2f2577f2c428fc04586ddf4f9fe08bac7"
+  },
+  {
+   "file": "S_grid17_state_016.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_016.npz",
+   "size": 6402030,
+   "sha256": "0cceeb89c490db062d624a46257ca99e5ac23861afb52fe200eeb3f7be262f16"
+  },
+  {
+   "file": "S_grid17_state_017.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_017.npz",
+   "size": 6583658,
+   "sha256": "abc793eab9d8a365a801463338292a14dcb8f61a4c4370f6615d7bd8fcbfd647"
+  },
+  {
+   "file": "S_grid17_state_018.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_018.npz",
+   "size": 7980990,
+   "sha256": "ef31f85ac1ea821bbeb31e78f7e406522fcfdfd896d51e47b7dddb81c236441a"
+  },
+  {
+   "file": "S_grid17_state_019.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_019.npz",
+   "size": 7789570,
+   "sha256": "c820d2f2d414cd44b11d68535564ae3945c6c8a81c5590acc079bf381c8439c9"
+  },
+  {
+   "file": "S_grid17_state_020.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_020.npz",
+   "size": 7575302,
+   "sha256": "94f28788a6f9998b056243491aae41ab181459bd72e009ee99a3fa410c168140"
+  },
+  {
+   "file": "S_grid17_state_021.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_021.npz",
+   "size": 7301670,
+   "sha256": "67774a6df0c66af98d570c38653a46c4bd0f436a4853745ae1b372d04d788b17"
+  },
+  {
+   "file": "S_grid17_state_022.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_022.npz",
+   "size": 6970646,
+   "sha256": "99d940267d2082bd20d5fb835d08891aaea12b32f868ed30b15ba95bde673dba"
+  },
+  {
+   "file": "S_grid17_state_023.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_023.npz",
+   "size": 6706126,
+   "sha256": "6c77b80f59151fe9b749e2d63af207737ab825c3dd687e81fdba00ec019aec9a"
+  },
+  {
+   "file": "S_grid17_state_024.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_024.npz",
+   "size": 6554078,
+   "sha256": "09e27e52f64714d1505039ee6e7ac8a6c269d6d818e33913b0fd3447622ce4cc"
+  },
+  {
+   "file": "S_grid17_state_025.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_025.npz",
+   "size": 6612898,
+   "sha256": "44169bbbadb34f8555c6ea50830e4778b5109305b4db57ac10ed0d593fdaf54b"
+  },
+  {
+   "file": "S_grid17_state_026.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_026.npz",
+   "size": 6785822,
+   "sha256": "2429a6375c00aae48ac354f52fb3ee2b604b230d547c4b5e0fbdcdb402ac00e1"
+  },
+  {
+   "file": "S_grid17_state_027.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_027.npz",
+   "size": 7975890,
+   "sha256": "ccb7a9586b009011d020334de47bcd113ed4fc6ea2f345de654a3b228ae9b32d"
+  },
+  {
+   "file": "S_grid17_state_028.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_028.npz",
+   "size": 7761486,
+   "sha256": "9748cb90e9b856e78d71b00793ae750fcbc5da975765351c5779f618fbde6046"
+  },
+  {
+   "file": "S_grid17_state_029.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_029.npz",
+   "size": 7539194,
+   "sha256": "2ed2b5262f443d43f7266525cc4877052e58ba82c6af23f45c589752003467c6"
+  },
+  {
+   "file": "S_grid17_state_030.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_030.npz",
+   "size": 7311122,
+   "sha256": "5ca3bc67302c5883ed87abb07c1847d31c337e24b7aede5ecc71987c1b4dd9e0"
+  },
+  {
+   "file": "S_grid17_state_031.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_031.npz",
+   "size": 6997030,
+   "sha256": "cfe62d21d1620f3d4bc256ed7a39ac4645fc775678904706943c8b39ecbf9fc0"
+  },
+  {
+   "file": "S_grid17_state_032.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_032.npz",
+   "size": 6749238,
+   "sha256": "13083aedd613ca5141a43b9afd71f3dc500ad1bcd3845d3234725cf3bdf8ec25"
+  },
+  {
+   "file": "S_grid17_state_033.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_033.npz",
+   "size": 6608274,
+   "sha256": "8e3e83b89509c1ad113445b1c62415e3b1c44e292fcd474f6727f32ac175b202"
+  },
+  {
+   "file": "S_grid17_state_034.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_034.npz",
+   "size": 6707418,
+   "sha256": "9cf125d9e0e2b4defb82354d27b1d7cb8f13b4567ed64756a3697962b3acd593"
+  },
+  {
+   "file": "S_grid17_state_035.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_035.npz",
+   "size": 6926038,
+   "sha256": "78def7f2dec76ff373b910fecf9dc3b861f8715a023f2ecf3bbee285d10fbe7c"
+  },
+  {
+   "file": "S_grid17_state_036.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_036.npz",
+   "size": 7966370,
+   "sha256": "93dc7d45ae178860c41081a59d80d142aa515117ad1c0981e50a55c75d067447"
+  },
+  {
+   "file": "S_grid17_state_037.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_037.npz",
+   "size": 7775902,
+   "sha256": "8af3dc6c98c43a31dbd21c5b853178a6acbefcb2da375894bacd1d98b1e38c62"
+  },
+  {
+   "file": "S_grid17_state_038.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_038.npz",
+   "size": 7528994,
+   "sha256": "8231a408e6dd95d3ad9b9d0128ac7105cd9796200c3ba4df539f82104b2071c3"
+  },
+  {
+   "file": "S_grid17_state_039.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_039.npz",
+   "size": 7283786,
+   "sha256": "6c41770136884d16e9e6189f06dcc202a4a88af59ed5ddf60ce10c5797b0f49e"
+  },
+  {
+   "file": "S_grid17_state_040.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_040.npz",
+   "size": 7042318,
+   "sha256": "fc6d709c3f82d09f4f46ae04153c977da85ed4a32abd7e43342603956b81a7ac"
+  },
+  {
+   "file": "S_grid17_state_041.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_041.npz",
+   "size": 6809758,
+   "sha256": "95dcf1adc00d93dbe9e173ab671a1a8784991014463a5865479e057d4eebb431"
+  },
+  {
+   "file": "S_grid17_state_042.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_042.npz",
+   "size": 6730538,
+   "sha256": "57656f87be338dc8aa70359206195a15255b25ccbae0ed2f993af8bb4cb37aed"
+  },
+  {
+   "file": "S_grid17_state_043.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_043.npz",
+   "size": 6864702,
+   "sha256": "8859ba2152466d943c817cabeea03c4004c620146c7f00e6968697d16c20b13d"
+  },
+  {
+   "file": "S_grid17_state_044.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_044.npz",
+   "size": 7058094,
+   "sha256": "77c4ebfcd6eee24ee3bfee96c2533850e49cadedf77e4f9671ab71e6cdc1f0b1"
+  },
+  {
+   "file": "S_grid17_state_045.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_045.npz",
+   "size": 7956850,
+   "sha256": "af7ccde68ea5f7cc7cb0465aaceaa23821fb771af0f63d1124a53a5ba246a773"
+  },
+  {
+   "file": "S_grid17_state_046.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_046.npz",
+   "size": 7786578,
+   "sha256": "4b0bc3837eabba453a7c09e2415400ef33f2f0c1b90f173c5040dbb5785cfb1c"
+  },
+  {
+   "file": "S_grid17_state_047.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_047.npz",
+   "size": 7525186,
+   "sha256": "a7675517cb563e538e3c40d60970c02c512b57524364448512f68fc87f95e94b"
+  },
+  {
+   "file": "S_grid17_state_048.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_048.npz",
+   "size": 7279366,
+   "sha256": "f9d723cfdfe354d6c98b1b4cf285ff53e0a50074ab2805dccf75329e5d0b19ed"
+  },
+  {
+   "file": "S_grid17_state_049.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_049.npz",
+   "size": 7032050,
+   "sha256": "ac5e41ea7cddb324021ba59d574b1d5ca22005c1f3884a649f183762bacd6006"
+  },
+  {
+   "file": "S_grid17_state_050.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_050.npz",
+   "size": 6853754,
+   "sha256": "ebca22913705303b8a3dbeff6b68748ec7fe79a0aa5f47a4c5cf3cf9da42dfec"
+  },
+  {
+   "file": "S_grid17_state_051.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_051.npz",
+   "size": 6795206,
+   "sha256": "e21ff80b47f45d5fd1386e8a197fca24bf00ccd2c0325985ff88bfbb9009ddb3"
+  },
+  {
+   "file": "S_grid17_state_052.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_052.npz",
+   "size": 6916926,
+   "sha256": "d516d89a42e998f6df875e05221473a2153093f3263af898fe20acdafdb24882"
+  },
+  {
+   "file": "S_grid17_state_053.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_053.npz",
+   "size": 7067410,
+   "sha256": "5d41d676a8bc0c8d033e0902f50df61f82fc2c3452b3594a077f0d39af5cb7e2"
+  },
+  {
+   "file": "S_grid17_state_054.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_054.npz",
+   "size": 7943726,
+   "sha256": "04e8dcc4e2dede1a5edc45455f22b93736ba4a8daa6cb0307eac308fb6770e31"
+  },
+  {
+   "file": "S_grid17_state_055.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_055.npz",
+   "size": 7781070,
+   "sha256": "9329f0a66abdb8dcb456cd4a74f8c326bc309ac39863cc517c838c0157135300"
+  },
+  {
+   "file": "S_grid17_state_056.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_056.npz",
+   "size": 7551434,
+   "sha256": "5b3847ede9b43129a2e2c90471a590807cbcdd7e6a06dd9ff7ec522261ecf276"
+  },
+  {
+   "file": "S_grid17_state_057.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_057.npz",
+   "size": 7273246,
+   "sha256": "bd81793a5b6ff908638d6a0c94c0e45b92ae80b90694ba30531f2a83eec61b08"
+  },
+  {
+   "file": "S_grid17_state_058.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_058.npz",
+   "size": 7040618,
+   "sha256": "11f5f3fa08fbc7b3a6bb770bb561c3b1c0c6377f4cfa7eae2131599519c6ff8f"
+  },
+  {
+   "file": "S_grid17_state_059.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_059.npz",
+   "size": 6857766,
+   "sha256": "caf4084ebdb3783aa562cbfdd6c8ef3f622c817824d010e30807ae507e03a7a1"
+  },
+  {
+   "file": "S_grid17_state_060.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_060.npz",
+   "size": 6801190,
+   "sha256": "3a6faf558f3f1d25f04701fb808403d64bd0936d816cd89573efabf5747d02a9"
+  },
+  {
+   "file": "S_grid17_state_061.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_061.npz",
+   "size": 6944466,
+   "sha256": "f9a55e09479932b6725e0792f112daf4a3ad926b90141c4d8aa56fe5ee01b510"
+  },
+  {
+   "file": "S_grid17_state_062.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_062.npz",
+   "size": 7111338,
+   "sha256": "b89944c4a63b9fec28ef4b1446e1c6f98b932aa72a175afd3ac798a7470d6fa3"
+  },
+  {
+   "file": "S_grid17_state_063.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_063.npz",
+   "size": 7940462,
+   "sha256": "fb737dc83c12b2220a5d1f08e910f318d987ce5d8e8ddf208bc4f559d1689107"
+  },
+  {
+   "file": "S_grid17_state_064.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_064.npz",
+   "size": 7781886,
+   "sha256": "a9fe9c021fcca521f51857314dca0b9b51792b89fb18c0af87d4f29186a19f56"
+  },
+  {
+   "file": "S_grid17_state_065.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_065.npz",
+   "size": 7569998,
+   "sha256": "03f72bbba29d6620c8c878cd75ad4ec14b47f6e7d205f996ccb5271b8f307b57"
+  },
+  {
+   "file": "S_grid17_state_066.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_066.npz",
+   "size": 7282766,
+   "sha256": "85e1af804708a87e0c3045c32191db00a149b3e80f4e52a8cc4def88218c7a6f"
+  },
+  {
+   "file": "S_grid17_state_067.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_067.npz",
+   "size": 7042454,
+   "sha256": "f403a4516ea8469564075b88cef8c69cdf6a5d0483bd066de70407a27933e6a1"
+  },
+  {
+   "file": "S_grid17_state_068.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_068.npz",
+   "size": 6861914,
+   "sha256": "2786f19ca257bfe60b2e9881f29453cb4c0e9a80622eb0379796c47f5c26d342"
+  },
+  {
+   "file": "S_grid17_state_069.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_069.npz",
+   "size": 6814926,
+   "sha256": "1217e48a24d6fcf25e8dfc940f42d3e4edfb699507b9c073eefae8c43ec24465"
+  },
+  {
+   "file": "S_grid17_state_070.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_070.npz",
+   "size": 6963234,
+   "sha256": "a6ba1415298e0e88cdc5390e4b06e77d2f66ec233037b8996d003b80bbba3380"
+  },
+  {
+   "file": "S_grid17_state_071.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_071.npz",
+   "size": 7128610,
+   "sha256": "55c933baa72ea57b39dc301c8bf9dac4370443bc890c97c9f76cf04478b83ef2"
+  },
+  {
+   "file": "S_grid17_state_072.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_072.npz",
+   "size": 7943794,
+   "sha256": "c1028997a7fdd28716bfa7e31012a7226522696ecd14ab1c1085215e83c8f092"
+  },
+  {
+   "file": "S_grid17_state_073.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_073.npz",
+   "size": 7773590,
+   "sha256": "9ce97dc348d0a95aca0f4da9366d1fe77ad1ebac25f43c138c7192bd9be053d3"
+  },
+  {
+   "file": "S_grid17_state_074.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_074.npz",
+   "size": 7571494,
+   "sha256": "4d7b3b4acebb0925c21742f74f19d803143da116c48fde319f6e2ed13cdd9fc3"
+  },
+  {
+   "file": "S_grid17_state_075.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_075.npz",
+   "size": 7301126,
+   "sha256": "e08bac59a144b8b5a3412dd827a6034c60602282de4158bc47c57f42e3377e9c"
+  },
+  {
+   "file": "S_grid17_state_076.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_076.npz",
+   "size": 7040482,
+   "sha256": "2f77edb23537876e221dd096da9d9fd046a44ce25d76f0179e0df15ea6dcb48d"
+  },
+  {
+   "file": "S_grid17_state_077.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_077.npz",
+   "size": 6870550,
+   "sha256": "7046d5db035a6c4aa49a8cd7b3d9f1ddb023486cd7e605566a5dea02c58ee4c1"
+  },
+  {
+   "file": "S_grid17_state_078.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_078.npz",
+   "size": 6834306,
+   "sha256": "ba0a6c9f4e556d241f1483d469ec4106b6a465332651f1b81c952c83801aaf8b"
+  },
+  {
+   "file": "S_grid17_state_079.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_079.npz",
+   "size": 6963710,
+   "sha256": "46ecefaaec0946a57fcac1b832862896d1417c6f0bc3b61d67c6b124444c25bc"
+  },
+  {
+   "file": "S_grid17_state_080.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_080.npz",
+   "size": 7150506,
+   "sha256": "8801c42ec372bc4f65ba927b1cf3407b1bdc59ff12e1fe88e6902e69e2c68ee9"
+  },
+  {
+   "file": "S_grid17_state_081.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_081.npz",
+   "size": 7970178,
+   "sha256": "6858204c00511984d82c89f84b16ba536443a10f5192863e9011dd63b334156c"
+  },
+  {
+   "file": "S_grid17_state_082.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_082.npz",
+   "size": 7769306,
+   "sha256": "b3b17ee4260fd2f13ed030863a9cbc640ddf0d09974571730a4296b6cb9df44c"
+  },
+  {
+   "file": "S_grid17_state_083.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_083.npz",
+   "size": 7474594,
+   "sha256": "123de008511bd55af3f1b3ea3eb9826e56419d816f795474dc2360f0905c0d40"
+  },
+  {
+   "file": "S_grid17_state_084.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_084.npz",
+   "size": 7171790,
+   "sha256": "5b0174480049d5c752c1abe0ada6e1ef30f7019b71ca23fa58a805ab2d7530de"
+  },
+  {
+   "file": "S_grid17_state_085.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_085.npz",
+   "size": 6752094,
+   "sha256": "1c6157c1ba5f2a594a3d699fc8e2c174f60befc48364683d8338e63d56ccecf4"
+  },
+  {
+   "file": "S_grid17_state_086.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_086.npz",
+   "size": 6365650,
+   "sha256": "cfdf20361b9b5388c1f67e7e5896e118cf8bb83c594236c7677144689082583b"
+  },
+  {
+   "file": "S_grid17_state_087.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_087.npz",
+   "size": 6164166,
+   "sha256": "1aa8eedbf37bc3aafdc77a1d9205a8e508010829540c811619d27d5abebaef06"
+  },
+  {
+   "file": "S_grid17_state_088.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_088.npz",
+   "size": 6169742,
+   "sha256": "55c63b33bb31e28bdc78df28e58a30f7133d386947c8aacbe3319689c6caf10f"
+  },
+  {
+   "file": "S_grid17_state_089.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_089.npz",
+   "size": 8031106,
+   "sha256": "c2f2086e156b106c8a0c6907ebc0b321ca6b11defa0d844aab85c40c1c047a10"
+  },
+  {
+   "file": "S_grid17_state_090.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_090.npz",
+   "size": 7938354,
+   "sha256": "9ad43653ef6e0668e7beff910be396ee69b5062b3bf22db54ea889623a9a64c0"
+  },
+  {
+   "file": "S_grid17_state_091.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_091.npz",
+   "size": 7834382,
+   "sha256": "5004ec24f153d6757c51efa6f05af4831e48f969a1855801a6c3b3fbc124072b"
+  },
+  {
+   "file": "S_grid17_state_092.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_092.npz",
+   "size": 7754550,
+   "sha256": "96c44123551407102dff2686b3a2af59e5347da55d49cdcd1c156aa25a59cda1"
+  },
+  {
+   "file": "S_grid17_state_093.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_093.npz",
+   "size": 7613790,
+   "sha256": "d21f395eea4c57c4089536e3274bd22f6574bfeba85aeebdb4f0a2e27b9628b9"
+  },
+  {
+   "file": "S_grid17_state_094.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_094.npz",
+   "size": 7466706,
+   "sha256": "3f87f9f38cbc57350247b9359b1f99620609036f8e257f48ba2a09f66d6dc08b"
+  },
+  {
+   "file": "S_grid17_state_095.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_095.npz",
+   "size": 7311530,
+   "sha256": "bf02924c50a16fd3cf65157d761bf5ee75a50cf6dc1c01f0be1f6a351750ad01"
+  },
+  {
+   "file": "S_grid17_state_096.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_096.npz",
+   "size": 7167030,
+   "sha256": "6362d018590ccb3836255cfbe13f0d2fd5c5f2450049e24d339cd44c7ea8f744"
+  },
+  {
+   "file": "S_grid17_state_097.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_097.npz",
+   "size": 6989142,
+   "sha256": "486f32c7917b9e68d02be05688755f0d390dabaed2429613ce658f505fc6ecde"
+  },
+  {
+   "file": "S_grid17_state_098.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_098.npz",
+   "size": 6794322,
+   "sha256": "27f1c7c873ee02b0ff54f22c4cb92cdd2035648a57dc962a804b2e940aaf86d7"
+  },
+  {
+   "file": "S_grid17_state_099.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_099.npz",
+   "size": 6593926,
+   "sha256": "0166d32ba201f541d3183af6fea8d7b2f06380817d24173466aa5d2c61aa1552"
+  },
+  {
+   "file": "S_grid17_state_100.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_100.npz",
+   "size": 6441130,
+   "sha256": "a17d9fdf859f46cdaf85edb8567ddef5656e991138316710c4bf0ace6ec01325"
+  },
+  {
+   "file": "S_grid17_state_101.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_101.npz",
+   "size": 6327434,
+   "sha256": "f172756ba69fc2101d9026a2cf4f63e3703725aabd9bb2729aa9fb735ac61560"
+  },
+  {
+   "file": "S_grid17_state_102.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_102.npz",
+   "size": 6270926,
+   "sha256": "0d65e00d35ddd3487a89117fb2a9a126fe7e8dac96dc692600a802d8534d29df"
+  },
+  {
+   "file": "S_grid17_state_103.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_103.npz",
+   "size": 6273646,
+   "sha256": "6a45059d18119850a894a958925c191abb2f081f91c634a09b3fa699c7cbc68c"
+  },
+  {
+   "file": "S_grid17_state_104.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_104.npz",
+   "size": 6335458,
+   "sha256": "0171dc53102b83bbcb3bc07335e2e5afa6af8e045c8b4b6901d50b0c7dc3fcc2"
+  },
+  {
+   "file": "S_grid17_state_105.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_105.npz",
+   "size": 6430862,
+   "sha256": "48b879f12177dc988bfad48c40faff59a8ab4602dc70bb39f4b09983ad35116c"
+  },
+  {
+   "file": "S_grid17_state_106.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_106.npz",
+   "size": 7917750,
+   "sha256": "94429b4827f3da30671df57bd69b06dac01db9927bb82bf91da2f6bf8253755e"
+  },
+  {
+   "file": "S_grid17_state_107.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_107.npz",
+   "size": 7728098,
+   "sha256": "01799af5e3794cafe81922000ea622b4cc2474ae9d826df31e2d27cc17a77210"
+  },
+  {
+   "file": "S_grid17_state_108.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_108.npz",
+   "size": 7457050,
+   "sha256": "8b2965d11b8839bf2200128521123469db4d67a3a55ab0433acc62d0e0ca8fd1"
+  },
+  {
+   "file": "S_grid17_state_109.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_109.npz",
+   "size": 7134866,
+   "sha256": "dde42eb94729de612759d22fc2a277f040b72dee3950e63bb6ae04128a8119ee"
+  },
+  {
+   "file": "S_grid17_state_110.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_110.npz",
+   "size": 6823494,
+   "sha256": "77fe08c891945455afaa04c962dedb9f3d0d087694f040161b5df46d415a82c4"
+  },
+  {
+   "file": "S_grid17_state_111.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_111.npz",
+   "size": 6516474,
+   "sha256": "30cc1d4ea38cfef2f20e36deec047a92c994226e77798b726434ecbcc97b7703"
+  },
+  {
+   "file": "S_grid17_state_112.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_112.npz",
+   "size": 6377754,
+   "sha256": "71e5a6adf9cdbd6acafccb2cf680db0c900414c0194854cf251684656c61cf13"
+  },
+  {
+   "file": "S_grid17_state_113.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_113.npz",
+   "size": 6476694,
+   "sha256": "d16d901be4dc8234635ea62c839af90582e4653d9eac1150be2798409c9f7d7a"
+  },
+  {
+   "file": "S_grid17_state_114.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_114.npz",
+   "size": 7991530,
+   "sha256": "2f7284c9dc8f50a98b67f71c92d1ac1172be07dd8b7a0282c12e568edfb6df13"
+  },
+  {
+   "file": "S_grid17_state_115.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_115.npz",
+   "size": 7898166,
+   "sha256": "72330abeddc57c69fcc7563b82b9919ef3d70a3100eda8f21490ea1c90762261"
+  },
+  {
+   "file": "S_grid17_state_116.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_116.npz",
+   "size": 7804870,
+   "sha256": "0f79cb0093b48fdcd54fb55d017cd0dccbbb79bfdbb3c34078a329ee6b69867c"
+  },
+  {
+   "file": "S_grid17_state_117.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_117.npz",
+   "size": 7701374,
+   "sha256": "1d38c30cc9551f43405fab34ff4d35d6268adbade94deaa212cc45c4488c7d4e"
+  },
+  {
+   "file": "S_grid17_state_118.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_118.npz",
+   "size": 7600530,
+   "sha256": "7b44f2bd889345f0d7b3628cf025a217d7da26b78cd738e3d692cf711f1c8269"
+  },
+  {
+   "file": "S_grid17_state_119.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_119.npz",
+   "size": 7452902,
+   "sha256": "e823c55004f973e5c8ce9a7092e88a03ec1d3a98e3270ec879a576c193804718"
+  },
+  {
+   "file": "S_grid17_state_120.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_120.npz",
+   "size": 7299290,
+   "sha256": "c5b721bc64ea9da11df5e1c1c8d3256c8d3998ad9faa1153165d7bd2910f7c20"
+  },
+  {
+   "file": "S_grid17_state_121.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_121.npz",
+   "size": 7128270,
+   "sha256": "8f9b78de15870c01ff3bb99a5557b1ff80dad0fe8bb89b040dfa612f2c7d6b64"
+  },
+  {
+   "file": "S_grid17_state_122.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_122.npz",
+   "size": 6975678,
+   "sha256": "6ed221a8c81f73d50a5b3ab2f651fefe9e46c78a242c093dbbaf9f712bbe780d"
+  },
+  {
+   "file": "S_grid17_state_123.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_123.npz",
+   "size": 6842602,
+   "sha256": "cdfd20265cb14330ba1a341f02501a5838f38f8d09e7ddf59c3369c5efc19773"
+  },
+  {
+   "file": "S_grid17_state_124.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_124.npz",
+   "size": 6693682,
+   "sha256": "b9f7577ecfa119120fb4342db86a4c4f3054c2e8e6e956714781bef0bf31283b"
+  },
+  {
+   "file": "S_grid17_state_125.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_125.npz",
+   "size": 6585494,
+   "sha256": "a0c8d4b1d0443fe164e2431cbdc407db5a449601621ba67055d66b136386e5b5"
+  },
+  {
+   "file": "S_grid17_state_126.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_126.npz",
+   "size": 6502806,
+   "sha256": "88a31c660dff922fa1a1426e1e626c7ae882b4ef70f355b15badca8f92e3d65d"
+  },
+  {
+   "file": "S_grid17_state_127.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_127.npz",
+   "size": 6472274,
+   "sha256": "2dc5d76c6624e55dedf101ca278d403959d7dd0e4da2c366bd9059daf9a99d70"
+  },
+  {
+   "file": "S_grid17_state_128.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_128.npz",
+   "size": 6511578,
+   "sha256": "4dc1739ad095db44eea3b0c5b0d1ee563efe69ce5d9b71b61db14d910dd3dbad"
+  },
+  {
+   "file": "S_grid17_state_129.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_129.npz",
+   "size": 6595354,
+   "sha256": "0f5d75fb7d42edc28147e17cfe11da02559f7f9cf14ea097367ad3c72c4a033b"
+  },
+  {
+   "file": "S_grid17_state_130.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_130.npz",
+   "size": 6702930,
+   "sha256": "f0156af42615a1c1be5b0553a9a54aac46c5f8237f742e83aded3d15a5c57a36"
+  },
+  {
+   "file": "S_grid17_state_131.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_131.npz",
+   "size": 7876406,
+   "sha256": "404b3aa71d6b2ce7cf510bb58440f7dd7ea49eb41b9be26a61e7b08392767710"
+  },
+  {
+   "file": "S_grid17_state_132.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_132.npz",
+   "size": 7677642,
+   "sha256": "a6c5778309dacb6e870fd6e53a62758266795d1f4c4beea970c0a104177d7de2"
+  },
+  {
+   "file": "S_grid17_state_133.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_133.npz",
+   "size": 7455826,
+   "sha256": "3e26e18d7e694b5203492864a2ce4db81e9ad302244b1b63d9a8c37e0706c992"
+  },
+  {
+   "file": "S_grid17_state_134.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_134.npz",
+   "size": 7141870,
+   "sha256": "9a406047e472e3db7f7e51725187f70c7bade7464c225357f07aadaeadeed572"
+  },
+  {
+   "file": "S_grid17_state_135.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_135.npz",
+   "size": 6826418,
+   "sha256": "c5f0d5979f92e9bea8a7300b494c80d8828567ae3021f45959cbc52e1569dacc"
+  },
+  {
+   "file": "S_grid17_state_136.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_136.npz",
+   "size": 6612898,
+   "sha256": "c17e5621c0569f843ca7586dacb0f429fdee656cf395427562dd5d4770e9af5b"
+  },
+  {
+   "file": "S_grid17_state_137.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_137.npz",
+   "size": 6561694,
+   "sha256": "920d1d54258ace8ef00d7b66f17d2b3572251dbf78897d61219239f907374a57"
+  },
+  {
+   "file": "S_grid17_state_138.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_138.npz",
+   "size": 6693342,
+   "sha256": "de1344ae5df6f62df0e86980c18ec5c606aea1b6361ae542a7c2eaca59bf539c"
+  },
+  {
+   "file": "S_grid17_state_139.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_139.npz",
+   "size": 7980786,
+   "sha256": "ec2d98d86ada3ebdbfc6ef047bba82e823d4c6ae4dd1cc05e2c6970a90647371"
+  },
+  {
+   "file": "S_grid17_state_140.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_140.npz",
+   "size": 7877902,
+   "sha256": "dc804d0162a3625ed9eebc76e2f94a2ebb3c2bb6cf9b6775104db49349881ada"
+  },
+  {
+   "file": "S_grid17_state_141.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_141.npz",
+   "size": 7776786,
+   "sha256": "53f78800433ac2da6dfc14d4b8bf665fc76d4ea3f889754b86e5e653bc2faf3c"
+  },
+  {
+   "file": "S_grid17_state_142.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_142.npz",
+   "size": 7671386,
+   "sha256": "a8ff278ffcdd4b4c6cee3976d63a338675bb71644b8b43d721fb558ed12110fd"
+  },
+  {
+   "file": "S_grid17_state_143.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_143.npz",
+   "size": 7550822,
+   "sha256": "a7a40b50c0dc90e464ee80ea31f5ba7847d65e99949c64ee8449db802060ae8d"
+  },
+  {
+   "file": "S_grid17_state_144.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_144.npz",
+   "size": 7446646,
+   "sha256": "14ea8e4c49eb569031ec35bcab1def54795961006d6f3133030d5b177671afbe"
+  },
+  {
+   "file": "S_grid17_state_145.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_145.npz",
+   "size": 7313094,
+   "sha256": "f82fbecc3006d7b72f43e24f4dac5d2675894d9d8a1c6af86ba958ae5f42873e"
+  },
+  {
+   "file": "S_grid17_state_146.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_146.npz",
+   "size": 7144454,
+   "sha256": "45e6d85e3ae45ee37bf0d14201467039c5e9ab374e2723d13245fd1a7055e40b"
+  },
+  {
+   "file": "S_grid17_state_147.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_147.npz",
+   "size": 6988190,
+   "sha256": "4f00696c014fe45e00d4da9d39d3746ed812b76d6dc5fb7b9833ef2d1d3a5f12"
+  },
+  {
+   "file": "S_grid17_state_148.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_148.npz",
+   "size": 6842262,
+   "sha256": "0600e56d2a8ae2770c79b5ecf2ef39a0dc2d13f7e15f14299a70a30d875f2fe5"
+  },
+  {
+   "file": "S_grid17_state_149.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_149.npz",
+   "size": 6705310,
+   "sha256": "e51609e9e3c3d270f7dc3889832e6c3b9b8a653b699aa3be01e97e45b3633130"
+  },
+  {
+   "file": "S_grid17_state_150.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_150.npz",
+   "size": 6628946,
+   "sha256": "63013e5bcb00ac7837cc5a75757c420a7b1d130513a46649a33cacfe41ab4232"
+  },
+  {
+   "file": "S_grid17_state_151.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_151.npz",
+   "size": 6572234,
+   "sha256": "46afa9275671af6d137edb4c3cdbd78a301dd7362db18fc5339d5a0e04769b2b"
+  },
+  {
+   "file": "S_grid17_state_152.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_152.npz",
+   "size": 6593178,
+   "sha256": "8c1adb89f27e4997cec8ea89877599aa76c2da3beb77ce571dd3e32fe0313d0d"
+  },
+  {
+   "file": "S_grid17_state_153.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_153.npz",
+   "size": 6654854,
+   "sha256": "c7552e8fb61fd13c3027f88aea9db92ad4b553a4ef1733b5c3c92c031c0aaa48"
+  },
+  {
+   "file": "S_grid17_state_154.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_154.npz",
+   "size": 6726662,
+   "sha256": "9caf106601e5ea3426d042ba899b4fc59b7aabaa3d495a529b270130fe44be0b"
+  },
+  {
+   "file": "S_grid17_state_155.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_155.npz",
+   "size": 6825670,
+   "sha256": "3ef70d4f04f13fd66298954ce74453eba5d294d27e9beb731bcdd774209d88e1"
+  },
+  {
+   "file": "S_grid17_state_156.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_156.npz",
+   "size": 7883954,
+   "sha256": "ccc56253c7276e055be61fc2a79fde985e84020df7f7744a9c6533fc880eb476"
+  },
+  {
+   "file": "S_grid17_state_157.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_157.npz",
+   "size": 7659146,
+   "sha256": "1179664ee293bef5ee7d63134a973348d0602834ab5371c4c4af4715d5c8f080"
+  },
+  {
+   "file": "S_grid17_state_158.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_158.npz",
+   "size": 7422506,
+   "sha256": "b523ba7defa09f6dbb2b9f24309fcd1403cfed3440cc0bad709f2f61cd95c8ff"
+  },
+  {
+   "file": "S_grid17_state_159.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_159.npz",
+   "size": 7160298,
+   "sha256": "dcc4220b17a590972672ee2b18474d4b2f0c974fb15176c20e1c777357ec6454"
+  },
+  {
+   "file": "S_grid17_state_160.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_160.npz",
+   "size": 6884490,
+   "sha256": "af3a509a13ad787ca6296c3c3d24d71d082d601b7401442f5b646eb175cc26d7"
+  },
+  {
+   "file": "S_grid17_state_161.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_161.npz",
+   "size": 6652338,
+   "sha256": "8418968f8085c6d0e71732c123bf478ace7c56511678713863ae689b59234353"
+  },
+  {
+   "file": "S_grid17_state_162.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_162.npz",
+   "size": 6626158,
+   "sha256": "1d1619cfb54f60eddd4c8464291d2b067bcfb03d7ccdb0b51e4c0cf92eb57643"
+  },
+  {
+   "file": "S_grid17_state_163.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_163.npz",
+   "size": 6813430,
+   "sha256": "2fd47ba2b9842fce566e32557bf8da3be7bc0202a785f1505c22d62df23d7a24"
+  },
+  {
+   "file": "S_grid17_state_164.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_164.npz",
+   "size": 7964738,
+   "sha256": "baf1c7e7959ffa32c0f36c1ca6979850ea9c85e3836c3584cf3dcfba25eb6f57"
+  },
+  {
+   "file": "S_grid17_state_165.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_165.npz",
+   "size": 7887898,
+   "sha256": "1a20284d15acc27cf6acff98eed4e036c368d55da4e745071dc39a315d1e6169"
+  },
+  {
+   "file": "S_grid17_state_166.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_166.npz",
+   "size": 7768966,
+   "sha256": "16a9ed591f6c2590b8e06d61be1b5acd8791ab3572855cbe3b7565a4b79fda0b"
+  },
+  {
+   "file": "S_grid17_state_167.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_167.npz",
+   "size": 7647586,
+   "sha256": "de6e6d916106d896ebedc9ae0933d88ace8fa47879e3c64c3f052ad9ceddbea6"
+  },
+  {
+   "file": "S_grid17_state_168.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_168.npz",
+   "size": 7536746,
+   "sha256": "4b2e5fe45b0592bac4802bac4c78cbefc29fd5fb45796b063e4ec2f7434b1611"
+  },
+  {
+   "file": "S_grid17_state_169.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_169.npz",
+   "size": 7409586,
+   "sha256": "c313106e5e456abd1104ab3509b416e530708c80289889827f77f7ac29c5b87c"
+  },
+  {
+   "file": "S_grid17_state_170.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_170.npz",
+   "size": 7295890,
+   "sha256": "3429d8621786706c5f2539db9b707aef92ce3145540f8db45fdc5b11dce2a973"
+  },
+  {
+   "file": "S_grid17_state_171.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_171.npz",
+   "size": 7167574,
+   "sha256": "bd0c0bd12000c871b6ec6357d5a0824bc97be7cb1484a172f0ce7669f650fe97"
+  },
+  {
+   "file": "S_grid17_state_172.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_172.npz",
+   "size": 7023210,
+   "sha256": "8b85070926e020e12521e3fa69e007f44eec5e656b8b32a54a2fdff4eb442351"
+  },
+  {
+   "file": "S_grid17_state_173.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_173.npz",
+   "size": 6894758,
+   "sha256": "b5e7b0bbc017ac54de65304ddc48e7900b4c439bfe8ed5e1471b91d827b19d2e"
+  },
+  {
+   "file": "S_grid17_state_174.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_174.npz",
+   "size": 6796362,
+   "sha256": "0ed0b092f431f7b60f54852e5d0458600c13b4af692385b572a6c3df621a269e"
+  },
+  {
+   "file": "S_grid17_state_175.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_175.npz",
+   "size": 6710138,
+   "sha256": "ca78b593267e0bba326e404a2cd2301f092c37e1e22c0edcc61de71d0649e53b"
+  },
+  {
+   "file": "S_grid17_state_176.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_176.npz",
+   "size": 6675186,
+   "sha256": "41269e45abb8ad266cf95ebf83a8ca47eb45a7f1d753a415ab1a5c77623c5c05"
+  },
+  {
+   "file": "S_grid17_state_177.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_177.npz",
+   "size": 6698510,
+   "sha256": "e0113a9d81a64d010465969239c08eccde8966121fffd9dcc77a4d34c89970c3"
+  },
+  {
+   "file": "S_grid17_state_178.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_178.npz",
+   "size": 6791806,
+   "sha256": "cee8a99ac34e16365b45cfd01aaa38da39d47138e8e2ac52787c847ba9337e0d"
+  },
+  {
+   "file": "S_grid17_state_179.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_179.npz",
+   "size": 6904414,
+   "sha256": "3706b237d771ba90063c59e19260a65a317a74a1f0eb7e6cca93a9c8902f4ce9"
+  },
+  {
+   "file": "S_grid17_state_180.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_180.npz",
+   "size": 7014982,
+   "sha256": "e56d475211a0b5e15bc4677b10ddd61ad58ebb0ed8f5670cea9fc0e76965cd8c"
+  },
+  {
+   "file": "S_grid17_state_181.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_181.npz",
+   "size": 7882390,
+   "sha256": "8cc0ca750ff54139ae13e4329737fc53d8edbb7f911c679072eb1d5ee58426cd"
+  },
+  {
+   "file": "S_grid17_state_182.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_182.npz",
+   "size": 7646158,
+   "sha256": "a2121c297f9c001ccffc1606354f9aba2e41d637bcd5f70baf8293118d838d48"
+  },
+  {
+   "file": "S_grid17_state_183.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_183.npz",
+   "size": 7408158,
+   "sha256": "eacec5c18cec595c29c1a0317a67b6e950f2af90d85bf34a8c059ad29c58dd8d"
+  },
+  {
+   "file": "S_grid17_state_184.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_184.npz",
+   "size": 7160298,
+   "sha256": "93dd560c30efcc51f7f4222314f6f08e0a8daf420100249c7bf8d0c3d1e16186"
+  },
+  {
+   "file": "S_grid17_state_185.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_185.npz",
+   "size": 6922910,
+   "sha256": "8c53930b81760bb97c9961ffa258ca94c1ac776d86e2c096103d3b3c4b57871e"
+  },
+  {
+   "file": "S_grid17_state_186.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_186.npz",
+   "size": 6736930,
+   "sha256": "03eb8698a6bb447ce87d5fddb1ae5b286413d904d56ee6647610ec7c7c77a73a"
+  },
+  {
+   "file": "S_grid17_state_187.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_187.npz",
+   "size": 6771542,
+   "sha256": "f63e20dd8f78bd38df862ea9d7282d1b04cbcc76b0c4ea958a2b6d8508e5b12f"
+  },
+  {
+   "file": "S_grid17_state_188.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_188.npz",
+   "size": 6962010,
+   "sha256": "32fd95cb8d813939d9110d63f2048ff2fe5236ee7102a30799ac399bbc65d24b"
+  },
+  {
+   "file": "S_grid17_state_189.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_189.npz",
+   "size": 7954470,
+   "sha256": "6a10a09c85bcaf01eb9977d6b925895f9f0b372694c26d0d43fe3446822b57ca"
+  },
+  {
+   "file": "S_grid17_state_190.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_190.npz",
+   "size": 7878310,
+   "sha256": "67549ac4e4baac160ea6571bc6a46c2e99a1b56d1c7ad5490a6a151b351b4be6"
+  },
+  {
+   "file": "S_grid17_state_191.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_191.npz",
+   "size": 7787462,
+   "sha256": "ed1741d6bc2710d0b21e7247e63865273022f30913c427e3c4bd65432c894b2c"
+  },
+  {
+   "file": "S_grid17_state_192.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_192.npz",
+   "size": 7656698,
+   "sha256": "0f48979a04c31d5221a9cafec904150e51d72773a073ada303114ab18b8b0920"
+  },
+  {
+   "file": "S_grid17_state_193.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_193.npz",
+   "size": 7521106,
+   "sha256": "c2b77757c95d701dddea5b7f2f7a520a8a15595b52bef6848ee75a7d2f5ae53d"
+  },
+  {
+   "file": "S_grid17_state_194.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_194.npz",
+   "size": 7403330,
+   "sha256": "8b183aad307fdf5df7c7cc35e4596299814e61898d259ec41a8b79deffb6661e"
+  },
+  {
+   "file": "S_grid17_state_195.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_195.npz",
+   "size": 7279570,
+   "sha256": "bfed57418bc013fda643aaff4ed3f9d29676361e680f67510344ad6878cd82d2"
+  },
+  {
+   "file": "S_grid17_state_196.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_196.npz",
+   "size": 7148058,
+   "sha256": "d35b10e0ed127b67942a755ae34a794a19e0fe98e4377b7b882b905177cbed8b"
+  },
+  {
+   "file": "S_grid17_state_197.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_197.npz",
+   "size": 7033410,
+   "sha256": "74db80e68ebe7a2ac70f89209510e69731ddde28071143512b60441c731a18d1"
+  },
+  {
+   "file": "S_grid17_state_198.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_198.npz",
+   "size": 6941950,
+   "sha256": "efd67068ede94639ac42039cedf9838e21494690c2d38a7b1582cf602ae01542"
+  },
+  {
+   "file": "S_grid17_state_199.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_199.npz",
+   "size": 6838726,
+   "sha256": "80276700c095e8056bda6b87aff781b46f5076e25e47552085d756e1e84215f6"
+  },
+  {
+   "file": "S_grid17_state_200.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_200.npz",
+   "size": 6768618,
+   "sha256": "bb3b2df342df0614bbbbf0751806deb33d475a5a6f3900b82877ff2375270e32"
+  },
+  {
+   "file": "S_grid17_state_201.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_201.npz",
+   "size": 6757262,
+   "sha256": "f6314e838c79d2f5c3056a12ff060ce6e5797f78d9e669a986bb5ccf3c7574a5"
+  },
+  {
+   "file": "S_grid17_state_202.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_202.npz",
+   "size": 6803026,
+   "sha256": "3b00889cede1682ce46c05fde67119deac3a616e1ffb7af55232682972893ea8"
+  },
+  {
+   "file": "S_grid17_state_203.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_203.npz",
+   "size": 6901626,
+   "sha256": "c6886236648bdb106ee23c3ffe9e897aa920b59f64ef62cf8380ba7bfd8ac4ed"
+  },
+  {
+   "file": "S_grid17_state_204.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_204.npz",
+   "size": 6978806,
+   "sha256": "a47e6a907f346484485b179d1de74faa7fb672738cffa86949e3d0c76945d876"
+  },
+  {
+   "file": "S_grid17_state_205.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_205.npz",
+   "size": 7050478,
+   "sha256": "d42d7cf8289d0f5f0f92f506195f19b9100dd3d609a81d37abde5762f24795e8"
+  },
+  {
+   "file": "S_grid17_state_206.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_206.npz",
+   "size": 7873482,
+   "sha256": "eea211fab88b3a979d25fe4395e8a58c53809c254994c8c8b413584bae94c320"
+  },
+  {
+   "file": "S_grid17_state_207.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_207.npz",
+   "size": 7669686,
+   "sha256": "5ac793acb6ab77aabb5c7f9b892620c91cf02fbe6ad735a4fbd31c08746e535b"
+  },
+  {
+   "file": "S_grid17_state_208.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_208.npz",
+   "size": 7395170,
+   "sha256": "e6779e9ac3544ae07153046bedaf2d274bda411fdf0e4241295b234f906d2703"
+  },
+  {
+   "file": "S_grid17_state_209.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_209.npz",
+   "size": 7153634,
+   "sha256": "0165b10489b2705fb0d8cc0af3905eb128aa151b92c1fcfab1fe00ab11d6051b"
+  },
+  {
+   "file": "S_grid17_state_210.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_210.npz",
+   "size": 6934946,
+   "sha256": "7a2c2d34b3ed6eb10ab20881c7c4284dc6104b29680d6ee0fd36dbf90d63e6f7"
+  },
+  {
+   "file": "S_grid17_state_211.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_211.npz",
+   "size": 6791738,
+   "sha256": "f1cb64a2ca5c69a372d7063b6ee53a59736eca0ccf841ff13cbf327f8ba240ec"
+  },
+  {
+   "file": "S_grid17_state_212.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_212.npz",
+   "size": 6840902,
+   "sha256": "4de219beda326e8ef9216a225a34538711ad703fd6d1467c4f50c404b8c4b5e8"
+  },
+  {
+   "file": "S_grid17_state_213.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_213.npz",
+   "size": 6984926,
+   "sha256": "8476c71a449271847a0e8ccb0cbf54296e3aaf15328066ac2c9d97a3f06a104b"
+  },
+  {
+   "file": "S_grid17_state_214.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_214.npz",
+   "size": 7948486,
+   "sha256": "6067e9c9ff69358db5c1fd4dca2f2e21900e8253896bf8cbe4799e4e93822ec3"
+  },
+  {
+   "file": "S_grid17_state_215.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_215.npz",
+   "size": 7870762,
+   "sha256": "2c1e72749136e652efb4289de34de10a305ac752d04becd325ad1be36b0bc584"
+  },
+  {
+   "file": "S_grid17_state_216.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_216.npz",
+   "size": 7783994,
+   "sha256": "4161cfeb3896e78572bf949f7ab6378f4b392b9ed8b860232c82cabd54929ff0"
+  },
+  {
+   "file": "S_grid17_state_217.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_217.npz",
+   "size": 7677370,
+   "sha256": "18604d8c0f51ba0ae5a236708bb87dfdfeca14ef5482ec0cf51b40b80a705eab"
+  },
+  {
+   "file": "S_grid17_state_218.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_218.npz",
+   "size": 7539602,
+   "sha256": "4dd8d7f5865fa46088ba5009d8863ac8d38fe4cc6331b7526a6f95a79cf1abb9"
+  },
+  {
+   "file": "S_grid17_state_219.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_219.npz",
+   "size": 7398162,
+   "sha256": "dac6d0665bdd992c65b10d1a3380814dd6921b1fe7ea6a1df33932b9e6f78204"
+  },
+  {
+   "file": "S_grid17_state_220.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_220.npz",
+   "size": 7272906,
+   "sha256": "31d5877ffd894d785df186d782e44c03f84813fee584ac26f3fc01f5b61c77b6"
+  },
+  {
+   "file": "S_grid17_state_221.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_221.npz",
+   "size": 7152818,
+   "sha256": "206d71c79038a1c8bb1ed61912bd1dc53cc14fbfa4eb5de404057470a6bee0dc"
+  },
+  {
+   "file": "S_grid17_state_222.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_222.npz",
+   "size": 7033138,
+   "sha256": "1e4333bb89082233515a31d4e8b405f09e2e5c20dc8e56b04b01cae1092cba79"
+  },
+  {
+   "file": "S_grid17_state_223.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_223.npz",
+   "size": 6935082,
+   "sha256": "7d1cb8a16ff5d172a55974c2310defa735bd828c850d71f6b0a04d9e3696cda9"
+  },
+  {
+   "file": "S_grid17_state_224.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_224.npz",
+   "size": 6843146,
+   "sha256": "0f0bad443c278bc16798306613a903b13ae339392d0654c6f3ac6f78086abc91"
+  },
+  {
+   "file": "S_grid17_state_225.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_225.npz",
+   "size": 6791126,
+   "sha256": "ccdf5d82bd0a1cee342385b455bb45ea7f8dc0f738cdaf2517a40fd51b28d5e3"
+  },
+  {
+   "file": "S_grid17_state_226.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_226.npz",
+   "size": 6792554,
+   "sha256": "2a98b1e5b0b73df2b522604ac3997299c9e708e73cd72d9aa3e736d5fa3df807"
+  },
+  {
+   "file": "S_grid17_state_227.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_227.npz",
+   "size": 6848450,
+   "sha256": "648ba383fa1bd9cad3e7ec89a9358e6d0391a581cb8a2b57ac9371211a9ff6ac"
+  },
+  {
+   "file": "S_grid17_state_228.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_228.npz",
+   "size": 6928622,
+   "sha256": "97c51740f5f9decc989296811be1282929de5b2dd3cf925a0daf8e340747437b"
+  },
+  {
+   "file": "S_grid17_state_229.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_229.npz",
+   "size": 7000226,
+   "sha256": "450736a132975d1b4e3644b42ec0fa1a3a3dcb880bd4115b15a2f52bbc350568"
+  },
+  {
+   "file": "S_grid17_state_230.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_230.npz",
+   "size": 7095290,
+   "sha256": "3ed257119b1c26a47446b9175c1884b3c645e06ccb4f2d880ac3460f02f0c4e4"
+  },
+  {
+   "file": "S_grid17_state_231.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_231.npz",
+   "size": 7870286,
+   "sha256": "a08d0a7322cf6f3c6760c30efc37690621c4fde4e0675d8a9b139fc79ffcfe95"
+  },
+  {
+   "file": "S_grid17_state_232.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_232.npz",
+   "size": 7683014,
+   "sha256": "655db6ecf1a018411f8582a25e44efa65bd063caf09698345797020996177e9e"
+  },
+  {
+   "file": "S_grid17_state_233.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_233.npz",
+   "size": 7404554,
+   "sha256": "6c09b97d2123eb9c9a794c0727f64e579c3f77e3d6deefc237a72523ce21b422"
+  },
+  {
+   "file": "S_grid17_state_234.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_234.npz",
+   "size": 7146494,
+   "sha256": "6d2b3985426d74d0a695685a831f521a86c32fbc6a39ede5ed245de312a1705b"
+  },
+  {
+   "file": "S_grid17_state_235.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_235.npz",
+   "size": 6945282,
+   "sha256": "fe5234fa946cab74a6c96fb409fa5560eef94b7ccbc9df09ec839aa8e36e4e23"
+  },
+  {
+   "file": "S_grid17_state_236.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_236.npz",
+   "size": 6803298,
+   "sha256": "8d1ac67de59695b8278c6758284067c5081c1ce887b5bc64e5e9f85d3efde120"
+  },
+  {
+   "file": "S_grid17_state_237.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_237.npz",
+   "size": 6860214,
+   "sha256": "6f96e7e43e74d4e47563dbb1abae61e1e1967aa97a6e14799d97d4f5d41221cf"
+  },
+  {
+   "file": "S_grid17_state_238.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_238.npz",
+   "size": 7018246,
+   "sha256": "282304db3e30e0240fdcf0e14eee6ce39c290dc71648dd5784b5f9695ed6a7f2"
+  },
+  {
+   "file": "S_grid17_state_239.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_239.npz",
+   "size": 7935226,
+   "sha256": "1c278adc23d52316513f6fbe2693e3b7e170a673352434e6bbbfdf3a6613212e"
+  },
+  {
+   "file": "S_grid17_state_240.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_240.npz",
+   "size": 7865390,
+   "sha256": "0f91b49dc29f9d5882d2a9acfe94a00efbd79326b3560b9b87b9b5d711a78be9"
+  },
+  {
+   "file": "S_grid17_state_241.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_241.npz",
+   "size": 7783994,
+   "sha256": "09c124c47298d5d973cbfdbdcc193b377183088243e078279371ab797b3cb904"
+  },
+  {
+   "file": "S_grid17_state_242.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_242.npz",
+   "size": 7687638,
+   "sha256": "8d96fccce6b7798d428dbca8e5980b295bc168506f78bef65d97a89d97968828"
+  },
+  {
+   "file": "S_grid17_state_243.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_243.npz",
+   "size": 7568026,
+   "sha256": "1c6f4e2ae0dceb83481fc7f975b8be4f005af96321396c023ec9a4a4a450d6e2"
+  },
+  {
+   "file": "S_grid17_state_244.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_244.npz",
+   "size": 7416726,
+   "sha256": "1e62864740463c5cafd5102105a6ea1fb99e538b301e7037eda0e6ae239f71e6"
+  },
+  {
+   "file": "S_grid17_state_245.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_245.npz",
+   "size": 7271546,
+   "sha256": "992c542b990f0ca317220605fc949ae78be350b30931206a6c8d83a98d2b3c1b"
+  },
+  {
+   "file": "S_grid17_state_246.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_246.npz",
+   "size": 7152954,
+   "sha256": "66585eea38dca940a582c80a129bc0446de52046a732945de39711d5e5b5e186"
+  },
+  {
+   "file": "S_grid17_state_247.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_247.npz",
+   "size": 7039190,
+   "sha256": "6688cb031d99e4f43eea47b5bfae95de492e99179f7a5506e0a07aa86533c44a"
+  },
+  {
+   "file": "S_grid17_state_248.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_248.npz",
+   "size": 6949566,
+   "sha256": "e8352cb1738c5f130884a7f0cca3c8fbd8d23c854ac94f4d65162d44ba04ef9e"
+  },
+  {
+   "file": "S_grid17_state_249.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_249.npz",
+   "size": 6867218,
+   "sha256": "c6339014b75df5472b4b80b46fe523a7bd2939f86080915e340384f9141ea20d"
+  },
+  {
+   "file": "S_grid17_state_250.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_250.npz",
+   "size": 6813158,
+   "sha256": "961192c9a45ed5d09a6e78f02d0005736cc4188c2282da6b6c2e87e7c96a7ea5"
+  },
+  {
+   "file": "S_grid17_state_251.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_251.npz",
+   "size": 6815674,
+   "sha256": "dcd266dcb15a606211f46b1d796bcb30fbe288a9539faf9f67146383d34eea59"
+  },
+  {
+   "file": "S_grid17_state_252.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_252.npz",
+   "size": 6867966,
+   "sha256": "3a4dee064468ed682aa13253caba65d6c315ba4da992e8407adb23a8744924b3"
+  },
+  {
+   "file": "S_grid17_state_253.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_253.npz",
+   "size": 6958338,
+   "sha256": "07d6f93c5ea986a1db8cbd574d0864a47cac3eaa52e304f6f2069626f71bb6ef"
+  },
+  {
+   "file": "S_grid17_state_254.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_254.npz",
+   "size": 7035246,
+   "sha256": "9c7d7cea16d115b2e19c75ccb8cb8df78b13a897416081cdcc4318545852570e"
+  },
+  {
+   "file": "S_grid17_state_255.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_255.npz",
+   "size": 7125414,
+   "sha256": "74258af4591afdc4318e4cefb379ad0c6f697a20f62182e44ae1b4413d19e9c3"
+  },
+  {
+   "file": "S_grid17_state_256.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_256.npz",
+   "size": 7857502,
+   "sha256": "d6dd3b8c88f03cf88e54d970efa88e9913944a0c59b1c2a61646375e734257c9"
+  },
+  {
+   "file": "S_grid17_state_257.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_257.npz",
+   "size": 7685122,
+   "sha256": "a768aecfa0044ba9be944e35a1fd24c5de241f57290e19dcebd6744c6a67548d"
+  },
+  {
+   "file": "S_grid17_state_258.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_258.npz",
+   "size": 7429918,
+   "sha256": "a5d24dbfa7f460602c28ee2e553970d87958cd06309fc35fe95b88129aa1886d"
+  },
+  {
+   "file": "S_grid17_state_259.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_259.npz",
+   "size": 7153498,
+   "sha256": "b0586e6fabea1c33c9158a0ccdb4a968f776cc1e4c1baff8f183da1270d32d24"
+  },
+  {
+   "file": "S_grid17_state_260.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_260.npz",
+   "size": 6944398,
+   "sha256": "e5ba0fca44269ecb50b15a1883d610ef9c7bcec68d25de8f94893909c8c062aa"
+  },
+  {
+   "file": "S_grid17_state_261.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_261.npz",
+   "size": 6814042,
+   "sha256": "157be4376862d66e05871af8e4f66e6cc2d560ce6ac45d402623a4360f6f1010"
+  },
+  {
+   "file": "S_grid17_state_262.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_262.npz",
+   "size": 6882994,
+   "sha256": "e59ebfcdefa3adf5dfab739052bd21c54a667b76e3663e42613e286f0d046665"
+  },
+  {
+   "file": "S_grid17_state_263.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_263.npz",
+   "size": 7040618,
+   "sha256": "8ded515ca55b92f76d2109a042a124e0c1acd62742a6c6f50e4bf6af2d5ec030"
+  },
+  {
+   "file": "S_grid17_state_264.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_264.npz",
+   "size": 7938490,
+   "sha256": "c64bdca85c262576636c74aec48a50965ebdc6134b485bcd3e3de929fd228381"
+  },
+  {
+   "file": "S_grid17_state_265.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_265.npz",
+   "size": 7856006,
+   "sha256": "8c809c37c5bd62eced817269e916b5af77f5261e4c54e4557c1e9fb3addba01e"
+  },
+  {
+   "file": "S_grid17_state_266.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_266.npz",
+   "size": 7777330,
+   "sha256": "4d0d55abb23f94c3eb4810b35a0d50f065666e2e7ef19314d682a5621265361e"
+  },
+  {
+   "file": "S_grid17_state_267.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_267.npz",
+   "size": 7683286,
+   "sha256": "274a234b68b4b656aa48703c0b7fab501bdebf8697d40e27af25a9f8ef859e8a"
+  },
+  {
+   "file": "S_grid17_state_268.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_268.npz",
+   "size": 7569182,
+   "sha256": "5242e98a3ede08b3c178642447a0bdb62e32d6bec5a6f98a30393309fd892fa6"
+  },
+  {
+   "file": "S_grid17_state_269.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_269.npz",
+   "size": 7441682,
+   "sha256": "910e94ae8e114ec631dbf1fff9e3057598345561727bc7084055050c863fcdc7"
+  },
+  {
+   "file": "S_grid17_state_270.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_270.npz",
+   "size": 7296774,
+   "sha256": "ae50d1807caaeb90c25be0c8075b6491510994ccb9997f29cd9df057cbc75b54"
+  },
+  {
+   "file": "S_grid17_state_271.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_271.npz",
+   "size": 7158462,
+   "sha256": "8f980fe8dbcab1757578a3820b917047f63496a4046c35fadfb3a6a5e8cc0b41"
+  },
+  {
+   "file": "S_grid17_state_272.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_272.npz",
+   "size": 7043202,
+   "sha256": "dd9a031ae4f9ba11299384933d474e9bcf373432da5fd5312a1563b3b11e7f82"
+  },
+  {
+   "file": "S_grid17_state_273.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_273.npz",
+   "size": 6954938,
+   "sha256": "b64aca4e9329f1a61a7a28c93aedae157a7058318e599de59ccd59f8e1b016aa"
+  },
+  {
+   "file": "S_grid17_state_274.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_274.npz",
+   "size": 6866674,
+   "sha256": "8eec7c9442338d4887e39a7b610a6242134a972f3ce175792de8bcb42f8abc99"
+  },
+  {
+   "file": "S_grid17_state_275.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_275.npz",
+   "size": 6818394,
+   "sha256": "e4d726d7ad8130d023919f3ea38d4be8511086df766982aa330c68c8c3bcd1f4"
+  },
+  {
+   "file": "S_grid17_state_276.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_276.npz",
+   "size": 6819074,
+   "sha256": "ff575d13e8fdc9689a57da75bd639bf61aee925aa5d5daaf1424762f50453d24"
+  },
+  {
+   "file": "S_grid17_state_277.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_277.npz",
+   "size": 6884694,
+   "sha256": "59bd25ffc4eda0aef104577b3419dcf410ed418d34aa72d19d0ad2588be3e27e"
+  },
+  {
+   "file": "S_grid17_state_278.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_278.npz",
+   "size": 6965546,
+   "sha256": "041cdfcf1c64b11c9256677924828ff396b33fb85e021049b705f6c0e247a333"
+  },
+  {
+   "file": "S_grid17_state_279.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_279.npz",
+   "size": 7041026,
+   "sha256": "b9bd1216b3088f11ef21c244ac4f9fcbd30339c4363e8b340ddb10e08644dc6e"
+  },
+  {
+   "file": "S_grid17_state_280.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_280.npz",
+   "size": 7143298,
+   "sha256": "607a552040154ff0a9a03c0b020d1ddd1a920df061222a834e48960197961538"
+  },
+  {
+   "file": "S_grid17_state_281.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_281.npz",
+   "size": 7850430,
+   "sha256": "3e6a61b313a23187bbaf5f0f18dcb5238ab2e00f7168bb711447e593be20b4c8"
+  },
+  {
+   "file": "S_grid17_state_282.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_282.npz",
+   "size": 7684782,
+   "sha256": "cc7b4d6f36921ccb12c6abd7d911bfd763af5f05bbe1e141cc5a6bd803ab907f"
+  },
+  {
+   "file": "S_grid17_state_283.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_283.npz",
+   "size": 7445830,
+   "sha256": "db3f3da107f8f8333ca0e73fcaca7d8d0325dc13aff26d7488cf0081826e89bf"
+  },
+  {
+   "file": "S_grid17_state_284.npz",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/S_grid17_state_284.npz",
+   "size": 7164446,
+   "sha256": "f8b570005e4cc8ff7ffe36987e151075bc9be14f9fb95cd8c2ba484779d6ad11"
+  },
+  {
+   "file": "fig-13-shape-grid.log",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/fig-13-shape-grid.log",
+   "size": 51916,
+   "sha256": "b2dfd9a82671762bd4572c771fefd09cea25ae031c17a6d21583de7ada1d6e78"
+  },
+  {
+   "file": "progress.log",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/progress.log",
+   "size": 33670,
+   "sha256": "998f8fabbed8af396725a8a0ee60d8df6f01d12a37e6606516eb2ad7fbdd6bfb"
+  },
+  {
+   "file": "timing.json",
+   "key": "data/fig13/fractal-time/runs/kaggle/grid17/timing.json",
+   "size": 59,
+   "sha256": "f03b977df1b30377628080279c9cf346efcc28263c27ac344e07e1197cd51b1e"
+  }
+ ]
+}

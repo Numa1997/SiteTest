@@ -37,7 +37,7 @@ def main(src, out, curves=("lam48", "mu48", "cdiag48", "canti48")):
             worst = max(worst, files[-1]["mean_abs_diff"])
     idx = {"store": "r2", "bucket": "phyein-usul-runs", "served_at": "/r2/", "prefix": PREFIX,
            "note": f"Moving previews of the {len(files)} shape-slider kick maps ({W} x {H}, WebP quality {QUALITY}) made by tools/fig13/shape_previews.py "
-                   "from the stored PNGs (indexes sweeps-curves.json, sweeps-curves-cdiag48.json, canti48). Shown only while a bar moves; "
+                   "from the stored PNGs (indexes " + ("sweeps-grid17.json" if curves == ("grid17",) else "sweeps-curves.json, sweeps-curves-cdiag48.json, canti48") + "). Shown only while a bar moves; "
                    "the PNG is shown when it rests. Colour error per channel against the PNG reduced the same way: see each file.",
            "total_bytes": sum(f["size"] for f in files), "worst_mean_abs_diff": worst, "files": files}
     json.dump(idx, open(os.path.join(out, "index.json"), "w"), indent=1)
