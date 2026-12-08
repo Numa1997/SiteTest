@@ -14,9 +14,9 @@
      Drawing (rebuilt 8 December 2026 after Numa found the slider laggy on his phone; measured cause: the page's own 2-D canvas work, 74
      stalls over 50 ms in one drag at 6x CPU, and pictures that jumped 17 times per bar between sharp and soft copies):
        * one WebGL canvas, the maps as textures sampled NEAREST, so every screen pixel shows a stored map pixel;
-       * while a bar moves, the asked shape lies in one cell of the grid; the picture is a DISSOLVE of the cell's four computed maps:
-         each map pixel (480 x 270 cells) shows the colour of ONE of the four maps, chosen by a fixed noise threshold against the
-         bilinear weights of the four corners. No colour is mixed or invented: every pixel is a stored value of one neighbour;
+       * while a bar moves, the asked shape lies in one cell of the grid; the picture is a CROSS-FADE of the cell's four computed maps,
+         each pixel the bilinear-weighted mean of the four stored colours there (until 8 Dec 15:00 UTC a per-pixel pick by a fixed noise
+         threshold; on Numa's phone it sparkled while dragging, so it was replaced). A caption under the map says it is a blend;
        * when the finger lifts, the bars glide (0.26 s) to the nearest computed shape (grid or line) and the picture becomes that stored
          map, pixel for pixel (window.__check() renders it at its own size and compares every pixel with the stored PNG);
        * Play walks one of the four lines continuously, dissolving between consecutive computed shapes on it.
@@ -46,6 +46,7 @@ h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:42px; marg
 #legend span::before { content:''; position:absolute; left:0; top:50%; width:5px; height:1px; background:var(--ink2); }
 #legend span.end { transform:translateY(-100%); } #legend span.end::before { top:auto; bottom:2px; }
 #legend span.first { transform:none; } #legend span.first::before { top:2px; }
+.mode { margin-top:6px; height:1.4em; font-size:12px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-family:'IBM Plex Mono',monospace; color:var(--accent); }
 .never { display:flex; gap:8px; align-items:center; margin-top:8px; font-size:13.5px; line-height:1.4; color:var(--ink2); }
 .never i { width:14px; height:14px; background:#000; outline:1px solid rgba(245,241,234,.4); flex:none; }
 .rule { font-size:13.5px; line-height:1.45; color:var(--muted); margin:3px 0 0; max-width:900px; }
@@ -103,6 +104,7 @@ html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6
     <div id="mapcol">
       <div id="maprow"><div id="maps"><canvas id="map" width="960" height="540" aria-label="kick map of the shape shown"></canvas></div>
         <div id="legend" aria-label="colour bar: parting time"><canvas id="bar" width="1" height="540"></canvas></div></div>
+      <div class="mode" id="mode" aria-live="polite"></div>
       <div class="never"><i></i><span>not parted within 31.9 s</span></div>
       <div class="rule" id="rule">Colour: how soon the twins part, yellow first, very dark red last, on a time scale stretched where many kicks part (fig13-scale-v2).</div>
       <div class="knob"><div class="lab"><span id="mul">mass ratio μ = m₂/m₁</span><b id="muv"></b></div>
@@ -131,10 +133,10 @@ html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6
     17 × 17 shapes, μ and λ in steps of a factor 2^(1/4) ≈ 1.19 (285 of the 289; the run stopped at its time limit before four shapes
     at μ = 4), and four lines of 48 shapes each through μ = λ = 1 (λ alone, μ alone, both equal, and μλ = 1). The marks on the bars and
     the dots in the small square are the computed values.</p>
-    <p>While you move a bar, your shape lies between four computed shapes of the grid. The picture is then a dissolve of their four maps:
-    every pixel shows the colour that one of the four maps has there, the nearer the map the more of its pixels, chosen by a fixed
-    pattern. No colour is mixed or invented, but a dissolve is not a computed map: it shows the passage from one computed map to the
-    next. When you let go, the bars move to the nearest computed shape and the picture is that shape’s stored map, pixel for pixel.</p>
+    <p>While you move a bar, your shape lies between four computed shapes of the grid. The picture is then a blend of their four maps:
+    every pixel is the weighted mean of the four stored colours there, the nearer the map the larger its weight. A blend is not a computed
+    map, and the caption under the map says so: it shows the passage from one computed map to the next. When you let go, the bars move to
+    the nearest computed shape and the picture is that shape’s stored map, pixel for pixel; the caption then names its μ and λ.</p>
     <p>The first pictures to arrive are small copies of the grid maps (320 × 180 pixels, compressed; their colours differ from the stored
     maps by at most 3.1 of 255 on average); each is replaced by the stored map as soon as that has arrived. The grid maps have 480 × 270
     pixels, the line maps 960 × 540. Every map was watched 31.9 s, so its black means “not parted within 31.9 s”, nothing more. Each kick
@@ -233,7 +235,7 @@ function compose() {                                             // the picture 
     set = drawable(list.sort((a, b) => b.w - a.w).slice(0, 4));
 }
 
-// ---------- drawing: WebGL, nearest sampling, a dissolve by a fixed noise threshold ----------------------------------------------
+// ---------- drawing: WebGL, nearest sampling, a weighted cross-fade of up to four maps ----------------------------------------------
 const cv = $('map'); let gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'low-power' }), prog, uni = {};
 const VS = 'attribute vec2 p; varying vec2 t; void main(){ t = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }';
 const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -241,11 +243,9 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-varying vec2 t; uniform sampler2D t0, t1, t2, t3; uniform vec4 cw;
-float ign(vec2 c) { return fract(52.9829189 * fract(dot(c, vec2(.06711056, .00583715)))); }   // a fixed noise, one value per 480 x 270 cell
-void main() { float r = ign(floor(t * vec2(480., 270.))); vec4 c;
-  if (r < cw.x) c = texture2D(t0, t); else if (r < cw.y) c = texture2D(t1, t); else if (r < cw.z) c = texture2D(t2, t); else c = texture2D(t3, t);
-  gl_FragColor = vec4(c.rgb, 1.); }`;
+varying vec2 t; uniform sampler2D t0, t1, t2, t3; uniform vec4 cw;   // cw: the weights of the four maps (sum 1); at rest (1, 0, 0, 0)
+void main() { vec3 c = cw.x * texture2D(t0, t).rgb + cw.y * texture2D(t1, t).rgb + cw.z * texture2D(t2, t).rgb + cw.w * texture2D(t3, t).rgb;
+  gl_FragColor = vec4(c, 1.); }`;
 function glInit() {
     const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
     prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
@@ -255,7 +255,7 @@ function glInit() {
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
 }
 try { if (gl) glInit(); } catch (e) { console.error('webgl', e); gl = null; }
-const c2 = gl ? null : cv.getContext('2d');                       // without WebGL: the heaviest map alone, no dissolve
+const c2 = gl ? null : cv.getContext('2d');                       // without WebGL: the heaviest map alone, no blend
 function tex(s) {                                                // the stored PNG when decoded, else its small copy
     const l = s.L.f.bmp ? s.L.f : s.L.p; if (!l.bmp) return null;
     if (!l.tex) { l.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, l.tex);
@@ -267,8 +267,8 @@ function render(w, h) {                                          // draws `set` 
     if (!set.length) return false;
     if (!gl) { const s = set[0].s, l = s.L.f.bmp ? s.L.f : s.L.p; c2.imageSmoothingEnabled = false; c2.drawImage(l.bmp, 0, 0, cv.width, cv.height); return true; }
     const T = set.map(x => tex(x.s)); if (T.some(x => !x)) return false;
-    let acc = 0; const cw = [0, 0, 0, 1];
-    for (let k = 0; k < 4; k++) { acc += set[k] ? set[k].w : 0; cw[k] = k === set.length - 1 || k === 3 ? 1.0001 : acc; }
+    const cw = [0, 0, 0, 0]; for (let k = 0; k < Math.min(4, set.length); k++) cw[k] = set[k].w;
+    if (set.length === 1) cw[0] = 1;                                 // one map: exactly its stored colours
     for (let k = 0; k < 4; k++) { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, T[Math.min(k, T.length - 1)]); }
     gl.viewport(0, 0, w, h); gl.uniform4fv(uni.cw, cw); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return true;
 }
@@ -303,7 +303,7 @@ requestAnimationFrame(frame);
 
 // ---------- input: the two bars, the square, the lines ---------------------------------------------------------------------------
 let dragging = false;
-function move(u, v) {                                            // the reader moves: the picture follows at once, a dissolve of the grid
+function move(u, v) {                                            // the reader moves: the picture follows at once, a blend of the grid
     stopPlay(); glide = null; settled = null; resting = false;
     U = Math.max(-2, Math.min(2, u)); V = Math.max(-2, Math.min(2, v)); lastMove = performance.now(); dirty = true; showBars(); want(); pump();
 }
@@ -384,11 +384,14 @@ function readout() {                                             // words at mos
     if (now - lastText < 250) { if (!textTimer) textTimer = setTimeout(() => { textTimer = null; readout(); }, 250 - (now - lastText)); return; }
     lastText = now; if (!set.length) return; const top = set[0].s, one = set.length === 1;
     const txt = (one && resting ? `computed shape  μ ${fmt(top.mu)} · λ ${fmt(top.lam)}` : `your shape  μ ${fmt(2 ** U)} · λ ${fmt(2 ** V)}`) + '\n' +
-        (one ? `map: ${where(top)}` : `map: a dissolve of ${set.length} computed maps`) + '\n' +
+        (one ? `map: ${where(top)}` : `map: a blend of ${set.length} computed maps`) + '\n' +
         (one ? `${top.c === 'grid17' ? '480 × 270' : '960 × 540'} px, ${top.L.f.bmp ? 'the stored map' : 'small copy, stored map coming'}` : `largest share ${Math.round(100 * set[0].w)} %: μ ${fmt(top.mu)} · λ ${fmt(top.lam)}`) + '\n' +
         `parted within 31.9 s: ${one ? (100 * top.f.parted).toFixed(1) + ' %' : '–'}` + '\n' +
         (one && resting ? 'at rest on this computed shape' : playLine ? 'walking the line' : 'moving: lift to settle');
     if ($('read').textContent !== txt) $('read').textContent = txt;
+    const m = one && resting ? `stored map of μ = ${fmt(top.mu)}, λ = ${fmt(top.lam)}` :
+              playLine ? 'walking a line: blend of neighbouring maps' : 'between computed shapes: blend of nearest maps';
+    if ($('mode').textContent !== m) $('mode').textContent = m;
 }
 function showLoad() {
     const ng = SH.filter(s => s.c === 'grid17').length, nl = SH.length - ng;

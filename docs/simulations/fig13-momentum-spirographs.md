@@ -474,6 +474,14 @@ Film C, *A swing you can't predict* (9:04, 50 scenes, five parts, 1080 × 1920; 
   ticks at real times (0.3, 1, 3, 10, 31.9 s; 1 s hidden on a phone); under the map a black square "not parted within 31.9 s" and one line
   with the rule. At equal rods the bulk (2.7–15.5 s) runs from #ffa632 to #b50a1c. A test still of this map on the first frozen scale:
   R2 `data/fig13/scale-tests/2026-12-08/shape-slider-mu1-lam1-still.png` (+ `.json`).
+- 8 December 2026, 15:00 UTC (Numa on his phone: tiny stars sparkle while dragging). Cause confirmed: the per-pixel pick among the four
+  nearest maps by a fixed noise threshold; as the weights change, single map cells switch from one map's colour to another's, and on
+  the fractal's sharp colour edges that reads as twinkling (film of the same finger drag before and after: R2
+  `data/fig13/fractal-time/runs/sweeps-v2-checks/sparkle-before-after.mp4`; share of map pixels jumping by more than 80 of 255 between
+  frames, median 0.17 % before, 0 after). Now the shader draws the weighted mean of the four stored colours (NEAREST sampling, the maps
+  are only enlarged, so no mipmaps and no shimmer); at rest the weights are (1, 0, 0, 0) and the picture is the stored map, pixel for
+  pixel (`__check`: 0 differing). A caption under the map says "between computed shapes: blend of nearest maps" while moving and
+  "stored map of μ = …, λ = …" at rest.
 - Smoothness after the colour work (same finger drag, cold cache, 6× CPU, 1.6 Mbit/s): frame time median 17 ms, 95th percentile 50 ms,
   worst 67–83 ms, 17–28 of about 460 frames over 50 ms; long tasks 28–35 (live page before: 74). The side pictures follow at most 20 times a
   second and at most one map texture is uploaded per display frame; the bars' thumbs are 28 px and their touch band 52 px on a phone.
