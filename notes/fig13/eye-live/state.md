@@ -29,6 +29,9 @@ web-tool-ladder; one line per milestone (Berlin times); no frequent polling; com
   do not happen here, gaps ~10^-2.3: inference, artefacts of the stored run's energy loss. Shear map and linear-growth forecast:
   notes/fig13/eye-live/analysis-2000.json (tools/fig13/eye_live/analyse2000.py). Container kept awake by a background keepalive task.
   Next: 3600 s ~20:30 Berlin, 7200 s ~01:00.
+- Keepalive task ended at its 2 h limit 18:34 Berlin; container reclaimed minutes later (engine last wrote 2100 s at 18:35).
+  Restart check 19:06 Berlin found uptime 1 min; resumed from k0005040000 (2100 s, SHA checked). Without a long-lived host the
+  run only advances while the thread is active, so milestone times no longer hold. Where the run lives is on Numa's decision card.
 
 ## Left
 - Verify the first upload (container: run1/stored/*.json, eyelive/store.log) after 500 s; check the picture key answers.
