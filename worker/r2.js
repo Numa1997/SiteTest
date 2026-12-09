@@ -202,6 +202,12 @@ export default {
     const rawPath = request.url.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]*/, '').split(/[?#]/)[0];
     if (rawPath.startsWith('/r2/')) return serveR2(request, env, rawPath.slice(4));
     if (url.pathname.startsWith('/r2/')) return serveR2(request, env, url.pathname.slice(4));
+    // Stored .bin files of Fig. 14 (data/schrodinger-sphere), Fig. 15 (data/resonant-tunnelling) and the Kaggle line (data/sims) moved from
+    // the repository to R2 on 9 December 2026, under the same path as their key. The pages keep their old addresses: a request for
+    // /data/<path>.bin finds no asset any more and arrives here, and is served from R2 key data/<path>.bin (same checks, ranges and cache
+    // as /r2/). A .bin still in the repository is an asset and never reaches this line.
+    const moved = /^\/data\/(.+\.bin)$/.exec(rawPath);
+    if (moved) return serveR2(request, env, 'data/' + moved[1]);
     return env.ASSETS.fetch(request);
   },
 };
