@@ -15,6 +15,7 @@
 # Rehearsal on a processor: EYE_SIM=1 (numba njit instead of CUDA), EYE_BASE, EYE_LOCAL_R2, EYE_TEST_N, EYE_TEST_STEP, EYE_STOP_STEP, EYE_SUBSET.
 import glob, hashlib, json, math, os, shutil, subprocess, sys, time, urllib.request
 COMMIT = '@@COMMIT@@'; CPU_CKPT = '@@CPU_CKPT@@'; CPU_CKPT_SHA = '@@CPU_CKPT_SHA@@'; SETUP_SHA = '@@SETUP_SHA@@'; TAG = '@@TAG@@'
+CARDS = '@@CARDS@@'                                                   # 'strong64': P100/V100/A100/H100 only; 'any': any CUDA card (T4 too: exact float64, slower)
 RESUME = '@@RESUME@@'; RESUME_SHA = '@@RESUME_SHA@@'                 # '' = start at the kick; else a landed fill checkpoint to go on from
 STOP_STEP = int(os.environ.get('EYE_STOP_STEP', int(CPU_CKPT[1:-4]) if CPU_CKPT[1:-4].isdigit() else 0))
 SIM = os.environ.get('EYE_SIM') == '1'
@@ -59,11 +60,13 @@ STRONG64 = {(6, 0): 'P100', (7, 0): 'V100', (8, 0): 'A100', (9, 0): 'H100'}
 if SIM: card = dict(name='processor rehearsal (numba njit)', cc=None, strong64=True)
 else:
     from numba import cuda
-    d = cuda.get_current_device(); cc = tuple(d.compute_capability); nm = d.name.decode() if isinstance(d.name, bytes) else str(d.name)
-    card = dict(name=nm, cc=list(cc), count=len(cuda.gpus), strong64=cc in STRONG64)
+    if os.environ.get('NUMBA_ENABLE_CUDASIM') == '1': card = dict(name='numba CUDA simulator (rehearsal)', cc=None, count=1, strong64=False)
+    else:
+        d = cuda.get_current_device(); cc = tuple(d.compute_capability); nm = d.name.decode() if isinstance(d.name, bytes) else str(d.name)
+        card = dict(name=nm, cc=list(cc), count=len(cuda.gpus), strong64=cc in STRONG64)
 log(f'card: {json.dumps(card)}')
 json.dump(card, open(f'{WORK}/card.json', 'w'))
-if not card['strong64']: log('STOP: this card is slow in 64-bit arithmetic (needs P100, V100, A100 or H100); nothing computed'); raise SystemExit(3)
+if not card['strong64'] and CARDS != 'any': log('STOP: this card is slow in 64-bit arithmetic (needs P100, V100, A100 or H100); nothing computed'); raise SystemExit(3)
 # ---- 2. code and inputs
 if not os.path.exists(f'{CODE}/.git'):
     subprocess.run(['git', 'clone', '-q', '--filter=blob:none', '--no-checkout', 'https://github.com/Numa1997/SiteTest.git', CODE], check=True)
@@ -107,16 +110,36 @@ def classes(T1, T2, TS):
     r = phys.growth_ratio(T1, T2, TS); c = np.zeros(TS.size, np.int8); p = TS >= 0
     c[p] = 4; c[p & (r <= phys.CHAOS_R)] = 1; c[p & (r >= phys.SHEAR_R)] = 2; c[p & (r > phys.CHAOS_R) & (r < phys.SHEAR_R)] = 3
     return c, r
+import contextlib, threading
+NG = int(os.environ.get('EYE_SIM_NG', 1)) if SIM else len(cuda.gpus)          # every card of the machine; the points are shared out between them
+ctx = (lambda g: contextlib.nullcontext()) if SIM else (lambda g: cuda.gpus[g])
 def run(S, TS, T1, T2, E0, E0t, k0, k1, mark=None):
-    """Advance from k0 to k1 in CHUNK pieces, only points still together; mark(k, S, TS, T1, T2) after every piece ending on a MARK."""
-    dS, dTS, dT1, dT2, dE, dEt = (dev(x) for x in (S, TS, T1, T2, E0, E0t)); k = k0; ts = TS.copy()
+    """Advance from k0 to k1 in CHUNK pieces, only points still together; mark(k, S, TS, T1, T2) after every piece ending on a MARK.
+    The points are split into NG interleaved groups, one per card; the cards step in lockstep, one CHUNK at a time."""
+    parts = [np.arange(g, TS.size, NG) for g in range(NG)]; D = []; k = k0; ts = TS.copy()
+    for g, ix in enumerate(parts):
+        with ctx(g): D.append([dev(x[..., ix]) for x in (S, TS, T1, T2, E0, E0t)])
+    def gather(j):
+        out = np.empty((8, TS.size)) if j == 0 else np.empty(TS.size, TS.dtype)
+        for g, ix in enumerate(parts):
+            with ctx(g): out[..., ix] = host(D[g][j])
+        return out
     while k < k1:
-        nst = min(CHUNK, k1 - k); act = np.flatnonzero(ts < 0).astype(np.int64)
-        if act.size: advance(dS, dTS, dT1, dT2, dE, dEt, dev(act), k, nst)
-        k += nst; ts = host(dTS)
+        nst = min(CHUNK, k1 - k); nact = [0] * NG; err = []
+        def work(g):
+            try:
+                with ctx(g):
+                    a = np.flatnonzero(ts[parts[g]] < 0).astype(np.int64); nact[g] = a.size
+                    if a.size: advance(*D[g], dev(a), k, nst)
+            except Exception as ex: err.append(repr(ex))
+        th = [threading.Thread(target=work, args=(g,)) for g in range(NG)]
+        for x in th: x.start()
+        for x in th: x.join()
+        if err: raise RuntimeError(err[0])
+        k += nst; ts = gather(1)
         if mark and k % MARK == 0:
-            if mark(k, host(dS), ts, host(dT1), host(dT2), act.size, nst): break
-    return k, host(dS), ts, host(dT1), host(dT2)
+            if mark(k, gather(0), ts, gather(2), gather(3), sum(nact), nst): break
+    return k, gather(0), ts, gather(2), gather(3)
 # ---- 4. the test: TEST_N old points from the start to TEST_STEP, against the stored CPU results
 rng = np.random.default_rng(9); win = (CP['TS'] >= 0) & (CP['TS'] <= TEST_STEP)
 pick = np.unique(np.concatenate([rng.choice(np.flatnonzero(win), min(TEST_N // 2, int(win.sum())), replace=False), rng.choice(win.size, TEST_N - TEST_N // 2, replace=False)]))
@@ -150,7 +173,7 @@ if rep['passed']:
         state = dict(k=np.int64(0), S=S, TS=np.full(n, -1, np.int64), T1=np.full(n, -1, np.int64), T2=np.full(n, -1, np.int64), E0=E0, E0t=E0t,
                      dEmax=np.zeros(n, np.float32))
     k0 = int(state['k']); E0, E0t, dEmax = state['E0'], state['E0t'], state['dEmax'].copy(); tw = [time.time()]
-    log(f'fill: {n} points from step {k0} ({k0 * H:.1f} s) to {STOP_STEP} ({STOP_STEP * H:.1f} s)')
+    log(f'fill on {NG} card(s): {n} points from step {k0} ({k0 * H:.1f} s) to {STOP_STEP} ({STOP_STEP * H:.1f} s)')
     def mark(k, S, TS, T1, T2, nact, nst):
         global dEmax
         act = TS < 0; E = phys.energy(*S[:4]); Et = phys.energy(*S[4:]); rel = np.maximum(np.abs(E - E0), np.abs(Et - E0t)) / np.maximum(E0, 1e-12)
