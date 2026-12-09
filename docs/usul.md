@@ -69,6 +69,16 @@ The two commands above still work by hand from a computer signed in to Cloudflar
 to the same file in a fresh build. A branch other than `main` gets the same check in red, failing at once: only `main` is set up to
 build. So merging into `main` is deploying, and it happens only on Numa's word.
 
+**Branch previews are switched off (9 December 2026).** Cloudflare had turned on "Previews" for the Worker: every push to any branch other
+than `main` ran `npm run build` and then `npx wrangler preview`, and every one of them failed (PRs 257 to 263 and all transit branches), so each
+pull request got a red "Workers Builds: phyein-usul" check and a failure comment from the Cloudflare bot, which GitHub e-mailed to Numa. The build
+log said why: `wrangler preview` refuses a configuration with an R2 binding (`RUNS`) unless `wrangler.jsonc` has a `previews` block naming a
+preview bucket; and the data-only branches (`film-transit-*`, `fill1024-*`, holding only `transit/` and `.github/`) have no site to build at all,
+so a preview of them fails whatever the configuration, and Cloudflare's preview settings filter by path, not by branch. Nobody used the
+previews (none ever succeeded). So the Worker's build settings now have `previews_enabled: false` (API: `PATCH
+/accounts/{account}/builds/workers/{script_tag}`); production is unchanged: branch `main`, `npm run build`, `npx wrangler deploy`. A branch
+or pull request now gets no Cloudflare check and no e-mail. To turn previews back on, first add a `previews` block to `wrangler.jsonc`.
+
 **A file over 25 MiB fails the whole deploy (9 November 2026).** Merge `bf4edf8` carried `public/simulations/fig13/video/catch-dark.mp4` at 29.0 MB;
 Cloudflare serves no asset above 25 MiB, so the deploy did not go out and the live site kept the previous version. `tools/fig13/gift/video_pages.py`
 now raises the compression until each video is under 24 MB. Before merging large media: `find public -size +24M` must print nothing.
