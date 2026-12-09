@@ -49,7 +49,8 @@ Project facts (layout, where the site runs, boundaries) are in AGENTS.md.
   deploys every push or merge to `main` by itself. Since 3 November 2026 (Numa): when a change is finished, checked against the other
   sessions' work on `main` and tested in a real browser, merge it and publish without asking, then verify the live site; Numa checks the
   result himself. See `docs/usul.md`.
-- GitHub Pages also republishes `main` at <https://numa1997.github.io/SiteTest/>, kept on as a backup (Numa, 29 October 2026).
+- The GitHub Pages backup (<https://numa1997.github.io/SiteTest/>) is switched off (Numa, 9 December 2026: its deploys timed out and e-mailed failures).
+- Data lives in R2, never in git: no `.bin` or other run output under `public/data/` (848 MB had to be moved out on 9 December 2026).
 - A change is not done until the docs pages that describe the changed files say what the code now does.
 
 ## A data table is a pipeline, not a second simulation

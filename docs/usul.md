@@ -5,8 +5,8 @@ archive, live at
 
 **<https://phyeinusul.com>** (also <https://www.phyeinusul.com> and <https://phyein-usul.phyeinusul.workers.dev>)
 
-It is built from this repository's `main` branch and served by Cloudflare, and GitHub Pages publishes the repository's `main` as a
-backup ([below](#github-pages)).
+It is built from this repository's `main` branch and served by Cloudflare. The GitHub Pages backup was switched off on
+9 December 2026 ([below](#github-pages)).
 
 ## What runs where
 
@@ -131,7 +131,7 @@ publishes `main` at <https://numa1997.github.io/SiteTest/> and republishes it on
 "pages build and deployment" runs on `main`, from 16 January 2026 to the merge `3dffa3b` on 28 October 2026
 (`curl -sS "https://api.github.com/repos/Numa1997/SiteTest/actions/runs?per_page=100&event=dynamic"`). On 14 October 2026 Numa
 decided "no GitHub Pages", but the switch was never turned off. **Numa's decision, 29 October 2026: keep it on, as a backup copy
-of the site that rebuilds on every push to `main`.**
+of the site that rebuilds on every push to `main`.** **Switched off on 9 December 2026 (Numa's decision):** a deploy of the 1.02 GB tree timed out twice (run 48318845280) and e-mailed "Run failed"; Settings → Pages → Branch is now None, so no Pages run starts any more and the address above no longer serves the backup.
 
 What it serves, measured 29 October 2026: the repository's files as they are, without the Vite build. The address above returns
 the root `index.html` byte for byte (status 200, title "Numa Koudsie · Notebook"), but the files that page links to sit under
