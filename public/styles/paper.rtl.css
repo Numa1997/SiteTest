@@ -92,7 +92,7 @@
 .paper__body .star { color: var(--accent); font-size: .8em; vertical-align: .25em; margin-right: 4px; }
 
 /* ================= tables and references ================= */
-.ptab { display: block; width: max-content; max-width: 100%; overflow-x: auto; margin: 1.2em 0 1.4em; border-collapse: collapse; font-size: 16px; }
+.ptab { display: block; position: relative; width: max-content; max-width: 100%; overflow-x: auto; margin: 1.2em 0 1.4em; border-collapse: collapse; font-size: 16px; }
 .ptab th, .ptab td { padding: 6px 0 6px 14px; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: top; }
 .ptab th { font: 500 11px var(--mono); letter-spacing: .04em; color: var(--muted); border-bottom-color: var(--line-strong); }
 .prefs { padding-right: 1.6em; font-size: 16px; color: var(--ink-2); }
