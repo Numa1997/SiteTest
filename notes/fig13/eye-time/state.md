@@ -120,3 +120,9 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
 - Stills (run 48317149829, read back): data/fig13/fractal-time/2026-12-08/eye-in-time/v3b-3900s-test-sheet-1.jpg, -2.jpg. 46 checks pass.
 
 - 9 Dec 15:45 Berlin: v3 film rendered (512, 3900 s, colour by time; Numa go via coordinator) and stored: data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-v3-512.mp4 (sha 32af60cf..., 51,862,853 B, 288 s) + sheared13-v3-512.png (807c7ac2...), run 48327723001. Next: re-render at 1024 without asking when the eye-live thread sends merged setup + checkpoint keys: tools/fig13/eye_time/build_v3.sh WORK CKPT_KEY SETUP_KEY.
+
+## 9 Dec 16:35 Berlin: Numa rejected v3 (storyboard, rendering, resolution, height = waiting time). v4 = height is parting SPEED.
+- New page tools/fig13/gift/eye-in-time-v4.html: height = 1/t*, linear, fastest parting (0.20 s) at full height; soft light on the relief;
+  17 scenes, 195.5 s (reversed landscape, plateau, curve, read-the-bar scenes dropped; simpler colour legend); speed ruler 5/s, 2/s, 1/s, 0.5/s.
+- build_v3.sh: PAGE=eye-in-time-v4.html FRAMES="..." OUTNAME=... ; frames dir cleared before render.
+- Numa: wait for the data (1024 fill, eye-live thread, expected ~16:45 Berlin+), then render v4 at 1024 and send the R2 link.
