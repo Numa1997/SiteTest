@@ -1,0 +1,22 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "written_by": "Fig. 13 organiser thread, 9 Dec 2026, from a bucket listing (run 48409984956); sha256 where the survey hashed the file",
+ "prefix": "data/fig13/scale-tests/2026-12-08/shape-slider-",
+ "what": "Test still of the #shapes slider at mu = 1, lam = 1 in colour scale v2 (shown to Numa before the colour change). Not shown on the page.",
+ "files": [
+  {
+   "key": "data/fig13/scale-tests/2026-12-08/shape-slider-mu1-lam1-still.json",
+   "bytes": 1914,
+   "modified": "2026-12-08T14:09:55Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/scale-tests/2026-12-08/shape-slider-mu1-lam1-still.json"
+  },
+  {
+   "key": "data/fig13/scale-tests/2026-12-08/shape-slider-mu1-lam1-still.png",
+   "bytes": 377428,
+   "modified": "2026-12-08T14:09:54Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/scale-tests/2026-12-08/shape-slider-mu1-lam1-still.png"
+  }
+ ]
+}

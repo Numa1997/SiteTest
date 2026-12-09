@@ -1,0 +1,1785 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "written_by": "Fig. 13 organiser thread, 9 Dec 2026, from a bucket listing (run 48409984956); sha256 where the survey hashed the file",
+ "prefix": "data/fig13/fractal-time/eye-live/v1/",
+ "what": "The long watch of the straightened eye: 823,471 starting points to step 9,360,000 (3900 s at h = 1/2400 s, RK4 + energy projection), checkpoints, stream frames for the live player, the 1024 fill, logs and checks. Shown on the page as the station /simulations/fig13/eye-live (section 54 from 9 Dec).",
+ "folders": {
+  "setup": "setup.npz, the starting points and run parameters",
+  "state": "checkpoints state/k<step>.npz every 500 s (every unparted point: pendulum + twin), so a later watch continues instead of restarting; k0009360000 = 3900 s",
+  "pics": "stills t<seconds>.png every 100 s",
+  "logs": "run logs",
+  "checks": "check2000.json (agreement with the stored run) and a 9 Dec check folder; not shown on the page",
+  "stream": "frames c<seq>.bin/.json for the live player (seq = step/240000)",
+  "stream1024": "the same for the 1024 grid",
+  "fill1024": "the merged 1024 eye (eye1024 npz: N,k,idx,row,col,X,Y,p1,p2,src,S,TS,...) and its merge report",
+  "runs": "landing and timing records of the kaggle1 and gh1 runs",
+  "player": "screenshots and a phone recording of the player"
+ },
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/checks/check2000.json",
+   "bytes": 342,
+   "modified": "2026-12-08T17:29:09Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/checks/check2000.json",
+   "sha256": "b2f6af105919dcfbe607f1c6c520d0bf35b8c85001156444959cf11b54140f7d"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/checks/lyap-check-2026-12-09/lyap-check.json",
+   "bytes": 3592,
+   "modified": "2026-12-09T14:31:56Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/checks/lyap-check-2026-12-09/lyap-check.json",
+   "sha256": "584d5067b8ef1b3a7c166a47d95c2730f83673c371c3d49b11ff3f674407699c"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/checks/lyap-check-2026-12-09/lyap-check.npz",
+   "bytes": 10377120,
+   "modified": "2026-12-09T14:31:56Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/checks/lyap-check-2026-12-09/lyap-check.npz",
+   "sha256": "c57468ac3e302a7ee28642b8aa8b996f78156f5be4b117f81e3c70f0d521b635"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/checks/lyap-check-2026-12-09/lyap-check.png",
+   "bytes": 94672,
+   "modified": "2026-12-09T14:31:57Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/checks/lyap-check-2026-12-09/lyap-check.png",
+   "sha256": "b7d9976958b34bccb367009affc6690974b9fc24e4f7d2ed74149a3b6cecf17e"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/checks/lyap-check-2026-12-09/lyap_check.py",
+   "bytes": 5701,
+   "modified": "2026-12-09T14:31:55Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/checks/lyap-check-2026-12-09/lyap_check.py",
+   "sha256": "34a7e2ad85ec39d091bd5f374a8d6a4e5829a79f107f6acac770a92c1bd8db69"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/checks/lyap-check-2026-12-09/run.log",
+   "bytes": 1262,
+   "modified": "2026-12-09T14:31:57Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/checks/lyap-check-2026-12-09/run.log",
+   "sha256": "cf8a37c0198245caba7ae040e469e62c9ca748d3b9f185a74ec08290388bd2a0"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/checks/test-gh1.json",
+   "bytes": 1324,
+   "modified": "2026-12-09T16:56:01Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/checks/test-gh1.json",
+   "sha256": "f0464acd938e7f37e8f6db5b88dacb687d624ad8fd26e094835a4be52ebf8251"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/eye1024/eye1024-k0009360000.json",
+   "bytes": 1826,
+   "modified": "2026-12-09T16:56:50Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/eye1024/eye1024-k0009360000.json",
+   "sha256": "6830df5fa7115d837d557b9039c42b83d25d988d1580d6d3e402f098ceeb2bc1"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/eye1024/eye1024-k0009360000.npz",
+   "bytes": 143288728,
+   "modified": "2026-12-09T16:56:47Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/eye1024/eye1024-k0009360000.npz",
+   "sha256": "9bb9ceb28e8003fb313172a697cb27d1c9194b20b625fd7414b065cf6143b62d"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/setup/setup-fill1024.npz",
+   "bytes": 34587868,
+   "modified": "2026-12-09T16:55:59Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/setup/setup-fill1024.npz",
+   "sha256": "ebe724bf89b825ddcda56006c15d78447aef709eafed59a3f054517d54ce5e83"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/state/k0001200000.npz",
+   "bytes": 77200971,
+   "modified": "2026-12-09T16:56:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/state/k0001200000.npz",
+   "sha256": "1ccecdb67ed73f987636f692463a4f408043701653dec46b26ff252661e06516"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/state/k0002400000.npz",
+   "bytes": 77200971,
+   "modified": "2026-12-09T16:56:11Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/state/k0002400000.npz",
+   "sha256": "e32b6df58ea555433718500f7c5ff47ef4a567bea507a0816808065048f3aad9"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/state/k0003600000.npz",
+   "bytes": 77200971,
+   "modified": "2026-12-09T16:56:15Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/state/k0003600000.npz",
+   "sha256": "f788aa64dce860ff8be66e1c852259d52e20b65fbe2fe9e6462523bacfba0b6e"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/state/k0004800000.npz",
+   "bytes": 77200971,
+   "modified": "2026-12-09T16:56:20Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/state/k0004800000.npz",
+   "sha256": "aa1d70c63719ef7c41ff814036648d83db7424d1db1099790bc2a88ff558792d"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/state/k0006000000.npz",
+   "bytes": 77200971,
+   "modified": "2026-12-09T16:56:24Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/state/k0006000000.npz",
+   "sha256": "173e579ad4f7915d362c24e638273bd8a89b9fb52fcf9c698a1018a941a45fd0"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/state/k0007200000.npz",
+   "bytes": 77200971,
+   "modified": "2026-12-09T16:56:29Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/state/k0007200000.npz",
+   "sha256": "727ccf7d99573bcca43c89c62a6fc503b460dbea853c3220572d16e704c025a7"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/state/k0008400000.npz",
+   "bytes": 77200971,
+   "modified": "2026-12-09T16:56:35Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/state/k0008400000.npz",
+   "sha256": "691b0dbbb77bf1654580965b1aefb8ec8c500ea733a3851edabdd8596e65b856"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/state/k0009360000.npz",
+   "bytes": 77200971,
+   "modified": "2026-12-09T16:56:41Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/state/k0009360000.npz",
+   "sha256": "0f6c29808eaad44f3aac42a1cee49290be179d5cb2afd35449d618acb39f11aa"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/status/gh1-status-1544.png",
+   "bytes": 381573,
+   "modified": "2026-12-09T14:45:04Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/status/gh1-status-1544.png",
+   "sha256": "b91770e4a1fa56279dad44936deeafd708a7dbe1f18e2503635a83a9f8e830fa"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/fill1024/status/gh1-test-log.txt",
+   "bytes": 596,
+   "modified": "2026-12-09T14:45:04Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/fill1024/status/gh1-test-log.txt",
+   "sha256": "c786e4c64e1e076cf93808f094a2b5d538d51fd1d2fb6624f8fdbeec440aaadc"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/logs/fill-gh1.log",
+   "bytes": 134579,
+   "modified": "2026-12-09T16:56:51Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/logs/fill-gh1.log",
+   "sha256": "6def8df187edfb55caeb45c4b34265afda89fb6d97da07d2adcc2288a4e4a5bf"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/logs/run-k0000960000-145718.log",
+   "bytes": 1495,
+   "modified": "2026-12-08T14:57:54Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/logs/run-k0000960000-145718.log",
+   "sha256": "5c4a789a4bc85c4944f9d00cd635aef0da073dcbd23e74c5d9a2946626676937"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/logs/run-k0000960000.log",
+   "bytes": 1495,
+   "modified": "2026-12-08T14:56:32Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/logs/run-k0000960000.log",
+   "sha256": "5c4a789a4bc85c4944f9d00cd635aef0da073dcbd23e74c5d9a2946626676937"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/logs/run-k0002400000-161236.log",
+   "bytes": 3145,
+   "modified": "2026-12-08T16:13:27Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/logs/run-k0002400000-161236.log",
+   "sha256": "ce247e3436dba776c2a8f0aa7f7f3ebd20da587ce66af632283dc4389d9210a7"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/logs/run-k0003600000-165055.log",
+   "bytes": 4400,
+   "modified": "2026-12-08T16:51:34Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/logs/run-k0003600000-165055.log",
+   "sha256": "7afde4b62e2b9b0845eb99192254a8bd4002290702419165a792f825c4f8f34e"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/logs/run-k0004800000-172815.log",
+   "bytes": 6029,
+   "modified": "2026-12-08T17:29:08Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/logs/run-k0004800000-172815.log",
+   "sha256": "f2ee7fe517a0e6e5b87a059afd63de01488983e52457472f673318af11adb5b5"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/logs/run-kaggle1.log",
+   "bytes": 4821,
+   "modified": "2026-12-09T10:03:18Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/logs/run-kaggle1.log",
+   "sha256": "86edaf6071938f19e2081cbf363f27506dd84acf997bf0f42f8418621c2096ca"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000300.json",
+   "bytes": 582,
+   "modified": "2026-12-08T14:57:53Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000300.json",
+   "sha256": "78f635d09913aabe85c1d4b57f6aeb30cda19644f8ebbd6250db8acea4ffdfdf"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000300.png",
+   "bytes": 269427,
+   "modified": "2026-12-08T14:56:31Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000300.png",
+   "sha256": "36e2cd3a91aaab23dc518c7334c4090dc2d35afaf84a06208fd412f901cfcc6b"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000400.json",
+   "bytes": 582,
+   "modified": "2026-12-08T14:57:54Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000400.json",
+   "sha256": "b74d240549301a7ea4b8cd3fdb77b97079cac4ab153a1875e1d94f5587613170"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000400.png",
+   "bytes": 270033,
+   "modified": "2026-12-08T14:56:31Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000400.png",
+   "sha256": "6c801e33af15c15951f5798901dfd6b726952fcfafafbd4300eb4476ea491a3a"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000500.json",
+   "bytes": 323,
+   "modified": "2026-12-08T15:10:36Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000500.json",
+   "sha256": "39cae6d618840328ddc6a4f8b3057d7a899a5c8f6c10087ed7cbc47d7a0bb44e"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000500.png",
+   "bytes": 270847,
+   "modified": "2026-12-08T15:10:36Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000500.png",
+   "sha256": "968a6403e9bf694a797b66879579f863f3740d98fd2d8a41b02a3148d483d989"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000600.json",
+   "bytes": 324,
+   "modified": "2026-12-08T15:42:38Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000600.json",
+   "sha256": "6b705e44647f182c825c1f26419c761881c796277eab01c279aeb5bdb2df5dc3"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000600.png",
+   "bytes": 271057,
+   "modified": "2026-12-08T15:42:37Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000600.png",
+   "sha256": "7dd05dbf9cb418ebe0361544989c04fe837442547455824ecbd463596e592ba2"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000700.json",
+   "bytes": 323,
+   "modified": "2026-12-08T15:50:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000700.json",
+   "sha256": "c5828b4094443debd08619bb7b2b895f2ff3eaee1b71458be7c275eeb30dd64a"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000700.png",
+   "bytes": 271736,
+   "modified": "2026-12-08T15:50:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000700.png",
+   "sha256": "721773b78fb0920e40a1e391a95f03ddcb9e2c7383f6f2e9d1b5f8e71b7cabd7"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000800.json",
+   "bytes": 324,
+   "modified": "2026-12-08T15:57:19Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000800.json",
+   "sha256": "75142833794b8684a1f8b1989312a09e9611dc0d8d56a901eb592d9e8886ae25"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000800.png",
+   "bytes": 272016,
+   "modified": "2026-12-08T15:57:19Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000800.png",
+   "sha256": "541dee1a122e8d4e81f4855ca95a5e41f25b223f186d568d064f7140ecd377f3"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000900.json",
+   "bytes": 323,
+   "modified": "2026-12-08T16:05:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000900.json",
+   "sha256": "77fcfd657624ae5ca0e58f83575b6acc0270d86fc5f0be900fdbc931b19f4658"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0000900.png",
+   "bytes": 272019,
+   "modified": "2026-12-08T16:05:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0000900.png",
+   "sha256": "2d86ad46fda2e02551f8de109c986ff98d9a52803b9f1c473dda58e6ed06637c"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001000.json",
+   "bytes": 325,
+   "modified": "2026-12-08T16:13:27Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001000.json",
+   "sha256": "07b6312d000ea2ef4c522dc1179b83d0fa2b92171b04de378cea0adac469467c"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001000.png",
+   "bytes": 271920,
+   "modified": "2026-12-08T16:13:27Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001000.png",
+   "sha256": "a4233a953c6e7c771c139bd8090d9c9001bfcee6fc6f86f7c1b1a37f7c6e9683"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001100.json",
+   "bytes": 324,
+   "modified": "2026-12-08T16:21:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001100.json",
+   "sha256": "2fa88f7d7e072c827a0f52997bc5e455cdc2e4d8c2db3d63b0e23d72f908cd4c"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001100.png",
+   "bytes": 272066,
+   "modified": "2026-12-08T16:21:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001100.png",
+   "sha256": "8af94ba662ce07d9eb94a819ef5e8b101817fb1c8f168f402f541288bcc58f3b"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001200.json",
+   "bytes": 325,
+   "modified": "2026-12-08T16:28:54Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001200.json",
+   "sha256": "047b47e3d1f5be59a7c51720e47d915b919a25e7956aac492053ef1ca5c504e7"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001200.png",
+   "bytes": 272306,
+   "modified": "2026-12-08T16:28:54Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001200.png",
+   "sha256": "573b332bb8f3d01cc0d1ec37873e0f3203da9b86426d0f4d69aeff560c3efb80"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001300.json",
+   "bytes": 326,
+   "modified": "2026-12-08T16:36:49Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001300.json",
+   "sha256": "6899f3d1cb218b25362c1413a3c3a60b75330d4c1ee1890e6e940588f7bc48e4"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001300.png",
+   "bytes": 272136,
+   "modified": "2026-12-08T16:36:48Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001300.png",
+   "sha256": "57a8c8f60dd01f2651f6712c288c42e242de51c509b9bde996fd62ff6a43b93f"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001400.json",
+   "bytes": 326,
+   "modified": "2026-12-08T16:44:28Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001400.json",
+   "sha256": "13100ef5f9039857db29300e43f5f7da91945da83f8e5faf6191864507da63ab"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001400.png",
+   "bytes": 272725,
+   "modified": "2026-12-08T16:44:27Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001400.png",
+   "sha256": "648151d4cae43b6e86864f1d2fac2dea60316886661d397e8eeca7ac2dc124aa"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001500.json",
+   "bytes": 325,
+   "modified": "2026-12-08T16:51:43Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001500.json",
+   "sha256": "082cb0a1275197828af719be2b560800b9d3ad6839001d08f412ab2fbe31c2ba"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001500.png",
+   "bytes": 272673,
+   "modified": "2026-12-08T16:51:33Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001500.png",
+   "sha256": "90eefba6ca878bbcc584e3b947321202833a979674809ae1859ed24e5632520c"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001600.json",
+   "bytes": 325,
+   "modified": "2026-12-08T16:59:09Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001600.json",
+   "sha256": "bfa55f779c8b751270eb5bacb58140e5bd39fbd66bf0c414ab86af94f90d2df8"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001600.png",
+   "bytes": 273216,
+   "modified": "2026-12-08T16:59:09Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001600.png",
+   "sha256": "25af15479b8a2e21e0196d2ad3c48b0db031d78a75f706faed7d9fcbbed47245"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001700.json",
+   "bytes": 326,
+   "modified": "2026-12-08T17:06:39Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001700.json",
+   "sha256": "b075441cc4fc134dca9d27209197ab452f1879660d23c73af13f66217ee73eec"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001700.png",
+   "bytes": 272624,
+   "modified": "2026-12-08T17:06:38Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001700.png",
+   "sha256": "31076c5f273f60f088c934173bfe6951fef6d0b92925e80f0a1e9bbafde31ef6"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001800.json",
+   "bytes": 326,
+   "modified": "2026-12-08T17:14:08Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001800.json",
+   "sha256": "38a9350063f42c14bc997c37024cda74bb7e66c20dbed65817c9bd65f39090ff"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001800.png",
+   "bytes": 273369,
+   "modified": "2026-12-08T17:14:08Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001800.png",
+   "sha256": "0fcdb49fc8ef14b3fc9b6f72abef5c6979594840df985df97381ab45cd727882"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001900.json",
+   "bytes": 326,
+   "modified": "2026-12-08T17:21:38Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001900.json",
+   "sha256": "05b1fdf291ae0a9867f6fde2ac79ace4aa7e7fc7373ef16211ea835209b6927e"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0001900.png",
+   "bytes": 273387,
+   "modified": "2026-12-08T17:21:37Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0001900.png",
+   "sha256": "00fd3503249fb00464fb31a55eb54cea0e10b06269660e50767235e3c6a3352d"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002000.json",
+   "bytes": 324,
+   "modified": "2026-12-08T17:35:38Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002000.json",
+   "sha256": "529ed2c7ae4110b85944c0b3eba2bfe5879393ae8d2df4e0360fa5eaaf72724d"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002000.png",
+   "bytes": 272885,
+   "modified": "2026-12-08T17:29:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002000.png",
+   "sha256": "f7c88201268499a89ea40f8be4ec1f4315d0cf1b1f254a960dcbb0138969efc8"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002100.json",
+   "bytes": 325,
+   "modified": "2026-12-08T18:07:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002100.json",
+   "sha256": "3f763a93f1fe0d4e0156260ae110e92081b69069eadc9aca64dfcc75097a20ea"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002100.png",
+   "bytes": 273939,
+   "modified": "2026-12-08T18:07:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002100.png",
+   "sha256": "8a67381728b38c1343fdf662126a810bc8deac3cd8478253145325eac3f36da1"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002200.json",
+   "bytes": 326,
+   "modified": "2026-12-09T10:02:52Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002200.json",
+   "sha256": "d181c794462ea439084ce367c7cbc04f99acefcee4b2c5a30898fbcb4154d68c"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002200.png",
+   "bytes": 274756,
+   "modified": "2026-12-09T10:02:52Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002200.png",
+   "sha256": "10dddc275d0501e07aa4212a586770936b78332676afe351b3132811cdf6dca4"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002300.json",
+   "bytes": 325,
+   "modified": "2026-12-09T10:02:53Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002300.json",
+   "sha256": "c6668641c548acd6b4f401a5e78296ca100974d06bd098828c3c840b5902f878"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002300.png",
+   "bytes": 274674,
+   "modified": "2026-12-09T10:02:53Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002300.png",
+   "sha256": "eb261fcec163d043f8206dadd61c691b1142b44831dc9decb9f3c1639713e7b5"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002400.json",
+   "bytes": 326,
+   "modified": "2026-12-09T10:02:54Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002400.json",
+   "sha256": "7f44bac976e7787e8d891d5d091315874ecf795162eb5da1ce2f2fcebd84cc05"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002400.png",
+   "bytes": 275516,
+   "modified": "2026-12-09T10:02:54Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002400.png",
+   "sha256": "a12946c2b44d6adff48a8485d7d6a4882f6c032ce61e5e2235ed240fa88f3b4c"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002500.json",
+   "bytes": 325,
+   "modified": "2026-12-09T10:02:54Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002500.json",
+   "sha256": "00ff54f6298fad0a219386d4a345443df9764d8260a2bd2b30f49338235b61df"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002500.png",
+   "bytes": 274901,
+   "modified": "2026-12-09T10:02:55Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002500.png",
+   "sha256": "8f50022ee5bc58c2b64d655db8daf6e52bc3ac71322b5ea9610a62dd472e0ed0"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002600.json",
+   "bytes": 325,
+   "modified": "2026-12-09T10:02:55Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002600.json",
+   "sha256": "6800e106250e8af989790ae30b86f8b169f337763eab8fb67dc7b5e1e3a4531f"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002600.png",
+   "bytes": 275455,
+   "modified": "2026-12-09T10:02:55Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002600.png",
+   "sha256": "0a1aae82dcbecc53e7be08f76817816576fc8a5ef773d7968e92af1bbf769a75"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002700.json",
+   "bytes": 325,
+   "modified": "2026-12-09T10:02:56Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002700.json",
+   "sha256": "7683def82856883fdc9ac4399fbfc0dca9c76d54cb084c02de4a8baa4a94e5a9"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002700.png",
+   "bytes": 276110,
+   "modified": "2026-12-09T10:02:56Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002700.png",
+   "sha256": "2545c13ad9187b8fa49a7e209b9dd689c82cb2fbda1234a1fa00269eabcd4935"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002800.json",
+   "bytes": 325,
+   "modified": "2026-12-09T10:02:57Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002800.json",
+   "sha256": "d60bbdc25017d919b7445d7fb0851c10344051f08c9eb65404e576696961ce72"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002800.png",
+   "bytes": 275743,
+   "modified": "2026-12-09T10:02:57Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002800.png",
+   "sha256": "2a52abc5101583f6922ae0d6e855ab1ee6bd362b0a79389caf322451c56b2f7c"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002900.json",
+   "bytes": 326,
+   "modified": "2026-12-09T10:02:57Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002900.json",
+   "sha256": "90ad83c0c9c2ccfa4f9f1bbb63e2e074d568d4f15a3234fa699faa658a9c288e"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0002900.png",
+   "bytes": 275847,
+   "modified": "2026-12-09T10:02:58Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0002900.png",
+   "sha256": "001e619aa6926acb43ce4803de7ca2aa0ea61113bac6ae2f036035d6439094bb"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003000.json",
+   "bytes": 326,
+   "modified": "2026-12-09T10:02:58Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003000.json",
+   "sha256": "0c54de61ed4bfc241ef3e8082071f885b69851aa89cc013595926fa522dd29ce"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003000.png",
+   "bytes": 275769,
+   "modified": "2026-12-09T10:02:59Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003000.png",
+   "sha256": "c75f3a6f33582dd223d7d9aa1f04d93d65a9a7a5e779d35280198ec04de7aba4"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003100.json",
+   "bytes": 325,
+   "modified": "2026-12-09T10:02:59Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003100.json",
+   "sha256": "216c44f574d524432f5cdf71ce71705c26be9574ce75f3981538eccfb8a79f7b"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003100.png",
+   "bytes": 276126,
+   "modified": "2026-12-09T10:02:59Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003100.png",
+   "sha256": "93f6417ee3d7fd2f58d53bb1022b0f3fc48de4fe0212de9a943e960260093950"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003200.json",
+   "bytes": 324,
+   "modified": "2026-12-09T10:03:00Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003200.json",
+   "sha256": "5adc102ce9b626e7ecdea7a8b7303d205192f9ee6975571bed2c5265131efcd3"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003200.png",
+   "bytes": 277170,
+   "modified": "2026-12-09T10:03:00Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003200.png",
+   "sha256": "d95b1c2ff52c4d433ed508505ec1e10f46d7fc0a0b539417ea07a91ed23e1197"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003300.json",
+   "bytes": 325,
+   "modified": "2026-12-09T10:03:00Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003300.json",
+   "sha256": "99e01e8b6c113ba361dc403cc1f320e5d8965856a6408df5255a300db7988ce0"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003300.png",
+   "bytes": 276842,
+   "modified": "2026-12-09T10:03:01Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003300.png",
+   "sha256": "0312ac8cb0f29891605192f005120eb61634a98f66a711adf78ae4a7b27ce5aa"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003400.json",
+   "bytes": 325,
+   "modified": "2026-12-09T10:03:01Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003400.json",
+   "sha256": "f2b4d830d0403fea1da311be87c85e58e65fa6926b87cad1674e9e3c01cc81a6"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003400.png",
+   "bytes": 277959,
+   "modified": "2026-12-09T10:03:02Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003400.png",
+   "sha256": "faea0e2cc973c7b00c8c8d431a19138a70afaa63f5f7a9ed3c8d325b301723ec"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003500.json",
+   "bytes": 325,
+   "modified": "2026-12-09T10:03:02Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003500.json",
+   "sha256": "935e618bdb00650d4d318cb6436ff3974e880c29bca144a3c3fcd102db327028"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003500.png",
+   "bytes": 277879,
+   "modified": "2026-12-09T10:03:02Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003500.png",
+   "sha256": "f29a975c55928b0707bebcb0e6688d068da1a0778ea4c3595c086a5463f24cd6"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003600.json",
+   "bytes": 326,
+   "modified": "2026-12-09T10:03:03Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003600.json",
+   "sha256": "978d315fd9a310a14bdc004e0b04feba112592f45115c00bea4f7c0a32fd408f"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003600.png",
+   "bytes": 277467,
+   "modified": "2026-12-09T10:03:03Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003600.png",
+   "sha256": "0ce484b19bc2df695cc7e6873128be21c6452915df985498380d1beaa43d3c1d"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003700.json",
+   "bytes": 324,
+   "modified": "2026-12-09T10:03:04Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003700.json",
+   "sha256": "175bf9fe6fc4c4ca31e78ea0ab8c0f00f3584960609aeabb5241be8fd8497743"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003700.png",
+   "bytes": 276996,
+   "modified": "2026-12-09T10:03:04Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003700.png",
+   "sha256": "b50aea776c91b7f66e1025678aa1f3925ac7bf6adccb5af0ab672ebb3b9671bf"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003800.json",
+   "bytes": 323,
+   "modified": "2026-12-09T10:03:04Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003800.json",
+   "sha256": "058776877343af8e415a581b4a5fb952c6470cdb9c22d775fac366d676627ebe"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003800.png",
+   "bytes": 278028,
+   "modified": "2026-12-09T10:03:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003800.png",
+   "sha256": "3864a09c830affd1ce923f8a3631976ad4800535bc89e328715c7085f00cfc44"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003900.json",
+   "bytes": 323,
+   "modified": "2026-12-09T10:03:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003900.json",
+   "sha256": "3037ef05cb419f6daaf85e809bd3eeab28d00d162da32a91d31529be10140829"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/pics/t0003900.png",
+   "bytes": 277291,
+   "modified": "2026-12-09T10:03:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/pics/t0003900.png",
+   "sha256": "02831e498c1a8df035b4df307cc4c5f8cd708eb582f6726c768f4f83a7dc4b0a"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/player/eye-live-redesign-desktop.png",
+   "bytes": 381523,
+   "modified": "2026-12-09T14:48:41Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/player/eye-live-redesign-desktop.png",
+   "sha256": "068174b33ca4cd9e8b8261fc28b1fe2a83a6f6974010bd32e722bdf3a959641e"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/player/eye-live-redesign-phone.png",
+   "bytes": 402507,
+   "modified": "2026-12-09T14:48:41Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/player/eye-live-redesign-phone.png",
+   "sha256": "8ffc070cd11fe8d7c826a44adfb9320e88de1ff9f5b137636b16750eb941ae55"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/player/eye-live-taps-iphone.mp4",
+   "bytes": 2314171,
+   "modified": "2026-12-09T14:57:50Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/player/eye-live-taps-iphone.mp4",
+   "sha256": "f723b4c2c3cef300ef21ed33559b87c3c0f057dcf396f81b63b72da288337f50"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/runs/gh1-land.json",
+   "bytes": 2681,
+   "modified": "2026-12-09T16:56:53Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/runs/gh1-land.json",
+   "sha256": "4f4d4ef1103f7e7467365b62f35baa5fc611b7bb600d37f1a559e3bc201edc48"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/runs/gh1-timing.json",
+   "bytes": 103818,
+   "modified": "2026-12-09T16:56:52Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/runs/gh1-timing.json",
+   "sha256": "ad8f2be10c2db02da3c4f3b0e0ebbaaff71fb0cbdfc4f8ad4c757210908635bb"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/runs/kaggle1-land.json",
+   "bytes": 13191,
+   "modified": "2026-12-09T10:03:19Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/runs/kaggle1-land.json",
+   "sha256": "8c7898baaaae5744505f63cb8f35421abad5062bd3531fc33356bb4d2097325f"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/runs/kaggle1-timing.json",
+   "bytes": 242,
+   "modified": "2026-12-09T10:03:19Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/runs/kaggle1-timing.json",
+   "sha256": "e4f395ab034dea7aafadae352e8bad1f2aadde76a3cbbf16e47c6a9aee867ca9"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/setup/setup.npz",
+   "bytes": 10100332,
+   "modified": "2026-12-08T14:56:30Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/setup/setup.npz",
+   "sha256": "e954908118f14df3416a61af0354bfdd7f35c5bfc17339a6c970a0f9a9ac6d0e"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/state/k0001200000.npz",
+   "bytes": 24174642,
+   "modified": "2026-12-08T15:10:35Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/state/k0001200000.npz",
+   "sha256": "748c063939ee1ffe369560c2cf25faf99f88873a7de2a439d93fcf9651a9c845"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/state/k0002400000.npz",
+   "bytes": 24174642,
+   "modified": "2026-12-08T16:13:25Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/state/k0002400000.npz",
+   "sha256": "85c3037cf079a2fdd5253c74c33795a5cd866ebd0f737a27d7430b7b9c175dfe"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/state/k0003600000.npz",
+   "bytes": 24174642,
+   "modified": "2026-12-08T16:51:32Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/state/k0003600000.npz",
+   "sha256": "a1aae4921cd9ded15013291aa5e19b7fe269686b3650f135479b76179b4d6f7f"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/state/k0004800000.npz",
+   "bytes": 24174642,
+   "modified": "2026-12-08T17:29:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/state/k0004800000.npz",
+   "sha256": "6208ddefbd284199df575a576c71508b09827a65bc9dfa0307b31a64d57f8d58"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/state/k0005040000.npz",
+   "bytes": 24174642,
+   "modified": "2026-12-08T22:06:33Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/state/k0005040000.npz",
+   "sha256": "cafc0d2fae846f1a968d61a29bf3cbceff6d2c8bcb51f48281faa5b67b0e105c"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/state/k0006000000.npz",
+   "bytes": 24174642,
+   "modified": "2026-12-09T10:02:47Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/state/k0006000000.npz",
+   "sha256": "8bd0618e784371e2301cca2c9893d218d3f53d6b10e64192ceb6db29ff524e82"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/state/k0007200000.npz",
+   "bytes": 24174642,
+   "modified": "2026-12-09T10:02:48Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/state/k0007200000.npz",
+   "sha256": "737d5aecb111713c117a6459126023add55fc3faf07ef460eef25111ddce55f9"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/state/k0008400000.npz",
+   "bytes": 24174642,
+   "modified": "2026-12-09T10:02:50Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/state/k0008400000.npz",
+   "sha256": "7ed41a4c4b932edd58d8f11fc93cf3b43d87f762a0914a6a3cca01509258ad85"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/state/k0009360000.npz",
+   "bytes": 24174642,
+   "modified": "2026-12-09T10:02:51Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/state/k0009360000.npz",
+   "sha256": "eb0e8d46f891eb05cfe1b3517033de7e92f2916821754ad7fe2c865b5de24faa"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000001.bin",
+   "bytes": 296892,
+   "modified": "2026-12-08T14:59:45Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000001.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000001.json",
+   "bytes": 783,
+   "modified": "2026-12-08T14:59:45Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000001.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000002.bin",
+   "bytes": 4887,
+   "modified": "2026-12-08T14:59:46Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000002.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000002.json",
+   "bytes": 803,
+   "modified": "2026-12-08T14:59:47Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000002.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000003.bin",
+   "bytes": 1548,
+   "modified": "2026-12-08T14:59:47Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000003.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000003.json",
+   "bytes": 801,
+   "modified": "2026-12-08T14:59:48Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000003.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000004.bin",
+   "bytes": 882,
+   "modified": "2026-12-08T14:59:49Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000004.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000004.json",
+   "bytes": 801,
+   "modified": "2026-12-08T14:59:49Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000004.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000005.bin",
+   "bytes": 684,
+   "modified": "2026-12-08T15:10:37Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000005.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000005.json",
+   "bytes": 828,
+   "modified": "2026-12-08T15:10:37Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000005.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000006.bin",
+   "bytes": 495,
+   "modified": "2026-12-08T15:42:40Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000006.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000006.json",
+   "bytes": 817,
+   "modified": "2026-12-08T15:42:41Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000006.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000007.bin",
+   "bytes": 288,
+   "modified": "2026-12-08T15:50:07Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000007.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000007.json",
+   "bytes": 816,
+   "modified": "2026-12-08T15:50:07Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000007.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000008.bin",
+   "bytes": 234,
+   "modified": "2026-12-08T15:57:20Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000008.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000008.json",
+   "bytes": 816,
+   "modified": "2026-12-08T15:57:20Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000008.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000009.bin",
+   "bytes": 306,
+   "modified": "2026-12-08T16:05:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000009.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000009.json",
+   "bytes": 829,
+   "modified": "2026-12-08T16:05:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000009.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000010.bin",
+   "bytes": 225,
+   "modified": "2026-12-08T16:13:28Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000010.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000010.json",
+   "bytes": 843,
+   "modified": "2026-12-08T16:13:29Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000010.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000011.bin",
+   "bytes": 189,
+   "modified": "2026-12-08T16:21:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000011.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000011.json",
+   "bytes": 831,
+   "modified": "2026-12-08T16:21:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000011.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000012.bin",
+   "bytes": 261,
+   "modified": "2026-12-08T16:28:55Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000012.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000012.json",
+   "bytes": 819,
+   "modified": "2026-12-08T16:28:56Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000012.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000013.bin",
+   "bytes": 261,
+   "modified": "2026-12-08T16:36:50Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000013.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000013.json",
+   "bytes": 819,
+   "modified": "2026-12-08T16:36:50Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000013.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000014.bin",
+   "bytes": 279,
+   "modified": "2026-12-08T16:44:29Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000014.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000014.json",
+   "bytes": 820,
+   "modified": "2026-12-08T16:44:30Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000014.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000015.bin",
+   "bytes": 216,
+   "modified": "2026-12-08T16:51:44Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000015.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000015.json",
+   "bytes": 820,
+   "modified": "2026-12-08T16:51:44Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000015.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000016.bin",
+   "bytes": 189,
+   "modified": "2026-12-08T16:59:10Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000016.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000016.json",
+   "bytes": 820,
+   "modified": "2026-12-08T16:59:11Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000016.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000017.bin",
+   "bytes": 324,
+   "modified": "2026-12-08T17:06:40Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000017.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000017.json",
+   "bytes": 820,
+   "modified": "2026-12-08T17:06:41Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000017.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000018.bin",
+   "bytes": 306,
+   "modified": "2026-12-08T17:14:08Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000018.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000018.json",
+   "bytes": 832,
+   "modified": "2026-12-08T17:14:09Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000018.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000019.bin",
+   "bytes": 270,
+   "modified": "2026-12-08T17:21:39Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000019.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000019.json",
+   "bytes": 844,
+   "modified": "2026-12-08T17:21:40Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000019.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000020.bin",
+   "bytes": 270,
+   "modified": "2026-12-08T17:29:07Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000020.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000020.json",
+   "bytes": 844,
+   "modified": "2026-12-08T17:29:07Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000020.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000021.bin",
+   "bytes": 207,
+   "modified": "2026-12-08T18:07:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000021.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000021.json",
+   "bytes": 819,
+   "modified": "2026-12-08T18:07:07Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000021.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000022.bin",
+   "bytes": 378,
+   "modified": "2026-12-09T10:03:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000022.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000022.json",
+   "bytes": 807,
+   "modified": "2026-12-09T10:03:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000022.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000023.bin",
+   "bytes": 252,
+   "modified": "2026-12-09T10:03:07Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000023.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000023.json",
+   "bytes": 808,
+   "modified": "2026-12-09T10:03:07Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000023.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000024.bin",
+   "bytes": 198,
+   "modified": "2026-12-09T10:03:07Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000024.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000024.json",
+   "bytes": 807,
+   "modified": "2026-12-09T10:03:08Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000024.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000025.bin",
+   "bytes": 234,
+   "modified": "2026-12-09T10:03:08Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000025.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000025.json",
+   "bytes": 808,
+   "modified": "2026-12-09T10:03:09Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000025.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000026.bin",
+   "bytes": 189,
+   "modified": "2026-12-09T10:03:09Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000026.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000026.json",
+   "bytes": 807,
+   "modified": "2026-12-09T10:03:09Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000026.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000027.bin",
+   "bytes": 270,
+   "modified": "2026-12-09T10:03:10Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000027.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000027.json",
+   "bytes": 807,
+   "modified": "2026-12-09T10:03:10Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000027.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000028.bin",
+   "bytes": 297,
+   "modified": "2026-12-09T10:03:10Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000028.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000028.json",
+   "bytes": 807,
+   "modified": "2026-12-09T10:03:11Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000028.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000029.bin",
+   "bytes": 225,
+   "modified": "2026-12-09T10:03:11Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000029.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000029.json",
+   "bytes": 806,
+   "modified": "2026-12-09T10:03:11Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000029.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000030.bin",
+   "bytes": 315,
+   "modified": "2026-12-09T10:03:12Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000030.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000030.json",
+   "bytes": 807,
+   "modified": "2026-12-09T10:03:12Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000030.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000031.bin",
+   "bytes": 396,
+   "modified": "2026-12-09T10:03:12Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000031.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000031.json",
+   "bytes": 807,
+   "modified": "2026-12-09T10:03:12Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000031.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000032.bin",
+   "bytes": 333,
+   "modified": "2026-12-09T10:03:13Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000032.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000032.json",
+   "bytes": 806,
+   "modified": "2026-12-09T10:03:13Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000032.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000033.bin",
+   "bytes": 198,
+   "modified": "2026-12-09T10:03:13Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000033.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000033.json",
+   "bytes": 805,
+   "modified": "2026-12-09T10:03:14Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000033.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000034.bin",
+   "bytes": 63,
+   "modified": "2026-12-09T10:03:14Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000034.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000034.json",
+   "bytes": 806,
+   "modified": "2026-12-09T10:03:14Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000034.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000035.bin",
+   "bytes": 252,
+   "modified": "2026-12-09T10:03:15Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000035.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000035.json",
+   "bytes": 805,
+   "modified": "2026-12-09T10:03:15Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000035.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000036.bin",
+   "bytes": 243,
+   "modified": "2026-12-09T10:03:15Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000036.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000036.json",
+   "bytes": 818,
+   "modified": "2026-12-09T10:03:16Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000036.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000037.bin",
+   "bytes": 225,
+   "modified": "2026-12-09T10:03:16Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000037.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000037.json",
+   "bytes": 829,
+   "modified": "2026-12-09T10:03:17Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000037.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000038.bin",
+   "bytes": 144,
+   "modified": "2026-12-09T10:03:17Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000038.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000038.json",
+   "bytes": 829,
+   "modified": "2026-12-09T10:03:17Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000038.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000039.bin",
+   "bytes": 153,
+   "modified": "2026-12-09T10:03:18Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000039.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream/c000039.json",
+   "bytes": 829,
+   "modified": "2026-12-09T10:03:18Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream/c000039.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000001.bin",
+   "bytes": 1187595,
+   "modified": "2026-12-09T16:59:43Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000001.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000001.json",
+   "bytes": 640,
+   "modified": "2026-12-09T16:59:44Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000001.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000002.bin",
+   "bytes": 18090,
+   "modified": "2026-12-09T16:59:44Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000002.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000002.json",
+   "bytes": 645,
+   "modified": "2026-12-09T16:59:45Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000002.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000003.bin",
+   "bytes": 6183,
+   "modified": "2026-12-09T16:59:45Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000003.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000003.json",
+   "bytes": 644,
+   "modified": "2026-12-09T16:59:45Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000003.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000004.bin",
+   "bytes": 3987,
+   "modified": "2026-12-09T16:59:46Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000004.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000004.json",
+   "bytes": 644,
+   "modified": "2026-12-09T16:59:46Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000004.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000005.bin",
+   "bytes": 2475,
+   "modified": "2026-12-09T16:59:47Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000005.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000005.json",
+   "bytes": 658,
+   "modified": "2026-12-09T16:59:47Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000005.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000006.bin",
+   "bytes": 1881,
+   "modified": "2026-12-09T16:59:48Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000006.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000006.json",
+   "bytes": 659,
+   "modified": "2026-12-09T16:59:48Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000006.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000007.bin",
+   "bytes": 1557,
+   "modified": "2026-12-09T16:59:49Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000007.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000007.json",
+   "bytes": 646,
+   "modified": "2026-12-09T16:59:49Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000007.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000008.bin",
+   "bytes": 1098,
+   "modified": "2026-12-09T16:59:49Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000008.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000008.json",
+   "bytes": 646,
+   "modified": "2026-12-09T16:59:50Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000008.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000009.bin",
+   "bytes": 1260,
+   "modified": "2026-12-09T16:59:50Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000009.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000009.json",
+   "bytes": 658,
+   "modified": "2026-12-09T16:59:50Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000009.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000010.bin",
+   "bytes": 909,
+   "modified": "2026-12-09T16:59:51Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000010.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000010.json",
+   "bytes": 672,
+   "modified": "2026-12-09T16:59:51Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000010.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000011.bin",
+   "bytes": 864,
+   "modified": "2026-12-09T16:59:52Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000011.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000011.json",
+   "bytes": 660,
+   "modified": "2026-12-09T16:59:52Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000011.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000012.bin",
+   "bytes": 981,
+   "modified": "2026-12-09T16:59:52Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000012.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000012.json",
+   "bytes": 649,
+   "modified": "2026-12-09T16:59:53Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000012.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000013.bin",
+   "bytes": 1035,
+   "modified": "2026-12-09T16:59:53Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000013.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000013.json",
+   "bytes": 649,
+   "modified": "2026-12-09T16:59:53Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000013.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000014.bin",
+   "bytes": 963,
+   "modified": "2026-12-09T16:59:54Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000014.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000014.json",
+   "bytes": 649,
+   "modified": "2026-12-09T16:59:54Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000014.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000015.bin",
+   "bytes": 828,
+   "modified": "2026-12-09T16:59:55Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000015.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000015.json",
+   "bytes": 648,
+   "modified": "2026-12-09T16:59:55Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000015.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000016.bin",
+   "bytes": 936,
+   "modified": "2026-12-09T16:59:56Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000016.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000016.json",
+   "bytes": 649,
+   "modified": "2026-12-09T16:59:56Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000016.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000017.bin",
+   "bytes": 1053,
+   "modified": "2026-12-09T16:59:56Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000017.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000017.json",
+   "bytes": 649,
+   "modified": "2026-12-09T16:59:57Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000017.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000018.bin",
+   "bytes": 981,
+   "modified": "2026-12-09T16:59:57Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000018.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000018.json",
+   "bytes": 661,
+   "modified": "2026-12-09T16:59:57Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000018.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000019.bin",
+   "bytes": 954,
+   "modified": "2026-12-09T16:59:58Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000019.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000019.json",
+   "bytes": 673,
+   "modified": "2026-12-09T16:59:58Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000019.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000020.bin",
+   "bytes": 1035,
+   "modified": "2026-12-09T16:59:59Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000020.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000020.json",
+   "bytes": 673,
+   "modified": "2026-12-09T16:59:59Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000020.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000021.bin",
+   "bytes": 864,
+   "modified": "2026-12-09T16:59:59Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000021.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000021.json",
+   "bytes": 660,
+   "modified": "2026-12-09T17:00:00Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000021.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000022.bin",
+   "bytes": 1215,
+   "modified": "2026-12-09T17:00:00Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000022.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000022.json",
+   "bytes": 649,
+   "modified": "2026-12-09T17:00:01Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000022.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000023.bin",
+   "bytes": 1170,
+   "modified": "2026-12-09T17:00:01Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000023.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000023.json",
+   "bytes": 649,
+   "modified": "2026-12-09T17:00:02Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000023.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000024.bin",
+   "bytes": 801,
+   "modified": "2026-12-09T17:00:02Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000024.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000024.json",
+   "bytes": 648,
+   "modified": "2026-12-09T17:00:03Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000024.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000025.bin",
+   "bytes": 1053,
+   "modified": "2026-12-09T17:00:03Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000025.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000025.json",
+   "bytes": 649,
+   "modified": "2026-12-09T17:00:04Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000025.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000026.bin",
+   "bytes": 1053,
+   "modified": "2026-12-09T17:00:04Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000026.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000026.json",
+   "bytes": 649,
+   "modified": "2026-12-09T17:00:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000026.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000027.bin",
+   "bytes": 1071,
+   "modified": "2026-12-09T17:00:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000027.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000027.json",
+   "bytes": 649,
+   "modified": "2026-12-09T17:00:05Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000027.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000028.bin",
+   "bytes": 1125,
+   "modified": "2026-12-09T17:00:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000028.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000028.json",
+   "bytes": 649,
+   "modified": "2026-12-09T17:00:06Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000028.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000029.bin",
+   "bytes": 1233,
+   "modified": "2026-12-09T17:00:07Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000029.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000029.json",
+   "bytes": 649,
+   "modified": "2026-12-09T17:00:07Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000029.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000030.bin",
+   "bytes": 1422,
+   "modified": "2026-12-09T17:00:08Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000030.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000030.json",
+   "bytes": 650,
+   "modified": "2026-12-09T17:00:08Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000030.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000031.bin",
+   "bytes": 1755,
+   "modified": "2026-12-09T17:00:09Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000031.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000031.json",
+   "bytes": 650,
+   "modified": "2026-12-09T17:00:09Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000031.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000032.bin",
+   "bytes": 1728,
+   "modified": "2026-12-09T17:00:10Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000032.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000032.json",
+   "bytes": 650,
+   "modified": "2026-12-09T17:00:10Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000032.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000033.bin",
+   "bytes": 1089,
+   "modified": "2026-12-09T17:00:11Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000033.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000033.json",
+   "bytes": 650,
+   "modified": "2026-12-09T17:00:11Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000033.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000034.bin",
+   "bytes": 612,
+   "modified": "2026-12-09T17:00:12Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000034.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000034.json",
+   "bytes": 649,
+   "modified": "2026-12-09T17:00:12Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000034.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000035.bin",
+   "bytes": 783,
+   "modified": "2026-12-09T17:00:12Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000035.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000035.json",
+   "bytes": 649,
+   "modified": "2026-12-09T17:00:13Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000035.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000036.bin",
+   "bytes": 837,
+   "modified": "2026-12-09T17:00:13Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000036.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000036.json",
+   "bytes": 661,
+   "modified": "2026-12-09T17:00:14Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000036.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000037.bin",
+   "bytes": 945,
+   "modified": "2026-12-09T17:00:14Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000037.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000037.json",
+   "bytes": 674,
+   "modified": "2026-12-09T17:00:15Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000037.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000038.bin",
+   "bytes": 882,
+   "modified": "2026-12-09T17:00:15Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000038.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000038.json",
+   "bytes": 673,
+   "modified": "2026-12-09T17:00:16Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000038.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000039.bin",
+   "bytes": 756,
+   "modified": "2026-12-09T17:00:16Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000039.bin"
+  },
+  {
+   "key": "data/fig13/fractal-time/eye-live/v1/stream1024/c000039.json",
+   "bytes": 673,
+   "modified": "2026-12-09T17:00:16Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/eye-live/v1/stream1024/c000039.json"
+  }
+ ],
+ "step": "h = 1/2400 s; step k / 2400 = seconds"
+}

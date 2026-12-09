@@ -1,0 +1,88 @@
+{
+ "what": "Kaggle run numakoudsie/fig-13-eye-in-time v1 (eyetime1): parting times to 2000 s of (a) the 571,253 stored eye kicks that had not parted by 958 s and lie under the straightened views, (b) 1,335,994 fresh kicks of the 1536 x 1536 straightened view out to 600 J outside the stored window. Parting step int32: -1 never within 2000 s.",
+ "script": "tools/fig13/eye_time/kaggle_eyetime.py",
+ "launcher": "tools/fig13/eye_time/eyetime_launch.py",
+ "merge": "tools/fig13/eye_time/eye_time_data.py",
+ "inputs": {
+  "key": "data/fig13/fractal-time/runs/kaggle/eyetime1/eyetime_inputs.npz",
+  "sha256": "64a853e7c355e380966b09ce4568e1ed6122584245813520bcfaebcb092e329a",
+  "bytes": 1340906
+ },
+ "checks": {
+  "gpu_cpu": {
+   "kicks": 256,
+   "watch_steps": 360000,
+   "identical": 1.0,
+   "max_step_diff": 0,
+   "parted": 0.02734375,
+   "gpu_s": 31.21636438369751,
+   "cpu_s": 21.41885471343994
+  },
+  "stored_eye": {
+   "kicks": 512,
+   "identical": 1.0,
+   "max_step_diff": 0,
+   "max_stored_step": 1043543
+  },
+  "eye_none_within_stored": {
+   "rerun": 571253,
+   "parted_within_958s": 0
+  }
+ },
+ "finished": true,
+ "total_s": 19319.60927414894,
+ "done_kicks": 1907247,
+ "note": "No per-tile files exist: the script overwrote one merged array after each tile. Final states at 2000 s were not saved.",
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/eyetime1/ET.json",
+   "file": "ET.json",
+   "bytes": 6448,
+   "sha256": "e0295b2cb0c4201f7e15673e16b61484339514443fe1f5c87d97a5a6832ce752",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/eyetime1/ET.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/eyetime1/ET_eye_index.npy",
+   "file": "ET_eye_index.npy",
+   "bytes": 2285140,
+   "sha256": "77ecf88e6a7a36d100541b797c21e0333e767821b6bacafa7efa918d19e71d5d",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/eyetime1/ET_eye_index.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/eyetime1/ET_eye_tsteps.npy",
+   "file": "ET_eye_tsteps.npy",
+   "bytes": 2285140,
+   "sha256": "15fad3fd95ff58aac93966d83a7e44f43f7dbfa47ad018e7a6ac257ac184d5bd",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/eyetime1/ET_eye_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/eyetime1/ET_wide_index.npy",
+   "file": "ET_wide_index.npy",
+   "bytes": 5344104,
+   "sha256": "94f09301159721c06a22be4c3f2a19fe2e60917a3339ccdec61ec1d6a3422040",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/eyetime1/ET_wide_index.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/eyetime1/ET_wide_tsteps.npy",
+   "file": "ET_wide_tsteps.npy",
+   "bytes": 5344104,
+   "sha256": "630f5d90a7be0194428c57ed7c83e720694aa79dcfb5b41adad81697d324dc54",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/eyetime1/ET_wide_tsteps.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/eyetime1/fig-13-eye-in-time.log",
+   "file": "fig-13-eye-in-time.log",
+   "bytes": 8412,
+   "sha256": "d8485638a6e8ded4992caf0b7e978752c05c30da43f9c6e72f76697d611267ee",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/eyetime1/fig-13-eye-in-time.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/eyetime1/progress.log",
+   "file": "progress.log",
+   "bytes": 4356,
+   "sha256": "347535a8ed57e16317cd713445848b068ae2cb9dc3d2ee74c6043e0058b81670",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/runs/kaggle/eyetime1/progress.log"
+  }
+ ],
+ "stored_by": "GitHub Actions run 48021893105 on transit branch film-transit-eyetime-output"
+}

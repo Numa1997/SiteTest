@@ -22,3 +22,7 @@ commits as Numa Koudsie (170558205+Numa1997@users.noreply.github.com), no Claude
 
 ## Log
 - 21:35 UTC: started; state file written.
+- 22:00 UTC: survey run 48409984956 done (listing 5,675 keys, sha of eye files, eye1024 curve, r200, w1); survey branch deleted itself.
+- 22:20 UTC: step 1 done on branch: INVENTORY.md written, 10 branch-only indexes + GPU audit copied to main, 4 new indexes
+  (eye-live-v1, sweeps-yr, sweeps-v2-checks, scale-tests-shape-slider), eye-in-time-film.json updated. 0 keys without an index.
+  Scratch survey outputs: scratchpad sv/ (survey.json has the eye1024 curve, r200 and w1 numbers for sections 50 and 54).

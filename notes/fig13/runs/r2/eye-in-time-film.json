@@ -1,0 +1,176 @@
+{
+ "what": "Final 3-D film 'The eye, in time' (watch to 2000 s, kicks to 600 J, run eyetime1 + stored eye) and the data it draws.",
+ "page": "tools/fig13/gift/eye-in-time-3d.html (16 scenes, 172.5 s, 33 checks pass); data built by tools/fig13/eye_time/eye_time_data.py",
+ "video": "1080x1920, 30 fps, libx264 crf 23, 172.5 s",
+ "data_format": "inner_*/wide_*: parting time t* float32 (-1 never parted, NaN no strike) and RGB8 per pixel; layout and grids in stats.json",
+ "files": [
+  {
+   "file": "eye-in-time-3d.mp4",
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-3d.mp4",
+   "sha256": "a8c71f8812f150e5076f297b1370766779f8560ec4d531a145192860bb6981dd",
+   "bytes": 66584087,
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-3d.mp4"
+  },
+  {
+   "file": "stats.json",
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/stats.json",
+   "sha256": "b8eb7248e488fe4b0684972823f1c18f0b63b0e0f7e64695b70aa79f5a5b0b9f",
+   "bytes": 101059,
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/stats.json"
+  },
+  {
+   "file": "inner_t.bin",
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/inner_t.bin",
+   "sha256": "699aceacf88a2ad9c412da12f958fbf80f1d41b90aec3f0266a52279c4895407",
+   "bytes": 4194304,
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/inner_t.bin"
+  },
+  {
+   "file": "inner_rgb.bin",
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/inner_rgb.bin",
+   "sha256": "38799dae1936eef49672e32580cb6e61753bccc999fc3a0ac93f0db46e63b003",
+   "bytes": 3145728,
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/inner_rgb.bin"
+  },
+  {
+   "file": "wide_t.bin",
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/wide_t.bin",
+   "sha256": "2ad624d1c476bfa223d276d5183aeb8ee9b271945371880e26ac673227467bba",
+   "bytes": 9437184,
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/wide_t.bin"
+  },
+  {
+   "file": "wide_rgb.bin",
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/wide_rgb.bin",
+   "sha256": "bcd560d2c4e390c3bdb142154367562b3b599b46d2266cfdddd7c5bce1174760",
+   "bytes": 7077888,
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/wide_rgb.bin"
+  },
+  {
+   "file": "sheared.png",
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/sheared.png",
+   "sha256": "72b000cf0bf84a83b3d862880a4acc31de0b624ee6c8998cdb3c5e804acc75d7",
+   "bytes": 1526934,
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/sheared.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-2d-3d.mp4",
+   "bytes": 84486128,
+   "modified": "2026-12-08T14:42:49Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-2d-3d.mp4",
+   "sha256": "89112a318c186b4c28cd69636b4972d63a92da1bfc52fecd524a7fa7fb16aeee",
+   "file": "eye-in-time-2d-3d.mp4",
+   "role": "v2 film: 2-D beside 3-D, watch to 2000 s. Superseded, not shown."
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-3d-preview-958s.mp4",
+   "bytes": 38903142,
+   "modified": "2026-12-08T02:39:46Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-3d-preview-958s.mp4",
+   "sha256": "dd28c52c76cbf664bbb8eabb16318a1004597986b083eada506b52a5b3cdf03f",
+   "file": "eye-in-time-3d-preview-958s.mp4",
+   "role": "preview cut to 958 s. Superseded, not shown."
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-v3-512.mp4",
+   "bytes": 51862853,
+   "modified": "2026-12-09T14:45:50Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-v3-512.mp4",
+   "sha256": "32af60cf5c0893c7ad2b8d7efd585df83a90831545b7d7df49725d5ad296a588",
+   "file": "eye-in-time-v3-512.mp4",
+   "role": "v3 film, 512 grid, 288 s. Superseded, not shown."
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-v4-1024.mp4",
+   "bytes": 40910507,
+   "modified": "2026-12-09T17:18:53Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-v4-1024.mp4",
+   "sha256": "2dc2caae648bc24e2d27925ee1b2fabca41e9bbec46651d0c273092c99f2e312",
+   "file": "eye-in-time-v4-1024.mp4",
+   "role": "v4 film, 1024 grid to 3900 s, 1920x1080, 195.5 s, 17 scenes; height = parting speed. Placed in section 54, NOT YET JUDGED by Numa."
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/sheared13-v2.png",
+   "bytes": 1980628,
+   "modified": "2026-12-08T14:42:52Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/sheared13-v2.png",
+   "sha256": "2997ded5a41c1d19f66bfb081a3e0d2c2b6a6934f384e506b70570fb2aec7c0b",
+   "file": "sheared13-v2.png",
+   "role": "still of the straightened eye, v2 colours"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/sheared13-v3-512.png",
+   "bytes": 536428,
+   "modified": "2026-12-09T14:45:53Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/sheared13-v3-512.png",
+   "sha256": "807c7ac29365cb11d27ba42631b5667754e5f2d5789de2950aaa686242df8f70",
+   "file": "sheared13-v3-512.png",
+   "role": "still, v3 512 grid"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/sheared13-v4-1024.png",
+   "bytes": 1035682,
+   "modified": "2026-12-09T17:18:54Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/sheared13-v4-1024.png",
+   "sha256": "3a739e63a568aa380e6aed18754af4b7f8fb532f85e2cc2ded03f8c16b218df7",
+   "file": "sheared13-v4-1024.png",
+   "role": "still, v4 1024 grid (3900 s)"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/v3-test-sheet-1.jpg",
+   "bytes": 261074,
+   "modified": "2026-12-08T17:33:37Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/v3-test-sheet-1.jpg",
+   "sha256": "e5be4134164fefe022d6915c7ed36eb320f971c6669f13eb3cf0f9c24d33a2c9",
+   "file": "v3-test-sheet-1.jpg",
+   "role": "test sheet"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/v3-test-sheet-2.jpg",
+   "bytes": 175788,
+   "modified": "2026-12-08T17:33:38Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/v3-test-sheet-2.jpg",
+   "sha256": "a5e5346817af141dff388daa597ed21cafa8b5044ccbbf30a51adfddaabc6d11",
+   "file": "v3-test-sheet-2.jpg",
+   "role": "test sheet"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/v3b-3900s-test-sheet-1.jpg",
+   "bytes": 255532,
+   "modified": "2026-12-09T13:52:50Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/v3b-3900s-test-sheet-1.jpg",
+   "sha256": "9a87034f2b0948d73a619693ada34c0d93ed763342ed7783e6079a768acc857a",
+   "file": "v3b-3900s-test-sheet-1.jpg",
+   "role": "test sheet to 3900 s"
+  },
+  {
+   "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/v3b-3900s-test-sheet-2.jpg",
+   "bytes": 175003,
+   "modified": "2026-12-09T13:52:51Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/v3b-3900s-test-sheet-2.jpg",
+   "sha256": "a0749aed324e21788c0d27177cff8232450753574425b707147a72f9e46c53f0",
+   "file": "v3b-3900s-test-sheet-2.jpg",
+   "role": "test sheet to 3900 s"
+  }
+ ],
+ "stored_by": "GitHub Actions on transit branch film-transit-eyetime-film (self-deleting), read back and SHA-256 checked",
+ "v2_scale_film": {
+  "what": "eye in time, 2-D then 3-D (sooner = taller) then 3-D reversed (later = taller), 24 scenes, 288 s, 1080x1920, crf 23, on Fig. 13 colour scale v2 (fig13-scale-v2.json); 42 checks pass",
+  "made_by": "tools/fig13/gift/eye-in-time-v2.html (commit 410f8df) + tools/fig13/eye_time/render_par.cjs; sheared13-v2.png by tools/fig13/eye_time/sheared13.py with the v2 JSON",
+  "uploaded": "GitHub Actions run 48084533842, transit branch film-transit-eyetime-v2 (deleted itself); read back, SHA-256 matched",
+  "files": [
+   {
+    "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-2d-3d.mp4",
+    "bytes": 84486128,
+    "sha256": "89112a318c186b4c28cd69636b4972d63a92da1bfc52fecd524a7fa7fb16aeee"
+   },
+   {
+    "key": "data/fig13/fractal-time/2026-12-08/eye-in-time/sheared13-v2.png",
+    "bytes": 1980628,
+    "sha256": "2997ded5a41c1d19f66bfb081a3e0d2c2b6a6934f384e506b70570fb2aec7c0b"
+   }
+  ],
+  "status": "awaiting Numa's judgement; not on the site"
+ },
+ "films_status": "v1 eye-in-time-3d.mp4, v2 eye-in-time-2d-3d.mp4, preview 958 s, v3 512: superseded, kept in R2, not on the page. v4 1024: section 54 of the Fig. 13 page from 9 Dec, unjudged by Numa; comes out if he rejects it."
+}

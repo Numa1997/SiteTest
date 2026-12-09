@@ -1,0 +1,29 @@
+{
+ "what": "Fig. 13 colour scale of parting time, test (8 Dec 2026): scale table and two test stills, awaiting Numa's judgement.",
+ "scale": "fig13-scale.json: 64 knots (t, s) with s = 1 - (0.7 F + 0.3 G), stops, a 1024-entry colour table (CIELAB), measured numbers. Built by tools/fig13/scale/fig13_scale.py from wide_t.bin (data/fig13/fractal-time/2026-12-08/eye-in-time/).",
+ "stills": "tools/fig13/scale/stills.html ?which=a (eye at 2000 s, 600 J, 1080x1920) and ?which=b (bar, 1920x1080), screenshots in headless Chromium.",
+ "files": [
+  {
+   "file": "eye-2000s-600J-phone.png",
+   "key": "data/fig13/scale-tests/2026-12-08/eye-2000s-600J-phone.png",
+   "sha256": "f91e069486113be32cc5bddb356f52e5d2c0bb1f470f470f78d50c7b7472bc02",
+   "bytes": 622330,
+   "url": "https://phyeinusul.com/r2/data/fig13/scale-tests/2026-12-08/eye-2000s-600J-phone.png"
+  },
+  {
+   "file": "bar.png",
+   "key": "data/fig13/scale-tests/2026-12-08/bar.png",
+   "sha256": "1c336ca41f6fe5ae191b9c6e9a898ea013eb0b7fb248bae03eb7bac6f68bbc6e",
+   "bytes": 161263,
+   "url": "https://phyeinusul.com/r2/data/fig13/scale-tests/2026-12-08/bar.png"
+  },
+  {
+   "file": "fig13-scale.json",
+   "key": "data/fig13/scale-tests/2026-12-08/fig13-scale.json",
+   "sha256": "ea43b75e3ea69b5aaca36b9e04c8eaa56676757f0b9f78717055fb34d5aa4416",
+   "bytes": 35623,
+   "url": "https://phyeinusul.com/r2/data/fig13/scale-tests/2026-12-08/fig13-scale.json"
+  }
+ ],
+ "stored_by": "GitHub Actions run 48077204168 on transit branch film-transit-scale-stills (self-deleting), read back and SHA-256 checked"
+}

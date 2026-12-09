@@ -1,0 +1,22 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "written_by": "Fig. 13 organiser thread, 9 Dec 2026, from a bucket listing (run 48409984956); sha256 where the survey hashed the file",
+ "prefix": "data/fig13/fractal-time/runs/sweeps-v2-checks/",
+ "what": "Before/after check of the sparkle fix in the v2 shape maps (film + numbers). Not shown on the page; evidence for the #shapes station.",
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2-checks/sparkle-before-after.json",
+   "bytes": 574,
+   "modified": "2026-12-08T15:03:42Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/runs/sweeps-v2-checks/sparkle-before-after.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-v2-checks/sparkle-before-after.mp4",
+   "bytes": 329345,
+   "modified": "2026-12-08T15:03:41Z",
+   "url": "https://phyeinusul.com/r2/data/fig13/fractal-time/runs/sweeps-v2-checks/sparkle-before-after.mp4"
+  }
+ ]
+}
