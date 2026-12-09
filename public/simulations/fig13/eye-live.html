@@ -100,7 +100,8 @@ summary { cursor:pointer; color:var(--ink2); }
 </details>
 </main>
 <script>
-const R2 = '/r2/data/fig13/fractal-time/eye-live/v1/stream/', SCALE = '/r2/data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json';
+// the 1024 stream (stream1024/, same layout, N = 1024) is used as soon as it exists; until then the 512 stream
+const BASE = '/r2/data/fig13/fractal-time/eye-live/v1/', SCALE = '/r2/data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json';
 const $ = (id) => document.getElementById(id);
 let K, LUT, N = 512, H = 0.0004166666666666667, tEnd = 0, total = 0;
 // the scale's own function, copied verbatim from fig13-scale-v2.json (functions.javascript)
@@ -114,6 +115,7 @@ function fig13S(t, knots, sTail = 0.06, tEnd = 2000) {
 }
 function fig13RGB(t, knots, lut) { const s = fig13S(t, knots); return s === null ? [0, 0, 0] : lut[Math.min(lut.length - 1, Math.max(0, Math.round(s * (lut.length - 1))))]; }
 const pack = (c) => (0xff000000 | (c[2] << 16) | (c[1] << 8) | c[0]) >>> 0;
+let R2 = BASE + 'stream/';
 const key = (s) => R2 + 'c' + String(s).padStart(6, '0');
 // ---- the stored stream: every parting with its pixel and step, in time order
 let pix = new Uint32Array(0), stp = new Uint32Array(0), col = new Uint32Array(0), nEv = 0, meta = null;
@@ -201,6 +203,7 @@ document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawBar(); dirty = true; }, 120); });
 (async () => {
   const J = await fetch(SCALE).then(r => r.json()); K = J.knots; LUT = J.lut_1024;
+  try { if ((await fetch(BASE + 'stream1024/c000001.json', { method: 'HEAD' })).ok) R2 = BASE + 'stream1024/'; } catch (e) {}
   const top = await newestSeq(); if (!top) { $('clock').textContent = 'no recording stored yet'; return; }
   for (let s = 1; s <= top; s += 8) {
     const got = await Promise.all(Array.from({ length: Math.min(8, top - s + 1) }, (_, i) => load(s + i)));
