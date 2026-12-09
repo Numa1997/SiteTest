@@ -19,7 +19,9 @@
      interface, scale colours only in the eye and its colour bar); the eye drawn into a canvas of the screen's own device pixels with
      nearest-neighbour sampling, so it is sharp at any size; a clock in pendulum seconds; one sentence for the colours.
      Nothing is computed here but the drawing; every colour comes from the stored parting step through the scale's own function and
-     1024-colour table. -->
+     1024-colour table.
+     Since 9 December 2026 (organiser thread) it is also the station #eye-live of section 54 of the Fig. 13 note: ?embed=1 hides the
+     title and tells the parent page its height, as fig13/shapes.html does. -->
 
 <style>
 @font-face { font-family: 'Instrument Serif'; src: url(../../fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
@@ -57,7 +59,11 @@ button:active { opacity:.72; }
 #play { min-width:92px; }
 details { color:var(--muted); font-size:14.5px; margin-top:18px; line-height:1.55; max-width:760px; }
 summary { cursor:pointer; color:var(--ink2); }
+/* ?embed=1: inside the Fig. 13 page (station #eye-live); no title, the eye sized by the frame's width, not its height */
+html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6px; }
+html.embed #eyebox { width:min(58vw, 640px); }
 @media (max-width: 760px) {
+  html.embed #eyebox { width:100%; }
   main { padding:12px 12px 24px; } h1 { font-size:32px; } .sub { font-size:15px; margin-bottom:10px; }
   /* the eye spans the whole screen width; the colour bar lies under it */
   #stage { grid-template-columns: 1fr; gap:0; margin:0 -12px; }
@@ -94,7 +100,7 @@ summary { cursor:pointer; color:var(--ink2); }
 </div>
 <details>
 <summary>How this picture was made</summary>
-<p>A computer followed 205,892 starting points of the double pendulum, each with a twin that started 0.0001 rad away, for 3900 seconds of pendulum time (about an hour), in steps of 0.42 thousandths of a second. The moment a pendulum and its twin were 0.1 apart, that starting point had parted, and its time was stored.</p>
+<p>A computer followed <span id="npts">823,471</span> starting points of the double pendulum, each with a twin that started 0.0001 rad away, for 3900 seconds of pendulum time (about an hour), in steps of 0.42 thousandths of a second. The moment a pendulum and its twin were 0.1 apart, that starting point had parted, and its time was stored.</p>
 <p>This page replays those stored times. Nothing is computed here: each dot lights up at its own stored time, in the colour that time has on the Fig. 13 colour scale. “Real time” plays one second of pendulum time per second; the whole hour then takes an hour. At 100× faster it takes 39 seconds.</p>
 <p>Across, the spin of the strike; up, its fold (the straightened eye of Fig. 13), out to 600 J.</p>
 </details>
@@ -103,6 +109,7 @@ summary { cursor:pointer; color:var(--ink2); }
 // the 1024 stream (stream1024/, same layout, N = 1024) is used as soon as it exists; until then the 512 stream
 const BASE = '/r2/data/fig13/fractal-time/eye-live/v1/', SCALE = '/r2/data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json';
 const $ = (id) => document.getElementById(id);
+if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');
 let K, LUT, N = 512, H = 0.0004166666666666667, tEnd = 0, total = 0;
 // the scale's own function, copied verbatim from fig13-scale-v2.json (functions.javascript)
 function fig13S(t, knots, sTail = 0.06, tEnd = 2000) {
@@ -201,6 +208,10 @@ $('restart').onclick = () => { tp = 0; setPlaying(true); };
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
   speed = +b.dataset.v; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawBar(); dirty = true; }, 120); });
+if (document.documentElement.classList.contains('embed') && parent !== window) {      // the Fig. 13 page sizes its frame to this page
+  const tell = () => parent.postMessage({ fig13: 'height', h: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom + scrollY) + 8 }, location.origin);
+  new ResizeObserver(tell).observe(document.querySelector('main')); tell();
+}
 (async () => {
   const J = await fetch(SCALE).then(r => r.json()); K = J.knots; LUT = J.lut_1024;
   try { if ((await fetch(BASE + 'stream1024/c000001.json', { method: 'HEAD' })).ok) R2 = BASE + 'stream1024/'; } catch (e) {}
@@ -209,6 +220,7 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() 
     const got = await Promise.all(Array.from({ length: Math.min(8, top - s + 1) }, (_, i) => load(s + i)));
     for (const [m, b] of got) append(b, m);
   }
+  $('npts').textContent = fmt(total);
   blank(); drawBar(); requestAnimationFrame(frame);
 })().catch((e) => { $('clock').textContent = 'could not load the recording: ' + e.message; });
 </script>

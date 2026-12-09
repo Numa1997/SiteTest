@@ -1,0 +1,16 @@
+<svg viewBox="0 0 640 300" role="img" aria-label="Share of the 823,471 starting points parted, against the time on the watch, 0.1 s to 3900 s" style="width:100%;max-width:640px;height:auto;font:12px 'IBM Plex Mono',monospace">
+<rect x="64" y="20" width="552" height="232" fill="none" stroke="#bfb2a3"/>
+<line x1="64.0" y1="252" x2="64.0" y2="257" stroke="#7a6a5e"/><text x="64.0" y="271" text-anchor="middle" fill="#7a6a5e">0.1</text>
+<line x1="184.2" y1="252" x2="184.2" y2="257" stroke="#7a6a5e"/><text x="184.2" y="271" text-anchor="middle" fill="#7a6a5e">1</text>
+<line x1="304.5" y1="252" x2="304.5" y2="257" stroke="#7a6a5e"/><text x="304.5" y="271" text-anchor="middle" fill="#7a6a5e">10</text>
+<line x1="424.7" y1="252" x2="424.7" y2="257" stroke="#7a6a5e"/><text x="424.7" y="271" text-anchor="middle" fill="#7a6a5e">100</text>
+<line x1="544.9" y1="252" x2="544.9" y2="257" stroke="#7a6a5e"/><text x="544.9" y="271" text-anchor="middle" fill="#7a6a5e">1000</text>
+<text x="56" y="256.0" text-anchor="end" fill="#7a6a5e">0 %</text>
+<text x="56" y="191.6" text-anchor="end" fill="#7a6a5e">5 %</text>
+<text x="56" y="127.1" text-anchor="end" fill="#7a6a5e">10 %</text>
+<text x="56" y="62.7" text-anchor="end" fill="#7a6a5e">15 %</text>
+<line x1="542.7" y1="20" x2="542.7" y2="252" stroke="#bfb2a3" stroke-dasharray="4 4"/><text x="538.7" y="200.4" text-anchor="end" fill="#7a6a5e">958 s</text>
+<line x1="581.1" y1="20" x2="581.1" y2="252" stroke="#bfb2a3" stroke-dasharray="4 4"/><text x="585.1" y="200.4" text-anchor="start" fill="#7a6a5e">2000 s</text>
+<polyline points="97.1,252.0 100.2,252.0 108.8,252.0 117.4,251.9 126.0,251.9 134.6,251.8 143.2,251.6 151.8,251.4 160.4,251.1 169.0,250.4 177.6,249.6 186.2,248.2 194.8,246.2 203.4,243.2 212.0,239.1 220.5,233.7 229.1,226.4 237.7,216.5 246.3,203.1 254.9,186.4 263.5,167.7 272.1,147.5 280.7,129.6 289.3,114.0 297.9,102.0 306.5,92.8 315.1,85.3 323.7,79.1 332.3,73.8 340.9,69.0 349.5,64.8 358.1,61.2 366.7,57.9 375.3,55.2 383.9,53.0 392.5,50.8 401.1,49.1 409.7,47.5 418.3,46.2 426.9,45.2 435.5,44.3 444.1,43.5 452.7,42.8 461.3,42.3 469.9,41.8 478.5,41.4 487.0,41.0 495.6,40.6 504.2,40.3 512.8,40.0 521.4,39.7 530.0,39.4 538.6,39.1 547.2,38.9 555.8,38.6 564.4,38.2 573.0,37.8 581.6,37.3 590.2,36.6 598.8,35.8 607.4,34.6 616.0,33.7" fill="none" stroke="#8c1d2c" stroke-width="2"/>
+<circle cx="616.0" cy="33.7" r="3" fill="#8c1d2c"/><text x="610.0" y="25.7" text-anchor="end" fill="#3b2f2a">16.9 % at 3900 s</text>
+<text x="340.0" y="292" text-anchor="middle" fill="#3b2f2a">time on the watch, seconds (logarithmic)</text></svg>
