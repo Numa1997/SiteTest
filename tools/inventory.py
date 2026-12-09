@@ -96,6 +96,7 @@ RULES = [
     (r'tools/fig13/eye_live/fill_inputs\.sh', 'Fig. 13 eye watch, 1024 fill on GitHub runners: fetches the 512 setup and checkpoint from R2 with SHA-256 checks.', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/eye_live/fill_workflow\.yml', 'Fig. 13 eye watch, 1024 fill on GitHub runners: template of the temporary workflow (test, shards, gather and store).', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/eye_live/fill_gh_launch\.py', 'Fig. 13 eye watch, 1024 fill on GitHub runners: makes and pushes the branch that starts the workflow.', 'docs/simulations/fig13-fractal-time.md'),
+    (r'tools/fig13/eye_live/stream1024\.py', 'Fig. 13 eye watch: turns the merged 1024 eye into the live player\'s 1024 parting stream (stream1024/ in R2).', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/eye_live/lyap_check\.py', 'Fig. 13 eye watch: Lyapunov exponents of random points per class (shear, chaos, never parted) to test the shear label.', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/eye_live/fill_merge\.py', 'Fig. 13 eye watch, 1024 fill: joins a 512 checkpoint and a fill checkpoint of the same step into one 1024 eye, with checks and the list of differing test points.', 'docs/simulations/fig13-fractal-time.md'),
     (r'tools/fig13/eye_live/store\.py', 'Fig. 13 endless eye watch: sends checkpoints, pictures and logs to R2 through a temporary transit branch and its workflow; never overwrites a key.', 'docs/simulations/fig13-fractal-time.md'),
