@@ -45,14 +45,14 @@ parting time t*.
   2.5 % of the energy by 2000 s on regular orbits (`checks.py`, test 4), which shifts their frequencies; with the projection the error stays
   near 3e-12. Chaotic divergence itself is measured, never corrected (`notes/fig13/eye-live/error-control.md`).
 - `dp_kernel.c` records the first crossings of the twin gap at 1e-3, 1e-2 and 1e-1. The growth ratio (t3 - t2)/(t2 - t1) is 1 for
-  exponential growth and 10 for linear growth: chaos at 2 or less, shear (two regular orbits drifting apart in phase) at 5 or more. Shear
-  partings are painted blue-grey, never on the chaos scale.
+  exponential growth and 10 for linear growth: class 1 at 2 or less, class 2 ("shear") at 5 or more, class 3 between. The class is
+  stored, but no page shows it any more.
   Checked on 9 December 2026 and found wrong for most shear flags (`lyap_check.py`, results in R2 under
   `eye-live/v1/checks/lyap-check-2026-12-09/`): over 0 to 2100 s, 400 shear-flagged points have median Lyapunov exponent 1.11/s,
   400 chaos points 1.22/s, 400 never-parted points 0.024/s; 86 % of the shear flags lie above 0.2/s, where only 1 of the 400
   never-parted points lies. Mechanism: when the gap crosses 1e-3 and 1e-2 within one swing, the crossing times follow the swing,
-  not the growth law. The class field is still written as before (the merge with the 1024 fill relies on the same fields); the
-  blue-grey colour and the page's shear text are left to Numa's decision.
+  not the growth law. The class field is still written as before (the merge with the 1024 fill relies on the same fields); since
+  9 December 2026 the live player colours every parting by its time on scale v2 and shows no class.
 - Every 100 s of pendulum time: a read-only checkpoint (8 float64 per kick, the three crossing steps, class, energies, gaps) and, with
   `--pictures`, `picture.py` draws one portrait picture on the frozen Fig. 13 scale v2. Every 500 s `store.py` sends the new checkpoints
   (one per 500 s), pictures and the log to R2 under `data/fig13/fractal-time/eye-live/v1/` (each key once).
@@ -61,7 +61,7 @@ parting time t*.
   sorted by step) and `stream/c<seq>.json` (the stretch, the counts, the wall-clock time of the checkpoint, the compute rate, the last upload
   latency), plus `pics/t<s>.json`, the numbers of each picture; then sends what is new to R2 with `store.py`, one upload at a time.
 - `public/simulations/fig13/eye-live.html` plays the eye as a stream: it finds the newest chunk with HEAD requests, loads all of them, and
-  lights each pixel at its parting time in scale v2 (shear blue-grey). It plays at the measured compute rate, a buffer of 100 s plus
+  lights each pixel at its parting time in scale v2, whatever its class. It plays at the measured compute rate, a buffer of 100 s plus
   rate x (upload latency + 120 s) behind the frontier, so it never waits; it looks for new chunks every 30 s. Buttons: live, x10, x100,
   from 0 s. If the container restarts, the engine and live.py must be started again (engine.py resumes from the newest checkpoint).
   State of the run: `notes/fig13/eye-live/state.md`.
