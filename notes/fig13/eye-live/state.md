@@ -45,6 +45,13 @@ web-tool-ladder; one line per milestone (Berlin times); no frequent polling; com
 - 9 Dec: kaggle1 still RUNNING at 08:00 Berlin (Kaggle CPU slower than the container). Its guard stops it at a checkpoint after 11 h
   (~10:16 Berlin), then live.py once + land.json; output is saved only on a clean exit. Numa 08:50 Berlin: "Can we stop and save the
   current data?" -> card: cancelling a batch run likely discards its output; recommended letting it stop itself. Landing reminder 10:35 Berlin.
+- 9 Dec 09:30-09:35 Berlin, Numa: run ONLY the missing points on a Kaggle GPU and store the data; the GPU output must slot exactly into
+  the 512 data; compute nothing until the CPU run has landed, and end the fill at the pendulum time the CPU run reached.
+  Built (no data computed): fill.py (lattice x_k = -R + (k+1)/1024*2R; 512 points = even (row, col), bit for bit; 617,579 new points;
+  integrator = dp_kernel.c in numba for GPU and CPU, identical parting steps to the C kernel on 64 points), kaggle_fill.py,
+  fill_launch.py, fill_merge.py (dry merge on 2100 s: all checks pass; old values copied exactly). Rehearsal on 3,000 points to 200 s:
+  test 60/60 identical, 1.7 s/s on the processor. Card: only P100/V100/A100/H100 (P100 may be retired on Kaggle; a T4 stops the job).
+  Next: land kaggle1 (10:35 Berlin), read its last step, launch the fill to that step, land it under fill1024/, merge, report.
 
 ## Left
 - Verify the first upload (container: run1/stored/*.json, eyelive/store.log) after 500 s; check the picture key answers.
