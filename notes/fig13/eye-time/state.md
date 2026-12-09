@@ -133,3 +133,6 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
 - The 1024 lattice is the 512 one refined: kicks sit at -R + (col + 1) cw, half a cell off pixel centres. eye_live_data.py finds the offset
   (grid_off in stats.json source); the v4 page uses it in the shader, texelOf, kickAt and the read-back check. All checks pass, no script errors.
 - Build: PAGE=eye-in-time-v4.html OUTNAME=eye-in-time-v4-1024 build_v3.sh WORK x/eye1024/k0009360000.npz x/eye1024/setup1024.npz (inputs pre-placed in WORK/in).
+- 9 Dec 18:19 Berlin: v4 film at 1024 STORED in R2: data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-v4-1024.mp4
+  (40,910,507 B, sha 2dc2caae648bc24e2d27925ee1b2fabca41e9bbec46651d0c273092c99f2e312, 195.5 s, 1920x1080, 5865 frames) and sheared13-v4-1024.png
+  (sha 3a739e63...); workflow run 48359985545 read both back. 823,471 strikes, 16.9 % parted by 3900 s. Awaiting Numa's judgement; not on the site.
