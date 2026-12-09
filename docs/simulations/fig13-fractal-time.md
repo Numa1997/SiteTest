@@ -60,10 +60,17 @@ parting time t*.
   parting stream, `stream/c<seq>.bin` (the starting points that parted in that 100 s: uint32 pixel, uint32 parting step, uint8 class,
   sorted by step) and `stream/c<seq>.json` (the stretch, the counts, the wall-clock time of the checkpoint, the compute rate, the last upload
   latency), plus `pics/t<s>.json`, the numbers of each picture; then sends what is new to R2 with `store.py`, one upload at a time.
-- `public/simulations/fig13/eye-live.html` plays the eye as a stream: it finds the newest chunk with HEAD requests, loads all of them, and
-  lights each pixel at its parting time in scale v2, whatever its class. It plays at the measured compute rate, a buffer of 100 s plus
-  rate x (upload latency + 120 s) behind the frontier, so it never waits; it looks for new chunks every 30 s. Buttons: live, x10, x100,
-  from 0 s. If the container restarts, the engine and live.py must be started again (engine.py resumes from the newest checkpoint).
+- `public/simulations/fig13/eye-live.html` replays the recorded eye (redesign of 9 December, Fig. 13 colours: ink, muted, line and the rose
+  accent; scale v2 colours appear only in the eye and its colour bar). It reads `stream1024/` (the same layout with N = 1024) when
+  its first chunk exists, otherwise `stream/` (N = 512). It finds the newest chunk with HEAD requests, loads all of them, and
+  lights each pixel at its parting time in scale v2, whatever its class. The eye is drawn from an N x N offscreen picture into a canvas at the
+  screen's own pixel count, without smoothing, so each starting point stays a sharp square. Phone: the eye spans the full width, a horizontal
+  colour bar with ticks below it, then the clock and controls; desktop: the eye (at most 720 px), a vertical colour bar, and the clock and
+  controls to the right. Controls: Play/Pause, "Restart from 0 s", speed "real time", "10x faster" (default), "100x faster". The clock counts
+  pendulum seconds and the speeds are pendulum seconds per second (1, 10, 100), not multiples of the compute rate: the old page scaled them
+  by the compute rate (0.045 s/s on Kaggle), so its buttons seemed to do nothing. It stops at the end of the recording, and Play then starts
+  again from 0 s. Clock and count text are rewritten every 250 ms.
+  If the container restarts, the engine and live.py must be started again (engine.py resumes from the newest checkpoint).
   State of the run: `notes/fig13/eye-live/state.md`.
 - From 2100 s to 7200 s (Numa, 8 December: stop at 7200 s; run on Kaggle CPU, resumed from R2), because the container is shut down
   a few minutes after its thread goes quiet. `transit.py store LOCAL=REL` puts a file in R2 (the 2100 s checkpoint went first);
