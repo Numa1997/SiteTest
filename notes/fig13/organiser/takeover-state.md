@@ -26,3 +26,17 @@ commits as Numa Koudsie (170558205+Numa1997@users.noreply.github.com), no Claude
 - 22:20 UTC: step 1 done on branch: INVENTORY.md written, 10 branch-only indexes + GPU audit copied to main, 4 new indexes
   (eye-live-v1, sweeps-yr, sweeps-v2-checks, scale-tests-shape-slider), eye-in-time-film.json updated. 0 keys without an index.
   Scratch survey outputs: scratchpad sv/ (survey.json has the eye1024 curve, r200 and w1 numbers for sections 50 and 54).
+- (Times above are approximate; some were logged about 1 h off.)
+- PR 270 merged (b0fc73a9): inventory + indexes. PR 271 merged (793051da): section 54 #t-eye-long, eqs 91-94, Fig 54.1-54.3,
+  station #eye-live, section 50 r200 + w1, old 54 now 55. PR 272 merged (8d7a0344): six sims store r2, check_store_r2.py PASS
+  (public/data tree hash unchanged), harness 12/12. PR 273 merged (eaa1ed9d): eye-live loads c1..c39 directly, no 404 probes,
+  phone resize error fixed.
+- Live checks via branch film-transit-organiser-live-2153 (Playwright in a GitHub job, bypassCSP; its Chromium 131 cannot decode
+  H.264, so MP4s checked by Range request). Phone was 23 px too wide: KaTeX's hidden MathML (position: absolute, no positioned
+  ancestor) escaped the sideways-scrolling data-checks table #c-checks (table since 016f4e8b; newer local Chromium hides it).
+  Found by hiding elements one by one on the live page; tried by injected styles. PR 274 (78f6df89): .ptab position: relative.
+  PR 275 (b3a2f92f) is an empty duplicate of 274 (my branch slip; changes nothing).
+- Live check 5 (run 48420895239), after PR 274: phone and desktop overflow 0, 0 failed requests, 0 page errors, 94 tags, still
+  1920x1080, eye-live station clock running, shapes ready, watch-wall pages and eye-live alone load, redirects 200, 5 MP4s 206
+  video/mp4 ftyp. Transit branch deleted itself.
+- DONE; final report posted. Open only: Numa's judgement of the v4 eye film (it comes out if he rejects it).
