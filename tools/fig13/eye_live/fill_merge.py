@@ -37,6 +37,7 @@ chk['fill_points_bitwise'] = bool(np.array_equal(D['idx'], F['idx']) and np.arra
 allidx = np.concatenate([LT['idx'][old], F['idx']])
 chk['every_point_once'] = bool(allidx.size == LT['idx'].size and np.array_equal(np.sort(allidx), LT['idx']))
 chk['fill_none_old'] = not bool(old[fpos].any())
+chk['all_finite'] = bool(np.isfinite(C['S']).all() and np.isfinite(D['S']).all())
 print(json.dumps(chk))
 if not all(chk.values()): raise SystemExit('merge refused: ' + ', '.join(x for x, v in chk.items() if not v))
 # assemble, in lattice order

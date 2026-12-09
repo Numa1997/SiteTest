@@ -176,7 +176,8 @@ if rep['passed']:
     log(f'fill on {NG} card(s): {n} points from step {k0} ({k0 * H:.1f} s) to {STOP_STEP} ({STOP_STEP * H:.1f} s)')
     def mark(k, S, TS, T1, T2, nact, nst):
         global dEmax
-        act = TS < 0; E = phys.energy(*S[:4]); Et = phys.energy(*S[4:]); rel = np.maximum(np.abs(E - E0), np.abs(Et - E0t)) / np.maximum(E0, 1e-12)
+        rest = fill.rest_fix(S, F['p1'], F['p2'])        # the lattice centre starts at rest (fill.rest_fix)
+        act = TS < 0; E = phys.energy(*S[:4]); Et = phys.energy(*S[4:]); rel = np.maximum(np.abs(E - E0), np.abs(Et - E0t)) / np.maximum(np.where(rest, E0t, E0), 1e-12)
         dEmax = np.maximum(dEmax, np.where(act, rel, 0).astype(np.float32))
         gap = np.where(act, np.log10(np.maximum(np.sqrt(((S[:4] - S[4:]) ** 2).sum(0)), 1e-300)), np.log10(phys.THR)).astype(np.float32)
         cls, ratio = classes(T1, T2, TS); e = np.zeros(0)
@@ -186,10 +187,11 @@ if rep['passed']:
         if pk > 0 and pk % UPLOAD and os.path.exists(f'{RUN}/ckpt/fill-k{pk:010d}.npz'):
             for ext in ('.npz', '.sha256'): os.chmod(f'{RUN}/ckpt/fill-k{pk:010d}{ext}', 0o644); os.remove(f'{RUN}/ckpt/fill-k{pk:010d}{ext}')
         now = time.time(); r = MARK * H / (now - tw[-1]); tw.append(now); tm['rate'].append([k, r, int(nact)])
-        log(f't = {k * H:8.1f} s: still together {act.sum()}/{n}; max rel. energy error {rel[act].max() if act.any() else 0:.2e}; '
+        log(f't = {k * H:8.1f} s: still together {act.sum()}/{n}; max rel. energy error {rel[act & ~rest].max() if (act & ~rest).any() else 0:.2e}; '
             f'parted: chaos {(cls == 1).sum()}, shear {(cls == 2).sum()}, between {(cls == 3).sum()}, unmeasured {(cls == 4).sum()}; '
             f'{r:.3f} s of pendulum time per s; ckpt sha {s[:12]}')
-        if act.any() and rel[act].max() > E_TOL: log(f'STOP: energy error {rel[act].max():.2e} above {E_TOL:g}'); return True
+        chk = act & ~rest                  # the resting centre is left out: its twin holds 7e-8 J, so float64 rounding alone (1e-15 J) reads as 1.6e-8
+        if chk.any() and rel[chk].max() > E_TOL: log(f'STOP: energy error {rel[chk].max():.2e} above {E_TOL:g}'); return True
         if now - T0 > WALL_LIMIT_S: log('wall clock near the session limit: stopped after this checkpoint'); return True
         return False
     kend, *_ = run(np.ascontiguousarray(state['S']), state['TS'].copy(), state['T1'].copy(), state['T2'].copy(), E0, E0t, k0, STOP_STEP, mark)
