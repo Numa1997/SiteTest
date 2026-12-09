@@ -279,7 +279,7 @@ catalog and Portfolios pages use its fonts and tokens (`--tex`, `--line-strong`,
 | Mathematics | `.paper .katex` at 1.06 em, `.katex-display` (quote ground, 2 px wine edge, scrolls sideways; room for the equation number), `.eqnote` | [60–67](../public/styles/paper.css#L60-L67) |
 | Figures | `.pfig`, `.pfig__plate` (white, outlined, 12 px padding), `.pfig__row`, `figcaption`, `.pfig__n`; text classes inside inline SVG: `.m` (maths italic), `.mu` (upright), `.tick`, `.lbl`, `.acc` | [70–83](../public/styles/paper.css#L70-L83) |
 | Boxes | `.pbox`, `.pbox__t`, `.pbox--ex` (exercise: tan edge), `.star` | [86–91](../public/styles/paper.css#L86-L91) |
-| Tables and references | `.ptab`, `.prefs` | [94–98](../public/styles/paper.css#L94-L98) |
+| Tables and references | `.ptab` (scrolls sideways; `position: relative` so KaTeX's hidden, absolutely placed MathML stays inside the scroll box instead of widening the phone page, found 9 Dec 2026), `.prefs` | [94–98](../public/styles/paper.css#L94-L98) |
 
 **Breakpoints.** ≤ 960 px: contents above the text, laid out in columns of at least 220 px
 ([100–104](../public/styles/paper.css#L100-L104)). ≤ 640 px: smaller abstract, body (17 px) and headings, two-figure rows stack
