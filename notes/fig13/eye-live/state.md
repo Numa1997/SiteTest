@@ -42,6 +42,9 @@ web-tool-ladder; one line per milestone (Berlin times); no frequent polling; com
   Kaggle run kaggle1 launched 23:23 Berlin: https://www.kaggle.com/code/numakoudsie/fig-13-eye-watch-to-7200 (v1, CPU, private, 12 h
   timeout, code at main 1eb90fad). Expected end ~06:00-07:15 Berlin (9 Dec) at 0.19-0.22 s/s; it stops itself by 10:25 at the latest.
   Landing: python3 tools/fig13/eye_live/transit.py kaggle numakoudsie/fig-13-eye-watch-to-7200 kaggle1, then check the player.
+- 9 Dec: kaggle1 still RUNNING at 08:00 Berlin (Kaggle CPU slower than the container). Its guard stops it at a checkpoint after 11 h
+  (~10:16 Berlin), then live.py once + land.json; output is saved only on a clean exit. Numa 08:50 Berlin: "Can we stop and save the
+  current data?" -> card: cancelling a batch run likely discards its output; recommended letting it stop itself. Landing reminder 10:35 Berlin.
 
 ## Left
 - Verify the first upload (container: run1/stored/*.json, eyelive/store.log) after 500 s; check the picture key answers.
