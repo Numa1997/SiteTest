@@ -47,6 +47,12 @@ parting time t*.
 - `dp_kernel.c` records the first crossings of the twin gap at 1e-3, 1e-2 and 1e-1. The growth ratio (t3 - t2)/(t2 - t1) is 1 for
   exponential growth and 10 for linear growth: chaos at 2 or less, shear (two regular orbits drifting apart in phase) at 5 or more. Shear
   partings are painted blue-grey, never on the chaos scale.
+  Checked on 9 December 2026 and found wrong for most shear flags (`lyap_check.py`, results in R2 under
+  `eye-live/v1/checks/lyap-check-2026-12-09/`): over 0 to 2100 s, 400 shear-flagged points have median Lyapunov exponent 1.11/s,
+  400 chaos points 1.22/s, 400 never-parted points 0.024/s; 86 % of the shear flags lie above 0.2/s, where only 1 of the 400
+  never-parted points lies. Mechanism: when the gap crosses 1e-3 and 1e-2 within one swing, the crossing times follow the swing,
+  not the growth law. The class field is still written as before (the merge with the 1024 fill relies on the same fields); the
+  blue-grey colour and the page's shear text are left to Numa's decision.
 - Every 100 s of pendulum time: a read-only checkpoint (8 float64 per kick, the three crossing steps, class, energies, gaps) and, with
   `--pictures`, `picture.py` draws one portrait picture on the frozen Fig. 13 scale v2. Every 500 s `store.py` sends the new checkpoints
   (one per 500 s), pictures and the log to R2 under `data/fig13/fractal-time/eye-live/v1/` (each key once).
