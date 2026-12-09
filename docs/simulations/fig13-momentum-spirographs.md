@@ -497,3 +497,15 @@ Film C, *A swing you can't predict* (9:04, 50 scenes, five parts, 1080 × 1920; 
   `preload="metadata"` and `#t=0.5` show its first frame. The page's CSS `.pfig--film video.is-wide` gives landscape films their own aspect
   ratio. It is not in the films panel, whose films are portrait 9:16. `part5_check.cjs` now expects three Part V videos.
 
+- 9 December 2026 (organiser thread, takeover): the curve B indexes are on main now (PR 270).
+- Section 54 "The eye watched for an hour" (`#t-eye-long`, equations 91 to 94; "Limits, problems and sources" is now section 55). The
+  merged eye of 823,471 starting points watched to step 9,360,000 = 3900 s (RK4 at 1/2400 s with energy projection; why the step was made
+  finer, and what that changes against the older 958 s and 2000 s eyes); Figure 54.1 (`fig-eyelong.svg`, slot `@FIG_EYELONG@`, drawn by
+  `tools/fig13/organiser/eye_long.py` from the survey numbers in R2 `data/fig13/fractal-time/eye-live/v1/checks/organiser-survey-2026-12-09/survey.json`):
+  16.93 % parted by 3900 s, about one more per second still at the end. Station `#eye-live` (iframe `fig13/eye-live.html?embed=1`, kind
+  auto: the page sizes the frame from the player's height message). Figure 54.2: the still `sheared13-v4-1024.png` from R2 (2-D).
+  Figure 54.3: the film `eye-in-time-v4-1024.mp4` (portrait 1080 × 1920, 3:15; poster `images/fig13/films/eye-v4.webp`); its caption states
+  the height axis (parting speed 1/t*, up = faster) and that the 3-D scenes follow the 2-D ones. Not in the films panel.
+- Section 50 now says that run r200 followed r1's 1,994,237 black strikes below 200 J to 958 s (1,007 more parted, shares unchanged) and
+  gives the trunk-edge profile of run w1 (edge about 1° wide near 65.8–66.2°, 0.2° further out at 958 s). Section 52 updated to match.
+- `part5_check.cjs` now expects 16 Part V sections, tags 70 to 94 and four videos.
