@@ -2,7 +2,9 @@
 # mode "store":  store every file of transit/manifest.json in R2 (each key once: tools/sims/r2.py never overwrites, reads back, compares SHA-256).
 # mode "kaggle": download the output of the finished Kaggle kernel R["kernel"], read its land.json (written by kaggle_watch.py: the files
 #                that go to R2 and their keys under the eye-live prefix), check each file's SHA-256 against land.json, store them in R2.
-# Both modes end by deleting the branch, so nothing of this stays in git.
+# mode "stream1024": download the merged 1024 eye from R["url"], check its SHA-256, write the player's 1024 stream with stream1024.py
+#                and store each chunk under the eye-live prefix at stream1024/.
+# All modes end by deleting the branch, so nothing of this stays in git.
 import json, os, sys, hashlib, subprocess
 sys.path.insert(0, 'transit'); import r2
 R = json.load(open('transit/request.json'))
@@ -14,6 +16,12 @@ def store(path, key, want=None):
 open('transit/delete-branch', 'w').close()
 if R['mode'] == 'store':
     for f in json.load(open('transit/manifest.json'))['files']: store(os.path.join('transit', f['path']), f['key'], f['sha256'])
+elif R['mode'] == 'stream1024':     # the player's 1024 stream from the merged eye in R2 (stream1024.py, copied to transit/)
+    import urllib.request
+    src = 'transit/eye1024.npz'; urllib.request.urlretrieve(R['url'], src)
+    if sha(src) != R['sha256']: raise SystemExit(f"{R['url']}: SHA-256 {sha(src)} differs from {R['sha256']}")
+    subprocess.run([sys.executable, 'transit/stream1024.py', src, 'transit/s'], check=True)
+    for x in sorted(os.listdir('transit/s')): store(os.path.join('transit/s', x), R['prefix'] + 'stream1024/' + x)
 elif R['mode'] == 'kaggle':
     d = 'transit/raw'; os.makedirs(d, exist_ok=True)
     subprocess.run(['kaggle', 'kernels', 'output', R['kernel'], '-p', d], check=True)

@@ -103,6 +103,10 @@ parting time t*.
   points into interleaved shards, one runner each (`fill_shard.py`, state saved every 500 s), joins them into the engine's checkpoint
   format and runs the merge (`fill_gather.py`), stores every file in R2 once under the same `fill1024/` keys as the Kaggle route plus
   `logs/fill-<tag>.log`, `runs/<tag>-timing.json` and `runs/<tag>-land.json` (`fill_store.py`), and deletes its branch.
+  `stream1024.py EYE1024.npz OUTDIR` turns the merged eye into the player's 1024 stream (`stream1024/c<seq>.bin` and `.json`, the layout of
+  `stream/` with N = 1024 and pixel = row * 1024 + column), one chunk per 100 s, copied from the stored parting steps; the live player uses
+  it as soon as `stream1024/c000001.json` exists in R2. `transit.py stream1024 URL SHA256` runs it in a transit job (the merged eye is
+  downloaded from its R2 address and checked by SHA-256 there, because the container cannot reach R2) and stores the chunks.
 
 ## Islands, the Jacobi metric and the film "One pendulum, one ruler" (big-space session, 6–7 December 2026)
 - `kaggle_topology.py` (Kaggle CPU, run `fig-13-topology`): at 40 J the strobe section θ₁ = 0, ω₁ > 0 of 290 motions (the calm and wild
