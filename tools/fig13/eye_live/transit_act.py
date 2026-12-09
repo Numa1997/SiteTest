@@ -17,8 +17,8 @@ open('transit/delete-branch', 'w').close()
 if R['mode'] == 'store':
     for f in json.load(open('transit/manifest.json'))['files']: store(os.path.join('transit', f['path']), f['key'], f['sha256'])
 elif R['mode'] == 'stream1024':     # the player's 1024 stream from the merged eye in R2 (stream1024.py, copied to transit/)
-    import urllib.request
-    src = 'transit/eye1024.npz'; urllib.request.urlretrieve(R['url'], src)
+    src = 'transit/eye1024.npz'   # curl, as fill_inputs.sh: the site refuses Python's urllib (HTTP 403)
+    subprocess.run(['curl', '-fsSL', '--retry', '3', R['url'], '-o', src], check=True)
     if sha(src) != R['sha256']: raise SystemExit(f"{R['url']}: SHA-256 {sha(src)} differs from {R['sha256']}")
     subprocess.run([sys.executable, 'transit/stream1024.py', src, 'transit/s'], check=True)
     for x in sorted(os.listdir('transit/s')): store(os.path.join('transit/s', x), R['prefix'] + 'stream1024/' + x)
