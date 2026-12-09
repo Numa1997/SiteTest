@@ -1,0 +1,58 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/full-tails-r200/",
+ "note": "Raw output of Kaggle notebook numakoudsie/fig-13-full-tails-r200 v1 (7 Dec 2026 23:54 to 8 Dec 02:20 Berlin, 2 x T4, 8,755 s GPU): the rings 0-200 J of r1 (2001 energies x 2048 angles), the 1,994,237 starts not parted at 300 units that r1 pass B did not follow, watched to 3000 units (958 s). index = flat start index i*2048+j; tsteps = parting step at thresholds (0.01, 0.1), -1 = not parted; gapmax = largest gap at checkpoints. Not parted within the watch: 99.95 %. GPU = CPU identical on 1,024 check kicks. Paid for and never collected by the films thread (Numa had asked to cancel it); recovered 9 Dec 2026 by the GPU audit thread through a transit workflow (tools/sims/r2.py: never overwrite, read back, SHA-256).",
+ "total_bytes": 47872477,
+ "files": [
+  {
+   "file": "F_F2_rings200_fulltail.json",
+   "key": "data/fig13/fractal-time/runs/kaggle/full-tails-r200/F_F2_rings200_fulltail.json",
+   "size": 1303,
+   "sha256": "43d7040369cdc6ee5dcc01511d0d5fd11a16fafb5b9a8c227598aa22caa2a098"
+  },
+  {
+   "file": "F_F2_rings200_fulltail_gapmax.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/full-tails-r200/F_F2_rings200_fulltail_gapmax.npy",
+   "size": 23930972,
+   "sha256": "e9d75b629c34fbb558a6c562a4b7265a81534da9facb703f99649d52c4640725"
+  },
+  {
+   "file": "F_F2_rings200_fulltail_index.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/full-tails-r200/F_F2_rings200_fulltail_index.npy",
+   "size": 7977076,
+   "sha256": "ce3ff6865fccf770cebfa5f3c22f70c3fe88bb9b7bf5567199bd6db6ce1bc738"
+  },
+  {
+   "file": "F_F2_rings200_fulltail_tsteps.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/full-tails-r200/F_F2_rings200_fulltail_tsteps.npy",
+   "size": 15954024,
+   "sha256": "87a2835696162182e15b1fe301fc207979635fcbc26bdad886f1745c42bf890c"
+  },
+  {
+   "file": "fig-13-full-tails-r200.log",
+   "key": "data/fig13/fractal-time/runs/kaggle/full-tails-r200/fig-13-full-tails-r200.log",
+   "size": 5037,
+   "sha256": "80f1155df1d150619c3cdbd7b6d3a4d12e1c0f3adb003d857b42153251f3948a"
+  },
+  {
+   "file": "params.json",
+   "key": "data/fig13/fractal-time/runs/kaggle/full-tails-r200/params.json",
+   "size": 998,
+   "sha256": "978f2ec9dfffe3414ffd67629835791539c2410dc492a3335023d8d7e6bb7c98"
+  },
+  {
+   "file": "progress.log",
+   "key": "data/fig13/fractal-time/runs/kaggle/full-tails-r200/progress.log",
+   "size": 2577,
+   "sha256": "632c788d48ec502b8c5ce2d91915647c4e2aa332daa6a9a4231a0f68686d5128"
+  },
+  {
+   "file": "timing.json",
+   "key": "data/fig13/fractal-time/runs/kaggle/full-tails-r200/timing.json",
+   "size": 490,
+   "sha256": "bf301e8e3a6a37915d5ff3b54df90c95e3fd09cd0a57c0154e87aad8ef2de027"
+  }
+ ]
+}

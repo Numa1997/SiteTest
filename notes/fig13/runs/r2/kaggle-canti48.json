@@ -1,0 +1,367 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/canti48/",
+ "note": "Kaggle sweep canti48 (numakoudsie/fig-13-curve-b, two T4, 8 Dec 2026; tools/fig13/kaggle_sweep.py): curve: mu = s, lam = 1/s, s from 1/4 to 4 (48 frames, log-spaced): a short heavy lower rod turns into a long light one; kick map 960x540 on spin/fold axes, t* float32 s, watch 100 units (31.9 s); GPU = CPU identical on 256 starts; stored by tools/fig13/sweep_land.py",
+ "total_bytes": 99577981,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48.json",
+   "file": "S_canti48.json",
+   "size": 32823,
+   "sha256": "b70331ff5d1c7197447f3cf84290db4f108d2205bccf4bdaa5a68b0950b31409",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_00.npy",
+   "file": "S_canti48_kick_00.npy",
+   "size": 2073728,
+   "sha256": "29941e1583b806f7c91ee52ad42c423a07660f46caed6bfe1b9c6b3a8c94bff8",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_00.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_01.npy",
+   "file": "S_canti48_kick_01.npy",
+   "size": 2073728,
+   "sha256": "2d3f9e540762323362fde3efdde1ccd159c2e4e60605b8edc41540f3bd1aed96",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_01.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_02.npy",
+   "file": "S_canti48_kick_02.npy",
+   "size": 2073728,
+   "sha256": "6861e3aeba6c1615355e30a2f45bc77f7008a1e1c7559cdcff9c54617955c77a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_02.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_03.npy",
+   "file": "S_canti48_kick_03.npy",
+   "size": 2073728,
+   "sha256": "95f84e102b34759d15a339d49b57b695626dd32927e39a0439d40f5ff18c3cea",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_03.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_04.npy",
+   "file": "S_canti48_kick_04.npy",
+   "size": 2073728,
+   "sha256": "90482a4df06b2014994bcef61c513f968d9a4dba1ec31e02ac9109c08c6d6189",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_04.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_05.npy",
+   "file": "S_canti48_kick_05.npy",
+   "size": 2073728,
+   "sha256": "efb95798078115e3fb3c3eb3de0410cff4470f5cc6f3ea20a646a4049bb77d23",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_05.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_06.npy",
+   "file": "S_canti48_kick_06.npy",
+   "size": 2073728,
+   "sha256": "2560b04da3f584abfac08d530aea3535ce5196716229d36f0e375a0afaa35d68",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_06.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_07.npy",
+   "file": "S_canti48_kick_07.npy",
+   "size": 2073728,
+   "sha256": "4e25529d6e05dee6e18acb6461c1b9184191614126e26f127606a477227c2c86",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_07.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_08.npy",
+   "file": "S_canti48_kick_08.npy",
+   "size": 2073728,
+   "sha256": "b9b1a485d7f01e76942dbc55dc1e7ec3e09fa2469853904ae01dafbc0cd43592",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_08.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_09.npy",
+   "file": "S_canti48_kick_09.npy",
+   "size": 2073728,
+   "sha256": "7820dbe8d3c667390e92556b92cb3b99aa879a3928411ab837539f8247f3eefe",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_09.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_10.npy",
+   "file": "S_canti48_kick_10.npy",
+   "size": 2073728,
+   "sha256": "3d97fc37eb6e31aba588af99bdb4addf414c3fa02f9ac75566576d87aa77ed13",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_10.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_11.npy",
+   "file": "S_canti48_kick_11.npy",
+   "size": 2073728,
+   "sha256": "60f0b813072f166bd39cff3bb385631e436d89c5d55b1d498f8696d355efacd0",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_11.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_12.npy",
+   "file": "S_canti48_kick_12.npy",
+   "size": 2073728,
+   "sha256": "ea34bb64d5e06e63e195156d9ecdbf9168e21de299777f55e923d809e989ff44",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_12.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_13.npy",
+   "file": "S_canti48_kick_13.npy",
+   "size": 2073728,
+   "sha256": "49cfb238230533c990ee7808bce7065ca86a6b18534f73dcd698a88b26a845fd",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_13.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_14.npy",
+   "file": "S_canti48_kick_14.npy",
+   "size": 2073728,
+   "sha256": "e254e9a40c1545895f533e4a000b8232eeffe970bc8d8e42bb47d907f12739ed",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_14.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_15.npy",
+   "file": "S_canti48_kick_15.npy",
+   "size": 2073728,
+   "sha256": "98549f0c5d441581fd6ee322e0fe8c6c7c8c6e132540b07b33338e3fb43af352",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_15.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_16.npy",
+   "file": "S_canti48_kick_16.npy",
+   "size": 2073728,
+   "sha256": "a5641d8ced4111a7d0ad3bcbe7a9928eff005d0432aa11b0054d7f60f57783d1",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_16.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_17.npy",
+   "file": "S_canti48_kick_17.npy",
+   "size": 2073728,
+   "sha256": "c911fc58ea0c47521931194fe31529bb9a842f1df4e372900bc17f915e756210",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_17.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_18.npy",
+   "file": "S_canti48_kick_18.npy",
+   "size": 2073728,
+   "sha256": "a6e78f9a1faaeda2c00fd5345393887521d1aec107c34bd47d3d1952c9b9ec6a",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_18.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_19.npy",
+   "file": "S_canti48_kick_19.npy",
+   "size": 2073728,
+   "sha256": "1f6a316ad46cba812424757ae8dc7d1a17042b41a2d5543284295cc77470a73f",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_19.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_20.npy",
+   "file": "S_canti48_kick_20.npy",
+   "size": 2073728,
+   "sha256": "07b5df68e012b876b1ed5fc96897b18dc390be35608fa4e3ce70b7480fb0c9eb",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_20.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_21.npy",
+   "file": "S_canti48_kick_21.npy",
+   "size": 2073728,
+   "sha256": "f0d03c7571d9c80e368767ac6f3434e33a1f1ff0e0845b1b02185de89d21c040",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_21.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_22.npy",
+   "file": "S_canti48_kick_22.npy",
+   "size": 2073728,
+   "sha256": "1e5b143db79f1b71a76939178eaab3cf0da1e2adbd6e748dfddede627d501ee6",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_22.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_23.npy",
+   "file": "S_canti48_kick_23.npy",
+   "size": 2073728,
+   "sha256": "81441a7753486c3777cf8b98a442cd1db25eab951814dfb6992ced7b32787189",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_23.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_24.npy",
+   "file": "S_canti48_kick_24.npy",
+   "size": 2073728,
+   "sha256": "12f7595c4db56d1b1721758bac565944acb1b934bbe37ebcea1d17ce32edfa1d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_24.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_25.npy",
+   "file": "S_canti48_kick_25.npy",
+   "size": 2073728,
+   "sha256": "388af3d962c8a344ab94c29f4d22069ec1b545bb6e539eafd4b883ee3447cdcb",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_25.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_26.npy",
+   "file": "S_canti48_kick_26.npy",
+   "size": 2073728,
+   "sha256": "63be182a21388db8adf8810837fcdacf85f3f71fdfc3966355e09c711aff9c22",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_26.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_27.npy",
+   "file": "S_canti48_kick_27.npy",
+   "size": 2073728,
+   "sha256": "09345324b55b4ac2a9859d85fbde565ec0a6ffc49c0cab4a4129a3e676c2d49d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_27.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_28.npy",
+   "file": "S_canti48_kick_28.npy",
+   "size": 2073728,
+   "sha256": "60ae5f3965071826b44e2d161ff313e000371b30e9a0bbc82139b25426949d57",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_28.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_29.npy",
+   "file": "S_canti48_kick_29.npy",
+   "size": 2073728,
+   "sha256": "ec5cd133859cf804dd4a3dc4104279ef82ccf7d9cad7b3d3d5b839b8be9c043b",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_29.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_30.npy",
+   "file": "S_canti48_kick_30.npy",
+   "size": 2073728,
+   "sha256": "c154721db162bbad6a5919baf2addf553818107128149088b4324f847a8314c9",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_30.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_31.npy",
+   "file": "S_canti48_kick_31.npy",
+   "size": 2073728,
+   "sha256": "b5ef54c9f89f5c21a729361fcd1a74c9db8ff1c1ef49e4e4f02487925ce3311f",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_31.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_32.npy",
+   "file": "S_canti48_kick_32.npy",
+   "size": 2073728,
+   "sha256": "f0a50b1f887640064b9253800095f4a18d514ad6758470f1bd616060c8172eb8",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_32.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_33.npy",
+   "file": "S_canti48_kick_33.npy",
+   "size": 2073728,
+   "sha256": "9af5716ef8aadce72937492c264f38ecec67e1d991a81a3f61dc828641b3b028",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_33.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_34.npy",
+   "file": "S_canti48_kick_34.npy",
+   "size": 2073728,
+   "sha256": "968330012708d564464f715a5327078171b5b6251928d9df5c4a17dd047521c2",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_34.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_35.npy",
+   "file": "S_canti48_kick_35.npy",
+   "size": 2073728,
+   "sha256": "74884cfcace22171347119d754174455fc78357e355be6656893c24523e6f0fe",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_35.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_36.npy",
+   "file": "S_canti48_kick_36.npy",
+   "size": 2073728,
+   "sha256": "dc3f326eb4559134fb3f8f9ff9ac6d00644f851c2c56da489efece4345e1e6ab",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_36.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_37.npy",
+   "file": "S_canti48_kick_37.npy",
+   "size": 2073728,
+   "sha256": "614752a3ccf0a2b149e5df879194ebc16552529b3cbb5605e5a96bd964ad65c6",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_37.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_38.npy",
+   "file": "S_canti48_kick_38.npy",
+   "size": 2073728,
+   "sha256": "4581aa47a2e27e1f8978ba056bac9c07036693f74cead7f20af302a13f82cb5c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_38.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_39.npy",
+   "file": "S_canti48_kick_39.npy",
+   "size": 2073728,
+   "sha256": "7e1edccd1dde90be5271f321bdfa609e6e742e080efee745d6552682e42fdfa0",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_39.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_40.npy",
+   "file": "S_canti48_kick_40.npy",
+   "size": 2073728,
+   "sha256": "cc13d4e7e4475eb541c9dd6039c97c5abd7105e806474dba77cc6dc53e1a5805",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_40.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_41.npy",
+   "file": "S_canti48_kick_41.npy",
+   "size": 2073728,
+   "sha256": "3cb7ac02ed9ab9ddc3ebb59eb50365a06190d7b16808524871ead5130f42d068",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_41.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_42.npy",
+   "file": "S_canti48_kick_42.npy",
+   "size": 2073728,
+   "sha256": "7eb895c209b3927c90cc9daabb21fc09af404dc288b2b689ed2e3e3197c49248",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_42.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_43.npy",
+   "file": "S_canti48_kick_43.npy",
+   "size": 2073728,
+   "sha256": "656387bf7814f38b1fe097e8845eb011246c5c549198dbcc2193c09a7f0c19a3",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_43.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_44.npy",
+   "file": "S_canti48_kick_44.npy",
+   "size": 2073728,
+   "sha256": "508550413e2cdafc37775db599aabfc68fbfc26fe29df19f4a605772cf9574d9",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_44.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_45.npy",
+   "file": "S_canti48_kick_45.npy",
+   "size": 2073728,
+   "sha256": "e1cb5736bf9622908732773c018d06aa61bd198d3a5fa5b1230c17d38d9d787d",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_45.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_46.npy",
+   "file": "S_canti48_kick_46.npy",
+   "size": 2073728,
+   "sha256": "8e6e7385ecc9f637294377acb36ca6e46d472f61803d07280651ed48049f2a62",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_46.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_47.npy",
+   "file": "S_canti48_kick_47.npy",
+   "size": 2073728,
+   "sha256": "c394dee78728b48a806294e62eea1a9d187deb5d03eab28746da1307b5caf15c",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/S_canti48_kick_47.npy"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/progress.log",
+   "file": "progress.log",
+   "size": 6155,
+   "sha256": "0a9b22f92d872ce64179b3dff20b2b32d28d2d456ff11a7c679ae25d65b122de",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/progress.log"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/kaggle/canti48/timing.json",
+   "file": "timing.json",
+   "size": 59,
+   "sha256": "a6ca593828b6180e5ee9da5d5ff6ef4c25bd8dc060f068baa9b6441d3e73e3ea",
+   "url": "/r2/data/fig13/fractal-time/runs/kaggle/canti48/timing.json"
+  }
+ ]
+}

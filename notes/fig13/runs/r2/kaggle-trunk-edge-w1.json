@@ -1,0 +1,94 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/",
+ "note": "Raw output of Kaggle notebook numakoudsie/fig-13-trunk-edge v1 (6 Dec 2026 22:57-23:22 Berlin, 2 x T4, 1,479 s GPU): w1, the right edge of the 60 degree trunk of the energy stack (asked by the mother session): E 100-150 J (540 rows) x phi 64.5-67.5 deg (960 columns). Pass A 300 units on all 518,400 starts (A_tsteps, A_gapmax); pass B: the 280,349 unparted starts with a parted start within 8 grid points followed to 3000 units (B_index, B_tsteps, B_gapmax; 20,199 parted in the tail). tstar_s = merged parting time in s (-1 = not parted by 958 s), E.npy and phi.npy the axes. GPU = CPU identical on 1,024 check kicks. Never collected (the big-space thread wrote it never started); recovered 9 Dec 2026 by the GPU audit thread.",
+ "total_bytes": 20160335,
+ "files": [
+  {
+   "file": "F_W1_trunkedge_A.json",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/F_W1_trunkedge_A.json",
+   "size": 11396,
+   "sha256": "ce46baddc1d021dfab359652d8b51ae8592be1e276ab3f0af78a3e931385b3e0"
+  },
+  {
+   "file": "F_W1_trunkedge_A_gapmax.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/F_W1_trunkedge_A_gapmax.npy",
+   "size": 8294528,
+   "sha256": "c2e1d1f2e353b4b0411021ec8b3729c77dd520606d501f0f696ac7b07387353b"
+  },
+  {
+   "file": "F_W1_trunkedge_A_tsteps.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/F_W1_trunkedge_A_tsteps.npy",
+   "size": 4147328,
+   "sha256": "b03d6d97cee2cc368773bc48af2ee83f57e9f069b2bfa922a9bbf59a9b8fa09f"
+  },
+  {
+   "file": "F_W1_trunkedge_B.json",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/F_W1_trunkedge_B.json",
+   "size": 1875,
+   "sha256": "d58a19148884a0beadcbac81246750e4b0d110456193e2da359303111f5f11c1"
+  },
+  {
+   "file": "F_W1_trunkedge_B_gapmax.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/F_W1_trunkedge_B_gapmax.npy",
+   "size": 2242920,
+   "sha256": "ebbaadc20b48a202d4cef671ef54261ef013e3bb272b368e631ef4ffdf0db0e1"
+  },
+  {
+   "file": "F_W1_trunkedge_B_index.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/F_W1_trunkedge_B_index.npy",
+   "size": 1121524,
+   "sha256": "7b2e127492ade6d8c46495d6a21cc39df7a7a43290c396f3ff9fa4f0a6a79e0e"
+  },
+  {
+   "file": "F_W1_trunkedge_B_tsteps.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/F_W1_trunkedge_B_tsteps.npy",
+   "size": 2242920,
+   "sha256": "264dcbe667c1d74b59c254a3b55fc60bc8dc5c144710492899c4519c0c7b5460"
+  },
+  {
+   "file": "F_W1_trunkedge_E.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/F_W1_trunkedge_E.npy",
+   "size": 4448,
+   "sha256": "8d811f22f44ce81aca18cd7eb0d59ef8ef2e2af5a457a6324869f2e4dc02b521"
+  },
+  {
+   "file": "F_W1_trunkedge_phi.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/F_W1_trunkedge_phi.npy",
+   "size": 7808,
+   "sha256": "be97585193121b570c3821dcf3d499ae6ab4ef24f8d868a9ce0c31a4a629a8d6"
+  },
+  {
+   "file": "F_W1_trunkedge_tstar_s.npy",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/F_W1_trunkedge_tstar_s.npy",
+   "size": 2073728,
+   "sha256": "1723dc3f3622db9f362ab54521c3caa770bf37d18c4a461770d15313e8f1fe71"
+  },
+  {
+   "file": "fig-13-trunk-edge.log",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/fig-13-trunk-edge.log",
+   "size": 6220,
+   "sha256": "ffa0ed3c4968652da85008a139b483cfcb45a4525811ed4abb9b52756e4738fc"
+  },
+  {
+   "file": "params.json",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/params.json",
+   "size": 1365,
+   "sha256": "2b8d9beb8eecb275396333e0aa223934ee75db77fcab6214f1b49ef93ef1dedb"
+  },
+  {
+   "file": "progress.log",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/progress.log",
+   "size": 3526,
+   "sha256": "1af835733aab0d6abc65ded924d640eb0c2c2e8510d66280d4a761005087552b"
+  },
+  {
+   "file": "timing.json",
+   "key": "data/fig13/fractal-time/runs/kaggle/trunk-edge-w1/timing.json",
+   "size": 749,
+   "sha256": "8cc923cc0c8a60895dd6dbb7347b01da8c5817ab9b5fc4ad12961dcb80b5dde3"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "what": "Fig. 13 colour scale v2 (8 Dec 2026) and its two test stills, stored once in R2 (bucket phyein-usul-runs); browser links https://phyeinusul.com/r2/<key>",
+ "made_by": {
+  "scale": "tools/fig13/scale/fig13_scale_v2.py wide_t.bin OUT.json",
+  "stills": "tools/fig13/scale/stills_v2.html ?which=a (eye, 1080x1920) and ?which=b (bar, 1920x1080), screenshot in headless Chromium"
+ },
+ "uploaded": "GitHub Actions run 48079197021 on transit branch film-transit-scale-v2 (deleted itself); each file read back, SHA-256 matched",
+ "files": [
+  {
+   "key": "data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json",
+   "bytes": 38533,
+   "sha256": "0df61f080b3af93a880d2842decbde926ff2f10e2a1f327335a73476d2b79b5f"
+  },
+  {
+   "key": "data/fig13/scale-tests/2026-12-08/bar-v2.png",
+   "bytes": 198979,
+   "sha256": "08c3930024a329e1ac8e1d15bd10b824b167df5463413334de3c20570fbfbecd"
+  },
+  {
+   "key": "data/fig13/scale-tests/2026-12-08/eye-2000s-600J-phone-v2.png",
+   "bytes": 636087,
+   "sha256": "9cca25f587a9c6330d7f3a4ed553edd45f3e989102eb97ffc8983fce4e6d5b1a"
+  }
+ ],
+ "measured": {
+  "L_star_at_stops": [
+   16.51,
+   20.45,
+   44.07,
+   63.83,
+   72.61,
+   91.7
+  ],
+  "L_star_rising_strictly": true,
+  "contrast_vs_black": {
+   "958 s": 1.526,
+   "2000 s": 1.492,
+   "20 000 s": 1.461,
+   "200 000 s": 1.46,
+   "s = 0 limit": 1.44
+  },
+  "colour_at": {
+   "958 s": [
+    98,
+    0,
+    14
+   ],
+   "2000 s": [
+    95,
+    0,
+    13
+   ],
+   "20 000 s": [
+    92,
+    0,
+    13
+   ]
+  },
+  "s_at": {
+   "958 s": 0.0961,
+   "2000 s": 0.06,
+   "20 000 s": 0.03,
+   "200 000 s": 0.02
+  },
+  "share_of_colour_range": [
+   {
+    "from_s": 0.3,
+    "to_s": 1,
+    "share": 0.0487
+   },
+   {
+    "from_s": 1,
+    "to_s": 10,
+    "share": 0.5341
+   },
+   {
+    "from_s": 10,
+    "to_s": 100,
+    "share": 0.2216
+   },
+   {
+    "from_s": 100,
+    "to_s": 1000,
+    "share": 0.1011
+   },
+   {
+    "from_s": 1000,
+    "to_s": 2000,
+    "share": 0.0342
+   },
+   {
+    "from_s": 2000,
+    "to_s": 20000.0,
+    "share": 0.03
+   },
+   {
+    "from_s": 20000.0,
+    "to_s": 200000.0,
+    "share": 0.01
+   },
+   {
+    "from_s": 200000.0,
+    "to_s": 2000000.0,
+    "share": 0.005
+   }
+  ]
+ },
+ "open_point": "darkest parted colour below the asked 1.5:1 against black: 2000 s 1.492, 20 000 s 1.461, limit 1.44. Measured fix (not applied): s = 0 stop #62000e gives 1.549 at 2000 s, 1.537 at 20 000 s, 1.526 at the limit."
+}

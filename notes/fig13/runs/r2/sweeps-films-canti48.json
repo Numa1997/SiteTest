@@ -1,0 +1,24 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/sweeps-films-canti48/",
+ "note": "Film of curve B (canti48, mu = s, lam = 1/s, s from 1/4 to 4: a short heavy lower rod turns into a long light one): tools/fig13/sweep_film.py with the pendulum drawn at each shape, rendered in the Claude container, 1920x1270, 60 fps, 43 s, there and back, cross-fades labelled, watch 31.9 s; stored through a transit branch (tools/fig13/sweep_land.yml), read back, SHA-256 equal",
+ "total_bytes": 69894083,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-films-canti48/canti48-kick-smooth.mp4",
+   "file": "canti48-kick-smooth.mp4",
+   "size": 68992443,
+   "sha256": "d2d8c5a8c5df0e158822c16a59b16fd5899a16966b1f15fc05a0ca2b4b95949b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-films-canti48/canti48-kick-smooth.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-films-canti48/contact.png",
+   "file": "contact.png",
+   "size": 901640,
+   "sha256": "5608940cef935eb67c810222c36db173ee9e129049fb97843808c9274615e38b",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-films-canti48/contact.png"
+  }
+ ]
+}
