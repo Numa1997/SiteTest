@@ -74,8 +74,9 @@ parting time t*.
   `fill_launch.py` builds the Kaggle GPU script from `kaggle_fill.py`, which refuses cards slow in 64-bit arithmetic (it runs only on
   P100, V100, A100, H100), checks the lattice against the 512 setup, integrates 500 known points from the start and compares parting
   steps, gap marks and classes with the stored CPU checkpoint (stops unless at least 95 % share the step, 99 % within 1 s, 98 % the
-  class), then fills the new points to the CPU run's last step with the engine's checkpoint fields every 100 s, and writes `land.json`
-  (keys under `fill1024/`). `fill_merge.py` joins a 512 checkpoint and a fill checkpoint of the same step into one 1024 eye (copying
+  class), then fills the new points to the CPU run's last step with the engine's checkpoint fields every 100 s (keeping the ones of every
+  500 s and the newest), runs the merge at that step, and writes `land.json` (keys under `fill1024/`: setup, test, state every 500 s,
+  `eye1024/eye1024-k<step>.npz` and its report). Before computing anything it runs the merge dry on the landed CPU files. `fill_merge.py` joins a 512 checkpoint and a fill checkpoint of the same step into one 1024 eye (copying
   every number, refusing on any mismatch of step, physics or lattice) and lists the test points whose GPU result differs; `--dry`
   checks the plumbing with a stand-in fill.
 

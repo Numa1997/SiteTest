@@ -52,6 +52,10 @@ web-tool-ladder; one line per milestone (Berlin times); no frequent polling; com
   fill_launch.py, fill_merge.py (dry merge on 2100 s: all checks pass; old values copied exactly). Rehearsal on 3,000 points to 200 s:
   test 60/60 identical, 1.7 s/s on the processor. Card: only P100/V100/A100/H100 (P100 may be retired on Kaggle; a T4 stops the job).
   Next: land kaggle1 (10:35 Berlin), read its last step, launch the fill to that step, land it under fill1024/, merge, report.
+- 9 Dec 10:01 UTC: kaggle1 COMPLETE, stopped by its 11 h guard at 3900 s (k0009360000; 2100 -> 3900 s in 40,805 s wall = 0.044 s/s,
+  5x slower than the container). Landed 10:03 UTC: state k0006000000, k0007200000, k0008400000, k0009360000 (SHA eb0e8d46...),
+  pics t0002200..t0003900, stream c000022..c000039, logs/run-kaggle1.log, runs/kaggle1-{land,timing}.json. The fill ends at k0009360000.
+  kaggle_fill.py now runs the merge dry on the landed CPU files first and the real merge at the end (eye1024/ under fill1024/).
 
 ## Left
 - Verify the first upload (container: run1/stored/*.json, eyelive/store.log) after 500 s; check the picture key answers.
