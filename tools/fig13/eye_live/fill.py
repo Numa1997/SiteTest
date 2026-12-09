@@ -27,6 +27,14 @@ def lattice(N=N2, Kmax=600.0):
     p1 = TI[0, 0] * X + TI[0, 1] * Y; p2 = TI[1, 0] * X + TI[1, 1] * Y
     return dict(idx=idx, row=row, col=col, X=X, Y=Y, p1=p1, p2=p2, old=(row % 2 == 0) & (col % 2 == 0))
 
+def rest_fix(S, p1, p2):
+    """The lattice centre (X = Y = 0, row = col = 511) starts at rest. There grad H = 0 and the energy projection of dp_kernel.c divides 0 by 0,
+    so the kernel turns that pendulum's state into NaN, in its own lane only (its twin, 1e-4 rad off, is unaffected and never parts). The
+    exact solution is rest, so the state is set to 0 before it is checked or stored. The kernels stay untouched: a guard inside them would
+    change the fast-math code and with it the last bits of every other point. Returns the mask of resting points; their energy error is
+    measured against the twin's energy E0t (the engine's scale E0 is 0 there), every other point keeps the engine's scale E0."""
+    r = (p1 == 0) & (p2 == 0); S[:4, r] = 0.0; return r
+
 def old_to_512(row, col, N512=512):
     """Index into the 512 run's grid (phys.grid ravel index i * 512 + j) of the old lattice points (row, col) = (2i, 2j)."""
     return (row // 2) * N512 + col // 2

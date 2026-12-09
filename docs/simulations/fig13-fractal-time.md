@@ -78,8 +78,18 @@ parting time t*.
   class), then fills the new points to the CPU run's last step with the engine's checkpoint fields every 100 s (keeping the ones of every
   500 s and the newest), runs the merge at that step, and writes `land.json` (keys under `fill1024/`: setup, test, state every 500 s,
   `eye1024/eye1024-k<step>.npz` and its report). Before computing anything it runs the merge dry on the landed CPU files. `fill_merge.py` joins a 512 checkpoint and a fill checkpoint of the same step into one 1024 eye (copying
-  every number, refusing on any mismatch of step, physics or lattice) and lists the test points whose GPU result differs; `--dry`
-  checks the plumbing with a stand-in fill.
+  every number, refusing on any mismatch of step, physics or lattice, or on any non-finite state) and lists the test points whose result
+  differs from the CPU; `--dry` checks the plumbing with a stand-in fill.
+  The lattice centre (row = col = 511, X = Y = 0) starts at rest, where the energy projection divides 0 by 0; `fill.rest_fix` sets that
+  pendulum to exact rest before any check or save (its twin is unaffected and never parts), its energy error is measured against the
+  twin's energy and it is left out of the 1e-8 stop test (float64 rounding alone reads 1.6e-8 on the twin's 7e-8 J). The kernels are
+  untouched: a guard inside the fast-math kernel was tried and changed the last bits of every other point.
+  The same fill can run on GitHub's runners with the 512 run's own C kernel (no GPU): `fill_gh_launch.py` makes a branch
+  `fill1024-<tag>` carrying `fill_workflow.yml` and `transit/fill.json`; the workflow fetches the inputs from their R2 addresses with
+  SHA-256 checks (`fill_inputs.sh`), runs the same 500-point test (`fill_shard.py --test`, stops everything on failure), splits the new
+  points into interleaved shards, one runner each (`fill_shard.py`, state saved every 500 s), joins them into the engine's checkpoint
+  format and runs the merge (`fill_gather.py`), stores every file in R2 once under the same `fill1024/` keys as the Kaggle route plus
+  `logs/fill-<tag>.log`, `runs/<tag>-timing.json` and `runs/<tag>-land.json` (`fill_store.py`), and deletes its branch.
 
 ## Islands, the Jacobi metric and the film "One pendulum, one ruler" (big-space session, 6–7 December 2026)
 - `kaggle_topology.py` (Kaggle CPU, run `fig-13-topology`): at 40 J the strobe section θ₁ = 0, ω₁ > 0 of 290 motions (the calm and wild

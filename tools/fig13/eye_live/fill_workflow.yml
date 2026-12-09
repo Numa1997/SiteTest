@@ -1,0 +1,81 @@
+# Template for a TEMPORARY workflow: the 1024 fill of the Fig. 13 eye on GitHub's runners (tools/fig13/eye_live/fill_gh_launch.py copies it
+# to .github/workflows/ on a branch fill1024-<tag>, never to main). Reads transit/fill.json (commit, keys and SHA-256 of the inputs, stop
+# step, number of shards, tag). Three stages:
+#   test    500 points the 512 run already has, from the start, compared with the stored CPU results (fill_shard.py --test); stops all on failure
+#   shard   the new lattice points split into N interleaved shards, each run on one runner with the 512 run's own C kernel (fill_shard.py)
+#   gather  the shards joined into the engine's checkpoint format, merged with the 512 run (fill_gather.py, fill_merge.py), every file
+#           stored in R2 once (tools/sims/r2.py: never overwrite, read back, compare SHA-256), then this branch is deleted
+# Inputs come from the public R2 addresses (https://phyeinusul.com/r2/<key>) and are checked against their SHA-256 before use.
+name: eye fill 1024
+on:
+  push:
+    branches: ['fill1024-*']
+permissions:
+  contents: write
+env:
+  PFX: data/fig13/fractal-time/eye-live/v1/
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      shards: ${{ steps.cfg.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy
+      - id: cfg
+        run: python3 -c "import json; c=json.load(open('transit/fill.json')); print('shards=' + json.dumps(list(range(c['shards']))))" >> "$GITHUB_OUTPUT"
+      - run: bash tools/fig13/eye_live/fill_inputs.sh
+      - run: |
+          set -o pipefail; S=$(jq -r .stop transit/fill.json)
+          python3 tools/fig13/eye_live/fill_shard.py in/setup.npz in/cpu.npz "$S" out --test 500 --test-step "$(jq -r '.test_step // 4800000' transit/fill.json)" --steps "$(jq -r '.steps // "120000,240000,1200000"' transit/fill.json)" 2>&1 | tee out/test.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: test, path: out/ }
+  shard:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: true
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.test.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy
+      - run: bash tools/fig13/eye_live/fill_inputs.sh
+      - run: |
+          set -o pipefail; S=$(jq -r .stop transit/fill.json); N=$(jq -r .shards transit/fill.json)
+          python3 tools/fig13/eye_live/fill_shard.py in/setup.npz in/cpu.npz "$S" out --shard ${{ matrix.shard }} --of "$N" --steps "$(jq -r '.steps // "120000,240000,1200000"' transit/fill.json)" 2>&1 | tee out/shard-$(printf %03d ${{ matrix.shard }}).log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "shard-${{ matrix.shard }}", path: out/ }
+  gather:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy boto3==1.40.70
+      - run: bash tools/fig13/eye_live/fill_inputs.sh
+      - uses: actions/download-artifact@v4
+        with: { path: arts }
+      - run: mkdir -p sh && cp arts/shard-*/shard-* sh/ && cp arts/test/test.json sh/test.json && cat arts/test/test.log arts/shard-*/*.log > sh/fill.log
+      - env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          set -o pipefail; S=$(jq -r .stop transit/fill.json); N=$(jq -r .shards transit/fill.json); T=$(jq -r .tag transit/fill.json)
+          python3 tools/fig13/eye_live/fill_gather.py in/setup.npz in/cpu.npz "$S" sh "$N" sh/test.json gout "$T" 2>&1 | tee -a sh/fill.log
+          git fetch --depth=1 origin main && git show origin/main:tools/sims/r2.py > transit/r2.py
+          python3 tools/fig13/eye_live/fill_store.py gout/manifest.json sh "$T"
+      - if: success()
+        run: git push origin --delete "$GITHUB_REF_NAME"

@@ -59,6 +59,16 @@ web-tool-ladder; one line per milestone (Berlin times); no frequent polling; com
 - 10:07 UTC fill1 launched (numakoudsie/fig-13-eye-fill-1024, machineShape NvidiaTeslaP100): Kaggle gave 2x Tesla T4 (cc 7.5); the job
   stopped in 5 s, nothing computed. Card to Numa: try A100/H100 shapes, else 2x T4 float64 (~7-8 h est.), or stop. Prepared meanwhile:
   CARDS policy (strong64 / any), multi-card split (2 groups == 1 group bit for bit), CUDA path in numba's simulator == processor path.
+- 13:42 UTC Numa chose A100/H100 else 2x T4; fill2 (A100 shape) never started. Kaggle GPU quota: 100,809 s of 108,000 s used,
+  refresh Sat 12 Dec 01:00 Berlin. Card to Numa: GitHub runners (recommended) / Kaggle 2 h now + Saturday / wait.
+- Built the GitHub route as code only (nothing launched): fill_shard.py, fill_gather.py, fill_store.py, fill_inputs.sh,
+  fill_workflow.yml, fill_gh_launch.py. Rehearsed in the container: 3 shards x 617,579 points to 2 s, gather, merge (all checks pass),
+  store into a stand-in bucket; test mode on 60 known points: identical steps, marks, classes.
+- Found: the lattice centre (511, 511) is X = Y = 0, a pendulum at rest; the projection gives 0/0 = NaN there (own lane only). Fix:
+  fill.rest_fix sets it to exact rest; its error is scaled by the twin's energy and left out of the stop test; merge refuses NaN.
+  A guard inside dp_kernel.c was tried and reverted: fast-math code changed the last bits of every point (exact variant identical).
+- Launch (only with Numa's yes): python3 tools/fig13/eye_live/fill_gh_launch.py gh1 9360000 state/k0009360000.npz <SHA from
+  runs/kaggle1-land.json>; 40 shards, 20 at once; expected work 4.9e12 point-steps, ~1 h at the container's 9e7/s per runner.
 
 ## Left
 - Verify the first upload (container: run1/stored/*.json, eyelive/store.log) after 500 s; check the picture key answers.
