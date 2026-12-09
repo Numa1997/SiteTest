@@ -90,7 +90,8 @@ def cpu_advance():
 
 def gpu_advance():
     """GPU version: advance(dS, dTS, dT1, dT2, dE0, dE0t, dact, k0, nsteps, h, thr2, thrA2, thrB2), one thread per listed point."""
-    from numba import cuda
+    global cuda
+    from numba import cuda      # a module global, as numba's CUDA compiler (and its simulator) expect inside a kernel
     one = build(cuda.jit(device=True, inline=True))
     @cuda.jit
     def kern(S, TS, T1, T2, E0, E0t, act, k0, nsteps, h, thr2, thrA2, thrB2):

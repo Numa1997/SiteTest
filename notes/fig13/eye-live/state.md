@@ -56,6 +56,9 @@ web-tool-ladder; one line per milestone (Berlin times); no frequent polling; com
   5x slower than the container). Landed 10:03 UTC: state k0006000000, k0007200000, k0008400000, k0009360000 (SHA eb0e8d46...),
   pics t0002200..t0003900, stream c000022..c000039, logs/run-kaggle1.log, runs/kaggle1-{land,timing}.json. The fill ends at k0009360000.
   kaggle_fill.py now runs the merge dry on the landed CPU files first and the real merge at the end (eye1024/ under fill1024/).
+- 10:07 UTC fill1 launched (numakoudsie/fig-13-eye-fill-1024, machineShape NvidiaTeslaP100): Kaggle gave 2x Tesla T4 (cc 7.5); the job
+  stopped in 5 s, nothing computed. Card to Numa: try A100/H100 shapes, else 2x T4 float64 (~7-8 h est.), or stop. Prepared meanwhile:
+  CARDS policy (strong64 / any), multi-card split (2 groups == 1 group bit for bit), CUDA path in numba's simulator == processor path.
 
 ## Left
 - Verify the first upload (container: run1/stored/*.json, eyelive/store.log) after 500 s; check the picture key answers.
