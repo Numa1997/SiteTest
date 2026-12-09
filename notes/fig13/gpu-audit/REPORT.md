@@ -91,5 +91,5 @@ What they are is unknown. The readings leave no GPU time for any run beyond the 
 
 ## 6. Recovery (9 Dec 2026, after the audit)
 - r200 (#15): output was still on Kaggle (it is the notebook's latest version). Stored in R2, read back: index `notes/fig13/runs/r2/kaggle-full-tails-r200.json`, 8 files, 48 MB.
-- trunk edge (#11): same; index `notes/fig13/runs/r2/kaggle-trunk-edge-w1.json`, 14 files, 22 MB.
+- trunk edge (#11): same; index `notes/fig13/runs/r2/kaggle-trunk-edge-w1.json`, 14 files, 20 MB.
 - z4 v9 (#9): truly lost. Kaggle keeps only the latest version's output, and v10 (same request, already in R2 as `kaggle-z4.json`) replaced it. Nothing of value was lost: v9 computed the same thing.
