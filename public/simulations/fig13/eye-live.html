@@ -12,8 +12,8 @@
      live.py turns each pair of checkpoints into a chunk of the stream: the starting points that parted in that stretch, with their exact
      parting step and class (data/fig13/fractal-time/eye-live/v1/stream/c<seq>.bin and .json in R2, each key written once). This page
      finds the newest chunk with HEAD requests (c000001, c000002, c000004, ... until one is missing, then halving), loads every chunk,
-     and replays the picture: each pixel turns from black to its colour on the frozen Fig. 13 scale v2 at its parting time, shear partings
-     blue-grey (92, 110, 138). Playback runs at the measured compute rate, a buffer behind the frontier so that it never stalls:
+     and replays the picture: each pixel turns from black to its colour on the frozen Fig. 13 scale v2 at its parting time (every parting,
+     whatever its class; the class field stays in the data). Playback runs at the measured compute rate, a buffer behind the frontier so that it never stalls:
      buffer = 100 s (one chunk) + rate x (upload latency + 120 s). New chunks are looked for every 30 s and appended. Nothing is computed
      here but the drawing; every colour comes from the stored parting step through the scale's own function and 1024-colour table. -->
 <style>
@@ -52,12 +52,12 @@ summary { cursor:pointer; color:var(--ink); }
 <summary>How this picture is made</summary>
 <p>The computation runs ahead of you. It follows every starting point of the straightened eye, out to 600 J, together with a twin started 0.0001 rad away, and keeps the full state of both in 64-bit numbers, saved every 100 s of pendulum time. The moment the two are 0.1 apart, that starting point has parted, and its parting time is stored to the step (0.42 ms).</p>
 <p>Every 100 s of pendulum time the new partings are sent out as a small file, and this page replays them: each pixel lights up at its own parting time. The page plays at the speed the computer computes, about 0.2 s of pendulum time per second, and stays a few minutes behind the newest result, like a video stream, so it never has to wait.</p>
-<p>Two kinds of parting. In chaos the gap between the twins grows by equal factors in equal times; those pixels take the colour of the scale. In shear the gap grows in a straight line, because two regular motions turn at slightly different rates and slowly drift apart; those pixels are blue-grey, never on the chaos scale.</p>
+<p>Every parting takes the colour of its parting time on the scale: yellow for the earliest, through red, to dark red for the latest. Black means not parted yet.</p>
 </details>
 </main>
 <script>
 const R2 = '/r2/data/fig13/fractal-time/eye-live/v1/stream/', SCALE = '/r2/data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json';
-const SHEAR = [92, 110, 138], MARGIN = 120, CHUNK_S = 100, $ = (id) => document.getElementById(id);
+const MARGIN = 120, CHUNK_S = 100, $ = (id) => document.getElementById(id);
 let K, LUT, N = 512, H = 0.0008333333333333334 / 2;
 // the scale's own function, copied verbatim from fig13-scale-v2.json (functions.javascript)
 function fig13S(t, knots, sTail = 0.06, tEnd = 2000) {
@@ -87,7 +87,7 @@ function append(buf, m) {
   pix = grow(pix, Uint32Array); stp = grow(stp, Uint32Array); cls = grow(cls, Uint8Array); col = grow(col, Uint32Array);
   for (let i = 0; i < e; i++) {
     pix[nEv + i] = u[i]; stp[nEv + i] = u[e + i]; cls[nEv + i] = c[i];
-    col[nEv + i] = pack(c[i] === 2 ? SHEAR : fig13RGB(u[e + i] * m.h_s, K, LUT));
+    col[nEv + i] = pack(fig13RGB(u[e + i] * m.h_s, K, LUT));
   }
   nEv += e; chunks.push(m); meta = m; H = m.h_s; total = m.starting_points;
 }
@@ -105,19 +105,19 @@ async function catchUp() {
 }
 // ---- picture
 const ctx = $('eye').getContext('2d'), img = ctx.createImageData(N, N), px = new Uint32Array(img.data.buffer);
-let inside, ptr = 0, nCh = 0, nSh = 0, nBe = 0;
+let inside, ptr = 0;
 function blank() {
   const R = Math.sqrt(meta.Kmax_J); inside = new Uint8Array(N * N);
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
     const x = -R + (j + .5) / N * 2 * R, y = -(-R + (i + .5) / N * 2 * R);
     if (x * x + y * y <= meta.Kmax_J) { inside[i * N + j] = 1; px[i * N + j] = 0xff000000; } else px[i * N + j] = 0;
   }
-  ptr = 0; nCh = nSh = nBe = 0;
+  ptr = 0;
 }
 function advanceTo(t) {
   const k = t / H;
   if (ptr > 0 && stp[ptr - 1] > k) blank();
-  while (ptr < nEv && stp[ptr] <= k) { px[pix[ptr]] = col[ptr]; const c = cls[ptr]; if (c === 2) nSh++; else if (c === 3) nBe++; else nCh++; ptr++; }
+  while (ptr < nEv && stp[ptr] <= k) { px[pix[ptr]] = col[ptr]; ptr++; }
   ctx.putImageData(img, 0, 0);
 }
 // ---- clock: live = the frontier minus a buffer, at the measured compute rate
@@ -144,8 +144,8 @@ function text(tl) {
   $('clock').textContent = 't = ' + tp.toFixed(1) + ' s';
   const behind = frontier() - tp, waits = tp >= meta.t1_s - 1e-6 && mode === 'live';
   $('buffer').textContent = (waits ? 'waiting for the next part of the stream · ' : '') + 'computed up to about ' + fmt(frontier()) + ' s · you are ' + fmt(behind) + ' s of pendulum time (' + Math.round(behind / rate() / 60) + ' min) behind · computing ' + rate().toFixed(3) + ' s per s' + (mode !== 'live' ? ' · playing ×' + speed : '');
-  $('counts').textContent = 'parted: chaos ' + fmt(nCh) + ' · shear ' + fmt(nSh) + ' · in between ' + fmt(nBe) + ' · not parted ' + fmt(total - nCh - nSh - nBe);
-  $('phase').textContent = tp < 2000 ? 'Until 2000 s this is the stored watch computed again from 0 s, now with every parting told chaos or shear. After 2000 s nobody has seen it.' : 'Past 2000 s: no earlier run has watched this far.';
+  $('counts').textContent = 'parted ' + fmt(ptr) + ' · not parted ' + fmt(total - ptr);
+  $('phase').textContent = tp < 2000 ? 'Until 2000 s this is the stored watch computed again from 0 s, now with the full state of every starting point kept. After 2000 s nobody has seen it.' : 'Past 2000 s: no earlier run has watched this far.';
 }
 // ---- the scale bar: 0.3 s to 20 000 s, even in ln t
 const bar = $('bar'), bctx = bar.getContext('2d'), T0 = 0.3, T1 = 20000;
@@ -171,7 +171,7 @@ $('x100').onclick = () => setMode('fast', 100);
 $('from0').onclick = () => { tp = 0; setMode('fast', 100); };
 (async () => {
   const J = await fetch(SCALE).then(r => r.json()); K = J.knots; LUT = J.lut_1024;
-  $('rule').innerHTML = 'Colour of the parting time (frozen Fig. 13 scale v2): up to 2000 s, s = 0.06 + 0.94 (1 − 0.7 F − 0.3 G), where F is the share of stored partings by t and G = ln(t / 0.3 s) / ln(2000 s / 0.3 s); after 2000 s, s = 0.06 / (1 + log<sub>10</sub>(t / 2000 s)), never black. Black: not parted yet. Blue-grey: shear.';
+  $('rule').innerHTML = 'Colour of the parting time (frozen Fig. 13 scale v2): up to 2000 s, s = 0.06 + 0.94 (1 − 0.7 F − 0.3 G), where F is the share of stored partings by t and G = ln(t / 0.3 s) / ln(2000 s / 0.3 s); after 2000 s, s = 0.06 / (1 + log<sub>10</sub>(t / 2000 s)), never black. Black: not parted yet.';
   await catchUp(); if (!meta) { $('clock').textContent = 'no stream stored yet'; setTimeout(() => location.reload(), 60000); return; }
   blank(); tp = Math.max(0, liveT()); requestAnimationFrame(frame);
   setInterval(() => catchUp().catch(() => {}), 30000);
