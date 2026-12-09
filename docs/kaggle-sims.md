@@ -248,8 +248,16 @@ a Kaggle run.
 
 From 25 November 2026 a registry entry can say `"store": "r2"`. Its data then goes into the Cloudflare R2 bucket `phyein-usul-runs`
 and not into the repository; the site's Worker serves it under `/r2/` ([worker/r2.js](../worker/r2.js)), and pages read it through
-[public/scripts/simdata.js](../public/scripts/simdata.js). Entries without `"store"` (barton, coupled, wave_interference2) and
-`"store": "release"` entries work exactly as before.
+[public/scripts/simdata.js](../public/scripts/simdata.js). Since 9 December 2026 every Kaggle-line simulation that stored into the
+repository is on the R2 store as well: barton, double_pendulum, wave_interference2, coupled, windpend and spinners, so no new run writes
+data under `public/data/` (only its index and `generations.json`). Their data stored before that stays where it is, served from R2 by the
+Worker at its old `/data/sims/...` address since PR 267. The two loaders that do not use simdata.js follow the entry's `store` too: the
+scenes of [public/scripts/bg-scenes.js](../public/scripts/bg-scenes.js) (`sceneData`) and the Fig. 1 page's `stored()` read
+`/r2/sims/<sim>/<run>/<file>` for an r2 generation and `data/sims/<sim>/<date>/<file>` for an older one.
+[tools/sims/check_store_r2.py](../tools/sims/check_store_r2.py) proves the choice without running anything: it calls pipeline.py's
+`main()` for the named simulations with both stores replaced by stand-ins and reports which one each picks, and that `public/data` is
+unchanged (tree SHA-256 before and after). `"store": "release"` entries work exactly as before. The harness's case 11 still tests the
+repository store, with barton set back to `"repo"` for that run only.
 
 **Run addresses.** A run's address is `<date>-v<version>`: the UTC day the notebook wrote in its index and the Kaggle notebook
 version (for a sharded run, the version of shard 1). Its files are the R2 objects `sims/<sim>/<run>/<file>`, or

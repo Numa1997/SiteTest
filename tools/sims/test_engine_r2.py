@@ -189,7 +189,8 @@ class T:
         assert len(e) == 1 and e[0]["store"] == "r2" and e[0]["format"] == 1 and set(e[0]["files"]) == {"a.bin", "b.json"}, f"entry: {e}"
         assert all("bytes" in m and "sha256" in m for m in e[0]["files"].values()), "entry files lack bytes or sha256"
         tree = sh("git", "--git-dir", self.origin, "ls-tree", "-r", "--name-only", "main", "public/data/sims/sims_smoke/").stdout.split()
-        assert tree == [f"public/data/sims/sims_smoke/{run}/index-sims_smoke.json"], f"committed: {tree}"
+        # main may already hold the index of an earlier real run (2026-11-30-v19 since 30 November): only index files, this run's among them
+        assert f"public/data/sims/sims_smoke/{run}/index-sims_smoke.json" in tree and all(f.endswith("/index-sims_smoke.json") for f in tree), f"committed: {tree}"
         st = self.status(); assert st["state"] == "saved" and st["run"] == run and st["data_commit"], f"status: {st}"
         assert "dataset_error" in e[0], "the refused dataset filing was not recorded"
 
@@ -287,7 +288,8 @@ class T:
 
     def c11_repo_store(self):
         self.config()
-        ok, log, w, commit = self.engine("barton"); assert ok, "barton failed: " + log[-3000:]
+        # barton is on the R2 store since 9 December 2026; the old store is still tested with it, set back to "repo" in this run only
+        ok, log, w, commit = self.engine("barton", registry={"store": "repo"}); assert ok, "barton failed: " + log[-3000:]
         d = self.today()
         tree = sh("git", "--git-dir", self.origin, "ls-tree", "-r", "--name-only", "main", f"public/data/sims/barton/{d}/").stdout.split()
         assert f"public/data/sims/barton/{d}/barton.bin" in tree and f"public/data/sims/barton/{d}/index-barton.json" in tree, f"tree: {tree}"

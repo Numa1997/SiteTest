@@ -588,7 +588,8 @@
             GEN = GEN || fetch(DATA + 'generations.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('generations.json ' + r.status); return r.json(); }).then(function (g) {
                 var e = g.generations.filter(function (q) { return q.sim === 'wave_interference2'; }).pop(); if (!e) throw new Error(_t('no stored data for this figure yet')); ds.set('gen', e.date + ', ' + e.commit.slice(0, 7)); window.__simData.gen = e; return e; });
             return FILES[file] = GEN.then(function (e) {
-                return fetch(DATA + 'wave_interference2/' + e.date + '/' + file).then(function (r) { if (!r.ok) throw new Error(file + ' ' + r.status); return r.arrayBuffer(); }).then(function (buf) {
+                var url = e.store === 'r2' ? new URL('../../r2/sims/wave_interference2/' + e.run + '/' + file, DATA).href : DATA + 'wave_interference2/' + e.date + '/' + file;   /* a generation stored in R2 ("store": "r2") lives at r2/sims/<sim>/<run>/ */
+                return fetch(url).then(function (r) { if (!r.ok) throw new Error(file + ' ' + r.status); return r.arrayBuffer(); }).then(function (buf) {
                     return crypto.subtle.digest('SHA-256', buf).then(function (d) {
                         var hex = Array.prototype.map.call(new Uint8Array(d), function (b) { return (b < 16 ? '0' : '') + b.toString(16); }).join('');
                         if (!e.files[file] || hex !== e.files[file].sha256) throw new Error(file + _t(': SHA-256 differs from generations.json'));
