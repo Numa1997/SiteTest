@@ -66,6 +66,18 @@ parting time t*.
   before Kaggle's 12 h limit), runs `live.py` once with `EYELIVE_NO_UPLOAD=1 EYELIVE_ONCE=1`, and writes `land.json` (file, key, SHA-256).
   After the run, `transit.py kaggle OWNER/KERNEL TAG` stores those files in R2 under the same keys as before (checkpoints every 500 s and
   the last, pictures and their numbers, stream chunks, log, timing); the player then catches up in one step.
+- The 1024 fill (Numa, 9 December: compute only the points the 512 run does not have; the result must slot into the 512 data; nothing
+  runs before the CPU run has landed, and the fill ends at the pendulum time that run reached). `fill.py` defines the shared lattice
+  x_k = -R + (k + 1)/1024 · 2R: the 512 run's points are its even (row, column) points, bit for bit, and the fill computes the other
+  617,579 disc points. It also holds the integrator of `dp_kernel.c` written once in Python and compiled by numba for the GPU and for
+  the processor (same RK4 step, energy projection, gap marks, stop at parting; checked against the C kernel: identical parting steps).
+  `fill_launch.py` builds the Kaggle GPU script from `kaggle_fill.py`, which refuses cards slow in 64-bit arithmetic (it runs only on
+  P100, V100, A100, H100), checks the lattice against the 512 setup, integrates 500 known points from the start and compares parting
+  steps, gap marks and classes with the stored CPU checkpoint (stops unless at least 95 % share the step, 99 % within 1 s, 98 % the
+  class), then fills the new points to the CPU run's last step with the engine's checkpoint fields every 100 s, and writes `land.json`
+  (keys under `fill1024/`). `fill_merge.py` joins a 512 checkpoint and a fill checkpoint of the same step into one 1024 eye (copying
+  every number, refusing on any mismatch of step, physics or lattice) and lists the test points whose GPU result differs; `--dry`
+  checks the plumbing with a stand-in fill.
 
 ## Islands, the Jacobi metric and the film "One pendulum, one ruler" (big-space session, 6–7 December 2026)
 - `kaggle_topology.py` (Kaggle CPU, run `fig-13-topology`): at 40 J the strobe section θ₁ = 0, ω₁ > 0 of 290 motions (the calm and wild
