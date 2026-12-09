@@ -1,9 +1,11 @@
 # Fig. 13, film "The eye, in time", version 3: its data from the endless eye watch (thread "Watch the eye live beyond 2000 s",
 # tools/fig13/eye_live/engine.py, R2 data/fig13/fractal-time/eye-live/v1/). Nothing is integrated here; every number is read from the
 # watch's own files.
-#   python3 tools/fig13/eye_time/eye_live_data.py SETUP.npz CKPT.npz fig13-scale-v2.json OUT_DIR
+#   python3 tools/fig13/eye_time/eye_live_data.py SETUP.npz CKPT.npz fig13-scale-v2.json OUT_DIR [SHEAR_BLUE]
+#   SHEAR_BLUE 1: shear partings painted blue-grey in the rgb files and sheared13.png; 0 (default): every parting by its time alone.
+#   Any grid size N (512 now, 1024 when the merged run lands): everything is read from setup.npz.
 # In:  setup.npz  the watch's definition: sel (kick -> pixel of the N x N straightened grid), X, Y, p1, p2, N, Kmax, h
-#      k<step>.npz the checkpoint at 2000 s (step 4 800 000 at h = 0.4167 ms): TS parting step (-1 = still together), cls (0 together,
+#      k<step>.npz a checkpoint (2000 s = step 4 800 000, 3900 s = step 9 360 000 at h = 0.4167 ms): TS parting step (-1 = still together), cls (0 together,
 #                  1 chaos, 2 shear, 3 between, 4 parted, growth law not measurable), k
 #      fig13-scale-v2.json  the frozen colour scale (R2 data/fig13/scale-tests/2026-12-08/)
 # Out (the same files the film page reads in versions 1 and 2, plus the classes):
@@ -20,8 +22,11 @@ from PIL import Image
 SETUP, CKPT, SCF, OUT = sys.argv[1:5]; os.makedirs(OUT, exist_ok=True)
 A, B, C = 4 / 3, 1 / 3, 1 / 2; Mi = np.linalg.inv(np.array([[A, C], [C, B]])); Is = A + B + 2 * C; mu = (A * B - C * C) / Is
 TM = np.vstack([np.array([1, 1]) / np.sqrt(2 * Is), np.sqrt(mu / 2) * (Mi[1] - Mi[0])]); TI = np.linalg.inv(TM)
-SHEAR = (92, 110, 138); BG = (13, 8, 9); W958 = 958.315; INNER_R = 9.6
+SHEAR = (92, 110, 138); BG = (13, 8, 9); INNER_R = 9.6
+SHEAR_BLUE = len(sys.argv) > 5 and sys.argv[5] == '1'
 G = np.load(SETUP); K_ = np.load(CKPT); SC = json.load(open(SCF))
+# the middle milestone: the end of the colour scale's main part (2000 s); after it the reserved dark band
+W958 = float(SC['t_end'])
 N = int(G['N']); Kmax = float(G['Kmax']); h = float(G['h']); R = math.sqrt(Kmax); sel = G['sel'].astype(np.int64); n = sel.size
 TS = K_['TS'].astype(np.int64); cls = K_['cls'].astype(np.uint8); kstep = int(K_['k']); WATCH = kstep * h
 chk = dict(kicks=n, step=kstep, watch_s=WATCH)
@@ -45,7 +50,9 @@ ns = {}; exec(SC['functions']['python'], ns); lut = np.array(SC['lut_1024'], np.
 def rgb_of(v, c):
     v = np.asarray(v, float); out = np.zeros(v.shape + (3,), np.uint8); p = v >= 0
     s = np.interp(np.log(np.maximum(v[p], kn[0, 0])), np.log(kn[:, 0]), kn[:, 1]); tl = v[p] > SC['t_end']; s[tl] = SC['s_tail'] / (1 + np.log10(v[p][tl] / SC['t_end']))
-    out[p] = lut[np.clip(np.round(s * 1023), 0, 1023).astype(int)]; out[p & (c == 2)] = SHEAR; return out
+    out[p] = lut[np.clip(np.round(s * 1023), 0, 1023).astype(int)]
+    if SHEAR_BLUE: out[p & (c == 2)] = SHEAR
+    return out
 # the vectorised colour equals the scale's own function on a sample
 smp = np.flatnonzero(t >= 0)[::97]; vec = rgb_of(t[smp], np.ones(smp.size, np.uint8))
 chk['colour_vectorised_equals_json_function'] = bool(all(tuple(vec[i]) == tuple(ns['fig13_rgb'](float(t[j]), SC['knots'], SC['lut_1024'])) for i, j in enumerate(smp)))
@@ -74,7 +81,7 @@ def stats(v, c, K):
 def Kgrid(NN, RR):
     x = -RR + (np.arange(NN) + .5) / NN * 2 * RR; a, b = np.meshgrid(x, -x); return a ** 2 + b ** 2
 Sw, Si = stats(wide, wcls, Kgrid(N, R)), stats(inner, icls, Kgrid(2 * M, RI))
-MIL = [0.5, 1, 2, 3, 5, 10, 20, 30, 50, 100, 300, W958, 1500, WATCH]
+MIL = sorted(set([0.5, 1, 2, 3, 5, 10, 20, 30, 50, 100, 300, 958.315, 1500, W958, 3000, WATCH]))
 def at(S, T, lo=0, hi=1e9):
     m = (S['_k'] >= lo) & (S['_k'] < hi); x = S['_x'][m]; c = S['_c'][m]; lit = (x >= 0) & (x <= T)
     return dict(n=int(m.sum()), lit=int(lit.sum()), share=float(lit.mean()) if m.any() else None, shear=int((lit & (c == 2)).sum()), chaos=int((lit & (c == 1)).sum()))
@@ -82,7 +89,7 @@ bands = [(0, 9.8), (9.8, 39.2), (39.2, 77.76), (77.76, 200), (200, 400), (400, 6
 CLS = {name: int((cls == i).sum()) for i, name in enumerate(['together', 'chaos', 'shear', 'between', 'unmeasured'])}
 lutq = [lut[int(round(i / 255 * 1023))].tolist() for i in range(256)]
 out = dict(source=dict(run=False, live=True, label='endless eye watch (RK4 0.417 ms + energy projection)', setup=os.path.basename(SETUP), ckpt=os.path.basename(CKPT)),
-           watch_s=WATCH, stored_watch_s=W958, step_s=h, projection=True, shear_rgb=SHEAR, lut=lutq, T=TM.tolist(),
+           watch_s=WATCH, mid_s=W958, shear_blue=SHEAR_BLUE, step_s=h, projection=True, shear_rgb=SHEAR, lut=lutq, T=TM.tolist(),
            inner=dict(N=2 * M, R=RI, kicks=Si['kicks']), wide=dict(N=N, R=R, Kmax=Kmax, kicks=Sw['kicks']), classes=CLS, checks=chk,
            grid=dict(T=TG.tolist(), wide_share=Sw['share'], wide_minK=Sw['minK'], wide_shear=Sw['shear_n'], inner_share=Si['share'], inner_minK=Si['minK']),
            milestones={f'{T:g}': dict(wide=at(Sw, T), inner=at(Si, T), bands={f'{a:g}-{b:g}': at(Sw, T, a, b) for a, b in bands}) for T in MIL})
@@ -92,6 +99,12 @@ out['first_second'] = dict(n=int(m1.sum()), abs_angle_p5_p50_p95=np.percentile(n
 late = x > W958 * (1 + 1e-12)
 out['late'] = dict(n=int(late.sum()), shear=int((late & (Sw['_c'] == 2)).sum()), chaos=int((late & (Sw['_c'] == 1)).sum()),
                    K_p5_p50_p95=np.percentile(Sw['_k'][late], [5, 50, 95]).tolist() if late.any() else None)
+# the watch's Lyapunov sample (LYAP_N kicks, twin renormalised to 1e-8 every second, whole watch): exponent per class, 1/s
+if 'lam' in K_.files:
+    L = G['lyap'].astype(np.int64); lam = K_['lam'].astype(float); cL = cls[L]; tL = t[L]; out['lyapunov'] = {}
+    for i, name in enumerate(['together', 'chaos', 'shear', 'between']):
+        m = cL == i; out['lyapunov'][name] = dict(n=int(m.sum()), p10_p50_p90=np.percentile(lam[m], [10, 50, 90]).tolist() if m.any() else None)
+    m = cL == 2; out['lyapunov']['shear_rows'] = [[float(lam[k]), float(tL[k])] for k in np.flatnonzero(m)]
 json.dump(out, open(os.path.join(OUT, 'stats.json'), 'w'), indent=1)
-print(json.dumps(dict(checks=chk, classes=CLS, inner=out['inner'], wide=out['wide'], first=out['first_second'], late=out['late'],
+print(json.dumps(dict(lyap=out.get('lyapunov'), checks=chk, classes=CLS, inner=out['inner'], wide=out['wide'], first=out['first_second'], late=out['late'],
                       ms={k: (round(100 * v['wide']['share'], 3), v['wide']['shear']) for k, v in out['milestones'].items()}), indent=0))

@@ -105,3 +105,16 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
   v3-test-sheet-2.jpg (a5e53468...). Full render waits for Numa's go-ahead (standing rule: test stills first).
 
 - 8 Dec 23:04 Berlin: Numa chose "Hold" on the render card. Nothing renders; stills stay in R2 for review. Wait for his word.
+
+## 9 Dec: v3 redrawn to 3900 s after a critical review (coordinator brief, Numa's go-ahead 13:46Z)
+- Data: eye-live v1 state/k0009360000.npz (3900 s), 512 grid. build_v3.sh takes CKPT_KEY and SETUP_KEY: the 1024 merge drops in by key.
+- Middle milestone is now 2000 s (scale v2's t_end) instead of 958 s; late = after 2000 s: 508 strikes (476 shear-flagged, 17 chaos).
+- Classes at 3900 s: chaos 26,205; shear 2,800; between 5,837; parted 34,842 (16.9 %).
+- Lyapunov sample of the watch (1024 kicks, whole 3900 s, 1/s, median): together 0.039 (848), chaos 1.23 (122), between 1.20 (35),
+  shear 0.98 (19). Between = chaos by its exponent. 12 of 19 shear-flagged samples parted before 35 s with exponent 0.6-2.4: chaotic.
+  The 6 late ones (after 1000 s) have 0.15-0.31. So blue-grey "not chaos" is not supported; default build colours every parting by time
+  (SHEAR_BLUE=0), the legend says "colour tells when a strike parted, not why". SHEAR_BLUE=1 restores blue-grey.
+- Review fixes: bigger type (ruler 23 px, bar ticks 21, ring labels 23, notes 24); every 3-D frame states height = parting time, seconds,
+  log scale, up = sooner/later, colour = same time; rim drawn on the black top; scene 18 shows the whole eye (no clipped zoom);
+  late rings larger; map readout gave a wrong "3840 x 2160" (now the real grid); relic 77.8 J ring and "earlier films" marks removed.
+- Stills (run 48317149829, read back): data/fig13/fractal-time/2026-12-08/eye-in-time/v3b-3900s-test-sheet-1.jpg, -2.jpg. 46 checks pass.

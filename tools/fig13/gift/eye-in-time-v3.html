@@ -46,8 +46,8 @@ const ASSETS = Q.get('assets') || 'eyetime/';
 const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
 const INK = '#f5f1ea', INK2 = '#d9cdc4', MUTED = '#b9a59b', ACC = '#ffb07a', BLUE = '#8ce6ff', DARK = '#0d0809';
-const FPS = 30, W = 1024, T_LO = 0.3, T_OLD = 958.315, FOV = 30 * Math.PI / 180, TANH = Math.tan(FOV / 2);
-let D = null, SC = [], ST = {}, TOTAL = 0, PIC = {}, T_END = T_OLD, TM, TI;
+const FPS = 30, W = 1024, T_LO = 0.3, FOV0 = 0, FOV = 30 * Math.PI / 180, TANH = Math.tan(FOV / 2);
+let D = null, SC = [], ST = {}, TOTAL = 0, PIC = {}, T_OLD = 958.315, T_END = T_OLD, TM, TI, SHOWSH = false;
 
 // ====================================================================== the pendulum and its twin, with the run's own step (kaggle_eyetime.py)
 const A = 4 / 3, B = 1 / 3, C = 0.5, U1 = 14.700000000000001, U2 = 4.9, DTH = 1e-4, THR2 = 0.01;
@@ -106,14 +106,14 @@ function scenes() {
         ['sec2', 12.5, '8 · THE FIRST SECOND', 'Chaos starts on two lines', 'In the first second only a few strikes part, yellow, along two lines at 60 degrees, where the elbow just folds over.'],
         ['ten2', 11, '9 · TEN SECONDS', 'Most chaos is quick', `By ten seconds, ${pct0(m10.share)} of the strikes between 9.8 and 39.2 joules have parted. Light red and red fill that ring.`],
         ['hund2', 11.5, '10 · A HUNDRED SECONDS', 'Slower chaos creeps inward', 'From 10 to 100 seconds the new points are a deeper red, and some lie below 9.8 joules, where no rod can go over the top.'],
-        ['far2', 11.5, '11 · TO 958 SECONDS', 'Out to 600 joules', 'Zoom out to harder strikes. Up to 958 seconds the new points grow darker red still. The earlier films stopped here.'],
-        ['late2', 16, `12 · TO ${end} SECONDS`, 'What the long wait adds', late ? (D.source.live ? `Earlier points are dimmed and the late ones ringed: ${big(late)} more strikes part, ${big(D.late.shear)} of them by shear (blue-grey), not by chaos.` : `Earlier points are dimmed and the late ones ringed: ${big(late)} more strikes part, very dark red, ${near} of them near the 60-degree lines.`) : `From 958 to ${end} seconds no more strikes part.`],
+        ['far2', 11.5, `11 · TO ${Math.round(T_OLD)} SECONDS`, 'Out to 600 joules', `Zoom out to harder strikes. Up to ${Math.round(T_OLD)} seconds the new points grow darker red still, down to the dark end of the bar.`],
+        ['late2', 16, `12 · TO ${end} SECONDS`, 'What the long wait adds', late ? (SHOWSH ? `Earlier points are dimmed and the late ones ringed: ${big(late)} more strikes part, ${big(D.late.shear)} of them by shear (blue-grey), not by chaos.` : D.source.live ? `Earlier points are dimmed and the late ones ringed: only ${big(late)} more strikes part, in the dark band past ${Math.round(T_OLD)} s on the bar.` : `Earlier points are dimmed and the late ones ringed: ${big(late)} more strikes part, very dark red, ${near} of them near the 60-degree lines.`) : `From ${Math.round(T_OLD)} to ${end} seconds no more strikes part.`],
         ['read2', 15, '13 · READ THE COLOURS', 'One colour, one stretch of time', 'Each stretch of the bar, in turn, lights only the strikes that parted then. The colour of a point is its parting time.'],
-        ['height', 12, '14 · A THIRD AXIS', 'Height: how soon it parted', 'Tilt the map. Height will show how soon the twins parted: the sooner, the taller. The ruler: 0.3 s at the top, never on the floor.'],
+        ['height', 12, '14 · A THIRD AXIS', 'Height: how soon it parted', 'Tilt the map. Height will show how soon the twins parted, on the same log scale of seconds: the sooner, the taller. Never parted: the floor.'],
         ['rise', 11, '15 · THE HEIGHT', 'Colour and height agree', 'Each point rises. Height and colour show the same parting time: tall and yellow or light red parted soon, low and dark red late.'],
         ['clock3', 8, '16 · THE CLOCK AGAIN', 'The same clock, in 3-D', 'Everything sinks. Each point rises when the clock reaches its parting time, to the height the ruler gives.'],
         ['grow3', 16, '17 · RISING', 'Soon and tall, late and low', 'The first partings stand up first and highest. Each later one rises later and lower, because it parted later.'],
-        ['beyond', 13, `18 · TO ${end} SECONDS`, 'The long wait, in 3-D', `From 958 to ${end} seconds the late strikes rise, dark red and low, just above the black floor of the calm ones.`],
+        ['beyond', 13, `18 · TO ${end} SECONDS`, 'The long wait, in 3-D', `From ${Math.round(T_OLD)} to ${end} seconds only ${big(late)} more strikes rise: dark, low, just above the black floor of the calm ones.`],
         ['calm', 9.5, '19 · WHAT STAYS CALM', 'The floor that never rose', `${pct0(1 - mEnd)} of the strikes never parted in ${end} seconds. Their twins still swing side by side.`],
         ['flip', 14, '20 · TURN IT OVER', 'Now height is waiting time', `The same strikes, height reversed: the longer a strike took to part, the higher it stands. Not parted in ${end} seconds: the flat black top.`],
         ['clock4', 16, '21 · THE CLOCK, ONCE MORE', 'Calm rises, chaos stays behind', 'Run the clock again. Every point not yet parted rises with it; a point that parts stops where it is. Chaos is left as canyons.'],
@@ -285,13 +285,13 @@ function cam(f) {
     mv('tx', LATEC[0], 'late2', 0.8, 4.0); mv('ty', LATEC[1], 'late2', 0.8, 4.0); mv('hv', 13, 'late2', 0.8, 4.0);
     mv('tx', 0, 'late2', 12.2, 3.2); mv('ty', 0, 'late2', 12.2, 3.2); mv('hv', 26, 'late2', 12.2, 3.2);
     // the third axis: tilt, show the ruler, then raise
-    mv('tilt', 56, 'height', 0.5, 4.5); mv('az', -24, 'height', 0.5, 6.0); mv('hv', 28, 'height', 0.5, 4.5);
+    mv('tilt', 56, 'height', 0.5, 4.5); mv('az', -24, 'height', 0.5, 6.0); mv('hv', 31, 'height', 0.5, 4.5);
     relief = lerp(relief, 1, ramp('height', f, 0.5, 3.0)); fl = lerp(fl, 1, ramp('height', f, 0.5, 3.0)); hf = lerp(hf, HF, ramp('rise', f, 0.5, 5.0));
     // the clock in 3-D: to the first partings, back out with a slow turn
     mv('tx', FIRSTC[0], 'grow3', 0.3, 4.0); mv('ty', FIRSTC[1], 'grow3', 0.3, 4.0); mv('hv', 7, 'grow3', 0.3, 4.0); mv('az', -50, 'grow3', 0.3, 5.0);
-    mv('tx', 0, 'grow3', 7.0, 5.0); mv('ty', 0, 'grow3', 7.0, 5.0); mv('hv', 28, 'grow3', 7.0, 5.0); mv('az', 40, 'grow3', 7.0, 9.0);
-    mv('tx', LATEC[0], 'beyond', 0.5, 3.5); mv('ty', LATEC[1], 'beyond', 0.5, 3.5); mv('hv', 14, 'beyond', 0.5, 3.5); mv('tilt', 58, 'beyond', 0.5, 3.5);
-    mv('tx', 0, 'beyond', 9.0, 3.2); mv('ty', 0, 'beyond', 9.0, 3.2); mv('hv', 28, 'beyond', 9.0, 3.2);
+    mv('tx', 0, 'grow3', 7.0, 5.0); mv('ty', 0, 'grow3', 7.0, 5.0); mv('hv', 31, 'grow3', 7.0, 5.0); mv('az', 40, 'grow3', 7.0, 9.0);
+    mv('hv', 31, 'beyond', 0.5, 3.5); mv('tilt', 58, 'beyond', 0.5, 3.5);
+    mv('tx', 0, 'beyond', 9.0, 3.2); mv('ty', 0, 'beyond', 9.0, 3.2); mv('hv', 31, 'beyond', 9.0, 3.2);
     // calm, then the reversed landscape: oblique all the way (no look straight down), a slow turn
     mv('az', 120, 'calm', 0.0, 9.5); mv('tilt', 62, 'flip', 0.5, 5.0); mv('az', 170, 'flip', 0.0, 14.0); mv('az', 230, 'clock4', 0.0, 16.0);
     mv('az', 270, 'plateau', 0.0, 11.0); mv('az', 310, 'curve', 0.0, 11.0); mv('az', 384, 'whole', 0.0, 13.0); mv('tilt', 56, 'whole', 0.0, 6.0);
@@ -300,7 +300,7 @@ function cam(f) {
     return { c, Hs: hf * c.hv, Hfull: HF * c.hv, relief, floor: fRGB, flip, gap };
 }
 // the dimming of the flat map: the late stretch alone, then one stretch of the bar at a time
-const BANDS = [[0, 1, '0.3–1 s'], [1, 10, '1–10 s'], [10, 100, '10–100 s'], [100, T_OLD, '100–958 s'], [T_OLD, 1e9, '958–2000 s']];
+let BANDS; const makeBands = () => [[0, 1, '0.3–1 s'], [1, 10, '1–10 s'], [10, 100, '10–100 s'], [100, T_OLD, `100–${Math.round(T_OLD)} s`], [T_OLD, 1e9, `${Math.round(T_OLD)}–${Math.round(T_END)} s`]];
 function bandAt(f) {
     if (sceneOf(f) === SC.findIndex(x => x[0] === 'late2')) return { band: [T_OLD, 1e9], dim: ramp('late2', f, 1.2, 1.5) * (1 - ramp('late2', f, 14.6, 1.2)), i: 4 };
     if (sceneOf(f) !== SC.findIndex(x => x[0] === 'read2')) return { band: [-1, 1e9], dim: 0, i: -1 };
@@ -318,7 +318,12 @@ function floorPath(g, C, pts) { let pen = false; g.beginPath(); for (const [X, Y
 function circleFloor(g, C, K, alpha, col, dash, txt) {
     if (alpha <= 0.01) return; const r = Math.sqrt(K), pts = []; for (let i = 0; i <= 240; i++) { const a = i / 240 * 2 * Math.PI; pts.push([r * Math.cos(a), r * Math.sin(a)]); }
     g.save(); g.globalAlpha = alpha; g.strokeStyle = col || 'rgba(255,255,255,.8)'; g.lineWidth = 2.2; if (dash) g.setLineDash(dash); floorPath(g, C, pts); g.stroke(); g.restore();
-    if (txt) { const q = proj(C, r * 0.707, r * 0.707, 0); if (q && q[0] > 20 && q[0] < W - 20 && q[1] > 20 && q[1] < W - 20) label(g, txt, q[0] + 8, q[1] - 6, col && col !== 'rgba(255,255,255,.8)' ? col : INK, 20, 'left', alpha); }
+    if (txt) { const q = proj(C, r * 0.707, r * 0.707, 0); if (q && q[0] > 20 && q[0] < W - 20 && q[1] > 20 && q[1] < W - 20) label(g, txt, q[0] + 8, q[1] - 6, col && col !== 'rgba(255,255,255,.8)' ? col : INK, 23, 'left', alpha); }
+}
+function circleAt(g, C, K, z, alpha, col) {
+    if (alpha <= 0.01) return; const r = Math.sqrt(K); let pen = false; g.save(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = 2; g.beginPath();
+    for (let i = 0; i <= 240; i++) { const a = i / 240 * 2 * Math.PI, q = proj(C, r * Math.cos(a), r * Math.sin(a), z); if (!q) { pen = false; continue; } pen ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); pen = true; }
+    g.stroke(); g.restore();
 }
 function lineFloor(g, C, ang, len, alpha, col, dash) {
     if (alpha <= 0.01) return; const a = ang * Math.PI / 180, pts = []; for (let i = -40; i <= 40; i++) pts.push([i / 40 * len * Math.cos(a), i / 40 * len * Math.sin(a)]);
@@ -358,17 +363,17 @@ function colOld(t) {
 }
 const SB = { x: 70, y: 968, w: 884, h: 20 };
 function scaleBar(g, T, alpha, hand, band, B0) {
-    if (alpha <= 0.01) return; const b = B0 || SB, X = t => b.x + scaleS(t) * b.w; g.save(); g.globalAlpha = alpha; g.fillStyle = 'rgba(13,8,9,.75)'; g.fillRect(b.x - 64, b.y - (D.source.live && !B0 ? 64 : 30), b.w + 114, b.h + (D.source.live && !B0 ? 96 : 62));
+    if (alpha <= 0.01) return; const b = B0 || SB, X = t => b.x + scaleS(t) * b.w; g.save(); g.globalAlpha = alpha; g.fillStyle = 'rgba(13,8,9,.75)'; g.fillRect(b.x - 64, b.y - (SHOWSH && !B0 ? 64 : 34), b.w + 114, b.h + (SHOWSH && !B0 ? 96 : 66));
     for (let i = 0; i < b.w; i++) { g.fillStyle = `rgb(${rgbS(i / (b.w - 1)).join(',')})`; g.fillRect(b.x + i, b.y, 1.5, b.h); }
     // never parted: black, with an outline so it shows on the dark page
     g.fillStyle = '#000'; g.fillRect(b.x - 54, b.y, 34, b.h); g.strokeStyle = MUTED; g.lineWidth = 1; g.strokeRect(b.x - 54.5, b.y - .5, 35, b.h + 1);
     // the reserved band after this watch (beyond 2000 s): on the scale, not in the data, so dimmed
     const xe = X(T_END); g.fillStyle = 'rgba(13,8,9,.55)'; g.fillRect(b.x, b.y, xe - b.x, b.h);
     const xh = X(T); if (hand) { g.fillStyle = 'rgba(13,8,9,.8)'; g.fillRect(xe, b.y, Math.max(0, xh - xe), b.h); }
-    g.font = '17px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'center';
-    for (const [t, s] of [[0.3, '0.3 s'], [1, ''], [10, '10'], [100, '100'], [1000, ''], [T_END, `${Math.round(T_END)}`], [1e4, ''], [1e5, '']]) { const x = X(t); g.fillRect(x, b.y + b.h, 1, 6); g.fillText(s, x, b.y + b.h + 24); }
+    g.font = '21px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'center';
+    for (const [t, s] of [[0.3, '0.3 s'], [1, ''], [10, '10'], [100, '100'], [1000, ''], [T_END, `${Math.round(T_END)}`], [1e4, ''], [1e5, '']]) { const x = X(t); g.fillRect(x, b.y + b.h, 1, 6); g.fillText(s, x, b.y + b.h + 27); }
     g.fillText('never', b.x - 37, b.y - 8);
-    if (D.source.live && !B0) { g.textAlign = 'left'; g.fillStyle = `rgb(${SHEAR_RGB.join(',')})`; g.fillRect(b.x, b.y - 52, 26, 14); g.fillStyle = INK2; g.fillText('regular orbit, separated by shear, not chaos', b.x + 36, b.y - 39); g.textAlign = 'center'; }
+    if (SHOWSH && !B0) { g.textAlign = 'left'; g.fillStyle = `rgb(${SHEAR_RGB.join(',')})`; g.fillRect(b.x, b.y - 52, 26, 14); g.fillStyle = INK2; g.fillText('regular orbit, separated by shear, not chaos', b.x + 36, b.y - 39); g.textAlign = 'center'; }
     if (band >= 0) { const b1 = X(Math.max(BANDS[band][0], T_LO)), b0 = X(Math.min(BANDS[band][1], T_END)); g.strokeStyle = ACC; g.lineWidth = 3; g.strokeRect(b0 - 2, b.y - 5, b1 - b0 + 4, b.h + 10); }
     if (hand) { g.fillStyle = INK; g.beginPath(); g.moveTo(xh, b.y - 3); g.lineTo(xh - 10, b.y - 18); g.lineTo(xh + 10, b.y - 18); g.closePath(); g.fill(); g.fillRect(xh - 1, b.y - 3, 2, b.h + 6); }
     g.restore();
@@ -382,7 +387,7 @@ function locator(g, C, T, alpha) {
     g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1; for (const K of [9.8, 39.2, 600]) { g.beginPath(); g.arc(cx, cy, Math.sqrt(K) * k, 0, 7); g.stroke(); }
     const pts = []; const N = 24; for (let s = 0; s < 4 * N; s++) { const e = Math.floor(s / N), u = (s % N) / N, P = [[u, 0], [1, u], [1 - u, 1], [0, 1 - u]][e]; const q = floorAt(C, P[0] * W, P[1] * W); if (q) pts.push(q); }
     g.strokeStyle = ACC; g.lineWidth = 2; g.beginPath(); pts.forEach((q, i) => { const r = Math.hypot(q[0], q[1]), sc = r > R * 1.15 ? R * 1.15 / r : 1, p = m(q[0] * sc, q[1] * sc); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.closePath(); g.stroke();
-    g.font = '15px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'center'; g.fillText('where we are', cx, LB.y + LB.s + 22); g.restore();
+    g.font = '19px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'center'; g.fillText('where we are', cx, LB.y + LB.s + 22); g.restore();
 }
 // the pendulum in real space
 function pendulum(g, cx, cy, s, ang, col, lw, alpha) {
@@ -409,14 +414,14 @@ function drawCurve(g, f) {
     g.save(); g.globalAlpha = 0.8 * a; g.fillStyle = DARK; g.fillRect(0, 0, W, W); g.restore();
     g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(245,241,234,.35)'; g.lineWidth = 1; g.strokeRect(CB.x + .5, CB.y + .5, CB.w, CB.h);
     const top = Math.ceil(Math.max(...D.grid.wide_share) / 0.05 + 0.2) * 0.05, X = t => CB.x + posT(t) * CB.w, Y = s => CB.y + CB.h - s / top * CB.h;
-    g.font = '19px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'right';
+    g.font = '21px "IBM Plex Mono", monospace'; g.fillStyle = MUTED; g.textAlign = 'right';
     for (let s = 0; s <= top + 1e-9; s += 0.05) { g.fillRect(CB.x - 6, Y(s), 6, 1); g.fillText(`${Math.round(100 * s)} %`, CB.x - 10, Y(s) + 6); }
-    g.textAlign = 'center'; for (const t of [0.3, 1, 10, 100].concat(T_END > 1000 ? [958, T_END] : [T_END])) { g.fillRect(X(t), CB.y + CB.h, 1, 6); g.fillText(t === 0.3 ? '0.3 s' : t === T_END ? `${Math.round(t)} s` : `${t}`, X(t), CB.y + CB.h + 28); }
-    if (T_END > 1000) { g.setLineDash([6, 6]); g.strokeStyle = MUTED; g.beginPath(); g.moveTo(X(958), CB.y); g.lineTo(X(958), CB.y + CB.h); g.stroke(); g.setLineDash([]); }
+    g.textAlign = 'center'; for (const t of [0.3, 1, 10, 100].concat(T_END > T_OLD * 1.2 ? [T_OLD, T_END] : [T_END])) { g.fillRect(X(t), CB.y + CB.h, 1, 6); g.fillText(t === 0.3 ? '0.3 s' : t === T_END ? `${Math.round(t)} s` : `${t}`, X(t), CB.y + CB.h + 28); }
+    if (T_END > T_OLD * 1.2) { g.setLineDash([6, 6]); g.strokeStyle = MUTED; g.beginPath(); g.moveTo(X(T_OLD), CB.y); g.lineTo(X(T_OLD), CB.y + CB.h); g.stroke(); g.setLineDash([]); }
     const G = D.grid, n = Math.max(2, Math.round(u * G.T.length)); g.strokeStyle = ACC; g.lineWidth = 3.5; g.beginPath();
     for (let i = 0; i < n; i++) { const x = X(G.T[i]), y = Y(G.wide_share[i]); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore();
     label(g, '↑ share of strikes parted', CB.x, CB.y - 18, INK2, 21, 'left', a); label(g, 'clock (stretched scale) →', CB.x + CB.w, CB.y + CB.h + 64, INK2, 21, 'right', a);
-    if (T_END > 1000) label(g, 'earlier films end', X(958) - 8, CB.y + 30, MUTED, 19, 'right', a);
+    if (T_END > T_OLD * 1.2) label(g, 'the bar\'s dark band begins', X(T_OLD) - 8, CB.y + 30, MUTED, 21, 'right', a);
 }
 function minK(T) { const G = D.grid; if (T < G.T[0]) return null; let lo = 0, hi = G.T.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (G.T[m] <= T) lo = m; else hi = m - 1; } return G.wide_minK[lo]; }
 
@@ -474,7 +479,7 @@ function glowLate(g, C, T, Hs, alpha) {
     if (alpha <= 0.01) return; const P = PIC.wide, c = 2 * P.R / P.n; g.save(); g.globalAlpha = alpha;
     for (const k of LATELIST) {
         const v = P.t[k]; if (v > T) break; const i = k % P.n, j = Math.floor(k / P.n), X = -P.R + (i + .5) * c, Y = P.R - (j + .5) * c;
-        const r = ease(Math.log(T / v) / Math.log(1.6)), q = proj(C, X, Y, hgtOf(v, Hs) * r); if (!q) continue; g.strokeStyle = 'rgba(245,241,234,0.22)'; g.lineWidth = 1; g.beginPath(); g.arc(q[0], q[1], 4, 0, 7); g.stroke();
+        const r = ease(Math.log(T / v) / Math.log(1.6)), q = proj(C, X, Y, hgtOf(v, Hs) * r); if (!q) continue; g.strokeStyle = 'rgba(245,241,234,0.45)'; g.lineWidth = 1.5; g.beginPath(); g.arc(q[0], q[1], 7, 0, 7); g.stroke();
     }
     g.restore();
 }
@@ -484,16 +489,16 @@ const hgtOf = (t, Hs) => t < 0 ? 0 : Hs * (0.12 + 0.88 * clamp(Math.log(T_END / 
 function ruler(g, C, Hs, alpha) {
     if (alpha <= 0.01 || !(Hs > 0)) return; const b = floorAt(C, 120, 880); if (!b) return;
     const p0 = proj(C, b[0], b[1], 0), p1 = proj(C, b[0], b[1], Hs); if (!p0 || !p1) return;
-    g.save(); g.globalAlpha = alpha; g.fillStyle = 'rgba(13,8,9,.78)';
-    g.fillRect(p1[0] - 24, p1[1] - 52, 190, p0[1] - p1[1] + 84);
+    g.save(); g.globalAlpha = alpha; g.fillStyle = 'rgba(13,8,9,.9)';
+    g.fillRect(p1[0] - 26, p1[1] - 58, 222, p0[1] - p1[1] + 92);
     g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.stroke();
-    g.font = '19px "IBM Plex Mono", monospace'; g.textBaseline = 'middle';
+    g.font = '23px "IBM Plex Mono", monospace'; g.textBaseline = 'middle';
     for (const [t, s] of [[0.3, '0.3 s'], [1, ''], [10, '10 s'], [100, '100 s'], [1000, '1000 s']]) {
         const q = proj(C, b[0], b[1], hgtOf(t, Hs)); if (!q) continue;
         g.fillStyle = colT(t); g.fillRect(q[0] - 14, q[1] - 4, 12, 8); g.fillStyle = INK; g.fillRect(q[0], q[1] - 1, 9, 2); g.fillText(s, q[0] + 16, q[1]);
     }
     g.fillStyle = '#000'; g.fillRect(p0[0] - 14, p0[1] - 4, 12, 8); g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(p0[0] - 14.5, p0[1] - 4.5, 13, 9); g.fillStyle = MUTED; g.fillText('never', p0[0] + 16, p0[1]);
-    g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = ACC; g.textBaseline = 'alphabetic'; g.fillText('↑ parted sooner', p1[0] - 14, p1[1] - 30);
+    g.font = '23px "IBM Plex Mono", monospace'; g.fillStyle = ACC; g.textBaseline = 'alphabetic'; g.fillText('↑ parted sooner', p1[0] - 14, p1[1] - 32);
     g.restore();
 }
 
@@ -503,16 +508,16 @@ const hLateOf = (t, Hs) => Hs * (0.05 + 0.85 * ulogJS(t)), PLATEAU = 0.05 + 0.85
 function rulerLate(g, C, Hs, alpha) {
     if (alpha <= 0.01 || !(Hs > 0)) return; const b = floorAt(C, 120, 880); if (!b) return;
     const p0 = proj(C, b[0], b[1], 0), p1 = proj(C, b[0], b[1], Hs * PLATEAU), p9 = proj(C, b[0], b[1], hLateOf(T_END, Hs)); if (!p0 || !p1 || !p9) return;
-    g.save(); g.globalAlpha = alpha; g.fillStyle = 'rgba(13,8,9,.78)'; g.fillRect(p1[0] - 24, p1[1] - 52, 300, p0[1] - p1[1] + 84);
+    g.save(); g.globalAlpha = alpha; g.fillStyle = 'rgba(13,8,9,.9)'; g.fillRect(p1[0] - 26, p1[1] - 58, 372, p0[1] - p1[1] + 92);
     g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p9[0], p9[1]); g.stroke();
     g.setLineDash([4, 5]); g.beginPath(); g.moveTo(p9[0], p9[1]); g.lineTo(p1[0], p1[1]); g.stroke(); g.setLineDash([]);
-    g.font = '19px "IBM Plex Mono", monospace'; g.textBaseline = 'middle';
+    g.font = '23px "IBM Plex Mono", monospace'; g.textBaseline = 'middle';
     for (const [t, s] of [[0.3, '0.3 s'], [1, ''], [10, '10 s'], [100, '100 s'], [1000, '1000 s'], [T_END, '']]) {
         const q = proj(C, b[0], b[1], hLateOf(t, Hs)); if (!q) continue;
         g.fillStyle = colT(t); g.fillRect(q[0] - 14, q[1] - 4, 12, 8); g.fillStyle = INK; g.fillRect(q[0], q[1] - 1, 9, 2); if (s) g.fillText(s, q[0] + 16, q[1]);
     }
     g.fillStyle = '#000'; g.fillRect(p1[0] - 14, p1[1] - 5, 12, 10); g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(p1[0] - 14.5, p1[1] - 5.5, 13, 11); g.fillStyle = INK; g.fillText(`not parted in ${Math.round(T_END)} s`, p1[0] + 16, p1[1]);
-    g.font = '18px "IBM Plex Mono", monospace'; g.fillStyle = ACC; g.textBaseline = 'alphabetic'; g.fillText('↑ parted later', p1[0] - 14, p1[1] - 30);
+    g.font = '23px "IBM Plex Mono", monospace'; g.fillStyle = ACC; g.textBaseline = 'alphabetic'; g.fillText('↑ parted later', p1[0] - 14, p1[1] - 32);
     g.restore();
 }
 
@@ -525,13 +530,13 @@ function legend(g, f) {
     { const zx = 120, zy = 330, zw = 840, zh = 28, zs = 0.12; g.save(); g.globalAlpha = a;
       g.strokeStyle = MUTED; g.lineWidth = 1; g.setLineDash([4, 5]); g.beginPath(); g.moveTo(B.x, B.y + B.h + 32); g.lineTo(zx, zy); g.moveTo(B.x + zs * B.w, B.y + B.h + 32); g.lineTo(zx + zw, zy); g.stroke(); g.setLineDash([]);
       for (let i = 0; i < zw; i++) { g.fillStyle = `rgb(${rgbS(zs * i / (zw - 1)).join(',')})`; g.fillRect(zx + i, zy, 1.5, zh); }
-      g.font = '17px "IBM Plex Mono", monospace'; g.textAlign = 'center';
-      for (const [t, l] of [[1000, '1000 s'], [T_END, `${Math.round(T_END)} s`], [1e4, '10⁴ s'], [1e5, '10⁵ s']]) { const x = zx + scaleS(t) / zs * zw; g.fillStyle = INK; g.fillRect(x, zy + zh, 1, 7); g.fillStyle = INK2; g.fillText(l, x, zy + zh + 26); }
+      g.font = '20px "IBM Plex Mono", monospace'; g.textAlign = 'center';
+      for (const [t, l] of [[T_OLD, `${Math.round(T_OLD)} s`], [T_END, `${Math.round(T_END)} s`], [1e5, '10⁵ s']]) { const x = zx + scaleS(t) / zs * zw; g.fillStyle = INK; g.fillRect(x, zy + zh, 1, 7); g.fillStyle = INK2; g.fillText(l, x, zy + zh + 26); }
       g.restore(); }
     const P = PIC.wide, s10 = litShare(P, 10), c110 = (litShare(P, 10) - litShare(P, 1)) / litShare(P, T_END), lines = [
         ['colour = when a strike and its twin parted', INK], ['time on a log scale: 1, 10, 100, 1000 s', INK2],
         ['colour is spent where partings crowd:', INK], [`1 to 10 s gets ${pct0(scaleS(1) - scaleS(10))} of the bar; ${pct0(c110)} of`, INK2], ['the partings fall there (70 % crowding,', INK2], ['30 % even steps of log time)', INK2],
-        [`after ${Math.round(T_END)} s a reserved dark-red band:`, INK], ['each factor of 10 a thinner slice, never black', INK2], [`black only for never parted within ${Math.round(T_END)} s`, INK], ...(D.source.live ? [['blue-grey: regular orbit, separated by shear, not chaos', INK]] : []),
+        [`after ${Math.round(T_OLD)} s a reserved dark-red band:`, INK], ['each factor of 10 a thinner slice, never black', INK2], [`black only for never parted within ${Math.round(T_END)} s`, INK], ...(D.source.live ? [SHOWSH ? ['blue-grey: regular orbit, separated by shear, not chaos', INK] : ['colour tells when a strike parted, not why', INK]] : []),
         ['why log time: ' + pct1(s10) + ' of all strikes part within 10 s;', INK], [`on a bar linear up to ${Math.round(T_END)} s they would fill ${(100 * 10 / T_END).toFixed(1)} %`, INK2]];
     g.save(); g.globalAlpha = a; g.font = '25px "IBM Plex Mono", monospace'; g.textAlign = 'left';
     lines.forEach(([txt, col], i) => { const u = ramp('scale', f, 0.8 + 0.5 * i, 0.8); g.globalAlpha = a * u; g.fillStyle = col; const L9 = D.source.live ? 10 : 9; g.fillText(txt, 70, 470 + i * (D.source.live ? 42 : 46) + (i >= 2 ? 16 : 0) + (i >= 6 ? 16 : 0) + (i >= L9 ? 16 : 0)); });
@@ -576,18 +581,20 @@ function renderFrame(f) {
         if (name === 'ten2') glowFirst(og, C, 1.5, 0, 1 - ramp('ten2', f, 0.2, 2.0));
         if (name === 'grow3') glowFirst(og, C, Math.min(T, 1.5), V.Hs, 1 - ramp('grow3', f, 6.0, 2.0));
         if (name === 'hund2') { const mk = minK(T), a = ramp('hund2', f, 3.0, 0.8) * (1 - ramp('hund2', f, 11.0, 0.4)); if (mk && mk < 9.8) { circleFloor(og, C, mk, a, BLUE, [8, 6]); const q = proj(C, 0, -Math.sqrt(mk), 0); if (q) label(og, `lowest energy parted: ${mk.toFixed(2)} J`, q[0], q[1] + 34, BLUE, 22, 'center', a); } }
-        if (name === 'far2') circleFloor(og, C, 77.76, ramp('far2', f, 5.0, 1.0) * (1 - ramp('far2', f, 11.0, 0.4)), MUTED, [8, 7], 'earlier films: 77.8 J');
         if (name === 'late2') glowLate(og, C, T, 0, B.dim);
         if (name === 'beyond') glowLate(og, C, T, V.Hs, ramp('beyond', f, 1.0, 1.0) * (1 - ramp('beyond', f, 11.5, 1.2)));
         // notes in a fixed place, top left under the clock
-        const note = (txt, a) => label(og, txt, 20, 92, INK, 21, 'left', a);
+        const note = (txt, a, row) => label(og, txt, 20, 94 + 34 * (row || 0), INK, 24, 'left', a);
         if (name === 'clock2') note('black: not parted (yet)', ramp('clock2', f, 2.0, 1.0));
         if (name === 'scale') legend(og, f);
-        if (name === 'late2') note('rings: parted after 958 s · earlier ones dimmed', ramp('late2', f, 1.2, 1.0) * (1 - ramp('late2', f, 14.6, 1.0)));
+        if (name === 'late2') note(`rings: parted after ${Math.round(T_OLD)} s · earlier ones dimmed`, ramp('late2', f, 1.2, 1.0) * (1 - ramp('late2', f, 14.6, 1.0)));
         if (name === 'read2' && B.i >= 0) note(`lit: parted ${BANDS[B.i][2]} · the rest dimmed`, B.dim);
-        if (name === 'rise' || name === 'height') note('height and colour: the same parting time', ramp('height', f, 6.0, 1.0));
-        if (name === 'flip' || name === 'clock4' || name === 'plateau') note(`height reversed · black top: not parted in ${Math.round(T_END)} s`, ramp('flip', f, 2.0, 1.0));
-        if (name === 'whole') note(V.flip > 0.5 ? 'tall: parted later' : 'tall: parted sooner', 1);
+        // the third axis said in every 3-D frame: what height measures, its unit and scale, which way is up, how colour relates to it
+        if (after('height', f)) { const a = ramp('height', f, 3.0, 1.0) * (name === 'curve' ? 0 : 1), up = V.flip > 0.5;
+            note(`height: parting time, seconds, log scale · up = ${up ? 'later' : 'sooner'}`, a);
+            note(up ? `black top: not parted in ${Math.round(T_END)} s` : 'colour: the same time, as on the bar', a, 1); }
+        // the rim of the black top, so it shows on the dark page
+        if (V.flip > 0.5 && name !== 'curve') circleAt(og, C, D.wide.Kmax, V.Hs * (0.05 + 0.85 * ulogJS(T) + V.gap), clamp(2 * V.flip - 1, 0, 1) * 0.75, MUTED);
         if (name !== 'curve' && inPlay) label(og, `clock ${fmtT(T)}`, 20, 50, INK, 30, 'left', ramp('clock2', f, 0.3, 0.8) * (1 - ramp('curve', f, 0, 0.6)) + ramp('whole', f, 0, 0.6));
         // the third axis, from the tilt to the last turn
         { const ra = ramp('height', f, 2.5, 1.2) * (name === 'curve' ? 0.2 : 1); ruler(og, C, V.Hfull, ra * clamp(1 - 2 * V.flip, 0, 1)); rulerLate(og, C, V.Hfull, ra * clamp(2 * V.flip - 1, 0, 1)); }
@@ -610,17 +617,17 @@ function readout(f, k, T, V) {
         const S = name === 'twin' ? SIM.fast : SIM.calm, tt = Math.max(0, sec(name, f) - (name === 'twin' ? 0.8 : 0.6)) * (name === 'twin' ? 0.8 : 0.9), a = tipOf(angAt(S, tt, false)), b = tipOf(angAt(S, tt, true));
         t = `clock ${tt.toFixed(2)} s   energy ${energyOf(S.p).toFixed(1)} J\ntips apart: ${(Math.hypot(a[0] - b[0], a[1] - b[1]) * 100).toFixed(2)} cm`;
     }
-    else if (name === 'map') t = `the stored eye: 3840 × 2160 strikes\npush in kg m²/s; energy of a strike in joules (J)`;
+    else if (name === 'map') t = `${big(n)} strikes, a ${PIC.wide.n} × ${PIC.wide.n} grid out to ${Math.round(D.wide.Kmax)} J\npush in kg m²/s; energy of a strike in joules (J)`;
     else if (name === 'stand') { const [u1, u2, u3] = moves(f); t = `slide ${(SHR * u1).toFixed(2)}   stretch ${lerp(1, R11, u2).toFixed(2)} × ${lerp(1, R22, u2).toFixed(2)}   turn ${(TH * u3 * 180 / Math.PI).toFixed(1)}°\nenergy = spin² + fold²`; }
     else if (name === 'clock2') t = `clock ${fmtT(T)}   parted ${pct1(litShare(P, T))} of ${big(n)}\nparted: the twins differ by 0.1 in angles and pushes`;
     else if (name === 'read2') { const B = bandAt(f); if (B.i >= 0) { const b = BANDS[B.i], c = (litShare(P, Math.min(b[1], T_END)) - litShare(P, b[0])) * n; t = `parted ${b[2]}: ${big(c)} strikes (${pct1(c / n)} of all)\nclock ${fmtT(T)}`; } else t = `clock ${fmtT(T)}   parted ${pct1(litShare(P, T))} of ${big(n)}`; }
     else if (name === 'height') t = `height = how soon the twins parted\ntop: 0.3 s   floor: never within ${Math.round(T_END)} s`;
     else if (name === 'rise') t = `tallest: parted at 0.3 s   lowest raised: ${Math.round(T_END)} s\nfloor: never parted`;
     else if (name === 'flip') t = `height = how long until the twins parted\nlow: 0.3 s   black top: not parted within ${Math.round(T_END)} s`;
-    else if (name === 'plateau') t = `not parted within ${Math.round(T_END)} s: ${big((1 - litShare(P, T_END)) * n)} strikes (${pct1(1 - litShare(P, T_END))})\nparted after 958 s, just below: ${big(D.late.n)}`;
-    else if (name === 'curve') t = `parted at 10 s: ${pct1(litShare(P, 10))}   at 958 s: ${pct1(litShare(P, T_OLD))}\nat ${Math.round(T_END)} s: ${pct1(litShare(P, T_END))}`;
+    else if (name === 'plateau') t = `not parted within ${Math.round(T_END)} s: ${big((1 - litShare(P, T_END)) * n)} strikes (${pct1(1 - litShare(P, T_END))})\nparted after ${Math.round(T_OLD)} s, just below: ${big(D.late.n)}`;
+    else if (name === 'curve') t = `parted at 10 s: ${pct1(litShare(P, 10))}   at ${Math.round(T_OLD)} s: ${pct1(litShare(P, T_OLD))}\nat ${Math.round(T_END)} s: ${pct1(litShare(P, T_END))}`;
     else {
-        const extra = (name === 'late2' || name === 'beyond') ? `\nparted after 958 s: ${big(Math.max(0, litShare(P, T) - litShare(P, T_OLD)) * n)}${D.source.live ? `, by shear ${big(shearBy(T) - shearBy(T_OLD))}` : ''}` : name === 'hund2' && minK(T) ? `\nlowest energy parted so far: ${minK(T).toFixed(2)} J` : '';
+        const extra = (name === 'late2' || name === 'beyond') ? `\nparted after ${Math.round(T_OLD)} s: ${big(Math.max(0, litShare(P, T) - litShare(P, T_OLD)) * n)}${SHOWSH ? `, by shear ${big(shearBy(T) - shearBy(T_OLD))}` : ''}` : name === 'hund2' && minK(T) ? `\nlowest energy parted so far: ${minK(T).toFixed(2)} J` : '';
         t = `clock ${fmtT(T)}   parted ${pct1(litShare(P, T))} of ${big(n)}${extra}`;
     }
     if ($('read').textContent !== t) $('read').textContent = t;
@@ -671,11 +678,11 @@ function checks() {
       const ST = SCV.stops.map(([x, h]) => [x, lab(h)]), ref = s => { let j = 0; while (j < ST.length - 2 && s > ST[j + 1][0]) j++; const u = (s - ST[j][0]) / (ST[j + 1][0] - ST[j][0]); return rgbLab(ST[j][1].map((v, c) => v + (ST[j + 1][1][c] - v) * u)); };
       const kn = SCV.knots, sB = t => { const x = Math.log(Math.max(t, kn[0][0])); let lo = 0, hi = kn.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (Math.log(kn[m][0]) < x) lo = m; else hi = m; } const x0 = Math.log(kn[lo][0]), x1 = Math.log(kn[hi][0]); return kn[lo][1] + (kn[hi][1] - kn[lo][1]) * Math.min(1, Math.max(0, (x - x0) / (x1 - x0))); };
       for (const nm of ['wide', 'inner']) { const P = PIC[nm]; let bad = 0, n = 0, worst = 0; for (let i = 0; i < P.n * P.n; i += 3) { const v = P.t[i]; if (Number.isNaN(v)) continue; n++;
-          const r = P.cls && P.cls[i] === 2 ? SHEAR_RGB : v >= 0 ? ref(sB(v)) : [0, 0, 0], d = Math.max(...r.map((x, c) => Math.abs(x - P.pc[3 * i + c]))); worst = Math.max(worst, d); if (d > 2) bad++; }
+          const r = SHOWSH && P.cls && P.cls[i] === 2 ? SHEAR_RGB : v >= 0 ? ref(sB(v)) : [0, 0, 0], d = Math.max(...r.map((x, c) => Math.abs(x - P.pc[3 * i + c]))); worst = Math.max(worst, d); if (d > 2) bad++; }
         add(`${nm}: every strike in the colour of its parting time (independent CIELAB evaluation)`, bad === 0 && n > 1000, `${n} strikes tested, ${bad} off by more than 2 of 255, largest gap ${worst.toFixed(2)} (the 1024-step table)`); } }
     { const lum = c => { const l = c.map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; }, cr = t => (lum(fig13RGB(t)) + 0.05) / 0.05;
       add('measured: contrast of the late colours against black (for the record)', true, `958 s ${cr(958).toFixed(3)}:1, 2000 s ${cr(2000).toFixed(3)}:1, 20 000 s ${cr(2e4).toFixed(3)}:1, 10 s ${cr(10).toFixed(2)}:1, 0.3 s ${cr(0.3).toFixed(2)}:1`); }
-    add('strikes parted after 958 s: count = stats.json', LATELIST.length === D.late.n, `${LATELIST.length} (stats ${D.late.n})`);
+    add(`strikes parted after ${Math.round(T_OLD)} s: count = stats.json`, LATELIST.length === D.late.n, `${LATELIST.length} (stats ${D.late.n})`);
     { let e = 0; for (const t of [0.3, 1, 10, 100, 1000, T_END]) { const sv = clamp(Math.log(T_END / Math.max(t, 0.3)) / Math.log(T_END / 0.3), 0, 1); e = Math.max(e, Math.abs(hgtOf(t, 1) - (0.12 + 0.88 * sv))); }
       { let e2 = 0; for (const t of [0.3, 1, 10, 100, 1000, T_END]) e2 = Math.max(e2, Math.abs(hLateOf(t, 1) - (0.05 + 0.85 * clamp(Math.log(Math.max(t, 0.3) / 0.3) / Math.log(T_END / 0.3), 0, 1))));
         add('reversed ruler: marks at the surface heights; plateau above the end of the watch', e2 < 1e-12 && PLATEAU > hLateOf(T_END, 1) + 0.05, `largest difference ${e2.toExponential(1)}; ${Math.round(T_END)} s at ${hLateOf(T_END, 1).toFixed(2)}, plateau at ${PLATEAU.toFixed(2)} of the full height`); }
@@ -690,15 +697,15 @@ window.renderFrame = renderFrame;
 function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
 (async () => {
     fit(); addEventListener('resize', fit);
-    D = await (await fetch(ASSETS + 'stats.json')).json(); T_END = D.watch_s; TM = D.T; SCV = await (await fetch(ASSETS + 'fig13-scale-v2.json')).json();
+    D = await (await fetch(ASSETS + 'stats.json')).json(); T_END = D.watch_s; if (D.mid_s) T_OLD = D.mid_s; SHOWSH = !!D.shear_blue; TM = D.T; SCV = await (await fetch(ASSETS + 'fig13-scale-v2.json')).json();
     const det = TM[0][0] * TM[1][1] - TM[0][1] * TM[1][0]; TI = [[TM[1][1] / det, -TM[0][1] / det], [-TM[1][0] / det, TM[0][0] / det]];
     const bin = async n => (await fetch(ASSETS + n)).arrayBuffer();
     PIC.inner = makePic('inner', D.inner.R, await bin('inner_t.bin'), await bin('inner_rgb.bin'));
     PIC.wide = makePic('wide', D.wide.R, await bin('wide_t.bin'), await bin('wide_rgb.bin'));
     if (D.source.live) { PIC.inner.cls = new Uint8Array(await bin('inner_cls.bin')); PIC.wide.cls = new Uint8Array(await bin('wide_cls.bin')); SHEAR_RGB = D.shear_rgb; HSTEP = D.step_s; PROJ = !!D.projection; }
-    // page colours: the stored house scale to 958 s, the blue scale after
-    // shear partings (twin gap grew linearly: two regular orbits drifting apart, not chaos) in the watch's blue-grey, never on the chaos scale
-    for (const P of [PIC.inner, PIC.wide]) { const pc = new Uint8Array(P.c.length); for (let i = 0; i < P.n * P.n; i++) pc.set(P.cls && P.cls[i] === 2 ? SHEAR_RGB : fig13RGB(P.t[i]), 3 * i); P.pc = pc; }
+    // page colours: scale v2 for every parting, by its time alone. Only when the data says so (stats.json shear_blue) are the partings the
+    // watch flags as shear painted blue-grey: its Lyapunov sample shows most of them chaotic (notes/fig13/eye-time/state.md, 9 Dec)
+    for (const P of [PIC.inner, PIC.wide]) { const pc = new Uint8Array(P.c.length); for (let i = 0; i < P.n * P.n; i++) pc.set(SHOWSH && P.cls && P.cls[i] === 2 ? SHEAR_RGB : fig13RGB(P.t[i]), 3 * i); P.pc = pc; }
     // a 256 x 256 copy of the wide picture (every 6th strike) for the locator, so that lighting it each frame is cheap
     { const P = PIC.wide, m = 256, st = P.n / m, t = new Float32Array(m * m), c = new Uint8Array(3 * m * m);
       for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) { const k = Math.floor((j + .5) * st) * P.n + Math.floor((i + .5) * st); t[j * m + i] = P.t[k]; c.set(P.pc.subarray(3 * k, 3 * k + 3), 3 * (j * m + i)); }
@@ -711,7 +718,7 @@ function fit() { const cw = document.documentElement.clientWidth, ch = document.
     // where the late partings lie: share within 5 degrees of the 60-degree lines (folded into one quarter)
     { const P = PIC.wide, c = 2 * P.R / P.n; let n = 0, near = 0; for (let j = 0; j < P.n; j++) for (let i = 0; i < P.n; i++) { if (!(P.t[j * P.n + i] > T_OLD)) continue; const X = -P.R + (i + .5) * c, Y = P.R - (j + .5) * c, a = Math.abs(Math.atan2(Math.abs(Y), Math.abs(X)) * 180 / Math.PI); n++; if (Math.abs(a - 60) < 5) near++; } LATEINFO = { n, near: n ? near / n : 0 }; }
     setupGL(); setupMatrix(); SHEAR = new Image(); SHEAR.src = ASSETS + 'sheared13.png'; await SHEAR.decode();
-    SC = scenes(); TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+    BANDS = makeBands(); SC = scenes(); TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
     $('credit').textContent = D.source.live ? `Phyein Usul · Fig. 13 · endless eye watch, ${big(D.wide.kicks)} strikes, RK4 + energy projection` : `Phyein Usul · Fig. 13 · stored eye (runs v4, t1, f-eye1, f-eye2)${D.source.run ? ' + run fig-13-eye-in-time' : ' · 958 s data only'}`;
     await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
     window.FILM = { frames: () => TOTAL, fps: FPS, scenes: ST, checks };

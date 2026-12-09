@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# Film "The eye, in time", version 3, on the endless eye watch (energy-corrected) at 2000 s: fetch, build the data, check, render.
-#   tools/fig13/eye_time/build_v3.sh WORK_DIR [CKPT_KEY]
-# CKPT_KEY default: the watch's checkpoint at 2000 s (step 4 800 000 at 0.4167 ms). Upload to R2 is a separate, deliberate step.
+# Film "The eye, in time", version 3, on the endless eye watch (energy-corrected): fetch, build the data, check, render.
+#   tools/fig13/eye_time/build_v3.sh WORK_DIR [CKPT_KEY [SETUP_KEY]]
+# CKPT_KEY default: the watch's checkpoint at 3900 s (step 9 360 000 at 0.4167 ms). For the 1024 merge, pass its checkpoint and setup keys:
+# the grid size is read from setup.npz, nothing else changes. SHEAR_BLUE=1 paints the watch's shear flag blue-grey (default 0: colour by time).
+# CHECK_ONLY=1 stops after the checks and the contact sheet. Upload to R2 is a separate, deliberate step.
 set -euo pipefail
-WORK=$1; KEY=${2:-data/fig13/fractal-time/eye-live/v1/state/k0004800000.npz}
+WORK=$1; KEY=${2:-data/fig13/fractal-time/eye-live/v1/state/k0009360000.npz}; SKEY=${3:-data/fig13/fractal-time/eye-live/v1/setup/setup.npz}
 REPO=$(cd "$(dirname "$0")/../../.." && pwd); cd "$REPO"; mkdir -p "$WORK"
-[ -f "$WORK/in/setup__setup.npz" ] && [ -f "$WORK/in/state__$(basename "$KEY")" ] || \
-  tools/fig13/eye_time/fetch_r2.sh "$WORK/in" data/fig13/fractal-time/eye-live/v1/setup/setup.npz "$KEY"
-python3 tools/fig13/eye_time/eye_live_data.py "$WORK/in/setup__setup.npz" "$WORK/in/state__$(basename "$KEY")" "$WORK/fig13-scale-v2.json" "$WORK/data" | tee "$WORK/data.log"
+SF="$WORK/in/$(basename "$(dirname "$SKEY")")__$(basename "$SKEY")"; CF="$WORK/in/$(basename "$(dirname "$KEY")")__$(basename "$KEY")"
+[ -f "$SF" ] && [ -f "$CF" ] || tools/fig13/eye_time/fetch_r2.sh "$WORK/in" "$SKEY" "$KEY"
+python3 tools/fig13/eye_time/eye_live_data.py "$SF" "$CF" "$WORK/fig13-scale-v2.json" "$WORK/data" "${SHEAR_BLUE:-0}" | tee "$WORK/data.log"
 cp "$WORK/fig13-scale-v2.json" "$WORK/data/"
 ln -sfn "$WORK/data" tools/fig13/gift/eyelive
 URL="http://127.0.0.1:8765/tools/fig13/gift/eye-in-time-v3.html?assets=eyelive/"
