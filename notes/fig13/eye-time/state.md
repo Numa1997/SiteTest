@@ -118,3 +118,5 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
   log scale, up = sooner/later, colour = same time; rim drawn on the black top; scene 18 shows the whole eye (no clipped zoom);
   late rings larger; map readout gave a wrong "3840 x 2160" (now the real grid); relic 77.8 J ring and "earlier films" marks removed.
 - Stills (run 48317149829, read back): data/fig13/fractal-time/2026-12-08/eye-in-time/v3b-3900s-test-sheet-1.jpg, -2.jpg. 46 checks pass.
+
+- 9 Dec 15:45 Berlin: v3 film rendered (512, 3900 s, colour by time; Numa go via coordinator) and stored: data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-v3-512.mp4 (sha 32af60cf..., 51,862,853 B, 288 s) + sheared13-v3-512.png (807c7ac2...), run 48327723001. Next: re-render at 1024 without asking when the eye-live thread sends merged setup + checkpoint keys: tools/fig13/eye_time/build_v3.sh WORK CKPT_KEY SETUP_KEY.
