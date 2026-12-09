@@ -3,6 +3,7 @@
  "site": "https://phyeinusul.com",
  "sims": {
   "barton": {
+   "store": "r2",
    "dataset": "numakoudsie/phyein-usul-barton",
    "dataset_title": "Barton's pendulums: simulation data",
    "model": "tools/sims/barton.py",
@@ -17,6 +18,7 @@
    "dataset_about": "A row of pendulums of different lengths driven by one heavy pendulum: resonance, drawn in the margin of the home page."
   },
   "double_pendulum": {
+   "store": "r2",
    "model": "tools/sims/double_pendulum.py",
    "files": [
     "double_pendulum.json",
@@ -26,6 +28,7 @@
    "pages": []
   },
   "wave_interference2": {
+   "store": "r2",
    "dataset": "numakoudsie/fig1-wave-interference",
    "dataset_title": "Fig. 1 Wave Interference: simulation data",
    "model": "tools/sims/wave_interference2.py",
@@ -93,6 +96,7 @@
    "keep": "Kept on purpose (the user, 3 December 2026): training and test data for a physics-informed or learned model of the double pendulum. No page plays it; do not delete."
   },
   "coupled": {
+   "store": "r2",
    "model": "tools/sims/coupled.py",
    "files": [
     "coupled.bin"
@@ -122,6 +126,7 @@
    "dataset_about": "Data of the engine's own test model sims_smoke; no page plays it."
   },
   "windpend": {
+   "store": "r2",
    "model": "tools/sims/windpend.py",
    "files": [
     "windpend.bin"
@@ -309,6 +314,7 @@
    "dataset_about": "Two rods, two masses, chaos: the flip-time map (how long each start takes until a rod passes over the top), computed along curves through the pendulum's parameter space and recorded as films, on Kaggle's GPU with the page's own RK4."
   },
   "spinners": {
+   "store": "r2",
    "model": "tools/sims/spinners.py",
    "files": [
     "spin-K10-k1.bin"

@@ -42,7 +42,9 @@
     GEN = GEN || fetch(DATA + 'generations.json').then(function (r) { if (!r.ok) throw new Error('no generations.json'); return r.json(); });
     return STORE[key] = GEN.then(function (g) {
       var e = g.generations.filter(function (q) { return q.sim === name; }).pop(); if (!e) throw new Error('no data for ' + name);
-      return fetch(DATA + name + '/' + e.date + '/' + file).then(function (r) { if (!r.ok) throw new Error(file + ' ' + r.status); return r.arrayBuffer(); }).then(function (buf) {
+      /* a generation stored in R2 (registry "store": "r2", docs/kaggle-sims.md) lives at r2/sims/<name>/<run>/; older ones under data/sims/<name>/<date>/ */
+      var url = e.store === 'r2' ? new URL('../../r2/sims/' + name + '/' + e.run + '/' + file, DATA).href : DATA + name + '/' + e.date + '/' + file;
+      return fetch(url).then(function (r) { if (!r.ok) throw new Error(file + ' ' + r.status); return r.arrayBuffer(); }).then(function (buf) {
         return crypto.subtle.digest('SHA-256', buf).then(function (d) {
           var hex = Array.prototype.map.call(new Uint8Array(d), function (b) { return (b < 16 ? '0' : '') + b.toString(16); }).join('');
           if (hex !== e.files[file].sha256) throw new Error(file + ': SHA-256 differs from generations.json');
