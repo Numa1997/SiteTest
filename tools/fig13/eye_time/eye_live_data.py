@@ -34,8 +34,13 @@ assert TS.shape == (n,) and cls.shape == (n,)
 assert ((TS >= 0) == (cls > 0)).all(), 'class and parting step disagree'
 assert (TS <= kstep).all(), 'a parting step beyond the checkpoint'
 # the grid is the watch's own: pixel centres of N x N in +-R, row 0 = largest Y; check sel, X, Y against it
-xs = -R + (np.arange(N) + .5) / N * 2 * R; GX, GY = [a.ravel() for a in np.meshgrid(xs, -xs)]
-chk['grid_X_Y_identical'] = bool(np.array_equal(GX[sel], G['X']) and np.array_equal(GY[sel], G['Y']))
+# OFF: where in its cell a kick sits, in cell widths. 512 run: 0.5 (pixel centres). 1024 merge: 1.0, because the fill puts the 512 kicks at
+# even (row, col) unchanged, so the 1024 lattice is the 512 one refined, shifted half a 1024 cell from pixel centres. Found by exact match.
+for OFF in (.5, 1.0):
+    xs = -R + (np.arange(N) + OFF) / N * 2 * R; GX, GY = [a.ravel() for a in np.meshgrid(xs, -xs)]
+    if np.allclose(GX[sel], G['X'], rtol=0, atol=1e-12) and np.allclose(GY[sel], G['Y'], rtol=0, atol=1e-12): break
+chk['grid_offset_cells'] = OFF; chk['grid_X_Y_maxdiff'] = float(max(np.abs(GX[sel] - G['X']).max(), np.abs(GY[sel] - G['Y']).max()))
+chk['grid_X_Y_identical'] = chk['grid_X_Y_maxdiff'] < 1e-12
 chk['grid_p_from_TI_maxdiff'] = float(max(np.abs(TI[0, 0] * G['X'] + TI[0, 1] * G['Y'] - G['p1']).max(), np.abs(TI[1, 0] * G['X'] + TI[1, 1] * G['Y'] - G['p2']).max()))
 assert chk['grid_X_Y_identical'] and chk['grid_p_from_TI_maxdiff'] < 1e-9
 t = np.where(TS >= 0, TS * h, -1.0)
@@ -66,7 +71,7 @@ save('wide', wide, wcls); save('inner', inner, icls)
 PW, PH, HX, HY = 1920, 1080, 14.4, 8.1
 P1, P2 = np.meshgrid(-HX + (np.arange(PW) + .5) / PW * 2 * HX, HY - (np.arange(PH) + .5) / PH * 2 * HY)
 SX = TM[0, 0] * P1 + TM[0, 1] * P2; SY = TM[1, 0] * P1 + TM[1, 1] * P2
-ci = np.floor((SX + R) / cw).astype(int); cj = np.floor((R - SY) / cw).astype(int); ok = (ci >= 0) & (ci < N) & (cj >= 0) & (cj < N)
+ci = np.floor((SX + R) / cw - (OFF - .5)).astype(int); cj = np.floor((R - SY) / cw - (OFF - .5)).astype(int); ok = (ci >= 0) & (ci < N) & (cj >= 0) & (cj < N)
 pix = np.full((PH, PW, 3), BG, np.uint8); vv = np.full((PH, PW), np.nan); cc = np.zeros((PH, PW), np.uint8)
 vv[ok] = wide[cj[ok], ci[ok]]; cc[ok] = wcls[cj[ok], ci[ok]]; has = ~np.isnan(vv)
 pix[has] = rgb_of(vv[has], cc[has]); Image.fromarray(pix).save(os.path.join(OUT, 'sheared13.png'))
@@ -88,7 +93,7 @@ def at(S, T, lo=0, hi=1e9):
 bands = [(0, 9.8), (9.8, 39.2), (39.2, 77.76), (77.76, 200), (200, 400), (400, 600.0001)]
 CLS = {name: int((cls == i).sum()) for i, name in enumerate(['together', 'chaos', 'shear', 'between', 'unmeasured'])}
 lutq = [lut[int(round(i / 255 * 1023))].tolist() for i in range(256)]
-out = dict(source=dict(run=False, live=True, label='endless eye watch (RK4 0.417 ms + energy projection)', setup=os.path.basename(SETUP), ckpt=os.path.basename(CKPT)),
+out = dict(source=dict(run=False, live=True, label='endless eye watch (RK4 0.417 ms + energy projection)', setup=os.path.basename(SETUP), ckpt=os.path.basename(CKPT), grid_off=OFF),
            watch_s=WATCH, mid_s=W958, shear_blue=SHEAR_BLUE, step_s=h, projection=True, shear_rgb=SHEAR, lut=lutq, T=TM.tolist(),
            inner=dict(N=2 * M, R=RI, kicks=Si['kicks']), wide=dict(N=N, R=R, Kmax=Kmax, kicks=Sw['kicks']), classes=CLS, checks=chk,
            grid=dict(T=TG.tolist(), wide_share=Sw['share'], wide_minK=Sw['minK'], wide_shear=Sw['shear_n'], inner_share=Si['share'], inner_minK=Si['minK']),

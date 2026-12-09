@@ -79,7 +79,7 @@ const P_FAST0 = [3.03, 4.03], P_CALM0 = [3.53, 1.97];
 let P_FAST, P_CALM;
 // the strike shown for an example is the stored eye kick that the inner picture shows at that place: the kick whose cell holds the pixel centre
 function kickAt(p) {
-    if (D.source.live) { const P = PIC.inner, [X, Y] = straight(p), c = 2 * P.R / P.n, i = Math.floor((X + P.R) / c), j = Math.floor((P.R - Y) / c), Xc = -P.R + (i + .5) * c, Yc = P.R - (j + .5) * c; return [TI[0][0] * Xc + TI[0][1] * Yc, TI[1][0] * Xc + TI[1][1] * Yc]; }
+    if (D.source.live) { const P = PIC.inner, [X, Y] = straight(p), c = 2 * P.R / P.n, i = Math.floor((X + P.R) / c - (GOFF() - .5)), j = Math.floor((P.R - Y) / c - (GOFF() - .5)), Xc = -P.R + (i + GOFF()) * c, Yc = P.R - (j + GOFF()) * c; return [TI[0][0] * Xc + TI[0][1] * Yc, TI[1][0] * Xc + TI[1][1] * Yc]; }
     const P = PIC.inner, [X, Y] = straight(p), c = 2 * P.R / P.n, i = Math.floor((X + P.R) / c), j = Math.floor((P.R - Y) / c), Xc = -P.R + (i + .5) * c, Yc = P.R - (j + .5) * c;
     const q1 = TI[0][0] * Xc + TI[0][1] * Yc, q2 = TI[1][0] * Xc + TI[1][1] * Yc, col = Math.floor((q1 + 14.4) / 28.8 * 3840), row = Math.floor((8.1 - q2) / 16.2 * 2160);
     return [((col + .5) / 3840 - .5) * 28.8, -(((row + .5) / 2160 - .5) * 16.2)];
@@ -138,7 +138,9 @@ function lightAt(P, T) {
     P.lg.putImageData(P.img, 0, 0); P.T = T; return P.live;
 }
 const straight = p => [TM[0][0] * p[0] + TM[0][1] * p[1], TM[1][0] * p[0] + TM[1][1] * p[1]];
-function texelOf(P, X, Y) { const i = Math.floor((X + P.R) / (2 * P.R) * P.n), j = Math.floor((P.R - Y) / (2 * P.R) * P.n); return i < 0 || j < 0 || i >= P.n || j >= P.n ? -1 : j * P.n + i; }
+// GOFF: where a kick sits in its cell, in cell widths: 0.5 on the 512 run (pixel centres), 1.0 on the 1024 merge (the 512 lattice refined)
+const GOFF = () => (D.source && D.source.grid_off != null ? D.source.grid_off : .5);
+function texelOf(P, X, Y) { const i = Math.floor((X + P.R) / (2 * P.R) * P.n - (GOFF() - .5)), j = Math.floor((P.R - Y) / (2 * P.R) * P.n - (GOFF() - .5)); return i < 0 || j < 0 || i >= P.n || j >= P.n ? -1 : j * P.n + i; }
 function storedT(p) { const [X, Y] = straight(p), k = texelOf(PIC.inner, X, Y); return k < 0 ? NaN : PIC.inner.t[k]; }
 // where the first partings are (mean place of strikes parted by 1.5 s, upper right quarter) and where the late ones are
 function centroid(P, test, quarter) {
@@ -151,7 +153,7 @@ let FIRSTC, LATEC, LATEINFO;
 // ====================================================================== WebGL: the surface. One vertex per stored strike; height from the clock; colour from the nearest strike
 const VS = `#version 300 es
 precision highp float; precision highp int;
-uniform highp sampler2D uT; uniform int uN, uStride; uniform float uR, uClock, uTend, uHs, uFlip, uGap, uTmin; uniform mat4 uPV;
+uniform highp sampler2D uT; uniform int uN, uStride; uniform float uOff, uR, uClock, uTend, uHs, uFlip, uGap, uTmin; uniform mat4 uPV;
 out vec2 vXY; out vec3 vNrm; out float vNo;
 float tAt(int i, int j) { return texelFetch(uT, ivec2(clamp(i, 0, uN - 1), clamp(j, 0, uN - 1)), 0).r; }
 // u: where a time lies on the log scale from 0.3 s to the end of the watch
@@ -167,7 +169,7 @@ float hgt(float t) {
 }
 void main() {
     int k = uStride, i = min((gl_VertexID / 2) * k, uN - 1), j = min((gl_InstanceID + (gl_VertexID % 2)) * k, uN - 1);
-    float c = 2.0 * uR / float(uN), X = -uR + (float(i) + 0.5) * c, Y = uR - (float(j) + 0.5) * c;
+    float c = 2.0 * uR / float(uN), X = -uR + (float(i) + uOff) * c, Y = uR - (float(j) + uOff) * c;
     float t = tAt(i, j), h = hgt(t);
     float hx = hgt(tAt(i + k, j)) - hgt(tAt(i - k, j)), hy = hgt(tAt(i, j - k)) - hgt(tAt(i, j + k));
     vNrm = normalize(vec3(-hx / (2.0 * c * float(k)), -hy / (2.0 * c * float(k)), 1.0));
@@ -176,12 +178,12 @@ void main() {
 }`;
 const FS = `#version 300 es
 precision highp float; precision highp int;
-uniform highp sampler2D uT; uniform highp sampler2D uC; uniform int uN, uCut; uniform float uR, uClock, uRelief, uDim; uniform vec2 uBand; uniform vec3 uFloor, uLight;
+uniform highp sampler2D uT; uniform highp sampler2D uC; uniform int uN, uCut; uniform float uOff, uR, uClock, uRelief, uDim; uniform vec2 uBand; uniform vec3 uFloor, uLight;
 in vec2 vXY; in vec3 vNrm; in float vNo; out vec4 o;
 void main() {
     if (vNo > 0.001) discard;
     if (uCut == 1 && abs(vXY.x) < 9.6 && abs(vXY.y) < 9.6) discard;
-    int i = clamp(int(floor((vXY.x + uR) / (2.0 * uR) * float(uN))), 0, uN - 1), j = clamp(int(floor((uR - vXY.y) / (2.0 * uR) * float(uN))), 0, uN - 1);
+    int i = clamp(int(floor((vXY.x + uR) / (2.0 * uR) * float(uN) - (uOff - 0.5))), 0, uN - 1), j = clamp(int(floor((uR - vXY.y) / (2.0 * uR) * float(uN) - (uOff - 0.5))), 0, uN - 1);
     float t = texelFetch(uT, ivec2(i, j), 0).r; if (t < -2.5) discard;
     bool lit = t >= 0.0 && t <= uClock;
     vec3 col = lit ? texelFetch(uC, ivec2(i, j), 0).rgb : uFloor;
@@ -196,7 +198,7 @@ function setupGL() {
     const sh = (type, src) => { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s)); return s; };
     PROG = g.createProgram(); g.attachShader(PROG, sh(g.VERTEX_SHADER, VS)); g.attachShader(PROG, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(PROG);
     if (!g.getProgramParameter(PROG, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(PROG));
-    for (const u of ['uTmin', 'uStride', 'uT', 'uC', 'uN', 'uR', 'uClock', 'uTend', 'uHs', 'uPV', 'uCut', 'uRelief', 'uFloor', 'uLight', 'uBand', 'uDim', 'uFlip', 'uGap']) LOC[u] = g.getUniformLocation(PROG, u);
+    for (const u of ['uOff', 'uTmin', 'uStride', 'uT', 'uC', 'uN', 'uR', 'uClock', 'uTend', 'uHs', 'uPV', 'uCut', 'uRelief', 'uFloor', 'uLight', 'uBand', 'uDim', 'uFlip', 'uGap']) LOC[u] = g.getUniformLocation(PROG, u);
     g.bindVertexArray(g.createVertexArray());
     for (const nm of ['inner', 'wide']) {
         const P = PIC[nm], n = P.n, tt = new Float32Array(n * n), rgba = new Uint8Array(4 * n * n);
@@ -239,7 +241,7 @@ function drawSurface(C, T, Hs, relief, floorRGB, band, dim, flip, gap) {
     g.uniform3f(LOC.uFloor, ...floorRGB.map(v => v / 255)); const L = [-0.45, 0.55, 0.70], ll = Math.hypot(...L); g.uniform3f(LOC.uLight, ...L.map(v => v / ll));
     // the endless watch has one grid: the inner picture is a crop of the same kicks, so only the wide one is drawn (no seam)
     for (const nm of D.source.live ? ['wide'] : ['wide', 'inner']) {
-        const F = FIELD[nm], n = F.P.n; g.uniform1i(LOC.uN, n); g.uniform1f(LOC.uR, F.P.R); g.uniform1i(LOC.uCut, 0);
+        const F = FIELD[nm], n = F.P.n; g.uniform1i(LOC.uN, n); g.uniform1f(LOC.uOff, GOFF()); g.uniform1f(LOC.uR, F.P.R); g.uniform1i(LOC.uCut, 0);
         g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, F.t); g.uniform1i(LOC.uT, 0); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, F.c); g.uniform1i(LOC.uC, 1);
         // one vertex per strike while a strike covers more than about a pixel; farther away every second or third strike carries the mesh
         // (the colour of every pixel is still read from its own strike)
@@ -650,7 +652,7 @@ function checks() {
         const px = new Uint8Array(4 * W * W); GL.readPixels(0, 0, W, W, GL.RGBA, GL.UNSIGNED_BYTE, px); let n = 0, bad = 0, tr = 0;
         for (let sy = 3; sy < W; sy += 7) for (let sx = 5; sx < W; sx += 7) {
             const X = (sx + 0.5 - W / 2) / (W / 2) * hv, Y = (W / 2 - sy - 0.5) / (W / 2) * hv, inIn = Math.abs(X) < 9.6 && Math.abs(Y) < 9.6, P = inIn ? PIC.inner : PIC.wide;
-            const fi = (X + P.R) / (2 * P.R) * P.n, fj = (P.R - Y) / (2 * P.R) * P.n; if (Math.abs(fi - Math.round(fi)) < 0.15 || Math.abs(fj - Math.round(fj)) < 0.15 || Math.abs(Math.abs(X) - 9.6) < 0.1 || Math.abs(Math.abs(Y) - 9.6) < 0.1) continue;
+            const fi = (X + P.R) / (2 * P.R) * P.n - (GOFF() - .5), fj = (P.R - Y) / (2 * P.R) * P.n - (GOFF() - .5); if (Math.abs(fi - Math.round(fi)) < 0.15 || Math.abs(fj - Math.round(fj)) < 0.15 || Math.abs(Math.abs(X) - 9.6) < 0.1 || Math.abs(Math.abs(Y) - 9.6) < 0.1) continue;
             const kk = texelOf(P, X, Y); if (kk < 0 || Number.isNaN(P.t[kk])) continue;
             // a pixel next to a place with no strike is partly covered (its triangles are dropped there): not a test of the colours
             // (far away the mesh takes every k-th strike, so 'next to' means within k + 1 strikes; k = 6 at most)

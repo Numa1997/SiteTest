@@ -126,3 +126,10 @@ coordinator only (no other session); fig13-fractal-time to main by squash; no Fi
   17 scenes, 195.5 s (reversed landscape, plateau, curve, read-the-bar scenes dropped; simpler colour legend); speed ruler 5/s, 2/s, 1/s, 0.5/s.
 - build_v3.sh: PAGE=eye-in-time-v4.html FRAMES="..." OUTNAME=... ; frames dir cleared before render.
 - Numa: wait for the data (1024 fill, eye-live thread, expected ~16:45 Berlin+), then render v4 at 1024 and send the R2 link.
+
+## 9 Dec 18:05 Berlin: 1024 data in, v4 rendering at 1024
+- Merged eye (R2 data/fig13/fractal-time/eye-live/v1/fill1024/eye1024/eye1024-k0009360000.npz, 143 MB) is over GitHub's 100 MB file limit,
+  so tools/fig13/eye_time/fetch_eye1024.sh + act_eye1024.py slim it in the workflow to setup1024.npz + k0009360000.npz (sel = idx, X, Y, p1, p2, TS, cls).
+- The 1024 lattice is the 512 one refined: kicks sit at -R + (col + 1) cw, half a cell off pixel centres. eye_live_data.py finds the offset
+  (grid_off in stats.json source); the v4 page uses it in the shader, texelOf, kickAt and the read-back check. All checks pass, no script errors.
+- Build: PAGE=eye-in-time-v4.html OUTNAME=eye-in-time-v4-1024 build_v3.sh WORK x/eye1024/k0009360000.npz x/eye1024/setup1024.npz (inputs pre-placed in WORK/in).
