@@ -79,6 +79,15 @@ previews (none ever succeeded). So the Worker's build settings now have `preview
 /accounts/{account}/builds/workers/{script_tag}`); production is unchanged: branch `main`, `npm run build`, `npx wrangler deploy`. A branch
 or pull request now gets no Cloudflare check and no e-mail. To turn previews back on, first add a `previews` block to `wrangler.jsonc`.
 
+**The stored runs moved to R2 (9 December 2026).** Until then the repository carried 4,740 `.bin` files, 848 MB, under
+`public/data/schrodinger-sphere/` (Fig. 14, filed 12 and 13 November), `public/data/resonant-tunnelling/` (Fig. 15, 13 November) and
+`public/data/sims/` (the Kaggle line, from 23 November): the only copy, never swept when the rule "data lives in R2" came in on 23 November
+(PR 189). That put the repository at 1.02 GB, over GitHub Pages' 1 GB limit, and the Pages deploys began to time out. A GitHub runner copied
+every one of them to R2 under the key `data/<path after public/data/>`, each read back whole and compared by SHA-256, and the files left the
+repository (tree now about 0.17 GB). The pages did not change: a request for `/data/<path>.bin` finds no asset and reaches the Worker, which
+serves it from that R2 key (`worker/r2.js`). The small `.json` indexes, with each file's SHA-256, stay in the repository. Old commits still
+hold the files; the history was not rewritten, so open branches and clones keep working.
+
 **A file over 25 MiB fails the whole deploy (9 November 2026).** Merge `bf4edf8` carried `public/simulations/fig13/video/catch-dark.mp4` at 29.0 MB;
 Cloudflare serves no asset above 25 MiB, so the deploy did not go out and the live site kept the previous version. `tools/fig13/gift/video_pages.py`
 now raises the compression until each video is under 24 MB. Before merging large media: `find public -size +24M` must print nothing.
