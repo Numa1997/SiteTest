@@ -63,6 +63,9 @@ parting time t*.
 - `public/simulations/fig13/eye-live.html` replays the recorded eye (redesign of 9 December, Fig. 13 colours: ink, muted, line and the rose
   accent; scale v2 colours appear only in the eye and its colour bar). It reads `stream1024/` (the same layout with N = 1024) when
   its first chunk exists, otherwise `stream/` (N = 512). It finds the newest chunk with HEAD requests, loads all of them, and
+  (since 9 December 2026, the watch being finished: by default it loads `stream1024/` c000001 to c000039 directly, with no HEAD probes and
+  so no 404 answers; `?live=1` restores the probing for a growing recording; `?embed=1` makes it the station #eye-live of the Fig. 13
+  page, without its title, telling the page its height) it then
   lights each pixel at its parting time in scale v2, whatever its class. The eye is drawn from an N x N offscreen picture into a canvas at the
   screen's own pixel count, without smoothing, so each starting point stays a sharp square. Phone: the eye spans the full width, a horizontal
   colour bar with ticks below it, then the clock and controls; desktop: the eye (at most 720 px), a vertical colour bar, and the clock and

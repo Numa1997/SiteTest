@@ -122,7 +122,7 @@ function fig13S(t, knots, sTail = 0.06, tEnd = 2000) {
 }
 function fig13RGB(t, knots, lut) { const s = fig13S(t, knots); return s === null ? [0, 0, 0] : lut[Math.min(lut.length - 1, Math.max(0, Math.round(s * (lut.length - 1))))]; }
 const pack = (c) => (0xff000000 | (c[2] << 16) | (c[1] << 8) | c[0]) >>> 0;
-let R2 = BASE + 'stream/';
+let R2 = BASE + 'stream/', LAST = 39;   // LAST: the final part of the finished 1024 stream (step 9,360,000 = 3900 s)
 const key = (s) => R2 + 'c' + String(s).padStart(6, '0');
 // ---- the stored stream: every parting with its pixel and step, in time order
 let pix = new Uint32Array(0), stp = new Uint32Array(0), col = new Uint32Array(0), nEv = 0, meta = null;
@@ -207,15 +207,20 @@ $('play').onclick = () => { if (!playing && tp >= tEnd) tp = 0; setPlaying(!play
 $('restart').onclick = () => { tp = 0; setPlaying(true); };
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
   speed = +b.dataset.v; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); });
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawBar(); dirty = true; }, 120); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!meta) return; drawBar(); dirty = true; }, 120); });   // nothing to redraw before the recording has loaded
 if (document.documentElement.classList.contains('embed') && parent !== window) {      // the Fig. 13 page sizes its frame to this page
   const tell = () => parent.postMessage({ fig13: 'height', h: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom + scrollY) + 8 }, location.origin);
   new ResizeObserver(tell).observe(document.querySelector('main')); tell();
 }
 (async () => {
   const J = await fetch(SCALE).then(r => r.json()); K = J.knots; LUT = J.lut_1024;
-  try { if ((await fetch(BASE + 'stream1024/c000001.json', { method: 'HEAD' })).ok) R2 = BASE + 'stream1024/'; } catch (e) {}
-  const top = await newestSeq(); if (!top) { $('clock').textContent = 'no recording stored yet'; return; }
+  // the watch is finished (3900 s, 9 December 2026): the 1024 stream holds parts c000001 to c000039, so they are loaded directly, with no
+  // HEAD probing (which cost a dozen 404 answers on every visit); newestSeq() stays for a recording that is still growing (?live=1)
+  let top = LAST;
+  if (new URLSearchParams(location.search).get('live') === '1') {
+    try { if ((await fetch(BASE + 'stream1024/c000001.json', { method: 'HEAD' })).ok) R2 = BASE + 'stream1024/'; } catch (e) {}
+    top = await newestSeq(); if (!top) { $('clock').textContent = 'no recording stored yet'; return; }
+  } else R2 = BASE + 'stream1024/';
   for (let s = 1; s <= top; s += 8) {
     const got = await Promise.all(Array.from({ length: Math.min(8, top - s + 1) }, (_, i) => load(s + i)));
     for (const [m, b] of got) append(b, m);
