@@ -10,7 +10,8 @@
 #      the gap marks T1, T2 and the classes with the stored CPU results; stops if they do not agree within the tolerance below;
 #   5. integrates every new point of the lattice (odd row or odd column, 617,579 points) to STOP_STEP, the same integrator as the 512 run
 #      (fill.py = dp_kernel.c), retiring parted points; a checkpoint every 100 s of pendulum time with the engine's fields;
-#   6. writes land.json (transit.py kaggle stores the files in R2 under data/fig13/fractal-time/eye-live/v1/fill1024/).
+#   6. merges the 512 run's checkpoint and the fill's last one into one 1024 eye (fill_merge.py; also run dry on the landed CPU files
+#      before anything is computed) and writes land.json (transit.py kaggle stores the files in R2 under .../eye-live/v1/fill1024/).
 # Rehearsal on a processor: EYE_SIM=1 (numba njit instead of CUDA), EYE_BASE, EYE_LOCAL_R2, EYE_TEST_N, EYE_TEST_STEP, EYE_STOP_STEP, EYE_SUBSET.
 import glob, hashlib, json, math, os, shutil, subprocess, sys, time, urllib.request
 COMMIT = '@@COMMIT@@'; CPU_CKPT = '@@CPU_CKPT@@'; CPU_CKPT_SHA = '@@CPU_CKPT_SHA@@'; SETUP_SHA = '@@SETUP_SHA@@'; TAG = '@@TAG@@'
@@ -22,7 +23,7 @@ SUBSET = int(os.environ.get('EYE_SUBSET', 0))                        # rehearsal
 WALL_LIMIT_S = float(os.environ.get('EYE_WALL_S', 11.0 * 3600))     # Kaggle sessions end at 12 h; stop after the first checkpoint past 11 h
 BASE = os.environ.get('EYE_BASE', '/kaggle'); WORK = f'{BASE}/working'; RUN = f'{WORK}/fill'; CODE = f'{BASE}/tmp/SiteTest'
 LOCAL = os.environ.get('EYE_LOCAL_R2'); SITE = 'https://phyeinusul.com/r2/'; PFX = 'data/fig13/fractal-time/eye-live/v1/'
-CHUNK, MARK, UPLOAD = 120000, 240000, 1200000          # steps: 50 s per GPU call, a checkpoint every 100 s, kept for R2 every 500 s (as the engine)
+CHUNK, MARK, UPLOAD = (int(x) for x in os.environ.get('EYE_STEPS', '120000,240000,1200000').split(','))   # EYE_STEPS: rehearsal only          # steps: 50 s per GPU call, a checkpoint every 100 s, kept for R2 every 500 s (as the engine)
 E_TOL = 1e-8
 # Agreement of the test with the stored CPU run. The two machines round the last bit differently (CUDA's sin and cos against glibc's),
 # so a point whose twin gap creeps up to a mark very slowly can cross it a few steps apart; chaos cannot amplify a difference of 1e-16
@@ -82,6 +83,12 @@ LT = fill.lattice(); old = LT['old']; m512 = fill.old_to_512(LT['row'][old], LT[
 lat_ok = bool(np.array_equal(np.sort(m512), G['sel']) and all(np.array_equal(G[k][pos], LT[k][old]) for k in ('X', 'Y', 'p1', 'p2')))
 log(f"lattice 1024: {LT['idx'].size} disc points, {old.sum()} of them the 512 run's (bit for bit: {lat_ok}), {(~old).sum()} new")
 if not lat_ok: raise SystemExit('the 512 points are not the even lattice points: stop')
+# the merge, dry, on the landed CPU files (a stand-in fill of unmoved points): it must pass before anything is computed
+MG = f'{CODE}/tools/fig13/eye_live/fill_merge.py'
+r = subprocess.run([sys.executable, MG, f'{BASE}/tmp/setup512.npz', f'{BASE}/tmp/cpu-{CPU_CKPT}', '--dry', f'{BASE}/tmp/dry1024.npz'], capture_output=True, text=True)
+log('dry merge on the landed CPU files: ' + (r.stdout + r.stderr).strip()[-600:])
+if r.returncode: raise SystemExit('the dry merge failed: stop before computing')
+os.remove(f'{BASE}/tmp/dry1024.npz')
 new = np.flatnonzero(~old)
 if SUBSET: new = new[np.random.default_rng(3).choice(new.size, SUBSET, replace=False)]; new.sort()
 FS = f'{RUN}/setup-fill1024.npz'
@@ -112,7 +119,7 @@ def run(S, TS, T1, T2, E0, E0t, k0, k1, mark=None):
     return k, host(dS), ts, host(dT1), host(dT2)
 # ---- 4. the test: TEST_N old points from the start to TEST_STEP, against the stored CPU results
 rng = np.random.default_rng(9); win = (CP['TS'] >= 0) & (CP['TS'] <= TEST_STEP)
-pick = np.unique(np.concatenate([rng.choice(np.flatnonzero(win), TEST_N // 2, replace=False), rng.choice(win.size, TEST_N - TEST_N // 2, replace=False)]))
+pick = np.unique(np.concatenate([rng.choice(np.flatnonzero(win), min(TEST_N // 2, int(win.sum())), replace=False), rng.choice(win.size, TEST_N - TEST_N // 2, replace=False)]))
 while pick.size < TEST_N: pick = np.unique(np.concatenate([pick, rng.choice(win.size, TEST_N - pick.size, replace=False)]))
 S0 = phys.start_state(G['p1'][pick], G['p2'][pick]); n0 = pick.size; neg = lambda: np.full(n0, -1, np.int64)
 t = time.time(); _, _, ts, t1, t2 = run(S0, neg(), neg(), neg(), CP['E0'][pick], CP['E0t'][pick], 0, TEST_STEP); test_s = time.time() - t
@@ -152,6 +159,9 @@ if rep['passed']:
         cls, ratio = classes(T1, T2, TS); e = np.zeros(0)
         s = save_readonly(f'{RUN}/ckpt/fill-k{k:010d}.npz', k=np.int64(k), idx=F['idx'], S=S, TS=TS, T1=T1, T2=T2, cls=cls, ratio=ratio.astype(np.float32),
                           E0=E0, E0t=E0t, lyS=np.zeros((8, 0)), lysum=e, gap=gap, dEmax=dEmax, lam=e)
+        pk = k - MARK                       # keep only the checkpoints that go to R2 (every 500 s) and the newest one
+        if pk > 0 and pk % UPLOAD and os.path.exists(f'{RUN}/ckpt/fill-k{pk:010d}.npz'):
+            for ext in ('.npz', '.sha256'): os.chmod(f'{RUN}/ckpt/fill-k{pk:010d}{ext}', 0o644); os.remove(f'{RUN}/ckpt/fill-k{pk:010d}{ext}')
         now = time.time(); r = MARK * H / (now - tw[-1]); tw.append(now); tm['rate'].append([k, r, int(nact)])
         log(f't = {k * H:8.1f} s: still together {act.sum()}/{n}; max rel. energy error {rel[act].max() if act.any() else 0:.2e}; '
             f'parted: chaos {(cls == 1).sum()}, shear {(cls == 2).sum()}, between {(cls == 3).sum()}, unmeasured {(cls == 4).sum()}; '
@@ -161,7 +171,15 @@ if rep['passed']:
         return False
     kend, *_ = run(np.ascontiguousarray(state['S']), state['TS'].copy(), state['T1'].copy(), state['T2'].copy(), E0, E0t, k0, STOP_STEP, mark)
     log(f'fill stopped at step {kend} ({kend * H:.1f} s)')
-# ---- 6. land.json
+# ---- 6. the merge: one 1024 eye at STOP_STEP from the CPU checkpoint and the fill's last checkpoint (copies only, checks first)
+merged = None
+if rep['passed'] and not SUBSET and os.path.exists(f'{RUN}/ckpt/fill-k{STOP_STEP:010d}.npz'):
+    merged = f'{RUN}/eye1024-k{STOP_STEP:010d}.npz'
+    r = subprocess.run([sys.executable, MG, f'{BASE}/tmp/setup512.npz', f'{BASE}/tmp/cpu-{CPU_CKPT}', FS, f'{RUN}/ckpt/fill-k{STOP_STEP:010d}.npz', merged,
+                        '--test', f'{RUN}/test-{TAG}.json'], capture_output=True, text=True)
+    log('merge: ' + (r.stdout + r.stderr).strip()[-1500:])
+    if r.returncode: merged = None
+# ---- 7. land.json
 ks = sorted(int(os.path.basename(p)[6:-4]) for p in glob.glob(f'{RUN}/ckpt/fill-k*.npz'))
 files = []
 def add(p, rel): files.append(dict(name=os.path.basename(p), rel=rel, sha256=sha(p), size=os.path.getsize(p)))
@@ -169,6 +187,7 @@ add(FS, 'fill1024/setup/setup-fill1024.npz' if not SUBSET else f'fill1024/setup/
 add(f'{RUN}/test-{TAG}.json', f'fill1024/checks/test-{TAG}.json')
 for k in ks:
     if k % UPLOAD == 0 or k == ks[-1]: add(f'{RUN}/ckpt/fill-k{k:010d}.npz', f'fill1024/state/k{k:010d}.npz')
+if merged: add(merged, f'fill1024/eye1024/{os.path.basename(merged)}'); add(merged[:-4] + '.json', f'fill1024/eye1024/{os.path.basename(merged)[:-4]}.json')
 shutil.copyfile(f'{RUN}/run.log', f'{WORK}/fill-{TAG}.log'); add(f'{WORK}/fill-{TAG}.log', f'logs/fill-{TAG}.log')
 tm.update(tag=TAG, commit=COMMIT, card=card, points=int(n), test_passed=rep['passed'], cpu_ckpt=CPU_CKPT, stop_step=STOP_STEP,
           to_step=ks[-1] if ks else None, to_s=ks[-1] * H if ks else None, finished=bool(ks and ks[-1] == STOP_STEP), wall_s=time.time() - T0)
