@@ -4,8 +4,8 @@
  "served_at": "/r2/",
  "written_by": "Fig. 13 organiser thread, 9 Dec 2026, from a bucket listing (run 48409984956); sha256 where the survey hashed the file",
  "prefix": "data/fig13/fractal-time/runs/sweeps-yr/",
- "what": "Shape sweeps coloured in the dropped yellow-red classification (tools/fig13/shape_yr.py) and their previews. Superseded by sweeps-v2 (colour scale v2). Not shown. Deletion candidate; nothing deleted.",
- "status": "superseded; deletion candidate",
+ "what": "Shape sweeps coloured in the dropped yellow-red classification (tools/fig13/shape_yr.py) and their previews. Superseded by sweeps-v2 (colour scale v2). Not shown. Deleted from R2 on 10 Dec 2026.",
+ "status": "DELETED from R2 on 10 Dec 2026 (Numa's consent); this index records what was there",
  "files": [
   {
    "key": "data/fig13/fractal-time/runs/sweeps-yr/canti48/frames.json",
