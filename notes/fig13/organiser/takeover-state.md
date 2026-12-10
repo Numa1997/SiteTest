@@ -40,3 +40,6 @@ commits as Numa Koudsie (170558205+Numa1997@users.noreply.github.com), no Claude
   1920x1080, eye-live station clock running, shapes ready, watch-wall pages and eye-live alone load, redirects 200, 5 MP4s 206
   video/mp4 ftyp. Transit branch deleted itself.
 - DONE; final report posted. Open only: Numa's judgement of the v4 eye film (it comes out if he rejects it).
+- 10 Dec 14:23 Berlin, Numa: no 7200 s watch, no denser shape grid, no longer shape watches (he never asked for them; not to be
+  proposed again). Deletion consent given: R2 sweeps-yr/ + sweeps-yr-previews/ deleted (959 keys, 50.8 MB, 0 left), the four
+  leftover transit branches deleted themselves. Still open: Numa's judgement of the v4 eye film.

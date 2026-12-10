@@ -146,10 +146,10 @@ Kept on purpose: raw Kaggle output, derived arrays, working pictures, superseded
 - w1 (trunk edge, 100-150 J, 64.5-67.5 degrees): the edge sits near 65.8-66.2 degrees and moves out by about 0.2 degrees between
   95.8 s and 958 s. No film shows this edge as its subject; no scene needs it.
 
-## Deletion candidates (nothing deleted)
+## Deleted (Numa's consent, 10 Dec 2026)
 
-- R2 `data/fig13/fractal-time/runs/sweeps-yr/` (482 keys) and `runs/sweeps-yr-previews/` (477 keys), 50.8 MB together:
-  the dropped yellow-red colouring, replaced by sweeps-v2.
-- Branches: film-transit-grid17-raw-1339, film-transit-grid17-scaleget-1407, film-transit-grid17-scaleget-1417,
-  film-transit-eyelive-s1024-165800 (transit branches that never deleted themselves).
-
+- R2 `data/fig13/fractal-time/runs/sweeps-yr/` (482 keys, 46,964,889 bytes) and `runs/sweeps-yr-previews/` (477 keys, 3,883,148 bytes):
+  the dropped yellow-red colouring, replaced by sweeps-v2. Deleted by transit run on branch film-transit-organiser-del-1330; a listing
+  afterwards found 0 keys under either prefix. Their index `runs/r2/sweeps-yr.json` is kept as the record of what was there.
+- Branches film-transit-grid17-raw-1339, film-transit-grid17-scaleget-1407, film-transit-grid17-scaleget-1417 and
+  film-transit-eyelive-s1024-165800: each deleted itself.

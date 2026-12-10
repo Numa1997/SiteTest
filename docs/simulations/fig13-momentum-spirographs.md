@@ -462,7 +462,7 @@ Film C, *A swing you can't predict* (9:04, 50 scenes, five parts, 1080 × 1920; 
   scale yr from 0.3 s to 31.9 s with real times, a black square "not parted in 31.9 s", and below the station the rule in words.
   At equal rods the bulk of parted kicks (10–90 % between 2.7 and 15.5 s) lands at s = 0.21–0.38, from light red #f7544d to red #e31720.
   Stored in R2 `sweeps-yr/` and `sweeps-yr-previews/` once (959 files, the first stops #e8101a and #400006), then superseded the same afternoon;
-  never read by the live page; kept until Numa decides about deleting them.
+  never read by the live page; deleted from R2 on 10 December 2026 with Numa's consent (index notes/fig13/runs/r2/sweeps-yr.json kept).
 - Colour scale v2 (Numa, 8 December 2026, made in the eye-film thread: `tools/fig13/scale/fig13_scale_v2.py`, R2
   `data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json`, SHA-256 0df61f08…): up to 2000 s, s = 0.06 + 0.94 (1 − 0.7 F − 0.3 G) frozen at
   64 knots in ln t (F the share of parted kicks of the wide 600 J eye, G the log time), an open tail after 2000 s; colour from a 1024-entry
