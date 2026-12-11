@@ -20,9 +20,13 @@ Read-only on the page: notes only.
 - tools/fig13/readability/check_derivations.py (sympy checks, to come)
 
 ## Progress
-- [ ] Part I (sections 1-14, eqs 1-...)
-- [ ] Part II
-- [ ] Part III
-- [ ] Part IV
-- [ ] Part V
-- [ ] sources, background list, report, PR, merge
+- [x] Page text extracted (55 sections, 94 equations; Parts I-V; "Part III" of build_page is the hunt, sections 20-25)
+- [x] check_derivations.py: 125 checks, 0 failures (output in check_derivations.out.txt)
+- Findings so far: sec 9 cross-ref "eigenvalues of section 6" should be section 7; letters mu, lambda, alpha, phi, psi, Delta, K reused
+  with different meanings (Delta = th1 - th2 in sec 20 vs th2 - th1 elsewhere); sec 18/19/23/28 call the butterfly both "neutral"
+  (trace 2.000) and "weakly unstable" (1.0198/lap); sec 22 "p2 matches too" skips the second root 3/4 p1 - p2;
+  sec 22 det J = 1 needs canonical coords (true at fixed point); sec 41 step h = 1/2400 "(or 2h)" vs sec 54 "1/1200 s every earlier map";
+  sec 46 box-count score 0.5 for an area (seems 1/D, undefined); sec 46 Liouville-Arnold applied to a non-integrable system (KAM torus);
+  sec 91 grid is shifted half a cell (fine, count 823 471 reproduced).
+- [ ] sources (web-tool-ladder: WebSearch, TinyFish fetch; no Firecrawl)
+- [ ] report, PR, merge
