@@ -1,0 +1,150 @@
+(1,2)  ok   T and V of two rigid rods (Koenig) equal the page form with A,B,C,U1,U2 of (1)
+(1)n   ok   equal rods: A=4/3, B=1/3, C=1/2 kg m^2, U1=14.7 J, U2=4.9 J  (got [4/3, 1/3, 1/2, 147/10, 49/10])
+(3a)   ok   theta-dot from dH/dp matches the page
+(3b)   ok   p-dot = -dH/dtheta equals +-C th1dot th2dot sin(Delta) - U_i sin(theta_i), Delta = theta2 - theta1
+(3s)   ok   H even under (theta,p)->(-theta,-p): the mirror symmetry of section 3 and of (61)
+(4)    ok   K = (B p1^2 - 2C p1 p2 + A p2^2)/(2(AB-C^2)) at theta = 0
+(4)n   ok   K = 6/7 p1^2 - 18/7 p1p2 + 24/7 p2^2
+(4)e   ok   eigenvalues 0.3246, 3.9611; axis ratio 3.493
+(6)    ok   v = 0.5 <=> d = 1000^-0.5 = 0.0316 = 316 x 1e-4
+(6)s   ok   16000 steps of 0.417 ms = 6.67 s
+(7)    ok   lower up 9.8 J, upper up (lower hanging) 29.4 J, both up 39.2 J
+(5.)   ok   pupil semi-axes 5.49, 1.57
+Ex5.1  ok   K(3.556,2)=6.265  K(3.56,-2)=42.886
+(6)L   ok   d(p1+p2)/dt = gravity torque only
+(8)If  ok   I_f = A+B-2C = 2/3; also = M(theta2=theta1+pi) summed: e^T M(pi) e
+(8)    ok   28 (K - L^2/2I_f) = 3p1^2 - 114 p1p2 + 75 p2^2
+(9)    ok   p1/p2 = 19 -+ 4 sqrt21 = [0.6697, 37.3303]
+(9)a   ok   line angles above p1 axis 1.534, 56.190 deg
+       note  1 ms blow: |dL| = 1.06e-05 (speeds reached at once), 3.54e-06 (speeds ramp linearly); sum of |terms| x tau^2 = 1.73e-04; page: < 4.3e-5
+(6)c   ok   cells: 60 lobes by (8), 38 rings, 2 pupil (page: 60, 38, 2)
+(10)   ok   M0^-1 (0,1) = (-18/7, 48/7)
+(10)v  ok   tip speed l1 w1 + l2 w2 = 30/7 = 4.29 m/s
+(10)u  ok   p=(1,0): (12/7, -18/7); tip -6/7 = -0.86 m/s (problem of section 13)
+(11)   ok   strike (1.5,1): upper rod still, lower at 3 rad/s
+(12)   ok   G = M0^-1/2, trace 30/7, det 9/7, eigenvalues (15 +- 9 sqrt2)/7
+(13)   ok   tan 2beta = 1, beta = 22.5 deg
+(13)b  ok   G along 22.5 deg = 0.3246 = smaller eigenvalue -> long axis
+(14)   ok   cos alpha = -3/4, alpha = 138.59 deg
+(16-17) ok   cross term vanishes for a = -(B+C)/I_s
+(17)   ok   phi = ((A+C)th1 + (B+C)th2)/I_s = (11 th1 + 5 th2)/16; w = (-5/16, 11/16)
+(18)   ok   I_s = 8/3, mu = (AB-C^2)/I_s = 7/96
+(19)   ok   p_Delta = (11 p2 - 5 p1)/16
+(20)   ok   K = L^2/(2 I_s) + p_Delta^2/(2 mu) for any A, B, C
+(20)Y  ok   Y^2 = (mu/2) (th2dot - th1dot)^2
+(21)   ok   T = [[sqrt3/4, sqrt3/4], [-5 sqrt21/28, 11 sqrt21/28]]
+(21)G  ok   T^T T = G, so K = X^2 + Y^2
+(22)   ok   det T = 3/sqrt7 = 1.1339; inverse as printed
+(22)g  ok   det T = 1/(2 sqrt(I_s mu)) = 1/(2 sqrt(AB-C^2))
+(Q)    ok   pure spin (11,5) at 24.44 deg and pure fold (-1,1) are G-orthogonal; paper angle 110.56 deg
+(23)   ok   completed square, general and numeric
+(24)   ok   Q = T (DS)^-1 is the rotation printed, angle -62.114 deg
+(25)   ok   p1 - (C/B) p2 = (A - C^2/B) th1dot = 7/12 th1dot
+Ex7.1  ok   K=32.153 w=(-5.17,19.84) tip 14.67 X=3.057 Y=4.776 X^2=9.35 Y^2=22.81
+Ex7.1p ok   psi of the iris strike = 57.38 deg (section 8 says 57.4)
+(26)   ok   r = 5/11 l, X = 4 sqrt3/11 J l = 0.630 J l, Y = 0
+(27)   ok   elbow motor: p_Delta = Lambda for any rods; Y = 4 sqrt21/7 Lambda = 2.62 Lambda
+(28)   ok   C = 0 gives upright ellipses
+Pr13.6 ok   p=(1,0) lies 62.11 deg from pure spin = turn of Q
+(29)   ok   T in (theta1, Delta)
+(30)   ok   dT/d(theta1dot) = I(Delta) th1dot + (B + C cos) Deltadot
+(30)L  ok   and it equals p1 + p2
+(31)   ok   E = L^2/2I(Delta) + mu(Delta) Deltadot^2/2, mu(Delta) = (AB - C^2 cos^2)/I(Delta)
+(31)0  ok   mu(0) = mu of (18); I(pi) = I_f
+(32)   ok   I_s/I_f = 4 for equal rods; I_f = 2 (ml^2/3)
+(33)   ok   X^2+Y^2 = 4X^2 at psi = 60 deg
+       note  line p1 = 0.6697 p2 -> psi = +60.000000 deg
+       note  line p1 = 37.3303 p2 -> psi = -60.000000 deg
+(33)L  ok   both lines (9) are exactly the rays at 60 deg from the spin axis (mod sign of p)
+Ex8.1  ok   psi 55: strike (3.781, 4.596), E/X^2 = 3.04
+Ex8.1  ok   psi 65: strike (2.055, 4.118), E/X^2 = 5.60
+Ex8.1b ok   turning bend: I = 0.877, cos Delta = -0.789, Delta = 142.1 deg
+       note  problem m2 = 3 kg: A=10/3, B=1, C=3/2, I_s=22/3, I_f=4/3, angle 64.76 deg (> 60)
+(36)   ok   A, B, C, U1, U2 in m1, l1, g units from the general rod formulas (1)
+(35)   ok   M and V of (35)
+(36)s  ok   H/(m1 g l1) with p in m1 sqrt(g l1^3) depends only on mu, lambda (free symbols ['lambda', 'mu', 'pt1', 'pt2', 'theta1', 'theta2'])
+(37)   ok   K in mu, lambda
+(38)   ok   thresholds mu lambda, 1 + 2 mu, sum
+(39)   ok   a = (A+C)/(A+B+2C) as printed; 11/16 for equal rods
+(39)p  ok   p_Delta = a p2 - (1 - a) p1 (consistent with (19))
+(40)   ok   C/B = 3/(2 lambda)
+(40)t  ok   tan 2 theta = 3 mu lambda/(1 + 3mu - mu lambda^2)
+(41)   ok   cos^2 alpha = I_f/I_s
+(41)t  ok   table of alpha (25 entries) all match to 0.05 deg
+(41)m  ok   lambda_max = sqrt(3 + 1/mu): 2.000, 2.646, 1.803 for mu = 1, 1/4, 4
+       note  tilt theta at lambda=1/4: 3.1..6.6 deg; at lambda=4: 63.4..68.4 deg (page: 3-7 and 63-68)
+Ex9    ok   worked example mu=2, lambda=1/2 (alpha 49.1 deg, tilt 12.4 deg)
+(41)+  ok   lambda^2 - 3 lambda + 3 has no real root (discriminant -3)
+(44)   ok   z = -i l (e^{i th1} + e^{i th2}) = x + i h, h = -l(cos+cos)
+(45)   ok   screen x: wave at 0, (x,h) at 90 deg (shifted by tau_c)
+(46)   ok   butterfly speeds -25.301, 74.585 rad/s (-4.03, 11.87 turns/s)
+(46)K  ok   K = 410.3777 J, E* = K - 19.6 = 390.7777 J (page 410.38, 390.78; 390.7777 in section 36)
+(19)b  ok   two blows: 12.21 on the tip gives (12.21,12.21), -8.65 at the elbow; p2/p1 = 3.43
+(19)g  ok   gravity range 19.6 J is 1/20.9 of K ("one part in twenty")
+(47)   ok   e^{i th1} + e^{i th2} = 2 cos(Delta/2) e^{i psi}, Delta = th1 - th2 (opposite sign to Part I)
+(49)E  ok   E = 6/(7ml^2)(p1^2 - 3p1p2 + 4p2^2); fold cost 3(p1+p2)^2/(4ml^2)
+(49)   ok   identical to (8), checked above
+(24)e  ok   fold edges at 0.0268 and 0.9807 rad from the p1 axis
+(50)   ok   same p1 and energy leave two p2: p2 and 3/4 p1 - p2 (the page says "p2 matches too")
+Ex22.1 ok   daisy E = 689.02 J = 17.58 x 39.2 J
+(23)tr ok   multiplier 1.01977 gives trace 2.00038: "2.000, neutral" by the 0.01 rule, "weakly unstable" by (56)
+       note  (22) det J = 1 holds for canonical coordinates on the section; (theta2, p1) at the alignment are not a canonical pair. At a fixed point the coordinate factor cancels, so det = 1 and the trace test stand there.
+(53)   ok   Legendre transform of (51) gives (53)
+(52)   ok   A, B, C as in (1)
+(57)   ok   dH/dt = tau th1dot
+(58)   ok   dP/dt = tau - U1 sin th1 - U2 sin th2
+(60)   ok   V = (E-E*)^2/2 decreases at rate k_E (E-E*)^2 th1dot^2
+(56)   ok   587 laps, 26.0 min to grow 1e-6 -> 0.1
+(56)m  ok   0.98062 = 1/1.01977: the saddle pair multiplies to 1
+(61)   ok   weight 0.05 on momentum^2: 1 kg m^2/s counts as sqrt(0.05) = 0.22 rad
+(31)m  ok   mirror: -s solves (54) with -tau
+(65)K  ok   minimising one step gives tau = -K x with K = b^T Pi Phi /(R + b^T Pi b)
+(65)P  ok   and the remaining cost is x^T Pi_k x with the printed recursion
+(67)   ok   a, b solve (66)
+(69)   ok   P = P_ref in (68) gives psidot = -k_psi psi
+(34)c  ok   a strike change along (-th2dot, th1dot) leaves K unchanged, since dK/dp = thetadot
+Pr38   ok   problem: K(2,4) = 264/7, E = 18.11 J; motor adds 372.7 J; at 600 W it takes 0.62 s
+(70)   ok   tau = sqrt(l/g) = 0.31944 s; 100, 300, 1000, 3000 tau = 31.9, 95.8, 319, 958 s
+(71)   ok   ln 1000 = 6.908; 6.91/0.829 = 8.3 s; e^0.6 = 1.82
+(73)   ok   the quadratic (73) in p1 is symmetric about p1 = C cos(th2) p2/B, where th1dot = 0: its two roots have opposite th1dot
+(74)   ok   th1dot = 12/7 p1 - 18/7 p2 at the hanging state; zero on p2 = 2/3 p1
+(75)   ok   dK/dp1 = th1dot; K_min(p2) = 3/2 p2^2 at p1 = 3/2 p2
+R      ok   (theta,p,t) -> (-theta,p,-t) maps solutions to solutions: thetadot rhs even, pdot rhs odd in theta
+(76)   ok   det M = 4/9 - 1/4 cos^2 Delta in [0.194, 0.444]
+(76)t  ok   tilt of M: tan 2 theta = 2 C cos/(A - B) = cos Delta, so |theta| <= 22.5 deg
+(76)a  ok   ellipse area = 2 pi (E-V) sqrt(det M)
+(78)   ok   p . thetadot = thetadot^T M thetadot = 2T (T quadratic in thetadot: Euler)
+(79)   ok   p.dtheta = 2T dt = sqrt(2T) dl with dl = sqrt(2T) dt; ds = 2T dt
+(82)   ok   arccos(0.201) = 78.40 deg; problem: trace 0.40 -> 78.46 deg
+(83)   ok   K = X^2 + Y^2 with the printed X, Y (same as (21))
+(84)   ok   cos^2 phi = 1/4: 60, 120, 240, 300 deg
+(85)   ok   (1-0.866)/0.021 = 6.38 sigma; 2^-0.866 = 0.549
+       note  problem: layer 4.375 deg at 600 J -> 0.0655 deg at 76 800 J by (85), 0.0342 deg by 1/E
+(86)   ok   problem: alpha = 0.45 -> D = 1.55; halving the wrong share needs aim 4.67 x finer
+(86)c  ok   Cantor dimension ln2/ln3 = 0.6309
+(89)   ok   C = U2 = 1/2, B = 1/(3s), A = (1+3s)/3, U1 = (1+2s)/2 on mu lambda = 1
+(89)e  ok   top energy 2 + 2s: 24.5, 39.2, 98 J
+(90)a  ok   det(diag(U) - w^2 M) = (AB-C^2) w^4 - (A U2 + B U1) w^2 + U1 U2
+(90)   ok   coefficients of (90)
+(90)r  ok   s=1: 0.856, 2.295 (ratio 2.68); s=1/4: 0.580, 1.453 (ratio 2.50); s=4: 0.960, 4.685 (ratio 4.88)
+(91)   ok   grid (91) holds 823471 points in the disc (page 823 471; pi/4 1024^2 = 823550); a centred grid would hold 823592
+       note  (91) grid runs from -R + 2R/1024 to +R: shifted half a cell to +X, +Y; X = 0 and Y = 0 are on it, the strike (0,0) included
+(92)   ok   9 360 000 steps of 1/2400 s = 3900 s; halving h divides (92) by 16
+(93)   ok   one projection step leaves H - E0 of second order (ratio err/err0^2 = 0.449, 0.440)
+R22a   ok   p1 dth1 + p2 dth2 = L dth1 + p2 dDelta: (theta1, L) and (Delta, p2) are canonical pairs
+R22b   ok   area weight on the alignment section rho = 1 + dp2/dp1 = Deltadot/theta2dot (not 1)
+R22c   ok   example p = (3, 1): rho = 4, so (theta2, p1) is not area-true; det J = rho(x)/rho(F(x)) = 1 only where F(x) = x
+R44    ok   theta = -theta (mod 2 pi) at theta = 0 and pi: fixed set of R = 4 planes (theta1, theta2) in {0, pi}^2
+R46    ok   slope of ln(median gap) against ln N is -1/D: 1 for a curve, 1/2 for an area; it is not a box-counting dimension (D = 2 for an area)
+S1.12  ok   AB - C^2 = (m1 a1^2 + I1) B + m2 l1^2 I2 > 0 for any rods
+S1.12n ok   equal rods: AB - C^2 = 7/36
+S1.11x ok   e_i x e_j' = -cos(theta_i - theta_j): one sign for every pair
+S1.11a ok   lower rod about the elbow = p2
+S1.11b ok   whole pendulum about the fixed pin = p1 + p2
+S1.ex  ok   p = (3.03, 4.03): speeds (-5.169, 19.843), K = 32.153 J, E = 12.553 J
+S1.pr3 ok   p = (0, 1): speeds (-2.571, 6.857), elbow -2.571 m/s, tip 4.286 m/s, K = 3.429 J
+S1.16  ok   blow on the lower rod at r below the elbow: dp = (J l1, J r)
+S1.pr2 ok   couple: dp1 = 0, |dp2| = J d
+S1.pr1 ok   point masses: A = 2ml^2, B = C = ml^2, U1 = 2mgl, U2 = mgl; AB - C^2 = m^2 l^4 > 0
+
+0 failures
