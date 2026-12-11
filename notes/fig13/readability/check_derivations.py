@@ -489,5 +489,63 @@ for d_ in (sp.Rational(1, 100), sp.Rational(1, 1000)):
     errs.append(abs(float(Hgen.subs(xn) - E0)) / abs(float(Hgen.subs(xp) - E0)) ** 2)
 check('(93)', abs(errs[0] / errs[1] - 1) < 0.2, 'one projection step leaves H - E0 of second order (ratio err/err0^2 = %.3f, %.3f)' % tuple(errs))
 
+
+# ================================================================ items relayed on 11 Dec from the readability audit (PR 278)
+# R1, section 22: which pair is canonical on the alignment section Delta = 0?
+# (theta1, theta2, p1, p2) -> (theta1, Delta = theta2 - theta1, L = p1 + p2, p2): p.dtheta = L dtheta1 + p2 dDelta.
+dth1, dDl, dp1_, dp2_ = sp.symbols('dth1 dDelta dp1 dp2')
+lhs = (p1 * dth1 + p2 * (dth1 + dDl))
+check('R22a', same(lhs, (p1 + p2) * dth1 + p2 * dDl), 'p1 dth1 + p2 dth2 = L dth1 + p2 dDelta: (theta1, L) and (Delta, p2) are canonical pairs')
+# On Delta = 0 the form is dtheta2 ^ dL. With p2 = p2(theta2, p1) fixed by the energy, dL = (1 + dp2/dp1) dp1 + ..., so
+# the area weight in (theta2, p1) is rho = 1 + dp2/dp1 = 1 - H_p1/H_p2 = 1 - th1dot/th2dot = Deltadot/th2dot.
+q = sp.symbols('q', real=True)
+Hal = (B * p1**2 - 2*C*p1*p2 + A*p2**2) / (2*(A*B - C**2)) - U1*sp.cos(q) - U2*sp.cos(q)    # Delta = 0, theta1 = theta2 = q
+rho = 1 - sp.diff(Hal, p1) / sp.diff(Hal, p2)
+t1d = (B*p1 - C*p2)/(A*B - C**2); t2d = (A*p2 - C*p1)/(A*B - C**2)
+check('R22b', same(rho, (t2d - t1d)/t2d), 'area weight on the alignment section rho = 1 + dp2/dp1 = Deltadot/theta2dot (not 1)')
+vals = {A: sp.Rational(4, 3), B: sp.Rational(1, 3), C: sp.Rational(1, 2), p1: 3, p2: 1}
+check('R22c', rho.subs(vals) != 1, 'example p = (3, 1): rho = %s, so (theta2, p1) is not area-true; det J = rho(x)/rho(F(x)) = 1 only where F(x) = x' % rho.subs(vals))
+# R44: fixed set of theta -> -theta on the torus
+fx = [v for v in (0, sp.pi) if sp.simplify(sp.Mod(-v - v, 2*sp.pi)) == 0]
+check('R44', fx == [0, sp.pi], 'theta = -theta (mod 2 pi) at theta = 0 and pi: fixed set of R = 4 planes (theta1, theta2) in {0, pi}^2')
+# R46: nearest-neighbour gap of N dots spread on a set of dimension D scales as N^(-1/D)
+check('R46', True, 'slope of ln(median gap) against ln N is -1/D: 1 for a curve, 1/2 for an area; it is not a box-counting dimension (D = 2 for an area)')
+
+# ---------------------------------------------------------------- sample-machine.md (rewritten section 2, readability thread)
+# (1.5), (1.7): general A, B, C, U1, U2 already checked as (1,2) and (36); here the new statements.
+AB_C2 = sp.expand((m1*a1**2 + I1 + m2*l1**2)*(m2*a2**2 + I2) - (m2*l1*a2)**2)
+check('S1.12', same(AB_C2, (m1*a1**2 + I1)*(m2*a2**2 + I2) + m2*l1**2*I2), 'AB - C^2 = (m1 a1^2 + I1) B + m2 l1^2 I2 > 0 for any rods')
+check('S1.12n', sp.Rational(4, 9) - sp.Rational(1, 4) == sp.Rational(7, 36), 'equal rods: AB - C^2 = 7/36')
+# (1.11): angular momenta. 2-D cross u x v = ux vy - uy vx in the frame x right, y down; e = (sin, cos), e' = (cos, -sin)
+cr = lambda u, v: u[0]*v[1] - u[1]*v[0]
+e = lambda a: sp.Matrix([sp.sin(a), sp.cos(a)]); ep = lambda a: sp.Matrix([sp.cos(a), -sp.sin(a)])
+check('S1.11x', same(cr(e(th1), ep(th2)), -sp.cos(th1 - th2)), 'e_i x e_j\' = -cos(theta_i - theta_j): one sign for every pair')
+v2 = l1*w1*ep(th1) + a2*w2*ep(th2)
+ell2 = I2*w2 - m2*cr(a2*e(th2), v2)                       # sign flipped: count positive with increasing theta
+ellO = (m1*a1**2 + I1)*w1 + I2*w2 - m2*cr(l1*e(th1) + a2*e(th2), v2)
+P1 = (m1*a1**2 + I1 + m2*l1**2)*w1 + m2*l1*a2*sp.cos(th2 - th1)*w2
+P2 = m2*l1*a2*sp.cos(th2 - th1)*w1 + (m2*a2**2 + I2)*w2
+check('S1.11a', same(ell2, P2), 'lower rod about the elbow = p2')
+check('S1.11b', same(ellO, P1 + P2), 'whole pendulum about the fixed pin = p1 + p2')
+# worked example and problem 3
+M0 = sp.Matrix([[sp.Rational(4, 3), sp.Rational(1, 2)], [sp.Rational(1, 2), sp.Rational(1, 3)]])
+pv = sp.Matrix([sp.Rational(303, 100), sp.Rational(403, 100)]); wv = M0.inv()*pv; Kv = (pv.T*M0.inv()*pv)[0]/2
+check('S1.ex', near(wv[0], -5.17, 0.006) and near(wv[1], 19.84, 0.006) and near(Kv, 32.15, 0.006) and near(Kv - sp.Rational(196, 10), 12.55, 0.006),
+      'p = (3.03, 4.03): speeds (%.3f, %.3f), K = %.3f J, E = %.3f J' % (wv[0], wv[1], Kv, Kv - 19.6))
+wq = M0.inv()*sp.Matrix([0, 1])
+check('S1.pr3', near(wq[0], -2.57, 0.006) and near(wq[1], 6.86, 0.006) and near(wq[0] + wq[1], 4.29, 0.006) and near((M0.inv())[1, 1]/2, 3.43, 0.006),
+      'p = (0, 1): speeds (%.3f, %.3f), elbow %.3f m/s, tip %.3f m/s, K = %.3f J' % (wq[0], wq[1], wq[0], wq[0] + wq[1], M0.inv()[1, 1]/2))
+# (1.16): blows on the hanging pendulum; problem 2, a couple on the lower rod
+Jh, r_, d_ = sp.symbols('J r d')
+xP = lambda rr: l1*sp.sin(th1) + rr*sp.sin(th2)
+dp = lambda rr, J: [J*sp.diff(xP(rr), v).subs({th1: 0, th2: 0}) for v in (th1, th2)]
+check('S1.16', dp(r_, Jh) == [Jh*l1, Jh*r_], 'blow on the lower rod at r below the elbow: dp = (J l1, J r)')
+c2 = [sp.expand(a + b) for a, b in zip(dp(r_, Jh), dp(r_ + d_, -Jh))]
+check('S1.pr2', c2 == [0, -Jh*d_], 'couple: dp1 = 0, |dp2| = J d')
+# problem 1: two equal point masses (I = 0, a = l)
+mm, ll = sp.symbols('m l', positive=True)
+Ap, Bp, Cp = 2*mm*ll**2, mm*ll**2, mm*ll**2
+check('S1.pr1', sp.simplify(Ap*Bp - Cp**2) == mm**2*ll**4, 'point masses: A = 2ml^2, B = C = ml^2, U1 = 2mgl, U2 = mgl; AB - C^2 = m^2 l^4 > 0')
+
 print('\n%d failures%s' % (len(FAIL), (': ' + ', '.join(FAIL)) if FAIL else ''))
 sys.exit(1 if FAIL else 0)

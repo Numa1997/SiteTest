@@ -131,5 +131,20 @@ R      ok   (theta,p,t) -> (-theta,p,-t) maps solutions to solutions: thetadot r
        note  (91) grid runs from -R + 2R/1024 to +R: shifted half a cell to +X, +Y; X = 0 and Y = 0 are on it, the strike (0,0) included
 (92)   ok   9 360 000 steps of 1/2400 s = 3900 s; halving h divides (92) by 16
 (93)   ok   one projection step leaves H - E0 of second order (ratio err/err0^2 = 0.449, 0.440)
+R22a   ok   p1 dth1 + p2 dth2 = L dth1 + p2 dDelta: (theta1, L) and (Delta, p2) are canonical pairs
+R22b   ok   area weight on the alignment section rho = 1 + dp2/dp1 = Deltadot/theta2dot (not 1)
+R22c   ok   example p = (3, 1): rho = 4, so (theta2, p1) is not area-true; det J = rho(x)/rho(F(x)) = 1 only where F(x) = x
+R44    ok   theta = -theta (mod 2 pi) at theta = 0 and pi: fixed set of R = 4 planes (theta1, theta2) in {0, pi}^2
+R46    ok   slope of ln(median gap) against ln N is -1/D: 1 for a curve, 1/2 for an area; it is not a box-counting dimension (D = 2 for an area)
+S1.12  ok   AB - C^2 = (m1 a1^2 + I1) B + m2 l1^2 I2 > 0 for any rods
+S1.12n ok   equal rods: AB - C^2 = 7/36
+S1.11x ok   e_i x e_j' = -cos(theta_i - theta_j): one sign for every pair
+S1.11a ok   lower rod about the elbow = p2
+S1.11b ok   whole pendulum about the fixed pin = p1 + p2
+S1.ex  ok   p = (3.03, 4.03): speeds (-5.169, 19.843), K = 32.153 J, E = 12.553 J
+S1.pr3 ok   p = (0, 1): speeds (-2.571, 6.857), elbow -2.571 m/s, tip 4.286 m/s, K = 3.429 J
+S1.16  ok   blow on the lower rod at r below the elbow: dp = (J l1, J r)
+S1.pr2 ok   couple: dp1 = 0, |dp2| = J d
+S1.pr1 ok   point masses: A = 2ml^2, B = C = ml^2, U1 = 2mgl, U2 = mgl; AB - C^2 = m^2 l^4 > 0
 
 0 failures

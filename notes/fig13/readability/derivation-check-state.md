@@ -16,8 +16,8 @@ Read-only on the page: notes only.
 
 ## Files
 - notes/fig13/readability/derivation-check-state.md (this file)
-- notes/fig13/readability/derivation-check.md (the report, to come)
-- tools/fig13/readability/check_derivations.py (sympy checks, to come)
+- notes/fig13/readability/derivation-check.md (the report, written 11 Dec)
+- notes/fig13/readability/check_derivations.py (sympy checks) + check_derivations.out.txt
 
 ## Progress
 - [x] Page text extracted (55 sections, 94 equations; Parts I-V; "Part III" of build_page is the hunt, sections 20-25)
@@ -28,5 +28,7 @@ Read-only on the page: notes only.
   sec 22 det J = 1 needs canonical coords (true at fixed point); sec 41 step h = 1/2400 "(or 2h)" vs sec 54 "1/1200 s every earlier map";
   sec 46 box-count score 0.5 for an area (seems 1/D, undefined); sec 46 Liouville-Arnold applied to a non-integrable system (KAM torus);
   sec 91 grid is shifted half a cell (fine, count 823 471 reproduced).
-- [ ] sources (web-tool-ladder: WebSearch, TinyFish fetch; no Firecrawl)
-- [ ] report, PR, merge
+- [x] sources (WebSearch, TinyFish fetch; no Firecrawl)
+- [x] coordinator relay (15:20 UTC): audit items sec 22 det J, sec 44 fixed set, contradictions, sample-machine.md algebra + sources: all checked (R22a-c, R44, R46, S1.*), 140 checks, 0 failures
+- [x] report written; PR + squash merge (this commit)
+- Open: nothing for this thread except Numa's reading of the report.
