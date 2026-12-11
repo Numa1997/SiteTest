@@ -27,8 +27,7 @@ threads start only after Numa has judged the outline and the sample.
   `public/simulations/fig13/`, including the captions of the films derive.html, eye.html, axes.html and ruler.html.
 - Branch `claude/project-thread-k6mlt5`.
 
-- Wrote audit.md, outline.md, sample-machine.md, README.md.
+- Wrote audit.md, outline.md, sample-machine.md, README.md. PR 278 merged to main (squash 5201952).
 
 ## Left
-- Open the PR (notes only), merge it, report the summary and link in the thread.
-- Then nothing, except Numa's judgement of the outline and the sample.
+- Nothing, except Numa's judgement of the outline and the sample.
