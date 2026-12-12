@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3102 files, 168.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3104 files, 168.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -51,7 +51,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Working notes of project 07, the electron beam](#working-notes-of-project-07-the-electron-beam) | 52 |
 | [Working notes of the Rotor Pendula study](#working-notes-of-the-rotor-pendula-study) | 86 |
 | [Working notes of the Droplet Collection study](#working-notes-of-the-droplet-collection-study) | 123 |
-| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1331 |
+| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1333 |
 
 ## Repository root
 
@@ -2949,7 +2949,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/ratio-study/post_run3.py`](../notes/fig13/ratio-study/post_run3.py) | 14.5 kB | Fig. 13: merges the Kaggle runs 2 and 3 of the proportions study (41 + 56 maps) with loud checks, proves K = X^2 + Y^2 on the axes, measures the streak angle and chaotic share, and writes the 9 x 9 contact sheet. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`notes/fig13/ratio-study/r2_store.py`](../notes/fig13/ratio-study/r2_store.py) | 5.7 kB | Fig. 13: stores every file of the proportions study in Cloudflare R2 (never overwrites a key, reads each upload back and compares its SHA-256) and writes the index the page reads. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 
-<details><summary>57 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
+<details><summary>59 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
@@ -2959,31 +2959,31 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/ratio-study/tstar_tools.py`](../notes/fig13/ratio-study/tstar_tools.py) | 5.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/README.md`](../notes/fig13/readability/README.md) | 3.5 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/audit.md`](../notes/fig13/readability/audit.md) | 25.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/00-reading-guide.md`](../notes/fig13/readability/chapters/00-reading-guide.md) | 16.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/00-reading-guide.md`](../notes/fig13/readability/chapters/00-reading-guide.md) | 16.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/01-machine.md`](../notes/fig13/readability/chapters/01-machine.md) | 30.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/02-strike-and-sheet.md`](../notes/fig13/readability/chapters/02-strike-and-sheet.md) | 16.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/03-small-swings.md`](../notes/fig13/readability/chapters/03-small-swings.md) | 18.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/04-phase-space.md`](../notes/fig13/readability/chapters/04-phase-space.md) | 25.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/02-strike-and-sheet.md`](../notes/fig13/readability/chapters/02-strike-and-sheet.md) | 16.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/03-small-swings.md`](../notes/fig13/readability/chapters/03-small-swings.md) | 19.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/04-phase-space.md`](../notes/fig13/readability/chapters/04-phase-space.md) | 25.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/05-twins.md`](../notes/fig13/readability/chapters/05-twins.md) | 18.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/06-pupil-and-iris.md`](../notes/fig13/readability/chapters/06-pupil-and-iris.md) | 14.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/07-lean.md`](../notes/fig13/readability/chapters/07-lean.md) | 15.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/07-lean.md`](../notes/fig13/readability/chapters/07-lean.md) | 15.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/08-spin-and-fold.md`](../notes/fig13/readability/chapters/08-spin-and-fold.md) | 22.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/09-gravity-off.md`](../notes/fig13/readability/chapters/09-gravity-off.md) | 32.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/09-gravity-off.md`](../notes/fig13/readability/chapters/09-gravity-off.md) | 33.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/10-other-rods.md`](../notes/fig13/readability/chapters/10-other-rods.md) | 27.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/11-tip-drawings.md`](../notes/fig13/readability/chapters/11-tip-drawings.md) | 18.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/12-closed-orbits.md`](../notes/fig13/readability/chapters/12-closed-orbits.md) | 32.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/13-butterfly.md`](../notes/fig13/readability/chapters/13-butterfly.md) | 20.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/14-catch.md`](../notes/fig13/readability/chapters/14-catch.md) | 36.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/15-parting-time-map.md`](../notes/fig13/readability/chapters/15-parting-time-map.md) | 19.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/16-wall-and-mirror.md`](../notes/fig13/readability/chapters/16-wall-and-mirror.md) | 29.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/17-calm-motions.md`](../notes/fig13/readability/chapters/17-calm-motions.md) | 32.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/18-four-trunks.md`](../notes/fig13/readability/chapters/18-four-trunks.md) | 18.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/14-catch.md`](../notes/fig13/readability/chapters/14-catch.md) | 36.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/15-parting-time-map.md`](../notes/fig13/readability/chapters/15-parting-time-map.md) | 19.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/16-wall-and-mirror.md`](../notes/fig13/readability/chapters/16-wall-and-mirror.md) | 30.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/17-calm-motions.md`](../notes/fig13/readability/chapters/17-calm-motions.md) | 34.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/18-four-trunks.md`](../notes/fig13/readability/chapters/18-four-trunks.md) | 18.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/19-fractal-border.md`](../notes/fig13/readability/chapters/19-fractal-border.md) | 14.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/20-hour-watch.md`](../notes/fig13/readability/chapters/20-hour-watch.md) | 16.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/21-limits.md`](../notes/fig13/readability/chapters/21-limits.md) | 10.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/A-computing.md`](../notes/fig13/readability/chapters/A-computing.md) | 21.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/B-equation-to-screen.md`](../notes/fig13/readability/chapters/B-equation-to-screen.md) | 22.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/C-sources.md`](../notes/fig13/readability/chapters/C-sources.md) | 9.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/A-computing.md`](../notes/fig13/readability/chapters/A-computing.md) | 22.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/B-equation-to-screen.md`](../notes/fig13/readability/chapters/B-equation-to-screen.md) | 23.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/C-sources.md`](../notes/fig13/readability/chapters/C-sources.md) | 10.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/P5-check.out.txt`](../notes/fig13/readability/chapters/P5-check.out.txt) | 2.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/P5-check.py`](../notes/fig13/readability/chapters/P5-check.py) | 10.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/P5-state.md`](../notes/fig13/readability/chapters/P5-state.md) | 2.5 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
@@ -3002,11 +3002,13 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/readability/check_derivations.out.txt`](../notes/fig13/readability/check_derivations.out.txt) | 10.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/check_derivations.py`](../notes/fig13/readability/check_derivations.py) | 42.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/derivation-check-state.md`](../notes/fig13/readability/derivation-check-state.md) | 2.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/derivation-check.md`](../notes/fig13/readability/derivation-check.md) | 31.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/notation.md`](../notes/fig13/readability/notation.md) | 24.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/derivation-check.md`](../notes/fig13/readability/derivation-check.md) | 31.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/notation.md`](../notes/fig13/readability/notation.md) | 29.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/outline.md`](../notes/fig13/readability/outline.md) | 9.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/parts.md`](../notes/fig13/readability/parts.md) | 37.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/parts.md`](../notes/fig13/readability/parts.md) | 38.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/sample-machine.md`](../notes/fig13/readability/sample-machine.md) | 20.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/seams/report.md`](../notes/fig13/readability/seams/report.md) | 10.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/seams/state.md`](../notes/fig13/readability/seams/state.md) | 1.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/state.md`](../notes/fig13/readability/state.md) | 2.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/symbol-sheet-state.md`](../notes/fig13/readability/symbol-sheet-state.md) | 1.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/referee-note.md`](../notes/fig13/referee-note.md) | 29.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
