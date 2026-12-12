@@ -16,4 +16,7 @@ Thread "Rewrite the closed orbits and butterfly chapters", started 12 December 2
 - Pin force 0.9 kN / 4.3 kN: no script handle found in `tools/fig13`; not checked here.
 
 ## Progress
-- [ ] sources read  - [ ] ch. 12  - [ ] ch. 13  - [ ] ch. 14  - [ ] SymPy checks  - [ ] PR merged
+- [x] sources read  - [x] ch. 12 (2eb63c3)  - [x] ch. 13 (469c2a7)  - [x] ch. 14  - [x] SymPy checks (41, 0 failures)  - [ ] PR merged  - [ ] final report
+- Report items: E_B 390.78 vs 410.38 (notation.md l.150, parts.md l.264); Boyd -> Lall; Gamma_I two units; alpha0/alpha1 described as fitted;
+  sec. 23 butterflies 12/14/16 lobes vs pendulum.js 12/18/24/32 turns; page Gramian = dt^2 x least-effort Gramian; pin force 0.9/4.3 kN no handle;
+  pendulum.js:60 labels the 24-turn butterfly 'neutral' (live code, not touched).

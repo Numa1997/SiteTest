@@ -247,7 +247,7 @@ All algebra of this chapter is checked by `check_part4.py`, checks 13a–13i (Da
 13.2. The strike to six decimals, the period 2.659405 s and the closure come from `tools/fig13/butterfly.py` and the
 stored lap `public/simulations/fig13/orbit24.json` (Fact, page sec. 19, 28). The lap facts of §13.3 (±156.7°, speeds,
 tip speeds) and the family of §13.5 (89 of 161, wing angles, 10 to 45 lobes, traces 2.39/2.17/2.04) are page values
-(sec. 19, 23), not rerun here.
+(sec. 19, 23), not rerun here. Open: sec. 23 names butterflies of 12, 14 and 16 lobes, but the motor's list of closed drawings (`public/simulations/fig13/pendulum.js:58–61`, from the flower hunt) holds butterflies of 12, 18, 24 and 32 turns, and sec. 34 uses those. Which three sec. 23 means, and whether "lobes" there counts turns, is not settled here; the cold read should check `tools/fig13/hunt.py`.
 
 13.3. Energy zero: the page counts from V = −19.6 J hanging (Data note 12.3). E* = 390.78 J on the page is E_B = 410.38 J
 here.
