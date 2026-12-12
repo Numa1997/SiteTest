@@ -1,0 +1,243 @@
+```
+Chapter 00 · What you are looking at · Part 1
+Draws on: page abstract (rewritten), sec. 1 "The picture" (shortened), sec. 14 and 25 (who 2swap is)
+Fixes: abstract 958 s against 3900 s (audit 1.2.3): the window map was watched to 958 s, the disc map to 3900 s;
+       "none of them chaotic" for the pupil → "none chaotic by the glow, on the 6.67 s map" (derivation check §0 item 2);
+       "2swap's idea" now says who 2swap is; ★ explained (audit sec. 1)
+Provides anchors: none (parts.md assigns none to chapter 0)
+Notation added: none. The reader's table below is notation.md §2 without the apparatus rows and without the column
+       "Replaces"; two notes in it were shortened for the reader (the rows **w** and Rot₀). Chapter-local letters
+       (chapter 3's ϖ, Υ, 𝛖, ς, ι; chapter 4's 𝐟) are not in it.
+Open: the numbers of the abstract are the page's (abstract, sec. 5, 42, 54) and notation.md §7; none is recomputed here.
+```
+
+# 0 What you are looking at
+
+## Abstract
+
+Fig. 13 shows a hundred double pendulums, each hanging still and struck once. A cell's place is the strike it received;
+the drawing inside is the path of its tip. Behind them glows a map of 921 600 more strikes, each watched for 6.67 s beside
+a twin started $10^{-4}$ rad apart: bright where the twins soon part. The glow has the shape of an eye. In its dark pupil,
+strikes below 9.8 J, too weak to throw the lower rod over the top, no twins part on this short map. Between 29.4 and
+39.2 J, where a rod can flip while gravity still decides which way, 64 % part. Two streaks hold strikes whose elbow just
+fails to fold through. The eye leans 22.5° because the rods are tied. Longer watches, the window map to 958 s and the disc
+map to 3900 s, show calm islands in a chaotic sea.
+
+## 0.1 The picture
+
+Hang a hundred identical double pendulums in a hall, in ten rows of ten, and give each one a different tap: harder on the
+upper rod towards the right, harder on the lower rod towards the back. Fix a small lamp to the tip of each lower rod and
+open a camera's shutter. That photograph is Fig. 13. Where a pendulum hangs tells you how it was tapped; what its lamp
+writes tells you what it then did. Some lamps write a clean ring, some a rosette with a fixed number of lobes, a few a
+scribble that never repeats.
+
+Behind the lamps lies a second picture, made with many more pendulums and a different question: not "what does it draw"
+but "would its twin, tapped almost alike, draw the same". That picture glows in the shape of an eye.
+
+The picture of spirographs across a sheet of strikes, and the twin-distance map behind it, are the idea of **2swap**, the
+author of the video "Double Pendulums are Chaoticn't" (2025), 7:08 to 7:20, made with the open-source
+renderer swaptube (Fact: page sec. 14). The derivations and the measurements in this story are our own.
+
+## 0.2 The one question
+
+**Strike a hanging double pendulum once. When can you predict what it does, and why?**
+
+Every chapter answers one step of it. Chapters 1 to 4 build the tools: the machine and its equations (1), the strike and
+the sheet of strikes (2), the gentle swings that are always predictable (3), and the space of all states in which order
+and chaos can be told apart (4). Chapters 5 to 10 read the eye; 11 to 14 follow the drawings to a closed orbit, the
+butterfly, and catch it with a motor; 15 to 20 watch the strikes for up to an hour; 21 lists what is still open.
+Appendix A says how the page computes, B what every mark on every figure means, C where every outside fact comes from.
+
+## 0.3 How to read this story
+
+- **Each chapter has the same order.** An everyday picture; the model; the algebra, one step at a time; what it means; the
+  general case, then the equal rods of the figure; one sentence on why the result holds; checks (units, a limit, a
+  conserved quantity); a worked example checked two ways; a boxed key result; two to four problems with answers.
+- **★ marks a passage you may skip.** It holds a proof or a side result that later chapters do not need. The story reads
+  on without it.
+- **Fact, Inference, Opinion.** A statement marked *Fact* names where it can be checked: an equation, a source with its
+  section, or a stored measurement. *Inference* is our reasoning from facts. *Opinion* is a judgement. Unmarked text is
+  derived on the page.
+- **Equations are numbered by chapter**, (2.4) is the fourth of chapter 2. A later chapter cites an earlier equation
+  instead of deriving it again.
+- **Films and figures illustrate; they prove nothing on their own.** Each claim a film shows is derived or measured in
+  the text, and the film is named where it helps the picture.
+- **Data and checks.** Run names, files and the symbolic checks are kept in a numbered note at the end of each chapter, so
+  that the text can stay with the physics.
+- **Units are metric**: kg, m, s, rad, J. The figure's pendulum has two equal uniform rods, 1 kg and 1 m each, and
+  $g = 9.8\ \mathrm{m/s^2}$. Angles are measured from straight down, positive to the right, the same way for both rods.
+
+## 0.4 Words used in one sense only
+
+| Word | Means |
+|---|---|
+| strike | a hanging pendulum receives the momenta $(p_1, p_2)$; also the point $(p_1, p_2)$ itself |
+| blow | one impact at one point; a strike can be made of two blows |
+| the tie | $C$, the inertia that couples the two rods |
+| sheet, window, cell | the plane of all strikes; the part of it drawn, $|p_1| \le 35.6$, $|p_2| \le 20\ \mathrm{kg\,m^2/s}$; one of its $10 \times 10$ drawings |
+| twins | a pendulum and its copy started $10^{-4}$ rad further round |
+| parted | the twins' gap reached 0.1 within the watch; always said with the watch |
+| chaotic (by the glow) | bright on the 6.67 s glow map; a statement about the map, not about the pendulum |
+| glow map, window map, disc map | 921 600 strikes watched 6.67 s; 8 294 400 strikes watched 958 s (42.13 % parted); 823 471 strikes up to 600 J watched 3900 s (16.93 % parted) |
+| the eye; pupil, iris; streak | the shape seen on any map; strikes below 9.8 J and from 9.8 to 39.2 J; the two lines of near-borderline strikes |
+| floor, strobe, leaf, book, wall | an energy surface; the flash $\theta_1 = 0$, $\dot\theta_1 > 0$; one energy's picture on it; the leaves stacked; the strikes in the book |
+| islands, sea | closed loops of strobe dots; scattered dots |
+
+The full list, with every word of the later chapters, is notation.md §7; each word is also defined where it first appears.
+
+## 0.5 Symbols
+
+One symbol has one meaning in the whole story. Each is defined again where it first appears; this table is for looking
+up. Bold letters are vectors ($\boldsymbol\theta = (\theta_1, \theta_2)$, $\mathbf p = (p_1, p_2)$), and a dot is a rate of change in time.
+
+**Machine, strike, energies (chapters 1 to 3)**
+
+| Symbol | Meaning | Unit | Ch. |
+|---|---|---|---|
+| θ₁, θ₂ | angle of the upper, lower rod from straight down | rad | 1 |
+| **θ** | (θ₁, θ₂) | rad | 1 |
+| Δ | bend of the elbow, Δ = θ₂ − θ₁ | rad | 1 |
+| θ̄ | mean angle, (θ₁ + θ₂)/2 | rad | 11 |
+| m₁, m₂; l₁, l₂ | masses; lengths of the rods | kg; m | 1 |
+| a₁, a₂ | distance of a rod's centre of mass below its upper pin | m | 1 |
+| I₁, I₂ | moment of inertia of a rod about its centre | kg·m² | 1 |
+| g | gravitational acceleration, 9.8 m/s² | m/s² | 1 |
+| x, y, h | horizontal (right), vertical (down) coordinate; height h = −y | m | 1 |
+| ζ | complex position of a point, ζ = y + i x; tip ζ = l₁e^{iθ₁} + l₂e^{iθ₂} | m | 2 |
+| **r**_c1, **r**_c2, **r**_e, **r**_P | position of the centres, the elbow, a struck point | m | 1 |
+| **e**_i, **e**′_i | (sin θ_i, cos θ_i), (cos θ_i, −sin θ_i) | 1 | 1 |
+| O | the point about which an angular momentum is taken |  | 1 |
+| A, B, C | inertias of T; C is **the tie** | kg·m² | 1 |
+| M(Δ), M₀ | mass matrix; M₀ = M(0), the hanging pose | kg·m² | 1 |
+| det M(Δ) | AB − C²cos²Δ | kg²·m⁴ | 1 |
+| U₁, U₂ | height energies, U₁ = g(m₁a₁ + m₂l₁), U₂ = g m₂a₂ | J | 1 |
+| T | kinetic energy (T₁, T₂ of each rod) | J | 1 |
+| V | height energy, **V = U₁(1 − cos θ₁) + U₂(1 − cos θ₂)**, zero hanging | J | 1 |
+| 𝓛 | Lagrangian, T − V | J | 1 |
+| p₁, p₂; **p** | momenta conjugate to θ₁, θ₂ | kg·m²/s | 1 |
+| L | p₁ + p₂, angular momentum of the whole pendulum about the pin | kg·m²/s | 1 |
+| ℓ | angular momentum of one rod about a point (★ proof only) | kg·m²/s | 1 |
+| H | Hamiltonian, T + V in (θ, p) | J | 1 |
+| E | energy of the motion, E = T + V (so with V = 0 hanging, **E = K for every strike**) | J | 1 |
+| **z** | state, (θ₁, θ₂, p₁, p₂) | rad, kg·m²/s | 1 |
+| R | time reversal, (θ, p, t) → (−θ, p, −t); fixed set: the four planes (θ₁, θ₂) ∈ {0, π}² |  | 1 |
+| **F**(t) | force of a blow | N | 1 |
+| Q_i | generalised force, **F**·∂**r**_P/∂θ_i | N·m | 1 |
+| Ĵ | impulse of a blow, ∫**F** dt (always with the hat) | N·s | 1 |
+| t_b | duration of a blow (t_b → 0) | s | 1 |
+| r | distance of a struck point below the pin or below the elbow | m | 1 |
+| K(p₁, p₂) | energy given by a strike to the hanging pendulum, ½ **p**ᵀM₀⁻¹**p** | J | 1 |
+| K_min(p₂) | cheapest strike with a given p₂, (3/2)p₂² for equal rods | J | 2 |
+| N_c | cells per side of the sheet (10 by default) | 1 | 2 |
+| ω₁, ω₂ | normal-mode angular frequencies of small swings, ω₁ < ω₂ | rad/s | 3 |
+| t₀ | natural time unit √(l₁/g), 0.31944 s for l₁ = 1 m | s | 3 |
+
+**Phase space and twins (chapters 4 and 5)**
+
+| Symbol | Meaning | Unit | Ch. |
+|---|---|---|---|
+| Φ(t) | Jacobian of the flow, ∂**z**(t)/∂**z**(0) | mixed | 4 |
+| 𝒫 | Poincaré (return) map of a strobe |  | 4 |
+| D𝒫 | Jacobian of 𝒫 |  | 4 |
+| ψ₁, ψ₂ | angles on a torus (the two rhythms) | rad | 4 |
+| Ω₁, Ω₂ | their rates | rad/s | 4 |
+| J₁, J₂ | actions (the kept quantities that label a torus) | J·s | 4 |
+| d(t) | gap between twins, √(δθ₁² + δθ₂² + δp₁² + δp₂²) in the page's fixed units | mixed (see note 4.1) | 5 |
+| d(0) = d₀ | starting gap of the twins, 10⁻⁴ (a shift of θ₁ by 10⁻⁴ rad) on every map | rad | 5 |
+| d̄ | time mean of min(1, d(t)) over the watch | mixed | 5 |
+| v | glow value, clip(ln(1000 d̄)/ln 1000, 0, 1) | 1 | 5 |
+| σ | largest Lyapunov exponent (limit definition in ch. 5) | 1/s | 5 |
+| t* | parting time, first t with d(t) ≥ 0.1 | s | 5 |
+| t_w | length of a watch (6.67 s, 95.8 s, 958 s, 3900 s) | s | 5 |
+| Δt | integration step | s | 5 |
+| n* | step count at parting, t* = n* Δt | 1 | 20 |
+
+**The eye, its lean, spin and fold (chapters 6 to 10)**
+
+| Symbol | Meaning | Unit | Ch. |
+|---|---|---|---|
+| G | ½M₀⁻¹, so K = **p**ᵀG**p** | 1/(kg·m²) | 7 |
+| G₊, G₋ | principal values of G (3.961, 0.3246 for equal rods) | 1/(kg·m²) | 7 |
+| β | tilt of the long axis of an equal-energy ellipse above the p₁ axis (22.5° equal rods) | rad (° in text) | 7 |
+| η | angle between the p₁ and p₂ axes when the sheet is drawn on the spin and fold axes, cos η = −C/√(AB) (138.6°) | rad | 7 |
+| S | the shear [[1, −C/B], [0, 1]] | 1 | 7 |
+| Rot(·) | rotation matrix by the angle in brackets | 1 | 7 |
+| φ | spin angle, the angle of the pendulum as a whole, φ = [(A+C)θ₁ + (B+C)θ₂]/I_s | rad | 8 |
+| u | free weight in the derivation of φ, θ₁ = φ + uΔ; the choice is u = −(B+C)/I_s | 1 | 8 |
+| **n**_s, **n**_b | spin direction (1, 1) and bend direction (u, 1 + u) in the θ plane | 1 | 8 |
+| I_s | A + B + 2C, inertia of the pendulum held straight (8/3 kg·m²) | kg·m² | 8 |
+| I_f | A + B − 2C, inertia folded back on itself (2/3 kg·m²) | kg·m² | 8 |
+| I(Δ) | A + B + 2C cos Δ, inertia about the pin at bend Δ | kg·m² | 9 |
+| I_b, I_b(Δ) | inertia of the bend: (AB − C²)/I_s = 7/96 kg·m²; at any bend det M(Δ)/I(Δ) | kg·m² | 8 |
+| p_φ, p_Δ | spin and bend momenta; p_φ = L | kg·m²/s | 8 |
+| X, Y | spin and fold coordinates of a strike, X = L/√(2I_s), Y = p_Δ/√(2I_b); K = X² + Y² | √J | 8 |
+| 𝒯 | straightening map, (X, Y) = 𝒯**p** | √J/(kg·m²/s) | 8 |
+| ℓ̂ | angular impulse of the elbow motor | N·m·s | 8 |
+| χ | angle of a strike from pure spin on the (X, Y) axes: X = √E cos χ, Y = √E sin χ | rad (° in text) | 9 |
+| χ_s | streak angle, cos²χ_s = I_f/I_s (60° for equal rods); streaks at ±χ_s, π ± χ_s | rad | 9 |
+| ε | size of gravity's shake at high energy, ε = 2(U₁ + U₂)/E | 1 | 9 |
+| μ | mass ratio m₂/m₁ | 1 | 10 |
+| λ | length ratio l₂/l₁ | 1 | 10 |
+| λ_max | length ratio at which the streaks open widest, √(3 + 1/μ) | 1 | 10 |
+
+**Drawings, closed orbits, butterfly, catch (chapters 11 to 14)**
+
+| Symbol | Meaning | Unit | Ch. |
+|---|---|---|---|
+| δ | lobe turn, the angle between successive lobes | rad | 11 |
+| q, k | closure δ/2π = q/k (no common factor); k = number of lobes of a closed rosette | 1 | 11 |
+| c | time-scale factor: θ(ct) is a motion for the strike c**p** when g = 0 | 1 | 11 |
+| N₂ | whole turns of the lower rod after k lobes, θ₂(t_k) = 2πN₂ | 1 | 12 |
+| t_k | time of the k-th alignment of the arms | s | 12 |
+| ρ | area weight in (θ₂, p₁) on the alignment strobe, ρ = Δ̇/θ̇₂ | 1 | 12 |
+| Λ₊, Λ₋ | Floquet multipliers of a closed orbit (1.01977 and 0.98062 for the butterfly) | 1 | 12 |
+| t_lap | period of a closed orbit (butterfly: 2.659405 s) | s | 12 |
+| τ | motor torque at the upper pin | N·m | 14 |
+| E_B, **z**_B(t) | energy and state of the target butterfly (390.78 J) | J; mixed | 14 |
+| L_reach, L_reach,B | the angular-momentum lever of (59) and its butterfly value | kg·m²/s | 14 |
+| Γ_E, Γ_I, Γ_A | gains of the pump-and-steer law (59) | see ch. 14 | 14 |
+| **w** | state weights (1, 1, 0.05, 0.05) in the distance to the butterfly | mixed | 14 |
+| d_B(**z**) | weighted distance of a state to the butterfly or its mirror | mixed | 14 |
+| Φ_n, **b**_n | one-step state map and torque column along the orbit | mixed | 14 |
+| N_lap | steps per lap of the controller (2400) | 1 | 14 |
+| W | controllability Gramian | mixed | 14 |
+| 𝒥 | cost of the catch | mixed | 14 |
+| w_τ | weight of the torque in 𝒥, 10⁻³ (N·m)⁻² | (N·m)⁻² | 14 |
+| Π_n | Riccati matrix | mixed | 14 |
+| Γ_n | LQR gain row, τ_n = −Γ_n δ**z**_n | N·m per unit state | 14 |
+| α₀, α₁, α_Ψ | fitted coefficients of the plant model (66)–(68) | see ch. 14 | 14 |
+| Ψ | direction of the lobes of a turning rosette (the angle it has turned) | rad | 14 |
+| Γ_Ψ | gain of the direction lock, 0.8 s⁻¹ | 1/s | 14 |
+| L̄, L_ref | lap mean of L; its reference value in the lock | kg·m²/s | 14 |
+
+**Long watches and geometry (chapters 15 to 20)**
+
+| Symbol | Meaning | Unit | Ch. |
+|---|---|---|---|
+| X̃, Ỹ, Z | dome coordinates at any pose: (X̃, Ỹ) = Rot₀ M^{−½}**p**/√2, Z = √V; X̃² + Ỹ² + Z² = E | √J | 17 |
+| Rot₀ | the fixed turn that sets the dome's axes | 1 | 17 |
+| s | arc length of the Jacobi ruler, ds² = 2(E − V) d**θ**ᵀM d**θ** | J·s | 17 |
+| κ | Gaussian curvature of the Jacobi ruler | 1/(J·s)² | 17 |
+| ξ | gap between neighbouring geodesics of the ruler | J·s | 17 |
+| Φ_ξ | monodromy of the Jacobi equation along a calm orbit | 1 | 17 |
+| ϑ | turn per beat, cos ϑ = ½ tr Φ_ξ (78.4°) | rad (° in text) | 17 |
+| D | dimension of a set of points (box-counting, or 1/slope of the nearest-neighbour test) | 1 | 17 |
+| χ_w(E) | half-width in χ of the chaotic layer around a streak at energy E | rad (° in text) | 18 |
+| f(d₀) | fraction of uncertain strikes when twins start d₀ apart on the sheet | 1 | 19 |
+| γ | uncertainty exponent, f ∝ d₀^γ, D = 2 − γ | 1 | 19 |
+| E_max | 600 J, energy bound of the disc map, X² + Y² ≤ E_max | J | 20 |
+
+---
+
+### Data and checks
+
+1. The numbers of the abstract (Fact): 921 600 strikes, 6.67 s, $10^{-4}$ rad, 9.8, 29.4, 39.2 J, 64 % (the page's share
+   table gives 63.8 %), 22.5°: page abstract and sec. 5; window map and disc map: notation.md §7 and page sec. 42, 54.
+   "On this short map none of them parts" is the page's 0.0 % row below 9.8 J (sec. 5), not a claim about the pendulum
+   (chapter 3, §3.6).
+2. Nothing in this chapter is derived; the table is copied from `../notation.md` §2.
+
+### Sources used
+
+- 2swap, "Double Pendulums are Chaoticn't" (2025), 7:08 to 7:20; the renderer swaptube. Cited from the page, sec. 14 and
+  25; the video itself was not watched in this thread (located).
