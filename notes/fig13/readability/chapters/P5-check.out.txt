@@ -1,0 +1,54 @@
+PASS  15.6 tail at 2000 s joins (15.5)
+PASS  15.6 tail at 20 000 s = 0.03
+PASS  15.6 tail at 200 000 s = 0.02
+PASS  15.6 tail falls with t
+PASS  15 problem 2: tail = 0.015 at 2 000 000 s
+PASS  16.4 discriminant = det M (2B E_k - p2^2)
+PASS  16.2 root +1 lies on the leaf (motion energy = E_k)
+PASS  16.5 root +1: theta1dot = +1 sqrt((2B E_k - p2^2)/det M)
+PASS  16.2 root -1 lies on the leaf (motion energy = E_k)
+PASS  16.5 root -1: theta1dot = -1 sqrt((2B E_k - p2^2)/det M)
+PASS  16.2 is (1.13) at theta1 = 0
+PASS  16.6 theta1dot at theta = 0 is 12/7 p1 - 18/7 p2
+PASS  16.7 K_min = 3/2 p2^2 at p1 = 3/2 p2
+PASS  16 problem 1: K - K_min = 6/7 (p1 - 3/2 p2)^2
+PASS  16.4 wall roots p1 = 3/2 p2 +- 7/12 sqrt(24/7 E - 36/7 p2^2) have energy E
+PASS  16.9 worked example energy 91.06 J
+PASS  16 problem 4: |p2| <= 7.36 at theta2 = pi
+PASS  16.9 H even in the angles
+PASS  16.10 reversal: angle equations
+PASS  16.10 reversal: momentum equations
+PASS  16.11 fixed angles of theta -> -theta are exactly 0 and pi (four planes for two angles)  ([0.       3.141593])
+PASS  16.3 mirror (1.19) flips theta1dot and keeps H
+PASS  17.3 det M = 4/9 - 1/4 cos^2 Delta
+PASS  17.3 det M range 0.194 .. 0.444  (0.1944 .. 0.4444)
+PASS  17.3 ellipse area pi c / sqrt(det Q)
+PASS  17.2 tilt: off-diagonal = b cos 2beta - (a - d)/2 sin 2beta
+PASS  17.2 equal rods: tan 2 beta = cos Delta, max 22.5 deg
+PASS  17.2 M^-1/2 M^-1/2 = M^-1
+PASS  17.2 T^T T = M0^-1 / 2
+PASS  17.2 Rot0 orthogonal, det +1
+PASS  17.2 Rot0 angle -29.26 deg  (-29.2620 deg)
+PASS  17.2 Rot0 equals the stored matrix
+PASS  17.4 dome X~^2 + Y~^2 = T at Delta = 0.00
+PASS  17.4 dome X~^2 + Y~^2 = T at Delta = 0.70
+PASS  17.4 dome X~^2 + Y~^2 = T at Delta = 2.00
+PASS  17.4 dome X~^2 + Y~^2 = T at Delta = 3.14
+PASS  17.7 calm strike: K = 40 J, chi = 80.86 deg
+PASS  17.11 dL_J/dtheta' = p on the energy shell (20 random states)  (largest difference 1.8e-15)
+PASS  17.11 dL_J/dtheta = dL/dtheta on the energy shell (20 random states)  (largest difference 2.1e-14)
+PASS  17.7 p.dtheta = sqrt(2T) sqrt(dtheta^T M dtheta)
+PASS  17.13 Wronskian is constant, det Phi = 1
+PASS  17.14 eigenvalues: product 1, sum tr
+PASS  17.14 turn per beat from the stored traces  (78.41, 77.67, 78.50)
+PASS  17.14 arccos(0.201) = 78.40 deg
+PASS  17.3 nearest-neighbour slope: curve 1, area 1/2
+PASS  17 problem 4: D = 2
+PASS  17.5 twin height energy U1 (1 - cos 1e-4) ~ 7e-8 J
+PASS  17.5 beat 163 turns per minute = 2.716 /s
+PASS  A.2 halving the step divides t h^4 by 16
+PASS  A problem 3: RK4 weights integrate t^2 exactly
+PASS  A problem 2: steps
+PASS  A.3 controller step T/2400 = 1.108 ms
+
+ALL PASS
