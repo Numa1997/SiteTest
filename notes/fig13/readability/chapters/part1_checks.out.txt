@@ -1,0 +1,54 @@
+ok   1.13       H with V = 0 hanging
+ok   1.7c       new V = old V + (U1 + U2): a constant
+ok   1.7h       V = 0 hanging, 2(U1+U2) both up
+ok   1.15       Hamilton equations unchanged by the new zero of V
+ok   1.19       mirror maps solutions to solutions
+ok   1.20       time reversal maps solutions to solutions
+ok   1.20f      theta = -theta (mod 2 pi) has roots 0 and pi for each angle: four planes
+ok   1.ex       E = K = 32.1530 J for p = (3.03, 4.03)
+ok   2.K        (1.18)
+ok   2.tip      zeta = y + i x
+ok   2.dK       dK/dp = M0^-1 p = theta_dot
+ok   2.sides    theta1_dot = (B p1 - C p2)/(AB - C^2)
+ok   2.sidesn   equal rods 12/7 p1 - 18/7 p2
+ok   2.Kmin     K_min = p2^2/(2B) at p1 = (C/B) p2
+ok   2.Kminn    equal rods (3/2) p2^2
+ok   2.Kmin2    d2K/dp1^2 = B/(AB - C^2) > 0
+ok   2.G        G+-: [0.3245825626631635, 3.961131723051122]
+ok   2.pupil    pupil semi-axes 5.49, 1.57
+ok   2.ratio    axis ratio 3.49
+ok   2.pb1      butterfly K = 410.385 J, / 39.2 = 10.469
+ok   2.pb2      pupil edge on axes 3.381, 1.691
+ok   2.pb3      p = (1, 0): speeds 12/7, -18/7; tip -0.857 m/s
+ok   2.pb4      upper rod still: K = B theta2dot^2 / 2 = p2^2/(2B)
+ok   2.cells    p1 centres [3.56, 10.68, 17.8, 24.92, 32.04], p2 centres [2.0, 6.0, 10.0, 14.0, 18.0]
+ok   3.modes    det(U - w^2 M0) quadratic in w^2
+ok   3.lin      Jacobian of (1.15) at the hanging rest: p_dot = -diag(U1, U2) theta, no p terms
+ok   3.eq       7 x^2 - 42 x + 27 = 0, x = w^2 l/g
+ok   3.roots    x = 3 -+ 6/sqrt7 = [0.7322131619446366, 5.267786838055363]
+ok   3.w        w = [0.85569, 2.29517] sqrt(g/l)
+ok   3.t0       t0 = 0.31944 s
+ok   3.wrad     w = [2.678747652739511, 7.185005985588499] rad/s; periods [2.345568198913353, 0.8744857443100588] s
+ok   3.shape    a2/a1 = [1.4305008740430605, -2.097167540709727]
+ok   3.orth     modes M0- and U-orthogonal
+     exact shapes: [-1/3 + 2*sqrt(7)/3, -2*sqrt(7)/3 - 1/3]
+ok   3.tong     point masses: w^2 = (2 -+ sqrt2) g/l (Tong 2.6.1)
+ok   3.p90      the page (90) is this quadratic on mu lam = 1
+ok   3.ex       mode energies [0.1451, 0.712] J sum 6/7; share fast 0.8307
+     amplitudes c_i = [0.10833276786345944, 0.1982029756847942] rad; th1 max 0.3065, th2 max 0.5706 rad
+     mode 1: strike direction p2/p1 = 0.4768
+     mode 2: strike direction p2/p1 = -0.6991
+ok   4.J        action of an oscillator J = E/omega
+     sin error at 0.57 rad: 0.05327710748426451
+ok   4.div      div f = 0 (Liouville)
+ok   4.DfJS     Df = J S, S the Hessian of H
+ok   4.sympl    Df^T J + J Df = 0, so Phi^T J Phi stays J
+ok   4.leaf     leaf energy on theta1 = 0 with V = 0 hanging
+ok   4.roots    p1 = [C cos th2 p2 +- sqrt(det M (2B W - p2^2))]/B
+ok   4.sign     theta1_dot = +- sqrt((2B W - p2^2)/det M): the root is the sign of theta1_dot (3 numeric points)
+ok   4.edge     edge of the leaf at theta2 = 0 is the K_min bowl
+ok   4.pairs    det = 1 -> Lambda^2 - tr Lambda + 1; roots multiply to 1
+ok   4.twist    d psi/dJ = Omega'(J) t: the twist (72)
+     linear swings: J_i = K_i/w_i, Omega_i = dH/dJ_i = w_i (constant, no twist)
+
+0 failures
