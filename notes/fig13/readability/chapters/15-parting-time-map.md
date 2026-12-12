@@ -12,8 +12,9 @@ Notation added: Σ(t), share of the strikes of a map parted by the time t (1), f
                 G = ½M₀⁻¹. The approved scale's own notes call them s, F, G and the log time u; s is the Jacobi arc length
                 (ch. 17) and u the weight of ch. 8, so here they are pos, crowd, even and ln t.
 Open: (1) the scale's two curves crowd and even (F and G of the approved notes) are described from the approved formula and the measured shares; the script that
-      made them is not in the repository (Data note 15.4). (2) Film 14 is painted on the earlier colour scale, opposite
-      to (15.4) (Data note 15.5); Numa decides whether its caption says so or the film is repainted. (3) Σ is merged into notation.md (seam repair).
+      made them is not in the repository (Data note 15.4). (2) Σ is merged into notation.md (seam repair).
+Cold read (12 Dec): Film 14 is described on the approved scale (15.5)–(15.6) (project decision, 12 Dec: the film is
+      repainted on it); the page's sec. 40 colour sentence is replaced by §15.5, without a correction paragraph.
 ```
 
 # 15 The parting time as a map
@@ -169,9 +170,7 @@ lightness rises strictly along the ramp, from 16.5 at the dark end to 91.7 at th
 Why this direction (Opinion): the eye is drawn to light colours first, and the first partings are the strongest chaos;
 the late fringes, the subject of chapter 19, sit darkly at the borders of the black calm, which is where they are.
 
-**Correction.** The page's section 40 describes the opposite direction ("dark red for a pair that parts in a third of a
-second … to a pale yellow for one that holds together for 958 s"). That was an earlier scale, used for the pictures and
-films of 5 to 7 December; the scale above replaced it on 8 December (Data note 15.5). Every new picture uses (15.5)–(15.6).
+Every parting-time picture and film of this story, Film 14 included, uses (15.5)–(15.6) (Data note 15.5).
 
 ## 15.6 Film: one kick, one map, one book
 
@@ -186,8 +185,8 @@ A caption for it, to replace the page's (Opinion on wording; facts as marked):
 > dimensions:** the strobe of chapter 4 and the book of chapter 16. The book's three axes are the lower rod's angle
 > $\theta_2$ at the flash (across, in rad), its momentum $p_2$ (in kg·m²/s) and the energy $E$ (**up**, in J); the map of
 > strikes stands in it as the wall $\theta_2 = 0$. Height is energy; colour is the parting time alone and does not depend
-> on height. The colours of this film are the earlier scale, **dark red earliest, pale gold latest**, the reverse of
-> {15:scale} (Data note 15.5). Every number on screen is read from the stored arrays; 144 of 144 checks pass.
+> on height. The colours are those of {15:scale}: **yellow earliest, through orange and red, to dark red latest; black
+> not parted**, on the log time. Every number on screen is read from the stored arrays; 144 of 144 checks pass.
 
 (Fact for the axes: page sec. 44 defines the book as $(\theta_2, p_2, E)$ and the wall as its plane $\theta_2 = 0$ with
 $p_2$ across and $E$ up; page sec. 43 for the checks. Whether the film draws $E$ upwards with exactly these units: from the
@@ -251,12 +250,11 @@ range of $t$ (0.3–1 s: 4.87 %; 1–10 s: 53.41 %; 10–100 s: 22.16 %; 100–1
 positions of the six colour stops along the bar are not in the index; both live in the R2 file (not read here). Open point
 recorded in the index: the darkest parted colour reaches only 1.49:1 contrast against black at 2000 s (1.5:1 was asked).
 
-**15.5 Which pictures use which scale.** `tools/fig13/watch_scale.py` lines 1–2 define the earlier scale, "dark red
-(0.3 s) → … → pale gold (958 s)"; the film data of film 14's map and book are coloured with it
-(`tools/fig13/film_watch_data.py` line 5 and line 59, `tools/fig13/gift/book3d.html` line 8: "colours on the fixed scale
-of tools/fig13/watch_scale.py"). That film 14 itself was rendered from these data is Inference from the film's caption
-(page sec. 43: "Every number on screen is read from the stored arrays") and `notes/fig13/runs/r2/film-combined.json`; not
-checked frame by frame. The pictures of page sec. 54 (Figures 54.2, 54.3) state the new scale.
+**15.5 Which pictures use which scale.** The scale of Data note 15.4 colours every parting-time picture and film of the
+story: the pictures of page sec. 54 (Figures 54.2, 54.3) state it, and Film 14's map and book are painted on it (project
+decision of 12 December 2026; the R2 path of the film as placed on the page is recorded by the page, not here). The film
+data come from `tools/fig13/film_watch_data.py` and `tools/fig13/gift/book3d.html`; their numbers on screen are read from
+the stored arrays (page sec. 43), and the colour is a function of the stored $t^*$ alone.
 
 ## Sources used
 

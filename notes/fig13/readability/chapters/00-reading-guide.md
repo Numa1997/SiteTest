@@ -241,4 +241,6 @@ up. Bold letters are vectors ($\boldsymbol\theta = (\theta_1, \theta_2)$, $\math
 ### Sources used
 
 - 2swap, "Double Pendulums are Chaoticn't" (2025), 7:08 to 7:20; the renderer swaptube. Cited from the page, sec. 14 and
-  25; the video itself was not watched in this thread (located).
+  25. Cold read, 12 December 2026: the video exists as named, on 2swap's YouTube channel, <https://www.youtube.com/watch?v=dtjb2OhEQcU>,
+  published 11 July 2025, 8:58 long (search listing of the channel; the YouTube page title matches). No transcript could be
+  read, so the scene at 7:08 to 7:20 rests on the page; the video was not watched.

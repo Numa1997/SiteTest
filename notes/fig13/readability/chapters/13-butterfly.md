@@ -6,7 +6,7 @@ Fixes: audit sec. 15–17 (third tip convention; φ, τ reused), sec. 18 (forwar
        grid" dropped; Poincaré–Birkhoff sourced via {12:pb}); derivation-check 2.6.2 (neutral vs weakly unstable)
 Provides anchors: 13:strike, 13:pinforce
 Notation added: F_pin, the force of the fixed pin on the pendulum (N). It is a force on the pendulum like the blow's F of
-                chapter 1, labelled by where it acts; if the cold read wants F for blows only, rename it with a word (Σ is now chapter 15's share parted).
+                chapter 1, labelled by where it acts (kept in the cold read: the subscript keeps the two apart).
 Open: none. (E_B: resolved in the seam repair, 12 Dec; notation.md and parts.md now give E_B = K = 410.38 J with V = 0 hanging,
       as this draft does.)
 ```
@@ -166,16 +166,22 @@ gives a pull straight down of
 
 $$ 19.6 + 1.5\times25.30^2 + 0.5\times74.59^2 = 19.6 + 960.2 + 2781.8 = 3761\ \mathrm N \approx 3.8\ \mathrm{kN}. $$
 
-That is 192 times the weight, at the very first instant, before anything has moved. **Inference**: it fits the page's
-maximum of 4.3 kN (a value at least this large must occur, since this instant is part of the lap).
+That is 192 times the weight, at the very first instant, before anything has moved. It fits the page's maximum of
+4.3 kN: a value at least this large must occur, since this instant is part of the lap.
 
 **Check 2: the average over a lap.** Average the momentum law over one lap. The left side gives the time mean of the forces;
 the right side gives the change of the total momentum $m_1\dot{\mathbf r}_{c1} + m_2\dot{\mathbf r}_{c2}$ over the lap, divided
 by $t_\text{lap}$. The lap is closed, so every speed is back and that change is zero. So **the time mean of the pull, as an
 arrow, is exactly the weight, 19.6 N straight down.** The pull is huge but it swings round with the rods and cancels itself
-over a lap, as the conker's pull goes round your hand. **Inference**: the page's "about 0.9 kN on average" must therefore be
-the mean of the pull's *size*, $|\mathbf F_\text{pin}|$, not of the arrow. The page should say so. Neither the 0.9 kN nor the
-4.3 kN could be traced to a script (Data note 13.4); they are page values not checked here.
+over a lap, as the conker's pull goes round your hand. The page's "about 0.9 kN on average" is therefore the mean of the
+pull's *size*, $|\mathbf F_\text{pin}|$, not of the arrow, and the script that computed it does exactly that (Fact, Data
+note 13.4).
+
+**Check 3: the whole lap, from the stored drawing.** The lap is stored as the two angles at 3000 samples a second. Taking
+the centre of mass of the two rods, differentiating it twice by finite differences and putting the result into the
+momentum law above gives the pull at every sample, with no new integration: its size averages **907 N** over the lap and
+peaks at **4303 N**, 220 times the weight (Fact, Data note 13.4). Within the first thousandth of a second it reads 3.70 kN,
+on its way down from the 3.76 kN of Check 1.
 
 ## 13.7 Checks
 
@@ -247,14 +253,23 @@ All algebra of this chapter is checked by `check_part4.py`, checks 13a–13i (Da
 13.2. The strike to six decimals, the period 2.659405 s and the closure come from `tools/fig13/butterfly.py` and the
 stored lap `public/simulations/fig13/orbit24.json` (Fact, page sec. 19, 28). The lap facts of §13.3 (±156.7°, speeds,
 tip speeds) and the family of §13.5 (89 of 161, wing angles, 10 to 45 lobes, traces 2.39/2.17/2.04) are page values
-(sec. 19, 23), not rerun here. Open: sec. 23 names butterflies of 12, 14 and 16 lobes, but the motor's list of closed drawings (`public/simulations/fig13/pendulum.js:58–61`, from the flower hunt) holds butterflies of 12, 18, 24 and 32 turns, and sec. 34 uses those. Which three sec. 23 means, and whether "lobes" there counts turns, is not settled here; the cold read should check `tools/fig13/hunt.py`.
+(sec. 19, 23), not rerun here. Lobes and turns (cold read, 12 December 2026): one lobe is one turn of Δ (§13.4), and the code
+counts both alike (`tools/fig13/butterfly.py` l.8–9: "a periodic orbit with N turns of D"). That script tries to close
+butterflies with N = 12, 14, 16, 18, 20, 24, 28 and 32 on the line p₁ ≈ 3.556 (l.76) and writes those that close, with their
+traces, to `butterflies.json`; that output is not in the repository. The motor's list
+(`public/simulations/fig13/pendulum.js` l.58–61) offers four of them, 12, 18, 24 and 32 turns, with the 12 marked unstable,
+as sec. 23 says. So the two lists do not contradict each other; the traces 2.17 and 2.04 of the 14- and 16-lobe
+butterflies rest on the page alone.
 
 13.3. Energy zero: the page counts from V = −19.6 J hanging (Data note 12.3). E* = 390.78 J on the page is E_B = 410.38 J
 here.
 
-13.4. Pin force: searched `tools/fig13/*.py`, `public/simulations/fig13/*.js` and the notes for the computation behind
-"0.9 kN" and "4.3 kN" (12 December 2026); none found. derivation-check §4 lists the 4.3 kN as measured and not checked.
-(13.2) lets a later check recompute both from the stored lap, with Numa's start.
+13.4. Pin force. The page's numbers come from `tools/fig13/butterfly_physics.py`, function `physical` (l.67–84): the
+centre of mass of the two rods, differentiated twice by `np.gradient`, gives the bearing force
+`Fpivot = Mtot*acc - Mtot*(0, -G)` (l.79), and `F_pivot_mean_N` and `F_pivot_max_N` (l.120) are the mean and the maximum of its
+size over a lap, dropping 50 samples at each end. Recomputed in the cold read (12 December 2026) the same way from the stored
+lap `tools/fig13/gift/orbit24.json` (angles at 3000 samples a second, no new integration): mean |F| = 907 N, maximum 4303 N,
+4303/19.6 = 220. The stored lap and `public/simulations/fig13/orbit24.json` are the same orbit.
 
 13.5. Dropped from the student's text: "a cell of the video's grid" (sec. 23; which video is not said), "see The Hunt for
 Periodic Orbits" (sec. 18; now {12:shooting}), the third tip convention z = x + ih (sec. 15; now −iζ, in the box).

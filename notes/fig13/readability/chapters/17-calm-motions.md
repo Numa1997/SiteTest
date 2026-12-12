@@ -17,8 +17,8 @@ Notation added: ℒ_J, the Jacobi functional in (17.11), local to 17.4 (1). Seam
        Old list:
        β, the tilt of the momentum ellipse (1); ι±, the eigenvalues of M (free letter) (1); υ, a free parameter along a path, 17.4 only (free letter, notation.md §6).
        ℒ_J clashes with nothing; W is local and is not the Wronskian of 17.6, which is written "the Wronskian" in words.
-Open: none of the algebra; one claim on the page (sec. 48, "the gap measured directly turns by 78.41°, 77.67°, 78.50°")
-      has no separate measurement behind it (Data note 17.5).
+Open: none. The page's "measured directly" turn angles of sec. 48 are stated in §17.5 as what they are, arccos(tr/2) of
+      three traces (Data note 17.5). Cold read (12 Dec): the strobe's branch, θ̇₁ > 0, is now stated (Data note 17.3).
 ```
 
 # 17 Why calm motions stay calm
@@ -133,7 +133,8 @@ the wild strike 82.6 % (238) (Fact: Data note 17.1). The calm motion keeps to a 
 
 ## 17.3 Islands and the sea
 
-**The strobe at 40 J.** Flash the strobe of chapter 4 {4:strobe} ($\theta_1 = 0$, recording $(\theta_2, p_2)$) for 600 s
+**The strobe at 40 J.** Flash the strobe of chapter 4 {4:strobe} ($\theta_1 = 0$ passed with $\dot\theta_1 > 0$, the upper rod
+swinging through the bottom to the right; recording $(\theta_2, p_2)$) for 600 s
 on the two strikes and on 288 further motions started on the leaf (Fact: Data note 17.3). The calm strike, at $\chi =
 80.86°$ on the energy ring {9:chis} (notation.md: $\chi$ is the angle from pure spin, $X = \sqrt E\cos\chi$,
 $Y = \sqrt E\sin\chi$), leaves its dots on one closed loop, with the lower rod always within 4.5° of straight up: the loop
@@ -399,7 +400,9 @@ Kaggle run fig-13-islands-film-data v4, RK4 at 1/1200 s (appendix A {A:steps}).
 `kaggle_islands_film_data.py` lines 81–88 as `SF @ inv(Sroot(1.0))` (SF is 𝒯, Sroot(1) is M₀^{−½}/√2), with the check
 `dome_R_orthogonal`. Angle atan2(−0.4888, 0.8724) = −29.26°.
 
-**17.3 Strobe at 40 J.** Key `strobe`: 290 motions (2 strikes, 288 started on the leaf), 600 s each; `slope_calm` 0.944,
+**17.3 Strobe at 40 J.** Branch θ̇₁ > 0: `tools/fig13/kaggle_topology.py` l.4 ("crossed with w1 > 0"), l.75 (a hit is
+recorded when θ₁ passes 0 from below) and l.136 (starts on the branch w1 > 0). Chapter 16's stored leaf is the other branch,
+θ̇₁ < 0, its mirror image. Key `strobe`: 290 motions (2 strikes, 288 started on the leaf), 600 s each; `slope_calm` 0.944,
 `slope_wild` 0.495 (the nearest-neighbour test, `nn_slope`, lines 153–159: median nearest-neighbour distance for the first
 25, 50, 100, 200 and all dots, slope of log d against log N); `island` = Lyapunov rate below 0.1 /s (line 149), 37 of 290;
 `calm_upright_dev_deg` 4.50; key `bottom_island`: −159.8 turns in 60 s, `w2_positive_share` 0, `upper_rod_max_deg` 45.9;

@@ -1,0 +1,12 @@
+Table 6.1: energy band, share of the window, chaotic by the glow (v > 0.5)
+     0.0 to    9.8 J:   0.96 %     0.0 %
+     9.8 to   29.4 J:   1.91 %    42.4 %
+    29.4 to   39.2 J:   0.95 %    63.8 %
+    39.2 to   78.4 J:   3.82 %    32.2 %
+    78.4 to  196.0 J:  11.45 %     8.6 %
+   196.0 to    inf J:  80.91 %     2.3 %
+Ch. 9 streak table, strikes above 196 J: angle from the nearer line of (9.10), share of the sheet, chaotic
+  0.00 to 0.02 rad:   2.06 %    65.9 %
+  0.02 to 0.05 rad:   3.08 %    13.6 %
+  0.05 to 0.10 rad:   5.14 %     2.2 %
+  0.10 to inf rad:  70.63 %     0.0 %

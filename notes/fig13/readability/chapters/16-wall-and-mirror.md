@@ -366,8 +366,8 @@ rad/s, negative: it is on the stored leaf's branch, on its middle line at $p_2 =
 
 **16.1 The wall.** Drawn by `tools/fig13/wall_data.py` (lines 1–9 state the renaming (p₁, p₂) → (p₂, E, side) and the
 roots p₁ = 1.5 p₂ ∓ (7/12)√((24/7)E − (36/7)p₂²); lines 30–42 build the wall from the energy rings of run r1, every second
-ring, 0.2 J per row, the branch θ̇₁ < 0 (the code's `w1 < 0`), watched 958 s). Colours in that script come from `watch_scale.py`, the earlier
-scale (chapter 15, Data note 15.5).
+ring, 0.2 J per row, the branch θ̇₁ < 0 (the code's `w1 < 0`), watched 958 s). On the page, the wall's colours follow the scale of chapter 15,
+{15:scale} (Data note 15.5).
 
 **16.2 The leaf.** Run s1 of `tools/fig13/kaggle_fractal_deep.py` (lines 41–43): the strobe θ₁ = 0 at E = 91.060 266 7 J
 (height energy zero hanging; `sheet_grid`, lines 484–494, computes p₁ from E − U₂(1 − cos θ₂) exactly as (16.3)–(16.4)),

@@ -8,7 +8,7 @@ Fixes: derivation check §0 item 2 and §2 sec. 5 (W: "chaos only where a rod ca
        to appendix B); notation.md §3 (V = 0 hanging, so E = K) and §7 ("the eye" is a shape, never a data set)
 Provides anchors: 6:thresholds (6.1), 6:shares (Table 6.1)
 Notation added: none
-Open: the counting script behind Table 6.1 is not named on the page (Data note 2)
+Open: none. (Cold read, 12 Dec: Table 6.1 recounted from the stored glow map, Data note 2.)
 ```
 
 # 6 The eye: pupil and iris
@@ -185,9 +185,10 @@ $\mathbf p$, so they must share an energy, as they do.
 
 1. *Figure.* The station "One strike, one point" draws the eye and, under the button "Energy limits" in the bar under the
    main figure, the three ellipses of (6.1); how to use these controls belongs to appendix B.
-2. *Table 6.1.* Counted from the glow map made by `tools/fig13/chaos_map.py` (the page names this file for the map, sec. 11
-   and the station's note); the script that bins the map by energy is not named on the page and was not traced here.
-   Numbers copied from page sec. 5; not checked here.
+2. *Table 6.1.* The glow map is made by `tools/fig13/chaos_map.py` and stored as `public/images/fig13/chaos-map-rods-P20.png`
+   by `tools/fig13/map_png.py` (alpha = 255 v^0.8). Recounted in the cold read (12 December 2026) by `notes/fig13/readability/coldread/recount_shares.py`: v from
+   the alpha channel, K = ½ pᵀM₀⁻¹p per pixel, binned at 9.8, 29.4, 39.2, 78.4 and 196 J. Every share and every
+   chaotic fraction of the table is reproduced to the digits shown (output `coldread/recount_shares.out.txt`).
 3. *Algebra.* (6.1), the semi-axes, the worked example and problems 1, 3, 4 are checked in `check_part2.py`.
 
 ### Sources used

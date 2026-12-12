@@ -10,7 +10,7 @@ Provides anchors: 9:epsilon (9.3), 9:Lkept (9.4), 9:Idelta (9.7), 9:fold (9.8), 
 Notation added: none beyond notation.md (χ, χ_s, ε, I(Δ), I_b(Δ), t_b are all there). The hilltop rate is written ω_f (seam repair, 12 Dec: it was k_f, but k is the
                 lobe count of chapter 11; ω is the family of rates). The bend past the fold is δΔ (was x), the squared bend
                 speed at the top Δ̇²_top (was a).
-Open: (a) the measured share table of section 6 names no data file on the page; its handle is still to be found.
+Open: (a) closed in the cold read: the measured share table is recounted from the stored glow map (Data note 3).
       (b) No source I read computes the width of the chaotic layer for the double pendulum with gravity weak; section 9.8
       gives the mechanism with sources and the order of the width as an Inference. The measured width is chapter 18's
       ({18:width}).
@@ -406,8 +406,7 @@ rates is a fixed number of order one, the same at every energy, and no exponenti
 weak gravity. Dullin says such a calculation "could be done" for this limit and studies another case instead
 [Dullin, §2, p. 4 of the preprint]. The layer's width is measured, not derived, in chapter 18 ({18:width}).
 
-**Measured on the map** (Fact: page section 6, the table under the key result; `tools/fig13/fig13_note.html`, lines
-112–117; the page names no data file, see Open), for the strikes above 196 J ($\varepsilon < 0.2$):
+**Measured on the map** (Fact: page section 6, recounted from the stored glow map, Data note 3), for the strikes above 196 J ($\varepsilon < 0.2$):
 
 | Direction of the strike, angle from the nearer line of (9.10) | Share of the sheet | Chaotic |
 |---|---|---|
@@ -470,8 +469,10 @@ $\arccos\sqrt{1/5} = 63.43^\circ$ (Problem 1), not 60°: the 60° belongs to uni
    9.ratio, 9.log (the hilltop and the crossing time), Pr9.1, 9.eps. Result on 12 December 2026: all pass.
 2. The blow bounds and their signed values are also in `notes/fig13/check-note.md`, line 103, and
    `tools/fig13/derivation_numbers.py`, line 107.
-3. The measured table comes from page section 6 (`tools/fig13/fig13_note.html`, lines 112–117). No data file is named
-   there; finding it is listed as Open.
+3. The measured table is page section 6 (`tools/fig13/fig13_note.html`, lines 112–117). Recounted in the cold read
+   (12 December 2026) from the stored glow map `public/images/fig13/chaos-map-rods-P20.png` by `notes/fig13/readability/coldread/recount_shares.py`:
+   v > 0.5 from the alpha channel, K > 196 J, angle to the nearer of the two lines (9.10) taken modulo π. All eight numbers
+   are reproduced to the digits shown.
 4. The equal-rod numbers of (9.10), 0.6697 and 37.33, are also computed in `tools/fig13/derivation_numbers.py`, lines
    126–127.
 
