@@ -30,6 +30,11 @@ web-tool-ladder first, never Firecrawl. Don't message other threads. One-line re
   build_page.py hands over to story_build.py; docs + files.md updated.
 - Local check story_check.cjs: ALL PASS at 1280 and 390 px (0 KaTeX errors, 0 dead anchors, old ids present, 5 stations load,
   film 14 = v2; only /r2/ requests fail locally, as expected).
-- Next: commit, PR, merge, live check via transit workflow (story_check.cjs --live + Range requests), report.
+- Merged 12 Dec: PR 293, squash d2c6625. Live check (GitHub Actions run 49033238414, transit branch deleted after): page deployed;
+  story_check at 390 and 1280 px: 0 KaTeX errors (6 712 formulas), 0 dead anchors, all old ids, 5 stations load, film 14 = v2 and
+  ready, no overflow, 0 page errors. Its FAIL line came only from aborted requests: Cloudflare's /cdn-cgi/rum beacon (5) and 4 shape
+  previews cancelled while loading (each answers 200 image/webp on its own, run 49034110293). 5 MP4s answer Range with 206;
+  gallery parts 1-15 answer 200; 10 subpages at both widths load with 0 errors, 0 failed requests, 0 KaTeX errors.
+- Done; report posted in the thread.
 - Old-scale pictures (not repainted): curve-B film (Figure 10.2, canti48-kick-smooth.mp4), poster14.html (tool only).
 - Pre-existing, not mine: tools/i18n/build.py --check says Circular Wave Interference (de, ar) stale.
