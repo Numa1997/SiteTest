@@ -1,0 +1,42 @@
+  ok  12a       p.dtheta = L dtheta1 + p2 dDelta
+  ok  12b       rho = 1 + dp2/dp1 = (w2 - w1)/w2 = Delta-dot/theta2-dot (any rods, any pose)
+  ok  12c       rho = 4 at p = (3, 1) hanging (speeds 18/7, -6/7 rad/s)
+  ok  12c-B     butterfly strike: rho = 1.3392
+  ok  12d       second root p2' = 2(C/A)p1 - p2: symmetric about (C/A)p1
+  ok  12e       theta2-dot hanging = A (p2 - (C/A) p1)/(AB - C^2): opposite signs on the two roots
+  ok  12e-eq    equal rods: C/A = 3/8, so p2' = (3/4)p1 - p2
+  ok  12f       char. polynomial = Lambda^2 - tr Lambda + det
+  ok  12g       butterfly: Lambda+ + 1/Lambda+ = 2.00038
+  ok  12h       Lambda+ Lambda- = 1.000007 (page (56))
+  ok  12i       trace within 0.01 of 2 <=> Lambda+ < 1.1051: growth under about 10 % a lap is invisible to the test
+  ok  12j       tr = -14.8: Lambda = -14.732 and -0.0679 (flips side and grows 14.7 times per return)
+  ok  12k       tr = 1.96: Lambda = exp(+-i 11.48 deg), turn per return of the closed orbit
+  ok  12l       e-folding 51.1 laps; 1e-6 -> 0.1 in 588 laps = 26.1 min
+  ok  12m       Lambda+ grows 1.977 % a lap; Lambda- shrinks 1.938 % (page: "shrinks by the same factor": 1/Lambda+)
+  ok  12n       random symplectic matrix: J^T w J = w and its eigenvalue set equals its inverse set
+  ok  12o       free rotor: a momentum change dp shifts the angle after one lap by -(dt_lap/dp) dp x speed: the Jordan block
+  ok  13a       butterfly speeds -25.301, 74.585 rad/s ((46))
+  ok  13b       K = 410.378 J by 1/2 p.theta-dot and by (1.18); with V = 0 hanging E_B = K
+  ok  13c       the page's 390.78 J is the same energy counted from V = -19.6 J hanging
+  ok  13d       two blows: lower-rod end 12.211005 N s gives (12.211005, 12.211005); elbow -8.653692 N s gives (-8.653692, 0); p2/p1 = 3.433
+  ok  13e       turns a second: -4.03, 11.87
+  ok  13f       V spans 0..39.2 J: at most 9.6 % of the 410.38 J moves between T and V
+  ok  13g       m1 r_c1'' + m2 r_c2'' = (U1/g)(th1'' e1' - th1'^2 e1) + (U2/g)(th2'' e2' - th2'^2 e2)
+  ok  13h       hanging: th1'' = th2'' = 0 for every strike
+  ok  13i       pull on the pin at the strike instant, equal rods: 3761 N straight down
+  ok  14a       dH/dt = tau theta1-dot along (1.15) with the motor ((57))
+  ok  14b       dL/dt = tau - U1 sin th1 - U2 sin th2 ((58))
+  ok  14c       H(-z) = H(z) and the right sides are odd: -z(t) is a motion for -tau(t) (mirror butterfly)
+  ok  14d       d/dt (1/2)(E - E_B)^2 = -Gamma_E (E - E_B)^2 theta1-dot^2 ((60))
+  ok  14e       weight 0.05 counts 1 kg m^2/s of momentum as 0.224 rad of angle
+  ok  14f       least effort = dz^T (sum g_n g_n^T / dt)^-1 dz (Lagrange multipliers)
+  ok  14g       tau* = -Gamma_n dz with Gamma_n = b^T Pi Phi / (w_tau + b^T Pi b)
+  ok  14h       cost at tau* = dz^T Pi_n dz with the Riccati update (65): the cost to go stays quadratic
+  ok  14i       (67) solves (66)
+  ok  14j       <y^2> - <y>^2 = <(y - <y>)^2> >= 0: zero only for an even turn
+  ok  14k       L_ref = Lbar - (Gamma_Psi/alpha_Psi) Psi gives Psi-dot = -Gamma_Psi Psi; time constant 1/0.8 s = 1.25 s
+  ok  14l       a strike change along (-theta2-dot, theta1-dot) keeps K to first order (dK = theta-dot . dp)
+  ok  14m       page energies (old zero) + 19.6 J = energies with V = 0 hanging
+  ok  14n       control step t_lap/2400 = 1.1081 ms
+
+0 failure(s)
