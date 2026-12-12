@@ -204,7 +204,8 @@ parting step.
 
 ### The films panel
 
-The films of the page play in one panel; each film is registered in B.6 with its figure.
+The films of the page play in one panel; each film is registered in B.6 with its figure. Film 1 of the panel (the gift) writes the strike's energy as 390.8 J, counted from the pin; this note counts
+from both rods hanging still, which gives 410.4 J for the same strike, 19.6 J more.
 
 ## B.5 Apparatus symbols
 
