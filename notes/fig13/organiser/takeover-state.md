@@ -2,7 +2,7 @@
 
 Aim (Numa via coordinator, briefs 1 and 2, 9 Dec): the making is finished; organise everything Fig. 13 produced into the page and finish
 what is left, without coming back with choices. Report one line per milestone with a proving link; final report lists what is shown
-and where, what is deliberately not shown, what is unjudged (v4 eye film), deletion candidates, proposed computations with cost.
+and where, what is deliberately not shown, what was unjudged (v4 eye film, approved 12 Dec 2026), deletion candidates, proposed computations with cost.
 
 Rules: R2 only, each file once, no data in git; colour scale v2 for every picture, no colour change without stills to Numa; lay
 reader, define terms, metric units; no computing or rendering of physics (reading stored data is fine); never touch the #shapes
@@ -14,7 +14,7 @@ commits as Numa Koudsie (170558205+Numa1997@users.noreply.github.com), no Claude
 ## Steps
 1. Inventory (notes/fig13/organiser/INVENTORY.md) + missing R2 indexes on main (eye-live-v1, eye-in-time films v2-v4, the 8 indexes
    only on branches, the two recovered sets) + GPU audit report to main.
-2. New section 54 "the eye watched to 3900 s": parting curve from eye1024 TS, integrator note, player station, v4 film (unjudged).
+2. New section 54 "the eye watched to 3900 s": parting curve from eye1024 TS, integrator note, player station, v4 film (approved by Numa 12 Dec 2026).
 3. Recovered data: r200 wall completes section 50's 95.8 s caveat; trunk edge w1 profile.
 4. Clean-up: no classification "shear"/blue-grey (geometric shear of the straightening stays); eye v1-v3 indexed, not shown.
 5. Git hole: six Kaggle-line sims to the R2 store; dry run writes nothing to public/data.

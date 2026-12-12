@@ -16,7 +16,7 @@ Links read `https://phyeinusul.com/r2/<key>`.
 
 | index | keys | MB | prefix | where |
 |---|---:|---:|---|---|
-| `eye-in-time-film.json` | 18 | 312.6 | `data/fig13/fractal-time/2026-12-08/eye-in-time/` | v4 film + still in section 54 (unjudged); v1-v3 and preview not shown |
+| `eye-in-time-film.json` | 18 | 312.6 | `data/fig13/fractal-time/2026-12-08/eye-in-time/` | v4 film + still in section 54 (approved by Numa 12 Dec 2026); v1-v3 and preview not shown |
 | `eye-live-v1.json` | 274 | 1049.2 | `data/fig13/fractal-time/eye-live/v1/` | Station eye-live (stream/, stream1024/); section 54 from 9 Dec |
 | `fig13-scale-v2.json` | 3 | 0.9 | `data/fig13/scale-tests/2026-12-08/` | Colour scale read by shapes.html and eye-live.html |
 | `film-c.json` | 1 | 191.1 | `data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4` | Page top (#start) and film 15 (watch-wall.html?which=c) |
@@ -136,7 +136,7 @@ Kept on purpose: raw Kaggle output, derived arrays, working pictures, superseded
 - v1 `data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-3d.mp4` (66.6 MB, to 2000 s)
 - v2 `.../eye-in-time-2d-3d.mp4` (84.5 MB), preview `.../eye-in-time-3d-preview-958s.mp4` (38.9 MB)
 - v3 `.../eye-in-time-v3-512.mp4` (51.9 MB, 512 grid)
-- v4 `.../eye-in-time-v4-1024.mp4` (40.9 MB, sha 2dc2caae…) is the one placed in section 54, unjudged by Numa.
+- v4 `.../eye-in-time-v4-1024.mp4` (40.9 MB, sha 2dc2caae…) is the one placed in section 54, approved by Numa 12 Dec 2026.
 
 ## Recovered data and the films
 
