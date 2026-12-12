@@ -42,6 +42,10 @@ jobs:
         if: hashFiles('transit/upload') == ''
         continue-on-error: true
         run: curl -sSfL -o transit/out/derivation.pdf https://phyeinusul.com/simulations/fig13/straightening-derivation.pdf || echo "derivation pdf failed" >> transit/result.txt
+      - name: shrink
+        if: hashFiles('transit/upload') == ''
+        continue-on-error: true
+        run: python3 tools/fig13/pdf/shrink.py transit/out >> transit/result.txt 2>&1 || echo "shrink failed" >> transit/result.txt
       - name: book
         if: hashFiles('transit/upload') == ''
         continue-on-error: true

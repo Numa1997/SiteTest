@@ -465,6 +465,7 @@ RULES = [
     (r'tools/fig13/pdf/assemble\.py', 'Fig. 13 PDF: joins the page, the subpages and the derivation PDF; bookmarks, page numbers, pictures to 200 dpi.', 'docs/simulations/fig13-momentum-spirographs.md'),
     (r'tools/fig13/pdf/check\.py', 'Fig. 13 PDF: checks targets, figure labels, raw TeX, links and text off the page; writes page pictures to look at.', 'docs/simulations/fig13-momentum-spirographs.md'),
     (r'tools/fig13/pdf/upload\.py', 'Fig. 13 PDF: stores the checked PDF in R2 under data/fig13/pdf/<date>/ and reads it back (tools/sims/r2.py).', 'docs/simulations/fig13-momentum-spirographs.md'),
+    (r'tools/fig13/pdf/shrink\.py', 'Fig. 13 PDF: shrinks the stills and captures to about 200 dpi of their printed size before printing.', 'docs/simulations/fig13-momentum-spirographs.md'),
     (r'tools/fig13/pdf/names\.py', 'Fig. 13 PDF: prints the named destinations of a PDF with their pages (where each #id landed).', 'docs/simulations/fig13-momentum-spirographs.md'),
     (r'tools/fig13/pdf/films\.json', 'Fig. 13 PDF: title and what you will see for each of the fifteen films, with where the words come from.', 'docs/simulations/fig13-momentum-spirographs.md'),
     (r'tools/fig13/pdf/land\.yml', 'Fig. 13 PDF: temporary workflow for transit branches film-transit-pdf-* (never on main): build, check, and with transit/upload store in R2.', 'docs/simulations/fig13-momentum-spirographs.md'),

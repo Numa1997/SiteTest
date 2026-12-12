@@ -2,7 +2,7 @@
 - links of the contents that point to an appended part (https://pdf.invalid/goto/<page>) become links to that page;
 - bookmarks: one per contents entry (book.json), at the page where its target landed;
 - page numbers in the footer of every page but the cover;
-- pictures recompressed to about 200 dpi at their printed size (JPEG quality 80); text and equations are untouched (vector);
+- pictures are left as printed (stills and captures were shrunk before printing by shrink.py; recompressing here broke patterns);
 - optional: the variant with the recorded films attached, only if they stay small enough (see --attach).
 Usage: python3 tools/fig13/pdf/assemble.py <out-dir> <result.pdf> [--attach <limit-MB>]"""
 import json, os, sys, subprocess, pymupdf
@@ -40,7 +40,6 @@ for i, page in enumerate(doc):
     r = page.rect
     page.insert_text(pymupdf.Point(r.width / 2 - 40, r.height - 18), f'Fig. 13 · page {i + 1} of {N}', fontsize=7.5, fontname='helv', color=(0.43, 0.39, 0.36))
 
-doc.rewrite_images(dpi_threshold=230, dpi_target=200, quality=80, lossy=True, lossless=True, bitonal=False, color=True, gray=True)
 doc.set_metadata({'title': 'Spirographs in Momentum Space (Fig. 13, Phyein Usul)', 'author': 'Numa Koudsie',
                   'subject': 'Strike a pendulum once: when can you predict it, and why?', 'creator': 'tools/fig13/pdf (Chromium, PyMuPDF)'})
 doc.save(RESULT, garbage=4, deflate=True, use_objstms=1)

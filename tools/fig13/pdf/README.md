@@ -19,8 +19,9 @@ notes, and the derivation PDF. Built from the live site, so it shows what a read
 |---|---|---|
 | 1 | `capture.cjs <base> <out>` | `live/*.jpg`, `stations/*.jpg`, `subpages/*.pdf`, `capture.json` |
 | 2 | `stills.py <base> <out>` | `mp4/*.jpg`, `stills.json` |
+| 2b | `shrink.py <out>` | the stills and captures at about 200 dpi of their printed size |
 | 3 | `book.cjs <base> <out>` | `main.pdf` (cover, contents, page, films, stations, closing part), `book.json` |
-| 4 | `assemble.py <out> <pdf> [--attach MB]` | the PDF: subpages and derivation appended, bookmarks, page numbers, pictures at 200 dpi |
+| 4 | `assemble.py <out> <pdf> [--attach MB]` | the PDF: subpages and derivation appended, bookmarks, page numbers |
 | 5 | `check.py <out> <pdf> <review>` | `check.json` and page pictures |
 | 6 | `upload.py <transit>` | R2 `data/fig13/pdf/<date>/`, `r2-index.json` |
 

@@ -7,6 +7,7 @@ import json, os, re, subprocess, sys, collections, pymupdf
 OUT, PDF, REV = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(REV, exist_ok=True)
 book = json.load(open(os.path.join(OUT, 'book.json')))
+pymupdf.TOOLS.mupdf_display_errors(False)
 doc = pymupdf.open(PDF)
 N = doc.page_count
 res = {'pages': N, 'bytes': os.path.getsize(PDF), 'problems': []}
@@ -18,10 +19,16 @@ res['bookmarks'] = len(toc)
 need = ['ch-' + c for c in [str(i) for i in range(22)] + ['a', 'b', 'c']] + [f'pdf-film-{k}' for k in range(1, 16)] + \
        ['shapes', 'butterfly', 'hunt', 'catch', 'eye-live', 'start', 'films', 'pdf-films', 'paper', 'pdf-subpages']
 res['missing_targets'] = [k for k in need if k not in names]
-text = [p.get_text() for p in doc]
+text, broken = [], []
+for i, p in enumerate(doc):          # a page MuPDF cannot read cleanly (a missing resource) is a defect: readers may show it wrongly
+    pymupdf.TOOLS.reset_mupdf_warnings(); text.append(p.get_text())
+    w = pymupdf.TOOLS.mupdf_warnings()
+    if w: broken.append({'page': i + 1, 'warning': w[:200]})
+res['pages_with_mupdf_warnings'] = broken
 alltext = '\n'.join(text)
 labels = ['Figure 9.1', 'Figure 10.1', 'Figure 10.2', 'Figure 15.1', 'Figure 18.1', 'Figure 20.1', 'Figure 20.2', 'Figure 20.3', 'Figure 20.4', 'Figure B.1', 'Film 13', 'Film 14']
-res['figure_labels_missing'] = [l for l in labels if l not in alltext]
+low = re.sub(r'\s+', ' ', alltext).lower()
+res['figure_labels_missing'] = [l for l in labels if l.lower() not in low]
 info = book['info']
 res['figures_in_page_dom'] = info.get('figures')
 res['videos'] = info['videos']; res['stations'] = info['stations']; res['katex'] = info['katex']; res['katex_errors'] = info['katexErrors']
