@@ -1,0 +1,32 @@
+# State: one PDF of the whole Fig. 13 page (thread "Build one PDF of the Fig. 13 story", 12-13 December 2026)
+
+Reread this first after any compaction. Branch `claude/project-thread-i7vbdw`. Commits as Numa Koudsie only, no co-author or session lines.
+
+## Aim (coordinator brief; Numa approved finishing without questions)
+One A4 PDF of the live page https://phyeinusul.com/simulations/momentum-spirographs.html and all its subpages: cover, contents with
+page numbers and links, bookmarks; KaTeX as vector text; figures with captions; each film as stills from the film itself with
+times, title, running time, "what you will see" and its https link; each station as captures in several states with its live link.
+Current films only: Film 14 v2, Figure 10.2 v2, eye film v4. Phone-openable (well under 100 MB). Optional variant with MP4s attached
+if small enough. R2 only, under data/fig13/pdf/2026-12-12/, index JSON in notes/fig13/runs/r2/. Build script stays in the repo.
+
+## Limits
+No simulation/Kaggle/film rendering. Never Numa's computer. Web: skill web-tool-ladder first, never Firecrawl. No red Actions runs
+(continue-on-error, results file). Don't message other threads. One-line reply at each milestone. Change nothing else on the site.
+
+## Done
+- Film 1 note (390.8 J from the pin vs 410.4 J from hanging still, 19.6 J): sentence in the films panel (`.films__sub`) and in
+  appendix B "The films panel"; story_build.py --check passes; PR 297 merged (squash ca16c3c).
+- Inventory checked against the page: 5 stations (#shapes, #butterfly, #hunt, #catch, #eye-live = Figure 20.2), 4 article videos
+  (Fig 10.2 v2, Film 14 v2, Film 13 recording, Fig 20.4 v4), films panel 1-15 (1-13 live HTML films with window.renderFrame, 14-15
+  MP4 via watch-wall.html), subpages butterfly-dashboard, flower-hunt, butterfly-catch (with fig13/live-catch.html), the derivation
+  PDF fig13/straightening-derivation.pdf, and older film pages film.html, construction.html, catch.html linked from the dashboard.
+
+## Build (tools/fig13/pdf/, run in a GitHub job: the container cannot reach phyeinusul.com)
+capture.cjs (live-film stills, station captures, subpages printed) -> stills.py (ffmpeg stills from the R2 MP4s) -> book.cjs (main
+page printed by Chromium, transformed: cover, contents, film entries, station captures; 2-3 passes until contents page numbers
+are where the targets landed) -> assemble.py (append subpages + derivation PDF, bookmarks, footer page numbers, images to 200 dpi)
+-> check.py (targets, figure labels, raw TeX, links, off-page text, page pictures) -> upload.py (R2 put + read back).
+Workflow template land.yml on a branch film-transit-pdf-*; with transit/upload it only uploads the PDF committed by the earlier run.
+
+## Left
+- first full build in Actions; look at the pages; fix; upload; index JSON; docs (docs/files.md); report.
