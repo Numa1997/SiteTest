@@ -5,10 +5,13 @@ Fixes: (73) is (1.13) at θ₁ = 0, now said and rewritten with V = 0 hanging; l
        the reversal's fixed set is four planes, not "exactly θ = 0" (notation.md "mirror"; audit Part V, sec. 44);
        page problem 3 ("the strikes, and only they") rewritten; file names out of the prose (Data note 16.x)
 Provides anchors: 16:wall (16.5)–(16.6), 16:islands-on-mirror (16.12) and the argument around it
-Notation added: E_k(θ₂) = E − U₂(1 − cos θ₂), the motion energy left at the flash (1); U = R𝒫, the second involution
-                of the leaf (1). Both are local to this chapter. (U is Latin U, not U₁, U₂; if the assembly finds the clash
+Notation added: E_k(θ₂) = E − U₂(1 − cos θ₂), the motion energy left at the flash (1), merged into notation.md as
+                E_k = E − V. Seam repair (12 Dec): the second involution is written R𝒫 (no letter; U is the height-energy
+                family); the reversed motion is θ_R, p_R (not ϑ, π); times t_r (flash to flash) and t_h (half period) replace τ, u, v, w;
+                the state is z (not x). (Old note: U is Latin U, not U₁, U₂; if the assembly finds the clash
                 too close, ς or ι from notation.md §6 can replace it.)
-Open: (1) the stored leaf is the branch θ̇₁ < 0, while notation.md defines the strobe with θ̇₁ > 0; section 16.3 shows the
+Open: (1) [resolved in the seam repair, 12 Dec: notation.md keeps the strobe θ̇₁ > 0 and says that the stored leaf and
+      book data are the branch θ̇₁ < 0, the same picture turned half a turn] the stored leaf is the branch θ̇₁ < 0, while notation.md defines the strobe with θ̇₁ > 0; section 16.3 shows the
       two leaves are one picture turned half a turn, but the assembly should say once which branch every leaf figure
       shows. (2) The second mirror line of the leaf, θ₂ = π (lower rod straight up), has not been counted in the data.
 ```
@@ -28,7 +31,7 @@ axes $(\theta_2, p_2, E)$. Push a knife straight down through the middle of the 
 every page. The cut face is a flat **wall** standing upright inside the book, $p_2$ across and $E$ up.
 
 This chapter shows that the wall is exactly the sheet of strikes of Parts I and II, stood on its edge: every strike is a
-flash with the lower rod hanging. And it shows that the wall is not a random cut through the book. It is a **mirror**: the
+flash with the lower rod hanging. And it shows that the wall is not a random cut through the book. It is a **mirror line** of the time reversal: the
 book is symmetric about it, and the calm islands of every page sit on it like beads on a string. That is why the sheet of
 strikes is so much more orderly than a typical slice of the pendulum's motion.
 
@@ -138,9 +141,9 @@ Strikes on one side leave the upper rod swinging one way, those on the other sid
 $$ p_1 = \tfrac32\,p_2 \pm \tfrac{\sqrt{\mathcal D}}{B} = \tfrac32\,p_2 \pm 3\sqrt{\tfrac{7}{36}\big(\tfrac23E - p_2^2\big)}
    = \tfrac32\,p_2 \pm \tfrac{7}{12}\sqrt{\tfrac{24}{7}E - \tfrac{36}{7}p_2^2}. $$
 
-(Last step, with $x = \tfrac23E - p_2^2$: on the left $3\sqrt{\tfrac{7}{36}x} = \tfrac{\sqrt7}{2}\sqrt x$; on the right
-$\tfrac{24}{7}E - \tfrac{36}{7}p_2^2 = \tfrac{36}{7}x$, so $\tfrac{7}{12}\sqrt{\tfrac{36}{7}x} = \tfrac{7}{12}\cdot\tfrac{6}{\sqrt7}\sqrt x
-= \tfrac{\sqrt7}{2}\sqrt x$. The same.) This is the formula of the code that drew the wall (Data note 16.1).
+(Last step, in terms of the one quantity $\tfrac23E - p_2^2$: on the left $3\sqrt{\tfrac{7}{36}(\tfrac23E - p_2^2)} = \tfrac{\sqrt7}{2}\sqrt{\tfrac23E - p_2^2}$;
+on the right $\tfrac{24}{7}E - \tfrac{36}{7}p_2^2 = \tfrac{36}{7}(\tfrac23E - p_2^2)$, so $\tfrac{7}{12}\sqrt{\tfrac{36}{7}(\tfrac23E - p_2^2)}
+= \tfrac{7}{12}\cdot\tfrac{6}{\sqrt7}\sqrt{\tfrac23E - p_2^2} = \tfrac{\sqrt7}{2}\sqrt{\tfrac23E - p_2^2}$. The same.) This is the formula of the code that drew the wall (Data note 16.1).
 
 **The bowl.** The wall has a lower edge: at a given $p_2$ there is a cheapest strike. Two ways to find it, and they must
 agree.
@@ -167,16 +170,15 @@ from 91.06 J and the leaf's middle columns 0.0008 rad from $\theta_2 = 0$, both 
 $10^{-4}$ rad (Fact, same note). A parting time depends on its starting state at that scale (chapter 5), so a factor of
 1.23 is what two neighbouring samples give (Inference).
 
-## 16.5 The mirror in time ★
+## 16.5 Time reversal ★
 
 **The claim.** Run a film of the pendulum backwards *and* look at it in a mirror held across the pin, so that every angle
 changes sign. What you see is again a possible motion of the pendulum. In symbols: if $(\boldsymbol\theta(t), \mathbf
 p(t))$ solves Hamilton's equations, so does
 
-$$ \boldsymbol\vartheta(t) = -\boldsymbol\theta(-t),\qquad \boldsymbol\pi(t) = \mathbf p(-t). \tag{16.8} $$
+$$ \boldsymbol\theta_R(t) = -\boldsymbol\theta(-t),\qquad \mathbf p_R(t) = \mathbf p(-t). \tag{16.8} $$
 
-(Here $\boldsymbol\vartheta$ and $\boldsymbol\pi$ are only names for the new motion; $\boldsymbol\pi$ is not the number
-$\pi$.)
+(The label $R$ marks the reversed motion.)
 
 **Why, one step at a time.** Everything follows from one property of (16.1): the energy depends on the angles only through
 $\cos\theta_1$, $\cos\theta_2$ and $\cos\Delta$, and cosine is even. So
@@ -189,15 +191,15 @@ Differentiate (16.9). The derivative in $\mathbf p$ is unchanged, and the deriva
 $$ \frac{\partial H}{\partial\mathbf p}(-\boldsymbol\theta, \mathbf p) = \frac{\partial H}{\partial\mathbf p}(\boldsymbol\theta, \mathbf p),\qquad
    \frac{\partial H}{\partial\boldsymbol\theta}(-\boldsymbol\theta, \mathbf p) = -\frac{\partial H}{\partial\boldsymbol\theta}(\boldsymbol\theta, \mathbf p). \tag{16.10} $$
 
-Now check the two equations of (1.14) for (16.8). Write $s = -t$ for the reversed time.
+Now check the two equations of (1.14) for (16.8). Write $t' = -t$ for the reversed time.
 
-*Angles.* $\dfrac{d\boldsymbol\vartheta}{dt} = -\dfrac{d}{dt}\boldsymbol\theta(-t) = +\dot{\boldsymbol\theta}(s)
-= \dfrac{\partial H}{\partial\mathbf p}(\boldsymbol\theta(s), \mathbf p(s))
-= \dfrac{\partial H}{\partial\mathbf p}(\boldsymbol\vartheta(t), \boldsymbol\pi(t))$, by the first half of (16.10). ✓
+*Angles.* $\dfrac{d\boldsymbol\theta_R}{dt} = -\dfrac{d}{dt}\boldsymbol\theta(-t) = +\dot{\boldsymbol\theta}(t')
+= \dfrac{\partial H}{\partial\mathbf p}(\boldsymbol\theta(t'), \mathbf p(t'))
+= \dfrac{\partial H}{\partial\mathbf p}(\boldsymbol\theta_R(t), \mathbf p_R(t))$, by the first half of (16.10). ✓
 
-*Momenta.* $\dfrac{d\boldsymbol\pi}{dt} = \dfrac{d}{dt}\mathbf p(-t) = -\dot{\mathbf p}(s)
-= +\dfrac{\partial H}{\partial\boldsymbol\theta}(\boldsymbol\theta(s), \mathbf p(s))
-= -\dfrac{\partial H}{\partial\boldsymbol\theta}(\boldsymbol\vartheta(t), \boldsymbol\pi(t))$, by the second half. ✓
+*Momenta.* $\dfrac{d\mathbf p_R}{dt} = \dfrac{d}{dt}\mathbf p(-t) = -\dot{\mathbf p}(t')
+= +\dfrac{\partial H}{\partial\boldsymbol\theta}(\boldsymbol\theta(t'), \mathbf p(t'))
+= -\dfrac{\partial H}{\partial\boldsymbol\theta}(\boldsymbol\theta_R(t), \mathbf p_R(t))$, by the second half. ✓
 
 Two signs cancel in each line: one from running time backwards, one from the mirror. Note what the first line says: the
 angular speeds $\dot\theta_i$ keep their sign under $R$, because both the angle and the time flip. (The page's sentence on
@@ -219,8 +221,8 @@ down and lower up, upper up and lower down, both up. This is (1.20) {1:reversal}
 "exactly $\theta_1 = \theta_2 = 0$, the strikes"; that forgets that $-\pi$ and $\pi$ are the same angle. **The strikes are
 one of the four fixed planes.**
 
-**A motion through a fixed plane is its own mirror image.** Let a motion pass a state $x_0 \in \mathrm{Fix}(R)$ at
-$t = 0$. Build the reversed motion (16.8) from it. At $t = 0$ it starts at $R x_0 = x_0$, the same state. Hamilton's
+**A motion through a fixed plane is its own reversal.** Let a motion pass a state $\mathbf z_0 \in \mathrm{Fix}(R)$ at
+$t = 0$. Build the reversed motion (16.8) from it. At $t = 0$ it starts at $R \mathbf z_0 = \mathbf z_0$, the same state. Hamilton's
 equations have one solution per starting state, so the two motions are the same:
 
 $$ \boldsymbol\theta(-t) = -\boldsymbol\theta(t),\qquad \mathbf p(-t) = \mathbf p(t). $$
@@ -228,18 +230,18 @@ $$ \boldsymbol\theta(-t) = -\boldsymbol\theta(t),\qquad \mathbf p(-t) = \mathbf 
 In words: what a struck pendulum does after the strike is what it did before, played backwards in the mirror. Every strike
 motion is symmetric. (Devaney calls such orbits *symmetric*; Sources, Devaney 1976 §1.)
 
-**Two fixed planes make a period.** Let the same motion meet a fixed plane again at a time $\tau > 0$. The argument above,
-run about $\tau$ instead of 0, gives $x(\tau + u) = R\,x(\tau - u)$ for every $u$; about 0 it gave
-$x(-v) = R\,x(v)$ for every $v$. Write $\tau - u = -(u - \tau)$ and use the second relation with $v = u - \tau$, then
+**Two fixed planes make a period.** Let the same motion meet a fixed plane again at a time $t_h > 0$. The argument above,
+run about $t_h$ instead of 0, gives $\mathbf z(t_h + t') = R\,\mathbf z(t_h - t')$ for every $t'$; about 0 it gave
+$\mathbf z(-t'') = R\,\mathbf z(t'')$ for every $t''$. Write $t_h - t' = -(t' - t_h)$ and use the second relation with $t'' = t' - t_h$, then
 $R^2 = 1$:
 
-$$ x(\tau + u) = R\,x\big(-(u - \tau)\big) = R\,R\,x(u - \tau) = x(u - \tau). $$
- Name $w = u - \tau$: $x(w + 2\tau) = x(w)$ for all $w$. The
-motion is periodic with period $2\tau$. So a struck pendulum that later passes again through a pose with both rods vertical
+$$ \mathbf z(t_h + t') = R\,\mathbf z\big(-(t' - t_h)\big) = R\,R\,\mathbf z(t' - t_h) = \mathbf z(t' - t_h). $$
+With $t'' = t' - t_h$: $\mathbf z(t'' + 2t_h) = \mathbf z(t'')$ for all $t''$. The
+motion is periodic with period $2t_h$. So a struck pendulum that later passes again through a pose with both rods vertical
 repeats itself for ever. Conversely, a symmetric periodic motion meets the fixed set exactly twice in each period (Sources:
 Devaney 1976, after Proposition 4.3). These are the simplest calm motions, and they are tied to the fixed planes.
 
-## 16.6 The mirror on the leaf ★
+## 16.6 The reversal on the leaf ★
 
 **$R$ maps the leaf to itself.** $R$ keeps $\theta_1 = 0$ (since $-0 = 0$). It keeps the sign of $\dot\theta_1$ (first
 line of the check in 16.5). And it keeps $E$, by (16.9). So $R$ maps the leaf of energy $E$, on the chosen branch, to
@@ -251,24 +253,24 @@ a reflection in the line $\theta_2 = 0$, which is also a reflection in the line 
 The leaf has **two mirror lines**: the middle line, lower rod hanging, which is the wall's row; and the side edge
 $\theta_2 = \pm\pi$, lower rod straight up. They are where the leaf meets the fixed planes (16.11) with $\theta_1 = 0$.
 
-**$R$ turns the strobe map into its inverse.** Let $x$ be a flash and $\mathcal P x$ the next flash, a time $\tau$ later.
-Reverse the piece of motion from $x$ to $\mathcal P x$: by 16.5 it is a motion that starts at $R\mathcal P x$ and reaches
-$R x$ after the same time $\tau$, with no flash in between (a flash in between would be the mirror of a flash between $x$
-and $\mathcal P x$, and there is none). So the next flash after $R\mathcal P x$ is $R x$:
+**$R$ turns the strobe map into its inverse.** Let $\mathbf z$ be a flash and $\mathcal P \mathbf z$ the next flash, a time $t_r$ later.
+Reverse the piece of motion from $\mathbf z$ to $\mathcal P \mathbf z$: by 16.5 it is a motion that starts at $R\mathcal P \mathbf z$ and reaches
+$R \mathbf z$ after the same time $t_r$, with no flash in between (a flash in between would be the reversal of a flash between $\mathbf z$
+and $\mathcal P \mathbf z$, and there is none). So the next flash after $R\mathcal P \mathbf z$ is $R \mathbf z$:
 
-$$ \mathcal P(R\,\mathcal P\,x) = R\,x\quad\Longrightarrow\quad R\,\mathcal P\,R = \mathcal P^{-1}. \tag{16.12} % anchor 16:islands-on-mirror $$
+$$ \mathcal P(R\,\mathcal P\,\mathbf z) = R\,\mathbf z\quad\Longrightarrow\quad R\,\mathcal P\,R = \mathcal P^{-1}. \tag{16.12} % anchor 16:islands-on-mirror $$
 
 (Second step: apply $R$ on the left of $\mathcal P R \mathcal P = R$ and use $R^2 = 1$: $R\mathcal P R\mathcal P = 1$, so
-$R\mathcal P R$ undoes $\mathcal P$.) A map with (16.12) is called **reversible**. Equivalently, $U = R\mathcal P$ satisfies
-$U^2 = R\mathcal P R\mathcal P = 1$, so $\mathcal P = R\,U$ is a product of two reflections, the form Devaney's §4 starts
+$R\mathcal P R$ undoes $\mathcal P$.) A map with (16.12) is called **reversible**. Equivalently, $R\mathcal P$ satisfies
+$(R\mathcal P)^2 = R\mathcal P R\mathcal P = 1$, so $\mathcal P = R\,(R\mathcal P)$ is a product of two reflections, the form Devaney's §4 starts
 from.
 
-*Consequence for the pictures.* If a curve of dots is invariant under $\mathcal P$, its mirror image is invariant under
-$\mathcal P^{-1}$, hence under $\mathcal P$ as well. So the mirror image of an island is an island; the mirror image of the
-sea is sea; and a strobe point and its mirror image have twins that part, or do not, together. The stored leaf gives the
-same verdict at mirrored points on **99.81 %** of its 8 062 820 states (Fact: Data note 16.2). The rest is the twin: the
-twin of a state sits $10^{-4}$ rad further round in $\theta_1$, and the mirror image of that twin is not the twin of the
-mirror image (Inference, same reason as the next paragraph).
+*Consequence for the pictures.* If a curve of dots is invariant under $\mathcal P$, its reflection by $R$ is invariant under
+$\mathcal P^{-1}$, hence under $\mathcal P$ as well. So the reflection of an island is an island; the reflection of the
+sea is sea; and a strobe point and its reflection have twins that part, or do not, together. The stored leaf gives the
+same verdict at reflected points on **99.81 %** of its 8 062 820 states (Fact: Data note 16.2). The rest is the twin: the
+twin of a state sits $10^{-4}$ rad further round in $\theta_1$, and the reflection of that twin is not the twin of the
+reflection (Inference, same reason as the next paragraph).
 
 **The other symmetry.** The mirror (1.19) maps the sheet of strikes onto itself through its centre,
 $(p_1, p_2) \to (-p_1, -p_2)$. The stored window map gives the same verdict at the two points on 99.95 % of the strikes,
@@ -282,14 +284,14 @@ used, by a burst rather than by its verdict (chapter 5).
 strikes, only 40.4 % do. Step off the line and the share climbs: 51 % at 0.01 rad, 73 % at 0.02, 76 % at 0.05, 80 % at
 0.1, 84 % at 0.2 and 96 % at 0.5 rad (Fact: Data note 16.2). The wall is a far calmer place than a typical line of the leaf.
 
-**Why the islands sit on the mirror.** Take one calm island, a connected region of the leaf whose twins do not part. By
-16.6 its mirror image is also an island. Two cases:
+**Why the islands sit on the mirror lines.** Take one calm island, a connected region of the leaf whose twins do not part. By
+16.6 its reflection is also an island. Two cases:
 
-1. The island is its own mirror image. Pick a point $x$ in it on one side of the mirror lines; its image $Rx$ is in the
+1. The island is its own reflection. Pick a point $\mathbf z$ in it on one side of the mirror lines; its image $R\mathbf z$ is in the
    island too, on the other side. The two sides of the leaf (the strips $0 < \theta_2 < \pi$ and $-\pi < \theta_2 < 0$)
-   are separated by the two mirror lines, so any path inside the island from $x$ to $Rx$ must cross one of them. The
+   are separated by the two mirror lines, so any path inside the island from $\mathbf z$ to $R\mathbf z$ must cross one of them. The
    island straddles a mirror line. (Fact: this step is plain topology.)
-2. It is not; then it has a twin island on the other side, and the two form a mirror pair.
+2. It is not; then it has a twin island on the other side, and the two form a reflected pair.
 
 Which case is common? An island surrounds a periodic motion that is stable. Symmetric periodic motions of a reversible
 system are not rare accidents: they come in one-parameter families, and they meet the fixed set (Devaney 1976, sections 4
@@ -316,7 +318,7 @@ supported by the shares above).
 - *(16.6) and (16.7) agree* because $\partial K/\partial p_1 = \dot\theta_1$ (Hamilton). ✓
 - *Reversal:* $R$ applied twice is the identity; $R$ keeps $H$; (16.10) gives both of Hamilton's equations. Checked
   symbolically for the full equations (P5-check.py, item "reversal").
-- *Stored data:* mirror verdict 99.81 % on the leaf, 99.95 % on the sheet; wall against leaf 98.0–98.2 %.
+- *Stored data:* same verdict at reflected points 99.81 % on the leaf (reversal), at mirrored points 99.95 % on the sheet (mirror (1.19)); wall against leaf 98.0–98.2 %.
 
 ## 16.9 Worked example
 
@@ -355,22 +357,22 @@ rad/s, negative: it is on the stored leaf's branch, on its middle line at $p_2 =
    motion? *Answer:* it is periodic with period 3.4 s (16.5, two fixed planes).
 4. On the leaf at 91.06 J, how far can $|p_2|$ go at $\theta_2 = \pi$? *Answer:* $E_k = 91.06 - 2\cdot4.9 = 81.26$ J,
    $|p_2| \le \sqrt{\tfrac23\cdot81.26} = 7.36$ kg m²/s.
-5. Show that $U = R\mathcal P$ is an involution, $U^2 = 1$, using (16.12). If a strobe point lies on a mirror line of $R$
-   and $\mathcal P$ maps it onto that line again, what is its period? *Answer:* $U^2 = R\mathcal P R\mathcal P =
-   \mathcal P^{-1}\mathcal P = 1$. A point $x$ with $Rx = x$ and $R\mathcal P x = \mathcal P x$: the first step of
-   (16.12), $\mathcal P(R\mathcal P x) = Rx$, becomes $\mathcal P(\mathcal P x) = x$. Period 2 (or 1).
+5. Show that $R\mathcal P$ is an involution, $(R\mathcal P)^2 = 1$, using (16.12). If a strobe point lies on a mirror line of $R$
+   and $\mathcal P$ maps it onto that line again, what is its period? *Answer:* $(R\mathcal P)^2 = R\mathcal P R\mathcal P =
+   \mathcal P^{-1}\mathcal P = 1$. A point $\mathbf z$ with $R\mathbf z = \mathbf z$ and $R\mathcal P \mathbf z = \mathcal P \mathbf z$: the first step of
+   (16.12), $\mathcal P(R\mathcal P \mathbf z) = R\mathbf z$, becomes $\mathcal P(\mathcal P \mathbf z) = \mathbf z$. Period 2 (or 1).
 
 ## Data and checks
 
 **16.1 The wall.** Drawn by `tools/fig13/wall_data.py` (lines 1–9 state the renaming (p₁, p₂) → (p₂, E, side) and the
 roots p₁ = 1.5 p₂ ∓ (7/12)√((24/7)E − (36/7)p₂²); lines 30–42 build the wall from the energy rings of run r1, every second
-ring, 0.2 J per row, the branch ω₁ < 0, watched 958 s). Colours in that script come from `watch_scale.py`, the earlier
+ring, 0.2 J per row, the branch θ̇₁ < 0 (the code's `w1 < 0`), watched 958 s). Colours in that script come from `watch_scale.py`, the earlier
 scale (chapter 15, Data note 15.5).
 
 **16.2 The leaf.** Run s1 of `tools/fig13/kaggle_fractal_deep.py` (lines 41–43): the strobe θ₁ = 0 at E = 91.060 266 7 J
 (height energy zero hanging; `sheet_grid`, lines 484–494, computes p₁ from E − U₂(1 − cos θ₂) exactly as (16.3)–(16.4)),
-branch −1 (ω₁ < 0), 3840 × 2160 grid of which 8 062 820 states are reachable, watched 1000 units of √(l/g) = 319.4 s, step
-2h = 1/1200 s (appendix A {A:steps}). Shares on and near the middle line and the mirror check 99.81 %:
+branch −1 (θ̇₁ < 0), 3840 × 2160 grid of which 8 062 820 states are reachable, watched 1000 t₀ = 319.4 s, step
+1/1200 s (appendix A {A:steps}). Shares on and near the middle line and the mirror check 99.81 %:
 `notes/fig13/collection/films/state.md` lines 23–25. Array `sheet_E91_4k_t.npy` (R2, run s1).
 
 **16.3 Wall against leaf.** `wall_data.py` lines 44–53 (key `leaf_vs_wall`): three rings nearest 91.06 J, verdict at

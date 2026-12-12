@@ -22,8 +22,8 @@ chapter where the result it limits lives. Nothing here is a plan of new work; it
 | Limit | What it changes | Where |
 |---|---|---|
 | **No friction** at the pins and no air drag. | Energy is kept exactly ($E$ fixed after the strike), which every map relies on. A real pendulum loses energy, so a calm motion stays calm but a long watch drifts down in energy; the long-watch results (chapters 15 to 20) describe the ideal pendulum only. | 1 |
-| **The strike is instantaneous.** | A strike changes the momenta and not the angles (2:sheet). A real blow of duration $t_b$ also moves the rods a little during the blow. | 2 |
-| **Equal uniform rods** in most maps. | The streak angle 60° and the trunks at 60°, 120°, 240°, 300° come from $I_f/I_s = 1/4$ (9:chis), true for equal rods only. Other rods move them (chapter 10). | 9, 10, 18 |
+| **The strike is instantaneous.** | A strike changes the momenta and not the angles {2:sheet}. A real blow of duration $t_b$ also moves the rods a little during the blow. | 2 |
+| **Equal uniform rods** in most maps. | The streak angle 60° and the trunks at 60°, 120°, 240°, 300° come from $I_f/I_s = 1/4$ {9:chis}, true for equal rods only. Other rods move them (chapter 10). | 9, 10, 18 |
 
 ## 21.3 The measurements
 
@@ -31,23 +31,23 @@ chapter where the result it limits lives. Nothing here is a plan of new work; it
 |---|---|---|
 | **The sheet is one slice** of the four-dimensional state space: the pendulums that start hanging still. | A pendulum released from a raised position is not on it. Every map of strikes describes this slice only. | 2 |
 | **The verdict depends on the twin and the threshold.** The twin starts $d_0 = 10^{-4}$ away; parting means $d \ge 0.1$; the early glow of chapter 6 used a watch of 6.67 s and $v > 0.5$. | It is a finite-time measure, not a Lyapunov exponent. For a chaotic strike a different twin or threshold shifts $t^*$ by a little (worked example below), not the verdict; for an orderly strike near a chaotic layer it can change the verdict (the 0.29° drift band of chapter 18). | 5, 6, 18 |
-| **Finite watches.** 958 s for the rings and the window map; 3900 s for the disc map; 31.9 s for the ratio sweeps. | Every "not parted" means "not parted by $t_w$". The disc map's share, 16.93 %, is still rising at 3900 s, so it is a lower bound (20:disc). | 15, 18, 20 |
-| **The ratio sweeps watched 31.9 s only** (48 shapes each, mass ratio and length ratio). | Their colours stop early on the scale (15:scale): parted 9.7 % at a length ratio of 0.25 and 23.2 % at 1.56. They are not comparable with the 958 s maps. | 10 |
-| **The section is one cut**, at $\theta_1 = 0$ (4:strobe). | A motion whose upper rod seldom passes straight down fills it slowly. | 4 |
+| **Finite watches.** 958 s for the rings and the window map; 3900 s for the disc map; 31.9 s for the ratio sweeps. | Every "not parted" means "not parted by $t_w$". The disc map's share, 16.93 %, is still rising at 3900 s, so it is a lower bound {20:disc}. | 15, 18, 20 |
+| **The ratio sweeps watched 31.9 s only** (48 shapes each, mass ratio and length ratio). | Their colours stop early on the scale {15:scale}: parted 9.7 % at a length ratio of 0.25 and 23.2 % at 1.56. They are not comparable with the 958 s maps. | 10 |
+| **The section is one cut**, at $\theta_1 = 0$ {4:strobe}. | A motion whose upper rod seldom passes straight down fills it slowly. | 4 |
 | **The leaves are two energies**: the book adds one leaf at 91.06 J, and a leaf at 40 J for the islands. | Statements about tori and islands are about those two energies. | 4, 17 |
 | **The fractal dimension is one window.** $D \approx 1.55 \pm 0.05$ over 2.5 decades, at the right edge of the calm island. | Other windows and other borders are not measured. The window map's border gave no dimension at all (its local slope bends). | 19 |
-| **The width law ends at 19 200 J.** | (18:width) is measured from 600 to 19 200 J; beyond that it is an extrapolation. | 18 |
+| **The width law ends at 19 200 J.** | {18:width} is measured from 600 to 19 200 J; beyond that it is an extrapolation. | 18 |
 | **The old long watches lost energy.** With the step of 1/1200 s the energy drifted up to 2.5 % by 2000 s. | Late partings at high energy in the older pictures are not reliable; 831 of them vanish in the corrected watch. Early partings stand (96.6 % within 1 s). | 20 |
 
 **Worked example: how much the threshold matters.** For a chaotic strike the twins' gap grows exponentially at the
-Lyapunov rate $\sigma$ (5:lyapunov), $d(t) \approx d_0 e^{\sigma t}$. Parting at $d = 0.1$ then gives
+Lyapunov rate $\sigma$ {5:lyapunov}, $d(t) \approx d_0 e^{\sigma t}$. Parting at $d = 0.1$ then gives
 
 $$ t^* \approx \frac{1}{\sigma}\ln\frac{0.1}{d_0} . $$
 
 Replace the threshold 0.1 by $a \times 0.1$, or the twin $d_0$ by $d_0/a$: in both cases $t^*$ grows by $\ln a/\sigma$. For
 $\sigma = 1.2$ per second (page problem 1), $t^* = \ln(1000)/1.2 = 5.76$ s; doubling the threshold adds $\ln 2/1.2 = 0.58$ s,
 a twin ten times closer adds $\ln 10/1.2 = 1.92$ s (check `21.shift`). The verdict at 958 s is untouched. For an orderly strike
-the gap grows only linearly, $d \approx d_0 + c\,t$ (4:twist), so $t^* \approx (0.1 - d_0)/c$ and doubling the threshold
+the gap grows only linearly, $d \approx d_0 + c\,t$ {4:twist}, so $t^* \approx (0.1 - d_0)/c$ and doubling the threshold
 nearly doubles $t^*$ (check `21.lin`): there the threshold and the watch length decide the verdict. This is why the orderly
 band beside a trunk "parts" in a long watch (chapter 18). (Inference, from the two growth laws.)
 
@@ -100,7 +100,7 @@ asked, at once, held over each 1.1 ms; the controller knows the state exactly. A
 1. The cause of the exponent $-0.866$ (chapter 18): the logarithmic correction (18.5) is consistent with the data only if
    $c \approx 20$, and $c$ is not known from theory.
 2. Which of Soskin and co-workers' two classes of shaken systems the double pendulum belongs to (chapter 18).
-3. That the ratio of the shake's frequency to the elbow's does not change with $E$ (chapter 18, from 11:scaling): an
+3. That the ratio of the shake's frequency to the elbow's does not change with $E$ (chapter 18, from {11:scaling}): an
    Inference from the scaling of the motion with gravity off.
 4. The extent of the calm island beyond the coarse window (chapter 19): not mapped.
 5. That the 831 vanished partings were made by the old watch's lost energy (chapter 20): an Inference.

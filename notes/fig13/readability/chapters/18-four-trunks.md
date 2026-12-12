@@ -8,7 +8,8 @@ Provides anchors: 18:tree (18.1), 18:width (18.4)
 Notation added: none (χ_w(E) is used as the page measures it; see Open)
 Open: (1) notation.md calls χ_w(E) a half-width; the page's measured width is the full chaotic width of the 60° layer plus
       that of the 120° layer (Fact: tree-edges data, see note 18.4). This draft defines χ_w as the page measures it. The
-      exponent of (18.4) does not depend on the choice. (2) The frequency argument of §18.4 cites {11:scaling}, which is not
+      exponent of (18.4) does not depend on the choice. Resolved in the seam repair (12 Dec): notation.md now calls χ_w
+      the full width. (2) The frequency argument of §18.4 cites {11:scaling}, which is not
       in part 6's "may assume" list; it is cited by anchor only.
 ```
 
@@ -27,7 +28,7 @@ only on four thin layers, it never disappears, and it thins a little more slowly
 
 ## 18.2 Rings of strikes
 
-On the spin and fold axes the energy of a strike is a sum of two squares (8:XY):
+On the spin and fold axes the energy of a strike is a sum of two squares {8:XY}:
 
 $$ E = X^2 + Y^2 , $$
 
@@ -73,8 +74,8 @@ of chapter 9: $\varepsilon = 0.065$ at 600 J, $0.002$ at 19 200 J (check `18.eps
 $L = p_1 + p_2$ is kept as well as the energy, and with two kept quantities for two angles the motion is orderly
 (chapter 9). In it the elbow does one of two things: it swings back and forth, or it **folds through**, the lower rod
 passing the upper one again and again. Between the two lies the **separatrix**, the motion that just reaches the folded
-position with no bend speed left (9:separatrix). Chapter 9 showed that a strike folds through when its energy exceeds
-$(I_s/I_f)\,X^2$, the spin energy multiplied by the ratio of the straight to the folded inertia (9:fold), and so that the
+position with no bend speed left {9:separatrix}. Chapter 9 showed that a strike folds through when its energy exceeds
+$(I_s/I_f)\,X^2$, the spin energy multiplied by the ratio of the straight to the folded inertia {9:fold}, and so that the
 separatrix lies where
 
 $$ \cos^2\chi_s = \frac{I_f}{I_s} = \frac{2/3}{8/3} = \frac14 \tag{9:chis} $$
@@ -100,7 +101,7 @@ prediction to test.
   300.2°. Four trunks, at the four directions.
 - *They are the eye's streaks.* The two streaks of the eye (chapter 6), the lines where the elbow just reaches the fold
   (chapter 9), are the same separatrix seen on the sheet of strikes. The tree is the eye followed upwards in energy, ring by
-  ring. (Inference: the same condition (9:chis) fixes both.)
+  ring. (Inference: the same condition {9:chis} fixes both.)
 - *The edge of a trunk is soft.* Across the outer edge of the 60° trunk, between 100 and 150 J and from 64.5° to 67.5°,
   540 × 960 strikes were watched. Every strike parts up to about 65.3°. Then the parted share falls, from 95 % at 65.4°
   through 46 % at 66.0° to 5 % at 66.6°: an edge about one degree wide. Watching ten times longer, 958 s instead of 95.8 s,
@@ -117,7 +118,7 @@ measures it, $\chi_w$ is the width of the 60° layer plus the width of the 120°
 strikes in a narrow window across the trunk times the window's spacing (Fact, note 18.4). At 600 J it is
 $2.333° + 2.042° = 4.375°$ (check `18.width`).
 
-"Chaotic" here is not the parting test of the rest of Part V. Each strike's largest Lyapunov exponent $\sigma$ (5:lyapunov)
+"Chaotic" here is not the parting test of the rest of Part V. Each strike's largest Lyapunov exponent $\sigma$ {5:lyapunov}
 was estimated, 9 216 strikes in narrow windows across the trunks at 60° and 120°, from 600 to 19 200 J, every one watched to
 the end of its run. The chaotic and the orderly strikes differ in $\sigma$ by a factor of about a thousand, with an empty
 gap between the two groups (Fact, note 18.4). So whether a strike is chaotic is not a matter of where a threshold is put,
@@ -152,9 +153,9 @@ in his relative energy units ["slowly pulsating separatrix", same section, the p
 
 *Step 3: the ratio of frequencies does not change with $E$.* "At a fixed ratio of frequencies" matters, because the
 layer's width also depends on how fast the shake is compared with the motion it shakes. Here it does not change. With
-gravity off, a strike $c$ times harder gives the same motion run $c$ times faster (11:scaling); so the elbow's own rhythm
+gravity off, a strike $c$ times harder gives the same motion run $c$ times faster {11:scaling}; so the elbow's own rhythm
 grows like $\sqrt E$. Gravity's push repeats once per turn of the pendulum, and the turning rate grows like $\sqrt E$ as well.
-Their ratio is the same at every energy (Inference from 11:scaling). Only the size of the shake, $\varepsilon \propto 1/E$,
+Their ratio is the same at every energy (Inference from {11:scaling}). Only the size of the shake, $\varepsilon \propto 1/E$,
 changes.
 
 *Result.* At first order the layer's width in margin is proportional to $\varepsilon$, so by (18.2) its width in angle is
@@ -196,7 +197,7 @@ yet tested").
 **What follows for whole rings** (Fact, note 18.4). The chaotic share of a ring is 2.43 % at 600 J, 0.37 % at 4800 J and
 0.12 % at 19 200 J. There is no floor. An earlier fit of the ring counts with a constant floor of 3.6 % is rejected: a band
 about 0.29° wide of orderly strikes right beside a trunk's edge *parts* in the twin test without being chaotic. Their twins
-drift apart slowly and steadily, as twins on neighbouring tori do (4:twist), and over a long watch even that slow drift
+drift apart slowly and steadily, as twins on neighbouring tori do {4:twist}, and over a long watch even that slow drift
 reaches 0.1. These strikes inflated the high-energy counts of the parting test. The trunks never end; they thin.
 
 **Figure 18.1** (page Figure 50.1). The width $\chi_w$ of the chaotic layer against the strike energy $E$. Across: $E$ in
@@ -206,7 +207,7 @@ first-order law (18.3). On logarithmic axes a power law is a straight line whose
 visibly shallower than the dashed one.
 
 > **Key result.** On a ring of strikes of energy $E$ (18.1), chaos above a few hundred joules lives only on four thin
-> trunks at $\chi = 60°, 120°, 240°, 300°$, the separatrix directions $\cos^2\chi = I_f/I_s$ (9:chis). Their width falls
+> trunks at $\chi = 60°, 120°, 240°, 300°$, the separatrix directions $\cos^2\chi = I_f/I_s$ {9:chis}. Their width falls
 > as $E^{-0.866 \pm 0.021}$ (18.4), more slowly than the first-order $1/E$ (18.3), which is excluded by 6.4 standard
 > errors; a logarithmic factor (18.5) is a candidate cause, untested. The trunks never end.
 

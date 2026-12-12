@@ -7,7 +7,8 @@ Fixes: the step contradiction between sec. 41 ("h = 0.05/120 = 0.417 ms (or 2h)"
        map, 1/1200 s"), settled from the code (A.3); (92)'s growth in proportion to t marked as an assumption (A.2);
        run names and file paths moved out of the chapters into this appendix and the Data notes
 Provides anchors: A:steps (Table A.1), A:checks (A.6)
-Notation added: none. (The RK4 stages are written k₁ … k₄ inside A.2 only, as the source writes them; they clash with no
+Notation added: none. Seam repair (12 Dec): the RK4 stages are now ż⁽¹⁾ … ż⁽⁴⁾, the state z, the step Δt (notation.md), not
+                k₁ … k₄, x, h; the code's `h` is named only as code. (Old note: the RK4 stages were written k₁ … k₄ as the source writes them; they clash with no
                 symbol used near them, but the assembly may prefer "the four slopes" in words.)
 Open: the window map, on which chapter 15's shares are counted, ran at 2h = 1/1200 s although the kernel's own comment says
       "measurements use h" (A.4). The effect on the shares is argued, not measured.
@@ -27,29 +28,30 @@ table), why the arithmetic must carry 16 digits and not 7, and how each result w
 
 ## A.2 The walking rule: fourth-order Runge–Kutta
 
-The state is $x = (\theta_1, \theta_2, p_1, p_2)$ and Hamilton's equations (1.15) say $\dot x = f(x)$. Over one step of
-length $h$ the classical fourth-order Runge–Kutta method (RK4) looks at the slope four times and averages:
+The state is $\mathbf z = (\theta_1, \theta_2, p_1, p_2)$ and Hamilton's equations (1.15) give its velocity as a function of
+the state, $\dot{\mathbf z} = \dot{\mathbf z}(\mathbf z)$, the velocity field of chapter 4. Over one step of
+length $\Delta t$ the classical fourth-order Runge–Kutta method (RK4) looks at the slope four times and averages:
 
 $$ \begin{aligned}
-k_1 &= f(x_n), & k_2 &= f\big(x_n + \tfrac h2 k_1\big),\\
-k_3 &= f\big(x_n + \tfrac h2 k_2\big), & k_4 &= f\big(x_n + h\,k_3\big),
+\dot{\mathbf z}^{(1)} &= \dot{\mathbf z}(\mathbf z_n), & \dot{\mathbf z}^{(2)} &= \dot{\mathbf z}\big(\mathbf z_n + \tfrac{\Delta t}2 \dot{\mathbf z}^{(1)}\big),\\
+\dot{\mathbf z}^{(3)} &= \dot{\mathbf z}\big(\mathbf z_n + \tfrac{\Delta t}2 \dot{\mathbf z}^{(2)}\big), & \dot{\mathbf z}^{(4)} &= \dot{\mathbf z}\big(\mathbf z_n + \Delta t\,\dot{\mathbf z}^{(3)}\big),
 \end{aligned}\qquad
-x_{n+1} = x_n + \frac h6\big(k_1 + 2k_2 + 2k_3 + k_4\big). \tag{A.1} $$
+\mathbf z_{n+1} = \mathbf z_n + \frac{\Delta t}6\big(\dot{\mathbf z}^{(1)} + 2\dot{\mathbf z}^{(2)} + 2\dot{\mathbf z}^{(3)} + \dot{\mathbf z}^{(4)}\big). \tag{A.1} $$
 
 In words: the slope at the start; the slope half a step ahead, reached with the first slope; again half a step ahead,
 reached with the second; and the slope a full step ahead, reached with the third. The weights 1, 2, 2, 1 (over 6) are
 Simpson's rule for the integral of the slope over the step (Sources: Wikipedia, "Runge–Kutta methods", section "The
 Runge–Kutta method").
 
-**How wrong is one step.** Expand the exact solution and (A.1) in powers of $h$. The weights are chosen so that the two
-agree in the terms $h, h^2, h^3, h^4$; the first disagreement is in $h^5$. So the error of one step, the *local error*, is
-of size $C\,h^5$, with $C$ set by the higher derivatives of the motion (same source: "the local truncation error is on the
+**How wrong is one step.** Expand the exact solution and (A.1) in powers of $\Delta t$. The weights are chosen so that the two
+agree in the terms $\Delta t, \Delta t^2, \Delta t^3, \Delta t^4$; the first disagreement is in $\Delta t^5$. So the error of one step, the *local error*, is
+proportional to $\Delta t^5$, with a factor set by the higher derivatives of the motion (same source: "the local truncation error is on the
 order of $O(h^5)$, while the total accumulated error is on the order of $O(h^4)$").
 
-**How wrong is a whole watch.** A watch of length $t$ takes $N = t/h$ steps. If the local errors simply added up, the
-total would be $N\cdot Ch^5 = C\,t\,h^4$:
+**How wrong is a whole watch.** A watch of length $t$ takes $t/\Delta t$ steps. If the local errors simply added up, the
+total would be $(t/\Delta t)\cdot\Delta t^5 = t\,\Delta t^4$ times that factor:
 
-$$ \Delta E(t) \propto t\,h^4 . \tag{A.2} $$
+$$ \Delta E(t) \propto t\,\Delta t^4 . \tag{A.2} $$
 
 Two things in this line are assumptions, not results.
 
@@ -58,9 +60,9 @@ Two things in this line are assumptions, not results.
    *state* error is not described by (A.2) at all after a few seconds; only a quantity the motion keeps, the energy, can be
    tracked this way.
 2. *That the energy error grows in proportion to $t$.* This is the simplest guess and is what the page's (92) wrote as
-   $\Delta E(t) \approx c\,t\,h^4$. It was not derived. What was measured (A.4) is the energy error at one step and two
+   $\Delta E(t) \approx c\,t\,h^4$ (its $h$ is the step $\Delta t$, its $c$ a constant; neither letter is kept). It was not derived. What was measured (A.4) is the energy error at one step and two
    watch lengths, and those numbers stand on their own. Chapter 20 {20:error} uses (A.2) only for the factor
-   $2^4 = 16$ gained by halving the step, which needs only the power $h^4$, not the growth in $t$.
+   $2^4 = 16$ gained by halving the step, which needs only the power $\Delta t^4$, not the growth in $t$.
 
 The robust content of (A.2) is the power: halving the step divides the error by 16 and doubles the work.
 
@@ -76,7 +78,7 @@ otherwise. The step of each was read from the code that made it (Fact, file and 
 | Glow map, 921 600 twin pairs | ch. 6 | 1/2400 s = 0.417 ms | 6.67 s (16 000 steps) | `tools/fig13/chaos_map.py` line 24 (`h=0.05 / 30 / 4`) |
 | First parting-time map A1 | 15.4 | 1/2400 s | 31.9 s | `tools/fig13/kaggle_fractal_time.py` line 20 (`h=0.05 / 120`) |
 | Ratio sweeps (mass and length ratio) | ch. 10 | 1/2400 s | 31.9 s | `tools/fig13/kaggle_ratio_study.py` line 32 |
-| **Window map** (8 294 400 strikes) | ch. 15 | **1/1200 s = 0.833 ms** (2h) | 95.8 s, then 958 s | `tools/fig13/kaggle_fractal_deep.py` line 25 (`h=0.05 / 120`), line 39 (`step_mult=2` in the picture settings), lines 92, 96, 104 (the follow-on jobs, `step_mult=2`), line 278 (`h = H0 * sm`) |
+| **Window map** (8 294 400 strikes) | ch. 15 | **1/1200 s = 0.833 ms** (twice the code's `h`) | 95.8 s, then 958 s | `tools/fig13/kaggle_fractal_deep.py` line 25 (`h=0.05 / 120`), line 39 (`step_mult=2` in the picture settings), lines 92, 96, 104 (the follow-on jobs, `step_mult=2`), line 278 (`h = H0 * sm`) |
 | Leaf at 91.06 J | ch. 16 | 1/1200 s | 319 s | same file, line 43 (`step_mult=2`) |
 | Energy rings (the wall, the tree) | ch. 16, 18 | 1/1200 s | 958 s | same file, lines 57–85 and 100 (`step_mult=2`) |
 | Islands, ruler, swing at 40 J | ch. 17 | 1/1200 s | 600 s strobe, 60 s paths | `tools/fig13/kaggle_islands_film_data.py` line 21 (`h = 0.05 / 60`) |
@@ -91,10 +93,10 @@ Table A.1 (anchor A:steps). DOP853 is an adaptive Runge–Kutta method of order 
 estimated error below the given tolerances (rtol relative, atol absolute).
 
 **The contradiction, settled.** Section 41 of the page wrote "the step $h = 0.05/120 = 0.417$ ms (or $2h$)"; section 54
-wrote "the step of every earlier map, 1/1200 s". Both are true of different things. The kernel's base step is
-$h = 0.05/120$ s $= 1/2400$ s, and the glow map, A1 and the GPU checks used it. But every parting-time map after A1,
-the window map, the leaf and the rings, ran with `step_mult = 2`, that is $2h = 1/1200$ s. Section 54 is right about
-those maps; section 41's "(or $2h$)" hid that $2h$ was the rule, not the exception. The story should say: *the
+wrote "the step of every earlier map, 1/1200 s". Both are true of different things. The kernel's base step, called `h` in the code, is
+$0.05/120$ s $= 1/2400$ s, and the glow map, A1 and the GPU checks used it. But every parting-time map after A1,
+the window map, the leaf and the rings, ran with `step_mult = 2`, that is $2 \times 1/2400$ s $= 1/1200$ s. Section 54 is right about
+those maps; section 41's "(or $2h$)" hid that the doubled step was the rule, not the exception. The story should say: *the
 parting-time maps of chapters 15 to 18 were computed with steps of 1/1200 s; the disc map of chapter 20 with 1/2400 s and
 an energy projection* (Inference from the code lines above, which is the only evidence; no run log contradicts it).
 
@@ -108,8 +110,8 @@ twins' mean gap was $2.35\times10^{-2}$ at that step, $9.13\times10^{-4}$ at a q
 sixteenth (Fact: `chaos_map.py` lines 25–26, 8 November 2026). A quarter of the step was taken: the answer had stopped
 changing.
 
-**The parting-time maps at 2h.** On a line of 3 072 strikes through a stripe of A1's zoom, doubling the step from $h$ to
-$2h$ changed the parting time by more than 0.01 s for 0.07 % of the strikes, and $4h$ for 0.62 % (Fact:
+**The parting-time maps at 1/1200 s.** On a line of 3 072 strikes through a stripe of A1's zoom, doubling the step from 1/2400 s to
+1/1200 s changed the parting time by more than 0.01 s for 0.07 % of the strikes, and 1/600 s for 0.62 % (Fact:
 `kaggle_fractal_deep.py` lines 15–16). The kernel's own rule (same place) is "Pictures may use 2h; measurements use h".
 The window map is both a picture and the source of chapter 15's shares. By that one test, a share like 42.13 % could move by
 of order 0.07 % of the strikes near their parting moment, below the precision printed (Inference: the test line was 3 072
@@ -170,7 +172,8 @@ data of chapter 17 carry 37 named checks, all passed.
 **The bench and the controller.** The bench measures $\delta/2\pi$ for the 7-lobe rotating orbit at $(-30.04, 2.52)$
 within $4\times10^{-5}$ of $4/7$ over 64 lobes (page sec. 24). The butterfly integrated in the browser (RK4, step at most
 0.2 ms) agrees with the offline orbit (DOP853) to $3.9\times10^{-7}$ rad over a lap and closes to $4\times10^{-7}$; the
-strike's energy agrees, 390.7777 J in both codes. One RK4 step per 1.108 ms control step let the free orbit drift
+strike's energy agrees in both codes, 390.7777 J counted from $V = -19.6$ J hanging as the codes count it, which is
+$E_B = 410.38$ J on this story's zero {13:strike}. One RK4 step per 1.108 ms control step let the free orbit drift
 $2\times10^{-3}$ a lap, and a count of "30 of 30" made that way was withdrawn; with four sub-steps the drift is
 $4\times10^{-6}$ a lap, and the catch count, repeated with 8 and 16 sub-steps, was 100 of 100 each time (page sec. 36).
 The controller's gains computed in the browser by finite differences agree with those from the variational equations in
@@ -211,8 +214,8 @@ Every array, picture and film is in Cloudflare R2, served under `/r2/`. The inde
 > All of the story's motions are computed by fourth-order Runge–Kutta in 64-bit arithmetic: live at 1/4500 s, on the
 > bench at 1/9000 s; the glow map and the first parting-time map at 1/2400 s; **every parting-time map of chapters 15 to 18
 > at 1/1200 s**; the disc map of chapter 20 at 1/2400 s with an energy projection; the controller at 1.108 ms in four
-> sub-steps; offline searches adaptively (DOP853). One step's error is of size $h^5$, a watch's of size $h^4$; the growth
-> of the energy error in proportion to the watch is an assumption, the power $h^4$ is not. 32-bit arithmetic gets the
+> sub-steps; offline searches adaptively (DOP853). One step's error is of size $\Delta t^5$, a watch's of size $\Delta t^4$; the growth
+> of the energy error in proportion to the watch is an assumption, the power $\Delta t^4$ is not. 32-bit arithmetic gets the
 > verdict wrong on half the strikes. Every stored map was recomputed on a second machine and by a second integrator.
 
 ## Problems
@@ -222,8 +225,8 @@ Every array, picture and film is in Cloudflare R2, served under `/r2/`. The inde
    for twice the work, because the error falls as the fourth power of the step and the work only as the first.
 2. A window map at 1/1200 s takes how many steps to watch 958 s? And the disc map to 3900 s? *Answer:* 1 149 600; at
    1/2400 s, 9 360 000 (page sec. 54 states 9 360 000).
-3. Show that the RK4 weights 1, 2, 2, 1 over 6 integrate $f(t) = t^2$ exactly over $[0, h]$ if $k_2$ and $k_3$ are both
-   taken at $t = h/2$. *Answer:* $\tfrac h6(0 + 2\cdot\tfrac{h^2}{4} + 2\cdot\tfrac{h^2}{4} + h^2) = \tfrac{h^3}{3}$. ✓
+3. Show that the RK4 weights 1, 2, 2, 1 over 6 integrate a slope $t^2$ exactly over $[0, \Delta t]$ if the second and third slopes are both
+   taken at $t = \Delta t/2$. *Answer:* $\tfrac{\Delta t}6(0 + 2\cdot\tfrac{\Delta t^2}{4} + 2\cdot\tfrac{\Delta t^2}{4} + \Delta t^2) = \tfrac{\Delta t^3}{3}$. ✓
 4. A momentum of 20 kg m²/s is stored with 7 significant digits. What is the smallest change it can show, compared with a
    twin offset of $10^{-4}$? *Answer:* about $2\times10^{-6}$, one fiftieth of the offset.
 

@@ -6,9 +6,9 @@ Fixes: audit sec. 15–17 (third tip convention; φ, τ reused), sec. 18 (forwar
        grid" dropped; Poincaré–Birkhoff sourced via {12:pb}); derivation-check 2.6.2 (neutral vs weakly unstable)
 Provides anchors: 13:strike, 13:pinforce
 Notation added: F_pin, the force of the fixed pin on the pendulum (N). It is a force on the pendulum like the blow's F of
-                chapter 1, labelled by where it acts; if the cold read wants F for blows only, rename it (free letter Σ).
-Open: E_B. notation.md and parts.md give E_B = 390.78 J, which is the page's value counted from V = −19.6 J hanging. With
-      V = 0 hanging (notation.md §3) the butterfly's energy is E_B = K = 410.38 J. This draft uses 410.38 J and says so.
+                chapter 1, labelled by where it acts; if the cold read wants F for blows only, rename it with a word (Σ is now chapter 15's share parted).
+Open: none. (E_B: resolved in the seam repair, 12 Dec; notation.md and parts.md now give E_B = K = 410.38 J with V = 0 hanging,
+      as this draft does.)
 ```
 
 # 13 · The butterfly

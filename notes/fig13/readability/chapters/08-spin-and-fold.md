@@ -7,8 +7,8 @@ Fixes: audit sec. 7 (notation a → u, e/w → n_s/n_b, μ → I_b, Λ → ℓ̂
        det +1" for Rot, with its one-line proof); derivation check §2 sec. 7 (15)–(19) (the choice of u that kills the cross
        term, written out); the ★ paragraph of sec. 7 is now the chapter's ★ section 8.4
 Provides anchors: 8:spinfold (8.1)–(8.5), 8:XY (8.6), 8:straighten (8.7)–(8.8), 8:decomp (8.9), 8:strikers (8.10)–(8.11)
-Notation added: W, the 2 × 2 matrix of the change of angles with columns n_s and n_b (local to this chapter; not in
-                notation.md, and W is not taken there; if the assembly prefers, write (n_s n_b) instead)
+Notation added: P, the 2 × 2 matrix of the change of angles with columns n_s and n_b (seam repair 12 Dec: it was W,
+                but W is the controllability Gramian of chapter 14; plain P is free, 𝒫 the return map is a different letter)
 Open: none
 ```
 
@@ -45,9 +45,9 @@ $$ \dot{\boldsymbol\theta} = \mathbf n_s\,\dot\varphi + \mathbf n_b\,\dot\Delta,
 \mathbf n_s = \begin{pmatrix}1\\1\end{pmatrix},\quad \mathbf n_b = \begin{pmatrix}u\\ 1 + u\end{pmatrix}. $$
 
 The pattern $\mathbf n_s$ turns both rods at the same rate: the pendulum turns as one straight stick, a **spin**. The pattern
-$\mathbf n_b$ changes the bend: a **fold**. Collect the two columns into the matrix $W = (\mathbf n_s\ \ \mathbf n_b)$, so that
-$\dot{\boldsymbol\theta} = W\,(\dot\varphi, \dot\Delta)^{\mathsf T}$. Its determinant is
-$\det W = 1\cdot(1 + u) - u\cdot1 = 1$ for every $u$, so the change of angles can always be undone.
+$\mathbf n_b$ changes the bend: a **fold**. Collect the two columns into the matrix $P = (\mathbf n_s\ \ \mathbf n_b)$, so that
+$\dot{\boldsymbol\theta} = P\,(\dot\varphi, \dot\Delta)^{\mathsf T}$. Its determinant is
+$\det P = 1\cdot(1 + u) - u\cdot1 = 1$ for every $u$, so the change of angles can always be undone.
 
 ## 8.3 Choosing $u$: the energies must not mix
 
@@ -102,8 +102,8 @@ $$ I_b = \frac{AB - C^2}{I_s} = \frac{\det M_0}{I_s} = \frac{7/36}{8/3} = \frac{
 T = \tfrac12\,I_s\,\dot\varphi^2 + \tfrac12\,I_b\,\dot\Delta^2 . \tag{8.4} $$
 
 $I_b$ plays the part of the reduced mass of a two-body problem: the inertia of the relative motion once the common motion is
-taken out. A check that needs no expansion: the change of angles has $\det W = 1$, so
-$\det(W^{\mathsf T}M_0W) = \det M_0\,(\det W)^2 = \det M_0$, and $W^{\mathsf T}M_0W = \operatorname{diag}(I_s, I_b)$; hence
+taken out. A check that needs no expansion: the change of angles has $\det P = 1$, so
+$\det(P^{\mathsf T}M_0P) = \det M_0\,(\det P)^2 = \det M_0$, and $P^{\mathsf T}M_0P = \operatorname{diag}(I_s, I_b)$; hence
 $I_sI_b = \det M_0$, which is (8.4).
 
 ## 8.5 The new momenta
@@ -117,7 +117,7 @@ p_\Delta = \sum_i \frac{\partial T}{\partial\dot\theta_i}\frac{\partial\dot\thet
 = \frac{-(B + C)\,p_1 + (A + C)\,p_2}{I_s} = \frac{11\,p_2 - 5\,p_1}{16} . \tag{8.5} $$
 
 The momentum of the spin is $L$, the angular momentum of the whole pendulum about the pin (1.11). In matrix form
-$(p_\varphi, p_\Delta)^{\mathsf T} = W^{\mathsf T}\mathbf p$: momenta change with the transpose of the matrix that changes the
+$(p_\varphi, p_\Delta)^{\mathsf T} = P^{\mathsf T}\mathbf p$: momenta change with the transpose of the matrix that changes the
 angles. By (8.4) also $p_\varphi = I_s\dot\varphi$ and $p_\Delta = I_b\dot\Delta$.
 
 ## 8.6 The energy as a sum of two squares
@@ -142,7 +142,7 @@ $$ \begin{pmatrix}X\\Y\end{pmatrix} = \mathcal T\begin{pmatrix}p_1\\p_2\end{pmat
 $$
 
 (The second row is $\tfrac{4\sqrt{21}}{7}\cdot(-\tfrac{5}{16},\ \tfrac{11}{16})$.) In general
-$\mathcal T = \operatorname{diag}\big(1/\sqrt{2I_s},\ 1/\sqrt{2I_b}\big)\,W^{\mathsf T}$, and (8.6) says
+$\mathcal T = \operatorname{diag}\big(1/\sqrt{2I_s},\ 1/\sqrt{2I_b}\big)\,P^{\mathsf T}$, and (8.6) says
 $\mathcal T^{\mathsf T}\mathcal T = G$: the energy's matrix of chapter 7 (7.3). On the $(X, Y)$ axes the energy is the
 ordinary squared length, so the tilted ellipses of chapter 7 are circles, and lengths and angles on the paper are the
 energy's lengths and angles. The $p_1$ and $p_2$ axes, drawn there, stand at the angle $\eta = 138.6^\circ$ of (7.7).
@@ -150,10 +150,10 @@ energy's lengths and angles. The $p_1$ and $p_2$ axes, drawn there, stand at the
 ## 8.7 The map can be undone
 
 A change of angles can always be undone; here $\theta_1 = \varphi - \tfrac{5}{16}\Delta$ and
-$\theta_2 = \varphi + \tfrac{11}{16}\Delta$, and $\det W = 1$. So the change of momenta $W^{\mathsf T}$ can be undone too, and it
+$\theta_2 = \varphi + \tfrac{11}{16}\Delta$, and $\det P = 1$. So the change of momenta $P^{\mathsf T}$ can be undone too, and it
 keeps areas on the sheet. $\mathcal T$ adds only the two scale factors:
 
-$$ \det\mathcal T = \frac{\det W}{2\sqrt{I_s\,I_b}} = \frac{1}{2\sqrt{AB - C^2}} = \frac{1}{2\sqrt{7/36}} = \frac{3}{\sqrt7} = 1.134,\qquad
+$$ \det\mathcal T = \frac{\det P}{2\sqrt{I_s\,I_b}} = \frac{1}{2\sqrt{AB - C^2}} = \frac{1}{2\sqrt{7/36}} = \frac{3}{\sqrt7} = 1.134,\qquad
 \mathcal T^{-1} = \begin{pmatrix} \tfrac{11\sqrt3}{12} & -\tfrac{\sqrt{21}}{12}\\[3pt] \tfrac{5\sqrt3}{12} & \tfrac{\sqrt{21}}{12}\end{pmatrix}
 = \begin{pmatrix} 1.5877 & -0.3819\\ 0.7217 & 0.3819\end{pmatrix} . \tag{8.8} $$
 
