@@ -1,0 +1,466 @@
+"""Fig. 13: build the page's lecture note from the story's chapters.
+
+Since 12 December 2026 the lecture note of public/simulations/momentum-spirographs.html (<article class="paper">) is the rewritten
+story: the Markdown chapters notes/fig13/readability/chapters/00-…21, A, B, C, in that order, with their words, equations and
+numbering. Chapter text is the source; edit a chapter, then run this script. Nothing outside <article class="paper"> is touched.
+
+    python3 tools/fig13/story_build.py            # rewrite the article in the page
+    python3 tools/fig13/story_build.py --check    # fail if the page's article is not what the chapters give
+
+What it does:
+  * Markdown -> the house lecture-note HTML: a chapter is a section (.psec, a fold card), each "## n.m" a part (h4, a fold one level
+    down); $…$ -> \\( … \\), $$…$$ -> \\[ … \\] for KaTeX; blockquotes -> boxes (.pbox); tables -> .ptab.
+  * Cross-references: an anchor {N:key} (defined in a chapter as "% anchor N:key" beside its \\tag) becomes the equation's number,
+    linked; "(5.3)", "§13.3", "chapter 9", "appendix A", "Figure 20.1", "Table 6.1" become links when the target exists.
+  * The figures, films and the station of the old note are placed where the chapters discuss them (appendix B's register B.6);
+    their SVGs come from tools/fig13/organiser/*.svg and tools/fig13/story/*.svg. Each film has a poster and a plain link.
+  * Every id of the old note is kept, as an empty anchor at the chapter that took the old section over (OLD_IDS), so old links work.
+  * The build fails on an anchor that does not resolve, a duplicate id, or an equation number out of order within a chapter.
+"""
+import html, re, sys, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+PAGE = ROOT / 'public/simulations/momentum-spirographs.html'
+CH_DIR = ROOT / 'notes/fig13/readability/chapters'
+CHAPTERS = ['00-reading-guide', '01-machine', '02-strike-and-sheet', '03-small-swings', '04-phase-space', '05-twins',
+            '06-pupil-and-iris', '07-lean', '08-spin-and-fold', '09-gravity-off', '10-other-rods', '11-tip-drawings',
+            '12-closed-orbits', '13-butterfly', '14-catch', '15-parting-time-map', '16-wall-and-mirror', '17-calm-motions',
+            '18-four-trunks', '19-fractal-border', '20-hour-watch', '21-limits', 'A-computing', 'B-equation-to-screen', 'C-sources']
+PARTS = [  # the table of contents groups the chapters as notes/fig13/readability/parts.md cuts the story
+    ('0', 'Foundations'), ('5', 'Twins and the eye'), ('9', 'Hard strikes, other rods, the tip'),
+    ('12', 'Closed orbits, the butterfly, the catch'), ('15', 'Long watches I'), ('18', 'Long watches II and limits'),
+    ('A', 'Appendices')]
+OLD_COMMIT = 'd453a15'   # main before the story replaced the old note (55 sections); "page sec. N" in the Data notes means that page
+OLD_URL = 'https://github.com/Numa1997/SiteTest/blob/%s/public/simulations/momentum-spirographs.html' % OLD_COMMIT
+R2 = '/r2/data/fig13/fractal-time/'
+
+# old id -> (chapter, part number or None): where the old note's section now lives
+OLD_IDS = {
+    'n-picture': ('0', '0.1'), 'n-model': ('1', None), 'n-sheet': ('2', None), 'n-map': ('5', '5.4'), 'n-eye': ('6', None),
+    'n-x': ('9', None), 'n-straight': ('7', None), 'n-sixty': ('9', '9.6'), 'n-ratios': ('10', None), 'n-cells': ('11', '11.5'),
+    'n-method': ('A', None), 'n-screen': ('B', None), 'n-limits': ('21', None), 'n-src': ('C', None),
+    'part-ii': ('13', None), 'd-plane': ('13', '13.7'), 'd-waves': ('13', '13.7'), 'd-turn': ('13', '13.7'), 'd-needs': ('13', '13.4'),
+    'b-numbers': ('13', '13.2'), 'part-iii': ('12', None), 'h-petal': ('11', '11.3'), 'h-g0': ('11', '11.4'), 'h-g': ('12', None),
+    'h-bfly': ('13', None), 'h-check': ('A', 'A.6'), 'h-src': ('C', None), 'part-iv': ('14', None), 'c-picture': ('14', '14.1'),
+    'c-model': ('14', '14.2'), 'c-target': ('14', '14.3'), 'c-levers': ('14', '14.2'), 'c-pump': ('14', '14.4'), 'c-wait': ('14', '14.5'),
+    'c-catch': ('14', '14.6'), 'c-release': ('14', '14.7'), 'c-flowers': ('14', '14.8'), 'c-program': ('B', 'B.4'),
+    'c-checks': ('A', 'A.6'), 'c-screen': ('B', 'B.4'), 'c-limits': ('21', '21.5'), 'c-src': ('C', None), 'part-v': ('15', None),
+    't-picture': ('5', '5.1'), 't-time': ('5', '5.5'), 't-eye': ('15', '15.3'), 't-film-a': ('15', '15.6'), 't-wall': ('16', None),
+    't-dome': ('17', '17.2'), 't-islands': ('17', '17.3'), 't-ruler': ('17', '17.4'), 't-curve': ('17', '17.5'),
+    't-film-b': ('17', '17.7'), 't-tree': ('18', None), 't-border': ('19', None), 't-know': ('A', 'A.6'), 't-curve-b': ('10', '10.9'),
+    't-eye-long': ('20', None), 't-limits': ('21', None),
+}
+# old figure numbers -> their numbers in the story
+FIG_RENUMBER = {'8.1': '9.1', '42.1': '15.1', '50.1': '18.1', '53.1': '10.1', '53.2': '10.2', '54.1': '20.1', '54.2': '20.3', '54.3': '20.4'}
+
+read = lambda p: (ROOT / p).read_text(encoding='utf8')
+esc = lambda s: html.escape(s, quote=False)
+
+
+def film(src, poster, w, h, label, caption, wide=False, key=None):
+    plain = '<a class="pfig__file" href="%s">%s</a>' % (src, 'Film file (MP4): phyeinusul.com' + src)
+    return ('<figure class="pfig pfig--film"%s>\n<div class="pfig__plate pfig__plate--film"><video%s controls preload="none" playsinline poster="%s" '
+            'src="%s" width="%d" height="%d"></video></div>\n<figcaption><span class="pfig__n">%s</span>%s %s</figcaption>\n</figure>'
+            % (' id="%s"' % key if key else '', ' class="is-wide"' if wide else '', poster, src, w, h, label, caption, plain))
+
+
+def svgfig(svg, label, caption, key=None):
+    return ('<figure class="pfig"%s>\n<div class="pfig__plate">%s</div>\n<figcaption><span class="pfig__n">%s</span>%s</figcaption>\n</figure>'
+            % (' id="%s"' % key if key else '', svg.strip(), label, caption))
+
+
+# ---------------------------------------------------------------- inline Markdown
+class Inline:
+    def __init__(self, ctx):
+        self.ctx, self.tok = ctx, []
+
+    def put(self, s):
+        self.tok.append(s)
+        return '\x00%d\x00' % (len(self.tok) - 1)
+
+    def protect(self, s):
+        s = re.sub(r'<!--.*?-->', '', s)
+        s = re.sub(r'`([^`]+)`', lambda m: self.put('<code>%s</code>' % esc(self.ctx.path(m.group(1)))), s)
+        s = re.sub(r'\$\$(.+?)\$\$', lambda m: self.put(self.ctx.display(m.group(1))), s, flags=re.S)
+        s = re.sub(r'(?<![\\$])\$(?!\$)([^$]+?)(?<!\\)\$', lambda m: self.put('\\(%s\\)' % esc(self.ctx.math(m.group(1).replace('\n', ' ')))), s)
+        s = re.sub(r'<(https?://[^>\s]+)>', lambda m: self.put('<a href="%s">%s</a>' % (esc(m.group(1)), esc(m.group(1)))), s)
+        return s
+
+    def fmt(self, s):
+        s = esc(s)
+        s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s, flags=re.S)
+        s = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<i>\1</i>', s, flags=re.S)
+        s = self.ctx.refs(s, self)
+        return s
+
+    def restore(self, s):
+        for _ in range(3):
+            s = re.sub(r'\x00(\d+)\x00', lambda m: self.tok[int(m.group(1))], s)
+        return s
+
+    def __call__(self, s):
+        return self.restore(self.fmt(self.protect(s)))
+
+
+# ---------------------------------------------------------------- the build
+class Build:
+    def __init__(self):
+        self.anchor = {}      # 'N:key' -> ('eq', '5.3') | ('table', '6.1') | ('sec', 'B.6')
+        self.tags, self.secs, self.figs, self.tables = set(), set(), set(), set()
+        self.used_ids = set()
+        self.chapters = []
+        for name in CHAPTERS:
+            text = (CH_DIR / (name + '.md')).read_text(encoding='utf8')
+            text = re.sub(r'\A```.*?```\s*', '', text, flags=re.S)          # the draft header: notes for the writers, not the reader
+            m = re.match(r'#\s+(?:Appendix\s+)?([0-9]+|[ABC])\s*·?\s*(.*)\n', text)
+            num, title = m.group(1), m.group(2).strip()
+            self.chapters.append((num, title, text[m.end():]))
+            self.collect(num, text)
+
+    # -- pass 1: what exists
+    def collect(self, num, text):
+        last = None
+        for m in re.finditer(r'\\tag\{([^}]+)\}|% anchor ([0-9A-C]+:[\w-]+)|<!-- anchor ([0-9A-C]+:[\w-]+) -->|\(anchor ([0-9A-C]+:[\w-]+)\)'
+                             r'|`% anchor ([0-9A-C]+:[\w-]+)`|^#{2,3}\s+([0-9A-C]+\.[0-9]+)|\*\*Table ([0-9A-C]+\.[0-9]+)\*\*|^Table ([0-9A-C]+\.[0-9]+)',
+                             text, flags=re.M):
+            tag, a1, a2, a3, a4, sec, tab, tab2 = m.groups()
+            if tag: self.tags.add(tag); last = ('eq', tag)
+            elif sec: self.secs.add(sec)
+            elif tab or tab2: self.tables.add(tab or tab2); last = ('table', tab or tab2)
+            else:
+                key = a1 or a2 or a3 or a4
+                if key in self.anchor: continue                      # 3:modes names (3.3) and (3.4): the first wins
+                if a2 and key == '6:shares': self.anchor[key] = ('table', '6.1')
+                elif a3: self.anchor[key] = ('table', key.split(':')[0] + '.1')
+                elif a4: self.anchor[key] = ('sec', 'B.6')
+                else: self.anchor[key] = last
+        for f in re.findall(r'\*\*Figure ([0-9]+\.[0-9]+)', text): self.figs.add(f)
+
+    # -- helpers used by Inline
+    def path(self, s):
+        return re.sub(r'^\.\./', 'notes/fig13/readability/', s)
+
+    def math(self, s):
+        return re.sub(r'%\s*anchor\s+\S+', '', s).strip()
+
+    def display(self, s):
+        s = self.math(s)
+        pre = ''
+        t = re.search(r'\\tag\{([^}]+)\}', s)
+        if t and 'eq-' + t.group(1).replace('.', '-') not in self.used_ids:
+            i = self.id('eq-' + t.group(1).replace('.', '-'))
+            pre = '<span class="peq" id="%s"></span>' % i
+        return pre + '\\[ ' + esc(s) + ' \\]'
+
+    def id(self, i):
+        assert i not in self.used_ids, 'duplicate id ' + i
+        self.used_ids.add(i)
+        return i
+
+    def eq_link(self, n):
+        return '<a href="#eq-%s">(%s)</a>' % (n.replace('.', '-'), n)
+
+    def refs(self, s, inl):
+        def anc(m):
+            key = m.group(1)
+            assert key in self.anchor and self.anchor[key], 'anchor {%s} does not resolve' % key
+            kind, n = self.anchor[key]
+            if kind == 'eq': return inl.put(self.eq_link(n))
+            if kind == 'table': return inl.put('<a href="#tab-%s">Table %s</a>' % (n.replace('.', '-'), n))
+            return inl.put('<a href="#s-%s">§%s</a>' % (n.replace('.', '-'), n))
+        s = re.sub(r'\{([0-9A-C]+:[\w-]+)\}', anc, s)
+        s = re.sub(r'(?<![\w.])\(([0-9]{1,2}|[ABC])\.([0-9]{1,2}[a-z]?)\)',
+                   lambda m: inl.put(self.eq_link(m.group(1) + '.' + m.group(2))) if m.group(1) + '.' + m.group(2) in self.tags else m.group(0), s)
+        s = re.sub(r'§\s?([0-9]{1,2}|[ABC])\.([0-9]{1,2})(?![\d.])',
+                   lambda m: inl.put('<a href="#s-%s-%s">§%s.%s</a>' % (m.group(1), m.group(2), m.group(1), m.group(2)))
+                   if m.group(1) + '.' + m.group(2) in self.secs else m.group(0), s)
+        s = re.sub(r'(page )?Figure ([0-9]{1,2})\.([0-9])(?!\d)', self.fig_ref(inl), s)
+        s = re.sub(r'(?<!page )\bTable ([0-9]{1,2}|[ABC])\.([0-9])(?!\d)',
+                   lambda m: inl.put('<a href="#tab-%s-%s">%s</a>' % (m.group(1), m.group(2), m.group(0)))
+                   if m.group(1) + '.' + m.group(2) in self.tables else m.group(0), s)
+        s = re.sub(r'\b([Cc]hapter) ([0-9]{1,2})(?![\d.])', lambda m: inl.put('<a href="#ch-%s">%s %s</a>' % (m.group(2), m.group(1), m.group(2)))
+                   if int(m.group(2)) <= 21 else m.group(0), s)
+        s = re.sub(r'\b([Aa]ppendix) ([ABC])\b', lambda m: inl.put('<a href="#ch-%s">%s %s</a>' % (m.group(2).lower(), m.group(1), m.group(2))), s)
+        s = re.sub(r'\b([Ff]ilms?) ((?:1[0-5]|[1-9]))\b(?![.\d])', lambda m: inl.put('<a href="%s">%s %s</a>' % (
+            '#film-' + m.group(2) if m.group(2) in ('13', '14') else '#films', m.group(1), m.group(2))), s)
+        return s
+
+    def fig_ref(self, inl):
+        def f(m):
+            n = m.group(2) + '.' + m.group(3)
+            if m.group(1) and n in FIG_RENUMBER: n = FIG_RENUMBER[n]          # "page Figure 53.1" is now Figure 10.1
+            elif m.group(1): return m.group(0)
+            elif n in FIG_RENUMBER and n not in self.figs and n not in ('20.3', '20.4'): n = FIG_RENUMBER[n]
+            return inl.put('<a href="#fig-%s">Figure %s</a>' % (n.replace('.', '-'), n))
+        return f
+
+    # -- block Markdown
+    def blocks(self, text, chap):
+        lines = text.split('\n')
+        out, i = [], 0
+        def is_start(l, prev):
+            if re.match(r'#{1,6}\s', l) or l.startswith('|') or l.startswith('>') or re.match(r'\s*\$\$', l) and False: return True
+            if re.match(r'[-*]\s+\S', l): return True
+            if re.match(r'\d+\.\s+\S', l) and (prev.strip() == '' or re.match(r'\s*(\d+\.|[-*])\s', prev) or l.startswith('1.')): return True
+            return False
+        while i < len(lines):
+            l = lines[i]
+            if not l.strip() or re.match(r'^(---|\*\*\*)\s*$', l): i += 1; continue
+            m = re.match(r'(#{2,4})\s+(.*)', l)
+            if m:
+                out.append(('h', len(m.group(1)), m.group(2).strip())); i += 1; continue
+            if l.startswith('|'):
+                rows = []
+                while i < len(lines) and lines[i].startswith('|'): rows.append(lines[i]); i += 1
+                out.append(('table', rows)); continue
+            if l.startswith('>'):
+                q = []
+                while i < len(lines) and lines[i].startswith('>'): q.append(re.sub(r'^>\s?', '', lines[i])); i += 1
+                out.append(('quote', '\n'.join(q))); continue
+            if re.match(r'[-*]\s+\S', l) or re.match(r'\d+\.\s+\S', l):
+                ordered = bool(re.match(r'\d+\.', l)); items = []
+                while i < len(lines):
+                    l = lines[i]
+                    m = re.match(r'([-*]|\d+\.)\s+(.*)', l)
+                    if m and (bool(re.match(r'\d+\.', l)) == ordered) and not (items and items[-1].count('$$') % 2):
+                        items.append(m.group(2)); i += 1; continue
+                    if items and l.strip() and (l.startswith(' ') or items[-1].count('$$') % 2):
+                        items[-1] += '\n' + l.strip(); i += 1; continue
+                    if items and not l.strip() and i + 1 < len(lines) and lines[i + 1].startswith('   ') and not ordered is None:
+                        items[-1] += '\n\n' + lines[i + 1].strip(); i += 2; continue
+                    break
+                out.append(('ol' if ordered else 'ul', items)); continue
+            para = [l]; i += 1
+            while i < len(lines):
+                l = lines[i]
+                if '\n'.join(para).count('$$') % 2: para.append(l); i += 1; continue
+                if not l.strip() or is_start(l, para[-1]): break
+                para.append(l); i += 1
+            out.append(('p', '\n'.join(para)))
+        return out
+
+    def table(self, rows, inl, tid=None):
+        prot = [inl.protect(r.replace('\\|', '\x01')) for r in rows]
+        cells = [[c.strip().replace('\x01', '|') for c in re.sub(r'^\||\|\s*$', '', r.strip()).split('|')] for r in prot]
+        head, body = cells[0], [c for c in cells[1:] if not all(re.match(r'^:?-{2,}:?$', x) for x in c if x)]
+        h = '<table class="ptab"%s>\n<thead><tr>%s</tr></thead>\n<tbody>\n' % (' id="%s"' % tid if tid else '', ''.join('<th>%s</th>' % inl.restore(inl.fmt(c)) for c in head))
+        for r in body:
+            h += '<tr>%s</tr>\n' % ''.join('<td>%s</td>' % inl.restore(inl.fmt(c)) for c in r)
+        return h + '</tbody>\n</table>'
+
+    def render_chapter(self, num, title, text):
+        inl = Inline(self)
+        cid = self.id('ch-' + num.lower())
+        blocks = self.blocks(text, num)
+        abstract = None
+        out, part = [], None
+        star = '★' in title
+        title = title.replace('★', '').strip()
+        out.append('<section class="psec" id="%s">' % cid)
+        out.append('<h3><span class="psec__n">%s</span>%s%s</h3>' % (num if not num.isdigit() else '%02d' % int(num), inl(title), ' ★' if star else ''))
+        out.extend(self.old_anchors(num, None))
+        pending_table_id = None
+        k = 0
+        while k < len(blocks):
+            b = blocks[k]; k += 1
+            if b[0] == 'h':
+                level, txt = b[1], b[2]
+                if num == '0' and txt == 'Abstract':                  # the abstract goes to the head of the article
+                    abstract = []
+                    while k < len(blocks) and blocks[k][0] == 'p': abstract.append(inl(blocks[k][1])); k += 1
+                    continue
+                m = re.match(r'([0-9]{1,2}|[ABC])\.([0-9]{1,2})(?:\.[0-9]+)?\s*(★)?\s*(.*)', txt)
+                is_part = level == 2 or (level == 3 and re.match(r'(Problems|Data and checks|Sources used|Key result|Notation)', txt) or
+                                         level == 3 and m and txt.split()[0].count('.') == 1)
+                if is_part: out.extend(self.close_part(num, part))
+                if is_part:
+                    if m and txt.split()[0].count('.') == 1:
+                        n = m.group(1) + '.' + m.group(2); part = n
+                        sid = self.id('s-%s-%s' % (m.group(1), m.group(2)))
+                        name = (m.group(3) or '') + (' ' if m.group(3) else '') + m.group(4)
+                        name = name.replace('★', '').strip() + (' ★' if '★' in txt else '')
+                        out.append('<h4 id="%s"><span class="psub__n">%s</span>%s</h4>' % (sid, n, inl(name)))
+                        out.extend(self.old_anchors(num, n))
+                        out.extend(self.inserts(num, n, 'start'))
+                    else:
+                        part = txt
+                        sid = self.id('%s-%s' % (cid, re.sub(r'[^a-z0-9]+', '-', txt.lower()).strip('-')))
+                        out.append('<h4 id="%s">%s</h4>' % (sid, inl(txt)))
+                else:
+                    h = ('<h5 id="%s">' % self.id('s-' + txt.split()[0].replace('.', '-'))) if (m and txt.split()[0].count('.') == 2) else '<h5>'
+                    out.append('%s%s</h5>' % (h, inl(txt)))
+                    if m and txt.split()[0].count('.') == 2: self.secs.add(txt.split()[0])
+                continue
+            out.append(self.render_block(b, inl, num, part))
+        out.extend(self.close_part(num, part))
+        out.extend(self.inserts(num, None, 'end'))
+        out.append('</section>')
+        return '\n'.join(x for x in out if x), abstract
+
+    def render_block(self, b, inl, num, part):
+        kind = b[0]
+        if kind == 'p':
+            t = b[1].strip()
+            rep = self.replace_para(num, part, t, inl)
+            if rep is not None: return rep
+            mt = re.match(r'\*\*Table ([0-9A-C]+\.[0-9]+)\*\*', t) or re.match(r'Table ([0-9A-C]+\.[0-9]+)', t)
+            pre = ''
+            if mt and 'tab-' + mt.group(1).replace('.', '-') not in self.used_ids:
+                pre = '<span class="ptab__a" id="%s"></span>' % self.id('tab-' + mt.group(1).replace('.', '-'))
+            body = inl(t)
+            if re.fullmatch(r'(<span class="peq"[^>]*></span>)?\\\[.*\\\]', body, flags=re.S): return body
+            return pre + '<p>%s</p>' % body
+        if kind == 'quote':
+            rep = self.replace_quote(num, part, b[1], inl)
+            if rep is not None: return rep
+            paras = [p for p in re.split(r'\n\s*\n', b[1]) if p.strip()]
+            inner = []
+            for p in paras:
+                sub = self.blocks(p, num)
+                for s in sub: inner.append(self.render_block(s, inl, num, part))
+            return '<div class="pbox">\n%s\n</div>' % '\n'.join(inner)
+        if kind in ('ul', 'ol'):
+            items = []
+            for it in b[1]:
+                ps = [p for p in re.split(r'\n\s*\n', it) if p.strip()]
+                items.append('<li>%s</li>' % ''.join(('<p>%s</p>' % inl(p) if len(ps) > 1 else inl(p)) for p in ps))
+            cls = ' class="prefs"' if part == 'Sources used' and kind == 'ul' else ''
+            return '<%s%s>\n%s\n</%s>' % (kind, cls, '\n'.join(items), kind)
+        if kind == 'table':
+            return self.table(b[1], inl)
+        raise ValueError(kind)
+
+    # -- placing the old note's figures, films and station
+    def old_anchors(self, num, part):
+        return ['<span class="panchor" id="%s"></span>' % self.id(i) for i, (c, p) in OLD_IDS.items() if c == num and p == part]
+
+    def close_part(self, num, part):
+        return self.inserts(num, part, 'end') if part else []
+
+    def inserts(self, num, part, where):
+        I = INSERTS.get((num, part, where), [])
+        return [x() if callable(x) else x for x in I]
+
+    def replace_para(self, num, part, t, inl):
+        m = re.match(r'\*\*Figure (\d+\.\d+)(?::[^*]*)?\*\*\s*(?:\(page [^)]*\))?\.?\s*(.*)', t, flags=re.S)
+        if m and (m.group(1)) in FIGS:
+            return FIGS[m.group(1)](inl(m.group(2).strip()))
+        return None
+
+    def replace_quote(self, num, part, q, inl):
+        if q.lstrip().startswith('**Film 14.**'):
+            cap = re.sub(r'^\*\*Film 14\.\*\*\s*', '', q.strip())
+            return FILM14(inl(cap))
+        return None
+
+    # -- the whole article
+    def article(self):
+        secs, toc, abstract = [], [], None
+        parts = dict(PARTS)
+        for num, title, text in self.chapters:
+            if num in parts: toc.append('<li class="toc-part">%s</li>' % parts[num])
+            h, ab = self.render_chapter(num, title, text)
+            if ab: abstract = ab
+            if num == '0': h = h.replace('</section>', ADDED_0 + '\n</section>') if False else h
+            secs.append(h)
+            t = re.sub(r'<[^>]+>', '', Inline(self)(title.replace('★', '').strip()))
+            toc.append('<li><a href="#ch-%s"><span>%s</span>%s</a></li>' % (num.lower(), num, t))
+        head = HEAD % dict(abstract=' '.join(abstract))
+        art = (head + '<div class="paper__grid">\n<nav class="paper__toc" aria-label="Contents">\n<p>Contents</p>\n<ol>\n' + '\n'.join(toc) +
+               '\n</ol>\n</nav>\n<div class="paper__body">\n\n' + '\n\n'.join(secs) + '\n</div>\n</div>\n')
+        ids = re.findall(r'\sid="([^"]+)"', art)
+        dup = {i for i in ids if ids.count(i) > 1}
+        assert not dup, 'duplicate ids: %s' % dup
+        for i in OLD_IDS: assert i in ids, 'old id lost: ' + i
+        for h in set(re.findall(r'href="#([^"]+)"', art)):
+            assert h in ids or h in OUTSIDE_IDS, 'link to a missing id #' + h
+        return art
+
+
+HEAD = '''<article class="paper" id="paper" aria-labelledby="paper-title">
+<header class="paper__head">
+<p class="paper__kicker">Lecture note · Fig. 13 · one story in 21 chapters and three appendices</p>
+<h2 class="paper__title" id="paper-title">Strike a pendulum once: when can you predict it, and why?</h2>
+<p class="paper__by">Numa Koudsie · rewritten as one story, 12 December 2026 · the picture is 2swap's idea; the derivations and measurements are our own · built from <code>notes/fig13/readability/chapters/</code> by <code>tools/fig13/story_build.py</code></p>
+<div class="paper__abstract"><b>Abstract.</b> %(abstract)s</div>
+</header>
+'''
+# ids outside the article that the chapters may link to (the stations and the films panel above it)
+OUTSIDE_IDS = {'films', 'sheet', 'eye', 'straight', 'sixty', 'families', 'catalogue', 'ratios', 'shapes', 'butterfly', 'hunt', 'catch', 'start', 'zoom-title'}
+ADDED_0 = ''
+
+ORG = lambda n: read('tools/fig13/organiser/' + n)
+STORY = lambda n: read('tools/fig13/story/' + n)
+FILM14 = lambda cap: film(R2 + 'runs/film-combined-v2/fig13-one-kick-one-map-one-book-v2.mp4', '../images/fig13/films/14.webp', 1080, 1920,
+                          'Film 14', cap, key='film-14')
+FIGS = {  # chapter paragraphs "**Figure n.m** …" that become the figure itself, with the paragraph as its caption
+    '18.1': lambda cap: svgfig(ORG('fig-width.svg'), 'Figure 18.1', cap, 'fig-18-1'),
+    '20.1': lambda cap: svgfig(ORG('fig-eyelong.svg'), 'Figure 20.1', cap, 'fig-20-1'),
+    '20.2': lambda cap: ('<div class="station" id="eye-live" data-src="fig13/eye-live.html?embed=1" data-kind="auto">\n'
+                         '<span class="panchor" id="fig-20-2"></span><h3>Figure 20.2 · Play the hour back</h3>\n<p>%s</p>\n'
+                         '<div class="actions"><button type="button" class="btn" data-play>Open here</button>'
+                         '<a class="btn btn--ghost" href="fig13/eye-live.html">Open full screen</a></div>\n<div class="station__frame"></div>\n</div>' % cap),
+    '20.3': lambda cap: ('<figure class="pfig" id="fig-20-3">\n<div class="pfig__plate"><img src="%s2026-12-08/eye-in-time/sheared13-v4-1024.png" '
+                         'alt="The middle of the straightened disc map at 3900 s, each point coloured by the time its twins parted" width="1920" '
+                         'height="1080" loading="lazy" style="width:100%%;height:auto;display:block"></div>\n<figcaption><span class="pfig__n">Figure 20.3</span>%s '
+                         'PNG in R2 (1 MB), index <code>notes/fig13/runs/r2/eye-in-time-film.json</code>.</figcaption>\n</figure>' % (R2, cap)),
+    '20.4': lambda cap: film(R2 + '2026-12-08/eye-in-time/eye-in-time-v4-1024.mp4', '../images/fig13/films/eye-v4.webp', 1080, 1920, 'Figure 20.4', cap, key='fig-20-4'),
+}
+INSERTS = {  # (chapter, part, 'start'|'end') -> figures the chapters discuss but do not draw
+    ('9', '9.4', 'end'): [lambda: svgfig(STORY('fig-valley.svg'), 'Figure 9.1',
+        "The elbow's valley on the air-hockey table, from (9.7): the floor \\(L^2/2I(\\Delta)\\) divided by the spin energy "
+        "\\(X^2 = L^2/2I_s\\), which is \\(I_s/I(\\Delta) = (8/3)/(5/3 + \\cos\\Delta)\\) for the equal rods. It is 1 straight and 4 folded. A strike "
+        "\\(55^\\circ\\) from pure spin has \\(E = 3.04\\,X^2\\): its elbow turns back at \\(\\Delta = \\pm142^\\circ\\) and swings. A strike \\(65^\\circ\\) "
+        "from pure spin has \\(E = 5.60\\,X^2\\) and passes over the fold, again and again (Example 9.1).", 'fig-9-1')],
+    ('10', '10.9', 'end'): [
+        lambda: svgfig(ORG('fig-curveb.svg'), 'Figure 10.1',
+            'Share of the 518 400 strikes on each map (960 × 540) whose twins part within 31.9 s, against \\(\\mu = 1/\\lambda\\) on a logarithmic '
+            'axis (the axis label writes it \\(s\\)), for the 48 maps of the curve \\(\\mu\\lambda = 1\\) (10.13); the dashed line marks the equal rods. '
+            'Drawn by <code>tools/fig13/organiser/curve_b.py</code> from the shares the run recorded for each map (Data note 3).', 'fig-10-1'),
+        lambda: film(R2 + 'runs/sweeps-films-canti48/canti48-kick-smooth.mp4', '../images/fig13/films/canti48.webp', 1920, 1270, 'Figure 10.2',
+            'Film of the curve \\(\\mu\\lambda = 1\\), 43 s: the lower rod goes from 4 m and 0.25 kg to 0.25 m and 4 kg and back, each shape beside '
+            'its map of strikes on the spin and fold axes, watch 31.9 s. Only the 48 stored maps are computed; between two of them the picture '
+            'cross-fades, so an in-between frame is a blend of its neighbours, not a new map. Its colours are those of the shape station, '
+            'an earlier scale than the one of <a href="#s-15-5">§15.5</a>. All 48 maps at a glance: '
+            '<a href="%sruns/sweeps-films-canti48/contact.png">the contact sheet</a>. Index <code>notes/fig13/runs/r2/sweeps-films-canti48.json</code>.' % R2,
+            wide=True, key='fig-10-2')],
+    ('15', '15.3', 'end'): [lambda: svgfig(ORG('fig-watch.svg'), 'Figure 15.1',
+        'Share \\(\\Sigma(t)\\) of the window map\'s 8 294 400 strikes whose twins have parted by the time \\(t\\), against \\(t\\) on a '
+        'logarithmic axis, at the four watches 3 s, 10 s, 95.8 s and 958 s. The curve has nearly stopped rising after 10 s. (Caption: Data note 15.3.)', 'fig-15-1')],
+    ('17', '17.7', 'end'): [lambda: film(R2 + '2026-12-08/films-ruler/09-a-ruler-for-the-pendulum.mp4', '../images/fig13/films/13.webp', 1080, 1920,
+        'Film 13', '<i>A ruler for the pendulum</i>, 9:03, 40 scenes: the machine and its energies with the numbers computed on screen, the '
+        'breathing ellipse, the fixed dome, the strobe islands, the Jacobi metric derived step by step and tested, the curvature and the beat; '
+        'it tells §17.2 to §17.5 as one story. Its on-screen letters are those of the earlier page: its \\(J\\), \\(K\\), \\(\\mu\\) and \\(R\\) are this '
+        'chapter\'s \\(\\xi\\), \\(\\kappa\\), \\(\\vartheta\\) and \\(\\mathrm{Rot}_0\\). Index <code>notes/fig13/runs/r2/films-ruler.json</code>.', key='film-13')],
+    ('B', 'B.4', 'end'): [lambda: svgfig(STORY('fig-catch-phases.svg'), 'Figure B.1',
+        'The phases of the catch program, <code>Run.prototype.ctrl</code> in <code>public/simulations/fig13/pendulum.js</code> (and '
+        '<code>catch_anywhere</code> in <code>tools/fig13/butterfly_control.py</code>). Arrows carry the condition that changes the phase (chapter 14).', 'fig-b-1')],
+    ('0', '0.3', 'end'): ['<p><b>Handles in the Data notes.</b> Where a Data note cites "page sec. N", "the page\'s (N)" or "page Fig. N", it means the '
+        'earlier version of this page, before the story replaced its note (55 sections, equations (1) to (94)); it is kept in the repository at '
+        '<a href="%s">commit %s</a>. Figures of that page that are drawn here carry new numbers: Figure 8.1 is now Figure 9.1, 42.1 is 15.1, '
+        '50.1 is 18.1, 53.1 and 53.2 are 10.1 and 10.2, 54.1 to 54.3 are 20.1, 20.3 and 20.4.</p>' % (OLD_URL, OLD_COMMIT)],
+    ('C', None, 'end'): ['<h4 id="ch-c-links">Links kept from the earlier page</h4>\n<ul class="prefs">\n'
+        '<li>Drew\'s Campfire, "Pushing Simulations to the LIMIT to Turn Chaos into Order" (row 10): <a href="https://www.youtube.com/watch?v=8jVogdTJESw">https://www.youtube.com/watch?v=8jVogdTJESw</a>.</li>\n'
+        '<li>K. J. Åström and K. Furuta, "Swinging up a pendulum by energy control", <i>Automatica</i> 36 (2000) 287–295: <a href="https://doi.org/10.1016/S0005-1098(99)00140-5">doi:10.1016/S0005-1098(99)00140-5</a>.</li>\n'
+        '<li>E. Ott, C. Grebogi and J. A. Yorke, "Controlling chaos" (row 18): <a href="https://doi.org/10.1103/PhysRevLett.64.1196">doi:10.1103/PhysRevLett.64.1196</a>.</li>\n'
+        '<li>On this site: <a href="Double%20Pendulum.html">Fig. 2, the point-mass double pendulum</a>; <a href="driven-oscillator.html">Fig. 9, the driven oscillator</a> '
+        '(proportional, integral and derivative control as physical parts); the subpages <a href="butterfly-dashboard.html">the butterfly dashboard</a>, '
+        '<a href="flower-hunt.html">the hunt for periodic orbits</a> and <a href="butterfly-catch.html">catching the butterfly</a>, which keep their own notes.</li>\n</ul>'],
+}
+
+
+def main():
+    b = Build()
+    art = b.article()
+    page = PAGE.read_text(encoding='utf8')
+    a, e = page.index('<article class="paper"'), page.index('</article>')
+    n_eq = len(re.findall(r'\\tag\{', art))
+    if '--check' in sys.argv:
+        if page[a:e] != art: sys.exit('the article in momentum-spirographs.html is not what the chapters give: run tools/fig13/story_build.py')
+        print('article up to date: %d chapters, %d numbered equations' % (len(b.chapters), n_eq)); return
+    PAGE.write_text(page[:a] + art + page[e:], encoding='utf8')
+    print('wrote the article: %d chapters, %d numbered equations, %d bytes' % (len(b.chapters), n_eq, len(art)))
+
+
+if __name__ == '__main__':
+    main()

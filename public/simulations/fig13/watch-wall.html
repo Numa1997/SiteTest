@@ -8,7 +8,8 @@
 <title>One kick, one map, one book</title>
 <!-- Fig. 13 film 14, "One kick, one map, one book" (7 December 2026, films session on branch fig13-fractal-time): the watch, strobe and
      wall films joined, 41 scenes, 6:22, 1080 x 1920. Unlike films 1-13 it is not drawn live: its pages read several hundred MB of stored
-     maps, so it plays the MP4 rendered from them (R2 index notes/fig13/runs/r2/film-combined.json on that branch, SHA-256 c978c6e6...).
+     maps, so it plays the MP4 rendered from them. Since 12 December 2026 it plays the repaint on colour scale v2 (R2 index
+     notes/fig13/runs/r2/film-combined-v2.json, SHA-256 e89d1723...); the first render (film-combined.json, c978c6e6...) stays in R2.
      Hand-written, not generated. It speaks the films panel's protocol (fig13/gallery.html): window.__ready, FILM.frames() at 30 frames a
      second, renderFrame(f). The panel advances f 30 times a second while it plays; the video plays by itself and is moved to f only when
      the two differ by more than half a second (a seek, a jump), and it pauses when the panel stops calling.
@@ -29,7 +30,7 @@ video { display: block; width: 1080px; height: 1920px; object-fit: contain; back
 const FPS = 30, v = document.getElementById('v'), Q = new URLSearchParams(location.search);
 // the recorded films: R2 key, poster, length in seconds (used only if the video cannot load)
 const FILMS = {
-    a: { src: '/r2/data/fig13/fractal-time/runs/film-combined/fig13-one-kick-one-map-one-book.mp4', poster: '14.webp', s: 382, title: 'One kick, one map, one book' },
+    a: { src: '/r2/data/fig13/fractal-time/runs/film-combined-v2/fig13-one-kick-one-map-one-book-v2.mp4', poster: '14.webp', s: 382, title: 'One kick, one map, one book' },
     c: { src: '/r2/data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4', poster: '15.webp', s: 544, title: 'A swing you can’t predict' }
 };
 const F = FILMS[Q.get('which')] || FILMS.a;

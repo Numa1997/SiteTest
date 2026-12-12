@@ -23,4 +23,13 @@ web-tool-ladder first, never Firecrawl. Don't message other threads. One-line re
 - Posters: a GitHub job on a film-transit-* branch reads the R2 films over the public URL and cuts frames (container can't reach R2).
 
 ## Progress
-- (nothing merged yet)
+- Built (12 Dec): story_build.py writes 25 chapters, 187 tags; inventory missing 0 (figures 27/27, videos 4/4, stations 5/5,
+  images 20/20; film 14 swapped). Posters 14.webp (v2 at 119 s) and canti48.webp (curve-B film at 5 s) cut by transit run 49030759617.
+- Fixes: watch-wall.html + part5.html -> v2; eye-in-time-film.json + organiser notes: v4 approved; catch_note_body.html and
+  butterfly-catch.html follow §13.3/§12.6; pendulum.js butterfly labels; station texts -> chapter numbers; films panel print links;
+  build_page.py hands over to story_build.py; docs + files.md updated.
+- Local check story_check.cjs: ALL PASS at 1280 and 390 px (0 KaTeX errors, 0 dead anchors, old ids present, 5 stations load,
+  film 14 = v2; only /r2/ requests fail locally, as expected).
+- Next: commit, PR, merge, live check via transit workflow (story_check.cjs --live + Range requests), report.
+- Old-scale pictures (not repainted): curve-B film (Figure 10.2, canti48-kick-smooth.mp4), poster14.html (tool only).
+- Pre-existing, not mine: tools/i18n/build.py --check says Circular Wave Interference (de, ar) stale.
