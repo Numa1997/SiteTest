@@ -21,4 +21,7 @@ computer, web via web-tool-ladder, never Firecrawl. One-line reply at each miles
   the three earlier transit branches). All runs green.
 - Captions, labels, station texts fixed; report: notes/fig13/visuals-check/report.md. story_build --check, story_inventory
   --compare (0 missing, swap registered) and story_check.cjs at 390 and 1280 px pass.
-- LEFT: PR, merge, live check, delete branch film-transit-visuals-eye-2244.
+- DONE: PR 295 merged (squash cb4bda5). Live check (run 49037867051): page deployed, v2 film served (HTTP 200, 83 491 737 B),
+  story_check content all as expected; its FAIL came only from requests aborted when the page closed (Cloudflare RUM beacon,
+  shape-grid previews still loading): notes, not defects. 27 figures, no sideways overflow at 390 or 1280 px. All transit branches
+  deleted (run 49039326997). Every GitHub run of this thread ended green.
