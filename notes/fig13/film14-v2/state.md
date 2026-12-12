@@ -25,3 +25,11 @@ the old one under a new name. Do NOT change the live page (another thread swaps 
 
 ## Inputs fetched (transit branch film-transit-f14-210550, run 49026228357, deleted after)
 Scratch only: /tmp/claude-0/.../scratchpad/in/ (container disk; refetch with the same keys if lost).
+
+## Done (12 Dec 2026)
+- paint.py: 16/16 proofs (old colours = old scale of the same stored t*; new pictures read back). Film checks 147/147.
+- Stills checked against v2 at the step-1 spots (eye 2.04 s (255,188,57) vs v2 (255,187,57); 189 s (103,0,15) = v2; leaf 2.11 s, 89 s, never).
+- Full render: 22,920 frames, 76.8 MB, SHA e89d1723…; MP4 readback at 119 s and 202 s on v2 within H.264 error.
+- In R2: data/fig13/fractal-time/runs/film-combined-v2/ (film, 3 stills, contact sheet, paint-proof.json); index notes/fig13/runs/r2/film-combined-v2.json.
+- Not done here (another thread): swap the film on the page (public/simulations/fig13/watch-wall.html and the films panel point at
+  film-combined/fig13-one-kick-one-map-one-book.mp4; poster public/images/fig13/films/14.webp is also on the old scale) and flip the colour sentence of section 40 (tools/fig13/organiser/part5.html:12).
