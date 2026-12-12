@@ -171,6 +171,13 @@ check('4.J', z(area/(2*sp.pi) - EE/ww), 'action of an oscillator J = E/omega')
 # small-angle error of sin: relative error theta^2/6
 print('     sin error at 0.57 rad:', float(1 - sp.sin(0.57)/0.57))
 
+# chapter 3 problems: straight stick 0.866 > w1; slow-mode strike of 0.1 J
+ray = (sp.Matrix([1, 1]).T*sp.diag(sp.Rational(3, 2), sp.Rational(1, 2))*sp.Matrix([1, 1]))[0]/(sp.Matrix([1, 1]).T*M0n*sp.Matrix([1, 1]))[0]
+check('3.pb1', ray == sp.Rational(3, 4) and float(w[0]) < float(sp.sqrt(ray)) and abs(float(sp.sqrt(ray)) - 0.866) < 1e-3, 'straight stick w = sqrt(3/4) = 0.866 > 0.856')
+dirn = (M0n*av[0])[1]/(M0n*av[0])[0]
+Kdir = Kn.subs({p1: 1, p2: dirn})
+p1v = sp.sqrt(sp.Rational(1, 10)/Kdir)
+check('3.pb2', abs(float(Kdir) - 0.4106) < 1e-3 and abs(float(p1v) - 0.4935) < 1e-3 and abs(float(p1v*dirn) - 0.2353) < 1e-3, f'slow-mode strike 0.1 J: p = ({float(p1v):.4f}, {float(p1v*dirn):.4f})')
 # ---------- Chapter 4 ----------
 # divergence of the Hamiltonian flow is zero
 zv = [th1, th2, p1, p2]

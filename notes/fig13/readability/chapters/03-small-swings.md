@@ -1,0 +1,234 @@
+```
+Chapter 03 · Small swings · Part 1
+Draws on: new chapter; page sec. 53 (88)–(90) for the general mode equation, which this chapter derives for any rods
+       before sec. 53 (chapter 10, {10:curve}) uses it on one curve of shapes
+Fixes: page sec. 5 and its key result ("below 9.8 J no strike is chaotic", "chaos only where a rod can go over the top"):
+       §3.6 states why gentle strikes look regular and where that stops being true, without claiming that the pupil is
+       free of chaos (derivation check §0 item 2)
+Provides anchors: 3:modes (3.3), (3.4); 3:t0 (3.5)
+Notation added: ω₁, ω₂ (the two mode rates), a₁, a₂ (mode shapes), r₁, r₂ (their ratios), c₁, c₂ (amplitudes), u₁, u₂
+       (starting mode speeds), q₁, q₂ (mode coordinates). These are local to this chapter. ω is not used elsewhere in Part 1;
+       the assembly step should check that no other part gives ω, a, r, c, u or q a second meaning in a nearby chapter.
+Open: none
+```
+
+# 3 Small swings
+
+## 3.1 The picture
+
+Tap a hanging double pendulum lightly and watch. The motion looks untidy at first, but after a few swings you can see two
+rhythms in it. One is a slow, calm sway in which both rods lean to the same side together, almost as if the pendulum
+were one long stick. The other is a quick flutter in which the elbow and the tip move in opposite directions, the lower rod
+kinking back and forth against the upper one. Every gentle motion is these two swings laid on top of each other, each at
+its own steady pace, each keeping its own share of the energy. A bridge, a guitar string and a molecule do the same
+thing; the swings are called **normal modes**.
+
+This chapter finds the two rhythms, their shapes and how a strike shares its energy between them. It ends by saying why
+this picture makes gentle strikes predictable, and where the picture stops being true.
+
+## 3.2 The model: keep only what is first order
+
+"Small" means that the angles and the speeds are small, so that a product of two of them is much smaller than either.
+Hamilton's equations (1.15) are
+
+$$ \dot{\boldsymbol\theta} = M(\Delta)^{-1}\mathbf p,\qquad
+\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1,\qquad \dot p_2 = -C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_2\sin\theta_2 . $$
+
+Go through them term by term and keep only the terms of first order in the small quantities $\theta_i$, $p_i$.
+
+- $\sin\theta_i = \theta_i - \theta_i^3/6 + \dots$, so $\sin\theta_i \to \theta_i$.
+- $\cos\Delta = 1 - \Delta^2/2 + \dots$, so $M(\Delta) \to M(0) = M_0$, and $M(\Delta)^{-1}\mathbf p \to M_0^{-1}\mathbf p$; the change is $\Delta^2\,\mathbf p$, third order.
+- $C\sin\Delta\,\dot\theta_1\dot\theta_2$ is a product of three small quantities: dropped.
+
+What is left is
+
+$$ \dot{\boldsymbol\theta} = M_0^{-1}\mathbf p,\qquad \dot{\mathbf p} = -U\boldsymbol\theta,\qquad U = \begin{pmatrix}U_1 & 0\\ 0 & U_2\end{pmatrix};\qquad
+\text{together:}\quad M_0\,\ddot{\boldsymbol\theta} = -U\boldsymbol\theta . \tag{3.1} $$
+
+This is Newton's law for two masses on springs: $M_0$ plays the mass, $U$ the stiffness. The same result comes from the
+energy (1.8) kept to second order, $\tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M_0\dot{\boldsymbol\theta} + \tfrac12\boldsymbol\theta^{\mathsf T}U\boldsymbol\theta$, since $1 - \cos\theta_i \approx \theta_i^2/2$.
+Note where the coupling sits: gravity pulls each rod back on its own ($U$ is diagonal); the rods talk to each other only
+through the off-diagonal $C$ of $M_0$, the tie. The fast flutter of §3.1 is the tie made visible.
+
+## 3.3 Two rhythms
+
+Look for a motion in which both rods swing at one rate $\omega$, with fixed shape:
+
+$$ \boldsymbol\theta(t) = \mathbf a\,\sin(\omega t + \varphi),\qquad \mathbf a = (a_1, a_2) \ne 0 . \tag{3.2} $$
+
+Then $\ddot{\boldsymbol\theta} = -\omega^2\boldsymbol\theta$, and (3.1) becomes $(U - \omega^2M_0)\,\mathbf a\,\sin(\omega t + \varphi) = 0$ at every time, so
+$(U - \omega^2M_0)\,\mathbf a = 0$. A 2 × 2 matrix sends a nonzero vector to zero only if its determinant vanishes:
+
+$$ \det(U - \omega^2M_0) = (U_1 - \omega^2A)(U_2 - \omega^2B) - \omega^4C^2 = 0 ,$$
+
+and multiplying out,
+
+$$ (AB - C^2)\,\omega^4 - (AU_2 + BU_1)\,\omega^2 + U_1U_2 = 0 . \tag{3.3} % anchor 3:modes
+$$
+
+This is a quadratic in $\omega^2$. Both its roots are positive: their product $U_1U_2/(AB - C^2)$ and their sum
+$(AU_2 + BU_1)/(AB - C^2)$ are positive, because $AB - C^2 > 0$ (§1.8). So every double pendulum, of any rods, has exactly
+two rhythms $0 < \omega_1 < \omega_2$. (Tong §2.6 eq. (2.129) is this equation for any number of coordinates, written
+$V\mu = \omega^2T\mu$.)
+
+**Equal rods.** Put in $A = \tfrac43$, $B = \tfrac13$, $C = \tfrac12$ (in $m\,l^2$) and $U_1 = \tfrac32$, $U_2 = \tfrac12$ (in $m g l$), and write
+$x = \omega^2 l/g$. Then $AB - C^2 = \tfrac49 - \tfrac14 = \tfrac{7}{36}$ and $AU_2 + BU_1 = \tfrac23 + \tfrac12 = \tfrac76$, and (3.3) is
+$\tfrac{7}{36}x^2 - \tfrac76x + \tfrac34 = 0$, or, times 36,
+
+$$ 7x^2 - 42x + 27 = 0,\qquad x = \frac{42 \pm \sqrt{42^2 - 4\cdot7\cdot27}}{14} = \frac{42 \pm \sqrt{1008}}{14} = 3 \mp \frac{6}{\sqrt7} ,$$
+
+because $\sqrt{1008} = 12\sqrt7$. So $x_1 = 0.7322$, $x_2 = 5.2678$, and
+
+$$ \omega_1 = 0.856\,\sqrt{g/l},\qquad \omega_2 = 2.295\,\sqrt{g/l}\qquad\text{(equal rods)}. \tag{3.4} % anchor 3:modes
+$$
+
+**The natural clock.** The scale of all these rates is the time
+
+$$ t_0 = \sqrt{l_1/g} = 0.31944\ \mathrm s\quad(l_1 = 1\ \mathrm m,\ g = 9.8\ \mathrm{m/s^2}), \tag{3.5} % anchor 3:t0
+$$
+
+the time a stone takes to fall about half a rod length ($\tfrac12 g t_0^2 = l_1/2$). With it, $\omega_1 = 0.856/t_0 = 2.679$ rad/s and
+$\omega_2 = 2.295/t_0 = 7.185$ rad/s: the slow sway takes $2\pi/\omega_1 = 2.35$ s, the flutter $2\pi/\omega_2 = 0.87$ s. The flutter
+is 2.68 times faster.
+
+## 3.4 The two shapes
+
+The first row of $(U - \omega^2M_0)\mathbf a = 0$ reads $(U_1 - \omega^2A)\,a_1 - \omega^2C\,a_2 = 0$, so the shape of each mode is
+the ratio
+
+$$ r = \frac{a_2}{a_1} = \frac{U_1 - \omega^2A}{\omega^2C}\quad\Big(= \frac3x - \frac83\ \text{for equal rods}\Big). \tag{3.6} $$
+
+For the equal rods, $x_1 = 3 - 6/\sqrt7$ gives $r_1 = -\tfrac13 + \tfrac{2\sqrt7}{3} = +1.431$ and $x_2$ gives $r_2 = -\tfrac13 - \tfrac{2\sqrt7}{3} = -2.097$.
+
+- **Slow mode**, $r_1 = +1.43$: both rods lean the same way, the lower one 1.43 times as far. The pendulum sways as one
+  bent stick.
+- **Fast mode**, $r_2 = -2.10$: the rods lean opposite ways, the lower one twice as far. The elbow goes one way, the tip the
+  other; the upper rod hardly moves compared with the lower.
+
+The two shapes are **orthogonal** in a sense set by the masses. Write the mode equation for both modes,
+$U\mathbf a_1 = \omega_1^2M_0\mathbf a_1$ and $U\mathbf a_2 = \omega_2^2M_0\mathbf a_2$. Multiply the first on the left by $\mathbf a_2^{\mathsf T}$, the second by
+$\mathbf a_1^{\mathsf T}$, and subtract. Because $U$ and $M_0$ are symmetric, $\mathbf a_2^{\mathsf T}U\mathbf a_1 = \mathbf a_1^{\mathsf T}U\mathbf a_2$ and the same for $M_0$, so
+
+$$ 0 = (\omega_1^2 - \omega_2^2)\,\mathbf a_1^{\mathsf T}M_0\,\mathbf a_2\quad\Longrightarrow\quad \mathbf a_1^{\mathsf T}M_0\,\mathbf a_2 = 0,\quad\text{and then}\quad \mathbf a_1^{\mathsf T}U\mathbf a_2 = 0 . \tag{3.7} $$
+
+Check with numbers, $\mathbf a_i = (1, r_i)$: $\tfrac43 + \tfrac12(r_1 + r_2) + \tfrac13r_1r_2 = 1.3333 - 0.3333 - 1.0000 = 0$, since $r_1 + r_2 = -\tfrac23$
+and $r_1r_2 = \tfrac19 - \tfrac{28}{9} = -3$.
+
+**Why it matters.** Any small motion is a sum of the two modes,
+$\boldsymbol\theta(t) = q_1(t)\,\mathbf a_1 + q_2(t)\,\mathbf a_2$. Put this into the energy; by (3.7) every cross term $q_1q_2$ drops out:
+
+$$ E = \sum_{i = 1, 2}\Big(\tfrac12\,m_i\,\dot q_i^2 + \tfrac12\,m_i\,\omega_i^2\,q_i^2\Big),\qquad m_i = \mathbf a_i^{\mathsf T}M_0\,\mathbf a_i,\quad m_i\omega_i^2 = \mathbf a_i^{\mathsf T}U\mathbf a_i . \tag{3.8} $$
+
+Two separate springs. Each mode keeps its own energy $E_i$ for ever, because nothing in (3.8) passes energy from one to the
+other. That is the whole content of "two independent swings".
+
+## 3.5 A strike in modes
+
+A strike starts the pendulum at $\boldsymbol\theta = 0$, so each mode starts at $q_i = 0$ and swings as $q_i = c_i\sin\omega_it$. The
+starting speeds come from the strike, $\dot{\boldsymbol\theta}(0) = M_0^{-1}\mathbf p$ by (1.12). Split them along the shapes,
+$\dot{\boldsymbol\theta}(0) = u_1\mathbf a_1 + u_2\mathbf a_2$; then $c_i = u_i/\omega_i$ and $E_i = \tfrac12m_iu_i^2$.
+
+**Pure modes.** A strike starts the slow mode alone if $\dot{\boldsymbol\theta}(0) \propto \mathbf a_1$, that is $\mathbf p \propto M_0\mathbf a_1$. For the equal
+rods $M_0\mathbf a_1 = (\tfrac43 + \tfrac12r_1,\ \tfrac12 + \tfrac13r_1)$, the direction $p_2/p_1 = 0.477$ on the sheet; the fast mode alone
+needs $p_2/p_1 = -0.699$. Two lines through the centre of the sheet. Near its centre, strikes on them make the two pure
+rhythms; every other gentle strike makes a mix.
+
+**Worked example.** Strike the upper rod alone, $\mathbf p = (1, 0)\ \mathrm{kg\,m^2/s}$ (equal rods, $m = 1$ kg, $l = 1$ m).
+
+- Starting speeds (problem 3 of chapter 2): $\dot{\boldsymbol\theta}(0) = (\tfrac{12}{7},\ -\tfrac{18}{7}) = (1.714,\ -2.571)$ rad/s.
+- Split: $u_1 + u_2 = 1.714$ and $1.431\,u_1 - 2.097\,u_2 = -2.571$. From the first, $u_1 = 1.714 - u_2$; into the second,
+  $2.453 - 3.528\,u_2 = -2.571$, so $u_2 = 1.424$ and $u_1 = 0.290$ rad/s.
+- Masses of the modes: $m_1 = \tfrac43 + r_1 + \tfrac13r_1^2 = 3.446$, $m_2 = \tfrac43 + r_2 + \tfrac13r_2^2 = 0.702$ (kg·m²).
+- Energies: $E_1 = \tfrac12(3.446)(0.290)^2 = 0.145$ J, $E_2 = \tfrac12(0.702)(1.424)^2 = 0.712$ J.
+- Check by the other route: the strike energy (1.18) is $K = \tfrac67 = 0.857$ J, and $0.145 + 0.712 = 0.857$ J. Same number.
+  83 % of the energy goes into the flutter: twisting the upper rod alone mostly sets the lower rod kinking against it.
+- Amplitudes: $c_1 = 0.290/2.679 = 0.108$ rad, $c_2 = 1.424/7.185 = 0.198$ rad. So $|\theta_1| \le c_1 + c_2 = 0.31$ rad and
+  $|\theta_2| \le 1.431c_1 + 2.097c_2 = 0.57$ rad (33°).
+
+At 0.57 rad, $\sin\theta$ differs from $\theta$ by 5.3 %. This strike, with under a tenth of the 9.8 J that the lower rod needs to
+turn over, is already at the edge of what "small" means.
+
+> **Key result.** Near the hanging rest the pendulum is two masses on springs, $M_0\ddot{\boldsymbol\theta} = -U\boldsymbol\theta$ (3.1). It has
+> two rhythms, the roots of $(AB - C^2)\omega^4 - (AU_2 + BU_1)\omega^2 + U_1U_2 = 0$ (3.3); for equal rods $\omega = 0.856$ and
+> $2.295\,\sqrt{g/l}$ (3.4), periods 2.35 s and 0.87 s with $t_0 = \sqrt{l_1/g} = 0.319$ s (3.5). The slow mode sways both rods the
+> same way, the fast one kinks them against each other. The modes are orthogonal (3.7), so each keeps its own energy (3.8).
+
+## 3.6 Why gentle strikes are regular, and where that stops
+
+**The reason.** In the linear model (3.1) the motion is fixed for ever by four numbers: the two mode energies $E_1, E_2$ and
+the two phases. Each mode is a clock with its own hand. Two strikes that differ a little start the clocks with a little
+different amplitude and the hands a little apart, and they stay a little apart: the error does not grow, because each
+clock keeps its own steady rate. In the language of chapter 4, every motion lies on a torus fixed by its two actions
+$J_i = E_i/\omega_i$ {4:tori}. That is why the centre of Fig. 13, where strikes are gentle, is the calm part of the sheet.
+
+**The limits.** Three effects grow as the strike gets harder.
+
+1. *The rhythms start to depend on the size of the swing.* A single pendulum swung wide takes longer per swing:
+   $T = T_0\,(1 + \theta_0^2/16 + \dots)$ for amplitude $\theta_0$ (Fact: Wikipedia, "Pendulum (mechanics)", section "Arbitrary-amplitude
+   period", power series). The same happens to both modes of the double pendulum. In the linear model the rates do not
+   depend on the energies at all, so this "twist" {4:twist} is entirely a nonlinear effect.
+2. *The modes start to trade energy.* The dropped terms, $\theta^3$ from $\sin\theta$, $\Delta^2$ from $\cos\Delta$, and the product
+   $C\sin\Delta\,\dot\theta_1\dot\theta_2$, contain both $q_1$ and $q_2$, so (3.8) no longer splits into two separate springs.
+3. *Most motions still stay regular, but not all.* With twist and a weak exchange, the KAM theorem {4:kam} says most of the
+   tori described above survive, slightly bent; between them thin layers of chaotic motion appear, first near rhythms in simple
+   whole-number ratio. Chaos therefore does not wait until a rod can go over the top. Fact: for a double pendulum of two
+   plates, Rafat, Wheatland and Bedding find the first chaotic orbits at about $E = 4$ to $4.5$ in their units, below the
+   energy 16.97 at which the outer plate can turn over, and global chaos at $E \approx 25$, below the 37.95 at which the inner
+   plate can (arXiv:0812.0393, §V). Fact: the page's own section 54 counts strikes that part between 10 and 100 s, "some of
+   them below 9.8 J".
+
+**What Fig. 13 sees.** The glow map watches each strike for 6.67 s, fewer than three slow swings (6.67 s / 2.35 s = 2.8).
+On it no strike below 9.8 J counts as chaotic (Fact: page sec. 5, share table, 0.0 % below 9.8 J). Inference: the chaotic
+layers there are thin and slow, so a short watch with a tiny starting difference between twins does not resolve them; it
+is a statement about the map, not about the pendulum. Chapters 5 and 6 measure where the twins part {5:glow},
+{6:thresholds}; chapter 10 uses (3.3) along a curve of rod shapes {10:curve}.
+
+**Why it holds, in one sentence.** Near the bottom the pendulum is two independent springs, and independent springs cannot
+amplify a small difference; only the nonlinear terms, which grow with the strike, let the two rhythms push each other.
+
+### Checks
+
+*Units.* In (3.3), $AB\,\omega^4$ is $\mathrm{kg^2m^4\,s^{-4}}$ and $U_1U_2$ is $\mathrm J^2 = \mathrm{kg^2m^4\,s^{-4}}$; the equation is homogeneous.
+
+*Limit, no tie.* With $C = 0$, (3.3) factors into $(U_1 - \omega^2A)(U_2 - \omega^2B) = 0$: two separate pendulums with
+$\omega^2 = U_1/A$ and $U_2/B$. For one uniform rod on a pin, $U/I = (mg\,l/2)/(ml^2/3) = 3g/(2l)$, the "rod swings like a simple
+pendulum two thirds its length" of Wikipedia, "Pendulum (mechanics)", section "Compound pendulum".
+
+*Limit, point masses.* For two equal point masses on massless rods, $A = 2$, $B = C = 1$ (in $ml^2$), $U_1 = 2$, $U_2 = 1$ (in $mgl$),
+and (3.3) gives $x^2 - 4x + 2 = 0$, $\omega^2 = (2 \mp \sqrt2)\,g/l$: Tong's result, §2.6.1.
+
+*The page's (90).* On the curve $m_2l_2 = m_1l_1$, (3.3) with the page's coefficients (89) is exactly the page's (90), and at
+$s = 1$ it gives back 0.856 and 2.295 (Fact: page sec. 53; checked symbolically, tag `3.p90`).
+
+### Problems
+
+1. Show that the slow mode is slower than a single uniform rod of length $l_1 + l_2 = 2l$ hanging from the pin, whose rate is
+   $\sqrt{3g/(2\cdot2l)} = 0.866\sqrt{g/l}$. (Answer: put the straight shape $\mathbf a = (1, 1)$ into the ratio
+   $\mathbf a^{\mathsf T}U\mathbf a/\mathbf a^{\mathsf T}M_0\mathbf a = (\tfrac32 + \tfrac12)/(\tfrac43 + 1 + \tfrac13) = \tfrac34$, so $\omega = 0.866\sqrt{g/l}$, the straight rod. The slow mode's $\omega_1^2$ is
+   the smallest value this ratio takes over all shapes, so bending the stick to $r_1 = 1.43$ can only lower it: $0.856 < 0.866$.)
+2. Find the strike on the sheet, of energy 0.1 J, that starts the slow mode alone with $p_1 > 0$. (Answer: direction
+   $p_2 = 0.477\,p_1$; by (1.18) $K = p_1^2(\tfrac67 - \tfrac{18}{7}0.477 + \tfrac{24}{7}0.477^2) = 0.410\,p_1^2$, so $p_1 = 0.494$,
+   $p_2 = 0.236\ \mathrm{kg\,m^2/s}$.)
+3. Why does the strike $\mathbf p = (1, 0)$ of §3.5 put most of its energy into the fast mode, although it pushes only the upper
+   rod? (Answer: it gives $\dot\theta_2 < 0$ against $\dot\theta_1 > 0$, by the tie; opposite turning is the fast shape.)
+
+---
+
+### Data and checks
+
+1. Algebra: `part1_checks.py` in this folder, tags `3.lin` (3.1), `3.modes` (3.3), `3.eq`, `3.roots`, `3.w` (3.4), `3.t0`,
+   `3.wrad` (3.5), `3.shape` (3.6), `3.orth` (3.7), `3.tong`, `3.p90`, `3.ex` (worked example), `3.pb1`, `3.pb2` (problems), and the printed lines for
+   amplitudes, pure-mode directions and the 5.3 % sine error. All pass.
+2. The 0.0 % chaotic share below 9.8 J and the 6.67 s watch are the page's (sec. 5 share table; notation.md §7, glow map).
+
+### Sources used
+
+- D. Tong, *Classical Dynamics*, §2.6 eq. (2.129) (normal modes, $V\mu = \omega^2T\mu$), §2.6.1 (point-mass double pendulum,
+  $\omega^2 = (2 \mp \sqrt2)g/l$), <https://www.damtp.cam.ac.uk/user/tong/dynamics.html>. Read in this thread (davidtong.org copy).
+- Wikipedia, "Pendulum (mechanics)", sections "Arbitrary-amplitude period" ($T = T_0(1 + \theta_0^2/16 + \dots)$) and
+  "Compound pendulum" (uniform rod, equivalent length $\tfrac23\ell$), <https://en.wikipedia.org/wiki/Pendulum_(mechanics)>,
+  revision 1381752772. Read in this thread.
+- A. Rafat, M. S. Wheatland, T. R. Bedding, *Dynamics of a double pendulum with distributed mass*, Am. J. Phys. 77 (2009),
+  §V (chaos below the turn-over energies), <https://arxiv.org/abs/0812.0393>. Read by the derivation-check thread.
+- J. D. Meiss, "Hamiltonian systems", Scholarpedia 2(8):1943 (2007), KAM section (twist condition; island chains and
+  chaotic layers), <http://www.scholarpedia.org/article/Hamiltonian_systems>. Read in this thread.

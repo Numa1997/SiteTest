@@ -43,6 +43,8 @@ ok   3.ex       mode energies [0.1451, 0.712] J sum 6/7; share fast 0.8307
      mode 2: strike direction p2/p1 = -0.6991
 ok   4.J        action of an oscillator J = E/omega
      sin error at 0.57 rad: 0.05327710748426451
+ok   3.pb1      straight stick w = sqrt(3/4) = 0.866 > 0.856
+ok   3.pb2      slow-mode strike 0.1 J: p = (0.4935, 0.2353)
 ok   4.div      div f = 0 (Liouville)
 ok   4.DfJS     Df = J S, S the Hessian of H
 ok   4.sympl    Df^T J + J Df = 0, so Phi^T J Phi stays J
