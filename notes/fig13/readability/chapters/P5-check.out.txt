@@ -3,6 +3,11 @@ PASS  15.6 tail at 20 000 s = 0.03
 PASS  15.6 tail at 200 000 s = 0.02
 PASS  15.6 tail falls with t
 PASS  15 problem 2: tail = 0.015 at 2 000 000 s
+PASS  15.5 pos = 1 at 0.3 s (crowd = even = 0)
+PASS  15.5 pos = 0.06 at 2000 s (crowd = even = 1), joins the tail
+PASS  15.5 even = 0 at 0.3 s and 1 at 2000 s
+PASS  15.5 bar shares 0.3-2000 s add to 1 - 0.06
+PASS  15.5 100 s of 3900 s is 2.6 % of an even-in-t bar
 PASS  16.4 discriminant = det M (2B E_k - p2^2)
 PASS  16.2 root +1 lies on the leaf (motion energy = E_k)
 PASS  16.5 root +1: theta1dot = +1 sqrt((2B E_k - p2^2)/det M)
@@ -20,6 +25,8 @@ PASS  16.10 reversal: angle equations
 PASS  16.10 reversal: momentum equations
 PASS  16.11 fixed angles of theta -> -theta are exactly 0 and pi (four planes for two angles)  ([0.       3.141593])
 PASS  16.3 mirror (1.19) flips theta1dot and keeps H
+PASS  16.4 mid-line |theta1dot| at 91.06 J = sqrt(312) = 17.7 rad/s; 0.04 J moves p1 by 0.0023
+PASS  16.4 fold: the two roots at (p2, E) have opposite theta1dot; mirror of one root lands at (-p2, E) on the other branch
 PASS  17.3 det M = 4/9 - 1/4 cos^2 Delta
 PASS  17.3 det M range 0.194 .. 0.444  (0.1944 .. 0.4444)
 PASS  17.3 ellipse area pi c / sqrt(det Q)
@@ -46,9 +53,18 @@ PASS  17.3 nearest-neighbour slope: curve 1, area 1/2
 PASS  17 problem 4: D = 2
 PASS  17.5 twin height energy U1 (1 - cos 1e-4) ~ 7e-8 J
 PASS  17.5 beat 163 turns per minute = 2.716 /s
+PASS  17.3 calm strike leaves theta1dot = -9.35 rad/s (branch theta1dot < 0)  (-9.350)
+PASS  17.5 calm twin gap at most e^1.540 = 4.7, at the end e^0.382 = 1.5
+PASS  17.5 calm worst swing stretch e^2.273 = 9.7 over 58 s
+PASS  17.5 wild: first 8 s ln(1098)/8 = 0.88 /s; 1-59 s 78.70/58 = 1.36 /s; ratio to twins 1.03
+     chain rule: Derivative(s(t), t)**2*Derivative(xi(s(t)), (s(t), 2)) + Derivative(s(t), (t, 2))*Derivative(xi(s(t)), s(t))
+PASS  17.5 Jacobi equation in t: xi_tt - (sddot/sdot) xi_t + kappa sdot^2 xi = 0
+PASS  17.4 dual measure: p^T M^-1 p / (2 (E - V)) = 1 on the shell E - V = T
 PASS  A.2 halving the step divides t h^4 by 16
 PASS  A problem 3: RK4 weights integrate t^2 exactly
 PASS  A problem 2: steps
 PASS  A.3 controller step T/2400 = 1.108 ms
+PASS  A.4 corner strike (-32, 18) has K = 3469.7 J (page: 3450)  (3469.71 J; 0.14/K = 4.03e-05)
+PASS  A.4 1/9600 s is a quarter of the run step 1/2400 s and an eighth of 1/1200 s
 
 ALL PASS

@@ -9,6 +9,10 @@ Notation added: none. τ (motor torque at the upper pin) is used once, in the �
        notation.md gives it for chapter 14.
 Open: none in the physics. Changes against the sample: D → det M(Δ); ε → t_b; V = 0 hanging in (1.7), (1.8), (1.13),
        §1.5 and the worked example; sources filled in; §1.12 (symmetries) and the motor box added.
+Cold read (12 Dec): König named as our name for Tong's (3.30) split; the ★ passages of §1.7 and §1.9 now end visibly, and
+       ṗ_i = ∂ℒ/∂θ_i is stated outside the ★; the 32.15 J sentence says "or … but not both at once"; check tags moved from
+       the problems to Data note 1; problems 2 and 4 have answers; Tong chapters 2, 3, 4 reread (section and equation
+       numbers confirmed), source line updated.
 ```
 
 # 1 The machine
@@ -55,9 +59,10 @@ $$
 
 ## 1.4 The energy of motion
 
-A rigid body's kinetic energy is the energy of its centre moving plus the energy of its turning about the centre. This is
-König's theorem: "the dynamics separates into the motion of the centre of mass … together with rotation about the centre of
-mass" [Tong, *Classical Dynamics*, §3.3, eq. (3.30)]. For a rod turning in the plane at the rate $\dot\theta_i$,
+A rigid body's kinetic energy is the energy of its centre moving plus the energy of its turning about the centre. Tong
+derives this split and concludes that "the dynamics separates into the motion of the centre of mass … together with
+rotation about the centre of mass" [Tong, *Classical Dynamics*, §3.3, eq. (3.30)]; the split is usually called König's
+theorem, a name Tong does not use. For a rod turning in the plane at the rate $\dot\theta_i$,
 
 $$ T_i = \tfrac12 m_i\,|\dot{\mathbf r}_{ci}|^2 + \tfrac12 I_i\,\dot\theta_i^2 . \tag{1.2} $$
 
@@ -152,8 +157,9 @@ They are angular momenta, measured in $\mathrm{kg\,m^2/s}$. Which ones is shown 
 (1.11).
 
 ★ *The proof.* The angular momentum of a rigid body about a point $O$ is the turning about its centre plus the motion of the
-centre seen from $O$, $\ell = I\dot\theta + m\,(\mathbf r_c - \mathbf r_O)\times\dot{\mathbf r}_c$ [Tong, *Classical Dynamics*,
-§3.2.2, eq. (3.27)]. In the plane, $\mathbf u\times\mathbf v$ is the single number $u_xv_y - u_yv_x$; with
+centre seen from $O$, $\ell = I\dot\theta + m\,(\mathbf r_c - \mathbf r_O)\times\dot{\mathbf r}_c$ (the turning part is Tong's
+$\mathbf L = I\boldsymbol\omega$ about the centre [*Classical Dynamics*, §3.2.2, eq. (3.27)]; the second term is the centre's motion,
+split off as in (1.2)). In the plane, $\mathbf u\times\mathbf v$ is the single number $u_xv_y - u_yv_x$; with
 $\mathbf e_i = (\sin\theta_i, \cos\theta_i)$ and $\mathbf e_i' = (\cos\theta_i, -\sin\theta_i)$ one finds
 $\mathbf e_i\times\mathbf e_j' = -\cos(\theta_i - \theta_j)$, the same sign for every pair, which we absorb by counting angular
 momentum positive in the sense of increasing $\theta$.
@@ -164,7 +170,7 @@ $\ell_2 = I_2\dot\theta_2 + m_2a_2(a_2\dot\theta_2 + l_1\dot\theta_1\cos\Delta) 
 *Both rods about the fixed pin.* The upper rod gives $(m_1a_1^2 + I_1)\dot\theta_1$. The lower rod gives
 $I_2\dot\theta_2 + m_2(l_1\mathbf e_1 + a_2\mathbf e_2)\times(l_1\dot\theta_1\mathbf e_1' + a_2\dot\theta_2\mathbf e_2')
 = I_2\dot\theta_2 + m_2\big(l_1^2\dot\theta_1 + a_2^2\dot\theta_2 + l_1a_2\cos\Delta\,(\dot\theta_1 + \dot\theta_2)\big)$.
-Adding and comparing with (1.5),
+Adding and comparing with (1.5) gives the sum $p_1 + p_2$. *(End of ★.)*
 
 $$ L \equiv p_1 + p_2 = \text{the angular momentum of the whole pendulum about the fixed pin}, \qquad p_2 = \text{that of the lower rod about the elbow}. \tag{1.11} $$
 
@@ -209,13 +215,18 @@ $\mathbf z$.
 of (1.14) is (1.12) again, nothing new: the speeds are the momenta divided by the inertia.
 
 **The second pair.** Differentiating (1.13) in $\theta_i$ at fixed $\mathbf p$ is untidy, because $\theta$ sits in
-$\det M(\Delta)$ too. ★ A short identity avoids it. Write
+$\det M(\Delta)$ too. A short identity avoids it. Its result is all we need:
+$$ \dot p_i = -\frac{\partial H}{\partial\theta_i}\Big|_{\mathbf p} = \frac{\partial\mathcal L}{\partial\theta_i}\Big|_{\dot{\boldsymbol\theta}} , $$
+the rate of change of a momentum is the slope of the Lagrangian in its angle, taken at fixed speeds.
+
+★ *The identity.* Write
 $H(\boldsymbol\theta, \mathbf p) = \mathbf p\cdot\dot{\boldsymbol\theta}(\boldsymbol\theta, \mathbf p) - \mathcal L(\boldsymbol\theta, \dot{\boldsymbol\theta}(\boldsymbol\theta, \mathbf p))$ and differentiate in $\theta_i$:
 
 $$ \frac{\partial H}{\partial\theta_i} = \mathbf p\cdot\frac{\partial\dot{\boldsymbol\theta}}{\partial\theta_i} - \frac{\partial\mathcal L}{\partial\theta_i} - \frac{\partial\mathcal L}{\partial\dot{\boldsymbol\theta}}\cdot\frac{\partial\dot{\boldsymbol\theta}}{\partial\theta_i} = -\frac{\partial\mathcal L}{\partial\theta_i}, $$
 
-since $\partial\mathcal L/\partial\dot{\boldsymbol\theta} = \mathbf p$ cancels the first term. So $\dot p_i = \partial\mathcal L/\partial\theta_i$, computed
-at fixed speeds. In (1.8) the angles appear in $\cos\Delta$ and in $V$. With $\Delta = \theta_2 - \theta_1$,
+since $\partial\mathcal L/\partial\dot{\boldsymbol\theta} = \mathbf p$ cancels the first term. *(End of ★.)*
+
+So we differentiate $\mathcal L$ at fixed speeds. In (1.8) the angles appear in $\cos\Delta$ and in $V$. With $\Delta = \theta_2 - \theta_1$,
 $\partial\cos\Delta/\partial\theta_1 = \sin\Delta$ and $\partial\cos\Delta/\partial\theta_2 = -\sin\Delta$; and
 $\partial V/\partial\theta_i = U_i\sin\theta_i$. Therefore
 
@@ -301,7 +312,7 @@ and 7).
 - Energy, by (1.18): $\tfrac67(9.181) - \tfrac{18}{7}(12.211) + \tfrac{24}{7}(16.241) = 7.87 - 31.40 + 55.68 = 32.15\ \mathrm J$.
 - Check by the other route, $K = \tfrac12\,\mathbf p\cdot\dot{\boldsymbol\theta} = \tfrac12(3.03\times(-5.17) + 4.03\times19.84) = \tfrac12(-15.66 + 79.96) = 32.15\ \mathrm J$. Same number.
 - The energy of the motion after the strike is $E = K + V = 32.15 + 0 = 32.15\ \mathrm J$: enough to lift the lower rod over the
-  top (9.8 J) and the upper rod (29.4 J), not quite both (39.2 J).
+  top (9.8 J), or the upper rod with the lower one hanging from it (29.4 J), but not both rods up at once (39.2 J).
 
 ## 1.12 Two symmetries
 
@@ -347,10 +358,12 @@ holding every pair of momenta:
 
 These are the four poses in which the pendulum can stand still. The strikes are one of the four planes, not the whole fixed
 set. A motion that passes through any of them is its own reversal: what it does after that moment is what it did before,
-played backwards in the mirror. For a strike: the motion after the blow is the mirror image of the motion that, played
-forwards, would have arrived at the hanging pose with exactly the momenta $\mathbf p$. Chapter 16 builds on this.
+played backwards in the mirror. For a strike: the motion after the blow is the motion that would have arrived at the
+hanging pose with exactly the momenta $\mathbf p$, mirrored and played backwards, $\boldsymbol\theta_\text{after}(t) =
+-\boldsymbol\theta_\text{before}(-t)$. So the tip's path after the blow is the mirror image of its path before, run the other way.
+Chapter 16 builds on this.
 
-> ★ **A motor at the pin** (used from chapter 14 on). A motor between the fixed support and the upper rod applies a torque
+> **A motor at the pin** (used only from chapter 14 on; skip it until then). A motor between the fixed support and the upper rod applies a torque
 > $\tau$ (in N·m). Its work in a small change of the angles is $\tau\,\delta\theta_1$, so its generalised force is $Q_1 = \tau$,
 > $Q_2 = 0$, and of (1.15) only one equation changes: $\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1 + \tau$.
 > What the motor does to the energy and to $L$ is worked out where it is used, {14:power} and {14:Lmotor}. With $\tau$
@@ -366,16 +379,24 @@ forwards, would have arrived at the hanging pose with exactly the momenta $\math
 ### Problems
 
 1. A point mass $m$ on a massless rod is the limit $I_i \to 0$, $a_i = l_i$. Write $A$, $B$, $C$, $U_1$, $U_2$ for two equal
-   point masses and check $AB - C^2 > 0$. (Answer: $A = 2ml^2$, $B = C = ml^2$, $U_1 = 2mgl$, $U_2 = mgl$, $AB - C^2 = m^2l^4$;
-   check `S1.pr1`.)
+   point masses and check $AB - C^2 > 0$. (Answer: $A = 2ml^2$, $B = C = ml^2$, $U_1 = 2mgl$, $U_2 = mgl$, $AB - C^2 = m^2l^4$.)
 2. Show from (1.16) that a pair of equal and opposite blows on the lower rod, a distance $d$ apart (a couple), changes $p_2$
-   by $\hat J d$ in size and $p_1$ by nothing. Why does it still set the upper rod moving? (Check `S1.pr2`.)
+   by $\hat J d$ in size and $p_1$ by nothing. Why does it still set the upper rod moving? (Answer: blows $+\hat J$ at $r$ and
+   $-\hat J$ at $r + d$ below the elbow give, by the second line of (1.16), $\Delta p_1 = \hat Jl_1 - \hat Jl_1 = 0$ and
+   $\Delta p_2 = \hat Jr - \hat J(r + d) = -\hat Jd$. The speeds are $M_0^{-1}\Delta\mathbf p$, and the off-diagonal entry of $M_0^{-1}$,
+   the tie, gives $\dot\theta_1 = -C\,\Delta p_2/(AB - C^2) = C\hat Jd/(AB - C^2) \ne 0$: spinning the lower rod about the elbow
+   pushes the elbow, as in the kick of §1.1.)
 3. Snap the shin: $\mathbf p = (0,\ 1)\ \mathrm{kg\,m^2/s}$. Find $\dot\theta_1$, $\dot\theta_2$, the sideways speed of the elbow and
-   of the tip, and the energy given. (Answers: $-2.57$ and $6.86\ \mathrm{rad/s}$; $-2.57$ and $+4.29\ \mathrm{m/s}$; $3.43\ \mathrm J$;
-   check `S1.pr3`.)
+   of the tip, and the energy given. (Answers: $-2.57$ and $6.86\ \mathrm{rad/s}$; $-2.57$ and $+4.29\ \mathrm{m/s}$; $3.43\ \mathrm J$.)
 4. Check that the mirror (1.19) leaves the equation for $\dot p_1$ in (1.15) unchanged, and that the reversal (1.20) does
    too. Then take the state $(\theta_1, \theta_2) = (\pi, 0)$ with some momenta: describe in words the motion just before and just
-   after it passes this pose, using (1.20).
+   after it passes this pose, using (1.20). (Answer: under the mirror $\dot p_1 \to -\dot p_1$, and on the right $\sin\Delta$ and
+   $\sin\theta_1$ change sign while $\dot\theta_1\dot\theta_2$ does not, so both sides change sign and the equation holds again. Under
+   $R$ the left side $d\tilde p_1/dt = -\dot p_1(-t)$ changes sign, and so does the right side, for the same reason. The pose
+   $(\pi, 0)$ is left in place by $R$, since $-\pi$ and $\pi$ are the same angle, so by §1.12 the motion is its own reversal
+   about that moment: if a time $s$ before it the pose was $(\pi - a,\ b)$, a time $s$ after it is $(\pi + a,\ -b)$, with the
+   same momenta. The upper rod passes over the top and goes on to the other side, the lower rod swings through its hanging
+   position, and the second half of the passage is the mirror image of the first, run backwards.)
 
 ---
 
@@ -385,7 +406,8 @@ forwards, would have arrived at the hanging pose with exactly the momenta $\math
    `(3a)`, `(3b)`, `(4)n`, `S1.*`), the changes of this draft by `part1_checks.py` in this folder (tags `1.7c`, `1.7h`,
    `1.13`, `1.15` for the new zero of $V$; `1.19`, `1.20`, `1.20f` for the symmetries; `1.ex` for $E = K = 32.153$ J). Rerun:
    `pip install sympy && python3 notes/fig13/readability/chapters/part1_checks.py` (0 failures on 12 December 2026; output
-   in `part1_checks.out.txt`).
+   in `part1_checks.out.txt`). The problems: tags `S1.pr1`, `S1.pr2`, `S1.pr3` of `../check_derivations.py` (problems 1 to 3);
+   the answers to problems 2 and 4 were added in the cold read (12 December) and rest on (1.16), (1.12), §1.12.
 2. The equations (1.15) are the page's (3) and (54) without and with the motor; the page integrates them in the browser and
    on Kaggle (appendix A).
 
@@ -393,8 +415,9 @@ forwards, would have arrived at the hanging pose with exactly the momenta $\math
 
 - D. Tong, *Classical Dynamics* (Cambridge lecture notes), <https://www.damtp.cam.ac.uk/user/tong/dynamics.html>:
   §2.1 (principle of least action), §2.4 (symmetries), §3.2 eq. (3.23) (rod's moment of inertia), §3.2.2 eq. (3.27)
-  (angular momentum), §3.3 eq. (3.30) (König), §4.1 (Legendre transform, Hamilton's equations). §2.1 and §4.1 headings
-  read in this thread (chapters 2 and 4 opened); the rest read at the place named by the derivation-check thread.
+  (angular momentum), §3.3 eq. (3.30) (the kinetic-energy split; Tong does not call it König's), §4.1 (Legendre transform,
+  Hamilton's equations). Cold read, 12 December 2026: chapters 2, 3 and 4 opened again (damtp.cam.ac.uk copies of
+  chapters 2 and 3, the davidtong.org copy of chapter 4) and every section and equation number above checked at its place.
 - J. S. Heyl, *The Double Pendulum Fractal* (2008), <https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf>, eqs. 4–10.
   Read by the derivation-check thread.
 - H. R. Dullin, "Melnikov's method applied to the double pendulum", Z. Phys. B 93 (1994) 521; preprint

@@ -10,6 +10,12 @@ Provides anchors: 8:spinfold (8.1)–(8.5), 8:XY (8.6), 8:straighten (8.7)–(8.
 Notation added: P, the 2 × 2 matrix of the change of angles with columns n_s and n_b (seam repair 12 Dec: it was W,
                 but W is the controllability Gramian of chapter 14; plain P is free, 𝒫 the return map is a different letter)
 Open: none
+Cold read (12 Dec): words fixed: "bend" is the angle Δ, "fold" the motion that changes it, "folded" the pose Δ = π (as
+      notation.md §7 and chapters 9–20 use them); p_φ = I_sφ̇, p_Δ = I_bΔ̇ said to hold at the hanging pose only; §8.8
+      uniqueness up to swapping or reversing the axes; §8.9 renamed: the stretch is written diag(√(6/7), √(3/2)) and the
+      product N_sh = diag(·)S (chapter-local, one of the N of §8.8), the unknown turn is 𝒯N_sh⁻¹ until shown to be Rot(−62.11°);
+      the proof that a proper orthogonal 2 × 2 matrix is a turn written out; lower-rod spin and hammer sentences reworded
+Notation added (cold read): N_sh, chapter-local, the shear followed by the stretch
 ```
 
 # 8 Spin and fold: the eye straightened
@@ -21,6 +27,9 @@ apart the two are. Nothing about the dance changes; only the description does, a
 because the middle moves smoothly while the distance does its own thing.
 
 We now describe the pendulum in the same way: by how it turns as a whole (**spin**) and how its elbow bends (**fold**).
+Three words stay apart in this story: the **bend** is the angle $\Delta$ at the elbow; a **fold** is a motion that changes the
+bend; the pendulum is **folded** when $\Delta = \pi$, the lower rod lying back along the upper, and it **folds through** when
+$\Delta$ passes $\pi$ (chapter 9).
 We choose the two new angles so that, at the hanging pose, their energies do not mix. Then the energy of every strike is a
 plain sum of two squares, $K = X^2 + Y^2$, and the tilted ellipses of chapter 7 become circles: the eye stands upright.
 At the end we ask whether this changes the pendulum (it does not) and whether some real machine has the upright map as its
@@ -45,7 +54,7 @@ $$ \dot{\boldsymbol\theta} = \mathbf n_s\,\dot\varphi + \mathbf n_b\,\dot\Delta,
 \mathbf n_s = \begin{pmatrix}1\\1\end{pmatrix},\quad \mathbf n_b = \begin{pmatrix}u\\ 1 + u\end{pmatrix}. $$
 
 The pattern $\mathbf n_s$ turns both rods at the same rate: the pendulum turns as one straight stick, a **spin**. The pattern
-$\mathbf n_b$ changes the bend: a **fold**. Collect the two columns into the matrix $P = (\mathbf n_s\ \ \mathbf n_b)$, so that
+$\mathbf n_b$ changes the bend: a **fold** (the subscript b is for bend). Collect the two columns into the matrix $P = (\mathbf n_s\ \ \mathbf n_b)$, so that
 $\dot{\boldsymbol\theta} = P\,(\dot\varphi, \dot\Delta)^{\mathsf T}$. Its determinant is
 $\det P = 1\cdot(1 + u) - u\cdot1 = 1$ for every $u$, so the change of angles can always be undone.
 
@@ -118,7 +127,8 @@ p_\Delta = \sum_i \frac{\partial T}{\partial\dot\theta_i}\frac{\partial\dot\thet
 
 The momentum of the spin is $L$, the angular momentum of the whole pendulum about the pin (1.11). In matrix form
 $(p_\varphi, p_\Delta)^{\mathsf T} = P^{\mathsf T}\mathbf p$: momenta change with the transpose of the matrix that changes the
-angles. By (8.4) also $p_\varphi = I_s\dot\varphi$ and $p_\Delta = I_b\dot\Delta$.
+angles. At the hanging pose, by (8.4), also $p_\varphi = I_s\dot\varphi$ and $p_\Delta = I_b\dot\Delta$; at other bends
+$p_\varphi = L$ still holds, but the two speeds mix again (chapter 9).
 
 ## 8.6 The energy as a sum of two squares
 
@@ -177,22 +187,30 @@ turn, since $\mathrm{Rot}(\alpha)^{\mathsf T}\mathrm{Rot}(\alpha) = \mathbb 1$. 
 On the paper these two directions are $135^\circ - 24.4^\circ = 110.6^\circ$ apart; by energy they are at right angles:
 $G(-1, 1)^{\mathsf T} = (-\tfrac{15}{7},\ \tfrac{33}{7})^{\mathsf T}$ and $(11, 5)\cdot(-\tfrac{15}{7}, \tfrac{33}{7}) = \tfrac{-165 + 165}{7} = 0$.
 Any turned $\mathrm{Rot}(\alpha)\mathcal T$ would mix the two, and its axes would no longer be motions one can see. Among all the
-straightening maps, $\mathcal T$ is the one whose axes are motions of the real pendulum.
+straightening maps, $\mathcal T$ is, up to swapping its two axes or reversing their sense, the one whose axes are motions of
+the real pendulum. (A mirror $O$ also keeps $O^{\mathsf T}O = \mathbb 1$, so $O\mathcal T$ straightens too; the mirrors and the turns by
+90° and 180° are exactly the changes that keep the two axes and only swap or reverse them. We keep spin across and fold
+up, each positive in the sense of $L$ and $p_\Delta$.)
 
 ## 8.9 Shear, stretch and turn
 
 The same $\mathcal T$ can be built from three simple moves, which is one way to animate it and no more. Chapter 7, (7.8), wrote
 $K = \tfrac67(p_1 - \tfrac32p_2)^2 + \tfrac32p_2^2$: the shear
 $S = \bigl(\begin{smallmatrix}1 & -3/2\\ 0 & 1\end{smallmatrix}\bigr)$ followed by the stretch
-$\operatorname{diag}(\sqrt{6/7},\ \sqrt{3/2})$ already makes $K$ a sum of squares, that is,
-$(\operatorname{diag}\,S)^{\mathsf T}(\operatorname{diag}\,S) = G$. So $\mathcal T = \mathrm{Rot}\;\operatorname{diag}\;S$ with
-$\mathrm{Rot} = \mathcal T(\operatorname{diag}S)^{-1}$, and
+$\operatorname{diag}(\sqrt{6/7},\ \sqrt{3/2})$ (the matrix with these two numbers on its diagonal and zeros off it) already
+makes $K$ a sum of squares. Call the product of the two moves
+$N_{\rm sh} = \operatorname{diag}(\sqrt{6/7},\ \sqrt{3/2})\,S$; then $N_{\rm sh}^{\mathsf T}N_{\rm sh} = G$, so $N_{\rm sh}$ is one of the
+matrices $N$ of §8.8. Write $\mathcal T = (\mathcal T N_{\rm sh}^{-1})\,N_{\rm sh}$. What is left to show is that the factor
+$\mathcal T N_{\rm sh}^{-1}$ is a turn.
 
-**Rot is a rotation.** It is orthogonal:
-$\mathrm{Rot}^{\mathsf T}\mathrm{Rot} = (\operatorname{diag}S)^{-\mathsf T}\,\mathcal T^{\mathsf T}\mathcal T\,(\operatorname{diag}S)^{-1}
-= (\operatorname{diag}S)^{-\mathsf T}\,G\,(\operatorname{diag}S)^{-1} = \mathbb 1$, because $G = (\operatorname{diag}S)^{\mathsf T}(\operatorname{diag}S)$.
-And its determinant is $+1$: $\det\mathrm{Rot} = \det\mathcal T/(\det\operatorname{diag}\cdot\det S) = (3/\sqrt7)/(\sqrt{9/7}\cdot1) = 1$.
-An orthogonal matrix with determinant $+1$ is a rotation [ChaosBook, §6.1: "proper orthogonal"]. Multiplying out,
+**$\mathcal T N_{\rm sh}^{-1}$ is a turn.** It is orthogonal:
+$(\mathcal T N_{\rm sh}^{-1})^{\mathsf T}(\mathcal T N_{\rm sh}^{-1}) = N_{\rm sh}^{-\mathsf T}\,\mathcal T^{\mathsf T}\mathcal T\,N_{\rm sh}^{-1}
+= N_{\rm sh}^{-\mathsf T}\,G\,N_{\rm sh}^{-1} = \mathbb 1$, because $G = N_{\rm sh}^{\mathsf T}N_{\rm sh}$. And its determinant is $+1$:
+$\det\mathcal T/(\det\operatorname{diag}(\sqrt{6/7}, \sqrt{3/2})\cdot\det S) = (3/\sqrt7)/(\sqrt{9/7}\cdot1) = 1$.
+A 2 × 2 matrix with these two properties is a turn: its columns have length 1 and are at right angles, so the first is
+$(\cos\alpha,\ \sin\alpha)$ for some angle $\alpha$ and the second is $\pm(-\sin\alpha,\ \cos\alpha)$; the determinant is then
+$\pm1$, and $+1$ picks the upper sign, which is $\mathrm{Rot}(\alpha)$ of §7.4. [ChaosBook, §6.1, calls such a matrix proper
+orthogonal.] Multiplying out,
 
 $$ \mathcal T = \mathrm{Rot}(-62.11^\circ)\;\operatorname{diag}\big(\sqrt{6/7},\ \sqrt{3/2}\big)\;S,\qquad
 \mathrm{Rot}(-62.11^\circ) = \begin{pmatrix} \tfrac{\sqrt{14}}{8} & \tfrac{5\sqrt2}{8}\\[3pt] -\tfrac{5\sqrt2}{8} & \tfrac{\sqrt{14}}{8}\end{pmatrix}, \tag{8.9} % anchor 8:decomp
@@ -256,7 +274,7 @@ $B = m_2l_2^2/12$. Its strike energy is
 $$ K = \frac{p_1^2}{2A} + \frac{p_2^2}{2B}\qquad(C = 0), \tag{8.12} $$
 
 with upright ellipses and nothing to straighten. But with $C = 0$ and $U_2 = 0$ the equations (1.15) fall apart (§1.10, "No
-tie, no coupling"): $\dot p_2 = 0$, a lower rod that spins at the rate it was struck to for ever, and $\dot\theta_1 = p_1/A$,
+tie, no coupling"): $\dot p_2 = 0$, the lower rod keeps for ever the spin the strike gave it, and $\dot\theta_1 = p_1/A$,
 $\dot p_1 = -U_1\sin\theta_1$, a plain pendulum. Each is a motion of one angle with its own kept energy; with two kept quantities
 for two angles the motion lies on tori ({4:tori}) and cannot be chaotic. Its map is upright and dark everywhere. Our pendulum's
 map leans because its rods are tied, and the same tie is what allows it to be chaotic. That is a different machine; the
@@ -279,8 +297,8 @@ $\sqrt{\mathrm{kg\,m^2}}/\mathrm s$, the same.
 > $I_s = A + B + 2C = 8/3$ and $I_b = \det M_0/I_s = 7/96\ \mathrm{kg\,m^2}$, (8.4); the momenta $L = p_1 + p_2$ and
 > $p_\Delta = (11p_2 - 5p_1)/16$, (8.5). Then $K = X^2 + Y^2$, (8.6), and the straightening $\mathcal T$, (8.7), turns the eye's
 > ellipses into circles. It can be undone ($\det\mathcal T = 3/\sqrt7$, (8.8)) and is chosen because its axes are a pure spin and
-> a pure fold; it is a shear, a stretch and a turn by $-62.11^\circ$, (8.9). A hammer at $16/11$ of a rod below the pin and a
-> motor at the elbow strike along the two axes, (8.10)–(8.11).
+> a pure fold; it is a shear, a stretch and a turn by $-62.11^\circ$, (8.9). A hammer on the lower rod, $16/11\ \mathrm m = 1.45\ \mathrm m$ below the
+> pin ($5/11$ of the lower rod below the elbow), and a motor at the elbow strike along the two axes, (8.10)–(8.11).
 
 ### Problems
 
@@ -310,7 +328,8 @@ $\sqrt{\mathrm{kg\,m^2}}/\mathrm s$, the same.
 
 - D. Tong, *Classical Dynamics*, §2.6 (a change of coordinates that diagonalises the kinetic energy; normal coordinates),
   <https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf>. Read by the derivation-check thread.
-- P. Cvitanović et al., *ChaosBook.org*, chapter 6, §6.1 (proper orthogonal matrix: $R^{\mathsf T}R = 1$, $\det R = +1$),
-  <https://chaosbook.org/chapters/Lyapunov.pdf>. Read in this thread.
+- P. Cvitanović et al., *ChaosBook.org*, chapter 6, §6.1 (before eq. (6.2), the definition of a proper orthogonal matrix:
+  $R^{\mathsf T}R = 1$, $\det R = +1$; the 2 × 2 proof in §8.9 is our own),
+  <https://chaosbook.org/chapters/Lyapunov.pdf>. Read in this thread; re-read in the cold read, 12 December 2026.
 - The idea of the spin and fold angles is the centre-of-mass and relative coordinates of a two-body problem; the derivation
   check points to Tong §2.5 for that idea (located by that thread, not read in this one).

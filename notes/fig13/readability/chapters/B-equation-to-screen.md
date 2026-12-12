@@ -17,8 +17,13 @@ Open: (1) the text beside the shape station (page, "Move the mass and the length
       The station's own text is the current one (Fact: both texts quoted in B.4); the page text is out of date.
       (2) notation.md gives t_c the unit s; on the page its τ_c is a screen position, τ = k·a with k in pixels per second.
       Here t_c is the time ago at the panel's centre, in s, drawn at k·t_c pixels. (3) The zoom figure (B.6, row 13) uses
-      γ = 0.45 for its factor 1.37; chapter 19 measures 0.47 along χ and 0.40 along E. (4) notation.md's E_B = 390.78 J is
-      on the old energy zero; with V = 0 hanging it is 410.38 J (B.4). Part IV's thread reported the same.
+      γ = 0.45 for its factor 1.37; chapter 19 measures 0.47 along χ and 0.40 along E: now said in row 13 (0.45 is a rounded
+      value between them). (4) closed in the seam repair: notation.md now gives E_B = 410.38 J with V = 0 hanging (B.4).
+      (5) notation.md's Δt_frame row says "time between two frames"; it is model time (code: the fade uses the model time
+      advanced), to be aligned by the lead.
+Cold read (12 Dec): Δt_frame is model time; the lever condition given with symbol and unit; code names (the design step, the
+      phase machine) and the page path moved to Data note B.1; the coil current written without I (inertia); row 13 says
+      which γ; check names moved to Data note B.2.
 ```
 
 # Appendix B Equation to screen
@@ -84,11 +89,11 @@ and on the momenta only through a quadratic form. So it is unchanged by the **mi
 
 $$ H(-\boldsymbol\theta, -\mathbf p) = H(\boldsymbol\theta, \mathbf p) $$
 
-(check `B.mirror`). Differentiate: $\partial H/\partial\mathbf p$ and $\partial H/\partial\boldsymbol\theta$ change sign under the
+Differentiate: $\partial H/\partial\mathbf p$ and $\partial H/\partial\boldsymbol\theta$ change sign under the
 mirror. Hamilton's equations $\dot{\boldsymbol\theta} = \partial H/\partial\mathbf p$, $\dot{\mathbf p} = -\partial H/\partial\boldsymbol\theta$
 therefore carry over: if $\mathbf z(t)$ is a motion, so is $-\mathbf z(t)$, with the same energy. A pass of $\mathbf z$ through
 $\theta_1 = 0$ with $\dot\theta_1 < 0$ is a pass of $-\mathbf z$ through $\theta_1 = 0$ with $\dot\theta_1 > 0$, at
-$(-\theta_2, -p_2)$ (check `B.trace`).
+$(-\theta_2, -p_2)$.
 
 **Meaning.** The picture is a strobe with $\dot\theta_1 > 0$ only, but it holds the forward passes of the motion *and* those of
 its mirror image. For a motion that is its own mirror image (up to a time shift) nothing extra appears. For any other motion
@@ -107,7 +112,7 @@ chapter 4. (Inference from the derivation.)
 ## B.3 The plate (interface text of page sec. 11)
 
 The hundred live pendulums are integrated with the classical fourth-order Runge–Kutta step of 1/4500 s {A:steps}. The tip
-is recorded every fifth step, $4500/5 = 900$ points a second (check `B.plate`). Each short piece of path deposits light on the
+is recorded every fifth step, $4500/5 = 900$ points a second. Each short piece of path deposits light on the
 pixels it crosses, the same amount per unit length, so a place the tip visits ten times is ten times as exposed: the
 brightness counts passes, as on a long-exposure photograph. Call that exposure $\Xi$.
 
@@ -115,7 +120,9 @@ Every frame, the whole plate fades:
 
 $$ \Xi \to \Xi\,e^{-\Delta t_{\text{frame}}/t_{\text{trail}}} , $$
 
-where $\Delta t_{\text{frame}}$ is the time between two frames and $t_{\text{trail}}$ the plate's memory, 1.5 s by default. After
+where $\Delta t_{\text{frame}}$ is the model time advanced between two frames and $t_{\text{trail}}$ the plate's memory, 1.5 s
+by default. On a slow device a frame advances less model time (B.2.5), and the plate fades by that model time, not by the
+clock's. After
 $t_{\text{trail}}$ of model time an old pass keeps $e^{-1} = 37\ \%$ of its light. The exposure becomes colour through
 
 $$ \ln(1 + \Xi/\Xi_0) , $$
@@ -129,14 +136,14 @@ computed once, offline, and is shown as an image under the plate.
 
 **What it shows.** The parting-time map of one pendulum shape: across, the spin $X$; up, the fold $Y$ ({8:XY}, in the shape's own
 units, energy $m_1 g l_1$); each pixel a strike; colour its parting time on {15:scale}, from 0.3 s to the end of the watch,
-31.9 s, which is $100\sqrt{l_1/g}$ (check `B.watch`); "not parted within 31.9 s" in its own colour.
+31.9 s, which is $100\sqrt{l_1/g}$; "not parted within 31.9 s" in its own colour.
 
 **The controls.** Two bars, one for the mass ratio $\mu = m_2/m_1$ and one for the length ratio $\lambda = l_2/l_1$ (chapter
 10), each from 1/4 to 4, and a small square in which one finger moves both. *Play* walks one of four lines through the
 equal-rod pendulum: length only, mass only, both together, and "short heavy → long light" ($\mu\lambda = 1$).
 
 **What was computed** (Fact: the station's own text). A grid of 17 × 17 shapes, $\mu$ and $\lambda$ in steps of a factor
-$2^{1/4} = 1.19$ (check `B.grid`), of which 285 of the 289 were computed (the run stopped at its time limit before four shapes
+$2^{1/4} = 1.19$, of which 285 of the 289 were computed (the run stopped at its time limit before four shapes
 at $\mu = 4$); and four lines of 48 shapes each. Grid maps are 480 × 270 pixels, line maps 960 × 540. The marks on the bars and
 the dots in the small square are the computed shapes.
 
@@ -156,32 +163,32 @@ freely"); it should be rewritten from the station's own text above.
 **What each drawn thing is** (Fact: page sec. 37).
 
 - **The rods**: $\theta_1, \theta_2$ of the live run. The pen at the tip draws $x = l(\sin\theta_1 + \sin\theta_2)$,
-  $h = -l(\cos\theta_1 + \cos\theta_2)$ ({2:tip}; $h$ is height, negative below the pin; check `B.pen`). The trail is the last
+  $h = -l(\cos\theta_1 + \cos\theta_2)$ ({2:tip}; $h$ is height, negative below the pin). The trail is the last
   0.8 s while the pendulum is free or being searched for, the last two laps once caught.
-- **The motor**: six stator coils glow in proportion to the current $|I| = |\tau|/k_t$. The motor constant $k_t = 2.5$ N·m/A
+- **The motor**: six stator coils glow in proportion to the size of the current, $|\tau|/k_t$. The motor constant $k_t = 2.5$ N·m/A
   is assumed (a direct-drive torque motor; 60 N·m at 24 A); it is not part of the model, which takes the torque $\tau$ as
   given (chapter 14). The four rotor magnets turn with $\theta_1$. The arc beside the motor is $\tau$, its length
   $|\tau|/(60\ \mathrm{N\,m})$ of a full arc.
 - **The faint butterfly** is the target $\mathbf z_B(t)$; it fades once the pendulum is held.
-- **Energy** is the bar of $H$; its mark is the butterfly's energy $E_B = 410.38$ J. (The station, the page and notation.md write 390.78 J: that is the same energy with the height energy counted from the pin, $V = -19.6$ J hanging, as page sec. 38's own problem shows. With $V = 0$ hanging, the zero of this story, $E_B = K = 410.38$ J for the strike (3.557, 12.211) kg·m²/s.) **Distance** is $d_B(\mathbf z)$, shown from the waiting phase on.
+- **Energy** is the bar of $H$; its mark is the butterfly's energy $E_B = 410.38$ J. (The station and the page write 390.78 J: that is the same energy with the height energy counted from the pin, $V = -19.6$ J hanging, as page sec. 38's own problem shows. With $V = 0$ hanging, the zero of this story, $E_B = K = 410.38$ J for the strike (3.557, 12.211) kg·m²/s.) **Distance** is $d_B(\mathbf z)$, shown from the waiting phase on.
 - **The clock**: the free pendulum at real speed; the motor at work and the butterfly at half speed (the butterfly's lower rod
   turns nine times a second); a new try after a miss at double speed. The physics does not change with the clock, only what
   one second of film shows.
 
-**The program** (interface text of page sec. 35; the physics of each law is in chapter 14). `PEND.design()` runs once before
-the film starts, about 0.1 s in the browser: it integrates the butterfly from its strike and stores its 2401 states; obtains
+**The program** (interface text of page sec. 35; the physics of each law is in chapter 14). The **design step** runs once
+before the film starts, about 0.1 s in the browser: it integrates the butterfly from its strike and stores its 2401 states; obtains
 each one-step map $\Phi_n$ and torque column $\mathbf b_n$ by central differences of one control step ($10^{-6}$ in the state,
 $10^{-3}$ N·m in the torque); runs the Riccati recursion around the lap until $\Pi_n$ changes by less than $10^{-9}$ of itself
 in a lap; keeps the $N_{\text{lap}} = 2400$ gain rows $\Gamma_n$.
 
-`Run.prototype.ctrl` is a machine of five phases (page Fig. 1 of sec. 35; register row 18), stepped every control step of
+The **phase machine** has five phases (page Fig. 1 of sec. 35; register row 18). It is stepped every control step of
 $t_{\text{lap}}/2400 = 1.108$ ms, with the torque held over the step and integrated by four Runge–Kutta sub-steps of
-0.277 ms (check `B.ctrl`):
+0.277 ms:
 
 | Phase | Torque | Leaves when |
 |---|---|---|
 | 1 chaos | motor off | the reader presses *Catch it* or taps a pattern → 2 |
-| 2 pump | pump-and-steer law (chapter 14) | $|E - E_B| < 5$ J and the lever within 3 of 15.77 → 3 |
+| 2 pump | pump-and-steer law (chapter 14) | $|E - E_B| < 5$ J and $|L_{\text{reach}} - L_{\text{reach},B}| < 3$ kg·m²/s, with $L_{\text{reach},B} = 15.77$ kg·m²/s (chapter 14) → 3 |
 | 3 wait | motor off; $d_B$ watched | $d_B < 0.6$ → 4; 12 s with nothing near → miss |
 | 4 catch, hold | $\tau_n = -\Gamma_n\,\delta\mathbf z_n$ around the nearest point of the butterfly or its mirror | $d_B > 1$ (slip) → miss; held until *Let go* → 5 |
 | 5 let go | motor off | |
@@ -208,7 +215,7 @@ These letters belong to the drawing, not to the physics (notation.md, "Apparatus
 | Symbol | Meaning | Unit | Used in |
 |---|---|---|---|
 | $t_{\text{trail}}$ | memory of the plate, 1.5 s by default | s | B.3 |
-| $\Delta t_{\text{frame}}$ | time between two frames | s | B.3 |
+| $\Delta t_{\text{frame}}$ | model time advanced between two frames | s | B.3 |
 | $\Xi$, $\Xi_0$ | exposure of the plate (passes counted) and its reference | 1 | B.3 |
 | $\nu$ | turning angle of a view in the butterfly dashboard | rad | chapter 13, dashboard box |
 | $t_c$ | time ago at the centre of a dashboard panel (drawn $k\,t_c$ pixels from the edge, $k$ in pixels per second) | s | chapter 13, dashboard box |
@@ -219,8 +226,8 @@ These letters belong to the drawing, not to the physics (notation.md, "Apparatus
 `% anchor B:figures`
 
 The chapter column says where each picture belongs in the rewritten story; it follows the section-to-chapter table of
-parts.md (Inference where a figure sits outside a numbered section). Page lines refer to
-`public/simulations/momentum-spirographs.html` at main 8d81caa.
+parts.md (Inference where a figure sits outside a numbered section). The numbers in brackets are lines of the page's
+source (Data note B.1).
 
 | # | Page figure (line) | Chapter | Marks | Axes and units | Colour |
 |---|---|---|---|---|---|
@@ -236,9 +243,9 @@ parts.md (Inference where a figure sits outside a numbered section). Page lines 
 | 10 | Two strikers (682) | 8 | hammer at 16/11 of a rod length below the pin (pure spin); motor at the elbow (pure fold); right: a machine with no tie | sketch | — |
 | 11 | The elbow's valley (696), page Figure 8.1 (1107) | 9 | the floor $L^2/2I(\Delta)$ in units of $X^2$: 1 straight, 4 folded; strikes 55° (swings, turns back at ±142°) and 65° (folds through) from pure spin | across $\Delta$, rad; up energy / $X^2$ | — |
 | 12 | Where closed orbits live (725) | 12 | lines where the lower rod's angle at a pass changes sign; small rings = the 228 motions of the catalogue; lines drawn wider than they are | across $p_1$ ±35.56, up $p_2$ ±20, kg·m²/s | stability from one lap of the linearised motion; its marks are in the page's legend, not described here |
-| 13 | Zoom into the border (744) | 19 | successive zooms; the factor 1.37 is $2^{0.45}$ (check `B.zoom`) | as row 12 | $v$ |
+| 13 | Zoom into the border (744) | 19 | successive zooms; the factor 1.37 is $2^{0.45}$, with 0.45 a rounded value between chapter 19's two measured exponents, 0.47 along $\chi$ and 0.40 along $E$ | as row 12 | $v$ |
 | 14 | The catalogue viewer (763) | 12 | one closed drawing at a time with its facts | tip path, m | — |
-| 15 | Change the pendulum, keep the question (798) | 10 | circles: the three energies $\mu\lambda$, $1 + 2\mu$ (dashed), $1 + 2\mu + \mu\lambda$, in $m_1 g l_1$ (check `B.circles`); two lines at $\pm\chi_s$, $\cos^2\chi_s = I_f/I_s$ | $X$ across, $Y$ up, in $\sqrt{m_1 g l_1}$; each window reaches 16 times the top energy at its edge | $v$; watch in units of $\sqrt{l_1/g}$, 20.87 = 6.67 s (check `B.watch`) |
+| 15 | Change the pendulum, keep the question (798) | 10 | circles: the three energies $\mu\lambda$, $1 + 2\mu$ (dashed), $1 + 2\mu + \mu\lambda$, in $m_1 g l_1$; two lines at $\pm\chi_s$, $\cos^2\chi_s = I_f/I_s$ | $X$ across, $Y$ up, in $\sqrt{m_1 g l_1}$; each window reaches 16 times the top energy at its edge | $v$; watch in units of $\sqrt{l_1/g}$, 20.87 = 6.67 s |
 | 16 | Why the units seem to matter (813) | 10 | ellipses at $mgl$, $3mgl$ (dashed), $4mgl$; blue: the fold-through lines | across $p_1$ ±35.56, up $p_2$ ±20, kg·m²/s | $v$, watch 6.67 s |
 | 17 | The shape station (#shapes) | 10 | B.4 | $X$, $Y$ in the shape's units | {15:scale}, watch 31.9 s |
 | 18 | The phases of the catch program (1514, page "Fig. 1" of sec. 35) | 14; B.4 | five phases; arrows carry the condition that changes the phase | diagram | — |
@@ -260,13 +267,16 @@ dashboard box owns, and the films panel's other films, which are registered with
 ### Data and checks
 
 B.1 Page text: `public/simulations/momentum-spirographs.html` at main 8d81caa, sections 5, 9, 11, 12, 35, 37, 53; figure lines
-as in B.6. Stations: `public/simulations/fig13/shapes.html`, `fig13/live-catch.html`, `fig13/eye-live.html` (visible text
+as in B.6 refer to this file. The design step is `PEND.design()`, the phase machine `Run.prototype.ctrl`, both in
+`fig13/pendulum.js`. The plate's fade: `momentum-spirographs.html` near line 2098 (`decay *= Math.exp(-sec / tau)`, `sec` the
+model time advanced) and line 2157 (`Math.exp(-m.n * H / tau)`); the slow-device rule in `request(dt)` (line 2159). Stations: `public/simulations/fig13/shapes.html`, `fig13/live-catch.html`, `fig13/eye-live.html` (visible text
 and their head comments). The glow map: `tools/fig13/chaos_map.py` (921 600 twin pairs, 16 000 steps each). The catch program:
 `Run.prototype.ctrl` in `fig13/pendulum.js`, `catch_anywhere` in `butterfly_control.py`. The shape maps' colour: R2
 `data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json`.
 
-B.2 Algebra and arithmetic: `part6_checks.py`, checks `B.*` (output `part6_checks.out.txt`, 0 failures); `B.mirror` checks
-the mirror invariance of the equal-rod energy symbolically.
+B.2 Algebra and arithmetic: `part6_checks.py` (output `part6_checks.out.txt`, 0 failures): `B.mirror` (the mirror invariance
+of the equal-rod energy, symbolically), `B.trace` (B.2.4), `B.plate` (900 points a second), `B.watch` (31.9 s, 6.67 s),
+`B.grid` ($2^{1/4}$), `B.pen` (the pen), `B.ctrl` (1.108 ms, 0.277 ms), `B.EB`, `B.zoom` ($2^{0.45}$), `B.circles` (row 15).
 
 ### Sources used
 

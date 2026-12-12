@@ -1,6 +1,7 @@
 """Checks of the algebra and of the page's arithmetic in chapters 18-21 and appendix B (part 6) of the Fig. 13 story.
 
-No integration, no stored data: only exact algebra (SymPy) and arithmetic on numbers the page states.
+No integration: only exact algebra (SymPy) and arithmetic on numbers the page states or that stored files hold
+(the counts of check 18.gap are from notes/fig13/tree-edges/data, typed in here).
 Run: python3 notes/fig13/readability/chapters/part6_checks.py   (prints one line per check, exits 1 on any failure)
 """
 import math
@@ -49,6 +50,19 @@ w76e = 4.375 / 128
 check('18.pr6', abs(w76 - 0.0655) < 5e-4 and abs(w76e - 0.0342) < 5e-4,
       f'problem 6: 76 800/600 = 128; 4.375 deg x 128^-0.866 = {w76:.4f} deg; with 1/E {w76e:.4f} deg')
 check('18.width', abs(2.333333333 + 2.041666667 - 4.375) < 1e-6, '4.375 deg = 2.333 (60 deg trunk) + 2.042 (120 deg trunk)')
+# cold read P6 (12 Dec): the 600 J gap between the ring's parting share and the chaotic share (stored counts, tree-edges data)
+cell600 = 16 / 768
+chaotic_share = 2 * (112 + 98) * cell600 / 360 * 100        # four layers = 2 x (60 + 120 deg layers)
+parted_win = 2 * (154 + 124) * cell600 / 360 * 100            # all parted strikes in the windows, finer step
+orderly_deg = (154 + 124 - 112 - 98) * cell600
+check('18.gap', abs(chaotic_share - 2.43) < 5e-3 and abs(parted_win - 3.22) < 5e-3 and 278 - 210 == 68
+      and abs(orderly_deg - 1.42) < 5e-3 and abs(parted_win - chaotic_share - 0.79) < 0.01 and abs(4.30 - parted_win - 1.08) < 0.01
+      and abs((4.30 - 2.43) / 100 * 360 - 6.7) < 0.05 and round(0.0430 * 2048) == 88 and abs(math.sqrt(88) / 2048 * 100 - 0.46) < 0.01,
+      f'600 J: chaotic {chaotic_share:.2f} %, parted in windows {parted_win:.2f} % (68 orderly = {orderly_deg:.3f} deg), '
+      f'ring 4.30 % = 88 strikes +- {math.sqrt(88) / 2048 * 100:.2f} points; gap 1.87 points = {(4.30 - 2.43) * 3.6:.2f} deg')
+check('18.cells', abs(16 / 768 - 1 / 48) < 1e-15 and abs(0.5 / 768 - 1 / 1536) < 1e-15 and abs(958.315 / math.sqrt(19200 / 600) - 169.4) < 0.05
+      and abs(360 / 2048 - 0.1758) < 1e-4,
+      f'window spacing 1/48 deg at 600 J, 1/1536 deg at 19 200 J; scaled watch {958.315 / math.sqrt(32):.1f} s at 19 200 J; ring spacing {360 / 2048:.4f} deg')
 
 # log correction: w = eps ln(c/eps); local slope in ln E
 lnE, c = sp.symbols('lnE c', positive=True)
@@ -88,6 +102,11 @@ check('19.cantor', abs(cantor - 0.6309) < 1e-4 and abs(math.log(2 ** n) / math.l
 uu = np.array([3.0 ** -k for k in range(4, 10)])
 frac = np.array([2.0 ** k * 3.0 ** -k for k in range(4, 10)])  # 2^k intervals of length 3^-k -> covered length (2/3)^k
 slope_c = np.polyfit(np.log(uu), np.log(frac), 1)[0]
+rr, dd = sp.symbols('r d', positive=True)
+lens = 2 * rr ** 2 * sp.acos(dd / (2 * rr)) - dd / 2 * sp.sqrt(4 * rr ** 2 - dd ** 2)
+sym_diff = sp.series(2 * (sp.pi * rr ** 2 - lens), dd, 0, 3).removeO()
+check('19.pr3', sp.simplify(sym_diff - 4 * rr * dd) == 0,
+      'problem 19.3: disc and its copy shifted by u differ by 2(pi r^2 - lens) = 4 r u + O(u^3): f = 4 r u / L^2, gamma = 1')
 check('19.cutslope', abs(slope_c - (1 - cantor)) < 1e-9, f'covered share of a cut ~ u^(1 - D_cut): slope {slope_c:.4f} = 1 - ln2/ln3')
 
 # ---------------------------------------------------------------- chapter 20
@@ -137,8 +156,12 @@ check('20.trickle', 1120 + 1223 + 1043 == 3386 and 1223 + 1043 == 2266,
       'late partings: 1120 + 1223 + 1043 = 3386 after 958 s; 1223 + 1043 = 2266 after 2000 s')
 check('20.rate', abs(1120 / 1042 - 1.07) < 0.01 and abs(1223 / 1000 - 1.22) < 0.01 and abs(1043 / 900 - 1.16) < 0.01,
       f'rates: {1120 / 1042:.2f}, {1223 / 1000:.2f}, {1043 / 900:.2f} partings per second of watch')
-check('20.extra', abs(3300 / 823471 * 100 - 0.40) < 0.01 and abs(4000 / 823471 * 100 - 0.49) < 0.01,
-      f'3300 s more at about 1 per s: 3000-4000 points = {3000 / 823471 * 100:.2f}-{4000 / 823471 * 100:.2f} % of the points')
+# cold read P6 (12 Dec): the old check encoded 3000-4000 points (0.40-0.49 %); at the measured paces one hour is 3870-4400
+lo, hi = 1120 / 1042 * 3600, 1223 / 1000 * 3600
+check('20.extra', abs(lo - 3870) < 5 and abs(hi - 4403) < 5 and abs(lo / 823471 * 100 - 0.47) < 0.005 and abs(hi / 823471 * 100 - 0.53) < 0.006,
+      f'one more hour at 1.07-1.22 per s: {lo:.0f}-{hi:.0f} points = {lo / 823471 * 100:.2f}-{hi / 823471 * 100:.2f} % of the points')
+check('20.top', abs(1818 / 2266 - 0.80) < 0.005, f'late partings above 300 J: 1818 / 2266 = {1818 / 2266:.3f}, four in five')
+check('20.diff', 823550 - 823471 == 79 and 823592 - 823550 == 42, 'grid counts differ from pi/4 1024^2 = 823 550 by 79 and 42')
 check('20.film', abs(1 / 0.2 - 5) < 1e-12 and 1 / 2 == 0.5, 'height 1/t*: 5 per s at 0.2 s, 1 per s at 1 s, 0.5 per s at 2 s')
 
 check('20.pr', 3900 * 1200 == 4680000 and abs(2 * math.sqrt(600) / 1024 - 0.0478) < 1e-4
