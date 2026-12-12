@@ -7,8 +7,9 @@ Fixes: audit sec. 6 (Liouville integrability named; Example 7.1 no longer used a
        stated once); derivation-check §2, sec. 4, note after (9)a (the blow's shape behind the 1 ms bound is stated).
 Provides anchors: 9:epsilon (9.3), 9:Lkept (9.4), 9:Idelta (9.7), 9:fold (9.8), 9:lines (9.10), 9:chis (9.12),
                   9:separatrix (9.15).
-Notation added: none beyond notation.md (χ, χ_s, ε, I(Δ), I_b(Δ), t_b are all there). The hilltop rate is written k_f
-                inside this chapter only (k alone is the lobe count of chapter 11).
+Notation added: none beyond notation.md (χ, χ_s, ε, I(Δ), I_b(Δ), t_b are all there). The hilltop rate is written ω_f (seam repair, 12 Dec: it was k_f, but k is the
+                lobe count of chapter 11; ω is the family of rates). The bend past the fold is δΔ (was x), the squared bend
+                speed at the top Δ̇²_top (was a).
 Open: (a) the measured share table of section 6 names no data file on the page; its handle is still to be found.
       (b) No source I read computes the width of the chaotic layer for the double pendulum with gravity weak; section 9.8
       gives the mechanism with sources and the order of the width as an Inference. The measured width is chapter 18's
@@ -314,15 +315,15 @@ The two strikes lie on either side of the 60° streak, 5° from it each way.
 What happens to a strike that lies very close to a streak? Its elbow climbs almost to the fold and lingers there. We now
 measure how long it lingers, because that lingering is where gravity will act.
 
-**The top of the valley is a hilltop.** Let $x = \Delta - \pi$ be the bend measured from the fold. By the addition formula
-$\cos(\pi + x) = -\cos x$, so $I(\pi + x) = A + B - 2C\cos x$. Expand $\cos x = 1 - x^2/2 + O(x^4)$:
+**The top of the valley is a hilltop.** Let $\delta\Delta = \Delta - \pi$ be the bend measured from the fold. By the addition formula
+$\cos(\pi + \delta\Delta) = -\cos \delta\Delta$, so $I(\pi + \delta\Delta) = A + B - 2C\cos \delta\Delta$. Expand $\cos \delta\Delta = 1 - \delta\Delta^2/2 + O(\delta\Delta^4)$:
 
-$$ I(\pi + x) = I_f + C\,x^2 + O(x^4). $$
+$$ I(\pi + \delta\Delta) = I_f + C\,\delta\Delta^2 + O(\delta\Delta^4). $$
 
-**Expand the floor.** $1/(I_f + Cx^2) = (1/I_f)(1 - Cx^2/I_f + \dots)$, so
+**Expand the floor.** $1/(I_f + C\,\delta\Delta^2) = (1/I_f)(1 - C\,\delta\Delta^2/I_f + \dots)$, so
 
 $$
-\frac{L^2}{2I(\pi + x)} = \frac{L^2}{2I_f} - \frac{L^2C}{2I_f^2}\,x^2 + O(x^4). \tag{9.13}
+\frac{L^2}{2I(\pi + \delta\Delta)} = \frac{L^2}{2I_f} - \frac{L^2C}{2I_f^2}\,\delta\Delta^2 + O(\delta\Delta^4). \tag{9.13}
 $$
 
 The floor near the fold is an upside-down parabola: a hilltop.
@@ -331,24 +332,24 @@ The floor near the fold is an upside-down parabola: a hilltop.
 $\delta E = E - L^2/2I_f$ for the strike's energy above the hilltop:
 
 $$
-\tfrac12\,I_b(\pi)\,\dot x^2 - \tfrac12\,I_b(\pi)\,k_f^2\,x^2 = \delta E, \qquad
-k_f = \frac{|L|}{I_f}\sqrt{\frac{C}{I_b(\pi)}} . \tag{9.14}
+\tfrac12\,I_b(\pi)\,\delta\dot\Delta^2 - \tfrac12\,I_b(\pi)\,\omega_f^2\,\delta\Delta^2 = \delta E, \qquad
+\omega_f = \frac{|L|}{I_f}\sqrt{\frac{C}{I_b(\pi)}} . \tag{9.14}
 $$
 
-$k_f$ is the rate at which the hilltop pushes the elbow away from the fold. For the equal rods,
-$k_f = \tfrac32|L|\sqrt{(1/2)/(7/24)} = \tfrac32|L|\sqrt{12/7} = 1.964\,|L|$ per second, with $L$ in $\mathrm{kg\,m^2/s}$.
+$\omega_f$ is the rate at which the hilltop pushes the elbow away from the fold. For the equal rods,
+$\omega_f = \tfrac32|L|\sqrt{(1/2)/(7/24)} = \tfrac32|L|\sqrt{12/7} = 1.964\,|L|$ per second, with $L$ in $\mathrm{kg\,m^2/s}$.
 
-**The time to cross the top.** Solve (9.14) for the speed, $\dot x = \sqrt{a + k_f^2x^2}$ with $a = 2\,\delta E/I_b(\pi)$,
-separate the variables and integrate from $-x_0$ to $x_0$, a fixed small stretch around the fold:
+**The time to cross the top.** Solve (9.14) for the speed, $\delta\dot\Delta = \sqrt{\dot\Delta_{\text{top}}^2 + \omega_f^2\delta\Delta^2}$ with $\dot\Delta_{\text{top}}^2 = 2\,\delta E/I_b(\pi)$ (the squared bend speed at the very top),
+separate the variables and integrate from $-\delta\Delta_0$ to $\delta\Delta_0$, a fixed small stretch around the fold:
 
 $$
-t_{\text{cross}} = \int_{-x_0}^{x_0}\frac{dx}{\sqrt{a + k_f^2x^2}} = \frac{2}{k_f}\,\operatorname{asinh}\frac{k_fx_0}{\sqrt a}
-\;\approx\; \frac{1}{k_f}\,\ln\frac{4k_f^2x_0^2}{a} \qquad (a \to 0). \tag{9.15}
+t_{\text{cross}} = \int_{-\delta\Delta_0}^{\delta\Delta_0}\frac{d\,\delta\Delta}{\sqrt{\dot\Delta_{\text{top}}^2 + \omega_f^2\delta\Delta^2}} = \frac{2}{\omega_f}\,\operatorname{asinh}\frac{\omega_f\delta\Delta_0}{\dot\Delta_{\text{top}}}
+\;\approx\; \frac{1}{\omega_f}\,\ln\frac{4\omega_f^2\delta\Delta_0^2}{\dot\Delta_{\text{top}}^2} \qquad (\dot\Delta_{\text{top}}^2 \to 0). \tag{9.15}
 $$
 % anchor 9:separatrix
 
-(Differentiate $\operatorname{asinh}(k_fx/\sqrt a)/k_f$ to check the integral; for large $z$,
-$\operatorname{asinh}z = \ln(2z) + O(z^{-2})$.) As the strike approaches the streak, $\delta E \to 0$, and the crossing time
+(Differentiate $\operatorname{asinh}(\omega_f\,\delta\Delta/\dot\Delta_{\text{top}})/\omega_f$ to check the integral; for a large argument,
+$\operatorname{asinh}$ of a number is $\ln$ of twice that number, up to terms of order its inverse square.) As the strike approaches the streak, $\delta E \to 0$, and the crossing time
 grows like $\ln(1/\delta E)$, without bound. On the streak itself the elbow never gets over. A strike just below the
 streak ($\delta E < 0$) lingers just as long before it rolls back.
 
@@ -391,7 +392,7 @@ eq. (1)].
 table below (Fact), together with (9.15) and the sources above; no source I read derives it for this pendulum.
 
 **How thin the layer is (Inference).** By the time scaling of chapter 11 ({11:scaling}), every rate of the table's motion
-grows as $\sqrt E$. The hilltop rate $k_f$ and gravity's swing rate $|L|/I_f$ both grow in proportion to $|L|$, and their
+grows as $\sqrt E$. The hilltop rate $\omega_f$ and gravity's swing rate $|L|/I_f$ both grow in proportion to $|L|$, and their
 ratio, $\sqrt{I_b(\pi)/C} = \sqrt{7/12} = 0.764$ for the equal rods, is the same at every energy. Measured in the motion's
 own time, the only thing that changes with the strike's energy is the size of gravity's shake, $\varepsilon$ of (9.3). So
 the chaotic layer around each streak can only depend on $\varepsilon$, and it closes onto the streak as $\varepsilon \to 0$:
@@ -426,7 +427,7 @@ take ($\varepsilon > 1$): it sits in the iris, where gravity is a match for the 
 
 *Units.* $L^2/I$ is $(\mathrm{kg\,m^2/s})^2/(\mathrm{kg\,m^2}) = \mathrm{kg\,m^2/s^2} = \mathrm J$, so the floor of (9.7) is an
 energy; $I_b\dot\Delta^2$ is $\mathrm{kg\,m^2}\cdot\mathrm{s^{-2}} = \mathrm J$. In (9.14), $L/I_f$ is in $\mathrm{s^{-1}}$ and
-$\sqrt{C/I_b}$ has no unit, so $k_f$ is a rate. In (9.2), $\mathrm J\cdot\mathrm{s^{-1}}\cdot\mathrm{s^2} = \mathrm{J\,s} = \mathrm{kg\,m^2/s}$, an
+$\sqrt{C/I_b}$ has no unit, so $\omega_f$ is a rate. In (9.2), $\mathrm J\cdot\mathrm{s^{-1}}\cdot\mathrm{s^2} = \mathrm{J\,s} = \mathrm{kg\,m^2/s}$, an
 angular momentum.
 
 *A conservation law.* (9.7) is the energy at every bend; at $\Delta = 0$ it reduces to $K = X^2 + Y^2$ of {8:XY}, since

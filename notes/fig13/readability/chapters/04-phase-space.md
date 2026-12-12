@@ -9,7 +9,8 @@ Fixes: sec. 12 ("Poincaré section" defined inside a list of controls → the st
        has no second global kept quantity; a loop is a KAM torus, §4.8
 Provides anchors: 4:floor (4.2); 4:liouville (4.3); 4:strobe (4.5)–(4.7); 4:return-map (4.8); 4:pairs (4.9);
        4:tori (4.10); 4:twist (4.11); 4:kam (4.12)
-Notation added: 𝐟 (the flow's velocity field, local to this chapter; ∇·𝐟 its divergence); p_ς, the momentum of a mode
+Notation added: none new for the field: seam repair (12 Dec) writes the flow's velocity field ż(z) (it was 𝐟, which
+       clashed with f(υ) of ch. 19); ∇·ż its divergence; p_ς, the momentum of a mode
        coordinate of chapter 3. Φ, 𝒫, D𝒫, ψ, Ω, J, Λ are notation.md's.
 Open: the anchors 4:strobe and 4:return-map are attached to (4.5) and (4.8); a citing part that wants "the two roots"
        should cite (4.6) by number or 4:strobe.
@@ -30,9 +31,9 @@ on a flat page (§4.4–4.5), and what calm and wild motion look like there (§4
 
 Write Hamilton's equations (1.14) as one equation for the state:
 
-$$ \dot{\mathbf z} = \mathbf f(\mathbf z),\qquad \mathbf f = \Big(\frac{\partial H}{\partial p_1},\ \frac{\partial H}{\partial p_2},\ -\frac{\partial H}{\partial\theta_1},\ -\frac{\partial H}{\partial\theta_2}\Big). \tag{4.1} $$
+$$ \dot{\mathbf z}(\mathbf z) = \Big(\frac{\partial H}{\partial p_1},\ \frac{\partial H}{\partial p_2},\ -\frac{\partial H}{\partial\theta_1},\ -\frac{\partial H}{\partial\theta_2}\Big). \tag{4.1} $$
 
-$\mathbf f$ is the wind of the weather map, and following it from a starting state is the **flow**. Two motions never cross:
+This **velocity field** $\dot{\mathbf z}(\mathbf z)$ is the wind of the weather map, and following it from a starting state is the **flow**. Two motions never cross:
 at a crossing the same state would have two futures, which (4.1) forbids.
 
 The energy $H$ does not change along the flow (§1.9): $\dot H = \sum_i(\partial H/\partial\theta_i)\dot\theta_i + (\partial H/\partial p_i)\dot p_i =
@@ -53,14 +54,14 @@ its four-dimensional volume does not change.
 **Why.** The volume of a small blob changes at the rate (outflow minus inflow per unit volume) × volume, and that rate is
 the divergence of the wind:
 
-$$ \nabla\cdot\mathbf f = \sum_{i}\Big(\frac{\partial\dot\theta_i}{\partial\theta_i} + \frac{\partial\dot p_i}{\partial p_i}\Big)
+$$ \nabla\cdot\dot{\mathbf z} = \sum_{i}\Big(\frac{\partial\dot\theta_i}{\partial\theta_i} + \frac{\partial\dot p_i}{\partial p_i}\Big)
 = \sum_i\Big(\frac{\partial^2H}{\partial\theta_i\,\partial p_i} - \frac{\partial^2H}{\partial p_i\,\partial\theta_i}\Big) = 0,\qquad\text{so}\qquad \det\Phi(t) = 1 . \tag{4.3} % anchor 4:liouville
 $$
 
 Here $\Phi(t) = \partial\mathbf z(t)/\partial\mathbf z(0)$ is the Jacobian of the flow: a small change $\delta\mathbf z(0)$ of the start becomes
-$\delta\mathbf z(t) = \Phi(t)\,\delta\mathbf z(0)$, and $\det\Phi$ is the factor by which small volumes grow. The step from $\nabla\cdot\mathbf f = 0$ to
-$\det\Phi = 1$: $\Phi$ obeys $\dot\Phi = D\mathbf f\,\Phi$ with $\Phi(0) = 1$, and for any such matrix $\frac{d}{dt}\det\Phi = \operatorname{tr}(D\mathbf f)\det\Phi$; the trace of
-$D\mathbf f$ is the divergence, zero, so $\det\Phi$ stays 1.
+$\delta\mathbf z(t) = \Phi(t)\,\delta\mathbf z(0)$, and $\det\Phi$ is the factor by which small volumes grow. The step from $\nabla\cdot\dot{\mathbf z} = 0$ to
+$\det\Phi = 1$: $\Phi$ obeys $\dot\Phi = D\dot{\mathbf z}\,\Phi$ with $\Phi(0) = 1$, and for any such matrix $\frac{d}{dt}\det\Phi = \operatorname{tr}(D\dot{\mathbf z})\det\Phi$; the trace of
+$D\dot{\mathbf z}$ is the divergence, zero, so $\det\Phi$ stays 1.
 
 **Meaning.** The flow is like an incompressible fluid. It can squeeze a blob in one direction only by stretching it in
 another. There is nowhere for motions to pile up: a Hamiltonian system has no attractor, no state that nearby motions all

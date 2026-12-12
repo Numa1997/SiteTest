@@ -23,7 +23,7 @@ pendulum can be trusted for that long, because its energy, which the real pendul
 
 ## 20.2 What was watched: the disc map
 
-Each strike of the hanging pendulum is a point on the spin and fold axes (8:XY), where the strikes of one energy form a circle
+Each strike of the hanging pendulum is a point on the spin and fold axes {8:XY}, where the strikes of one energy form a circle
 of radius $\sqrt E$. A square grid of 1024 × 1024 points was laid over the disc out to $E_{\max} = 600$ J:
 
 $$ X_j = -\sqrt{E_{\max}} + (j + 1)\,\frac{2\sqrt{E_{\max}}}{1024},\qquad
@@ -38,10 +38,10 @@ is shifted half a cell from a grid centred on the disc, whose points would sit a
 Either count differs from $\pi/4 \cdot 1024^2$ by about 100 points, the usual ragged edge of a disc drawn on squares (check
 `20.grid`).
 
-Every point, with its twin (5:gap), was followed for 9 360 000 steps of $\Delta t = 1/2400$ s, that is 3900 s
+Every point, with its twin {5:gap}, was followed for 9 360 000 steps of $\Delta t = 1/2400$ s, that is 3900 s
 (check `20.steps`), and the step at which the twins first stood 0.1 apart was stored.
 
-**Not the window map.** Chapter 15's window map (15:window) is a different grid of 8 294 400 strikes over a different region,
+**Not the window map.** Chapter 15's window map {15:window} is a different grid of 8 294 400 strikes over a different region,
 watched 958 s. Its share of 42.13 % and this chapter's 16.93 % count different things and are not to be compared.
 
 ## 20.3 Why the clock was made finer
@@ -70,7 +70,7 @@ Growth", located in the table of contents, text not read). The power $\Delta t^4
 **Why energy.** The pendulum has no friction (chapter 1): its energy $E_0$ must stay exactly what the strike gave it. So any
 change in the computed energy is the computer's own error, and it is the easiest error to measure.
 
-**What was found** (Fact, note 20.2). With the step used for the earlier long watches, 1/1200 s (A:steps), the energy of
+**What was found** (Fact, note 20.2). With the step used for the earlier long watches, 1/1200 s {A:steps}, the energy of
 the hardest strikes had drifted by up to 2.5 % by 2000 s. At 600 J, 2.5 % is 15 J, as if the pendulum had been struck a
 second time.
 
@@ -125,7 +125,7 @@ numbers replace the older ones.
 
 ## 20.5 How many part, and when
 
-A parting stored at step $n^*$ happened at (5:tstar)
+A parting stored at step $n^*$ happened at {5:tstar}
 
 $$ t^* = n^*\,\Delta t = \frac{n^*}{2400}\ \mathrm s . \tag{20.4} % anchor 20:tstar $$
 
@@ -159,33 +159,33 @@ ends of the two older watches; a label marks 16.9 % at 3900 s. The curve has not
 Played back in time, the disc map fills in a fixed order (Fact: Figures 20.2 and 20.3).
 
 - In the first second a few points light up along the lines at 60°, the separatrix directions where the elbow just folds over
-  (9:chis).
+  {9:chis}.
 - By ten seconds the ring between 9.8 and 39.2 J is mostly lit. These are the energies at which one rod or both can just go
   over the top: $2U_2 = 9.8$ J lifts the lower rod over, $2(U_1 + U_2) = 39.2$ J both (chapter 1). Points that part between
   10 and 100 s fill in later, some of them below 9.8 J.
 - The middle stays black: a gentle strike swings calmly and its twin never leaves it.
-- Further out the lit region narrows into four arms, the trunks of chapter 18 (18:tree) seen on the disc, thinner the harder
+- Further out the lit region narrows into four arms, the trunks of chapter 18 {18:tree} seen on the disc, thinner the harder
   the strike; between them the black returns, because a very hard strike whirls the rods round in an orderly way.
 - The late partings sit at the outer ends of the arms and along their edges.
 
-Colour on every picture of this chapter is the parting time alone, on the Fig. 13 scale (15:scale); black is "not parted by
+Colour on every picture of this chapter is the parting time alone, on the Fig. 13 scale {15:scale}; black is "not parted by
 3900 s".
 
 **Figure 20.2: Play the hour back** (page block "Play the hour back"). The whole disc map, 823 471 points out to 600 J,
 replayed from the stored parting times: each point turns from black to its colour at the moment its twins parted. Speeds: real
 time, 10 or 100 times faster; at 100 times the hour takes 39 s. Axes: $X$ across and $Y$ up, in $\sqrt{\mathrm J}$, as in
-(20.1). Colour by 15:scale. Nothing is computed while it plays.
+(20.1). Colour by {15:scale}. Nothing is computed while it plays.
 
 **Figure 20.3** (page Figure 54.2). The middle of the disc map at the end of the watch, 3900 s, enlarged: the black, calm
 centre, the bright, quick arms along the 60° lines, and fine late-parting fringes between them. Axes and colour as in
 Figure 20.2.
 
 **Figure 20.4** (page Figure 54.3), the film "The eye, in time", 3 min 15 s, 17 scenes, from the 823 471 stored partings.
-Scenes 1 to 12 are flat maps: one strike and its twin, every strike as a point, the paper straightened (8:XY), then a
+Scenes 1 to 12 are flat maps: one strike and its twin, every strike as a point, the paper straightened {8:XY}, then a
 clock that lights each point at its parting time. Scenes 13 to 17 are three-dimensional. Height there is the parting speed,
 $1/t^*$, in partings per second, up = faster: 5 per second (parted at 0.2 s), 1 per second (1 s), 0.5 per second (2 s); a
 point that never parted stays on the floor, and a ruler on screen says so (check `20.film`). Colour is the same parting time
-as in the flat scenes (15:scale), so tall points are early and low ones late.
+as in the flat scenes {15:scale}, so tall points are early and low ones late.
 
 > **Key result.** Watched for 3900 s with a step of 1/2400 s and the energy put back after every step (20.3), the energy error
 > stays at $3.8\times10^{-11}$ and 16.93 % of the disc map's 823 471 points part (20.5), a lower bound. 95 % of those part
@@ -219,7 +219,7 @@ by 3900 s, pendulum and twin, is stored in R2 `data/fig13/fractal-time/eye-live/
 
 20.2 The step and the projection: `tools/fig13/eye_live/dp_kernel.c` (projection after each step, $\nabla H$ at line 17);
 the energy errors (2.5 % by 2000 s with 1/1200 s; $3.8\times10^{-11}$ with both remedies): `notes/fig13/eye-live/state.md`,
-8 December. Step sizes of the other maps: appendix A (A:steps).
+8 December. Step sizes of the other maps: appendix A {A:steps}.
 
 20.3 The 96.6 % and the 831 points: R2 `data/fig13/fractal-time/eye-live/v1/checks/check2000.json`.
 

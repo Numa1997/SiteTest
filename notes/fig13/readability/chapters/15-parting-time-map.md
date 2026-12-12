@@ -6,14 +6,14 @@ Fixes: audit 1.2.1 (colour scale backwards in sec. 40), 1.2.5 ("the eye" names t
        chapters; 3-D axes not stated); derivation-check §2 rows "40", "42 vs 54" (with the 4 361 866 slip of that row
        corrected: 42.13 % is of 8 294 400)
 Provides anchors: 15:scale (15.4)–(15.6), 15:window (15.3) and the share table
-Notation added: Σ(t), share of the strikes of a map parted by the time t (1); ς, position of a parted strike on the
-                colour bar, 0 to 1 (1). Both from the free letters of notation.md §6. The approved scale's own notes call
-                the position s and the log time u; s is the Jacobi arc length (ch. 17) and u the weight of ch. 8, so here
-                they are ς and ln t.
-Open: (1) the scale's two curves F and G are described from the approved formula and the measured shares; the script that
+Notation added: Σ(t), share of the strikes of a map parted by the time t (1), from the free letters of notation.md §6.
+                Seam repair (12 Dec): the position of a parted strike on the colour bar is the upright word pos (0 to 1),
+                and the scale's two curves are crowd and even, because ς is chapter 3's mode coordinate, F the force and
+                G = ½M₀⁻¹. The approved scale's own notes call them s, F, G and the log time u; s is the Jacobi arc length
+                (ch. 17) and u the weight of ch. 8, so here they are pos, crowd, even and ln t.
+Open: (1) the scale's two curves crowd and even (F and G of the approved notes) are described from the approved formula and the measured shares; the script that
       made them is not in the repository (Data note 15.4). (2) Film 14 is painted on the earlier colour scale, opposite
-      to (15.4) (Data note 15.5); Numa decides whether its caption says so or the film is repainted. (3) Σ and ς are new
-      letters for the assembly to merge.
+      to (15.4) (Data note 15.5); Numa decides whether its caption says so or the film is repainted. (3) Σ is merged into notation.md (seam repair).
 ```
 
 # 15 The parting time as a map
@@ -44,7 +44,7 @@ $$ t^*(\mathbf p) = \min\{\,t : d(t) \ge 0.1\,\}. \tag{15.1} $$
 - A strike is followed for a fixed time, the **watch** $t_w$. If $d$ has not reached 0.1 by $t_w$, the strike is **not
   parted within the watch**. It has no $t^*$ on this map; it may part later.
 - The **window map** is $t^*$ over $3840 \times 2160 = 8\,294\,400$ strikes evenly spaced over the window
-  $|p_1| \le 35.6$, $|p_2| \le 20\ \mathrm{kg\,m^2/s}$, watched for $t_w = 958$ s (`notation.md` §7). The steps of the
+  $|p_1| \le 35.56$, $|p_2| \le 20\ \mathrm{kg\,m^2/s}$, watched for $t_w = 958$ s (`notation.md` §7). The steps of the
   computation are in appendix A {A:steps}.
 
 The window map is one data set. "The eye" is not: it is the *shape* that every map of the sheet shows, pupil, iris and two
@@ -122,23 +122,23 @@ $$ \ln\big(t / 1\ \mathrm s\big), \tag{15.4} $$
 
 on which equal *ratios* of time get equal steps: 1 s to 10 s is as long as 100 s to 1000 s.
 
-**The position on the colour bar.** Each parted strike gets a number $\varsigma$ between 0 and 1, its place on the bar, and $\varsigma$
+**The position on the colour bar.** Each parted strike gets a number $\mathrm{pos}$ between 0 and 1, its place on the bar, and $\mathrm{pos}$
 decides the colour. For $t^* \le 2000$ s
 
-$$ \varsigma = 1 - \big[\,0.7\,F(\ln t^*) + 0.3\,G(\ln t^*)\,\big]. \tag{15.5} % anchor 15:scale $$
+$$ \mathrm{pos} = 1 - \big[\,0.7\,\mathrm{crowd}(\ln t^*) + 0.3\,\mathrm{even}(\ln t^*)\,\big]. \tag{15.5} % anchor 15:scale $$
 
-Both $F$ and $G$ rise from 0 to 1 as $\ln t$ runs over the range of the scale, so $\varsigma$ falls from 1 (earliest) to near 0
+Both $\mathrm{crowd}$ and $\mathrm{even}$ rise from 0 to 1 as $\ln t$ runs over the range of the scale, so $\mathrm{pos}$ falls from 1 (earliest) to near 0
 (latest).
 
-- $G$ is even in $\ln t$: equal ratios of time, equal steps of colour.
-- $F$ follows the partings themselves: it rises steeply where many strikes part and slowly where few do, so that the colour
+- $\mathrm{even}$ is even in $\ln t$: equal ratios of time, equal steps of colour.
+- $\mathrm{crowd}$ follows the partings themselves: it rises steeply where many strikes part and slowly where few do, so that the colour
   changes fastest where the picture holds the most points. It was measured once on the stored disc map up to 2000 s and
   then **frozen**: it is the same function on every picture, whatever map or watch the picture shows.
 
-(Description of $F$ and $G$: Inference. The formula (15.5) and "F frozen from the stored eye to 2000 s" are the approved
-definition, project decision of 8 December 2026; the shares of the bar measured on it (Data note 15.4) are what such an $F$
-and $G$ give: 53 % of the bar for partings between 1 s and 10 s, where most strikes part, against 10 % for 100 s to
-1000 s. The script that built $F$ and $G$ is not in the repository; Data note 15.4.)
+(Description of $\mathrm{crowd}$ and $\mathrm{even}$: Inference. The formula (15.5) and "F frozen from the stored eye to 2000 s" (the approved notes call $\mathrm{crowd}$ F and $\mathrm{even}$ G) are the approved
+definition, project decision of 8 December 2026; the shares of the bar measured on it (Data note 15.4) are what such a $\mathrm{crowd}$
+and $\mathrm{even}$ give: 53 % of the bar for partings between 1 s and 10 s, where most strikes part, against 10 % for 100 s to
+1000 s. The script that built $\mathrm{crowd}$ and $\mathrm{even}$ is not in the repository; Data note 15.4.)
 
 The weights say how the bar is shared: seven tenths of it follows where the partings are, three tenths keeps every decade
 of time visible, even a decade in which almost nothing parts.
@@ -146,24 +146,24 @@ of time visible, even a decade in which almost nothing parts.
 **After 2000 s.** A strike can part after 2000 s on a longer watch. Its colour must stay darker than every earlier one and
 must never become black, because black is reserved for "not parted". The tail
 
-$$ \varsigma(t) = \frac{\varsigma(2000\ \mathrm s)}{1 + \log_{10}(t/2000\ \mathrm s)}, \qquad t > 2000\ \mathrm s, \tag{15.6} $$
+$$ \mathrm{pos}(t) = \frac{\mathrm{pos}(2000\ \mathrm s)}{1 + \log_{10}(t/2000\ \mathrm s)}, \qquad t > 2000\ \mathrm s, \tag{15.6} $$
 
 does both. At $t = 2000$ s the denominator is 1, so the tail joins (15.5) without a jump. Each further factor of ten in
-time adds 1 to the denominator, so $\varsigma$ keeps falling, by less and less, and is never zero for any finite $t$. Check with the
-stored values (Fact: Data note 15.4): $\varsigma(2000\ \mathrm s) = 0.06$, so (15.6) gives
-$\varsigma(20\,000\ \mathrm s) = 0.06/2 = 0.03$ and $\varsigma(200\,000\ \mathrm s) = 0.06/3 = 0.02$, the two stored values. At 958 s the
-stored value is $\varsigma = 0.0961$.
+time adds 1 to the denominator, so $\mathrm{pos}$ keeps falling, by less and less, and is never zero for any finite $t$. Check with the
+stored values (Fact: Data note 15.4): $\mathrm{pos}(2000\ \mathrm s) = 0.06$, so (15.6) gives
+$\mathrm{pos}(20\,000\ \mathrm s) = 0.06/2 = 0.03$ and $\mathrm{pos}(200\,000\ \mathrm s) = 0.06/3 = 0.02$, the two stored values. At 958 s the
+stored value is $\mathrm{pos} = 0.0961$.
 
-**The colours.** The position $\varsigma$ is turned into a colour along one ramp of reds, from dark to bright:
+**The colours.** The position $\mathrm{pos}$ is turned into a colour along one ramp of reds, from dark to bright:
 
 | | not parted | latest partings | | | | | earliest partings |
 |---|---|---|---|---|---|---|---|
 | colour | black | `#5a000c` | `#6a0010` | `#d01020` | `#ff6b5e` | `#ff9a2e` | `#ffe94a` |
 | reads as | black | very dark red | dark red | red | light red | orange | yellow |
 
-Black means "not parted within the watch". A parted strike runs from dark red ($\varsigma$ near 0, the latest partings) through
-red and orange to yellow ($\varsigma$ near 1, the earliest). **Yellow is first, dark red is last, black has not parted.** The
-lightness rises strictly along the ramp, from $L^* = 16.5$ at the dark end to $91.7$ at the yellow end (Fact: Data note
+Black means "not parted within the watch". A parted strike runs from dark red ($\mathrm{pos}$ near 0, the latest partings) through
+red and orange to yellow ($\mathrm{pos}$ near 1, the earliest). **Yellow is first, dark red is last, black has not parted.** The
+lightness rises strictly along the ramp, from 16.5 at the dark end to 91.7 at the yellow end (CIELAB lightness, on a scale of 0 to 100) (Fact: Data note
 15.4), so the order of times is also the order from dark to light, and it survives a grey print.
 
 Why this direction (Opinion): the eye is drawn to light colours first, and the first partings are the strongest chaos;
@@ -195,11 +195,11 @@ page text, not checked against the film here; Open.)
 
 ## 15.7 Checks
 
-*Units and range.* $\ln(t/1\ \mathrm s)$ is a pure number; (15.5) and (15.6) give $\varsigma \in (0, 1]$: in (15.5) because
-$0 \le 0.7F + 0.3G \le 1$; in (15.6) because $\varsigma(2000\ \mathrm s) > 0$ and the denominator is at least 1.
+*Units and range.* $\ln(t/1\ \mathrm s)$ is a pure number; (15.5) and (15.6) give $\mathrm{pos} \in (0, 1]$: in (15.5) because
+$0 \le 0.7\mathrm{crowd} + 0.3\mathrm{even} \le 1$; in (15.6) because $\mathrm{pos}(2000\ \mathrm s) > 0$ and the denominator is at least 1.
 
-*Monotone.* $F$ and $G$ both rise with $\ln t$, so (15.5) falls; (15.6) falls because $\log_{10}$ rises. A later parting is
-always darker. At $t = 2000$ s both formulas give $\varsigma(2000\ \mathrm s)$: no step in colour.
+*Monotone.* $\mathrm{crowd}$ and $\mathrm{even}$ both rise with $\ln t$, so (15.5) falls; (15.6) falls because $\log_{10}$ rises. A later parting is
+always darker. At $t = 2000$ s both formulas give $\mathrm{pos}(2000\ \mathrm s)$: no step in colour.
 
 *Counting.* (15.2) at 958 s: $0.4213 \times 8\,294\,400 = 3\,494\,431$ strikes parted on the window map (Inference,
 arithmetic; the stored count is not quoted on the page).
@@ -216,12 +216,12 @@ arithmetic; the stored count is not quoted on the page).
 
 1. Use the table of §15.3 to find what share of the window parts between 10 s and 95.8 s, and how many strikes that is.
    (Answer: 10.06 %, about 834 000 strikes.)
-2. With (15.6) and $\varsigma(2000\ \mathrm s) = 0.06$, find the time at which $\varsigma = 0.015$. Explain why no finite time gives
-   $\varsigma = 0$. (Answer: $1 + \log_{10}(t/2000) = 4$, $t = 2\times10^6$ s, about 23 days.)
+2. With (15.6) and $\mathrm{pos}(2000\ \mathrm s) = 0.06$, find the time at which $\mathrm{pos} = 0.015$. Explain why no finite time gives
+   $\mathrm{pos} = 0$. (Answer: $1 + \log_{10}(t/2000) = 4$, $t = 2\times10^6$ s, about 23 days.)
 3. A map is watched 31.9 s and shows a black stripe 2 pixels wide. Watched 95.8 s, the stripe is gone. Is the stripe a
    border of the motion? What watch would you need before you call a stripe a border? (Answer in §15.4.)
 4. Two strikes part at 2 s and 20 s; two others at 200 s and 2000 s. On a scale even in $t$, which pair is further
-   apart in colour? On $G$ alone? (Answer: even in $t$, the second pair, by a factor 100; on $G$, both pairs are one
+   apart in colour? On $\mathrm{even}$ alone? (Answer: even in $t$, the second pair, by a factor 100; on $\mathrm{even}$, both pairs are one
    decade apart and get the same step.)
 
 ---

@@ -28,14 +28,14 @@ Open: (1) the text beside the shape station (page, "Move the mass and the length
 An instrument is only as honest as its legend. A barometer whose dial says "fair" and "stormy" but not "hPa" can be read,
 but not checked. This appendix is the legend of every picture on the Fig. 13 page: what each mark is, which equation draws it,
 its axes and units, and where the drawing differs from the model. The physics is in the chapters; here is only how it reaches
-the screen. Every colour that encodes a parting time is the Fig. 13 scale of chapter 15 (15:scale) and is not described again.
+the screen. Every colour that encodes a parting time is the Fig. 13 scale of chapter 15 {15:scale} and is not described again.
 
 ## B.2 The sheet (page Fig. 13)
 
-**A cell's place: the strike.** Each of the hundred cells is one strike of the hanging pendulum (2:sheet). The small numbers
+**A cell's place: the strike.** Each of the hundred cells is one strike of the hanging pendulum {2:sheet}. The small numbers
 along the left edge are $p_2$ of each row, those along the bottom $p_1$ of each column, in kg·m²/s.
 
-**A cell's drawing.** The path of that pendulum's tip (2:tip), in metres, with the pin at the cell's centre; 2 m, the full
+**A cell's drawing.** The path of that pendulum's tip {2:tip}, in metres, with the pin at the cell's centre; 2 m, the full
 reach of the two rods, is 0.4 of the cell's shorter side. The button **Rods** draws the two rods themselves.
 
 **The glow.** The map value $v$ for the strike at that point of the sheet (chapter 5), from 921 600 strikes, each with its
@@ -44,7 +44,7 @@ scale of chapter 15; it is the older, short-watch map.
 
 **Press Energy limits** (interface text of page sec. 5). The button draws the curves of chapter 6 on the sheet: the green
 ellipse is $K = 2U_2 = 9.8$ J (the pupil's edge), the yellow one $K = 2(U_1 + U_2) = 39.2$ J, both from the strike energy of
-chapter 2 with the sliders' values; the dashed lines are the fold-through directions (9:fold) in their general form.
+chapter 2 with the sliders' values; the dashed lines are the fold-through directions {9:fold} in their general form.
 
 **The pinned pendulum.** The page opens with the butterfly's strike $(p_1, p_2) = (3.557, 12.211)$ kg·m²/s pinned; a tap on a
 cell pins another. A ring marks the pinned strike. Dragging the ring strikes the pinned pendulum afresh at the strike under the
@@ -57,7 +57,7 @@ second. The small picture has three views:
    Left and right edges are the same line, as are top and bottom: the square is a torus cut open and laid flat. A rod that
    goes over the top leaves through one edge and returns through the opposite one. The path is kept from the moment of
    pinning.
-3. **Section**: the strobe of chapter 4 (4:strobe): one dot at $(\theta_2, p_2)$ each time the upper rod passes straight down,
+3. **Section**: the strobe of chapter 4 {4:strobe}: one dot at $(\theta_2, p_2)$ each time the upper rod passes straight down,
    $\theta_1 = 0 \pmod{2\pi}$. The moment of passing is found inside one integration step of 1/4500 s by a straight line
    between the two states on either side. **Backward passes are mirrored**, see B.2.4.
 
@@ -106,7 +106,7 @@ chapter 4. (Inference from the derivation.)
 
 ## B.3 The plate (interface text of page sec. 11)
 
-The hundred live pendulums are integrated with the classical fourth-order Runge–Kutta step of 1/4500 s (A:steps). The tip
+The hundred live pendulums are integrated with the classical fourth-order Runge–Kutta step of 1/4500 s {A:steps}. The tip
 is recorded every fifth step, $4500/5 = 900$ points a second (check `B.plate`). Each short piece of path deposits light on the
 pixels it crosses, the same amount per unit length, so a place the tip visits ten times is ten times as exposed: the
 brightness counts passes, as on a long-exposure photograph. Call that exposure $\Xi$.
@@ -127,8 +127,8 @@ computed once, offline, and is shown as an image under the plate.
 
 ### The shape station (#shapes; interface text of page secs. 9 and 53)
 
-**What it shows.** The parting-time map of one pendulum shape: across, the spin $X$; up, the fold $Y$ (8:XY, in the shape's own
-units, energy $m_1 g l_1$); each pixel a strike; colour its parting time on 15:scale, from 0.3 s to the end of the watch,
+**What it shows.** The parting-time map of one pendulum shape: across, the spin $X$; up, the fold $Y$ ({8:XY}, in the shape's own
+units, energy $m_1 g l_1$); each pixel a strike; colour its parting time on {15:scale}, from 0.3 s to the end of the watch,
 31.9 s, which is $100\sqrt{l_1/g}$ (check `B.watch`); "not parted within 31.9 s" in its own colour.
 
 **The controls.** Two bars, one for the mass ratio $\mu = m_2/m_1$ and one for the length ratio $\lambda = l_2/l_1$ (chapter
@@ -156,7 +156,7 @@ freely"); it should be rewritten from the station's own text above.
 **What each drawn thing is** (Fact: page sec. 37).
 
 - **The rods**: $\theta_1, \theta_2$ of the live run. The pen at the tip draws $x = l(\sin\theta_1 + \sin\theta_2)$,
-  $h = -l(\cos\theta_1 + \cos\theta_2)$ (2:tip; $h$ is height, negative below the pin; check `B.pen`). The trail is the last
+  $h = -l(\cos\theta_1 + \cos\theta_2)$ ({2:tip}; $h$ is height, negative below the pin; check `B.pen`). The trail is the last
   0.8 s while the pendulum is free or being searched for, the last two laps once caught.
 - **The motor**: six stator coils glow in proportion to the current $|I| = |\tau|/k_t$. The motor constant $k_t = 2.5$ N·m/A
   is assumed (a direct-drive torque motor; 60 N·m at 24 A); it is not part of the model, which takes the torque $\tau$ as
@@ -194,7 +194,7 @@ so the motion is computed as one watches, never recorded.
 
 Figure 20.2 of chapter 20. The station is a player of a finished recording: *Play*/*Pause*, speed real time, 10 or 100 times
 faster (pendulum seconds per second), *Restart* from 0 s; a clock in pendulum seconds. Across, the spin of the strike; up, its
-fold (8:XY), out to 600 J. Colour by 15:scale, black not parted. Nothing is computed; every colour comes from the stored
+fold {8:XY}, out to 600 J. Colour by {15:scale}, black not parted. Nothing is computed; every colour comes from the stored
 parting step.
 
 ### The films panel
@@ -235,24 +235,24 @@ parts.md (Inference where a figure sits outside a numbered section). Page lines 
 | 9 | Three moves (660) | 8 | grey: the old $p_1, p_2$ grid carried along; wine: the 9.8 and 39.2 J energies; dashed gold and blue: spin and fold directions | the plane of strikes | — |
 | 10 | Two strikers (682) | 8 | hammer at 16/11 of a rod length below the pin (pure spin); motor at the elbow (pure fold); right: a machine with no tie | sketch | — |
 | 11 | The elbow's valley (696), page Figure 8.1 (1107) | 9 | the floor $L^2/2I(\Delta)$ in units of $X^2$: 1 straight, 4 folded; strikes 55° (swings, turns back at ±142°) and 65° (folds through) from pure spin | across $\Delta$, rad; up energy / $X^2$ | — |
-| 12 | Where closed orbits live (725) | 12 | lines where the lower rod's angle at a pass changes sign; small rings = the 228 motions of the catalogue; lines drawn wider than they are | across $p_1$ ±35.6, up $p_2$ ±20, kg·m²/s | stability from one lap of the linearised motion; its marks are in the page's legend, not described here |
+| 12 | Where closed orbits live (725) | 12 | lines where the lower rod's angle at a pass changes sign; small rings = the 228 motions of the catalogue; lines drawn wider than they are | across $p_1$ ±35.56, up $p_2$ ±20, kg·m²/s | stability from one lap of the linearised motion; its marks are in the page's legend, not described here |
 | 13 | Zoom into the border (744) | 19 | successive zooms; the factor 1.37 is $2^{0.45}$ (check `B.zoom`) | as row 12 | $v$ |
 | 14 | The catalogue viewer (763) | 12 | one closed drawing at a time with its facts | tip path, m | — |
 | 15 | Change the pendulum, keep the question (798) | 10 | circles: the three energies $\mu\lambda$, $1 + 2\mu$ (dashed), $1 + 2\mu + \mu\lambda$, in $m_1 g l_1$ (check `B.circles`); two lines at $\pm\chi_s$, $\cos^2\chi_s = I_f/I_s$ | $X$ across, $Y$ up, in $\sqrt{m_1 g l_1}$; each window reaches 16 times the top energy at its edge | $v$; watch in units of $\sqrt{l_1/g}$, 20.87 = 6.67 s (check `B.watch`) |
-| 16 | Why the units seem to matter (813) | 10 | ellipses at $mgl$, $3mgl$ (dashed), $4mgl$; blue: the fold-through lines | across $p_1$ ±35.6, up $p_2$ ±20, kg·m²/s | $v$, watch 6.67 s |
-| 17 | The shape station (#shapes) | 10 | B.4 | $X$, $Y$ in the shape's units | 15:scale, watch 31.9 s |
+| 16 | Why the units seem to matter (813) | 10 | ellipses at $mgl$, $3mgl$ (dashed), $4mgl$; blue: the fold-through lines | across $p_1$ ±35.56, up $p_2$ ±20, kg·m²/s | $v$, watch 6.67 s |
+| 17 | The shape station (#shapes) | 10 | B.4 | $X$, $Y$ in the shape's units | {15:scale}, watch 31.9 s |
 | 18 | The phases of the catch program (1514, page "Fig. 1" of sec. 35) | 14; B.4 | five phases; arrows carry the condition that changes the phase | diagram | — |
 | 19 | The catch station (#catch) | 14; B.4 | B.4 | pendulum in m; torque arc $|\tau|/60$ N·m | — |
 | 20 | Page Figure 42.1 (1655) | 15 | the window map's share parted against the watch length | across $t_w$, s; up share, % | — |
-| 21 | Film 14, "One kick, one map, one book", 6:22 (1666) | 15, 16 | a clock hand sweeps 0.3 to 958 s; a strobe makes a section; the map stands up as a wall | as the window map | 15:scale |
+| 21 | Film 14, "One kick, one map, one book", 6:22 (1666) | 15, 16 | a clock hand sweeps 0.3 to 958 s; a strobe makes a section; the map stands up as a wall | as the window map | {15:scale} |
 | 22 | Film 13, "A ruler for the pendulum", 9:03 (1741) | 17 | the machine, the breathing ellipse, the fixed dome, the strobe islands, the Jacobi ruler | various, labelled on screen | — |
 | 23 | Page Figure 50.1 (1758) | 18, as Figure 18.1 | dots with standard errors; wine line: fit (18.4); dashed: $1/E$ | across $E$, J, log; up $\chi_w$, degrees, log | — |
 | 24 | Page Figure 53.1 (1803) | 10 | share parted within 31.9 s on each of the 48 maps of the $\mu\lambda = 1$ line; dashed: equal rods | across the shape parameter (log), up share, % | — |
-| 25 | Page Figure 53.2, film of the $\mu\lambda = 1$ line, 43 s (1870) | 10 | each shape beside its map; between stored maps a cross-fade (a blend, not a map) | $X$, $Y$ | 15:scale, watch 31.9 s |
+| 25 | Page Figure 53.2, film of the $\mu\lambda = 1$ line, 43 s (1870) | 10 | each shape beside its map; between stored maps a cross-fade (a blend, not a map) | $X$, $Y$ | {15:scale}, watch 31.9 s |
 | 26 | Page Figure 54.1 (1892) | 20, as Figure 20.1 | cumulative share; dashed at 958 s and 2000 s | across $t$, s, log; up share, % | — |
-| 27 | Play the hour back (#eye-live) | 20, as Figure 20.2 | B.4 | $X$, $Y$ in √J, to 600 J | 15:scale, black not parted |
-| 28 | Page Figure 54.2 (1918) | 20, as Figure 20.3 | the middle of the disc map at 3900 s | $X$, $Y$ in √J | 15:scale |
-| 29 | Page Figure 54.3, film "The eye, in time", 3:15 (1923) | 20, as Figure 20.4 | 17 scenes; scenes 13 to 17 in 3-D, height $1/t^*$ in partings per second, up = faster | $X$, $Y$ in √J; height 1/s | 15:scale |
+| 27 | Play the hour back (#eye-live) | 20, as Figure 20.2 | B.4 | $X$, $Y$ in √J, to 600 J | {15:scale}, black not parted |
+| 28 | Page Figure 54.2 (1918) | 20, as Figure 20.3 | the middle of the disc map at 3900 s | $X$, $Y$ in √J | {15:scale} |
+| 29 | Page Figure 54.3, film "The eye, in time", 3:15 (1923) | 20, as Figure 20.4 | 17 scenes; scenes 13 to 17 in 3-D, height $1/t^*$ in partings per second, up = faster | $X$, $Y$ in √J; height 1/s | {15:scale} |
 
 Not on the list: the butterfly dashboard and the other "Inside Fig. 13" pieces (wheel, turning, bell, dive), which chapter 13's
 dashboard box owns, and the films panel's other films, which are registered with the chapters that show them.

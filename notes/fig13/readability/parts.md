@@ -70,7 +70,7 @@ and the anchors it provides.
 **Must add.** Ch. 0: the one question (strike once; when can you predict, and why?); how to read the page (★ = skippable,
 Fact/Inference/Opinion marks, films as illustrations); the reader's notation table (the reader-facing rows of
 `notation.md` §2, no apparatus rows); an abstract of about 120 words. Ch. 1: take `sample-machine.md` and apply the three
-changes of `notation.md` §5 (det M for D, t_b for ε, V = 0 hanging); add the two symmetries, (1.19) mirror
+changes of `notation.md` §5 (det M for D, t_b for ε, V = 0 hanging); add the two symmetries, (1.19) mirror (left-right)
 (θ, p) → (−θ, −p) with the one-line check, (1.20) time reversal R with its fixed set of four planes. Ch. 3: normal modes
 of the hanging pendulum for any rods: linearise (1.15) at θ = 0, det(U − ω²M₀) = 0 with U = diag(U₁, U₂); equal rods
 ω = 0.856 and 2.295 √(g/l); the two mode shapes; why gentle strikes are regular (two coupled swings), stated with its
@@ -85,7 +85,7 @@ cited, marked read or located.
   check §0 item 2). Drop "2swap's idea" without saying who 2swap is, or say it.
 - Sec. 2: everything the sample fixed (audit sec. 2; derivation check §2 rows for sec. 2). Sec. 3: the sign-change
   symmetry gets its one-line check (audit sec. 3). The tip (5) in the convention of `notation.md` rule 8.
-- Sec. 3/4: "the range P = 20" becomes the window |p₁| ≤ 35.6, |p₂| ≤ 20.
+- Sec. 3/4: "the range P = 20" becomes the window |p₁| ≤ 35.56, |p₂| ≤ 20.
 - Sec. 44's "fixed points are exactly θ₁ = θ₂ = 0": four planes (audit 1.10.2; derivation check 2.6.3). Also the page's
   Part V problem 3 ("the strikes, and only they"): fix it where it lands (ch. 16 owns the problem; ch. 1 owns the fact).
 - Sec. 12: "Poincaré section" defined inside a UI list; it becomes the strobe of ch. 4. The section mirrors backward passes
@@ -227,7 +227,7 @@ its Jacobian D𝒫 **with the correct area argument** (below); the trace test; F
 acceleration (the force on the pin is the total mass times the centre of mass's acceleration minus the weight), so the
 "about 0.9 kN on average, up to 4.3 kN" can be checked (audit sec. 19); the dashboard box (wheel, waves, turning the
 paper) in apparatus symbols. Ch. 14: **an LQR from scratch** for a bachelor reader: linearise along the orbit (62), the
-cost (64), one dynamic-programming step gives the Riccati recursion (65), with Boyd's lecture as the source.
+cost (64), one dynamic-programming step gives the Riccati recursion (65), with Lall's EE363 lecture as the source (the slides carry Lall's name, not Boyd's; seam repair, 12 Dec).
 
 **Must fix.**
 - Sec. 22: **det J = 1 holds in (θ₂, L), not in (θ₂, p₁).** On the alignment strobe θ₁ = θ₂, the area form is dθ₂ ∧ dL;
@@ -245,7 +245,7 @@ cost (64), one dynamic-programming step gives the Riccati recursion (65), with B
 - Sec. 23: Poincaré–Birkhoff gets SICM §4.5; "a cell of the video's grid": say which video or drop.
 - Sec. 30: the factor 1/20 in the integral term of (59) explained or marked as a tuning choice; sec. 31: the weight 0.05 is
   a choice, say so (audit sec. 30–31).
-- Sec. 32: Gramian, Riccati, dynamic programming explained, Boyd cited (audit sec. 32; derivation check §2, sec. 32).
+- Sec. 32: Gramian, Riccati, dynamic programming explained, Lall's EE363 slides cited (audit sec. 32; derivation check §2, sec. 32).
 - Sec. 34: `design()` out of the prose; ψ → Ψ, a, b → α₀, α₁, c_ψ → α_Ψ, k_ψ → Γ_Ψ; "rotating orbits" → turning rosettes.
 - Part IV: P → L throughout; τ is the motor torque only; Q → **w** (check in `tools/fig13/catch_note_body.html` and the
   controller code, read only, whether (61) and (64) use the same weights, and say so); σ = ±1 dropped; E*, s* → E_B, **z**_B.
@@ -253,15 +253,15 @@ cost (64), one dynamic-programming step gives the Riccati recursion (65), with B
 
 **Sources.** ChaosBook "Invariants" §5.3, §8.4 (marginal multiplier, pairs); Tong §4.2, §4.4; Sussman and Wisdom, SICM §4.5;
 Åström and Furuta 1996, §3 (energy control), <https://www.control.utoronto.ca/~broucke/ece1653s/Intro/ast_fur96.pdf>;
-Boyd, EE363 "Discrete-time LQR", <https://ee363.stanford.edu/lectures/015_dlqr.pdf> (located; read the recursion before
-citing); Ott, Grebogi, Yorke PRL 64 (1990) 1196 (open overview: Wikipedia "Control of chaos").
+S. Lall, EE363 "Linear quadratic regulator: discrete-time finite horizon", <https://ee363.stanford.edu/lectures/015_dlqr.pdf>
+(read by part 4: slides 3, 14, 19, 20); Ott, Grebogi, Yorke PRL 64 (1990) 1196 (open overview: Wikipedia "Control of chaos").
 
 **May assume.** (1.5)–(1.18), (1.19); `2:tip`, `2:sheet`; `4:strobe`, `4:return-map`, `4:pairs`, `4:liouville`;
 `8:strikers` (two blows reach any strike); `9:fold`, `9:Lkept`; `11:lobe`, `11:closure`, `11:scaling`.
 
 **Provides.** `12:shooting` ((50) in 𝒫 form); `12:area` (canonical (θ₂, L), ρ); `12:trace`; `12:floquet` (Λ±, with the
 butterfly's numbers (56)); `12:pb` (Poincaré–Birkhoff); `13:strike` ((46), speeds −25.30, 74.59 rad/s, K = 410.38 J,
-E_B = 390.78 J); `13:pinforce`; `14:power` ((57) dH/dt = τθ̇₁); `14:Lmotor` ((58)); `14:pump` ((59)); `14:Vdecay` ((60));
+E_B = K = 410.38 J with V = 0 hanging; the page's 390.78 J is on the old zero, seam repair 12 Dec); `13:pinforce`; `14:power` ((57) dH/dt = τθ̇₁); `14:Lmotor` ((58)); `14:pump` ((59)); `14:Vdecay` ((60));
 `14:distance` ((61)); `14:lqr` ((62)–(65)); `14:lock` ((66)–(69)).
 
 ---
@@ -337,8 +337,8 @@ median 5.76 s); `16:wall` (the sheet as the wall θ₂ = 0 of the book; the bowl
 **Must add.** Ch. 18: **a source and a short argument for the layer-width law**: first-order theory gives a width
 proportional to the shake ε ∝ 1/E; separatrix-chaos theory allows logarithmic factors, ε ln(1/ε), which make a fitted
 exponent shallower than −1 (Inference from Soskin et al. and Shevchenko; derivation check §2, sec. 50). Ch. 19: the one
-line behind γ = 1 − D_cut for "a fractal set of points times a line" (audit sec. 51); uncertainty written f(d₀) ∝ d₀^γ
-with d₀ the twins' start on the sheet (`notation.md`). Ch. 20: one sentence on the half-cell shift of the grid (91):
+line behind γ = 1 − D_cut for "a fractal set of points times a line" (audit sec. 51); uncertainty written f(υ) ∝ υ^γ
+with υ the shift of a strike on the map grid, not the twins' gap d₀ (`notation.md`; corrected in the seam repair, 12 Dec). Ch. 20: one sentence on the half-cell shift of the grid (91):
 823 471 points, a centred grid would hold 823 592 (derivation check §2, sec. 54). Appendix B: every figure and station:
 what each mark is, its axes and units, and the colour scale by citation of `15:scale`.
 
@@ -355,7 +355,8 @@ what each mark is, its axes and units, and the colour scale by citation of `15:s
 - "Play the hour back": the colour sentence cites `15:scale`; the block becomes numbered.
 - Sec. 38 "Shiriaev and co-workers" needs a real reference (find it with `web-tool-ladder`, free tools only; if none can be
   opened, say "reference not found" rather than citing from memory). It goes to ch. 21 and appendix C (part 1 owns C:
-  report the reference in your final message so it can be added).
+  report the reference in your final message so it can be added). Found by part 6 and added to C in the seam repair:
+  Shiriaev, Freidovich, Gusev, Proc. ACC 2009, St. Louis, p. 3039.
 - Sec. 13, 38, 55, 24: one list of limits for the whole story, each limit with the chapter it belongs to.
 - Page problems 6, 7, 8 of sec. 55 go to ch. 18, 19, 20.
 - Appendix B: sec. 12's mirrored backward passes stated (derivation check §2, sec. 12); "Press Energy limits", the shape

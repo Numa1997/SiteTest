@@ -10,7 +10,8 @@ Open: notation.md writes the uncertainty exponent as f ∝ d₀^γ, and parts.md
       "with d₀ the twins' start". But d₀ is the twins' fixed starting gap, 10⁻⁴, the same for every verdict; the exponent of
       page section 51 is measured by shifting the *strike* on the map grid by 0.1 to 30 grid steps (the page's k). These are
       different quantities, so writing d₀ would make the claim false. This draft uses the free letter υ from notation.md's
-      list for the shift. γ itself is as notation.md has it. Reported as a fault in the shared ground.
+      list for the shift. γ itself is as notation.md has it. Reported as a fault in the shared ground; resolved in the seam
+      repair (12 Dec): notation.md and parts.md now write f(υ) ∝ υ^γ.
 ```
 
 # 19 Into a border: a fractal that looks straight ★
@@ -27,13 +28,13 @@ whatever the wobble. Only darts aimed within $\upsilon$ of the border can land o
 $\upsilon/2$: for a smooth border the wrong landings halve. For a crinkled border they fall by less, because the border
 reaches into more of the map than its straight length suggests. How much less is the subject of this chapter.
 
-For the double pendulum the two countries are the strikes that part and the strikes that do not (the parting test, 5:gap),
+For the double pendulum the two countries are the strikes that part and the strikes that do not (the parting test, {5:gap}),
 and the wobble is how precisely a strike is set. In pictures, without the mathematics: film 15, part 3, "A map of every
 kick", from 2:17.
 
 ## 19.2 Where the border was examined
 
-In the tree of chapter 18 (18:tree), at a few tens of joules, chaos is widespread: around 22.5 J 96 % of a ring parts. Inside
+In the tree of chapter 18 {18:tree}, at a few tens of joules, chaos is widespread: around 22.5 J 96 % of a ring parts. Inside
 this chaotic crown lies a **calm island**, a patch of strikes near the pure fold ($\chi \approx 90°$) that do not part
 (Inference: the page names the island and puts the window on its right edge; with $\chi$ across, as in the tree, "right" is
 the side of larger $\chi$). Two grids of strikes were laid across that edge (Fact, note 19.1):
@@ -65,8 +66,8 @@ dimension** $D$ of the border is defined by
 
 $$ N(\upsilon) \propto \upsilon^{-D}\qquad(\upsilon \to 0). $$
 
-A smooth line of length $\ell$ needs $\ell/\upsilon$ boxes, so $D = 1$; a region of area $\mathcal A$ needs
-$\mathcal A/\upsilon^2$, so $D = 2$.
+A smooth line needs its length divided by $\upsilon$ boxes, so $D = 1$; a region needs its area divided by
+$\upsilon^2$, so $D = 2$.
 
 *Step 3.* The boxes of Step 2 cover the strip of width about $\upsilon$ around the border, and each has area $\upsilon^2$. So
 
@@ -138,7 +139,7 @@ controls were run (Fact, notes 19.1 and 19.3).
 - **The watch length.** A verdict depends on how long one watches ($t_w$): a strike that has not parted by 31.9 s may part by
   958 s. The coarse window's local slope was measured at $t_w = 31.9$, 95.8, 319 and 958 s, and is the same within ±0.05.
   The exponent is a property of the border, not of the watch.
-- **A claim that did not survive.** Earlier box counts of the window map's border (15:window) give a local slope that bends
+- **A claim that did not survive.** Earlier box counts of the window map's border {15:window} give a local slope that bends
   from 1.2 to 1.8 across the scales. A bending slope is no dimension, so none is claimed for that border.
 
 ## 19.7 A fractal that looks straight
