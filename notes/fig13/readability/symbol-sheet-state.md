@@ -22,5 +22,7 @@ Commits as Numa Koudsie, no attribution lines. PR notes only, merge it myself. R
 - Plain μ, λ for the ratios; I_b bend inertia; χ angle from pure spin; t₀ time unit; κ curvature; anchors `{N:key}`.
 - Parts: 1 = ch 0–4 + C; 2 = ch 5–8; 3 = ch 9–11; 4 = ch 12–14; 5 = ch 15–17 + A; 6 = ch 18–21 + B.
 
+- PR 281 merged (squash 0d19fc0).
+
 ## Left
-- PR, merge, final report.
+- Nothing. Next step belongs to the coordinator: one rewrite thread per part of `parts.md`.
