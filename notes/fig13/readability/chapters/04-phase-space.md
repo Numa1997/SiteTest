@@ -69,7 +69,8 @@ fall into. This is the difference between the frictionless pendulum and any real
 theorem states that the area of phase space is invariant under any Hamiltonian evolution", in the words of §4.6.1;
 Meiss, Scholarpedia, "Hamiltonian systems", Liouville's theorem section.)
 
-★ **More than volume.** The flow keeps a finer thing than volume. Take a closed loop of states and carry every point
+**More than volume.** The flow keeps a finer thing than volume (§4.5 needs this result; only the step-by-step proof
+(4.4) may be skipped ★). Take a closed loop of states and carry every point
 along with the flow for the same time. The integral $\oint\mathbf p\cdot d\boldsymbol\theta$ does not change:
 
 $$ \frac{d}{dt}\oint\mathbf p\cdot d\boldsymbol\theta = \oint\big(\dot{\mathbf p}\cdot d\boldsymbol\theta + \mathbf p\cdot d\dot{\boldsymbol\theta}\big)
@@ -132,7 +133,7 @@ $(\theta_2, p_2, E)$; chapter 16 places the sheet of strikes in it as a wall {16
 **Backward passes, mirrored.** A backward pass at the state $(0, \theta_2, p_1, p_2)$ is, by the mirror (1.19), a forward pass of
 the mirror-image motion at $(0, -\theta_2, -p_1, -p_2)$. So recording a backward pass at $(-\theta_2, -p_2)$ draws a forward pass of a
 true motion on the same leaf, and the strobe can use both passes without leaving the rule. Fig. 13's own section picture
-does this (Fact: derivation check, section 2, row for sec. 12, verdict U; how it is drawn is appendix B {B:figures}).
+does this (how it is drawn is appendix B {B:figures}).
 
 The strobe is what other books call a **Poincaré section**; "strobe" is used here so that the word "section" can stay with
 the parts of this text. Film 14, "One kick, one map, one book" (page sec. 43), shows the strobe flashing and the leaves
@@ -280,11 +281,15 @@ rad/s. Same size, opposite sign, as (4.7) says.
 ### Problems
 
 1. Show that at $E = 2U_2 = 9.8$ J (equal rods) the leaf just reaches $\theta_2 = \pi$, as a single point $p_2 = 0$. What does the
-   pendulum do there? (Answer: $T = E - 2U_2 = 0$, so $p_2^2 \le 0$. The lower rod stands straight up at rest while the upper rod
-   passes the bottom at rest: the pose $(0, \pi)$ of the reversal's fixed set (1.20), reached with no energy to spare.)
-2. Show that a 2 × 2 matrix with determinant 1 and trace 2.5 sends a small circle to an ellipse whose axes are stretched and
-   squeezed by $\Lambda = 2$ and $1/\Lambda = \tfrac12$ along its eigenvectors. Why can a map of the leaf never have trace 2.5 and both
-   multipliers below 1?
+   pendulum do there? (Answer: $T = E - 2U_2 = 0$, so $p_2^2 \le 0$ and all speeds vanish. The only state there is the
+   pendulum at rest in the pose $(0, \pi)$, upper rod hanging, lower rod straight up: a resting pose of the reversal's fixed
+   set (1.20). It is an unstable equilibrium, which a motion of exactly this energy can only approach, never reach.)
+2. Show that a 2 × 2 matrix with determinant 1 and trace 2.5 has the multipliers $\Lambda = 2$ and $1/\Lambda = \tfrac12$: a small
+   step along one eigenvector doubles, one along the other halves, and a small circle goes to an ellipse of the same area.
+   Why can a map of the leaf never have both multipliers below 1? (Answer: $\Lambda^2 - 2.5\Lambda + 1 = 0$ gives 2 and ½. The
+   product of the multipliers is the determinant, 1 by (4.9), so if one is below 1 in size the other is above. Careful: the
+   ellipse's half-axes are 2 and ½ only when the two eigenvectors are perpendicular; $\begin{pmatrix}2&1\\0&\frac12\end{pmatrix}$ has
+   the same multipliers but stretches a circle into half-axes 2.25 and 0.44.)
 3. For one mode, check $J = E/\omega$ by computing $\oint p_\varsigma\,d\varsigma$ along $\varsigma = \hat\varsigma\sin\omega t$, $p_\varsigma = \iota\hat\varsigma\omega\cos\omega t$ over one
    period. (Answer: $\oint p_\varsigma\,d\varsigma = \int_0^{2\pi/\omega}\iota\hat\varsigma^2\omega^2\cos^2\omega t\,dt = \pi\iota\hat\varsigma^2\omega$ and $E = \tfrac12\iota\omega^2\hat\varsigma^2$, so
    $J = \tfrac12\iota\hat\varsigma^2\omega = E/\omega$.)

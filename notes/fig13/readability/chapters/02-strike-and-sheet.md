@@ -175,10 +175,12 @@ The strike $\mathbf p = (3.557,\ 12.211)\ \mathrm{kg\,m^2/s}$ draws the butterfl
 
 1. Where does the pupil's edge, $K = 9.8$ J, cross the two axes of the sheet? Set $p_2 = 0$ in (1.18), then $p_1 = 0$. Why is
    the ellipse wider than it is tall? (Answers: $|p_1| = \sqrt{9.8\cdot7/6} = 3.38$, $|p_2| = \sqrt{9.8\cdot7/24} = 1.69\ \mathrm{kg\,m^2/s}$.
-   A unit of $p_1$ costs less than a unit of $p_2$, because $p_1$ alone sets the whole pendulum turning about the pin, a large
-   inertia, while $p_2$ alone must also hold the upper rod back.)
+   A strike with $p_2 = 0$ costs $K = p_1^2/(2\cdot\tfrac{7}{12})$, one with $p_1 = 0$ costs $K = p_2^2/(2\cdot\tfrac{7}{48})$: by (1.18) the
+   inertia that $p_1$ alone meets is $\det M_0/B = A - C^2/B = 7/12\ \mathrm{kg\,m^2}$, the one $p_2$ alone meets is
+   $\det M_0/A = B - C^2/A = 7/48\ \mathrm{kg\,m^2}$, four times smaller. $p_2$ is the angular momentum of the light lower rod about
+   the elbow; it needs a fast spin, and so much energy. Inertias in the ratio 4 make the ellipse twice as wide as tall.)
 2. Show from (1.18) that the strike that leaves the upper rod still, $p_1 = \tfrac32p_2$, has $K = \tfrac32p_2^2$, and so by (2.6) it is
-   the cheapest strike with that $p_2$. (The page's Part V, problem 2.)
+   the cheapest strike with that $p_2$.
 3. Twist the upper rod alone, $\mathbf p = (1,\ 0)\ \mathrm{kg\,m^2/s}$. Find the starting speeds and show that the tip starts
    backwards at 0.86 m/s. (Answer: $\dot\theta_1 = \tfrac{12}{7} = 1.71$, $\dot\theta_2 = -\tfrac{18}{7} = -2.57\ \mathrm{rad/s}$; tip speed
    $l_1\dot\theta_1 + l_2\dot\theta_2 = -0.86\ \mathrm{m/s}$.)

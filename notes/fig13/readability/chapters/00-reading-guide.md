@@ -17,8 +17,8 @@ Open: the numbers of the abstract are the page's (abstract, sec. 5, 42, 54) and 
 
 Fig. 13 shows a hundred double pendulums, each hanging still and struck once. A cell's place is the strike it received;
 the drawing inside is the path of its tip. Behind them glows a map of 921 600 more strikes, each watched for 6.67 s beside
-a twin started $10^{-4}$ rad apart: bright where the twins soon part. The glow has the shape of an eye. In its dark pupil,
-strikes below 9.8 J, too weak to throw the lower rod over the top, no twins part on this short map. Between 29.4 and
+a twin started $10^{-4}$ rad apart: bright where the twins soon part. The glow has the shape of an eye. Its dark pupil
+holds the strikes below 9.8 J, too weak to throw the lower rod over the top; on this short map no twins there part. Between 29.4 and
 39.2 J, where a rod can flip while gravity still decides which way, 64 % part. Two streaks hold strikes whose elbow just
 fails to fold through. The eye leans 22.5° because the rods are tied. Longer watches, the window map to 958 s and the disc
 map to 3900 s, show calm islands in a chaotic sea.
@@ -43,7 +43,7 @@ renderer swaptube (Fact: page sec. 14). The derivations and the measurements in 
 **Strike a hanging double pendulum once. When can you predict what it does, and why?**
 
 Every chapter answers one step of it. Chapters 1 to 4 build the tools: the machine and its equations (1), the strike and
-the sheet of strikes (2), the gentle swings that are always predictable (3), and the space of all states in which order
+the sheet of strikes (2), the gentle swings, regular in the linear picture, and where that picture stops being true (3), and the space of all states in which order
 and chaos can be told apart (4). Chapters 5 to 10 read the eye; 11 to 14 follow the drawings to a closed orbit, the
 butterfly, and catch it with a motor; 15 to 20 watch the strikes for up to an hour; 21 lists what is still open.
 Appendix A says how the page computes, B what every mark on every figure means, C where every outside fact comes from.
@@ -57,7 +57,10 @@ Appendix A says how the page computes, B what every mark on every figure means, 
   on without it.
 - **Fact, Inference, Opinion.** A statement marked *Fact* names where it can be checked: an equation, a source with its
   section, or a stored measurement. *Inference* is our reasoning from facts. *Opinion* is a judgement. Unmarked text is
-  derived on the page.
+  derived in the text itself.
+- **"The page"** means the present web page of Fig. 13 on phyeinusul.com, which this story replaces. Its sections and
+  equations are cited only as handles, "page sec. 42" or "the page's (59)", so that a reader of the old page can find the
+  place; the story never needs them.
 - **Equations are numbered by chapter**, (2.4) is the fourth of chapter 2. A later chapter cites an earlier equation
   instead of deriving it again.
 - **Films and figures illustrate; they prove nothing on their own.** Each claim a film shows is derived or measured in
@@ -75,7 +78,7 @@ Appendix A says how the page computes, B what every mark on every figure means, 
 | blow | one impact at one point; a strike can be made of two blows |
 | the tie | $C$, the inertia that couples the two rods |
 | sheet, window, cell | the plane of all strikes; the part of it drawn, $|p_1| \le 35.56$, $|p_2| \le 20\ \mathrm{kg\,m^2/s}$; one of its $10 \times 10$ drawings |
-| twins | a pendulum and its copy started $10^{-4}$ rad further round |
+| twins | a pendulum and its copy started with the upper rod $10^{-4}$ rad further round ($\theta_1$ larger by $10^{-4}$) |
 | parted | the twins' gap reached 0.1 within the watch; always said with the watch |
 | chaotic (by the glow) | bright on the 6.67 s glow map; a statement about the map, not about the pendulum |
 | glow map, window map, disc map | 921 600 strikes watched 6.67 s; 8 294 400 strikes watched 958 s (42.13 % parted); 823 471 strikes up to 600 J watched 3900 s (16.93 % parted) |
@@ -120,7 +123,7 @@ up. Bold letters are vectors ($\boldsymbol\theta = (\theta_1, \theta_2)$, $\math
 | H | Hamiltonian, T + V in (θ, p) | J | 1 |
 | E | energy of the motion, E = T + V (so with V = 0 hanging, **E = K for every strike**) | J | 1 |
 | **z** | state, (θ₁, θ₂, p₁, p₂) | rad, kg·m²/s | 1 |
-| R | time reversal, (θ, p, t) → (−θ, p, −t); fixed set: the four planes (θ₁, θ₂) ∈ {0, π}² |  | 1 |
+| R | the reversal: time reversal followed by the mirror, (θ, p, t) → (−θ, p, −t); fixed set: the four planes (θ₁, θ₂) ∈ {0, π}² |  | 1 |
 | **F**(t) | force of a blow | N | 1 |
 | Q_i | generalised force, **F**·∂**r**_P/∂θ_i | N·m | 1 |
 | Ĵ | impulse of a blow, ∫**F** dt (always with the hat) | N·s | 1 |
@@ -156,9 +159,9 @@ up. Bold letters are vectors ($\boldsymbol\theta = (\theta_1, \theta_2)$, $\math
 
 | Symbol | Meaning | Unit | Ch. |
 |---|---|---|---|
-| G | ½M₀⁻¹, so K = **p**ᵀG**p** | 1/(kg·m²) | 7 |
-| G₊, G₋ | principal values of G (3.961, 0.3246 for equal rods) | 1/(kg·m²) | 7 |
-| β | tilt of the long axis of an equal-energy ellipse above the p₁ axis (22.5° equal rods) | rad (° in text) | 7 |
+| G | ½M₀⁻¹, so K = **p**ᵀG**p** | 1/(kg·m²) | 2 |
+| G₊, G₋ | principal values of G (3.961, 0.3246 for equal rods) | 1/(kg·m²) | 2 |
+| β | tilt of the long axis of an equal-energy ellipse above the p₁ axis (22.5° equal rods) | rad (° in text) | 2 |
 | η | angle between the p₁ and p₂ axes when the sheet is drawn on the spin and fold axes, cos η = −C/√(AB) (138.6°) | rad | 7 |
 | S | the shear [[1, −C/B], [0, 1]] | 1 | 7 |
 | Rot(·) | rotation matrix by the angle in brackets | 1 | 7 |
@@ -190,12 +193,12 @@ up. Bold letters are vectors ($\boldsymbol\theta = (\theta_1, \theta_2)$, $\math
 | N₂ | whole turns of the lower rod after k lobes, θ₂(t_k) = 2πN₂ | 1 | 12 |
 | t_k | time of the k-th alignment of the arms | s | 12 |
 | ρ | area weight in (θ₂, p₁) on the alignment strobe, ρ = Δ̇/θ̇₂ | 1 | 12 |
-| Λ₊, Λ₋ | Floquet multipliers of a closed orbit (1.01977 and 0.98062 for the butterfly) | 1 | 12 |
+| Λ₊, Λ₋ | multipliers of a fixed point (4.9); Floquet multipliers of a closed orbit (1.01977 and 0.98062 for the butterfly) | 1 | 4, 12 |
 | t_lap | period of a closed orbit (butterfly: 2.659405 s) | s | 12 |
 | τ | motor torque at the upper pin | N·m | 14 |
 | E_B, **z**_B(t) | energy and state of the target butterfly (410.38 J) | J; mixed | 14 |
-| L_reach, L_reach,B | the angular-momentum lever of (59) and its butterfly value | kg·m²/s | 14 |
-| Γ_E, Γ_A, Γ_{I,E}, Γ_{I,A} | gains of the pump-and-steer law (59) | see ch. 14 | 14 |
+| L_reach, L_reach,B | the angular-momentum lever of (14.3) and its butterfly value | kg·m²/s | 14 |
+| Γ_E, Γ_A, Γ_{I,E}, Γ_{I,A} | gains of the pump-and-steer law (14.3) | see ch. 14 | 14 |
 | **w** | state weights (1, 1, 0.05, 0.05) in the distance to the butterfly | mixed | 14 |
 | d_B(**z**) | weighted distance of a state to the butterfly or its mirror | mixed | 14 |
 | Φ_n, **b**_n | one-step state map and torque column along the orbit | mixed | 14 |

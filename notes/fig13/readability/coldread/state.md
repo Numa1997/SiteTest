@@ -20,8 +20,12 @@ coldread/reader-P*.md when done). Then my own read and the open items of seams/r
 
 ## Progress
 - [x] Baseline: all six check scripts 0 failures (check_part4 needs scipy).
-- [ ] Blind reads P1–P6
-- [ ] Film 14 scale text, ch. 15/16
-- [ ] Open items 1–14
-- [ ] Fixes from the reads
-- [ ] Scripts rerun, PR, merge
+- [x] Blind reads P1–P6 done (coldread/reader-P1..P6.md). Blockers/major/minor: P1 2/6/32, P2 0/6/38, P3 0/11/22, P4 1/10/21, P5 3/12/29, P6 1/8/31.
+- [x] Film 14 scale text, ch. 15/16 (scale v2, no old-scale remark).
+- [x] Seam open items settled by the lead: 1 pin force (907 N mean, 4303 N max, from stored orbit24.json); 2 share tables
+      (coldread/recount_shares.py, exact); 3 lobes = turns, no conflict; 6 turn angles header; 7 Film 14; 8 2swap located
+      (not watched); 9 appendix C merged; 10 strobe branch theta1-dot > 0. Honestly open: 4 scale v2 script not in git;
+      11 layer width Inference; 5 step size (A, P5 fixer); 12 station texts (B); 13, 14 to fixers.
+- [ ] Fixes from the reads: six fixer agents running (prompts in scratchpad fix-P*.txt; logs to coldread/fixes-P*.md).
+- [ ] Lead review of the logs, cross-chapter notes, own spot-check read.
+- [ ] Scripts rerun, coldread/report.md, PR, merge, final report, project memory.

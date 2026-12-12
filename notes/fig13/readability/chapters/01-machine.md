@@ -347,10 +347,12 @@ holding every pair of momenta:
 
 These are the four poses in which the pendulum can stand still. The strikes are one of the four planes, not the whole fixed
 set. A motion that passes through any of them is its own reversal: what it does after that moment is what it did before,
-played backwards in the mirror. For a strike: the motion after the blow is the mirror image of the motion that, played
-forwards, would have arrived at the hanging pose with exactly the momenta $\mathbf p$. Chapter 16 builds on this.
+played backwards in the mirror. For a strike: the motion after the blow is the motion that would have arrived at the
+hanging pose with exactly the momenta $\mathbf p$, mirrored and played backwards, $\boldsymbol\theta_\text{after}(t) =
+-\boldsymbol\theta_\text{before}(-t)$. So the tip's path after the blow is the mirror image of its path before, run the other way.
+Chapter 16 builds on this.
 
-> ★ **A motor at the pin** (used from chapter 14 on). A motor between the fixed support and the upper rod applies a torque
+> **A motor at the pin** (used only from chapter 14 on; skip it until then). A motor between the fixed support and the upper rod applies a torque
 > $\tau$ (in N·m). Its work in a small change of the angles is $\tau\,\delta\theta_1$, so its generalised force is $Q_1 = \tau$,
 > $Q_2 = 0$, and of (1.15) only one equation changes: $\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1 + \tau$.
 > What the motor does to the energy and to $L$ is worked out where it is used, {14:power} and {14:Lmotor}. With $\tau$
