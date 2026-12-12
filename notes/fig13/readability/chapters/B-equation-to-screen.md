@@ -225,7 +225,7 @@ parts.md (Inference where a figure sits outside a numbered section). Page lines 
 |---|---|---|---|---|---|
 | 1 | Fig. 13, the sheet (432) | 2; B.2 | one tip path per cell; ring = pinned strike; Energy-limit ellipses and dashed fold lines on request | across $p_1$, up $p_2$, kg·m²/s; tip paths in m (2 m = 0.4 cell) | glow $v$, wine to rose (B.2) |
 | 2 | One strike, one point (588) | 2 | the strike as two numbers, $p_2$ and $p_1 + p_2$ | sketch | — |
-| 3 | How the eye is built (591) | 5, 6 | the eye from the stored map; live re-measurement of two strikes beside the map's value | across $p_1$, up $p_2$, kg·m²/s | $v$, "chaotic" $v > 0.5$ |
+| 3 | How the eye is built (591) | 5, 6 | the eye from the stored map; live re-measurement of two strikes beside the map's value | the same map as the sheet (row 1); the explainer's own axes not checked here | $v$, "chaotic" $v > 0.5$ |
 | 4 | The air-hockey table (613) | 9 | weight (blue) and air cushion (gold) cancel; blows in the table's plane | sketch | — |
 | 5 | The tie (630) | 7 | arrows: horizontal velocities of elbow and tip after three strikes | sketch | — |
 | 6 | The bend and the overall direction (636) | 8 | the bend $\Delta$ and the overall direction; spin and fold motions with elbow and tip speeds | sketch | — |
@@ -234,7 +234,7 @@ parts.md (Inference where a figure sits outside a numbered section). Page lines 
 | 9 | Three moves (660) | 8 | grey: the old $p_1, p_2$ grid carried along; wine: the 9.8 and 39.2 J energies; dashed gold and blue: spin and fold directions | the plane of strikes | — |
 | 10 | Two strikers (682) | 8 | hammer at 16/11 of a rod length below the pin (pure spin); motor at the elbow (pure fold); right: a machine with no tie | sketch | — |
 | 11 | The elbow's valley (696), page Figure 8.1 (1107) | 9 | the floor $L^2/2I(\Delta)$ in units of $X^2$: 1 straight, 4 folded; strikes 55° (swings, turns back at ±142°) and 65° (folds through) from pure spin | across $\Delta$, rad; up energy / $X^2$ | — |
-| 12 | Where closed orbits live (725) | 12 | lines where the lower rod's angle at a pass changes sign; small rings = the 228 motions of the catalogue; lines drawn wider than they are | across $p_1$ ±35.6, up $p_2$ ±20, kg·m²/s | stability by colour as in chapter 12 |
+| 12 | Where closed orbits live (725) | 12 | lines where the lower rod's angle at a pass changes sign; small rings = the 228 motions of the catalogue; lines drawn wider than they are | across $p_1$ ±35.6, up $p_2$ ±20, kg·m²/s | stability from one lap of the linearised motion; its marks are in the page's legend, not described here |
 | 13 | Zoom into the border (744) | 19 | successive zooms; the factor 1.37 is $2^{0.45}$ (check `B.zoom`) | as row 12 | $v$ |
 | 14 | The catalogue viewer (763) | 12 | one closed drawing at a time with its facts | tip path, m | — |
 | 15 | Change the pendulum, keep the question (798) | 10 | circles: the three energies $\mu\lambda$, $1 + 2\mu$ (dashed), $1 + 2\mu + \mu\lambda$, in $m_1 g l_1$ (check `B.circles`); two lines at $\pm\chi_s$, $\cos^2\chi_s = I_f/I_s$ | $X$ across, $Y$ up, in $\sqrt{m_1 g l_1}$; each window reaches 16 times the top energy at its edge | $v$; watch in units of $\sqrt{l_1/g}$, 20.87 = 6.67 s (check `B.watch`) |
