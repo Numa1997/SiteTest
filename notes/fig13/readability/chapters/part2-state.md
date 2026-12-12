@@ -14,4 +14,5 @@ Reread this first after any compaction.
   Read by the derivation-check thread (allowed by parts.md rule 3): Tong §2.6; Rafat et al. §V; Heyl eq. 12.
 
 ## Status
-- [ ] ch. 5  - [ ] ch. 6  - [ ] ch. 7  - [ ] ch. 8  - [ ] checks  - [ ] PR merged
+- [x] ch. 5  - [x] ch. 6  - [x] ch. 7  - [x] ch. 8  - [x] checks (`python3 check_part2.py`: 0 failures, 12 Dec 2026)  - [ ] PR merged
+- Fixed during checks: ch. 7 problem 3 answer read beta = 26.0 deg; atan(9/7)/2 = 26.06 deg, now 26.1 deg.

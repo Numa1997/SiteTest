@@ -204,7 +204,7 @@ $\tfrac67(3.03 - 6.045)^2 + \tfrac32(4.03)^2 = \tfrac67(9.090) + 24.36 = 7.79 + 
    $M_0^{-1}\mathbf p$ zero, $Ap_2 = Cp_1$, $p_2 = \tfrac38p_1$, 20.6° above the $p_1$ axis.)
 3. Show from (7.4) that the lean vanishes only without the tie, and that a heavier lower rod ($m_2 = 3$ kg, other values as
    before) leans more: compute $A$, $B$, $C$ from (1.5) and $\beta$. (Answer: $A = \tfrac13 + 3 = \tfrac{10}{3}$,
-   $B = 1$, $C = \tfrac32$; $\tan2\beta = 3/(7/3) = 9/7$, $\beta = 26.0^\circ$.)
+   $B = 1$, $C = \tfrac32$; $\tan2\beta = 3/(7/3) = 9/7$, $\beta = 26.1^\circ$.)
 4. Verify that the long axis is at 22.5° and not at 112.5° by putting $(\cos112.5^\circ, \sin112.5^\circ)$ into
    $\mathbf p^{\mathsf T}G\mathbf p$. (Answer: 3.961, the larger principal value, so that is the short axis.)
 
