@@ -10,7 +10,11 @@ Fixes: sec. 45: height energy zero hanging stated once, not changed silently; X,
        "measured directly" turn angles corrected (they are arccos(tr/2) of the three traces, not a separate measurement).
 Provides anchors: 17:ellipse (17.2)–(17.3), 17:dome (17.4), 17:ruler (17.6)–(17.9), 17:jacobi (17.12), 17:beat (17.14)
        with ϑ = 78.4°, 17:nn-test (17.5)
-Notation added: ℒ_J, the Jacobi functional in (17.11), local to 17.4 (1); W(θ) = 2(E − V) and N = θ′ᵀMθ′, local to 17.4 (1);
+Notation added: ℒ_J, the Jacobi functional in (17.11), local to 17.4 (1). Seam repair (12 Dec): the path parameter is t̃
+       (was υ, now the aim error of ch. 19), E_k = E − V and T̃ = ½θ′ᵀMθ′ replace W = 2(E − V) and N = θ′ᵀMθ′ (W is the
+       Gramian, N the count family), M± replace ι± (ι is chapter 3's mode inertia), Rot(β) replaces O (O is the point of
+       chapter 1), d_nn and "the set's size" replace d and ℓ in the nearest-neighbour test, and the tilt cites {7:G}.
+       Old list:
        β, the tilt of the momentum ellipse (1); ι±, the eigenvalues of M (free letter) (1); υ, a free parameter along a path, 17.4 only (free letter, notation.md §6).
        ℒ_J clashes with nothing; W is local and is not the Wronskian of 17.6, which is written "the Wronskian" in words.
 Open: none of the algebra; one claim on the page (sec. 48, "the gap measured directly turns by 78.41°, 77.67°, 78.50°")
@@ -59,10 +63,9 @@ pendulum moves, two things change it.
 *Its size.* Raising the rods raises $V$, takes energy from motion and shrinks the ellipse.
 
 *Its tilt.* Folding the elbow changes $\cos\Delta$, which changes the shape of $M$. The axes of the ellipse are the
-eigenvectors of $M^{-1}$, which are those of $M$. For a symmetric $2\times2$ matrix $\begin{pmatrix} a & b\\ b & d\end{pmatrix}$
-the eigenvector makes the angle $\beta$ with the first axis where $\tan 2\beta = 2b/(a - d)$. (Rotate the matrix by $\beta$;
-the off-diagonal entry becomes $b\cos2\beta - \tfrac12(a - d)\sin 2\beta$; set it to zero.) Here $a = A$, $d = B$,
-$b = C\cos\Delta$:
+eigenvectors of $M^{-1}$, which are those of $M$. $M(\Delta)$ is $M_0$ with the tie $C$
+replaced by $C\cos\Delta$, so the diagonalisation of chapter 7 {7:G}, with that one replacement, gives the tilt of the long
+axis at any bend (at $\Delta = 0$ it is the $\beta$ of chapter 7; here $\beta$ follows the bend):
 
 $$ \tan 2\beta = \frac{2C\cos\Delta}{A - B} . $$
 
@@ -83,16 +86,16 @@ strike; along the wild strike between 0.026 and 1.37 (Fact: Data note 17.1). The
 of motion falls to 1.03 J (both rods high), the ellipse is a sliver.
 
 **Straighten the ellipse.** Make the ellipse a circle by a change of variables that depends on the pose. Any symmetric
-positive matrix $M$ can be written $M = O\,\mathrm{diag}(\iota_+, \iota_-)\,O^{\mathsf T}$, with $O$ a rotation (by the tilt
-$\beta$) and $\iota_\pm$ the two eigenvalues of $M$. (For $M(\Delta)$: $\iota_\pm = \tfrac{A+B}{2} \pm
-\sqrt{\big(\tfrac{A-B}{2}\big)^2 + C^2\cos^2\Delta}$, both positive since their product is $\det M > 0$.) Its **square
-root** is the matrix with the same axes and the square roots of the eigenvalues, $M^{1/2} = O\,\mathrm{diag}(\sqrt{\iota_+},
-\sqrt{\iota_-})\,O^{\mathsf T}$, and its inverse square root is
+positive matrix $M$ can be written $M = \mathrm{Rot}(\beta)\,\mathrm{diag}(M_+, M_-)\,\mathrm{Rot}(\beta)^{\mathsf T}$, with $\mathrm{Rot}(\beta)$ the rotation by the tilt
+$\beta$ and $M_\pm$ the two eigenvalues of $M$, named like the principal values $G_\pm$ of chapter 7. (For $M(\Delta)$: $M_\pm = \tfrac{A+B}{2} \pm
+\sqrt{\big(\tfrac{A-B}{2}\big)^2 + C^2\cos^2\Delta}$, both positive since their product is $\det M > 0$ and their sum $A + B > 0$.) Its **square
+root** is the matrix with the same axes and the square roots of the eigenvalues, $M^{1/2} = \mathrm{Rot}(\beta)\,\mathrm{diag}(\sqrt{M_+},
+\sqrt{M_-})\,\mathrm{Rot}(\beta)^{\mathsf T}$, and its inverse square root is
 
-$$ M^{-1/2} = O\,\mathrm{diag}\big(\iota_+^{-1/2}, \iota_-^{-1/2}\big)\,O^{\mathsf T},\qquad \text{so that}\quad
-   M^{-1/2}M^{-1/2} = O\,\mathrm{diag}\big(\iota_+^{-1}, \iota_-^{-1}\big)\,O^{\mathsf T} = M^{-1}, $$
+$$ M^{-1/2} = \mathrm{Rot}(\beta)\,\mathrm{diag}\big(M_+^{-1/2}, M_-^{-1/2}\big)\,\mathrm{Rot}(\beta)^{\mathsf T},\qquad \text{so that}\quad
+   M^{-1/2}M^{-1/2} = \mathrm{Rot}(\beta)\,\mathrm{diag}\big(M_+^{-1}, M_-^{-1}\big)\,\mathrm{Rot}(\beta)^{\mathsf T} = M^{-1}, $$
 
-because $O^{\mathsf T}O = 1$ in the middle. It is the only symmetric positive matrix whose square is $M^{-1}$. Now set
+because $\mathrm{Rot}(\beta)^{\mathsf T}\mathrm{Rot}(\beta) = 1$ in the middle. It is the only symmetric positive matrix whose square is $M^{-1}$. Now set
 
 $$ \begin{pmatrix}\tilde X\\ \tilde Y\end{pmatrix} = \mathrm{Rot}_0\,\frac{M(\Delta)^{-1/2}}{\sqrt2}\,\mathbf p . $$
 
@@ -137,13 +140,13 @@ $Y = \sqrt E\sin\chi$), leaves its dots on one closed loop, with the lower rod a
 sits on the leaf's second mirror line $\theta_2 = \pi$ of chapter 16. The wild strike, at $\chi = 21.09°$, scatters its
 dots over an area.
 
-**How to tell a curve from an area: the nearest-neighbour test.** Lay $N$ dots evenly over a set of dimension $D$ and size
-$\ell$. Each dot owns a share $\ell^D/N$ of the set, a little patch of width about $d$ with $d^D \approx \ell^D/N$. So the
-typical distance from a dot to its nearest neighbour is
+**How to tell a curve from an area: the nearest-neighbour test.** Lay $N$ dots evenly over a set of dimension $D$, and
+measure lengths in units of the set's size. Each dot owns a share $1/N$ of the set, a little patch of width about
+$d_{\text{nn}}$ with $d_{\text{nn}}^{\,D} \approx 1/N$. So the typical distance from a dot to its nearest neighbour is
 
-$$ d \approx \ell\,N^{-1/D},\qquad \log d = \log\ell - \tfrac1D\log N . \tag{17.5} % anchor 17:nn-test $$
+$$ d_{\text{nn}} \approx N^{-1/D},\qquad \log d_{\text{nn}} = -\tfrac1D\log N . \tag{17.5} % anchor 17:nn-test $$
 
-Plot $\log d$ against $\log N$ for the first 25, 50, 100, 200 and all dots: the slope has size $1/D$. A curve ($D = 1$) gives
+Plot $\log d_{\text{nn}}$ against $\log N$ for the first 25, 50, 100, 200 and all dots: the slope has size $1/D$. A curve ($D = 1$) gives
 1; an area ($D = 2$) gives 0.5. The calm strike's dots give **0.94** ($D \approx 1.06$, a curve) and the wild strike's
 **0.50** ($D \approx 2$, an area) (Fact: Data note 17.3). This is not box counting (chapter 19 uses box counting
 on borders): box counting covers a set with boxes and counts how many are needed, and on an area it gives 2, not 0.5. The
@@ -209,29 +212,31 @@ energy $E$, the real one makes the reduced action $\int\mathbf p\cdot d\boldsymb
 Casetti, Pettini and Cohen eqs. (5)–(10)). By (17.7) that action is the ruler length $\int ds$. Here is the variation
 written out, so that nothing rests on the name.
 
-Describe a path by any parameter, $\boldsymbol\theta(\upsilon)$, with $\boldsymbol\theta' = d\boldsymbol\theta/d\upsilon$.
-Its ruler length is
+Describe a path by any parameter $\tilde t$, $\boldsymbol\theta(\tilde t)$, with $\boldsymbol\theta' = d\boldsymbol\theta/d\tilde t$
+(the tilde says: a time-like label, not yet the time). Write $E_k = E - V(\boldsymbol\theta)$ for the energy of motion
+left at the pose, and $\tilde T = \tfrac12\boldsymbol\theta'^{\mathsf T}M\,\boldsymbol\theta'$ for the kinetic energy the path
+would have if $\tilde t$ were the time. By the line element, $ds^2 = 2E_k\cdot2\tilde T\,d\tilde t^{\,2}$, so the ruler length is
 
-$$ \int ds = \int \mathcal L_J\,d\upsilon,\qquad \mathcal L_J = \sqrt{W\,N},\quad W = 2\,(E - V(\boldsymbol\theta)),\quad
-   N = \boldsymbol\theta'^{\mathsf T}M\,\boldsymbol\theta'. \tag{17.10} $$
+$$ \int ds = \int \mathcal L_J\,d\tilde t,\qquad \mathcal L_J = 2\sqrt{E_k\,\tilde T},\quad E_k = E - V(\boldsymbol\theta),\quad
+   \tilde T = \tfrac12\boldsymbol\theta'^{\mathsf T}M\,\boldsymbol\theta'. \tag{17.10} $$
 
-A path that makes it stationary obeys the Euler–Lagrange equations $\frac{d}{d\upsilon}\frac{\partial\mathcal L_J}{\partial\boldsymbol\theta'}
+A path that makes it stationary obeys the Euler–Lagrange equations $\frac{d}{d\tilde t}\frac{\partial\mathcal L_J}{\partial\boldsymbol\theta'}
 = \frac{\partial\mathcal L_J}{\partial\boldsymbol\theta}$. Compute the two sides.
 
-*Left.* $\partial N/\partial\boldsymbol\theta' = 2M\boldsymbol\theta'$, so
-$\dfrac{\partial\mathcal L_J}{\partial\boldsymbol\theta'} = \dfrac{W}{2\sqrt{WN}}\,2M\boldsymbol\theta' = \sqrt{\dfrac WN}\,M\boldsymbol\theta'$.
+*Left.* $\partial\tilde T/\partial\boldsymbol\theta' = M\boldsymbol\theta'$, so
+$\dfrac{\partial\mathcal L_J}{\partial\boldsymbol\theta'} = \dfrac{2E_k}{2\sqrt{E_k\tilde T}}\,M\boldsymbol\theta' = \sqrt{\dfrac{E_k}{\tilde T}}\,M\boldsymbol\theta'$.
 
-*Right.* $\dfrac{\partial\mathcal L_J}{\partial\boldsymbol\theta} = \dfrac{1}{2\sqrt{WN}}\Big(N\dfrac{\partial W}{\partial\boldsymbol\theta}
-+ W\dfrac{\partial N}{\partial\boldsymbol\theta}\Big)$, where $\partial N/\partial\boldsymbol\theta = \boldsymbol\theta'^{\mathsf T}
+*Right.* $\dfrac{\partial\mathcal L_J}{\partial\boldsymbol\theta} = \dfrac{1}{\sqrt{E_k\tilde T}}\Big(\tilde T\dfrac{\partial E_k}{\partial\boldsymbol\theta}
++ E_k\dfrac{\partial\tilde T}{\partial\boldsymbol\theta}\Big)$, where $\partial\tilde T/\partial\boldsymbol\theta = \tfrac12\boldsymbol\theta'^{\mathsf T}
 (\partial M/\partial\boldsymbol\theta)\boldsymbol\theta'$.
 
-*Choose the parameter.* $\mathcal L_J$ is unchanged in form if the parameter is changed ($\mathcal L_J\,d\upsilon$ is the
-same for any choice of $\upsilon$, because $\sqrt N$ is proportional to $d/d\upsilon$), so we may choose, along the path, the parameter
-for which $N = W$. That is exactly $\boldsymbol\theta'^{\mathsf T}M\boldsymbol\theta' = 2(E - V)$, the energy law (17.1):
-the chosen parameter is the time $t$. With $N = W$:
+*Choose the parameter.* $\mathcal L_J$ is unchanged in form if the parameter is changed ($\mathcal L_J\,d\tilde t$ is the
+same for any choice of $\tilde t$, because $\sqrt{\tilde T}$ is proportional to $d/d\tilde t$), so we may choose, along the path, the parameter
+for which $\tilde T = E_k$. That is exactly $\tfrac12\boldsymbol\theta'^{\mathsf T}M\boldsymbol\theta' = E - V$, the energy law (17.1):
+the chosen parameter is the time $t$. With $\tilde T = E_k$:
 
 $$ \frac{\partial\mathcal L_J}{\partial\boldsymbol\theta'} = M\dot{\boldsymbol\theta} = \mathbf p,\qquad
-   \frac{\partial\mathcal L_J}{\partial\boldsymbol\theta} = \tfrac12\Big(\frac{\partial W}{\partial\boldsymbol\theta} + \frac{\partial N}{\partial\boldsymbol\theta}\Big)
+   \frac{\partial\mathcal L_J}{\partial\boldsymbol\theta} = \frac{\partial E_k}{\partial\boldsymbol\theta} + \frac{\partial\tilde T}{\partial\boldsymbol\theta}
    = -\frac{\partial V}{\partial\boldsymbol\theta} + \tfrac12\,\dot{\boldsymbol\theta}^{\mathsf T}\frac{\partial M}{\partial\boldsymbol\theta}\dot{\boldsymbol\theta}
    = \frac{\partial\mathcal L}{\partial\boldsymbol\theta}, \tag{17.11} $$
 

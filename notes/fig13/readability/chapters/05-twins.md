@@ -74,7 +74,7 @@ of section 5.5.
 
 ## 5.4 The glow: a quick verdict over 6.67 s
 
-The first number the page draws is the **glow**. Each strike of the window ($|p_1| \le 35.6$, $|p_2| \le 20\ \mathrm{kg\,m^2/s}$),
+The first number the page draws is the **glow**. Each strike of the window ($|p_1| \le 35.56$, $|p_2| \le 20\ \mathrm{kg\,m^2/s}$),
 on a grid of $1280 \times 720 = 921\,600$ strikes, is watched with its twin for $t_w = 6.67\ \mathrm s$. After every step
 of the computation the gap is capped at 1 (two twins farther apart than that are as unrelated as two strangers), and the
 capped gap is averaged over the watch:

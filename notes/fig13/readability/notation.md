@@ -16,7 +16,7 @@ numbers are quoted as "sec. 22", "(53)". Chapter numbers are those of `outline.m
 2. **Families.** A letter with a label subscript is a member of a family named in the table, and never means something
    outside it: t (times: t₀, t*, t_w, t_lap, t_b, t_k, t_c, t_trail), N (counts), I (inertias), E (energies), L (angular
    momenta about the pin), d (distances between states), χ (angles from pure spin), ω (angular rates), Φ (linearised
-   flows), Γ (feedback gains), α (fitted coefficients), w (weights). Subscripts such as s, f, b in I_s, χ_s, **n**_b are
+   flows), Γ (feedback gains), α (coefficients of the lock's plant model and torque law), w (weights). Subscripts such as s, f, b in I_s, χ_s, **n**_b are
    labels, not the symbols s, f, b.
 3. **Prefixes.** `Δ` written *before* another symbol is a change of it (`Δp₁`, `Δt`); `Δ` alone is the bend of the elbow.
    `δ` before a symbol is a small difference (a twin's offset `δθ₁`, a variation `δr_P`); `δ` alone is the lobe turn.
@@ -124,7 +124,7 @@ choice because a chaotic gap grows by many powers of ten (Inference).
 | X, Y | spin and fold coordinates of a strike, X = L/√(2I_s), Y = p_Δ/√(2I_b); K = X² + Y² | √J | 8 | X, Y of sec. 45 (now X̃, Ỹ) |
 | 𝒯 | straightening map, (X, Y) = 𝒯**p** | √J/(kg·m²/s) | 8 | |
 | ℓ̂ | angular impulse of the elbow motor | N·m·s | 8 | Λ of (27) |
-| χ | angle of a strike from pure spin on the (X, Y) axes: X = √E cos χ, Y = √E sin χ | rad (° in text) | 9 | ψ of (33), α of sec. 9 and 21 (kick direction), φ of sec. 46 and 50 |
+| χ | angle of a strike from pure spin on the (X, Y) axes: X = √E cos χ, Y = √E sin χ | rad (° in text) | 9 | ψ of (33), α of sec. 9 (kick direction), φ of sec. 46 and 50. **Not** the α of sec. 21: the bench's δ-curve is drawn against the sheet angle atan2(p₂, p₁), which is written out and gets no letter (ch. 11); the two are tied one-to-one by 𝒯 |
 | χ_s | streak angle, cos²χ_s = I_f/I_s (60° for equal rods); streaks at ±χ_s, π ± χ_s | rad | 9 | α of (41); φ = 60°, 120°… of (84) |
 | ε | size of gravity's shake at high energy, ε = 2(U₁ + U₂)/E | 1 | 9 | ε finite-difference step (sec. 35, now in words); sample's ε (now t_b) |
 | μ | mass ratio m₂/m₁ | 1 | 10 | μ bend inertia (18), multipliers (56), turn per beat (82); s of (88) |
@@ -147,9 +147,9 @@ The curve of sec. 53 is μλ = 1; its parameter s is μ itself (λ = 1/μ), so n
 | Λ₊, Λ₋ | Floquet multipliers of a closed orbit (1.01977 and 0.98062 for the butterfly) | 1 | 12 | μ of (56) |
 | t_lap | period of a closed orbit (butterfly: 2.659405 s) | s | 12 | T of (55) |
 | τ | motor torque at the upper pin | N·m | 14 | τ trail memory (sec. 11), time axis τ (sec. 17), τ = √(l/g) (sec. 41) |
-| E_B, **z**_B(t) | energy and state of the target butterfly (390.78 J) | J; mixed | 14 | E*, s* of Part IV |
+| E_B, **z**_B(t) | energy and state of the target butterfly (410.38 J with V = 0 hanging; the page's 390.78 J is the same energy on the old zero) | J; mixed | 14 | E*, s* of Part IV |
 | L_reach, L_reach,B | the angular-momentum lever of (59) and its butterfly value | kg·m²/s | 14 | P_reach, P*_reach of (59) |
-| Γ_E, Γ_I, Γ_A | gains of the pump-and-steer law (59) | see ch. 14 | 14 | k_E, k_I, k_A |
+| Γ_E, Γ_A; Γ_{I,E}, Γ_{I,A} | gains of the pump-and-steer law (59): energy (s), swing (1/(kg·m²)); energy memory (pure number, 2.5 × 10⁻⁴), swing memory (1/(kg·m²·s), 0.005) | see ch. 14 | 14 | k_E, k_A; the page's one k_I, which carried two units |
 | **w** | state weights (1, 1, 0.05, 0.05) in the distance (61) and, if the code confirms it is the same vector, in the cost (64) | mixed | 14 | Q of (61), (64) |
 | d_B(**z**) | weighted distance of a state to the butterfly or its mirror | mixed | 14 | d(s) of (61) |
 | Φ_n, **b**_n | one-step state map and torque column along the orbit | mixed | 14 | Φ_k, b_k of (62) |
@@ -159,7 +159,7 @@ The curve of sec. 53 is μλ = 1; its parameter s is μ itself (λ = 1/μ), so n
 | w_τ | weight of the torque in 𝒥, 10⁻³ (N·m)⁻² | (N·m)⁻² | 14 | R of (64) |
 | Π_n | Riccati matrix | mixed | 14 | Π_k of (65) |
 | Γ_n | LQR gain row, τ_n = −Γ_n δ**z**_n | N·m per unit state | 14 | K_k of (65) |
-| α₀, α₁, α_Ψ | fitted coefficients of the plant model (66)–(68) | see ch. 14 | 14 | a, b of (66)–(67); c_ψ of (68) |
+| α₀, α₁, α_Ψ | α₀, α₁: the two coefficients of the lock's torque law (14.11), computed afresh at every step (not fitted); α_Ψ: the coefficient of the lobe-direction drift, measured once per rosette (fitted) | see ch. 14 | 14 | a, b of (66)–(67); c_ψ of (68) |
 | Ψ | direction of the lobes of a turning rosette (the angle it has turned) | rad | 14 | ψ of (68)–(69) |
 | Γ_Ψ | gain of the direction lock, 0.8 s⁻¹ | 1/s | 14 | k_ψ of (69) |
 | L̄, L_ref | lap mean of L; its reference value in the lock | kg·m²/s | 14 | P̄, P_ref of (68)–(69) |
@@ -178,9 +178,10 @@ The mirror sign σ = ±1 of (61) is dropped: write d_B as the smaller of the dis
 | Φ_ξ | monodromy of the Jacobi equation along a calm orbit | 1 | 17 | 𝖬 of (82) |
 | ϑ | turn per beat, cos ϑ = ½ tr Φ_ξ (78.4°) | rad (° in text) | 17 | μ of (82) |
 | D | dimension of a set of points (box-counting, or 1/slope of the nearest-neighbour test) | 1 | 17 | D of (86)–(87) (kept); stretch D of (24) and sample's D (dropped) |
-| χ_w(E) | half-width in χ of the chaotic layer around a streak at energy E | rad (° in text) | 18 | w(E) of (85) |
-| f(d₀) | fraction of uncertain strikes when twins start d₀ apart on the sheet | 1 | 19 | f(k) of (86) |
-| γ | uncertainty exponent, f ∝ d₀^γ, D = 2 − γ | 1 | 19 | α of (86)–(87) |
+| χ_w(E) | full width in χ of the chaotic layer at energy E, as the page measures it: the width of the 60° layer plus that of the 120° layer (4.375° at 600 J) | rad (° in text) | 18 | w(E) of (85) |
+| υ | aim error: the shift of a strike on the map grid, in grid steps (0.1 to 30); **not** the twins' gap d₀, which stays 10⁻⁴ for every verdict | grid steps | 19 | k of (86) |
+| f(υ) | share of strikes whose verdict changes when every strike is shifted by υ grid steps | 1 | 19 | f(k) of (86) |
+| γ | uncertainty exponent, f ∝ υ^γ, D = 2 − γ | 1 | 19 | α of (86)–(87) |
 | E_max | 600 J, energy bound of the disc map, X² + Y² ≤ E_max | J | 20 | R = √600 J of (91) |
 
 ### Apparatus only (appendix B, the dashboard box of chapter 13)
@@ -194,11 +195,47 @@ The mirror sign σ = ±1 of (61) is dropped: write d_B as the smaller of the dis
 | t_c | centre of the time axis in the dashboard | s | τ_c of (45) |
 | r_w, ω_w | radius and rate of the drawing wheel | m, rad/s | r, ω of (43) |
 
+### Chapter-local letters (seam repair, 12 Dec 2026)
+
+Each letter below lives in one chapter only (two where named). They were renamed so that no letter means two things in
+the story. The column "Was" gives the draft's letter before the seam repair.
+
+| Symbol | Meaning | Unit | Ch. | Was |
+|---|---|---|---|---|
+| ϖ | squared rate of a mode, ω²l/g | 1 | 3 | (kept) |
+| Υ, Υ₁, Υ₂ | shape ratio of a mode, lower rod's swing over upper rod's | 1 | 3 | (kept) |
+| 𝚼₁, 𝚼₂ | mode shapes (1, Υᵢ), bold capital Upsilon | 1 | 3 | bold lower-case υ (now ch. 19's aim error) |
+| ςᵢ, ς̂ᵢ; p_ς | mode coordinate and its amplitude; its momentum | rad; kg·m²/s | 3, 4 | (kept) |
+| ιᵢ | inertia of a mode | kg·m² | 3 | (kept) |
+| U | diag(U₁, U₂) | J | 3 | (kept) |
+| ż(**z**) | velocity field of the state, the right-hand side of Hamilton's equations; Dż its Jacobian | mixed | 4, A | **f**(**z**) of ch. 4; f, x of ch. A |
+| ż⁽¹⁾ … ż⁽⁴⁾ | the four slopes of one Runge–Kutta step | mixed | A | k₁ … k₄ |
+| r | distance of a struck point below the pin or below the elbow (notation.md's r) | m | 7 | s, s′ |
+| P | the change matrix (**n**_s **n**_b) | 1 | 8 | W (W stays the Gramian of ch. 14) |
+| ω_f | rate of the hilltop of the folded pendulum | rad/s | 9 | k_f |
+| δΔ, δΔ₀ | small bend away from the hilltop, its start | rad | 9 | x, x₀ |
+| Δ̇²_top | squared bend speed at the top | rad²/s² | 9 | a |
+| Θ | closure gap of a near-closed orbit | rad | 12 | Υ |
+| F_pin | force of the pin on the pendulum | N | 13 | (kept) |
+| Γ_{I,E}, Γ_{I,A} | memory gains of (14.3): energy (a pure number, 2.5 × 10⁻⁴), swing (0.005 kg⁻¹m⁻²s⁻¹) | see left | 14 | Γ_I with two units |
+| Γ_Ė, Γ_L̇; E_R | closing rates of the lock (2, 1.5 s⁻¹); energy of the target rosette | 1/s; J | 14 | (kept) |
+| Σ(t) | share of the map parted by time t | 1 | 15 | (kept) |
+| pos, crowd, even | the three words of the scale v2: bar position, crowd share, even-spacing share | 1 | 15 | ς; F; G (the approved scale notes call the last two F and G) |
+| θ_R, p_R | the reflected state R(θ, p) | rad; kg·m²/s | 16 | ϑ, **π** |
+| t′, t″, t_h, t_r | reversed time; half-period; interval between two flashes | s | 16 | s, u, v, w; τ |
+| E_k | E − V, kinetic energy at a pose of given energy | J | 16, 17 | (new) |
+| M₊, M₋ | eigenvalues of M (like G₊, G₋) | kg·m² | 17 | ι± |
+| t̃, T̃ | free parameter of a path; ½θ′ᵀMθ′ in it (Maupertuis derivation) | 1; J | 17 | υ |
+| d_nn | mean nearest-neighbour distance of a point set | units of the set | 17 | d |
+| υ | aim error of ch. 19 (main table) | grid steps | 19 | k of (86) |
+
 ## 3. The energy zero (a change of definition, not of letter)
 
 `sample-machine.md` (1.7) uses V = −U₁cosθ₁ − U₂cosθ₂, so V = −19.6 J hanging and E = K − 19.6 J for a strike. `outline.md`
 asks for "zero of V with both rods hanging". The page uses both (sec. 19: "E = K − 19.6"; sec. 45 on: V = U₁(1 − cosθ₁) + …;
-Part V quotes energies 40 J, 600 J, 19 200 J of strikes, which are K). Resolution (Opinion): **V = 0 hanging for the whole
+Part V quotes energies 40 J, 600 J, 19 200 J of strikes, which are K; Parts II to IV of the page and the codes
+`pendulum.js`, `hunt.py` count from V = −19.6 J hanging, so every energy they quote is 19.6 J higher in the story:
+the butterfly's 390.78 J is E_B = 410.38 J, the drain's 60 J is 79.6 J, the daisy's 689.0 J is 708.6 J). Resolution (Opinion): **V = 0 hanging for the whole
 story**. Then every strike has E = K, the eye's thresholds 9.8, 29.4, 39.2 J are energies of the motion, the dome's
 Z = √V is real, and Part V's numbers need no conversion. It changes nothing in the equations of motion, because a constant in
 V drops out of ∂𝓛/∂θ (Fact: (1.9) differentiates V). In `sample-machine.md` it changes (1.7), the sentence "Hanging still,
@@ -212,7 +249,7 @@ V = −19.6 J", (1.8) by the constant U₁ + U₂, (1.13) likewise, and the work
 - S = (M⁻¹/2)^{1/2} of sec. 45: write M^{−½}/√2 and explain the matrix square root once (diagonalise, take roots of the
   eigenvalues).
 - c of (92): write ΔE(t) ∝ t Δt⁴ and mark the linear growth in t as an assumption (audit, sec. 54).
-- P = 20 "the range" (sec. 4, 11): write the window, |p₁| ≤ 35.6, |p₂| ≤ 20 kg·m²/s.
+- P = 20 "the range" (sec. 4, 11): write the window, |p₁| ≤ 35.56, |p₂| ≤ 20 kg·m²/s.
 - P = 1 + 3μ + μλ² (sec. 9): it is 3(A + B) in chapter 10's units.
 - The stretch D of (24): write diag(√(6/7), √(3/2)).
 - ε = 10⁻⁶ finite-difference step (sec. 35): in words, in appendix A.
@@ -230,9 +267,10 @@ M(Δ), M₀, U_i, T, V, 𝓛, p_i, L, ℓ, H, Q_i, **F**, Ĵ, r, K, E. Chapter 1
 
 ## 6. Free letters (for a new quantity, take one of these and report it)
 
-Prefer a word. If a letter is needed, take one of **ι, υ, ς, Σ, Υ** or the Latin **o**. Everything else is taken,
-including α (the fitted coefficients of chapter 14) and plain b (the torque column **b**_n). Index letters i, j, n stay
-dummy indices.
+Prefer a word. Since the seam repair (12 Dec 2026) the old free letters are taken: ι, ς, Υ by chapter 3, υ by chapter 19,
+Σ by chapter 15, Θ by chapter 12 (table "Chapter-local letters" above). Only the Latin **o** is left; anything new gets a
+word or a subscript on a family letter. Everything else is taken, including α (the coefficients of chapter 14) and plain b
+(the torque column **b**_n). Index letters i, j, n stay dummy indices.
 
 ## 7. Shared vocabulary: one word, one thing
 
@@ -242,7 +280,7 @@ dummy indices.
 | **blow** | one physical impact of impulse Ĵ at one point; a strike can be made of two blows | "kick" (retired, except in film titles) | 1 |
 | **the tie** | C, the inertia that couples the rods | — | 1 |
 | **sheet** | the plane of strikes, the slice θ₁ = θ₂ = 0 of the state space | | 2 |
-| **window** | the part of the sheet drawn on the figure, \|p₁\| ≤ 35.6, \|p₂\| ≤ 20 kg·m²/s | "the range P" | 2 |
+| **window** | the part of the sheet drawn on the figure, \|p₁\| ≤ 35.56 (= 20 × 16/9), \|p₂\| ≤ 20 kg·m²/s | "the range P" | 2 |
 | **cell** | one of the N_c × N_c drawings on the sheet | | 2 |
 | **twins** | a pendulum and its copy started d(0) = 10⁻⁴ rad further round in θ₁ | | 5 |
 | **parted** | d(t) ≥ 0.1 at some t ≤ t_w; always say the watch t_w | "chaotic" | 5 |
@@ -266,11 +304,13 @@ dummy indices.
 | **lap** | one period t_lap of a closed orbit | | 12 |
 | **weakly unstable** | the butterfly: Λ₊ = 1.0198 per lap, too close to 1 for the trace test (\|tr D𝒫\| within 0.01 of 2) to resolve | "neutral" (derivation check 2.6.2) | 12, 13 |
 | **floor** | an energy surface H(**z**) = E, three-dimensional | | 4 |
-| **strobe** | the Poincaré section θ₁ = 0, θ̇₁ > 0 (one chosen way), recording (θ₂, p₂) | "section" alone (reserved for parts of the text) | 4 |
+| **strobe** | the Poincaré section θ₁ = 0, θ̇₁ > 0 (one chosen way), recording (θ₂, p₂). The stored leaf and book of ch. 16 were computed on the other branch, θ̇₁ < 0; by the mirror (1.19) that leaf is the θ̇₁ > 0 leaf turned half a turn, (θ₂, p₂) → (−θ₂, −p₂), so every leaf figure names its branch once | "section" alone (reserved for parts of the text) | 4 |
 | **leaf** | the strobe's plane at one energy E | | 4, 16 |
 | **book** | the leaves stacked by energy, (θ₂, p₂, E) | | 16 |
 | **wall** | the strikes inside the book: the plane θ₂ = 0 | | 16 |
-| **mirror** | the time reversal R; its fixed set is four planes, the strikes are one of them | "fixed points are exactly θ = 0" (sec. 44) | 1, 16 |
+| **mirror** | the left-right mirror (1.19), (θ, p) → (−θ, −p); on the sheet a half turn p → −p about the centre | the time reversal | 1, 2 |
+| **reversal** | the time reversal R (1.20), (θ, p, t) → (−θ, p, −t): the film run backwards *and* seen in the mirror; its fixed set is four planes, the strikes are one of them | "mirror" alone; "fixed points are exactly θ = 0" (sec. 44) | 1, 16 |
+| **mirror line** | a line of a leaf left fixed by R: θ₂ = 0 (the wall's row) and θ₂ = π | | 16 |
 | **islands, sea** | closed loops of strobe dots; scattered dots | | 17 |
 | **dome** | X̃² + Ỹ² + Z² = E | | 17 |
 | **Jacobi ruler** | the metric ds² = 2(E − V) d**θ**ᵀM d**θ** | "g_J" | 17 |

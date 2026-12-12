@@ -7,7 +7,7 @@ Fixes: audit sec. 7 (split at (15); notation λ± → G±, α → η); derivatio
        pointer can survive); notation.md §3 (no gravity argument needed: the speeds after a strike are M₀⁻¹p exactly)
 Provides anchors: 7:backward (7.1)–(7.2), 7:G (7.3)–(7.6), 7:eta (7.7), 7:shear (7.8)
 Notation added: none (uses G, G±, β, η, S of notation.md; the shifted inertia A − C²/B is written out, it gets no letter)
-Open: (7.2) is the line of {2:sides}; this chapter cites it and adds the backward kick that explains it (overlap noted in
+Open: [seam repair, 12 Dec: (7.2) now quotes {2:sides} instead of deriving it again] (7.2) is the line of {2:sides}; this chapter cites it and adds the backward kick that explains it (overlap noted in
       the part's report)
 ```
 
@@ -56,9 +56,9 @@ $$ \dot{\boldsymbol\theta} = M_0^{-1}\begin{pmatrix}0\\1\end{pmatrix} = \frac{1}
 = \begin{pmatrix} -2.57\\ 6.86\end{pmatrix}\ \mathrm{rad/s}. \tag{7.1} % anchor 7:backward
 $$
 
-The upper rod, which nothing touched, starts to turn **backwards**. Both rods hang, so a point at distance $s$ below the
-pin on the upper rod moves sideways at $s\dot\theta_1$, and on the lower rod at $l_1\dot\theta_1 + s'\dot\theta_2$ for $s'$
-below the elbow. The elbow moves at $l_1\dot\theta_1 = -2.57\ \mathrm{m/s}$, the tip at
+The upper rod, which nothing touched, starts to turn **backwards**. Both rods hang, so a point at distance $r$ below the
+pin on the upper rod moves sideways at $r\dot\theta_1$, and a point at distance $r$ below the elbow on the lower rod at
+$l_1\dot\theta_1 + r\dot\theta_2$. The elbow moves at $l_1\dot\theta_1 = -2.57\ \mathrm{m/s}$, the tip at
 $l_1\dot\theta_1 + l_2\dot\theta_2 = -2.57 + 6.86 = +4.29\ \mathrm{m/s}$: the elbow goes back while the tip goes forward.
 
 Why: the lower rod, turned about a point inside itself, swings its upper end backwards; that end is the elbow, and it drags
@@ -69,12 +69,13 @@ $\dot{\boldsymbol\theta} = (B,\ -C)/(AB - C^2) = \tfrac{36}{7}(\tfrac13,\ -\tfra
 = (1.71,\ -2.57)\ \mathrm{rad/s}$, and now the lower rod turns backwards.
 
 **Keeping the upper rod still.** To leave the upper rod still at the first instant, both rods must be pushed, in the
-proportion that makes the first entry of $M_0^{-1}\mathbf p$ zero:
+proportion that makes the first entry of $M_0^{-1}\mathbf p$ zero. Chapter 2 found that proportion {2:sides}; it is quoted
+here, not derived again:
 
-$$ B\,p_1 - C\,p_2 = 0\qquad\Longleftrightarrow\qquad p_1 = \frac CB\,p_2 = \frac32\,p_2\quad(\text{equal rods}). \tag{7.2} $$
+$$ B\,p_1 = C\,p_2,\qquad p_1 = \tfrac32\,p_2\quad(\text{equal rods; the line of {2:sides}, quoted}). \tag{7.2} $$
 
-This is the line of {2:sides}, on which $\dot\theta_1 = 0$ and which splits the sheet into strikes that start the upper rod
-forwards and backwards; (7.1) is why the line is not the $p_2$ axis. The strike $(1.5,\ 1)$ leaves the upper rod still and
+On this line $\dot\theta_1 = 0$, and it splits the sheet into strikes that start the upper rod forwards and backwards
+(chapter 2). What this chapter adds is the reason: (7.1) is why the line is not the $p_2$ axis. The strike $(1.5,\ 1)$ leaves the upper rod still and
 sets the lower rod turning alone at
 
 $$ \dot\theta_2 = \frac{A\,p_2 - C\,p_1}{AB - C^2} = \frac{36}{7}\Big(\frac43 - \frac34\Big) = \frac{36}{7}\cdot\frac{7}{12} = 3\ \mathrm{rad/s}. $$

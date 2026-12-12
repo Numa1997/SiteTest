@@ -7,8 +7,8 @@ Fixes: audit sec. 3 ("range P = 20" → the window; the sign-change symmetry get
        principal values are now shown or cited, not quoted bare)
 Provides anchors: 2:sheet (2.1); 2:tip (2.2); 2:ellipse (2.4); 2:sides (2.5); 2:Kmin (2.6)
 Notation added: none
-Open: the window's half-width is 35.6 kg·m²/s on the page (sec. 3) while its cell centres (±3.556 … ±32.00) imply
-       35.56; this draft writes 35.6 as the page does and notes the centres in "Data and checks".
+Open: none on the window: seam repair (12 Dec) writes the half-width 35.56 kg·m²/s, as the data files do (Data note 2);
+       the page rounds it to 35.6.
 ```
 
 # 2 The strike and the sheet of strikes
@@ -37,7 +37,7 @@ $$
 The sheet is a two-dimensional slice of a four-dimensional space. A pendulum released from a raised pose, or struck while it
 swings, starts off the sheet; chapter 4 places the sheet among all states, and chapter 16 shows how special a slice it is.
 
-**The window.** Fig. 13 draws the part of the sheet with $|p_1| \le 35.6$ and $|p_2| \le 20\ \mathrm{kg\,m^2/s}$, $p_1$ from left to
+**The window.** Fig. 13 draws the part of the sheet with $|p_1| \le 35.56$ and $|p_2| \le 20\ \mathrm{kg\,m^2/s}$, $p_1$ from left to
 right and $p_2$ from bottom to top. That rectangle is the **window** (the page's "range $P = 20$" means this window). It is cut
 into $N_c \times N_c$ **cells**, $N_c = 10$ by default, so one cell is 7.11 kg·m²/s wide and 4 kg·m²/s tall. At the centre of
 each cell stands one pendulum, struck with that centre's momenta: $p_1 = \pm3.56, \pm10.67, \pm17.78, \pm24.89, \pm32.00$ and
@@ -166,7 +166,7 @@ The strike $\mathbf p = (3.557,\ 12.211)\ \mathrm{kg\,m^2/s}$ draws the butterfl
   186.7 J more, all of it for setting the upper rod turning backwards.
 
 > **Key result.** The sheet (2.1) is the plane $\theta_1 = \theta_2 = 0$ of the four-dimensional state space: one point, one
-> strike. Fig. 13 shows the window $|p_1| \le 35.6$, $|p_2| \le 20\ \mathrm{kg\,m^2/s}$, cut into $10 \times 10$ cells, each drawing its
+> strike. Fig. 13 shows the window $|p_1| \le 35.56$, $|p_2| \le 20\ \mathrm{kg\,m^2/s}$, cut into $10 \times 10$ cells, each drawing its
 > tip (2.2) in metres. Mirror cells through the centre draw mirror images. On the sheet the energy $K = E$ has the starting
 > speeds as its slope (2.3), its level curves are tilted ellipses (2.4), the line $p_1 = \tfrac32p_2$ (2.5) separates the two ways
 > the upper rod can start, and on that line lie the cheapest strikes, $K_{\min} = p_2^2/(2B) = \tfrac32p_2^2$ (2.6).
@@ -197,9 +197,12 @@ The strike $\mathbf p = (3.557,\ 12.211)\ \mathrm{kg\,m^2/s}$ draws the butterfl
    (2.4), `2.sides`, `2.sidesn` (2.5), `2.Kmin`, `2.Kminn`, `2.Kmin2`, `2.pb4`, `2.two`, `2.top` (2.6), `2.pb5` (problem 4), `2.pb1`–`2.pb3` (the butterfly's
    410.385 J and the problems). The principal values and the tilt are also checked by `../check_derivations.py`, tags
    `(12)`, `(13)`, `(13)b` (derivation check, section 2, rows for sec. 7).
-2. Window and cells (Fact: page sec. 3): $p_1$ from −35.6 to +35.6, $p_2$ from −20 to +20 kg·m²/s; cell centres as listed in
-   §2.2. The listed centres, ±3.556 … ±32.00 (the butterfly's $p_1 = 3.556$ is one of them), are those of a half-width of
-   35.56 kg·m²/s; the page rounds it to 35.6.
+2. Window and cells (Fact: page sec. 3): $p_1$ from −35.56 to +35.56, $p_2$ from −20 to +20 kg·m²/s; cell centres as listed in
+   §2.2. The half-width 35.56 = 20 × 16/9 kg·m²/s is the one the data files use (Fact: `tools/fig13/kaggle_fractal_deep.py`
+   line 33, `check_half=(35.5555555556, 20.0)`; `tools/fig13/kaggle_ratio_study.py` line 41, `SI_P, ASPECT = 20.0, 16 / 9`;
+   `tools/fig13/families_ground.py` line 4), and the listed centres, ±3.556 … ±32.00 (the butterfly's $p_1 = 3.556$ is one of
+   them), are those of that window. The page rounds it to 35.6; the closed-orbit search keeps orbits with $|p_1| \le 35.6$
+   (`tools/fig13/hunt.py` line 130), a rounding that only widens its filter by 0.04.
 3. The drawing (Fact: page sec. 3 and 12): reach 2 m = 0.4 of the cell's shorter side; on a wide screen one cell's height
    stands for 4 kg·m²/s of strike and about 5 m of drawing; on a phone the sheet is drawn square. How each mark is drawn is
    appendix B {B:figures}.

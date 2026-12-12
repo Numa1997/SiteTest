@@ -9,9 +9,9 @@ Provides anchors: 14:power, 14:Lmotor, 14:pump, 14:Vdecay, 14:distance, 14:lqr, 
 Notation added: Γ_Ė = 2 s⁻¹ and Γ_L̇ = 1.5 s⁻¹, the rates asked of the energy and angular-momentum loops of the lock (page
                 c_E, c_L; Γ family). E_R, the energy of the target turning rosette (E family). L_reach as in notation.md.
                 Δt here is the controller's step, t_lap/N_lap = 1.108 ms (notation: a change of t).
-Open: notation.md calls α₀, α₁ "fitted coefficients of the plant model"; in (14.11) they are the two coefficients of the
-      torque law, computed afresh at every step, not fitted. α_Ψ is measured once per rosette, so it is fitted. The letters
-      are kept; the description in notation.md should change. Γ_I carries two different units in (14.3) (Data note 14.3).
+Open: [both resolved in the seam repair, 12 Dec: notation.md now calls α₀, α₁ the torque-law coefficients and α_Ψ the
+      fitted one; Γ_I is split into Γ_{I,E} and Γ_{I,A}.] notation.md called α₀, α₁ "fitted coefficients of the plant model"; in (14.11) they are the two coefficients of the
+      torque law, computed afresh at every step, not fitted. α_Ψ is measured once per rosette, so it is fitted.
 ```
 
 # 14 · Catching the butterfly
@@ -96,10 +96,11 @@ The catch runs in four phases: **pump and steer** (§14.4), **wait** (§14.5), *
 First give the pendulum the butterfly's energy and the butterfly's swing. The motor follows the law (Fact,
 `tools/fig13/butterfly_control.py:280`, `pendulum.js:239`)
 
-$$ \tau = \Big[\Gamma_E\,(E_B - E) + \frac{\Gamma_I}{20}\!\int\!(E_B - E)\,dt\Big]\,\dot\theta_1
-\;+\;\Big[\Gamma_A\,(L_{\text{reach},B} - L_\text{reach}) + \Gamma_I\!\int\!(L_{\text{reach},B} - L_\text{reach})\,dt\Big]\,L, \tag{14.3} % anchor 14:pump $$
+$$ \tau = \Big[\Gamma_E\,(E_B - E) + \Gamma_{I,E}\!\int\!(E_B - E)\,dt\Big]\,\dot\theta_1
+\;+\;\Big[\Gamma_A\,(L_{\text{reach},B} - L_\text{reach}) + \Gamma_{I,A}\!\int\!(L_{\text{reach},B} - L_\text{reach})\,dt\Big]\,L, \tag{14.3} % anchor 14:pump $$
 
-clipped to $|\tau| \le 60$ N·m, with $\Gamma_E = 0.01$ s, $\Gamma_A = 0.05$ kg⁻¹m⁻², $\Gamma_I = 0.005$ (units in Data note 14.3), and the
+clipped to $|\tau| \le 60$ N·m, with $\Gamma_E = 0.01$ s, $\Gamma_A = 0.05$ kg⁻¹m⁻², $\Gamma_{I,E} = 2.5\times10^{-4}$ (a pure number) and $\Gamma_{I,A} = 0.005$ kg⁻¹m⁻²s⁻¹
+(two gains with different units; the code writes one number, 0.005, and divides it by 20 in the energy memory; Data note 14.3), and the
 integrals running from the moment the motor starts.
 
 **The energy term** is energy shaping, the method Åström and Furuta used to swing a pendulum up from hanging (Åström and
@@ -119,8 +120,8 @@ the proof that the energy term alone brings $E$ to $E_B$ unless the upper rod st
 
 **The swing term** pushes along $L$ when the swing is too small and against it when it is too big: by (14.2) it feeds or
 brakes the slow pendulum. The two **memory terms** (the integrals) remove a steady leftover error, as in the PID control of
-Fig. 9: a push proportional to the error alone needs some error to keep pushing. The energy memory is weighted $\Gamma_I/20$,
-the swing memory $\Gamma_I$. The factor 1/20 has no derivation on the page or in the code: it is a **tuning choice**
+Fig. 9: a push proportional to the error alone needs some error to keep pushing. The energy memory is weighted $\Gamma_{I,E}$,
+the swing memory $\Gamma_{I,A}$; in number $\Gamma_{I,E} = \Gamma_{I,A}/20$. The factor 1/20 has no derivation on the page or in the code: it is a **tuning choice**
 (Fact, `butterfly_control.py:280` writes `kI*0.05*zE` with no comment). The two terms interact: energy given to the swing
 is taken from the spin at fixed total, so (14.3) as a whole has no Lyapunov proof like (14.4); it is tuned and measured
 (Fact, page sec. 30).
@@ -411,10 +412,10 @@ that only means "well below the target".
 14.2. The thresholds and limits (5 J, 3 kg·m²/s, 3 s, 0.6, 12 s, 0.005, four laps, 6 s, 0.2, 0.7, 12 %) are the code's settings,
 `pendulum.js:77` and `:82`, matching `butterfly_control.py` `SETTINGS` (line 366).
 
-14.3. **Units of the gains.** $\Gamma_E$: s. $\Gamma_A$: 1/(kg·m²). $\Gamma_I$: a pure number in the energy memory ($\Gamma_I/20$
-multiplies J·s × rad/s to give N·m) but 1/(kg·m²·s) in the swing memory. The code uses the one number 0.005 for both; with the
-units written out these are two gains that happen to share a value. **Open** for notation.md: name them separately
-($\Gamma_{I,E} = 2.5\times10^{-4}$, $\Gamma_{I,A} = 0.005$ kg⁻¹m⁻²s⁻¹) or keep one letter with this note.
+14.3. **Units of the gains.** $\Gamma_E$: s. $\Gamma_A$: 1/(kg·m²). $\Gamma_{I,E}$: a pure number ($\Gamma_{I,E}$
+multiplies J·s × rad/s to give N·m). $\Gamma_{I,A}$: 1/(kg·m²·s). The code uses the one number 0.005 (`kI`) for both and
+multiplies by 0.05 in the energy memory; with the units written out these are two gains, so the story names them
+separately (seam repair, 12 Dec; this was the page's single $k_I$).
 
 14.4. **Running means in the lock.** "Running means over 0.2 s" (page sec. 34) are exponential means updated each control step
 with weight $\Delta t/0.2$ s (`pendulum.js:222`); the denominator of (14.11) is floored at 4 rad²/s² (`pendulum.js:281`). Neither is on
@@ -437,7 +438,7 @@ code and is not changed here.
 - S. Lall, EE363 (Stanford), "Linear quadratic regulator: discrete-time finite horizon"
   (<https://ee363.stanford.edu/lectures/015_dlqr.pdf>): slide 3 (cost), 14 (dynamic-programming principle), 19 (optimal input
   $-(R + B^{\mathsf T}PB)^{-1}B^{\mathsf T}PA\,z$), 20 (Riccati recursion), 21 (summary), 26 (steady state), 27 (time-varying). **Read**,
-  12 December 2026. parts.md calls this "Boyd's lecture"; the fetched slides carry Lall's name.
+  12 December 2026. parts.md called this "Boyd's lecture"; the fetched slides carry Lall's name (parts.md and appendix C corrected in the seam repair, 12 Dec).
 - E. Ott, C. Grebogi and J. A. Yorke, PRL 64, 1196 (1990); open overview: Wikipedia, "Control of chaos", section "OGY method"
   (<https://en.wikipedia.org/wiki/Control_of_chaos>). **Read** (the overview only), 12 December 2026.
 - The least-effort Gramian (14.7) is an **own derivation** with Lagrange multipliers (check 14f); the same matrix is the standard

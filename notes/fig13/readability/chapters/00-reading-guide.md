@@ -7,7 +7,7 @@ Fixes: abstract 958 s against 3900 s (audit 1.2.3): the window map was watched t
 Provides anchors: none (parts.md assigns none to chapter 0)
 Notation added: none. The reader's table below is notation.md §2 without the apparatus rows and without the column
        "Replaces"; two notes in it were shortened for the reader (the rows **w** and Rot₀). Chapter-local letters
-       (chapter 3's ϖ, Υ, 𝛖, ς, ι; chapter 4's 𝐟) are not in it.
+       (chapter 3's ϖ, Υ, 𝚼, ς, ι; chapter 4's velocity field ż) are not in it.
 Open: the numbers of the abstract are the page's (abstract, sec. 5, 42, 54) and notation.md §7; none is recomputed here.
 ```
 
@@ -74,7 +74,7 @@ Appendix A says how the page computes, B what every mark on every figure means, 
 | strike | a hanging pendulum receives the momenta $(p_1, p_2)$; also the point $(p_1, p_2)$ itself |
 | blow | one impact at one point; a strike can be made of two blows |
 | the tie | $C$, the inertia that couples the two rods |
-| sheet, window, cell | the plane of all strikes; the part of it drawn, $|p_1| \le 35.6$, $|p_2| \le 20\ \mathrm{kg\,m^2/s}$; one of its $10 \times 10$ drawings |
+| sheet, window, cell | the plane of all strikes; the part of it drawn, $|p_1| \le 35.56$, $|p_2| \le 20\ \mathrm{kg\,m^2/s}$; one of its $10 \times 10$ drawings |
 | twins | a pendulum and its copy started $10^{-4}$ rad further round |
 | parted | the twins' gap reached 0.1 within the watch; always said with the watch |
 | chaotic (by the glow) | bright on the 6.67 s glow map; a statement about the map, not about the pendulum |
@@ -193,9 +193,9 @@ up. Bold letters are vectors ($\boldsymbol\theta = (\theta_1, \theta_2)$, $\math
 | Λ₊, Λ₋ | Floquet multipliers of a closed orbit (1.01977 and 0.98062 for the butterfly) | 1 | 12 |
 | t_lap | period of a closed orbit (butterfly: 2.659405 s) | s | 12 |
 | τ | motor torque at the upper pin | N·m | 14 |
-| E_B, **z**_B(t) | energy and state of the target butterfly (390.78 J) | J; mixed | 14 |
+| E_B, **z**_B(t) | energy and state of the target butterfly (410.38 J) | J; mixed | 14 |
 | L_reach, L_reach,B | the angular-momentum lever of (59) and its butterfly value | kg·m²/s | 14 |
-| Γ_E, Γ_I, Γ_A | gains of the pump-and-steer law (59) | see ch. 14 | 14 |
+| Γ_E, Γ_A, Γ_{I,E}, Γ_{I,A} | gains of the pump-and-steer law (59) | see ch. 14 | 14 |
 | **w** | state weights (1, 1, 0.05, 0.05) in the distance to the butterfly | mixed | 14 |
 | d_B(**z**) | weighted distance of a state to the butterfly or its mirror | mixed | 14 |
 | Φ_n, **b**_n | one-step state map and torque column along the orbit | mixed | 14 |
@@ -205,7 +205,7 @@ up. Bold letters are vectors ($\boldsymbol\theta = (\theta_1, \theta_2)$, $\math
 | w_τ | weight of the torque in 𝒥, 10⁻³ (N·m)⁻² | (N·m)⁻² | 14 |
 | Π_n | Riccati matrix | mixed | 14 |
 | Γ_n | LQR gain row, τ_n = −Γ_n δ**z**_n | N·m per unit state | 14 |
-| α₀, α₁, α_Ψ | fitted coefficients of the plant model (66)–(68) | see ch. 14 | 14 |
+| α₀, α₁, α_Ψ | coefficients of the lock: α₀, α₁ of the torque law (computed each step), α_Ψ of the lobe drift (fitted) | see ch. 14 | 14 |
 | Ψ | direction of the lobes of a turning rosette (the angle it has turned) | rad | 14 |
 | Γ_Ψ | gain of the direction lock, 0.8 s⁻¹ | 1/s | 14 |
 | L̄, L_ref | lap mean of L; its reference value in the lock | kg·m²/s | 14 |
@@ -222,9 +222,10 @@ up. Bold letters are vectors ($\boldsymbol\theta = (\theta_1, \theta_2)$, $\math
 | Φ_ξ | monodromy of the Jacobi equation along a calm orbit | 1 | 17 |
 | ϑ | turn per beat, cos ϑ = ½ tr Φ_ξ (78.4°) | rad (° in text) | 17 |
 | D | dimension of a set of points (box-counting, or 1/slope of the nearest-neighbour test) | 1 | 17 |
-| χ_w(E) | half-width in χ of the chaotic layer around a streak at energy E | rad (° in text) | 18 |
-| f(d₀) | fraction of uncertain strikes when twins start d₀ apart on the sheet | 1 | 19 |
-| γ | uncertainty exponent, f ∝ d₀^γ, D = 2 − γ | 1 | 19 |
+| χ_w(E) | full width in χ of the chaotic layer at energy E (60° and 120° layers summed) | rad (° in text) | 18 |
+| υ | aim error: shift of a strike on the map grid (not the twins' gap d₀) | grid steps | 19 |
+| f(υ) | share of strikes whose verdict changes under a shift υ | 1 | 19 |
+| γ | uncertainty exponent, f ∝ υ^γ, D = 2 − γ | 1 | 19 |
 | E_max | 600 J, energy bound of the disc map, X² + Y² ≤ E_max | J | 20 |
 
 ---

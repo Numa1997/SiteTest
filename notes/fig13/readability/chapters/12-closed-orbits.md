@@ -5,7 +5,8 @@ Fixes: audit 1.10.1, sec. 22 (two roots, DOP853, Jacobian, finite differences), 
        stable manifold, the 0.0017 marked as Inference); derivation-check 2.6.1 (area in (θ₂, L), weight ρ), 2.6.2 (neutral
        vs weakly unstable), sec. 22 "(50) C−", sec. 23 Poincaré–Birkhoff without source
 Provides anchors: 12:shooting, 12:area, 12:trace, 12:floquet, 12:pb
-Notation added: Υ (the closure gap of a trial strike, a 2-vector; free letter of notation.md §6);
+Notation added: Θ (the closure gap of a trial strike, a 2-vector; seam repair 12 Dec: it was Υ, which chapter 3 uses for
+                the mode shape ratio);
                 "alignment strobe" (the moments when the arms line up, Δ ≡ 0 mod 2π, θ̇₂ of a fixed sign): a second strobe
                 beside the strobe θ₁ = 0 of chapter 4; its return map is written 𝒫 as every return map is
 Open: the energy zero. The page counts the energies of Parts II–IV from V = −19.6 J hanging; this draft counts them from
@@ -85,13 +86,13 @@ state, which settles the root a second time (Data note 12.2).
 Treat the strike as a guess and measure how badly it misses. For a strike $\mathbf p$ follow the motion to the $k$-th flash
 and record
 
-$$ \Upsilon(\mathbf p) = \Big(\theta_2(t_k) - 2\pi N_2,\;\; p_1(t_k) - p_1\Big), \tag{12.4} % anchor 12:shooting $$
+$$ \Theta(\mathbf p) = \Big(\theta_2(t_k) - 2\pi N_2,\;\; p_1(t_k) - p_1\Big), \tag{12.4} % anchor 12:shooting $$
 
 the **closure gap**: how far the lower rod is from pointing straight down after its $N_2$ turns, and how far the upper
 momentum is from its starting value. (At $t_k$ the arms are lined up, so $\theta_2 = 2\pi N_2$ also puts $\theta_1$ at the
-bottom; and by §12.2 a matching $p_1$ and energy give back $p_2$.) A closed orbit is a strike with $\Upsilon(\mathbf p) = 0$:
+bottom; and by §12.2 a matching $p_1$ and energy give back $p_2$.) A closed orbit is a strike with $\Theta(\mathbf p) = 0$:
 two equations for the two unknowns $p_1, p_2$. In the language of the return map, $\mathcal P^k$ sends the start
-$(0, p_1)$ to $(2\pi N_2, p_1)$. This is the page's (50), with the residual renamed $\Upsilon$ because $F$ is the force of a
+$(0, p_1)$ to $(2\pi N_2, p_1)$. This is the page's (50), with the residual renamed $\Theta$ because $F$ is the force of a
 blow (notation.md).
 
 This way of finding an orbit, adjusting the start until the end comes out right, is called **shooting**, after an archer
@@ -100,19 +101,19 @@ correcting the aim by where the last arrow landed.
 **Newton's method.** Near a guess $\mathbf p$, the gap changes almost linearly with a small change $\delta\mathbf p$ of
 the strike:
 
-$$ \Upsilon(\mathbf p + \delta\mathbf p) \approx \Upsilon(\mathbf p) + \frac{\partial\Upsilon}{\partial\mathbf p}\,\delta\mathbf p , $$
+$$ \Theta(\mathbf p + \delta\mathbf p) \approx \Theta(\mathbf p) + \frac{\partial\Theta}{\partial\mathbf p}\,\delta\mathbf p , $$
 
-where $\partial\Upsilon/\partial\mathbf p$ is the $2\times2$ matrix of the gap's partial derivatives. Ask the linear
+where $\partial\Theta/\partial\mathbf p$ is the $2\times2$ matrix of the gap's partial derivatives. Ask the linear
 approximation to vanish and solve for the correction:
 
-$$ \delta\mathbf p = -\Big(\frac{\partial\Upsilon}{\partial\mathbf p}\Big)^{-1}\Upsilon(\mathbf p),\qquad \mathbf p \to \mathbf p + \delta\mathbf p . \tag{12.5} $$
+$$ \delta\mathbf p = -\Big(\frac{\partial\Theta}{\partial\mathbf p}\Big)^{-1}\Theta(\mathbf p),\qquad \mathbf p \to \mathbf p + \delta\mathbf p . \tag{12.5} $$
 
 Repeat until the gap is as small as the arithmetic allows [ChaosBook, ch. 16 "Fixed points, and how to get them", eq.
 (16.2), and for a Hamiltonian flow at fixed energy (16.10)]. Close to the answer each step roughly squares the remaining
 error; ChaosBook says the iterations approach the solution "super-exponentially" (same chapter, after (16.10)).
 
 The derivatives are found by **finite differences**: run the motion again from $p_1$ moved by a small amount, divide the
-change of $\Upsilon$ by that amount, and the same for $p_2$. The motion itself is followed by a standard high-accuracy
+change of $\Theta$ by that amount, and the same for $p_2$. The motion itself is followed by a standard high-accuracy
 method (an eighth-order Runge–Kutta scheme with automatic step control, DOP853, told to keep each step's relative error
 below $10^{-11}$; appendix A explains these words). The first guess is the gravity-free rosette of chapter 11 at a strike
 size of 18 or 30 kg·m²/s (Fact, page sec. 22).
@@ -334,7 +335,7 @@ which is small, but how small is enough is not proven here.
 
 ## 12.8 Checks
 
-*Units.* $\Upsilon$ has a first component in rad and a second in kg·m²/s; Newton's step (12.5) multiplies the inverse
+*Units.* $\Theta$ has a first component in rad and a second in kg·m²/s; Newton's step (12.5) multiplies the inverse
 of a matrix of matching units, so $\delta\mathbf p$ comes out in kg·m²/s. $\rho$ in (12.7) is a ratio of speeds, a pure number.
 $\Lambda$ is a pure number.
 
@@ -364,7 +365,7 @@ All algebra of this chapter is checked by `check_part4.py`, checks 12a–12o (0 
 3. *A trace of 2.04.* The 16-lobe butterfly has $\operatorname{tr} = 2.04$ (page sec. 23). Find $\Lambda_+$ and the number of
    laps for an error to grow tenfold. (Answer: $\Lambda_+ = 1.22$; $\ln 10/\ln 1.221 = 11.5$ laps.)
 4. *Shooting by hand.* For the free rotor $\dot\theta = p/I$, $\dot p = 0$, the "closure gap" after a time $t_1$ is
-   $\Upsilon(p) = p\,t_1/I - 2\pi$. Do one Newton step (12.5) from $p = 1.1 \times 2\pi I/t_1$ and show it lands exactly on the
+   $\Theta(p) = p\,t_1/I - 2\pi$. Do one Newton step (12.5) from $p = 1.1 \times 2\pi I/t_1$ and show it lands exactly on the
    answer. Why does it take one step here and several for the pendulum?
 
 ---
