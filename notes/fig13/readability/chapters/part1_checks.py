@@ -225,6 +225,22 @@ Jv = sp.symbols('J', positive=True)
 Om = sp.Function('Omega')
 psi = sp.Symbol('psi0') + Om(Jv)*t
 check('4.twist', z(sp.diff(psi, Jv) - sp.diff(Om(Jv), Jv)*t), 'd psi/dJ = Omega\'(J) t: the twist (72)')
+# (4.4) loop integral: d/dt oint p dtheta = -oint dH; check the integrand identity p_dot.dth - th_dot.dp = -dH pointwise
+dth = sp.symbols('dth1 dth2'); dp = sp.symbols('dp1 dp2')
+integrand = f[2]*dth[0] + f[3]*dth[1] - f[0]*dp[0] - f[1]*dp[1]
+dH = sum(sp.diff(H, v)*d for v, d in zip(zv, list(dth) + list(dp)))
+check('4.loop', z(integrand + dH), 'p_dot.dtheta - theta_dot.dp = -dH: (4.4)')
+# worked example: strike (3.03, 4.03) on the strobe at theta2 = 0
+Ev = sp.Float(32.153, 10)
+r_ex = [float(q.subs(numsub).subs({th2: 0, p2: 4.03, E_: Ev})) for q in pred]
+td = [float(th1dot_leaf.subs(numsub).subs({th2: 0, p2: 4.03, p1: r})) for r in r_ex]
+check('4.ex', abs(r_ex[0] - 9.059) < 2e-3 and abs(r_ex[1] - 3.030) < 2e-3 and abs(td[0] - 5.17) < 0.01 and abs(td[1] + 5.17) < 0.01, f'roots {r_ex}, theta1_dot {td}')
+# problem 1: leaf at theta2 = pi pinches to p2 = 0 when E = 2 U2
+check('4.pb1', z((2*B*Wl - p2**2).subs({th2: sp.pi, E_: 2*U2}) + p2**2), 'E = 2 U2: 2BW - p2^2 = -p2^2 at theta2 = pi')
+# problem 3: oint p dq for a spring
+cc, mmm, wwm = sp.symbols('c m_s w_s', positive=True)
+loop = sp.integrate(mmm*cc**2*wwm**2*sp.cos(wwm*t)**2, (t, 0, 2*sp.pi/wwm))
+check('4.pb3', z(loop/(2*sp.pi) - (mmm*wwm**2*cc**2/2)/wwm), 'oint p dq / 2 pi = E / omega')
 # linear swings have no twist: Omega_i = w_i independent of J_i
 print('     linear swings: J_i = K_i/w_i, Omega_i = dH/dJ_i = w_i (constant, no twist)')
 

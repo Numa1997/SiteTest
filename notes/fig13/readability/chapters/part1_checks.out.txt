@@ -54,6 +54,10 @@ ok   4.sign     theta1_dot = +- sqrt((2B W - p2^2)/det M): the root is the sign 
 ok   4.edge     edge of the leaf at theta2 = 0 is the K_min bowl
 ok   4.pairs    det = 1 -> Lambda^2 - tr Lambda + 1; roots multiply to 1
 ok   4.twist    d psi/dJ = Omega'(J) t: the twist (72)
+ok   4.loop     p_dot.dtheta - theta_dot.dp = -dH: (4.4)
+ok   4.ex       roots [9.060005527893429, 3.029994472106571], theta1_dot [5.168580904960162, -5.168580904960165]
+ok   4.pb1      E = 2 U2: 2BW - p2^2 = -p2^2 at theta2 = pi
+ok   4.pb3      oint p dq / 2 pi = E / omega
      linear swings: J_i = K_i/w_i, Omega_i = dH/dJ_i = w_i (constant, no twist)
 
 0 failures
