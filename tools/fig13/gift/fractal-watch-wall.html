@@ -28,6 +28,7 @@ iframe { position:absolute; left:0; top:0; width:1080px; height:1920px; border:0
 .cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
 #read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
 #credit { position:absolute; left:42px; top:1866px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:18px; color:var(--muted); }
+#leg3d { position:absolute; left:42px; top:1580px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:24px; line-height:1.5; color:var(--ink); white-space:pre; opacity:0; }
 #draft { position:absolute; right:40px; top:52px; font-family:'IBM Plex Mono',monospace; font-size:26px; color:#ff6b5a; letter-spacing:.2em; display:none; }
 .cover { position:absolute; left:0; width:1080px; background:var(--bg); }
 </style>
@@ -43,6 +44,8 @@ iframe { position:absolute; left:0; top:0; width:1080px; height:1920px; border:0
   <h1 id="h1">One kick, one map, one book</h1>
   <div id="draft">DRAFT</div>
   <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="leg3d">height: energy E in joules, up = more energy
+colour: parting time t*, the same scale as the map; not the height</div>
   <div id="read"></div>
   <div id="credit">Phyein Usul · Fig. 13 · runs v4 + t1 + f (map), r1 (rings), s1 (leaf) · three films joined</div>
 </div>
@@ -199,7 +202,12 @@ function renderFrame(f) {
     FR[film].contentWindow.renderFrame(sourceFrame(k, f)); FR[film].style.opacity = String(xf);
     const g = $('ov').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, W);
     if (sc[9]) sc[9](g, s / sc[1], s);
-    captions(f, k); readout(f, k);
+    captions(f, k); readout(f, k); legend3d(key, s);
+}
+// the 3-D scenes (the wall stood up in the book): what height and colour mean, on screen whenever the picture is tilted
+function legend3d(key, s) {
+    const a = key === 'stand' ? ease((s - 0.8) / 1.0) : ['floor', 'line', 'floors'].includes(key) ? 1 : key === 'fold' ? 1 - ease((s - 0.4) / 0.8) : 0;
+    $('leg3d').style.opacity = a.toFixed(3);
 }
 function captions(f, k) {
     const sc = SC[k], t = (f - ST[sc[0]][0]) / FPS, left = (ST[sc[0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
@@ -221,6 +229,7 @@ function checks() {
     add('the full tails have landed: every black kick of the map watched 958 s', fullWatch() || DRAFT, fullWatch() ? 'yes' : DRAFT ? 'NO (draft render: frames stamped DRAFT)' : 'no: run f-eye1, f-eye2 not merged yet');
     add('the wall says how long its black was watched (rings not followed to 958 s everywhere: run f-r200 cancelled by Numa, 7 Dec)', SC.find(x => x[0] === 'clock')[8]().includes('95.8 s deep inside'), 'readout of scene clock');
     add('fitted slope of the wild kick near the audit value 0.83 per second (a4_gaps.py)', Math.abs(FIT.slope - 0.83) < 0.08, `${FIT.slope.toFixed(3)} per second from ${FIT.n} bins`);
+    for (const nm of ['W', 'S', 'F']) add(`[${nm}] painted on scale v2 (data.json scale)`, /v2/.test(ev(nm, 'D.scale && D.scale.name') || ''), ev(nm, 'D.scale && D.scale.name') || 'none');
     add('calm kick: gap grew less than 20 times in 958 s', CALM.gmax / 1e-4 < 20, (CALM.gmax / 1e-4).toFixed(1));
     add('leaf numbers: whole-leaf share = the strobe film’s stored share', Math.abs(CD.parted_whole - ev('S', 'D.leaf.parted')) < 1e-9, `${CD.parted_whole} vs ${ev('S', 'D.leaf.parted')}`);
     add('leaf numbers: the two sides of each line agree to 2 points', CD.lines.every(r => Math.abs(r.left.parted - r.right.parted) < 0.02), CD.lines.map(r => (100 * Math.abs(r.left.parted - r.right.parted)).toFixed(2)).join(', '));

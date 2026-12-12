@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3045 files, 167.8 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3104 files, 168.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -42,7 +42,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [GitHub Actions workflows](#github-actions-workflows) | 4 |
 | [GitHub Actions building blocks used by the workflows](#github-actions-building-blocks-used-by-the-workflows) | 1 |
 | [Documentation](#documentation) | 52 |
-| [Tools](#tools) | 529 |
+| [Tools](#tools) | 532 |
 | [Lists of films stored in R2 (no media files in git)](#lists-of-films-stored-in-r2-no-media-files-in-git) | 2 |
 | [Translation tables](#translation-tables) | 54 |
 | [Claude Code project settings](#claude-code-project-settings) | 1 |
@@ -51,7 +51,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Working notes of project 07, the electron beam](#working-notes-of-project-07-the-electron-beam) | 52 |
 | [Working notes of the Rotor Pendula study](#working-notes-of-the-rotor-pendula-study) | 86 |
 | [Working notes of the Droplet Collection study](#working-notes-of-the-droplet-collection-study) | 123 |
-| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1277 |
+| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1333 |
 
 ## Repository root
 
@@ -1122,8 +1122,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/simulations/fig11-double-inverted-pendulum.md`](simulations/fig11-double-inverted-pendulum.md) | 61.0 kB | Documentation: Project 05 · Balancing Two Rods on a Cart (Fig. 11 from 3 to 4 November 2026). | [fig11-double-inverted-pendulum.md](simulations/fig11-double-inverted-pendulum.md) |
 | [`docs/simulations/fig11-pendulum-control.md`](simulations/fig11-pendulum-control.md) | 28.8 kB | Documentation: Fig. 11 · Double Pendulum under Control (Fig. 11 again since 4 November 2026; a project from 3 to 4 November). | [fig11-pendulum-control.md](simulations/fig11-pendulum-control.md) |
 | [`docs/simulations/fig12-beer-slosh.md`](simulations/fig12-beer-slosh.md) | 88.1 kB | Documentation: Fig. 12 · A Pint of Guinness on a One-Wheel Cart (`public/simulations/beer-slosh.html`, DELETED 18 November 2026). | [fig12-beer-slosh.md](simulations/fig12-beer-slosh.md) |
-| [`docs/simulations/fig13-fractal-time.md`](simulations/fig13-fractal-time.md) | 18.6 kB | Documentation: Fig. 13: the parting-time fractal (tools and data). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
-| [`docs/simulations/fig13-momentum-spirographs.md`](simulations/fig13-momentum-spirographs.md) | 87.5 kB | Documentation: Fig. 13 · Spirographs in Momentum Space, the Flower Hunt, the dashboard and the films. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`docs/simulations/fig13-fractal-time.md`](simulations/fig13-fractal-time.md) | 19.7 kB | Documentation: Fig. 13: the parting-time fractal (tools and data). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
+| [`docs/simulations/fig13-momentum-spirographs.md`](simulations/fig13-momentum-spirographs.md) | 87.6 kB | Documentation: Fig. 13 · Spirographs in Momentum Space, the Flower Hunt, the dashboard and the films. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`docs/simulations/fig14-schrodinger-sphere.md`](simulations/fig14-schrodinger-sphere.md) | 32.0 kB | Documentation: Fig. 14 · A Wave Packet Meets a Sphere. | [fig14-schrodinger-sphere.md](simulations/fig14-schrodinger-sphere.md) |
 | [`docs/simulations/fig15-resonant-tunnelling.md`](simulations/fig15-resonant-tunnelling.md) | 16.2 kB | Documentation: Fig. 15 · Resonant Tunnelling (3D). | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
 | [`docs/simulations/fig16-guinness-cart-control.md`](simulations/fig16-guinness-cart-control.md) | 19.0 kB | Documentation: Fig. 16 · A Pint of Guinness on a Cart Built to Carry It. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
@@ -1239,6 +1239,9 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/fig13/eye_thumb.py`](../tools/fig13/eye_thumb.py) | 3.4 kB | Fig. 13: draws the card picture images/sims/momentum-spirographs.webp, the eye of the chaos map with its energy ellipses and fold lines. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/families_ground.py`](../tools/fig13/families_ground.py) | 1.6 kB | Fig. 13: shares of stable, neutral and unstable closed orbits and how many of each lie on chaotic ground. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/fig13_note.html`](../tools/fig13/fig13_note.html) | 95.3 kB | Fig. 13: Part I of the page's lecture note (the sheet and the eye); build_page.py joins it with the other parts into momentum-spirographs.html. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/film14_v2/paint.py`](../tools/fig13/film14_v2/paint.py) | 9.4 kB | Fig. 13 Film 14 on scale v2: recolours every picture of the combined film from the stored parting times with the frozen scale v2, after proving the old colours are the old scale of the same times; reads each new picture back. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
+| [`tools/fig13/film14_v2/render.cjs`](../tools/fig13/film14_v2/render.cjs) | 2.5 kB | Fig. 13 Film 14 on scale v2: renders one range of frames of the combined film in headless Chromium, refuses if a film check fails, and pipes the frames into ffmpeg as one MP4 segment. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
+| [`tools/fig13/film14_v2/run.sh`](../tools/fig13/film14_v2/run.sh) | 1.6 kB | Fig. 13 Film 14 on scale v2: the whole render in parallel browsers (render.cjs per range), segments joined into one MP4, with a progress bar. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/film_combined_data.py`](../tools/fig13/film_combined_data.py) | 4.0 kB | Fig. 13 parting time: data of the combined film's new scenes from the stored leaf (shares on lines beside the middle, mirror share, islands crossing it); runs on Kaggle CPU. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/film_data_refresh.py`](../tools/fig13/film_data_refresh.py) | 2.2 kB | Fig. 13 parting time: rebuilds the watch, strobe and wall films' data and the combined film's data from the merged full-tail arrays; runs on Kaggle CPU. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/film_posters.cjs`](../tools/fig13/film_posters.cjs) | 1.9 kB | Fig. 13 generator: a still and the length of each film of the films panel, in headless Chromium. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -1286,8 +1289,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/fig13/gift/fractal-strobe.html`](../tools/fig13/gift/fractal-strobe.html) | 34.3 kB | Fig. 13 parting time: film source: The strobe (how a Poincare section is made). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/gift/fractal-time.html`](../tools/fig13/gift/fractal-time.html) | 32.1 kB | Fig. 13 parting time: film source: How long until the twins part?. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/gift/fractal-wall.html`](../tools/fig13/gift/fractal-wall.html) | 24.4 kB | Fig. 13 parting time: film source: The wall and the floor (kick map and leaf in one space). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
-| [`tools/fig13/gift/fractal-watch-wall.html`](../tools/fig13/gift/fractal-watch-wall.html) | 26.8 kB | Fig. 13 parting time: film source: One kick, one map, one book (the watch, strobe and wall films joined in iframes, corrected captions, new scenes; 41 scenes, 60 fps). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
-| [`tools/fig13/gift/fractal-watch.html`](../tools/fig13/gift/fractal-watch.html) | 38.4 kB | Fig. 13 parting time: film source: The watch runs (a clock hand lights each kick when its twins part; 17 scenes, 60 fps). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
+| [`tools/fig13/gift/fractal-watch-wall.html`](../tools/fig13/gift/fractal-watch-wall.html) | 27.7 kB | Fig. 13 parting time: film source: One kick, one map, one book (the watch, strobe and wall films joined in iframes, corrected captions, new scenes; 41 scenes, 60 fps). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
+| [`tools/fig13/gift/fractal-watch.html`](../tools/fig13/gift/fractal-watch.html) | 38.6 kB | Fig. 13 parting time: film source: The watch runs (a clock hand lights each kick when its twins part; 17 scenes, 60 fps). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/gift/islands-combined.html`](../tools/fig13/gift/islands-combined.html) | 61.3 kB | Fig. 13 parting time: film source: One pendulum, one ruler (the ellipse, dome and islands films combined and corrected, with the Jacobi metric; 23 scenes; data islands_combined.json from kaggle_islands_film_data.py). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/gift/islands.html`](../tools/fig13/gift/islands.html) | 40.5 kB | Fig. 13 parting time: film source: Islands in a sea (superseded by islands-combined.html; its known errors are listed at its top). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/gift/morph.html`](../tools/fig13/gift/morph.html) | 18.2 kB | Fig. 13 film source (turning the paper: a wheel, the butterfly); render.cjs writes its frames. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -1433,7 +1436,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/i18n/ingest.py`](../tools/i18n/ingest.py) | 1.9 kB | Stores checked translations made outside the tables (page pieces, script strings, walkthrough prose). | [i18n.md](i18n.md) |
 | [`tools/i18n/package.json`](../tools/i18n/package.json) | 285 B | The parser wrap.cjs needs (acorn); npm install --prefix tools/i18n. | [i18n.md](i18n.md) |
 | [`tools/i18n/wrap.cjs`](../tools/i18n/wrap.cjs) | 3.7 kB | Wraps the reader-visible strings of a page's scripts in _t(), with a JavaScript parser (acorn). | [i18n.md](i18n.md) |
-| [`tools/inventory.py`](../tools/inventory.py) | 184.8 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
+| [`tools/inventory.py`](../tools/inventory.py) | 185.6 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
 | [`tools/kaggle/figures/build.py`](../tools/kaggle/figures/build.py) | 10.3 kB | One Kaggle notebook per figure: writes each figure notebook (every job of the figure in one table, JOB = check verifies the figure dataset, any job name reruns it with the stored code at its pinned commit) and its kernel-metadata.json. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb) | 7.0 kB | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json) | 421 B | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
@@ -2780,7 +2783,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 |---|---|---|---|
 | [`notes/fig13/check.md`](../notes/fig13/check.md) | 25.6 kB | Fig. 13: the derivation checker's table of equations and numbers. | [notes.md](notes.md) |
 
-<details><summary>148 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
+<details><summary>149 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
@@ -2832,6 +2835,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/eye-live/error-control.md`](../notes/fig13/eye-live/error-control.md) | 5.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/eye-live/resolution-plan.md`](../notes/fig13/eye-live/resolution-plan.md) | 3.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/eye-live/state.md`](../notes/fig13/eye-live/state.md) | 9.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/film14-v2/state.md`](../notes/fig13/film14-v2/state.md) | 3.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/fractal-time/HANDOFF-FABLE.md`](../notes/fig13/fractal-time/HANDOFF-FABLE.md) | 17.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/fractal-time/cpu-run-2dec/.gitignore`](../notes/fig13/fractal-time/cpu-run-2dec/.gitignore) | 119 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/fractal-time/cpu-run-2dec/README.md`](../notes/fig13/fractal-time/cpu-run-2dec/README.md) | 6.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
@@ -2925,13 +2929,13 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/master/what-is-the-big-space.md`](../notes/fig13/master/what-is-the-big-space.md) | 6.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/master/winding-results.json`](../notes/fig13/master/winding-results.json) | 623 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/master/winding.py`](../notes/fig13/master/winding.py) | 2.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/organiser/INVENTORY.md`](../notes/fig13/organiser/INVENTORY.md) | 14.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/organiser/INVENTORY.md`](../notes/fig13/organiser/INVENTORY.md) | 14.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/organiser/PLAN.md`](../notes/fig13/organiser/PLAN.md) | 4.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/organiser/inventory-after.json`](../notes/fig13/organiser/inventory-after.json) | 255.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/organiser/inventory-before.json`](../notes/fig13/organiser/inventory-before.json) | 230.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/organiser/inventory-report.md`](../notes/fig13/organiser/inventory-report.md) | 20.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/organiser/state.md`](../notes/fig13/organiser/state.md) | 3.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/organiser/takeover-state.md`](../notes/fig13/organiser/takeover-state.md) | 2.5 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/organiser/takeover-state.md`](../notes/fig13/organiser/takeover-state.md) | 4.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 
 </details>
 
@@ -2944,14 +2948,78 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/ratio-study/paint.py`](../notes/fig13/ratio-study/paint.py) | 3.5 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/ratio-study/post_run3.py`](../notes/fig13/ratio-study/post_run3.py) | 14.5 kB | Fig. 13: merges the Kaggle runs 2 and 3 of the proportions study (41 + 56 maps) with loud checks, proves K = X^2 + Y^2 on the axes, measures the streak angle and chaotic share, and writes the 9 x 9 contact sheet. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`notes/fig13/ratio-study/r2_store.py`](../notes/fig13/ratio-study/r2_store.py) | 5.7 kB | Fig. 13: stores every file of the proportions study in Cloudflare R2 (never overwrites a key, reads each upload back and compares its SHA-256) and writes the index the page reads. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+
+<details><summary>59 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
+
+| File | Size | What it is | Explained in |
+|---|---|---|---|
 | [`notes/fig13/ratio-study/referee.md`](../notes/fig13/ratio-study/referee.md) | 16.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/ratio-study/state-prompt-b.md`](../notes/fig13/ratio-study/state-prompt-b.md) | 19.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/ratio-study/state.md`](../notes/fig13/ratio-study/state.md) | 2.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/ratio-study/tstar_tools.py`](../notes/fig13/ratio-study/tstar_tools.py) | 5.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/README.md`](../notes/fig13/readability/README.md) | 3.5 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/audit.md`](../notes/fig13/readability/audit.md) | 25.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/00-reading-guide.md`](../notes/fig13/readability/chapters/00-reading-guide.md) | 16.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/01-machine.md`](../notes/fig13/readability/chapters/01-machine.md) | 30.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/02-strike-and-sheet.md`](../notes/fig13/readability/chapters/02-strike-and-sheet.md) | 16.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/03-small-swings.md`](../notes/fig13/readability/chapters/03-small-swings.md) | 19.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/04-phase-space.md`](../notes/fig13/readability/chapters/04-phase-space.md) | 25.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/05-twins.md`](../notes/fig13/readability/chapters/05-twins.md) | 18.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/06-pupil-and-iris.md`](../notes/fig13/readability/chapters/06-pupil-and-iris.md) | 14.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/07-lean.md`](../notes/fig13/readability/chapters/07-lean.md) | 15.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/08-spin-and-fold.md`](../notes/fig13/readability/chapters/08-spin-and-fold.md) | 22.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/09-gravity-off.md`](../notes/fig13/readability/chapters/09-gravity-off.md) | 33.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/10-other-rods.md`](../notes/fig13/readability/chapters/10-other-rods.md) | 27.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/11-tip-drawings.md`](../notes/fig13/readability/chapters/11-tip-drawings.md) | 18.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/12-closed-orbits.md`](../notes/fig13/readability/chapters/12-closed-orbits.md) | 32.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/13-butterfly.md`](../notes/fig13/readability/chapters/13-butterfly.md) | 20.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/14-catch.md`](../notes/fig13/readability/chapters/14-catch.md) | 36.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/15-parting-time-map.md`](../notes/fig13/readability/chapters/15-parting-time-map.md) | 19.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/16-wall-and-mirror.md`](../notes/fig13/readability/chapters/16-wall-and-mirror.md) | 30.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/17-calm-motions.md`](../notes/fig13/readability/chapters/17-calm-motions.md) | 34.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/18-four-trunks.md`](../notes/fig13/readability/chapters/18-four-trunks.md) | 18.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/19-fractal-border.md`](../notes/fig13/readability/chapters/19-fractal-border.md) | 14.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/20-hour-watch.md`](../notes/fig13/readability/chapters/20-hour-watch.md) | 16.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/21-limits.md`](../notes/fig13/readability/chapters/21-limits.md) | 10.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/A-computing.md`](../notes/fig13/readability/chapters/A-computing.md) | 22.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/B-equation-to-screen.md`](../notes/fig13/readability/chapters/B-equation-to-screen.md) | 23.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/C-sources.md`](../notes/fig13/readability/chapters/C-sources.md) | 10.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/P5-check.out.txt`](../notes/fig13/readability/chapters/P5-check.out.txt) | 2.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/P5-check.py`](../notes/fig13/readability/chapters/P5-check.py) | 10.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/P5-state.md`](../notes/fig13/readability/chapters/P5-state.md) | 2.5 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/check_09-11.py`](../notes/fig13/readability/chapters/check_09-11.py) | 21.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/check_part2.py`](../notes/fig13/readability/chapters/check_part2.py) | 14.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/check_part4.out.txt`](../notes/fig13/readability/chapters/check_part4.out.txt) | 3.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/check_part4.py`](../notes/fig13/readability/chapters/check_part4.py) | 13.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/part1-state.md`](../notes/fig13/readability/chapters/part1-state.md) | 4.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/part1_checks.out.txt`](../notes/fig13/readability/chapters/part1_checks.out.txt) | 3.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/part1_checks.py`](../notes/fig13/readability/chapters/part1_checks.py) | 16.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/part2-state.md`](../notes/fig13/readability/chapters/part2-state.md) | 1.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/part4-state.md`](../notes/fig13/readability/chapters/part4-state.md) | 1.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/part6-state.md`](../notes/fig13/readability/chapters/part6-state.md) | 3.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/part6_checks.out.txt`](../notes/fig13/readability/chapters/part6_checks.out.txt) | 4.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/part6_checks.py`](../notes/fig13/readability/chapters/part6_checks.py) | 12.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/check_derivations.out.txt`](../notes/fig13/readability/check_derivations.out.txt) | 10.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/check_derivations.py`](../notes/fig13/readability/check_derivations.py) | 42.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/derivation-check-state.md`](../notes/fig13/readability/derivation-check-state.md) | 2.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/derivation-check.md`](../notes/fig13/readability/derivation-check.md) | 31.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/notation.md`](../notes/fig13/readability/notation.md) | 29.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/outline.md`](../notes/fig13/readability/outline.md) | 9.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/parts.md`](../notes/fig13/readability/parts.md) | 38.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/sample-machine.md`](../notes/fig13/readability/sample-machine.md) | 20.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/seams/report.md`](../notes/fig13/readability/seams/report.md) | 10.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/seams/state.md`](../notes/fig13/readability/seams/state.md) | 1.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/state.md`](../notes/fig13/readability/state.md) | 2.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/symbol-sheet-state.md`](../notes/fig13/readability/symbol-sheet-state.md) | 1.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/referee-note.md`](../notes/fig13/referee-note.md) | 29.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+
+</details>
+
+| File | Size | What it is | Explained in |
+|---|---|---|---|
 | [`notes/fig13/referee.md`](../notes/fig13/referee.md) | 26.7 kB | Fig. 13: the blind referee's report on the note. | [notes.md](notes.md) |
 
-<details><summary>155 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
+<details><summary>156 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
@@ -2976,6 +3044,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/runs/r2/fig13-scale-v2.json`](../notes/fig13/runs/r2/fig13-scale-v2.json) | 2.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/film-c.json`](../notes/fig13/runs/r2/film-c.json) | 1.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/film-combined-data.json`](../notes/fig13/runs/r2/film-combined-data.json) | 1.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/runs/r2/film-combined-v2.json`](../notes/fig13/runs/r2/film-combined-v2.json) | 2.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/film-combined.json`](../notes/fig13/runs/r2/film-combined.json) | 1.5 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/film-data-full-eye.json`](../notes/fig13/runs/r2/film-data-full-eye.json) | 5.0 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/film-shapes.json`](../notes/fig13/runs/r2/film-shapes.json) | 60.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
@@ -3048,7 +3117,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/runs/r2/sweeps-v2-checks.json`](../notes/fig13/runs/r2/sweeps-v2-checks.json) | 951 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/sweeps-v2-previews.json`](../notes/fig13/runs/r2/sweeps-v2-previews.json) | 145.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/sweeps-v2.json`](../notes/fig13/runs/r2/sweeps-v2.json) | 103.5 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/runs/r2/sweeps-yr.json`](../notes/fig13/runs/r2/sweeps-yr.json) | 235.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/runs/r2/sweeps-yr.json`](../notes/fig13/runs/r2/sweeps-yr.json) | 235.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/topology-40J.json`](../notes/fig13/runs/r2/topology-40J.json) | 2.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/z3-fractal-tests.json`](../notes/fig13/runs/r2/z3-fractal-tests.json) | 956 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/store_all.py`](../notes/fig13/runs/store_all.py) | 5.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |

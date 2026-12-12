@@ -34,6 +34,14 @@ parting time t*.
   writes its own (corrected per the audit), draws the new scenes on an overlay canvas from stored data, and joins all checks. Until the full
   tails are merged it refuses a final render; `?draft=1` (from `kaggle_combined_launch.py ... draft`) renders stills only, stamped DRAFT.
   `kaggle_film_render.py` stops after the stills when the page sets `FILM.stillsOnly`.
+- Film 14 on scale v2 (12 December 2026): the combined film was painted with the 5 December scale of `watch_scale.py` (dark red fast, pale
+  gold slow), opposite to the approved scale v2 (yellow soonest, very dark red latest). `film14_v2/paint.py` recolours every picture of the
+  film (watch `*_rgb.bin`, `points.bin`, `wall.png`, `leaf.png`, `eye.webp`, and the 256-entry `lut` of each `data.json`) from the stored
+  parting times with v2 (R2 `data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json`), after proving the old colours are exactly the old
+  scale of the same times. When `data.json` carries `scale.legend`, the watch film's colour bar prints it; the combined page states on
+  screen in its 3-D scenes (stand, floor, line, floors, fold) that height is energy in joules, up = more, and colour is parting time, not
+  height, and checks that all three films' data are on v2. `film14_v2/run.sh` renders it in parallel browsers (`film14_v2/render.cjs`
+  pipes frames straight into ffmpeg). State: `notes/fig13/film14-v2/state.md`; stored: `notes/fig13/runs/r2/film-combined-v2.json`.
 - `merge_full_tails.py` (Kaggle CPU) writes `eye_t_full.npy` and `rings200_tstar_full.npy`; `film_watch_data.py`, `wall_data.py` and
   `film_strobe_data.py` read them instead of the old arrays when present, and the watch film then drops its "watched 95.8 s" label.
 

@@ -1,0 +1,52 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/film-combined-v2/",
+ "note": "Film 14 'One kick, one map, one book' repainted on the Fig. 13 colour scale v2 (12 Dec 2026; the first render, film-combined.json, used the 5 Dec scale, which runs the other way). Same 41 scenes, 382 s, 1080x1920, 60 fps; pictures recoloured from the stored parting times by tools/fig13/film14_v2/paint.py (paint-proof.json: 16/16), 147/147 film checks, rendered in the Claude container (tools/fig13/film14_v2/run.sh, 4 browsers, about 12 min). Stills: frames 7140, 12120, 17400. Uploaded by GitHub Actions run 49028185867 (transit branch, deleted itself), each file read back, SHA-256 matched. The old film stays at data/fig13/fractal-time/runs/film-combined/.",
+ "total_bytes": 79562992,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/film-combined-v2/contact.jpg",
+   "file": "contact.jpg",
+   "size": 516631,
+   "sha256": "f9fa98a94131652abe2fcf20e16c135c480b99304034684f924757c5e21ae659",
+   "url": "/r2/data/fig13/fractal-time/runs/film-combined-v2/contact.jpg"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-combined-v2/fig13-one-kick-one-map-one-book-v2.mp4",
+   "file": "fig13-one-kick-one-map-one-book-v2.mp4",
+   "size": 76839705,
+   "sha256": "e89d1723c0765e1a53bc90b10a89e648bc363c6f85696722848a4df3d7d7f838",
+   "url": "/r2/data/fig13/fractal-time/runs/film-combined-v2/fig13-one-kick-one-map-one-book-v2.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-combined-v2/paint-proof.json",
+   "file": "paint-proof.json",
+   "size": 1664,
+   "sha256": "b7762566ed3274e51e84a67f8506367a1372b60ac7458774ea0742d13aaf8795",
+   "url": "/r2/data/fig13/fractal-time/runs/film-combined-v2/paint-proof.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-combined-v2/still-1-eye-119s.png",
+   "file": "still-1-eye-119s.png",
+   "size": 714664,
+   "sha256": "a56bc246e167b1841570c2d3103acdd465ef20b4906c48c1b1ea321720fa440c",
+   "url": "/r2/data/fig13/fractal-time/runs/film-combined-v2/still-1-eye-119s.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-combined-v2/still-2-leaf-202s.png",
+   "file": "still-2-leaf-202s.png",
+   "size": 921132,
+   "sha256": "d4f84f5a1ab5a125390cd4ccc3fa3724fbd0e9b9bfdeef41044c28101c9a5932",
+   "url": "/r2/data/fig13/fractal-time/runs/film-combined-v2/still-2-leaf-202s.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/film-combined-v2/still-3-book-290s.png",
+   "file": "still-3-book-290s.png",
+   "size": 569196,
+   "sha256": "6b55f9528a4850d5453df0a1538a0a59c91fbd8e74e2009a471a4707264bb817",
+   "url": "/r2/data/fig13/fractal-time/runs/film-combined-v2/still-3-book-290s.png"
+  }
+ ]
+}
