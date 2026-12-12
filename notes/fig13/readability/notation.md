@@ -156,7 +156,7 @@ The curve of sec. 53 is μλ = 1; its parameter s is μ itself (λ = 1/μ), so n
 | N_lap | steps per lap of the controller (2400) | 1 | 14 | M of (62)–(63) |
 | W | controllability Gramian | mixed | 14 | W of (63) (kept) |
 | 𝒥 | cost of the catch | mixed | 14 | 𝒥 of (64) (kept) |
-| w_τ | weight of the torque in 𝒥, 10⁻³ (N·m)⁻² | (N·m)⁻² | 14 | R of (64) |
+| w_τ | weight of the torque in 𝒥, 10⁻³ s·(N·m)⁻² (each state term carries a step Δt; cold read) | s·(N·m)⁻² | 14 | R of (64) |
 | Π_n | Riccati matrix | mixed | 14 | Π_k of (65) |
 | Γ_n | LQR gain row, τ_n = −Γ_n δ**z**_n | N·m per unit state | 14 | K_k of (65) |
 | α₀, α₁, α_Ψ | α₀, α₁: the two coefficients of the lock's torque law (14.11), computed afresh at every step (not fitted); α_Ψ: the coefficient of the lobe-direction drift, measured once per rosette (fitted) | see ch. 14 | 14 | a, b of (66)–(67); c_ψ of (68) |
@@ -189,7 +189,7 @@ The mirror sign σ = ±1 of (61) is dropped: write d_B as the smaller of the dis
 | Symbol | Meaning | Unit | Replaces |
 |---|---|---|---|
 | t_trail | trail memory of the drawing plate (1.5 s) | s | τ of sec. 11 |
-| Δt_frame | time between two frames | s | Δt of sec. 11 |
+| Δt_frame | model time advanced between two frames (the plate fades by model time) | s | Δt of sec. 11 |
 | Ξ, Ξ₀ | exposure of the plate (passes counted) and its reference | 1 | D, D₀ of sec. 11 |
 | ν | turning angle of the view in the dashboard | rad | φ of (45) |
 | t_c | centre of the time axis in the dashboard | s | τ_c of (45) |
@@ -228,6 +228,15 @@ the story. The column "Was" gives the draft's letter before the seam repair.
 | t̃, T̃ | free parameter of a path; ½θ′ᵀMθ′ in it (Maupertuis derivation) | 1; J | 17 | υ |
 | d_nn | mean nearest-neighbour distance of a point set | units of the set | 17 | d |
 | υ | aim error of ch. 19 (main table) | grid steps | 19 | k of (86) |
+| n_β; I_β | unit direction (cos β, sin β) on the sheet; inertia along it, n_βᵀM₀n_β | 1; kg·m² | 10 | e; m(β) (cold read) |
+| G₁₁, G₁₂, G₂₂ | entries of the matrix G | kg·m² | 10 | a, b, c (cold read) |
+| p̊, t̊, M̊, V̊, H̊ | pure-number versions (small ring), §10.3 only | 1 | 10 | tilde (cold read; t̃ is ch. 17's) |
+| N_sh | the shear followed by the stretch, N_shᵀN_sh = G | as √G (ch. 8) | 8 | diag S (cold read) |
+| g_n, c_n | gradient and curvature of the step-n cost of the lock (ch. 14) | see ch. 0 | 14 | (cold read, registered) |
+| m_f | fold margin above the hilltop | J | 18 | q (q is ch. 11's closure numerator) |
+| ε_c | constant of the log law of the trunk widths | 1 | 18, 21 | c |
+| ḋ | steady drift rate of a calm twin's gap | 1/s | 21 | c |
+| 𝒞₀, 𝒞₁; 𝒩; j | ch. 12 local: the two curves of the closed-orbit hunt; the number of turns counted; the off-diagonal entry of the Floquet block | see ch. 12 | 12 | C₀, C₁; h; c (cold read) |
 
 ## 3. The energy zero (a change of definition, not of letter)
 
@@ -287,7 +296,7 @@ word or a subscript on a family letter. Everything else is taken, including α (
 | **chaotic (by the glow)** | v > 0.5 on the glow map (6.67 s); always say "by the glow" or "on this 6.67 s map" | a claim about the pendulum itself (derivation check, item 2) | 5 |
 | **watch** | how long a strike is followed, t_w | | 5 |
 | **glow map** | v over 1280 × 720 = 921 600 strikes of the window, t_w = 6.67 s | | 5 |
-| **window map** | t* over 3840 × 2160 = 8 294 400 strikes of the window, t_w = 958 s; 42.13 % parted | "the eye" as a data set | 15 |
+| **window map** | t* over 3840 × 2160 = 8 294 400 strikes of the frame \|p₁\| ≤ 14.4, \|p₂\| ≤ 8.1 kg·m²/s (not the whole window), t_w = 958 s; 42.13 % parted | "the eye" as a data set | 15 |
 | **disc map** | t* over 823 471 strikes with X² + Y² ≤ E_max = 600 J, Δt = 1/2400 s, t_w = 3900 s; 16.93 % parted | "the eye" as a data set | 20 |
 | **the eye** | the *shape* seen on any of the maps: pupil, iris and two streaks. Never a data set; never give "the eye" a percentage | the window map or the disc map | 6 |
 | **pupil, iris** | K < 2U₂ (9.8 J); 2U₂ ≤ K ≤ 2(U₁ + U₂) (to 39.2 J) | | 6 |

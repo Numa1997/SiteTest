@@ -9,9 +9,15 @@ Provides anchors: 3:modes (3.3), (3.4); 3:t0 (3.5)
 Notation added (all from notation.md's free letters, local to this chapter): ϖ = ω²l/g (squared rate in units of g/l);
        Υ, Υ₁, Υ₂ (shape ratio, lower rod's swing over upper rod's); 𝚼₁, 𝚼₂ = (1, Υᵢ) (mode shapes, bold capital Upsilon:
        the vector of the ratio Υᵢ; seam repair 12 Dec, it was bold lower-case υ, which is now the aim error of ch. 19);
-       ςᵢ(t), ς̂ᵢ (mode coordinate and its amplitude); ιᵢ (inertia of a mode). ω₁, ω₂ and t₀ are notation.md's. The page's
+       ςᵢ(t), ς̂ᵢ (mode coordinate and its amplitude); ιᵢ (inertia of a mode); U = diag(U₁, U₂) (stiffness matrix of small
+       swings; since the cold read also in the table of chapter 0). ω₁, ω₂ and t₀ are notation.md's. The page's
        (88)–(90) use s and x-like letters; none is carried over.
 Open: none
+Cold read (12 Dec): the fast mode's upper rod swings half as far as the lower (not "hardly"); "about" dropped from t₀;
+       "chaos does not wait" marked Inference; Rafat's energies given in their unit, (1/12)m₂gL, and as fractions of
+       their turn-over energies (paper reread, §IV eq. 21, §V.B, §V.C); author initials M. Z. Rafat; the check of the
+       page's (90) moved to Data note 1; the key-result box moved after §3.6 and extended by where regularity stops.
+       Tong §2.6.1 rechecked: it is the double pendulum.
 ```
 
 # 3 Small swings
@@ -92,7 +98,7 @@ $$
 $$ t_0 = \sqrt{l_1/g} = 0.31944\ \mathrm s\quad(l_1 = 1\ \mathrm m,\ g = 9.8\ \mathrm{m/s^2}), \tag{3.5} % anchor 3:t0
 $$
 
-the time a stone takes to fall about half a rod length ($\tfrac12 g t_0^2 = l_1/2$). With it, $\omega_1 = 0.856/t_0 = 2.679$ rad/s and
+the time a stone takes to fall half a rod length ($\tfrac12 g t_0^2 = l_1/2$). With it, $\omega_1 = 0.856/t_0 = 2.679$ rad/s and
 $\omega_2 = 2.295/t_0 = 7.185$ rad/s: the slow sway takes $2\pi/\omega_1 = 2.35$ s, the flutter $2\pi/\omega_2 = 0.87$ s. The flutter
 is 2.68 times faster.
 
@@ -108,7 +114,7 @@ For the equal rods, $\varpi_1 = 3 - 6/\sqrt7$ gives $\Upsilon_1 = -\tfrac13 + \t
 - **Slow mode**, $\Upsilon_1 = +1.43$: both rods lean the same way, the lower one 1.43 times as far. The pendulum sways as one
   bent stick.
 - **Fast mode**, $\Upsilon_2 = -2.10$: the rods lean opposite ways, the lower one twice as far. The elbow goes one way, the tip the
-  other; the upper rod hardly moves compared with the lower.
+  other; the upper rod swings half as far as the lower.
 
 The two shapes are **orthogonal** in a sense set by the masses. Call the two shapes $\boldsymbol\Upsilon_1 = (1, \Upsilon_1)$ and $\boldsymbol\Upsilon_2 = (1, \Upsilon_2)$. Write the mode equation for both modes,
 $U\boldsymbol\Upsilon_1 = \omega_1^2M_0\boldsymbol\Upsilon_1$ and $U\boldsymbol\Upsilon_2 = \omega_2^2M_0\boldsymbol\Upsilon_2$. Multiply the first on the left by $\boldsymbol\Upsilon_2^{\mathsf T}$, the second by
@@ -153,11 +159,6 @@ rhythms; every other gentle strike makes a mix.
 At 0.57 rad, $\sin\theta$ differs from $\theta$ by 5.3 %. This strike, with under a tenth of the 9.8 J that the lower rod needs to
 turn over, is already at the edge of what "small" means.
 
-> **Key result.** Near the hanging rest the pendulum is two masses on springs, $M_0\ddot{\boldsymbol\theta} = -U\boldsymbol\theta$ (3.1). It has
-> two rhythms, the roots of $(AB - C^2)\omega^4 - (AU_2 + BU_1)\omega^2 + U_1U_2 = 0$ (3.3); for equal rods $\omega = 0.856$ and
-> $2.295\,\sqrt{g/l}$ (3.4), periods 2.35 s and 0.87 s with $t_0 = \sqrt{l_1/g} = 0.319$ s (3.5). The slow mode sways both rods the
-> same way, the fast one kinks them against each other. The modes are orthogonal (3.7), so each keeps its own energy (3.8).
-
 ## 3.6 Why gentle strikes are regular, and where that stops
 
 **The reason.** In the linear model (3.1) the motion is fixed for ever by four numbers: the two mode energies $E_1, E_2$ and
@@ -176,10 +177,13 @@ $J_i = E_i/\omega_i$ {4:tori}. That is why the centre of Fig. 13, where strikes 
    $C\sin\Delta\,\dot\theta_1\dot\theta_2$, contain both $\varsigma_1$ and $\varsigma_2$, so (3.8) no longer splits into two separate springs.
 3. *Most motions still stay regular, but not all.* With twist and a weak exchange, the KAM theorem {4:kam} says most of the
    tori described above survive, slightly bent; between them thin layers of chaotic motion appear, first near rhythms in simple
-   whole-number ratio. Chaos therefore does not wait until a rod can go over the top. Fact: for a double pendulum of two
-   plates, Rafat, Wheatland and Bedding find the first chaotic orbits at about $E = 4$ to $4.5$ in their units, below the
-   energy 16.97 at which the outer plate can turn over, and global chaos at $E \approx 25$, below the 37.95 at which the inner
-   plate can (arXiv:0812.0393, §V). Fact: the page's own section 54 counts strikes that part between 10 and 100 s, "some of
+   whole-number ratio. Inference: chaos therefore need not wait until a rod can go over the top (KAM says which tori survive;
+   it does not by itself say how wide the layers between them are). Fact: for a double pendulum of two square plates,
+   Rafat, Wheatland and Bedding find the first chaotic orbits at an energy about a quarter (0.24) of the energy at which
+   the outer plate can turn over, and chaos over the whole section at about two thirds of the energy at which the inner
+   plate can; for a simple double pendulum of two point masses they find the first chaos at 0.42 of the outer mass's
+   turn-over energy (arXiv:0812.0393, §V.B and §V.C; in their unit, one twelfth of a plate's weight times its side, these
+   are $E \approx 4$ against 16.97, $E \approx 25$ against 37.95, and $E \approx 10$ against 24). Fact: the page's own section 54 counts strikes that part between 10 and 100 s, "some of
    them below 9.8 J".
 
 **What Fig. 13 sees.** The glow map watches each strike for 6.67 s, fewer than three slow swings (6.67 s / 2.35 s = 2.8).
@@ -202,8 +206,12 @@ pendulum two thirds its length" of Wikipedia, "Pendulum (mechanics)", section "C
 *Limit, point masses.* For two equal point masses on massless rods, $A = 2$, $B = C = 1$ (in $ml^2$), $U_1 = 2$, $U_2 = 1$ (in $mgl$),
 and (3.3) gives $\varpi^2 - 4\varpi + 2 = 0$, $\omega^2 = (2 \mp \sqrt2)\,g/l$: Tong's result, §2.6.1.
 
-*The page's (90).* On the curve $m_2l_2 = m_1l_1$, (3.3) with the page's coefficients (89) is exactly the page's (90), and at
-$s = 1$ it gives back 0.856 and 2.295 (Fact: page sec. 53; checked symbolically, tag `3.p90`).
+> **Key result.** Near the hanging rest the pendulum is two masses on springs, $M_0\ddot{\boldsymbol\theta} = -U\boldsymbol\theta$ (3.1). It has
+> two rhythms, the roots of $(AB - C^2)\omega^4 - (AU_2 + BU_1)\omega^2 + U_1U_2 = 0$ (3.3); for equal rods $\omega = 0.856$ and
+> $2.295\,\sqrt{g/l}$ (3.4), periods 2.35 s and 0.87 s with $t_0 = \sqrt{l_1/g} = 0.319$ s (3.5). The slow mode sways both rods the
+> same way, the fast one kinks them against each other. The modes are orthogonal (3.7), so each keeps its own energy (3.8).
+> Gentle strikes stay regular on the short map; nonlinear terms let the modes trade energy, and thin chaotic layers can
+> appear below 9.8 J, too thin and slow for the 6.67 s glow map to show (Inference, §3.6).
 
 ### Problems
 
@@ -224,6 +232,9 @@ $s = 1$ it gives back 0.856 and 2.295 (Fact: page sec. 53; checked symbolically,
 1. Algebra: `part1_checks.py` in this folder, tags `3.lin` (3.1), `3.modes` (3.3), `3.eq`, `3.roots`, `3.w` (3.4), `3.t0`,
    `3.wrad` (3.5), `3.shape` (3.6), `3.orth` (3.7), `3.tong`, `3.p90`, `3.ex` (worked example), `3.pb1`, `3.pb2` (problems), and the printed lines for
    amplitudes, pure-mode directions and the 5.3 % sine error. All pass.
+   The page's (90), page sec. 53: on the curve $m_2l_2 = m_1l_1$, (3.3) with the page's coefficients (89) is exactly the
+   page's (90), and at the page's $s = 1$ it gives back 0.856 and 2.295 (tag `3.p90`); chapter 10 {10:curve} uses (3.3)
+   on that curve in its own letters.
 2. The 0.0 % chaotic share below 9.8 J and the 6.67 s watch are the page's (sec. 5 share table; notation.md §7, glow map).
 
 ### Sources used
@@ -233,7 +244,9 @@ $s = 1$ it gives back 0.856 and 2.295 (Fact: page sec. 53; checked symbolically,
 - Wikipedia, "Pendulum (mechanics)", sections "Arbitrary-amplitude period" ($T = T_0(1 + \theta_0^2/16 + \dots)$) and
   "Compound pendulum" (uniform rod, equivalent length $\tfrac23\ell$), <https://en.wikipedia.org/wiki/Pendulum_(mechanics)>,
   revision 1381752772. Read in this thread.
-- A. Rafat, M. S. Wheatland, T. R. Bedding, *Dynamics of a double pendulum with distributed mass*, Am. J. Phys. 77 (2009),
-  §V (chaos below the turn-over energies), <https://arxiv.org/abs/0812.0393>. Read by the derivation-check thread.
+- M. Z. Rafat, M. S. Wheatland, T. R. Bedding, *Dynamics of a double pendulum with distributed mass*, Am. J. Phys. 77 (2009),
+  §IV eq. (21) (the energy unit, $\tfrac1{12}m_2gL$), §V.B (first chaos at $E \approx 4$–4.5, below $E_1 = 16.97$; global chaos
+  at $E \approx 25$, below $E_2 = 37.95$), §V.C (simple double pendulum: first chaos at $E_{c,s} \approx 10$, $E_{c,s}/E_{1,s} \approx 0.42$),
+  <https://arxiv.org/abs/0812.0393>. Read by the derivation-check thread; §IV–§V reread in the cold read, 12 December 2026.
 - J. D. Meiss, "Hamiltonian systems", Scholarpedia 2(8):1943 (2007), KAM section (twist condition; island chains and
   chaotic layers), <http://www.scholarpedia.org/article/Hamiltonian_systems>. Read in this thread.

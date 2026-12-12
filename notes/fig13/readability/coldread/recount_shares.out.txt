@@ -10,3 +10,7 @@ Ch. 9 streak table, strikes above 196 J: angle from the nearer line of (9.10), s
   0.02 to 0.05 rad:   3.08 %    13.6 %
   0.05 to 0.10 rad:   5.14 %     2.2 %
   0.10 to inf rad:  70.63 %     0.0 %
+Ch. 6: the pupil (K < 9.8 J) and where the chaotic strikes above 196 J lie
+  pupil: 8810 strikes, 0 chaotic, largest v 0.306
+  chaotic above 196 J within 0.02 rad of a line: 71.7 %
+  chaotic above 196 J within 0.05 rad of a line: 94.0 %

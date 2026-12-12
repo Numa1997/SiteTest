@@ -17,8 +17,17 @@ Notation added: ℒ_J, the Jacobi functional in (17.11), local to 17.4 (1). Seam
        Old list:
        β, the tilt of the momentum ellipse (1); ι±, the eigenvalues of M (free letter) (1); υ, a free parameter along a path, 17.4 only (free letter, notation.md §6).
        ℒ_J clashes with nothing; W is local and is not the Wronskian of 17.6, which is written "the Wronskian" in words.
-Open: none. The page's "measured directly" turn angles of sec. 48 are stated in §17.5 as what they are, arccos(tr/2) of
+Open: (1) Arnold §45 and §49 and the primary sources of Hill's equation and KAM were not opened; the statements taken from
+      them are marked standard (Inference). (2) Whether a calm twin's slow drift ever brings it to 0.1 is not measured.
+      The page's "measured directly" turn angles of sec. 48 are stated in §17.5 as what they are, arccos(tr/2) of
       three traces (Data note 17.5). Cold read (12 Dec): the strobe's branch, θ̇₁ > 0, is now stated (Data note 17.3).
+Cold read (12 Dec, P5): §17.5 now says how the twins' gap splits: the twin starts on the same doughnut (angle offset at a
+      mirror point), so neither the lag along the path nor the gap across it grows by shear; stored numbers: twin gap at most
+      4.7× in the minute, ξ ≤ 1.03 for its start, worst start ≈ 9.7× in 58 s (Data note 17.5a); wild rate from the 1–59 s
+      stretch, 1.36 /s against the twins' 1.32 /s; κ(2T)² called a spring "leaving aside a friction-like term"; Key result
+      calls the trace test linear and points to KAM; the ruler's unit circle is for momenta (inverse measure); the calm
+      strike's own branch (θ̇₁ = −9.35 rad/s) explained against the island on θ₂ = π; KAM's unperturbed motion named (g = 0,
+      ε = 0.98); "0.1 per second" written as a rate; page remarks and file names to the Data notes.
 ```
 
 # 17 Why calm motions stay calm
@@ -37,8 +46,7 @@ picture of the same thing:
    line;
 4. the **curvature** of that ruler and a **beat** in it that turns every push aside before it can grow.
 
-Throughout, the energy is that of one strike, $E = 40$ J, and the height energy is zero when both rods hang
-(notation.md §5):
+Throughout, the energy is that of one strike, $E = 40$ J, and the height energy is zero when both rods hang:
 
 $$ V(\boldsymbol\theta) = U_1(1 - \cos\theta_1) + U_2(1 - \cos\theta_2), \qquad 0 \le V \le 2U_1 + 2U_2 = 39.2\ \mathrm J . $$
 
@@ -115,15 +123,14 @@ M_0^{1/2} = 1$. With the equal rods' numbers,
 
 $$ \mathrm{Rot}_0 = \begin{pmatrix} 0.8724 & 0.4888\\ -0.4888 & 0.8724\end{pmatrix} = \mathrm{Rot}(-29.26°), $$
 
-a turn by 29.26° clockwise (Fact: the stored matrix, Data note 17.2; checked symbolically in P5-check.py). The page's
-"a fixed turn R" did not give the angle.
+a turn by 29.26° clockwise (Fact: the stored matrix, Data note 17.2, where the symbolic check is also recorded).
 
 **The dome.** Add a third axis for the height, $Z = \sqrt V$. Then (17.1) reads
 
 $$ \tilde X^2 + \tilde Y^2 + Z^2 = E , \tag{17.4} % anchor 17:dome $$
 
 and every state at energy $E$ lies on one fixed half-sphere of radius $\sqrt{E} = \sqrt{40\ \mathrm J} = 6.32\ \sqrt{\mathrm J}$,
-the **dome**, the same for every motion of that energy (the page's (77)). The breathing ellipse was the
+the **dome**, the same for every motion of that energy. The breathing ellipse was the
 dome seen from above at one pose. ($Z \le \sqrt{39.2} = 6.26\ \sqrt{\mathrm J}$, so a small cap at the top is never
 reached.)
 
@@ -136,10 +143,19 @@ the wild strike 82.6 % (238) (Fact: Data note 17.1). The calm motion keeps to a 
 **The strobe at 40 J.** Flash the strobe of chapter 4 {4:strobe} ($\theta_1 = 0$ passed with $\dot\theta_1 > 0$, the upper rod
 swinging through the bottom to the right; recording $(\theta_2, p_2)$) for 600 s
 on the two strikes and on 288 further motions started on the leaf (Fact: Data note 17.3). The calm strike, at $\chi =
-80.86°$ on the energy ring {9:chis} (notation.md: $\chi$ is the angle from pure spin, $X = \sqrt E\cos\chi$,
+80.86°$ on the energy ring {9:chis} ($\chi$ is the angle from pure spin, $X = \sqrt E\cos\chi$,
 $Y = \sqrt E\sin\chi$), leaves its dots on one closed loop, with the lower rod always within 4.5° of straight up: the loop
 sits on the leaf's second mirror line $\theta_2 = \pi$ of chapter 16. The wild strike, at $\chi = 21.09°$, scatters its
 dots over an area.
+
+That the calm strike's loop sits on $\theta_2 = \pi$ and not on $\theta_2 = 0$ looks odd at first, because the strike itself
+has both rods hanging. The strike is a flash of the *other* branch: by (16.6) it leaves the upper rod swinging with
+$\dot\theta_1 = \tfrac{12}{7}(-0.789) - \tfrac{18}{7}(3.110) = -9.35$ rad/s, to the left, so it lies on the wall of
+chapter 16 (branch $\dot\theta_1 < 0$, $\theta_2 = 0$). The flashes of this section come when the upper rod passes the
+bottom going right, and at those moments the lower rod is up. This fits a motion in which the upper rod rocks once for
+every turn of the lower rod, passing the bottom leftwards with the lower rod down and rightwards with it up; the strike's
+motion then meets two fixed planes of §16.5, as a symmetric periodic motion must (Inference; the flashes of the other
+branch were not stored for this motion).
 
 **How to tell a curve from an area: the nearest-neighbour test.** Lay $N$ dots evenly over a set of dimension $D$, and
 measure lengths in units of the set's size. Each dot owns a share $1/N$ of the set, a little patch of width about
@@ -150,11 +166,12 @@ $$ d_{\text{nn}} \approx N^{-1/D},\qquad \log d_{\text{nn}} = -\tfrac1D\log N . 
 Plot $\log d_{\text{nn}}$ against $\log N$ for the first 25, 50, 100, 200 and all dots: the slope has size $1/D$. A curve ($D = 1$) gives
 1; an area ($D = 2$) gives 0.5. The calm strike's dots give **0.94** ($D \approx 1.06$, a curve) and the wild strike's
 **0.50** ($D \approx 2$, an area) (Fact: Data note 17.3). This is not box counting (chapter 19 uses box counting
-on borders): box counting covers a set with boxes and counts how many are needed, and on an area it gives 2, not 0.5. The
-page called the test "box-counting"; it is the nearest-neighbour test, and its numbers are $1/D$.
+on borders): box counting covers a set with boxes and counts how many are needed, and on an area it gives 2, not 0.5.
+The slopes are $1/D$.
 
-**Islands and sea.** Of the 290 motions, 37 are calm, their twins drifting apart no faster than 0.1 per second, and 253 are
-wild (Fact: Data note 17.3; the code classes them by that rate, and the calm ones are the ones that draw loops). The calm
+**Islands and sea.** Of the 290 motions, 37 are calm and 253 are wild (Fact: Data note 17.3). Calm here means that the
+twins' gap grows at a rate below 0.1 per second, less than a factor $e$ every 10 s; the calm ones are also the ones
+that draw loops. The calm
 ones draw closed loops on the leaf: the **islands**. The wild ones scatter: the **sea**. The calm ones sit on two islands:
 
 - **Island A**, which holds the calm strike: the lower rod turns forward over the top 163 times a minute, 2.716 turns a
@@ -170,9 +187,11 @@ plane cuts the doughnut in a closed curve, and the dots fall on that curve.
 The double pendulum has no such second quantity on the whole floor: if it had, there would be no sea. What the loop shows
 is weaker and local. The motion stays on a surface **as if** a second quantity were kept, a **KAM torus**: the
 Kolmogorov–Arnold–Moser theorem says that most doughnuts of an orderly motion survive a small push, while those whose two
-rhythms are in a simple ratio break up and leave the sea between them {4:kam}. So the loop of island A is a surviving
-doughnut, not a sign of a global law. The push here, gravity on a pendulum at 40 J, is not small; why island A survives it
-anyway is the question of 17.5.
+rhythms are in a simple ratio break up and leave the sea between them {4:kam} (a standard result, Inference here; Data
+note 17.3). The orderly motion is the pendulum without gravity, $g = 0$, which keeps its angular momentum as well as its
+energy {9:Lkept}; the push is gravity, of relative size $\varepsilon = 2(U_1 + U_2)/E = 39.2/40 = 0.98$ at 40 J {9:epsilon}.
+So the loop of island A is a surviving doughnut, not a sign of a global law. The push here is not small; why island A
+survives it anyway is the question of §17.5.
 
 ## 17.4 A ruler for the pendulum ★
 
@@ -209,8 +228,8 @@ the edge $V = E$ the ruler shrinks to nothing. *Units:* J × kg m² = J² s², s
 $$ dt = \frac{ds}{2\,(E - V)} . \tag{17.9} $$
 
 **Least action becomes shortest path: the variation.** Maupertuis' principle says that among all paths from A to B at the
-energy $E$, the real one makes the reduced action $\int\mathbf p\cdot d\boldsymbol\theta$ stationary (Arnold §45;
-Casetti, Pettini and Cohen eqs. (5)–(10)). By (17.7) that action is the ruler length $\int ds$. Here is the variation
+energy $E$, the real one makes the reduced action $\int\mathbf p\cdot d\boldsymbol\theta$ stationary (Casetti, Pettini and
+Cohen eqs. (5)–(10)). By (17.7) that action is the ruler length $\int ds$. Here is the variation
 written out, so that nothing rests on the name.
 
 Describe a path by any parameter $\tilde t$, $\boldsymbol\theta(\tilde t)$, with $\boldsymbol\theta' = d\boldsymbol\theta/d\tilde t$
@@ -231,8 +250,10 @@ $\dfrac{\partial\mathcal L_J}{\partial\boldsymbol\theta'} = \dfrac{2E_k}{2\sqrt{
 + E_k\dfrac{\partial\tilde T}{\partial\boldsymbol\theta}\Big)$, where $\partial\tilde T/\partial\boldsymbol\theta = \tfrac12\boldsymbol\theta'^{\mathsf T}
 (\partial M/\partial\boldsymbol\theta)\boldsymbol\theta'$.
 
-*Choose the parameter.* $\mathcal L_J$ is unchanged in form if the parameter is changed ($\mathcal L_J\,d\tilde t$ is the
-same for any choice of $\tilde t$, because $\sqrt{\tilde T}$ is proportional to $d/d\tilde t$), so we may choose, along the path, the parameter
+*Choose the parameter.* $\mathcal L_J$ is of first degree in $\boldsymbol\theta'$: running along the same path twice as
+fast doubles $\boldsymbol\theta'$, doubles $\sqrt{\tilde T}$ and so doubles $\mathcal L_J$, while it halves $d\tilde t$.
+So $\mathcal L_J\,d\tilde t$, the ruler length of a step, does not depend on the parameter, and the Euler–Lagrange
+equations hold in any parameter. We may therefore fix the parameter after varying, and choose, along the path, the one
 for which $\tilde T = E_k$. That is exactly $\tfrac12\boldsymbol\theta'^{\mathsf T}M\boldsymbol\theta' = E - V$, the energy law (17.1):
 the chosen parameter is the time $t$. With $\tilde T = E_k$:
 
@@ -248,16 +269,17 @@ of energy $E$ makes the ruler length stationary, and every path of stationary ru
 motion of energy $E$. The real paths are the **geodesics** of the ruler, the straight lines of a curved map.
 
 *"Stationary", not "shortest".* A geodesic is the shortest path between its end points only over stretches short enough
-that no neighbouring geodesic from A meets it again (the first such meeting point is called a conjugate point; Arnold §45
-and Casetti et al. Appendix A treat it). The measurements below use a stretch of 0.2 s.
+that no neighbouring geodesic from A meets it again (the first such meeting point is called a conjugate point; Casetti et
+al. Appendix A treat it). The measurements below use a stretch of 0.2 s.
 
 **Measured.** On the stretch $t = 1.0$ to 1.2 s of the calm path, its length on the ruler is 14.8617 J s and its action
 $\int 2T\,dt$ is 14.8594 J s, equal to 0.015 %. Bent by 41 amounts in each of two ways, and by 300 random three-wave bends,
 the path never got shorter; the smallest excess was 0.0131 J s. A geodesic computed from the ruler alone, started at A in
 the direction of the path, retraces the stored motion within $3\times10^{-5}$ rad (Fact: Data note 17.4).
 
-**One object seen three ways.** The momenta whose step has ruler length 1 per unit time obey
-$\mathbf p^{\mathsf T}M^{-1}\mathbf p/\big(2(E - V)\big) = 2T/2T = 1$: the breathing ellipse (17.2) again. The moving
+**One object seen three ways.** The ruler (17.8) measures steps with $2(E - V)\,M$. Momenta are measured with the
+inverse of that, $M^{-1}/\big(2(E - V)\big)$. In that measure every momentum the pendulum can have at the pose has length
+exactly 1: $\mathbf p^{\mathsf T}M^{-1}\mathbf p/\big(2(E - V)\big) = 2T/2T = 1$, the breathing ellipse (17.2) again. The moving
 ellipse, the circle of the dome and the small ellipses of the ruler are one thing, the masses and the energy of motion,
 seen three ways.
 
@@ -280,20 +302,39 @@ away. The ruler (17.8) makes the map of poses curved. On a grid of 1024² poses 
 
 **What the gap has to do with the twins.** Two twins start at almost the same pose with almost the same energy: the twin's
 extra $10^{-4}$ rad of the upper rod adds $U_1(1 - \cos10^{-4}) \approx 7\times10^{-8}$ J of height energy, negligible.
-Their separation in the pose map has a part *along* the path (one twin a little ahead of the other, which does not grow) and
-a part *across* it. At fixed energy, in two dimensions, the part across is $\xi$. So the growth rate of (17.12) should be
-the rate at which twins part. For all 253 sea motions it is: median ratio of the two rates 0.997, correlation 0.998 (Fact:
-Data note 17.5; the method is Casetti, Pettini and Cohen's).
+Their separation in the pose map has two parts. One lies *along* the path: one twin is a little ahead of the other, a lag.
+The other lies *across* the path, and at fixed energy, in two dimensions, that part is $\xi$.
+
+In the sea the part across grows exponentially and swamps the lag, so the growth rate of (17.12) should be the rate at which
+twins part. For all 253 sea motions it is: median ratio of the two rates 0.997, correlation 0.998 (Fact: Data note 17.5;
+the method is Casetti, Pettini and Cohen's).
+
+On an island neither part grows exponentially, and the question is whether either grows at all. Two neighbouring
+doughnuts turn at slightly different rhythms {4:twist}, so a twin started on a *neighbouring* doughnut would fall
+behind steadily, its lag growing in proportion to time. The twins of this story are not of that kind. The strike's pose,
+both rods hanging, is a fixed plane of the reversal, and the strike's motion is its own mirror image there (§16.5). Count
+the directions that $R$ turns round at such a point in two ways. In the pendulum's own terms $R$ flips the angles and keeps
+the momenta, so the reversed directions are the changes of angle. In the doughnut's terms (chapter 4) $R$ carries the
+doughnut through the point onto itself, flipping its two angles $\psi_i$ and keeping its two actions $J_i$, so the
+reversed directions are the steps *along* the doughnut. Both counts give a plane of two directions, so they are the same
+plane: a change of angle at the strike is a step along its own doughnut. The twin changes only an angle, so it starts on the very same doughnut, to first order in its $10^{-4}$ rad
+offset, with the same rhythms (Inference, from §16.5 and chapter 4; Data note 17.5a). Its lag then wobbles and does not
+accumulate, and its gap across the path stays bounded too. The stored numbers agree: on the calm strike the twins' whole
+gap is at most 4.7 times its start during the minute and 1.5 times at its end, and on a regular strike watched 319 s the
+gap stays within 4.3 times its start, for offsets from $10^{-6}$ to $3\times10^{-2}$ rad alike (Fact: Data note 17.5a).
+A twin offset in *momentum* would sit on a neighbouring doughnut and drift apart in proportion to time; the same test
+shows exactly that (Data note 17.5a).
 
 **Why saddles do not doom the calm motion.** The calm path spends 57 % of its time on saddles, more than the wild one
-(41 %). Written per second squared, the spring of (17.12) along it is $\kappa\cdot(2T)^2$ (because $ds = 2T\,dt$, (17.9)),
-and it swings between −164 and +265 s⁻² (Fact: Data note 17.5). Yet the calm gap stays small. The reason is the rhythm of
+(41 %). Written per second squared, the spring of (17.12) along it is $\kappa\cdot(2T)^2$ (because $ds = 2T\,dt$, (17.9);
+leaving aside a small friction-like term that comes from the changing speed $2T$), and it swings between −164 and
++265 s⁻² (Fact: Data note 17.5). Yet the calm gap stays small. The reason is the rhythm of
 the spring: 97.1 % of its variation lies at one beat, 2.716 per second, and its overtones (three, four and five times that).
 That is exactly the rate at which the lower rod turns over the top (2.716 turns a second, 163 a minute). The ground under
 the calm path repeats in step with the motion's own turning.
 
 **Hill's equation.** Equation (17.12) with a spring that repeats exactly, $\kappa(s + P) = \kappa(s)$, is Hill's equation
-(Sources: Wikipedia, "Hill differential equation"). Here is what one period of it does.
+(a standard name; Sources). Here is what one period of it does, derived step by step.
 
 *One beat is a linear map.* Let $\xi_a$ start with $(\xi, \xi') = (1, 0)$ and $\xi_b$ with $(0, 1)$. Any solution is
 $\xi = \xi(0)\,\xi_a + \xi'(0)\,\xi_b$, because (17.12) is linear. So one beat carries the pair $(\xi, \xi')$ by the matrix
@@ -326,12 +367,16 @@ trace of the swing's monodromy is 0.402, 0.427 and 0.399 (Fact: Data note 17.5).
 
 $$ \vartheta = \arccos(0.201) = 78.4°,\quad \arccos(0.2135) = 77.7°,\quad \arccos(0.1995) = 78.5°. $$
 
-(The page called these "three successive turns" and gave the three angles as a separate direct measurement. They are the
-three traces put through (17.14); the stored record holds no other measurement of the turn. Data note 17.5.)
+(These three angles are the three traces put through (17.14), not a separate measurement; Data note 17.5.)
 
-Whatever the exact angle, it is far from 0° and 180°, so no push builds up. In the whole minute the calm gap never exceeds
-1.03 times its start. The wild path's spring has no beat: only 26.7 % of its variation lies in its four strongest lines,
-its gap grows 1 100-fold in 8 s, and real twins on it part at 1.32 per second (Fact: Data note 17.5).
+Whatever the exact angle, it is far from 0° and 180°, so no push builds up. Started with $(\xi, \xi') = (1, 0)$, the calm
+swing never exceeds 1.03 times its start in the whole minute. A start in the worst direction does a little worse: over
+the stretch from 1 s to 59 s the largest stretch of the swing is $e^{2.27} \approx 9.7$ (Fact: Data note 17.5), a slow
+drift, because one turn is not an exact period (below), and nothing like exponential growth. The wild path's spring has no
+beat: only 26.7 % of its variation lies in its four strongest lines. Its swing grows 1 100-fold in the first 8 s, a rate of
+$\ln 1100/8 = 0.88$ per second, still settling; over the stretch from 1 s to 59 s its largest stretch is $e^{78.7}$, a rate
+of $78.7/58 = 1.36$ per second, against the 1.32 per second at which real twins on it part (Fact: Data note 17.5), a ratio
+of 1.03, as for the sea above.
 
 *A caution (Inference).* The calm spring repeats only to 97.1 %; treating one turn as an exact period is an approximation.
 The traces were computed from the actual spring over one turn at three different places, and they agree to 0.03, which is
@@ -345,8 +390,8 @@ what makes the approximation trustworthy here.
 - *Tilt.* $\tan 2\beta = \cos\Delta$ gives ±22.5°, the stored extremes. ✓
 - *Ruler.* Length 14.8617 against action 14.8594 J s on the same stretch. ✓
 - *Hill.* $\det\Phi_\xi = 1$ (Wronskian); $|\operatorname{tr}| < 2$ for all three traces. ✓
-- Symbolic checks: the area formula, the tilt, $\mathrm{Rot}_0$ orthogonal with angle −29.26°, (17.11), the Wronskian:
-  P5-check.py.
+- Symbolic checks: the area formula, the tilt, $\mathrm{Rot}_0$ orthogonal with angle −29.26°, (17.11), the Wronskian,
+  the friction-like term of the spring in time, the calm strike's $\dot\theta_1$ (Data note 17.6).
 
 ## 17.7 Worked example: the calm strike
 
@@ -368,14 +413,16 @@ one beat of the curvature, and the swing turns by about 78° per whirl.
 > the dome $\tilde X^2 + \tilde Y^2 + Z^2 = E$. The pendulum's paths are the geodesics of the Jacobi ruler
 > $ds^2 = 2(E - V)\,d\boldsymbol\theta^{\mathsf T}M\,d\boldsymbol\theta$, proved by the variation (17.11), with
 > $dt = ds/(2(E - V))$. Neighbouring paths swing apart by $\xi'' + \kappa\xi = 0$. A calm motion is not calm because its
-> ground is gentle: it crosses as many saddles as a wild one. It is calm because the ground under it repeats in step with
-> its own turning, so the swing's monodromy has trace 0.40, every beat turns the gap by $\vartheta \approx 78°$, and the
-> pushes never add up. The band on the dome, the loop on the strobe, the doughnut and the bounded swing are one fact.
+> ground is gentle: it crosses as many saddles as a wild one. It is calm, to linear order, because the swing's monodromy
+> over one beat has trace 0.40, inside $(-2, 2)$, so every beat turns the gap by $\vartheta \approx 78°$ and the pushes never
+> add up (Inference: a linear test on one path; that the whole island survives is KAM's statement, §17.3). The twins of a
+> strike start on the same doughnut, so on an island their gap wobbles and does not grow by shear. The band on the dome,
+> the loop on the strobe, the doughnut and the bounded swing are one fact.
 
 ## Problems
 
 1. Show that the ellipse $\mathbf p^{\mathsf T}M^{-1}\mathbf p = c$ has area $\pi c\sqrt{\det M}$. At which elbow angle is
-   it largest for a given $E - V$? *Answer:* 17.2; at $\Delta = 90°$, where $\det M = \tfrac49$.
+   it largest for a given $E - V$? *Answer:* §17.2; at $\Delta = 90°$, where $\det M = \tfrac49$.
 2. (Page problem 4.) From (17.6) and (17.7), show that the time along a path is $dt = ds/\big(2(E - V)\big)$. Where on the
    map of poses does the pendulum spend the least time per unit of ruler length? *Answer:* (17.9); where $E - V$ is
    largest, at the hanging pose, $V = 0$: $dt/ds = 1/(2E) = 1/80$ per J at 40 J.
@@ -386,7 +433,7 @@ one beat of the curvature, and the swing turns by about 78° per whirl.
 4. 400 dots of a strobe have a median nearest-neighbour distance of 0.02; 100 of them have 0.04. What is $D$? *Answer:*
    slope $\log(0.04/0.02)/\log(400/100) = 0.5$, so $D = 2$: an area.
 5. Show that $\mathrm{Rot}_0^{\mathsf T}\mathrm{Rot}_0 = 1$ follows from $K = |\mathcal T\mathbf p|^2 = \tfrac12\mathbf p^{\mathsf T}M_0^{-1}\mathbf p$
-   for every $\mathbf p$. *Answer:* the identity for all $\mathbf p$ gives $\mathcal T^{\mathsf T}\mathcal T = \tfrac12M_0^{-1}$; then as in 17.2.
+   for every $\mathbf p$. *Answer:* the identity for all $\mathbf p$ gives $\mathcal T^{\mathsf T}\mathcal T = \tfrac12M_0^{-1}$; then as in §17.2.
 
 ## Data and checks
 
@@ -405,7 +452,7 @@ recorded when θ₁ passes 0 from below) and l.136 (starts on the branch w1 > 0)
 θ̇₁ < 0, its mirror image. Key `strobe`: 290 motions (2 strikes, 288 started on the leaf), 600 s each; `slope_calm` 0.944,
 `slope_wild` 0.495 (the nearest-neighbour test, `nn_slope`, lines 153–159: median nearest-neighbour distance for the first
 25, 50, 100, 200 and all dots, slope of log d against log N); `island` = Lyapunov rate below 0.1 /s (line 149), 37 of 290;
-`calm_upright_dev_deg` 4.50; key `bottom_island`: −159.8 turns in 60 s, `w2_positive_share` 0, `upper_rod_max_deg` 45.9;
+`calm_upright_dev_deg` 4.50; KAM's statement is standard and taken from a secondary source (Sources); key `bottom_island`: −159.8 turns in 60 s, `w2_positive_share` 0, `upper_rod_max_deg` 45.9;
 checks `top_island_spins_forward` (163.0 turns, upper rod within 24.2°).
 
 **17.4 Ruler.** Keys `bend` (`L_real` 14.86167, `L_action` 14.85944, 41 bends each way, 300 random, smallest excess
@@ -420,7 +467,27 @@ formula, lines 60–73); `kicks.calm.K_saddle_share` 0.569, wild 0.409; `stiffne
 `swing.calm.J_abs_max` 1.03, `swing.wild.J_abs_max` 1 098 (within 8 s); `kicks.wild.twin_rate` 1.324 /s;
 `strobe.jlc_ratio_median_sea` 0.9969, `jlc_corr_sea` 0.9980.
 
+**17.5a Calm twins.** Calm strike, `islands_combined.json` key `kicks.calm`: `twin_ln_max` 1.540 (largest gap e^1.54 = 4.66
+times its start over the 60 s series), `twin_ln_end` 0.382 (1.47 at 60 s), `twin_rate` 0.0064 /s; `swing.calm.J_abs_max`
+1.031 for the start (ξ, ξ′) = (1, 0) (`tools/fig13/kaggle_islands_film_data.py` line 243, `J, Jp = 1.0, 0.0`); `kicks.calm.swing_ln_stretch_1_59s` 2.273, the log
+of the largest singular value of the swing's transfer matrix from 1 s to 59 s (lines 139–140). Wild:
+`swing.wild.J_abs_max` 1 098 within 8 s, `swing_ln_stretch_1_59s` 78.70, `twin_rate` 1.324 /s. The same-doughnut argument is
+written out, with sources (Cincotta, Giordano and Simó 2003, eq. (7) and the text below eq. (11)), in
+`notes/fig13/fractal-time/deep/indicator.md` §5; its tests (§6.1, regular strike 2 J at χ = 0°, RK4 at 1/2400 s): tangent
+vector along θ₁ grows at most 4.29-fold in 319 s, along θ₂ 1.91-fold; along p₁ or p₂ it grows in proportion to time
+(⟨Y⟩ → 2); real twins with offsets 10⁻⁶, 10⁻⁴, 10⁻³, 10⁻², 3×10⁻² rad: largest gap over offset 4.288, 4.288, 4.287, 4.279,
+4.272, with no growth in time. §6.4, 2 048 strikes of the eye: in the regular class the θ₁ vector's largest growth over
+319 s has quantiles (min, 5 %, median, 95 %, max) 2.6, 3.6, 5.1, 17.9, 307. The argument assumes that nearby doughnuts are
+labelled one-to-one by the strikes near the given one (the generic case), and holds to first order in the offset.
+Correction to the page: sec. 47–48 left the twins' along-path part unstated; an earlier text of chapter 15 said calm twins
+drift apart in proportion to time.
+
 **17.6 Symbolic checks.** `P5-check.py` and `P5-check.out.txt`, this folder.
+
+**17.7 Corrections to the page.** Sec. 45: "a fixed turn R" without its angle (now Rot₀ = Rot(−29.26°)); the dome is the
+page's (77). Sec. 46: the test was called "box-counting"; it is the nearest-neighbour test, with slopes 1/D. Sec. 48: the
+turn angles were called "three successive turns" and a separate direct measurement; they are arccos(tr/2) of three
+traces at three places in the minute.
 
 **Film 13**, *A ruler for the pendulum* (9:03, 40 scenes), tells 17.2 to 17.5 as one story with the algebra computed on
 screen; index `notes/fig13/runs/r2/films-ruler.json`. It belongs after this chapter. Its on-screen letters are the page's
@@ -435,10 +502,14 @@ old ones (J, K, μ, R); a caption should map them to ξ, κ, ϑ, Rot₀ (Opinion
   across the path); the text after eq. (58) (in two dimensions the Jacobi equation is scalar with the Gaussian
   curvature). Opened 12 December 2026.
 - V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Springer (1989), §45 (Maupertuis' principle,
-  Jacobi metric) and §49 (Liouville–Arnold): cited as the page cites them; **not opened** in this session.
+  Jacobi metric) and §49 (Liouville–Arnold): cited by the page; **not opened** in this session, and no longer cited for
+  content here (Maupertuis' principle and conjugate points are taken from Casetti, Pettini and Cohen, which was read).
 - Wikipedia, "Hill differential equation" (periodic coefficient, Floquet solutions, monodromy), opened 12 December 2026.
+  A secondary source for a standard result; the monodromy algebra of §17.5 is derived in the text and does not rest on it.
+  No primary source on Hill's equation was opened.
 - Wikipedia, "Kolmogorov–Arnold–Moser theorem" (survival of most invariant tori under small perturbation; resonant tori
-  break), opened 12 December 2026.
+  break), opened 12 December 2026. A secondary source for a standard theorem, used only for its statement; the original
+  papers were not opened.
 - Wikipedia, "Minkowski–Bouligand dimension" (box counting, to say what the nearest-neighbour test is not), opened
   12 December 2026.
 - Project data and code, as in the Data notes above.

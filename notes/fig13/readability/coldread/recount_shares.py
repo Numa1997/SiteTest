@@ -33,3 +33,11 @@ d = np.minimum(dist(th, lines[0]), dist(th, lines[1]))
 for lo, hi in [(0, .02), (.02, .05), (.05, .10), (.10, np.inf)]:
     m = (K > 196) & (d >= lo) & (d < hi)
     print(f'  {lo:.2f} to {hi:.2f} rad: {100 * m.mean():6.2f} %   {100 * chaotic[m].mean():5.1f} %')
+
+print('Ch. 6: the pupil (K < 9.8 J) and where the chaotic strikes above 196 J lie')
+v = (im[..., 3] / 255.0) ** (1 / 0.8)
+pup = K < 9.8
+print(f'  pupil: {pup.sum()} strikes, {(pup & chaotic).sum()} chaotic, largest v {v[pup].max():.3f}')
+hc = (K > 196) & chaotic
+for w in (.02, .05):
+    print(f'  chaotic above 196 J within {w:.2f} rad of a line: {100 * (hc & (d < w)).sum() / hc.sum():.1f} %')

@@ -13,7 +13,14 @@ Notation added: none new for the field: seam repair (12 Dec) writes the flow's v
        clashed with f(υ) of ch. 19); ∇·ż its divergence; p_ς, the momentum of a mode
        coordinate of chapter 3. Φ, 𝒫, D𝒫, ψ, Ω, J, Λ are notation.md's.
 Open: the anchors 4:strobe and 4:return-map are attached to (4.5) and (4.8); a citing part that wants "the two roots"
-       should cite (4.6) by number or 4:strobe.
+       should cite (4.6) by number or 4:strobe. Not checked here: that Ω₁/Ω₂ changes from torus to torus on a fixed floor of
+       the double pendulum (the iso-energetic twist of §4.8 is an Inference).
+Cold read (12 Dec): "onion" → a stack of surfaces; Liouville–Arnold needs a connected bounded piece with independent
+       quantities; the determinant is written det D𝒫 (no d, which is the twins' gap) and the complex multipliers carry no
+       angle letter (α is chapter 14's); the borderline |tr| = 2 named, stability called linear, the island centre an
+       Inference (with twist); the twist of the double pendulum marked Inference; ChaosBook cited by version 16 chapter
+       titles (ch. 5 "Cycle stability" §5.3, ch. 8 "Hamiltonian dynamics" §8.4, both reread); the remarks on the page's
+       (72), (73), sec. 22 and sec. 46 moved to Data note 3.
 ```
 
 # 4 Phase space in one chapter
@@ -43,8 +50,8 @@ $$ \text{the floor:}\qquad H(\mathbf z) = E, \tag{4.2} % anchor 4:floor
 $$
 
 a three-dimensional surface in the four-dimensional space, one for each energy. Every strike starts on the floor $E = K$
-of its own strike energy (§1.11). Picture a stack of shells, one inside the other, like the layers of an onion: each
-motion runs on one shell for ever.
+of its own strike energy (§1.11). Picture a stack of surfaces, one for each energy, that never cut each other: each motion
+runs on one of them for ever.
 
 ## 4.3 The flow keeps volume (Liouville's theorem)
 
@@ -101,8 +108,6 @@ the difference of angles is $\Delta = \theta_2$, the height energy is $U_2(1 - \
 $$ E = \frac{B\,p_1^2 - 2C\cos\theta_2\,p_1p_2 + A\,p_2^2}{2\det M(\theta_2)} + U_2(1 - \cos\theta_2),\qquad \det M(\theta_2) = AB - C^2\cos^2\theta_2 . \tag{4.5} % anchor 4:strobe
 $$
 
-(The page's (73) is this equation with the old zero of $V$; with $V = 0$ hanging, its $-U_1 - U_2\cos\theta_2$ becomes $U_2(1 - \cos\theta_2)$.)
-
 **Its two roots.** Write $T = E - U_2(1 - \cos\theta_2)$: the energy left over for motion at this pose, which is the kinetic energy at the flash. Multiply (4.5) by
 $2\det M$ and order by powers of $p_1$:
 
@@ -157,30 +162,32 @@ $\dot q_n > 0$, $H = E$, "the resulting return map to Q is symplectic"; in two d
 
 **Where it holds, and where not.** The argument used that the recorded pair is a coordinate and *its own* momentum, a
 conjugate pair. In $(\theta_2, p_2)$ the return map keeps area exactly. In a pair that is not conjugate, such as $(\theta_2, p_1)$, it
-need not; the page's sec. 22 states det = 1 for $(\theta_2, p_1)$, which holds at a fixed point but not in general. Chapter 12
+need not; at a fixed point it still has determinant 1, but not in general (Data note 3). Chapter 12
 applies (4.8) to closed orbits and gives the weight that converts one area into the other {12:area}.
 
 ## 4.6 Multipliers come in pairs
 
 A **fixed point** of $\mathcal P$ is a point that returns to itself after one flash: a closed orbit of the pendulum. Near it,
 $\mathcal P$ acts on a small displacement as the 2 × 2 matrix $D\mathcal P$. Its eigenvalues, the **multipliers** $\Lambda$, say what happens
-to a small displacement in one lap: along an eigenvector it is multiplied by $\Lambda$. A 2 × 2 matrix with determinant $d$ and
-trace $\operatorname{tr}$ has eigenvalues that solve $\Lambda^2 - \operatorname{tr}\,\Lambda + d = 0$. With $d = 1$ from (4.8):
+to a small displacement in one lap: along an eigenvector it is multiplied by $\Lambda$. The eigenvalues of a 2 × 2 matrix solve
+$\Lambda^2 - (\text{trace})\,\Lambda + \text{determinant} = 0$. With $\det D\mathcal P = 1$ from (4.8):
 
 $$ \Lambda^2 - (\operatorname{tr}D\mathcal P)\,\Lambda + 1 = 0,\qquad \Lambda_+\Lambda_- = 1 . \tag{4.9} % anchor 4:pairs
 $$
 
-The product of the roots of a quadratic is its constant term. So the multipliers come as $\Lambda$ and $1/\Lambda$, and only two
-kinds of fixed point exist:
+The product of the roots of a quadratic is its constant term. So the multipliers come as $\Lambda$ and $1/\Lambda$, and, apart from
+the borderline $|\operatorname{tr}| = 2$ (a double root $\Lambda = \pm1$), there are two kinds of fixed point:
 
-- $|\operatorname{tr}| < 2$: the roots are complex, $\Lambda = e^{\pm i\alpha}$, both of size 1. A nearby point circles round the fixed point:
-  **stable**, the centre of an island (§4.8).
+- $|\operatorname{tr}| < 2$: the roots are a complex pair, $\Lambda_\pm = \tfrac12\operatorname{tr} \pm \tfrac{i}{2}\sqrt{4 - \operatorname{tr}^2}$, both of size 1. In the
+  linear picture a nearby point circles round the fixed point: **linearly stable** (elliptic). Inference: with twist (§4.8),
+  the fixed point is the centre of an island of loops (Data note 3).
 - $|\operatorname{tr}| > 2$: the roots are real, $\Lambda$ and $1/\Lambda$ with $|\Lambda| > 1$. A nearby point is pushed away along one direction by
   $\Lambda$ per lap while squeezed along the other: **unstable**, a saddle.
 
 A fixed point that attracts from every side, $|\Lambda_\pm| < 1$, is impossible: it would shrink areas. The test on the trace
-and its use for the butterfly belong to chapter 12 {12:trace}. (Fact: ChaosBook, chapter "Invariants", §5.3, and §8.4: the
-multipliers of a Hamiltonian flow come in pairs. Read by the derivation-check thread.)
+and its use for the butterfly belong to chapter 12 {12:trace}. (Fact: ChaosBook, version 16, ch. 8 "Hamiltonian dynamics",
+§8.4: for a symplectic map, if $\Lambda$ is a multiplier so is $1/\Lambda$; ch. 5 "Cycle stability", §5.3: the multipliers of a closed
+orbit are the same whichever point of it the strobe catches.)
 
 ## 4.7 Calm motion: tori, actions, angles
 
@@ -190,8 +197,8 @@ its own ellipse in its own plane, $(\varsigma_i, \dot\varsigma_i)$ of chapter 3,
 of a doughnut. The two directions round the doughnut are the two rhythms.
 
 **In general.** When a system of two coordinates keeps two independent quantities (the energy and one more, with a
-technical condition, "in involution"), the Liouville–Arnold theorem says that each bounded set where both are fixed is a
-torus, and that on it one can choose two **angles** $\psi_1, \psi_2$ that advance at steady rates and two **actions** $J_1, J_2$ that
+technical condition, "in involution"), the Liouville–Arnold theorem says that each connected, bounded piece of a set where
+both are fixed (and where the two are independent) is a torus, and that on it one can choose two **angles** $\psi_1, \psi_2$ that advance at steady rates and two **actions** $J_1, J_2$ that
 label the torus (Fact: Tong, §4.5.2, eqs. (4.131)–(4.132) and the unnumbered "Liouville's Theorem on Integrable
 Systems"; Meiss, Scholarpedia, "Hamiltonian systems", eq. (11)):
 
@@ -213,11 +220,12 @@ $\psi(t) = \psi(0) + \Omega(J)\,t$, so the difference grows as
 $$ \delta\psi(t) = \delta\psi(0) + \frac{\partial\Omega}{\partial J}\,\delta J\;t . \tag{4.11} % anchor 4:twist
 $$
 
-This is the page's (72), with $\psi, J$ for its $\varphi, I$. The gap grows in proportion to time, like two runners at almost
+The gap grows in proportion to time, like two runners at almost
 the same pace, not exponentially as for chaotic motion {5:lyapunov}. $\partial\Omega/\partial J$ is the **twist**: how the rate changes from
 torus to torus. On the strobe, twist means that neighbouring loops turn at different speeds, like the lanes of a running
-track. The linear swings of chapter 3 have no twist ($\Omega_i = \omega_i$ for every $J$); a real pendulum swung wider is slower
-(chapter 3, §3.6), so the double pendulum's calm motions do twist.
+track. The linear swings of chapter 3 have no twist ($\Omega_i = \omega_i$ for every $J$). Inference: a real pendulum swung wider is
+slower (chapter 3, §3.6), so the double pendulum's calm motions twist too. Not checked here: that on a fixed floor the
+*ratio* $\Omega_1/\Omega_2$ changes from torus to torus, which is what KAM needs below.
 
 **Is the double pendulum one of these systems?** No. It keeps the energy, but no second quantity defined on the whole of
 phase space. (Fact: H. R. Dullin, *Melnikov's method applied to the double pendulum*, Z. Phys. B 93, 521 (1994): "Melnikov's
@@ -250,8 +258,7 @@ chaotic dots cannot cross.
 **What a loop on the strobe means.** So the picture of the double pendulum's leaf is: closed loops (KAM tori) around stable
 fixed points, the **islands**; between and around them, dots that scatter over an area, the chaotic **sea**. A calm motion
 whose dots draw a loop does keep a second quantity, its action on that torus, but only there, for the motions of that
-island; there is no formula for it that holds on the whole floor, because the sea has none. The page's sec. 46 ("a closed
-loop of dots means a second quantity … that does not change along the motion") is true in this local sense only. Film 15,
+island; there is no formula for it that holds on the whole floor, because the sea has none. Film 15,
 part 2, "Some swings are calm" (from 1:25), shows a loop and a scatter side by side; the islands of the strike sheet are
 chapter 16 {16:islands-on-mirror}.
 
@@ -306,6 +313,13 @@ rad/s. Same size, opposite sign, as (4.7) says.
    `4.pb1`, `4.pb3` (problems). All pass.
 2. Nothing in this chapter is measured. The pictures it names are the page's: Fig. 13's section view (page sec. 12, drawn
    as appendix B describes), film 14 and film 15 part 2.
+3. Where this chapter corrects or renames the page. (4.5) is the page's (73) with the old zero of $V$: with $V = 0$ hanging,
+   its $-U_1 - U_2\cos\theta_2$ becomes $U_2(1 - \cos\theta_2)$. (4.11) is the page's (72), with $\psi, J$ for its $\varphi, I$. The page's
+   sec. 22 states det = 1 for the pair $(\theta_2, p_1)$; that holds at a fixed point (where the two maps are similar matrices) but not in general. The page's sec. 46 ("a closed loop of dots means a second quantity … that does
+   not change along the motion") is true only in the local sense of §4.8. That an elliptic fixed point of an area-keeping
+   map with twist is surrounded by closed loops is the form KAM takes for such maps (Moser's twist theorem); no source
+   read for this chapter states it for maps in so many words, so §4.6 marks it Inference, and it was not checked for any
+   particular fixed point of this pendulum.
 
 ### Sources used
 
@@ -323,5 +337,7 @@ rad/s. Same size, opposite sign, as (4.7) says.
   §2 (integrable cases), §4; preprint <https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf>. Read in this thread.
 - Salnikov, non-integrability of the double pendulum in constant gravity, arXiv:1303.4904, <https://arxiv.org/abs/1303.4904>.
   Abstract read in this thread (author's initials not recorded here; take them from the arXiv page).
-- P. Cvitanović et al., ChaosBook, chapter "Invariants", §5.3, §8.4, <https://chaosbook.org>. Read by the derivation-check
-  thread.
+- P. Cvitanović et al., *ChaosBook.org*, version 16: ch. 5 "Cycle stability" (file `invariants.pdf`, hence the old
+  label "Invariants"), §5.3 "Floquet multipliers are invariant"; ch. 8 "Hamiltonian dynamics", §8.4 "Symplectic maps"
+  ("if Λ is an eigenvalue of J, so are 1/Λ, Λ* and 1/Λ*"), <https://chaosbook.org>. Read by the derivation-check thread;
+  both places reread in the cold read, 12 December 2026.

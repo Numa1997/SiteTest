@@ -9,6 +9,9 @@ Provides anchors: 7:backward (7.1)–(7.2), 7:G (7.3)–(7.6), 7:eta (7.7), 7:sh
 Notation added: none (uses G, G±, β, η, S of notation.md; the shifted inertia A − C²/B is written out, it gets no letter)
 Open: [seam repair, 12 Dec: (7.2) now quotes {2:sides} instead of deriving it again] (7.2) is the line of {2:sides}; this chapter cites it and adds the backward kick that explains it (overlap noted in
       the part's report)
+Cold read (12 Dec): §7.5 "paper" and "more than half opposed" replaced; the two energies of (7.8) pictured exactly
+      (A − C²/B is the upper rod's inertia with the lower rod free); new §7.7 worked example (the strike (3.03, 4.03):
+      speeds and energy two ways), Checks now §7.8; the ChaosBook §6.1 citation kept (verified) beside the proof in ch. 8
 ```
 
 # 7 Why the eye leans
@@ -139,8 +142,9 @@ $$ \cos\eta = \frac{G_{12}}{\sqrt{G_{11}\,G_{22}}} = \frac{-C/(2\det M_0)}{\sqrt
 = \frac{-1/2}{2/3} = -\frac34\qquad\Rightarrow\qquad \eta = 138.6^\circ . \tag{7.7} % anchor 7:eta
 $$
 
-The paper draws the two momentum axes at 90°; by energy they stand at 138.6°, more than half opposed, because each twist
-drives the other rod backwards, (7.1). That mismatch between the paper and the pendulum is the lean. Chapter 8 draws the
+On the drawing of the sheet the two momentum axes are at 90°; by energy they stand at 138.6° ($\cos\eta = -3/4$), closer
+to opposite than to square, because each twist drives the other rod backwards, (7.1). That mismatch between the drawing and
+the pendulum is the lean. Chapter 8 draws the
 sheet on axes where lengths and angles *are* the energy's; there the $p_1$ and $p_2$ axes appear at exactly this
 138.6°. Since $AB - C^2 > 0$ (§1.8), $|\cos\eta| < 1$ for every pendulum, and $\eta = 90^\circ$ only when $C = 0$.
 
@@ -166,9 +170,16 @@ $$ p_1 - \frac CB\,p_2 = \big(A\dot\theta_1 + C\dot\theta_2\big) - \frac CB\big(
 = \Big(A - \frac{C^2}{B}\Big)\,\dot\theta_1 = \frac{7}{12}\,\dot\theta_1 . $$
 
 After the shear, the horizontal axis measures the upper rod's own angular speed, with the drag of the lower rod taken out.
-So (7.8) splits the strike's energy into two parts that do not mix: $\tfrac12(A - C^2/B)\,\dot\theta_1^2$, the upper rod
-moving with an inertia reduced from $A$ by the share the lower rod would give back, and $p_2^2/2B$, the lower rod spinning
-about the elbow. Two readings follow at once:
+So (7.8) splits the strike's energy into two parts that do not mix, and each has a plain picture.
+
+- $\tfrac12(A - C^2/B)\,\dot\theta_1^2$ is the upper rod turning at its speed $\dot\theta_1$ with the inertia $A - C^2/B$. That
+  is the inertia the upper rod has when the lower rod is left free, $p_2 = 0$: the lower rod then swings back,
+  $\dot\theta_2 = -(C/B)\,\dot\theta_1$, and $p_1 = A\dot\theta_1 + C\dot\theta_2 = (A - C^2/B)\,\dot\theta_1$. For the equal rods
+  it is $\tfrac{7}{12}$ instead of $\tfrac43\ \mathrm{kg\,m^2}$: a free lower rod makes the upper rod much easier to turn.
+- $p_2^2/2B$ is the energy of the lower rod spinning about a held elbow ($\dot\theta_1 = 0$, so $p_2 = B\dot\theta_2$) with the
+  same $p_2$.
+
+Two readings follow at once:
 
 - the cheapest strike with a given $p_2$ makes the first square zero, $p_1 = \tfrac32p_2$, the line (7.2), and costs
   $\tfrac32p_2^2$: this is {2:Kmin} again, now read from the energy;
@@ -176,7 +187,30 @@ about the elbow. Two readings follow at once:
 
 Chapter 8 shows that this shear, followed by a stretch and a turn, straightens the eye completely.
 
-## 7.7 Checks
+## 7.7 Worked example: the iris strike, by columns and by the shear
+
+Take the strike $\mathbf p = (3.03,\ 4.03)\ \mathrm{kg\,m^2/s}$ of §1.11. It pushes both rods forward, the lower one harder.
+
+*Speeds, first way: the two columns of $M_0^{-1}$.* By (7.1) and its twin for the upper rod, the strike is 3.03 twists of
+the upper rod and 4.03 twists of the lower one:
+$\dot{\boldsymbol\theta} = 3.03\,(\tfrac{12}{7},\ -\tfrac{18}{7}) + 4.03\,(-\tfrac{18}{7},\ \tfrac{48}{7})
+= (5.194 - 10.363,\ -7.791 + 27.634) = (-5.169,\ 19.843)\ \mathrm{rad/s}$.
+The upper rod, though pushed forward, starts **backwards**: the lower rod's backward kick, $4.03 \times 2.57$, beats its own
+push, $3.03 \times 1.71$. Its elbow moves back at 5.17 m/s while the tip moves forward at $-5.17 + 19.84 = 14.67\ \mathrm{m/s}$.
+
+*Speeds, second way: the shear.* By §7.6, $p_1 - \tfrac32p_2 = \tfrac{7}{12}\dot\theta_1$:
+$3.03 - 6.045 = -3.015$, so $\dot\theta_1 = -3.015 \times \tfrac{12}{7} = -5.169\ \mathrm{rad/s}$, the same. The strike lies
+on the side of the line (7.2) that starts the upper rod backwards.
+
+*Energy, two ways.* By (1.18), $K = \tfrac67(9.181) - \tfrac{18}{7}(12.211) + \tfrac{24}{7}(16.241) = 7.869 - 31.399 + 55.683 =
+32.15\ \mathrm J$. By (7.8), $\tfrac67(3.03 - 6.045)^2 + \tfrac32(4.03)^2 = \tfrac67(9.090) + 24.36 = 7.79 + 24.36 = 32.15\ \mathrm J$.
+In the second form the two parts have pictures: 7.79 J is the upper rod's own turning, 24.36 J the lower rod's spin about
+the elbow.
+
+**Why it holds, in one sentence.** The tie makes each rod's push drive the other backwards, and the shear is the bookkeeping
+that takes this drag out, so both routes must give the same speeds and the same energy.
+
+## 7.8 Checks
 
 *Units.* $G$ is in $1/(\mathrm{kg\,m^2})$, so $\mathbf p^{\mathsf T}G\mathbf p$ is in $(\mathrm{kg\,m^2/s})^2/(\mathrm{kg\,m^2}) = \mathrm J$.
 $\cos\eta = -C/\sqrt{AB}$ is a ratio of inertias, a pure number.
@@ -184,9 +218,7 @@ $\cos\eta = -C/\sqrt{AB}$ is a ratio of inertias, a pure number.
 *Invariants.* $G_+ + G_- = \tfrac{30}{7} = G_{11} + G_{22}$ and $G_+G_- = \tfrac{225 - 162}{49} = \tfrac97 = \det G$; a turn
 keeps trace and determinant.
 
-*Two routes to one energy.* The strike $(3.03, 4.03)$ of §1.11 by (7.8):
-$\tfrac67(3.03 - 6.045)^2 + \tfrac32(4.03)^2 = \tfrac67(9.090) + 24.36 = 7.79 + 24.36 = 32.15\ \mathrm J$, the same as by
-(1.18).
+*Two routes to one energy.* §7.7.
 
 *No tie.* $C = 0$: (7.1) gives $\dot\theta_1 = 0$ (no backward kick), (7.4) gives $\beta = 0$, (7.7) gives $\eta = 90^\circ$.
 
@@ -214,12 +246,15 @@ $\tfrac67(3.03 - 6.045)^2 + \tfrac32(4.03)^2 = \tfrac67(9.090) + 24.36 = 7.79 + 
 1. *Figure.* The station "The eye, straightened", panel "The tie", draws the three strikes of (7.1) and (7.2) with the
    sideways speeds; its numbers ($-2.57$, $+4.29$; $+1.71$, $-0.86$; $0.00$, $+3.00$ m/s) agree with (7.1), problem 1 and
    (7.2).
-2. *Algebra.* Every equation and problem of this chapter is checked in `check_part2.py`; the page's (10)–(14) were also
+2. *Algebra.* Every equation and problem of this chapter is checked in `check_part2.py` (the speeds and the energy
+   terms of the worked example §7.7, added in the cold read, were checked with SymPy and are listed in
+   `coldread/fixes-P2.md`); the page's (10)–(14) were also
    checked by the derivation-check thread (`../check_derivations.py`, tags (10)–(14)).
 
 ### Sources used
 
 - D. Tong, *Classical Dynamics*, §2.6 (small oscillations: diagonalising a quadratic form by its principal axes, the same
   step as (7.4)–(7.5)), <https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf>. Read by the derivation-check thread.
-- P. Cvitanović et al., *ChaosBook.org*, chapter 6, §6.1 (a rotation is a proper orthogonal matrix, $R^{\mathsf T}R = 1$,
-  $\det R = +1$; used for Rot), <https://chaosbook.org/chapters/Lyapunov.pdf>. Read in this thread.
+- P. Cvitanović et al., *ChaosBook.org*, chapter 6, §6.1 (before eq. (6.2): "A matrix R is orthogonal if RᵀR = 1, and
+  proper orthogonal if det R = +1"; used for Rot; the two-line proof that such a 2 × 2 matrix is a turn is in §8.9),
+  <https://chaosbook.org/chapters/Lyapunov.pdf>. Read in this thread; the sentence re-read in the cold read, 12 Dec 2026.

@@ -26,6 +26,7 @@ coldread/reader-P*.md when done). Then my own read and the open items of seams/r
       (coldread/recount_shares.py, exact); 3 lobes = turns, no conflict; 6 turn angles header; 7 Film 14; 8 2swap located
       (not watched); 9 appendix C merged; 10 strobe branch theta1-dot > 0. Honestly open: 4 scale v2 script not in git;
       11 layer width Inference; 5 step size (A, P5 fixer); 12 station texts (B); 13, 14 to fixers.
-- [ ] Fixes from the reads: six fixer agents running (prompts in scratchpad fix-P*.txt; logs to coldread/fixes-P*.md).
-- [ ] Lead review of the logs, cross-chapter notes, own spot-check read.
-- [ ] Scripts rerun, coldread/report.md, PR, merge, final report, project memory.
+- [x] Fixes from the reads: six editors done (logs coldread/fixes-P*.md); lead applied chapter 0, notation.md, ch. 5, 6, 14, 15, A cross-part items.
+- [x] Lead review of the logs, cross-chapter notes; spot checks (window-map frame in code, scale formula in picture.py, §13.3 gravity-off speeds).
+- [x] Scripts rerun (all 0 failures), coldread/report.md written.
+- [ ] PR, merge, final reply, project memory.

@@ -7,6 +7,8 @@
 18.85b     ok   (1 - 0.866)/0.021 = 6.381 standard errors
 18.pr6     ok   problem 6: 76 800/600 = 128; 4.375 deg x 128^-0.866 = 0.0655 deg; with 1/E 0.0342 deg
 18.width   ok   4.375 deg = 2.333 (60 deg trunk) + 2.042 (120 deg trunk)
+18.gap     ok   600 J: chaotic 2.43 %, parted in windows 3.22 % (68 orderly = 1.417 deg), ring 4.30 % = 88 strikes +- 0.46 points; gap 1.87 points = 6.73 deg
+18.cells   ok   window spacing 1/48 deg at 600 J, 1/1536 deg at 19 200 J; scaled watch 169.4 s at 19 200 J; ring spacing 0.1758 deg
 18.log     ok   d ln(eps ln(c/eps))/d ln E = -1 + 1/ln(c/eps)
 18.logn    ok   mid-range E = 3394 J, eps = 0.01155; slope -0.866 there needs ln(c/eps) = 7.46, c = 20.1; local slope then -0.825 at 600 J, -0.891 at 19 200 J
 19.D       ok   f ~ N(u) u^2 / area ~ u^(-D) u^2 = u^(2-D): gamma = 2 - D, D = 2 - gamma (definition chain)
@@ -15,6 +17,7 @@
 19.cut     ok   1 - gamma = 0.60 along E, 0.53 along chi (page: D_cut 0.57 and 0.52)
 19.grid    ok   coarse step 0.010 J x 0.005 deg; fine window spans 109.9 x 179.9 coarse steps; 110 x 180 = 19 800 shared strikes
 19.cantor  ok   Cantor: N(3^-n) = 2^n, D = ln 2 / ln 3 = 0.6309; Cantor x line has D = 1.6309, gamma = 0.3691
+19.pr3     ok   problem 19.3: disc and its copy shifted by u differ by 2(pi r^2 - lens) = 4 r u + O(u^3): f = 4 r u / L^2, gamma = 1
 19.cutslope ok   covered share of a cut ~ u^(1 - D_cut): slope 0.3691 = 1 - ln2/ln3
 20.grid    ok   grid (20.1) holds 823471 points; a centred grid 823592; pi/4 x 1024^2 = 823550
 20.half    ok   grid runs from -R + 2R/1024 to +R: shifted half a cell (R/1024) towards +
@@ -25,7 +28,9 @@
 20.share   ok   139 451 / 823 471 = 16.935 %
 20.trickle ok   late partings: 1120 + 1223 + 1043 = 3386 after 958 s; 1223 + 1043 = 2266 after 2000 s
 20.rate    ok   rates: 1.07, 1.22, 1.16 partings per second of watch
-20.extra   ok   3300 s more at about 1 per s: 3000-4000 points = 0.36-0.49 % of the points
+20.extra   ok   one more hour at 1.07-1.22 per s: 3869-4403 points = 0.47-0.53 % of the points
+20.top     ok   late partings above 300 J: 1818 / 2266 = 0.802, four in five
+20.diff    ok   grid counts differ from pi/4 1024^2 = 823 550 by 79 and 42
 20.film    ok   height 1/t*: 5 per s at 0.2 s, 1 per s at 1 s, 0.5 per s at 2 s
 20.pr      ok   problems 20.1/20.3: 4 680 000 old steps; cell 0.0478 sqrt(J); 1.66 J per cell at 300 J
 21.shift   ok   sigma 1.2/s: t* = ln(1000)/1.2 = 5.756 s; threshold doubled: +0.578 s; twin 10x smaller: +1.919 s

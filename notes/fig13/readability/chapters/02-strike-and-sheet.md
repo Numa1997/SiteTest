@@ -9,6 +9,9 @@ Provides anchors: 2:sheet (2.1); 2:tip (2.2); 2:ellipse (2.4); 2:sides (2.5); 2:
 Notation added: none
 Open: none on the window: seam repair (12 Dec) writes the half-width 35.56 kg·m²/s, as the data files do (Data note 2);
        the page rounds it to 35.6.
+Cold read (12 Dec): the hall is a floor plan of photographs, taps run both ways from the centre; the butterfly's p₁ is the
+       refined 3.5573 of the closed orbit, found on the column p₁ = 3.556 (both named, Data note 2); "range P = 20" moved
+       to Data note 2.
 ```
 
 # 2 The strike and the sheet of strikes
@@ -16,12 +19,13 @@ Open: none on the window: seam repair (12 Dec) writes the half-width 35.56 kg·m
 ## 2.1 The picture
 
 Hang a hundred identical pendulums in a hall, in ten rows of ten, and give each one a different tap. Where a pendulum hangs
-in the hall tells you how it was tapped: the further right, the harder the tap on the upper rod; the further back, the
-harder on the lower rod. What it then does is its own business. Walk through the hall and you see how the motion changes as
+in the hall tells you how it was tapped. Along a row, from left to right, the tap on the upper rod runs from hard to the
+left, through none at the middle, to hard to the right; from the front row to the back, the tap on the lower rod runs the
+same way. All taps lie in the plane in which the pendulums swing. What it then does is its own business. Walk through the hall and you see how the motion changes as
 the tap changes. The hall is a table of experiments laid out by their cause, like a seed tray in which each seed is planted a
 little deeper than its left neighbour and a little wetter than the one in front.
 
-Fig. 13 is that hall seen from above. This chapter says exactly which experiments it lists, how each one is drawn, and what
+Fig. 13 is a plan of that hall: at each pendulum's place lies a photograph of the path its tip traced. This chapter says exactly which experiments it lists, how each one is drawn, and what
 the energy of a strike looks like on the table.
 
 ## 2.2 The sheet
@@ -38,7 +42,8 @@ The sheet is a two-dimensional slice of a four-dimensional space. A pendulum rel
 swings, starts off the sheet; chapter 4 places the sheet among all states, and chapter 16 shows how special a slice it is.
 
 **The window.** Fig. 13 draws the part of the sheet with $|p_1| \le 35.56$ and $|p_2| \le 20\ \mathrm{kg\,m^2/s}$, $p_1$ from left to
-right and $p_2$ from bottom to top. That rectangle is the **window** (the page's "range $P = 20$" means this window). It is cut
+right and $p_2$ from bottom to top. That rectangle is the **window**. Its width is $\tfrac{16}{9}$ of its height, the shape of
+a wide screen. It is cut
 into $N_c \times N_c$ **cells**, $N_c = 10$ by default, so one cell is 7.11 kg·m²/s wide and 4 kg·m²/s tall. At the centre of
 each cell stands one pendulum, struck with that centre's momenta: $p_1 = \pm3.56, \pm10.67, \pm17.78, \pm24.89, \pm32.00$ and
 $p_2 = \pm2, \pm6, \pm10, \pm14, \pm18\ \mathrm{kg\,m^2/s}$ (Fact: page sec. 3).
@@ -154,7 +159,8 @@ $\tfrac67\cdot9 - \tfrac{18}{7}\cdot6 + \tfrac{24}{7}\cdot4 = 7.71 - 15.43 + 13.
 
 ## 2.9 Worked example: the butterfly's strike
 
-The strike $\mathbf p = (3.557,\ 12.211)\ \mathrm{kg\,m^2/s}$ draws the butterfly of chapter 13.
+The strike $\mathbf p = (3.557,\ 12.211)\ \mathrm{kg\,m^2/s}$ draws the butterfly of chapter 13. (It lies 0.002 to the right of
+the column of cells at $p_1 = 3.556$; the closed orbit was searched for along that column and found here, chapter 13.)
 
 - Energy by (1.18): $\tfrac67(12.652) - \tfrac{18}{7}(43.435) + \tfrac{24}{7}(149.109) = 10.84 - 111.69 + 511.23 = 410.38\ \mathrm J$, which is
   10.47 times the 39.2 J needed to stand both rods up.
@@ -202,8 +208,9 @@ The strike $\mathbf p = (3.557,\ 12.211)\ \mathrm{kg\,m^2/s}$ draws the butterfl
 2. Window and cells (Fact: page sec. 3): $p_1$ from −35.56 to +35.56, $p_2$ from −20 to +20 kg·m²/s; cell centres as listed in
    §2.2. The half-width 35.56 = 20 × 16/9 kg·m²/s is the one the data files use (Fact: `tools/fig13/kaggle_fractal_deep.py`
    line 33, `check_half=(35.5555555556, 20.0)`; `tools/fig13/kaggle_ratio_study.py` line 41, `SI_P, ASPECT = 20.0, 16 / 9`;
-   `tools/fig13/families_ground.py` line 4), and the listed centres, ±3.556 … ±32.00 (the butterfly's $p_1 = 3.556$ is one of
-   them), are those of that window. The page rounds it to 35.6; the closed-orbit search keeps orbits with $|p_1| \le 35.6$
+   `tools/fig13/families_ground.py` line 4), and the listed centres, ±3.556 … ±32.00 (the butterfly was searched for on the column
+   $p_1 = 3.556$; the closed orbit found there has the refined $p_1 = 3.557313$, `tools/fig13/release_check.py` line 16),
+   are those of that window. The page calls this window "range $P = 20$". The page rounds it to 35.6; the closed-orbit search keeps orbits with $|p_1| \le 35.6$
    (`tools/fig13/hunt.py` line 130), a rounding that only widens its filter by 0.04.
 3. The drawing (Fact: page sec. 3 and 12): reach 2 m = 0.4 of the cell's shorter side; on a wide screen one cell's height
    stands for 4 kg·m²/s of strike and about 5 m of drawing; on a phone the sheet is drawn square. How each mark is drawn is

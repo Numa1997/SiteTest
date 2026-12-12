@@ -13,7 +13,14 @@ Notation added: none beyond notation.md (χ, χ_s, ε, I(Δ), I_b(Δ), t_b are a
 Open: (a) closed in the cold read: the measured share table is recounted from the stored glow map (Data note 3).
       (b) No source I read computes the width of the chaotic layer for the double pendulum with gravity weak; section 9.8
       gives the mechanism with sources and the order of the width as an Inference. The measured width is chapter 18's
-      ({18:width}).
+      ({18:width}). (c) That twins disagree at the first near-streak passage is an Inference (§9.8); no parting time of a
+      near-streak strike is quoted here.
+Cold read (12 Dec): reader-P3 items 3-5, 7, 9-20, 33. Energy wording fixed (gravity moves energy between T and V, E stays;
+      δE with gravity is T − L²/2I_f); ★ removed from §9.7 and §9.8; table now says glow map, v > 0.5, sheet angle mod π,
+      the remaining 19.09 %; letters r (ratio) and c (cos Δ) and the blow profile f removed (no letter now); iris ε 1 to 4;
+      separatrix not a torus; wedge 54.7° wide; pure spin defined; ratio 0.764 stated the right way round; δE < 0 case
+      added (unnumbered display); Problem 3 says p₂ is not chapter 8's p_Δ; C = 0 wording; paths, check tags and the page's
+      equation numbers moved to Data notes 5-6.
 ```
 
 # 9 · Gravity off: the streaks at 60°
@@ -30,10 +37,11 @@ the angular momentum of the whole pendulum about the pin is fixed, folding costs
 that energy cannot fold the elbow at all. The elbow then rocks back and forth like a ball rolling in a valley that is too
 deep to climb out of.
 
-Far outside the eye (chapter 7) a strike carries ten or a hundred times the energy gravity can give or take. One expects
+Far outside the eye (chapter 7) a strike carries ten or a hundred times the 39.2 J that gravity can hold as height energy. One expects
 every such strike to be regular, and nearly all are. Yet two bright streaks run out to the edge of the sheet. This chapter
 shows that they are the strikes that carry just enough energy to fold the elbow, and that they stand at exactly 60° from a
-pure spin for two equal rods.
+**pure spin** for two equal rods. A pure spin is a strike that turns the straight pendulum as one stick, with no bend of the
+elbow at the start (chapter 8: $Y = 0$, $p_\Delta = 0$).
 
 ## 9.2 The model: the pendulum on an air-hockey table
 
@@ -49,8 +57,6 @@ $$
 H = \tfrac12\,\mathbf p^{\mathsf T}M(\Delta)^{-1}\mathbf p \qquad (g = 0). \tag{9.1}
 $$
 
-On the page this is the Gravity slider at 0.
-
 **Where the table is a fair stand-in.** The hanging pendulum is not on a table, so we must say when the table tells the
 truth about it. It does so in two places, and only there.
 
@@ -65,10 +71,10 @@ $$
 $$
 
 using $|\sin x| \le |x|$. To go further we need the **shape of the blow**: how the force is spread over the millisecond.
-Take both blows with the same time profile, so that the speeds grow as $\dot\theta_i(t) = \dot\theta_i\,f(t)$, where
-$\dot\theta_i$ is the final speed and $f$ rises from $f(0) = 0$ to $f(t_b) = 1$.
+Take both blows with the same time profile: each speed grows from 0 to its final value $\dot\theta_i$, and the fraction
+$\dot\theta_i(t)/\dot\theta_i$ reached at time $t$ is the same for both rods, rising from 0 at $t = 0$ to 1 at $t = t_b$.
 
-- *A constant force* (or any force that does not weaken during the blow) gives $f(t) \le t/t_b$. Integrate once:
+- *A constant force* (or any force that does not weaken during the blow) gives $\dot\theta_i(t)/\dot\theta_i \le t/t_b$. Integrate once:
   $|\theta_i(t)| \le |\dot\theta_i|\,t^2/(2t_b) \le |\dot\theta_i|\,t/2$. Integrate again over the blow:
   $\int_0^{t_b}|\dot\theta_i|\,t/2\,dt = |\dot\theta_i|\,t_b^2/4$. So
 
@@ -76,8 +82,8 @@ $$
 |\Delta L| \le \big(U_1|\dot\theta_1| + U_2|\dot\theta_2|\big)\,\frac{t_b^2}{4}. \tag{9.2}
 $$
 
-- *The whole impulse at the first instant* (the worst case for any force that keeps its sign, since then $f \le 1$
-  throughout) gives $|\theta_i(t)| \le |\dot\theta_i|\,t$ and the bound doubles, to $t_b^2/2$.
+- *The whole impulse at the first instant* (the worst case for any force that keeps its sign, since
+  the fraction is at most 1 throughout) gives $|\theta_i(t)| \le |\dot\theta_i|\,t$ and the bound doubles, to $t_b^2/2$.
 
 Take a strike in the middle of the sheet, $\mathbf p = (3.03,\ 4.03)\ \mathrm{kg\,m^2/s}$, with $L = 7.06\ \mathrm{kg\,m^2/s}$
 (the worked example of §1.11 and of {7:backward}; it is reached by two blows, {8:strikers}). Its speeds after the blow are
@@ -86,12 +92,13 @@ $t_b = 1\ \mathrm{ms}$, (9.2) gives $(76.0 + 97.2)\times10^{-6}/4 = 4.33\times10
 force, and $8.66\times10^{-5}\ \mathrm{kg\,m^2/s}$ for the impulse at once. Against the $7.06\ \mathrm{kg\,m^2/s}$ the hammer gives,
 these are about six and twelve parts in a million. The bounds ignore that $\theta_1$ swings backwards while $\theta_2$ swings
 forwards, so that the two torques partly cancel; keeping the signs, the change is $3.5\times10^{-6}$ for the constant
-force and $1.06\times10^{-5}\ \mathrm{kg\,m^2/s}$ for the impulse at once (Fact: `notes/fig13/check-note.md`, line 103).
+force and $1.06\times10^{-5}\ \mathrm{kg\,m^2/s}$ for the impulse at once (Fact: Data note 2).
 The strike rule (1.16), which chapters 7 and 8 use, rests on this.
 
 *Second, for hard strikes.* With the energy zero at the hanging position, the height energy $V$ lies between $0$
-(hanging) and $2(U_1 + U_2)$ (both rods straight up), which is $39.2\ \mathrm J$ for the equal rods. Gravity can therefore
-give or take at most $2(U_1 + U_2)$ of the energy $E$ of the motion. We measure the size of gravity's shake by
+(hanging) and $2(U_1 + U_2)$ (both rods straight up), which is $39.2\ \mathrm J$ for the equal rods. The energy of the
+motion $E = T + V$ stays fixed; gravity only moves energy between the kinetic energy $T$ and the height energy $V$, and it
+can move at most $2(U_1 + U_2)$. We measure the size of gravity's shake by
 
 $$
 \varepsilon = \frac{2(U_1 + U_2)}{E} \qquad \Big(= \frac{39.2\ \mathrm J}{E}\ \text{for the equal rods}\Big).
@@ -102,7 +109,8 @@ $$
 At $E = 196\ \mathrm J$, $\varepsilon = 0.2$; at $600\ \mathrm J$, $\varepsilon = 0.065$. A strike of several hundred joules is
 only bent by gravity, not steered by it.
 
-The table is no guide in the iris, where the strike and gravity are a match ($\varepsilon$ near 1). There it would show
+The table is no guide in the iris, where the strike and gravity are a match ($\varepsilon$ between 1 and 4, from 39.2 J
+down to 9.8 J). There it would show
 no chaos at all, as the next section proves.
 
 ## 9.3 What the table keeps
@@ -130,8 +138,9 @@ because in the absence of gravity, there is no torque on the pendulum" [Rafat, W
 **Two kept quantities for two angles.** On the table the energy $K$ and the angular momentum $L$ are both kept, and the
 pendulum has two angles. A system with as many independent kept quantities as it has angles, whose kept quantities do not
 disturb each other (here: $L$ is kept along the motion that $K$ generates, which is what (9.4) says), is called
-**Liouville integrable**. Its motion is confined to a torus and is regular for every starting point: no chaos (chapter 4,
-{4:tori}). Rafat and co-authors say the same in words: the motion "is regular … because a system with two degrees of freedom
+**Liouville integrable**. Its motion is regular for every starting point: no chaos (chapter 4, {4:tori}). Almost every
+motion is confined to a torus; the borderline motions of §9.5, the separatrices, lie on no torus but on the seams between
+two families of tori, and they are regular too. Rafat and co-authors say the same in words: the motion "is regular … because a system with two degrees of freedom
 and two constraints (conservation of total energy and total angular momentum) cannot exhibit chaos" [ibid., §III.B].
 
 So on the table every strike is regular. What remains to decide is what the elbow does. Either the bend $\Delta$ keeps
@@ -193,8 +202,9 @@ I_b(\Delta) = B - \frac{(B + C\cos\Delta)^2}{I(\Delta)} = \frac{\det M(\Delta)}{
 $$
 % anchor 9:Idelta
 
-The last step: write $c = \cos\Delta$; then
-$B\,I - (B + Cc)^2 = AB + B^2 + 2BCc - B^2 - 2BCc - C^2c^2 = AB - C^2c^2$, and divide by $I$. Since $\det M(\Delta) > 0$
+The last step: with $I = A + B + 2C\cos\Delta$,
+$B\,I - (B + C\cos\Delta)^2 = AB + B^2 + 2BC\cos\Delta - B^2 - 2BC\cos\Delta - C^2\cos^2\Delta = AB - C^2\cos^2\Delta$,
+and divide by $I$. Since $\det M(\Delta) > 0$
 (chapter 1) and $I(\Delta) > 0$, the **inertia of the bend** $I_b(\Delta)$ is positive at every bend. At $\Delta = 0$ it is
 $(AB - C^2)/I_s = \tfrac{7}{96}\ \mathrm{kg\,m^2}$, the $I_b$ of chapter 8, and $L^2/2I_s$ is the spin energy $X^2$ of {8:XY}.
 At the fold, $I_b(\pi) = (AB - C^2)/I_f = \tfrac{7}{24}\ \mathrm{kg\,m^2}$ for the equal rods.
@@ -202,9 +212,8 @@ At the fold, $I_b(\pi) = (AB - C^2)/I_f = \tfrac{7}{24}\ \mathrm{kg\,m^2}$ for t
 **What (9.7) says.** $L$ is fixed, so (9.7) is the energy of one angle, $\Delta$, with a positive inertia $I_b(\Delta)$ and
 a potential energy $L^2/2I(\Delta)$. The elbow moves like a ball rolling in a valley whose floor has the height
 $L^2/2I(\Delta)$: lowest when the pendulum is straight, highest when it is folded. Whatever energy is left above the floor
-moves the elbow. This is the skater's effort, as a landscape (page Figure 8.1, "The elbow's valley on the air-hockey table",
-which draws the floor divided by $X^2$: $I_s/I(\Delta) = (8/3)/(5/3 + \cos\Delta)$ for the equal rods, 1 straight and 4
-folded).
+moves the elbow. This is the skater's effort, as a landscape. Drawn in units of the spin energy $X^2$, the floor is
+$I_s/I(\Delta) = (8/3)/(5/3 + \cos\Delta)$ for the equal rods: 1 straight and 4 folded (Data note 6).
 
 ## 9.5 When the elbow folds through
 
@@ -216,8 +225,8 @@ E > \frac{L^2}{2I_f} = \frac{I_s}{I_f}\cdot\frac{L^2}{2I_s} = \frac{I_s}{I_f}\,X
 $$
 % anchor 9:fold
 
-On the table $E = K$, the strike's energy (1.17). This is the one fold-through condition of the page; the page's (8), (32),
-(49) and (84) are all this inequality, and from here on they are cited as (9.8).
+On the table $E = K$, the strike's energy (1.17). This is the one fold-through condition of the story; every later
+chapter cites it as (9.8) (Data note 6).
 
 **Equal rods.** $K = \tfrac67p_1^2 - \tfrac{18}{7}p_1p_2 + \tfrac{24}{7}p_2^2$ by (1.18), and
 $L^2/2I_f = \tfrac34(p_1 + p_2)^2$. Multiply $K - L^2/2I_f$ by 28 to clear the fractions:
@@ -233,8 +242,8 @@ $$
 $$
 
 **The border is two straight lines.** Both sides of (9.8) grow as the square of the strike, so doubling the strike
-changes nothing: the border depends on the strike's direction, not its size. Put $r = p_1/p_2$ and divide (9.9) by
-$3p_2^2$: $r^2 - 38r + 25 = 0$, so $r = 19 \pm \sqrt{361 - 25} = 19 \pm 4\sqrt{21}$:
+changes nothing: the border depends on the strike's direction, not its size. Divide (9.9) by $3p_2^2$; the ratio
+$p_1/p_2$ then obeys $(p_1/p_2)^2 - 38\,(p_1/p_2) + 25 = 0$, so $p_1/p_2 = 19 \pm \sqrt{361 - 25} = 19 \pm 4\sqrt{21}$:
 
 $$
 p_1 = (19 \mp 4\sqrt{21})\,p_2:\qquad p_1 = 0.6697\,p_2\ \ (56.19^\circ\ \text{above the}\ p_1\ \text{axis}),\qquad
@@ -242,7 +251,8 @@ p_1 = 37.33\,p_2\ \ (1.534^\circ). \tag{9.10}
 $$
 % anchor 9:lines
 
-The left side of (9.9) is positive outside the narrow wedge between the two lines and negative inside it. A test point
+The left side of (9.9) is positive outside the wedge between the two lines (from 1.53° to 56.19° above the $p_1$ axis,
+54.7° wide, and the opposite wedge) and negative inside it. A test point
 settles which is which: $\mathbf p = (0,\ 1)$ gives $75 > 0$ (a snap of the shin folds the elbow through), and
 $\mathbf p = (1,\ 1)$ gives $-36 < 0$ (a strike that turns the arm as one does not).
 
@@ -253,8 +263,8 @@ is a **separatrix**: it separates the strikes that fold through from those that 
 ## 9.6 Why the lines stand at 60° from a pure spin
 
 Chapter 8 turned the strike into the spin and fold coordinates $X = L/\sqrt{2I_s}$ and $Y = p_\Delta/\sqrt{2I_b}$, with
-$K = X^2 + Y^2$ ({8:XY}). On these axes every strike energy is a circle. Write the strike's direction as the angle $\chi$
-from a pure spin: $X = \sqrt E\cos\chi$, $Y = \sqrt E\sin\chi$.
+$K = X^2 + Y^2$ ({8:XY}). On these axes every strike energy is a circle. A pure spin (§9.1) lies on the $X$ axis, $Y = 0$.
+Write the strike's direction as the angle $\chi$ from a pure spin: $X = \sqrt E\cos\chi$, $Y = \sqrt E\sin\chi$.
 
 **Rewrite (9.8) in $\chi$.** The right side is $(I_s/I_f)X^2 = (I_s/I_f)E\cos^2\chi$. Divide both sides by $E$:
 
@@ -277,14 +287,11 @@ $X$ and $Y$: $X^2 + Y^2 > 4X^2$, that is $Y^2 > 3X^2$, that is $|\tan\chi| > \sq
 folded pair of equal uniform rods has a quarter of the straight stick's inertia: folding at fixed $L$ costs four times the
 spin energy, and a strike folds through when its fold energy $Y^2$ is more than three times its spin energy $X^2$.
 
-The page's (84), $\cos^2 = \tfrac14$ at 60°, 120°, 240°, 300° (section 50), is (9.12) for the equal rods, with $\chi$ for the
-page's $\varphi$; it is cited from here.
-
 *Check through the straightening map.* By {8:straighten}, $X = \tfrac{\sqrt3}{4}(p_1 + p_2)$ and
 $Y = \tfrac{\sqrt{21}}{28}(11p_2 - 5p_1)$. On the line $p_1 = 0.6697\,p_2$, take $p_2 = 1$: $X = 0.4330\times1.6697 = 0.7230$ and
 $Y = 0.16366\times7.6515 = 1.2523$, so $\tan\chi = 1.732 = \sqrt3$ and $\chi = +60^\circ$. The other line,
 $p_1 = 37.33\,p_2$, lands at $\chi = -60^\circ$. Both are exact: on either line $K = L^2/2I_f = 4X^2$, which is $Y^2 = 3X^2$
-(SymPy, tags 9.8 in the check script).
+(checked symbolically, Data note 1).
 
 **Why it holds, in one sentence.** On the table $L$ is kept, so folding the elbow costs the difference between spinning a
 short stick and a long one with the same $L$; a strike folds through when it carries more than that, and because both
@@ -310,7 +317,7 @@ its elbow passes over the fold every turn, and the tip draws lobes through the p
 
 The two strikes lie on either side of the 60° streak, 5° from it each way.
 
-## 9.7 The separatrix ★
+## 9.7 The separatrix
 
 What happens to a strike that lies very close to a streak? Its elbow climbs almost to the fold and lingers there. We now
 measure how long it lingers, because that lingering is where gravity will act.
@@ -350,8 +357,22 @@ $$
 
 (Differentiate $\operatorname{asinh}(\omega_f\,\delta\Delta/\dot\Delta_{\text{top}})/\omega_f$ to check the integral; for a large argument,
 $\operatorname{asinh}$ of a number is $\ln$ of twice that number, up to terms of order its inverse square.) As the strike approaches the streak, $\delta E \to 0$, and the crossing time
-grows like $\ln(1/\delta E)$, without bound. On the streak itself the elbow never gets over. A strike just below the
-streak ($\delta E < 0$) lingers just as long before it rolls back.
+grows like $\ln(1/\delta E)$, without bound. On the streak itself the elbow never gets over.
+
+A strike just below the streak ($\delta E < 0$) has $\dot\Delta_{\text{top}}^2 = 2\,\delta E/I_b(\pi) < 0$: it never reaches the
+top. By (9.14) its elbow turns back where $\delta\dot\Delta = 0$, at $|\delta\Delta| = |\dot\Delta_{\text{top}}|/\omega_f$,
+with $|\dot\Delta_{\text{top}}| = \sqrt{2|\delta E|/I_b(\pi)}$. The same integral, from $\delta\Delta_0$ in to the turning
+point and back out, gives
+
+$$
+t_{\text{back}} = \frac{2}{\omega_f}\,\operatorname{acosh}\frac{\omega_f\delta\Delta_0}{|\dot\Delta_{\text{top}}|}
+\;\approx\; \frac{1}{\omega_f}\,\ln\frac{4\omega_f^2\delta\Delta_0^2}{|\dot\Delta_{\text{top}}|^2}
+\qquad (\dot\Delta_{\text{top}}^2 \to 0^-),
+$$
+
+the same logarithm as (9.15): a strike just below the streak lingers just as long before it rolls back. (Differentiate
+$\operatorname{acosh}(\omega_f\,\delta\Delta/|\dot\Delta_{\text{top}}|)/\omega_f$ to check; for a large argument $\operatorname{acosh}$,
+like $\operatorname{asinh}$, is $\ln$ of twice the argument.)
 
 This logarithm is the general rule near a separatrix. Soskin, Mannella and Yevtushenko write the frequency of motion near
 a separatrix as $\omega(E) \propto 1/\ln\big(\Delta H/|E - E_s|\big)$, with $E_s$ the separatrix energy [Soskin, Mannella and
@@ -360,14 +381,16 @@ $1/|E - E_s|$, which is (9.15).
 
 Dullin, studying the double pendulum, notes the same structure in the limit without gravity: the pendulum becomes "two
 dynamically coupled rotators with a stable orbit in the stretched configuration $\Delta = 0$, and an unstable orbit in the
-folded configuration $\Delta = \pi$" [Dullin, Z. Phys. B 93, 521 (1994), §2, p. 4 of the preprint
-`dopePRELIM.pdf`]. The stable orbit is the bottom of our valley, the unstable one its hilltop.
+folded configuration $\Delta = \pi$" [Dullin, Z. Phys. B 93, 521 (1994), §2, p. 4 of the preprint (Sources used)]. The stable orbit is the bottom of our valley, the unstable one its hilltop.
 
-## 9.8 Gravity back on: why the streaks are bright ★
+## 9.8 Gravity back on: why the streaks are bright
 
 Hang the pendulum back on its hook, with gravity weak compared with the strike ($\varepsilon \ll 1$). By (1.15) gravity's
-torque changes $L$ a little during every turn, and with $L$ it moves the top of the valley, $L^2/2I_f$, up or down a little;
-it also changes the energy of motion by up to $\varepsilon E$.
+torque changes $L$ a little during every turn, and with $L$ it moves the top of the valley, $L^2/2I_f$, up or down a little.
+It also moves up to $\varepsilon E$ back and forth between the kinetic energy $T$ and the height energy $V$; the total $E$
+stays fixed. What the elbow has to climb with is the kinetic energy, so with gravity on the margin above the hilltop is
+$\delta E = T - L^2/2I_f$ (on the table $T = E$, and this is the $\delta E$ of §9.7). Both $T$ and $L$ now change a little
+from turn to turn.
 
 **Far from a streak** these small changes only bend the rhythms. The elbow either clears the top with room to spare or
 turns back far below it, every turn, and the motion stays on a slightly deformed torus (chapter 4, {4:kam}).
@@ -379,7 +402,8 @@ forth at that rate. How much $L$ and $\delta E$ change during the passage depend
 the elbow lingers. That direction depends on how long the elbow lingered, and so, through the logarithm, very strongly on
 $\delta E$. A strike a hair higher arrives at the next passage pointing somewhere else and gets a different push.
 Whether the elbow goes over or turns back is then decided afresh at each passage, in a way that a tiny difference in the
-strike changes completely. Two twins (chapter 5, {5:glow}) disagree at the first such decision.
+strike changes completely. *Inference:* two twins (chapter 5, {5:glow}) that arrive close enough to the streak can disagree
+at the first such decision; no parting time of such a strike is measured here.
 
 This is the standard picture of how chaos starts in a nearly regular system [Soskin, Mannella and Yevtushenko,
 arXiv:0711.4827, §1, first paragraph: "Even a weak perturbation of an integrable system possessing a separatrix results
@@ -392,8 +416,9 @@ eq. (1)].
 table below (Fact), together with (9.15) and the sources above; no source I read derives it for this pendulum.
 
 **How thin the layer is (Inference).** By the time scaling of chapter 11 ({11:scaling}), every rate of the table's motion
-grows as $\sqrt E$. The hilltop rate $\omega_f$ and gravity's swing rate $|L|/I_f$ both grow in proportion to $|L|$, and their
-ratio, $\sqrt{I_b(\pi)/C} = \sqrt{7/12} = 0.764$ for the equal rods, is the same at every energy. Measured in the motion's
+grows as $\sqrt E$. The hilltop rate $\omega_f$ and gravity's swing rate $|L|/I_f$ both grow in proportion to $|L|$. The
+ratio of gravity's swing rate to the hilltop rate, $(|L|/I_f)/\omega_f = \sqrt{I_b(\pi)/C} = \sqrt{7/12} = 0.764$ for the
+equal rods, is the same at every energy. Measured in the motion's
 own time, the only thing that changes with the strike's energy is the size of gravity's shake, $\varepsilon$ of (9.3). So
 the chaotic layer around each streak can only depend on $\varepsilon$, and it closes onto the streak as $\varepsilon \to 0$:
 the harder the strike, the thinner the streak. Soskin and co-authors report that the usual heuristic criteria give a largest
@@ -406,21 +431,27 @@ rates is a fixed number of order one, the same at every energy, and no exponenti
 weak gravity. Dullin says such a calculation "could be done" for this limit and studies another case instead
 [Dullin, §2, p. 4 of the preprint]. The layer's width is measured, not derived, in chapter 18 ({18:width}).
 
-**Measured on the map** (Fact: page section 6, recounted from the stored glow map, Data note 3), for the strikes above 196 J ($\varepsilon < 0.2$):
+**Measured on the map** (Fact: page sec. 6, recounted from the stored glow map, Data note 3). The map is the glow map of
+chapter 5: 921 600 strikes of the window, each watched 6.67 s. "Chaotic" means chaotic by the glow, $v > 0.5$ in (5.3). The
+angle is measured on the sheet: the direction of $\mathbf p$, $\operatorname{atan2}(p_2, p_1)$, minus the direction of the
+nearer of the two lines (9.10), taken modulo 180°, so that a strike and its mirror $-\mathbf p$ count alike. (On the
+$(X, Y)$ axes the same strikes lie at other angles, because $\mathcal T$ does not keep angles.) Only strikes above 196 J
+($\varepsilon < 0.2$) are counted; they fill 80.91 % of the window, and the remaining 19.09 % are the strikes below 196 J.
 
-| Direction of the strike, angle from the nearer line of (9.10) | Share of the sheet | Chaotic |
+| Direction of the strike, sheet angle from the nearer line of (9.10) | Share of the window | Chaotic by the glow |
 |---|---|---|
 | within 0.02 rad (1.1°) | 2.06 % | 65.9 % |
 | 0.02 to 0.05 rad | 3.08 % | 13.6 % |
 | 0.05 to 0.10 rad | 5.14 % | 2.2 % |
 | more than 0.10 rad (5.7°) | 70.63 % | 0.0 % |
 
-Within 0.02 rad of the lines, two hard strikes in three are chaotic; beyond 0.1 rad, none. The streaks are the lines
-(9.10), and away from them the hard strikes are regular without exception.
+Within 0.02 rad of the lines, two hard strikes in three are chaotic by the glow; beyond 0.1 rad none is, on this 6.67 s
+map. The bright streaks lie on the lines (9.10). The map does not say that the strikes away from them are regular for ever:
+it says only that their twins stayed together for 6.67 s.
 
 **Where the table is no guide.** The strike of §9.2, $\mathbf p = (3.03,\ 4.03)$, lies at $\chi = 57.4^\circ$, just inside
-the 60° streak, so on the table it would rock back. But it carries only 32 J, less than the 39.2 J gravity can give or
-take ($\varepsilon > 1$): it sits in the iris, where gravity is a match for the strike and the table predicts nothing.
+the 60° streak, so on the table it would rock back. But it carries only 32 J, less than the 39.2 J gravity can hold as
+height energy ($\varepsilon > 1$): it sits in the iris, where gravity is a match for the strike and the table predicts nothing.
 
 ## 9.9 Checks
 
@@ -433,8 +464,9 @@ angular momentum.
 $L^2/2I_s = X^2$ and $\tfrac12 I_b\dot\Delta^2 = Y^2$ there.
 
 *The tie switched off.* With $C = 0$, $I(\Delta) = A + B$ at every bend: the valley is flat, $I_s = I_f$, and (9.12) gives
-$\chi_s = 0$: the streaks fall onto the spin axis and the elbow turns freely. This is the machine with no tie of
-chapter 10, which has no streaks.
+$\chi_s = 0$: the fold border collapses onto the spin axis, and every strike except a pure spin folds through. With a
+flat valley there is no hilltop to linger on, so no streak stands out on the sheet. This is the machine with no tie of
+chapter 10.
 
 *Point masses.* Two equal point masses on massless rods have $I_s = 5$, $I_f = 1$ (in $ml^2$), so their streaks stand at
 $\arccos\sqrt{1/5} = 63.43^\circ$ (Problem 1), not 60°: the 60° belongs to uniform rods.
@@ -454,10 +486,12 @@ $\arccos\sqrt{1/5} = 63.43^\circ$ (Problem 1), not 60°: the 60° belongs to uni
    $40 - 4\times40\cos^2 65^\circ = 11.42\ \mathrm J$; $\dot\Delta = \sqrt{2\times11.42/(7/24)} = 8.85\ \mathrm{rad/s}$.)*
 3. Show from (9.5) that the momentum of $\Delta$ in the description $(\theta_1, \Delta)$ is
    $\partial T/\partial\dot\Delta = (B + C\cos\Delta)\dot\theta_1 + B\dot\Delta$, and that this is $p_2$. *(Hint: at fixed
-   $\dot\theta_1$, a change of $\dot\Delta$ changes only $\dot\theta_2$.)*
+   $\dot\theta_1$, a change of $\dot\Delta$ changes only $\dot\theta_2$.) This $p_2$ is not the bend momentum $p_\Delta$ of
+   chapter 8: the momentum of $\Delta$ depends on which angle is held fixed beside it, $\theta_1$ here and the spin angle
+   $\varphi$ there. At the hanging pose $p_\Delta = (11p_2 - 5p_1)/16 \ne p_2$.*
 4. At what strike energy is gravity's shake $\varepsilon = 0.2$, and at what energy is it 0.065, for the equal rods? Why
-   does the page's table use "above 196 J"? *(Answer: 196 J and 600 J by (9.3); above 196 J gravity can change the
-   energy of motion by at most a fifth.)*
+   does the table of §9.8 use "above 196 J"? *(Answer: 196 J and 600 J by (9.3); above 196 J gravity can move at most a
+   fifth of the energy between motion and height.)*
 
 ### Data and checks
 
@@ -470,11 +504,20 @@ $\arccos\sqrt{1/5} = 63.43^\circ$ (Problem 1), not 60°: the 60° belongs to uni
 2. The blow bounds and their signed values are also in `notes/fig13/check-note.md`, line 103, and
    `tools/fig13/derivation_numbers.py`, line 107.
 3. The measured table is page section 6 (`tools/fig13/fig13_note.html`, lines 112–117). Recounted in the cold read
-   (12 December 2026) from the stored glow map `public/images/fig13/chaos-map-rods-P20.png` by `notes/fig13/readability/coldread/recount_shares.py`:
-   v > 0.5 from the alpha channel, K > 196 J, angle to the nearer of the two lines (9.10) taken modulo π. All eight numbers
-   are reproduced to the digits shown.
+   (12 December 2026) from the stored glow map `public/images/fig13/chaos-map-rods-P20.png` (1280 × 720, the 6.67 s glow
+   map) by `notes/fig13/readability/coldread/recount_shares.py`: v = (alpha/255)^(1/0.8) as `tools/fig13/map_png.py` stores
+   it, chaotic = v > 0.5, K > 196 J, angle = |atan2(p₂, p₁) − line| taken modulo π, to the nearer of the two lines (9.10).
+   All eight numbers are reproduced to the digits shown; the same run gives 80.91 % of the window above 196 J.
 4. The equal-rod numbers of (9.10), 0.6697 and 37.33, are also computed in `tools/fig13/derivation_numbers.py`, lines
    126–127.
+5. Algebra added in the cold read (12 December 2026) and checked by SymPy in the editor's scratch, not yet tagged in
+   `check_09-11.py`: the $\delta E < 0$ return time ($\tfrac{d}{dx}\operatorname{acosh}(\omega x/a)/\omega = 1/\sqrt{\omega^2x^2 - a^2}$, and
+   the logarithmic form to $6\times10^{-8}$ at $a = 10^{-3}$); the ratio $\sqrt{7/12} = 0.7638$; the sheet angle of the cell
+   $(17.78, 2)$ used in chapter 11.
+6. Handles for readers of the page: the table on the air-hockey table is the page's Gravity slider at 0; the valley's floor
+   in units of $X^2$ is page Figure 8.1, "The elbow's valley on the air-hockey table"; (9.8) is the page's (8), (32), (49)
+   and (84); (9.12) for equal rods is the page's (84), $\cos^2 = \tfrac14$ at 60°, 120°, 240°, 300° (page sec. 50), with
+   $\chi$ for the page's $\varphi$.
 
 ### Sources used
 

@@ -10,10 +10,19 @@ Fixes: derivation-check §0 item 1 (the wrong pointer "the eigenvalues λ± of s
        be in appendix B.
 Provides anchors: 10:units (10.3), 10:ABC (10.4), 10:K (10.5), 10:thresholds (10.6), 10:tilt (10.10), 10:chis (10.11),
                   10:lmax (10.12), 10:curve (10.14)–(10.15).
-Notation added: none (μ, λ, β, G, I_b, u, χ_s, t₀ are in notation.md). The page's "curve B" keeps its name in one
+Notation added: chapter-local, cold read: n_β = (cos β, sin β), I_β = n_βᵀM₀n_β (I family), G₁₁, G₁₂, G₂₂ (entries of G),
+                the small ring p̊, t̊, M̊, V̊, H̊ for pure numbers in §10.3 only. Otherwise none (μ, λ, β, G, I_b, u, χ_s, t₀ are in notation.md). The page's "curve B" keeps its name in one
                 sentence, for the reader who knows the slider.
 Open: (a) that the spread of the two rhythms causes the falling share along μλ = 1 is the page's own Inference, untested
       (§10.9). (b) New observation of this draft, checked in SymPy: at λ_max the tilt is exactly 45° (A = B there).
+      (c) Which momentum unit the curve maps' gap uses is read from the code (kg·m²/s with m₁ = l₁ = 1, g = 9.8), not from
+      the run's stored metadata (Data note 3).
+Cold read (12 Dec): reader-P3 items 5, 7, 9, 20, 23, 24. Tilde for "pure number" → small ring (p̊, t̊, M̊, V̊, H̊),
+      because t̃ is chapter 17's path parameter; R(β) → Rot(β); generic matrix entries a, b, c → G₁₁, G₁₂, G₂₂; the
+      direction e → n_β and m(β) → I_β; the ratio r → "the tie ratio 2C/(A + B)" (no letter); ★ removed from §10.8;
+      §10.5's "no member comes close to the untied machine" corrected (the shear grows, the streaks still close); curve
+      maps now state watch = 100 t₀, gap threshold 0.1 in rad and kg·m²/s, window on the (X, Y) axes with radius
+      2√(2(U₁+U₂)); run names, paths and check tags moved to the Data notes.
 ```
 
 # 10 · Other rods: two numbers, not five
@@ -59,24 +68,24 @@ rod. Then
 - angular momentum in $m_1l_1^2/t_0 = m_1\sqrt{g\,l_1^3}$,
 - energy in $m_1l_1^2/t_0^2 = m_1g\,l_1$.
 
-**Write every quantity as unit times number.** With a tilde for the pure number,
+**Write every quantity as unit times number.** With a small ring for the pure number (used in this section only),
 $$
-\mathbf p = m_1\sqrt{g\,l_1^3}\;\tilde{\mathbf p},\qquad t = t_0\,\tilde t,\qquad M = m_1l_1^2\,\tilde M,\qquad V = m_1g\,l_1\,\tilde V ,
+\mathbf p = m_1\sqrt{g\,l_1^3}\;\mathring{\mathbf p},\qquad t = t_0\,\mathring t,\qquad M = m_1l_1^2\,\mathring M,\qquad V = m_1g\,l_1\,\mathring V ,
 $$
 and leave the angles alone (an angle has no unit).
 
 **The energy scales as one piece.** The kinetic part of (1.13) is
-$\tfrac12\mathbf p^{\mathsf T}M^{-1}\mathbf p = \dfrac{m_1^2g\,l_1^3}{m_1l_1^2}\,\tfrac12\tilde{\mathbf p}^{\mathsf T}\tilde M^{-1}\tilde{\mathbf p} = m_1g\,l_1\cdot\tfrac12\tilde{\mathbf p}^{\mathsf T}\tilde M^{-1}\tilde{\mathbf p}$,
-the same factor as the height energy. So $H = m_1g\,l_1\,\tilde H$, with $\tilde H$ built from pure numbers only.
+$\tfrac12\mathbf p^{\mathsf T}M^{-1}\mathbf p = \dfrac{m_1^2g\,l_1^3}{m_1l_1^2}\,\tfrac12\mathring{\mathbf p}^{\mathsf T}\mathring M^{-1}\mathring{\mathbf p} = m_1g\,l_1\cdot\tfrac12\mathring{\mathbf p}^{\mathsf T}\mathring M^{-1}\mathring{\mathbf p}$,
+the same factor as the height energy. So $H = m_1g\,l_1\,\mathring H$, with $\mathring H$ built from pure numbers only.
 
-**Hamilton's equations scale alike on both sides.** In (1.14), $d\theta/dt = t_0^{-1}\,d\theta/d\tilde t$ on the left;
-on the right, $\partial H/\partial p = \dfrac{m_1g\,l_1}{m_1\sqrt{g\,l_1^3}}\,\partial\tilde H/\partial\tilde p = \sqrt{g/l_1}\;\partial\tilde H/\partial\tilde p = t_0^{-1}\,\partial\tilde H/\partial\tilde p$.
-For the momenta, $dp/dt = m_1\sqrt{g\,l_1^3}\,t_0^{-1}\,d\tilde p/d\tilde t = m_1g\,l_1\,d\tilde p/d\tilde t$ and
-$\partial H/\partial\theta = m_1g\,l_1\,\partial\tilde H/\partial\theta$. Cancel the common factors:
+**Hamilton's equations scale alike on both sides.** In (1.14), $d\theta/dt = t_0^{-1}\,d\theta/d\mathring t$ on the left;
+on the right, $\partial H/\partial p = \dfrac{m_1g\,l_1}{m_1\sqrt{g\,l_1^3}}\,\partial\mathring H/\partial\mathring p = \sqrt{g/l_1}\;\partial\mathring H/\partial\mathring p = t_0^{-1}\,\partial\mathring H/\partial\mathring p$.
+For the momenta, $dp/dt = m_1\sqrt{g\,l_1^3}\,t_0^{-1}\,d\mathring p/d\mathring t = m_1g\,l_1\,d\mathring p/d\mathring t$ and
+$\partial H/\partial\theta = m_1g\,l_1\,\partial\mathring H/\partial\theta$. Cancel the common factors:
 
 $$
-\frac{d\theta_i}{d\tilde t} = \frac{\partial\tilde H}{\partial\tilde p_i},\qquad
-\frac{d\tilde p_i}{d\tilde t} = -\frac{\partial\tilde H}{\partial\theta_i}. \tag{10.3}
+\frac{d\theta_i}{d\mathring t} = \frac{\partial\mathring H}{\partial\mathring p_i},\qquad
+\frac{d\mathring p_i}{d\mathring t} = -\frac{\partial\mathring H}{\partial\theta_i}. \tag{10.3}
 $$
 % anchor 10:units
 
@@ -95,7 +104,7 @@ U_1 = \frac{1 + 2\mu}{2},\quad U_2 = \frac{\mu\lambda}{2}. \tag{10.4}
 $$
 % anchor 10:ABC
 
-**Why the map has only two numbers.** Both pendulums start hanging and are struck with momenta $\tilde{\mathbf p}$; the twin
+**Why the map has only two numbers.** Both pendulums start hanging and are struck with momenta $\mathring{\mathbf p}$; the twin
 starts $10^{-4}$ rad away in $\theta_1$, an angle, so the same number in any units. The gap between twins ({5:glow}) adds
 angle gaps to momentum gaps; measured with momenta in $m_1\sqrt{g\,l_1^3}$ it is the same number for both. So two
 pendulums with the same $\mu$ and $\lambda$ have the same map once their axes, their watch and the momentum part of the
@@ -147,41 +156,43 @@ $$
 (Multiply $A + C = \tfrac{1 + 3\mu}{3} + \tfrac{\mu\lambda}{2}$ and $I_s = \tfrac{1 + 3\mu + \mu\lambda^2}{3} + \mu\lambda$ by 6.)
 On the $(X, Y)$ axes every pendulum's eye is drawn with circles.
 
-**The shear.** The lean of the eye on the page's own axes comes from the shear of chapter 7 ({7:shear}), whose amount is
+**The shear.** The lean of the eye on the sheet's own $(p_1, p_2)$ axes comes from the shear of chapter 7 ({7:shear}), whose amount is
 
 $$
 \frac CB = \frac{\mu\lambda/2}{\mu\lambda^2/3} = \frac{3}{2\lambda}. \tag{10.8}
 $$
 
 The mass ratio drops out of the shear. As $\lambda \to 0$ the tie $C = \mu\lambda/2$ shrinks, but $C/B = 3/(2\lambda)$ grows
-without bound: the tie never becomes small beside the lower rod's own inertia $B$. So no member of this family comes close
-to the machine with no tie at all, $C = 0$ (a lower rod hung at its middle; §1.10), whose ellipses do not lean and whose map
-has no streaks (§9.9).
+without bound: beside the lower rod's own inertia $B$ the tie never becomes small, and the shear of chapter 7 does not die
+away. The streaks, though, depend on the tie beside $A + B$, not beside $B$ (§10.7), and that ratio does vanish for a very
+short, very long or very light lower rod (§10.8). There the streaks close onto the spin axis, as for the machine with no tie
+at all, $C = 0$ (a lower rod hung at its middle; §1.10), whose ellipses do not lean and whose map shows no streak (§9.9).
 
 ## 10.6 The tilt of the eye
 
-The mass ratio is gone from the shear but not from the tilt the reader sees. On the page's axes the eye lies along the
+The mass ratio is gone from the shear but not from the tilt the reader sees. On the sheet's axes the eye lies along the
 **long axis** of the equal-energy ellipse $K = \mathbf p^{\mathsf T}G\,\mathbf p$, with $G = \tfrac12M_0^{-1}$ ({7:G}):
 
 $$
 G = \frac{1}{2(AB - C^2)}\begin{pmatrix} B & -C\\ -C & A\end{pmatrix}. \tag{10.9}
 $$
 
-**Which axis is long.** Along a unit direction $\mathbf e$ the ellipse reaches out to $|\mathbf p| = \sqrt{E/\mathbf e^{\mathsf T}G\mathbf e}$.
-It reaches furthest where $\mathbf e^{\mathsf T}G\mathbf e$ is smallest: along the eigenvector of $G$'s smaller eigenvalue
+**Which axis is long.** Along the unit direction $\mathbf n_\beta = (\cos\beta, \sin\beta)$, at the angle $\beta$ above the
+$p_1$ axis, the ellipse reaches out to $|\mathbf p| = \sqrt{E/\mathbf n_\beta^{\mathsf T}G\,\mathbf n_\beta}$.
+It reaches furthest where $\mathbf n_\beta^{\mathsf T}G\,\mathbf n_\beta$ is smallest: along the eigenvector of $G$'s smaller eigenvalue
 $G_-$. Since $G$ is a multiple of $M_0^{-1}$, that is the eigenvector of $M_0$'s larger eigenvalue: the direction of strike
 that costs least energy is the one in which the pendulum carries most inertia.
 
-**Turn the axes to find it.** Turn the axes by the angle $\beta$: $\mathbf p = R(\beta)\mathbf q$ with
-$R(\beta) = \bigl(\begin{smallmatrix}\cos\beta & -\sin\beta\\ \sin\beta & \cos\beta\end{smallmatrix}\bigr)$. A symmetric
-matrix $\bigl(\begin{smallmatrix}a & b\\ b & c\end{smallmatrix}\bigr)$ becomes $R^{\mathsf T}\bigl(\begin{smallmatrix}a & b\\ b & c\end{smallmatrix}\bigr)R$,
+**Turn the axes to find it.** Turn the axes by the angle $\beta$: $\mathbf p = \mathrm{Rot}(\beta)\,\mathbf q$ with
+$\mathrm{Rot}(\beta) = \bigl(\begin{smallmatrix}\cos\beta & -\sin\beta\\ \sin\beta & \cos\beta\end{smallmatrix}\bigr)$. Write
+$G = \bigl(\begin{smallmatrix}G_{11} & G_{12}\\ G_{12} & G_{22}\end{smallmatrix}\bigr)$; it becomes $\mathrm{Rot}(\beta)^{\mathsf T}G\,\mathrm{Rot}(\beta)$,
 whose off-diagonal element is, multiplying out and using $2\sin\beta\cos\beta = \sin2\beta$ and
 $\cos^2\beta - \sin^2\beta = \cos2\beta$,
 
-$$ \tfrac12(c - a)\sin2\beta + b\cos2\beta . $$
+$$ \tfrac12(G_{22} - G_{11})\sin2\beta + G_{12}\cos2\beta . $$
 
-The new axes are the ellipse's own axes when this vanishes. For $G$, $a$, $b$, $c$ are proportional to $B$, $-C$, $A$
-(the common factor $1/2(AB - C^2)$ does not matter), so the condition is $\tfrac12(A - B)\sin2\beta - C\cos2\beta = 0$:
+The new axes are the ellipse's own axes when this vanishes. By (10.9), $G_{11}$, $G_{12}$, $G_{22}$ are proportional to $B$,
+$-C$, $A$ (the common factor $1/2(AB - C^2)$ does not matter), so the condition is $\tfrac12(A - B)\sin2\beta - C\cos2\beta = 0$:
 
 $$
 \tan 2\beta = \frac{2C}{A - B} = \frac{3\mu\lambda}{1 + 3\mu - \mu\lambda^2}. \tag{10.10}
@@ -189,8 +200,8 @@ $$
 % anchor 10:tilt
 
 **Which of the two solutions.** (10.10) has two solutions 90° apart, the two axes. The inertia in the direction
-$\mathbf e = (\cos\beta, \sin\beta)$ is
-$m(\beta) = \mathbf e^{\mathsf T}M_0\mathbf e = \tfrac{A + B}{2} + \tfrac{A - B}{2}\cos2\beta + C\sin2\beta$,
+$\mathbf n_\beta$ is
+$I_\beta = \mathbf n_\beta^{\mathsf T}M_0\,\mathbf n_\beta = \tfrac{A + B}{2} + \tfrac{A - B}{2}\cos2\beta + C\sin2\beta$,
 largest where $(\cos2\beta, \sin2\beta)$ points along $(\tfrac{A - B}{2}, C)$. Since $C > 0$, $\sin2\beta > 0$ there:
 the long axis is the solution with $2\beta$ between 0° and 180°.
 
@@ -202,8 +213,8 @@ also holds the stretch, which depends on $\mu$.
 
 ## 10.7 The streaks for any rods
 
-The argument of chapter 9 holds word for word: for strikes many times the $1 + 2\mu + \mu\lambda$ that gravity can give or
-take, the table is a fair stand-in, the elbow folds through when $K > L^2/2I_f$ (9.8), and the streaks stand at $\pm\chi_s$
+The argument of chapter 9 holds word for word: for strikes many times the $1 + 2\mu + \mu\lambda$ that gravity can hold
+as height energy, the table is a fair stand-in, the elbow folds through when $K > L^2/2I_f$ (9.8), and the streaks stand at $\pm\chi_s$
 from the spin axis (9.12). With (10.4), $I_s = \tfrac13(1 + 3\mu + \mu\lambda^2) + \mu\lambda$ and
 $I_f = \tfrac13(1 + 3\mu + \mu\lambda^2) - \mu\lambda$. Multiply both by 3; with $3(A + B) = 1 + 3\mu + \mu\lambda^2$,
 
@@ -217,7 +228,7 @@ $$
 $9 - 12 = -3 < 0$, so it has no real root and is positive for every $\lambda$; the numerator is positive. A folded pendulum
 never loses all its inertia, and $\chi_s < 90^\circ$.
 
-The page's table (Fact: page section 9, the table under (41); each entry agrees with (10.11) to 0.05°, check tag 10.13)
+The table below (Fact: page sec. 9; each entry agrees with (10.11) to 0.05°, Data note 1)
 gives $\chi_s$ for five of the nine values of each ratio in the figure "Change the pendulum, keep the question" (appendix B);
 the figure also has the four values between them, each a factor $\sqrt2$ from its neighbours.
 
@@ -232,19 +243,22 @@ the figure also has the four values between them, each a factor $\sqrt2$ from it
 Two pendulums of different shape, $(\mu, \lambda) = (1, 1)$ and $(1, 4)$, both have their streaks at exactly 60°: by
 (10.11), $(5 - 3)/(5 + 3) = \tfrac14$ and $(20 - 12)/(20 + 12) = \tfrac14$, so $I_s = 4I_f$ for both.
 
-## 10.8 Where the streaks open widest ★
+## 10.8 Where the streaks open widest
 
-**Reduce to one ratio.** Write $r = 3\mu\lambda/(1 + 3\mu + \mu\lambda^2)$. Then (10.11) is
-$\cos^2\chi_s = (1 - r)/(1 + r)$, which falls as $r$ grows; so $\chi_s$ is largest where $r$ is.
+**Reduce to one ratio.** With $I_{s,f} = A + B \pm 2C$, (10.11) is $\cos^2\chi_s = (1 - \text{tie ratio})/(1 + \text{tie ratio})$,
+where the **tie ratio** is
+$$ \frac{2C}{A + B} = \frac{3\mu\lambda}{1 + 3\mu + \mu\lambda^2}, $$
+the tie measured against the two rods' own inertias. $\cos^2\chi_s$ falls as the tie ratio grows, so $\chi_s$ is largest
+where the tie ratio is.
 
 **Differentiate in $\lambda$ at fixed $\mu$** (quotient rule):
 
 $$
-\frac{dr}{d\lambda} = \frac{3\mu(1 + 3\mu + \mu\lambda^2) - 3\mu\lambda\cdot2\mu\lambda}{(1 + 3\mu + \mu\lambda^2)^2}
+\frac{d}{d\lambda}\,\frac{2C}{A + B} = \frac{3\mu(1 + 3\mu + \mu\lambda^2) - 3\mu\lambda\cdot2\mu\lambda}{(1 + 3\mu + \mu\lambda^2)^2}
 = \frac{3\mu\,(1 + 3\mu - \mu\lambda^2)}{(1 + 3\mu + \mu\lambda^2)^2}.
 $$
 
-The sign is the sign of $1 + 3\mu - \mu\lambda^2$: positive for small $\lambda$, negative for large. So $r$, and with it
+The sign is the sign of $1 + 3\mu - \mu\lambda^2$: positive for small $\lambda$, negative for large. So the tie ratio, and with it
 $\chi_s$, has one maximum, where $\mu\lambda^2 = 1 + 3\mu$:
 
 $$
@@ -252,15 +266,16 @@ $$
 $$
 % anchor 10:lmax
 
-(The second form: at the maximum $1 + 3\mu + \mu\lambda^2 = 2\mu\lambda^2$, so $r = 3/(2\lambda)$; put it into $(1 - r)/(1 + r)$.)
+(The second form: at the maximum $1 + 3\mu + \mu\lambda^2 = 2\mu\lambda^2$, so the tie ratio is $3/(2\lambda)$; put it into
+$(1 - \text{tie ratio})/(1 + \text{tie ratio})$.)
 $\lambda_{\max}$ is 2 for equal masses, which gives $\cos^2\chi_s = \tfrac17$ and 67.79°, the 67.8° in the middle row of the
 table; 2.65 for a light lower rod ($\mu = \tfrac14$); 1.80 for a heavy one ($\mu = 4$).
 
-*Observation (algebra, check tag 10.14b).* The condition $1 + 3\mu = \mu\lambda^2$ is $A = B$ by (10.4). Then (10.10) has a
-zero denominator and $2\beta = 90^\circ$: where the streaks open widest, the eye stands at exactly 45° on the page's axes.
+*Observation (algebra, Data note 1).* The condition $1 + 3\mu = \mu\lambda^2$ is $A = B$ by (10.4). Then (10.10) has a
+zero denominator and $2\beta = 90^\circ$: where the streaks open widest, the eye stands at exactly 45° on the sheet's axes.
 
 **On either side the streaks close.** A very short or very long lower rod, or a very light one, gives
-$3\mu\lambda \ll 1 + 3\mu + \mu\lambda^2$, so $r \to 0$, $I_f \to I_s$ and $\chi_s \to 0$: folding then costs almost nothing
+$3\mu\lambda \ll 1 + 3\mu + \mu\lambda^2$, so the tie ratio $\to 0$, $I_f \to I_s$ and $\chi_s \to 0$: folding then costs almost nothing
 beyond spinning, and the two streaks fall onto the spin axis.
 
 **Why it holds, in one sentence.** In the pendulum's own units the equations hold only $\mu$ and $\lambda$ (10.3)–(10.4), so
@@ -324,26 +339,30 @@ $$
 $$
 
 At $\mu = 1$ its roots are $\omega = 0.856$ and $2.295$, the two rhythms of the equal rods. At $\mu = \tfrac14$ they are 0.580
-and 1.453, a ratio of 2.50; at $\mu = 4$ they are 0.960 and 4.685, a ratio of 4.88 (check tags 10.17r). The short, heavy lower
+and 1.453, a ratio of 2.50; at $\mu = 4$ they are 0.960 and 4.685, a ratio of 4.88 (Data note 1). The short, heavy lower
 rod rattles almost five times as fast as the whole pendulum sways; the long, light one at only two and a half times.
 
-**What the maps show** (Fact: page section 53; Kaggle run `numakoudsie/fig-13-curve-b`, 8 December 2026, maps under
-`data/fig13/fractal-time/runs/kaggle/canti48/`, index `notes/fig13/runs/r2/sweeps-curves-canti48.json`). On 48 maps along the
-curve, $\mu$ spaced evenly on a logarithmic scale, each of 518 400 strikes (960 × 540) watched 31.9 s, the share of strikes
-whose twins part falls at every one of the 47 steps: 29.0 % at $\mu = \tfrac14$, 20.4 % next to the equal rods
-($\mu = 0.97$), 9.9 % at $\mu = 4$, about five points less for every doubling of $\mu$ (page Figure 53.1). It falls although
-the top energy rises fourfold, from 2.5 to 10 in units of $m_1gl_1$, and each map's window grows with it.
+**What the maps show** (Fact: page sec. 53 and the run of Data note 3). There are 48 maps along the curve, with $\mu$
+spaced evenly on a logarithmic scale. Each map holds 518 400 strikes (960 × 540) of a pendulum with $m_1 = 1$ kg,
+$l_1 = 1$ m and $g = 9.8\ \mathrm{m/s^2}$, so the upper rod, and with it $t_0$ and the units, are the same on every map.
+Each strike is watched 31.9 s, which is $100\,t_0$. Its twins have *parted* when their gap of chapter 5 reaches 0.1, the gap
+measured in rad and kg·m²/s as for the figure. The strikes are laid out on the spin and fold axes $(X, Y)$ of §10.5, not on
+the sheet, in a window $|Y| \le 2\sqrt{2(U_1 + U_2)}$, $|X| \le \tfrac{16}{9}\cdot 2\sqrt{2(U_1 + U_2)}$: its edge on the
+$Y$ axis is at four times the top energy, so the window grows with the top energy. The share of strikes whose twins part
+falls at every one of the 47 steps: 29.0 % at $\mu = \tfrac14$, 20.4 % next to the equal rods ($\mu = 0.97$), 9.9 % at
+$\mu = 4$, about five points less for every doubling of $\mu$ (page Figure 53.1). It falls although the top energy rises
+fourfold, from 2.5 to 10 in units of $m_1gl_1$.
 
-*Inference (the page's own, untested).* Where the two rhythms are far apart, the fast rattle averages out over one slow sway
+*Inference (from page sec. 53, untested).* Where the two rhythms are far apart, the fast rattle averages out over one slow sway
 and calm motions are easier to keep, so the short, heavy end parts least. A curve that holds the rhythm ratio fixed while
 the energy changes would test this; none has been run.
 
-## 10.10 What the units do on the page
+## 10.10 What the units do to a map in fixed units
 
-The right-hand figure of "Change the pendulum, keep the question" (appendix B) keeps the page's own axes, kg·m²/s, and
+The right-hand figure of "Change the pendulum, keep the question" (appendix B) keeps the figure's own axes, kg·m²/s, and
 its own watch, 6.67 s, and changes the mass, the length or gravity of two equal rods. The shape is then always
 $\mu = \lambda = 1$, yet the map changes, for three reasons that belong to how we measure, not to the pendulum
-(Fact: page section 9, paragraph "What the units do on the page"; the reasons follow from §10.3):
+(Fact: page sec. 9; the reasons follow from §10.3):
 
 - A strike of fixed size in kg·m²/s is $p/(m\sqrt{g\,l^3})$ in the pendulum's units, so heavier or longer rods, or stronger
   gravity, make the same point a gentler strike, and the eye grows on the paper.
@@ -393,9 +412,15 @@ axis). $\lambda \to \infty$: $\chi_s \to 0$ again and $2\beta \to 180^\circ$, $\
    10.12b (the discriminant), 10.13 (all 25 table entries), 10.14–10.14d ($dr/d\lambda$, $\lambda_{\max}$, $A = B$ and 45°,
    the values 2, 2.65, 1.80, the 67.79°), 10.15 (energies trade places), Ex10.1, 10.16, 10.16b, 10.17, 10.17r (the curve
    and its roots). All pass on 12 December 2026.
+   Check tags named in the text: 10.13 (the 25 table entries), 10.14b ($A = B$ at $\lambda_{\max}$), 10.17r (the roots).
+   The script's variable for the tie ratio is still called r; the text now writes it out.
 2. The page states that every formula of its section 9 is checked symbolically in `tools/fig13/ratio_study_check.wl`
    (the file exists; not rerun here).
-3. Curve maps: Kaggle run `numakoudsie/fig-13-curve-b`; `data/fig13/fractal-time/runs/kaggle/canti48/`;
+3. Curve maps: Kaggle run `numakoudsie/fig-13-curve-b` (8 December 2026), sweep `canti48` of `tools/fig13/kaggle_sweep.py`:
+   `machine()` sets m₁ = l₁ = 1, m₂ = μ, l₂ = λ, g = 9.8; `RUN` sets watch_units = 100 (31.9 s), thr = 0.1, twin = 1e-4,
+   px_kick = 960 × 540, kfac = 4; `grid('kick')` lays the strikes on X, Y with R = √(kfac·E_top), |X| ≤ 16R/9, |Y| ≤ R; the
+   gap test in `advance()` is the plain sum of squares of the angle and momentum differences. Run card:
+   `notes/fig13/collection/films/runcard-curves.md`. Maps: `data/fig13/fractal-time/runs/kaggle/canti48/`;
    `notes/fig13/runs/r2/sweeps-curves-canti48.json`; Figure 53.1 drawn by `tools/fig13/organiser/curve_b.py`; the film
    Figure 53.2 (index `notes/fig13/runs/r2/sweeps-films-canti48.json`) is the page's existing figure for §10.9.
 

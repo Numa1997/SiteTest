@@ -9,6 +9,10 @@ Fixes: derivation check §0 item 2 and §2 sec. 5 (W: "chaos only where a rod ca
 Provides anchors: 6:thresholds (6.1), 6:shares (Table 6.1)
 Notation added: none
 Open: none. (Cold read, 12 Dec: Table 6.1 recounted from the stored glow map, Data note 2.)
+Cold read (12 Dec), P2 editor: iris is an energy band, the bright region is named apart from it; "symbol sheet" removed;
+      third order; pupil count 0 of 8 810 strikes; Heyl's argument is for release from rest; chaotic layers below 9.8 J
+      and the iris mechanism marked Inference; "going over the top" claim restricted to below 39.2 J; streak share
+      measured (94 % within 0.05 rad, Data note 4); file path moved to Data note 4; "pin one on the page" reworded
 ```
 
 # 6 The eye: pupil and iris
@@ -22,8 +26,9 @@ whether it goes over or comes back. Throw it a hundred times in this middle rang
 outcome.
 
 The double pendulum has two such ridges: each rod can be sent over the top. The glow map of chapter 5 shows the result. In
-the middle of the window there is a dark patch, the **pupil**; around it a bright ring, the **iris**; far out the map is dark
-again except for two thin streaks. The whole shape, pupil, iris and streaks, is what this story calls **the eye**. It is a
+the middle of the window there is a dark patch, the **pupil**; around it a bright ring; far out the map is dark again except
+for two thin streaks. Section 6.4 names the inner part of the bright ring, the strikes from 9.8 to 39.2 J, the **iris**; the
+brightness itself reaches a little further out. The whole shape, pupil, iris and streaks, is what this story calls **the eye**. It is a
 shape seen on every map of the window, never the name of a set of data. This chapter explains the pupil and the iris by the
 costs of the two ridges; chapter 7 explains why the eye leans; chapter 9 explains the streaks.
 
@@ -33,7 +38,7 @@ energy is chaotic", which draws the ellipse of any pinned energy on the eye.
 ## 6.2 The model: what a strike can afford
 
 Every point of the sheet is a strike of the hanging pendulum ({2:sheet}). With the height energy counted from the hanging
-pose, (1.7) in the form of the symbol sheet,
+pose, (1.7), as in the symbol table of chapter 0,
 
 $$ V = U_1(1 - \cos\theta_1) + U_2(1 - \cos\theta_2), $$
 
@@ -56,8 +61,9 @@ $$ \text{lower rod over the top: } K \ge 2U_2 = 9.8\ \mathrm J;\qquad
 \text{both straight up: } K \ge 2(U_1 + U_2) = 39.2\ \mathrm J. \tag{6.1} % anchor 6:thresholds
 $$
 
-The first is Heyl's energy argument for a flip [Heyl, *The Double Pendulum Fractal* (2008), eq. 12: the flip energies, the
-lower rod needing less]; the other two follow the same way.
+The first uses the same energy argument that Heyl uses for two equal rods released from rest [Heyl, *The Double Pendulum
+Fractal* (2008), eq. 12: a flip of either rod needs θ₁ = π or θ₂ = π, the lower rod's flip the less energy]; here the
+energy comes from a strike instead of from the starting angles. The other two follow the same way.
 
 **Necessary, not sufficient.** (6.1) says what a strike must have to send a rod over; it does not say that a strike which
 has it will. A strike of 12 J may put most of its energy into the upper rod's swing and never bring the lower rod near the
@@ -73,13 +79,13 @@ The **pupil** is the inside of the smallest ellipse, $K < 2U_2 = 9.8\ \mathrm J$
 $1.57\ \mathrm{kg\,m^2/s}$, and it is tilted by 22.5° above the $p_1$ axis (both derived in chapter 7, {7:G}). No strike in
 it can lift even the lower rod over the top: both rods only rock about the bottom.
 
-Measured on the glow map, of the 0.96 % of the window inside the pupil, 0.0 % is chaotic by the glow (Fact: page sec. 5,
-Table 6.1 below). **On this 6.67 s map no strike below 9.8 J counts as chaotic.** Why the pupil is calm, and how far that
+Measured on the glow map, the pupil holds 0.96 % of the window, 8 810 of the 921 600 strikes, and not one of them is
+chaotic by the glow; the brightest has $v = 0.31$ (Fact: Data note 2, Table 6.1 below). **On this 6.67 s map no strike below 9.8 J counts as chaotic.** Why the pupil is calm, and how far that
 statement reaches, takes three steps.
 
 *Small strikes: two coupled swings.* For a gentle strike the angles stay small, and (1.15) may be linearised about the
 hanging pose: $\sin\theta_i \approx \theta_i$, $\cos\Delta \approx 1$, and the term $C\sin\Delta\,\dot\theta_1\dot\theta_2$
-is of second order and drops. What is left is a linear system whose every motion is a sum of two **normal modes**, two
+is of third order ($\sin\Delta$ times a product of two speeds) and drops. What is left is a linear system whose every motion is a sum of two **normal modes**, two
 steady swings with the angular frequencies $\omega_1 = 0.856\sqrt{g/l}$ and $\omega_2 = 2.295\sqrt{g/l}$ for the equal rods
 ({3:modes}). In a linear system the twin's gap obeys the same linear equations as the motion itself, so it is a sum of the
 same two swings with amplitudes of the size of $d_0$: it oscillates and does not grow at all. A pair of wind chimes struck
@@ -91,8 +97,9 @@ a slightly different rate and slides away in phase at a steady speed: the runner
 A gap growing in proportion to time needs far more than 6.67 s to reach the size the glow calls chaotic (§5.7). Most
 motions of this energy lie on tori ({4:kam}), and on a torus that is all a gap can do.
 
-*The limit of the argument.* Tori are not all there is. Near the borders between families of tori a nonlinear pendulum has
-thin chaotic layers, and the double pendulum has them below 9.8 J:
+*The limit of the argument.* Tori are not all there is. Near the borders between families of tori a nonlinear system of two angles generally has
+thin chaotic layers. Inference: the double pendulum very likely has them below 9.8 J too. Three things point that way;
+none of them proves it for these rods:
 
 - For a compound double pendulum of two plates, Rafat, Wheatland and Bedding find the first chaotic orbits at an energy
   well below the energy at which the outer plate can turn over, and "global chaos" before the inner plate can rotate
@@ -101,24 +108,25 @@ thin chaotic layers, and the double pendulum has them below 9.8 J:
 - Cabrera, Leonel and Marti measure the fraction of chaotic motions against energy and find that regular motions
   predominate at low energy, with a chaotic fraction that grows exponentially with energy there [arXiv:2312.13436,
   abstract].
-- This page's own long watch finds partings between 10 and 100 s that include "some of them below 9.8 J" (Fact: page
-  sec. 54, `tools/fig13/organiser/part5.html` line 216; chapter 20).
+- The long watch of chapter 20 finds partings between 10 and 100 s, "some of them below 9.8 J" (Fact: page sec. 54;
+  Data note 4; chapter 20). A parting alone does not prove chaos: a calm twin with a strong twist can also reach a gap of
+  0.1 in that time, by the slow drift of (5.2).
 
-Inference: chaotic layers below 9.8 J exist, but they are thin and their exponents are small, so a 6.67 s watch with a
-$10^{-4}$ rad twin does not see them (by §5.7 the glow needs $\sigma \gtrsim 1.2\ \mathrm{s^{-1}}$). The pupil is calm
-**on this map**, not calm by a law of the pendulum. Going over the top is not the cause of chaos; it is what makes chaos
-fast enough for a 6.67 s watch to see.
+Inference: if such layers exist below 9.8 J, they are thin and their exponents are small, so a 6.67 s watch with a
+$10^{-4}$ rad twin does not see them (by §5.7 the glow needs $\sigma \gtrsim 1.2\ \mathrm{s^{-1}}$). Either way the pupil is
+calm **on this map**, which is not the same as calm by a law of the pendulum. Opinion: below 39.2 J, going over the top is
+not the cause of chaos; it is what makes chaos fast enough for a 6.67 s watch to see.
 
 ## 6.4 The iris: gravity decides every near miss
 
 The **iris** is the ring $2U_2 \le K \le 2(U_1 + U_2)$, from 9.8 to 39.2 J. Here a rod can go over, but the strike's
 energy is of the same size as what gravity gives and takes during the motion. So a rod often arrives near the top with
-almost nothing left: the ball on the ridge. Near the top a rod is near an unstable balance, where any difference between
+almost nothing left: the ball on the ridge. Inference (chapter 9 makes the same argument exact for the borderline motion
+at high energy): near the top a rod is near an unstable balance, where any difference between
 the twins is magnified, and whether it goes over or falls back is decided by a hair. Each such decision sends the twins
-onto different paths, and they part within seconds. This is where the glow is bright. (Chapter 9 makes the same argument
-exact for the borderline motion, the separatrix, at high energy.)
+onto different paths, and they part within seconds. This is where the glow is bright.
 
-The ring does not stop at 39.2 J. Chaos fades over the next factor of five in energy, as the strike's energy grows from a
+The bright region does not stop at the iris's outer edge, 39.2 J. Chaos fades over the next factor of five in energy, as the strike's energy grows from a
 match for gravity to many times what gravity can trade:
 
 | Energy of the strike $K$ | What it allows | Share of the window | Chaotic by the glow ($v > 0.5$) |
@@ -134,10 +142,11 @@ match for gravity to many times what gravity can trade:
 Fact: page sec. 5; data handle in Data note 2.
 
 The rise and fall in the last column is what Cabrera, Leonel and Marti describe for the double pendulum in general:
-regular motions at low energy, abundant chaos in between, regular again at high energy [arXiv:2312.13436, abstract]
+regular motions at low energy, abundant chaos in between, regular again at high energy [arXiv:2312.13436, abstract, re-read 12 December 2026]
 (Inference: the shape agrees; their measure, the largest Lyapunov exponent over all states of one energy, is not the glow
-over the strikes, so the numbers are not comparable). The last row's 2.3 % lies almost entirely on the two streaks,
-chapter 9.
+over the strikes, so the numbers are not comparable). The last row's 2.3 % lies almost entirely on the two streaks
+of chapter 9: of the chaotic strikes above 196 J, 72 % lie within 0.02 rad (1.1°) of the two lines (9.10) and 94 % within
+0.05 rad, and none is farther than 0.10 rad (Fact: Data note 2).
 
 **Why the eye is long and tilted.** The ellipses of (6.1) are long and lean by 22.5°. Along the long axis a strike carries
 the least energy for its size, so a pendulum can be struck hardest there and still stay in the pupil. Why the ellipses lean
@@ -150,7 +159,7 @@ $\mathrm{kg\,m^2/s}$. By (1.18),
 
 $$ K = \tfrac67(3.556)^2 - \tfrac{18}{7}(3.556)(2) + \tfrac{24}{7}(2)^2 = 10.84 - 18.29 + 13.71 = 6.26\ \mathrm J, $$
 
-below 9.8 J. Pin one on the page: its tip only rocks below the pin. Their mirror partners across the $p_1$ axis,
+below 9.8 J: its tip only rocks below the pin (pin it in the station "One strike, one point" to watch). Their mirror partners across the $p_1$ axis,
 $(3.556,\ -2)$ and $(-3.556,\ 2)$, have the same size of strike, but the middle term changes sign:
 
 $$ K = 10.84 + 18.29 + 13.71 = 42.84\ \mathrm J, $$
@@ -163,7 +172,7 @@ $\mathbf p$, so they must share an energy, as they do.
 > **Key result.** The eye's parts are set by the strike's energy $K$ (1.17) against the costs (6.1) of sending a rod over the
 > top: $2U_2 = 9.8$ J, $2U_1 = 29.4$ J, $2(U_1 + U_2) = 39.2$ J; these are necessary, not sufficient. On this 6.67 s map no
 > strike below 9.8 J (the pupil) counts as chaotic: small swings are two coupled normal modes ({3:modes}) and larger ones
-> drift like runners; thin, slow chaotic layers below 9.8 J exist but the glow does not see them. Between 9.8 and 39.2 J
+> drift like runners; thin, slow chaotic layers below 9.8 J very likely exist, but the glow does not see them. Between 9.8 and 39.2 J
 > (the iris) gravity decides every near miss at the top and up to 64 % of the strikes are chaotic by the glow; above five
 > times 39.2 J only 2.3 % are, Table 6.1.
 
@@ -188,13 +197,19 @@ $\mathbf p$, so they must share an energy, as they do.
 2. *Table 6.1.* The glow map is made by `tools/fig13/chaos_map.py` and stored as `public/images/fig13/chaos-map-rods-P20.png`
    by `tools/fig13/map_png.py` (alpha = 255 v^0.8). Recounted in the cold read (12 December 2026) by `notes/fig13/readability/coldread/recount_shares.py`: v from
    the alpha channel, K = ½ pᵀM₀⁻¹p per pixel, binned at 9.8, 29.4, 39.2, 78.4 and 196 J. Every share and every
-   chaotic fraction of the table is reproduced to the digits shown (output `coldread/recount_shares.out.txt`).
+   chaotic fraction of the table is reproduced to the digits shown (output `coldread/recount_shares.out.txt`). The same
+   script (its last block, same output file) gives: 8 810 pixels with K < 9.8 J, none with v > 0.5, largest v 0.306;
+   of the chaotic pixels above 196 J, 71.7 % lie within 0.02 rad of the nearer line of (9.10), 94.0 % within 0.05 rad,
+   100 % within 0.10 rad.
 3. *Algebra.* (6.1), the semi-axes, the worked example and problems 1, 3, 4 are checked in `check_part2.py`.
+4. *Late partings below 9.8 J.* The words "some of them below 9.8 J" are in `tools/fig13/organiser/part5.html`, line 216
+   (page sec. 54, "What the picture shows"); chapter 20 cites the same sentence.
 
 ### Sources used
 
-- J. S. Heyl, *The Double Pendulum Fractal* (2008), eq. 12 (flip energies),
-  <https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf>. Read by the derivation-check thread.
+- J. S. Heyl, *The Double Pendulum Fractal* (2008), eq. 12 (flip energies; two identical thin rods, I = Ml²/12, released
+  from rest), <https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf>. Read by the derivation-check thread; eq. 12
+  and its setting re-read in the cold read, 12 December 2026.
 - M. Z. Rafat, M. S. Wheatland, T. R. Bedding, *Dynamics of a double pendulum with distributed mass*, Am. J. Phys. 77
   (2009), arXiv:0812.0393, §V (first chaotic orbits below the turn-over energy). Read by the derivation-check thread.
 - S. Cabrera, E. D. Leonel, A. C. Marti, *Regular and chaotic phase space fraction in the double pendulum*,
