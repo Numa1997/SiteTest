@@ -75,6 +75,11 @@ check('19.Dmean', abs((2 - 0.47 + 2 - 0.40) / 2 - 1.565) < 1e-9,
 check('19.cut', abs((1 - 0.40) - 0.60) < 1e-12 and abs((1 - 0.47) - 0.53) < 1e-12,
       '1 - gamma = 0.60 along E, 0.53 along chi (page: D_cut 0.57 and 0.52)')
 cantor = math.log(2) / math.log(3)
+# the two windows: coarse step, fine step and the shared points
+dEc, dXc = (36 - 25) / 1100, (97.5 - 88.5) / 1800
+nE, nX = (33.254 - 32.155) / dEc, (95.252 - 94.3525) / dXc
+check('19.grid', abs(dEc - 0.01) < 1e-12 and abs(dXc - 0.005) < 1e-12 and round(nE) * round(nX) == 19800,
+      f'coarse step {dEc:.3f} J x {dXc:.3f} deg; fine window spans {nE:.1f} x {nX:.1f} coarse steps; 110 x 180 = 19 800 shared strikes')
 # box count of the middle-thirds Cantor set at scale 3^-n is 2^n
 n = 12
 check('19.cantor', abs(cantor - 0.6309) < 1e-4 and abs(math.log(2 ** n) / math.log(3 ** n) - cantor) < 1e-12,

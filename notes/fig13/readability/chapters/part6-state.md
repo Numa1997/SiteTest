@@ -25,11 +25,13 @@ with `../notation.md` symbols. Notes only; the live page is not touched. One PR 
 - Wikipedia "Uncertainty exponent" read (f ~ eps^gamma, D0 = N - gamma; Grebogi et al. 1983 as its reference).
 - Wikipedia "Runge-Kutta methods" read (RK4 local error O(h^5), global O(h^4)).
 - Hairer, Lubich, Wanner, GNI 2nd ed.: table of contents read (UNIGE open extract): §IV.4 "Projection Methods", p. 109. Text not read.
+- Daza et al., Basin entropy, arXiv:1605.02342 (Sci. Rep. 6, 31416): read in full; eq. (1) alpha = D - d, eqs. (5),(6),(9).
+- McDonald, Grebogi, Ott, Yorke, Physica D 17, 125 (1985): abstract read (ireap.umd.edu/node/3586).
 - Shiriaev, Freidovich, Gusev, ACC 2009, St. Louis, p. 3039: abstract read (transverse linearization, moving Poincare section).
 
 ## Progress
 - [x] read README, parts, notation, outline, sample, audit, derivation check; page sections 12, 13, 24, 37, 38, 50, 51, 52, 54, 55
-- [x] ch 18  [ ] ch 19  [ ] ch 20  [ ] ch 21  [ ] B  [ ] checks  [ ] PR merged
+- [x] ch 18  [x] ch 19  [ ] ch 20  [ ] ch 21  [ ] B  [ ] checks  [ ] PR merged
 
 ## Faults found in shared ground (report, do not edit)
 1. notation.md: chi_w(E) is called a "half-width"; the page's measured width is the full chaotic width at 60 deg plus that at

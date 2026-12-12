@@ -13,6 +13,7 @@
 19.pr7     ok   problem 7: gamma 0.45 -> D 1.55; halving f needs 2^(1/0.45) = 4.666 times finer aim; halving the aim removes 1 - 2^-0.45 = 0.268 of the wrong verdicts
 19.Dmean   ok   D from the two directions: 2 - 0.47 = 1.53, 2 - 0.40 = 1.60; the page quotes 1.55 +- 0.05 (spans both)
 19.cut     ok   1 - gamma = 0.60 along E, 0.53 along chi (page: D_cut 0.57 and 0.52)
+19.grid    ok   coarse step 0.010 J x 0.005 deg; fine window spans 109.9 x 179.9 coarse steps; 110 x 180 = 19 800 shared strikes
 19.cantor  ok   Cantor: N(3^-n) = 2^n, D = ln 2 / ln 3 = 0.6309; Cantor x line has D = 1.6309, gamma = 0.3691
 19.cutslope ok   covered share of a cut ~ u^(1 - D_cut): slope 0.3691 = 1 - ln2/ln3
 20.grid    ok   grid (20.1) holds 823471 points; a centred grid 823592; pi/4 x 1024^2 = 823550
