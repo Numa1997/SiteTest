@@ -1,6 +1,7 @@
 # TEMPORARY workflow (copied to .github/workflows/ on a branch film-transit-pdf-* only, never on main): builds the Fig. 13 PDF
 # from the live site (tools/fig13/pdf/README.md) and checks it. With transit/upload present it builds nothing: it stores the PDF that an
 # earlier run committed to the branch (transit/fig13-story.pdf, the one a person looked at) in R2 and reads it back.
+# With transit/upload AND transit/delete-branch it builds and stores nothing and deletes the branch (the clean-up).
 # Every step that can fail has continue-on-error; what happened is written to transit/result.txt and committed back to the branch.
 name: fig13 pdf
 on: { push: { branches: ['film-transit-pdf-*'] } }
@@ -60,7 +61,7 @@ jobs:
         continue-on-error: true
         run: python3 tools/fig13/pdf/check.py transit/out transit/fig13-story.pdf transit/review >> transit/result.txt 2>&1 || echo "check failed" >> transit/result.txt
       - name: upload to R2 and read back (only with transit/upload)
-        if: hashFiles('transit/upload') != ''
+        if: hashFiles('transit/upload') != '' && hashFiles('transit/delete-branch') == ''
         continue-on-error: true
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
@@ -72,6 +73,7 @@ jobs:
         continue-on-error: true
         run: |
           git config user.name "Numa Koudsie"; git config user.email "170558205+Numa1997@users.noreply.github.com"
+          if [ -f transit/delete-branch ]; then git push origin --delete "$GITHUB_REF_NAME"; exit 0; fi
           rm -rf transit/out/live transit/out/stations transit/out/mp4 transit/out/subpages transit/out/main.pdf transit/out/derivation.pdf
           if [ -f transit/upload ]; then rm -f transit/fig13-story*.pdf; fi
           find transit -size +95M -delete
