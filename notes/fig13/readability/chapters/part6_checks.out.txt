@@ -1,0 +1,34 @@
+18.Is      ok   I_s = 8/3, I_f = 2/3 kg m^2
+18.chis    ok   cos^2 chi = I_f/I_s = 1/4 on [0, 360): [60.0, 120.0, 240.0, 300.0] deg
+18.dq      ok   dq/dchi at chi_s = 2*sqrt(3) = 2 sqrt(3) = 3.4641 per rad; general 2 sqrt(I_s/I_f - 1)
+18.dqdeg   ok   per degree of chi the margin changes by 0.0605
+18.eps     ok   eps = 39.2 J / E: 0.06533 at 600 J, 0.002042 at 19 200 J
+18.85a     ok   each doubling keeps 2^-0.866 = 0.5487
+18.85b     ok   (1 - 0.866)/0.021 = 6.381 standard errors
+18.pr6     ok   problem 6: 76 800/600 = 128; 4.375 deg x 128^-0.866 = 0.0655 deg; with 1/E 0.0342 deg
+18.width   ok   4.375 deg = 2.333 (60 deg trunk) + 2.042 (120 deg trunk)
+18.log     ok   d ln(eps ln(c/eps))/d ln E = -1 + 1/ln(c/eps)
+18.logn    ok   mid-range E = 3394 J, eps = 0.01155; slope -0.866 there needs ln(c/eps) = 7.46, c = 20.1; local slope then -0.825 at 600 J, -0.891 at 19 200 J
+19.D       ok   f ~ N(u) u^2 / area ~ u^(-D) u^2 = u^(2-D): gamma = 2 - D, D = 2 - gamma (definition chain)
+19.pr7     ok   problem 7: gamma 0.45 -> D 1.55; halving f needs 2^(1/0.45) = 4.666 times finer aim; halving the aim removes 1 - 2^-0.45 = 0.268 of the wrong verdicts
+19.Dmean   ok   D from the two directions: 2 - 0.47 = 1.53, 2 - 0.40 = 1.60; the page quotes 1.55 +- 0.05 (spans both)
+19.cut     ok   1 - gamma = 0.60 along E, 0.53 along chi (page: D_cut 0.57 and 0.52)
+19.cantor  ok   Cantor: N(3^-n) = 2^n, D = ln 2 / ln 3 = 0.6309; Cantor x line has D = 1.6309, gamma = 0.3691
+19.cutslope ok   covered share of a cut ~ u^(1 - D_cut): slope 0.3691 = 1 - ln2/ln3
+20.grid    ok   grid (20.1) holds 823471 points; a centred grid 823592; pi/4 x 1024^2 = 823550
+20.half    ok   grid runs from -R + 2R/1024 to +R: shifted half a cell (R/1024) towards +
+20.steps   ok   9 360 000 steps of 1/2400 s = 3900 s = 65 min
+20.err     ok   halving the step divides t dt^4 by 16; 2.5 % of 600 J = 15 J
+20.proj    ok   projection on the equal-rod H (V = 0 hanging): |H - E0| 5.73e-02 -> 7.81e-05, 5.72e-03 -> 7.82e-07; ratio err/err0^2 = 0.024, 0.024 (second order)
+20.proj2   ok   H(z - f grad H) - E0 = (H - E0)^2 grad^T Hess grad / (2 |grad|^4) + ... with f = (H - E0)/|grad|^2
+20.share   ok   139 451 / 823 471 = 16.935 %
+20.trickle ok   late partings: 1120 + 1223 + 1043 = 3386 after 958 s; 1223 + 1043 = 2266 after 2000 s
+20.rate    ok   rates: 1.07, 1.22, 1.16 partings per second of watch
+20.extra   ok   3300 s more at about 1 per s: 3000-4000 points = 0.36-0.49 % of the points
+20.film    ok   height 1/t*: 5 per s at 0.2 s, 1 per s at 1 s, 0.5 per s at 2 s
+B.circles  ok   shape station circles: 2U2 = mu lam, 2U1 = 1 + 2mu, 2(U1 + U2) = 1 + 2mu + mu lam (in m1 g l1)
+B.pen      ok   catch station pen: x = l(sin th1 + sin th2), h = -l(cos th1 + cos th2) = -y: the convention y down, h = -y
+B.plate    ok   live cells: step 1/4500 s, tip recorded every fifth step = 900 points per second
+B.trace    ok   strobe mirror: (theta, p) -> (-theta, -p) maps a pass with dtheta1/dt < 0 at theta1 = 0 to one with > 0
+
+0 failures
