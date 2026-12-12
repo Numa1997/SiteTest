@@ -90,6 +90,8 @@ const AUTO = !!Q.get('auto'), T_FREE = AUTO ? 6 : Infinity, HOLD_LAPS = AUTO ? 4
 let RESTARTS = 0, OWN_F = 0, HOLDING = false;   // HOLDING: a finger holds the pendulum still at the pose it will start from
 let DES, RUN, D, N = 0;
 // The motor's target: any closed drawing of the flower hunt (PEND.TARGETS: ten flowers, four butterflies). The 24-turn butterfly first.
+// Energies are shown counted from hanging still (V = 0 there), as in the lecture note; PEND.energy counts from the pin (hanging = -19.6 J).
+const EZ = 19.6;
 const BFLY = PEND.TARGETS.findIndex(g => g.kind === 'butterfly' && g.k === 24), DESIGNS = {};
 let TARGET = BFLY;
 const designOf = i => DESIGNS[i] || (DESIGNS[i] = i === BFLY ? PEND.design() : PEND.design(PEND.TARGETS[i]));   // gains computed on first use, ~0.1 s
@@ -228,7 +230,7 @@ function drawScene(g, f) {
         text(g, `${i + 1}  ${a}`, x + 16, ST.y + 54, 22, on ? TH.accent : done ? TH.ink : TH.muted, 'left', on ? 500 : 400);
         text(g, b, x + 16, ST.y + 86, 16, TH.muted);
     });
-    const rows = [[`t = ${t.toFixed(2)} s`, TH.ink], [`energy ${s.E.toFixed(1)} J  (${TG().kind}: ${D.E_star.toFixed(1)} J)`, rgba(TH.energy, 1)],
+    const rows = [[`t = ${t.toFixed(2)} s`, TH.ink], [`energy ${(s.E + EZ).toFixed(1)} J  (${TG().kind}: ${(D.E_star + EZ).toFixed(1)} J)`, rgba(TH.energy, 1)],
         [`motor torque ${Math.abs(tq).toFixed(1)} N·m  (limit ${D.tau_max.toFixed(0)})`, rgba(TH.motor, 1)],
         [s.mode >= 1 ? `distance from the ${TG().kind} ${s.dist.toFixed(s.dist < 0.01 ? 4 : 3)}` : `distance from the ${TG().kind}: not yet near`, TH.ink]];
     rows.forEach(([r, c], i) => text(g, r, ST.x + 24 + (i % 2) * 490, ST.y + 156 + Math.floor(i / 2) * 50, 23, c));
@@ -256,14 +258,14 @@ function captions() {
     const F = v => v === null ? Infinity : v;
     TL.on = TL.on; const ON = F(TL.on), CA = F(TL.catch), RE = F(TL.release);
     const E0 = PEND.energy(START).toFixed(0);
-    const nm = tgName(), Es = D.E_star.toFixed(1), fl = TG().kind === 'flower', stab = TG().stability;
+    const nm = tgName(), Es = (D.E_star + EZ).toFixed(1), fl = TG().kind === 'flower', stab = TG().stability;
     const after = TARGET === BFLY ? 'The butterfly is only barely unstable, so the pen keeps drawing it by itself for minutes.'
         : stab === 'stable' ? `This ${TG().kind} is stable: left alone, the pen keeps drawing it.`
         : stab === 'unstable' ? `This ${TG().kind} is unstable: left alone, the drawing comes apart within seconds.`
         : `Left alone, this ${TG().kind} keeps its shape for a long while and slowly drifts.`;
     CAPS = AUTO ? [
         [0, `A double pendulum, ${START_NAME}. Nothing holds it: it tumbles, and no two tumbles are alike. A pen at its tip, a motor at its pin, switched off.`],
-        [ON, 'The motor switches on. It pushes in step with the upper rod to raise the energy to the butterfly\'s 390.8 J, and sizes the swing.'],
+        [ON, 'The motor switches on. It pushes in step with the upper rod to raise the energy to the butterfly\'s 410.4 J, and sizes the swing.'],
         [CA, 'Close enough: now small, quick corrections along the butterfly\'s own lap.'],
         [CA + 200, 'Caught. The corrections shrink to almost nothing.'],
         [RE, 'Let go: the motor is off, and the pen keeps drawing the butterfly by itself.'],
@@ -357,7 +359,7 @@ function drawPat() {
         for (let j = 0; j < o.th1.length; j++) { const [x, h] = tip(o.th1[j], o.th2[j]); j ? q.lineTo(cx + sc * x, cy - sc * h) : q.moveTo(cx + sc * x, cy - sc * h); }
         q.stroke();
         q.textAlign = 'center'; q.fillStyle = TH.ink; q.font = '500 23px "Instrument Sans"'; q.fillText(tg.kind === 'flower' ? `rotating, ${tg.k} lobes` : `butterfly, ${tg.k} turns`, cx, y0 + PATH - 38);
-        q.fillStyle = TH.muted; q.font = '19px "Instrument Sans"'; q.fillText(`${PEND.energy([0, 0, tg.p1, tg.p2]).toFixed(0)} J · ${tg.stability}`, cx, y0 + PATH - 15);
+        q.fillStyle = TH.muted; q.font = '19px "Instrument Sans"'; q.fillText(`${(PEND.energy([0, 0, tg.p1, tg.p2]) + EZ).toFixed(0)} J · ${tg.stability}`, cx, y0 + PATH - 15);
     });
     q.textAlign = 'left';
 }

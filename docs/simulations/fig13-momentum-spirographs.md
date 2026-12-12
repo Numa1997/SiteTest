@@ -529,6 +529,15 @@ article into `momentum-spirographs.html`; `--check` fails if the page is stale. 
 - Every film in the article is a `figure.pfig--film` with a poster and a plain link to its MP4, so a print or PDF shows where to watch it;
   the films panel items carry the same kind of link (`.films__file`, shown only in print). Figure 10.2 (curve B film) has a new poster,
   `images/fig13/films/canti48.webp` (its frame at 5 s); that film still uses the earlier colour scale, and its caption says so.
+- Visuals check (12 December 2026, `notes/fig13/visuals-check/state.md`): Figure 10.2 now plays the repaint on colour scale v2,
+  `/r2/data/fig13/fractal-time/runs/sweeps-films-canti48-v2/canti48-kick-smooth-v2.mp4` (43 s, 1920 × 1270, 83 MB; index
+  `notes/fig13/runs/r2/sweeps-films-canti48-v2.json`; old film and contact sheet kept), made by `tools/fig13/curveb_v2/film.py`
+  (`sweep_film.py` with `curveb_v2/v2.py` colours, R² = 4·E_top asserted per frame, two legend lines), poster
+  `images/fig13/films/canti48-v2.webp` (frame at 5 s), contact sheet by `curveb_v2/contact.py`, colour proof by `curveb_v2/proof.py`.
+  `story_inventory.py` lists the swap in SWAPS. Figure 20.3's caption now says what the picture is (the window map as struck, mixed
+  958 s and 2000 s watches; read-back `notes/fig13/visuals-check/fig20-3-readback.json`). The catch station (`fig13/live-catch.html`)
+  and the closed-orbit catalogue (`scripts/fig13-catalogue.js`) show energies counted from hanging still (+19.6 J), as the lecture
+  note does. `paper.css` lets file paths in figure captions wrap on a phone.
 - The earlier article (53 sections, five Parts) is at commit d453a15; chapter 0 explains the "page sec. N" handles of the Data notes.
 - Inventory before and after: `tools/fig13/story_inventory.py` (`--compare`), results in `notes/fig13/story-live/`; browser check
   `tools/fig13/story_check.cjs <url> <width> <dir> [--live]` (KaTeX, raw maths, anchors, old ids, films, stations, film 14, overflow,

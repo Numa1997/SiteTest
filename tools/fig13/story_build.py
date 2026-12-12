@@ -401,7 +401,7 @@ FIGS = {  # chapter paragraphs "**Figure n.m** …" that become the figure itsel
                          '<div class="actions"><button type="button" class="btn" data-play>Open here</button>'
                          '<a class="btn btn--ghost" href="fig13/eye-live.html">Open full screen</a></div>\n<div class="station__frame"></div>\n</div>' % cap),
     '20.3': lambda cap: ('<figure class="pfig" id="fig-20-3">\n<div class="pfig__plate"><img src="%s2026-12-08/eye-in-time/sheared13-v4-1024.png" '
-                         'alt="The middle of the straightened disc map at 3900 s, each point coloured by the time its twins parted" width="1920" '
+                         'alt="The window map as struck, p1 across and p2 up, each strike coloured by the time its twins parted; the eye leans" width="1920" '
                          'height="1080" loading="lazy" style="width:100%%;height:auto;display:block"></div>\n<figcaption><span class="pfig__n">Figure 20.3</span>%s '
                          'PNG in R2 (1 MB), index <code>notes/fig13/runs/r2/eye-in-time-film.json</code>.</figcaption>\n</figure>' % (R2, cap)),
     '20.4': lambda cap: film(R2 + '2026-12-08/eye-in-time/eye-in-time-v4-1024.mp4', '../images/fig13/films/eye-v4.webp', 1080, 1920, 'Figure 20.4', cap, key='fig-20-4'),
@@ -414,23 +414,35 @@ INSERTS = {  # (chapter, part, 'start'|'end') -> figures the chapters discuss bu
         "from pure spin has \\(E = 5.60\\,X^2\\) and passes over the fold, again and again (Example 9.1).", 'fig-9-1')],
     ('10', '10.9', 'end'): [
         lambda: svgfig(ORG('fig-curveb.svg'), 'Figure 10.1',
-            'Share of the 518 400 strikes on each map (960 × 540) whose twins part within 31.9 s, against \\(\\mu = 1/\\lambda\\) on a logarithmic '
+            'Share of the 518 400 strikes on each map (960 × 540, laid out on the spin and fold axes in the window of Figure 10.2) whose twins part within the 31.9 s watch, in per cent, against \\(\\mu = 1/\\lambda\\) on a logarithmic '
             'axis (the axis label writes it \\(s\\)), for the 48 maps of the curve \\(\\mu\\lambda = 1\\) (10.13); the dashed line marks the equal rods. '
             'Drawn by <code>tools/fig13/organiser/curve_b.py</code> from the shares the run recorded for each map (Data note 3).', 'fig-10-1'),
-        lambda: film(R2 + 'runs/sweeps-films-canti48/canti48-kick-smooth.mp4', '../images/fig13/films/canti48.webp', 1920, 1270, 'Figure 10.2',
-            'Film of the curve \\(\\mu\\lambda = 1\\), 43 s: the lower rod goes from 4 m and 0.25 kg to 0.25 m and 4 kg and back, each shape beside '
-            'its map of strikes on the spin and fold axes, watch 31.9 s. Only the 48 stored maps are computed; between two of them the picture '
-            'cross-fades, so an in-between frame is a blend of its neighbours, not a new map. Its colours are those of the shape station, '
-            'an earlier scale than the one of <a href="#s-15-5">§15.5</a>. All 48 maps at a glance: '
-            '<a href="%sruns/sweeps-films-canti48/contact.png">the contact sheet</a>. Index <code>notes/fig13/runs/r2/sweeps-films-canti48.json</code>.' % R2,
+        lambda: film(R2 + 'runs/sweeps-films-canti48-v2/canti48-kick-smooth-v2.mp4', '../images/fig13/films/canti48-v2.webp', 1920, 1270, 'Figure 10.2',
+            'Film of the curve \\(\\mu\\lambda = 1\\), 43 s, no sound. <b>What you will see:</b> the lower rod goes from 4 m and 0.25 kg to '
+            '0.25 m and 4 kg and back (the inset at top left draws the two rods; the slider along the bottom marks \\(\\mu = m_2/m_1 = l_1/l_2\\) '
+            'from 1/4 to 4), and beside it that shape\'s map of strikes. Each pixel is one strike: across, the spin \\(X\\); up, the fold \\(Y\\) '
+            '(<a href="#s-10-5">§10.5</a>, in \\(\\sqrt{\\mathrm{J}}\\), for \\(m_1 = 1\\) kg, \\(l_1 = 1\\) m); the frame reaches \\(Y = \\pm R\\) and \\(X = \\pm\\tfrac{16}{9}R\\), with '
+            '\\(R^2\\) four times the top energy of <a href="#s-10-9">§10.9</a>, from 24.5 J to 98 J along the curve, so the window grows and shrinks with the shape. '
+            'Colour: the parting time on the scale of <a href="#s-15-5">§15.5</a>, yellow soonest (0.3 s), dark red latest, black not parted '
+            'within the 31.9 s watch. Only the 48 stored maps are computed; between two of them the picture cross-fades, and the caption line '
+            'in the film says "cross-fade of computed shapes", so such a frame is a blend, not a new map. Painted on 12 December 2026 from '
+            'the stored parting times; the first version of this film ran its colours the other way round, dark red soonest (proof: <code>scale-proof.json</code> beside '
+            'the film in R2). All 48 maps at a glance: '
+            '<a href="%sruns/sweeps-films-canti48-v2/contact-v2.png">the contact sheet</a>. Index <code>notes/fig13/runs/r2/sweeps-films-canti48-v2.json</code>.' % R2,
             wide=True, key='fig-10-2')],
     ('15', '15.3', 'end'): [lambda: svgfig(ORG('fig-watch.svg'), 'Figure 15.1',
         'Share \\(\\Sigma(t)\\) of the window map\'s 8 294 400 strikes whose twins have parted by the time \\(t\\), against \\(t\\) on a '
-        'logarithmic axis, at the four watches 3 s, 10 s, 95.8 s and 958 s. The curve has nearly stopped rising after 10 s. (Caption: Data note 15.3.)', 'fig-15-1')],
+        'logarithmic axis (in seconds), at the four watches 3 s, 10 s, 95.8 s and 958 s; the four measured points (4.68 %, 31.04 %, 41.10 %, 42.13 %) '
+        'are joined by straight lines, which are not measurements. The window map covers \\(|p_1| \\le 14.4\\) and \\(|p_2| \\le 8.1\\) kg·m²/s. '
+        'Most of the parting happens between 3 s and 10 s; from 10 s to 95.8 s another 10 points part, and from 95.8 s to 958 s only one more. '
+        '(Numbers: §15.3 and its Data note 15.1.)', 'fig-15-1')],
     ('17', '17.7', 'end'): [lambda: film(R2 + '2026-12-08/films-ruler/09-a-ruler-for-the-pendulum.mp4', '../images/fig13/films/13.webp', 1080, 1920,
         'Film 13', '<i>A ruler for the pendulum</i>, 9:03, 40 scenes: the machine and its energies with the numbers computed on screen, the '
         'breathing ellipse, the fixed dome, the strobe islands, the Jacobi metric derived step by step and tested, the curvature and the beat; '
-        'it tells §17.2 to §17.5 as one story. Its on-screen letters are those of the earlier page: its \\(J\\), \\(K\\), \\(\\mu\\) and \\(R\\) are this '
+        'it tells §17.2 to §17.5 as one story. Its 3-D scenes, the dome (from scene 15, "Add the height", near 3:00), say on screen that '
+        'the height is \\(Z = \\sqrt{V}\\), the square root of the height energy, raised upward, so \\(\\tilde X^2 + \\tilde Y^2 + Z^2 = E\\) '
+        '(17.4); its unit is \\(\\sqrt{\\mathrm J}\\), which the film shows only through the sums in joules. Colour there names the two motions, '
+        'blue and pink, and does not code the height; the green dashed ring is the highest pose, \\(Z = \\sqrt{39.2}\\). Its on-screen letters are those of the earlier page: its \\(J\\), \\(K\\), \\(\\mu\\) and \\(R\\) are this '
         'chapter\'s \\(\\xi\\), \\(\\kappa\\), \\(\\vartheta\\) and \\(\\mathrm{Rot}_0\\). Index <code>notes/fig13/runs/r2/films-ruler.json</code>.', key='film-13')],
     ('B', 'B.4', 'end'): [lambda: svgfig(STORY('fig-catch-phases.svg'), 'Figure B.1',
         'The phases of the catch program, <code>Run.prototype.ctrl</code> in <code>public/simulations/fig13/pendulum.js</code> (and '

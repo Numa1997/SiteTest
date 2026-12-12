@@ -28,15 +28,15 @@ W, H, L, R, T, Bm = 720, 400, 78, 24, 22, 58
 X0, X1, Y0, Y1 = math.log10(400), math.log10(30000), math.log10(0.1), math.log10(8)
 px = lambda e: L + (math.log10(e) - X0) / (X1 - X0) * (W - L - R)
 py = lambda v: T + (Y1 - math.log10(v)) / (Y1 - Y0) * (H - T - Bm)
-o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Width of the chaotic trunks against kick energy">',
+o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Width of the chaotic trunks against strike energy">',
      f'<defs><clipPath id="clipW"><rect x="{L}" y="{T}" width="{W - L - R}" height="{H - T - Bm}"/></clipPath></defs>',
      f'<rect x="{L}" y="{T}" width="{W - L - R}" height="{H - T - Bm}" fill="none" stroke="#d9d0c2"/>']
 for e in (500, 1000, 2000, 5000, 10000, 20000):
     o.append(f'<line x1="{px(e):.1f}" y1="{H - Bm}" x2="{px(e):.1f}" y2="{H - Bm + 5}" stroke="#6f655f"/><text class="tick" x="{px(e):.1f}" y="{H - Bm + 19}" text-anchor="middle">{e}</text>')
 for v in (0.1, 0.2, 0.5, 1, 2, 5):
     o.append(f'<line x1="{L - 5}" y1="{py(v):.1f}" x2="{L}" y2="{py(v):.1f}" stroke="#6f655f"/><text class="tick" x="{L - 8}" y="{py(v) + 4:.1f}" text-anchor="end">{v:g}°</text>')
-o.append(f'<text x="{(L + W - R) / 2}" y="{H - 14}" text-anchor="middle">kick energy E, in joules (logarithmic)</text>')
-o.append(f'<text x="18" y="{(T + H - Bm) / 2}" text-anchor="middle" transform="rotate(-90 18 {(T + H - Bm) / 2})">chaotic width, degrees of φ</text>')
+o.append(f'<text x="{(L + W - R) / 2}" y="{H - 14}" text-anchor="middle">strike energy E, in joules (logarithmic)</text>')
+o.append(f'<text x="18" y="{(T + H - Bm) / 2}" text-anchor="middle" transform="rotate(-90 18 {(T + H - Bm) / 2})">width of the chaotic layer χ_w, degrees of χ</text>')
 g = '<g clip-path="url(#clipW)">'
 e0, e1 = 420, 28000
 g += f'<line x1="{px(e0):.1f}" y1="{py(math.exp(a) * e0 ** b):.1f}" x2="{px(e1):.1f}" y2="{py(math.exp(a) * e1 ** b):.1f}" stroke="#7a1f2b" stroke-width="2"/>'

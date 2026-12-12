@@ -6,18 +6,18 @@
                                     </g>
                                     <g text-anchor="middle">
                                         <text x="70" y="70" class="acc">1 chaos</text><text x="70" y="92" class="lbl">motor off</text>
-                                        <text x="230" y="70" class="acc">2 pump, steer</text><text x="230" y="92" class="lbl">law (59)</text>
-                                        <text x="390" y="70" class="acc">3 wait</text><text x="390" y="92" class="lbl">motor off, d(s)</text>
-                                        <text x="550" y="70" class="acc">4 catch, hold</text><text x="550" y="92" class="lbl">τ = −K δs, (65)</text>
+                                        <text x="230" y="70" class="acc">2 pump, steer</text><text x="230" y="92" class="lbl">law (14.3)</text>
+                                        <text x="390" y="70" class="acc">3 wait</text><text x="390" y="92" class="lbl">motor off, d<tspan baseline-shift="sub" font-size="75%">B</tspan>(z)</text>
+                                        <text x="550" y="70" class="acc">4 catch, hold</text><text x="550" y="92" class="lbl">τ = −Γ δz, (14.9)</text>
                                         <text x="700" y="70" class="acc">5 let go</text><text x="700" y="92" class="lbl">motor off</text>
-                                        <text x="390" y="195" class="acc">miss: drain to 60 J</text><text x="390" y="214" class="lbl">chaos scrambles, try again</text>
+                                        <text x="390" y="195" class="acc">miss: drain to 79.6 J</text><text x="390" y="214" class="lbl">chaos scrambles, try again</text>
                                     </g>
                                     <g stroke="#7a1f2b" stroke-width="1.4" fill="none" marker-end="url(#ar)">
                                         <path d="M130 75 H163"/><path d="M295 75 H328"/><path d="M450 75 H483"/><path d="M615 75 H648"/>
                                         <path d="M390 110 V168"/><path d="M550 110 Q550 198 492 198"/><path d="M290 198 Q230 198 230 112"/>
                                     </g>
                                     <g class="tick" text-anchor="middle">
-                                        <text x="147" y="32">your press</text><text x="312" y="32">E, P settled</text><text x="467" y="32">d &lt; 0.6</text><text x="632" y="32">held, d &lt; 0.005</text>
-                                        <text x="405" y="140" text-anchor="start">12 s, nothing near</text><text x="575" y="160" text-anchor="start">slip: d &gt; 1</text><text x="200" y="150" text-anchor="end">not settled in 12 s</text>
+                                        <text x="147" y="32">your press</text><text x="312" y="32">E, L settled</text><text x="467" y="32">d<tspan baseline-shift="sub" font-size="75%">B</tspan> &lt; 0.6</text><text x="632" y="32">held, d<tspan baseline-shift="sub" font-size="75%">B</tspan> &lt; 0.005</text>
+                                        <text x="405" y="140" text-anchor="start">12 s, nothing near</text><text x="575" y="160" text-anchor="start">slip: d<tspan baseline-shift="sub" font-size="75%">B</tspan> &gt; 1</text><text x="200" y="150" text-anchor="end">not settled in 12 s</text>
                                     </g>
                                 </svg>

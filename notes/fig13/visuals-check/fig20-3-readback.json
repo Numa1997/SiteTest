@@ -1,0 +1,11 @@
+{
+ "figure": "20.3",
+ "png": "sheared13-v4-1024.png",
+ "array": "derived/full/eye_t_full.npy (2160x3840 float32, -1 never; sha256 94277f4f...)",
+ "compare": "every 2nd pixel painted on v2",
+ "mean_abs": 6.77,
+ "within16": 0.8487,
+ "black_agree": 0.9761,
+ "bad_share_middle_half": 0.21379050925925927,
+ "flipped_rows_mean_abs": 82.04
+}

@@ -152,9 +152,7 @@ picture is a **blend**: every pixel the weighted mean of the four stored colours
 is not a map, and a caption says so. When the finger lifts, the bars glide (0.26 s) to the nearest computed shape and the
 picture becomes that stored map, pixel for pixel.
 
-**Out of date beside it.** The page's text next to the station says "192 shapes were computed" and that between the lines the
-stored map "can be off by a factor of about 1.7". That described an earlier station (Fact: page, "Move the mass and the length
-freely"); it should be rewritten from the station's own text above.
+**The text beside it** was rewritten on 12 December 2026 from the station's own text above (477 shapes, the 17 × 17 grid and the four lines; a blend while moving, the stored map at rest). The earlier text gave 192 shapes and a gap of "a factor of about 1.7"; both described an earlier station.
 
 **The two fixed figures of page sec. 9** are listed in B.6 (rows 15 and 16).
 
@@ -170,7 +168,7 @@ freely"); it should be rewritten from the station's own text above.
   given (chapter 14). The four rotor magnets turn with $\theta_1$. The arc beside the motor is $\tau$, its length
   $|\tau|/(60\ \mathrm{N\,m})$ of a full arc.
 - **The faint butterfly** is the target $\mathbf z_B(t)$; it fades once the pendulum is held.
-- **Energy** is the bar of $H$; its mark is the butterfly's energy $E_B = 410.38$ J. (The station and the page write 390.78 J: that is the same energy with the height energy counted from the pin, $V = -19.6$ J hanging, as page sec. 38's own problem shows. With $V = 0$ hanging, the zero of this story, $E_B = K = 410.38$ J for the strike (3.557, 12.211) kg·m²/s.) **Distance** is $d_B(\mathbf z)$, shown from the waiting phase on.
+- **Energy** is the bar of $H$; its mark is the butterfly's energy $E_B = 410.38$ J. (Since 12 December 2026 the station shows energies counted from hanging still, as this story does: 410.4 J. Before, it wrote 390.78 J: that is the same energy with the height energy counted from the pin, $V = -19.6$ J hanging, as page sec. 38's own problem shows. With $V = 0$ hanging, the zero of this story, $E_B = K = 410.38$ J for the strike (3.557, 12.211) kg·m²/s.) **Distance** is $d_B(\mathbf z)$, shown from the waiting phase on.
 - **The clock**: the free pendulum at real speed; the motor at work and the butterfly at half speed (the butterfly's lower rod
   turns nine times a second); a new try after a miss at double speed. The physics does not change with the clock, only what
   one second of film shows.
