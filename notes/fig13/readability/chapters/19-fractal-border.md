@@ -6,9 +6,11 @@ Fixes: audit 1.1 (α → γ; φ → χ); audit 1.6 (run names z3, z4 → "the co
        argument for γ = 1 − D_cut added (19.3); audit 1.9 (the uncertainty exponent now has an open source)
 Provides anchors: 19:uncertainty (19.1), (19.2)
 Notation added: υ, the aim error: the size of a shift of a strike on the map grid, in grid steps (see Open)
-Open: notation.md writes the uncertainty exponent as f ∝ d₀^γ, but d₀ is fixed on the same sheet as the twins' starting
-      gap, 10⁻⁴. The aim error here is a different quantity (a shift of the strike, not of the twin), so this draft uses the
-      free letter υ from notation.md's list. γ itself is as notation.md has it.
+Open: notation.md writes the uncertainty exponent as f ∝ d₀^γ, and parts.md (part 6, "Must add") asks for f(d₀) ∝ d₀^γ
+      "with d₀ the twins' start". But d₀ is the twins' fixed starting gap, 10⁻⁴, the same for every verdict; the exponent of
+      page section 51 is measured by shifting the *strike* on the map grid by 0.1 to 30 grid steps (the page's k). These are
+      different quantities, so writing d₀ would make the claim false. This draft uses the free letter υ from notation.md's
+      list for the shift. γ itself is as notation.md has it. Reported as a fault in the shared ground.
 ```
 
 # 19 Into a border: a fractal that looks straight ★

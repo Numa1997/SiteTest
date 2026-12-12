@@ -31,10 +31,11 @@ with `../notation.md` symbols. Notes only; the live page is not touched. One PR 
 
 ## Progress
 - [x] read README, parts, notation, outline, sample, audit, derivation check; page sections 12, 13, 24, 37, 38, 50, 51, 52, 54, 55
-- [x] ch 18  [x] ch 19  [ ] ch 20  [ ] ch 21  [ ] B  [ ] checks  [ ] PR merged
+- [x] ch 18  [x] ch 19  [x] ch 20  [ ] ch 21  [ ] B  [ ] checks  [ ] PR merged
 
 ## Faults found in shared ground (report, do not edit)
 1. notation.md: chi_w(E) is called a "half-width"; the page's measured width is the full chaotic width at 60 deg plus that at
    120 deg (lyap_summary.json: 600_60 width_deg 2.333 + 600_120 width_deg 2.042 = 4.375 deg). Exponent unaffected.
 2. notation.md: f(d0) reuses d0, which the same sheet fixes as the twins' starting gap 1e-4. The aim error of ch 19 is a shift
    of the strike on the map grid. Work-around: f(upsilon), upsilon added as a new letter (free list).
+   parts.md part 6 'Must add' repeats it: 'f(d0) ∝ d0^gamma with d0 the twins' start'. Same fault, same work-around.

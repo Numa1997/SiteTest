@@ -141,6 +141,9 @@ check('20.extra', abs(3300 / 823471 * 100 - 0.40) < 0.01 and abs(4000 / 823471 *
       f'3300 s more at about 1 per s: 3000-4000 points = {3000 / 823471 * 100:.2f}-{4000 / 823471 * 100:.2f} % of the points')
 check('20.film', abs(1 / 0.2 - 5) < 1e-12 and 1 / 2 == 0.5, 'height 1/t*: 5 per s at 0.2 s, 1 per s at 1 s, 0.5 per s at 2 s')
 
+check('20.pr', 3900 * 1200 == 4680000 and abs(2 * math.sqrt(600) / 1024 - 0.0478) < 1e-4
+      and abs(2 * math.sqrt(300) * 2 * math.sqrt(600) / 1024 - 1.66) < 5e-3,
+      'problems 20.1/20.3: 4 680 000 old steps; cell 0.0478 sqrt(J); 1.66 J per cell at 300 J')
 # ---------------------------------------------------------------- appendix B
 mu, lam = sp.symbols('mu lambda', positive=True)
 U1u, U2u = (1 + 2 * mu) / 2, mu * lam / 2          # in m1 g l1, uniform rods (chapter 10's units)

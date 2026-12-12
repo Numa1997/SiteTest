@@ -27,6 +27,7 @@
 20.rate    ok   rates: 1.07, 1.22, 1.16 partings per second of watch
 20.extra   ok   3300 s more at about 1 per s: 3000-4000 points = 0.36-0.49 % of the points
 20.film    ok   height 1/t*: 5 per s at 0.2 s, 1 per s at 1 s, 0.5 per s at 2 s
+20.pr      ok   problems 20.1/20.3: 4 680 000 old steps; cell 0.0478 sqrt(J); 1.66 J per cell at 300 J
 B.circles  ok   shape station circles: 2U2 = mu lam, 2U1 = 1 + 2mu, 2(U1 + U2) = 1 + 2mu + mu lam (in m1 g l1)
 B.pen      ok   catch station pen: x = l(sin th1 + sin th2), h = -l(cos th1 + cos th2) = -y: the convention y down, h = -y
 B.plate    ok   live cells: step 1/4500 s, tip recorded every fifth step = 900 points per second
