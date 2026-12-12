@@ -144,6 +144,14 @@ check('20.film', abs(1 / 0.2 - 5) < 1e-12 and 1 / 2 == 0.5, 'height 1/t*: 5 per 
 check('20.pr', 3900 * 1200 == 4680000 and abs(2 * math.sqrt(600) / 1024 - 0.0478) < 1e-4
       and abs(2 * math.sqrt(300) * 2 * math.sqrt(600) / 1024 - 1.66) < 5e-3,
       'problems 20.1/20.3: 4 680 000 old steps; cell 0.0478 sqrt(J); 1.66 J per cell at 300 J')
+# ---------------------------------------------------------------- chapter 21
+# exponential parting: d = d0 exp(sigma t), t* = ln(0.1/d0)/sigma; a different threshold or twin shifts t* by ln(ratio)/sigma
+sig = 1.2
+tst = math.log(0.1 / 1e-4) / sig
+check('21.shift', abs(tst - 5.756) < 1e-3 and abs(math.log(2) / sig - 0.578) < 1e-3 and abs(math.log(10) / sig - 1.919) < 1e-3,
+      f'sigma 1.2/s: t* = ln(1000)/1.2 = {tst:.3f} s; threshold doubled: +{math.log(2)/sig:.3f} s; twin 10x smaller: +{math.log(10)/sig:.3f} s')
+# linear (torus) drift: d = d0 + c t; t* = (0.1 - d0)/c doubles when the threshold doubles (roughly)
+check('21.lin', abs((0.2 - 1e-4) / (0.1 - 1e-4) - 2.001) < 1e-3, 'linear drift: doubling the threshold nearly doubles t* (ratio 2.001)')
 # ---------------------------------------------------------------- appendix B
 mu, lam = sp.symbols('mu lambda', positive=True)
 U1u, U2u = (1 + 2 * mu) / 2, mu * lam / 2          # in m1 g l1, uniform rods (chapter 10's units)
