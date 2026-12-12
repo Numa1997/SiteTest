@@ -17,7 +17,8 @@ Open: (1) the text beside the shape station (page, "Move the mass and the length
       The station's own text is the current one (Fact: both texts quoted in B.4); the page text is out of date.
       (2) notation.md gives t_c the unit s; on the page its τ_c is a screen position, τ = k·a with k in pixels per second.
       Here t_c is the time ago at the panel's centre, in s, drawn at k·t_c pixels. (3) The zoom figure (B.6, row 13) uses
-      γ = 0.45 for its factor 1.37; chapter 19 measures 0.47 along χ and 0.40 along E.
+      γ = 0.45 for its factor 1.37; chapter 19 measures 0.47 along χ and 0.40 along E. (4) notation.md's E_B = 390.78 J is
+      on the old energy zero; with V = 0 hanging it is 410.38 J (B.4). Part IV's thread reported the same.
 ```
 
 # Appendix B Equation to screen
@@ -162,7 +163,7 @@ freely"); it should be rewritten from the station's own text above.
   given (chapter 14). The four rotor magnets turn with $\theta_1$. The arc beside the motor is $\tau$, its length
   $|\tau|/(60\ \mathrm{N\,m})$ of a full arc.
 - **The faint butterfly** is the target $\mathbf z_B(t)$; it fades once the pendulum is held.
-- **Energy** is the bar of $H$; its mark is $E_B = 390.78$ J. **Distance** is $d_B(\mathbf z)$, shown from the waiting phase on.
+- **Energy** is the bar of $H$; its mark is the butterfly's energy $E_B = 410.38$ J. (The station, the page and notation.md write 390.78 J: that is the same energy with the height energy counted from the pin, $V = -19.6$ J hanging, as page sec. 38's own problem shows. With $V = 0$ hanging, the zero of this story, $E_B = K = 410.38$ J for the strike (3.557, 12.211) kg·m²/s.) **Distance** is $d_B(\mathbf z)$, shown from the waiting phase on.
 - **The clock**: the free pendulum at real speed; the motor at work and the butterfly at half speed (the butterfly's lower rod
   turns nine times a second); a new try after a miss at double speed. The physics does not change with the clock, only what
   one second of film shows.
@@ -185,7 +186,7 @@ $t_{\text{lap}}/2400 = 1.108$ ms, with the torque held over the step and integra
 | 4 catch, hold | $\tau_n = -\Gamma_n\,\delta\mathbf z_n$ around the nearest point of the butterfly or its mirror | $d_B > 1$ (slip) → miss; held until *Let go* → 5 |
 | 5 let go | motor off | |
 
-A miss drains the energy to 60 J with the same pump law, lets chaos scramble the state, and tries again. The torque is always
+A miss drains the energy to 60 J on the page's zero (79.6 J with $V = 0$ hanging) with the same pump law, lets chaos scramble the state, and tries again. The torque is always
 clipped to ±60 N·m. The film's clock asks for the state at its own time and the run integrates just ahead of it (0.15 s),
 so the motion is computed as one watches, never recorded.
 

@@ -35,6 +35,7 @@ B.ctrl     ok   control step t_lap/2400 = 1.1081 ms; four RK4 sub-steps of 0.277
 B.watch    ok   100 sqrt(l/g) = 31.944 s; 20.87 sqrt(l/g) = 6.667 s
 B.zoom     ok   zoom factor 2^0.45 = 1.3660 (page: 1.37)
 B.grid     ok   17 x 17 shapes in steps of 2^(1/4) = 1.189 span a factor 16 (1/4 to 4) in each ratio
+B.EB       ok   butterfly K = 410.39 J = E with V = 0 hanging; 390.78 J is the same with V = -19.6 J hanging
 B.circles  ok   shape station circles: 2U2 = mu lam, 2U1 = 1 + 2mu, 2(U1 + U2) = 1 + 2mu + mu lam (in m1 g l1)
 B.pen      ok   catch station pen: x = l(sin th1 + sin th2), h = -l(cos th1 + cos th2) = -y: the convention y down, h = -y
 B.plate    ok   live cells: step 1/4500 s, tip recorded every fifth step = 900 points per second

@@ -168,6 +168,8 @@ check('B.watch', abs(100 * math.sqrt(1 / 9.8) - 31.94) < 5e-3 and abs(20.87 * ma
 check('B.zoom', abs(2 ** 0.45 - 1.366) < 1e-3, f'zoom factor 2^0.45 = {2**0.45:.4f} (page: 1.37)')
 check('B.grid', abs(2 ** 0.25 - 1.189) < 1e-3 and 17 * 17 == 289 and 2 ** (16 / 4) == 16,
       '17 x 17 shapes in steps of 2^(1/4) = 1.189 span a factor 16 (1/4 to 4) in each ratio')
+check('B.EB', abs(6/7*3.557**2 - 18/7*3.557*12.211 + 24/7*12.211**2 - 410.385) < 1e-2 and abs(410.385 - 19.6 - 390.785) < 1e-9,
+      'butterfly K = 410.39 J = E with V = 0 hanging; 390.78 J is the same with V = -19.6 J hanging')
 check('B.circles', sp.simplify(2 * U2u - mu * lam) == 0 and sp.simplify(2 * U1u - (1 + 2 * mu)) == 0 and
       sp.simplify(2 * (U1u + U2u) - (1 + 2 * mu + mu * lam)) == 0,
       'shape station circles: 2U2 = mu lam, 2U1 = 1 + 2mu, 2(U1 + U2) = 1 + 2mu + mu lam (in m1 g l1)')
