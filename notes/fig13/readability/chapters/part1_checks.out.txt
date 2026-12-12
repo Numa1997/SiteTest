@@ -21,6 +21,9 @@ ok   2.pb1      butterfly K = 410.385 J, / 39.2 = 10.469
 ok   2.pb2      pupil edge on axes 3.381, 1.691
 ok   2.pb3      p = (1, 0): speeds 12/7, -18/7; tip -0.857 m/s
 ok   2.pb4      upper rod still: K = B theta2dot^2 / 2 = p2^2/(2B)
+ok   2.pb5      K_min(p1) = p1^2/(2A); sqrt(2AK) = 5.11 at 9.8 J
+ok   2.two      K(3, 2) = 6 J = (3/2) 2^2
+ok   2.top      top of 9.8 J ellipse |p2| = 2.56
 ok   2.cells    p1 centres [3.56, 10.68, 17.8, 24.92, 32.04], p2 centres [2.0, 6.0, 10.0, 14.0, 18.0]
 ok   3.modes    det(U - w^2 M0) quadratic in w^2
 ok   3.lin      Jacobian of (1.15) at the hanging rest: p_dot = -diag(U1, U2) theta, no p terms

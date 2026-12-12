@@ -100,6 +100,12 @@ s10 = (M0.inv().subs(num))*sp.Matrix([1, 0])
 check('2.pb3', s10[0] == sp.Rational(12, 7) and s10[1] == -sp.Rational(18, 7) and abs(float(s10[0] + s10[1]) + 0.857) < 1e-3, 'p = (1, 0): speeds 12/7, -18/7; tip -0.857 m/s')
 # problem: general Kmin cheapest strike is the snap of the shin: K = (1/2) B theta2dot^2
 check('2.pb4', z((B*(p2/B)**2/2) - Kmin), 'upper rod still: K = B theta2dot^2 / 2 = p2^2/(2B)')
+# problem 4: cheapest strike at fixed p1 leaves the lower rod unturned, K = p1^2/(2A); top of K = 9.8 ellipse in p1
+p2s = sp.solve(sp.diff(K, p2), p2)[0]
+Kmin1 = sp.simplify(K.subs(p2, p2s))
+check('2.pb5', z(Kmin1 - p1**2/(2*A)) and abs(float(sp.sqrt(2*sp.Rational(4, 3)*sp.Rational(98, 10))) - 5.11) < 0.005, 'K_min(p1) = p1^2/(2A); sqrt(2AK) = 5.11 at 9.8 J')
+check('2.two', Kn.subs({p1: 3, p2: 2}) == 6, 'K(3, 2) = 6 J = (3/2) 2^2')
+check('2.top', abs(float(sp.sqrt(2*sp.Rational(1, 3)*sp.Rational(98, 10))) - 2.556) < 1e-3, 'top of 9.8 J ellipse |p2| = 2.56')
 # sheet centres
 cent1 = [sp.Rational(712, 10)*(k + sp.Rational(1, 2))/10 - sp.Rational(356, 10) for k in range(10)]
 cent2 = [40*(sp.Rational(k, 10) + sp.Rational(1, 20)) - 20 for k in range(10)]

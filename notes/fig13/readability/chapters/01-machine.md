@@ -353,8 +353,8 @@ forwards, would have arrived at the hanging pose with exactly the momenta $\math
 > ★ **A motor at the pin** (used from chapter 14 on). A motor between the fixed support and the upper rod applies a torque
 > $\tau$ (in N·m). Its work in a small change of the angles is $\tau\,\delta\theta_1$, so its generalised force is $Q_1 = \tau$,
 > $Q_2 = 0$, and of (1.15) only one equation changes: $\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1 + \tau$.
-> Then $\dot H = \tau\dot\theta_1$ (the motor's power) and $\dot L = \tau - U_1\sin\theta_1 - U_2\sin\theta_2$. With $\tau$ switched
-> off, everything in this chapter holds as written.
+> What the motor does to the energy and to $L$ is worked out where it is used, {14:power} and {14:Lmotor}. With $\tau$
+> switched off, everything in this chapter holds as written.
 
 > **Key result.** Two rods, two angles: $T$ (1.5) with the three inertias $A$, $B$ and the tie $C$; $V$ (1.7) with $U_1$,
 > $U_2$, zero when both rods hang; Hamilton's equations (1.15), four first-order equations for the state
