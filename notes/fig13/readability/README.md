@@ -34,3 +34,10 @@ The outline fixes the order from first principles: machine → strike and sheet 
 the Lyapunov exponent → the eye → its lean → spin and fold → gravity off and the 60° lines → other rods → what the tip
 draws → closed orbits → the butterfly → catching it → the parting-time map → the strikes among all motions → why calm stays
 calm → the four trunks → the fractal border → the hour-long watch → limits; apparatus in two appendices.
+
+## Shared ground for the rewrite (12 December 2026)
+
+- [`notation.md`](notation.md): one symbol for each quantity and one meaning for each symbol, with units, first chapter
+  and what it replaces; the shared vocabulary ("the eye", window map, disc map, nearest-neighbour test, …).
+- [`parts.md`](parts.md): the story cut into six parts for parallel writers, with file names, fixes, sources, anchors to
+  cite across parts, and the style sheet.
