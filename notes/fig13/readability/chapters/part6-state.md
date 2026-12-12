@@ -31,7 +31,7 @@ with `../notation.md` symbols. Notes only; the live page is not touched. One PR 
 
 ## Progress
 - [x] read README, parts, notation, outline, sample, audit, derivation check; page sections 12, 13, 24, 37, 38, 50, 51, 52, 54, 55
-- [x] ch 18  [x] ch 19  [x] ch 20  [x] ch 21  [ ] B  [ ] checks  [ ] PR merged
+- [x] ch 18  [x] ch 19  [x] ch 20  [x] ch 21  [x] B  [x] checks  [ ] PR merged
 
 ## Faults found in shared ground (report, do not edit)
 1. notation.md: chi_w(E) is called a "half-width"; the page's measured width is the full chaotic width at 60 deg plus that at

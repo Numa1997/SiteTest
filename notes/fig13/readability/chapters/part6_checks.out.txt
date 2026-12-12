@@ -30,6 +30,11 @@
 20.pr      ok   problems 20.1/20.3: 4 680 000 old steps; cell 0.0478 sqrt(J); 1.66 J per cell at 300 J
 21.shift   ok   sigma 1.2/s: t* = ln(1000)/1.2 = 5.756 s; threshold doubled: +0.578 s; twin 10x smaller: +1.919 s
 21.lin     ok   linear drift: doubling the threshold nearly doubles t* (ratio 2.001)
+B.mirror   ok   H(-theta, -p) = H(theta, p); with dtheta/dt = dH/dp odd, the mirror of a motion is a motion
+B.ctrl     ok   control step t_lap/2400 = 1.1081 ms; four RK4 sub-steps of 0.2770 ms
+B.watch    ok   100 sqrt(l/g) = 31.944 s; 20.87 sqrt(l/g) = 6.667 s
+B.zoom     ok   zoom factor 2^0.45 = 1.3660 (page: 1.37)
+B.grid     ok   17 x 17 shapes in steps of 2^(1/4) = 1.189 span a factor 16 (1/4 to 4) in each ratio
 B.circles  ok   shape station circles: 2U2 = mu lam, 2U1 = 1 + 2mu, 2(U1 + U2) = 1 + 2mu + mu lam (in m1 g l1)
 B.pen      ok   catch station pen: x = l(sin th1 + sin th2), h = -l(cos th1 + cos th2) = -y: the convention y down, h = -y
 B.plate    ok   live cells: step 1/4500 s, tip recorded every fifth step = 900 points per second

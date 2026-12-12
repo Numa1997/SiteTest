@@ -155,6 +155,19 @@ check('21.lin', abs((0.2 - 1e-4) / (0.1 - 1e-4) - 2.001) < 1e-3, 'linear drift: 
 # ---------------------------------------------------------------- appendix B
 mu, lam = sp.symbols('mu lambda', positive=True)
 U1u, U2u = (1 + 2 * mu) / 2, mu * lam / 2          # in m1 g l1, uniform rods (chapter 10's units)
+# mirror: H(theta, p) = H(-theta, -p) for the equal-rod energy, so -z(t) is a motion whenever z(t) is
+t1, t2, q1, q2 = sp.symbols('t1 t2 q1 q2', real=True)
+Hm = (sp.Rational(1, 3) * q1**2 - q1 * q2 * sp.cos(t2 - t1) + sp.Rational(4, 3) * q2**2) / (2 * (sp.Rational(4, 9) - sp.Rational(1, 4) * sp.cos(t2 - t1)**2)) \
+     + sp.Rational(147, 10) * (1 - sp.cos(t1)) + sp.Rational(49, 10) * (1 - sp.cos(t2))
+check('B.mirror', sp.simplify(Hm.subs({t1: -t1, t2: -t2, q1: -q1, q2: -q2}, simultaneous=True) - Hm) == 0,
+      'H(-theta, -p) = H(theta, p); with dtheta/dt = dH/dp odd, the mirror of a motion is a motion')
+check('B.ctrl', abs(2.659405 / 2400 * 1000 - 1.108) < 5e-4 and abs(2.659405 / 2400 / 4 * 1000 - 0.277) < 5e-4,
+      f'control step t_lap/2400 = {2.659405/2400*1000:.4f} ms; four RK4 sub-steps of {2.659405/9600*1000:.4f} ms')
+check('B.watch', abs(100 * math.sqrt(1 / 9.8) - 31.94) < 5e-3 and abs(20.87 * math.sqrt(1 / 9.8) - 6.667) < 5e-3,
+      f'100 sqrt(l/g) = {100*math.sqrt(1/9.8):.3f} s; 20.87 sqrt(l/g) = {20.87*math.sqrt(1/9.8):.3f} s')
+check('B.zoom', abs(2 ** 0.45 - 1.366) < 1e-3, f'zoom factor 2^0.45 = {2**0.45:.4f} (page: 1.37)')
+check('B.grid', abs(2 ** 0.25 - 1.189) < 1e-3 and 17 * 17 == 289 and 2 ** (16 / 4) == 16,
+      '17 x 17 shapes in steps of 2^(1/4) = 1.189 span a factor 16 (1/4 to 4) in each ratio')
 check('B.circles', sp.simplify(2 * U2u - mu * lam) == 0 and sp.simplify(2 * U1u - (1 + 2 * mu)) == 0 and
       sp.simplify(2 * (U1u + U2u) - (1 + 2 * mu + mu * lam)) == 0,
       'shape station circles: 2U2 = mu lam, 2U1 = 1 + 2mu, 2(U1 + U2) = 1 + 2mu + mu lam (in m1 g l1)')
