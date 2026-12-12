@@ -35,8 +35,8 @@ Behind the lamps lies a second picture, made with many more pendulums and a diff
 but "would its twin, tapped almost alike, draw the same". That picture glows in the shape of an eye.
 
 The picture of spirographs across a sheet of strikes, and the twin-distance map behind it, are the idea of **2swap**, the
-author of the video "Double Pendulums are Chaoticn't" (2025), 7:08 to 7:20, rendered with his open-source
-program swaptube (Fact: page sec. 14). The derivations and the measurements in this story are our own.
+author of the video "Double Pendulums are Chaoticn't" (2025), 7:08 to 7:20, made with the open-source
+renderer swaptube (Fact: page sec. 14). The derivations and the measurements in this story are our own.
 
 ## 0.2 The one question
 
