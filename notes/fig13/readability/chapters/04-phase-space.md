@@ -9,8 +9,8 @@ Fixes: sec. 12 ("Poincaré section" defined inside a list of controls → the st
        has no second global kept quantity; a loop is a KAM torus, §4.8
 Provides anchors: 4:floor (4.2); 4:liouville (4.3); 4:strobe (4.5)–(4.7); 4:return-map (4.8); 4:pairs (4.9);
        4:tori (4.10); 4:twist (4.11); 4:kam (4.12)
-Notation added: f (the flow's velocity field, local to this chapter); γ (a closed loop of states, local); Ω'(J) written
-       ∂Ω/∂J. No new letters elsewhere.
+Notation added: 𝐟 (the flow's velocity field, local to this chapter; ∇·𝐟 its divergence); p_ς, the momentum of a mode
+       coordinate of chapter 3. Φ, 𝒫, D𝒫, ψ, Ω, J, Λ are notation.md's.
 Open: the anchors 4:strobe and 4:return-map are attached to (4.5) and (4.8); a citing part that wants "the two roots"
        should cite (4.6) by number or 4:strobe.
 ```
@@ -68,12 +68,12 @@ fall into. This is the difference between the frictionless pendulum and any real
 theorem states that the area of phase space is invariant under any Hamiltonian evolution", in the words of §4.6.1;
 Meiss, Scholarpedia, "Hamiltonian systems", Liouville's theorem section.)
 
-★ **More than volume.** The flow keeps a finer thing than volume. Take a closed loop $\gamma$ of states and carry every point
-along with the flow for the same time. The integral $\oint_\gamma\mathbf p\cdot d\boldsymbol\theta$ does not change:
+★ **More than volume.** The flow keeps a finer thing than volume. Take a closed loop of states and carry every point
+along with the flow for the same time. The integral $\oint\mathbf p\cdot d\boldsymbol\theta$ does not change:
 
-$$ \frac{d}{dt}\oint_\gamma\mathbf p\cdot d\boldsymbol\theta = \oint_\gamma\big(\dot{\mathbf p}\cdot d\boldsymbol\theta + \mathbf p\cdot d\dot{\boldsymbol\theta}\big)
-= \oint_\gamma\big(\dot{\mathbf p}\cdot d\boldsymbol\theta - \dot{\boldsymbol\theta}\cdot d\mathbf p\big)
-= -\oint_\gamma\Big(\frac{\partial H}{\partial\boldsymbol\theta}\cdot d\boldsymbol\theta + \frac{\partial H}{\partial\mathbf p}\cdot d\mathbf p\Big) = -\oint_\gamma dH = 0 . \tag{4.4} $$
+$$ \frac{d}{dt}\oint\mathbf p\cdot d\boldsymbol\theta = \oint\big(\dot{\mathbf p}\cdot d\boldsymbol\theta + \mathbf p\cdot d\dot{\boldsymbol\theta}\big)
+= \oint\big(\dot{\mathbf p}\cdot d\boldsymbol\theta - \dot{\boldsymbol\theta}\cdot d\mathbf p\big)
+= -\oint\Big(\frac{\partial H}{\partial\boldsymbol\theta}\cdot d\boldsymbol\theta + \frac{\partial H}{\partial\mathbf p}\cdot d\mathbf p\Big) = -\oint dH = 0 . \tag{4.4} $$
 
 The second step moves the derivative off $d\dot{\boldsymbol\theta}$ by parts, which leaves no boundary term on a closed loop; the third
 uses (4.1). $\oint\mathbf p\cdot d\boldsymbol\theta$ is a sum of areas, one in each plane $(\theta_i, p_i)$ of a coordinate and its momentum (by Green's
@@ -101,24 +101,24 @@ $$
 
 (The page's (73) is this equation with the old zero of $V$; with $V = 0$ hanging, its $-U_1 - U_2\cos\theta_2$ becomes $U_2(1 - \cos\theta_2)$.)
 
-**Its two roots.** Write $W = E - U_2(1 - \cos\theta_2)$, the energy left over for motion at this pose. Multiply (4.5) by
+**Its two roots.** Write $T = E - U_2(1 - \cos\theta_2)$: the energy left over for motion at this pose, which is the kinetic energy at the flash. Multiply (4.5) by
 $2\det M$ and order by powers of $p_1$:
 
-$$ B\,p_1^2 - 2C\cos\theta_2\,p_2\;p_1 + \big(A\,p_2^2 - 2\det M\,W\big) = 0 .$$
+$$ B\,p_1^2 - 2C\cos\theta_2\,p_2\;p_1 + \big(A\,p_2^2 - 2\det M\,T\big) = 0 .$$
 
-The quadratic formula gives $p_1 = \big[C\cos\theta_2\,p_2 \pm \sqrt{C^2\cos^2\theta_2\,p_2^2 - B(Ap_2^2 - 2\det M\,W)}\big]/B$. Under the root,
+The quadratic formula gives $p_1 = \big[C\cos\theta_2\,p_2 \pm \sqrt{C^2\cos^2\theta_2\,p_2^2 - B(Ap_2^2 - 2\det M\,T)}\big]/B$. Under the root,
 $C^2\cos^2\theta_2\,p_2^2 - AB\,p_2^2 = -\det M\,p_2^2$, so
 
-$$ p_1 = \frac{C\cos\theta_2\,p_2 \pm \sqrt{\det M(\theta_2)\,\big(2BW - p_2^2\big)}}{B} . \tag{4.6} $$
+$$ p_1 = \frac{C\cos\theta_2\,p_2 \pm \sqrt{\det M(\theta_2)\,\big(2BT - p_2^2\big)}}{B} . \tag{4.6} $$
 
 Which root is which? By (1.12), $\dot\theta_1 = (B\,p_1 - C\cos\theta_2\,p_2)/\det M$. Put in (4.6): the $C\cos\theta_2\,p_2$ cancels and
 
-$$ \dot\theta_1 = \pm\sqrt{\frac{2BW - p_2^2}{\det M(\theta_2)}} . \tag{4.7} $$
+$$ \dot\theta_1 = \pm\sqrt{\frac{2BT - p_2^2}{\det M(\theta_2)}} . \tag{4.7} $$
 
 The upper sign is the forward pass, the lower the backward pass. So the strobe's rule "$\dot\theta_1 > 0$" picks the $+$ root,
 and the recorded pair $(\theta_2, p_2)$ fixes the whole state.
 
-**The leaf.** At one energy $E$ the recorded points fill the region where the root is real, $p_2^2 \le 2BW$, that is
+**The leaf.** At one energy $E$ the recorded points fill the region where the root is real, $p_2^2 \le 2BT$, that is
 
 $$ p_2^2 \le 2B\big[E - U_2(1 - \cos\theta_2)\big] .$$
 
@@ -144,8 +144,8 @@ Following the flow from one flash to the next defines a map of the leaf to itsel
 $$ \mathcal P:\ (\theta_2,\ p_2)_n \mapsto (\theta_2,\ p_2)_{n+1},\qquad D\mathcal P = \frac{\partial(\theta_2, p_2)_{n+1}}{\partial(\theta_2, p_2)_n},\qquad \det D\mathcal P = 1 . \tag{4.8} % anchor 4:return-map
 $$
 
-**Why the determinant is 1.** Draw a small closed loop $\gamma$ on the leaf. Its points have the same energy and $\theta_1 = 0$. Carry
-each point along its motion to its next flash: the image is a loop $\mathcal P(\gamma)$ on the same leaf, its points reached at
+**Why the determinant is 1.** Draw a small closed loop on the leaf. Its points have the same energy and $\theta_1 = 0$. Carry
+each point along its motion to its next flash: the image is a loop on the same leaf, its points reached at
 different times. By the Poincaré–Cartan invariant (§4.3), $\oint(\mathbf p\cdot d\boldsymbol\theta - H\,dt)$ is the same on both loops. On a
 leaf two terms vanish: $d\theta_1 = 0$, since every point has $\theta_1 = 0$; and $\oint H\,dt = E\oint dt = 0$, since $H = E$ on the whole
 loop and $t$ returns to its start. What remains is $\oint p_2\,d\theta_2$, the area the loop encloses in the plane $(\theta_2, p_2)$. So
@@ -184,7 +184,7 @@ multipliers of a Hamiltonian flow come in pairs. Read by the derivation-check th
 
 **The simplest case.** The small swings of chapter 3 are two separate springs. Each keeps its own energy, so the motion
 keeps two numbers, and its state, four numbers with two kept, moves on a two-dimensional surface. Each spring runs round
-its own ellipse in its own plane, $(q_i, \dot q_i)$, so the surface is "an ellipse times an ellipse": a **torus**, the surface
+its own ellipse in its own plane, $(\varsigma_i, \dot\varsigma_i)$ of chapter 3, so the surface is "an ellipse times an ellipse": a **torus**, the surface
 of a doughnut. The two directions round the doughnut are the two rhythms.
 
 **In general.** When a system of two coordinates keeps two independent quantities (the energy and one more, with a
@@ -196,8 +196,8 @@ Systems"; Meiss, Scholarpedia, "Hamiltonian systems", eq. (11)):
 $$ \dot J_i = 0,\qquad \dot\psi_i = \Omega_i(J_1, J_2),\qquad J_i = \frac{1}{2\pi}\oint_{\text{round the }i\text{-th way}}\mathbf p\cdot d\boldsymbol\theta . \tag{4.10} % anchor 4:tori
 $$
 
-The action is an area divided by $2\pi$. **Check on a spring.** The ellipse $p^2/(2m) + \tfrac12m\omega^2q^2 = E$ has semi-axes
-$\sqrt{2mE}$ and $\sqrt{2E/(m\omega^2)}$, so area $\pi\cdot2E/\omega$ and $J = E/\omega$. Then $E = \omega J$ and $\Omega = \partial E/\partial J = \omega$, the spring's rate,
+The action is an area divided by $2\pi$. **Check on one mode of chapter 3.** With mode coordinate $\varsigma$, inertia $\iota$ and momentum $p_\varsigma = \iota\dot\varsigma$, the ellipse
+$p_\varsigma^2/(2\iota) + \tfrac12\iota\omega^2\varsigma^2 = E$ has semi-axes $\sqrt{2\iota E}$ and $\sqrt{2E/(\iota\omega^2)}$, so area $\pi\cdot2E/\omega$ and $J = E/\omega$. Then $E = \omega J$ and $\Omega = \partial E/\partial J = \omega$, the spring's rate,
 as it must be.
 
 **The torus on the strobe.** A torus in the three-dimensional floor meets the strobe's two-dimensional leaf in a closed
@@ -263,7 +263,7 @@ chapter 16 {16:islands-on-mirror}.
 
 ### Checks
 
-*Units.* In (4.5), $Bp_1^2/\det M$ is $\mathrm{kg\,m^2}\cdot(\mathrm{kg\,m^2/s})^2/(\mathrm{kg^2m^4}) = \mathrm J$. In (4.7), $(2BW - p_2^2)/\det M$ is
+*Units.* In (4.5), $Bp_1^2/\det M$ is $\mathrm{kg\,m^2}\cdot(\mathrm{kg\,m^2/s})^2/(\mathrm{kg^2m^4}) = \mathrm J$. In (4.7), $(2BT - p_2^2)/\det M$ is
 $(\mathrm{kg\,m^2/s})^2/(\mathrm{kg^2m^4}) = \mathrm s^{-2}$, a squared rate. In (4.10), $\oint p\,d\theta$ is $\mathrm{kg\,m^2/s} = \mathrm{J\,s}$, an action.
 
 *Limit.* At $\theta_2 = 0$, (4.7) gives $\dot\theta_1 = \pm\sqrt{(2BE - p_2^2)/(AB - C^2)}$, which vanishes at $E = p_2^2/(2B)$: the cheapest strike
@@ -279,13 +279,14 @@ rad/s. Same size, opposite sign, as (4.7) says.
 ### Problems
 
 1. Show that at $E = 2U_2 = 9.8$ J (equal rods) the leaf just reaches $\theta_2 = \pi$, as a single point $p_2 = 0$. What does the
-   pendulum do there? (Answer: $W = E - 2U_2 = 0$, so $p_2^2 \le 0$. The lower rod stands straight up at rest while the upper rod
+   pendulum do there? (Answer: $T = E - 2U_2 = 0$, so $p_2^2 \le 0$. The lower rod stands straight up at rest while the upper rod
    passes the bottom at rest: the pose $(0, \pi)$ of the reversal's fixed set (1.20), reached with no energy to spare.)
 2. Show that a 2 × 2 matrix with determinant 1 and trace 2.5 sends a small circle to an ellipse whose axes are stretched and
    squeezed by $\Lambda = 2$ and $1/\Lambda = \tfrac12$ along its eigenvectors. Why can a map of the leaf never have trace 2.5 and both
    multipliers below 1?
-3. For one spring, check $J = E/\omega$ by computing $\oint p\,dq$ along $q = c\sin\omega t$, $p = mc\omega\cos\omega t$ over one period.
-   (Answer: $\oint p\,dq = \int_0^{2\pi/\omega}mc^2\omega^2\cos^2\omega t\,dt = \pi mc^2\omega$ and $E = \tfrac12m\omega^2c^2$, so $J = \tfrac12mc^2\omega = E/\omega$.)
+3. For one mode, check $J = E/\omega$ by computing $\oint p_\varsigma\,d\varsigma$ along $\varsigma = \hat\varsigma\sin\omega t$, $p_\varsigma = \iota\hat\varsigma\omega\cos\omega t$ over one
+   period. (Answer: $\oint p_\varsigma\,d\varsigma = \int_0^{2\pi/\omega}\iota\hat\varsigma^2\omega^2\cos^2\omega t\,dt = \pi\iota\hat\varsigma^2\omega$ and $E = \tfrac12\iota\omega^2\hat\varsigma^2$, so
+   $J = \tfrac12\iota\hat\varsigma^2\omega = E/\omega$.)
 4. Why does a backward pass, recorded at $(-\theta_2, -p_2)$, land on the same leaf? (Answer: the mirror (1.19) keeps $H$, so the
    mirror image has the same energy, and it passes forwards.)
 

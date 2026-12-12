@@ -6,9 +6,10 @@ Fixes: page sec. 5 and its key result ("below 9.8 J no strike is chaotic", "chao
        §3.6 states why gentle strikes look regular and where that stops being true, without claiming that the pupil is
        free of chaos (derivation check §0 item 2)
 Provides anchors: 3:modes (3.3), (3.4); 3:t0 (3.5)
-Notation added: ω₁, ω₂ (the two mode rates), a₁, a₂ (mode shapes), r₁, r₂ (their ratios), c₁, c₂ (amplitudes), u₁, u₂
-       (starting mode speeds), q₁, q₂ (mode coordinates). These are local to this chapter. ω is not used elsewhere in Part 1;
-       the assembly step should check that no other part gives ω, a, r, c, u or q a second meaning in a nearby chapter.
+Notation added (all from notation.md's free letters, local to this chapter): ϖ = ω²l/g (squared rate in units of g/l);
+       Υ, Υ₁, Υ₂ (shape ratio, lower rod's swing over upper rod's); 𝛖₁, 𝛖₂ = (1, Υᵢ) (mode shapes, bold upsilon);
+       ςᵢ(t), ς̂ᵢ (mode coordinate and its amplitude); ιᵢ (inertia of a mode). ω₁, ω₂ and t₀ are notation.md's. The page's
+       (88)–(90) use s and x-like letters; none is carried over.
 Open: none
 ```
 
@@ -54,10 +55,13 @@ through the off-diagonal $C$ of $M_0$, the tie. The fast flutter of §3.1 is the
 
 Look for a motion in which both rods swing at one rate $\omega$, with fixed shape:
 
-$$ \boldsymbol\theta(t) = \mathbf a\,\sin(\omega t + \varphi),\qquad \mathbf a = (a_1, a_2) \ne 0 . \tag{3.2} $$
+$$ \boldsymbol\theta(t) = \begin{pmatrix}1\\ \Upsilon\end{pmatrix}\varsigma(t),\qquad \varsigma(t) = \hat\varsigma\,\sin\omega t . \tag{3.2} $$
 
-Then $\ddot{\boldsymbol\theta} = -\omega^2\boldsymbol\theta$, and (3.1) becomes $(U - \omega^2M_0)\,\mathbf a\,\sin(\omega t + \varphi) = 0$ at every time, so
-$(U - \omega^2M_0)\,\mathbf a = 0$. A 2 × 2 matrix sends a nonzero vector to zero only if its determinant vanishes:
+The upper rod swings with amplitude $\hat\varsigma$, the lower one $\Upsilon$ times as far; $\varsigma(t)$ is the **mode coordinate**. (A motion that
+starts at a turning point has $\cos\omega t$ instead; nothing below changes.)
+
+Then $\ddot{\boldsymbol\theta} = -\omega^2\boldsymbol\theta$ and (3.1) becomes $(U - \omega^2M_0)\,(1, \Upsilon)^{\mathsf T}\varsigma(t) = 0$ at every time, so
+$(U - \omega^2M_0)\,(1, \Upsilon)^{\mathsf T} = 0$. A 2 × 2 matrix sends a nonzero vector to zero only if its determinant vanishes:
 
 $$ \det(U - \omega^2M_0) = (U_1 - \omega^2A)(U_2 - \omega^2B) - \omega^4C^2 = 0 ,$$
 
@@ -72,12 +76,12 @@ two rhythms $0 < \omega_1 < \omega_2$. (Tong §2.6 eq. (2.129) is this equation 
 $V\mu = \omega^2T\mu$.)
 
 **Equal rods.** Put in $A = \tfrac43$, $B = \tfrac13$, $C = \tfrac12$ (in $m\,l^2$) and $U_1 = \tfrac32$, $U_2 = \tfrac12$ (in $m g l$), and write
-$x = \omega^2 l/g$. Then $AB - C^2 = \tfrac49 - \tfrac14 = \tfrac{7}{36}$ and $AU_2 + BU_1 = \tfrac23 + \tfrac12 = \tfrac76$, and (3.3) is
-$\tfrac{7}{36}x^2 - \tfrac76x + \tfrac34 = 0$, or, times 36,
+$\varpi = \omega^2 l/g$, the squared rate in units of $g/l$. Then $AB - C^2 = \tfrac49 - \tfrac14 = \tfrac{7}{36}$ and $AU_2 + BU_1 = \tfrac23 + \tfrac12 = \tfrac76$, and (3.3) is
+$\tfrac{7}{36}\varpi^2 - \tfrac76\varpi + \tfrac34 = 0$, or, times 36,
 
-$$ 7x^2 - 42x + 27 = 0,\qquad x = \frac{42 \pm \sqrt{42^2 - 4\cdot7\cdot27}}{14} = \frac{42 \pm \sqrt{1008}}{14} = 3 \mp \frac{6}{\sqrt7} ,$$
+$$ 7\varpi^2 - 42\varpi + 27 = 0,\qquad \varpi = \frac{42 \pm \sqrt{42^2 - 4\cdot7\cdot27}}{14} = \frac{42 \pm \sqrt{1008}}{14} = 3 \pm \frac{6}{\sqrt7} ,$$
 
-because $\sqrt{1008} = 12\sqrt7$. So $x_1 = 0.7322$, $x_2 = 5.2678$, and
+because $\sqrt{1008} = 12\sqrt7$. So $\varpi_1 = 0.7322$, $\varpi_2 = 5.2678$, and
 
 $$ \omega_1 = 0.856\,\sqrt{g/l},\qquad \omega_2 = 2.295\,\sqrt{g/l}\qquad\text{(equal rods)}. \tag{3.4} % anchor 3:modes
 $$
@@ -93,57 +97,57 @@ is 2.68 times faster.
 
 ## 3.4 The two shapes
 
-The first row of $(U - \omega^2M_0)\mathbf a = 0$ reads $(U_1 - \omega^2A)\,a_1 - \omega^2C\,a_2 = 0$, so the shape of each mode is
+The first row of $(U - \omega^2M_0)(1, \Upsilon)^{\mathsf T} = 0$ reads $(U_1 - \omega^2A) - \omega^2C\,\Upsilon = 0$, so the shape of each mode is
 the ratio
 
-$$ r = \frac{a_2}{a_1} = \frac{U_1 - \omega^2A}{\omega^2C}\quad\Big(= \frac3x - \frac83\ \text{for equal rods}\Big). \tag{3.6} $$
+$$ \Upsilon = \frac{U_1 - \omega^2A}{\omega^2C}\quad\Big(= \frac{3}{\varpi} - \frac83\ \text{for equal rods}\Big). \tag{3.6} $$
 
-For the equal rods, $x_1 = 3 - 6/\sqrt7$ gives $r_1 = -\tfrac13 + \tfrac{2\sqrt7}{3} = +1.431$ and $x_2$ gives $r_2 = -\tfrac13 - \tfrac{2\sqrt7}{3} = -2.097$.
+For the equal rods, $\varpi_1 = 3 - 6/\sqrt7$ gives $\Upsilon_1 = -\tfrac13 + \tfrac{2\sqrt7}{3} = +1.431$ and $\varpi_2$ gives $\Upsilon_2 = -\tfrac13 - \tfrac{2\sqrt7}{3} = -2.097$.
 
-- **Slow mode**, $r_1 = +1.43$: both rods lean the same way, the lower one 1.43 times as far. The pendulum sways as one
+- **Slow mode**, $\Upsilon_1 = +1.43$: both rods lean the same way, the lower one 1.43 times as far. The pendulum sways as one
   bent stick.
-- **Fast mode**, $r_2 = -2.10$: the rods lean opposite ways, the lower one twice as far. The elbow goes one way, the tip the
+- **Fast mode**, $\Upsilon_2 = -2.10$: the rods lean opposite ways, the lower one twice as far. The elbow goes one way, the tip the
   other; the upper rod hardly moves compared with the lower.
 
-The two shapes are **orthogonal** in a sense set by the masses. Write the mode equation for both modes,
-$U\mathbf a_1 = \omega_1^2M_0\mathbf a_1$ and $U\mathbf a_2 = \omega_2^2M_0\mathbf a_2$. Multiply the first on the left by $\mathbf a_2^{\mathsf T}$, the second by
-$\mathbf a_1^{\mathsf T}$, and subtract. Because $U$ and $M_0$ are symmetric, $\mathbf a_2^{\mathsf T}U\mathbf a_1 = \mathbf a_1^{\mathsf T}U\mathbf a_2$ and the same for $M_0$, so
+The two shapes are **orthogonal** in a sense set by the masses. Call the two shapes $\boldsymbol\upsilon_1 = (1, \Upsilon_1)$ and $\boldsymbol\upsilon_2 = (1, \Upsilon_2)$. Write the mode equation for both modes,
+$U\boldsymbol\upsilon_1 = \omega_1^2M_0\boldsymbol\upsilon_1$ and $U\boldsymbol\upsilon_2 = \omega_2^2M_0\boldsymbol\upsilon_2$. Multiply the first on the left by $\boldsymbol\upsilon_2^{\mathsf T}$, the second by
+$\boldsymbol\upsilon_1^{\mathsf T}$, and subtract. Because $U$ and $M_0$ are symmetric, $\boldsymbol\upsilon_2^{\mathsf T}U\boldsymbol\upsilon_1 = \boldsymbol\upsilon_1^{\mathsf T}U\boldsymbol\upsilon_2$ and the same for $M_0$, so
 
-$$ 0 = (\omega_1^2 - \omega_2^2)\,\mathbf a_1^{\mathsf T}M_0\,\mathbf a_2\quad\Longrightarrow\quad \mathbf a_1^{\mathsf T}M_0\,\mathbf a_2 = 0,\quad\text{and then}\quad \mathbf a_1^{\mathsf T}U\mathbf a_2 = 0 . \tag{3.7} $$
+$$ 0 = (\omega_1^2 - \omega_2^2)\,\boldsymbol\upsilon_1^{\mathsf T}M_0\,\boldsymbol\upsilon_2\quad\Longrightarrow\quad \boldsymbol\upsilon_1^{\mathsf T}M_0\,\boldsymbol\upsilon_2 = 0,\quad\text{and then}\quad \boldsymbol\upsilon_1^{\mathsf T}U\boldsymbol\upsilon_2 = 0 . \tag{3.7} $$
 
-Check with numbers, $\mathbf a_i = (1, r_i)$: $\tfrac43 + \tfrac12(r_1 + r_2) + \tfrac13r_1r_2 = 1.3333 - 0.3333 - 1.0000 = 0$, since $r_1 + r_2 = -\tfrac23$
-and $r_1r_2 = \tfrac19 - \tfrac{28}{9} = -3$.
+Check with numbers, $\boldsymbol\upsilon_i = (1, \Upsilon_i)$: $\tfrac43 + \tfrac12(\Upsilon_1 + \Upsilon_2) + \tfrac13\Upsilon_1\Upsilon_2 = 1.3333 - 0.3333 - 1.0000 = 0$, since $\Upsilon_1 + \Upsilon_2 = -\tfrac23$
+and $\Upsilon_1\Upsilon_2 = \tfrac19 - \tfrac{28}{9} = -3$.
 
 **Why it matters.** Any small motion is a sum of the two modes,
-$\boldsymbol\theta(t) = q_1(t)\,\mathbf a_1 + q_2(t)\,\mathbf a_2$. Put this into the energy; by (3.7) every cross term $q_1q_2$ drops out:
+$\boldsymbol\theta(t) = \varsigma_1(t)\,\boldsymbol\upsilon_1 + \varsigma_2(t)\,\boldsymbol\upsilon_2$. Put this into the energy; by (3.7) every cross term $\varsigma_1\varsigma_2$ drops out:
 
-$$ E = \sum_{i = 1, 2}\Big(\tfrac12\,m_i\,\dot q_i^2 + \tfrac12\,m_i\,\omega_i^2\,q_i^2\Big),\qquad m_i = \mathbf a_i^{\mathsf T}M_0\,\mathbf a_i,\quad m_i\omega_i^2 = \mathbf a_i^{\mathsf T}U\mathbf a_i . \tag{3.8} $$
+$$ E = \sum_{i = 1, 2}\Big(\tfrac12\,\iota_i\,\dot\varsigma_i^2 + \tfrac12\,\iota_i\,\omega_i^2\,\varsigma_i^2\Big),\qquad \iota_i = \boldsymbol\upsilon_i^{\mathsf T}M_0\,\boldsymbol\upsilon_i,\quad \iota_i\omega_i^2 = \boldsymbol\upsilon_i^{\mathsf T}U\boldsymbol\upsilon_i . \tag{3.8} $$
 
 Two separate springs. Each mode keeps its own energy $E_i$ for ever, because nothing in (3.8) passes energy from one to the
 other. That is the whole content of "two independent swings".
 
 ## 3.5 A strike in modes
 
-A strike starts the pendulum at $\boldsymbol\theta = 0$, so each mode starts at $q_i = 0$ and swings as $q_i = c_i\sin\omega_it$. The
+A strike starts the pendulum at $\boldsymbol\theta = 0$, so each mode starts at $\varsigma_i = 0$ and swings as $\varsigma_i = \hat\varsigma_i\sin\omega_it$. The
 starting speeds come from the strike, $\dot{\boldsymbol\theta}(0) = M_0^{-1}\mathbf p$ by (1.12). Split them along the shapes,
-$\dot{\boldsymbol\theta}(0) = u_1\mathbf a_1 + u_2\mathbf a_2$; then $c_i = u_i/\omega_i$ and $E_i = \tfrac12m_iu_i^2$.
+$\dot{\boldsymbol\theta}(0) = \dot\varsigma_{10}\boldsymbol\upsilon_1 + \dot\varsigma_{20}\boldsymbol\upsilon_2$; then $\hat\varsigma_i = \dot\varsigma_{i0}/\omega_i$ and $E_i = \tfrac12\iota_i\dot\varsigma_{i0}^2$.
 
-**Pure modes.** A strike starts the slow mode alone if $\dot{\boldsymbol\theta}(0) \propto \mathbf a_1$, that is $\mathbf p \propto M_0\mathbf a_1$. For the equal
-rods $M_0\mathbf a_1 = (\tfrac43 + \tfrac12r_1,\ \tfrac12 + \tfrac13r_1)$, the direction $p_2/p_1 = 0.477$ on the sheet; the fast mode alone
+**Pure modes.** A strike starts the slow mode alone if $\dot{\boldsymbol\theta}(0) \propto \boldsymbol\upsilon_1$, that is $\mathbf p \propto M_0\boldsymbol\upsilon_1$. For the equal
+rods $M_0\boldsymbol\upsilon_1 = (\tfrac43 + \tfrac12\Upsilon_1,\ \tfrac12 + \tfrac13\Upsilon_1)$, the direction $p_2/p_1 = 0.477$ on the sheet; the fast mode alone
 needs $p_2/p_1 = -0.699$. Two lines through the centre of the sheet. Near its centre, strikes on them make the two pure
 rhythms; every other gentle strike makes a mix.
 
 **Worked example.** Strike the upper rod alone, $\mathbf p = (1, 0)\ \mathrm{kg\,m^2/s}$ (equal rods, $m = 1$ kg, $l = 1$ m).
 
 - Starting speeds (problem 3 of chapter 2): $\dot{\boldsymbol\theta}(0) = (\tfrac{12}{7},\ -\tfrac{18}{7}) = (1.714,\ -2.571)$ rad/s.
-- Split: $u_1 + u_2 = 1.714$ and $1.431\,u_1 - 2.097\,u_2 = -2.571$. From the first, $u_1 = 1.714 - u_2$; into the second,
-  $2.453 - 3.528\,u_2 = -2.571$, so $u_2 = 1.424$ and $u_1 = 0.290$ rad/s.
-- Masses of the modes: $m_1 = \tfrac43 + r_1 + \tfrac13r_1^2 = 3.446$, $m_2 = \tfrac43 + r_2 + \tfrac13r_2^2 = 0.702$ (kg·m²).
+- Split: $\dot\varsigma_{10} + \dot\varsigma_{20} = 1.714$ and $1.431\,\dot\varsigma_{10} - 2.097\,\dot\varsigma_{20} = -2.571$. From the first, $\dot\varsigma_{10} = 1.714 - \dot\varsigma_{20}$; into the second,
+  $2.453 - 3.528\,\dot\varsigma_{20} = -2.571$, so $\dot\varsigma_{20} = 1.424$ and $\dot\varsigma_{10} = 0.290$ rad/s.
+- Inertias of the modes: $\iota_1 = \tfrac43 + \Upsilon_1 + \tfrac13\Upsilon_1^2 = 3.446$, $\iota_2 = \tfrac43 + \Upsilon_2 + \tfrac13\Upsilon_2^2 = 0.702$ (kg·m²).
 - Energies: $E_1 = \tfrac12(3.446)(0.290)^2 = 0.145$ J, $E_2 = \tfrac12(0.702)(1.424)^2 = 0.712$ J.
 - Check by the other route: the strike energy (1.18) is $K = \tfrac67 = 0.857$ J, and $0.145 + 0.712 = 0.857$ J. Same number.
   83 % of the energy goes into the flutter: twisting the upper rod alone mostly sets the lower rod kinking against it.
-- Amplitudes: $c_1 = 0.290/2.679 = 0.108$ rad, $c_2 = 1.424/7.185 = 0.198$ rad. So $|\theta_1| \le c_1 + c_2 = 0.31$ rad and
-  $|\theta_2| \le 1.431c_1 + 2.097c_2 = 0.57$ rad (33°).
+- Amplitudes: $\hat\varsigma_1 = 0.290/2.679 = 0.108$ rad, $\hat\varsigma_2 = 1.424/7.185 = 0.198$ rad. So $|\theta_1| \le \hat\varsigma_1 + \hat\varsigma_2 = 0.31$ rad and
+  $|\theta_2| \le 1.431\hat\varsigma_1 + 2.097\hat\varsigma_2 = 0.57$ rad (33°).
 
 At 0.57 rad, $\sin\theta$ differs from $\theta$ by 5.3 %. This strike, with under a tenth of the 9.8 J that the lower rod needs to
 turn over, is already at the edge of what "small" means.
@@ -168,7 +172,7 @@ $J_i = E_i/\omega_i$ {4:tori}. That is why the centre of Fig. 13, where strikes 
    period", power series). The same happens to both modes of the double pendulum. In the linear model the rates do not
    depend on the energies at all, so this "twist" {4:twist} is entirely a nonlinear effect.
 2. *The modes start to trade energy.* The dropped terms, $\theta^3$ from $\sin\theta$, $\Delta^2$ from $\cos\Delta$, and the product
-   $C\sin\Delta\,\dot\theta_1\dot\theta_2$, contain both $q_1$ and $q_2$, so (3.8) no longer splits into two separate springs.
+   $C\sin\Delta\,\dot\theta_1\dot\theta_2$, contain both $\varsigma_1$ and $\varsigma_2$, so (3.8) no longer splits into two separate springs.
 3. *Most motions still stay regular, but not all.* With twist and a weak exchange, the KAM theorem {4:kam} says most of the
    tori described above survive, slightly bent; between them thin layers of chaotic motion appear, first near rhythms in simple
    whole-number ratio. Chaos therefore does not wait until a rod can go over the top. Fact: for a double pendulum of two
@@ -195,7 +199,7 @@ $\omega^2 = U_1/A$ and $U_2/B$. For one uniform rod on a pin, $U/I = (mg\,l/2)/(
 pendulum two thirds its length" of Wikipedia, "Pendulum (mechanics)", section "Compound pendulum".
 
 *Limit, point masses.* For two equal point masses on massless rods, $A = 2$, $B = C = 1$ (in $ml^2$), $U_1 = 2$, $U_2 = 1$ (in $mgl$),
-and (3.3) gives $x^2 - 4x + 2 = 0$, $\omega^2 = (2 \mp \sqrt2)\,g/l$: Tong's result, §2.6.1.
+and (3.3) gives $\varpi^2 - 4\varpi + 2 = 0$, $\omega^2 = (2 \mp \sqrt2)\,g/l$: Tong's result, §2.6.1.
 
 *The page's (90).* On the curve $m_2l_2 = m_1l_1$, (3.3) with the page's coefficients (89) is exactly the page's (90), and at
 $s = 1$ it gives back 0.856 and 2.295 (Fact: page sec. 53; checked symbolically, tag `3.p90`).
@@ -203,9 +207,9 @@ $s = 1$ it gives back 0.856 and 2.295 (Fact: page sec. 53; checked symbolically,
 ### Problems
 
 1. Show that the slow mode is slower than a single uniform rod of length $l_1 + l_2 = 2l$ hanging from the pin, whose rate is
-   $\sqrt{3g/(2\cdot2l)} = 0.866\sqrt{g/l}$. (Answer: put the straight shape $\mathbf a = (1, 1)$ into the ratio
-   $\mathbf a^{\mathsf T}U\mathbf a/\mathbf a^{\mathsf T}M_0\mathbf a = (\tfrac32 + \tfrac12)/(\tfrac43 + 1 + \tfrac13) = \tfrac34$, so $\omega = 0.866\sqrt{g/l}$, the straight rod. The slow mode's $\omega_1^2$ is
-   the smallest value this ratio takes over all shapes, so bending the stick to $r_1 = 1.43$ can only lower it: $0.856 < 0.866$.)
+   $\sqrt{3g/(2\cdot2l)} = 0.866\sqrt{g/l}$. (Answer: put the straight shape $\boldsymbol\upsilon = (1, 1)$ into the ratio
+   $\boldsymbol\upsilon^{\mathsf T}U\boldsymbol\upsilon/\boldsymbol\upsilon^{\mathsf T}M_0\boldsymbol\upsilon = (\tfrac32 + \tfrac12)/(\tfrac43 + 1 + \tfrac13) = \tfrac34$, so $\omega = 0.866\sqrt{g/l}$, the straight rod. The slow mode's $\omega_1^2$ is
+   the smallest value this ratio takes over all shapes, so bending the stick to $\Upsilon_1 = 1.43$ can only lower it: $0.856 < 0.866$.)
 2. Find the strike on the sheet, of energy 0.1 J, that starts the slow mode alone with $p_1 > 0$. (Answer: direction
    $p_2 = 0.477\,p_1$; by (1.18) $K = p_1^2(\tfrac67 - \tfrac{18}{7}0.477 + \tfrac{24}{7}0.477^2) = 0.410\,p_1^2$, so $p_1 = 0.494$,
    $p_2 = 0.236\ \mathrm{kg\,m^2/s}$.)
