@@ -73,6 +73,7 @@
 .pfig__plate svg, .pfig__plate img { display: block; width: 100%; height: auto; }
 .pfig__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .pfig figcaption { margin-top: 10px; font: 15px/1.6 var(--tex); color: var(--ink-3); }
+.pfig figcaption code { overflow-wrap: anywhere; } /* long file paths wrap on a phone instead of widening the caption */
 .pfig__n { margin-left: 8px; font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 
 /* labels inside inline SVG figures */

@@ -47,8 +47,8 @@
         grid.textContent = '';
         for (const o of list) {
             const b = document.createElement('button'); b.type = 'button'; b.className = 'cat__tile'; b.dataset.i = o.i; b.style.setProperty('--k', COL[kind(o)]);
-            b.setAttribute('aria-label', `Closed drawing: upper rod ${o.n1} turns, lower rod ${o.n2} turns per lap, ${o.E.toFixed(0)} joules, period ${o.T.toFixed(2)} seconds, ${kind(o)}`);
-            b.innerHTML = `<canvas></canvas><span>(${o.n1}, ${o.n2})</span><small>${o.E.toFixed(0)} J · ${o.T.toFixed(2)} s</small>`;
+            b.setAttribute('aria-label', `Closed drawing: upper rod ${o.n1} turns, lower rod ${o.n2} turns per lap, ${(o.E + 19.6).toFixed(0)} joules, period ${o.T.toFixed(2)} seconds, ${kind(o)}`);
+            b.innerHTML = `<canvas></canvas><span>(${o.n1}, ${o.n2})</span><small>${(o.E + 19.6).toFixed(0)} J · ${o.T.toFixed(2)} s</small>`;
             b.onclick = () => choose(o, true); grid.append(b); if (io) io.observe(b); else paint(b);
         }
         $('cat-count').textContent = `${list.length} of ${O.length} closed drawings`;
@@ -64,7 +64,7 @@
         sel = o; st = [0, 0, o.p1, o.p2]; ideal = lap(o, 1400); trail = []; tSim = 0; pushed = false; mark();
         const kd = kind(o), lam = Math.abs(o.s) > 2 ? Math.log((Math.abs(o.s) + Math.sqrt(o.s * o.s - 4)) / 2) : 0;
         $('cat-name').textContent = o.n1 === 0 ? `Butterfly: the lower rod turns ${Math.abs(o.n2)} times per lap, the upper rod only swings` : `Rotating orbit of ${o.k} lobes: upper rod ${o.n1} turn${Math.abs(o.n1) === 1 ? '' : 's'}, lower rod ${o.n2} per lap`;
-        $('cat-facts').innerHTML = `<dt>strike p₁, p₂</dt><dd>${o.p1.toFixed(4)}, ${o.p2.toFixed(4)} kg·m²/s</dd><dt>energy</dt><dd>${o.E.toFixed(1)} J (hanging still: −19.6 J)</dd><dt>period</dt><dd>${o.T.toFixed(4)} s</dd><dt>stability index</dt><dd>${o.s.toFixed(3)} · ${kd}</dd>`;
+        $('cat-facts').innerHTML = `<dt>strike p₁, p₂</dt><dd>${o.p1.toFixed(4)}, ${o.p2.toFixed(4)} kg·m²/s</dd><dt>energy</dt><dd>${(o.E + 19.6).toFixed(1)} J, counted from hanging still</dd><dt>period</dt><dd>${o.T.toFixed(4)} s</dd><dt>stability index</dt><dd>${o.s.toFixed(3)} · ${kd}</dd>`;
         $('cat-say').textContent = kd === 'stable' ? 'Stable: a small push only makes the drawing wobble around itself. Press Push and watch it stay.'
             : kd === 'neutral' ? 'Neutral: a small push makes the drawing drift slowly; it neither snaps back nor runs away.'
             : `Unstable: a small push grows about ${Math.exp(lam).toFixed(1)} times every lap${o.s < -2 ? ', flipping sides each lap' : ''}. Press Push and watch it come apart.`;

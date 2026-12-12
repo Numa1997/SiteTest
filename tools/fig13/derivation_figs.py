@@ -422,8 +422,8 @@ def fig_strikers():
     b += f'<circle cx="{e[0]:.1f}" cy="{e[1]:.1f}" r="20" fill="none" stroke="{BLUE}" stroke-width="3"/>'
     b += arcpath(e[0], e[1], 30, math.pi * 1.1, math.pi * 1.45, BLUE, 2, arrow=True) + arcpath(e[0], e[1], 30, -0.1 * math.pi, 0.25 * math.pi, BLUE, 2, arrow=True)
     b += text(e[0] - 30, e[1] - 26, 'elbow motor', 15, BLUE, 'end')
-    b += text(20, 335, 'hammer blow of impulse F: p = F·(l, 5l/11): pure spin', 14, GOLD)
-    b += text(20, 357, 'motor kick of angular impulse J: p = (−J, J): pure fold', 14, BLUE)
+    b += text(20, 335, 'hammer blow of impulse Ĵ: p = Ĵ·(l, 5l/11): pure spin', 14, GOLD)
+    b += text(20, 357, 'elbow-motor kick of angular impulse ℓ̂: p = (−ℓ̂, ℓ̂): pure fold', 14, BLUE)
     # the machine with no tie
     qx, qy, q = 560, 50, 140
     b += ceiling(qx, qy)

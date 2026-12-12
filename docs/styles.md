@@ -10,7 +10,7 @@ Arabic pages, never edited by hand ([i18n.md](i18n.md)).
 | [`motion.css`](../public/styles/motion.css) | 34 | every page, first | The pace of every click, hover and page change: one ease and two durations (see **Motion** below). |
 | [`site.css`](../public/styles/site.css) | 1175 | home, catalog, Projects | Tokens, base type, the home page (hero, timeline, plates, and since 2 November 2026 the plates as a sideways shelf with a rail of dots, lines 888–1169), footer. |
 | [`sim.css`](../public/styles/sim.css) | 254 | the eleven simulation pages | Tokens again, the figure, controls, readouts, walkthrough; imports KaTeX's CSS and `paper.css`. |
-| [`paper.css`](../public/styles/paper.css) | 118 | simulation pages (through `sim.css`), catalog, Portfolios | Lecture notes set like LaTeX: Latin Modern, numbered equations, figures, boxes. |
+| [`paper.css`](../public/styles/paper.css) | 132 | simulation pages (through `sim.css`), catalog, Portfolios | Lecture notes set like LaTeX: Latin Modern, numbered equations, figures, boxes. |
 | [`catalog.css`](../public/styles/catalog.css) | 390 | catalog, Projects | Top bar, masthead, catalog entries; switches titles to Instrument Serif. |
 | [`data.css`](../public/styles/data.css) | 455 | the eleven simulation pages | The data panel (a bookkeeper's ledger) and the Read values strip ([scripts/datalog.md](scripts/datalog.md)). |
 | [`fold.css`](../public/styles/fold.css) | 169 | every page | Fold cards, header bands, toggles, Expand / Collapse all ([scripts/fold.md](scripts/fold.md)). |

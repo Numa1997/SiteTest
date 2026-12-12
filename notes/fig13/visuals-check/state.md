@@ -15,3 +15,10 @@ computer, web via web-tool-ladder, never Firecrawl. One-line reply at each miles
 
 ## Progress
 - (start) branch made, inventory read from notes/fig13/story-live/inventory-after.json.
+- Figure 10.2 verdict: old 5 Dec scale (reversed). Repainted on v2 (tools/fig13/curveb_v2/), stored R2 runs/sweeps-films-canti48-v2/
+  (run 49035618572, SHA read back), index notes/fig13/runs/r2/sweeps-films-canti48-v2.json; old film kept.
+- Live screenshots of stations (run 49034762528); Figure 20.3 checked against eye_t_full.npy (run 49036068383, which also deleted
+  the three earlier transit branches). All runs green.
+- Captions, labels, station texts fixed; report: notes/fig13/visuals-check/report.md. story_build --check, story_inventory
+  --compare (0 missing, swap registered) and story_check.cjs at 390 and 1280 px pass.
+- LEFT: PR, merge, live check, delete branch film-transit-visuals-eye-2244.

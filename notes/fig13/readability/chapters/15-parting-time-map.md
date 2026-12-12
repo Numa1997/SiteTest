@@ -205,12 +205,14 @@ a book of sections. It is best watched **after chapter 17**; its first part, the
 A caption for it (Opinion on wording; facts as marked; it is meant to replace the page's caption, Data note 15.5):
 
 > **Film 14.** *One kick, one map, one book*, 6:22. **Part 1, flat:** a clock hand sweeps from 0.3 s to 958 s over the
-> window map and lights each strike when its twins part; fast chaos appears first, the fringes last. **Part 2, in three
+> window map (its 8 294 400 strikes cover $|p_1| \le 14.4$, $|p_2| \le 8.1$ kg·m²/s, the middle of the sheet; $p_1$ across,
+> $p_2$ up) and lights each strike when its twins part; fast chaos appears first, the fringes last. **Part 2, in three
 > dimensions:** the strobe of chapter 4 and the book of chapter 16. The book's three axes are the lower rod's angle
 > $\theta_2$ at the flash (across, in rad), its momentum $p_2$ (in kg·m²/s) and the energy $E$ (**up**, in J); the map of
 > strikes stands in it as the wall $\theta_2 = 0$. Height is energy; colour is the parting time alone and does not depend
 > on height. The colours are those of {15:scale}: **yellow earliest, through orange and red, to dark red latest; black
-> not parted**, on the log time. Every number on screen was checked against the stored arrays (144 checks, all passed).
+> not parted**, on the log time. Every number on screen was checked against the stored arrays (147 checks on this
+> repainted film, all passed).
 
 (Fact for the axes and the checks: Data note 15.5.)
 
@@ -298,10 +300,12 @@ colour reaches only 1.49:1 contrast against black at 2000 s (1.5:1 was asked).
 story: the pictures of page sec. 54 (Figures 54.2, 54.3) state it, and Film 14's map and book are painted on it (project
 decision of 12 December 2026; the R2 path of the film as placed on the page is recorded by the page, not here). The film
 data come from `tools/fig13/film_watch_data.py` and `tools/fig13/gift/book3d.html`; their numbers on screen are read from
-the stored arrays (page sec. 43: 144 of 144 checks pass), and the colour is a function of the stored $t^*$ alone. Axes:
+the stored arrays (page sec. 43: 144 of 144 checks pass for the first render; the repainted film on scale v2 passes 147 of
+147, index `notes/fig13/runs/r2/film-combined-v2.json`), and the colour is a function of the stored $t^*$ alone. Axes:
 page sec. 44 defines the book as $(\theta_2, p_2, E)$ and the wall as its plane $\theta_2 = 0$ with $p_2$ across and $E$ up.
-Open: whether the film draws $E$ upwards with exactly these units is taken from the page text, not checked against the
-film here.
+Checked against the film itself (visuals check, 12 December 2026, frame at about 4:48 of the v2 film, scene 32 "The leaf"):
+the screen says "height: energy E in joules, up = more energy" and "colour: parting time t*, the same scale as the map; not
+the height"; the wall is labelled "θ₂ = 0, our map".
 
 ## Sources used
 

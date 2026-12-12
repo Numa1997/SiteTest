@@ -1,0 +1,38 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/fractal-time/runs/sweeps-films-canti48-v2/",
+ "note": "Figure 10.2 (curve B, canti48: mu = s, lam = 1/s, s from 1/4 to 4 and back) repainted on colour scale v2 (R2 data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json) from the 48 stored parting-time maps S_canti48_kick_NN.npy; tools/fig13/curveb_v2/film.py (= sweep_film.py with colour v2, R^2 = 4 E_top asserted per frame, legend lines), 1920x1270, 60 fps, 43 s, 2580 frames, rendered in the Claude container 12 Dec 2026. scale-proof.json: the old film matches the 5 Dec scale (mean abs error 0.78 / 0.28 levels on hold frames of maps 0 and 47) and not v2 (12.21 / 6.87). v2-readback.json: the new film matches v2 painted from the stored t* (0.89 / 0.36). Stored through transit branch film-transit-visuals-up-223949 (run 49035618572), read back, SHA-256 equal. The old film and contact sheet are kept under runs/sweeps-films-canti48/ (index sweeps-films-canti48.json).",
+ "total_bytes": 85188586,
+ "files": [
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-films-canti48-v2/canti48-kick-smooth-v2.mp4",
+   "file": "canti48-kick-smooth-v2.mp4",
+   "size": 83491737,
+   "sha256": "c11b92ab8ead0dbdbb3cc4704174d7eb67987766e741484d108d6a057f528f86",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-films-canti48-v2/canti48-kick-smooth-v2.mp4"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-films-canti48-v2/contact-v2.png",
+   "file": "contact-v2.png",
+   "size": 1692764,
+   "sha256": "5f24e7d804dca5be32314f6d0eea865dd4498b877a9eb8e70a5fcc7e9b1ff231",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-films-canti48-v2/contact-v2.png"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-films-canti48-v2/scale-proof.json",
+   "file": "scale-proof.json",
+   "size": 2046,
+   "sha256": "e5cc855fcb18e0fe882b2ed6a32c07aabe46b56bd7c91583af90cecb4515c6de",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-films-canti48-v2/scale-proof.json"
+  },
+  {
+   "key": "data/fig13/fractal-time/runs/sweeps-films-canti48-v2/v2-readback.json",
+   "file": "v2-readback.json",
+   "size": 2039,
+   "sha256": "83c20de86a06eb68e918bc27c30feeb2c090091c8274200449e54d3e2212a1ad",
+   "url": "/r2/data/fig13/fractal-time/runs/sweeps-films-canti48-v2/v2-readback.json"
+  }
+ ]
+}

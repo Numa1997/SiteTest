@@ -350,7 +350,7 @@ measured in rad and kg·m²/s as for the figure. The strikes are laid out on the
 the sheet, in a window $|Y| \le 2\sqrt{2(U_1 + U_2)}$, $|X| \le \tfrac{16}{9}\cdot 2\sqrt{2(U_1 + U_2)}$: its edge on the
 $Y$ axis is at four times the top energy, so the window grows with the top energy. The share of strikes whose twins part
 falls at every one of the 47 steps: 29.0 % at $\mu = \tfrac14$, 20.4 % next to the equal rods ($\mu = 0.97$), 9.9 % at
-$\mu = 4$, about five points less for every doubling of $\mu$ (page Figure 53.1). It falls although the top energy rises
+$\mu = 4$, about five points less for every doubling of $\mu$ (Figure 10.1). It falls although the top energy rises
 fourfold, from 2.5 to 10 in units of $m_1gl_1$.
 
 *Inference (from page sec. 53, untested).* Where the two rhythms are far apart, the fast rattle averages out over one slow sway
@@ -422,7 +422,9 @@ axis). $\lambda \to \infty$: $\chi_s \to 0$ again and $2\beta \to 180^\circ$, $\
    gap test in `advance()` is the plain sum of squares of the angle and momentum differences. Run card:
    `notes/fig13/collection/films/runcard-curves.md`. Maps: `data/fig13/fractal-time/runs/kaggle/canti48/`;
    `notes/fig13/runs/r2/sweeps-curves-canti48.json`; Figure 53.1 drawn by `tools/fig13/organiser/curve_b.py`; the film
-   Figure 53.2 (index `notes/fig13/runs/r2/sweeps-films-canti48.json`) is the page's existing figure for §10.9.
+   Figure 10.2, repainted on scale v2 on 12 December 2026 by `tools/fig13/curveb_v2/film.py` (index
+   `notes/fig13/runs/r2/sweeps-films-canti48-v2.json`; the first version, on the reversed 5 December scale, is kept under
+   `sweeps-films-canti48.json`).
 
 ### Sources used
 

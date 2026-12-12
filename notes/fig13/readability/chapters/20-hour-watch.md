@@ -165,7 +165,7 @@ ends of the two older watches; a label marks 16.9 % at 3900 s. The curve has not
 
 ## 20.6 What the picture shows
 
-Played back in time, the disc map fills in a fixed order (Fact: Figures 20.2 and 20.3).
+Played back in time, the disc map fills in a fixed order (Fact: Figures 20.2 and 20.4).
 
 - In the first second a few points light up along the lines at 60°, the separatrix directions where the elbow just folds over
   {9:chis}.
@@ -185,16 +185,24 @@ replayed from the stored parting times: each point turns from black to its colou
 time, 10 or 100 times faster; at 100 times the hour takes 39 s. Axes: $X$ across and $Y$ up, in $\sqrt{\mathrm J}$, as in
 (20.1). Colour by {15:scale}. Nothing is computed while it plays.
 
-**Figure 20.3** (page Figure 54.2). The middle of the disc map at the end of the watch, 3900 s, enlarged: the black, calm
-centre, the bright, quick arms along the 60° lines, and fine late-parting fringes between them. Axes and colour as in
-Figure 20.2.
+**Figure 20.3** (page Figure 54.2). Not the disc map: the window map of chapter 15, as struck. Each pixel is one strike,
+$p_1$ across from $-14.4$ to $14.4$ kg·m²/s and $p_2$ up from $-8.1$ to $8.1$ kg·m²/s (every second strike of the stored
+3840 × 2160 map; the picture carries no axes), so the eye leans as it was struck and is not straightened. Colour: the
+parting time on {15:scale}, black not parted. The times are the window map's own, watched 958 s, except for the strikes of
+the eye, whose times come from a later rerun watched 2000 s (the script `sheared13.py` at commit 410f8dfc, not on `main`; Kaggle run eyetime1): the picture
+mixes two watches. Fact, checked by painting the stored map on {15:scale} and comparing pixels: 97.6 % of the pixels agree on
+parted or not, 84.9 % within 16 colour levels; the rows are not flipped (`notes/fig13/visuals-check/fig20-3-readback.json`).
+Inference: the rest are the eye's rerun times.
 
 **Figure 20.4** (page Figure 54.3), the film "The eye, in time", 3 min 15 s, 17 scenes, from the 823 471 stored partings.
 Scenes 1 to 12 are flat maps: one strike and its twin, every strike as a point, the paper straightened {8:XY}, then a
 clock that lights each point at its parting time. Scenes 13 to 17 are three-dimensional. Height there is the parting speed,
-$1/t^*$, in partings per second, up = faster: 5 per second (parted at 0.2 s), 1 per second (1 s), 0.5 per second (2 s); a
-point that never parted stays on the floor, and a ruler on screen says so. Colour is the same parting time
-as in the flat scenes {15:scale}, so tall points are early and low ones late.
+$1/t^*$, in partings per second, up = faster; the film writes this at the top of every 3-D scene ("height: parting speed =
+1 / parting time, per second"). A ruler on screen marks 5.3 per second (parted at 0.19 s, the top), 2 per second (0.5 s),
+1 per second (1 s) and 0.5 per second (2 s); a point that parts late or never stays near the floor ("floor: slow or never").
+The floor is the straightened disc map seen at a slant, with rings at 9.8 J, 39.2 J, 200 J and 600 J. Colour is the same
+parting time as in the flat scenes {15:scale}, with its bar below the picture, so tall points are early and low ones late.
+Only this version of the film (v4, approved 12 December 2026) is on the page.
 
 > **Key result.** Watched for 3900 s with a step of 1/2400 s and the energy put back after every step (20.3), the relative
 > energy error is $3.8\times10^{-11}$ at 2000 s, and 16.93 % of the disc map's 823 471 points part by 3900 s (20.5), a lower

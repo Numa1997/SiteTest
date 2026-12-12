@@ -256,9 +256,10 @@ of the ring. Part of it is measured; part is not.
 Within the measured range, then, the trunks do not end; they thin. That they never end is an Inference from (18.3) and
 (18.5), which have no floor; nothing was measured beyond 19 200 J.
 
-**Figure 18.1** (page Figure 50.1). The width $\chi_w$ of the chaotic layer against the strike energy $E$. Across: $E$ in
-joules, logarithmic, 500 to 20 000 J. Up: $\chi_w$ in degrees of $\chi$, logarithmic, 0.1° to 5°. Dots: the measured
-widths with their standard errors. Solid line: the weighted fit (18.4). Dashed line: $1/E$ through the first point, the
+**Figure 18.1** (page Figure 50.1). The width $\chi_w$ of the chaotic layer against the strike energy $E$, as defined above:
+the chaotic widths of the 60° and the 120° layer added. Across: $E$ in
+joules, logarithmic, 500 to 20 000 J. Up: $\chi_w$ in degrees of $\chi$, logarithmic, 0.1° to 5°. Dots: the six measured
+widths with their standard errors (the bars are short: at most ±7 % of the width, at 600 J). Solid line: the weighted fit (18.4). Dashed line: $1/E$ through the first point, the
 first-order law (18.3). On logarithmic axes a power law is a straight line whose slope is the exponent; the fit's line is
 visibly shallower than the dashed one.
 

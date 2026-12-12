@@ -14,6 +14,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SWAPS = {  # old source -> new source, changed on purpose (Film 14 repainted on colour scale v2, PR 291)
     '/r2/data/fig13/fractal-time/runs/film-combined/fig13-one-kick-one-map-one-book.mp4':
         '/r2/data/fig13/fractal-time/runs/film-combined-v2/fig13-one-kick-one-map-one-book-v2.mp4',
+    # Figure 10.2 (curve B) repainted on colour scale v2, 12 December 2026 (notes/fig13/runs/r2/sweeps-films-canti48-v2.json)
+    '/r2/data/fig13/fractal-time/runs/sweeps-films-canti48/canti48-kick-smooth.mp4':
+        '/r2/data/fig13/fractal-time/runs/sweeps-films-canti48-v2/canti48-kick-smooth-v2.mp4',
+    '/r2/data/fig13/fractal-time/runs/sweeps-films-canti48/contact.png':
+        '/r2/data/fig13/fractal-time/runs/sweeps-films-canti48-v2/contact-v2.png',
 }
 
 
