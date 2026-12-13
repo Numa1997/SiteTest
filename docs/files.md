@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3152 files, 169.9 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3196 files, 170.3 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -42,7 +42,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [GitHub Actions workflows](#github-actions-workflows) | 4 |
 | [GitHub Actions building blocks used by the workflows](#github-actions-building-blocks-used-by-the-workflows) | 1 |
 | [Documentation](#documentation) | 52 |
-| [Tools](#tools) | 553 |
+| [Tools](#tools) | 588 |
 | [Lists of films stored in R2 (no media files in git)](#lists-of-films-stored-in-r2-no-media-files-in-git) | 2 |
 | [Translation tables](#translation-tables) | 54 |
 | [Claude Code project settings](#claude-code-project-settings) | 1 |
@@ -51,7 +51,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Working notes of project 07, the electron beam](#working-notes-of-project-07-the-electron-beam) | 52 |
 | [Working notes of the Rotor Pendula study](#working-notes-of-the-rotor-pendula-study) | 86 |
 | [Working notes of the Droplet Collection study](#working-notes-of-the-droplet-collection-study) | 123 |
-| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1358 |
+| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1367 |
 
 ## Repository root
 
@@ -135,8 +135,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/simulations/Double Pendulum.html`](../public/simulations/Double%20Pendulum.html) | 144.1 kB | Fig. 2 · Double Pendulum: the simulation, its data panel, walkthrough and lecture note. | [fig02-double-pendulum.md](simulations/fig02-double-pendulum.md) |
 | [`public/simulations/Interactive Double-Slit Experiment Visualization.html`](../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html) | 178.7 kB | Fig. 3 · Double-Slit Interference: the simulation, its data panel, walkthrough and lecture note. | [fig03-double-slit.md](simulations/fig03-double-slit.md) |
 | [`public/simulations/Transverse and longitudinal waves.html`](../public/simulations/Transverse%20and%20longitudinal%20waves.html) | 209.5 kB | Fig. 4 · Transverse & Longitudinal: the simulation, its data panel, walkthrough and lecture note. | [fig04-transverse-longitudinal.md](simulations/fig04-transverse-longitudinal.md) |
-| [`public/simulations/butterfly-catch.html`](../public/simulations/butterfly-catch.html) | 49.4 kB | Fig. 13: catching the butterfly, the live interactive catch and its lecture note (theory and method); body from tools/fig13/catch_note_body.html. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`public/simulations/butterfly-dashboard.html`](../public/simulations/butterfly-dashboard.html) | 28.4 kB | Fig. 13 dashboard · The Wave and the Circle: the complex plane of the motion, its height and sideways position against time joined by straight lines, and the paper turned until each wave is the circle again (a wheel, the butterfly). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`public/simulations/butterfly-catch.html`](../public/simulations/butterfly-catch.html) | 49.8 kB | Fig. 13: catching the butterfly, the live interactive catch and its lecture note (theory and method); body from tools/fig13/catch_note_body.html. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`public/simulations/butterfly-dashboard.html`](../public/simulations/butterfly-dashboard.html) | 28.7 kB | Fig. 13 dashboard · The Wave and the Circle: the complex plane of the motion, its height and sideways position against time joined by straight lines, and the paper turned until each wave is the circle again (a wheel, the butterfly). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/double-inverted-pendulum.html`](../public/simulations/double-inverted-pendulum.html) | 369.5 kB | Project 05 · Balancing Two Rods on a Cart (Fig. 11 from 3 to 4 November 2026), in vacuum and air since 7 November 2026: the real-time simulation, its data panel, walkthrough and lecture note; listed on the Projects page, kept at this address so that its German and Arabic pages are generated with the simulations. | [fig11-double-inverted-pendulum.md](simulations/fig11-double-inverted-pendulum.md) |
 | [`public/simulations/draw-decompose.html`](../public/simulations/draw-decompose.html) | 224.2 kB | Fig. 8 · Draw & Decompose: the simulation, its data panel, walkthrough and lecture note. | [fig08-draw-decompose.md](simulations/fig08-draw-decompose.md) |
 | [`public/simulations/driven-oscillator.html`](../public/simulations/driven-oscillator.html) | 342.8 kB | Fig. 9 · Driven Oscillator: the simulation, its data panel, walkthrough and lecture note. | [fig09-driven-oscillator.md](simulations/fig09-driven-oscillator.md) |
@@ -154,7 +154,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/simulations/fig13/fonts/OFL-InstrumentSans.txt`](../public/simulations/fig13/fonts/OFL-InstrumentSans.txt) | 4.4 kB | Instrument Sans for the live films (copied by publish_films.py): OFL-InstrumentSans.txt. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/fonts/instrument-sans-400.woff2`](../public/simulations/fig13/fonts/instrument-sans-400.woff2) | 15.5 kB | Instrument Sans for the live films (copied by publish_films.py): instrument-sans-400.woff2. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/fonts/instrument-sans-500.woff2`](../public/simulations/fig13/fonts/instrument-sans-500.woff2) | 16.0 kB | Instrument Sans for the live films (copied by publish_films.py): instrument-sans-500.woff2. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`public/simulations/fig13/gallery.html`](../public/simulations/fig13/gallery.html) | 12.5 kB | Fig. 13: the player of the films panel, fifteen films in turn; generated by tools/fig13/gift/film_page.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`public/simulations/fig13/gallery.html`](../public/simulations/fig13/gallery.html) | 13.1 kB | Fig. 13: the player of the films panel, fifteen films in turn; generated by tools/fig13/gift/film_page.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/live-catch.html`](../public/simulations/fig13/live-catch.html) | 36.0 kB | Fig. 13 live film (generated by publish_films.py; do not edit): catch, played by film.html. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/live-construction.html`](../public/simulations/fig13/live-construction.html) | 23.3 kB | Fig. 13 live film (generated by publish_films.py; do not edit): construction, played by film.html. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/live-gift.html`](../public/simulations/fig13/live-gift.html) | 25.0 kB | Fig. 13 live film (generated by publish_films.py; do not edit): gift, played by film.html. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -169,11 +169,11 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/simulations/fig13/together.html`](../public/simulations/fig13/together.html) | 29.1 kB | Fig. 13 film that plays live in the browser, generated by tools/fig13/gift/publish_films.py from tools/fig13/gift/together.html; do not edit. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/turning.html`](../public/simulations/fig13/turning.html) | 20.4 kB | Fig. 13 film that plays live in the browser, generated by tools/fig13/gift/publish_films.py from tools/fig13/gift/morph.html; do not edit. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/fig13/watch-wall.html`](../public/simulations/fig13/watch-wall.html) | 4.3 kB | Fig. 13 films 14 (One kick, one map, one book) and 15 (?which=c, A swing you can’t predict): plays the rendered MP4 from R2 under the films-panel protocol (FILM.frames, renderFrame, __ready); written by hand, not generated. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`public/simulations/flower-hunt.html`](../public/simulations/flower-hunt.html) | 40.1 kB | Fig. 13 study · The Flower Hunt: closed flowers and butterflies found as periodic orbits by Newton's method, a test bench and study notes. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`public/simulations/flower-hunt.html`](../public/simulations/flower-hunt.html) | 40.5 kB | Fig. 13 study · The Flower Hunt: closed flowers and butterflies found as periodic orbits by Newton's method, a test bench and study notes. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/guinness-cart-control.html`](../public/simulations/guinness-cart-control.html) | 81.3 kB | Fig. 16 · A Pint of Guinness on a Cart Built to Carry It: the simulation, its data panel, walkthrough and lecture note. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
 | [`public/simulations/guinness-kaggle.html`](../public/simulations/guinness-kaggle.html) | 297.1 kB | Fig. 12 · A Pint of Guinness on a One-Wheel Cart: the simulation, its data panel, walkthrough and lecture note. | [fig12-guinness-kaggle.md](simulations/fig12-guinness-kaggle.md) |
 | [`public/simulations/living-scenes.html`](../public/simulations/living-scenes.html) | 101.7 kB | Fig. 17 · Living Scenes: the thirteen scenes of bg-scenes.js one at a time, their knobs and stored readouts, and the lecture note (section 2: the spinners). | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
-| [`public/simulations/momentum-spirographs.html`](../public/simulations/momentum-spirographs.html) | 1.00 MB | Fig. 13 · Spirographs in Momentum Space: a live grid of double pendulums, each kicked with the (p1, p2) of its cell, drawn as long exposures over the chaos map. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`public/simulations/momentum-spirographs.html`](../public/simulations/momentum-spirographs.html) | 1.03 MB | Fig. 13 · Spirographs in Momentum Space: a live grid of double pendulums, each kicked with the (p1, p2) of its cell, drawn as long exposures over the chaos map. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/pendulum-control.html`](../public/simulations/pendulum-control.html) | 208.3 kB | Fig. 11 · Double Pendulum under Control: the simulation, its data panel, walkthrough and lecture note. | [fig11-pendulum-control.md](simulations/fig11-pendulum-control.md) |
 | [`public/simulations/phasor-sums.html`](../public/simulations/phasor-sums.html) | 273.4 kB | Fig. 7 · Phasor Sums: the simulation, its data panel, walkthrough and lecture note. | [fig07-phasor-sums.md](simulations/fig07-phasor-sums.md) |
 | [`public/simulations/resonant-tunnelling.html`](../public/simulations/resonant-tunnelling.html) | 71.9 kB | Fig. 15 · Resonant Tunnelling: the simulation, its data panel, walkthrough and lecture note. | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
@@ -257,7 +257,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/scripts/fig14-iso-worker.js`](../public/scripts/fig14-iso-worker.js) | 3.0 kB | Fig. 14 sheets, off the main thread (module worker): Lanczos resampling of the 3D field and marching cubes for Re psi = +c and -c. | [wave3d-view.md](scripts/wave3d-view.md) |
 | [`public/scripts/fig14-sheet-worker.js`](../public/scripts/fig14-sheet-worker.js) | 7.8 kB | Fig. 14 meshed sheet, off the main thread: band-limited resampling of a stored frame onto the sheet (1/6 a), and the numbers that scale its height. | [fig14-schrodinger-sphere.md](simulations/fig14-schrodinger-sphere.md) |
 | [`public/scripts/flip.js`](../public/scripts/flip.js) | 3.5 kB | Turns the page over on a change of language (cross-document view transition), and only then. | [i18n.md](i18n.md) |
-| [`public/scripts/fold.js`](../public/scripts/fold.js) | 28.4 kB | Fold-out sections on every page: pinned header bands, remembered state, Expand/Collapse all. | [fold.md](scripts/fold.md) |
+| [`public/scripts/fold.js`](../public/scripts/fold.js) | 28.7 kB | Fold-out sections on every page: pinned header bands, remembered state, Expand/Collapse all. | [fold.md](scripts/fold.md) |
 | [`public/scripts/guinness-glass.js`](../public/scripts/guinness-glass.js) | 3.1 kB | Fig. 12: inner radius of the Guinness tulip pint every 0.5 mm, written by tools/fig12/glass_profile.py; do not edit. | [fig12-beer-slosh.md](simulations/fig12-beer-slosh.md) |
 | [`public/scripts/guinness-jax-play.js`](../public/scripts/guinness-jax-play.js) | 13.3 kB | Fig. 12 in JAX: plays the stored rides listed in index-jax.json in real time through StoutView2 (no interpolation, no slowing, each file checked against its SHA-256), the ride chooser, the road strip and the readings; computes nothing physical | [fig12-beer-slosh.md](simulations/fig12-beer-slosh.md) |
 | [`public/scripts/guinness16-play.js`](../public/scripts/guinness16-play.js) | 39.4 kB | Fig. 16: the player; Fig. 12's best stored ride and the new cart's on one clock, SHA-256 checked, the comparison table from both indexes. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
@@ -1125,7 +1125,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/simulations/fig11-pendulum-control.md`](simulations/fig11-pendulum-control.md) | 28.8 kB | Documentation: Fig. 11 · Double Pendulum under Control (Fig. 11 again since 4 November 2026; a project from 3 to 4 November). | [fig11-pendulum-control.md](simulations/fig11-pendulum-control.md) |
 | [`docs/simulations/fig12-beer-slosh.md`](simulations/fig12-beer-slosh.md) | 88.1 kB | Documentation: Fig. 12 · A Pint of Guinness on a One-Wheel Cart (`public/simulations/beer-slosh.html`, DELETED 18 November 2026). | [fig12-beer-slosh.md](simulations/fig12-beer-slosh.md) |
 | [`docs/simulations/fig13-fractal-time.md`](simulations/fig13-fractal-time.md) | 19.7 kB | Documentation: Fig. 13: the parting-time fractal (tools and data). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
-| [`docs/simulations/fig13-momentum-spirographs.md`](simulations/fig13-momentum-spirographs.md) | 93.5 kB | Documentation: Fig. 13 · Spirographs in Momentum Space, the Flower Hunt, the dashboard and the films. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`docs/simulations/fig13-momentum-spirographs.md`](simulations/fig13-momentum-spirographs.md) | 97.7 kB | Documentation: Fig. 13 · Spirographs in Momentum Space, the Flower Hunt, the dashboard and the films. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`docs/simulations/fig14-schrodinger-sphere.md`](simulations/fig14-schrodinger-sphere.md) | 32.0 kB | Documentation: Fig. 14 · A Wave Packet Meets a Sphere. | [fig14-schrodinger-sphere.md](simulations/fig14-schrodinger-sphere.md) |
 | [`docs/simulations/fig15-resonant-tunnelling.md`](simulations/fig15-resonant-tunnelling.md) | 16.2 kB | Documentation: Fig. 15 · Resonant Tunnelling (3D). | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
 | [`docs/simulations/fig16-guinness-cart-control.md`](simulations/fig16-guinness-cart-control.md) | 19.0 kB | Documentation: Fig. 16 · A Pint of Guinness on a Cart Built to Carry It. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
@@ -1197,6 +1197,40 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/fig12/study.cjs`](../tools/fig12/study.cjs) | 3.7 kB | Fig. 12: one run of the parameter study through World.advance (bump height, speed loop, suspension): lean, accelerations, spill. | [fig12-beer-slosh.md](simulations/fig12-beer-slosh.md) |
 | [`tools/fig12/swirl.cjs`](../tools/fig12/swirl.cjs) | 1.6 kB | Fig. 12: shakes the nonlinear live model along the road at frequencies near resonance and prints whether it swirls. | [fig12-beer-slosh.md](simulations/fig12-beer-slosh.md) |
 | [`tools/fig12/theory.cjs`](../tools/fig12/theory.cjs) | 12.0 kB | Fig. 12: the closed-form numbers of the lecture note from the page’s constants: sloshing frequency and equivalent mass, dimensionless groups and damping, quarter car, drive, PI loop, skyhook. | [fig12-beer-slosh.md](simulations/fig12-beer-slosh.md) |
+| [`tools/fig13/book/README.md`](../tools/fig13/book/README.md) | 2.9 kB | Fig. 13 book, full-text LuaLaTeX route from the chapters (13 December 2026): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/book.tex`](../tools/fig13/book/book.tex) | 6.2 kB | Fig. 13 book, full-text LuaLaTeX route from the chapters (13 December 2026): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/build.sh`](../tools/fig13/book/build.sh) | 688 B | Fig. 13 book, full-text LuaLaTeX route from the chapters (13 December 2026): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/check_log.py`](../tools/fig13/book/check_log.py) | 1.6 kB | Fig. 13 book, full-text LuaLaTeX route from the chapters (13 December 2026): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/check_pages.py`](../tools/fig13/book/check_pages.py) | 1.9 kB | Fig. 13 book, full-text LuaLaTeX route from the chapters (13 December 2026): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/land.yml`](../tools/fig13/book/land.yml) | 1.9 kB | Fig. 13 book, full-text LuaLaTeX route from the chapters (13 December 2026): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/md2tex.py`](../tools/fig13/book/md2tex.py) | 12.3 kB | Fig. 13 book, full-text LuaLaTeX route from the chapters (13 December 2026): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/media.py`](../tools/fig13/book/media.py) | 3.6 kB | Fig. 13 book, full-text LuaLaTeX route from the chapters (13 December 2026): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/sample.json`](../tools/fig13/book/sample.json) | 4.2 kB | Fig. 13 book, full-text LuaLaTeX route from the chapters (13 December 2026): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/samples.py`](../tools/fig13/book/samples.py) | 1.6 kB | Fig. 13 book, full-text LuaLaTeX route from the chapters (13 December 2026): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+
+<details><summary>13 files: Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README.</summary>
+
+| File | Size | What it is | Explained in |
+|---|---|---|---|
+| [`tools/fig13/book/short/README.md`](../tools/fig13/book/short/README.md) | 2.2 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/build.sh`](../tools/fig13/book/short/build.sh) | 832 B | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/check_short.py`](../tools/fig13/book/short/check_short.py) | 1.7 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/engine.py`](../tools/fig13/book/short/engine.py) | 1.8 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/figs.py`](../tools/fig13/book/short/figs.py) | 38.5 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/films.py`](../tools/fig13/book/short/films.py) | 3.8 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/short.py`](../tools/fig13/book/short/short.py) | 15.4 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/short.tex`](../tools/fig13/book/short/short.tex) | 8.8 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/stills.cjs`](../tools/fig13/book/short/stills.cjs) | 3.3 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/style.py`](../tools/fig13/book/short/style.py) | 1.6 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/tex/backintro.tex`](../tools/fig13/book/short/tex/backintro.tex) | 547 B | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/tex/colophon.tex`](../tools/fig13/book/short/tex/colophon.tex) | 706 B | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/tex/front.tex`](../tools/fig13/book/short/tex/front.tex) | 4.9 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+
+</details>
+
+| File | Size | What it is | Explained in |
+|---|---|---|---|
+| [`tools/fig13/book/upload.py`](../tools/fig13/book/upload.py) | 1.6 kB | Fig. 13 book, full-text LuaLaTeX route from the chapters (13 December 2026): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/build_page.py`](../tools/fig13/build_page.py) | 1.2 kB | Fig. 13: since 12 December 2026 only hands over to story_build.py (it joined five notes into the article until then); --check. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/butterfly.py`](../tools/fig13/butterfly.py) | 5.2 kB | Fig. 13 generator: the butterflies (one-petal resonance) closed by Newton's method, with their stability. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/butterfly_control.py`](../tools/fig13/butterfly_control.py) | 21.8 kB | Fig. 13: a motor at the top pin catches the pendulum and holds it on the butterfly (periodic LQR along the orbit; pump, wait, catch). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -1383,10 +1417,21 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/fig13/sheet_worker_check.cjs`](../tools/fig13/sheet_worker_check.cjs) | 982 B | Fig. 13 check: fails if the sheet worker's rk4n or tip differ from the page's. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/spin_fold.py`](../tools/fig13/spin_fold.py) | 7.8 kB | Fig. 13: the eye redrawn in spin and fold coordinates, where the energy ellipses are circles and the streaks sit at 60 degrees. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/spin_fold_check.wl`](../tools/fig13/spin_fold_check.wl) | 4.2 kB | Fig. 13: symbolic check (Wolfram Language) of the spin and fold transformation, its inverse, its shear, and the 60 degree streaks. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story/blocks/act-1.html`](../tools/fig13/story/blocks/act-1.html) | 25.8 kB | Fig. 13 story: the plain-words sections (once Acts I-III above the note) that open parts II and III, with their live pictures; put in by story_build.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story/blocks/act-2.html`](../tools/fig13/story/blocks/act-2.html) | 67.7 kB | Fig. 13 story: the plain-words sections (once Acts I-III above the note) that open parts II and III, with their live pictures; put in by story_build.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story/blocks/act-3.html`](../tools/fig13/story/blocks/act-3.html) | 17.4 kB | Fig. 13 story: the plain-words sections (once Acts I-III above the note) that open parts II and III, with their live pictures; put in by story_build.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story/blocks/catalogue.html`](../tools/fig13/story/blocks/catalogue.html) | 3.5 kB | Fig. 13 story: a section of the former dashboard (repeating motions, fractal zoom, catalogue, other proportions with the shape station), placed in its chapter by story_build.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story/blocks/families.html`](../tools/fig13/story/blocks/families.html) | 3.2 kB | Fig. 13 story: a section of the former dashboard (repeating motions, fractal zoom, catalogue, other proportions with the shape station), placed in its chapter by story_build.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story/blocks/ratios.html`](../tools/fig13/story/blocks/ratios.html) | 9.9 kB | Fig. 13 story: a section of the former dashboard (repeating motions, fractal zoom, catalogue, other proportions with the shape station), placed in its chapter by story_build.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story/blocks/station-butterfly.html`](../tools/fig13/story/blocks/station-butterfly.html) | 647 B | Fig. 13 story: a station that opens in place in its chapter (11, 12, 14); story_build.py adds its controls and settings to try. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story/blocks/station-catch.html`](../tools/fig13/story/blocks/station-catch.html) | 758 B | Fig. 13 story: a station that opens in place in its chapter (11, 12, 14); story_build.py adds its controls and settings to try. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story/blocks/station-hunt.html`](../tools/fig13/story/blocks/station-hunt.html) | 512 B | Fig. 13 story: a station that opens in place in its chapter (11, 12, 14); story_build.py adds its controls and settings to try. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story/blocks/zoom.html`](../tools/fig13/story/blocks/zoom.html) | 3.0 kB | Fig. 13 story: a section of the former dashboard (repeating motions, fractal zoom, catalogue, other proportions with the shape station), placed in its chapter by story_build.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/story/fig-catch-phases.svg`](../tools/fig13/story/fig-catch-phases.svg) | 3.2 kB | Fig. 13: the two SVG figures kept from the earlier article (Figure 9.1, the valley; Figure B.1, the catch phases), put in by story_build.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/story/fig-valley.svg`](../tools/fig13/story/fig-valley.svg) | 10.0 kB | Fig. 13: the two SVG figures kept from the earlier article (Figure 9.1, the valley; Figure B.1, the catch phases), put in by story_build.py. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`tools/fig13/story_build.py`](../tools/fig13/story_build.py) | 33.4 kB | Fig. 13: writes the story (chapters 0-21, appendices A-C in notes/fig13/readability/chapters/) into the article of momentum-spirographs.html, links and old anchors asserted; --check. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`tools/fig13/story_check.cjs`](../tools/fig13/story_check.cjs) | 6.3 kB | Fig. 13: headless-Chromium check of the story page (KaTeX, raw maths, anchors, old ids, films, stations, film 14, overflow, failed requests). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story/films.py`](../tools/fig13/story/films.py) | 16.1 kB | Fig. 13 story: page text of the films and stations shown in place (what each shows, what to watch for, the bars and settings to try), the part openers, and where each sits. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story_build.py`](../tools/fig13/story_build.py) | 40.8 kB | Fig. 13: writes the story (chapters 0-21, appendices A-C in notes/fig13/readability/chapters/) into the article of momentum-spirographs.html, links and old anchors asserted; --check. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/story_check.cjs`](../tools/fig13/story_check.cjs) | 7.2 kB | Fig. 13: headless-Chromium check of the story page (KaTeX, raw maths, anchors, old ids, films, stations, film 14, overflow, failed requests). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/story_inventory.py`](../tools/fig13/story_inventory.py) | 5.4 kB | Fig. 13: inventory of the page (figures, films, stations, links, images, ids) and --compare of two inventories, for the story conversion. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/sweep_film.py`](../tools/fig13/sweep_film.py) | 7.4 kB | Fig. 13 parting time: a smooth film of a sweep (lam48 or mu48), 60 fps, cross-fades between stored maps in linear light, labelled as such. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/sweep_film_job.py`](../tools/fig13/sweep_film_job.py) | 1.3 kB | Fig. 13 parting time: makes the smooth sweep films (with the pendulum drawn) on Kaggle CPU, fetching the house fonts from the live site. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
@@ -1459,7 +1504,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/i18n/ingest.py`](../tools/i18n/ingest.py) | 1.9 kB | Stores checked translations made outside the tables (page pieces, script strings, walkthrough prose). | [i18n.md](i18n.md) |
 | [`tools/i18n/package.json`](../tools/i18n/package.json) | 285 B | The parser wrap.cjs needs (acorn); npm install --prefix tools/i18n. | [i18n.md](i18n.md) |
 | [`tools/i18n/wrap.cjs`](../tools/i18n/wrap.cjs) | 3.7 kB | Wraps the reader-visible strings of a page's scripts in _t(), with a JavaScript parser (acorn). | [i18n.md](i18n.md) |
-| [`tools/inventory.py`](../tools/inventory.py) | 189.6 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
+| [`tools/inventory.py`](../tools/inventory.py) | 191.1 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
 | [`tools/kaggle/figures/build.py`](../tools/kaggle/figures/build.py) | 10.3 kB | One Kaggle notebook per figure: writes each figure notebook (every job of the figure in one table, JOB = check verifies the figure dataset, any job name reruns it with the stored code at its pinned commit) and its kernel-metadata.json. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb) | 7.0 kB | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json) | 421 B | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
@@ -2765,7 +2810,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 </details>
 
-<details><summary>30 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
+<details><summary>33 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
@@ -2795,6 +2840,9 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/bigstructure/z3z4_join.py`](../notes/fig13/bigstructure/z3z4_join.py) | 2.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/bigstructure/z4_watch_flips.json`](../notes/fig13/bigstructure/z4_watch_flips.json) | 860 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/bigstructure/zoom1-r2-index.json`](../notes/fig13/bigstructure/zoom1-r2-index.json) | 3.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/book/design.md`](../notes/fig13/book/design.md) | 7.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/book/r2-index.json`](../notes/fig13/book/r2-index.json) | 11.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/book/short-book.md`](../notes/fig13/book/short-book.md) | 8.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/borders/border3-958s.json`](../notes/fig13/borders/border3-958s.json) | 905 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/borders/border_from_stored.py`](../notes/fig13/borders/border_from_stored.py) | 5.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/borders/eye-958s.json`](../notes/fig13/borders/eye-958s.json) | 961 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
@@ -2806,7 +2854,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 |---|---|---|---|
 | [`notes/fig13/check.md`](../notes/fig13/check.md) | 25.6 kB | Fig. 13: the derivation checker's table of equations and numbers. | [notes.md](notes.md) |
 
-<details><summary>150 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
+<details><summary>155 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
@@ -2837,6 +2885,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/collection/mother/INDEX.md`](../notes/fig13/collection/mother/INDEX.md) | 9.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/collection/mother/growth-film-storyboard.md`](../notes/fig13/collection/mother/growth-film-storyboard.md) | 12.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/collection/organiser/README.md`](../notes/fig13/collection/organiser/README.md) | 134 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/combine/outline.md`](../notes/fig13/combine/outline.md) | 5.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/combine/state.md`](../notes/fig13/combine/state.md) | 812 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/cowork-state.md`](../notes/fig13/cowork-state.md) | 8.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/derivation/.gitignore`](../notes/fig13/derivation/.gitignore) | 19 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/derivation/build.cjs`](../notes/fig13/derivation/build.cjs) | 9.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
@@ -2959,6 +3009,9 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/organiser/inventory-report.md`](../notes/fig13/organiser/inventory-report.md) | 20.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/organiser/state.md`](../notes/fig13/organiser/state.md) | 3.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/organiser/takeover-state.md`](../notes/fig13/organiser/takeover-state.md) | 4.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/pdf-review/00-state.md`](../notes/fig13/pdf-review/00-state.md) | 1.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/pdf-review/README.md`](../notes/fig13/pdf-review/README.md) | 29.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/pdf-review/pages.csv`](../notes/fig13/pdf-review/pages.csv) | 8.5 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/pdf/state.md`](../notes/fig13/pdf/state.md) | 4.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 
 </details>
@@ -2983,7 +3036,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/ratio-study/tstar_tools.py`](../notes/fig13/ratio-study/tstar_tools.py) | 5.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/README.md`](../notes/fig13/readability/README.md) | 3.5 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/audit.md`](../notes/fig13/readability/audit.md) | 25.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/readability/chapters/00-reading-guide.md`](../notes/fig13/readability/chapters/00-reading-guide.md) | 21.5 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/readability/chapters/00-reading-guide.md`](../notes/fig13/readability/chapters/00-reading-guide.md) | 22.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/01-machine.md`](../notes/fig13/readability/chapters/01-machine.md) | 32.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/02-strike-and-sheet.md`](../notes/fig13/readability/chapters/02-strike-and-sheet.md) | 17.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/readability/chapters/03-small-swings.md`](../notes/fig13/readability/chapters/03-small-swings.md) | 20.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
@@ -3059,7 +3112,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 |---|---|---|---|
 | [`notes/fig13/referee.md`](../notes/fig13/referee.md) | 26.7 kB | Fig. 13: the blind referee's report on the note. | [notes.md](notes.md) |
 
-<details><summary>164 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
+<details><summary>165 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
@@ -3083,6 +3136,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/runs/r2/fig13-pdf.json`](../notes/fig13/runs/r2/fig13-pdf.json) | 430 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/fig13-scale-test.json`](../notes/fig13/runs/r2/fig13-scale-test.json) | 1.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/fig13-scale-v2.json`](../notes/fig13/runs/r2/fig13-scale-v2.json) | 2.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/runs/r2/fig13-short-book.json`](../notes/fig13/runs/r2/fig13-short-book.json) | 2.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/film-c.json`](../notes/fig13/runs/r2/film-c.json) | 1.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/film-combined-data.json`](../notes/fig13/runs/r2/film-combined-data.json) | 1.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/film-combined-v2.json`](../notes/fig13/runs/r2/film-combined-v2.json) | 2.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |

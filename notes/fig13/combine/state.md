@@ -13,3 +13,8 @@ hand-edit #paper; text stays HTML (translation follows).
 
 ## Progress
 - 13 Dec 23:40 Berlin: outline.md written.
+- 13 Dec ~23:55 Berlin: built. Blocks cut into tools/fig13/story/blocks/, words in tools/fig13/story/films.py, story_build.py places
+  them; fold.js .is-story; gallery.html ?only=1; three subpages redirect to their stations; docs + inventory updated.
+  story_check.cjs at 1280: ALL PASS (0 KaTeX errors of 6 759, 0 dead anchors, 0 page errors, 5 stations, 11 live films play in place,
+  no overflow; only /r2/ 404s locally). Redirect test: all three old addresses land on their open station.
+- Left: phone check at 390, PR, merge, live check, tell the coordinator (German/Arabic thread waits).
