@@ -1,0 +1,94 @@
+{
+ "0294b161c641": {
+  "src": "In matrix form \\(T = \\tfrac12\\dot{\\boldsymbol\\theta}^{\\mathsf T}M(\\Delta)\\,\\dot{\\boldsymbol\\theta}\\) with the <b>mass matrix</b>",
+  "tr": "وبصيغة المصفوفات \\(T = \\tfrac12\\dot{\\boldsymbol\\theta}^{\\mathsf T}M(\\Delta)\\,\\dot{\\boldsymbol\\theta}\\) مع <b>مصفوفة الكتلة</b>"
+ },
+ "0d707a9b522b": {
+  "src": "by the addition formula \\(\\cos(\\theta_1 - \\theta_2) = \\cos\\theta_1\\cos\\theta_2 + \\sin\\theta_1\\sin\\theta_2\\). So",
+  "tr": "بصيغة جمع الزاويتين \\(\\cos(\\theta_1 - \\theta_2) = \\cos\\theta_1\\cos\\theta_2 + \\sin\\theta_1\\sin\\theta_2\\). إذن"
+ },
+ "0fe803ac8c3e": {
+  "src": "The <b>pose</b> is fixed by two angles, \\(\\theta_1\\) and \\(\\theta_2\\), each the angle of a rod from straight down, positive when the rod swings to the right (the same sense for both). The <b>bend of the elbow</b> is \\(\\Delta = \\theta_2 - \\theta_1\\): zero when the arm is straight, \\(\\pi\\) when the lower rod is folded back along the upper one.",
+  "tr": "تتحدّد <b>الوضعيّة</b> بزاويتين، \\(\\theta_1\\) و\\(\\theta_2\\)، كلٌّ منهما زاوية قضيبٍ عن الشاقول نحو الأسفل، موجبةٌ حين يتأرجح القضيب إلى اليمين (بالاتجاه نفسه لكليهما). <b>انثناء المرفق</b> هو \\(\\Delta = \\theta_2 - \\theta_1\\): صفرٌ حين تكون الذراع مستقيمة، و\\(\\pi\\) حين ينطوي القضيب السفلي عائدًا على امتداد القضيب العلوي."
+ },
+ "110d8592f3d1": {
+  "src": "Each of the three numbers is an inertia, in \\(\\mathrm{kg\\,m^2}\\). \\(A\\) is the upper rod turning about the pin, carrying the lower rod's whole mass at its end. \\(B\\) is the lower rod turning about the elbow. \\(C\\), <b>the tie</b>, exists only because the lower rod hangs from a moving point; it is the only term that mixes the two rods. For the equal rods",
+  "tr": "كلٌّ من المقادير الثلاثة عطالةٌ، تُقاس بوحدة \\(\\mathrm{kg\\,m^2}\\). \\(A\\) هو القضيب العلوي يدور حول المِفصل حاملًا كامل كتلة القضيب السفلي عند طرفه. \\(B\\) هو القضيب السفلي يدور حول المرفق. \\(C\\)، <b>الاقتران</b>، لا يوجد إلا لأنّ القضيب السفلي معلّق بنقطةٍ متحرّكة؛ وهو الحدّ الوحيد الذي يمزج القضيبين. للقضيبين المتساويين"
+ },
+ "123d5f7c5764": {
+  "src": "<b>Upper rod.</b> Differentiate \\(\\mathbf r_{c1}\\) in time: \\(\\dot{\\mathbf r}_{c1} = a_1\\dot\\theta_1(\\cos\\theta_1,\\ -\\sin\\theta_1)\\), so \\(|\\dot{\\mathbf r}_{c1}|^2 = a_1^2\\dot\\theta_1^2(\\cos^2\\theta_1 + \\sin^2\\theta_1) = a_1^2\\dot\\theta_1^2\\) and",
+  "tr": "<b>القضيب العلوي.</b> اشتقّ \\(\\mathbf r_{c1}\\) بالنسبة إلى الزمن: \\(\\dot{\\mathbf r}_{c1} = a_1\\dot\\theta_1(\\cos\\theta_1,\\ -\\sin\\theta_1)\\)، إذن \\(|\\dot{\\mathbf r}_{c1}|^2 = a_1^2\\dot\\theta_1^2(\\cos^2\\theta_1 + \\sin^2\\theta_1) = a_1^2\\dot\\theta_1^2\\)، ومنه"
+ },
+ "1b5f7c59b297": {
+  "src": "For a uniform rod \\(m_1a_1^2 + I_1 = m_1l_1^2/4 + m_1l_1^2/12 = m_1l_1^2/3\\), the moment of inertia of a rod about its end, as it must be: the upper rod simply turns about the pin.",
+  "tr": "للقضيب المنتظم \\(m_1a_1^2 + I_1 = m_1l_1^2/4 + m_1l_1^2/12 = m_1l_1^2/3\\)، وهو عزم عطالة قضيبٍ حول طرفه، كما ينبغي: فالقضيب العلوي يدور ببساطة حول المِفصل."
+ },
+ "2730282bb28a": {
+  "src": "<span class=\"psub__n\">1.2</span>The model",
+  "tr": "<span class=\"psub__n\">1.2</span>النموذج"
+ },
+ "38513898c8f6": {
+  "src": "A rigid body's kinetic energy is the energy of its centre moving plus the energy of its turning about the centre. Tong derives this split and concludes that \"the dynamics separates into the motion of the centre of mass … together with rotation about the centre of mass\" [Tong, <i>Classical Dynamics</i>, <a href=\"#s-3-3\">§3.3</a>, eq. (3.30)]; the split is usually called König's theorem, a name Tong does not use. For a rod turning in the plane at the rate \\(\\dot\\theta_i\\),",
+  "tr": "الطاقة الحركية لجسمٍ صلب هي طاقة حركة مركزه مضافًا إليها طاقة دورانه حول المركز. يشتقّ تونغ هذا التقسيم ويخلص إلى أنّ «الديناميك ينفصل إلى حركة مركز الكتلة … مع الدوران حول مركز الكتلة» (ترجمتنا) [تونغ، <i>Classical Dynamics</i>، <a href=\"#s-3-3\">§3.3</a>، المعادلة (3.30)]؛ ويُسمّى هذا التقسيم عادةً مبرهنة كونيغ، وهو اسمٌ لا يستعمله تونغ. لقضيبٍ يدور في المستوي بالسرعة الزاوية \\(\\dot\\theta_i\\):"
+ },
+ "3aea8889d691": {
+  "src": "Square it. The two squares give \\(l_1^2\\dot\\theta_1^2\\) and \\(a_2^2\\dot\\theta_2^2\\) as before. The cross term is twice the scalar product of the two arrows:",
+  "tr": "ربِّع السرعة. يعطي المربّعان \\(l_1^2\\dot\\theta_1^2\\) و\\(a_2^2\\dot\\theta_2^2\\) كما من قبل. والحدّ المختلط ضِعفُ الجداء السلّمي للسهمين:"
+ },
+ "4da338ac16c8": {
+  "src": "A double pendulum is that leg made of two stiff rods and two frictionless hinges. Everything in this story, the eye, the butterflies, the parting twins, follows from one function of the two angles and their rates, built in this chapter from the positions of the two rods. Nothing else is put in.",
+  "tr": "النوّاس المزدوج هو تلك الرِّجل مصنوعةً من قضيبين صلبين ومِفصلين بلا احتكاك. كلّ ما في هذه القصة، العين والفراشات والتوأمان المفترقان، ينتج عن دالّة واحدة في الزاويتين وسرعتيهما الزاويتين، نبنيها في هذا الفصل من مواضع القضيبين. لا يُضاف شيء آخر."
+ },
+ "545f7a23549c": {
+  "src": "The centre of the upper rod sits \\(a_1\\) along that rod; the elbow sits \\(l_1\\) along it; the centre of the lower rod sits a further \\(a_2\\) along the lower rod:",
+  "tr": "يقع مركز القضيب العلوي على بعد \\(a_1\\) على امتداد ذلك القضيب؛ ويقع المرفق على بعد \\(l_1\\) على امتداده؛ ويقع مركز القضيب السفلي على بعد \\(a_2\\) أخرى على امتداد القضيب السفلي:"
+ },
+ "5fddc81ce161": {
+  "src": "We put the origin at the fixed pin, \\(x\\) to the right and \\(y\\) <b>downwards</b>, so that a hanging rod points along \\(+y\\). The <b>height</b> of a point is \\(h = -y\\).",
+  "tr": "نضع المبدأ عند المِفصل الثابت، و\\(x\\) نحو اليمين و\\(y\\) <b>نحو الأسفل</b>، بحيث يشير القضيب المتدلّي في اتجاه \\(+y\\). <b>ارتفاع</b> نقطةٍ هو \\(h = -y\\)."
+ },
+ "63896536d7cf": {
+  "src": "where \\(\\cos(\\theta_1 - \\theta_2) = \\cos\\Delta\\) because the cosine is even.",
+  "tr": "حيث \\(\\cos(\\theta_1 - \\theta_2) = \\cos\\Delta\\) لأنّ جيب التمام دالّةٌ زوجية."
+ },
+ "6bf74bed8953": {
+  "src": "<span class=\"psub__n\">1.4</span>The energy of motion",
+  "tr": "<span class=\"psub__n\">1.4</span>طاقة الحركة"
+ },
+ "83aefff8940d": {
+  "src": "<span class=\"psub__n\">1.3</span>Where the parts are",
+  "tr": "<span class=\"psub__n\">1.3</span>أين تقع الأجزاء"
+ },
+ "8698610887af": {
+  "src": "<span class=\"psub__n\">1.1</span>The picture",
+  "tr": "<span class=\"psub__n\">1.1</span>الصورة"
+ },
+ "9a239fe2f14e": {
+  "src": "Stand on one leg and swing the other. Your thigh turns about the hip, your shin about the knee. Let the leg hang loose and give it a small push: thigh and shin sway together, and after a while the sway passes back and forth between them. Now snap the shin forward hard, as in a kick. You feel the thigh pulled backwards at the hip in the same instant. Nothing pushed the thigh. It moved because the shin hangs from the knee, and the knee is the end of the thigh.",
+  "tr": "قِف على رِجلٍ واحدة وأرجِح الأخرى. يدور فخذك حول الورك، وساقك حول الركبة. دَعِ الرِّجلَ تتدلّى مرتخيةً وادفعها دفعةً صغيرة: يتأرجح الفخذ والساق معًا، وبعد حينٍ ينتقل التأرجح بينهما ذهابًا وإيابًا. والآن اقذف الساق إلى الأمام بقوّة، كما في الركلة. ستشعر في اللحظة نفسها بأنّ الفخذ يُشَدّ إلى الخلف عند الورك. لم يدفع الفخذَ شيء. لقد تحرّك لأنّ الساق معلّقة بالركبة، والركبة هي طرف الفخذ."
+ },
+ "9c5ca2bef3b9": {
+  "src": "Rod \\(i\\) (\\(i = 1\\) upper, \\(2\\) lower) has <b>mass</b> \\(m_i\\) and <b>length</b> \\(l_i\\). Its <b>centre of mass</b> lies at the distance \\(a_i\\) below its own upper pin, and \\(I_i\\) is its <b>moment of inertia</b> about that centre. For a uniform rod \\(a_i = l_i/2\\) and \\(I_i = m_i l_i^2/12\\) [Tong, <i>Classical Dynamics</i>, <a href=\"#s-3-2\">§3.2</a>, eq. (3.23)]. The default is two equal rods, \\(m_i = 1\\ \\mathrm{kg}\\) and \\(l_i = 1\\ \\mathrm m\\); every formula is written first for any rods.",
+  "tr": "للقضيب \\(i\\) (\\(i = 1\\) العلوي، \\(2\\) السفلي) <b>كتلة</b> \\(m_i\\) و<b>طول</b> \\(l_i\\). يقع <b>مركز كتلته</b> على بعد \\(a_i\\) تحت مِفصله العلوي، و\\(I_i\\) هو <b>عزم عطالته</b> حول ذلك المركز. للقضيب المنتظم \\(a_i = l_i/2\\) و\\(I_i = m_i l_i^2/12\\) [تونغ، <i>Classical Dynamics</i>، <a href=\"#s-3-2\">§3.2</a>، المعادلة (3.23)]. الحالة الافتراضية قضيبان متساويان، \\(m_i = 1\\ \\mathrm{kg}\\) و\\(l_i = 1\\ \\mathrm m\\)؛ وتُكتب كلّ صيغة أولًا لقضبانٍ كيفما كانت."
+ },
+ "af0983312494": {
+  "src": "<b>Lower rod.</b> Its centre moves for two reasons, and this is where the leg's backward pull is born. The elbow carries it along, and the lower rod turns about the elbow:",
+  "tr": "<b>القضيب السفلي.</b> يتحرّك مركزه لسببين، وهنا تولد الشدّة إلى الخلف التي أحسّت بها الرِّجل. فالمرفق يحمله معه، والقضيب السفلي يدور حول المرفق:"
+ },
+ "bab81c2c53f8": {
+  "src": "Two rigid uniform rods move in a vertical plane. The upper rod hangs from a fixed pin; the lower rod hangs from a second pin at the lower end of the upper rod, the <b>elbow</b>. The pins have no friction, the air has no drag, and gravity is uniform, \\(g = 9.8\\ \\mathrm{m/s^2}\\), pointing down.",
+  "tr": "يتحرّك قضيبان صلبان منتظمان في مستوٍ شاقولي. يتدلّى القضيب العلوي من مِفصل ثابت؛ ويتدلّى القضيب السفلي من مِفصل ثانٍ عند الطرف السفلي للقضيب العلوي، هو <b>المرفق</b>. لا احتكاك في المفاصل، ولا مقاومة للهواء، والثقالة منتظمة، \\(g = 9.8\\ \\mathrm{m/s^2}\\)، متّجهة إلى الأسفل."
+ },
+ "d045de218c02": {
+  "src": "<span class=\"psec__n\">01</span>The machine",
+  "tr": "<span class=\"psec__n\">01</span>الآلة"
+ },
+ "de9dd3cf5e4a": {
+  "src": "<b>Together.</b> Add <a href=\"#eq-1-3\">(1.3)</a> and <a href=\"#eq-1-4\">(1.4)</a> and sort by \\(\\dot\\theta_1^2\\), \\(\\dot\\theta_2^2\\) and \\(\\dot\\theta_1\\dot\\theta_2\\):",
+  "tr": "<b>معًا.</b> اجمع <a href=\"#eq-1-3\">(1.3)</a> و<a href=\"#eq-1-4\">(1.4)</a> ورتّب بحسب \\(\\dot\\theta_1^2\\) و\\(\\dot\\theta_2^2\\) و\\(\\dot\\theta_1\\dot\\theta_2\\):"
+ },
+ "fecd79ad98cf": {
+  "src": "The same form, with the same three inertias under other names, is the starting point of Heyl's study of this pendulum [Heyl, <i>The Double Pendulum Fractal</i>, 2008, eq. 4] and of Dullin's [Dullin 1994, eqs. (1)–(2), where \\(M_1 = A\\), \\(M_2 = B\\), and the tie is also called \\(C\\)].",
+  "tr": "الصيغة نفسها، بالعطالات الثلاث نفسها تحت أسماء أخرى، هي نقطة انطلاق دراسة هايل لهذا النوّاس [هايل، <i>The Double Pendulum Fractal</i>، 2008، المعادلة 4] ودراسة دولين [دولين 1994، المعادلتان (1)–(2)، حيث \\(M_1 = A\\) و\\(M_2 = B\\)، ويُسمّى الاقتران فيها أيضًا \\(C\\)]."
+ }
+}

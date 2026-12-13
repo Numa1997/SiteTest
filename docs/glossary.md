@@ -169,6 +169,81 @@ ship-motion literature ("irregulärer Seegang", e.g. TU Hamburg reports); gyre: 
 مد وجزر); glycerol: [Glycerol](https://en.wikipedia.org/wiki/Glycerol) (Glycerin, غليسرول). Swell (Dünung) is confirmed by German
 Wikipedia [Seegang](https://de.wikipedia.org/wiki/Seegang); carriage (Schlitten, العربة) was already in this table. The Arabic tables of the pendulum pages said الكسوب for gains; they now use this table's معاملات الكسب (89 entries, 7 November 2026).
 
+## Fig. 13: Strike a pendulum once (added 13 December 2026)
+
+Looked up before translating, not chosen from memory. **D** = Damascus Academy of the Arabic Language, *Dictionary of Physics
+Terms* (2015) and *Dictionary of Mathematics Terms* (2018), read through the open arabterm tables
+([physics](https://forzagreen.github.io/arabterm/damascus_physics/), [mathematics](https://forzagreen.github.io/arabterm/damascus_maths/);
+scans on archive.org, item DAM2015ENAR); **W** = the German or Arabic Wikipedia article linked from the English one (read with the
+Wikipedia API, 13 December 2026); **G** = this glossary already; **C** = chosen here, no dictionary entry found (a reader's correction
+is welcome). Where D and an earlier choice of this site differ, the site's word is kept so that every page says the same thing, and
+D's word is named.
+
+| English | Deutsch | العربية | Source |
+|---|---|---|---|
+| Lagrangian (the function \(L = T - V\)); Lagrangian mechanics | Lagrange-Funktion; Lagrange-Formalismus | اللاغرانجيان (D: دالّة لاغرانج); ميكانيك لاغرانج | G, W, D |
+| Hamiltonian (the function); Hamilton's equations; Hamiltonian mechanics | Hamilton-Funktion; Hamiltonsche Gleichungen; Hamiltonsche Mechanik | دالّة هاملتون; معادلات هاملتون; الميكانيك الهاملتوني | W, D (D spells هملتون) |
+| momentum; generalised (conjugate) momentum | Impuls; generalisierter (kanonischer) Impuls | الزخم; الزخم المعمَّم (D: اندفاع، اندفاع معمَّم) | G, W, D |
+| angular momentum | Drehimpuls | الزخم الزاوي | W (D: عزم الاندفاع) |
+| impulse (of a blow: force times time) | Kraftstoß | الدفع (D: دفع القوّة) | W, D |
+| generalised coordinates; degree of freedom | generalisierte Koordinaten; Freiheitsgrad | إحداثيات معمَّمة; درجة حرّية | W, D |
+| equation of motion | Bewegungsgleichung | معادلة الحركة | D |
+| angular velocity | Winkelgeschwindigkeit | السرعة الزاوية | D |
+| centre of mass; moment of inertia | Schwerpunkt; Trägheitsmoment | مركز الكتلة; عزم العطالة (W: عزم القصور الذاتي) | W, D |
+| mass matrix | Massenmatrix | مصفوفة الكتلة | C |
+| kinetic energy, "energy of motion"; potential energy, "energy of height" | kinetische Energie, Bewegungsenergie; potentielle Energie, Lageenergie | الطاقة الحركية، طاقة الحركة; الطاقة الكامنة، طاقة الارتفاع | W, D |
+| conservation of energy | Energieerhaltung | انحفاظ الطاقة | W, D |
+| joule | Joule | جول | W |
+| phase space | Phasenraum | فضاء الطور | W, D |
+| separatrix | Separatrix | المنحني الفاصل | W (de, under Phasenraum); C (ar) |
+| torus, tori; KAM theorem, KAM torus | Torus, Tori; KAM-Theorem (Kolmogorow-Arnold-Moser), KAM-Torus | طارة، طارات; مبرهنة KAM (كولموغوروف–أرنولد–موزر)، طارة KAM | W, D (طارة) |
+| island (of calm in a chaotic sea) | Insel (im chaotischen Meer) | جزيرة (في بحر الفوضى) | C |
+| integrable (system) | integrabel, integrables System | قابل للتكامل، نظام قابل للتكامل (D: كَمول) | W |
+| Liouville's theorem | Satz von Liouville | مبرهنة ليوفيل | W, D |
+| symplectic; symplectic integrator | symplektisch; symplektisches Integrationsverfahren | سِمبلِكتي; طريقة تكامل سِمبلِكتية | D (سمبلكتي); C |
+| Jacobian matrix | Jacobi-Matrix | المصفوفة اليعقوبية | W, D |
+| eigenvalue, eigenvector | Eigenwert, Eigenvektor | قيمة ذاتية، متّجه ذاتي | W, D |
+| monodromy matrix | Monodromiematrix | مصفوفة المونودرومي | C |
+| stable / unstable manifold | stabile / instabile Mannigfaltigkeit | المتنوّعة المستقرّة / غير المستقرّة | W (de), D (متنوّعة) |
+| fixed point; saddle point | Fixpunkt; Sattelpunkt | نقطة ثابتة; نقطة سرجية | D |
+| bifurcation | Bifurkation, Verzweigung | تشعيب | D |
+| invariant | Invariante | لامتغيّر | W, D |
+| winding number; rotation number | Umlaufzahl; Rotationszahl | عدد اللفّات; عدد الدوران | W, D |
+| libration | Libration | الميَسان | W, D |
+| fractal; fractal dimension; box counting | Fraktal; fraktale Dimension; Box-Counting | كُسوري، شكل كُسوري; البُعد الكُسوري; عدّ الصناديق | W, D (كُسوري); C (عدّ الصناديق) |
+| basin (of a motion) | Einzugsgebiet | حوض الجذب | C |
+| butterfly effect | Schmetterlingseffekt | تأثير الفراشة | W |
+| rosette (the closed curve the tip draws) | Rosette | الوردة (منحنى وردي) | W (de: Rosette (Kurve)); C |
+| Spirograph (the toy) | Spirograph | مرسمة العجليات (سبيروغراف) | W |
+| time step | Zeitschritt | الخطوة الزمنية | C |
+| exponential growth; natural logarithm | exponentielles Wachstum; natürlicher Logarithmus | نموّ أسّي; اللوغاريتم الطبيعي | D |
+| scalar product | Skalarprodukt | الجداء السلّمي | C (G: سلّمي) |
+| frictionless hinge, pin (of the pendulum) | reibungsfreies Gelenk | مِفصل بلا احتكاك | C |
+| gravity (the field) | Schwerkraft | الثقالة | D |
+
+The words of the Fig. 13 story itself (its own names, chosen to be plain in each language):
+
+| English | Deutsch | العربية |
+|---|---|---|
+| the machine | die Maschine | الآلة |
+| elbow (the lower pin); bend of the elbow \(\Delta\) | Ellbogen; Knick des Ellbogens | المرفق; انثناء المرفق |
+| pose (the two angles) | Stellung | الوضعيّة |
+| the tie (the inertia \(C\)); tie ratio | die Kopplung; Kopplungsverhältnis | الاقتران; نسبة الاقتران |
+| strike (G: Stoß, الضربة); the sheet of strikes | Stoß; das Blatt der Stöße | الضربة; ورقة الضربات |
+| twin (the copy started \(10^{-4}\) rad apart); parting time | Zwilling; Trennzeit | التوأم; زمن الافتراق |
+| the glow; chaotic by the glow | das Leuchten; chaotisch nach dem Leuchten | التوهّج; فوضوي بمقياس التوهّج |
+| the eye, pupil, iris | das Auge, Pupille, Iris | العين، البؤبؤ، القزحية |
+| spin and fold | Drehen und Falten | الدوران والطيّ |
+| streak | Streifen | الخطّ اللامع |
+| tip (of the lower rod); what the tip draws | Spitze; was die Spitze zeichnet | الطرف; ما يرسمه الطرف |
+| closed orbit (G) | geschlossene Bahn | مدار مغلق |
+| the butterfly, the catch, the flower hunt (G) | der Schmetterling, das Einfangen, die Blumenjagd | الفراشة، الالتقاط، صيد الأزهار |
+| watch (one run of the pendulum, "watched for an hour"); watch time | Beobachtung; Beobachtungszeit | المراقبة; زمن المراقبة |
+| window map, disc map | Fensterkarte, Scheibenkarte | خريطة النافذة، خريطة القرص |
+| the four trunks | die vier Stämme | الجذوع الأربعة |
+| station (a figure the reader works) | Station | محطّة |
+| film | Film | فيلم |
+
 ## Writing conventions
 
 - Numbers keep Western digits and the decimal point in all three languages, as the figures, the maths and the data panel print
