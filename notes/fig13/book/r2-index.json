@@ -1,0 +1,287 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/book/samples-2026-12-13/",
+ "files": [
+  {
+   "key": "data/fig13/book/samples-2026-12-13/fig13-book-samples-17x24.pdf",
+   "size": 3381539,
+   "sha256": "e6e45e2b32147b5a6a11a2601b2e1d2a4177df1f64c77bfe2a3b429e30f8e644",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/fig13-book-samples-17x24.pdf",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "application/octet-stream"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/fig13-book-samples-a4.pdf",
+   "size": 3031866,
+   "sha256": "8f3899522e136c3704c46dfa2a81953eb3840265c6f100f0396dfc371c9c6d1c",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/fig13-book-samples-a4.pdf",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "application/octet-stream"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/01-cover-and-contents-p001.png",
+   "size": 133756,
+   "sha256": "7b043b115c8c3dc5df7bcde601df32ab3291f94edae8d577ad370e3d59dda2d3",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/01-cover-and-contents-p001.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/02-cover-and-contents-p002.png",
+   "size": 60926,
+   "sha256": "9b5b3012c80a17eeb38683544961c84400f799dc11cd7d56c370d94761ad4a47",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/02-cover-and-contents-p002.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/03-cover-and-contents-p003.png",
+   "size": 100867,
+   "sha256": "e48d28beb18f9c77a1d251521728396328a4855fd79a479418caf775ccb61084",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/03-cover-and-contents-p003.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/04-cover-and-contents-p004.png",
+   "size": 142791,
+   "sha256": "6322c2c9071bad5f42c417e58f45f017d6adb2b79f2c0b60322ebd10fe6a65df",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/04-cover-and-contents-p004.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/05-cover-and-contents-p005.png",
+   "size": 129984,
+   "sha256": "f8ee41c5969489fcd0143234dc1c2b51c8c5672b344680f35b50551bc8560f76",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/05-cover-and-contents-p005.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/06-cover-and-contents-p006.png",
+   "size": 132787,
+   "sha256": "dd5c7ea242739d9f32a6730fcd58dd31aac030f1bb9063869f3eb655bbe217ad",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/06-cover-and-contents-p006.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/07-cover-and-contents-p007.png",
+   "size": 136184,
+   "sha256": "1aa7d9a49049fb6f7524d85e04114b413c172b4639a1b4c8baa8a760c0086b7a",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/07-cover-and-contents-p007.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/08-cover-and-contents-p008.png",
+   "size": 137545,
+   "sha256": "cd84d9d9bc4631431002bea735a6fa6005aea1d061362b623fc80d4e9bfea5f0",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/08-cover-and-contents-p008.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/09-chapter-1-p019.png",
+   "size": 160201,
+   "sha256": "1f1d57ac5fa2c3807bf14f925d8119246c098f9fae0cb88d6cb64c8c32f84def",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/09-chapter-1-p019.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/10-chapter-1-p020.png",
+   "size": 126621,
+   "sha256": "25be44a0c12feaba767b14f929678c47222d8e7dba820d59209cef5c4da41438",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/10-chapter-1-p020.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/11-chapter-1-p021.png",
+   "size": 155703,
+   "sha256": "11db82b80a09f1027f7c0788c83210ec065d43c79d888b70e62bd72da5d86fd7",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/11-chapter-1-p021.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/12-chapter-1-p022.png",
+   "size": 169880,
+   "sha256": "39f3fd6e4786ad179b407de1364dc6e816be172e8959e4ccbdb808f708859d08",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/12-chapter-1-p022.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/13-chapter-1-p023.png",
+   "size": 161591,
+   "sha256": "a31fd34129bff3e1c0c831f6c3632f05d08b60e13cafff711120a9d3f666448d",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/13-chapter-1-p023.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/14-chapter-1-p024.png",
+   "size": 132240,
+   "sha256": "433759bc7d4c88cf47149486b8cb32ebc7c20ca65cbf41ca341fad6c3fc97f63",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/14-chapter-1-p024.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/15-chapter-1-p025.png",
+   "size": 197125,
+   "sha256": "027c57983d40a8a5e87c5d65f053fa2e19927a8b5dc0ed6d6f76865e29ddf8cd",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/15-chapter-1-p025.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/16-chapter-1-p026.png",
+   "size": 182468,
+   "sha256": "56ee14781ba09a5c3e9eb8b5a440f6f95f5d27f332aaaac04648557dc1a463d3",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/16-chapter-1-p026.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/17-chapter-1-p027.png",
+   "size": 227504,
+   "sha256": "846be52fcf6bc54a728d5a51b65b3788ce538955b244e889768aba2558109fd1",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/17-chapter-1-p027.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/18-chapter-1-p028.png",
+   "size": 225866,
+   "sha256": "3c054cb5d94000894d03ca92d59aaa262b7d517991f67eb9124003174e9e42d6",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/18-chapter-1-p028.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/19-chapter-1-p029.png",
+   "size": 186687,
+   "sha256": "ae93ce154dbd4dff7a10626d1bae628f40f3c6cbe77e78ba888a76c6e9d5a1e7",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/19-chapter-1-p029.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/20-equation-12-12-p122.png",
+   "size": 236764,
+   "sha256": "db510d1cff018acc81ff559554b961e88c65fc695db40b0b267ced21c1542e2a",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/20-equation-12-12-p122.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/21-film-and-station-p210.png",
+   "size": 16135,
+   "sha256": "bf413df5ff7ba91ba3bd744c95e0ee429ecb9554092f2c4242f975b446caebe9",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/21-film-and-station-p210.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/22-film-and-station-p211.png",
+   "size": 317410,
+   "sha256": "ed8968d8d84047b0fb29e5ace929d8559dba74bfc15cd419bd5f85fbf9360875",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/22-film-and-station-p211.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/23-film-and-station-p212.png",
+   "size": 294146,
+   "sha256": "54ee030b151a3531c4d82fa4e559871894e3aff6be20c889607eed691f54473d",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/23-film-and-station-p212.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/24-film-and-station-p213.png",
+   "size": 153291,
+   "sha256": "2fbe8c6450e00c83966dec19876f851e24d0b854c443cf9bc4154e2ec101cf25",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/24-film-and-station-p213.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/25-film-and-station-p214.png",
+   "size": 211521,
+   "sha256": "97982148279711d6f7f1c46280fc729549798f13fe5272809926b47ae336a8cc",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/25-film-and-station-p214.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/26-wide-table-B6-p228.png",
+   "size": 151948,
+   "sha256": "beb36a27ed151ac281d84c96913a7383d8f8ab7f7d69fea238d2317fcdaaa237",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/26-wide-table-B6-p228.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/27-wide-table-B6-p229.png",
+   "size": 169708,
+   "sha256": "9e09f85a39160ec8517de1f5bbc405e78523128c34bab14661abb3a9dc72457d",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/27-wide-table-B6-p229.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/28-wide-table-B6-p230.png",
+   "size": 196022,
+   "sha256": "6c370dbb4d2dfd8d57a9470f61341df7100cf4d088e497f010740d4636e12691",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/28-wide-table-B6-p230.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/book/samples-2026-12-13/png/29-wide-table-B6-p231.png",
+   "size": 68661,
+   "sha256": "cfdcd61843a8298525178664524da31c188ac5607e5f8fcfe7c660c30b3af66f",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/samples-2026-12-13/png/29-wide-table-B6-p231.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  }
+ ]
+}
