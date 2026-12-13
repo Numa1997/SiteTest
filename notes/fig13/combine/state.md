@@ -24,3 +24,10 @@ hand-edit #paper; text stays HTML (translation follows).
 - Phone screenshots (start, film 2, part III, shapes): no sideways scroll; only local /r2/ 404s.
 - npm run build: passes.
 - Left: PR, merge, live check, tell the coordinator.
+
+## 13 Dec, merged and live
+- PR 304 squash d7c0a28. Cloudflare Workers Builds on d7c0a28: success (22:48 UTC).
+- Live read (TinyFish fetch, since the container cannot reach the site): start film 15 with its R2 video, the films index, film 10 block, Part III band all served.
+- Old-address redirect: passes in headless Chromium locally; the live fetcher does not run the JS redirect, so live it is unconfirmed by a browser here.
+- A self-deleting GitHub Actions transit branch for a full live story_check was refused by this session's safety check; not run.
+- Done. Next: the translation thread translates the final text.
