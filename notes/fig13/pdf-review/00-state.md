@@ -15,4 +15,6 @@ Web: web-tool-ladder first, never Firecrawl. No Kaggle. No red runs. Don't messa
 One-line reply at each milestone.
 
 ## Progress
-- (in progress) render pages, screen, look at every page.
+- Done: all 493 pages rendered and looked at; defects in pages.csv (84 rows); report README.md (summary, defects by cause,
+  page budget, size estimate, typography, method, not checked).
+- Next: PR from this branch, merge when checks green, final reply to coordinator with paths.
