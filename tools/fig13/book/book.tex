@@ -1,0 +1,116 @@
+% The Fig. 13 story as a book: tools/fig13/book/README.md says how it is built.
+% Format switch: \def\bookformat{a4} before \input gives A4; the default is the 17 x 24 cm book page.
+\providecommand{\bookformat}{book}
+\def\tmpa{a4}\ifx\bookformat\tmpa
+  \documentclass[fontsize=10pt,paper=a4,twoside=false,open=any,parskip=half-,headings=small,numbers=noenddot]{scrbook}
+  \PassOptionsToPackage{top=22mm,bottom=24mm,inner=24mm,outer=24mm,headsep=7mm,footskip=11mm}{geometry}
+\else
+  \documentclass[fontsize=10pt,paper=170mm:240mm,twoside=false,open=any,parskip=half-,headings=small,numbers=noenddot]{scrbook}
+  \PassOptionsToPackage{top=18mm,bottom=20mm,inner=18mm,outer=18mm,headsep=6mm,footskip=10mm}{geometry}
+\fi
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage[math-style=TeX,bold-style=TeX]{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\usepackage{microtype}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage{xcolor,pifont,qrcode}
+\usepackage[headsepline=false]{scrlayer-scrpage}
+\definecolor{linkred}{HTML}{6A0010}          % a dark step of the approved Fig. 13 colour ramp
+\usepackage{xurl}
+\usepackage[colorlinks,linkcolor=linkred,urlcolor=linkred,citecolor=linkred,pdfusetitle,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Spirographs in Momentum Space},pdfauthor={Numa Koudsie}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{#1}
+
+% ---- look: a plain physics text
+\setkomafont{disposition}{\rmfamily\bfseries}
+\setkomafont{chapter}{\rmfamily\bfseries\LARGE}
+\setkomafont{part}{\rmfamily\bfseries\Huge}
+\setkomafont{pagehead}{\rmfamily\itshape\small}
+\setkomafont{pagenumber}{\rmfamily\small}
+\renewcommand*{\chapterformat}{\thechapter\autodot\enskip}
+\RedeclareSectionCommand[beforeskip=-1.2\baselineskip,afterskip=1.5\baselineskip]{chapter}
+\pagestyle{scrheadings}\clearpairofpagestyles
+\ihead{\leftmark}\ohead{\pagemark}
+\automark[chapter]{chapter}
+\numberwithin{equation}{chapter}
+\RedeclareSectionCommand[tocnumwidth=2.9em]{section}
+\RedeclareSectionCommand[tocnumwidth=2.6em]{part}
+\setcounter{tocdepth}{1}\setcounter{secnumdepth}{1}
+\makeatletter\renewcommand*\@pnumwidth{2.6em}\renewcommand*\@tocrmarg{3.4em}\makeatother
+\emergencystretch=3em\tolerance=1500
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\providecommand{\tablefont}{\small}\AtBeginEnvironment{longtable}{\tablefont}
+
+% ---- maths that must never run into the margin
+% A display wider than the line is shrunk to the line; a display that fits is left alone.
+\newsavebox\fitbox
+\newcommand{\fitmath}[1]{\sbox\fitbox{$\displaystyle #1$}%
+  \ifdim\wd\fitbox>\dimexpr\linewidth-4em\relax
+    \typeout{FITMATH shrink: \the\wd\fitbox\space to \the\dimexpr\linewidth-4em\relax\space at \CurrentFile:\the\inputlineno\space page \thepage}%
+    \resizebox{\dimexpr\linewidth-4em\relax}{!}{\usebox\fitbox}\else\usebox\fitbox\fi}
+% A list of formulas: on one line when it fits, else one formula per line (each shrunk only if it alone is too wide).
+\newcommand{\fitalt}[2]{\sbox\fitbox{$\displaystyle #1$}%
+  \ifdim\wd\fitbox>\dimexpr\linewidth-4em\relax\typeout{FITALT stacked at \CurrentFile:\the\inputlineno\space page \thepage}\fitmath{#2}\else\usebox\fitbox\fi}
+\DeclareOldFontCommand{\rm}{\rmfamily}{\mathrm}
+\DeclareOldFontCommand{\bf}{\bfseries}{\mathbf}
+\DeclareOldFontCommand{\it}{\itshape}{\mathit}
+% the star of the optional sections (the web page's star); Latin Modern Math has no U+2605, so its \star
+\newcommand{\starmark}{\texorpdfstring{\ensuremath{\star}}{*}}
+\newcommand{\tickmark}{\texorpdfstring{\ding{51}}{v}}
+
+% ---- chapters keep the numbers of the web page (0 to 21, then A to C)
+\newcommand{\storychapter}[2]{\setcounter{chapter}{\numexpr#1-1\relax}\chapter{#2}}
+\newif\ifapp
+\newcommand{\appchapter}[2]{\ifapp\else\appendix\global\apptrue\fi\setcounter{chapter}{\numexpr`#1-65\relax}\chapter{#2}}
+
+% ---- films and stations (written by media.py)
+\newlength\stillw
+\newcommand{\still}[3]{% file, width, label under it
+  \begin{minipage}[t]{#2}\centering\includegraphics[width=\linewidth]{#1}\par\vspace{1pt}{\footnotesize #3}\end{minipage}}
+\newcommand{\playlink}[2]{% url, words
+  \par\noindent\begin{minipage}[c]{\linewidth-17mm}\small #2\\\url{#1}\end{minipage}\hfill
+  \begin{minipage}[c]{15mm}\href{#1}{\qrcode[height=15mm]{#1}}\end{minipage}\par}
+
+\begin{document}
+\frontmatter
+\begin{titlepage}
+  \centering
+  {\scshape\small Phyein Usul \textperiodcentered{} Fig.~13 \textperiodcentered{} Classical mechanics\par}
+  \vspace{18mm}
+  {\Huge\bfseries Spirographs in\\[2mm] Momentum Space\par}
+  \vspace{6mm}
+  {\large\itshape Strike a pendulum once:\\ when can you predict it, and why?\par}
+  \vspace{12mm}
+  \includegraphics[width=0.92\textwidth]{img/cover.png}\par
+  {\footnotesize The sheet of strikes at the top of the Fig.~13 page.\par}
+  \vfill
+  {\large Numa Koudsie\par}
+  \vspace{4mm}
+  {\small Lecture notes on the double pendulum, from the Lagrangian to the fractal border\par}
+  \vspace{2mm}
+  {\footnotesize \url{https://phyeinusul.com/simulations/momentum-spirographs.html}\par}
+\end{titlepage}
+
+\chapter*{How to read this book}
+\addcontentsline{toc}{chapter}{How to read this book}
+This book is the lecture note of the Fig.~13 page of Phyein Usul, typeset for reading on paper or on a screen. Chapters 0 to 21
+tell the story; appendices A to C say how the page computes, how each equation reaches the screen, and where every outside fact
+comes from. Sections marked \starmark{} can be skipped on a first reading.
+
+A page cannot play a film or run a simulation. Each of the fifteen films is shown in Part~VII by a few stills taken from the film
+itself, with the time of each still, a sentence on what the film shows, and a link and a code that play it. Each of the five
+interactive stations is shown in a few states with its live link. Every link in this book is live: tap it on a screen, or point a
+phone's camera at its code on paper.
+
+\begingroup\hypersetup{linkcolor=black}\tableofcontents\endgroup
+\mainmatter
+\input{chapters}
+\backmatter
+\end{document}
