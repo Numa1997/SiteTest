@@ -1,0 +1,34 @@
+# TEMPORARY workflow (copied to .github/workflows/ on a branch film-transit-book-* only, never on main): stores the files the branch
+# carries in transit/files/ in R2 under the prefix in transit/prefix, reads each back from R2 and through the site, and commits
+# transit/result.txt and transit/r2-index.json back. With transit/delete-branch it stores nothing and deletes the branch.
+# Every step has continue-on-error, so the run never ends red; what happened is in transit/result.txt.
+name: fig13 book transit
+on: { push: { branches: ['film-transit-book-*'] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: upload to R2 and read back
+        if: hashFiles('transit/delete-branch') == ''
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          : > transit/result.txt
+          pip install boto3==1.40.70 >> transit/result.txt 2>&1 || echo "pip failed" >> transit/result.txt
+          python3 tools/fig13/book/upload.py transit "$(cat transit/prefix)" >> transit/result.txt 2>&1 || echo "upload failed" >> transit/result.txt
+      - name: send the results back
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name "Numa Koudsie"; git config user.email "170558205+Numa1997@users.noreply.github.com"
+          if [ -f transit/delete-branch ]; then git push origin --delete "$GITHUB_REF_NAME"; exit 0; fi
+          git rm -rq --cached transit/files && rm -rf transit/files
+          git add -A transit && git commit -qm "transit: fig13 book samples stored" && git push origin HEAD:"$GITHUB_REF_NAME" || true

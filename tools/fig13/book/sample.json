@@ -1,0 +1,149 @@
+{
+ "_note": "Spec for the sample pages only (13 Dec 2026): one film, one station. Pictures in img/ were taken out of the 12 Dec PDF (data/fig13/pdf/2026-12-12/fig13-story.pdf, pages 28 to 32 and 61), i.e. the frames and captures the PDF route made; nothing redrawn.",
+ "films": [
+  {
+   "n": "13",
+   "title": "A ruler for the pendulum: ellipse, dome, islands",
+   "runtime": "9:03",
+   "kind": "drawn live in the browser",
+   "see": "The machine, the breathing ellipse, the fixed dome, the strobe islands, the Jacobi ruler (appendix B, register B.6, row 22). The same film is shown as a recording in chapter 17.",
+   "play": "https://phyeinusul.com/simulations/fig13/gallery.html?part=13",
+   "per_row": 4,
+   "stills": [
+    {
+     "file": "img/f13-0.jpg",
+     "t": "0:41"
+    },
+    {
+     "file": "img/f13-1.jpg",
+     "t": "2:02"
+    },
+    {
+     "file": "img/f13-2.jpg",
+     "t": "2:56"
+    },
+    {
+     "file": "img/f13-3.jpg",
+     "t": "4:18"
+    },
+    {
+     "file": "img/f13-4.jpg",
+     "t": "5:12"
+    },
+    {
+     "file": "img/f13-5.jpg",
+     "t": "6:07"
+    },
+    {
+     "file": "img/f13-6.jpg",
+     "t": "7:28"
+    },
+    {
+     "file": "img/f13-7.jpg",
+     "t": "8:49"
+    }
+   ]
+  },
+  {
+   "n": "14",
+   "title": "One kick, one map, one book: the parting time",
+   "runtime": "6:22",
+   "kind": "recording (MP4)",
+   "see": "A clock hand sweeps 0.3 to 958 s; a strobe makes a section; the map stands up as a wall (appendix B, register B.6, row 21). This is the v2 repaint on colour scale v2.",
+   "play": "https://phyeinusul.com/simulations/fig13/gallery.html?part=14",
+   "per_row": 4,
+   "stills": [
+    {
+     "file": "img/f14-0.jpg",
+     "t": "0:10"
+    },
+    {
+     "file": "img/f14-1.jpg",
+     "t": "0:48"
+    },
+    {
+     "file": "img/f14-2.jpg",
+     "t": "1:45"
+    },
+    {
+     "file": "img/f14-3.jpg",
+     "t": "2:42"
+    },
+    {
+     "file": "img/f14-4.jpg",
+     "t": "3:21"
+    },
+    {
+     "file": "img/f14-5.jpg",
+     "t": "4:18"
+    },
+    {
+     "file": "img/f14-6.jpg",
+     "t": "4:56"
+    },
+    {
+     "file": "img/f14-7.jpg",
+     "t": "5:53"
+    }
+   ]
+  },
+  {
+   "n": "15",
+   "title": "A swing you can’t predict: start here",
+   "runtime": "9:04",
+   "kind": "recording (MP4)",
+   "see": "No physics needed. A pendulum and its twin, a hair apart, part ways; some swings stay calm; a map of every kick, and why its calm islands hold. Everything in this book explains one part of it.",
+   "play": "https://phyeinusul.com/simulations/fig13/gallery.html?part=15",
+   "per_row": 4,
+   "stills": [
+    {
+     "file": "img/f15-0.jpg",
+     "t": "0:41"
+    },
+    {
+     "file": "img/f15-1.jpg",
+     "t": "1:35"
+    },
+    {
+     "file": "img/f15-2.jpg",
+     "t": "2:30"
+    },
+    {
+     "file": "img/f15-3.jpg",
+     "t": "3:24"
+    }
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "key": "shapes",
+   "title": "Change the pendulum's shape",
+   "live": "https://phyeinusul.com/simulations/fig13/shapes.html",
+   "per_row": 3,
+   "text": "Two bars, one for the lower rod's mass μ and one for its length λ, each from 1/4 to 4, and a small square in which one finger moves both at once. The map is the parting-time map of chapter 15, for that shape, watched 31.9 s: across the spin X, up the fold Y, colour the parting time on scale (15.5). 477 shapes were computed: a grid of 17 × 17 (285 of its 289; four at μ = 4 are missing) in steps of a factor 1.19, and 48 along each of four lines through the equal-rod pendulum: the length alone, the mass alone, both together, and a short, heavy rod becoming a long, light one. While a bar moves you see a blend of the four nearest stored maps; when you let go, the bars glide to the nearest computed shape and show its stored map. Play walks one line.",
+   "captures": [
+    {
+     "file": "img/shapes-0.jpg",
+     "label": "equal rods: μ = 1, λ = 1"
+    },
+    {
+     "file": "img/shapes-1.jpg",
+     "label": "light lower rod: μ = 1/4, λ = 1"
+    },
+    {
+     "file": "img/shapes-2.jpg",
+     "label": "heavy lower rod: μ = 4, λ = 1"
+    },
+    {
+     "file": "img/shapes-3.jpg",
+     "label": "short lower rod: μ = 1, λ = 1/4"
+    },
+    {
+     "file": "img/shapes-4.jpg",
+     "label": "long lower rod: μ = 1, λ = 4"
+    }
+   ]
+  }
+ ]
+}
