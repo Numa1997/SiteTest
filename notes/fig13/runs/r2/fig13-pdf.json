@@ -1,0 +1,17 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/pdf/2026-12-12/",
+ "files": [
+  {
+   "key": "data/fig13/pdf/2026-12-12/fig13-story.pdf",
+   "file": "fig13-story.pdf",
+   "size": 29040648,
+   "sha256": "2730b4df28a304580cebd6bbe46e8728066858eb75886c5f0a9b6c8aff393e15",
+   "url": "/r2/data/fig13/pdf/2026-12-12/fig13-story.pdf",
+   "status": "stored"
+  }
+ ],
+ "total_bytes": 29040648
+}

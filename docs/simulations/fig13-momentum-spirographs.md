@@ -545,3 +545,18 @@ article into `momentum-spirographs.html`; `--check` fails if the page is stale. 
 - Station texts above the article now point to chapters (film 15's parts: chapters 5, 15, 16, 17, 19 and 14). The catch note
   (`catch_note_body.html`, `butterfly-catch.html`) follows §13.3 (the slow swing to ±135°, the jerk to ±157°) and §12.6 (the 0.0017 split
   is Open). In `fig13/pendulum.js` the 24-turn butterfly is "weakly unstable", the 18 and 32 "trace 2.00, unresolved" (was "neutral").
+
+## The whole page as one PDF (12-13 December 2026)
+
+`tools/fig13/pdf/` builds one A4 PDF of the live page and everything it opens (see its README): cover, contents with page
+numbers and links, bookmarks; the lecture note with KaTeX as vector text; each film as stills taken from the film itself with
+times, title, running time, what you will see (`films.json`) and the link that plays it; each station as captures in several states
+with its live link; the three subpages printed whole; the derivation PDF at the end. It runs in a GitHub job on a temporary branch
+`film-transit-pdf-*` (the container cannot reach the site) and stores the result in R2 under `data/fig13/pdf/<date>/`, index in
+`notes/fig13/runs/r2/`. The films panel's words now also say that Film 1 counts energy from the pin (390.8 J) where the lecture note
+counts from both rods hanging still (410.4 J).
+
+The stored book (13 December 2026): <https://phyeinusul.com/r2/data/fig13/pdf/2026-12-12/fig13-story.pdf>, 493 pages,
+29.0 MB, SHA-256 `2730b4df…3e15` (index `notes/fig13/runs/r2/fig13-pdf.json`). Each chapter starts on a new page; WebGL and
+canvas pictures on the subpages are photographed on screen before printing (they print blank otherwise); `live_check.py` reads
+the stored file back through the site. A variant with the five MP4s attached was not made: they weigh 445 MB.

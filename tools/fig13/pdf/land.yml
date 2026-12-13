@@ -1,0 +1,84 @@
+# TEMPORARY workflow (copied to .github/workflows/ on a branch film-transit-pdf-* only, never on main): builds the Fig. 13 PDF
+# from the live site (tools/fig13/pdf/README.md) and checks it. With transit/upload present it builds nothing: it stores the PDF that an
+# earlier run committed to the branch (transit/fig13-story.pdf, the one a person looked at) in R2 and reads it back.
+# With transit/upload AND transit/delete-branch it builds and stores nothing and deletes the branch (the clean-up).
+# Every step that can fail has continue-on-error; what happened is written to transit/result.txt and committed back to the branch.
+name: fig13 pdf
+on: { push: { branches: ['film-transit-pdf-*'] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-24.04   # Playwright 1.57 has no Chromium for ubuntu 26.04
+    timeout-minutes: 120
+    env: { NODE_PATH: /tmp/pw/node_modules }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: tools
+        continue-on-error: true
+        run: |
+          mkdir -p transit/out transit/review; : > transit/result.txt
+          pip install pymupdf==1.26.6 boto3==1.40.70 pillow >> transit/result.txt 2>&1 || echo "pip failed" >> transit/result.txt
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y > /dev/null && npm i playwright@1.57.0 > /dev/null 2>&1 && npx playwright install --with-deps chromium > /tmp/pw.log 2>&1) || { echo "playwright install failed"; tail -20 /tmp/pw.log; } >> transit/result.txt
+          sudo apt-get update > /dev/null 2>&1; sudo apt-get install -y ffmpeg fonts-noto-core > /dev/null 2>&1 || echo "apt failed" >> transit/result.txt
+          ffmpeg -version | head -1 >> transit/result.txt
+      - name: wait for the deploy of main (the Film 1 note)
+        if: hashFiles('transit/upload') == ''
+        continue-on-error: true
+        run: |
+          for i in $(seq 1 40); do
+            if curl -sSf https://phyeinusul.com/simulations/momentum-spirographs.html | grep -q '410.4 J for the same strike'; then echo "deploy: note live after $i tries" >> transit/result.txt; break; fi
+            sleep 30; done
+      - name: capture
+        if: hashFiles('transit/upload') == ''
+        continue-on-error: true
+        run: node tools/fig13/pdf/capture.cjs https://phyeinusul.com transit/out >> transit/result.txt 2>&1 || echo "capture failed" >> transit/result.txt
+      - name: stills
+        if: hashFiles('transit/upload') == ''
+        continue-on-error: true
+        run: python3 tools/fig13/pdf/stills.py https://phyeinusul.com transit/out >> transit/result.txt 2>&1 || echo "stills failed" >> transit/result.txt
+      - name: derivation pdf
+        if: hashFiles('transit/upload') == ''
+        continue-on-error: true
+        run: curl -sSfL -o transit/out/derivation.pdf https://phyeinusul.com/simulations/fig13/straightening-derivation.pdf || echo "derivation pdf failed" >> transit/result.txt
+      - name: shrink
+        if: hashFiles('transit/upload') == ''
+        continue-on-error: true
+        run: python3 tools/fig13/pdf/shrink.py transit/out >> transit/result.txt 2>&1 || echo "shrink failed" >> transit/result.txt
+      - name: book
+        if: hashFiles('transit/upload') == ''
+        continue-on-error: true
+        run: node tools/fig13/pdf/book.cjs https://phyeinusul.com transit/out >> transit/result.txt 2>&1 || echo "book failed" >> transit/result.txt
+      - name: assemble
+        if: hashFiles('transit/upload') == ''
+        continue-on-error: true
+        run: python3 tools/fig13/pdf/assemble.py transit/out transit/fig13-story.pdf --attach 150 >> transit/result.txt 2>&1 || echo "assemble failed" >> transit/result.txt
+      - name: check
+        if: hashFiles('transit/upload') == ''
+        continue-on-error: true
+        run: python3 tools/fig13/pdf/check.py transit/out transit/fig13-story.pdf transit/review >> transit/result.txt 2>&1 || echo "check failed" >> transit/result.txt
+      - name: upload to R2 and read back (only with transit/upload)
+        if: hashFiles('transit/upload') != '' && hashFiles('transit/delete-branch') == ''
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python3 tools/fig13/pdf/upload.py transit >> transit/result.txt 2>&1 || echo "upload failed" >> transit/result.txt
+      - name: read the stored PDF back through the site (only with transit/upload)
+        if: hashFiles('transit/upload') != '' && hashFiles('transit/delete-branch') == ''
+        continue-on-error: true
+        run: python3 tools/fig13/pdf/live_check.py transit >> transit/result.txt 2>&1 || echo "live check failed" >> transit/result.txt
+      - name: send the results back
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name "Numa Koudsie"; git config user.email "170558205+Numa1997@users.noreply.github.com"
+          if [ -f transit/delete-branch ]; then git push origin --delete "$GITHUB_REF_NAME"; exit 0; fi
+          rm -rf transit/out/live transit/out/stations transit/out/mp4 transit/out/subpages transit/out/main.pdf transit/out/derivation.pdf
+          if [ -f transit/upload ]; then rm -f transit/fig13-story*.pdf; fi
+          find transit -size +95M -delete
+          git add -A transit && git commit -qm "transit: fig13 pdf results" && git push origin HEAD:"$GITHUB_REF_NAME" || true
