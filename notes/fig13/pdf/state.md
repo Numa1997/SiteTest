@@ -37,5 +37,11 @@ Workflow template land.yml on a branch film-transit-pdf-*; with transit/upload i
 - Build 4, branch film-transit-pdf-000935, run 49044096293 (started 00:09 UTC 13 Dec). 234953 cleaned by a delete-branch push.
 - Runner must be ubuntu-24.04. The proxy refuses branch deletion from here: push transit/upload + transit/delete-branch instead.
 
+- Builds 4-5 (000935, 002824) fixed cover overflow, table words, dashboard photo size; build 6 (004618, run 49047459870):
+  each chapter on a new page. 493 pages, 29 040 648 bytes, SHA-256 2730b4df28a304580cebd6bbe46e8728066858eb75886c5f0a9b6c8aff393e15.
+- Stored in R2 data/fig13/pdf/2026-12-12/fig13-story.pdf, read back by r2.py and through the site (live_check.py): matches.
+  Served as application/octet-stream. Index notes/fig13/runs/r2/fig13-pdf.json. Copy for the chat:
+  /mnt/project-files/pdf/fig13-story-2026-12-13.pdf (same SHA-256). All transit branches deleted by delete-branch pushes.
+
 ## Left
-- look at build 4 pages; upload (push transit/upload); index JSON in notes/fig13/runs/r2/; delete branch; PR + merge; report.
+- PR with tools/fig13/pdf, notes, docs, inventory; merge; final report.

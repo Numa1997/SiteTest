@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3150 files, 169.9 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3152 files, 169.9 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -42,7 +42,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [GitHub Actions workflows](#github-actions-workflows) | 4 |
 | [GitHub Actions building blocks used by the workflows](#github-actions-building-blocks-used-by-the-workflows) | 1 |
 | [Documentation](#documentation) | 52 |
-| [Tools](#tools) | 552 |
+| [Tools](#tools) | 553 |
 | [Lists of films stored in R2 (no media files in git)](#lists-of-films-stored-in-r2-no-media-files-in-git) | 2 |
 | [Translation tables](#translation-tables) | 54 |
 | [Claude Code project settings](#claude-code-project-settings) | 1 |
@@ -51,7 +51,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Working notes of project 07, the electron beam](#working-notes-of-project-07-the-electron-beam) | 52 |
 | [Working notes of the Rotor Pendula study](#working-notes-of-the-rotor-pendula-study) | 86 |
 | [Working notes of the Droplet Collection study](#working-notes-of-the-droplet-collection-study) | 123 |
-| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1357 |
+| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1358 |
 
 ## Repository root
 
@@ -1361,12 +1361,13 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/fig13/paint_fractal_deep.py`](../tools/fig13/paint_fractal_deep.py) | 2.3 kB | Fig. 13 parting time: paints the deep runs; the 3 December viridis scale, several kicks per pixel averaged in linear light (superseded by watch_scale.py). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/paint_sweep_frames.py`](../tools/fig13/paint_sweep_frames.py) | 2.3 kB | Fig. 13 parting time: paints the kick maps of a shape sweep on the fixed warm scale with read-back proof, for the slider page; runs on Kaggle CPU. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/pdf/README.md`](../tools/fig13/pdf/README.md) | 2.7 kB | Fig. 13 PDF: how the one-file PDF of the page and its subpages is built, checked and stored. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`tools/fig13/pdf/assemble.py`](../tools/fig13/pdf/assemble.py) | 3.6 kB | Fig. 13 PDF: joins the page, the subpages and the derivation PDF; bookmarks, page numbers, pictures to 200 dpi. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`tools/fig13/pdf/book.cjs`](../tools/fig13/pdf/book.cjs) | 20.4 kB | Fig. 13 PDF: the main page printed by Chromium with cover, contents (page numbers from a second pass), film entries and station captures. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`tools/fig13/pdf/capture.cjs`](../tools/fig13/pdf/capture.cjs) | 12.1 kB | Fig. 13 PDF: stills of the thirteen live films, captures of the five stations and older film pages, the three subpages printed (reads the live site). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`tools/fig13/pdf/check.py`](../tools/fig13/pdf/check.py) | 5.4 kB | Fig. 13 PDF: checks targets, figure labels, raw TeX, links and text off the page; writes page pictures to look at. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/pdf/assemble.py`](../tools/fig13/pdf/assemble.py) | 3.6 kB | Fig. 13 PDF: joins the page, the subpages and the derivation PDF; bookmarks, page numbers. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/pdf/book.cjs`](../tools/fig13/pdf/book.cjs) | 21.8 kB | Fig. 13 PDF: the main page printed by Chromium with cover, contents (page numbers from a second pass), film entries and station captures. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/pdf/capture.cjs`](../tools/fig13/pdf/capture.cjs) | 14.1 kB | Fig. 13 PDF: stills of the thirteen live films, captures of the five stations and older film pages, the three subpages printed (reads the live site). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/pdf/check.py`](../tools/fig13/pdf/check.py) | 5.9 kB | Fig. 13 PDF: checks targets, figure labels, raw TeX, links and text off the page; writes page pictures to look at. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/pdf/films.json`](../tools/fig13/pdf/films.json) | 4.6 kB | Fig. 13 PDF: title and what you will see for each of the fifteen films, with where the words come from. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
-| [`tools/fig13/pdf/land.yml`](../tools/fig13/pdf/land.yml) | 4.8 kB | Fig. 13 PDF: temporary workflow for transit branches film-transit-pdf-* (never on main): build, check, and with transit/upload store in R2. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/pdf/land.yml`](../tools/fig13/pdf/land.yml) | 5.6 kB | Fig. 13 PDF: temporary workflow for transit branches film-transit-pdf-* (never on main): build, check, and with transit/upload store in R2. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/pdf/live_check.py`](../tools/fig13/pdf/live_check.py) | 798 B | Fig. 13 PDF: downloads each stored PDF through phyeinusul.com/r2/ and compares size and SHA-256 with the R2 index. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/pdf/names.py`](../tools/fig13/pdf/names.py) | 292 B | Fig. 13 PDF: prints the named destinations of a PDF with their pages (where each #id landed). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/pdf/shrink.py`](../tools/fig13/pdf/shrink.py) | 922 B | Fig. 13 PDF: shrinks the stills and captures to about 200 dpi of their printed size before printing. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/pdf/stills.py`](../tools/fig13/pdf/stills.py) | 2.6 kB | Fig. 13 PDF: stills cut by ffmpeg from the recorded films in R2 (Film 14 v2, Film 15, Figure 10.2 v2, Film 13, Figure 20.4 v4). | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -1458,7 +1459,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/i18n/ingest.py`](../tools/i18n/ingest.py) | 1.9 kB | Stores checked translations made outside the tables (page pieces, script strings, walkthrough prose). | [i18n.md](i18n.md) |
 | [`tools/i18n/package.json`](../tools/i18n/package.json) | 285 B | The parser wrap.cjs needs (acorn); npm install --prefix tools/i18n. | [i18n.md](i18n.md) |
 | [`tools/i18n/wrap.cjs`](../tools/i18n/wrap.cjs) | 3.7 kB | Wraps the reader-visible strings of a page's scripts in _t(), with a JavaScript parser (acorn). | [i18n.md](i18n.md) |
-| [`tools/inventory.py`](../tools/inventory.py) | 189.5 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
+| [`tools/inventory.py`](../tools/inventory.py) | 189.6 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
 | [`tools/kaggle/figures/build.py`](../tools/kaggle/figures/build.py) | 10.3 kB | One Kaggle notebook per figure: writes each figure notebook (every job of the figure in one table, JOB = check verifies the figure dataset, any job name reruns it with the stored code at its pinned commit) and its kernel-metadata.json. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb) | 7.0 kB | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json) | 421 B | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
@@ -2958,7 +2959,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/organiser/inventory-report.md`](../notes/fig13/organiser/inventory-report.md) | 20.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/organiser/state.md`](../notes/fig13/organiser/state.md) | 3.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/organiser/takeover-state.md`](../notes/fig13/organiser/takeover-state.md) | 4.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
-| [`notes/fig13/pdf/state.md`](../notes/fig13/pdf/state.md) | 2.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/pdf/state.md`](../notes/fig13/pdf/state.md) | 3.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 
 </details>
 
@@ -3058,7 +3059,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 |---|---|---|---|
 | [`notes/fig13/referee.md`](../notes/fig13/referee.md) | 26.7 kB | Fig. 13: the blind referee's report on the note. | [notes.md](notes.md) |
 
-<details><summary>163 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
+<details><summary>164 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
@@ -3079,6 +3080,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/runs/r2/eye-in-time-film.json`](../notes/fig13/runs/r2/eye-in-time-film.json) | 8.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/eye-in-time-preview.json`](../notes/fig13/runs/r2/eye-in-time-preview.json) | 861 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/eye-live-v1.json`](../notes/fig13/runs/r2/eye-live-v1.json) | 74.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/runs/r2/fig13-pdf.json`](../notes/fig13/runs/r2/fig13-pdf.json) | 430 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/fig13-scale-test.json`](../notes/fig13/runs/r2/fig13-scale-test.json) | 1.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/fig13-scale-v2.json`](../notes/fig13/runs/r2/fig13-scale-v2.json) | 2.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/film-c.json`](../notes/fig13/runs/r2/film-c.json) | 1.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |

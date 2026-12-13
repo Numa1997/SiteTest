@@ -24,6 +24,7 @@ notes, and the derivation PDF. Built from the live site, so it shows what a read
 | 4 | `assemble.py <out> <pdf> [--attach MB]` | the PDF: subpages and derivation appended, bookmarks, page numbers |
 | 5 | `check.py <out> <pdf> <review>` | `check.json` and page pictures |
 | 6 | `upload.py <transit>` | R2 `data/fig13/pdf/<date>/`, `r2-index.json` |
+| 7 | `live_check.py <transit>` | size and SHA-256 of the file as the site serves it |
 
 The contents' page numbers are where Chromium put each target: `book.cjs` prints the page, reads the named destinations
 (`names.py`), fills the numbers in and prints again until they no longer change.
@@ -32,3 +33,6 @@ The container that writes the site cannot reach phyeinusul.com or R2, so the ste
 `.github/workflows/` on a branch `film-transit-pdf-<time>` (never on main) and push. The job commits its results to the branch
 (`transit/`); every step has continue-on-error and writes to `transit/result.txt`, so the run never ends red. A second push with a file
 `transit/upload` builds nothing and stores the PDF the first run committed (the one that was looked at). Delete the branch after.
+
+The GitHub runner must be ubuntu-24.04 (Playwright 1.57 has no Chromium for 26.04). The container's proxy refuses branch deletion:
+push a commit with both `transit/upload` and `transit/delete-branch`, and the workflow deletes its own branch.

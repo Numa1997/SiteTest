@@ -555,3 +555,8 @@ with its live link; the three subpages printed whole; the derivation PDF at the 
 `film-transit-pdf-*` (the container cannot reach the site) and stores the result in R2 under `data/fig13/pdf/<date>/`, index in
 `notes/fig13/runs/r2/`. The films panel's words now also say that Film 1 counts energy from the pin (390.8 J) where the lecture note
 counts from both rods hanging still (410.4 J).
+
+The stored book (13 December 2026): <https://phyeinusul.com/r2/data/fig13/pdf/2026-12-12/fig13-story.pdf>, 493 pages,
+29.0 MB, SHA-256 `2730b4df…3e15` (index `notes/fig13/runs/r2/fig13-pdf.json`). Each chapter starts on a new page; WebGL and
+canvas pictures on the subpages are photographed on screen before printing (they print blank otherwise); `live_check.py` reads
+the stored file back through the site. A variant with the five MP4s attached was not made: they weigh 445 MB.

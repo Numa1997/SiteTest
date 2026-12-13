@@ -68,6 +68,10 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: python3 tools/fig13/pdf/upload.py transit >> transit/result.txt 2>&1 || echo "upload failed" >> transit/result.txt
+      - name: read the stored PDF back through the site (only with transit/upload)
+        if: hashFiles('transit/upload') != '' && hashFiles('transit/delete-branch') == ''
+        continue-on-error: true
+        run: python3 tools/fig13/pdf/live_check.py transit >> transit/result.txt 2>&1 || echo "live check failed" >> transit/result.txt
       - name: send the results back
         if: always()
         continue-on-error: true
