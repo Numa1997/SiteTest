@@ -86,4 +86,4 @@ edge, 0 overfull, lowest raster 458 dpi; PDF 16 503 698 bytes, SHA-256 25f768b4e
 5. Matplotlib style for figures (`style.py`): Latin Modern via `font_manager`, pdf.fonttype 42, transparent background.
 
 ## Open
-- R2: PDF and 8 previews to `data/fig13/book/short-2026-12-13/` (route: temporary transit branch; see the thread).
+- (done 13 Dec) R2: PDF and 9 previews in `data/fig13/book/short-2026-12-13/`, read back and checked at the public address (run 49171583242); index `notes/fig13/runs/r2/fig13-short-book.json`.

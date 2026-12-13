@@ -1,0 +1,67 @@
+{
+ "what": "Fig. 13 short book (91 pages, 16 x 24 cm) and 9 preview pages at 150 dpi",
+ "run": 49171583242,
+ "stored": "2026-12-13",
+ "files": [
+  {
+   "key": "data/fig13/book/short-2026-12-13/fig13-short-book.pdf",
+   "size": 16503698,
+   "sha256": "25f768b4edbb6d88d46821982c7c659e45bc8194daef4f763c6e5ad7b6d46e0e",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/short-2026-12-13/fig13-short-book.pdf"
+  },
+  {
+   "key": "data/fig13/book/short-2026-12-13/p-01.png",
+   "size": 219707,
+   "sha256": "acb7b06c05903c5f3bc6e42a63999c4a1fd8523a7706f7b768110637de8b6ade",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/short-2026-12-13/p-01.png"
+  },
+  {
+   "key": "data/fig13/book/short-2026-12-13/p-06.png",
+   "size": 141927,
+   "sha256": "0e9870dc3d7d3b6cf96d0035b3e015899da0fdf9734a461f59b230c8026eafbd",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/short-2026-12-13/p-06.png"
+  },
+  {
+   "key": "data/fig13/book/short-2026-12-13/p-09.png",
+   "size": 133377,
+   "sha256": "b5f53dc652e19ebaf7f9b1b1d2a3b1a3907763f3649cc54bc3cd1da835284ada",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/short-2026-12-13/p-09.png"
+  },
+  {
+   "key": "data/fig13/book/short-2026-12-13/p-13.png",
+   "size": 347005,
+   "sha256": "2eaddd2b677b7ec17c429d6ff3db27aa9fce1cdb78d1f419e96189ea85072dac",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/short-2026-12-13/p-13.png"
+  },
+  {
+   "key": "data/fig13/book/short-2026-12-13/p-40.png",
+   "size": 231540,
+   "sha256": "7137214ae06d7b0e45032025ea76c5b6be7e8a87429dc16284a61c4b26799b1f",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/short-2026-12-13/p-40.png"
+  },
+  {
+   "key": "data/fig13/book/short-2026-12-13/p-44.png",
+   "size": 154596,
+   "sha256": "626d895cc4b85ab6bc26798701c318fd5634f1a2ed0304ba1f5e46f946fbe9bd",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/short-2026-12-13/p-44.png"
+  },
+  {
+   "key": "data/fig13/book/short-2026-12-13/p-60.png",
+   "size": 257525,
+   "sha256": "c8076c665a53c74c8a68ccc9d4227e084c863cc5076a054a140899a45cf90032",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/short-2026-12-13/p-60.png"
+  },
+  {
+   "key": "data/fig13/book/short-2026-12-13/p-62.png",
+   "size": 113425,
+   "sha256": "8662d5ba8a70c9e6ab3aed4d290b93e743d1ba6e819971d5e3d4fcfcaa901620",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/short-2026-12-13/p-62.png"
+  },
+  {
+   "key": "data/fig13/book/short-2026-12-13/p-67.png",
+   "size": 194043,
+   "sha256": "46a11b98ab5b606ea697eeab13ff4bf9d7bf79d3db374f908b31ac2360885354",
+   "url": "https://phyeinusul.com/r2/data/fig13/book/short-2026-12-13/p-67.png"
+  }
+ ]
+}
