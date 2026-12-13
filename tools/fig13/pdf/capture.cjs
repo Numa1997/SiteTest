@@ -128,9 +128,12 @@ async function subpages(browser) {
             await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
             await page.waitForFunction(() => !document.querySelector('.paper') || document.querySelector('.paper.is-typeset'), null, { timeout: 60000 });
             await page.waitForTimeout(12000);
-            // a canvas (WebGL above all) prints blank or black: photograph each one on screen and put the photograph in its place
+            // a canvas (WebGL above all) or an embedded live page prints blank or black: photograph each on screen, put the photograph in its place
             let snaps = 0;
-            for (const h of await page.$$('canvas')) {
+            for (const h of await page.$$('canvas, iframe')) {
+                if (await h.evaluate(e => e.tagName === 'IFRAME')) {   // a lazy embedded page loads once it is on screen
+                    await h.evaluate(e => { e.loading = 'eager'; e.scrollIntoView({ block: 'center' }); }); await page.waitForTimeout(8000);
+                }
                 const box = await h.boundingBox().catch(() => null);
                 if (!box || box.width < 20 || box.height < 20) continue;
                 const buf = await h.screenshot({ type: 'jpeg', quality: 85 }).catch(() => null);
@@ -139,12 +142,16 @@ async function subpages(browser) {
                     const r = c.getBoundingClientRect(), img = document.createElement('img');
                     img.src = src; img.className = c.className; img.style.cssText = c.style.cssText;
                     img.style.width = r.width + 'px'; img.style.height = 'auto'; img.style.maxWidth = '100%'; img.style.display = 'block';
+                    img.style.maxHeight = '235mm'; img.style.objectFit = 'contain'; img.style.breakInside = 'avoid'; img.style.margin = '0 auto';
+                    img.style.position = 'static';
+                    // boxes sized by script for the live picture would stay tall and dark on paper: let them follow the photograph
+                    for (let a = c.parentElement; a && a !== document.body; a = a.parentElement) { a.style.height = 'auto'; a.style.minHeight = '0'; }
                     c.replaceWith(img);
                 }, 'data:image/jpeg;base64,' + buf.toString('base64'));
                 snaps++;
             }
             await page.waitForFunction(() => Array.from(document.images).every(i => i.complete), null, { timeout: 30000 }).catch(() => {});
-            await page.addStyleTag({ content: '.skip-link, .sim-nav, .fold-tools { display: none !important; } .station__frame iframe { display: none; }' });
+            await page.addStyleTag({ content: '.skip-link, .sim-nav, .fold-tools { display: none !important; }' });
             await page.emulateMedia({ media: 'print' });
             const file = `subpages/${name}.pdf`;
             await page.pdf({ path: path.join(OUT, file), format: 'A4', printBackground: true, margin: { top: '14mm', bottom: '18mm', left: '12mm', right: '12mm' } });

@@ -38,7 +38,7 @@ html, body { background: #fff !important; }
 .pdf-films-head, .pdf-part { break-before: page; }
 .pdf-part h2 { font: 400 34px/1.1 'Instrument Serif', serif; margin: 0 0 10px; }
 .pdf-part p, .pdf-part li { font: 14px/1.55 'IBM Plex Sans', sans-serif; }
-#pdf-cover { height: 262mm; display: flex; flex-direction: column; justify-content: center; break-after: page; font-family: 'IBM Plex Sans', sans-serif; color: #1c1518; }
+#pdf-cover { height: 240mm; display: flex; flex-direction: column; justify-content: center; break-after: page; font-family: 'IBM Plex Sans', sans-serif; color: #1c1518; }
 #pdf-cover .k { font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #7a1f2b; }
 #pdf-cover h1 { font: 400 52px/1.05 'Instrument Serif', serif; margin: 14px 0 10px; }
 #pdf-cover .sub { font: 400 24px/1.3 'Instrument Serif', serif; color: #3a2a2e; margin: 0 0 26px; }
@@ -56,7 +56,8 @@ html, body { background: #fff !important; }
 .pfig, figure, .katex-display, .eq-rows, table, .ptab { break-inside: avoid; }
 .ptab, .paper .ptab { overflow: visible !important; max-width: 100% !important; }
 .paper table { width: 100% !important; max-width: 100% !important; }
-.paper td, .paper th { white-space: normal !important; overflow-wrap: anywhere; word-break: normal; }
+.paper td, .paper th { white-space: normal !important; overflow-wrap: break-word; word-break: normal; }
+.paper td a, .paper td code { overflow-wrap: anywhere; word-break: break-all; }
 .ptab tbody tr { break-inside: avoid; }
 .ptab { break-inside: auto; }
 .inside__grid { display: block !important; }
