@@ -24,9 +24,18 @@ No simulation/Kaggle/film rendering. Never Numa's computer. Web: skill web-tool-
 ## Build (tools/fig13/pdf/, run in a GitHub job: the container cannot reach phyeinusul.com)
 capture.cjs (live-film stills, station captures, subpages printed) -> stills.py (ffmpeg stills from the R2 MP4s) -> book.cjs (main
 page printed by Chromium, transformed: cover, contents, film entries, station captures; 2-3 passes until contents page numbers
-are where the targets landed) -> assemble.py (append subpages + derivation PDF, bookmarks, footer page numbers, images to 200 dpi)
+are where the targets landed) -> assemble.py (append subpages + derivation PDF, bookmarks, footer page numbers, stills pre-shrunk by shrink.py; MuPDF rewrite_images removed because it broke Chromium patterns)
 -> check.py (targets, figure labels, raw TeX, links, off-page text, page pictures) -> upload.py (R2 put + read back).
 Workflow template land.yml on a branch film-transit-pdf-*; with transit/upload it only uploads the PDF committed by the earlier run.
 
+## Runs (all green)
+- Build 3, branch film-transit-pdf-234953, run 49042297579 (16 min): 465 pages, 30.5 MB, 65 bookmarks, 6 736 KaTeX, 0 errors,
+  0 raw TeX, 1 858 internal links ok, 0 site links bad, 6 outside links unreachable from the runner. Defects seen on the pages:
+  contents showed "ch-0" for chapters; appendix C sources table cut at the right; dashboard subpage page black (canvas).
+  Attachment variant not made (the MP4s are 445 MB).
+- Fixes committed (book.cjs: section.psec ids, table CSS, overflow report; capture.cjs: canvases photographed; check.py reports both).
+- Build 4, branch film-transit-pdf-000935, run 49044096293 (started 00:09 UTC 13 Dec). 234953 cleaned by a delete-branch push.
+- Runner must be ubuntu-24.04. The proxy refuses branch deletion from here: push transit/upload + transit/delete-branch instead.
+
 ## Left
-- first full build in Actions; look at the pages; fix; upload; index JSON; docs (docs/files.md); report.
+- look at build 4 pages; upload (push transit/upload); index JSON in notes/fig13/runs/r2/; delete branch; PR + merge; report.
