@@ -1,0 +1,85 @@
+page,block,kind,what,cause_key
+3,Contents,waste,Contents run 9 lines onto a second page; 83 % of the page blank,toc
+5,Sheet,print-ui,"Sheet printed with its on-screen buttons (Pause, Restart, Zoom, Whole, Energy, Rods) and chips",ui
+6,Films panel,waste,"Films-panel heading box alone on the page, 73 % blank",filmhead
+7,Films,waste,"""The fifteen films"" introduction alone, 84 % blank",filmhead
+8,Films 1-15,unreadable,"On-screen text inside the stills is about 1 mm high (4 portrait stills a row, 43 mm wide each); captions 7.5 pt mono",stills
+9,Film 1,split,"Third row of stills spills to its own page, 71 % blank (same on 11, 13, 16, 18, 23, 25)",stills
+30,Film 14,broken,Still at 1:26 is a black frame (probably a fade in the film; pick another time),stills
+33,Act I,orphan,"Kicker ""ACT I · WHAT THE MAP IS"" alone at the page foot, its heading on p. 34",orphan
+35,Act I,split,"Lower two thirds blank: the twin-test figure is pushed to p. 36, its caption ends on p. 37 (figure split from caption)",figsplit
+36,Act I,print-ui,"Printed instructions ""Tap the graph to pin an energy"" and a slider track",ui
+43,Act II,split,"Spin-and-fold box crosses the page break mid-sentence (""with I_s ="" … continues on p. 44); maths in the caption is plain text",boxsplit
+44,Act II,missing,"<details> ""The transformation, exactly"" printed closed: its content is not in the PDF",details
+45,Act III,orphan,"Kicker ""ACT III · WHY 60°"" alone at the page foot",orphan
+49,Act IV,waste,"Lower half blank: the lobes figure is pushed to p. 50; its caption ends on p. 51 with ""Tap the picture to pin""",figsplit
+52,Act IV,missing,"Fractal zoom shows ""Picture 1 of 7"" only: 6 of the 7 zoom pictures are not printed",carousel
+53,Act V,waste,Lower half blank before the catalogue,figsplit
+54,Act V,missing,"Catalogue shows only the first rows of its 228 closed drawings; the side panel wraps one word a line; select ""by energy"" and button ""half speed"" printed",catgrid
+56,Act VI,waste,"Two lines, then a blank page (96 % blank): the box ""The shape"" is pushed to p. 57 and still splits onto p. 58 (85 % blank)",figsplit
+60,Stations,orphan,"Station kicker ""captured … in 5 states"" at the page foot, captures on p. 61",orphan
+61,Stations,unreadable,Station captures: text inside them about 1 mm high,stills
+64,Note,orphan,Lecture-note title at the page foot; p. 65 holds only the abstract (57 % blank) because every chapter starts a new page,chapbreak
+69,Ch. 0,raw,"Symbol tables pp. 69-78 print plain-text notation: Q_i, ∂r_P/∂θ_i, t_b, I_s, χ_s, Γ_n, b_n … (not KaTeX)",symtab
+83,Ch. 1,cut,"Display ""C = 1·1·½ = ½ kg m²"" cut at the right after ""k""",eqclip
+86,Ch. 1,cut,"(1.11): words inside the display cut, ""the angular momentum of the whole pendulum abo[ut the pin]""",eqclip
+88,Ch. 1,cut,"(1.15): third member ""ṗ₁ = +C sin Δ …"" cut at the right (967 px of maths in a 488 px box)",eqclip
+92,Ch. 1,cut,"(1.19): sentence in the display; number cut to ""(""",eqclip
+93,Ch. 1,cut,"(1.20): same; number cut to ""(""",eqclip
+102,Ch. 2,cut,"K = … /(2(AB − C²)): last member cut, closing bracket missing",eqclip
+112,Ch. 3,cut,"(3.8): ""ιᵢωᵢ² = ΥᵢᵀUΥ[ᵢ]"" end and the number cut",eqclip
+125,Ch. 4,cut,"(4.10): number cut to ""(4.1""",eqclip
+152,Ch. 6,cut,K = 6/7(3.556)² − … result cut at the right,eqclip
+158,Ch. 7,cut,"(7.2): ""Bp₁ = Cp₂, p₁ = 3/2 p₂ (equal rods; the line of …"" text and number cut",eqclip
+162,Ch. 7,cut,"(7.8): cut at the right after ""= 7/12"" and its denominators sliced at the bottom (overflow-y: hidden)",eqclip
+183,Ch. 9,raw,"Source comment ""% anchor 9:epsilon"" printed as a paragraph; 19 such lines on pp. 183, 186-189, 192, 203-204, 207-209, 211, 220-222, 417",anchor
+189,Ch. 9,cut,"(9.12): number cut to ""(9.1""",eqclip
+203,Ch. 10,cut,(10.4): last fraction U₂ = μ/2 and the number cut,eqclip
+205,Ch. 10,cut,"(10.7): number cut to ""(10.""",eqclip
+207,Ch. 10,tight,(10.11): number touches the fraction,eqclip
+211,Ch. 10,cut,"(10.13): number cut to ""(10""",eqclip
+212,Ch. 10,cut,"(10.15): number jammed against ""(ω in 1/t₀)"" and cut",eqclip
+213,Ch. 10,waste,"Figure 10.1 then 60 % blank; Figure 10.2 stills on p. 214, its caption on p. 215 in 7.9 pt",figsplit
+221,Ch. 11,cut,"(11.4): ""q, k whole numbers with no common facto[r]"" and number cut",eqclip
+232,Ch. 12,cut,(12.2): number cut off entirely,eqclip
+235,Ch. 12,cut,"(12.6): number cut to ""(1""",eqclip
+236,Ch. 12,cut,"Display ""∮p·dθ = ∮L dθ₂ = the area enclosed by the loop in the (θ₂, L)"" cut at the right",eqclip
+238,Ch. 12,cut,"(12.10): number cut to ""(12.10"" against the text",eqclip
+244,Ch. 12,cut,"(12.12): a whole sentence set as display maths; only ""For each fraction q/k at which the map twists, a small d…"" prints (1378 px in a 478 px box). The Poincaré-Birkhoff statement is lost",eqclip
+257,Ch. 13,cut,"(13.2): number cut to ""(""",eqclip
+266,Ch. 14,orphan,"Heading ""14.2 The motor in the equations"" and an empty box top alone at the page foot",orphan
+271,Ch. 14,cut,"(14.5): weight vector ""w = (1, 1, 0.05, 0.0[5])"" and number cut",eqclip
+274,Ch. 14,cut,"(14.8): number cut to ""(14.8""",eqclip
+275,Ch. 14,cut,"Step-4 display ""(Φₙδzₙ + bₙτₙ…"" cut at the right (bracket and Π factor missing)",eqclip
+294,Ch. 15,broken,"Colour-stop table: hex codes broken inside the token (""#6a0|010"", ""#d0|102|0"", ""#ff6|b5e"")",breakall
+295,Ch. 15,dup,Film 14 shown again as 12 stills (pp. 296-297) after pp. 30-31; p. 295 45 % blank; caption 7.9 pt,dupstills
+305,Ch. 16,cut,"(16.3a): number cut to ""(16.3""",eqclip
+308,Ch. 16,cut,(16.7) and the K_min display: right ends and the number cut,eqclip
+310,Ch. 16,tight,(16.10): number touches the maths,eqclip
+321,Ch. 17,cut,"V(θ) display ""0 ≤ V ≤ 2U₁ + 2U₂ ="" cut; heading ""17.2 The breathing ellipse…"" orphaned at the foot",eqclip
+330,Ch. 17,overlap,(17.11): the two rows of the display overprint (denominators of row 1 run into numerators of row 2),eqrows
+337,Ch. 17,dup,Film 13 shown again as 12 stills (pp. 337-338) after pp. 28-29,dupstills
+348,Ch. 18,cut,"""χ = 60°, 120°, 240°, 300° (that is ±χs and 180° ± χs"" closing and number cut",eqclip
+352,Ch. 18,cut,(18.4): number cut,eqclip
+353,Ch. 18,cut,"(18.5): number cut to ""(18.5""",eqclip
+377,Ch. 20,split,Eye-live station: 5 captures split 2 + 3 over pp. 377-378 (p. 378 60 % blank); captures unreadable,stills
+379,Ch. 20,waste,"Figure 20.3 alone, 55 % blank",figsplit
+380,Ch. 20,split,Figure 20.4 stills split over pp. 380-381; caption 7.9 pt,stills
+389,Ch. 21,cut,"URL ""https://folk.ntnu.no/…/papers/031[2.pdf]"" cut at the box edge",url
+392,Ch. 21,waste,"One line of sources on the page, 92 % blank",chapbreak
+415,App. B,orphan,"Run-in heading ""The films panel"" alone at the page foot",orphan
+416,App. B,unreadable,Figure B.1 (phases of the catch program): labels 6.8 pt in a 60 mm wide diagram,smallfig
+417,App. B,waste,Register B.6: 6 pages (417-422) for 29 rows; cells 2-4 words a line,tables
+425,App. C,waste,"Sources table C: 16 pages (425-440) for 33 entries; every page 25-50 % blank because rows may not break; URLs broken every few characters (""htt|p://www.scholarpedi|a.org"")",tables
+441,Closing,overlap,"The three older-film-page links under the captures overprint each other; part set in IBM Plex Sans, not the note's serif",closing
+442,Dashboard,waste,"Title, then 70 % blank (the dark dashboard picture goes to p. 443)",figsplit
+446,Dashboard,missing,Empty beige panel filling 75 % of the page,emptypanel
+447,Hunt,split,"Garden of 14 orbits split over pp. 447-448; heading ""The bench"" orphaned at the foot of p. 448",figsplit
+450,Hunt,cut,"Hunt note (1): number cut to ""(1""",eqclip
+451,Hunt,cut,"Hunt note (2): ""q, k whole numbers with no common factor. ("" number cut",eqclip
+455,Hunt,missing,"Empty beige panel, 30 % of the page",emptypanel
+456,Catch,waste,"Title, then 70 % blank (the station photo goes to p. 457)",figsplit
+457,Catch,unreadable,Station photo: its labels about 1 mm high,stills
+472,Catch,cut,"Controller pseudo-code: lines cut at the right (""until the reade[r]"", ""-> wait when |E"", ""catch w…"")",preclip
+476,Catch,missing,"Empty beige panel, 35 % of the page",emptypanel
+477,Derivation,unreadable,"Derivation PDF (pp. 477-493) set at 8.1 pt with 12.2 pt leading: half the size of the rest; pp. 489, 492 half blank",deriv
