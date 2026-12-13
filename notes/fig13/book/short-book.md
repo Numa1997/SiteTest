@@ -69,9 +69,12 @@ New book: front matter 5 pages, Parts I-VI 52 (with 6 part pages), films 6, deri
 
 ## Films
 Films 1-13 are live: three stills each at 18 %, 50 % and 82 % of the film, drawn by the film page itself from `public/`
-(`stills.cjs`). Films 14 and 15 are recordings in R2; the container cannot reach R2 (proxy 403), so they show their poster
-(`public/images/fig13/films/14.webp`, `15.webp`). A temporary workflow to fetch R2 stills was refused by the session's
-safety check; a decision card asked Numa (13 Dec); no answer yet.
+(`stills.cjs`). Films 14 and 15 are recordings in R2, which the container cannot reach (proxy 403). With Numa's yes on the
+decision card (13 Dec), a temporary workflow `book-fetch.yml` (run 49164483863, green) downloaded both MP4s from
+https://phyeinusul.com/r2/<key> and cut three frames each with ffmpeg at 18/50/82 % (film 14: 68.8, 191.0, 313.2 s of 382 s;
+film 15: 97.9, 272.0, 446.1 s of 544 s; 1080 x 1920 scaled to 640 px wide). They were copied into the work directory's
+`films/` with entries in `stills.json`; neither the workflow nor the frames are on main. Rebuilt book: 91 pages, 0 ink at the
+edge, 0 overfull, lowest raster 458 dpi; PDF 16 503 698 bytes, SHA-256 25f768b4edbb6d88...
 
 ## A LaTeX house-style skill should hold
 1. The page (16 × 24 cm, margins, margin column), the fonts and their roles, the colour names and values, as one preamble file.
@@ -84,4 +87,3 @@ safety check; a decision card asked Numa (13 Dec); no answer yet.
 
 ## Open
 - R2: PDF and 8 previews to `data/fig13/book/short-2026-12-13/` (route: temporary transit branch; see the thread).
-- Films 14, 15: three real stills each once R2 can be read.
