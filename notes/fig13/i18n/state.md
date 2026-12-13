@@ -50,3 +50,17 @@ coordinator says the merged page is live.
    page. Re-rendering films per language would need renders (compute): only if Numa asks.
 5. Remove Fig. 13 from the English-only default (drop `FIG13` from ENGLISH_ONLY), run `build.py`, `--check` green (also regenerate
    the stale Circular Wave Interference pages), screenshots en/de/ar at 1100 and 390 px, docs, PR, merge, verify live.
+
+## Full pass (started 13 Dec 2026 23:00 Berlin+1, after the coordinator said the one-story page is live, PR 304/306)
+- Pieces still missing: main page 2657 (92 000 words), subpages 403 (9 000 words), 10 script strings. Split into 12 batches
+  (`notes/fig13/i18n/full/batches.py`), tags and maths masked as ⟪n tag⟫; translators follow `notes/fig13/i18n/full/BRIEF.md`;
+  `check.py` unmasks and runs apply_review's checks; `check.py <dir> <lang> --assemble` writes fill.py input per page.
+- Work copy (batches, masks, translators' output): /mnt/project-files/i18n-fig13/work/batches/ (project files, not git).
+- 24 translators (one per batch and language) started 23:00 UTC; all but one stopped at 23:05 UTC on the account's 5-hour usage
+  limit (resets 00:20 UTC). Done when stopped: about 1 900 of 5 700 entries pass the checker; ar b03 complete.
+- Arabic terms that differ between batches, to unify before joining: "The working" (التفصيل / خطوات الحساب / الحساب / الاشتقاق /
+  التفاصيل), "leaf" (الصحيفة / الصفحة), "floor" (الأرضيّة / الطابق).
+- Stations: `_t()` wrapping (line-neutral) done in scripts/fig13-catalogue.js, fig13-eye.js, fig13-families.js, fig13-ratios.js
+  (rest: ratios notes lines 165-198, fig13-straight.js); then add these scripts to SCRIPTS in build.py and translate strings.json.
+- Still to do: page head markers (i18n.css link, I18N-ALTERNATES after fold.css line 13, I18N-SWITCH after </nav> line 403),
+  drop FIG13 from ENGLISH_ONLY, build, --check, screenshots, film subtitle plan, docs, PR, merge, live check.

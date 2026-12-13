@@ -47,11 +47,11 @@
         grid.textContent = '';
         for (const o of list) {
             const b = document.createElement('button'); b.type = 'button'; b.className = 'cat__tile'; b.dataset.i = o.i; b.style.setProperty('--k', COL[kind(o)]);
-            b.setAttribute('aria-label', `Closed drawing: upper rod ${o.n1} turns, lower rod ${o.n2} turns per lap, ${(o.E + 19.6).toFixed(0)} joules, period ${o.T.toFixed(2)} seconds, ${kind(o)}`);
+            b.setAttribute('aria-label', _t('Closed drawing: upper rod {n1} turns, lower rod {n2} turns per lap, {E} joules, period {T} seconds, {kind}', { n1: o.n1, n2: o.n2, E: (o.E + 19.6).toFixed(0), T: o.T.toFixed(2), kind: _t(kind(o)) }));
             b.innerHTML = `<canvas></canvas><span>(${o.n1}, ${o.n2})</span><small>${(o.E + 19.6).toFixed(0)} J · ${o.T.toFixed(2)} s</small>`;
             b.onclick = () => choose(o, true); grid.append(b); if (io) io.observe(b); else paint(b);
         }
-        $('cat-count').textContent = `${list.length} of ${O.length} closed drawings`;
+        $('cat-count').textContent = _t('{k} of {n} closed drawings', { k: list.length, n: O.length });
         mark();
     }
     function mark() { grid.querySelectorAll('.cat__tile').forEach(b => b.classList.toggle('is-on', sel && +b.dataset.i === sel.i)); }
@@ -63,14 +63,14 @@
     function choose(o, scroll) {
         sel = o; st = [0, 0, o.p1, o.p2]; ideal = lap(o, 1400); trail = []; tSim = 0; pushed = false; mark();
         const kd = kind(o), lam = Math.abs(o.s) > 2 ? Math.log((Math.abs(o.s) + Math.sqrt(o.s * o.s - 4)) / 2) : 0;
-        $('cat-name').textContent = o.n1 === 0 ? `Butterfly: the lower rod turns ${Math.abs(o.n2)} times per lap, the upper rod only swings` : `Rotating orbit of ${o.k} lobes: upper rod ${o.n1} turn${Math.abs(o.n1) === 1 ? '' : 's'}, lower rod ${o.n2} per lap`;
-        $('cat-facts').innerHTML = `<dt>strike p₁, p₂</dt><dd>${o.p1.toFixed(4)}, ${o.p2.toFixed(4)} kg·m²/s</dd><dt>energy</dt><dd>${(o.E + 19.6).toFixed(1)} J, counted from hanging still</dd><dt>period</dt><dd>${o.T.toFixed(4)} s</dd><dt>stability index</dt><dd>${o.s.toFixed(3)} · ${kd}</dd>`;
-        $('cat-say').textContent = kd === 'stable' ? 'Stable: a small push only makes the drawing wobble around itself. Press Push and watch it stay.'
-            : kd === 'neutral' ? 'Neutral: a small push makes the drawing drift slowly; it neither snaps back nor runs away.'
-            : `Unstable: a small push grows about ${Math.exp(lam).toFixed(1)} times every lap${o.s < -2 ? ', flipping sides each lap' : ''}. Press Push and watch it come apart.`;
+        $('cat-name').textContent = o.n1 === 0 ? _t('Butterfly: the lower rod turns {n} times per lap, the upper rod only swings', { n: Math.abs(o.n2) }) : (Math.abs(o.n1) === 1 ? _t('Rotating orbit of {k} lobes: upper rod {n1} turn, lower rod {n2} per lap', { k: o.k, n1: o.n1, n2: o.n2 }) : _t('Rotating orbit of {k} lobes: upper rod {n1} turns, lower rod {n2} per lap', { k: o.k, n1: o.n1, n2: o.n2 }));
+        $('cat-facts').innerHTML = `<dt>${_t('strike p₁, p₂')}</dt><dd>${o.p1.toFixed(4)}, ${o.p2.toFixed(4)} kg·m²/s</dd><dt>${_t('energy')}</dt><dd>${_t('{E} J, counted from hanging still', { E: (o.E + 19.6).toFixed(1) })}</dd><dt>${_t('period')}</dt><dd>${o.T.toFixed(4)} s</dd><dt>${_t('stability index')}</dt><dd>${o.s.toFixed(3)} · ${_t(kd)}</dd>`;
+        $('cat-say').textContent = kd === 'stable' ? _t('Stable: a small push only makes the drawing wobble around itself. Press Push and watch it stay.')
+            : kd === 'neutral' ? _t('Neutral: a small push makes the drawing drift slowly; it neither snaps back nor runs away.')
+            : (o.s < -2 ? _t('Unstable: a small push grows about {g} times every lap, flipping sides each lap. Press Push and watch it come apart.', { g: Math.exp(lam).toFixed(1) }) : _t('Unstable: a small push grows about {g} times every lap. Press Push and watch it come apart.', { g: Math.exp(lam).toFixed(1) }));
         speed = o.T < 1.2 ? .25 : .5; $('cat-speed').value = String(speed);
         if (!playing) { playing = true; last = null; requestAnimationFrame(tick); }
-        $('cat-play').textContent = 'Pause'; drawView();
+        $('cat-play').textContent = _t('Pause'); drawView();
         if (scroll) $('cat-viewer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     function sizeView() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(vc.clientWidth * dpr); if (w && vc.width !== w) { vc.width = w; vc.height = w; } }
@@ -84,7 +84,7 @@
         c.strokeStyle = '#fff6ea'; c.lineWidth = 4 * dpr; c.lineCap = 'round'; c.beginPath(); c.moveTo(w / 2, w / 2); c.lineTo(x1, y1); c.lineTo(x2, y2); c.stroke();
         c.fillStyle = '#7a1f2b'; c.strokeStyle = '#fff6ea'; c.lineWidth = 1.5 * dpr; for (const [x, y] of [[w / 2, w / 2], [x1, y1]]) { c.beginPath(); c.arc(x, y, 5 * dpr, 0, 7); c.fill(); c.stroke(); }
         c.fillStyle = 'rgba(245,241,234,.7)'; c.font = `${Math.round(12 * dpr)}px "IBM Plex Mono", monospace`; c.textAlign = 'left'; c.textBaseline = 'top';
-        c.fillText(`t = ${tSim.toFixed(2)} s · lap ${(tSim / sel.T).toFixed(1)}${pushed ? ' · pushed' : ''}`, 8 * dpr, 8 * dpr);
+        c.fillText((pushed ? _t('t = {t} s · lap {lap} · pushed', { t: tSim.toFixed(2), lap: (tSim / sel.T).toFixed(1) }) : _t('t = {t} s · lap {lap}', { t: tSim.toFixed(2), lap: (tSim / sel.T).toFixed(1) })), 8 * dpr, 8 * dpr);
     }
     function tick(ts) {
         if (!playing || !sel) return;
@@ -95,17 +95,17 @@
         }
         last = ts; drawView(); requestAnimationFrame(tick);
     }
-    $('cat-play').onclick = () => { playing = !playing; last = null; $('cat-play').textContent = playing ? 'Pause' : 'Play'; if (playing) requestAnimationFrame(tick); };
+    $('cat-play').onclick = () => { playing = !playing; last = null; $('cat-play').textContent = playing ? _t('Pause') : _t('Play'); if (playing) requestAnimationFrame(tick); };
     $('cat-push').onclick = () => { if (!st) return; st[0] += 0.02; pushed = true; drawView(); };       // a push: the upper rod turned by 0.02 rad (1.1 degrees)
     $('cat-again').onclick = () => { if (sel) choose(sel, false); };
     $('cat-speed').onchange = e => { speed = +e.target.value; };
     $('cat-sheet').onclick = () => { const F = window.__fig13; if (!sel || !F || !F.strikeAt) return; F.strikeAt(sel.p1, sel.p2); const s = $('sheet'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting && !seen) { seen = true; playing = true; last = null; $('cat-play').textContent = 'Pause'; requestAnimationFrame(tick); }
-        else if (!e.isIntersecting && playing) { playing = false; $('cat-play').textContent = 'Play'; }
+        if (e.isIntersecting && !seen) { seen = true; playing = true; last = null; $('cat-play').textContent = _t('Pause'); requestAnimationFrame(tick); }
+        else if (!e.isIntersecting && playing) { playing = false; $('cat-play').textContent = _t('Play'); }
     }), { threshold: .05 }).observe($('cat-viewer'));
     if ('ResizeObserver' in window) new ResizeObserver(() => drawView()).observe(vc);
     build();
-    choose(O.find(o => o.hunt && o.n1 === 0 && o.n2 === 24) || O[0], false); playing = false; $('cat-play').textContent = 'Play';   // the butterfly waits, drawn, until the viewer is on screen
+    choose(O.find(o => o.hunt && o.n1 === 0 && o.n2 === 24) || O[0], false); playing = false; $('cat-play').textContent = _t('Play');   // the butterfly waits, drawn, until the viewer is on screen
     window.__fig13cat = { orbits: O, kind, choose, state: () => ({ sel: sel && sel.i, t: tSim, st: st && st.slice(), playing, pushed }), lap };
 })();

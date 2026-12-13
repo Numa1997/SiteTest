@@ -71,7 +71,7 @@
     const STATS = {};
 
     // ---------------------------------------------------------------- the timeline: five steps, 30 s
-    const STEP = [[0, 9, 'One strike, two twins'], [9, 15, 'Every strike'], [15, 21, 'Energy draws ellipses'], [21, 25, 'The iris'], [25, 31, 'The lashes']];
+    const STEP = [[0, 9, _t('One strike, two twins')], [9, 15, _t('Every strike')], [15, 21, _t('Energy draws ellipses')], [21, 25, _t('The iris')], [25, 31, _t('The lashes')]];
     const TEND = 31;
     let t = 0, playing = false, last = null, night = true, pinK = null, asp = 16 / 9;
     const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u), seg = (a, b) => ease((t - a) / (b - a));
@@ -118,7 +118,7 @@
         // axes
         c.strokeStyle = K_.rule; c.lineWidth = dpr; c.beginPath(); c.moveTo(0, Y(0)); c.lineTo(W, Y(0)); c.moveTo(X(0), 0); c.lineTo(X(0), Hh); c.stroke();
         c.fillStyle = K_.soft; c.font = `${Math.round(12 * dpr)}px "IBM Plex Mono", monospace`; c.textBaseline = 'alphabetic';
-        c.textAlign = 'right'; c.fillText('p₁ (upper rod) →', W - 6 * dpr, Y(0) - 6 * dpr); c.textAlign = 'left'; c.fillText('↑ p₂ (lower rod)', X(0) + 6 * dpr, 16 * dpr);
+        c.textAlign = 'right'; c.fillText(_t('p₁ (upper rod) →'), W - 6 * dpr, Y(0) - 6 * dpr); c.textAlign = 'left'; c.fillText(_t('↑ p₂ (lower rod)'), X(0) + 6 * dpr, 16 * dpr);
         // the map: before step 2 only the demo pixels; during step 2 it fills from the top; afterwards whole
         if (map) {
             const reveal = t < 9 ? 0 : t < 15 ? seg(9.4, 14.4) : 1;
@@ -127,7 +127,7 @@
                 c.save(); c.globalAlpha = .95; c.imageSmoothingEnabled = S * 2 * PW / MW < 2 * dpr;
                 c.drawImage(map, 0, 0, MW, rows, X(-PW), Y(PH), 2 * PW * S, 2 * PH * S * rows / MH); c.restore();
                 if (reveal < 1) { const yl = Y(PH) + 2 * PH * S * rows / MH; c.strokeStyle = rgba(K_.rose, .9); c.lineWidth = 2 * dpr; c.beginPath(); c.moveTo(Math.max(0, X(-PW)), yl); c.lineTo(Math.min(W, X(PW)), yl); c.stroke();
-                    label(c, small() ? `${Math.round(reveal * MW * MH).toLocaleString('en')} strikes` : `${Math.round(reveal * MW * MH).toLocaleString('en')} of 921,600 strikes, each with its twin`, 8 * dpr, yl + 16 * dpr, K_.ink); }
+                    label(c, small() ? _t('{n} strikes', { n: Math.round(reveal * MW * MH).toLocaleString('en') }) : _t('{n} of 921,600 strikes, each with its twin', { n: Math.round(reveal * MW * MH).toLocaleString('en') }), 8 * dpr, yl + 16 * dpr, K_.ink); }
             }
         }
         // step 1: two strikes and their twins
@@ -153,9 +153,9 @@
             if (kc > 0 && kc < 196 && t < 25) label(c, `${kc.toFixed(1)} J`, X(Math.sqrt(kc / K(1, 0))) + 6 * dpr, Y(0) + 14 * dpr, K_.ink);
             // labels
             const pa = seg(16.8, 17.6), ia = seg(19.6, 20.4);
-            if (pa > 0) { c.globalAlpha = pa; label(c, small() ? 'pupil · < 9.8 J · 0 % chaotic' : `pupil: below 9.8 J no rod can go over the top · ${pct(STATS.pupil, 1)} chaotic`, X(0) + 10 * dpr, Y(0) + 34 * dpr, K_.pupil); c.globalAlpha = 1; }
-            if (ia > 0) { c.globalAlpha = ia; const r = Math.sqrt(LIM[2] / K(Math.cos(.39), Math.sin(.39))); label(c, small() ? `iris · 29–39 J · ${pct(STATS.iris, 1)}` : `iris: 29.4 to 39.2 J, a rod just goes over · ${pct(STATS.iris, 1)} chaotic`, X(r * Math.cos(.39)) + 8 * dpr, Y(r * Math.sin(.39)) - 18 * dpr, K_.iris); c.globalAlpha = 1; }
-            if (t >= 23.6) { c.globalAlpha = seg(23.6, 24.4); const r = Math.sqrt(196 / K(-.2, 1)); label(c, small() ? '196 J · chaos fades' : '196 J: gravity is now small, chaos fades out', X(-.2 * r) - 8 * dpr, Y(r) - 14 * dpr, K_.soft, 'right'); c.globalAlpha = 1; }
+            if (pa > 0) { c.globalAlpha = pa; label(c, small() ? _t('pupil · < 9.8 J · 0 % chaotic') : _t('pupil: below 9.8 J no rod can go over the top · {p} chaotic', { p: pct(STATS.pupil, 1) }), X(0) + 10 * dpr, Y(0) + 34 * dpr, K_.pupil); c.globalAlpha = 1; }
+            if (ia > 0) { c.globalAlpha = ia; const r = Math.sqrt(LIM[2] / K(Math.cos(.39), Math.sin(.39))); label(c, small() ? _t('iris · 29–39 J · {p}', { p: pct(STATS.iris, 1) }) : _t('iris: 29.4 to 39.2 J, a rod just goes over · {p} chaotic', { p: pct(STATS.iris, 1) }), X(r * Math.cos(.39)) + 8 * dpr, Y(r * Math.sin(.39)) - 18 * dpr, K_.iris); c.globalAlpha = 1; }
+            if (t >= 23.6) { c.globalAlpha = seg(23.6, 24.4); const r = Math.sqrt(196 / K(-.2, 1)); label(c, small() ? _t('196 J · chaos fades') : _t('196 J: gravity is now small, chaos fades out'), X(-.2 * r) - 8 * dpr, Y(r) - 14 * dpr, K_.soft, 'right'); c.globalAlpha = 1; }
             // the lashes
             if (t >= 25.8) {
                 const u = seg(25.8, 28.4), big = 3 * Math.max(PW, PH);
@@ -201,7 +201,7 @@
         c.strokeStyle = i ? K_.iris : K_.pupil; c.lineWidth = 1.5 * dpr; c.beginPath();
         for (let k = 0; k <= j; k++) { const x = gx0 + gw * k / (n - 1), y = yy(D.fr[k][4]); k ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
         c.fillStyle = K_.soft; c.font = `${Math.round(11 * dpr)}px "IBM Plex Mono", monospace`; c.textAlign = 'left'; c.textBaseline = 'top';
-        c.fillText('twins apart (log)', gx0 + 3 * dpr, gy0 + 2 * dpr);
+        c.fillText(_t('twins apart (log)'), gx0 + 3 * dpr, gy0 + 2 * dpr);
         c.textBaseline = 'alphabetic'; c.fillStyle = K_.ink; c.font = `${Math.round(12 * dpr)}px "IBM Plex Mono", monospace`;
         c.fillText(`t = ${(u * STEPS * H).toFixed(1)} s`, x0 + 10 * dpr, y0 + ph - 9 * dpr);
     }
@@ -219,23 +219,23 @@
         for (const s of [0, .25, .5, .75, 1]) { c.beginPath(); c.moveTo(l, yv(s)); c.lineTo(l + pw, yv(s)); c.stroke(); c.fillText(`${s * 100}%`, l - 5 * dpr, yv(s)); }
         c.textAlign = 'center'; c.textBaseline = 'top';
         for (const k of [1, 10, 100, 1000]) c.fillText(`${k} J`, xk(k), tp + ph + 6 * dpr);
-        c.fillText(small() ? 'energy of the strike →' : 'energy of the strike, K (log scale) →', l + pw * .5, tp + ph + 19 * dpr);
+        c.fillText(small() ? _t('energy of the strike →') : _t('energy of the strike, K (log scale) →'), l + pw * .5, tp + ph + 19 * dpr);
         // the zones
         const zone = (a, b, colr, txt) => { c.fillStyle = colr; c.fillRect(xk(a), tp, xk(b) - xk(a), ph); };
         zone(KLO, LIM[0], night ? 'rgba(143,227,208,.08)' : 'rgba(29,127,110,.07)'); zone(LIM[1], LIM[2], night ? 'rgba(255,210,122,.10)' : 'rgba(168,103,10,.08)');
         c.setLineDash([4 * dpr, 4 * dpr]);
         for (const [k, colr] of [[LIM[0], K_.pupil], [LIM[1], K_.iris], [LIM[2], K_.iris], [196, K_.soft]]) { c.strokeStyle = colr; c.beginPath(); c.moveTo(xk(k), tp); c.lineTo(xk(k), tp + ph); c.stroke(); }
         c.setLineDash([]);
-        c.textBaseline = 'top'; c.textAlign = 'left'; c.fillStyle = K_.pupil; c.fillText('pupil', xk(1.2), tp + 4 * dpr);
-        c.fillStyle = K_.iris; c.fillText('iris', xk(LIM[1]) + 3 * dpr, tp + 4 * dpr);
-        c.fillStyle = K_.soft; if (!small()) c.fillText('lashes only', xk(260), tp + 4 * dpr);
+        c.textBaseline = 'top'; c.textAlign = 'left'; c.fillStyle = K_.pupil; c.fillText(_t('pupil'), xk(1.2), tp + 4 * dpr);
+        c.fillStyle = K_.iris; c.fillText(_t('iris'), xk(LIM[1]) + 3 * dpr, tp + 4 * dpr);
+        c.fillStyle = K_.soft; if (!small()) c.fillText(_t('lashes only'), xk(260), tp + 4 * dpr);
         // the curve
         if (bins.length) {
             c.beginPath(); let first = true;
             for (const b of bins) { if (b.share === null || b.n < 40) continue; const x = xk(Math.sqrt(b.k0 * b.k1)), y = yv(b.share); first ? c.moveTo(x, y) : c.lineTo(x, y); first = false; }
             c.strokeStyle = rgba(K_.rose, 1); c.lineWidth = 2.4 * dpr; c.stroke();
             for (const b of bins) { if (b.share === null || b.n < 40) continue; c.fillStyle = rgba(K_.rose, 1); c.beginPath(); c.arc(xk(Math.sqrt(b.k0 * b.k1)), yv(b.share), 2.4 * dpr, 0, 7); c.fill(); }
-        } else { c.fillStyle = K_.soft; c.textAlign = 'center'; c.fillText('reading the map…', l + pw / 2, tp + ph / 2); }
+        } else { c.fillStyle = K_.soft; c.textAlign = 'center'; c.fillText(_t('reading the map…'), l + pw / 2, tp + ph / 2); }
         // the animation's energy, and the reader's pin
         const kc = t >= 15 && t < 25 ? curK() : 0;
         if (kc > KLO) { c.strokeStyle = K_.ink; c.lineWidth = 2 * dpr; c.beginPath(); c.moveTo(xk(kc), tp); c.lineTo(xk(kc), tp + ph); c.stroke(); }
@@ -246,22 +246,22 @@
     function pinAt(k) {
         pinK = Math.min(KHI * .99, Math.max(KLO * 1.01, k)); const b = binOf(pinK);
         $('eye-read').textContent = b && b.share !== null
-            ? `K = ${fmtK(pinK)} J: of the strikes with ${fmtK(b.k0)} to ${fmtK(b.k1)} J, ${(100 * b.share).toFixed(1)} % are chaotic (${b.n.toLocaleString('en')} pixels of the map). Its ellipse is drawn on the eye.`
+            ? _t('K = {K} J: of the strikes with {a} to {b} J, {p} % are chaotic ({n} pixels of the map). Its ellipse is drawn on the eye.', { K: fmtK(pinK), a: fmtK(b.k0), b: fmtK(b.k1), p: (100 * b.share).toFixed(1), n: b.n.toLocaleString('en') })
             : `K = ${fmtK(pinK)} J`;
         $('eye-unpin').hidden = false; draw();
     }
     gv.addEventListener('pointerdown', e => { if (!GX) return; const r = gv.getBoundingClientRect(), x = (e.clientX - r.left) * dpr; const u = (x - GX.l) / GX.pw; if (u < 0 || u > 1) return;
         pinAt(Math.exp(Math.log(KLO) + u * (Math.log(KHI) - Math.log(KLO)))); });
     gv.addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); pinAt((pinK || LIM[2]) * (e.key === 'ArrowRight' ? 1.1 : 1 / 1.1)); });
-    $('eye-unpin').onclick = () => { pinK = null; $('eye-unpin').hidden = true; $('eye-read').textContent = 'Tap the graph to pin an energy: its share is read here and its ellipse is drawn on the eye.'; draw(); };
+    $('eye-unpin').onclick = () => { pinK = null; $('eye-unpin').hidden = true; $('eye-read').textContent = _t('Tap the graph to pin an energy: its share is read here and its ellipse is drawn on the eye.'); draw(); };
 
     // ---------------------------------------------------------------- words, buttons, clock
     const SAY = [
-        () => `Every point of the sheet is one experiment: the pendulum hangs still and is struck with the momenta (p₁, p₂). A twin is struck the same way, its upper rod turned by 0.0001 rad. For 6.67 s the page measures how far apart the two get. ${DEMO[0].v < .05 ? 'In the pupil (green) they stay together: v = ' + DEMO[0].v.toFixed(2) + '.' : ''} In the iris (yellow) they part: v = ${DEMO[1].v.toFixed(3)} computed now in your browser, ${mv(1)} read from the map.`,
-        () => 'The same measurement for 921,600 strikes, one per pixel, gives the map behind Fig. 13: bright where twins part (chaos), dark where they stay together.',
-        () => 'Strikes that give the pendulum the same energy lie on an ellipse. Below 9.8 J the lower rod cannot be lifted over the top: that ellipse is the pupil, and nothing inside it is chaotic.',
-        () => `Around it, from 9.8 J, a rod can go over the top, and gravity decides at each near-miss whether it does. That ring is the iris: between 29.4 and 39.2 J ${pct(STATS.iris, 1)} of strikes are chaotic. By 196 J chaos has nearly gone.`,
-        () => 'Far out the strike is much stronger than gravity, and only two straight lines stay chaotic: the strikes that send the elbow exactly to the fold, where it hesitates. These are the lashes. That is the whole eye: a pupil, an iris and two lashes, all drawn by energy.',
+        () => _t('Every point of the sheet is one experiment: the pendulum hangs still and is struck with the momenta (p₁, p₂). A twin is struck the same way, its upper rod turned by 0.0001 rad. For 6.67 s the page measures how far apart the two get.') + (DEMO[0].v < .05 ? ' ' + _t('In the pupil (green) they stay together: v = {v}.', { v: DEMO[0].v.toFixed(2) }) : '') + ' ' + _t('In the iris (yellow) they part: v = {v} computed now in your browser, {m} read from the map.', { v: DEMO[1].v.toFixed(3), m: mv(1) }),
+        () => _t('The same measurement for 921,600 strikes, one per pixel, gives the map behind Fig. 13: bright where twins part (chaos), dark where they stay together.'),
+        () => _t('Strikes that give the pendulum the same energy lie on an ellipse. Below 9.8 J the lower rod cannot be lifted over the top: that ellipse is the pupil, and nothing inside it is chaotic.'),
+        () => _t('Around it, from 9.8 J, a rod can go over the top, and gravity decides at each near-miss whether it does. That ring is the iris: between 29.4 and 39.2 J {p} of strikes are chaotic. By 196 J chaos has nearly gone.', { p: pct(STATS.iris, 1) }),
+        () => _t('Far out the strike is much stronger than gravity, and only two straight lines stay chaotic: the strikes that send the elbow exactly to the fold, where it hesitates. These are the lashes. That is the whole eye: a pupil, an iris and two lashes, all drawn by energy.'),
     ];
     const mv = i => px ? Math.pow(px[(DEMO[i].py * MW + DEMO[i].px) * 4 + 3] / 255, 1 / 0.8).toFixed(3) : '…';   // that pixel of the map
     const stepOf = () => { let k = 0; while (k + 1 < STEP.length && t >= STEP[k + 1][0]) k++; return k; };
@@ -272,7 +272,7 @@
         const now = performance.now();
         if (k !== lastStep || now - lastSayAt > 1000) { $('eye-say').textContent = `${k + 1} · ${STEP[k][2]}. ${SAY[k]()}`; lastStep = k; lastSayAt = now; }
         $('eye-scrub').value = String(Math.round(t * 10));
-        $('eye-play').textContent = playing ? 'Pause' : t >= TEND - .01 ? 'Again' : 'Play';
+        $('eye-play').textContent = playing ? _t('Pause') : t >= TEND - .01 ? _t('Again') : _t('Play');
     }
     $('eye-play').onclick = () => { if (t >= TEND - .01) t = 0; playing = !playing; last = null; if (playing) requestAnimationFrame(tick); draw(); };
     $('eye-scrub').max = String(TEND * 10);
