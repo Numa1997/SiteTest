@@ -1,0 +1,94 @@
+{
+ "0294b161c641": {
+  "src": "In matrix form \\(T = \\tfrac12\\dot{\\boldsymbol\\theta}^{\\mathsf T}M(\\Delta)\\,\\dot{\\boldsymbol\\theta}\\) with the <b>mass matrix</b>",
+  "tr": "In Matrixform \\(T = \\tfrac12\\dot{\\boldsymbol\\theta}^{\\mathsf T}M(\\Delta)\\,\\dot{\\boldsymbol\\theta}\\) mit der <b>Massenmatrix</b>"
+ },
+ "0d707a9b522b": {
+  "src": "by the addition formula \\(\\cos(\\theta_1 - \\theta_2) = \\cos\\theta_1\\cos\\theta_2 + \\sin\\theta_1\\sin\\theta_2\\). So",
+  "tr": "nach dem Additionstheorem \\(\\cos(\\theta_1 - \\theta_2) = \\cos\\theta_1\\cos\\theta_2 + \\sin\\theta_1\\sin\\theta_2\\). Also"
+ },
+ "0fe803ac8c3e": {
+  "src": "The <b>pose</b> is fixed by two angles, \\(\\theta_1\\) and \\(\\theta_2\\), each the angle of a rod from straight down, positive when the rod swings to the right (the same sense for both). The <b>bend of the elbow</b> is \\(\\Delta = \\theta_2 - \\theta_1\\): zero when the arm is straight, \\(\\pi\\) when the lower rod is folded back along the upper one.",
+  "tr": "Die <b>Stellung</b> ist durch zwei Winkel festgelegt, \\(\\theta_1\\) und \\(\\theta_2\\), jeweils der Winkel eines Stabs gegen die Senkrechte nach unten, positiv, wenn der Stab nach rechts ausschwingt (für beide im selben Sinn). Der <b>Knick des Ellbogens</b> ist \\(\\Delta = \\theta_2 - \\theta_1\\): null, wenn der Arm gestreckt ist, \\(\\pi\\), wenn der untere Stab am oberen entlang zurückgeklappt ist."
+ },
+ "110d8592f3d1": {
+  "src": "Each of the three numbers is an inertia, in \\(\\mathrm{kg\\,m^2}\\). \\(A\\) is the upper rod turning about the pin, carrying the lower rod's whole mass at its end. \\(B\\) is the lower rod turning about the elbow. \\(C\\), <b>the tie</b>, exists only because the lower rod hangs from a moving point; it is the only term that mixes the two rods. For the equal rods",
+  "tr": "Jede der drei Größen ist eine Trägheit, in \\(\\mathrm{kg\\,m^2}\\). \\(A\\) ist der obere Stab, der sich um das Gelenk dreht und an seinem Ende die ganze Masse des unteren Stabs trägt. \\(B\\) ist der untere Stab, der sich um den Ellbogen dreht. \\(C\\), <b>die Kopplung</b>, gibt es nur, weil der untere Stab an einem bewegten Punkt hängt; sie ist der einzige Term, der die beiden Stäbe mischt. Für die gleichen Stäbe"
+ },
+ "123d5f7c5764": {
+  "src": "<b>Upper rod.</b> Differentiate \\(\\mathbf r_{c1}\\) in time: \\(\\dot{\\mathbf r}_{c1} = a_1\\dot\\theta_1(\\cos\\theta_1,\\ -\\sin\\theta_1)\\), so \\(|\\dot{\\mathbf r}_{c1}|^2 = a_1^2\\dot\\theta_1^2(\\cos^2\\theta_1 + \\sin^2\\theta_1) = a_1^2\\dot\\theta_1^2\\) and",
+  "tr": "<b>Oberer Stab.</b> Leiten Sie \\(\\mathbf r_{c1}\\) nach der Zeit ab: \\(\\dot{\\mathbf r}_{c1} = a_1\\dot\\theta_1(\\cos\\theta_1,\\ -\\sin\\theta_1)\\), also \\(|\\dot{\\mathbf r}_{c1}|^2 = a_1^2\\dot\\theta_1^2(\\cos^2\\theta_1 + \\sin^2\\theta_1) = a_1^2\\dot\\theta_1^2\\) und"
+ },
+ "1b5f7c59b297": {
+  "src": "For a uniform rod \\(m_1a_1^2 + I_1 = m_1l_1^2/4 + m_1l_1^2/12 = m_1l_1^2/3\\), the moment of inertia of a rod about its end, as it must be: the upper rod simply turns about the pin.",
+  "tr": "Für einen homogenen Stab ist \\(m_1a_1^2 + I_1 = m_1l_1^2/4 + m_1l_1^2/12 = m_1l_1^2/3\\), das Trägheitsmoment eines Stabs um sein Ende, wie es sein muss: Der obere Stab dreht sich einfach um das Gelenk."
+ },
+ "2730282bb28a": {
+  "src": "<span class=\"psub__n\">1.2</span>The model",
+  "tr": "<span class=\"psub__n\">1.2</span>Das Modell"
+ },
+ "38513898c8f6": {
+  "src": "A rigid body's kinetic energy is the energy of its centre moving plus the energy of its turning about the centre. Tong derives this split and concludes that \"the dynamics separates into the motion of the centre of mass … together with rotation about the centre of mass\" [Tong, <i>Classical Dynamics</i>, <a href=\"#s-3-3\">§3.3</a>, eq. (3.30)]; the split is usually called König's theorem, a name Tong does not use. For a rod turning in the plane at the rate \\(\\dot\\theta_i\\),",
+  "tr": "Die kinetische Energie eines starren Körpers ist die Energie der Bewegung seines Schwerpunkts plus die Energie seiner Drehung um den Schwerpunkt. Tong leitet diese Aufteilung her und folgert, dass „die Dynamik in die Bewegung des Schwerpunkts … zusammen mit der Drehung um den Schwerpunkt zerfällt“ (unsere Übersetzung) [Tong, <i>Classical Dynamics</i>, <a href=\"#s-3-3\">§3.3</a>, Gl. (3.30)]; die Aufteilung heißt gewöhnlich Satz von König, ein Name, den Tong nicht verwendet. Für einen Stab, der sich in der Ebene mit der Winkelgeschwindigkeit \\(\\dot\\theta_i\\) dreht, gilt"
+ },
+ "3aea8889d691": {
+  "src": "Square it. The two squares give \\(l_1^2\\dot\\theta_1^2\\) and \\(a_2^2\\dot\\theta_2^2\\) as before. The cross term is twice the scalar product of the two arrows:",
+  "tr": "Quadrieren Sie. Die beiden Quadrate ergeben wie zuvor \\(l_1^2\\dot\\theta_1^2\\) und \\(a_2^2\\dot\\theta_2^2\\). Der gemischte Term ist das Doppelte des Skalarprodukts der beiden Pfeile:"
+ },
+ "4da338ac16c8": {
+  "src": "A double pendulum is that leg made of two stiff rods and two frictionless hinges. Everything in this story, the eye, the butterflies, the parting twins, follows from one function of the two angles and their rates, built in this chapter from the positions of the two rods. Nothing else is put in.",
+  "tr": "Ein Doppelpendel ist dieses Bein, gebaut aus zwei starren Stäben und zwei reibungsfreien Gelenken. Alles in dieser Geschichte, das Auge, die Schmetterlinge, die auseinanderlaufenden Zwillinge, folgt aus einer einzigen Funktion der beiden Winkel und ihrer Winkelgeschwindigkeiten, die in diesem Kapitel aus den Lagen der beiden Stäbe aufgebaut wird. Nichts anderes wird hineingesteckt."
+ },
+ "545f7a23549c": {
+  "src": "The centre of the upper rod sits \\(a_1\\) along that rod; the elbow sits \\(l_1\\) along it; the centre of the lower rod sits a further \\(a_2\\) along the lower rod:",
+  "tr": "Der Schwerpunkt des oberen Stabs liegt \\(a_1\\) weit entlang dieses Stabs; der Ellbogen liegt \\(l_1\\) weit entlang desselben Stabs; der Schwerpunkt des unteren Stabs liegt noch einmal \\(a_2\\) weiter, entlang des unteren Stabs:"
+ },
+ "5fddc81ce161": {
+  "src": "We put the origin at the fixed pin, \\(x\\) to the right and \\(y\\) <b>downwards</b>, so that a hanging rod points along \\(+y\\). The <b>height</b> of a point is \\(h = -y\\).",
+  "tr": "Wir legen den Ursprung in das feste Gelenk, \\(x\\) nach rechts und \\(y\\) <b>nach unten</b>, sodass ein hängender Stab in Richtung \\(+y\\) zeigt. Die <b>Höhe</b> eines Punktes ist \\(h = -y\\)."
+ },
+ "63896536d7cf": {
+  "src": "where \\(\\cos(\\theta_1 - \\theta_2) = \\cos\\Delta\\) because the cosine is even.",
+  "tr": "wobei \\(\\cos(\\theta_1 - \\theta_2) = \\cos\\Delta\\), weil der Kosinus eine gerade Funktion ist."
+ },
+ "6bf74bed8953": {
+  "src": "<span class=\"psub__n\">1.4</span>The energy of motion",
+  "tr": "<span class=\"psub__n\">1.4</span>Die Bewegungsenergie"
+ },
+ "83aefff8940d": {
+  "src": "<span class=\"psub__n\">1.3</span>Where the parts are",
+  "tr": "<span class=\"psub__n\">1.3</span>Wo die Teile sind"
+ },
+ "8698610887af": {
+  "src": "<span class=\"psub__n\">1.1</span>The picture",
+  "tr": "<span class=\"psub__n\">1.1</span>Das Bild"
+ },
+ "9a239fe2f14e": {
+  "src": "Stand on one leg and swing the other. Your thigh turns about the hip, your shin about the knee. Let the leg hang loose and give it a small push: thigh and shin sway together, and after a while the sway passes back and forth between them. Now snap the shin forward hard, as in a kick. You feel the thigh pulled backwards at the hip in the same instant. Nothing pushed the thigh. It moved because the shin hangs from the knee, and the knee is the end of the thigh.",
+  "tr": "Stellen Sie sich auf ein Bein und schwingen Sie das andere. Ihr Oberschenkel dreht sich um die Hüfte, Ihr Unterschenkel um das Knie. Lassen Sie das Bein locker hängen und geben Sie ihm einen kleinen Stoß: Oberschenkel und Unterschenkel pendeln gemeinsam, und nach einer Weile wandert das Pendeln zwischen ihnen hin und her. Schnellen Sie nun den Unterschenkel kräftig nach vorn, wie bei einem Tritt. Im selben Augenblick spüren Sie, wie der Oberschenkel an der Hüfte nach hinten gezogen wird. Nichts hat den Oberschenkel gestoßen. Er hat sich bewegt, weil der Unterschenkel am Knie hängt und das Knie das Ende des Oberschenkels ist."
+ },
+ "9c5ca2bef3b9": {
+  "src": "Rod \\(i\\) (\\(i = 1\\) upper, \\(2\\) lower) has <b>mass</b> \\(m_i\\) and <b>length</b> \\(l_i\\). Its <b>centre of mass</b> lies at the distance \\(a_i\\) below its own upper pin, and \\(I_i\\) is its <b>moment of inertia</b> about that centre. For a uniform rod \\(a_i = l_i/2\\) and \\(I_i = m_i l_i^2/12\\) [Tong, <i>Classical Dynamics</i>, <a href=\"#s-3-2\">§3.2</a>, eq. (3.23)]. The default is two equal rods, \\(m_i = 1\\ \\mathrm{kg}\\) and \\(l_i = 1\\ \\mathrm m\\); every formula is written first for any rods.",
+  "tr": "Stab \\(i\\) (\\(i = 1\\) oben, \\(2\\) unten) hat die <b>Masse</b> \\(m_i\\) und die <b>Länge</b> \\(l_i\\). Sein <b>Schwerpunkt</b> liegt im Abstand \\(a_i\\) unter seinem eigenen oberen Gelenk, und \\(I_i\\) ist sein <b>Trägheitsmoment</b> um diesen Schwerpunkt. Für einen homogenen Stab gilt \\(a_i = l_i/2\\) und \\(I_i = m_i l_i^2/12\\) [Tong, <i>Classical Dynamics</i>, <a href=\"#s-3-2\">§3.2</a>, Gl. (3.23)]. Voreingestellt sind zwei gleiche Stäbe, \\(m_i = 1\\ \\mathrm{kg}\\) und \\(l_i = 1\\ \\mathrm m\\); jede Formel wird zuerst für beliebige Stäbe geschrieben."
+ },
+ "af0983312494": {
+  "src": "<b>Lower rod.</b> Its centre moves for two reasons, and this is where the leg's backward pull is born. The elbow carries it along, and the lower rod turns about the elbow:",
+  "tr": "<b>Unterer Stab.</b> Sein Schwerpunkt bewegt sich aus zwei Gründen, und hier entsteht der Zug nach hinten, den das Bein spürte. Der Ellbogen trägt ihn mit, und der untere Stab dreht sich um den Ellbogen:"
+ },
+ "bab81c2c53f8": {
+  "src": "Two rigid uniform rods move in a vertical plane. The upper rod hangs from a fixed pin; the lower rod hangs from a second pin at the lower end of the upper rod, the <b>elbow</b>. The pins have no friction, the air has no drag, and gravity is uniform, \\(g = 9.8\\ \\mathrm{m/s^2}\\), pointing down.",
+  "tr": "Zwei starre, homogene Stäbe bewegen sich in einer senkrechten Ebene. Der obere Stab hängt an einem festen Gelenk; der untere Stab hängt an einem zweiten Gelenk am unteren Ende des oberen Stabs, dem <b>Ellbogen</b>. Die Gelenke sind reibungsfrei, die Luft bremst nicht, und die Schwerkraft ist überall gleich, \\(g = 9.8\\ \\mathrm{m/s^2}\\), nach unten gerichtet."
+ },
+ "d045de218c02": {
+  "src": "<span class=\"psec__n\">01</span>The machine",
+  "tr": "<span class=\"psec__n\">01</span>Die Maschine"
+ },
+ "de9dd3cf5e4a": {
+  "src": "<b>Together.</b> Add <a href=\"#eq-1-3\">(1.3)</a> and <a href=\"#eq-1-4\">(1.4)</a> and sort by \\(\\dot\\theta_1^2\\), \\(\\dot\\theta_2^2\\) and \\(\\dot\\theta_1\\dot\\theta_2\\):",
+  "tr": "<b>Zusammen.</b> Addieren Sie <a href=\"#eq-1-3\">(1.3)</a> und <a href=\"#eq-1-4\">(1.4)</a> und ordnen Sie nach \\(\\dot\\theta_1^2\\), \\(\\dot\\theta_2^2\\) und \\(\\dot\\theta_1\\dot\\theta_2\\):"
+ },
+ "fecd79ad98cf": {
+  "src": "The same form, with the same three inertias under other names, is the starting point of Heyl's study of this pendulum [Heyl, <i>The Double Pendulum Fractal</i>, 2008, eq. 4] and of Dullin's [Dullin 1994, eqs. (1)–(2), where \\(M_1 = A\\), \\(M_2 = B\\), and the tie is also called \\(C\\)].",
+  "tr": "Dieselbe Form, mit denselben drei Trägheiten unter anderen Namen, ist der Ausgangspunkt von Heyls Untersuchung dieses Pendels [Heyl, <i>The Double Pendulum Fractal</i>, 2008, Gl. 4] und der von Dullin [Dullin 1994, Gln. (1)–(2), wo \\(M_1 = A\\), \\(M_2 = B\\), und auch die Kopplung \\(C\\) heißt]."
+ }
+}

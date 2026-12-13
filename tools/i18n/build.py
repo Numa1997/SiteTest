@@ -22,14 +22,14 @@ LANGS = ('de', 'ar')
 NAMES = {'en': 'English', 'de': 'Deutsch', 'ar': 'العربية'}
 # Pages that exist in English only (Numa, 6 November 2026: Fig. 12 has no German or Arabic version). Links to them from the
 # German and Arabic pages point at the English page (rebase below), and they carry no language switch.
-ENGLISH_ONLY = {'scenes.html', 'living-scenes.html', 'resonant-tunnelling.html', 'guinness-cart-control.html', 'schrodinger-sphere.html', 'guinness-kaggle.html', 'momentum-spirographs.html', 'flower-hunt.html', 'butterfly-dashboard.html', 'butterfly-catch.html'}   # Fig. 13 pages: English only (Numa, 8 November 2026: publish now)
+FIG13 = {'momentum-spirographs.html', 'flower-hunt.html', 'butterfly-dashboard.html', 'butterfly-catch.html'} | {'fig13/' + f for f in os.listdir(os.path.join(ROOT, 'public', 'simulations', 'fig13')) if f.endswith('.html')}; ENGLISH_ONLY = {'scenes.html', 'living-scenes.html', 'resonant-tunnelling.html', 'guinness-cart-control.html', 'schrodinger-sphere.html', 'guinness-kaggle.html'} | (set() if '--fig13' in sys.argv[1:] or os.environ.get('I18N_FIG13') else FIG13)   # Fig. 13 (main page and fig13/ subpages): English only until its translation is complete (Numa, 8 Nov 2026: publish now; 13 Dec 2026: translate it); --fig13 builds it as a preview
 # (source file, served path). The served path is the address under the site root; translations go to <lang>/<served path>.
 PAGES = [
     ('index.html', 'index.html'),
     ('public/simulations.html', 'simulations.html'),
     ('public/portfolios.html', 'portfolios.html'),
     ('public/lucretius.html', 'lucretius.html'),
-] + [('public/simulations/' + f, 'simulations/' + f) for f in sorted(os.listdir(os.path.join(ROOT, 'public', 'simulations'))) if f.endswith('.html') and f not in ENGLISH_ONLY]
+] + [('public/simulations/' + f, 'simulations/' + f) for f in (sorted(f for f in os.listdir(os.path.join(ROOT, 'public', 'simulations')) if f.endswith('.html')) + sorted('fig13/' + f for f in os.listdir(os.path.join(ROOT, 'public', 'simulations', 'fig13')) if f.endswith('.html'))) if f not in ENGLISH_ONLY]
 TEXTUAL = {'p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'dt', 'dd', 'td', 'th', 'figcaption', 'caption', 'summary', 'title', 'option', 'button',
            'label', 'div', 'a', 'span', 'b', 'strong', 'em', 'i', 'small', 'sub', 'sup', 'q', 'cite', 'abbr', 'u', 'mark', 'output', 'legend', 'blockquote'}
 SKIP = {'script', 'style', 'svg', 'code', 'pre', 'math', 'textarea', 'noscript-skip'}
@@ -118,7 +118,7 @@ def table(lang, served):
 # Scripts whose words go through T('...'): every literal T('...') and every plural(n, 'one', 'many') in them needs an entry in
 # i18n/<lang>/strings.json, and so does every word of the catalog (scripts/catalog.js).
 SCRIPTS = ['public/scripts/fold.js', 'public/simulations.html', 'public/scripts/sim.js', 'public/scripts/datalog.js', 'public/scripts/curve.js', 'public/scripts/dp-film.js'] + \
-    ['public/simulations/' + f for f in sorted(os.listdir(os.path.join(ROOT, 'public', 'simulations'))) if f.endswith('.html') and f not in ENGLISH_ONLY] + \
+    ['public/simulations/' + f for f in (sorted(f for f in os.listdir(os.path.join(ROOT, 'public', 'simulations')) if f.endswith('.html')) + sorted('fig13/' + f for f in os.listdir(os.path.join(ROOT, 'public', 'simulations', 'fig13')) if f.endswith('.html'))) if f not in ENGLISH_ONLY] + \
     ['public/scripts/ledger/' + f for f in sorted(os.listdir(os.path.join(ROOT, 'public', 'scripts', 'ledger'))) if f.endswith('.js')]
 # The data panel shows what a page declares about its numbers (dataset title, kicker, groups, about, each variable's long_name)
 # through T(), so those literals in the simulation pages are wanted too, and so are the titles and notes of a page's ledger
@@ -228,8 +228,9 @@ _NUM = r'\d[\d.]*(?:[   ]\d{3})*'
 _UNIT = r'(?:%|°C?|[A-Za-zµΩ][A-Za-zµΩ/⁻⁰-⁹²³]*)'
 _QTY = re.compile(r'(?<![\dA-Za-z.⁦])([±−]?' + _NUM + r'(?:\s?–\s?' + _NUM + r')?(?:\s?×\s?10[⁰-⁹⁻]+)?(?:\s?' + _UNIT + r'(?![A-Za-z\d]))|' + _NUM + r'\s?–\s?' + _NUM + r')')
 def isolate_ar(t):
+    t = re.sub(r'(?<![\u0621-\u064A\u0640-\u0652])([\u0648\u0641][\u0628\u0644\u0643]\u0640?|[\u0648\u0628\u0644\u0641\u0643]\u0640?)(?=\\\()', '\\1\u2060', t)   # a one-letter prefix (و ب ل ف ك) stays on the line of its formula (word joiner U+2060)
     parts = re.split(r'(\\\(.*?\\\)|\\\[.*?\\\]|<[^>]+>|⁦.*?⁩)', t, flags=re.S)
-    return ''.join(x if re.match(r'\\\(|\\\[|<|⁦', x) else _QTY.sub('⁦\\1⁩', x) for x in parts)
+    return ''.join(x if re.match(r'\\\(|\\\[|<|⁦', x) else _QTY.sub('⁦\\1⁩', re.sub(r'§\s?\d[\d.]*', '⁦\\g<0>⁩', x)).replace('،', '،\u200f') for x in parts)   # the Arabic comma is neutral: a right-to-left mark after it keeps Latin items in reading order; a section mark stays before its number
 
 def depth(served): return served.count('/')
 def rebase(src, served, lang):
