@@ -1,0 +1,61 @@
+% front matter of the short book: cover, title page, how to read it, contents
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=160mm,height=240mm]{fig/cover}};
+  \node[anchor=north west,inner sep=0pt] at ([xshift=14mm,yshift=-16mm]current page.north west)
+    {\labelfont\footnotesize\color{gold}PHYEIN USUL \textperiodcentered{} FIG.\,13 \textperiodcentered{} CLASSICAL MECHANICS};
+  \node[anchor=south west,inner sep=0pt,text width=130mm,align=left] at ([xshift=14mm,yshift=46mm]current page.south west)
+    {\fontsize{36}{40}\selectfont\dunhill\color{paper}Spirographs in\\Momentum Space};
+  \node[anchor=north west,inner sep=0pt,text width=125mm,align=left] at ([xshift=14mm,yshift=40mm]current page.south west)
+    {\fontsize{12.5}{16}\selectfont\itshape\color{rose}Strike a double pendulum once.\\When can you say what it will do, and why?};
+  \node[anchor=south west,inner sep=0pt] at ([xshift=14mm,yshift=14mm]current page.south west)
+    {\labelfont\footnotesize\color{muted}NUMA KOUDSIE};
+  \node[anchor=south east,inner sep=0pt,text width=70mm,align=right] at ([xshift=-15mm,yshift=14mm]current page.south east)
+    {\labelfont\tiny\color{muted}COVER: ONE LAP OF THE BUTTERFLY, 2.659\,s,\\COLOURED BY THE SPEED OF THE TIP};
+\end{tikzpicture}\null
+\clearpage
+\pagestyle{empty}
+\vspace*{30mm}
+{\labelfont\footnotesize\color{wine}PHYEIN USUL \textperiodcentered{} FIG.\,13}\par\vspace{6mm}
+{\fontsize{30}{34}\selectfont\dunhill Spirographs in\\[1mm] Momentum Space\par}\vspace{8mm}
+{\large\itshape A short book on the double pendulum struck once:\\ the eye, the butterfly and the border of chaos\par}
+\vspace{14mm}
+{\caps Numa Koudsie}\par
+\vfill
+{\footnotesize Written for a reader with a bachelor's degree in physics. Every term is defined where it is first used;
+every unit is metric. The book follows the lecture note of the Fig.\,13 page of Phyein Usul,
+\href{https://phyeinusul.com/simulations/momentum-spirographs.html}{phyeinusul.com}, chapter by chapter and with the same
+equation numbers; the page holds the films, the live simulations and the longer proofs.\par}
+\clearpage
+\pagestyle{scrheadings}\markboth{How to read this book}{}
+\section*{How to read this book}\addcontentsline{toc}{chapter}{How to read this book}
+Hang a double pendulum, strike it once, and watch the tip. Some strikes give a clean ring, some a rosette, some a scribble that
+never repeats. This book asks which strike gives which, and why. Each chapter of the web page is one chapter here, with the same
+number, so a reader can move between the two.
+
+\textbf{The front of the book tells the story.} Each chapter opens with its picture: what you would see with a real pendulum,
+before any mathematics. Then come its figures and a boxed \emph{key result} that states, with its equations, what the chapter
+establishes. The figures were computed for this book from the equations of chapter 1, drawn from the page's own stored maps, or
+drawn by hand where the figure is a diagram; the caption says which.
+
+\textbf{The back of the book holds the derivations,} set small and the full width of the page. A note in the margin at the start
+of a chapter lists the sections that are derived there; the section numbers are those of the web page, and every equation keeps
+its number, so (1.15) is the same equation everywhere. An equation number in the text links to the equation when the book sets it;
+the worked examples, the checks and the problems stay on the page, which the line under each chapter's title links to.
+
+\textbf{The films cannot play on paper.} Part VII shows each of the fifteen films by three stills taken from the film itself, says
+what it shows, and gives a link and a code that play it on the page.
+
+\textbf{Colours.} Ink and wine are the colours of the text. In pictures of a parting time (chapter 15 on) the colour is a clock:
+yellow parted earliest, dark red latest, black never; the bar is drawn in Fig.\,15.2. The glow maps of chapters 2 to 8 are a
+different, older measure, the glow, and use a different scale: dark is calm, bright is fast parting.
+
+\textbf{Words used in one sense only.} A \emph{strike} is the pair of momenta $(p_1, p_2)$ given to the hanging pendulum,
+and also the point $(p_1, p_2)$ on the \emph{sheet} of all strikes. \emph{Twins} are a pendulum and its copy started with the upper rod
+$10^{-4}$ rad further round. The twins have \emph{parted} when their gap has reached 0.1 within the watch, which is always named.
+\emph{Chaotic by the glow} is a different test, made on the 6.67\,s glow map: the twins' mean gap is above 0.032. Back section 0.4
+gives the full list.
+
+\vspace{4mm}
+\begingroup\hypersetup{linkcolor=ink}\setkomafont{chapterentry}{\rmfamily}\setkomafont{partentry}{\rmfamily\bfseries}
+\renewcommand{\contentsname}{Contents}\tableofcontents\endgroup

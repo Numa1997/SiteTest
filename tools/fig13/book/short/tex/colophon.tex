@@ -1,0 +1,9 @@
+\clearpage\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[night] (current page.north west) rectangle (current page.south east);
+  \node at ([yshift=25mm]current page.center) {\includegraphics[width=70mm]{fig/e_butterfly}};
+  \node[anchor=north,text width=110mm,align=center] at ([yshift=-20mm]current page.center)
+    {\footnotesize\color{muted}Set in Latin Modern with Latin Modern Math by Lua\LaTeX.\\ Figures computed with the
+    fourth-order Runge--Kutta rule from Hamilton's equations (1.15).\\ Built from the chapters of the Fig.\,13 page by
+    tools/fig13/book/short in the repository of Phyein Usul.\\[3mm]\labelfont\color{gold}PHYEINUSUL.COM};
+\end{tikzpicture}\null

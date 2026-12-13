@@ -1,0 +1,87 @@
+# The short Fig. 13 book: state (thread "Design the Fig. 13 book beautifully", 13 Dec 2026)
+
+Reread this first after a compaction (CLAUDE.md rule).
+
+## Aim
+One short, designed book of the Fig. 13 story as one PDF: story and pictures in front, derivations small at the back,
+films as stills plus a code that plays them, readable on a phone. Numa's decisions (via the coordinator, 13 Dec): short
+(not 190-260 pages; read as 60-90), one alive look combining scientific typesetting with the site's own designs, more air
+around equations, rasters at least 300 dpi at final size and never upscaled, any 3-D picture states its third axis, scale v2
+for parting-time colours, website untouched, bachelor level, metric units, no computer code in the book.
+
+## What exists (13 Dec, evening)
+- Code: `tools/fig13/book/short/` (README there). Build: `build.sh <work-dir>` after `stills.cjs` has drawn the film stills.
+- PDF: 91 pages, 16 × 24 cm, 16 MB. Copy for chat: `/mnt/project-files/pdf/fig13-short-book-2026-12-13.pdf`.
+  R2: see the end of this file.
+- Checks (Fact, commands in the README): 0 TeX errors; 0 overfull lines; 0 equations shrunk to fit; `check_short.py`:
+  0 pages with ink within 6 mm of the paper's edge, 0 nearly empty pages; `pdfimages -list`: every raster 458 dpi or more
+  at its printed size (stored maps 458-1026 dpi, film stills 830 dpi, posters 625 dpi). Every page looked at as an image.
+
+## Design (Opinion, mine; Numa delegated it)
+- Page 16 × 24 cm, warm paper (#FBF8F3), text block 104 mm with a 27 mm margin column (notes, film codes) into which wide
+  figures extend; a phone shows a whole page at a readable size.
+- Latin Modern Roman 10 pt and Latin Modern Math; titles in Latin Modern Roman Dunhill; labels in Latin Modern Mono Prop
+  Light, letter-spaced, in wine; house colours ink #1C1518 and wine #7A1F2B; the films' night #140D10, rose, gold.
+- Display skips 13 pt (8 pt short), `\jot` 6 pt: more air than the sample page Numa found too dense.
+- Chapter opener: a night band with the rose chapter number, the title, the part as a gold kicker and an emblem computed
+  from the model (tip paths, ellipses, the valley curve...). Part openers: whole night pages with a tip path computed for that part.
+- Key result of each chapter in a box with a wine rule. Cover: one lap of the butterfly computed from p_B, coloured by tip speed.
+- Figures: computed for the book from Hamilton's equations (`engine.py`), or the page's stored pictures, or the page's SVGs;
+  each caption says which.
+
+## What moved where
+Front: each chapter's opening, its picture section (plus 1.2, 2.2, 2.3 and the abstract) and its key result: 7 717 words.
+Back: 19 derivation sections (table below), set 8.6 pt full width: 7 533 words; sources whole (2 246 words).
+Fact (`report.json`): the book carries 17 496 of the chapters' 84 776 words (21 %); the rest stays on the page, which every
+chapter opener links. This is the price of "short" and the largest choice in the book (Opinion). Appendix B (the page's
+register of code and figures) is web only. Old pages: a full-text build of all chapters at 17 × 24 cm without figures or films
+(`tools/fig13/book/`, 13 Dec) = 235 pages.
+
+| Ch. | Title | Old pages (full text, 17 × 24) | New: front | New: back | Front holds | Back holds | Web page only |
+|---|---|---|---|---|---|---|---|
+| 0 | What you are looking at | 9 | 2 | 1 | opening, Abstract, 0.1, 0.2, key result | 0.4 | 0.3, 0.5 |
+| 1 | The machine | 11 | 3 | 5 | opening, 1.1, 1.2, key result | 1.4, 1.5, 1.7, 1.9, 1.11 | 1.3, 1.6, 1.8, 1.10, 1.12 |
+| 2 | The strike and the sheet of strikes | 6 | 4 | 1 | opening, 2.1, 2.2, 2.3, key result | 2.5 | 2.4, 2.6, 2.7, 2.8, 2.9 |
+| 3 | Small swings | 7 | 2 | 1 | opening, 3.1, key result | 3.3 | 3.2, 3.4, 3.5, 3.6 |
+| 4 | Phase space in one chapter | 10 | 2 | 0 | opening, 4.1, key result | none | 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8 |
+| 5 | How to tell order from chaos: twins | 9 | 2 | 2 | opening, 5.1, key result | 5.5 | 5.2, 5.3, 5.4, 5.6, 5.7, 5.8, 5.9 |
+| 6 | The eye: pupil and iris | 6 | 2 | 1 | opening, 6.1, key result | 6.3 | 6.2, 6.4, 6.5 |
+| 7 | Why the eye leans | 7 | 2 | 1 | opening, 7.1, key result | 7.3 | 7.2, 7.4, 7.5, 7.6, 7.7, 7.8 |
+| 8 | Spin and fold: the eye straightened | 9 | 2 | 1 | opening, 8.1, key result | 8.3, 8.6 | 8.2, 8.4, 8.5, 8.7, 8.8, 8.9, 8.10, 8.11, 8.12 |
+| 9 | Gravity off: the streaks at 60° | 12 | 2 | 3 | opening, 9.1, key result | 9.4, 9.6 | 9.2, 9.3, 9.5, 9.7, 9.8, 9.9 |
+| 10 | Other rods: two numbers, not five | 10 | 2 | 1 | opening, 10.1, key result | 10.3 | 10.2, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11 |
+| 11 | What the tip draws | 8 | 1 | 1 | opening, 11.1, key result | 11.2 | 11.3, 11.4, 11.5, 11.6 |
+| 12 | Closed orbits and their stability | 12 | 2 | 0 | opening, 12.1, key result | none | 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8 |
+| 13 | The butterfly | 9 | 2 | 0 | opening, 13.1, key result | none | 13.2, 13.3, 13.4, 13.5, 13.6, 13.7 |
+| 14 | Catching the butterfly | 14 | 2 | 0 | opening, 14.1, key result | none | 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.9 |
+| 15 | The parting time as a map | 8 | 2 | 0 | opening, 15.1, key result | none | 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, Problems, Data and checks, Sources used |
+| 16 | Where the strikes sit among all motions | 11 | 2 | 0 | opening, 16.1, key result | none | 16.2, 16.3, 16.4, 16.5, 16.6, 16.7, 16.8, 16.9, Problems, Data and checks, Sources used |
+| 17 | Why calm motions stay calm | 14 | 2 | 3 | opening, 17.1, key result | 17.2 | 17.3, 17.4, 17.5, 17.6, 17.7, Problems, Data and checks, Sources used |
+| 18 | High energy: the four trunks | 9 | 2 | 2 | opening, 18.1, key result | 18.3 | 18.2, 18.4 |
+| 19 | Into a border: a fractal that looks straight | 6 | 2 | 0 | opening, 19.1, key result | none | 19.2, 19.3, 19.4, 19.5, 19.6, 19.7 |
+| 20 | The disc map watched for an hour | 7 | 1 | 0 | opening, 20.1, key result | none | 20.2, 20.3, 20.4, 20.5, 20.6 |
+| 21 | Limits and open questions | 6 | 1 | 0 | opening, 21.1, key result | none | 21.2, 21.3, 21.4, 21.5, 21.6 |
+| A | How the page computes | 8 | 1 | 0 | opening, A.1, key result | none | A.2, A.3, A.4, A.5, A.6, A.7, A.8, Problems, Data and checks, Sources used |
+| B | Equation to screen | 9 | 0 | 0 | none | none | all (the register of code and figures) |
+| C | Sources | 17 | 0 | 4 | none | all, one paragraph per source | none |
+
+New book: front matter 5 pages, Parts I-VI 52 (with 6 part pages), films 6, derivations 22, sources 5, colophon 1 = 91.
+
+## Films
+Films 1-13 are live: three stills each at 18 %, 50 % and 82 % of the film, drawn by the film page itself from `public/`
+(`stills.cjs`). Films 14 and 15 are recordings in R2; the container cannot reach R2 (proxy 403), so they show their poster
+(`public/images/fig13/films/14.webp`, `15.webp`). A temporary workflow to fetch R2 stills was refused by the session's
+safety check; a decision card asked Numa (13 Dec); no answer yet.
+
+## A LaTeX house-style skill should hold
+1. The page (16 × 24 cm, margins, margin column), the fonts and their roles, the colour names and values, as one preamble file.
+2. The openers, part pages, key-result box, figure macro (text or wide) and caption label style, as macros with examples.
+3. The rules: display skips; `\fitmath` for any display; equation numbers kept from the page; figure sources in captions;
+   rasters at 300 dpi or more at printed size, brought down and never up; 3-D pictures state axis, unit, up and colour.
+4. The checks to run and their pass conditions: TeX log (errors, missing glyphs, overfull), `check_short.py`, `pdfimages -list`,
+   a contact sheet of every page looked at by eye.
+5. Matplotlib style for figures (`style.py`): Latin Modern via `font_manager`, pdf.fonttype 42, transparent background.
+
+## Open
+- R2: PDF and 8 previews to `data/fig13/book/short-2026-12-13/` (route: temporary transit branch; see the thread).
+- Films 14, 15: three real stills each once R2 can be read.
