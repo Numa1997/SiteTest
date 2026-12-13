@@ -32,6 +32,9 @@ res['figure_labels_missing'] = [l for l in labels if l.lower() not in low]
 info = book['info']
 res['figures_in_page_dom'] = info.get('figures')
 res['videos'] = info['videos']; res['stations'] = info['stations']; res['katex'] = info['katex']; res['katex_errors'] = info['katexErrors']
+res['overflow'] = info.get('overflow', [])          # elements wider than the printed column (book.cjs measures them in print layout)
+res['chapter_titles_missing'] = [k for k in need if k.startswith('ch-') and not info.get('ids', {}).get(k)]
+res['subpage_canvas_photos'] = {s['name']: s.get('canvasPhotos') for s in json.load(open(os.path.join(OUT, 'capture.json'))).get('subpages', [])} if os.path.exists(os.path.join(OUT, 'capture.json')) else None
 res['subpages'] = book['subStart']
 for s in book['subStart'] or []:
     if s['page'] > N: res['problems'].append(f"subpage {s['name']} starts after the last page")

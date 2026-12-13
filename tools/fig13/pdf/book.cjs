@@ -54,6 +54,11 @@ html, body { background: #fff !important; }
 #pdf-toc a .d { flex: 1 1 auto; border-bottom: 1px dotted #b9a59b; margin-bottom: 4px; }
 #pdf-toc a .n { flex: none; width: 30px; text-align: right; font: 11.5px 'IBM Plex Mono', monospace; }
 .pfig, figure, .katex-display, .eq-rows, table, .ptab { break-inside: avoid; }
+.ptab, .paper .ptab { overflow: visible !important; max-width: 100% !important; }
+.paper table { width: 100% !important; max-width: 100% !important; }
+.paper td, .paper th { white-space: normal !important; overflow-wrap: anywhere; word-break: normal; }
+.ptab tbody tr { break-inside: avoid; }
+.ptab { break-inside: auto; }
 .inside__grid { display: block !important; }
 .station { display: block !important; width: auto !important; max-width: none !important; margin: 18px 0 !important; }
 .pdf-station { break-inside: auto; }
@@ -163,7 +168,7 @@ async function render(browser, toc, file) {
         const sheet = $('.f13'); if (sheet && !sheet.id) sheet.id = 'pdf-sheet';
         report.katex = $$('.katex').length; report.katexErrors = $$('.katex-error').length;
         report.ids = {};
-        for (const s of $$('main > section[id], main > div[id], article > section[id], .station[id], #pdf-films, .pdf-film')) {
+        for (const s of $$('main > section[id], main > div[id], article > section[id], section.psec[id], .station[id], #pdf-films, .pdf-film')) {
             const hd = s.querySelector('h1, h2, h3'); report.ids[s.id] = hd ? hd.textContent.replace(/\s+/g, ' ').trim() : '';
         }
         report.figures = $$('figure.pfig, .pfig').length;
@@ -172,6 +177,18 @@ async function render(browser, toc, file) {
     await page.evaluate(() => document.fonts.ready);
     await page.waitForFunction(() => Array.from(document.images).every(i => i.complete), null, { timeout: 120000 }).catch(() => log('some images not complete'));
     await page.emulateMedia({ media: 'print' });
+    // anything wider than its box would be cut at the page edge: list it (check.py reports the list)
+    info.overflow = await page.evaluate(() => {
+        const out = [], W = document.querySelector('main').getBoundingClientRect().right + 1;
+        for (const e of document.querySelectorAll('table, .ptab, .katex-display, .eq-rows, pre, .pdf-grid, img, figure')) {
+            const r = e.getBoundingClientRect(); if (!r.width) continue;
+            if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX !== 'visible' || r.right > W) {
+                const sec = e.closest('section[id], .station[id], .pdf-film');
+                out.push({ tag: e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''), in: sec ? sec.id : '', scroll: e.scrollWidth, box: e.clientWidth, right: Math.round(r.right), limit: Math.round(W) });
+            }
+        }
+        return out.slice(0, 200);
+    });
     await page.pdf({ path: file, format: 'A4', printBackground: true, preferCSSPageSize: true });
     await page.close();
     return info;
