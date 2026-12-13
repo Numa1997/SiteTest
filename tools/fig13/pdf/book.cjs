@@ -65,6 +65,7 @@ html, body { background: #fff !important; }
 .pdf-station { break-inside: auto; }
 .pdf-station .pdf-grid figure { break-inside: avoid; }
 .psec > .fs-head, h2, h3, h4 { break-after: avoid; }
+section.psec { break-before: page; }
 img, canvas, svg { max-width: 100%; }
 `;
 
@@ -208,7 +209,7 @@ function makeToc(info, pageOf, subStart) {
     for (const id of ['eye', 'straight', 'sixty', 'families', 'catalogue', 'ratios', 'inside']) E.push([0, T(id).replace(/^Act [IVX]+ · [^A-Z]*/, ''), '#' + id, id]);
     E.push([0, 'Interactive stations', '#shapes', 'shapes']);
     for (const [id, t] of [['shapes', 'Change the pendulum’s shape (#shapes)'], ['butterfly', 'The butterfly: one motion, three pictures (#butterfly)'], ['hunt', 'The hunt for periodic orbits (#hunt)'], ['catch', 'Catching a pattern (#catch)'], ['eye-live', 'The disc map watched for an hour (#eye-live, Figure 20.2)']]) E.push([1, t, '#' + id, id]);
-    E.push([0, 'Lecture note: ' + T('paper'), '#paper', 'paper']);
+    E.push([0, 'Lecture note: chapters 0 to 21, appendices A to C', '#paper', 'paper']);
     for (const c of ['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','a','b','c']) {
         const t = T('ch-' + c).replace(/^(\d\d|[ABC])(?=\S)/, m => (/\d/.test(m) ? 'Chapter ' + (+m) : 'Appendix ' + m) + ': ');
         E.push([1, t, '#ch-' + c, 'ch-' + c]);
