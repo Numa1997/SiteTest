@@ -1,0 +1,133 @@
+% The short Fig. 13 book. Built by tools/fig13/book/short/build.sh; the README there says what each file does.
+\documentclass[fontsize=10pt,paper=160mm:240mm,twoside=false,open=any,parskip=half-,numbers=noenddot]{scrbook}
+\usepackage[top=21mm,bottom=22mm,left=14mm,textwidth=104mm,marginparsep=5mm,marginparwidth=27mm,headsep=7mm,footskip=11mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage[math-style=TeX,bold-style=TeX]{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\dunhill{Latin Modern Roman Dunhill}
+\newfontfamily\caps{Latin Modern Roman Caps}
+\newfontfamily\labelfont{Latin Modern Mono Prop Light}[LetterSpace=6.0]
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{longtable,booktabs,array,calc,graphicx,pifont,qrcode,tikz,xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[headsepline=false]{scrlayer-scrpage}
+\usepackage{xurl}
+% ---- the house colours (docs/styles.md) and the night of the films
+\definecolor{ink}{HTML}{1C1518}\definecolor{wine}{HTML}{7A1F2B}\definecolor{paper}{HTML}{FBF8F3}
+\definecolor{night}{HTML}{140D10}\definecolor{rose}{HTML}{E2A2AA}\definecolor{gold}{HTML}{FFD27A}
+\definecolor{muted}{HTML}{B9A59B}\definecolor{linkred}{HTML}{6A0010}\definecolor{rule}{HTML}{D9CFC4}
+\usepackage[colorlinks,linkcolor=linkred,urlcolor=linkred,citecolor=linkred,pdfusetitle,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Spirographs in Momentum Space},pdfauthor={Numa Koudsie}}
+\pagecolor{paper}\color{ink}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{#1}
+\linespread{1.06}
+% ---- air around the mathematics (Numa, 13 Dec: the algebra page was good but too dense)
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{13pt plus 3pt minus 3pt}\setlength\belowdisplayskip{13pt plus 3pt minus 3pt}%
+  \setlength\abovedisplayshortskip{8pt plus 3pt}\setlength\belowdisplayshortskip{11pt plus 3pt minus 2pt}}
+\makeatother
+\setlength\jot{6pt}
+\emergencystretch=3em\tolerance=1500
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}
+\providecommand{\tablefont}{\small}\AtBeginEnvironment{longtable}{\tablefont}
+% ---- headings: section numbers are the web page's, typed in the heading
+\setcounter{secnumdepth}{-1}\setcounter{tocdepth}{0}
+\newcommand{\secno}[1]{{\labelfont\color{wine}\mdseries\small #1}\enskip}
+\setkomafont{disposition}{\rmfamily\bfseries}
+\setkomafont{section}{\rmfamily\bfseries\large}
+\setkomafont{subsection}{\rmfamily\bfseries\normalsize}
+\RedeclareSectionCommand[beforeskip=-1.6\baselineskip,afterskip=0.6\baselineskip]{section}
+\RedeclareSectionCommand[beforeskip=-1.2\baselineskip,afterskip=0.4\baselineskip]{subsection}
+\setkomafont{pagehead}{\labelfont\footnotesize\color{muted}}
+\setkomafont{pagenumber}{\labelfont\footnotesize\color{wine}}
+\pagestyle{scrheadings}\clearpairofpagestyles
+\ihead{\MakeUppercase{\leftmark}}\ohead{\pagemark}
+\DeclareOldFontCommand{\rm}{\rmfamily}{\mathrm}
+\DeclareOldFontCommand{\bf}{\bfseries}{\mathbf}
+\DeclareOldFontCommand{\it}{\itshape}{\mathit}
+\newcommand{\starmark}{\texorpdfstring{\ensuremath{\star}}{*}}
+\newcommand{\tickmark}{\texorpdfstring{\ding{51}}{v}}
+% ---- maths that must never run into the margin (as in the long book, tools/fig13/book/book.tex)
+\newsavebox\fitbox
+\newcommand{\fitmath}[1]{\sbox\fitbox{$\displaystyle #1$}%
+  \ifdim\wd\fitbox>\dimexpr\linewidth-4em\relax
+    \typeout{FITMATH shrink: \the\wd\fitbox\space to \the\dimexpr\linewidth-4em\relax\space page \thepage}%
+    \resizebox{\dimexpr\linewidth-4em\relax}{!}{\usebox\fitbox}\else\usebox\fitbox\fi}
+\newcommand{\fitalt}[2]{\sbox\fitbox{$\displaystyle #1$}%
+  \ifdim\wd\fitbox>\dimexpr\linewidth-4em\relax\fitmath{#2}\else\usebox\fitbox\fi}
+% ---- figures: text width, or wide (into the margin column)
+\newlength\widew\setlength\widew{\dimexpr\textwidth+\marginparsep+\marginparwidth\relax}
+\newcounter{bfig}[chapter]
+\newcommand{\bookfig}[3]{\refstepcounter{bfig}%
+  \par\medskip\noindent\makebox[\textwidth][l]{\begin{minipage}{\csname figw@#2\endcsname}
+  \centering\includegraphics[width=\linewidth]{fig/#1}\par\vspace{2.5mm}
+  \raggedright\footnotesize{\labelfont\color{wine}FIG.\,\thechapter.\arabic{bfig}}\enskip #3\end{minipage}}\par\medskip}
+\expandafter\def\csname figw@text\endcsname{\textwidth}
+\expandafter\def\csname figw@wide\endcsname{\widew}
+% ---- the key result of a chapter
+\newtcolorbox{keyresult}{enhanced,breakable,colback=wine!5!paper,colframe=wine,boxrule=0pt,leftrule=2.2pt,arc=0pt,outer arc=0pt,
+  left=4mm,right=3mm,top=3mm,bottom=2.5mm,before skip=6mm,after skip=4mm,
+  fontupper=\small,overlay={\node[anchor=south west,inner sep=0pt,fill=paper,inner xsep=1.5mm] at ([xshift=3mm,yshift=-1.2mm]frame.north west)
+  {\labelfont\scriptsize\color{wine}KEY RESULT};}}
+% ---- chapter openers: a night band with the chapter's number, title and emblem (an emblem is computed from the model: figs.py)
+\newcommand{\opener}[5]{% number, title, kicker, emblem, web link
+  \clearpage\thispagestyle{empty}%
+  \def\thechapter{#1}\stepcounter{chapter}\def\thechapter{#1}\setcounter{bfig}{0}%
+  \phantomsection\addcontentsline{toc}{chapter}{\protect\numberline{#1}#2}\markboth{#2}{#2}\label{ch:#1}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[night] (current page.north west) rectangle ([yshift=-62mm]current page.north east);
+    \node[anchor=north west,inner sep=0pt] at ([xshift=14mm,yshift=-13mm]current page.north west) {\labelfont\scriptsize\color{gold}\MakeUppercase{#3}};
+    \node[anchor=north east,inner sep=0pt] at ([xshift=-11mm,yshift=-8mm]current page.north east) {\includegraphics[width=40mm,height=25mm,keepaspectratio]{fig/#4}};
+    \node[anchor=base west,inner sep=0pt] at ([xshift=13.5mm,yshift=-49mm]current page.north west) {\fontsize{70}{70}\selectfont\dunhill\color{rose}#1};
+    \node[anchor=south west,inner sep=0pt,text width=92mm,align=left] at ([xshift=52mm,yshift=-50.5mm]current page.north west)
+      {\fontsize{19}{22}\selectfont\dunhill\color{paper}#2};
+    \node[anchor=north west,inner sep=0pt] at ([xshift=14mm,yshift=-54.5mm]current page.north west)
+      {\href{#5}{\labelfont\tiny\color{muted}ON THE PAGE: PHYEINUSUL.COM, FIG.\,13, CHAPTER #1}};
+  \end{tikzpicture}\vspace*{46mm}\par}
+\newcommand{\backnote}[2]{\marginpar{\raggedright\footnotesize\color{wine!80!ink}{\labelfont\scriptsize DERIVED AT THE BACK}\\ #2}}
+% ---- part openers: a whole night page with a tip path computed for that part
+\newcommand{\bookpart}[3]{%
+  \clearpage\thispagestyle{empty}\phantomsection\addcontentsline{toc}{part}{Part #1\quad #2}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[night] (current page.north west) rectangle (current page.south east);
+    \node at ([yshift=12mm]current page.center) {\includegraphics[width=118mm]{fig/#3}};
+    \node[anchor=north west,inner sep=0pt] at ([xshift=14mm,yshift=-16mm]current page.north west) {\labelfont\footnotesize\color{gold}PART #1};
+    \node[anchor=south west,inner sep=0pt,text width=130mm,align=left] at ([xshift=14mm,yshift=20mm]current page.south west)
+      {\fontsize{26}{30}\selectfont\dunhill\color{paper}#2};
+  \end{tikzpicture}\null\clearpage}
+% ---- the back: derivations set small, the full width of the page
+\newcommand{\backchapter}[2]{\par\bigskip{\labelfont\scriptsize\color{wine}CHAPTER #1}\par\nopagebreak
+  \section{#2}\markboth{Derivations: #1 #2}{}}
+\newcommand{\backset}{\fontsize{8.6}{10.6}\selectfont
+  \setlength\abovedisplayskip{9pt plus 2pt minus 2pt}\setlength\belowdisplayskip{9pt plus 2pt minus 2pt}}
+\newcommand{\playlink}[2]{\par\noindent\begin{minipage}[c]{\linewidth-17mm}\small #2\\{\footnotesize\url{#1}}\end{minipage}\hfill
+  \begin{minipage}[c]{15mm}\href{#1}{\qrcode[height=15mm]{#1}}\end{minipage}\par}
+% ---- one film: number, title, stills row, what it shows, link
+\newcommand{\filmentry}[5]{\par\needspace{44mm}\medskip\noindent
+  \begin{minipage}[t]{62mm}\vspace{0pt}#3\end{minipage}\hfill
+  \begin{minipage}[t]{41mm}\vspace{0pt}\raggedright{\labelfont\scriptsize\color{wine}FILM #1}\par{\small\bfseries #2\par}\smallskip
+  {\footnotesize #4\par}\end{minipage}%
+  \marginpar{\vspace{1mm}\href{#5}{\qrcode[height=17mm]{#5}}\\[1mm]{\labelfont\tiny\color{muted}PLAYS FILM #1}}\par\medskip}
+\usepackage{needspace}
+\begin{document}
+\input{front}
+\input{main}
+\input{films}
+\clearpage
+\newgeometry{top=21mm,bottom=22mm,left=14mm,right=14mm,headsep=7mm,footskip=11mm,headheight=14pt}
+\begingroup\backset
+\phantomsection\addcontentsline{toc}{part}{Derivations in full}
+\input{backintro}
+\input{back}
+\clearpage\phantomsection\addcontentsline{toc}{part}{Sources}
+\section{Sources}\markboth{Sources}{}
+\input{sources}
+\endgroup\restoregeometry
+\input{colophon}
+\end{document}
