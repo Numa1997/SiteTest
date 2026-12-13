@@ -1,0 +1,31 @@
+<section class="cat" id="catalogue" aria-labelledby="cat-title">
+    <h2 id="cat-title">The catalogue of closed drawings</h2>
+    <p class="act__lede">These are the repeating motions of the last section, one by one. Almost every strike on the sheet draws a curve that never closes. A few draw one that does: the pendulum returns exactly to where it began and repeats. Here are 228 of them, each a single strike from hanging still, found on this sheet and checked to close. Tap one to run it. The pair of numbers is how many times the upper and the lower rod go round in one lap; their difference is the number of lobes in the drawing.</p>
+    <figure class="cat__fig">
+        <div class="cat__viewer" id="cat-viewer">
+            <canvas id="cat-view" role="img" aria-label="The chosen closed drawing: the pendulum runs and its tip retraces the drawing"></canvas>
+            <div>
+                <p class="cat__name" id="cat-name">A closed drawing</p>
+                <dl class="cat__facts" id="cat-facts"></dl>
+                <p class="cat__say" id="cat-say"></p>
+                <div class="cat__btns">
+                    <button type="button" id="cat-play">Pause</button>
+                    <button type="button" id="cat-push">Push it</button>
+                    <button type="button" id="cat-again">Start again</button>
+                    <select id="cat-speed" aria-label="Speed"><option value="1">real speed</option><option value="0.5" selected>half speed</option><option value="0.25">quarter speed</option><option value="0.1">a tenth</option></select>
+                    <button type="button" id="cat-sheet">Show its strike on the sheet</button>
+                </div>
+            </div>
+        </div>
+        <div class="cat__bar">
+            <div id="cat-filter" role="group" aria-label="Which drawings" style="display:flex;flex-wrap:wrap;gap:6px">
+                <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="stable" aria-pressed="false">Stable</button><button type="button" data-f="neutral" aria-pressed="false">Neutral</button><button type="button" data-f="unstable" aria-pressed="false">Unstable</button><button type="button" data-f="flower" aria-pressed="false">Rotating</button><button type="button" data-f="butterfly" aria-pressed="false">Butterflies</button><button type="button" data-f="hunt" aria-pressed="false">The first 14</button>
+            </div>
+            <select id="cat-sort" aria-label="Order"><option value="E">by energy</option><option value="T">by period</option><option value="k">by lobes</option><option value="s">by stability</option></select>
+            <span class="cat__count" id="cat-count"></span>
+        </div>
+        <div class="cat__grid" id="cat-grid"></div>
+        <p class="cat__key"><i style="background:#8fe3d0"></i>stable: a push stays small &nbsp; <i style="background:#ffd27a"></i>neutral: a push drifts &nbsp; <i style="background:#ff8c8c"></i>unstable: a push grows. Every picture is integrated in your browser from its strike alone. A closed drawing returns to its start to within 0.001 (angles in rad, momenta in kg·m²/s) after one lap; the unstable ones leave their drawing after some laps even without a push, because the last digit of the arithmetic is already a push.</p>
+    </figure>
+    <p class="cat__next">The stations below take a few of them further: the butterfly in three pictures, the hunt that found the first fourteen, and a motor that catches a chaotic pendulum onto any of them.</p>
+</section>

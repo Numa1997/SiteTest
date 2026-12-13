@@ -62,6 +62,11 @@ Appendix A says how the pictures are computed, B what every mark on every figure
 
 ## 0.3 How to read this story
 
+- **One page, read from the top.** The story has six parts. Parts II and III open with the plain story in words and live pictures,
+  no equations. In every chapter the opening, the picture, the films and the stations, and the boxed key result read open; the
+  algebra, the worked examples, the problems and the data notes sit below them as closed parts marked "the working". Open any
+  one with a tap; a link into one opens it. Each film plays in its place, with what it shows and what to watch for; each station
+  opens in its place, with its bars and settings to try.
 - **Each chapter has the same order.** An everyday picture; the model; the algebra, one step at a time; what it means; the
   general case, then the equal rods of the figure; one sentence on why the result holds; checks (units, a limit, a
   conserved quantity); a worked example checked two ways; a boxed key result; two to four problems with answers.

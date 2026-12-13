@@ -3,12 +3,12 @@
 // Checks: no page errors; every formula of the article typeset (KaTeX) with no .katex-error and no raw \( or \[ left; equation tags
 // unique; every href="#x" on the page leads to an element; the old section anchors of the earlier article still exist; every film of
 // the article has a poster and a source; every station opens (its frame loads and is not an error page); film 14 in the films panel
-// loads watch-wall.html with the v2 film; no sideways overflow; failed requests listed (with --live they fail the check; locally the
+// is the v2 recording; every live film plays in its place (gallery.html?only=1, its film page draws); no sideways overflow; failed requests listed (with --live they fail the check; locally the
 // /r2/ files are not served, so they are only counted). Screenshots of the head, the films panel and the first view of each chapter.
 const { chromium } = require('playwright');
 // chapter 18 shows (9.3) and (9.12) again, with their numbers, where it uses them
 const RESTATED = ['(9.3)', '(9.12)'];
-const OLD = ['start', 'shapes', 'ratios', 't-curve-b', 't-eye-long', 'eye-live', 't-limits', 't-time', 't-eye', 't-wall', 't-dome',
+const OLD = ['start', 'films', 'sheet', 'eye', 'straight', 'sixty', 'families', 'catalogue', 'zoom-title', 'inside', 'butterfly', 'hunt', 'catch', 'paper', 'shapes', 'ratios', 't-curve-b', 't-eye-long', 'eye-live', 't-limits', 't-time', 't-eye', 't-wall', 't-dome',
   't-islands', 't-ruler', 't-curve', 't-border', 'part-ii', 'part-iii', 'part-iv', 'part-v', 'n-straight', 'n-ratios', 'n-eye', 'n-x', 'n-sixty'];
 (async () => {
   const [url, w, dir] = process.argv.slice(2); const live = process.argv.includes('--live');
@@ -58,17 +58,25 @@ const OLD = ['start', 'shapes', 'ratios', 't-curve-b', 't-eye-long', 'eye-live',
     await p.locator('#' + id).screenshot({ path: `${dir}/${w}-station-${id}.png` }).catch(() => {});
   }
   console.log('stations', JSON.stringify(st));
-  await p.locator('#films').scrollIntoViewIfNeeded();
-  await p.locator('.films__list [data-part="14"]').click(); await p.waitForTimeout(5000);
-  const fw = p.frames().find(f => /watch-wall\.html/.test(f.url()));
-  const f14 = fw ? await fw.evaluate(() => ({ src: document.getElementById('v').currentSrc || document.getElementById('v').src, ready: !!window.__ready })) : null;
+  // films (13 December 2026: each in its place): tap every poster; the player must load this film alone and the film page draw
+  const fl = {};
+  for (const k of await p.$$eval('.sfilm__poster[data-film-play]', bs => bs.map(b => +b.dataset.filmPlay))) {
+    await p.locator(`.sfilm__poster[data-film-play="${k}"]`).scrollIntoViewIfNeeded(); await p.locator(`.sfilm__poster[data-film-play="${k}"]`).click();
+    await p.waitForTimeout(4000);
+    const g = p.frames().find(f => /gallery\.html/.test(f.url()) && new RegExp('[?&]part=' + k + '(&|$)').test(f.url()) && /only=1/.test(f.url()));
+    const inner = g && g.childFrames()[0];
+    fl[k] = inner ? await inner.evaluate(() => ({ ready: !!window.__ready, film: !!window.FILM, page: location.pathname.split('/').pop() })).catch(e => ({ err: String(e) })) : 'no player';
+    if (k === 10 || k === 7) await p.locator(`#film-${k}`).screenshot({ path: `${dir}/${w}-film-${k}.png` }).catch(() => {});
+  }
+  console.log('films', JSON.stringify(fl));
+  const f14 = await p.$eval('#film-14 video', v => ({ src: v.getAttribute('src') })).catch(() => null);
   console.log('film 14', JSON.stringify(f14));
-  await p.locator('#films').screenshot({ path: `${dir}/${w}-films.png` });
+  const filmsOK = Object.keys(fl).length === 11 && Object.values(fl).every(v => v && v.ready && v.film);
   const r2 = failed.filter(x => /\/r2\//.test(x)), other = failed.filter(x => !/\/r2\//.test(x));
   console.log('failed requests', other.length, other.slice(0, 10), 'r2', r2.length, r2.slice(0, 5));
   console.log('errors', errors.length, errors.slice(0, 5));
   const stOK = Object.values(st).every(v => v && typeof v === 'object' && !v.err && v.body > 0);
   const ok = !errors.length && !r.kerr && !r.rawN && r.dupTags.every(t => RESTATED.includes(t)) && !r.dead.length && !r.missingOld.length && !r.dupIds.length &&
-    r.films.every(f => f.src && f.poster) && r.overflow <= 0 && stOK && f14 && /film-combined-v2/.test(f14.src) && !other.length && (!live || !r2.length);
+    r.films.every(f => f.src && f.poster) && r.overflow <= 0 && stOK && filmsOK && f14 && /film-combined-v2/.test(f14.src) && !other.length && (!live || !r2.length);
   console.log(ok ? 'ALL PASS' : 'FAIL'); await b.close(); process.exit(ok ? 0 : 1);
 })();

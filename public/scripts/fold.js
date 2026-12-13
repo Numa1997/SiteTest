@@ -326,7 +326,8 @@
 
     /* ---------- the site's structures ---------- */
 
-    /* lecture notes: every section is a fold, every numbered part inside it a fold one level down */
+    /* lecture notes: every section is a fold, every numbered part inside it a fold one level down. A section marked .is-story (the
+       Fig. 13 story) reads open: only its parts whose heading is marked .pwork ("the working") fold, one level down */
     function papers() {
         Array.prototype.forEach.call(doc.querySelectorAll('.paper .psec'), function (sec) {
             var h3 = sec.querySelector(':scope > h3');
@@ -337,7 +338,7 @@
             var counts = join([parts && plural(parts, 'part', 'parts'), eqs && plural(eqs, 'equation', 'equations'),
                 count(sec, '.pfig') && plural(count(sec, '.pfig'), 'figure', 'figures'), count(sec, '.pbox') && plural(count(sec, '.pbox'), 'box', 'boxes')]);
             /* group each h4 with what follows it, up to the next h4 */
-            var h4s = sec.querySelectorAll(':scope > h4');
+            var h4s = sec.querySelectorAll(':scope > h4'), story = sec.classList.contains('is-story');
             Array.prototype.forEach.call(h4s, function (h4, i) {
                 var part = el('section', 'ppart');
                 var n = h4.querySelector('.psub__n');
@@ -347,8 +348,10 @@
                 var next = h4.nextSibling;
                 part.appendChild(h4);
                 while (next && !(next.nodeType === 1 && next.tagName === 'H4')) { var after = next.nextSibling; part.appendChild(next); next = after; }
-                make(part, { level: 2, head: [h4], label: h4.textContent.trim() });
+                if (story && !h4.classList.contains('pwork')) return;
+                make(part, { level: story ? 1 : 2, head: [h4], label: h4.textContent.trim() });
             });
+            if (story) return;
             make(sec, { level: 1, head: [h3], counts: counts, label: h3.textContent.replace('★', '').trim() });
         });
         var head = doc.querySelector('.paper__head');

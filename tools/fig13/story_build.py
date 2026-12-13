@@ -15,9 +15,16 @@ What it does:
   * The figures, films and the station of the old note are placed where the chapters discuss them (appendix B's register B.6);
     their SVGs come from tools/fig13/organiser/*.svg and tools/fig13/story/*.svg. Each film has a poster and a plain link.
   * Every id of the old note is kept, as an empty anchor at the chapter that took the old section over (OLD_IDS), so old links work.
+  * Since 13 December 2026 the page is one story (notes/fig13/combine/outline.md): every chapter 0-21 reads open; its numbered parts
+    outside FRONT, and its Problems, Data and checks and Sources used, are closed folds marked "The working" (fold.js, .is-story).
+    Each part opens with a band (PART_OPEN, tools/fig13/story/films.py) and, for parts II and III, the plain-words sections that were
+    Acts I-III above the note; the dashboard's other sections and stations (tools/fig13/story/blocks/*.html) and every film sit in the
+    chapter they illustrate, each film with what it shows and what to watch for (FILMS).
   * The build fails on an anchor that does not resolve, a duplicate id, or an equation number out of order within a chapter.
 """
 import html, re, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / 'story'))
+from films import FILMS, FILM_PLACES, WATCH_13, WATCH_14, STATION_TEXT, PART_OPEN   # page text of the films and stations shown in place
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PAGE = ROOT / 'public/simulations/momentum-spirographs.html'
@@ -51,6 +58,11 @@ OLD_IDS = {
     't-eye-long': ('20', None), 't-limits': ('21', None),
 }
 # old figure numbers -> their numbers in the story
+# the parts of each chapter that read open (besides its opening, n.1 and the key result); the rest fold away as "the working".
+# The short book's front matter (tools/fig13/book/short/short.py, SPEC) plus the parts that hold a film or station.
+FRONT = {'0': {'0.2', '0.3'}, '1': {'1.2'}, '2': {'2.2', '2.3'}, '10': {'10.9'}, '15': {'15.6'}, '20': {'20.6'}}
+WORK_K = '<span class="pwork__k">The working</span>'   # the kicker on every closed part of a story chapter
+BLOCKS = pathlib.Path(__file__).resolve().parent / 'story' / 'blocks'
 FIG_RENUMBER = {'8.1': '9.1', '42.1': '15.1', '50.1': '18.1', '53.1': '10.1', '53.2': '10.2', '54.1': '20.1', '54.2': '20.3', '54.3': '20.4'}
 
 read = lambda p: (ROOT / p).read_text(encoding='utf8')
@@ -67,6 +79,54 @@ def film(src, poster, w, h, label, caption, wide=False, key=None):
 def svgfig(svg, label, caption, key=None):
     return ('<figure class="pfig"%s>\n<div class="pfig__plate">%s</div>\n<figcaption><span class="pfig__n">%s</span>%s</figcaption>\n</figure>'
             % (' id="%s"' % key if key else '', svg.strip(), label, caption))
+
+
+PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>'
+
+
+def film_block(group):
+    """One film shown in its place: poster and play button (the player loads only on the tap), what it shows, what to watch for."""
+    k = group[0]
+    title, length, shape, shows, watch = FILMS[k]
+    w, h = (480, 853) if shape == 'tall' else (800, 450)
+    more = ''
+    if len(group) > 1:      # the same film laid out for a wide screen
+        j = group[1]
+        more = ('<span class="panchor" id="film-%d"></span><button type="button" class="btn btn--ghost" data-film-play="%d">Play the wide version, '
+                'Film %d</button>' % (j, j, j))
+    return ('<figure class="sfilm sfilm--%s" id="film-%d">\n<figcaption class="sfilm__head"><span class="sfilm__k">Film %d · %s · drawn live in '
+            'your browser</span><span class="sfilm__t">%s</span></figcaption>\n<div class="sfilm__body">\n<div class="sfilm__stage">'
+            '<button type="button" class="sfilm__poster" data-film-play="%d" aria-label="Play film %d here"><img src="../images/fig13/films/%d.webp" '
+            'alt="" loading="lazy" width="%d" height="%d"><span class="sfilm__play">%s</span></button></div>\n<div class="sfilm__text">\n'
+            '<p><b>What it shows.</b> %s</p>\n<p><b>What to watch for.</b> %s</p>\n<p class="sfilm__more">%s<a class="btn btn--ghost" '
+            'href="fig13/gallery.html?part=%d">Full screen</a></p>\n</div>\n</div>\n</figure>'
+            % (shape, k, k, length, title, k, k, k, w, h, PLAY, shows, watch, more, k))
+
+
+# the dashboard's sections and stations, placed in the chapter they belong to: (chapter, part) -> block files
+BLOCK_PLACES = {('10', '10.1'): ['ratios.html'], ('11', '11.1'): ['station-butterfly.html'],
+                ('12', '12.1'): ['families.html', 'catalogue.html', 'station-hunt.html'], ('14', '14.1'): ['station-catch.html'],
+                ('19', '19.1'): ['zoom.html']}
+
+
+def with_try(h, key):
+    """A station's "the bars" and "try this", put after its buttons."""
+    i = h.index('<div class="station__frame"></div>')
+    return h[:i] + STATION_TEXT[key] + '\n' + h[i:]
+
+
+def block(name):
+    h = (BLOCKS / name).read_text(encoding='utf8').strip()
+    if name == 'ratios.html': h = with_try(h, 'shapes')
+    if name.startswith('station-'): h = with_try(h, name[8:-5])
+    return h
+
+
+def part_open(num):
+    roman, title, say, names = PART_OPEN[num]
+    k = ('Part %s' % roman) if roman else 'Back matter'
+    return ('<div class="story-part" id="story-part-%s">\n<p class="story-part__k">%s</p>\n<h2 class="story-part__t">%s</h2>\n<p class="story-part__say">%s</p>\n</div>'
+            % (num.lower(), k, title, say)) + ''.join('\n' + block(n) for n in names)
 
 
 # ---------------------------------------------------------------- inline Markdown
@@ -256,7 +316,8 @@ class Build:
         out, part = [], None
         star = '★' in title
         title = title.replace('★', '').strip()
-        out.append('<section class="psec" id="%s">' % cid)
+        story = num.isdigit()           # chapters 0-21 read open; the appendices stay closed cards
+        out.append('<section class="psec%s" id="%s">' % (' is-story' if story else '', cid))
         out.append('<h3><span class="psec__n">%s</span>%s%s</h3>' % (num if not num.isdigit() else '%02d' % int(num), inl(title), ' ★' if star else ''))
         out.extend(self.old_anchors(num, None))
         pending_table_id = None
@@ -279,13 +340,15 @@ class Build:
                         sid = self.id('s-%s-%s' % (m.group(1), m.group(2)))
                         name = (m.group(3) or '') + (' ' if m.group(3) else '') + m.group(4)
                         name = name.replace('★', '').strip() + (' ★' if '★' in txt else '')
-                        out.append('<h4 id="%s"><span class="psub__n">%s</span>%s</h4>' % (sid, n, inl(name)))
+                        work = story and m.group(2) != '1' and n not in FRONT.get(num, set())
+                        out.append('<h4 id="%s"%s>%s<span class="psub__n">%s</span>%s</h4>' % (sid, ' class="pwork"' if work else '', WORK_K if work else '', n, inl(name)))
                         out.extend(self.old_anchors(num, n))
                         out.extend(self.inserts(num, n, 'start'))
                     else:
                         part = txt
                         sid = self.id('%s-%s' % (cid, re.sub(r'[^a-z0-9]+', '-', txt.lower()).strip('-')))
-                        out.append('<h4 id="%s">%s</h4>' % (sid, inl(txt)))
+                        work = story and txt != 'Key result'
+                        out.append('<h4 id="%s"%s>%s%s</h4>' % (sid, ' class="pwork"' if work else (' class="pkey"' if story else ''), WORK_K if work else '', inl(txt)))
                 else:
                     h = ('<h5 id="%s">' % self.id('s-' + txt.split()[0].replace('.', '-'))) if (m and txt.split()[0].count('.') == 2) else '<h5>'
                     out.append('%s%s</h5>' % (h, inl(txt)))
@@ -313,6 +376,8 @@ class Build:
         if kind == 'quote':
             rep = self.replace_quote(num, part, b[1], inl)
             if rep is not None: return rep
+            if num.isdigit() and b[1].lstrip().startswith('**Key result.**') and part != 'Key result':
+                return '<h4 class="pkey" id="%s">Key result</h4>\n' % self.id('ch-%s-key' % num) + self.render_block(('quote', b[1].replace('**Key result.**', '', 1).lstrip()), inl, num, 'Key result')
             paras = [p for p in re.split(r'\n\s*\n', b[1]) if p.strip()]
             inner = []
             for p in paras:
@@ -339,7 +404,11 @@ class Build:
 
     def inserts(self, num, part, where):
         I = INSERTS.get((num, part, where), [])
-        return [x() if callable(x) else x for x in I]
+        out = [x() if callable(x) else x for x in I]
+        if where == 'end':
+            for group in FILM_PLACES.get((num, part), []): out.append(film_block(group))
+            for name in BLOCK_PLACES.get((num, part), []): out.append(block(name))
+        return out
 
     def replace_para(self, num, part, t, inl):
         m = re.match(r'\*\*Figure (\d+\.\d+)(?::[^*]*)?\*\*\s*(?:\(page [^)]*\))?\.?\s*(.*)', t, flags=re.S)
@@ -358,7 +427,10 @@ class Build:
         secs, toc, abstract = [], [], None
         parts = dict(PARTS)
         for num, title, text in self.chapters:
-            if num in parts: toc.append('<li class="toc-part">%s</li>' % parts[num])
+            if num in PART_OPEN:
+                r, t0 = PART_OPEN[num][:2]
+                toc.append('<li class="toc-part"><a href="#story-part-%s">%s%s</a></li>' % (num.lower(), (r + ' · ') if r else '', t0))
+                secs.append(part_open(num))
             h, ab = self.render_chapter(num, title, text)
             if ab: abstract = ab
             if num == '0': h = h.replace('</section>', ADDED_0 + '\n</section>') if False else h
@@ -379,7 +451,7 @@ class Build:
 
 HEAD = '''<article class="paper" id="paper" aria-labelledby="paper-title">
 <header class="paper__head">
-<p class="paper__kicker">Lecture note · Fig. 13 · one story in 21 chapters and three appendices</p>
+<p class="paper__kicker">The story · Fig. 13 · six parts, 22 chapters and three appendices · each chapter shows its picture, films and key result; the algebra waits in the closed parts marked “the working”</p>
 <h2 class="paper__title" id="paper-title">Strike a pendulum once: when can you predict it, and why?</h2>
 <p class="paper__by">Numa Koudsie · rewritten as one story, 12 December 2026 · the picture is 2swap's idea; the derivations and measurements are our own · built from <code>notes/fig13/readability/chapters/</code> by <code>tools/fig13/story_build.py</code></p>
 <div class="paper__abstract"><b>Abstract.</b> %(abstract)s</div>
@@ -399,7 +471,7 @@ FIGS = {  # chapter paragraphs "**Figure n.m** …" that become the figure itsel
     '20.2': lambda cap: ('<div class="station" id="eye-live" data-src="fig13/eye-live.html?embed=1" data-kind="auto">\n'
                          '<span class="panchor" id="fig-20-2"></span><h3>Figure 20.2 · Play the hour back</h3>\n<p>%s</p>\n'
                          '<div class="actions"><button type="button" class="btn" data-play>Open here</button>'
-                         '<a class="btn btn--ghost" href="fig13/eye-live.html">Open full screen</a></div>\n<div class="station__frame"></div>\n</div>' % cap),
+                         '<a class="btn btn--ghost" href="fig13/eye-live.html">Open full screen</a></div>\n%s\n<div class="station__frame"></div>\n</div>' % (cap, STATION_TEXT['eye-live'])),
     '20.3': lambda cap: ('<figure class="pfig" id="fig-20-3">\n<div class="pfig__plate"><img src="%s2026-12-08/eye-in-time/sheared13-v4-1024.png" '
                          'alt="The window map as struck, p1 across and p2 up, each strike coloured by the time its twins parted; the eye leans" width="1920" '
                          'height="1080" loading="lazy" style="width:100%%;height:auto;display:block"></div>\n<figcaption><span class="pfig__n">Figure 20.3</span>%s '
@@ -436,14 +508,15 @@ INSERTS = {  # (chapter, part, 'start'|'end') -> figures the chapters discuss bu
         'are joined by straight lines, which are not measurements. The window map covers \\(|p_1| \\le 14.4\\) and \\(|p_2| \\le 8.1\\) kg·m²/s. '
         'Most of the parting happens between 3 s and 10 s; from 10 s to 95.8 s another 10 points part, and from 95.8 s to 958 s only one more. '
         '(Numbers: §15.3 and its Data note 15.1.)', 'fig-15-1')],
-    ('17', '17.7', 'end'): [lambda: film(R2 + '2026-12-08/films-ruler/09-a-ruler-for-the-pendulum.mp4', '../images/fig13/films/13.webp', 1080, 1920,
+    ('17', '17.1', 'end'): [lambda: film(R2 + '2026-12-08/films-ruler/09-a-ruler-for-the-pendulum.mp4', '../images/fig13/films/13.webp', 1080, 1920,
         'Film 13', '<i>A ruler for the pendulum</i>, 9:03, 40 scenes: the machine and its energies with the numbers computed on screen, the '
         'breathing ellipse, the fixed dome, the strobe islands, the Jacobi metric derived step by step and tested, the curvature and the beat; '
         'it tells §17.2 to §17.5 as one story. Its 3-D scenes, the dome (from scene 15, "Add the height", near 3:00), say on screen that '
         'the height is \\(Z = \\sqrt{V}\\), the square root of the height energy, raised upward, so \\(\\tilde X^2 + \\tilde Y^2 + Z^2 = E\\) '
         '(17.4); its unit is \\(\\sqrt{\\mathrm J}\\), which the film shows only through the sums in joules. Colour there names the two motions, '
         'blue and pink, and does not code the height; the green dashed ring is the highest pose, \\(Z = \\sqrt{39.2}\\). Its on-screen letters are those of the earlier page: its \\(J\\), \\(K\\), \\(\\mu\\) and \\(R\\) are this '
-        'chapter\'s \\(\\xi\\), \\(\\kappa\\), \\(\\vartheta\\) and \\(\\mathrm{Rot}_0\\). Index <code>notes/fig13/runs/r2/films-ruler.json</code>.', key='film-13')],
+        'chapter\'s \\(\\xi\\), \\(\\kappa\\), \\(\\vartheta\\) and \\(\\mathrm{Rot}_0\\). Index <code>notes/fig13/runs/r2/films-ruler.json</code>.', key='film-13'), WATCH_13],
+    ('15', '15.6', 'end'): [WATCH_14],
     ('B', 'B.4', 'end'): [lambda: svgfig(STORY('fig-catch-phases.svg'), 'Figure B.1',
         'The phases of the catch program, <code>Run.prototype.ctrl</code> in <code>public/simulations/fig13/pendulum.js</code> (and '
         '<code>catch_anywhere</code> in <code>tools/fig13/butterfly_control.py</code>). Arrows carry the condition that changes the phase (chapter 14).', 'fig-b-1')],
@@ -456,9 +529,30 @@ INSERTS = {  # (chapter, part, 'start'|'end') -> figures the chapters discuss bu
         '<li>K. J. Åström and K. Furuta, "Swinging up a pendulum by energy control", <i>Automatica</i> 36 (2000) 287–295: <a href="https://doi.org/10.1016/S0005-1098(99)00140-5">doi:10.1016/S0005-1098(99)00140-5</a>.</li>\n'
         '<li>E. Ott, C. Grebogi and J. A. Yorke, "Controlling chaos" (row 18): <a href="https://doi.org/10.1103/PhysRevLett.64.1196">doi:10.1103/PhysRevLett.64.1196</a>.</li>\n'
         '<li>On this site: <a href="Double%20Pendulum.html">Fig. 2, the point-mass double pendulum</a>; <a href="driven-oscillator.html">Fig. 9, the driven oscillator</a> '
-        '(proportional, integral and derivative control as physical parts); the subpages <a href="butterfly-dashboard.html">the butterfly dashboard</a>, '
-        '<a href="flower-hunt.html">the hunt for periodic orbits</a> and <a href="butterfly-catch.html">catching the butterfly</a>, which keep their own notes.</li>\n</ul>'],
+        '(proportional, integral and derivative control as physical parts). The butterfly dashboard, the hunt for periodic orbits and catching the butterfly '
+        'were once pages of their own; they are now the stations <a href="#butterfly">of chapter 11</a>, <a href="#hunt">of chapter 12</a> and '
+        '<a href="#catch">of chapter 14</a>, and their old addresses lead there. Their notes became chapters 11 to 14.</li>\n</ul>'],
 }
+
+
+def films_index():
+    """The list of all fifteen films under the sheet: each links to its place in the story."""
+    where = {13: '17', 14: '15', 15: None}
+    for (ch, _), groups in FILM_PLACES.items():
+        for g in groups:
+            for k in g: where[k] = ch
+    names = {13: ('A ruler for the pendulum: ellipse, dome, islands', '9:03'), 14: ('One kick, one map, one book: the parting time', '6:22'),
+             15: ('A swing you can’t predict: start here', '9:04')}
+    li = []
+    for k in range(1, 16):
+        t, n = (FILMS[k][0], FILMS[k][1]) if k in FILMS else names[k]
+        at = 'chapter %s' % where[k] if where[k] else 'top of the page'
+        li.append('<li><a href="#film-%d"><b>%d</b><span>%s</span><time>%s</time><em>%s</em></a></li>' % (k, k, t, n, at))
+    return ('<!-- films-index: written by tools/fig13/story_build.py -->\n        <section class="films-index" id="films" aria-labelledby="films-title">\n'
+            '            <h2 id="films-title">The fifteen films, each in its place</h2>\n'
+            '            <p>Every film plays in the chapter it illustrates, with what it shows and what to watch for. Films 1 to 13 are drawn live in your '
+            'browser while they play; 13, 14 and 15 are also recordings. Tap one to go to it.</p>\n            <ol>\n                '
+            + '\n                '.join(li) + '\n            </ol>\n        </section>\n        <!-- /films-index -->')
 
 
 def main():
@@ -468,8 +562,12 @@ def main():
     a, e = page.index('<article class="paper"'), page.index('</article>')
     n_eq = len(re.findall(r'\\tag\{', art))
     if '--check' in sys.argv:
-        if page[a:e] != art: sys.exit('the article in momentum-spirographs.html is not what the chapters give: run tools/fig13/story_build.py')
+        i0, i1 = page.index('<!-- films-index'), page.index('<!-- /films-index -->') + len('<!-- /films-index -->')
+        if page[a:e] != art or page[i0:i1] != films_index(): sys.exit('the article in momentum-spirographs.html is not what the chapters give: run tools/fig13/story_build.py')
         print('article up to date: %d chapters, %d numbered equations' % (len(b.chapters), n_eq)); return
+    i0, i1 = page.index('<!-- films-index'), page.index('<!-- /films-index -->') + len('<!-- /films-index -->')
+    page = page[:i0] + films_index() + page[i1:]
+    a, e = page.index('<article class="paper"'), page.index('</article>')
     PAGE.write_text(page[:a] + art + page[e:], encoding='utf8')
     print('wrote the article: %d chapters, %d numbered equations, %d bytes' % (len(b.chapters), n_eq, len(art)))
 
