@@ -64,3 +64,6 @@ coordinator says the merged page is live.
   (rest: ratios notes lines 165-198, fig13-straight.js); then add these scripts to SCRIPTS in build.py and translate strings.json.
 - Still to do: page head markers (i18n.css link, I18N-ALTERNATES after fold.css line 13, I18N-SWITCH after </nav> line 403),
   drop FIG13 from ENGLISH_ONLY, build, --check, screenshots, film subtitle plan, docs, PR, merge, live check.
+- Done in full before the pause: de b05, de b07, ar b03. German terms to unify: "The working" (Die Rechnung / Die Ausarbeitung /
+  Der Rechenweg) and "pure spin" (reine Drehung / reines Drehen). English slips noticed by translators (report to Numa, do not fix
+  silently): entry 3e9b0e4c1fd6 "the table on the air-hockey table" (probably "the pendulum"); c78b8d8bb269 "chapter 13.4" (section).
