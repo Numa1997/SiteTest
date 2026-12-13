@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Part VII of the short book: each of the fifteen films as three stills, what it shows, and a link that plays it.
     python3 films.py <stills-dir> <tex-dir> <fig-dir>
-Stills of the live films come from stills.cjs (drawn by the film page itself); a recorded film that has no stills there is
-shown by its poster from public/images/fig13/films/. The words are tools/fig13/pdf/films.json."""
+Stills of the live films come from stills.cjs (drawn by the film page itself); the recorded films 14 and 15 get three frames
+cut by ffmpeg from their MP4 in R2 at 18, 50 and 82 % of their length (entries with "src" = the R2 key in stills.json); a film with
+no stills at all falls back to its poster from public/images/fig13/films/. The words are tools/fig13/pdf/films.json."""
 import sys, json, pathlib, re
 from PIL import Image
 REPO = pathlib.Path(__file__).resolve().parents[4]
@@ -26,7 +27,7 @@ def main():
     out = ['\\bookpart{VII}{The films}{part-7}\n\\opener{}{The fifteen films}{Part VII \\textperiodcentered{} The films}{e_butterfly}'
            '{https://phyeinusul.com/simulations/momentum-spirographs.html}\n',
            'A film cannot play on paper. Each film is shown here by three stills that the film page itself drew, at the times '
-           'given under them, or, for a recorded film, by its poster. The code beside each film plays it on the page; on a screen, '
+           'given under them; for the two recorded films, 14 and 15, the stills are frames of the recording. The code beside each film plays it on the page; on a screen, '
            'tap the code.\n\n']
     rep = []
     for k in range(1, 16):
