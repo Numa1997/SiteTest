@@ -18,3 +18,9 @@ hand-edit #paper; text stays HTML (translation follows).
   story_check.cjs at 1280: ALL PASS (0 KaTeX errors of 6 759, 0 dead anchors, 0 page errors, 5 stations, 11 live films play in place,
   no overflow; only /r2/ 404s locally). Redirect test: all three old addresses land on their open station.
 - Left: phone check at 390, PR, merge, live check, tell the coordinator (German/Arabic thread waits).
+
+## 13 Dec, phone check and PR
+- story_check at 390 px: ALL PASS (25 chapters, 6759 KaTeX, 0 errors, 0 dead links, 0 overflow, 5 stations, 11 live films, film 14 src OK).
+- Phone screenshots (start, film 2, part III, shapes): no sideways scroll; only local /r2/ 404s.
+- npm run build: passes.
+- Left: PR, merge, live check, tell the coordinator.
