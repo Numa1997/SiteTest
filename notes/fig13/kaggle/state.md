@@ -38,3 +38,15 @@ Map: `consolidation-map.md` (33 to 6 notebooks; reuses the 14 Nov rule, build.py
 ## Left
 - Now: data-safety workflow (transit branch, copy every notebook's latest source/log/output to R2 kaggle-archive/, only new bytes).
 - After yes: consolidation map sections 5-6. (Old plan items 2-5 (tags, cf1 copy to R2, RUNS.md and audit fixes, unread logs), then deliverables (b) to (e).
+
+## Update 14 December 2026, after Numa's yes to the consolidation map (10:59 Berlin)
+- Rule in force: ZERO computation (no runs, checks or smoke tests anywhere). Organise and document by reading only.
+- Done: every run pinned to its commit (pins.md, from params.json and logs read back from R2 via the deleted branch
+  film-transit-records-100027); 21 scripts saved once in tools/kaggle/pinned-code/ (+ manifest); six record notebooks in
+  tools/kaggle/figures/fig-13/<slug>/ (build.py; JOB = None computes nothing); docs/kaggle-pipeline.md and docs/method/rebuild.md updated.
+- Not pushed to Kaggle: the connector describes save_notebook as "save and run"; QuickSave exists in its enum but is not confirmed
+  to skip the run. Asked Numa (decision card). Default: keep in the repository.
+- Live: GitHub run 49259014814 (branch film-transit-kaggle-archive-095327) copying the 33 notebooks' latest source/log/output to R2.
+  When done: read transit/summary.json, report one line, push transit/delete-branch.
+- Left: Collections instructions for Numa; fix RUNS.md (z4 v9), audit (eye-fill v2), inventory (eyetime1 checks);
+  computation PDF (test pages first); page section; book chapter; de/ar.
