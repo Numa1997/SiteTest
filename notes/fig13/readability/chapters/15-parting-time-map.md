@@ -258,7 +258,7 @@ arithmetic; the stored count is not quoted on the page).
 `kaggle-f-eye2.json` in `notes/fig13/runs/r2/`, recounted in `notes/fig13/collection/films/audit/AUDIT.md`; the figure is
 drawn by `tools/fig13/organiser/part5_figures.py`. 0.075 % of 4 361 866: `notes/fig13/collection/films/state.md`
 (7 December, 19:30). The runs: v4 (every strike to 95.8 s), t1 (the near group to 958 s), f-eye1 and f-eye2 (the far
-group, 4 361 866 strikes, to 958 s); all on two Kaggle T4 cards in 64-bit arithmetic, each run checked against the
+group, 4 361 866 strikes, to 958 s); all run on Kaggle with two T4 graphics cards, in 64-bit arithmetic, each run checked against the
 processor on its own sample (page sec. 42). The near-group size 523 536 is derived above, not quoted by the page.
 The map's frame: `tools/fig13/kaggle_fractal_deep.py` line 50 (`eye4k`, centre (0, 0), width 28.8 kg m²/s at 3840 × 2160,
 so height 16.2; line 36: "centre and width in kg m^2/s"), lines 92, 96, 104 (the follow-on jobs, same frame);

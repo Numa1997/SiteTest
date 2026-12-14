@@ -81,7 +81,7 @@ html.embed #eyebox { width:min(58vw, 640px); }
 </style>
 
     <script src="../../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/fig13/eye-live.html, commit eaa1ed9+" />
+    <meta name="translated-from" content="English public/simulations/fig13/eye-live.html, commit 19f2876+" />
   </head>
 <body>
 <main>
@@ -194,7 +194,7 @@ function placeMarker() {
 }
 // ---- playback: pendulum seconds per second = speed; text rewritten at most four times a second
 let tp = 0, playing = true, speed = 10, last = performance.now(), lastText = 0;
-const fmt = (x) => Math.round(x).toLocaleString('en-GB');
+const fmt = (x) => Math.round(x).toLocaleString('en-GB').replace(/,/g, ' ');   // digits grouped by spaces, as on the rest of the site
 function frame(now) {
   const dt = Math.min(0.25, (now - last) / 1000); last = now;
   if (playing) { tp += dt * speed; if (tp >= tEnd) { tp = tEnd; setPlaying(false); } }

@@ -51,6 +51,10 @@
   "src": "speed",
   "tr": "السرعة"
  },
+ "a02cd546592d": {
+  "src": "A computer followed <span id=\"npts\">823 471</span> starting points of the double pendulum, each with a twin that started 0.0001 rad away, for 3900 seconds of pendulum time (about an hour), in steps of 0.42 thousandths of a second. The moment a pendulum and its twin were 0.1 apart, that starting point had parted, and its time was stored.",
+  "tr": "تتبّع حاسوبٌ <span id=\"npts\">823 471</span> نقطة بدءٍ للنوّاس المزدوج، لكلٍّ منها توأمٌ بدأ على بعد 0.0001 rad، مدّةَ 3900 ثانية من زمن النوّاس (نحو ساعة)، بخطواتٍ قدرها 0.42 جزءًا من الألف من الثانية. وفي اللحظة التي صار فيها البعد بين نوّاسٍ وتوأمه 0.1 تكون نقطة البدء تلك قد افترقت، فيُخزَّن زمنها."
+ },
  "dfad8f9d739f": {
   "src": "This page replays those stored times. Nothing is computed here: each dot lights up at its own stored time, in the colour that time has on the Fig. 13 colour scale. “Real time” plays one second of pendulum time per second; the whole hour then takes an hour. At 100× faster it takes 39 seconds.",
   "tr": "تعيد هذه الصفحة تشغيل تلك الأزمنة المخزَّنة. لا يُحسب هنا شيء: كلّ نقطة تضيء عند زمنها المخزَّن، باللون الذي لذلك الزمن على سلّم ألوان الشكل 13. «الزمن الحقيقي» يشغّل ثانيةً واحدة من زمن النوّاس في كلّ ثانية؛ فتستغرق الساعة كلّها حينئذٍ ساعة. وبسرعة أسرع 100× تستغرق 39 ثانية."

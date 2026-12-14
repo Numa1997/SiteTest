@@ -100,7 +100,7 @@ html.embed #eyebox { width:min(58vw, 640px); }
 </div>
 <details>
 <summary>How this picture was made</summary>
-<p>A computer followed <span id="npts">823,471</span> starting points of the double pendulum, each with a twin that started 0.0001 rad away, for 3900 seconds of pendulum time (about an hour), in steps of 0.42 thousandths of a second. The moment a pendulum and its twin were 0.1 apart, that starting point had parted, and its time was stored.</p>
+<p>A computer followed <span id="npts">823 471</span> starting points of the double pendulum, each with a twin that started 0.0001 rad away, for 3900 seconds of pendulum time (about an hour), in steps of 0.42 thousandths of a second. The moment a pendulum and its twin were 0.1 apart, that starting point had parted, and its time was stored.</p>
 <p>This page replays those stored times. Nothing is computed here: each dot lights up at its own stored time, in the colour that time has on the Fig. 13 colour scale. “Real time” plays one second of pendulum time per second; the whole hour then takes an hour. At 100× faster it takes 39 seconds.</p>
 <p>Across, the spin of the strike; up, its fold (the straightened eye of Fig. 13), out to 600 J.</p>
 </details>
@@ -191,7 +191,7 @@ function placeMarker() {
 }
 // ---- playback: pendulum seconds per second = speed; text rewritten at most four times a second
 let tp = 0, playing = true, speed = 10, last = performance.now(), lastText = 0;
-const fmt = (x) => Math.round(x).toLocaleString('en-GB');
+const fmt = (x) => Math.round(x).toLocaleString('en-GB').replace(/,/g, ' ');   // digits grouped by spaces, as on the rest of the site
 function frame(now) {
   const dt = Math.min(0.25, (now - last) / 1000); last = now;
   if (playing) { tp += dt * speed; if (tp >= tEnd) { tp = tEnd; setPlaying(false); } }

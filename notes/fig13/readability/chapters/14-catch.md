@@ -30,7 +30,7 @@ out to about ±135° and jerked further, to ±157°, by every whirl) carrying a 
 can only turn the upper rod. First it pushes in step with the motion to give the pendulum the right energy and the right
 size of swing, as the child does. Then it switches off and lets the motion come close to the butterfly by itself, as the
 juggler does, and only then holds it with small, quick corrections. When the corrections have done their work, it lets
-go, and the pendulum keeps drawing the butterfly on its own, for about seven minutes in the median before it drifts 0.1
+go, and the pendulum keeps drawing the butterfly on its own, for about 400 s (almost seven minutes) in the median before it drifts 0.1
 away, because the butterfly is only weakly unstable {12:floquet}.
 
 Two facts make this possible, and both are exact: torque times angular speed is power (14.1), and the motor is the only

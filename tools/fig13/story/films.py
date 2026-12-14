@@ -60,7 +60,7 @@ FILMS = {
         '\\(\\Delta/2\\), an angle (in radians), higher means more bent. The same path lifted to that height draws a bell. Colour does not '
         'measure height: the newest part of the path is bright and older parts fade.',
         'The petals are counted at the bottom left, up to 24, and the wings sit at ±135.6°. Where the arm is straight the bell touches the '
-        'floor\'s rim; where the elbow folds, the path climbs (chapter 13.4, why 24 lobes).'),
+        'floor\'s rim; where the elbow folds, the path climbs (§13.4, why 24 lobes).'),
     10: ('Why the map is an eye, and how it is straightened', '2:10', 'tall',
          'One strike becomes one point of the sheet: across \\(p_1\\), the push on the upper rod; up \\(p_2\\), the push on the lower rod. '
          'A twin started a ten-thousandth of a radian off decides its colour. Then every strike: the dark pupil, the bright iris where '
