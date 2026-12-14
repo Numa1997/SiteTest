@@ -16,6 +16,8 @@
 \usepackage[most]{tcolorbox}
 \usepackage[headsepline=false]{scrlayer-scrpage}
 \usepackage{xurl}
+\usepackage{lettrine,scrlayer}
+\usetikzlibrary{calc}
 % ---- the house colours (docs/styles.md) and the night of the films
 \definecolor{ink}{HTML}{1C1518}\definecolor{wine}{HTML}{7A1F2B}\definecolor{paper}{HTML}{FBF8F3}
 \definecolor{night}{HTML}{140D10}\definecolor{rose}{HTML}{E2A2AA}\definecolor{gold}{HTML}{FFD27A}
@@ -38,16 +40,24 @@
 \providecommand{\tablefont}{\small}\AtBeginEnvironment{longtable}{\tablefont}
 % ---- headings: section numbers are the web page's, typed in the heading
 \setcounter{secnumdepth}{-1}\setcounter{tocdepth}{0}
-\newcommand{\secno}[1]{{\labelfont\color{wine}\mdseries\small #1}\enskip}
+\DeclareRobustCommand{\secno}[1]{\tcbox[on line,colback=wine,colframe=wine,boxrule=0pt,arc=1.1mm,boxsep=0pt,left=1.4mm,right=1.4mm,top=0.75mm,bottom=0.75mm]{\labelfont\mdseries\scriptsize\color{paper}#1}\enskip}
 \setkomafont{disposition}{\rmfamily\bfseries}
 \setkomafont{section}{\rmfamily\bfseries\large}
 \setkomafont{subsection}{\rmfamily\bfseries\normalsize}
 \RedeclareSectionCommand[beforeskip=-1.6\baselineskip,afterskip=0.6\baselineskip]{section}
 \RedeclareSectionCommand[beforeskip=-1.2\baselineskip,afterskip=0.4\baselineskip]{subsection}
 \setkomafont{pagehead}{\labelfont\footnotesize\color{muted}}
-\setkomafont{pagenumber}{\labelfont\footnotesize\color{wine}}
+\newcommand\pagenumcol{wine}\setkomafont{pagenumber}{\labelfont\footnotesize\color{\pagenumcol}}
 \pagestyle{scrheadings}\clearpairofpagestyles
 \ihead{\MakeUppercase{\leftmark}}\ohead{\pagemark}
+% ---- the living scenes (public/scripts/bg-scenes.js) as still ground at the foot of every text page: a different scene on each
+%      page, mirrored on even pages, faint behind the last lines and fading upward (art.py). Off on the night pages.
+\newif\iffootart\footarttrue
+\newcommand\footname{\ifcase\numexpr\value{page}-5*(\value{page}/5)+2\relax seeds\or forest\or shores\or harp\or mix\else seeds\fi}
+\newcommand\footpic[1]{\begin{tikzpicture}\node[inner sep=0pt,opacity=#1]{\ifodd\value{page}\includegraphics[width=\paperwidth]{fig/low-\footname}\else
+  \reflectbox{\includegraphics[width=\paperwidth]{fig/low-\footname}}\fi};\end{tikzpicture}}
+\DeclareNewLayer[background,page,contents={\iffootart\parbox[b][\layerheight][b]{\layerwidth}{\footpic{0.5}}\fi}]{footart}
+\AddLayersToPageStyle{scrheadings}{footart}
 \DeclareOldFontCommand{\rm}{\rmfamily}{\mathrm}
 \DeclareOldFontCommand{\bf}{\bfseries}{\mathbf}
 \DeclareOldFontCommand{\it}{\itshape}{\mathit}
@@ -71,36 +81,70 @@
 \expandafter\def\csname figw@text\endcsname{\textwidth}
 \expandafter\def\csname figw@wide\endcsname{\widew}
 % ---- the key result of a chapter
-\newtcolorbox{keyresult}{enhanced,breakable,colback=wine!5!paper,colframe=wine,boxrule=0pt,leftrule=2.2pt,arc=0pt,outer arc=0pt,
-  left=4mm,right=3mm,top=3mm,bottom=2.5mm,before skip=6mm,after skip=4mm,
-  fontupper=\small,overlay={\node[anchor=south west,inner sep=0pt,fill=paper,inner xsep=1.5mm] at ([xshift=3mm,yshift=-1.2mm]frame.north west)
-  {\labelfont\scriptsize\color{wine}KEY RESULT};}}
+\newtcolorbox{keyresult}{enhanced,colback=wine!6!paper,colframe=wine,boxrule=0pt,leftrule=2.2pt,arc=3mm,sharp corners=west,
+  left=4mm,right=3.5mm,top=4.2mm,bottom=3mm,before skip=7mm,after skip=4mm,fontupper=\small,
+  overlay unbroken and first={\node[anchor=west,inner ysep=0.9mm,inner xsep=2mm,fill=wine,rounded corners=1.1mm] at ([xshift=3mm]frame.north west)
+  {\labelfont\scriptsize\color{paper}KEY RESULT};
+  \draw[wine!45,line width=0.3pt] ([xshift=32mm]frame.north west) -- ([xshift=-3mm]frame.north east) arc (90:0:3mm);}}
+\newtcolorbox{abstractbox}{enhanced,breakable,colback=wine!4!paper,colframe=wine,boxrule=0pt,leftrule=3pt,arc=3mm,sharp corners=west,
+  left=4mm,right=3.5mm,top=2.5mm,bottom=2.5mm,before skip=2mm,after skip=5mm}
+% ---- the mark that ends a chapter: the closed orbit (24.42, 0) between two hairlines, only where the page has room for it
+\newcommand\chapend{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax>30mm\vspace{6mm}\noindent\makebox[\textwidth]{\color{rule}\rule[2mm]{24mm}{0.3pt}\hspace{3mm}%
+  \includegraphics[height=5.2mm]{fig/orn}\hspace{3mm}\rule[2mm]{24mm}{0.3pt}}\par\fi
+  % a chapter that ends high on its page leaves the rest to a living scene, drawn larger
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax>105mm
+  \begin{tikzpicture}[remember picture,overlay]\node[anchor=south,inner sep=0pt,opacity=0.75] at ([yshift=34mm]current page.south)
+    {\includegraphics[width=118mm]{fig/\ifodd\value{page}sc-powder\else sc-motes\fi}};\end{tikzpicture}\fi}
 % ---- chapter openers: a night band with the chapter's number, title and emblem (an emblem is computed from the model: figs.py)
 \newcommand{\opener}[5]{% number, title, kicker, emblem, web link
   \clearpage\thispagestyle{empty}%
   \def\thechapter{#1}\stepcounter{chapter}\def\thechapter{#1}\setcounter{bfig}{0}%
   \phantomsection\addcontentsline{toc}{chapter}{\protect\numberline{#1}#2}\markboth{#2}{#2}\label{ch:#1}%
   \begin{tikzpicture}[remember picture,overlay]
-    \fill[night] (current page.north west) rectangle ([yshift=-62mm]current page.north east);
+    % the night band ends in a swing: its lower edge is the arc a pendulum bob draws
+    \coordinate (L) at ([yshift=-66mm]current page.north west); \coordinate (R) at ([yshift=-55mm]current page.north east);
+    \fill[night] (current page.north west) -- (current page.north east) -- (R) .. controls +(-55mm,-9mm) and +(60mm,2mm) .. (L) -- cycle;
+    \draw[gold,line width=0.5pt,opacity=0.9] ([yshift=-1.6mm]R) .. controls +(-55mm,-9mm) and +(60mm,2mm) .. ([yshift=-1.6mm]L);
+    \draw[wine,line width=0.3pt,opacity=0.55] ([yshift=-3.4mm]R) .. controls +(-55mm,-9mm) and +(60mm,2mm) .. ([yshift=-3.4mm]L);
+    % sweeps of a rod pinned at the top right corner
+    \begin{scope}\clip (current page.north west) -- (current page.north east) -- (R) .. controls +(-55mm,-9mm) and +(60mm,2mm) .. (L) -- cycle;
+      \foreach \r in {58,74,90,106,122,138} \draw[rose,line width=0.25pt,opacity=0.16] ([xshift=-14mm,yshift=6mm]current page.north east) circle (\r mm);
+      \draw[rose,line width=0.25pt,opacity=0.22] ([xshift=-14mm,yshift=6mm]current page.north east) -- +(207:150mm);
+    \end{scope}
     \node[anchor=north west,inner sep=0pt] at ([xshift=14mm,yshift=-13mm]current page.north west) {\labelfont\scriptsize\color{gold}\MakeUppercase{#3}};
-    \node[anchor=north east,inner sep=0pt] at ([xshift=-11mm,yshift=-8mm]current page.north east) {\includegraphics[width=40mm,height=25mm,keepaspectratio]{fig/#4}};
+    \node[anchor=north east,inner sep=0pt] at ([xshift=-11mm,yshift=-8mm]current page.north east) {\includegraphics[width=46mm,height=28mm,keepaspectratio]{fig/#4}};
     \node[anchor=base west,inner sep=0pt] at ([xshift=13.5mm,yshift=-49mm]current page.north west) {\fontsize{70}{70}\selectfont\dunhill\color{rose}#1};
     \node[anchor=south west,inner sep=0pt,text width=92mm,align=left] at ([xshift=52mm,yshift=-50.5mm]current page.north west)
       {\fontsize{19}{22}\selectfont\dunhill\color{paper}#2};
     \node[anchor=north west,inner sep=0pt] at ([xshift=14mm,yshift=-54.5mm]current page.north west)
       {\href{#5}{\labelfont\tiny\color{muted}ON THE PAGE: PHYEINUSUL.COM, FIG.\,13, CHAPTER #1}};
-  \end{tikzpicture}\vspace*{46mm}\par}
-\newcommand{\backnote}[2]{\marginpar{\raggedright\footnotesize\color{wine!80!ink}{\labelfont\scriptsize DERIVED AT THE BACK}\\ #2}}
+    % a living scene stands at the foot of the page
+    \node[anchor=south,inner sep=0pt,opacity=0.85] at (current page.south) {\includegraphics[width=\paperwidth]{fig/low-\footname}};
+  \end{tikzpicture}\vspace*{50mm}\par\enlargethispage{-9mm}}
+\newcommand{\backnote}[2]{\marginpar{\begin{tcolorbox}[enhanced,colback=paper,colframe=wine!45,boxrule=0.3pt,arc=1.8mm,sharp corners=northwest,
+  left=1.5mm,right=1mm,top=1.3mm,bottom=1.2mm,boxsep=0pt]\raggedright\footnotesize\color{wine!80!ink}{\labelfont\tiny DERIVED AT THE BACK}\\[0.5mm] #2\end{tcolorbox}}}
 % ---- part openers: a whole night page with a tip path computed for that part
-\newcommand{\bookpart}[3]{%
-  \clearpage\thispagestyle{empty}\phantomsection\addcontentsline{toc}{part}{Part #1\quad #2}%
+\newcommand{\bookpart}[4][]{% [living scene, in rose], roman number, title, tip-path figure
+  \clearpage\thispagestyle{empty}\phantomsection\addcontentsline{toc}{part}{Part #2\quad #3}%
   \begin{tikzpicture}[remember picture,overlay]
     \fill[night] (current page.north west) rectangle (current page.south east);
-    \node at ([yshift=12mm]current page.center) {\includegraphics[width=118mm]{fig/#3}};
-    \node[anchor=north west,inner sep=0pt] at ([xshift=14mm,yshift=-16mm]current page.north west) {\labelfont\footnotesize\color{gold}PART #1};
-    \node[anchor=south west,inner sep=0pt,text width=130mm,align=left] at ([xshift=14mm,yshift=20mm]current page.south west)
-      {\fontsize{26}{30}\selectfont\dunhill\color{paper}#2};
+    #1
+    \foreach \r in {70,92,114,136,158,180,202} \draw[rose,line width=0.25pt,opacity=0.13] ([xshift=-14mm,yshift=8mm]current page.north east) circle (\r mm);
+    \node at ([yshift=14mm]current page.center) {\includegraphics[width=124mm]{fig/#4}};
+    \node[anchor=north west,inner sep=0pt] at ([xshift=14mm,yshift=-16mm]current page.north west) {\labelfont\footnotesize\color{gold}PART #2};
+    \draw[gold,line width=0.5pt] ([xshift=14mm,yshift=-21mm]current page.north west) -- +(18mm,0);
+    \node[anchor=south west,inner sep=0pt,text width=130mm,align=left] at ([xshift=14mm,yshift=22mm]current page.south west)
+      {\fontsize{26}{30}\selectfont\dunhill\color{paper}#3};
   \end{tikzpicture}\null\clearpage}
+\newcommand\partscene[4]{\node[anchor=#1,inner sep=0pt,opacity=#2] at (current page.#1) {\includegraphics[width=#3]{fig/#4}};}
+% ---- a plate: a night page of pictures with their own pixels; the words sit in small rounded containers
+\newcommand\platecap[2][\linewidth]{\begin{tcolorbox}[enhanced,width=#1,colback=night!88!rose,colframe=rose!55!night,boxrule=0.3pt,arc=2mm,sharp corners=northwest,
+  left=2.5mm,right=2.5mm,top=1.8mm,bottom=1.8mm,boxsep=0pt,before skip=0pt,after skip=0pt]\raggedright\fontsize{7.6}{9.6}\selectfont\color{paper!88!night}#2\end{tcolorbox}}
+\newcommand\platelabel[1]{{\labelfont\scriptsize\color{gold}#1}}
+\newcommand\pl[4][north west]{\node[anchor=#1,inner sep=0pt] at ([xshift=#2,yshift=-#3]current page.north west) {#4};}
+\newenvironment{plate}{\clearpage\thispagestyle{empty}\begin{tikzpicture}[remember picture,overlay]
+  \fill[night] (current page.north west) rectangle (current page.south east);}{\end{tikzpicture}\null\clearpage}
+\input{plates}
 % ---- the back: derivations set small, the full width of the page
 \newcommand{\backchapter}[2]{\par\bigskip{\labelfont\scriptsize\color{wine}CHAPTER #1}\par\nopagebreak
   \section{#2}\markboth{Derivations: #1 #2}{}}
@@ -108,18 +152,29 @@
   \setlength\abovedisplayskip{9pt plus 2pt minus 2pt}\setlength\belowdisplayskip{9pt plus 2pt minus 2pt}}
 \newcommand{\playlink}[2]{\par\noindent\begin{minipage}[c]{\linewidth-17mm}\small #2\\{\footnotesize\url{#1}}\end{minipage}\hfill
   \begin{minipage}[c]{15mm}\href{#1}{\qrcode[height=15mm]{#1}}\end{minipage}\par}
-% ---- one film: number, title, stills row, what it shows, link
-\newcommand{\filmentry}[5]{\par\needspace{44mm}\medskip\noindent
-  \begin{minipage}[t]{62mm}\vspace{0pt}#3\end{minipage}\hfill
-  \begin{minipage}[t]{41mm}\vspace{0pt}\raggedright{\labelfont\scriptsize\color{wine}FILM #1}\par{\small\bfseries #2\par}\smallskip
-  {\footnotesize #4\par}\end{minipage}%
-  \marginpar{\vspace{1mm}\href{#5}{\qrcode[height=17mm]{#5}}\\[1mm]{\labelfont\tiny\color{muted}PLAYS FILM #1}}\par\medskip}
+% ---- one film on a night page: stills (the film's own pixels), what it shows, and a code on a paper card that plays it
+\newcommand\filmcard[2]{\begin{tcolorbox}[enhanced,width=21mm,colback=paper,colframe=paper,boxrule=0pt,arc=1.6mm,left=1.5mm,right=1.5mm,top=1.5mm,bottom=1mm,boxsep=0pt,
+  before skip=0pt,after skip=0pt]\centering\href{#2}{\color{night}\qrcode[height=18mm]{#2}}\\[0.6mm]{\labelfont\fontsize{4.6}{5}\selectfont\color{wine}PLAYS FILM #1}\end{tcolorbox}}
+\newcommand{\filmentry}[5]{\par\needspace{74mm}\noindent
+  \begin{minipage}[t]{91mm}\vspace{0pt}#3\end{minipage}\hfill
+  \begin{minipage}[t]{37mm}\vspace{0pt}\raggedright\platelabel{FILM #1}\par\vspace{1mm}{\fontsize{12}{13.5}\selectfont\dunhill\color{paper}#2\par}\vspace{3mm}
+  \filmcard{#1}{#5}\end{minipage}\par\vspace{1.5mm}\noindent
+  {\fontsize{7.8}{9.8}\selectfont\color{paper!82!night}#4\par}\vspace{2mm}{\color{rose!35!night}\hrule height 0.3pt}\vspace{4.5mm}}
+\newcommand{\filmentrywide}[5]{\par\needspace{56mm}\noindent
+  \begin{minipage}[t]{\linewidth}\vspace{0pt}#3\end{minipage}\par\vspace{2mm}\noindent
+  \begin{minipage}[t]{104mm}\vspace{0pt}\raggedright\platelabel{FILM #1}\enskip{\fontsize{12}{13.5}\selectfont\dunhill\color{paper}#2}\par\vspace{1mm}
+  {\fontsize{7.8}{9.8}\selectfont\color{paper!82!night}#4\par}\end{minipage}\hfill\begin{minipage}[t]{21mm}\vspace{0pt}\filmcard{#1}{#5}\end{minipage}\par
+  \vspace{2mm}{\color{rose!35!night}\hrule height 0.3pt}\vspace{4.5mm}}
+\newcommand\nightpages{\clearpage\newgeometry{top=21mm,bottom=16mm,left=14mm,right=14mm,headsep=7mm,footskip=9mm,headheight=14pt}%
+  \pagecolor{night}\color{paper}\footartfalse\renewcommand\pagenumcol{rose}}
+\newcommand\daypages{\clearpage\restoregeometry\pagecolor{paper}\color{ink}\footarttrue\renewcommand\pagenumcol{wine}}
 \usepackage{needspace}
 \begin{document}
 \input{front}
 \input{main}
+\nightpages
 \input{films}
-\clearpage
+\daypages
 \newgeometry{top=21mm,bottom=22mm,left=14mm,right=14mm,headsep=7mm,footskip=11mm,headheight=14pt}
 \begingroup\backset
 \phantomsection\addcontentsline{toc}{part}{Derivations in full}

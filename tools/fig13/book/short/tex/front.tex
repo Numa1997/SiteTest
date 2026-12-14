@@ -15,19 +15,27 @@
 \end{tikzpicture}\null
 \clearpage
 \pagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north east,inner sep=0pt,opacity=0.95] at (current page.north east) {\includegraphics[width=160mm]{fig/sc-motes}};
+  \node[anchor=south,inner sep=0pt,opacity=0.9] at (current page.south) {\includegraphics[width=160mm]{fig/foot-forest}};
+  \draw[wine,line width=0.4pt] ([xshift=14mm,yshift=-36mm]current page.north west) -- +(22mm,0);
+\end{tikzpicture}%
 \vspace*{30mm}
 {\labelfont\footnotesize\color{wine}PHYEIN USUL \textperiodcentered{} FIG.\,13}\par\vspace{6mm}
 {\fontsize{30}{34}\selectfont\dunhill Spirographs in\\[1mm] Momentum Space\par}\vspace{8mm}
 {\large\itshape A short book on the double pendulum struck once:\\ the eye, the butterfly and the border of chaos\par}
 \vspace{14mm}
 {\caps Numa Koudsie}\par
-\vfill
+\vspace{52mm}
 {\footnotesize Written for a reader with a bachelor's degree in physics. Every term is defined where it is first used;
 every unit is metric. The book follows the lecture note of the Fig.\,13 page of Phyein Usul,
 \href{https://phyeinusul.com/simulations/momentum-spirographs.html}{phyeinusul.com}, chapter by chapter and with the same
 equation numbers; the page holds the films, the live simulations and the longer proofs.\par}
 \clearpage
 \pagestyle{scrheadings}\markboth{How to read this book}{}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north east,inner sep=0pt,opacity=0.8] at ([xshift=-8mm]current page.north east) {\includegraphics[height=240mm,viewport=0 0 300 2835,clip]{fig/sc-roots}};
+\end{tikzpicture}%
 \section*{How to read this book}\addcontentsline{toc}{chapter}{How to read this book}
 Hang a double pendulum, strike it once, and watch the tip. Some strikes give a clean ring, some a rosette, some a scribble that
 never repeats. This book asks which strike gives which, and why. Each chapter of the web page is one chapter here, with the same
@@ -56,6 +64,9 @@ $10^{-4}$ rad further round. The twins have \emph{parted} when their gap has rea
 \emph{Chaotic by the glow} is a different test, made on the 6.67\,s glow map: the twins' mean gap is above 0.032. Back section 0.4
 gives the full list.
 
-\vspace{4mm}
+\clearpage
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north east,inner sep=0pt,opacity=0.5] at ([xshift=20mm,yshift=-8mm]current page.north east) {\includegraphics[width=130mm]{fig/sc-powder}};
+\end{tikzpicture}%
 \begingroup\hypersetup{linkcolor=ink}\setkomafont{chapterentry}{\rmfamily}\setkomafont{partentry}{\rmfamily\bfseries}
 \renewcommand{\contentsname}{Contents}\tableofcontents\endgroup

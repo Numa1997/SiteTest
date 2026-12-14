@@ -85,5 +85,32 @@ edge, 0 overfull, lowest raster 458 dpi; PDF 16 503 698 bytes, SHA-256 25f768b4e
    a contact sheet of every page looked at by eye.
 5. Matplotlib style for figures (`style.py`): Latin Modern via `font_manager`, pdf.fonttype 42, transparent background.
 
+## Art edition (14 Dec 2026)
+Numa on the 91-page book (14 Dec, 02:29 Berlin): okay but not beautiful; use our data, our frames, the design templates
+(curved lines and straight ones, containers for paragraphs) and a still instance of the site's background simulations.
+What changed (text unchanged: 7 717 words in front, same derivations and sources):
+- **Living scenes.** `scenes.cjs` runs the site's own `public/scripts/bg-scenes.js` in headless Chromium at its designed
+  630 px width with one patch (canvas 3 times the pixels, so 1890 px = 160 mm at 300 dpi) and saves the canvas of motes,
+  swerve, shores, powder, harp, mix, seeds, forest, roots, atlas (spin, wind and chip need stored data or longer and are
+  not used). `art.py` turns each into one ink (wine on paper, rose on night) and cuts foot strips, whole scenes and bands.
+  Every day page carries a scene at its foot (five scenes in turn, mirrored on even pages, opacity 0.5); chapter openers
+  carry it stronger; a chapter that ends with more than 105 mm free gives the space to a large scene (powder or motes);
+  title page, "How to read", contents, part pages, films and colophon each have their own.
+- **Plates.** One night page after each part page (`tex/plates.tex`), full bleed, the site's stored pictures with their own
+  pixels: sheet and eye; the eye as struck plus three frames of film 10; spin/fold and the unrolled eye; petals and
+  stability colours; the window map on scale v2 plus frames of films 14 and 15; the six zooms into the border. Captions
+  carry the numbers of `docs/simulations/fig13-momentum-spirographs.md`. The v2 map and the frames of films 14 and 15 are
+  not in git: they come from the work directory (`maps/`, `films/`), fetched from R2 as described under Films.
+- **Curves and containers.** Opener band ends in a swing curve with a gold and a wine line; section numbers are filled wine
+  badges; the abstract sits in a wine-edged container; key results have a filled tab and a rounded corner; back-section
+  pointers are small rounded cards; chapters open with a wine drop capital and close with the closed orbit (24.42, 0)
+  between hairlines; the films are on night pages with QR codes on paper cards.
+- Pages: front matter 6, Parts I-VI 59 (6 part pages, 6 plates), films 9, derivations 23, sources 5, colophon 1 = 103
+  (was 91: 6 plates, 3 film pages, 1 front, 1 chapter page, 1 derivation page more). Reading text is the same.
+- Checks (14 Dec): 0 overfull lines, 0 missing glyphs; `pdfimages -list` lowest raster 300 dpi (the scenes; plates 305-511);
+  `check_short.py` (now on PDF objects, not pixels): one picture bleeds off the right edge on page 4 on purpose (the powder
+  scene), pages 20 and 63 are short chapter ends filled by a scene; every page looked at on contact sheets.
+- PDF 30 928 277 bytes, SHA-256 40fe8528ba24f144fe5380d89ce847633a8725bda1cb141c9e0ebbdfcf3ac4d4.
+
 ## Open
 - (done 13 Dec) R2: PDF and 9 previews in `data/fig13/book/short-2026-12-13/`, read back and checked at the public address (run 49171583242); index `notes/fig13/runs/r2/fig13-short-book.json`.
