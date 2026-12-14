@@ -50,3 +50,6 @@ Map: `consolidation-map.md` (33 to 6 notebooks; reuses the 14 Nov rule, build.py
   When done: read transit/summary.json, report one line, push transit/delete-branch.
 - Left: Collections instructions for Numa; fix RUNS.md (z4 v9), audit (eye-fill v2), inventory (eyetime1 checks);
   computation PDF (test pages first); page section; book chapter; de/ar.
+- Archive copy DONE (run 49259014814, success): 33 notebooks, 1,571 files, 507 not found in any R2 index stored new
+  (996.5 MB) under data/fig13/kaggle-archive/<slug>/v<N>/ with a manifest.json each, 0 errors; branch deleted.
+  Summary: notes/fig13/kaggle/archive-summary.json. cf1 arrays now in R2.
