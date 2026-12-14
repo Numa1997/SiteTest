@@ -242,6 +242,8 @@ axes are two range labels instead of a number per cell.
 - Translation: `publish_films.py` adds a guard to every film (table `GUARD`): titles and captions shrink to stay inside their boxes when a
   browser's translation makes them longer. Measured with text made 35 % and 100 % longer: no title or caption overlaps another in
   parts 2 to 8 (before: the title over the subtitle in part 5, the catch's title under its buttons). Not tested with a real translator.
+- Arabic: `publish_films.py` also adds `AR_JS` (Arabic glyphs for the film fonts, right-to-left canvas text, KaTeX kept left to
+  right, `window.__arFonts` for renderers); the words of films 1 to 13 go through `_t()`. See docs/i18n.md, "Fig. 13".
 - Phone speed: a film's canvas was stage size times the device's pixel ratio (3240 x 5760 px on a phone of ratio 3, shown at a third
   of that). The published films now cap the ratio to what is displayed (`DPR_JS` in `publish_films.py`; the player passes `?dpr=`).
   Measured in headless Chromium at 390 x 844, ratio 3, processor slowed four times: the gift film 27 frames a second (12 before, at

@@ -71,14 +71,14 @@ function rampCol(u, a) {   // colour along time: early to late
 // Each scene gives: T (s), sample(t) -> [x, h] in metres (h up), drawThing(g, t, S) for stage 1, words and equations.
 let SC;
 async function loadScene() {
-    if (SCENE === 'wheel') {
+    const TX = w => '\\text{' + w + '}'; if (SCENE === 'wheel') {
         const T = 6, w = 2 * Math.PI * 3 / T;
         SC = { T, slow: 1, k: 6.4 / T,
             sample: t => [2 * Math.cos(w * t), 2 * Math.sin(w * t)],
-            title: 'Turning the paper: a wheel', sub: 'a point on a wheel of radius 2 m, turning three times in 6 s. The same picture, seen from two sides.',
-            names: ['the wheel', 'height against time', 'the paper turned by 45°', 'looking down the time axis'],
-            caps: [String.raw`x=2\cos\omega t,\quad h=2\sin\omega t`, String.raw`h(t)=2\sin\omega t\ \ \text{(a sine wave)}`,
-                   String.raw`\text{screen}=\bigl(\tau\cos\varphi+x\sin\varphi,\ h\bigr),\quad \tau=k\,(t-\tfrac T2)`, String.raw`\varphi=90^\circ:\ \ (x,\,h)\ \ \text{(the circle)}`],
+            title: _t('Turning the paper: a wheel'), sub: _t('a point on a wheel of radius 2 m, turning three times in 6 s. The same picture, seen from two sides.'),
+            names: [_t('the wheel'), _t('height against time'), _t('the paper turned by 45°'), _t('looking down the time axis')],
+            caps: [String.raw`x=2\cos\omega t,\quad h=2\sin\omega t`, String.raw`h(t)=2\sin\omega t\ \ ` + TX(_t('(a sine wave)')),
+                   TX(_t('screen')) + String.raw`=\bigl(\tau\cos\varphi+x\sin\varphi,\ h\bigr),\quad \tau=k\,(t-\tfrac T2)`, String.raw`\varphi=90^\circ:\ \ (x,\,h)\ \ ` + TX(_t('(the circle)'))],
             drawThing(g, t, S, cx, cy) {
                 const [x, h] = SC.sample(t);
                 g.strokeStyle = TH.rule; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, 2 * S, 0, 7); g.stroke();
@@ -90,12 +90,12 @@ async function loadScene() {
         const at = t => { const u = clamp(t, 0, O.T) * O.rate, i = Math.min(Math.floor(u), O.th1.length - 2), f = u - i; return [lerp(O.th1[i], O.th1[i + 1], f), lerp(O.th2[i], O.th2[i + 1], f)]; };
         SC = { T: O.T, slow: 4, k: 6.4 / O.T, O,
             sample: t => { const [a, b] = at(t); return [Math.sin(a) + Math.sin(b), -(Math.cos(a) + Math.cos(b))]; },
-            title: 'Turning the paper: a butterfly', sub: `two equal rods, 1 kg and 1 m, kicked once with p = (${O.p1.toFixed(3)}, ${O.p2.toFixed(3)}) kg·m²/s. Its height over time, turned until the butterfly appears.`,
-            names: ['the pendulum', 'height of the tip against time', 'the paper turned by 45°', 'looking down the time axis'],
-            caps: [String.raw`\theta_1(t),\ \theta_2(t)\ \text{from Hamilton's equations;}\ \ x=l(\sin\theta_1+\sin\theta_2),\ \ h=-l(\cos\theta_1+\cos\theta_2)`,
-                   String.raw`h(t):\ \text{one dip to the pivot for every petal}`,
-                   String.raw`\text{screen}=\bigl(\tau\cos\varphi+x\sin\varphi,\ h\bigr),\quad \tau=k\,(t-\tfrac T2)`,
-                   String.raw`\varphi=90^\circ:\ \ (x,\,h)\ \ \text{the path of the tip: the butterfly}`],
+            title: _t('Turning the paper: a butterfly'), sub: _t('two equal rods, 1 kg and 1 m, kicked once with p = ({a}, {b}) kg·m²/s. Its height over time, turned until the butterfly appears.', { a: O.p1.toFixed(3), b: O.p2.toFixed(3) }),
+            names: [_t('the pendulum'), _t('height of the tip against time'), _t('the paper turned by 45°'), _t('looking down the time axis')],
+            caps: [String.raw`\theta_1(t),\ \theta_2(t)\ ` + TX(_t('from Hamilton\'s equations;')) + String.raw`\ \ x=l(\sin\theta_1+\sin\theta_2),\ \ h=-l(\cos\theta_1+\cos\theta_2)`,
+                   String.raw`h(t):\ ` + TX(_t('one dip to the pivot for every petal')),
+                   TX(_t('screen')) + String.raw`=\bigl(\tau\cos\varphi+x\sin\varphi,\ h\bigr),\quad \tau=k\,(t-\tfrac T2)`,
+                   String.raw`\varphi=90^\circ:\ \ (x,\,h)\ \ ` + TX(_t('the path of the tip: the butterfly'))],
             drawThing(g, t, S, cx, cy) {
                 const [a, b] = at(t), x1 = cx + S * Math.sin(a), y1 = cy + S * Math.cos(a);
                 const x2 = x1 + S * Math.sin(b), y2 = y1 + S * Math.cos(b);
@@ -217,11 +217,11 @@ function renderFrame(f) {
     gMain.beginPath(); gMain.roundRect(1, 1, MAIN.w - 2, MAIN.h - 2, 15); gMain.clip(); drawPresent(gMain, f, MAIN.w, MAIN.h); gMain.restore();
     gDeck.setTransform(DPR, 0, 0, DPR, 0, 0); drawDeck(gDeck, f);
     const st = stageOf(f), phi = phiAt(f), names = SC.names;
-    const label = st === 2 ? `the paper turned by ${Math.round(phi * 180 / Math.PI)}°` : names[st];
+    const label = st === 2 ? _t('the paper turned by {a}°', { a: Math.round(phi * 180 / Math.PI) }) : names[st];
     setHTML('stageT', `<small>${st + 1}</small>${label}`);
     setTeX('cap', SC.caps[st]);
     const t = st === 0 ? clamp((f - TL.a1) / (SC.slow * FPS), 0, SC.T) : SC.T;
-    setHTML('clock', st === 0 ? `t = <b>${t.toFixed(3)}</b> s · 1/${SC.slow} of real speed` : st === 1 ? 'the same motion, drawn against time' : st === 2 ? `φ = <b>${(phi * 180 / Math.PI).toFixed(1)}°</b>` : 'φ = <b>90°</b> · the time axis points at you');
+    setHTML('clock', st === 0 ? _t('t = <b>{t}</b> s · 1/{n} of real speed', { t: t.toFixed(3), n: SC.slow }) : st === 1 ? _t('the same motion, drawn against time') : st === 2 ? `φ = <b>${(phi * 180 / Math.PI).toFixed(1)}°</b>` : 'φ = <b>90°</b> · ' + _t('the time axis points at you'));
 }
 window.renderFrame = renderFrame;
 async function boot() {

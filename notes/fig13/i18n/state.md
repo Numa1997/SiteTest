@@ -121,3 +121,13 @@ coordinator says the merged page is live.
 - Drift fixed: tools/fig13/gift/catch.html and pendulum.js now match the published copies (publish_films.py reproduces public exactly).
 - transit.py PREFIX overridable by TRANSIT_PREFIX. Stills in R2: data/fig13/films-ar/stills-2026-12-14/ (run 49191721011).
 - Speed: 0.045 s/frame (tall eye), 0.09 s/frame (wide turning), one browser; 4 cores.
+
+### 14 Dec: full Arabic render of films 1 to 13 (Numa approved the stills; coordinator relay 01:29 UTC)
+- Scope: wrap every remaining word of films 1 to 13 in `_t`, translate (ar 615 strings by this thread, de 687 by an agent so the
+  build stays green), render the 13 Arabic films in this container, store each once in R2 (`data/fig13/films-ar/2026-12-14/`).
+  Film 14 is not part of it. No Kaggle, no Numa computer.
+- Bugs found by the probe (scratchpad probe_en.cjs: Latin strings drawn on an /ar/ film page) and fixed: axes/derive/ruler had
+  `<script><script>` (fallback inserted twice: pages never got ready); KaTeX `\\text` words and ternary keys were not seen by
+  `wanted()` (now `TX(_t('…'))` and two `_t` calls); KaTeX ran right to left on Arabic pages; canvas labels with default
+  `textAlign = start` moved left off the canvas once drawn right to left (AR_JS now maps start/end to left/right).
+- After the fixes the probe finds only formulas and units in Latin letters on all 13 films; stills of every film looked at.

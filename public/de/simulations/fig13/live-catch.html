@@ -39,7 +39,7 @@ canvas { position:absolute; left:0; top:0; }
 </style>
 
     <script src="../../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/fig13/live-catch.html, commit 19f2876" />
+    <meta name="translated-from" content="English public/simulations/fig13/live-catch.html, commit 19f28766+" />
   </head>
 <body>
 <script>
@@ -47,6 +47,19 @@ canvas { position:absolute; left:0; top:0; }
     const real = window.devicePixelRatio || 1, q = +new URLSearchParams(location.search).get('dpr'), W = 1080, H = 1920;
     const cap = q > 0 ? q : Math.max(1, real * Math.min(1, innerWidth / W, innerHeight / H));
     if (cap < real) try { Object.defineProperty(window, 'devicePixelRatio', { get: () => cap, configurable: true }); } catch (e) {}
+})();
+</script>
+<script>
+(function () {
+    if (document.documentElement.lang !== 'ar') return;
+    const R = 'unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;';
+    const N = "src: url(/fonts/noto-naskh-arabic/noto-naskh-arabic-wght-arabic.woff2) format('woff2'); font-weight: 100 900;", A = "src: url(/fonts/amiri/amiri-400-arabic.woff2) format('woff2'); font-weight: 100 900;";
+    const SANS = ['Instrument Sans', 'IBM Plex Sans', 'IBM Plex Mono'], SERIF = ['Instrument Serif'], st = document.createElement('style');
+    st.textContent = SANS.map(f => `@font-face { font-family: '${f}'; ${N} ${R} }`).concat(SERIF.map(f => `@font-face { font-family: '${f}'; ${A} ${R} }`), ['.katex, .katex-display { direction: ltr; unicode-bidi: isolate; }']).join('\n');
+    document.head.appendChild(st);
+    const P = CanvasRenderingContext2D.prototype, AR = /[\u0600-\u06FF]/;
+    for (const k of ['fillText', 'strokeText']) { const o = P[k]; P[k] = function (s, ...a) { if (!AR.test(s)) return o.call(this, s, ...a); const d = this.direction, al = this.textAlign; this.direction = 'rtl'; this.textAlign = al === 'start' ? 'left' : al === 'end' ? 'right' : al; const r = o.call(this, s, ...a); this.direction = d; this.textAlign = al; return r; }; }
+    window.__arFonts = Promise.all(SANS.concat(SERIF).map(f => document.fonts.load(`20px "${f}"`, 'عربي'))).catch(() => {});
 })();
 </script>
 
@@ -88,7 +101,7 @@ const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 // With ?auto=1 (inside the gift's sequence of films, where nobody presses) the motor comes on by itself after 6 s, holds four
 // laps, lets go, and the film ends four laps later.
 // The default start: both rods at rest, nearly straight up (theta1 = 2.85, theta2 = 3.0 rad): they tumble, 13 flips in 6 s.
-let START = [2.85, 3.0, 0, 0], START_NAME = 'let go from rest with both rods nearly straight up';
+let START = [2.85, 3.0, 0, 0], START_NAME = _t('let go from rest with both rods nearly straight up');
 const AUTO = !!Q.get('auto'), T_FREE = AUTO ? 6 : Infinity, HOLD_LAPS = AUTO ? 4 : Infinity, FREE_LAPS = 4, LOG_EVERY = 4;
 let RESTARTS = 0, OWN_F = 0, HOLDING = false;   // HOLDING: a finger holds the pendulum still at the pose it will start from
 let DES, RUN, D, N = 0;
@@ -98,7 +111,7 @@ const EZ = 19.6;
 const BFLY = PEND.TARGETS.findIndex(g => g.kind === 'butterfly' && g.k === 24), DESIGNS = {};
 let TARGET = BFLY;
 const designOf = i => DESIGNS[i] || (DESIGNS[i] = i === BFLY ? PEND.design() : PEND.design(PEND.TARGETS[i]));   // gains computed on first use, ~0.1 s
-const TG = () => PEND.TARGETS[TARGET], tgName = () => TG().kind === 'butterfly' ? (TARGET === BFLY ? 'butterfly' : `butterfly of ${TG().k} turns`) : `rotating orbit of ${TG().k} lobes`;
+const TG = () => PEND.TARGETS[TARGET], tgName = () => TG().kind === 'butterfly' ? (TARGET === BFLY ? 'butterfly' : `butterfly of ${TG().k} turns`) : `rotating orbit of ${TG().k} lobes`; const tgWord = () => TG().kind === 'butterfly' ? _t('butterfly of {k} turns', { k: TG().k }) : _t('rotating orbit of {k} lobes', { k: TG().k });
 function useDesign() {      // what the drawing needs of the present target
     const st = Math.max(1, Math.floor(DES.M / 600)), OB = DES.S.filter((x, i) => i % st === 0 || i === DES.M);
     D.orbit_th1 = OB.map(x => x[0]); D.orbit_th2 = OB.map(x => x[1]); D.E_max = Math.max(420, 1.12 * DES.Estar);
@@ -150,7 +163,7 @@ const tEndNow = t => RUN.ev.release !== null ? endT() : Math.max(34, t + 6);
 // ------------------------------------------------------------------------------------------------ layout
 const PL = { x: 40, y: 190, s: 1000 }, SC = PL.s / 2 / 2.25, CX = PL.x + PL.s / 2, CY = PL.y + PL.s / 2 - 40;
 const ST = { x: 40, y: 1210, w: 1000, h: 300 }, CH = { x: 40, y: 1530, w: 1000, h: 140 };
-const PHASES = [['chaos', 'motor off'], ['pump, steer', 'energy, swing'], ['wait', 'motor off'], ['catch, hold', 'tiny corrections'], ['let go', 'motor off']];
+const PHASES = [[_t('chaos'), _t('motor off')], [_t('pump, steer'), _t('energy, swing')], [_t('wait'), _t('motor off')], [_t('catch, hold'), _t('tiny corrections')], [_t('let go'), _t('motor off')]];
 const phaseOf = m => m < 0 ? 0 : m === 0 ? 1 : m === 1 ? 2 : m === 2 ? 3 : 4;
 
 function text(g, s, x, y, size, color, align, wt) { g.fillStyle = color; g.font = `${wt || 400} ${size}px "Instrument Sans"`; g.textAlign = align || 'left'; g.fillText(s, x, y); }
@@ -168,7 +181,7 @@ function drawScene(g, f) {
         g.strokeStyle = rgba(TH.ghost, gA); g.lineWidth = 1.4; g.beginPath();
         for (let i = 0; i < D.orbit_th1.length; i++) { const [x, h] = tip(D.orbit_th1[i], D.orbit_th2[i]); i ? g.lineTo(CX + SC * x, CY - SC * h) : g.moveTo(CX + SC * x, CY - SC * h); }
         g.stroke();
-        text(g, `asked for: the ${tgName()}`, PL.x + 20, PL.y + 36, 20, rgba(TH.ghost, Math.min(1, 3 * gA)));
+        text(g, tgName() === 'butterfly' ? _t('asked for: the butterfly') : _t('asked for: the {x}', { x: tgWord() }), PL.x + 20, PL.y + 36, 20, rgba(TH.ghost, Math.min(1, 3 * gA)));
     }
     // the trail of the tip: the last 0.8 s while it searches; since the catch once it is held
     const t0 = held ? Math.max(D.catch_t, t - 2 * D.T) : Math.max(0, t - 0.8);   // the pen's line: the last 0.8 s while free or searching, the last two laps once on the butterfly
@@ -220,8 +233,8 @@ function drawScene(g, f) {
     g.fillStyle = TH.bob; g.beginPath(); g.arc(-2, 0, 3, 0, 7); g.fill();
     g.restore();
     g.fillStyle = rgba(TH.curve, 1); g.beginPath(); g.arc(j2[0] + 26 * ux, j2[1] + 26 * uy, 3.5, 0, 7); g.fill();
-    text(g, s.mode === 3 || s.mode < 0 || (s.mode === 1) ? 'motor off' : `motor: ${Math.abs(tq).toFixed(1)} N·m, coil current ${Math.abs(I).toFixed(1)} A`, PL.x + PL.s - 20, PL.y + 38, 22, rgba(TH.motor, 1), 'right', 500);
-    text(g, speedAt(f) === '2×' ? `missed, trying again (try ${RUN.hops + 1}): shown at double speed` : speedAt(f) === 'full' ? 'shown at real speed' : 'shown at ½ of real speed', PL.x + PL.s - 20, PL.y + PL.s - 22, 18, TH.muted, 'right');
+    text(g, s.mode === 3 || s.mode < 0 || (s.mode === 1) ? _t('motor off') : _t('motor: {a} N·m, coil current {b} A', { a: Math.abs(tq).toFixed(1), b: Math.abs(I).toFixed(1) }), PL.x + PL.s - 20, PL.y + 38, 22, rgba(TH.motor, 1), 'right', 500);
+    text(g, speedAt(f) === '2×' ? _t('missed, trying again (try {n}): shown at double speed', { n: RUN.hops + 1 }) : speedAt(f) === 'full' ? _t('shown at real speed') : _t('shown at ½ of real speed'), PL.x + PL.s - 20, PL.y + PL.s - 22, 18, TH.muted, 'right');
     g.restore();
     // the phases
     card(g, ST.x, ST.y, ST.w, ST.h);
@@ -233,11 +246,11 @@ function drawScene(g, f) {
         text(g, `${i + 1}  ${a}`, x + 16, ST.y + 54, 22, on ? TH.accent : done ? TH.ink : TH.muted, 'left', on ? 500 : 400);
         text(g, b, x + 16, ST.y + 86, 16, TH.muted);
     });
-    const rows = [[`t = ${t.toFixed(2)} s`, TH.ink], [`energy ${(s.E + EZ).toFixed(1)} J  (${TG().kind}: ${(D.E_star + EZ).toFixed(1)} J)`, rgba(TH.energy, 1)],
-        [`motor torque ${Math.abs(tq).toFixed(1)} N·m  (limit ${D.tau_max.toFixed(0)})`, rgba(TH.motor, 1)],
-        [s.mode >= 1 ? `distance from the ${TG().kind} ${s.dist.toFixed(s.dist < 0.01 ? 4 : 3)}` : `distance from the ${TG().kind}: not yet near`, TH.ink]];
+    const rows = [[`t = ${t.toFixed(2)} s`, TH.ink], [((o) => TG().kind === 'butterfly' ? _t('energy {e} J  (butterfly: {s} J)', o) : _t('energy {e} J  ({k}: {s} J)', o))({ e: (s.E + EZ).toFixed(1), k: TG().kind, s: (D.E_star + EZ).toFixed(1) }), rgba(TH.energy, 1)],
+        [_t('motor torque {a} N·m  (limit {b})', { a: Math.abs(tq).toFixed(1), b: D.tau_max.toFixed(0) }), rgba(TH.motor, 1)],
+        [s.mode >= 1 ? ((o) => TG().kind === 'butterfly' ? _t('distance from the butterfly {d}', o) : _t('distance from the {k} {d}', o))({ k: TG().kind, d: s.dist.toFixed(s.dist < 0.01 ? 4 : 3) }) : ((o) => TG().kind === 'butterfly' ? _t('distance from the butterfly: not yet near', o) : _t('distance from the {k}: not yet near', o))({ k: TG().kind }), TH.ink]];
     rows.forEach(([r, c], i) => text(g, r, ST.x + 24 + (i % 2) * 490, ST.y + 156 + Math.floor(i / 2) * 50, 23, c));
-    text(g, `energy bar`, ST.x + 24, ST.y + 268, 17, TH.muted);
+    text(g, _t('energy bar'), ST.x + 24, ST.y + 268, 17, TH.muted);
     const bx = ST.x + 130, bw = ST.w - 160, ef = clamp(s.E / D.E_max, 0, 1), ex = bx + bw * D.E_star / D.E_max;
     g.fillStyle = rgba(TH.energy, 0.2); g.fillRect(bx, ST.y + 254, bw, 16); g.fillStyle = rgba(TH.energy, 0.85); g.fillRect(bx, ST.y + 254, bw * ef, 16);
     g.strokeStyle = TH.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(ex, ST.y + 246); g.lineTo(ex, ST.y + 278); g.stroke();
@@ -251,8 +264,8 @@ function drawScene(g, f) {
         for (let i = 0; i <= m; i += 2) { const X = tx(Lg.t[i]), Y = y(Lg[key][i]); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }
         g.stroke();
     }
-    text(g, 'energy', CH.x + 26, CH.y + 28, 16, rgba(TH.energy, 1)); text(g, 'torque', CH.x + 100, CH.y + 28, 16, rgba(TH.motor, 1));
-    text(g, 'motor on', tx(D.t_free) + 6, CH.y + CH.h - 14, 15, TH.muted); text(g, 'caught', tx(D.catch_t) + 6, CH.y + CH.h - 14, 15, TH.muted);
+    text(g, _t('energy'), CH.x + 26, CH.y + 28, 16, rgba(TH.energy, 1)); text(g, _t('torque'), CH.x + 100, CH.y + 28, 16, rgba(TH.motor, 1));
+    text(g, _t('motor on'), tx(D.t_free) + 6, CH.y + CH.h - 14, 15, TH.muted); text(g, _t('caught'), tx(D.catch_t) + 6, CH.y + CH.h - 14, 15, TH.muted);
 }
 
 // ------------------------------------------------------------------------------------------------ words under the picture
@@ -267,11 +280,11 @@ function captions() {
         : stab === 'unstable' ? `This ${TG().kind} is unstable: left alone, the drawing comes apart within seconds.`
         : `Left alone, this ${TG().kind} keeps its shape for a long while and slowly drifts.`;
     CAPS = AUTO ? [
-        [0, `A double pendulum, ${START_NAME}. Nothing holds it: it tumbles, and no two tumbles are alike. A pen at its tip, a motor at its pin, switched off.`],
-        [ON, 'The motor switches on. It pushes in step with the upper rod to raise the energy to the butterfly\'s 410.4 J, and sizes the swing.'],
-        [CA, 'Close enough: now small, quick corrections along the butterfly\'s own lap.'],
-        [CA + 200, 'Caught. The corrections shrink to almost nothing.'],
-        [RE, 'Let go: the motor is off, and the pen keeps drawing the butterfly by itself.'],
+        [0, _t('A double pendulum, {s}. Nothing holds it: it tumbles, and no two tumbles are alike. A pen at its tip, a motor at its pin, switched off.', { s: START_NAME })],
+        [ON, _t('The motor switches on. It pushes in step with the upper rod to raise the energy to the butterfly\'s 410.4 J, and sizes the swing.')],
+        [CA, _t('Close enough: now small, quick corrections along the butterfly\'s own lap.')],
+        [CA + 200, _t('Caught. The corrections shrink to almost nothing.')],
+        [RE, _t('Let go: the motor is off, and the pen keeps drawing the butterfly by itself.')],
     ] : [
         [0, `<b>Drag the pendulum</b> anywhere and let go, or press Random chaos. It is free now (${START_NAME}): it tumbles, and no two tumbles are alike. Press <b>Catch it</b> for the ${nm}, or <b>Choose a pattern</b>: ten rotating periodic orbits and four butterflies.`],
         [ON, fl ? `You asked for the ${nm}. The motor spins the pendulum up to ${Es} J and sets how much it turns about the pin. With those two right the pen already draws the orbit; then the motor turns the whole orbit into place.`
@@ -380,7 +393,7 @@ function setupControls() {
     const pose = e => {
         const b = grab.getBoundingClientRect(), x = ((e.clientX - b.left) / b.width * PL.s + PL.x - CX) / SC, y = ((e.clientY - b.top) / b.height * PL.s + PL.y - CY) / SC;
         const r = Math.min(1.999, Math.hypot(x, y)), phi = Math.atan2(x, y), beta = Math.acos(r / 2);
-        restart([phi + beta, phi - beta, 0, 0], 'let go from rest where you put it');
+        restart([phi + beta, phi - beta, 0, 0], _t('let go from rest where you put it'));
     };
     grab.addEventListener('pointerdown', e => { if (AUTO) return; HOLDING = true; grab.setPointerCapture(e.pointerId); grab.style.cursor = 'grabbing'; pose(e); });
     grab.addEventListener('pointermove', e => { if (HOLDING) pose(e); });
