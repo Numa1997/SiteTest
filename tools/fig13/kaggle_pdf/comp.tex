@@ -1,0 +1,151 @@
+% How Fig. 13 was computed on Kaggle: tools/fig13/kaggle_pdf/README.md says how it is built.
+\input{preamble}
+\usepackage{fancyvrb}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\fact}{\textsc{fact}}\newcommand{\infer}{\textsc{inference}}
+\begin{document}
+\frontmatter
+\begin{titlepage}
+  \centering
+  {\scshape\small Phyein Usul \textperiodcentered{} Fig.~13 \textperiodcentered{} The computations\par}
+  \vspace{22mm}
+  {\Huge\bfseries How Fig.~13 was\\[2mm] computed on Kaggle\par}
+  \vspace{6mm}
+  {\large\itshape Forty-seven GPU hours, two Tesla T4 cards,\\ and every number traced to the line that made it\par}
+  \vfill
+  {\large Numa Koudsie\par}
+  \vspace{4mm}
+  {\small The physics, the numerical method, the grids, the checks, the hardware and the code\\ of every Kaggle run behind the Fig.~13 page, 25 November to 9 December 2026\par}
+  \vspace{2mm}
+  {\footnotesize \url{https://phyeinusul.com/simulations/momentum-spirographs.html}\par}
+\end{titlepage}
+
+\chapter*{How to read this document}
+\addcontentsline{toc}{chapter}{How to read this document}
+The Fig.~13 page shows maps in which every pixel is a whole simulation of a double pendulum: a strike given to the pendulum while
+it hangs still, followed for up to sixteen minutes of pendulum time together with a twin that starts one ten-thousandth of a radian
+away. Thirty-three Kaggle notebooks made those maps. This document says, for each of them, what physics was solved, how, on which
+grid of starts, with which checks, on which machine, for how long, and where the numbers now live.
+
+Every statement of a number carries its source: a file of the repository \code{Numa1997/SiteTest} with its commit, a log line of
+the run, or a file in the R2 store under \code{data/fig13/}. Where a statement is reasoned from facts rather than read off a record,
+it says so. Nothing in this document was recomputed to write it: it was written by reading the code and the stored records.
+
+\begingroup\hypersetup{linkcolor=black}\tableofcontents\endgroup
+\mainmatter
+
+\chapter{The machine and its equations}\label{ch:machine}
+\section{What is being simulated}
+Hold a ruler at one end and let it swing; hang a second ruler from its lower end by a hinge. That is the machine: two equal uniform
+rods, each of mass $m = 1\,\mathrm{kg}$ and length $l = 1\,\mathrm{m}$, in a field $g = 9.8\,\mathrm{m\,s^{-2}}$. Its state is two
+angles $\theta_1,\theta_2$, measured from straight down, and the two momenta $p_1,p_2$ that belong to them. Every map of Fig.~13 starts
+the machine hanging still, $\theta_1=\theta_2=0$, and gives it a strike: the momenta $(p_1,p_2)$ are the pixel's coordinates.
+
+\section{From the Lagrangian to Hamilton's equations}
+A uniform rod of mass $m$ and length $l$ has its centre at $a = l/2$ from the hinge and moment of inertia $I = ml^2/12$ about its centre.
+The upper rod turns about the fixed hinge; the lower rod's centre moves with the end of the upper rod plus its own turning. The kinetic
+energy is then a quadratic form in the angular velocities,
+\begin{equation}
+T = \tfrac12 A\,\dot\theta_1^2 + \tfrac12 B\,\dot\theta_2^2 + C\cos(\theta_1-\theta_2)\,\dot\theta_1\dot\theta_2 ,
+\end{equation}
+with
+\begin{equation}
+A = ma^2 + I + ml^2 = \tfrac43 ml^2,\qquad B = ma^2 + I = \tfrac13 ml^2,\qquad C = mla = \tfrac12 ml^2 .
+\end{equation}
+The potential energy, counted from the hanging state, is
+\begin{equation}
+\begin{gathered}V = U_1(1-\cos\theta_1) + U_2(1-\cos\theta_2),\\ U_1 = g(ma+ml) = 14.7\,\mathrm{N\,m},\qquad U_2 = gma = 4.9\,\mathrm{N\,m}.\end{gathered}
+\end{equation}
+The momenta are $p = M\dot\theta$ with the mass matrix $M = \begin{pmatrix} A & C\cos\delta\\ C\cos\delta & B\end{pmatrix}$, $\delta = \theta_1-\theta_2$.
+Inverting $M$ gives the angular velocities the code calls \code{w1}, \code{w2}:
+\begin{equation}\label{eq:omega}
+\omega_1 = \frac{B p_1 - C\cos\delta\,p_2}{AB - C^2\cos^2\delta},\qquad
+\omega_2 = \frac{A p_2 - C\cos\delta\,p_1}{AB - C^2\cos^2\delta}.
+\end{equation}
+The Hamiltonian is $H = \tfrac12 p^{\mathsf T} M^{-1} p + V$. Its derivative in $\theta_1$ at fixed momenta equals minus the derivative of
+$T$ in $\theta_1$ at fixed velocities, which is $C\sin\delta\,\omega_1\omega_2$. Writing $e = C\,\omega_1\omega_2\sin\delta$, Hamilton's
+equations are
+\begin{equation}\label{eq:ham}
+\dot\theta_1 = \omega_1,\qquad \dot\theta_2 = \omega_2,\qquad \dot p_1 = -e - U_1\sin\theta_1,\qquad \dot p_2 = e - U_2\sin\theta_2 .
+\end{equation}
+These four lines are, symbol for symbol, the function \code{deriv} of every Fig.~13 kernel (for example
+\code{tools/fig13/kaggle\_fractal\_deep.py}, function \code{deriv}, at every pinned commit).
+
+\section{The energy of a strike}
+At the start both angles are zero, so $\cos\delta = 1$, $V=0$, and the energy of a strike is the kinetic energy alone:
+\begin{equation}\label{eq:K}
+K(p) = \frac{B p_1^2 - 2C p_1p_2 + A p_2^2}{2(AB-C^2)} = \tfrac67 p_1^2 - \tfrac{18}{7} p_1p_2 + \tfrac{24}{7} p_2^2 ,
+\end{equation}
+since $AB - C^2 = \tfrac49-\tfrac14 = \tfrac{7}{36}$. The energy-stack runs choose strikes on whole circles of this quadratic form: with
+$X = \sqrt E\cos\varphi$, $Y = \sqrt E\sin\varphi$,
+\begin{equation}
+p_1 = \frac{11X - \sqrt7\,Y}{4\sqrt3},\qquad p_2 = \frac{5X + \sqrt7\,Y}{4\sqrt3}\quad\Longrightarrow\quad K(p) = X^2+Y^2 = E .
+\end{equation}
+Each such run checks this identity on all its starts before it computes anything, and stops if the relative difference exceeds
+$10^{-12}$ (function \code{ring\_kicks}; the r1 log reports $K(p)=E$ to about $10^{-15}$).
+
+\section{Time and its unit}
+The natural time of the machine is $\sqrt{l/g} = 0.31944\,\mathrm{s}$. Watches are given in this unit: 100 units are $31.94\,\mathrm{s}$,
+300 units $95.83\,\mathrm{s}$, 1000 units $319.4\,\mathrm{s}$ and 3000 units $958.3\,\mathrm{s}$.
+
+\chapter{One step, two pendulums, one verdict}\label{ch:kernel}
+\section{The twin and the gap}
+Two pendulums are followed side by side. The second, the twin, starts with the upper rod turned $\Delta\theta_1 = 10^{-4}\,\mathrm{rad}$
+further, everything else equal. After every step the code forms the distance between them in the four-dimensional state space,
+\begin{equation}\label{eq:gap}
+d = \sqrt{(\theta_1-\theta_1')^2 + (\theta_2-\theta_2')^2 + (p_1-p_1')^2 + (p_2-p_2')^2},
+\end{equation}
+mixing radians and $\mathrm{kg\,m^2\,s^{-1}}$ as plain numbers. Two measures were built on it. The first (the chaos map, runs cf1, rs2, rs3)
+averages $\min(d,1)$ over a fixed watch. The second (all later runs) records the \emph{parting time} $t^*$: the first step at which $d$ reaches a
+threshold, $0.01$, $0.1$ or $1$. A strike that never reaches the last threshold within the watch is stored as $-1$, ``not parted''.
+
+\section{The Runge--Kutta step}
+Each pendulum is advanced by the classical fourth-order Runge--Kutta method with a fixed step $h$:
+\begin{equation}
+\begin{gathered}k_1 = f(y),\quad k_2 = f(y+\tfrac h2 k_1),\quad k_3 = f(y+\tfrac h2 k_2),\quad k_4 = f(y+hk_3),\\ y \leftarrow y + \tfrac h6(k_1+2k_2+2k_3+k_4),\end{gathered}
+\end{equation}
+where $f$ is \eqref{eq:ham}. The step of every map is $h = 0.05/120\,\mathrm{s} = 4.167\times10^{-4}\,\mathrm{s}$; picture runs use $2h$.
+On a line of 3,072 strikes, doubling the step changed $t^*$ by more than $0.01\,\mathrm{s}$ for 0.07\,\% of them, and quadrupling it for
+0.62\,\% (header of \code{kaggle\_fractal\_deep.py}). All arithmetic is in 64-bit floating point on the GPU and on the processor.
+
+\section{How the GPU is used}
+One GPU thread carries one strike and its twin: eight 64-bit numbers. A kernel call (\code{advance}, compiled by
+\code{numba.cuda.jit}) advances every thread by up to 2,000 steps; the host then reads which strikes have passed the last threshold.
+When fewer than 80\,\% of a tile's strikes are still running, the finished ones are taken off the card (\emph{compaction}), so the
+card's work follows the strikes that are still undecided. Tiles of at most $2^{21}$ strikes are shared between the two cards by two
+Python threads (\code{threading.Thread}), each bound to one card by \code{numba.cuda.select\_device}.
+
+\chapter{A run in full: the eye (v4)}\label{ch:v4}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.68\linewidth}@{}}
+\toprule
+Notebook & \code{numakoudsie/fig-13-fractal-time}, version 4\\
+Code & \code{tools/fig13/kaggle\_fractal\_deep.py} at commit \code{4c6c5560}, line \code{VERSION = 'v4'} (text match, \code{notes/fig13/kaggle/pins.md})\\
+Strikes & $3840\times2160 = 8{,}294{,}400$; centre $(0,0)$, width $28.8$, height $16.2\,\mathrm{kg\,m^2\,s^{-1}}$; pixel centres\\
+Watch & 300 units $= 114{,}998$ steps of $2h = 8.333\times10^{-4}\,\mathrm{s}$, $95.83\,\mathrm{s}$\\
+Thresholds & $0.01$ and $0.1$; largest gap kept at 10, 30, 100, 300 units\\
+Machine & two Tesla T4, numba 0.61.2, numpy 2.1.3, Python 3.13.16 (log lines 1--3)\\
+Started, ended & 3 December 2026, 07:01:06 and 07:49:23 Berlin; job $2{,}820\,\mathrm{s}$, run $2{,}897\,\mathrm{s}$\\
+Work & $1.309\times10^{12}$ pendulum steps; $4.64\times10^{8}$ a second in the job, $5.24\times10^{8}$ with nothing stopping\\
+Result & 58.9\,\% not parted within $95.83\,\mathrm{s}$; median $t^* = 5.76\,\mathrm{s}$ of those that parted\\
+Output (R2) & \code{data/fig13/fractal-time/runs/kaggle/v4/} (\code{F\_E5\_eye4k\_tsteps.npy}, \code{\_gapmax.npy}, \code{.json}, logs)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The check that opens the run}
+Before the map, 1,024 strikes spread over the whole sheet are run twice to 100 units at step $h$: on the GPU kernel and on the
+processor (\code{cpu\_run}, compiled by \code{numba.njit(parallel=True)}, the same operations in the same order). The run's log reports
+\fact: the first-passage step is identical for 100\,\% of the strikes at all three thresholds, the largest step difference is 0, and
+the largest relative difference of the maximum gap is $8.2\times10^{-4}$ (\code{v4/progress.log}, line~8). The maximum gap differs
+because, once two pendulums have parted, rounding in the last digit of a sine grows like any other difference in a chaotic motion; the
+\emph{moment} of parting, which is what the map shows, agrees exactly.
+
+\appendix
+\chapter{Every library function the code calls}\label{app:lib}
+Found by reading each pinned script with Python's \code{ast} module (\code{tools/fig13/kaggle\_pdf/survey.py}); nothing was imported or run.
+Versions are those printed by the runs' own logs where a log prints them; the others ran in Kaggle's image
+\code{gcr.io/kaggle-private-byod/python@sha256:fc720c15\ldots} and their versions were not recorded.
+\input{libtable}
+\backmatter
+\end{document}

@@ -1,0 +1,239 @@
+\begin{small}
+\begin{longtable}{@{}p{0.40\linewidth}p{0.55\linewidth}@{}}
+\toprule
+Function & Called in (script: number of call sites)\\
+\midrule
+\endhead
+\multicolumn{2}{@{}l}{\textbf{\code{PIL}}\enspace\textit{not recorded in the logs}}\\[1pt]
+\code{PIL.\allowbreak{}Image.\allowbreak{}fromarray} & kaggle\_fractal: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{base64}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{base64.\allowbreak{}b64decode} & kaggle\_fractal\_deep: 3\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{contextlib}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{contextlib.\allowbreak{}nullcontext} & kaggle\_fill: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{datetime}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{datetime.\allowbreak{}datetime.\allowbreak{}now} & kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 1, kaggle\_ratio\_study: 1\\
+\code{datetime.\allowbreak{}timedelta} & kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 1, kaggle\_ratio\_study: 1\\
+\code{datetime.\allowbreak{}timezone} & kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 1, kaggle\_ratio\_study: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{fill}}\enspace\textit{repository module tools/fig13/eye\_live/fill.py}}\\[1pt]
+\code{fill.\allowbreak{}cpu\_advance} & kaggle\_fill: 1\\
+\code{fill.\allowbreak{}gpu\_advance} & kaggle\_fill: 1\\
+\code{fill.\allowbreak{}lattice} & kaggle\_fill: 1\\
+\code{fill.\allowbreak{}old\_to\_512} & kaggle\_fill: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{glob}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{glob.\allowbreak{}glob} & kaggle\_fill: 1, kaggle\_watch: 5\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{hashlib}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{hashlib.\allowbreak{}sha256} & kaggle\_eyetime: 1, kaggle\_fill: 1, kaggle\_islands\_film\_data: 2, kaggle\_watch: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{io}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{io.\allowbreak{}BytesIO} & kaggle\_eyetime: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{json}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{json.\allowbreak{}dump} & film\_combined\_data: 1, film\_data\_refresh: 1, kaggle\_control: 2, kaggle\_eyetime: 1, kaggle\_fill: 4, kaggle\_fractal: 3, kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 4, kaggle\_islands\_film\_data: 2, kaggle\_ratio\_study: 2, kaggle\_sweep: 3, kaggle\_topology: 3, kaggle\_watch: 2, merge\_full\_tails: 1\\
+\code{json.\allowbreak{}dumps} & film\_combined\_data: 2, film\_data\_refresh: 1, kaggle\_control: 1, kaggle\_eyetime: 3, kaggle\_fill: 2, kaggle\_fractal\_deep: 3, kaggle\_fractal\_time: 1, kaggle\_islands\_film\_data: 2, kaggle\_sweep: 1, kaggle\_topology: 3, kaggle\_watch: 1, merge\_full\_tails: 1\\
+\code{json.\allowbreak{}load} & film\_data\_refresh: 2, merge\_full\_tails: 1\\
+\code{json.\allowbreak{}loads} & kaggle\_fractal\_deep: 1, kaggle\_islands\_film\_data: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{math}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{math.\allowbreak{}atan2} & kaggle\_islands\_film\_data: 2\\
+\code{math.\allowbreak{}ceil} & kaggle\_eyetime: 2, kaggle\_fractal\_deep: 2, kaggle\_fractal\_time: 1, kaggle\_islands\_film\_data: 1, kaggle\_ratio\_study: 2, kaggle\_sweep: 1\\
+\code{math.\allowbreak{}cos} & kaggle\_control: 7, kaggle\_eyetime: 2, kaggle\_fractal: 1, kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 1, kaggle\_islands\_film\_data: 8, kaggle\_ratio\_study: 1, kaggle\_sweep: 2, kaggle\_topology: 17\\
+\code{math.\allowbreak{}degrees} & kaggle\_islands\_film\_data: 2\\
+\code{math.\allowbreak{}floor} & kaggle\_topology: 4\\
+\code{math.\allowbreak{}hypot} & kaggle\_control: 2\\
+\code{math.\allowbreak{}isnan} & kaggle\_control: 2\\
+\code{math.\allowbreak{}log} & kaggle\_control: 1, kaggle\_topology: 4\\
+\code{math.\allowbreak{}radians} & kaggle\_control: 1, kaggle\_islands\_film\_data: 1, kaggle\_topology: 1\\
+\code{math.\allowbreak{}sin} & kaggle\_control: 4, kaggle\_eyetime: 6, kaggle\_fractal: 3, kaggle\_fractal\_deep: 3, kaggle\_fractal\_time: 3, kaggle\_islands\_film\_data: 6, kaggle\_ratio\_study: 3, kaggle\_sweep: 6, kaggle\_topology: 4\\
+\code{math.\allowbreak{}sqrt} & kaggle\_control: 9, kaggle\_eyetime: 3, kaggle\_fractal: 1, kaggle\_fractal\_deep: 5, kaggle\_fractal\_time: 1, kaggle\_islands\_film\_data: 19, kaggle\_ratio\_study: 7, kaggle\_sweep: 4, kaggle\_topology: 15\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{matplotlib}}\enspace\textit{not recorded in the logs}}\\[1pt]
+\code{matplotlib.\allowbreak{}colors.\allowbreak{}SymLogNorm} & kaggle\_topology: 1\\
+\code{matplotlib.\allowbreak{}pyplot.\allowbreak{}cm.\allowbreak{}inferno} & kaggle\_topology: 1\\
+\code{matplotlib.\allowbreak{}pyplot.\allowbreak{}colorbar} & kaggle\_topology: 1\\
+\code{matplotlib.\allowbreak{}pyplot.\allowbreak{}subplots} & kaggle\_topology: 1\\
+\code{matplotlib.\allowbreak{}use} & kaggle\_topology: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{numba}}\enspace\textit{0.61.2 (logs)}}\\[1pt]
+\code{numba.\allowbreak{}cuda.\allowbreak{}get\_current\_device} & kaggle\_fill: 1\\
+\code{numba.\allowbreak{}cuda.\allowbreak{}grid} & kaggle\_eyetime: 1, kaggle\_fractal: 1, kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 1, kaggle\_ratio\_study: 1, kaggle\_sweep: 1\\
+\code{numba.\allowbreak{}cuda.\allowbreak{}is\_available} & kaggle\_fractal: 1, kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 1, kaggle\_ratio\_study: 1\\
+\code{numba.\allowbreak{}cuda.\allowbreak{}jit} & kaggle\_eyetime: 2, kaggle\_fractal: 2, kaggle\_fractal\_deep: 2, kaggle\_fractal\_time: 2, kaggle\_ratio\_study: 2, kaggle\_sweep: 2\\
+\code{numba.\allowbreak{}cuda.\allowbreak{}local.\allowbreak{}array} & kaggle\_fractal\_deep: 1\\
+\code{numba.\allowbreak{}cuda.\allowbreak{}select\_device} & kaggle\_eyetime: 2, kaggle\_fractal: 1, kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 1, kaggle\_ratio\_study: 1, kaggle\_sweep: 2\\
+\code{numba.\allowbreak{}cuda.\allowbreak{}synchronize} & kaggle\_eyetime: 1, kaggle\_fractal: 1, kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 2, kaggle\_ratio\_study: 1, kaggle\_sweep: 1\\
+\code{numba.\allowbreak{}cuda.\allowbreak{}to\_device} & kaggle\_eyetime: 4, kaggle\_fill: 1, kaggle\_fractal: 2, kaggle\_fractal\_deep: 7, kaggle\_fractal\_time: 4, kaggle\_ratio\_study: 2, kaggle\_sweep: 4\\
+\code{numba.\allowbreak{}njit} & kaggle\_control: 6, kaggle\_eyetime: 1, kaggle\_fractal: 3, kaggle\_fractal\_deep: 3, kaggle\_fractal\_time: 3, kaggle\_ratio\_study: 3, kaggle\_sweep: 1, kaggle\_topology: 7\\
+\code{numba.\allowbreak{}prange} & kaggle\_control: 1, kaggle\_eyetime: 1, kaggle\_fractal: 1, kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 1, kaggle\_ratio\_study: 1, kaggle\_sweep: 1, kaggle\_topology: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{numpy}}\enspace\textit{2.1.3 (logs)}}\\[1pt]
+\code{numpy.\allowbreak{}abs} & film\_combined\_data: 1, kaggle\_control: 8, kaggle\_eyetime: 2, kaggle\_fill: 4, kaggle\_fractal: 1, kaggle\_fractal\_deep: 6, kaggle\_fractal\_time: 1, kaggle\_islands\_film\_data: 21, kaggle\_ratio\_study: 2, kaggle\_sweep: 1, kaggle\_topology: 7\\
+\code{numpy.\allowbreak{}all} & kaggle\_control: 2\\
+\code{numpy.\allowbreak{}allclose} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}any} & kaggle\_control: 1\\
+\code{numpy.\allowbreak{}arange} & film\_combined\_data: 3, kaggle\_control: 1, kaggle\_eyetime: 4, kaggle\_fill: 1, kaggle\_fractal: 2, kaggle\_fractal\_deep: 10, kaggle\_fractal\_time: 2, kaggle\_islands\_film\_data: 3, kaggle\_ratio\_study: 2, kaggle\_sweep: 5, kaggle\_topology: 2\\
+\code{numpy.\allowbreak{}arccos} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}arctan2} & kaggle\_islands\_film\_data: 2\\
+\code{numpy.\allowbreak{}argmax} & kaggle\_fractal: 1\\
+\code{numpy.\allowbreak{}argmin} & film\_combined\_data: 1, kaggle\_control: 2, kaggle\_islands\_film\_data: 2\\
+\code{numpy.\allowbreak{}argsort} & kaggle\_eyetime: 2, kaggle\_islands\_film\_data: 1, kaggle\_topology: 1\\
+\code{numpy.\allowbreak{}array} & film\_combined\_data: 1, kaggle\_control: 8, kaggle\_eyetime: 2, kaggle\_fill: 1, kaggle\_fractal: 3, kaggle\_fractal\_deep: 5, kaggle\_islands\_film\_data: 25, kaggle\_sweep: 2, kaggle\_topology: 14\\
+\code{numpy.\allowbreak{}array\_equal} & kaggle\_fill: 4\\
+\code{numpy.\allowbreak{}ascontiguousarray} & kaggle\_fill: 3, kaggle\_fractal\_deep: 2\\
+\code{numpy.\allowbreak{}clip} & kaggle\_fractal: 1, kaggle\_ratio\_study: 2\\
+\code{numpy.\allowbreak{}column\_stack} & kaggle\_islands\_film\_data: 2\\
+\code{numpy.\allowbreak{}concatenate} & kaggle\_eyetime: 3, kaggle\_fill: 2\\
+\code{numpy.\allowbreak{}corrcoef} & kaggle\_topology: 1\\
+\code{numpy.\allowbreak{}cos} & kaggle\_fractal: 1, kaggle\_fractal\_deep: 4, kaggle\_fractal\_time: 1, kaggle\_islands\_film\_data: 8, kaggle\_ratio\_study: 1\\
+\code{numpy.\allowbreak{}cumsum} & kaggle\_fractal: 4, kaggle\_fractal\_deep: 2\\
+\code{numpy.\allowbreak{}degrees} & kaggle\_islands\_film\_data: 5\\
+\code{numpy.\allowbreak{}empty} & kaggle\_eyetime: 5, kaggle\_fill: 2, kaggle\_fractal: 2, kaggle\_fractal\_time: 1, kaggle\_ratio\_study: 2, kaggle\_sweep: 4, kaggle\_topology: 2\\
+\code{numpy.\allowbreak{}errstate} & kaggle\_fractal\_deep: 1\\
+\code{numpy.\allowbreak{}eye} & kaggle\_islands\_film\_data: 3\\
+\code{numpy.\allowbreak{}fft.\allowbreak{}rfft} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}fft.\allowbreak{}rfftfreq} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}fill\_diagonal} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}flatnonzero} & film\_combined\_data: 1, kaggle\_control: 4, kaggle\_eyetime: 3, kaggle\_fill: 4, kaggle\_fractal\_deep: 5, kaggle\_islands\_film\_data: 1, kaggle\_sweep: 1\\
+\code{numpy.\allowbreak{}float64} & kaggle\_fill: 4, kaggle\_sweep: 1\\
+\code{numpy.\allowbreak{}floor} & kaggle\_islands\_film\_data: 2\\
+\code{numpy.\allowbreak{}frombuffer} & kaggle\_fractal\_deep: 3\\
+\code{numpy.\allowbreak{}full} & kaggle\_control: 2, kaggle\_eyetime: 4, kaggle\_fill: 4, kaggle\_fractal\_deep: 2, kaggle\_fractal\_time: 1, kaggle\_sweep: 2, kaggle\_topology: 3\\
+\code{numpy.\allowbreak{}geomspace} & kaggle\_sweep: 6\\
+\code{numpy.\allowbreak{}gradient} & kaggle\_fractal: 1\\
+\code{numpy.\allowbreak{}hanning} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}hypot} & kaggle\_control: 1, kaggle\_fractal: 1, kaggle\_islands\_film\_data: 1, kaggle\_topology: 1\\
+\code{numpy.\allowbreak{}int64} & kaggle\_fill: 4, kaggle\_sweep: 1\\
+\code{numpy.\allowbreak{}interp} & kaggle\_islands\_film\_data: 6, kaggle\_topology: 2\\
+\code{numpy.\allowbreak{}isfinite} & kaggle\_control: 1, kaggle\_fractal\_deep: 2, kaggle\_topology: 1\\
+\code{numpy.\allowbreak{}isnan} & film\_combined\_data: 1, kaggle\_control: 3, merge\_full\_tails: 2\\
+\code{numpy.\allowbreak{}linalg.\allowbreak{}det} & kaggle\_topology: 2\\
+\code{numpy.\allowbreak{}linalg.\allowbreak{}inv} & kaggle\_eyetime: 2, kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}linalg.\allowbreak{}norm} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}linalg.\allowbreak{}solve} & kaggle\_islands\_film\_data: 1, kaggle\_sweep: 1, kaggle\_topology: 1\\
+\code{numpy.\allowbreak{}linalg.\allowbreak{}svd} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}linspace} & kaggle\_control: 1, kaggle\_fractal\_deep: 2, kaggle\_islands\_film\_data: 2, kaggle\_ratio\_study: 3, kaggle\_topology: 2\\
+\code{numpy.\allowbreak{}load} & film\_combined\_data: 1, kaggle\_eyetime: 1, kaggle\_fill: 4, merge\_full\_tails: 3\\
+\code{numpy.\allowbreak{}log} & kaggle\_fractal: 2, kaggle\_islands\_film\_data: 3, kaggle\_ratio\_study: 4\\
+\code{numpy.\allowbreak{}log10} & kaggle\_fill: 2\\
+\code{numpy.\allowbreak{}max} & kaggle\_topology: 2\\
+\code{numpy.\allowbreak{}maximum} & kaggle\_fill: 4, kaggle\_fractal: 1, kaggle\_fractal\_deep: 2, kaggle\_ratio\_study: 2, kaggle\_topology: 1\\
+\code{numpy.\allowbreak{}mean} & kaggle\_control: 2\\
+\code{numpy.\allowbreak{}median} & kaggle\_control: 4, kaggle\_fractal: 1, kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 1, kaggle\_islands\_film\_data: 1, kaggle\_ratio\_study: 1, kaggle\_topology: 8\\
+\code{numpy.\allowbreak{}meshgrid} & kaggle\_eyetime: 2, kaggle\_fractal: 1, kaggle\_fractal\_deep: 3, kaggle\_fractal\_time: 1, kaggle\_islands\_film\_data: 1, kaggle\_ratio\_study: 2, kaggle\_sweep: 2, kaggle\_topology: 1\\
+\code{numpy.\allowbreak{}min} & kaggle\_control: 1\\
+\code{numpy.\allowbreak{}minimum} & kaggle\_islands\_film\_data: 2\\
+\code{numpy.\allowbreak{}nan\_to\_num} & kaggle\_topology: 1\\
+\code{numpy.\allowbreak{}nanmedian} & kaggle\_topology: 2\\
+\code{numpy.\allowbreak{}ones} & film\_combined\_data: 1, kaggle\_eyetime: 1, kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 2, kaggle\_sweep: 1\\
+\code{numpy.\allowbreak{}pad} & film\_combined\_data: 1, kaggle\_fractal: 2\\
+\code{numpy.\allowbreak{}polyfit} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}radians} & kaggle\_fractal\_deep: 1\\
+\code{numpy.\allowbreak{}random.\allowbreak{}default\_rng} & kaggle\_eyetime: 1, kaggle\_fill: 2, kaggle\_fractal\_deep: 1, kaggle\_islands\_film\_data: 1, kaggle\_sweep: 1, kaggle\_topology: 1\\
+\code{numpy.\allowbreak{}repeat} & kaggle\_fractal\_deep: 1\\
+\code{numpy.\allowbreak{}round} & kaggle\_islands\_film\_data: 2, kaggle\_ratio\_study: 2\\
+\code{numpy.\allowbreak{}save} & kaggle\_eyetime: 4, kaggle\_fractal: 1, kaggle\_fractal\_deep: 20, kaggle\_fractal\_time: 2, kaggle\_ratio\_study: 1, kaggle\_sweep: 1, kaggle\_topology: 5, merge\_full\_tails: 1\\
+\code{numpy.\allowbreak{}savez} & kaggle\_fill: 1, kaggle\_sweep: 1\\
+\code{numpy.\allowbreak{}searchsorted} & kaggle\_fill: 1, kaggle\_topology: 1\\
+\code{numpy.\allowbreak{}sin} & kaggle\_fractal: 3, kaggle\_fractal\_deep: 4, kaggle\_fractal\_time: 3, kaggle\_islands\_film\_data: 2, kaggle\_ratio\_study: 3\\
+\code{numpy.\allowbreak{}sort} & kaggle\_eyetime: 1, kaggle\_fill: 1\\
+\code{numpy.\allowbreak{}sqrt} & kaggle\_fill: 1, kaggle\_fractal: 1, kaggle\_fractal\_deep: 7, kaggle\_islands\_film\_data: 5, kaggle\_ratio\_study: 1\\
+\code{numpy.\allowbreak{}stack} & kaggle\_sweep: 1\\
+\code{numpy.\allowbreak{}sum} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}trace} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}trapezoid} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}trapz} & kaggle\_islands\_film\_data: 1\\
+\code{numpy.\allowbreak{}unique} & film\_combined\_data: 2, kaggle\_fill: 2\\
+\code{numpy.\allowbreak{}unpackbits} & kaggle\_eyetime: 1, kaggle\_fractal\_deep: 2\\
+\code{numpy.\allowbreak{}unravel\_index} & kaggle\_fractal: 1, kaggle\_fractal\_deep: 1\\
+\code{numpy.\allowbreak{}unwrap} & kaggle\_islands\_film\_data: 4\\
+\code{numpy.\allowbreak{}vstack} & kaggle\_control: 3, kaggle\_eyetime: 1, kaggle\_topology: 1\\
+\code{numpy.\allowbreak{}where} & kaggle\_fill: 3, kaggle\_fractal\_deep: 4, kaggle\_fractal\_time: 1, kaggle\_sweep: 1, merge\_full\_tails: 1\\
+\code{numpy.\allowbreak{}zeros} & film\_combined\_data: 1, kaggle\_control: 3, kaggle\_eyetime: 2, kaggle\_fill: 4, kaggle\_fractal: 2, kaggle\_fractal\_deep: 9, kaggle\_fractal\_time: 2, kaggle\_ratio\_study: 2, kaggle\_sweep: 5, kaggle\_topology: 8, merge\_full\_tails: 1\\
+\code{numpy.\allowbreak{}zeros\_like} & kaggle\_fractal\_deep: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{os}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{os.\allowbreak{}chmod} & kaggle\_fill: 2\\
+\code{os.\allowbreak{}cpu\_count} & kaggle\_watch: 2\\
+\code{os.\allowbreak{}environ.\allowbreak{}get} & kaggle\_control: 2, kaggle\_eyetime: 2, kaggle\_fill: 12, kaggle\_fractal: 2, kaggle\_fractal\_deep: 4, kaggle\_fractal\_time: 2, kaggle\_islands\_film\_data: 2, kaggle\_ratio\_study: 3, kaggle\_sweep: 2, kaggle\_topology: 2, kaggle\_watch: 4\\
+\code{os.\allowbreak{}environ.\allowbreak{}setdefault} & kaggle\_fill: 1\\
+\code{os.\allowbreak{}fsync} & kaggle\_fill: 1\\
+\code{os.\allowbreak{}makedirs} & film\_combined\_data: 1, film\_data\_refresh: 3, kaggle\_control: 1, kaggle\_eyetime: 1, kaggle\_fill: 2, kaggle\_fractal: 1, kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 1, kaggle\_islands\_film\_data: 1, kaggle\_ratio\_study: 1, kaggle\_sweep: 1, kaggle\_topology: 1, kaggle\_watch: 2, merge\_full\_tails: 1\\
+\code{os.\allowbreak{}path.\allowbreak{}basename} & kaggle\_fill: 4, kaggle\_watch: 4\\
+\code{os.\allowbreak{}path.\allowbreak{}dirname} & film\_data\_refresh: 1\\
+\code{os.\allowbreak{}path.\allowbreak{}exists} & film\_data\_refresh: 1, kaggle\_eyetime: 1, kaggle\_fill: 4, kaggle\_watch: 5, merge\_full\_tails: 1\\
+\code{os.\allowbreak{}path.\allowbreak{}getsize} & kaggle\_fill: 2, kaggle\_islands\_film\_data: 1, kaggle\_watch: 2\\
+\code{os.\allowbreak{}path.\allowbreak{}join} & film\_combined\_data: 2, film\_data\_refresh: 14, kaggle\_eyetime: 6, kaggle\_fill: 1, kaggle\_fractal: 6, kaggle\_fractal\_deep: 22, kaggle\_fractal\_time: 7, kaggle\_ratio\_study: 4, kaggle\_sweep: 6, kaggle\_watch: 1, merge\_full\_tails: 7\\
+\code{os.\allowbreak{}remove} & kaggle\_fill: 2\\
+\code{os.\allowbreak{}rename} & kaggle\_fill: 1\\
+\code{os.\allowbreak{}symlink} & film\_data\_refresh: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{phys}}\enspace\textit{repository module tools/fig13/eye\_live/phys.py}}\\[1pt]
+\code{phys.\allowbreak{}energy} & kaggle\_fill: 4\\
+\code{phys.\allowbreak{}growth\_ratio} & kaggle\_fill: 1\\
+\code{phys.\allowbreak{}start\_state} & kaggle\_fill: 2\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{scipy}}\enspace\textit{not recorded in the logs}}\\[1pt]
+\code{scipy.\allowbreak{}integrate.\allowbreak{}cumulative\_trapezoid} & kaggle\_islands\_film\_data: 2\\
+\code{scipy.\allowbreak{}integrate.\allowbreak{}solve\_ivp} & kaggle\_topology: 1\\
+\code{scipy.\allowbreak{}interpolate.\allowbreak{}CubicSpline} & kaggle\_islands\_film\_data: 3\\
+\code{scipy.\allowbreak{}ndimage.\allowbreak{}find\_objects} & film\_combined\_data: 1\\
+\code{scipy.\allowbreak{}ndimage.\allowbreak{}label} & film\_combined\_data: 1\\
+\code{scipy.\allowbreak{}ndimage.\allowbreak{}sum\_labels} & film\_combined\_data: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{shutil}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{shutil.\allowbreak{}copyfile} & kaggle\_fill: 2, kaggle\_watch: 2\\
+\code{shutil.\allowbreak{}copyfileobj} & kaggle\_fill: 1, kaggle\_watch: 1\\
+\code{shutil.\allowbreak{}rmtree} & film\_data\_refresh: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{skimage}}\enspace\textit{not recorded in the logs}}\\[1pt]
+\code{skimage.\allowbreak{}measure.\allowbreak{}find\_contours} & film\_combined\_data: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{subprocess}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{subprocess.\allowbreak{}Popen} & kaggle\_watch: 1\\
+\code{subprocess.\allowbreak{}run} & film\_data\_refresh: 1, kaggle\_fill: 5, kaggle\_watch: 5\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{sympy}}\enspace\textit{not recorded in the logs}}\\[1pt]
+\code{sympy.\allowbreak{}Matrix} & kaggle\_islands\_film\_data: 9, kaggle\_topology: 1\\
+\code{sympy.\allowbreak{}Rational} & kaggle\_islands\_film\_data: 5\\
+\code{sympy.\allowbreak{}cos} & kaggle\_islands\_film\_data: 10, kaggle\_topology: 4\\
+\code{sympy.\allowbreak{}diff} & kaggle\_islands\_film\_data: 10, kaggle\_topology: 5\\
+\code{sympy.\allowbreak{}integrate} & kaggle\_islands\_film\_data: 5\\
+\code{sympy.\allowbreak{}lambdify} & kaggle\_islands\_film\_data: 1, kaggle\_topology: 4\\
+\code{sympy.\allowbreak{}simplify} & kaggle\_islands\_film\_data: 9\\
+\code{sympy.\allowbreak{}sin} & kaggle\_islands\_film\_data: 2\\
+\code{sympy.\allowbreak{}sqrt} & kaggle\_islands\_film\_data: 2\\
+\code{sympy.\allowbreak{}symbols} & kaggle\_islands\_film\_data: 2, kaggle\_topology: 1\\
+\code{sympy.\allowbreak{}zeros} & kaggle\_islands\_film\_data: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{sys}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{sys.\allowbreak{}path.\allowbreak{}insert} & kaggle\_fill: 1\\
+\code{sys.\allowbreak{}version.\allowbreak{}split} & kaggle\_fractal: 1, kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 1, kaggle\_ratio\_study: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{threading}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{threading.\allowbreak{}Lock} & kaggle\_eyetime: 1, kaggle\_fractal: 1, kaggle\_fractal\_deep: 2, kaggle\_fractal\_time: 1, kaggle\_ratio\_study: 1, kaggle\_sweep: 1\\
+\code{threading.\allowbreak{}Thread} & kaggle\_eyetime: 1, kaggle\_fill: 1, kaggle\_fractal: 1, kaggle\_fractal\_deep: 1, kaggle\_fractal\_time: 1, kaggle\_ratio\_study: 1, kaggle\_sweep: 1, kaggle\_watch: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{time}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{time.\allowbreak{}gmtime} & kaggle\_eyetime: 1, kaggle\_sweep: 1\\
+\code{time.\allowbreak{}sleep} & kaggle\_fill: 1, kaggle\_watch: 3\\
+\code{time.\allowbreak{}strftime} & kaggle\_eyetime: 1, kaggle\_fill: 1, kaggle\_sweep: 1, kaggle\_watch: 1\\
+\code{time.\allowbreak{}time} & kaggle\_control: 3, kaggle\_eyetime: 12, kaggle\_fill: 6, kaggle\_fractal: 15, kaggle\_fractal\_deep: 29, kaggle\_fractal\_time: 13, kaggle\_islands\_film\_data: 3, kaggle\_ratio\_study: 11, kaggle\_sweep: 7, kaggle\_topology: 5, kaggle\_watch: 3\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{traceback}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{traceback.\allowbreak{}format\_exc} & kaggle\_eyetime: 1, kaggle\_fractal\_deep: 1, kaggle\_sweep: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{urllib}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{urllib.\allowbreak{}request.\allowbreak{}Request} & kaggle\_eyetime: 1, kaggle\_fill: 1, kaggle\_islands\_film\_data: 1, kaggle\_watch: 1\\
+\code{urllib.\allowbreak{}request.\allowbreak{}urlopen} & kaggle\_eyetime: 1, kaggle\_fill: 1, kaggle\_islands\_film\_data: 1, kaggle\_watch: 1\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{\code{zlib}}\enspace\textit{standard library of Python 3.13.16}}\\[1pt]
+\code{zlib.\allowbreak{}decompress} & kaggle\_fractal\_deep: 3\\
+\addlinespace
+\bottomrule
+\end{longtable}
+\end{small}
