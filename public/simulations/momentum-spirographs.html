@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#f5f1ea">
     <link rel="stylesheet" href="../styles/motion.css">
     <link rel="stylesheet" href="../styles/sim.css">
-    <link rel="stylesheet" href="../styles/fold.css"><link rel="stylesheet" href="../styles/i18n.css"><script src="../scripts/flip.js"></script><!--I18N-ALTERNATES--><!--/I18N-ALTERNATES-->
+    <link rel="stylesheet" href="../styles/fold.css"><link rel="stylesheet" href="../styles/i18n.css"><script src="../scripts/flip.js"></script><!--I18N-ALTERNATES--><link rel="alternate" hreflang="en" href="https://phyeinusul.com/simulations/momentum-spirographs.html" /><link rel="alternate" hreflang="de" href="https://phyeinusul.com/de/simulations/momentum-spirographs.html" /><link rel="alternate" hreflang="ar" href="https://phyeinusul.com/ar/simulations/momentum-spirographs.html" /><link rel="alternate" hreflang="x-default" href="https://phyeinusul.com/simulations/momentum-spirographs.html" /><!--/I18N-ALTERNATES-->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
     <style>
         .sim, .sim-top { max-width: 1560px; }
@@ -400,7 +400,7 @@
             <a href="driven-oscillator.html">9</a>
             <a href="wind-turbine.html">10</a>
             <a href="pendulum-control.html">11</a> <a href="guinness-kaggle.html">12</a> <a href="momentum-spirographs.html" aria-current="page">13</a> <a href="schrodinger-sphere.html">14</a> <a href="resonant-tunnelling.html">15</a> <a href="guinness-cart-control.html">16</a> <a href="living-scenes.html">17</a>
-        </nav><span class="lang-switch" role="group" aria-label="Language" translate="no"><!--I18N-SWITCH--><!--/I18N-SWITCH--></span>
+        </nav><span class="lang-switch" role="group" aria-label="Language" translate="no"><!--I18N-SWITCH--><a href="../simulations/momentum-spirographs.html" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../de/simulations/momentum-spirographs.html" hreflang="de" lang="de">Deutsch</a> · <a href="../ar/simulations/momentum-spirographs.html" hreflang="ar" lang="ar" dir="rtl">العربية</a><!--/I18N-SWITCH--></span>
     </header>
     <noscript><p style="padding:16px">This figure needs JavaScript.</p></noscript>
 
@@ -7876,7 +7876,7 @@ $('rods').onclick = () => { showRods = !showRods; $('rods').setAttribute('aria-p
 $('showmap').onchange = e => { showMap = e.target.checked; drawMap(); };
 $('anat').onclick = () => { anat = !anat; $('anat').setAttribute('aria-pressed', String(anat)); stage.classList.toggle('is-energy', anat); draw(); };
 $('unpin').onclick = () => { unpin(); draw(); };
-function unpin() { setPin(null); $('pr-p').textContent = $('pr-e').textContent = $('pr-v').textContent = '–'; $('pr-say').textContent = 'Tap a cell of the figure.'; }
+function unpin() { setPin(null); $('pr-p').textContent = $('pr-e').textContent = $('pr-v').textContent = '–'; $('pr-say').textContent = _t('Tap a cell of the figure.'); }
 
 // ---- handles on the picture -----------------------------------------------------------------------------------------------
 // A tap pins the pendulum of that cell; a second tap on it soon after zooms in around it. The ring on the pin can be dragged:
@@ -7957,7 +7957,7 @@ stage.addEventListener('keydown', e => {       // keys: arrows move the pin one 
 // goTo puts the strike (s1, s2) exactly on the centre of the cell just right of and below the middle, pins it, and shows ± Pn around.
 function showRange() {
     const d = Math.max(1, digits()), mn = v => v.toFixed(d).replace('-', '−');
-    $('z-say').textContent = `p₁ from ${mn(c1 - P * AR)} to ${mn(c1 + P * AR)}, p₂ from ${mn(c2 - P)} to ${mn(c2 + P)} kg·m²/s` + (c1 || c2 || P !== 20 ? `; magnified ${(20 / P).toFixed(P > 2 ? 1 : 0).replace(/\.0$/, '')} times` : ' (the whole sheet)');
+    $('z-say').textContent = _t('p₁ from {a} to {b}, p₂ from {c} to {d} kg·m²/s', { a: mn(c1 - P * AR), b: mn(c1 + P * AR), c: mn(c2 - P), d: mn(c2 + P) }) + (c1 || c2 || P !== 20 ? _t('; magnified {x} times', { x: (20 / P).toFixed(P > 2 ? 1 : 0).replace(/\.0$/, '') }) : _t(' (the whole sheet)'));
     $('p-out').textContent = (P >= 2 && P === Math.round(P) ? P : P.toPrecision(3)) + ' kg·m²/s'; $('p').value = Math.max(2, Math.min(30, Math.round(P))); if (typeof markChanged === 'function') markChanged(false);
 }
 function goTo(s1, s2, Pn) {
@@ -8062,7 +8062,7 @@ function sizeFrame(st, W, H, bar) {
 function closeStation() {
     if (!openStation) return;
     const st = openStation, b = st.querySelector('[data-play]'); st.querySelector('.station__frame').innerHTML = ''; st.classList.remove('is-side');
-    if (st.dataset.kind === 'player') b.hidden = true; else b.textContent = 'Open here';
+    if (st.dataset.kind === 'player') b.hidden = true; else b.textContent = _t('Open here');
     st.querySelectorAll('.parts button').forEach(x => x.classList.remove('is-on'));
     st.classList.remove('is-open'); openStation = null; if (sheetWasRunning && !running) $('play').click();
 }
@@ -8076,7 +8076,7 @@ function openStationAt(st, part) {
     if (kind !== 'auto') f.className = 'is-film';
     const host = st.querySelector('.station__frame'); host.innerHTML = ''; host.appendChild(f); openStation = st;
     if (kind === 'auto') f.style.height = '70vh'; else sizeFrame(st, 1080, 1920, kind === 'player' ? 84 : 0);
-    if (kind === 'player') { b.hidden = false; b.textContent = 'Close'; } else b.textContent = 'Close';
+    if (kind === 'player') { b.hidden = false; b.textContent = _t('Close'); } else b.textContent = _t('Close');
     (kind === 'player' && !st.classList.contains('is-side') ? host : st).scrollIntoView({ block: 'start', behavior: 'smooth' });      // the film list is long on a phone: go to the film itself
 }
 document.querySelectorAll('.station [data-play]').forEach(btn => btn.onclick = () => { const st = btn.closest('.station'); if (openStation === st) closeStation(); else openStationAt(st); });
@@ -8112,7 +8112,7 @@ function playFilm(k, go) {
     const st = fig.querySelector('.sfilm__stage'), f = document.createElement('iframe');
     f.src = 'fig13/gallery.html?embed=1&only=1&theme=dark&part=' + k; f.title = 'Film ' + k; f.setAttribute('allow', 'fullscreen');
     st.querySelector('.sfilm__poster').hidden = true; st.appendChild(f); fig.classList.add('is-playing'); filmOn = fig;
-    const c = document.createElement('button'); c.type = 'button'; c.className = 'btn sfilm__close'; c.textContent = 'Close the film'; c.onclick = filmsClose;
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'btn sfilm__close'; c.textContent = _t('Close the film'); c.onclick = filmsClose;
     fig.querySelector('.sfilm__more').prepend(c); sizeFilm(fig);
 }
 document.querySelectorAll('[data-film-play]').forEach(b => b.onclick = () => playFilm(+b.dataset.filmPlay));

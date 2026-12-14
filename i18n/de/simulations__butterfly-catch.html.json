@@ -11,6 +11,10 @@
   "src": "How to repeat these counts",
   "tr": "Wie man diese Zählungen wiederholt"
  },
+ "04d48ccecdcf": {
+  "src": "miss: drain to 60 J",
+  "tr": "Fehlschlag: auf 60 J entleeren"
+ },
  "0a6e3a548108": {
   "src": "The statistics depend on the settings. With an earlier, stricter set (catch at 0.2, settled at 1 J and 1 kg·m²/s) only 29 of 40 starts were caught within 400 s; loosening the settle test let more tries reach the waiting phase, and the larger catch threshold used the basin that was there.",
   "tr": "Die Statistik hängt von den Einstellungen ab. Mit einem früheren, strengeren Satz (Einfangen bei 0.2, eingeschwungen bei 1 J und 1 kg·m²/s) wurden nur 29 von 40 Starts innerhalb von 400 s eingefangen; der gelockerte Einschwingtest ließ mehr Versuche die Wartephase erreichen, und die größere Einfangschwelle nutzte das Einzugsgebiet, das vorhanden war."
@@ -38,6 +42,10 @@
  "1897f2c58a0b": {
   "src": "<span>1</span>The picture",
   "tr": "<span>1</span>Das Bild"
+ },
+ "19cd8f8a8c9c": {
+  "src": "5 let go",
+  "tr": "5 Loslassen"
  },
  "1abefcc682f7": {
   "src": "Numa Koudsie · 9 November 2026 · code: <code>tools/fig13/gift/pendulum.js</code> (in the browser), <code>tools/fig13/butterfly_control.py</code> and <code>butterfly_physics.py</code> (the reference)",
@@ -95,6 +103,10 @@
   "src": "<b>Following the loop, not a clock.</b> The reference \\(s^*(t_k)\\) used in \\(\\delta s_k = s - \\sigma s^*(t_k)\\) is re-chosen every step as the nearest point of the loop (11), searching 30 steps around the last one. A clock-locked reference would ask the motor to correct the timing too. The timing can only be changed by changing the energy and waiting while the period shifts, and (13) shows the energy to be the costliest direction; tried, it saturated the motor and lost the pendulum. The re-indexed reference lets the pendulum keep its own timing and corrects only the error across the loop.",
   "tr": "<b>Der Schleife folgen, nicht einer Uhr.</b> Die Referenz \\(s^*(t_k)\\), die in \\(\\delta s_k = s - \\sigma s^*(t_k)\\) benutzt wird, wird in jedem Schritt neu als nächstgelegener Punkt der Schleife (11) gewählt, gesucht in 30 Schritten um den letzten herum. Eine an die Uhr gebundene Referenz würde vom Motor verlangen, auch den Zeitpunkt zu korrigieren. Der Zeitpunkt lässt sich nur ändern, indem man die Energie ändert und wartet, während sich die Periode verschiebt, und (13) zeigt, dass die Energie die teuerste Richtung ist; als es versucht wurde, ging der Motor in die Sättigung und verlor das Pendel. Die neu indizierte Referenz lässt dem Pendel seinen eigenen Zeitablauf und korrigiert nur den Fehler quer zur Schleife."
  },
+ "27e610b65baa": {
+  "src": "not settled in 12 s",
+  "tr": "in 12 s nicht eingeschwungen"
+ },
  "2b503dcaaa69": {
   "src": "The pins have no friction; the motor makes exactly the torque asked, at once, held over each 1.1 ms; the controller knows the state exactly. A real machine needs: friction, which at 9 whirls a second would drain the butterfly within seconds and make the motor work all the time, not only to catch; the motor's electrical dynamics (inductance, back-emf, \\(V = R_mI + \\Lambda\\dot I + k_t\\dot\\theta_1\\), as in Fig. 9) between the command and the torque; measurement, and an observer that estimates \\(p_1, p_2\\) from encoder angles; and limits on speed. The method has no proof of global success: the measured catch rate is a statistic over 100 starts, not a theorem. Natural next steps are a transverse (orbital) linearisation that removes the timing direction from the design itself (Shiriaev and co-workers), and model-predictive control that plans the approach over a lap instead of waiting for it.",
   "tr": "Die Gelenke haben keine Reibung; der Motor liefert genau das verlangte Drehmoment, sofort, über jede 1.1 ms festgehalten; der Regler kennt den Zustand exakt. Eine echte Maschine braucht: Reibung, die bei 9 Wirbeln pro Sekunde den Schmetterling binnen Sekunden leeren und den Motor ständig arbeiten lassen würde, nicht nur beim Einfangen; die elektrische Dynamik des Motors (Induktivität, Gegen-EMK, \\(V = R_mI + \\Lambda\\dot I + k_t\\dot\\theta_1\\), wie in Abb. 9) zwischen Befehl und Drehmoment; Messung und einen Beobachter, der \\(p_1, p_2\\) aus Encoderwinkeln schätzt; und Grenzen der Geschwindigkeit. Die Methode hat keinen Beweis für globalen Erfolg: Die gemessene Einfangrate ist eine Statistik über 100 Starts, kein Theorem. Natürliche nächste Schritte sind eine transversale (orbitale) Linearisierung, die die Zeitrichtung schon aus dem Entwurf selbst entfernt (Shiriaev und Mitarbeiter), und eine modellprädiktive Regelung, die die Annäherung über eine Runde plant, statt auf sie zu warten."
@@ -126,6 +138,10 @@
  "364941a60129": {
   "src": "<span class=\"psec__n\">01</span>The picture",
   "tr": "<span class=\"psec__n\">01</span>Das Bild"
+ },
+ "38df6dc5986a": {
+  "src": "held, d &lt; 0.005",
+  "tr": "gehalten, d &lt; 0.005"
  },
  "3aaf163c194e": {
   "src": "a balance between the error and the effort. Dynamic programming backwards from the end gives the Riccati recursion for a cost matrix \\(\\Pi_k\\) and the gains,",
@@ -167,6 +183,10 @@
   "src": "<span>6</span>Wait, and the mirror butterfly",
   "tr": "<span>6</span>Warten, und der Spiegelschmetterling"
  },
+ "4a9d32ce91c9": {
+  "src": "1 chaos",
+  "tr": "1 Chaos"
+ },
  "4b5e84be0e45": {
   "src": "Check",
   "tr": "Probe"
@@ -203,6 +223,10 @@
   "src": "Press <em>Random chaos</em> five times and write down each time to the catch. Compare your five with the counts of 300 starts quoted above: half within 18 s, slowest 229 s.",
   "tr": "Drücken Sie fünfmal <em>Zufälliges Chaos</em> und notieren Sie jedes Mal die Zeit bis zum Einfangen. Vergleichen Sie Ihre fünf mit den oben genannten Zählungen aus 300 Starts: die Hälfte innerhalb von 18 s, der langsamste nach 229 s."
  },
+ "5339ebd43ed2": {
+  "src": "motor off, d(s)",
+  "tr": "Motor aus, d(s)"
+ },
  "5445b7d7feeb": {
   "src": "The brackets cancel term by term; what is left is the power of the motor, torque times the angular speed of the rod it drives.",
   "tr": "Die Klammern heben sich Glied für Glied auf; übrig bleibt die Leistung des Motors, Drehmoment mal Winkelgeschwindigkeit des Stabs, den er antreibt."
@@ -222,6 +246,10 @@
  "5c114d7dd1ca": {
   "src": "A motor at the top pin takes a double pendulum out of chaos, sets it on the butterfly orbit, and lets go: computed live, with the full theory and method.",
   "tr": "Ein Motor am oberen Gelenk holt ein Doppelpendel aus dem Chaos, setzt es auf die Schmetterlingsbahn und lässt los: live berechnet, mit der vollständigen Theorie und Methode."
+ },
+ "5d32c5eeb1a7": {
+  "src": "2 pump, steer",
+  "tr": "2 Pumpen, Lenken"
  },
  "5e37ede8a411": {
   "src": "not a fixed number: chaos amplifies the last digit of the arithmetic, so two browsers disagree, and so does a strike changed by \\(10^{-6}\\). Only counts over many starts can be compared",
@@ -307,6 +335,10 @@
   "src": "Integration step of the controller",
   "tr": "Integrationsschritt des Reglers"
  },
+ "7d3b1bcdf05f": {
+  "src": "law (9)",
+  "tr": "Gesetz (9)"
+ },
  "7d7bee1c31d3": {
   "src": "<span>11</span>Checks and measurements",
   "tr": "<span>11</span>Proben und Messungen"
@@ -334,6 +366,10 @@
  "8b4e08633be2": {
   "src": "<b>What \\(P\\) measures.</b> On the butterfly the lower rod spins fast, and the sum \\(P\\) swings slowly with the upper rod, between 1.23 and 15.77 kg·m²/s each lap. Averaged over a whirl of the lower rod, the term \\(U_2\\sin\\theta_2\\) nearly cancels and (8) reads \\(\\dot P \\approx \\tau - U_1\\sin\\theta_1\\): \\(P\\) is the momentum of the slow pendulum. Its largest value over a swing, \\(P_{\\text{reach}} = \\max|P|\\), measures how big the swing is; on the butterfly \\(P^*_{\\text{reach}} = 15.77\\ \\mathrm{kg\\,m^2/s}\\).",
   "tr": "<b>Was \\(P\\) misst.</b> Auf dem Schmetterling dreht sich der untere Stab schnell, und die Summe \\(P\\) schwingt langsam mit dem oberen Stab, in jeder Runde zwischen 1.23 und 15.77 kg·m²/s. Gemittelt über einen Wirbel des unteren Stabs hebt sich der Term \\(U_2\\sin\\theta_2\\) nahezu auf, und (8) lautet \\(\\dot P \\approx \\tau - U_1\\sin\\theta_1\\): \\(P\\) ist der Impuls des langsamen Pendels. Sein größter Wert über eine Schwingung, \\(P_{\\text{reach}} = \\max|P|\\), misst, wie weit die Schwingung ist; auf dem Schmetterling ist \\(P^*_{\\text{reach}} = 15.77\\ \\mathrm{kg\\,m^2/s}\\)."
+ },
+ "8e57a7fc3a1d": {
+  "src": "4 catch, hold",
+  "tr": "4 Einfangen, Halten"
  },
  "8e6b86dce8c4": {
   "src": "Problems",
@@ -367,9 +403,17 @@
   "src": "<span>13</span>Limits and the next model",
   "tr": "<span>13</span>Grenzen und das nächste Modell"
  },
+ "a1477088e1be": {
+  "src": "motor off",
+  "tr": "Motor aus"
+ },
  "a370e622890f": {
   "src": "Gains \\(K_k\\): browser (finite differences) against Python (variational equations)",
   "tr": "Verstärkungen \\(K_k\\): Browser (finite Differenzen) gegen Python (Variationsgleichungen)"
+ },
+ "a3dfd41879e2": {
+  "src": "E, P settled",
+  "tr": "E, P eingeschwungen"
  },
  "a4ce3a9be794": {
   "src": "← All simulations",
@@ -402,6 +446,10 @@
  "b14dee4197e4": {
   "src": "<b>Four rotating orbits are caught with the gains of section 7 instead</b>: the 5 lobes at 768 J and at 669 J, the unstable 7 lobes at 313 J and the 8 lobes at 506 J. On these the upper rod stops and turns back during the lap, the turn loop (18) has no steady whirl to work on, and the catch of section 7 takes over at \\(d < 0.6\\) once \\(E\\) and \\(\\bar P\\) are set.",
   "tr": "<b>Vier rotierende Bahnen werden stattdessen mit den Verstärkungen aus Abschnitt 7 eingefangen</b>: die mit 5 Schleifen bei 768 J und bei 669 J, die instabile mit 7 Schleifen bei 313 J und die mit 8 Schleifen bei 506 J. Auf diesen hält der obere Stab während der Runde an und kehrt um, die Drehschleife (18) hat kein gleichmäßiges Wirbeln, an dem sie arbeiten könnte, und das Einfangen aus Abschnitt 7 übernimmt bei \\(d < 0.6\\), sobald \\(E\\) und \\(\\bar P\\) eingestellt sind."
+ },
+ "b1befb1c66b4": {
+  "src": "The controller's phases: chaos, pump and steer, wait, catch and hold, let go; a miss returns to pump and steer through a drain into chaos",
+  "tr": "Die Phasen des Reglers: Chaos, Pumpen und Lenken, Warten, Einfangen und Halten, Loslassen; ein Fehlschlag führt über ein Entleeren ins Chaos zurück zu Pumpen und Lenken"
  },
  "b30015a28246": {
   "src": "<b>One motor, four directions.</b> The controllability Gramian over one lap,",
@@ -459,6 +507,10 @@
   "src": "The other thirteen patterns",
   "tr": "Die anderen dreizehn Muster"
  },
+ "c2a02a3d0039": {
+  "src": "your press",
+  "tr": "Ihr Druck auf die Taste"
+ },
  "c2a2da739503": {
   "src": "<span class=\"psec__n\">07</span>The catch: feedback designed on the orbit<span class=\"star\">★</span>",
   "tr": "<span class=\"psec__n\">07</span>Das Einfangen: eine auf der Bahn entworfene Rückkopplung<span class=\"star\">★</span>"
@@ -474,6 +526,10 @@
  "c41f6c82efc0": {
   "src": "Catching the butterfly, computed live: drag the pendulum into chaos, then ask the motor for the butterfly",
   "tr": "Den Schmetterling einfangen, live berechnet: Ziehen Sie das Pendel ins Chaos und bitten Sie dann den Motor um den Schmetterling"
+ },
+ "c7dbc75b3759": {
+  "src": "3 wait",
+  "tr": "3 Warten"
  },
  "ccf84337618c": {
   "src": "<b>Abstract.</b> The butterfly is a periodic orbit of the double pendulum: struck from rest with \\(p = (3.557, 12.211)\\ \\mathrm{kg\\,m^2/s}\\), it returns to its start after \\(T = 2.659\\ \\mathrm{s}\\) with the lower rod 24 turns further on. It is unstable, but barely: an error grows by a factor 1.0198 a lap. We show how a single motor at the top pin, acting as a torque \\(\\tau\\) on the upper rod, can bring the pendulum from anywhere into this orbit. Two exact identities carry the method: the motor changes the energy at the rate \\(\\tau\\,\\dot\\theta_1\\) and the total angular momentum at the rate \\(\\tau\\) minus gravity's torque. With them the motor pumps the energy to the butterfly's 390.8 J and sizes the slow swing; then it waits, motor off, for the free motion to pass close; then a feedback designed on the orbit itself, a periodic linear-quadratic regulator, catches and holds it; then it lets go. A miss drains the pendulum back into chaos for a fresh try. Measured on 300 random starts (three sets of 100): all caught and held, half of them within 18 s after the motor switches on, the slowest after 229 s.",
@@ -539,9 +595,17 @@
   "src": "<b>A miss</b> (steering not settled within 12 s, nothing near within 12 s of waiting, or a catch that slips past 1) makes the motor drain the pendulum back down to 60 J with the energy law (9) aimed at 60 J (at most 6 s), and start again. At 60 J the double pendulum is chaotic, and chaos scrambles the next approach: each try is a fresh draw from the many ways of having the right energy and swing. The search is a sequence of independent tries, each with a fair chance.",
   "tr": "<b>Ein Fehlschlag</b> (Lenken nicht innerhalb von 12 s eingeschwungen, nichts nahe innerhalb von 12 s Warten, oder ein Einfangen, das über 1 hinaus abrutscht) lässt den Motor das Pendel mit dem auf 60 J gerichteten Energiegesetz (9) wieder auf 60 J entleeren (höchstens 6 s) und neu beginnen. Bei 60 J ist das Doppelpendel chaotisch, und das Chaos würfelt die nächste Annäherung durcheinander: Jeder Versuch ist eine neue Ziehung aus den vielen Möglichkeiten, die richtige Energie und Schwingung zu haben. Die Suche ist eine Folge unabhängiger Versuche, jeder mit einer fairen Chance."
  },
+ "e14eeb72b551": {
+  "src": "12 s, nothing near",
+  "tr": "12 s, nichts in der Nähe"
+ },
  "e5d24150fbf7": {
   "src": "The pair near 1 belongs to every periodic orbit of a conservative system: a shift along the orbit stays a shift, and a change of energy changes the period (it would be a Jordan block at exactly 1; the 0.0017 is most likely a numerical splitting of that block, an Inference: a tolerance of \\(10^{-12}\\) would split it by only about \\(10^{-6}\\), so its size is not explained, and that is Open until a rerun at two tolerances; see chapter 12 of the Fig. 13 lecture note, Data note 12.6). The determinant 1 is Liouville's theorem: the flow keeps phase-space volume. The other pair, \\(\\mu\\) and \\(1/\\mu\\), says the butterfly is a saddle, unstable but only weakly: one direction grows by 1.98 % a lap, one shrinks by the same factor. An error of \\(10^{-6}\\) needs \\(\\ln(10^5)/\\ln 1.0198 \\approx 590\\) laps, 26 minutes, to reach 0.1. Measured on the full equations, on 40 pendulums the motor had caught and released (section 11): they stayed within 0.1 of the orbit for 403 s in the median (about 150 laps), the shortest for 41 s, the longest for more than 800 s. That is shorter than the 2 % a lap suggests, because the loop stretches a small error unevenly: within the first few laps it can grow twenty times before the slow growth takes over. One run followed for 1500 laps (66 minutes) kept its wings between 135.55° and 135.83°, never over the top: the exact drawing is lost within minutes, the butterfly shape is not.",
   "tr": "Das Paar nahe 1 gehört zu jeder periodischen Bahn eines konservativen Systems: Eine Verschiebung entlang der Bahn bleibt eine Verschiebung, und eine Änderung der Energie ändert die Periode (exakt wäre es ein Jordan-Block bei 1; die 0.0017 sind höchstwahrscheinlich eine numerische Aufspaltung dieses Blocks, eine Folgerung: Eine Toleranz von \\(10^{-12}\\) würde ihn nur um etwa \\(10^{-6}\\) aufspalten, seine Größe ist also nicht erklärt, und das ist Offen bis zu einer Wiederholung mit zwei Toleranzen; siehe Kapitel 12 des Skripts zu Abb. 13, Datennotiz 12.6). Die Determinante 1 ist der Satz von Liouville: Der Fluss erhält das Phasenraumvolumen. Das andere Paar, \\(\\mu\\) und \\(1/\\mu\\), besagt, dass der Schmetterling ein Sattel ist, instabil, aber nur schwach: Eine Richtung wächst um 1.98 % pro Runde, eine schrumpft um denselben Faktor. Ein Fehler von \\(10^{-6}\\) braucht \\(\\ln(10^5)/\\ln 1.0198 \\approx 590\\) Runden, 26 Minuten, um 0.1 zu erreichen. Gemessen an den vollen Gleichungen, an 40 Pendeln, die der Motor eingefangen und wieder losgelassen hatte (Abschnitt 11): Sie blieben im Median 403 s lang innerhalb von 0.1 um die Bahn (etwa 150 Runden), das kürzeste 41 s, das längste mehr als 800 s. Das ist kürzer, als die 2 % pro Runde vermuten lassen, weil die Schleife einen kleinen Fehler ungleichmäßig streckt: In den ersten paar Runden kann er auf das Zwanzigfache wachsen, bevor das langsame Wachstum übernimmt. Ein Lauf, der 1500 Runden (66 Minuten) lang verfolgt wurde, hielt seine Flügel zwischen 135.55° und 135.83°, nie über den Scheitel hinaus: Die exakte Zeichnung geht innerhalb von Minuten verloren, die Schmetterlingsform nicht."
+ },
+ "e9e75ead5541": {
+  "src": "chaos scrambles, try again",
+  "tr": "Chaos mischt neu, nächster Versuch"
  },
  "ea0c603fb0f2": {
   "src": "Every number above was computed, and the browser's code was compared with the reference code.",
@@ -594,6 +658,10 @@
  "f90bc4ceee49": {
   "src": "<span class=\"psec__n\">14</span>Further reading",
   "tr": "<span class=\"psec__n\">14</span>Weiterführende Literatur"
+ },
+ "fa05054999d7": {
+  "src": "slip: d &gt; 1",
+  "tr": "Entgleiten: d &gt; 1"
  },
  "facedfe2a394": {
   "src": "<span>2</span>The machine and its equations",

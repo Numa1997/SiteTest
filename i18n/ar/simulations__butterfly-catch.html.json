@@ -11,6 +11,10 @@
   "src": "How to repeat these counts",
   "tr": "كيف تُعاد هذه الأعداد"
  },
+ "04d48ccecdcf": {
+  "src": "miss: drain to 60 J",
+  "tr": "⁧إخفاق: تفريغ إلى 60 J⁩"
+ },
  "0a6e3a548108": {
   "src": "The statistics depend on the settings. With an earlier, stricter set (catch at 0.2, settled at 1 J and 1 kg·m²/s) only 29 of 40 starts were caught within 400 s; loosening the settle test let more tries reach the waiting phase, and the larger catch threshold used the basin that was there.",
   "tr": "تعتمد الإحصاءات على الإعدادات. فمع مجموعة سابقة أشدّ صرامة (الالتقاط عند 0.2، والاستقرار عند 1 J و1 kg·m²/s) لم يُلتقط إلا 29 من 40 بداية في غضون 400 s؛ وتخفيف اختبار الاستقرار ترك محاولات أكثر تبلغ مرحلة الانتظار، واستغلّت عتبةُ الالتقاط الأكبر الحوضَ الموجود فعلًا."
@@ -38,6 +42,10 @@
  "1897f2c58a0b": {
   "src": "<span>1</span>The picture",
   "tr": "<span>1</span>الصورة"
+ },
+ "19cd8f8a8c9c": {
+  "src": "5 let go",
+  "tr": "⁧5 الإفلات⁩"
  },
  "1abefcc682f7": {
   "src": "Numa Koudsie · 9 November 2026 · code: <code>tools/fig13/gift/pendulum.js</code> (in the browser), <code>tools/fig13/butterfly_control.py</code> and <code>butterfly_physics.py</code> (the reference)",
@@ -95,6 +103,10 @@
   "src": "<b>Following the loop, not a clock.</b> The reference \\(s^*(t_k)\\) used in \\(\\delta s_k = s - \\sigma s^*(t_k)\\) is re-chosen every step as the nearest point of the loop (11), searching 30 steps around the last one. A clock-locked reference would ask the motor to correct the timing too. The timing can only be changed by changing the energy and waiting while the period shifts, and (13) shows the energy to be the costliest direction; tried, it saturated the motor and lost the pendulum. The re-indexed reference lets the pendulum keep its own timing and corrects only the error across the loop.",
   "tr": "<b>تتبّع الحلقة لا الساعة.</b> المرجع \\(s^*(t_k)\\) المستعمل في \\(\\delta s_k = s - \\sigma s^*(t_k)\\) يُعاد اختياره في كلّ خطوة على أنه أقرب نقطة من الحلقة (11)، بالبحث في 30 خطوة حول الخطوة السابقة. ولو رُبط المرجع بساعة لطُلب من المحرّك أن يصحّح التوقيت أيضًا. ولا يمكن تغيير التوقيت إلا بتغيير الطاقة والانتظار ريثما يتغيّر الدور، و(13) تبيّن أنّ الطاقة هي الاتجاه الأغلى كلفة؛ وحين جُرّب ذلك أشبع المحرّكَ وأضاع النوّاس. أما المرجع المعاد اختياره فيترك النوّاس يحتفظ بتوقيته الخاصّ ولا يصحّح إلا الخطأ العرضي على الحلقة."
  },
+ "27e610b65baa": {
+  "src": "not settled in 12 s",
+  "tr": "⁧لم تستقرّ خلال 12 s⁩"
+ },
  "2b503dcaaa69": {
   "src": "The pins have no friction; the motor makes exactly the torque asked, at once, held over each 1.1 ms; the controller knows the state exactly. A real machine needs: friction, which at 9 whirls a second would drain the butterfly within seconds and make the motor work all the time, not only to catch; the motor's electrical dynamics (inductance, back-emf, \\(V = R_mI + \\Lambda\\dot I + k_t\\dot\\theta_1\\), as in Fig. 9) between the command and the torque; measurement, and an observer that estimates \\(p_1, p_2\\) from encoder angles; and limits on speed. The method has no proof of global success: the measured catch rate is a statistic over 100 starts, not a theorem. Natural next steps are a transverse (orbital) linearisation that removes the timing direction from the design itself (Shiriaev and co-workers), and model-predictive control that plans the approach over a lap instead of waiting for it.",
   "tr": "المِفصلان بلا احتكاك؛ والمحرّك يعطي العزم المطلوب تمامًا، فورًا، ثابتًا على كلّ 1.1 ms؛ والمتحكّم يعرف الحالة تمامًا. أما الآلة الحقيقية فتحتاج إلى: الاحتكاك، الذي سيستنزف الفراشة عند 9 دورات في الثانية في غضون ثوانٍ ويجعل المحرّك يعمل طوال الوقت، لا للالتقاط فقط؛ والديناميك الكهربائي للمحرّك (المحاثّة، والقوّة الدافعة الكهربائية العكسية، \\(V = R_mI + \\Lambda\\dot I + k_t\\dot\\theta_1\\)، كما في الشكل 9) بين الأمر والعزم؛ والقياس، ومراقبٍ يقدّر \\(p_1, p_2\\) من زوايا المرمِّز؛ وحدودٍ على السرعة. وليس للطريقة برهان على النجاح الشامل: فمعدّل الالتقاط المقيس إحصاءٌ على 100 بداية، لا مبرهنة. والخطوات التالية الطبيعية تقريبٌ خطّي عرضي (مداري) يُزيل اتجاه التوقيت من التصميم نفسه (شيرياييف وزملاؤه)، وتحكّمٌ تنبّئي بالنموذج يخطّط للاقتراب على مدى لفّة بدلًا من انتظاره."
@@ -126,6 +138,10 @@
  "364941a60129": {
   "src": "<span class=\"psec__n\">01</span>The picture",
   "tr": "<span class=\"psec__n\">01</span>الصورة"
+ },
+ "38df6dc5986a": {
+  "src": "held, d &lt; 0.005",
+  "tr": "⁧ممسوك، d &lt; 0.005⁩"
  },
  "3aaf163c194e": {
   "src": "a balance between the error and the effort. Dynamic programming backwards from the end gives the Riccati recursion for a cost matrix \\(\\Pi_k\\) and the gains,",
@@ -167,6 +183,10 @@
   "src": "<span>6</span>Wait, and the mirror butterfly",
   "tr": "<span>6</span>الانتظار، والفراشة المرآة"
  },
+ "4a9d32ce91c9": {
+  "src": "1 chaos",
+  "tr": "⁧1 الفوضى⁩"
+ },
  "4b5e84be0e45": {
   "src": "Check",
   "tr": "الفحص"
@@ -203,6 +223,10 @@
   "src": "Press <em>Random chaos</em> five times and write down each time to the catch. Compare your five with the counts of 300 starts quoted above: half within 18 s, slowest 229 s.",
   "tr": "اضغط <em>فوضى عشوائية</em> خمس مرّات ودوّن في كلّ مرّة الزمن حتى الالتقاط. قارن أزمنتك الخمسة بالأعداد المذكورة أعلاه لـ 300 بداية: النصف في غضون 18 s، والأبطأ 229 s."
  },
+ "5339ebd43ed2": {
+  "src": "motor off, d(s)",
+  "tr": "⁧المحرّك متوقّف، d(s)⁩"
+ },
  "5445b7d7feeb": {
   "src": "The brackets cancel term by term; what is left is the power of the motor, torque times the angular speed of the rod it drives.",
   "tr": "تتلاشى الأقواس حدًّا بحدّ؛ والباقي هو قدرة المحرّك: العزم مضروبًا في السرعة الزاوية للقضيب الذي يديره."
@@ -222,6 +246,10 @@
  "5c114d7dd1ca": {
   "src": "A motor at the top pin takes a double pendulum out of chaos, sets it on the butterfly orbit, and lets go: computed live, with the full theory and method.",
   "tr": "محرّك عند المِفصل العلوي يُخرج نوّاسًا مزدوجًا من الفوضى، ويضعه على مدار الفراشة، ثم يتركه: محسوبٌ حيًّا، مع النظرية والطريقة كاملتين."
+ },
+ "5d32c5eeb1a7": {
+  "src": "2 pump, steer",
+  "tr": "⁧2 الضخّ والتوجيه⁩"
  },
  "5e37ede8a411": {
   "src": "not a fixed number: chaos amplifies the last digit of the arithmetic, so two browsers disagree, and so does a strike changed by \\(10^{-6}\\). Only counts over many starts can be compared",
@@ -307,6 +335,10 @@
   "src": "Integration step of the controller",
   "tr": "خطوة التكامل في المتحكّم"
  },
+ "7d3b1bcdf05f": {
+  "src": "law (9)",
+  "tr": "⁧القانون (9)⁩"
+ },
  "7d7bee1c31d3": {
   "src": "<span>11</span>Checks and measurements",
   "tr": "<span>11</span>الفحوص والقياسات"
@@ -334,6 +366,10 @@
  "8b4e08633be2": {
   "src": "<b>What \\(P\\) measures.</b> On the butterfly the lower rod spins fast, and the sum \\(P\\) swings slowly with the upper rod, between 1.23 and 15.77 kg·m²/s each lap. Averaged over a whirl of the lower rod, the term \\(U_2\\sin\\theta_2\\) nearly cancels and (8) reads \\(\\dot P \\approx \\tau - U_1\\sin\\theta_1\\): \\(P\\) is the momentum of the slow pendulum. Its largest value over a swing, \\(P_{\\text{reach}} = \\max|P|\\), measures how big the swing is; on the butterfly \\(P^*_{\\text{reach}} = 15.77\\ \\mathrm{kg\\,m^2/s}\\).",
   "tr": "<b>ما يقيسه \\(P\\).</b> على الفراشة يدور القضيب السفلي سريعًا، ويتأرجح المجموع \\(P\\) ببطء مع القضيب العلوي، بين 1.23 و15.77 kg·m²/s في كلّ لفّة. وبأخذ المتوسّط على دورة واحدة للقضيب السفلي يكاد الحدّ \\(U_2\\sin\\theta_2\\) يتلاشى، فتصبح (8) \\(\\dot P \\approx \\tau - U_1\\sin\\theta_1\\): إنّ \\(P\\) هو زخم النوّاس البطيء. وأكبر قيمة له في تأرجح واحد، \\(P_{\\text{reach}} = \\max|P|\\)، تقيس سعة التأرجح؛ وعلى الفراشة \\(P^*_{\\text{reach}} = 15.77\\ \\mathrm{kg\\,m^2/s}\\)."
+ },
+ "8e57a7fc3a1d": {
+  "src": "4 catch, hold",
+  "tr": "⁧4 الالتقاط والإمساك⁩"
  },
  "8e6b86dce8c4": {
   "src": "Problems",
@@ -367,9 +403,17 @@
   "src": "<span>13</span>Limits and the next model",
   "tr": "<span>13</span>الحدود والنموذج التالي"
  },
+ "a1477088e1be": {
+  "src": "motor off",
+  "tr": "⁧المحرّك متوقّف⁩"
+ },
  "a370e622890f": {
   "src": "Gains \\(K_k\\): browser (finite differences) against Python (variational equations)",
   "tr": "معاملات الكسب \\(K_k\\): المتصفّح (فروق منتهية) مقابل Python (معادلات التغاير)"
+ },
+ "a3dfd41879e2": {
+  "src": "E, P settled",
+  "tr": "⁧E وP استقرّتا⁩"
  },
  "a4ce3a9be794": {
   "src": "← All simulations",
@@ -402,6 +446,10 @@
  "b14dee4197e4": {
   "src": "<b>Four rotating orbits are caught with the gains of section 7 instead</b>: the 5 lobes at 768 J and at 669 J, the unstable 7 lobes at 313 J and the 8 lobes at 506 J. On these the upper rod stops and turns back during the lap, the turn loop (18) has no steady whirl to work on, and the catch of section 7 takes over at \\(d < 0.6\\) once \\(E\\) and \\(\\bar P\\) are set.",
   "tr": "<b>أربعة مدارات دوّارة تُلتقط بدلًا من ذلك بمعاملات الكسب التي في القسم 7</b>: مدارا الفصوص الـ 5 عند 768 J وعند 669 J، ومدار الفصوص الـ 7 غير المستقرّ عند 313 J، ومدار الفصوص الـ 8 عند 506 J. على هذه يتوقّف القضيب العلوي ويرتدّ في أثناء اللفّة، فلا تجد حلقة الدوران (18) دورانًا منتظمًا تعمل عليه، ويتولّى التقاط القسم 7 الأمر عند \\(d < 0.6\\) بعد ضبط \\(E\\) و\\(\\bar P\\)."
+ },
+ "b1befb1c66b4": {
+  "src": "The controller's phases: chaos, pump and steer, wait, catch and hold, let go; a miss returns to pump and steer through a drain into chaos",
+  "tr": "مراحل المتحكّم: الفوضى، الضخّ والتوجيه، الانتظار، الالتقاط والإمساك، الإفلات؛ والإخفاق يعود إلى الضخّ والتوجيه عبر تفريغٍ إلى الفوضى"
  },
  "b30015a28246": {
   "src": "<b>One motor, four directions.</b> The controllability Gramian over one lap,",
@@ -459,6 +507,10 @@
   "src": "The other thirteen patterns",
   "tr": "الأنماط الثلاثة عشر الأخرى"
  },
+ "c2a02a3d0039": {
+  "src": "your press",
+  "tr": "⁧ضغطتك⁩"
+ },
  "c2a2da739503": {
   "src": "<span class=\"psec__n\">07</span>The catch: feedback designed on the orbit<span class=\"star\">★</span>",
   "tr": "<span class=\"psec__n\">07</span>الالتقاط: تغذية راجعة مصمَّمة على المدار<span class=\"star\">★</span>"
@@ -474,6 +526,10 @@
  "c41f6c82efc0": {
   "src": "Catching the butterfly, computed live: drag the pendulum into chaos, then ask the motor for the butterfly",
   "tr": "التقاط الفراشة، محسوبًا حيًّا: اسحب النوّاس إلى الفوضى، ثم اطلب من المحرّك الفراشة"
+ },
+ "c7dbc75b3759": {
+  "src": "3 wait",
+  "tr": "⁧3 الانتظار⁩"
  },
  "ccf84337618c": {
   "src": "<b>Abstract.</b> The butterfly is a periodic orbit of the double pendulum: struck from rest with \\(p = (3.557, 12.211)\\ \\mathrm{kg\\,m^2/s}\\), it returns to its start after \\(T = 2.659\\ \\mathrm{s}\\) with the lower rod 24 turns further on. It is unstable, but barely: an error grows by a factor 1.0198 a lap. We show how a single motor at the top pin, acting as a torque \\(\\tau\\) on the upper rod, can bring the pendulum from anywhere into this orbit. Two exact identities carry the method: the motor changes the energy at the rate \\(\\tau\\,\\dot\\theta_1\\) and the total angular momentum at the rate \\(\\tau\\) minus gravity's torque. With them the motor pumps the energy to the butterfly's 390.8 J and sizes the slow swing; then it waits, motor off, for the free motion to pass close; then a feedback designed on the orbit itself, a periodic linear-quadratic regulator, catches and holds it; then it lets go. A miss drains the pendulum back into chaos for a fresh try. Measured on 300 random starts (three sets of 100): all caught and held, half of them within 18 s after the motor switches on, the slowest after 229 s.",
@@ -539,9 +595,17 @@
   "src": "<b>A miss</b> (steering not settled within 12 s, nothing near within 12 s of waiting, or a catch that slips past 1) makes the motor drain the pendulum back down to 60 J with the energy law (9) aimed at 60 J (at most 6 s), and start again. At 60 J the double pendulum is chaotic, and chaos scrambles the next approach: each try is a fresh draw from the many ways of having the right energy and swing. The search is a sequence of independent tries, each with a fair chance.",
   "tr": "<b>الإخفاق</b> (توجيه لم يستقرّ في غضون 12 s، أو لا شيء قريبًا في غضون 12 s من الانتظار، أو التقاط ينزلق إلى ما وراء 1) يجعل المحرّك يصرف طاقة النوّاس نزولًا إلى 60 J بقانون الطاقة (9) موجَّهًا إلى 60 J (في 6 s على الأكثر)، ثم يبدأ من جديد. عند 60 J يكون النوّاس المزدوج فوضويًّا، والفوضى تخلط الاقتراب التالي: كلّ محاولة سحبةٌ جديدة من الطرق الكثيرة لامتلاك الطاقة والتأرجح الصحيحين. فالبحث سلسلة من محاولات مستقلّة، لكلّ منها فرصة معقولة."
  },
+ "e14eeb72b551": {
+  "src": "12 s, nothing near",
+  "tr": "⁧12 s، ولا شيء قريب⁩"
+ },
  "e5d24150fbf7": {
   "src": "The pair near 1 belongs to every periodic orbit of a conservative system: a shift along the orbit stays a shift, and a change of energy changes the period (it would be a Jordan block at exactly 1; the 0.0017 is most likely a numerical splitting of that block, an Inference: a tolerance of \\(10^{-12}\\) would split it by only about \\(10^{-6}\\), so its size is not explained, and that is Open until a rerun at two tolerances; see chapter 12 of the Fig. 13 lecture note, Data note 12.6). The determinant 1 is Liouville's theorem: the flow keeps phase-space volume. The other pair, \\(\\mu\\) and \\(1/\\mu\\), says the butterfly is a saddle, unstable but only weakly: one direction grows by 1.98 % a lap, one shrinks by the same factor. An error of \\(10^{-6}\\) needs \\(\\ln(10^5)/\\ln 1.0198 \\approx 590\\) laps, 26 minutes, to reach 0.1. Measured on the full equations, on 40 pendulums the motor had caught and released (section 11): they stayed within 0.1 of the orbit for 403 s in the median (about 150 laps), the shortest for 41 s, the longest for more than 800 s. That is shorter than the 2 % a lap suggests, because the loop stretches a small error unevenly: within the first few laps it can grow twenty times before the slow growth takes over. One run followed for 1500 laps (66 minutes) kept its wings between 135.55° and 135.83°, never over the top: the exact drawing is lost within minutes, the butterfly shape is not.",
   "tr": "الزوج القريب من 1 يلازم كلّ مدار دوري لنظام محافظ: الإزاحة على امتداد المدار تبقى إزاحة، وتغيير الطاقة يغيّر الدور (ولو كان الحساب دقيقًا لكان كتلة جوردان عند 1 تمامًا؛ والفرق 0.0017 هو على الأرجح انشطار عددي لتلك الكتلة، وهذا «استنتاج»: فتسامحٌ قدره \\(10^{-12}\\) لا يشطرها إلا بنحو \\(10^{-6}\\)، فحجمه غير مفسَّر، وتبقى المسألة «مفتوحة» إلى أن يُعاد الحساب بتسامحين؛ انظر الفصل 12 من مذكّرة محاضرة الشكل 13، ملاحظة البيانات 12.6). والمحدِّد 1 هو مبرهنة ليوفيل: يحفظ الجريان حجمَ فضاء الطور. أما الزوج الآخر، \\(\\mu\\) و\\(1/\\mu\\)، فيقول إنّ الفراشة نقطة سرجية، غير مستقرّة لكن بضعف: اتجاهٌ يكبر بنسبة 1.98 % في كلّ لفّة، واتجاهٌ يصغر بالعامل نفسه. خطأٌ قدره \\(10^{-6}\\) يحتاج إلى \\(\\ln(10^5)/\\ln 1.0198 \\approx 590\\) لفّة، أي 26 دقيقة، ليبلغ 0.1. وبالقياس على المعادلات الكاملة، على 40 نوّاسًا التقطها المحرّك ثم أطلقها (القسم 11): بقيت ضمن 0.1 من المدار مدّةً وسيطُها 403 s (نحو 150 لفّة)، وأقصرها 41 s، وأطولها أكثر من 800 s. وهذا أقصر ممّا توحي به نسبة 2 % في اللفّة، لأنّ الحلقة تمطّ الخطأ الصغير على نحو غير متساوٍ: في اللفّات القليلة الأولى قد يكبر عشرين ضعفًا قبل أن يتولّى النموّ البطيء الأمر. وقد حافظ تشغيلٌ تُوبع 1500 لفّة (66 دقيقة) على جناحيه بين 135.55° و135.83°، ولم يتجاوز القمّة قطّ: الرسم الدقيق يضيع في غضون دقائق، أمّا شكل الفراشة فلا يضيع."
+ },
+ "e9e75ead5541": {
+  "src": "chaos scrambles, try again",
+  "tr": "⁧الفوضى تخلط من جديد، حاول ثانيةً⁩"
  },
  "ea0c603fb0f2": {
   "src": "Every number above was computed, and the browser's code was compared with the reference code.",
@@ -594,6 +658,10 @@
  "f90bc4ceee49": {
   "src": "<span class=\"psec__n\">14</span>Further reading",
   "tr": "<span class=\"psec__n\">14</span>مراجع للاستزادة"
+ },
+ "fa05054999d7": {
+  "src": "slip: d &gt; 1",
+  "tr": "⁧انفلات: d &gt; 1⁩"
  },
  "facedfe2a394": {
   "src": "<span>2</span>The machine and its equations",

@@ -9,7 +9,7 @@ lang, served, f = sys.argv[1], sys.argv[2], sys.argv[3]
 spec = importlib.util.spec_from_file_location('tr', f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 src_file = dict((s, p) for p, s in B.PAGES)[served]
 src = open(os.path.join(B.ROOT, src_file), encoding='utf-8').read()
-pieces, attrs = B.cut(src)
+pieces, attrs = B.cut(src, served.split('simulations/', 1)[-1] in B.FIG13)
 eng = {B.key(x): B.norm(x) for x in [p[2] for p in pieces] + [a[3] for a in attrs]}
 path, T = B.table(lang, served)
 unknown = [k for k in m.TR if k not in eng]

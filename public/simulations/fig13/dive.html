@@ -51,7 +51,7 @@ canvas { position:absolute; left:0; top:0; }
   <div class="capt" id="capB"></div>
   <div id="read"></div>
 </div>
-<script>
+<script>window._t = window._t || function (s, v) { var r = (window.I18N || {})[s]; if (typeof r !== 'string') r = s; return v ? r.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : r; };
 'use strict';
 const Q = new URLSearchParams(location.search);
 const THEME = Q.get('theme') === 'light' ? 'light' : 'dark';
@@ -151,8 +151,8 @@ function drawCard(g, f, t) {
         g.fillStyle = TH.muted; g.font = '20px "IBM Plex Mono"'; g.textAlign = 'center';
         const o = scr(0, 0), l = scr(-HALF, -HALF), r = scr(HALF, HALF);
         g.strokeStyle = rgba(TH.cell, 0.35); g.beginPath(); g.moveTo(l[0], o[1]); g.lineTo(r[0], o[1]); g.moveTo(o[0], l[1]); g.lineTo(o[0], r[1]); g.stroke();
-        g.fillText('p₁ →  kick to the upper rod (kg·m²/s)', W / 2, H - 16);
-        g.save(); g.translate(22, H / 2); g.rotate(-Math.PI / 2); g.fillText('p₂ →  kick to the lower rod', 0, 0); g.restore();
+        g.fillText(_t('p₁ →  kick to the upper rod (kg·m²/s)'), W / 2, H - 16);
+        g.save(); g.translate(22, H / 2); g.rotate(-Math.PI / 2); g.fillText(_t('p₂ →  kick to the lower rod'), 0, 0); g.restore();
         g.globalAlpha = 1;
     }
     // the 81 pendulums, each in its cell; the others fade as we fly in
@@ -203,8 +203,8 @@ function drawInset(g, f, t, ta, A) {
     g.fillStyle = TH.bg; g.strokeStyle = TH.rule; g.lineWidth = 1.5; g.beginPath(); g.roundRect(x0, y0, s, s + 58, 12); g.fill(); g.stroke();
     g.globalAlpha = A * TH.mapA; g.drawImage(MAP, 280, 0, 720, 720, x0, y0 + 58, s, s); g.globalAlpha = A;
     g.strokeStyle = TH.rule; g.beginPath(); g.moveTo(x0, y0 + 58 + s / 2); g.lineTo(x0 + s, y0 + 58 + s / 2); g.moveTo(x0 + s / 2, y0 + 58); g.lineTo(x0 + s / 2, y0 + 58 + s); g.stroke();
-    g.fillStyle = TH.ink; g.font = '19px "IBM Plex Mono"'; g.textAlign = 'left'; g.fillText('momenta (p₁, p₂) now', x0 + 12, y0 + 26);
-    g.fillStyle = TH.muted; g.font = '15px "IBM Plex Mono"'; g.fillText('same motion, same exposure', x0 + 12, y0 + 48);
+    g.fillStyle = TH.ink; g.font = '19px "IBM Plex Mono"'; g.textAlign = 'left'; g.fillText(_t('momenta (p₁, p₂) now'), x0 + 12, y0 + 26);
+    g.fillStyle = TH.muted; g.font = '15px "IBM Plex Mono"'; g.fillText(_t('same motion, same exposure'), x0 + 12, y0 + 48);
     const P1 = D.p1, P2 = D.p2, M = P1.length - 1, R = D.p_rate, kNow = Math.round(((t % O.T) / O.T) * M);
     const pt = kk => [x0 + s / 2 + k * P1[kk], y0 + 58 + s / 2 - k * P2[kk]];
     g.save(); g.beginPath(); g.rect(x0, y0 + 58, s, s); g.clip();

@@ -283,6 +283,10 @@
   "src": "\\(X\\), \\(Y\\) in √J",
   "tr": "\\(X\\)، \\(Y\\) بوحدة √J"
  },
+ "06dbab59f44c": {
+  "src": "then struck",
+  "tr": "⁧ثم مضروب⁩"
+ },
  "06df9478a634": {
   "src": "So the elbow moves like a ball rolling in a valley whose floor is L²/2I(Δ). The floor is lowest when the pendulum is straight and highest when it is folded. The strike fixes the energy and the angular momentum, and these fix the ball's speed at every point of the valley. The ball has no choices to make, and two balls started a hair apart roll almost alike. This is why the table pendulum is never chaotic.",
   "tr": "إذن يتحرّك المرفق ككرةٍ تتدحرج في وادٍ أرضيّته L²/2I(Δ). تكون الأرضيّة في أدنى مستوى حين يكون النوّاس مستقيمًا وفي أعلاه حين يكون مطويًّا. تثبّت الضربة الطاقة والزخم الزاوي، وهذان يثبّتان سرعة الكرة في كلّ نقطةٍ من الوادي. لا خيار أمام الكرة، وكرتان تنطلقان على بعد شعرةٍ تتدحرجان على نحوٍ متطابق تقريبًا. ولهذا لا يكون نوّاس الطاولة فوضويًّا أبدًا."
@@ -590,6 +594,10 @@
  "0eb6d2cc67c6": {
   "src": "taking the smaller of this and the same distance to the mirror butterfly \\(-\\mathbf z_B\\) (below). The weights make \\(d_B\\) a pure number: \\(w_{1,2}\\) in rad⁻², \\(w_{3,4}\\) in (kg·m²/s)⁻². With \\(w_3 = 0.05\\), a momentum error of 1 kg·m²/s counts as much as an angle error of \\(\\sqrt{0.05} = 0.22\\) rad. That a momentum error of 1 kg·m²/s matters about as much as an angle error of 0.2 rad is a judgement, not a derivation: <b>the weight 0.05 is a choice</b> (Opinion of the designers, page sec. 31). The same vector <b>w</b> weights the cost of the catch <a href=\"#eq-14-8\">(14.8)</a> (Fact, Data note 14.2).",
   "tr": "مع أخذ الأصغر بين هذا والبعد نفسه إلى الفراشة المرآتية \\(-\\mathbf z_B\\) (أدناه). تجعل الأوزانُ \\(d_B\\) عددًا مجرّدًا: \\(w_{1,2}\\) بوحدة rad⁻²، و\\(w_{3,4}\\) بوحدة (kg·m²/s)⁻². ومع \\(w_3 = 0.05\\)، يُحتسَب خطأٌ في الزخم قدره 1 kg·m²/s بقدر خطأٍ في الزاوية قدره \\(\\sqrt{0.05} = 0.22\\) rad. أنّ خطأً في الزخم قدره 1 kg·m²/s يهمّ بقدر خطأٍ في الزاوية قدره 0.2 rad تقريبًا هو حكمٌ تقديري، لا اشتقاق: <b>الوزن 0.05 خيارٌ</b> (رأي المصمّمين، القسم 31 من الصفحة). والمتّجه نفسه <b>w</b> يزن كلفة الالتقاط <a href=\"#eq-14-8\">(14.8)</a> (حقيقة، ملاحظة البيانات 14.2)."
+ },
+ "0ed1d3d9f1ed": {
+  "src": "elbow angle Δ",
+  "tr": "⁧زاوية المرفق Δ⁩"
  },
  "0f2bdd319ea2": {
   "src": "D. Tong, <i>Classical Dynamics</i> (Cambridge lecture notes), <a href=\"https://www.damtp.cam.ac.uk/user/tong/dynamics.html\">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>: <a href=\"#s-2-1\">§2.1</a> (principle of least action), <a href=\"#s-2-4\">§2.4</a> (symmetries), <a href=\"#s-3-2\">§3.2</a> eq. (3.23) (rod's moment of inertia), §3.2.2 eq. (3.27) (angular momentum), <a href=\"#s-3-3\">§3.3</a> eq. (3.30) (the kinetic-energy split; Tong does not call it König's), <a href=\"#s-4-1\">§4.1</a> (Legendre transform, Hamilton's equations). Cold read, 12 December 2026: chapters 2, 3 and 4 opened again (damtp.cam.ac.uk copies of chapters 2 and 3, the davidtong.org copy of <a href=\"#ch-4\">chapter 4</a>) and every section and equation number above checked at its place.",
@@ -907,6 +915,10 @@
   "src": "<i>Its determinant is 1.</i> The Wronskian \\(\\xi_a\\xi_b' - \\xi_a'\\xi_b\\) has derivative \\(\\xi_a\\xi_b'' - \\xi_a''\\xi_b = \\xi_a(-\\kappa\\xi_b) - (-\\kappa\\xi_a)\\xi_b = 0\\). It is constant, 1 at \\(s = 0\\), so \\(\\det\\Phi_\\xi = 1\\). (No friction in <a href=\"#eq-17-12\">(17.12)</a>: no term in \\(\\xi'\\).)",
   "tr": "<i>محدِّدها 1.</i> للرونسكياني \\(\\xi_a\\xi_b' - \\xi_a'\\xi_b\\) المشتقّ \\(\\xi_a\\xi_b'' - \\xi_a''\\xi_b = \\xi_a(-\\kappa\\xi_b) - (-\\kappa\\xi_a)\\xi_b = 0\\). فهو ثابت، يساوي 1 عند \\(s = 0\\)، إذن \\(\\det\\Phi_\\xi = 1\\). (لا احتكاك في <a href=\"#eq-17-12\">(17.12)</a>: لا حدّ في \\(\\xi'\\).)"
  },
+ "15a1483658d1": {
+  "src": "65° from pure spin: 5.60, passes over the fold",
+  "tr": "⁧على بعد 65° من الدوران الخالص: 5.60، تعبر فوق الطيّ⁩"
+ },
  "15a8acfb0aa7": {
   "src": "<i>A limit.</i> With \\(g = 0\\) the alignment strobe of a rosette is the twist map of <a href=\"#s-12-7\">§12.7</a> exactly, and every point of the ring \\(\\delta/2\\pi = q/k\\) is a fixed point of \\(\\mathcal P^k\\): \\(D\\mathcal P^k\\) is a shear \\(\\bigl(\\begin{smallmatrix}1 &amp; *\\\\ 0 &amp; 1\\end{smallmatrix}\\bigr)\\) with trace 2. This is why traces near 2 are common among high-energy rosettes, where gravity is weak (Fact, page sec. 22).",
   "tr": "<i>حالة حدّية.</i> مع \\(g = 0\\) يكون وامض الاصطفاف لوردةٍ هو تطبيق الالتواء في <a href=\"#s-12-7\">§12.7</a> تمامًا، وكلّ نقطة من الحلقة \\(\\delta/2\\pi = q/k\\) نقطة ثابتة لـ\\(\\mathcal P^k\\): \\(D\\mathcal P^k\\) قصّ \\(\\bigl(\\begin{smallmatrix}1 &amp; *\\\\ 0 &amp; 1\\end{smallmatrix}\\bigr)\\) أثره 2. ولهذا تشيع الآثار القريبة من 2 بين الوردات العالية الطاقة، حيث الثقالة ضعيفة (حقيقة، القسم 22 من الصفحة)."
@@ -922,6 +934,10 @@
  "15c43cb79995": {
   "src": "the <b>monodromy</b> of the swing.",
   "tr": "وهي <b>مصفوفة المونودرومي</b> للأرجوحة."
+ },
+ "15e780246ff9": {
+  "src": "ω = (0.00, 3.00) rad/s",
+  "tr": "ω = (0.00, 3.00) rad/s"
  },
  "15eeeb145fa7": {
   "src": "600 J, energy bound of the disc map, X² + Y² ≤ E_max",
@@ -999,6 +1015,10 @@
   "src": "The map shows how thin this layer is. Among strikes above 196 J, 65.9 % of those within 1.1° of a line are chaotic, 13.6 % from there to 0.05 rad, 2.2 % from there to 0.10 rad, and none further out.",
   "tr": "تُظهر الخريطة مدى رقّة هذه الطبقة. فمن بين الضربات التي تزيد على 196 J، تكون فوضويةً 65.9 % من الضربات الواقعة ضمن 1.1° من خطّ، و13.6 % من هناك حتّى 0.05 rad، و2.2 % من هناك حتّى 0.10 rad، ولا شيء أبعد من ذلك."
  },
+ "17f08f6821c7": {
+  "src": "16.9 % at 3900 s",
+  "tr": "⁧16.9 % عند 3900 s⁩"
+ },
  "17f999c3d40a": {
   "src": "Wikipedia, \"Minkowski–Bouligand dimension\" (box counting, to say what the nearest-neighbour test is not), opened 12 December 2026.",
   "tr": "ويكيبيديا، «Minkowski–Bouligand dimension» (عدّ الصناديق، لبيان ما ليس عليه اختبار أقرب جار)، فُتحت في 12 كانون الأول 2026."
@@ -1018,6 +1038,10 @@
  "183b5105e41d": {
   "src": "median 21 s, slowest 122 s",
   "tr": "الوسيط 21 s، الأبطأ 122 s"
+ },
+ "1863835675e3": {
+  "src": "once",
+  "tr": "⁧مرّةً واحدة⁩"
  },
  "188068b4b13d": {
   "src": "the <b>closure gap</b>: how far the lower rod is from pointing straight down after its \\(N_2\\) turns, and how far the upper momentum is from its starting value. (At \\(t_k\\) the arms are lined up, so \\(\\theta_2 = 2\\pi N_2\\) also puts \\(\\theta_1\\) at the bottom; and by <a href=\"#s-12-2\">§12.2</a> a matching \\(p_1\\) and energy give back \\(p_2\\).) A closed orbit is a strike with \\(\\Theta(\\mathbf p) = 0\\): two equations for the two unknowns \\(p_1, p_2\\). In the language of the return map, \\(\\mathcal P^k\\) sends the start \\((0, p_1)\\) to \\((2\\pi N_2, p_1)\\).",
@@ -1050,6 +1074,10 @@
  "191badfd4477": {
   "src": "with \\(\\dot\\Delta(\\Delta) = \\sqrt{2\\,[E - L^2/2I(\\Delta)]/I_b(\\Delta)}\\) from <a href=\"#eq-9-7\">(9.7)</a>. The \\(2\\pi\\) does not matter mod \\(2\\pi\\). Under <a href=\"#eq-11-5\">(11.5)</a>, \\(L \\to cL\\), \\(E \\to c^2E\\), \\(\\dot\\Delta \\to c\\dot\\Delta\\), and the integrand is unchanged: <a href=\"#eq-11-6\">(11.6)</a> shows directly that \\(\\delta\\) depends on the direction only (Data note 1). It also shows what happens at a streak: there \\(E \\to L^2/2I_f\\), \\(\\dot\\Delta \\to 0\\) at \\(\\Delta = \\pi\\), and the first term grows without bound like the logarithm of <a href=\"#eq-9-15\">(9.15)</a>. Near the streaks the lobe turn changes fastest with the direction (Inference from <a href=\"#eq-11-6\">(11.6)</a> and <a href=\"#eq-9-15\">(9.15)</a>).",
   "tr": "حيث \\(\\dot\\Delta(\\Delta) = \\sqrt{2\\,[E - L^2/2I(\\Delta)]/I_b(\\Delta)}\\) من <a href=\"#eq-9-7\">(9.7)</a>. والحدّ \\(2\\pi\\) لا يهمّ بالمقياس \\(2\\pi\\). وتحت <a href=\"#eq-11-5\">(11.5)</a>، \\(L \\to cL\\)، \\(E \\to c^2E\\)، \\(\\dot\\Delta \\to c\\dot\\Delta\\)، ولا تتغيّر الدالّة المكامَلة: تُظهر <a href=\"#eq-11-6\">(11.6)</a> مباشرةً أنّ \\(\\delta\\) لا يتوقّف إلا على الاتجاه (ملاحظة البيانات 1). وتُظهر أيضًا ما يحدث عند خطّ لامع: هناك \\(E \\to L^2/2I_f\\)، \\(\\dot\\Delta \\to 0\\) عند \\(\\Delta = \\pi\\)، ويكبر الحدّ الأوّل بلا حدّ كلوغاريتم <a href=\"#eq-9-15\">(9.15)</a>. قرب الخطوط اللامعة يتغيّر تدوير الفصّ مع الاتجاه أسرع ما يكون (استنتاج من <a href=\"#eq-11-6\">(11.6)</a> و<a href=\"#eq-9-15\">(9.15)</a>)."
+ },
+ "191be3715bae": {
+  "src": "mg",
+  "tr": "mg"
  },
  "194ab22b98f6": {
   "src": "<b>The picture.</b> A skater in a spin who pulls her arms in turns faster, but nothing pushes her round: her angular momentum stays what it was. A double pendulum that whirls fast is nearly that skater. The height energy can change by 39.2 J at most; a turning rosette carries 281.6 to 989.6 J (Data note 14.1). Gravity is a ripple. Without gravity two things would stay exactly constant with the motor off: the energy \\(E\\), and by <a href=\"#eq-14-2\">(14.2)</a> the angular momentum \\(L\\).",
@@ -1219,6 +1247,14 @@
   "src": "kinetic energy (T₁, T₂ of each rod)",
   "tr": "الطاقة الحركية (T₁، T₂ لكلّ قضيب)"
  },
+ "1dc5d68e69a7": {
+  "src": "rates of θ₁, θ₂: (1, 1)",
+  "tr": "⁧معدّلا θ₁ وθ₂: (1, 1)⁩"
+ },
+ "1dd2a88371db": {
+  "src": "lower rod hung",
+  "tr": "⁧القضيب السفلي معلّق⁩"
+ },
  "1df2628269ad": {
   "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">16.9</span>Worked example",
   "tr": "<span class=\"pwork__k\">الاشتقاق</span><span class=\"psub__n\">16.9</span>مثالٌ محلول"
@@ -1262,6 +1298,10 @@
  "1fc2967bab28": {
   "src": "The width law ends at 19 200 J.",
   "tr": "قانون العرض ينتهي عند 19 200 J."
+ },
+ "1fe64db7a018": {
+  "src": "hanging still,",
+  "tr": "⁧متدلٍّ ساكن،⁩"
  },
  "1fe8b19c48be": {
   "src": "The ball goes over the top of the valley when its energy is more than the floor at the top. The top is the fold, \\(\\Delta = \\pi\\), where \\(I = I_f\\). The elbow <b>folds through</b> (Δ passes π) when",
@@ -1319,6 +1359,10 @@
   "src": "<b>The controls.</b> Two bars, one for the mass ratio \\(\\mu = m_2/m_1\\) and one for the length ratio \\(\\lambda = l_2/l_1\\) (chapter 10), each from 1/4 to 4, and a small square in which one finger moves both. <i>Play</i> walks one of four lines through the equal-rod pendulum: length only, mass only, both together, and \"short heavy → long light\" (\\(\\mu\\lambda = 1\\)).",
   "tr": "<b>أدوات التحكّم.</b> شريطان، أحدهما لنسبة الكتلتين \\(\\mu = m_2/m_1\\) والآخر لنسبة الطولين \\(\\lambda = l_2/l_1\\) (الفصل 10)، كلٌّ منهما من 1/4 إلى 4، ومربّع صغير يحرّك فيه إصبعٌ واحد الاثنين معًا. <i>تشغيل</i> يسير على أحد أربعة خطوط عبر النوّاس متساوي القضيبين: الطول وحده، والكتلة وحدها، والاثنان معًا، و«قصير ثقيل ← طويل خفيف» (\\(\\mu\\lambda = 1\\))."
  },
+ "21150cbc3b61": {
+  "src": "at the fold: 4 = I<tspan font-size=\"10\" dy=\"3\">s</tspan><tspan dy=\"-3\">/I</tspan><tspan font-size=\"10\" dy=\"3\">f</tspan>",
+  "tr": "⁧عند الطيّ: 4 = I<tspan font-size=\"10\" dy=\"3\">s</tspan><tspan dy=\"-3\">/I</tspan><tspan font-size=\"10\" dy=\"3\">f</tspan>⁩"
+ },
  "21388e43e0e6": {
   "src": "<i>At \\(\\chi = 65^\\circ\\).</i> The strike \\((2.055,\\ 4.118)\\) of the same 40 J has \\(E/X^2 = 1/\\cos^2 65^\\circ = 5.60\\), more than 4: its elbow passes over the fold every turn, and the tip draws lobes through the pin.",
   "tr": "<i>عند \\(\\chi = 65^\\circ\\).</i> الضربة \\((2.055,\\ 4.118)\\) ذات الـ 40 J نفسها لها \\(E/X^2 = 1/\\cos^2 65^\\circ = 5.60\\)، أكثر من 4: يعبر مرفقها الطيّ في كلّ دورة، ويرسم الطرف فصوصًا تمرّ عبر المِفصل."
@@ -1358,6 +1402,10 @@
  "228ce8524ffd": {
   "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">12.8</span>Checks",
   "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">12.8</span>التحقّقات"
+ },
+ "22bcfa72b0ef": {
+  "src": "The elbow's valley on the air-hockey table: the height L squared over 2 I of Delta, in units of the spin energy, against the bend Delta from minus 180 to 180 degrees. It is 1 when the pendulum is straight and 4 when it is folded. A strike 55 degrees from pure spin has 3.04 and turns back at plus or minus 142 degrees; a strike 65 degrees from pure spin has 5.60 and passes over the fold.",
+  "tr": "وادي المرفق على طاولة الهوكي الهوائي: الارتفاع L تربيع على 2 I من دلتا، بوحدات طاقة الدوران، مقابل الانثناء دلتا من سالب 180 إلى 180 درجة. قيمته 1 حين يكون النوّاس مستقيمًا و4 حين يكون مطويًّا. الضربة التي تبعد 55 درجة عن الدوران الخالص قيمتها 3.04 وترتدّ عند زائد أو ناقص 142 درجة؛ والضربة التي تبعد 65 درجة عن الدوران الخالص قيمتها 5.60 وتعبر فوق الطيّ."
  },
  "22cd8e7b21fd": {
   "src": "This is a statement about the striped zoom, not about the whole window. On the whole window the black hardly shrinks between the two watches: 61.19 % at 31.9 s, 58.90 % at 95.8 s (Fact: Data note 15.2). Most of the window's black is calm islands, which a longer watch does not erase.",
@@ -1607,6 +1655,10 @@
   "src": "When \\(d_B\\) falls below 0.6, the catch begins. If nothing comes within 0.6 in 12 s, it is a miss (<a href=\"#s-14-7\">§14.7</a>) (Fact, page sec. 31; Data note 14.2).",
   "tr": "حين ينخفض \\(d_B\\) تحت 0.6، يبدأ الالتقاط. وإن لم يقترب شيءٌ إلى ما دون 0.6 خلال 12 s، فهي إخفاقة (<a href=\"#s-14-7\">§14.7</a>) (حقيقة، القسم 31 من الصفحة؛ ملاحظة البيانات 14.2)."
  },
+ "27e610b65baa": {
+  "src": "not settled in 12 s",
+  "tr": "⁧لم تستقرّ خلال 12 s⁩"
+ },
  "27e7581e31bc": {
   "src": "The action is an area divided by \\(2\\pi\\). <b>Check on one mode of chapter 3.</b> With mode coordinate \\(\\varsigma\\), inertia \\(\\iota\\) and momentum \\(p_\\varsigma = \\iota\\dot\\varsigma\\), the ellipse \\(p_\\varsigma^2/(2\\iota) + \\tfrac12\\iota\\omega^2\\varsigma^2 = E\\) has semi-axes \\(\\sqrt{2\\iota E}\\) and \\(\\sqrt{2E/(\\iota\\omega^2)}\\), so area \\(\\pi\\cdot2E/\\omega\\) and \\(J = E/\\omega\\). Then \\(E = \\omega J\\) and \\(\\Omega = \\partial E/\\partial J = \\omega\\), the spring's rate, as it must be.",
   "tr": "الفعل مساحةٌ مقسومة على \\(2\\pi\\). <b>تحقّق على نمط واحد من الفصل 3.</b> مع إحداثيّ النمط \\(\\varsigma\\)، والعطالة \\(\\iota\\) والزخم \\(p_\\varsigma = \\iota\\dot\\varsigma\\)، يكون للقطع الناقص \\(p_\\varsigma^2/(2\\iota) + \\tfrac12\\iota\\omega^2\\varsigma^2 = E\\) نصفا محورين \\(\\sqrt{2\\iota E}\\) و\\(\\sqrt{2E/(\\iota\\omega^2)}\\)، فمساحته \\(\\pi\\cdot2E/\\omega\\) و\\(J = E/\\omega\\). عندئذٍ \\(E = \\omega J\\) و\\(\\Omega = \\partial E/\\partial J = \\omega\\)، أي معدّل النابض، كما ينبغي."
@@ -1679,6 +1731,10 @@
   "src": "<b>F</b>_pin",
   "tr": "<b>F</b>_pin"
  },
+ "2a034519d8af": {
+  "src": "Width of the chaotic trunks against strike energy",
+  "tr": "عرض الجذوع الفوضوية مقابل طاقة الضربة"
+ },
  "2a547074badc": {
   "src": "<b>The faint butterfly</b> is the target \\(\\mathbf z_B(t)\\); it fades once the pendulum is held.",
   "tr": "<b>الفراشة الباهتة</b> هي الهدف \\(\\mathbf z_B(t)\\)؛ وتخبو حين يُمسَك النوّاس."
@@ -1726,6 +1782,10 @@
  "2b2ba1f91600": {
   "src": "<i>The check.</i> Let \\(\\boldsymbol\\theta(t), \\mathbf p(t)\\) be a motion and set \\(\\tilde{\\boldsymbol\\theta}(t) = -\\boldsymbol\\theta(-t)\\), \\(\\tilde{\\mathbf p}(t) = \\mathbf p(-t)\\). Then \\(d\\tilde\\theta_i/dt = +\\dot\\theta_i(-t)\\) and \\(d\\tilde p_i/dt = -\\dot p_i(-t)\\). In <a href=\"#eq-1-15\">(1.15)</a> the right sides of \\(\\dot\\theta_i\\) depend on \\(\\mathbf p\\) and on \\(\\cos\\Delta\\) only, which do not change when \\(\\boldsymbol\\theta \\to -\\boldsymbol\\theta\\); the right sides of \\(\\dot p_i\\) contain \\(\\sin\\Delta\\) or \\(\\sin\\theta_i\\) once, times things that do not change, so they change sign. Both are what the new motion needs. Reversing symmetries of this kind, and the special role of the states they leave in place, are surveyed by Lamb and Roberts [1998, abstract].",
   "tr": "<i>الفحص.</i> لتكن \\(\\boldsymbol\\theta(t), \\mathbf p(t)\\) حركةً، وضَع \\(\\tilde{\\boldsymbol\\theta}(t) = -\\boldsymbol\\theta(-t)\\)، \\(\\tilde{\\mathbf p}(t) = \\mathbf p(-t)\\). عندئذٍ \\(d\\tilde\\theta_i/dt = +\\dot\\theta_i(-t)\\) و\\(d\\tilde p_i/dt = -\\dot p_i(-t)\\). في <a href=\"#eq-1-15\">(1.15)</a> تعتمد الأطراف اليمنى لـ \\(\\dot\\theta_i\\) على \\(\\mathbf p\\) وعلى \\(\\cos\\Delta\\) فقط، ولا يتغيّر هذان حين \\(\\boldsymbol\\theta \\to -\\boldsymbol\\theta\\)؛ والأطراف اليمنى لـ \\(\\dot p_i\\) تحوي \\(\\sin\\Delta\\) أو \\(\\sin\\theta_i\\) مرّةً واحدة، مضروبًا في أشياء لا تتغيّر، فتتغيّر إشارتها. وكلا الأمرين هو ما تحتاج إليه الحركة الجديدة. وقد استعرض لامب وروبرتس تناظرات الانعكاس من هذا النوع، والدور الخاصّ للحالات التي تتركها في مكانها [Lamb and Roberts 1998، الملخّص]."
+ },
+ "2b320eee7414": {
+  "src": "stretch: × √(6/7), × √(3/2)",
+  "tr": "⁧مطّ: × √(6/7)، × √(3/2)⁩"
  },
  "2b438373baec": {
   "src": "<b>Source.</b> This is the final-state sensitivity of Grebogi, McDonald, Ott and Yorke (Phys. Lett. A 99, 415, 1983; not read here, known through the next source). Daza and co-workers state it in exactly this form: the uncertainty exponent is the dimension of the space minus the box dimension of the border, their eq. (1), \\(\\alpha = D - d\\) in their letters; and with the boxes of side \\(\\varepsilon\\) on the border counted as \\(N_k = n_k\\varepsilon^{-D_k}\\) against all \\(N = \\tilde n\\varepsilon^{-D}\\), the share of boxes on the border is \\(N_k/N \\propto \\varepsilon^{\\alpha_k}\\), their eq. (9) [Daza, Wagemakers, Georgeot, Guéry-Odelin, Sanjuán, \"Basin entropy\", arXiv:1605.02342, §1 eq. (1) and §2 eqs. (5), (6), (9)]. Their letters \\(D\\), \\(d\\), \\(\\alpha\\), \\(\\varepsilon\\) are, in this text, 2, \\(D\\), \\(\\gamma\\) and \\(\\upsilon\\). Their systems have basins of attraction or escape basins; here the two \"basins\" are <i>parted by \\(t_w\\)</i> and <i>not parted by \\(t_w\\)</i>. Daza and co-workers apply the same counting to the escape basins of a Hamiltonian system (Hénon and Heiles, their §3), so friction is not needed for it (Fact, same source).",
@@ -1914,6 +1974,10 @@
  "2fb6cf0f510f": {
   "src": "direction of the lobes of a turning rosette (the angle it has turned)",
   "tr": "اتجاه فصوص وردةٍ دوّارة (الزاوية التي دارتها)"
+ },
+ "2fc5390f1ff0": {
+  "src": "no tie: K = p₁²/2A + p₂²/2B",
+  "tr": "⁧بلا اقتران: K = p₁²/2A + p₂²/2B⁩"
  },
  "2fe9f970a5d0": {
   "src": "Nothing in this chapter is derived; the symbol table is copied from <code>notes/fig13/readability/notation.md</code> §2 (with the chapter-local rows U, Θ, <b>F</b>_pin, Γ_Ė, Γ_L̇, E_R and the apparatus rows of that file), the word table from <code>notes/fig13/readability/notation.md</code> §7, which holds the full word list. \\(|p_1| \\le 35.56 = 20 \\times 16/9\\): <a href=\"#ch-2\">chapter 2</a>, Data note 2.",
@@ -2290,6 +2354,10 @@
  "3863a61ca132": {
   "src": "<b>Why it holds, in one sentence.</b> The pins do no work and gravity has a potential, so the whole motion is fixed by the one energy function <a href=\"#eq-1-8\">(1.8)</a>, and <a href=\"#eq-1-15\">(1.15)</a> is nothing but \"momentum changes at the rate of the torque\" for each angle, the torque including the push each rod gets from the other through the moving elbow.",
   "tr": "<b>لماذا تصحّ، في جملةٍ واحدة.</b> المفاصل لا تبذل شغلًا وللثقالة كمون، فالحركة كلّها تتحدّد بدالّة الطاقة الواحدة <a href=\"#eq-1-8\">(1.8)</a>، و<a href=\"#eq-1-15\">(1.15)</a> ليست سوى «يتغيّر الزخم بمعدّل العزم» لكلّ زاوية، والعزم يشمل الدفعة التي يتلقّاها كلّ قضيبٍ من الآخر عبر المرفق المتحرّك."
+ },
+ "38751a2f0b2a": {
+  "src": "time on the watch, seconds (logarithmic)",
+  "tr": "⁧زمن المراقبة، بالثواني (لوغاريتمي)⁩"
  },
  "387a55469b9e": {
   "src": "<b>Gravity back on.</b> Far from the separatrix the shake only bends the rhythms of the motion a little: a swinging elbow keeps swinging, a folding one keeps folding. On the separatrix the elbow arrives at the fold almost stopped and lingers there; a small push from gravity then decides, passage by passage, whether it goes over or falls back, and two strikes a hair apart are decided differently. That is chaos, confined to a thin layer around each of the four directions. The argument is the standard picture of chaos near a separatrix (<a href=\"#ch-9\">chapter 9</a> gives it with its sources); here it is the prediction to test.",
@@ -2723,6 +2791,10 @@
   "src": "<b>Why a loop.</b> Each flash records two numbers, but a motion at fixed energy has three free numbers. If, besides the energy, some other quantity were exactly kept, the motion would be confined to a two-dimensional surface in the floor, and a bounded surface on which a flow runs for ever without stopping points is a torus, a doughnut (<a href=\"#ch-4\">chapter 4</a> <a href=\"#eq-4-10\">(4.10)</a>). The strobe's plane cuts the doughnut in a closed curve, and the dots fall on that curve.",
   "tr": "<b>لماذا حلقة.</b> تسجّل كلّ ومضةٍ عددين، لكنّ للحركة عند طاقةٍ ثابتة ثلاثة أعدادٍ حرّة. لو حُفظ، إلى جانب الطاقة، مقدارٌ آخر حفظًا تامًّا، لانحصرت الحركة في سطحٍ ثنائيّ الأبعاد داخل الطابق، والسطح المحدود الذي يجري عليه تدفّقٌ إلى الأبد دون نقاط توقّف هو طارة، أي كعكة (<a href=\"#ch-4\">الفصل 4</a> <a href=\"#eq-4-10\">(4.10)</a>). يقطع مستوي الوامض الكعكةَ في منحنٍ مغلق، وتسقط النقاط على ذلك المنحني."
  },
+ "4119b23fc7b4": {
+  "src": "rates of θ₁, θ₂: (−5, 11)/16",
+  "tr": "⁧معدّلا θ₁ وθ₂: (−5, 11)/16⁩"
+ },
  "412e596580c4": {
   "src": "E. Ott, C. Grebogi, J. A. Yorke, \"Controlling chaos\", <i>Phys. Rev. Lett.</i> 64 (1990) 1196; open overview: Wikipedia \"Control of chaos\"",
   "tr": "E. Ott، C. Grebogi، J. A. Yorke، «Controlling chaos»، <i>Phys. Rev. Lett.</i> 64 (1990) 1196؛ عرضٌ مفتوح: ويكيبيديا «Control of chaos»"
@@ -2834,6 +2906,10 @@
  "438a834037c0": {
   "src": "Along the line \\(p_1 = 3.556\\) the pendulum was struck 161 times, \\(p_2\\) from 4.0 to 20.0 kg·m²/s in steps of 0.1. Of these 161 strikes, 89 swing like this, all of them between \\(p_2 = 7.0\\) and \\(17.9\\) (Fact, page sec. 23; the range of the scan, Data note 13.2). The wings open between about \\(\\pm123°\\) and \\(\\pm165°\\), widest for the hardest strikes, and one swing takes 10 to 45 lobes (Fact, page sec. 23). When one swing takes a whole number of lobes, the drawing closes: the motion is a closed orbit, and the closure gap <a href=\"#eq-12-4\">(12.4)</a> finds it. The butterfly of <a href=\"#eq-13-1\">(13.1)</a> is the one with 24 lobes.",
   "tr": "على امتداد الخطّ \\(p_1 = 3.556\\) ضُرب النوّاس 161 مرّة، \\(p_2\\) من 4.0 إلى 20.0 kg·m²/s بخطوات قدرها 0.1. من هذه الضربات الـ 161، تتأرجح 89 على هذا النحو، وكلّها بين \\(p_2 = 7.0\\) و\\(17.9\\) (حقيقة، القسم 23 من الصفحة؛ ومدى المسح، ملاحظة البيانات 13.2). ينفتح الجناحان بين نحو \\(\\pm123°\\) و\\(\\pm165°\\)، وأوسع ما يكونان للضربات الأقوى، ويستغرق التأرجح الواحد من 10 إلى 45 فصًّا (حقيقة، القسم 23 من الصفحة). وحين يستغرق التأرجح الواحد عددًا صحيحًا من الفصوص، ينغلق الرسم: تكون الحركة مدارًا مغلقًا، وتجده فجوة الانغلاق <a href=\"#eq-12-4\">(12.4)</a>. وفراشة <a href=\"#eq-13-1\">(13.1)</a> هي ذات الـ 24 فصًّا."
+ },
+ "438b266ca6ec": {
+  "src": "Share of kicks parted within 31.9 s against s along curve B",
+  "tr": "نسبة الركلات المفترقة خلال 31.9 s مقابل s على طول المنحني B"
  },
  "43a6dc948762": {
   "src": "<i>No tie.</i> \\(C = 0\\): \\(u = -B/(A + B)\\), \\(I_b = AB/(A + B)\\), the reduced inertia of two independent turners; \\(\\cos\\eta = 0\\).",
@@ -3075,6 +3151,10 @@
   "src": "with \\(C = 0\\) the shear is the identity and <a href=\"#eq-7-8\">(7.8)</a> is the upright \\(p_1^2/2A + p_2^2/2B\\).",
   "tr": "مع \\(C = 0\\) يكون القصّ هو التطبيق المطابق، وتكون <a href=\"#eq-7-8\">(7.8)</a> هي الصيغة القائمة \\(p_1^2/2A + p_2^2/2B\\)."
  },
+ "48cc874a75d4": {
+  "src": "Share of the 823,471 starting points parted, against the time on the watch, 0.1 s to 3900 s",
+  "tr": "نسبة ما افترق من نقاط البداية الـ823 471، مقابل زمن المراقبة، من 0.1 s إلى 3900 s"
+ },
  "492f91c753aa": {
   "src": "The streak angle 60° and the trunks at 60°, 120°, 240°, 300° come from \\(I_f/I_s = 1/4\\) <a href=\"#eq-9-12\">(9.12)</a>, true for equal rods only. Other rods move them (<a href=\"#ch-10\">chapter 10</a>).",
   "tr": "زاوية الخطّ اللامع 60° والجذوع عند 60° و120° و240° و300° تأتي من \\(I_f/I_s = 1/4\\) <a href=\"#eq-9-12\">(9.12)</a>، وهذا صحيح للقضيبين المتساويين فقط. والقضبان الأخرى تزيحها (<a href=\"#ch-10\">الفصل 10</a>)."
@@ -3114,6 +3194,10 @@
  "4a420a2cb87d": {
   "src": "Fig. 13, the sheet (432)",
   "tr": "الشكل 13، الورقة (432)"
+ },
+ "4a50153d1d16": {
+  "src": "vertical axle = the pin",
+  "tr": "⁧محور شاقولي = المِفصل⁩"
  },
  "4a9d32ce91c9": {
   "src": "1 chaos",
@@ -3158,6 +3242,10 @@
  "4b283d7bf52d": {
   "src": "T/2400 = 1.108 ms",
   "tr": "T/2400 = 1.108 ms"
+ },
+ "4b3b77aa1358": {
+  "src": "lying flat, it cannot",
+  "tr": "⁧وهو مستلقٍ لا تستطيع⁩"
  },
  "4ba3545785ef": {
   "src": "Play film 5 here",
@@ -3458,6 +3546,10 @@
  "533156ec51ae": {
   "src": "<b>Why it matters.</b> Any small motion is a sum of the two modes, \\(\\boldsymbol\\theta(t) = \\varsigma_1(t)\\,\\boldsymbol\\Upsilon_1 + \\varsigma_2(t)\\,\\boldsymbol\\Upsilon_2\\). Put this into the energy; by <a href=\"#eq-3-7\">(3.7)</a> every cross term \\(\\varsigma_1\\varsigma_2\\) drops out:",
   "tr": "<b>لماذا يهمّ ذلك.</b> كلّ حركة صغيرة هي مجموع النمطين، \\(\\boldsymbol\\theta(t) = \\varsigma_1(t)\\,\\boldsymbol\\Upsilon_1 + \\varsigma_2(t)\\,\\boldsymbol\\Upsilon_2\\). عوّض هذا في الطاقة؛ فبحسب <a href=\"#eq-3-7\">(3.7)</a> يسقط كلّ حدّ مختلط \\(\\varsigma_1\\varsigma_2\\):"
+ },
+ "5331f1c81eac": {
+  "src": "55° from pure spin: 3.04, turns back at Δ = ±142°",
+  "tr": "⁧على بعد 55° من الدوران الخالص: 3.04، ترتدّ عند Δ = ±142°⁩"
  },
  "539120a149b5": {
   "src": "Something is kept on the table that is not kept on the hook. <a href=\"#ch-1\">Chapter 1</a> (<a href=\"#s-1-10\">§1.10</a>, \"Only gravity turns the whole pendulum\") added the last two equations of <a href=\"#eq-1-15\">(1.15)</a>: the terms in \\(C\\) cancel, and \\(\\dot L = \\dot p_1 + \\dot p_2 = -U_1\\sin\\theta_1 - U_2\\sin\\theta_2\\), the torque of the two weights about the pin. With \\(g = 0\\) this torque is zero:",
@@ -3859,6 +3951,10 @@
   "src": "Three energies show how far the two pushes are from being independent. A unit push on the upper rod alone costs 6/7 J. A unit twist of the lower rod alone costs 24/7 J. Both together cost 12/7 J, not the 30/7 J of the two taken separately, because each push drives the other rod backwards. Draw each push as an arrow whose length squared is its energy, and the law of cosines puts the two arrows at 138.6°. The paper draws them at 90°. That mismatch between the paper and the pendulum is the lean.",
   "tr": "ثلاث طاقات تبيّن كم يبعد الدفعان عن أن يكونا مستقلّين. الدفع بمقدار الوحدة على القضيب العلوي وحده يكلّف 6/7 J. وإدارة القضيب السفلي بمقدار الوحدة وحده تكلّف 24/7 J. والاثنان معًا يكلّفان 12/7 J، لا الـ 30/7 J التي يكلّفانها منفصلين، لأنّ كلّ دفع يسوق القضيب الآخر إلى الخلف. ارسم كلّ دفع سهمًا مربّع طوله طاقته، فيضع قانون جيوب التمام بين السهمين زاوية 138.6°. والورقة ترسمهما على 90°. وهذا التنافر بين الورقة والنوّاس هو الميل."
  },
+ "5c7e7bb52dbe": {
+  "src": "folded: 4",
+  "tr": "⁧مطويّ: 4⁩"
+ },
  "5c845f4794e6": {
   "src": "spin direction (1, 1) and bend direction (u, 1 + u) in the θ plane",
   "tr": "اتجاه الدوران (1, 1) واتجاه الانثناء (u, 1 + u) في المستوي θ"
@@ -3882,6 +3978,10 @@
  "5d12bd53552c": {
   "src": "Play",
   "tr": "تشغيل"
+ },
+ "5d32c5eeb1a7": {
+  "src": "2 pump, steer",
+  "tr": "⁧2 الضخّ والتوجيه⁩"
  },
  "5d87104f1035": {
   "src": "\\(|\\operatorname{tr} D\\mathcal P^k| &lt; 2\\). The square root is imaginary; \\(\\Lambda_\\pm = \\tfrac12\\operatorname{tr} D\\mathcal P^k \\pm i\\sqrt{1 - \\tfrac14(\\operatorname{tr} D\\mathcal P^k)^2}\\), both of modulus exactly 1. A nudge is turned, not stretched: nearby strikes circle the closed orbit on the strobe, like the marble in the bowl. <b>Stable</b> (elliptic).",
@@ -3907,9 +4007,17 @@
   "src": "no rod over the top (pupil)",
   "tr": "لا يعبر أيّ قضيبٍ فوق القمّة (البؤبؤ)"
  },
+ "5e89a6624f43": {
+  "src": "elbow-motor kick of angular impulse ℓ̂: p = (−ℓ̂, ℓ̂): pure fold",
+  "tr": "⁧ركلة محرّك المرفق بدفعٍ زاوي ℓ̂: p = (−ℓ̂, ℓ̂): طيٌّ خالص⁩"
+ },
  "5e9eebd0a57d": {
   "src": "<b>15.2 The short watch.</b> Run A1 (31.9 s, step 1/2400 s) and its derived set ft1 (box dimension 1.68–1.71 of the zooms); run v3 (Kaggle <code>fig-13-fractal-time</code> v3, 3 December 2026, <code>F_E5_zoom4long</code>): A1's zoom 4, centre (5.404650052, 2.027496781) kg m²/s, width 1/64, 3840 × 2160, step 1/1200 s, watch 300 t₀ = 95.83 s. Not parted at 95.83 s: 0.010 % (A1 at 31.94 s: 14.8 %); of A1's not-parted pixels, 99.77 % have all four new strikes parted within 95.83 s. Whole window, run v4: not parted 58.90 % at 95.83 s against A1's 61.19 % at 31.94 s. Sources: <code>notes/fig13/RUNS.md</code> rows ft1 and v3; <code>notes/fig13/fractal-time/deep/state.md</code>, sections \"Run v3\" and \"Run v4\" (lines 59–75).",
   "tr": "<b>15.2 المراقبة القصيرة.</b> التشغيل A1 (31.9 s، بخطوة 1/2400 s) ومجموعته المشتقّة ft1 (بُعد عدّ الصناديق 1.68–1.71 في التكبيرات)؛ والتشغيل v3 (Kaggle <code>fig-13-fractal-time</code> v3، 3 ديسمبر 2026، <code>F_E5_zoom4long</code>): التكبير 4 من A1، المركز (5.404650052, 2.027496781) kg m²/s، العرض 1/64، 3840 × 2160، الخطوة 1/1200 s، المراقبة 300 t₀ = 95.83 s. غير المفترق عند 95.83 s: 0.010 % (وفي A1 عند 31.94 s: 14.8 %)؛ ومن بكسلات A1 غير المفترقة، 99.77 % افترقت ضرباتها الجديدة الأربع كلّها خلال 95.83 s. النافذة كلّها، التشغيل v4: غير المفترق 58.90 % عند 95.83 s مقابل 61.19 % في A1 عند 31.94 s. المصادر: <code>notes/fig13/RUNS.md</code> الصفّان ft1 وv3؛ <code>notes/fig13/fractal-time/deep/state.md</code>، القسمان «Run v3» و«Run v4» (الأسطر 59–75)."
+ },
+ "5eb8fa4a0bc3": {
+  "src": "strike 65° from spin: E = 5.60 X²",
+  "tr": "⁧ضربة على بعد 65° من الدوران: E = 5.60 X²⁩"
  },
  "5ee2a3730cb9": {
   "src": "Along one fold-through, \\(\\Delta\\) runs once from one alignment to the next, from 0 to \\(2\\pi\\) (take it increasing; a decreasing one is the mirror image). <b>Change the variable from time to bend:</b> \\(dt = d\\Delta/\\dot\\Delta\\), and \\(\\dot\\Delta\\) never vanishes on a fold-through. <b>Use <a href=\"#eq-9-6\">(9.6)</a></b> for the upper rod's speed, \\(\\dot\\theta_1 = [L - (B + C\\cos\\Delta)\\dot\\Delta]/I(\\Delta)\\), and add \\(\\dot\\Delta\\) for the lower rod's:",
@@ -3987,6 +4095,10 @@
   "src": "radius and angular rate of the drawing wheel",
   "tr": "نصف قطر عجلة الرسم ومعدّلها الزاوي"
  },
+ "612e147b5814": {
+  "src": "1/E, the first-order theory",
+  "tr": "⁧1/E، نظرية الرتبة الأولى⁩"
+ },
  "614171a72b49": {
   "src": "G. J. Sussman, J. Wisdom, <i>Structure and Interpretation of Classical Mechanics</i> (SICM)",
   "tr": "G. J. Sussman، J. Wisdom، <i>Structure and Interpretation of Classical Mechanics</i> (SICM)"
@@ -4038,6 +4150,10 @@
  "63283ed8b367": {
   "src": "The window map of <a href=\"#ch-15\">chapter 15</a> (watched 958 s) and the earlier film of the eye to 2000 s were computed with the old step and no projection (Fact, note 20.3).",
   "tr": "خريطة النافذة في <a href=\"#ch-15\">الفصل 15</a> (مراقبة 958 s) والفيلم الأقدم للعين حتى 2000 s حُسبا بالخطوة القديمة ومن دون إسقاط (حقيقة، الملاحظة 20.3)."
+ },
+ "632fda15785d": {
+  "src": "width ∝ E^-0.866 ± 0.021",
+  "tr": "⁧العرض ∝ E^-0.866 ± 0.021⁩"
  },
  "63314de510ff": {
   "src": "Tilt <a href=\"#eq-10-10\">(10.10)</a>: \\(\\tan2\\beta = 3/6.5\\), \\(\\beta = 12.4^\\circ\\): a short lower rod, so a nearly flat eye.",
@@ -4179,6 +4295,10 @@
   "src": "The lower rod can go over the top once the strike carries its own rise, \\(2U_2\\); the upper rod once it carries \\(2U_1\\); both together once it carries \\(2(U_1 + U_2)\\) (the thresholds of <a href=\"#ch-6\">chapter 6</a>, <a href=\"#eq-6-1\">(6.1)</a>). In the pendulum's units, by <a href=\"#eq-10-4\">(10.4)</a>:",
   "tr": "يستطيع القضيب السفلي أن يدور فوق القمّة متى حملت الضربة مقدار ارتفاعه هو، \\(2U_2\\)؛ والقضيب العلوي متى حملت \\(2U_1\\)؛ والاثنان معًا متى حملت \\(2(U_1 + U_2)\\) (عتبات <a href=\"#ch-6\">الفصل 6</a>، <a href=\"#eq-6-1\">(6.1)</a>). وبوحدات النوّاس، بحسب <a href=\"#eq-10-4\">(10.4)</a>:"
  },
+ "663784ed08ab": {
+  "src": "can turn the rods;",
+  "tr": "⁧تستطيع تدوير القضيبين؛⁩"
+ },
  "663fb82ad7a6": {
   "src": "<i>Momenta.</i> \\(\\dfrac{d\\mathbf p_R}{dt} = \\dfrac{d}{dt}\\mathbf p(-t) = -\\dot{\\mathbf p}(t') = +\\dfrac{\\partial H}{\\partial\\boldsymbol\\theta}(\\boldsymbol\\theta(t'), \\mathbf p(t')) = -\\dfrac{\\partial H}{\\partial\\boldsymbol\\theta}(\\boldsymbol\\theta_R(t), \\mathbf p_R(t))\\), by the second half. ✓",
   "tr": "<i>الزخوم.</i> \\(\\dfrac{d\\mathbf p_R}{dt} = \\dfrac{d}{dt}\\mathbf p(-t) = -\\dot{\\mathbf p}(t') = +\\dfrac{\\partial H}{\\partial\\boldsymbol\\theta}(\\boldsymbol\\theta(t'), \\mathbf p(t')) = -\\dfrac{\\partial H}{\\partial\\boldsymbol\\theta}(\\boldsymbol\\theta_R(t), \\mathbf p_R(t))\\)، بحسب النصف الثاني. ✓"
@@ -4198,6 +4318,10 @@
  "668a21bd400a": {
   "src": "Below is the whole map, renamed point by point. Pin a strike in one picture and follow it into the others.",
   "tr": "أدناه الخريطة كلّها، مُعادةً تسميتها نقطةً نقطة. ثبّت ضربةً في صورة واحدة وتتبّعها في الصورتين الأخريين."
+ },
+ "669e3d17dc6c": {
+  "src": "one point = one strike, in kg·m²/s",
+  "tr": "⁧نقطة واحدة = ضربة واحدة، بوحدة kg·m²/s⁩"
  },
  "66cf4e318789": {
   "src": "The first 14",
@@ -4278,6 +4402,10 @@
  "6820ac1f3238": {
   "src": "Where on the sheet",
   "tr": "أين على الورقة"
+ },
+ "682b052d4e07": {
+  "src": "folded",
+  "tr": "⁧مطويّ⁩"
  },
  "6864c366e688": {
   "src": "the width of the chaotic layer near a separatrix; the slowly pulsating separatrix",
@@ -4567,6 +4695,10 @@
   "src": "H. R. Dullin, \"Melnikov's method applied to the double pendulum\", <i>Z. Phys. B</i> 93 (1994) 521–528, <a href=\"https://link.springer.com/doi/10.1007/BF01314257\">https://link.springer.com/doi/10.1007/BF01314257</a>; preprint <a href=\"https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf\">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a>",
   "tr": "H. R. Dullin، «Melnikov's method applied to the double pendulum»، <i>Z. Phys. B</i> 93 (1994) 521–528، <a href=\"https://link.springer.com/doi/10.1007/BF01314257\">https://link.springer.com/doi/10.1007/BF01314257</a>؛ المسوّدة <a href=\"https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf\">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a>"
  },
+ "6f194f659c90": {
+  "src": "p = (1, 0) kg·m²/s",
+  "tr": "p = (1, 0) kg·m²/s"
+ },
  "6f2aa3cc5224": {
   "src": "Rot(·)",
   "tr": "Rot(·)"
@@ -4642,6 +4774,10 @@
  "71201a2e9d9f": {
   "src": "the weighted fit of a power law to the widths at the six energies 600, 1200, 2400, 4800, 9600 and 19 200 J. The number after ± is the fit's standard error; the chi-square says how well one power law fits all six widths (six widths, two fitted numbers, four degrees of freedom). Two readings of the exponent:",
   "tr": "الملاءمة الموزونة لقانون قوّة على العروض عند الطاقات الست 600 و1200 و2400 و4800 و9600 و19 200 J. العدد بعد ± هو الخطأ المعياري للملاءمة؛ وتقول قيمة كاي مربّع مدى ملاءمة قانون قوّة واحد للعروض الستة كلّها (ستة عروض، وعددان ملاءَمان، وأربع درجات حرّية). قراءتان للأسّ:"
+ },
+ "71831e2ffc02": {
+  "src": "as struck",
+  "tr": "⁧كما ضُربت⁩"
  },
  "718ab8d8f554": {
   "src": "The mirror <a href=\"#eq-1-19\">(1.19)</a> sends the state \\((\\mathbf 0, \\mathbf p)\\) to \\((\\mathbf 0, -\\mathbf p)\\): it maps the sheet onto itself, by a half turn about its centre. So the pendulum struck with \\(-\\mathbf p\\) moves as the mirror image of the one struck with \\(\\mathbf p\\), and by <a href=\"#eq-2-2\">(2.2)</a> its tip is at \\((-x, y)\\) whenever the other's is at \\((x, y)\\), because \\(x\\) is odd in the angles and \\(y\\) even. <b>Every drawing on Fig. 13 is the left-right mirror image of the drawing in the cell opposite it through the centre of the sheet.</b> This is the first thing a reader can check by eye.",
@@ -5095,6 +5231,10 @@
   "src": "<i>Consequence for the pictures.</i> If a curve of dots is invariant under \\(\\mathcal P\\), its reflection by \\(R\\) is invariant under \\(\\mathcal P^{-1}\\), hence under \\(\\mathcal P\\) as well. So the reflection of an island is an island, and the reflection of the sea is sea. That is a statement about the whole motion, forwards and backwards for ever. A parting time is not: it watches only the <i>future</i> of a state, and by <a href=\"#eq-16-8\">(16.8)</a> the future of \\(R\\mathbf z\\) is the mirror image of the <i>past</i> of \\(\\mathbf z\\). Deep inside an island or the sea, past and future behave alike; near an island's edge, over a finite watch, they need not. The stored leaf gives the same verdict at reflected points on <b>99.81 %</b> of its 8 062 820 states (Fact: Data note 16.2). The rest has two causes (Inference): the verdict at \\(R\\mathbf z\\) is about the motion <i>before</i> \\(\\mathbf z\\), which over 319 s need not match the motion after it near an island's edge; and the twin of a state sits \\(10^{-4}\\) rad further round in \\(\\theta_1\\), while the reflection of that twin is not the twin of the reflection (same reason as the next paragraph).",
   "tr": "<i>النتيجة بالنسبة إلى الصور.</i> إذا كان منحنٍ من النقاط لامتغيّرًا تحت \\(\\mathcal P\\)، فانعكاسه وفق \\(R\\) لامتغيّرٌ تحت \\(\\mathcal P^{-1}\\)، ومن ثَمّ تحت \\(\\mathcal P\\) أيضًا. إذن انعكاس الجزيرة جزيرة، وانعكاس البحر بحر. هذه عبارةٌ عن الحركة كلّها، إلى الأمام وإلى الوراء إلى الأبد. أمّا زمن الافتراق فليس كذلك: فهو لا يراقب إلا <i>مستقبل</i> الحالة، وبحسب <a href=\"#eq-16-8\">(16.8)</a> مستقبل \\(R\\mathbf z\\) هو صورةُ <i>ماضي</i> \\(\\mathbf z\\) في المرآة. في عمق الجزيرة أو البحر يتصرّف الماضي والمستقبل على نحوٍ متشابه؛ أمّا قرب حافّة الجزيرة، وعلى مدى مراقبةٍ منتهية، فلا يلزم ذلك. تعطي الصفحة المخزَّنة الحكم نفسه عند النقاط المنعكسة في <b>99.81 %</b> من حالاتها البالغة 8 062 820 (حقيقة: ملاحظة البيانات 16.2). وللباقي سببان (استنتاج): الحكم عند \\(R\\mathbf z\\) يخصّ الحركة <i>قبل</i> \\(\\mathbf z\\)، ولا يلزم أن تطابق، على مدى 319 s وقرب حافّة جزيرة، الحركةَ بعدها؛ وتوأم الحالة يقع أبعد بمقدار \\(10^{-4}\\) rad في \\(\\theta_1\\)، بينما انعكاس ذلك التوأم ليس توأمَ الانعكاس (للسبب نفسه الوارد في الفقرة التالية)."
  },
+ "7cc918f95930": {
+  "src": "hammer",
+  "tr": "⁧مطرقة⁩"
+ },
  "7cc93486a9b2": {
   "src": "with the speeds on the right taken from the first two. These are the equations every picture of the story integrates.",
   "tr": "حيث تؤخذ السرعات في الطرف الأيمن من المعادلتين الأوليين. هذه هي المعادلات التي تكاملها كلّ صورةٍ في القصة."
@@ -5194,6 +5334,10 @@
  "7e6dfdd3d3a0": {
   "src": "weight of the torque in 𝒥, 10⁻³ s·(N·m)⁻²",
   "tr": "وزن العزم في 𝒥، 10⁻³ s·(N·m)⁻²"
+ },
+ "7ebc2f78b18f": {
+  "src": "twist of the lower rod only",
+  "tr": "⁧فتلٌ للقضيب السفلي وحده⁩"
  },
  "7eeafccb873c": {
   "src": "<i>Remedy 1: halve the step.</i> By <a href=\"#eq-20-2\">(20.2)</a>, halving \\(\\Delta t\\) divides the error by \\(2^4 = 16\\), at the price of twice as many steps.",
@@ -5351,6 +5495,10 @@
   "src": "rock: rings",
   "tr": "تأرجح: حلقات"
  },
+ "827f4109aaef": {
+  "src": "at its middle",
+  "tr": "⁧من منتصفه⁩"
+ },
  "8297a541c8c1": {
   "src": "Without the tie, \\(C = 0\\), \\(G\\) would be diagonal, \\(K = p_1^2/2A + p_2^2/2B\\), and the curves of equal energy would be ellipses with their axes along \\(p_1\\) and \\(p_2\\). The off-diagonal \\(-C\\) tilts them. To find by how much, turn the axes.",
   "tr": "لولا الاقتران، \\(C = 0\\)، لكانت \\(G\\) قطرية، \\(K = p_1^2/2A + p_2^2/2B\\)، ولكانت منحنيات تساوي الطاقة قطوعًا ناقصة محاورها على امتداد \\(p_1\\) و\\(p_2\\). المدخل خارج القطر \\(-C\\) يُميلها. ولمعرفة مقدار الميل، أدِر المحاور."
@@ -5366,6 +5514,10 @@
  "82d3fd107acb": {
   "src": "The same \\(p_2\\) at \\(E = 91.06\\) J: the two strikes are \\(p_1 = 6 \\pm \\tfrac{7}{12}\\sqrt{\\tfrac{24}{7}\\cdot 91.06 - \\tfrac{36}{7}\\cdot16} = 6 \\pm \\tfrac{7}{12}\\sqrt{312.21 - 82.29} = 6 \\pm \\tfrac{7}{12}\\cdot 15.163 = 6 \\pm 8.845\\), so \\(p_1 = 14.85\\) or \\(-2.85\\) kg m²/s. Check the energy of the second with <a href=\"#eq-1-18\">(1.18)</a>: \\(\\tfrac67(8.12) - \\tfrac{18}{7}(-2.85)(4) + \\tfrac{24}{7}(16) = 6.96 + 29.31 + 54.86 = 91.13\\) J, equal to 91.06 J within the rounding of \\(p_1\\) to two decimals. ✓ The second strike has \\(\\dot\\theta_1 = \\tfrac{12}{7}(-2.85) - \\tfrac{18}{7}(4) = -15.2\\) rad/s, negative: it is on the stored leaf's branch, on its middle line at \\(p_2 = 4\\).",
   "tr": "\\(p_2\\) نفسه عند \\(E = 91.06\\) J: الضربتان هما \\(p_1 = 6 \\pm \\tfrac{7}{12}\\sqrt{\\tfrac{24}{7}\\cdot 91.06 - \\tfrac{36}{7}\\cdot16} = 6 \\pm \\tfrac{7}{12}\\sqrt{312.21 - 82.29} = 6 \\pm \\tfrac{7}{12}\\cdot 15.163 = 6 \\pm 8.845\\)، إذن \\(p_1 = 14.85\\) أو \\(-2.85\\) kg m²/s. تحقّق من طاقة الثانية باستعمال <a href=\"#eq-1-18\">(1.18)</a>: \\(\\tfrac67(8.12) - \\tfrac{18}{7}(-2.85)(4) + \\tfrac{24}{7}(16) = 6.96 + 29.31 + 54.86 = 91.13\\) J، وهي تساوي 91.06 J ضمن تقريب \\(p_1\\) إلى منزلتين عشريّتين. ✓ للضربة الثانية \\(\\dot\\theta_1 = \\tfrac{12}{7}(-2.85) - \\tfrac{18}{7}(4) = -15.2\\) rad/s، وهي سالبة: فهي على فرع الصفحة المخزَّنة، على خطّها الأوسط عند \\(p_2 = 4\\)."
+ },
+ "82e06f493f61": {
+  "src": "turns back at Δ = ±142°",
+  "tr": "⁧ترتدّ عند Δ = ±142°⁩"
  },
  "8316701ac199": {
   "src": "<b>Which root is which.</b> The upper rod's speed is the first of Hamilton's equations, <a href=\"#eq-1-14\">(1.14)</a>, \\(\\dot\\theta_1 = \\partial H/\\partial p_1\\). At the flash this is",
@@ -5443,6 +5595,10 @@
   "src": "J. D. Meiss, \"Hamiltonian systems\", <i>Scholarpedia</i> 2(8):1943 (2007), <a href=\"http://www.scholarpedia.org/article/Hamiltonian_systems\">http://www.scholarpedia.org/article/Hamiltonian_systems</a>",
   "tr": "J. D. Meiss، «Hamiltonian systems»، <i>Scholarpedia</i> 2(8):1943 (2007)، <a href=\"http://www.scholarpedia.org/article/Hamiltonian_systems\">http://www.scholarpedia.org/article/Hamiltonian_systems</a>"
  },
+ "8527ed660948": {
+  "src": "ω = (1.71, −2.57) rad/s",
+  "tr": "ω = (1.71, −2.57) rad/s"
+ },
  "8535efde72bc": {
   "src": "<b>Friction.</b> At 9 whirls a second it would drain the butterfly's energy and make the motor work all the time, not only to catch. How fast it would drain it has not been calculated (<a href=\"#s-21-6\">§21.6</a>, item 8).",
   "tr": "<b>الاحتكاك.</b> عند 9 دوراتٍ في الثانية سيستنزف طاقة الفراشة ويجعل المحرّك يعمل طوال الوقت، لا عند الالتقاط فقط. ولم يُحسب مدى سرعة استنزافه لها (<a href=\"#s-21-6\">§21.6</a>، البند 8)."
@@ -5462,6 +5618,10 @@
  "85c04d9e905b": {
   "src": "The catch runs in four phases: <b>pump and steer</b> (<a href=\"#s-14-4\">§14.4</a>), <b>wait</b> (<a href=\"#s-14-5\">§14.5</a>), <b>catch and hold</b> (<a href=\"#s-14-6\">§14.6</a>), <b>let go</b> (<a href=\"#s-14-7\">§14.7</a>).",
   "tr": "يجري الالتقاط في أربع مراحل: <b>الضخّ والتوجيه</b> (<a href=\"#s-14-4\">§14.4</a>)، <b>الانتظار</b> (<a href=\"#s-14-5\">§14.5</a>)، <b>الالتقاط والإمساك</b> (<a href=\"#s-14-6\">§14.6</a>)، <b>الإفلات</b> (<a href=\"#s-14-7\">§14.7</a>)."
+ },
+ "85f186fb9fff": {
+  "src": "elbow motor",
+  "tr": "⁧محرّك المرفق⁩"
  },
  "85f37045ba9c": {
   "src": "Two next models.",
@@ -5611,6 +5771,10 @@
   "src": "<b>Following the loop, not a clock.</b> The reference point in \\(\\delta\\mathbf z_n = \\mathbf z - \\mathbf z_B(t_n)\\) (or \\(\\mathbf z + \\mathbf z_B(t_n)\\) for the mirror) is chosen again at every step as the nearest point of the loop by <a href=\"#eq-14-5\">(14.5)</a>, searching 30 steps on either side of the last one. A reference locked to a clock would ask the motor to correct the timing too. The timing can only change through the energy (a change of energy changes the lap time <a href=\"#eq-12-11\">(12.11)</a>), and <a href=\"#eq-14-7\">(14.7)</a> shows energy is the dearest direction in plain units; tried, it saturated the motor and lost the pendulum (Fact, page sec. 32). The moving reference lets the pendulum keep its own timing and corrects only the error across the loop.",
   "tr": "<b>تتبُّع الحلقة، لا الساعة.</b> نقطة الإسناد في \\(\\delta\\mathbf z_n = \\mathbf z - \\mathbf z_B(t_n)\\) (أو \\(\\mathbf z + \\mathbf z_B(t_n)\\) للمرآة) تُختار من جديد عند كلّ خطوة بوصفها أقرب نقطةٍ من الحلقة بحسب <a href=\"#eq-14-5\">(14.5)</a>، بالبحث في 30 خطوة على كلّ جانبٍ من الخطوة السابقة. والإسناد المقيَّد بساعةٍ سيطلب من المحرّك أن يصحّح التوقيت أيضًا. لا يتغيّر التوقيت إلّا عبر الطاقة (تغيّر الطاقة يغيّر زمن الدورة <a href=\"#eq-12-11\">(12.11)</a>)، و<a href=\"#eq-14-7\">(14.7)</a> تُظهر أنّ الطاقة هي الاتجاه الأغلى بالوحدات البسيطة؛ وحين جُرّب ذلك، أُشبِع المحرّك وضاع النوّاس (حقيقة، القسم 32 من الصفحة). يترك الإسنادُ المتحرّك النوّاسَ يحتفظ بتوقيته الخاصّ ولا يصحّح إلّا الخطأ العرضيّ على الحلقة."
  },
+ "895fb6cde9c9": {
+  "src": "hanging, gravity",
+  "tr": "⁧متدلّيًا، الثقالة⁩"
+ },
  "8961b98e94d5": {
   "src": "GPU against processor checks",
   "tr": "فحوص GPU مقابل المعالج"
@@ -5638,6 +5802,10 @@
  "89fb3c309b20": {
   "src": "Glow map, 921 600 twin pairs",
   "tr": "خريطة التوهّج، 921 600 زوجٍ من التوائم"
+ },
+ "8a173da82077": {
+  "src": "p = (1.5, 1) kg·m²/s",
+  "tr": "p = (1.5, 1) kg·m²/s"
  },
  "8a313ee6b6f2": {
   "src": "The double pendulum has two such ridges: each rod can be sent over the top. The glow map of <a href=\"#ch-5\">chapter 5</a> shows the result. In the middle of the window there is a dark patch, the <b>pupil</b>; around it a bright ring; far out the map is dark again except for two thin streaks. Section 6.4 names the inner part of the bright ring, the strikes from 9.8 to 39.2 J, the <b>iris</b>; the brightness itself reaches a little further out. The whole shape, pupil, iris and streaks, is what this story calls <b>the eye</b>. It is a shape seen on every map of the window, never the name of a set of data. This chapter explains the pupil and the iris by the costs of the two ridges; <a href=\"#ch-7\">chapter 7</a> explains why the eye leans; <a href=\"#ch-9\">chapter 9</a> explains the streaks.",
@@ -5667,6 +5835,10 @@
   "src": "D. Tong, <i>Classical Dynamics</i>, <a href=\"#s-2-6\">§2.6</a> (small oscillations: diagonalising a quadratic form by its principal axes, the same step as <a href=\"#eq-7-4\">(7.4)</a>–<a href=\"#eq-7-5\">(7.5)</a>), <a href=\"https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf\">https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf</a>. Read by the derivation-check thread.",
   "tr": "D. Tong, <i>Classical Dynamics</i>، <a href=\"#s-2-6\">§2.6</a> (الاهتزازات الصغيرة: جعل صيغةٍ تربيعية قطريةً بمحاورها الرئيسية، وهي الخطوة نفسها في <a href=\"#eq-7-4\">(7.4)</a>–<a href=\"#eq-7-5\">(7.5)</a>)، <a href=\"https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf\">https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf</a>. قرأته جلسة التحقّق من الاشتقاقات."
  },
+ "8aa46dcdd7c1": {
+  "src": "motor off, d<tspan baseline-shift=\"sub\" font-size=\"75%\">B</tspan>(z)",
+  "tr": "⁧المحرّك متوقّف، d<tspan baseline-shift=\"sub\" font-size=\"75%\">B</tspan>(z)⁩"
+ },
  "8b0dd3c9d72c": {
   "src": "<a href=\"#fig-20-2\">Figure 20.2</a> of chapter 20. The station is a player of a finished recording: <i>Play</i>/<i>Pause</i>, speed real time, 10 or 100 times faster (pendulum seconds per second), <i>Restart</i> from 0 s; a clock in pendulum seconds. Across, the spin of the strike; up, its fold <a href=\"#eq-8-6\">(8.6)</a>, out to 600 J. Colour by <a href=\"#eq-15-5\">(15.5)</a>, black not parted. Nothing is computed; every colour comes from the stored parting step.",
   "tr": "<a href=\"#fig-20-2\">الشكل 20.2</a> من الفصل 20. المحطّة مشغّلٌ لتسجيلٍ منتهٍ: <i>تشغيل</i>/<i>إيقاف مؤقّت</i>، والسرعة بالزمن الحقيقي، أو أسرع بـ10 أو 100 مرّة (ثوانٍ نوّاسية في كلّ ثانية)، و<i>إعادة التشغيل</i> من 0 s؛ وساعة بالثواني النوّاسية. أفقيًّا دوران الضربة، وعموديًّا طيّها <a href=\"#eq-8-6\">(8.6)</a>، حتى 600 J. التلوين بحسب <a href=\"#eq-15-5\">(15.5)</a>، والأسود لم يفترق. لا يُحسب شيء؛ فكلّ لون يأتي من خطوة الافتراق المخزَّنة."
@@ -5674,6 +5846,10 @@
  "8b1ac5d74119": {
   "src": "\\(|E - E_B| &lt; 5\\) J and \\(|L_{\\text{reach}} - L_{\\text{reach},B}| &lt; 3\\) kg·m²/s, with \\(L_{\\text{reach},B} = 15.77\\) kg·m²/s (<a href=\"#ch-14\">chapter 14</a>) → 3",
   "tr": "\\(|E - E_B| &lt; 5\\) J و\\(|L_{\\text{reach}} - L_{\\text{reach},B}| &lt; 3\\) kg·m²/s، مع \\(L_{\\text{reach},B} = 15.77\\) kg·m²/s (<a href=\"#ch-14\">الفصل 14</a>) ← 3"
+ },
+ "8b1d18566342": {
+  "src": "φ turns, Δ stays 0",
+  "tr": "⁧φ يدور، وΔ يبقى 0⁩"
  },
  "8b21b41eac38": {
   "src": "The cheapest strike with the same \\(p_2\\) costs \\(K_{\\min} = \\tfrac32(12.211)^2 = 223.7\\ \\mathrm J\\), <a href=\"#eq-2-6\">(2.6)</a>. The butterfly's strike pays 186.7 J more, all of it for setting the upper rod turning backwards.",
@@ -6143,6 +6319,10 @@
   "src": "At \\(\\chi_s\\), with \\(\\cos\\chi_s = \\sqrt{I_f/I_s}\\) and \\(\\sin\\chi_s = \\sqrt{1 - I_f/I_s}\\),",
   "tr": "عند \\(\\chi_s\\)، مع \\(\\cos\\chi_s = \\sqrt{I_f/I_s}\\) و\\(\\sin\\chi_s = \\sqrt{1 - I_f/I_s}\\)،"
  },
+ "951664bf99dc": {
+  "src": "stretched",
+  "tr": "⁧ممدود⁩"
+ },
  "9540c212bd7a": {
   "src": "the floor \\(L^2/2I(\\Delta)\\) in units of \\(X^2\\): 1 straight, 4 folded; strikes 55° (swings, turns back at ±142°) and 65° (folds through) from pure spin",
   "tr": "الأرضيّة \\(L^2/2I(\\Delta)\\) بوحدات \\(X^2\\): 1 مستقيمًا، 4 مطويًّا؛ ضربتان على 55° (تتأرجح وترتدّ عند ±142°) و65° (تنطوي حتى النهاية) من الدوران الخالص"
@@ -6198,6 +6378,10 @@
  "962680d9365c": {
   "src": "distance of a rod's centre of mass below its upper pin",
   "tr": "بُعد مركز كتلة القضيب تحت مِفصله العلوي"
+ },
+ "962fb5e4d7c1": {
+  "src": "hammer blow of impulse Ĵ: p = Ĵ·(l, 5l/11): pure spin",
+  "tr": "⁧ضربة مطرقة بدفعٍ Ĵ: p = Ĵ·(l, 5l/11): دورانٌ خالص⁩"
  },
  "9631ecb35424": {
   "src": "On the drawing of the sheet the two momentum axes are at 90°; by energy they stand at 138.6° (\\(\\cos\\eta = -3/4\\)), closer to opposite than to square, because each twist drives the other rod backwards, <a href=\"#eq-7-1\">(7.1)</a>. That mismatch between the drawing and the pendulum is the lean. <a href=\"#ch-8\">Chapter 8</a> draws the sheet on axes where lengths and angles <i>are</i> the energy's; there the \\(p_1\\) and \\(p_2\\) axes appear at exactly this 138.6°. Since \\(AB - C^2 &gt; 0\\) (<a href=\"#s-1-8\">§1.8</a>), \\(|\\cos\\eta| &lt; 1\\) for every pendulum, and \\(\\eta = 90^\\circ\\) only when \\(C = 0\\).",
@@ -6523,6 +6707,10 @@
   "src": "Ask both to close on their targets at chosen rates, \\(\\dot E = \\Gamma_{\\dot E}(E_R - E)\\) and \\(\\dot L = \\Gamma_{\\dot L}(L_\\text{ref} - \\langle L\\rangle)\\), with \\(\\Gamma_{\\dot E} = 2\\) s⁻¹ and \\(\\Gamma_{\\dot L} = 1.5\\) s⁻¹. Solve the second of <a href=\"#eq-14-10\">(14.10)</a> for \\(\\alpha_1 = \\dot L - \\alpha_0\\langle\\dot\\theta_1\\rangle\\) and put it into the first: \\(\\dot E = \\alpha_0(\\langle\\dot\\theta_1^2\\rangle - \\langle\\dot\\theta_1\\rangle^2) + \\dot L\\langle\\dot\\theta_1\\rangle\\). So",
   "tr": "اطلب من كليهما أن يقتربا من هدفيهما بمعدّلين مختارين، \\(\\dot E = \\Gamma_{\\dot E}(E_R - E)\\) و\\(\\dot L = \\Gamma_{\\dot L}(L_\\text{ref} - \\langle L\\rangle)\\)، مع \\(\\Gamma_{\\dot E} = 2\\) s⁻¹ و\\(\\Gamma_{\\dot L} = 1.5\\) s⁻¹. حُلَّ الثانية من <a href=\"#eq-14-10\">(14.10)</a> بالنسبة إلى \\(\\alpha_1 = \\dot L - \\alpha_0\\langle\\dot\\theta_1\\rangle\\) وعوِّض في الأولى: \\(\\dot E = \\alpha_0(\\langle\\dot\\theta_1^2\\rangle - \\langle\\dot\\theta_1\\rangle^2) + \\dot L\\langle\\dot\\theta_1\\rangle\\). إذن"
  },
+ "9c703d1a63c9": {
+  "src": "shear: p₁ → p₁ − 1.5 p₂",
+  "tr": "⁧قصّ: p₁ → p₁ − 1.5 p₂⁩"
+ },
  "9c779afeae7f": {
   "src": "<i>Edge = bowl:</i> the leaf's edge at \\(\\theta_2 = 0\\), \\(p_2^2 = 2BE\\), is the bowl <a href=\"#eq-16-7\">(16.7)</a>, \\(E = \\tfrac32 p_2^2\\) with \\(B = \\tfrac13\\). ✓",
   "tr": "<i>الحافّة = الوعاء:</i> حافّة الصفحة عند \\(\\theta_2 = 0\\)، \\(p_2^2 = 2BE\\)، هي الوعاء <a href=\"#eq-16-7\">(16.7)</a>، \\(E = \\tfrac32 p_2^2\\) مع \\(B = \\tfrac13\\). ✓"
@@ -6546,6 +6734,10 @@
  "9d060e508c60": {
   "src": "Offline search, butterflies, release checks",
   "tr": "بحثٌ غير متّصل، الفراشات، فحوص الإصدار"
+ },
+ "9d174cc9c46c": {
+  "src": "strike energy E, in joules (logarithmic)",
+  "tr": "⁧طاقة الضربة E، بالجول (لوغاريتمي)⁩"
  },
  "9d28dd4919f1": {
   "src": "<a href=\"#ch-9\">Chapter 9</a>'s sources for chaos near a separatrix (cited there, not restated).",
@@ -6771,6 +6963,10 @@
   "src": "Play the hour back (#eye-live)",
   "tr": "أعِد تشغيل الساعة (#eye-live)"
  },
+ "a3ae322a98e7": {
+  "src": "named by spin and fold: a round ring",
+  "tr": "⁧مسمّاةً بالدوران والطيّ: حلقة مستديرة⁩"
+ },
  "a3ce3fa33808": {
   "src": "This is the torque balance about the pin for the whole pendulum: the motor's torque and gravity's, nothing else. Without gravity \\(L\\) would be kept: turning the whole pendulum about the pin changes nothing, and that symmetry keeps \\(L\\) <a href=\"#eq-9-4\">(9.4)</a>. Both <a href=\"#eq-14-1\">(14.1)</a> and <a href=\"#eq-14-2\">(14.2)</a> are checked symbolically (Data note 14.5).",
   "tr": "هذا هو توازن العزوم حول المِفصل للنوّاس كلّه: عزم المحرّك وعزم الثقالة، ولا شيء غيرهما. لولا الثقالة لانحفظ \\(L\\): فإدارة النوّاس كلّه حول المِفصل لا تغيّر شيئًا، وهذا التناظر يحفظ \\(L\\) <a href=\"#eq-9-4\">(9.4)</a>. وكلتا <a href=\"#eq-14-1\">(14.1)</a> و<a href=\"#eq-14-2\">(14.2)</a> مُتحقَّق منهما رمزيًّا (ملاحظة البيانات 14.5)."
@@ -6782,6 +6978,10 @@
  "a4223ebb8c81": {
   "src": "rad/s",
   "tr": "rad/s"
+ },
+ "a42fcbc3f0fe": {
+  "src": "length of the watch, in seconds (logarithmic)",
+  "tr": "⁧مدّة المراقبة، بالثواني (لوغاريتمي)⁩"
  },
  "a43186029dd7": {
   "src": "rotation matrix by the angle in brackets",
@@ -6807,6 +7007,10 @@
   "src": "Which strikes make the tip draw a rotating orbit that closes, or a butterfly? A garden of closed drawings found by Newton's method, and a bench where you strike a pendulum yourself and watch how far each new lobe lands from the last.",
   "tr": "أيّ الضربات تجعل الطرف يرسم مدارًا دوّارًا ينغلق، أو فراشة؟ حديقة من رسوم مغلقة وُجدت بطريقة نيوتن، ومنضدة تجربة تضرب عليها نوّاسًا بنفسك وتراقب كم يبعد كلّ فصّ جديد عن سابقه."
  },
+ "a4a7fd9a5483": {
+  "src": "width of the chaotic layer χ_w, degrees of χ",
+  "tr": "⁧عرض الطبقة الفوضوية χ_w، بدرجات χ⁩"
+ },
  "a4c051b8e50a": {
   "src": "glow map, window map, disc map",
   "tr": "خريطة التوهّج، خريطة النافذة، خريطة القرص"
@@ -6830,6 +7034,10 @@
  "a53a42b106d7": {
   "src": "Which case is common? An island surrounds a periodic motion that is stable. Symmetric periodic motions of a reversible system are not rare accidents: they come in one-parameter families, and they meet the fixed set (Devaney 1976, sections 4 and 7). Stable periodic motions that are not symmetric also exist; they come in mirror pairs (Devaney, after Proposition 4.3), and their islands are of the second kind. The theory alone does not say which kind is more common here. We expect most of the large islands to be of the first kind and to straddle the mirror lines (Inference; the data below test it).",
   "tr": "أيّ الحالتين شائعة؟ الجزيرة تحيط بحركةٍ دوريّةٍ مستقرّة. والحركات الدوريّة المتناظرة لنظامٍ عكوس ليست مصادفاتٍ نادرة: إنّها تأتي في عائلاتٍ بوسيطٍ واحد، وتلتقي بمجموعة النقاط الثابتة (ديفاني 1976، القسمان 4 و7). وتوجد أيضًا حركاتٌ دوريّةٌ مستقرّة غير متناظرة؛ وهي تأتي في أزواجٍ مرآتية (ديفاني، بعد القضيّة 4.3)، وجزرها من النوع الثاني. والنظرية وحدها لا تقول أيّ النوعين أشيع هنا. نتوقّع أن تكون معظم الجزر الكبيرة من النوع الأول وأن تمتدّ على جانبَي خطوط المرآة (استنتاج؛ والبيانات أدناه تختبره)."
+ },
+ "a58f2d974abe": {
+  "src": "valley height ÷ spin energy X²",
+  "tr": "⁧ارتفاع الوادي ÷ طاقة الدوران X²⁩"
  },
  "a5a15c849176": {
   "src": "So the motor asks for a slightly wrong angular momentum on purpose:",
@@ -6911,6 +7119,10 @@
   "src": "Drew's Campfire, \"Pushing Simulations to the LIMIT to Turn Chaos into Order\" (row 10): <a href=\"https://www.youtube.com/watch?v=8jVogdTJESw\">https://www.youtube.com/watch?v=8jVogdTJESw</a>.",
   "tr": "Drew's Campfire، «Pushing Simulations to the LIMIT to Turn Chaos into Order» (الصفّ 10): <a href=\"https://www.youtube.com/watch?v=8jVogdTJESw\">https://www.youtube.com/watch?v=8jVogdTJESw</a>."
  },
+ "a7350b675572": {
+  "src": "p = (0, 1) kg·m²/s",
+  "tr": "p = (0, 1) kg·m²/s"
+ },
  "a73f28903bf8": {
   "src": "The elbow's valley",
   "tr": "وادي المرفق"
@@ -6947,6 +7159,10 @@
   "src": "<b>How many of each.</b> On the table, <a href=\"#eq-9-9\">(9.9)</a> sorts the hundred cell centres exactly (counted here from the centres):",
   "tr": "<b>كم من كلّ نوع.</b> على الطاولة تفرز <a href=\"#eq-9-9\">(9.9)</a> مراكز الخلايا المئة فرزًا مضبوطًا (عُدّت هنا من المراكز):"
  },
+ "a801301ec2b8": {
+  "src": "spin",
+  "tr": "⁧دوران⁩"
+ },
  "a803ed70eb7e": {
   "src": "Every picture so far belongs to one pendulum: two equal rods, 1 kg and 1 m each. Change the pendulum and the map changes with it. But a pendulum has five numbers (two masses, two lengths and gravity), and only two of them shape its map.",
   "tr": "كلّ صورةٍ حتّى الآن تخصّ نوّاسًا واحدًا: قضيبين متساويين، كتلة كلٍّ منهما 1 kg وطوله 1 m. غيِّر النوّاس فتتغيّر الخريطة معه. لكنّ للنوّاس خمسة أعداد (كتلتين وطولين والثقالة)، ولا يشكّل خريطته إلا اثنان منها."
@@ -6967,6 +7183,10 @@
   "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.10</span>Worked example: the iris strike named both ways",
   "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">8.10</span>مثال محلول: ضربة القزحية مسمّاةً بالطريقتين"
  },
+ "a89885fbfa26": {
+  "src": "energy ÷ spin energy X²",
+  "tr": "⁧الطاقة ÷ طاقة الدوران X²⁩"
+ },
  "a8a4d2d3b629": {
   "src": "<a href=\"#eq-15-5\">(15.5)</a>, black not parted",
   "tr": "<a href=\"#eq-15-5\">(15.5)</a>، والأسود لم يفترق"
@@ -6982,6 +7202,10 @@
  "a8f78c36d679": {
   "src": "The four trunks of hard strikes, a fractal border, the disc map watched for an hour, and what this story cannot claim.",
   "tr": "الجذوع الأربعة للضربات القوية، وحدّ كُسوري، وخريطة القرص مراقَبةً ساعةً كاملة، وما لا تستطيع هذه القصة أن تدّعيه."
+ },
+ "a90bbdd941f5": {
+  "src": "barrier L²/2I(Δ)",
+  "tr": "⁧الحاجز L²/2I(Δ)⁩"
  },
  "a911c0fd79c8": {
   "src": "<i>1.1 points: not accounted for.</i> The ring of <a href=\"#s-18-2\">§18.2</a> parts 4.3 %, the windows 3.22 %. Twin, threshold and watch are the same at 600 J, and the windows contain every parted strike of the ring. Two things differ: the ring's step is twice as long (1/1200 s against 1/2400 s), and its strikes lie 0.18° apart against 1/48° in the windows. Fact: of the ring's strikes inside the windows, 14 that parted have a window strike less than 0.011° away that did not, and all 14 parted late, after 100 s; only one such pair differs the other way. Inference: the longer step, whose energy error grows with the watch (<a href=\"#ch-20\">chapter 20</a>), probably makes many of these late partings. But a strike 0.01° away is not the same strike, and the ring's count of 88 has a counting error of about ±9 strikes, ±0.45 points. So the cause of this part is Open.",
@@ -7159,6 +7383,10 @@
   "src": "\\(C\\sin\\Delta\\,\\dot\\theta_1\\dot\\theta_2\\) is a product of three small quantities: dropped.",
   "tr": "\\(C\\sin\\Delta\\,\\dot\\theta_1\\dot\\theta_2\\) جداء ثلاثة مقادير صغيرة: يُهمَل."
  },
+ "acae27fe2fe8": {
+  "src": "a blow in the plane",
+  "tr": "⁧ضربة في المستوي⁩"
+ },
  "acca514461fa": {
   "src": "<i>Why</i> (Inference, from the same notes' diagnosis): the twins start \\(10^{-4}\\) rad apart, and their gap is found by subtracting two states. With 7 digits, a momentum of order 10 kg m²/s is stored to about \\(10^{-6}\\), and every step adds a rounding error of that size to each twin independently. That is noise only a hundred times below the starting gap, and chaos amplifies it like any other difference, so the twins \"part\" from rounding alone. The notes found a cure (carry the twin as its difference from the main motion, with the forces' differences written without subtracting nearly equal numbers: 100 % same verdict), but no published picture uses the browser for parting times. That is why every parting-time picture of the story is computed offline and only shown in the browser.",
   "tr": "<i>لماذا</i> (استنتاج، من تشخيص الملاحظات نفسها): يبدأ التوأمان على بعد \\(10^{-4}\\) rad، وتُوجد فجوتهما بطرح حالتين. وبـ7 أرقام يُخزَّن زخمٌ من رتبة 10 kg m²/s بدقّة نحو \\(10^{-6}\\)، وكلّ خطوةٍ تضيف خطأ تقريبٍ بهذا الحجم إلى كلّ توأمٍ على حدة. هذا ضجيجٌ أدنى من فجوة البداية بمئة مرّةٍ فقط، والفوضى تضخّمه كأيّ فرقٍ آخر، فـ«يفترق» التوأمان من التقريب وحده. ووجدت الملاحظات علاجًا (حمل التوأم بوصفه فرقه عن الحركة الرئيسية، مع كتابة فروق القوى من دون طرح أعدادٍ شبه متساوية: الحكم نفسه في 100 %)، لكنّ أيّ صورةٍ منشورة لا تستعمل المتصفّح لأزمنة الافتراق. ولهذا تُحسب كلّ صورةٍ لزمن الافتراق في القصّة خارج المتصفّح، ولا تُعرض فيه إلا عرضًا."
@@ -7238,6 +7466,10 @@
  "aeb1d4d059c8": {
   "src": "<b>★ marks a passage you may skip.</b> It holds a proof or a side result that later chapters do not need. The story reads on without it.",
   "tr": "<b>★ تعلّم مقطعًا يمكنك تخطّيه.</b> فيه برهانٌ أو نتيجةٌ جانبية لا تحتاج إليها الفصول اللاحقة. وتستمرّ القصة من دونه."
+ },
+ "aeb4fd837f08": {
+  "src": "turn by −62.1°",
+  "tr": "⁧تدوير بزاوية −62.1°⁩"
  },
  "aebc18fc0b0d": {
   "src": "across \\(\\Delta\\), rad; up energy / \\(X^2\\)",
@@ -7323,6 +7555,10 @@
   "src": "The first row of \\((U - \\omega^2M_0)(1, \\Upsilon)^{\\mathsf T} = 0\\) reads \\((U_1 - \\omega^2A) - \\omega^2C\\,\\Upsilon = 0\\), so the shape of each mode is the ratio",
   "tr": "الصفّ الأول من \\((U - \\omega^2M_0)(1, \\Upsilon)^{\\mathsf T} = 0\\) هو \\((U_1 - \\omega^2A) - \\omega^2C\\,\\Upsilon = 0\\)، إذن شكل كلّ نمط هو النسبة"
  },
+ "b09d41367e6d": {
+  "src": "Share of the eye parted against the length of the watch",
+  "tr": "نسبة ما افترق من العين مقابل مدّة المراقبة"
+ },
  "b0ada92b4ae3": {
   "src": "States form a four-dimensional phase space; the flow <a href=\"#eq-4-1\">(4.1)</a> keeps the energy, so each motion runs on its floor \\(H = E\\) <a href=\"#eq-4-2\">(4.2)</a>, and it keeps volume, \\(\\det\\Phi = 1\\) <a href=\"#eq-4-3\">(4.3)</a>. The strobe (\\(\\theta_1 = 0\\), \\(\\dot\\theta_1 &gt; 0\\), record \\((\\theta_2, p_2)\\)) turns the motion into dots on a leaf <a href=\"#eq-4-5\">(4.5)</a>; the energy fixes \\(p_1\\) by one of two roots, the sign of \\(\\dot\\theta_1\\) <a href=\"#eq-4-6\">(4.6)</a>–<a href=\"#eq-4-7\">(4.7)</a>. The return map keeps area in the conjugate pair \\((\\theta_2, p_2)\\) <a href=\"#eq-4-8\">(4.8)</a>, so its multipliers come as \\(\\Lambda\\), \\(1/\\Lambda\\) <a href=\"#eq-4-9\">(4.9)</a>. Calm motion lies on tori labelled by actions and turning at rates \\(\\Omega(J)\\) <a href=\"#eq-4-10\">(4.10)</a>; nearby tori drift apart linearly through the twist <a href=\"#eq-4-11\">(4.11)</a>. The double pendulum is not integrable: KAM <a href=\"#eq-4-12\">(4.12)</a> keeps most tori as islands in a chaotic sea, and each loop on the strobe is one of them, not a sign of a second kept quantity everywhere.",
   "tr": "تؤلّف الحالات فضاء طور رباعي الأبعاد؛ يحفظ الجريان <a href=\"#eq-4-1\">(4.1)</a> الطاقة، لذا تجري كلّ حركة على أرضيّتها \\(H = E\\) <a href=\"#eq-4-2\">(4.2)</a>، ويحفظ الحجم، \\(\\det\\Phi = 1\\) <a href=\"#eq-4-3\">(4.3)</a>. يحوّل الوامض (\\(\\theta_1 = 0\\)، \\(\\dot\\theta_1 &gt; 0\\)، سجّل \\((\\theta_2, p_2)\\)) الحركة إلى نقاط على صحيفة <a href=\"#eq-4-5\">(4.5)</a>؛ وتحدّد الطاقة \\(p_1\\) بأحد جذرين، تختاره إشارة \\(\\dot\\theta_1\\) <a href=\"#eq-4-6\">(4.6)</a>–<a href=\"#eq-4-7\">(4.7)</a>. يحفظ تطبيق العودة المساحة في الزوج المترافق \\((\\theta_2, p_2)\\) <a href=\"#eq-4-8\">(4.8)</a>، لذا تأتي مضاعِفاته على الصورة \\(\\Lambda\\)، \\(1/\\Lambda\\) <a href=\"#eq-4-9\">(4.9)</a>. تقع الحركة الهادئة على طارات توسمها متغيّرات الفعل وتدور بمعدّلات \\(\\Omega(J)\\) <a href=\"#eq-4-10\">(4.10)</a>؛ وتتباعد الطارات المتجاورة خطّيًّا بفعل الالتواء <a href=\"#eq-4-11\">(4.11)</a>. النوّاس المزدوج غير قابل للتكامل: تُبقي KAM <a href=\"#eq-4-12\">(4.12)</a> معظم الطارات جزرًا في بحر فوضوي، وكلّ حلقة على الوامض واحدةٌ منها، لا علامةٌ على مقدار ثانٍ محفوظ في كلّ مكان."
@@ -7379,6 +7615,10 @@
   "src": "To draw the sheet of strikes as the wall, each strike \\((p_1, p_2)\\) must be renamed by its wall coordinates \\((p_2, E)\\) and its side, the sign of \\(\\dot\\theta_1\\). Here is the renaming, one step at a time.",
   "tr": "لرسم ورقة الضربات جدارًا، يجب أن تُعاد تسمية كلّ ضربةٍ \\((p_1, p_2)\\) بإحداثيَّيها على الجدار \\((p_2, E)\\) وبجانبها، أي إشارة \\(\\dot\\theta_1\\). وهذه إعادة التسمية، خطوةً خطوة."
  },
+ "b1befb1c66b4": {
+  "src": "The controller's phases: chaos, pump and steer, wait, catch and hold, let go; a miss returns to pump and steer through a drain into chaos",
+  "tr": "مراحل المتحكّم: الفوضى، الضخّ والتوجيه، الانتظار، الالتقاط والإمساك، الإفلات؛ والإخفاق يعود إلى الضخّ والتوجيه عبر تفريغٍ إلى الفوضى"
+ },
  "b1c961abcbbc": {
   "src": "Time to catch",
   "tr": "زمن الالتقاط"
@@ -7430,6 +7670,10 @@
  "b2f9bd6200f6": {
   "src": "The derivative follows from differentiating \\(H(\\boldsymbol\\theta, \\mathbf p) = E\\) in \\(p_1\\) at fixed angles: \\(\\partial H/\\partial p_1 + (\\partial H/\\partial p_2)(\\partial p_2/\\partial p_1) = 0\\), and \\(\\partial H/\\partial p_i = \\dot\\theta_i\\) <a href=\"#eq-1-14\">(1.14)</a>, so \\(\\partial p_2/\\partial p_1 = -\\dot\\theta_1/\\dot\\theta_2\\) and",
   "tr": "تنتج المشتقّة من اشتقاق \\(H(\\boldsymbol\\theta, \\mathbf p) = E\\) بالنسبة إلى \\(p_1\\) عند زوايا ثابتة: \\(\\partial H/\\partial p_1 + (\\partial H/\\partial p_2)(\\partial p_2/\\partial p_1) = 0\\)، و\\(\\partial H/\\partial p_i = \\dot\\theta_i\\) <a href=\"#eq-1-14\">(1.14)</a>، لذا \\(\\partial p_2/\\partial p_1 = -\\dot\\theta_1/\\dot\\theta_2\\) و"
+ },
+ "b2fbd8c0199c": {
+  "src": "ω = (−2.57, 6.86) rad/s",
+  "tr": "ω = (−2.57, 6.86) rad/s"
  },
  "b341116898b9": {
   "src": "<i>A different butterfly.</i> Show from <a href=\"#s-13-4\">§13.4</a> that a closed butterfly with \\(N\\) lobes has the lower rod making exactly \\(N\\) more turns than the upper rod per lap, and explain why the upper rod's own number of turns per lap is zero.",
@@ -7795,6 +8039,10 @@
   "src": "Jiménez López, J. and García-Garrido, V. J., \"Chaos and Regularity in the Double Pendulum with Lagrangian Descriptors\", arXiv:2403.07000, §2, eqs. (9)–(22) (non-dimensional equations); §4 (for a given mass ratio the chaotic fraction is largest at equal lengths, point masses). <a href=\"https://arxiv.org/abs/2403.07000\">https://arxiv.org/abs/2403.07000</a>. Read (§2, §4).",
   "tr": "Jiménez López, J. and García-Garrido, V. J., \"Chaos and Regularity in the Double Pendulum with Lagrangian Descriptors\", arXiv:2403.07000، §2، المعادلات (9)–(22) (معادلات بلا أبعاد)؛ §4 (لنسبة كتل معيّنة يكون الجزء الفوضوي أكبر ما يمكن عند تساوي الطولين، كتل نقطية). <a href=\"https://arxiv.org/abs/2403.07000\">https://arxiv.org/abs/2403.07000</a>. مقروء (§2، §4)."
  },
+ "bb41ddc8dd96": {
+  "src": "a different machine, never chaotic",
+  "tr": "⁧آلة أخرى، لا تكون فوضوية أبدًا⁩"
+ },
  "bb4c5cf45c76": {
   "src": "the window map's share parted against the watch length",
   "tr": "حصّة ما افترق من خريطة النافذة مقابل طول المراقبة"
@@ -7883,6 +8131,10 @@
   "src": "pose",
   "tr": "الوضعيّة"
  },
+ "bd9b97b145a9": {
+  "src": "push on the upper rod only",
+  "tr": "⁧دفعٌ للقضيب العلوي وحده⁩"
+ },
  "bdb29028de47": {
   "src": "<i>From the leaf's edge.</i> Strikes exist where \\(\\mathcal D \\ge 0\\), that is \\(E \\ge p_2^2/(2B) = \\tfrac32 p_2^2\\).",
   "tr": "<i>من حافّة الصفحة.</i> توجد الضربات حيث \\(\\mathcal D \\ge 0\\)، أي \\(E \\ge p_2^2/(2B) = \\tfrac32 p_2^2\\)."
@@ -7926,6 +8178,10 @@
  "bf3c24ef617d": {
   "src": "<b>17.4 Ruler.</b> Keys <code>bend</code> (<code>L_real</code> 14.86167, <code>L_action</code> 14.85944, 41 bends each way, 300 random, smallest excess 0.01313 J s) and <code>jacobi.geodesic_gap_rad</code> 2.97e-5; checks <code>ruler_length_equals_action</code>, <code>real_path_is_shortest_on_stretch</code>.",
   "tr": "<b>17.4 المسطرة.</b> المفاتيح <code>bend</code> (<code>L_real</code> 14.86167، <code>L_action</code> 14.85944، 41 ثنية في كل اتجاه، 300 عشوائية، أصغر زيادة 0.01313 J s) و<code>jacobi.geodesic_gap_rad</code> 2.97e-5؛ التحقّقات <code>ruler_length_equals_action</code>، <code>real_path_is_shortest_on_stretch</code>."
+ },
+ "bf5439c30858": {
+  "src": "X (spin)",
+  "tr": "⁧X (دوران)⁩"
  },
  "bf5977d51400": {
   "src": "<b>Why saddles do not doom the calm motion.</b> The calm path spends 57 % of its time on saddles, more than the wild one (41 %). Written per second squared, the spring of <a href=\"#eq-17-12\">(17.12)</a> along it is \\(\\kappa\\cdot(2T)^2\\) (because \\(ds = 2T\\,dt\\), <a href=\"#eq-17-9\">(17.9)</a>; leaving aside a small friction-like term that comes from the changing speed \\(2T\\)), and it swings between −164 and +265 s⁻² (Fact: Data note 17.5). Yet the calm gap stays small. The reason is the rhythm of the spring: 97.1 % of its variation lies at one beat, 2.716 per second, and its overtones (three, four and five times that). That is exactly the rate at which the lower rod turns over the top (2.716 turns a second, 163 a minute). The ground under the calm path repeats in step with the motion's own turning.",
@@ -7995,6 +8251,10 @@
   "src": "the same strike with the upper rod turned by \\(d_0\\). Both states then move by <a href=\"#eq-1-15\">(1.15)</a>, the pendulum with no friction and gravity \\(g = 9.8\\ \\mathrm{m/s^2}\\). The <b>gap</b> between the twins at time \\(t\\) is the plain distance between their four numbers,",
   "tr": "الضربة نفسها مع القضيب العلوي مُدارًا بمقدار \\(d_0\\). ثمّ تتحرّك الحالتان كلتاهما وفق <a href=\"#eq-1-15\">(1.15)</a>، والنوّاس بلا احتكاك، والثقالة \\(g = 9.8\\ \\mathrm{m/s^2}\\). <b>الفجوة</b> بين التوأمين في اللحظة \\(t\\) هي المسافة العادية بين أعدادهما الأربعة،"
  },
+ "c0a03135ef6b": {
+  "src": "law (14.3)",
+  "tr": "⁧القانون (14.3)⁩"
+ },
  "c0a66fdb3783": {
   "src": "<b>Two degrees of freedom: walls.</b> For a system of two coordinates a surviving torus is a two-dimensional surface inside the three-dimensional floor, and it divides the floor, as a closed surface divides a room. A motion between two tori can never cross them (Fact: Chierchia and Mather, same section: \"such tori separate the energy level, and a generic trajectory either lies on an invariant torus or is trapped among two of them\"). On the strobe the surviving loops are fences the chaotic dots cannot cross.",
   "tr": "<b>درجتا حرّية: جدران.</b> في نظام ذي إحداثيين تكون الطارة الباقية سطحًا ثنائي الأبعاد داخل الأرضيّة ثلاثية الأبعاد، وهي تقسم الأرضيّة كما يقسم سطحٌ مغلق غرفةً. والحركة الواقعة بين طارتين لا تستطيع أبدًا أن تعبرهما (حقيقة: كيركيا وماذر، القسم نفسه: «هذه الطارات تفصل مستوى الطاقة، والمسار النموذجي إمّا يقع على طارة لامتغيّرة وإمّا يكون محصورًا بين اثنتين منها» (ترجمتنا)). وعلى الوامض، الحلقات الباقية أسوارٌ لا تستطيع النقاط الفوضوية عبورها."
@@ -8002,6 +8262,10 @@
  "c1076847bccb": {
   "src": "Anchor A:checks. Every check below is a Fact with its record in the Data note.",
   "tr": "المرساة A:checks. كلّ فحصٍ أدناه حقيقة، وسجلّه في ملاحظة البيانات."
+ },
+ "c11324200f34": {
+  "src": "miss: drain to 79.6 J",
+  "tr": "⁧إخفاق: تفريغ إلى 79.6 J⁩"
  },
  "c117288ce418": {
   "src": "So we differentiate \\(\\mathcal L\\) at fixed speeds. In <a href=\"#eq-1-8\">(1.8)</a> the angles appear in \\(\\cos\\Delta\\) and in \\(V\\). With \\(\\Delta = \\theta_2 - \\theta_1\\), \\(\\partial\\cos\\Delta/\\partial\\theta_1 = \\sin\\Delta\\) and \\(\\partial\\cos\\Delta/\\partial\\theta_2 = -\\sin\\Delta\\); and \\(\\partial V/\\partial\\theta_i = U_i\\sin\\theta_i\\). Therefore",
@@ -8059,6 +8323,10 @@
   "src": "the bend \\(\\Delta\\) and the overall direction; spin and fold motions with elbow and tip speeds",
   "tr": "الانثناء \\(\\Delta\\) والاتجاه العامّ؛ حركتا الدوران والطيّ مع سرعتي المرفق والطرف"
  },
+ "c2a02a3d0039": {
+  "src": "your press",
+  "tr": "⁧ضغطتك⁩"
+ },
  "c2b9b4dc1bec": {
   "src": "The map \\((p_1, p_2) \\to (p_1 - \\tfrac CB p_2,\\ p_2)\\) is a <b>shear</b>, \\(S = \\bigl(\\begin{smallmatrix}1 &amp; -C/B\\\\ 0 &amp; 1\\end{smallmatrix}\\bigr)\\): it slides each row of the sheet sideways in proportion to its height, and its amount is the ratio \\(C/B = 3/2\\) of <a href=\"#eq-7-2\">(7.2)</a>.",
   "tr": "التطبيق \\((p_1, p_2) \\to (p_1 - \\tfrac CB p_2,\\ p_2)\\) <b>قصٌّ</b>، \\(S = \\bigl(\\begin{smallmatrix}1 &amp; -C/B\\\\ 0 &amp; 1\\end{smallmatrix}\\bigr)\\): يزلق كلّ صفٍّ من الورقة جانبيًّا بما يتناسب مع ارتفاعه، ومقداره النسبة \\(C/B = 3/2\\) في <a href=\"#eq-7-2\">(7.2)</a>."
@@ -8094,6 +8362,10 @@
  "c32b03bacef2": {
   "src": "The two roots are",
   "tr": "الجذران هما"
+ },
+ "c34ab9601dea": {
+  "src": "Y (fold)",
+  "tr": "⁧Y (طيّ)⁩"
  },
  "c352cbc71d3d": {
   "src": "Show that the RK4 weights 1, 2, 2, 1 over 6 integrate a slope \\(t^2\\) exactly over \\([0, \\Delta t]\\) if the second and third slopes are both taken at \\(t = \\Delta t/2\\). <i>Answer:</i> \\(\\tfrac{\\Delta t}6(0 + 2\\cdot\\tfrac{\\Delta t^2}{4} + 2\\cdot\\tfrac{\\Delta t^2}{4} + \\Delta t^2) = \\tfrac{\\Delta t^3}{3}\\). ✓",
@@ -8194,6 +8466,10 @@
  "c5a2c7dbc8ef": {
   "src": "A child on a playground swing who wants to go higher does not fight the swing. She waits for the right moment in each swing and pushes a little, in step with the motion. A juggler does not grab a falling club anywhere: she lets it come to her hand and only then closes her fingers.",
   "tr": "الطفلة على أرجوحة الملعب التي تريد أن تعلو أكثر لا تصارع الأرجوحة. إنّها تنتظر اللحظة المناسبة في كلّ تأرجحة وتدفع قليلًا، متناغمةً مع الحركة. ولاعب الخِفّة لا يخطف العصا الساقطة من أيّ مكان: بل يتركها تأتي إلى يده، وعندئذٍ فقط يُطبق أصابعه."
+ },
+ "c5b2b01d33b4": {
+  "src": "fold",
+  "tr": "⁧طيّ⁩"
  },
  "c5debb037fd5": {
   "src": "D. Tong, <i>Classical Dynamics</i>, <a href=\"#s-4-2\">§4.2</a> (Liouville's theorem; the sentence quoted is in §4.6.1), <a href=\"#s-4-4\">§4.4</a> (canonical transformations), §4.5.2 eqs. (4.131)–(4.132) and the unnumbered Liouville theorem on integrable systems, <a href=\"https://www.damtp.cam.ac.uk/user/tong/dynamics.html\">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>. Read in this thread (davidtong.org copy). Tong does not treat KAM or Poincaré sections.",
@@ -8383,6 +8659,10 @@
   "src": "Repeat <a href=\"#s-2-7\">§2.7</a> with \\(p_1\\) fixed and \\(p_2\\) free. Show that the cheapest strike now leaves the <b>lower</b> rod still and costs \\(p_1^2/(2A)\\), and that the ellipse of energy \\(K\\) reaches out to \\(|p_1| = \\sqrt{2AK}\\). (Answer: by <a href=\"#eq-2-3\">(2.3)</a> the minimum is where \\(\\partial K/\\partial p_2 = \\dot\\theta_2 = 0\\). Then <a href=\"#eq-1-10\">(1.10)</a> at \\(\\Delta = 0\\) gives \\(p_1 = A\\dot\\theta_1\\), so \\(K = \\tfrac12A\\dot\\theta_1^2 = p_1^2/(2A)\\). \"Still\" here means the lower rod does not turn: it keeps its direction and is carried along by the elbow. Its momentum about the elbow is not zero, \\(p_2 = C\\dot\\theta_1\\), because the elbow itself moves. For the equal rods \\(\\sqrt{2AK} = \\sqrt{8K/3}\\), which is 5.11 kg·m²/s at 9.8 J.)",
   "tr": "أعِد <a href=\"#s-2-7\">§2.7</a> مع تثبيت \\(p_1\\) وترك \\(p_2\\) حرًّا. بيّن أنّ أرخص ضربة تترك الآن القضيبَ <b>السفلي</b> ساكنًا وتكلّف \\(p_1^2/(2A)\\)، وأنّ القطع الناقص للطاقة \\(K\\) يمتدّ حتى \\(|p_1| = \\sqrt{2AK}\\). (الجواب: بحسب <a href=\"#eq-2-3\">(2.3)</a> تقع القيمة الدنيا حيث \\(\\partial K/\\partial p_2 = \\dot\\theta_2 = 0\\). ثمّ تعطي <a href=\"#eq-1-10\">(1.10)</a> عند \\(\\Delta = 0\\) أنّ \\(p_1 = A\\dot\\theta_1\\)، إذن \\(K = \\tfrac12A\\dot\\theta_1^2 = p_1^2/(2A)\\). و«ساكن» هنا تعني أنّ القضيب السفلي لا يدور: فهو يحافظ على اتجاهه ويحمله المرفق معه. وزخمه حول المرفق ليس صفرًا، \\(p_2 = C\\dot\\theta_1\\)، لأنّ المرفق نفسه يتحرّك. وللقضيبين المتساويين \\(\\sqrt{2AK} = \\sqrt{8K/3}\\)، أي 5.11 kg·m²/s عند 9.8 J.)"
  },
+ "c9d4897644ec": {
+  "src": "B = ml²/12, C = 0, U₂ = 0",
+  "tr": "⁧B = ml²/12، C = 0، U₂ = 0⁩"
+ },
  "c9f7c031525d": {
   "src": "<b>How thin the layer is (Inference).</b> By the time scaling of <a href=\"#ch-11\">chapter 11</a> (<a href=\"#eq-11-5\">(11.5)</a>), every rate of the table's motion grows as \\(\\sqrt E\\). The hilltop rate \\(\\omega_f\\) and gravity's swing rate \\(|L|/I_f\\) both grow in proportion to \\(|L|\\). The ratio of gravity's swing rate to the hilltop rate, \\((|L|/I_f)/\\omega_f = \\sqrt{I_b(\\pi)/C} = \\sqrt{7/12} = 0.764\\) for the equal rods, is the same at every energy. Measured in the motion's own time, the only thing that changes with the strike's energy is the size of gravity's shake, \\(\\varepsilon\\) of <a href=\"#eq-9-3\">(9.3)</a>. So the chaotic layer around each streak can only depend on \\(\\varepsilon\\), and it closes onto the streak as \\(\\varepsilon \\to 0\\): the harder the strike, the thinner the streak. Soskin and co-authors report that the usual heuristic criteria give a largest width of the order of the perturbation's size \\(h\\), and that the true largest width is typically larger, \"either by a numerical factor or by the logarithmic factor\" \\(\\ln(1/h)\\) [arXiv:0711.4827, §1, the paragraph on heuristic criteria; §4, eqs. (8)–(10)]. Shevchenko notes that by Chirikov's formulas the layer is \"exponentially thin with the ratio of perturbation frequency to the frequency of small-amplitude phase oscillations\" [arXiv:1312.7099, §1]. Here the small swings of the elbow about \\(\\Delta = 0\\) also have a rate proportional to \\(|L|\\) (expand the floor of <a href=\"#eq-9-7\">(9.7)</a> about \\(\\Delta = 0\\) as <a href=\"#eq-9-13\">(9.13)</a> does about \\(\\pi\\)), so every ratio of rates is a fixed number of order one, the same at every energy, and no exponential thinning with energy is expected. Both points are Inference: no source I read computes the layer for the double pendulum with weak gravity. Dullin says such a calculation \"could be done\" for this limit and studies another case instead [Dullin, §2, p. 4 of the preprint]. The layer's width is measured, not derived, in <a href=\"#ch-18\">chapter 18</a> (<a href=\"#eq-18-4\">(18.4)</a>).",
   "tr": "<b>مدى رقّة الطبقة (استنتاج).</b> بتقييس الزمن في <a href=\"#ch-11\">الفصل 11</a> (<a href=\"#eq-11-5\">(11.5)</a>)، ينمو كلّ معدّلٍ في حركة الطاولة مثل \\(\\sqrt E\\). ومعدّل قمّة التلّ \\(\\omega_f\\) ومعدّل تأرجح الثقالة \\(|L|/I_f\\) ينموان كلاهما بالتناسب مع \\(|L|\\). ونسبة معدّل تأرجح الثقالة إلى معدّل قمّة التلّ، \\((|L|/I_f)/\\omega_f = \\sqrt{I_b(\\pi)/C} = \\sqrt{7/12} = 0.764\\) للقضيبين المتساويين، هي نفسها عند كلّ طاقة. فإذا قيس بزمن الحركة الذاتي، فإنّ الشيء الوحيد الذي يتغيّر مع طاقة الضربة هو حجم هزّة الثقالة، \\(\\varepsilon\\) في <a href=\"#eq-9-3\">(9.3)</a>. إذن لا يمكن للطبقة الفوضوية حول كلّ خطٍّ لامع أن تتعلّق إلا بـ\\(\\varepsilon\\)، وهي تنغلق على الخطّ اللامع كلّما \\(\\varepsilon \\to 0\\): كلّما اشتدّت الضربة رقّ الخطّ اللامع. ويذكر سوسكين وزميلاه أنّ المعايير التجريبية المعتادة تعطي عرضًا أقصى من رتبة حجم الاضطراب \\(h\\)، وأنّ العرض الأقصى الحقيقي أكبر عادةً، «إمّا بعاملٍ عددي أو بالعامل اللوغاريتمي» (ترجمتنا) \\(\\ln(1/h)\\) [arXiv:0711.4827، §1، الفقرة الخاصّة بالمعايير التجريبية؛ §4، المعادلات (8)–(10)]. ويلاحظ شيفتشينكو أنّ الطبقة بحسب صيغ تشيريكوف «رقيقةٌ رقّةً أسّية مع نسبة تردّد الاضطراب إلى تردّد اهتزازات الطور الصغيرة السعة» (ترجمتنا) [arXiv:1312.7099، §1]. وهنا للتأرجحات الصغيرة للمرفق حول \\(\\Delta = 0\\) أيضًا معدّلٌ متناسب مع \\(|L|\\) (انشر أرضيّة <a href=\"#eq-9-7\">(9.7)</a> حول \\(\\Delta = 0\\) كما تفعل <a href=\"#eq-9-13\">(9.13)</a> حول \\(\\pi\\))، فكلّ نسبةٍ بين المعدّلات عددٌ ثابت من رتبة الواحد، هو نفسه عند كلّ طاقة، ولا يُتوقّع أيّ ترقّقٍ أسّي مع الطاقة. والنقطتان كلتاهما استنتاج: لا يحسب أيّ مصدرٍ قرأته الطبقةَ للنوّاس المزدوج مع ثقالةٍ ضعيفة. ويقول دولين إنّ مثل هذا الحساب «يمكن إجراؤه» (ترجمتنا) في هذه النهاية ويدرس حالةً أخرى بدلًا منها [دولين، §2، الصفحة 4 من المسوّدة]. ويُقاس عرض الطبقة، لا يُشتقّ، في <a href=\"#ch-18\">الفصل 18</a> (<a href=\"#eq-18-4\">(18.4)</a>)."
@@ -8478,6 +8758,10 @@
  "cc22e4cb89ed": {
   "src": "<b>How long each axis is.</b> Along a turned axis the energy is \\(K = G_\\pm\\,r^2\\), where \\(G_\\pm\\) are the diagonal entries of the turned matrix, the <b>principal values</b> of \\(G\\). They are the roots of \\(\\det(G - x\\,\\mathbb 1) = 0\\), that is \\(x^2 - (G_{11} + G_{22})\\,x + \\det G = 0\\). With \\(G_{11} + G_{22} = \\tfrac{30}{7}\\) and \\(\\det G = \\tfrac67\\cdot\\tfrac{24}{7} - \\tfrac{81}{49} = \\tfrac{63}{49} = \\tfrac97\\) (equal to \\(1/(4\\det M_0)\\), as it must be for \\(G = \\tfrac12M_0^{-1}\\)):",
   "tr": "<b>طول كلّ محور.</b> على امتداد محورٍ مُدار تكون الطاقة \\(K = G_\\pm\\,r^2\\)، حيث \\(G_\\pm\\) المدخلان القطريان للمصفوفة المُدارة، أي <b>القيمتان الرئيسيتان</b> لـ\\(G\\). وهما جذرا \\(\\det(G - x\\,\\mathbb 1) = 0\\)، أي \\(x^2 - (G_{11} + G_{22})\\,x + \\det G = 0\\). ومع \\(G_{11} + G_{22} = \\tfrac{30}{7}\\) و\\(\\det G = \\tfrac67\\cdot\\tfrac{24}{7} - \\tfrac{81}{49} = \\tfrac{63}{49} = \\tfrac97\\) (المساوي لـ\\(1/(4\\det M_0)\\)، كما ينبغي من أجل \\(G = \\tfrac12M_0^{-1}\\)):"
+ },
+ "cc41a8afbde3": {
+  "src": "the same 12 strikes of 20 J: a tilted, squashed ring",
+  "tr": "⁧الضربات الـ12 نفسها بطاقة 20 J: حلقة مائلة مضغوطة⁩"
  },
  "cc8bda6d581d": {
   "src": "<span class=\"pfig__n\">Figure 10.1</span>Share of the 518 400 strikes on each map (960 × 540, laid out on the spin and fold axes in the window of Figure 10.2) whose twins part within the 31.9 s watch, in per cent, against \\(\\mu = 1/\\lambda\\) on a logarithmic axis (the axis label writes it \\(s\\)), for the 48 maps of the curve \\(\\mu\\lambda = 1\\) (10.13); the dashed line marks the equal rods. Drawn by <code>tools/fig13/organiser/curve_b.py</code> from the shares the run recorded for each map (Data note 3).",
@@ -8722,6 +9006,10 @@
  "d1ef4838e640": {
   "src": "<b>The tree.</b> Now stack the rings: \\(\\chi\\) across, from 0° to 360°, and \\(E\\) upwards. Paint the strikes that did <i>not</i> part black. The black region looks like a fir tree standing on its tip at \\(E = 0\\); this chapter calls it <b>the tree</b>. Read it from the bottom up (Fact, note 18.1):",
   "tr": "<b>الشجرة.</b> والآن كدّس الحلقات: \\(\\chi\\) أفقيًّا من 0° إلى 360°، و\\(E\\) نحو الأعلى. لوّن بالأسود الضربات التي <i>لم</i> تفترق. تبدو المنطقة السوداء كشجرة تنّوب واقفة على قمّتها عند \\(E = 0\\)؛ ويسمّيها هذا الفصل <b>الشجرة</b>. اقرأها من الأسفل إلى الأعلى (حقيقة، الملاحظة 18.1):"
+ },
+ "d216eae6415a": {
+  "src": "gold: spin direction · blue: fold direction · black: the old p₁, p₂ axes",
+  "tr": "⁧الذهبي: اتجاه الدوران · الأزرق: اتجاه الطيّ · الأسود: المحوران القديمان p₁ وp₂⁩"
  },
  "d24faf7ba9fd": {
   "src": "ch. 12–14",
@@ -8994,6 +9282,10 @@
  "d7e6ed71188a": {
   "src": "There is a reason for that wobble. Our twins differ only in the angle \\(\\theta_1\\), and every strike starts hanging, at a point of the reversal's fixed set (the planes \\(\\theta_1, \\theta_2 \\in \\{0, \\pi\\}\\), <a href=\"#eq-1-20\">(1.20)</a>). A torus that crosses this set is carried onto itself by the reversal, so its actions take the same value at \\((\\theta, \\mathbf p)\\) and at \\((-\\theta, \\mathbf p)\\); at \\(\\theta = 0\\) their slope along \\(\\theta_1\\) is zero. A twin shifted only in \\(\\theta_1\\) therefore starts on the <i>same</i> torus to first order: \\(\\delta\\mathbf J\\) is of order \\(d_0^2 = 10^{-8}\\), and the steady drift of <a href=\"#eq-5-2\">(5.2)</a> is that much smaller. What is left is the bounded wobble of a shifted phase. A twin shifted in a momentum would drift at the steady rate of <a href=\"#eq-5-2\">(5.2)</a>. (Derivation: the symmetry argument above; measured on calm strikes in <a href=\"#ch-17\">chapter 17</a>, §17.5.)",
   "tr": "لهذا التذبذب سبب. فتوأمانا لا يختلفان إلّا في الزاوية \\(\\theta_1\\)، وكلّ ضربةٍ تبدأ من التدلّي، عند نقطةٍ من المجموعة الثابتة للانعكاس (المستويات \\(\\theta_1, \\theta_2 \\in \\{0, \\pi\\}\\)، <a href=\"#eq-1-20\">(1.20)</a>). والطارة التي تقطع هذه المجموعة يحملها الانعكاس على نفسها، فيأخذ متغيّرا الفعل القيمة نفسها عند \\((\\theta, \\mathbf p)\\) وعند \\((-\\theta, \\mathbf p)\\)؛ وعند \\(\\theta = 0\\) يكون ميلهما على امتداد \\(\\theta_1\\) صفرًا. لذلك يبدأ التوأم المُزاح في \\(\\theta_1\\) وحدها على الطارة <i>نفسها</i> حتى الرتبة الأولى: \\(\\delta\\mathbf J\\) من رتبة \\(d_0^2 = 10^{-8}\\)، والانجراف الثابت في <a href=\"#eq-5-2\">(5.2)</a> أصغر بالقدر نفسه. وما يبقى هو التذبذب المحدود لطورٍ مُزاح. أمّا التوأم المُزاح في أحد الزخمين فينجرف بالمعدّل الثابت في <a href=\"#eq-5-2\">(5.2)</a>. (الاشتقاق: حجّة التناظر أعلاه؛ وقيس ذلك على ضرباتٍ هادئة في <a href=\"#ch-17\">الفصل 17</a>، §17.5.)"
+ },
+ "d869e9c728cc": {
+  "src": "E, L settled",
+  "tr": "⁧E وL استقرّتا⁩"
  },
  "d86c7720f531": {
   "src": "<b>The fractal dimension is one window.</b> \\(D \\approx 1.55 \\pm 0.05\\) over 2.5 decades, at the right edge of the calm island.",
@@ -9363,6 +9655,10 @@
   "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">9.8</span>Gravity back on: why the streaks are bright",
   "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">9.8</span>عودة الثقالة: لماذا الخطوط اللامعة لامعة"
  },
+ "e14eeb72b551": {
+  "src": "12 s, nothing near",
+  "tr": "⁧12 s، ولا شيء قريب⁩"
+ },
  "e172062783a2": {
   "src": "<i>The one-line check.</i> In <a href=\"#eq-1-15\">(1.15)</a>, \\(\\cos\\Delta\\) is even and \\(\\det M(\\Delta)\\) is even, so the right sides of \\(\\dot\\theta_1\\), \\(\\dot\\theta_2\\) are odd in \\(\\mathbf p\\) and change sign, as \\(\\dot\\theta_i\\) must. The products \\(\\dot\\theta_1\\dot\\theta_2\\) keep their sign while \\(\\sin\\Delta\\) and \\(\\sin\\theta_i\\) change it, so the right sides of \\(\\dot p_1\\), \\(\\dot p_2\\) change sign, as \\(\\dot p_i\\) must. For a strike it says: striking with \\(-\\mathbf p\\) gives the mirror image of the motion struck with \\(\\mathbf p\\) [symmetries and what they keep: Tong, <i>Classical Dynamics</i>, <a href=\"#s-2-4\">§2.4</a>].",
   "tr": "<i>الفحص في سطرٍ واحد.</i> في <a href=\"#eq-1-15\">(1.15)</a>، \\(\\cos\\Delta\\) زوجية و\\(\\det M(\\Delta)\\) زوجية، فالأطراف اليمنى لـ \\(\\dot\\theta_1\\)، \\(\\dot\\theta_2\\) فرديّة في \\(\\mathbf p\\) وتتغيّر إشارتها، كما يجب أن يحدث لـ \\(\\dot\\theta_i\\). والجداءات \\(\\dot\\theta_1\\dot\\theta_2\\) تحافظ على إشارتها بينما تتغيّر إشارة \\(\\sin\\Delta\\) و\\(\\sin\\theta_i\\)، فتتغيّر إشارة الأطراف اليمنى لـ \\(\\dot p_1\\)، \\(\\dot p_2\\)، كما يجب أن يحدث لـ \\(\\dot p_i\\). وبالنسبة إلى الضربة يعني ذلك: الضرب بـ \\(-\\mathbf p\\) يعطي صورة المرآة للحركة المضروبة بـ \\(\\mathbf p\\) [التناظرات وما تحفظه: تونغ، <i>Classical Dynamics</i>، <a href=\"#s-2-4\">§2.4</a>]."
@@ -9403,6 +9699,10 @@
   "src": "For the 24-turn butterfly the first catch holds in about six tries of ten; the others slip and the motor starts over. That is better than the one in three of the basin test of §14.6. <b>Inference</b>: a real approach is not a random state at distance 0.6; the free motion comes near the butterfly along its stable manifold (<a href=\"#s-14-3\">§14.3</a>), where the error is mostly in the shrinking direction, which shrinks by itself.",
   "tr": "في فراشة الـ 24 لفّة يصمد الالتقاط الأوّل في نحو ستّ محاولاتٍ من عشر؛ والباقي ينزلق فيبدأ المحرّك من جديد. وهذا أفضل من المرّة من كلّ ثلاث في اختبار الحوض في §14.6. <b>استنتاج</b>: الاقتراب الحقيقي ليس حالةً عشوائية عند البعد 0.6؛ فالحركة الحرّة تقترب من الفراشة على امتداد متنوّعتها المستقرّة (<a href=\"#s-14-3\">§14.3</a>)، حيث يقع الخطأ في معظمه في الاتجاه المنكمش، الذي ينكمش من تلقاء نفسه."
  },
+ "e22a0f82263b": {
+  "src": "held, d<tspan baseline-shift=\"sub\" font-size=\"75%\">B</tspan> &lt; 0.005",
+  "tr": "⁧ممسوك، d<tspan baseline-shift=\"sub\" font-size=\"75%\">B</tspan> &lt; 0.005⁩"
+ },
  "e24c0d9ab635": {
   "src": "both rods straight up, in one line",
   "tr": "القضيبان منتصبان إلى الأعلى، على خطٍّ واحد"
@@ -9426,6 +9726,10 @@
  "e29be5165ce5": {
   "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.5</span>The new momenta",
   "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">8.5</span>الزخوم الجديدة"
+ },
+ "e2dfa57812bd": {
+  "src": "Δ grows, L stays 0",
+  "tr": "⁧Δ يكبر، وL يبقى 0⁩"
  },
  "e32b84f039ca": {
   "src": "<b>Result</b> (Fact, note 20.2). With both remedies the largest relative energy error at 2000 s, \\(|H - E_0|/E_0\\) over the strikes still being watched, was \\(3.8\\times10^{-11}\\), where it had been 2.5 %. The runs were set to stop if it ever passed \\(10^{-8}\\); they ran to 3900 s.",
@@ -9518,6 +9822,10 @@
  "e54103369d0c": {
   "src": "What makes the ring at 600 J part 4.3 % when the chaotic share is 2.43 % and a finer-step count of the same windows gives 3.22 % (<a href=\"#ch-18\">chapter 18</a>): the last 1.1 points may come from the ring's longer step or from its coarse spacing; not settled.",
   "tr": "ما الذي يجعل الحلقة عند 600 J تفترق بنسبة 4.3 % حين تكون الحصّة الفوضوية 2.43 % ويعطي عدٌّ بخطوةٍ أدقّ للنوافذ نفسها 3.22 % (<a href=\"#ch-18\">الفصل 18</a>): قد تأتي النقاط المئوية الـ1.1 الأخيرة من خطوة الحلقة الأطول أو من تباعدها الخشن؛ لم يُحسم."
+ },
+ "e5436298e327": {
+  "src": "upper rod pushed 1.5 times as hard",
+  "tr": "⁧القضيب العلوي مدفوعٌ بقوّة 1.5 مرّة⁩"
  },
  "e5443933b48e": {
   "src": "chapter 15",
@@ -9675,6 +9983,10 @@
   "src": "Put in the root: \\(B p_1 - Cc\\,p_2 = \\pm\\sqrt{\\mathcal D}\\). So",
   "tr": "عوّض الجذر: \\(B p_1 - Cc\\,p_2 = \\pm\\sqrt{\\mathcal D}\\). إذن"
  },
+ "e9598d16de41": {
+  "src": "air cushion",
+  "tr": "⁧وسادة هوائية⁩"
+ },
  "e96ac3ad4eaa": {
   "src": "<b>17.6 Symbolic checks.</b> <code>P5-check.py</code> and <code>P5-check.out.txt</code>, this folder.",
   "tr": "<b>17.6 تحقّقات رمزية.</b> <code>P5-check.py</code> و<code>P5-check.out.txt</code>، في هذا المجلّد."
@@ -9694,6 +10006,10 @@
  "e9e74095a659": {
   "src": "turning angle of a view in the butterfly dashboard",
   "tr": "زاوية تدوير عرضٍ في لوحة عدّادات الفراشة"
+ },
+ "e9e75ead5541": {
+  "src": "chaos scrambles, try again",
+  "tr": "⁧الفوضى تخلط من جديد، حاول ثانيةً⁩"
  },
  "e9f0061f50b7": {
   "src": "A turning body with angular momentum L and inertia I carries the energy L²/2I. So the strike energy is now a sum of two such terms with nothing mixed, K = X² + Y². The <b>spin</b> part is X = (p₁ + p₂)/√(2·8/3) and the <b>fold</b> part is Y = (11p₂ − 5p₁)/16/√(2·7/96), both in √J. The strike (3.03, 4.03) carries 9.35 J of spin and 22.81 J of fold, together its 32.15 J.",
@@ -9758,6 +10074,10 @@
  "eb8c847136a0": {
   "src": "abstract: the gravity-free double pendulum solved in closed form by hyperelliptic quadratures",
   "tr": "الملخّص: النوّاس المزدوج بلا ثقالة محلولٌ بصيغةٍ مغلقة بتربيعات فوق ناقصية"
+ },
+ "ebb76a6a16f2": {
+  "src": "slip: d<tspan baseline-shift=\"sub\" font-size=\"75%\">B</tspan> &gt; 1",
+  "tr": "⁧انفلات: d<tspan baseline-shift=\"sub\" font-size=\"75%\">B</tspan> &gt; 1⁩"
  },
  "ebc06aec305d": {
   "src": "The rods' constraint forces at the pins do no work in any motion the pins allow, so they never appear: this is why two angles, not four coordinates and two unknown forces, are enough. The constants \\(-U_1 - U_2\\) hidden in <a href=\"#eq-1-8\">(1.8)</a> drop out of \\(\\partial\\mathcal L/\\partial\\theta_i\\), which is why the choice of the zero of \\(V\\) changes nothing in the motion.",
@@ -10123,6 +10443,10 @@
   "src": "chapter 17",
   "tr": "الفصل 17"
  },
+ "f30c920f5f37": {
+  "src": "straight: 1",
+  "tr": "⁧مستقيم: 1⁩"
+ },
  "f30e9070478b": {
   "src": "<i>A constant force</i> (or any force that does not weaken during the blow) gives \\(\\dot\\theta_i(t)/\\dot\\theta_i \\le t/t_b\\). Integrate once: \\(|\\theta_i(t)| \\le |\\dot\\theta_i|\\,t^2/(2t_b) \\le |\\dot\\theta_i|\\,t/2\\). Integrate again over the blow: \\(\\int_0^{t_b}|\\dot\\theta_i|\\,t/2\\,dt = |\\dot\\theta_i|\\,t_b^2/4\\). So",
   "tr": "<i>القوّة الثابتة</i> (أو أيّ قوّةٍ لا تضعف في أثناء الضربة) تعطي \\(\\dot\\theta_i(t)/\\dot\\theta_i \\le t/t_b\\). كامِل مرّة: \\(|\\theta_i(t)| \\le |\\dot\\theta_i|\\,t^2/(2t_b) \\le |\\dot\\theta_i|\\,t/2\\). وكامِل مرّةً أخرى على مدّة الضربة: \\(\\int_0^{t_b}|\\dot\\theta_i|\\,t/2\\,dt = |\\dot\\theta_i|\\,t_b^2/4\\). إذن"
@@ -10134,6 +10458,10 @@
  "f32e61736ed3": {
   "src": "A <b>fixed point</b> of \\(\\mathcal P\\) is a point that returns to itself after one flash: a closed orbit of the pendulum. Near it, \\(\\mathcal P\\) acts on a small displacement as the 2 × 2 matrix \\(D\\mathcal P\\). Its eigenvalues, the <b>multipliers</b> \\(\\Lambda\\), say what happens to a small displacement in one lap: along an eigenvector it is multiplied by \\(\\Lambda\\). The eigenvalues of a 2 × 2 matrix solve \\(\\Lambda^2 - (\\text{trace})\\,\\Lambda + \\text{determinant} = 0\\). With \\(\\det D\\mathcal P = 1\\) from <a href=\"#eq-4-8\">(4.8)</a>:",
   "tr": "<b>النقطة الثابتة</b> لـ \\(\\mathcal P\\) نقطةٌ تعود إلى نفسها بعد ومضة واحدة: مدار مغلق للنوّاس. وقربها يؤثّر \\(\\mathcal P\\) في الإزاحة الصغيرة كالمصفوفة 2 × 2 \\(D\\mathcal P\\). وقيمها الذاتية، <b>المضاعِفات</b> \\(\\Lambda\\)، تقول ما يحدث لإزاحة صغيرة في دورة واحدة: على امتداد متّجه ذاتي تُضرب في \\(\\Lambda\\). والقيم الذاتية لمصفوفة 2 × 2 تحقّق \\(\\Lambda^2 - (\\text{trace})\\,\\Lambda + \\text{determinant} = 0\\). ومع \\(\\det D\\mathcal P = 1\\) من <a href=\"#eq-4-8\">(4.8)</a>:"
+ },
+ "f3715620cdaf": {
+  "src": "strike 55° from spin: E = 3.04 X²",
+  "tr": "⁧ضربة على بعد 55° من الدوران: E = 3.04 X²⁩"
  },
  "f3816a208556": {
   "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">14.4</span>Pump and steer",
@@ -10490,6 +10818,10 @@
  "fb832c30335c": {
   "src": "time-scale factor: θ(ct) is a motion for the strike c<b>p</b> when g = 0",
   "tr": "عامل مقياس الزمن: θ(ct) حركةٌ للضربة c<b>p</b> حين g = 0"
+ },
+ "fb88b3c472f8": {
+  "src": "s = μ = 1/λ: long and light (left) to short and heavy (right)",
+  "tr": "⁧s = μ = 1/λ: من طويل وخفيف (يسارًا) إلى قصير وثقيل (يمينًا)⁩"
  },
  "fb91de2d1f1c": {
   "src": "How the eye is built (591)",

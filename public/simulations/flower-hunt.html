@@ -12,7 +12,7 @@
     <meta name="theme-color" content="#f5f1ea">
     <link rel="stylesheet" href="../styles/motion.css">
     <link rel="stylesheet" href="../styles/sim.css">
-    <link rel="stylesheet" href="../styles/fold.css"><link rel="stylesheet" href="../styles/i18n.css"><script src="../scripts/flip.js"></script><!--I18N-ALTERNATES--><!--/I18N-ALTERNATES-->
+    <link rel="stylesheet" href="../styles/fold.css"><link rel="stylesheet" href="../styles/i18n.css"><script src="../scripts/flip.js"></script><!--I18N-ALTERNATES--><link rel="alternate" hreflang="en" href="https://phyeinusul.com/simulations/flower-hunt.html" /><link rel="alternate" hreflang="de" href="https://phyeinusul.com/de/simulations/flower-hunt.html" /><link rel="alternate" hreflang="ar" href="https://phyeinusul.com/ar/simulations/flower-hunt.html" /><link rel="alternate" hreflang="x-default" href="https://phyeinusul.com/simulations/flower-hunt.html" /><!--/I18N-ALTERNATES-->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
     <style>
         .sim, .sim-top { max-width: 1560px; }
@@ -65,7 +65,7 @@
             <a href="driven-oscillator.html">9</a>
             <a href="wind-turbine.html">10</a>
             <a href="pendulum-control.html">11</a> <a href="guinness-kaggle.html">12</a> <a href="momentum-spirographs.html" aria-current="page">13</a> <a href="schrodinger-sphere.html">14</a> <a href="resonant-tunnelling.html">15</a> <a href="guinness-cart-control.html">16</a> <a href="living-scenes.html">17</a>
-        </nav><span class="lang-switch" role="group" aria-label="Language" translate="no"><!--I18N-SWITCH--><!--/I18N-SWITCH--></span>
+        </nav><span class="lang-switch" role="group" aria-label="Language" translate="no"><!--I18N-SWITCH--><a href="../simulations/flower-hunt.html" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../de/simulations/flower-hunt.html" hreflang="de" lang="de">Deutsch</a> · <a href="../ar/simulations/flower-hunt.html" hreflang="ar" lang="ar" dir="rtl">العربية</a><!--/I18N-SWITCH--></span>
     </header>
     <noscript><p style="padding:16px">This study needs JavaScript.</p></noscript>
 
@@ -346,9 +346,9 @@ function readouts(now) {
     const caught = maxu < Math.PI * 0.98 && n >= 6 && Math.min(nu, 1 - nu) < 0.2;   // one-petal resonance: each petal lands near the last, and the swing never goes over the top
     $('r-w').textContent = caught ? '±' + (maxu * 180 / Math.PI).toFixed(1) + '° about straight down' : 'turns all the way round';
     const v = $('r-verdict');
-    if (caught) v.textContent = 'Caught: each lobe lands close to the last, and the lobe direction swings about straight down like a pendulum. The petals pile up at the two turning points: wings. A butterfly.';
-    else if (nf.e < 2e-4 && nf.q !== 0) v.textContent = `Closes: δ/2π sits within ${nf.e.toExponential(1)} of ${nf.q}/${nf.k}, so the tip returns after ${nf.k} petals. A ${nf.k}-petal flower.`;
-    else v.textContent = `Not closed: δ/2π is ${nf.e.toFixed(4)} away from ${nf.q}/${nf.k}, so each round of ${nf.k} lobes lands a little further on and the lobes fill a disc.`;
+    if (caught) v.textContent = _t('Caught: each lobe lands close to the last, and the lobe direction swings about straight down like a pendulum. The petals pile up at the two turning points: wings. A butterfly.');
+    else if (nf.e < 2e-4 && nf.q !== 0) v.textContent = _t('Closes: δ/2π sits within {e} of {q}/{k}, so the tip returns after {k} petals. A {k}-petal flower.', { e: nf.e.toExponential(1), q: nf.q, k: nf.k });
+    else v.textContent = _t('Not closed: δ/2π is {e} away from {q}/{k}, so each round of {k} lobes lands a little further on and the lobes fill a disc.', { e: nf.e.toFixed(4), q: nf.q, k: nf.k });
     drawChart();
 }
 
@@ -391,7 +391,7 @@ function drawChart() {
     });
     cctx.textAlign = 'center';
     [0, 45, 90, 135, 180].forEach(dg => cctx.fillText(dg + '°', X(dg * Math.PI / 180), T + h + 15 * dpr));
-    cctx.fillText('kick direction α = atan2(p₂, p₁)', L + w / 2, Hh - 4 * dpr);
+    cctx.fillText(_t('kick direction α = atan2(p₂, p₁)'), L + w / 2, Hh - 4 * dpr);
     // the curve (mod 1, broken where it wraps or where the arms do not fold through)
     cctx.strokeStyle = '#3a322e'; cctx.lineWidth = 1.5 * dpr; cctx.beginPath();
     let pen = false, prev = null;

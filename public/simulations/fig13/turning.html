@@ -61,7 +61,7 @@ canvas { position:absolute; left:0; top:0; }
   <canvas id="cvDeck"></canvas>
 </div>
 <script src="../../vendor/katex/katex.min.js"></script>
-<script>
+<script>window._t = window._t || function (s, v) { var r = (window.I18N || {})[s]; if (typeof r !== 'string') r = s; return v ? r.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : r; };
 'use strict';
 const Q = new URLSearchParams(location.search);
 const THEME = Q.get('theme') === 'light' ? 'light' : 'dark', SCENE = Q.get('scene') === 'wheel' ? 'wheel' : 'butterfly';
@@ -167,9 +167,9 @@ function drawPresent(g, f, W, H) {
     // axis labels drawn on the sheet
     g.fillStyle = TH.muted; g.font = '17px "IBM Plex Mono"'; g.textAlign = 'center';
     const aT = clamp((c - 0.866) / 0.1, 0, 1), aS = clamp((s - 0.866) / 0.1, 0, 1);   // 'time' below 30 deg, 'sideways' above 60 deg
-    if (aT > 0) { g.globalAlpha = aT; g.fillText('time →', cx, cy + S * 2.3 + 26); g.globalAlpha = 1; }
-    if (aS > 0) { g.globalAlpha = aS; g.fillText('sideways position →', cx, cy + S * 2.3 + 26); g.globalAlpha = 1; }
-    g.save(); g.translate(cx - S * Math.max(L * c, 2.05 * s) - 28, cy); g.rotate(-Math.PI / 2); g.fillText('height', 0, 0); g.restore();
+    if (aT > 0) { g.globalAlpha = aT; g.fillText(_t('time →'), cx, cy + S * 2.3 + 26); g.globalAlpha = 1; }
+    if (aS > 0) { g.globalAlpha = aS; g.fillText(_t('sideways position →'), cx, cy + S * 2.3 + 26); g.globalAlpha = 1; }
+    g.save(); g.translate(cx - S * Math.max(L * c, 2.05 * s) - 28, cy); g.rotate(-Math.PI / 2); g.fillText(_t('height'), 0, 0); g.restore();
     // the curve, coloured by time, nearer parts brighter
     g.globalCompositeOperation = TH.add; g.lineJoin = 'round'; g.lineCap = 'butt';
     const step = 2;

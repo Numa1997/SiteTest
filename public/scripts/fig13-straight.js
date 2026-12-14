@@ -4,7 +4,7 @@
     'use strict';
     const $ = id => document.getElementById(id);
     if (!$('st-in')) return;
-    const IMG = '../images/fig13/';
+    const IMG = (window.I18N_ROOT || '../') + 'images/fig13/';
     const IS = 8 / 3, MU = 7 / 96;                                   // kg m^2: straight stick about the pin; the elbow's own inertia
     const a = 1 / Math.sqrt(2 * IS), b = Math.sqrt(MU / 2) / 7;      // X = a (p1 + p2),  Y = b (-30 p1 + 66 p2)
     const toXY = (p1, p2) => [a * (p1 + p2), b * (-30 * p1 + 66 * p2)];

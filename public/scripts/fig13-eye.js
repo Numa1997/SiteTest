@@ -295,7 +295,7 @@
     const stage = $('stage'); if (stage) { const sync = () => { night = stage.classList.contains('is-night'); draw(); }; new MutationObserver(sync).observe(stage, { attributes: true, attributeFilter: ['class'] }); night = stage.classList.contains('is-night'); }
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(cv.parentElement); else addEventListener('resize', fit);
     const im = new Image(); im.onload = () => { map = im; const o = document.createElement('canvas'); o.width = MW; o.height = MH; const oc = o.getContext('2d'); oc.drawImage(im, 0, 0); px = oc.getImageData(0, 0, MW, MH).data; makeBins(); lastStep = -1; draw(); };
-    im.src = '../images/fig13/chaos-map-rods-P20.png';
+    im.src = (window.I18N_ROOT || '../') + 'images/fig13/chaos-map-rods-P20.png';
     fit();
     window.__fig13eye = { demo: DEMO, stats: STATS, bins, mapV, setT: x => { t = x; playing = false; draw(); }, get t() { return t; }, pinAt };
 })();

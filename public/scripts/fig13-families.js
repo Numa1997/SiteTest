@@ -5,7 +5,7 @@
     'use strict';
     const $ = id => document.getElementById(id);
     if (!$('fam-in')) return;
-    const IMG = '../images/fig13/';
+    const IMG = (window.I18N_ROOT || '../') + 'images/fig13/';
     const PW = 20 * 16 / 9, PH = 20;                       // the sheet: p1 in ±35.56, p2 in ±20 kg m²/s
     const hsv = h => { const f = n => { const k = (n + h * 6) % 6; return Math.round(255 * (1 - .75 * Math.max(0, Math.min(k, 4 - k, 1)))); }; return `rgb(${f(5)},${f(3)},${f(1)})`; };
     const HUE = { 1: 0, 2: .08, 3: .14, 4: .30, 5: .47, 6: .56, 7: .66, 8: .76, 9: .86, 10: .94 };

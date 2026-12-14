@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var root = document.getElementById('ratios'); if (!root) return;
-  var INDEX = '../data/fig13/ratios/index.json', R2 = '/r2/', files = {}, pics = {};
+  var INDEX = (window.I18N_ROOT || '../') + 'data/fig13/ratios/index.json', R2 = '/r2/', files = {}, pics = {};
   /* mu and lam: nine values from 1/4 to 4 in factors of sqrt 2; the file names carry them as Python's '{:g}' writes them (6 digits) */
   var GRID = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map(function (k) { return Math.pow(2, k / 2); }), MID = 4, FACT = [0.5, 0.75, 1, 1.5, 2];
   var GLAB = ['1/4', '1/(2√2)', '1/2', '1/√2', '1', '√2', '2', '2√2', '4'];
@@ -87,12 +87,12 @@
       s = mu === 1 && lam === 1 ? _t('Equal rods, the pendulum of the rest of this page, drawn on spin and fold axes.') + ' ' :
         (mu === 1 ? _t('The lower rod is as heavy as the upper') : mu > 1 ? _t('The lower rod is {x} times as heavy as the upper', { x: frac(mu) }) : _t('The lower rod is {x} as heavy as the upper', { x: frac(mu) })) + ' ' +
         (lam === 1 ? _t('and as long.') : lam > 1 ? _t('and {x} times as long.', { x: frac(lam) }) : _t('and {x} as long.', { x: frac(lam) })) + ' ';
-      s += _t('Folded, the pendulum keeps {p}\u00a0% of its straight moment of inertia, so the lines stand at {a}°.', { p: fmt(mp.I_f / mp.I_s * 100, 1), a: fmt(mp.alpha_deg, 1) }) + ' ';
-      s += _t('Of all the strikes in this window, {p}\u00a0% are chaotic.', { p: fmt(mp.chaotic_share * 100, 1) });
+      s += _t('Folded, the pendulum keeps {p} % of its straight moment of inertia, so the lines stand at {a}°.', { p: fmt(mp.I_f / mp.I_s * 100, 1), a: fmt(mp.alpha_deg, 1) }) + ' ';
+      s += _t('Of all the strikes in this window, {p} % are chaotic.', { p: fmt(mp.chaotic_share * 100, 1) });
     } else if (mp.name === 'nat-offset-1e-6') {
-      s = _t('Equal rods, with the twin 100 times closer (1e-6 rad). The twins now need longer to part, so the dark ground grows at the edges of the bright band: {p}\u00a0% chaotic. The chaos is the same; the measure sees less of it in the same watch.', { p: fmt(mp.chaotic_share * 100, 1) });
+      s = _t('Equal rods, with the twin 100 times closer (1e-6 rad). The twins now need longer to part, so the dark ground grows at the edges of the bright band: {p} % chaotic. The chaos is the same; the measure sees less of it in the same watch.', { p: fmt(mp.chaotic_share * 100, 1) });
     } else {
-      s = _t('Equal rods, watched for τ = {w} instead of 20.87.', { w: fmt(mp.watch, 2) }) + ' ' + (mp.name === 'nat-tau-x4' ? _t('A longer watch gives slow chaos time to show: {p}\u00a0% chaotic.', { p: fmt(mp.chaotic_share * 100, 1) }) : _t('A shorter watch hides the slowest chaos: {p}\u00a0% chaotic.', { p: fmt(mp.chaotic_share * 100, 1) }));
+      s = _t('Equal rods, watched for τ = {w} instead of 20.87.', { w: fmt(mp.watch, 2) }) + ' ' + (mp.name === 'nat-tau-x4' ? _t('A longer watch gives slow chaos time to show: {p} % chaotic.', { p: fmt(mp.chaotic_share * 100, 1) }) : _t('A shorter watch hides the slowest chaos: {p} % chaotic.', { p: fmt(mp.chaotic_share * 100, 1) }));
     }
     return s;
   }
@@ -102,7 +102,7 @@
     else if (mp.name.indexOf('si-m') === 0) s = _t('Both rods weigh {m} kg. Same shape, same motion; only the push for a given motion scales with the mass.', { m: mp.m1 }) + ' ';
     else if (mp.name.indexOf('si-l') === 0) s = _t('Both rods are {l} m long. Same shape; the motion is larger, and slower by √(l/1 m).', { l: mp.l1 }) + ' ';
     else s = _t('Gravity is {g} m/s². Same shape; the pendulum\'s clock runs √(g/9.8) times as fast.', { g: fmt(mp.g, 2) }) + ' ';
-    return s + _t('Watched for 6.67 s, which is {w} in the pendulum\'s own time units √(l/g); {p}\u00a0% of the window is chaotic.', { w: fmt(mp.watch * Math.sqrt(mp.g / mp.l1), 2), p: fmt(mp.chaotic_share * 100, 1) });
+    return s + _t('Watched for 6.67 s, which is {w} in the pendulum\'s own time units √(l/g); {p} % of the window is chaotic.', { w: fmt(mp.watch * Math.sqrt(mp.g / mp.l1), 2), p: fmt(mp.chaotic_share * 100, 1) });
   }
 
   function render(force) {
@@ -136,13 +136,13 @@
     var nat = document.getElementById('rat-nat'), si = document.getElementById('rat-si');
     if (a) {
       readout(nat, [['μ, λ', frac(a.mu) + ', ' + frac(a.lam)], [_t('streak angle α'), fmt(a.alpha_deg, 1) + '°'],
-        [_t('energies (m₁gl₁)'), a.thresholds.map(function (x) { return fmt(x, 2); }).join(', ')], [_t('chaotic'), fmt(a.chaotic_share * 100, 1) + '\u00a0%'],
+        [_t('energies (m₁gl₁)'), a.thresholds.map(function (x) { return fmt(x, 2); }).join(', ')], [_t('chaotic'), fmt(a.chaotic_share * 100, 1) + ' %'],
         [_t('watch τ'), fmt(a.watch, 2)], [_t('shear C/B'), fmt(a.C / a.B, 3)]]);
       q(nat, '.rat__say').textContent = sayNat(a);
     }
     if (b) {
       readout(si, [['m, l, g', b.m1 + ' kg, ' + b.l1 + ' m, ' + fmt(b.g, 2) + ' m/s²'], [_t('fold lines'), siDirs(b).map(function (u) { return fmt(Math.atan2(u[1], u[0]) * 180 / Math.PI, 1) + '°'; }).join(', ') + ' ' + _t('from p₁ (±{a}° on spin and fold axes)', { a: fmt(b.alpha_deg, 1) })],
-        [_t('energies (J)'), b.thresholds.map(function (x) { return fmt(x, 1); }).join(', ')], [_t('chaotic'), fmt(b.chaotic_share * 100, 1) + '\u00a0%'],
+        [_t('energies (J)'), b.thresholds.map(function (x) { return fmt(x, 1); }).join(', ')], [_t('chaotic'), fmt(b.chaotic_share * 100, 1) + ' %'],
         [_t('watch'), '6.67 s = ' + fmt(b.watch * Math.sqrt(b.g / b.l1), 2) + ' √(l/g)'], [_t('steps'), String(b.steps)]]);
       q(si, '.rat__say').textContent = saySi(b);
     }
@@ -173,7 +173,7 @@
   function siMove(key) {
     var fig = document.getElementById('rat-si'), others = ['m', 'l', 'g'].filter(function (k) { return k !== key && st[k] !== 2; });
     others.forEach(function (k) { setVal('rat-' + k, k, 2); });
-    note(fig, others.length ? _t('One knob at a time was computed: {what} went back.', { what: others.map(function (k) { return k === 'm' ? _t('the mass') : k === 'l' ? _t('the length') : _t('gravity'); }).join(' ' + _t('and') + ' ') }) : '');
+    note(fig, others.length ? _t('One knob at a time was computed: {what} went back.', { what: others.map(function (k) { return k === 'm' ? _t('the mass') : k === 'l' ? _t('the length') : _t('gravity'); }).reduce(function (a, b) { return _t('{a} and {b}', { a: a, b: b }); }) }) : '');
   }
 
   /* one stored file from R2, checked against the SHA-256 and size of the index before use */
