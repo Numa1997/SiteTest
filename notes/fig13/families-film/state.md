@@ -49,6 +49,11 @@ Catalogue column 3 is the lap T = 2 t* (checked by integration).
 Honest limits: between two computed pictures the film cross-fades (it says so in the readout); the lines are found on a
 1280 x 720 grid watched 3 s with the first 4 passes of the upper rod, so families that need longer are absent.
 
+## Status 14 Dec 15:30 Berlin
+- The mass sweep was stopped by the 2 h background limit at 38 of 49 arrays (0.25 ... 2.1189 kg). Not restarted: the film's mass scene
+  now runs 1 -> 0.25 -> 2 -> 1 kg with the 37 pictures up to exactly 2.0 kg (m-00 ... m-36). The page filters values > 2.0001.
+- Full render done: 6270 frames, 209 s, `/mnt/project-files/films/family-lines-full-209s.mp4` (25 MB). Not on the site, not in R2.
+
 ## Left
 - Finish the sweep, paint, run `check_film.cjs` (the two picture checks fail until all pictures exist), contact sheet.
 - Test stills to Numa before the render (his rule of 8 Dec); render the MP4; R2 only with his yes; site only after his verdict.
