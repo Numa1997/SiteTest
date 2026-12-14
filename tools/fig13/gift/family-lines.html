@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the coloured lines are</title>
+<!-- Explainer film (1080 x 1920, 30 frames a second) made with the skill explainer-film. It explains Plate IV of the Fig. 13 book:
+     the coloured lines of repeating motions on the sheet of strikes, how one mark is found, what its colour counts, and how the
+     lines move when gravity and the lower rod's mass change. Every motion shown is integrated in this page with the step of
+     tools/fig13/chaos_map.py (RK4, 1/2400 s). The pictures of the lines are painted by tools/fig13/families_film/frames.py from
+     the arrays of sweep.py and are read from families-frames/ beside this page (data output, not in git).
+     Serve the repository root over HTTP; open the page to watch it loop, or use the skill's scripts to check and render it. -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../public/fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+canvas { position:absolute; left:28px; top:150px; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+.cap { position:absolute; left:42px; top:1206px; width:996px; }
+.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
+.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
+#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1 id="h1">What the coloured lines are</h1>
+  <canvas id="cv" width="1024" height="1024"></canvas>
+  <div class="cap" id="cap"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+  <div id="read"></div>
+</div>
+<script>
+'use strict';
+// ====================================================================== helpers
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => { u = clamp(u, 0, 1); return u * u * u * (u * (6 * u - 15) + 10); };
+const INK = '#f5f1ea', MUTED = '#b9a59b', ACC = '#e2a2aa', DARK = '#140d10', GOLD = '#ffd27a';
+const FPS = 30, W = 1024, PI = Math.PI;
+
+// ====================================================================== the machine: the equations of tools/fig13/chaos_map.py
+// Two equal uniform rods (1 kg, 1 m). Angles from hanging, momenta p1, p2 in kg m^2/s, step 1/2400 s, fourth-order Runge-Kutta.
+const HSTEP = 0.05 / 30 / 4;
+function coef(g, m2) { const m1 = 1, l1 = 1, l2 = 1, a1 = l1 / 2, a2 = l2 / 2; return { A: m1 * a1 * a1 + m1 * l1 * l1 / 12 + m2 * l1 * l1, B: m2 * a2 * a2 + m2 * l2 * l2 / 12, C: m2 * l1 * a2, U1: g * (m1 * a1 + m2 * l1), U2: g * m2 * a2 }; }
+function deriv(s, c) {
+    const d = s[0] - s[1], cs = Math.cos(d), sn = Math.sin(d), det = c.A * c.B - c.C * c.C * cs * cs;
+    const w1 = (c.B * s[2] - c.C * cs * s[3]) / det, w2 = (c.A * s[3] - c.C * cs * s[2]) / det, e = c.C * w1 * w2 * sn;
+    return [w1, w2, -e - c.U1 * Math.sin(s[0]), e - c.U2 * Math.sin(s[1])];
+}
+function rk4(s, h, c) {
+    const add = (u, k, v) => [u[0] + k * v[0], u[1] + k * v[1], u[2] + k * v[2], u[3] + k * v[3]];
+    const a = deriv(s, c), b = deriv(add(s, h / 2, a), c), d = deriv(add(s, h / 2, b), c), e = deriv(add(s, h, d), c);
+    return [0, 1, 2, 3].map(i => s[i] + h / 6 * (a[i] + 2 * b[i] + 2 * d[i] + e[i]));
+}
+const energy = (s, c) => { const cs = Math.cos(s[0] - s[1]), det = c.A * c.B - c.C * c.C * cs * cs; return (c.B * s[2] * s[2] - 2 * c.C * cs * s[2] * s[3] + c.A * s[3] * s[3]) / (2 * det) + c.U1 * (1 - Math.cos(s[0])) + c.U2 * (1 - Math.cos(s[1])); };
+// A strike (p1, p2) from hanging still, followed for T seconds: the two angles at every step.
+function run(p1, p2, T, c) {
+    const n = Math.round(T / HSTEP), q1 = new Float64Array(n + 1), q2 = new Float64Array(n + 1); let s = [0, 0, p1, p2];
+    for (let k = 1; k <= n; k++) { s = rk4(s, HSTEP, c); q1[k] = s[0]; q2[k] = s[1]; }
+    return { q1, q2, n, last: s, e0: energy([0, 0, p1, p2], c), e1: energy(s, c) };
+}
+// The test of tools/fig13/closed_map.py: the first time the upper rod is straight (theta1 = m pi) with the lower rod nearest to n pi;
+// returns the lower rod's signed miss s = theta2 - n pi and the time. With fixed, a miss of up to 1.5 rad from n pi is accepted.
+function pass(p1, p2, m, n, c, tmax, fixed) {
+    let s = [0, 0, p1, p2];
+    for (let k = 1; k <= Math.round(tmax / HSTEP); k++) {
+        const o = s; s = rk4(s, HSTEP, c); if (k * HSTEP < 0.02) continue;
+        const fa = Math.floor(o[0] / PI), fb = Math.floor(s[0] / PI);
+        if (fa !== fb) { const mm = Math.max(fa, fb), u = (mm * PI - o[0]) / (s[0] - o[0]), t2 = o[1] + u * (s[1] - o[1]), nn = Math.round(t2 / PI); if (mm === m && (nn === n || (fixed && Math.abs(t2 - n * PI) < 1.5))) return { s: t2 - n * PI, t: (k - 1 + u) * HSTEP }; }
+    }
+    return null;
+}
+const EARTH = coef(9.8, 1), NOG = coef(0, 1);
+// Three repeating strikes of the page's catalogue (public/scripts/fig13-catalogue-data.js) and one found with gravity off
+// (root of the same test along the row p2 = 6). The page tests each of them again below; see checks().
+const EX = {
+    clover: { p1: 5.1088768899, p2: 9.3148148148, n1: 1, n2: 5, c: EARTH, slow: 6 },
+    heart: { p1: 10.4214135163, p2: 1.9074074074, n1: 1, n2: 2, c: EARTH, slow: 4 },
+    fly: { p1: 7.8189491140, p2: 2.5740740741, n1: 0, n2: 2, c: EARTH, slow: 2.5 },
+    free: { p1: 2.9724652954, p2: 6, n1: 1, n2: 5, c: NOG, slow: 5 },
+    free2: { p1: 2 * 2.9724652954, p2: 12, n1: 1, n2: 5, c: NOG, slow: 5 },
+};
+const DP = 0.06;                                  // the near miss: the clover's strike with p1 larger by this much
+const ROW = { half: 0.1, n: 41 };                 // the row of strikes of scene 7: p1 within +-half of the clover's, n strikes
+
+// ====================================================================== colours: the table of public/scripts/fig13-families.js
+const HUE = { 1: 0, 2: .08, 3: .14, 4: .30, 5: .47, 6: .56, 7: .66, 8: .76, 9: .86, 10: .94 };
+function hueRGB(h) { const f = n => { const k = (n + h * 6) % 6; return Math.round(255 * (1 - .75 * Math.max(0, Math.min(k, 4 - k, 1)))); }; return [f(5), f(3), f(1)]; }
+function lobeRGB(n1, n2) { const k = Math.abs(n1 - n2); return n1 === 0 ? [255, 255, 255] : k === 0 ? [255, 210, 122] : HUE[k] !== undefined ? hueRGB(HUE[k]) : [87, 87, 87]; }
+const css = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+
+// ====================================================================== the scenes
+// [name, seconds, kicker, title, sentence]. Words in {braces} are numbers computed by this page at start-up.
+const SC = [
+    ['machine', 9, '1 · THE MACHINE', 'Two rods and one strike', 'Two rods hang from a pin. One strike sets them turning, and then nothing touches them again.'],
+    ['sheet', 11, '2 · THE SHEET', 'One point is one strike', 'Across is the angular momentum the strike gives the upper rod. Up is what it gives the lower rod.'],
+    ['straight', 11, '3 · THE TEST', 'Both rods straight at once', 'This strike is special. After {ts} seconds both rods stand on the vertical line at the same instant.'],
+    ['mirror', 13, '4 · WHY IT REPEATS', 'The second half is the first, mirrored', 'From that instant the rods replay the first half backwards and mirrored left to right. After {lap} seconds they hang again, moving as at the start.'],
+    ['lobes', 11, '5 · THE COLOUR', 'Count the lobes', 'In one lap the lower rod turns 5 times and the upper rod once. The tip draws 5 − 1 = 4 lobes. Four lobes are painted green.'],
+    ['miss', 11, '6 · A NEAR MISS', 'Strike a little harder', 'Now the lower rod is {miss} radians past straight when the upper rod is straight. This motion never repeats.'],
+    ['sign', 13, '7 · FINDING THEM', 'The miss changes sign', 'Slide the strike along a row. Where the miss passes through zero, a repeating motion sits. Mark that point.'],
+    ['heart', 10, '8 · ANOTHER ONE', 'One lobe is red', 'Here the lower rod turns twice while the upper rod turns once. The tip draws 2 − 1 = 1 lobe.'],
+    ['fly', 11, '9 · A BUTTERFLY', 'White: the upper rod only swings', 'Here the upper rod never goes over the top. It swings out and back while the lower rod turns twice.'],
+    ['lines', 11, '10 · ALL OF THEM', '921 600 strikes tested', 'Every pair of neighbouring strikes gets this test. The marks join into lines. Each line is one family of repeating motions.'],
+    ['legend', 12, '11 · THE COLOURS', 'What each colour says', 'White: the upper rod only swings. Gold: both rods turn equally often, no lobes. Red to pink: one to ten lobes. Grey: more.'],
+    ['g0', 10, '12 · NO GRAVITY', 'Switch gravity off', 'Every line becomes a straight spoke through the centre, the point of no strike at all.'],
+    ['spoke', 13, '13 · WHY SPOKES', 'Twice as hard, twice as fast', 'Without gravity a strike twice as hard runs the same motion at twice the speed. If one repeats, so does the other.'],
+    ['rise', 22, '14 · GRAVITY RETURNS', 'Turn gravity up', 'Far out the strike is hard and the spokes hardly move. Near the centre gravity bends them and breaks them.'],
+    ['eye', 9, '15 · ON EARTH', 'The picture of the book', 'At 9.8 metres per second squared these are the lines of Plate IV.'],
+    ['mass', 24, '16 · ANOTHER MACHINE', 'Change the lower rod’s mass', 'From a quarter of a kilogram to four kilograms. The lines move, and each keeps its colour, because a count of turns cannot change gradually.'],
+    ['end', 8, '17 · BACK', 'One kilogram again', 'Each line is a family of motions that repeat. Its colour is the number of lobes its tip draws.'],
+];
+
+// ====================================================================== the clock
+const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
+const sec = (name, f) => (f - ST[name][0]) / FPS;
+const ramp = (name, f, t0, dur) => ease((sec(name, f) - t0) / dur);
+const inScene = (name, f) => f >= ST[name][0] && f < ST[name][1];
+const fadeOut = (name, f) => 1 - ease((sec(name, f) - (ST[name][1] - ST[name][0]) / FPS + 0.6) / 0.6);
+
+// ====================================================================== the sheet of strikes: p1 across, p2 up
+const PW = 20 * 16 / 9, PH = 20, SHH = 576;
+const sheet = (p1, p2) => [W / 2 + p1 / PW * W / 2, SHH / 2 - p2 / PH * SHH / 2];
+let IDX = { g: [], m: [] }, IMG = { g: [], m: [] };
+function picture(g, kind, pos, alpha) {           // the painted lines at a position between two computed pictures (cross-fade)
+    const n = IMG[kind].length; if (!n || alpha <= 0.003) return; pos = clamp(pos, 0, n - 1); const i = Math.min(n - 1, Math.floor(pos)), u = pos - i;
+    g.save(); g.globalAlpha = alpha; g.drawImage(IMG[kind][i], 0, 0, W, SHH); if (u > 0.002 && i + 1 < n) { g.globalAlpha = alpha * u; g.drawImage(IMG[kind][i + 1], 0, 0, W, SHH); } g.restore();
+}
+function gravity(f) {                             // m/s^2 on screen
+    if (f < ST.g0[0]) return 9.8;
+    return 9.8 * (1 - ramp('g0', f, 1.2, 5)) + 9.8 * ramp('rise', f, 1.5, 19);
+}
+function mass(f) {                                // kg: 1 -> 0.25 -> 4 -> 1, eased along the logarithm
+    const a = ramp('mass', f, 1.5, 5), b = ramp('mass', f, 7.5, 9), c = ramp('mass', f, 17.5, 5.5), l = -2 * a + 4 * b - 2 * c;
+    return Math.pow(2, l);
+}
+const gPos = g => { const v = IDX.g; if (v.length < 2) return 0; return g / 9.8 * (v.length - 1); };
+const mPos = m => { const v = IDX.m; if (v.length < 2) return 0; return Math.log(m / v[0]) / Math.log(v[v.length - 1] / v[0]) * (v.length - 1); };
+
+// ====================================================================== drawing
+function label(g, txt, x, y, col, size, align, plate) {
+    size = size || 24; g.font = `${size}px "IBM Plex Mono", monospace`; const w = g.measureText(txt).width;
+    let x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; x0 = clamp(x0, 12, W - w - 12); y = clamp(y, size + 6, W - 14);
+    g.textAlign = 'left'; if (plate !== false) { g.fillStyle = 'rgba(20,13,16,.78)'; g.fillRect(x0 - 8, y - size + 2, w + 16, size + 12); } g.fillStyle = col || INK; g.fillText(txt, x0, y);
+}
+function mark(g, p1, p2, col, alpha, r) {
+    if (alpha <= 0.01) return; const q = sheet(p1, p2); g.save(); g.globalAlpha = alpha; g.beginPath(); g.arc(q[0], q[1], r || 9, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); g.restore();
+}
+function pulse(g, p1, p2, t) { if (t <= 0 || t >= 1) return; const q = sheet(p1, p2); g.save(); g.globalAlpha = 0.7 * (1 - t); g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.arc(q[0], q[1], 12 + 46 * ease(t), 0, 7); g.stroke(); g.restore(); }
+function axes(g, alpha) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.strokeStyle = 'rgba(245,241,234,.5)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, SHH / 2); g.lineTo(W, SHH / 2); g.moveTo(W / 2, 0); g.lineTo(W / 2, SHH); g.stroke();
+    g.strokeStyle = 'rgba(245,241,234,.28)'; g.strokeRect(1, 1, W - 2, SHH - 2);
+    label(g, 'upper rod p₁ →', W - 14, SHH / 2 + 38, INK, 23, 'right'); label(g, '↑ lower rod p₂', W / 2 + 14, 32, INK, 23);
+    label(g, '+35.6', W - 14, SHH / 2 - 14, MUTED, 20, 'right'); label(g, '−35.6', 14, SHH / 2 - 14, MUTED, 20); label(g, '+20 kg m²/s', W / 2 - 14, 30, MUTED, 20, 'right'); label(g, '−20', W / 2 - 14, SHH - 14, MUTED, 20, 'right'); g.restore();
+}
+// The pendulum: pin at (cx, cy), sc pixels per metre, angles from hanging.
+function pend(g, cx, cy, sc, q1, q2, alpha, col) {
+    if (alpha <= 0.01) return; const x1 = cx + sc * Math.sin(q1), y1 = cy + sc * Math.cos(q1), x2 = x1 + sc * Math.sin(q2), y2 = y1 + sc * Math.cos(q2);
+    g.save(); g.globalAlpha = alpha; g.lineCap = 'round'; g.strokeStyle = col || INK; g.lineWidth = Math.max(5, sc * 0.07); g.beginPath(); g.moveTo(cx, cy); g.lineTo(x1, y1); g.stroke();
+    g.strokeStyle = ACC; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    g.fillStyle = DARK; g.strokeStyle = INK; g.lineWidth = 2.5; for (const p of [[cx, cy], [x1, y1]]) { g.beginPath(); g.arc(p[0], p[1], Math.max(5, sc * 0.05), 0, 7); g.fill(); g.stroke(); }
+    g.fillStyle = INK; g.beginPath(); g.arc(x2, y2, Math.max(4, sc * 0.04), 0, 7); g.fill(); g.restore();
+}
+// The path of the lower rod's tip from step k0 to step k1 of a stored run.
+function trace(g, tr, cx, cy, sc, k0, k1, col, lw, alpha) {
+    if (alpha <= 0.01 || k1 <= k0) return; g.save(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'round'; g.beginPath();
+    for (let k = k0; k <= k1; k += 2) { const x = cx + sc * (Math.sin(tr.q1[k]) + Math.sin(tr.q2[k])), y = cy + sc * (Math.cos(tr.q1[k]) + Math.cos(tr.q2[k])); k === k0 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); g.restore();
+}
+function vertical(g, cx, cy, sc, alpha) { if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha; g.strokeStyle = GOLD; g.lineWidth = 2; g.setLineDash([9, 8]); g.beginPath(); g.moveTo(cx, cy - 2.15 * sc); g.lineTo(cx, cy + 2.15 * sc); g.stroke(); g.restore(); }
+
+// ====================================================================== what the pendulum does in each frame
+// The box of the pendulum (lower left) and the box of the tip's drawing (lower right).
+const BOX = { cx: 214, cy: 808, sc: 92 }, TIP = { cx: 736, cy: 808, sc: 92 }, BIG = { cx: 512, cy: 288, sc: 132 };
+let TR = {}, NEAR = null, ROWS = [];
+const stepAt = (tr, t) => clamp(Math.round(t / HSTEP), 0, tr.n);
+function show(f) {                                // which run, which step, where; null when the boxes are empty
+    const o = { ex: null, k: 0, kTrace: [0, 0], a: 0, big: 0 };
+    const lapSteps = e => Math.round(2 * e.tstar / HSTEP);
+    if (f < ST.straight[0]) {
+        const e = EX.clover, t = Math.max(0, (f / FPS - 2.6) / e.slow); o.ex = 'clover'; o.k = stepAt(TR.clover, t % (2 * e.tstar)); o.a = ramp('machine', f, 0.2, 1.2); o.big = 1 - ramp('sheet', f, 0.4, 2.2);
+    } else if (f < ST.lobes[0]) {
+        const e = EX.clover, t1 = clamp((sec('straight', f) - 1.6) / e.slow, 0, e.tstar), t2 = clamp((sec('mirror', f) - 2.4) / e.slow, 0, e.tstar); o.ex = 'clover'; o.k = stepAt(TR.clover, t1 + t2); o.a = 1; o.kTrace = [0, o.k];
+    } else if (f < ST.miss[0]) {
+        const e = EX.clover, t = (sec('lobes', f) / e.slow) % (2 * e.tstar); o.ex = 'clover'; o.k = stepAt(TR.clover, t); o.a = 1; o.kTrace = [0, lapSteps(e)];
+    } else if (f < ST.sign[0]) {
+        o.ex = 'near'; o.k = stepAt(NEAR.tr, clamp((sec('miss', f) - 1.6) / EX.clover.slow, 0, NEAR.t)); o.a = 1;
+    } else if (f < ST.heart[0]) { o.ex = 'row'; o.a = 1;
+    } else if (f < ST.lines[0]) {
+        const name = f < ST.fly[0] ? 'heart' : 'fly', e = EX[name], t = Math.max(0, (sec(name, f) - 1) / e.slow); o.ex = name; o.k = stepAt(TR[name], t % (2 * e.tstar)); o.kTrace = [0, t >= 2 * e.tstar ? lapSteps(e) : o.k];
+        o.a = ramp(name, f, 0, 0.8) * (name === 'heart' ? fadeOut('heart', f) : 1 - ramp('lines', f, 0, 1));
+    } else if (f < ST.spoke[0]) { o.ex = 'fly'; o.k = 0; o.kTrace = [0, lapSteps(EX.fly)]; o.a = 1 - ramp('lines', f, 0.3, 1.2);
+    } else if (f < ST.rise[0]) {
+        const e = EX.free, t = Math.max(0, (sec('spoke', f) - 1.5) / e.slow); o.ex = 'free'; o.k = stepAt(TR.free, t % (2 * e.tstar)); o.kTrace = [0, lapSteps(e)]; o.a = ramp('spoke', f, 0.4, 1) * fadeOut('spoke', f);
+    }
+    return o;
+}
+function rowAt(f) {                               // the sliding strike of scene 7: position along the row, 0 .. n-1 (it ends on the root, the middle)
+    const a = ramp('sign', f, 1.2, 4.2), b = ramp('sign', f, 6.2, 3.6); return lerp(lerp(ROW.n - 1, 0, a), (ROW.n - 1) / 2, b);
+}
+const rowMiss = pos => { const i = Math.min(ROW.n - 2, Math.floor(pos)), u = pos - i; return lerp(ROWS[i].s, ROWS[i + 1].s, u); };
+
+// ====================================================================== captions
+function captions(f) {
+    let k = SC.findIndex(s => f < ST[s[0]][1]); if (k < 0) k = SC.length - 1;
+    const t = sec(SC[k][0], f), left = (ST[SC[k][0]][1] - f) / FPS, last = k === SC.length - 1, el = $('cap');
+    if (el.dataset.k !== String(k)) { el.dataset.k = String(k); for (let i = 0; i < 3; i++) el.children[i].textContent = SC[k][2 + i]; }
+    for (let i = 0; i < 3; i++) { const up = ease((t - 0.15 - i * 0.28) / 0.7), a = up * (last ? 1 : 1 - ease((0.45 - left) / 0.45)); el.children[i].style.opacity = a.toFixed(3); el.children[i].style.transform = `translateY(${((1 - up) * 22).toFixed(1)}px)`; }
+}
+
+// ====================================================================== the lower panel: legend and gauges
+function legend(g, alpha) {
+    if (alpha <= 0.01) return; g.save(); g.globalAlpha = alpha;
+    const chip = (x, y, c, txt) => { g.fillStyle = css(c); g.fillRect(x, y - 22, 44, 28); g.strokeStyle = 'rgba(245,241,234,.5)'; g.lineWidth = 1; g.strokeRect(x, y - 22, 44, 28); label(g, txt, x + 56, y, INK, 23, 'left', false); };
+    chip(24, 640, [255, 255, 255], 'upper rod only swings'); chip(420, 640, [255, 210, 122], 'no lobes'); chip(640, 640, [87, 87, 87], 'more than ten lobes');
+    label(g, 'lobes', 24, 712, MUTED, 23, 'left', false);
+    for (let k = 1; k <= 10; k++) { const x = 130 + (k - 1) * 88; g.fillStyle = css(hueRGB(HUE[k])); g.fillRect(x, 690, 44, 28); label(g, String(k), x + 52, 712, INK, 23, 'left', false); }
+    g.restore();
+}
+function gauge(g, alpha, u, text, left, right, ticks) {
+    if (alpha <= 0.01) return; const x0 = 90, x1 = 934, y = 900, x = lerp(x0, x1, clamp(u, 0, 1)); g.save(); g.globalAlpha = alpha;
+    g.strokeStyle = 'rgba(245,241,234,.4)'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
+    g.strokeStyle = ACC; g.lineWidth = 6; g.beginPath(); g.moveTo(x0, y); g.lineTo(x, y); g.stroke();
+    (ticks || []).forEach(tk => { const xt = lerp(x0, x1, tk[0]); g.strokeStyle = 'rgba(245,241,234,.6)'; g.lineWidth = 2; g.beginPath(); g.moveTo(xt, y - 12); g.lineTo(xt, y + 12); g.stroke(); label(g, tk[1], xt, y + 50, MUTED, 22, 'center', false); });
+    g.fillStyle = INK; g.beginPath(); g.arc(x, y, 13, 0, 7); g.fill();
+    g.font = '54px "Instrument Serif", serif'; g.fillStyle = INK; g.textAlign = 'center'; g.fillText(text, W / 2, y - 52);
+    if (left) label(g, left, x0, y + 50, MUTED, 22, 'center', false); if (right) label(g, right, x1, y + 50, MUTED, 22, 'center', false); g.restore();
+}
+
+// ====================================================================== one frame
+function renderFrame(f) {
+    f = clamp(Math.round(f), 0, TOTAL - 1);
+    const g = $('cv').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = DARK; g.fillRect(0, 0, W, W);
+    const o = show(f), clover = EX.clover, cCol = css(lobeRGB(1, 5));
+
+    // ---- the sheet: the painted lines, the axes, the marks
+    const linesA = ramp('lines', f, 1.2, 4);
+    if (f >= ST.lines[0]) { if (f < ST.mass[0]) picture(g, 'g', gPos(gravity(f)), linesA); else picture(g, 'm', mPos(mass(f)), 1); }
+    axes(g, ramp('sheet', f, 1.6, 1.6) * (f >= ST.lines[0] ? lerp(1, 0.55, linesA) : 1));
+    const dotsOut = f >= ST.g0[0] ? 1 - ramp('g0', f, 0.4, 1) : 1;
+    if (f >= ST.sheet[0]) {
+        const tm = sec('sheet', f) - 4.2, painted = ramp('lobes', f, 6, 1.5); mark(g, clover.p1, clover.p2, painted > 0.5 ? cCol : INK, ease(tm / 0.7) * dotsOut); pulse(g, clover.p1, clover.p2, tm / 1.4); pulse(g, clover.p1, clover.p2, (sec('lobes', f) - 6) / 1.4);
+        if (f < ST.miss[0] && tm > 0.6) { const q = sheet(clover.p1, clover.p2); g.globalAlpha = ease((tm - 0.6) / 0.6) * (f >= ST.lobes[0] ? fadeOut('lobes', f) : 1); label(g, `(${clover.p1.toFixed(2)}, ${clover.p2.toFixed(2)}) kg m²/s`, q[0] + 20, q[1] - 16, INK, 23); g.globalAlpha = 1; }
+    }
+    if (inScene('miss', f)) { const a = ramp('miss', f, 0.3, 0.8) * fadeOut('miss', f), q = sheet(clover.p1, clover.p2); g.globalAlpha = a; label(g, `p₁ + ${DP.toFixed(2)}: ${(DP / (2 * PW) * 1280).toFixed(1)} picture columns to the right`, q[0] + 20, q[1] + 44, INK, 22); g.globalAlpha = 1; }
+    if (f >= ST.heart[0]) { const t = sec('heart', f) - 0.6; mark(g, EX.heart.p1, EX.heart.p2, css(lobeRGB(1, 2)), ease(t / 0.7) * dotsOut); pulse(g, EX.heart.p1, EX.heart.p2, t / 1.4); }
+    if (f >= ST.fly[0]) { const t = sec('fly', f) - 0.6; mark(g, EX.fly.p1, EX.fly.p2, '#fff', ease(t / 0.7) * dotsOut); pulse(g, EX.fly.p1, EX.fly.p2, t / 1.4); }
+    if (inScene('spoke', f)) {                    // the spoke through the two strikes, gravity off
+        const a = ramp('spoke', f, 0.6, 1.2) * fadeOut('spoke', f), e = EX.free, q0 = sheet(0, 0), q3 = sheet(3.1 * e.p1, 3.1 * e.p2); g.save(); g.globalAlpha = a * 0.9; g.strokeStyle = INK; g.lineWidth = 2; g.setLineDash([8, 7]); g.beginPath(); g.moveTo(q0[0], q0[1]); g.lineTo(q3[0], q3[1]); g.stroke(); g.restore();
+        mark(g, e.p1, e.p2, cCol, a); mark(g, EX.free2.p1, EX.free2.p2, cCol, a * ramp('spoke', f, 3.4, 0.8)); pulse(g, EX.free2.p1, EX.free2.p2, (sec('spoke', f) - 3.4) / 1.4);
+        const qa = sheet(e.p1, e.p2), qb = sheet(EX.free2.p1, EX.free2.p2); g.globalAlpha = a; label(g, `lap ${(2 * e.tstar).toFixed(3)} s`, qa[0] + 22, qa[1] + 10, INK, 23); g.globalAlpha = a * ramp('spoke', f, 3.8, 0.8); label(g, `2 × the strike: lap ${(2 * EX.free2.tstar).toFixed(3)} s`, qb[0] + 22, qb[1] + 10, INK, 23); g.globalAlpha = 1;
+    }
+
+    // ---- the pendulum and the drawing of its tip
+    if (o.ex && o.a > 0.01) {
+        const P = { cx: lerp(BOX.cx, BIG.cx, o.big), cy: lerp(BOX.cy, BIG.cy, o.big), sc: lerp(BOX.sc, BIG.sc, o.big) };
+        if (o.ex === 'row') {                     // frozen at the instant the upper rod is straight, for the sliding strike
+            const pos = rowAt(f), s = rowMiss(pos), a = fadeOut('sign', f), p1 = lerp(ROWS[0].p1, ROWS[ROW.n - 1].p1, pos / (ROW.n - 1));
+            vertical(g, P.cx, P.cy, P.sc, a); pend(g, P.cx, P.cy, P.sc, PI, 5 * PI + s, a); label(g, 'upper rod straight', P.cx, 1004, MUTED, 21, 'center', false);
+            // the graph of the miss against p1
+            const gx = v => lerp(480, 990, (v - ROWS[0].p1) / (ROWS[ROW.n - 1].p1 - ROWS[0].p1)), gy = v => 808 - v * 230; g.save(); g.globalAlpha = a;
+            g.strokeStyle = 'rgba(245,241,234,.5)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(470, 808); g.lineTo(1000, 808); g.stroke();
+            g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); ROWS.forEach((r, i) => i ? g.lineTo(gx(r.p1), gy(r.s)) : g.moveTo(gx(r.p1), gy(r.s))); g.stroke();
+            label(g, 'miss s (radians)', 480, 630, INK, 22, 'left', false); label(g, '0', 462, 816, MUTED, 21, 'right', false); label(g, `p₁ = ${ROWS[0].p1.toFixed(2)}`, 480, 1004, MUTED, 21, 'left', false); label(g, ROWS[ROW.n - 1].p1.toFixed(2), 990, 1004, MUTED, 21, 'right', false);
+            g.fillStyle = Math.abs(s) < 0.004 ? cCol : INK; g.beginPath(); g.arc(gx(p1), gy(s), 10, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); g.restore();
+            pulse(g, clover.p1, clover.p2, (sec('sign', f) - 9.8) / 1.4);
+        } else {
+            const tr = o.ex === 'near' ? NEAR.tr : TR[o.ex], e = o.ex === 'near' ? null : EX[o.ex], col = e ? css(lobeRGB(e.n1, e.n2)) : INK;
+            const frozen = (inScene('straight', f) && o.k >= stepAt(tr, clover.tstar)) || (inScene('mirror', f) && sec('mirror', f) < 2.4) || (o.ex === 'near' && o.k >= stepAt(tr, NEAR.t));
+            vertical(g, P.cx, P.cy, P.sc, o.a * (frozen ? ramp(inScene('mirror', f) ? 'straight' : (o.ex === 'near' ? 'miss' : 'straight'), f, o.ex === 'near' ? 1.6 + NEAR.t * clover.slow : 1.6 + clover.tstar * clover.slow, 0.6) : 0) * (inScene('mirror', f) ? 1 - ramp('mirror', f, 2.4, 0.8) : 1));
+            // the tip's drawing, in its own box (and faintly behind the pendulum)
+            if (o.kTrace[1] > 0) {
+                const half = e ? Math.round(e.tstar / HSTEP) : 0, two = inScene('mirror', f) || inScene('straight', f);
+                trace(g, tr, TIP.cx, TIP.cy, TIP.sc, o.kTrace[0], two ? Math.min(o.kTrace[1], half) : o.kTrace[1], two ? INK : col, 3.5, o.a);
+                if (two && o.kTrace[1] > half) trace(g, tr, TIP.cx, TIP.cy, TIP.sc, half, o.kTrace[1], ACC, 3.5, o.a);
+                g.globalAlpha = o.a; label(g, 'the path of the tip', TIP.cx, 1004, MUTED, 21, 'center', false); g.globalAlpha = 1;
+                if (inScene('lobes', f)) { const a = ramp('lobes', f, 2.2, 1) * fadeOut('lobes', f); g.globalAlpha = a; [[736, 660], [826, 760], [736, 950], [646, 760]].forEach((q, i) => label(g, String(i + 1), q[0], q[1], GOLD, 30, 'center')); g.globalAlpha = 1; }
+            }
+            pend(g, P.cx, P.cy, P.sc, tr.q1[o.k], tr.q2[o.k], o.a);
+            if (o.ex === 'near' && frozen) {      // the miss, as an arc at the elbow
+                const a = ramp('miss', f, 1.9 + NEAR.t * clover.slow, 0.7) * fadeOut('miss', f), x1 = P.cx + P.sc * Math.sin(tr.q1[o.k]), y1 = P.cy + P.sc * Math.cos(tr.q1[o.k]); g.save(); g.globalAlpha = a; g.strokeStyle = GOLD; g.lineWidth = 4; g.beginPath();
+                const a0 = PI / 2 - PI, a1 = PI / 2 - tr.q2[o.k]; g.arc(x1, y1, 0.55 * P.sc, Math.min(a0, a1 % (2 * PI) - (a1 % (2 * PI) > PI ? 2 * PI : 0)), Math.max(a0, a1 % (2 * PI) - (a1 % (2 * PI) > PI ? 2 * PI : 0))); g.stroke(); g.restore(); g.globalAlpha = a; label(g, `miss ${NEAR.s.toFixed(2)} rad`, x1 + 0.7 * P.sc, y1 - 0.5 * P.sc, GOLD, 24); g.globalAlpha = 1;
+            }
+            if (o.ex === 'free' && inScene('spoke', f)) { g.globalAlpha = o.a; label(g, 'gravity off', P.cx, 630, MUTED, 21, 'center', false); g.globalAlpha = 1; }
+        }
+    }
+
+    // ---- legend and gauges
+    const legA = f < ST.spoke[0] ? ramp('legend', f, 0.5, 1.2) * (1 - ramp('spoke', f, -0.8, 0.8)) : ramp('rise', f, 0, 1);
+    legend(g, f >= ST.legend[0] ? legA : 0);
+    if (f >= ST.g0[0] && f < ST.mass[0]) { const a = (f < ST.spoke[0] ? ramp('g0', f, 0.3, 1) * (1 - ramp('spoke', f, -0.8, 0.8)) : ramp('rise', f, 0, 1)) * (f >= ST.eye[0] ? fadeOut('eye', f) : 1), gv = gravity(f); gauge(g, a, gv / 9.8, `g = ${gv.toFixed(2)} m/s²`, '0', '9.8 Earth'); }
+    if (f >= ST.mass[0]) { const mv = mass(f), a = ramp('mass', f, 0.2, 1); gauge(g, a, Math.log2(mv * 4) / 4, `lower rod ${mv.toFixed(2)} kg`, null, null, [[0, '¼'], [0.25, '½'], [0.5, '1 kg'], [0.75, '2'], [1, '4']]); }
+    captions(f); readout(f, o);
+}
+function readout(f, o) {
+    const c = EX.clover; let t = '';
+    if (f < ST.sheet[0]) t = 'two equal rods: 1 kg and 1 m each\nshown 6 times slower than life';
+    else if (f < ST.straight[0]) t = 'across  p₁ from −35.6 to +35.6 kg m²/s\nup      p₂ from −20 to +20 kg m²/s';
+    else if (f < ST.lobes[0]) { const tt = o.k * HSTEP; t = `time since the strike  ${tt.toFixed(3)} s\nstraight together at   ${c.tstar.toFixed(3)} s   lap ${(2 * c.tstar).toFixed(3)} s`; }
+    else if (f < ST.miss[0]) t = 'turns per lap: upper 1, lower 5\nlobes = 5 − 1 = 4';
+    else if (f < ST.sign[0]) t = `strike (${(c.p1 + DP).toFixed(2)}, ${c.p2.toFixed(2)}) kg m²/s\nmiss s = θ₂ − 5π = ${NEAR.s.toFixed(3)} rad at ${NEAR.t.toFixed(3)} s`;
+    else if (f < ST.heart[0]) { const pos = rowAt(f), p1 = lerp(ROWS[0].p1, ROWS[ROW.n - 1].p1, pos / (ROW.n - 1)), s = rowMiss(pos); t = `p₁ = ${p1.toFixed(3)}   p₂ = ${c.p2.toFixed(3)} kg m²/s\nmiss s = ${(s < 0 ? '−' : '+') + Math.abs(s).toFixed(3)} rad`; }
+    else if (f < ST.fly[0]) t = `strike (${EX.heart.p1.toFixed(2)}, ${EX.heart.p2.toFixed(2)})   lap ${(2 * EX.heart.tstar).toFixed(3)} s\nturns per lap: upper 1, lower 2   shown 4 times slower`;
+    else if (f < ST.lines[0]) t = `strike (${EX.fly.p1.toFixed(2)}, ${EX.fly.p2.toFixed(2)})   lap ${(2 * EX.fly.tstar).toFixed(3)} s\nturns per lap: upper 0, lower 2   shown 2.5 times slower`;
+    else if (f < ST.legend[0]) t = `strikes tested  ${Math.round(921600 * ramp('lines', f, 1.2, 4)).toLocaleString('en').replace(/,/g, ' ')}\n1280 across × 720 up, watched for 3 s`;
+    else if (f < ST.g0[0]) t = 'colour = lobes = | turns of the lower rod\n                   − turns of the upper rod |';
+    else if (f < ST.spoke[0]) t = `g = ${gravity(f).toFixed(2)} m/s²`;
+    else if (f < ST.rise[0]) t = `lap ${(2 * EX.free.tstar).toFixed(3)} s  →  ${(2 * EX.free2.tstar).toFixed(3)} s\nratio ${(EX.free.tstar / EX.free2.tstar).toFixed(4)}`;
+    else if (f < ST.mass[0]) t = `g = ${gravity(f).toFixed(2)} m/s²\n${IDX.g.length} computed pictures, blended in between`;
+    else t = `lower rod ${mass(f).toFixed(2)} kg, upper rod 1 kg, g = 9.8 m/s²\n${IDX.m.length} computed pictures, blended in between`;
+    if ($('read').textContent !== t) $('read').textContent = t;
+}
+
+// ====================================================================== the film proves its own numbers
+function readBack(img, p1, p2) {                  // the brightest pixel of a painted picture within 4 px of a strike
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = SHH; const x = cv.getContext('2d'); x.drawImage(img, 0, 0, W, SHH); const q = sheet(p1, p2), d = x.getImageData(Math.round(q[0]) - 4, Math.round(q[1]) - 4, 9, 9).data; let best = [0, 0, 0], sum = -1;
+    for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > sum) { sum = d[i] + d[i + 1] + d[i + 2]; best = [d[i], d[i + 1], d[i + 2]]; } return best;
+}
+const hueOf = c => { const mx = Math.max(...c), mn = Math.min(...c), d = mx - mn; if (d < 1) return NaN; let h = mx === c[0] ? ((c[1] - c[2]) / d) % 6 : mx === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4; return ((h * 60) + 360) % 360; };
+function checks() {
+    const out = [], add = (name, pass, value) => out.push({ name, pass: !!pass, value: String(value) });
+    for (const k of Object.keys(EX)) { const e = EX[k], tr = TR[k]; add(`${k}: both rods straight together (miss at the test)`, Math.abs(e.miss) < 2e-5, `${e.miss.toExponential(1)} rad at ${e.tstar.toFixed(6)} s`);
+        const d1 = tr.last[0] - 2 * PI * e.n1, d2 = tr.last[1] - 2 * PI * e.n2; add(`${k}: after one lap the rods hang again, turned (${e.n1}, ${e.n2}) times`, Math.hypot(d1, d2) < 0.02, `off by ${Math.hypot(d1, d2).toExponential(1)} rad`);
+        add(`${k}: after one lap the momenta are those of the strike`, Math.hypot(tr.last[2] - e.p1, tr.last[3] - e.p2) < 0.05, Math.hypot(tr.last[2] - e.p1, tr.last[3] - e.p2).toExponential(1));
+        add(`${k}: energy kept by the integrator`, Math.abs(tr.e1 - tr.e0) < 1e-6 * Math.max(1, tr.e0), `${tr.e0.toFixed(3)} J, drift ${(tr.e1 - tr.e0).toExponential(1)}`); }
+    add('near miss: not closed', Math.abs(NEAR.s) > 0.05, `${NEAR.s.toFixed(4)} rad`);
+    add('the miss changes sign once along the row, at its middle', ROWS[0].s * ROWS[ROW.n - 1].s < 0 && Math.abs(ROWS[(ROW.n - 1) / 2].s) < 2e-5 && ROWS.filter((r, i) => i && r.s * ROWS[i - 1].s < 0).length <= 2, `${ROWS[0].s.toFixed(3)} … ${ROWS[(ROW.n - 1) / 2].s.toExponential(1)} … ${ROWS[ROW.n - 1].s.toFixed(3)}`);
+    add('gravity off: twice the strike closes too, in half the time', Math.abs(EX.free.tstar / EX.free2.tstar - 2) < 1e-4, (EX.free.tstar / EX.free2.tstar).toFixed(6));
+    const cap = (name, word) => add(`caption ${name} carries the computed number`, SC.find(s => s[0] === name)[4].includes(word), word);
+    cap('straight', EX.clover.tstar.toFixed(3)); cap('mirror', (2 * EX.clover.tstar).toFixed(3)); cap('miss', Math.abs(NEAR.s).toFixed(2));
+    add('pictures of the gravity sweep', IMG.g.length >= 2 && IDX.g[0] === 0 && Math.abs(IDX.g[IDX.g.length - 1] - 9.8) < 1e-9, `${IMG.g.length}, g from ${IDX.g[0]} to ${IDX.g[IDX.g.length - 1]}`);
+    add('pictures of the mass sweep', IMG.m.length >= 2 && Math.abs(mPos(1) - (IMG.m.length - 1) / 2) < 1e-6, `${IMG.m.length}, mass from ${IDX.m[0]} to ${IDX.m[IDX.m.length - 1]} kg`);
+    if (IMG.g.length && Math.abs(IDX.g[IDX.g.length - 1] - 9.8) < 1e-9) for (const k of ['clover', 'heart', 'fly']) { const e = EX[k], want = lobeRGB(e.n1, e.n2), got = readBack(IMG.g[IMG.g.length - 1], e.p1, e.p2), lit = got[0] + got[1] + got[2] > 150;
+        const ok = k === 'fly' ? lit && Math.max(...got) - Math.min(...got) < 60 : lit && Math.abs(((hueOf(got) - hueOf(want) + 540) % 360) - 180) < 25; add(`${k}: its strike lies on a painted line of its colour (pixel read back at g = 9.8)`, ok, `painted ${got}, table ${want}`); }
+    add('gravity is 9.8 before the switch, 0 in the spoke scene, 9.8 again at the end of the rise', gravity(ST.g0[0]) === 9.8 && Math.abs(gravity(ST.spoke[0] + 30)) < 1e-9 && Math.abs(gravity(ST.eye[0]) - 9.8) < 1e-9, `${gravity(ST.g0[0])}, ${gravity(ST.spoke[0] + 30)}, ${gravity(ST.eye[0])}`);
+    add('the mass returns to 1 kg', Math.abs(mass(ST.end[0]) - 1) < 1e-9 && Math.abs(mass(ST.mass[0] + 7 * FPS) - 0.25) < 1e-9 && Math.abs(mass(ST.mass[0] + 17 * FPS) - 4) < 1e-9, `${mass(ST.mass[0] + 7 * FPS)}, ${mass(ST.mass[0] + 17 * FPS)}, ${mass(ST.end[0])}`);
+    SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
+    return out;
+}
+
+// ====================================================================== start-up
+window.renderFrame = renderFrame;
+function fit() { const cw = document.documentElement.clientWidth, ch = document.documentElement.clientHeight, s = Math.min(cw / 1080, ch / 1920); $('stage').style.transform = `translate(${Math.max(0, (cw - 1080 * s) / 2)}px, 0) scale(${s})`; }
+(async () => {
+    fit(); addEventListener('resize', fit);
+    // the motions, computed once and stored by time
+    for (const k of Object.keys(EX)) { const e = EX[k], t = pass(e.p1, e.p2, e.n1, e.n2, e.c, 4); e.tstar = t.t; e.miss = t.s; TR[k] = run(e.p1, e.p2, 2 * e.tstar, e.c); }
+    { const c = EX.clover, t = pass(c.p1 + DP, c.p2, 1, 5, EARTH, 4, true); NEAR = { s: t.s, t: t.t, tr: run(c.p1 + DP, c.p2, t.t, EARTH) };
+      for (let i = 0; i < ROW.n; i++) { const p1 = c.p1 + ROW.half * (2 * i / (ROW.n - 1) - 1); ROWS.push({ p1, s: pass(p1, c.p2, 1, 5, EARTH, 4, true).s }); } }
+    const fill = { ts: EX.clover.tstar.toFixed(3), lap: (2 * EX.clover.tstar).toFixed(3), miss: Math.abs(NEAR.s).toFixed(2) };
+    SC.forEach(s => { s[4] = s[4].replace(/\{(\w+)\}/g, (_, k) => fill[k]); });
+    // the painted lines
+    const dir = Q.get('frames') || 'families-frames/';
+    try { IDX = await (await fetch(dir + 'index.json')).json(); } catch (e) { IDX = { g: [], m: [] }; }
+    for (const kind of ['g', 'm']) IMG[kind] = await Promise.all(IDX[kind].map(async (_, i) => { const im = new Image(); im.src = `${dir}${kind}-${String(i).padStart(2, '0')}.webp`; await im.decode(); return im; }));
+    await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
+    window.FILM = { frames: () => TOTAL, scenes: ST, checks };
+    renderFrame(Number(Q.get('f') || 0)); window.__ready = true;
+    if (!Q.get('film')) { const t0 = performance.now(); const loop = () => { renderFrame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOTAL); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>
