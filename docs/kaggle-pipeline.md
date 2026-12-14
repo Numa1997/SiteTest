@@ -115,6 +115,15 @@ Fig. 13 keeps its data in R2, not in a Kaggle dataset. The old notebooks stay on
 output were copied to R2 under `data/fig13/kaggle-archive/<slug>/v<N>/`. The six notebooks are kept in the repository and are not
 pushed to Kaggle, because `kaggle kernels push` runs a notebook and no save without a run has been confirmed.
 
+On Kaggle since 14 December 2026 (private, version 1 each, saved with GPU off; Kaggle's QuickSave still ran each once for about a minute on a CPU, printing only the table). Kaggle names a notebook from its title, so the Kaggle names differ from the folder names:
+
+- `fig-13-chaos-map` → <https://www.kaggle.com/code/numakoudsie/fig-13-chaos-map-mean-twin-gap>
+- `fig-13-parting-time` → <https://www.kaggle.com/code/numakoudsie/fig-13-parting-time-of-the-twins>
+- `fig-13-energy-stack` → <https://www.kaggle.com/code/numakoudsie/fig-13-energy-stack-the-trees>
+- `fig-13-pendulum-shapes` → <https://www.kaggle.com/code/numakoudsie/fig-13-other-pendulum-shapes-mu-lam>
+- `fig-13-eye-long-watch` → <https://www.kaggle.com/code/numakoudsie/fig-13-the-eye-watched-to-3900-s>
+- `fig-13-islands` → <https://www.kaggle.com/code/numakoudsie/fig-13-islands-at-40-j>
+
 ## Store first
 
 A visitor never waits for something already computed. The rules:

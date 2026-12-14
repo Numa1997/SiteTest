@@ -60,3 +60,5 @@ Map: `consolidation-map.md` (33 to 6 notebooks; reuses the 14 Nov rule, build.py
   https://www.kaggle.com/code/numakoudsie/fig-13-islands-at-40-j (v1). The other five NOT saved; card asks Numa (cmsg_01DEuBvzeA3PAgBEYTAwLVZCGwJ4P6jy56DizyWwDoJWeH).
 - Next after his yes: save five with enableGpu false; then verify R2 copies, show delete list, delete only what he confirms (relayed permission).
 - Computation PDF test pages in R2: data/fig13/kaggle-pdf/test-2026-12-14/ (pdf + p-01..16.png), transit branch deleted.
+
+- 10:22 UTC: Numa tapped yes for the five; all six saved (QuickSave, GPU off, private), each ran ~1 min on CPU and completed. Slugs in docs/kaggle-pipeline.md. Next: collections instructions to Numa; R2-verified delete list (only after his confirmation).
