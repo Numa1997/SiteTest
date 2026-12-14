@@ -16,6 +16,10 @@ PAGE = 'https://phyeinusul.com/simulations/momentum-spirographs.html'
 PARTS = [('0', 'I', 'Foundations', '1'), ('5', 'II', 'Twins and the eye', '2'), ('9', 'III', 'Hard strikes and other rods', '3'),
          ('12', 'IV', 'Closed orbits and the butterfly', '4'), ('15', 'V', 'The parting time', '5'),
          ('18', 'VI', 'High energy, the border and the long watch', '6')]
+# the living scene, re-inked in rose, that stands behind each part page (anchor, opacity, width, picture of art.py)
+PARTSCENE = {'I': '\\partscene{south}{0.5}{160mm}{sc-forest-rose}', 'II': '\\partscene{center}{0.4}{160mm}{sc-powder-rose}',
+             'III': '\\partscene{south}{0.55}{160mm}{sc-swerve-rose}', 'IV': '\\partscene{south}{0.5}{160mm}{sc-shores-rose}',
+             'V': '\\partscene{north}{0.35}{160mm}{sc-powder-rose}', 'VI': '\\partscene{south}{0.55}{160mm}{sc-swerve-rose}'}
 # chapter: (sections in the main text besides the opening and "the picture", sections set in full at the back, emblem)
 SPEC = {
     '0': (['Abstract', '0.2'], ['0.4'], 'e_hall'),
@@ -165,7 +169,9 @@ def main():
         first = '%s.1' % num
         mains = [s for s in secs if s[0] in ['pre', first] + extra]
         backs = [s for s in secs if s[0] in backsel]
-        if num in partof: part = partof[num]; main_tex.append('\\bookpart{%s}{%s}{part-%s}\n' % (part[1], part[2], part[3]))
+        if num in partof:
+            part = partof[num]
+            main_tex.append('\\bookpart[%s]{%s}{%s}{part-%s}\n\\plate%s\n' % (PARTSCENE[part[1]], part[1], part[2], part[3], part[1]))
         tt = mt.unicode_math(title.replace('&', '\\&'))
         kicker = 'Part %s \\textperiodcentered{} %s' % (part[1], part[2]) if num not in 'ABC' else 'Appendix'
         main_tex.append('\\opener{%s}{%s}{%s}{%s}{%s\\#ch-%s}\n' % (num, tt, kicker, emb, PAGE, num.lower()))
@@ -174,7 +180,13 @@ def main():
                             else '\\hyperref[data:%s]{data notes}' % num for s in backs)))
         for sid, h, body in mains:
             md = ('## %s\n' % h if sid not in ('pre',) else '') + body
-            main_tex.append(tex_of(b, num, md, -1))
+            t = tex_of(b, num, md, -1)
+            if sid == first:                              # the chapter's picture opens with a two-line initial in wine
+                t = re.sub(r'(\\section\{[^\n]*\n\n)([A-Z])([a-z]+)', lambda m: '%s\\lettrine[lines=2,findent=1.2pt,nindent=0pt]{\\color{wine}%s}{%s}'
+                           % (m.group(1), m.group(2), m.group(3)), t, count=1)
+            if sid == 'Abstract':                         # the site sets an abstract in a container with a wine edge
+                t = re.sub(r'(\\section\{[^\n]*\n)(.*)\Z', lambda m: m.group(1) + '\\begin{abstractbox}\n' + m.group(2).strip() + '\n\\end{abstractbox}\n', t, flags=re.S)
+            main_tex.append(t)
             if sid == first:
                 for f, w, cap in FIGS.get(num, []):
                     main_tex.append('\\bookfig{%s}{%s}{%s}\n' % (f, w, cap))
@@ -182,6 +194,7 @@ def main():
             kt = re.sub(r'\\label\{eq:[^}]+\}', '', tex_of(b, num, key, -1))   # the box repeats equations set elsewhere
             if num in SQUEEZE: main_tex.append('\\enlargethispage{%d\\baselineskip}\n' % SQUEEZE[num])
             main_tex.append('\\begin{keyresult}\n%s\\end{keyresult}\n' % kt)
+        main_tex.append('\\chapend\n')
         if backs:
             back_tex.append('\\backchapter{%s}{%s}\n' % (num, tt))
             for sid, h, body in backs:
