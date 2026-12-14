@@ -1,0 +1,178 @@
+{
+ "04c81c645835": {
+  "src": "A point going round a circle draws a sine wave in time. One picture shows the plane the motion happens in, its height and sideways position against time joined by straight lines, and the paper turned until each wave becomes the circle again: first a wheel, then a double pendulum that draws a butterfly.",
+  "tr": "النقطة التي تدور على دائرة ترسم في الزمن موجةً جيبية. تعرض صورة واحدة المستوي الذي تجري فيه الحركة، وارتفاعها وموضعها الجانبي مقابل الزمن موصولين بخطوط مستقيمة، والورقةَ مُدارةً حتى تعود كلّ موجة دائرة: أوّلًا عجلة، ثم نوّاس مزدوج يرسم فراشة."
+ },
+ "0d2ca1f7c747": {
+  "src": "<b>Fig. 13 dashboard</b> · z = x + i h, the point in the plane it moves in · the waves h(t) and x(t) · the paper turned by φ",
+  "tr": "<b>لوحة قياس الشكل 13</b> · z = x + i h، النقطة في المستوي الذي تتحرّك فيه · الموجتان h(t) وx(t) · الورقة مُدارةً بالزاوية φ"
+ },
+ "1097b553dcf8": {
+  "src": "Night",
+  "tr": "ليلي"
+ },
+ "14c208d30019": {
+  "src": "By hand",
+  "tr": "يدويًّا"
+ },
+ "18fcec5ba4f2": {
+  "src": "Study note · Fig. 13 · the wave and the circle",
+  "tr": "ملاحظة دراسية · الشكل 13 · الموجة والدائرة"
+ },
+ "1c1fef11c610": {
+  "src": "The butterfly is the pendulum kicked with \\(p = (3.557, 12.211)\\) kg·m²/s from hanging still. Its state returns to the start after \\(T = 2.659\\) s (to about \\(10^{-11}\\), found by Newton's method on Hamilton's equations; see <a href=\"flower-hunt.html\">The Hunt for Periodic Orbits</a>), so its path closes after 24 lobes. It is shown here at a quarter of real speed. In a frictionless model it repeats for ever; a real one loses energy to friction, and this orbit is weakly unstable (a small error grows by about 2 % per lap), so it drifts after a minute or two.",
+  "tr": "الفراشة هي النوّاس مضروبًا بـ \\(p = (3.557, 12.211)\\) kg·m²/s من التدلّي الساكن. تعود حالته إلى البداية بعد \\(T = 2.659\\) s (إلى حدود \\(10^{-11}\\) تقريبًا، وُجدت بطريقة نيوتن على معادلات هاملتون؛ انظر <a href=\"flower-hunt.html\">البحث عن المدارات الدورية</a>)، فينغلق مساره بعد 24 فصًّا. ويُعرض هنا بربع السرعة الحقيقية. في نموذج بلا احتكاك يتكرّر إلى الأبد؛ أما النوّاس الحقيقي فيفقد طاقة بالاحتكاك، وهذا المدار غير مستقرّ بضعف (يكبر الخطأ الصغير بنحو 2 % في كلّ لفّة)، فينجرف بعد دقيقة أو اثنتين."
+ },
+ "1f3f34795fbc": {
+  "src": "Give every instant a third coordinate, the time axis: \\(\\tau = k\\,a\\), where \\(a\\) is how long ago the instant was and \\(k\\) is a scale in pixels per second. The motion becomes a curve in space, \\((x, h, \\tau)\\): a helix for the wheel. Each panel is a view of that one curve. Turn the view by \\(\\varphi\\) about the vertical axis through the middle of the panel, \\(\\tau_c\\):",
+  "tr": "أعطِ كلّ لحظة إحداثيًّا ثالثًا، محور الزمن: \\(\\tau = k\\,a\\)، حيث \\(a\\) هو كم مضى على تلك اللحظة و\\(k\\) مقياس بالبكسل لكلّ ثانية. فتصير الحركة منحنيًا في الفضاء، \\((x, h, \\tau)\\): لولبًا في حالة العجلة. وكلّ لوحة منظرٌ لذلك المنحني الواحد. أدِر المنظر بزاوية \\(\\varphi\\) حول المحور الشاقولي المارّ بمنتصف اللوحة، \\(\\tau_c\\):"
+ },
+ "225a171bffe7": {
+  "src": "The Wave and the Circle · Numa Koudsie",
+  "tr": "الموجة والدائرة · نعمة سائر قدسية"
+ },
+ "22d507f2ba74": {
+  "src": "Paper",
+  "tr": "ورقي"
+ },
+ "26d2950404b6": {
+  "src": "Fig. 13 · dashboard · from a wave to a circle",
+  "tr": "الشكل 13 · لوحة القياس · من الموجة إلى الدائرة"
+ },
+ "2b0a2dce0826": {
+  "src": "The butterfly pendulum",
+  "tr": "نوّاس الفراشة"
+ },
+ "33108b02d52f": {
+  "src": "The plane of \\(z\\) is not an abstraction here: it is the wall the motion happens in. For a point on a wheel of radius \\(r\\) turning at angular speed \\(\\omega\\),",
+  "tr": "مستوي \\(z\\) ليس تجريدًا هنا: إنه الجدار الذي تجري فيه الحركة. لنقطة على عجلة نصف قطرها \\(r\\) تدور بسرعة زاوية \\(\\omega\\)،"
+ },
+ "364ea796a844": {
+  "src": "What moves",
+  "tr": "ما الذي يتحرّك"
+ },
+ "495fd2ad2de4": {
+  "src": "3. Turning the paper",
+  "tr": "3. إدارة الورقة"
+ },
+ "557d52980b46": {
+  "src": "The height \\(h = \\operatorname{Im} z\\) is drawn against time to the right of the plane, at the same height scale, the newest instant at the left edge and earlier ones further right. The line joining the moving point to the head of that wave is horizontal at every instant, because both ends are at the same \\(h\\). The sideways position \\(x = \\operatorname{Re} z\\) is drawn below the plane, time running downward, and joined by a vertical line, because both ends share \\(x\\). For the wheel these are the sine and the cosine of (2).",
+  "tr": "يُرسم الارتفاع \\(h = \\operatorname{Im} z\\) مقابل الزمن على يمين المستوي، بمقياس الارتفاع نفسه، وأحدث لحظة عند الحافّة اليسرى والأقدم أبعد إلى اليمين. والخطّ الواصل بين النقطة المتحرّكة ورأس تلك الموجة أفقيّ في كلّ لحظة، لأنّ لطرفيه القيمة \\(h\\) نفسها. ويُرسم الموضع الجانبي \\(x = \\operatorname{Re} z\\) تحت المستوي، والزمن يجري نحو الأسفل، ويُوصل بخطّ شاقولي، لأنّ لطرفيه \\(x\\) نفسه. وللعجلة هاتان هما الجيب وجيب التمام في (2)."
+ },
+ "599fa7e5216e": {
+  "src": "Put the front view in numbers. Call the sideways position \\(x\\) and the height \\(h\\), both in metres, and write the point as one complex number,",
+  "tr": "عبّر عن المنظر الأمامي بالأعداد. سمِّ الموضع الجانبي \\(x\\) والارتفاع \\(h\\)، كلاهما بالأمتار، واكتب النقطة عددًا عقديًّا واحدًا،"
+ },
+ "59d5afadebdf": {
+  "src": "The complex plane with the moving point, its height against time to the right and its sideways position against time below, joined by straight lines",
+  "tr": "المستوي العقدي والنقطة المتحرّكة فيه، وارتفاعها مقابل الزمن إلى اليمين وموضعها الجانبي مقابل الزمن في الأسفل، موصولة بخطوط مستقيمة"
+ },
+ "5bc66a20c959": {
+  "src": "More of Fig. 13: <a href=\"momentum-spirographs.html\">Spirographs in Momentum Space</a> · <a href=\"flower-hunt.html\">The Hunt for Periodic Orbits</a> · films that play in the browser: <a href=\"fig13/film.html\"><b>the whole gift as one film, drawn live</b></a> · <a href=\"butterfly-catch.html\"><b>catching the butterfly: start it anywhere, with the theory</b></a> · <a href=\"fig13/construction.html\"><b>the butterfly built by hand</b></a> · <a href=\"fig13/catch.html\"><b>catching the butterfly with a motor</b></a> · <a href=\"fig13/dive.html\">From a kick to a butterfly</a> (phone first) · <a href=\"fig13/bell.html\">The bell above the floor</a> · <a href=\"fig13/turning.html?scene=wheel\">Turning the paper: a wheel</a> · <a href=\"fig13/turning.html?scene=butterfly\">Turning the paper: the butterfly</a> · <a href=\"fig13/together.html\">Six pictures, one clock</a>",
+  "tr": "المزيد من الشكل 13: <a href=\"momentum-spirographs.html\">رسوم السبيروغراف في فضاء الزخم</a> · <a href=\"flower-hunt.html\">البحث عن المدارات الدورية</a> · أفلام تُعرض في المتصفّح: <a href=\"fig13/film.html\"><b>الهدية كلّها فيلمًا واحدًا، مرسومًا حيًّا</b></a> · <a href=\"butterfly-catch.html\"><b>التقاط الفراشة: ابدأه من أيّ مكان، مع النظرية</b></a> · <a href=\"fig13/construction.html\"><b>الفراشة مبنيّةً باليد</b></a> · <a href=\"fig13/catch.html\"><b>التقاط الفراشة بمحرّك</b></a> · <a href=\"fig13/dive.html\">من ضربة إلى فراشة</a> (للهاتف أوّلًا) · <a href=\"fig13/bell.html\">الجرس فوق الأرضيّة</a> · <a href=\"fig13/turning.html?scene=wheel\">إدارة الورقة: عجلة</a> · <a href=\"fig13/turning.html?scene=butterfly\">إدارة الورقة: الفراشة</a> · <a href=\"fig13/together.html\">ستّ صور وساعة واحدة</a>"
+ },
+ "702b201c4b40": {
+  "src": "Phyein Usul",
+  "tr": "Phyein Usul"
+ },
+ "714f47d62d74": {
+  "src": "For the double pendulum of two rods of length \\(l\\), each angle measured from straight down, the lower rod's tip sits at \\(x = l(\\sin\\theta_1+\\sin\\theta_2)\\), \\(h = -l(\\cos\\theta_1+\\cos\\theta_2)\\). Since \\(-i\\,e^{i\\theta} = \\sin\\theta - i\\cos\\theta\\),",
+  "tr": "وللنوّاس المزدوج المؤلّف من قضيبين طول كلّ منهما \\(l\\)، وكلّ زاوية مقيسة من الشاقول الهابط، يقع طرف القضيب السفلي عند \\(x = l(\\sin\\theta_1+\\sin\\theta_2)\\)، \\(h = -l(\\cos\\theta_1+\\cos\\theta_2)\\). وبما أنّ \\(-i\\,e^{i\\theta} = \\sin\\theta - i\\cos\\theta\\)،"
+ },
+ "781961bc81c2": {
+  "src": "Pause",
+  "tr": "إيقاف مؤقّت"
+ },
+ "81846f80502b": {
+  "src": "A point that goes round a circle traces a sine wave in time. Here that happens in one picture: the plane on the left is the wall the motion happens in, the waves are its height and its sideways position against time, joined to it by straight lines. Then the paper with the wave on it is turned a quarter turn, and the wave becomes the circle again. First a wheel, then a double pendulum that draws a butterfly.",
+  "tr": "النقطة التي تدور على دائرة ترسم في الزمن موجةً جيبية. وهنا يحدث ذلك في صورة واحدة: المستوي على اليسار هو الجدار الذي تجري فيه الحركة، والموجتان هما ارتفاعها وموضعها الجانبي مقابل الزمن، موصولتان به بخطوط مستقيمة. ثم تُدار الورقة التي عليها الموجة ربعَ دورة، فتعود الموجة دائرة. أوّلًا عجلة، ثم نوّاس مزدوج يرسم فراشة."
+ },
+ "8c35243aff61": {
+  "src": "One motion, three shadows",
+  "tr": "حركة واحدة وثلاثة ظلال"
+ },
+ "92b3cd1e776f": {
+  "src": "Turning the paper",
+  "tr": "إدارة الورقة"
+ },
+ "95af158cd62b": {
+  "src": "The two rods are two rotating arrows added head to tail; the plane on the left of the figure is the real wall the pendulum swings in. Nothing about it is a momentum picture: the kick \\((p_1,p_2)\\) only chooses which motion happens (<a href=\"momentum-spirographs.html\">Fig. 13</a>).",
+  "tr": "القضيبان سهمان دوّاران مجموعان رأسًا إلى ذيل؛ والمستوي على يسار الشكل هو الجدار الحقيقي الذي يتأرجح فيه النوّاس. لا شيء فيه صورةٌ للزخم: الضربة \\((p_1,p_2)\\) تختار فقط أيّ حركة تحدث (<a href=\"momentum-spirographs.html\">الشكل 13</a>)."
+ },
+ "9676370eb96c": {
+  "src": "The turn is a rotation, so it is undone by turning back: a circle seen edge-on along time is a wave, and a wave seen end-on along time is a circle. Which picture appears depends only on where one looks from.",
+  "tr": "الدوران تدوير، فيُلغى بالدوران رجوعًا: الدائرة المنظورة من حافّتها على امتداد الزمن موجة، والموجة المنظورة من طرفها على امتداد الزمن دائرة. أيّ الصورتين تظهر يتوقّف فقط على الموضع الذي يُنظر منه."
+ },
+ "99aa6c52c422": {
+  "src": "1. The plane the motion lives in",
+  "tr": "1. المستوي الذي تعيش فيه الحركة"
+ },
+ "a4ce3a9be794": {
+  "src": "← All simulations",
+  "tr": "→ جميع المحاكاة"
+ },
+ "a6c8c169145d": {
+  "src": "This figure needs JavaScript.",
+  "tr": "يحتاج هذا الشكل إلى JavaScript."
+ },
+ "a878330c15f2": {
+  "src": "The Wave and the Circle<span class=\"dot\">.</span>",
+  "tr": "الموجة والدائرة<span class=\"dot\">.</span>"
+ },
+ "b134bd555a2f": {
+  "src": "Restart",
+  "tr": "إعادة التشغيل"
+ },
+ "b1b392607dea": {
+  "src": "Run",
+  "tr": "تشغيل"
+ },
+ "b23c312881a9": {
+  "src": "Hold a torch level and let a bicycle wheel turn in front of a wall: the shadow of a spoke tip on the floor slides to and fro, its shadow on the side wall goes up and down. Neither shadow is a circle; both are waves. The circle is only seen from the front.",
+  "tr": "أمسك مصباحًا يدويًّا أفقيًّا ودع عجلة درّاجة تدور أمام جدار: ظلّ رأس أحد الأسلاك على الأرض ينزلق ذهابًا وإيابًا، وظلّه على الجدار الجانبي يصعد ويهبط. ليس أيّ من الظلّين دائرة؛ كلاهما موجة. لا تُرى الدائرة إلا من الأمام."
+ },
+ "b8db515e7ae6": {
+  "src": "Look",
+  "tr": "المظهر"
+ },
+ "c03c2e6a314d": {
+  "src": "4. What the butterfly needs",
+  "tr": "4. ما تحتاج إليه الفراشة"
+ },
+ "c229a5f92769": {
+  "src": "φ, the turn of the paper <span id=\"phi-out\" style=\"float:right\">0°</span>",
+  "tr": "φ، دوران الورقة <span id=\"phi-out\" style=\"float:right\">0°</span>"
+ },
+ "d1622a8321e0": {
+  "src": "Phyein Usul, home page",
+  "tr": "Phyein Usul، الصفحة الرئيسية"
+ },
+ "d2dba223e02e": {
+  "src": "A wheel",
+  "tr": "عجلة"
+ },
+ "d68bbea22e6c": {
+  "src": "By itself",
+  "tr": "تلقائيًّا"
+ },
+ "d929322e4b16": {
+  "src": "Fig.",
+  "tr": "الشكل"
+ },
+ "d9a9331f2464": {
+  "src": "At \\(\\varphi = 0\\) the panel shows \\((\\tau, h)\\), the wave. At \\(\\varphi = 90^\\circ\\) the time axis points at the reader, every \\(\\tau\\) lands on the same place, and the panel shows \\((x, h)\\): the circle, or the butterfly. In between, the wave is seen at a slant and looks like a spring. The height never changes under this turn, so the horizontal line stays horizontal throughout. The panel below turns the same way about a horizontal axis, keeping \\(x\\), so its line stays vertical.",
+  "tr": "عند \\(\\varphi = 0\\) تعرض اللوحة \\((\\tau, h)\\)، أي الموجة. وعند \\(\\varphi = 90^\\circ\\) يتّجه محور الزمن نحو القارئ، فيقع كلّ \\(\\tau\\) في الموضع نفسه، وتعرض اللوحة \\((x, h)\\): الدائرة، أو الفراشة. وبين الحالتين تُرى الموجة مائلةً فتبدو كنابض. لا يتغيّر الارتفاع أبدًا بهذا الدوران، فيبقى الخطّ الأفقي أفقيًّا طوال الوقت. واللوحة السفلى تدور بالطريقة نفسها حول محور أفقي، محافظةً على \\(x\\)، فيبقى خطّها شاقوليًّا."
+ },
+ "e0c2db8cb381": {
+  "src": "Turn of the paper in degrees",
+  "tr": "دوران الورقة بالدرجات"
+ },
+ "e90732573006": {
+  "src": "2. The waves and the straight lines",
+  "tr": "2. الموجتان والخطوط المستقيمة"
+ },
+ "f72f0eda6052": {
+  "src": "Simulations",
+  "tr": "المحاكاة"
+ }
+}

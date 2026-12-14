@@ -88,3 +88,4 @@ coordinator says the merged page is live.
 - de b09 done (187/187). Sweep: de leaf Blatt (b09) vs Buchblatt (b02); beat Takt (b09) vs Schlag (b10); swing Schaukel (b09) vs Auslenkung (b10).
 - de b11, de b03 done: ALL GERMAN DONE. Sweep: de leaf Seite (b11) vs Buchblatt (b02,b03) vs Blatt (b09) → Buchblatt.
 - 01:10 UTC: German sweep done (Dashboard, Prüfstand, unvoreingenommenes Lesen, Nachtplatte, Phasenregelkreis, Jacobi-Lineal, durchklappen, Blatt des Buchs, 291 000); all 12 de batches 0 problems; filled into i18n/de (23 pages, 0 untranslated). Arabic sweep done (لوحة القياس, المنضدة, القراءة بعينٍ جديدة, التحقّقات headings, فراشتك, 291 000); ar b04 still running. Station strings (161, 2801 words) sent to two agents; checker scratchpad/strings/check.py.
+- 01:20 UTC: ar b04 done; ALL ARABIC PAGE TEXT stored in i18n/ar (23 pages, 0 untranslated).

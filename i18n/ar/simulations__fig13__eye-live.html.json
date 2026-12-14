@@ -1,0 +1,74 @@
+{
+ "0e8c057a8051": {
+  "src": "100× faster",
+  "tr": "أسرع 100×"
+ },
+ "2cb8ceb7d277": {
+  "src": "The eye, watched live",
+  "tr": "العين، مراقَبةً حيّة"
+ },
+ "2d2cb022bc3d": {
+  "src": "Speed",
+  "tr": "السرعة"
+ },
+ "31c18a826dfd": {
+  "src": "Across, the spin of the strike; up, its fold (the straightened eye of Fig. 13), out to 600 J.",
+  "tr": "أفقيًّا دوران الضربة، وعموديًّا طيّها (العين المستقيمة من الشكل 13)، حتى 600 J."
+ },
+ "45487fdeb0fa": {
+  "src": "Each dot of the eye is one way to set the double pendulum swinging. A twin pendulum starts almost the same way. The dot stays black while the two swing together, and lights up the moment they part.",
+  "tr": "كلّ نقطةٍ في العين طريقةٌ لإطلاق النوّاس المزدوج في التأرجح. ونوّاسٌ توأم يبدأ بالطريقة نفسها تقريبًا. تبقى النقطة سوداء ما دام الاثنان يتأرجحان معًا، وتضيء لحظةَ يفترقان."
+ },
+ "475ee521f12f": {
+  "src": "the eye: each dot is one starting point, coloured by when its twin pendulums parted",
+  "tr": "العين: كلّ نقطة نقطةُ بدءٍ واحدة، ملوّنة بحسب متى افترق توأماها"
+ },
+ "64d9d8c9f66f": {
+  "src": "Colour = when this starting point’s twin pendulums parted, yellow first, dark red last; black <i></i> = not parted (yet).",
+  "tr": "اللون = متى افترق التوأمان لنقطة البدء هذه، الأصفر أوّلًا، والأحمر الداكن آخرًا؛ والأسود <i></i> = لم يفترقا (بعد)."
+ },
+ "6ad540f8a16c": {
+  "src": "colour bar: when the twins parted",
+  "tr": "شريط الألوان: متى افترق التوأمان"
+ },
+ "6f3be58a8f19": {
+  "src": "real time",
+  "tr": "الزمن الحقيقي"
+ },
+ "77a81c169198": {
+  "src": "The eye, watched for an hour",
+  "tr": "العين، مراقَبةً ساعةً كاملة"
+ },
+ "781961bc81c2": {
+  "src": "Pause",
+  "tr": "إيقاف مؤقّت"
+ },
+ "821257b05cbb": {
+  "src": "How this picture was made",
+  "tr": "كيف صُنعت هذه الصورة"
+ },
+ "92b6320812d8": {
+  "src": "speed",
+  "tr": "السرعة"
+ },
+ "dfad8f9d739f": {
+  "src": "This page replays those stored times. Nothing is computed here: each dot lights up at its own stored time, in the colour that time has on the Fig. 13 colour scale. “Real time” plays one second of pendulum time per second; the whole hour then takes an hour. At 100× faster it takes 39 seconds.",
+  "tr": "تعيد هذه الصفحة تشغيل تلك الأزمنة المخزَّنة. لا يُحسب هنا شيء: كلّ نقطة تضيء عند زمنها المخزَّن، باللون الذي لذلك الزمن على سلّم ألوان الشكل 13. «الزمن الحقيقي» يشغّل ثانيةً واحدة من زمن النوّاس في كلّ ثانية؛ فتستغرق الساعة كلّها حينئذٍ ساعة. وبسرعة أسرع 100× تستغرق 39 ثانية."
+ },
+ "f0d3d45a7108": {
+  "src": "Restart from 0 s",
+  "tr": "إعادة التشغيل من 0 s"
+ },
+ "f62a295ebb16": {
+  "src": "A computer followed <span id=\"npts\">823,471</span> starting points of the double pendulum, each with a twin that started 0.0001 rad away, for 3900 seconds of pendulum time (about an hour), in steps of 0.42 thousandths of a second. The moment a pendulum and its twin were 0.1 apart, that starting point had parted, and its time was stored.",
+  "tr": "تتبّع حاسوبٌ <span id=\"npts\">823,471</span> نقطة بدءٍ للنوّاس المزدوج، لكلٍّ منها توأمٌ بدأ على بعد 0.0001 rad، مدّةَ 3900 ثانية من زمن النوّاس (نحو ساعة)، بخطواتٍ قدرها 0.42 جزءًا من الألف من الثانية. وفي اللحظة التي صار فيها البعد بين نوّاسٍ وتوأمه 0.1 تكون نقطة البدء تلك قد افترقت، فيُخزَّن زمنها."
+ },
+ "f72514a19d0e": {
+  "src": "10× faster",
+  "tr": "أسرع 10×"
+ },
+ "fd3e3d92bc67": {
+  "src": "loading…",
+  "tr": "جارٍ التحميل…"
+ }
+}
