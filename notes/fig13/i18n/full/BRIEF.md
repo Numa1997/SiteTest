@@ -51,3 +51,11 @@ uses everyday words.
 ## Report (final message, under 150 words)
 Entries done / total, checker problems left (must be 0), terms you chose that are not in the glossary (English → yours), and any
 place where the English itself looks wrong (say where; do not change the meaning to fix it).
+
+## Fixed choices (added 14 Dec 2026 after the first round; use them)
+- German: The working → Die Rechnung; Fact / Inference / Open → Fakt / Folgerung / Offen; Data note → Datennotiz; Checks → Proben;
+  lap → Runde; lobe → Schleife; pure spin / pure fold → reine Drehung / reine Faltung; strobe → Stroboskop; floor → Boden;
+  return map → Rückkehrabbildung.
+- Arabic: The working → خطوات الحساب; Fact / Inference → حقيقة / استنتاج; Data note → ملاحظة البيانات; leaf (of the book) →
+  الصفحة; book → الكتاب; floor (energy surface) → الأرضيّة; strobe / flash → الوامض / ومضة; return map → تطبيق العودة;
+  action → الفعل; spin / fold → الدوران / الطيّ.

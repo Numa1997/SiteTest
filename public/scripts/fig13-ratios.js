@@ -162,10 +162,10 @@
       var moved = st.mu !== MID || st.lam !== MID || (key === 'tau' ? st.off !== 1 : st.tau !== 1);
       setVal('rat-mu', 'mu', MID); setVal('rat-lam', 'lam', MID);
       if (key === 'tau') setVal('rat-off', 'off', 1); else setVal('rat-tau', 'tau', 1);
-      note(fig, moved ? 'Other watch times and offsets were computed for equal rods only: μ and λ went back to 1.' : '');
+      note(fig, moved ? _t('Other watch times and offsets were computed for equal rods only: μ and λ went back to 1.') : '');
     } else if ((key === 'mu' || key === 'lam') && (st.tau !== 1 || st.off !== 1)) {
       setVal('rat-tau', 'tau', 1); setVal('rat-off', 'off', 1);
-      note(fig, 'Other proportions were computed at the standard watch and offset: those went back to 20.87 and 1e-4.');
+      note(fig, _t('Other proportions were computed at the standard watch and offset: those went back to 20.87 and 1e-4.'));
     } else note(fig, '');
     var dis = st.tau !== 1 || st.off !== 1;
     q(fig, '#rat-mu').parentNode.classList.toggle('is-off', dis); q(fig, '#rat-lam').parentNode.classList.toggle('is-off', dis);
@@ -195,7 +195,7 @@
       return URL.createObjectURL(new Blob([buf], { type: 'image/webp' }));
     });
     pics[name].then(function (u) { if (shown[which] === name) { img.src = u; img.dataset.map = name; } })
-      .catch(function (err) { console.error(err); delete pics[name]; if (shown[which] === name) { img.removeAttribute('src'); delete img.dataset.map; note(fig, 'This stored map could not be loaded or did not match its fingerprint.'); } });
+      .catch(function (err) { console.error(err); delete pics[name]; if (shown[which] === name) { img.removeAttribute('src'); delete img.dataset.map; note(fig, _t('This stored map could not be loaded or did not match its fingerprint.')); } });
   }
 
   function start() {

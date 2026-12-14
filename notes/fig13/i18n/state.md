@@ -67,3 +67,8 @@ coordinator says the merged page is live.
 - Done in full before the pause: de b05, de b07, ar b03. German terms to unify: "The working" (Die Rechnung / Die Ausarbeitung /
   Der Rechenweg) and "pure spin" (reine Drehung / reines Drehen). English slips noticed by translators (report to Numa, do not fix
   silently): entry 3e9b0e4c1fd6 "the table on the air-hockey table" (probably "the pendulum"); c78b8d8bb269 "chapter 13.4" (section).
+
+### 14 Dec 00:30 UTC, resumed
+- Station strings wrapped in `_t` (fig13-straight.js done too); the 5 fig13 scripts added to SCRIPTS in build.py.
+- Head (i18n.css, flip.js, ALTERNATES) and SWITCH markers added to momentum-spirographs, flower-hunt, butterfly-catch, butterfly-dashboard (line-neutral). fig13/*.html subpages have no top bar: no switch.
+- All 20 unfinished batch agents resumed. de b12 done (458/458). Sweep later: de "dashboard → Armaturenbrett" (prefer "Dashboard"/"Übersicht"), de "apparatus → Darstellung".
