@@ -15,4 +15,12 @@ for name, short in (('g', 'g'), ('m2', 'm')):
         index[short].append(float(f.stem.split('-', 1)[1])); o = out / ('%s-%02d.webp' % (short, k))
         if o.exists(): continue
         im, n = paint.paint(np.load(f), OW, .3); Image.fromarray(im).save(o, quality=92); print(o.name, index[short][-1], n, flush=True)
+# Data proof for the film's checks: the distance (kg m^2/s) from each example strike to the nearest line point of its own family,
+# in the array at g = 9.8 m/s^2 with the lower rod at 1 kg.
+EXAMPLES = dict(clover=(5.1088768899, 9.3148148148, 1, 5), heart=(10.4214135163, 1.9074074074, 1, 2), fly=(7.8189491140, 2.5740740741, 0, 2))
+home = src / 'g-9.8000.npz'
+if home.exists():
+    d = np.load(home); H, Wd = d['S'].shape[:2]; x, y, a, b = paint.points(d); P1 = x / Wd * 2 * (20 * 16 / 9) - 20 * 16 / 9; P2 = 20 - y / H * 40
+    index['anchors'] = {k: float(np.hypot(P1[(a == n1) & (b == n2)] - p1, P2[(a == n1) & (b == n2)] - p2).min()) for k, (p1, p2, n1, n2) in EXAMPLES.items()}
+    index['pixel'] = 2 * 20 * 16 / 9 / Wd
 json.dump(index, open(out / 'index.json', 'w'))
