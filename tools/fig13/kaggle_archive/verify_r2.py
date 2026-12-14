@@ -41,7 +41,9 @@ def rows_of(d):
 
 
 groups = {}
+WANT = ('kaggle-', 'eye-live-v1', 'control-40J', 'islands-film-data', 'film-combined-data', 'film-data-full-eye', 'derived-full', 'topology')
 for p in sorted(glob.glob('notes/fig13/runs/r2/*.json')):
+    if not os.path.basename(p).startswith(WANT): continue   # only what a Kaggle notebook made or its direct merge
     rows = rows_of(json.load(open(p)))
     if rows: groups['index:' + os.path.basename(p)[:-5]] = rows
 try:
