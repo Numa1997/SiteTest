@@ -101,6 +101,20 @@ filer's four versions) and its 20 notebooks (`fig15-rt3d-*`, `fig15-rt3d2-*`, `f
 deleted in the browser. The code of all of them is in this repository at the commits the notebook's table names. Kaggle's connector
 cannot attach a dataset to a notebook (`save_notebook` drops it) nor delete; both were done in the signed-in web page. The deletions and their reasons: `notes/inventory/raw/kaggle-deletions.md`.
 
+### Fig. 13: six record notebooks (14 December 2026)
+
+Fig. 13 grew 33 notebooks on Kaggle between 25 November and 9 December 2026. They are gathered, without deleting any, into six
+record notebooks, one per family of computations, written by [`tools/kaggle/figures/fig-13/build.py`](../tools/kaggle/figures/fig-13/build.py):
+`fig-13-chaos-map`, `fig-13-parting-time`, `fig-13-energy-stack`, `fig-13-pendulum-shapes`, `fig-13-eye-long-watch`, `fig-13-islands`.
+Each one opens with the table of its jobs (what was computed, machine, script and commit, old notebook and version, wall time, R2
+output) and one setting, `JOB`. Saved with `JOB = None`, a notebook prints its table and computes nothing. A job name fetches that
+job's script exactly as it ran (from `tools/kaggle/pinned-code/`, checked by SHA-256), sets the one line its launcher set
+(`VERSION`, `SWEEP` or `PART`) and runs it. Jobs whose launcher also injected a start mask say so in their `needs` field.
+Which commit each run used, and how that was found by reading records only: [`notes/fig13/kaggle/pins.md`](../notes/fig13/kaggle/pins.md).
+Fig. 13 keeps its data in R2, not in a Kaggle dataset. The old notebooks stay on Kaggle unchanged; their latest source, log and
+output were copied to R2 under `data/fig13/kaggle-archive/<slug>/v<N>/`. The six notebooks are kept in the repository and are not
+pushed to Kaggle, because `kaggle kernels push` runs a notebook and no save without a run has been confirmed.
+
 ## Store first
 
 A visitor never waits for something already computed. The rules:

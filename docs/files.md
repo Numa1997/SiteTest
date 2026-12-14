@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3332 files, 179.3 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3345 files, 179.4 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -42,7 +42,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [GitHub Actions workflows](#github-actions-workflows) | 4 |
 | [GitHub Actions building blocks used by the workflows](#github-actions-building-blocks-used-by-the-workflows) | 1 |
 | [Documentation](#documentation) | 52 |
-| [Tools](#tools) | 619 |
+| [Tools](#tools) | 632 |
 | [Lists of films stored in R2 (no media files in git)](#lists-of-films-stored-in-r2-no-media-files-in-git) | 2 |
 | [Translation tables](#translation-tables) | 100 |
 | [Claude Code project settings](#claude-code-project-settings) | 1 |
@@ -1138,7 +1138,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/kaggle-sims.md`](kaggle-sims.md) | 33.1 kB | Documentation: Simulations on Kaggle: computed once, stored in GitHub, served by Cloudflare, played by the page. | [kaggle-sims.md](kaggle-sims.md) |
 | [`docs/kaggle.md`](kaggle.md) | 4.4 kB | Documentation: Computing on Kaggle: the Schrödinger test. | [kaggle.md](kaggle.md) |
 | [`docs/method/model.md`](method/model.md) | 16.1 kB | Documentation: How Phyein Usul is built: the model behind the repository. | [model.md](method/model.md) |
-| [`docs/method/rebuild.md`](method/rebuild.md) | 9.3 kB | Documentation: Can Phyein Usul be rebuilt? What exists, what is missing, what was saved. | [rebuild.md](method/rebuild.md) |
+| [`docs/method/rebuild.md`](method/rebuild.md) | 10.0 kB | Documentation: Can Phyein Usul be rebuilt? What exists, what is missing, what was saved. | [rebuild.md](method/rebuild.md) |
 | [`docs/method/trajectory.md`](method/trajectory.md) | 17.4 kB | Documentation: The build film of Phyein Usul: trajectory, moves and laws. | [trajectory.md](method/trajectory.md) |
 | [`docs/minor-issues-report.md`](minor-issues-report.md) | 19.5 kB | Documentation: Minor issues · final verification report. | [minor-issues-report.md](minor-issues-report.md) |
 | [`docs/notes.md`](notes.md) | 5.4 kB | Documentation: The lecture-note review: `notes/` and `.claude/agents/`. | [notes.md](notes.md) |
@@ -1564,6 +1564,19 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/kaggle/figures/build.py`](../tools/kaggle/figures/build.py) | 10.3 kB | One Kaggle notebook per figure: writes each figure notebook (every job of the figure in one table, JOB = check verifies the figure dataset, any job name reruns it with the stored code at its pinned commit) and its kernel-metadata.json. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb) | 7.0 kB | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json) | 421 B | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/build.py`](../tools/kaggle/figures/fig-13/build.py) | 15.5 kB | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/fig-13-chaos-map/fig-13-chaos-map.ipynb`](../tools/kaggle/figures/fig-13/fig-13-chaos-map/fig-13-chaos-map.ipynb) | 5.0 kB | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/fig-13-chaos-map/kernel-metadata.json`](../tools/kaggle/figures/fig-13/fig-13-chaos-map/kernel-metadata.json) | 324 B | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/fig-13-energy-stack/fig-13-energy-stack.ipynb`](../tools/kaggle/figures/fig-13/fig-13-energy-stack/fig-13-energy-stack.ipynb) | 8.7 kB | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/fig-13-energy-stack/kernel-metadata.json`](../tools/kaggle/figures/fig-13/fig-13-energy-stack/kernel-metadata.json) | 329 B | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/fig-13-eye-long-watch/fig-13-eye-long-watch.ipynb`](../tools/kaggle/figures/fig-13/fig-13-eye-long-watch/fig-13-eye-long-watch.ipynb) | 4.0 kB | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/fig-13-eye-long-watch/kernel-metadata.json`](../tools/kaggle/figures/fig-13/fig-13-eye-long-watch/kernel-metadata.json) | 335 B | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/fig-13-islands/fig-13-islands.ipynb`](../tools/kaggle/figures/fig-13/fig-13-islands/fig-13-islands.ipynb) | 6.4 kB | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/fig-13-islands/kernel-metadata.json`](../tools/kaggle/figures/fig-13/fig-13-islands/kernel-metadata.json) | 341 B | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/fig-13-parting-time/fig-13-parting-time.ipynb`](../tools/kaggle/figures/fig-13/fig-13-parting-time/fig-13-parting-time.ipynb) | 13.2 kB | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/fig-13-parting-time/kernel-metadata.json`](../tools/kaggle/figures/fig-13/fig-13-parting-time/kernel-metadata.json) | 330 B | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/fig-13-pendulum-shapes/fig-13-pendulum-shapes.ipynb`](../tools/kaggle/figures/fig-13/fig-13-pendulum-shapes/fig-13-pendulum-shapes.ipynb) | 7.2 kB | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
+| [`tools/kaggle/figures/fig-13/fig-13-pendulum-shapes/kernel-metadata.json`](../tools/kaggle/figures/fig-13/fig-13-pendulum-shapes/kernel-metadata.json) | 342 B | The Kaggle notebook fig-13 (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-14-schrodinger-sphere/fig-14-schrodinger-sphere.ipynb`](../tools/kaggle/figures/fig-14-schrodinger-sphere/fig-14-schrodinger-sphere.ipynb) | 8.2 kB | The Kaggle notebook fig-14-schrodinger-sphere (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-14-schrodinger-sphere/kernel-metadata.json`](../tools/kaggle/figures/fig-14-schrodinger-sphere/kernel-metadata.json) | 421 B | The Kaggle notebook fig-14-schrodinger-sphere (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-15-resonant-tunnelling/build.py`](../tools/kaggle/figures/fig-15-resonant-tunnelling/build.py) | 7.9 kB | The Kaggle notebook fig-15-resonant-tunnelling (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |

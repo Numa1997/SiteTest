@@ -20,7 +20,7 @@ Times: run start from the first line of `progress.log` (Berlin, UTC+1); commit t
 | cf1 | fig-13-chaos-fractal-fine-and-deep 1 | tools/fig13/kaggle_fractal.py | df16bf76 | text match (latest Kaggle source) | file unchanged in its physics since |
 | A1 | fig-13-divergence-time-and-ratio-study 1 | tools/fig13/kaggle_ratio_study.py | 0da7bb01 | text match (latest Kaggle source); start 23:07 Berlin 2 Dec | the file then held the t* kernel |
 | A2 | fig-13-fractal-time 2 | tools/fig13/kaggle_fractal_time.py | 7f0d7014 | only commit of the file before the start (02:21 Berlin 3 Dec) | |
-| rs2 | fig-13-ratio-study-maps 2 | tools/fig13/kaggle_ratio_study.py | b82516d0 | first commit with the picture-based GPU check rule | PART all41 |
+| rs2 | fig-13-ratio-study-maps 2 | tools/fig13/kaggle_ratio_study.py | b82516d0 | first commit with the picture-based GPU check rule | the file had no PART line yet: it ran all 41 maps |
 | rs3 | fig-13-ratio-study-maps 3 | tools/fig13/kaggle_ratio_study.py | eb27b0b2 | text match (latest Kaggle source, PART grid9-new) | |
 | v3 | fig-13-fractal-time 3 | tools/fig13/kaggle_fractal_deep.py | 65cd5c88 (or b30b6ed1) | settings match; start 06:40:07 Berlin, 65cd5c88 at 05:40:37 UTC | the two differ by an assert and one error-path line, no physics |
 | v4 | fig-13-fractal-time 4 | kaggle_fractal_deep.py | 4c6c5560 | text match | |
