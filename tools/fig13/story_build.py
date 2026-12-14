@@ -32,7 +32,7 @@ CH_DIR = ROOT / 'notes/fig13/readability/chapters'
 CHAPTERS = ['00-reading-guide', '01-machine', '02-strike-and-sheet', '03-small-swings', '04-phase-space', '05-twins',
             '06-pupil-and-iris', '07-lean', '08-spin-and-fold', '09-gravity-off', '10-other-rods', '11-tip-drawings',
             '12-closed-orbits', '13-butterfly', '14-catch', '15-parting-time-map', '16-wall-and-mirror', '17-calm-motions',
-            '18-four-trunks', '19-fractal-border', '20-hour-watch', '21-limits', 'A-computing', 'B-equation-to-screen', 'C-sources']
+            '18-four-trunks', '19-fractal-border', '20-hour-watch', '21-limits', 'A-computing', 'B-equation-to-screen', 'C-sources', 'D-kaggle']
 PARTS = [  # the table of contents groups the chapters as notes/fig13/readability/parts.md cuts the story
     ('0', 'Foundations'), ('5', 'Twins and the eye'), ('9', 'Hard strikes, other rods, the tip'),
     ('12', 'Closed orbits, the butterfly, the catch'), ('15', 'Long watches I'), ('18', 'Long watches II and limits'),
@@ -172,7 +172,7 @@ class Build:
         for name in CHAPTERS:
             text = (CH_DIR / (name + '.md')).read_text(encoding='utf8')
             text = re.sub(r'\A```.*?```\s*', '', text, flags=re.S)          # the draft header: notes for the writers, not the reader
-            m = re.match(r'#\s+(?:Appendix\s+)?([0-9]+|[ABC])\s*·?\s*(.*)\n', text)
+            m = re.match(r'#\s+(?:Appendix\s+)?([0-9]+|[ABCD])\s*·?\s*(.*)\n', text)
             num, title = m.group(1), m.group(2).strip()
             self.chapters.append((num, title, text[m.end():]))
             self.collect(num, text)
@@ -180,8 +180,8 @@ class Build:
     # -- pass 1: what exists
     def collect(self, num, text):
         last = None
-        for m in re.finditer(r'\\tag\{([^}]+)\}|% anchor ([0-9A-C]+:[\w-]+)|<!-- anchor ([0-9A-C]+:[\w-]+) -->|\(anchor ([0-9A-C]+:[\w-]+)\)'
-                             r'|`% anchor ([0-9A-C]+:[\w-]+)`|^#{2,3}\s+([0-9A-C]+\.[0-9]+)|\*\*Table ([0-9A-C]+\.[0-9]+)\*\*|^Table ([0-9A-C]+\.[0-9]+)',
+        for m in re.finditer(r'\\tag\{([^}]+)\}|% anchor ([0-9A-D]+:[\w-]+)|<!-- anchor ([0-9A-D]+:[\w-]+) -->|\(anchor ([0-9A-D]+:[\w-]+)\)'
+                             r'|`% anchor ([0-9A-D]+:[\w-]+)`|^#{2,3}\s+([0-9A-D]+\.[0-9]+)|\*\*Table ([0-9A-D]+\.[0-9]+)\*\*|^Table ([0-9A-D]+\.[0-9]+)',
                              text, flags=re.M):
             tag, a1, a2, a3, a4, sec, tab, tab2 = m.groups()
             if tag: self.tags.add(tag); last = ('eq', tag)
@@ -228,19 +228,19 @@ class Build:
             if kind == 'eq': return inl.put(self.eq_link(n))
             if kind == 'table': return inl.put('<a href="#tab-%s">Table %s</a>' % (n.replace('.', '-'), n))
             return inl.put('<a href="#s-%s">§%s</a>' % (n.replace('.', '-'), n))
-        s = re.sub(r'\{([0-9A-C]+:[\w-]+)\}', anc, s)
-        s = re.sub(r'(?<![\w.])\(([0-9]{1,2}|[ABC])\.([0-9]{1,2}[a-z]?)\)',
+        s = re.sub(r'\{([0-9A-D]+:[\w-]+)\}', anc, s)
+        s = re.sub(r'(?<![\w.])\(([0-9]{1,2}|[ABCD])\.([0-9]{1,2}[a-z]?)\)',
                    lambda m: inl.put(self.eq_link(m.group(1) + '.' + m.group(2))) if m.group(1) + '.' + m.group(2) in self.tags else m.group(0), s)
-        s = re.sub(r'§\s?([0-9]{1,2}|[ABC])\.([0-9]{1,2})(?![\d.])',
+        s = re.sub(r'§\s?([0-9]{1,2}|[ABCD])\.([0-9]{1,2})(?![\d.])',
                    lambda m: inl.put('<a href="#s-%s-%s">§%s.%s</a>' % (m.group(1), m.group(2), m.group(1), m.group(2)))
                    if m.group(1) + '.' + m.group(2) in self.secs else m.group(0), s)
         s = re.sub(r'(page )?Figure ([0-9]{1,2})\.([0-9])(?!\d)', self.fig_ref(inl), s)
-        s = re.sub(r'(?<!page )\bTable ([0-9]{1,2}|[ABC])\.([0-9])(?!\d)',
+        s = re.sub(r'(?<!page )\bTable ([0-9]{1,2}|[ABCD])\.([0-9])(?!\d)',
                    lambda m: inl.put('<a href="#tab-%s-%s">%s</a>' % (m.group(1), m.group(2), m.group(0)))
                    if m.group(1) + '.' + m.group(2) in self.tables else m.group(0), s)
         s = re.sub(r'\b([Cc]hapter) ([0-9]{1,2})(?![\d.])', lambda m: inl.put('<a href="#ch-%s">%s %s</a>' % (m.group(2), m.group(1), m.group(2)))
                    if int(m.group(2)) <= 21 else m.group(0), s)
-        s = re.sub(r'\b([Aa]ppendix) ([ABC])\b', lambda m: inl.put('<a href="#ch-%s">%s %s</a>' % (m.group(2).lower(), m.group(1), m.group(2))), s)
+        s = re.sub(r'\b([Aa]ppendix) ([ABCD])\b', lambda m: inl.put('<a href="#ch-%s">%s %s</a>' % (m.group(2).lower(), m.group(1), m.group(2))), s)
         s = re.sub(r'\b([Ff]ilms?) ((?:1[0-5]|[1-9]))\b(?![.\d])', lambda m: inl.put('<a href="%s">%s %s</a>' % (
             '#film-' + m.group(2) if m.group(2) in ('13', '14') else '#films', m.group(1), m.group(2))), s)
         return s
@@ -317,7 +317,7 @@ class Build:
         star = '★' in title
         title = title.replace('★', '').strip()
         story = num.isdigit()           # chapters 0-21 read open; the appendices stay closed cards
-        out.append('<section class="psec%s" id="%s">' % (' is-story' if story else '', cid))
+        out.append('<section class="psec%s" id="%s"%s>' % (' is-story' if story else '', cid, ' translate="no"' if num in NOT_YET_TRANSLATED else ''))
         out.append('<h3><span class="psec__n">%s</span>%s%s</h3>' % (num if not num.isdigit() else '%02d' % int(num), inl(title), ' ★' if star else ''))
         out.extend(self.old_anchors(num, None))
         pending_table_id = None
@@ -330,7 +330,7 @@ class Build:
                     abstract = []
                     while k < len(blocks) and blocks[k][0] == 'p': abstract.append(inl(blocks[k][1])); k += 1
                     continue
-                m = re.match(r'([0-9]{1,2}|[ABC])\.([0-9]{1,2})(?:\.[0-9]+)?\s*(★)?\s*(.*)', txt)
+                m = re.match(r'([0-9]{1,2}|[ABCD])\.([0-9]{1,2})(?:\.[0-9]+)?\s*(★)?\s*(.*)', txt)
                 is_part = level == 2 or (level == 3 and re.match(r'(Problems|Data and checks|Sources used|Key result|Notation)', txt) or
                                          level == 3 and m and txt.split()[0].count('.') == 1)
                 if is_part: out.extend(self.close_part(num, part))
@@ -366,7 +366,7 @@ class Build:
             t = b[1].strip()
             rep = self.replace_para(num, part, t, inl)
             if rep is not None: return rep
-            mt = re.match(r'\*\*Table ([0-9A-C]+\.[0-9]+)\*\*', t) or re.match(r'Table ([0-9A-C]+\.[0-9]+)', t)
+            mt = re.match(r'\*\*Table ([0-9A-D]+\.[0-9]+)\*\*', t) or re.match(r'Table ([0-9A-D]+\.[0-9]+)', t)
             pre = ''
             if mt and 'tab-' + mt.group(1).replace('.', '-') not in self.used_ids:
                 pre = '<span class="ptab__a" id="%s"></span>' % self.id('tab-' + mt.group(1).replace('.', '-'))
@@ -436,7 +436,7 @@ class Build:
             if num == '0': h = h.replace('</section>', ADDED_0 + '\n</section>') if False else h
             secs.append(h)
             t = re.sub(r'<[^>]+>', '', Inline(self)(title.replace('★', '').strip()))
-            toc.append('<li><a href="#ch-%s"><span>%s</span>%s</a></li>' % (num.lower(), num, t))
+            toc.append('<li%s><a href="#ch-%s"><span>%s</span>%s</a></li>' % (' translate="no"' if num in NOT_YET_TRANSLATED else '', num.lower(), num, t))
         head = HEAD % dict(abstract=' '.join(abstract))
         art = (head + '<div class="paper__grid">\n<nav class="paper__toc" aria-label="Contents">\n<p>Contents</p>\n<ol>\n' + '\n'.join(toc) +
                '\n</ol>\n</nav>\n<div class="paper__body">\n\n' + '\n\n'.join(secs) + '\n</div>\n</div>\n')
@@ -460,6 +460,7 @@ HEAD = '''<article class="paper" id="paper" aria-labelledby="paper-title">
 # ids outside the article that the chapters may link to (the stations and the films panel above it)
 OUTSIDE_IDS = {'films', 'sheet', 'eye', 'straight', 'sixty', 'families', 'catalogue', 'ratios', 'shapes', 'butterfly', 'hunt', 'catch', 'start', 'zoom-title'}
 ADDED_0 = ''
+NOT_YET_TRANSLATED = {'D'}   # English only until the German and Arabic pieces exist: translate="no" keeps tools/i18n/build.py from failing
 
 ORG = lambda n: read('tools/fig13/organiser/' + n)
 STORY = lambda n: read('tools/fig13/story/' + n)
