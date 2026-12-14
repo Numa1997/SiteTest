@@ -9,7 +9,7 @@
 import json, os, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import phys
-PREFIX = 'data/fig13/fractal-time/eye-live/v1/'; GH = 'repos/Numa1997/SiteTest'
+PREFIX = os.environ.get('TRANSIT_PREFIX', 'data/fig13/fractal-time/eye-live/v1/'); GH = 'repos/Numa1997/SiteTest'
 REPO = os.path.abspath(os.path.join(phys.HERE, '..', '..', '..'))
 def sh(*a, cwd=None, check=True): return subprocess.run(a, cwd=cwd, check=check, capture_output=True, text=True).stdout.strip()
 mode = sys.argv[1]; tag = sys.argv[3] if mode == 'kaggle' else ('s1024' if mode == 'stream1024' else 'store')

@@ -109,3 +109,15 @@ coordinator says the merged page is live.
   flower-hunt title "Hunting the rotating orbit pendulum" → "Hunting the rotating orbits of the pendulum".
 - Not changed: "page sec. N" references (they point at the old page, linked at its archived commit).
 - German and Arabic pieces updated with the same fixes; --check exit 0.
+
+## 14 Dec 01:30 UTC, Arabic film captions (Numa via coordinator: Arabic only, from the film pages' own text, stills first)
+- Captions live in the film pages: tables SC [name, seconds, kicker, title, sentence] (eye, axes, derive, ruler), CAPS (reem/live-gift,
+  construction, catch, dive, together), static h1/h2 (translated by build), canvas labels via label()/fillText, readouts (#read).
+- Route: wrap them in _t() in tools/fig13/gift/<film>.html, publish_films.py, build.py; render frames from the ar/ copy
+  (window.renderFrame, window.FILM.frames()) -> Arabic film. Fonts: @import ../../../public/fonts/arabic.css + 'Amiri' / 'Noto Naskh Arabic'
+  in the stacks; canvas label direction per string; #read: direction ltr + unicode-bidi plaintext, Arabic lines right-aligned, LRI around
+  number+unit and formulas in the Arabic strings, LRM on lines without letters.
+- Done as the test: film 10 (eye.html), 72 ar strings. de strings for it missing (check red) -> branch not merged.
+- Drift fixed: tools/fig13/gift/catch.html and pendulum.js now match the published copies (publish_films.py reproduces public exactly).
+- transit.py PREFIX overridable by TRANSIT_PREFIX. Stills in R2: data/fig13/films-ar/stills-2026-12-14/ (run 49191721011).
+- Speed: 0.045 s/frame (tall eye), 0.09 s/frame (wide turning), one browser; 4 cores.

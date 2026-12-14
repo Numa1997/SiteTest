@@ -14,24 +14,24 @@
      6. The lean, and the exact linear map that removes it: shear p1 - s p2 (s to 3/2), stretch, turn by 62.11 degrees; then spin and fold, the 60 degrees; then back.
      All numbers are those of tools/fig13/spin_fold_check.wl. Serve the repository root; render.cjs dark OUT 1 all eye x 1080x1920 writes the frames. -->
 <style>
-@font-face { font-family: 'Instrument Serif'; src: url(../../../fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@import url(../../../fonts/arabic.css);   /* Arabic faces for the Arabic copy (Amiri, Noto Naskh Arabic; Arabic letters only) */ @font-face { font-family: 'Instrument Serif'; src: url(../../../fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
 @font-face { font-family: 'IBM Plex Sans'; src: url(../../../fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
 @font-face { font-family: 'IBM Plex Mono'; src: url(../../../fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
 :root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
 html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }
-#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+#stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans','Noto Naskh Arabic',sans-serif; overflow:hidden; transform-origin:0 0; }
 canvas { position:absolute; left:28px; top:150px; }
-#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
+#h1 { position:absolute; left:40px; top:40px; font-family:'Instrument Serif','Amiri',serif; font-size:62px; line-height:1; margin:0; font-weight:400; }
 .cap { position:absolute; left:42px; top:1206px; width:996px; }
-.cap .k { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); }
-.cap .t { font-family:'Instrument Serif',serif; font-size:60px; line-height:1.08; margin-top:12px; }
+.cap .k { font-family:'IBM Plex Mono','Noto Naskh Arabic',monospace; font-size:22px; letter-spacing:.14em; color:var(--accent); } :lang(ar) .cap .k { letter-spacing:0; font-size:26px; } :lang(ar) #read { text-align:right; }
+.cap .t { font-family:'Instrument Serif','Amiri',serif; font-size:60px; line-height:1.08; margin-top:12px; }
 .cap .s { font-size:33px; line-height:1.42; color:var(--ink2); margin-top:18px; }
-#read { position:absolute; left:42px; top:1690px; width:996px; font-family:'IBM Plex Mono',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
+#read { position:absolute; left:42px; top:1690px; width:996px; direction:ltr; unicode-bidi:plaintext; text-align:left; font-family:'IBM Plex Mono','Noto Naskh Arabic',monospace; font-size:27px; line-height:1.55; color:var(--ink2); white-space:pre; }
 </style>
 
     <link rel="stylesheet" href="../../../fonts/arabic.css" />
     <script src="../../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/fig13/eye.html, commit 8e9ecf1" />
+    <meta name="translated-from" content="English public/simulations/fig13/eye.html, commit 8e9ecf1+" />
   </head>
 <body>
 <script>
@@ -50,7 +50,7 @@ canvas { position:absolute; left:28px; top:150px; }
   <div class="cap" id="capB"><div class="k"></div><div class="t"></div><div class="s"></div></div>
   <div id="read"></div>
 </div>
-<script>
+<script>window._t = window._t || function (s, v) { var r = (window.I18N || {})[s]; if (typeof r !== 'string') r = s; return v ? r.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : r; };
 'use strict';
 const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
 const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -93,22 +93,22 @@ const TINV = [[11 / (4 * Math.sqrt(3)), -Math.sqrt(7 / 3) / 4], [5 / (4 * Math.s
 
 // ------------------------------------------------------------------ timeline
 const SC = [   // [name, seconds, kicker, title, sentence]
-    ['hang', 4.5, '1 · ONE EXPERIMENT', 'A pendulum, hanging still', 'Two equal rods, 1 kg and 1 m each. Nothing moves yet.'],
-    ['strike', 6.5, '2 · THE STRIKE', 'One strike, two numbers', 'p₁ is the push on the upper rod, p₂ the push on the lower rod. Then we let go.'],
-    ['sheet', 7, '3 · THE SHEET', 'Every strike is a point', 'Across: p₁. Up: p₂. This point is the strike you just saw.'],
-    ['twinB', 10.5, '4 · THE TEST', 'Give it a twin', 'The twin, in blue, starts a hair differently: one ten-thousandth of a radian. They part. This strike is chaotic, and its point turns bright.'],
-    ['twinA', 9, '5 · ANOTHER STRIKE', 'Here the twins stay together', 'You see one pendulum because the twin never leaves it. This strike is regular, and its point stays dark.'],
-    ['fill', 13, '6 · EVERY STRIKE', 'Now do it for all of them', 'Each dot is one pendulum and its twin. Bright: they parted. Dark: they stayed.'],
-    ['pupil', 8, '7 · THE PUPIL', 'Why the centre is black', 'Inside this curve a strike gives less than 9.8 J. No rod can go over the top, so there is nothing for a hair to decide.'],
-    ['iris', 8, '8 · THE IRIS', 'Where a hair decides', 'Here the strike and gravity are a match. At every near miss at the top, a hair tips it one way or the other.'],
-    ['far', 9, '9 · FAR OUT', 'Hit hard enough and it is calm again', 'Gravity hardly matters there. Only two thin lines stay bright: strikes whose elbow just manages to fold.'],
-    ['lean', 7, '10 · THE LEAN', 'Why does the eye lean?', 'Pushing one rod drags the other. The two pushes share their energy, so the curves of equal energy are tilted ellipses.'],
-    ['shear', 9, '11 · THE SHEAR', 'Slide it straight', 'Replace p₁ by p₁ − s·p₂ and let s grow. At s = 3/2 the ellipses stand upright.'],
-    ['stretch', 6, '12 · THE STRETCH', 'Round it', 'Squeeze across, pull up, until the ellipses are circles. Energy is now simply distance from the centre, squared.'],
-    ['turn', 7, '13 · THE TURN', 'Turn it by 62°', 'A plain turn puts the meaningful directions on the axes.'],
-    ['spin', 9, '14 · SPIN AND FOLD', 'The eye, straightened', 'Across: spin, both rods turning together. Up: fold, the rods turning against each other. The two lashes sit at exactly 60°.'],
-    ['why', 8, '15 · WHAT THE 3/2 IS', 'The shear measures the tie', '3/2 = C / B: the coupling between the rods, ½, over the inertia of the lower rod, ⅓. No tie, no shear, and no chaos either.'],
-    ['back', 8, '16 · AND BACK', 'Nothing was lost', 'Every move can be undone: turn back, unstretch, unshear. Each strike keeps its place.'],
+    ['hang', 4.5, _t('1 · ONE EXPERIMENT'), _t('A pendulum, hanging still'), _t('Two equal rods, 1 kg and 1 m each. Nothing moves yet.')],
+    ['strike', 6.5, _t('2 · THE STRIKE'), _t('One strike, two numbers'), _t('p₁ is the push on the upper rod, p₂ the push on the lower rod. Then we let go.')],
+    ['sheet', 7, _t('3 · THE SHEET'), _t('Every strike is a point'), _t('Across: p₁. Up: p₂. This point is the strike you just saw.')],
+    ['twinB', 10.5, _t('4 · THE TEST'), _t('Give it a twin'), _t('The twin, in blue, starts a hair differently: one ten-thousandth of a radian. They part. This strike is chaotic, and its point turns bright.')],
+    ['twinA', 9, _t('5 · ANOTHER STRIKE'), _t('Here the twins stay together'), _t('You see one pendulum because the twin never leaves it. This strike is regular, and its point stays dark.')],
+    ['fill', 13, _t('6 · EVERY STRIKE'), _t('Now do it for all of them'), _t('Each dot is one pendulum and its twin. Bright: they parted. Dark: they stayed.')],
+    ['pupil', 8, _t('7 · THE PUPIL'), _t('Why the centre is black'), _t('Inside this curve a strike gives less than 9.8 J. No rod can go over the top, so there is nothing for a hair to decide.')],
+    ['iris', 8, _t('8 · THE IRIS'), _t('Where a hair decides'), _t('Here the strike and gravity are a match. At every near miss at the top, a hair tips it one way or the other.')],
+    ['far', 9, _t('9 · FAR OUT'), _t('Hit hard enough and it is calm again'), _t('Gravity hardly matters there. Only two thin lines stay bright: strikes whose elbow just manages to fold.')],
+    ['lean', 7, _t('10 · THE LEAN'), _t('Why does the eye lean?'), _t('Pushing one rod drags the other. The two pushes share their energy, so the curves of equal energy are tilted ellipses.')],
+    ['shear', 9, _t('11 · THE SHEAR'), _t('Slide it straight'), _t('Replace p₁ by p₁ − s·p₂ and let s grow. At s = 3/2 the ellipses stand upright.')],
+    ['stretch', 6, _t('12 · THE STRETCH'), _t('Round it'), _t('Squeeze across, pull up, until the ellipses are circles. Energy is now simply distance from the centre, squared.')],
+    ['turn', 7, _t('13 · THE TURN'), _t('Turn it by 62°'), _t('A plain turn puts the meaningful directions on the axes.')],
+    ['spin', 9, _t('14 · SPIN AND FOLD'), _t('The eye, straightened'), _t('Across: spin, both rods turning together. Up: fold, the rods turning against each other. The two lashes sit at exactly 60°.')],
+    ['why', 8, _t('15 · WHAT THE 3/2 IS'), _t('The shear measures the tie'), _t('3/2 = C / B: the coupling between the rods, ½, over the inertia of the lower rod, ⅓. No tie, no shear, and no chaos either.')],
+    ['back', 8, _t('16 · AND BACK'), _t('Nothing was lost'), _t('Every move can be undone: turn back, unstretch, unshear. Each strike keeps its place.')],
 ];
 const ST = {}; let TOTAL = 0; SC.forEach(s => { ST[s[0]] = [TOTAL, TOTAL + Math.round(s[1] * FPS)]; TOTAL = ST[s[0]][1]; });
 const U = (name, f) => (f - ST[name][0]) / (ST[name][1] - ST[name][0]);        // progress of a scene, below 0 before, above 1 after
@@ -177,7 +177,7 @@ function ellipse(g, E, alpha, dash) {            // the strikes of energy E: a c
     g.stroke(); g.restore();
 }
 function label(g, txt, x, y, col, size, align) {
-    g.font = `${size || 24}px "IBM Plex Mono"`; g.textAlign = align || 'left'; const w = g.measureText(txt).width, x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+    g.font = `${size || 24}px "IBM Plex Mono", "Noto Naskh Arabic"`; g.textAlign = align || 'left'; g.direction = /[\u0600-\u06FF]/.test(txt) ? 'rtl' : 'ltr'; const w = g.measureText(txt).width, x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
     g.fillStyle = 'rgba(20,13,16,.78)'; g.fillRect(x0 - 8, y - (size || 24) + 2, w + 16, (size || 24) + 12); g.fillStyle = col || INK; g.fillText(txt, x, y);
 }
 
@@ -240,7 +240,7 @@ function renderFrame(f) {
     const sfA = ramp('spin', f, 0.6, 1.6) * (1 - ramp('back', f, 0.3, 1.5));
     if (sfA > 0.01) { g.save(); g.globalAlpha = sfA; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); let a = scr(TINV[0][0] * -40, TINV[1][0] * -40), b = scr(TINV[0][0] * 40, TINV[1][0] * 40); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); a = scr(TINV[0][1] * -40, TINV[1][1] * -40); b = scr(TINV[0][1] * 40, TINV[1][1] * 40); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
         g.strokeStyle = CY; g.lineWidth = 3; g.beginPath(); g.arc(W / 2, W / 2, 150, -Math.PI / 3 * ramp('spin', f, 2.4, 1.6), 0); g.stroke(); g.restore();
-        label(g, 'spin →', W - 24, W / 2 - 18, INK, 30, 'right'); label(g, 'fold ↑', W / 2 + 18, 44, INK, 30); if (sec('spin', f) > 3) label(g, '60°', W / 2 + 162, W / 2 - 62, CY, 30); }
+        label(g, _t('spin →'), W - 24, W / 2 - 18, INK, 30, 'right'); label(g, _t('fold ↑'), W / 2 + 18, 44, INK, 30); if (sec('spin', f) > 3) label(g, '60°', W / 2 + 162, W / 2 - 62, CY, 30); }
 
     // the two example strikes and the first dozen dots
     const dot = (p, bright, a, r) => { if (a <= 0.01) return; const q = scr(p[0], p[1]); g.save(); g.globalAlpha = a; g.beginPath(); g.arc(q[0], q[1], r, 0, 7); g.fillStyle = bright > 0 ? `rgba(226,162,170,${bright})` : DARK; g.fill(); g.fillStyle = `rgba(255,240,226,${bright * bright})`; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.5; g.stroke(); g.restore(); };
@@ -255,7 +255,7 @@ function renderFrame(f) {
     }
     // axis names of the strike plane
     const nameA = sheetA * (1 - ramp('turn', f, 0.2, 1.2) * (1 - ramp('back', f, 4.5, 1.5)));
-    if (nameA > 0.01) { g.globalAlpha = nameA; const hh = half(f), e1 = scr(0.97 * hh, 0), e2 = scr(0, 0.9 * hh); label(g, 'p₁ →  push on the upper rod', Math.min(W - 22, e1[0]), e1[1] + 44, INK, 25, 'right'); label(g, 'p₂ ↑  push on the lower rod', clamp(e2[0] + 18, 20, W - 440), Math.max(40, e2[1]), INK, 25); g.globalAlpha = 1; }   // the names ride on their axes, so the shear carries them along
+    if (nameA > 0.01) { g.globalAlpha = nameA; const hh = half(f), e1 = scr(0.97 * hh, 0), e2 = scr(0, 0.9 * hh); label(g, _t('p₁ →  push on the upper rod'), Math.min(W - 22, e1[0]), e1[1] + 44, INK, 25, 'right'); label(g, _t('p₂ ↑  push on the lower rod'), clamp(e2[0] + 18, 20, W - 440), Math.max(40, e2[1]), INK, 25); g.globalAlpha = 1; }   // the names ride on their axes, so the shear carries them along
     g.restore();
 
     // the pendulum itself: large at first, then in a window at the top left
@@ -279,23 +279,23 @@ function renderFrame(f) {
 function readout(f, mv) {
     const el = $('read'); let s = '';
     const n2 = v => (v < 0 ? '−' : ' ') + Math.abs(v).toFixed(2);
-    if (f < ST.strike[0]) s = 'rods: 1 kg, 1 m each · gravity 9.8 m/s²';
-    else if (f < ST.sheet[0]) s = `strike: p₁ = ${SB[0]}, p₂ = ${SB[1]} kg·m²/s\nenergy given: ${energy(SB[0], SB[1]).toFixed(1)} J`;
-    else if (f < ST.twinB[0]) s = `this point: (${SB[0]}, ${SB[1]})\nenergy given: ${energy(SB[0], SB[1]).toFixed(1)} J`;
+    if (f < ST.strike[0]) s = _t('rods: 1 kg, 1 m each · gravity 9.8 m/s²');
+    else if (f < ST.sheet[0]) s = _t('strike: p₁ = {a}, p₂ = {b} kg·m²/s', { a: SB[0], b: SB[1] }) + '\n' + _t('energy given: {e} J', { e: energy(SB[0], SB[1]).toFixed(1) });
+    else if (f < ST.twinB[0]) s = _t('this point: ({a}, {b})', { a: SB[0], b: SB[1] }) + '\n' + _t('energy given: {e} J', { e: energy(SB[0], SB[1]).toFixed(1) });
     else if (f < ST.fill[0]) { const B_ = f < ST.twinA[0], t = B_ ? clamp((sec('twinB', f) - 2.2) * 0.85, 0, WATCH) : clamp((sec('twinA', f) - 1.6) * 0.95, 0, WATCH), a = tip(at(B_ ? RUNS.B : RUNS.A, t)), b = tip(at(B_ ? RUNS.Bt : RUNS.At, t)), d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-        s = `time ${t.toFixed(2)} s of ${WATCH} · energy ${energy(...(B_ ? SB : SA)).toFixed(1)} J\ntips apart by ${d < 0.001 ? d.toFixed(5) : d.toFixed(3)} m`; }
-    else if (f < ST.pupil[0]) { const n = 12 + dotCount(f), shown = Math.min(12, Math.max(0, Math.floor((sec('fill', f) - 0.9) / 0.44) + 1)); s = sec('fill', f) > 10.6 ? 'strikes on the full map: 8,294,400\neach with its twin, each watched 6.67 s' : `strikes shown: ${(sec('fill', f) < 6.4 ? shown + 2 : n + 2).toLocaleString('en')}`; }
-    else if (f < ST.iris[0]) s = 'white curve: strikes of 9.8 J\nlifting the lower rod to the top costs 9.8 J';
-    else if (f < ST.far[0]) s = 'white: 39.2 J, both rods can stand up\ndashed: 196 J, five times that';
-    else if (f < ST.lean[0]) s = 'blue: p₁ = 0.67 p₂ and p₁ = 37.3 p₂\nchaotic share above 196 J: 2.3 %';
-    else if (f < ST.shear[0]) s = 'K = (6/7)p₁² − (18/7)p₁p₂ + (24/7)p₂²\nthe middle term is the lean';
-    else { const m = M; s = `matrix   [ ${n2(m[0][0])}  ${n2(m[0][1])} ]\n         [ ${n2(m[1][0])}  ${n2(m[1][1])} ]`;
+        s = _t('time {t} s of {w} · energy {e} J', { t: t.toFixed(2), w: WATCH, e: energy(...(B_ ? SB : SA)).toFixed(1) }) + '\n' + _t('tips apart by {d} m', { d: d < 0.001 ? d.toFixed(5) : d.toFixed(3) }); }
+    else if (f < ST.pupil[0]) { const n = 12 + dotCount(f), shown = Math.min(12, Math.max(0, Math.floor((sec('fill', f) - 0.9) / 0.44) + 1)); s = sec('fill', f) > 10.6 ? _t('strikes on the full map: 8 294 400') + '\n' + _t('each with its twin, each watched 6.67 s') : _t('strikes shown: {n}', { n: (sec('fill', f) < 6.4 ? shown + 2 : n + 2).toLocaleString('en').replace(/,/g, ' ') }); }
+    else if (f < ST.iris[0]) s = _t('white curve: strikes of 9.8 J') + '\n' + _t('lifting the lower rod to the top costs 9.8 J');
+    else if (f < ST.far[0]) s = _t('white: 39.2 J, both rods can stand up') + '\n' + _t('dashed: 196 J, five times that');
+    else if (f < ST.lean[0]) s = _t('blue: p₁ = 0.67 p₂ and p₁ = 37.3 p₂') + '\n' + _t('chaotic share above 196 J: 2.3 %');
+    else if (f < ST.shear[0]) s = 'K = (6/7)p₁² − (18/7)p₁p₂ + (24/7)p₂²\n' + _t('the middle term is the lean');
+    else { const m = M; s = _t('matrix') + `   [ ${n2(m[0][0])}  ${n2(m[0][1])} ]\n\u200e         [ ${n2(m[1][0])}  ${n2(m[1][1])} ]`;
         if (f < ST.stretch[0]) s += `    s = ${(SHEAR * mv[0]).toFixed(2)}` + (mv[0] > 0.999 ? '\nK = (6/7)(p₁ − 1.5p₂)² + (3/2)p₂²' : '');
         else if (f < ST.turn[0]) s += `    × ${lerp(1, SX, mv[1]).toFixed(3)}, × ${lerp(1, SY, mv[1]).toFixed(3)}` + (mv[1] > 0.999 ? '\nK = X′² + Y′²' : '');
-        else if (f < ST.spin[0]) s += `    turn ${(-TURN * 180 / Math.PI * mv[2]).toFixed(1)}°`;
-        else if (f < ST.why[0]) s += '\nK = X² + Y² = spin² + fold²';
-        else if (f < ST.back[0]) s += '\nshear 3/2 = C/B = (1/2)/(1/3)';
-        else s += mv[0] < 0.001 ? '\nback where we began' : '\ndeterminant never zero: invertible'; }
+        else if (f < ST.spin[0]) s += '    ' + _t('turn {a}°', { a: (-TURN * 180 / Math.PI * mv[2]).toFixed(1) });
+        else if (f < ST.why[0]) s += '\n' + _t('K = X² + Y² = spin² + fold²');
+        else if (f < ST.back[0]) s += '\n' + _t('shear 3/2 = C/B = (1/2)/(1/3)');
+        else s += '\n' + (mv[0] < 0.001 ? _t('back where we began') : _t('determinant never zero: invertible')); }
     if (el.textContent !== s) el.textContent = s;
 }
 window.renderFrame = renderFrame;
