@@ -1,0 +1,137 @@
+{
+ "prefix": "data/fig13/kaggle-archive/",
+ "kernels": [
+  {
+   "slug": "fig-13-chaos-fractal-fine-and-deep",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-ratio-study-maps",
+   "version": 3
+  },
+  {
+   "slug": "fig-13-divergence-time-and-ratio-study",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-fractal-time",
+   "version": 7
+  },
+  {
+   "slug": "fig-13-fractal-tail",
+   "version": 10
+  },
+  {
+   "slug": "fig-13-one",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-trunk-edge",
+   "version": 1
+  },
+  {
+   "slug": "numakoudsie-fig-13-full-tails-eye1",
+   "version": 1
+  },
+  {
+   "slug": "numakoudsie-fig-13-full-tails-eye2",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-full-tails-r200",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-curve",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-curve-b",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-eye-in-time",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-shape-grid",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-eye-fill-1024",
+   "version": 2
+  },
+  {
+   "slug": "fig-13-eye-watch-to-7200",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-topology",
+   "version": 3
+  },
+  {
+   "slug": "fig-13-control",
+   "version": 4
+  },
+  {
+   "slug": "fig-13-islands-film-data",
+   "version": 4
+  },
+  {
+   "slug": "fig-13-film-combined-data",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-full-tails-merge",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-paint-sweeps",
+   "version": 2
+  },
+  {
+   "slug": "fig-13-film-data-refresh",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-films-ruler",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-film-combined-final",
+   "version": 1
+  },
+  {
+   "slug": "fig-13-film-combined",
+   "version": 4
+  },
+  {
+   "slug": "fig-13-films-combined",
+   "version": 2
+  },
+  {
+   "slug": "fig-13-films-islands",
+   "version": 4
+  },
+  {
+   "slug": "fig-13-film-watch",
+   "version": 3
+  },
+  {
+   "slug": "fig-13-films-trajectory",
+   "version": 2
+  },
+  {
+   "slug": "fig-13-films-dome",
+   "version": 2
+  },
+  {
+   "slug": "fig-13-films-ellipse",
+   "version": 3
+  },
+  {
+   "slug": "fig-13-films",
+   "version": 4
+  }
+ ]
+}
