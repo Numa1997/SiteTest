@@ -44,6 +44,8 @@
 
     // The closed drawings of the flower hunt (public/scripts/fig13-hunt-data.js, from tools/fig13/hunt.py and butterfly.py): each is the
     // pendulum hanging still, struck with (p1, p2); its state returns after T. The motor can be asked for any of them.
+    // Butterfly labels (12 Dec 2026, chapter 12 of the lecture note): the trace test calls a trace within 0.01 of 2 'neutral', but the
+    // 24-turn butterfly has Floquet multiplier 1.01977, weakly unstable; the 18 and 32 have traces within that band, not resolved.
     const TARGETS = [
         { kind: 'flower', k: 3, name: 'rotating orbit, 3 lobes', p1: 24.419586238808712, p2: -0.0004607745336384989, T: 0.4465718978201654, stability: 'stable' },
         { kind: 'flower', k: 4, name: 'rotating orbit, 4 lobes', p1: -17.426342306916315, p2: 5.755006385053785, T: 0.3495292453352251, stability: 'neutral' },
@@ -56,9 +58,9 @@
         { kind: 'flower', k: 7, name: 'rotating orbit, 7 lobes', p1: 7.513697070897135, p2: 12.342943405762057, T: 1.3281056695459412, stability: 'unstable' },
         { kind: 'flower', k: 8, name: 'rotating orbit, 8 lobes', p1: 9.282445657594842, p2: 15.47837590601134, T: 1.1233131243070957, stability: 'stable' },
         { kind: 'butterfly', k: 12, name: 'butterfly, 12 turns', p1: 3.4376141146207613, p2: 7.845559204869023, T: 2.3176915902889834, stability: 'unstable' },
-        { kind: 'butterfly', k: 18, name: 'butterfly, 18 turns', p1: 3.5587349114936213, p2: 10.212011840611115, T: 2.477276212981421, stability: 'neutral' },
-        { kind: 'butterfly', k: 24, name: 'butterfly, 24 turns', p1: 3.557312977100609, p2: 12.211005483946245, T: 2.659405430607505, stability: 'neutral' },
-        { kind: 'butterfly', k: 32, name: 'butterfly, 32 turns', p1: 3.5542239000745335, p2: 14.097850207770898, T: 2.999701066775611, stability: 'neutral' }
+        { kind: 'butterfly', k: 18, name: 'butterfly, 18 turns', p1: 3.5587349114936213, p2: 10.212011840611115, T: 2.477276212981421, stability: 'trace 2.00, unresolved' },
+        { kind: 'butterfly', k: 24, name: 'butterfly, 24 turns', p1: 3.557312977100609, p2: 12.211005483946245, T: 2.659405430607505, stability: 'weakly unstable' },
+        { kind: 'butterfly', k: 32, name: 'butterfly, 32 turns', p1: 3.5542239000745335, p2: 14.097850207770898, T: 2.999701066775611, stability: 'trace 2.00, unresolved' }
     ];
     // n samples of (th1, th2) over one lap of a target, for drawing it
     function orbit(tg, n) {

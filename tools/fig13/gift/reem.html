@@ -169,7 +169,7 @@ function drawScene(g, f) {
     g.globalAlpha = app; g.lineCap = 'round'; g.strokeStyle = TH.rods; g.lineWidth = P.s > 700 ? 9 : 6; g.beginPath(); g.moveTo(cx, cy); g.lineTo(j[0], j[1]); g.lineTo(tip[0], tip[1]); g.stroke();
     for (const [x, y] of [j, tip]) { g.fillStyle = TH.bob; g.beginPath(); g.arc(x, y, P.s > 700 ? 13 : 9, 0, 7); g.fill(); g.strokeStyle = TH.ring; g.lineWidth = 2.6; g.stroke(); }
     g.fillStyle = TH.panel; g.beginPath(); g.arc(cx, cy, 6, 0, 7); g.fill(); g.strokeStyle = TH.rods; g.lineWidth = 2.6; g.stroke(); g.globalAlpha = 1;
-    label(g, '↑ Im z = h (height)', P.x + 12, P.y + 24, 17, TH.muted, 'left', app); label(g, 'Re z = x (sideways) →', P.x + P.s - 12, P.y + P.s - 12, 17, TH.muted, 'right', app);
+    label(g, _t('↑ Im z = h (height)'), P.x + 12, P.y + 24, 17, TH.muted, 'left', app); label(g, _t('Re z = x (sideways) →'), P.x + P.s - 12, P.y + P.s - 12, 17, TH.muted, 'right', app);
     g.restore();
     if (f < TL.d1) return;
     // the two wave panels, turned by phi
@@ -181,17 +181,17 @@ function drawScene(g, f) {
     sheet(g, [[sxH(0, 0), cy - S * 2.3], [sxH(HW.w, 0), cy - S * 2.3], [sxH(HW.w, 0), cy + S * 2.3], [sxH(0, 0), cy + S * 2.3]]);
     g.globalAlpha = 1;
     curve(g, age => { const [x, h] = atAge(t, age); return [sxH(age * kH, x), cy - S * h, -(age * kH - tcH) * s + S * x * c]; }, age0, 2.1, false, pa);
-    label(g, `h(t) = Im z · φ = ${(phi * 180 / Math.PI).toFixed(0)}°`, HW.x + 14, HW.y + 28, 19, TH.ink, 'left', pa);
+    label(g, _t('h(t) = Im z · φ = {a}°', { a: (phi * 180 / Math.PI).toFixed(0) }), HW.x + 14, HW.y + 28, 19, TH.ink, 'left', pa);
     const aT = clamp((c - 0.87) / 0.1, 0, 1), aS = clamp((s - 0.87) / 0.1, 0, 1);
-    label(g, 'now', HW.x + 12, HW.y + HW.h - 14, 16, TH.muted, 'left', pa * aT); label(g, 'earlier →', HW.x + HW.w - 12, HW.y + HW.h - 14, 16, TH.muted, 'right', pa * aT);
-    label(g, 'the time axis points at you', HW.x + HW.w / 2, HW.y + HW.h - 14, 16, TH.muted, 'center', pa * aS);
+    label(g, _t('now'), HW.x + 12, HW.y + HW.h - 14, 16, TH.muted, 'left', pa * aT); label(g, _t('earlier →'), HW.x + HW.w - 12, HW.y + HW.h - 14, 16, TH.muted, 'right', pa * aT);
+    label(g, _t('the time axis points at you'), HW.x + HW.w / 2, HW.y + HW.h - 14, 16, TH.muted, 'center', pa * aS);
     g.restore();
     const kX = XW.h / O.T, tcX = XW.h / 2, syX = (tau, h) => XW.y + tcX + (tau - tcX) * c - S * h * s;
     g.save(); g.beginPath(); g.roundRect(XW.x, XW.y, XW.w, XW.h, 14); g.clip(); g.globalAlpha = pa;
     sheet(g, [[cx - S * 2.3, syX(0, 0)], [cx + S * 2.3, syX(0, 0)], [cx + S * 2.3, syX(XW.h, 0)], [cx - S * 2.3, syX(XW.h, 0)]]);
     g.globalAlpha = 1;
     curve(g, age => { const [x, h] = atAge(t, age); return [cx + S * x, syX(age * kX, h), -(age * kX - tcX) * s - S * h * c]; }, age0, 2.1, false, pa);
-    label(g, 'x(t) = Re z', XW.x + 14, XW.y + XW.h - 14, 19, TH.ink, 'left', pa); label(g, 'earlier ↓', XW.x + XW.w - 12, XW.y + XW.h - 14, 16, TH.muted, 'right', pa * aT);
+    label(g, 'x(t) = Re z', XW.x + 14, XW.y + XW.h - 14, 19, TH.ink, 'left', pa); label(g, _t('earlier ↓'), XW.x + XW.w - 12, XW.y + XW.h - 14, 16, TH.muted, 'right', pa * aT);
     g.restore();
     // the straight lines: the same instant, the same height to the right, the same sideways position below
     if (age0 > 0) {
@@ -202,19 +202,19 @@ function drawScene(g, f) {
     }
     // the readout beside x(t)
     card(g, TX.x, TX.y, TX.w, TX.h, pa);
-    const lines = [['the same motion', 22, TH.ink], ['', 10], [`t = ${(t % O.T).toFixed(2)} s of a ${O.T.toFixed(2)} s lap`, 19, TH.ink], ['shown at ¼ of real speed', 17, TH.muted], ['', 10],
-        [`x = ${zx.toFixed(2)} m`, 21, TH.ink], [`h = ${zh.toFixed(2)} m`, 21, TH.ink], ['', 10], [`φ = ${(phi * 180 / Math.PI).toFixed(1)}°`, 24, TH.accent], ['0°: the wave', 17, TH.muted], ['90°: the butterfly', 17, TH.muted], ['', 14],
-        ['screen x = τc + (τ − τc) cos φ', 17, TH.ink], ['           + x sin φ', 17, TH.ink], ['screen y = h', 17, TH.ink], ['h never changes: the line', 16, TH.muted], ['stays level as the paper turns', 16, TH.muted], ['', 12],
-        ['z = −i l (exp iθ₁ + exp iθ₂)', 17, TH.ink], ['the two rods are the two arrows', 16, TH.muted]];
+    const lines = [[_t('the same motion'), 22, TH.ink], ['', 10], [_t('t = {t} s of a {T} s lap', { t: (t % O.T).toFixed(2), T: O.T.toFixed(2) }), 19, TH.ink], [_t('shown at ¼ of real speed'), 17, TH.muted], ['', 10],
+        [`x = ${zx.toFixed(2)} m`, 21, TH.ink], [`h = ${zh.toFixed(2)} m`, 21, TH.ink], ['', 10], [`φ = ${(phi * 180 / Math.PI).toFixed(1)}°`, 24, TH.accent], [_t('0°: the wave'), 17, TH.muted], [_t('90°: the butterfly'), 17, TH.muted], ['', 14],
+        [_t('screen x = τc + (τ − τc) cos φ'), 17, TH.ink], ['           + x sin φ', 17, TH.ink], [_t('screen y = h'), 17, TH.ink], [_t('h never changes: the line'), 16, TH.muted], [_t('stays level as the paper turns'), 16, TH.muted], ['', 12],
+        ['z = −i l (exp iθ₁ + exp iθ₂)', 17, TH.ink], [_t('the two rods are the two arrows'), 16, TH.muted]];
     // after the turn the box shows the exact conditions (tools/fig13/butterfly_physics.py, physics.json, 9 Nov 2026)
     const cA = ease((f - TL.c0) / 20), rA = 1 - cA;
     let y = TX.y + 40; for (const [s1, size, color] of lines) { if (s1) label(g, s1, TX.x + 20, y, size, color, 'left', pa * rA); y += size * 1.55; }
     if (cA > 0) {
-        const C = [['the exact strike', 24, TH.ink, 500], ['', 6], ['two rods, 1 kg and 1 m each', 18, TH.muted], ['g = 9.8 m/s² · no friction', 18, TH.muted], ['', 12],
-            ['both hang still, then are struck:', 18, TH.ink], ['upper rod −25.3 rad/s', 22, TH.accent], ['    4.0 turns a second, backwards', 16, TH.muted],
-            ['lower rod +74.6 rad/s', 22, TH.accent], ['    11.9 turns a second, forwards', 16, TH.muted], ['p₁ = 3.557,  p₂ = 12.211 kg·m²/s', 16, TH.muted], ['', 12],
-            ['back where it started after 2.659 s', 18, TH.ink], ['upper rod: one swing, ±156.7°', 18, TH.ink], ['lower rod: 24 whole turns', 18, TH.ink], ['', 12],
-            ['energy 390.8 J', 20, TH.ink], ['gravity can give or take 19.6 J', 18, TH.muted], ['tip speed 38 to 52 m/s', 18, TH.muted], ['pull on the top pin up to 4.3 kN', 18, TH.muted]];
+        const C = [[_t('the exact strike'), 24, TH.ink, 500], ['', 6], [_t('two rods, 1 kg and 1 m each'), 18, TH.muted], [_t('g = 9.8 m/s² · no friction'), 18, TH.muted], ['', 12],
+            [_t('both hang still, then are struck:'), 18, TH.ink], [_t('upper rod −25.3 rad/s'), 22, TH.accent], ['    ' + _t('4.0 turns a second, backwards'), 16, TH.muted],
+            [_t('lower rod +74.6 rad/s'), 22, TH.accent], ['    ' + _t('11.9 turns a second, forwards'), 16, TH.muted], ['p₁ = 3.557,  p₂ = 12.211 kg·m²/s', 16, TH.muted], ['', 12],
+            [_t('back where it started after 2.659 s'), 18, TH.ink], [_t('upper rod: one swing, ±156.7°'), 18, TH.ink], [_t('lower rod: 24 whole turns'), 18, TH.ink], ['', 12],
+            [_t('energy 390.8 J'), 20, TH.ink], [_t('gravity can give or take 19.6 J'), 18, TH.muted], [_t('tip speed 38 to 52 m/s'), 18, TH.muted], [_t('pull on the top pin up to 4.3 kN'), 18, TH.muted]];
         let yy = TX.y + 40; for (const [s1, size, color, wt] of C) { if (s1) { g.font = `${wt || 400} ${size}px "Instrument Sans"`; g.globalAlpha = pa * cA; g.fillStyle = color; g.textAlign = 'left'; g.fillText(s1, TX.x + 20, yy); g.globalAlpha = 1; } yy += size * 1.55; }
     }
 }

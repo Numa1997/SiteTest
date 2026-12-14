@@ -42,6 +42,19 @@ html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }   /
     if (cap < real) try { Object.defineProperty(window, 'devicePixelRatio', { get: () => cap, configurable: true }); } catch (e) {}
 })();
 </script>
+<script>
+(function () {
+    if (document.documentElement.lang !== 'ar') return;
+    const R = 'unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;';
+    const N = "src: url(/fonts/noto-naskh-arabic/noto-naskh-arabic-wght-arabic.woff2) format('woff2'); font-weight: 100 900;", A = "src: url(/fonts/amiri/amiri-400-arabic.woff2) format('woff2'); font-weight: 100 900;";
+    const SANS = ['Instrument Sans', 'IBM Plex Sans', 'IBM Plex Mono'], SERIF = ['Instrument Serif'], st = document.createElement('style');
+    st.textContent = SANS.map(f => `@font-face { font-family: '${f}'; ${N} ${R} }`).concat(SERIF.map(f => `@font-face { font-family: '${f}'; ${A} ${R} }`), ['.katex, .katex-display { direction: ltr; unicode-bidi: isolate; }']).join('\n');
+    document.head.appendChild(st);
+    const P = CanvasRenderingContext2D.prototype, AR = /[\u0600-\u06FF]/;
+    for (const k of ['fillText', 'strokeText']) { const o = P[k]; P[k] = function (s, ...a) { if (!AR.test(s)) return o.call(this, s, ...a); const d = this.direction, al = this.textAlign; this.direction = 'rtl'; this.textAlign = al === 'start' ? 'left' : al === 'end' ? 'right' : al; const r = o.call(this, s, ...a); this.direction = d; this.textAlign = al; return r; }; }
+    window.__arFonts = Promise.all(SANS.concat(SERIF).map(f => document.fonts.load(`20px "${f}"`, 'عربي'))).catch(() => {});
+})();
+</script>
 
 <a id="back13" href="../momentum-spirographs.html#films" style="position:fixed;left:10px;bottom:10px;z-index:9;font:13px 'IBM Plex Mono',monospace;color:#b9a59b;background:rgba(20,13,16,.75);padding:6px 10px;border-radius:6px;text-decoration:none">← Fig. 13</a><script>if (new URLSearchParams(location.search).get("film")) document.getElementById("back13").style.display = "none";</script>
 <div id="stage">
@@ -69,7 +82,7 @@ html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }   /
 </div>
 
 <script src="../../vendor/katex/katex.min.js"></script>
-<script>
+<script>window._t = window._t || function (s, v) { var r = (window.I18N || {})[s]; if (typeof r !== 'string') r = s; return v ? r.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : r; };</script><script>
 'use strict';
 const Q = new URLSearchParams(location.search);
 const THEME = Q.get('theme') === 'light' ? 'light' : 'dark';
@@ -243,8 +256,8 @@ function setTxt(id, html) { if (lastTxt[id] !== html) { lastTxt[id] = html; $(id
 function petalsDone(t) { let n = 0; while (n + 1 < O.tp.length && O.tp[n + 1] <= t + 1e-12) n++; return n; }
 function updateText(f, t) {
     const n = petalsDone(t), runEnd = INTRO + Math.round(O.T * FPS * SLOW);
-    setTxt('clock', f < runEnd ? `t = <b>${t.toFixed(3)}</b> s &nbsp;·&nbsp; 1/${SLOW} of real speed` : `t = <b>${O.T.toFixed(3)}</b> s &nbsp;·&nbsp; the butterfly closes`);
-    setTxt('status', f < runEnd ? `petal ${n} of ${O.N}` : `${O.N} petals · wings ±${O.wing_deg.toFixed(1)}°<br>kick p = (${O.p1.toFixed(3)}, ${O.p2.toFixed(3)}) kg·m²/s`);
+    setTxt('clock', f < runEnd ? `t = <b>${t.toFixed(3)}</b> s &nbsp;·&nbsp; ${_t('1/{n} of real speed', { n: SLOW })}` : `t = <b>${O.T.toFixed(3)}</b> s &nbsp;·&nbsp; ${_t('the butterfly closes')}`);
+    setTxt('status', f < runEnd ? _t('petal {n} of {N}', { n, N: O.N }) : _t('{N} petals · wings ±{w}°', { N: O.N, w: O.wing_deg.toFixed(1) }) + '<br>' + _t('kick p = ({a}, {b}) kg·m²/s', { a: O.p1.toFixed(3), b: O.p2.toFixed(3) }));
 }
 
 // ------------------------------------------------------------------------------------------------ frame
@@ -265,11 +278,11 @@ async function boot() {
         R[k] = Math.hypot(X[k], Y[k]); Z[k] = Math.acos(Math.min(1, R[k] / 2));
     }
     ['cvP', 'cvC', 'cvB'].forEach(setupCanvas);
-    tex($('eqP'), String.raw`\theta_1(t),\ \theta_2(t)\ \text{ from Hamilton's equations}`);
-    tex($('eqC'), String.raw`\text{angle }\tfrac{\Delta}{2},\ \Delta=\theta_1-\theta_2;\quad \text{height}=\cos\tfrac{\Delta}{2}=\tfrac{r}{2l}`);
-    tex($('eqB1'), String.raw`\text{tip}=r\,(\cos\psi,\ \sin\psi),\quad r=2l\cos\tfrac{\Delta}{2},\quad \psi=\tfrac{\theta_1+\theta_2}{2}`);
+    const TX = w => '\\text{' + w + '}'; tex($('eqP'), String.raw`\theta_1(t),\ \theta_2(t)\ \ ` + TX(_t('from Hamilton\'s equations')));
+    tex($('eqC'), TX(_t('angle')) + String.raw`\ \tfrac{\Delta}{2},\ \Delta=\theta_1-\theta_2;\quad ` + TX(_t('height')) + String.raw`=\cos\tfrac{\Delta}{2}=\tfrac{r}{2l}`);
+    tex($('eqB1'), TX(_t('tip')) + String.raw`=r\,(\cos\psi,\ \sin\psi),\quad r=2l\cos\tfrac{\Delta}{2},\quad \psi=\tfrac{\theta_1+\theta_2}{2}`);
     $('eqB2').innerHTML = 'floor: the real tip path<br>bell: the same path, lifted to height Δ/2';
-    $('eqB2').innerHTML = ''; tex($('eqB2'), String.raw`\text{floor: the tip path}\quad \text{bell: height}=\tfrac{\Delta}{2}`);
+    $('eqB2').innerHTML = ''; tex($('eqB2'), TX(_t('floor: the tip path')) + String.raw`\quad ` + TX(_t('bell: height')) + String.raw`=\tfrac{\Delta}{2}`);
     await document.fonts.ready;
     await Promise.all(['IBM Plex Mono', 'IBM Plex Sans', 'Instrument Serif'].map(fn => document.fonts.load(`20px "${fn}"`)));
     renderFrame(Number(Q.get('f') || 0));

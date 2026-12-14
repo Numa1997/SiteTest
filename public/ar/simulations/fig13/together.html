@@ -43,7 +43,7 @@ canvas { position:absolute; left:0; top:0; }
 
     <link rel="stylesheet" href="../../../fonts/arabic.css" />
     <script src="../../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/fig13/together.html, commit 19f2876" />
+    <meta name="translated-from" content="English public/simulations/fig13/together.html, commit 19f28766+" />
   </head>
 <body>
 <script>
@@ -51,6 +51,19 @@ canvas { position:absolute; left:0; top:0; }
     const real = window.devicePixelRatio || 1, q = +new URLSearchParams(location.search).get('dpr'), W = 1080, H = 1920;
     const cap = q > 0 ? q : Math.max(1, real * Math.min(1, innerWidth / W, innerHeight / H));
     if (cap < real) try { Object.defineProperty(window, 'devicePixelRatio', { get: () => cap, configurable: true }); } catch (e) {}
+})();
+</script>
+<script>
+(function () {
+    if (document.documentElement.lang !== 'ar') return;
+    const R = 'unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;';
+    const N = "src: url(/fonts/noto-naskh-arabic/noto-naskh-arabic-wght-arabic.woff2) format('woff2'); font-weight: 100 900;", A = "src: url(/fonts/amiri/amiri-400-arabic.woff2) format('woff2'); font-weight: 100 900;";
+    const SANS = ['Instrument Sans', 'IBM Plex Sans', 'IBM Plex Mono'], SERIF = ['Instrument Serif'], st = document.createElement('style');
+    st.textContent = SANS.map(f => `@font-face { font-family: '${f}'; ${N} ${R} }`).concat(SERIF.map(f => `@font-face { font-family: '${f}'; ${A} ${R} }`), ['.katex, .katex-display { direction: ltr; unicode-bidi: isolate; }']).join('\n');
+    document.head.appendChild(st);
+    const P = CanvasRenderingContext2D.prototype, AR = /[\u0600-\u06FF]/;
+    for (const k of ['fillText', 'strokeText']) { const o = P[k]; P[k] = function (s, ...a) { if (!AR.test(s)) return o.call(this, s, ...a); const d = this.direction, al = this.textAlign; this.direction = 'rtl'; this.textAlign = al === 'start' ? 'left' : al === 'end' ? 'right' : al; const r = o.call(this, s, ...a); this.direction = d; this.textAlign = al; return r; }; }
+    window.__arFonts = Promise.all(SANS.concat(SERIF).map(f => document.fonts.load(`20px "${f}"`, 'عربي'))).catch(() => {});
 })();
 </script>
 
@@ -119,18 +132,18 @@ function phase(f, i) { return f < A(i) ? 'off' : f >= FINALE() ? 'all' : (i < 5 
 
 // ------------------------------------------------------------------------------------------------ layout: a 3 x 2 grid of equal panels
 const PW = PHONE ? 504 : 600, PH = PHONE ? 520 : 440, COLS = PHONE ? 2 : 3, GX = PHONE ? [28, 548] : [40, 660, 1280], GY = PHONE ? [300, 836, 1372] : [140, 600];
-const PANELS = [
-    { title: 'The pendulum', cap: String.raw`\theta_1(t),\ \theta_2(t)\ \text{ from Hamilton's equations}` },
-    { title: 'Height of the tip against time', cap: String.raw`h(t)=-l\,(\cos\theta_1+\cos\theta_2)` },
-    { title: 'Turning the paper', cap: String.raw`\text{screen}=\bigl(\tau\cos\varphi+x\sin\varphi,\ h\bigr),\ \ \tau=k\,(t-\tfrac T2)` },
-    { title: 'The fold clock', cap: String.raw`\text{hand at }\tfrac{\Delta}{2},\ \Delta=\theta_1-\theta_2;\ \ \text{height}=\cos\tfrac{\Delta}{2}=\tfrac{r}{2l}` },
-    { title: 'The bell above the floor', cap: String.raw`r=2l\cos\tfrac{\Delta}{2};\ \ \text{floor: the tip path, bell: height }\tfrac{\Delta}{2}` },
-    { title: 'The butterfly', cap: String.raw`\text{tip}=r\,(\sin\psi,\,-\cos\psi),\ \ \psi=\tfrac{\theta_1+\theta_2}{2}` },
+const TX = w => '\\text{' + w + '}', PANELS = [
+    { title: _t('The pendulum'), cap: String.raw`\theta_1(t),\ \theta_2(t)\ \ ` + TX(_t('from Hamilton\'s equations')) },
+    { title: _t('Height of the tip against time'), cap: String.raw`h(t)=-l\,(\cos\theta_1+\cos\theta_2)` },
+    { title: _t('Turning the paper'), cap: TX(_t('screen')) + String.raw`=\bigl(\tau\cos\varphi+x\sin\varphi,\ h\bigr),\ \ \tau=k\,(t-\tfrac T2)` },
+    { title: _t('The fold clock'), cap: TX(_t('hand at')) + String.raw`\ \tfrac{\Delta}{2},\ \Delta=\theta_1-\theta_2;\ \ ` + TX(_t('height')) + String.raw`=\cos\tfrac{\Delta}{2}=\tfrac{r}{2l}` },
+    { title: _t('The bell above the floor'), cap: String.raw`r=2l\cos\tfrac{\Delta}{2};\ \ ` + TX(_t('floor: the tip path, bell: height')) + String.raw`\ \tfrac{\Delta}{2}` },
+    { title: _t('The butterfly'), cap: TX(_t('tip')) + String.raw`=r\,(\sin\psi,\,-\cos\psi),\ \ \psi=\tfrac{\theta_1+\theta_2}{2}` },
 ].map((p, i) => Object.assign(p, { x: GX[i % COLS], y: GY[Math.floor(i / COLS)], w: PW, h: PH }));
 if (PHONE) {   // shorter titles and equations that stay readable on a phone screen
-    const short = [['The pendulum', String.raw`\theta_1(t),\ \theta_2(t)`], ['Height against time', String.raw`h=-l\,(\cos\theta_1+\cos\theta_2)`],
-        ['Turning the paper', String.raw`(\tau\cos\varphi+x\sin\varphi,\ h)`], ['The fold clock', String.raw`\text{height}=\cos\tfrac{\Delta}{2}=\tfrac{r}{2l}`],
-        ['The bell', String.raw`r=2l\cos\tfrac{\Delta}{2}`], ['The butterfly', String.raw`\text{tip}=r\,(\sin\psi,\,-\cos\psi)`]];
+    const short = [[_t('The pendulum'), String.raw`\theta_1(t),\ \theta_2(t)`], [_t('Height against time'), String.raw`h=-l\,(\cos\theta_1+\cos\theta_2)`],
+        [_t('Turning the paper'), String.raw`(\tau\cos\varphi+x\sin\varphi,\ h)`], [_t('The fold clock'), TX(_t('height')) + String.raw`=\cos\tfrac{\Delta}{2}=\tfrac{r}{2l}`],
+        [_t('The bell'), String.raw`r=2l\cos\tfrac{\Delta}{2}`], [_t('The butterfly'), TX(_t('tip')) + String.raw`=r\,(\sin\psi,\,-\cos\psi)`]];
     PANELS.forEach((p, i) => { p.title = short[i][0]; p.cap = short[i][1]; });
 }
 const TOP = PHONE ? 74 : 58, BOT = PHONE ? 62 : 46;                     // title band and caption band inside each panel
@@ -195,7 +208,7 @@ function drawClock(g, w, h, f, t) {
     const [a, b, i] = angles(t), q = (a - b) / 2;
     g.strokeStyle = TH.rule; g.lineWidth = 1.2; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
     poly(g, [[cx - R - 12, cy], [wx0 + ww, cy]]); g.stroke(); poly(g, [[cx, cy - R - 10], [cx, cy + R + 10]]); g.stroke();
-    g.fillStyle = TH.muted; g.font = (LF - 1) + 'px "IBM Plex Mono"'; g.textAlign = 'right'; g.fillText('← newest', wx0 + ww, cy + R + LF + 8);
+    g.fillStyle = TH.muted; g.font = (LF - 1) + 'px "IBM Plex Mono"'; g.textAlign = 'right'; g.fillText(_t('← newest'), wx0 + ww, cy + R + LF + 8);
     const hx = cx + R * Math.sin(q), hy = cy - R * Math.cos(q);
     g.strokeStyle = TH.muted; g.lineWidth = 1.8; poly(g, [[cx, cy], [hx, hy]]); g.stroke();
     g.strokeStyle = rgba(TH.floor, 0.45); g.lineWidth = 1.2; poly(g, [[hx, hy], [wx0, hy]]); g.stroke();
@@ -311,9 +324,9 @@ function renderFrame(f) {
         setClass(p.elT, 'tc' + i, 'ttl' + (ph === 'off' ? ' off' : '')); setClass(p.elC, 'cc' + i, 'cap' + (ph === 'off' ? ' off' : ''));
     });
     const k = f < INTRO ? -1 : Math.min(5, Math.floor((f - INTRO) / P));
-    const line2 = f < INTRO ? 'six pictures of one motion' : f >= FINALE() ? 'all six pictures, moving together' : `picture <b>${k + 1}</b> of 6 is drawing: ${PANELS[k].title.toLowerCase()}`;
+    const line2 = f < INTRO ? _t('six pictures of one motion') : f >= FINALE() ? _t('all six pictures, moving together') : _t('picture <b>{n}</b> of 6 is drawing: {w}', { n: k + 1, w: document.documentElement.lang === 'de' ? PANELS[k].title : PANELS[k].title.toLowerCase() });
     const sep = ' · ';
-    setHTML($('clock'), 'clock', `t = <b>${t.toFixed(3)}</b> s of ${O.T.toFixed(3)} s${sep}${PHONE ? '¼ speed' : 'shown at ¼ speed'}<br>${line2}`);
+    setHTML($('clock'), 'clock', `${_t('t = <b>{t}</b> s of {T} s', { t: t.toFixed(3), T: O.T.toFixed(3) })}${sep}${PHONE ? _t('¼ speed') : _t('shown at ¼ speed')}<br>${line2}`);
 }
 window.renderFrame = renderFrame;
 

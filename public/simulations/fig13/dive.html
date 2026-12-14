@@ -41,6 +41,19 @@ canvas { position:absolute; left:0; top:0; }
     if (cap < real) try { Object.defineProperty(window, 'devicePixelRatio', { get: () => cap, configurable: true }); } catch (e) {}
 })();
 </script>
+<script>
+(function () {
+    if (document.documentElement.lang !== 'ar') return;
+    const R = 'unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;';
+    const N = "src: url(/fonts/noto-naskh-arabic/noto-naskh-arabic-wght-arabic.woff2) format('woff2'); font-weight: 100 900;", A = "src: url(/fonts/amiri/amiri-400-arabic.woff2) format('woff2'); font-weight: 100 900;";
+    const SANS = ['Instrument Sans', 'IBM Plex Sans', 'IBM Plex Mono'], SERIF = ['Instrument Serif'], st = document.createElement('style');
+    st.textContent = SANS.map(f => `@font-face { font-family: '${f}'; ${N} ${R} }`).concat(SERIF.map(f => `@font-face { font-family: '${f}'; ${A} ${R} }`), ['.katex, .katex-display { direction: ltr; unicode-bidi: isolate; }']).join('\n');
+    document.head.appendChild(st);
+    const P = CanvasRenderingContext2D.prototype, AR = /[\u0600-\u06FF]/;
+    for (const k of ['fillText', 'strokeText']) { const o = P[k]; P[k] = function (s, ...a) { if (!AR.test(s)) return o.call(this, s, ...a); const d = this.direction, al = this.textAlign; this.direction = 'rtl'; this.textAlign = al === 'start' ? 'left' : al === 'end' ? 'right' : al; const r = o.call(this, s, ...a); this.direction = d; this.textAlign = al; return r; }; }
+    window.__arFonts = Promise.all(SANS.concat(SERIF).map(f => document.fonts.load(`20px "${f}"`, 'عربي'))).catch(() => {});
+})();
+</script>
 
 <a id="back13" href="../momentum-spirographs.html#films" style="position:fixed;left:10px;bottom:10px;z-index:9;font:13px 'IBM Plex Mono',monospace;color:#b9a59b;background:rgba(20,13,16,.75);padding:6px 10px;border-radius:6px;text-decoration:none">← Fig. 13</a><script>if (new URLSearchParams(location.search).get("film")) document.getElementById("back13").style.display = "none";</script>
 <div id="stage">
@@ -216,13 +229,13 @@ function drawInset(g, f, t, ta, A) {
 
 // ------------------------------------------------------------------------------------------------ words
 const CAPS = [
-    [0, 'Eighty-one double pendulums hang still. Each one gets a single kick: <b>p₁</b> to the upper rod, <b>p₂</b> to the lower. Its place on this map <i>is</i> its kick.'],
-    [F.grid + 60, 'Each square shows the real path of its lower rod’s tip, kept as light for 2.66 s. The rose glow behind marks kicks whose motion is chaotic.'],
-    [F.pick, 'This one was kicked with p = (3.557, 12.211) kg·m²/s. Its path closes on itself: a butterfly.'],
-    [F.zoom0, 'Come closer, to the real pendulum. Nothing changes but the camera: the same motion, the same instant.'],
-    [F.zoom1, 'At real speed the tip runs 9 petals every second. Your eye keeps light for only about a tenth of a second, so you see a whirl, not a butterfly.'],
-    [F.grow0, 'A camera can keep the light longer. Watch the exposure grow, slowed to a quarter of real speed.'],
-    [F.hold0, 'One full lap of light, 2.66 s: the butterfly. The motion repeats exactly, so the drawing closes. Top right: the momenta of the same motion draw no butterfly at all.'],
+    [0, _t('Eighty-one double pendulums hang still. Each one gets a single kick: <b>p₁</b> to the upper rod, <b>p₂</b> to the lower. Its place on this map <i>is</i> its kick.')],
+    [F.grid + 60, _t('Each square shows the real path of its lower rod’s tip, kept as light for 2.66 s. The rose glow behind marks kicks whose motion is chaotic.')],
+    [F.pick, _t('This one was kicked with p = (3.557, 12.211) kg·m²/s. Its path closes on itself: a butterfly.')],
+    [F.zoom0, _t('Come closer, to the real pendulum. Nothing changes but the camera: the same motion, the same instant.')],
+    [F.zoom1, _t('At real speed the tip runs 9 petals every second. Your eye keeps light for only about a tenth of a second, so you see a whirl, not a butterfly.')],
+    [F.grow0, _t('A camera can keep the light longer. Watch the exposure grow, slowed to a quarter of real speed.')],
+    [F.hold0, _t('One full lap of light, 2.66 s: the butterfly. The motion repeats exactly, so the drawing closes. Top right: the momenta of the same motion draw no butterfly at all.')],
 ];
 const memo = {};
 function setHTML(el, key, html) { if (memo[key] !== html) { memo[key] = html; el.innerHTML = html; } }
@@ -235,9 +248,9 @@ function captions(f) {
 }
 function readout(f, t) {
     const sp = speed(f), ta = tau(f), e = zoomU(f);
-    const spTxt = sp === 0 ? 'still' : Math.abs(sp - 1) < 0.005 ? '<b>real speed</b>' : `shown at <b>${sp.toFixed(2)}×</b> real speed`;
+    const spTxt = sp === 0 ? _t('still') : Math.abs(sp - 1) < 0.005 ? _t('<b>real speed</b>') : _t('shown at <b>{s}×</b> real speed', { s: sp.toFixed(2) });
     const tTxt = (f >= F.zoom1 ? (t % O.T) : t).toFixed(2);
-    setHTML($('read'), 'read', `t = ${tTxt} s${f >= F.zoom1 ? ' of a 2.66 s lap' : ' since the kick'} · ${spTxt}<br>exposure τ = <b>${ta.toFixed(2)} s</b>${ta < 0.15 ? ' (about what an eye keeps)' : Math.abs(ta - O.T) < 0.01 ? ' (one full lap)' : ''}<br>${e > 0.5 ? 'kick p = (3.557, 12.211) kg·m²/s · energy 390.8 J' : '81 kicks, 4 kg·m²/s apart'}`);
+    setHTML($('read'), 'read', `${f >= F.zoom1 ? _t('t = {t} s of a 2.66 s lap', { t: tTxt }) : _t('t = {t} s since the kick', { t: tTxt })} · ${spTxt}<br>${_t('exposure τ = <b>{a} s</b>', { a: ta.toFixed(2) })}${ta < 0.15 ? ' ' + _t('(about what an eye keeps)') : Math.abs(ta - O.T) < 0.01 ? ' ' + _t('(one full lap)') : ''}<br>${e > 0.5 ? _t('kick p = (3.557, 12.211) kg·m²/s · energy 390.8 J') : _t('81 kicks, 4 kg·m²/s apart')}`);
 }
 
 // ------------------------------------------------------------------------------------------------ frame
