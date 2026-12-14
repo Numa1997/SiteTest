@@ -1,0 +1,180 @@
+% "How to read Plate N": one or two day pages after each plate. What a point of the picture is, what is measured there,
+% the rule that turns the measured number into a colour (from the script that painted the picture, named each time),
+% and what to look for. Numbers: docs/simulations/fig13-momentum-spirographs.md and the scripts named.
+\newtcolorbox{rulebox}[1]{enhanced,breakable,colback=wine!5!paper,colframe=wine,boxrule=0pt,leftrule=2.2pt,arc=3mm,sharp corners=west,
+  left=4mm,right=3.5mm,top=4.6mm,bottom=3mm,before skip=6mm,after skip=5mm,
+  overlay unbroken and first={\node[anchor=west,inner ysep=0.9mm,inner xsep=2mm,fill=wine,rounded corners=1.1mm] at ([xshift=3mm]frame.north west)
+  {\labelfont\scriptsize\color{paper}\MakeUppercase{#1}};}}
+\newcommand\readhead[2]{\clearpage\phantomsection\markboth{How to read Plate #1}{How to read Plate #1}%
+  {\labelfont\footnotesize\color{wine}HOW TO READ PLATE #1}\par\vspace{1.5mm}{\fontsize{19}{23}\selectfont\dunhill #2\par}\vspace{1mm}%
+  {\color{rule}\rule{\textwidth}{0.3pt}}\par\vspace{3mm}}
+\newcommand\rstep[1]{\par\medskip\noindent{\labelfont\footnotesize\color{wine}\MakeUppercase{#1}}\enskip}
+\newcommand\swatch[1]{\tikz[baseline=-0.6ex]\fill[#1,draw=rule,line width=0.2pt,rounded corners=0.5mm] (0,-1.1mm) rectangle (5mm,1.1mm);}
+\definecolor{g0}{RGB}{20,13,16}\definecolor{g1}{RGB}{46,18,28}\definecolor{g2}{RGB}{122,31,43}\definecolor{g3}{RGB}{196,96,112}
+\definecolor{g4}{RGB}{226,162,170}\definecolor{g5}{RGB}{255,240,226}
+\definecolor{sst}{HTML}{5CF2C7}\definecolor{sne}{HTML}{FFCC6B}\definecolor{sun}{HTML}{FF4D4D}\definecolor{sfl}{HTML}{F259F2}
+\definecolor{v0}{HTML}{5A000C}\definecolor{v1}{HTML}{6A0010}\definecolor{v2}{HTML}{D01020}\definecolor{v3}{HTML}{FF6B5E}\definecolor{v4}{HTML}{FF9A2E}\definecolor{v5}{HTML}{FFE94A}
+% the page's lobe colours: hue h, saturation 0.75, full brightness (public/scripts/fig13-families.js)
+\definecolor{l1}{RGB}{255,64,64}\definecolor{l2}{RGB}{255,156,64}\definecolor{l3}{RGB}{255,224,64}\definecolor{l4}{RGB}{102,255,64}
+\definecolor{l5}{RGB}{64,255,221}\definecolor{l6}{RGB}{64,186,255}\definecolor{l7}{RGB}{64,71,255}\definecolor{l8}{RGB}{171,64,255}
+\definecolor{l9}{RGB}{255,64,224}\definecolor{l10}{RGB}{255,64,133}
+\newcommand\glowramp{\begin{tikzpicture}[baseline]\shade[left color=g0,right color=g1] (0,0) rectangle (20mm,4mm);\shade[left color=g1,right color=g2] (20mm,0) rectangle (40mm,4mm);
+  \shade[left color=g2,right color=g3] (40mm,0) rectangle (57.6mm,4mm);\shade[left color=g3,right color=g4] (57.6mm,0) rectangle (70.4mm,4mm);
+  \shade[left color=g4,right color=g5] (70.4mm,0) rectangle (80mm,4mm);\draw[rule,line width=0.2pt] (0,0) rectangle (80mm,4mm);
+  \foreach \x/\t in {0/0,20/0.25,40/0.5,57.6/0.72,70.4/0.88,80/1}{\draw[ink,line width=0.3pt] (\x mm,0) -- (\x mm,-1mm) node[below,inner sep=1pt]{\labelfont\tiny \t};}
+  \node[anchor=west] at (81mm,2mm) {\footnotesize $v$};\end{tikzpicture}}
+
+\newcommand\readI{\readhead{I}{The glow: how far a pendulum drifts from its twin}
+\rstep{A point}Every point of the picture is one experiment. The pendulum hangs still and straight down and is struck once. The strike gives the
+upper rod the angular momentum $p_1$ (across, $-35.56$ to $35.56$ kg\,m$^2$/s) and the lower rod $p_2$ (up, $-20$ to $20$). Nothing else
+is chosen: the picture is a table of $3840 \times 2160 = 8\,294\,400$ experiments, one per point.
+
+\rstep{What is measured}Beside each pendulum runs a twin, struck the same way but with its upper rod turned by $10^{-4}$ rad at the start: a
+tenth of a millimetre at the end of a one-metre rod. Both are followed for $t_w = 6.67$ s. At each step of the computation the gap between
+them is one number, the distance between the two states,
+\[ d(t) = \sqrt{\delta\theta_1^2 + \delta\theta_2^2 + \delta p_1^2 + \delta p_2^2}\,, \]
+with angles in radians and momenta in kg\,m$^2$/s (5.1). The gap is not allowed to count beyond 1, and its mean over the watch is kept:
+\[ \bar d = \frac{1}{t_w}\int_0^{t_w} \min\big(d(t),\,1\big)\,dt . \]
+One strike, one number $\bar d$ between $10^{-4}$ (the twins never moved apart) and nearly 1 (they parted at once).
+
+\begin{rulebox}{the colour rule}
+The eye judges ratios, so the picture shows the logarithm of $\bar d$, stretched so that a gap of a thousandth is 0 and a gap of one is 1 (5.3):
+\[ v = \operatorname{clip}\Big(\frac{\ln(1000\,\bar d)}{\ln 1000},\ 0,\ 1\Big). \]
+The number $v$ is then looked up on one ramp, with straight-line mixing between six fixed colours:\par\smallskip
+\noindent\glowramp\par\smallskip
+\noindent Night at $v = 0$, wine at $v = 0.5$, rose at $v = 0.88$, cream at $v = 1$. A strike is counted \emph{chaotic by the glow} when
+$v > 0.5$, that is $\bar d > 1/\sqrt{1000} = 0.0316$ (5.4). (Script: \emph{render\_fractal.py}; the measure is that of 2swap's film.)
+\end{rulebox}
+
+\rstep{Why it means something}If the gap grows like $d_0 e^{\sigma t}$, with $\sigma$ the Lyapunov exponent of chapter 5, then
+$\bar d = d_0\,(e^{\sigma t_w} - 1)/(\sigma t_w)$ (5.9): a strike is bright when $\sigma t_w$ is large. Calm motions have a gap that grows only in
+proportion to time (5.2), and stay dark. So brightness is a quick, rough reading of $\sigma$, taken with a 6.67\,s stopwatch.
+
+\rstep{What to look for}The dark knot in the middle is the eye: strikes too weak to throw a rod over the top. Around it, 5.5\,\% of the sheet
+glows. In the lower picture the same measurement is repeated for the eye alone ($|p_1| \le 14.4$, $|p_2| \le 8.1$) with a watch four times
+longer, 26.67\,s, which lets slower partings show: 37\,\% chaotic. \emph{A longer watch brightens a picture; two pictures can be compared only
+if their watch is the same.}
+}
+
+\newcommand\readII{\readhead{II}{The same glow with a ruler laid over it}
+\rstep{Colours}Exactly those of Plate I: the ramp of $v$ on the eye's window, watch 26.67\,s. Nothing was repainted. What is new is drawn in
+lines on top.
+
+\rstep{The white ellipses}A strike has an energy, all of it motion: $K = \tfrac12\,\mathbf p^{\mathsf T} M_0^{-1}\mathbf p$, which for two equal
+rods of 1\,kg and 1\,m is (1.17)
+\[ K = \tfrac67\,p_1^2 - \tfrac{18}{7}\,p_1p_2 + \tfrac{24}{7}\,p_2^2 \quad\text{(J, with $p$ in kg\,m$^2$/s)}. \]
+All strikes of one energy lie on one ellipse. Three are drawn: 9.8\,J, the energy that lifts the lower rod alone to straight up; 29.4\,J, the
+upper rod alone; 39.2\,J, both.  Inside the first ellipse no rod can go over the top, whatever the strike: that is the pupil.
+
+\begin{rulebox}{the lines}
+\swatch{white}\ \ ellipses of equal strike energy: 9.8, 29.4, 39.2\,J.\par
+\swatch{cyan!55!white}\ \ the two streaks: the strikes that carry just enough energy to fold the elbow shut, $K = (p_1 + p_2)^2/(2I_f)$ (chapter 9).\par
+\swatch{gray!60}\ \ the two natural axes of a strike: pure spin (both rods turn as one stick) and pure fold (the elbow bends, no net turning).
+\end{rulebox}
+
+\rstep{What to look for}The feathers of the iris end on the ellipses; the bright streaks run along the cyan lines and not along the axes of the
+paper. The picture is asking to be redrawn on the grey axes. Plate III does that.
+}
+
+\newcommand\readIII{\readhead{III}{Spin and fold: the eye straightened}
+\rstep{A point}The same strikes and the same glow. Only the two numbers that name a strike are changed, from $(p_1, p_2)$ to (8.6, 8.7)
+\begin{align*} X &= \frac{p_1 + p_2}{\sqrt{2I_s}} = 0.4330\,(p_1 + p_2), \\ Y &= \frac{11p_2 - 5p_1}{16\sqrt{2I_b}} = -0.8183\,p_1 + 1.8003\,p_2 , \end{align*}
+in $\sqrt{\mathrm J}$. $X$ is the \emph{spin}: the part of the strike that turns the whole pendulum as one straight stick of inertia
+$I_s = 8/3$ kg\,m$^2$. $Y$ is the \emph{fold}: the part that bends the elbow.
+
+\begin{rulebox}{why these two}
+With them the energy of the strike is a plain sum of squares, $K = X^2 + Y^2$. The distance of a point from the centre is $\sqrt K$, so every
+energy is a circle (the three white circles are 9.8, 29.4, 39.2\,J), and the angle $\chi = \arctan(Y/X)$ says how the strike is split: $0^\circ$ all
+spin, $\pm 90^\circ$ all fold. The colour is still $v$ of Plate I; each pixel of the new picture takes the glow of the strike $(p_1, p_2)$ it
+stands for, read from the stored map between its four nearest points. (Script: \emph{spin\_fold.py}.)
+\end{rulebox}
+
+\rstep{The lower picture}The same data unrolled like a map of the globe: across, the direction $\chi$ from $-90^\circ$ to $90^\circ$; upward, the
+energy from 1\,J to 3000\,J, each equal step a factor of ten. A circle of the upper picture is a horizontal line here.
+
+\rstep{What to look for}Above about 200\,J almost everything is dark, with two bright towers at $\chi = \pm 60^\circ$. They are the streaks: there the
+strike has just the energy to close the elbow, $\cos^2\chi = I_f/I_s = 1/4$ (9.12), and the outcome hangs on a hair at every energy. Chapters 9 and
+18 measure how the towers thin as the energy rises.
+}
+
+\newcommand\readIV{\readhead{IV}{Lines of repeating motions, and what their colours count}
+\rstep{A point on a line}Most strikes give a motion that never repeats. A point on one of the coloured lines is a strike after which the pendulum
+returns exactly to hanging still with its first speeds, and does the same lap again for ever: a \emph{closed orbit} (chapter 12).
+
+\rstep{How a line is found}The equations do not change when time runs backwards. Suppose that at some instant $t^*$ both rods are straight
+together, each pointing down or up: $\theta_1(t^*) = n_1\pi$ and $\theta_2(t^*) = n_2\pi$ with whole numbers $n_1, n_2$. From that instant the
+pendulum runs its own film backwards and arrives where it began, so the motion closes after the lap $T = 2t^*$, in which the upper rod has made
+$n_1$ full turns and the lower $n_2$. For each strike the computer waits for the upper rod to pass straight and writes down
+\[ s(p_1, p_2) = \theta_2(t^*) - n_2\pi , \]
+how far the lower rod then is from straight. Closed orbits are the strikes with $s = 0$. One condition on two numbers leaves a line, as
+``height 500\,m'' leaves a contour on a map; the line is found where $s$ changes sign between two neighbouring strikes that carry the same
+$(n_1, n_2)$. (Script: \emph{closed\_map.py}, $1920 \times 1080$ strikes, the first passes of the upper rod within 3\,s.)
+
+\begin{rulebox}{upper picture: the colour counts lobes}
+The tip of the lower rod draws a figure with $k = |n_1 - n_2|$ lobes: the elbow opens and closes once for each turn one rod gains on the other (chapter 11).\par\smallskip
+\noindent\swatch{l1}\,1\enskip\swatch{l2}\,2\enskip\swatch{l3}\,3\enskip\swatch{l4}\,4\enskip\swatch{l5}\,5\enskip\swatch{l6}\,6\enskip\swatch{l7}\,7\enskip\swatch{l8}\,8\enskip\swatch{l9}\,9\enskip\swatch{l10}\,10\enskip\swatch{white}\,butterfly\par\smallskip
+\noindent White: $n_1 = 0$, the upper rod only swings while the lower one goes round, the butterflies of chapter 13. The colour is a label, not
+a measurement: neighbours in colour are neighbours in $k$, nothing more. One thing the legend of the page does not say: the long red lines to
+the left and right are the families $n_1 = n_2$ (both rods go round together, the tip draws a plain ring, $k = 0$); the stored picture gives
+them the red of $k = 1$. (Checked on 14 December 2026 by recomputing the lines and reading $(n_1, n_2)$ on them.)
+\end{rulebox}
+
+\begin{rulebox}{lower picture: the colour is a stability test}
+Disturb a closed orbit a little and follow the disturbance once round. After one lap it has been multiplied by a factor $\Lambda$, and a
+disturbance of the other kind by $1/\Lambda$, because the motion keeps phase-space area (12.9). Everything is in their sum, the \emph{stability index}
+\[ s_{\!\circ} = \Lambda + \frac1\Lambda = \operatorname{tr}\Phi(T) - 2 , \]
+where $\Phi(T)$ is the $4\times4$ matrix that carries any small change of the starting state through one lap. It was computed for 258\,868 points
+of the lines by starting eight slightly shifted pendulums each. (Scripts: \emph{closed\_stability.py}, \emph{render\_stability.py}.)\par\smallskip
+\noindent\swatch{sst}\ \ $|s_{\!\circ}| < 1.99$: \textbf{stable}. $\Lambda = e^{\pm i\phi}$, the disturbance circles round and stays small; brighter for larger $\phi$. 20.5\,\%.\par
+\noindent\swatch{sne}\ \ $|s_{\!\circ}|$ within 0.01 of 2: \textbf{neutral}, the border case; the disturbance drifts. 28.6\,\%.\par
+\noindent\swatch{sun}\ \ $s_{\!\circ} > 2.01$: \textbf{unstable}. $\Lambda > 1$, the disturbance is multiplied by $\Lambda$ each lap; brighter for faster growth per second, $\ln\Lambda/T$. 42.3\,\%.\par
+\noindent\swatch{sfl}\ \ $s_{\!\circ} < -2.01$: \textbf{unstable with a flip}. $\Lambda < -1$: it grows and changes side each lap. 8.7\,\%.
+\end{rulebox}
+
+\rstep{What to look for}Far out the lines are straight spokes: the strike is so hard that gravity hardly matters, and without gravity a strike
+twice as hard gives the same motion run twice as fast (11.5), so closing depends only on the direction of the strike. Near the eye gravity bends
+the spokes. Where a line turns from green to red a stable motion loses its hold, and a new line usually branches off there. Of the magenta
+points 74\,\% lie on glowing ground: chaos is built around them. The film \emph{The lines as gravity is turned on} shows the spokes bend.
+}
+
+\newcommand\readV{\readhead{V}{The eye as a clock: colour is a time}
+\rstep{What is measured}Again a pendulum and its twin, but now with a stopwatch instead of an average. The \emph{parting time} of a strike is
+the first moment the gap reaches a tenth (15.1):
+\[ t^*(\mathbf p) = \min\{\,t : d(t) \ge 0.1\,\}, \]
+a thousand times the starting gap. If the gap grows like $e^{\sigma t}$ then $t^* \approx \ln 1000/\sigma = 6.91/\sigma$ (5.8): the clock reads the
+Lyapunov exponent directly, in seconds. A strike whose twins have not parted when the watch ends has no time and is painted black.
+
+\begin{rulebox}{the colour rule}
+Times run from 0.19\,s to thousands of seconds, four powers of ten, so the scale works on $\ln t^*$. A time is given a position between 0 and 1 (15.5),
+\[ \mathrm{pos} = 0.06 + 0.94\,\Big(1 - \big[\,0.7\,\mathrm{crowd}(t^*) + 0.3\,\mathrm{even}(t^*)\,\big]\Big), \]
+where $\mathrm{even}(t) = \ln(t/0.3\,\mathrm s)/\ln(2000/0.3)$ rises evenly with $\ln t$, and $\mathrm{crowd}(t)$ is the share of parted
+strikes that had parted by $t$, counted once on 315\,947 strikes of a wide picture and then frozen: where many strikes share nearly the
+same time the scale spends more colour, so their differences can be seen. The position is then read on one ramp
+whose lightness only rises:\par\smallskip
+\noindent\swatch{g0!0!black}\,never\enskip\swatch{v0}\,\swatch{v1}\,latest\enskip\swatch{v2}\enskip\swatch{v3}\enskip\swatch{v4}\enskip\swatch{v5}\,earliest\par\smallskip
+\noindent Yellow parted within a second; dark red needed up to 2000\,s; later than that fades further without ever reaching black (15.6).
+Section 15.5 derives the scale and gives its numbers.
+\end{rulebox}
+
+\rstep{Glow and clock}Plate I asks ``how far apart on average in 6.67\,s''; this plate asks ``when''. A strike that parts at 900\,s is black on
+Plate I and dark red here. Of the 8\,294\,400 strikes of the window, 42.13\,\% part within 958\,s.
+
+\rstep{What to look for}The calm pupil stays black. The iris is not one colour: bands of early (yellow) and late (red) partings lie side by
+side, and inside the bright bands sit black islands, calm motions surrounded by chaos (chapters 16 and 17).
+}
+
+\newcommand\readVI{\readhead{VI}{Six steps into the border}
+\rstep{Colours}The ramp of Plate I once more, on the same measurement with the same 6.67\,s watch. What changes is only the window: each picture
+shows the small frame marked in the one before, about eight times closer, down to a width of $0.000244$ kg\,m$^2$/s.
+
+\begin{rulebox}{what a fractal border means, in numbers}
+Pick a strike near the border and suppose it can be aimed only to within $\varepsilon$. The share of strikes whose verdict (calm or chaotic)
+changes inside that error falls as a power, $f(\varepsilon) \propto \varepsilon^{\gamma}$, and the border has the dimension $D = 2 - \gamma$ (19.1).
+A smooth line has $\gamma = 1$, $D = 1$: aim ten times better, be wrong ten times less often. Here $\gamma \approx 0.45$, $D \approx 1.55$ (19.2):
+aiming ten times better removes only $1 - 10^{-0.45} = 65\,\%$ of the wrong calls.
+\end{rulebox}
+
+\rstep{What to look for}At every step about half the strikes are bright (47, 51, 48, 49, 47, 46\,\%): the border never resolves into a clean line
+with calm on one side. The stripes look straight because each zoom looks at a smaller piece of a curve (chapter 19). The last picture is as
+far as these numbers go: the twin starts $10^{-4}$ rad away, and a window much narrower than that asks the measure something it cannot answer.
+}

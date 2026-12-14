@@ -1,6 +1,6 @@
 % The short Fig. 13 book. Built by tools/fig13/book/short/build.sh; the README there says what each file does.
 \documentclass[fontsize=10pt,paper=160mm:240mm,twoside=false,open=any,parskip=half-,numbers=noenddot]{scrbook}
-\usepackage[top=21mm,bottom=22mm,left=14mm,textwidth=104mm,marginparsep=5mm,marginparwidth=27mm,headsep=7mm,footskip=11mm,headheight=14pt]{geometry}
+\usepackage[top=21mm,bottom=22mm,left=17mm,textwidth=126mm,marginparsep=0mm,marginparwidth=0mm,headsep=7mm,footskip=11mm,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{fontspec}
 \usepackage[math-style=TeX,bold-style=TeX]{unicode-math}
@@ -35,7 +35,7 @@
   \setlength\abovedisplayshortskip{8pt plus 3pt}\setlength\belowdisplayshortskip{11pt plus 3pt minus 2pt}}
 \makeatother
 \setlength\jot{6pt}
-\emergencystretch=3em\tolerance=1500
+\emergencystretch=8em\tolerance=2500
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}
 \providecommand{\tablefont}{\small}\AtBeginEnvironment{longtable}{\tablefont}
 % ---- headings: section numbers are the web page's, typed in the heading
@@ -169,6 +169,7 @@
   \pagecolor{night}\color{paper}\footartfalse\renewcommand\pagenumcol{rose}}
 \newcommand\daypages{\clearpage\restoregeometry\pagecolor{paper}\color{ink}\footarttrue\renewcommand\pagenumcol{wine}}
 \usepackage{needspace}
+\DeclareTOCStyleEntries[pagenumberwidth=2.4em]{tocline}{part,chapter,section}
 \begin{document}
 \input{front}
 \input{main}
@@ -177,10 +178,11 @@
 \daypages
 \newgeometry{top=21mm,bottom=22mm,left=14mm,right=14mm,headsep=7mm,footskip=11mm,headheight=14pt}
 \begingroup\backset
+\input{hasback}\ifnum\hasback=1
 \phantomsection\addcontentsline{toc}{part}{Derivations in full}
 \input{backintro}
 \input{back}
-\clearpage\phantomsection\addcontentsline{toc}{part}{Sources}
+\clearpage\fi\phantomsection\addcontentsline{toc}{part}{Sources}
 \section{Sources}\markboth{Sources}{}
 \input{sources}
 \endgroup\restoregeometry

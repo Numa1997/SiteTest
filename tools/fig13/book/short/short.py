@@ -93,6 +93,8 @@ FIGS = {
 }
 # chapters whose last lines would fall alone on a page: that page is allowed these extra lines (found by check_short.py)
 SQUEEZE = {'11': 3}
+FULL = True       # the whole working in the chapters (Numa, 14 December 2026); the 13 December layout with a small back is at commit 8d887e6
+WEBONLY = ('Problems', 'Data and checks', 'Sources used', 'Key result')
 KEY_RE = re.compile(r'^> \*\*Key result\.\*\*.*?(?=\n(?!>)|\Z)', re.S | re.M)
 
 
@@ -167,8 +169,13 @@ def main():
             if sid == 'Key result': key = body.strip(); secs[i] = (sid, h, '')
         key = re.sub(r'^> ?', '', key, flags=re.M).replace('**Key result.**', '').strip()
         first = '%s.1' % num
-        mains = [s for s in secs if s[0] in ['pre', first] + extra]
-        backs = [s for s in secs if s[0] in backsel]
+        if FULL:                                          # the whole working at full size, in chapter order; exercises and data notes stay on the page
+            cut = lambda t: re.split(r'^#{2,3} (?:Problems|Data and checks|Sources used)\b', t, flags=re.M)[0]
+            mains = [(sid, h, cut(body)) for sid, h, body in secs if sid not in WEBONLY and (sid == 'pre' or body.strip())]
+            backs = []
+        else:
+            mains = [s for s in secs if s[0] in ['pre', first] + extra]
+            backs = [s for s in secs if s[0] in backsel]
         if num in partof:
             part = partof[num]
             main_tex.append('\\bookpart[%s]{%s}{%s}{part-%s}\n\\plate%s\n' % (PARTSCENE[part[1]], part[1], part[2], part[3], part[1]))
@@ -186,13 +193,14 @@ def main():
                            % (m.group(1), m.group(2), m.group(3)), t, count=1)
             if sid == 'Abstract':                         # the site sets an abstract in a container with a wine edge
                 t = re.sub(r'(\\section\{[^\n]*\n)(.*)\Z', lambda m: m.group(1) + '\\begin{abstractbox}\n' + m.group(2).strip() + '\n\\end{abstractbox}\n', t, flags=re.S)
+            t = t.replace('\\section{', '\\needspace{30mm}\\section{')   # a heading never stands alone at the foot of a page
             main_tex.append(t)
             if sid == first:
                 for f, w, cap in FIGS.get(num, []):
                     main_tex.append('\\bookfig{%s}{%s}{%s}\n' % (f, w, cap))
         if key:
             kt = re.sub(r'\\label\{eq:[^}]+\}', '', tex_of(b, num, key, -1))   # the box repeats equations set elsewhere
-            if num in SQUEEZE: main_tex.append('\\enlargethispage{%d\\baselineskip}\n' % SQUEEZE[num])
+            if num in SQUEEZE and not FULL: main_tex.append('\\enlargethispage{%d\\baselineskip}\n' % SQUEEZE[num])
             main_tex.append('\\begin{keyresult}\n%s\\end{keyresult}\n' % kt)
         main_tex.append('\\chapend\n')
         if backs:
@@ -205,7 +213,8 @@ def main():
         allw = sum(words(s[2]) for s in secs) + words(key)
         rep.append(dict(num=num, title=title, words_all=allw, words_main=sum(words(s[2]) for s in mains) + words(key),
                         words_back=sum(words(s[2]) for s in backs), main=[s[0] for s in mains], back=[s[0] for s in backs],
-                        web_only=[s[0] for s in secs if s not in mains and s not in backs and s[2].strip()]))
+                        web_only=[s[0] for s in secs if s[0] not in [m[0] for m in mains] and s not in backs and s[2].strip()]
+                        + (['problems, data notes and sources used'] if FULL else [])))
     m, k = ''.join(main_tex), ''.join(back_tex)
     seen = set()                                          # a chapter may repeat an earlier equation with its tag: label the first only
     def once(x):
@@ -222,6 +231,7 @@ def main():
     (out / 'main.tex').write_text(fix(m), encoding='utf8')
     (out / 'sources.tex').write_text(fix((out / 'sources.tex').read_text(encoding='utf8')), encoding='utf8')
     (out / 'back.tex').write_text(fix(k), encoding='utf8')
+    (out / 'hasback.tex').write_text('\\def\\hasback{%d}\n' % (1 if k.strip() else 0), encoding='utf8')
     (out / 'report.json').write_text(json.dumps(rep, indent=1, ensure_ascii=False), encoding='utf8')
     tw = sum(r['words_all'] for r in rep); mw = sum(r['words_main'] for r in rep); bw = sum(r['words_back'] for r in rep)
     print('words: all %d, main %d, back %d' % (tw, mw, bw))

@@ -1,7 +1,7 @@
 # The short Fig. 13 book
 
-A book of about 100 pages (16 × 24 cm) made from the same chapter Markdown as the live Fig. 13 page
-(`notes/fig13/readability/chapters/*.md`): the story and its pictures in front, the derivations set small at the back,
+A book of about 250 pages (16 × 24 cm) made from the same chapter Markdown as the live Fig. 13 page
+(`notes/fig13/readability/chapters/*.md`): every chapter with its whole working (problems, data notes and per-chapter sources stay on the page), six plates each followed by a page that says how to read it,
 the fifteen films as stills with codes that play them, the sources at the end. State and decisions:
 `notes/fig13/book/short-book.md`.
 
@@ -15,7 +15,7 @@ the fifteen films as stills with codes that play them, the sources at the end. S
 | `art.py <scenes> <fig-dir> [<maps>]` | the scenes as one ink (wine or rose): foot strips, whole scenes, bands; the plates' pictures from `public/images/fig13/` with their own pixels; the chapter-end ornament (closed orbit 24.42, 0) |
 | `short.py <tex-dir>` | the chapters to LaTeX: `SPEC` says which sections go in front, which to the back; `FIGS` places the figures with their captions; writes `report.json` (words per chapter, front, back, web only) |
 | `films.py <stills> <tex> <fig>` | Part VII from `stills.json` and `tools/fig13/pdf/films.json`; a recorded film without stills is shown by its poster |
-| `short.tex`, `tex/plates.tex`, `tex/front.tex`, `tex/backintro.tex`, `tex/colophon.tex` | the design: page, fonts, the foot-scene layer, openers, containers, part pages, the six plates, night film pages, the back |
+| `short.tex`, `tex/plates.tex`, `tex/reading.tex` (how to read each plate: the colour rules), `tex/front.tex`, `tex/backintro.tex`, `tex/colophon.tex` | the design: page, fonts, the foot-scene layer, openers, containers, part pages, the six plates, night film pages, the back |
 | `build.sh <work-dir>` | all of the above, then LuaLaTeX three times (`SKIP_FIGS=1` reuses the figures) |
 | `check_short.py <pdf>` | from the PDF's text, pictures and drawings: nothing within 6 mm of the paper's edge except full-width grounds (night pages are looked at by eye), and nearly empty pages named |
 

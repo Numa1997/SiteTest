@@ -1,9 +1,11 @@
+\input{reading}
 % The plates: one night page of pictures after each part page. Every picture is a stored picture of the Fig. 13 page or a frame
 % of one of its films, set with its own pixels (never enlarged beyond 300 dpi) and never repainted.
 \newcommand\plhead[2]{\platelabel{PLATE #1}\enskip{\labelfont\scriptsize\color{muted}\MakeUppercase{#2}}}
 \newcommand\frcap[1]{\\[0.6mm]{\labelfont\tiny\color{muted}#1}}
 
-\newcommand\plateI{\begin{plate}
+\newcommand\plateI{\plateonlyI\readI}
+\newcommand\plateonlyI{\begin{plate}
   \pl{0mm}{0mm}{\includegraphics[width=160mm]{fig/pl-sheet}}
   \pl{10mm}{95mm}{\plhead{I}{the sheet of strikes}}
   \pl{10mm}{100mm}{\platecap[140mm]{Every point is one strike $(p_1, p_2)$ given to the hanging pendulum: $p_1$ across, from $-35.56$ to
@@ -15,7 +17,8 @@
     (chaos-sheet-fine.webp, chaos-eye-fine.webp).}}
 \end{plate}}
 
-\newcommand\plateII{\begin{plate}
+\newcommand\plateII{\plateonlyII\readII}
+\newcommand\plateonlyII{\begin{plate}
   \pl{0mm}{0mm}{\includegraphics[width=160mm]{fig/pl-struck}}
   \pl{10mm}{95mm}{\plhead{II}{the eye, measured}}
   \pl{10mm}{100mm}{\platecap[140mm]{The same window with its ruler drawn in: the ellipses are the strikes of 9.8, 29.4 and 39.2\,J (1.17); the
@@ -27,7 +30,8 @@
     energy ellipse over it; the eye straightened into a ring. Part VII has the code that plays it.}}
 \end{plate}}
 
-\newcommand\plateIII{\begin{plate}
+\newcommand\plateIII{\plateonlyIII\readIII}
+\newcommand\plateonlyIII{\begin{plate}
   \pl{25mm}{0mm}{\includegraphics[width=110mm]{fig/pl-spinfold}}
   \pl{10mm}{114mm}{\plhead{III}{spin and fold}}
   \pl{10mm}{119mm}{\platecap[140mm]{The eye plotted by spin $X$ and fold $Y$ (8.6), each from $-8.8$ to $8.8\ \sqrt{\mathrm J}$. The strike's
@@ -37,17 +41,19 @@
     its energy from 1 to 3000\,J on a logarithmic scale upward. The two towers are the streaks: chaos that climbs with the energy only near $\pm 60^\circ$.}}
 \end{plate}}
 
-\newcommand\plateIV{\begin{plate}
+\newcommand\plateIV{\plateonlyIV\readIV}
+\newcommand\plateonlyIV{\begin{plate}
   \pl{0mm}{0mm}{\includegraphics[width=160mm]{fig/pl-petals}}
   \pl{10mm}{95mm}{\plhead{IV}{where the repeating motions live}}
-  \pl{10mm}{100mm}{\platecap[140mm]{Each line is a family of closed orbits: strikes whose motion repeats exactly. The colour counts the petals,
-    $|n_1 - n_2|$, of the tip's drawing; the butterflies are white. The lines are laid over the sheet of Plate I at half strength.}}
+  \pl{10mm}{100mm}{\platecap[140mm]{Each line is a family of closed orbits: strikes whose motion repeats exactly. The colour counts the lobes,
+    $|n_1 - n_2|$, of the tip's drawing; the butterflies are white; the long red lines at the sides are the rings $n_1 = n_2$. The lines are laid over the sheet of Plate I at half strength.}}
   \pl{0mm}{122mm}{\includegraphics[width=160mm]{fig/pl-stability}}
   \pl{10mm}{217mm}{\platecap[140mm]{The same lines coloured by what a small push does after one lap. Of 258\,868 line points, 20.5\,\% are stable,
     28.6\,\% neutral, 42.3\,\% unstable and 8.7\,\% unstable with a flip. Stored pictures of the page (families-petals.webp, families-stability.webp).}}
 \end{plate}}
 
-\newcommand\plateV{\begin{plate}
+\newcommand\plateV{\plateonlyV\readV}
+\newcommand\plateonlyV{\begin{plate}
   \pl{0mm}{0mm}{\includegraphics[width=160mm]{fig/pl-sheared}}
   \pl{10mm}{95mm}{\plhead{V}{the eye as a clock}}
   \pl{10mm}{100mm}{\platecap[140mm]{The window of Plate II, as struck, with every strike coloured by the time its twins parted: yellow earliest,
@@ -60,7 +66,8 @@
     sea; the same leaf coloured by parting time; and a place on the map 4096 times closer, still striped.}}
 \end{plate}}
 
-\newcommand\plateVI{\begin{plate}
+\newcommand\plateVI{\plateonlyVI\readVI}
+\newcommand\plateonlyVI{\begin{plate}
   \pl{0mm}{0mm}{\includegraphics[width=79.5mm]{fig/pl-zoom0}}\pl{80.5mm}{0mm}{\includegraphics[width=79.5mm]{fig/pl-zoom1}}
   \pl{0mm}{45.7mm}{\includegraphics[width=79.5mm]{fig/pl-zoom2}}\pl{80.5mm}{45.7mm}{\includegraphics[width=79.5mm]{fig/pl-zoom3}}
   \pl{0mm}{91.4mm}{\includegraphics[width=79.5mm]{fig/pl-zoom4}}\pl{80.5mm}{91.4mm}{\includegraphics[width=79.5mm]{fig/pl-zoom5}}
