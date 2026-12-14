@@ -62,7 +62,7 @@ canvas { position:absolute; left:0; top:0; }
   <canvas id="pat" width="1000" height="1000"></canvas>
 </div>
 <script src="pendulum.js"></script>
-<script>
+<script>window._t = window._t || function (s, v) { var r = (window.I18N || {})[s]; if (typeof r !== 'string') r = s; return v ? r.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : r; };
 'use strict';
 const Q = new URLSearchParams(location.search);
 const THEME = Q.get('theme') === 'light' ? 'light' : 'dark';
@@ -331,16 +331,16 @@ function drawPick() {
     const X = p => (p - MAP.p1[0]) / 24 * W, Y = p => (MAP.p2[1] - p) / 24 * W;
     q.strokeStyle = TH.rule; q.lineWidth = 1; q.beginPath(); q.moveTo(X(0), 0); q.lineTo(X(0), W); q.moveTo(0, Y(0)); q.lineTo(W, Y(0)); q.stroke();
     q.fillStyle = TH.paper; q.globalAlpha = 0.88; q.fillRect(0, 0, W, 104); q.fillRect(0, W - 64, W, 64); q.globalAlpha = 1;
-    q.fillStyle = TH.ink; q.font = '500 30px "Instrument Sans"'; q.textAlign = 'left'; q.fillText('Tap a strike: both rods hang still, then are struck with (p₁, p₂)', 24, 48);
+    q.fillStyle = TH.ink; q.font = '500 30px "Instrument Sans"'; q.textAlign = 'left'; q.fillText(_t('Tap a strike: both rods hang still, then are struck with (p₁, p₂)'), 24, 48);
     q.font = '24px "Instrument Sans"'; q.fillStyle = TH.muted;
-    q.fillText('the Fig. 13 chaos map: rose where the motion is chaotic, clear where it is regular', 24, 84);
-    q.fillText('p₁ (upper rod), kg·m²/s →', W - 330, Y(0) + 64); q.fillText('↑ p₂ (lower rod)', X(0) + 10, 140);
+    q.fillText(_t('the Fig. 13 chaos map: rose where the motion is chaotic, clear where it is regular'), 24, 84);
+    q.fillText(_t('p₁ (upper rod), kg·m²/s →'), W - 330, Y(0) + 64); q.fillText(_t('↑ p₂ (lower rod)'), X(0) + 10, 140);
     for (const v of [-10, -5, 5, 10]) { q.fillText(v, X(v) - 10, Y(0) + 30); }
     for (const v of [-5, 5, 10]) { q.fillText(v, X(0) + 8, Y(v) + 8); }
     const bx = X(PEND.consts.P1), by = Y(PEND.consts.P2);
     q.strokeStyle = TH.accent; q.lineWidth = 3; q.beginPath(); q.arc(bx, by, 14, 0, 7); q.stroke();
-    q.fillStyle = TH.accent; q.font = '500 24px "Instrument Sans"'; q.fillText('the butterfly\'s own strike', bx + 22, by + 52);
-    q.fillStyle = TH.ink; q.font = '24px "Instrument Sans"'; q.fillText('tap outside the square or here to close', 24, W - 24);
+    q.fillStyle = TH.accent; q.font = '500 24px "Instrument Sans"'; q.fillText(_t('the butterfly\'s own strike'), bx + 22, by + 52);
+    q.fillStyle = TH.ink; q.font = '24px "Instrument Sans"'; q.fillText(_t('tap outside the square or here to close'), 24, W - 24);
 }
 // ------------------------------------------------------------------------------------------------ choosing a pattern
 // Fourteen tiles, each the tip's closed drawing integrated here from its strike (PEND.orbit). A tap asks the motor for it.
@@ -349,8 +349,8 @@ function drawPat() {
     const c = $('pat'), q = c.getContext('2d'), W = 1000;
     if (!patCurves) patCurves = PEND.TARGETS.map(tg => PEND.orbit(tg, 700));
     q.fillStyle = TH.paper; q.fillRect(0, 0, W, W);
-    q.fillStyle = TH.ink; q.font = '500 32px "Instrument Sans"'; q.textAlign = 'left'; q.fillText('Tap a pattern: the motor brings the pendulum onto it', 24, 46);
-    q.font = '22px "Instrument Sans"'; q.fillStyle = TH.muted; q.fillText('each is what the pen draws when the hanging pendulum is struck just so; tap outside to close', 24, 80);
+    q.fillStyle = TH.ink; q.font = '500 32px "Instrument Sans"'; q.textAlign = 'left'; q.fillText(_t('Tap a pattern: the motor brings the pendulum onto it'), 24, 46);
+    q.font = '22px "Instrument Sans"'; q.fillStyle = TH.muted; q.fillText(_t('each is what the pen draws when the hanging pendulum is struck just so; tap outside to close'), 24, 80);
     PEND.TARGETS.forEach((tg, i) => {
         const x0 = (i % PATC) * PATW, y0 = PATH0 + Math.floor(i / PATC) * PATH, cx = x0 + PATW / 2, cy = y0 + 86, sc = 38, o = patCurves[i];
         q.fillStyle = i === TARGET ? rgba(TH.curve, 0.14) : 'rgba(0,0,0,0)'; q.strokeStyle = i === TARGET ? TH.accent : TH.rule; q.lineWidth = i === TARGET ? 3 : 1;

@@ -22,7 +22,7 @@ LANGS = ('de', 'ar')
 NAMES = {'en': 'English', 'de': 'Deutsch', 'ar': 'العربية'}
 # Pages that exist in English only (Numa, 6 November 2026: Fig. 12 has no German or Arabic version). Links to them from the
 # German and Arabic pages point at the English page (rebase below), and they carry no language switch.
-FIG13 = {'momentum-spirographs.html', 'flower-hunt.html', 'butterfly-dashboard.html', 'butterfly-catch.html'} | {'fig13/' + f for f in os.listdir(os.path.join(ROOT, 'public', 'simulations', 'fig13')) if f.endswith('.html')}; ENGLISH_ONLY = {'scenes.html', 'living-scenes.html', 'resonant-tunnelling.html', 'guinness-cart-control.html', 'schrodinger-sphere.html', 'guinness-kaggle.html'} | (set() if '--fig13' in sys.argv[1:] or os.environ.get('I18N_FIG13') else FIG13)   # Fig. 13 (main page and fig13/ subpages): English only until its translation is complete (Numa, 8 Nov 2026: publish now; 13 Dec 2026: translate it); --fig13 builds it as a preview
+FIG13 = {'momentum-spirographs.html', 'flower-hunt.html', 'butterfly-dashboard.html', 'butterfly-catch.html'} | {'fig13/' + f for f in os.listdir(os.path.join(ROOT, 'public', 'simulations', 'fig13')) if f.endswith('.html')}; ENGLISH_ONLY = {'scenes.html', 'living-scenes.html', 'resonant-tunnelling.html', 'guinness-cart-control.html', 'schrodinger-sphere.html', 'guinness-kaggle.html'}   # Fig. 13 (FIG13: main page, sibling pages, fig13/ subpages) is translated since 14 Dec 2026 (Numa, 13 Dec: translate it); --fig13 and I18N_FIG13 are no longer needed
 # (source file, served path). The served path is the address under the site root; translations go to <lang>/<served path>.
 PAGES = [
     ('index.html', 'index.html'),
@@ -46,15 +46,15 @@ class Cutter(HTMLParser):
     """Finds the source offsets of every translatable piece: the outermost element that holds words directly (text that is its own
     child, not only inside its children), with all its inline markup. Elements marked translate="no" or class "notex", and scripts,
     styles, SVG and code, are left alone."""
-    def __init__(self, src):
-        super().__init__(convert_charrefs=False); self.src = src; self.lines = [0]
+    def __init__(self, src, svg=False):
+        super().__init__(convert_charrefs=False); self.src = src; self.svg = svg; self.lines = [0]
         for m in re.finditer('\n', src): self.lines.append(m.end())
         self.stack = []; self.cands = []; self.attrs = []
     def off(self): l, c = self.getpos(); return self.lines[l - 1] + c
     def frozen(self): return any(f['frozen'] for f in self.stack)
     def handle_starttag(self, tag, attrs):
         start = self.off(); end = start + len(self.get_starttag_text()); a = dict(attrs)
-        frozen = self.frozen() or tag in SKIP or 'notex' in (a.get('class') or '').split() or a.get('translate') == 'no'
+        frozen = self.frozen() or (tag in SKIP and not (self.svg and tag == 'svg')) or 'notex' in (a.get('class') or '').split() or a.get('translate') == 'no'
         if not frozen:
             for name in ATTRS:
                 if a.get(name) and has_words(a[name]): self.attrs.append((start, end, name, a[name]))
@@ -74,13 +74,13 @@ class Cutter(HTMLParser):
         for i in range(len(self.stack) - 1, -1, -1):
             if self.stack[i]['tag'] == tag:
                 fr = self.stack[i]; del self.stack[i:]
-                if fr['text'] and not fr['frozen'] and tag in TEXTUAL:
+                if fr['text'] and not fr['frozen'] and (tag in TEXTUAL or (self.svg and tag in ('text', 'tspan'))):
                     inner = self.src[fr['inner']:pos]
                     if has_words(inner): self.cands.append((fr['inner'], pos, inner))
                 return
 
-def cut(src):
-    c = Cutter(src); c.feed(src); c.close()
+def cut(src, svg=False):   # svg=True (Fig. 13 pages): the words of inline SVG <text>/<tspan> labels are pieces too
+    c = Cutter(src, svg); c.feed(src); c.close()
     # keep the outermost pieces: drop a piece that lies inside another
     ps = sorted(c.cands, key=lambda p: (p[0], -p[1])); out = []
     for p in ps:
@@ -117,7 +117,7 @@ def table(lang, served):
 
 # Scripts whose words go through T('...'): every literal T('...') and every plural(n, 'one', 'many') in them needs an entry in
 # i18n/<lang>/strings.json, and so does every word of the catalog (scripts/catalog.js).
-SCRIPTS = ['public/scripts/fold.js', 'public/simulations.html', 'public/scripts/sim.js', 'public/scripts/datalog.js', 'public/scripts/curve.js', 'public/scripts/dp-film.js'] + \
+SCRIPTS = ['public/scripts/fold.js', 'public/simulations.html', 'public/scripts/sim.js', 'public/scripts/datalog.js', 'public/scripts/curve.js', 'public/scripts/dp-film.js'] + ['public/scripts/fig13-' + f + '.js' for f in ('catalogue', 'eye', 'families', 'ratios', 'straight')] + \
     ['public/simulations/' + f for f in (sorted(f for f in os.listdir(os.path.join(ROOT, 'public', 'simulations')) if f.endswith('.html')) + sorted('fig13/' + f for f in os.listdir(os.path.join(ROOT, 'public', 'simulations', 'fig13')) if f.endswith('.html'))) if f not in ENGLISH_ONLY] + \
     ['public/scripts/ledger/' + f for f in sorted(os.listdir(os.path.join(ROOT, 'public', 'scripts', 'ledger'))) if f.endswith('.js')]
 # The data panel shows what a page declares about its numbers (dataset title, kicker, groups, about, each variable's long_name)
@@ -233,6 +233,7 @@ def isolate_ar(t):
     return ''.join(x if re.match(r'\\\(|\\\[|<|⁦', x) else _QTY.sub('⁦\\1⁩', re.sub(r'§\s?\d[\d.]*', '⁦\\g<0>⁩', x)).replace('،', '،\u200f') for x in parts)   # the Arabic comma is neutral: a right-to-left mark after it keeps Latin items in reading order; a section mark stays before its number
 
 def depth(served): return served.count('/')
+LITERAL = r"""((?:\bfetch\(|\bWorker\(|\.(?:src|poster)\s*=)\s*)(['"])((?:\.\./)*[\w-][\w./-]*\.(?:json|bin|png|webp|jpg|svg|mp4|webm|vtt|csv|pdf|js)(?:\?[^'"]*)?)\2"""
 def rebase(src, served, lang):
     """Relative addresses: shared files (styles, scripts, fonts, images, vendor) gain one '../'; pages stay in the language folder
     when that page exists in it, otherwise they point at the English page."""
@@ -249,7 +250,15 @@ def rebase(src, served, lang):
             rest = url[len(url.split('#')[0].split('?')[0]):]
             url = '../' * (depth(served) + 1) + target + ('/' if path.endswith('/') else '') + rest
         return f'{attr}={q}{url}{q}'
-    return re.sub(r'\b(href|src)=(["\'])([^"\']*)\2', fix, src)
+    def rel(url):   # a file named in an inline script (fetch, img.src, Worker) or in url(...): point it at the one English copy
+        path = url.split('?')[0]; target = os.path.normpath(os.path.join(os.path.dirname(served), path)).replace('\\', '/')
+        if target in translated or target.startswith('..') or not os.path.exists(os.path.join(ROOT, 'public', target)): return url
+        return '../' * (depth(served) + 1) + target + url[len(path):]
+    def lit(m): return m.group(1) + m.group(2) + rel(m.group(3)) + m.group(2)
+    def script(m): return m.group(1) + re.sub(LITERAL, lit, m.group(2)) + m.group(3)
+    src = re.sub(r'(<script\b(?![^>]*\bsrc=)[^>]*>)(.*?)(</script>)', script, src, flags=re.S)
+    src = re.sub(r'''(url\(\s*['"]?)((?:\.\./)*[\w-][\w./-]*\.\w+)(?=['"]?\s*\))''', lambda m: m.group(1) + rel(m.group(2)), src)   # CSS and FontFace url(...)
+    return re.sub(r'\b(href|src|poster)=(["\'])([^"\']*)\2', fix, src)
 
 def switcher(served, lang):
     """The three links of the language switch, relative to the page in language `lang`."""
@@ -267,10 +276,10 @@ def alternates(served, lang, site='https://phyeinusul.com/'):
     return ''.join(f'<link rel="alternate" hreflang="{l}" href="{site}{"" if l == "en" else l + "/"}{served}" />' for l in ('en', 'de', 'ar')) + \
         f'<link rel="alternate" hreflang="x-default" href="{site}{served}" />'
 
-def translate(src, lang, T):
+def translate(src, lang, T, svg=False):
     """The text of one HTML source with every piece replaced from table T; returns (html, missing, number of pieces).
     Used for the site's pages (build) and for studies with their own builders (hydraulics.py)."""
-    pieces, attrs = cut(src)
+    pieces, attrs = cut(src, svg)
     edits = []      # (start, end, replacement)
     missing = []
     for a, b, inner in pieces:
@@ -295,7 +304,7 @@ def translate(src, lang, T):
 def build(lang, src_file, served, report):
     src = open(os.path.join(ROOT, src_file), encoding='utf-8').read()
     tpath, T = table(lang, served)
-    out, missing, npieces = translate(src, lang, T)
+    out, missing, npieces = translate(src, lang, T, served.split('simulations/', 1)[-1] in FIG13)
     out = rebase(out, served, lang)
     # a study that has its own page in this language (impact, hydraulics) opens in it (the explicit English link, hreflang="en", stays English)
     out = re.sub(r'href="([^"]*portfolios/(?:impact|hydraulics)/)index\.html((?:#[^"]*)?)"(?! hreflang="en")', lambda m: 'href="' + m.group(1) + lang + '.html' + m.group(2) + '"', out)
@@ -325,7 +334,7 @@ def main():
         todo = {}
         for f, served in PAGES:
             if served not in want: continue
-            src = open(os.path.join(ROOT, f), encoding='utf-8').read(); _, T = table(lang, served); pieces, attrs = cut(src)
+            src = open(os.path.join(ROOT, f), encoding='utf-8').read(); _, T = table(lang, served); pieces, attrs = cut(src, served.split('simulations/', 1)[-1] in FIG13)
             for x in [p[2] for p in pieces] + [a[3] for a in attrs]:
                 k = key(x); e = T.get(k)
                 if not (e and norm(e.get('src', '')) == norm(x) and e.get('tr')): todo.setdefault(served, {})[k] = norm(x)

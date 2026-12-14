@@ -1,0 +1,90 @@
+{
+ "0a93bf7e90ba": {
+  "src": "Colour: how soon the twins part, yellow first, very dark red last, on a time scale stretched where many kicks part (fig13-scale-v2).",
+  "tr": "اللون: سرعة افتراق التوأمين، الأصفر أوّلًا، والأحمر الداكن جدًّا آخرًا، على سلّمٍ زمني ممطوطٍ حيث تفترق ضرباتٌ كثيرة (fig13-scale-v2)."
+ },
+ "112feaa0e939": {
+  "src": "The first pictures to arrive are small copies of the grid maps (320 × 180 pixels, compressed; their colours differ from the stored maps by at most 3.1 of 255 on average); each is replaced by the stored map as soon as that has arrived. The grid maps have 480 × 270 pixels, the line maps 960 × 540. Every map was watched 31.9 s, so its black means “not parted within 31.9 s”, nothing more. Each kick is drawn on its spin and fold axes, on which its energy is X² + Y²; the window grows with the shape so that it always reaches four times the energy needed to turn both rods over the top.",
+  "tr": "أوّل ما يصل من الصور نسخٌ صغيرة من خرائط الشبكة (320 × 180 بكسلًا، مضغوطة؛ تختلف ألوانها عن الخرائط المخزَّنة بما لا يزيد على 3.1 من 255 في المتوسّط)؛ وتُستبدل كلٌّ منها بالخريطة المخزَّنة حالما تصل. لخرائط الشبكة 480 × 270 بكسلًا، ولخرائط الخطوط 960 × 540. وقد روقبت كلّ خريطة 31.9 s، فسوادها يعني «لم يفترقا خلال 31.9 s»، لا أكثر. تُرسم كلّ ضربة على محورَي الدوران والطيّ الخاصّين بها، وعليهما طاقتها X² + Y²؛ وتكبر النافذة مع الشكل بحيث تبلغ دائمًا أربعة أضعاف الطاقة اللازمة لقلب القضيبين كليهما فوق القمّة."
+ },
+ "1a44e3566f76": {
+  "src": "not parted within 31.9 s",
+  "tr": "لم يفترقا خلال 31.9 s"
+ },
+ "1ac025e9ec3e": {
+  "src": "length only",
+  "tr": "الطول وحده"
+ },
+ "4eedc87ab590": {
+  "src": "kick map of the shape shown",
+  "tr": "خريطة الضربات للشكل المعروض"
+ },
+ "50ae8fb2ef99": {
+  "src": "Change the pendulum’s shape",
+  "tr": "غيِّر شكل النوّاس"
+ },
+ "5a5725935967": {
+  "src": "▶ Play",
+  "tr": "▶ تشغيل"
+ },
+ "5e2d4b476017": {
+  "src": "Change the pendulum's shape",
+  "tr": "غيِّر شكل النوّاس"
+ },
+ "60f149e188b3": {
+  "src": "What the picture is, and what it is not",
+  "tr": "ما الصورة، وما ليست"
+ },
+ "71fe2aa5cf7b": {
+  "src": "mass ratio μ = m₂/m₁",
+  "tr": "نسبة الكتلتين μ = m₂/m₁"
+ },
+ "8b3f5a78b23c": {
+  "src": "mass only",
+  "tr": "الكتلة وحدها"
+ },
+ "98d698ae8d53": {
+  "src": "short heavy → long light",
+  "tr": "قصير ثقيل ← طويل خفيف"
+ },
+ "a4de77b3d3bf": {
+  "src": "dots: the computed shapes",
+  "tr": "النقاط: الأشكال المحسوبة"
+ },
+ "c5f65299a2b3": {
+  "src": "the (μ, λ) square: dots are the computed shapes",
+  "tr": "مربّع (μ, λ): النقاط هي الأشكال المحسوبة"
+ },
+ "d83e1744b0f5": {
+  "src": "Move the two bars, one for the lower rod’s mass and one for its length, or drag the point in the small square to move both at once. The map of how soon twin pendulums part changes with the shape.",
+  "tr": "حرِّك الشريطين، أحدهما لكتلة القضيب السفلي والآخر لطوله، أو اسحب النقطة في المربّع الصغير لتحرّكهما معًا. وخريطة سرعة افتراق النوّاسين التوأمين تتغيّر مع الشكل."
+ },
+ "dcb62ce0a32c": {
+  "src": "both together",
+  "tr": "الاثنان معًا"
+ },
+ "e2a710463449": {
+  "src": "Each pixel of the map is one kick: across, the spin X; up, the fold Y. Its colour is the time the twins took to part, on the Fig. 13 colour scale v2 (R2 data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json, used exactly): a place s from 1 (yellow) to 0 (very dark red), linear in ln t between 64 frozen knots that give more room to the times at which many kicks part; colour = the scale’s table at s. The bar beside the map shows the part these maps use, 0.3 s to 31.9 s, with its real times at their places.",
+  "tr": "كلّ بكسل في الخريطة ضربةٌ واحدة: أفقيًّا الدوران X، وعموديًّا الطيّ Y. ولونه الزمن الذي استغرقه التوأمان ليفترقا، على سلّم ألوان الشكل 13 v2 (R2 data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json، مستعمَلًا كما هو تمامًا): موضعٌ s من 1 (أصفر) إلى 0 (أحمر داكن جدًّا)، خطّي في ln t بين 64 عقدةً مثبَّتة تعطي مجالًا أوسع للأزمنة التي تفترق عندها ضرباتٌ كثيرة؛ اللون = جدول السلّم عند s. ويُظهر الشريط بجانب الخريطة الجزءَ الذي تستعمله هذه الخرائط، من 0.3 s إلى 31.9 s، مع أزمنته الحقيقية في مواضعها."
+ },
+ "e961fce7ec0a": {
+  "src": "While you move a bar, your shape lies between four computed shapes of the grid. The picture is then a blend of their four maps: every pixel is the weighted mean of the four stored colours there, the nearer the map the larger its weight. A blend is not a computed map, and the caption under the map says so: it shows the passage from one computed map to the next. When you let go, the bars move to the nearest computed shape and the picture is that shape’s stored map, pixel for pixel; the caption then names its μ and λ.",
+  "tr": "ما دمت تحرّك شريطًا، يقع شكلك بين أربعة أشكالٍ محسوبة من الشبكة. وتكون الصورة حينئذٍ مزيجًا من خرائطها الأربع: كلّ بكسل هو المتوسّط الموزون للألوان الأربعة المخزَّنة فيه، وكلّما كانت الخريطة أقرب كان وزنها أكبر. والمزيج ليس خريطةً محسوبة، وتقول ذلك العبارةُ تحت الخريطة: فهو يُظهر الانتقال من خريطةٍ محسوبة إلى التالية. وحين تُفلت، ينتقل الشريطان إلى أقرب شكلٍ محسوب، وتكون الصورة خريطةَ ذلك الشكل المخزَّنة، بكسلًا ببكسل؛ وتسمّي العبارة حينئذٍ قيمتَي μ وλ له."
+ },
+ "ed845d06057f": {
+  "src": "colour bar: parting time",
+  "tr": "شريط الألوان: زمن الافتراق"
+ },
+ "eecc12e3ac99": {
+  "src": "walk a line",
+  "tr": "سِر على خطّ"
+ },
+ "f6b0532993e1": {
+  "src": "The bars choose any shape from μ = 1/4 to 4 and λ = 1/4 to 4. Not every shape was computed. The computed ones are a grid of 17 × 17 shapes, μ and λ in steps of a factor 2^(1/4) ≈ 1.19 (285 of the 289; the run stopped at its time limit before four shapes at μ = 4), and four lines of 48 shapes each through μ = λ = 1 (λ alone, μ alone, both equal, and μλ = 1). The marks on the bars and the dots in the small square are the computed values.",
+  "tr": "يختار الشريطان أيّ شكلٍ من μ = 1/4 إلى 4 ومن λ = 1/4 إلى 4. ولم تُحسب كلّ الأشكال. فالمحسوبة شبكةٌ من 17 × 17 شكلًا، μ وλ بخطوات قدرها العامل 2^(1/4) ≈ 1.19 (285 من 289؛ توقّف الحساب عند حدّه الزمني قبل أربعة أشكال عند μ = 4)، وأربعة خطوط في كلٍّ منها 48 شكلًا تمرّ بـμ = λ = 1 (λ وحدها، وμ وحدها، والاثنتان متساويتان، وμλ = 1). والعلامات على الشريطين والنقاط في المربّع الصغير هي القيم المحسوبة."
+ },
+ "ff3989cf9828": {
+  "src": "length ratio λ = l₂/l₁",
+  "tr": "نسبة الطولين λ = l₂/l₁"
+ }
+}

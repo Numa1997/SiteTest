@@ -46,7 +46,7 @@ canvas { position:absolute; left:0; top:0; }
   <div id="clock"></div>
 </div>
 <script src="../../../public/vendor/katex/katex.min.js"></script>
-<script>
+<script>window._t = window._t || function (s, v) { var r = (window.I18N || {})[s]; if (typeof r !== 'string') r = s; return v ? r.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : r; };
 'use strict';
 const Q = new URLSearchParams(location.search);
 const THEME = Q.get('theme') === 'light' ? 'light' : 'dark', PHONE = Q.get('scene') === 'phone' || (!Q.get('film') && Q.get('scene') !== 'wide' && innerWidth < innerHeight);   // a portrait screen gets the phone layout   // scene=phone: portrait 1080 x 1920
@@ -153,9 +153,9 @@ function drawSheet(g, w, h, t, e, phi, fadeIn, labels) {
     if (labels) {
         g.fillStyle = TH.muted; g.font = LF + 'px "IBM Plex Mono"'; g.textAlign = 'center';
         const aT = clamp((c - 0.866) / 0.1, 0, 1), aS = clamp((s - 0.866) / 0.1, 0, 1);
-        if (aT > 0) { g.globalAlpha = aT; g.fillText('time →', cx, cy + SS * 2.3 + LF + 3); }
-        if (aS > 0) { g.globalAlpha = aS; g.fillText('sideways →', cx, cy + SS * 2.3 + LF + 3); }
-        g.globalAlpha = 1; g.save(); g.translate(cx - SS * Math.max(L * c, 2.05 * s) - LF - 4, cy); g.rotate(-Math.PI / 2); g.fillText('height', 0, 0); g.restore();
+        if (aT > 0) { g.globalAlpha = aT; g.fillText(_t('time →'), cx, cy + SS * 2.3 + LF + 3); }
+        if (aS > 0) { g.globalAlpha = aS; g.fillText(_t('sideways →'), cx, cy + SS * 2.3 + LF + 3); }
+        g.globalAlpha = 1; g.save(); g.translate(cx - SS * Math.max(L * c, 2.05 * s) - LF - 4, cy); g.rotate(-Math.PI / 2); g.fillText(_t('height'), 0, 0); g.restore();
     }
     const n = Math.round(e / O.T * NN);
     g.globalCompositeOperation = TH.add; g.lineJoin = 'round'; g.lineCap = 'butt';
@@ -305,7 +305,7 @@ async function boot() {
     DPR = window.devicePixelRatio || 1;
     O = await (await fetch('orbit24.json')).json(); prep();
     P = O.T * FPS * SLOW; TOTAL = Math.ceil(INTRO + (6 + HOLDS) * P) + 12;
-    $('h2').textContent = `two equal rods, 1 kg and 1 m each, kicked once with p = (${O.p1.toFixed(3)}, ${O.p2.toFixed(3)}) kg·m²/s. Each new picture joins on the next swing; one clock drives all six.`;
+    $('h2').textContent = _t('two equal rods, 1 kg and 1 m each, kicked once with p = ({a}, {b}) kg·m²/s. Each new picture joins on the next swing; one clock drives all six.', { a: O.p1.toFixed(3), b: O.p2.toFixed(3) });
     const c = $('cv'); c.width = SW * DPR; c.height = SH * DPR; c.style.width = SW + 'px'; c.style.height = SH + 'px'; g = c.getContext('2d');
     PANELS.forEach((p, i) => {
         p.elT = document.createElement('div'); p.elT.className = 'ttl'; p.elT.style.left = (p.x + 24) + 'px'; p.elT.style.top = (p.y + (PHONE ? 24 : 20)) + 'px';

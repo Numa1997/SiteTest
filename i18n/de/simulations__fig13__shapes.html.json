@@ -1,0 +1,90 @@
+{
+ "0a93bf7e90ba": {
+  "src": "Colour: how soon the twins part, yellow first, very dark red last, on a time scale stretched where many kicks part (fig13-scale-v2).",
+  "tr": "Farbe: wie schnell sich die Zwillinge trennen, Gelb zuerst, sehr dunkles Rot zuletzt, auf einer Zeitskala, die dort gedehnt ist, wo sich viele Stöße trennen (fig13-scale-v2)."
+ },
+ "112feaa0e939": {
+  "src": "The first pictures to arrive are small copies of the grid maps (320 × 180 pixels, compressed; their colours differ from the stored maps by at most 3.1 of 255 on average); each is replaced by the stored map as soon as that has arrived. The grid maps have 480 × 270 pixels, the line maps 960 × 540. Every map was watched 31.9 s, so its black means “not parted within 31.9 s”, nothing more. Each kick is drawn on its spin and fold axes, on which its energy is X² + Y²; the window grows with the shape so that it always reaches four times the energy needed to turn both rods over the top.",
+  "tr": "Die ersten Bilder, die ankommen, sind kleine Kopien der Gitterkarten (320 × 180 Pixel, komprimiert; ihre Farben weichen im Mittel um höchstens 3.1 von 255 von den gespeicherten Karten ab); jede wird durch die gespeicherte Karte ersetzt, sobald diese angekommen ist. Die Gitterkarten haben 480 × 270 Pixel, die Linienkarten 960 × 540. Jede Karte wurde 31.9 s beobachtet; ihr Schwarz bedeutet also „nicht getrennt innerhalb von 31.9 s“, nicht mehr. Jeder Stoß ist auf seinen Achsen Drehen und Falten gezeichnet, auf denen seine Energie X² + Y² ist; das Fenster wächst mit der Form, sodass es immer bis zum Vierfachen der Energie reicht, die nötig ist, um beide Stäbe über den höchsten Punkt zu drehen."
+ },
+ "1a44e3566f76": {
+  "src": "not parted within 31.9 s",
+  "tr": "nicht getrennt innerhalb von 31.9 s"
+ },
+ "1ac025e9ec3e": {
+  "src": "length only",
+  "tr": "nur die Länge"
+ },
+ "4eedc87ab590": {
+  "src": "kick map of the shape shown",
+  "tr": "Stoßkarte der gezeigten Form"
+ },
+ "50ae8fb2ef99": {
+  "src": "Change the pendulum’s shape",
+  "tr": "Die Form des Pendels ändern"
+ },
+ "5a5725935967": {
+  "src": "▶ Play",
+  "tr": "▶ Abspielen"
+ },
+ "5e2d4b476017": {
+  "src": "Change the pendulum's shape",
+  "tr": "Die Form des Pendels ändern"
+ },
+ "60f149e188b3": {
+  "src": "What the picture is, and what it is not",
+  "tr": "Was das Bild ist und was es nicht ist"
+ },
+ "71fe2aa5cf7b": {
+  "src": "mass ratio μ = m₂/m₁",
+  "tr": "Massenverhältnis μ = m₂/m₁"
+ },
+ "8b3f5a78b23c": {
+  "src": "mass only",
+  "tr": "nur die Masse"
+ },
+ "98d698ae8d53": {
+  "src": "short heavy → long light",
+  "tr": "kurz und schwer → lang und leicht"
+ },
+ "a4de77b3d3bf": {
+  "src": "dots: the computed shapes",
+  "tr": "Punkte: die berechneten Formen"
+ },
+ "c5f65299a2b3": {
+  "src": "the (μ, λ) square: dots are the computed shapes",
+  "tr": "das (μ, λ)-Quadrat: Punkte sind die berechneten Formen"
+ },
+ "d83e1744b0f5": {
+  "src": "Move the two bars, one for the lower rod’s mass and one for its length, or drag the point in the small square to move both at once. The map of how soon twin pendulums part changes with the shape.",
+  "tr": "Bewegen Sie die zwei Schieberegler, einen für die Masse des unteren Stabs und einen für seine Länge, oder ziehen Sie den Punkt im kleinen Quadrat, um beide zugleich zu bewegen. Die Karte, wie schnell sich Zwillingspendel trennen, ändert sich mit der Form."
+ },
+ "dcb62ce0a32c": {
+  "src": "both together",
+  "tr": "beide zusammen"
+ },
+ "e2a710463449": {
+  "src": "Each pixel of the map is one kick: across, the spin X; up, the fold Y. Its colour is the time the twins took to part, on the Fig. 13 colour scale v2 (R2 data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json, used exactly): a place s from 1 (yellow) to 0 (very dark red), linear in ln t between 64 frozen knots that give more room to the times at which many kicks part; colour = the scale’s table at s. The bar beside the map shows the part these maps use, 0.3 s to 31.9 s, with its real times at their places.",
+  "tr": "Jedes Pixel der Karte ist ein Stoß: nach rechts das Drehen X, nach oben das Falten Y. Seine Farbe ist die Zeit, die die Zwillinge bis zur Trennung brauchten, auf der Farbskala v2 von Abb. 13 (R2 data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json, genau so verwendet): eine Stelle s von 1 (Gelb) bis 0 (sehr dunkles Rot), linear in ln t zwischen 64 festen Stützstellen, die den Zeiten, zu denen sich viele Stöße trennen, mehr Raum geben; Farbe = die Tabelle der Skala bei s. Der Balken neben der Karte zeigt den Teil, den diese Karten verwenden, 0.3 s bis 31.9 s, mit seinen wirklichen Zeiten an ihren Stellen."
+ },
+ "e961fce7ec0a": {
+  "src": "While you move a bar, your shape lies between four computed shapes of the grid. The picture is then a blend of their four maps: every pixel is the weighted mean of the four stored colours there, the nearer the map the larger its weight. A blend is not a computed map, and the caption under the map says so: it shows the passage from one computed map to the next. When you let go, the bars move to the nearest computed shape and the picture is that shape’s stored map, pixel for pixel; the caption then names its μ and λ.",
+  "tr": "Während Sie einen Regler bewegen, liegt Ihre Form zwischen vier berechneten Formen des Gitters. Das Bild ist dann eine Überblendung ihrer vier Karten: Jedes Pixel ist das gewichtete Mittel der vier dort gespeicherten Farben, und je näher die Karte, desto größer ihr Gewicht. Eine Überblendung ist keine berechnete Karte, und die Bildunterschrift unter der Karte sagt das: Sie zeigt den Übergang von einer berechneten Karte zur nächsten. Wenn Sie loslassen, gehen die Regler zur nächstgelegenen berechneten Form, und das Bild ist die gespeicherte Karte dieser Form, Pixel für Pixel; die Bildunterschrift nennt dann ihr μ und λ."
+ },
+ "ed845d06057f": {
+  "src": "colour bar: parting time",
+  "tr": "Farbbalken: Trennzeit"
+ },
+ "eecc12e3ac99": {
+  "src": "walk a line",
+  "tr": "eine Linie abfahren"
+ },
+ "f6b0532993e1": {
+  "src": "The bars choose any shape from μ = 1/4 to 4 and λ = 1/4 to 4. Not every shape was computed. The computed ones are a grid of 17 × 17 shapes, μ and λ in steps of a factor 2^(1/4) ≈ 1.19 (285 of the 289; the run stopped at its time limit before four shapes at μ = 4), and four lines of 48 shapes each through μ = λ = 1 (λ alone, μ alone, both equal, and μλ = 1). The marks on the bars and the dots in the small square are the computed values.",
+  "tr": "Die Schieberegler wählen jede Form von μ = 1/4 bis 4 und λ = 1/4 bis 4. Nicht jede Form wurde berechnet. Die berechneten bilden ein Gitter aus 17 × 17 Formen, μ und λ in Schritten um den Faktor 2^(1/4) ≈ 1.19 (285 der 289; der Lauf endete an seinem Zeitlimit vor vier Formen bei μ = 4), und vier Linien aus je 48 Formen durch μ = λ = 1 (λ allein, μ allein, beide gleich und μλ = 1). Die Marken auf den Reglern und die Punkte im kleinen Quadrat sind die berechneten Werte."
+ },
+ "ff3989cf9828": {
+  "src": "length ratio λ = l₂/l₁",
+  "tr": "Längenverhältnis λ = l₂/l₁"
+ }
+}

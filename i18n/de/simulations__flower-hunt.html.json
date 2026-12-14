@@ -1,0 +1,346 @@
+{
+ "00fc26fc3ad2": {
+  "src": "The Hunt for Periodic Orbits<span class=\"dot\">.</span>",
+  "tr": "Die Jagd nach periodischen Bahnen<span class=\"dot\">.</span>"
+ },
+ "01b39e55ed15": {
+  "src": "A hard kick makes gravity a small correction. So first switch gravity off.",
+  "tr": "Bei einem harten Stoß ist die Schwerkraft eine kleine Korrektur. Schalten Sie die Schwerkraft also zuerst ab."
+ },
+ "024597ebd09b": {
+  "src": "Example 4.1 · the 24-lobe butterfly",
+  "tr": "Beispiel 4.1 · der Schmetterling mit 24 Schleifen"
+ },
+ "03eff322aed6": {
+  "src": "Gravity spoils both symmetries: the time scaling and the freedom to turn the rotating orbit. A closed rotating orbit must now be found as a whole orbit.",
+  "tr": "Die Schwerkraft zerstört beide Symmetrien: die Skalierung der Zeit und die Freiheit, die rotierende Bahn zu drehen. Eine geschlossene rotierende Bahn muss nun als ganze Bahn gefunden werden."
+ },
+ "07d120c0ea2f": {
+  "src": "mean lobe step δ",
+  "tr": "mittlerer Schleifenschritt δ"
+ },
+ "1558a7723f5a": {
+  "src": "Bench controls",
+  "tr": "Bedienelemente des Prüfstands"
+ },
+ "16afbbd33787": {
+  "src": "Momentum space: click to choose the kick",
+  "tr": "Impulsraum: Klicken Sie, um den Stoß zu wählen"
+ },
+ "1be72346f775": {
+  "src": "Hunting the rotating orbit pendulum",
+  "tr": "Die Jagd nach dem Pendel der rotierenden Bahn"
+ },
+ "1be940362528": {
+  "src": "The kick",
+  "tr": "Der Stoß"
+ },
+ "1e01a0985d89": {
+  "src": "Without gravity: δ/2π for each kick direction",
+  "tr": "Ohne Schwerkraft: δ/2π für jede Stoßrichtung"
+ },
+ "1e78aedbdf36": {
+  "src": "Night plate",
+  "tr": "Nachtplatte"
+ },
+ "1ecaee4b2847": {
+  "src": "What the pendulum is doing",
+  "tr": "Was das Pendel tut"
+ },
+ "21f3a1c5e474": {
+  "src": "Which kick makes a double pendulum draw a closed curve: a rotating periodic orbit, or a butterfly? Every answer here is a periodic orbit found by Newton's method, closed to a ten-billionth, and drawn live.",
+  "tr": "Welcher Stoß lässt ein Doppelpendel eine geschlossene Kurve zeichnen: eine rotierende periodische Bahn oder einen Schmetterling? Jede Antwort hier ist eine periodische Bahn, gefunden mit dem Newton-Verfahren, auf ein Zehnmilliardstel geschlossen und live gezeichnet."
+ },
+ "2a66b4be4e62": {
+  "src": "<span>6</span>Sources and thanks",
+  "tr": "<span>6</span>Quellen und Dank"
+ },
+ "2cdf40d20f75": {
+  "src": "<span class=\"psec__n\">03</span>With gravity: closed orbits",
+  "tr": "<span class=\"psec__n\">03</span>Mit Schwerkraft: geschlossene Bahnen"
+ },
+ "2db331cefa19": {
+  "src": "Plate",
+  "tr": "Platte"
+ },
+ "2f17d11213d6": {
+  "src": "This study needs JavaScript.",
+  "tr": "Diese Studie braucht JavaScript."
+ },
+ "2faf9a2d6b40": {
+  "src": "<b>Abstract.</b> A double pendulum that hangs still and is kicked once draws a curve with the tip of its lower rod. For most kicks the curve never closes. We show that the tip draws one lobe each time the arms fold through, that without gravity a single number, the kick's direction, decides how far each new lobe turns, and that a rotating orbit closes when that turn is a rational part of a full circle. With gravity we find the closed rotating orbits exactly, as periodic orbits, by Newton's method, and we measure which of them survive a small push. A butterfly turns out to be a pendulum inside the pendulum: the direction of the lobes swings back and forth about straight down.",
+  "tr": "<b>Zusammenfassung.</b> Ein Doppelpendel, das still hängt und einmal angestoßen wird, zeichnet mit der Spitze seines unteren Stabs eine Kurve. Für die meisten Stöße schließt sich die Kurve nie. Wir zeigen, dass die Spitze jedes Mal eine Schleife zeichnet, wenn die Arme durchklappen, dass ohne Schwerkraft eine einzige Zahl, die Richtung des Stoßes, entscheidet, wie weit sich jede neue Schleife weiterdreht, und dass sich eine rotierende Bahn schließt, wenn diese Drehung ein rationaler Teil eines Vollkreises ist. Mit Schwerkraft finden wir die geschlossenen rotierenden Bahnen exakt, als periodische Bahnen, mit dem Newton-Verfahren, und wir messen, welche von ihnen einen kleinen Stoß überstehen. Ein Schmetterling erweist sich als Pendel im Pendel: Die Richtung der Schleifen schwingt um die Senkrechte nach unten hin und her."
+ },
+ "3337476dc1b8": {
+  "src": "nearest rotating orbit",
+  "tr": "nächste rotierende Bahn"
+ },
+ "352a241bb4f0": {
+  "src": "<span class=\"psec__n\">01</span>Where a lobe comes from",
+  "tr": "<span class=\"psec__n\">01</span>Woher eine Schleife kommt"
+ },
+ "3dfe0db69ca2": {
+  "src": "<b>Fig. 13.3</b> · one pendulum, its tip path as a long exposure; the dot is the pivot",
+  "tr": "<b>Abb. 13.3</b> · ein Pendel, der Weg seiner Spitze als Langzeitbelichtung; der Punkt ist der Drehpunkt"
+ },
+ "3f0453f8812b": {
+  "src": "Chart: the lobe step delta over two pi, mod 1, against the kick direction alpha, computed with gravity off; dots mark closed rotating orbits; the vertical line is the kick on the bench",
+  "tr": "Diagramm: der Schleifenschritt delta geteilt durch zwei pi, mod 1, gegen die Stoßrichtung alpha, berechnet ohne Schwerkraft; Punkte markieren geschlossene rotierende Bahnen; die senkrechte Linie ist der Stoß auf dem Prüfstand"
+ },
+ "4228da885e2d": {
+  "src": "Momentum space, <i>p</i><sub>1</sub> across (±35.6), <i>p</i><sub>2</sub> up (±20). Glow marks chaos (twin pendulums part). Click to choose a kick.",
+  "tr": "Impulsraum, <i>p</i><sub>1</sub> waagerecht (±35.6), <i>p</i><sub>2</sub> nach oben (±20). Das Leuchten markiert Chaos (Zwillingspendel trennen sich). Klicken Sie, um einen Stoß zu wählen."
+ },
+ "46974bdb5e40": {
+  "src": "A closed orbit is useful only if it survives a small push. Watch the moments when the arms line up: the state there is \\((\\theta_2, p_1)\\), and one rotating orbit is a map of that plane onto itself. Its Jacobian \\(J\\) has determinant 1, because Hamiltonian motion keeps phase-space area. If \\(|\\operatorname{tr} J| < 2\\), nearby kicks circle the orbit and draw nearly the same picture: the orbit is <em>stable</em>. If \\(|\\operatorname{tr} J| > 2\\), nearby kicks run away from it and the picture smears within a few periods: <em>unstable</em>. Within 0.01 of 2 our finite differences cannot tell, and we say <em>neutral</em>. This is common at high energy, where gravity is weak and almost a whole family of kicks nearly closes. In the garden the 3-lobe rotating orbit at \\(\\mathbf p = (24.42,\\ 0.00)\\) has \\(\\operatorname{tr} J = 1.96\\): stable. The 7-lobe rotating orbit at \\((7.51,\\ 12.34)\\) has \\(\\operatorname{tr} J = -14.8\\): it is there on purpose, so you can watch an unstable rotating orbit fall apart.",
+  "tr": "Eine geschlossene Bahn ist nur nützlich, wenn sie einen kleinen Stoß übersteht. Beobachten Sie die Momente, in denen die Arme in einer Linie stehen: Der Zustand dort ist \\((\\theta_2, p_1)\\), und eine rotierende Bahn ist eine Abbildung dieser Ebene auf sich selbst. Ihre Jacobi-Matrix \\(J\\) hat die Determinante 1, weil die Hamiltonsche Bewegung den Flächeninhalt im Phasenraum erhält. Ist \\(|\\operatorname{tr} J| < 2\\), umkreisen benachbarte Stöße die Bahn und zeichnen nahezu dasselbe Bild: Die Bahn ist <em>stabil</em>. Ist \\(|\\operatorname{tr} J| > 2\\), laufen benachbarte Stöße von ihr weg, und das Bild verschmiert innerhalb weniger Perioden: <em>instabil</em>. Innerhalb von 0.01 um 2 können unsere finiten Differenzen es nicht entscheiden, und wir sagen <em>neutral</em>. Das ist bei hoher Energie häufig, wo die Schwerkraft schwach ist und fast eine ganze Familie von Stößen sich nahezu schließt. Im Garten hat die rotierende Bahn mit 3 Schleifen bei \\(\\mathbf p = (24.42,\\ 0.00)\\) den Wert \\(\\operatorname{tr} J = 1.96\\): stabil. Die rotierende Bahn mit 7 Schleifen bei \\((7.51,\\ 12.34)\\) hat \\(\\operatorname{tr} J = -14.8\\): Sie ist absichtlich dabei, damit Sie zusehen können, wie eine instabile rotierende Bahn zerfällt."
+ },
+ "4a2aa334d9a6": {
+  "src": "<b>Fig. 13.2</b> · each tile is one pendulum of equal uniform rods (1 kg, 1 m), started at <i>θ</i><sub>1</sub> = <i>θ</i><sub>2</sub> = 0 with the kick (<i>p</i><sub>1</sub>, <i>p</i><sub>2</sub>) shown, in kg·m²/s. Choose a tile to put it on the bench.",
+  "tr": "<b>Abb. 13.2</b> · Jede Kachel ist ein Pendel aus gleichen homogenen Stäben (1 kg, 1 m), gestartet bei <i>θ</i><sub>1</sub> = <i>θ</i><sub>2</sub> = 0 mit dem angezeigten Stoß (<i>p</i><sub>1</sub>, <i>p</i><sub>2</sub>) in kg·m²/s. Wählen Sie eine Kachel, um sie auf den Prüfstand zu stellen."
+ },
+ "518f560ed9fe": {
+  "src": "Each rod has length \\(l\\), the upper rod makes the angle \\(\\theta_1\\) with the downward vertical and the lower rod the angle \\(\\theta_2\\). The tip is the sum of two arrows of length \\(l\\). Written as a complex number, with the real axis pointing down and the imaginary axis pointing right,",
+  "tr": "Jeder Stab hat die Länge \\(l\\), der obere Stab bildet den Winkel \\(\\theta_1\\) mit der nach unten zeigenden Senkrechten und der untere Stab den Winkel \\(\\theta_2\\). Die Spitze ist die Summe zweier Pfeile der Länge \\(l\\). Als komplexe Zahl geschrieben, mit der reellen Achse nach unten und der imaginären Achse nach rechts,"
+ },
+ "5441653f3246": {
+  "src": "Line: g = 0, from <code>tools/fig13/hunt.py</code>. Wine dots: closed rotating orbits at g = 0 (k ≤ 8). Rose ring: this kick, measured with gravity.",
+  "tr": "Linie: g = 0, aus <code>tools/fig13/hunt.py</code>. Weinrote Punkte: geschlossene rotierende Bahnen bei g = 0 (k ≤ 8). Rosa Ring: dieser Stoß, gemessen mit Schwerkraft."
+ },
+ "568dfa284dae": {
+  "src": "Paper plate",
+  "tr": "Papierplatte"
+ },
+ "58649b1b2de0": {
+  "src": "Put your forearm in line with your upper arm and your hand is as far from your shoulder as it can be. Fold the elbow all the way and your hand comes back to the shoulder. A double pendulum does the same with its tip.",
+  "tr": "Bringen Sie Ihren Unterarm in eine Linie mit dem Oberarm, und Ihre Hand ist so weit von der Schulter entfernt, wie es geht. Beugen Sie den Ellbogen ganz, und Ihre Hand kommt zur Schulter zurück. Ein Doppelpendel tut dasselbe mit seiner Spitze."
+ },
+ "5c6d729d517f": {
+  "src": "The tip path of the pendulum on the bench, drawn as a long exposure",
+  "tr": "Der Weg der Spitze des Pendels auf dem Prüfstand, als Langzeitbelichtung gezeichnet"
+ },
+ "5e14e0184986": {
+  "src": "<span>5</span>How we know",
+  "tr": "<span>5</span>Woher wir es wissen"
+ },
+ "677eda68230b": {
+  "src": "The Hunt for Periodic Orbits · Numa Koudsie",
+  "tr": "Die Jagd nach periodischen Bahnen · Numa Koudsie"
+ },
+ "685c69a91c15": {
+  "src": "Fig. 13 · study · periodic orbits",
+  "tr": "Abb. 13 · Studie · periodische Bahnen"
+ },
+ "698ddf9113a6": {
+  "src": "<span>2</span>Without gravity, one number decides",
+  "tr": "<span>2</span>Ohne Schwerkraft entscheidet eine Zahl"
+ },
+ "6b9f522b7553": {
+  "src": "<span class=\"psec__n\">02</span>Without gravity, one number decides",
+  "tr": "<span class=\"psec__n\">02</span>Ohne Schwerkraft entscheidet eine Zahl"
+ },
+ "702b201c4b40": {
+  "src": "Phyein Usul",
+  "tr": "Phyein Usul"
+ },
+ "70d96bf1e70c": {
+  "src": "To see the second form, take \\(e^{i\\psi}\\) out of both terms: what is left is \\(l(e^{i\\Delta/2} + e^{-i\\Delta/2}) = 2l\\cos(\\Delta/2)\\). So the tip lies at the distance \\(2l\\,|\\cos(\\Delta/2)|\\) from the pivot. When the arms line up (\\(\\Delta = 0\\) or a whole number of turns) the tip is on the rim, \\(2l\\) away. When they fold (\\(\\Delta = \\pi\\)) the tip is at the pivot.",
+  "tr": "Um die zweite Form zu sehen, ziehen Sie \\(e^{i\\psi}\\) aus beiden Termen heraus: Übrig bleibt \\(l(e^{i\\Delta/2} + e^{-i\\Delta/2}) = 2l\\cos(\\Delta/2)\\). Die Spitze liegt also im Abstand \\(2l\\,|\\cos(\\Delta/2)|\\) vom Drehpunkt. Wenn die Arme in einer Linie stehen (\\(\\Delta = 0\\) oder eine ganze Zahl von Umdrehungen), ist die Spitze am Rand, \\(2l\\) entfernt. Wenn sie zusammenklappen (\\(\\Delta = \\pi\\)), ist die Spitze am Drehpunkt."
+ },
+ "73f685c5b603": {
+  "src": "J. S. Heyl, <a href=\"https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf\">“The Double Pendulum Fractal”</a> (2008), the rod equations and the energy argument for flips, linked in 2swap’s video description.",
+  "tr": "J. S. Heyl, <a href=\"https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf\">“The Double Pendulum Fractal”</a> (2008), die Stabgleichungen und das Energieargument für Überschläge, verlinkt in der Videobeschreibung von 2swap."
+ },
+ "77d80e9809f6": {
+  "src": "The butterflies with 12, 14 and 16 lobes have traces of 2.39, 2.17 and 2.04: unstable. This is expected. Resonant closed orbits come in pairs, one stable and one unstable (the Poincaré–Birkhoff theorem), and Newton's method found the unstable member of each of these three pairs. Their stable partners are not yet computed.",
+  "tr": "Die Schmetterlinge mit 12, 14 und 16 Schleifen haben Spuren von 2.39, 2.17 und 2.04: instabil. Das ist zu erwarten. Resonante geschlossene Bahnen treten paarweise auf, eine stabil und eine instabil (der Satz von Poincaré-Birkhoff), und das Newton-Verfahren fand das instabile Mitglied jedes dieser drei Paare. Ihre stabilen Partner sind noch nicht berechnet."
+ },
+ "77e17079b4d4": {
+  "src": "We integrate one turn of \\(\\Delta\\) for 1800 kick directions, 0.1° apart, and read off \\(\\delta(\\alpha)\\). It is the curve in the bench's chart. Solving (2) on it gives 80 directions for rotating orbits of 2 to 12 lobes.",
+  "tr": "Wir integrieren eine Umdrehung von \\(\\Delta\\) für 1800 Stoßrichtungen im Abstand von 0.1° und lesen \\(\\delta(\\alpha)\\) ab. Das ist die Kurve im Diagramm des Prüfstands. Löst man (2) auf ihr, ergeben sich 80 Richtungen für rotierende Bahnen mit 2 bis 12 Schleifen."
+ },
+ "781961bc81c2": {
+  "src": "Pause",
+  "tr": "Pause"
+ },
+ "7dc0af6174c5": {
+  "src": "<span>3</span>With gravity: closed orbits",
+  "tr": "<span>3</span>Mit Schwerkraft: geschlossene Bahnen"
+ },
+ "7e35f7f9d9de": {
+  "src": "Rotating periodic orbits and butterflies found by the hunt; choose one to study it on the bench below",
+  "tr": "Rotierende periodische Bahnen und Schmetterlinge, die die Jagd gefunden hat; wählen Sie eine aus, um sie unten auf dem Prüfstand zu untersuchen"
+ },
+ "7e8d4f527a77": {
+  "src": "Show rods",
+  "tr": "Stäbe zeigen"
+ },
+ "80d7846a563e": {
+  "src": "2swap, <a href=\"https://www.youtube.com/watch?v=dtjb2OhEQcU\">“Double Pendulums are Chaoticn’t”</a> (2025), and his open-source renderer swaptube. The picture of spirographs across momentum space is his idea; this page is our own derivation and computation.",
+  "tr": "2swap, <a href=\"https://www.youtube.com/watch?v=dtjb2OhEQcU\">“Double Pendulums are Chaoticn’t”</a> (2025), und sein quelloffener Renderer swaptube. Das Bild von Spirographen über den Impulsraum ist seine Idee; diese Seite ist unsere eigene Herleitung und Rechnung."
+ },
+ "8974987f2b6a": {
+  "src": "Whether the arms fold through follows from energy alone. At the start, for two equal uniform rods of mass \\(m\\), the energy is \\(E = \\tfrac{6}{7ml^2}(p_1^2 - 3p_1p_2 + 4p_2^2)\\). To fold, the stick must spin with its arms folded, where its moment of inertia about the pivot is smallest, \\(\\tfrac23 ml^2\\). Spinning with the angular momentum \\(p_1+p_2\\) then costs \\(\\tfrac{3(p_1+p_2)^2}{4ml^2}\\), the way a skater pulling in her arms spins faster and must supply energy to do so. The arms fold through when the kick provides more than that:",
+  "tr": "Ob die Arme durchklappen, folgt allein aus der Energie. Am Start ist für zwei gleiche homogene Stäbe der Masse \\(m\\) die Energie \\(E = \\tfrac{6}{7ml^2}(p_1^2 - 3p_1p_2 + 4p_2^2)\\). Um durchzuklappen, muss sich der Stock mit zusammengeklappten Armen drehen, wo sein Trägheitsmoment um den Drehpunkt am kleinsten ist, \\(\\tfrac23 ml^2\\). Eine Drehung mit dem Drehimpuls \\(p_1+p_2\\) kostet dann \\(\\tfrac{3(p_1+p_2)^2}{4ml^2}\\), so wie eine Eiskunstläuferin, die ihre Arme anzieht, sich schneller dreht und dafür Energie aufbringen muss. Die Arme klappen durch, wenn der Stoß mehr als das liefert:"
+ },
+ "8c4391a4daeb": {
+  "src": "What is not shown yet: the stable partners of the three unstable butterflies, rotating orbits of 6 and of 9 to 12 lobes with gravity (Newton's method did not converge from our starting kicks), and the same hunt for point masses and unequal rods.",
+  "tr": "Was noch nicht gezeigt ist: die stabilen Partner der drei instabilen Schmetterlinge, rotierende Bahnen mit 6 und mit 9 bis 12 Schleifen mit Schwerkraft (das Newton-Verfahren konvergierte von unseren Startstößen aus nicht) und dieselbe Jagd für Punktmassen und ungleiche Stäbe."
+ },
+ "9112124e9532": {
+  "src": "Drew’s Campfire, <a href=\"https://www.youtube.com/watch?v=8jVogdTJESw\">“Pushing Simulations to the LIMIT to Turn Chaos into Order”</a>, credited by 2swap as an inspiration.",
+  "tr": "Drew’s Campfire, <a href=\"https://www.youtube.com/watch?v=8jVogdTJESw\">“Pushing Simulations to the LIMIT to Turn Chaos into Order”</a>, von 2swap als Anregung genannt."
+ },
+ "9c0de7837967": {
+  "src": "Along the line \\(p_1 = 3.556\\) every kick from \\(p_2 = 7.0\\) to \\(17.9\\) is caught in this swing (89 of 161 kicks, 0.1 apart). The wings open between about \\(\\pm123°\\) and \\(\\pm165°\\), widest for the hardest kicks, and one swing takes between 10 and 45 lobes. When one swing takes a whole number \\(N\\) of lobes, the butterfly closes. It is then a periodic orbit with \\(N\\) turns of \\(\\Delta\\), and (4) finds it.",
+  "tr": "Entlang der Linie \\(p_1 = 3.556\\) ist jeder Stoß von \\(p_2 = 7.0\\) bis \\(17.9\\) in diesem Schwingen gefangen (89 von 161 Stößen im Abstand von 0.1). Die Flügel öffnen sich etwa zwischen \\(\\pm123°\\) und \\(\\pm165°\\), am weitesten bei den härtesten Stößen, und eine Schwingung dauert zwischen 10 und 45 Schleifen. Dauert eine Schwingung eine ganze Zahl \\(N\\) von Schleifen, schließt sich der Schmetterling. Er ist dann eine periodische Bahn mit \\(N\\) Umdrehungen von \\(\\Delta\\), und (4) findet sie."
+ },
+ "9d83c874c51e": {
+  "src": "A butterfly is a rotating orbit that cannot decide where to point.",
+  "tr": "Ein Schmetterling ist eine rotierende Bahn, die sich nicht entscheiden kann, wohin sie zeigen soll."
+ },
+ "9d8bacdf9cef": {
+  "src": "<span>1</span>Where a lobe comes from",
+  "tr": "<span>1</span>Woher eine Schleife kommt"
+ },
+ "a24f557b8c02": {
+  "src": "lobe swing",
+  "tr": "Schwingen der Schleifen"
+ },
+ "a362c97510c1": {
+  "src": "lobes so far",
+  "tr": "Schleifen bisher"
+ },
+ "a4ce3a9be794": {
+  "src": "← All simulations",
+  "tr": "← Alle Simulationen"
+ },
+ "a5ce62216640": {
+  "src": "<span class=\"psec__n\">05</span>How we know",
+  "tr": "<span class=\"psec__n\">05</span>Woher wir es wissen"
+ },
+ "aa033b685ae3": {
+  "src": "The bench",
+  "tr": "Der Prüfstand"
+ },
+ "aabe65080acb": {
+  "src": "<span class=\"psec__n\">06</span>Sources and thanks",
+  "tr": "<span class=\"psec__n\">06</span>Quellen und Dank"
+ },
+ "ae4b33efc7c1": {
+  "src": "Example 3.1 · the seven-lobe daisy",
+  "tr": "Beispiel 3.1 · das Gänseblümchen mit sieben Schleifen"
+ },
+ "af7cbd95d142": {
+  "src": "<span>4</span>The butterfly",
+  "tr": "<span>4</span>Der Schmetterling"
+ },
+ "afeb36c6d5c2": {
+  "src": "Take the kick \\(\\mathbf p = (3.556,\\ 10)\\), a cell of the video's grid. Its lobe tips point, in order, 57°, 97°, 119°, 126°, 121°, 104°, 74°, 33°, −14°, … from straight down. Each lobe lands close to the previous one: the lower rod turns by almost a whole turn between lobes, so \\(\\delta/2\\pi\\) is close to 0, the one-lobe resonance. Without gravity the lobes would creep round the circle at a steady rate. Gravity pulls the lobe direction towards straight down, so it swings about the bottom like a pendulum, out to \\(\\pm126°\\) and back. A pendulum is slowest at its turning points, so the lobes pile up there: two dense fans, left and right. Those are the wings.",
+  "tr": "Nehmen Sie den Stoß \\(\\mathbf p = (3.556,\\ 10)\\), eine Zelle des Rasters im Video. Seine Schleifenspitzen zeigen der Reihe nach um 57°, 97°, 119°, 126°, 121°, 104°, 74°, 33°, −14°, … von der Senkrechten nach unten weg. Jede Schleife landet nahe bei der vorigen: Der untere Stab dreht sich zwischen zwei Schleifen um fast eine ganze Umdrehung, also liegt \\(\\delta/2\\pi\\) nahe bei 0, der Resonanz mit einer Schleife. Ohne Schwerkraft würden die Schleifen mit gleichmäßiger Rate um den Kreis kriechen. Die Schwerkraft zieht die Richtung der Schleifen zur Senkrechten nach unten, also schwingt sie wie ein Pendel um den tiefsten Punkt, hinaus bis \\(\\pm126°\\) und zurück. Ein Pendel ist an seinen Umkehrpunkten am langsamsten, also häufen sich die Schleifen dort: zwei dichte Fächer, links und rechts. Das sind die Flügel."
+ },
+ "b0f5f56add30": {
+  "src": "A rotating orbit's shape is fixed by the direction of the kick alone. Its size in time is set by the strength of the kick. Closed rotating orbits sit at the directions where \\(\\delta/2\\pi\\) is a fraction \\(q/k\\).",
+  "tr": "Die Form einer rotierenden Bahn ist allein durch die Richtung des Stoßes festgelegt. Ihre Größe in der Zeit bestimmt die Stärke des Stoßes. Geschlossene rotierende Bahnen liegen bei den Richtungen, in denen \\(\\delta/2\\pi\\) ein Bruch \\(q/k\\) ist."
+ },
+ "b134bd555a2f": {
+  "src": "Restart",
+  "tr": "Neustart"
+ },
+ "b1b392607dea": {
+  "src": "Run",
+  "tr": "Start"
+ },
+ "b8ae8d47d942": {
+  "src": "The model is the compound double pendulum of two equal uniform rods, \\(m = 1\\) kg, \\(l = 1\\) m, \\(g = 9.8\\) m/s². For two equal rods its equations reduce exactly to 2swap's and to Heyl's (checked with SymPy); the energy, the fold-through lines (3) and the small-swing frequencies were checked again with Wolfram. The search runs in <code>tools/fig13/hunt.py</code>, the stability in <code>hunt_inspect.py</code>, the butterflies in <code>butterfly.py</code>. The fold-through edges found by integration, 0.0262 and 0.9791 rad, agree with (3), 0.0268 and 0.9807 rad, to one scan step. The page itself integrates with its own fourth-order Runge–Kutta at \\(h = 1/9000\\) s on the bench and \\(1/4500\\) s in the garden. On the bench it measures \\(\\delta/2\\pi\\) for the 7-lobe rotating orbit at \\((-30.04,\\ 2.52)\\) within \\(4\\times10^{-5}\\) of \\(4/7\\) over 64 lobes: the browser confirms the closure the offline search found.",
+  "tr": "Das Modell ist das physikalische Doppelpendel aus zwei gleichen homogenen Stäben, \\(m = 1\\) kg, \\(l = 1\\) m, \\(g = 9.8\\) m/s². Für zwei gleiche Stäbe gehen seine Gleichungen exakt in die von 2swap und von Heyl über (geprüft mit SymPy); die Energie, die Durchklapp-Linien (3) und die Frequenzen kleiner Schwingungen wurden noch einmal mit Wolfram geprüft. Die Suche läuft in <code>tools/fig13/hunt.py</code>, die Stabilität in <code>hunt_inspect.py</code>, die Schmetterlinge in <code>butterfly.py</code>. Die durch Integration gefundenen Durchklapp-Ränder, 0.0262 und 0.9791 rad, stimmen mit (3), 0.0268 und 0.9807 rad, bis auf einen Abtastschritt überein. Die Seite selbst integriert mit ihrem eigenen Runge-Kutta-Verfahren vierter Ordnung bei \\(h = 1/9000\\) s auf dem Prüfstand und \\(1/4500\\) s im Garten. Auf dem Prüfstand misst sie \\(\\delta/2\\pi\\) für die rotierende Bahn mit 7 Schleifen bei \\((-30.04,\\ 2.52)\\) innerhalb von \\(4\\times10^{-5}\\) um \\(4/7\\) über 64 Schleifen: Der Browser bestätigt den Schluss, den die Offline-Suche fand."
+ },
+ "c17745648387": {
+  "src": "The kick \\(\\mathbf p = (-28.032,\\ 0.476)\\) kg·m²/s gives the energy \\(E = 689.0\\) J, 17.6 times the 39.2 J it takes to lift both rods straight up. The tip draws seven lobes and returns in \\(T = 0.794\\) s; after seven lobes the state differs from the start by \\(1.8\\times10^{-11}\\).",
+  "tr": "Der Stoß \\(\\mathbf p = (-28.032,\\ 0.476)\\) kg·m²/s ergibt die Energie \\(E = 689.0\\) J, das 17.6-Fache der 39.2 J, die nötig sind, um beide Stäbe senkrecht nach oben zu heben. Die Spitze zeichnet sieben Schleifen und kehrt nach \\(T = 0.794\\) s zurück; nach sieben Schleifen weicht der Zustand um \\(1.8\\times10^{-11}\\) vom Start ab."
+ },
+ "c63590b07d2d": {
+  "src": "The garden",
+  "tr": "Der Garten"
+ },
+ "c8f51829001d": {
+  "src": "If the angle between the arms keeps turning, the tip runs out to the rim, back through the pivot, out to the rim on the other side, and so on. One full turn of \\(\\Delta\\) draws one lobe, a loop through the centre. The tip of that lobe lies in the direction of the lower rod at the moment the arms are lined up. Call \\(\\delta\\) the angle the lower rod turns between two such moments. Then the next lobe tip is \\(\\delta\\) further round, and the rotating orbit closes after \\(k\\) lobes exactly when",
+  "tr": "Dreht sich der Winkel zwischen den Armen immer weiter, läuft die Spitze hinaus zum Rand, zurück durch den Drehpunkt, hinaus zum Rand auf der anderen Seite und so fort. Eine volle Umdrehung von \\(\\Delta\\) zeichnet eine Schleife, eine Schlinge durch die Mitte. Die Spitze dieser Schleife liegt in der Richtung des unteren Stabs in dem Moment, in dem die Arme in einer Linie stehen. Nennen Sie \\(\\delta\\) den Winkel, um den sich der untere Stab zwischen zwei solchen Momenten dreht. Dann liegt die nächste Schleifenspitze \\(\\delta\\) weiter herum, und die rotierende Bahn schließt sich nach \\(k\\) Schleifen genau dann, wenn"
+ },
+ "cc8c38099c70": {
+  "src": "The edge of this region is two straight lines through the origin, \\(p_1 = (19 \\mp 4\\sqrt{21})\\,p_2\\), which is \\(p_1 = 0.6697\\,p_2\\) and \\(p_1 = 37.33\\,p_2\\). They are the two arms of the X in Fig. 13's chaos map.",
+  "tr": "Der Rand dieses Gebiets sind zwei gerade Linien durch den Ursprung, \\(p_1 = (19 \\mp 4\\sqrt{21})\\,p_2\\), also \\(p_1 = 0.6697\\,p_2\\) und \\(p_1 = 37.33\\,p_2\\). Sie sind die beiden Arme des X in der Chaoskarte von Abb. 13."
+ },
+ "cce6749acd7c": {
+  "src": "<span class=\"psec__n\">04</span>The butterfly",
+  "tr": "<span class=\"psec__n\">04</span>Der Schmetterling"
+ },
+ "cf0024eef470": {
+  "src": "Study notes · Fig. 13 · periodic orbits",
+  "tr": "Studiennotizen · Abb. 13 · periodische Bahnen"
+ },
+ "d1622a8321e0": {
+  "src": "Phyein Usul, home page",
+  "tr": "Phyein Usul, Startseite"
+ },
+ "d6d88c680233": {
+  "src": "Which kick makes a double pendulum draw a rotating orbit that closes on itself, or a butterfly? Every pendulum here hangs straight down and is kicked once. Each kick below was found by computation, closed to a ten-billionth, and is drawn live from Hamilton's equations.",
+  "tr": "Welcher Stoß lässt ein Doppelpendel eine rotierende Bahn zeichnen, die sich in sich schließt, oder einen Schmetterling? Jedes Pendel hier hängt senkrecht nach unten und wird einmal angestoßen. Jeder Stoß unten wurde durch Rechnung gefunden, auf ein Zehnmilliardstel geschlossen, und wird live aus den Hamiltonschen Gleichungen gezeichnet."
+ },
+ "d929322e4b16": {
+  "src": "Fig.",
+  "tr": "Abb."
+ },
+ "db18202a0930": {
+  "src": "\\(\\mathbf p = (3.557,\\ 12.211)\\) kg·m²/s, \\(E = 390.8\\) J. The lobe direction swings out to \\(\\pm135.6°\\), the tip draws 24 lobes and returns in \\(T = 2.659\\) s; the state closes to \\(9\\times10^{-12}\\). Its trace is 2.000: neutral.",
+  "tr": "\\(\\mathbf p = (3.557,\\ 12.211)\\) kg·m²/s, \\(E = 390.8\\) J. Die Richtung der Schleifen schwingt hinaus bis \\(\\pm135.6°\\), die Spitze zeichnet 24 Schleifen und kehrt nach \\(T = 2.659\\) s zurück; der Zustand schließt sich auf \\(9\\times10^{-12}\\). Seine Spur ist 2.000: neutral."
+ },
+ "dc10fefeb16e": {
+  "src": "A rotating orbit of \\(k\\) lobes is closed if, after \\(k\\) turns of \\(\\Delta\\), the pendulum is back where it started: hanging straight down, \\(\\theta_2\\) a whole number of turns, with the same momenta. Energy is conserved, so once \\(p_1\\) matches, \\(p_2\\) matches too. That leaves two conditions for the two unknowns of the kick:",
+  "tr": "Eine rotierende Bahn mit \\(k\\) Schleifen ist geschlossen, wenn das Pendel nach \\(k\\) Umdrehungen von \\(\\Delta\\) wieder dort ist, wo es begann: senkrecht nach unten hängend, \\(\\theta_2\\) eine ganze Zahl von Umdrehungen, mit denselben Impulsen. Die Energie ist erhalten, also stimmt, sobald \\(p_1\\) übereinstimmt, auch \\(p_2\\) überein. Damit bleiben zwei Bedingungen für die zwei Unbekannten des Stoßes:"
+ },
+ "de25622f48b5": {
+  "src": "where \\(t_k\\) is the moment of the \\(k\\)-th alignment. We solve (4) by Newton's method, starting from the gravity-free rotating orbit at a kick strength of 18 or 30 kg·m²/s, and integrate with an eighth-order Runge–Kutta method (DOP853) at a relative tolerance of \\(10^{-11}\\). Every orbit in the garden closes to better than \\(10^{-9}\\).",
+  "tr": "wobei \\(t_k\\) der Moment der \\(k\\)-ten Ausrichtung ist. Wir lösen (4) mit dem Newton-Verfahren, ausgehend von der schwerkraftfreien rotierenden Bahn bei einer Stoßstärke von 18 oder 30 kg·m²/s, und integrieren mit einem Runge-Kutta-Verfahren achter Ordnung (DOP853) bei einer relativen Toleranz von \\(10^{-11}\\). Jede Bahn im Garten schließt sich besser als auf \\(10^{-9}\\)."
+ },
+ "dfa73ac0d42b": {
+  "src": "Time scale",
+  "tr": "Zeitmaßstab"
+ },
+ "e6bd97354f5b": {
+  "src": "Numa Koudsie · study notes, 8 November 2026; the full lecture note on Fig. 13 will build on them",
+  "tr": "Numa Koudsie · Studiennotizen, 8. November 2026; das vollständige Skript zu Abb. 13 wird auf ihnen aufbauen"
+ },
+ "eb0cf40a4738": {
+  "src": "Click to choose the kick (p1, p2)",
+  "tr": "Klicken Sie, um den Stoß (p1, p2) zu wählen"
+ },
+ "ec3c4109a8cc": {
+  "src": "δ / 2π, mod 1",
+  "tr": "δ / 2π, mod 1"
+ },
+ "f2a11aec44bd": {
+  "src": "energy <i>E</i>",
+  "tr": "Energie <i>E</i>"
+ },
+ "f4541bb2ea0f": {
+  "src": "Every pendulum on this page starts hanging straight down, \\(\\theta_1 = \\theta_2 = 0\\). The arms are lined up, so the start is itself a lobe tip: every rotating orbit here has a lobe pointing straight down. The arms fold through only for some kicks. For the others \\(\\Delta\\) rocks back and forth without reaching \\(\\pi\\), the tip never passes the pivot, and the pendulum draws rings instead of lobes.",
+  "tr": "Jedes Pendel auf dieser Seite startet senkrecht nach unten hängend, \\(\\theta_1 = \\theta_2 = 0\\). Die Arme stehen in einer Linie, also ist der Start selbst eine Schleifenspitze: Jede rotierende Bahn hier hat eine Schleife, die senkrecht nach unten zeigt. Die Arme klappen nur bei manchen Stößen durch. Bei den anderen schaukelt \\(\\Delta\\) hin und her, ohne \\(\\pi\\) zu erreichen, die Spitze kommt nie am Drehpunkt vorbei, und das Pendel zeichnet Ringe statt Schleifen."
+ },
+ "f5cbdf6bfb51": {
+  "src": "Contents",
+  "tr": "Inhalt"
+ },
+ "f72f0eda6052": {
+  "src": "Simulations",
+  "tr": "Simulationen"
+ },
+ "f8ae0af6b842": {
+  "src": "Key result · without gravity",
+  "tr": "Hauptergebnis · ohne Schwerkraft"
+ },
+ "fd0b39d8a2b9": {
+  "src": "Without gravity the pendulum is a free, jointed stick spinning about the pivot. Nothing outside twists it, so its total angular momentum \\(p_1 + p_2\\) stays constant. It also has no length scale in time: if a motion \\(\\theta(t)\\) is possible with the kick \\(\\mathbf p\\), then \\(\\theta(\\lambda t)\\) is possible with the kick \\(\\lambda\\mathbf p\\), because every term of the kinetic energy scales with \\(\\lambda^2\\). Kick twice as hard and the same curve is drawn twice as fast. So \\(\\delta\\) depends only on the direction of the kick, the angle \\(\\alpha\\) in \\(\\mathbf p = |\\mathbf p|(\\cos\\alpha, \\sin\\alpha)\\).",
+  "tr": "Ohne Schwerkraft ist das Pendel ein freier, gegliederter Stock, der sich um den Drehpunkt dreht. Nichts von außen verdreht ihn, also bleibt sein Gesamtdrehimpuls \\(p_1 + p_2\\) konstant. Er hat auch keinen Maßstab in der Zeit: Ist eine Bewegung \\(\\theta(t)\\) mit dem Stoß \\(\\mathbf p\\) möglich, dann ist \\(\\theta(\\lambda t)\\) mit dem Stoß \\(\\lambda\\mathbf p\\) möglich, weil jeder Term der kinetischen Energie mit \\(\\lambda^2\\) skaliert. Stoßen Sie doppelt so kräftig, und dieselbe Kurve wird doppelt so schnell gezeichnet. Also hängt \\(\\delta\\) nur von der Richtung des Stoßes ab, dem Winkel \\(\\alpha\\) in \\(\\mathbf p = |\\mathbf p|(\\cos\\alpha, \\sin\\alpha)\\)."
+ }
+}

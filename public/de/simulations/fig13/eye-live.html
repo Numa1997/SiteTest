@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Das Auge, live beobachtet</title>
+<!-- Fig. 13, the endless eye watch played as a stream (thread "Watch the eye live beyond 2000 s", 8 December 2026).
+     The engine (tools/fig13/eye_live/engine.py, in a Claude cloud container) writes a read-only checkpoint every 100 s of pendulum time;
+     live.py turns each pair of checkpoints into a chunk of the stream: the starting points that parted in that stretch, with their exact
+     parting step and class (data/fig13/fractal-time/eye-live/v1/stream/c<seq>.bin and .json in R2, each key written once). This page
+     finds the newest chunk with HEAD requests (c000001, c000002, c000004, ... until one is missing, then halving), loads every chunk,
+     and replays the picture: each pixel turns from black to its colour on the frozen Fig. 13 scale v2 at its parting time (every parting,
+     whatever its class; the class field stays in the data). The watch ended at 3900 s (9 December 2026), so the page is a player of a
+     finished recording: Play / Pause, speed real time, 10x or 100x faster (pendulum seconds per second), Restart from 0 s.
+     Redesigned 9 December 2026 after Numa's review (phone first): Fig. 13 page colours (wine black, rose accent; no yellow or blue in the
+     interface, scale colours only in the eye and its colour bar); the eye drawn into a canvas of the screen's own device pixels with
+     nearest-neighbour sampling, so it is sharp at any size; a clock in pendulum seconds; one sentence for the colours.
+     Nothing is computed here but the drawing; every colour comes from the stored parting step through the scale's own function and
+     1024-colour table.
+     Since 9 December 2026 (organiser thread) it is also the station #eye-live of section 54 of the Fig. 13 note: ?embed=1 hides the
+     title and tells the parent page its height, as fig13/shapes.html does. -->
+
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(../../../fonts/instrument-serif/instrument-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; src: url(../../../fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; src: url(../../../fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+/* the Fig. 13 pages' own colours (bell.html, catch.html): wine black, warm ink, rose accent */
+:root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --line:#3a2a2e; --accent:#e2a2aa; }
+html, body { margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; overflow-x:hidden; -webkit-tap-highlight-color:transparent; }
+main { max-width:1200px; margin:0 auto; padding:18px 20px 30px; }
+h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:42px; margin:0; line-height:1.05; }
+.sub { color:var(--ink2); font-size:17px; margin:8px 0 14px; max-width:760px; line-height:1.45; }
+/* desktop: the eye as tall as the window allows, its colour bar beside it, clock and buttons in a column to the right */
+#stage { display:grid; grid-template-columns: auto 84px minmax(240px, 1fr); gap:12px 14px; align-items:start; }
+#eyebox { position:relative; width:min(calc(100vh - 150px), 720px); min-width:320px; aspect-ratio:1; }
+#side { min-width:0; }
+#eye { position:absolute; inset:0; width:100%; height:100%; display:block; }
+/* the colour bar stands beside the eye, as tall as the eye, earliest partings at the top; ticks are real times at their places */
+#legend { position:relative; align-self:stretch; }
+#bar { position:absolute; left:0; top:0; width:14px; height:100%; display:block; }
+#legend span { position:absolute; left:14px; transform:translateY(-50%); font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink2); white-space:nowrap; padding-left:9px; }
+#legend span::before { content:''; position:absolute; left:0; top:50%; width:5px; height:1px; background:var(--ink2); }
+#legend b { position:absolute; left:-7px; width:0; height:0; border-top:5px solid transparent; border-bottom:5px solid transparent; border-left:6px solid var(--ink); transform:translateY(-50%); }
+#clock { font-family:'IBM Plex Mono',monospace; font-size:30px; font-variant-numeric:tabular-nums; margin:0; }
+#clock small { font-size:14px; color:var(--muted); }
+.key { font-size:15px; color:var(--ink2); line-height:1.45; margin:4px 0 0; max-width:760px; }
+.key i { display:inline-block; width:12px; height:12px; background:#000; outline:1px solid rgba(245,241,234,.4); vertical-align:-1px; margin:0 3px; }
+#count { font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--muted); margin-top:4px; height:1.5em; }
+.controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+.seg { display:flex; flex-wrap:wrap; align-items:center; gap:0; margin-top:6px; }
+.seg span { font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--muted); flex-basis:100%; margin:0 0 6px; }
+.seg button + button { border-left:none; }
+button { font-family:'IBM Plex Mono',monospace; font-size:14px; background:transparent; color:var(--ink); border:1px solid var(--line); padding:9px 13px; cursor:pointer; white-space:nowrap; min-height:42px; }
+button.on { background:rgba(226,162,170,.14); border-color:var(--accent); }
+button:active { opacity:.72; }
+#play { min-width:92px; }
+details { color:var(--muted); font-size:14.5px; margin-top:18px; line-height:1.55; max-width:760px; }
+summary { cursor:pointer; color:var(--ink2); }
+/* ?embed=1: inside the Fig. 13 page (station #eye-live); no title, the eye sized by the frame's width, not its height */
+html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6px; }
+html.embed #eyebox { width:min(58vw, 640px); }
+@media (max-width: 760px) {
+  html.embed #eyebox { width:100%; }
+  main { padding:12px 12px 24px; } h1 { font-size:32px; } .sub { font-size:15px; margin-bottom:10px; }
+  /* the eye spans the whole screen width; the colour bar lies under it */
+  #stage { grid-template-columns: 1fr; gap:0; margin:0 -12px; }
+  #eyebox { width:100%; min-width:0; }
+  #side { padding:0 12px; margin-top:6px; }
+  #legend { height:44px; margin:6px 12px 0; }
+  #bar { width:100%; height:12px; }
+  #legend span { left:auto; top:14px; transform:translateX(-50%); padding:7px 0 0; font-size:11px; }
+  #legend span::before { left:50%; top:0; width:1px; height:5px; }
+  #legend b { top:-7px; left:auto; border-left:5px solid transparent; border-right:5px solid transparent; border-top:6px solid var(--ink); border-bottom:none; transform:translateX(-50%); }
+  #clock { font-size:26px; margin-top:6px; }
+  .key { font-size:14.5px; }
+  .seg { flex-basis:100%; flex-wrap:nowrap; } .seg button { padding:9px 10px; font-size:13px; } .seg span { flex-basis:auto; margin:0 6px 0 0; }
+}
+</style>
+
+    <script src="../../../scripts/i18n/strings-de.js"></script>
+    <meta name="translated-from" content="English public/simulations/fig13/eye-live.html, commit eaa1ed9+" />
+  </head>
+<body>
+<main>
+<h1>Das Auge, eine Stunde lang beobachtet</h1>
+<p class="sub">Jeder Punkt des Auges ist eine Art, das Doppelpendel in Schwingung zu versetzen. Ein Zwillingspendel startet fast genauso. Der Punkt bleibt schwarz, solange die beiden zusammen schwingen, und leuchtet in dem Moment auf, in dem sie sich trennen.</p>
+<div id="stage">
+  <div id="eyebox"><canvas id="eye" aria-label="das Auge: jeder Punkt ein Startpunkt, gefärbt danach, wann sich seine Zwillingspendel getrennt haben"></canvas></div>
+  <div id="legend" aria-label="Farbbalken: wann sich die Zwillinge getrennt haben"><canvas id="bar"></canvas></div>
+  <div id="side">
+<div id="clock">wird geladen …</div>
+<p class="key">Farbe = wann sich die Zwillingspendel dieses Startpunkts getrennt haben, Gelb zuerst, Dunkelrot zuletzt; Schwarz <i></i> = (noch) nicht getrennt.</p>
+<div id="count"></div>
+<div class="controls">
+  <button id="play">Pause</button>
+  <button id="restart">Neustart ab 0 s</button>
+  <div class="seg" role="group" aria-label="Geschwindigkeit"><span>Geschwindigkeit</span><button data-v="1">Echtzeit</button><button data-v="10" class="on">10× schneller</button><button data-v="100">100× schneller</button></div>
+</div>
+  </div>
+</div>
+<details>
+<summary>Wie dieses Bild entstanden ist</summary>
+<p>Ein Computer verfolgte <span id="npts">823 471</span> Startpunkte des Doppelpendels, jeden mit einem Zwilling, der 0.0001 rad daneben startete, über 3900 Sekunden Pendelzeit (etwa eine Stunde), in Schritten von 0.42 Tausendstelsekunden. In dem Moment, in dem ein Pendel und sein Zwilling 0.1 auseinander lagen, hatte sich dieser Startpunkt getrennt, und seine Zeit wurde gespeichert.</p>
+<p>Diese Seite spielt die gespeicherten Zeiten ab. Hier wird nichts berechnet: Jeder Punkt leuchtet zu seiner eigenen gespeicherten Zeit auf, in der Farbe, die diese Zeit auf der Farbskala von Abb. 13 hat. „Echtzeit“ spielt eine Sekunde Pendelzeit pro Sekunde; die ganze Stunde dauert dann eine Stunde. Bei 100× schneller dauert sie 39 Sekunden.</p>
+<p>Nach rechts das Drehen des Stoßes, nach oben sein Falten (das gerade gerichtete Auge von Abb. 13), bis 600 J.</p>
+</details>
+</main>
+<script>window._t = window._t || function (s, v) { var r = (window.I18N || {})[s]; if (typeof r !== 'string') r = s; return v ? r.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : r; };
+// the 1024 stream (stream1024/, same layout, N = 1024) is used as soon as it exists; until then the 512 stream
+const BASE = '/r2/data/fig13/fractal-time/eye-live/v1/', SCALE = '/r2/data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json';
+const $ = (id) => document.getElementById(id);
+if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');
+let K, LUT, N = 512, H = 0.0004166666666666667, tEnd = 0, total = 0;
+// the scale's own function, copied verbatim from fig13-scale-v2.json (functions.javascript)
+function fig13S(t, knots, sTail = 0.06, tEnd = 2000) {
+    if (!(t >= 0)) return null;
+    if (t > tEnd) return sTail / (1 + Math.log10(t / tEnd));
+    const x = Math.log(Math.max(t, knots[0][0]));
+    for (let i = 0; i < knots.length - 1; i++) { const [t0, s0] = knots[i], [t1, s1] = knots[i + 1];
+        if (x <= Math.log(t1)) { const u = (x - Math.log(t0)) / (Math.log(t1) - Math.log(t0)); return s0 + (s1 - s0) * u; } }
+    return knots[knots.length - 1][1];
+}
+function fig13RGB(t, knots, lut) { const s = fig13S(t, knots); return s === null ? [0, 0, 0] : lut[Math.min(lut.length - 1, Math.max(0, Math.round(s * (lut.length - 1))))]; }
+const pack = (c) => (0xff000000 | (c[2] << 16) | (c[1] << 8) | c[0]) >>> 0;
+let R2 = BASE + 'stream/', LAST = 39;   // LAST: the final part of the finished 1024 stream (step 9,360,000 = 3900 s)
+const key = (s) => R2 + 'c' + String(s).padStart(6, '0');
+// ---- the stored stream: every parting with its pixel and step, in time order
+let pix = new Uint32Array(0), stp = new Uint32Array(0), col = new Uint32Array(0), nEv = 0, meta = null;
+async function has(s) { try { return (await fetch(key(s) + '.json', { method: 'HEAD' })).ok; } catch (e) { return false; } }
+async function newestSeq() {
+  let lo = 0, step = 1, hi;
+  while (true) { const i = lo + step; if (await has(i)) { lo = i; step *= 2; } else { hi = i; break; } }
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (await has(m)) lo = m; else hi = m; }
+  return lo;
+}
+async function load(s) {
+  const [m, b] = await Promise.all([fetch(key(s) + '.json').then(r => r.json()), fetch(key(s) + '.bin').then(r => r.arrayBuffer())]);
+  if (b.byteLength !== 9 * m.events) throw new Error('part ' + s + ': ' + b.byteLength + ' bytes, expected ' + 9 * m.events);
+  return [m, b];
+}
+function append(buf, m) {
+  const e = m.events, u = new Uint32Array(buf, 0, 2 * e);
+  const grow = (a) => { const b = new Uint32Array(nEv + e); b.set(a.subarray(0, nEv)); return b; };
+  pix = grow(pix); stp = grow(stp); col = grow(col);
+  for (let i = 0; i < e; i++) { pix[nEv + i] = u[i]; stp[nEv + i] = u[e + i]; col[nEv + i] = pack(fig13RGB(u[e + i] * m.h_s, K, LUT)); }
+  nEv += e; meta = m; H = m.h_s; N = m.N || N; total = m.starting_points; tEnd = m.t1_s;
+}
+// ---- the eye: an N x N picture, drawn into a canvas of the screen's own device pixels, nearest neighbour (sharp at any size)
+const src = document.createElement('canvas'), sctx = src.getContext('2d'), eye = $('eye'), ectx = eye.getContext('2d');
+let img, px, ptr = 0, dirty = true;
+function blank() {
+  src.width = src.height = N; img = sctx.createImageData(N, N); px = new Uint32Array(img.data.buffer);
+  const R = Math.sqrt(meta.Kmax_J);
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = -R + (j + .5) / N * 2 * R, y = -(-R + (i + .5) / N * 2 * R);
+    px[i * N + j] = x * x + y * y <= meta.Kmax_J ? 0xff000000 : 0;
+  }
+  ptr = 0; dirty = true;
+}
+function advanceTo(t) {
+  const k = t / H;
+  if (ptr > 0 && stp[ptr - 1] > k) blank();
+  while (ptr < nEv && stp[ptr] <= k) { px[pix[ptr]] = col[ptr]; ptr++; dirty = true; }
+}
+function drawEye() {
+  const d = window.devicePixelRatio || 1, W = Math.round(eye.clientWidth * d);
+  if (eye.width !== W) { eye.width = eye.height = W; dirty = true; }
+  if (!dirty) return;
+  sctx.putImageData(img, 0, 0); ectx.imageSmoothingEnabled = false; ectx.clearRect(0, 0, W, W); ectx.drawImage(src, 0, 0, W, W); dirty = false;
+}
+// ---- the colour bar: 0.3 s to the end of the watch, even in ln t; vertical beside the eye, horizontal under it on a phone
+const bar = $('bar'), bctx = bar.getContext('2d'), T0 = 0.3, legend = $('legend');
+const frac = (t) => Math.log(Math.max(t, T0) / T0) / Math.log(tEnd / T0);
+const flat = () => matchMedia('(max-width: 760px)').matches;
+function drawBar() {
+  const d = window.devicePixelRatio || 1, w = Math.max(1, Math.round(bar.clientWidth * d)), h = Math.max(1, Math.round(bar.clientHeight * d)), f = flat();
+  bar.width = w; bar.height = h; const n = f ? w : h;
+  for (let i = 0; i < n; i++) { const c = fig13RGB(T0 * Math.pow(tEnd / T0, i / (n - 1)), K, LUT); bctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; f ? bctx.fillRect(i, 0, 1, h) : bctx.fillRect(0, i, w, 1); }
+  legend.querySelectorAll('span').forEach(e => e.remove());
+  for (const t of [T0, 1, 10, 100, 1000, tEnd].filter((t, i, a) => t === tEnd || frac(tEnd) - frac(t) > 0.1)) {   // no tick crowds the end label
+    const e = document.createElement('span'), p = frac(t) * 100; e.textContent = (t === T0 ? '0.3' : Math.round(t)) + ' s';
+    if (f) { e.style.left = p + '%'; if (t === tEnd) e.style.transform = 'translateX(-85%)'; if (t === T0) e.style.transform = 'translateX(-15%)'; }
+    else { e.style.top = p + '%'; }
+    legend.appendChild(e);
+  }
+}
+function placeMarker() {
+  let b = legend.querySelector('b'); if (!b) { b = document.createElement('b'); legend.appendChild(b); }
+  const p = frac(tp) * 100; b.style.display = tp >= T0 ? '' : 'none';
+  if (flat()) { b.style.left = p + '%'; b.style.top = ''; } else { b.style.top = p + '%'; b.style.left = ''; }
+}
+// ---- playback: pendulum seconds per second = speed; text rewritten at most four times a second
+let tp = 0, playing = true, speed = 10, last = performance.now(), lastText = 0;
+const fmt = (x) => Math.round(x).toLocaleString('en-GB');
+function frame(now) {
+  const dt = Math.min(0.25, (now - last) / 1000); last = now;
+  if (playing) { tp += dt * speed; if (tp >= tEnd) { tp = tEnd; setPlaying(false); } }
+  advanceTo(tp); drawEye();
+  if (now - lastText > 250) { lastText = now;
+    $('clock').innerHTML = 't = ' + (tp < 100 ? tp.toFixed(1) : fmt(tp)) + ' s <small>of ' + fmt(tEnd) + ' s</small>';
+    $('count').textContent = _t('parted {a} of {b} starting points', { a: fmt(ptr), b: fmt(total) });
+    placeMarker(); }
+  requestAnimationFrame(frame);
+}
+function setPlaying(p) { playing = p; $('play').textContent = p ? 'Pause' : 'Play'; }
+$('play').onclick = () => { if (!playing && tp >= tEnd) tp = 0; setPlaying(!playing); };
+$('restart').onclick = () => { tp = 0; setPlaying(true); };
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  speed = +b.dataset.v; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!meta) return; drawBar(); dirty = true; }, 120); });   // nothing to redraw before the recording has loaded
+if (document.documentElement.classList.contains('embed') && parent !== window) {      // the Fig. 13 page sizes its frame to this page
+  const tell = () => parent.postMessage({ fig13: 'height', h: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom + scrollY) + 8 }, location.origin);
+  new ResizeObserver(tell).observe(document.querySelector('main')); tell();
+}
+(async () => {
+  const J = await fetch(SCALE).then(r => r.json()); K = J.knots; LUT = J.lut_1024;
+  // the watch is finished (3900 s, 9 December 2026): the 1024 stream holds parts c000001 to c000039, so they are loaded directly, with no
+  // HEAD probing (which cost a dozen 404 answers on every visit); newestSeq() stays for a recording that is still growing (?live=1)
+  let top = LAST;
+  if (new URLSearchParams(location.search).get('live') === '1') {
+    try { if ((await fetch(BASE + 'stream1024/c000001.json', { method: 'HEAD' })).ok) R2 = BASE + 'stream1024/'; } catch (e) {}
+    top = await newestSeq(); if (!top) { $('clock').textContent = _t('no recording stored yet'); return; }
+  } else R2 = BASE + 'stream1024/';
+  for (let s = 1; s <= top; s += 8) {
+    const got = await Promise.all(Array.from({ length: Math.min(8, top - s + 1) }, (_, i) => load(s + i)));
+    for (const [m, b] of got) append(b, m);
+  }
+  $('npts').textContent = fmt(total);
+  blank(); drawBar(); requestAnimationFrame(frame);
+})().catch((e) => { $('clock').textContent = _t('could not load the recording: {e}', { e: e.message }); });
+</script>
+</body>
+</html>

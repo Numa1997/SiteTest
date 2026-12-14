@@ -105,7 +105,7 @@ html.embed #eyebox { width:min(58vw, 640px); }
 <p>Across, the spin of the strike; up, its fold (the straightened eye of Fig. 13), out to 600 J.</p>
 </details>
 </main>
-<script>
+<script>window._t = window._t || function (s, v) { var r = (window.I18N || {})[s]; if (typeof r !== 'string') r = s; return v ? r.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : r; };
 // the 1024 stream (stream1024/, same layout, N = 1024) is used as soon as it exists; until then the 512 stream
 const BASE = '/r2/data/fig13/fractal-time/eye-live/v1/', SCALE = '/r2/data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json';
 const $ = (id) => document.getElementById(id);
@@ -198,7 +198,7 @@ function frame(now) {
   advanceTo(tp); drawEye();
   if (now - lastText > 250) { lastText = now;
     $('clock').innerHTML = 't = ' + (tp < 100 ? tp.toFixed(1) : fmt(tp)) + ' s <small>of ' + fmt(tEnd) + ' s</small>';
-    $('count').textContent = 'parted ' + fmt(ptr) + ' of ' + fmt(total) + ' starting points';
+    $('count').textContent = _t('parted {a} of {b} starting points', { a: fmt(ptr), b: fmt(total) });
     placeMarker(); }
   requestAnimationFrame(frame);
 }
@@ -219,7 +219,7 @@ if (document.documentElement.classList.contains('embed') && parent !== window) {
   let top = LAST;
   if (new URLSearchParams(location.search).get('live') === '1') {
     try { if ((await fetch(BASE + 'stream1024/c000001.json', { method: 'HEAD' })).ok) R2 = BASE + 'stream1024/'; } catch (e) {}
-    top = await newestSeq(); if (!top) { $('clock').textContent = 'no recording stored yet'; return; }
+    top = await newestSeq(); if (!top) { $('clock').textContent = _t('no recording stored yet'); return; }
   } else R2 = BASE + 'stream1024/';
   for (let s = 1; s <= top; s += 8) {
     const got = await Promise.all(Array.from({ length: Math.min(8, top - s + 1) }, (_, i) => load(s + i)));
@@ -227,7 +227,7 @@ if (document.documentElement.classList.contains('embed') && parent !== window) {
   }
   $('npts').textContent = fmt(total);
   blank(); drawBar(); requestAnimationFrame(frame);
-})().catch((e) => { $('clock').textContent = 'could not load the recording: ' + e.message; });
+})().catch((e) => { $('clock').textContent = _t('could not load the recording: {e}', { e: e.message }); });
 </script>
 </body>
 </html>

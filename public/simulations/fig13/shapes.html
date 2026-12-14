@@ -143,7 +143,7 @@ html.embed h1, html.embed .sub { display:none; } html.embed main { padding-top:6
     is drawn on its spin and fold axes, on which its energy is X² + Y²; the window grows with the shape so that it always reaches four
     times the energy needed to turn both rods over the top.</p></details>
 </main>
-<script>
+<script>window._t = window._t || function (s, v) { var r = (window.I18N || {})[s]; if (typeof r !== 'string') r = s; return v ? r.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : r; };
 'use strict';
 const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id), R2 = '/r2/data/fig13/fractal-time/runs/';
 // where each set of stored maps lives (R2, one copy each; indexes notes/fig13/runs/r2/sweeps-*.json); ?data= overrides for a local test
@@ -373,8 +373,8 @@ function pendulum(mu, lam) {                                     // upper rod 1 
     c.lineCap = 'round'; c.strokeStyle = '#f5f1ea'; c.lineWidth = 9; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0, y1); c.stroke();
     c.strokeStyle = '#ffb07a'; c.lineWidth = Math.max(3, Math.min(26, 9 * Math.sqrt(mu))); c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, y2); c.stroke();
     c.fillStyle = '#b9a59b'; c.beginPath(); c.arc(x0, y0, 6, 0, 7); c.fill(); c.fillStyle = '#1b1718'; c.strokeStyle = '#f5f1ea'; c.lineWidth = 2.5; c.beginPath(); c.arc(x0, y1, 6, 0, 7); c.fill(); c.stroke();
-    c.font = '24px "IBM Plex Mono", monospace'; c.fillStyle = '#d9cdc4'; c.fillText('upper', x0 + 30, y0 + s / 2 - 2); c.fillText('1 m, 1 kg', x0 + 30, y0 + s / 2 + 24);
-    const ly = Math.min(H - 34, y1 + 34 + Math.max(0, s * lam / 2 - 34)); c.fillStyle = '#ffb07a'; c.fillText('lower', x0 + 34, ly - 2); c.fillText(`${fmt(lam)} m`, x0 + 34, ly + 24); c.fillText(`${fmt(mu)} kg`, x0 + 34, ly + 50);
+    c.font = '24px "IBM Plex Mono", monospace'; c.fillStyle = '#d9cdc4'; c.fillText(_t('upper'), x0 + 30, y0 + s / 2 - 2); c.fillText('1 m, 1 kg', x0 + 30, y0 + s / 2 + 24);
+    const ly = Math.min(H - 34, y1 + 34 + Math.max(0, s * lam / 2 - 34)); c.fillStyle = '#ffb07a'; c.fillText(_t('lower'), x0 + 34, ly - 2); c.fillText(`${fmt(lam)} m`, x0 + 34, ly + 24); c.fillText(`${fmt(mu)} kg`, x0 + 34, ly + 50);
 }
 const fmt = x => x >= 1 ? x.toFixed(2) : x.toFixed(3);
 const where = s => s.c === 'grid17' ? `grid (${s.f.ij[0] + 1}, ${s.f.ij[1] + 1}) of 17 × 17` : `line “${NAMES[s.c]}”, ${s.i + 1} of 48`;
@@ -429,8 +429,8 @@ fetch(SCALE_URL).then(r => r.json()).then(J => {
     const ok = await Promise.all(SETS.map(loadSet));
     SETS.forEach((c, j) => { const b = document.querySelector(`[data-c="${c}"]`); if (!ok[j] && b) { b.disabled = true; b.title = 'not available'; } });
     const ng = SH.filter(s => s.c === 'grid17').length;
-    $('dots').textContent = `dots: ${SH.length} computed shapes · filled: the maps in the picture`;
-    if (!SH.length) { $('read').textContent = 'no stored maps found'; window.__ready = true; return; }
+    $('dots').textContent = _t('dots: {n} computed shapes · filled: the maps in the picture', { n: SH.length });
+    if (!SH.length) { $('read').textContent = _t('no stored maps found'); window.__ready = true; return; }
     const mu0 = Number(Q.get('mu')) || 1, lam0 = Number(Q.get('lam')) || 1;
     U = Math.log2(mu0); V = Math.log2(lam0); showBars(); want(); pump(); settle(); showLoad();
     const wait = () => new Promise(r => { const t = () => (resting && drawn) ? r() : (settle(), setTimeout(t, 30)); t(); });

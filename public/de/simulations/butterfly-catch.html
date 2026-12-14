@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <script>/* since 13 December 2026 this page lives inside the Fig. 13 story: a visit to its own address goes to its station there, which opens; the story itself loads it with ?embed=1 */ if (new URLSearchParams(location.search).get('embed') !== '1' && window.top === window) location.replace('momentum-spirographs.html#catch');</script>
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Den Schmetterling einfangen · Numa Koudsie</title>
+    <meta name="description" content="Ein Motor am oberen Gelenk holt ein Doppelpendel aus dem Chaos, setzt es auf die Schmetterlingsbahn und lässt los: live berechnet, mit der vollständigen Theorie und Methode.">
+    <meta name="theme-color" content="#f5f1ea">
+    <link rel="stylesheet" href="../../styles/motion.css">
+    <link rel="stylesheet" href="../../styles/sim.css">
+    <link rel="stylesheet" href="../../styles/fold.css"><link rel="stylesheet" href="../../styles/i18n.css"><script src="../../scripts/flip.js"></script><link rel="alternate" hreflang="en" href="https://phyeinusul.com/simulations/butterfly-catch.html" /><link rel="alternate" hreflang="de" href="https://phyeinusul.com/de/simulations/butterfly-catch.html" /><link rel="alternate" hreflang="ar" href="https://phyeinusul.com/ar/simulations/butterfly-catch.html" /><link rel="alternate" hreflang="x-default" href="https://phyeinusul.com/simulations/butterfly-catch.html" />
+
+    <script src="../../scripts/i18n/strings-de.js"></script>
+    <meta name="translated-from" content="English public/simulations/butterfly-catch.html, commit 6b0af11+" />
+  </head>
+<body>
+    <header class="sim-top">
+        <span style="display:inline-flex;align-items:center;gap:14px"><a href="../index.html" aria-label="Phyein Usul, Startseite" style="display:inline-block;line-height:0"><img src="../../images/phyein-usul-mark.svg" alt="Phyein Usul" width="87" height="48"></a><a href="../simulations.html">← Alle Simulationen</a></span>
+        <nav class="sim-nav" aria-label="Simulationen">
+            <span>Abb.</span>
+            <a href="Circular Wave Interference Visualization.html">1</a>
+            <a href="Double Pendulum.html">2</a>
+            <a href="Interactive Double-Slit Experiment Visualization.html">3</a>
+            <a href="Transverse and longitudinal waves.html">4</a>
+            <a href="water-wave.html">5</a>
+            <a href="wave-interference.html">6</a>
+            <a href="phasor-sums.html">7</a>
+            <a href="draw-decompose.html">8</a>
+            <a href="driven-oscillator.html">9</a>
+            <a href="wind-turbine.html">10</a>
+            <a href="pendulum-control.html">11</a> <a href="../../simulations/guinness-kaggle.html">12</a> <a href="momentum-spirographs.html">13</a> <a href="../../simulations/schrodinger-sphere.html">14</a> <a href="../../simulations/resonant-tunnelling.html">15</a> <a href="../../simulations/guinness-cart-control.html">16</a> <a href="../../simulations/living-scenes.html">17</a>
+        </nav><span class="lang-switch" role="group" aria-label="Sprache" translate="no"><a href="../../simulations/butterfly-catch.html" hreflang="en" lang="en">English</a> · <a href="../../de/simulations/butterfly-catch.html" hreflang="de" lang="de" aria-current="page">Deutsch</a> · <a href="../../ar/simulations/butterfly-catch.html" hreflang="ar" lang="ar" dir="rtl">العربية</a></span>
+    </header>
+    <noscript><p style="padding:16px">Diese Studie braucht JavaScript.</p></noscript>
+    <main class="sim">
+        <div class="sim__head">
+            <p class="sim__num">Abb. 13 · Studie · Regelung einer periodischen Bahn</p>
+            <h1>Den Schmetterling einfangen<span class="dot">.</span></h1>
+            <p class="sim__lede">Ein Motor am oberen Gelenk eines Doppelpendels holt es aus dem Chaos, setzt es auf den Schmetterling, hält es dort und lässt es los. Starten Sie ihn mit einem beliebigen Stoß oder aus einem beliebigen chaotischen Zustand: Das Pendel und der Regler des Motors werden live in Ihrem Browser berechnet, während Sie zusehen. Unter dem Film stehen Theorie und Methode, von den Gleichungen bis zum Programm.</p>
+        </div>
+
+        <figure class="stage" style="margin:0 auto;max-width:460px">
+            <iframe src="fig13/live-catch.html" title="Den Schmetterling einfangen, live berechnet: Ziehen Sie das Pendel ins Chaos und bitten Sie dann den Motor um den Schmetterling" style="display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:10px;background:#140d10"></iframe>
+            <figcaption class="eqnote" style="margin-top:8px">Live: <b>Zufälliges Chaos</b> startet das Pendel mit zufälligen Winkeln und Impulsen; <b>Stoß wählen</b> öffnet die Chaoskarte des Impulsraums, und ein Tippen stößt beide still hängenden Stäbe mit diesem (p₁, p₂) an. <a href="fig13/live-catch.html">Vollbild</a> · <a href="fig13/film.html">der ganze Geschenkfilm</a> · <a href="butterfly-dashboard.html">das Schmetterlings-Dashboard</a></figcaption>
+        </figure>
+
+        <article class="paper" id="paper" aria-labelledby="paper-title">
+            <header class="paper__head">
+                <p class="paper__kicker">Skript · Abb. 13 · Stabilisierung einer instabilen periodischen Bahn</p>
+                <h2 class="paper__title" id="paper-title">Den Schmetterling einfangen: Theorie und Methode</h2>
+                <p class="paper__by">Numa Koudsie · 9. November 2026 · Code: <code>tools/fig13/gift/pendulum.js</code> (im Browser), <code>tools/fig13/butterfly_control.py</code> und <code>butterfly_physics.py</code> (die Referenz)</p>
+                <div class="paper__abstract"><b>Zusammenfassung.</b> Der Schmetterling ist eine periodische Bahn des Doppelpendels: Aus der Ruhe angestoßen mit \(p = (3.557, 12.211)\ \mathrm{kg\,m^2/s}\), kehrt es nach \(T = 2.659\ \mathrm{s}\) zu seinem Anfangszustand zurück, der untere Stab dabei 24 Umdrehungen weiter. Die Bahn ist instabil, aber nur knapp: Ein Fehler wächst um den Faktor 1.0198 pro Runde. Wir zeigen, wie ein einziger Motor am oberen Gelenk, der als Drehmoment \(\tau\) auf den oberen Stab wirkt, das Pendel von überall her in diese Bahn bringen kann. Zwei exakte Identitäten tragen die Methode: Der Motor ändert die Energie mit der Rate \(\tau\,\dot\theta_1\) und den Gesamtdrehimpuls mit der Rate \(\tau\) abzüglich des Drehmoments der Schwerkraft. Mit ihnen pumpt der Motor die Energie auf die 390.8 J des Schmetterlings und bemisst die langsame Schwingung; dann wartet er mit abgeschaltetem Motor, bis die freie Bewegung nahe vorbeikommt; dann fängt eine Rückkopplung, die auf der Bahn selbst entworfen ist, ein periodischer linear-quadratischer Regler, die Bewegung ein und hält sie; dann lässt er los. Ein Fehlschlag lässt das Pendel zurück ins Chaos laufen, für einen neuen Versuch. Gemessen an 300 zufälligen Starts (drei Sätze zu 100): Alle wurden eingefangen und gehalten, die Hälfte davon innerhalb von 18 s nach dem Einschalten des Motors, der langsamste nach 229 s.</div>
+            </header>
+            <div class="paper__grid">
+                <nav class="paper__toc" aria-label="Inhalt">
+                    <p>Inhalt</p>
+                    <ol>
+                        <li><a href="#c-picture"><span>1</span>Das Bild</a></li>
+                        <li><a href="#c-model"><span>2</span>Die Maschine und ihre Gleichungen</a></li>
+                        <li><a href="#c-target"><span>3</span>Das Ziel: eine instabile periodische Bahn</a></li>
+                        <li><a href="#c-levers"><span>4</span>Die zwei Hebel des Motors</a></li>
+                        <li><a href="#c-pump"><span>5</span>Pumpen und Lenken</a></li>
+                        <li><a href="#c-wait"><span>6</span>Warten, und der Spiegelschmetterling</a></li>
+                        <li><a href="#c-catch"><span>7</span>Das Einfangen: eine auf der Bahn entworfene Rückkopplung</a></li>
+                        <li><a href="#c-release"><span>8</span>Halten, Loslassen und Verfehlen</a></li>
+                        <li><a href="#c-flowers"><span>9</span>Rotierende Bahnen: derselbe Motor, ein anderes Einrasten</a></li>
+                        <li><a href="#c-program"><span>10</span>Das Programm</a></li>
+                        <li><a href="#c-checks"><span>11</span>Proben und Messungen</a></li>
+                        <li><a href="#c-screen"><span>12</span>Von der Gleichung zum Bildschirm</a></li>
+                        <li><a href="#c-limits"><span>13</span>Grenzen und das nächste Modell</a></li>
+                        <li><a href="#c-src"><span>14</span>Weiterführende Literatur</a></li>
+                    </ol>
+                </nav>
+                <div class="paper__body">
+
+                    <section class="psec" id="c-picture">
+                        <h3><span class="psec__n">01</span>Das Bild</h3>
+                        <p class="psec__lead">Ein Kind auf einer Spielplatzschaukel, das höher hinaus will, kämpft nicht gegen die Schaukel. Es wartet bei jedem Schwung auf den richtigen Moment und drückt ein wenig, im Takt der Bewegung. Und ein Jongleur greift nicht irgendwo nach einer fallenden Keule: Er lässt sie in seine Hand kommen und schließt dann die Finger.</p>
+                        <p>Den Schmetterling einzufangen ist beides zugleich. Das Doppelpendel ist ein langsames Pendel (der obere Stab, der einmal pro Runde bis etwa ±135° ausschwingt und von jedem Wirbel des unteren Stabs weiter gerissen wird, bis ±157°), das einen schnellen Kreisel trägt (den unteren Stab, der pro Runde 24-mal herumwirbelt). Der Motor am oberen Gelenk kann nur auf den oberen Stab drücken. Er drückt im Takt der Bewegung, um dem Pendel die richtige Energie und die richtige Schwingungsweite zu geben, wie das Kind. Dann lässt er die Bewegung von selbst nahe herankommen, wie der Jongleur, und erst dann hält er sie mit kleinen, schnellen Korrekturen fest. Wenn die Korrekturen ihre Arbeit getan haben, lässt er los, und das Pendel zeichnet minutenlang von allein den Schmetterling weiter, weil die Bahn nur knapp instabil ist.</p>
+                        <p>Zwei Tatsachen machen das möglich, und beide sind exakt. Drehmoment mal Winkelgeschwindigkeit ist Leistung: Ein Drücken auf einen Stab, der sich in dieselbe Richtung dreht, führt Energie zu, eines gegen die Bewegung entzieht sie. Und ein Drehmoment am Gelenk ist außer der Schwerkraft das Einzige, was den Gesamtdrehimpuls des Pendels ändert. Alles Weitere folgt aus diesen beiden Tatsachen und daraus, den Schmetterling als geschlossene Schleife im vierdimensionalen Raum der Zustände des Pendels zu betrachten.</p>
+                    </section>
+
+                    <section class="psec" id="c-model">
+                        <h3><span class="psec__n">02</span>Die Maschine und ihre Gleichungen</h3>
+                        <p class="psec__lead">Zwei gleiche homogene Stäbe, ein reibungsfreies Gelenk oben und eines zwischen den Stäben, Schwerkraft und ein Motor am oberen Gelenk.</p>
+                        <p>Jeder Stab hat die Masse \(m = 1\ \mathrm{kg}\) und die Länge \(l = 1\ \mathrm{m}\); \(g = 9.8\ \mathrm{m/s^2}\). Die Winkel \(\theta_1, \theta_2\) werden von der Senkrechten nach unten gemessen. Ein homogener Stab hat um seinen Schwerpunkt das Trägheitsmoment \(I = ml^2/12\), und sein Schwerpunkt liegt im Abstand \(a = l/2\) von seinem oberen Ende. Die kinetische Energie ist die des oberen Stabs, der sich um das Gelenk dreht, plus die der Bewegung des Schwerpunkts des unteren Stabs und seiner Drehung um diesen Schwerpunkt; die potentielle Energie ist die der beiden Schwerpunkte:</p>
+                        \[ \mathcal L = \tfrac12 A\,\dot\theta_1^2 + \tfrac12 B\,\dot\theta_2^2 + C\cos(\theta_1-\theta_2)\,\dot\theta_1\dot\theta_2 + U_1\cos\theta_1 + U_2\cos\theta_2, \tag{1} \]
+                        \[ A = ma^2 + I + ml^2 = \tfrac43\ \mathrm{kg\,m^2},\quad B = ma^2 + I = \tfrac13\ \mathrm{kg\,m^2},\quad C = mla = \tfrac12\ \mathrm{kg\,m^2},\quad U_1 = g(ma+ml) = 14.7\ \mathrm{N\,m},\quad U_2 = gma = 4.9\ \mathrm{N\,m}. \tag{2} \]
+                        <p>Die kanonischen Impulse \(p_i = \partial\mathcal L/\partial\dot\theta_i\) sind \(p_1 = A\dot\theta_1 + C\cos(\theta_1-\theta_2)\dot\theta_2\) und \(p_2 = B\dot\theta_2 + C\cos(\theta_1-\theta_2)\dot\theta_1\). Löst man dieses lineare Gleichungspaar nach den Winkelgeschwindigkeiten auf und bildet \(H = \sum p_i\dot\theta_i - \mathcal L\), erhält man die Hamilton-Funktion</p>
+                        \[ H = \frac{B\,p_1^2 - 2C\cos(\theta_1-\theta_2)\,p_1p_2 + A\,p_2^2}{2\,\big(AB - C^2\cos^2(\theta_1-\theta_2)\big)} - U_1\cos\theta_1 - U_2\cos\theta_2 . \tag{3} \]
+                        <p>Der Motor übt ein Drehmoment \(\tau\) zwischen der festen Aufhängung und dem oberen Stab aus. Seine virtuelle Arbeit ist \(\tau\,\delta\theta_1\), also tritt er als verallgemeinerte Kraft nur bei \(\theta_1\) auf, und die Hamiltonschen Gleichungen werden zu</p>
+                        \[ \dot\theta_i = \frac{\partial H}{\partial p_i},\qquad \dot p_1 = -\frac{\partial H}{\partial\theta_1} + \tau,\qquad \dot p_2 = -\frac{\partial H}{\partial\theta_2}. \tag{4} \]
+                        <p>Eine Zahl legt das Regime fest: die Energie im Vergleich zu dem, was die Schwerkraft geben oder nehmen kann. Die potentielle Energie überstreicht \(\pm(U_1+U_2) = \pm 19.6\ \mathrm{J}\). Der Schmetterling trägt \(E^* = 390.78\ \mathrm{J}\), gezählt von der Mitte dieses Bereichs (410.38 J, gezählt vom ruhig hängenden Pendel): das Zwanzigfache der halben Spanne von 19.6 J, das Zehnfache der vollen Spanne von 39.2 J. Bei solchen Energien lenkt die Schwerkraft die Bewegung, beherrscht sie aber nicht; bei Energien in der Größenordnung von \(U_1+U_2\) ist das Doppelpendel fast überall chaotisch. Die Grenze des Motors ist \(|\tau| \le 60\ \mathrm{N\,m}\), etwa das Vierfache von \(U_1\).</p>
+                    </section>
+
+                    <section class="psec" id="c-target">
+                        <h3><span class="psec__n">03</span>Das Ziel: eine instabile periodische Bahn</h3>
+                        <p class="psec__lead">Der Schmetterling ist kein Ort, sondern eine Schleife: ein geschlossener Weg im Zustandsraum \(s = (\theta_1, \theta_2, p_1, p_2)\).</p>
+                        <p>Aus der Ruhe angestoßen mit \(p^* = (3.557313,\ 12.211005)\ \mathrm{kg\,m^2/s}\), also mit den Winkelgeschwindigkeiten \(\dot\theta_1 = -25.30\ \mathrm{rad/s}\), \(\dot\theta_2 = +74.59\ \mathrm{rad/s}\), kehrt das Pendel genau in seinen Anfangszustand zurück nach</p>
+                        \[ s(T) = s(0) + (0,\ 2\pi\cdot 24,\ 0,\ 0),\qquad T = 2.659405\ \mathrm{s}. \tag{5} \]
+                        <p>Gleichung (5) ist eine Randbedingung in der Zeit; der Stoß wurde mit dem Newton-Verfahren auf ihr gefunden (<code>tools/fig13/butterfly.py</code>), mit einem Schließfehler von etwa \(10^{-11}\). Nennen Sie die Bahn \(s^*(t)\).</p>
+                        <p><b>Stabilität.</b> Verfolgen Sie einen benachbarten Zustand \(s^*(0)+\delta s\) über eine Runde. In erster Ordnung gehorcht der Fehler der Variationsgleichung \(\dot{\delta s} = J(s^*(t))\,\delta s\), mit \(J = \partial f/\partial s\) der Jacobi-Matrix der rechten Seite von (4); über eine Runde integriert ergibt sie die Monodromiematrix \(\Phi(T)\), \(\delta s(T) = \Phi(T)\,\delta s(0)\). Ihre Eigenwerte, die Floquet-Multiplikatoren, berechnet aus der exakten Jacobi-Matrix (SymPy) und mit DOP853 bei der relativen Toleranz \(10^{-12}\), sind</p>
+                        \[ \mu = 1.01977,\quad 0.98062,\quad 1 \pm 0.0017i,\qquad \det\Phi(T) = 1 \pm 2\times10^{-12}. \tag{6} \]
+                        <p>Das Paar nahe 1 gehört zu jeder periodischen Bahn eines konservativen Systems: Eine Verschiebung entlang der Bahn bleibt eine Verschiebung, und eine Änderung der Energie ändert die Periode (exakt wäre es ein Jordan-Block bei 1; die 0.0017 sind höchstwahrscheinlich eine numerische Aufspaltung dieses Blocks, eine Folgerung: Eine Toleranz von \(10^{-12}\) würde ihn nur um etwa \(10^{-6}\) aufspalten, seine Größe ist also nicht erklärt, und das ist Offen bis zu einer Wiederholung mit zwei Toleranzen; siehe Kapitel 12 des Skripts zu Abb. 13, Datennotiz 12.6). Die Determinante 1 ist der Satz von Liouville: Der Fluss erhält das Phasenraumvolumen. Das andere Paar, \(\mu\) und \(1/\mu\), besagt, dass der Schmetterling ein Sattel ist, instabil, aber nur schwach: Eine Richtung wächst um 1.98 % pro Runde, eine schrumpft um denselben Faktor. Ein Fehler von \(10^{-6}\) braucht \(\ln(10^5)/\ln 1.0198 \approx 590\) Runden, 26 Minuten, um 0.1 zu erreichen. Gemessen an den vollen Gleichungen, an 40 Pendeln, die der Motor eingefangen und wieder losgelassen hatte (Abschnitt 11): Sie blieben im Median 403 s lang innerhalb von 0.1 um die Bahn (etwa 150 Runden), das kürzeste 41 s, das längste mehr als 800 s. Das ist kürzer, als die 2 % pro Runde vermuten lassen, weil die Schleife einen kleinen Fehler ungleichmäßig streckt: In den ersten paar Runden kann er auf das Zwanzigfache wachsen, bevor das langsame Wachstum übernimmt. Ein Lauf, der 1500 Runden (66 Minuten) lang verfolgt wurde, hielt seine Flügel zwischen 135.55° und 135.83°, nie über den Scheitel hinaus: Die exakte Zeichnung geht innerhalb von Minuten verloren, die Schmetterlingsform nicht.</p>
+                        <div class="pbox"><span class="pbox__t">Warum Einfangen überhaupt nötig ist</span><p>Einen Sattel erreicht die freie Bewegung von außen nie: Die Zustände, die in ihn hineinfließen, bilden eine dünne Fläche (seine stabile Mannigfaltigkeit), und eine chaotische oder reguläre Bewegung kommt ihr nur ab und zu nahe. Ohne Reibung kann nichts das freie Pendel dazu bringen, sich auf dem Schmetterling niederzulassen; mit Reibung würde es die 390.8 J verlieren. Etwas muss Energie zuführen, die Schwingung wählen und den letzten Fehler korrigieren: der Motor.</p></div>
+                    </section>
+
+                    <section class="psec" id="c-levers">
+                        <h3><span class="psec__n">04</span>Die zwei Hebel des Motors</h3>
+                        <p class="psec__lead">Ein Drehmoment, zwei exakte Wirkungen.</p>
+                        <p><b>Energie.</b> Entlang einer Lösung von (4) gilt</p>
+                        \[ \frac{dH}{dt} = \sum_i\Big(\frac{\partial H}{\partial\theta_i}\dot\theta_i + \frac{\partial H}{\partial p_i}\dot p_i\Big) = \sum_i\Big(\frac{\partial H}{\partial\theta_i}\frac{\partial H}{\partial p_i} - \frac{\partial H}{\partial p_i}\frac{\partial H}{\partial\theta_i}\Big) + \frac{\partial H}{\partial p_1}\,\tau = \tau\,\dot\theta_1 . \tag{7} \]
+                        <p>Die Klammern heben sich Glied für Glied auf; übrig bleibt die Leistung des Motors, Drehmoment mal Winkelgeschwindigkeit des Stabs, den er antreibt.</p>
+                        <p><b>Drehimpuls.</b> Sei \(P = p_1 + p_2\). Der kinetische Teil von (3) hängt von den Winkeln nur über \(\theta_1-\theta_2\) ab, also sind seine Ableitungen nach \(\theta_1\) und \(\theta_2\) gleich groß und entgegengesetzt und fallen aus \(\dot p_1 + \dot p_2\) heraus:</p>
+                        \[ \frac{dP}{dt} = \tau - U_1\sin\theta_1 - U_2\sin\theta_2 . \tag{8} \]
+                        <p>Das ist die Drehmomentbilanz um das Gelenk für das ganze Pendel: das Drehmoment des Motors und das der Schwerkraft, sonst nichts. Ohne Schwerkraft wäre \(P\) erhalten (Noether-Theorem für Drehungen um das Gelenk).</p>
+                        <p><b>Was \(P\) misst.</b> Auf dem Schmetterling dreht sich der untere Stab schnell, und die Summe \(P\) schwingt langsam mit dem oberen Stab, in jeder Runde zwischen 1.23 und 15.77 kg·m²/s. Gemittelt über einen Wirbel des unteren Stabs hebt sich der Term \(U_2\sin\theta_2\) nahezu auf, und (8) lautet \(\dot P \approx \tau - U_1\sin\theta_1\): \(P\) ist der Impuls des langsamen Pendels. Sein größter Wert über eine Schwingung, \(P_{\text{reach}} = \max|P|\), misst, wie weit die Schwingung ist; auf dem Schmetterling ist \(P^*_{\text{reach}} = 15.77\ \mathrm{kg\,m^2/s}\).</p>
+                    </section>
+
+                    <section class="psec" id="c-pump">
+                        <h3><span class="psec__n">05</span>Pumpen und Lenken</h3>
+                        <p class="psec__lead">Zuerst geben Sie dem Pendel die Energie und die Schwingung des Schmetterlings.</p>
+                        <p>Das Gesetz, dem der Motor in dieser Phase folgt, lautet</p>
+                        \[ \tau = \Big(k_E\,(E^*-E) + k_I\,\tfrac{1}{20}\!\int\!(E^*-E)\,dt\Big)\,\dot\theta_1 \;+\; \Big(k_A\,(P^*_{\text{reach}}-P_{\text{reach}}) + k_I\!\int\!(P^*_{\text{reach}}-P_{\text{reach}})\,dt\Big)\,P, \tag{9} \]
+                        <p>begrenzt auf \(|\tau| \le 60\ \mathrm{N\,m}\), mit \(k_E = 0.01\), \(k_A = 0.05\), \(k_I = 0.005\) (SI-Einheiten), \(P_{\text{reach}}\) genommen über die letzten 3 s.</p>
+                        <p><b>Der Energieterm</b> ist Energieformung, die Methode, mit der Åström und Furuta ein Pendel aufschwingen ließen. Allein ergibt er nach (7) \(\dot E = k_E(E^*-E)\dot\theta_1^2\). Mit \(V = \tfrac12(E-E^*)^2\) gilt</p>
+                        \[ \dot V = (E-E^*)\,\dot E = -k_E\,(E-E^*)^2\,\dot\theta_1^2 \le 0, \tag{10} \]
+                        <p>also wächst der Energiefehler nie und schrumpft, sobald sich der obere Stab bewegt: eine Ljapunow-Funktion. Das Drücken erfolgt im Takt der Eigenbewegung des Stabs, wie beim Kind auf der Schaukel.</p>
+                        <p><b>Der Schwingungsterm</b> drückt in Richtung von \(P\), wenn die Schwingung zu klein ist, und dagegen, wenn sie zu groß ist; nach (8) speist oder bremst er das langsame Pendel. Die Integrale sind ein Gedächtnis gegen einen bleibenden Fehler, wie bei der PID-Regelung von Abb. 9: Ein rein proportionales Drücken braucht einen Restfehler, um weiterzudrücken. Die beiden Terme wirken aufeinander (Energie, die der Schwingung gegeben wird, wird bei festem Gesamtwert der Drehung entzogen), daher hat (9) keinen einfachen Ljapunow-Beweis; es ist eingestellt und gemessen (Abschnitt 11).</p>
+                        <p>Wenn \(|E-E^*| < 5\ \mathrm{J}\) und \(|P_{\text{reach}} - P^*_{\text{reach}}| < 3\ \mathrm{kg\,m^2/s}\) gelten und der Motor seit mindestens 3 s läuft, bewegt sich das Pendel wie ein Schmetterling von nahezu der richtigen Größe; seine Phase, also wo es sich auf der Schleife im Vergleich zur Drehung befindet, ist noch falsch.</p>
+                    </section>
+
+                    <section class="psec" id="c-wait">
+                        <h3><span class="psec__n">06</span>Warten, und der Spiegelschmetterling</h3>
+                        <p class="psec__lead">Der Motor schaltet ab und beobachtet.</p>
+                        <p>Das ist die Idee von Ott, Grebogi und Yorke: Eine Bewegung, die in der Nähe einer instabilen Bahn umherwandert, kommt ihr von Zeit zu Zeit von selbst nahe; man wartet auf diesen Moment und benutzt dann nur kleine Korrekturen. Hier ist der Abstand von der Bahn</p>
+                        \[ d(s) = \min_{k,\ \sigma=\pm1}\ \Big(\sum_{i=1}^{4} Q_i\,\big[s_i - \sigma\,s^*_i(t_k)\big]^2\Big)^{1/2},\qquad Q = (1,\ 1,\ 0.05,\ 0.05), \tag{11} \]
+                        <p>wobei die Winkel modulo \(2\pi\) verglichen werden, über die 2400 gespeicherten Punkte \(s^*(t_k)\) der Runde: der Abstand zum nächstgelegenen Punkt der Schleife, unabhängig vom Zeitpunkt. Winkel zählen in Radiant und Impulse in kg·m²/s, mit dem Gewicht 0.05, weil ein Impulsfehler von 1 kg·m²/s etwa so viel ausmacht wie ein Winkelfehler von 0.2 rad.</p>
+                        <p><b>Der Spiegel.</b> Die Hamilton-Funktion (3) ist gerade: \(H(-\theta,-p) = H(\theta,p)\). Wenn also \(s(t)\) (4) mit dem Drehmoment \(\tau(t)\) löst, dann löst \(-s(t)\) sie mit \(-\tau(t)\). Der Spiegelschmetterling \(-s^*(t)\), dieselbe Zeichnung von links nach rechts gespiegelt, ist eine ebenso gute Bahn, gehalten von denselben Verstärkungen mit umgekehrtem Drehmoment. Das ist das \(\sigma = \pm1\) in (11). Fällt der Abstand unter 0.6, beginnt das Einfangen. Kommt in 12 s nichts näher als 0.6, ist es ein Fehlschlag (Abschnitt 8).</p>
+                    </section>
+
+                    <section class="psec" id="c-catch">
+                        <h3><span class="psec__n">07</span>Das Einfangen: eine auf der Bahn entworfene Rückkopplung<span class="star">★</span></h3>
+                        <p class="psec__lead">Nahe der Schleife ist die Bewegung nahezu linear, und ein linearer Regler lässt sich exakt für sie entwerfen.</p>
+                        <p><b>Linearisierung entlang der Bahn.</b> Teilen Sie die Runde in \(M = 2400\) Schritte von \(h = T/M = 1.108\ \mathrm{ms}\), die Regelperiode des Motors. Über den Schritt \(k\), mit konstant gehaltenem Drehmoment, gilt</p>
+                        \[ \delta s_{k+1} = \Phi_k\,\delta s_k + b_k\,\tau_k,\qquad \Phi_k = \frac{\partial s_{k+1}}{\partial s_k}\Big|_{s^*},\quad b_k = \frac{\partial s_{k+1}}{\partial\tau}\Big|_{s^*}. \tag{12} \]
+                        <p>Das Produkt \(\Phi_{M-1}\cdots\Phi_0\) ist die Monodromiematrix aus (6). Die 2400 Matrizen sind periodisch in \(k\): Das Problem ist ein lineares System mit periodischen Koeffizienten, das diskrete Gegenstück zur Floquet-Theorie.</p>
+                        <p><b>Ein Motor, vier Richtungen.</b> Die Steuerbarkeits-Gramsche Matrix über eine Runde,</p>
+                        \[ W = \sum_{k=0}^{M-1} \Phi_{M-1}\cdots\Phi_{k+1}\;b_k\,b_k^{\mathsf T}\;\big(\Phi_{M-1}\cdots\Phi_{k+1}\big)^{\mathsf T} h, \tag{13} \]
+                        <p>ist die Matrix, deren quadratische Form angibt, wie weit eine Einheit Drehmomentaufwand den Zustand am Ende der Runde in jede Richtung bewegt. Ihre Eigenwerte sind \(3.5\times10^{-8},\ 2.6\times10^{-7},\ 2.0\times10^{-5},\ 4.0\times10^{-5}\): alle positiv, also ist das Pendel allein über das obere Gelenk steuerbar, obwohl es unteraktuiert ist; der kleinste gehört zu einer Änderung der Energie (sein Eigenvektor liegt innerhalb von 8° um den Gradienten von \(H\)), dem am teuersten zu Ändernden.</p>
+                        <p><b>Der periodische linear-quadratische Regler.</b> Wählen Sie die Drehmomente so, dass sie</p>
+                        \[ \mathcal J = \sum_k \Big(\delta s_k^{\mathsf T}\,Q\,h\,\delta s_k + R\,\tau_k^2\Big),\qquad R = 10^{-3}\ \mathrm{(N\,m)^{-2}}, \tag{14} \]
+                        <p>minimieren, einen Ausgleich zwischen Fehler und Aufwand. Dynamische Programmierung rückwärts vom Ende her liefert die Riccati-Rekursion für eine Kostenmatrix \(\Pi_k\) und die Verstärkungen,</p>
+                        \[ \Pi_k = Qh + \Phi_k^{\mathsf T}\Pi_{k+1}\Phi_k - \frac{\Phi_k^{\mathsf T}\Pi_{k+1}b_k\;b_k^{\mathsf T}\Pi_{k+1}\Phi_k}{R + b_k^{\mathsf T}\Pi_{k+1}b_k},\qquad K_k = \frac{b_k^{\mathsf T}\Pi_{k+1}\Phi_k}{R + b_k^{\mathsf T}\Pi_{k+1}b_k},\qquad \tau_k = -K_k\,\delta s_k . \tag{15} \]
+                        <p>Läuft man immer wieder rückwärts um die Runde, stellt sich \(\Pi\) auf eine periodische Lösung ein (hier nach 5 Runden); ihre Verstärkungen \(K_k\) sind der Regler. Mit ihnen hat die Monodromie des geschlossenen Regelkreises \(\prod_k(\Phi_k - b_kK_k)\) alle vier Multiplikatoren vom Betrag 0.074 bis 0.081: Ein Fehler schrumpft in jeder Runde auf 8 % seiner selbst, wo die freie Bahn ihn um 2 % hätte wachsen lassen.</p>
+                        <p><b>Der Schleife folgen, nicht einer Uhr.</b> Die Referenz \(s^*(t_k)\), die in \(\delta s_k = s - \sigma s^*(t_k)\) benutzt wird, wird in jedem Schritt neu als nächstgelegener Punkt der Schleife (11) gewählt, gesucht in 30 Schritten um den letzten herum. Eine an die Uhr gebundene Referenz würde vom Motor verlangen, auch den Zeitpunkt zu korrigieren. Der Zeitpunkt lässt sich nur ändern, indem man die Energie ändert und wartet, während sich die Periode verschiebt, und (13) zeigt, dass die Energie die teuerste Richtung ist; als es versucht wurde, ging der Motor in die Sättigung und verlor das Pendel. Die neu indizierte Referenz lässt dem Pendel seinen eigenen Zeitablauf und korrigiert nur den Fehler quer zur Schleife.</p>
+                        <p><b>Aus welcher Entfernung es einfangen kann.</b> Gemessen (Abschnitt 11), aus 200 zufälligen Zuständen in jedem Abstand: Aus 0.1 hält das Einfangen 199-mal, aus 0.2 171-mal, aus 0.3 140-mal, aus 0.4 112-mal, aus 0.6 62-mal, aus 0.8 26-mal. Die Schwelle 0.6 ist ein Kompromiss. Ein Einfangen aus dieser Entfernung hält etwa jedes dritte Mal, und ein Abrutschen (Abstand über 1) ist ein Fehlschlag und ein neuer Versuch; aber ein näherer Vorbeiflug ist seltener, und auf ihn zu warten kostet mehr Zeit als die verlorenen Versuche (mit der Schwelle bei 0.2 wurden nur 29 von 40 Starts innerhalb von 400 s eingefangen).</p>
+                    </section>
+
+                    <section class="psec" id="c-release">
+                        <h3><span class="psec__n">08</span>Halten, Loslassen und Verfehlen</h3>
+                        <p class="psec__lead">Der Motor hält das Pendel mindestens vier Runden lang und so lange, bis es innerhalb von 0.005 an der Schleife liegt, und schaltet dann ab.</p>
+                        <p>Solange es gehalten wird, schrumpfen die Korrekturen unter 0.1 N·m; losgelassen ist das Pendel frei und zeichnet dank der langsamen Instabilität aus Abschnitt 3 den Schmetterling weiter. Gemessen an 300 losgelassenen Läufen: beim Loslassen nach dieser Regel innerhalb von 0.005 an der Schleife, und vier freie Runden später im Median 0.0017, neun von zehn unter 0.016, der schlechteste 0.058.</p>
+                        <p><b>Ein Fehlschlag</b> (Lenken nicht innerhalb von 12 s eingeschwungen, nichts nahe innerhalb von 12 s Warten, oder ein Einfangen, das über 1 hinaus abrutscht) lässt den Motor das Pendel mit dem auf 60 J gerichteten Energiegesetz (9) wieder auf 60 J entleeren (höchstens 6 s) und neu beginnen. Bei 60 J ist das Doppelpendel chaotisch, und das Chaos würfelt die nächste Annäherung durcheinander: Jeder Versuch ist eine neue Ziehung aus den vielen Möglichkeiten, die richtige Energie und Schwingung zu haben. Die Suche ist eine Folge unabhängiger Versuche, jeder mit einer fairen Chance.</p>
+                    </section>
+
+                    <section class="psec" id="c-flowers">
+                        <h3><span class="psec__n">09</span>Rotierende Bahnen: derselbe Motor, ein anderes Einrasten</h3>
+                        <p class="psec__lead">Die Jagd nach periodischen Bahnen fand zehn rotierende Bahnen und drei weitere Schmetterlinge (<a href="flower-hunt.html">Die Jagd nach periodischen Bahnen</a>). Sie können den Motor um jede von ihnen bitten. Die rotierenden Bahnen brauchen ein anderes Gesetz, und es funktioniert besser als das des Schmetterlings.</p>
+                        <p><b>Das Bild.</b> Eine Eiskunstläuferin in einer Pirouette zieht die Arme an und dreht sich schneller, aber nichts treibt sie herum: Wie viel Drehung sie hat, ihr Drehimpuls, bleibt, was er war. Ein Doppelpendel, das schnell wirbelt, ist beinahe diese Läuferin. Die Schwerkraft kann zwischen der tiefsten und der höchsten Stellung höchstens 39 J geben oder nehmen; eine rotierende Bahn trägt 262 bis 970 J. Die Schwerkraft ist darauf nur ein Kräuseln. Ohne Schwerkraft blieben bei abgeschaltetem Motor zwei Dinge exakt konstant: die Energie \(E\) und nach (8) der Drehimpuls um das Gelenk, \(P = p_1 + p_2\).</p>
+                        <p>Gemessen an den zehn rotierenden Bahnen: Über eine Runde bleibt \(P\) innerhalb von 1 bis 8 % um seinen Mittelwert \(\bar P\) (Standardabweichung 0.3 bis 0.8 bei Mittelwerten von 7.6 bis 27.3 kg·m²/s). Auf dem Schmetterling läuft er zwischen 1.2 und 15.8. Die Bahnen zerfallen also in zwei Arten, und <code>design()</code> unterscheidet sie an dieser Streuung: <b>schwingend</b> (die Schmetterlinge: Der obere Stab schwingt hin und her) und <b>wirbelnd</b> (die rotierenden Bahnen: Beide Stäbe laufen herum).</p>
+                        <p><b>Warum zwei Zahlen für das Bild genügen.</b> Ohne Schwerkraft zeichnet nichts eine Richtung im Raum aus. Drehen Sie das ganze Pendel um einen beliebigen Winkel \(\psi\) um das Gelenk, und es bewegt sich genau wie zuvor. Also zeichnet jede Bewegung mit der Energie der rotierenden Bahn und dem \(\bar P\) der rotierenden Bahn, bei der der untere Stab den oberen im selben Drehsinn überholt, <em>dieselbe rotierende Bahn, um irgendeinen Winkel gedreht</em>. Stellen Sie \(E\) und \(\bar P\) ein, und der Stift zeichnet bereits die rotierende Bahn. Eine dritte Zahl, die Drehung \(\psi\), bringt sie an ihren Platz.</p>
+                        <p><b>Zwei Dinge mit einem Drehmoment einstellen.</b> Nehmen Sie \(\tau = a\,\dot\theta_1 + b\). Nach (7) und (8), gemittelt über einige Schleifen (die Schwerkraft mittelt sich heraus), gilt</p>
+                        \[ \dot E = a\,\langle\dot\theta_1^2\rangle + b\,\langle\dot\theta_1\rangle,\qquad \dot P = a\,\langle\dot\theta_1\rangle + b . \tag{16} \]
+                        <p>Verlangen Sie, dass sich Energie und Drehimpuls mit gewählten Raten, \(\dot E = c_E\,(E^* - E)\) und \(\dot P = c_L\,(P_{\text{ref}} - \langle P\rangle)\), ihren Zielwerten annähern, und lösen Sie (16):</p>
+                        \[ a = \frac{\dot E - \langle\dot\theta_1\rangle\,\dot P}{\langle\dot\theta_1^2\rangle - \langle\dot\theta_1\rangle^2},\qquad b = \dot P - a\,\langle\dot\theta_1\rangle . \tag{17} \]
+                        <p>Der Nenner ist die Ungleichmäßigkeit der Drehung des oberen Stabs. Drehte sich der Stab vollkommen gleichmäßig, wäre er null, und ein Drehmoment könnte nicht zwei Dinge einstellen: Ein gleichmäßiges Drücken würde beide zusammen ändern, und nichts könnte sie trennen. Der Stab wird mit jeder Schleife schneller und langsamer, und genau das nutzt der Motor. Im Programm sind \(c_E = 2\ \mathrm{s^{-1}}\), \(c_L = 1.5\ \mathrm{s^{-1}}\), die Mittelwerte sind gleitende Mittel über 0.2 s, und unterhalb von 0.6 \(E^*\) pumpt der Motor einfach mit dem Energieterm von (9). Von den beiden Spiegelbildern nimmt der Motor dasjenige, dessen unterer Stab sich schon in die richtige Richtung dreht: Er hält den oberen Stab und kann den unteren nicht schnell umkehren.</p>
+                        <p><b>Die rotierende Bahn an ihren Platz drehen.</b> Der Winkel zwischen den Stäben und die beiden Impulse ändern sich nicht, wenn das Pendel als Ganzes gedreht wird. Vergleicht man \((\theta_1 - \theta_2,\ p_1,\ p_2)\) mit der gespeicherten Runde, erhält man die Stelle \(k\) auf der Runde, und dann ist die Drehung \(\psi = \theta_1 - \theta_1^*(t_k)\). Ein wenig zu viel Drehimpuls lässt die ganze rotierende Bahn vorwärtskriechen:</p>
+                        \[ \dot\psi = c_\psi\,\big(\langle P\rangle - \bar P\big). \tag{18} \]
+                        <p>\(c_\psi\) wird einmal pro rotierender Bahn gemessen: Stoßen Sie sie leicht anders an, entlang der Richtung \((-\dot\theta_2,\ \dot\theta_1)\) in \((p_1, p_2)\), die die Energie unverändert lässt, lassen Sie eine Runde laufen und lesen Sie die Drehung ab. Sie liegt zwischen 0.58 und 4.46 rad/s pro kg·m²/s. Also verlangt der Motor absichtlich einen leicht falschen Drehimpuls,</p>
+                        \[ P_{\text{ref}} = \pm\bar P - \frac{k_\psi}{c_\psi}\,\psi,\qquad\text{so that}\qquad \dot\psi = -k_\psi\,\psi,\quad k_\psi = 0.8\ \mathrm{s^{-1}}, \tag{19} \]
+                        <p>nie mehr als 12 % neben \(\bar P\). Die Drehung klingt ab und mit ihr die Verstimmung. Das ist eine Phasenregelkreis, die Schaltung, die ein Radio auf seinem Sender hält: ein wenig schneller laufen, solange man hinterher ist, ein wenig langsamer, solange man voraus ist. Die rotierende Bahn gilt als eingefangen, wenn der Abstand (11) unter 0.2 fällt, und als verloren oberhalb von 0.7; eine verlorene rotierende Bahn hat noch ihre Energie und ihren Drehimpuls, also lenkt der Motor weiter, ohne neu anzufangen.</p>
+                        <p><b>Vier rotierende Bahnen werden stattdessen mit den Verstärkungen aus Abschnitt 7 eingefangen</b>: die mit 5 Schleifen bei 768 J und bei 669 J, die instabile mit 7 Schleifen bei 313 J und die mit 8 Schleifen bei 506 J. Auf diesen hält der obere Stab während der Runde an und kehrt um, die Drehschleife (18) hat kein gleichmäßiges Wirbeln, an dem sie arbeiten könnte, und das Einfangen aus Abschnitt 7 übernimmt bei \(d < 0.6\), sobald \(E\) und \(\bar P\) eingestellt sind.</p>
+                        <div class="pbox"><span class="pbox__t">Gemessen · 60 Starts für jedes Muster</span><p>Der eigene Start der Seite und 59 Stellungen, wie ein Finger sie verlässt, <em>Einfangen</em> nach 4 s gedrückt; „gehalten“ heißt, sechs Sekunden (oder sechs Runden) später noch eingefangen; 300 s erlaubt. <b>Jede der zehn rotierenden Bahnen: in 60 von 60 gehalten, nie mit Neubeginn; die Hälfte innerhalb von 2.6 bis 5.7 s nach dem Drücken, die langsamste nach 14 s.</b> Die Schmetterlinge bleiben beim Warten und Einfangen der Abschnitte 5 bis 8 und sind langsamer: 12 Umdrehungen 56 von 60 (Median 12 s); 18 Umdrehungen 60 (8 s); 24 Umdrehungen 60 (21 s, langsamster 122 s); 32 Umdrehungen 60 (35 s, langsamster 161 s). Beim Schmetterling mit 24 Umdrehungen hält das erste Einfangen in etwa sechs von zehn Versuchen; die anderen rutschen ab, und der Motor beginnt neu.</p></div>
+                        <p><b>Wie gut sie gehalten werden.</b> Die sechs rotierenden Bahnen am Einrasten bleiben im Mittel innerhalb von 0.04 bis 0.09 an der Schleife (schlimmstenfalls 0.18), bei einem mittleren Drehmoment von 0.3 bis 1.1 N·m: Das Einrasten trimmt ständig nach und kommt nie ganz zur Ruhe. Die vier mit Verstärkungen eingefangenen gehen gegen Drehmoment null, wie der Schmetterling. <b>Nach dem Loslassen</b>, 20 s später: Die stabilen rotierenden Bahnen (3, 5 und 8 Schleifen) liegen noch innerhalb von 0.04; die neutralen sind um bis zu 0.6 abgedriftet (die rotierende Bahn dreht sich langsam); die instabile rotierende Bahn mit 7 Schleifen ist verloren (1.5), wie es sein muss.</p>
+                    </section>
+
+                    <section class="psec" id="c-program">
+                        <h3><span class="psec__n">10</span>Das Programm</h3>
+                        <p class="psec__lead">Ein Zustandsautomat aus fünf Phasen und drei Berechnungen dahinter.</p>
+                        <figure class="pfig">
+                            <div class="pfig__plate">
+                                <svg viewBox="0 0 760 250" role="img" aria-label="Die Phasen des Reglers: Chaos, Pumpen und Lenken, Warten, Einfangen und Halten, Loslassen; ein Fehlschlag führt über ein Entleeren ins Chaos zurück zu Pumpen und Lenken">
+                                    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7a1f2b"/></marker></defs>
+                                    <g fill="#fff" stroke="#7a1f2b" stroke-width="1.5">
+                                        <rect x="10" y="40" width="120" height="70" rx="10"/><rect x="165" y="40" width="130" height="70" rx="10"/><rect x="330" y="40" width="120" height="70" rx="10"/><rect x="485" y="40" width="130" height="70" rx="10"/><rect x="650" y="40" width="100" height="70" rx="10"/>
+                                        <rect x="290" y="170" width="200" height="56" rx="10" stroke-dasharray="5 4"/>
+                                    </g>
+                                    <g text-anchor="middle">
+                                        <text x="70" y="70" class="acc">1 Chaos</text><text x="70" y="92" class="lbl">Motor aus</text>
+                                        <text x="230" y="70" class="acc">2 Pumpen, Lenken</text><text x="230" y="92" class="lbl">Gesetz (9)</text>
+                                        <text x="390" y="70" class="acc">3 Warten</text><text x="390" y="92" class="lbl">Motor aus, d(s)</text>
+                                        <text x="550" y="70" class="acc">4 Einfangen, Halten</text><text x="550" y="92" class="lbl">τ = −K δs, (15)</text>
+                                        <text x="700" y="70" class="acc">5 Loslassen</text><text x="700" y="92" class="lbl">Motor aus</text>
+                                        <text x="390" y="195" class="acc">Fehlschlag: auf 60 J entleeren</text><text x="390" y="214" class="lbl">Chaos mischt neu, nächster Versuch</text>
+                                    </g>
+                                    <g stroke="#7a1f2b" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+                                        <path d="M130 75 H163"/><path d="M295 75 H328"/><path d="M450 75 H483"/><path d="M615 75 H648"/>
+                                        <path d="M390 110 V168"/><path d="M550 110 Q550 198 492 198"/><path d="M290 198 Q230 198 230 112"/>
+                                    </g>
+                                    <g class="tick" text-anchor="middle">
+                                        <text x="147" y="32">Ihr Druck auf die Taste</text><text x="312" y="32">E, P eingeschwungen</text><text x="467" y="32">d &lt; 0.6</text><text x="632" y="32">gehalten, d &lt; 0.005</text>
+                                        <text x="405" y="140" text-anchor="start">12 s, nichts in der Nähe</text><text x="575" y="160" text-anchor="start">Entgleiten: d &gt; 1</text><text x="200" y="150" text-anchor="end">in 12 s nicht eingeschwungen</text>
+                                    </g>
+                                </svg>
+                            </div>
+                            <figcaption><span class="pfig__n">Abb. 1</span>Die Phasen von <code>Run.prototype.ctrl</code> in <code>pendulum.js</code> (und <code>catch_anywhere</code> in <code>butterfly_control.py</code>). Die Pfeile tragen die Bedingung, die die Phase wechselt.</figcaption>
+                        </figure>
+                        <p><b>Bevor der Film beginnt</b> (<code>PEND.design()</code>, etwa 0.1 s im Browser): den Schmetterling von seinem Stoß aus integrieren und seine 2401 Zustände speichern; jedes \(\Phi_k, b_k\) aus (12) durch zentrale Differenzen über einen Regelschritt gewinnen (\(\varepsilon = 10^{-6}\) im Zustand, \(10^{-3}\ \mathrm{N\,m}\) im Drehmoment); die Rekursion (15) so lange um die Runde laufen lassen, bis sich \(\Pi\) in einer Runde um weniger als \(10^{-9}\) seiner selbst ändert; die 2400 Verstärkungszeilen \(K_k\) behalten.</p>
+                        <p><b>Während der Film läuft</b> (<code>Run.advance</code>): in jedem Regelschritt von 1.108 ms das Drehmoment aus dem Gesetz der Phase berechnen, es festhalten und (4) über den Schritt mit vier klassischen Runge-Kutta-Teilschritten von 0.277 ms integrieren; den Zustand alle vier Schritte für die Zeichnung aufzeichnen. Die Uhr des Films fragt nach dem Zustand zu ihrer eigenen Zeit, und der Lauf integriert knapp voraus (0.15 s, damit ein Drücken sofort beantwortet wird), sodass die Bewegung berechnet wird, während Sie zusehen, und nie aufgezeichnet ist.</p>
+                        <pre class="notex" style="font:13px/1.55 var(--mono);background:var(--quote);padding:12px 14px;border-radius:6px;overflow-x:auto">for each control step k (h = T/2400):
+    E, w1, P      = energy(s), dtheta1/dt, p1 + p2
+    reach         = max |P| over the last 3 s
+    phase chaos:  tau = 0                                   until the reader presses Catch it or taps a pattern
+    (a rotating orbit: laws (17) and (19) instead of pump and wait; caught at d &lt; 0.2, lost at d &gt; 0.7)
+    phase pump:   tau = law (9)                             -> wait when |E - E*| &lt; 5 J and |reach - 15.77| &lt; 3
+                  (a drain after a miss aims law (9) at 60 J)
+    phase wait:   tau = 0; d, nearest point, mirror sign = (11)  -> catch when d &lt; 0.6, miss after 12 s
+    phase catch:  re-index to the nearest point; tau = -K[k] (s - sign S[k])   (15)
+                  miss if d &gt; 1; held until the reader presses Let go
+                  (the gift film, ?auto=1: on after 6 s, let go after 4 laps when d &lt; 0.005)
+    tau = clip(tau, -60, 60) N m
+    integrate (4) over h with 4 RK4 sub-steps, tau held</pre>
+                    </section>
+
+                    <section class="psec" id="c-checks">
+                        <h3><span class="psec__n">11</span>Proben und Messungen</h3>
+                        <p class="psec__lead">Jede Zahl oben wurde berechnet, und der Code des Browsers wurde mit dem Referenzcode verglichen.</p>
+                        <table class="ptab">
+                            <thead><tr><th>Probe</th><th>Ergebnis</th></tr></thead>
+                            <tbody>
+                                <tr><td>Schmetterling aus seinem Stoß, Browser (RK4, Schritt ≤ 0.2 ms) gegen <code>orbit24.json</code> (DOP853)</td><td>Winkel stimmen über eine Runde auf \(3.9\times10^{-7}\) rad überein; Schließfehler \(4\times10^{-7}\)</td></tr>
+                                <tr><td>Energie des Stoßes, aus (3)</td><td>390.7777 J in beiden Codes</td></tr>
+                                <tr><td>Verstärkungen \(K_k\): Browser (finite Differenzen) gegen Python (Variationsgleichungen)</td><td>gleich auf drei Dezimalstellen, z. B. \(K_0 = (-0.191, -2.456, 12.395, -15.064)\)</td></tr>
+                                <tr><td>Der eigene Start der Seite: aus der Ruhe losgelassen bei \((\theta_1, \theta_2) = (2.85, 3.0)\) rad (Energie 18.9 J, wobei das still hängende Pendel −19.6 J hat: Der untere Stab geht in 6 s 13-mal über den Scheitel). <em>Einfangen</em> zu 40 Zeitpunkten gedrückt, alle 0.5 s von 1 s bis 20.5 s; Ziel der Schmetterling</td><td>in allen 40 gehalten (sechs Runden später noch eingefangen); das erste Einfangen hielt in 26, in den übrigen rutschte es ab, und der Motor begann neu. Vom Drücken bis zum Einfangen, das hält: Median 15.7 s, neun von zehn innerhalb von 82 s, langsamster 193 s (Node 22, das <code>pendulum.js</code> der Seite, 12. November 2026)</td></tr>
+                                <tr><td>60 Stellungen, wie ein Finger sie hinterlassen würde (Spitze irgendwo in Reichweite, in Ruhe), <em>Einfangen</em> 4 s nach dem Loslassen gedrückt; Ziel der Schmetterling</td><td>in allen 60 gehalten; das erste Einfangen hielt in 30; Median 22.3 s, neun von zehn innerhalb von 96 s, langsamster 152 s</td></tr>
+                                <tr><td>Die anderen dreizehn Muster</td><td>Abschnitt 9</td></tr>
+                                <tr><td>Die Zeit bis zum Einfangen bei einem gegebenen Start</td><td>keine feste Zahl: Das Chaos verstärkt die letzte Stelle der Arithmetik, also sind sich zwei Browser nicht einig, und ebenso wenig ein um \(10^{-6}\) geänderter Stoß. Vergleichen lassen sich nur Zählungen über viele Starts</td></tr>
+                                <tr><td>Integrationsschritt des Reglers</td><td>ein RK4-Schritt pro 1.108 ms lässt die freie Bahn um \(2\times10^{-3}\) pro Runde driften, und eine frühe so gewonnene Zählung von „30 von 30“ wurde zurückgezogen; vier Teilschritte: \(4\times10^{-6}\) pro Runde. Die Zählung unten wurde mit 8 und mit 16 Teilschritten wiederholt: jedes Mal 100 von 100</td></tr>
+                                <tr><td>Das Einzugsgebiet des Einfangens: ein zufälliger Punkt der Runde, eine zufällige Richtung, 200 Zustände pro Abstand; gehalten = innerhalb von 0.005, ohne über 1 hinaus abzurutschen</td><td>0.1: 199/200, 0.2: 171/200, 0.3: 140/200, 0.4: 112/200, 0.6: 62/200, 0.8: 26/200</td></tr>
+                                <tr><td>100 zufällige Starts (die Hälfte aus der Ruhe angestoßen mit \(|p_i| \le 12\), die Hälfte zufällige Winkel mit \(|p_i| \le 6\)), 900 s erlaubt</td><td>drei Sätze zu 100 (Seeds 1, 2, 2026): in jedem 100 eingefangen und gehalten; Median 18.5, 18.9, 17.5 s nach dem Einschalten des Motors; 83, 84, 82 innerhalb von 60 s; langsamste 229, 226, 149 s</td></tr>
+                                <tr><td>Losgelassene Läufe (dieselben 300): Abstand vier freie Runden nach dem Loslassen</td><td>Median 0.0016 bis 0.0018; neun von zehn unter 0.016, 0.013, 0.006; schlechteste 0.058, 0.020, 0.031</td></tr>
+                                <tr><td>Losgelassene Läufe, verfolgt mit DOP853 (40 davon): Zeit innerhalb von 0.1 um die Bahn</td><td>Median 403 s, kürzeste 41 s, einer nach 800 s noch innerhalb</td></tr>
+                                <tr><td>Wie man diese Zählungen wiederholt</td><td><code>node tools/fig13/catch_stats.cjs starts 1</code>, <code>basin 1</code>, <code>strike 2 4</code>; <code>python3 tools/fig13/release_check.py</code></td></tr>
+                            </tbody>
+                        </table>
+                        <p>Die Statistik hängt von den Einstellungen ab. Mit einem früheren, strengeren Satz (Einfangen bei 0.2, eingeschwungen bei 1 J und 1 kg·m²/s) wurden nur 29 von 40 Starts innerhalb von 400 s eingefangen; der gelockerte Einschwingtest ließ mehr Versuche die Wartephase erreichen, und die größere Einfangschwelle nutzte das Einzugsgebiet, das vorhanden war.</p>
+                    </section>
+
+                    <section class="psec" id="c-screen">
+                        <h3><span class="psec__n">12</span>Von der Gleichung zum Bildschirm</h3>
+                        <p class="psec__lead">Was jedes gezeichnete Ding ist.</p>
+                        <ul>
+                            <li><b>Die Stäbe</b>: \(\theta_1, \theta_2\) des Live-Laufs; <b>der Stift</b> an der Spitze zeichnet \(x = l(\sin\theta_1+\sin\theta_2)\), \(h = -l(\cos\theta_1+\cos\theta_2)\); die Spur zeigt die letzten 0.8 s, solange das Pendel frei ist oder gesucht wird, und die letzten zwei Runden, sobald es eingefangen ist.</li>
+                            <li><b>Der Motor</b>: Sechs Statorspulen leuchten proportional zum Strom \(|I| = |\tau|/k_t\); die Motorkonstante \(k_t = 2.5\ \mathrm{N\,m/A}\) ist angenommen (ein Direktantriebs-Torquemotor; 60 N·m bei 24 A); sie gehört nicht zum Modell, das das Drehmoment als gegeben nimmt. Die vier Rotormagnete drehen sich mit \(\theta_1\). Der Bogen neben dem Motor ist \(\tau\), seine Länge \(|\tau|/60\ \mathrm{N\,m}\).</li>
+                            <li><b>Der blasse Schmetterling</b> ist \(s^*(t)\), das Ziel; er verblasst, sobald das Pendel gehalten wird.</li>
+                            <li><b>Energie</b> ist \(H\) aus (3); die Marke am Balken ist \(E^*\). <b>Abstand</b> ist \(d\) aus (11), angezeigt ab der Wartephase.</li>
+                            <li><b>Die Uhr</b>: das freie Pendel in Echtzeit; der Motor bei der Arbeit und der Schmetterling mit halber Geschwindigkeit (der untere Stab des Schmetterlings dreht sich neunmal pro Sekunde); ein neuer Versuch nach einem Fehlschlag mit doppelter Geschwindigkeit. Die Physik ändert sich nicht mit der Uhr; nur, was eine Sekunde Film zeigt.</li>
+                        </ul>
+                    </section>
+
+                    <section class="psec" id="c-limits">
+                        <h3><span class="psec__n">13</span>Grenzen und das nächste Modell</h3>
+                        <p class="psec__lead">Ein ideales Pendel und ein idealer Motor.</p>
+                        <p>Die Gelenke haben keine Reibung; der Motor liefert genau das verlangte Drehmoment, sofort, über jede 1.1 ms festgehalten; der Regler kennt den Zustand exakt. Eine echte Maschine braucht: Reibung, die bei 9 Wirbeln pro Sekunde den Schmetterling binnen Sekunden leeren und den Motor ständig arbeiten lassen würde, nicht nur beim Einfangen; die elektrische Dynamik des Motors (Induktivität, Gegen-EMK, \(V = R_mI + \Lambda\dot I + k_t\dot\theta_1\), wie in Abb. 9) zwischen Befehl und Drehmoment; Messung und einen Beobachter, der \(p_1, p_2\) aus Encoderwinkeln schätzt; und Grenzen der Geschwindigkeit. Die Methode hat keinen Beweis für globalen Erfolg: Die gemessene Einfangrate ist eine Statistik über 100 Starts, kein Theorem. Natürliche nächste Schritte sind eine transversale (orbitale) Linearisierung, die die Zeitrichtung schon aus dem Entwurf selbst entfernt (Shiriaev und Mitarbeiter), und eine modellprädiktive Regelung, die die Annäherung über eine Runde plant, statt auf sie zu warten.</p>
+                        <div class="pbox pbox--ex">
+                            <span class="pbox__t">Aufgaben</span>
+                            <ol>
+                                <li>Ein still hängendes Pendel wird mit \(p_1 = 2\), \(p_2 = 4\) kg·m²/s angestoßen. Seine kinetische Energie ist \(K = \tfrac{6}{7}p_1^2 - \tfrac{18}{7}p_1p_2 + \tfrac{24}{7}p_2^2\), und senkrecht nach unten hängend ist seine potentielle Energie −19.6 J. Zeigen Sie, dass seine Energie 18.1 J beträgt. Der Schmetterling hat 390.8 J. Wie viel muss der Motor hinzufügen?</li>
+                                <li>Der Motor kann höchstens 60 N·m geben. Angenommen, der obere Stab drehte sich gleichmäßig mit 10 rad/s und der Motor drückte die ganze Zeit mit ihm. Bestimmen Sie mit \(\dot H = \tau\,\dot\theta_1\), wie lange das Pumpen dauern würde. Das Einfangen live braucht weit länger. Nennen Sie zwei Gründe aus dem Text.</li>
+                                <li>Gehen Sie von den Hamiltonschen Gleichungen aus, bei denen das Drehmoment \(\tau\) zu \(\dot p_1\) addiert ist, und leiten Sie \(\dot H = \tau\,\dot\theta_1\) in drei Zeilen her. Welche Terme heben sich auf, und warum ändert das Drehmoment allein auf den oberen Stab trotzdem die Energie beider Stäbe?</li>
+                                <li>Drücken Sie fünfmal <em>Zufälliges Chaos</em> und notieren Sie jedes Mal die Zeit bis zum Einfangen. Vergleichen Sie Ihre fünf mit den oben genannten Zählungen aus 300 Starts: die Hälfte innerhalb von 18 s, der langsamste nach 229 s.</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <section class="psec" id="c-src">
+                        <h3><span class="psec__n">14</span>Weiterführende Literatur</h3>
+                        <ul class="prefs">
+                            <li>K. J. Åström und K. Furuta, <a href="https://doi.org/10.1016/S0005-1098(99)00140-5">“Swinging up a pendulum by energy control”</a>, <i>Automatica</i> 36 (2000) 287–295. Das Energiegesetz, seine Ljapunow-Funktion \(V = (E-E_0)^2/2\) und der Rat, die Energieregelung nahe dem Ziel mit einem einfangenden Regler zu kombinieren (gelesen).</li>
+                            <li>E. Ott, C. Grebogi und J. A. Yorke, <a href="https://doi.org/10.1103/PhysRevLett.64.1196">“Controlling chaos”</a>, <i>Phys. Rev. Lett.</i> 64 (1990) 1196. Warten, bis eine chaotische Bewegung einer instabilen periodischen Bahn nahekommt, und sie mit kleinen Korrekturen halten (Zitat geprüft; der Volltext ließ sich aus dieser Sitzung nicht öffnen).</li>
+                            <li>Abb. 9 dieser Website, <a href="driven-oscillator.html">der angetriebene Oszillator</a>: Proportional-, Integral- und Differentialregelung als physische Bauteile; warum ein Integral einen bleibenden Fehler beseitigt.</li>
+                            <li>Die Jagd nach periodischen Bahnen, <a href="flower-hunt.html">Studie zu Abb. 13</a>: wie die Schmetterlingsbahn mit dem Newton-Verfahren gefunden wurde und warum sie ein Schmetterling ist.</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <script src="../../scripts/fold.js"></script>
+    <script src="../../scripts/sim.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+{
+ "00fc26fc3ad2": {
+  "src": "The Hunt for Periodic Orbits<span class=\"dot\">.</span>",
+  "tr": "البحث عن المدارات الدورية<span class=\"dot\">.</span>"
+ },
+ "01b39e55ed15": {
+  "src": "A hard kick makes gravity a small correction. So first switch gravity off.",
+  "tr": "الضربة القويّة تجعل الثقالة تصحيحًا صغيرًا. فلنُطفئ الثقالة أوّلًا."
+ },
+ "024597ebd09b": {
+  "src": "Example 4.1 · the 24-lobe butterfly",
+  "tr": "المثال 4.1 · فراشة الفصوص الـ 24"
+ },
+ "03eff322aed6": {
+  "src": "Gravity spoils both symmetries: the time scaling and the freedom to turn the rotating orbit. A closed rotating orbit must now be found as a whole orbit.",
+  "tr": "تُفسد الثقالة التناظرين كليهما: قابلية تغيير مقياس الزمن، وحرّية تدوير المدار الدوّار. فلا بدّ الآن من إيجاد المدار الدوّار المغلق مدارًا كاملًا."
+ },
+ "07d120c0ea2f": {
+  "src": "mean lobe step δ",
+  "tr": "متوسّط خطوة الفصّ δ"
+ },
+ "1558a7723f5a": {
+  "src": "Bench controls",
+  "tr": "أدوات التحكّم في المنضدة"
+ },
+ "16afbbd33787": {
+  "src": "Momentum space: click to choose the kick",
+  "tr": "فضاء الزخم: انقر لتختار الضربة"
+ },
+ "1be72346f775": {
+  "src": "Hunting the rotating orbit pendulum",
+  "tr": "البحث عن نوّاس المدار الدوّار"
+ },
+ "1be940362528": {
+  "src": "The kick",
+  "tr": "الضربة"
+ },
+ "1e01a0985d89": {
+  "src": "Without gravity: δ/2π for each kick direction",
+  "tr": "من دون ثقالة: δ/2π لكلّ اتجاه ضربة"
+ },
+ "1e78aedbdf36": {
+  "src": "Night plate",
+  "tr": "لوحة ليلية"
+ },
+ "1ecaee4b2847": {
+  "src": "What the pendulum is doing",
+  "tr": "ما يفعله النوّاس"
+ },
+ "21f3a1c5e474": {
+  "src": "Which kick makes a double pendulum draw a closed curve: a rotating periodic orbit, or a butterfly? Every answer here is a periodic orbit found by Newton's method, closed to a ten-billionth, and drawn live.",
+  "tr": "أيّ ضربة تجعل النوّاس المزدوج يرسم منحنيًا مغلقًا: مدارًا دوريًّا دوّارًا، أو فراشة؟ كلّ جواب هنا مدارٌ دوري وُجد بطريقة نيوتن، وانغلق إلى حدود جزء من عشرة مليارات، ورُسم حيًّا."
+ },
+ "2a66b4be4e62": {
+  "src": "<span>6</span>Sources and thanks",
+  "tr": "<span>6</span>المصادر والشكر"
+ },
+ "2cdf40d20f75": {
+  "src": "<span class=\"psec__n\">03</span>With gravity: closed orbits",
+  "tr": "<span class=\"psec__n\">03</span>مع الثقالة: مدارات مغلقة"
+ },
+ "2db331cefa19": {
+  "src": "Plate",
+  "tr": "اللوحة"
+ },
+ "2f17d11213d6": {
+  "src": "This study needs JavaScript.",
+  "tr": "تحتاج هذه الدراسة إلى JavaScript."
+ },
+ "2faf9a2d6b40": {
+  "src": "<b>Abstract.</b> A double pendulum that hangs still and is kicked once draws a curve with the tip of its lower rod. For most kicks the curve never closes. We show that the tip draws one lobe each time the arms fold through, that without gravity a single number, the kick's direction, decides how far each new lobe turns, and that a rotating orbit closes when that turn is a rational part of a full circle. With gravity we find the closed rotating orbits exactly, as periodic orbits, by Newton's method, and we measure which of them survive a small push. A butterfly turns out to be a pendulum inside the pendulum: the direction of the lobes swings back and forth about straight down.",
+  "tr": "<b>الملخّص.</b> النوّاس المزدوج الذي يتدلّى ساكنًا ويُضرب مرّة واحدة يرسم منحنيًا بطرف قضيبه السفلي. ولأغلب الضربات لا ينغلق المنحني أبدًا. نبيّن أنّ الطرف يرسم فصًّا واحدًا في كلّ مرّة ينطوي فيها الذراعان حتى النهاية ويعبران، وأنه من دون ثقالة يقرّر عددٌ واحد، هو اتجاه الضربة، مقدارَ دوران كلّ فصّ جديد، وأنّ المدار الدوّار ينغلق حين يكون ذلك الدوران جزءًا كسريًّا من دورة كاملة. ومع الثقالة نجد المدارات الدوّارة المغلقة بدقّة، بوصفها مدارات دورية، بطريقة نيوتن، ونقيس أيّها يصمد أمام دفعة صغيرة. وتتبيّن الفراشة نوّاسًا داخل النوّاس: يتأرجح اتجاه الفصوص ذهابًا وإيابًا حول الشاقول الهابط."
+ },
+ "3337476dc1b8": {
+  "src": "nearest rotating orbit",
+  "tr": "أقرب مدار دوّار"
+ },
+ "352a241bb4f0": {
+  "src": "<span class=\"psec__n\">01</span>Where a lobe comes from",
+  "tr": "<span class=\"psec__n\">01</span>من أين يأتي الفصّ"
+ },
+ "3dfe0db69ca2": {
+  "src": "<b>Fig. 13.3</b> · one pendulum, its tip path as a long exposure; the dot is the pivot",
+  "tr": "<b>الشكل 13.3</b> · نوّاس واحد، ومسار طرفه كأنه صورة بتعريض طويل؛ والنقطة هي المِفصل"
+ },
+ "3f0453f8812b": {
+  "src": "Chart: the lobe step delta over two pi, mod 1, against the kick direction alpha, computed with gravity off; dots mark closed rotating orbits; the vertical line is the kick on the bench",
+  "tr": "مخطّط: خطوة الفصّ دلتا مقسومةً على اثنين باي، بترديد 1، مقابل اتجاه الضربة ألفا، محسوبةً والثقالة مُطفأة؛ النقاط تدلّ على المدارات الدوّارة المغلقة؛ والخطّ الشاقولي هو الضربة التي على المنضدة"
+ },
+ "4228da885e2d": {
+  "src": "Momentum space, <i>p</i><sub>1</sub> across (±35.6), <i>p</i><sub>2</sub> up (±20). Glow marks chaos (twin pendulums part). Click to choose a kick.",
+  "tr": "فضاء الزخم، <i>p</i><sub>1</sub> أفقيًّا (±35.6)، و<i>p</i><sub>2</sub> نحو الأعلى (±20). التوهّج يدلّ على الفوضى (يفترق النوّاسان التوأمان). انقر لتختار ضربة."
+ },
+ "46974bdb5e40": {
+  "src": "A closed orbit is useful only if it survives a small push. Watch the moments when the arms line up: the state there is \\((\\theta_2, p_1)\\), and one rotating orbit is a map of that plane onto itself. Its Jacobian \\(J\\) has determinant 1, because Hamiltonian motion keeps phase-space area. If \\(|\\operatorname{tr} J| < 2\\), nearby kicks circle the orbit and draw nearly the same picture: the orbit is <em>stable</em>. If \\(|\\operatorname{tr} J| > 2\\), nearby kicks run away from it and the picture smears within a few periods: <em>unstable</em>. Within 0.01 of 2 our finite differences cannot tell, and we say <em>neutral</em>. This is common at high energy, where gravity is weak and almost a whole family of kicks nearly closes. In the garden the 3-lobe rotating orbit at \\(\\mathbf p = (24.42,\\ 0.00)\\) has \\(\\operatorname{tr} J = 1.96\\): stable. The 7-lobe rotating orbit at \\((7.51,\\ 12.34)\\) has \\(\\operatorname{tr} J = -14.8\\): it is there on purpose, so you can watch an unstable rotating orbit fall apart.",
+  "tr": "لا ينفع المدار المغلق إلا إذا صمد أمام دفعة صغيرة. راقب اللحظات التي يصطفّ فيها الذراعان: الحالة عندها \\((\\theta_2, p_1)\\)، والمدار الدوّار الواحد تطبيقٌ لذلك المستوي على نفسه. ومحدِّد مصفوفته اليعقوبية \\(J\\) يساوي 1، لأنّ الحركة الهاملتونية تحفظ المساحة في فضاء الطور. إذا كان \\(|\\operatorname{tr} J| < 2\\) دارت الضربات القريبة حول المدار ورسمت الصورة نفسها تقريبًا: المدار <em>مستقرّ</em>. وإذا كان \\(|\\operatorname{tr} J| > 2\\) ابتعدت الضربات القريبة عنه وتلطّخت الصورة في غضون بضعة أدوار: <em>غير مستقرّ</em>. وضمن 0.01 من 2 لا تستطيع فروقنا المنتهية الحسم، فنقول <em>محايد</em>. وهذا شائع عند الطاقات العالية، حيث الثقالة ضعيفة وتكاد عائلة كاملة من الضربات تنغلق. في الحديقة للمدار الدوّار ذي 3 فصوص عند \\(\\mathbf p = (24.42,\\ 0.00)\\) القيمة \\(\\operatorname{tr} J = 1.96\\): مستقرّ. وللمدار الدوّار ذي 7 فصوص عند \\((7.51,\\ 12.34)\\) القيمة \\(\\operatorname{tr} J = -14.8\\): وهو موجود عن قصد، كي تشاهد مدارًا دوّارًا غير مستقرّ يتفكّك."
+ },
+ "4a2aa334d9a6": {
+  "src": "<b>Fig. 13.2</b> · each tile is one pendulum of equal uniform rods (1 kg, 1 m), started at <i>θ</i><sub>1</sub> = <i>θ</i><sub>2</sub> = 0 with the kick (<i>p</i><sub>1</sub>, <i>p</i><sub>2</sub>) shown, in kg·m²/s. Choose a tile to put it on the bench.",
+  "tr": "<b>الشكل 13.2</b> · كلّ مربّع نوّاسٌ واحد من قضيبين منتظمين متساويين (1 kg، 1 m)، يبدأ عند <i>θ</i><sub>1</sub> = <i>θ</i><sub>2</sub> = 0 بالضربة (<i>p</i><sub>1</sub>, <i>p</i><sub>2</sub>) المبيّنة، بوحدة kg·m²/s. اختر مربّعًا لتضعه على المنضدة."
+ },
+ "518f560ed9fe": {
+  "src": "Each rod has length \\(l\\), the upper rod makes the angle \\(\\theta_1\\) with the downward vertical and the lower rod the angle \\(\\theta_2\\). The tip is the sum of two arrows of length \\(l\\). Written as a complex number, with the real axis pointing down and the imaginary axis pointing right,",
+  "tr": "طول كلّ قضيب \\(l\\)، ويصنع القضيب العلوي الزاوية \\(\\theta_1\\) مع الشاقول الهابط والقضيب السفلي الزاوية \\(\\theta_2\\). والطرف هو مجموع سهمين طول كلّ منهما \\(l\\). وإذا كُتب عددًا عقديًّا، والمحور الحقيقي يشير إلى الأسفل والمحور التخيّلي إلى اليمين،"
+ },
+ "5441653f3246": {
+  "src": "Line: g = 0, from <code>tools/fig13/hunt.py</code>. Wine dots: closed rotating orbits at g = 0 (k ≤ 8). Rose ring: this kick, measured with gravity.",
+  "tr": "الخطّ: g = 0، من <code>tools/fig13/hunt.py</code>. النقاط الخمرية: مدارات دوّارة مغلقة عند g = 0 (k ≤ 8). الحلقة الوردية: هذه الضربة، مقيسةً مع الثقالة."
+ },
+ "568dfa284dae": {
+  "src": "Paper plate",
+  "tr": "لوحة ورقية"
+ },
+ "58649b1b2de0": {
+  "src": "Put your forearm in line with your upper arm and your hand is as far from your shoulder as it can be. Fold the elbow all the way and your hand comes back to the shoulder. A double pendulum does the same with its tip.",
+  "tr": "اجعل ساعدك على استقامة عضدك، تكن يدك في أبعد موضع ممكن عن كتفك. واثنِ المرفق إلى آخره، تعد يدك إلى الكتف. والنوّاس المزدوج يفعل الشيء نفسه بطرفه."
+ },
+ "5c6d729d517f": {
+  "src": "The tip path of the pendulum on the bench, drawn as a long exposure",
+  "tr": "مسار طرف النوّاس الذي على المنضدة، مرسومًا كصورة بتعريض طويل"
+ },
+ "5e14e0184986": {
+  "src": "<span>5</span>How we know",
+  "tr": "<span>5</span>كيف نعرف"
+ },
+ "677eda68230b": {
+  "src": "The Hunt for Periodic Orbits · Numa Koudsie",
+  "tr": "البحث عن المدارات الدورية · نعمة سائر قدسية"
+ },
+ "685c69a91c15": {
+  "src": "Fig. 13 · study · periodic orbits",
+  "tr": "الشكل 13 · دراسة · المدارات الدورية"
+ },
+ "698ddf9113a6": {
+  "src": "<span>2</span>Without gravity, one number decides",
+  "tr": "<span>2</span>من دون ثقالة، عددٌ واحد يقرّر"
+ },
+ "6b9f522b7553": {
+  "src": "<span class=\"psec__n\">02</span>Without gravity, one number decides",
+  "tr": "<span class=\"psec__n\">02</span>من دون ثقالة، عددٌ واحد يقرّر"
+ },
+ "702b201c4b40": {
+  "src": "Phyein Usul",
+  "tr": "Phyein Usul"
+ },
+ "70d96bf1e70c": {
+  "src": "To see the second form, take \\(e^{i\\psi}\\) out of both terms: what is left is \\(l(e^{i\\Delta/2} + e^{-i\\Delta/2}) = 2l\\cos(\\Delta/2)\\). So the tip lies at the distance \\(2l\\,|\\cos(\\Delta/2)|\\) from the pivot. When the arms line up (\\(\\Delta = 0\\) or a whole number of turns) the tip is on the rim, \\(2l\\) away. When they fold (\\(\\Delta = \\pi\\)) the tip is at the pivot.",
+  "tr": "لترى الصيغة الثانية، أخرج \\(e^{i\\psi}\\) من الحدّين: يبقى \\(l(e^{i\\Delta/2} + e^{-i\\Delta/2}) = 2l\\cos(\\Delta/2)\\). فالطرف يقع على البعد \\(2l\\,|\\cos(\\Delta/2)|\\) من المِفصل. وحين يصطفّ الذراعان (\\(\\Delta = 0\\) أو عدد صحيح من الدورات) يكون الطرف على الحافّة، على بعد \\(2l\\). وحين ينطويان (\\(\\Delta = \\pi\\)) يكون الطرف عند المِفصل."
+ },
+ "73f685c5b603": {
+  "src": "J. S. Heyl, <a href=\"https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf\">“The Double Pendulum Fractal”</a> (2008), the rod equations and the energy argument for flips, linked in 2swap’s video description.",
+  "tr": "J. S. Heyl، <a href=\"https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf\">“The Double Pendulum Fractal”</a> (2008)، معادلات القضيبين وحجّة الطاقة للانقلابات، وهو مرتبط في وصف فيديو 2swap."
+ },
+ "77d80e9809f6": {
+  "src": "The butterflies with 12, 14 and 16 lobes have traces of 2.39, 2.17 and 2.04: unstable. This is expected. Resonant closed orbits come in pairs, one stable and one unstable (the Poincaré–Birkhoff theorem), and Newton's method found the unstable member of each of these three pairs. Their stable partners are not yet computed.",
+  "tr": "للفراشات ذات 12 و14 و16 فصًّا آثار قيمها 2.39 و2.17 و2.04: غير مستقرّة. وهذا متوقَّع. فالمدارات المغلقة الرنينية تأتي أزواجًا، أحدها مستقرّ والآخر غير مستقرّ (مبرهنة بوانكاريه–بيركهوف)، ووجدت طريقة نيوتن العضوَ غير المستقرّ من كلّ زوج من هذه الأزواج الثلاثة. أما شركاؤها المستقرّة فلم تُحسب بعد."
+ },
+ "77e17079b4d4": {
+  "src": "We integrate one turn of \\(\\Delta\\) for 1800 kick directions, 0.1° apart, and read off \\(\\delta(\\alpha)\\). It is the curve in the bench's chart. Solving (2) on it gives 80 directions for rotating orbits of 2 to 12 lobes.",
+  "tr": "نكامل دورة واحدة لـ \\(\\Delta\\) لـ 1800 اتجاه ضربة، بين كلّ اتجاهين 0.1°، ونقرأ \\(\\delta(\\alpha)\\). إنه المنحني في مخطّط المنضدة. وحلّ (2) عليه يعطي 80 اتجاهًا لمدارات دوّارة من 2 إلى 12 فصًّا."
+ },
+ "781961bc81c2": {
+  "src": "Pause",
+  "tr": "إيقاف مؤقّت"
+ },
+ "7dc0af6174c5": {
+  "src": "<span>3</span>With gravity: closed orbits",
+  "tr": "<span>3</span>مع الثقالة: مدارات مغلقة"
+ },
+ "7e35f7f9d9de": {
+  "src": "Rotating periodic orbits and butterflies found by the hunt; choose one to study it on the bench below",
+  "tr": "مدارات دورية دوّارة وفراشات وجدها البحث؛ اختر واحدًا منها لتدرسه على المنضدة أدناه"
+ },
+ "7e8d4f527a77": {
+  "src": "Show rods",
+  "tr": "إظهار القضيبين"
+ },
+ "80d7846a563e": {
+  "src": "2swap, <a href=\"https://www.youtube.com/watch?v=dtjb2OhEQcU\">“Double Pendulums are Chaoticn’t”</a> (2025), and his open-source renderer swaptube. The picture of spirographs across momentum space is his idea; this page is our own derivation and computation.",
+  "tr": "2swap، <a href=\"https://www.youtube.com/watch?v=dtjb2OhEQcU\">“Double Pendulums are Chaoticn’t”</a> (2025)، ومُصيِّره المفتوح المصدر swaptube. فكرة رسوم السبيروغراف عبر فضاء الزخم فكرته؛ أما هذه الصفحة فاشتقاقنا وحسابنا نحن."
+ },
+ "8974987f2b6a": {
+  "src": "Whether the arms fold through follows from energy alone. At the start, for two equal uniform rods of mass \\(m\\), the energy is \\(E = \\tfrac{6}{7ml^2}(p_1^2 - 3p_1p_2 + 4p_2^2)\\). To fold, the stick must spin with its arms folded, where its moment of inertia about the pivot is smallest, \\(\\tfrac23 ml^2\\). Spinning with the angular momentum \\(p_1+p_2\\) then costs \\(\\tfrac{3(p_1+p_2)^2}{4ml^2}\\), the way a skater pulling in her arms spins faster and must supply energy to do so. The arms fold through when the kick provides more than that:",
+  "tr": "أمّا هل ينطوي الذراعان حتى العبور فيتبع من الطاقة وحدها. في البداية، لقضيبين منتظمين متساويين كتلة كلّ منهما \\(m\\)، تكون الطاقة \\(E = \\tfrac{6}{7ml^2}(p_1^2 - 3p_1p_2 + 4p_2^2)\\). ولكي تنطوي العصا يجب أن تدور وذراعاها منطويان، حيث يكون عزم عطالتها حول المِفصل أصغر ما يمكن، \\(\\tfrac23 ml^2\\). والدوران بالزخم الزاوي \\(p_1+p_2\\) يكلّف عندئذٍ \\(\\tfrac{3(p_1+p_2)^2}{4ml^2}\\)، كما تدور المتزلّجة التي تضمّ ذراعيها أسرع ويجب أن تبذل طاقة لتفعل ذلك. فينطوي الذراعان حتى العبور حين تعطي الضربة أكثر من ذلك:"
+ },
+ "8c4391a4daeb": {
+  "src": "What is not shown yet: the stable partners of the three unstable butterflies, rotating orbits of 6 and of 9 to 12 lobes with gravity (Newton's method did not converge from our starting kicks), and the same hunt for point masses and unequal rods.",
+  "tr": "ما لم يُعرض بعد: الشركاء المستقرّة للفراشات الثلاث غير المستقرّة، والمدارات الدوّارة ذات 6 فصوص وذات 9 إلى 12 فصًّا مع الثقالة (لم تتقارب طريقة نيوتن من ضرباتنا الابتدائية)، والبحث نفسه لكتل نقطية ولقضيبين غير متساويين."
+ },
+ "9112124e9532": {
+  "src": "Drew’s Campfire, <a href=\"https://www.youtube.com/watch?v=8jVogdTJESw\">“Pushing Simulations to the LIMIT to Turn Chaos into Order”</a>, credited by 2swap as an inspiration.",
+  "tr": "Drew’s Campfire، <a href=\"https://www.youtube.com/watch?v=8jVogdTJESw\">“Pushing Simulations to the LIMIT to Turn Chaos into Order”</a>، وقد ذكره 2swap مصدرَ إلهام."
+ },
+ "9c0de7837967": {
+  "src": "Along the line \\(p_1 = 3.556\\) every kick from \\(p_2 = 7.0\\) to \\(17.9\\) is caught in this swing (89 of 161 kicks, 0.1 apart). The wings open between about \\(\\pm123°\\) and \\(\\pm165°\\), widest for the hardest kicks, and one swing takes between 10 and 45 lobes. When one swing takes a whole number \\(N\\) of lobes, the butterfly closes. It is then a periodic orbit with \\(N\\) turns of \\(\\Delta\\), and (4) finds it.",
+  "tr": "على امتداد الخطّ \\(p_1 = 3.556\\) تقع كلّ ضربة من \\(p_2 = 7.0\\) إلى \\(17.9\\) في أسر هذا التأرجح (89 من 161 ضربة، بين كلّ اثنتين 0.1). ينفتح الجناحان بين نحو \\(\\pm123°\\) و\\(\\pm165°\\)، وأعرضهما للضربات الأقوى، ويستغرق التأرجح الواحد بين 10 و45 فصًّا. وحين يستغرق التأرجح الواحد عددًا صحيحًا \\(N\\) من الفصوص تنغلق الفراشة. فتكون عندئذٍ مدارًا دوريًّا بـ \\(N\\) دورة لـ \\(\\Delta\\)، وتجده (4)."
+ },
+ "9d83c874c51e": {
+  "src": "A butterfly is a rotating orbit that cannot decide where to point.",
+  "tr": "الفراشة مدار دوّار لا يستطيع أن يقرّر إلى أين يشير."
+ },
+ "9d8bacdf9cef": {
+  "src": "<span>1</span>Where a lobe comes from",
+  "tr": "<span>1</span>من أين يأتي الفصّ"
+ },
+ "a24f557b8c02": {
+  "src": "lobe swing",
+  "tr": "تأرجح الفصوص"
+ },
+ "a362c97510c1": {
+  "src": "lobes so far",
+  "tr": "الفصوص حتى الآن"
+ },
+ "a4ce3a9be794": {
+  "src": "← All simulations",
+  "tr": "→ جميع المحاكاة"
+ },
+ "a5ce62216640": {
+  "src": "<span class=\"psec__n\">05</span>How we know",
+  "tr": "<span class=\"psec__n\">05</span>كيف نعرف"
+ },
+ "aa033b685ae3": {
+  "src": "The bench",
+  "tr": "المنضدة"
+ },
+ "aabe65080acb": {
+  "src": "<span class=\"psec__n\">06</span>Sources and thanks",
+  "tr": "<span class=\"psec__n\">06</span>المصادر والشكر"
+ },
+ "ae4b33efc7c1": {
+  "src": "Example 3.1 · the seven-lobe daisy",
+  "tr": "المثال 3.1 · الأقحوانة ذات الفصوص السبعة"
+ },
+ "af7cbd95d142": {
+  "src": "<span>4</span>The butterfly",
+  "tr": "<span>4</span>الفراشة"
+ },
+ "afeb36c6d5c2": {
+  "src": "Take the kick \\(\\mathbf p = (3.556,\\ 10)\\), a cell of the video's grid. Its lobe tips point, in order, 57°, 97°, 119°, 126°, 121°, 104°, 74°, 33°, −14°, … from straight down. Each lobe lands close to the previous one: the lower rod turns by almost a whole turn between lobes, so \\(\\delta/2\\pi\\) is close to 0, the one-lobe resonance. Without gravity the lobes would creep round the circle at a steady rate. Gravity pulls the lobe direction towards straight down, so it swings about the bottom like a pendulum, out to \\(\\pm126°\\) and back. A pendulum is slowest at its turning points, so the lobes pile up there: two dense fans, left and right. Those are the wings.",
+  "tr": "خذ الضربة \\(\\mathbf p = (3.556,\\ 10)\\)، وهي خليّة من شبكة الفيلم. تشير رؤوس فصوصها، بالترتيب، إلى 57° و97° و119° و126° و121° و104° و74° و33° و−14°، … من الشاقول الهابط. كلّ فصّ يقع قريبًا من سابقه: يدور القضيب السفلي دورة كاملة تقريبًا بين فصّين، فتكون \\(\\delta/2\\pi\\) قريبة من 0، أي رنين الفصّ الواحد. من دون ثقالة كانت الفصوص ستزحف حول الدائرة بمعدّل ثابت. لكنّ الثقالة تشدّ اتجاه الفصوص نحو الأسفل، فيتأرجح حول القاع كنوّاس، حتى \\(\\pm126°\\) ثم يعود. والنوّاس أبطأ ما يكون عند نقطتي الارتداد، فتتراكم الفصوص هناك: مِروحتان كثيفتان، يسرى ويمنى. هاتان هما الجناحان."
+ },
+ "b0f5f56add30": {
+  "src": "A rotating orbit's shape is fixed by the direction of the kick alone. Its size in time is set by the strength of the kick. Closed rotating orbits sit at the directions where \\(\\delta/2\\pi\\) is a fraction \\(q/k\\).",
+  "tr": "شكل المدار الدوّار يحدّده اتجاه الضربة وحده. وحجمه في الزمن تحدّده شدّة الضربة. وتقع المدارات الدوّارة المغلقة عند الاتجاهات التي يكون فيها \\(\\delta/2\\pi\\) كسرًا \\(q/k\\)."
+ },
+ "b134bd555a2f": {
+  "src": "Restart",
+  "tr": "إعادة التشغيل"
+ },
+ "b1b392607dea": {
+  "src": "Run",
+  "tr": "تشغيل"
+ },
+ "b8ae8d47d942": {
+  "src": "The model is the compound double pendulum of two equal uniform rods, \\(m = 1\\) kg, \\(l = 1\\) m, \\(g = 9.8\\) m/s². For two equal rods its equations reduce exactly to 2swap's and to Heyl's (checked with SymPy); the energy, the fold-through lines (3) and the small-swing frequencies were checked again with Wolfram. The search runs in <code>tools/fig13/hunt.py</code>, the stability in <code>hunt_inspect.py</code>, the butterflies in <code>butterfly.py</code>. The fold-through edges found by integration, 0.0262 and 0.9791 rad, agree with (3), 0.0268 and 0.9807 rad, to one scan step. The page itself integrates with its own fourth-order Runge–Kutta at \\(h = 1/9000\\) s on the bench and \\(1/4500\\) s in the garden. On the bench it measures \\(\\delta/2\\pi\\) for the 7-lobe rotating orbit at \\((-30.04,\\ 2.52)\\) within \\(4\\times10^{-5}\\) of \\(4/7\\) over 64 lobes: the browser confirms the closure the offline search found.",
+  "tr": "النموذج هو النوّاس المزدوج المركّب من قضيبين منتظمين متساويين، \\(m = 1\\) kg، \\(l = 1\\) m، \\(g = 9.8\\) m/s². ولقضيبين متساويين تؤول معادلاته تمامًا إلى معادلات 2swap ومعادلات هايل (تحقّقنا بـ SymPy)؛ وتحقّقنا ثانيةً بـ Wolfram من الطاقة، ومن خطّي الانطواء حتى العبور (3)، ومن ترددات التأرجحات الصغيرة. يجري البحث في <code>tools/fig13/hunt.py</code>، والاستقرار في <code>hunt_inspect.py</code>، والفراشات في <code>butterfly.py</code>. وحدّا الانطواء حتى العبور اللذان وُجدا بالتكامل، 0.0262 و0.9791 rad، يتّفقان مع (3)، 0.0268 و0.9807 rad، إلى حدود خطوة مسح واحدة. والصفحة نفسها تكامل بطريقة رونغه–كوتا الخاصّة بها من المرتبة الرابعة بخطوة \\(h = 1/9000\\) s على المنضدة و\\(1/4500\\) s في الحديقة. وعلى المنضدة تقيس \\(\\delta/2\\pi\\) للمدار الدوّار ذي 7 فصوص عند \\((-30.04,\\ 2.52)\\) ضمن \\(4\\times10^{-5}\\) من \\(4/7\\) على مدى 64 فصًّا: يؤكّد المتصفّح الانغلاقَ الذي وجده البحث المُجرى مسبقًا."
+ },
+ "c17745648387": {
+  "src": "The kick \\(\\mathbf p = (-28.032,\\ 0.476)\\) kg·m²/s gives the energy \\(E = 689.0\\) J, 17.6 times the 39.2 J it takes to lift both rods straight up. The tip draws seven lobes and returns in \\(T = 0.794\\) s; after seven lobes the state differs from the start by \\(1.8\\times10^{-11}\\).",
+  "tr": "الضربة \\(\\mathbf p = (-28.032,\\ 0.476)\\) kg·m²/s تعطي الطاقة \\(E = 689.0\\) J، أي 17.6 ضعفًا من الـ 39.2 J اللازمة لرفع القضيبين عموديًّا إلى الأعلى. يرسم الطرف سبعة فصوص ويعود بعد \\(T = 0.794\\) s؛ وبعد سبعة فصوص تختلف الحالة عن البداية بمقدار \\(1.8\\times10^{-11}\\)."
+ },
+ "c63590b07d2d": {
+  "src": "The garden",
+  "tr": "الحديقة"
+ },
+ "c8f51829001d": {
+  "src": "If the angle between the arms keeps turning, the tip runs out to the rim, back through the pivot, out to the rim on the other side, and so on. One full turn of \\(\\Delta\\) draws one lobe, a loop through the centre. The tip of that lobe lies in the direction of the lower rod at the moment the arms are lined up. Call \\(\\delta\\) the angle the lower rod turns between two such moments. Then the next lobe tip is \\(\\delta\\) further round, and the rotating orbit closes after \\(k\\) lobes exactly when",
+  "tr": "إذا ظلّت الزاوية بين الذراعين تدور، جرى الطرف إلى الحافّة، ثم عاد عبر المِفصل، ثم خرج إلى الحافّة في الجهة الأخرى، وهكذا. ودورة كاملة واحدة لـ \\(\\Delta\\) ترسم فصًّا واحدًا، أي عروة تمرّ بالمركز. ويقع رأس ذلك الفصّ في اتجاه القضيب السفلي لحظةَ اصطفاف الذراعين. لنسمِّ \\(\\delta\\) الزاوية التي يدورها القضيب السفلي بين لحظتين من هذا النوع. عندئذٍ يكون رأس الفصّ التالي أبعد بمقدار \\(\\delta\\) حول الدائرة، وينغلق المدار الدوّار بعد \\(k\\) فصًّا تمامًا حين"
+ },
+ "cc8c38099c70": {
+  "src": "The edge of this region is two straight lines through the origin, \\(p_1 = (19 \\mp 4\\sqrt{21})\\,p_2\\), which is \\(p_1 = 0.6697\\,p_2\\) and \\(p_1 = 37.33\\,p_2\\). They are the two arms of the X in Fig. 13's chaos map.",
+  "tr": "حدّ هذه المنطقة خطّان مستقيمان يمرّان بالمبدأ، \\(p_1 = (19 \\mp 4\\sqrt{21})\\,p_2\\)، أي \\(p_1 = 0.6697\\,p_2\\) و\\(p_1 = 37.33\\,p_2\\). وهما ذراعا حرف X في خريطة الفوضى للشكل 13."
+ },
+ "cce6749acd7c": {
+  "src": "<span class=\"psec__n\">04</span>The butterfly",
+  "tr": "<span class=\"psec__n\">04</span>الفراشة"
+ },
+ "cf0024eef470": {
+  "src": "Study notes · Fig. 13 · periodic orbits",
+  "tr": "ملاحظات دراسية · الشكل 13 · المدارات الدورية"
+ },
+ "d1622a8321e0": {
+  "src": "Phyein Usul, home page",
+  "tr": "Phyein Usul، الصفحة الرئيسية"
+ },
+ "d6d88c680233": {
+  "src": "Which kick makes a double pendulum draw a rotating orbit that closes on itself, or a butterfly? Every pendulum here hangs straight down and is kicked once. Each kick below was found by computation, closed to a ten-billionth, and is drawn live from Hamilton's equations.",
+  "tr": "أيّ ضربة تجعل النوّاس المزدوج يرسم مدارًا دوّارًا ينغلق على نفسه، أو فراشة؟ كلّ نوّاس هنا يتدلّى عموديًّا إلى الأسفل ويُضرب مرّة واحدة. كلّ ضربة أدناه وُجدت بالحساب، وانغلق مدارها إلى حدود جزء من عشرة مليارات، وهي مرسومة حيًّا من معادلات هاملتون."
+ },
+ "d929322e4b16": {
+  "src": "Fig.",
+  "tr": "الشكل"
+ },
+ "db18202a0930": {
+  "src": "\\(\\mathbf p = (3.557,\\ 12.211)\\) kg·m²/s, \\(E = 390.8\\) J. The lobe direction swings out to \\(\\pm135.6°\\), the tip draws 24 lobes and returns in \\(T = 2.659\\) s; the state closes to \\(9\\times10^{-12}\\). Its trace is 2.000: neutral.",
+  "tr": "\\(\\mathbf p = (3.557,\\ 12.211)\\) kg·m²/s، \\(E = 390.8\\) J. يتأرجح اتجاه الفصوص حتى \\(\\pm135.6°\\)، ويرسم الطرف 24 فصًّا ويعود بعد \\(T = 2.659\\) s؛ وتنغلق الحالة إلى حدود \\(9\\times10^{-12}\\). أثرها 2.000: محايدة."
+ },
+ "dc10fefeb16e": {
+  "src": "A rotating orbit of \\(k\\) lobes is closed if, after \\(k\\) turns of \\(\\Delta\\), the pendulum is back where it started: hanging straight down, \\(\\theta_2\\) a whole number of turns, with the same momenta. Energy is conserved, so once \\(p_1\\) matches, \\(p_2\\) matches too. That leaves two conditions for the two unknowns of the kick:",
+  "tr": "المدار الدوّار ذو \\(k\\) فصًّا مغلقٌ إذا عاد النوّاس، بعد \\(k\\) دورة لـ \\(\\Delta\\)، إلى حيث بدأ: متدلّيًا عموديًّا إلى الأسفل، و\\(\\theta_2\\) عددًا صحيحًا من الدورات، بالزخمين أنفسهما. الطاقة محفوظة، فمتى تطابق \\(p_1\\) تطابق \\(p_2\\) أيضًا. فيبقى شرطان للمجهولين في الضربة:"
+ },
+ "de25622f48b5": {
+  "src": "where \\(t_k\\) is the moment of the \\(k\\)-th alignment. We solve (4) by Newton's method, starting from the gravity-free rotating orbit at a kick strength of 18 or 30 kg·m²/s, and integrate with an eighth-order Runge–Kutta method (DOP853) at a relative tolerance of \\(10^{-11}\\). Every orbit in the garden closes to better than \\(10^{-9}\\).",
+  "tr": "حيث \\(t_k\\) لحظة الاصطفاف ذي الرتبة \\(k\\). نحلّ (4) بطريقة نيوتن، بدءًا من المدار الدوّار بلا ثقالة عند شدّة ضربة 18 أو 30 kg·m²/s، ونكامل بطريقة رونغه–كوتا من المرتبة الثامنة (DOP853) بتسامح نسبي \\(10^{-11}\\). كلّ مدار في الحديقة ينغلق بدقّة أفضل من \\(10^{-9}\\)."
+ },
+ "dfa73ac0d42b": {
+  "src": "Time scale",
+  "tr": "مقياس الزمن"
+ },
+ "e6bd97354f5b": {
+  "src": "Numa Koudsie · study notes, 8 November 2026; the full lecture note on Fig. 13 will build on them",
+  "tr": "نعمة سائر قدسية · ملاحظات دراسية، 8 تشرين الثاني/نوفمبر 2026؛ وستُبنى عليها مذكّرة المحاضرة الكاملة عن الشكل 13"
+ },
+ "eb0cf40a4738": {
+  "src": "Click to choose the kick (p1, p2)",
+  "tr": "انقر لتختار الضربة (p1, p2)"
+ },
+ "ec3c4109a8cc": {
+  "src": "δ / 2π, mod 1",
+  "tr": "δ / 2π، بترديد 1"
+ },
+ "f2a11aec44bd": {
+  "src": "energy <i>E</i>",
+  "tr": "الطاقة <i>E</i>"
+ },
+ "f4541bb2ea0f": {
+  "src": "Every pendulum on this page starts hanging straight down, \\(\\theta_1 = \\theta_2 = 0\\). The arms are lined up, so the start is itself a lobe tip: every rotating orbit here has a lobe pointing straight down. The arms fold through only for some kicks. For the others \\(\\Delta\\) rocks back and forth without reaching \\(\\pi\\), the tip never passes the pivot, and the pendulum draws rings instead of lobes.",
+  "tr": "كلّ نوّاس في هذه الصفحة يبدأ متدلّيًا عموديًّا إلى الأسفل، \\(\\theta_1 = \\theta_2 = 0\\). الذراعان مصطفّان، فالبداية نفسها رأسُ فصّ: لكلّ مدار دوّار هنا فصٌّ يشير إلى الأسفل مباشرة. ولا ينطوي الذراعان حتى العبور إلا لبعض الضربات. أما لغيرها فتتأرجح \\(\\Delta\\) ذهابًا وإيابًا من دون أن تبلغ \\(\\pi\\)، ولا يمرّ الطرف بالمِفصل أبدًا، فيرسم النوّاس حلقات بدل الفصوص."
+ },
+ "f5cbdf6bfb51": {
+  "src": "Contents",
+  "tr": "المحتويات"
+ },
+ "f72f0eda6052": {
+  "src": "Simulations",
+  "tr": "المحاكاة"
+ },
+ "f8ae0af6b842": {
+  "src": "Key result · without gravity",
+  "tr": "النتيجة الأساسية · من دون ثقالة"
+ },
+ "fd0b39d8a2b9": {
+  "src": "Without gravity the pendulum is a free, jointed stick spinning about the pivot. Nothing outside twists it, so its total angular momentum \\(p_1 + p_2\\) stays constant. It also has no length scale in time: if a motion \\(\\theta(t)\\) is possible with the kick \\(\\mathbf p\\), then \\(\\theta(\\lambda t)\\) is possible with the kick \\(\\lambda\\mathbf p\\), because every term of the kinetic energy scales with \\(\\lambda^2\\). Kick twice as hard and the same curve is drawn twice as fast. So \\(\\delta\\) depends only on the direction of the kick, the angle \\(\\alpha\\) in \\(\\mathbf p = |\\mathbf p|(\\cos\\alpha, \\sin\\alpha)\\).",
+  "tr": "من دون ثقالة يكون النوّاس عصًا حرّة ذات مِفصل تدور حول المِفصل الثابت. لا شيء من الخارج يلويها، فيبقى زخمها الزاوي الكلّي \\(p_1 + p_2\\) ثابتًا. وليس لها كذلك مقياس طول في الزمن: إذا كانت الحركة \\(\\theta(t)\\) ممكنة بالضربة \\(\\mathbf p\\)، كانت \\(\\theta(\\lambda t)\\) ممكنة بالضربة \\(\\lambda\\mathbf p\\)، لأنّ كلّ حدّ من الطاقة الحركية يتغيّر بالتناسب مع \\(\\lambda^2\\). اضرب بضعف القوّة يُرسَم المنحني نفسه بضعف السرعة. لذا فإنّ \\(\\delta\\) لا يعتمد إلا على اتجاه الضربة، أي الزاوية \\(\\alpha\\) في \\(\\mathbf p = |\\mathbf p|(\\cos\\alpha, \\sin\\alpha)\\)."
+ }
+}

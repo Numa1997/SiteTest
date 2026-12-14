@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <script>/* since 13 December 2026 this page lives inside the Fig. 13 story: a visit to its own address goes to its station there, which opens; the story itself loads it with ?embed=1 */ if (new URLSearchParams(location.search).get('embed') !== '1' && window.top === window) location.replace('momentum-spirographs.html#hunt');</script>
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Die Jagd nach periodischen Bahnen · Numa Koudsie</title>
+    <meta name="description" content="Welcher Stoß lässt ein Doppelpendel eine geschlossene Kurve zeichnen: eine rotierende periodische Bahn oder einen Schmetterling? Jede Antwort hier ist eine periodische Bahn, gefunden mit dem Newton-Verfahren, auf ein Zehnmilliardstel geschlossen und live gezeichnet.">
+    <meta name="theme-color" content="#f5f1ea">
+    <link rel="stylesheet" href="../../styles/motion.css">
+    <link rel="stylesheet" href="../../styles/sim.css">
+    <link rel="stylesheet" href="../../styles/fold.css"><link rel="stylesheet" href="../../styles/i18n.css"><script src="../../scripts/flip.js"></script><link rel="alternate" hreflang="en" href="https://phyeinusul.com/simulations/flower-hunt.html" /><link rel="alternate" hreflang="de" href="https://phyeinusul.com/de/simulations/flower-hunt.html" /><link rel="alternate" hreflang="ar" href="https://phyeinusul.com/ar/simulations/flower-hunt.html" /><link rel="alternate" hreflang="x-default" href="https://phyeinusul.com/simulations/flower-hunt.html" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
+    <style>
+        .sim, .sim-top { max-width: 1560px; }
+        .garden { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; padding: 12px; background: #140d10; border-radius: 10px 10px 0 0; }
+        .tile { all: unset; cursor: pointer; display: flex; flex-direction: column; border: 1px solid #3a2a2e; border-radius: 8px; overflow: hidden; background: #140d10; }
+        .tile:focus-visible, .tile.is-on { outline: 2px solid var(--accent-rose); outline-offset: 1px; }
+        .tile canvas { display: block; width: 100%; aspect-ratio: 1 / 1; }
+        .tile__cap { padding: 6px 8px 8px; font: 11px/1.45 var(--mono); color: #e9d9cf; border-top: 1px solid #3a2a2e; }
+        .tile__cap b { color: #f3d6da; font-weight: 500; }
+        .tile__cap .st { color: #b9a59b; }
+        .bench { display: grid; gap: 18px; }
+        @media (min-width: 901px) { .bench { grid-template-columns: minmax(0, 1fr) 360px; } }
+        .bench__plate { position: relative; aspect-ratio: 1 / 1; margin: 0 auto; width: min(100%, 78vh); background: #140d10; border-radius: 10px 10px 0 0; }
+        .bench__plate.is-paper { background: var(--card); }
+        .bench__plate canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .picker { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #140d10; border: 1px solid var(--line-strong, #cdc1ae); border-radius: 6px; cursor: crosshair; }
+        .picker canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .chart { width: 100%; aspect-ratio: 16 / 10; background: #fff; border: 1px solid var(--line-strong, #cdc1ae); border-radius: 6px; display: block; }
+        .read { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font: 12px/1.5 var(--mono); color: var(--ink-2); margin: 0; }
+        .read dt { color: var(--muted); }
+        .read dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+        .verdict { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink); min-height: 3em; }
+        .seg { display: inline-flex; border: 1px solid var(--line-strong, #cdc1ae); border-radius: 8px; overflow: hidden; }
+        .seg .btn { border: 0; border-radius: 0; margin: 0; }
+        .seg .btn + .btn { border-left: 1px solid var(--line-strong, #cdc1ae); }
+        .seg .btn.is-on { background: var(--accent); color: var(--card); }
+        .figtitle { font-family: var(--serif); font-size: 30px; font-weight: 400; margin: 34px 0 10px; color: var(--ink); }
+    </style>
+    <script>if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');</script>
+    <style>
+        /* ?embed=1: inside a frame of the Fig. 13 page, only the figure and its controls; the frame is given this page's height */
+        .embed body { background: transparent; }
+        .embed .sim-top, .embed .sim__head, .embed .paper, .embed .more13 { display: none; }
+        .embed .sim { padding: 0; margin: 0; max-width: none; }
+    </style>
+
+    <script src="../../scripts/i18n/strings-de.js"></script>
+    <meta name="translated-from" content="English public/simulations/flower-hunt.html, commit 6b0af11+" />
+  </head>
+<body>
+    <header class="sim-top">
+        <span style="display:inline-flex;align-items:center;gap:14px"><a href="../index.html" aria-label="Phyein Usul, Startseite" style="display:inline-block;line-height:0"><img src="../../images/phyein-usul-mark.svg" alt="Phyein Usul" width="87" height="48"></a><a href="../simulations.html">← Alle Simulationen</a></span>
+        <nav class="sim-nav" aria-label="Simulationen">
+            <span>Abb.</span>
+            <a href="Circular Wave Interference Visualization.html">1</a>
+            <a href="Double Pendulum.html">2</a>
+            <a href="Interactive Double-Slit Experiment Visualization.html">3</a>
+            <a href="Transverse and longitudinal waves.html">4</a>
+            <a href="water-wave.html">5</a>
+            <a href="wave-interference.html">6</a>
+            <a href="phasor-sums.html">7</a>
+            <a href="draw-decompose.html">8</a>
+            <a href="driven-oscillator.html">9</a>
+            <a href="wind-turbine.html">10</a>
+            <a href="pendulum-control.html">11</a> <a href="../../simulations/guinness-kaggle.html">12</a> <a href="momentum-spirographs.html" aria-current="page">13</a> <a href="../../simulations/schrodinger-sphere.html">14</a> <a href="../../simulations/resonant-tunnelling.html">15</a> <a href="../../simulations/guinness-cart-control.html">16</a> <a href="../../simulations/living-scenes.html">17</a>
+        </nav><span class="lang-switch" role="group" aria-label="Sprache" translate="no"><a href="../../simulations/flower-hunt.html" hreflang="en" lang="en">English</a> · <a href="../../de/simulations/flower-hunt.html" hreflang="de" lang="de" aria-current="page">Deutsch</a> · <a href="../../ar/simulations/flower-hunt.html" hreflang="ar" lang="ar" dir="rtl">العربية</a></span>
+    </header>
+    <noscript><p style="padding:16px">Diese Studie braucht JavaScript.</p></noscript>
+
+    <main class="sim">
+        <div class="sim__head">
+            <p class="sim__num">Abb. 13 · Studie · periodische Bahnen</p>
+            <h1>Die Jagd nach periodischen Bahnen<span class="dot">.</span></h1>
+            <p class="sim__lede">Welcher Stoß lässt ein Doppelpendel eine rotierende Bahn zeichnen, die sich in sich schließt, oder einen Schmetterling? Jedes Pendel hier hängt senkrecht nach unten und wird einmal angestoßen. Jeder Stoß unten wurde durch Rechnung gefunden, auf ein Zehnmilliardstel geschlossen, und wird live aus den Hamiltonschen Gleichungen gezeichnet.</p>
+        </div>
+
+        <h2 class="figtitle">Der Garten</h2>
+        <figure class="stage">
+            <div class="garden" id="garden" aria-label="Rotierende periodische Bahnen und Schmetterlinge, die die Jagd gefunden hat; wählen Sie eine aus, um sie unten auf dem Prüfstand zu untersuchen"></div>
+            <figcaption class="stage__cap">
+                <span><b>Abb. 13.2</b> · Jede Kachel ist ein Pendel aus gleichen homogenen Stäben (1 kg, 1 m), gestartet bei <i>θ</i><sub>1</sub> = <i>θ</i><sub>2</sub> = 0 mit dem angezeigten Stoß (<i>p</i><sub>1</sub>, <i>p</i><sub>2</sub>) in kg·m²/s. Wählen Sie eine Kachel, um sie auf den Prüfstand zu stellen.</span>
+            </figcaption>
+        </figure>
+
+        <h2 class="figtitle">Der Prüfstand</h2>
+        <div class="bench">
+            <figure class="stage" style="margin:0">
+                <div class="bench__plate" id="plate"><canvas id="bcv" aria-label="Der Weg der Spitze des Pendels auf dem Prüfstand, als Langzeitbelichtung gezeichnet"></canvas><canvas id="brods" aria-hidden="true"></canvas></div>
+                <figcaption class="stage__cap">
+                    <span><b>Abb. 13.3</b> · ein Pendel, der Weg seiner Spitze als Langzeitbelichtung; der Punkt ist der Drehpunkt</span>
+                    <span id="b-t"><i>t</i> = 0.00 s</span>
+                </figcaption>
+            </figure>
+            <aside class="panel" aria-label="Bedienelemente des Prüfstands">
+                <div class="panel__group">
+                    <p class="panel__label">Start</p>
+                    <div class="actions" style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button type="button" class="btn" id="b-play">Pause</button>
+                        <button type="button" class="btn btn--ghost" id="b-restart">Neustart</button>
+                    </div>
+                    <label class="switch"><span>Stäbe zeigen</span><input type="checkbox" id="b-rods"></label>
+                    <div class="seg" role="group" aria-label="Platte"><button type="button" class="btn btn--ghost is-on" id="b-night">Nachtplatte</button><button type="button" class="btn btn--ghost" id="b-paper">Papierplatte</button></div>
+                    <label class="ctl">
+                        <span class="ctl__row"><span>Zeitmaßstab</span><output id="b-speed-out">1.00×</output></span>
+                        <input type="range" id="b-speed" min="0.1" max="1" step="0.05" value="1">
+                    </label>
+                </div>
+                <div class="panel__group">
+                    <p class="panel__label">Der Stoß</p>
+                    <div class="picker" id="picker" title="Klicken Sie, um den Stoß (p1, p2) zu wählen"><canvas id="pmap" aria-hidden="true"></canvas><canvas id="pmark" aria-label="Impulsraum: Klicken Sie, um den Stoß zu wählen"></canvas></div>
+                    <p class="eqnote" style="margin:6px 0 10px">Impulsraum, <i>p</i><sub>1</sub> waagerecht (±35.6), <i>p</i><sub>2</sub> nach oben (±20). Das Leuchten markiert Chaos (Zwillingspendel trennen sich). Klicken Sie, um einen Stoß zu wählen.</p>
+                    <label class="ctl">
+                        <span class="ctl__row"><span><i>p</i><sub>1</sub></span><output id="b-p1-out"></output></span>
+                        <input type="range" id="b-p1" min="-35.56" max="35.56" step="0.001">
+                    </label>
+                    <label class="ctl">
+                        <span class="ctl__row"><span><i>p</i><sub>2</sub></span><output id="b-p2-out"></output></span>
+                        <input type="range" id="b-p2" min="-20" max="20" step="0.001">
+                    </label>
+                </div>
+                <div class="panel__group">
+                    <p class="panel__label">Was das Pendel tut</p>
+                    <dl class="read">
+                        <dt>Energie <i>E</i></dt><dd id="r-E">–</dd>
+                        <dt>Schleifen bisher</dt><dd id="r-n">–</dd>
+                        <dt>mittlerer Schleifenschritt δ</dt><dd id="r-d">–</dd>
+                        <dt>δ / 2π, mod 1</dt><dd id="r-nu">–</dd>
+                        <dt>nächste rotierende Bahn</dt><dd id="r-qk">–</dd>
+                        <dt>Schwingen der Schleifen</dt><dd id="r-w">–</dd>
+                    </dl>
+                    <p class="verdict" id="r-verdict"></p>
+                </div>
+                <div class="panel__group">
+                    <p class="panel__label">Ohne Schwerkraft: δ/2π für jede Stoßrichtung</p>
+                    <canvas class="chart" id="chart" aria-label="Diagramm: der Schleifenschritt delta geteilt durch zwei pi, mod 1, gegen die Stoßrichtung alpha, berechnet ohne Schwerkraft; Punkte markieren geschlossene rotierende Bahnen; die senkrechte Linie ist der Stoß auf dem Prüfstand"></canvas>
+                    <p class="eqnote" style="margin:6px 0 0">Linie: g = 0, aus <code>tools/fig13/hunt.py</code>. Weinrote Punkte: geschlossene rotierende Bahnen bei g = 0 (k ≤ 8). Rosa Ring: dieser Stoß, gemessen mit Schwerkraft.</p>
+                </div>
+            </aside>
+        </div>
+
+        <article class="paper" id="paper" aria-labelledby="paper-title">
+            <header class="paper__head">
+                <p class="paper__kicker">Studiennotizen · Abb. 13 · periodische Bahnen</p>
+                <h2 class="paper__title" id="paper-title">Die Jagd nach dem Pendel der rotierenden Bahn</h2>
+                <p class="paper__by">Numa Koudsie · Studiennotizen, 8. November 2026; das vollständige Skript zu Abb. 13 wird auf ihnen aufbauen</p>
+                <div class="paper__abstract"><b>Zusammenfassung.</b> Ein Doppelpendel, das still hängt und einmal angestoßen wird, zeichnet mit der Spitze seines unteren Stabs eine Kurve. Für die meisten Stöße schließt sich die Kurve nie. Wir zeigen, dass die Spitze jedes Mal eine Schleife zeichnet, wenn die Arme durchklappen, dass ohne Schwerkraft eine einzige Zahl, die Richtung des Stoßes, entscheidet, wie weit sich jede neue Schleife weiterdreht, und dass sich eine rotierende Bahn schließt, wenn diese Drehung ein rationaler Teil eines Vollkreises ist. Mit Schwerkraft finden wir die geschlossenen rotierenden Bahnen exakt, als periodische Bahnen, mit dem Newton-Verfahren, und wir messen, welche von ihnen einen kleinen Stoß überstehen. Ein Schmetterling erweist sich als Pendel im Pendel: Die Richtung der Schleifen schwingt um die Senkrechte nach unten hin und her.</div>
+            </header>
+            <div class="paper__grid">
+                <nav class="paper__toc" aria-label="Inhalt">
+                    <p>Inhalt</p>
+                    <ol>
+                        <li><a href="#h-petal"><span>1</span>Woher eine Schleife kommt</a></li>
+                        <li><a href="#h-g0"><span>2</span>Ohne Schwerkraft entscheidet eine Zahl</a></li>
+                        <li><a href="#h-g"><span>3</span>Mit Schwerkraft: geschlossene Bahnen</a></li>
+                        <li><a href="#h-bfly"><span>4</span>Der Schmetterling</a></li>
+                        <li><a href="#h-check"><span>5</span>Woher wir es wissen</a></li>
+                        <li><a href="#h-src"><span>6</span>Quellen und Dank</a></li>
+                    </ol>
+                </nav>
+                <div class="paper__body">
+                    <section class="psec" id="h-petal">
+                        <h3><span class="psec__n">01</span>Woher eine Schleife kommt</h3>
+                        <p class="psec__lead">Bringen Sie Ihren Unterarm in eine Linie mit dem Oberarm, und Ihre Hand ist so weit von der Schulter entfernt, wie es geht. Beugen Sie den Ellbogen ganz, und Ihre Hand kommt zur Schulter zurück. Ein Doppelpendel tut dasselbe mit seiner Spitze.</p>
+                        <p>Jeder Stab hat die Länge \(l\), der obere Stab bildet den Winkel \(\theta_1\) mit der nach unten zeigenden Senkrechten und der untere Stab den Winkel \(\theta_2\). Die Spitze ist die Summe zweier Pfeile der Länge \(l\). Als komplexe Zahl geschrieben, mit der reellen Achse nach unten und der imaginären Achse nach rechts,</p>
+                        \[ z_{\text{tip}} = l\,e^{i\theta_1} + l\,e^{i\theta_2} = 2l\cos\frac{\Delta}{2}\;e^{i\psi}, \qquad \Delta = \theta_1 - \theta_2,\quad \psi = \frac{\theta_1 + \theta_2}{2}. \tag{1} \]
+                        <p>Um die zweite Form zu sehen, ziehen Sie \(e^{i\psi}\) aus beiden Termen heraus: Übrig bleibt \(l(e^{i\Delta/2} + e^{-i\Delta/2}) = 2l\cos(\Delta/2)\). Die Spitze liegt also im Abstand \(2l\,|\cos(\Delta/2)|\) vom Drehpunkt. Wenn die Arme in einer Linie stehen (\(\Delta = 0\) oder eine ganze Zahl von Umdrehungen), ist die Spitze am Rand, \(2l\) entfernt. Wenn sie zusammenklappen (\(\Delta = \pi\)), ist die Spitze am Drehpunkt.</p>
+                        <p>Dreht sich der Winkel zwischen den Armen immer weiter, läuft die Spitze hinaus zum Rand, zurück durch den Drehpunkt, hinaus zum Rand auf der anderen Seite und so fort. Eine volle Umdrehung von \(\Delta\) zeichnet eine Schleife, eine Schlinge durch die Mitte. Die Spitze dieser Schleife liegt in der Richtung des unteren Stabs in dem Moment, in dem die Arme in einer Linie stehen. Nennen Sie \(\delta\) den Winkel, um den sich der untere Stab zwischen zwei solchen Momenten dreht. Dann liegt die nächste Schleifenspitze \(\delta\) weiter herum, und die rotierende Bahn schließt sich nach \(k\) Schleifen genau dann, wenn</p>
+                        \[ \frac{\delta}{2\pi} = \frac{q}{k} \pmod 1, \qquad q, k \text{ whole numbers with no common factor}. \tag{2} \]
+                        <p>Jedes Pendel auf dieser Seite startet senkrecht nach unten hängend, \(\theta_1 = \theta_2 = 0\). Die Arme stehen in einer Linie, also ist der Start selbst eine Schleifenspitze: Jede rotierende Bahn hier hat eine Schleife, die senkrecht nach unten zeigt. Die Arme klappen nur bei manchen Stößen durch. Bei den anderen schaukelt \(\Delta\) hin und her, ohne \(\pi\) zu erreichen, die Spitze kommt nie am Drehpunkt vorbei, und das Pendel zeichnet Ringe statt Schleifen.</p>
+                    </section>
+
+                    <section class="psec" id="h-g0">
+                        <h3><span class="psec__n">02</span>Ohne Schwerkraft entscheidet eine Zahl</h3>
+                        <p class="psec__lead">Bei einem harten Stoß ist die Schwerkraft eine kleine Korrektur. Schalten Sie die Schwerkraft also zuerst ab.</p>
+                        <p>Ohne Schwerkraft ist das Pendel ein freier, gegliederter Stock, der sich um den Drehpunkt dreht. Nichts von außen verdreht ihn, also bleibt sein Gesamtdrehimpuls \(p_1 + p_2\) konstant. Er hat auch keinen Maßstab in der Zeit: Ist eine Bewegung \(\theta(t)\) mit dem Stoß \(\mathbf p\) möglich, dann ist \(\theta(\lambda t)\) mit dem Stoß \(\lambda\mathbf p\) möglich, weil jeder Term der kinetischen Energie mit \(\lambda^2\) skaliert. Stoßen Sie doppelt so kräftig, und dieselbe Kurve wird doppelt so schnell gezeichnet. Also hängt \(\delta\) nur von der Richtung des Stoßes ab, dem Winkel \(\alpha\) in \(\mathbf p = |\mathbf p|(\cos\alpha, \sin\alpha)\).</p>
+                        <p>Ob die Arme durchklappen, folgt allein aus der Energie. Am Start ist für zwei gleiche homogene Stäbe der Masse \(m\) die Energie \(E = \tfrac{6}{7ml^2}(p_1^2 - 3p_1p_2 + 4p_2^2)\). Um durchzuklappen, muss sich der Stock mit zusammengeklappten Armen drehen, wo sein Trägheitsmoment um den Drehpunkt am kleinsten ist, \(\tfrac23 ml^2\). Eine Drehung mit dem Drehimpuls \(p_1+p_2\) kostet dann \(\tfrac{3(p_1+p_2)^2}{4ml^2}\), so wie eine Eiskunstläuferin, die ihre Arme anzieht, sich schneller dreht und dafür Energie aufbringen muss. Die Arme klappen durch, wenn der Stoß mehr als das liefert:</p>
+                        \[ 3p_1^2 - 114\,p_1p_2 + 75\,p_2^2 > 0 . \tag{3} \]
+                        <p>Der Rand dieses Gebiets sind zwei gerade Linien durch den Ursprung, \(p_1 = (19 \mp 4\sqrt{21})\,p_2\), also \(p_1 = 0.6697\,p_2\) und \(p_1 = 37.33\,p_2\). Sie sind die beiden Arme des X in der Chaoskarte von Abb. 13.</p>
+                        <p>Wir integrieren eine Umdrehung von \(\Delta\) für 1800 Stoßrichtungen im Abstand von 0.1° und lesen \(\delta(\alpha)\) ab. Das ist die Kurve im Diagramm des Prüfstands. Löst man (2) auf ihr, ergeben sich 80 Richtungen für rotierende Bahnen mit 2 bis 12 Schleifen.</p>
+                        <div class="pbox"><span class="pbox__t">Hauptergebnis · ohne Schwerkraft</span><p>Die Form einer rotierenden Bahn ist allein durch die Richtung des Stoßes festgelegt. Ihre Größe in der Zeit bestimmt die Stärke des Stoßes. Geschlossene rotierende Bahnen liegen bei den Richtungen, in denen \(\delta/2\pi\) ein Bruch \(q/k\) ist.</p></div>
+                    </section>
+
+                    <section class="psec" id="h-g">
+                        <h3><span class="psec__n">03</span>Mit Schwerkraft: geschlossene Bahnen</h3>
+                        <p class="psec__lead">Die Schwerkraft zerstört beide Symmetrien: die Skalierung der Zeit und die Freiheit, die rotierende Bahn zu drehen. Eine geschlossene rotierende Bahn muss nun als ganze Bahn gefunden werden.</p>
+                        <p>Eine rotierende Bahn mit \(k\) Schleifen ist geschlossen, wenn das Pendel nach \(k\) Umdrehungen von \(\Delta\) wieder dort ist, wo es begann: senkrecht nach unten hängend, \(\theta_2\) eine ganze Zahl von Umdrehungen, mit denselben Impulsen. Die Energie ist erhalten, also stimmt, sobald \(p_1\) übereinstimmt, auch \(p_2\) überein. Damit bleiben zwei Bedingungen für die zwei Unbekannten des Stoßes:</p>
+                        \[ F(p_1, p_2) = \Bigl( \theta_2(t_k) - 2\pi n,\;\; p_1(t_k) - p_1(0) \Bigr) = (0,\,0), \tag{4} \]
+                        <p>wobei \(t_k\) der Moment der \(k\)-ten Ausrichtung ist. Wir lösen (4) mit dem Newton-Verfahren, ausgehend von der schwerkraftfreien rotierenden Bahn bei einer Stoßstärke von 18 oder 30 kg·m²/s, und integrieren mit einem Runge-Kutta-Verfahren achter Ordnung (DOP853) bei einer relativen Toleranz von \(10^{-11}\). Jede Bahn im Garten schließt sich besser als auf \(10^{-9}\).</p>
+                        <div class="pbox"><span class="pbox__t">Beispiel 3.1 · das Gänseblümchen mit sieben Schleifen</span><p>Der Stoß \(\mathbf p = (-28.032,\ 0.476)\) kg·m²/s ergibt die Energie \(E = 689.0\) J, das 17.6-Fache der 39.2 J, die nötig sind, um beide Stäbe senkrecht nach oben zu heben. Die Spitze zeichnet sieben Schleifen und kehrt nach \(T = 0.794\) s zurück; nach sieben Schleifen weicht der Zustand um \(1.8\times10^{-11}\) vom Start ab.</p></div>
+                        <p>Eine geschlossene Bahn ist nur nützlich, wenn sie einen kleinen Stoß übersteht. Beobachten Sie die Momente, in denen die Arme in einer Linie stehen: Der Zustand dort ist \((\theta_2, p_1)\), und eine rotierende Bahn ist eine Abbildung dieser Ebene auf sich selbst. Ihre Jacobi-Matrix \(J\) hat die Determinante 1, weil die Hamiltonsche Bewegung den Flächeninhalt im Phasenraum erhält. Ist \(|\operatorname{tr} J| < 2\), umkreisen benachbarte Stöße die Bahn und zeichnen nahezu dasselbe Bild: Die Bahn ist <em>stabil</em>. Ist \(|\operatorname{tr} J| > 2\), laufen benachbarte Stöße von ihr weg, und das Bild verschmiert innerhalb weniger Perioden: <em>instabil</em>. Innerhalb von 0.01 um 2 können unsere finiten Differenzen es nicht entscheiden, und wir sagen <em>neutral</em>. Das ist bei hoher Energie häufig, wo die Schwerkraft schwach ist und fast eine ganze Familie von Stößen sich nahezu schließt. Im Garten hat die rotierende Bahn mit 3 Schleifen bei \(\mathbf p = (24.42,\ 0.00)\) den Wert \(\operatorname{tr} J = 1.96\): stabil. Die rotierende Bahn mit 7 Schleifen bei \((7.51,\ 12.34)\) hat \(\operatorname{tr} J = -14.8\): Sie ist absichtlich dabei, damit Sie zusehen können, wie eine instabile rotierende Bahn zerfällt.</p>
+                    </section>
+
+                    <section class="psec" id="h-bfly">
+                        <h3><span class="psec__n">04</span>Der Schmetterling</h3>
+                        <p class="psec__lead">Ein Schmetterling ist eine rotierende Bahn, die sich nicht entscheiden kann, wohin sie zeigen soll.</p>
+                        <p>Nehmen Sie den Stoß \(\mathbf p = (3.556,\ 10)\), eine Zelle des Rasters im Video. Seine Schleifenspitzen zeigen der Reihe nach um 57°, 97°, 119°, 126°, 121°, 104°, 74°, 33°, −14°, … von der Senkrechten nach unten weg. Jede Schleife landet nahe bei der vorigen: Der untere Stab dreht sich zwischen zwei Schleifen um fast eine ganze Umdrehung, also liegt \(\delta/2\pi\) nahe bei 0, der Resonanz mit einer Schleife. Ohne Schwerkraft würden die Schleifen mit gleichmäßiger Rate um den Kreis kriechen. Die Schwerkraft zieht die Richtung der Schleifen zur Senkrechten nach unten, also schwingt sie wie ein Pendel um den tiefsten Punkt, hinaus bis \(\pm126°\) und zurück. Ein Pendel ist an seinen Umkehrpunkten am langsamsten, also häufen sich die Schleifen dort: zwei dichte Fächer, links und rechts. Das sind die Flügel.</p>
+                        <p>Entlang der Linie \(p_1 = 3.556\) ist jeder Stoß von \(p_2 = 7.0\) bis \(17.9\) in diesem Schwingen gefangen (89 von 161 Stößen im Abstand von 0.1). Die Flügel öffnen sich etwa zwischen \(\pm123°\) und \(\pm165°\), am weitesten bei den härtesten Stößen, und eine Schwingung dauert zwischen 10 und 45 Schleifen. Dauert eine Schwingung eine ganze Zahl \(N\) von Schleifen, schließt sich der Schmetterling. Er ist dann eine periodische Bahn mit \(N\) Umdrehungen von \(\Delta\), und (4) findet sie.</p>
+                        <div class="pbox"><span class="pbox__t">Beispiel 4.1 · der Schmetterling mit 24 Schleifen</span><p>\(\mathbf p = (3.557,\ 12.211)\) kg·m²/s, \(E = 390.8\) J. Die Richtung der Schleifen schwingt hinaus bis \(\pm135.6°\), die Spitze zeichnet 24 Schleifen und kehrt nach \(T = 2.659\) s zurück; der Zustand schließt sich auf \(9\times10^{-12}\). Seine Spur ist 2.000: neutral.</p></div>
+                        <p>Die Schmetterlinge mit 12, 14 und 16 Schleifen haben Spuren von 2.39, 2.17 und 2.04: instabil. Das ist zu erwarten. Resonante geschlossene Bahnen treten paarweise auf, eine stabil und eine instabil (der Satz von Poincaré-Birkhoff), und das Newton-Verfahren fand das instabile Mitglied jedes dieser drei Paare. Ihre stabilen Partner sind noch nicht berechnet.</p>
+                    </section>
+
+                    <section class="psec" id="h-check">
+                        <h3><span class="psec__n">05</span>Woher wir es wissen</h3>
+                        <p>Das Modell ist das physikalische Doppelpendel aus zwei gleichen homogenen Stäben, \(m = 1\) kg, \(l = 1\) m, \(g = 9.8\) m/s². Für zwei gleiche Stäbe gehen seine Gleichungen exakt in die von 2swap und von Heyl über (geprüft mit SymPy); die Energie, die Durchklapp-Linien (3) und die Frequenzen kleiner Schwingungen wurden noch einmal mit Wolfram geprüft. Die Suche läuft in <code>tools/fig13/hunt.py</code>, die Stabilität in <code>hunt_inspect.py</code>, die Schmetterlinge in <code>butterfly.py</code>. Die durch Integration gefundenen Durchklapp-Ränder, 0.0262 und 0.9791 rad, stimmen mit (3), 0.0268 und 0.9807 rad, bis auf einen Abtastschritt überein. Die Seite selbst integriert mit ihrem eigenen Runge-Kutta-Verfahren vierter Ordnung bei \(h = 1/9000\) s auf dem Prüfstand und \(1/4500\) s im Garten. Auf dem Prüfstand misst sie \(\delta/2\pi\) für die rotierende Bahn mit 7 Schleifen bei \((-30.04,\ 2.52)\) innerhalb von \(4\times10^{-5}\) um \(4/7\) über 64 Schleifen: Der Browser bestätigt den Schluss, den die Offline-Suche fand.</p>
+                        <p>Was noch nicht gezeigt ist: die stabilen Partner der drei instabilen Schmetterlinge, rotierende Bahnen mit 6 und mit 9 bis 12 Schleifen mit Schwerkraft (das Newton-Verfahren konvergierte von unseren Startstößen aus nicht) und dieselbe Jagd für Punktmassen und ungleiche Stäbe.</p>
+                    </section>
+
+                    <section class="psec" id="h-src">
+                        <h3><span class="psec__n">06</span>Quellen und Dank</h3>
+                        <ul class="prefs">
+                            <li>2swap, <a href="https://www.youtube.com/watch?v=dtjb2OhEQcU">“Double Pendulums are Chaoticn’t”</a> (2025), und sein quelloffener Renderer swaptube. Das Bild von Spirographen über den Impulsraum ist seine Idee; diese Seite ist unsere eigene Herleitung und Rechnung.</li>
+                            <li>J. S. Heyl, <a href="https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf">“The Double Pendulum Fractal”</a> (2008), die Stabgleichungen und das Energieargument für Überschläge, verlinkt in der Videobeschreibung von 2swap.</li>
+                            <li>Drew’s Campfire, <a href="https://www.youtube.com/watch?v=8jVogdTJESw">“Pushing Simulations to the LIMIT to Turn Chaos into Order”</a>, von 2swap als Anregung genannt.</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </article>
+    <script>
+    if (document.documentElement.classList.contains('embed') && parent !== window) {
+        const p = document.getElementById('paper'); if (p) p.remove();                 // its note is in the Fig. 13 page's own note
+        const tell = () => parent.postMessage({ fig13: 'height', h: Math.ceil(document.querySelector('.sim').getBoundingClientRect().bottom + scrollY) + 34 }, location.origin);
+        new ResizeObserver(tell).observe(document.querySelector('.sim')); addEventListener('load', tell); tell();
+    }
+    </script>
+    </main>
+
+    <script src="../../scripts/fold.js"></script>
+    <script src="../../scripts/sim.js"></script>
+    <script src="../../scripts/fig13-engine.js"></script>
+    <script src="../../scripts/fig13-hunt-data.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const DATA = window.FIG13_HUNT, TWO_PI = 2 * Math.PI, AR = 16 / 9, PMAX = 20;
+const RODS = { model: 'rods', m1: 1, m2: 1, l1: 1, l2: 1, g: 9.8 };
+const H = 1 / 9000, REC = 10;                       // bench: RK4 step 0.111 ms; tip recorded every 10 steps (900 per second)
+const HT = 1 / 4500, RECT = 5;                      // garden tiles: step 0.222 ms (energy kept to about 1e-6), tip every 5 steps
+const wrap = a => a - TWO_PI * Math.round(a / TWO_PI);
+
+// ---------------------------------------------------------------------------------------------
+// A pendulum that counts its petals. A petal tip is the moment the arms line up again (D = th1 - th2 crosses 2 pi n);
+// we record th2 there, interpolated inside the step. Petal step = change of th2 from one petal tip to the next.
+// ---------------------------------------------------------------------------------------------
+function Runner(model, p1, p2, h = H, rec = REC) {
+    const r = { s: new Float64Array([0, 0, p1, p2]), t: 0, steps: 0, tips: [0], sgn: 0, next: 0, folds: true, tip: [0, 0] };
+    const o = new Float64Array(4); model.deriv(r.s, o); r.sgn = o[0] - o[1] >= 0 ? 1 : -1; r.next = r.sgn * TWO_PI;
+    r.tip = model.tip(r.s); r.E = model.energy(r.s);
+    r.step = function (onTip) {
+        const D0 = r.s[0] - r.s[1], th20 = r.s[1];
+        model.rk4(r.s, h); r.steps++; r.t = r.steps * h;
+        const D1 = r.s[0] - r.s[1];
+        if ((D1 - r.next) * r.sgn >= 0) {
+            const f = (r.next - D0) / (D1 - D0);
+            r.tips.push(th20 + f * (r.s[1] - th20)); r.next += r.sgn * TWO_PI;
+        }
+        if (r.steps % rec === 0 && onTip) { const x = model.tip(r.s); onTip(r.tip, x); r.tip = x; }
+    };
+    return r;
+}
+
+// ---------------------------------------------------------------------------------------------
+// The garden: one tile per verified flower or butterfly
+// ---------------------------------------------------------------------------------------------
+const tiles = [];
+const garden = $('garden');
+DATA.garden.forEach((g, i) => {
+    const b = document.createElement('button'); b.className = 'tile'; b.type = 'button';
+    const cv = document.createElement('canvas');
+    const name = g.kind === 'butterfly' ? `butterfly · ${g.k} turns` : `rotating orbit · ${g.k} lobes`;
+    b.setAttribute('aria-label', `${name}, kick p1 = ${g.p1.toFixed(3)}, p2 = ${g.p2.toFixed(3)}, ${g.stability}`);
+    const cap = document.createElement('span'); cap.className = 'tile__cap';
+    cap.innerHTML = `<b>${name}</b><br>p = (${g.p1.toFixed(2)}, ${g.p2.toFixed(2)})<br>T = ${g.period.toFixed(3)} s · <span class="st">${g.stability}</span>`;
+    b.append(cv, cap); garden.append(b);
+    const model = window.Fig13.Model(RODS);
+    tiles.push({ g, b, cv, model, plate: null, run: null, tau: Math.max(1.5, 1.4 * g.period) });
+    b.addEventListener('click', () => { load(g.p1, g.p2, i); document.getElementById('plate').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+});
+function startTile(T) { T.plate = window.Fig13.Plate(T.cv, true, 1.5); T.run = Runner(T.model, T.g.p1, T.g.p2, HT, RECT); }
+function tileFrame(T, dt) {
+    const n = Math.round(dt / HT), W = T.plate.W, S = 0.225 * W, c = W / 2;
+    for (let k = 0; k < n; k++) T.run.step((a, x) => T.plate.splat(c + S * a[0], c + S * a[1], c + S * x[0], c + S * x[1]));
+    T.plate.fade(Math.exp(-dt / T.tau)); T.plate.paint();
+    const ctx = T.plate.ctx; ctx.fillStyle = '#7a1f2b'; ctx.beginPath(); ctx.arc(c, c, Math.max(1.5, W / 120), 0, 7); ctx.fill();
+}
+
+// ---------------------------------------------------------------------------------------------
+// The bench
+// ---------------------------------------------------------------------------------------------
+const bModel = window.Fig13.Model(RODS);
+let bPlate = null, bRun = null, running = true, speed = 1, showRods = false, night = true, P1 = 0, P2 = 0, current = -1;
+const plateEl = $('plate'), rodCv = $('brods'), rctx = rodCv.getContext('2d');
+function load(p1, p2, tileIndex) {
+    P1 = p1; P2 = p2; current = tileIndex === undefined ? -1 : tileIndex;
+    tiles.forEach((T, i) => T.b.classList.toggle('is-on', i === current));
+    $('b-p1').value = p1; $('b-p2').value = p2;
+    $('b-p1-out').textContent = p1.toFixed(3) + ' kg·m²/s'; $('b-p2-out').textContent = p2.toFixed(3) + ' kg·m²/s';
+    bRun = Runner(bModel, p1, p2); if (bPlate) bPlate.clear(); lastText = -1; drawMarker(); drawChart();
+}
+function benchFrame(dt) {
+    const sim = dt * speed, n = Math.round(sim / H), W = bPlate.W, Hp = bPlate.H, S = 0.225 * Math.min(W, Hp), c = W / 2, cy = Hp / 2;
+    for (let k = 0; k < n; k++) bRun.step((a, x) => bPlate.splat(c + S * a[0], cy + S * a[1], c + S * x[0], cy + S * x[1]));
+    const tau = current >= 0 ? tiles[current].tau : 2.5;
+    if (sim > 0) bPlate.fade(Math.exp(-sim / tau));
+    bPlate.paint();
+    const ctx = bPlate.ctx; ctx.fillStyle = night ? '#e2a2aa' : '#7a1f2b'; ctx.beginPath(); ctx.arc(c, cy, Math.max(2, W / 160), 0, 7); ctx.fill();
+    rctx.clearRect(0, 0, rodCv.width, rodCv.height);
+    if (showRods) {
+        const s = bRun.s, x1 = c + S * Math.sin(s[0]), y1 = cy + S * Math.cos(s[0]);
+        rctx.strokeStyle = night ? '#fff6ea' : '#7a1f2b'; rctx.globalAlpha = .85; rctx.lineWidth = Math.max(2, W / 200); rctx.lineCap = 'round';
+        rctx.beginPath(); rctx.moveTo(c, cy); rctx.lineTo(x1, y1); rctx.lineTo(x1 + S * Math.sin(s[1]), y1 + S * Math.cos(s[1])); rctx.stroke(); rctx.globalAlpha = 1;
+    }
+}
+
+// ---- what the pendulum is doing: rewritten at most 4 times a second ----
+let lastText = -1, measuredNu = null;
+function nearestFlower(nu) {
+    let best = null;
+    for (let k = 1; k <= 12; k++) for (let q = 0; q < k; q++) {
+        let e = Math.abs(nu - q / k); e = Math.min(e, 1 - e);
+        if (!best || e < best.e - 1e-12) best = { q, k, e };
+    }
+    return best;
+}
+function readouts(now) {
+    if (now - lastText < 250) return; lastText = now;
+    const r = bRun, n = r.tips.length - 1;
+    $('b-t').innerHTML = `<i>t</i> = ${r.t.toFixed(2)} s`;
+    $('r-E').textContent = r.E.toFixed(1) + ' J';
+    $('r-n').textContent = n;
+    if (n < 2) {
+        measuredNu = null;
+        $('r-d').textContent = $('r-nu').textContent = $('r-qk').textContent = $('r-w').textContent = '–';
+        $('r-verdict').textContent = r.t > 3 ? 'The arms do not fold through: the tip never passes the pivot. It draws rings, not petals.' : 'Waiting for lobes…';
+        return;
+    }
+    const delta = r.tips[n] / n, nu = ((delta / TWO_PI) % 1 + 1) % 1; measuredNu = nu;
+    $('r-d').textContent = (delta * 180 / Math.PI).toFixed(2) + '°';
+    $('r-nu').textContent = nu.toFixed(4);
+    const nf = nearestFlower(nu);
+    $('r-qk').textContent = nf.q === 0 ? 'one lobe (q/k = 0)' : `${nf.k} lobes (q/k = ${nf.q}/${nf.k})`;
+    let maxu = 0; for (let i = 1; i <= n; i++) maxu = Math.max(maxu, Math.abs(wrap(r.tips[i])));
+    const caught = maxu < Math.PI * 0.98 && n >= 6 && Math.min(nu, 1 - nu) < 0.2;   // one-petal resonance: each petal lands near the last, and the swing never goes over the top
+    $('r-w').textContent = caught ? '±' + (maxu * 180 / Math.PI).toFixed(1) + '° about straight down' : 'turns all the way round';
+    const v = $('r-verdict');
+    if (caught) v.textContent = _t('Caught: each lobe lands close to the last, and the lobe direction swings about straight down like a pendulum. The petals pile up at the two turning points: wings. A butterfly.');
+    else if (nf.e < 2e-4 && nf.q !== 0) v.textContent = _t('Closes: δ/2π sits within {e} of {q}/{k}, so the tip returns after {k} petals. A {k}-petal flower.', { e: nf.e.toExponential(1), q: nf.q, k: nf.k });
+    else v.textContent = _t('Not closed: δ/2π is {e} away from {q}/{k}, so each round of {k} lobes lands a little further on and the lobes fill a disc.', { e: nf.e.toFixed(4), q: nf.q, k: nf.k });
+    drawChart();
+}
+
+// ---- momentum-space picker over the chaos map ----
+const pmap = $('pmap'), pmark = $('pmark'), mctx = pmap.getContext('2d'), kctx = pmark.getContext('2d');
+const mapImg = new Image(); mapImg.onload = () => drawMap(); mapImg.src = '../../images/fig13/chaos-map-rods-P20.png';
+function sizePicker() {
+    const r = pmark.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const c of [pmap, pmark]) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
+    drawMap(); drawMarker();
+}
+function drawMap() { mctx.clearRect(0, 0, pmap.width, pmap.height); if (mapImg.complete && mapImg.naturalWidth) mctx.drawImage(mapImg, 0, 0, pmap.width, pmap.height); }
+function drawMarker() {
+    const W = pmark.width, Hh = pmark.height; kctx.clearRect(0, 0, W, Hh);
+    kctx.strokeStyle = 'rgba(245,241,234,.25)'; kctx.lineWidth = 1;
+    kctx.beginPath(); kctx.moveTo(W / 2, 0); kctx.lineTo(W / 2, Hh); kctx.moveTo(0, Hh / 2); kctx.lineTo(W, Hh / 2); kctx.stroke();
+    tiles.forEach((T, i) => {
+        const x = (T.g.p1 / (PMAX * AR) + 1) / 2 * W, y = (1 - T.g.p2 / PMAX) / 2 * Hh;
+        kctx.fillStyle = i === current ? '#fff6ea' : 'rgba(226,162,170,.9)'; kctx.beginPath(); kctx.arc(x, y, i === current ? 4 : 2.5, 0, 7); kctx.fill();
+    });
+    const x = (P1 / (PMAX * AR) + 1) / 2 * W, y = (1 - P2 / PMAX) / 2 * Hh;
+    kctx.strokeStyle = '#fff6ea'; kctx.lineWidth = 2; kctx.beginPath(); kctx.arc(x, y, 7, 0, 7); kctx.stroke();
+}
+pmark.addEventListener('click', e => {
+    const r = pmark.getBoundingClientRect();
+    const p1 = ((e.clientX - r.left) / r.width * 2 - 1) * PMAX * AR, p2 = (1 - (e.clientY - r.top) / r.height * 2) * PMAX;
+    load(Math.round(p1 * 1000) / 1000, Math.round(p2 * 1000) / 1000);
+});
+
+// ---- the g = 0 theory chart ----
+const chart = $('chart'), cctx = chart.getContext('2d');
+function sizeChart() { const r = chart.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2); chart.width = Math.round(r.width * dpr); chart.height = Math.round(r.height * dpr); drawChart(); }
+function drawChart() {
+    const W = chart.width, Hh = chart.height, dpr = W / chart.getBoundingClientRect().width || 1;
+    const L = 40 * dpr, R = 14 * dpr, T = 10 * dpr, B = 40 * dpr, w = W - L - R, h = Hh - T - B;
+    const X = a => L + a / Math.PI * w, Y = v => T + (1 - v) * h;
+    cctx.clearRect(0, 0, W, Hh); cctx.font = `${10 * dpr}px "IBM Plex Mono", monospace`; cctx.fillStyle = '#8b8079'; cctx.strokeStyle = '#e6dfd2'; cctx.lineWidth = 1;
+    [[0, '0'], [1 / 4, '1/4'], [1 / 3, '1/3'], [1 / 2, '1/2'], [2 / 3, '2/3'], [3 / 4, '3/4'], [1, '1']].forEach(([v, s]) => {
+        cctx.beginPath(); cctx.moveTo(L, Y(v)); cctx.lineTo(L + w, Y(v)); cctx.stroke(); cctx.textAlign = 'right'; cctx.fillText(s, L - 5 * dpr, Y(v) + 3.5 * dpr);
+    });
+    cctx.textAlign = 'center';
+    [0, 45, 90, 135, 180].forEach(dg => cctx.fillText(dg + '°', X(dg * Math.PI / 180), T + h + 15 * dpr));
+    cctx.fillText(_t('kick direction α = atan2(p₂, p₁)'), L + w / 2, Hh - 4 * dpr);
+    // the curve (mod 1, broken where it wraps or where the arms do not fold through)
+    cctx.strokeStyle = '#3a322e'; cctx.lineWidth = 1.5 * dpr; cctx.beginPath();
+    let pen = false, prev = null;
+    DATA.theory.alpha.forEach((a, i) => {
+        const v0 = DATA.theory.nu[i]; if (v0 === null) { pen = false; return; }
+        const v = ((v0 % 1) + 1) % 1;
+        if (pen && Math.abs(v - prev) < 0.5) cctx.lineTo(X(a), Y(v)); else cctx.moveTo(X(a), Y(v));
+        pen = true; prev = v;
+    });
+    cctx.stroke();
+    cctx.fillStyle = '#7a1f2b';
+    DATA.targets.forEach(t => { cctx.beginPath(); cctx.arc(X(t.alpha), Y(t.q / t.k), 2.5 * dpr, 0, 7); cctx.fill(); });
+    const al = ((Math.atan2(P2, P1) % Math.PI) + Math.PI) % Math.PI;
+    cctx.strokeStyle = '#7a1f2b'; cctx.lineWidth = 1 * dpr; cctx.setLineDash([3 * dpr, 3 * dpr]);
+    cctx.beginPath(); cctx.moveTo(X(al), T); cctx.lineTo(X(al), T + h); cctx.stroke(); cctx.setLineDash([]);
+    if (measuredNu !== null) { cctx.strokeStyle = '#e2a2aa'; cctx.lineWidth = 2.5 * dpr; cctx.beginPath(); cctx.arc(X(al), Y(measuredNu), 5 * dpr, 0, 7); cctx.stroke(); }
+}
+
+// ---- controls ----
+$('b-play').onclick = () => { running = !running; $('b-play').textContent = running ? 'Pause' : 'Play'; };
+$('b-restart').onclick = () => load(P1, P2, current >= 0 ? current : undefined);
+$('b-rods').onchange = e => { showRods = e.target.checked; };
+function setNight(n) { night = n; plateEl.classList.toggle('is-paper', !n); $('b-night').classList.toggle('is-on', n); $('b-paper').classList.toggle('is-on', !n); bPlate.setNight(n); }
+$('b-night').onclick = () => setNight(true); $('b-paper').onclick = () => setNight(false);
+$('b-speed').oninput = e => { speed = +e.target.value; $('b-speed-out').textContent = speed.toFixed(2) + '×'; };
+$('b-p1').oninput = e => load(+e.target.value, P2);
+$('b-p2').oninput = e => load(P1, +e.target.value);
+
+function sizeAll() {
+    tiles.forEach(T => { if (!T.plate) startTile(T); else { T.plate.resize(); } });
+    if (!bPlate) bPlate = window.Fig13.Plate($('bcv'), true); else bPlate.resize();
+    const r = rodCv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2); rodCv.width = Math.round(r.width * dpr); rodCv.height = Math.round(r.height * dpr);
+    sizePicker(); sizeChart();
+}
+let last = null;
+function frame(ts) {
+    const dt = last === null ? 0 : Math.min(0.05, (ts - last) / 1000); last = ts;
+    if (running && dt > 0) { tiles.forEach(T => tileFrame(T, dt)); benchFrame(dt); }
+    readouts(ts); requestAnimationFrame(frame);
+}
+window.addEventListener('resize', sizeAll);
+sizeAll();
+const start = DATA.garden.findIndex(g => g.kind === 'flower' && g.k === 7);
+load(DATA.garden[start].p1, DATA.garden[start].p2, start);
+window.__hunt = {
+    advance(sec) { const n = Math.round(sec / 0.02); for (let i = 0; i < n; i++) { tiles.forEach(T => tileFrame(T, 0.02)); benchFrame(0.02); } lastText = -1; readouts(1e12); },
+    pause() { running = false; }, load, bench: () => bRun, data: DATA
+};
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

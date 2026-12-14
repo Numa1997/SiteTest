@@ -19,7 +19,7 @@
 :root { --bg:#140d10; --ink:#f5f1ea; --ink2:#d9cdc4; --muted:#b9a59b; --accent:#e2a2aa; }
 :root[data-theme="light"] { --bg:#f5f1ea; --ink:#1c1518; --ink2:#3a322e; --muted:#6f635d; --accent:#7a1f2b; }
 html, body { margin:0; background:var(--bg); height:100%; overflow:hidden; }   /* the stage never widens the page, so a phone does not zoom out */
-#stage { position:absolute; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'Instrument Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
+#stage { position:absolute; left:0; top:0; width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:'Instrument Sans',sans-serif; overflow:hidden; transform-origin:0 0; }
 canvas { position:absolute; left:0; top:0; }
 .capt { overflow:hidden;  position:absolute; left:48px; top:1556px; width:984px; font-size:31px; line-height:1.45; color:var(--ink); }
 .capt b { font-weight:400; color:var(--accent); }
@@ -33,7 +33,7 @@ canvas { position:absolute; left:0; top:0; }
   <div class="capt" id="capB"></div>
 </div>
 <script src="pendulum.js"></script>
-<script>
+<script>window._t = window._t || function (s, v) { var r = (window.I18N || {})[s]; if (typeof r !== 'string') r = s; return v ? r.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : r; };
 'use strict';
 const Q = new URLSearchParams(location.search);
 const THEME = Q.get('theme') === 'light' ? 'light' : 'dark';
@@ -146,7 +146,7 @@ function drawScene(g, f) {
     // "For" (italic) and ريم: big in the middle, then docked at the top left
     const forA = ease((f - 0) / 30);
     const fx = lerp(540, 128, dk1), fy = lerp(470, 186, dk1), fs = lerp(120, 78, dk1);
-    g.globalAlpha = forA; g.fillStyle = TH.ink; g.font = `italic ${fs}px "Instrument Serif"`; g.textAlign = 'center'; g.fillText('For', fx, fy); g.globalAlpha = 1;
+    g.globalAlpha = forA; g.fillStyle = TH.ink; g.font = `italic ${fs}px "Instrument Serif"`; g.textAlign = 'center'; g.fillText(_t('For'), fx, fy); g.globalAlpha = 1;
     const s1 = (f - TL.w1) / (TL.w1e - TL.w1), ink1 = ease((f - TL.w1e) / (TL.f1 - TL.w1e)), arr1 = (1 - ease((f - TL.w1e) / 30)) * ease((f - TL.w1 + 10) / 15);
     drawWord(g, r1, s1, lerp(540, 330, dk1), lerp(1010, 150, dk1), lerp(330, 86, dk1), arr1, ink1);
     // فراشتك: big in the middle, then docked at the top right
@@ -224,14 +224,14 @@ function sheet(g, pts) { g.fillStyle = TH.sheet; g.strokeStyle = TH.sheetEdge; g
 let CAPS;
 function captions() {
     CAPS = [
-        [0, '<b>رِيمْ</b>, written by 640 turning arrows. Each one turns a whole number of times while the name is written once; added head to tail, their tip writes it.<br><span class="m">z(s) = Σₖ cₖ · exp(2πi k s), the cₖ from the outline of the name</span>'],
-        [TL.w2 - 20, '<b>فَرَاشَتُكِ</b>: your butterfly. The same 640 arrows, other lengths, other starting angles.'],
-        [TL.p0 - 10, 'The name needed 640 arrows. This butterfly needs only two: the two rods of a double pendulum, kicked once from hanging still.<br><span class="m">z = −i l (exp iθ₁ + exp iθ₂)</span>'],
-        [TL.d1, 'Its height against time, to the right; its sideways position, below. The straight lines join the same instant.'],
-        [TL.r0, 'Turn the paper a quarter turn and the wave becomes the butterfly. The height never changes under the turn, so the line stays level.'],
-        [TL.h1 + 20, 'The upper rod swings like a pendulum, out to ±157°, never over the top, while the lower rod whirls round 24 times. Each time the arm is straight, a petal points along the upper rod.'],
-        [TL.c0, 'It closes because exactly 24 whirls of the lower rod fit into one swing of the upper. Strike it a hair differently and it keeps its wings, but the drawing no longer closes.'],
-        [TL.c0 + 210, 'Why it is not chaos: struck this hard, the motion carries 20 times what gravity can give or take, so gravity only steers it. Struck gently (18 J), two pendulums one part in a million apart disagree by 1 cm within 6 s; these two stay within 0.3 mm for 100 s.'],
+        [0, _t('<b>رِيمْ</b>, written by 640 turning arrows. Each one turns a whole number of times while the name is written once; added head to tail, their tip writes it.<br><span class="m">z(s) = Σₖ cₖ · exp(2πi k s), the cₖ from the outline of the name</span>')],
+        [TL.w2 - 20, _t('<b>فَرَاشَتُكِ</b>: your butterfly. The same 640 arrows, other lengths, other starting angles.')],
+        [TL.p0 - 10, _t('The name needed 640 arrows. This butterfly needs only two: the two rods of a double pendulum, kicked once from hanging still.<br><span class="m">z = −i l (exp iθ₁ + exp iθ₂)</span>')],
+        [TL.d1, _t('Its height against time, to the right; its sideways position, below. The straight lines join the same instant.')],
+        [TL.r0, _t('Turn the paper a quarter turn and the wave becomes the butterfly. The height never changes under the turn, so the line stays level.')],
+        [TL.h1 + 20, _t('The upper rod swings like a pendulum, out to ±157°, never over the top, while the lower rod whirls round 24 times. Each time the arm is straight, a petal points along the upper rod.')],
+        [TL.c0, _t('It closes because exactly 24 whirls of the lower rod fit into one swing of the upper. Strike it a hair differently and it keeps its wings, but the drawing no longer closes.')],
+        [TL.c0 + 210, _t('Why it is not chaos: struck this hard, the motion carries 20 times what gravity can give or take, so gravity only steers it. Struck gently (18 J), two pendulums one part in a million apart disagree by 1 cm within 6 s; these two stay within 0.3 mm for 100 s.')],
     ];
 }
 const memo = {};

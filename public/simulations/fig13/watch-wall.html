@@ -34,7 +34,7 @@ const FILMS = {
     c: { src: '/r2/data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4', poster: '15.webp', s: 544, title: 'A swing you can’t predict' }
 };
 const F = FILMS[Q.get('which')] || FILMS.a;
-v.poster = '../../images/fig13/films/' + F.poster; v.src = F.src; document.title = F.title;
+v.poster = (window.I18N_ROOT || '../../') + 'images/fig13/films/' + F.poster; v.src = F.src; document.title = F.title;
 document.documentElement.dataset.theme = Q.get('theme') || 'dark';
 let total = 0, lastCall = 0, lastF = null, lastT = 0;
 window.FILM = { frames: () => total || 1, restarts: 0 };
