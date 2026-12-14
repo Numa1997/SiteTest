@@ -99,3 +99,13 @@ coordinator says the merged page is live.
   live-catch.html and pendulum.js, where public already had the 12 Dec energy-zero and stability fixes that the sources lack
   (pre-existing drift, not mine; public copies kept).
 - --check exit 0; net test clean except /r2 (local only). Next: commit, PR, merge, live check.
+
+## 14 Dec 01:15 UTC, English slips fixed (coordinator: Numa said correct what is wrong without asking)
+- ch. 09: "the table on the air-hockey table" → "the air-hockey table"; films.py: "chapter 13.4" → "§13.4"; story_build.py: (17.4) linked;
+  ch. 11: duplicated (13.1) removed; ch. 14: "about seven minutes" → "about 400 s (almost seven minutes)", matching §12.6;
+  ch. 15: "on two Kaggle T4 cards" → "run on Kaggle with two T4 graphics cards"; act-2 block: "it must be pushed as well" →
+  "both rods must be pushed, the upper one 1.5 times as hard"; zoom block and fig13-families.js: 291,000 → 291 000;
+  eye_long.py/fig-eyelong.svg and eye-live.html: 823,471 → 823 471 (eye-live fmt() now groups digits with spaces);
+  flower-hunt title "Hunting the rotating orbit pendulum" → "Hunting the rotating orbits of the pendulum".
+- Not changed: "page sec. N" references (they point at the old page, linked at its archived commit).
+- German and Arabic pieces updated with the same fixes; --check exit 0.

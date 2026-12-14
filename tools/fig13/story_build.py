@@ -513,7 +513,7 @@ INSERTS = {  # (chapter, part, 'start'|'end') -> figures the chapters discuss bu
         'breathing ellipse, the fixed dome, the strobe islands, the Jacobi metric derived step by step and tested, the curvature and the beat; '
         'it tells §17.2 to §17.5 as one story. Its 3-D scenes, the dome (from scene 15, "Add the height", near 3:00), say on screen that '
         'the height is \\(Z = \\sqrt{V}\\), the square root of the height energy, raised upward, so \\(\\tilde X^2 + \\tilde Y^2 + Z^2 = E\\) '
-        '(17.4); its unit is \\(\\sqrt{\\mathrm J}\\), which the film shows only through the sums in joules. Colour there names the two motions, '
+        '<a href="#eq-17-4">(17.4)</a>; its unit is \\(\\sqrt{\\mathrm J}\\), which the film shows only through the sums in joules. Colour there names the two motions, '
         'blue and pink, and does not code the height; the green dashed ring is the highest pose, \\(Z = \\sqrt{39.2}\\). Its on-screen letters are those of the earlier page: its \\(J\\), \\(K\\), \\(\\mu\\) and \\(R\\) are this '
         'chapter\'s \\(\\xi\\), \\(\\kappa\\), \\(\\vartheta\\) and \\(\\mathrm{Rot}_0\\). Index <code>notes/fig13/runs/r2/films-ruler.json</code>.', key='film-13'), WATCH_13],
     ('15', '15.6', 'end'): [WATCH_14],

@@ -97,7 +97,7 @@ _t('<p>Switch between this view and the two others: the green lines keep to the 
         { src: 'chaos-zoom2.webp', c: [5.420502917, 2.04028975], hx: .0625, share: 48, watch: 26.67, say: _t('Eight times closer again. The thinner tongues have thinner tongues along their own edges.') },
         { src: 'chaos-zoom3.webp', c: [5.404650052, 2.027496781], hx: .0078125, share: 49, watch: 26.67, say: _t('And again. Still stripes inside stripes, and still about half of the picture is chaotic.') },
         { src: 'chaos-zoom4.webp', c: [5.405337715, 2.027240434], hx: .0009765625, share: 47, watch: 26.67, say: _t('The whole picture is now two thousandths of a unit wide: the difference between two taps no hand could tell apart.') },
-        { src: 'chaos-zoom5.webp', c: [5.405156135, 2.027106665], hx: .0001220703125, share: 46, watch: 26.67, say: _t('The deepest picture, 291,000 times closer than the whole sheet. Dark and bright are still mixed half and half.') }
+        { src: 'chaos-zoom5.webp', c: [5.405156135, 2.027106665], hx: .0001220703125, share: 46, watch: 26.67, say: _t('The deepest picture, 291 000 times closer than the whole sheet. Dark and bright are still mixed half and half.') }
     ];
     const zi = $('zm-img'), zf = $('zm-frame'), zs = $('zm-say'), zr = $('zm-read'), zp = $('zm-play');
     let zk = 0, timer = null;

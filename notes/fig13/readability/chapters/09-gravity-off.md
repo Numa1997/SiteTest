@@ -514,7 +514,7 @@ $\arccos\sqrt{1/5} = 63.43^\circ$ (Problem 1), not 60°: the 60° belongs to uni
    `check_09-11.py`: the $\delta E < 0$ return time ($\tfrac{d}{dx}\operatorname{acosh}(\omega x/a)/\omega = 1/\sqrt{\omega^2x^2 - a^2}$, and
    the logarithmic form to $6\times10^{-8}$ at $a = 10^{-3}$); the ratio $\sqrt{7/12} = 0.7638$; the sheet angle of the cell
    $(17.78, 2)$ used in chapter 11.
-6. Handles for readers of the page: the table on the air-hockey table is the page's Gravity slider at 0; the valley's floor
+6. Handles for readers of the page: the air-hockey table is the page's Gravity slider at 0; the valley's floor
    in units of $X^2$ is page Figure 8.1, "The elbow's valley on the air-hockey table"; (9.8) is the page's (8), (32), (49)
    and (84); (9.12) for equal rods is the page's (84), $\cos^2 = \tfrac14$ at 60°, 120°, 240°, 300° (page sec. 50), with
    $\chi$ for the page's $\varphi$.

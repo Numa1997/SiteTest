@@ -223,6 +223,10 @@
   "src": "12.3. <b>Energy zero.</b> The page's energies in Parts II–IV are counted from V = −(U₁ + U₂) = −19.6 J hanging: Fact, <code>tools/fig13/hunt.py:44–48</code> and <code>public/simulations/fig13/pendulum.js:31–34</code> return K − U₁cosθ₁ − U₂cosθ₂. This draft follows notation.md §3 (V = 0 hanging), so a page energy E_page is E_page + 19.6 J here: the daisy's 689.0 J on the page (Example 22.1) is 708.6 J here (check 14m). Ratios to 39.2 J change accordingly (the page's 17.6 → 18.1).",
   "tr": "12.3. <b>صفر الطاقة.</b> طاقات الصفحة في الأجزاء II–IV محسوبة ابتداءً من V = −(U₁ + U₂) = −19.6 J في وضع التدلّي: حقيقة، إذ يعيد <code>tools/fig13/hunt.py:44–48</code> و<code>public/simulations/fig13/pendulum.js:31–34</code> المقدار K − U₁cosθ₁ − U₂cosθ₂. تتبع هذه المسوّدة notation.md §3 (V = 0 في وضع التدلّي)، لذا فطاقة الصفحة E_page تساوي هنا E_page + 19.6 J: طاقة الأقحوانة 689.0 J في الصفحة (المثال 22.1) هي هنا 708.6 J (التحقّق 14m). وتتغيّر النِّسب إلى 39.2 J تبعًا لذلك (17.6 في الصفحة ← 18.1)."
  },
+ "05d9e1f3b2d5": {
+  "src": "Push only the upper rod and the lower one turns backwards. To keep the upper rod still at the first instant, both rods must be pushed, the upper one 1.5 times as hard as the lower one.",
+  "tr": "ادفع القضيب العلوي وحده فيدور السفلي إلى الخلف. ولإبقاء القضيب العلوي ساكنًا في اللحظة الأولى، يجب أن يُدفع القضيبان كلاهما، العلوي بشدّة تبلغ 1.5 مرّة شدّة السفلي."
+ },
  "05da0c61236b": {
   "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">18.2</span>Rings of strikes",
   "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">18.2</span>حلقات الضربات"
@@ -502,6 +506,10 @@
  "0c40595dc190": {
   "src": "<b>Try this</b> (buttons): the energy limits; ten times closer around a chaotic strike, with the section; a closed rosette of 8 lobes; the butterfly of 24 turns; gravity off; a lower rod three times as heavy; the start values. Every parameter a button changes is marked in the panel <i>Parameters</i>, which has a button back to the start values.",
   "tr": "<b>جرِّب هذا</b> (أزرار): حدود الطاقة؛ أقرب بعشر مرّاتٍ حول ضربةٍ فوضوية، مع المقطع؛ وردةٌ مغلقة من 8 فصوص؛ الفراشة ذات الـ24 لفّة؛ إطفاء الثقالة؛ قضيبٌ سفلي أثقل بثلاث مرّات؛ قيم البداية. وكلّ معاملٍ يغيّره زرٌّ مُعلَّمٌ في لوحة <i>المعاملات</i>، التي فيها زرٌّ للعودة إلى قيم البداية."
+ },
+ "0c48ed22dc63": {
+  "src": "Handles for readers of the page: the air-hockey table is the page's Gravity slider at 0; the valley's floor in units of \\(X^2\\) is <a href=\"#fig-9-1\">Figure 9.1</a>, \"The elbow's valley on the air-hockey table\"; <a href=\"#eq-9-8\">(9.8)</a> is the page's (8), (32), (49) and (84); <a href=\"#eq-9-12\">(9.12)</a> for equal rods is the page's (84), \\(\\cos^2 = \\tfrac14\\) at 60°, 120°, 240°, 300° (page sec. 50), with \\(\\chi\\) for the page's \\(\\varphi\\).",
+  "tr": "مقابض لقرّاء الصفحة: طاولة الهوكي الهوائي هي منزلق الثقالة في الصفحة عند 0؛ وأرضيّة الوادي بوحدة \\(X^2\\) هي <a href=\"#fig-9-1\">الشكل 9.1</a>، «وادي المرفق على طاولة الهوكي الهوائي»؛ و<a href=\"#eq-9-8\">(9.8)</a> هي (8) و(32) و(49) و(84) في الصفحة؛ و<a href=\"#eq-9-12\">(9.12)</a> للقضيبين المتساويين هي (84) في الصفحة، \\(\\cos^2 = \\tfrac14\\) عند 60° و120° و240° و300° (القسم 50 من الصفحة)، مع \\(\\chi\\) بدل \\(\\varphi\\) في الصفحة."
  },
  "0c4981a3f928": {
   "src": "<i>Step 2: the margin is shaken by an amount proportional to \\(\\varepsilon\\).</i> Over one turn gravity moves at most \\(2(U_1 + U_2) = \\varepsilon E\\) between height and motion, and its torque changes \\(L\\), so the barrier \\(L^2/2I(\\Delta)\\) of the elbow's valley (<a href=\"#ch-9\">chapter 9</a>) moves up and down by a share of order \\(\\varepsilon\\) of the energy. The theory of a periodically shaken separatrix, in its simplest form, says the chaotic layer is as wide in energy as the shake is large: Shevchenko derives the layer's half-width in energy as proportional to the perturbation's amplitude at a fixed ratio of frequencies [Shevchenko, arXiv:1312.7099, §3, eq. (8)], and in the limit of slow shaking finds the half-width equal to \\(2\\varepsilon\\) in his relative energy units [\"slowly pulsating separatrix\", same section, the paragraph after eq. (8)]; whether the shake here is slow in his sense has not been checked. His model is a pendulum pushed by an outside clock. Treating the double pendulum's own turning as such a clock, which shakes the elbow's pendulum-like motion, is itself an Inference.",
@@ -970,6 +978,10 @@
  "16b0d540eb53": {
   "src": "The catalogue viewer (763)",
   "tr": "عارض الفهرس (763)"
+ },
+ "16b6146549b7": {
+  "src": "<b>15.1 The share table.</b> Page sec. 42 and <a href=\"#fig-15-1\">Figure 15.1</a>. The four shares were counted from the stored arrays <code>eye_t_3000.npy</code> and the merged full tails, R2 indexes <code>kaggle-v4.json</code>, <code>kaggle-t1.json</code>, <code>kaggle-f-eye1.json</code>, <code>kaggle-f-eye2.json</code> in <code>notes/fig13/runs/r2/</code>, recounted in <code>notes/fig13/collection/films/audit/AUDIT.md</code>; the figure is drawn by <code>tools/fig13/organiser/part5_figures.py</code>. 0.075 % of 4 361 866: <code>notes/fig13/collection/films/state.md</code> (7 December, 19:30). The runs: v4 (every strike to 95.8 s), t1 (the near group to 958 s), f-eye1 and f-eye2 (the far group, 4 361 866 strikes, to 958 s); all run on Kaggle with two T4 graphics cards, in 64-bit arithmetic, each run checked against the processor on its own sample (page sec. 42). The near-group size 523 536 is derived above, not quoted by the page. The map's frame: <code>tools/fig13/kaggle_fractal_deep.py</code> line 50 (<code>eye4k</code>, centre (0, 0), width 28.8 kg m²/s at 3840 × 2160, so height 16.2; line 36: \"centre and width in kg m^2/s\"), lines 92, 96, 104 (the follow-on jobs, same frame); <code>notes/fig13/fractal-time/deep/wall-relation.json</code>, key <code>eye</code> (p₁ from −14.4 to 14.4, p₂ from −8.1 to 8.1). An earlier text of this chapter gave the whole window, |p₁| ≤ 35.56, |p₂| ≤ 20; that is the figure's window, not this map's frame.",
+  "tr": "<b>15.1 جدول الحصص.</b> القسم 42 من الصفحة و<a href=\"#fig-15-1\">الشكل 15.1</a>. عُدَّت الحصص الأربع من المصفوفات المخزَّنة <code>eye_t_3000.npy</code> ومن الذيول الكاملة المدموجة، وفهارسها في R2 هي <code>kaggle-v4.json</code>، <code>kaggle-t1.json</code>، <code>kaggle-f-eye1.json</code>، <code>kaggle-f-eye2.json</code> في <code>notes/fig13/runs/r2/</code>، وأُعيد عدّها في <code>notes/fig13/collection/films/audit/AUDIT.md</code>؛ ويرسم الشكلَ <code>tools/fig13/organiser/part5_figures.py</code>. نسبة 0.075 % من 4 361 866: <code>notes/fig13/collection/films/state.md</code> (7 ديسمبر، 19:30). التشغيلات: v4 (كلّ ضربةٍ حتى 95.8 s)، وt1 (المجموعة القريبة حتى 958 s)، وf-eye1 وf-eye2 (المجموعة البعيدة، 4 361 866 ضربة، حتى 958 s)؛ جميعها حُسبت على Kaggle ببطاقتَي رسوميات T4، بحسابٍ بدقّة 64 بت، وقد فُحص كلّ تشغيلٍ مقابل المعالج على عيّنته الخاصة (القسم 42 من الصفحة). حجم المجموعة القريبة 523 536 مشتقٌّ أعلاه، لا منقولٌ عن الصفحة. إطار الخريطة: <code>tools/fig13/kaggle_fractal_deep.py</code> السطر 50 (<code>eye4k</code>، المركز (0, 0)، العرض 28.8 kg m²/s عند 3840 × 2160، فالارتفاع 16.2؛ السطر 36: «المركز والعرض بوحدة kg m^2/s» (ترجمتنا))، والأسطر 92 و96 و104 (المهامّ اللاحقة، بالإطار نفسه)؛ <code>notes/fig13/fractal-time/deep/wall-relation.json</code>، المفتاح <code>eye</code> (p₁ من −14.4 إلى 14.4، وp₂ من −8.1 إلى 8.1). كان نصٌّ سابق لهذا الفصل يعطي النافذة كلّها، |p₁| ≤ 35.56، |p₂| ≤ 20؛ تلك نافذة الشكل، لا إطار هذه الخريطة."
  },
  "16d4ba88e5e8": {
   "src": "ch. 10",
@@ -2667,6 +2679,10 @@
   "src": "The second number is a stopwatch. Start it at the strike and stop it when the twins are clearly in different places:",
   "tr": "الرقم الثاني ساعة إيقاف. شغِّلها عند الضربة وأوقفها حين يصير التوأمان في مكانين مختلفين بوضوح:"
  },
+ "3ee4939e2740": {
+  "src": "<b>Butterflies.</b> The column \\(p_1 = 3.56\\), upper half: pin the cell \\((3.56,\\ 10)\\). Here each lobe lands almost on the last, so the lobe direction drifts slowly, and gravity makes it swing about straight down like a pendulum; the lobes pile up at the two turning points, the wings. Tuned to \\((3.557,\\ 12.211)\\) it closes after 24 lobes: the butterfly (Fact: <a href=\"#eq-13-1\">(13.1)</a>; <a href=\"#ch-13\">chapter 13</a>).",
+  "tr": "<b>الفراشات.</b> العمود \\(p_1 = 3.56\\)، النصف العلوي: ثبِّت الخلية \\((3.56,\\ 10)\\). هنا يقع كلّ فصّ تقريبًا على سابقه، فينجرف اتجاه الفصّ ببطء، وتجعله الثقالة يتأرجح حول الاتجاه الشاقولي نحو الأسفل كالنوّاس؛ وتتراكم الفصوص عند نقطتي الارتداد، الجناحين. وإذا ضُبط على \\((3.557,\\ 12.211)\\) ينغلق بعد 24 فصًّا: الفراشة (حقيقة: <a href=\"#eq-13-1\">(13.1)</a>؛ <a href=\"#ch-13\">الفصل 13</a>)."
+ },
  "3ef4e5e2ce1e": {
   "src": "<b>The first pair.</b> \\(\\partial(\\tfrac12\\mathbf p^{\\mathsf T}M^{-1}\\mathbf p)/\\partial\\mathbf p = M^{-1}\\mathbf p\\), because \\(M^{-1}\\) is symmetric; so the first pair of <a href=\"#eq-1-14\">(1.14)</a> is <a href=\"#eq-1-12\">(1.12)</a> again, nothing new: the speeds are the momenta divided by the inertia.",
   "tr": "<b>الزوج الأول.</b> \\(\\partial(\\tfrac12\\mathbf p^{\\mathsf T}M^{-1}\\mathbf p)/\\partial\\mathbf p = M^{-1}\\mathbf p\\)، لأنّ \\(M^{-1}\\) متناظرة؛ فالزوج الأول من <a href=\"#eq-1-14\">(1.14)</a> هو <a href=\"#eq-1-12\">(1.12)</a> مرّةً أخرى، لا جديد فيه: السرعات هي الزخوم مقسومةً على العطالة."
@@ -2782,6 +2798,10 @@
  "40d69781a778": {
   "src": "Whole",
   "tr": "الكلّ"
+ },
+ "40f047064d45": {
+  "src": "<b>What to watch for.</b> The petals are counted at the bottom left, up to 24, and the wings sit at ±135.6°. Where the arm is straight the bell touches the floor's rim; where the elbow folds, the path climbs (§13.4, why 24 lobes).",
+  "tr": "<b>ما الذي تراقبه.</b> تُعدّ البتلات في أسفل اليسار، حتى 24، ويقع الجناحان عند ±135.6°. حيث تكون الذراع مستقيمة يلمس الجرسُ حافّةَ الأرضيّة؛ وحيث ينثني المرفق يصعد المسار (§13.4، لماذا 24 فصًّا)."
  },
  "40f4e9feccb3": {
   "src": "The table below (Fact: page sec. 9; each entry agrees with <a href=\"#eq-10-11\">(10.11)</a> to 0.05°, Data note 1) gives \\(\\chi_s\\) for five of the nine values of each ratio in the figure \"Change the pendulum, keep the question\" (<a href=\"#ch-b\">appendix B</a>); the figure also has the four values between them, each a factor \\(\\sqrt2\\) from its neighbours.",
@@ -4463,6 +4483,10 @@
   "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">12.6</span>Floquet multipliers: the stability in the full state space",
   "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">12.6</span>مضاعِفات فلوكيه: الاستقرار في فضاء الحالة الكامل"
  },
+ "6963630b864b": {
+  "src": "Catching the butterfly is both of these. The double pendulum of the butterfly is a slow pendulum (the upper rod, swinging out to about ±135° and jerked further, to ±157°, by every whirl) carrying a fast spinner (the lower rod, whirling round 24 times a lap) (<a href=\"#ch-13\">chapter 13</a>). A motor at the top pin can only turn the upper rod. First it pushes in step with the motion to give the pendulum the right energy and the right size of swing, as the child does. Then it switches off and lets the motion come close to the butterfly by itself, as the juggler does, and only then holds it with small, quick corrections. When the corrections have done their work, it lets go, and the pendulum keeps drawing the butterfly on its own, for about 400 s (almost seven minutes) in the median before it drifts 0.1 away, because the butterfly is only weakly unstable <a href=\"#eq-12-11\">(12.11)</a>.",
+  "tr": "التقاط الفراشة هو الأمران معًا. النوّاس المزدوج في الفراشة نوّاسٌ بطيء (القضيب العلوي، يتأرجح إلى نحو ±135° وتدفعه كلّ لفّة إلى أبعد، حتى ±157°) يحمل دوّارًا سريعًا (القضيب السفلي، يلفّ 24 مرّة في كلّ دورة) (<a href=\"#ch-13\">الفصل 13</a>). لا يستطيع محرّكٌ عند المِفصل العلوي أن يدير إلّا القضيب العلوي. في البدء يدفع متناغمًا مع الحركة ليعطي النوّاس الطاقة الصحيحة وسعة التأرجح الصحيحة، كما تفعل الطفلة. ثم يتوقّف ويترك الحركة تقترب من الفراشة من تلقاء نفسها، كما يفعل لاعب الخِفّة، وعندئذٍ فقط يمسكها بتصحيحات صغيرة سريعة. وحين تؤدّي التصحيحات عملها يُفلِته، فيظلّ النوّاس يرسم الفراشة وحده، نحو 400 s (قرابة سبع دقائق) بالوسيط قبل أن ينجرف عنها مسافة 0.1، لأنّ الفراشة غير مستقرّة إلّا قليلًا <a href=\"#eq-12-11\">(12.11)</a>."
+ },
  "6986677d96d9": {
   "src": "<b>The tip</b> moves at 38 to 52 m/s, the speed of a car on a motorway.",
   "tr": "<b>الطرف</b> يتحرّك بسرعة من 38 إلى 52 m/s، أي سرعة سيّارة على طريق سريع."
@@ -5354,6 +5378,10 @@
  "7f4c1ef52ac2": {
   "src": "Now check the two equations of <a href=\"#eq-1-14\">(1.14)</a> for <a href=\"#eq-16-8\">(16.8)</a>. Write \\(t' = -t\\) for the reversed time.",
   "tr": "تحقّق الآن من معادلتَي <a href=\"#eq-1-14\">(1.14)</a> في حالة <a href=\"#eq-16-8\">(16.8)</a>. اكتب \\(t' = -t\\) للزمن المعكوس."
+ },
+ "7f631f015fb6": {
+  "src": "<b>Why this is a fractal.</b> Look closer at the coast of an island on a map and it straightens out; in the end you see a line with land on one side and sea on the other. This border does the opposite. Seven pictures deep, 291 000 times closer, there are still stripes inside stripes, and the chaotic share has not moved from about half: 47, 51, 48, 49, 47, 46 %. A border that looks equally ragged at every scale is what the word fractal means.",
+  "tr": "<b>لماذا هذا شكل كُسوري.</b> انظر عن قرب إلى ساحل جزيرة على خريطة فيستقيم؛ وفي النهاية ترى خطًّا على أحد جانبيه يابسة وعلى الآخر بحر. أمّا هذا الحدّ فيفعل العكس. بعد سبع صور في العمق، أقرب 291 000 مرّة، لا تزال هناك أشرطة داخل أشرطة، ولم تتزحزح النسبة الفوضوية عن نحو النصف: 47، 51، 48، 49، 47، 46 %. حدٌّ يبدو ممزّقًا بالقدر نفسه عند كل مقياس هو ما تعنيه كلمة كُسوري."
  },
  "7f82fe89f306": {
   "src": "Check by the other route, \\(K = \\tfrac12\\,\\mathbf p\\cdot\\dot{\\boldsymbol\\theta} = \\tfrac12(3.03\\times(-5.17) + 4.03\\times19.84) = \\tfrac12(-15.66 + 79.96) = 32.15\\ \\mathrm J\\). Same number.",
@@ -8303,6 +8331,10 @@
   "src": "abstract read (derivation check)",
   "tr": "قُرئ الملخّص (تدقيق الاشتقاق)"
  },
+ "c1cfe8c64d4c": {
+  "src": "<span class=\"pfig__n\">Film 13</span><i>A ruler for the pendulum</i>, 9:03, 40 scenes: the machine and its energies with the numbers computed on screen, the breathing ellipse, the fixed dome, the strobe islands, the Jacobi metric derived step by step and tested, the curvature and the beat; it tells §17.2 to §17.5 as one story. Its 3-D scenes, the dome (from scene 15, \"Add the height\", near 3:00), say on screen that the height is \\(Z = \\sqrt{V}\\), the square root of the height energy, raised upward, so \\(\\tilde X^2 + \\tilde Y^2 + Z^2 = E\\) <a href=\"#eq-17-4\">(17.4)</a>; its unit is \\(\\sqrt{\\mathrm J}\\), which the film shows only through the sums in joules. Colour there names the two motions, blue and pink, and does not code the height; the green dashed ring is the highest pose, \\(Z = \\sqrt{39.2}\\). Its on-screen letters are those of the earlier page: its \\(J\\), \\(K\\), \\(\\mu\\) and \\(R\\) are this chapter's \\(\\xi\\), \\(\\kappa\\), \\(\\vartheta\\) and \\(\\mathrm{Rot}_0\\). Index <code>notes/fig13/runs/r2/films-ruler.json</code>. <a class=\"pfig__file\" href=\"/r2/data/fig13/fractal-time/2026-12-08/films-ruler/09-a-ruler-for-the-pendulum.mp4\">Film file (MP4): phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/films-ruler/09-a-ruler-for-the-pendulum.mp4</a>",
+  "tr": "<span class=\"pfig__n\">الفيلم 13</span><i>مسطرةٌ للنوّاس</i>، 9:03، 40 مشهدًا: الآلة وطاقاتها والأعداد محسوبةٌ على الشاشة، والقطع الناقص المتنفّس، والقبّة الثابتة، وجزر الوامض، ومتريّة ياكوبي مشتقّةً خطوةً خطوة ومختبَرة، والانحناء والنبضة؛ ويروي من §17.2 إلى §17.5 قصّةً واحدة. مشاهده الثلاثية الأبعاد (3-D)، أي القبّة (من المشهد 15، «أضِف الارتفاع»، قرب 3:00)، تقول على الشاشة إنّ الارتفاع هو \\(Z = \\sqrt{V}\\)، الجذر التربيعي لطاقة الارتفاع، مرفوعًا إلى الأعلى، إذن \\(\\tilde X^2 + \\tilde Y^2 + Z^2 = E\\) <a href=\"#eq-17-4\">(17.4)</a>؛ ووحدته \\(\\sqrt{\\mathrm J}\\)، التي لا يُظهرها الفيلم إلا عبر المجاميع بالجول. اللون هناك يسمّي الحركتين، الأزرق والوردي، ولا يرمّز الارتفاع؛ والحلقة الخضراء المتقطّعة هي أعلى وضعيّة، \\(Z = \\sqrt{39.2}\\). حروفه على الشاشة هي حروف الصفحة السابقة: \\(J\\) و\\(K\\) و\\(\\mu\\) و\\(R\\) فيه هي \\(\\xi\\) و\\(\\kappa\\) و\\(\\vartheta\\) و\\(\\mathrm{Rot}_0\\) في هذا الفصل. الفهرس <code>notes/fig13/runs/r2/films-ruler.json</code>. <a class=\"pfig__file\" href=\"/r2/data/fig13/fractal-time/2026-12-08/films-ruler/09-a-ruler-for-the-pendulum.mp4\">ملفّ الفيلم (MP4): phyeinusul.com/r2/data/fig13/fractal-time/2026-12-08/films-ruler/09-a-ruler-for-the-pendulum.mp4</a>"
+ },
  "c20129aa8842": {
   "src": "<b>The torus on the strobe.</b> A torus in the three-dimensional floor meets the strobe's two-dimensional leaf in a closed curve. A calm motion's flashes all fall on that curve, one after another, going round it: a <b>loop</b> of dots.",
   "tr": "<b>الطارة على الوامض.</b> تلتقي الطارة في الأرضيّة ثلاثية الأبعاد بصحيفة الوامض ثنائية الأبعاد في منحنٍ مغلق. ومضات الحركة الهادئة كلّها تقع على ذلك المنحني، واحدةً بعد أخرى، دائرةً حوله: <b>حلقة</b> من النقاط."
@@ -10398,6 +10430,10 @@
  "f1d4073e637d": {
   "src": "Each beat then only turns the pair \\((\\xi, \\xi')\\) by the angle \\(\\vartheta\\) round an ellipse; it never stretches it for good. Pushes can add up only when the beat turns by 0° or 180° (\\(\\operatorname{tr}\\Phi_\\xi = \\pm2\\)), a resonance: then each push lands at the same phase as the last.",
   "tr": "عندئذٍ لا تفعل كلّ نبضةٍ إلا أن تدير الزوج \\((\\xi, \\xi')\\) بالزاوية \\(\\vartheta\\) حول قطعٍ ناقص؛ ولا تمطّه أبدًا مطًّا دائمًا. لا يمكن أن تتراكم الدفعات إلا حين تدير النبضة بزاوية 0° أو 180° (\\(\\operatorname{tr}\\Phi_\\xi = \\pm2\\))، وهذا رنين: عندئذٍ تقع كلّ دفعةٍ عند الطور نفسه الذي وقعت عنده سابقتها."
+ },
+ "f1d97ce3804a": {
+  "src": "Share of the 823 471 starting points parted, against the time on the watch, 0.1 s to 3900 s",
+  "tr": "نسبة ما افترق من نقاط البداية الـ823 471، مقابل زمن المراقبة، من 0.1 s إلى 3900 s"
  },
  "f1f0e217c1d3": {
   "src": "A miss drains the energy to 60 J on the page's zero (79.6 J with \\(V = 0\\) hanging) with the same pump law, lets chaos scramble the state, and tries again. The torque is always clipped to ±60 N·m. The film's clock asks for the state at its own time and the run integrates just ahead of it (0.15 s), so the motion is computed as one watches, never recorded.",

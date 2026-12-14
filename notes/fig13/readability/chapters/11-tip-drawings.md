@@ -196,7 +196,7 @@ The sheet of a hundred strikes of Fig. 13 (chapter 2, {2:sheet}) shows four kind
   (chapter 12).
 - **Butterflies.** The column $p_1 = 3.56$, upper half: pin the cell $(3.56,\ 10)$. Here each lobe lands almost on the last,
   so the lobe direction drifts slowly, and gravity makes it swing about straight down like a pendulum; the lobes pile up at
-  the two turning points, the wings. Tuned to $(3.557,\ 12.211)$ it closes after 24 lobes: the butterfly (Fact: (13.1),
+  the two turning points, the wings. Tuned to $(3.557,\ 12.211)$ it closes after 24 lobes: the butterfly (Fact:
   {13:strike}; chapter 13).
 - **Tangles.** The cells on the glow, chaotic by the glow ({5:glow}). Six of the hundred strikes, three mirror pairs:
   $(3.56,\ 6)$ and $(-3.56,\ -6)$, $(-3.56,\ 2)$ and $(3.56,\ -2)$, $(17.78,\ 2)$ and $(-17.78,\ -2)$. The last pair lies

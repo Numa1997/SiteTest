@@ -40,7 +40,7 @@ x = lambda t: L + (math.log(t) - math.log(t0)) / (math.log(t1) - math.log(t0)) *
 y = lambda q: T + (1 - q / Q) * (H - T - B)
 pts = [(edges[0] * 0.999, 0.0)] if before == 0 else [(S['first_s'], 0.0)]
 pts += [(e, pc(c)) for e, c in zip(edges, cum)]
-svg = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Share of the 823,471 starting points parted, against the time on the watch, 0.1 s to 3900 s" style="width:100%;max-width:{W}px;height:auto;font:12px \'IBM Plex Mono\',monospace">',
+svg = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Share of the 823 471 starting points parted, against the time on the watch, 0.1 s to 3900 s" style="width:100%;max-width:{W}px;height:auto;font:12px \'IBM Plex Mono\',monospace">',
        f'<rect x="{L}" y="{T}" width="{W-L-R}" height="{H-T-B}" fill="none" stroke="#bfb2a3"/>']
 for t, lab in [(0.1, '0.1'), (1, '1'), (10, '10'), (100, '100'), (1000, '1000')]:
     svg.append(f'<line x1="{x(t):.1f}" y1="{H-B}" x2="{x(t):.1f}" y2="{H-B+5}" stroke="#7a6a5e"/><text x="{x(t):.1f}" y="{H-B+19}" text-anchor="middle" fill="#7a6a5e">{lab}</text>')

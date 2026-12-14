@@ -82,7 +82,7 @@ html.embed #eyebox { width:min(58vw, 640px); }
 
     <link rel="stylesheet" href="../../../fonts/arabic.css" />
     <script src="../../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/fig13/eye-live.html, commit eaa1ed9+" />
+    <meta name="translated-from" content="English public/simulations/fig13/eye-live.html, commit 19f2876+" />
   </head>
 <body>
 <main>
@@ -104,7 +104,7 @@ html.embed #eyebox { width:min(58vw, 640px); }
 </div>
 <details>
 <summary>كيف صُنعت هذه الصورة</summary>
-<p>تتبّع حاسوبٌ <span id="npts">823,471</span> نقطة بدءٍ للنوّاس المزدوج،‏ لكلٍّ منها توأمٌ بدأ على بعد ⁦0.0001 rad⁩،‏ مدّةَ 3900 ثانية من زمن النوّاس (نحو ساعة)،‏ بخطواتٍ قدرها 0.42 جزءًا من الألف من الثانية. وفي اللحظة التي صار فيها البعد بين نوّاسٍ وتوأمه 0.1 تكون نقطة البدء تلك قد افترقت،‏ فيُخزَّن زمنها.</p>
+<p>تتبّع حاسوبٌ <span id="npts">823 471</span> نقطة بدءٍ للنوّاس المزدوج،‏ لكلٍّ منها توأمٌ بدأ على بعد ⁦0.0001 rad⁩،‏ مدّةَ 3900 ثانية من زمن النوّاس (نحو ساعة)،‏ بخطواتٍ قدرها 0.42 جزءًا من الألف من الثانية. وفي اللحظة التي صار فيها البعد بين نوّاسٍ وتوأمه 0.1 تكون نقطة البدء تلك قد افترقت،‏ فيُخزَّن زمنها.</p>
 <p>تعيد هذه الصفحة تشغيل تلك الأزمنة المخزَّنة. لا يُحسب هنا شيء: كلّ نقطة تضيء عند زمنها المخزَّن،‏ باللون الذي لذلك الزمن على سلّم ألوان الشكل 13. «الزمن الحقيقي» يشغّل ثانيةً واحدة من زمن النوّاس في كلّ ثانية؛ فتستغرق الساعة كلّها حينئذٍ ساعة. وبسرعة أسرع 100× تستغرق 39 ثانية.</p>
 <p>أفقيًّا دوران الضربة،‏ وعموديًّا طيّها (العين المستقيمة من الشكل 13)،‏ حتى ⁦600 J⁩.</p>
 </details>
@@ -195,7 +195,7 @@ function placeMarker() {
 }
 // ---- playback: pendulum seconds per second = speed; text rewritten at most four times a second
 let tp = 0, playing = true, speed = 10, last = performance.now(), lastText = 0;
-const fmt = (x) => Math.round(x).toLocaleString('en-GB');
+const fmt = (x) => Math.round(x).toLocaleString('en-GB').replace(/,/g, ' ');   // digits grouped by spaces, as on the rest of the site
 function frame(now) {
   const dt = Math.min(0.25, (now - last) / 1000); last = now;
   if (playing) { tp += dt * speed; if (tp >= tEnd) { tp = tEnd; setPlaying(false); } }

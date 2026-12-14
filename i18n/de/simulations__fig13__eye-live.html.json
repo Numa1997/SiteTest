@@ -51,6 +51,10 @@
   "src": "speed",
   "tr": "Geschwindigkeit"
  },
+ "a02cd546592d": {
+  "src": "A computer followed <span id=\"npts\">823 471</span> starting points of the double pendulum, each with a twin that started 0.0001 rad away, for 3900 seconds of pendulum time (about an hour), in steps of 0.42 thousandths of a second. The moment a pendulum and its twin were 0.1 apart, that starting point had parted, and its time was stored.",
+  "tr": "Ein Computer verfolgte <span id=\"npts\">823 471</span> Startpunkte des Doppelpendels, jeden mit einem Zwilling, der 0.0001 rad daneben startete, über 3900 Sekunden Pendelzeit (etwa eine Stunde), in Schritten von 0.42 Tausendstelsekunden. In dem Moment, in dem ein Pendel und sein Zwilling 0.1 auseinander lagen, hatte sich dieser Startpunkt getrennt, und seine Zeit wurde gespeichert."
+ },
  "dfad8f9d739f": {
   "src": "This page replays those stored times. Nothing is computed here: each dot lights up at its own stored time, in the colour that time has on the Fig. 13 colour scale. “Real time” plays one second of pendulum time per second; the whole hour then takes an hour. At 100× faster it takes 39 seconds.",
   "tr": "Diese Seite spielt die gespeicherten Zeiten ab. Hier wird nichts berechnet: Jeder Punkt leuchtet zu seiner eigenen gespeicherten Zeit auf, in der Farbe, die diese Zeit auf der Farbskala von Abb. 13 hat. „Echtzeit“ spielt eine Sekunde Pendelzeit pro Sekunde; die ganze Stunde dauert dann eine Stunde. Bei 100× schneller dauert sie 39 Sekunden."
