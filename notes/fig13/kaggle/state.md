@@ -24,8 +24,15 @@ and how to reproduce it. Deliverables, each shown to Numa before the next:
 - Key findings: z4 v9 ran (RUNS.md wrong); eye-fill v2 did start (audit wrong); f-eye1/f-eye2/r200 code = commit c1138052;
   trunk-edge code = 48086452 (stamped e1bfebe4 does not exist); no run commit is on main; 25-26 Nov chaos-map arrays in no R2 index.
 
+## Decision of 14 Dec (Numa via coordinator, ~10:50 Berlin)
+Reorganise Kaggle for real: a few clean notebooks per computation family, a setting picks the run, every past run must be
+re-runnable, NEVER delete for good. Data safety first (copy Kaggle-only outputs to R2 with read-back), show the consolidation map,
+wait for his yes before changing Kaggle; no GPU without his start; propose CPU smoke tests with cost.
+Map: `consolidation-map.md` (33 to 6 notebooks; reuses the 14 Nov rule, build.py, pinned-code, notes/inventory method).
+
 ## Live / waiting
 - PR with the step 1 files: see the thread reply. Waiting for Numa's yes to the plan (option A recommended).
 
 ## Left
-- After yes: plan items 2-5 (tags, cf1 copy to R2, RUNS.md and audit fixes, unread logs), then deliverables (b) to (e).
+- Now: data-safety workflow (transit branch, copy every notebook's latest source/log/output to R2 kaggle-archive/, only new bytes).
+- After yes: consolidation map sections 5-6. (Old plan items 2-5 (tags, cf1 copy to R2, RUNS.md and audit fixes, unread logs), then deliverables (b) to (e).
