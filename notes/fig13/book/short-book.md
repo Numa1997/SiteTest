@@ -112,5 +112,32 @@ What changed (text unchanged: 7 717 words in front, same derivations and sources
   scene), pages 20 and 63 are short chapter ends filled by a scene; every page looked at on contact sheets.
 - PDF 30 928 277 bytes, SHA-256 40fe8528ba24f144fe5380d89ce847633a8725bda1cb141c9e0ebbdfcf3ac4d4.
 
+## Full edition with plate readings (14 Dec 2026, morning)
+Numa on the art edition (14 Dec, 09:27 Berlin): much better, proud of it; it needs more text and more pages are fine as long
+as the complicated steps are thoroughly explained; he saw the coloured pictures (the plates) for the first time and does not
+understand what they represent: formalise what the colours are and how they are produced; and an animation of the colours
+moving as other parameters change.
+- **The whole working is in the chapters** (`short.py`, `FULL = True`): every numbered section at full size in page order;
+  only each chapter's Problems, Data and checks and Sources used stay on the web page. 66 679 of the 84 885 chapter words
+  (was 7 717 in front + 9 779 small at the back). No back section of derivations any more; sources stay at the end.
+  Text block 126 mm (was 104 mm + margin column) so that long equations are not shrunk. The 13 December layout is at 8d887e6.
+- **How to read Plate N** (`tex/reading.tex`): a day page after each plate: what a point is, what is measured, the colour rule
+  as a formula with the ramp drawn, the script that painted it, what to look for. Rules taken from the painting scripts:
+  glow v = clip(ln(1000 d)/ln 1000) on the six-stop ramp of `render_fractal.py`; spin/fold `spin_fold.py`; lobes
+  |n1 - n2| on the hues of `fig13-families.js`; stability index s = tr - 2 with the thresholds of `render_stability.py`;
+  parting time on scale v2 (15.5).
+- **Found while checking (Fact, 14 Dec):** recomputing the family lines (`tools/fig13/families_film/`) and reading (n1, n2)
+  on them shows that the long red lines left and right of the eye in `families-petals.webp` are the families n1 = n2
+  (1,1), (2,2), (3,3): zero lobes, painted in the red of one lobe. The page's legend does not say so. The painter of that
+  picture is not in the repository. The book's caption and reading page say it; the stored picture is not repainted.
+- Pages: front 6, Parts I-VI 229 (with 6 part pages, 6 plates, 7 reading pages), films 9, sources 5, colophon 1 = 250.
+- Checks: 0 overfull lines, 0 missing glyphs, lowest raster 300 dpi, `check_short.py`: page 4 scene bleeds on purpose,
+  pages 21 and 49 are short chapter ends filled by a scene; contact sheets looked at. Known: some long displays are still
+  shrunk by `\fitmath` (for example 14.3); working sections carry no figures beyond the book's own.
+- PDF 31 679 529 bytes, SHA-256 3273d5618c92b57508a84934367e6c8680a211689a0e818a80b0018607044b8e.
+- **Film of the colours** (`tools/fig13/families_film/`): `sweep.py` recomputes the family lines for a changed machine
+  (gravity 0 to 9.8 m/s^2 in 48 steps; lower rod's mass 0.25 to 4 kg in 49 steps; 1280 x 720 strikes, first 4 passes, 3 s),
+  `paint.py` paints them by lobes with the page's hues. State of the film: see `notes/fig13/families-film/state.md`.
+
 ## Open
 - (done 13 Dec) R2: PDF and 9 previews in `data/fig13/book/short-2026-12-13/`, read back and checked at the public address (run 49171583242); index `notes/fig13/runs/r2/fig13-short-book.json`.
