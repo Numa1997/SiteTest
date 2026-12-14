@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3358 files, 179.6 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3360 files, 179.6 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -51,7 +51,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Working notes of project 07, the electron beam](#working-notes-of-project-07-the-electron-beam) | 52 |
 | [Working notes of the Rotor Pendula study](#working-notes-of-the-rotor-pendula-study) | 86 |
 | [Working notes of the Droplet Collection study](#working-notes-of-the-droplet-collection-study) | 123 |
-| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1383 |
+| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1385 |
 
 ## Repository root
 
@@ -3000,7 +3000,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 |---|---|---|---|
 | [`notes/fig13/check.md`](../notes/fig13/check.md) | 25.6 kB | Fig. 13: the derivation checker's table of equations and numbers. | [notes.md](notes.md) |
 
-<details><summary>170 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
+<details><summary>172 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
@@ -3096,12 +3096,14 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/i18n/state.md`](../notes/fig13/i18n/state.md) | 15.3 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/kaggle/archive-summary.json`](../notes/fig13/kaggle/archive-summary.json) | 8.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/kaggle/consolidation-map.md`](../notes/fig13/kaggle/consolidation-map.md) | 10.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/kaggle/delete-list.md`](../notes/fig13/kaggle/delete-list.md) | 5.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/kaggle/inventory.csv`](../notes/fig13/kaggle/inventory.csv) | 17.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/kaggle/inventory.md`](../notes/fig13/kaggle/inventory.md) | 14.1 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/kaggle/pins.md`](../notes/fig13/kaggle/pins.md) | 4.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/kaggle/plan.md`](../notes/fig13/kaggle/plan.md) | 4.9 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/kaggle/state.md`](../notes/fig13/kaggle/state.md) | 5.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/kaggle/survey.json`](../notes/fig13/kaggle/survey.json) | 47.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/kaggle/verify-result.json`](../notes/fig13/kaggle/verify-result.json) | 34.2 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/layout/inventory-after.json`](../notes/fig13/layout/inventory-after.json) | 229.7 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/layout/inventory-before-11ca5dc.json`](../notes/fig13/layout/inventory-before-11ca5dc.json) | 227.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/layout/inventory-before.json`](../notes/fig13/layout/inventory-before.json) | 227.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
