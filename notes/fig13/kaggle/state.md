@@ -30,6 +30,8 @@ re-runnable, NEVER delete for good. Data safety first (copy Kaggle-only outputs 
 wait for his yes before changing Kaggle; no GPU without his start; propose CPU smoke tests with cost.
 Map: `consolidation-map.md` (33 to 6 notebooks; reuses the 14 Nov rule, build.py, pinned-code, notes/inventory method).
 
+- Numa via coordinator, 10:57 Berlin: ZERO computation of any kind in this task (no check job, no smoke tests, no runs anywhere). New notebooks are records with JOB = None; save on Kaggle only by QuickSave if confirmed non-executing, else keep in repo. R2 copy (bytes only) may finish.
+
 ## Live / waiting
 - PR with the step 1 files: see the thread reply. Waiting for Numa's yes to the plan (option A recommended).
 

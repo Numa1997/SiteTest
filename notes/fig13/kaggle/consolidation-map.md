@@ -10,7 +10,7 @@ run again from the new notebooks. Nothing on Kaggle changes until Numa says yes 
 | Found | What it settled | Reused here |
 |---|---|---|
 | `docs/kaggle-pipeline.md`, section "Layout on Kaggle" (rule of 14 Nov 2026) | one notebook per figure; a rerun is a new version, not a new notebook; one private dataset per figure | the notebook layout. Fig. 13 differs in one point: its data lives in R2, not a Kaggle dataset (rule of 7 Dec: R2 only, each file once) |
-| `tools/kaggle/figures/build.py` and `fig-15-resonant-tunnelling/build.py` | the figure notebook is written by a build script in the repo: an intro with a **job table** (job, what it computes, machine, pinned commit, old notebooks), then a config cell `JOB = "check"` or a job name. `check` (CPU, free) verifies every stored file against its manifest by size and SHA-256 | the same structure for every new Fig. 13 notebook |
+| `tools/kaggle/figures/build.py` and `fig-15-resonant-tunnelling/build.py` | the figure notebook is written by a build script in the repo: an intro with a **job table** (job, what it computes, machine, pinned commit, old notebooks), then a config cell `JOB = "check"` or a job name. `check` (CPU, free) verifies every stored file against its manifest by size and SHA-256 | the intro, job table and config cell; NOT the `check` job (no computation, Numa 14 Dec) |
 | `tools/kaggle/pinned-code/<commit>/…` (26 commits) and `docs/method/rebuild.md` | solver files copied exactly as they were at the commit that made the data, so runs can be recomputed without git history | the same for the ten Fig. 13 run commits (none is on `main`, see `inventory.md` finding 5). This replaces the git tags I proposed in `plan.md` |
 | `notes/inventory/` (14–18 Nov): `BRIEF.md`, `STATE.md`, `raw/kaggle-copies/`, `raw/kaggle-deletions.md` | before a notebook was retired, its source, log, metadata and output list were copied, and the code of **every version** was fetched | the same copy before archiving. The 14 Nov session read old versions through the raw API with its own key. The connector cannot: `get_notebook_info` with `versionLabel "9"` answers "Not found" (tried 14 Dec). So old versions' code comes from git, at the commits in the run table |
 | `docs/kaggle-sims.md`, skill `phyein-usul-kaggle-pregenerate` | a notebook clones the repo at an exact commit; `kaggle kernels push` exits 0 even on a refusal; the GitHub secret `KAGGLE_API_TOKEN` exists | the new notebooks fetch code at a pinned commit; the archive copy runs as a GitHub workflow with that secret |
@@ -34,11 +34,19 @@ run again from the new notebooks. Nothing on Kaggle changes until Numa says yes 
 
 ## 3. The new notebooks: 33 become 6
 
-Each new notebook follows `build.py`. It has an intro with a job table, a config cell `JOB = "check"` (the default) or a job
-name, and code that fetches the job's script from `tools/kaggle/pinned-code/<commit>/`.
-- `check` runs on the CPU, costs no GPU time, and downloads every R2 file of every job. It compares each file's size and
-  SHA-256 with its index and confirms that each job's pinned code is present.
-- A job name reruns that past computation exactly. A GPU job needs `enable_gpu` and Numa's start.
+Numa's rule (14 Dec, after the first draft): **no computation of any kind** in this task, and nothing may ever run by itself.
+So each new notebook is a record that can be run, not a run. It follows `build.py` in layout:
+- an intro with a job table: job, what it computed, notebook and version that made it, pinned commit, parameters, card and wall
+  time, the R2 folder of its output;
+- a config cell `JOB = None`; with `None` the notebook stops at once and computes nothing;
+- code that, only when Numa sets a job name himself, fetches that job's script from `tools/kaggle/pinned-code/<commit>/` and
+  reruns it exactly. There is no `check` job and no default run.
+
+Saving on Kaggle without running: F: the connector's `save_notebook` has `kernelExecutionType` with the value `QuickSave`,
+"save without running" (skill `kaggle-gpu-run`, schema read 11 Nov 2026), as opposed to `SaveAndRunAll`; `kaggle kernels push`
+always runs, so it is not used. I: a quick save makes a version with no session and no output. Before the first push I read the
+live `save_notebook` schema again; if `QuickSave` is gone or I cannot confirm that it does not run, I push nothing and the six stay
+in the repository for Numa to decide.
 
 | New notebook (slug and title) | Jobs it can rerun (run ids of `RUNS.md` / `inventory.csv`) | Script, pinned commit | Machine |
 |---|---|---|---|
@@ -78,25 +86,23 @@ Old notebook → new home:
 | `fig-13-topology` (3), `fig-13-control` (4), `fig-13-islands-film-data` (4), `fig-13-film-combined-data` (1), `fig-13-film-data-refresh` (1) | `fig-13-islands` |
 | `fig-13-paint-sweeps` (2) and the ten film-render notebooks (`fig-13-films-ruler`, `-film-combined-final`, `-film-combined`, `-films-combined`, `-films-islands`, `-film-watch`, `-films-trajectory`, `-films-dome`, `-films-ellipse`, `-films`) | archive only. Painting and films are made in our container now |
 
-## 5. How "runnable" is proved, and what it costs
+## 5. What "re-runnable" means here (no runs)
 
-1. Build the six notebooks in the repo (`tools/kaggle/figures/fig-13-*/build.py`) and copy the pinned code. This is repo
-   work only.
-2. Local proof, free: each job runs on this container's CPU on a tiny grid (for example 8 × 8 kicks for 200 steps) and must
-   give the same numbers as the stored run's first pixels.
-3. Kaggle proof, with Numa's yes. Push the six notebooks with `JOB = "check"` on CPU. Each one downloads its R2 files and
-   compares SHA-256. This costs no GPU hours. I: the time is set by download size, about 4 GB for the shape grid alone.
-   Then, with his separate yes, one smoke job per notebook on a tiny grid (`SMOKE = True`, CPU, a few seconds each). No GPU
-   job runs without his explicit start.
+1. Build the six notebooks in the repository (`tools/kaggle/figures/fig-13-*/build.py`) and copy each run's code exactly as it was
+   at its commit into `tools/kaggle/pinned-code/<commit>/`.
+2. Show re-runnability by reading, not running: for every job, the pinned file is compared byte for byte with the code Kaggle
+   holds for that run (as already done for `c1138052` and `48086452`), and every parameter in the job table is traced to the run's
+   own log or `params.json`. Where a run's code cannot be pinned exactly (no stamped commit), the table says so.
+3. Nothing is executed: not on Kaggle, not on GitHub, not here.
 
 ## 6. Order of work
 
-1. Now, because it changes nothing on Kaggle: the data-safety workflow (section 2), with a report of what was Kaggle-only.
+1. Running now, copying only (no physics): the R2 safety copy (section 2), then a report of what was Kaggle-only.
 
-After his yes:
+After Numa's yes:
 
-2. The pinned code, the six builds and the local proofs (section 5, items 1 and 2).
-3. Push the six notebooks and run `check` (section 5, item 3).
+2. The pinned code, the six builds and the reading checks (section 5).
+3. Save the six notebooks on Kaggle with `QuickSave` only, if confirmed not to run (section 3); otherwise keep them in the repo.
 4. Archiving (section 4).
 5. Update `RUNS.md`, `inventory.md`, `docs/kaggle-pipeline.md` and the audit corrections.
 6. Then the page section, book chapter, computation PDF and translations.
