@@ -1,0 +1,31 @@
+# State of the thread "Document the Kaggle computations behind Fig. 13"
+
+Read this first after any compaction. Branch `claude/project-thread-7bax82`.
+
+## Aim (from the coordinator's brief, 14 Dec 2026, on Numa's request of 10:34 Berlin)
+Document with full rigour the Kaggle computations behind Fig. 13, so that every figure, film and number can be traced to
+notebook and version, equations, integrator and step, precision, grid, stopping rule, checks, card and wall time, R2 path,
+and how to reproduce it. Deliverables, each shown to Numa before the next:
+(a) inventory + organising plan; (b) a page section "How it was computed on Kaggle"; (c) a chapter in `tools/fig13/book/short/`;
+(d) a separate LaTeX computation PDF in the book's house style, test pages first; (e) German and Arabic, after the English is live.
+
+## Rules for this thread
+- Step 1 is read only. Change nothing on Kaggle until Numa says yes to the plan. Run no notebook, spend no GPU.
+- Kaggle for data only; pictures and PDFs in our container; files to R2 only, once each, never in git; never Numa's computer.
+- Kaggle connector read-only; if it fails, say so in one line and stop.
+- Web: load `web-tool-ladder` first; never Firecrawl without Numa's yes.
+- Commits authored by Numa Koudsie only, no attribution lines (CLAUDE.md). PR body starts with the two project lines.
+- Never run the active-memory checkpoint or handoff commands. Never forward Numa's messages to other threads.
+- Mark Fact / Inference / Opinion with a handle; metric units; plain sentences; one line per finished milestone.
+
+## Done
+- 14 Dec: inventory read through the connector (33 notebooks, logs of 14 runs read whole). Files:
+  `notes/fig13/kaggle/inventory.md`, `inventory.csv` (50 rows), `plan.md`, this file.
+- Key findings: z4 v9 ran (RUNS.md wrong); eye-fill v2 did start (audit wrong); f-eye1/f-eye2/r200 code = commit c1138052;
+  trunk-edge code = 48086452 (stamped e1bfebe4 does not exist); no run commit is on main; 25-26 Nov chaos-map arrays in no R2 index.
+
+## Live / waiting
+- PR with the step 1 files: see the thread reply. Waiting for Numa's yes to the plan (option A recommended).
+
+## Left
+- After yes: plan items 2-5 (tags, cf1 copy to R2, RUNS.md and audit fixes, unread logs), then deliverables (b) to (e).
