@@ -131,3 +131,7 @@ coordinator says the merged page is live.
   `wanted()` (now `TX(_t('…'))` and two `_t` calls); KaTeX ran right to left on Arabic pages; canvas labels with default
   `textAlign = start` moved left off the canvas once drawn right to left (AR_JS now maps start/end to left/right).
 - After the fixes the probe finds only formulas and units in Latin letters on all 13 films; stills of every film looked at.
+- Render done 14 Dec 02:15 UTC (51 984 frames, 4 browsers, 20 min, no script errors), encoded at 30 fps (libx264 crf 18), stored
+  once in R2 by transit run 49198276121 (each read back, SHA-256 matches): `data/fig13/films-ar/2026-12-14/fig13-film-NN-<name>-ar.mp4`,
+  NN 01 gift, 02 construction, 03 catch, 04 dive, 05 together-phone, 06 together-wide, 07 turning-wheel, 08 turning-butterfly,
+  09 bell, 10 eye, 11 axes, 12 derive, 13 ruler (249 MB together). Strings and fixes: PR 310 (squash 5e75f30). Not placed on any page.
