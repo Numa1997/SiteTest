@@ -1087,7 +1087,7 @@
   },
   "10dc1d64200446165d40456972d9b51047846f71": {
    "date": "2026-11-12",
-   "subject": "Schr\u00f6dinger on Kaggle: full-grid notebook (405 runs, both GPUs, one file per run)",
+   "subject": "Schrödinger on Kaggle: full-grid notebook (405 runs, both GPUs, one file per run)",
    "files": {
     "tools/kaggle/schrodinger-sphere/build_full.py": {
      "sha256": "bfbf62dceed3f5dd18d6c293b1e2cc2d712cb09271d22a5b6669a8802d4ef8a7",
@@ -8910,7 +8910,7 @@
   },
   "c705a42d3abd534725af4eb899fff949e033c332": {
    "date": "2026-11-12",
-   "subject": "Schr\u00f6dinger on Kaggle: 3D split-step solver, panel, GPU test notebook",
+   "subject": "Schrödinger on Kaggle: 3D split-step solver, panel, GPU test notebook",
    "files": {
     "tools/kaggle/schrodinger-sphere/build_smoke.py": {
      "sha256": "244dca23e86963ea7e41d48c057e14ad4d7b902b8cd4af61b62a087acbca7da5",
@@ -10237,6 +10237,327 @@
      "from": "latest"
     }
    }
+  },
+  "65cd5c88e8b92ba7cda1a61e1425e14cdbaaeb05": {
+   "date": "2026-12-03",
+   "subject": "Fig. 13 fractal deep: kernel as launched as notebook version 3 (two guards from review)",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "2bbdd97422a61573865e29b1f064605fa6422fa7a65a04941ff85a5717554a33",
+     "from": "archive"
+    }
+   }
+  },
+  "b30b6ed19b84ed92e1f83fe8f04e382649338afc": {
+   "date": "2026-12-03",
+   "subject": "Fig. 13 fractal deep: GPU kernel with per-job watch, both GPUs, finished kicks taken off the GPU; self-check against the stored CPU run",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "c294201b3d14c064fa0b9b0a666f583d3628f9984b6a585ab44b69d7cff86464",
+     "from": "archive"
+    }
+   }
+  },
+  "4c6c5560fcbdb9bbfd920b8f8f41a064f0ef456a": {
+   "date": "2026-12-03",
+   "subject": "Fig. 13 fractal deep: job lists for versions 4 (the eye) and 5 (three nested border windows), with the block rule",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "9216dc4bcff37fca293b92b2aef4c8f01099034ee82941c2b4d41d7be88b842c",
+     "from": "archive"
+    }
+   }
+  },
+  "d31ed5bbfd95ce03b8d6f665c9668a6b56ea02a3": {
+   "date": "2026-12-03",
+   "subject": "Fig. 13 fractal deep: run v4 (the eye at 300 units), v5 launched on the border; indicator note",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "ae99a93db62e34f35a210d21649f05bb2f6380d0188a8416c98cede60fea71db",
+     "from": "archive"
+    }
+   }
+  },
+  "0aefb179b7611829d4450d148a69034cd8b354fa": {
+   "date": "2026-12-03",
+   "subject": "Fig. 13 fractal deep: viridis painter (user's choice); tail job watching the eye's border kicks to 3000 units",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "f3a340b9d032da7f218085c4f21adca2d183a34c4048063b6671cff770f563b0",
+     "from": "archive"
+    }
+   }
+  },
+  "e0c0fcece2ed8697b19ea8cfe6020778069c7292": {
+   "date": "2026-12-03",
+   "subject": "Fig. 13 fractal deep: border windows (v5) results; the deep border's black is slow chaos; tail run t2 for border windows 3 and 2",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "9f8848c4e6f8c9e6dab1c6a4a9fa730e8c215cf56d4ba0fc451b252e7f90a91d",
+     "from": "archive"
+    }
+   }
+  },
+  "fe597ef83be804a0f518b28400ae9f4c1b1ae8c8": {
+   "date": "2026-12-03",
+   "subject": "Fig. 13 fractal deep: sheet job (Poincare section theta1 = 0 at one energy) with GPU-vs-processor check; version s1",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "593f199d705e06ff75e4fa562210679b48c74a881cc06bb6048135a572b4fe7c",
+     "from": "archive"
+    }
+   }
+  },
+  "17db60bafca6ae0f11c2c1ac9c404d7865ebb315": {
+   "date": "2026-12-05",
+   "subject": "fig13 bigstructure: preview pass A done, painters, GPU run card r1 (not launched)",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "fb826b740c00e480fb92cf777c1237d5e178bfc88caad8bb313f773cf4324542",
+     "from": "archive"
+    }
+   }
+  },
+  "4b31e0d22e616109ea1dac62433f9a811d53bc5a": {
+   "date": "2026-12-05",
+   "subject": "fig13 bigstructure: zoom 1 pass A stored; window option and z1 version in the GPU kernel; film draft 'Two crowds at one energy'; state",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "062de589032e3a658e3acdccd4241d4a91c44f3be14e961b693b959bc9039e6d",
+     "from": "archive"
+    }
+   }
+  },
+  "b9fe83a378d65ff131e001f7624bdfd23ca41135": {
+   "date": "2026-12-05",
+   "subject": "fig13: version z2 (zoom 2, 1920 x 3072 starts in the most mixed block of zoom 1)",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "cb060417834da01a81dc8f5c3b01de485e4195d5c0122a770053d719f6f2110a",
+     "from": "archive"
+    }
+   }
+  },
+  "c354d209013a34d61acbdcfd22785c082dadf7db": {
+   "date": "2026-12-05",
+   "subject": "fig13: zoom 3 version (full tail, fractal test), smoke-tested; contrast view in the window painter",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "820bb0c1fdaa9e78fddbf60eec8c1c45d9cebb541f8d585b025b6601c5978d43",
+     "from": "archive"
+    }
+   }
+  },
+  "d89b5098b6acd963b364217e8a49ea9fe63dc796": {
+   "date": "2026-12-06",
+   "subject": "Fig. 13 big space: job z4, ten times finer than zoom 3 in its most mixed block",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "4610cbed3e91bc5467a339093480a36ee27b7b3d80a20c3fe0fe74aea56c494a",
+     "from": "archive"
+    }
+   }
+  },
+  "48086452959c376a5bf16e2d2c3cb52d177cb642": {
+   "date": "2026-12-06",
+   "subject": "Fig. 13 big space: job w1, the right edge of the 60 degree trunk at 100-150 J (mother's request)",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "d3f83ed8ac84213b90fd451aced12184b22da50a6bcee82556f9d58ac8e33c79",
+     "from": "archive"
+    }
+   }
+  },
+  "c11380529deb9680114e7a52ba9c9d5e01fa2d49": {
+   "date": "2026-12-07",
+   "subject": "Fig. 13: full-tail jobs (every start not parted at 300 units followed to 3000 units) and their launcher",
+   "files": {
+    "tools/fig13/kaggle_fractal_deep.py": {
+     "sha256": "81c4b4803a1729878864dac9693c117dc437ba49f0e19039e96bacef9a6ee8f3",
+     "from": "latest"
+    }
+   }
+  },
+  "df16bf76e10de437ab4db9273e86ba770179a620": {
+   "date": "2026-11-26",
+   "subject": "Fig. 13: GPU chaos maps fine and deep, and the stability of the closed-orbit families",
+   "files": {
+    "tools/fig13/kaggle_fractal.py": {
+     "sha256": "93a77d2f848807edab2101ceb0137b6f9dbf119dbb8248d89ca67078a7489322",
+     "from": "latest"
+    }
+   }
+  },
+  "0da7bb01e2129e5ab2c2eabbf38265500d1244b9": {
+   "date": "2026-12-02",
+   "subject": "Fig. 13: kaggle_ratio_study.py, general rods (m1, m2, l1, l2, g) with divergence time t* as second output",
+   "files": {
+    "tools/fig13/kaggle_ratio_study.py": {
+     "sha256": "0dd9db02435e3109deb55489f66fa7fa28625fc5cb0b09abd170a74be1b64e57",
+     "from": "archive"
+    }
+   }
+  },
+  "b82516d0ca3398e399bb8bf4296260d6064e56b9": {
+   "date": "2026-12-03",
+   "subject": "Fig. 13 ratio study kernel: GPU check judged by the picture (half a colour step)",
+   "files": {
+    "tools/fig13/kaggle_ratio_study.py": {
+     "sha256": "b65a2cee0f27c1031a09f5da2978b402d5ad6ddbfbd56966e3aae164a0362c06",
+     "from": "archive"
+    }
+   }
+  },
+  "eb27b0b2958d7e2c762215129c4e701f56b30d4d": {
+   "date": "2026-12-03",
+   "subject": "Fig. 13 ratio study: run 3 part (56 new maps of the 9 x 9 grid), state file",
+   "files": {
+    "tools/fig13/kaggle_ratio_study.py": {
+     "sha256": "dcba4aed45ace56af97f894554e84aa4594f1281673b011d9b3b3fb965e2c4cd",
+     "from": "latest"
+    }
+   }
+  },
+  "7f0d7014a20008c49791e2fca7c966b806a9c45c": {
+   "date": "2026-12-02",
+   "subject": "Fig. 13: kaggle_fractal_time.py, parting time t* and flip time per kick, numba-CUDA float64",
+   "files": {
+    "tools/fig13/kaggle_fractal_time.py": {
+     "sha256": "363f19cd2e1b5fbb0633051e9ea4f93ec22d92c8dbec99c177fc702e3bbe2bd1",
+     "from": "latest"
+    }
+   }
+  },
+  "53d7dbc8f3516fa94db464df501939feaec3ab02": {
+   "date": "2026-12-05",
+   "subject": "Fig. 13: GPU parameter-sweep kernel (length and mass ratio), smoke-tested; plot workflow scripts",
+   "files": {
+    "tools/fig13/kaggle_sweep.py": {
+     "sha256": "c208c8aa83f5ffd294aca788b09abde79537c18c34e1136fb6630b0bb07dc93b",
+     "from": "archive"
+    }
+   }
+  },
+  "78d28011776a088bac4b22d5984661be81df36d9": {
+   "date": "2026-12-05",
+   "subject": "fig13: sweep 'one' (mu = lam = 1 exactly) for the films",
+   "files": {
+    "tools/fig13/kaggle_sweep.py": {
+     "sha256": "2b10595956374be73d913e49c19ea1561f1b069cae6b46391b3c5f5b2ba03723",
+     "from": "archive"
+    }
+   }
+  },
+  "355fd6a65e8b98956e9113539afd1bd369a2c837": {
+   "date": "2026-12-07",
+   "subject": "Fig. 13 task C: two curve sweeps added to the kernel and their run card (not launched)",
+   "files": {
+    "tools/fig13/kaggle_sweep.py": {
+     "sha256": "f2a1ce1ffe043ae0ea20a478f5cd379c6c2e889501dc0b0cdd1d7a1fef2f64da",
+     "from": "archive"
+    }
+   }
+  },
+  "816630b2ac29eb31b50b066b06ce362a5e2dde60": {
+   "date": "2026-12-08",
+   "subject": "Fig. 13: shape station fills the (μ, λ) square with a 17 × 17 grid of maps (#250)",
+   "files": {
+    "tools/fig13/kaggle_sweep.py": {
+     "sha256": "ad93272577797f83d030abf843d43f08a4ae3f4bb08ac42366512976db1765ab",
+     "from": "latest"
+    }
+   }
+  },
+  "e7844c6ca15e81443d5f871c31a1ac7aea08f271": {
+   "date": "2026-12-08",
+   "subject": "Fig. 13 eye in time: state, data script, Kaggle run script and launcher",
+   "files": {
+    "tools/fig13/eye_time/kaggle_eyetime.py": {
+     "sha256": "b9ce4cb3399a5019dc0fbcb8882e332fd8320e93724346d1ef09edea66b586cd",
+     "from": "archive"
+    }
+   }
+  },
+  "1eb90fad68b7f3e3328d7ae75b0a59c7c04d502c": {
+   "date": "2026-12-08",
+   "subject": "Fig. 13 eye watch: Kaggle CPU run to 7200 s (#257)",
+   "files": {
+    "tools/fig13/eye_live/kaggle_watch.py": {
+     "sha256": "05e26694d0b2aad3db087c2e2cdbd7c80d4625a038f46e4f0562f02cebe9641d",
+     "from": "latest"
+    }
+   }
+  },
+  "1b6fe7acdc2b2ec38dfd0deae83fd01622ccb30f": {
+   "date": "2026-12-09",
+   "subject": "Fig. 13 eye fill: card policy, every card of the machine, simulator-checked CUDA path (#260)",
+   "files": {
+    "tools/fig13/eye_live/kaggle_fill.py": {
+     "sha256": "b64fdd76084c5859e4852f174e2234b23aefce773dee4ff02887f920e348f186",
+     "from": "archive"
+    }
+   }
+  },
+  "b76d76615444683a6c8a9f9e53c4a48813ae5c66": {
+   "date": "2026-12-06",
+   "subject": "Fig. 13 topology: film data (K, Jacobi-field and twin growth along the calm and wild orbits, geodesic points, per-orbit stats)",
+   "files": {
+    "tools/fig13/kaggle_topology.py": {
+     "sha256": "c1bb495ca95b5a044c7d9e253d09df26bf8d2ecaa7a60402b80bf495e120af22",
+     "from": "archive"
+    }
+   }
+  },
+  "18328e7153e8a63bec93bc7e852702bc60332ded": {
+   "date": "2026-12-07",
+   "subject": "Fig. 13 control v4: wrapped twin, energy restored at each landing, 2400 s hold test, fair cost per success",
+   "files": {
+    "tools/fig13/kaggle_control.py": {
+     "sha256": "7d37437660e07e4a7444d3798e4efdffbdb4b40cc2b2145b3bf40fe0856e6a76",
+     "from": "latest"
+    }
+   }
+  },
+  "17a97586f6642c153343f8f1d9237f80ffbc409b": {
+   "date": "2026-12-07",
+   "subject": "Fig. 13: film 'A ruler for the pendulum' (work in progress), data script fan step 0.02",
+   "files": {
+    "tools/fig13/kaggle_islands_film_data.py": {
+     "sha256": "2d4e90fe16a9f0c0acf9d6424ab84be3f7f98317a37dfed8fb90925185045f9b",
+     "from": "latest"
+    }
+   }
+  },
+  "8b73002b7d1c7da83aad17477d9bbe7b471cf4aa": {
+   "date": "2026-12-07",
+   "subject": "Fig. 13: data refresh job for the films after the full tails; strobe data fallback; CPU launcher packs helpers; scene 34 label moved",
+   "files": {
+    "tools/fig13/film_data_refresh.py": {
+     "sha256": "2838b913c932d139232bb7086ffd7c177c9811cdbc2293adffded65ca13c4ec3",
+     "from": "latest"
+    }
+   }
+  },
+  "5e3487c13f2a1306413a84b828da968887770cfb": {
+   "date": "2026-12-07",
+   "subject": "Fig. 13 combined film: data of the floor-from-above scenes and a Kaggle CPU launcher",
+   "files": {
+    "tools/fig13/film_combined_data.py": {
+     "sha256": "047b0599a9667c41afdf4f7b6971548b2a2570a38f3876824ba39600258862d8",
+     "from": "latest"
+    }
+   }
+  },
+  "ee7e74aa04c7f9951809c7a15501163ba94d8288": {
+   "date": "2026-12-07",
+   "subject": "Fig. 13: merge of the full tails; film data scripts read merged arrays when present",
+   "files": {
+    "tools/fig13/merge_full_tails.py": {
+     "sha256": "e9e9f1d5cbb3914451bc430024bb2af914f37f121103b7d08a3e59ce74ef554d",
+     "from": "latest"
+    }
+   }
   }
- }
+ },
+ "note_fig13": "Fig. 13 Kaggle runs (added 14 December 2026): one file per commit, the script the run executed; notes/fig13/kaggle/pins.md says which run used which. An \"archive <path>\" entry points to an identical copy saved for another commit."
 }

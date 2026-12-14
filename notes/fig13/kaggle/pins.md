@@ -38,7 +38,7 @@ Times: run start from the first line of `progress.log` (Berlin, UTC+1); commit t
 | lam48, mu48 | fig-13-fractal-tail 4, fig-13-fractal-time 6 | tools/fig13/kaggle_sweep.py | 53d7dbc8 | only commit before the start (02:11 Berlin 5 Dec) | |
 | one | fig-13-fractal-tail 5, fig-13-one 1 | kaggle_sweep.py | 78d28011 | commit that adds sweep 'one' | |
 | cdiag48 | fig-13-curve 1 | kaggle_sweep.py | 355fd6a6 | commit that adds the curve sweeps (3 min before start) | |
-| canti48 | fig-13-curve-b 1 | kaggle_sweep.py | d839e765 | inventory | |
+| canti48 | fig-13-curve-b 1 | kaggle_sweep.py | 355fd6a6 | last change of the file before the start (00:45 Berlin 8 Dec); d839e765 named in the inventory only stores the cdiag48 index | |
 | grid17 | fig-13-shape-grid 1 | kaggle_sweep.py | 816630b2 | grid job first appears here (committed 54 min after the start) | Inference |
 
 Software on every run whose log names it (Fact, from `progress.log`): numba 0.61.2, numpy 2.1.3, python 3.13.16,

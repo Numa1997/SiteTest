@@ -94,6 +94,13 @@ was at that commit:
 Folders covered: `tools/kaggle/resonant-tunnelling`, `tools/kaggle/schrodinger-sphere`,
 `tools/kaggle/schrodinger-shapes`, `tools/fig12`, `tools/fig16`, and `public/scripts/guinness-glass.js`.
 
+**Fig. 13 (added 14 December 2026).** The Fig. 13 Kaggle runs of 25 November to 9 December 2026 ran scripts from
+branches that were later squash-merged, so most of their commits sit on no branch. For the 32 run pins listed in
+[`notes/fig13/kaggle/pins.md`](../../notes/fig13/kaggle/pins.md) the script each run executed is saved once: 21 files under
+`tools/kaggle/pinned-code/<commit>/tools/fig13/...`, the rest marked `latest` because main holds the same bytes, or
+`archive <path>` where an identical copy is already saved for another commit. The pins were found by reading the runs'
+stored `params.json` and logs, without running anything.
+
 A file marked `latest` is only guaranteed while the solver file it names stays as it was at `12c2e3a`. Before such a
 file is changed, its present version belongs in the archive too.
 
