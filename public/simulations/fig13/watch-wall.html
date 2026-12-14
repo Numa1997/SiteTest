@@ -14,7 +14,9 @@
      second, renderFrame(f). The panel advances f 30 times a second while it plays; the video plays by itself and is moved to f only when
      the two differ by more than half a second (a seek, a jump), and it pauses when the panel stops calling.
      Since 7 December 2026 it also plays film 15 (?which=c): Film C, "A swing you can't predict", 9:04, 50 scenes, for a viewer with no
-     physics (tools/fig13/gift/swing.html on branch fig13-film-c; R2 index notes/fig13/runs/r2/film-c.json, SHA-256 f42b6be3...). -->
+     physics (tools/fig13/gift/swing.html on branch fig13-film-c; R2 index notes/fig13/runs/r2/film-c.json, SHA-256 f42b6be3...).
+     Since 14 December 2026 it also plays films 1 to 13 recorded in Arabic (?which=ar01 ... ar13), which the films panel uses on the
+     Arabic pages in place of the live films (film_page.py, table AR). -->
 <style>
 html, body { margin: 0; height: 100%; background: #140d10; overflow: hidden; }
 :root[data-theme="light"] body { background: #f5f1ea; }
@@ -33,8 +35,11 @@ const FILMS = {
     a: { src: '/r2/data/fig13/fractal-time/runs/film-combined-v2/fig13-one-kick-one-map-one-book-v2.mp4', poster: '14.webp', s: 382, title: 'One kick, one map, one book' },
     c: { src: '/r2/data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4', poster: '15.webp', s: 544, title: 'A swing you can’t predict' }
 };
+// films 1 to 13 recorded in Arabic (14 December 2026, rendered from the /ar/ film pages, 30 frames a second): the Arabic films panel plays these
+for (const [n, name, w, h, fr, title] of [["01", "gift", 1080, 1920, 2647, "For رِيمْ"], ["02", "construction", 1080, 1920, 1944, "built by hand"], ["03", "catch", 1080, 1920, 901, "caught and let go"], ["04", "dive", 1080, 1920, 1549, "from a kick to a butterfly"], ["05", "together-phone", 1080, 1920, 2602, "one motion, six pictures"], ["06", "together-wide", 1920, 1080, 2602, "one motion, six pictures (wide)"], ["07", "turning-wheel", 1920, 1080, 846, "turning the paper: a wheel"], ["08", "turning-butterfly", 1920, 1080, 985, "turning the paper: the butterfly"], ["09", "bell", 1920, 1080, 903, "the bell above the floor"], ["10", "eye", 1080, 1920, 3885, "why the map is an eye"], ["11", "axes", 1080, 1920, 3495, "spin and fold in a real pendulum"], ["12", "derive", 1080, 1920, 13335, "the eye, derived step by step"], ["13", "ruler", 1080, 1920, 16290, "a ruler for the pendulum"]]) FILMS['ar' + n] = { src: '/r2/data/fig13/films-ar/2026-12-14/fig13-film-' + n + '-' + name + '-ar.mp4', poster: null, s: fr / 30, w, h, title };
 const F = FILMS[Q.get('which')] || FILMS.a;
-v.poster = (window.I18N_ROOT || '../../') + 'images/fig13/films/' + F.poster; v.src = F.src; document.title = F.title;
+if (F.poster) v.poster = (window.I18N_ROOT || '../../') + 'images/fig13/films/' + F.poster; v.src = F.src; document.title = (window.I18N || {})[F.title] || F.title;
+if (F.w) { v.style.width = F.w + 'px'; v.style.height = F.h + 'px'; }
 document.documentElement.dataset.theme = Q.get('theme') || 'dark';
 let total = 0, lastCall = 0, lastF = null, lastT = 0;
 window.FILM = { frames: () => total || 1, restarts: 0 };

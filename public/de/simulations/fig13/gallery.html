@@ -39,7 +39,7 @@ iframe { width:100%; height:100%; border:0; display:block; background:var(--bg);
 </style>
 
     <script src="../../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/fig13/gallery.html, commit 19f28766" />
+    <meta name="translated-from" content="English public/simulations/fig13/gallery.html, commit 19f28766+" />
   </head>
 <body>
 <div id="box"><iframe id="fr" title="Film"></iframe></div>
@@ -63,6 +63,8 @@ iframe { width:100%; height:100%; border:0; display:block; background:var(--bg);
 const PARTS = [["live-gift.html", _t('For رِيمْ'), 1080, 1920], ["live-construction.html", _t('built by hand'), 1080, 1920], ["live-catch.html?auto=1", _t('caught and let go'), 1080, 1920], ["dive.html", _t('from a kick to a butterfly'), 1080, 1920], ["together.html?scene=phone", _t('one motion, six pictures'), 1080, 1920], ["together.html?scene=wide", _t('one motion, six pictures (wide)'), 1920, 1080], ["turning.html?scene=wheel", _t('turning the paper: a wheel'), 1920, 1080], ["turning.html?scene=butterfly", _t('turning the paper: the butterfly'), 1920, 1080], ["bell.html", _t('the bell above the floor'), 1920, 1080], ["eye.html", _t('why the map is an eye'), 1080, 1920], ["axes.html", _t('spin and fold in a real pendulum'), 1080, 1920], ["derive.html", _t('the eye, derived step by step'), 1080, 1920], ["ruler.html", _t('a ruler for the pendulum'), 1080, 1920], ["watch-wall.html", _t('one kick, one map, one book'), 1080, 1920], ["watch-wall.html?which=c", _t('a swing you can’t predict'), 1080, 1920]];
 const FPS = 30, fr = document.getElementById('fr'), Q = new URLSearchParams(location.search);
 // ?only=1: one film alone (the Fig. 13 story plays each film in its own place): the bar spans this film, it stops at its end
+// on the Arabic pages films 1 to 13 play their Arabic recordings (R2 data/fig13/films-ar/2026-12-14/, through watch-wall.html), Numa 14 Dec 2026
+const AR = document.documentElement.lang === 'ar' ? { 'live-gift.html': 'ar01', 'live-construction.html': 'ar02', 'live-catch.html?auto=1': 'ar03', 'dive.html': 'ar04', 'together.html?scene=phone': 'ar05', 'together.html?scene=wide': 'ar06', 'turning.html?scene=wheel': 'ar07', 'turning.html?scene=butterfly': 'ar08', 'bell.html': 'ar09', 'eye.html': 'ar10', 'axes.html': 'ar11', 'derive.html': 'ar12', 'ruler.html': 'ar13' } : {}, SRC = k => AR[PARTS[k][0]] ? 'watch-wall.html?which=' + AR[PARTS[k][0]] : PARTS[k][0];
 const ONLY = Q.get('only') === '1', SEG = () => ONLY ? 1 : PARTS.length, OFF = () => ONLY ? 0 : part;
 let theme = Q.get('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 let part = 0, f = 0, total = null, playing = true, last = null, lengths = PARTS.map(() => 0), seenRestarts = 0;
@@ -77,8 +79,8 @@ function fit() {   // each part has its own stage size: portrait films 1080 x 19
 function dprShown() { const b = document.getElementById('box'), s = b.offsetWidth ? b.getBoundingClientRect().width / b.offsetWidth : 1; return Math.max(1, Math.ceil((window.devicePixelRatio || 1) * s * 4) / 4); }
 function load(k, frame) {
     part = (k + PARTS.length) % PARTS.length; f = frame || 0; total = null; seenRestarts = 0;
-    document.getElementById('tap').style.pointerEvents = PARTS[part][0].startsWith('live-catch') ? 'none' : 'auto';   // the catch has its own buttons: let taps through
-    fit(); fr.src = PARTS[part][0] + (PARTS[part][0].includes('?') ? '&' : '?') + 'film=1&theme=' + theme + '&dpr=' + dprShown();
+    document.getElementById('tap').style.pointerEvents = PARTS[part][0].startsWith('live-catch') && !AR[PARTS[part][0]] ? 'none' : 'auto';   // the catch has its own buttons: let taps through
+    fit(); fr.src = SRC(part) + (SRC(part).includes('?') ? '&' : '?') + 'film=1&theme=' + theme + '&dpr=' + dprShown();
     if (Q.get('embed') === '1' && parent !== window) parent.postMessage({ fig13: 'part', part: part + 1, W: PARTS[part][2] || 1080, H: PARTS[part][3] || 1920, bar: document.querySelector('.bar').offsetHeight + 16 }, location.origin);
 }
 fr.addEventListener('load', () => {
