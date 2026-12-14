@@ -53,3 +53,10 @@ Map: `consolidation-map.md` (33 to 6 notebooks; reuses the 14 Nov rule, build.py
 - Archive copy DONE (run 49259014814, success): 33 notebooks, 1,571 files, 507 not found in any R2 index stored new
   (996.5 MB) under data/fig13/kaggle-archive/<slug>/v<N>/ with a manifest.json each, 0 errors; branch deleted.
   Summary: notes/fig13/kaggle/archive-summary.json. cf1 arrays now in R2.
+
+## 14 Dec 10:20 UTC: Kaggle save test
+- Numa tapped "Yes, QuickSave the six". QuickSave of fig-13-islands STARTED A SESSION anyway (RUNNING, then COMPLETE about 1 min later, CPU, JOB = None).
+  Cancel refused (kernelSessions.cancel denied; the connector gives no session id). Kaggle builds the slug from the title (max 50 chars):
+  https://www.kaggle.com/code/numakoudsie/fig-13-islands-at-40-j (v1). The other five NOT saved; card asks Numa (cmsg_01DEuBvzeA3PAgBEYTAwLVZCGwJ4P6jy56DizyWwDoJWeH).
+- Next after his yes: save five with enableGpu false; then verify R2 copies, show delete list, delete only what he confirms (relayed permission).
+- Computation PDF test pages in R2: data/fig13/kaggle-pdf/test-2026-12-14/ (pdf + p-01..16.png), transit branch deleted.

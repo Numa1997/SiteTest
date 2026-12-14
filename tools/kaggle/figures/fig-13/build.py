@@ -89,7 +89,7 @@ FAMILIES = {
           old='fig-13-eye-watch-to-7200 v1', wall='~39,600 s', r2='data/fig13/fractal-time/eye-live/v1/', needs='the checkpoint in R2 (script header)'),
         J('fill', 'fills the 1024 eye lattice', '1b6fe7ac', 'tools/fig13/eye_live/kaggle_fill.py', machine='GPU (a T4 was given)',
           old='fig-13-eye-fill-1024 v1, v2', wall='~5 s (stopped)', r2='none', needs='the stored lattice (script header)')]),
- 'fig-13-islands': dict(title='Fig 13 · islands at 40 J (sections, Lyapunov, control)', gpu=False, intro=(
+ 'fig-13-islands': dict(title='Fig 13 · islands at 40 J', gpu=False, intro=(
     'The regular islands at 40 J: Poincare sections, Lyapunov exponents, the curvature of the Jacobi metric, transfer between islands, '
     'and the data of the island films. All on Kaggle CPU.'),
   jobs=[J('topology', 'Poincare section at 40 J, Lyapunov, Jacobi-metric curvature', 'b76d7661', 'tools/fig13/kaggle_topology.py', machine='CPU',
