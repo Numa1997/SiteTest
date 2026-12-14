@@ -72,3 +72,19 @@ coordinator says the merged page is live.
 - Station strings wrapped in `_t` (fig13-straight.js done too); the 5 fig13 scripts added to SCRIPTS in build.py.
 - Head (i18n.css, flip.js, ALTERNATES) and SWITCH markers added to momentum-spirographs, flower-hunt, butterfly-catch, butterfly-dashboard (line-neutral). fig13/*.html subpages have no top bar: no switch.
 - All 20 unfinished batch agents resumed. de b12 done (458/458). Sweep later: de "dashboard → Armaturenbrett" (prefer "Dashboard"/"Übersicht"), de "apparatus → Darstellung".
+- ar b12 done (458/458). Sweep: ar "Energy-limit ellipses" قطوع حدّ الطاقة → قطوع ناقصة لحدّ الطاقة; ar "cold read" القراءة الباردة (check against other batches).
+- de b02 done (482/482). Sweep: de "cold read" (b02 unvoreingenommene Prüfung vs b12 unvoreingenommenes Lesen), de "pin" → Markierung.
+- de b06 done (248/248). Sweep: de b06 left chart/subpage titles in English in quotes; subpages are translated too, so quote their German titles. bars: Regler (b06) vs Schieberegler (b12). English slip: 0c4ae2ddd6e6 cites (13.1) twice in a row.
+- de b10 done (173/173). Sweep: ruler Maßstab (b02) vs Lineal (b10); de "291,000" → "291 000" (also check ar); English slip: "291,000" uses comma separator unlike elsewhere.
+- ar b05 done (216/216). Sweep: ar cold read القراءة بعينٍ جديدة (b05) vs القراءة الباردة (b12): pick b05; ar thread سلسلة vs خيط.
+- de b08 done (194/194). Sweep: de cold read kalte Lektüre (b08) → unify to "unvoreingenommenes Lesen"; loop vs lobe both Schleife in b08 (orbit loop → Bahnschleife?).
+- de b01, ar b01 done (284/284 each). Sweep: de bench Prüfstand (b01) vs Werkbank (b06); de plate Platte (b01,b12) vs Tafel (b02); de phase-locked loop Phasenregelschleife (b01) vs Phasenregelkreis (b08); ar dashboard لوحة متابعة (b01) vs لوحة العدّادات (b12). English slip: flower-hunt 1be72346f775 "Hunting the rotating orbit pendulum" (find-replace leftover?).
+- ar b10 done (173/173). Sweep: ar lap لفّة vs turn لفّة (b10) clash; ar beat نبضة. Check later: "section 50" references in note 18.1 (one-story page may have renumbered sections).
+- ar b07 done (149/149). Sweep: ar lap لفّة (b01) vs دورة (b07); ar 7c457cd134a4 uses feminine فَرَاشَتُكِ (fix to neutral, drop full vowels).
+- ar b06 done (248/248). Sweep: ar bench منضدة التجربة (b06) vs طاولة العمل (b01).
+- de b04 done (213/213). Sweep: de fold through durchknicken (b06) vs durchklappen (b04); cold read kaltes Lesen (b04) 4th variant; "page sec. N" forms.
+- ar b02 done (482/482). Kept existing site title رسوم السبيروغراف في فضاء الزخم. Remaining at 00:50: de b03 b09 b11, ar b04 b08 b11.
+- ar b11 done (261/261). Sweep: ar bench منضدة الاختبار (b11), 3rd variant.
+- de b09 done (187/187). Sweep: de leaf Blatt (b09) vs Buchblatt (b02); beat Takt (b09) vs Schlag (b10); swing Schaukel (b09) vs Auslenkung (b10).
+- de b11, de b03 done: ALL GERMAN DONE. Sweep: de leaf Seite (b11) vs Buchblatt (b02,b03) vs Blatt (b09) → Buchblatt.
+- 01:10 UTC: German sweep done (Dashboard, Prüfstand, unvoreingenommenes Lesen, Nachtplatte, Phasenregelkreis, Jacobi-Lineal, durchklappen, Blatt des Buchs, 291 000); all 12 de batches 0 problems; filled into i18n/de (23 pages, 0 untranslated). Arabic sweep done (لوحة القياس, المنضدة, القراءة بعينٍ جديدة, التحقّقات headings, فراشتك, 291 000); ar b04 still running. Station strings (161, 2801 words) sent to two agents; checker scratchpad/strings/check.py.

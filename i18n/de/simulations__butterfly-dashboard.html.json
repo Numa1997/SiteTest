@@ -1,0 +1,178 @@
+{
+ "04c81c645835": {
+  "src": "A point going round a circle draws a sine wave in time. One picture shows the plane the motion happens in, its height and sideways position against time joined by straight lines, and the paper turned until each wave becomes the circle again: first a wheel, then a double pendulum that draws a butterfly.",
+  "tr": "Ein Punkt, der auf einem Kreis umläuft, zeichnet in der Zeit eine Sinuswelle. Ein Bild zeigt die Ebene, in der die Bewegung stattfindet, ihre Höhe und ihre seitliche Lage gegen die Zeit, durch gerade Linien verbunden, und das Papier, gedreht, bis jede Welle wieder zum Kreis wird: zuerst ein Rad, dann ein Doppelpendel, das einen Schmetterling zeichnet."
+ },
+ "0d2ca1f7c747": {
+  "src": "<b>Fig. 13 dashboard</b> · z = x + i h, the point in the plane it moves in · the waves h(t) and x(t) · the paper turned by φ",
+  "tr": "<b>Dashboard zu Abb. 13</b> · z = x + i h, der Punkt in der Ebene, in der er sich bewegt · die Wellen h(t) und x(t) · das Papier, gedreht um φ"
+ },
+ "1097b553dcf8": {
+  "src": "Night",
+  "tr": "Nacht"
+ },
+ "14c208d30019": {
+  "src": "By hand",
+  "tr": "Von Hand"
+ },
+ "18fcec5ba4f2": {
+  "src": "Study note · Fig. 13 · the wave and the circle",
+  "tr": "Studiennotiz · Abb. 13 · die Welle und der Kreis"
+ },
+ "1c1fef11c610": {
+  "src": "The butterfly is the pendulum kicked with \\(p = (3.557, 12.211)\\) kg·m²/s from hanging still. Its state returns to the start after \\(T = 2.659\\) s (to about \\(10^{-11}\\), found by Newton's method on Hamilton's equations; see <a href=\"flower-hunt.html\">The Hunt for Periodic Orbits</a>), so its path closes after 24 lobes. It is shown here at a quarter of real speed. In a frictionless model it repeats for ever; a real one loses energy to friction, and this orbit is weakly unstable (a small error grows by about 2 % per lap), so it drifts after a minute or two.",
+  "tr": "Der Schmetterling ist das Pendel, aus dem still hängenden Zustand mit \\(p = (3.557, 12.211)\\) kg·m²/s angestoßen. Sein Zustand kehrt nach \\(T = 2.659\\) s zum Anfang zurück (auf etwa \\(10^{-11}\\), gefunden mit dem Newton-Verfahren auf den Hamiltonschen Gleichungen; siehe <a href=\"flower-hunt.html\">Die Jagd nach periodischen Bahnen</a>), also schließt sich seine Bahn nach 24 Schleifen. Er wird hier mit einem Viertel der echten Geschwindigkeit gezeigt. In einem reibungsfreien Modell wiederholt er sich für immer; ein echtes Pendel verliert Energie durch Reibung, und diese Bahn ist schwach instabil (ein kleiner Fehler wächst um etwa 2 % pro Runde), also driftet sie nach ein oder zwei Minuten ab."
+ },
+ "1f3f34795fbc": {
+  "src": "Give every instant a third coordinate, the time axis: \\(\\tau = k\\,a\\), where \\(a\\) is how long ago the instant was and \\(k\\) is a scale in pixels per second. The motion becomes a curve in space, \\((x, h, \\tau)\\): a helix for the wheel. Each panel is a view of that one curve. Turn the view by \\(\\varphi\\) about the vertical axis through the middle of the panel, \\(\\tau_c\\):",
+  "tr": "Geben Sie jedem Augenblick eine dritte Koordinate, die Zeitachse: \\(\\tau = k\\,a\\), wobei \\(a\\) angibt, wie lange der Augenblick zurückliegt, und \\(k\\) ein Maßstab in Pixeln pro Sekunde ist. Die Bewegung wird zu einer Kurve im Raum, \\((x, h, \\tau)\\): einer Schraubenlinie für das Rad. Jedes Feld ist eine Ansicht dieser einen Kurve. Drehen Sie die Ansicht um \\(\\varphi\\) um die senkrechte Achse durch die Mitte des Feldes, \\(\\tau_c\\):"
+ },
+ "225a171bffe7": {
+  "src": "The Wave and the Circle · Numa Koudsie",
+  "tr": "Die Welle und der Kreis · Numa Koudsie"
+ },
+ "22d507f2ba74": {
+  "src": "Paper",
+  "tr": "Papier"
+ },
+ "26d2950404b6": {
+  "src": "Fig. 13 · dashboard · from a wave to a circle",
+  "tr": "Abb. 13 · Dashboard · von einer Welle zu einem Kreis"
+ },
+ "2b0a2dce0826": {
+  "src": "The butterfly pendulum",
+  "tr": "Das Schmetterlingspendel"
+ },
+ "33108b02d52f": {
+  "src": "The plane of \\(z\\) is not an abstraction here: it is the wall the motion happens in. For a point on a wheel of radius \\(r\\) turning at angular speed \\(\\omega\\),",
+  "tr": "Die Ebene von \\(z\\) ist hier keine Abstraktion: Sie ist die Wand, in der die Bewegung stattfindet. Für einen Punkt auf einem Rad mit dem Radius \\(r\\), das sich mit der Winkelgeschwindigkeit \\(\\omega\\) dreht, gilt"
+ },
+ "364ea796a844": {
+  "src": "What moves",
+  "tr": "Was sich bewegt"
+ },
+ "495fd2ad2de4": {
+  "src": "3. Turning the paper",
+  "tr": "3. Das Papier drehen"
+ },
+ "557d52980b46": {
+  "src": "The height \\(h = \\operatorname{Im} z\\) is drawn against time to the right of the plane, at the same height scale, the newest instant at the left edge and earlier ones further right. The line joining the moving point to the head of that wave is horizontal at every instant, because both ends are at the same \\(h\\). The sideways position \\(x = \\operatorname{Re} z\\) is drawn below the plane, time running downward, and joined by a vertical line, because both ends share \\(x\\). For the wheel these are the sine and the cosine of (2).",
+  "tr": "Die Höhe \\(h = \\operatorname{Im} z\\) wird rechts von der Ebene gegen die Zeit gezeichnet, im selben Höhenmaßstab, der neueste Augenblick am linken Rand und frühere weiter rechts. Die Linie, die den bewegten Punkt mit dem Kopf dieser Welle verbindet, ist in jedem Augenblick waagerecht, weil beide Enden dasselbe \\(h\\) haben. Die seitliche Lage \\(x = \\operatorname{Re} z\\) wird unter der Ebene gezeichnet, die Zeit läuft nach unten, und durch eine senkrechte Linie verbunden, weil beide Enden dasselbe \\(x\\) teilen. Für das Rad sind das der Sinus und der Kosinus aus (2)."
+ },
+ "599fa7e5216e": {
+  "src": "Put the front view in numbers. Call the sideways position \\(x\\) and the height \\(h\\), both in metres, and write the point as one complex number,",
+  "tr": "Fassen Sie die Ansicht von vorn in Zahlen. Nennen Sie die seitliche Lage \\(x\\) und die Höhe \\(h\\), beide in Metern, und schreiben Sie den Punkt als eine einzige komplexe Zahl,"
+ },
+ "59d5afadebdf": {
+  "src": "The complex plane with the moving point, its height against time to the right and its sideways position against time below, joined by straight lines",
+  "tr": "Die komplexe Ebene mit dem bewegten Punkt, rechts seine Höhe gegen die Zeit und darunter seine seitliche Lage gegen die Zeit, durch gerade Linien verbunden"
+ },
+ "5bc66a20c959": {
+  "src": "More of Fig. 13: <a href=\"momentum-spirographs.html\">Spirographs in Momentum Space</a> · <a href=\"flower-hunt.html\">The Hunt for Periodic Orbits</a> · films that play in the browser: <a href=\"fig13/film.html\"><b>the whole gift as one film, drawn live</b></a> · <a href=\"butterfly-catch.html\"><b>catching the butterfly: start it anywhere, with the theory</b></a> · <a href=\"fig13/construction.html\"><b>the butterfly built by hand</b></a> · <a href=\"fig13/catch.html\"><b>catching the butterfly with a motor</b></a> · <a href=\"fig13/dive.html\">From a kick to a butterfly</a> (phone first) · <a href=\"fig13/bell.html\">The bell above the floor</a> · <a href=\"fig13/turning.html?scene=wheel\">Turning the paper: a wheel</a> · <a href=\"fig13/turning.html?scene=butterfly\">Turning the paper: the butterfly</a> · <a href=\"fig13/together.html\">Six pictures, one clock</a>",
+  "tr": "Mehr zu Abb. 13: <a href=\"momentum-spirographs.html\">Spirographen im Impulsraum</a> · <a href=\"flower-hunt.html\">Die Jagd nach periodischen Bahnen</a> · Filme, die im Browser laufen: <a href=\"fig13/film.html\"><b>das ganze Geschenk als ein Film, live gezeichnet</b></a> · <a href=\"butterfly-catch.html\"><b>den Schmetterling einfangen: Start von überall, mit der Theorie</b></a> · <a href=\"fig13/construction.html\"><b>der Schmetterling von Hand gebaut</b></a> · <a href=\"fig13/catch.html\"><b>den Schmetterling mit einem Motor einfangen</b></a> · <a href=\"fig13/dive.html\">Vom Stoß zum Schmetterling</a> (fürs Handy gemacht) · <a href=\"fig13/bell.html\">Die Glocke über dem Boden</a> · <a href=\"fig13/turning.html?scene=wheel\">Das Papier drehen: ein Rad</a> · <a href=\"fig13/turning.html?scene=butterfly\">Das Papier drehen: der Schmetterling</a> · <a href=\"fig13/together.html\">Sechs Bilder, eine Uhr</a>"
+ },
+ "702b201c4b40": {
+  "src": "Phyein Usul",
+  "tr": "Phyein Usul"
+ },
+ "714f47d62d74": {
+  "src": "For the double pendulum of two rods of length \\(l\\), each angle measured from straight down, the lower rod's tip sits at \\(x = l(\\sin\\theta_1+\\sin\\theta_2)\\), \\(h = -l(\\cos\\theta_1+\\cos\\theta_2)\\). Since \\(-i\\,e^{i\\theta} = \\sin\\theta - i\\cos\\theta\\),",
+  "tr": "Für das Doppelpendel aus zwei Stäben der Länge \\(l\\), jeder Winkel von der Senkrechten nach unten gemessen, sitzt die Spitze des unteren Stabs bei \\(x = l(\\sin\\theta_1+\\sin\\theta_2)\\), \\(h = -l(\\cos\\theta_1+\\cos\\theta_2)\\). Da \\(-i\\,e^{i\\theta} = \\sin\\theta - i\\cos\\theta\\), gilt"
+ },
+ "781961bc81c2": {
+  "src": "Pause",
+  "tr": "Pause"
+ },
+ "81846f80502b": {
+  "src": "A point that goes round a circle traces a sine wave in time. Here that happens in one picture: the plane on the left is the wall the motion happens in, the waves are its height and its sideways position against time, joined to it by straight lines. Then the paper with the wave on it is turned a quarter turn, and the wave becomes the circle again. First a wheel, then a double pendulum that draws a butterfly.",
+  "tr": "Ein Punkt, der auf einem Kreis umläuft, zeichnet in der Zeit eine Sinuswelle. Hier geschieht das in einem einzigen Bild: Die Ebene links ist die Wand, in der die Bewegung stattfindet, die Wellen sind ihre Höhe und ihre seitliche Lage gegen die Zeit, mit ihr durch gerade Linien verbunden. Dann wird das Papier mit der Welle darauf um eine Vierteldrehung gedreht, und die Welle wird wieder zum Kreis. Zuerst ein Rad, dann ein Doppelpendel, das einen Schmetterling zeichnet."
+ },
+ "8c35243aff61": {
+  "src": "One motion, three shadows",
+  "tr": "Eine Bewegung, drei Schatten"
+ },
+ "92b3cd1e776f": {
+  "src": "Turning the paper",
+  "tr": "Das Papier drehen"
+ },
+ "95af158cd62b": {
+  "src": "The two rods are two rotating arrows added head to tail; the plane on the left of the figure is the real wall the pendulum swings in. Nothing about it is a momentum picture: the kick \\((p_1,p_2)\\) only chooses which motion happens (<a href=\"momentum-spirographs.html\">Fig. 13</a>).",
+  "tr": "Die beiden Stäbe sind zwei rotierende Pfeile, Fuß an Spitze addiert; die Ebene links in der Abbildung ist die echte Wand, in der das Pendel schwingt. Nichts daran ist ein Impulsbild: Der Stoß \\((p_1,p_2)\\) wählt nur aus, welche Bewegung stattfindet (<a href=\"momentum-spirographs.html\">Abb. 13</a>)."
+ },
+ "9676370eb96c": {
+  "src": "The turn is a rotation, so it is undone by turning back: a circle seen edge-on along time is a wave, and a wave seen end-on along time is a circle. Which picture appears depends only on where one looks from.",
+  "tr": "Die Drehung ist eine Rotation, also wird sie durch Zurückdrehen rückgängig gemacht: Ein Kreis, längs der Zeit von der Kante her gesehen, ist eine Welle, und eine Welle, längs der Zeit von vorn gesehen, ist ein Kreis. Welches Bild erscheint, hängt nur davon ab, von wo man schaut."
+ },
+ "99aa6c52c422": {
+  "src": "1. The plane the motion lives in",
+  "tr": "1. Die Ebene, in der die Bewegung lebt"
+ },
+ "a4ce3a9be794": {
+  "src": "← All simulations",
+  "tr": "← Alle Simulationen"
+ },
+ "a6c8c169145d": {
+  "src": "This figure needs JavaScript.",
+  "tr": "Diese Abbildung braucht JavaScript."
+ },
+ "a878330c15f2": {
+  "src": "The Wave and the Circle<span class=\"dot\">.</span>",
+  "tr": "Die Welle und der Kreis<span class=\"dot\">.</span>"
+ },
+ "b134bd555a2f": {
+  "src": "Restart",
+  "tr": "Neustart"
+ },
+ "b1b392607dea": {
+  "src": "Run",
+  "tr": "Start"
+ },
+ "b23c312881a9": {
+  "src": "Hold a torch level and let a bicycle wheel turn in front of a wall: the shadow of a spoke tip on the floor slides to and fro, its shadow on the side wall goes up and down. Neither shadow is a circle; both are waves. The circle is only seen from the front.",
+  "tr": "Halten Sie eine Taschenlampe waagerecht und lassen Sie ein Fahrradrad vor einer Wand drehen: Der Schatten einer Speichenspitze auf dem Boden gleitet hin und her, ihr Schatten an der Seitenwand geht auf und ab. Keiner der beiden Schatten ist ein Kreis; beide sind Wellen. Den Kreis sieht man nur von vorn."
+ },
+ "b8db515e7ae6": {
+  "src": "Look",
+  "tr": "Ansicht"
+ },
+ "c03c2e6a314d": {
+  "src": "4. What the butterfly needs",
+  "tr": "4. Was der Schmetterling braucht"
+ },
+ "c229a5f92769": {
+  "src": "φ, the turn of the paper <span id=\"phi-out\" style=\"float:right\">0°</span>",
+  "tr": "φ, die Drehung des Papiers <span id=\"phi-out\" style=\"float:right\">0°</span>"
+ },
+ "d1622a8321e0": {
+  "src": "Phyein Usul, home page",
+  "tr": "Phyein Usul, Startseite"
+ },
+ "d2dba223e02e": {
+  "src": "A wheel",
+  "tr": "Ein Rad"
+ },
+ "d68bbea22e6c": {
+  "src": "By itself",
+  "tr": "Von selbst"
+ },
+ "d929322e4b16": {
+  "src": "Fig.",
+  "tr": "Abb."
+ },
+ "d9a9331f2464": {
+  "src": "At \\(\\varphi = 0\\) the panel shows \\((\\tau, h)\\), the wave. At \\(\\varphi = 90^\\circ\\) the time axis points at the reader, every \\(\\tau\\) lands on the same place, and the panel shows \\((x, h)\\): the circle, or the butterfly. In between, the wave is seen at a slant and looks like a spring. The height never changes under this turn, so the horizontal line stays horizontal throughout. The panel below turns the same way about a horizontal axis, keeping \\(x\\), so its line stays vertical.",
+  "tr": "Bei \\(\\varphi = 0\\) zeigt das Feld \\((\\tau, h)\\), die Welle. Bei \\(\\varphi = 90^\\circ\\) zeigt die Zeitachse auf den Leser, jedes \\(\\tau\\) landet an derselben Stelle, und das Feld zeigt \\((x, h)\\): den Kreis oder den Schmetterling. Dazwischen sieht man die Welle schräg, und sie sieht aus wie eine Feder. Die Höhe ändert sich bei dieser Drehung nie, also bleibt die waagerechte Linie die ganze Zeit waagerecht. Das Feld darunter dreht sich ebenso um eine waagerechte Achse und behält \\(x\\), also bleibt seine Linie senkrecht."
+ },
+ "e0c2db8cb381": {
+  "src": "Turn of the paper in degrees",
+  "tr": "Drehung des Papiers in Grad"
+ },
+ "e90732573006": {
+  "src": "2. The waves and the straight lines",
+  "tr": "2. Die Wellen und die geraden Linien"
+ },
+ "f72f0eda6052": {
+  "src": "Simulations",
+  "tr": "Simulationen"
+ }
+}

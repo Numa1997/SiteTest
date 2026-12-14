@@ -1,0 +1,30 @@
+{
+ "14bf757e86bc": {
+  "src": "Catch it",
+  "tr": "Einfangen"
+ },
+ "50b47246a3c9": {
+  "src": "Choose a strike",
+  "tr": "Einen Stoß wählen"
+ },
+ "51a497bdf743": {
+  "src": "Choose a pattern",
+  "tr": "Ein Muster wählen"
+ },
+ "9f914cd76978": {
+  "src": "drag it into chaos, then ask the motor for a pattern",
+  "tr": "ziehen Sie es ins Chaos und bitten Sie dann den Motor um ein Muster"
+ },
+ "a63cb0576eb6": {
+  "src": "Random chaos",
+  "tr": "Zufälliges Chaos"
+ },
+ "ad9ccc0d0a3d": {
+  "src": "Drag the pendulum to a new start",
+  "tr": "Ziehen Sie das Pendel an einen neuen Start"
+ },
+ "b584404b9799": {
+  "src": "Catching the butterfly",
+  "tr": "Den Schmetterling einfangen"
+ }
+}
