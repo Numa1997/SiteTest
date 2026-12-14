@@ -111,7 +111,7 @@ const SC = [
     ['spoke', 13, '13 · WHY SPOKES', 'Twice as hard, twice as fast', 'Without gravity a strike twice as hard runs the same motion at twice the speed. If one repeats, so does the other.'],
     ['rise', 22, '14 · GRAVITY RETURNS', 'Turn gravity up', 'Far out the strike is hard and the spokes hardly move. Near the centre gravity bends them and breaks them.'],
     ['eye', 9, '15 · ON EARTH', 'The picture of the book', 'At 9.8 metres per second squared these are the lines of Plate IV.'],
-    ['mass', 24, '16 · ANOTHER MACHINE', 'Change the lower rod’s mass', 'From a quarter of a kilogram to four kilograms. The lines move, and each keeps its colour, because a count of turns cannot change gradually.'],
+    ['mass', 24, '16 · ANOTHER MACHINE', 'Change the lower rod’s mass', 'From a quarter of a kilogram to two kilograms. The lines move, and each keeps its colour, because a count of turns cannot change gradually.'],
     ['end', 8, '17 · BACK', 'One kilogram again', 'Each line is a family of motions that repeat. Its colour is the number of lobes its tip draws.'],
 ];
 
@@ -134,8 +134,8 @@ function gravity(f) {                             // m/s^2 on screen
     if (f < ST.g0[0]) return 9.8;
     return 9.8 * (1 - ramp('g0', f, 1.2, 5)) + 9.8 * ramp('rise', f, 1.5, 19);
 }
-function mass(f) {                                // kg: 1 -> 0.25 -> 4 -> 1, eased along the logarithm
-    const a = ramp('mass', f, 1.5, 5), b = ramp('mass', f, 7.5, 9), c = ramp('mass', f, 17.5, 5.5), l = -2 * a + 4 * b - 2 * c;
+function mass(f) {                                // kg: 1 -> 0.25 -> 2 -> 1, eased along the logarithm (the sweep that finished covers 0.25 to 2 kg)
+    const a = ramp('mass', f, 1.5, 5), b = ramp('mass', f, 7.5, 9), c = ramp('mass', f, 17.5, 5.5), l = -2 * a + 3 * b - c;
     return Math.pow(2, l);
 }
 const gPos = g => { const v = IDX.g; if (v.length < 2) return 0; return g / 9.8 * (v.length - 1); };
@@ -292,7 +292,7 @@ function renderFrame(f) {
     const legA = f < ST.spoke[0] ? ramp('legend', f, 0.5, 1.2) * (1 - ramp('spoke', f, -0.8, 0.8)) : ramp('rise', f, 0, 1);
     legend(g, f >= ST.legend[0] ? legA : 0);
     if (f >= ST.g0[0] && f < ST.mass[0]) { const a = (f < ST.spoke[0] ? ramp('g0', f, 0.3, 1) * (1 - ramp('spoke', f, -0.8, 0.8)) : ramp('rise', f, 0, 1)) * (f >= ST.eye[0] ? fadeOut('eye', f) : 1), gv = gravity(f); gauge(g, a, gv / 9.8, `g = ${gv.toFixed(2)} m/s²`, '0', '9.8 Earth'); }
-    if (f >= ST.mass[0]) { const mv = mass(f), a = ramp('mass', f, 0.2, 1); gauge(g, a, Math.log2(mv * 4) / 4, `lower rod ${mv.toFixed(2)} kg`, null, null, [[0, '0.25'], [0.25, '0.5'], [0.5, '1 kg'], [0.75, '2'], [1, '4']]); }
+    if (f >= ST.mass[0]) { const mv = mass(f), a = ramp('mass', f, 0.2, 1); gauge(g, a, Math.log2(mv * 4) / 3, `lower rod ${mv.toFixed(2)} kg`, null, null, [[0, '0.25'], [1 / 3, '0.5'], [2 / 3, '1 kg'], [1, '2']]); }
     captions(f); readout(f, o);
 }
 function readout(f, o) {
@@ -333,12 +333,12 @@ function checks() {
     const cap = (name, word) => add(`caption ${name} carries the computed number`, SC.find(s => s[0] === name)[4].includes(word), word);
     cap('straight', EX.clover.tstar.toFixed(3)); cap('mirror', (2 * EX.clover.tstar).toFixed(3)); cap('miss', Math.abs(NEAR.s).toFixed(2));
     add('pictures of the gravity sweep', IMG.g.length >= 2 && IDX.g[0] === 0 && Math.abs(IDX.g[IDX.g.length - 1] - 9.8) < 1e-9, `${IMG.g.length}, g from ${IDX.g[0]} to ${IDX.g[IDX.g.length - 1]}`);
-    add('pictures of the mass sweep', IMG.m.length >= 2 && Math.abs(mPos(1) - (IMG.m.length - 1) / 2) < 1e-6, `${IMG.m.length}, mass from ${IDX.m[0]} to ${IDX.m[IDX.m.length - 1]} kg`);
+    add('pictures of the mass sweep', IMG.m.length >= 2 && Math.abs(mPos(1) - Math.log(4) / Math.log(8) * (IMG.m.length - 1)) < 1e-6 && Math.abs(IDX.m[IDX.m.length - 1] - 2) < 1e-9, `${IMG.m.length}, mass from ${IDX.m[0]} to ${IDX.m[IDX.m.length - 1]} kg`);
     for (const k of ['clover', 'heart', 'fly']) { const e = EX[k], dist = IDX.anchors ? IDX.anchors[k] : NaN; add(`${k}: the stored array at g = 9.8 has a line point of family (${e.n1}, ${e.n2}) within a third of a pixel of its strike`, dist < IDX.pixel / 3, `${dist.toFixed(4)} kg m²/s, pixel ${(IDX.pixel || NaN).toFixed(4)}`); }
     if (IMG.g.length && Math.abs(IDX.g[IDX.g.length - 1] - 9.8) < 1e-9) for (const k of ['clover', 'heart', 'fly']) { const e = EX[k], want = lobeRGB(e.n1, e.n2), got = readBack(IMG.g[IMG.g.length - 1], e.p1, e.p2, want);
         add(`${k}: the painted picture is lit at its strike (pixel read back; colour reported, not tested: neighbouring lines of other colours overlap within 3 px)`, got[0] + got[1] + got[2] >= 150, `painted ${got}, table ${want}`); }
     add('gravity is 9.8 before the switch, 0 in the spoke scene, 9.8 again at the end of the rise', gravity(ST.g0[0]) === 9.8 && Math.abs(gravity(ST.spoke[0] + 30)) < 1e-9 && Math.abs(gravity(ST.eye[0]) - 9.8) < 1e-9, `${gravity(ST.g0[0])}, ${gravity(ST.spoke[0] + 30)}, ${gravity(ST.eye[0])}`);
-    add('the mass returns to 1 kg', Math.abs(mass(ST.end[0]) - 1) < 1e-9 && Math.abs(mass(ST.mass[0] + 7 * FPS) - 0.25) < 1e-9 && Math.abs(mass(ST.mass[0] + 17 * FPS) - 4) < 1e-9, `${mass(ST.mass[0] + 7 * FPS)}, ${mass(ST.mass[0] + 17 * FPS)}, ${mass(ST.end[0])}`);
+    add('the mass returns to 1 kg', Math.abs(mass(ST.end[0]) - 1) < 1e-9 && Math.abs(mass(ST.mass[0] + 7 * FPS) - 0.25) < 1e-9 && Math.abs(mass(ST.mass[0] + 17 * FPS) - 2) < 1e-9, `${mass(ST.mass[0] + 7 * FPS)}, ${mass(ST.mass[0] + 17 * FPS)}, ${mass(ST.end[0])}`);
     SC.forEach(sc => { const words = sc[4].split(/\s+/).length; add(`scene ${sc[0]}: time to read (${words} words)`, sc[1] >= 0.24 * words + 1.5, `${sc[1]} s, needs ${(0.24 * words + 1.5).toFixed(1)} s`); });
     return out;
 }
@@ -357,6 +357,7 @@ function fit() { const cw = document.documentElement.clientWidth, ch = document.
     // the painted lines
     const dir = Q.get('frames') || 'families-frames/';
     try { IDX = await (await fetch(dir + 'index.json')).json(); } catch (e) { IDX = { g: [], m: [] }; }
+    IDX.m = IDX.m.filter(v => v <= 2.0001);
     for (const kind of ['g', 'm']) IMG[kind] = await Promise.all(IDX[kind].map(async (_, i) => { const im = new Image(); im.src = `${dir}${kind}-${String(i).padStart(2, '0')}.webp`; await im.decode(); return im; }));
     await Promise.all(['30px "IBM Plex Mono"', '60px "Instrument Serif"', '33px "IBM Plex Sans"'].map(s => document.fonts.load(s).catch(() => null)));
     window.FILM = { frames: () => TOTAL, scenes: ST, checks };
