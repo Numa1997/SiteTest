@@ -36,7 +36,8 @@ def check(row):
 
 
 def rows_of(d):
-    return [dict(key=f['key'], size=f['size'], sha256=f.get('sha256')) for f in d.get('files', []) if 'key' in f]
+    return [dict(key=f['key'], size=f.get('size', f.get('bytes')), sha256=f.get('sha256')) for f in d.get('files', [])
+            if 'key' in f and f.get('size', f.get('bytes')) is not None]
 
 
 groups = {}
