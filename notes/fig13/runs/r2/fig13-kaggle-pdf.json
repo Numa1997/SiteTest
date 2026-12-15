@@ -1,0 +1,350 @@
+{
+ "store": "r2",
+ "bucket": "phyein-usul-runs",
+ "served_at": "/r2/",
+ "prefix": "data/fig13/kaggle-pdf/2026-12-14/",
+ "files": [
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf",
+   "size": 161559,
+   "sha256": "55cee9da9f6bde86ff620ec021b705edf467eec931e395d92b01ceffb6f30f41",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "application/octet-stream"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-01.png",
+   "size": 33976,
+   "sha256": "39e9c50ded1ca1edcb9ea9ce65b7d02720eebb81bebc402de023d4a1a27b6683",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-01.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-02.png",
+   "size": 46884,
+   "sha256": "d291966ae5bbed71806482f9f54bf42f8ec93851da16395cb21248f7d0383bd3",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-02.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-03.png",
+   "size": 64115,
+   "sha256": "4c77f86f4daa2b8f84348c4ef66f960823c42090d11043a6c1d52b03f558e777",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-03.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-04.png",
+   "size": 96937,
+   "sha256": "81d0e50d4b2fb91539c5bcd01b4cb2d72efe57e515f953923faf3329fcc55fb7",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-04.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-05.png",
+   "size": 47257,
+   "sha256": "eec4815941feab7637f1b3895513666e0a2b0eed1f87a48053e86dc6598e3dc1",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-05.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-06.png",
+   "size": 101911,
+   "sha256": "c85577a163a109490c5df3f3dbd65903647ccd39da91c01629dd427c9e7fbeed",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-06.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-07.png",
+   "size": 87909,
+   "sha256": "8ec1a15cf4fa38fa7e66c45fcfdb7643d4c584c47f0755e3fbcc7f31e09a312f",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-07.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-08.png",
+   "size": 114368,
+   "sha256": "a94cd74cf07d260ece6dff554edbf43621cbe2b3c23033bcf9bb577af4c2d1b5",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-08.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-09.png",
+   "size": 111155,
+   "sha256": "901461bcf3fee5fd266a44e1568b77943c24fd8b6c9fbf1f05f55871c45a0a5c",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-09.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-10.png",
+   "size": 93999,
+   "sha256": "862ff8530385349d78a1949b2d4e73f26b6b2e81558c34b8b8d757a383dc52fe",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-10.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-11.png",
+   "size": 73041,
+   "sha256": "edf0a9ccd9440a3e9b629e521b0585350db55ad8adfd1a478b9ed61b799b721f",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-11.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-12.png",
+   "size": 87015,
+   "sha256": "49114793b977f73c8882d8f0324f29b2da987b1b17b46f234127f07d9d0dd3b3",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-12.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-13.png",
+   "size": 73973,
+   "sha256": "76c2b719ee50a6f720f49091d8857fb9960f48c715694363860a6a10a37860c0",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-13.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-14.png",
+   "size": 75802,
+   "sha256": "186e15c4072ac02ca74a7454f9784ba5a5cd494b69490eeeaac307869bb81c3d",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-14.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-15.png",
+   "size": 81308,
+   "sha256": "d0bd3f22a890001b4cb79894b7a9ad0c03a45158e07240b3abdd4dcd17b634c6",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-15.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-16.png",
+   "size": 74133,
+   "sha256": "f7b08996222c0f43478ebe92d116fbee655645a662970f1cdc4bafeb772900fc",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-16.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-17.png",
+   "size": 89386,
+   "sha256": "c2dffab8194fcd32c7b168120b66c28c1d61ed3b0de4881cf496b6460c08016a",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-17.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-18.png",
+   "size": 65940,
+   "sha256": "0cd5fbcca2a42787bc04822a9abb447af14c5ce228e9ec64974cf3de5b1ae052",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-18.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-19.png",
+   "size": 87431,
+   "sha256": "c8a3fb67d596dc2879cb20f5ba1f5de7204f78ba29b042ff81e5071b7283218a",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-19.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-20.png",
+   "size": 87329,
+   "sha256": "c639e77aa44269a3701cbef12021ed0801ab2c4029f1d71e82e05b3120566171",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-20.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-21.png",
+   "size": 86175,
+   "sha256": "016948b3b6f39da95b305365d30a4e052f0796484764f56d5fc14febc5041699",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-21.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-22.png",
+   "size": 86707,
+   "sha256": "fa3aed0448d0c39dabc0338f09479a1212c79aa153afadaf97ddc9727f902487",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-22.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-23.png",
+   "size": 79981,
+   "sha256": "5a065a46871b4e351eabb9bf0079c6268416e75d07a3f7d3b4bc5ea331d142cd",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-23.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-24.png",
+   "size": 58270,
+   "sha256": "95b956b7c6b53f954bfbdb0533e550afe32a5e443548046df2813a70b38752ab",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-24.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-25.png",
+   "size": 82313,
+   "sha256": "99c0056e201a09f6c11351f16e40748b479741dbd7e86688be426a8dad980c97",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-25.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-26.png",
+   "size": 68492,
+   "sha256": "2c8638f6bf80ca08d400936e2fb2a66ab46ba6c7f640c1c7fc0216770a19a4aa",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-26.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-27.png",
+   "size": 41422,
+   "sha256": "761dd83d16e9ddd3488a985c45dbbdd1187541688c638e271ac512c557437d1b",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-27.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-28.png",
+   "size": 22318,
+   "sha256": "dfd00bd136d647709181c5296c13344797044ff883a4644535d5602d135ae694",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-28.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-29.png",
+   "size": 83624,
+   "sha256": "64aa229984d7c660b58266f93e6a161fc5236d7fe6d6ee269cefaf8743c36f46",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-29.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-30.png",
+   "size": 99543,
+   "sha256": "7fefcf463bc9beefd80028ac8f07b1effdb650dfad375a192b04c0cd8ceca170",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-30.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-31.png",
+   "size": 109971,
+   "sha256": "fcfcf3d35504817967ab4584e4f6c494f227833243e77016173c83e43a648742",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-31.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-32.png",
+   "size": 103658,
+   "sha256": "660cb59be6b621164929e42707f9214f2adc399b82954ae7ec6869d547a337fc",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-32.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-33.png",
+   "size": 97962,
+   "sha256": "83ee177ba8826788f1f50eadaf017efd1a044df236be08a82b0db6b5147b3203",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-33.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-34.png",
+   "size": 93022,
+   "sha256": "eda0b240266616767b37a6a1341a59faa7f493c089582f0f5dc3e75978a79a45",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-34.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-35.png",
+   "size": 91642,
+   "sha256": "1e96beeeb8c7a61b24ec6af8a2ccedcc72a8a65f721f359ee77d53859c2a7ec7",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-35.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-36.png",
+   "size": 95829,
+   "sha256": "ae71341c0d79a89450fe9e7f16100ff5d504dc232a46b0ddc47242d25676dd25",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-36.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  },
+  {
+   "key": "data/fig13/kaggle-pdf/2026-12-14/p-37.png",
+   "size": 14443,
+   "sha256": "638d31dfb1e78f37b014cfb6438d9eace01f5a2739a223cbf937cf73414f6bdb",
+   "url": "https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/p-37.png",
+   "status": "stored",
+   "live": "matches",
+   "content_type": "image/png"
+  }
+ ]
+}

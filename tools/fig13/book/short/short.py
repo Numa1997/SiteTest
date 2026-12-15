@@ -47,6 +47,7 @@ SPEC = {
     'A': ([], [], 'e_rk4'),
     'B': ([], [], 'e_ruler'),
     'C': ([], [], 'e_sources'),
+    'D': ([], [], 'e_clock'),
 }
 # figures placed after a chapter's picture section: (file, width: 'text' or 'wide', caption)
 FIGS = {
@@ -103,14 +104,14 @@ def sections(text):
     out = [('pre', '', parts[0])]
     for i in range(1, len(parts), 2):
         h = parts[i][3:].strip()
-        m = re.match(r'([0-9A-C]+\.[0-9]+)★?\s', h)
+        m = re.match(r'([0-9A-D]+\.[0-9]+)★?\s', h)
         out.append((m.group(1) if m else h, h, parts[i + 1]))
     return out
 
 
 def tex_of(b, num, md, shift):
     """Markdown -> LaTeX as md2tex does it, keeping the typed section numbers (§4.3 in the text must find "4.3")."""
-    md = re.sub(r'^(#{2,3})\s+([0-9A-C]+\.[0-9]+)(★?)\s+', lambda m: '%s QSEC%sQSEC%s ' % (m.group(1), m.group(2), m.group(3)), md, flags=re.M)
+    md = re.sub(r'^(#{2,3})\s+([0-9A-D]+\.[0-9]+)(★?)\s+', lambda m: '%s QSEC%sQSEC%s ' % (m.group(1), m.group(2), m.group(3)), md, flags=re.M)
     md, keep = mt.prepare(b, num, '', md)
     tex = subprocess.run(['pandoc', '-f', 'markdown+tex_math_dollars-auto_identifiers-implicit_figures', '-t', 'latex',
                           '--wrap=preserve', '--columns=50', '--shift-heading-level-by=%d' % shift],
@@ -120,7 +121,7 @@ def tex_of(b, num, md, shift):
                  lambda m: ('{\\def\\tablefont{\\footnotesize}\\setlength{\\tabcolsep}{3pt}\n%s\n}' % m.group(1))
                  if m.group(2).count('>{') >= 5 else m.group(1), tex, flags=re.S)
     tex = re.sub(r'QKEEP(\d+)QKEEP', lambda m: keep[int(m.group(1))], tex)
-    tex = re.sub(r'QSEC([0-9A-C]+\.[0-9]+)QSEC', lambda m: '\\secno{%s}' % m.group(1), tex)
+    tex = re.sub(r'QSEC([0-9A-D]+\.[0-9]+)QSEC', lambda m: '\\secno{%s}' % m.group(1), tex)
     tex = re.sub(r'(\\(?:sub)?section\{)\\secno\{([^}]+)\}(.*?)\}\n', lambda m: '%s\\secno{%s}%s}\\label{sec:%s}\n'
                  % (m.group(1), m.group(2), m.group(3), m.group(2)), tex)
     return tex
@@ -180,10 +181,10 @@ def main():
             part = partof[num]
             main_tex.append('\\bookpart[%s]{%s}{%s}{part-%s}\n\\plate%s\n' % (PARTSCENE[part[1]], part[1], part[2], part[3], part[1]))
         tt = mt.unicode_math(title.replace('&', '\\&'))
-        kicker = 'Part %s \\textperiodcentered{} %s' % (part[1], part[2]) if num not in 'ABC' else 'Appendix'
+        kicker = 'Part %s \\textperiodcentered{} %s' % (part[1], part[2]) if num not in 'ABCD' else 'Appendix'
         main_tex.append('\\opener{%s}{%s}{%s}{%s}{%s\\#ch-%s}\n' % (num, tt, kicker, emb, PAGE, num.lower()))
         if backs:
-            main_tex.append('\\backnote{%s}{%s}\n' % (num, ', '.join('\\hyperref[sec:%s]{%s}' % (s[0], s[0]) if re.match(r'[0-9A-C]+\.', s[0])
+            main_tex.append('\\backnote{%s}{%s}\n' % (num, ', '.join('\\hyperref[sec:%s]{%s}' % (s[0], s[0]) if re.match(r'[0-9A-D]+\.', s[0])
                             else '\\hyperref[data:%s]{data notes}' % num for s in backs)))
         for sid, h, body in mains:
             md = ('## %s\n' % h if sid not in ('pre',) else '') + body
@@ -206,7 +207,7 @@ def main():
         if backs:
             back_tex.append('\\backchapter{%s}{%s}\n' % (num, tt))
             for sid, h, body in backs:
-                if re.match(r'[0-9A-C]+\.', sid):
+                if re.match(r'[0-9A-D]+\.', sid):
                     back_tex.append(tex_of(b, num, '### %s\n%s' % (h, body), -1))
                 else:
                     back_tex.append('\\subsection{Data notes, chapter %s}\\label{data:%s}\n' % (num, num) + tex_of(b, num, body, -1))
@@ -225,7 +226,7 @@ def main():
     def fix(t):
         t = re.sub(r'\\eqref\{eq:([^}]+)\}', lambda x: x.group(0) if 'eq:' + x.group(1) in labels else '(%s)' % x.group(1), t)
         # "§4.3" in the text links to that section when the book sets it
-        t = re.sub(r'\\S\\,([0-9A-C]+\.[0-9]+)', lambda x: '\\hyperref[sec:%s]{\\S\\,%s}' % (x.group(1), x.group(1))
+        t = re.sub(r'\\S\\,([0-9A-D]+\.[0-9]+)', lambda x: '\\hyperref[sec:%s]{\\S\\,%s}' % (x.group(1), x.group(1))
                    if 'sec:' + x.group(1) in labels else x.group(0), t)
         return t
     (out / 'main.tex').write_text(fix(m), encoding='utf8')

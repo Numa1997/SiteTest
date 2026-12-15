@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3360 files, 179.6 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3363 files, 179.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -42,7 +42,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [GitHub Actions workflows](#github-actions-workflows) | 4 |
 | [GitHub Actions building blocks used by the workflows](#github-actions-building-blocks-used-by-the-workflows) | 1 |
 | [Documentation](#documentation) | 52 |
-| [Tools](#tools) | 642 |
+| [Tools](#tools) | 644 |
 | [Lists of films stored in R2 (no media files in git)](#lists-of-films-stored-in-r2-no-media-files-in-git) | 2 |
 | [Translation tables](#translation-tables) | 100 |
 | [Claude Code project settings](#claude-code-project-settings) | 1 |
@@ -51,7 +51,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Working notes of project 07, the electron beam](#working-notes-of-project-07-the-electron-beam) | 52 |
 | [Working notes of the Rotor Pendula study](#working-notes-of-the-rotor-pendula-study) | 86 |
 | [Working notes of the Droplet Collection study](#working-notes-of-the-droplet-collection-study) | 123 |
-| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1385 |
+| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1386 |
 
 ## Repository root
 
@@ -1258,7 +1258,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`tools/fig13/book/short/README.md`](../tools/fig13/book/short/README.md) | 3.0 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
+| [`tools/fig13/book/short/README.md`](../tools/fig13/book/short/README.md) | 3.1 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/book/short/art.py`](../tools/fig13/book/short/art.py) | 5.2 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/book/short/build.sh`](../tools/fig13/book/short/build.sh) | 1.0 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/book/short/check_short.py`](../tools/fig13/book/short/check_short.py) | 2.6 kB | Fig. 13 short book (91 pages, LuaLaTeX): scripts, TeX and checks; see its README. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
@@ -1426,13 +1426,15 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/fig13/kaggle_fractal_deep.py`](../tools/fig13/kaggle_fractal_deep.py) | 53.0 kB | Fig. 13 parting time: the main Kaggle GPU kernel of the parting-time work: maps, border windows, energy rings, the leaf (sheet), tails to 3000 units, versions z1-z4 (float64, GPU checked against the processor). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/kaggle_fractal_time.py`](../tools/fig13/kaggle_fractal_time.py) | 13.0 kB | Fig. 13 parting time: Kaggle kernel of run A2: parting time t* and the flip time on the map, the eye and six zooms. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
 | [`tools/fig13/kaggle_islands_film_data.py`](../tools/fig13/kaggle_islands_film_data.py) | 24.4 kB | Fig. 13 parting time: Kaggle CPU kernel: every number of the film One pendulum, one ruler from one stored source, with 31 checks (run fig-13-islands-film-data). | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
-| [`tools/fig13/kaggle_pdf/README.md`](../tools/fig13/kaggle_pdf/README.md) | 977 B | How the Kaggle computation document of Fig. 13 is built and uploaded. | [README.md](../tools/fig13/kaggle_pdf/README.md) |
-| [`tools/fig13/kaggle_pdf/comp.tex`](../tools/fig13/kaggle_pdf/comp.tex) | 10.7 kB | LaTeX source of the Kaggle computation document of Fig. 13: physics, method, runs, checks, hardware, libraries. | [README.md](../tools/fig13/kaggle_pdf/README.md) |
+| [`tools/fig13/kaggle_pdf/README.md`](../tools/fig13/kaggle_pdf/README.md) | 1.4 kB | How the Kaggle computation document of Fig. 13 is built and uploaded. | [README.md](../tools/fig13/kaggle_pdf/README.md) |
+| [`tools/fig13/kaggle_pdf/comp.tex`](../tools/fig13/kaggle_pdf/comp.tex) | 15.0 kB | LaTeX source of the Kaggle computation document of Fig. 13: physics, method, runs, checks, hardware, libraries. | [README.md](../tools/fig13/kaggle_pdf/README.md) |
+| [`tools/fig13/kaggle_pdf/gen_runs.py`](../tools/fig13/kaggle_pdf/gen_runs.py) | 4.0 kB | Writes runs.tex of the Kaggle computation document: the register of all 35 jobs and one card per job, read from the six record notebooks. | [README.md](../tools/fig13/kaggle_pdf/README.md) |
 | [`tools/fig13/kaggle_pdf/gen_tables.py`](../tools/fig13/kaggle_pdf/gen_tables.py) | 2.2 kB | Turns survey.json into libtable.tex: every library function the Fig. 13 Kaggle code calls, with the scripts that call it. | [README.md](../tools/fig13/kaggle_pdf/README.md) |
 | [`tools/fig13/kaggle_pdf/jobs.py`](../tools/fig13/kaggle_pdf/jobs.py) | 1.8 kB | Reads the JOBS table and title of each of the six Fig. 13 Kaggle record notebooks (nothing is run); one source for page Appendix D and the computation PDF. | [README.md](../tools/fig13/kaggle_pdf/README.md) |
 | [`tools/fig13/kaggle_pdf/libtable.tex`](../tools/fig13/kaggle_pdf/libtable.tex) | 22.5 kB | Generated table of every library function the Fig. 13 Kaggle code calls (made by gen_tables.py). | [README.md](../tools/fig13/kaggle_pdf/README.md) |
 | [`tools/fig13/kaggle_pdf/page_d.py`](../tools/fig13/kaggle_pdf/page_d.py) | 1.3 kB | Fills Table D.1 of Appendix D of the Fig. 13 story from the six record notebooks; then run story_build.py. | [README.md](../tools/fig13/kaggle_pdf/README.md) |
 | [`tools/fig13/kaggle_pdf/preamble.tex`](../tools/fig13/kaggle_pdf/preamble.tex) | 4.6 kB | House preamble of the Fig. 13 book (Latin Modern, KOMA scrbook), copied for the Kaggle computation document. | [README.md](../tools/fig13/kaggle_pdf/README.md) |
+| [`tools/fig13/kaggle_pdf/runs.tex`](../tools/fig13/kaggle_pdf/runs.tex) | 44.1 kB | Generated by gen_runs.py: the job register and job cards of the Kaggle computation document. | [README.md](../tools/fig13/kaggle_pdf/README.md) |
 | [`tools/fig13/kaggle_pdf/survey.py`](../tools/fig13/kaggle_pdf/survey.py) | 4.0 kB | Reads every pinned Fig. 13 Kaggle script with the ast module (never runs it) and lists imports, defined functions and every call. | [README.md](../tools/fig13/kaggle_pdf/README.md) |
 | [`tools/fig13/kaggle_ratio_study.py`](../tools/fig13/kaggle_ratio_study.py) | 16.7 kB | Fig. 13: the 41 chaos maps of the proportions study on Kaggle GPUs (25 over mu and lambda on spin and fold axes, two watch times, one offset, 13 over m, l, g), the measure of chaos_map.py, checked against the processor. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`tools/fig13/kaggle_sweep.py`](../tools/fig13/kaggle_sweep.py) | 14.4 kB | Fig. 13 parting time: Kaggle kernel of the shape sweeps (lam48, mu48, cdiag48, canti48, the 17 x 17 grid grid17, one): kick and angle maps for each mass or length ratio. | [fig13-fractal-time.md](simulations/fig13-fractal-time.md) |
@@ -1570,7 +1572,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/i18n/ingest.py`](../tools/i18n/ingest.py) | 1.9 kB | Stores checked translations made outside the tables (page pieces, script strings, walkthrough prose). | [i18n.md](i18n.md) |
 | [`tools/i18n/package.json`](../tools/i18n/package.json) | 285 B | The parser wrap.cjs needs (acorn); npm install --prefix tools/i18n. | [i18n.md](i18n.md) |
 | [`tools/i18n/wrap.cjs`](../tools/i18n/wrap.cjs) | 3.7 kB | Wraps the reader-visible strings of a page's scripts in _t(), with a JavaScript parser (acorn). | [i18n.md](i18n.md) |
-| [`tools/inventory.py`](../tools/inventory.py) | 194.7 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
+| [`tools/inventory.py`](../tools/inventory.py) | 195.1 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
 | [`tools/kaggle/figures/build.py`](../tools/kaggle/figures/build.py) | 10.3 kB | One Kaggle notebook per figure: writes each figure notebook (every job of the figure in one table, JOB = check verifies the figure dataset, any job name reruns it with the stored code at its pinned commit) and its kernel-metadata.json. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb) | 7.0 kB | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json) | 421 B | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
@@ -3276,7 +3278,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 |---|---|---|---|
 | [`notes/fig13/referee.md`](../notes/fig13/referee.md) | 26.7 kB | Fig. 13: the blind referee's report on the note. | [notes.md](notes.md) |
 
-<details><summary>165 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
+<details><summary>166 files: Fig. 13: a measuring script of the review, or its saved output.</summary>
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
@@ -3297,6 +3299,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/fig13/runs/r2/eye-in-time-film.json`](../notes/fig13/runs/r2/eye-in-time-film.json) | 8.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/eye-in-time-preview.json`](../notes/fig13/runs/r2/eye-in-time-preview.json) | 861 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/eye-live-v1.json`](../notes/fig13/runs/r2/eye-live-v1.json) | 74.8 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
+| [`notes/fig13/runs/r2/fig13-kaggle-pdf.json`](../notes/fig13/runs/r2/fig13-kaggle-pdf.json) | 12.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/fig13-pdf.json`](../notes/fig13/runs/r2/fig13-pdf.json) | 430 B | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/fig13-scale-test.json`](../notes/fig13/runs/r2/fig13-scale-test.json) | 1.6 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig13/runs/r2/fig13-scale-v2.json`](../notes/fig13/runs/r2/fig13-scale-v2.json) | 2.4 kB | Fig. 13: a measuring script of the review, or its saved output. | [notes.md](notes.md) |

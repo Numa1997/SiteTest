@@ -1,0 +1,556 @@
+\chapter{The register: every job on one table}\label{ch:register}
+Thirty-five jobs in six record notebooks. The wall time is what the run reported (a tilde marks a time taken from the project's audit, a blank a run that was not timed). The next chapter gives one card per job.
+
+\begin{small}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}@{}}\toprule
+Run & What & Machine, wall & Commit\\\midrule\endhead
+\multicolumn{4}{@{}l}{\textbf{Fig 13 · chaos map (mean twin gap)}}\\[1pt]
+cf1 & whole sheet 3840 x 2160, six nested zooms 1920 x 1080, the eye 3840 x 2160, watch 6.67 s and 26.67 s & two Tesla T4, 8,663 s & \code{df16bf76}\\
+rs2 & ratio study: 41 maps 1280 x 720 (25 natural-unit shapes, 16 SI knobs) & two Tesla T4, 6,948 s & \code{b82516d0}\\
+rs3 & ratio study: the 56 further maps of the 9 x 9 (mu, lam) grid & two Tesla T4, 8,886 s & \code{eb27b0b2}\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{Fig 13 · parting time of the twins}}\\[1pt]
+A1 & t* at 0.01, 0.1, 1: sheet 3840 x 2160, six zooms, the eye; watch 100 units & two Tesla T4, 11,628 s & \code{0da7bb01}\\
+A2 & t* and flip time; sheet 1920 x 1080, eye, six zooms & two Tesla T4, 9,876 s & \code{7f0d7014}\\
+v3 & checks, E0 against the CPU run, A1 zoom 4 at 3840 x 2160, 300 units & two Tesla T4, 1,088 s & \code{65cd5c88}\\
+v4 & THE EYE: centre (0, 0), 28.8 x 16.2 kg m\textasciicircum\{\}2/s, 3840 x 2160, 300 units & two Tesla T4, 2,897 s & \code{4c6c5560}\\
+v5 & three nested windows on the border of the eye (widths 1, 1/8, 1/64) & two Tesla T4, 9,593 s & \code{d31ed5bb}\\
+t1 & eye tail: unparted kicks of v4 with a parted kick within 8 pixels, to 3000 units & two Tesla T4, 2,376 s & \code{0aefb179}\\
+t2 & border windows 3 and 2, every second unparted kick, to 3000 units & two Tesla T4, 5,176 s & \code{e0c0fcec}\\
+s1 & THE LEAF: the section theta1 = 0 at E = 91.06 J, 3840 x 2160, 1000 units & two Tesla T4, 2,223 s & \code{fe597ef8}\\
+f-eye1 & the eye: first half of the starts never followed past 300 units, to 3000 units & two Tesla T4, 9,526 s & \code{c1138052}\\
+f-eye2 & the eye: second half of those starts & two Tesla T4, 9,560 s & \code{c1138052}\\
+merge & merges v4, t1, f-eye1, f-eye2 into the full eye t* & processor only, not timed & \code{ee7e74aa}\\
+eyetime1 & the straightened eye 1536 x 1536 to 600 J, watch 2000 s & two Tesla T4, 19,320 s & \code{e7844c6c}\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{Fig 13 · energy stack (the trees)}}\\[1pt]
+r1 & rings 0..200 J every 0.1 J and 200.5..600 J every 0.5 J, x 2048 angles & two Tesla T4, 5,649 s & \code{17db60ba}\\
+z1 & zoom 1: E 85..135 J x phi 38..58 deg, 1200 x 1920 & two Tesla T4, 2,320 s & \code{4b31e0d2}\\
+z2 & zoom 2: E 101.67..111.67 J x phi 41.33..45.33 deg, 1920 x 3072 & two Tesla T4, 4,562 s & \code{b9fe83a3}\\
+z3 & zoom 3: island edge E 25..36 J x phi 88.5..97.5 deg, every unparted start to 3000 units & two Tesla T4, 4,555 s & \code{c354d209}\\
+z4 & zoom 4, ten times finer than z3: E 32.155..33.254 J x phi 94.35..95.25 deg & two Tesla T4, 5,762 s & \code{d89b5098}\\
+w1 & right edge of the 60 degree trunk: E 100..150 J x phi 64.5..67.5 deg & two Tesla T4, 1,473 s & \code{48086452}\\
+f-r200 & rings 0..200 J: the starts r1 never followed past 300 units, to 3000 units & two Tesla T4, 8,748 s & \code{c1138052}\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{Fig 13 · other pendulum shapes (mu, lam)}}\\[1pt]
+lam48 & length ratio lam = 1/4..4, 48 frames, mu = 1 & two Tesla T4, 5,457 s & \code{53d7dbc8}\\
+mu48 & mass ratio mu = 1/4..4, 48 frames, lam = 1 & two Tesla T4, 5,263 s & \code{53d7dbc8}\\
+one & mu = lam = 1 exactly, the frame the films start from & two Tesla T4, 166 s & \code{78d28011}\\
+cdiag48 & curve A: mu = lam = s, s = 1/4..4 & two Tesla T4, 3,484 s & \code{355fd6a6}\\
+canti48 & curve B: mu = s, lam = 1/s & two Tesla T4, 3,464 s & \code{355fd6a6}\\
+grid17 & 17 x 17 (mu, lam) grid, kick maps 480 x 270, end states saved & two Tesla T4, \textasciitilde\{\}5,440 s & \code{816630b2}\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{Fig 13 · the eye watched to 3900 s}}\\[1pt]
+kaggle1 & continues the eye watch from R2 checkpoint k0005040000 & processor only, \textasciitilde\{\}39,600 s & \code{1eb90fad}\\
+fill & fills the 1024 eye lattice & GPU (a T4 was given), \textasciitilde\{\}5 s (stopped) & \code{1b6fe7ac}\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{Fig 13 · islands at 40 J}}\\[1pt]
+topology & Poincare section at 40 J, Lyapunov, Jacobi-metric curvature & processor only, not timed & \code{b76d7661}\\
+control & transfer between islands at 40 J, step h = 0.05/60 s & processor only, not timed & \code{18328e71}\\
+islands-film-data & algebra checks, Brioschi curvature, fans, Floquet multipliers & processor only, not timed & \code{17a97586}\\
+film-combined-data & leaf mirror and islands analysis from the s1 sheet & processor only, not timed & \code{5e3487c1}\\
+film-data-refresh & film data of the full eye (watch, strobe, wall, combined) & processor only, not timed & \code{8b73002b}\\
+\addlinespace
+\bottomrule\end{longtable}\end{small}
+
+\chapter{One card per job}\label{ch:cards}
+Each card is read from the job's row in its record notebook. \emph{Commit} is the git commit that holds the code that ran; \emph{Pinned copy} is the copy of that script kept in the repository, with its SHA-256. To repeat a job, open its record notebook on Kaggle, set \code{JOB} to the job's name and run it on a pair of Tesla T4 cards (chapter~\ref{ch:repeat}).
+
+\section{Fig 13 · chaos map (mean twin gap)}
+Kaggle: \code{https://www.kaggle.com/code/numakoudsie/fig-13-chaos-map-mean-twin-gap} (private to the owner). Repository folder: \code{tools/kaggle/figures/fig-13/fig-13-chaos-map/}.
+
+\subsection*{cf1}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & whole sheet 3840 x 2160, six nested zooms 1920 x 1080, the eye 3840 x 2160, watch 6.67 s and 26.67 s\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal.\allowbreak{}py}\\
+Commit & \code{df16bf76}\\
+Machine & two Tesla T4\\
+Wall time & 8,663 s\\
+Earlier notebook & fig-13-chaos-fractal-fine-and-deep v1\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}kaggle-\allowbreak{}archive/\allowbreak{}fig-\allowbreak{}13-\allowbreak{}chaos-\allowbreak{}fractal-\allowbreak{}fine-\allowbreak{}and-\allowbreak{}deep/\allowbreak{}v1/\allowbreak{} (copied 14 Dec 2026)}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal.\allowbreak{}py}\\
+SHA-256 of the pin & \code{93a77d2f848807ed\allowbreak{}ab2101ceb0137b6f\allowbreak{}9dbf119dbb8248d8\allowbreak{}9ca67078a7489322}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{rs2}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & ratio study: 41 maps 1280 x 720 (25 natural-unit shapes, 16 SI knobs)\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}ratio\_\allowbreak{}study.\allowbreak{}py}\\
+Commit & \code{b82516d0}\\
+Machine & two Tesla T4\\
+Wall time & 6,948 s\\
+Earlier notebook & fig-13-ratio-study-maps v2\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}ratios/\allowbreak{}2026-\allowbreak{}12-\allowbreak{}03/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}b82516d/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}ratio\_\allowbreak{}study.\allowbreak{}py}\\
+SHA-256 of the pin & \code{b65a2cee0f27c103\allowbreak{}1a09f5da2978b402\allowbreak{}d5ad6ddbfbd56966\allowbreak{}e3aae164a0362c06}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{rs3}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & ratio study: the 56 further maps of the 9 x 9 (mu, lam) grid\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}ratio\_\allowbreak{}study.\allowbreak{}py}\\
+Commit & \code{eb27b0b2}\\
+Setting line & \code{PART = 'grid9-\allowbreak{}new'}\\
+Machine & two Tesla T4\\
+Wall time & 8,886 s\\
+Earlier notebook & fig-13-ratio-study-maps v3\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}ratios/\allowbreak{}2026-\allowbreak{}12-\allowbreak{}03/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}ratio\_\allowbreak{}study.\allowbreak{}py}\\
+SHA-256 of the pin & \code{dcba4aed45ace56a\allowbreak{}f97f894554e84aa4\allowbreak{}594f1281673b011d\allowbreak{}9b3b3fb965e2c4cd}\\
+\bottomrule\end{tabular}\end{center}
+
+\section{Fig 13 · parting time of the twins}
+Kaggle: \code{https://www.kaggle.com/code/numakoudsie/fig-13-parting-time-of-the-twins} (private to the owner). Repository folder: \code{tools/kaggle/figures/fig-13/fig-13-parting-time/}.
+
+\subsection*{A1}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & t* at 0.01, 0.1, 1: sheet 3840 x 2160, six zooms, the eye; watch 100 units\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}ratio\_\allowbreak{}study.\allowbreak{}py}\\
+Commit & \code{0da7bb01}\\
+Machine & two Tesla T4\\
+Wall time & 11,628 s\\
+Earlier notebook & fig-13-divergence-time-and-ratio-study v1\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}A1/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}0da7bb0/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}ratio\_\allowbreak{}study.\allowbreak{}py}\\
+SHA-256 of the pin & \code{0dd9db02435e3109\allowbreak{}deb55489f66fa7fa\allowbreak{}28625fc5cb0b09ab\allowbreak{}d170a74be1b64e57}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{A2}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & t* and flip time; sheet 1920 x 1080, eye, six zooms\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}time.\allowbreak{}py}\\
+Commit & \code{7f0d7014}\\
+Machine & two Tesla T4\\
+Wall time & 9,876 s\\
+Earlier notebook & fig-13-fractal-time v2\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}A2/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}time.\allowbreak{}py}\\
+SHA-256 of the pin & \code{363f19cd2e1b5fbb\allowbreak{}0633051e9ea4f93e\allowbreak{}c22d92c8dbec99c1\allowbreak{}77fc702e3bbe2bd1}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{v3}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & checks, E0 against the CPU run, A1 zoom 4 at 3840 x 2160, 300 units\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{65cd5c88}\\
+Machine & two Tesla T4\\
+Wall time & 1,088 s\\
+Earlier notebook & fig-13-fractal-time v3\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}v3/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}65cd5c8/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{2bbdd97422a61573\allowbreak{}865e29b1f064605f\allowbreak{}a6422fa7a65a0494\allowbreak{}1ff85a5717554a33}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{v4}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & THE EYE: centre (0, 0), 28.8 x 16.2 kg m\textasciicircum\{\}2/s, 3840 x 2160, 300 units\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{4c6c5560}\\
+Setting line & \code{VERSION = 'v4'}\\
+Machine & two Tesla T4\\
+Wall time & 2,897 s\\
+Earlier notebook & fig-13-fractal-time v4\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}v4/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}4c6c556/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{9216dc4bcff37fca\allowbreak{}293b92b2aef4c8f0\allowbreak{}1099034ee82941c2\allowbreak{}b4d41d7be88b842c}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{v5}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & three nested windows on the border of the eye (widths 1, 1/8, 1/64)\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{d31ed5bb}\\
+Setting line & \code{VERSION = 'v5'}\\
+Machine & two Tesla T4\\
+Wall time & 9,593 s\\
+Earlier notebook & fig-13-fractal-time v5\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}v5/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}d31ed5b/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{ae99a93db62e34f3\allowbreak{}5a210d21649f05bb\allowbreak{}2f6380d0188a8416\allowbreak{}c98cede60fea71db}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{t1}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & eye tail: unparted kicks of v4 with a parted kick within 8 pixels, to 3000 units\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{0aefb179}\\
+Setting line & \code{VERSION = 't1'}\\
+Machine & two Tesla T4\\
+Wall time & 2,376 s\\
+Earlier notebook & fig-13-fractal-tail v1\\
+Needs first & the start mask the launcher put into MASK\_B64 (rebuild it from the stored arrays named in the script header; the exact text Kaggle ran is in R2 under data/fig13/kaggle-archive/ for single-version notebooks)\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}t1/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}0aefb17/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{f3a340b9d032da7f\allowbreak{}218085c4f21adca2\allowbreak{}d183a34c4048063b\allowbreak{}6671cff770f563b0}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{t2}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & border windows 3 and 2, every second unparted kick, to 3000 units\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{e0c0fcec}\\
+Setting line & \code{VERSION = 't2'}\\
+Machine & two Tesla T4\\
+Wall time & 5,176 s\\
+Earlier notebook & fig-13-fractal-tail v2\\
+Needs first & the start mask the launcher put into MASK\_B64 (rebuild it from the stored arrays named in the script header; the exact text Kaggle ran is in R2 under data/fig13/kaggle-archive/ for single-version notebooks); budget\_s was 2.6 h in that run\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}t2/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}e0c0fce/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{9f8848c4e6f8c9e6\allowbreak{}dab1c6a4a9fa730e\allowbreak{}8c215cf56d4ba0fc\allowbreak{}451b252e7f90a91d}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{s1}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & THE LEAF: the section theta1 = 0 at E = 91.06 J, 3840 x 2160, 1000 units\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{fe597ef8}\\
+Setting line & \code{VERSION = 's1'}\\
+Machine & two Tesla T4\\
+Wall time & 2,223 s\\
+Earlier notebook & fig-13-fractal-tail v3\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}s1/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}fe597ef/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{593f199d705e06ff\allowbreak{}75e4fa562210679b\allowbreak{}48c74a881cc06bb6\allowbreak{}048135a572b4fe7c}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{f-eye1}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & the eye: first half of the starts never followed past 300 units, to 3000 units\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{c1138052}\\
+Setting line & \code{VERSION = 'f-\allowbreak{}eye1'}\\
+Machine & two Tesla T4\\
+Wall time & 9,526 s\\
+Earlier notebook & numakoudsie-fig-13-full-tails-eye1 v1\\
+Needs first & the start mask the launcher put into MASK\_B64 (rebuild it from the stored arrays named in the script header; the exact text Kaggle ran is in R2 under data/fig13/kaggle-archive/ for single-version notebooks)\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}f-\allowbreak{}eye1/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{81c4b4803a172987\allowbreak{}8864dac9693c117d\allowbreak{}c437ba49f0e19039\allowbreak{}e96bacef9a6ee8f3}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{f-eye2}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & the eye: second half of those starts\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{c1138052}\\
+Setting line & \code{VERSION = 'f-\allowbreak{}eye2'}\\
+Machine & two Tesla T4\\
+Wall time & 9,560 s\\
+Earlier notebook & numakoudsie-fig-13-full-tails-eye2 v1\\
+Needs first & the start mask the launcher put into MASK\_B64 (rebuild it from the stored arrays named in the script header; the exact text Kaggle ran is in R2 under data/fig13/kaggle-archive/ for single-version notebooks)\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}f-\allowbreak{}eye2/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{81c4b4803a172987\allowbreak{}8864dac9693c117d\allowbreak{}c437ba49f0e19039\allowbreak{}e96bacef9a6ee8f3}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{merge}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & merges v4, t1, f-eye1, f-eye2 into the full eye t*\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}merge\_\allowbreak{}full\_\allowbreak{}tails.\allowbreak{}py}\\
+Commit & \code{ee7e74aa}\\
+Machine & processor only\\
+Earlier notebook & fig-13-full-tails-merge v1\\
+Needs first & the stored arrays it names (fetched from R2)\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}derived/\allowbreak{}full/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}merge\_\allowbreak{}full\_\allowbreak{}tails.\allowbreak{}py}\\
+SHA-256 of the pin & \code{e9e9f1d5cbb39144\allowbreak{}51bc430024bb2af9\allowbreak{}14f37f121103b7d0\allowbreak{}8a3e59ce74ef554d}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{eyetime1}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & the straightened eye 1536 x 1536 to 600 J, watch 2000 s\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}eye\_\allowbreak{}time/\allowbreak{}kaggle\_\allowbreak{}eyetime.\allowbreak{}py}\\
+Commit & \code{e7844c6c}\\
+Machine & two Tesla T4\\
+Wall time & 19,320 s\\
+Earlier notebook & fig-13-eye-in-time v1\\
+Needs first & the stored arrays it reuses (script header)\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}eyetime1/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}e7844c6/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}eye\_\allowbreak{}time/\allowbreak{}kaggle\_\allowbreak{}eyetime.\allowbreak{}py}\\
+SHA-256 of the pin & \code{b9ce4cb3399a5019\allowbreak{}dc0fbcb8882e332f\allowbreak{}d8320e93724346d1\allowbreak{}ef09edea66b586cd}\\
+\bottomrule\end{tabular}\end{center}
+
+\section{Fig 13 · energy stack (the trees)}
+Kaggle: \code{https://www.kaggle.com/code/numakoudsie/fig-13-energy-stack-the-trees} (private to the owner). Repository folder: \code{tools/kaggle/figures/fig-13/fig-13-energy-stack/}.
+
+\subsection*{r1}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & rings 0..200 J every 0.1 J and 200.5..600 J every 0.5 J, x 2048 angles\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{17db60ba}\\
+Setting line & \code{VERSION = 'r1'}\\
+Machine & two Tesla T4\\
+Wall time & 5,649 s\\
+Earlier notebook & fig-13-fractal-time v7\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}r1/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}17db60b/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{fb826b740c00e480\allowbreak{}fb92cf777c1237d5\allowbreak{}e178bfc88caad8bb\allowbreak{}313f773cf4324542}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{z1}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & zoom 1: E 85..135 J x phi 38..58 deg, 1200 x 1920\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{4b31e0d2}\\
+Setting line & \code{VERSION = 'z1'}\\
+Machine & two Tesla T4\\
+Wall time & 2,320 s\\
+Earlier notebook & fig-13-fractal-tail v6\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}z1/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}4b31e0d/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{062de589032e3a65\allowbreak{}8e3acdccd4241d4a\allowbreak{}91c44f3be14e961b\allowbreak{}693b959bc9039e6d}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{z2}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & zoom 2: E 101.67..111.67 J x phi 41.33..45.33 deg, 1920 x 3072\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{b9fe83a3}\\
+Setting line & \code{VERSION = 'z2'}\\
+Machine & two Tesla T4\\
+Wall time & 4,562 s\\
+Earlier notebook & fig-13-fractal-tail v7\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}z2/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}b9fe83a/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{cb060417834da01a\allowbreak{}81dc8f5c3b01de48\allowbreak{}5e4195d5c0122a77\allowbreak{}0053d719f6f2110a}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{z3}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & zoom 3: island edge E 25..36 J x phi 88.5..97.5 deg, every unparted start to 3000 units\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{c354d209}\\
+Setting line & \code{VERSION = 'z3'}\\
+Machine & two Tesla T4\\
+Wall time & 4,555 s\\
+Earlier notebook & fig-13-fractal-tail v8\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}z3/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}c354d20/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{820bb0c1fdaa9e78\allowbreak{}fddbf60eec8c1c45\allowbreak{}d9cebb541f8d585b\allowbreak{}025b6601c5978d43}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{z4}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & zoom 4, ten times finer than z3: E 32.155..33.254 J x phi 94.35..95.25 deg\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{d89b5098}\\
+Setting line & \code{VERSION = 'z4'}\\
+Machine & two Tesla T4\\
+Wall time & 5,762 s\\
+Earlier notebook & fig-13-fractal-tail v10 (v9 ran the same job)\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}2026-\allowbreak{}12-\allowbreak{}06/\allowbreak{}kaggle-\allowbreak{}z4/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}d89b509/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{4610cbed3e91bc54\allowbreak{}67a339093480a36e\allowbreak{}e27b7b3d80a20c3f\allowbreak{}e0fe74aea56c494a}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{w1}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & right edge of the 60 degree trunk: E 100..150 J x phi 64.5..67.5 deg\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{48086452}\\
+Setting line & \code{VERSION = 'w1'}\\
+Machine & two Tesla T4\\
+Wall time & 1,473 s\\
+Earlier notebook & fig-13-trunk-edge v1\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}trunk-\allowbreak{}edge-\allowbreak{}w1/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}4808645/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{d3f83ed8ac84213b\allowbreak{}90fd451aced12184\allowbreak{}b22da50a6bcee825\allowbreak{}56f9d58ac8e33c79}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{f-r200}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & rings 0..200 J: the starts r1 never followed past 300 units, to 3000 units\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+Commit & \code{c1138052}\\
+Setting line & \code{VERSION = 'f-\allowbreak{}r200'}\\
+Machine & two Tesla T4\\
+Wall time & 8,748 s\\
+Earlier notebook & fig-13-full-tails-r200 v1\\
+Needs first & the start mask the launcher put into MASK\_B64 (rebuild it from the stored arrays named in the script header; the exact text Kaggle ran is in R2 under data/fig13/kaggle-archive/ for single-version notebooks)\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}full-\allowbreak{}tails-\allowbreak{}r200/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}fractal\_\allowbreak{}deep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{81c4b4803a172987\allowbreak{}8864dac9693c117d\allowbreak{}c437ba49f0e19039\allowbreak{}e96bacef9a6ee8f3}\\
+\bottomrule\end{tabular}\end{center}
+
+\section{Fig 13 · other pendulum shapes (mu, lam)}
+Kaggle: \code{https://www.kaggle.com/code/numakoudsie/fig-13-other-pendulum-shapes-mu-lam} (private to the owner). Repository folder: \code{tools/kaggle/figures/fig-13/fig-13-pendulum-shapes/}.
+
+\subsection*{lam48}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & length ratio lam = 1/4..4, 48 frames, mu = 1\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}sweep.\allowbreak{}py}\\
+Commit & \code{53d7dbc8}\\
+Setting line & \code{SWEEP = 'lam48'}\\
+Machine & two Tesla T4\\
+Wall time & 5,457 s\\
+Earlier notebook & fig-13-fractal-tail v4\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}lam48/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}53d7dbc/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}sweep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{c208c8aa83f5ffd2\allowbreak{}94aca788b09abde7\allowbreak{}9537c18c34e1136f\allowbreak{}b6630b0bb07dc93b}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{mu48}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & mass ratio mu = 1/4..4, 48 frames, lam = 1\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}sweep.\allowbreak{}py}\\
+Commit & \code{53d7dbc8}\\
+Setting line & \code{SWEEP = 'mu48'}\\
+Machine & two Tesla T4\\
+Wall time & 5,263 s\\
+Earlier notebook & fig-13-fractal-time v6\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}mu48/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}53d7dbc/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}sweep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{c208c8aa83f5ffd2\allowbreak{}94aca788b09abde7\allowbreak{}9537c18c34e1136f\allowbreak{}b6630b0bb07dc93b}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{one}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & mu = lam = 1 exactly, the frame the films start from\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}sweep.\allowbreak{}py}\\
+Commit & \code{78d28011}\\
+Setting line & \code{SWEEP = 'one'}\\
+Machine & two Tesla T4\\
+Wall time & 166 s\\
+Earlier notebook & fig-13-one v1 (also fig-13-fractal-tail v5)\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}one/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}78d2801/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}sweep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{2b10595956374be7\allowbreak{}3d913e49c19ea156\allowbreak{}1f1b069cae6b4639\allowbreak{}1b3c5f5b2ba03723}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{cdiag48}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & curve A: mu = lam = s, s = 1/4..4\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}sweep.\allowbreak{}py}\\
+Commit & \code{355fd6a6}\\
+Setting line & \code{SWEEP = 'cdiag48'}\\
+Machine & two Tesla T4\\
+Wall time & 3,484 s\\
+Earlier notebook & fig-13-curve v1\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}cdiag48/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}355fd6a/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}sweep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{f2a1ce1ffe043ae0\allowbreak{}ea20a478f5cd379c\allowbreak{}6c2e889501dc0b0c\allowbreak{}dd1d7a1fef2f64da}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{canti48}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & curve B: mu = s, lam = 1/s\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}sweep.\allowbreak{}py}\\
+Commit & \code{355fd6a6}\\
+Setting line & \code{SWEEP = 'canti48'}\\
+Machine & two Tesla T4\\
+Wall time & 3,464 s\\
+Earlier notebook & fig-13-curve-b v1\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}canti48/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}355fd6a/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}sweep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{f2a1ce1ffe043ae0\allowbreak{}ea20a478f5cd379c\allowbreak{}6c2e889501dc0b0c\allowbreak{}dd1d7a1fef2f64da}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{grid17}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & 17 x 17 (mu, lam) grid, kick maps 480 x 270, end states saved\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}sweep.\allowbreak{}py}\\
+Commit & \code{816630b2}\\
+Setting line & \code{SWEEP = 'grid17'}\\
+Machine & two Tesla T4\\
+Wall time & \textasciitilde\{\}5,440 s\\
+Earlier notebook & fig-13-shape-grid v1\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}kaggle/\allowbreak{}grid17/\allowbreak{} (2.\allowbreak{}2 GB)}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}sweep.\allowbreak{}py}\\
+SHA-256 of the pin & \code{ad93272577797f83\allowbreak{}d030abf843d43f08\allowbreak{}a4ae3f4bb08ac423\allowbreak{}66512976db1765ab}\\
+\bottomrule\end{tabular}\end{center}
+
+\section{Fig 13 · the eye watched to 3900 s}
+Kaggle: \code{https://www.kaggle.com/code/numakoudsie/fig-13-the-eye-watched-to-3900-s} (private to the owner). Repository folder: \code{tools/kaggle/figures/fig-13/fig-13-eye-long-watch/}.
+
+\subsection*{kaggle1}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & continues the eye watch from R2 checkpoint k0005040000\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}eye\_\allowbreak{}live/\allowbreak{}kaggle\_\allowbreak{}watch.\allowbreak{}py}\\
+Commit & \code{1eb90fad}\\
+Machine & processor only\\
+Wall time & \textasciitilde\{\}39,600 s\\
+Earlier notebook & fig-13-eye-watch-to-7200 v1\\
+Needs first & the checkpoint in R2 (script header)\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}eye-\allowbreak{}live/\allowbreak{}v1/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}eye\_\allowbreak{}live/\allowbreak{}kaggle\_\allowbreak{}watch.\allowbreak{}py}\\
+SHA-256 of the pin & \code{05e26694d0b2aad3\allowbreak{}db087c2e2cdbd7c8\allowbreak{}0d4625a038f46e4f\allowbreak{}0562f02cebe9641d}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{fill}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & fills the 1024 eye lattice\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}eye\_\allowbreak{}live/\allowbreak{}kaggle\_\allowbreak{}fill.\allowbreak{}py}\\
+Commit & \code{1b6fe7ac}\\
+Machine & GPU (a T4 was given)\\
+Wall time & \textasciitilde\{\}5 s (stopped)\\
+Earlier notebook & fig-13-eye-fill-1024 v1, v2\\
+Needs first & the stored lattice (script header)\\
+Output in R2 & \code{none}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}1b6fe7a/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}eye\_\allowbreak{}live/\allowbreak{}kaggle\_\allowbreak{}fill.\allowbreak{}py}\\
+SHA-256 of the pin & \code{b64fdd76084c5859\allowbreak{}e4852f174e2234b2\allowbreak{}3aefce773dee4ff0\allowbreak{}2887f920e348f186}\\
+\bottomrule\end{tabular}\end{center}
+
+\section{Fig 13 · islands at 40 J}
+Kaggle: \code{https://www.kaggle.com/code/numakoudsie/fig-13-islands-at-40-j} (private to the owner). Repository folder: \code{tools/kaggle/figures/fig-13/fig-13-islands/}.
+
+\subsection*{topology}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & Poincare section at 40 J, Lyapunov, Jacobi-metric curvature\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}topology.\allowbreak{}py}\\
+Commit & \code{b76d7661}\\
+Machine & processor only\\
+Earlier notebook & fig-13-topology v3\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}2026-\allowbreak{}12-\allowbreak{}06/\allowbreak{}topology-\allowbreak{}40J/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}kaggle/\allowbreak{}pinned-\allowbreak{}code/\allowbreak{}b76d766/\allowbreak{}tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}topology.\allowbreak{}py}\\
+SHA-256 of the pin & \code{c1bb495ca95b5a04\allowbreak{}4c7d9e253d09df26\allowbreak{}bf8d2ecaa7a60402\allowbreak{}b80bf495e120af22}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{control}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & transfer between islands at 40 J, step h = 0.05/60 s\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}control.\allowbreak{}py}\\
+Commit & \code{18328e71}\\
+Machine & processor only\\
+Earlier notebook & fig-13-control v4\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}2026-\allowbreak{}12-\allowbreak{}07/\allowbreak{}control-\allowbreak{}v4/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}control.\allowbreak{}py}\\
+SHA-256 of the pin & \code{7d37437660e07e4a\allowbreak{}7444d3798e4efdff\allowbreak{}bdb4b40cc2b2145b\allowbreak{}3bf40fe0856e6a76}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{islands-film-data}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & algebra checks, Brioschi curvature, fans, Floquet multipliers\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}islands\_\allowbreak{}film\_\allowbreak{}data.\allowbreak{}py}\\
+Commit & \code{17a97586}\\
+Machine & processor only\\
+Earlier notebook & fig-13-islands-film-data v4\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}2026-\allowbreak{}12-\allowbreak{}08/\allowbreak{}islands-\allowbreak{}film-\allowbreak{}data-\allowbreak{}v4/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}kaggle\_\allowbreak{}islands\_\allowbreak{}film\_\allowbreak{}data.\allowbreak{}py}\\
+SHA-256 of the pin & \code{2d4e90fe16a9f0c0\allowbreak{}acf9d6424ab84be3\allowbreak{}f7f98317a37dfed8\allowbreak{}fb90925185045f9b}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{film-combined-data}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & leaf mirror and islands analysis from the s1 sheet\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}film\_\allowbreak{}combined\_\allowbreak{}data.\allowbreak{}py}\\
+Commit & \code{5e3487c1}\\
+Machine & processor only\\
+Earlier notebook & fig-13-film-combined-data v1\\
+Needs first & the s1 arrays (script header)\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}film-\allowbreak{}combined-\allowbreak{}data/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}film\_\allowbreak{}combined\_\allowbreak{}data.\allowbreak{}py}\\
+SHA-256 of the pin & \code{047b0599a9667c41\allowbreak{}afdf4f7b6971548b\allowbreak{}2a2570a38f387682\allowbreak{}4ba39600258862d8}\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{film-data-refresh}
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}\toprule
+What & film data of the full eye (watch, strobe, wall, combined)\\
+Script & \code{tools/\allowbreak{}fig13/\allowbreak{}film\_\allowbreak{}data\_\allowbreak{}refresh.\allowbreak{}py}\\
+Commit & \code{8b73002b}\\
+Machine & processor only\\
+Earlier notebook & fig-13-film-data-refresh v1\\
+Needs first & the merged eye arrays (script header)\\
+Output in R2 & \code{data/\allowbreak{}fig13/\allowbreak{}fractal-\allowbreak{}time/\allowbreak{}runs/\allowbreak{}film-\allowbreak{}data-\allowbreak{}full-\allowbreak{}eye/\allowbreak{}}\\
+Pinned copy & \code{tools/\allowbreak{}fig13/\allowbreak{}film\_\allowbreak{}data\_\allowbreak{}refresh.\allowbreak{}py}\\
+SHA-256 of the pin & \code{2838b913c932d139\allowbreak{}232bb7086ffd7c17\allowbreak{}7c9811cdbc2293ad\allowbreak{}ffded65ca13c4ec3}\\
+\bottomrule\end{tabular}\end{center}
+
