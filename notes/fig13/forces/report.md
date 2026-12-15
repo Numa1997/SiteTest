@@ -1,8 +1,8 @@
 # Special gravity values and driving forces: a read-only study for Fig. 13
 
 Written 15 December 2026. Nothing was computed on Kaggle, no GPU, no render. The only calculations are two small CPU scripts
-(seconds; sympy and numpy) kept beside this file: `check_scales_modes.py`, `check_ratio_scan_and_cost.py` and (Part B) `check_friction_scaling.py`.
-**Part B (§9–§12, added 15 December): friction as a second stage, drives made of several periods, a ranked film storyboard and the updated cost table.**
+(seconds; sympy and numpy) kept beside this file: `check_scales_modes.py` and `check_ratio_scan_and_cost.py`.
+**Part B (§9–§12, added 15 December): drives made of several periods, what stored data can and cannot do, a re-ranked film storyboard and the updated cost table (friction was dropped by Numa).**
 Metric units throughout (kg, m, s, J).
 
 Marks on every statement: **F** fact (derived and checked here, or read in a source I name); **I** inference (my reasoning from facts);
@@ -256,49 +256,13 @@ Tools used: WebSearch, TinyFish fetch and search, Consensus (free rungs); shell 
 
 ---
 
-# Part B (extension, 15 December 2026): friction, several drive frequencies, and a film storyboard
+# Part B (extension, 15 December 2026): several drive frequencies, a film storyboard, and what stored data can and cannot do (friction dropped)
 
-Still read-only. One more small CPU script, `check_friction_scaling.py` (sympy, seconds). Nothing was run on Kaggle, no GPU, no render. Same marks: **F** fact, **I** inference, **O** opinion.
+Still read-only. Nothing was run on Kaggle, no GPU, no render. Same marks: **F** fact, **I** inference, **O** opinion.
 
-## 9. Stage two: friction
+## 9. Friction: dropped (Numa, 15 December)
 
-**Base stays frictionless.** Everything in §1–§8 is the base. Friction is a *second stage*: the same kick and the same twin, with one more term in the equation of motion.
-
-### 9.1 The model (F, derived here)
-
-Viscous friction in the joints, written as a Rayleigh matrix: torque on rod 1 is −ν₁θ̇₁ − ν₂(θ̇₁ − θ̇₂), on rod 2 it is −ν₂(θ̇₂ − θ̇₁). In momentum form ṗ = −∂H/∂θ − D M⁻¹p, with D = [[ν₁+ν₂, −ν₂], [−ν₂, ν₂]] (positive semi-definite for ν ≥ 0).
-
-- **Energy is no longer conserved:** dE/dt = −θ̇ᵀDθ̇ ≤ 0 (F, one line; eigenvalues of D are ≥ 0, checked).
-- **Phase space contracts:** the Hamiltonian part has zero divergence, so ∇·(flow) = −tr(D M⁻¹). My sympy output (`check_friction_scaling.py`) gives, for m = l = 1 kg, m and ν₁ = ν₂ = 1 N·m·s, a value between −3.9 and −15.4 s⁻¹ as the relative angle Δ runs over 0…π; it is *negative everywhere* but depends on Δ (it is not a constant like in a damped one-dimensional oscillator). Picture: a blob of starting states is squeezed like a sponge, hardest when the rods are folded (Δ = 0).
-- **One new dimensionless group:** in the natural units of §2.1 the friction enters as η = ν₂/√(B U₂) = √6 ν₂/(√g l₂^{3/2} m₂) (F, sympy), i.e. 0.78 per N·m·s at m = l = 1 kg, m, g = 9.8 m/s². Plus the ratio ν₁/ν₂ (I would set it to 1 or 0 first). So friction adds **one** axis (η), not three: scaling still removes g, m₁, l₁.
-- **Time reversal is lost** (I): a movie of a damped swing run backwards is impossible, an undamped one is not. This matters for the twin test: see below.
-
-### 9.2 Air drag (what the sources say, honestly)
-
-Quadratic drag gives a torque ∝ ω|ω|: for rod 1 alone the integral over the rod is ρ C_d w l⁴ ω|ω|/8 (F, my one-line integral, with ρ the air density, C_d a drag coefficient, w the rod width); for rod 2 the velocity along the rod mixes both angular speeds and the |·| cannot be pulled out, so it has to be done numerically (I). Sources: Dolfo, Castex & Vigué, *Eur. J. Phys.* 37, 065004 (2016) (snippet only: measures when viscous, when quadratic air friction dominates); Lubarda & Lubarda, *Eur. J. Phys.* 42 (2021) (snippet only: analysis under combined linear and quadratic drag); Hinrichsen & Larnder, *Am. J. Phys.* 86, 577 (2018) (snippet only: combined viscous, dry and quadratic damping); Genda & Fidlin, ZAMM (2026) (snippet only: basins of attraction and escape of a pendulum with quadratic air drag); Petrushenko & Khasawneh (2017) (snippet only: air drag may be approximated as viscous). **O: put air drag in only as a later, optional step.** It adds a second dissipation law with speed-dependent strength (strong when fast, vanishing at rest), so it changes *how fast the high-energy part decays* but, as far as the snippets say, not the kind of picture. Joint viscous friction is the cleaner first step and is what the dissipative double-pendulum literature uses.
-
-### 9.3 Other people's work on damped, driven double pendula
-
-- **Sarkar, Kumar, Khastgir, PRE 108, 024210 (2023), arXiv:2208.03292** (abstract only, from §7): parametrically driven *damped* coplanar double pendulum, Floquet tongues, rotations.
-- **Wagemakers, arXiv:2504.01580** (read, §3.3): kicked double rotor *with friction ν*: fractal, intertwined and riddled basins. This is the best map of what friction does to a kicked double pendulum.
-- **Wright, Bartuccelli, Gentile, Nonlinear Dyn. 77, 1377 (2014), arXiv:1403.4996** (abstract read): pendulum with vertically oscillating support and damping; the *sizes of basins of attraction* depend strongly on the damping; attractors appear and disappear by period doubling and saddle-node bifurcations; slow changes of damping leave the basin sizes close to those of the initial damping. (Note for film F9: sweeping η slowly is physically meaningful.)
-- **Smirnov & Kravchinskiy, Vestnik St Petersburg Univ. (2024)** (snippet only): double pendulum with viscous joint friction, a *regime diagram* of the modes; shows the two modes damp differently.
-- **Avanço et al., ZAMM (2021)** (snippet only): chaos of the double pendulum with two subharmonic frequencies and viscous joint friction as parameter. **Feeny & Guran (1997)** (snippet only): historical review of friction as nonlinearity (mentions transient chaos ending suddenly).
-
-### 9.4 What has to be redefined (this is the heart of the stage)
-
-| Frictionless (base) | With friction | Status |
-|---|---|---|
-| **Energy axis** E = kinetic energy at the kick (J). It stays constant, so a pixel *is* an energy shell. | E₀ labels the kick only. The total energy E(t) falls from E₀ towards the bottom. A single kick now *sweeps down the whole energy axis* in time. | F; the sweep is why the picture changes character (I) |
-| **Parting time t\***: first time the twin gap passes a threshold. | Same definition, but twins also *approach each other* once they fall into the same well. If the gap never passes the threshold, t\* = "never". The colour scale v2 already has black for "never" (F, memory), so no new colour is needed. | F definition, I that it stays sensible |
-| Long-time statistics: chaos is ergodic on the shell. | Long-time statistics: the *final state* is the lattice of rest positions (θ₁, θ₂) = (2πk₁, 2πk₂) (the only minima of V, F). A pixel can be coloured by (k₁, k₂) or by the number of flips. This is the basin map used by Wagemakers. | F (V has minima only there); basin colouring is O |
-| Twin separation grows (positive Lyapunov exponent) for ever. | Positive Lyapunov exponent only while E is high; after the energy drops below the lowest saddle the motion is trapped in one well and the twins converge. | I; the trapping threshold E − V_min < 2 min(U₁, U₂) is the lowest saddle of §2.2 (F for the saddle values, I for "trapped") |
-| Phase-space volume conserved (Liouville). | Contracts (§9.1). Attractors: hanging rest, plus a *periodic* attractor when a drive is on. | F |
-| Early exit when twins part. | Early exit also when trapped (E below the saddle) **and** the winding numbers are decided: it can save time because the *final* state is then known. | I |
-
-**Cost consequence (I):** with friction, a watch of 100 units costs at most what it costs now (19 s per 480 × 270 map), and usually less, because trapped kicks can stop early. The estimate for friction frames below is therefore a ceiling.
-
-**The strongest case against friction as the next step (O):** the beauty of Fig. 13 is a conservative picture: energy shells, the eye, the thin trunks. Friction turns it into a *basin* picture, a different object, so it must not replace the conservative one. It is a second chapter and not a correction.
+Numa is not interested in friction, so the friction stage and its films (the former F9 "friction melts the basins" and F10 "ringdown") are **removed from the plan**. The base stays frictionless and the drive is exterior. What I wrote about friction is not repeated here; it is in git history (commit 922ee13) if it is ever wanted. One fact is kept because it bears on the drive: for a pure g(t) drive the energy is *not* conserved either (the drive pumps energy in and out), so **the energy axis of the stored maps means "kick energy" only**, and t\* keeps its definition (first time the twin gap passes the threshold).
 
 ## 10. Drive made of several periods
 
@@ -327,16 +291,14 @@ A one-dimensional pendulum under two incommensurate drives is, as an autonomous 
 
 **Conventions.** Cost per frame = pixels × 1.47 × 10⁻⁴ s per kick per 100 units × (watch/100) × 1.2 for the drive term (§5.3; ±2×). 480 × 270 at 100 units = 19 s (22.9 s with drive). Beauty is my opinion, 1 to 5. "Reuse" says what stored data helps. Colour for any time-like quantity is **scale v2**, black = "never"; categorical colours (final well) need test stills shown to Numa first (standing rule). **Every 3-D scene states on screen: the vertical axis measure, unit, which way is up, and what colour means.**
 
-**Validation frame for all drive and friction films (F, design):** the frame with γ = 0 (or η = 0) is *the same experiment as the stored grid17 map at μ = λ = 1* (grid17 index (8, 8), 480 × 270, 100 units, because log-spacing from ¼ to 4 over 17 points puts 1 at the centre; I). It must reproduce the stored map pixel for pixel; if not, the new code, not the physics, is wrong. This costs nothing extra: it is the first frame, and it is stored.
+**Validation frame for all drive films (F, design):** the frame with γ = 0 is *the same experiment as the stored grid17 map at μ = λ = 1* (grid17 index (8, 8), 480 × 270, 100 units, because log-spacing from ¼ to 4 over 17 points puts 1 at the centre; I). It must reproduce the stored map pixel for pixel; if not, the new code, not the physics, is wrong. This costs nothing extra: it is the first frame, and it is stored.
 
 | # | Film | Swept parameter | The picture | Colour / 3-D (stated on screen) | GPU-h | Reuse from stored data | Beauty (O) | Beauty per GPU-h |
 |---|---|---|---|---|---|---|---|---|
 | F11 | **Pulsed gravity, K up** | pulse strength K (Chirikov-type) | stroboscopic phase portraits (θ₁, p₁) of the kicked double rotor: islands, chains, sea | colour = initial angle of start (identifies orbits); 2-D only | **0 (CPU, minutes)** | none needed | 5 | ∞ (best) |
 | F2 | **Gravity as a zoom** | g from 0 to 4× | one stored natural-unit map, resampled by the scale law (axes × √g): the film "g slider" becomes "magnifier" | colour = scale v2 time (s); 2-D | **0 (CPU render)** | stored eye / r1 stack and the 16 g maps; can only magnify within stored resolution | 4 | ∞ |
-| F10 | **Ringdown through the energy stack** | friction η, one kick | stored energy-ring map (r1: 0 to 600 J) with a few hundred damped CPU trajectories drawn on top, falling down the energy axis | colour = scale v2; 2-D; axis label "energy in J, down = lower" | **0 (CPU)** | r1 rings | 3 | ∞ |
 | F1 | **Walk along the 1:3 resonance curve** | position on ω₊/ω₋ = 3 | cross-fade of stored shape maps along the curve of §2.4 | colour = scale v2; 2-D; on-screen ratio readout | **0 (CPU render)** | 285 stored maps of grid17, cross-fade as the slider does | 3 | ∞ (decided by P0) |
 | F6 | **Control plane as a landscape** | camera tilt, then γ | the P1 plane (Ω/ω₋ against γ) as a height field; tongues as ridges | **height = ln t\* (t\* in s), up = longer to part**, colour = v2 of the same value; plain 2-D plot alongside | **0.15** (1024² once, 300 units) | none | 5 | **33** |
-| F9 | **Friction melts the basins** | η from 0 to ≈ 0.3 | kick sheet coloured by final rest well (k₁, k₂); fractal boundary shrinks as η grows | categorical hue per well (needs test stills); optional height = ln of settling time (s), up = longer | **≤ 0.32** (60 frames, 480 × 270, 100 units, no drive, early exit makes it less) | η = 0 frame = stored grid17 | 5 | ≈ 16 |
 | F13 | **Mass ratio to the degenerate point** | μ from 1/4 to 1/64 at λ = 1 | the eye at ever lighter lower rod (approach to the 1:1 point of §2.4) | scale v2; 2-D | **0.21** (40 frames; extends the stored range, flagged as Numa's call) | μ ≥ 1/4 end is stored | 3 | ≈ 14 |
 | F12 | **Kapitza island opens and shuts** | drive amplitude e/l from 0 to 0.12 | release-angle sheet near "both rods up": region held up by the vibration, inside Acheson's window | colour = time to fall (s), scale v2, black = never fell; 2-D | **0.39** (40 frames, 256², 300 units, drive) | none | 5 | ≈ 13 |
 | F8 | **Two drives: the web** | second amplitude γ₂ from 0 to γ₁ | the (Ω₁, Ω₂) plane coloured by twin parting time; a web of tongue lines grows, combination lines appear | scale v2; 2-D (or height as in F6) | **0.58** (60 frames, 256², 300 units, drive) | none | 5 | ≈ 9 |
@@ -344,23 +306,74 @@ A one-dimensional pendulum under two incommensurate drives is, as an autonomous 
 | F4 | **Drive amplitude up** | γ from 0 to 0.8 at a tongue centre | the eye sheet under growing drive | scale v2; 2-D | **0.57** (90 frames, 480 × 270, 100 units) | γ = 0 frame stored | 4 | ≈ 7 |
 | F5 | **Drive frequency sweep** | Ω/ω₋ from 0.2 to 3.5 at fixed γ | the eye sheet while the tongue passes by | scale v2; 2-D | **0.57** (same) | γ = 0 frame stored | 4 | ≈ 7 |
 
-**Ranking by beauty per GPU-hour (O):** first the zero-cost four in this order of beauty, F11, F2, F10, F1; then F6 (33), F9 (16), F13 (14, flagged), F12 (13), F8 (9), F7 (8), F4 and F5 (7).
+*The ranking, recommended set and totals of this section are superseded by §11.1 and §12 below (friction removed, reuse accounted).*
 
-**Recommended set (O):** F11 + F2 (free) + F6 + F9 + F12 = **≈ 0.86 GPU-h**; F10 and F1 also free but F1 only if P0 shows a line-up.
-**Strongest case against this set (O):** F6, F9 and F12 each need a *new dynamical code path* (drive, friction) that nothing in the repository has yet been checked against; a bug costs the whole run. Mitigation: the γ = 0 / η = 0 frame must reproduce grid17 (above) *before* a full run, and a smoke test of 1,000 kicks on CPU first (needs Numa's yes: it is a computation).
-**Assumptions:** (1) the 1.47 × 10⁻⁴ s calibration holds with drive (×1.2, I); (2) 256² is enough for tongue and island edges (unchecked); (3) friction of a few percent per swing is what makes the basin map interesting (unchecked).
+## 11.1 What the stored data can and cannot do (the answer to "infer, or compute from scratch?")
 
-## 12. Updated cost table (replaces §5.4's total, nothing else in §5.4 changes)
+**Plain answer (F for the exact items, I for the rest): the undriven maps cannot be turned into driven maps.** A stored map is the twin-parting time t\* of kicks from rest at θ = (0, 0) under constant g. A drive changes the equation of motion from t = 0 on, by a term of size γ at once, and t\* is exponentially sensitive to such changes (that sensitivity is what the maps show). There is no perturbation shortcut from "undriven t\*" to "driven t\*". So **every driven pixel is computed fresh.** What the stored data *does* give, exactly or nearly:
 
-| Group | Contents | GPU-h (model) |
-|---|---|---|
-| Free (CPU) | P0, P4, F11, F2, F10, F1 | 0 |
-| Cheap core of Part A | P1, P2 (as F12 below), P5 (as F13 below) | 0.13 + 0.03 + 0.02 |
-| Part B films, recommended | F6 (= P1 plus render), F9, F12 (contains P2) | 0.15 + 0.32 + 0.39 |
-| Part B films, optional | F13 (contains P5), F8, F7, F4, F5 | 0.21 + 0.58 + 0.38 + 0.57 + 0.57 |
-| **Sum, everything proposed (A and B, without double counting)** | | **≈ 3.8 GPU-h (×2: 7.5)** |
-| **Sum, recommended** | F6 + F9 + F12 (+ P1b only if P1 shows a coincidence) | **≈ 0.86 (×2: 1.7)** |
+| Reuse | Status | Used by | What it saves |
+|---|---|---|---|
+| **Scaling in g, m₁, l₁** (§2.1): the drive g(t) = g[1 + γ cos Ωt] is also scale-free: in natural units only μ, λ, ε, γ and Ω̃ = Ω√(B/U₂) remain. | F (exact; same proof, drive multiplies g) | all drive films | one driven map covers *every* g, m₁, l₁; no "per-gravity" frames ever needed |
+| **Reflection symmetry** (θ, p) → (−θ, −p): V is even in each angle, and a pure g(t) drive keeps it. The kick sheet (p₁, p₂) → (−p₁, −p₂) gives mirror trajectories with the same t\*. | F for the symmetry; **I** that the stored sheets are centred on (0, 0) (the v4 eye is: "centre (0,0)", `store_all.py`; grid17 framing not re-checked) | sheet films F4, F5, F7 | half the pixels (×0.5) |
+| Same symmetry for the Kapitza sheet near (π, π): V = +U cos δ is even in the deviation δ, release at rest | F | F12 | ×0.5 |
+| **The γ = 0 frame** is the stored grid17 centre map | F (design) | all sheet films | one frame, and a free correctness test of the new code |
+| **Shape interpolation** between 285 stored (μ, λ) maps | F, undriven only | F1 only | whole film (it is the slider) |
+| **Energy / angle windows** (which kicks are regular, where the eye lies) | I (read off stored maps) | choosing the sheet | no GPU; avoids wasted frames |
+| **Linear Floquet scan** of the tongues (CPU, seconds): where the drive can matter at all | I (§3.1, §10.1) | choosing Ω, γ ranges | avoids scanning dead ranges; I do **not** claim a saving factor, because restricting to tongues hides structure outside them |
+| **Stored end states** of unparted kicks (pendulum + twin, 8 float64, grid17 in R2) | F (exists, 2.2 GB) | optional variant F4b | skips the first 100 units of a *different* experiment: "drive switched on after 100 undriven units"; only the regular kicks have stored states, so only they can be shown |
 
-Weekly quota 30 h; last week used 28.0 h. The recommended set is about 3 % of a week.
+**Honest limits.** (1) Nothing above predicts a driven t\*; the saving is in *how many* driven pixels are needed, never in *how they are obtained*. (2) F6, F8 (control planes) use new axes (Ω, γ), so none of the stored sheets enters except the γ = 0 reference. (3) The ×0.5 symmetry saving holds only if the sheet is centred at the origin; if a sheet is cut off-centre, the mirror half may lie outside it. (4) F4b changes the question, so it is offered as a variant, not as a cheaper F4.
 
-**Sources added in Part B** (all free rungs, no Firecrawl): arXiv:1403.4996, arXiv:nlin/0105027, arXiv:1203.2466 (abstract pages read); snippets listed in §9.2, §9.3, §10.1; Landau & Lifshitz, *Mechanics* §30 (recalled, not re-read). Publisher pages stayed unread (paywalls and bot blocks); a paid route (Firecrawl) would need Numa's yes.
+### 11.2 Per remaining film: what is reused, what is fresh, and the GPU hours
+
+"Without reuse" = compute every frame from scratch at the same resolution (§5.3 model, ×1.2 with a drive, ±2×). "With reuse" = after the items of the table above. **Drive** = exterior driving force (the main interest).
+
+| # | Film | Drive? | Reuses from stored data | Must be computed fresh, and why | GPU-h without reuse | GPU-h with reuse |
+|---|---|---|---|---|---|---|
+| F11 | Pulsed gravity, K up (kicked double rotor, stroboscopic portraits) | **yes**, pulse train, conservative | nothing needed | everything, on CPU: new map, new physics | 0 (CPU) | 0 (CPU) |
+| F6 | Control plane Ω × γ as a landscape (height = ln t\*) | **yes**, one cosine | γ = 0 line = single undriven kick (check); Floquet scan to set ranges; scaling (all g at once) | all 1.05 M pairs: the plane is new, no stored sheet has these axes | 0.15 | **0.15** |
+| F12 | Kapitza island opens and shuts (e/l 0 → 0.12) | **yes**, one cosine, fast | reflection symmetry of the sheet (×0.5); Floquet window of Acheson | all drive frames: a new region near (π, π), not in grid17 | 0.39 | **0.20** |
+| F8 | Two drives: the web in (Ω₁, Ω₂) | **yes**, two incommensurate periods | scaling; Floquet scan of the line positions pΩ₁ + qΩ₂ = 2ω/n | everything: quasi-periodic drive, new axes | 0.58 | **0.58** |
+| F7 | Drive phase φ of a second drive (rational ratio, e.g. 2:1) | **yes**, two periods | γ = 0 frame; sheet symmetry (×0.5); scaling | all driven frames: phase changes the trajectory from t = 0 | 0.38 | **0.19** |
+| F4 | Drive amplitude up (γ 0 → 0.8) on the eye sheet | **yes**, one cosine | γ = 0 frame (= grid17 centre map); sheet symmetry (×0.5); scaling | all γ > 0 frames | 0.57 | **0.29** |
+| F5 | Drive frequency sweep (Ω/ω₋ 0.2 → 3.5) on the eye sheet | **yes**, one cosine | same as F4 | all frames: every Ω is a new dynamics | 0.57 | **0.29** |
+| F4b | Like F4, drive switched on at t = 100 | **yes** | stored end states (first 100 units skipped), regular kicks only | the driven continuation, ≥ 100 units | 0.57 + 0.57 for the extra undriven 100 units if started fresh | **≈ 0.29** (if symmetry also applies; only the regular fraction is shown) |
+| F2 | Gravity as a zoom (g 0 → 4×) | no (static g) | scaling (exact), stored eye / r1 stack and the 16 g maps | nothing, except finer pixels than stored | 0.32 (60 frames × 19 s if each g were recomputed) | **0** (CPU render) |
+| F1 | Walk along the ω₊/ω₋ = 3 curve | no | 285 stored maps, cross-fade as the slider does | nothing (the curve is off the grid; blend factor ≈ 1.13) | 0.32 (60 frames from scratch) | **0** (CPU render) |
+| F13 | Mass ratio μ: ¼ → 1/64 at λ = 1 | no (a line extension, Numa's call, standing rule of 10 Dec) | the μ = ¼ end is stored | μ < ¼ is outside grid17 | 0.21 | **≈ 0.20** |
+
+### 11.3 Re-ranked, friction removed (beauty is O; beauty per GPU-hour uses the "with reuse" column)
+
+| Rank | Film | Drive? | GPU-h (with reuse) | Beauty | Beauty per GPU-h |
+|---|---|---|---|---|---|
+| 1 | F11 Pulsed gravity K up | yes | 0 (CPU) | 5 | ∞ |
+| 2 | F2 Gravity as a zoom | no | 0 (CPU) | 4 | ∞ |
+| 3 | F1 Walk along the 1:3 curve | no | 0 (CPU), only if P0 shows a line-up | 3 | ∞ |
+| 4 | **F6 Control plane landscape** | yes | 0.15 | 5 | **33** |
+| 5 | **F12 Kapitza island** | yes | 0.20 | 5 | **25** |
+| 6 | F7 Drive phase | yes | 0.19 | 3 | 16 |
+| 7 | F4 / F5 Amplitude / frequency sweep on the eye | yes | 0.29 each | 4 | 14 |
+| 8 | F13 Mass ratio to 1/64 | no (flagged) | 0.20 | 3 | 15 |
+| 9 | F8 Two drives: the web | yes | 0.58 | 5 | 9 |
+
+**Beauty-per-hour is not the same as interest (O):** the user's main interest is the exterior drive with one and several periods. Among the drive films, the ones that speak most directly to *several periods* are **F8** (the web of tongue lines, the only film where two incommensurate frequencies are the subject) and **F11** (the extreme multi-period drive, a pulse train). F8 ranks last on beauty per hour only because it needs 0.58 h for 60 frames at 256²; its cost falls roughly as the square of the pixel count (128² frames ≈ 0.15 h, I), which I would test first.
+
+**Recommended drive set (O):** F11 (free) + F6 + F12 + F8 (at 128² first) = 0.15 + 0.20 + 0.15 to 0.58 ≈ **0.5–0.9 GPU-h with reuse** (≈ 0.7–1.1 without). Add F2 (free) as the "g is a zoom" companion.
+**Strongest case against (O):** the symmetry saving (×0.5 on F12, F7, F4, F5) rests on the stored framing being centred; if it is not, the sum rises to the "without reuse" column. And F6, F8, F12 each need a drive code path that the repository does not yet have; the γ = 0 frame must reproduce grid17 before any full run, and a 1,000-kick CPU smoke test first (a computation: needs Numa's yes).
+
+## 12. Updated cost table (friction removed; replaces the totals of §5.4)
+
+| Group | Contents | GPU-h without reuse | GPU-h with reuse |
+|---|---|---|---|
+| Free (CPU) | P0, P4, F11, F2, F1 | 0 (F2 and F1 would be 0.64 if recomputed) | 0 |
+| Drive films, recommended | F6, F12, F8 (at 256²) | 1.12 | **0.93** |
+| Drive films, optional | F7, F4, F5 (F4b is a variant of F4) | 1.52 | 0.77 |
+| Non-drive extension | F13 | 0.21 | 0.20 |
+| P1b (resonance-curve control planes, optional) | three more planes | 0.4 | 0.4 |
+| **Sum, everything left in the plan** | | **≈ 3.3 GPU-h (×2: 6.5)** | **≈ 2.3 GPU-h (×2: 4.6)** |
+| **Sum, recommended (F11, F2, F6, F12, F8)** | | ≈ 1.1 | **≈ 0.9** (0.5 with F8 at 128²) |
+
+Weekly quota 30 h; last week used 28.0 h. Part A's total of §5.4 (≈ 0.8 h) is contained in these numbers; friction (≈ 0.3 h) is gone.
+
+**Sources added in Part B** (free rungs, no Firecrawl): arXiv:1403.4996 (abstract read, used for the Part B literature list only), arXiv:nlin/0105027, arXiv:1203.2466 (abstract pages read); snippets listed in §10.1; Landau & Lifshitz, *Mechanics* §30 (recalled, not re-read). Publisher pages stayed unread (paywalls, bot blocks); a paid route would need Numa's yes.
