@@ -1,0 +1,254 @@
+# Special gravity values and driving forces: a read-only study for Fig. 13
+
+Written 15 December 2026. Nothing was computed on Kaggle, no GPU, no render. The only calculations are two small CPU scripts
+(seconds; sympy and numpy) kept beside this file: `check_scales_modes.py` and `check_ratio_scan_and_cost.py`.
+Metric units throughout (kg, m, s, J).
+
+Marks on every statement: **F** fact (derived and checked here, or read in a source I name); **I** inference (my reasoning from facts);
+**O** opinion (my judgement). "Read" means I read the text; "abstract only" and "snippet only" are said where that is all I saw.
+
+## 0. The answer in ten lines
+
+1. **F. Gravity has no special values.** For the pendulum of Fig. 13 the numbers g, m₁, l₁ are *units*. The motion depends only on two
+   shape numbers, μ = m₂/m₁ and λ = l₂/l₁, and on one dimensionless energy ε = E/U₂ (U₂ = g m₂ l₂/2, the gravity energy of the lower rod).
+   Doubling g is the same experiment as hitting √2 times harder and watching 1/√2 as long (§2.1). The repository already proved this to the last bit
+   (`notes/fig13/master/bigspace/gravity_scaling.py`).
+2. **F. The special values live in ε and in (μ, λ), not in g.** Three flip energies 2U₂, 2U₁, 2(U₁+U₂) (9.8, 29.4, 39.2 J at m = l = 1 kg, m; g = 9.8 m/s²), and the
+   line λ = 2 + 1/μ where the first two swap order (§2.2). "g → 0" is the same as "ε → ∞": the free double rotor, integrable (§2.3).
+3. **F. The frequency ratio of the two small-oscillation modes covers 1.16 to 24 over μ, λ ∈ [0.01, 100]**, equals 2.68 at μ = λ = 1, and passes the strongest
+   allowed resonance, 1:3, along a curve through (μ, λ) = (1, 0.54) and (1, 3.3) (§2.4). On my scan its minimum, 1.16, sits at μ = 0.01, λ = 1, the edge of the scanned range; the exact 1:1 point is the limit μ → 0 at λ = 1 (§2.4).
+4. **F. Driving the pivot up and down is the same thing as making g periodic in time** (Acheson 1993, read in full). So the two halves of your question are one question:
+   g(t) = g[1 + γ cos Ωt], γ = aΩ²/g (§3.1).
+5. **F. Known and read: parametric drive of the double pendulum gives Floquet tongues, chaos, rotations, and stabilisation of the upside-down state** (Sarkar 2023; Acheson 1993; Liu 2023 abstract only).
+   Fractal basin boundaries and riddled basins need *friction*; our pendulum has none (§3.3).
+6. **F. A kicked double rotor exists in the literature, but it is the dissipative one** (Feudel et al. 1996 snippet; Wagemakers 2025 read). I found no study of a
+   *conservative kicked double pendulum with gravity* mapped by twin-parting time. Absence in three free searches is not proof of absence.
+7. **O. Best new picture for the money:** the *control plane*, Ω/ω against γ, coloured by the parting time of a twin pendulum. One trajectory pair per pixel, so
+   1 million pixels cost about 0.13–0.3 GPU-hours (§5). It is the Arnold-tongue picture of the double pendulum, on our colour scale.
+8. **O. Second:** the Kapitza island, the region of release angles near "both rods up" that a given vibration holds up (about 0.1 GPU-hour).
+9. **O. Zero-cost first step:** draw the resonance curves of §2 over the 17 × 17 stored shape maps and see whether anything lines up (no run needed).
+10. **Total of everything proposed: about 0.8 GPU-hours (up to 1.6)**, the cheap core about 0.2–0.4, of the 30 h weekly quota (last week used 28 h). Nothing starts without Numa's word.
+
+---
+
+## 1. Setting and notation (the model of Fig. 13)
+
+Two uniform rods, masses m₁, m₂, lengths l₁, l₂, absolute angles θ₁, θ₂ from the downward vertical, momenta p₁, p₂ (kg m²/s).
+
+    T  = ½ ( A θ̇₁² + 2 C cos(θ₁−θ₂) θ̇₁ θ̇₂ + B θ̇₂² )
+    A  = (m₁/3 + m₂) l₁²,   B = m₂ l₂²/3,   C = m₂ l₁ l₂ / 2
+    V  = − U₁ cos θ₁ − U₂ cos θ₂,   U₁ = g l₁ (m₁/2 + m₂),   U₂ = g m₂ l₂ / 2
+
+At m = l = 1 kg, m and g = 9.8 m/s²: A = 4/3, B = 1/3, C = 1/2 kg m², U₁ = 14.7 J, U₂ = 4.9 J. This is the check in `check_scales_modes.py` (first line of its output) and
+agrees with the header of `tools/fig13/kaggle_fractal_deep.py` quoted in `notes/fig13/kaggle/inventory.md` §3.
+The page's kick: start at θ = 0, momentum (p₁, p₂), twin offset 10⁻⁴ rad in θ₁, parting time t* when the 4-D gap reaches a threshold.
+(Convention note: the literature paper I read, Jiménez-López & García-Garrido 2024, uses point masses and α = l₁/l₂, σ = m₁/m₂. Ours is λ = l₂/l₁, μ = m₂/m₁ and uniform rods; the structure is the same, the numbers differ.)
+
+---
+
+## 2. Question 1: special values and relations among the parameters
+
+### 2.1 Finding 1 (F, derived and checked here): only μ, λ and ε matter
+
+Scale p = √(B U₂) q, t = √(B/U₂) τ, E = U₂ ε. Then
+
+    H̃ = ½ qᵀ M̃⁻¹(Δ) q − u cos θ₁ − cos θ₂,     M̃ = [[a, c cos Δ], [c cos Δ, 1]],   Δ = θ₁ − θ₂
+    a = A/B = (1+3μ)/(μλ²),   c = C/B = 3/(2λ),   u = U₁/U₂ = (1+2μ)/(μλ)
+
+The three printed identities in `check_scales_modes.py` confirm a, c, u as functions of (μ, λ) only: **g, m₁, l₁ have dropped out.** Doubling g is the repo's s = 2 case (`gravity_scaling.py`:
+angles unchanged, t' = t/√s, p' = p√s; checked bit for bit at s = 1/4 and 4 for 200 kicks, 2000 steps).
+Point-mass version of the same reduction: Jiménez-López & García-Garrido 2024, section 2 (read in full), which also gives the compact matrix form of Hamilton's equations.
+
+*What this means for the films.* In the stills of the family-line film at g = 0, 2.5, 5.21, 7.92 m/s² (`/mnt/project-files/films/family-lines-stills/gravity-0-to-7.9.jpg`, viewed) the straight
+family lines of g = 0 grow a curled, structured core as g grows, and the core grows with g. **I:** at fixed momentum axes this is the *same* natural-unit picture, zoomed: the core
+size scales like √g, because the kick energy that matters is ε = K/U₂ and U₂ ∝ g. I did not measure the core size in the stills, so the √g is a prediction, checkable by rescaling the frames by √(g/g₀).
+
+*Strongest case against.* The parting time t* uses a gap that adds radians to kg m²/s (the repo already flags this, `big-space-session` note and `gravity_scaling.py` header); at g′ = sg the momentum part of the gap weighs √s more, so t* is not invariant *by definition*, only the motion is.
+And a finite twin offset (10⁻⁴ rad) is a fixed number in angle but not in natural momentum. So pictures built from t* with the raw gap would differ by more than a zoom. How much is unmeasured.
+*Assumptions:* point kick at θ = 0 in both frames; same twin definition; rigid uniform rods. *What would break it:* any g-dependent element in the definition of the picture (a fixed momentum window, a fixed gap, a fixed watch time in seconds).
+
+### 2.2 Finding 2 (F): the special energies, and when they swap or coincide
+
+Saddle energies above the minimum: Down-Up 2U₂, Up-Down 2U₁, Up-Up 2(U₁+U₂). For the equal-rod case 9.8, 29.4, 39.2 J, ratios 1 : 3 : 4 in units of 2U₂ (check output).
+They swap order when U₁ = U₂, i.e. **λ = 2 + 1/μ** (solved symbolically in the script; the repo's page note has the same statement: `notes/fig13/ratio-study/state-prompt-b.md`).
+For point masses the same swap is α(1+σ) = 1 (Jiménez-López, eq. 38–40, read).
+**F (checked):** the two rods can never be exchange-symmetric: A = B and U₁ = U₂ together have no positive (μ, λ) solution (the script finds none; algebraically 1 + 3μ + μ² = 0). So there is no shape with a θ₁ ↔ θ₂ symmetry.
+
+### 2.3 Finding 3 (F): g = 0 is the free double rotor, integrable; gravity is the perturbation, measured by 1/ε
+
+At U₁ = U₂ = 0 the Poisson bracket {H, p₁ + p₂} = 0 (sympy: exactly 0; with gravity the bracket equals −(U₁ sin θ₁ + U₂ sin θ₂), also printed). Two degrees of freedom, two commuting integrals (H and p₁+p₂): Liouville-integrable, motion on tori.
+The repo says the same in words (`master/what-is-the-big-space.md` §4: "gravity off is the limit of very hard kicks").
+Its consequence for the data: at high kick energy chaos is confined to four thin trunks, width ∝ E^(−0.866 ± 0.021) (`notes/fig13/tree-edges/REPORT.md`, CPU measurement, chi² 2.4 for 4 dof), which is what a weak perturbation (strength ∝ 1/ε) of an integrable system with a separatrix looks like (**I**).
+Literature on the double pendulum's integrability: with gravity it is **non-integrable** (Salnikov 2013, abstract only: monodromy generators do not commute; Stachowiak & Szumiński 2015 prove it for two restricted double pendula, abstract only).
+I have not verified a statement "for every (μ, λ)"; I found no special integrable gravity case (Lagrange, Kovalevskaya tops came up in the search, but those are rigid bodies, not double pendula).
+
+*Case against 'gravity is a small perturbation': ε → ∞ is a statement about the kick, not about gravity; a pendulum at rest on the sheet's centre has ε → 0 whatever g is.*
+
+### 2.4 Finding 4 (F, computed): the two small-oscillation frequencies and their ratio
+
+From det(K − ω² M₀) = 0 at the hanging position: with w = ω² B/U₂,
+
+    (a − c²) w² − (u + a) w + u = 0.
+
+Equal uniform rods: ω² = (3 ± 6/√7) g/l, i.e. 5.268 and 0.732 g/l (script), **which matches Acheson 1993 (read): "ω_max,min = (3 ± 6/√7)^½ (g/l)^½"**. At μ = λ = 1 the ratio ω₊/ω₋ = 2.682. (Point masses would give 1 + √2 = 2.414; the page's rods do not.)
+On μ, λ ∈ [1/4, 4] (the 17 × 17 grid of the shape station) the ratio runs 1.90 to 4.88. On the wider range [0.01, 100]² it runs 1.16 to 24.5.
+Rows μ = 1/4…4, columns λ = 1/4…4 (every fourth point; script output):
+
+        λ=0.25  0.5   1     2     4
+    μ=0.25  2.83  2.19  1.91  2.02  2.50
+    μ=0.5   3.32  2.60  2.27  2.35  2.81
+    μ=1     3.89  3.07  2.68  2.72  3.18
+    μ=2     4.44  3.52  3.07  3.08  3.54
+    μ=4     4.88  3.87  3.37  3.36  3.82
+
+*Resonance curve.* The ratio equals 3 at λ ≈ 0.54 and λ ≈ 3.3 for μ = 1; at λ ≈ 0.32 for μ = 0.5; at λ ≈ 0.75 and 2.5 for μ = 1.41. The curve closes around μ ∈ [0.35, 1.5] (script output; roughly 3-digit accuracy on a 400-point scan per μ).
+**I (normal-form reasoning, standard but not sourced here):** V and T are even under (θ, p) → (−θ, −p), so no cubic terms; the lowest-order resonance among two modes is 1:3 (fourth order), and 1:2 is weaker (sixth order). That is why 1:3 is the interesting curve.
+*Degenerate 1:1 point:* as μ → 0 the upper rod swings as a free uniform rod, ω² = 3g/(2 l₁), and the light lower rod as a free rod too, ω² = 3g/(2 l₂). They are equal exactly at λ = 1, so **(μ → 0, λ = 1) is a 1:1 degeneracy, approached as the ratio → 1.16 at μ = 0.01** (script; I did not search for the exact asymptotic splitting, expected ∝ √μ, **I**).
+In that limit the upper rod is an undisturbed simple pendulum and the lower rod a pendulum on a moving pivot, the restricted problem (**I**); this puts the driven-pendulum literature directly under our feet.
+
+*Case against the resonance curves mattering for Fig. 13:* the linear modes describe amplitudes of a few degrees; the page's maps run kick energies up to 600 J ≈ 120 U₂. The pupil of the eye (below 2U₂) is a tiny central patch. The resonance may be invisible in the maps.
+*Falsifiable test, zero cost:* compare the stored 17 × 17 shape maps with the ratio contour (proposal P0).
+
+### 2.5 Finding 5 (F, read): chaos versus shape and energy is already measured, with caveats
+
+- Jiménez-López & García-Garrido 2024 (read in full): chaos indicator from Lagrangian descriptors on a Poincaré section, 9 × 9 grid in (α, σ), 170 energies each, 10⁴ starts. For a given mass ratio the **chaotic fraction is largest at equal lengths** (α = 1) and falls as the lengths differ; sudden peaks and valleys of the fraction against energy (up to ±15 %, e.g. σ = 8, E 16–19 in units m₂ l₂ g) signal bifurcations and the birth and death of KAM islands; low-energy growth fits an exponential, high-energy decay an exponential (R² 0.9586 against 0.8048 for a line over a window up to 130 units above the top saddle). They themselves warn that the asymptote is unknown.
+- Cabrera, Leonel & Martí 2023 (abstract only): chaotic fraction grows exponentially at low energy, then falls at high energy (equal masses and lengths).
+- Rafat, Wheatland & Bedding 2008 (abstract only): double *square* pendulum, chaos sets in at lower energy than for point masses.
+- **Conflict worth stating:** their exponential decay up to ≈ 130 energy units contrasts with our measured power law E^(−0.866) over 600–19 200 J (≈ 120–3900 U₂). **I:** a power law on a long range can look like an exponential on a short one; their window is two orders shorter. They do not cover our window and we do not cover their low energies.
+- Parker, Goluskin & Vasil 2021 (abstract only): the set of rest positions that do not flip within a time window is a fractal; useful as the "flip-time" cousin of our t*.
+
+---
+
+## 3. Question 2: driving forces
+
+### 3.1 Finding 6 (F, read): pivot vibration is gravity made periodic
+
+Acheson, *A pendulum theorem*, Proc. R. Soc. A 443 (1993) 239–245 (read in full): moving the pivot as h(t) = −e cos ω₀t replaces g by the apparent gravity g + ḧ = g + eω₀² cos ω₀t.
+Each small-oscillation mode then obeys a Mathieu equation X″ + (α_i + β_i cos T) X = 0, T = ω₀t, with α_i = −ω_i²/ω₀² and β_i = −ω_i² e/g for the *inverted* state. For N pendulums stacked up the *linear* stability window in the (e, ω₀) plane is, at high frequency,
+
+    √2 g /(ω₀ ω_min) < e < 0.450 g / ω_max²           (Acheson, eq. 2.1; my reading of the garbled scan, checked: it reproduces his printed equal-rod numbers 1.653 and 0.085)
+
+so the inverted double pendulum is held up if ω₀ ≳ 3.14 ω_max²/ω_min. For two equal uniform rods: 1.653 √(g/l)/ω₀ < e/l < 0.085 (Stephenson 1908–09 originally). Acheson reports numerics and experiments showing the stabilised states for N = 1, 2, 3 recover from large disturbances (Acheson & Mullin 1993, Nature, cited there, not read).
+**I** (sign change of Acheson's g → −g argument, not in his paper): in the *hanging* state the signs flip (α_i = +ω_i²/ω₀²) and the tongues are the usual Mathieu parametric-resonance tongues at ω₀ = 2ω_i/n. **I:** the two modes give two families of tongues, which coincide where ω_max/ω_min = n/m, so the rational-ratio curves of §2.4 become the places where tongues of the two modes overlap. This is the direct bridge from "special parameter values" to "forcing".
+
+### 3.2 Finding 7 (F, read as stated): what the driven double pendulum is known to do
+
+- Sarkar, Kumar & Khastgir, Phys. Rev. E 108, 024210 (2023) (abstract only): damped coplanar double pendulum, pivot driven vertically with amplitude a and frequency ω. Floquet multipliers for each equilibrium; harmonic and subharmonic periodic swings; chaotic swings or rotation at larger a; equal-mass normal modes pinched onto lines; stabilisation of partly or fully inverted states.
+- Liu et al., Chaos, Solitons & Fractals (2023) (abstract via Consensus only): isospike diagrams in the frequency-amplitude plane; shrimp-shaped periodic islands, a "quint point" where five stable phases meet, an "eye of chaos" with nested rings, chiral structures; experimental confirmation.
+- Dudkowski et al., Nonlinear Dynamics (2020) (abstract only): parametrically excited double pendula are hyperchaotic; the length of the chaotic *transient* is extremely sensitive to parameters and starts, and the final attractor is hard to determine.
+- Avanço et al., ZAMM (2021) (abstract only): subharmonic and main-resonance drive, similarity with the parametric pendulum.
+- Amer et al., Nonlinear Dynamics (2024) (abstract only): pivot on a Lissajous path, multiple-scales analysis, bifurcation and Lyapunov spectra.
+All of these are **damped** and map the *control plane* (drive amplitude against frequency). That is the picture style I propose to reuse (§5, P1).
+
+### 3.3 Finding 8 (F): kicked systems and the fractal structures
+
+- **Kicked rotor and standard map:** p′ = p + K sin θ, θ′ = θ + p′ (Wikipedia "Standard map", read; it quotes the usual references Chirikov 1969 and Chirikov 1979 Phys. Rep. 52, 263, not read). The critical K ≈ 0.9716 is the value I remember being quoted (Greene); Wikipedia shows an orbit picture at K = 0.971635 but I read no source stating it is the critical value in the pages I fetched. Chirikov's 2000 paper (arXiv:nlin/0006021, abstract only) improves the estimate to 2.5 × 10⁻⁴ accuracy by directly timing the transition between neighbouring resonances.
+- **Kicked double rotor (dissipative):** Feudel, Grebogi, Hunt & Yorke, Phys. Rev. E 54, 71 (1996): "Map with more than 100 coexisting low-period periodic attractors" (title and search snippet only; the publisher page refused the fetch). The map as written in Wagemakers 2025 (read, Eq. 4): angles advance by M(T)·(θ̇) and the angular velocities relax with friction ν between kicks of strength f₀ sin θ. As ν → 0 the number of coexisting orbits grows and the basins are fractal and intertwined. **That model is not ours: it has friction and a constant mass matrix.**
+- **Basins:** Gwinn & Westervelt, Phys. Rev. A 33, 4143 (1986): fractal basin boundaries in the *driven damped* pendulum (snippet only). Ott et al. riddled basins and the Aguirre–Viana–Sanjuán review, Rev. Mod. Phys. 81, 333 (2009) (snippet only; the riddled basin example is described in Wagemakers, read). Wagemakers 2025 ("Basins of attraction: a dynamical zoo") is a catalogue with code (`github.com/awage/BasinsCollection`).
+- **KAM and Arnold tongues:** Arnold tongues are regions of constant rotation number in the plane of drive strength and frequency, tongue width ∝ |K|^q for the ratio p/q (Wikipedia "Arnold tongue", read). KAM tori divide a 3-D energy shell and Arnold diffusion appears from three degrees of freedom (the repo's note cites Wikipedia for these, not re-read here).
+**Fractal-or-special structure requires an attractor or a separatrix to be tracked.** With friction: basins of attraction (flip counts, final state). Without friction (our case): twin parting time, flip time, island boundaries.
+
+**O/I on *our* kicked system.** Our kick is a single, position-independent impulse (p₁, p₂) at θ = 0 followed by free motion. The standard-map analogue is *not* repeating that kick; it is
+**pulsing gravity**: g(t) = g T Σₙ δ(t − nT). Then each period: free flight for T under the g = 0 Hamiltonian (integrable, §2.3), then p_i ← p_i − T U_i sin θ_i (a position-dependent kick). That is a genuine **conservative kicked double rotor with a θ-dependent mass matrix**; its single-rotor limit is the standard map with K = U T²/B-type strength (**I**, I did not derive the exact K; the factor depends on which rod). I did not find this exact model in the literature (§0 point 6).
+
+---
+
+## 4. Findings ranked by promise (and the strongest case against each)
+
+| # | Finding | Mark | Why it is promising | Strongest case against |
+|---|---|---|---|---|
+| 1 | The drive ≡ periodic g(t); one control plane (Ω/ω, γ) replaces both "special g" and "driving force" | F (Acheson) | Establishes a single, cheap family of pictures | The drive adds energy: t* is defined for a fixed shell; with damping t* is meaningless (twins converge). |
+| 2 | Mathieu/Arnold tongues of the *hanging* pendulum, with mode-coincidence at rational ω₊/ω₋ | F+I | Predicts where tongues overlap from §2.4; literature (Sarkar, Liu) shows rich structure to compare | The linear tongues describe small amplitude; large-amplitude structure (shrimps, eye of chaos) is nonlinear and may not follow the ratios. |
+| 3 | Kapitza island: release angles near "both up" that stay up under vibration | F (linear) + I (nonlinear) | A striking, controlled special structure; Acheson shows robustness | Linear window only; nonlinear basin untested here; damping helps real systems and we have none. |
+| 4 | Pulsed-gravity kicked double rotor (standard-map analogue) | I | Directly links to Chirikov overlap and KAM breakup; exact map in the g = 0 limit | Not our kick; K-values and the mass matrix make the analogy loose; the link to Fig. 13 pictures is indirect. |
+| 5 | g has no special values; only ε, μ, λ | F | Clears a wrong picture; gives the right axes | The t* gap mixes units; the picture does depend on g through that definition. |
+| 6 | 1:3 resonance curve and λ = 2 + 1/μ line over the 17 × 17 shape maps | F (curves) / I (relevance) | Costs nothing | The sheet integrates over 0–600 J; the linear resonances live below 2U₂ and may be invisible. |
+| 7 | μ → 0, λ = 1: degenerate 1:1 point, restricted problem | F (limit) / I (physics) | A sharp, symmetric special point; links to the driven pendulum | Outside the stored grid (μ_min = 1/4); needs new runs; Numa closed denser grids on 10 Dec (this is a *line extension*, his call). |
+| 8 | Fractal/riddled basins, intermingled basins | F | Rich literature | Need friction or an extra model; not defined for our conservative system. |
+| 9 | Integrable special shapes | none found | — | I found none; absence is not proof (free search only). |
+
+---
+
+## 5. Reuse and the proposed new runs (nothing starts without Numa)
+
+### 5.1 What is already computed and what it can carry (from `notes/fig13/kaggle/inventory.md`, `gpu-audit/REPORT.md`, `shape-slider` memory)
+
+| Set | Content | Can serve |
+|---|---|---|
+| `grid17` | 285 of 289 shape maps (μ, λ ∈ 1/4…4, log grid), 480 × 270, 100 units = 31.9 s watch; raw maps and end states of unparted kicks in R2 `data/fig13/fractal-time/runs/kaggle/grid17/`, 2.2 GB | P0, P5; basis for any shape statistic |
+| `mu48`, `lam48`, `cdiag48` (μ = λ), `canti48` (μ = 1/λ) | 48 maps each along lines through the shape plane | P0 along lines |
+| `ratio study` | 97 maps incl. 16 SI ones: g, m, l sliders (mean-capped-gap measure, superseded) | the only stored **g-varied** maps: collapse test of §2.1 (P4) |
+| `r1` and `z1`–`z4`, `eye`, `eye-in-time` (1536², to 600 J, 2000 s) | energy stack and eye, one shape (μ = λ = 1) | reference for any drive-on picture of the same eye |
+| `tree-edges` (CPU, in git) | trunk widths at 600–19 200 J | high-ε (small g) scaling check |
+| `gravity_scaling.py` | g-scaling bit-exact | already settles P4's exact part |
+
+### 5.2 Relations that let us compute less (all F unless marked)
+
+1. **Scaling:** g, m₁, l₁ do not need runs: one natural-unit map per (μ, λ, ε-window) covers every value (§2.1). Only the *gap definition* must be fixed in natural units first.
+2. **Interpolation in (μ, λ)** is what the shape slider already does (worst gap factor ~1.13, cross-fade): new shape data can be skipped where the contours show nothing.
+3. **Perturbation:** at high ε gravity enters at order 1/ε (§2.3), so the far outer sheet needs no new run; only ε ≲ a few hundred does.
+4. **One trajectory per pixel in the control plane** instead of a 4-D grid: 10⁶ runs buy a full (Ω, γ) picture.
+
+### 5.3 Cost model
+
+Calibration (F, from `notes/fig13/gpu-audit/REPORT.md` and `shape-slider.md`): `grid17` took ≈ 5,437 s for 285 maps of 480 × 270 kicks at 100 units on 2 × Tesla T4, i.e. **1.47 × 10⁻⁴ s per kick per 100 units**. A pure no-early-exit model at the measured 5.24 × 10⁸ RK4 steps/s gives 19 s per 480 × 270 map at 100 units, matching the measured 19.1 s (`check_ratio_scan_and_cost.py`). I treat the estimates below as ±2×; the forcing term adds one cosine per step (**I**, ≲ 20 %).
+Weekly quota 108,000 s = 30 h (read from the audit); last week used 28.0 h.
+
+### 5.4 Proposed runs
+
+| # | What | Picture | GPU cost (est.) | Needs Numa's yes? |
+|---|---|---|---|---|
+| **P0** | Statistic per stored shape map (chaotic share, mean log t*) over the 17 × 17 plane; overlay the ω₊/ω₋ = 3 curve and λ = 2 + 1/μ | one heat map of the shape plane with two curves | **0 GPU**; CPU minutes; needs raw t* arrays from R2 (route via a transit workflow, see `film-c` memory; or I can work from the painted 320 × 180 previews, which lose the t* values) | reading R2 data and a CI workflow: yes |
+| **P1** | **Control plane**: μ = λ = 1; fixed start (small angle, then one chosen kick energy); axes Ω/ω₋ ∈ [0.2, 3.5] against γ ∈ [0, 0.8] (1024 × 1024); colour = twin parting time (scale v2); 300 units (≈ 96 s) | Mathieu/Arnold tongues of the double pendulum, second family coinciding where ω₊/ω₋ is rational | 1.05 M pairs × 1.47e-4 s × 3 ≈ **460 s = 0.13 GPU-h** (≤ 0.3 h at ×2) | yes |
+| **P1b** | the same plane at the two shape points of the 1:3 curve (λ = 0.54, 3.3) and at a point off the curve | compare tongue coincidence with and without resonance | 3 × 0.13 = **0.4 GPU-h** (optional) | yes |
+| **P2** | **Kapitza island**: μ = λ = 1; pick (e/l, ω₀) inside the window of §3.1; grid of release angles (θ₁, θ₂) near (π, π), 512 × 512; colour = time to fall (parting-free) | basin of the stabilised inverted state; its edge | 262 k runs × 3 (300 units) × 1.47e-4 ≈ **115 s ≈ 0.03 GPU-h**; first the linear Floquet map (CPU seconds) to reproduce Acheson's window and choose (e, ω₀) | yes |
+| **P3** | **Pulsed-gravity kicked double rotor**: strength K (T U/B) against stroboscopic phase portraits in (θ₁, p₁), 2,000 starts × 2,000 kicks; chaotic share against K for three shapes | standard-map-style portraits and chaotic-fraction curve with a Chirikov-type transition | CPU only (≈ minutes); GPU **≈ 0.1 h** if the chaotic fraction is mapped on a 4-D slice | yes |
+| **P4** | Scaling demonstration using the stored g-varied maps (the 16 SI maps of the ratio study) and the film's g-frames, rescaled by √(g/g₀) | two rows: raw axes, rescaled axes | **0 GPU** | reading R2: yes |
+| **P5** | Extend one line: μ = 1/8, 1/16, 1/32, 1/64 at λ = 1, 480 × 270, 100 units | approach to the degenerate 1:1 point | 4 × 19 s ≈ **76 s = 0.02 GPU-h** | yes (and it extends a range, it is not a denser grid) |
+| **P6** | Drive on *the eye*: 1280 × 720 kick sheet of the base shape with the pivot driven at a tongue centre, an edge and outside the tongue | the sheet's colour map with drive: chaos map in three regimes | 3 × 135 s ≈ **0.11 GPU-h** | yes |
+| | **Sum if all are done** | | **≈ 0.8 GPU-h at the model, up to 1.6 h at ×2** (P1b included); the cheap core P0 + P1 + P2 + P5 is **≈ 0.2–0.4 GPU-h** | |
+
+*Stopping points* (so no run is bigger than its question): after P1 the tongue picture decides whether P1b and P6 are worth running; after P0 the resonance curve decides whether P5 is.
+*Where failures can happen* (for the day Numa starts one): Kaggle queues silently (audit lesson: never requeue a queued job); T4 only (no strong 64-bit card); mixed-unit gap definition must be fixed *before* any run, otherwise the collapse test of §2.1 fails for a reason that is not physics.
+
+### 5.5 Three-D scenes and Numa's film rule
+
+None of P0–P6 needs a 3-D scene. If P2 is later shown as a height field: height = time to fall (s, up = longer), colour = the same quantity through the scale v2; if P1 is stacked over γ, the third axis is the drive amplitude γ (dimensionless), up = stronger drive. To be stated on screen if ever built.
+
+---
+
+## 6. Assumptions, and what would break them
+
+1. Uniform rods, rigid, frictionless pivots, point kick at θ = 0 (the page's model). Friction would change §3.3 completely.
+2. The twin gap definition (4-D Euclid, 10⁻⁴ rad offset) is the same in all comparisons.
+3. Cost model from `grid17` at moderate energy; high-energy kicks (3000-unit watches) cost up to 30× per kick.
+4. §2.4's resonance relevance to the sheet is an open question, not a result.
+5. The 1:2 versus 1:3 resonance order uses a standard normal-form argument I did not look up in a source.
+6. Acheson's inequality (2.1) was read from a garbled scan; I verified it against the two numbers printed in his own equal-rod example.
+
+## 7. What I did and did not read
+
+Read in full: Jiménez-López & García-Garrido arXiv:2403.07000; Acheson 1993 (Proc. R. Soc. A 443); Wagemakers arXiv:2504.01580 (the kicked double rotor and riddled-basin sections only, programmatically sliced from the full text); Wikipedia "Standard map" and "Arnold tongue"; the repo files named above.
+Abstract only: Salnikov arXiv:1303.4904; Stachowiak & Szumiński arXiv:1511.01850; Cabrera et al. arXiv:2312.13436; Rafat et al. arXiv:0812.0393; Sarkar et al. arXiv:2208.03292; Parker et al. arXiv:2106.13518; Chirikov arXiv:nlin/0006021; Liu et al., Dudkowski et al., Avanço et al., Amer et al. (via the Consensus search).
+Snippet only / blocked: Feudel et al. 1996, Qin & Zhang 2024, Gwinn & Westervelt 1986, Aguirre et al. 2009 (publisher pages refused the free reader; not tried on a paid route, which needs Numa's yes under the web-tool ladder).
+Tools used: WebSearch, TinyFish fetch and search, Consensus (free rungs); shell fetches to arxiv.org were refused by the proxy and were not retried. No Firecrawl.
+
+## 8. Sources
+
+- Jiménez López J., García-Garrido V.J., *Chaos and Regularity in the Double Pendulum with Lagrangian Descriptors*, arXiv:2403.07000 (2024).
+- Acheson D.J., *A pendulum theorem*, Proc. R. Soc. Lond. A 443, 239–245 (1993). Copy read: s3-us-west-1.amazonaws.com/fermatslibrary/… (A_Pendulum_Theorem.pdf).
+- Sarkar R., Kumar K., Khastgir S.P., *Motion of a parametrically driven damped coplanar double pendulum*, Phys. Rev. E 108, 024210 (2023), arXiv:2208.03292.
+- Liu Z. et al., *Non-quantum chirality and periodic islands in the driven double pendulum system*, Chaos, Solitons & Fractals (2023).
+- Dudkowski D. et al., *Is it really chaos? The complexity of transient dynamics of double pendula*, Nonlinear Dyn. (2020).
+- Salnikov V., *Integrability of the double pendulum – the Ramis' question*, arXiv:1303.4904.
+- Stachowiak T., Szumiński W., *Non-integrability of restricted double pendula*, Phys. Lett. A 379, 3017 (2015), arXiv:1511.01850.
+- Cabrera S., Leonel E.D., Martí A.C., *Regular and chaotic phase space fraction in the double pendulum*, arXiv:2312.13436.
+- Rafat M.Z., Wheatland M.S., Bedding T.R., *Dynamics of a double pendulum with distributed mass*, Am. J. Phys. (2009), arXiv:0812.0393.
+- Parker J.P., Goluskin D., Vasil G.M., *A study of the double pendulum using polynomial optimization*, Chaos 31, 103102 (2021), arXiv:2106.13518.
+- Feudel U., Grebogi C., Hunt B.R., Yorke J.A., *Map with more than 100 coexisting low-period periodic attractors*, Phys. Rev. E 54, 71 (1996).
+- Wagemakers A., *Basins of Attraction: A Dynamical Zoo*, Int. J. Bifurcation Chaos (2025), arXiv:2504.01580.
+- Gwinn E.G., Westervelt R.M., *Fractal basin boundaries and intermittency in the driven damped pendulum*, Phys. Rev. A 33, 4143 (1986).
+- Aguirre J., Viana R.L., Sanjuán M.A.F., *Fractal structures in nonlinear dynamics*, Rev. Mod. Phys. 81, 333 (2009).
+- Chirikov B.V., *Critical perturbation in standard map: a better approximation*, arXiv:nlin/0006021 (2000); Chirikov B.V., Phys. Rep. 52, 263 (1979) (cited, not read).
+- Wikipedia, "Standard map"; "Arnold tongue".
+- Repo: `notes/fig13/master/what-is-the-big-space.md`, `master/bigspace/gravity_scaling.py`, `tree-edges/REPORT.md`, `kaggle/inventory.md`, `gpu-audit/REPORT.md`, `ratio-study/state-prompt-b.md`; stills `films/family-lines-stills/gravity-0-to-7.9.jpg`.
