@@ -386,7 +386,7 @@
 
     <link rel="stylesheet" href="../../fonts/arabic.css" />
     <script src="../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/momentum-spirographs.html, commit 0b955744+" />
+    <meta name="translated-from" content="English public/simulations/momentum-spirographs.html, commit dab64d20+" />
   </head>
 <body data-tex="near">
     <header class="sim-top">
@@ -629,7 +629,7 @@
 <li><a href="#ch-a"><span>A</span>كيف تحسب الصفحة</a></li>
 <li><a href="#ch-b"><span>B</span>من المعادلة إلى الشاشة</a></li>
 <li><a href="#ch-c"><span>C</span>المصادر</a></li>
-<li translate="no"><a href="#ch-d"><span>D</span>How it was computed on Kaggle</a></li>
+<li><a href="#ch-d"><span>⁦D⁩</span>كيف حُسِب على ⁦Kaggle⁩</a></li>
 </ol>
 </nav>
 <div class="paper__body">
@@ -4203,184 +4203,131 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 </ul>
 </section>
 
-<section class="psec" id="ch-d" translate="no">
-<h3><span class="psec__n">D</span>How it was computed on Kaggle</h3>
-<p>Chapters 5 to 20 rest on numbers that no browser could produce: millions of pendulum pairs, each followed for minutes of
-pendulum time at steps of a thousandth of a second. This appendix says where those numbers were computed, with what, and
-how a reader can find the code, the machine, the time and the stored result of each one. It does not repeat the physics;
-the equations are in <a href="#ch-1">chapter 1</a>, the twin and the gap in <a href="#ch-5">chapter 5</a>, the integrator in <a href="#ch-a">Appendix A</a>.</p>
-<p><i>English only for now.</i> The German and Arabic pages do not yet carry this appendix; it is translated after the English is
-final. The same material, with every library and function the code calls, is typeset as a separate PDF
-(<a href="https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf">https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf</a>), with its pages as pictures that
-open on a phone.</p>
-<h4 id="s-D-1"><span class="psub__n">D.1</span>Why Kaggle, and what it is used for</h4>
-<p>A browser can integrate one pendulum pair in real time. The window map of <a href="#ch-15">chapter 15</a> follows 8 294 400 pairs, and the
-eye of <a href="#ch-20">chapter 20</a> follows 8 294 400 pairs for 114 998 steps each. That is \(1.31\times10^{12}\) pendulum steps for one run
-(Fact: <code>timing.json</code> of run v4), which a two-core container does not finish in a lifetime and a graphics card does in 47
-minutes. Kaggle lends two Tesla T4 graphics cards for sessions of up to twelve hours, free, within a weekly quota. The rule
-of the project follows from that: <b>Kaggle computes data, once; the page only reads it.</b> Pictures, films and the book are
-made elsewhere, from the stored data. Nothing on a page starts a computation.</p>
-<p>The picture: a T4 is a hall with 2 560 small calculators that all do the same arithmetic in step. A kick is one
-pendulum pair, so 2 560 kicks advance at once, and the hall is refilled whenever kicks finish. That is why the
-computation is arranged as one thread per kick (D.2).</p>
-<h4 id="s-D-2"><span class="psub__n">D.2</span>What one run does</h4>
-<p>Every run of <a href="#tab-D-1">Table D.1</a> is the same machine with different settings (Fact: the pinned scripts, D.7).</p>
-<p><b>The model.</b> Two equal uniform rods, \(m = 1\) kg, \(l = 1\) m, \(g = 9.8\) m/s², absolute angles \(\theta_1,\theta_2\), with the
-Hamiltonian of chapter 1. A kick is a pair of momenta \((p_1,p_2)\) given at rest at \(\theta_1=\theta_2=0\). The run integrates
-Hamilton's equations of <a href="#ch-1">chapter 1</a> for the kick and for its <b>twin</b>, which differs by \(10^{-4}\) rad in \(\theta_1\) (<a href="#ch-5">chapter 5</a>).</p>
-<p><b>The gap.</b> The 4-dimensional distance between the two states is not capped. The first time it exceeds 0.01, 0.1 and 1 is the
-<i>parting time</i> \(t^*\) for that threshold, stored with a resolution of one step. A kick whose gap never reaches the threshold
-within the watch is stored as unparted.</p>
-<p><b>The integrator.</b> Classical fourth-order Runge–Kutta, float64, base step \(h = 0.05/120\) s \(= 1/2400\) s. Pictures use \(2h = 1/1200\) s
-(<a href="#ch-a">Appendix A</a>, <a href="#tab-A-1">Table A.1</a>). The time unit of the plots is \(\sqrt{l/g} = 0.31944\) s, so 300 units are \(114\,998\) steps of \(2h\), or 95.83 s.</p>
-<p><b>The graphics card.</b> The kernel is written with <code>numba.cuda</code> and is launched per chunk of 2 000 steps. After each chunk the
-kicks that have parted are removed, and when fewer than 80 % of a tile are still running the tile is compacted, so the cards
-do not spend steps on finished kicks. A tile has at most \(2^{21}\) kicks and never more than half a job. Two Python threads
-run one card each (<code>select_device</code>). The speed with nothing stopping is \(5.24\times10^{8}\) pendulum steps per second for the two
-cards together (Fact: <code>F_E5_eye4k.json</code>).</p>
-<p><b>The old measure.</b> The first chaos map (cf1) and the ratio study (rs2, rs3) used the <i>mean capped gap</i> of the twins,
-not the parting time; <a href="#ch-10">chapter 10</a> says which pictures those are.</p>
-<h4 id="s-D-3"><span class="psub__n">D.3</span>The 35 recorded jobs ★</h4>
-<span class="ptab__a" id="tab-D-1"></span><p><a href="#tab-D-1">Table D.1</a> lists every job that has a notebook of its own on Kaggle, in the order of the six record notebooks (D.6). The
-wall time is the time the run itself reported, or, with a tilde, the time found in the project's audit; a blank time means
-the run was not timed. "2×T4" means two Tesla T4 cards, "CPU" a processor only.</p>
+<section class="psec" id="ch-d">
+<h3><span class="psec__n">⁦D⁩</span>كيف حُسِب على ⁦Kaggle⁩</h3>
+<p>تقوم الفصول من 5 إلى 20 على أرقامٍ لا يستطيع أيّ متصفّح إنتاجها: ملايين أزواج النوّاس،‏ يُتتبَّع كلٌّ منها دقائقَ من زمن النوّاس بخطوات قدرها جزءٌ من ألف من الثانية. يبيّن هذا الملحق أين حُسِبت تلك الأرقام،‏ وبماذا،‏ وكيف يجد القارئ لكلٍّ منها الشيفرة والآلة والزمن والنتيجة المخزَّنة. وهو لا يكرّر الفيزياء؛ فالمعادلات في <a href="#ch-1">الفصل 1</a>،‏ والتوأم والفجوة في <a href="#ch-5">الفصل 5</a>،‏ والمكامِل في <a href="#ch-a">الملحق ⁦A⁩</a>.</p>
+<p>المادّة نفسها،‏ مع كلّ مكتبةٍ ودالّةٍ تستدعيها الشيفرة،‏ منضَّدةٌ في ملفّ ⁦PDF⁩ مستقلّ بالإنجليزية (<a href="https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf">⁦https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf⁩</a>)،‏ وصفحاته صورٌ تُفتح على الهاتف.</p>
+<h4 id="s-D-1"><span class="psub__n">⁦D.1⁩</span>لماذا ⁦Kaggle⁩،‏ وفيمَ يُستعمل</h4>
+<p>يستطيع المتصفّح أن يكامل زوجًا واحدًا من النوّاس في الزمن الحقيقي. وخريطة النافذة في <a href="#ch-15">الفصل 15</a> تتبّع 8 294 400 زوج،‏ والعين في <a href="#ch-20">الفصل 20</a> تتبّع 8 294 400 زوج لمدّة 114 998 خطوة لكلٍّ منها. وهذا يساوي \(1.31\times10^{12}\) خطوة نوّاس في تشغيلةٍ واحدة (حقيقة: <code>timing.json</code> للتشغيلة ⁦v4⁩)،‏ وهو ما لا تُنهيه حاويةٌ ذات نواتين في عمرٍ كامل،‏ وتُنهيه بطاقة رسوميات في 47 دقيقة. تُعير ⁦Kaggle⁩ بطاقتَي رسوميات ⁦Tesla T4⁩ لجلساتٍ تصل إلى اثنتي عشرة ساعة،‏ مجّانًا،‏ ضمن حصّةٍ أسبوعية. ومن ذلك تأتي قاعدة المشروع: <b>⁦Kaggle⁩ تحسب البيانات مرّةً واحدة؛ والصفحة تقرؤها فقط.</b> أمّا الصور والأفلام والكتاب فتُصنع في مكانٍ آخر،‏ من البيانات المخزَّنة. ولا شيء في الصفحة يبدأ حسابًا.</p>
+<p>الصورة: بطاقة ⁦T4⁩ قاعةٌ فيها 2 560 آلةً حاسبةً صغيرة تُجري كلُّها العمليّة الحسابية نفسها بخطًى متّحدة. والضربة زوجٌ واحدٌ من النوّاس،‏ فتتقدّم 2 560 ضربةً معًا،‏ وتُملأ القاعة من جديد كلّما انتهت ضربات. ولهذا رُتِّب الحساب على أن يكون لكلّ ضربةٍ خيطٌ واحد ⁦(D.2)⁩.</p>
+<h4 id="s-D-2"><span class="psub__n">⁦D.2⁩</span>ماذا تفعل تشغيلةٌ واحدة</h4>
+<p>كلّ تشغيلةٍ في <a href="#tab-D-1">الجدول ⁦D.1⁩</a> هي الآلة نفسها بإعداداتٍ مختلفة (حقيقة: النصوص البرمجية المثبَّتة،‏ ⁦D.7⁩).</p>
+<p><b>النموذج.</b> قضيبان متماثلان متجانسان،‏ \(m = 1\) ⁦kg⁩ و⁠\(l = 1\) ⁦m⁩ و⁠\(g = 9.8\) ⁦m/s²⁩،‏ وزاويتان مطلقتان \(\theta_1,\theta_2\)،‏ مع هاملتونيان الفصل 1. الضربة زوجٌ من الزخمين \((p_1,p_2)\) يُعطى من السكون عند \(\theta_1=\theta_2=0\). وتكامل التشغيلةُ معادلات هاملتون من <a href="#ch-1">الفصل 1</a> للضربة ولـ<b>توأمها</b> الذي يختلف عنها بمقدار \(10^{-4}\) ⁦rad⁩ في \(\theta_1\) (<a href="#ch-5">الفصل 5</a>).</p>
+<p><b>الفجوة.</b> المسافة الرباعية الأبعاد بين الحالتين غير مقيَّدة بحدٍّ أعلى. وأوّل زمنٍ تتجاوز فيه 0.01 و0.1 و1 هو <i>زمن الافتراق</i> \(t^*\) لتلك العتبة،‏ ويُخزَّن بدقّة خطوةٍ واحدة. والضربة التي لا تبلغ فجوتها العتبة خلال المراقبة تُخزَّن على أنّها لم تفترق.</p>
+<p><b>المكامِل.</b> رونغه–كوتا الكلاسيكي من الرتبة الرابعة،‏ بدقّة ⁦float64⁩،‏ وخطوة أساسية \(h = 0.05/120\) ⁦s⁩ \(= 1/2400\) ⁦s⁩. وتستعمل الصور \(2h = 1/1200\) ⁦s (⁩<a href="#ch-a">الملحق ⁦A⁩</a>،‏ <a href="#tab-A-1">الجدول ⁦A.1⁩</a>). ووحدة الزمن في الرسوم \(\sqrt{l/g} = 0.31944\) ⁦s⁩،‏ فالـ300 وحدة تساوي \(114\,998\) خطوةً من \(2h\)،‏ أي ⁦95.83 s⁩.</p>
+<p><b>بطاقة الرسوميات.</b> كُتبت النواة ⁦(kernel)⁩ بـ<code>numba.cuda</code> وتُطلَق لكلّ دفعةٍ من 2 000 خطوة. وبعد كلّ دفعةٍ تُزال الضربات التي افترقت،‏ وحين يبقى أقلّ من ⁦80 %⁩ من الرقعة قيد التشغيل تُضغط الرقعة،‏ فلا تُهدر البطاقتان خطواتٍ على ضرباتٍ انتهت. وللرقعة \(2^{21}\) ضربةً على الأكثر،‏ ولا تزيد أبدًا على نصف مهمّة. ويدير خيطا ⁦Python⁩ بطاقةً واحدة لكلٍّ منهما (<code>select_device</code>). والسرعة حين لا يتوقّف شيء \(5.24\times10^{8}\) خطوة نوّاس في الثانية للبطاقتين معًا (حقيقة: <code>F_E5_eye4k.json</code>).</p>
+<p><b>المقياس القديم.</b> استعملت أوّلُ خريطة فوضى ⁦(cf1)⁩ ودراسةُ النِّسَب (⁦rs2⁩،‏ ⁦rs3⁩) <i>متوسّط الفجوة المقيَّدة</i> للتوأمين،‏ لا زمن الافتراق؛ ويبيّن <a href="#ch-10">الفصل 10</a> أيّ الصور هي تلك.</p>
+<h4 id="s-D-3"><span class="psub__n">⁦D.3⁩</span>المهامّ الخمس والثلاثون المسجَّلة ★</h4>
+<span class="ptab__a" id="tab-D-1"></span><p>يسرد <a href="#tab-D-1">الجدول ⁦D.1⁩</a> كلّ مهمّةٍ لها دفترٌ خاصّ على ⁦Kaggle⁩،‏ بترتيب دفاتر التسجيل الستة ⁦(D.6)⁩. والزمن الكلّي هو الزمن الذي أبلغت به التشغيلة نفسها،‏ أو،‏ مع علامة التقريب،‏ الزمن الموجود في تدقيق المشروع؛ والزمن الفارغ يعني أنّ التشغيلة لم تُقَس. و«⁦2×T4»⁩ تعني بطاقتَي ⁦Tesla T4⁩،‏ و«⁦CPU»⁩ معالجًا فقط.</p>
 <p></p>
 <table class="ptab">
-<thead><tr><th>Run</th><th>What it computed</th><th>Machine, wall time</th><th>Commit</th></tr></thead>
+<thead><tr><th>التشغيلة</th><th>ما حسبته</th><th>الآلة،‏ الزمن الكلّي</th><th>الإيداع ⁦(commit)⁩</th></tr></thead>
 <tbody>
-<tr><td>cf1</td><td>whole sheet 3840 × 2160, six nested zooms 1920 × 1080, the eye 3840 × 2160, watch 6.67 s and 26.67 s</td><td>2×T4, 8,663 s</td><td><code>df16bf76</code></td></tr>
-<tr><td>rs2</td><td>ratio study: 41 maps 1280 × 720 (25 natural-unit shapes, 16 SI knobs)</td><td>2×T4, 6,948 s</td><td><code>b82516d0</code></td></tr>
-<tr><td>rs3</td><td>ratio study: the 56 further maps of the 9 × 9 (mu, lam) grid</td><td>2×T4, 8,886 s</td><td><code>eb27b0b2</code></td></tr>
-<tr><td>A1</td><td>t* at 0.01, 0.1, 1: sheet 3840 × 2160, six zooms, the eye; watch 100 units</td><td>2×T4, 11,628 s</td><td><code>0da7bb01</code></td></tr>
-<tr><td>A2</td><td>t* and flip time; sheet 1920 × 1080, eye, six zooms</td><td>2×T4, 9,876 s</td><td><code>7f0d7014</code></td></tr>
-<tr><td>v3</td><td>checks, E0 against the CPU run, A1 zoom 4 at 3840 × 2160, 300 units</td><td>2×T4, 1,088 s</td><td><code>65cd5c88</code></td></tr>
-<tr><td>v4</td><td>THE EYE: centre (0, 0), 28.8 × 16.2 kg·m²/s, 3840 × 2160, 300 units</td><td>2×T4, 2,897 s</td><td><code>4c6c5560</code></td></tr>
-<tr><td>v5</td><td>three nested windows on the border of the eye (widths 1, 1/8, 1/64)</td><td>2×T4, 9,593 s</td><td><code>d31ed5bb</code></td></tr>
-<tr><td>t1</td><td>eye tail: unparted kicks of v4 with a parted kick within 8 pixels, to 3000 units</td><td>2×T4, 2,376 s</td><td><code>0aefb179</code></td></tr>
-<tr><td>t2</td><td>border windows 3 and 2, every second unparted kick, to 3000 units</td><td>2×T4, 5,176 s</td><td><code>e0c0fcec</code></td></tr>
-<tr><td>s1</td><td>THE LEAF: the section theta1 = 0 at E = 91.06 J, 3840 × 2160, 1000 units</td><td>2×T4, 2,223 s</td><td><code>fe597ef8</code></td></tr>
-<tr><td>f-eye1</td><td>the eye: first half of the starts never followed past 300 units, to 3000 units</td><td>2×T4, 9,526 s</td><td><code>c1138052</code></td></tr>
-<tr><td>f-eye2</td><td>the eye: second half of those starts</td><td>2×T4, 9,560 s</td><td><code>c1138052</code></td></tr>
-<tr><td>merge</td><td>merges v4, t1, f-eye1, f-eye2 into the full eye t*</td><td>CPU, not timed</td><td><code>ee7e74aa</code></td></tr>
-<tr><td>eyetime1</td><td>the straightened eye 1536 × 1536 to 600 J, watch 2000 s</td><td>2×T4, 19,320 s</td><td><code>e7844c6c</code></td></tr>
-<tr><td>r1</td><td>rings 0..200 J every 0.1 J and 200.5..600 J every 0.5 J, × 2048 angles</td><td>2×T4, 5,649 s</td><td><code>17db60ba</code></td></tr>
-<tr><td>z1</td><td>zoom 1: E 85..135 J × phi 38..58 deg, 1200 × 1920</td><td>2×T4, 2,320 s</td><td><code>4b31e0d2</code></td></tr>
-<tr><td>z2</td><td>zoom 2: E 101.67..111.67 J × phi 41.33..45.33 deg, 1920 × 3072</td><td>2×T4, 4,562 s</td><td><code>b9fe83a3</code></td></tr>
-<tr><td>z3</td><td>zoom 3: island edge E 25..36 J × phi 88.5..97.5 deg, every unparted start to 3000 units</td><td>2×T4, 4,555 s</td><td><code>c354d209</code></td></tr>
-<tr><td>z4</td><td>zoom 4, ten times finer than z3: E 32.155..33.254 J × phi 94.35..95.25 deg</td><td>2×T4, 5,762 s</td><td><code>d89b5098</code></td></tr>
-<tr><td>w1</td><td>right edge of the 60 degree trunk: E 100..150 J × phi 64.5..67.5 deg</td><td>2×T4, 1,473 s</td><td><code>48086452</code></td></tr>
-<tr><td>f-r200</td><td>rings 0..200 J: the starts r1 never followed past 300 units, to 3000 units</td><td>2×T4, 8,748 s</td><td><code>c1138052</code></td></tr>
-<tr><td>lam48</td><td>length ratio lam = 1/4..4, 48 frames, mu = 1</td><td>2×T4, 5,457 s</td><td><code>53d7dbc8</code></td></tr>
-<tr><td>mu48</td><td>mass ratio mu = 1/4..4, 48 frames, lam = 1</td><td>2×T4, 5,263 s</td><td><code>53d7dbc8</code></td></tr>
-<tr><td>one</td><td>mu = lam = 1 exactly, the frame the films start from</td><td>2×T4, 166 s</td><td><code>78d28011</code></td></tr>
-<tr><td>cdiag48</td><td>curve A: mu = lam = s, s = 1/4..4</td><td>2×T4, 3,484 s</td><td><code>355fd6a6</code></td></tr>
-<tr><td>canti48</td><td>curve B: mu = s, lam = 1/s</td><td>2×T4, 3,464 s</td><td><code>355fd6a6</code></td></tr>
-<tr><td>grid17</td><td>17 × 17 (mu, lam) grid, kick maps 480 × 270, end states saved</td><td>2×T4, ~5,440 s</td><td><code>816630b2</code></td></tr>
-<tr><td>kaggle1</td><td>continues the eye watch from R2 checkpoint k0005040000</td><td>CPU, ~39,600 s</td><td><code>1eb90fad</code></td></tr>
-<tr><td>fill</td><td>fills the 1024 eye lattice</td><td>1×T4, ~5 s (stopped)</td><td><code>1b6fe7ac</code></td></tr>
-<tr><td>topology</td><td>Poincare section at 40 J, Lyapunov, Jacobi-metric curvature</td><td>CPU, not timed</td><td><code>b76d7661</code></td></tr>
-<tr><td>control</td><td>transfer between islands at 40 J, step h = 0.05/60 s</td><td>CPU, not timed</td><td><code>18328e71</code></td></tr>
-<tr><td>islands-film-data</td><td>algebra checks, Brioschi curvature, fans, Floquet multipliers</td><td>CPU, not timed</td><td><code>17a97586</code></td></tr>
-<tr><td>film-combined-data</td><td>leaf mirror and islands analysis from the s1 sheet</td><td>CPU, not timed</td><td><code>5e3487c1</code></td></tr>
-<tr><td>film-data-refresh</td><td>film data of the full eye (watch, strobe, wall, combined)</td><td>CPU, not timed</td><td><code>8b73002b</code></td></tr>
+<tr><td>⁦cf1⁩</td><td>الورقة كاملةً ⁦3840 × 2160⁩،‏ وستّ تكبيراتٍ متداخلة ⁦1920 × 1080⁩،‏ والعين ⁦3840 × 2160⁩،‏ ومراقبة ⁦6.67 s⁩ و⁦26.67 s⁩</td><td>2×T4, 8,663 s</td><td><code>df16bf76</code></td></tr>
+<tr><td>⁦rs2⁩</td><td>دراسة النِّسَب: 41 خريطة ⁦1280 × 720 (25⁩ شكلًا بالوحدات الطبيعية،‏ و16 مقبضًا بوحدات ⁦SI⁩)</td><td>2×T4, 6,948 s</td><td><code>b82516d0</code></td></tr>
+<tr><td>⁦rs3⁩</td><td>دراسة النِّسَب: الخرائط الستّ والخمسون الباقية من الشبكة ⁦9 × 9 (mu, lam)⁩</td><td>2×T4, 8,886 s</td><td><code>eb27b0b2</code></td></tr>
+<tr><td>A1</td><td>⁦t*⁩ عند 0.01 و0.1 و1: الورقة ⁦3840 × 2160⁩،‏ وستّ تكبيرات،‏ والعين؛ ومراقبة 100 وحدة</td><td>2×T4, 11,628 s</td><td><code>0da7bb01</code></td></tr>
+<tr><td>A2</td><td>⁦t*⁩ وزمن الانقلاب؛ الورقة ⁦1920 × 1080⁩،‏ والعين،‏ وستّ تكبيرات</td><td>2×T4, 9,876 s</td><td><code>7f0d7014</code></td></tr>
+<tr><td>v3</td><td>فحوص،‏ و⁦E0⁩ مقابل تشغيلة المعالج،‏ وتكبير ⁦A1⁩ الرابع عند ⁦3840 × 2160⁩،‏ و300 وحدة</td><td>2×T4, 1,088 s</td><td><code>65cd5c88</code></td></tr>
+<tr><td>v4</td><td>العين: المركز (0, 0)،‏ ⁦28.8 × 16.2 kg·m²/s⁩،‏ ⁦3840 × 2160⁩،‏ و300 وحدة</td><td>2×T4, 2,897 s</td><td><code>4c6c5560</code></td></tr>
+<tr><td>v5</td><td>ثلاث نوافذ متداخلة على حافّة العين (العروض 1 و1/8 و1/64)</td><td>2×T4, 9,593 s</td><td><code>d31ed5bb</code></td></tr>
+<tr><td>t1</td><td>ذيل العين: ضربات ⁦v4⁩ التي لم تفترق وفي جوارها ضربةٌ افترقت ضمن 8 بكسلات،‏ حتى 3000 وحدة</td><td>2×T4, 2,376 s</td><td><code>0aefb179</code></td></tr>
+<tr><td>t2</td><td>نافذتا الحافّة 3 و2،‏ كلّ ضربةٍ ثانية لم تفترق،‏ حتى 3000 وحدة</td><td>2×T4, 5,176 s</td><td><code>e0c0fcec</code></td></tr>
+<tr><td>s1</td><td>الورقة النباتية: المقطع ⁦theta1 = 0⁩ عند ⁦E = 91.06 J⁩،‏ ⁦3840 × 2160⁩،‏ و1000 وحدة</td><td>2×T4, 2,223 s</td><td><code>fe597ef8</code></td></tr>
+<tr><td>⁦f-eye1⁩</td><td>العين: النصف الأوّل من البدايات التي لم تُتبَّع قطّ بعد 300 وحدة،‏ حتى 3000 وحدة</td><td>2×T4, 9,526 s</td><td><code>c1138052</code></td></tr>
+<tr><td>⁦f-eye2⁩</td><td>العين: النصف الثاني من تلك البدايات</td><td>2×T4, 9,560 s</td><td><code>c1138052</code></td></tr>
+<tr><td>⁦merge⁩</td><td>تدمج ⁦v4⁩ و⁦t1⁩ و⁦f-eye1⁩ و⁦f-eye2⁩ في ⁦t*⁩ العين الكامل</td><td>⁦CPU⁩،‏ لم تُقَس</td><td><code>ee7e74aa</code></td></tr>
+<tr><td>⁦eyetime1⁩</td><td>العين المفرودة ⁦1536 × 1536⁩ حتى ⁦600 J⁩،‏ ومراقبة ⁦2000 s⁩</td><td>2×T4, 19,320 s</td><td><code>e7844c6c</code></td></tr>
+<tr><td>r1</td><td>حلقات ⁦0..200 J⁩ كلّ ⁦0.1 J⁩ و⁦200.5..600 J⁩ كلّ ⁦0.5 J⁩،‏ × 2048 زاوية</td><td>2×T4, 5,649 s</td><td><code>17db60ba</code></td></tr>
+<tr><td>z1</td><td>التكبير ⁦1: E 85..135 J × phi 38..58⁩ درجة،‏ ⁦1200 × 1920⁩</td><td>2×T4, 2,320 s</td><td><code>4b31e0d2</code></td></tr>
+<tr><td>z2</td><td>التكبير ⁦2: E 101.67..111.67 J × phi 41.33..45.33⁩ درجة،‏ ⁦1920 × 3072⁩</td><td>2×T4, 4,562 s</td><td><code>b9fe83a3</code></td></tr>
+<tr><td>z3</td><td>التكبير 3: حافّة الجزيرة ⁦E 25..36 J × phi 88.5..97.5⁩ درجة،‏ كلّ بدايةٍ لم تفترق حتى 3000 وحدة</td><td>2×T4, 4,555 s</td><td><code>c354d209</code></td></tr>
+<tr><td>z4</td><td>التكبير 4،‏ أدقّ من ⁦z3⁩ عشر مرّات: ⁦E 32.155..33.254 J × phi 94.35..95.25⁩ درجة</td><td>2×T4, 5,762 s</td><td><code>d89b5098</code></td></tr>
+<tr><td>w1</td><td>الحافّة اليمنى لجذع الستّين درجة: ⁦E 100..150 J × phi 64.5..67.5⁩ درجة</td><td>2×T4, 1,473 s</td><td><code>48086452</code></td></tr>
+<tr><td>f-r200</td><td>حلقات ⁦0..200 J⁩: البدايات التي لم تتبعها ⁦r1⁩ بعد 300 وحدة،‏ حتى 3000 وحدة</td><td>2×T4, 8,748 s</td><td><code>c1138052</code></td></tr>
+<tr><td>⁦lam48⁩</td><td>نسبة الأطوال ⁦lam = 1/4..4⁩،‏ 48 إطارًا،‏ و⁦mu = 1⁩</td><td>2×T4, 5,457 s</td><td><code>53d7dbc8</code></td></tr>
+<tr><td>⁦mu48⁩</td><td>نسبة الكتل ⁦mu = 1/4..4⁩،‏ 48 إطارًا،‏ و⁦lam = 1⁩</td><td>2×T4, 5,263 s</td><td><code>53d7dbc8</code></td></tr>
+<tr><td>⁦one⁩</td><td>⁦mu = lam = 1⁩ تمامًا،‏ وهو الإطار الذي تبدأ منه الأفلام</td><td>2×T4, 166 s</td><td><code>78d28011</code></td></tr>
+<tr><td>⁦cdiag48⁩</td><td>المنحنى ⁦A: mu = lam = s⁩،‏ و⁦s = 1/4..4⁩</td><td>2×T4, 3,484 s</td><td><code>355fd6a6</code></td></tr>
+<tr><td>⁦canti48⁩</td><td>المنحنى ⁦B: mu = s⁩،‏ و⁦lam = 1/s⁩</td><td>2×T4, 3,464 s</td><td><code>355fd6a6</code></td></tr>
+<tr><td>⁦grid17⁩</td><td>شبكة ⁦17 × 17⁩ من ⁦(mu, lam)⁩،‏ وخرائط ضربات ⁦480 × 270⁩،‏ مع حفظ الحالات النهائية</td><td>2×T4, ~5,440 s</td><td><code>816630b2</code></td></tr>
+<tr><td>⁦kaggle1⁩</td><td>تواصل مراقبة العين من نقطة الحفظ ⁦k0005040000⁩ في ⁦R2⁩</td><td>⁦CPU⁩،‏ ⁦~39,600 s⁩</td><td><code>1eb90fad</code></td></tr>
+<tr><td>⁦fill⁩</td><td>تملأ شبكة العين ذات 1024</td><td>⁦1×T4⁩،‏ ⁦~5 s (⁩أُوقفت)</td><td><code>1b6fe7ac</code></td></tr>
+<tr><td>⁦topology⁩</td><td>مقطع بوانكاريه عند ⁦40 J⁩،‏ وليابونوف،‏ وانحناء متريّة جاكوبي</td><td>⁦CPU⁩،‏ لم تُقَس</td><td><code>b76d7661</code></td></tr>
+<tr><td>⁦control⁩</td><td>الانتقال بين الجزر عند ⁦40 J⁩،‏ بخطوة ⁦h = 0.05/60 s⁩</td><td>⁦CPU⁩،‏ لم تُقَس</td><td><code>18328e71</code></td></tr>
+<tr><td>⁦islands-film-data⁩</td><td>فحوص جبرية،‏ وانحناء بريوسكي،‏ والمراوح،‏ ومضاعِفات فلوكيه</td><td>⁦CPU⁩،‏ لم تُقَس</td><td><code>17a97586</code></td></tr>
+<tr><td>⁦film-combined-data⁩</td><td>انعكاس الورقة وتحليل الجزر من ورقة ⁦s1⁩</td><td>⁦CPU⁩،‏ لم تُقَس</td><td><code>5e3487c1</code></td></tr>
+<tr><td>⁦film-data-refresh⁩</td><td>بيانات أفلام العين الكاملة (المراقبة،‏ والوميض،‏ والجدار،‏ والمدمَج)</td><td>⁦CPU⁩،‏ لم تُقَس</td><td><code>8b73002b</code></td></tr>
 </tbody>
 </table>
 <p></p>
-<p><a href="#tab-D-1">Table D.1</a> (anchor D:jobs). The 35 jobs behind the figures. "Commit" is the git commit that holds the run's exact code
-(<a href="#ch-d">Appendix D</a>, D.7). The stored results of each job are under the R2 prefix named in Data note D.3.</p>
-<p><b>The totals.</b> The wall times in the table add to 164 103 s on the graphics cards (45.6 hours) and 39 600 s on a processor
-(the long eye watch, about 11 hours). The project's own audit of the Kaggle quota gives about 47 hours of GPU time in all;
-the difference is runs that left no output or were cancelled, which have no row here (Inference: the two numbers come from
-different sources and have not been reconciled run by run).</p>
-<h4 id="s-D-4"><span class="psub__n">D.4</span>What the eye run shows ★</h4>
-<p>The eye (run v4) is the run the chapters lean on most, so it is given in full.</p>
+<p><a href="#tab-D-1">الجدول ⁦D.1⁩</a> (المرساة ⁦D:jobs⁩). المهامّ الخمس والثلاثون الكامنة وراء الأشكال. «الإيداع» ⁦(commit)⁩ هو إيداع ⁦git⁩ الذي يحوي الشيفرة الدقيقة للتشغيلة (<a href="#ch-d">الملحق ⁦D⁩</a>،‏ ⁦D.7⁩). والنتائج المخزَّنة لكلّ مهمّةٍ تحت بادئة ⁦R2⁩ المذكورة في ملاحظة البيانات ⁦D.3⁩.</p>
+<p><b>المجاميع.</b> تبلغ الأزمنة الكلّية في الجدول ⁦164 103 s⁩ على بطاقات الرسوميات (45.6 ساعة) و⁦39 600 s⁩ على معالج (مراقبة العين الطويلة،‏ نحو 11 ساعة). ويعطي تدقيقُ المشروع نفسه لحصّة ⁦Kaggle⁩ نحو 47 ساعة من زمن ⁦GPU⁩ في المجموع؛ والفرق هو تشغيلاتٌ لم تترك ناتجًا أو أُلغيت،‏ فلا صفّ لها هنا (استنتاج: العددان من مصدرين مختلفين ولم يُوفَّق بينهما تشغيلةً تشغيلة).</p>
+<h4 id="s-D-4"><span class="psub__n">⁦D.4⁩</span>ما تُظهره تشغيلةُ العين ★</h4>
+<p>العين (التشغيلة ⁦v4⁩) هي التشغيلة التي تعتمد عليها الفصول أكثر من غيرها،‏ ولذلك تُعرض كاملةً.</p>
 <ul>
-<li>3 840 × 2 160 kicks, a window 28.8 × 16.2 kg·m²/s centred on \((p_1, p_2) = (0, 0)\), each watched for 114 998 steps (300 units).</li>
-<li>Run time 2 820.1 s of computing, 2 896.7 s from start to end (3 December, 07:01:06 to 07:49:23 Berlin time). Worst case, every kick running to the end, 3 638.9 s.</li>
-<li>\(1.3087\times10^{12}\) pendulum steps at \(4.64\times10^{8}\) per second.</li>
-<li>Share not parted by 300 units: 0.5890. Median parting time 5.758 s.</li>
-<li><b>Check on 1 024 kicks, GPU against processor:</b> identical sets of parted kicks for all three thresholds, largest difference in the step of parting 0, largest relative difference of the largest gap \(8.2\times10^{-4}\). The graphics card took 6.06 s, the processor 28.6 s.</li>
+<li>⁦3 840 × 2 160⁩ ضربةً،‏ في نافذةٍ مقدارها ⁦28.8 × 16.2 kg·m²/s⁩ مركزها \((p_1, p_2) = (0, 0)\)،‏ وتُراقَب كلٌّ منها 114 998 خطوة (300 وحدة).</li>
+<li>زمن التشغيل ⁦2 820.1 s⁩ من الحساب،‏ و⁦2 896.7 s⁩ من البداية إلى النهاية (3 كانون الأوّل/ديسمبر،‏ من 07:01:06 إلى 07:49:23 بتوقيت برلين). وفي أسوأ الحالات،‏ حين تعمل كلّ ضربةٍ حتى النهاية،‏ ⁦3 638.9 s⁩.</li>
+<li>\(1.3087\times10^{12}\) خطوة نوّاس بمعدّل \(4.64\times10^{8}\) في الثانية.</li>
+<li>نسبة ما لم يفترق حتى 300 وحدة: 0.5890. ووسيط زمن الافتراق ⁦5.758 s⁩.</li>
+<li><b>فحص على 1 024 ضربة،‏ ⁦GPU⁩ مقابل المعالج:</b> مجموعاتٌ متطابقة من الضربات المفترقة للعتبات الثلاث كلّها،‏ وأكبر فرقٍ في خطوة الافتراق 0،‏ وأكبر فرقٍ نسبيّ في أكبر فجوة \(8.2\times10^{-4}\). واستغرقت بطاقة الرسوميات ⁦6.06 s⁩،‏ والمعالج ⁦28.6 s⁩.</li>
 </ul>
-<p>(Fact: <code>timing.json</code>, <code>progress.log</code> and <code>F_E5_eye4k.json</code> of run v4, Data note D.4.) The \(8.2\times10^{-4}\) is the
-floating-point difference between a card and a processor, which round the same sums in different orders; it is far smaller than the
-\(10^{-4}\) rad that separates the twins, and it does not move any kick across a threshold in the 1 024.</p>
-<h4 id="s-D-5"><span class="psub__n">D.5</span>Software and libraries</h4>
-<p>What the logs record (Fact): Python 3.13.16, numba 0.61.2, numpy 2.1.3, two Tesla T4 cards, in the Kaggle image
-<code>gcr.io/kaggle-private-byod/python@sha256:fc720c15…</code> (reported by Kaggle for the latest versions of the notebooks).</p>
-<p>What the code calls (Fact: read from the 14 pinned scripts with the <code>ast</code> module, nothing run): 178 distinct library functions
-from 26 libraries. The core of the computation uses only a few:</p>
+<p>(حقيقة: <code>timing.json</code> و<code>progress.log</code> و<code>F_E5_eye4k.json</code> للتشغيلة ⁦v4⁩،‏ ملاحظة البيانات ⁦D.4⁩.) والمقدار \(8.2\times10^{-4}\) هو فرق الفاصلة العائمة بين بطاقةٍ ومعالج،‏ إذ يقرّبان المجاميع نفسها بترتيبٍ مختلف؛ وهو أصغر بكثير من \(10^{-4}\) ⁦rad⁩ التي تفصل التوأمين،‏ ولا ينقل أيّ ضربةٍ من الـ1 024 عبر عتبة.</p>
+<h4 id="s-D-5"><span class="psub__n">⁦D.5⁩</span>البرمجيات والمكتبات</h4>
+<p>ما تسجّله السجلّات (حقيقة): ⁦Python 3.13.16⁩،‏ و⁦numba 0.61.2⁩،‏ و⁦numpy 2.1.3⁩،‏ وبطاقتا ⁦Tesla T4⁩،‏ في صورة ⁦Kaggle⁩ <code>gcr.io/kaggle-private-byod/python@sha256:fc720c15…</code> (كما أبلغت بها ⁦Kaggle⁩ لأحدث نسخ الدفاتر).</p>
+<p>ما تستدعيه الشيفرة (حقيقة: قُرئ من النصوص الـ14 المثبَّتة بوحدة <code>ast</code> دون تشغيل شيء): 178 دالّةً مكتبيةً مختلفة من 26 مكتبة. ولا يستعمل لبّ الحساب منها إلا القليل:</p>
 <table class="ptab">
-<thead><tr><th>Library</th><th>What it does in the runs</th><th>Functions</th></tr></thead>
+<thead><tr><th>المكتبة</th><th>وظيفتها في التشغيلات</th><th>الدوالّ</th></tr></thead>
 <tbody>
-<tr><td>numba</td><td>compiles the kernel for the card and the processor</td><td><code>cuda.jit</code>, <code>cuda.grid</code>, <code>cuda.to_device</code>, <code>cuda.synchronize</code>, <code>cuda.select_device</code>, <code>njit</code>, <code>prange</code></td></tr>
-<tr><td>numpy</td><td>the arrays, storage and checks</td><td><code>save</code>, <code>load</code>, <code>unpackbits</code>, <code>frombuffer</code>, <code>argsort</code>, <code>searchsorted</code></td></tr>
-<tr><td>zlib, base64, hashlib</td><td>packing and fingerprints of the stored files</td><td><code>zlib.decompress</code>, <code>base64.b64decode</code>, <code>hashlib.sha256</code></td></tr>
-<tr><td>threading</td><td>one thread per card</td><td><code>Thread</code>, <code>Lock</code></td></tr>
-<tr><td>scipy</td><td>the offline checks, not the maps</td><td><code>integrate.solve_ivp</code>, <code>interpolate.CubicSpline</code>, <code>ndimage.label</code></td></tr>
-<tr><td>scikit-image, PIL</td><td>contours and pictures in the analysis runs</td><td><code>measure.find_contours</code>, <code>Image.fromarray</code></td></tr>
+<tr><td>⁦numba⁩</td><td>تترجم النواة ⁦(kernel)⁩ إلى بطاقة الرسوميات والمعالج</td><td><code>cuda.jit</code>, <code>cuda.grid</code>, <code>cuda.to_device</code>, <code>cuda.synchronize</code>, <code>cuda.select_device</code>, <code>njit</code>, <code>prange</code></td></tr>
+<tr><td>⁦numpy⁩</td><td>المصفوفات والتخزين والفحوص</td><td><code>save</code>, <code>load</code>, <code>unpackbits</code>, <code>frombuffer</code>, <code>argsort</code>, <code>searchsorted</code></td></tr>
+<tr><td>⁦zlib, base64, hashlib⁩</td><td>ضغط الملفّات المخزَّنة وبصماتها</td><td><code>zlib.decompress</code>, <code>base64.b64decode</code>, <code>hashlib.sha256</code></td></tr>
+<tr><td>⁦threading⁩</td><td>خيطٌ واحد لكلّ بطاقة</td><td><code>Thread</code>, <code>Lock</code></td></tr>
+<tr><td>⁦scipy⁩</td><td>الفحوص المنفصلة،‏ لا الخرائط</td><td><code>integrate.solve_ivp</code>, <code>interpolate.CubicSpline</code>, <code>ndimage.label</code></td></tr>
+<tr><td>⁦scikit-image, PIL⁩</td><td>الكنتورات والصور في تشغيلات التحليل</td><td><code>measure.find_contours</code>, <code>Image.fromarray</code></td></tr>
 </tbody>
 </table>
-<p>The versions of scipy, sympy, matplotlib, scikit-image and Pillow are not recorded in any log (D.8). The complete list, library by library, is
-<a href="#ch-a">Appendix A</a> of the computation PDF.</p>
-<h4 id="s-D-6"><span class="psub__n">D.6</span>The six record notebooks</h4>
-<p>The 33 notebooks that grew during the work are reorganised into six, one per family. They are <i>record</i> notebooks: each holds
-the code of its runs, a table of the runs (the same rows as <a href="#tab-D-1">Table D.1</a>) and a setting <code>JOB</code>. With <code>JOB = None</code>, which is how they were saved, a
-notebook prints its table and computes nothing. To repeat a run, set <code>JOB</code> to its name, check that the card is a T4 pair, and run it; the notebook fetches the
-pinned script from the repository and runs it with the settings of the table.</p>
+<p>إصدارات ⁦scipy⁩ و⁦sympy⁩ و⁦matplotlib⁩ و⁦scikit-image⁩ و⁦Pillow⁩ غير مسجَّلة في أيّ سجلّ ⁦(D.8)⁩. والقائمة الكاملة،‏ مكتبةً مكتبة،‏ في <a href="#ch-a">الملحق ⁦A⁩</a> من ملفّ ⁦PDF⁩ الحسابات.</p>
+<h4 id="s-D-6"><span class="psub__n">⁦D.6⁩</span>دفاتر التسجيل الستة</h4>
+<p>أُعيد تنظيم الدفاتر الثلاثة والثلاثين التي نشأت أثناء العمل في ستّة،‏ واحدٌ لكلّ عائلة. وهي دفاتر <i>تسجيل</i>: يضمّ كلٌّ منها شيفرة تشغيلاته،‏ وجدولًا بها (الصفوف نفسها في <a href="#tab-D-1">الجدول ⁦D.1⁩</a>)،‏ وإعدادًا اسمه <code>JOB</code>. وعند <code>JOB = None</code>،‏ وهو ما حُفظت عليه،‏ يطبع الدفتر جدوله ولا يحسب شيئًا. ولإعادة تشغيلةٍ يُضبط <code>JOB</code> على اسمها،‏ ويُتحقَّق من أنّ البطاقة زوج ⁦T4⁩،‏ ثم تُشغَّل؛ فيجلب الدفتر النصّ المثبَّت من المستودع ويشغّله بإعدادات الجدول.</p>
 <table class="ptab">
-<thead><tr><th>Notebook (Kaggle title)</th><th>Runs</th></tr></thead>
+<thead><tr><th>الدفتر (عنوانه في ⁦Kaggle⁩)</th><th>التشغيلات</th></tr></thead>
 <tbody>
-<tr><td>Fig 13 · chaos map (mean twin gap)</td><td>cf1, rs2, rs3</td></tr>
-<tr><td>Fig 13 · parting time of the twins</td><td>A1, A2, v3, v4, v5, t1, t2, s1, f-eye1, f-eye2, merge, eyetime1</td></tr>
-<tr><td>Fig 13 · energy stack (the trees)</td><td>r1, z1, z2, z3, z4, w1, f-r200</td></tr>
-<tr><td>Fig 13 · other pendulum shapes (mu, lam)</td><td>lam48, mu48, one, cdiag48, canti48, grid17</td></tr>
-<tr><td>Fig 13 · the eye watched to 3900 s</td><td>kaggle1, fill</td></tr>
-<tr><td>Fig 13 · islands at 40 J</td><td>topology, control, islands-film-data, film-combined-data, film-data-refresh</td></tr>
+<tr><td>الشكل 13 · خريطة الفوضى (متوسّط فجوة التوأمين)</td><td>⁦cf1, rs2, rs3⁩</td></tr>
+<tr><td>الشكل 13 · زمن افتراق التوأمين</td><td>⁦A1, A2, v3, v4, v5, t1, t2, s1, f-eye1, f-eye2, merge, eyetime1⁩</td></tr>
+<tr><td>الشكل 13 · رصّ الطاقة (الأشجار)</td><td>r1, z1, z2, z3, z4, w1, f-r200</td></tr>
+<tr><td>الشكل 13 · أشكال أخرى للنوّاس ⁦(mu, lam)⁩</td><td>⁦lam48, mu48, one, cdiag48, canti48, grid17⁩</td></tr>
+<tr><td>الشكل 13 · العين مراقَبةً حتى ⁦3900 s⁩</td><td>⁦kaggle1, fill⁩</td></tr>
+<tr><td>الشكل 13 · الجزر عند ⁦40 J⁩</td><td>⁦topology, control, islands-film-data, film-combined-data, film-data-refresh⁩</td></tr>
 </tbody>
 </table>
-<p>The notebooks are private to the owner's Kaggle account. Saving them with Kaggle's "quick save" still ran each once for about
-a minute on a processor; with <code>JOB = None</code> that run printed the table and nothing else (Fact: session status of 14 December 2026).</p>
-<h4 id="s-D-7"><span class="psub__n">D.7</span>Exact code, exact result</h4>
-<p><b>Code.</b> Every run is pinned to the git commit that holds its script (<code>notes/fig13/kaggle/pins.md</code>). Three kinds of pin: <i>stamped</i>
-(the run wrote its own commit into its <code>params.json</code>), <i>text match</i> (the settings it stored occur word for word only from one
-commit on) and <i>line diff</i> (the script on Kaggle was compared line by line with the repository). A pinned copy of each script,
-with its SHA-256, is in <code>tools/kaggle/pinned-code/</code>. Because the repository's main branch was squash-merged, the commits
-themselves are not on main; the pinned copies are.</p>
-<p><b>Results.</b> Each run's output is in Cloudflare R2 under the prefix of <a href="#tab-D-1">Table D.1</a>, once, with sizes and SHA-256 fingerprints in an
-index file under <code>notes/fig13/runs/r2/</code>. Nothing is stored in git. The Kaggle interface keeps only the latest version of each
-notebook's output, which is why the R2 copies are the record.</p>
-<h4 id="s-D-8"><span class="psub__n">D.8</span>What was not recorded</h4>
+<p>الدفاتر خاصّةٌ بحساب المالك على ⁦Kaggle⁩. وعند حفظها بـ«الحفظ السريع» في ⁦Kaggle⁩ جرى كلٌّ منها مرّةً واحدة نحو دقيقةٍ على معالج؛ ومع <code>JOB = None</code> طبعت تلك التشغيلةُ الجدولَ ولا شيء غيره (حقيقة: حالة الجلسة في 14 كانون الأوّل/ديسمبر 2026).</p>
+<h4 id="s-D-7"><span class="psub__n">⁦D.7⁩</span>الشيفرة الدقيقة،‏ والنتيجة الدقيقة</h4>
+<p><b>الشيفرة.</b> تُثبَّت كلّ تشغيلةٍ على إيداع ⁦git⁩ الذي يحوي نصّها (<code>notes/fig13/kaggle/pins.md</code>). وللتثبيت ثلاثة أنواع: <i>مختوم</i> (كتبت التشغيلة إيداعها بنفسها في <code>params.json</code>)،‏ و<i>مطابقة نصّية</i> (الإعدادات التي خزّنتها ترد حرفيًّا من إيداعٍ معيّن فصاعدًا فقط)،‏ و<i>فرق الأسطر</i> (قورن النصّ على ⁦Kaggle⁩ بالمستودع سطرًا سطرًا). ونسخةٌ مثبَّتة من كلّ نصٍّ،‏ مع ⁦SHA-256⁩ الخاصّ بها،‏ في <code>tools/kaggle/pinned-code/</code>. ولأنّ الفرع الرئيسي للمستودع دُمج بالسحق ⁦(squash)⁩،‏ فالإيداعات نفسها ليست على ⁦main⁩؛ أمّا النسخ المثبَّتة فهي فيه.</p>
+<p><b>النتائج.</b> ناتج كلّ تشغيلةٍ في ⁦Cloudflare R2⁩ تحت بادئة <a href="#tab-D-1">الجدول ⁦D.1⁩</a>،‏ مرّةً واحدة،‏ مع الأحجام وبصمات ⁦SHA-256⁩ في ملفّ فهرسٍ تحت <code>notes/fig13/runs/r2/</code>. ولا يُخزَّن شيءٌ في ⁦git⁩. وتحتفظ واجهة ⁦Kaggle⁩ بأحدث نسخةٍ فقط من ناتج كلّ دفتر،‏ ولهذا فنسخ ⁦R2⁩ هي السجلّ.</p>
+<h4 id="s-D-8"><span class="psub__n">⁦D.8⁩</span>ما لم يُسجَّل</h4>
 <ul>
-<li><b>Versions</b> of scipy, sympy, matplotlib, scikit-image and Pillow: no log prints them. The versions of numba, numpy and Python are known only for runs whose
-<code>progress.log</code> names them.</li>
-<li><b>Older notebook versions:</b> Kaggle serves only the latest version's source, log and output, so for earlier versions the
-pin is the commit that matches the stored settings (Inference), not a stamp.</li>
-<li><b>A2:</b> its pin is the only commit of its script before its start (02:21 Berlin, 3 December), not a stamp.</li>
-<li><b>v3:</b> two commits fit (65cd5c88 and b30b6ed1); they differ by an assert and one error message.</li>
-<li><b>grid17:</b> the commit that adds the grid job was made 54 minutes after the run started, so the pin is an inference.</li>
-<li><b>Runs without output:</b> one v5 run, z4 v9 (the same job as the z4 of <a href="#tab-D-1">Table D.1</a>), rs1, fill1 and fill2 left no stored output. They are not in the table.</li>
+<li><b>إصدارات</b> ⁦scipy⁩ و⁦sympy⁩ و⁦matplotlib⁩ و⁦scikit-image⁩ و⁦Pillow⁩: لا يطبعها أيّ سجلّ. وإصدارات ⁦numba⁩ و⁦numpy⁩ و⁦Python⁩ معروفةٌ فقط للتشغيلات التي يذكرها <code>progress.log</code> الخاصّ بها.</li>
+<li><b>نسخ الدفاتر الأقدم:</b> لا تقدّم ⁦Kaggle⁩ إلا مصدر أحدث نسخةٍ وسجلّها وناتجها،‏ فالتثبيت للنسخ الأقدم هو الإيداع الذي يطابق الإعدادات المخزَّنة (استنتاج)،‏ لا ختمٌ.</li>
+<li><b>⁦A2⁩:</b> تثبيتها هو الإيداع الوحيد لنصّها قبل بدايتها (02:21 بتوقيت برلين،‏ 3 كانون الأوّل/ديسمبر)،‏ لا ختمٌ.</li>
+<li><b>⁦v3⁩:</b> يصلح إيداعان (⁦65cd5c88⁩ و⁦b30b6ed1⁩)؛ ويختلفان في تأكيدٍ ⁦(assert)⁩ واحد ورسالة خطأ واحدة.</li>
+<li><b>⁦grid17⁩:</b> الإيداع الذي يضيف مهمّة الشبكة أُجري بعد بدء التشغيلة بـ54 دقيقة،‏ فالتثبيت استنتاج.</li>
+<li><b>تشغيلات بلا ناتج:</b> تشغيلةٌ واحدة من ⁦v5⁩،‏ و⁦z4 v9 (⁩المهمّة نفسها كـ⁦z4⁩ في <a href="#tab-D-1">الجدول ⁦D.1⁩</a>)،‏ و⁦rs1⁩ و⁦fill1⁩ و⁦fill2⁩،‏ لم تترك ناتجًا مخزَّنًا. وليست في الجدول.</li>
 </ul>
-<h4 id="ch-d-key-result">Key result</h4>
-<p>Fig. 13 rests on 35 recorded jobs, 28 of them on two Tesla T4 cards (45.6 hours of recorded wall time; one of the 28 was stopped after 5 s), each pinned to the git commit of its code, each with its stored result in R2, and
-six Kaggle notebooks that print the table of them and compute nothing until a reader sets <code>JOB</code>. The eye (run v4) is \(1.31\times10^{12}\) pendulum steps in 47 minutes, and
-a check on 1 024 kicks shows the card and the processor agree on every parting.</p>
-<h4 id="ch-d-data-and-checks">Data and checks</h4>
-<p><b>D.1</b> Quota and cards: <code>notes/fig13/gpu-audit.md</code>; Kaggle's weekly allowance was 30 hours at the time of the runs.</p>
-<p><b>D.2</b> Kernel and settings: <code>tools/kaggle/pinned-code/</code> (the 14 distinct scripts), <code>tools/fig13/kaggle_fractal_deep.py</code>
-(parting time), <code>tools/fig13/kaggle_sweep.py</code> (shape sweeps), <code>tools/fig13/kaggle_ratio_study.py</code> (ratio study); constants <code>chunk_steps = 2000</code>,
-<code>compact_below = 0.8</code>, step \(0.05/120\) s.</p>
-<p><b>D.3</b> Rows of <a href="#tab-D-1">Table D.1</a> are read from the <code>JOBS</code> table of each record notebook in <code>tools/kaggle/figures/fig-13/</code>
-(script <code>tools/fig13/kaggle_pdf/jobs.py</code>); R2 prefixes: <code>data/fig13/fractal-time/runs/kaggle/&lt;run&gt;/</code> for the parting-time,
-energy-stack and shape runs, <code>data/fig13/ratios/2026-12-03/</code> for rs2 and rs3, <code>data/fig13/fractal-time/eye-live/v1/</code> for the long eye watch;
-indexes <code>notes/fig13/runs/r2/*.json</code>.</p>
-<p><b>D.4</b> v4: <code>timing.json</code>, <code>progress.log</code>, <code>F_E5_eye4k.json</code> under <code>data/fig13/fractal-time/runs/kaggle/v4/</code>.</p>
-<p><b>D.5</b> Library survey: <code>notes/fig13/kaggle/survey.json</code> (script <code>tools/fig13/kaggle_pdf/survey.py</code>, which reads the scripts and runs none).</p>
+<h4 id="ch-d-key-result">النتيجة الأساسية</h4>
+<p>يقوم الشكل 13 على 35 مهمّةً مسجَّلة،‏ منها 28 على بطاقتَي ⁦Tesla T4 (45.6⁩ ساعة من الزمن الكلّي المسجَّل؛ وإحداها (من الـ28) أُوقفت بعد ⁦5 s⁩)،‏ وكلٌّ منها مثبَّتٌ على إيداع ⁦git⁩ لشيفرتها،‏ ولكلٍّ نتيجتها المخزَّنة في ⁦R2⁩،‏ وعلى ستّة دفاتر ⁦Kaggle⁩ تطبع جدولها ولا تحسب شيئًا حتى يضبط القارئ <code>JOB</code>. والعين (التشغيلة ⁦v4⁩) هي \(1.31\times10^{12}\) خطوة نوّاس في 47 دقيقة،‏ ويُظهر فحصٌ على 1 024 ضربة أنّ البطاقة والمعالج يتّفقان في كلّ افتراق.</p>
+<h4 id="ch-d-data-and-checks">البيانات والفحوص</h4>
+<p><b>⁦D.1⁩</b> الحصّة والبطاقات: <code>notes/fig13/gpu-audit.md</code>؛ وكان المخصَّص الأسبوعي في ⁦Kaggle 30⁩ ساعة وقت التشغيلات.</p>
+<p><b>⁦D.2⁩</b> النواة والإعدادات: <code>tools/kaggle/pinned-code/</code> (النصوص الـ14 المختلفة)،‏ و<code>tools/fig13/kaggle_fractal_deep.py</code> (زمن الافتراق)،‏ و<code>tools/fig13/kaggle_sweep.py</code> (مسوح الأشكال)،‏ و<code>tools/fig13/kaggle_ratio_study.py</code> (دراسة النِّسَب)؛ والثوابت <code>chunk_steps = 2000</code> و<code>compact_below = 0.8</code> والخطوة \(0.05/120\) ⁦s⁩.</p>
+<p><b>⁦D.3⁩</b> صفوف <a href="#tab-D-1">الجدول ⁦D.1⁩</a> مقروءةٌ من جدول <code>JOBS</code> في كلّ دفتر تسجيل ضمن <code>tools/kaggle/figures/fig-13/</code> (النصّ <code>tools/fig13/kaggle_pdf/jobs.py</code>)؛ وبادئات ⁦R2⁩: <code>data/fig13/fractal-time/runs/kaggle/&lt;run&gt;/</code> لتشغيلات زمن الافتراق ورصّ الطاقة والأشكال،‏ و<code>data/fig13/ratios/2026-12-03/</code> لـ⁦rs2⁩ و⁦rs3⁩،‏ و<code>data/fig13/fractal-time/eye-live/v1/</code> لمراقبة العين الطويلة؛ والفهارس <code>notes/fig13/runs/r2/*.json</code>.</p>
+<p><b>⁦D.4⁩</b> ⁦v4⁩: <code>timing.json</code> و<code>progress.log</code> و<code>F_E5_eye4k.json</code> تحت <code>data/fig13/fractal-time/runs/kaggle/v4/</code>.</p>
+<p><b>⁦D.5⁩</b> مسح المكتبات: <code>notes/fig13/kaggle/survey.json</code> (النصّ <code>tools/fig13/kaggle_pdf/survey.py</code> الذي يقرأ النصوص ولا يشغّل أيًّا منها).</p>
 <p><b>D.6–D.8</b> <code>notes/fig13/kaggle/{pins.md, inventory.md, inventory.csv, state.md}</code>, <code>docs/kaggle-pipeline.md</code>.</p>
-<h4 id="ch-d-sources-used">Sources used</h4>
+<h4 id="ch-d-sources-used">المصادر المستعملة</h4>
 <ul class="prefs">
-<li>Kaggle, "Notebooks" and "Efficient GPU usage tips" documentation (weekly GPU quota, session limits): cited from the project's pipeline notes, not re-opened for this appendix.</li>
-<li>NVIDIA, Tesla T4 data sheet: 2 560 CUDA cores per card; cited from the same notes, not re-opened.</li>
-<li>Project code and notes, as in the Data notes above.</li>
+<li>⁦Kaggle⁩،‏ توثيق «⁦Notebooks»⁩ و«⁦Efficient GPU usage tips» (⁩حصّة ⁦GPU⁩ الأسبوعية وحدود الجلسات): مقتبسٌ من ملاحظات خطّ الإنتاج في المشروع،‏ ولم يُعَد فتحه لهذا الملحق.</li>
+<li>⁦NVIDIA⁩،‏ صحيفة بيانات ⁦Tesla T4: 2 560⁩ نواة ⁦CUDA⁩ في كلّ بطاقة؛ مقتبسٌ من الملاحظات نفسها،‏ ولم يُعَد فتحه.</li>
+<li>شيفرة المشروع وملاحظاته،‏ كما في ملاحظات البيانات أعلاه.</li>
 </ul>
 </section>
 </div>

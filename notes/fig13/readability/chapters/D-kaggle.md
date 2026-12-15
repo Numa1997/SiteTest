@@ -15,8 +15,7 @@ pendulum time at steps of a thousandth of a second. This appendix says where tho
 how a reader can find the code, the machine, the time and the stored result of each one. It does not repeat the physics;
 the equations are in chapter 1, the twin and the gap in chapter 5, the integrator in Appendix A.
 
-*English only for now.* The German and Arabic pages do not yet carry this appendix; it is translated after the English is
-final. The same material, with every library and function the code calls, is typeset as a separate PDF
+The same material, with every library and function the code calls, is typeset as a separate PDF, in English
 (<https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf>), with its pages as pictures that
 open on a phone.
 

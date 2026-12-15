@@ -35,6 +35,8 @@ html[lang='ar'] :is(h1, h2, h3, h4, .hero__name) { line-height: 1.35; }
 /* maths, code, addresses and numbers with units read left to right inside the right-to-left text */
 html[lang='ar'] .katex, html[lang='ar'] code, html[lang='ar'] pre, html[lang='ar'] kbd, html[lang='ar'] .ltr { direction: ltr; unicode-bidi: isolate; }
 html[lang='ar'] .katex-display { direction: ltr; }
+/* Appendix D's tables hold run names, machines and commits: a cell whose first strong letter is Latin reads left to right, an Arabic one right to left */
+html[lang='ar'] #ch-d .ptab td, html[lang='ar'] #ch-d .ptab th { unicode-bidi: plaintext; }
 html[lang='ar'] input[type='search'] { text-align: right; }
 /* arrows drawn as characters point the way the text runs */
 html[lang='ar'] .flip { display: inline-block; transform: scaleX(-1); }

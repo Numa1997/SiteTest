@@ -243,6 +243,11 @@ The words of the Fig. 13 story itself (its own names, chosen to be plain in each
 | the four trunks | die vier Stämme | الجذوع الأربعة |
 | station (a figure the reader works) | Station | محطّة |
 | film | Film | فيلم |
+| (computation) run; job (a recorded run, Appendix D) | Lauf; Auftrag | تشغيلة؛ مهمّة |
+| graphics card; kernel (the program on the card); tile; thread | Grafikkarte; Kernel; Kachel; Thread | بطاقة الرسوميات؛ النواة (kernel)؛ رقعة؛ خيط |
+| record notebook; pinned (to a commit); commit | Aufzeichnungs-Notebook; festgelegt; Commit | دفتر تسجيل؛ مثبَّت؛ إيداع (commit) |
+| gap (the distance between twin and kick) | Abstand | الفجوة |
+| unparted (a kick whose twin never parted) | ungetrennt | لم يفترق |
 
 ## Writing conventions
 
