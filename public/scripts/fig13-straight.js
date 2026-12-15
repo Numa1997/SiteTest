@@ -49,7 +49,7 @@ _t('<p><b>The lower edge depends on patience.</b> This picture watches each stri
         unpin.hidden = false; place();
     }
     function setView(v) {      // on a phone the unrolled chart is drawn taller (4:3): its axes are an angle and an energy, so stretching is harmless
-        view = v; const V = VIEWS[v]; img.style.aspectRatio = v === 'un' && window.innerWidth < 640 ? '4 / 3' : V.ratio; img.src = IMG + V.src; inner.classList.toggle('is-square', V.ratio === '1 / 1');
+        view = v; const V = VIEWS[v]; img.style.aspectRatio = v === 'un' && window.innerWidth < 640 ? '4 / 3' : V.ratio; img.loading = 'lazy'; img.src = IMG + V.src; inner.classList.toggle('is-square', V.ratio === '1 / 1');
         document.querySelectorAll('#st-views button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v ? 'true' : 'false'));
         lab.innerHTML = V.labels.map(l => `<span style="left:${l[0]}%;top:${l[1]}%">${l[2]}</span>`).join(''); $('st-say').innerHTML = V.say; place();
     }

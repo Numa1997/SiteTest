@@ -197,6 +197,10 @@
         .films-index a:hover span { text-decoration: underline; }
         .films-index b { font: 500 12px var(--mono); color: var(--wine, #7a1f2b); padding-top: 3px; }
         .films-index time { font: 12px var(--mono); color: var(--muted, #6b5b52); padding-top: 3px; }
+        /* the long article is drawn only near the window (15 December 2026): a phone no longer lays out 13 000 elements at load */
+        .paper__body > *, .f13sec--hub { content-visibility: auto; contain-intrinsic-size: auto 1500px; }
+        .f13sec--hub { contain-intrinsic-size: auto 600px; }
+        @media print { .paper__body > *, .f13sec--hub { content-visibility: visible; } }
         .films-index em { grid-column: 2 / 4; font: normal 12px var(--mono); color: var(--muted, #6b5b52); }
         /* the page's map (15 December 2026): a menu that sticks to the top, and six numbered sections, each with one plain line of purpose */
         .f13menu { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; margin: 0 0 22px; padding: 8px 0; background: var(--paper); border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
@@ -7840,6 +7844,16 @@ indexes <code>notes/fig13/runs/r2/*.json</code>.</p>
         var x = [].slice.call(document.querySelectorAll('button')).filter(function (e) { return /Expand all|Alle aufklappen|توسيع الكل/.test(e.textContent); })[0];
         if (x) x.click();
     });
+    /* the article is drawn only near the window (content-visibility), so the height above a far target settles while it scrolls: land again after the layout settles, unless the reader has moved on */
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (n) { window.addEventListener(n, function () { moved = true; }, { passive: true }); });
+    function settle() {
+        var id = decodeURIComponent(location.hash.slice(1)), e = id && document.getElementById(id);
+        if (!e) return;
+        moved = false;
+        [350, 900, 1800].forEach(function (t) { setTimeout(function () { if (!moved && !/^(films)$/.test(id)) e.scrollIntoView(); }, t); });
+    }
+    window.addEventListener('hashchange', settle); window.addEventListener('load', settle);
     function films() { if (location.hash === '#films') { var d = document.getElementById('films'); if (d) d.open = true; } }
     window.addEventListener('hashchange', films); films();
 })();

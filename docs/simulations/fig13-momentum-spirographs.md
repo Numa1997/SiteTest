@@ -618,3 +618,20 @@ Every section opens with a kicker, a title and one plain line of purpose (`.f13s
 - Nothing was removed: every id and anchor of the earlier page is kept (the menu replaced only the row of "On this page" pills).
 - German and Arabic: the 117 new pieces are in `i18n/de` and `i18n/ar` (source `notes/fig13/menu/tr_menu.py`, stored with `tools/i18n/fill.py`); chapter titles in the Derivations list reuse the translated chapter headings.
 - Checked with `tools/fig13/story_check.cjs` at 390 px and 1280 px (ALL PASS, no overflow) and screenshots at both widths, also of the Arabic and German pages at 390 px. State: `notes/fig13/menu/state.md`.
+
+## Speed (15 December 2026)
+
+Measured in headless Chromium against a local gzip server, once as a desktop (1280 px) and once as a phone (390 px, CPU 4× slower, 1.6 Mbit/s, 150 ms latency); /r2/ files are not served locally, so videos are not in these numbers (all are `preload="none"`; no iframe loads before a tap). The page: 14 000 elements, 235 canvases (228 of them the catalogue's), 6 785 formulas.
+
+| | desktop before → after | phone before → after |
+|---|---|---|
+| bytes received at load | 1 988 → 881 kB | 1 988 → 881 kB |
+| load event | 1.8 → 0.76 s | 15.3 → 7.5 s |
+| longest main-thread block at load | 295 → 114 ms | 2 086 → 336 ms |
+| layout time at load | 0.96 → 0.19 s | 6.0 → 0.93 s |
+| longest block while scrolling into the story (KaTeX) | 4 373 → 176 ms | 21 337 → 1 019 ms |
+| main-thread blocked while scrolling into the story | 8.3 → 0.8 s | 51 → 4.0 s |
+
+Causes found by measurement: (1) KaTeX typeset all 6 785 formulas in one block as soon as the story came within 1 600 px (`public/scripts/sim.js`); (2) the browser laid out the whole 14 000-element article at load; (3) three station scripts fetched 1 MB of images far below the fold at load.
+Fixes: `runLazy()` in `sim.js` typesets the host element of each formula (found by a text walk) when it comes within 900 px of the window, 10 ms at a time, so a formula in a closed fold is typeset when the fold opens; a link to an anchor typesets that part at once, `beforeprint` and `window.typesetAll()` typeset everything (`story_check.cjs` calls it). `content-visibility: auto` on the story's blocks and the three hubs (off when printing); a small script re-scrolls to a far anchor while the layout settles (until the reader scrolls). `fig13-families.js` and `fig13-straight.js` set `img.loading = 'lazy'`.
+Not measured: the time to the first frame of a film, which is the download of its MP4 from R2 after the tap (poster first, 20-40 kB). Real compression on Cloudflare is brotli, so the HTML (1.06 MB, 330 kB gzip) is smaller still.

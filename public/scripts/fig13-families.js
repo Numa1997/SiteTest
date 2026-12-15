@@ -55,7 +55,7 @@ _t('<p>Switch between this view and the two others: the green lines keep to the 
         if (pinned) { const x = X(pinned[0]), y = Y(pinned[1]); pin.hidden = !(x > 0 && x < 1 && y > 0 && y < 1); pin.style.left = 100 * x + '%'; pin.style.top = 100 * y + '%'; } else pin.hidden = true;
     }
     function setView(v) {
-        view = v; img.src = IMG + VIEWS[v].src;
+        view = v; img.loading = 'lazy'; img.src = IMG + VIEWS[v].src;
         document.querySelectorAll('#fam-views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'));
         $('fam-key').innerHTML = VIEWS[v].key; $('fam-say').innerHTML = VIEWS[v].say; place();
     }
@@ -103,7 +103,7 @@ _t('<p>Switch between this view and the two others: the green lines keep to the 
     let zk = 0, timer = null;
     const fmt = w => w >= 1 ? w.toFixed(1) : w >= .01 ? w.toFixed(3) : w.toFixed(6);
     function step(k) {
-        zk = k; const z = Z[k], nx = Z[k + 1]; zi.src = IMG + z.src;
+        zk = k; const z = Z[k], nx = Z[k + 1]; zi.loading = 'lazy'; zi.src = IMG + z.src;
         document.querySelectorAll('#zm-steps button').forEach((b, j) => b.setAttribute('aria-pressed', j === k ? 'true' : 'false'));
         if (nx) { const hy = z.hx * 9 / 16, nhy = nx.hx * 9 / 16; zf.hidden = false; zf.style.left = 100 * (nx.c[0] - nx.hx - z.c[0] + z.hx) / (2 * z.hx) + '%'; zf.style.top = 100 * (z.c[1] + hy - nx.c[1] - nhy) / (2 * hy) + '%'; zf.style.width = 100 * nx.hx / z.hx + '%'; zf.style.height = 100 * nhy / hy + '%'; } else zf.hidden = true;
         zs.textContent = z.say;

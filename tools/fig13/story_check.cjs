@@ -24,6 +24,8 @@ const OLD = ['start', 'films', 'sheet', 'eye', 'straight', 'sixty', 'families', 
   await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find(x => /Expand all/.test(x.textContent)); if (x) x.click(); });
   await p.waitForTimeout(1000);
   await p.evaluate(() => document.getElementById('paper').scrollIntoView());
+  await p.waitForFunction(() => typeof window.typesetAll === 'function', null, { timeout: 60000 });
+  await p.evaluate(() => window.typesetAll());   // the story typesets block by block as it nears the window; the check wants every formula
   await p.waitForFunction(() => document.querySelectorAll('#paper .katex').length > 1000, null, { timeout: 60000 });
   await p.waitForTimeout(3000);
   const r = await p.evaluate(OLD => {
