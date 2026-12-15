@@ -447,6 +447,57 @@
             });
         });
         }
+        /* <body data-tex="near"> (Fig. 13, 15 December 2026): the 6 800 formulas of the story are typeset a few at a time, nearest to the
+           window first, instead of all at once (measured: one block of 4 s on a desktop and 21 to 26 s on a throttled phone). A formula inside
+           a closed fold is never near, so it is typeset when its fold opens. A link, a print and window.typesetAll() typeset what they need at once. */
+        function runLazy() {
+            var fallback = setTimeout(show, 4000);
+            load(ROOT + 'vendor/katex/katex.min.js', function () {
+                load(ROOT + 'vendor/katex/contrib/auto-render.min.js', function () {
+                    clearTimeout(fallback);
+                    if (!window.renderMathInElement) { show(); return; }
+                    var opts = { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], ignoredClasses: ['notex'], throwOnError: false };
+                    var hosts = [], queue = [], first = true, tick = 0, done = 0, sched = 0;
+                    Array.prototype.forEach.call(papers, function (pp) {
+                        var w = document.createTreeWalker(pp, NodeFilter.SHOW_TEXT, null), n;
+                        while ((n = w.nextNode())) {
+                            if (n.data.indexOf('\\(') < 0 && n.data.indexOf('\\[') < 0) continue;
+                            var h = n.parentNode;
+                            if (h.__texQ || (h.closest && h.closest('.notex'))) continue;
+                            h.__texQ = 1; hosts.push(h);
+                        }
+                    });
+                    function one(h) { if (h.__texDone) return; h.__texDone = 1; done++; window.renderMathInElement(h, opts); }
+                    function announce() { clearTimeout(tick); tick = setTimeout(function () { document.dispatchEvent(new CustomEvent('typeset')); }, 250); }
+                    function pump() {
+                        var t0 = performance.now();
+                        while (queue.length && performance.now() - t0 < 10) one(queue.shift());
+                        if (first) { first = false; show(); }
+                        sched = 0; if (queue.length) { sched = 1; setTimeout(pump, 16); } else announce();
+                    }
+                    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+                        var any = false;
+                        es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target); any = true; } });
+                        if (any && !sched) { if (first) pump(); else { sched = 1; setTimeout(pump, 0); } }
+                    }, { rootMargin: '900px 0px 900px 0px' }) : null;
+                    var all = function (list) { list.forEach(one); announce(); };
+                    window.typesetAll = function () { if (io) io.disconnect(); queue = []; all(hosts); show(); };
+                    renderCaps(caps);
+                    if (!io) { all(hosts); show(); return; }
+                    hosts.forEach(function (h) { io.observe(h); });
+                    setTimeout(function () { if (first) { first = false; show(); } }, 1200);
+                    window.addEventListener('beforeprint', window.typesetAll);
+                    function toHash() {
+                        var id = decodeURIComponent(location.hash.slice(1)), t = id && document.getElementById(id);
+                        if (!t) return;
+                        var u = t.closest('.ppart') || t.closest('.fsub') || t.closest('section.psec') || t;
+                        all(hosts.filter(function (h) { return u.contains(h); }));
+                    }
+                    window.addEventListener('hashchange', toHash); toHash();
+                    document.dispatchEvent(new CustomEvent('typeset'));
+                });
+            });
+        }
         /* <body data-tex="near"> (Fig. 13, 20 November 2026): a long note is typeset only when it comes within about two screens, is
            linked to, or is printed, so that the figure at the top starts without waiting for it (on a slow phone the note's
            mathematics took about 2.5 s of the main thread at load). Every other page typesets at once, as before. */
@@ -454,7 +505,7 @@
             var started = false, near = new IntersectionObserver(function (es) {
                 if (es.some(function (e) { return e.isIntersecting; })) go();
             }, { rootMargin: '1600px 0px 1600px 0px' });
-            var go = function () { if (started) return; started = true; near.disconnect(); run(); };
+            var go = function () { if (started) return; started = true; near.disconnect(); runLazy(); };
             Array.prototype.forEach.call(papers, function (p) { near.observe(p); });
             window.addEventListener('beforeprint', go); window.addEventListener('hashchange', go);
             if (location.hash && Array.prototype.some.call(papers, function (p) { try { return p.querySelector(location.hash); } catch (e) { return false; } })) go();
