@@ -24,7 +24,7 @@ What it does:
 """
 import html, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / 'story'))
-from films import FILMS, FILM_PLACES, WATCH_13, WATCH_14, STATION_TEXT, PART_OPEN   # page text of the films and stations shown in place
+from films import FILMS, FILM_PLACES, WATCH_13, WATCH_14, STATION_TEXT, PART_OPEN, CH_PURPOSE   # page text of the films and stations shown in place
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PAGE = ROOT / 'public/simulations/momentum-spirographs.html'
@@ -320,6 +320,7 @@ class Build:
         out.append('<section class="psec%s" id="%s"%s>' % (' is-story' if story else '', cid, ' translate="no"' if num in NOT_YET_TRANSLATED else ''))
         out.append('<h3><span class="psec__n">%s</span>%s%s</h3>' % (num if not num.isdigit() else '%02d' % int(num), inl(title), ' ★' if star else ''))
         out.extend(self.old_anchors(num, None))
+        if num in CH_PURPOSE: out.append('<p class="psec__purpose">%s</p>' % CH_PURPOSE[num])
         pending_table_id = None
         k = 0
         while k < len(blocks):
@@ -358,6 +359,7 @@ class Build:
         out.extend(self.close_part(num, part))
         out.extend(self.inserts(num, None, 'end'))
         out.append('</section>')
+        self.work = getattr(self, 'work', {}); self.work[num] = sum(1 for x in out if x.startswith('<h4') and 'class="pwork"' in x)
         return '\n'.join(x for x in out if x), abstract
 
     def render_block(self, b, inl, num, part):
@@ -451,9 +453,9 @@ class Build:
 
 HEAD = '''<article class="paper" id="paper" aria-labelledby="paper-title">
 <header class="paper__head">
-<p class="paper__kicker">The story · Fig. 13 · six parts, 22 chapters and three appendices · each chapter shows its picture, films and key result; the algebra waits in the closed parts marked “the working”</p>
+<p class="paper__kicker">The story · Fig. 13 · six parts, 22 chapters and four appendices</p>
 <h2 class="paper__title" id="paper-title">Strike a pendulum once: when can you predict it, and why?</h2>
-<p class="paper__by">Numa Koudsie · rewritten as one story, 12 December 2026 · the picture is 2swap's idea; the derivations and measurements are our own · built from <code>notes/fig13/readability/chapters/</code> by <code>tools/fig13/story_build.py</code></p>
+<p class="paper__by">Numa Koudsie · the picture is 2swap's idea; the derivations and measurements are our own</p>
 <div class="paper__abstract"><b>Abstract.</b> %(abstract)s</div>
 </header>
 '''
@@ -549,11 +551,51 @@ def films_index():
         t, n = (FILMS[k][0], FILMS[k][1]) if k in FILMS else names[k]
         at = 'chapter %s' % where[k] if where[k] else 'top of the page'
         li.append('<li><a href="#film-%d"><b>%d</b><span>%s</span><time>%s</time><em>%s</em></a></li>' % (k, k, t, n, at))
-    return ('<!-- films-index: written by tools/fig13/story_build.py -->\n        <section class="films-index" id="films" aria-labelledby="films-title">\n'
-            '            <h2 id="films-title">The fifteen films, each in its place</h2>\n'
-            '            <p>Every film plays in the chapter it illustrates, with what it shows and what to watch for. Films 1 to 13 are drawn live in your '
-            'browser while they play; 13, 14 and 15 are also recordings. Tap one to go to it.</p>\n            <ol>\n                '
-            + '\n                '.join(li) + '\n            </ol>\n        </section>\n        <!-- /films-index -->')
+    return ('<!-- films-index: written by tools/fig13/story_build.py -->\n            <details class="films-index" id="films">\n'
+            '                <summary>All fifteen films, each in its chapter</summary>\n'
+            '                <p>Every film plays in the chapter it illustrates, with what it shows and what to watch for. Films 1 to 13 are drawn live in your '
+            'browser while they play; 13, 14 and 15 are also recordings. Tap one to go to it.</p>\n                <ol>\n                    '
+            + '\n                    '.join(li) + '\n                </ol>\n            </details>\n            <!-- /films-index -->')
+
+
+def hubs(b):
+    """Derivations, Computing and Downloads: the last three sections of the page, after the story."""
+    titles = {num: re.sub(r'<[^>]+>', '', Inline(b)(t.replace('★', '').strip())) for num, t, _ in b.chapters}
+    rows = []
+    for num, _t, _x in b.chapters:
+        k = b.work.get(num, 0)
+        if num.isdigit() and k:
+            rows.append('<li><a href="#ch-%s"><b>%s</b><span>%s</span></a></li>' % (num, num, titles[num]))
+    R = '/r2/data/fig13/'
+    return ('<!-- hubs: written by tools/fig13/story_build.py -->\n'
+        '<section class="f13sec f13sec--hub" id="derivations" aria-labelledby="deriv-title">\n'
+        '<header class="f13sec__head"><p class="f13sec__k">4 · Derivations</p><h2 id="deriv-title">Every equation, derived</h2>\n'
+        '<p class="f13sec__say">All the algebra is written out. It sits inside the chapters, in folded parts marked “The working”: open one with a tap, or all of them with the button.</p></header>\n'
+        '<p><button type="button" class="btn" data-open-working>Open all the working</button> '
+        '<a class="btn btn--ghost" href="fig13/straightening-derivation.pdf">The eye derived in 17 pages (PDF)</a> '
+        '<a class="btn btn--ghost" href="#film-12">The same derivation as a film</a></p>\n'
+        '<ol class="f13rows">\n' + '\n'.join(rows) + '\n</ol>\n</section>\n'
+        '<section class="f13sec f13sec--hub" id="computing" aria-labelledby="comp-title">\n'
+        '<header class="f13sec__head"><p class="f13sec__k">5 · Computing</p><h2 id="comp-title">How every number was made</h2>\n'
+        '<p class="f13sec__say">The code the page itself runs, the Kaggle GPU runs behind the long watches, and the table from each equation to the screen.</p></header>\n'
+        '<ul class="f13cards">\n'
+        '<li><a href="#ch-a"><b>Appendix A</b><span>How the page computes: the integrator, the steps, the checks.</span></a></li>\n'
+        '<li><a href="#ch-d"><b>Appendix D</b><span>How the long computations were run on Kaggle, notebook by notebook.</span></a></li>\n'
+        '<li><a href="#ch-b"><b>Appendix B</b><span>From each equation to the code line and the pixel.</span></a></li>\n'
+        '<li><a href="#ch-c"><b>Appendix C</b><span>The sources, and how far each was checked.</span></a></li>\n'
+        '</ul>\n</section>\n'
+        '<section class="f13sec f13sec--hub" id="downloads" aria-labelledby="dl-title">\n'
+        '<header class="f13sec__head"><p class="f13sec__k">6 · Downloads</p><h2 id="dl-title">Take it with you</h2>\n'
+        '<p class="f13sec__say">The story as a PDF, the shorter book, the computation document and the films as files.</p></header>\n'
+        '<ul class="f13cards f13cards--files">\n'
+        '<li><a href="' + R + 'book/short-2026-12-13/fig13-short-book.pdf"><b>The short book</b><span>91 pages, 16 MB: the story’s main line, typeset.</span></a></li>\n'
+        '<li><a href="' + R + 'pdf/2026-12-12/fig13-story.pdf"><b>The whole story as a PDF</b><span>Every chapter, 29 MB (12 December edition).</span></a></li>\n'
+        '<li><a href="' + R + 'kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf"><b>The Kaggle computations</b><span>What was computed, where, and how, 162 kB.</span></a></li>\n'
+        '<li><a href="fig13/straightening-derivation.pdf"><b>The eye derived</b><span>17 pages, from the Lagrangian to the 60° lines.</span></a></li>\n'
+        '<li><a href="' + R + 'fractal-time/runs/film-combined-v2/fig13-one-kick-one-map-one-book-v2.mp4"><b>Film 14 (MP4)</b><span>One kick, one map, one book, 6:22.</span></a></li>\n'
+        '<li><a href="' + R + 'fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4"><b>Film 15 (MP4)</b><span>A swing you can’t predict, 9:04.</span></a></li>\n'
+        '<li><a href="' + R + 'fractal-time/2026-12-08/eye-in-time/eye-in-time-v4-1024.mp4"><b>The eye over an hour (MP4)</b><span>Figure 20.4, 3 900 s of pendulum time.</span></a></li>\n'
+        '</ul>\n</section>\n<!-- /hubs -->')
 
 
 def main():
@@ -564,12 +606,15 @@ def main():
     n_eq = len(re.findall(r'\\tag\{', art))
     if '--check' in sys.argv:
         i0, i1 = page.index('<!-- films-index'), page.index('<!-- /films-index -->') + len('<!-- /films-index -->')
-        if page[a:e] != art or page[i0:i1] != films_index(): sys.exit('the article in momentum-spirographs.html is not what the chapters give: run tools/fig13/story_build.py')
+        h0, h1 = page.index('<!-- hubs'), page.index('<!-- /hubs -->') + len('<!-- /hubs -->')
+        if page[a:e] != art or page[i0:i1] != films_index() or page[h0:h1] != hubs(b): sys.exit('the article in momentum-spirographs.html is not what the chapters give: run tools/fig13/story_build.py')
         print('article up to date: %d chapters, %d numbered equations' % (len(b.chapters), n_eq)); return
     i0, i1 = page.index('<!-- films-index'), page.index('<!-- /films-index -->') + len('<!-- /films-index -->')
     page = page[:i0] + films_index() + page[i1:]
     a, e = page.index('<article class="paper"'), page.index('</article>')
-    PAGE.write_text(page[:a] + art + page[e:], encoding='utf8')
+    page = page[:a] + art + page[e:]
+    h0, h1 = page.index('<!-- hubs'), page.index('<!-- /hubs -->') + len('<!-- /hubs -->')
+    PAGE.write_text(page[:h0] + hubs(b) + page[h1:], encoding='utf8')
     print('wrote the article: %d chapters, %d numbered equations, %d bytes' % (len(b.chapters), n_eq, len(art)))
 
 

@@ -198,6 +198,50 @@
         .films-index b { font: 500 12px var(--mono); color: var(--wine, #7a1f2b); padding-top: 3px; }
         .films-index time { font: 12px var(--mono); color: var(--muted, #6b5b52); padding-top: 3px; }
         .films-index em { grid-column: 2 / 4; font: normal 12px var(--mono); color: var(--muted, #6b5b52); }
+        /* the page's map (15 December 2026): a menu that sticks to the top, and six numbered sections, each with one plain line of purpose */
+        .f13menu { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; margin: 0 0 22px; padding: 8px 0; background: var(--paper); border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
+        .f13menu::-webkit-scrollbar { display: none; }
+        .f13menu a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--ink-2); font: 500 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+        .f13menu a:hover { border-color: var(--accent); }
+        .f13menu a[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: #fffaf3; }
+        .f13sec { margin: 0 0 40px; scroll-margin-top: 64px; }
+        .f13sec__head { margin: 0 0 14px; max-width: 860px; }
+        .f13sec__k { margin: 0 0 4px; font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+        .f13sec__head h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 36px; font-weight: 400; line-height: 1.1; color: var(--ink); }
+        .f13sec__say { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-3); }
+        .f13sec__more { margin: 14px 0 0; font-size: 15px; color: var(--ink-3); }
+        .f13sec--story { margin-bottom: 8px; }
+        .f13sec--hub { padding-top: 28px; border-top: 1px solid var(--rule); }
+        .f13sec--hub p { max-width: 860px; }
+        .f13start .sfilm--next { margin-top: 18px; }
+        .f13hub { margin: 28px 0 0; }
+        .f13hub h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 26px; font-weight: 400; }
+        .f13hub > p { margin: 0 0 10px; color: var(--ink-3); }
+        .f13cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+        .f13cards a { display: block; height: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; }
+        .f13cards a:hover { border-color: var(--accent); }
+        .f13cards b { display: block; margin-bottom: 2px; font: 500 13px var(--mono); letter-spacing: .04em; color: var(--accent); }
+        .f13cards span { font-size: 15px; line-height: 1.4; color: var(--ink-3); }
+        .f13rows { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0 28px; }
+        .f13rows a { display: grid; grid-template-columns: 2.2em 1fr; gap: 0 10px; padding: 9px 0; border-top: 1px solid var(--rule-soft); color: var(--ink); text-decoration: none; }
+        .f13rows a:hover span { text-decoration: underline; }
+        .f13rows b { font: 500 12px var(--mono); color: var(--accent); padding-top: 3px; }
+        .f13rows em { grid-column: 2; font: normal 12px var(--mono); color: var(--muted); }
+        .psec__purpose { margin: 2px 0 14px; font-size: 16.5px; font-style: italic; line-height: 1.45; color: var(--ink-3); }
+        details.films-index { margin: 22px 0 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); padding: 0 14px; }
+        details.films-index > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font: 500 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+        details.films-index[open] > summary { border-bottom: 1px solid var(--rule); margin-bottom: 10px; }
+        details.films-index ol { margin-bottom: 12px; }
+        @media (max-width: 640px) {
+            .f13menu { margin: 0 -16px 18px; padding: 6px 16px; }
+            .f13sec { margin-bottom: 30px; scroll-margin-top: 58px; }
+            .f13sec__head h2 { font-size: 29px; }
+            .f13sec__say { font-size: 16px; }
+            .f13cards { grid-template-columns: 1fr; }
+            .f13rows { grid-template-columns: 1fr; }
+            .f13page .sim__head { margin-bottom: 6px; }
+            .f13page .sim__num { display: none; }
+        }
         /* the parts of the story, each opened by a band; "the working": the closed parts of a chapter; the key result open */
         .story-part { margin: 56px 0 18px; padding: 22px 24px; border-radius: 14px; background: #140d10; color: #f5f1ea; scroll-margin-top: 8px; }
         .story-part__k { margin: 0; font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #e2a2aa; }
@@ -385,7 +429,7 @@
     </style>
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/momentum-spirographs.html, commit dab64d20+" />
+    <meta name="translated-from" content="English public/simulations/momentum-spirographs.html, commit 59a9b92+" />
   </head>
 <body data-tex="near">
     <header class="sim-top">
@@ -413,9 +457,26 @@
             <h1>Spirographen im Impulsraum<span class="dot">.</span></h1>
         </div>
 
-        <section class="f13start" id="start" aria-label="Hier beginnen">
-            <figure class="sfilm sfilm--tall sfilm--start" id="film-15">
-                <figcaption class="sfilm__head"><span class="sfilm__k">Hier beginnen · Film 15 · 9:04 · ohne Vorkenntnisse in Physik</span><span class="sfilm__t">Eine Schwingung, die sich nicht vorhersagen lässt</span></figcaption>
+        <nav class="f13menu" data-fold-bar aria-label="Diese Seite">
+            <a href="#start">Beobachtung</a><a href="#explore">Erkunden</a><a href="#story">Verstehen</a><a href="#derivations">Herleitungen</a><a href="#computing">Rechnen</a><a href="#downloads">Downloads</a>
+        </nav>
+
+        <section class="f13sec f13start" id="start" aria-labelledby="watch-title">
+            <header class="f13sec__head"><p class="f13sec__k">1 · Ansehen</p><h2 id="watch-title">Sehen Sie, wie das Auge entsteht</h2>
+            <p class="f13sec__say">Beginnen Sie mit diesem Film. Er zeigt, Stoß für Stoß, wann ein Schwung unvorhersagbar wird und warum die Karte der Stöße wie ein Auge aussieht.</p></header>
+            <figure class="sfilm sfilm--tall sfilm--start" id="film-start">
+                <figcaption class="sfilm__head"><span class="sfilm__k">Hier beginnen · Film 14 · 6:22 · ohne Vorkenntnisse in Physik</span><span class="sfilm__t">Ein Stoß, eine Karte, ein Buch: Sehen Sie, wie das Auge entsteht</span></figcaption>
+                <div class="sfilm__body">
+                    <div class="sfilm__stage"><video controls preload="none" playsinline poster="../../images/fig13/films/14.webp" src="/r2/data/fig13/fractal-time/runs/film-combined-v2/fig13-one-kick-one-map-one-book-v2.mp4" width="1080" height="1920"></video></div>
+                    <div class="sfilm__text">
+                        <p><b>Was er zeigt.</b> Man schlägt ein Doppelpendel aus der Ruhe einmal an und startet einen Zwilling um Haaresbreite daneben. Irgendwann trennen sich die Zwillinge. Jeder mögliche Stoß ist ein Punkt einer Karte (waagerecht: der Stoß auf den oberen Stab; senkrecht: der Stoß auf den unteren Stab), und der Punkt leuchtet in dem Augenblick auf, in dem sich sein Zwilling trennt. Die Karte füllt sich wie ein Auge: ruhige Stöße bleiben dunkel, chaotische leuchten früh auf.</p>
+                        <p><b>Die Farben.</b> Sie geben die Zeit der Trennung an, auf einer logarithmischen Uhr, damit Sekunden und Minuten beide sichtbar sind: Gelb am frühesten, dann Orange, Rot, Dunkelrot am spätesten; Schwarz heißt, dass sich die Zwillinge bis zum Ende der Beobachtung nicht getrennt hatten. Sie bedeuten nie eine Höhe.</p>
+                        <p><b>Worauf Sie achten sollten.</b> Die Karte füllt sich schnell zwischen 3 s und 10 s und nach 100 s kaum noch. Danach macht der Film aus der Karte ein Buch aus Stroboskopseiten: ruhige Bewegungen bleiben auf glatten Kurven, chaotische streuen Punkte. Kapitel 15 erklärt es mit den Zahlen.</p>
+                    </div>
+                </div>
+            </figure>
+            <figure class="sfilm sfilm--tall sfilm--next" id="film-15">
+                <figcaption class="sfilm__head"><span class="sfilm__k">Danach ansehen · Film 15 · 9:04 · dieselbe Geschichte in einfachen Worten</span><span class="sfilm__t">Eine Schwingung, die sich nicht vorhersagen lässt</span></figcaption>
                 <div class="sfilm__body">
                     <div class="sfilm__stage"><video controls preload="none" playsinline poster="../../images/fig13/films/15.webp" src="/r2/data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4" width="1080" height="1920"></video></div>
                     <div class="sfilm__text">
@@ -431,16 +492,41 @@
                     </div>
                 </div>
             </figure>
+            <p class="f13sec__more">Mehr zum Ansehen: <a href="#fig-20-4">das Auge über eine Stunde (Abbildung 20.4, in Teil VI)</a> · <a href="#films">alle fünfzehn Filme, jeder in seinem Kapitel</a>.</p>
+            <!-- films-index: written by tools/fig13/story_build.py -->
+            <details class="films-index" id="films">
+                <summary>Alle fünfzehn Filme, jeder in seinem Kapitel</summary>
+                <p>Jeder Film läuft in dem Kapitel, das er veranschaulicht, mit dem, was er zeigt und worauf Sie achten sollten. Die Filme 1 bis 13 werden während des Abspielens live in Ihrem Browser gezeichnet; 13, 14 und 15 gibt es auch als Aufnahmen. Tippen Sie einen an, um dorthin zu gelangen.</p>
+                <ol>
+                    <li><a href="#film-1"><b>1</b><span>Für رِيمْ: zwei Wörter, geschrieben von sich drehenden Pfeilen</span><time>1:28</time><em>Kapitel 13</em></a></li>
+                    <li><a href="#film-2"><b>2</b><span>Der Schmetterling, von Hand aus seinen zwei Wellen gebaut</span><time>1:05</time><em>Kapitel 11</em></a></li>
+                    <li><a href="#film-3"><b>3</b><span>Das Einfangen: aus dem Chaos auf den Schmetterling</span><time>0:30</time><em>Kapitel 14</em></a></li>
+                    <li><a href="#film-4"><b>4</b><span>Der Tauchgang: vom Blatt in eine Zelle</span><time>0:52</time><em>Kapitel 2</em></a></li>
+                    <li><a href="#film-5"><b>5</b><span>Eine Bewegung, sechs Bilder</span><time>1:27</time><em>Kapitel 11</em></a></li>
+                    <li><a href="#film-6"><b>6</b><span>Eine Bewegung, sechs Bilder, breit</span><time>1:27</time><em>Kapitel 11</em></a></li>
+                    <li><a href="#film-7"><b>7</b><span>Das Papier drehen: ein Rad</span><time>0:28</time><em>Kapitel 11</em></a></li>
+                    <li><a href="#film-8"><b>8</b><span>Das Papier drehen: der Schmetterling</span><time>0:33</time><em>Kapitel 11</em></a></li>
+                    <li><a href="#film-9"><b>9</b><span>Die Glocke über dem Boden</span><time>0:30</time><em>Kapitel 13</em></a></li>
+                    <li><a href="#film-10"><b>10</b><span>Warum die Karte ein Auge ist und wie man es geraderichtet</span><time>2:10</time><em>Kapitel 6</em></a></li>
+                    <li><a href="#film-11"><b>11</b><span>Drehen und Falten an einem wirklichen Pendel</span><time>1:57</time><em>Kapitel 8</em></a></li>
+                    <li><a href="#film-12"><b>12</b><span>Das Auge, Schritt für Schritt hergeleitet</span><time>7:25</time><em>Kapitel 9</em></a></li>
+                    <li><a href="#film-13"><b>13</b><span>Ein Lineal für das Pendel: Ellipse, Kuppel, Inseln</span><time>9:03</time><em>Kapitel 17</em></a></li>
+                    <li><a href="#film-14"><b>14</b><span>Ein Stoß, eine Karte, ein Buch: die Trennzeit</span><time>6:22</time><em>Kapitel 15</em></a></li>
+                    <li><a href="#film-15"><b>15</b><span>Eine Schwingung, die sich nicht vorhersagen lässt: hier beginnen</span><time>9:04</time><em>Seitenanfang</em></a></li>
+                </ol>
+            </details>
+            <!-- /films-index -->
         </section>
 
+        <section class="f13sec" id="explore" aria-labelledby="explore-title">
+            <header class="f13sec__head"><p class="f13sec__k">2 · Erkunden</p><h2 id="explore-title">Spielen Sie mit den echten Pendeln</h2>
+            <p class="f13sec__say">Jede Zelle ist ein Doppelpendel, einmal angeschlagen und live berechnet. Tippen Sie auf eine Zelle, ziehen Sie den Ring oder drücken Sie einen „Probieren Sie das“-Knopf; jeder sagt, worauf Sie achten sollen.</p></header>
         <div class="f13">
             <div class="f13__intro">
                 <p class="sim__lede">Hundert Doppelpendel hängen still, und jedes erhält einen anderen Stoß. Die Spitze jedes Pendels zeichnet ihre eigene Kurve: eine saubere Rosette, wo die Bewegung regulär ist, ein Gewirr, wo sie chaotisch ist. Jede Kurve wird live aus den Hamiltonschen Gleichungen berechnet.</p>
                 <div class="f13__introside">
                     <p class="dedication">Für Rim</p>
-                    <ul class="onpage" aria-label="Auf dieser Seite">
-                        <li><a href="#start">Hier beginnen</a></li><li><a href="#sheet">Das Blatt</a></li><li><a href="#films">Die Filme</a></li><li><a href="#story-part-0">I · Grundlagen</a></li><li><a href="#story-part-5">II · Zwillinge und das Auge</a></li><li><a href="#story-part-9">III · Harte Stöße, andere Stäbe, die Spitze</a></li><li><a href="#story-part-12">IV · Geschlossene Bahnen, der Schmetterling, das Einfangen</a></li><li><a href="#story-part-15">V · Die Trennzeit</a></li><li><a href="#story-part-18">VI · Der Rand und die lange Beobachtung</a></li><li><a href="#story-part-a">Anhänge</a></li>
-                    </ul>
+                    
                 </div>
             </div>
 
@@ -561,35 +647,32 @@
             </div>
         </div>
 
-        <!-- films-index: written by tools/fig13/story_build.py -->
-        <section class="films-index" id="films" aria-labelledby="films-title">
-            <h2 id="films-title">Die fünfzehn Filme, jeder an seinem Platz</h2>
-            <p>Jeder Film läuft in dem Kapitel, das er veranschaulicht, mit dem, was er zeigt und worauf Sie achten sollten. Die Filme 1 bis 13 werden während des Abspielens live in Ihrem Browser gezeichnet; 13, 14 und 15 gibt es auch als Aufnahmen. Tippen Sie einen an, um dorthin zu gelangen.</p>
-            <ol>
-                <li><a href="#film-1"><b>1</b><span>Für رِيمْ: zwei Wörter, geschrieben von sich drehenden Pfeilen</span><time>1:28</time><em>Kapitel 13</em></a></li>
-                <li><a href="#film-2"><b>2</b><span>Der Schmetterling, von Hand aus seinen zwei Wellen gebaut</span><time>1:05</time><em>Kapitel 11</em></a></li>
-                <li><a href="#film-3"><b>3</b><span>Das Einfangen: aus dem Chaos auf den Schmetterling</span><time>0:30</time><em>Kapitel 14</em></a></li>
-                <li><a href="#film-4"><b>4</b><span>Der Tauchgang: vom Blatt in eine Zelle</span><time>0:52</time><em>Kapitel 2</em></a></li>
-                <li><a href="#film-5"><b>5</b><span>Eine Bewegung, sechs Bilder</span><time>1:27</time><em>Kapitel 11</em></a></li>
-                <li><a href="#film-6"><b>6</b><span>Eine Bewegung, sechs Bilder, breit</span><time>1:27</time><em>Kapitel 11</em></a></li>
-                <li><a href="#film-7"><b>7</b><span>Das Papier drehen: ein Rad</span><time>0:28</time><em>Kapitel 11</em></a></li>
-                <li><a href="#film-8"><b>8</b><span>Das Papier drehen: der Schmetterling</span><time>0:33</time><em>Kapitel 11</em></a></li>
-                <li><a href="#film-9"><b>9</b><span>Die Glocke über dem Boden</span><time>0:30</time><em>Kapitel 13</em></a></li>
-                <li><a href="#film-10"><b>10</b><span>Warum die Karte ein Auge ist und wie man es geraderichtet</span><time>2:10</time><em>Kapitel 6</em></a></li>
-                <li><a href="#film-11"><b>11</b><span>Drehen und Falten an einem wirklichen Pendel</span><time>1:57</time><em>Kapitel 8</em></a></li>
-                <li><a href="#film-12"><b>12</b><span>Das Auge, Schritt für Schritt hergeleitet</span><time>7:25</time><em>Kapitel 9</em></a></li>
-                <li><a href="#film-13"><b>13</b><span>Ein Lineal für das Pendel: Ellipse, Kuppel, Inseln</span><time>9:03</time><em>Kapitel 17</em></a></li>
-                <li><a href="#film-14"><b>14</b><span>Ein Stoß, eine Karte, ein Buch: die Trennzeit</span><time>6:22</time><em>Kapitel 15</em></a></li>
-                <li><a href="#film-15"><b>15</b><span>Eine Schwingung, die sich nicht vorhersagen lässt: hier beginnen</span><time>9:04</time><em>Seitenanfang</em></a></li>
-            </ol>
+
+            <div class="f13hub" id="stations">
+                <h3>Fünf Live-Stationen, jede dort, wo ihr Kapitel sie erklärt</h3>
+                <p>Bei jeder sind die Regler erklärt und Einstellungen zum Ausprobieren genannt. Ein Tippen öffnet sie an Ort und Stelle.</p>
+                <ul class="f13cards">
+                    <li><a href="#shapes"><b>Formregler</b><span>Ändern Sie Masse und Länge der beiden Stäbe und sehen Sie, wie sich das Auge verändert. Kapitel 10.</span></a></li>
+                    <li><a href="#butterfly"><b>Der Schmetterling</b><span>Machen Sie aus einer Welle eine Zeichnung, mit einem Rad oder dem Pendel. Kapitel 11.</span></a></li>
+                    <li><a href="#hunt"><b>Geschlossene Zeichnungen</b><span>Der Garten der seltenen Bahnen, die sich schließen; legen Sie eine auf den Prüfstand. Kapitel 12.</span></a></li>
+                    <li><a href="#catch"><b>Das Einfangen</b><span>Ein Motor am Drehpunkt fängt ein taumelndes Pendel auf den Schmetterling ein. Kapitel 14.</span></a></li>
+                    <li><a href="#eye-live"><b>Die Stunde im Zeitraffer</b><span>Eine Stunde des Trennens, gezeigt in 39 s. Kapitel 20.</span></a></li>
+                </ul>
+            </div>
         </section>
-        <!-- /films-index -->
+
+        <div class="f13sec f13sec--story" id="story">
+            <header class="f13sec__head"><p class="f13sec__k">3 · Verstehen</p><h2>Die Geschichte, Kapitel für Kapitel</h2>
+            <p class="f13sec__say">Das ganze Argument in einfachen Worten, von der Maschine bis zur fraktalen Grenze. Bilder, Filme und Ergebnisse liegen offen; die Algebra wartet in Aufklappteilen mit der Marke „Die Rechnung“, je ein Tippen.</p></header>
+        </div>
+
+
 
         <article class="paper" id="paper" aria-labelledby="paper-title">
 <header class="paper__head">
-<p class="paper__kicker">Die Geschichte · Abb. 13 · sechs Teile, 22 Kapitel und drei Anhänge · jedes Kapitel zeigt sein Bild, seine Filme und sein Hauptergebnis; die Algebra wartet in den geschlossenen Teilen mit der Aufschrift „Die Rechnung“</p>
+<p class="paper__kicker">Die Geschichte · Abb. 13 · sechs Teile, 22 Kapitel und vier Anhänge</p>
 <h2 class="paper__title" id="paper-title">Stoßen Sie ein Pendel einmal an: Wann können Sie es vorhersagen, und warum?</h2>
-<p class="paper__by">Numa Koudsie · als eine Geschichte neu geschrieben, 12. Dezember 2026 · das Bild ist die Idee von 2swap; die Herleitungen und Messungen sind unsere eigenen · erzeugt aus <code>notes/fig13/readability/chapters/</code> mit <code>tools/fig13/story_build.py</code></p>
+<p class="paper__by">Numa Koudsie · die Darstellung ist die Idee von 2swap; die Herleitungen und Messungen sind unsere eigenen</p>
 <div class="paper__abstract"><b>Zusammenfassung.</b> Abb. 13 zeigt hundert Doppelpendel, jedes still hängend und einmal gestoßen. Der Ort einer Zelle ist der Stoß, den sie erhalten hat; die Zeichnung darin ist die Bahn ihrer Spitze. Dahinter leuchtet eine Karte von 921 600 weiteren Stößen, jeder 6.67 s lang beobachtet neben einem Zwilling, der \(10^{-4}\) rad versetzt gestartet wurde: hell, wo die Zwillinge bald auseinanderdriften. Ein Stoß gilt als <b>chaotisch nach dem Leuchten</b>, wenn sein Leuchtwert \(v\), ein Maß von 0 bis 1 dafür, wie weit die Zwillinge im Mittel über die Beobachtung auseinander waren, über einhalb liegt. Das Leuchten hat die Form eines Auges. Seine dunkle Pupille enthält die Stöße unter 9.8 J, zu schwach, um den unteren Stab über den höchsten Punkt zu werfen; auf dieser kurzen Karte ist keiner von ihnen chaotisch nach dem Leuchten. Zwischen 29.4 J, genug, um den oberen Stab senkrecht aufzurichten (\(2U_1\)), und 39.2 J, genug, um beide aufzurichten (\(2U_1 + 2U_2\)), sind es 64 %: Dort kann ein Stab über den höchsten Punkt gehen, aber die Schwerkraft entscheidet noch, in welche Richtung. Zwei helle Streifen markieren die Stöße, die gerade genug Energie tragen, um den Ellbogen durchzufalten; Stöße nahe dieser Grenze, auf beiden Seiten, verweilen mit fast gefaltetem Ellbogen, und dort entscheidet die Schwerkraft, was sie tun. Das Auge ist um 22.5° geneigt, weil die Stäbe gekoppelt sind. Längere Beobachtungen, die Fensterkarte bis 958 s und die Scheibenkarte bis 3900 s, zeigen ruhige Inseln in einem chaotischen Meer.</div>
 </header>
 <div class="paper__grid">
@@ -641,6 +724,7 @@
 
 <section class="psec is-story" id="ch-0">
 <h3><span class="psec__n">00</span>Was Sie sehen</h3>
+<p class="psec__purpose">Zuerst lesen: was das Bild ist, wie man die Seite benutzt und wie die Geschichte aufgebaut ist.</p>
 <h4 id="s-0-1"><span class="psub__n">0.1</span>Das Bild</h4>
 <span class="panchor" id="n-picture"></span>
 <p>Hängen Sie hundert gleiche Doppelpendel in einer Halle auf, in zehn Reihen zu je zehn, und geben Sie jedem einen anderen Anstoß, alle in der Ebene, in der die Pendel schwingen. Entlang einer Reihe, von links nach rechts, reicht der Anstoß auf den oberen Stab von kräftig nach links über keinen bis kräftig nach rechts; von der vorderen Reihe zur hinteren reicht der Anstoß auf den unteren Stab ebenso. Befestigen Sie an der Spitze jedes unteren Stabs eine kleine Lampe und fotografieren Sie sie bei offenem Verschluss. Legen Sie die hundert Fotografien auf einen Plan der Halle, jede dorthin, wo ihr Pendel hängt: Dieser Plan ist Abb. 13. Wo eine Fotografie liegt, sagt Ihnen, wie ihr Pendel angestoßen wurde; was ihre Lampe geschrieben hat, sagt Ihnen, was das Pendel danach tat. Manche Lampen schreiben einen sauberen Ring, manche eine Rosette mit einer festen Zahl von Schleifen, einige wenige ein Gekritzel, das sich nie wiederholt.</p>
@@ -858,6 +942,7 @@
 <section class="psec is-story" id="ch-1">
 <h3><span class="psec__n">01</span>Die Maschine</h3>
 <span class="panchor" id="n-model"></span>
+<p class="psec__purpose">Die Maschine kennenlernen: zwei Stäbe an einem Drehpunkt, ihre Energie und die Gleichungen, die sie bewegen.</p>
 <h4 id="s-1-1"><span class="psub__n">1.1</span>Das Bild</h4>
 <p>Stellen Sie sich auf ein Bein und schwingen Sie das andere. Ihr Oberschenkel dreht sich um die Hüfte, Ihr Unterschenkel um das Knie. Lassen Sie das Bein locker hängen und geben Sie ihm einen kleinen Stoß: Oberschenkel und Unterschenkel pendeln gemeinsam, und nach einer Weile wandert das Pendeln zwischen ihnen hin und her. Schnellen Sie nun den Unterschenkel kräftig nach vorn, wie bei einem Tritt. Im selben Augenblick spüren Sie, wie der Oberschenkel an der Hüfte nach hinten gezogen wird. Nichts hat den Oberschenkel gestoßen. Er hat sich bewegt, weil der Unterschenkel am Knie hängt und das Knie das Ende des Oberschenkels ist.</p>
 <p>Ein Doppelpendel ist dieses Bein, gebaut aus zwei starren Stäben und zwei reibungsfreien Gelenken. Alles in dieser Geschichte, das Auge, die Schmetterlinge, die auseinanderlaufenden Zwillinge, folgt aus einer einzigen Funktion der beiden Winkel und ihrer Winkelgeschwindigkeiten, die in diesem Kapitel aus den Lagen der beiden Stäbe aufgebaut wird. Nichts anderes wird hineingesteckt.</p>
@@ -1019,6 +1104,7 @@ M^{-1} = \frac{1}{\det M(\Delta)}\begin{pmatrix} B &amp; -C\cos\Delta\\ -C\cos\D
 <section class="psec is-story" id="ch-2">
 <h3><span class="psec__n">02</span>Der Stoß und das Blatt der Stöße</h3>
 <span class="panchor" id="n-sheet"></span>
+<p class="psec__purpose">Was ein Stoß ist und wie ein ganzes Blatt voller Stöße zu einem Bild wird.</p>
 <h4 id="s-2-1"><span class="psub__n">2.1</span>Das Bild</h4>
 <p>Hängen Sie hundert gleiche Pendel in einer Halle auf, in zehn Reihen zu je zehn, und geben Sie jedem einen anderen Anstoß. Wo ein Pendel in der Halle hängt, sagt Ihnen, wie es angestoßen wurde. Entlang einer Reihe, von links nach rechts, reicht der Anstoß auf den oberen Stab von kräftig nach links über keinen in der Mitte bis kräftig nach rechts; von der vorderen Reihe zur hinteren reicht der Anstoß auf den unteren Stab ebenso. Alle Anstöße liegen in der Ebene, in der die Pendel schwingen. Was das Pendel danach tut, ist seine eigene Sache. Gehen Sie durch die Halle, und Sie sehen, wie sich die Bewegung ändert, wenn sich der Anstoß ändert. Die Halle ist eine Tafel von Experimenten, geordnet nach ihrer Ursache, wie eine Saatschale, in der jeder Samen etwas tiefer gesetzt ist als sein linker Nachbar und etwas feuchter als der vor ihm.</p>
 <p>Abb. 13 ist ein Plan dieser Halle: An der Stelle jedes Pendels liegt eine Fotografie der Bahn, die seine Spitze gezogen hat. Dieses Kapitel sagt genau, welche Experimente sie auflistet, wie jedes gezeichnet wird und wie die Energie eines Stoßes auf der Tafel aussieht.</p>
@@ -1106,6 +1192,7 @@ G_\pm = \tfrac{15 \pm 9\sqrt2}{7} = 3.961,\ 0.3246\ \mathrm{(kg\,m^2)^{-1}},\qqu
 
 <section class="psec is-story" id="ch-3">
 <h3><span class="psec__n">03</span>Kleine Schwingungen</h3>
+<p class="psec__purpose">Was das Pendel bei kleinen Ausschlägen tut, wo noch nichts chaotisch ist.</p>
 <h4 id="s-3-1"><span class="psub__n">3.1</span>Das Bild</h4>
 <p>Tippen Sie ein hängendes Doppelpendel leicht an und schauen Sie zu. Die Bewegung wirkt zuerst unordentlich, aber nach ein paar Schwingungen erkennen Sie zwei Rhythmen darin. Der eine ist ein langsames, ruhiges Wiegen, bei dem sich beide Stäbe gemeinsam zur selben Seite neigen, fast als wäre das Pendel ein einziger langer Stock. Der andere ist ein schnelles Flattern, bei dem sich Ellbogen und Spitze in entgegengesetzte Richtungen bewegen und der untere Stab gegen den oberen hin und her knickt. Jede sanfte Bewegung ist die Überlagerung dieser beiden Schwingungen, jede in ihrem eigenen gleichmäßigen Takt, jede mit ihrem eigenen Anteil an der Energie. Eine Brücke, eine Gitarrensaite und ein Molekül tun dasselbe; die Schwingungen heißen <b>Eigenschwingungen</b>.</p>
 <p>Dieses Kapitel findet die beiden Rhythmen, ihre Formen und die Art, wie ein Stoß seine Energie auf sie verteilt. Am Ende sagt es, warum dieses Bild sanfte Stöße vorhersagbar macht und wo das Bild aufhört, wahr zu sein.</p>
@@ -1206,6 +1293,7 @@ G_\pm = \tfrac{15 \pm 9\sqrt2}{7} = 3.961,\ 0.3246\ \mathrm{(kg\,m^2)^{-1}},\qqu
 
 <section class="psec is-story" id="ch-4">
 <h3><span class="psec__n">04</span>Der Phasenraum in einem Kapitel</h3>
+<p class="psec__purpose">Die Karte aller Bewegungen eines Pendels (Phasenraum), in einem Kapitel.</p>
 <h4 id="s-4-1"><span class="psub__n">4.1</span>Das Bild: eine Karte aller möglichen Zustände</h4>
 <p>Eine Wetterkarte zeigt an jedem Ort, wohin der Wind weht. Lassen Sie irgendwo ein Blatt fallen, und die Karte sagt Ihnen, wohin es treibt. Auch das Pendel hat eine solche Karte, aber ihre „Orte“ sind Zustände. Ein Zustand \(\mathbf z = (\theta_1, \theta_2, p_1, p_2)\) besteht aus vier Zahlen (<a href="#ch-1">Kapitel 1</a>), also ist die Karte vierdimensional, und in jedem Zustand geben die Hamiltonschen Gleichungen <a href="#eq-1-14">(1.14)</a> die Richtung und die Geschwindigkeit an, mit der sich der Zustand bewegt. Dieser Raum der Zustände heißt <b>Phasenraum</b>. Dieses Kapitel sammelt die wenigen Tatsachen über ihn, die der Rest der Geschichte braucht: wohin eine Bewegung gelangen kann (<a href="#s-4-2">§4.2</a>), was der Fluss erhält (<a href="#s-4-3">§4.3</a>), wie man eine vierdimensionale Bewegung auf einer flachen Seite sieht (<a href="#s-4-4">§4.4</a>–4.5) und wie ruhige und wilde Bewegung dort aussehen (<a href="#s-4-6">§4.6</a>–4.8). Ein Bild pro Idee.</p>
 <h4 id="s-4-2" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">4.2</span>Der Fluss und der Boden</h4>
@@ -1422,6 +1510,7 @@ determinant = 3/√7 = 1.134</pre>
 
 <section class="psec is-story" id="ch-5">
 <h3><span class="psec__n">05</span>Wie man Ordnung von Chaos unterscheidet: Zwillinge</h3>
+<p class="psec__purpose">Wie man Ordnung von Chaos unterscheidet: einen Zwilling um Haaresbreite daneben starten und den Moment der Trennung messen.</p>
 <h4 id="s-5-1"><span class="psub__n">5.1</span>Das Bild</h4>
 <span class="panchor" id="t-picture"></span>
 <p>Werfen Sie zwei Blätter nebeneinander in einen Gebirgsbach. In einem ruhigen Becken treiben sie minutenlang zusammen und entfernen sich nur langsam voneinander. Über den Stromschnellen sind sie innerhalb von Sekunden einen Meter voneinander entfernt. Niemand hat das eine Blatt stärker angestoßen als das andere: Das Wasser selbst zieht Nachbarn auseinander, sanft im Becken und heftig in den Stromschnellen.</p>
@@ -1525,6 +1614,7 @@ t^* \approx \frac{\ln 1000}{\sigma} = \frac{6.91}{\sigma} . \tag{5.8} \]
 <section class="psec is-story" id="ch-6">
 <h3><span class="psec__n">06</span>Das Auge: Pupille und Iris</h3>
 <span class="panchor" id="n-eye"></span>
+<p class="psec__purpose">Warum die Karte der Stöße wie ein Auge aussieht, mit dunkler Pupille und heller Iris.</p>
 <h4 id="s-6-1"><span class="psub__n">6.1</span>Das Bild</h4>
 <p>Werfen Sie einen Ball einen Hügel hinauf, dessen Gipfel ein schmaler Grat ist. Sanft geworfen, rollt er hinauf, bleibt stehen und rollt zurück: Sie können sagen, wo er in einer Minute sein wird. Viel zu fest geworfen, fliegt er über den Grat und auf der anderen Seite hinunter: Auch das können Sie sagen. Mit ungefähr der Energie geworfen, die der Grat kostet, kriecht er fast stehend bis zum Gipfel, und dort entscheidet ein Sandkorn, ob er hinübergeht oder zurückkommt. Werfen Sie ihn hundertmal in diesem mittleren Bereich, und Sie werden keinen einzigen Ausgang vorhersagen.</p>
 <p>Das Doppelpendel hat zwei solche Grate: Jeder Stab kann über den höchsten Punkt geschickt werden. Die Karte des Leuchtens aus <a href="#ch-5">Kapitel 5</a> zeigt das Ergebnis. In der Mitte des Fensters liegt ein dunkler Fleck, die <b>Pupille</b>; um ihn herum ein heller Ring; weit draußen ist die Karte wieder dunkel, bis auf zwei dünne Streifen. Abschnitt 6.4 nennt den inneren Teil des hellen Rings, die Stöße von 9.8 bis 39.2 J, die <b>Iris</b>; die Helligkeit selbst reicht etwas weiter hinaus. Die ganze Gestalt, Pupille, Iris und Streifen, nennt diese Geschichte <b>das Auge</b>. Es ist eine Gestalt, die auf jeder Karte des Fensters zu sehen ist, nie der Name eines Datensatzes. Dieses Kapitel erklärt Pupille und Iris durch die Kosten der beiden Grate; <a href="#ch-7">Kapitel 7</a> erklärt, warum das Auge schief liegt; <a href="#ch-9">Kapitel 9</a> erklärt die Streifen.</p>
@@ -1617,6 +1707,7 @@ t^* \approx \frac{\ln 1000}{\sigma} = \frac{6.91}{\sigma} . \tag{5.8} \]
 <section class="psec is-story" id="ch-7">
 <h3><span class="psec__n">07</span>Warum das Auge geneigt ist</h3>
 <span class="panchor" id="n-straight"></span>
+<p class="psec__purpose">Warum sich das Auge zur Seite neigt und wie man die Neigung misst.</p>
 <h4 id="s-7-1"><span class="psub__n">7.1</span>Das Bild</h4>
 <p>Tragen Sie ein Kind auf den Schultern, und lassen Sie jemanden dem Kind einen Schubs in den Rücken geben. Das Kind bewegt sich nach vorn, aber seine Beine, gegen Ihre Brust gedrückt, schieben Sie nach hinten. Zwei Körper, die an einem Punkt verbunden sind, lassen sich nicht einzeln anstoßen.</p>
 <p>Die beiden Stäbe des Pendels sind am Ellbogen verbunden, und dieses Gelenk ist der Grund, warum das Auge aus <a href="#ch-6">Kapitel 6</a> geneigt ist. Dieses Kapitel findet die Neigung in der Maschine (die Kopplung \(C\)), misst sie (22.5°, ein Achsenverhältnis von 3.49) und formuliert sie in ihrer schärfsten Form: Nach der Energie gemessen, stehen die beiden Stöße \(p_1\) und \(p_2\) nicht senkrecht aufeinander, sondern unter 138.6°.</p>
@@ -1716,6 +1807,7 @@ t^* \approx \frac{\ln 1000}{\sigma} = \frac{6.91}{\sigma} . \tag{5.8} \]
 
 <section class="psec is-story" id="ch-8">
 <h3><span class="psec__n">08</span>Drehen und Falten: das begradigte Auge</h3>
+<p class="psec__purpose">Das Auge mit zwei neuen Achsen aufrichten, Drehung und Faltung, bei denen sich Energien einfach addieren.</p>
 <h4 id="s-8-1"><span class="psub__n">8.1</span>Das Bild</h4>
 <p>Zwei Menschen tanzen. Sie können den Tanz dadurch beschreiben, wo jeder der beiden steht, oder dadurch, wo die Mitte des Paars ist und wie weit die beiden voneinander entfernt sind. Am Tanz ändert sich nichts; nur die Beschreibung ändert sich, und die zweite ist oft die einfachere, weil sich die Mitte gleichmäßig bewegt, während der Abstand seine eigenen Wege geht.</p>
 <p>Wir beschreiben das Pendel nun auf dieselbe Weise: dadurch, wie es sich als Ganzes dreht (<b>Drehung</b>), und dadurch, wie sich sein Ellbogen knickt (<b>Faltung</b>). Drei Wörter bleiben in dieser Geschichte getrennt: Der <b>Knick</b> ist der Winkel \(\Delta\) am Ellbogen; eine <b>Faltung</b> ist eine Bewegung, die den Knick ändert; das Pendel ist <b>zusammengeklappt</b>, wenn \(\Delta = \pi\), der untere Stab liegt dann am oberen entlang zurück, und es <b>klappt durch</b>, wenn \(\Delta\) durch \(\pi\) geht (<a href="#ch-9">Kapitel 9</a>). Wir wählen die beiden neuen Winkel so, dass sich ihre Energien in der hängenden Stellung nicht mischen. Dann ist die Energie jedes Stoßes eine einfache Summe zweier Quadrate, \(K = X^2 + Y^2\), und die geneigten Ellipsen aus <a href="#ch-7">Kapitel 7</a> werden zu Kreisen: Das Auge steht aufrecht. Am Ende fragen wir, ob das das Pendel verändert (nein) und ob irgendeine wirkliche Maschine die aufrechte Karte als ihre eigene hat (ja).</p>
@@ -1885,6 +1977,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <section class="psec is-story" id="ch-9">
 <h3><span class="psec__n">09</span>Schwerkraft aus: die Streifen bei 60°</h3>
 <span class="panchor" id="n-x"></span>
+<p class="psec__purpose">Schaltet man die Schwerkraft ab, stehen die dunklen Streifen genau bei 60°.</p>
 <h4 id="s-9-1"><span class="psub__n">9.1</span>Das Bild</h4>
 <p>Eine Eiskunstläuferin dreht sich mit ausgestreckten Armen. Sie zieht sie an und dreht sich viel schneller. Niemand hat sie angestoßen: Ihr Drehimpuls ist vorher und nachher derselbe, aber mit angezogenen Armen ist sie ein schlankerer Körper, leichter zu drehen, und einen schlanken Körper mit demselben Drehimpuls zu drehen braucht mehr Energie. Ihre Arme liefern sie; sie spürt das als die Anstrengung, die Arme gegen die Drehung anzuziehen.</p>
 <p>Ein Doppelpendel, das seinen Ellbogen faltet, tut dasselbe. Gefaltet ist es ein kurzer Stab, gestreckt ein langer. Ist der Drehimpuls des ganzen Pendels um das feste Gelenk fest, so kostet Falten Energie, und ein Stoß, der diese Energie nicht mitbringt, kann den Ellbogen überhaupt nicht falten. Der Ellbogen schaukelt dann hin und her wie eine Kugel, die in einem Tal rollt, das zu tief ist, um herauszuklettern.</p>
@@ -2110,6 +2203,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <section class="psec is-story" id="ch-10">
 <h3><span class="psec__n">10</span>Andere Stäbe: zwei Zahlen, nicht fünf</h3>
 <span class="panchor" id="n-ratios"></span>
+<p class="psec__purpose">Andere Stäbe: nur zwei Zahlen zählen, das Massenverhältnis und das Längenverhältnis.</p>
 <h4 id="s-10-1"><span class="psub__n">10.1</span>Das Bild</h4>
 <p>Eine Modelleisenbahn wird im Maßstab 1:87 gebaut und sieht trotzdem wie eine Eisenbahn aus. Ein Doppelpendel skaliert genauso, nur strenger. Machen Sie beide Stäbe doppelt so lang, und jede Bewegung ist dieselbe Bewegung, größer und langsamer. Machen Sie beide doppelt so schwer, und jede Bewegung ist dieselbe Bewegung, doppelt so hart gestoßen. Machen Sie die Schwerkraft stärker, und dieselbe Bewegung läuft schneller ab. Was diese drei Änderungen nicht verändern können, ist die <b>Form</b> des Pendels: wie schwer und wie lang der untere Stab im Vergleich zum oberen ist. Dieses Kapitel zeigt, dass die beiden Verhältnisse</p>
 <span class="peq" id="eq-10-1"></span>\[ \mu = \frac{m_2}{m_1},\qquad \lambda = \frac{l_2}{l_1} \tag{10.1} \]
@@ -2377,6 +2471,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 
 <section class="psec is-story" id="ch-11">
 <h3><span class="psec__n">11</span>Was die Spitze zeichnet</h3>
+<p class="psec__purpose">Was die Spitze des Pendels zeichnet: Rosetten, Blütenblätter, die Welle und die Glocke.</p>
 <h4 id="s-11-1"><span class="psub__n">11.1</span>Das Bild</h4>
 <p>Bringen Sie Ihren Unterarm in eine Linie mit dem Oberarm: Ihre Hand ist so weit von der Schulter entfernt, wie es nur geht. Beugen Sie den Ellbogen ganz, und Ihre Hand kommt zur Schulter zurück. Drehen Sie den Unterarm nun in derselben Richtung weiter, als hätte der Ellbogen keinen Anschlag: Die Hand geht an der Schulter vorbei und auf der anderen Seite wieder hinaus. Ein Doppelpendel macht das mit seiner Spitze. Jedes Mal, wenn der Ellbogen durchklappt, geht die Spitze durch das Gelenk (oder nahe daran vorbei) und zeichnet eine Schlaufe, eine <b>Schleife</b>. Klappt der Ellbogen nie durch, kommt die Spitze nie nach innen, und sie zeichnet einen <b>Ring</b>.</p>
 <figure class="sfilm sfilm--tall" id="film-2">
@@ -2530,6 +2625,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <h3><span class="psec__n">12</span>Geschlossene Bahnen und ihre Stabilität</h3>
 <span class="panchor" id="part-iii"></span>
 <span class="panchor" id="h-g"></span>
+<p class="psec__purpose">Die seltenen Stöße, deren Zeichnung sich schließt, und ob sie stabil sind.</p>
 <h4 id="s-12-1"><span class="psub__n">12.1</span>Das Bild</h4>
 <p>Geben Sie einem Kind auf der Schaukel einen einzigen Schubs und treten Sie zurück. Könnten Sie die Luft und die Reibung in den Ketten abschalten, so käme die Schaukel in jeder Periode mit derselben Höhe und derselben Geschwindigkeit an Ihre Hand zurück, für immer. Ihre Bewegung ist <b>geschlossen</b>: Nach einer Periode ist der ganze Zustand, Ort und Geschwindigkeit, wieder so, wie er war.</p>
 <p>Geben Sie der Schaukel nun im Vorbeischwingen einen winzigen zusätzlichen Stups. Zweierlei kann geschehen. Die Schaukel kann ihre alte Bewegung einfach umkreisen, ein wenig höher oder tiefer, ein wenig früher oder später, und sich nie davon entfernen: Eine Murmel am Grund einer Schüssel rollt nach einem Stups um den Grund herum. Oder der Stups kann wachsen, Periode um Periode, bis die alte Bewegung verloren ist: Eine Murmel, die auf einem Sattel balanciert, rollt nach einem Stups herunter. Die erste Bewegung ist <b>stabil</b>, die zweite <b>instabil</b>.</p>
@@ -2727,6 +2823,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <h3><span class="psec__n">13</span>Der Schmetterling</h3>
 <span class="panchor" id="part-ii"></span>
 <span class="panchor" id="h-bfly"></span>
+<p class="psec__purpose">Die berühmteste geschlossene Zeichnung: der Schmetterling, und warum er 24 Schleifen hat.</p>
 <h4 id="s-13-1"><span class="psub__n">13.1</span>Das Bild</h4>
 <p>Binden Sie eine Kastanie an eine Schnur, halten Sie das Ende locker und wirbeln Sie sie schnell herum. Ihre Hand ist nicht still: Sie beschreibt selbst einen kleinen, langsamen Kreis, während die Kastanie viele Male herumsaust. Das Wirbeln ist schnell, das Schwingen der Hand langsam, und jeder Umschwung kommt an einer etwas anderen Seite herum.</p>
 <p>Der Schmetterling ist genau das, mit den Stäben aus Kapitel 1. Der untere Stab ist die Kastanie: Er wirbelt 24-mal pro Runde herum und hält nie an. Der obere Stab ist die Hand: Er schwingt wie ein langsames Pendel hin und her, weit nach jeder Seite hinaus, aber nie über den höchsten Punkt. Jedes Mal, wenn die beiden Stäbe in einer Linie liegen, ist die Spitze voll ausgestreckt, und die Zeichnung bekommt eine Schleife; die Schleifen zeigen dorthin, wohin der obere Stab in diesem Moment zeigt. Ein Pendel ist an den Enden seines Ausschlags langsam, also drängen sich die Schleifen dort: zwei dichte Fächer, links und rechts. Das sind die Flügel.</p>
@@ -2848,6 +2945,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <section class="psec is-story" id="ch-14">
 <h3><span class="psec__n">14</span>Den Schmetterling einfangen</h3>
 <span class="panchor" id="part-iv"></span>
+<p class="psec__purpose">Ein Motor am oberen Drehpunkt fängt ein taumelndes Pendel auf den Schmetterling ein.</p>
 <h4 id="s-14-1"><span class="psub__n">14.1</span>Das Bild</h4>
 <span class="panchor" id="c-picture"></span>
 <p>Ein Kind auf einer Spielplatzschaukel, das höher hinaus will, kämpft nicht gegen die Schaukel. Es wartet in jedem Schwung auf den richtigen Augenblick und stößt ein wenig, im Takt der Bewegung. Eine Jongleurin greift nicht irgendwo nach einer fallenden Keule: Sie lässt sie zur Hand kommen und schließt erst dann die Finger.</p>
@@ -3022,6 +3120,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <section class="psec is-story" id="ch-15">
 <h3><span class="psec__n">15</span>Die Trennzeit als Karte</h3>
 <span class="panchor" id="part-v"></span>
+<p class="psec__purpose">Die Trennzeit als Karte: eine Uhr statt eines Ja-oder-Nein-Urteils.</p>
 <h4 id="s-15-1"><span class="psub__n">15.1</span>Das Bild</h4>
 <p>Werfen Sie zwei Blätter nebeneinander in einen Gebirgsbach. In einem ruhigen Becken treiben sie minutenlang zusammen und entfernen sich nur langsam voneinander. Über die Stromschnellen sind sie binnen Sekunden einen Meter auseinander. Tun Sie das nun eine Million Mal, von einer Million Startpunkten aus, und schreiben Sie an jeden Startpunkt, wie lange seine beiden Blätter beisammen blieben. Das Ergebnis ist eine Karte des Bachs, in Zeit gezeichnet: dunkel, wo das Wasser ruhig ist, hell, wo es wild ist, und überall dort, wo ein Becken an eine Stromschnelle grenzt, ein Saum von Stellen, an denen die Blätter lange zusammenhielten und sich dann trennten.</p>
 <p><a href="#ch-5">Kapitel 5</a> baute für das Pendel das Blätterpaar, die Zwillinge, und die Stoppuhr, die sie misst, die Trennzeit \(t^*\) <a href="#eq-5-8">(5.8)</a>. <a href="#ch-6">Kapitel 6</a> malte das Blatt der Stöße mit einem Ja oder einem Nein: innerhalb von 6.67 s getrennt oder nicht. Dieses Kapitel behält die ganze Anzeige der Stoppuhr. Jeder Stoß des Fensters bekommt seine eigene Zeit, und das Blatt wird zu einer Karte der Zeiten.</p>
@@ -3140,6 +3239,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <section class="psec is-story" id="ch-16">
 <h3><span class="psec__n">16</span>Wo die Stöße unter allen Bewegungen liegen</h3>
 <span class="panchor" id="t-wall"></span>
+<p class="psec__purpose">Wo die Stöße, die wir beobachten, unter allen möglichen Bewegungen des Pendels liegen.</p>
 <h4 id="s-16-1"><span class="psub__n">16.1</span>Das Bild</h4>
 <p>Eine Tänzerin wird im Licht eines Stroboskops fotografiert: Jeder Blitz hält sie in einem Augenblick fest, und hundert Blitze auf einer Platte zeigen ihren ganzen Tanz auf einmal. <a href="#ch-4">Kapitel 4</a> hat ein solches Stroboskop für das Pendel gebaut <a href="#eq-4-5">(4.5)</a>: Blitzen Sie jedes Mal, wenn der obere Stab senkrecht nach unten durchläuft, und notieren Sie nur den unteren Stab, seinen Winkel \(\theta_2\) und seinen Impuls \(p_2\). Eine Energie ergibt eine Platte, das <b>Blatt</b>.</p>
 <p>Denken Sie nun an ein Bibliotheksregal, von der Seite betrachtet. Jedes Blatt ist eine flach liegende Buchseite, \(\theta_2\) in der Breite und \(p_2\) in der Tiefe; die Blätter sind nach ihrer Energie \(E\) nach oben gestapelt, niedrige Energien unten. Dieser Stapel ist das <b>Buch</b>, ein massiver Block mit den Achsen \((\theta_2, p_2, E)\). Stoßen Sie ein Messer senkrecht nach unten mitten durch das Buch, entlang der Linie \(\theta_2 = 0\) jedes Blatts. Die Schnittfläche ist eine ebene <b>Wand</b>, die aufrecht im Buch steht, \(p_2\) in der Breite und \(E\) in der Höhe.</p>
@@ -3282,6 +3382,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 
 <section class="psec is-story" id="ch-17">
 <h3><span class="psec__n">17</span>Warum ruhige Bewegungen ruhig bleiben</h3>
+<p class="psec__purpose">Warum ruhige Bewegungen ruhig bleiben: ein Lineal für das Pendel.</p>
 <h4 id="s-17-1"><span class="psub__n">17.1</span>Das Bild</h4>
 <p>Eine Kugel, die in einer Schüssel rollt: Je schneller sie ist, desto tiefer ist sie. Geschwindigkeit und Höhe tauschen sich aus, und die Summe bleibt.</p>
 <p><a href="#ch-15">Kapitel 15</a> hat gefunden, dass sich manche Stöße während der ganzen Beobachtungszeit nicht trennen, und <a href="#ch-16">Kapitel 16</a> hat diese ruhigen Stöße entlang der Spiegellinie aufgereiht gefunden. Dieses Kapitel fragt, was eine ruhige Bewegung zusammenhält. Die Antwort kommt in vier Schritten, jeder ein anderes Bild derselben Sache:</p>
@@ -3455,6 +3556,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <section class="psec is-story" id="ch-18">
 <h3><span class="psec__n">18</span>Hohe Energie: die vier Stämme ★</h3>
 <span class="panchor" id="t-tree"></span>
+<p class="psec__purpose">Bei hoher Energie reihen sich die harten Stöße auf vier Stämmen auf.</p>
 <h4 id="s-18-1"><span class="psub__n">18.1</span>Das Bild</h4>
 <p>Werfen Sie einen Stock kräftig, sodass er sich überschlägt. Er wirbelt wie ein Propeller und landet ungefähr dort, wo Sie es hätten erraten können, denn bei dieser Geschwindigkeit verbiegt sein Gewicht die Drehung kaum. Werfen Sie ihn sanft, und das Gewicht gewinnt die Oberhand: Er taumelt, und wohin er taumelt, hängt davon ab, wie Sie ihn loslassen. Irgendwo zwischen diesen beiden Würfen sind Gewicht und Drehung gleich stark, und dort entscheiden kleine Unterschiede im Wurf über den Ausgang.</p>
 <p>Ein sehr hart gestoßenes Doppelpendel ist dieser Propeller. Die Schwerkraft ist dann ein kleines Rütteln an einer schnellen, geordneten Bewegung. Dieses Kapitel fragt, wo das Chaos überlebt, wenn der Stoß hart ist, und wie schnell es verschwindet, wenn der Stoß wächst. Die Antwort: Es überlebt nur auf vier dünnen Schichten, es verschwindet nirgends im gemessenen Bereich (bis 19 200 J), und es wird etwas langsamer dünner, als die einfachste Theorie sagt.</p>
@@ -3561,6 +3663,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <section class="psec is-story" id="ch-19">
 <h3><span class="psec__n">19</span>In eine Grenze hinein: ein Fraktal, das gerade aussieht ★</h3>
 <span class="panchor" id="t-border"></span>
+<p class="psec__purpose">In den Rand des Auges hineinzoomen: ein Fraktal, das gerade aussieht.</p>
 <h4 id="s-19-1"><span class="psub__n">19.1</span>Das Bild</h4>
 <p>Eine Küste, mit einem 100-km-Lineal gemessen, ist kürzer als dieselbe Küste, mit einem 1-km-Lineal gemessen, denn das kleine Lineal folgt Buchten, über die das große hinweggeschritten ist. Wie schnell die Länge wächst, wenn das Lineal schrumpft, ist die <b>Dimension</b> der Küste: eine vom Lineal unabhängige Zahl zwischen 1 (eine glatte Linie) und 2 (eine Linie, so zerknittert, dass sie die Ebene füllt).</p>
 <p>Es gibt einen zweiten Weg, dasselbe zu spüren, näher an einem Experiment. Werfen Sie Darts auf eine Landkarte, auf der eine Grenze zwei Länder trennt, und nehmen Sie an, Ihre Hand zittert um eine Strecke \(\upsilon\). Darts, die weit von der Grenze entfernt gezielt sind, landen im richtigen Land, wie auch immer die Hand zittert. Nur Darts, die innerhalb von \(\upsilon\) an der Grenze gezielt sind, können auf der falschen Seite landen. Beruhigen Sie Ihre Hand auf \(\upsilon/2\): Bei einer glatten Grenze halbieren sich die Fehllandungen. Bei einer zerknitterten Grenze sinken sie weniger, weil die Grenze in mehr von der Karte hineinreicht, als ihre gerade Länge vermuten lässt. Wie viel weniger, ist das Thema dieses Kapitels.</p>
@@ -3654,6 +3757,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <section class="psec is-story" id="ch-20">
 <h3><span class="psec__n">20</span>Die Scheibenkarte, eine Stunde lang beobachtet</h3>
 <span class="panchor" id="t-eye-long"></span>
+<p class="psec__purpose">Die Scheibenkarte eine Stunde Pendelzeit lang beobachten.</p>
 <h4 id="s-20-1"><span class="psub__n">20.1</span>Das Bild</h4>
 <p>Ein Küchenwecker, der in einer Minute eine Sekunde vorgeht, genügt für ein Ei. Bei einem Marathon liegt er zwei Minuten daneben. Je länger die Beobachtung, desto mehr zählen die eigenen kleinen Fehler der Uhr. Ein berechnetes Pendel hat eine solche Uhr: Jeder Schritt der Rechnung ist ein wenig falsch, und über eine Stunde könnten sich die kleinen Fehler zu einem anderen Pendel aufsummieren. Dieses Kapitel tut zwei Dinge. Es beobachtet jeden Stoß bis 600 J 3900 s lang, 65 Minuten, und zählt, wie viele sich trennen und wann. Und es zeigt, warum man dem berechneten Pendel so lange vertrauen kann: Seine Energie, die das echte Pendel exakt erhält, bleibt auf elf Stellen erhalten.</p>
 <h4 id="s-20-2" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">20.2</span>Was beobachtet wurde: die Scheibenkarte</h4>
@@ -3780,6 +3884,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <h3><span class="psec__n">21</span>Grenzen und offene Fragen</h3>
 <span class="panchor" id="n-limits"></span>
 <span class="panchor" id="t-limits"></span>
+<p class="psec__purpose">Was diese Geschichte nicht behaupten kann und was noch offen ist.</p>
 <h4 id="s-21-1"><span class="psub__n">21.1</span>Das Bild</h4>
 <p>Eine Karte einer Küste ist ehrlich, wenn ihre Legende sagt, in welchem Maßstab sie gezeichnet wurde, aus welcher Vermessung sie stammt und welche Buchten nie besucht wurden. Dieses Kapitel ist diese Legende für die ganze Geschichte. Jede Grenze wird einmal genannt, mit dem, was sie ändert, und dem Kapitel, in dem das Ergebnis steht, das sie begrenzt. Nichts hier ist ein Plan für neue Arbeit; es sagt, was die Ergebnisse abdecken und was nicht.</p>
 <h4 id="s-21-2" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">21.2</span>Das Modell</h4>
@@ -3873,6 +3978,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <section class="psec" id="ch-a">
 <h3><span class="psec__n">A</span>Wie die Seite rechnet</h3>
 <span class="panchor" id="n-method"></span>
+<p class="psec__purpose">Wie die Seite jede Zahl und jedes Bild berechnet, die sie zeigt.</p>
 <h4 id="s-A-1"><span class="psub__n">A.1</span>Das Bild</h4>
 <p>Ein Rechner kann einer glatten Bewegung nicht folgen. Er führt das Pendel in kleinen Schritten vorwärts, wie eine Wanderin, die auf die Neigung unter ihren Füßen schaut, ein kleines Stück in diese Richtung geht, wieder schaut, und so fort. Jeder Schritt ist ein wenig falsch, weil sich die Neigung während des Schritts ändert. Die Kunst ist, geschickt auf die Neigung zu schauen und so kleine Schritte zu machen, dass die Fehler unter dem bleiben, was zählt, so lange die Beobachtung dauert.</p>
 <p>Dieser Anhang sagt, welche Gehregel die Seite verwendet, wie lang jeder Schritt für jedes Bild und jede Zahl der Geschichte ist (eine Tabelle), warum die Arithmetik 16 Stellen mitführen muss und nicht 7, und wie jedes Ergebnis geprüft wurde.</p>
@@ -3974,6 +4080,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <section class="psec" id="ch-b">
 <h3><span class="psec__n">B</span>Von der Gleichung zum Bildschirm</h3>
 <span class="panchor" id="n-screen"></span>
+<p class="psec__purpose">Das Verzeichnis von jeder Gleichung bis zur Codezeile und zum Pixel auf dem Bildschirm.</p>
 <h4 id="s-B-1"><span class="psub__n">B.1</span>Das Bild</h4>
 <p>Ein Instrument ist nur so ehrlich wie seine Legende. Ein Barometer, dessen Skala „schön“ und „stürmisch“ sagt, aber nicht „hPa“, lässt sich ablesen, aber nicht überprüfen. Dieser Anhang ist die Legende jedes Bilds auf der Seite von Fig. 13: was jede Markierung ist, welche Gleichung sie zeichnet, ihre Achsen und Einheiten, und wo die Zeichnung vom Modell abweicht. Die Physik steht in den Kapiteln; hier steht nur, wie sie auf den Bildschirm gelangt. Jede Farbe, die eine Trennzeit kodiert, ist die Skala von Fig. 13 aus <a href="#ch-15">Kapitel 15</a> <a href="#eq-15-5">(15.5)</a> und wird nicht erneut beschrieben.</p>
 <h4 id="s-B-2"><span class="psub__n">B.2</span>Das Blatt (Fig. 13 der Seite)</h4>
@@ -4137,6 +4244,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 <span class="panchor" id="n-src"></span>
 <span class="panchor" id="h-src"></span>
 <span class="panchor" id="c-src"></span>
+<p class="psec__purpose">Die benutzten Quellen und wie weit jede geprüft wurde.</p>
 <p>Eine Liste für die ganze Geschichte, nach Autor sortiert. Jeder Eintrag nennt die vollständige Angabe, einen offenen Link, wo es einen gibt, die verwendeten Stellen und die Kapitel, die sie verwenden, und wie weit die Quelle gelesen wurde:</p>
 <ul>
 <li><b>hier gelesen</b>: geöffnet und an den Stellen gelesen, die der Thread nennt, der die Kapitel 0 bis 4 geschrieben hat;</li>
@@ -4204,6 +4312,7 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 
 <section class="psec" id="ch-d">
 <h3><span class="psec__n">D</span>Wie es auf Kaggle berechnet wurde</h3>
+<p class="psec__purpose">Wie die langen Rechnungen auf Kaggle-GPUs ausgeführt wurden, Schritt für Schritt.</p>
 <p>Die Kapitel 5 bis 20 beruhen auf Zahlen, die kein Browser erzeugen könnte: Millionen von Pendelpaaren, jedes über Minuten der Pendelzeit in Schritten von einer Tausendstelsekunde verfolgt. Dieser Anhang sagt, wo diese Zahlen berechnet wurden, womit, und wie eine Leserin oder ein Leser von jeder einzelnen den Code, die Maschine, die Zeit und das gespeicherte Ergebnis findet. Er wiederholt die Physik nicht; die Gleichungen stehen in <a href="#ch-1">Kapitel 1</a>, der Zwilling und der Abstand in <a href="#ch-5">Kapitel 5</a>, der Integrator in <a href="#ch-a">Anhang A</a>.</p>
 <p>Dasselbe Material, mit jeder Bibliothek und jeder Funktion, die der Code aufruft, ist als eigenes PDF gesetzt, auf Englisch (<a href="https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf">https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf</a>), mit seinen Seiten als Bildern, die sich auch auf einem Telefon öffnen.</p>
 <h4 id="s-D-1"><span class="psub__n">D.1</span>Warum Kaggle, und wofür es dient</h4>
@@ -4332,6 +4441,60 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
 </div>
 </div>
 </article>
+<!-- hubs: written by tools/fig13/story_build.py -->
+<section class="f13sec f13sec--hub" id="derivations" aria-labelledby="deriv-title">
+<header class="f13sec__head"><p class="f13sec__k">4 · Herleitungen</p><h2 id="deriv-title">Jede Gleichung, hergeleitet</h2>
+<p class="f13sec__say">Die ganze Algebra ist ausgeschrieben. Sie steht in den Kapiteln, in Aufklappteilen mit der Marke „Die Rechnung“: Öffnen Sie einen mit einem Tippen oder alle mit dem Knopf.</p></header>
+<p><button type="button" class="btn" data-open-working>Alle Rechnungen öffnen</button> <a class="btn btn--ghost" href="../../simulations/fig13/straightening-derivation.pdf">Das Auge hergeleitet auf 17 Seiten (PDF)</a> <a class="btn btn--ghost" href="#film-12">Dieselbe Herleitung als Film</a></p>
+<ol class="f13rows">
+<li><a href="#ch-0"><b>0</b><span>Was Sie sehen</span></a></li>
+<li><a href="#ch-1"><b>1</b><span>Die Maschine</span></a></li>
+<li><a href="#ch-2"><b>2</b><span>Der Stoß und das Blatt der Stöße</span></a></li>
+<li><a href="#ch-3"><b>3</b><span>Kleine Schwingungen</span></a></li>
+<li><a href="#ch-4"><b>4</b><span>Der Phasenraum in einem Kapitel</span></a></li>
+<li><a href="#ch-5"><b>5</b><span>Wie man Ordnung von Chaos unterscheidet: Zwillinge</span></a></li>
+<li><a href="#ch-6"><b>6</b><span>Das Auge: Pupille und Iris</span></a></li>
+<li><a href="#ch-7"><b>7</b><span>Warum das Auge geneigt ist</span></a></li>
+<li><a href="#ch-8"><b>8</b><span>Drehen und Falten: das begradigte Auge</span></a></li>
+<li><a href="#ch-9"><b>9</b><span>Schwerkraft aus: die Streifen bei 60°</span></a></li>
+<li><a href="#ch-10"><b>10</b><span>Andere Stäbe: zwei Zahlen, nicht fünf</span></a></li>
+<li><a href="#ch-11"><b>11</b><span>Was die Spitze zeichnet</span></a></li>
+<li><a href="#ch-12"><b>12</b><span>Geschlossene Bahnen und ihre Stabilität</span></a></li>
+<li><a href="#ch-13"><b>13</b><span>Der Schmetterling</span></a></li>
+<li><a href="#ch-14"><b>14</b><span>Den Schmetterling einfangen</span></a></li>
+<li><a href="#ch-15"><b>15</b><span>Die Trennzeit als Karte</span></a></li>
+<li><a href="#ch-16"><b>16</b><span>Wo die Stöße unter allen Bewegungen liegen</span></a></li>
+<li><a href="#ch-17"><b>17</b><span>Warum ruhige Bewegungen ruhig bleiben</span></a></li>
+<li><a href="#ch-18"><b>18</b><span>Hohe Energie: die vier Stämme</span></a></li>
+<li><a href="#ch-19"><b>19</b><span>In eine Grenze hinein: ein Fraktal, das gerade aussieht</span></a></li>
+<li><a href="#ch-20"><b>20</b><span>Die Scheibenkarte, eine Stunde lang beobachtet</span></a></li>
+<li><a href="#ch-21"><b>21</b><span>Grenzen und offene Fragen</span></a></li>
+</ol>
+</section>
+<section class="f13sec f13sec--hub" id="computing" aria-labelledby="comp-title">
+<header class="f13sec__head"><p class="f13sec__k">5 · Rechnen</p><h2 id="comp-title">Wie jede Zahl entstand</h2>
+<p class="f13sec__say">Der Code, den die Seite selbst ausführt, die Kaggle-GPU-Läufe hinter den langen Beobachtungen und die Tabelle von jeder Gleichung bis zum Bildschirm.</p></header>
+<ul class="f13cards">
+<li><a href="#ch-a"><b>Anhang A</b><span>Wie die Seite rechnet: der Integrator, die Schritte, die Proben.</span></a></li>
+<li><a href="#ch-d"><b>Anhang D</b><span>Wie die langen Rechnungen auf Kaggle liefen, Notebook für Notebook.</span></a></li>
+<li><a href="#ch-b"><b>Anhang B</b><span>Von jeder Gleichung bis zur Codezeile und zum Pixel.</span></a></li>
+<li><a href="#ch-c"><b>Anhang C</b><span>Die Quellen und wie weit jede geprüft wurde.</span></a></li>
+</ul>
+</section>
+<section class="f13sec f13sec--hub" id="downloads" aria-labelledby="dl-title">
+<header class="f13sec__head"><p class="f13sec__k">6 · Downloads</p><h2 id="dl-title">Zum Mitnehmen</h2>
+<p class="f13sec__say">Die Geschichte als PDF, das kürzere Buch, das Rechnungsdokument und die Filme als Dateien.</p></header>
+<ul class="f13cards f13cards--files">
+<li><a href="/r2/data/fig13/book/short-2026-12-13/fig13-short-book.pdf"><b>Das kurze Buch</b><span>91 Seiten, 16 MB: die Hauptlinie der Geschichte, gesetzt.</span></a></li>
+<li><a href="/r2/data/fig13/pdf/2026-12-12/fig13-story.pdf"><b>Die ganze Geschichte als PDF</b><span>Jedes Kapitel, 29 MB (Ausgabe vom 12. Dezember).</span></a></li>
+<li><a href="/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf"><b>Die Kaggle-Rechnungen</b><span>Was berechnet wurde, wo und wie, 162 kB.</span></a></li>
+<li><a href="../../simulations/fig13/straightening-derivation.pdf"><b>Das Auge hergeleitet</b><span>17 Seiten, von der Lagrange-Funktion bis zu den 60°-Linien.</span></a></li>
+<li><a href="/r2/data/fig13/fractal-time/runs/film-combined-v2/fig13-one-kick-one-map-one-book-v2.mp4"><b>Film 14 (MP4)</b><span>Ein Stoß, eine Karte, ein Buch, 6:22.</span></a></li>
+<li><a href="/r2/data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4"><b>Film 15 (MP4)</b><span>Ein Schwung, den man nicht vorhersagen kann, 9:04.</span></a></li>
+<li><a href="/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-v4-1024.mp4"><b>Das Auge über eine Stunde (MP4)</b><span>Abbildung 20.4, 3 900 s Pendelzeit.</span></a></li>
+</ul>
+</section>
+<!-- /hubs -->
     </main>
 
     <script src="../../scripts/fold.js"></script>
@@ -4343,6 +4506,26 @@ X = \frac{\hat J(l_1 + r)}{\sqrt{2I_s}} = \frac{4\sqrt3}{11}\,\hat J\,l_1 = 0.63
     <script src="../../scripts/fig13-families.js" defer></script>
     <script src="../../scripts/fig13-ratios.js" defer></script>
     <script src="../../scripts/fig13-straight.js" defer></script>
+<script>
+/* the menu marks the section being read; "Open all the working" opens every fold; a link to the closed films list opens it */
+(function () {
+    var links = [].slice.call(document.querySelectorAll('.f13menu a'));
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    function mark() {
+        var y = window.innerHeight * 0.35, cur = -1;
+        secs.forEach(function (e, i) { if (e && e.getBoundingClientRect().top <= y) cur = i; });
+        links.forEach(function (a, i) { if (i === cur) { if (a.getAttribute('aria-current') !== 'true') { var m = a.parentNode; m.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); } a.setAttribute('aria-current', 'true'); } else a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', mark, { passive: true }); window.addEventListener('load', mark); mark();
+    var b = document.querySelector('[data-open-working]');
+    if (b) b.addEventListener('click', function () {
+        var x = [].slice.call(document.querySelectorAll('button')).filter(function (e) { return /Expand all|Alle aufklappen|توسيع الكل/.test(e.textContent); })[0];
+        if (x) x.click();
+    });
+    function films() { if (location.hash === '#films') { var d = document.getElementById('films'); if (d) d.open = true; } }
+    window.addEventListener('hashchange', films); films();
+})();
+</script>
 <script>
 (() => {
 'use strict';
