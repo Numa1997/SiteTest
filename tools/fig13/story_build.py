@@ -460,7 +460,7 @@ HEAD = '''<article class="paper" id="paper" aria-labelledby="paper-title">
 # ids outside the article that the chapters may link to (the stations and the films panel above it)
 OUTSIDE_IDS = {'films', 'sheet', 'eye', 'straight', 'sixty', 'families', 'catalogue', 'ratios', 'shapes', 'butterfly', 'hunt', 'catch', 'start', 'zoom-title'}
 ADDED_0 = ''
-NOT_YET_TRANSLATED = {'D'}   # English only until the German and Arabic pieces exist: translate="no" keeps tools/i18n/build.py from failing
+NOT_YET_TRANSLATED = set()   # chapters kept English-only with translate="no" until their German and Arabic pieces exist (none since 15 Dec 2026: Appendix D is translated)
 
 ORG = lambda n: read('tools/fig13/organiser/' + n)
 STORY = lambda n: read('tools/fig13/story/' + n)
