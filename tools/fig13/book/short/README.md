@@ -1,7 +1,7 @@
 # The short Fig. 13 book
 
 A book of about 250 pages (16 × 24 cm) made from the same chapter Markdown as the live Fig. 13 page
-(`notes/fig13/readability/chapters/*.md`): every chapter with its whole working (problems, data notes and per-chapter sources stay on the page), six plates each followed by a page that says how to read it,
+(`notes/fig13/readability/chapters/*.md`; since 15 December 2026 including appendix D, "How it was computed on Kaggle", set in the main text after appendix A): every chapter with its whole working (problems, data notes and per-chapter sources stay on the page), six plates each followed by a page that says how to read it,
 the fifteen films as stills with codes that play them, the sources at the end. State and decisions:
 `notes/fig13/book/short-book.md`.
 

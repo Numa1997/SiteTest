@@ -160,7 +160,7 @@ def prepare(build, num, title, text):
     keep = []
     text = table_widths(text)
     # anchor notes outside displays are for the page build, not the reader
-    text = re.sub(r'`% anchor [0-9A-C]+:[\w-]+`|<!-- anchor [0-9A-C]+:[\w-]+ -->|\(anchor [0-9A-C]+:[\w-]+\)|^% anchor [0-9A-C]+:[\w-]+\s*$',
+    text = re.sub(r'`% anchor [0-9A-D]+:[\w-]+`|<!-- anchor [0-9A-D]+:[\w-]+ -->|\(anchor [0-9A-D]+:[\w-]+\)|^% anchor [0-9A-D]+:[\w-]+\s*$',
                   '', text, flags=re.M)
 
     def put(s):
@@ -184,12 +184,12 @@ def prepare(build, num, title, text):
         if kind == 'eq': return put('\\eqref{%s}' % eqlabel(n))
         if kind == 'table': return put('Table~%s' % n)
         return put('\\S\\,%s' % n)
-    text = re.sub(r'\s?\(?\{([0-9A-C]+:[\w-]+)\}\)?', lambda m: ' ' + anc(m), text)
-    text = re.sub(r'(?<![\w.])\(([0-9]{1,2}|[ABC])\.([0-9]{1,2}[a-z]?)\)',
+    text = re.sub(r'\s?\(?\{([0-9A-D]+:[\w-]+)\}\)?', lambda m: ' ' + anc(m), text)
+    text = re.sub(r'(?<![\w.])\(([0-9]{1,2}|[ABCD])\.([0-9]{1,2}[a-z]?)\)',
                   lambda m: put('\\eqref{%s}' % eqlabel(m.group(1) + '.' + m.group(2)))
                   if m.group(1) + '.' + m.group(2) in build.tags else m.group(0), text)
     # headings: "## 1.3 Where the parts are" -> section without the typed number (LaTeX numbers them itself)
-    text = re.sub(r'^(#{2,3})\s+[0-9A-C]+\.[0-9]+(?:\.[0-9]+)?\s+', r'\1 ', text, flags=re.M)
+    text = re.sub(r'^(#{2,3})\s+[0-9A-D]+\.[0-9]+(?:\.[0-9]+)?\s+', r'\1 ', text, flags=re.M)
     return text, keep
 
 
@@ -205,7 +205,7 @@ def convert(build, num, title, text):
                  if m.group(2).count('>{') >= 5 else m.group(1), tex, flags=re.S)
     tex = re.sub(r'QKEEP(\d+)QKEEP', lambda m: keep[int(m.group(1))], tex)
     title = unicode_math(title.replace('&', '\\&'))
-    head = '\\appchapter{%s}{%s}' % (num, title) if num in 'ABC' else '\\storychapter{%s}{%s}' % (num, title)
+    head = '\\appchapter{%s}{%s}' % (num, title) if num in 'ABCD' else '\\storychapter{%s}{%s}' % (num, title)
     return head + '\n\\label{ch:%s}\n' % num + tex
 
 
