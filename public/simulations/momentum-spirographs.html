@@ -198,6 +198,50 @@
         .films-index b { font: 500 12px var(--mono); color: var(--wine, #7a1f2b); padding-top: 3px; }
         .films-index time { font: 12px var(--mono); color: var(--muted, #6b5b52); padding-top: 3px; }
         .films-index em { grid-column: 2 / 4; font: normal 12px var(--mono); color: var(--muted, #6b5b52); }
+        /* the page's map (15 December 2026): a menu that sticks to the top, and six numbered sections, each with one plain line of purpose */
+        .f13menu { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; margin: 0 0 22px; padding: 8px 0; background: var(--paper); border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
+        .f13menu::-webkit-scrollbar { display: none; }
+        .f13menu a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--ink-2); font: 500 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+        .f13menu a:hover { border-color: var(--accent); }
+        .f13menu a[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: #fffaf3; }
+        .f13sec { margin: 0 0 40px; scroll-margin-top: 64px; }
+        .f13sec__head { margin: 0 0 14px; max-width: 860px; }
+        .f13sec__k { margin: 0 0 4px; font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+        .f13sec__head h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 36px; font-weight: 400; line-height: 1.1; color: var(--ink); }
+        .f13sec__say { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-3); }
+        .f13sec__more { margin: 14px 0 0; font-size: 15px; color: var(--ink-3); }
+        .f13sec--story { margin-bottom: 8px; }
+        .f13sec--hub { padding-top: 28px; border-top: 1px solid var(--rule); }
+        .f13sec--hub p { max-width: 860px; }
+        .f13start .sfilm--next { margin-top: 18px; }
+        .f13hub { margin: 28px 0 0; }
+        .f13hub h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 26px; font-weight: 400; }
+        .f13hub > p { margin: 0 0 10px; color: var(--ink-3); }
+        .f13cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+        .f13cards a { display: block; height: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; }
+        .f13cards a:hover { border-color: var(--accent); }
+        .f13cards b { display: block; margin-bottom: 2px; font: 500 13px var(--mono); letter-spacing: .04em; color: var(--accent); }
+        .f13cards span { font-size: 15px; line-height: 1.4; color: var(--ink-3); }
+        .f13rows { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0 28px; }
+        .f13rows a { display: grid; grid-template-columns: 2.2em 1fr; gap: 0 10px; padding: 9px 0; border-top: 1px solid var(--rule-soft); color: var(--ink); text-decoration: none; }
+        .f13rows a:hover span { text-decoration: underline; }
+        .f13rows b { font: 500 12px var(--mono); color: var(--accent); padding-top: 3px; }
+        .f13rows em { grid-column: 2; font: normal 12px var(--mono); color: var(--muted); }
+        .psec__purpose { margin: 2px 0 14px; font-size: 16.5px; font-style: italic; line-height: 1.45; color: var(--ink-3); }
+        details.films-index { margin: 22px 0 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); padding: 0 14px; }
+        details.films-index > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font: 500 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+        details.films-index[open] > summary { border-bottom: 1px solid var(--rule); margin-bottom: 10px; }
+        details.films-index ol { margin-bottom: 12px; }
+        @media (max-width: 640px) {
+            .f13menu { margin: 0 -16px 18px; padding: 6px 16px; }
+            .f13sec { margin-bottom: 30px; scroll-margin-top: 58px; }
+            .f13sec__head h2 { font-size: 29px; }
+            .f13sec__say { font-size: 16px; }
+            .f13cards { grid-template-columns: 1fr; }
+            .f13rows { grid-template-columns: 1fr; }
+            .f13page .sim__head { margin-bottom: 6px; }
+            .f13page .sim__num { display: none; }
+        }
         /* the parts of the story, each opened by a band; "the working": the closed parts of a chapter; the key result open */
         .story-part { margin: 56px 0 18px; padding: 22px 24px; border-radius: 14px; background: #140d10; color: #f5f1ea; scroll-margin-top: 8px; }
         .story-part__k { margin: 0; font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #e2a2aa; }
@@ -410,9 +454,26 @@
             <h1>Spirographs in Momentum Space<span class="dot">.</span></h1>
         </div>
 
-        <section class="f13start" id="start" aria-label="Start here">
-            <figure class="sfilm sfilm--tall sfilm--start" id="film-15">
-                <figcaption class="sfilm__head"><span class="sfilm__k">Start here · Film 15 · 9:04 · no physics needed</span><span class="sfilm__t">A swing you can’t predict</span></figcaption>
+        <nav class="f13menu" data-fold-bar aria-label="This page">
+            <a href="#start">Watch</a><a href="#explore">Explore</a><a href="#story">Understand</a><a href="#derivations">Derivations</a><a href="#computing">Computing</a><a href="#downloads">Downloads</a>
+        </nav>
+
+        <section class="f13sec f13start" id="start" aria-labelledby="watch-title">
+            <header class="f13sec__head"><p class="f13sec__k">1 · Watch</p><h2 id="watch-title">Watch the eye appear</h2>
+            <p class="f13sec__say">Start with this film. It shows when a swing stops being predictable, strike by strike, and why the map of strikes looks like an eye.</p></header>
+            <figure class="sfilm sfilm--tall sfilm--start" id="film-start">
+                <figcaption class="sfilm__head"><span class="sfilm__k">Start here · Film 14 · 6:22 · no physics needed</span><span class="sfilm__t">One kick, one map, one book: watch the eye appear</span></figcaption>
+                <div class="sfilm__body">
+                    <div class="sfilm__stage"><video controls preload="none" playsinline poster="../images/fig13/films/14.webp" src="/r2/data/fig13/fractal-time/runs/film-combined-v2/fig13-one-kick-one-map-one-book-v2.mp4" width="1080" height="1920"></video></div>
+                    <div class="sfilm__text">
+                        <p><b>What it shows.</b> Strike a double pendulum once, from hanging still, and start a twin a hair away. At some moment the twins part ways. Every possible strike is one point of a map (across: the push on the upper rod; up: the push on the lower rod), and the point lights up at the moment its twin parts. The map fills in like an eye: calm strikes stay dark, chaotic ones light up early.</p>
+                        <p><b>The colours.</b> They give the time of parting, on a logarithmic clock so that seconds and minutes both show: yellow soonest, then orange, red, dark red latest; black means the twins had not parted by the end of the watch. They never mean height.</p>
+                        <p><b>What to watch for.</b> The map fills fast between 3 s and 10 s and hardly at all after 100 s. The film then turns the map into a book of strobe pages: calm motions stay on smooth curves, chaotic ones spray dots. Chapter 15 explains it, with the numbers.</p>
+                    </div>
+                </div>
+            </figure>
+            <figure class="sfilm sfilm--tall sfilm--next" id="film-15">
+                <figcaption class="sfilm__head"><span class="sfilm__k">Watch next · Film 15 · 9:04 · the same story in plain words</span><span class="sfilm__t">A swing you can’t predict</span></figcaption>
                 <div class="sfilm__body">
                     <div class="sfilm__stage"><video controls preload="none" playsinline poster="../images/fig13/films/15.webp" src="/r2/data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4" width="1080" height="1920"></video></div>
                     <div class="sfilm__text">
@@ -428,16 +489,41 @@
                     </div>
                 </div>
             </figure>
+            <p class="f13sec__more">More to watch: <a href="#fig-20-4">the eye over an hour (Figure 20.4, in Part VI)</a> · <a href="#films">all fifteen films, each in its chapter</a>.</p>
+            <!-- films-index: written by tools/fig13/story_build.py -->
+            <details class="films-index" id="films">
+                <summary>All fifteen films, each in its chapter</summary>
+                <p>Every film plays in the chapter it illustrates, with what it shows and what to watch for. Films 1 to 13 are drawn live in your browser while they play; 13, 14 and 15 are also recordings. Tap one to go to it.</p>
+                <ol>
+                    <li><a href="#film-1"><b>1</b><span>For رِيمْ: two words written by turning arrows</span><time>1:28</time><em>chapter 13</em></a></li>
+                    <li><a href="#film-2"><b>2</b><span>The butterfly built by hand from its two waves</span><time>1:05</time><em>chapter 11</em></a></li>
+                    <li><a href="#film-3"><b>3</b><span>The catch: out of chaos, onto the butterfly</span><time>0:30</time><em>chapter 14</em></a></li>
+                    <li><a href="#film-4"><b>4</b><span>The dive: from the sheet into one cell</span><time>0:52</time><em>chapter 2</em></a></li>
+                    <li><a href="#film-5"><b>5</b><span>One motion, six pictures</span><time>1:27</time><em>chapter 11</em></a></li>
+                    <li><a href="#film-6"><b>6</b><span>One motion, six pictures, wide</span><time>1:27</time><em>chapter 11</em></a></li>
+                    <li><a href="#film-7"><b>7</b><span>Turning the paper: a wheel</span><time>0:28</time><em>chapter 11</em></a></li>
+                    <li><a href="#film-8"><b>8</b><span>Turning the paper: the butterfly</span><time>0:33</time><em>chapter 11</em></a></li>
+                    <li><a href="#film-9"><b>9</b><span>The bell above the floor</span><time>0:30</time><em>chapter 13</em></a></li>
+                    <li><a href="#film-10"><b>10</b><span>Why the map is an eye, and how it is straightened</span><time>2:10</time><em>chapter 6</em></a></li>
+                    <li><a href="#film-11"><b>11</b><span>Spin and fold in a real pendulum</span><time>1:57</time><em>chapter 8</em></a></li>
+                    <li><a href="#film-12"><b>12</b><span>The eye, derived step by step</span><time>7:25</time><em>chapter 9</em></a></li>
+                    <li><a href="#film-13"><b>13</b><span>A ruler for the pendulum: ellipse, dome, islands</span><time>9:03</time><em>chapter 17</em></a></li>
+                    <li><a href="#film-14"><b>14</b><span>One kick, one map, one book: the parting time</span><time>6:22</time><em>chapter 15</em></a></li>
+                    <li><a href="#film-15"><b>15</b><span>A swing you can’t predict: start here</span><time>9:04</time><em>top of the page</em></a></li>
+                </ol>
+            </details>
+            <!-- /films-index -->
         </section>
 
+        <section class="f13sec" id="explore" aria-labelledby="explore-title">
+            <header class="f13sec__head"><p class="f13sec__k">2 · Explore</p><h2 id="explore-title">Play with the real pendulums</h2>
+            <p class="f13sec__say">Every cell is one double pendulum, struck once and computed live. Tap a cell, drag the ring, or press a “Try this” button; each says what to look at.</p></header>
         <div class="f13">
             <div class="f13__intro">
                 <p class="sim__lede">A hundred double pendulums hang still, and each is given a different kick. The tip of each one draws its own curve: a tidy rosette where the motion is regular, a tangle where it is chaotic. Every curve is computed live from Hamilton's equations.</p>
                 <div class="f13__introside">
                     <p class="dedication">To Rim</p>
-                    <ul class="onpage" aria-label="On this page">
-                        <li><a href="#start">Start here</a></li><li><a href="#sheet">The sheet</a></li><li><a href="#films">The films</a></li><li><a href="#story-part-0">I · Foundations</a></li><li><a href="#story-part-5">II · Twins and the eye</a></li><li><a href="#story-part-9">III · Hard strikes, other rods, the tip</a></li><li><a href="#story-part-12">IV · Closed orbits, the butterfly, the catch</a></li><li><a href="#story-part-15">V · The parting time</a></li><li><a href="#story-part-18">VI · The border and the long watch</a></li><li><a href="#story-part-a">Appendices</a></li>
-                    </ul>
+                    
                 </div>
             </div>
 
@@ -558,35 +644,32 @@
             </div>
         </div>
 
-        <!-- films-index: written by tools/fig13/story_build.py -->
-        <section class="films-index" id="films" aria-labelledby="films-title">
-            <h2 id="films-title">The fifteen films, each in its place</h2>
-            <p>Every film plays in the chapter it illustrates, with what it shows and what to watch for. Films 1 to 13 are drawn live in your browser while they play; 13, 14 and 15 are also recordings. Tap one to go to it.</p>
-            <ol>
-                <li><a href="#film-1"><b>1</b><span>For رِيمْ: two words written by turning arrows</span><time>1:28</time><em>chapter 13</em></a></li>
-                <li><a href="#film-2"><b>2</b><span>The butterfly built by hand from its two waves</span><time>1:05</time><em>chapter 11</em></a></li>
-                <li><a href="#film-3"><b>3</b><span>The catch: out of chaos, onto the butterfly</span><time>0:30</time><em>chapter 14</em></a></li>
-                <li><a href="#film-4"><b>4</b><span>The dive: from the sheet into one cell</span><time>0:52</time><em>chapter 2</em></a></li>
-                <li><a href="#film-5"><b>5</b><span>One motion, six pictures</span><time>1:27</time><em>chapter 11</em></a></li>
-                <li><a href="#film-6"><b>6</b><span>One motion, six pictures, wide</span><time>1:27</time><em>chapter 11</em></a></li>
-                <li><a href="#film-7"><b>7</b><span>Turning the paper: a wheel</span><time>0:28</time><em>chapter 11</em></a></li>
-                <li><a href="#film-8"><b>8</b><span>Turning the paper: the butterfly</span><time>0:33</time><em>chapter 11</em></a></li>
-                <li><a href="#film-9"><b>9</b><span>The bell above the floor</span><time>0:30</time><em>chapter 13</em></a></li>
-                <li><a href="#film-10"><b>10</b><span>Why the map is an eye, and how it is straightened</span><time>2:10</time><em>chapter 6</em></a></li>
-                <li><a href="#film-11"><b>11</b><span>Spin and fold in a real pendulum</span><time>1:57</time><em>chapter 8</em></a></li>
-                <li><a href="#film-12"><b>12</b><span>The eye, derived step by step</span><time>7:25</time><em>chapter 9</em></a></li>
-                <li><a href="#film-13"><b>13</b><span>A ruler for the pendulum: ellipse, dome, islands</span><time>9:03</time><em>chapter 17</em></a></li>
-                <li><a href="#film-14"><b>14</b><span>One kick, one map, one book: the parting time</span><time>6:22</time><em>chapter 15</em></a></li>
-                <li><a href="#film-15"><b>15</b><span>A swing you can’t predict: start here</span><time>9:04</time><em>top of the page</em></a></li>
-            </ol>
+
+            <div class="f13hub" id="stations">
+                <h3>Five live stations, each where its chapter explains it</h3>
+                <p>Each has its bars explained and settings to try. A tap opens it in place.</p>
+                <ul class="f13cards">
+                    <li><a href="#shapes"><b>Shape slider</b><span>Change the two rods’ mass and length and watch the eye change. Chapter 10.</span></a></li>
+                    <li><a href="#butterfly"><b>The butterfly</b><span>Turn a wave into a drawing, with a wheel or the pendulum. Chapter 11.</span></a></li>
+                    <li><a href="#hunt"><b>Closed drawings</b><span>The garden of rare orbits that close; put one on the bench. Chapter 12.</span></a></li>
+                    <li><a href="#catch"><b>The catch</b><span>A motor at the pin catches a tumbling pendulum onto the butterfly. Chapter 14.</span></a></li>
+                    <li><a href="#eye-live"><b>The hour, played back</b><span>An hour of parting, shown in 39 s. Chapter 20.</span></a></li>
+                </ul>
+            </div>
         </section>
-        <!-- /films-index -->
+
+        <div class="f13sec f13sec--story" id="story">
+            <header class="f13sec__head"><p class="f13sec__k">3 · Understand</p><h2>The story, chapter by chapter</h2>
+            <p class="f13sec__say">The whole argument in plain words, from the machine to the fractal border. Pictures, films and results are open; the algebra waits in folds marked “The working”, one tap each.</p></header>
+        </div>
+
+
 
         <article class="paper" id="paper" aria-labelledby="paper-title">
 <header class="paper__head">
-<p class="paper__kicker">The story · Fig. 13 · six parts, 22 chapters and three appendices · each chapter shows its picture, films and key result; the algebra waits in the closed parts marked “the working”</p>
+<p class="paper__kicker">The story · Fig. 13 · six parts, 22 chapters and four appendices</p>
 <h2 class="paper__title" id="paper-title">Strike a pendulum once: when can you predict it, and why?</h2>
-<p class="paper__by">Numa Koudsie · rewritten as one story, 12 December 2026 · the picture is 2swap's idea; the derivations and measurements are our own · built from <code>notes/fig13/readability/chapters/</code> by <code>tools/fig13/story_build.py</code></p>
+<p class="paper__by">Numa Koudsie · the picture is 2swap's idea; the derivations and measurements are our own</p>
 <div class="paper__abstract"><b>Abstract.</b> Fig. 13 shows a hundred double pendulums, each hanging still and struck once. A cell's place is the strike it received;
 the drawing inside is the path of its tip. Behind them glows a map of 921 600 more strikes, each watched for 6.67 s beside
 a twin started \(10^{-4}\) rad apart: bright where the twins soon drift apart. A strike counts as <b>chaotic by the glow</b>
@@ -647,6 +730,7 @@ map to 3900 s, show calm islands in a chaotic sea.</div>
 
 <section class="psec is-story" id="ch-0">
 <h3><span class="psec__n">00</span>What you are looking at</h3>
+<p class="psec__purpose">Read this first: what the picture is, how to use the page, and the plan of the story.</p>
 <h4 id="s-0-1"><span class="psub__n">0.1</span>The picture</h4>
 <span class="panchor" id="n-picture"></span>
 <p>Hang a hundred identical double pendulums in a hall, in ten rows of ten, and give each one a different tap, all in the
@@ -902,6 +986,7 @@ read, so the scene at 7:08 to 7:20 rests on the page; the video was not watched.
 <section class="psec is-story" id="ch-1">
 <h3><span class="psec__n">01</span>The machine</h3>
 <span class="panchor" id="n-model"></span>
+<p class="psec__purpose">Meet the machine: two rods on a pin, their energy, and the equations that move them.</p>
 <h4 id="s-1-1"><span class="psub__n">1.1</span>The picture</h4>
 <p>Stand on one leg and swing the other. Your thigh turns about the hip, your shin about the knee. Let the leg hang loose and
 give it a small push: thigh and shin sway together, and after a while the sway passes back and forth between them. Now snap
@@ -1217,6 +1302,7 @@ abstract <a href="https://www.imperial.ac.uk/~jswlamb/papers/survey.abs">https:/
 <section class="psec is-story" id="ch-2">
 <h3><span class="psec__n">02</span>The strike and the sheet of strikes</h3>
 <span class="panchor" id="n-sheet"></span>
+<p class="psec__purpose">What a strike is, and how a whole sheet of strikes becomes one picture.</p>
 <h4 id="s-2-1"><span class="psub__n">2.1</span>The picture</h4>
 <p>Hang a hundred identical pendulums in a hall, in ten rows of ten, and give each one a different tap. Where a pendulum hangs
 in the hall tells you how it was tapped. Along a row, from left to right, the tap on the upper rod runs from hard to the
@@ -1395,6 +1481,7 @@ form, used for small oscillations), <a href="https://www.damtp.cam.ac.uk/user/to
 
 <section class="psec is-story" id="ch-3">
 <h3><span class="psec__n">03</span>Small swings</h3>
+<p class="psec__purpose">What the pendulum does for small swings, where nothing is chaotic yet.</p>
 <h4 id="s-3-1"><span class="psub__n">3.1</span>The picture</h4>
 <p>Tap a hanging double pendulum lightly and watch. The motion looks untidy at first, but after a few swings you can see two
 rhythms in it. One is a slow, calm sway in which both rods lean to the same side together, almost as if the pendulum
@@ -1579,6 +1666,7 @@ chaotic layers), <a href="http://www.scholarpedia.org/article/Hamiltonian_system
 
 <section class="psec is-story" id="ch-4">
 <h3><span class="psec__n">04</span>Phase space in one chapter</h3>
+<p class="psec__purpose">The map of all motions of a pendulum (phase space), in one chapter.</p>
 <h4 id="s-4-1"><span class="psub__n">4.1</span>The picture: a map of all possible states</h4>
 <p>A weather map shows, at every place, which way the wind blows. Drop a leaf anywhere and the map tells you where it drifts.
 The pendulum has such a map too, but its "places" are states. A state \(\mathbf z = (\theta_1, \theta_2, p_1, p_2)\) is four numbers
@@ -1937,6 +2025,7 @@ determinant = 3/√7 = 1.134</pre>
 
 <section class="psec is-story" id="ch-5">
 <h3><span class="psec__n">05</span>How to tell order from chaos: twins</h3>
+<p class="psec__purpose">How to tell order from chaos: start a twin a hair away and time the moment they part.</p>
 <h4 id="s-5-1"><span class="psub__n">5.1</span>The picture</h4>
 <span class="panchor" id="t-picture"></span>
 <p>Drop two leaves side by side into a mountain stream. In a calm pool they drift together for minutes, drawing apart only
@@ -2191,6 +2280,7 @@ Trans. Moscow Math. Soc. 19 (1968) 197–231. Cited through ChaosBook remark 6.1
 <section class="psec is-story" id="ch-6">
 <h3><span class="psec__n">06</span>The eye: pupil and iris</h3>
 <span class="panchor" id="n-eye"></span>
+<p class="psec__purpose">Why the map of strikes looks like an eye, with a dark pupil and a bright iris.</p>
 <h4 id="s-6-1"><span class="psub__n">6.1</span>The picture</h4>
 <p>Throw a ball up a hill whose top is a narrow ridge. Thrown gently, it rolls up, stops, and rolls back: you can say where it
 will be in a minute. Thrown much too hard, it flies over the ridge and on down the other side: again you can say. Thrown
@@ -2375,6 +2465,7 @@ arXiv:2312.13436 (2023), abstract. <a href="https://arxiv.org/abs/2312.13436">ht
 <section class="psec is-story" id="ch-7">
 <h3><span class="psec__n">07</span>Why the eye leans</h3>
 <span class="panchor" id="n-straight"></span>
+<p class="psec__purpose">Why the eye leans to one side, and how to measure the lean.</p>
 <h4 id="s-7-1"><span class="psub__n">7.1</span>The picture</h4>
 <p>Carry a child on your shoulders and let someone give the child a shove in the back. The child goes forward, but its legs,
 pressed against your chest, push you backwards. Two bodies joined at one point cannot be pushed one at a time.</p>
@@ -2559,6 +2650,7 @@ proper orthogonal if det R = +1"; used for Rot; the two-line proof that such a 2
 
 <section class="psec is-story" id="ch-8">
 <h3><span class="psec__n">08</span>Spin and fold: the eye straightened</h3>
+<p class="psec__purpose">Turn the eye upright with two new axes, spin and fold, where energies simply add.</p>
 <h4 id="s-8-1"><span class="psub__n">8.1</span>The picture</h4>
 <p>Two people dance. You can describe the dance by where each of them stands, or by where the couple's middle is and how far
 apart the two are. Nothing about the dance changes; only the description does, and the second is often the simpler one,
@@ -2852,6 +2944,7 @@ check points to Tong <a href="#s-2-5">§2.5</a> for that idea (located by that t
 <section class="psec is-story" id="ch-9">
 <h3><span class="psec__n">09</span>Gravity off: the streaks at 60°</h3>
 <span class="panchor" id="n-x"></span>
+<p class="psec__purpose">Switch gravity off, and the dark streaks stand at exactly 60°.</p>
 <h4 id="s-9-1"><span class="psub__n">9.1</span>The picture</h4>
 <p>A figure skater spins with her arms out. She pulls them in and spins much faster. Nobody pushed her: her angular momentum
 is the same before and after, but with her arms in she is a thinner body, easier to turn, and turning a thin body with
@@ -3295,6 +3388,7 @@ journal version was not opened.</li>
 <section class="psec is-story" id="ch-10">
 <h3><span class="psec__n">10</span>Other rods: two numbers, not five</h3>
 <span class="panchor" id="n-ratios"></span>
+<p class="psec__purpose">Change the rods: only two numbers matter, the mass ratio and the length ratio.</p>
 <h4 id="s-10-1"><span class="psub__n">10.1</span>The picture</h4>
 <p>A model railway is built at 1:87 and still looks like a railway. A double pendulum scales the same way, only more
 strictly. Make both rods twice as long and every motion is the same motion, larger and slower. Make both twice as heavy
@@ -3724,6 +3818,7 @@ largest at equal lengths, point masses). <a href="https://arxiv.org/abs/2403.070
 
 <section class="psec is-story" id="ch-11">
 <h3><span class="psec__n">11</span>What the tip draws</h3>
+<p class="psec__purpose">What the tip of the pendulum draws: rosettes, petals, the wave and the bell.</p>
 <h4 id="s-11-1"><span class="psub__n">11.1</span>The picture</h4>
 <p>Put your forearm in line with your upper arm: your hand is as far from your shoulder as it can be. Fold the elbow all the
 way and your hand comes back to the shoulder. Now keep turning the forearm the same way, as if the elbow had no stop: the
@@ -4000,6 +4095,7 @@ hyperelliptic functions. Read.</li>
 <h3><span class="psec__n">12</span>Closed orbits and their stability</h3>
 <span class="panchor" id="part-iii"></span>
 <span class="panchor" id="h-g"></span>
+<p class="psec__purpose">The rare strikes whose drawing closes on itself, and whether they are stable.</p>
 <h4 id="s-12-1"><span class="psub__n">12.1</span>The picture</h4>
 <p>Push a child on a swing once and step back. If you could switch off the air and the friction in the chains, the swing
 would come back to your hand at the same height, with the same speed, every period, for ever. Its motion is <b>closed</b>:
@@ -4435,6 +4531,7 @@ and <a href="#s-4-5">§4.5</a> "Poincaré–Birkhoff theorem" (<a href="https://
 <h3><span class="psec__n">13</span>The butterfly</h3>
 <span class="panchor" id="part-ii"></span>
 <span class="panchor" id="h-bfly"></span>
+<p class="psec__purpose">The most famous closed drawing: the butterfly, and why it has 24 lobes.</p>
 <h4 id="s-13-1"><span class="psub__n">13.1</span>The picture</h4>
 <p>Tie a conker to a string, hold the end loosely and whirl it round fast. Your hand is not still: it swings in a small, slow
 circle of its own while the conker whips round many times. The whirl is fast, the swing of the hand is slow, and each
@@ -4731,6 +4828,7 @@ table (ν, t_c, r_w, ω_w) means these panels.</p>
 <section class="psec is-story" id="ch-14">
 <h3><span class="psec__n">14</span>Catching the butterfly</h3>
 <span class="panchor" id="part-iv"></span>
+<p class="psec__purpose">A motor at the top pin catches a tumbling pendulum onto the butterfly.</p>
 <h4 id="s-14-1"><span class="psub__n">14.1</span>The picture</h4>
 <span class="panchor" id="c-picture"></span>
 <p>A child on a playground swing who wants to go higher does not fight the swing. She waits for the right moment in each
@@ -5140,6 +5238,7 @@ controllability Gramian of linear control texts, not reopened here.</li>
 <section class="psec is-story" id="ch-15">
 <h3><span class="psec__n">15</span>The parting time as a map</h3>
 <span class="panchor" id="part-v"></span>
+<p class="psec__purpose">The parting time drawn as a map: a clock instead of a yes-or-no verdict.</p>
 <h4 id="s-15-1"><span class="psub__n">15.1</span>The picture</h4>
 <p>Drop two leaves side by side into a mountain stream. In a calm pool they drift together for minutes and only slowly draw
 apart. Over the rapids they are a metre apart within seconds. Now do it a million times, from a million starting places,
@@ -5395,6 +5494,7 @@ the height"; the wall is labelled "θ₂ = 0, our map".</p>
 <section class="psec is-story" id="ch-16">
 <h3><span class="psec__n">16</span>Where the strikes sit among all motions</h3>
 <span class="panchor" id="t-wall"></span>
+<p class="psec__purpose">Where the strikes we watch sit among all possible motions of the pendulum.</p>
 <h4 id="s-16-1"><span class="psub__n">16.1</span>The picture</h4>
 <p>A dancer is photographed by a strobe light: every flash catches her at one moment, and a hundred flashes on one plate show
 her whole dance at once. <a href="#ch-4">Chapter 4</a> built such a strobe for the pendulum <a href="#eq-4-5">(4.5)</a>: flash whenever the upper rod passes
@@ -5707,6 +5807,7 @@ orbits). The full text was not reached; the statements used here are taken from 
 
 <section class="psec is-story" id="ch-17">
 <h3><span class="psec__n">17</span>Why calm motions stay calm</h3>
+<p class="psec__purpose">Why calm motions stay calm: a ruler for the pendulum.</p>
 <h4 id="s-17-1"><span class="psub__n">17.1</span>The picture</h4>
 <p>A ball rolling in a bowl: the faster it goes, the lower it is. Speed and height trade, and the sum stays.</p>
 <p><a href="#ch-15">Chapter 15</a> found that some strikes do not part for the whole watch, and <a href="#ch-16">chapter 16</a> found these calm strikes strung along
@@ -6094,6 +6195,7 @@ papers were not opened.</li>
 <section class="psec is-story" id="ch-18">
 <h3><span class="psec__n">18</span>High energy: the four trunks ★</h3>
 <span class="panchor" id="t-tree"></span>
+<p class="psec__purpose">At high energy the hard strikes line up on four trunks.</p>
 <h4 id="s-18-1"><span class="psub__n">18.1</span>The picture</h4>
 <p>Throw a stick end over end, hard. It whirls like a propeller and lands somewhere you could have guessed, because at that
 speed its weight hardly bends the spin. Throw it gently and the weight takes over: it tumbles, and where it tumbles to
@@ -6362,6 +6464,7 @@ at <a href="https://arxiv.org/abs/0711.4827">https://arxiv.org/abs/0711.4827</a>
 <section class="psec is-story" id="ch-19">
 <h3><span class="psec__n">19</span>Into a border: a fractal that looks straight ★</h3>
 <span class="panchor" id="t-border"></span>
+<p class="psec__purpose">Zoom into the border of the eye: a fractal that looks straight.</p>
 <h4 id="s-19-1"><span class="psub__n">19.1</span>The picture</h4>
 <p>A coastline measured with a 100 km ruler is shorter than the same coastline measured with a 1 km ruler, because the small
 ruler follows bays the big one stepped across. How fast the length grows as the ruler shrinks is the coastline's
@@ -6552,6 +6655,7 @@ A 99, 415 (1983): the original definition; not read (no open copy found), cited 
 <section class="psec is-story" id="ch-20">
 <h3><span class="psec__n">20</span>The disc map watched for an hour</h3>
 <span class="panchor" id="t-eye-long"></span>
+<p class="psec__purpose">Watch the disc map for an hour of pendulum time.</p>
 <h4 id="s-20-1"><span class="psub__n">20.1</span>The picture</h4>
 <p>A kitchen timer that runs one second fast in a minute is fine for an egg. On a marathon it is two minutes out. The longer
 the watch, the more the clock's own small errors count. A computed pendulum has such a clock: each step of the computation is
@@ -6777,6 +6881,7 @@ symplectic methods (by its place in the table of contents), not on RK4, and is n
 <h3><span class="psec__n">21</span>Limits and open questions</h3>
 <span class="panchor" id="n-limits"></span>
 <span class="panchor" id="t-limits"></span>
+<p class="psec__purpose">What this story cannot claim, and what is still open.</p>
 <h4 id="s-21-1"><span class="psub__n">21.1</span>The picture</h4>
 <p>A map of a coastline is honest when its legend says what scale it was drawn at, which survey it comes from and which bays
 were never visited. This chapter is that legend for the whole story. Each limit is stated once, with what it changes and the
@@ -6901,6 +7006,7 @@ friction: page sec. 38.</p>
 <section class="psec" id="ch-a">
 <h3><span class="psec__n">A</span>How the page computes</h3>
 <span class="panchor" id="n-method"></span>
+<p class="psec__purpose">How the page computes every number and picture it shows.</p>
 <h4 id="s-A-1"><span class="psub__n">A.1</span>The picture</h4>
 <p>A computer cannot follow a smooth motion. It walks the pendulum forward in small steps, like a hiker who looks at the slope
 under her feet, walks a little way in that direction, looks again, and so on. Each step is a little wrong, because the
@@ -7149,6 +7255,7 @@ projection is <a href="#ch-20">chapter 20</a>'s, which carries its source.</li>
 <section class="psec" id="ch-b">
 <h3><span class="psec__n">B</span>Equation to screen</h3>
 <span class="panchor" id="n-screen"></span>
+<p class="psec__purpose">The register from each equation to the code line and the pixel on screen.</p>
 <h4 id="s-B-1"><span class="psub__n">B.1</span>The picture</h4>
 <p>An instrument is only as honest as its legend. A barometer whose dial says "fair" and "stormy" but not "hPa" can be read,
 but not checked. This appendix is the legend of every picture on the Fig. 13 page: what each mark is, which equation draws it,
@@ -7395,6 +7502,7 @@ energy <a href="#eq-1-13">(1.13)</a>; <a href="#ch-1">chapter 1</a> owns the fac
 <span class="panchor" id="n-src"></span>
 <span class="panchor" id="h-src"></span>
 <span class="panchor" id="c-src"></span>
+<p class="psec__purpose">The sources used, and how far each was checked.</p>
 <p>One list for the whole story, sorted by author. Each entry gives the full reference, an open link where one exists, the
 places used and the chapters that use them, and how far the source was read:</p>
 <ul>
@@ -7470,6 +7578,7 @@ ChaosBook ch. 5 and 8 from chaosbook.org/chapters; Rafat et al. from arxiv.org/p
 
 <section class="psec" id="ch-d">
 <h3><span class="psec__n">D</span>How it was computed on Kaggle</h3>
+<p class="psec__purpose">How the long computations were run on Kaggle GPUs, step by step.</p>
 <p>Chapters 5 to 20 rest on numbers that no browser could produce: millions of pendulum pairs, each followed for minutes of
 pendulum time at steps of a thousandth of a second. This appendix says where those numbers were computed, with what, and
 how a reader can find the code, the machine, the time and the stored result of each one. It does not repeat the physics;
@@ -7650,6 +7759,60 @@ indexes <code>notes/fig13/runs/r2/*.json</code>.</p>
 </div>
 </div>
 </article>
+<!-- hubs: written by tools/fig13/story_build.py -->
+<section class="f13sec f13sec--hub" id="derivations" aria-labelledby="deriv-title">
+<header class="f13sec__head"><p class="f13sec__k">4 · Derivations</p><h2 id="deriv-title">Every equation, derived</h2>
+<p class="f13sec__say">All the algebra is written out. It sits inside the chapters, in folded parts marked “The working”: open one with a tap, or all of them with the button.</p></header>
+<p><button type="button" class="btn" data-open-working>Open all the working</button> <a class="btn btn--ghost" href="fig13/straightening-derivation.pdf">The eye derived in 17 pages (PDF)</a> <a class="btn btn--ghost" href="#film-12">The same derivation as a film</a></p>
+<ol class="f13rows">
+<li><a href="#ch-0"><b>0</b><span>What you are looking at</span></a></li>
+<li><a href="#ch-1"><b>1</b><span>The machine</span></a></li>
+<li><a href="#ch-2"><b>2</b><span>The strike and the sheet of strikes</span></a></li>
+<li><a href="#ch-3"><b>3</b><span>Small swings</span></a></li>
+<li><a href="#ch-4"><b>4</b><span>Phase space in one chapter</span></a></li>
+<li><a href="#ch-5"><b>5</b><span>How to tell order from chaos: twins</span></a></li>
+<li><a href="#ch-6"><b>6</b><span>The eye: pupil and iris</span></a></li>
+<li><a href="#ch-7"><b>7</b><span>Why the eye leans</span></a></li>
+<li><a href="#ch-8"><b>8</b><span>Spin and fold: the eye straightened</span></a></li>
+<li><a href="#ch-9"><b>9</b><span>Gravity off: the streaks at 60°</span></a></li>
+<li><a href="#ch-10"><b>10</b><span>Other rods: two numbers, not five</span></a></li>
+<li><a href="#ch-11"><b>11</b><span>What the tip draws</span></a></li>
+<li><a href="#ch-12"><b>12</b><span>Closed orbits and their stability</span></a></li>
+<li><a href="#ch-13"><b>13</b><span>The butterfly</span></a></li>
+<li><a href="#ch-14"><b>14</b><span>Catching the butterfly</span></a></li>
+<li><a href="#ch-15"><b>15</b><span>The parting time as a map</span></a></li>
+<li><a href="#ch-16"><b>16</b><span>Where the strikes sit among all motions</span></a></li>
+<li><a href="#ch-17"><b>17</b><span>Why calm motions stay calm</span></a></li>
+<li><a href="#ch-18"><b>18</b><span>High energy: the four trunks</span></a></li>
+<li><a href="#ch-19"><b>19</b><span>Into a border: a fractal that looks straight</span></a></li>
+<li><a href="#ch-20"><b>20</b><span>The disc map watched for an hour</span></a></li>
+<li><a href="#ch-21"><b>21</b><span>Limits and open questions</span></a></li>
+</ol>
+</section>
+<section class="f13sec f13sec--hub" id="computing" aria-labelledby="comp-title">
+<header class="f13sec__head"><p class="f13sec__k">5 · Computing</p><h2 id="comp-title">How every number was made</h2>
+<p class="f13sec__say">The code the page itself runs, the Kaggle GPU runs behind the long watches, and the table from each equation to the screen.</p></header>
+<ul class="f13cards">
+<li><a href="#ch-a"><b>Appendix A</b><span>How the page computes: the integrator, the steps, the checks.</span></a></li>
+<li><a href="#ch-d"><b>Appendix D</b><span>How the long computations were run on Kaggle, notebook by notebook.</span></a></li>
+<li><a href="#ch-b"><b>Appendix B</b><span>From each equation to the code line and the pixel.</span></a></li>
+<li><a href="#ch-c"><b>Appendix C</b><span>The sources, and how far each was checked.</span></a></li>
+</ul>
+</section>
+<section class="f13sec f13sec--hub" id="downloads" aria-labelledby="dl-title">
+<header class="f13sec__head"><p class="f13sec__k">6 · Downloads</p><h2 id="dl-title">Take it with you</h2>
+<p class="f13sec__say">The story as a PDF, the shorter book, the computation document and the films as files.</p></header>
+<ul class="f13cards f13cards--files">
+<li><a href="/r2/data/fig13/book/short-2026-12-13/fig13-short-book.pdf"><b>The short book</b><span>91 pages, 16 MB: the story’s main line, typeset.</span></a></li>
+<li><a href="/r2/data/fig13/pdf/2026-12-12/fig13-story.pdf"><b>The whole story as a PDF</b><span>Every chapter, 29 MB (12 December edition).</span></a></li>
+<li><a href="/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf"><b>The Kaggle computations</b><span>What was computed, where, and how, 162 kB.</span></a></li>
+<li><a href="fig13/straightening-derivation.pdf"><b>The eye derived</b><span>17 pages, from the Lagrangian to the 60° lines.</span></a></li>
+<li><a href="/r2/data/fig13/fractal-time/runs/film-combined-v2/fig13-one-kick-one-map-one-book-v2.mp4"><b>Film 14 (MP4)</b><span>One kick, one map, one book, 6:22.</span></a></li>
+<li><a href="/r2/data/fig13/fractal-time/2026-12-07/film-c/fig13-a-swing-you-cant-predict.mp4"><b>Film 15 (MP4)</b><span>A swing you can’t predict, 9:04.</span></a></li>
+<li><a href="/r2/data/fig13/fractal-time/2026-12-08/eye-in-time/eye-in-time-v4-1024.mp4"><b>The eye over an hour (MP4)</b><span>Figure 20.4, 3 900 s of pendulum time.</span></a></li>
+</ul>
+</section>
+<!-- /hubs -->
     </main>
 
     <script src="../scripts/fold.js"></script>
@@ -7661,6 +7824,26 @@ indexes <code>notes/fig13/runs/r2/*.json</code>.</p>
     <script src="../scripts/fig13-families.js" defer></script>
     <script src="../scripts/fig13-ratios.js" defer></script>
     <script src="../scripts/fig13-straight.js" defer></script>
+<script>
+/* the menu marks the section being read; "Open all the working" opens every fold; a link to the closed films list opens it */
+(function () {
+    var links = [].slice.call(document.querySelectorAll('.f13menu a'));
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    function mark() {
+        var y = window.innerHeight * 0.35, cur = -1;
+        secs.forEach(function (e, i) { if (e && e.getBoundingClientRect().top <= y) cur = i; });
+        links.forEach(function (a, i) { if (i === cur) { if (a.getAttribute('aria-current') !== 'true') { var m = a.parentNode; m.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); } a.setAttribute('aria-current', 'true'); } else a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', mark, { passive: true }); window.addEventListener('load', mark); mark();
+    var b = document.querySelector('[data-open-working]');
+    if (b) b.addEventListener('click', function () {
+        var x = [].slice.call(document.querySelectorAll('button')).filter(function (e) { return /Expand all|Alle aufklappen|توسيع الكل/.test(e.textContent); })[0];
+        if (x) x.click();
+    });
+    function films() { if (location.hash === '#films') { var d = document.getElementById('films'); if (d) d.open = true; } }
+    window.addEventListener('hashchange', films); films();
+})();
+</script>
 <script>
 (() => {
 'use strict';

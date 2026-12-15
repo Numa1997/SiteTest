@@ -146,3 +146,34 @@ PART_OPEN = {
            'an hour, and what this story cannot claim.', []),
     'A': ('', 'Appendices', 'How the page computes, the register from equation to screen, and the sources.', []),
 }
+
+
+# one plain line at the top of every chapter: what the reader gets from it (shown under the chapter title)
+CH_PURPOSE = {
+    '0': 'Read this first: what the picture is, how to use the page, and the plan of the story.',
+    '1': 'Meet the machine: two rods on a pin, their energy, and the equations that move them.',
+    '2': 'What a strike is, and how a whole sheet of strikes becomes one picture.',
+    '3': 'What the pendulum does for small swings, where nothing is chaotic yet.',
+    '4': 'The map of all motions of a pendulum (phase space), in one chapter.',
+    '5': 'How to tell order from chaos: start a twin a hair away and time the moment they part.',
+    '6': 'Why the map of strikes looks like an eye, with a dark pupil and a bright iris.',
+    '7': 'Why the eye leans to one side, and how to measure the lean.',
+    '8': 'Turn the eye upright with two new axes, spin and fold, where energies simply add.',
+    '9': 'Switch gravity off, and the dark streaks stand at exactly 60°.',
+    '10': 'Change the rods: only two numbers matter, the mass ratio and the length ratio.',
+    '11': 'What the tip of the pendulum draws: rosettes, petals, the wave and the bell.',
+    '12': 'The rare strikes whose drawing closes on itself, and whether they are stable.',
+    '13': 'The most famous closed drawing: the butterfly, and why it has 24 lobes.',
+    '14': 'A motor at the top pin catches a tumbling pendulum onto the butterfly.',
+    '15': 'The parting time drawn as a map: a clock instead of a yes-or-no verdict.',
+    '16': 'Where the strikes we watch sit among all possible motions of the pendulum.',
+    '17': 'Why calm motions stay calm: a ruler for the pendulum.',
+    '18': 'At high energy the hard strikes line up on four trunks.',
+    '19': 'Zoom into the border of the eye: a fractal that looks straight.',
+    '20': 'Watch the disc map for an hour of pendulum time.',
+    '21': 'What this story cannot claim, and what is still open.',
+    'A': 'How the page computes every number and picture it shows.',
+    'B': 'The register from each equation to the code line and the pixel on screen.',
+    'C': 'The sources used, and how far each was checked.',
+    'D': 'How the long computations were run on Kaggle GPUs, step by step.',
+}
