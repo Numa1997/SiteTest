@@ -1,0 +1,13 @@
+{
+ "id": "numakoudsie/fig-13-pendulum-shapes",
+ "title": "Fig 13 · other pendulum shapes (mu, lam)",
+ "code_file": "fig-13-pendulum-shapes.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

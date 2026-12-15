@@ -1,0 +1,13 @@
+{
+ "id": "numakoudsie/fig-13-islands",
+ "title": "Fig 13 · islands at 40 J",
+ "code_file": "fig-13-islands.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

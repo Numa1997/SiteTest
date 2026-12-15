@@ -1,0 +1,1331 @@
+{
+ "seconds": 178.9,
+ "groups": {
+  "index:control-40J-v4": {
+   "files": 2,
+   "bytes": 989118,
+   "size_ok": 2,
+   "sha_checked": 2,
+   "sha_ok": 2,
+   "bad": []
+  },
+  "index:control-40J": {
+   "files": 2,
+   "bytes": 1062434,
+   "size_ok": 2,
+   "sha_checked": 2,
+   "sha_ok": 2,
+   "bad": []
+  },
+  "index:derived-full": {
+   "files": 3,
+   "bytes": 33180415,
+   "size_ok": 3,
+   "sha_checked": 3,
+   "sha_ok": 3,
+   "bad": []
+  },
+  "index:eye-live-v1": {
+   "files": 274,
+   "bytes": 1049181984,
+   "size_ok": 274,
+   "sha_checked": 109,
+   "sha_ok": 109,
+   "bad": []
+  },
+  "index:film-combined-data": {
+   "files": 2,
+   "bytes": 182608,
+   "size_ok": 2,
+   "sha_checked": 2,
+   "sha_ok": 2,
+   "bad": []
+  },
+  "index:film-data-full-eye": {
+   "files": 15,
+   "bytes": 24421721,
+   "size_ok": 15,
+   "sha_checked": 15,
+   "sha_ok": 15,
+   "bad": []
+  },
+  "index:islands-film-data-v4": {
+   "files": 2,
+   "bytes": 5591046,
+   "size_ok": 2,
+   "sha_checked": 2,
+   "sha_ok": 2,
+   "bad": []
+  },
+  "index:islands-film-data": {
+   "files": 2,
+   "bytes": 4996465,
+   "size_ok": 2,
+   "sha_checked": 2,
+   "sha_ok": 2,
+   "bad": []
+  },
+  "index:kaggle-A1": {
+   "files": 12,
+   "bytes": 348379400,
+   "size_ok": 12,
+   "sha_checked": 10,
+   "sha_ok": 10,
+   "bad": []
+  },
+  "index:kaggle-A2": {
+   "files": 20,
+   "bytes": 182488873,
+   "size_ok": 20,
+   "sha_checked": 20,
+   "sha_ok": 20,
+   "bad": []
+  },
+  "index:kaggle-canti48": {
+   "files": 51,
+   "bytes": 99577981,
+   "size_ok": 51,
+   "sha_checked": 51,
+   "sha_ok": 51,
+   "bad": []
+  },
+  "index:kaggle-cdiag48": {
+   "files": 52,
+   "bytes": 99589467,
+   "size_ok": 52,
+   "sha_checked": 52,
+   "sha_ok": 52,
+   "bad": []
+  },
+  "index:kaggle-eyetime1": {
+   "files": 7,
+   "bytes": 15277704,
+   "size_ok": 7,
+   "sha_checked": 7,
+   "sha_ok": 7,
+   "bad": []
+  },
+  "index:kaggle-f-eye1": {
+   "files": 8,
+   "bytes": 52353216,
+   "size_ok": 8,
+   "sha_checked": 8,
+   "sha_ok": 8,
+   "bad": []
+  },
+  "index:kaggle-f-eye2": {
+   "files": 8,
+   "bytes": 52353231,
+   "size_ok": 8,
+   "sha_checked": 8,
+   "sha_ok": 8,
+   "bad": []
+  },
+  "index:kaggle-ft1": {
+   "files": 11,
+   "bytes": 116143518,
+   "size_ok": 11,
+   "sha_checked": 11,
+   "sha_ok": 11,
+   "bad": []
+  },
+  "index:kaggle-full-tails-r200": {
+   "files": 8,
+   "bytes": 47872477,
+   "size_ok": 8,
+   "sha_checked": 8,
+   "sha_ok": 8,
+   "bad": []
+  },
+  "index:kaggle-grid17": {
+   "files": 574,
+   "bytes": 2193091607,
+   "size_ok": 574,
+   "sha_checked": 574,
+   "sha_ok": 574,
+   "bad": []
+  },
+  "index:kaggle-lam48": {
+   "files": 100,
+   "bytes": 199168940,
+   "size_ok": 100,
+   "sha_checked": 100,
+   "sha_ok": 100,
+   "bad": []
+  },
+  "index:kaggle-mu48": {
+   "files": 100,
+   "bytes": 199168495,
+   "size_ok": 100,
+   "sha_checked": 100,
+   "sha_ok": 100,
+   "bad": []
+  },
+  "index:kaggle-one": {
+   "files": 6,
+   "bytes": 4152629,
+   "size_ok": 6,
+   "sha_checked": 6,
+   "sha_ok": 6,
+   "bad": []
+  },
+  "index:kaggle-r1-3d": {
+   "files": 10,
+   "bytes": 53812759,
+   "size_ok": 0,
+   "sha_checked": 0,
+   "sha_ok": 0,
+   "bad": [
+    {
+     "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_flipped_high.png",
+     "size": 677925,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_flipped_low.png",
+     "size": 394502,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_flipped_side.png",
+     "size": 537305,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_pv_upright_side.png",
+     "size": 400900,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_interactive_r1.html",
+     "size": 34380459,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-200J/tree_flipped_turntable_r1.mp4",
+     "size": 16472208,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_flipped_high.png",
+     "size": 395044,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_flipped_low.png",
+     "size": 180837,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_flipped_side.png",
+     "size": 216919,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/kaggle/r1/pictures/3d-0-600J/tree_pv_upright_side.png",
+     "size": 156660,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "index:kaggle-r1-pictures": {
+   "files": 6,
+   "bytes": 2698343,
+   "size_ok": 6,
+   "sha_checked": 6,
+   "sha_ok": 6,
+   "bad": []
+  },
+  "index:kaggle-r1": {
+   "files": 23,
+   "bytes": 174439907,
+   "size_ok": 23,
+   "sha_checked": 22,
+   "sha_ok": 22,
+   "bad": []
+  },
+  "index:kaggle-s1": {
+   "files": 7,
+   "bytes": 161262548,
+   "size_ok": 7,
+   "sha_checked": 5,
+   "sha_ok": 5,
+   "bad": []
+  },
+  "index:kaggle-t1": {
+   "files": 7,
+   "bytes": 12580436,
+   "size_ok": 7,
+   "sha_checked": 7,
+   "sha_ok": 7,
+   "bad": []
+  },
+  "index:kaggle-t2": {
+   "files": 12,
+   "bytes": 49716881,
+   "size_ok": 12,
+   "sha_checked": 12,
+   "sha_ok": 12,
+   "bad": []
+  },
+  "index:kaggle-trunk-edge-w1": {
+   "files": 14,
+   "bytes": 20160335,
+   "size_ok": 14,
+   "sha_checked": 14,
+   "sha_ok": 14,
+   "bad": []
+  },
+  "index:kaggle-v3": {
+   "files": 8,
+   "bytes": 199089751,
+   "size_ok": 8,
+   "sha_checked": 6,
+   "sha_ok": 6,
+   "bad": []
+  },
+  "index:kaggle-v4": {
+   "files": 6,
+   "bytes": 199071938,
+   "size_ok": 6,
+   "sha_checked": 4,
+   "sha_ok": 4,
+   "bad": []
+  },
+  "index:kaggle-v5": {
+   "files": 13,
+   "bytes": 597210960,
+   "size_ok": 13,
+   "sha_checked": 7,
+   "sha_ok": 7,
+   "bad": []
+  },
+  "index:kaggle-z1": {
+   "files": 17,
+   "bytes": 73054212,
+   "size_ok": 17,
+   "sha_checked": 17,
+   "sha_ok": 17,
+   "bad": []
+  },
+  "index:kaggle-z2": {
+   "files": 17,
+   "bytes": 186036368,
+   "size_ok": 17,
+   "sha_checked": 16,
+   "sha_ok": 16,
+   "bad": []
+  },
+  "index:kaggle-z3": {
+   "files": 23,
+   "bytes": 81451473,
+   "size_ok": 23,
+   "sha_checked": 23,
+   "sha_ok": 23,
+   "bad": []
+  },
+  "index:kaggle-z4": {
+   "files": 24,
+   "bytes": 85381637,
+   "size_ok": 24,
+   "sha_checked": 24,
+   "sha_ok": 24,
+   "bad": []
+  },
+  "index:topology-40J": {
+   "files": 8,
+   "bytes": 19597306,
+   "size_ok": 8,
+   "sha_checked": 8,
+   "sha_ok": 8,
+   "bad": []
+  },
+  "index:ratios-2026-12-03": {
+   "files": 202,
+   "bytes": 366352434,
+   "size_ok": 202,
+   "sha_checked": 202,
+   "sha_ok": 202,
+   "bad": []
+  },
+  "archive:fig-13-chaos-fractal-fine-and-deep/v1": {
+   "files": 23,
+   "bytes": 147882782,
+   "size_ok": 23,
+   "sha_checked": 23,
+   "sha_ok": 23,
+   "bad": []
+  },
+  "archive:fig-13-ratio-study-maps/v3": {
+   "files": 61,
+   "bytes": 206516619,
+   "size_ok": 61,
+   "sha_checked": 61,
+   "sha_ok": 61,
+   "bad": []
+  },
+  "archive:fig-13-divergence-time-and-ratio-study/v1": {
+   "files": 24,
+   "bytes": 468213854,
+   "size_ok": 24,
+   "sha_checked": 22,
+   "sha_ok": 22,
+   "bad": []
+  },
+  "archive:fig-13-fractal-time/v7": {
+   "files": 26,
+   "bytes": 174493150,
+   "size_ok": 26,
+   "sha_checked": 25,
+   "sha_ok": 25,
+   "bad": []
+  },
+  "archive:fig-13-fractal-tail/v10": {
+   "files": 16,
+   "bytes": 82485864,
+   "size_ok": 16,
+   "sha_checked": 16,
+   "sha_ok": 16,
+   "bad": []
+  },
+  "archive:fig-13-one/v1": {
+   "files": 8,
+   "bytes": 4164865,
+   "size_ok": 8,
+   "sha_checked": 8,
+   "sha_ok": 8,
+   "bad": []
+  },
+  "archive:fig-13-trunk-edge/v1": {
+   "files": 16,
+   "bytes": 20209869,
+   "size_ok": 16,
+   "sha_checked": 16,
+   "sha_ok": 16,
+   "bad": []
+  },
+  "archive:numakoudsie-fig-13-full-tails-eye1/v1": {
+   "files": 10,
+   "bytes": 52442315,
+   "size_ok": 10,
+   "sha_checked": 10,
+   "sha_ok": 10,
+   "bad": []
+  },
+  "archive:numakoudsie-fig-13-full-tails-eye2/v1": {
+   "files": 10,
+   "bytes": 52441878,
+   "size_ok": 10,
+   "sha_checked": 10,
+   "sha_ok": 10,
+   "bad": []
+  },
+  "archive:fig-13-full-tails-r200/v1": {
+   "files": 10,
+   "bytes": 47936908,
+   "size_ok": 10,
+   "sha_checked": 10,
+   "sha_ok": 10,
+   "bad": []
+  },
+  "archive:fig-13-curve/v1": {
+   "files": 54,
+   "bytes": 99602444,
+   "size_ok": 54,
+   "sha_checked": 54,
+   "sha_ok": 54,
+   "bad": []
+  },
+  "archive:fig-13-curve-b/v1": {
+   "files": 54,
+   "bytes": 99590076,
+   "size_ok": 54,
+   "sha_checked": 54,
+   "sha_ok": 54,
+   "bad": []
+  },
+  "archive:fig-13-eye-in-time/v1": {
+   "files": 9,
+   "bytes": 15291814,
+   "size_ok": 9,
+   "sha_checked": 9,
+   "sha_ok": 9,
+   "bad": []
+  },
+  "archive:fig-13-shape-grid/v1": {
+   "files": 576,
+   "bytes": 2193106634,
+   "size_ok": 576,
+   "sha_checked": 576,
+   "sha_ok": 576,
+   "bad": []
+  },
+  "archive:fig-13-eye-fill-1024/v2": {
+   "files": 5,
+   "bytes": 2892,
+   "size_ok": 5,
+   "sha_checked": 5,
+   "sha_ok": 5,
+   "bad": []
+  },
+  "archive:fig-13-eye-watch-to-7200/v1": {
+   "files": 122,
+   "bytes": 474473336,
+   "size_ok": 52,
+   "sha_checked": 52,
+   "sha_ok": 52,
+   "bad": [
+    {
+     "key": "data/fig13/fractal-time/runs/derived/deep/indicator/logs/kicks.log",
+     "size": 0,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0005040000.sha256",
+     "size": 65,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0005280000.npz",
+     "size": 24174642,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0005280000.sha256",
+     "size": 65,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0005520000.npz",
+     "size": 24174642,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0005520000.sha256",
+     "size": 65,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0005760000.npz",
+     "size": 24174642,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0005760000.sha256",
+     "size": 65,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0006000000.sha256",
+     "size": 65,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0006240000.npz",
+     "size": 24174642,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0006240000.sha256",
+     "size": 65,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0006480000.npz",
+     "size": 24174642,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0006480000.sha256",
+     "size": 65,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0006720000.npz",
+     "size": 24174642,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0006720000.sha256",
+     "size": 65,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0006960000.npz",
+     "size": 24174642,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0006960000.sha256",
+     "size": 65,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0007200000.sha256",
+     "size": 65,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0007440000.npz",
+     "size": 24174642,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-eye-watch-to-7200/v1/output/run/ckpt/k0007440000.sha256",
+     "size": 65,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "archive:fig-13-topology/v3": {
+   "files": 12,
+   "bytes": 19466186,
+   "size_ok": 12,
+   "sha_checked": 12,
+   "sha_ok": 12,
+   "bad": []
+  },
+  "archive:fig-13-control/v4": {
+   "files": 5,
+   "bytes": 1008563,
+   "size_ok": 5,
+   "sha_checked": 5,
+   "sha_ok": 5,
+   "bad": []
+  },
+  "archive:fig-13-islands-film-data/v4": {
+   "files": 5,
+   "bytes": 5624373,
+   "size_ok": 5,
+   "sha_checked": 5,
+   "sha_ok": 5,
+   "bad": []
+  },
+  "archive:fig-13-film-combined-data/v1": {
+   "files": 5,
+   "bytes": 33365721,
+   "size_ok": 5,
+   "sha_checked": 5,
+   "sha_ok": 5,
+   "bad": []
+  },
+  "archive:fig-13-full-tails-merge/v1": {
+   "files": 12,
+   "bytes": 118709190,
+   "size_ok": 12,
+   "sha_checked": 12,
+   "sha_ok": 12,
+   "bad": []
+  },
+  "archive:fig-13-paint-sweeps/v2": {
+   "files": 103,
+   "bytes": 109047487,
+   "size_ok": 101,
+   "sha_checked": 101,
+   "sha_ok": 101,
+   "bad": [
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-paint-sweeps/v2/output/in/scripts/watch_scale.py",
+     "size": 3837,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-paint-sweeps/v2/output/in/scripts/__pycache__/watch_scale.cpython-313.pyc",
+     "size": 5759,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "archive:fig-13-film-data-refresh/v1": {
+   "files": 34,
+   "bytes": 204221879,
+   "size_ok": 29,
+   "sha_checked": 28,
+   "sha_ok": 28,
+   "bad": [
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-data-refresh/v1/output/in/scripts/film_strobe_data.py",
+     "size": 5497,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-data-refresh/v1/output/in/scripts/film_watch_data.py",
+     "size": 6476,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-data-refresh/v1/output/in/scripts/wall_data.py",
+     "size": 7590,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-data-refresh/v1/output/in/scripts/watch_scale.py",
+     "size": 3837,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-data-refresh/v1/output/in/scripts/__pycache__/watch_scale.cpython-313.pyc",
+     "size": 5759,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "archive:fig-13-films-ruler/v1": {
+   "files": 52,
+   "bytes": 70278078,
+   "size_ok": 48,
+   "sha_checked": 48,
+   "sha_ok": 48,
+   "bad": [
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-ruler/v1/output/site/tools/fig13/gift/ruler.html",
+     "size": 83412,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-ruler/v1/output/site/public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2",
+     "size": 45712,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-ruler/v1/output/site/public/fonts/instrument-serif/instrument-serif-400-latin.woff2",
+     "size": 21032,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-ruler/v1/output/site/public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2",
+     "size": 14708,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "archive:fig-13-film-combined-final/v1": {
+   "files": 71,
+   "bytes": 113845825,
+   "size_ok": 64,
+   "sha_checked": 63,
+   "sha_ok": 63,
+   "bad": [
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined-final/v1/output/site/tools/fig13/gift/fractal-strobe.html",
+     "size": 34261,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined-final/v1/output/site/tools/fig13/gift/fractal-wall.html",
+     "size": 24393,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined-final/v1/output/site/tools/fig13/gift/fractal-watch-wall.html",
+     "size": 26826,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined-final/v1/output/site/tools/fig13/gift/fractal-watch.html",
+     "size": 38425,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined-final/v1/output/site/public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2",
+     "size": 45712,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined-final/v1/output/site/public/fonts/instrument-serif/instrument-serif-400-latin.woff2",
+     "size": 21032,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined-final/v1/output/site/public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2",
+     "size": 14708,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "archive:fig-13-film-combined/v4": {
+   "files": 70,
+   "bytes": 40516384,
+   "size_ok": 63,
+   "sha_checked": 63,
+   "sha_ok": 63,
+   "bad": [
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined/v4/output/site/tools/fig13/gift/fractal-strobe.html",
+     "size": 34261,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined/v4/output/site/tools/fig13/gift/fractal-wall.html",
+     "size": 24393,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined/v4/output/site/tools/fig13/gift/fractal-watch-wall.html",
+     "size": 26694,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined/v4/output/site/tools/fig13/gift/fractal-watch.html",
+     "size": 38425,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined/v4/output/site/public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2",
+     "size": 45712,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined/v4/output/site/public/fonts/instrument-serif/instrument-serif-400-latin.woff2",
+     "size": 21032,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-combined/v4/output/site/public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2",
+     "size": 14708,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "archive:fig-13-films-combined/v2": {
+   "files": 35,
+   "bytes": 52343027,
+   "size_ok": 31,
+   "sha_checked": 31,
+   "sha_ok": 31,
+   "bad": [
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-combined/v2/output/site/tools/fig13/gift/islands-combined.html",
+     "size": 61143,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-combined/v2/output/site/public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2",
+     "size": 45712,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-combined/v2/output/site/public/fonts/instrument-serif/instrument-serif-400-latin.woff2",
+     "size": 21032,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-combined/v2/output/site/public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2",
+     "size": 14708,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "archive:fig-13-films-islands/v4": {
+   "files": 31,
+   "bytes": 25260457,
+   "size_ok": 27,
+   "sha_checked": 27,
+   "sha_ok": 27,
+   "bad": [
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-islands/v4/output/site/tools/fig13/gift/islands.html",
+     "size": 39893,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-islands/v4/output/site/public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2",
+     "size": 45712,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-islands/v4/output/site/public/fonts/instrument-serif/instrument-serif-400-latin.woff2",
+     "size": 21032,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-islands/v4/output/site/public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2",
+     "size": 14708,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "archive:fig-13-film-watch/v3": {
+   "files": 25,
+   "bytes": 43986611,
+   "size_ok": 21,
+   "sha_checked": 21,
+   "sha_ok": 21,
+   "bad": [
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-watch/v3/output/site/tools/fig13/gift/fractal-watch.html",
+     "size": 38404,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-watch/v3/output/site/public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2",
+     "size": 45712,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-watch/v3/output/site/public/fonts/instrument-serif/instrument-serif-400-latin.woff2",
+     "size": 21032,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-film-watch/v3/output/site/public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2",
+     "size": 14708,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "archive:fig-13-films-trajectory/v2": {
+   "files": 24,
+   "bytes": 35050948,
+   "size_ok": 12,
+   "sha_checked": 12,
+   "sha_ok": 12,
+   "bad": [
+    {
+     "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f00150.png",
+     "size": 73687,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f01100.png",
+     "size": 204748,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f01450.png",
+     "size": 162484,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f01800.png",
+     "size": 78063,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f02250.png",
+     "size": 101580,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f02700.png",
+     "size": 155239,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/fractal-time/runs/films/what-a-trajectory-is/v1/stills/f03150.png",
+     "size": 193675,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-trajectory/v2/output/site/tools/fig13/gift/crowds.json",
+     "size": 45655,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-trajectory/v2/output/site/tools/fig13/gift/trajectory.html",
+     "size": 32718,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-trajectory/v2/output/site/public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2",
+     "size": 45712,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-trajectory/v2/output/site/public/fonts/instrument-serif/instrument-serif-400-latin.woff2",
+     "size": 21032,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-trajectory/v2/output/site/public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2",
+     "size": 14708,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "archive:fig-13-films-dome/v2": {
+   "files": 19,
+   "bytes": 11798025,
+   "size_ok": 14,
+   "sha_checked": 14,
+   "sha_ok": 14,
+   "bad": [
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-dome/v2/output/site/tools/fig13/gift/crowds.json",
+     "size": 45655,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-dome/v2/output/site/tools/fig13/gift/dome.html",
+     "size": 21029,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-dome/v2/output/site/public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2",
+     "size": 45712,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-dome/v2/output/site/public/fonts/instrument-serif/instrument-serif-400-latin.woff2",
+     "size": 21032,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-dome/v2/output/site/public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2",
+     "size": 14708,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "archive:fig-13-films-ellipse/v3": {
+   "files": 17,
+   "bytes": 6648452,
+   "size_ok": 12,
+   "sha_checked": 12,
+   "sha_ok": 12,
+   "bad": [
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-ellipse/v3/output/site/tools/fig13/gift/crowds.json",
+     "size": 45655,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-ellipse/v3/output/site/tools/fig13/gift/ellipse.html",
+     "size": 15843,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-ellipse/v3/output/site/public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2",
+     "size": 45712,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-ellipse/v3/output/site/public/fonts/instrument-serif/instrument-serif-400-latin.woff2",
+     "size": 21032,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films-ellipse/v3/output/site/public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2",
+     "size": 14708,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  },
+  "archive:fig-13-films/v4": {
+   "files": 27,
+   "bytes": 24578433,
+   "size_ok": 22,
+   "sha_checked": 22,
+   "sha_ok": 22,
+   "bad": [
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films/v4/output/site/tools/fig13/gift/crowds.html",
+     "size": 22290,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films/v4/output/site/tools/fig13/gift/crowds.json",
+     "size": 45655,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films/v4/output/site/public/fonts/ibm-plex-sans/ibm-plex-sans-400-latin.woff2",
+     "size": 45712,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films/v4/output/site/public/fonts/instrument-serif/instrument-serif-400-latin.woff2",
+     "size": 21032,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    },
+    {
+     "key": "data/fig13/kaggle-archive/fig-13-films/v4/output/site/public/fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2",
+     "size": 14708,
+     "error": "HTTP Error 404: Not Found",
+     "size_ok": false,
+     "sha_ok": null,
+     "mode": "error"
+    }
+   ]
+  }
+ }
+}

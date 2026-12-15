@@ -1,0 +1,26 @@
+# TEMPORARY workflow (copied to .github/workflows/ on a branch film-transit-verify-* only, never on main): runs verify_r2.py, which only
+# reads public R2 files through the site, and commits transit/verify.json back. With transit/delete-branch it deletes the branch.
+name: fig13 kaggle R2 verify
+on: { push: { branches: ['film-transit-verify-*'] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: read-only check of R2
+        if: hashFiles('transit/delete-branch') == ''
+        continue-on-error: true
+        run: |
+          mkdir -p transit
+          python3 tools/fig13/kaggle_archive/verify_r2.py > transit/result.txt 2>&1 || echo "failed" >> transit/result.txt
+      - name: send the result back
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name "Numa Koudsie"; git config user.email "170558205+Numa1997@users.noreply.github.com"
+          if [ -f transit/delete-branch ]; then git push origin --delete "$GITHUB_REF_NAME"; exit 0; fi
+          git add -A transit && git commit -qm "transit: R2 verify result" && git push origin HEAD:"$GITHUB_REF_NAME" || true

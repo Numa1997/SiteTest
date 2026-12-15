@@ -1,0 +1,2435 @@
+{
+ "tools/fig13/kaggle_fractal.py": {
+  "commit": "df16bf76",
+  "imports": [
+   "PIL.Image",
+   "json",
+   "math",
+   "numba",
+   "numba.cuda",
+   "numba.njit",
+   "numba.prange",
+   "numpy",
+   "os",
+   "sys",
+   "threading",
+   "time"
+  ],
+  "defined": {
+   "log": {
+    "line": 21,
+    "decorators": [],
+    "doc": ""
+   },
+   "deriv": {
+    "line": 41,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "rk4": {
+    "line": 47,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "advance": {
+    "line": 56,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "gpu_map": {
+    "line": 66,
+    "decorators": [],
+    "doc": "Mean capped twin distance for the strikes (P1, P2), flat arrays; tiles shared between the GPUs."
+   },
+   "deriv_c": {
+    "line": 91,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "rk4_c": {
+    "line": 96,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "cpu_map": {
+    "line": 104,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "grid": {
+    "line": 114,
+    "decorators": [],
+    "doc": ""
+   },
+   "bright": {
+    "line": 117,
+    "decorators": [],
+    "doc": ""
+   },
+   "save": {
+    "line": 118,
+    "decorators": [],
+    "doc": ""
+   },
+   "cost": {
+    "line": 138,
+    "decorators": [],
+    "doc": ""
+   },
+   "fits": {
+    "line": 139,
+    "decorators": [],
+    "doc": ""
+   },
+   "work": {
+    "line": 69,
+    "decorators": [],
+    "doc": ""
+   }
+  },
+  "calls": {
+   "PIL.Image.fromarray": 1,
+   "builtin:RuntimeError": 1,
+   "builtin:SystemExit": 1,
+   "builtin:dict": 5,
+   "builtin:enumerate": 1,
+   "builtin:float": 3,
+   "builtin:isinstance": 1,
+   "builtin:len": 1,
+   "builtin:list": 1,
+   "builtin:max": 3,
+   "builtin:min": 3,
+   "builtin:open": 4,
+   "builtin:print": 1,
+   "builtin:range": 5,
+   "builtin:repr": 1,
+   "builtin:round": 4,
+   "builtin:str": 1,
+   "builtin:type": 1,
+   "json.dump": 3,
+   "local:advance": 1,
+   "local:bright": 2,
+   "local:cost": 4,
+   "local:cpu_map": 1,
+   "local:deriv": 4,
+   "local:deriv_c": 4,
+   "local:fits": 4,
+   "local:gpu_map": 6,
+   "local:grid": 5,
+   "local:log": 13,
+   "local:rk4": 2,
+   "local:rk4_c": 2,
+   "local:save": 3,
+   "math.cos": 1,
+   "math.sin": 3,
+   "math.sqrt": 1,
+   "method:append": 1,
+   "method:astype": 1,
+   "method:copy_to_host": 1,
+   "method:decode": 1,
+   "method:join": 1,
+   "method:pop": 1,
+   "method:ravel": 2,
+   "method:reshape": 2,
+   "method:round": 1,
+   "method:start": 1,
+   "method:write": 1,
+   "numba.cuda.grid": 1,
+   "numba.cuda.is_available": 1,
+   "numba.cuda.jit": 2,
+   "numba.cuda.select_device": 1,
+   "numba.cuda.synchronize": 1,
+   "numba.cuda.to_device": 2,
+   "numba.njit": 3,
+   "numba.prange": 1,
+   "numpy.abs": 1,
+   "numpy.arange": 2,
+   "numpy.argmax": 1,
+   "numpy.array": 3,
+   "numpy.clip": 1,
+   "numpy.cos": 1,
+   "numpy.cumsum": 4,
+   "numpy.empty": 2,
+   "numpy.gradient": 1,
+   "numpy.hypot": 1,
+   "numpy.log": 2,
+   "numpy.maximum": 1,
+   "numpy.median": 1,
+   "numpy.meshgrid": 1,
+   "numpy.pad": 2,
+   "numpy.save": 1,
+   "numpy.sin": 3,
+   "numpy.sqrt": 1,
+   "numpy.unravel_index": 1,
+   "numpy.zeros": 2,
+   "os.environ.get": 2,
+   "os.makedirs": 1,
+   "os.path.join": 6,
+   "sys.version.split": 1,
+   "threading.Lock": 1,
+   "threading.Thread": 1,
+   "time.time": 15
+  },
+  "by_commit": {}
+ },
+ "tools/fig13/kaggle_ratio_study.py": {
+  "commit": "eb27b0b2",
+  "imports": [
+   "datetime.datetime",
+   "datetime.timedelta",
+   "datetime.timezone",
+   "json",
+   "math",
+   "numba",
+   "numba.cuda",
+   "numba.njit",
+   "numba.prange",
+   "numpy",
+   "os",
+   "sys",
+   "threading",
+   "time"
+  ],
+  "defined": {
+   "r_nat": {
+    "line": 37,
+    "decorators": [],
+    "doc": "Half height of a 'nat' window: R_NAT * sqrt(E/4), E = 1 + 2mu + mu lam the top threshold in m1 g l1 (4 for equal rods)."
+   },
+   "log": {
+    "line": 53,
+    "decorators": [],
+    "doc": ""
+   },
+   "coef": {
+    "line": 57,
+    "decorators": [],
+    "doc": ""
+   },
+   "mu_fold": {
+    "line": 61,
+    "decorators": [],
+    "doc": ""
+   },
+   "plan": {
+    "line": 64,
+    "decorators": [],
+    "doc": "The list of maps. Each: name, family, physical parameters, steps, step, offset, grid of strikes (P1, P2) as a recipe."
+   },
+   "strikes": {
+    "line": 89,
+    "decorators": [],
+    "doc": "Pixel centres, row 0 at the top. Returns P1, P2 (flattened, row-major) and the axis description."
+   },
+   "deriv_c": {
+    "line": 107,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "rk4_c": {
+    "line": 117,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "cpu_map": {
+    "line": 126,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "gpu_map": {
+    "line": 183,
+    "decorators": [],
+    "doc": ""
+   },
+   "run_map": {
+    "line": 204,
+    "decorators": [],
+    "doc": ""
+   },
+   "nat": {
+    "line": 68,
+    "decorators": [],
+    "doc": ""
+   },
+   "si": {
+    "line": 77,
+    "decorators": [],
+    "doc": ""
+   },
+   "deriv_g": {
+    "line": 152,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "rk4_g": {
+    "line": 162,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "advance": {
+    "line": 171,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "work": {
+    "line": 185,
+    "decorators": [],
+    "doc": ""
+   }
+  },
+  "calls": {
+   "builtin:RuntimeError": 1,
+   "builtin:SystemExit": 1,
+   "builtin:ValueError": 1,
+   "builtin:dict": 9,
+   "builtin:float": 8,
+   "builtin:int": 4,
+   "builtin:isinstance": 1,
+   "builtin:len": 5,
+   "builtin:max": 1,
+   "builtin:min": 4,
+   "builtin:next": 1,
+   "builtin:open": 3,
+   "builtin:print": 1,
+   "builtin:range": 6,
+   "builtin:repr": 1,
+   "builtin:round": 1,
+   "builtin:str": 1,
+   "builtin:sum": 1,
+   "builtin:type": 1,
+   "datetime.datetime.now": 1,
+   "datetime.timedelta": 1,
+   "datetime.timezone": 1,
+   "json.dump": 2,
+   "local:advance": 1,
+   "local:coef": 4,
+   "local:cpu_map": 2,
+   "local:deriv_c": 4,
+   "local:deriv_g": 4,
+   "local:gpu_map": 3,
+   "local:log": 7,
+   "local:mu_fold": 2,
+   "local:nat": 4,
+   "local:plan": 2,
+   "local:r_nat": 2,
+   "local:rk4_c": 2,
+   "local:rk4_g": 2,
+   "local:run_map": 1,
+   "local:si": 4,
+   "local:strikes": 2,
+   "local:vv": 4,
+   "math.ceil": 2,
+   "math.cos": 1,
+   "math.sin": 3,
+   "math.sqrt": 7,
+   "method:any": 1,
+   "method:append": 4,
+   "method:astype": 1,
+   "method:copy_to_host": 1,
+   "method:decode": 1,
+   "method:join": 1,
+   "method:max": 3,
+   "method:min": 1,
+   "method:pop": 1,
+   "method:ravel": 4,
+   "method:start": 1,
+   "method:sum": 1,
+   "method:write": 1,
+   "numba.cuda.grid": 1,
+   "numba.cuda.is_available": 1,
+   "numba.cuda.jit": 2,
+   "numba.cuda.select_device": 1,
+   "numba.cuda.synchronize": 1,
+   "numba.cuda.to_device": 2,
+   "numba.njit": 3,
+   "numba.prange": 1,
+   "numpy.abs": 2,
+   "numpy.arange": 2,
+   "numpy.clip": 2,
+   "numpy.cos": 1,
+   "numpy.empty": 2,
+   "numpy.linspace": 3,
+   "numpy.log": 4,
+   "numpy.maximum": 2,
+   "numpy.median": 1,
+   "numpy.meshgrid": 2,
+   "numpy.round": 2,
+   "numpy.save": 1,
+   "numpy.sin": 3,
+   "numpy.sqrt": 1,
+   "numpy.zeros": 2,
+   "os.environ.get": 3,
+   "os.makedirs": 1,
+   "os.path.join": 4,
+   "sys.version.split": 1,
+   "threading.Lock": 1,
+   "threading.Thread": 1,
+   "time.time": 11
+  },
+  "by_commit": {
+   "0da7bb01": {
+    "only_here": [
+     "builtin:enumerate",
+     "builtin:list",
+     "builtin:zip",
+     "json.dumps",
+     "local:bright",
+     "local:cpu_run",
+     "local:deriv",
+     "local:fits",
+     "local:gpu_run",
+     "local:grid",
+     "local:rk4",
+     "local:save",
+     "local:worst",
+     "method:reshape",
+     "method:update",
+     "numpy.ones",
+     "numpy.where"
+    ],
+    "missing_here": [
+     "builtin:ValueError",
+     "builtin:max",
+     "builtin:next",
+     "builtin:round",
+     "builtin:sum",
+     "local:coef",
+     "local:cpu_map",
+     "local:deriv_g",
+     "local:gpu_map",
+     "local:mu_fold",
+     "local:nat",
+     "local:plan",
+     "local:r_nat",
+     "local:rk4_g",
+     "local:run_map",
+     "local:si",
+     "local:strikes",
+     "local:vv",
+     "method:astype",
+     "method:max",
+     "method:min",
+     "method:sum",
+     "numpy.linspace",
+     "numpy.round"
+    ]
+   },
+   "b82516d0": {
+    "only_here": [],
+    "missing_here": [
+     "builtin:ValueError"
+    ]
+   }
+  }
+ },
+ "tools/fig13/kaggle_fractal_time.py": {
+  "commit": "7f0d7014",
+  "imports": [
+   "datetime.datetime",
+   "datetime.timedelta",
+   "datetime.timezone",
+   "json",
+   "math",
+   "numba",
+   "numba.cuda",
+   "numba.njit",
+   "numba.prange",
+   "numpy",
+   "os",
+   "sys",
+   "threading",
+   "time"
+  ],
+  "defined": {
+   "log": {
+    "line": 36,
+    "decorators": [],
+    "doc": ""
+   },
+   "deriv": {
+    "line": 60,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "rk4": {
+    "line": 66,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "advance": {
+    "line": 75,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "gpu_run": {
+    "line": 93,
+    "decorators": [],
+    "doc": "First-passage steps (n, 2): [parting, flip], -1 = not within nstep. Tiles shared between the GPUs."
+   },
+   "deriv_c": {
+    "line": 120,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "rk4_c": {
+    "line": 125,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "cpu_run": {
+    "line": 133,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "grid": {
+    "line": 145,
+    "decorators": [],
+    "doc": ""
+   },
+   "save": {
+    "line": 149,
+    "decorators": [],
+    "doc": ""
+   },
+   "worst": {
+    "line": 178,
+    "decorators": [],
+    "doc": ""
+   },
+   "fits": {
+    "line": 179,
+    "decorators": [],
+    "doc": ""
+   },
+   "window": {
+    "line": 181,
+    "decorators": [],
+    "doc": ""
+   },
+   "work": {
+    "line": 97,
+    "decorators": [],
+    "doc": ""
+   }
+  },
+  "calls": {
+   "builtin:RuntimeError": 1,
+   "builtin:SystemExit": 1,
+   "builtin:abs": 4,
+   "builtin:dict": 5,
+   "builtin:enumerate": 1,
+   "builtin:float": 4,
+   "builtin:int": 3,
+   "builtin:isinstance": 1,
+   "builtin:len": 1,
+   "builtin:list": 2,
+   "builtin:min": 2,
+   "builtin:open": 5,
+   "builtin:print": 1,
+   "builtin:range": 7,
+   "builtin:repr": 1,
+   "builtin:str": 2,
+   "builtin:type": 1,
+   "builtin:zip": 1,
+   "datetime.datetime.now": 1,
+   "datetime.timedelta": 1,
+   "datetime.timezone": 1,
+   "json.dump": 4,
+   "json.dumps": 1,
+   "local:advance": 2,
+   "local:cpu_run": 1,
+   "local:deriv": 4,
+   "local:deriv_c": 4,
+   "local:fits": 1,
+   "local:gpu_run": 3,
+   "local:grid": 3,
+   "local:log": 10,
+   "local:rk4": 2,
+   "local:rk4_c": 2,
+   "local:save": 1,
+   "local:window": 3,
+   "local:worst": 1,
+   "math.ceil": 1,
+   "math.cos": 1,
+   "math.sin": 3,
+   "math.sqrt": 1,
+   "method:any": 1,
+   "method:append": 1,
+   "method:copy_to_host": 2,
+   "method:decode": 1,
+   "method:join": 1,
+   "method:pop": 1,
+   "method:ravel": 2,
+   "method:start": 1,
+   "method:update": 2,
+   "method:write": 1,
+   "numba.cuda.grid": 1,
+   "numba.cuda.is_available": 1,
+   "numba.cuda.jit": 2,
+   "numba.cuda.select_device": 1,
+   "numba.cuda.synchronize": 2,
+   "numba.cuda.to_device": 4,
+   "numba.njit": 3,
+   "numba.prange": 1,
+   "numpy.abs": 1,
+   "numpy.arange": 2,
+   "numpy.cos": 1,
+   "numpy.empty": 1,
+   "numpy.full": 1,
+   "numpy.median": 1,
+   "numpy.meshgrid": 1,
+   "numpy.ones": 2,
+   "numpy.save": 2,
+   "numpy.sin": 3,
+   "numpy.where": 1,
+   "numpy.zeros": 2,
+   "os.environ.get": 2,
+   "os.makedirs": 1,
+   "os.path.join": 7,
+   "sys.version.split": 1,
+   "threading.Lock": 1,
+   "threading.Thread": 1,
+   "time.time": 13
+  },
+  "by_commit": {}
+ },
+ "tools/fig13/kaggle_fractal_deep.py": {
+  "commit": "c1138052",
+  "imports": [
+   "base64",
+   "datetime.datetime",
+   "datetime.timedelta",
+   "datetime.timezone",
+   "json",
+   "math",
+   "numba",
+   "numba.cuda",
+   "numba.njit",
+   "numba.prange",
+   "numpy",
+   "os",
+   "sys",
+   "threading",
+   "time",
+   "traceback",
+   "zlib"
+  ],
+  "defined": {
+   "now": {
+    "line": 122,
+    "decorators": [],
+    "doc": ""
+   },
+   "log": {
+    "line": 124,
+    "decorators": [],
+    "doc": ""
+   },
+   "deriv": {
+    "line": 149,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "rk4": {
+    "line": 155,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "advance": {
+    "line": 164,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "bounds": {
+    "line": 188,
+    "decorators": [],
+    "doc": "Step counts at which the host looks at the GPU: every chunk, every checkpoint, the end."
+   },
+   "gpu_run": {
+    "line": 193,
+    "decorators": [],
+    "doc": "For kicks (P1, P2): TS (n, K) int32 first-passage steps, GM (n, C) float32 largest gap up to each checkpoint step in cps."
+   },
+   "deriv_c": {
+    "line": 242,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "rk4_c": {
+    "line": 247,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "cpu_run": {
+    "line": 255,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "grid": {
+    "line": 272,
+    "decorators": [],
+    "doc": ""
+   },
+   "plan": {
+    "line": 276,
+    "decorators": [],
+    "doc": "Step, number of steps and checkpoint steps of a job."
+   },
+   "save_json": {
+    "line": 284,
+    "decorators": [],
+    "doc": ""
+   },
+   "job_check": {
+    "line": 286,
+    "decorators": [],
+    "doc": ""
+   },
+   "job_e0": {
+    "line": 306,
+    "decorators": [],
+    "doc": ""
+   },
+   "job_window": {
+    "line": 321,
+    "decorators": [],
+    "doc": ""
+   },
+   "job_mask": {
+    "line": 348,
+    "decorators": [],
+    "doc": "Only the kicks of the window where MASK is true; the rest stay -1 (not computed). Same files as a window job."
+   },
+   "ring_kicks": {
+    "line": 366,
+    "decorators": [],
+    "doc": "Kicks on whole energy rings: ring i has E_i = E0 + i dE, angle j has phi_j = 2 pi j / nphi; X = sqrt(E) cos(phi), Y = sqrt(E) sin(phi)"
+   },
+   "tail_select": {
+    "line": 377,
+    "decorators": [],
+    "doc": "Starts not parted with a parted start within R grid points (Chebyshev distance on the (ring, angle) grid; the angle is periodic"
+   },
+   "job_ringsmask": {
+    "line": 386,
+    "decorators": [],
+    "doc": "Only the ring starts where MASK is true (flat index i * nphi + j), from the start to watch_units. Same files as a mask job."
+   },
+   "job_rings": {
+    "line": 407,
+    "decorators": [],
+    "doc": "The energy stack of kicks. Pass A: every start to watch_units. Pass B (the tail of runs t1 and t2): the starts not parted at the last"
+   },
+   "mixed_centre": {
+    "line": 461,
+    "decorators": [],
+    "doc": "Centre of the most mixed block of a window: the block has the footprint of the next window (1/shrink of this one);"
+   },
+   "job_nest": {
+    "line": 474,
+    "decorators": [],
+    "doc": ""
+   },
+   "sheet_grid": {
+    "line": 484,
+    "decorators": [],
+    "doc": "The Poincare section theta1 = 0 at energy E (J above rest): theta2 across [-pi, pi], p2 up over the reachable range, p1 from the"
+   },
+   "job_sheet": {
+    "line": 497,
+    "decorators": [],
+    "doc": "t* on the sheet theta1 = 0 at one energy: the leaf of phase space the kicks of that energy are the line theta2 = 0 of."
+   },
+   "run_tile": {
+    "line": 200,
+    "decorators": [],
+    "doc": ""
+   },
+   "worker": {
+    "line": 219,
+    "decorators": [],
+    "doc": ""
+   },
+   "box": {
+    "line": 467,
+    "decorators": [],
+    "doc": ""
+   },
+   "p1_of": {
+    "line": 487,
+    "decorators": [],
+    "doc": ""
+   }
+  },
+  "calls": {
+   "base64.b64decode": 3,
+   "builtin:RuntimeError": 1,
+   "builtin:SystemExit": 4,
+   "builtin:dict": 73,
+   "builtin:enumerate": 1,
+   "builtin:float": 26,
+   "builtin:int": 27,
+   "builtin:isinstance": 1,
+   "builtin:len": 14,
+   "builtin:list": 2,
+   "builtin:max": 6,
+   "builtin:min": 5,
+   "builtin:open": 2,
+   "builtin:print": 1,
+   "builtin:range": 15,
+   "builtin:round": 2,
+   "builtin:set": 4,
+   "builtin:slice": 1,
+   "builtin:sorted": 3,
+   "builtin:str": 3,
+   "builtin:type": 1,
+   "builtin:zip": 3,
+   "datetime.datetime.now": 1,
+   "datetime.timedelta": 1,
+   "datetime.timezone": 1,
+   "json.dump": 1,
+   "json.dumps": 3,
+   "json.loads": 1,
+   "local:advance": 1,
+   "local:bounds": 1,
+   "local:box": 2,
+   "local:cpu_run": 2,
+   "local:deriv": 4,
+   "local:deriv_c": 4,
+   "local:gpu_run": 10,
+   "local:grid": 5,
+   "local:job_window": 1,
+   "local:log": 27,
+   "local:mixed_centre": 1,
+   "local:now": 14,
+   "local:p1_of": 2,
+   "local:plan": 8,
+   "local:ring_kicks": 2,
+   "local:rk4": 2,
+   "local:rk4_c": 2,
+   "local:run_tile": 1,
+   "local:save_json": 10,
+   "local:sheet_grid": 1,
+   "local:tail_select": 1,
+   "math.ceil": 2,
+   "math.cos": 1,
+   "math.sin": 3,
+   "math.sqrt": 5,
+   "method:any": 2,
+   "method:append": 2,
+   "method:argmax": 1,
+   "method:astype": 4,
+   "method:choice": 1,
+   "method:clear": 1,
+   "method:copy_to_host": 4,
+   "method:decode": 1,
+   "method:get": 15,
+   "method:join": 1,
+   "method:max": 1,
+   "method:mean": 2,
+   "method:pop": 1,
+   "method:ravel": 9,
+   "method:reshape": 7,
+   "method:start": 1,
+   "method:sum": 1,
+   "method:update": 1,
+   "method:write": 1,
+   "numba.cuda.grid": 1,
+   "numba.cuda.is_available": 1,
+   "numba.cuda.jit": 2,
+   "numba.cuda.local.array": 1,
+   "numba.cuda.select_device": 1,
+   "numba.cuda.synchronize": 1,
+   "numba.cuda.to_device": 7,
+   "numba.njit": 3,
+   "numba.prange": 1,
+   "numpy.abs": 6,
+   "numpy.arange": 10,
+   "numpy.array": 5,
+   "numpy.ascontiguousarray": 2,
+   "numpy.cos": 4,
+   "numpy.cumsum": 2,
+   "numpy.errstate": 1,
+   "numpy.flatnonzero": 5,
+   "numpy.frombuffer": 3,
+   "numpy.full": 2,
+   "numpy.isfinite": 2,
+   "numpy.linspace": 2,
+   "numpy.maximum": 2,
+   "numpy.median": 1,
+   "numpy.meshgrid": 3,
+   "numpy.ones": 1,
+   "numpy.radians": 1,
+   "numpy.random.default_rng": 1,
+   "numpy.repeat": 1,
+   "numpy.save": 20,
+   "numpy.sin": 4,
+   "numpy.sqrt": 7,
+   "numpy.unpackbits": 2,
+   "numpy.unravel_index": 1,
+   "numpy.where": 4,
+   "numpy.zeros": 9,
+   "numpy.zeros_like": 1,
+   "os.environ.get": 4,
+   "os.makedirs": 1,
+   "os.path.join": 22,
+   "sys.version.split": 1,
+   "threading.Lock": 2,
+   "threading.Thread": 1,
+   "time.time": 29,
+   "traceback.format_exc": 1,
+   "zlib.decompress": 3
+  },
+  "by_commit": {
+   "65cd5c88": {
+    "only_here": [],
+    "missing_here": [
+     "builtin:enumerate",
+     "builtin:round",
+     "local:box",
+     "local:job_window",
+     "local:mixed_centre",
+     "local:p1_of",
+     "local:ring_kicks",
+     "local:sheet_grid",
+     "local:tail_select",
+     "method:argmax",
+     "method:astype",
+     "method:choice",
+     "method:mean",
+     "numpy.cumsum",
+     "numpy.errstate",
+     "numpy.isfinite",
+     "numpy.linspace",
+     "numpy.radians",
+     "numpy.random.default_rng",
+     "numpy.unpackbits",
+     "numpy.unravel_index",
+     "numpy.zeros_like"
+    ]
+   },
+   "4c6c5560": {
+    "only_here": [],
+    "missing_here": [
+     "local:p1_of",
+     "local:ring_kicks",
+     "local:sheet_grid",
+     "local:tail_select",
+     "method:astype",
+     "method:choice",
+     "method:mean",
+     "numpy.errstate",
+     "numpy.isfinite",
+     "numpy.linspace",
+     "numpy.radians",
+     "numpy.random.default_rng",
+     "numpy.unpackbits",
+     "numpy.zeros_like"
+    ]
+   },
+   "d31ed5bb": {
+    "only_here": [],
+    "missing_here": [
+     "local:p1_of",
+     "local:ring_kicks",
+     "local:sheet_grid",
+     "local:tail_select",
+     "method:astype",
+     "method:choice",
+     "method:mean",
+     "numpy.errstate",
+     "numpy.isfinite",
+     "numpy.linspace",
+     "numpy.radians",
+     "numpy.random.default_rng",
+     "numpy.unpackbits",
+     "numpy.zeros_like"
+    ]
+   },
+   "0aefb179": {
+    "only_here": [],
+    "missing_here": [
+     "local:p1_of",
+     "local:ring_kicks",
+     "local:sheet_grid",
+     "local:tail_select",
+     "method:choice",
+     "method:mean",
+     "numpy.errstate",
+     "numpy.isfinite",
+     "numpy.linspace",
+     "numpy.radians",
+     "numpy.random.default_rng",
+     "numpy.zeros_like"
+    ]
+   },
+   "e0c0fcec": {
+    "only_here": [],
+    "missing_here": [
+     "local:p1_of",
+     "local:ring_kicks",
+     "local:sheet_grid",
+     "local:tail_select",
+     "method:choice",
+     "method:mean",
+     "numpy.errstate",
+     "numpy.isfinite",
+     "numpy.linspace",
+     "numpy.radians",
+     "numpy.random.default_rng",
+     "numpy.zeros_like"
+    ]
+   },
+   "fe597ef8": {
+    "only_here": [],
+    "missing_here": [
+     "local:ring_kicks",
+     "local:tail_select",
+     "method:mean",
+     "numpy.radians",
+     "numpy.zeros_like"
+    ]
+   },
+   "17db60ba": {
+    "only_here": [
+     "numpy.roll"
+    ],
+    "missing_here": [
+     "numpy.radians"
+    ]
+   }
+  }
+ },
+ "tools/fig13/kaggle_sweep.py": {
+  "commit": "816630b2",
+  "imports": [
+   "json",
+   "math",
+   "numba",
+   "numba.cuda",
+   "numba.njit",
+   "numba.prange",
+   "numpy",
+   "os",
+   "sys",
+   "threading",
+   "time",
+   "traceback"
+  ],
+  "defined": {
+   "now": {
+    "line": 48,
+    "decorators": [],
+    "doc": ""
+   },
+   "log": {
+    "line": 49,
+    "decorators": [],
+    "doc": ""
+   },
+   "machine": {
+    "line": 56,
+    "decorators": [],
+    "doc": ""
+   },
+   "grid": {
+    "line": 61,
+    "decorators": [],
+    "doc": ""
+   },
+   "deriv": {
+    "line": 75,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "rk4": {
+    "line": 81,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "advance": {
+    "line": 90,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "gpu_frame": {
+    "line": 99,
+    "decorators": [],
+    "doc": ""
+   },
+   "cpu_frame": {
+    "line": 117,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "main": {
+    "line": 140,
+    "decorators": [],
+    "doc": ""
+   },
+   "worker": {
+    "line": 156,
+    "decorators": [],
+    "doc": ""
+   }
+  },
+  "calls": {
+   "builtin:SystemExit": 1,
+   "builtin:dict": 14,
+   "builtin:float": 9,
+   "builtin:int": 3,
+   "builtin:len": 5,
+   "builtin:min": 1,
+   "builtin:open": 4,
+   "builtin:print": 1,
+   "builtin:range": 11,
+   "json.dump": 3,
+   "json.dumps": 1,
+   "local:advance": 1,
+   "local:cpu_frame": 1,
+   "local:deriv": 4,
+   "local:gpu_frame": 3,
+   "local:grid": 2,
+   "local:log": 7,
+   "local:machine": 2,
+   "local:main": 1,
+   "local:now": 1,
+   "local:rk4": 2,
+   "math.ceil": 1,
+   "math.cos": 2,
+   "math.sin": 6,
+   "math.sqrt": 4,
+   "method:any": 1,
+   "method:append": 1,
+   "method:choice": 1,
+   "method:clear": 1,
+   "method:copy": 2,
+   "method:copy_to_host": 4,
+   "method:get": 1,
+   "method:join": 1,
+   "method:mean": 1,
+   "method:pop": 1,
+   "method:ravel": 4,
+   "method:start": 1,
+   "method:update": 2,
+   "method:values": 1,
+   "method:write": 1,
+   "numba.cuda.grid": 1,
+   "numba.cuda.jit": 2,
+   "numba.cuda.select_device": 2,
+   "numba.cuda.synchronize": 1,
+   "numba.cuda.to_device": 4,
+   "numba.njit": 1,
+   "numba.prange": 1,
+   "numpy.abs": 1,
+   "numpy.arange": 5,
+   "numpy.array": 2,
+   "numpy.empty": 4,
+   "numpy.flatnonzero": 1,
+   "numpy.float64": 1,
+   "numpy.full": 2,
+   "numpy.geomspace": 6,
+   "numpy.int64": 1,
+   "numpy.linalg.solve": 1,
+   "numpy.meshgrid": 2,
+   "numpy.ones": 1,
+   "numpy.random.default_rng": 1,
+   "numpy.save": 1,
+   "numpy.savez": 1,
+   "numpy.stack": 1,
+   "numpy.where": 1,
+   "numpy.zeros": 5,
+   "os.environ.get": 2,
+   "os.makedirs": 1,
+   "os.path.join": 6,
+   "threading.Lock": 1,
+   "threading.Thread": 1,
+   "time.gmtime": 1,
+   "time.strftime": 1,
+   "time.time": 7,
+   "traceback.format_exc": 1
+  },
+  "by_commit": {
+   "53d7dbc8": {
+    "only_here": [],
+    "missing_here": [
+     "method:get",
+     "numpy.float64",
+     "numpy.int64",
+     "numpy.savez"
+    ]
+   },
+   "78d28011": {
+    "only_here": [],
+    "missing_here": [
+     "method:get",
+     "numpy.float64",
+     "numpy.int64",
+     "numpy.savez"
+    ]
+   },
+   "355fd6a6": {
+    "only_here": [],
+    "missing_here": [
+     "method:get",
+     "numpy.float64",
+     "numpy.int64",
+     "numpy.savez"
+    ]
+   }
+  }
+ },
+ "tools/fig13/merge_full_tails.py": {
+  "commit": "ee7e74aa",
+  "imports": [
+   "json",
+   "numpy",
+   "os",
+   "sys"
+  ],
+  "defined": {
+   "merge": {
+    "line": 13,
+    "decorators": [],
+    "doc": ""
+   }
+  },
+  "calls": {
+   "builtin:abs": 1,
+   "builtin:dict": 3,
+   "builtin:float": 2,
+   "builtin:int": 5,
+   "builtin:open": 2,
+   "builtin:print": 1,
+   "json.dump": 1,
+   "json.dumps": 1,
+   "json.load": 1,
+   "local:merge": 2,
+   "method:get": 1,
+   "method:ravel": 1,
+   "method:reshape": 1,
+   "method:sum": 1,
+   "method:update": 1,
+   "numpy.isnan": 2,
+   "numpy.load": 3,
+   "numpy.save": 1,
+   "numpy.where": 1,
+   "numpy.zeros": 1,
+   "os.makedirs": 1,
+   "os.path.exists": 1,
+   "os.path.join": 7
+  },
+  "by_commit": {}
+ },
+ "tools/fig13/eye_time/kaggle_eyetime.py": {
+  "commit": "e7844c6c",
+  "imports": [
+   "base64",
+   "hashlib",
+   "io",
+   "json",
+   "math",
+   "numba",
+   "numba.cuda",
+   "numba.njit",
+   "numba.prange",
+   "numpy",
+   "os",
+   "sys",
+   "threading",
+   "time",
+   "traceback",
+   "urllib.request",
+   "zlib"
+  ],
+  "defined": {
+   "now": {
+    "line": 27,
+    "decorators": [],
+    "doc": ""
+   },
+   "log": {
+    "line": 28,
+    "decorators": [],
+    "doc": ""
+   },
+   "deriv": {
+    "line": 42,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "rk4": {
+    "line": 48,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "advance": {
+    "line": 57,
+    "decorators": [
+     "cuda.jit"
+    ],
+    "doc": ""
+   },
+   "gpu_tile": {
+    "line": 67,
+    "decorators": [],
+    "doc": "t* steps (int64, -1 = not within nstep) for kicks (P1, P2) on the current GPU; finished kicks leave the GPU."
+   },
+   "cpu_run": {
+    "line": 82,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "unpack": {
+    "line": 112,
+    "decorators": [],
+    "doc": ""
+   },
+   "save": {
+    "line": 137,
+    "decorators": [],
+    "doc": ""
+   },
+   "worker": {
+    "line": 158,
+    "decorators": [],
+    "doc": ""
+   }
+  },
+  "calls": {
+   "builtin:SystemExit": 2,
+   "builtin:bool": 1,
+   "builtin:dict": 8,
+   "builtin:float": 6,
+   "builtin:int": 14,
+   "builtin:len": 1,
+   "builtin:min": 1,
+   "builtin:open": 3,
+   "builtin:print": 1,
+   "builtin:range": 11,
+   "hashlib.sha256": 1,
+   "io.BytesIO": 1,
+   "json.dump": 1,
+   "json.dumps": 3,
+   "local:advance": 1,
+   "local:cpu_run": 1,
+   "local:deriv": 4,
+   "local:gpu_tile": 3,
+   "local:log": 8,
+   "local:now": 1,
+   "local:rk4": 2,
+   "local:save": 4,
+   "local:unpack": 2,
+   "math.ceil": 2,
+   "math.cos": 2,
+   "math.sin": 6,
+   "math.sqrt": 3,
+   "method:any": 1,
+   "method:append": 1,
+   "method:astype": 2,
+   "method:choice": 1,
+   "method:clear": 1,
+   "method:copy": 1,
+   "method:copy_to_host": 2,
+   "method:join": 1,
+   "method:max": 3,
+   "method:mean": 1,
+   "method:min": 1,
+   "method:pop": 1,
+   "method:ravel": 2,
+   "method:start": 1,
+   "method:tolist": 1,
+   "method:update": 1,
+   "method:write": 1,
+   "numba.cuda.grid": 1,
+   "numba.cuda.jit": 2,
+   "numba.cuda.select_device": 2,
+   "numba.cuda.synchronize": 1,
+   "numba.cuda.to_device": 4,
+   "numba.njit": 1,
+   "numba.prange": 1,
+   "numpy.abs": 2,
+   "numpy.arange": 4,
+   "numpy.argsort": 2,
+   "numpy.array": 2,
+   "numpy.concatenate": 3,
+   "numpy.empty": 5,
+   "numpy.flatnonzero": 3,
+   "numpy.full": 4,
+   "numpy.linalg.inv": 2,
+   "numpy.load": 1,
+   "numpy.meshgrid": 2,
+   "numpy.ones": 1,
+   "numpy.random.default_rng": 1,
+   "numpy.save": 4,
+   "numpy.sort": 1,
+   "numpy.unpackbits": 1,
+   "numpy.vstack": 1,
+   "numpy.zeros": 2,
+   "os.environ.get": 2,
+   "os.makedirs": 1,
+   "os.path.exists": 1,
+   "os.path.join": 6,
+   "threading.Lock": 1,
+   "threading.Thread": 1,
+   "time.gmtime": 1,
+   "time.strftime": 1,
+   "time.time": 12,
+   "traceback.format_exc": 1,
+   "urllib.request.Request": 1,
+   "urllib.request.urlopen": 1
+  },
+  "by_commit": {}
+ },
+ "tools/fig13/eye_live/kaggle_watch.py": {
+  "commit": "1eb90fad",
+  "imports": [
+   "glob",
+   "hashlib",
+   "json",
+   "os",
+   "shutil",
+   "subprocess",
+   "sys",
+   "threading",
+   "time",
+   "urllib.request"
+  ],
+  "defined": {
+   "log": {
+    "line": 20,
+    "decorators": [],
+    "doc": ""
+   },
+   "sha": {
+    "line": 23,
+    "decorators": [],
+    "doc": ""
+   },
+   "fetch": {
+    "line": 28,
+    "decorators": [],
+    "doc": ""
+   },
+   "guard": {
+    "line": 54,
+    "decorators": [],
+    "doc": ""
+   },
+   "add": {
+    "line": 75,
+    "decorators": [],
+    "doc": ""
+   }
+  },
+  "calls": {
+   "builtin:dict": 4,
+   "builtin:float": 2,
+   "builtin:int": 2,
+   "builtin:iter": 1,
+   "builtin:len": 3,
+   "builtin:open": 10,
+   "builtin:print": 1,
+   "builtin:range": 1,
+   "builtin:set": 1,
+   "builtin:sorted": 3,
+   "builtin:str": 1,
+   "glob.glob": 5,
+   "hashlib.sha256": 1,
+   "json.dump": 2,
+   "json.dumps": 1,
+   "local:add": 5,
+   "local:fetch": 3,
+   "local:log": 10,
+   "local:sha": 2,
+   "method:append": 1,
+   "method:hexdigest": 1,
+   "method:poll": 2,
+   "method:read": 1,
+   "method:replace": 1,
+   "method:update": 1,
+   "os.cpu_count": 2,
+   "os.environ.get": 4,
+   "os.makedirs": 2,
+   "os.path.basename": 4,
+   "os.path.exists": 5,
+   "os.path.getsize": 2,
+   "os.path.join": 1,
+   "shutil.copyfile": 2,
+   "shutil.copyfileobj": 1,
+   "subprocess.Popen": 1,
+   "subprocess.run": 5,
+   "threading.Thread": 1,
+   "time.sleep": 3,
+   "time.strftime": 1,
+   "time.time": 3,
+   "urllib.request.Request": 1,
+   "urllib.request.urlopen": 1
+  },
+  "by_commit": {}
+ },
+ "tools/fig13/eye_live/kaggle_fill.py": {
+  "commit": "1b6fe7ac",
+  "imports": [
+   "contextlib",
+   "fill",
+   "glob",
+   "hashlib",
+   "json",
+   "math",
+   "numba.cuda",
+   "numpy",
+   "os",
+   "phys",
+   "shutil",
+   "subprocess",
+   "sys",
+   "threading",
+   "time",
+   "urllib.request"
+  ],
+  "defined": {
+   "log": {
+    "line": 36,
+    "decorators": [],
+    "doc": ""
+   },
+   "sha": {
+    "line": 39,
+    "decorators": [],
+    "doc": ""
+   },
+   "fetch": {
+    "line": 44,
+    "decorators": [],
+    "doc": ""
+   },
+   "save_readonly": {
+    "line": 53,
+    "decorators": [],
+    "doc": ""
+   },
+   "classes": {
+    "line": 109,
+    "decorators": [],
+    "doc": ""
+   },
+   "run": {
+    "line": 116,
+    "decorators": [],
+    "doc": "Advance from k0 to k1 in CHUNK pieces, only points still together; mark(k, S, TS, T1, T2) after every piece ending on a MARK."
+   },
+   "add": {
+    "line": 208,
+    "decorators": [],
+    "doc": ""
+   },
+   "advance": {
+    "line": 108,
+    "decorators": [],
+    "doc": ""
+   },
+   "gather": {
+    "line": 122,
+    "decorators": [],
+    "doc": ""
+   },
+   "mark": {
+    "line": 177,
+    "decorators": [],
+    "doc": ""
+   },
+   "work": {
+    "line": 129,
+    "decorators": [],
+    "doc": ""
+   }
+  },
+  "calls": {
+   "builtin:RuntimeError": 1,
+   "builtin:SystemExit": 3,
+   "builtin:all": 2,
+   "builtin:bool": 2,
+   "builtin:dict": 14,
+   "builtin:enumerate": 2,
+   "builtin:float": 14,
+   "builtin:int": 21,
+   "builtin:isinstance": 1,
+   "builtin:iter": 1,
+   "builtin:len": 5,
+   "builtin:list": 1,
+   "builtin:min": 3,
+   "builtin:open": 9,
+   "builtin:print": 1,
+   "builtin:range": 3,
+   "builtin:repr": 1,
+   "builtin:set": 1,
+   "builtin:sorted": 1,
+   "builtin:str": 1,
+   "builtin:sum": 1,
+   "builtin:tuple": 1,
+   "contextlib.nullcontext": 1,
+   "fill.cpu_advance": 1,
+   "fill.gpu_advance": 1,
+   "fill.lattice": 1,
+   "fill.old_to_512": 1,
+   "glob.glob": 1,
+   "hashlib.sha256": 1,
+   "json.dump": 4,
+   "json.dumps": 2,
+   "local:_adv": 2,
+   "local:add": 7,
+   "local:advance": 1,
+   "local:classes": 3,
+   "local:clip": 3,
+   "local:ctx": 3,
+   "local:dev": 2,
+   "local:fetch": 3,
+   "local:gather": 7,
+   "local:host": 1,
+   "local:log": 17,
+   "local:mark": 1,
+   "local:neg": 3,
+   "local:run": 2,
+   "local:save_readonly": 2,
+   "local:sha": 3,
+   "method:any": 2,
+   "method:append": 4,
+   "method:astype": 1,
+   "method:choice": 3,
+   "method:copy": 2,
+   "method:copy_to_host": 1,
+   "method:decode": 1,
+   "method:fileno": 1,
+   "method:flush": 1,
+   "method:hexdigest": 1,
+   "method:items": 2,
+   "method:join": 1,
+   "method:max": 1,
+   "method:read": 1,
+   "method:replace": 1,
+   "method:sort": 1,
+   "method:start": 1,
+   "method:sum": 3,
+   "method:update": 2,
+   "numba.cuda.get_current_device": 1,
+   "numba.cuda.to_device": 1,
+   "numpy.abs": 4,
+   "numpy.arange": 1,
+   "numpy.array": 1,
+   "numpy.array_equal": 4,
+   "numpy.ascontiguousarray": 3,
+   "numpy.concatenate": 2,
+   "numpy.empty": 2,
+   "numpy.flatnonzero": 4,
+   "numpy.float64": 4,
+   "numpy.full": 4,
+   "numpy.int64": 4,
+   "numpy.load": 4,
+   "numpy.log10": 2,
+   "numpy.maximum": 4,
+   "numpy.random.default_rng": 2,
+   "numpy.savez": 1,
+   "numpy.searchsorted": 1,
+   "numpy.sort": 1,
+   "numpy.sqrt": 1,
+   "numpy.unique": 2,
+   "numpy.where": 3,
+   "numpy.zeros": 4,
+   "os.chmod": 2,
+   "os.environ.get": 12,
+   "os.environ.setdefault": 1,
+   "os.fsync": 1,
+   "os.makedirs": 2,
+   "os.path.basename": 4,
+   "os.path.exists": 4,
+   "os.path.getsize": 2,
+   "os.path.join": 1,
+   "os.remove": 2,
+   "os.rename": 1,
+   "phys.energy": 4,
+   "phys.growth_ratio": 1,
+   "phys.start_state": 2,
+   "shutil.copyfile": 2,
+   "shutil.copyfileobj": 1,
+   "subprocess.run": 5,
+   "sys.path.insert": 1,
+   "threading.Thread": 1,
+   "time.sleep": 1,
+   "time.strftime": 1,
+   "time.time": 6,
+   "urllib.request.Request": 1,
+   "urllib.request.urlopen": 1
+  },
+  "by_commit": {}
+ },
+ "tools/fig13/kaggle_topology.py": {
+  "commit": "b76d7661",
+  "imports": [
+   "json",
+   "math",
+   "matplotlib",
+   "matplotlib.colors.SymLogNorm",
+   "matplotlib.pyplot",
+   "numba",
+   "numba.njit",
+   "numba.prange",
+   "numpy",
+   "os",
+   "scipy.integrate.solve_ivp",
+   "sympy",
+   "sys",
+   "time"
+  ],
+  "defined": {
+   "log": {
+    "line": 18,
+    "decorators": [],
+    "doc": ""
+   },
+   "deriv": {
+    "line": 23,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "rk4": {
+    "line": 28,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "energy": {
+    "line": 36,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "wrap": {
+    "line": 40,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "Kat": {
+    "line": 42,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "make_orbits": {
+    "line": 47,
+    "decorators": [],
+    "doc": ""
+   },
+   "make_series": {
+    "line": 93,
+    "decorators": [],
+    "doc": ""
+   },
+   "path": {
+    "line": 124,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "kick": {
+    "line": 131,
+    "decorators": [],
+    "doc": ""
+   },
+   "section_starts": {
+    "line": 135,
+    "decorators": [],
+    "doc": "th1 = 0, th2 on a grid, p2 across the reachable range, p1 from the energy on the branch w1 > 0."
+   },
+   "Riem": {
+    "line": 153,
+    "decorators": [],
+    "doc": ""
+   },
+   "K_fd": {
+    "line": 158,
+    "decorators": [],
+    "doc": "independent: Brioschi's formula with central finite differences of the metric components E_, F_, G_"
+   },
+   "geo_rhs": {
+    "line": 194,
+    "decorators": [],
+    "doc": ""
+   },
+   "orbits": {
+    "line": 49,
+    "decorators": [
+     "njit"
+    ],
+    "doc": "S (n, 4) starts. Returns section hits (n, maxhit, 3: th2, p2, t), hit counts, Lyapunov exponent from the twin (tangent dynamics),"
+   },
+   "series": {
+    "line": 95,
+    "decorators": [
+     "njit"
+    ],
+    "doc": "one orbit: rows (t, th1, th2, p1, p2, K, ln growth of the Jacobi field so far, ln growth of the twin gap so far) every 'every' steps,"
+   },
+   "comp": {
+    "line": 160,
+    "decorators": [],
+    "doc": ""
+   },
+   "d": {
+    "line": 161,
+    "decorators": [],
+    "doc": ""
+   },
+   "dd": {
+    "line": 163,
+    "decorators": [],
+    "doc": ""
+   }
+  },
+  "calls": {
+   "builtin:abs": 5,
+   "builtin:dict": 7,
+   "builtin:float": 22,
+   "builtin:int": 13,
+   "builtin:max": 8,
+   "builtin:min": 1,
+   "builtin:open": 3,
+   "builtin:print": 1,
+   "builtin:range": 15,
+   "builtin:round": 5,
+   "builtin:sum": 4,
+   "json.dump": 3,
+   "json.dumps": 3,
+   "local:Gf": 1,
+   "local:K_fd": 1,
+   "local:Kf": 2,
+   "local:Kfun": 4,
+   "local:Riem": 1,
+   "local:comp": 2,
+   "local:d": 6,
+   "local:dd": 3,
+   "local:deriv": 4,
+   "local:energy": 3,
+   "local:f": 4,
+   "local:fun": 2,
+   "local:geo_rhs": 1,
+   "local:gf": 3,
+   "local:kick": 2,
+   "local:log": 10,
+   "local:make_orbits": 1,
+   "local:make_series": 1,
+   "local:orbits": 3,
+   "local:path": 3,
+   "local:rk4": 5,
+   "local:section_starts": 1,
+   "local:series": 1,
+   "local:wrap": 9,
+   "math.cos": 17,
+   "math.floor": 4,
+   "math.log": 4,
+   "math.radians": 1,
+   "math.sin": 4,
+   "math.sqrt": 15,
+   "matplotlib.colors.SymLogNorm": 1,
+   "matplotlib.pyplot.cm.inferno": 1,
+   "matplotlib.pyplot.colorbar": 1,
+   "matplotlib.pyplot.subplots": 1,
+   "matplotlib.use": 1,
+   "method:any": 8,
+   "method:append": 1,
+   "method:astype": 2,
+   "method:det": 1,
+   "method:inv": 1,
+   "method:max": 6,
+   "method:mean": 1,
+   "method:min": 4,
+   "method:round": 8,
+   "method:savefig": 1,
+   "method:sol": 1,
+   "method:startswith": 2,
+   "method:std": 1,
+   "method:sum": 3,
+   "method:tight_layout": 1,
+   "method:tolist": 9,
+   "method:uniform": 1,
+   "method:update": 4,
+   "numba.njit": 7,
+   "numba.prange": 1,
+   "numpy.abs": 7,
+   "numpy.arange": 2,
+   "numpy.argsort": 1,
+   "numpy.array": 14,
+   "numpy.corrcoef": 1,
+   "numpy.empty": 2,
+   "numpy.full": 3,
+   "numpy.hypot": 1,
+   "numpy.interp": 2,
+   "numpy.isfinite": 1,
+   "numpy.linalg.det": 2,
+   "numpy.linalg.solve": 1,
+   "numpy.linspace": 2,
+   "numpy.max": 2,
+   "numpy.maximum": 1,
+   "numpy.median": 8,
+   "numpy.meshgrid": 1,
+   "numpy.nan_to_num": 1,
+   "numpy.nanmedian": 2,
+   "numpy.random.default_rng": 1,
+   "numpy.save": 5,
+   "numpy.searchsorted": 1,
+   "numpy.vstack": 1,
+   "numpy.zeros": 8,
+   "os.environ.get": 2,
+   "os.makedirs": 1,
+   "scipy.integrate.solve_ivp": 1,
+   "sympy.Matrix": 1,
+   "sympy.cos": 4,
+   "sympy.diff": 5,
+   "sympy.lambdify": 4,
+   "sympy.symbols": 1,
+   "time.time": 5
+  },
+  "by_commit": {}
+ },
+ "tools/fig13/kaggle_control.py": {
+  "commit": "18328e71",
+  "imports": [
+   "json",
+   "math",
+   "numba.njit",
+   "numba.prange",
+   "numpy",
+   "os",
+   "time"
+  ],
+  "defined": {
+   "log": {
+    "line": 21,
+    "decorators": [],
+    "doc": ""
+   },
+   "deriv": {
+    "line": 25,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "rk4": {
+    "line": 30,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "energy": {
+    "line": 38,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "wrap": {
+    "line": 42,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "p1_on_section": {
+    "line": 44,
+    "decorators": [
+     "njit"
+    ],
+    "doc": "th1 = 0: p1 from the energy on the branch w1 > 0; nan if (t2, p2) is not reachable"
+   },
+   "run_to_crossing": {
+    "line": 51,
+    "decorators": [
+     "njit"
+    ],
+    "doc": "integrate from state s until the next upward crossing of th1 = 0; return the state ON the section (th1 = 0 exactly, by one interpolated"
+   },
+   "follow": {
+    "line": 69,
+    "decorators": [
+     "njit"
+    ],
+    "doc": "from s: section dots (th2, p2), the Lyapunov rate (twin), largest energy error"
+   },
+   "section_starts": {
+    "line": 89,
+    "decorators": [],
+    "doc": ""
+   },
+   "kick": {
+    "line": 97,
+    "decorators": [],
+    "doc": ""
+   },
+   "all_follow": {
+    "line": 104,
+    "decorators": [
+     "njit"
+    ],
+    "doc": ""
+   },
+   "wrap_np": {
+    "line": 129,
+    "decorators": [],
+    "doc": ""
+   },
+   "dp_of": {
+    "line": 130,
+    "decorators": [],
+    "doc": ""
+   },
+   "kicked": {
+    "line": 143,
+    "decorators": [],
+    "doc": "vertical step on the section: p2 -> p2 + d, p1 from the energy (w1 > 0); returns new state and |dp|"
+   },
+   "onB": {
+    "line": 180,
+    "decorators": [],
+    "doc": ""
+   },
+   "nearB": {
+    "line": 184,
+    "decorators": [],
+    "doc": ""
+   }
+  },
+  "calls": {
+   "builtin:abs": 3,
+   "builtin:bool": 1,
+   "builtin:dict": 5,
+   "builtin:enumerate": 1,
+   "builtin:float": 20,
+   "builtin:int": 14,
+   "builtin:len": 20,
+   "builtin:max": 7,
+   "builtin:min": 3,
+   "builtin:open": 2,
+   "builtin:print": 1,
+   "builtin:range": 3,
+   "builtin:set": 1,
+   "builtin:sorted": 1,
+   "builtin:sum": 6,
+   "json.dump": 2,
+   "json.dumps": 1,
+   "local:all_follow": 1,
+   "local:deriv": 4,
+   "local:dp_of": 1,
+   "local:energy": 2,
+   "local:follow": 4,
+   "local:kick": 1,
+   "local:kicked": 2,
+   "local:log": 7,
+   "local:nearB": 1,
+   "local:onB": 3,
+   "local:p1_on_section": 5,
+   "local:rk4": 4,
+   "local:run_to_crossing": 2,
+   "local:section_starts": 1,
+   "local:wrap": 16,
+   "local:wrap_np": 1,
+   "math.cos": 7,
+   "math.hypot": 2,
+   "math.isnan": 2,
+   "math.log": 1,
+   "math.radians": 1,
+   "math.sin": 4,
+   "math.sqrt": 9,
+   "method:any": 2,
+   "method:append": 3,
+   "method:copy": 2,
+   "method:get": 2,
+   "method:pop": 1,
+   "method:round": 2,
+   "method:sum": 4,
+   "method:tolist": 6,
+   "method:update": 6,
+   "numba.njit": 6,
+   "numba.prange": 1,
+   "numpy.abs": 8,
+   "numpy.all": 2,
+   "numpy.any": 1,
+   "numpy.arange": 1,
+   "numpy.argmin": 2,
+   "numpy.array": 8,
+   "numpy.flatnonzero": 4,
+   "numpy.full": 2,
+   "numpy.hypot": 1,
+   "numpy.isfinite": 1,
+   "numpy.isnan": 3,
+   "numpy.linspace": 1,
+   "numpy.mean": 2,
+   "numpy.median": 4,
+   "numpy.min": 1,
+   "numpy.vstack": 3,
+   "numpy.zeros": 3,
+   "os.environ.get": 2,
+   "os.makedirs": 1,
+   "time.time": 3
+  },
+  "by_commit": {}
+ },
+ "tools/fig13/kaggle_islands_film_data.py": {
+  "commit": "17a97586",
+  "imports": [
+   "hashlib",
+   "json",
+   "math",
+   "numpy",
+   "os",
+   "scipy.integrate.cumulative_trapezoid",
+   "scipy.interpolate.CubicSpline",
+   "sympy",
+   "sys",
+   "time",
+   "urllib.request"
+  ],
+  "defined": {
+   "log": {
+    "line": 24,
+    "decorators": [],
+    "doc": ""
+   },
+   "check": {
+    "line": 25,
+    "decorators": [],
+    "doc": ""
+   },
+   "vel": {
+    "line": 45,
+    "decorators": [],
+    "doc": ""
+   },
+   "cross": {
+    "line": 46,
+    "decorators": [],
+    "doc": ""
+   },
+   "kick": {
+    "line": 79,
+    "decorators": [],
+    "doc": ""
+   },
+   "phi_of": {
+    "line": 82,
+    "decorators": [],
+    "doc": ""
+   },
+   "Sroot": {
+    "line": 85,
+    "decorators": [],
+    "doc": ""
+   },
+   "nn_slope": {
+    "line": 153,
+    "decorators": [],
+    "doc": "nearest-neighbour distance against the number of dots: slope 1 for a curve, 0.5 for an area (on the wrapped strip)"
+   },
+   "deriv": {
+    "line": 170,
+    "decorators": [],
+    "doc": ""
+   },
+   "rk4": {
+    "line": 174,
+    "decorators": [],
+    "doc": ""
+   },
+   "jlen": {
+    "line": 193,
+    "decorators": [],
+    "doc": "length of a polyline of poses on the ruler ds^2 = 2(E - V) dth^T M dth (midpoint rule), in J s"
+   },
+   "Msqrt": {
+    "line": 215,
+    "decorators": [],
+    "doc": ""
+   },
+   "run": {
+    "line": 125,
+    "decorators": [],
+    "doc": ""
+   }
+  },
+  "calls": {
+   "builtin:abs": 9,
+   "builtin:all": 2,
+   "builtin:bool": 1,
+   "builtin:dict": 11,
+   "builtin:float": 48,
+   "builtin:hasattr": 1,
+   "builtin:int": 21,
+   "builtin:isinstance": 2,
+   "builtin:len": 15,
+   "builtin:max": 3,
+   "builtin:min": 3,
+   "builtin:open": 3,
+   "builtin:print": 1,
+   "builtin:range": 11,
+   "builtin:round": 10,
+   "builtin:set": 1,
+   "builtin:sorted": 1,
+   "builtin:str": 1,
+   "builtin:sum": 4,
+   "builtin:zip": 1,
+   "hashlib.sha256": 2,
+   "json.dump": 2,
+   "json.dumps": 2,
+   "json.loads": 1,
+   "local:Kn": 2,
+   "local:Ks": 1,
+   "local:Ksp": 1,
+   "local:Msqrt": 1,
+   "local:Sroot": 2,
+   "local:check": 33,
+   "local:cross": 3,
+   "local:csb": 1,
+   "local:deriv": 4,
+   "local:f": 4,
+   "local:jlen": 4,
+   "local:kick": 2,
+   "local:log": 4,
+   "local:nn_slope": 2,
+   "local:phi_of": 1,
+   "local:rk4": 2,
+   "local:run": 2,
+   "local:vel": 7,
+   "local:wr": 1,
+   "local:wrapa": 3,
+   "math.atan2": 2,
+   "math.ceil": 1,
+   "math.cos": 8,
+   "math.degrees": 2,
+   "math.radians": 1,
+   "math.sin": 6,
+   "math.sqrt": 19,
+   "method:append": 7,
+   "method:det": 3,
+   "method:inv": 2,
+   "method:items": 2,
+   "method:max": 8,
+   "method:mean": 2,
+   "method:min": 7,
+   "method:normal": 1,
+   "method:round": 3,
+   "method:std": 2,
+   "method:sum": 4,
+   "method:tolist": 6,
+   "method:update": 4,
+   "method:values": 2,
+   "numpy.abs": 21,
+   "numpy.allclose": 1,
+   "numpy.arange": 3,
+   "numpy.arccos": 1,
+   "numpy.arctan2": 2,
+   "numpy.argmin": 2,
+   "numpy.argsort": 1,
+   "numpy.array": 25,
+   "numpy.column_stack": 2,
+   "numpy.cos": 8,
+   "numpy.degrees": 5,
+   "numpy.eye": 3,
+   "numpy.fft.rfft": 1,
+   "numpy.fft.rfftfreq": 1,
+   "numpy.fill_diagonal": 1,
+   "numpy.flatnonzero": 1,
+   "numpy.floor": 2,
+   "numpy.hanning": 1,
+   "numpy.hypot": 1,
+   "numpy.interp": 6,
+   "numpy.linalg.inv": 1,
+   "numpy.linalg.norm": 1,
+   "numpy.linalg.solve": 1,
+   "numpy.linalg.svd": 1,
+   "numpy.linspace": 2,
+   "numpy.log": 3,
+   "numpy.median": 1,
+   "numpy.meshgrid": 1,
+   "numpy.minimum": 2,
+   "numpy.polyfit": 1,
+   "numpy.random.default_rng": 1,
+   "numpy.round": 2,
+   "numpy.sin": 2,
+   "numpy.sqrt": 5,
+   "numpy.sum": 1,
+   "numpy.trace": 1,
+   "numpy.trapezoid": 1,
+   "numpy.trapz": 1,
+   "numpy.unwrap": 4,
+   "os.environ.get": 2,
+   "os.makedirs": 1,
+   "os.path.getsize": 1,
+   "scipy.integrate.cumulative_trapezoid": 2,
+   "scipy.interpolate.CubicSpline": 3,
+   "sympy.Matrix": 9,
+   "sympy.Rational": 5,
+   "sympy.cos": 10,
+   "sympy.diff": 10,
+   "sympy.integrate": 5,
+   "sympy.lambdify": 1,
+   "sympy.simplify": 9,
+   "sympy.sin": 2,
+   "sympy.sqrt": 2,
+   "sympy.symbols": 2,
+   "sympy.zeros": 1,
+   "time.time": 3,
+   "urllib.request.Request": 1,
+   "urllib.request.urlopen": 1
+  },
+  "by_commit": {}
+ },
+ "tools/fig13/film_combined_data.py": {
+  "commit": "5e3487c1",
+  "imports": [
+   "json",
+   "math",
+   "numpy",
+   "os",
+   "scipy.ndimage",
+   "skimage.measure",
+   "sys"
+  ],
+  "defined": {},
+  "calls": {
+   "builtin:dict": 7,
+   "builtin:float": 8,
+   "builtin:int": 9,
+   "builtin:len": 2,
+   "builtin:max": 2,
+   "builtin:open": 1,
+   "builtin:print": 2,
+   "builtin:round": 2,
+   "builtin:zip": 1,
+   "json.dump": 1,
+   "json.dumps": 2,
+   "method:append": 2,
+   "method:items": 1,
+   "method:sort": 1,
+   "method:sum": 8,
+   "numpy.abs": 1,
+   "numpy.arange": 3,
+   "numpy.argmin": 1,
+   "numpy.array": 1,
+   "numpy.flatnonzero": 1,
+   "numpy.isnan": 1,
+   "numpy.load": 1,
+   "numpy.ones": 1,
+   "numpy.pad": 1,
+   "numpy.unique": 2,
+   "numpy.zeros": 1,
+   "os.makedirs": 1,
+   "os.path.join": 2,
+   "scipy.ndimage.find_objects": 1,
+   "scipy.ndimage.label": 1,
+   "scipy.ndimage.sum_labels": 1,
+   "skimage.measure.find_contours": 1
+  },
+  "by_commit": {}
+ },
+ "tools/fig13/film_data_refresh.py": {
+  "commit": "8b73002b",
+  "imports": [
+   "json",
+   "os",
+   "shutil",
+   "subprocess",
+   "sys"
+  ],
+  "defined": {},
+  "calls": {
+   "builtin:bool": 1,
+   "builtin:open": 3,
+   "builtin:print": 1,
+   "json.dump": 1,
+   "json.dumps": 1,
+   "json.load": 2,
+   "local:run": 3,
+   "method:get": 1,
+   "method:items": 1,
+   "os.makedirs": 3,
+   "os.path.dirname": 1,
+   "os.path.exists": 1,
+   "os.path.join": 14,
+   "os.symlink": 1,
+   "shutil.rmtree": 1,
+   "subprocess.run": 1
+  },
+  "by_commit": {}
+ }
+}
