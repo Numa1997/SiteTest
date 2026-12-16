@@ -609,7 +609,7 @@ def datalog():
     det = []
     for title, say, mine in groups:
         if not mine: continue
-        li = ''.join('<li><code translate="no">%s</code><span class="dlog__n">%s%d files · %s</span><span class="dlog__w" translate="no" lang="en">%s</span>'
+        li = ''.join('<li><code translate="no">%s</code><span class="dlog__n" translate="no">%s%d files · %s</span><span class="dlog__w" translate="no" lang="en">%s</span>'
                      '<a href="%s%s.json">index</a></li>\n' % (n, (d + ' · ') if d else '', k, size_si(z), html.escape(w), GH, n)
                      for n, k, z, d, w in sorted(mine, key=lambda r: (r[3] or '9', r[0])))
         det.append('<details class="dlog"><summary><b>%s</b><span>%d data sets · %s</span></summary>\n<p>%s</p>\n<ol class="dlog__list">\n%s</ol>\n</details>'
