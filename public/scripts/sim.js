@@ -415,6 +415,32 @@
         s.onerror = done;
         document.head.appendChild(s);
     }
+    /* <body data-bracket-fit> (Fig. 13, 16 December 2026): scripts/bracket-fit.js sizes every bracket to what it holds before KaTeX sets a
+       formula, keeps each bracket's halves on one line, and after typesetting measures each formula once and mends what still does
+       not fit (docs/scripts/bracket-fit.md) */
+    var BF = document.body.hasAttribute('data-bracket-fit');
+    function texOpts(o) { if (BF && window.BracketFit) o.preProcess = window.BracketFit.tex; return o; }
+    function loadKatex(done) {
+        var k = function () { load(ROOT + 'vendor/katex/katex.min.js', function () { load(ROOT + 'vendor/katex/contrib/auto-render.min.js', done); }); };
+        if (BF && !window.BracketFit) load(ROOT + 'scripts/bracket-fit.js', k); else k();
+    }
+    if (BF) {
+        var bfTimer = 0, bfRun = function () {
+            bfTimer = 0;
+            if (!window.BracketFit) return;
+            window.BracketFit.fit(document, true);
+        };
+        document.addEventListener('typeset', function () {
+            if (bfTimer) return;
+            bfTimer = 1; setTimeout(function () { ('requestIdleCallback' in window) ? requestIdleCallback(bfRun, { timeout: 1500 }) : bfRun(); }, 60);
+        });
+        var bfW = window.innerWidth;
+        window.addEventListener('resize', function () {
+            if (Math.abs(window.innerWidth - bfW) < 2) return; bfW = window.innerWidth;
+            Array.prototype.forEach.call(document.querySelectorAll('[data-bf]'), function (k) { k.removeAttribute('data-bf'); k.style.fontSize = ''; k.classList.remove('bf-scroll'); var d = k.closest('.katex-display'); if (d) { d.style.fontSize = ''; d.classList.remove('bf-scroll'); } });
+            document.dispatchEvent(new CustomEvent('typeset'));
+        });
+    }
     function typeset() {
         var papers = document.querySelectorAll('.paper'), caps = document.querySelectorAll('.stage__cap, .formula');
         if (!papers.length && !caps.length) return;
@@ -429,22 +455,20 @@
         }
         function run() {
         var fallback = setTimeout(show, 4000);
-        load(ROOT + 'vendor/katex/katex.min.js', function () {
-            load(ROOT + 'vendor/katex/contrib/auto-render.min.js', function () {
+        loadKatex(function () {
                 clearTimeout(fallback);
                 if (window.renderMathInElement) {
                     Array.prototype.forEach.call(papers, function (p) {
-                        window.renderMathInElement(p, {
+                        window.renderMathInElement(p, texOpts({
                             delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }],
                             ignoredClasses: ['notex'],
                             throwOnError: false
-                        });
+                        }));
                     });
                     renderCaps(caps);
                 }
                 show();
                 document.dispatchEvent(new CustomEvent('typeset'));
-            });
         });
         }
         /* <body data-tex="near"> (Fig. 13, 15 December 2026): the 6 800 formulas of the story are typeset a few at a time, nearest to the
@@ -452,11 +476,10 @@
            a closed fold is never near, so it is typeset when its fold opens. A link, a print and window.typesetAll() typeset what they need at once. */
         function runLazy() {
             var fallback = setTimeout(show, 4000);
-            load(ROOT + 'vendor/katex/katex.min.js', function () {
-                load(ROOT + 'vendor/katex/contrib/auto-render.min.js', function () {
+            loadKatex(function () {
                     clearTimeout(fallback);
                     if (!window.renderMathInElement) { show(); return; }
-                    var opts = { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], ignoredClasses: ['notex'], throwOnError: false };
+                    var opts = texOpts({ delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], ignoredClasses: ['notex'], throwOnError: false });
                     var hosts = [], queue = [], first = true, tick = 0, done = 0, sched = 0;
                     Array.prototype.forEach.call(papers, function (pp) {
                         var w = document.createTreeWalker(pp, NodeFilter.SHOW_TEXT, null), n;
@@ -495,7 +518,6 @@
                     }
                     window.addEventListener('hashchange', toHash); toHash();
                     document.dispatchEvent(new CustomEvent('typeset'));
-                });
             });
         }
         /* <body data-tex="near"> (Fig. 13, 20 November 2026): a long note is typeset only when it comes within about two screens, is
@@ -528,18 +550,16 @@
     /* the figure captions carry their equations in \\( … \\) too, set in the same mathematics as the lecture note */
     function renderCaps(caps) {
         Array.prototype.forEach.call(caps, function (c) {
-            window.renderMathInElement(c, { delimiters: [{ left: '\\(', right: '\\)', display: false }], throwOnError: false });
+            window.renderMathInElement(c, texOpts({ delimiters: [{ left: '\\(', right: '\\)', display: false }], throwOnError: false }));
         });
         document.documentElement.classList.add('tex-ready');
     }
     function mathIn(caps) {
         var fallback = setTimeout(function () { document.documentElement.classList.add('tex-ready'); }, 4000);
-        load(ROOT + 'vendor/katex/katex.min.js', function () {
-            load(ROOT + 'vendor/katex/contrib/auto-render.min.js', function () {
+        loadKatex(function () {
                 clearTimeout(fallback);
                 if (window.renderMathInElement) renderCaps(caps);
                 document.dispatchEvent(new CustomEvent('typeset'));
-            });
         });
     }
 
@@ -622,18 +642,21 @@
        arrives. The TeX of the note is not changed. See docs/scripts/sim.md, "Long equations". */
     var eqs = [], eqFontGen = 0;
     /* the TeX of an equation as rows that may each break: without its \tag; an aligned or gathered block split into its rows, its
-       alignment marks dropped and a second column moved to its own row; the outermost \left( … \right) pairs written as fixed
-       \Bigl( … \Bigr) (\bigl without a fraction inside), since nothing inside a \left … \right pair may break; \allowbreak after a
-       top-level \quad or \qquad */
-    function eqScan(tex) {   /* tokens with their depth: braces, \left … \right, \begin … \end */
-        var out = [], depth = 0, i = 0;
+       alignment marks dropped and a second column moved to its own row; \allowbreak after a top-level \quad or \qquad. A row is
+       never cut inside a bracket pair (16 December 2026, scripts/bracket-fit.js): the halves of a bracket stay on one line. */
+    function eqScan(tex) {   /* tokens with their depth: braces, \left … \right, \begin … \end; and b, how many brackets are open around them */
+        var out = [], depth = 0, i = 0, b = 0, prev = '';
+        var OPEN = /^(\(|\[|\\\{|\\langle|\\lvert|\\lVert|\\lbrace|\\lbrack)$/, CLOSE = /^(\)|\]|\\\}|\\rangle|\\rvert|\\rVert|\\rbrace|\\rbrack)$/;
         while (i < tex.length) {
             var c = tex[i], t;
             if (c === '\\') t = /^\\[a-zA-Z]+\*?|^\\./.exec(tex.slice(i))[0];
             else t = c;
             if (t === '}' || t === '\\right' || t === '\\end') depth--;
-            out.push({ t: t, d: depth, i: i });
+            if (depth === 0 && CLOSE.test(t) && b > 0 && !/^\\(right|middle)$/.test(prev)) b--;
+            out.push({ t: t, d: depth, i: i, b: b });
+            if (depth === 0 && OPEN.test(t) && !/^\\(sqrt|right|middle|\\)$/.test(prev) && !(t === '[' && prev === '\\\\')) b++;
             if (t === '{' || t === '\\left' || t === '\\begin') depth++;
+            if (!/^\s$/.test(t)) prev = t;
             i += t.length;
         }
         return out;
@@ -653,22 +676,12 @@
         parts.push(tex.slice(last));
         return parts;
     }
-    function eqLoosen(row) {
-        var ks = eqScan(row), out = '', skip = {};
-        ks.forEach(function (k, n) {
-            if (skip[n]) { out += skip[n]; return; }
-            if (k.t === '\\left' && k.d === 0) {
-                var m = n + 1, close = -1;
-                for (; m < ks.length; m++) if (ks[m].t === '\\right' && ks[m].d === 0) { close = m; break; }
-                var inner = close > 0 ? row.slice(k.i, ks[close].i) : '';
-                var delimOpen = ks[n + 1] && ks[n + 1].t, delimClose = close > 0 && ks[close + 1] && ks[close + 1].t;
-                if (close > 0 && delimOpen !== '.' && delimClose !== '.' && inner.indexOf('\\middle') < 0) {
-                    var big = /\\(d?frac|sum|int|prod|sqrt)\b/.test(inner) ? '\\Big' : '\\big';
-                    out += big + 'l'; skip[close] = big + 'r'; return;
-                }
-            }
+    function eqLoosen(row) {   /* \allowbreak after a top-level \quad or \qquad; a \left … \right pair is kept, so its bracket stays as tall as
+        what it holds (until 16 December 2026 it was written \bigl … \bigr, which let a fraction stick out of it) */
+        var out = '';
+        eqScan(row).forEach(function (k) {
             out += k.t;
-            if ((k.t === '\\qquad' || k.t === '\\quad') && k.d === 0) out += '\\allowbreak ';
+            if ((k.t === '\\qquad' || k.t === '\\quad') && k.d === 0 && k.b === 0) out += '\\allowbreak ';
         });
         return out;
     }
@@ -679,10 +692,10 @@
     function eqPieces(row) {
         var pieces = [], cur = { rel: '', body: '' };
         eqScan(row).forEach(function (k) {
-            if (k.d === 0 && EQ_REL.test(k.t) && !cur.rel && !cur.lhs && cur.body.trim()) {
+            if (k.d === 0 && k.b === 0 && EQ_REL.test(k.t) && !cur.rel && !cur.lhs && cur.body.trim()) {
                 cur.body += k.t + ' '; cur.lhs = true; return;   /* a left-hand side stays with its first relation: "a =" never ends a line */
             }
-            if (k.d === 0 && (EQ_REL.test(k.t) || k.t === '\\allowbreak')) {
+            if (k.d === 0 && k.b === 0 && (EQ_REL.test(k.t) || k.t === '\\allowbreak')) {
                 if (cur.rel || cur.body.trim()) pieces.push(cur);
                 cur = { rel: k.t === '\\allowbreak' ? '' : k.t + (k.t.charAt(0) === '\\' ? ' ' : ''), body: '' };
             } else cur.body += k.t;
@@ -739,12 +752,13 @@
             var tag = d.querySelector('.tag'), r = document.createElement('div');
             r.className = 'katex-display eq-rows'; r.hidden = true; r.setAttribute('aria-hidden', 'true');   /* the original keeps its MathML */
             var tex = function (t) { return window.katex.renderToString('\\displaystyle ' + t, { displayMode: false, throwOnError: false }); };
-            /* each piece twice: whole (its stretch one group), and breakable; a relation keeps its spaces through the empty {} before it */
+            /* each piece twice: whole (its stretch one group), and breakable between its brackets; a relation keeps its spaces through the
+               empty {} before it */
             r.innerHTML = '<span class="eq-rows__math">' + eqRowsTex(ann.textContent).map(function (row) {
                 return '<span class="eq-rows__row">' + eqPieces(row).map(function (pc) {
                     var lead = pc.rel ? '{}' + pc.rel : '';
                     return '<span class="eq-p"><span class="eq-whole">' + tex(lead + '{' + pc.body + '}') + '</span><span class="eq-any" hidden>' +
-                        tex(lead + eqKeepBrackets(pc.body)) + '</span><span class="eq-any" hidden>' + tex(lead + pc.body) + '</span></span>';
+                        tex(lead + eqKeepBrackets(pc.body)) + '</span></span>';
                 }).join('<wbr>') + '</span>';
             }).join('') + '</span>' + (tag ? '<span class="eq-rows__tag"><span class="katex">' + tag.innerHTML + '</span></span>' : '');
             d.parentNode.insertBefore(r, d.nextSibling);
@@ -763,22 +777,27 @@
             return box.clientWidth && d.eqNat ? d.eqNat > room + 1 : null;
         });
         eqs.forEach(function (d, i) { if (plan[i] !== null) { d.hidden = plan[i]; d.eqRows.hidden = !plan[i]; } });
-        /* in rows, every piece is first kept whole; a piece wider than its row's continued lines breaks at + and − between brackets,
-           and only if one bracket alone is still too wide, inside it too */
+        /* in rows, every piece is first kept whole; a piece wider than its row's continued lines breaks at + and − between brackets */
         var ps = [];
         eqs.forEach(function (d) { if (!d.eqRows.hidden) ps.push.apply(ps, d.eqRows.querySelectorAll('.eq-p')); });
         var forms = function (p) { return p.children; }, room = function (p) {
             var row = p.parentNode, cs = getComputedStyle(row); return row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
         };
-        ps.forEach(function (p) { [].forEach.call(forms(p), function (f, j) { f.hidden = j > 0; }); });
+        ps.forEach(function (p) { [].forEach.call(forms(p), function (f, j) { f.hidden = j > 0; f.style.fontSize = ''; }); });
         var wide = ps.map(function (p) { return p.firstChild.getBoundingClientRect().width > room(p) + 1; });
         ps.forEach(function (p, i) { if (wide[i]) { forms(p)[0].hidden = true; forms(p)[1].hidden = false; } });
-        /* the bracket-kept form fits if none of its unbreakable parts is wider than the room */
-        var still = ps.map(function (p, i) {
-            if (!wide[i]) return false;
-            var r = room(p); return [].some.call(forms(p)[1].querySelectorAll('.base'), function (b) { return b.getBoundingClientRect().width > r + 1; });
+        /* the bracket-kept form fits if none of its unbreakable parts is wider than the room; if one is, the piece is set smaller, to
+           no less than 70 % (a bracket is never broken: until 16 December 2026 a third form broke inside brackets here), and only
+           then its row scrolls sideways */
+        var widest = ps.map(function (p, i) {
+            if (!wide[i]) return 0;
+            return Math.max.apply(null, [0].concat([].map.call(forms(p)[1].querySelectorAll('.base'), function (b) { return b.getBoundingClientRect().width; })));
         });
-        ps.forEach(function (p, i) { if (still[i]) { forms(p)[1].hidden = true; forms(p)[2].hidden = false; } });
+        ps.forEach(function (p, i) {
+            var f = forms(p)[1], r = room(p), s = widest[i] > r + 1 ? Math.max(0.7, Math.floor(100 * r / widest[i]) / 100) : 1;
+            f.style.fontSize = s < 1 ? s + 'em' : '';
+            p.classList.toggle('bf-scroll', s <= 0.7 && widest[i] * 0.7 > r + 1);
+        });
     }
     var eqWidths = new Map(), eqRO = 'ResizeObserver' in window ? new ResizeObserver(function (es) {
         var changed = false;

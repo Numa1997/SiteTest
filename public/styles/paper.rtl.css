@@ -131,3 +131,8 @@
 .paper .eq-whole .katex { white-space: nowrap; unicode-bidi: normal; }
 .paper .eq-any .katex { white-space: normal; unicode-bidi: normal; }   /* the Arabic pages isolate every formula (i18n.css), which would keep it on one line */
 .paper .eq-rows__tag { flex: none; font-size: 1.06em; color: var(--muted); }
+/* scripts/bracket-fit.js (16 December 2026): a formula that is still wider than its box after being set at 70 % scrolls inside its own box */
+.paper .katex.bf-scroll { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+/* the mark after an inline formula, drawn with the formula so it never starts a line (bracket-fit.js glue) */
+.katex .bf-punct { font-family: var(--tex, 'Latin Modern Roman', serif); font-size: 0.8264em; }
+.bf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

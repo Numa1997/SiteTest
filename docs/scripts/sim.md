@@ -312,9 +312,13 @@ typeset as `\displaystyle` inline maths, which the browser may break. The TeX of
 - An `aligned` or `gathered` block is split into its rows; alignment marks are dropped and a second column gets its own row.
 - Each row is cut into pieces: the left-hand side with its first relation and what follows, then each further relation of the
   chain (`=`, `≈`, `⟹` …) with the stretch after it. Pieces are kept whole, so a row breaks before a later relation first.
-- A piece wider than the row by itself breaks at `+` and `−` between brackets; only if one bracket alone is still too wide does
-  it break inside. The outermost `\left( … \right)` pairs are written as `\Bigl( … \Bigr)` (or `\bigl`) in rows, since nothing
-  inside a `\left … \right` pair can break.
+- A piece wider than the row by itself breaks at `+` and `−` between brackets, never inside a bracket (since 16 December 2026; before,
+  a bracket too wide by itself was broken inside, which left its two halves on two lines, and `\left( … \right)` pairs were
+  rewritten as `\Bigl( … \Bigr)`, which let fractions stick out of them). A bracketed piece still too wide for the row is set
+  smaller, down to 0.7 of the text size, and only then scrolls in its own space (`bf-scroll`). `eqScan` records each token's bracket
+  depth for this.
+- Pages with `data-bracket-fit` on `<body>` (Fig. 13) load `scripts/bracket-fit.js` before KaTeX, which sizes the brackets of every
+  formula to what they hold and keeps inline formulas from breaking inside a bracket: see [bracket-fit.md](bracket-fit.md).
 - A row that runs on is indented 2rem (the same in every language); the number stays at the right, centred on the rows; a piece no row can hold (a fraction or
   matrix wider than the column) scrolls inside its own space, clear of the number.
 - The choice is made per equation and again whenever its box changes width (a phone turned, a fold opened, the data panel opened

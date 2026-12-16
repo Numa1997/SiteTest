@@ -558,6 +558,107 @@ def films_index():
             + '\n                    '.join(li) + '\n                </ol>\n            </details>\n            <!-- /films-index -->')
 
 
+def size_si(n):
+    """bytes as kB, MB or GB (SI, 1 kB = 1000 B)"""
+    for u, f in (('GB', 1e9), ('MB', 1e6), ('kB', 1e3)):
+        if n >= f: return ('%.1f %s' % (n / f, u)).replace('.0 ', ' ')
+    return '%d B' % n
+
+
+DATA_GROUPS = [  # (title, what it holds, test on the index name); the first group that matches takes a data set
+    ('Kaggle runs and sweeps', 'The raw output of every long computation: arrays of parting times, final states, logs.',
+     lambda n: n.startswith(('kaggle-', 'control-', 'topology-', 'one-cpu'))),
+    ('Derived arrays and studies', 'What was computed from the raw runs: merged arrays, borders, indicators, tests.',
+     lambda n: n.startswith(('derived-', 'borders', 'open-problems', 'z3-', 'live-'))),
+    ('Films and film data', 'Every recorded film, its versions, and the data each was drawn from.',
+     lambda n: n.startswith(('film', 'eye-', 'islands-film', 'sweeps-films'))),
+    ('Pictures and maps', 'Painted maps, previews, contact sheets and the colour-scale tests.',
+     lambda n: n.startswith(('pictures-', 'sweeps-', 'scale-', 'fig13-scale'))),
+    ('Documents', 'The PDFs: the story, the short book, the Kaggle computations.', lambda n: n.startswith('fig13-')),
+]
+
+
+def data_sets():
+    """Every data set stored in R2, from its index file in notes/fig13/runs/r2/ (one file per data set, written when it was stored)."""
+    import json
+    rows = []
+    for f in sorted((ROOT / 'notes/fig13/runs/r2').glob('*.json')):
+        d = json.loads(f.read_text(encoding='utf8'))
+        files = d.get('files', []) if isinstance(d, dict) else []
+        def sz(x):
+            try: return int(x.get('size') or x.get('bytes') or 0)
+            except (TypeError, ValueError, AttributeError): return 0
+        size = d['total_bytes'] if isinstance(d.get('total_bytes'), int) else sum(sz(x) for x in files)
+        what = str(d.get('note') or d.get('what') or d.get('description') or '')
+        m = re.search(r'20\d\d-\d\d-\d\d', json.dumps(d))
+        rows.append((f.stem, len(files), size, m.group(0) if m else '', what))
+    return rows
+
+
+def datalog():
+    """Section 6 of the page: the record of the computations and of every data set they left in R2."""
+    rows, groups = data_sets(), []
+    left = list(rows)
+    for title, say, test in DATA_GROUPS:
+        mine = [r for r in left if test(r[0])]
+        left = [r for r in left if not test(r[0])]
+        groups.append((title, say, mine))
+    if left: groups.append(('Other', 'Data sets that fit none of the groups above.', left))
+    total = sum(r[2] for r in rows)
+    GH = 'https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/'
+    det = []
+    for title, say, mine in groups:
+        if not mine: continue
+        li = ''.join('<li><code translate="no">%s</code><span class="dlog__n" translate="no">%s%d files · %s</span><span class="dlog__w" translate="no" lang="en">%s</span>'
+                     '<a href="%s%s.json">index</a></li>\n' % (n, (d + ' · ') if d else '', k, size_si(z), html.escape(w), GH, n)
+                     for n, k, z, d, w in sorted(mine, key=lambda r: (r[3] or '9', r[0])))
+        det.append('<details class="dlog"><summary><b>%s</b><span>%d data sets · %s</span></summary>\n<p>%s</p>\n<ol class="dlog__list">\n%s</ol>\n</details>'
+                   % (title, len(mine), size_si(sum(r[2] for r in mine)), say, li))
+    return ('<section class="f13sec f13sec--hub" id="data-log" aria-labelledby="dlog-title">\n'
+        '<header class="f13sec__head"><p class="f13sec__k">6 · Data log</p><h2 id="dlog-title">The record of every computation</h2>\n'
+        '<p class="f13sec__say">Where each number on this page was computed, and every data set the computations left behind.</p></header>\n'
+        '<ul class="f13cards">\n'
+        '<li><a href="#ch-d"><b>The Kaggle runs</b><span>Appendix D: the 35 recorded jobs (Table D.1), the machine they ran on, the eye run in full.</span></a></li>\n'
+        '<li><a href="#ch-a"><b>The page’s own computing</b><span>Appendix A: what your browser computes while you watch, and its checks.</span></a></li>\n'
+        '<li><a href="/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf"><b>The computations as a document</b><span>Every run, its code and its results, 162 kB PDF.</span></a></li>\n'
+        '</ul>\n'
+        '<h3 class="dlog__h" id="data-sets">The data sets</h3>\n'
+        '<p>%d data sets, %s in all, are stored once in Cloudflare R2. Each has an index file in the repository that lists its files, their sizes and '
+        'SHA-256 checksums, and how it was made. The descriptions are the ones written when the data were stored, in English.</p>\n'
+        % (len(rows), size_si(total)) + '\n'.join(det) + '\n</section>\n')
+
+
+CATS = [('start', 'Watch'), ('explore', 'Explore'), ('story', 'Understand'), ('derivations', 'Derivations'), ('computing', 'Computing'),
+        ('data-log', 'Data log'), ('downloads', 'Downloads')]
+
+
+def contents(b):
+    """The contents panel under the page's menu: the seven sections, and inside Understand the parts and chapters."""
+    titles = {num: re.sub(r'<[^>]+>', '', Inline(b)(t.replace('★', '').strip())) for num, t, _ in b.chapters}
+    sub = {
+        'start': [('film-start', 'Film 14: the eye appears'), ('film-15', 'Film 15: the story in plain words'), ('films', 'All fifteen films')],
+        'explore': [('sheet', 'The live sheet'), ('stations', 'Five stations')],
+        'computing': [('ch-a', 'Appendix A'), ('ch-b', 'Appendix B'), ('ch-c', 'Appendix C')],
+        'data-log': [('ch-d', 'The Kaggle runs'), ('data-sets', 'The data sets')],
+    }
+    out = []
+    for i, (cid, name) in enumerate(CATS, 1):
+        li = []
+        if cid == 'story':
+            for num, _t, _x in b.chapters:
+                if num in PART_OPEN:
+                    r, t0 = PART_OPEN[num][:2]
+                    li.append('<li class="f13toc__part"><a href="#story-part-%s">%s%s</a></li>' % (num.lower(), (r + ' · ') if r else '', t0))
+                li.append('<li><a href="#ch-%s"><span>%s</span>%s</a></li>' % (num.lower(), num, titles[num]))
+        else:
+            li = ['<li><a href="#%s">%s</a></li>' % x for x in sub.get(cid, [])]
+        out.append('<li class="f13toc__cat"><a href="#%s"><i>%d</i>%s</a>%s</li>' % (cid, i, name, ('\n<ol>\n' + '\n'.join(li) + '\n</ol>') if li else ''))
+    return ('<!-- f13toc: written by tools/fig13/story_build.py -->\n'
+            '<div class="f13toc" id="f13toc" hidden>\n<div class="f13toc__panel" role="dialog" aria-modal="true" aria-labelledby="f13toc-title">\n'
+            '<div class="f13toc__top"><p id="f13toc-title">Contents</p><button type="button" class="f13toc__close" data-toc-close>Close</button></div>\n'
+            '<ol class="f13toc__tree">\n' + '\n'.join(out) + '\n</ol>\n</div>\n</div>\n<!-- /f13toc -->')
+
+
 def hubs(b):
     """Derivations, Computing and Downloads: the last three sections of the page, after the story."""
     titles = {num: re.sub(r'<[^>]+>', '', Inline(b)(t.replace('★', '').strip())) for num, t, _ in b.chapters}
@@ -577,15 +678,15 @@ def hubs(b):
         '<ol class="f13rows">\n' + '\n'.join(rows) + '\n</ol>\n</section>\n'
         '<section class="f13sec f13sec--hub" id="computing" aria-labelledby="comp-title">\n'
         '<header class="f13sec__head"><p class="f13sec__k">5 · Computing</p><h2 id="comp-title">How every number was made</h2>\n'
-        '<p class="f13sec__say">The code the page itself runs, the Kaggle GPU runs behind the long watches, and the table from each equation to the screen.</p></header>\n'
+        '<p class="f13sec__say">The code the page itself runs, the table from each equation to the screen, and the sources. The Kaggle runs and the data they left are in the Data log.</p></header>\n'
         '<ul class="f13cards">\n'
         '<li><a href="#ch-a"><b>Appendix A</b><span>How the page computes: the integrator, the steps, the checks.</span></a></li>\n'
-        '<li><a href="#ch-d"><b>Appendix D</b><span>How the long computations were run on Kaggle, notebook by notebook.</span></a></li>\n'
         '<li><a href="#ch-b"><b>Appendix B</b><span>From each equation to the code line and the pixel.</span></a></li>\n'
         '<li><a href="#ch-c"><b>Appendix C</b><span>The sources, and how far each was checked.</span></a></li>\n'
-        '</ul>\n</section>\n'
+        '<li><a href="#data-log"><b>Data log</b><span>The Kaggle runs (Appendix D) and every data set they left.</span></a></li>\n'
+        '</ul>\n</section>\n' + datalog() +
         '<section class="f13sec f13sec--hub" id="downloads" aria-labelledby="dl-title">\n'
-        '<header class="f13sec__head"><p class="f13sec__k">6 · Downloads</p><h2 id="dl-title">Take it with you</h2>\n'
+        '<header class="f13sec__head"><p class="f13sec__k">7 · Downloads</p><h2 id="dl-title">Take it with you</h2>\n'
         '<p class="f13sec__say">The story as a PDF, the shorter book, the computation document and the films as files.</p></header>\n'
         '<ul class="f13cards f13cards--files">\n'
         '<li><a href="' + R + 'book/short-2026-12-13/fig13-short-book.pdf"><b>The short book</b><span>91 pages, 16 MB: the story’s main line, typeset.</span></a></li>\n'
@@ -598,23 +699,31 @@ def hubs(b):
         '</ul>\n</section>\n<!-- /hubs -->')
 
 
+ANCHOR_MARK = r'[ \t]*\n?% anchor [0-9A-D]+:[\w-]+'
+
+
 def main():
     b = Build()
-    art = b.article()
+    # "% anchor N:key" marks an equation for cross-references; once the anchors are read it is dropped, or a mark written on the line
+    # after \] would show as words on the page (19 places until 16 December 2026)
+    art = re.sub(ANCHOR_MARK, '', b.article())
     page = PAGE.read_text(encoding='utf8')
     a, e = page.index('<article class="paper"'), page.index('</article>')
     n_eq = len(re.findall(r'\\tag\{', art))
     if '--check' in sys.argv:
         i0, i1 = page.index('<!-- films-index'), page.index('<!-- /films-index -->') + len('<!-- /films-index -->')
         h0, h1 = page.index('<!-- hubs'), page.index('<!-- /hubs -->') + len('<!-- /hubs -->')
-        if page[a:e] != art or page[i0:i1] != films_index() or page[h0:h1] != hubs(b): sys.exit('the article in momentum-spirographs.html is not what the chapters give: run tools/fig13/story_build.py')
+        c0, c1 = page.index('<!-- f13toc'), page.index('<!-- /f13toc -->') + len('<!-- /f13toc -->')
+        if page[a:e] != art or page[i0:i1] != films_index() or page[h0:h1] != hubs(b) or page[c0:c1] != contents(b): sys.exit('the article in momentum-spirographs.html is not what the chapters give: run tools/fig13/story_build.py')
         print('article up to date: %d chapters, %d numbered equations' % (len(b.chapters), n_eq)); return
     i0, i1 = page.index('<!-- films-index'), page.index('<!-- /films-index -->') + len('<!-- /films-index -->')
     page = page[:i0] + films_index() + page[i1:]
     a, e = page.index('<article class="paper"'), page.index('</article>')
     page = page[:a] + art + page[e:]
     h0, h1 = page.index('<!-- hubs'), page.index('<!-- /hubs -->') + len('<!-- /hubs -->')
-    PAGE.write_text(page[:h0] + hubs(b) + page[h1:], encoding='utf8')
+    page = page[:h0] + hubs(b) + page[h1:]
+    c0, c1 = page.index('<!-- f13toc'), page.index('<!-- /f13toc -->') + len('<!-- /f13toc -->')
+    PAGE.write_text(page[:c0] + contents(b) + page[c1:], encoding='utf8')
     print('wrote the article: %d chapters, %d numbered equations, %d bytes' % (len(b.chapters), n_eq, len(art)))
 
 

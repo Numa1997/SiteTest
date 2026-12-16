@@ -289,13 +289,16 @@ def translate(src, lang, T, svg=False):
         else:
             missing.append({'key': k, 'src': norm(inner)})
             edits.append((a, b, inner + '<span class="i18n-pending" title="translation being updated"></span>'))
+    # one start tag can hold two translated attributes (aria-label and title): rewrite the tag once with both, never two edits
+    # over the same span, which cut the tag apart (16 December 2026: '<svg viewBox' lost after a button's title on the Arabic Fig. 13)
+    tags = {}
     for a, b, name, val in attrs:
-        k = key(val); e = T.get(k); tag = src[a:b]
+        k = key(val); e = T.get(k); tag = tags.get((a, b), src[a:b])
         if e and norm(e.get('src', '')) == norm(val) and e.get('tr'):
-            new = re.sub(r'(\b' + re.escape(name) + r'=)(["\'])(.*?)\2', lambda m: m.group(1) + m.group(2) + html.escape(html.unescape(isolate_ar(e['tr']) if lang == 'ar' else e['tr']), quote=True).replace('&#x27;', "'") + m.group(2), tag, count=1, flags=re.S)
-            edits.append((a, b, new))
+            tags[(a, b)] = re.sub(r'(\b' + re.escape(name) + r'=)(["\'])(.*?)\2', lambda m: m.group(1) + m.group(2) + html.escape(html.unescape(isolate_ar(e['tr']) if lang == 'ar' else e['tr']), quote=True).replace('&#x27;', "'") + m.group(2), tag, count=1, flags=re.S)
         else:
             missing.append({'key': k, 'src': norm(val), 'attr': name})
+    for (a, b), new in tags.items(): edits.append((a, b, new))
     # apply from the end; an attribute edit and a piece never overlap (attributes sit in start tags, pieces in contents)
     out = src
     for a, b, r in sorted(edits, key=lambda e: e[0], reverse=True): out = out[:a] + r + out[b:]
