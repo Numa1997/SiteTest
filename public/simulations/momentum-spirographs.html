@@ -430,6 +430,107 @@
         .ppart-head .ppart-title { font-family: var(--serif); font-size: 27px; font-weight: 400; margin: 2px 0 8px; color: var(--ink); }
         .ppart-head p:last-child { font-family: var(--tex, serif); font-size: 16.5px; line-height: 1.55; margin: 0; }
         .paper__toc li.toc-part { list-style: none; margin: 10px 0 4px; font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+        /* ---- 16 December 2026: navigation, one calm frame style, the data log (docs/simulations/fig13-momentum-spirographs.md, "Navigation and frames") ---- */
+        /* the menu: Contents button, the seven sections, where you are, how far down the page */
+        .f13menu { display: flex; align-items: center; gap: 10px; overflow: visible; padding: 8px 0 10px; }
+        .f13menu__toc { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); color: var(--ink); font: 500 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+        .f13menu__toc:hover, .f13menu__toc[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+        .f13menu__cats { display: flex; flex-wrap: nowrap; gap: 2px; min-width: 0; }
+        .f13menu .f13menu__cats a { min-height: 44px; padding: 0 11px; border: 0; border-radius: 8px; background: none; color: var(--ink-3); font: 500 12.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none; }
+        .f13menu .f13menu__cats a i { font-style: normal; color: var(--muted); font-size: 11px; }
+        .f13menu .f13menu__cats a:hover { color: var(--accent); background: var(--card); }
+        .f13menu .f13menu__cats a[aria-current="true"] { background: var(--accent); color: #fffaf3; }
+        .f13menu .f13menu__cats a[aria-current="true"] i { color: #f0c9cd; }
+        .f13menu__here { display: none; flex: 1 1 auto; min-width: 0; margin: 0; font: 13px/1.3 var(--mono); color: var(--ink-3); }
+        .f13menu__here b { display: block; font-weight: 500; color: var(--accent); letter-spacing: .05em; text-transform: uppercase; font-size: 11.5px; }
+        .f13menu__here span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--tex, serif); font-size: 15px; color: var(--ink); }
+        .f13menu__bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; }
+        .f13menu__bar span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--accent); }
+        [dir="rtl"] .f13menu__bar span { transform-origin: 100% 50%; }
+        @media (min-width: 1240px) { .f13menu__here { display: block; max-width: 340px; margin-inline-start: auto; text-align: end; } }
+        @media (max-width: 1099px) {
+            .f13menu__cats { display: none; }
+            .f13menu__here { display: block; }
+        }
+        @media (max-width: 640px) { .f13menu { padding: 6px 16px 8px; gap: 10px; } .f13menu__toc { padding: 0 12px; } }
+        /* the contents panel: a drawer at the side on a wide screen, a sheet under the menu on a phone; the same tree in both */
+        .f13toc[hidden] { display: none; }
+        .f13toc { position: fixed; inset: 0; z-index: 60; background: rgba(28, 21, 24, .32); }
+        .f13toc__panel { position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: min(420px, 100%); overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border-inline-end: 1px solid var(--rule); padding: 0 22px 40px; }
+        .f13toc__top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: 0 -22px 8px; padding: 10px 22px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+        .f13toc__top p { margin: 0; font: 500 13px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+        .f13toc__close { min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); font: 500 12.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); cursor: pointer; }
+        .f13toc__close:hover { border-color: var(--accent); color: var(--accent); }
+        .f13toc ol { list-style: none; margin: 0; padding: 0; }
+        .f13toc__cat { padding: 6px 0 10px; border-bottom: 1px solid var(--rule); }
+        .f13toc__cat > a { display: flex; align-items: baseline; gap: 10px; min-height: 40px; padding-top: 8px; font: 400 25px/1.15 var(--serif); color: var(--ink); text-decoration: none; }
+        .f13toc__cat > a i { font: 500 12px var(--mono); font-style: normal; color: var(--accent); min-width: 1.2em; }
+        .f13toc__cat ol { margin: 2px 0 0; padding-inline-start: 22px; }
+        .f13toc__cat ol a { display: flex; gap: 10px; min-height: 36px; align-items: center; padding: 2px 8px; margin-inline-start: -8px; border-radius: 6px; font: 15.5px/1.3 var(--tex, serif); color: var(--ink-3); text-decoration: none; }
+        .f13toc__cat ol a span { flex: none; min-width: 1.6em; font: 500 11px var(--mono); color: var(--accent); }
+        .f13toc__cat ol li.f13toc__part a { margin-top: 8px; font: 500 11.5px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+        .f13toc a:hover { color: var(--accent); }
+        .f13toc a[aria-current="true"] { background: var(--card); color: var(--accent); box-shadow: inset 2px 0 0 var(--accent); }
+        [dir="rtl"] .f13toc a[aria-current="true"] { box-shadow: inset -2px 0 0 var(--accent); }
+        @media (max-width: 640px) {
+            .f13toc__panel { width: 100%; border: 0; padding: 0 16px 40px; }
+            .f13toc__top { margin: 0 -16px 8px; padding: 8px 16px; }
+        }
+        body.f13toc-open { overflow: hidden; }
+        .f13page [id] { scroll-margin-top: calc(var(--fold-top, 64px) + 10px); }
+        /* the article's own contents column on a wide screen stays below the menu, and scrolls by itself if it is taller than the window */
+        @media (min-width: 961px) { .paper__toc { top: calc(var(--fold-top, 64px) + 14px); max-height: calc(100vh - var(--fold-top, 64px) - 28px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; } }
+        /* sections: a clear head for each of the seven, a hairline above, room around */
+        .f13sec { margin-bottom: 56px; }
+        .f13sec__head { padding-top: 18px; border-top: 1px solid var(--rule); }
+        .f13start > .f13sec__head { border-top: 0; padding-top: 0; }
+        .f13sec__k { font-size: 13px; letter-spacing: .14em; }
+        .f13sec__head h2 { font-size: clamp(30px, 3.2vw, 42px); }
+        .f13sec--hub { padding-top: 0; border-top: 0; }
+        .story-part { margin-top: 64px; }
+        /* one calm frame style: hairlines in one colour, radius 8 px, no shadows; folded parts are rows, not stacked cards */
+        .f13page .fsec, .f13page .fsec[data-collapsed], .f13page .fs-head, .f13page .fsec[data-collapsed] > .fs-head, .f13page .stage, .f13page .panel, .f13page .sfilm__play { box-shadow: none !important; }
+        .f13page .fsec[data-collapsed="1"]:hover { transform: none; }
+        .paper .psec.is-story > .ppart.fsec { margin: 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; }
+        .paper .psec.is-story > h3 + .ppart.fsec, .paper .psec.is-story > :not(.ppart) + .ppart.fsec { border-top: 1px solid var(--rule); margin-top: 14px; }
+        .paper .psec.is-story > .ppart.fsec + :not(.ppart) { margin-top: 18px; }
+        .paper .psec.is-story > .ppart.fsec > .fs-head { background: var(--paper); border-radius: 0; padding-inline: 4px; }
+        .paper .psec.is-story > .ppart.fsec[data-collapsed="0"] > .fs-head { border-bottom: 1px solid var(--rule); }
+        .paper .psec.is-story > .ppart.fsec > .fs-head .fs-toggle { border-color: var(--rule); background: none; }
+        .paper .psec.is-story > .ppart.fsec[data-collapsed="0"] > .fs-head .fs-toggle { background: var(--accent); border-color: var(--accent); }
+        .f13page .paper .katex-display { border-left: 0; border-radius: 8px; }
+        .f13page .paper .eq-rows { border-left: 0; border-radius: 8px; }
+        .story-try, .story-watch { border-left: 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+        .f13page .station, .f13page .pbox, .f13page .pfig__plate, .f13page .story__plate, .f13page .paper__abstract, .f13page details.films-index, .f13page .fam__fig, .f13page .cat__fig, .f13page .eye__fig, .f13page .f13__demos, .f13page .stage { border-radius: 8px; border-color: var(--rule); }
+        .f13page .sfilm, .f13page .story-part { border-radius: 8px; }
+        .ppart-head { border-top: 1px solid var(--line-strong, #cdc1ae); }
+        /* the films list: rows that fit a phone */
+        .films-index ol { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+        .films-index a { grid-template-columns: 2.2em minmax(0, 1fr) auto; }
+        /* the data log */
+        .dlog__h { margin: 30px 0 6px; font-family: var(--serif); font-size: 28px; font-weight: 400; }
+        details.dlog { border-bottom: 1px solid var(--rule); }
+        details.dlog:first-of-type { border-top: 1px solid var(--rule); }
+        details.dlog > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-height: 48px; padding: 12px 0; cursor: pointer; list-style: none; }
+        details.dlog > summary::-webkit-details-marker { display: none; }
+        details.dlog > summary::before { content: "+"; font: 500 16px var(--mono); color: var(--accent); width: 1em; }
+        details.dlog[open] > summary::before { content: "−"; }
+        details.dlog > summary b { font: 400 22px/1.2 var(--serif); color: var(--ink); }
+        details.dlog > summary span { font: 12.5px var(--mono); color: var(--muted); }
+        details.dlog > p { margin: 0 0 10px; color: var(--ink-3); max-width: 860px; }
+        .dlog__list { list-style: none; margin: 0 0 16px; padding: 0; }
+        .dlog__list li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) auto; gap: 2px 16px; padding: 9px 0; border-top: 1px solid var(--rule-soft, #e6dfd2); font-size: 14.5px; line-height: 1.45; }
+        .dlog__list code { font: 500 12.5px var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+        .dlog__n { grid-column: 1; font: 12px var(--mono); color: var(--muted); }
+        .dlog__w { grid-column: 2; grid-row: 1 / span 2; color: var(--ink-3); overflow-wrap: anywhere; }
+        .dlog__list a { grid-column: 3; grid-row: 1; font: 12.5px var(--mono); }
+        @media (max-width: 760px) {
+            .dlog__list li { grid-template-columns: minmax(0, 1fr) auto; }
+            .dlog__w { grid-column: 1 / 3; grid-row: auto; }
+            .dlog__n { grid-column: 1; }
+            .dlog__list a { grid-column: 2; grid-row: 1; }
+        }
     </style>
 </head>
 <body data-tex="near" data-bracket-fit>
@@ -459,8 +560,80 @@
         </div>
 
         <nav class="f13menu" data-fold-bar aria-label="This page">
-            <a href="#start">Watch</a><a href="#explore">Explore</a><a href="#story">Understand</a><a href="#derivations">Derivations</a><a href="#computing">Computing</a><a href="#downloads">Downloads</a>
+            <button type="button" class="f13menu__toc" aria-expanded="false" aria-controls="f13toc"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Contents</span></button>
+            <div class="f13menu__cats"><a href="#start"><i>1</i>Watch</a><a href="#explore"><i>2</i>Explore</a><a href="#story"><i>3</i>Understand</a><a href="#derivations"><i>4</i>Derivations</a><a href="#computing"><i>5</i>Computing</a><a href="#data-log"><i>6</i>Data log</a><a href="#downloads"><i>7</i>Downloads</a></div>
+            <p class="f13menu__here" aria-hidden="true"><b></b><span></span></p>
+            <span class="f13menu__bar" aria-hidden="true"><span></span></span>
         </nav>
+<!-- f13toc: written by tools/fig13/story_build.py -->
+<div class="f13toc" id="f13toc" hidden>
+<div class="f13toc__panel" role="dialog" aria-modal="true" aria-labelledby="f13toc-title">
+<div class="f13toc__top"><p id="f13toc-title">Contents</p><button type="button" class="f13toc__close" data-toc-close>Close</button></div>
+<ol class="f13toc__tree">
+<li class="f13toc__cat"><a href="#start"><i>1</i>Watch</a>
+<ol>
+<li><a href="#film-start">Film 14: the eye appears</a></li>
+<li><a href="#film-15">Film 15: the story in plain words</a></li>
+<li><a href="#films">All fifteen films</a></li>
+</ol></li>
+<li class="f13toc__cat"><a href="#explore"><i>2</i>Explore</a>
+<ol>
+<li><a href="#sheet">The live sheet</a></li>
+<li><a href="#stations">Five stations</a></li>
+</ol></li>
+<li class="f13toc__cat"><a href="#story"><i>3</i>Understand</a>
+<ol>
+<li class="f13toc__part"><a href="#story-part-0">I · Foundations</a></li>
+<li><a href="#ch-0"><span>0</span>What you are looking at</a></li>
+<li><a href="#ch-1"><span>1</span>The machine</a></li>
+<li><a href="#ch-2"><span>2</span>The strike and the sheet of strikes</a></li>
+<li><a href="#ch-3"><span>3</span>Small swings</a></li>
+<li><a href="#ch-4"><span>4</span>Phase space in one chapter</a></li>
+<li class="f13toc__part"><a href="#story-part-5">II · Twins and the eye</a></li>
+<li><a href="#ch-5"><span>5</span>How to tell order from chaos: twins</a></li>
+<li><a href="#ch-6"><span>6</span>The eye: pupil and iris</a></li>
+<li><a href="#ch-7"><span>7</span>Why the eye leans</a></li>
+<li><a href="#ch-8"><span>8</span>Spin and fold: the eye straightened</a></li>
+<li class="f13toc__part"><a href="#story-part-9">III · Hard strikes, other rods, the tip</a></li>
+<li><a href="#ch-9"><span>9</span>Gravity off: the streaks at 60°</a></li>
+<li><a href="#ch-10"><span>10</span>Other rods: two numbers, not five</a></li>
+<li><a href="#ch-11"><span>11</span>What the tip draws</a></li>
+<li class="f13toc__part"><a href="#story-part-12">IV · Closed orbits, the butterfly, the catch</a></li>
+<li><a href="#ch-12"><span>12</span>Closed orbits and their stability</a></li>
+<li><a href="#ch-13"><span>13</span>The butterfly</a></li>
+<li><a href="#ch-14"><span>14</span>Catching the butterfly</a></li>
+<li class="f13toc__part"><a href="#story-part-15">V · The parting time</a></li>
+<li><a href="#ch-15"><span>15</span>The parting time as a map</a></li>
+<li><a href="#ch-16"><span>16</span>Where the strikes sit among all motions</a></li>
+<li><a href="#ch-17"><span>17</span>Why calm motions stay calm</a></li>
+<li class="f13toc__part"><a href="#story-part-18">VI · High energy, the border, the long watch</a></li>
+<li><a href="#ch-18"><span>18</span>High energy: the four trunks</a></li>
+<li><a href="#ch-19"><span>19</span>Into a border: a fractal that looks straight</a></li>
+<li><a href="#ch-20"><span>20</span>The disc map watched for an hour</a></li>
+<li><a href="#ch-21"><span>21</span>Limits and open questions</a></li>
+<li class="f13toc__part"><a href="#story-part-a">Appendices</a></li>
+<li><a href="#ch-a"><span>A</span>How the page computes</a></li>
+<li><a href="#ch-b"><span>B</span>Equation to screen</a></li>
+<li><a href="#ch-c"><span>C</span>Sources</a></li>
+<li><a href="#ch-d"><span>D</span>How it was computed on Kaggle</a></li>
+</ol></li>
+<li class="f13toc__cat"><a href="#derivations"><i>4</i>Derivations</a></li>
+<li class="f13toc__cat"><a href="#computing"><i>5</i>Computing</a>
+<ol>
+<li><a href="#ch-a">Appendix A</a></li>
+<li><a href="#ch-b">Appendix B</a></li>
+<li><a href="#ch-c">Appendix C</a></li>
+</ol></li>
+<li class="f13toc__cat"><a href="#data-log"><i>6</i>Data log</a>
+<ol>
+<li><a href="#ch-d">The Kaggle runs</a></li>
+<li><a href="#data-sets">The data sets</a></li>
+</ol></li>
+<li class="f13toc__cat"><a href="#downloads"><i>7</i>Downloads</a></li>
+</ol>
+</div>
+</div>
+<!-- /f13toc -->
 
         <section class="f13sec f13start" id="start" aria-labelledby="watch-title">
             <header class="f13sec__head"><p class="f13sec__k">1 · Watch</p><h2 id="watch-title">Watch the eye appear</h2>
@@ -7795,16 +7968,151 @@ indexes <code>notes/fig13/runs/r2/*.json</code>.</p>
 </section>
 <section class="f13sec f13sec--hub" id="computing" aria-labelledby="comp-title">
 <header class="f13sec__head"><p class="f13sec__k">5 · Computing</p><h2 id="comp-title">How every number was made</h2>
-<p class="f13sec__say">The code the page itself runs, the Kaggle GPU runs behind the long watches, and the table from each equation to the screen.</p></header>
+<p class="f13sec__say">The code the page itself runs, the table from each equation to the screen, and the sources. The Kaggle runs and the data they left are in the Data log.</p></header>
 <ul class="f13cards">
 <li><a href="#ch-a"><b>Appendix A</b><span>How the page computes: the integrator, the steps, the checks.</span></a></li>
-<li><a href="#ch-d"><b>Appendix D</b><span>How the long computations were run on Kaggle, notebook by notebook.</span></a></li>
 <li><a href="#ch-b"><b>Appendix B</b><span>From each equation to the code line and the pixel.</span></a></li>
 <li><a href="#ch-c"><b>Appendix C</b><span>The sources, and how far each was checked.</span></a></li>
+<li><a href="#data-log"><b>Data log</b><span>The Kaggle runs (Appendix D) and every data set they left.</span></a></li>
 </ul>
 </section>
+<section class="f13sec f13sec--hub" id="data-log" aria-labelledby="dlog-title">
+<header class="f13sec__head"><p class="f13sec__k">6 · Data log</p><h2 id="dlog-title">The record of every computation</h2>
+<p class="f13sec__say">Where each number on this page was computed, and every data set the computations left behind.</p></header>
+<ul class="f13cards">
+<li><a href="#ch-d"><b>The Kaggle runs</b><span>Appendix D: the 35 recorded jobs (Table D.1), the machine they ran on, the eye run in full.</span></a></li>
+<li><a href="#ch-a"><b>The page’s own computing</b><span>Appendix A: what your browser computes while you watch, and its checks.</span></a></li>
+<li><a href="/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf"><b>The computations as a document</b><span>Every run, its code and its results, 162 kB PDF.</span></a></li>
+</ul>
+<h3 class="dlog__h" id="data-sets">The data sets</h3>
+<p>99 data sets, 9.2 GB in all, are stored once in Cloudflare R2. Each has an index file in the repository that lists its files, their sizes and SHA-256 checksums, and how it was made. The descriptions are the ones written when the data were stored, in English.</p>
+<details class="dlog"><summary><b>Kaggle runs and sweeps</b><span>31 data sets · 5.5 GB</span></summary>
+<p>The raw output of every long computation: arrays of parting times, final states, logs.</p>
+<ol class="dlog__list">
+<li><code translate="no">control-40J</code><span class="dlog__n">2026-12-06 · 2 files · 1.1 MB</span><span class="dlog__w" translate="no" lang="en">fig-13-control v3 (Kaggle CPU, 820 s): top island -&gt; bottom island at 40 J with two energy-keeping strobe kicks; 336 tries, 81 left A, 35 reached and held B, 0 held without the entry kick; median total |dp| 7.00 (the comparison with the direct jump 9.51 is WITHDRAWN: from the calm state no one-kick route exists, and counting failures a transfer costs 10.7 per success, see state.md 6 Dec 16:55)</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/control-40J.json">index</a></li>
+<li><code translate="no">kaggle-z4</code><span class="dlog__n">2026-12-06 · 24 files · 85.4 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run z4 (fig-13-fractal-tail v10, 6 Dec 2026): zoom 4, ten times finer than z3 in its most mixed block; checks: GPU = processor on 1,024 kicks, K = E to 1.1e-15, same 958 s verdict as z3 on all 19,800 shared starts; fractal tests and the z3-z4 join</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-z4.json">index</a></li>
+<li><code translate="no">topology-40J</code><span class="dlog__n">2026-12-06 · 8 files · 19.6 MB</span><span class="dlog__w" translate="no" lang="en">Topology at 40 J (Kaggle fig-13-topology v1 and v3, 6 Dec 2026): Poincare section of 290 orbits x 600 s, Lyapunov and Jacobi-Levi-Civita exponents, Jacobi-metric curvature grid, calm and wild series; the data of the film Islands in a sea</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/topology-40J.json">index</a></li>
+<li><code translate="no">control-40J-v4</code><span class="dlog__n">2026-12-07 · 2 files · 989.1 kB</span><span class="dlog__w" translate="no" lang="en">fig-13-control v4 (Kaggle CPU): wrapped twin, energy restored at each landing; 336 tries, 79 left A, 30 caught and held 600 s, all 30 held 2400 s (wrapped twin rate at most 0.0049 /s); 0 held without the entry kick; one-kick route from the calm state&#x27;s 40 exit points: 0; impulse per success 12.34 counting failures of the two working exit kicks, 51.5 over all tries</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/control-40J-v4.json">index</a></li>
+<li><code translate="no">kaggle-A1</code><span class="dlog__n">12 files · 348.4 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run A1 (kaggle_fractal_time.py first version): eye, sheet and six zooms, t* in seconds at thresholds 0.01/0.1/1, watch 100 units</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-A1.json">index</a></li>
+<li><code translate="no">kaggle-A2</code><span class="dlog__n">20 files · 182.5 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run A2: map 1920x1080, eye 3840x2160, six zooms; t* and flip time, threshold 0.1, watch 100 units</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-A2.json">index</a></li>
+<li><code translate="no">kaggle-canti48</code><span class="dlog__n">51 files · 99.6 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle sweep canti48 (numakoudsie/fig-13-curve-b, two T4, 8 Dec 2026; tools/fig13/kaggle_sweep.py): curve: mu = s, lam = 1/s, s from 1/4 to 4 (48 frames, log-spaced): a short heavy lower rod turns into a long light one; kick map 960x540 on spin/fold axes, t* float32 s, watch 100 units (31.9 s); GPU = CPU identical on 256 starts; stored by tools/fig13/sweep_land.py</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-canti48.json">index</a></li>
+<li><code translate="no">kaggle-cdiag48</code><span class="dlog__n">52 files · 99.6 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle sweep cdiag48 (numakoudsie/fig-13-curve v1, two T4, 7 Dec 2026, 3,484 s; tools/fig13/kaggle_sweep.py): curve mu = lam = s from 1/4 to 4, 48 frames log-spaced, kick map 960x540 on spin/fold axes, t* float32 s, watch 100 units (31.9 s); GPU = CPU identical on 256 starts</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-cdiag48.json">index</a></li>
+<li><code translate="no">kaggle-eyetime1</code><span class="dlog__n">7 files · 15.3 MB</span><span class="dlog__w" translate="no" lang="en">No per-tile files exist: the script overwrote one merged array after each tile. Final states at 2000 s were not saved.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-eyetime1.json">index</a></li>
+<li><code translate="no">kaggle-f-eye1</code><span class="dlog__n">8 files · 52.4 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run f-eye1 (numakoudsie/numakoudsie-fig-13-full-tails-eye1 v1, two T4, 7 Dec 2026): the eye&#x27;s starts not parted at 300 units that t1 never followed, half a of 4,361,866 (2,180,933), from the start to 3000 units (958.315 s); GPU = CPU on 1,024 kicks; none parted within 300 units; 0.075 % parted by 3000 units</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-f-eye1.json">index</a></li>
+<li><code translate="no">kaggle-f-eye2</code><span class="dlog__n">8 files · 52.4 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run f-eye2 (numakoudsie/numakoudsie-fig-13-full-tails-eye2 v1, two T4, 7 Dec 2026): the eye&#x27;s starts not parted at 300 units that t1 never followed, half b of 4,361,866 (2,180,933), from the start to 3000 units (958.315 s); GPU = CPU on 1,024 kicks; none parted within 300 units; 0.075 % parted by 3000 units</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-f-eye2.json">index</a></li>
+<li><code translate="no">kaggle-ft1</code><span class="dlog__n">11 files · 116.1 MB</span><span class="dlog__w" translate="no" lang="en">First fractal-time Kaggle run (data of the 141 s film): map, eye, six zooms, t* in seconds, watch 100 units, uncertainty measures</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-ft1.json">index</a></li>
+<li><code translate="no">kaggle-full-tails-r200</code><span class="dlog__n">8 files · 47.9 MB</span><span class="dlog__w" translate="no" lang="en">Raw output of Kaggle notebook numakoudsie/fig-13-full-tails-r200 v1 (7 Dec 2026 23:54 to 8 Dec 02:20 Berlin, 2 x T4, 8,755 s GPU): the rings 0-200 J of r1 (2001 energies x 2048 angles), the 1,994,237 starts not parted at 300 units that r1 pass B did not follow, watched to 3000 units (958 s). index = flat start index i*2048+j; tsteps = parting step at thresholds (0.01, 0.1), -1 = not parted; gapmax = largest gap at checkpoints. Not parted within the watch: 99.95 %. GPU = CPU identical on 1,024 check kicks. Paid for and never collected by the films thread (Numa had asked to cancel it); recovered 9 Dec 2026 by the GPU audit thread through a transit workflow (tools/sims/r2.py: never overwrite, read back, SHA-256).</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-full-tails-r200.json">index</a></li>
+<li><code translate="no">kaggle-grid17</code><span class="dlog__n">574 files · 2.2 GB</span><span class="dlog__w" translate="no" lang="en">Raw output of Kaggle notebook numakoudsie/fig-13-shape-grid v1 (8 Dec 2026, 2 x T4, 04:03-05:34 Berlin): 285 of 289 kick maps S_grid17_kick_KKK.npy (float32 t* in s, -1 = not parted in the 31.9 s watch, 270 x 480), final states of every unparted kick S_grid17_state_KKK.npz (idx, Q = pendulum and twin, 8 float64, steps, h) so a longer watch can continue, S_grid17.json (parameters, checks: GPU = CPU identical on 256 kicks), logs. Checked and stored by tools/fig13/grid17/act.py.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-grid17.json">index</a></li>
+<li><code translate="no">kaggle-lam48</code><span class="dlog__n">100 files · 199.2 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle sweep lam48 (tools/fig13/kaggle_sweep.py): length ratio lam = l2/l1 from 1/4 to 4 (48 frames, log-spaced), equal masses; kick map 960x540 on spin/fold axes and angle map 720x720, t* float32 s, watch 100 units</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-lam48.json">index</a></li>
+<li><code translate="no">kaggle-mu48</code><span class="dlog__n">100 files · 199.2 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle sweep mu48 (tools/fig13/kaggle_sweep.py): mass ratio mu = m2/m1 from 1/4 to 4 (48 frames, log-spaced), equal lengths; kick map 960x540 on spin/fold axes and angle map 720x720, t* float32 s, watch 100 units</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-mu48.json">index</a></li>
+<li><code translate="no">kaggle-one</code><span class="dlog__n">6 files · 4.2 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle sweep one (tools/fig13/kaggle_sweep.py): mu = lam = 1 exactly (the published machine), the frame the films start from; kick map 960x540 on spin/fold axes and angle map 720x720, t* float32 s, watch 100 units</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-one.json">index</a></li>
+<li><code translate="no">kaggle-r1</code><span class="dlog__n">23 files · 174.4 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run r1 (fig-13-fractal-time v7, 5 Dec 2026 05:02-06:37 Berlin, 5,649 s, two T4): the energy stack of kicks. rings200: E 0-200 J every 0.1 J x 2048 spin/fold angles (4,098,048 starts); rings600: E 200.5-600 J every 0.5 J x 2048 (1,638,400). Pass A to 300 units, tail (556,390 and 128,969 starts) to 3000 units. *_tstar_s.npy float32 (nE, nphi) merged t* in s, -1 = not parted within its watch (958 s for tail starts, 95.8 s otherwise); *_B_index.npy flat indices of the tail starts. Checks: GPU = processor on 1,024 kicks; K(p) = E to 1.8e-15; no tail start parted inside pass A&#x27;s watch; same verdict as the CPU preview on 99.97 % of the 205,312 shared starts.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-r1.json">index</a></li>
+<li><code translate="no">kaggle-r1-3d</code><span class="dlog__n">10 files · 53.8 MB</span><span class="dlog__w" translate="no" lang="en">3-D views of Kaggle run r1 on the warm house scale (5 Dec 2026, notes/fig13/bigstructure/tree_pyvista.py and plotly_rings.py): the flipped kick bowl 0-200 J (all 4.1 million starts) and 0-600 J (0.5 J rings), side, low, high and upright views; a 24 s turntable with an eased camera; an interactive Plotly page (0-200 J, every 5th ring and 2nd angle). Watched to 958 s by the tail method.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-r1-3d.json">index</a></li>
+<li><code translate="no">kaggle-r1-pictures</code><span class="dlog__n">6 files · 2.7 MB</span><span class="dlog__w" translate="no" lang="en">Pictures of Kaggle run r1 on the warm house scale (5 Dec 2026): the energy stack 0-200 J and 200-600 J, flipped, one start per pixel, watched to 958 s, every start read back (readback.json); share parted against energy to 600 J (with its numbers).</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-r1-pictures.json">index</a></li>
+<li><code translate="no">kaggle-s1</code><span class="dlog__n">7 files · 161.3 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run s1: the leaf (Poincare section theta1 = 0) at E = 91.06 J, 3840x2160, watched to 1000 units</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-s1.json">index</a></li>
+<li><code translate="no">kaggle-t1</code><span class="dlog__n">7 files · 12.6 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run t1: tail of the v4 eye to 3000 units for kicks not parted at 300 units with a parted kick within 8 pixels</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-t1.json">index</a></li>
+<li><code translate="no">kaggle-t2</code><span class="dlog__n">12 files · 49.7 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run t2: tails of border windows 3 and 2 to 3000 units (every second kick not parted at 300 units)</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-t2.json">index</a></li>
+<li><code translate="no">kaggle-trunk-edge-w1</code><span class="dlog__n">14 files · 20.2 MB</span><span class="dlog__w" translate="no" lang="en">Raw output of Kaggle notebook numakoudsie/fig-13-trunk-edge v1 (6 Dec 2026 22:57-23:22 Berlin, 2 x T4, 1,479 s GPU): w1, the right edge of the 60 degree trunk of the energy stack (asked by the mother session): E 100-150 J (540 rows) x phi 64.5-67.5 deg (960 columns). Pass A 300 units on all 518,400 starts (A_tsteps, A_gapmax); pass B: the 280,349 unparted starts with a parted start within 8 grid points followed to 3000 units (B_index, B_tsteps, B_gapmax; 20,199 parted in the tail). tstar_s = merged parting time in s (-1 = not parted by 958 s), E.npy and phi.npy the axes. GPU = CPU identical on 1,024 check kicks. Never collected (the big-space thread wrote it never started); recovered 9 Dec 2026 by the GPU audit thread.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-trunk-edge-w1.json">index</a></li>
+<li><code translate="no">kaggle-v3</code><span class="dlog__n">8 files · 199.1 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run v3 (kaggle_fractal_deep.py): zoom 4 watched long, CPU eye sample check</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-v3.json">index</a></li>
+<li><code translate="no">kaggle-v4</code><span class="dlog__n">6 files · 199.1 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run v4: the eye 3840x2160, centre (0,0), 28.8 kg m2/s wide, 300 units; tsteps int32 (H,W,2) thresholds 0.01/0.1, gapmax at 10/30/100/300 units</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-v4.json">index</a></li>
+<li><code translate="no">kaggle-v5</code><span class="dlog__n">13 files · 597.2 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run v5: three nested border windows (widths 1, 1/8, 1/64), 3840x2160 each, 300 units</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-v5.json">index</a></li>
+<li><code translate="no">kaggle-z1</code><span class="dlog__n">17 files · 73.1 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run z1 (fig-13-fractal-tail v6, 5 Dec 2026 12:17-13:00 Berlin, 2,320 s, two T4): zoom 1 into the energy stack of kicks, E 85-135 J (1,200 rows of 1/24 J, cell centres) x phi 38-58 deg (1,920 columns), 2,304,000 starts; pass A to 300 units, tail of 332,764 starts to 3000 units (106,673 parted there). Checks: GPU = processor on 1,024 kicks; K(p) = E to 1.6e-15; no tail start parted inside pass A; same 95.8 s verdict as the CPU zoom 1 on 99.9996 % of its 256,000 starts. Pictures: the window at one start per pixel and its most mixed block (101.7-111.7 J x 41.3-45.3 deg) at 4 px per start, every start read back.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-z1.json">index</a></li>
+<li><code translate="no">kaggle-z2</code><span class="dlog__n">17 files · 186 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run z2 (fig-13-fractal-tail v7, 5 Dec 2026 14:23-15:40 Berlin, 4,562 s, two T4): zoom 2, the most mixed block of zoom 1, E 101.667-111.667 J (1,920 rows) x phi 41.333-45.333 deg (3,072 columns), 5,898,240 starts; pass A to 300 units (28.5 % parted), tail of 879,255 starts to 3000 units (750,396 parted there). Checks: GPU = processor on 1,024 kicks; K = E to 1.5e-15; no tail start parted inside pass A. Caution: the tail followed only starts within 8 grid points of a parted start, and 85 % of those parted, so black next to the coloured fingers may part later than 95.8 s without having been followed. Pictures: whole window at 1 px per start and its most mixed block (104.33-106.33 J x 44.333-45.133 deg) at 3 px, every start read back.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-z2.json">index</a></li>
+<li><code translate="no">kaggle-z3</code><span class="dlog__n">23 files · 81.5 MB</span><span class="dlog__w" translate="no" lang="en">Kaggle run z3 (fig-13-fractal-tail v8, 5 Dec 2026 16:08 Berlin, 4,555 s, two T4): zoom 3, the right edge of the black tree island, E 25-36 J (1,100 rows) x phi 88.5-97.5 deg (1,800 columns), 1,980,000 starts; pass A to 300 units (54.5 % parted), then EVERY start not parted (900,293) to 3000 units (47,491 parted there). Fractal test f(k) (Grebogi et al. uncertainty fraction) in F_Z3_zoom3_B.json: alpha 0.44-0.64 (phi 0.485, E 0.502 over k = 1-128), so box dimension of the border about 1.5. Pictures: fixed scale and contrast view (rank colouring, labelled), a 3 px close-up of the edge, the fractal-test plot, the locator of zooms 1-3 on r1, and the contrast views of zoom 2. Every start read back.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/kaggle-z3.json">index</a></li>
+<li><code translate="no">one-cpu</code><span class="dlog__n">3 files · 4.1 MB</span><span class="dlog__w" translate="no" lang="en">mu = lam = 1 exactly on the sweeps&#x27; grids (tools/fig13/sweep_shape1.py, CPU numba, the sweep kernel&#x27;s own cpu_frame): kick 960x540, angle 720x720, t* s, watch 100 units</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/one-cpu.json">index</a></li>
+</ol>
+</details>
+<details class="dlog"><summary><b>Derived arrays and studies</b><span>16 data sets · 430.6 MB</span></summary>
+<p>What was computed from the raw runs: merged arrays, borders, indicators, tests.</p>
+<ol class="dlog__list">
+<li><code translate="no">live-tests</code><span class="dlog__n">2026-12-05 · 2 files · 1.5 MB</span><span class="dlog__w" translate="no" lang="en">Headless Chromium screenshots of the live page tests</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/live-tests.json">index</a></li>
+<li><code translate="no">live-tests-958</code><span class="dlog__n">2026-12-05 · 6 files · 2.6 MB</span><span class="dlog__w" translate="no" lang="en">Live page at 958 s: stored border3 at 958 s, live zoom x128 (stage 1 and done), second-stage test where late and early partings mix</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/live-tests-958.json">index</a></li>
+<li><code translate="no">open-problems-6dec</code><span class="dlog__n">2026-12-06 · 4 files · 84.9 kB</span><span class="dlog__w" translate="no" lang="en">Open problems of the big-space session solved 6 Dec: cut dimension by grid refinement (with Cantor and smooth controls), z4 watch dependence, shear test of the high-energy floor</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/open-problems-6dec.json">index</a></li>
+<li><code translate="no">z3-fractal-tests</code><span class="dlog__n">2026-12-06 · 2 files · 210.1 kB</span><span class="dlog__w" translate="no" lang="en">Zoom 3 fractal tests with controls (fractal_tests.py): flip share along/across strands, cut dimension, four watches, synthetic controls</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/z3-fractal-tests.json">index</a></li>
+<li><code translate="no">borders</code><span class="dlog__n">2 files · 1.1 MB</span><span class="dlog__w" translate="no" lang="en">Borders drawn and box-counted from stored t* at 958 s (notes/fig13/borders/border_from_stored.py): eye and border window 3</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/borders.json">index</a></li>
+<li><code translate="no">derived-bigspaceX</code><span class="dlog__n">7 files · 2.5 MB</span><span class="dlog__w" translate="no" lang="en">The X as two periodic families: data and pictures</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/derived-bigspaceX.json">index</a></li>
+<li><code translate="no">derived-deep</code><span class="dlog__n">23 files · 200.3 MB</span><span class="dlog__w" translate="no" lang="en">Merged and derived arrays: eye_t_3000 (v4 + t1, t* s, watch 958 s), border1-3_t (v5, 300 units), border2/3_t3000 (t2 merged), z4_t, cuts, read-back proofs, run cards</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/derived-deep.json">index</a></li>
+<li><code translate="no">derived-full</code><span class="dlog__n">3 files · 33.2 MB</span><span class="dlog__w" translate="no" lang="en">The eye with every start not parted watched 3000 units (958.315 s): eye_t_full.npy = eye_t_3000.npy (v4 + t1) + f-eye1 + f-eye2, merged on Kaggle CPU (numakoudsie/fig-13-full-tails-merge v1, tools/fig13/merge_full_tails.py); 3,264 more kicks parted, share parted 42.129 % (was 42.090 %); merge.json holds every check</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/derived-full.json">index</a></li>
+<li><code translate="no">derived-indicator</code><span class="dlog__n">60 files · 4.4 MB</span><span class="dlog__w" translate="no" lang="en">CPU studies of chaos indicators (classification, Jacobians, shadowing, laws)</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/derived-indicator.json">index</a></li>
+<li><code translate="no">derived-leaf</code><span class="dlog__n">9 files · 52.8 MB</span><span class="dlog__w" translate="no" lang="en">The leaf at 91.06 J: t* array (s1), CPU section, crops</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/derived-leaf.json">index</a></li>
+<li><code translate="no">derived-longwatch</code><span class="dlog__n">51 files · 41.8 MB</span><span class="dlog__w" translate="no" lang="en">CPU long-watch studies: gap growth, MEGNO, kappa, pilots, triple offsets</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/derived-longwatch.json">index</a></li>
+<li><code translate="no">derived-master</code><span class="dlog__n">13 files · 21 MB</span><span class="dlog__w" translate="no" lang="en">Master-picture experiments: angle map, winding, itinerary, rescaled 81-map stack, overlay, slices</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/derived-master.json">index</a></li>
+<li><code translate="no">derived-num</code><span class="dlog__n">38 files · 97.7 kB</span><span class="dlog__w" translate="no" lang="en">Numerical kernel tests (threshold, never, hit cases)</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/derived-num.json">index</a></li>
+<li><code translate="no">derived-shell3d</code><span class="dlog__n">2 files · 2.6 MB</span><span class="dlog__w" translate="no" lang="en">Energy shell at 8 J in 3-D</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/derived-shell3d.json">index</a></li>
+<li><code translate="no">live-tiles</code><span class="dlog__n">5 files · 33.2 MB</span><span class="dlog__w" translate="no" lang="en">Stored layer of the live page (300 units), every second kick of v4 eye and v5 borders, int32 steps</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/live-tiles.json">index</a></li>
+<li><code translate="no">live-tiles-3000</code><span class="dlog__n">5 files · 33.2 MB</span><span class="dlog__w" translate="no" lang="en">Stored layer of the live page to 3000 units: v4+t1 eye, v5 border1 (300 units only), v5+t2 borders 2 and 3; every second kick, int32 steps, codes in tiles.json</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/live-tiles-3000.json">index</a></li>
+</ol>
+</details>
+<details class="dlog"><summary><b>Films and film data</b><span>32 data sets · 2.6 GB</span></summary>
+<p>Every recorded film, its versions, and the data each was drawn from.</p>
+<ol class="dlog__list">
+<li><code translate="no">films-dome-ellipse-fixed</code><span class="dlog__n">2026-12-06 · 6 files · 15.8 MB</span><span class="dlog__w" translate="no" lang="en">SUPERSEDED 7 Dec 2026 by films-combined.json (One pendulum, one ruler); known errors listed in notes/fig13/collection/islands-film/VERIFICATION.md (V8, V9). Re-rendered films (6 Dec, Kaggle CPU): The fixed dome v2 (scene-1 label p2^2 moved below the panel title; 13/13 checks) and The breathing ellipse v3 (scene-3 trail thicker and brighter; 9/9 checks)</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/films-dome-ellipse-fixed.json">index</a></li>
+<li><code translate="no">films-islands</code><span class="dlog__n">2026-12-06 · 2 files · 16.2 MB</span><span class="dlog__w" translate="no" lang="en">SUPERSEDED 7 Dec 2026 by films-combined.json (One pendulum, one ruler); known errors listed in notes/fig13/collection/islands-film/VERIFICATION.md (V1-V7). film &#x27;Islands in a sea&#x27; (islands.html, 13 scenes, 199 s), render fig-13-films-islands v4 on Kaggle CPU, 26/26 checks; zoom x16 onto the calm loop; not judged by Numa</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/films-islands.json">index</a></li>
+<li><code translate="no">films-what-a-trajectory-is-v2</code><span class="dlog__n">2026-12-06 · 3 files · 32.7 MB</span><span class="dlog__w" translate="no" lang="en">Film v2 &#x27;What a trajectory is&#x27; (Kaggle fig-13-films-trajectory): readouts fit, theta2 wrapped; 23 of 23 checks pass</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/films-what-a-trajectory-is-v2.json">index</a></li>
+<li><code translate="no">film-c</code><span class="dlog__n">2026-12-07 · 1 files · 191.1 MB</span><span class="dlog__w" translate="no" lang="en">Film C, &#x27;A swing you can&#x27;t predict&#x27; (tools/fig13/gift/swing.html): a film for a viewer with no physics, in 5 parts and 50 scenes, joined from six existing films (catch, fractal-watch, crowds, fractal-dive, ruler, trajectory) with its own captions; 544.0 s, 1080x1920, 30 fps, 16320 frames, H.264 crf 18. Data: film-data-full-eye.json (map watched to 958 s) and islands-film-data-v4.json; no new computation. Rendered in the Claude container (4 browsers, about 8 min, no script errors); all page checks pass. Carried to R2 by the temporary workflow film-to-r2.yml on branch film-transit-c (deleted after storing), with tools/sims/r2.py (read back, SHA-256 checked).</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/film-c.json">index</a></li>
+<li><code translate="no">films-combined</code><span class="dlog__n">2026-12-07 · 2 files · 40.7 MB</span><span class="dlog__w" translate="no" lang="en">film &#x27;One pendulum, one ruler&#x27; (islands-combined.html: ellipse + dome + islands combined and corrected, 23 scenes, 365 s), render fig-13-films-combined v1 on Kaggle CPU, 40/40 checks; not judged by Numa; known defect: scene 14 readout line 3 cut at its last word</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/films-combined.json">index</a></li>
+<li><code translate="no">films-combined-v2</code><span class="dlog__n">2026-12-07 · 2 files · 40.7 MB</span><span class="dlog__w" translate="no" lang="en">film &#x27;One pendulum, one ruler&#x27; v2 (render fig-13-films-combined v2, 40/40 checks; readouts shortened, no line overflows on every 10th frame, widest 967 of 996 px); supersedes films-combined.json (v1, scene 14 line cut); not judged by Numa</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/films-combined-v2.json">index</a></li>
+<li><code translate="no">islands-film-data</code><span class="dlog__n">2026-12-07 · 2 files · 5 MB</span><span class="dlog__w" translate="no" lang="en">Data of the combined film (ellipse + dome + islands), Kaggle CPU fig-13-islands-film-data v2 (227 s, 31/31 checks), script tools/fig13/kaggle_islands_film_data.py; one source topology_film.json (fig-13-topology v3); identical to the local smoke run</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/islands-film-data.json">index</a></li>
+<li><code translate="no">eye-in-time-film</code><span class="dlog__n">2026-12-08 · 18 files · 312.6 MB</span><span class="dlog__w" translate="no" lang="en">Final 3-D film &#x27;The eye, in time&#x27; (watch to 2000 s, kicks to 600 J, run eyetime1 + stored eye) and the data it draws.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/eye-in-time-film.json">index</a></li>
+<li><code translate="no">eye-in-time-preview</code><span class="dlog__n">2026-12-08 · 1 files · 0 B</span><span class="dlog__w" translate="no" lang="en">Preview of the 3-D film &#x27;The eye, in time&#x27; rendered on the stored 958 s data only (before the 2000 s Kaggle run eyetime1 lands). For judging look, camera and pace; the final film replaces it.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/eye-in-time-preview.json">index</a></li>
+<li><code translate="no">eye-live-v1</code><span class="dlog__n">2026-12-08 · 274 files · 1 GB</span><span class="dlog__w" translate="no" lang="en">The long watch of the straightened eye: 823,471 starting points to step 9,360,000 (3900 s at h = 1/2400 s, RK4 + energy projection), checkpoints, stream frames for the live player, the 1024 fill, logs and checks. Shown on the page as the station /simulations/fig13/eye-live (section 54 from 9 Dec).</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/eye-live-v1.json">index</a></li>
+<li><code translate="no">films-ruler</code><span class="dlog__n">2026-12-08 · 1 files · 53.1 MB</span><span class="dlog__w" translate="no" lang="en">Film 13 / media film 9: A ruler for the pendulum (ellipse, dome and islands in one film; 40 scenes, 9:03, 1080x1920, 30 fps, 16290 frames, H.264 crf 18). Rendered locally in headless Chromium from tools/fig13/gift/ruler.html with the data of Kaggle fig-13-islands-film-data v4; 57 page checks pass.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/films-ruler.json">index</a></li>
+<li><code translate="no">films-tree-cpu-preview</code><span class="dlog__n">2026-12-08 · 1 files · 12.1 MB</span><span class="dlog__w" translate="no" lang="en">Christmas tree turntable, CPU preview (the flipped energy stack, turned); before 8 Dec its only copy was media/fig13-films/08-christmas-tree-turntable-cpu-preview.mp4 in git (commit 5ca8f45). Moved to R2 so that git holds no film.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/films-tree-cpu-preview.json">index</a></li>
+<li><code translate="no">islands-film-data-v4</code><span class="dlog__n">2026-12-08 · 2 files · 5.6 MB</span><span class="dlog__w" translate="no" lang="en">Data of the film &#x27;A ruler for the pendulum&#x27; (ruler.html): Kaggle CPU fig-13-islands-film-data v4, 37/37 checks; adds bent paths measured on the ruler (the real path is the shortest of 380 bends), fans of nine neighbours (aim step 0.02 rad), the swing&#x27;s portrait (blue bounded, pink a thousandfold in 8 s)</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/islands-film-data-v4.json">index</a></li>
+<li><code translate="no">sweeps-films-canti48-v2</code><span class="dlog__n">2026-12-08 · 4 files · 85.2 MB</span><span class="dlog__w" translate="no" lang="en">Figure 10.2 (curve B, canti48: mu = s, lam = 1/s, s from 1/4 to 4 and back) repainted on colour scale v2 (R2 data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json) from the 48 stored parting-time maps S_canti48_kick_NN.npy; tools/fig13/curveb_v2/film.py (= sweep_film.py with colour v2, R^2 = 4 E_top asserted per frame, legend lines), 1920x1270, 60 fps, 43 s, 2580 frames, rendered in the Claude container 12 Dec 2026. scale-proof.json: the old film matches the 5 Dec scale (mean abs error 0.78 / 0.28 levels on hold frames of maps 0 and 47) and not v2 (12.21 / 6.87). v2-readback.json: the new film matches v2 painted from the stored t* (0.89 / 0.36). Stored through transit branch film-transit-visuals-up-223949 (run 49035618572), read back, SHA-256 equal. The old film and contact sheet are kept under runs/sweeps-films-canti48/ (index sweeps-films-canti48.json).</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-films-canti48-v2.json">index</a></li>
+<li><code translate="no">film-combined</code><span class="dlog__n">3 files · 72.9 MB</span><span class="dlog__w" translate="no" lang="en">Film &#x27;One kick, one map, one book&#x27; (tools/fig13/gift/fractal-watch-wall.html): the watch, strobe and wall films joined with corrected captions and new scenes; 382 s, 1080x1920, 60 fps, 41 scenes; data film-data-full-eye.json (map fully watched to 958 s; wall rings as run r1, labelled); rendered in the Claude container (4 browsers, 14.2 min), 144/144 checks pass (checks.json)</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/film-combined.json">index</a></li>
+<li><code translate="no">film-combined-data</code><span class="dlog__n">2 files · 182.6 kB</span><span class="dlog__w" translate="no" lang="en">Combined film, scenes 34-36 (Kaggle CPU fig-13-film-combined-data v1, 7 Dec 2026, tools/fig13/film_combined_data.py on the leaf of run s1): parted share on lines at distance d from theta2 = 0, mirror verdict share, black regions of the leaf and which cross the middle line (22 of 2,414, holding 57 % of the black), outlines of the 13 crossing regions wider than 0.05 rad</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/film-combined-data.json">index</a></li>
+<li><code translate="no">film-combined-v2</code><span class="dlog__n">6 files · 79.6 MB</span><span class="dlog__w" translate="no" lang="en">Film 14 &#x27;One kick, one map, one book&#x27; repainted on the Fig. 13 colour scale v2 (12 Dec 2026; the first render, film-combined.json, used the 5 Dec scale, which runs the other way). Same 41 scenes, 382 s, 1080x1920, 60 fps; pictures recoloured from the stored parting times by tools/fig13/film14_v2/paint.py (paint-proof.json: 16/16), 147/147 film checks, rendered in the Claude container (tools/fig13/film14_v2/run.sh, 4 browsers, about 12 min). Stills: frames 7140, 12120, 17400. Uploaded by GitHub Actions run 49028185867 (transit branch, deleted itself), each file read back, SHA-256 matched. The old film stays at data/fig13/fractal-time/runs/film-combined/.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/film-combined-v2.json">index</a></li>
+<li><code translate="no">film-data-full-eye</code><span class="dlog__n">15 files · 24.4 MB</span><span class="dlog__w" translate="no" lang="en">Data of the watch, strobe and wall films and of the combined film rebuilt on Kaggle CPU (numakoudsie/fig-13-film-data-refresh v1, tools/fig13/film_data_refresh.py) from the fully watched eye (derived-full.json); rings still r1 (their full tail f-r200 is running); folders watch/, strobe/, wall/, combined/</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/film-data-full-eye.json">index</a></li>
+<li><code translate="no">film-shapes</code><span class="dlog__n">198 files · 64.4 MB</span><span class="dlog__w" translate="no" lang="en">Film &#x27;One pendulum, many shapes&#x27; (tools/fig13/gift/fractal-shapes.html, explainer-film template, 128.5 s, 1080x1920, 60 fps) and its assets (film_shapes_data.py); all checks pass</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/film-shapes.json">index</a></li>
+<li><code translate="no">film-strobe</code><span class="dlog__n">6 files · 24.8 MB</span><span class="dlog__w" translate="no" lang="en">Film &#x27;The strobe&#x27; (tools/fig13/gift/fractal-strobe.html, 127 s, 1080x1920, 60 fps): what a Poincare section is, the leaf at 91.06 J, the kick map as the middle line of a book of leaves; assets from film_strobe_data.py; all checks pass</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/film-strobe.json">index</a></li>
+<li><code translate="no">film-wall</code><span class="dlog__n">8 files · 41.3 MB</span><span class="dlog__w" translate="no" lang="en">Film &#x27;The wall and the floor&#x27; (tools/fig13/gift/fractal-wall.html, 99.5 s, 60 fps) and the still figure &#x27;How the kick map sits in the book of leaves&#x27; (wall_figure.py), with the assets from wall_data.py</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/film-wall.json">index</a></li>
+<li><code translate="no">film-watch</code><span class="dlog__n">8 files · 17.4 MB</span><span class="dlog__w" translate="no" lang="en">Film &#x27;The watch runs&#x27; (tools/fig13/gift/fractal-watch.html): its data from tools/fig13/film_watch_data.py (eye, wall, floor t* and colours one start per pixel, morph points, data.json)</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/film-watch.json">index</a></li>
+<li><code translate="no">film-watch-v1</code><span class="dlog__n">2 files · 23.9 MB</span><span class="dlog__w" translate="no" lang="en">Film &#x27;The watch runs&#x27; version 1, rendered on Kaggle (fig-13-film-watch v1, CPU): MP4 1080x1920, 60 fps, 141 s, and its checks (33/33 pass)</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/film-watch-v1.json">index</a></li>
+<li><code translate="no">film-watch-v2</code><span class="dlog__n">2 files · 23.9 MB</span><span class="dlog__w" translate="no" lang="en">Film &#x27;The watch runs&#x27; version 2 (Kaggle fig-13-film-watch v2): 141 s, 60 fps, 33/33 checks; flaw: a label of scene 15 touches the hand&#x27;s label (fixed in v3)</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/film-watch-v2.json">index</a></li>
+<li><code translate="no">film-watch-v3</code><span class="dlog__n">2 files · 23.9 MB</span><span class="dlog__w" translate="no" lang="en">Film &#x27;The watch runs&#x27; version 3, final cut (Kaggle fig-13-film-watch v3, CPU): MP4 1080x1920, 60 fps, 141 s, 33/33 checks</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/film-watch-v3.json">index</a></li>
+<li><code translate="no">films-crowds-ellipse</code><span class="dlog__n">31 files · 30.7 MB</span><span class="dlog__w" translate="no" lang="en">Two films rendered on Kaggle CPU (5 Dec 2026, notebooks fig-13-films v4 and fig-13-films-ellipse v2, tools/fig13/kaggle_film_render.py): &#x27;Two crowds at one energy&#x27; (tools/fig13/gift/crowds.html, 80 s, 2,400 frames) and &#x27;The breathing ellipse&#x27; (tools/fig13/gift/ellipse.html, 49 s, 1,470 frames); each with its passed checks (checks.json), log and stills. Not judged by Numa yet; not on the site.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/films-crowds-ellipse.json">index</a></li>
+<li><code translate="no">films-fixed-dome</code><span class="dlog__n">14 files · 12 MB</span><span class="dlog__w" translate="no" lang="en">Film &#x27;The fixed dome&#x27; (tools/fig13/gift/dome.html, 78 s, rendered on Kaggle CPU, fig-13-films-dome v1, 5 Dec 2026): p1^2 vs p2^2; momenta on axes rebuilt at every instant so motion energy = X^2 + Y^2; the energy dome X^2 + Y^2 + Z^2 = E with Z = sqrt(height energy). Checks passed: energy drift 9.1e-6 J; every point on the dome to 9.1e-6 J; R a rotation to 3e-16; spin/fold axes at theta = 0 to 4e-16; dome covered in 60 s: calm 2.8 %, wild 69.1 % of 288 equal patches. Not judged by Numa; not on the site.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/films-fixed-dome.json">index</a></li>
+<li><code translate="no">films-what-a-trajectory-is-v1</code><span class="dlog__n">16 files · 34.5 MB</span><span class="dlog__w" translate="no" lang="en">Film &#x27;What a trajectory is&#x27;, version 1 (tools/fig13/gift/trajectory.html, 160 s, 12 scenes, rendered on Kaggle CPU, fig-13-films-trajectory v1, 5 Dec 2026). All checks passed (energy drift 9.1e-6 J; dome to 9.1e-6 J; same p, motion energies 9.8 J apart at 0.6 s and 41.6 s; dome covered in 60 s: calm 2.78 %, wild 69.10 %). Known defects: three readout lines run off the right edge; scene 3 shows the lower rod&#x27;s angle unwrapped (421 rad). Fixed in version 2.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/films-what-a-trajectory-is-v1.json">index</a></li>
+<li><code translate="no">sweeps-films</code><span class="dlog__n">1 files · 56.5 MB</span><span class="dlog__w" translate="no" lang="en">Smooth sweep films (tools/fig13/sweep_film.py): 60 fps, smootherstep easing (manimlib smooth), cross-fade between computed shapes in linear light, red variant of the fixed scale; watch 31.9 s</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-films.json">index</a></li>
+<li><code translate="no">sweeps-films-canti48</code><span class="dlog__n">2 files · 69.9 MB</span><span class="dlog__w" translate="no" lang="en">Film of curve B (canti48, mu = s, lam = 1/s, s from 1/4 to 4: a short heavy lower rod turns into a long light one): tools/fig13/sweep_film.py with the pendulum drawn at each shape, rendered in the Claude container, 1920x1270, 60 fps, 43 s, there and back, cross-fades labelled, watch 31.9 s; stored through a transit branch (tools/fig13/sweep_land.yml), read back, SHA-256 equal</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-films-canti48.json">index</a></li>
+<li><code translate="no">sweeps-films-cdiag48</code><span class="dlog__n">2 files · 63.1 MB</span><span class="dlog__w" translate="no" lang="en">Film of curve A (cdiag48, mu = lam from 1/4 to 4): tools/fig13/sweep_film.py with the pendulum drawn at each shape, rendered in the Claude container, 1920x1270, 60 fps, 43 s, there and back, cross-fades labelled, watch 31.9 s</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-films-cdiag48.json">index</a></li>
+<li><code translate="no">sweeps-films-mu48</code><span class="dlog__n">1 files · 64.2 MB</span><span class="dlog__w" translate="no" lang="en">Smooth mass-ratio film mu48-kick-smooth.mp4 (tools/fig13/sweep_film.py on the stored sweep mu48, 7 Dec 2026): 1920x1270, 60 fps, 43 s, there and back, cross-fades labelled, watch 31.9 s</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-films-mu48.json">index</a></li>
+</ol>
+</details>
+<details class="dlog"><summary><b>Pictures and maps</b><span>17 data sets · 612.8 MB</span></summary>
+<p>Painted maps, previews, contact sheets and the colour-scale tests.</p>
+<ol class="dlog__list">
+<li><code translate="no">pictures-misc</code><span class="dlog__n">2026-12-05 · 157 files · 99.6 MB</span><span class="dlog__w" translate="no" lang="en">Every remaining picture, film and page of the 2-5 December fractal-time session (contact sheets, look checks, flip pictures, live-page proofs, film stills), paths as in the session scratchpad</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/pictures-misc.json">index</a></li>
+<li><code translate="no">fig13-scale-test</code><span class="dlog__n">2026-12-08 · 3 files · 819.2 kB</span><span class="dlog__w" translate="no" lang="en">Fig. 13 colour scale of parting time, test (8 Dec 2026): scale table and two test stills, awaiting Numa&#x27;s judgement.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/fig13-scale-test.json">index</a></li>
+<li><code translate="no">fig13-scale-v2</code><span class="dlog__n">2026-12-08 · 3 files · 873.6 kB</span><span class="dlog__w" translate="no" lang="en">Fig. 13 colour scale v2 (8 Dec 2026) and its two test stills, stored once in R2 (bucket phyein-usul-runs); browser links https://phyeinusul.com/r2/&lt;key&gt;</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/fig13-scale-v2.json">index</a></li>
+<li><code translate="no">scale-tests-shape-slider</code><span class="dlog__n">2026-12-08 · 2 files · 379.3 kB</span><span class="dlog__w" translate="no" lang="en">Test still of the #shapes slider at mu = 1, lam = 1 in colour scale v2 (shown to Numa before the colour change). Not shown on the page.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/scale-tests-shape-slider.json">index</a></li>
+<li><code translate="no">sweeps-v2</code><span class="dlog__n">2026-12-08 · 482 files · 70.3 MB</span><span class="dlog__w" translate="no" lang="en">Shape-slider kick maps (17 x 17 grid, 285 maps of 480 x 270; four lines of 48, 960 x 540) painted on the scale named in &#x27;scale&#x27;, from the stored t* arrays (indexes kaggle-grid17.json, kaggle-lam48.json, kaggle-mu48.json, kaggle-cdiag48.json; canti48 in kaggle/canti48/). Read by public/simulations/fig13/shapes.html.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-v2.json">index</a></li>
+<li><code translate="no">sweeps-v2-checks</code><span class="dlog__n">2026-12-08 · 2 files · 329.9 kB</span><span class="dlog__w" translate="no" lang="en">Before/after check of the sparkle fix in the v2 shape maps (film + numbers). Not shown on the page; evidence for the #shapes station.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-v2-checks.json">index</a></li>
+<li><code translate="no">sweeps-yr</code><span class="dlog__n">2026-12-08 · 959 files · 50.8 MB</span><span class="dlog__w" translate="no" lang="en">Shape sweeps coloured in the dropped yellow-red classification (tools/fig13/shape_yr.py) and their previews. Superseded by sweeps-v2 (colour scale v2). Not shown. Deleted from R2 on 10 Dec 2026.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-yr.json">index</a></li>
+<li><code translate="no">pictures-deep</code><span class="dlog__n">26 files · 64.9 MB</span><span class="dlog__w" translate="no" lang="en">Pictures painted from the deep runs (eye, borders, zooms, 300 vs 3000 units)</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/pictures-deep.json">index</a></li>
+<li><code translate="no">pictures-ft1</code><span class="dlog__n">14 files · 41.9 MB</span><span class="dlog__w" translate="no" lang="en">Pictures of the first fractal-time run</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/pictures-ft1.json">index</a></li>
+<li><code translate="no">sweeps-curves</code><span class="dlog__n">99 files · 20.6 MB</span><span class="dlog__w" translate="no" lang="en">Kick maps of the shape sweeps lam48 and mu48 repainted on the fixed warm scale for the slider page tools/fig13/gift/shapes.html (Kaggle CPU numakoudsie/fig-13-paint-sweeps v1, tools/fig13/paint_sweep_frames.py), 48 + 48 frames, every pixel read back identical; lut.json = the scale&#x27;s 256 colours; watch 31.9 s</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-curves.json">index</a></li>
+<li><code translate="no">sweeps-curves-canti48</code><span class="dlog__n">49 files · 10.5 MB</span><span class="dlog__w" translate="no" lang="en">Kick maps of canti48 painted on the fixed warm scale for the slider page tools/fig13/gift/shapes.html (in the Claude container, tools/fig13/sweep_land.py), 48 frames, every pixel read back identical; watch 31.9 s</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-curves-canti48.json">index</a></li>
+<li><code translate="no">sweeps-curves-cdiag48</code><span class="dlog__n">49 files · 9.4 MB</span><span class="dlog__w" translate="no" lang="en">Kick maps of curve A (cdiag48) painted on the fixed warm scale for the slider page tools/fig13/gift/shapes.html (Kaggle CPU numakoudsie/fig-13-paint-sweeps v2), 48 frames, every pixel read back identical; watch 31.9 s</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-curves-cdiag48.json">index</a></li>
+<li><code translate="no">sweeps-curves-previews</code><span class="dlog__n">192 files · 3.3 MB</span><span class="dlog__w" translate="no" lang="en">Moving previews of the 192 shape-slider kick maps (640 x 360, WebP quality 80) made by tools/fig13/shape_previews.py from the stored PNGs (indexes sweeps-curves.json, sweeps-curves-cdiag48.json, canti48). Shown only while a bar moves; the PNG is shown when it rests. Colour error per channel against the PNG reduced the same way: see each file.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-curves-previews.json">index</a></li>
+<li><code translate="no">sweeps-grid17</code><span class="dlog__n">286 files · 16.1 MB</span><span class="dlog__w" translate="no" lang="en">Painted kick maps of the 17 x 17 shape grid (285 of 289 shapes; the run stopped at its time budget before (i, j) = (16, 9), (16, 11), (16, 13), (16, 15), i.e. mu = 4, lam = 1.19 to 2.83), 480 x 270 PNG on the warm scale (tools/fig13/watch_scale.py), painted in the Claude container by tools/fig13/paint_sweep_frames.py from the Kaggle maps (index kaggle-grid17.json); frames.json holds mu, lam, ij, axes and a pixel read-back proof per picture. Read by public/simulations/fig13/shapes.html.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-grid17.json">index</a></li>
+<li><code translate="no">sweeps-grid17-previews</code><span class="dlog__n">285 files · 1.7 MB</span><span class="dlog__w" translate="no" lang="en">Moving previews of the 285 shape-slider kick maps (320 x 180, WebP quality 80) made by tools/fig13/shape_previews.py from the stored PNGs (indexes sweeps-grid17.json). Shown only while a bar moves; the PNG is shown when it rests. Colour error per channel against the PNG reduced the same way: see each file.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-grid17-previews.json">index</a></li>
+<li><code translate="no">sweeps-pictures</code><span class="dlog__n">212 files · 215.3 MB</span><span class="dlog__w" translate="no" lang="en">Sweeps lam48 and mu48: 192 frames painted on the fixed scale (watch 31.9 s, colours to mid blue) with read-back proof.json, morph MP4s (kick, angle), 3-D stacks over the shape parameter (PNG, turntable MP4, npy)</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-pictures.json">index</a></li>
+<li><code translate="no">sweeps-v2-previews</code><span class="dlog__n">477 files · 5.9 MB</span><span class="dlog__w" translate="no" lang="en">Small moving copies (WebP quality 80; grid 320 x 180, lines 640 x 360) of the sweeps-v2 maps, shown first while they load; colour error against the PNG reduced the same way per file.</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/sweeps-v2-previews.json">index</a></li>
+</ol>
+</details>
+<details class="dlog"><summary><b>Documents</b><span>3 data sets · 50.4 MB</span></summary>
+<p>The PDFs: the story, the short book, the Kaggle computations.</p>
+<ol class="dlog__list">
+<li><code translate="no">fig13-pdf</code><span class="dlog__n">2026-12-12 · 1 files · 29 MB</span><span class="dlog__w" translate="no" lang="en"></span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/fig13-pdf.json">index</a></li>
+<li><code translate="no">fig13-short-book</code><span class="dlog__n">2026-12-13 · 10 files · 18.3 MB</span><span class="dlog__w" translate="no" lang="en">Fig. 13 short book (91 pages, 16 x 24 cm) and 9 preview pages at 150 dpi</span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/fig13-short-book.json">index</a></li>
+<li><code translate="no">fig13-kaggle-pdf</code><span class="dlog__n">2026-12-14 · 38 files · 3.1 MB</span><span class="dlog__w" translate="no" lang="en"></span><a href="https://github.com/Numa1997/SiteTest/blob/main/notes/fig13/runs/r2/fig13-kaggle-pdf.json">index</a></li>
+</ol>
+</details>
+</section>
 <section class="f13sec f13sec--hub" id="downloads" aria-labelledby="dl-title">
-<header class="f13sec__head"><p class="f13sec__k">6 · Downloads</p><h2 id="dl-title">Take it with you</h2>
+<header class="f13sec__head"><p class="f13sec__k">7 · Downloads</p><h2 id="dl-title">Take it with you</h2>
 <p class="f13sec__say">The story as a PDF, the shorter book, the computation document and the films as files.</p></header>
 <ul class="f13cards f13cards--files">
 <li><a href="/r2/data/fig13/book/short-2026-12-13/fig13-short-book.pdf"><b>The short book</b><span>91 pages, 16 MB: the story’s main line, typeset.</span></a></li>
@@ -7829,16 +8137,57 @@ indexes <code>notes/fig13/runs/r2/*.json</code>.</p>
     <script src="../scripts/fig13-ratios.js" defer></script>
     <script src="../scripts/fig13-straight.js" defer></script>
 <script>
-/* the menu marks the section being read; "Open all the working" opens every fold; a link to the closed films list opens it */
+/* the menu (16 December 2026): the Contents button opens the tree of the page; the section being read is marked in the menu and in the
+   tree, its name and the chapter being read are written in the menu bar, and a line under the bar shows how far down the page you are */
 (function () {
-    var links = [].slice.call(document.querySelectorAll('.f13menu a'));
-    var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var menu = document.querySelector('.f13menu'), toc = document.getElementById('f13toc');
+    if (!menu || !toc) return;
+    var btn = menu.querySelector('.f13menu__toc'), cats = [].slice.call(menu.querySelectorAll('.f13menu__cats a'));
+    var here = menu.querySelector('.f13menu__here'), hereB = here.querySelector('b'), hereS = here.querySelector('span'), bar = menu.querySelector('.f13menu__bar span');
+    var tlinks = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
+    var items = tlinks.map(function (a) {
+        var cat = a.closest('.f13toc__cat'), top = cat.querySelector(':scope > a');
+        return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)), cat: cats[[].indexOf.call(toc.querySelectorAll('.f13toc__cat'), cat)], top: top, isCat: a === top };
+    }).filter(function (x) { return x.el; });
+    var name = function (a) { return a.textContent.replace(/^\s*\d+\s*/, '').trim(); };
+    var last = null, lastCat = null, ticking = false;
     function mark() {
-        var y = window.innerHeight * 0.35, cur = -1;
-        secs.forEach(function (e, i) { if (e && e.getBoundingClientRect().top <= y) cur = i; });
-        links.forEach(function (a, i) { if (i === cur) { if (a.getAttribute('aria-current') !== 'true') { var m = a.parentNode; m.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); } a.setAttribute('aria-current', 'true'); } else a.removeAttribute('aria-current'); });
+        ticking = false;
+        var y = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fold-top')) || 64) + window.innerHeight * 0.2, cur = null;
+        for (var i = 0; i < items.length; i++) { var t = items[i].el.getBoundingClientRect().top; if (t <= y && (items[i].el.offsetParent || items[i].el.getClientRects().length)) cur = items[i]; }
+        var h = document.documentElement, f = Math.max(0, Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)));
+        bar.style.transform = 'scaleX(' + f.toFixed(4) + ')';
+        if (!cur && items.length) cur = items[0];
+        if (cur === last) return;
+        last = cur;
+        tlinks.forEach(function (a) { a.removeAttribute('aria-current'); });
+        var c = cur ? cur.cat : null;
+        if (cur) { cur.a.setAttribute('aria-current', 'true'); cur.top.setAttribute('aria-current', 'true'); }
+        cats.forEach(function (a) { if (a === c) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        if (c && c !== lastCat) { var m = c.parentNode; if (m.scrollWidth > m.clientWidth) m.scrollTo({ left: c.offsetLeft - 16, behavior: 'smooth' }); }
+        lastCat = c;
+        hereB.textContent = c ? c.textContent.replace(/^(\d+)/, '$1 · ') : '';
+        hereS.textContent = cur && !cur.isCat ? name(cur.a) : '';
     }
-    window.addEventListener('scroll', mark, { passive: true }); window.addEventListener('load', mark); mark();
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }
+    window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); window.addEventListener('load', mark); mark();
+    /* the panel: opens over the page, lands on the item being read; a link, Close, Esc or a tap beside the panel closes it */
+    var panel = toc.querySelector('.f13toc__panel');
+    function open() {
+        toc.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.body.classList.add('f13toc-open');
+        var on = toc.querySelector('a[aria-current="true"]:not(.f13toc__cat > a)') || toc.querySelector('a[aria-current="true"]');
+        if (on) panel.scrollTop = Math.max(0, on.offsetTop - panel.clientHeight / 3);
+        (on || toc.querySelector('[data-toc-close]')).focus({ preventScroll: true });
+    }
+    function close(back) { toc.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('f13toc-open'); if (back) btn.focus({ preventScroll: true }); }
+    btn.addEventListener('click', function () { if (toc.hidden) open(); else close(true); });
+    toc.addEventListener('click', function (e) {
+        if (e.target === toc || e.target.closest('[data-toc-close]')) { close(true); return; }
+        if (e.target.closest('a[href^="#"]')) close(false);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !toc.hidden) close(true); });
+})();
+(function () {
     var b = document.querySelector('[data-open-working]');
     if (b) b.addEventListener('click', function () {
         var x = [].slice.call(document.querySelectorAll('button')).filter(function (e) { return /Expand all|Alle aufklappen|توسيع الكل/.test(e.textContent); })[0];
