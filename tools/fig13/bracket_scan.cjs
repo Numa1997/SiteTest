@@ -36,7 +36,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
       await document.fonts.ready; await new Promise(r => setTimeout(r, 500));
     }
     if (f.unready) f.push({ kind: 'unmeasured', text: f.unready + ' formulas whose fonts never loaded', el: document.body });
-    const l = window.BracketFit.labels(document);
+    const l = window.BracketFit.labels(document).concat(window.BracketFit.puncts ? window.BracketFit.puncts(document) : []);
     const nK = document.querySelectorAll('.katex').length, nP = document.querySelectorAll('.katex .mopen:not(.nulldelimiter)').length;
     const all = f.concat(l);
     all.forEach((x, i) => { x.el.setAttribute('data-bf-bad', i); x.y = Math.round(x.el.getBoundingClientRect().top + scrollY); delete x.el; });

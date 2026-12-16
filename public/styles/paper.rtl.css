@@ -136,3 +136,4 @@
 /* the mark after an inline formula, drawn with the formula so it never starts a line (bracket-fit.js glue) */
 .katex .bf-punct { font-family: var(--tex, 'Latin Modern Roman', serif); font-size: 0.8264em; }
 .bf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bf-glue.bf-rtl { display: inline-block; white-space: nowrap; text-indent: 0; }
