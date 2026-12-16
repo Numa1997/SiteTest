@@ -14,7 +14,8 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   await p.goto(url, { waitUntil: 'load', timeout: 120000 }); await p.waitForTimeout(2000);
   const has = await p.evaluate(() => !!window.BracketFit);
   if (!has) await p.addScriptTag({ path: path.join(__dirname, '../../public/scripts/bracket-fit.js') });
-  await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find(x => /Expand all/.test(x.textContent)); if (x) x.click();
+  await p.evaluate(() => { // fold.js writes Expand all first, then Collapse all, in the page's language
+    const x = document.querySelector('button.fold-tool') || [...document.querySelectorAll('button')].find(x => /Expand all/.test(x.textContent)); if (x) x.click();
     document.querySelectorAll('details').forEach(d => d.open = true); });
   await p.waitForTimeout(1000);
   const paper = await p.$('#paper, .paper');
@@ -26,8 +27,16 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   await p.waitForTimeout(4000);
   // let the page's own fit pass (if it has one) finish
   await p.evaluate(() => new Promise(r => setTimeout(r, 1500)));
-  const res = await p.evaluate(() => {
-    const f = window.BracketFit.check(document), l = window.BracketFit.labels(document);
+  const res = await p.evaluate(async () => {
+    // a formula whose font is still loading is not measured (it would be measured in a stand-in font); wait and measure again
+    let f;
+    for (let i = 0; i < 6; i++) {
+      f = window.BracketFit.check(document);
+      if (!f.unready) break;
+      await document.fonts.ready; await new Promise(r => setTimeout(r, 500));
+    }
+    if (f.unready) f.push({ kind: 'unmeasured', text: f.unready + ' formulas whose fonts never loaded', el: document.body });
+    const l = window.BracketFit.labels(document);
     const nK = document.querySelectorAll('.katex').length, nP = document.querySelectorAll('.katex .mopen:not(.nulldelimiter)').length;
     const all = f.concat(l);
     all.forEach((x, i) => { x.el.setAttribute('data-bf-bad', i); x.y = Math.round(x.el.getBoundingClientRect().top + scrollY); delete x.el; });
@@ -43,7 +52,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
     const picks = res.items.map((x, i) => i).filter((i, j, a) => j < 12 || j % Math.ceil(a.length / 12) === 0).slice(0, 24);
     for (const i of picks) {
       const el = await p.$(`[data-bf-bad="${i}"]`); if (!el) continue;
-      await el.scrollIntoViewIfNeeded().catch(() => {}); await p.waitForTimeout(150);
+      await el.evaluate(e => e.scrollIntoView({ block: 'center' })).catch(() => {}); await p.waitForTimeout(150);
       const bb = await el.boundingBox(); if (!bb) continue;
       const clip = { x: 0, y: Math.max(0, bb.y - 40), width: +w, height: Math.min(900, bb.height + 80) };
       await p.screenshot({ path: `${shots}/${String(i).padStart(4, '0')}-${res.items[i].kind}.png`, clip }).catch(() => {});

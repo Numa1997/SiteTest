@@ -86,12 +86,14 @@
     }
     /* ink, not boxes: a text box is as tall as its font, whatever the letters; the canvas measures the letters themselves
        (actualBoundingBoxAscent/Descent), placed on the box's baseline (fontBoundingBoxAscent below its top) */
-    var ctx = null, cache = {};
+    var ctx = null, cache = {}, unready = 0;
     function textInk(t, out) {
         var p = t.parentElement, cs = getComputedStyle(p), tr = document.createRange(); tr.selectNodeContents(t);
         var rs = tr.getClientRects(); if (!rs.length) return;
         if (!ctx) ctx = document.createElement('canvas').getContext('2d');
         var font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily, key = font + '|' + t.data, m = cache[key];
+        /* a KaTeX font not loaded yet would be measured in a stand-in font: wrong ink. Ask for it and measure this formula later */
+        if (!m && document.fonts && !document.fonts.check(font, t.data)) { unready++; document.fonts.load(font, t.data).catch(function () {}); return; }
         if (!m) { ctx.font = font; var mm = ctx.measureText(t.data); m = cache[key] = [mm.fontBoundingBoxAscent, mm.actualBoundingBoxAscent, mm.actualBoundingBoxDescent]; }
         Array.prototype.forEach.call(rs, function (r) {
             if (r.width < 0.5 && r.height < 0.5) return;
@@ -129,6 +131,16 @@
         var a = k.querySelector('annotation');
         return a ? a.textContent.slice(0, 140) : k.textContent.slice(0, 80);
     }
+    /* the equation number laid over the equation (a wide equation in a right-to-left page runs into its number on the left) */
+    function tagHit(disp, html) {
+        var tag = disp.querySelector('.tag');
+        if (!tag || !shown(tag)) return false;
+        var tR = tag.getBoundingClientRect();
+        return Array.prototype.some.call(html.querySelectorAll('.base'), function (b) {
+            if (tag.contains(b) || b.contains(tag)) return false;
+            var bR = b.getBoundingClientRect(); return bR.width > 0 && bR.right > tR.left + 1 && bR.left < tR.right - 1 && bR.bottom > tR.top && bR.top < tR.bottom;
+        });
+    }
     /* one formula: its bracket pairs, and whether it fits its box */
     function checkOne(k, out) {
         var html = k.querySelector('.katex-html');
@@ -155,14 +167,7 @@
         var disp = k.closest('.katex-display'), box;
         if (disp) {
             if (disp.scrollWidth > disp.clientWidth + 1) out.push({ kind: 'wide', tex: describe(k), by: disp.scrollWidth - disp.clientWidth, el: k });
-            var tag = disp.querySelector('.tag');
-            if (tag && shown(tag)) {
-                var tR = tag.getBoundingClientRect(), hit = Array.prototype.some.call(html.querySelectorAll('.base'), function (b) {
-                    if (tag.contains(b) || b.contains(tag)) return false;
-                    var bR = b.getBoundingClientRect(); return bR.width > 0 && bR.right > tR.left + 1 && bR.left < tR.right - 1 && bR.bottom > tR.top && bR.top < tR.bottom;
-                });
-                if (hit) out.push({ kind: 'tag', tex: describe(k), el: k });
-            }
+            if (tagHit(disp, html)) out.push({ kind: 'tag', tex: describe(k), el: k });
         } else {
             box = k.parentElement;
             while (box && getComputedStyle(box).display.indexOf('inline') === 0) box = box.parentElement;
@@ -176,14 +181,17 @@
         }
     }
     /* fresh: only formulas not measured before (each is marked data-bf once it has been measured on screen) */
+    /* out.unready counts formulas left unmeasured because a font was still loading; they keep no data-bf mark */
     function check(root, fresh) {
-        var out = [];
+        var out = [], left = 0;
         Array.prototype.forEach.call((root || document).querySelectorAll(fresh ? '.katex:not([data-bf])' : '.katex'), function (k) {
             if (k.parentElement && k.parentElement.closest('.katex')) return;   /* a .katex inside a .katex (eq-rows) is measured with its row */
-            var n = out.length;
+            var n = out.length; unready = 0;
             checkOne(k, out);
+            if (unready) { out.length = n; left++; return; }
             if (fresh && shown(k)) k.setAttribute('data-bf', out.length > n ? 'mended' : 'ok');
         });
+        out.unready = left;
         return out;
     }
     /* boxed labels whose words leave their box */
@@ -216,9 +224,12 @@
         return out;
     }
     /* mend: set again with sized brackets, scale down, and only then scroll */
-    var MIN = 0.7;
+    var MIN = 0.7, again = false;
     function fit(root, fresh) {
         var bad = check(root, fresh), redo = [];
+        if (bad.unready && !again && document.fonts) {   /* once the fonts are in, measure the rest */
+            again = true; document.fonts.ready.then(function () { setTimeout(function () { again = false; fit(root, fresh); }, 50); });
+        }
         bad.forEach(function (b) {
             var k = b.el;
             if ((b.kind === 'tall' || b.kind === 'split') && !k.__bfRedone && window.katex) {
@@ -246,7 +257,14 @@
             target.style.fontSize = (cur * p.s).toFixed(3) + 'em';
             if (p.s <= MIN) target.classList.add('bf-scroll');
         });
-        return { redone: redo.length, scaled: plan.length };
+        /* an equation over its number: smaller in steps of 5 % until the number stands clear (at most down to MIN) */
+        var tags = bad.filter(function (b) { return b.kind === 'tag' && b.el.isConnected; });
+        tags.forEach(function (b) {
+            var disp = b.el.closest('.katex-display'), html = b.el.querySelector('.katex-html'); if (!disp || !html) return;
+            var cur = parseFloat(disp.style.fontSize) || 1;
+            while (tagHit(disp, html) && cur > MIN + 0.001) { cur = Math.max(MIN, cur - 0.05); disp.style.fontSize = cur.toFixed(3) + 'em'; }
+        });
+        return { redone: redo.length, scaled: plan.length + tags.length };
     }
     window.BracketFit = { tex: tex, check: check, labels: labels, fit: fit };
 })();

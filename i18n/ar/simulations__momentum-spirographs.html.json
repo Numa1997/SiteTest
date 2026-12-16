@@ -12294,5 +12294,77 @@
  "ffe31425a4e5": {
   "src": "<span class=\"psub__n\">15.1</span>The picture",
   "tr": "<span class=\"psub__n\">15.1</span>الصورة"
+ },
+ "9d19bcb10c64": {
+  "src": "<span class=\"peq\" id=\"eq-10-12\"></span>\\[ \\lambda_{\\max} = \\sqrt{3 + 1/\\mu}, \\qquad \\cos^2\\chi_{s} = \\frac{2\\lambda_{\\max} - 3}{2\\lambda_{\\max} + 3}\\ \\text{there}. \\tag{10.12} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-10-12\"></span>\\[ \\lambda_{\\max} = \\sqrt{3 + 1/\\mu}, \\qquad \\cos^2\\chi_{s} = \\frac{2\\lambda_{\\max} - 3}{2\\lambda_{\\max} + 3}\\ \\text{there}. \\tag{10.12} \\]"
+ },
+ "776e551a5ec4": {
+  "src": "<span class=\"peq\" id=\"eq-9-12\"></span>\\[ \\cos^2\\chi_s = \\frac{I_f}{I_s} = \\frac{A + B - 2C}{A + B + 2C}, \\qquad\\text{streaks at}\\ \\chi = \\pm\\chi_s,\\ \\pi \\pm \\chi_s. \\tag{9.12} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-9-12\"></span>\\[ \\cos^2\\chi_s = \\frac{I_f}{I_s} = \\frac{A + B - 2C}{A + B + 2C}, \\qquad\\text{streaks at}\\ \\chi = \\pm\\chi_s,\\ \\pi \\pm \\chi_s. \\tag{9.12} \\]"
+ },
+ "b2c924c444ea": {
+  "src": "<span class=\"peq\" id=\"eq-10-10\"></span>\\[ \\tan 2\\beta = \\frac{2C}{A - B} = \\frac{3\\mu\\lambda}{1 + 3\\mu - \\mu\\lambda^2}. \\tag{10.10} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-10-10\"></span>\\[ \\tan 2\\beta = \\frac{2C}{A - B} = \\frac{3\\mu\\lambda}{1 + 3\\mu - \\mu\\lambda^2}. \\tag{10.10} \\]"
+ },
+ "f71c8fd7897d": {
+  "src": "<span class=\"peq\" id=\"eq-10-6\"></span>\\[ 2U_2 = \\mu\\lambda,\\qquad 2U_1 = 1 + 2\\mu,\\qquad 2(U_1 + U_2) = 1 + 2\\mu + \\mu\\lambda\\qquad (\\times\\, m_1g\\,l_1). \\tag{10.6} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-10-6\"></span>\\[ 2U_2 = \\mu\\lambda,\\qquad 2U_1 = 1 + 2\\mu,\\qquad 2(U_1 + U_2) = 1 + 2\\mu + \\mu\\lambda\\qquad (\\times\\, m_1g\\,l_1). \\tag{10.6} \\]"
+ },
+ "7dab9e76d4c7": {
+  "src": "<span class=\"peq\" id=\"eq-10-11\"></span>\\[ \\cos^2\\chi_s = \\frac{I_f}{I_s} = \\frac{3(A + B) - 3\\mu\\lambda}{3(A + B) + 3\\mu\\lambda} = \\frac{1 + 3\\mu + \\mu\\lambda^2 - 3\\mu\\lambda}{1 + 3\\mu + \\mu\\lambda^2 + 3\\mu\\lambda}. \\tag{10.11} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-10-11\"></span>\\[ \\cos^2\\chi_s = \\frac{I_f}{I_s} = \\frac{3(A + B) - 3\\mu\\lambda}{3(A + B) + 3\\mu\\lambda} = \\frac{1 + 3\\mu + \\mu\\lambda^2 - 3\\mu\\lambda}{1 + 3\\mu + \\mu\\lambda^2 + 3\\mu\\lambda}. \\tag{10.11} \\]"
+ },
+ "553fdeb30202": {
+  "src": "<span class=\"peq\" id=\"eq-11-4\"></span>\\[ \\frac{\\delta}{2\\pi} = \\frac qk \\pmod 1, \\qquad q, k\\ \\text{whole numbers with no common factor}. \\tag{11.4} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-11-4\"></span>\\[ \\frac{\\delta}{2\\pi} = \\frac qk \\pmod 1, \\qquad q, k\\ \\text{whole numbers with no common factor}. \\tag{11.4} \\]"
+ },
+ "df9dbeeccccb": {
+  "src": "<span class=\"peq\" id=\"eq-10-3\"></span>\\[ \\frac{d\\theta_i}{d\\mathring t} = \\frac{\\partial\\mathring H}{\\partial\\mathring p_i},\\qquad \\frac{d\\mathring p_i}{d\\mathring t} = -\\frac{\\partial\\mathring H}{\\partial\\theta_i}. \\tag{10.3} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-10-3\"></span>\\[ \\frac{d\\theta_i}{d\\mathring t} = \\frac{\\partial\\mathring H}{\\partial\\mathring p_i},\\qquad \\frac{d\\mathring p_i}{d\\mathring t} = -\\frac{\\partial\\mathring H}{\\partial\\theta_i}. \\tag{10.3} \\]"
+ },
+ "ce3495cad76a": {
+  "src": "<span class=\"peq\" id=\"eq-9-15\"></span>\\[ t_{\\text{cross}} = \\int_{-\\delta\\Delta_0}^{\\delta\\Delta_0}\\frac{d\\,\\delta\\Delta}{\\sqrt{\\dot\\Delta_{\\text{top}}^2 + \\omega_f^2\\delta\\Delta^2}} = \\frac{2}{\\omega_f}\\,\\operatorname{asinh}\\frac{\\omega_f\\delta\\Delta_0}{\\dot\\Delta_{\\text{top}}} \\;\\approx\\; \\frac{1}{\\omega_f}\\,\\ln\\frac{4\\omega_f^2\\delta\\Delta_0^2}{\\dot\\Delta_{\\text{top}}^2} \\qquad (\\dot\\Delta_{\\text{top}}^2 \\to 0). \\tag{9.15} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-9-15\"></span>\\[ t_{\\text{cross}} = \\int_{-\\delta\\Delta_0}^{\\delta\\Delta_0}\\frac{d\\,\\delta\\Delta}{\\sqrt{\\dot\\Delta_{\\text{top}}^2 + \\omega_f^2\\delta\\Delta^2}} = \\frac{2}{\\omega_f}\\,\\operatorname{asinh}\\frac{\\omega_f\\delta\\Delta_0}{\\dot\\Delta_{\\text{top}}} \\;\\approx\\; \\frac{1}{\\omega_f}\\,\\ln\\frac{4\\omega_f^2\\delta\\Delta_0^2}{\\dot\\Delta_{\\text{top}}^2} \\qquad (\\dot\\Delta_{\\text{top}}^2 \\to 0). \\tag{9.15} \\]"
+ },
+ "dde5101cdf77": {
+  "src": "<span class=\"peq\" id=\"eq-9-8\"></span>\\[ E &gt; \\frac{L^2}{2I_f} = \\frac{I_s}{I_f}\\cdot\\frac{L^2}{2I_s} = \\frac{I_s}{I_f}\\,X^2 . \\tag{9.8} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-9-8\"></span>\\[ E &gt; \\frac{L^2}{2I_f} = \\frac{I_s}{I_f}\\cdot\\frac{L^2}{2I_s} = \\frac{I_s}{I_f}\\,X^2 . \\tag{9.8} \\]"
+ },
+ "67e0f5dfaee8": {
+  "src": "<span class=\"peq\" id=\"eq-10-4\"></span>\\[ A = \\frac{1 + 3\\mu}{3},\\quad B = \\frac{\\mu\\lambda^2}{3},\\quad C = \\frac{\\mu\\lambda}{2},\\qquad U_1 = \\frac{1 + 2\\mu}{2},\\quad U_2 = \\frac{\\mu\\lambda}{2}. \\tag{10.4} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-10-4\"></span>\\[ A = \\frac{1 + 3\\mu}{3},\\quad B = \\frac{\\mu\\lambda^2}{3},\\quad C = \\frac{\\mu\\lambda}{2},\\qquad U_1 = \\frac{1 + 2\\mu}{2},\\quad U_2 = \\frac{\\mu\\lambda}{2}. \\tag{10.4} \\]"
+ },
+ "f45d56e5638d": {
+  "src": "<span class=\"peq\" id=\"eq-9-3\"></span>\\[ \\varepsilon = \\frac{2(U_1 + U_2)}{E} \\qquad \\Big(= \\frac{39.2\\ \\mathrm J}{E}\\ \\text{for the equal rods}\\Big). \\tag{9.3} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-9-3\"></span>\\[ \\varepsilon = \\frac{2(U_1 + U_2)}{E} \\qquad \\Big(= \\frac{39.2\\ \\mathrm J}{E}\\ \\text{for the equal rods}\\Big). \\tag{9.3} \\]"
+ },
+ "ee56c3960c02": {
+  "src": "<span class=\"peq\" id=\"eq-11-5\"></span>\\[ g = 0:\\qquad \\boldsymbol\\theta(t)\\ \\text{a motion with the strike}\\ \\mathbf p\\ \\Longrightarrow\\ \\boldsymbol\\theta(ct)\\ \\text{a motion with the strike}\\ c\\,\\mathbf p,\\ \\text{energy}\\ c^2K. \\tag{11.5} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-11-5\"></span>\\[ g = 0:\\qquad \\boldsymbol\\theta(t)\\ \\text{a motion with the strike}\\ \\mathbf p\\ \\Longrightarrow\\ \\boldsymbol\\theta(ct)\\ \\text{a motion with the strike}\\ c\\,\\mathbf p,\\ \\text{energy}\\ c^2K. \\tag{11.5} \\]"
+ },
+ "6ca6d766d929": {
+  "src": "<span class=\"peq\" id=\"eq-10-5\"></span>\\[ K = \\frac{6\\,\\big(\\lambda^2\\mu\\,p_1^2 - 3\\lambda\\mu\\,p_1p_2 + (1 + 3\\mu)\\,p_2^2\\big)}{\\lambda^2\\mu\\,(4 + 3\\mu)}, \\tag{10.5} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-10-5\"></span>\\[ K = \\frac{6\\,\\big(\\lambda^2\\mu\\,p_1^2 - 3\\lambda\\mu\\,p_1p_2 + (1 + 3\\mu)\\,p_2^2\\big)}{\\lambda^2\\mu\\,(4 + 3\\mu)}, \\tag{10.5} \\]"
+ },
+ "865e38a16977": {
+  "src": "<span class=\"peq\" id=\"eq-9-4\"></span>\\[ \\frac{dL}{dt} = 0, \\qquad L = p_1 + p_2 \\qquad (g = 0). \\tag{9.4} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-9-4\"></span>\\[ \\frac{dL}{dt} = 0, \\qquad L = p_1 + p_2 \\qquad (g = 0). \\tag{9.4} \\]"
+ },
+ "9ddd87de95af": {
+  "src": "<span class=\"peq\" id=\"eq-10-14\"></span>\\[ C = \\frac{\\mu\\lambda}{2} = \\frac12,\\qquad U_2 = \\frac{\\mu\\lambda}{2} = \\frac12,\\qquad B = \\frac{\\mu\\lambda^2}{3} = \\frac{1}{3\\mu},\\qquad A = \\frac{1 + 3\\mu}{3},\\qquad U_1 = \\frac{1 + 2\\mu}{2}. \\tag{10.14} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-10-14\"></span>\\[ C = \\frac{\\mu\\lambda}{2} = \\frac12,\\qquad U_2 = \\frac{\\mu\\lambda}{2} = \\frac12,\\qquad B = \\frac{\\mu\\lambda^2}{3} = \\frac{1}{3\\mu},\\qquad A = \\frac{1 + 3\\mu}{3},\\qquad U_1 = \\frac{1 + 2\\mu}{2}. \\tag{10.14} \\]"
+ },
+ "e76a2de64e0c": {
+  "src": "<span class=\"peq\" id=\"eq-9-7\"></span>\\[ E = \\frac{L^2}{2I(\\Delta)} + \\tfrac12\\,I_b(\\Delta)\\,\\dot\\Delta^2, \\qquad I_b(\\Delta) = B - \\frac{(B + C\\cos\\Delta)^2}{I(\\Delta)} = \\frac{\\det M(\\Delta)}{I(\\Delta)} = \\frac{AB - C^2\\cos^2\\Delta}{I(\\Delta)}. \\tag{9.7} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-9-7\"></span>\\[ E = \\frac{L^2}{2I(\\Delta)} + \\tfrac12\\,I_b(\\Delta)\\,\\dot\\Delta^2, \\qquad I_b(\\Delta) = B - \\frac{(B + C\\cos\\Delta)^2}{I(\\Delta)} = \\frac{\\det M(\\Delta)}{I(\\Delta)} = \\frac{AB - C^2\\cos^2\\Delta}{I(\\Delta)}. \\tag{9.7} \\]"
+ },
+ "a640c328f7e2": {
+  "src": "<span class=\"peq\" id=\"eq-9-10\"></span>\\[ p_1 = (19 \\mp 4\\sqrt{21})\\,p_2:\\qquad p_1 = 0.6697\\,p_2\\ \\ (56.19^\\circ\\ \\text{above the}\\ p_1\\ \\text{axis}),\\qquad p_1 = 37.33\\,p_2\\ \\ (1.534^\\circ). \\tag{9.10} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-9-10\"></span>\\[ p_1 = (19 \\mp 4\\sqrt{21})\\,p_2:\\qquad p_1 = 0.6697\\,p_2\\ \\ (56.19^\\circ\\ \\text{above the}\\ p_1\\ \\text{axis}),\\qquad p_1 = 37.33\\,p_2\\ \\ (1.534^\\circ). \\tag{9.10} \\]"
+ },
+ "4cff1bca6bc9": {
+  "src": "<span class=\"peq\" id=\"eq-11-1\"></span>\\[ \\zeta = l\\,e^{i\\theta_1} + l\\,e^{i\\theta_2} = 2l\\cos\\frac{\\Delta}{2}\\;e^{i\\bar\\theta}. \\tag{11.1} \\]",
+  "tr": "<span class=\"peq\" id=\"eq-11-1\"></span>\\[ \\zeta = l\\,e^{i\\theta_1} + l\\,e^{i\\theta_2} = 2l\\cos\\frac{\\Delta}{2}\\;e^{i\\bar\\theta}. \\tag{11.1} \\]"
  }
 }

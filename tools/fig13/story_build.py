@@ -699,9 +699,14 @@ def hubs(b):
         '</ul>\n</section>\n<!-- /hubs -->')
 
 
+ANCHOR_MARK = r'[ \t]*\n?% anchor [0-9A-D]+:[\w-]+'
+
+
 def main():
     b = Build()
-    art = b.article()
+    # "% anchor N:key" marks an equation for cross-references; once the anchors are read it is dropped, or a mark written on the line
+    # after \] would show as words on the page (19 places until 16 December 2026)
+    art = re.sub(ANCHOR_MARK, '', b.article())
     page = PAGE.read_text(encoding='utf8')
     a, e = page.index('<article class="paper"'), page.index('</article>')
     n_eq = len(re.findall(r'\\tag\{', art))
