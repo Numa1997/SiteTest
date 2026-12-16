@@ -1,0 +1,12 @@
+# CV rebuild, state (16 December 2026)
+
+Aim: a new one-page CV design with an HTML source, the site CV updated with the continuous employment line, and a
+tailored variant for applications (kept outside this public repository).
+
+Live after merge: public/cv/Numa_Koudsie_CV.pdf (German page, then English page), cv-de.webp, cv-en.webp, built by tools/cv/.
+
+Open: the owner is to confirm the till maker's name (Vectron) and the subject of the Göttingen master's studies (Physik).
+Once confirmed, remove the matching pairs from `neutral=` in tools/cv/cv.py, rebuild both pages and the two images.
+
+Rules followed: facts only from the owner; one A4 page per language (render.py fails otherwise); house fonts only;
+commits authored by the owner alone.
