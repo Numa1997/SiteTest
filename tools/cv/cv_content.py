@@ -1,5 +1,5 @@
 """CV content, German and English. Facts only from the owner's own statements and his earlier CV.
-The site variants remove the till maker's name and the master's subject (see neutral= in cv.py) until he confirms them."""
+The site variants remove the till maker's name (see neutral= in cv.py) until he confirms them."""
 
 CONTACT = [
     "Anger Str. 7 · 04177 Leipzig",
@@ -38,7 +38,7 @@ DE_WORK = [
             ]),
     dict(d="10.2024 – 01.2025", r="Pädagogische Assistenz", o="Saxony International School, Reinsdorf",
          b=["Zweisprachiger Physikunterricht, Klassen 6 bis 12; Web-Simulationen für den Unterricht"]),
-    dict(d="02.2023 – 04.2024", r="Daten- und Webmanagement (Minijob)", o="Dhillons Irish Pub & Grill, Leipzig",
+    dict(d="02.2023 – 04.2024", r="Daten- und Webmanagement", o="Dhillons Irish Pub & Grill, Leipzig",
          b=["Start des Datenbankprojekts: Kassendaten sicher speichern und an die Anwendung der Bar anbinden"]),
 ]
 
@@ -54,7 +54,6 @@ DE_RESEARCH = [
 ]
 
 DE_EDU = [
-    dict(d="04.2024 – 02.2025", r="Masterstudium Physik (ohne Abschluss)", o="Universität Göttingen, u. a. Maschinelles Lernen"),
     dict(d="10.2020 – 12.2022", r="B.Sc. Physik, Note 2,2", o="Universität Leipzig"),
     dict(d="09.2019 – 07.2020", r="Erasmus+", o="Rijksuniversiteit Groningen, Niederlande"),
     dict(d="10.2017 – 10.2019", r="Engineering Physics (ohne Abschluss)", o="Universität Oldenburg"),
@@ -98,7 +97,7 @@ EN_WORK = [
          b=["Organised behavioural data in tensors; prediction with neural networks (GRU); reports"]),
     dict(d="10.2024 – 01.2025", r="Teaching Assistant", o="Saxony International School, Reinsdorf",
          b=["Bilingual physics teaching, grades 6 to 12; web simulations for class"]),
-    dict(d="02.2023 – 04.2024", r="Data and Web Management (part-time)", o="Dhillons Irish Pub & Grill, Leipzig",
+    dict(d="02.2023 – 04.2024", r="Data and Web Management", o="Dhillons Irish Pub & Grill, Leipzig",
          b=["Started the database project: store till data securely and connect it to the bar's application"]),
 ]
 EN_RESEARCH = [
@@ -112,7 +111,6 @@ EN_RESEARCH = [
          b=["Laser-induced breakdown spectroscopy (LIBS) on lake sediments; analysis of atomic emission spectra"]),
 ]
 EN_EDU = [
-    dict(d="04.2024 – 02.2025", r="Master's studies in Physics (not completed)", o="University of Göttingen, incl. machine learning"),
     dict(d="10.2020 – 12.2022", r="B.Sc. Physics, grade 2.2", o="University of Leipzig"),
     dict(d="09.2019 – 07.2020", r="Erasmus+", o="University of Groningen, Netherlands"),
     dict(d="10.2017 – 10.2019", r="Engineering Physics (not completed)", o="University of Oldenburg"),
