@@ -509,8 +509,21 @@ phyeinusul.com (20 October 2026). To keep a path out of search engines, add a `D
 `public/cv/index.html` is served at <https://phyeinusul.com/cv/>, a link made to send on its own. It shows both pages of the CV
 (German, then English) as images, `cv-de.webp` and `cv-en.webp` (rendered at 170 dpi from the PDF with `pdftoppm`), so it reads on
 any phone, and offers the PDF itself, `Numa_Koudsie_CV.pdf`, to open or download. The top bar of the home page index, the simulations catalog and the Portfolios page links to it (German "Lebenslauf", Arabic "السيرة الذاتية"); simulation pages keep their figure bar only. To update the CV:
-replace the PDF, re-render the two images (`pdftoppm -r 170 -png Numa_Koudsie_CV.pdf p`, then save each as WebP), build and deploy.
+edit `tools/cv/cv_content.py`, run `python3 tools/cv/cv.py site_de` and `site_en` and `python3 tools/cv/render.py <variant> <out.pdf>` for each
+(render.py prints FITS or OVERFLOW: each language must stay on one A4 page), join the two PDFs German first into `Numa_Koudsie_CV.pdf`,
+re-render the two images (`pdftoppm -r 170 -png Numa_Koudsie_CV.pdf p`, then save each as WebP), build and deploy.
 English only; it is not in the translation build.
+
+16 December 2026: the CV got an HTML source and a new design (`tools/cv/`). One A4 page per language: a header with name, line of
+focus and contact, a short profile, then Experience, Research and data projects, Education, and a closing row with skills, languages
+and side jobs. Dates sit in their own left column in IBM Plex Mono, roles in IBM Plex Sans 600, the name in Instrument Serif; the
+accent is the house wine on a thin left band. The weights 500 and 600 of IBM Plex Sans, which `public/fonts/` lacks, live in
+`tools/cv/fonts/` (the builder never loads anything from the network). Content changes: the employment line is continuous from
+02.2023 (Dhillons database project 02.2023 to 04.2024, master's studies in Göttingen 04.2024 to 02.2025 with the Primate Center and
+the Reinsdorf school beside it, Dhillons management team since 02.2025, Skeleton 10.2025 to 08.2026); research and data work has its
+own section; side jobs during the studies are named by kind. For applications, a variant with its own content and accent colour is
+built the same way outside this public repository. The site variants leave out two details the owner has not confirmed yet (the
+till maker and the master's subject); `neutral=` in `cv.py` removes them.
 
 27 November 2026: English raised from C1 to C2. The CV has no HTML source in this repo, so the PDF itself was patched: a redaction removed the "1" after "English (C" and "Englisch (C" (text layer included), and a "2" in IBM Plex Sans 400, 8.2 pt, colour #3a322e was written in its place. The two WebP images were re-rendered as described above. The same change was made on the home page (`index.html`), its German and Arabic pages and the two `i18n/*/index.html.json` files.
 
