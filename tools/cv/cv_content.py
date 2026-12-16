@@ -56,7 +56,7 @@ DE_RESEARCH = [
 DE_EDU = [
     dict(d="10.2020 – 12.2022", r="B.Sc. Physik, Note 2,2", o="Universität Leipzig"),
     dict(d="09.2019 – 07.2020", r="Erasmus+", o="Rijksuniversiteit Groningen, Niederlande"),
-    dict(d="10.2017 – 10.2019", r="Engineering Physics (ohne Abschluss)", o="Universität Oldenburg"),
+    dict(d="10.2017 – 10.2019", r="Engineering Physics, 105 ECTS, Schnitt 1,7 (ohne Abschluss)", o="Universität Oldenburg"),
 ]
 
 DE_COMMON = dict(
@@ -113,7 +113,7 @@ EN_RESEARCH = [
 EN_EDU = [
     dict(d="10.2020 – 12.2022", r="B.Sc. Physics, grade 2.2", o="University of Leipzig"),
     dict(d="09.2019 – 07.2020", r="Erasmus+", o="University of Groningen, Netherlands"),
-    dict(d="10.2017 – 10.2019", r="Engineering Physics (not completed)", o="University of Oldenburg"),
+    dict(d="10.2017 – 10.2019", r="Engineering Physics, 105 ECTS, average 1.7 (no degree)", o="University of Oldenburg"),
 ]
 CONTENT["en_site"] = dict(
     lang="en", name="Numa Koudsie", contact=CONTACT, title="CV Numa Koudsie",
