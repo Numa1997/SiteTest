@@ -304,10 +304,31 @@ def translate(src, lang, T, svg=False):
     for a, b, r in sorted(edits, key=lambda e: e[0], reverse=True): out = out[:a] + r + out[b:]
     return out, missing, len(pieces) + len(attrs)
 
+# Words inside formulas (\text{...}) on the Fig. 13 pages: the translators saw formulas masked, so these phrases stayed English
+# until 17 December 2026. i18n/<lang>/math-text.json maps each English phrase (spaces at its ends kept) to its translation;
+# short names used as labels (T_lap, L_reach, x_pin ...) stay as they are, like max and min. Arabic phrases are isolated
+# right to left (U+2067 ... U+2069) inside the left-to-right formula.
+MATH_KEEP = {'lap', 'laps', 'top', 'reach', 'cut', 'end', 'trail', 'pin', 'frame', 'num', 'nn', 'ref', 'cross', 'const', 'after',
+             'before', 'back', 'new', 'tip', 'screen', 'kg', 'kg m', 'rad/s'}
+def math_text(out, lang, missing):
+    p = os.path.join(ROOT, 'i18n', lang, 'math-text.json')
+    M = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+    def rep(m):
+        inner = m.group(1); k = inner.strip()
+        if not re.search(r'[A-Za-z]{2,}', k) or k in MATH_KEEP or "'" in k: return m.group(0)
+        if k not in M: missing.append({'key': 'math-text', 'src': k}); return m.group(0)
+        v = M[k]
+        if v == k: return m.group(0)
+        if lang == 'ar' and v: v = '\u2067' + v + '\u2069'
+        lead = inner[:len(inner) - len(inner.lstrip())]; trail = inner[len(inner.rstrip()):]
+        return '\\text{' + lead + v + trail + '}'
+    return re.sub(r'\\text\{([^{}]*)\}', rep, out)
+
 def build(lang, src_file, served, report):
     src = open(os.path.join(ROOT, src_file), encoding='utf-8').read()
     tpath, T = table(lang, served)
     out, missing, npieces = translate(src, lang, T, served.split('simulations/', 1)[-1] in FIG13)
+    if served.split('simulations/', 1)[-1] in FIG13: out = math_text(out, lang, missing)
     out = rebase(out, served, lang)
     # a study that has its own page in this language (impact, hydraulics) opens in it (the explicit English link, hreflang="en", stays English)
     out = re.sub(r'href="([^"]*portfolios/(?:impact|hydraulics)/)index\.html((?:#[^"]*)?)"(?! hreflang="en")', lambda m: 'href="' + m.group(1) + lang + '.html' + m.group(2) + '"', out)

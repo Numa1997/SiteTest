@@ -235,6 +235,8 @@
     var PUNCT = /^[.,;:!?)\]\u060C\u061B\u061F\u00BB\u201D\u2019]+\u200F?/;
     var late = [], lateWait = false;   /* formulas whose gluing waits for the fonts */
     function glue(root, fresh, list) {
+        /* reads first (directions, widths), then writes, so that a batch costs one layout */
+        var todo = [], rtlOk = !document.fonts || document.fonts.status === 'loaded';
         Array.prototype.forEach.call(list || (root || document).querySelectorAll(fresh ? '.katex:not([data-bf])' : '.katex'), function (k) {
             if (k.__bfGlued || k.closest('.katex-display, .eq-rows, .bf-glue') || (k.parentElement && k.parentElement.closest('.katex'))) return;
             k.__bfGlued = true;
@@ -243,23 +245,31 @@
             var t = u.nextSibling, m = t && t.nodeType === 3 && PUNCT.exec(t.data);
             var bases = k.querySelectorAll('.katex-html > .base'), last = bases[bases.length - 1];
             if (!m || !last) return;
+            var it = { k: k, u: u, t: t, m: m, last: last };
             if (getComputedStyle(u.parentNode).direction === 'rtl') {
+                if (!rtlOk) { k.__bfGlued = false; late.push(k); return; }   /* widths once the fonts are in */
                 var w = 0, piece = 0, blk = u.parentElement;
                 Array.prototype.forEach.call(bases, function (b) { var bw = b.getBoundingClientRect().width; w += bw; piece = Math.max(piece, bw); });
                 while (blk && getComputedStyle(blk).display.indexOf('inline') === 0) blk = blk.parentElement;
                 if (!blk || !w || !blk.clientWidth) { k.__bfGlued = false; return; }   /* not laid out yet (a closed fold): next time */
-                var room = blk.clientWidth - parseFloat(getComputedStyle(blk).paddingLeft) - parseFloat(getComputedStyle(blk).paddingRight) - 16;
-                if (document.fonts && document.fonts.status !== 'loaded') { k.__bfGlued = false; late.push(k); return; }   /* widths once the fonts are in */
+                var bs = getComputedStyle(blk), room = blk.clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight) - 16;
                 /* too long for its line: it keeps its own line breaks, unless 90 % of it fits (fit, 'wide', sets it that much
                    smaller) or one unbreakable piece of it is wider than the line anyway, so that fit sets it smaller in any
                    case; then it is glued if 70 % of it fits
                    (a table cell grows and its table scrolls) */
                 if (w > room && w * 0.9 > room && !(piece > room && w * MIN <= room) && blk.tagName !== 'TD' && blk.tagName !== 'TH') return;
+                it.rtl = true;
+            }
+            todo.push(it);
+        });
+        todo.forEach(function (it) {
+            var u = it.u, t = it.t, m = it.m;
+            if (it.rtl) {
                 var g = document.createElement('span'); g.className = 'bf-glue bf-rtl';
                 u.parentNode.insertBefore(g, u); g.appendChild(u); g.appendChild(document.createTextNode(m[0]));
                 t.data = t.data.slice(m[0].length); return;
             }
-            var d = document.createElement('span'); d.className = 'bf-punct'; d.textContent = m[0]; last.appendChild(d);
+            var d = document.createElement('span'); d.className = 'bf-punct'; d.textContent = m[0]; it.last.appendChild(d);
             var h = document.createElement('span'); h.className = 'bf-sr'; h.textContent = m[0];
             t.data = t.data.slice(m[0].length); u.parentNode.insertBefore(h, t);
         });
