@@ -171,12 +171,14 @@
         } else {
             box = k.parentElement;
             while (box && getComputedStyle(box).display.indexOf('inline') === 0) box = box.parentElement;
+            var gl = k.closest('.bf-glue');   /* a glued formula is measured with its mark, against the line */
             if (box) {
                 var bR = box.getBoundingClientRect(), cs = getComputedStyle(box), kR = html.getBoundingClientRect();
                 var right = bR.right - parseFloat(cs.borderRightWidth) + 1, left = bR.left + parseFloat(cs.borderLeftWidth) - 1;
                 var sc = box.scrollWidth > box.clientWidth + 1 && /auto|scroll/.test(cs.overflowX);
+                if (gl) kR = gl.getBoundingClientRect();
                 if (!sc && (kR.right > right || kR.left < left) && cs.overflowX !== 'visible') out.push({ kind: 'wide', tex: describe(k), by: Math.round(Math.max(kR.right - right, left - kR.left)), el: k });
-                else if (!sc && kR.right > right + 2) out.push({ kind: 'wide', tex: describe(k), by: Math.round(kR.right - right), el: k });
+                else if (!sc && (kR.right > right + 2 || kR.left < left - 2)) out.push({ kind: 'wide', tex: describe(k), by: Math.round(Math.max(kR.right - right, left - kR.left)), el: k });   /* right to left, a formula runs out on the left */
             }
         }
     }
@@ -223,29 +225,85 @@
         });
         return out;
     }
-    /* mend: set again with sized brackets, scale down, and only then scroll */
     /* a full stop or comma never starts a line. A browser may break after any inline formula (each of KaTeX's pieces is an
-       inline block), so the mark right after a formula is drawn inside the formula's last piece (span.bf-punct, hidden from
-       screen readers like the rest of KaTeX's drawing) and the text mark is kept for them, out of sight (span.bf-sr) */
-    var PUNCT = /^[.,;:!?)\]\u060C\u061B\u061F\u00BB\u201D\u2019]+/;
-    function glue(root, fresh) {
-        Array.prototype.forEach.call((root || document).querySelectorAll(fresh ? '.katex:not([data-bf])' : '.katex'), function (k) {
-            if (k.__bfGlued || k.closest('.katex-display, .eq-rows') || (k.parentElement && k.parentElement.closest('.katex'))) return;
+       inline block). Left to right, the mark right after a formula is drawn inside the formula's last piece (span.bf-punct,
+       hidden from screen readers like the rest of KaTeX's drawing) and the text mark is kept for them, out of sight (span.bf-sr).
+       Right to left (Arabic) the mark stands on the formula's left, outside its left-to-right drawing: formula and mark (with the
+       right-to-left mark that follows an Arabic comma) go together into one unbreakable inline box (span.bf-glue.bf-rtl, no wrap), but only when
+       the formula fits on one line at 90 % of its size or more, or is set smaller anyway because one unbreakable piece of it is wider than the line
+       (in a table cell the cell grows instead); a longer formula keeps its own line breaks */
+    var PUNCT = /^[.,;:!?)\]\u060C\u061B\u061F\u00BB\u201D\u2019]+\u200F?/;
+    var late = [], lateWait = false;   /* formulas whose gluing waits for the fonts */
+    function glue(root, fresh, list) {
+        /* reads first (directions, widths), then writes, so that a batch costs one layout */
+        var todo = [], rtlOk = !document.fonts || document.fonts.status === 'loaded';
+        Array.prototype.forEach.call(list || (root || document).querySelectorAll(fresh ? '.katex:not([data-bf])' : '.katex'), function (k) {
+            if (k.__bfGlued || k.closest('.katex-display, .eq-rows, .bf-glue') || (k.parentElement && k.parentElement.closest('.katex'))) return;
             k.__bfGlued = true;
             var u = k.parentElement;   /* auto-render puts each formula in a bare <span> of its own */
             if (!(u && u.tagName === 'SPAN' && !u.className && u.childNodes.length === 1)) u = k;
             var t = u.nextSibling, m = t && t.nodeType === 3 && PUNCT.exec(t.data);
             var bases = k.querySelectorAll('.katex-html > .base'), last = bases[bases.length - 1];
-            if (!m || !last || getComputedStyle(u.parentNode).direction === 'rtl') return;   /* right to left: the mark stands on the other side */
-            var d = document.createElement('span'); d.className = 'bf-punct'; d.textContent = m[0]; last.appendChild(d);
+            if (!m || !last) return;
+            var it = { k: k, u: u, t: t, m: m, last: last };
+            if (getComputedStyle(u.parentNode).direction === 'rtl') {
+                if (!rtlOk) { k.__bfGlued = false; late.push(k); return; }   /* widths once the fonts are in */
+                var w = 0, piece = 0, blk = u.parentElement;
+                Array.prototype.forEach.call(bases, function (b) { var bw = b.getBoundingClientRect().width; w += bw; piece = Math.max(piece, bw); });
+                while (blk && getComputedStyle(blk).display.indexOf('inline') === 0) blk = blk.parentElement;
+                if (!blk || !w || !blk.clientWidth) { k.__bfGlued = false; return; }   /* not laid out yet (a closed fold): next time */
+                var bs = getComputedStyle(blk), room = blk.clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight) - 16;
+                /* too long for its line: it keeps its own line breaks, unless 90 % of it fits (fit, 'wide', sets it that much
+                   smaller) or one unbreakable piece of it is wider than the line anyway, so that fit sets it smaller in any
+                   case; then it is glued if 70 % of it fits
+                   (a table cell grows and its table scrolls) */
+                if (w > room && w * 0.9 > room && !(piece > room && w * MIN <= room) && blk.tagName !== 'TD' && blk.tagName !== 'TH') return;
+                it.rtl = true;
+            }
+            todo.push(it);
+        });
+        todo.forEach(function (it) {
+            var u = it.u, t = it.t, m = it.m;
+            if (it.rtl) {
+                var g = document.createElement('span'); g.className = 'bf-glue bf-rtl';
+                u.parentNode.insertBefore(g, u); g.appendChild(u); g.appendChild(document.createTextNode(m[0]));
+                t.data = t.data.slice(m[0].length); return;
+            }
+            var d = document.createElement('span'); d.className = 'bf-punct'; d.textContent = m[0]; it.last.appendChild(d);
             var h = document.createElement('span'); h.className = 'bf-sr'; h.textContent = m[0];
             t.data = t.data.slice(m[0].length); u.parentNode.insertBefore(h, t);
         });
     }
+    /* the check for it: an inline formula on screen whose following full stop, comma or bracket begins a later line */
+    function puncts(root) {
+        var out = [];
+        Array.prototype.forEach.call((root || document).querySelectorAll('.katex'), function (k) {
+            if (k.closest('.katex-display, .eq-rows') || (k.parentElement && k.parentElement.closest('.katex')) || !shown(k)) return;
+            var u = k.parentElement;
+            if (!(u && u.tagName === 'SPAN' && !u.className && u.childNodes.length === 1)) u = k;
+            var t = u.nextSibling;
+            if (!t || t.nodeType !== 3 || !PUNCT.test(t.data)) return;
+            var r = document.createRange(); r.setStart(t, 0); r.setEnd(t, 1);
+            var pR = r.getClientRects()[0], kRs = k.querySelector('.katex-html').getClientRects(), kR = kRs[kRs.length - 1];
+            if (pR && kR && pR.top >= kR.bottom - 2) out.push({ kind: 'punct', tex: describe(k), el: k });
+        });
+        return out;
+    }
+    /* mend: set again with sized brackets, scale down, and only then scroll */
     var MIN = 0.7, again = false;
     function fit(root, fresh) {
         glue(root, fresh);
-        var bad = check(root, fresh), redo = [];
+        if (late.length && !lateWait && document.fonts) {   /* once the fonts are in: glue those, measure them, scale the wide ones */
+            lateWait = true;
+            document.fonts.ready.then(function () { setTimeout(function () {
+                lateWait = false;
+                var ks = late.splice(0).filter(function (k) { return k.isConnected && !k.__bfGlued; }), out = [];
+                glue(root, false, ks);
+                ks.forEach(function (k) { if (k.closest('.bf-glue')) checkOne(k, out); });
+                scale(out.filter(function (b) { return b.kind === 'wide'; }));
+            }, 50); });
+        }
+        var bad = check(root, fresh), redo = [], reglued = [];
         if (bad.unready && !again && document.fonts) {   /* once the fonts are in, measure the rest */
             again = true; document.fonts.ready.then(function () { setTimeout(function () { again = false; fit(root, fresh); }, 50); });
         }
@@ -261,21 +319,14 @@
                 try { window.katex.render(forced, span, { displayMode: disp, throwOnError: false }); } catch (e) { return; }
                 var nk = span.querySelector('.katex'); if (!nk) return;
                 nk.__bfRedone = true; nk.setAttribute('data-bf', 'redone');
-                k.replaceWith(nk);
+                k.replaceWith(nk); if (nk.closest('.bf-glue')) reglued.push(nk);
             }
         });
         /* widths: after the redraws, read every width first, then scale */
-        var wide = (fresh ? bad.filter(function (b) { return b.kind === 'wide' && b.el.isConnected; }) : check(root).filter(function (b) { return b.kind === 'wide'; })), plan = wide.map(function (b) {
-            var k = b.el, disp = k.closest('.katex-display'), box = disp || k.parentElement;
-            var room = disp ? disp.clientWidth : box.getBoundingClientRect().width, need = room + b.by;
-            return { k: k, s: Math.max(MIN, Math.floor(100 * room / need) / 100), disp: disp };
-        });
-        plan.forEach(function (p) {
-            var target = p.disp || p.k;
-            var cur = parseFloat(target.style.fontSize) || 1;
-            target.style.fontSize = (cur * p.s).toFixed(3) + 'em';
-            if (p.s <= MIN) target.classList.add('bf-scroll');
-        });
+        var again2 = [];   /* a glued formula set again may now be wider than its line */
+        reglued.forEach(function (k) { checkOne(k, again2); });
+        var n = scale((fresh ? bad.filter(function (b) { return b.kind === 'wide' && b.el.isConnected; }) : check(root).filter(function (b) { return b.kind === 'wide'; }))
+            .concat(again2.filter(function (b) { return b.kind === 'wide'; })));
         /* an equation over its number: smaller in steps of 5 % until the number stands clear (at most down to MIN) */
         var tags = bad.filter(function (b) { return b.kind === 'tag' && b.el.isConnected; });
         tags.forEach(function (b) {
@@ -283,7 +334,28 @@
             var cur = parseFloat(disp.style.fontSize) || 1;
             while (tagHit(disp, html) && cur > MIN + 0.001) { cur = Math.max(MIN, cur - 0.05); disp.style.fontSize = cur.toFixed(3) + 'em'; }
         });
-        return { redone: redo.length, scaled: plan.length + tags.length };
+        return { redone: redo.length, scaled: n + tags.length };
     }
-    window.BracketFit = { tex: tex, check: check, labels: labels, fit: fit };
+    function scale(wide) {
+        var plan = wide.map(function (b) {
+            var k = b.el, disp = k.closest('.katex-display'), box = disp || k.parentElement;
+            var kw = k.getBoundingClientRect().width;
+            var room = disp ? disp.clientWidth : kw - b.by - 1, need = disp ? room + b.by : kw;   /* the formula loses what overflows */
+            var g = !disp && k.closest('.bf-glue');
+            if (g && room / need < MIN) {   /* far too long to keep its mark on one line: let it go and keep its own line breaks */
+                var u = g.firstChild, m = g.lastChild;
+                g.parentNode.insertBefore(u, g); g.parentNode.insertBefore(m, g); g.parentNode.removeChild(g);
+                return null;
+            }
+            return { k: k, s: Math.max(MIN, Math.floor(100 * room / need) / 100), disp: disp };
+        }).filter(Boolean);
+        plan.forEach(function (p) {
+            var target = p.disp || p.k;
+            var cur = parseFloat(target.style.fontSize) || 1;
+            target.style.fontSize = (cur * p.s).toFixed(3) + 'em';
+            if (p.s <= MIN) target.classList.add('bf-scroll');
+        });
+        return plan.length;
+    }
+    window.BracketFit = { tex: tex, check: check, labels: labels, puncts: puncts, fit: fit };
 })();

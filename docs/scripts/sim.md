@@ -316,7 +316,9 @@ typeset as `\displaystyle` inline maths, which the browser may break. The TeX of
   a bracket too wide by itself was broken inside, which left its two halves on two lines, and `\left( … \right)` pairs were
   rewritten as `\Bigl( … \Bigr)`, which let fractions stick out of them). A bracketed piece still too wide for the row is set
   smaller, down to 0.7 of the text size, and only then scrolls in its own space (`bf-scroll`). `eqScan` records each token's bracket
-  depth for this.
+  depth for this. In that breakable form a phrase of words (`\text{…}` with spaces, outside brackets and subscripts) may break
+  between its words (17 December 2026: "the angular momentum of the whole pendulum about the fixed pin" in (1.11) ran out of its row
+  on phones). An Arabic phrase is kept whole, because its words would come out in left-to-right order.
 - Pages with `data-bracket-fit` on `<body>` (Fig. 13) load `scripts/bracket-fit.js` before KaTeX, which sizes the brackets of every
   formula to what they hold and keeps inline formulas from breaking inside a bracket: see [bracket-fit.md](bracket-fit.md).
 - A row that runs on is indented 2rem (the same in every language); the number stays at the right, centred on the rows; a piece no row can hold (a fraction or

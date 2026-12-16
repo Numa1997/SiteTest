@@ -92,7 +92,7 @@ the only fonts outside the house set, and only Arabic pages use them.
 
 | File | What it is |
 |---|---|
-| `arabic.css` | 3 `@font-face` rules: Amiri 400 and 700 (titles), Noto Naskh Arabic as one variable face, weights 400 to 700 (text). Linked by [portfolios/impact/ar.html](../public/portfolios/impact/ar.html) and by [portfolios.html](../public/portfolios.html) for the two Arabic labels of project 04; its `unicode-range` means only pages that show Arabic letters download a file. |
+| `arabic.css` | 4 `@font-face` rules: Amiri 400 and 700 (titles), Noto Naskh Arabic as one variable face, weights 400 to 700 (text), and the same Noto Naskh file as "Noto Naskh Arabic in maths" at `size-adjust: 82%`, used with one rule `.katex .text` for Arabic words inside formulas (17 December 2026), so their tall letters stay inside the brackets. Linked by [portfolios/impact/ar.html](../public/portfolios/impact/ar.html) and by [portfolios.html](../public/portfolios.html) for the two Arabic labels of project 04; its `unicode-range` means only pages that show Arabic letters download a file. |
 | `amiri/amiri-400-arabic.woff2`, `amiri/amiri-700-arabic.woff2` | Amiri by Khaled Hosny, a classical Naskh, 105 and 106 kB. |
 | `noto-naskh-arabic/noto-naskh-arabic-wght-arabic.woff2` | Noto Naskh Arabic by Google, variable weight, 86 kB. |
 | `OFL-Amiri.txt`, `OFL-Noto-Naskh-Arabic.txt` | Their SIL Open Font License 1.1. |

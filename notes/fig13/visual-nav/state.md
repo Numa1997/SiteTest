@@ -37,5 +37,11 @@ free only, never Firecrawl. Never amcheckpoint/amhandoff. Merge when built + bro
   Arabic energy button whole. Before/after pictures (18 pairs) in R2: data/fig13/visual-nav/2026-12-16/NN-<place>-<width>.jpg
   (upload run https://github.com/Numa1997/SiteTest/actions/runs/49880118450, read back by SHA-256).
 
+- 16-17 Dec night (coordinator relayed Numa's yes): Arabic punctuation glue (bracket-fit.js glue() rtl, puncts(), scanner kind
+  punct): 22/14 -> 0. Walk of the whole page at 390/1440 en/de/ar (scrollshots + overflow scan): fixed English phrases inside
+  de/ar formulas (i18n/<lang>/math-text.json, build.py math_text, fonts/arabic.css "Noto Naskh Arabic in maths" 82 %) and long
+  phrases running out of phone equation rows (sim.js eqKeepBrackets breaks \text between words). Sum in §7 split at "=" (07-lean.md,
+  de/ar re-keyed). Docs: bracket-fit.md, sim.md, i18n.md, assets.md, Fig. 13 docs section "(17 December 2026)".
+
 ## Left
-- Nothing for this thread. Possible later: Arabic punctuation glue (skipped on right-to-left pages).
+- Nothing for this thread.

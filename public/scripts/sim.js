@@ -722,7 +722,15 @@
             if (k.d === 0 && (k.t === ')' || k.t === ']') && open) { out += k.t; if (!--open) out += '}'; continue; }
             out += k.t;
         }
-        return out + (open ? new Array(open + 1).join('}') : '');
+        out += open ? new Array(open + 1).join('}') : '';
+        /* words in a formula (\text{...}) are one unbreakable piece to KaTeX; in this breakable form a phrase may break between its
+           words (17 December 2026: long phrases in equations 1.11 and 2.4 ran out of their rows on phones). Not in a subscript, and not
+           an Arabic phrase, whose words would come out in left-to-right order */
+        return out.replace(/\\text\{([^{}]*)\}/g, function (m, t, i) {
+            if (/[_^]\{?$/.test(out.slice(Math.max(0, i - 2), i)) || /[\u0600-\u06FF]/.test(t) || !/\S\s+\S/.test(t)) return m;
+            var lead = /^\s*/.exec(t)[0], words = t.trim().split(/\s+/), trail = /\s*$/.exec(t)[0];
+            return words.map(function (w, j) { return '\\text{' + (j ? '' : lead) + w + (j < words.length - 1 ? ' ' : trail) + '}'; }).join('\\allowbreak ');
+        });
     }
     function eqRowsTex(tex) {
         var body = eqUntag(tex), rows = [body];

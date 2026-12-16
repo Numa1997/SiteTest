@@ -203,7 +203,7 @@ $3.03 - 6.045 = -3.015$, so $\dot\theta_1 = -3.015 \times \tfrac{12}{7} = -5.169
 on the side of the line (7.2) that starts the upper rod backwards.
 
 *Energy, two ways.* By (1.18), $K = \tfrac67(9.181) - \tfrac{18}{7}(12.211) + \tfrac{24}{7}(16.241) = 7.869 - 31.399 + 55.683 =
-32.15\ \mathrm J$. By (7.8), $\tfrac67(3.03 - 6.045)^2 + \tfrac32(4.03)^2 = \tfrac67(9.090) + 24.36 = 7.79 + 24.36 = 32.15\ \mathrm J$.
+32.15\ \mathrm J$. By (7.8), $\tfrac67(3.03 - 6.045)^2 + \tfrac32(4.03)^2 = \tfrac67(9.090) + 24.36$ $= 7.79 + 24.36 = 32.15\ \mathrm J$.
 In the second form the two parts have pictures: 7.79 J is the upper rod's own turning, 24.36 J the lower rod's spin about
 the elbow.
 

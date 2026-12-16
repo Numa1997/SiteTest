@@ -675,6 +675,26 @@ id and anchor of the page is kept.
 
   No regression: the 14 kB are `bracket-fit.js` and the new styles; the differences in load time are within run-to-run spread.
 
+## Arabic punctuation, words inside formulas, long phrases on phones (17 December 2026)
+
+A last walk of the whole page at 390 and 1440 px in English, German and Arabic (every screen photographed, about 800 shots, and an
+overflow scan of every element) found three things, now fixed:
+
+- **Arabic punctuation.** A full stop or comma after an inline formula could start a line on the Arabic page (22 places at 390 px,
+  14 at 1440 px). `bracket-fit.js` `glue()` now glues formula and mark on right-to-left pages too, and `puncts()` checks it; see
+  [bracket-fit.md](../scripts/bracket-fit.md). The sum after "By (7.8)" in §7 was split in two at its "=" in
+  `notes/fig13/readability/chapters/07-lean.md` (and its German and Arabic entries re-keyed), being too long for a phone line.
+- **English inside German and Arabic formulas.** 66 phrases (`\text{the sheet}`, "that is", "maps every motion to a motion." …)
+  are now translated by `tools/i18n/build.py` `math_text()` from `i18n/<lang>/math-text.json`; see [i18n.md](../i18n.md).
+- **Long phrases on phones.** In equation rows a phrase like "the angular momentum of the whole pendulum about the fixed pin" (1.11)
+  ran out of its row; it now breaks between its words (`sim.js` `eqKeepBrackets`, [sim.md](../scripts/sim.md)), in all languages.
+
+Checks: bracket scan (now with `punct`) 0 failures in all three languages at 390 and 1440 px (one German 1440 run showed one `tall`
+by 0.16 em that did not come back on the rerun, nor on main); `story_check.cjs` ALL PASS at 390 and 1280; no element outside the
+screen except the skip link and the tables that scroll by design. Speed (`speed_check.cjs`, phone, median of 3), main → branch:
+Arabic load 8.98 → 9.01 s, longest block while scrolling 1 100 → 941 ms, long tasks summed while scrolling 10.8 → 11.8 s (the same
+main measured 11.9 s in an earlier run); English load 7.33 → 7.31 s, scrolling 12.1 → 11.2 s. No regression beyond run-to-run spread.
+
 ## Speed (15 December 2026)
 
 Measured in headless Chromium against a local gzip server, once as a desktop (1280 px) and once as a phone (390 px, CPU 4× slower, 1.6 Mbit/s, 150 ms latency); /r2/ files are not served locally, so videos are not in these numbers (all are `preload="none"`; no iframe loads before a tap). The page: 14 000 elements, 235 canvases (228 of them the catalogue's), 6 785 formulas.

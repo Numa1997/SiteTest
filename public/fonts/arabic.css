@@ -26,3 +26,15 @@
   src: url(noto-naskh-arabic/noto-naskh-arabic-wght-arabic.woff2) format('woff2');
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
+/* Arabic words inside a formula (\text{...} on the Fig. 13 pages, 17 December 2026): Noto Naskh Arabic at 82 % so that its tall
+   letters and dots stay inside the brackets KaTeX sizes for Latin text; Latin letters in \text keep KaTeX's own font */
+@font-face {
+  font-family: 'Noto Naskh Arabic in maths';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(noto-naskh-arabic/noto-naskh-arabic-wght-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+  size-adjust: 82%;
+}
+.katex .text { font-family: KaTeX_Main, 'Noto Naskh Arabic in maths', serif; }

@@ -59,8 +59,18 @@ border or background, up to 120 px tall, whose text leaves its box, is reported 
 4. Before all this, `glue()` keeps a full stop, comma, colon or closing bracket that follows an inline formula on the formula's
    line. A browser may break a line after any inline formula (KaTeX draws each piece as an inline block, and no word joiner or
    `nowrap` stops that in Chromium, tested), so the mark is drawn inside the formula's last piece (`span.bf-punct`, in the text
-   font) and the text mark stays in the page for screen readers, out of sight (`span.bf-sr`). Not on right-to-left pages, where the
-   mark stands on the other side of the formula.
+   font) and the text mark stays in the page for screen readers, out of sight (`span.bf-sr`).
+   On a right-to-left page (Arabic, since 17 December 2026) the mark stands on the formula's left, outside KaTeX's left-to-right
+   drawing, so formula and mark (with the right-to-left mark U+200F that follows an Arabic comma) go together into one unbreakable
+   inline box, `span.bf-glue.bf-rtl` (`display: inline-block; white-space: nowrap`, in `paper.css`). Only a formula that fits on
+   its line is glued: one that fits at 90 % of its size or more is glued and then set smaller by step 2 (`wide` now measures a
+   glued formula with its mark, against the line, on both sides); one with a single unbreakable piece wider than the line anyway is
+   glued if 70 % of it fits; any longer one keeps its own line breaks. In a table cell the cell grows instead (its table scrolls).
+   A formula not laid out yet (closed fold) or measured before the fonts arrive is glued later (`late`, after `document.fonts.ready`);
+   a glued formula set again by step 1 is measured again, and if it is now far too long its glue is taken apart.
+
+`puncts(root)` is the check for this: an inline formula on screen whose following mark begins a later line than the formula's last
+line is reported as `punct`. The scanner adds it to `check()` and `labels()`.
 
 `sim.js` runs `fit(document, true)` in idle time after each `typeset` event (formulas are set lazily as they come near) and again
 after a change of width, when the marks are cleared.
@@ -79,6 +89,10 @@ Measured on 16 December 2026, Fig. 13 page, 6 110 formulas:
 | after, English | 0 | 0 |
 | after, German | 0 | 0 |
 | after, Arabic | 0 | 0 |
+
+Punctuation (`punct`, 17 December 2026, 6 111 formulas): main before, Arabic, 22 at 390 px and 14 at 1440 px; after, 0 in English,
+German and Arabic at both widths. One sum in §7 (equation (7.8) worked for the strike) was split in two at its "=" in
+`notes/fig13/readability/chapters/07-lean.md`, because at 564 px it was too long for a phone line even at 70 %.
 
 The count of formulas fell from 6 785 to 6 110 because the equation rows ([sim.md](sim.md), "Long equations") no longer keep a
 third form that broke inside brackets; no formula of the notes was lost (0 KaTeX errors, no raw TeX left on the page).
