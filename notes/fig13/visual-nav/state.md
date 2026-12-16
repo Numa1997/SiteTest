@@ -19,3 +19,17 @@ free only, never Firecrawl. Never amcheckpoint/amhandoff. Merge when built + bro
 
 ## Log
 - 16 Dec 15:55 Berlin: started; read notes/fig13/menu/state.md (PR 316/317 added sticky menu with six sections and lazy formulas).
+- 16 Dec (before 19:00 Berlin): audit done (before shots en/de/ar at 390 and 1440 in the scratchpad, bracket scan main en 390: 158 failures).
+  Built public/scripts/bracket-fit.js + tools/fig13/bracket_scan.cjs; sim.js rows never break inside a bracket. Seven-section menu,
+  contents panel #f13toc (contents() in story_build.py), Data log #data-log (datalog()), calm frames CSS (page head style).
+- 16 Dec evening: de/ar for the 44 new pieces (notes/fig13/visual-nav/tr_nav.py); i18n --check 0 untranslated.
+  Found + fixed live flaws: 19 "% anchor" marks shown as text (story_build ANCHOR_MARK; 18 de/ar entries re-keyed); #anat button cut
+  apart on de/ar (tools/i18n/build.py: two translated attributes in one tag = one edit); film list in a 33 px column
+  (.f13start .films-index li); phone toolbar labels "Neusta…" (wrap on phones). Helper: waits for KaTeX fonts before measuring,
+  shrinks equations that cover their number. Scanner: Expand all via button.fold-tool (any language), fonts retry, centred crops.
+  Bracket scan: 0 failures en/de/ar at 390 and 1440 (6110 formulas). story_check ALL PASS 390 + 1280. Commit 0a0cf76 pushed.
+- Docs: docs/scripts/bracket-fit.md (new), docs/scripts/sim.md "Long equations", docs/simulations/fig13-momentum-spirographs.md
+  section "Seven sections … (16 December 2026)". Speed script: tools/fig13/speed_check.cjs.
+
+## Left
+- Speed numbers into the docs; after screenshots; before/after sheets to R2 with links; inventory; PR; merge; live check; memory note.

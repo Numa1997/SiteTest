@@ -619,6 +619,62 @@ Every section opens with a kicker, a title and one plain line of purpose (`.f13s
 - German and Arabic: the 117 new pieces are in `i18n/de` and `i18n/ar` (source `notes/fig13/menu/tr_menu.py`, stored with `tools/i18n/fill.py`); chapter titles in the Derivations list reuse the translated chapter headings.
 - Checked with `tools/fig13/story_check.cjs` at 390 px and 1280 px (ALL PASS, no overflow) and screenshots at both widths, also of the Arabic and German pages at 390 px. State: `notes/fig13/menu/state.md`.
 
+## Seven sections, a contents panel, a Data log, calm frames, brackets that fit (16 December 2026)
+
+Thread "Fix visual flaws and navigation on Fig. 13". State: `notes/fig13/visual-nav/state.md`. Nothing was removed or cut; every
+id and anchor of the page is kept.
+
+- **Seven sections.** The menu (`nav.f13menu`) now names seven numbered sections: 1 Watch `#start`, 2 Explore `#explore`, 3 Understand
+  `#story`, 4 Derivations `#derivations`, 5 Computing `#computing`, 6 Data log `#data-log`, 7 Downloads `#downloads`. On a desktop
+  (1100 px and wider) the seven links sit in the bar; on a phone the bar shows a Contents button, the section you are in with the
+  name of the part or chapter under it ("3 · Understand / The eye, straightened"), and a thin progress line. All of it is set by the
+  script at the foot of the page from the scroll position (one `requestAnimationFrame` per scroll).
+- **Contents panel** (`#f13toc`, between `<!-- f13toc -->` and `<!-- /f13toc -->`, written by `contents()` in
+  `tools/fig13/story_build.py`, checked by `--check`): a drawer from the reading side (left in English and German, right in Arabic),
+  420 px on a desktop, the full width on a phone, with the seven sections and under each its parts: the two films and the film list;
+  the live sheet and the stations; the six parts and 22 chapters of the story; appendices A-C; appendix D and the data sets. The
+  place you are in is marked (`aria-current`). It closes with its Close button, the backdrop, Esc or a link, and gives the focus back.
+  The story's own list of chapters (`.paper__toc`, desktop) now stays in view below the menu and scrolls by itself.
+- **Data log** (`#data-log`, written by `datalog()`, `story_build.py:598`): where each number was computed (cards to appendix D,
+  appendix A and the Kaggle PDF) and every one of the 99 data sets in R2 (9.2 GB), read from the index files
+  `notes/fig13/runs/r2/*.json` and grouped by `DATA_GROUPS` (`story_build.py:568`): Kaggle runs and sweeps, derived arrays and
+  studies, films and film data, pictures and maps, documents. Each row: the set's name, date, number of files, size (SI units,
+  `size_si()`), its stored English description (`lang="en"`, not translated) and a link to its index file on GitHub. Computing now
+  points to the Data log for the Kaggle runs.
+- **Frames.** One calm style instead of many: no drop shadows on folds, fold heads, stages, panels or play buttons; "The working"
+  parts in the story are hairline rows, not cards; display equations lose the wine bar on their left; "Try this" and "Watch" boxes are
+  a hairline box; one corner radius (8 px). Section heads get a hairline above, a larger title and 56 px of space, so the seven
+  sections read as a hierarchy while scrolling. The scientific pictures and films keep their colours (scale v2).
+- **Brackets.** `public/scripts/bracket-fit.js` (`<body data-bracket-fit>`) sizes every bracket to what it holds, keeps inline
+  formulas from breaking inside a bracket, and mends what still does not fit; the equation rows of `sim.js` no longer break inside a
+  bracket. Scanner: `tools/fig13/bracket_scan.cjs`. Before: 158 failures at 390 px; after: 0 in English, German and Arabic at 390 and
+  1440 px. Details: `docs/scripts/bracket-fit.md`.
+- **Flaws found while checking, fixed** (all were on the live page): 19 equation marks (`% anchor 9:epsilon` …) showed as text after
+  their equation, because a mark written on the line after `\]` fell outside the maths: `story_build.py` now drops the marks once the
+  anchors are read (`ANCHOR_MARK`). The energy button (`#anat`) was cut apart on the German and Arabic pages (`<svg viewBox` lost),
+  because a tag with two translated attributes (aria-label and title) got two edits over the same span: `tools/i18n/build.py`
+  `translate()` now rewrites such a tag once. The list of fifteen films sat in a 33 px column (a `.f13start li` grid rule meant for
+  the Watch section's own list): `.f13start .films-index li` resets it. Phone toolbar labels were cut to "Neusta…": on phones they
+  now wrap to a second line. A full stop or comma after an inline formula could start the next line ("0.065" / ". A strike"):
+  `bracket-fit.js` `glue()` now keeps it with the formula.
+- German and Arabic: the 44 new pieces are in `i18n/de` and `i18n/ar` (source `notes/fig13/visual-nav/tr_nav.py`, which stores them
+  with `tools/i18n/fill.py`); `tools/i18n/build.py --check` reports 0 untranslated.
+- Checked: `story_check.cjs` ALL PASS at 390 and 1280 px; bracket scan 0 at 390 and 1440 px in all three languages; screenshots of
+  the whole page before and after at 390 and 1440 px in all three languages (links in the state note).
+- Speed, main before → after (`tools/fig13/speed_check.cjs`, median of 3; desktop 1280 px; phone 390 px, CPU 4× slower, 1.6 Mbit/s,
+  150 ms; the scroll test is 30 screens from `#story`, so its totals differ from the table below):
+
+  | | desktop before → after | phone before → after |
+  |---|---|---|
+  | bytes received at load | 1 177 → 1 191 kB | 1 177 → 1 191 kB |
+  | load event | 0.41 → 0.46 s | 7.27 → 7.32 s |
+  | longest main-thread block at load | 59 → 62 ms | 300 → 246 ms |
+  | layout time at load | 0.07 → 0.09 s | 0.59 → 0.64 s |
+  | longest block while scrolling the story | 142 → 87 ms | 979 → 938 ms |
+  | long tasks summed while scrolling the story | 0.50 → 0.42 s | 13.7 → 13.0 s |
+
+  No regression: the 14 kB are `bracket-fit.js` and the new styles; the differences in load time are within run-to-run spread.
+
 ## Speed (15 December 2026)
 
 Measured in headless Chromium against a local gzip server, once as a desktop (1280 px) and once as a phone (390 px, CPU 4× slower, 1.6 Mbit/s, 150 ms latency); /r2/ files are not served locally, so videos are not in these numbers (all are `preload="none"`; no iframe loads before a tap). The page: 14 000 elements, 235 canvases (228 of them the catalogue's), 6 785 formulas.

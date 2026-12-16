@@ -224,8 +224,27 @@
         return out;
     }
     /* mend: set again with sized brackets, scale down, and only then scroll */
+    /* a full stop or comma never starts a line. A browser may break after any inline formula (each of KaTeX's pieces is an
+       inline block), so the mark right after a formula is drawn inside the formula's last piece (span.bf-punct, hidden from
+       screen readers like the rest of KaTeX's drawing) and the text mark is kept for them, out of sight (span.bf-sr) */
+    var PUNCT = /^[.,;:!?)\]\u060C\u061B\u061F\u00BB\u201D\u2019]+/;
+    function glue(root, fresh) {
+        Array.prototype.forEach.call((root || document).querySelectorAll(fresh ? '.katex:not([data-bf])' : '.katex'), function (k) {
+            if (k.__bfGlued || k.closest('.katex-display, .eq-rows') || (k.parentElement && k.parentElement.closest('.katex'))) return;
+            k.__bfGlued = true;
+            var u = k.parentElement;   /* auto-render puts each formula in a bare <span> of its own */
+            if (!(u && u.tagName === 'SPAN' && !u.className && u.childNodes.length === 1)) u = k;
+            var t = u.nextSibling, m = t && t.nodeType === 3 && PUNCT.exec(t.data);
+            var bases = k.querySelectorAll('.katex-html > .base'), last = bases[bases.length - 1];
+            if (!m || !last || getComputedStyle(u.parentNode).direction === 'rtl') return;   /* right to left: the mark stands on the other side */
+            var d = document.createElement('span'); d.className = 'bf-punct'; d.textContent = m[0]; last.appendChild(d);
+            var h = document.createElement('span'); h.className = 'bf-sr'; h.textContent = m[0];
+            t.data = t.data.slice(m[0].length); u.parentNode.insertBefore(h, t);
+        });
+    }
     var MIN = 0.7, again = false;
     function fit(root, fresh) {
+        glue(root, fresh);
         var bad = check(root, fresh), redo = [];
         if (bad.unready && !again && document.fonts) {   /* once the fonts are in, measure the rest */
             again = true; document.fonts.ready.then(function () { setTimeout(function () { again = false; fit(root, fresh); }, 50); });
