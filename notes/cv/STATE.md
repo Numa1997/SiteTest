@@ -5,7 +5,7 @@ tailored variant for applications (kept outside this public repository).
 
 Live after merge: public/cv/Numa_Koudsie_CV.pdf (German page, then English page), cv-de.webp, cv-en.webp, built by tools/cv/.
 
-Open: the owner is to confirm the till maker's name (Vectron) and the subject of the Göttingen master's studies (Physik).
+Open: the owner is to confirm the till maker's name (Vectron). 16 December: the Göttingen semester and the word Minijob were removed at his word; neither belongs on the CV.
 Once confirmed, remove the matching pairs from `neutral=` in tools/cv/cv.py, rebuild both pages and the two images.
 
 Rules followed: facts only from the owner; one A4 page per language (render.py fails otherwise); house fonts only;

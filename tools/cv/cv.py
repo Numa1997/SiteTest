@@ -90,9 +90,9 @@ def build(c, acc, soft, sizes):
 
 VARIANTS = {
     "site_de": dict(content="de_site", acc="#7a1f2b", soft="#f6ecec",
-                    neutral=[(" (Vectron)", ""), ("Masterstudium Physik (ohne Abschluss)", "Masterstudium (ohne Abschluss)")]),
+                    neutral=[(" (Vectron)", "")]),
     "site_en": dict(content="en_site", acc="#7a1f2b", soft="#f6ecec",
-                    neutral=[(" (Vectron)", ""), ("Master's studies in Physics (not completed)", "Master's studies (not completed)")]),
+                    neutral=[(" (Vectron)", "")]),
 }
 SIZES = dict(fs="8.55", pfs="8.8", rfs="8.9", h2gap="3.6", egap="2.1")
 
