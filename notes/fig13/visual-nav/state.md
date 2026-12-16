@@ -31,5 +31,11 @@ free only, never Firecrawl. Never amcheckpoint/amhandoff. Merge when built + bro
 - Docs: docs/scripts/bracket-fit.md (new), docs/scripts/sim.md "Long equations", docs/simulations/fig13-momentum-spirographs.md
   section "Seven sections … (16 December 2026)". Speed script: tools/fig13/speed_check.cjs.
 
+- 16 Dec night: glue() keeps punctuation with its inline formula; contents-panel number clear of its marker. Speed: no regression
+  (tools/fig13/speed_check.cjs; numbers in the Fig. 13 docs). PR 321 squash-merged (c95a9d5); Cloudflare Workers build success.
+  Live check (TinyFish fetch, en + ar): menu, #data-log, #f13toc, data-bracket-fit, bracket-fit.js served; 0 "% anchor" marks;
+  Arabic energy button whole. Before/after pictures (18 pairs) in R2: data/fig13/visual-nav/2026-12-16/NN-<place>-<width>.jpg
+  (upload run https://github.com/Numa1997/SiteTest/actions/runs/49880118450, read back by SHA-256).
+
 ## Left
-- Speed numbers into the docs; after screenshots; before/after sheets to R2 with links; inventory; PR; merge; live check; memory note.
+- Nothing for this thread. Possible later: Arabic punctuation glue (skipped on right-to-left pages).
