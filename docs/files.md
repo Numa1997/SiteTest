@@ -673,9 +673,9 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`public/cv/Numa_Koudsie_CV.pdf`](../public/cv/Numa_Koudsie_CV.pdf) | 146.4 kB | The CV as a two-page PDF (German, then English) made by tools/cv/, linked from the CV page. | [pages.md](pages.md) |
-| [`public/cv/cv-de.webp`](../public/cv/cv-de.webp) | 245.9 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
-| [`public/cv/cv-en.webp`](../public/cv/cv-en.webp) | 229.3 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
+| [`public/cv/Numa_Koudsie_CV.pdf`](../public/cv/Numa_Koudsie_CV.pdf) | 145.5 kB | The CV as a two-page PDF (German, then English) made by tools/cv/, linked from the CV page. | [pages.md](pages.md) |
+| [`public/cv/cv-de.webp`](../public/cv/cv-de.webp) | 196.3 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
+| [`public/cv/cv-en.webp`](../public/cv/cv-en.webp) | 179.8 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
 | [`public/cv/index.html`](../public/cv/index.html) | 3.5 kB | The CV page (phyeinusul.com/cv/): both pages of the CV as images, with Open and Download PDF. | [pages.md](pages.md) |
 
 ## Project copy: Droplet Collection
@@ -1186,8 +1186,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`tools/cv/cv.py`](../tools/cv/cv.py) | 6.6 kB | CV builder: writes the one-page A4 CV as HTML from cv_content.py, per variant (language, accent colour); house fonts, no network. | [pages.md](pages.md) |
-| [`tools/cv/cv_content.py`](../tools/cv/cv_content.py) | 8.0 kB | CV content in German and English: positions, research, education, skills, languages. | [pages.md](pages.md) |
+| [`tools/cv/cv.py`](../tools/cv/cv.py) | 7.1 kB | CV builder: writes the one-page A4 CV as HTML from cv_content.py, per variant (language, accent colour); house fonts, no network; `{{label|url}}` in the text becomes a clickable link. | [pages.md](pages.md) |
+| [`tools/cv/cv_content.py`](../tools/cv/cv_content.py) | 8.3 kB | CV content in German and English: positions, research, education, skills, languages. | [pages.md](pages.md) |
 | [`tools/cv/fonts/OFL-IBM-Plex.txt`](../tools/cv/fonts/OFL-IBM-Plex.txt) | 4.5 kB | SIL Open Font License of a font used by the CV builder. | [pages.md](pages.md) |
 | [`tools/cv/fonts/OFL-Instrument-Serif.txt`](../tools/cv/fonts/OFL-Instrument-Serif.txt) | 4.4 kB | SIL Open Font License of a font used by the CV builder. | [pages.md](pages.md) |
 | [`tools/cv/fonts/ibm-plex-mono-latin-400-normal.woff2`](../tools/cv/fonts/ibm-plex-mono-latin-400-normal.woff2) | 14.6 kB | Font file for the CV builder (IBM Plex Sans 400 to 600, IBM Plex Mono, Instrument Serif), from @fontsource. | [pages.md](pages.md) |

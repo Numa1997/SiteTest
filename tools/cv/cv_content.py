@@ -1,9 +1,9 @@
 """CV content, German and English. Facts only from the owner's own statements, his earlier CVs and his repositories.\nThe till maker's name is left out until he confirms it."""
 CONTACT = [
     "Anger Str. 7 · 04177 Leipzig",
-    "+49 177 6862064 · numakoudsie@gmail.com",
-    "<b>phyeinusul.com</b> · github.com/Numa1997/SiteTest",
-    "linkedin.com/in/numa-koudsie-636803285",
+    '+49 177 6862064 · <a href="mailto:numakoudsie@gmail.com">numakoudsie@gmail.com</a>',
+    '<b><a href="https://phyeinusul.com">phyeinusul.com</a></b> · <a href="https://github.com/Numa1997/SiteTest">github.com/Numa1997/SiteTest</a>',
+    '<a href="https://www.linkedin.com/in/numa-koudsie-636803285">linkedin.com/in/numa-koudsie-636803285</a>',
 ]
 
 WORK = [
@@ -11,10 +11,9 @@ WORK = [
          b=["Leitung von Service und Personal im Schichtbetrieb, Bestand und Bestellungen; seit 09.2026 in Vollzeit",
             "Pflege der Datenbank mit SQL und Python, die die ganze Kette von der Lieferung bis zum Gast erfasst"]),
     dict(d="10.2025 – 08.2026", r="Teamkoordinator Produktion", o="Skeleton Technologies, Superfactory Markranstädt",
-         b=["Serienanlauf einer Superkondensator-Fertigung von der leeren Halle bis zur Serie, Inbetriebnahme von Anlagen und vielen Sensoren entlang der Linie",
-            "Führung der Schichtmannschaft und fachliche Führung von Ingenieuren; Schnittstelle zu externen Ingenieuren und Technikern der Anlagenhersteller über eine Plattform und tägliche Abstimmungen",
-            "Rückverfolgbarkeit im MES und Datenerfassung mit Python und SQL automatisiert; Datenbanken, Web-Dashboards in HTML und Berichte für Prüfergebnisse erstellt",
-            "Maschinen-Tracker mit HTML und Supabase statt Papierlisten eingeführt; Prüfung gegen physikalische Toleranzen und Fehlersuche bis zur Ursache"]),
+         b=["Serienanlauf einer Superkondensator-Fertigung von der leeren Halle bis zur Serie, mit Inbetriebnahme und Qualifizierung von Anlagen und Sensoren entlang der Linie",
+            "Fehler und Abweichungen mit Daten und physikalischen Toleranzen bis zur Ursache verfolgt; Arbeitsanweisungen geschrieben, Maschinenbediener geschult und die Schichtmannschaft geführt",
+            "Rückverfolgbarkeit und Datenerfassung im MES mit Python und SQL automatisiert; Dashboards gebaut und Papierlisten durch Maschinen-Tracker in HTML und Supabase ersetzt"]),
     dict(d="08.2024 – 02.2025", r="Wissenschaftliche Hilfskraft", o="Universität Göttingen, Deutsches Primatenzentrum",
          b=["Verhaltensdaten mit Python als Tensoren organisiert, synthetische Daten erzeugt und Verhalten mit neuronalen Netzen vorhergesagt"]),
     dict(d="10.2024 – 01.2025", r="Pädagogische Assistenz", o="Saxony International School, Reinsdorf",
@@ -26,7 +25,7 @@ WORK = [
 PROJECTS = [
     dict(d="laufend", r="Phyein Usul", o="phyeinusul.com und github.com/Numa1997/SiteTest",
          b=["Physik-Website mit 17 Simulationen und 7 Projekten; Daten einmal auf Kaggle-GPUs mit Python berechnet, über GitHub Actions geprüft und über Cloudflare ausgeliefert",
-            "Fig. 13 zum Chaos des Doppelpendels mit Karten über 205 892 Anstöße, berechnet auf zwei Kaggle-GPUs, und erklärenden Filmen"]),
+            "Regelungs- und Chaosstudien mit Herleitung der Gleichungen: {{Geregeltes Doppelpendel|https://phyeinusul.com/de/simulations/pendulum-control}}, {{Zwei Stäbe auf einem Wagen balancieren|https://phyeinusul.com/de/simulations/double-inverted-pendulum}}, {{Spirographen im Impulsraum|https://phyeinusul.com/de/simulations/momentum-spirographs}}"]),
 ]
 
 RESEARCH = [
@@ -43,7 +42,7 @@ EDU = [
 
 DE = dict(
     lang="de", name="Numa Koudsie", title="Lebenslauf Numa Koudsie",
-    sub="Physiker B.Sc. · Daten und Simulation",
+    sub="Physiker B.Sc. · Produktion und Prozess",
     langs="Deutsch C1 · Englisch C2 · Arabisch Muttersprache",
     contact=CONTACT,
     pages=[([dict(h="Berufserfahrung", items=WORK),
@@ -58,25 +57,24 @@ EN_WORK = [
          b=["Leading service and staff in shifts, stock and ordering; full-time since 09.2026",
             "Maintaining the database with SQL and Python that records the whole chain from delivery to the guest"]),
     dict(d="10.2025 – 08.2026", r="Production Team Coordinator", o="Skeleton Technologies, Superfactory Markranstädt",
-         b=["Series ramp-up of a supercapacitor production from an empty hall to series, commissioning of machines and many sensors along the line",
-            "Led the shift crew and gave technical direction to engineers; interface to the equipment makers' external engineers and technicians through one platform and daily meetings",
-            "Automated traceability in the MES and data capture with Python and SQL; built databases, web dashboards in HTML and reports for test results",
-            "Introduced machine trackers with HTML and Supabase in place of paper lists; testing against physical tolerances and fault tracing to the root cause"]),
+         b=["Series ramp-up of a supercapacitor production from an empty hall to series, with commissioning and qualification of machines and sensors along the line",
+            "Traced faults and deviations to the root cause with data and physical tolerances; wrote procedures and work instructions, trained operators and led the shift crew",
+            "Automated traceability and data capture in the MES with Python and SQL; built dashboards and replaced paper lists with machine trackers in HTML and Supabase"]),
     dict(d="08.2024 – 02.2025", r="Research Assistant", o="University of Göttingen, German Primate Center",
          b=["Organised behavioural data as tensors with Python, generated synthetic data and predicted behaviour with neural networks"]),
     dict(d="10.2024 – 01.2025", r="Teaching Assistant", o="Saxony International School, Reinsdorf",
          b=["Bilingual physics teaching for grades 6 to 12 with my own web simulations in JavaScript"]),
     dict(d="02.2023 – 04.2024", r="Management, Service and Database", o="Dhillons Irish Pub & Grill, Leipzig",
-         b=["Management and service; built a database with SQL and Python that fetches the till data and stores it securely"]),
+         b=["Management and service; built a SQL and Python database that stores the till data securely"]),
 ]
 EN_PROJECTS = [
     dict(d="ongoing", r="Phyein Usul", o="phyeinusul.com and github.com/Numa1997/SiteTest",
          b=["Physics website with 17 simulations and 7 projects; data computed once on Kaggle GPUs with Python, checked by GitHub Actions and served by Cloudflare",
-            "Fig. 13 on the chaos of the double pendulum, with maps of 205 892 kicks computed on two Kaggle GPUs, and explanatory films"]),
+            "Control and chaos studies with lecture notes: {{Double Pendulum under Control|https://phyeinusul.com/simulations/pendulum-control}}, {{Balancing Two Rods on a Cart|https://phyeinusul.com/simulations/double-inverted-pendulum}}, {{Spirographs in Momentum Space|https://phyeinusul.com/simulations/momentum-spirographs}}"]),
 ]
 EN_RESEARCH = [
     ("07.2022 – 12.2022", "Bachelor thesis", "University of Leipzig and TROPOS", "Solved the collision equation for droplets and ice in clouds numerically with Python, grade 2.1"),
-    ("02.2021 – 04.2022", "Systems Analyst", "Faiveley Transport", "Compared the power use of two cooling systems component by component, automated the analysis in DIAdem"),
+    ("02.2021 – 04.2022", "Systems Analyst", "Faiveley Transport", "Compared the power use of two cooling systems by component; analysis automated in DIAdem"),
     ("10.2018 – 09.2019", "Research Assistant", "University of Oldenburg", "Laser-induced breakdown spectroscopy on lake sediments and analysis of the emission spectra"),
 ]
 EN_EDU = [
@@ -86,7 +84,7 @@ EN_EDU = [
 ]
 EN = dict(
     lang="en", name="Numa Koudsie", title="CV Numa Koudsie",
-    sub="Physicist B.Sc. · Data and simulation",
+    sub="Physicist B.Sc. · Production and process",
     langs="German C1 · English C2 · Arabic native",
     contact=CONTACT,
     pages=[([dict(h="Experience", items=EN_WORK),

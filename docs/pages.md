@@ -526,6 +526,8 @@ team 02.2025 to today, Skeleton 10.2025 to 08.2026; Oldenburg shows 105 ECTS and
 and the till maker's name do not appear. The build page check (`render.py`) fails if a language runs past one A4 page. The older design
 (left wine band, profile, skills block) is replaced.
 
+17 December 2026, later: the CV is aimed at production and process work. The focus line reads "Physicist B.Sc. · Production and process" (German "Physiker B.Sc. · Produktion und Prozess"); Skeleton has three bullets (ramp-up with commissioning and qualification; faults traced to the cause, procedures, operator training, shift crew; MES traceability and dashboards); the second bullet of Own projects links the three control and chaos studies (`pendulum-control`, `double-inverted-pendulum`, `momentum-spirographs`, to the German pages in the German CV). The contact lines and these links are clickable in the PDF (`cv.py` turns `{{label|url}}` in the content into a link, underlined in wine; the PDF carries 10 link annotations over both pages, checked by reading them out of the file). Two English lines were shortened so no word stands alone on a line.
+
 27 November 2026: English raised from C1 to C2. The CV has no HTML source in this repo, so the PDF itself was patched: a redaction removed the "1" after "English (C" and "Englisch (C" (text layer included), and a "2" in IBM Plex Sans 400, 8.2 pt, colour #3a322e was written in its place. The two WebP images were re-rendered as described above. The same change was made on the home page (`index.html`), its German and Arabic pages and the two `i18n/*/index.html.json` files.
 
 

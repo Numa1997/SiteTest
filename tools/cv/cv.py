@@ -1,6 +1,6 @@
 """One-page A4 CV generator: experience first, tools named inside each job, a timeline with a circle at the start and a bar at the end of each entry.
 Content per language lives in cv_content.py. Usage: python3 cv.py site_de|site_en (writes cv_<name>.html); then python3 render.py <name> <out.pdf>."""
-import sys, json, html
+import sys, json, html, re
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -53,12 +53,16 @@ li b{font-weight:700;color:var(--ink)}
 .rows{display:grid;grid-template-columns:27mm 1fr;row-gap:2.2mm;column-gap:3mm}
 .rows .d{padding-top:.4mm}.r2{font:600 9pt 'Plex',sans-serif}.t{font:400 %(fs)spt/1.3 'LM',serif;color:var(--ink2);margin-top:.5mm}
 .note{font:400 8.4pt/1.4 'Plex',sans-serif;color:var(--ink2)}
+li a,.o a,.note a{color:inherit;text-decoration:underline;text-decoration-color:var(--wine);text-decoration-thickness:.6pt;text-underline-offset:.5mm}
+.nw{white-space:nowrap}.contact a{color:inherit;text-decoration:none}.contact b a{color:var(--wine)}
 .foot{margin-top:auto;padding-top:2mm;border-top:.7pt solid var(--rule);display:flex;justify-content:space-between;font:400 7.2pt 'Mono',monospace;color:var(--mute)}
 """
 
 
 def esc(s):
-    return html.escape(s, quote=False).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
+    """Escape text; <b> stays bold; {{label|url}} becomes a link (a clickable link in the PDF, underlined in wine)."""
+    s = html.escape(s, quote=False).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
+    return re.sub(r"\{\{(.+?)\|(.+?)\}\}", lambda m: f'<a href="{m.group(2)}" class="nw">{m.group(1)}</a>', s)
 
 
 def card(e):
