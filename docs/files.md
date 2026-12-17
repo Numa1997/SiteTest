@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3390 files, 180.5 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3390 files, 180.4 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -673,9 +673,9 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`public/cv/Numa_Koudsie_CV.pdf`](../public/cv/Numa_Koudsie_CV.pdf) | 105.5 kB | The CV as a two-page PDF (German, then English) made by tools/cv/, linked from the CV page. | [pages.md](pages.md) |
-| [`public/cv/cv-de.webp`](../public/cv/cv-de.webp) | 272.5 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
-| [`public/cv/cv-en.webp`](../public/cv/cv-en.webp) | 252.4 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
+| [`public/cv/Numa_Koudsie_CV.pdf`](../public/cv/Numa_Koudsie_CV.pdf) | 146.4 kB | The CV as a two-page PDF (German, then English) made by tools/cv/, linked from the CV page. | [pages.md](pages.md) |
+| [`public/cv/cv-de.webp`](../public/cv/cv-de.webp) | 245.9 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
+| [`public/cv/cv-en.webp`](../public/cv/cv-en.webp) | 229.3 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
 | [`public/cv/index.html`](../public/cv/index.html) | 3.5 kB | The CV page (phyeinusul.com/cv/): both pages of the CV as images, with Open and Download PDF. | [pages.md](pages.md) |
 
 ## Project copy: Droplet Collection
@@ -1143,7 +1143,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/method/trajectory.md`](method/trajectory.md) | 17.4 kB | Documentation: The build film of Phyein Usul: trajectory, moves and laws. | [trajectory.md](method/trajectory.md) |
 | [`docs/minor-issues-report.md`](minor-issues-report.md) | 19.5 kB | Documentation: Minor issues · final verification report. | [minor-issues-report.md](minor-issues-report.md) |
 | [`docs/notes.md`](notes.md) | 5.4 kB | Documentation: The lecture-note review: `notes/` and `.claude/agents/`. | [notes.md](notes.md) |
-| [`docs/pages.md`](pages.md) | 59.5 kB | Documentation: The site's own pages: home, simulations catalog, Portfolios, robots.txt. | [pages.md](pages.md) |
+| [`docs/pages.md`](pages.md) | 59.8 kB | Documentation: The site's own pages: home, simulations catalog, Portfolios, robots.txt. | [pages.md](pages.md) |
 | [`docs/performance.md`](performance.md) | 53.8 kB | Documentation: Performance: what was measured, what was slow, what changed. | [performance.md](performance.md) |
 | [`docs/portfolios.md`](portfolios.md) | 68.5 kB | Documentation: The four research projects: `public/portfolios/`. | [portfolios.md](portfolios.md) |
 | [`docs/research-theory-audit.md`](research-theory-audit.md) | 30.0 kB | Documentation: Readability audit: Droplet Collection and Rotor Pendula. | [research-theory-audit.md](research-theory-audit.md) |
@@ -1186,8 +1186,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`tools/cv/cv.py`](../tools/cv/cv.py) | 6.8 kB | CV builder: writes the one-page A4 CV as HTML from cv_content.py, per variant (language, accent colour); house fonts, no network. | [pages.md](pages.md) |
-| [`tools/cv/cv_content.py`](../tools/cv/cv_content.py) | 9.4 kB | CV content in German and English: positions, research, education, skills, languages. | [pages.md](pages.md) |
+| [`tools/cv/cv.py`](../tools/cv/cv.py) | 6.6 kB | CV builder: writes the one-page A4 CV as HTML from cv_content.py, per variant (language, accent colour); house fonts, no network. | [pages.md](pages.md) |
+| [`tools/cv/cv_content.py`](../tools/cv/cv_content.py) | 8.0 kB | CV content in German and English: positions, research, education, skills, languages. | [pages.md](pages.md) |
 | [`tools/cv/fonts/OFL-IBM-Plex.txt`](../tools/cv/fonts/OFL-IBM-Plex.txt) | 4.5 kB | SIL Open Font License of a font used by the CV builder. | [pages.md](pages.md) |
 | [`tools/cv/fonts/OFL-Instrument-Serif.txt`](../tools/cv/fonts/OFL-Instrument-Serif.txt) | 4.4 kB | SIL Open Font License of a font used by the CV builder. | [pages.md](pages.md) |
 | [`tools/cv/fonts/ibm-plex-mono-latin-400-normal.woff2`](../tools/cv/fonts/ibm-plex-mono-latin-400-normal.woff2) | 14.6 kB | Font file for the CV builder (IBM Plex Sans 400 to 600, IBM Plex Mono, Instrument Serif), from @fontsource. | [pages.md](pages.md) |
@@ -1201,7 +1201,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/cv/fonts/ibm-plex-sans-latin-ext-600-normal.woff2`](../tools/cv/fonts/ibm-plex-sans-latin-ext-600-normal.woff2) | 16.4 kB | Font file for the CV builder (IBM Plex Sans 400 to 600, IBM Plex Mono, Instrument Serif), from @fontsource. | [pages.md](pages.md) |
 | [`tools/cv/fonts/instrument-serif-latin-400-italic.woff2`](../tools/cv/fonts/instrument-serif-latin-400-italic.woff2) | 22.1 kB | Font file for the CV builder (IBM Plex Sans 400 to 600, IBM Plex Mono, Instrument Serif), from @fontsource. | [pages.md](pages.md) |
 | [`tools/cv/fonts/instrument-serif-latin-400-normal.woff2`](../tools/cv/fonts/instrument-serif-latin-400-normal.woff2) | 21.0 kB | Font file for the CV builder (IBM Plex Sans 400 to 600, IBM Plex Mono, Instrument Serif), from @fontsource. | [pages.md](pages.md) |
-| [`tools/cv/render.py`](../tools/cv/render.py) | 1.5 kB | CV builder: renders a CV variant to PDF and PNG in headless Chromium and fails loudly if it runs past one A4 page. | [pages.md](pages.md) |
+| [`tools/cv/render.py`](../tools/cv/render.py) | 1.3 kB | CV builder: renders a CV variant to PDF and PNG in headless Chromium and fails loudly if it runs past one A4 page. | [pages.md](pages.md) |
 | [`tools/fig11/figs.py`](../tools/fig11/figs.py) | 5.8 kB | Composes the Blender renders of tools/fig11/ into the four figures with numbered balloons (Pillow). | [fig11-pendulum-control.md](simulations/fig11-pendulum-control.md) |
 | [`tools/fig11/joints.py`](../tools/fig11/joints.py) | 8.7 kB | Blender scenes for Double Pendulum under Control: the strut’s two joints, exploded (bpy 5.2). | [fig11-pendulum-control.md](simulations/fig11-pendulum-control.md) |
 | [`tools/fig11/rig.py`](../tools/fig11/rig.py) | 18.7 kB | Blender scenes for Double Pendulum under Control: the whole machine, the strut cut open, the motor (bpy 5.2). | [fig11-pendulum-control.md](simulations/fig11-pendulum-control.md) |
