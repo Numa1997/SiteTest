@@ -1,4 +1,4 @@
-"""Render cv_<variant>.html to PDF and PNG; report whether the content fits one A4 page."""
+"""Render cv_<name>.html to PDF and PNG; report whether the content fits one A4 page."""
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -11,16 +11,14 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 794, "height": 1123}, device_scale_factor=2)
     pg.goto((HERE / f"cv_{name}.html").as_uri())
     pg.evaluate("document.fonts.ready")
-    pg.wait_for_timeout(400)
-    m = pg.evaluate("""() => { const pgEl = document.querySelector('.page');
-        const foot = document.querySelector('.foot'); const cols = document.querySelector('.cols');
-        return {page: pgEl.clientHeight, scroll: pgEl.scrollHeight,
-                colsBottom: cols.getBoundingClientRect().bottom, footTop: foot.getBoundingClientRect().top,
-                fonts: [...document.fonts].filter(f=>f.status==='loaded').length}; }""")
-    print(m, "FITS" if m["scroll"] <= m["page"] and m["colsBottom"] <= m["footTop"] else "OVERFLOW",
-          "slack px:", round(m["footTop"] - m["colsBottom"]))
-    pg.screenshot(path=str(HERE / f"cv_{name}.png"), full_page=False)
+    pg.wait_for_timeout(500)
+    m = pg.evaluate("""() => { const pe = document.querySelector('.page'); const f = pe.querySelector('.foot').getBoundingClientRect().top;
+        const kids = [...pe.children].filter(k => !k.classList.contains('foot'));
+        return {pages: document.querySelectorAll('.page').length, scroll: pe.scrollHeight, page: pe.clientHeight,
+                slack: Math.round(f - kids[kids.length-1].getBoundingClientRect().bottom)}; }""")
+    print(m)
+    pg.screenshot(path=str(HERE / f"cv_{name}.png"))
     pg.pdf(path=out, format="A4", print_background=True, prefer_css_page_size=True)
     b.close()
-    if m["scroll"] > m["page"] or m["colsBottom"] > m["footTop"]:
-        sys.exit("OVERFLOW: shorten the content or the sizes until it fits one A4 page")
+    if m["pages"] != 1 or m["scroll"] > m["page"] or m["slack"] < 0:
+        sys.exit("OVERFLOW: shorten the content until it fits one A4 page")

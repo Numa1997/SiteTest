@@ -1,129 +1,99 @@
-"""CV content, German and English. Facts only from the owner's own statements and his earlier CV.
-The site variants remove the till maker's name (see neutral= in cv.py) until he confirms them."""
-
+"""CV content, German and English. Facts only from the owner's own statements, his earlier CVs and his repositories.\nThe till maker's name is left out until he confirms it."""
 CONTACT = [
     "Anger Str. 7 · 04177 Leipzig",
-    "+49 177 6862064",
-    '<a href="mailto:numakoudsie@gmail.com">numakoudsie@gmail.com</a>',
-    '<b>phyeinusul.com</b> · <a href="https://www.linkedin.com/in/numa-koudsie-636803285">LinkedIn</a>',
+    "+49 177 6862064 · numakoudsie@gmail.com",
+    "<b>phyeinusul.com</b> · github.com/Numa1997/SiteTest",
+    "linkedin.com/in/numa-koudsie-636803285",
 ]
 
-DE_SKILLS = [
-    ("Daten", "Python, SQL, Supabase, Web-Dashboards (HTML), Excel, DIAdem"),
-    ("Methoden", "Datenprüfung und Rückverfolgbarkeit, Filterung, Clustering, neuronale Netze (GRU), numerische Simulation"),
-    ("Werkzeuge", "MATLAB, Julia, Wolfram Mathematica, C++ (Grundlagen), GitHub, Kaggle, Colab, Cloudflare, MS Office"),
-    ("CAD", "Autodesk Inventor, SolidWorks, AutoCAD"),
-]
-EN_SKILLS = [
-    ("Data", "Python, SQL, Supabase, web dashboards (HTML), Excel, DIAdem"),
-    ("Methods", "Data checks and traceability, filtering, clustering, neural networks (GRU), numerical simulation"),
-    ("Tools", "MATLAB, Julia, Wolfram Mathematica, C++ (basics), GitHub, Kaggle, Colab, Cloudflare, MS Office"),
-    ("CAD", "Autodesk Inventor, SolidWorks, AutoCAD"),
-]
-
-DE_WORK = [
+WORK = [
     dict(d="02.2025 – heute", r="Manager im Leitungsteam", o="Dhillons Irish Pub & Grill, Leipzig",
-         b=["Datenbank aufgebaut, die die ganze Kette von der Lieferung über den Bestand bis zum Verkauf erfasst",
-            "Kassendaten (Vectron) automatisch abgerufen und sicher gespeichert; Basis für Auswertungen",
-            "Personalführung im Schichtbetrieb, Bestand und Bestellungen; seit 09.2026 in Vollzeit"]),
+         b=["Leitung von Service und Personal im Schichtbetrieb, Bestand und Bestellungen; seit 09.2026 in Vollzeit",
+            "Pflege der Datenbank mit SQL und Python, die die ganze Kette von der Lieferung bis zum Gast erfasst"]),
     dict(d="10.2025 – 08.2026", r="Teamkoordinator Produktion", o="Skeleton Technologies, Superfactory Markranstädt",
-         b=["Serienanlauf einer neuen Fertigung für Superkondensatoren mit aufgebaut, von der leeren Halle bis zur Serie",
-            "Schnittstelle zwischen Bedienern, Ingenieuren und externen Technikern der Anlagenhersteller; dafür eine gemeinsame Kommunikationsplattform, Schichtpläne und tägliche Abstimmungen eingeführt",
-            "Datenbanken, Web-Dashboards und Berichte für Prüf- und Produktionsdaten erstellt",
-            "Datenerfassung und Rückverfolgbarkeit im MES mit Python und SQL automatisiert",
-            "Produkte gegen physikalische Toleranzen geprüft und Abweichungen mit Daten bis zur Ursache verfolgt",
-            "Mit den Bedienern digitale Maschinen-Tracker statt Papierlisten eingeführt"]),
+         b=["Serienanlauf einer Superkondensator-Fertigung von der leeren Halle bis zur Serie, Inbetriebnahme von Anlagen und vielen Sensoren entlang der Linie",
+            "Führung der Schichtmannschaft und fachliche Führung von Ingenieuren; Schnittstelle zu externen Ingenieuren und Technikern der Anlagenhersteller über eine Plattform und tägliche Abstimmungen",
+            "Rückverfolgbarkeit im MES und Datenerfassung mit Python und SQL automatisiert; Datenbanken, Web-Dashboards in HTML und Berichte für Prüfergebnisse erstellt",
+            "Maschinen-Tracker mit HTML und Supabase statt Papierlisten eingeführt; Prüfung gegen physikalische Toleranzen und Fehlersuche bis zur Ursache"]),
     dict(d="08.2024 – 02.2025", r="Wissenschaftliche Hilfskraft", o="Universität Göttingen, Deutsches Primatenzentrum",
-         b=["Verhaltensdaten in Tensoren organisiert; Vorhersage mit neuronalen Netzen (GRU); Berichte",
-            ]),
+         b=["Verhaltensdaten mit Python als Tensoren organisiert, synthetische Daten erzeugt und Verhalten mit neuronalen Netzen vorhergesagt"]),
     dict(d="10.2024 – 01.2025", r="Pädagogische Assistenz", o="Saxony International School, Reinsdorf",
-         b=["Zweisprachiger Physikunterricht, Klassen 6 bis 12; Web-Simulationen für den Unterricht"]),
-    dict(d="02.2023 – 04.2024", r="Daten- und Webmanagement", o="Dhillons Irish Pub & Grill, Leipzig",
-         b=["Start des Datenbankprojekts: Kassendaten sicher speichern und an die Anwendung der Bar anbinden"]),
+         b=["Zweisprachiger Physikunterricht der Klassen 6 bis 12 mit eigenen Web-Simulationen in JavaScript"]),
+    dict(d="02.2023 – 04.2024", r="Management, Service und Datenbank", o="Dhillons Irish Pub & Grill, Leipzig",
+         b=["Management und Service; Aufbau einer Datenbank mit SQL und Python, die die Kassendaten abruft und sicher speichert"]),
 ]
 
-DE_RESEARCH = [
-    dict(d="laufend", r="Phyein Usul", o="phyeinusul.com, eigene Physik-Website",
-         b=["Simulationen mit Lehrtexten; Daten auf Kaggle und Colab erzeugt; zusammen mit der KI Claude gebaut"]),
-    dict(d="07.2022 – 12.2022", r="Bachelorarbeit und Modellentwicklung", o="Universität Leipzig und TROPOS",
-         b=["„Collisional Ice Multiplication Processes in Clouds“: Kollisionsgleichung numerisch gelöst (Python)"]),
-    dict(d="02.2021 – 04.2022", r="Systemanalytiker", o="Faiveley Transport",
-         b=["Stromverbrauch zweier Kühlsysteme Bauteil für Bauteil verglichen; Auswertung in DIAdem automatisiert"]),
-    dict(d="10.2018 – 09.2019", r="Wissenschaftliche Hilfskraft", o="Universität Oldenburg",
-         b=["Laserinduzierte Plasmaspektroskopie (LIBS) an Seesedimenten; Auswertung atomarer Emissionsspektren"]),
+PROJECTS = [
+    dict(d="laufend", r="Phyein Usul", o="phyeinusul.com und github.com/Numa1997/SiteTest",
+         b=["Physik-Website mit 17 Simulationen und 7 Projekten; Daten einmal auf Kaggle-GPUs mit Python berechnet, über GitHub Actions geprüft und über Cloudflare ausgeliefert",
+            "Fig. 13 zum Chaos des Doppelpendels mit Karten über 205 892 Anstöße, berechnet auf zwei Kaggle-GPUs, und erklärenden Filmen"]),
 ]
 
-DE_EDU = [
-    dict(d="10.2020 – 12.2022", r="B.Sc. Physik, Note 2,2", o="Universität Leipzig"),
-    dict(d="09.2019 – 07.2020", r="Erasmus+", o="Rijksuniversiteit Groningen, Niederlande"),
-    dict(d="10.2017 – 10.2019", r="Engineering Physics (ohne Abschluss)", o="Universität Oldenburg"),
+RESEARCH = [
+    ("07.2022 – 12.2022", "Bachelorarbeit", "Universität Leipzig und TROPOS", "Kollisionsgleichung für Tropfen und Eis in Wolken numerisch mit Python gelöst, Note 2,1"),
+    ("02.2021 – 04.2022", "Systemanalytiker", "Faiveley Transport", "Stromverbrauch zweier Kühlsysteme Bauteil für Bauteil verglichen, Auswertung in DIAdem automatisiert"),
+    ("10.2018 – 09.2019", "Wissenschaftliche Hilfskraft", "Universität Oldenburg", "Laserinduzierte Plasmaspektroskopie an Seesedimenten und Auswertung der Emissionsspektren"),
 ]
 
-DE_COMMON = dict(
-    lang="de", name="Numa Koudsie", contact=CONTACT,
-    skills_h="Kenntnisse", langs_h="Sprachen", other_h="Neben dem Studium",
-    skills=DE_SKILLS,
-    langs=[("Deutsch", "C1"), ("Englisch", "C2"), ("Arabisch", "Muttersprache")],
-    other="Service und Gastronomie, Sicherheitsdienst, Messe- und Veranstaltungsservice",
-)
+EDU = [
+    ("10.2020 – 12.2022", "B.Sc. Physik, Universität Leipzig · Note 2,2"),
+    ("09.2019 – 07.2020", "Erasmus+, Rijksuniversiteit Groningen, Niederlande"),
+    ("10.2017 – 10.2019", "Engineering Physics, Universität Oldenburg · 105 ECTS, Durchschnitt 1,7"),
+]
 
-CONTENT = {
-    "de_site": dict(DE_COMMON,
-        title="Lebenslauf Numa Koudsie",
-        sub="Physiker (B.Sc.) · Datenanalyse · Simulation · Produktion",
-        profile=("Physiker mit Praxis in Datenanalyse, Simulation und Produktion. Ich führe Daten aus verschiedenen "
-                 "Systemen zusammen, prüfe sie auf Qualität und baue Datenbanken, Dashboards und Berichte. In der "
-                 "Produktion habe ich gelernt, technische Abläufe für Bediener, Ingenieure und Leitung gleichermaßen "
-                 "verständlich zu machen."),
-        sections=[dict(h="Berufserfahrung", items=DE_WORK),
-                  dict(h="Forschung und Datenprojekte", items=DE_RESEARCH),
-                  dict(h="Ausbildung", items=DE_EDU)],
-        foot_l="Lebenslauf · Numa Koudsie", foot_r="Stand Dezember 2026"),
-}
+DE = dict(
+    lang="de", name="Numa Koudsie", title="Lebenslauf Numa Koudsie",
+    sub="Physiker B.Sc. · Daten und Simulation",
+    langs="Deutsch C1 · Englisch C2 · Arabisch Muttersprache",
+    contact=CONTACT,
+    pages=[([dict(h="Berufserfahrung", items=WORK),
+             dict(h="Eigene Projekte", items=PROJECTS),
+             dict(h="Forschung im Studium", items=[dict(d=d, r=r, o=o, b=[t]) for d, r, o, t in RESEARCH]),
+             dict(h="Ausbildung", edu=EDU),
+             dict(h="Neben dem Studium", note="Service und Gastronomie, Sicherheitsdienst, Messe- und Veranstaltungsservice, Nachhilfe in Mathematik und Physik")],
+            ("Lebenslauf · Numa Koudsie", "Leipzig, Dezember 2026"))])
 
 EN_WORK = [
     dict(d="02.2025 – today", r="Manager, management team", o="Dhillons Irish Pub & Grill, Leipzig",
-         b=["Built a database that records the whole chain from delivery through stock to sale",
-            "Till data (Vectron) fetched automatically and stored securely; basis for analysis",
-            "Shift staff leadership, stock and ordering; full-time since 09.2026"]),
+         b=["Leading service and staff in shifts, stock and ordering; full-time since 09.2026",
+            "Maintaining the database with SQL and Python that records the whole chain from delivery to the guest"]),
     dict(d="10.2025 – 08.2026", r="Production Team Coordinator", o="Skeleton Technologies, Superfactory Markranstädt",
-         b=["Helped ramp up a new supercapacitor production from an empty hall to series production",
-            "Interface between operators, engineers and the equipment makers' external technicians; set up a shared communication platform, shift schedules and daily on-site meetings",
-            "Built databases, web dashboards and reports for test and production data",
-            "Automated data capture and traceability in the MES with Python and SQL",
-            "Tested products against physical tolerances and traced deviations to their cause with data",
-            "Introduced digital machine trackers with the operators in place of paper lists"]),
+         b=["Series ramp-up of a supercapacitor production from an empty hall to series, commissioning of machines and many sensors along the line",
+            "Led the shift crew and gave technical direction to engineers; interface to the equipment makers' external engineers and technicians through one platform and daily meetings",
+            "Automated traceability in the MES and data capture with Python and SQL; built databases, web dashboards in HTML and reports for test results",
+            "Introduced machine trackers with HTML and Supabase in place of paper lists; testing against physical tolerances and fault tracing to the root cause"]),
     dict(d="08.2024 – 02.2025", r="Research Assistant", o="University of Göttingen, German Primate Center",
-         b=["Organised behavioural data in tensors; prediction with neural networks (GRU); reports"]),
+         b=["Organised behavioural data as tensors with Python, generated synthetic data and predicted behaviour with neural networks"]),
     dict(d="10.2024 – 01.2025", r="Teaching Assistant", o="Saxony International School, Reinsdorf",
-         b=["Bilingual physics teaching, grades 6 to 12; web simulations for class"]),
-    dict(d="02.2023 – 04.2024", r="Data and Web Management", o="Dhillons Irish Pub & Grill, Leipzig",
-         b=["Started the database project: store till data securely and connect it to the bar's application"]),
+         b=["Bilingual physics teaching for grades 6 to 12 with my own web simulations in JavaScript"]),
+    dict(d="02.2023 – 04.2024", r="Management, Service and Database", o="Dhillons Irish Pub & Grill, Leipzig",
+         b=["Management and service; built a database with SQL and Python that fetches the till data and stores it securely"]),
+]
+EN_PROJECTS = [
+    dict(d="ongoing", r="Phyein Usul", o="phyeinusul.com and github.com/Numa1997/SiteTest",
+         b=["Physics website with 17 simulations and 7 projects; data computed once on Kaggle GPUs with Python, checked by GitHub Actions and served by Cloudflare",
+            "Fig. 13 on the chaos of the double pendulum, with maps of 205 892 kicks computed on two Kaggle GPUs, and explanatory films"]),
 ]
 EN_RESEARCH = [
-    dict(d="ongoing", r="Phyein Usul", o="phyeinusul.com, personal physics website",
-         b=["Simulations with lecture notes; data generated on Kaggle and Colab; built together with the AI Claude"]),
-    dict(d="07.2022 – 12.2022", r="Bachelor thesis and model development", o="University of Leipzig and TROPOS",
-         b=["“Collisional Ice Multiplication Processes in Clouds”: collision equation solved numerically (Python)"]),
-    dict(d="02.2021 – 04.2022", r="Systems Analyst", o="Faiveley Transport",
-         b=["Compared the power use of two cooling systems component by component; analysis automated in DIAdem"]),
-    dict(d="10.2018 – 09.2019", r="Research Assistant", o="University of Oldenburg",
-         b=["Laser-induced breakdown spectroscopy (LIBS) on lake sediments; analysis of atomic emission spectra"]),
+    ("07.2022 – 12.2022", "Bachelor thesis", "University of Leipzig and TROPOS", "Solved the collision equation for droplets and ice in clouds numerically with Python, grade 2.1"),
+    ("02.2021 – 04.2022", "Systems Analyst", "Faiveley Transport", "Compared the power use of two cooling systems component by component, automated the analysis in DIAdem"),
+    ("10.2018 – 09.2019", "Research Assistant", "University of Oldenburg", "Laser-induced breakdown spectroscopy on lake sediments and analysis of the emission spectra"),
 ]
 EN_EDU = [
-    dict(d="10.2020 – 12.2022", r="B.Sc. Physics, grade 2.2", o="University of Leipzig"),
-    dict(d="09.2019 – 07.2020", r="Erasmus+", o="University of Groningen, Netherlands"),
-    dict(d="10.2017 – 10.2019", r="Engineering Physics (not completed)", o="University of Oldenburg"),
+    ("10.2020 – 12.2022", "B.Sc. Physics, University of Leipzig · grade 2.2"),
+    ("09.2019 – 07.2020", "Erasmus+, University of Groningen, Netherlands"),
+    ("10.2017 – 10.2019", "Engineering Physics, University of Oldenburg · 105 ECTS, average 1.7"),
 ]
-CONTENT["en_site"] = dict(
-    lang="en", name="Numa Koudsie", contact=CONTACT, title="CV Numa Koudsie",
-    sub="Physicist (B.Sc.) · Data analysis · Simulation · Production",
-    profile=("Physicist with hands-on experience in data analysis, simulation and production. I bring data from "
-             "different systems together, check its quality and build databases, dashboards and reports that "
-             "operators, engineers and management can all follow."),
-    sections=[dict(h="Experience", items=EN_WORK), dict(h="Research and data projects", items=EN_RESEARCH),
-              dict(h="Education", items=EN_EDU)],
-    skills_h="Skills", langs_h="Languages", other_h="Alongside studies", skills=EN_SKILLS,
-    langs=[("German", "C1"), ("English", "C2"), ("Arabic", "native")],
-    other="Service and hospitality, security, trade-fair and event service",
-    foot_l="CV · Numa Koudsie", foot_r="As of December 2026")
+EN = dict(
+    lang="en", name="Numa Koudsie", title="CV Numa Koudsie",
+    sub="Physicist B.Sc. · Data and simulation",
+    langs="German C1 · English C2 · Arabic native",
+    contact=CONTACT,
+    pages=[([dict(h="Experience", items=EN_WORK),
+             dict(h="Own projects", items=EN_PROJECTS),
+             dict(h="Research during studies", items=[dict(d=d, r=r, o=o, b=[t]) for d, r, o, t in EN_RESEARCH]),
+             dict(h="Education", edu=EN_EDU),
+             dict(h="Alongside studies", note="Service and hospitality, security, trade-fair and event service, tutoring in mathematics and physics")],
+            ("CV · Numa Koudsie", "Leipzig, December 2026"))])
+
+CONTENT = {"site_de": DE, "site_en": EN}
