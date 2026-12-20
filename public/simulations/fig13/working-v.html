@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- written by tools/fig13/story_build.py from notes/fig13/readability/chapters/: do not edit by hand -->
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The working of Part V, The parting time · Spirographs in Momentum Space</title>
+    <meta name="description" content="The derivations, appendices and data behind Fig. 13, Spirographs in Momentum Space: every equation written out, how every number was made, every data set.">
+    <meta name="theme-color" content="#f5f1ea">
+    <link rel="stylesheet" href="../../styles/motion.css">
+    <link rel="stylesheet" href="../../styles/sim.css">
+    <link rel="stylesheet" href="../../styles/fold.css"><link rel="stylesheet" href="../../styles/i18n.css"><!--I18N-ALTERNATES--><link rel="alternate" hreflang="en" href="https://phyeinusul.com/simulations/fig13/working-v.html" /><link rel="alternate" hreflang="de" href="https://phyeinusul.com/de/simulations/fig13/working-v.html" /><link rel="alternate" hreflang="ar" href="https://phyeinusul.com/ar/simulations/fig13/working-v.html" /><link rel="alternate" hreflang="x-default" href="https://phyeinusul.com/simulations/fig13/working-v.html" /><!--/I18N-ALTERNATES-->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../styles/fig13-story.css">
+</head>
+<body data-tex="near" data-bracket-fit data-f13-sub data-f13page="working-v">
+    <header class="sim-top">
+            <span style="display:inline-flex;align-items:center;gap:14px"><a href="../../index.html" aria-label="Phyein Usul, home page" style="display:inline-block;line-height:0"><img src="../../images/phyein-usul-mark.svg" alt="Phyein Usul" width="87" height="48"></a><a href="../../simulations.html">← All simulations</a></span>
+            <nav class="sim-nav" aria-label="Simulations">
+                <span>Fig.</span>
+                <a href="../Circular Wave Interference Visualization.html">1</a>
+                <a href="../Double Pendulum.html">2</a>
+                <a href="../Interactive Double-Slit Experiment Visualization.html">3</a>
+                <a href="../Transverse and longitudinal waves.html">4</a>
+                <a href="../water-wave.html">5</a>
+                <a href="../wave-interference.html">6</a>
+                <a href="../phasor-sums.html">7</a>
+                <a href="../draw-decompose.html">8</a>
+                <a href="../driven-oscillator.html">9</a>
+                <a href="../wind-turbine.html">10</a>
+                <a href="../pendulum-control.html">11</a> <a href="../guinness-kaggle.html">12</a> <a href="../momentum-spirographs.html" aria-current="page">13</a> <a href="../schrodinger-sphere.html">14</a> <a href="../resonant-tunnelling.html">15</a> <a href="../guinness-cart-control.html">16</a> <a href="../living-scenes.html">17</a>
+            </nav><span class="lang-switch" role="group" aria-label="Language" translate="no"><!--I18N-SWITCH--><a href="../../simulations/fig13/working-v.html" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../../de/simulations/fig13/working-v.html" hreflang="de" lang="de">Deutsch</a> · <a href="../../ar/simulations/fig13/working-v.html" hreflang="ar" lang="ar" dir="rtl">العربية</a><!--/I18N-SWITCH--></span>
+        </header>
+    <noscript><p style="padding:16px">This figure needs JavaScript.</p></noscript>
+
+    <main class="sim f13page">
+        <div class="sim__head">
+            <p class="sim__num">Fig. 13 · classical mechanics · chaos</p>
+            <h1>The working<span class="dot">.</span></h1>
+        </div>
+
+        <nav class="f13menu f13menu--sub" data-fold-bar aria-label="This page">
+            <div class="f13menu__cats"><a href="../momentum-spirographs.html"><i>←</i>The story</a><a href="working-i.html"><i>I</i>Foundations</a><a href="working-ii.html"><i>II</i>Twins and the eye</a><a href="working-iii.html"><i>III</i>Hard strikes, other rods, the tip</a><a href="working-iv.html"><i>IV</i>Closed orbits, the butterfly, the catch</a><a href="working-v.html" aria-current="true"><i>V</i>The parting time</a><a href="working-vi.html"><i>VI</i>High energy, the border, the long watch</a><a href="computing.html"><i>5</i>Computing</a><a href="data-log.html"><i>6</i>Data log</a></div>
+        </nav>
+
+        <p class="f13sub__lede">The algebra behind the chapters of this part of the story, written out. Every part below is closed: tap one to open it; each chapter links back to its place in the story.</p>
+
+        <article class="paper" id="paper">
+<div class="paper__grid">
+<nav class="paper__toc" aria-label="Contents">
+<p>Contents</p>
+<ol>
+<li><a href="#wk-15"><span>15</span>The parting time as a map</a></li>
+<li><a href="#wk-16"><span>16</span>Where the strikes sit among all motions</a></li>
+<li><a href="#wk-17"><span>17</span>Why calm motions stay calm</a></li>
+</ol>
+</nav>
+<div class="paper__body">
+
+<div class="story-part" id="wkpart-v">
+<p class="story-part__k">Part V</p>
+<h2 class="story-part__t">The parting time</h2>
+</div>
+
+<section class="psec is-story" id="wk-15">
+<h3><span class="psec__n">15</span>The parting time as a map</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-15">Back to the story</a></p>
+<h4 id="s-15-2" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">15.2</span>The model</h4>
+<p>Everything here is already defined; this section only collects it.</p>
+<ul>
+<li>A <b>strike</b> gives the hanging pendulum the momenta \(\mathbf p = (p_1, p_2)\) (<a href="#ch-1">chapter 1</a>, <a href="#eq-1-16">(1.16)</a>); its energy is
+\(E = K(\mathbf p)\), <a href="#eq-1-17">(1.17)</a>, because the height energy is zero hanging.</li>
+<li>Its <b>twin</b> is the same strike with the upper rod started \(10^{-4}\) rad further round. The gap \(d(t)\) between the two
+states is <a href="#eq-5-1">(5.1)</a>, and the <b>parting time</b> is the first time the gap reaches 0.1, <a href="#eq-5-8">(5.8)</a>:</li>
+</ul>
+<span class="peq" id="eq-15-1"></span>\[ t^*(\mathbf p) = \min\{\,t : d(t) \ge 0.1\,\}. \tag{15.1} \]
+<ul>
+<li>A strike is followed for a fixed time, the <b>watch</b> \(t_w\). If \(d\) has not reached 0.1 by \(t_w\), the strike is <b>not
+parted within the watch</b>. It has no \(t^*\) on this map; it may part later.</li>
+<li>The <b>window map</b> is \(t^*\) over \(3840 \times 2160 = 8\,294\,400\) strikes evenly spaced over the middle of the window,
+\(|p_1| \le 14.4\), \(|p_2| \le 8.1\ \mathrm{kg\,m^2/s}\) (the frame of the eye, 16 by 9 like the window itself), watched
+for \(t_w = 958\) s (Fact: Data note 15.1). The steps of the
+computation are in <a href="#ch-a">appendix A</a> <a href="#tab-A-1">Table A.1</a>.</li>
+</ul>
+<p>The window map is one data set. "The eye" is not: it is the <i>shape</i> that every map of the sheet shows, pupil, iris and two
+streaks (<a href="#ch-6">chapter 6</a>). The disc map of <a href="#ch-20">chapter 20</a>, watched to 3900 s on another grid, is a different data set; its shares
+cannot be compared with this chapter's without saying so <a href="#eq-20-5">(20.5)</a>.</p>
+<h4 id="s-15-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">15.3</span>How much has parted, and by when</h4>
+<span class="panchor" id="t-eye"></span>
+<p><b>The share curve.</b> Count the strikes whose twins have parted by the time \(t\) and divide by the number of strikes:</p>
+<span class="peq" id="eq-15-2"></span>\[ \Sigma(t) = \frac{\#\{\mathbf p : t^*(\mathbf p) \le t\}}{8\,294\,400}. \tag{15.2} \]
+<p>\(\Sigma\) can only grow with \(t\), because a strike that has parted stays parted. It is the fraction of the map that is coloured
+when the watch is \(t\) long.</p>
+<p><b>Measured</b> (Fact: page sec. 42 and <a href="#fig-15-1">Figure 15.1</a>; handle in Data note 15.1):</p>
+<table class="ptab">
+<thead><tr><th>watch \(t\)</th><th>3 s</th><th>10 s</th><th>95.8 s</th><th>958 s</th></tr></thead>
+<tbody>
+<tr><td>share parted \(\Sigma(t)\)</td><td>4.68 %</td><td>31.04 %</td><td>41.10 %</td><td>42.13 %</td></tr>
+</tbody>
+</table>
+<span class="peq" id="eq-15-3"></span>\[ \text{median of } t^* \text{ over the parted strikes} = 5.76\ \mathrm s. \tag{15.3} \]
+<p>Read the table as a story. Within three seconds only one strike in twenty has parted. In the next seven seconds a quarter
+of the window goes: that is the fast chaos, the strikes whose parting time is set by a large Lyapunov exponent,
+\(t^* \approx \ln 1000/\sigma\) <a href="#eq-5-8">(5.8)</a>. After ten seconds the curve flattens hard. The ninety seconds after that add ten
+points; the last 862 seconds, nine tenths of the whole watch, add one point.
+That last point, from 41.10 % to 42.13 %, was measured with the map's own step of 1/1200 s only; no part of it was
+re-checked with a finer step (<a href="#ch-a">appendix A</a>, <a href="#tab-A-1">Table A.1</a>, says how far a share can move with the step).</p>
+<p><b>Where the last point comes from.</b> The 958 s watch was not run on every strike from the start (Fact: page sec. 42).
+Every strike was first watched to 95.8 s. Of those not yet parted, the ones next to a parted strike were followed on to
+958 s first; then all the others, 4 361 866 strikes, were followed to 958 s as well. Of these 4 361 866, 0.075 % parted, about
+3 270 strikes (Fact: page sec. 42). The arithmetic of the two numbers shows where the late partings sit (Inference,
+arithmetic on the page's numbers):</p>
+<ul>
+<li>not parted at 95.8 s: \(8\,294\,400 \times (1 - 0.4110) = 4\,885\,402\) strikes;</li>
+<li>of them, followed first because a parted strike lay next to them: \(4\,885\,402 - 4\,361\,866 = 523\,536\);</li>
+<li>parted between 95.8 s and 958 s, all together: \(8\,294\,400 \times (0.4213 - 0.4110) = 85\,432\) strikes;</li>
+<li>of these, from the far group: about 3 270; so from the near group about \(85\,432 - 3\,270 = 82\,162\), which is
+\(82\,162 / 523\,536 \approx 16\ \%\) of the near group.</li>
+</ul>
+<p>A strike next to a parted strike is about two hundred times more likely to part late (\(16\ \%\) against \(0.075\ \%\)) than
+one far from any. The late partings sit on the borders of the calm regions. That is the fringe of the leaves at the edge
+of the pool, now counted. (That they sit on the borders is also what the pictures show; Inference, page sec. 42.)</p>
+<p><b>Black means "not within this watch".</b> A strike that has not parted by 958 s is drawn black. It may part at 959 s or
+never. On a calm island the twins hardly drift at all. Every strike starts with both rods hanging, a pose that the motion
+passes through as its own mirror image (<a href="#ch-16">chapter 16</a>), and a twin that differs only in an <i>angle</i> there starts on the very
+same doughnut as its strike, not on a neighbouring one, as far as the offset is small (<a href="#s-17-5">§17.5</a>). The two then turn at the same rhythms, and their gap
+wobbles instead of growing (Inference, <a href="#s-17-5">§17.5</a>). Measured on one calm strike at 75.6 J, the gap grew only seventeenfold in
+958 s, more slowly than in proportion to time (Fact: page sec. 41; <a href="#ch-5">chapter 5</a>, <a href="#s-5-3">§5.3</a>). Whether such a twin ever reaches
+0.1 has not been measured (Open). So black on a calm island means "not parted, and drifting at most very slowly", while black
+next to a fringe may mean "parts soon after the watch". Every map in this part states its watch.</p>
+<figure class="pfig" id="fig-15-1">
+<div class="pfig__plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="Share of the eye parted against the length of the watch"><rect x="70" y="22" width="626" height="262" fill="none" stroke="#d9d0c2"/><line x1="70.0" y1="284" x2="70.0" y2="289" stroke="#6f655f"/><text class="tick" x="70.0" y="303" text-anchor="middle">0.3</text><line x1="158.5" y1="284" x2="158.5" y2="289" stroke="#6f655f"/><text class="tick" x="158.5" y="303" text-anchor="middle">1</text><line x1="239.2" y1="284" x2="239.2" y2="289" stroke="#6f655f"/><text class="tick" x="239.2" y="303" text-anchor="middle">3</text><line x1="327.7" y1="284" x2="327.7" y2="289" stroke="#6f655f"/><text class="tick" x="327.7" y="303" text-anchor="middle">10</text><line x1="408.5" y1="284" x2="408.5" y2="289" stroke="#6f655f"/><text class="tick" x="408.5" y="303" text-anchor="middle">30</text><line x1="497.0" y1="284" x2="497.0" y2="289" stroke="#6f655f"/><text class="tick" x="497.0" y="303" text-anchor="middle">100</text><line x1="577.7" y1="284" x2="577.7" y2="289" stroke="#6f655f"/><text class="tick" x="577.7" y="303" text-anchor="middle">300</text><line x1="666.2" y1="284" x2="666.2" y2="289" stroke="#6f655f"/><text class="tick" x="666.2" y="303" text-anchor="middle">1000</text><line x1="65" y1="284.0" x2="70" y2="284.0" stroke="#6f655f"/><text class="tick" x="62" y="288.0" text-anchor="end">0 %</text><line x1="65" y1="231.6" x2="70" y2="231.6" stroke="#6f655f"/><text class="tick" x="62" y="235.6" text-anchor="end">10 %</text><line x1="65" y1="179.2" x2="70" y2="179.2" stroke="#6f655f"/><text class="tick" x="62" y="183.2" text-anchor="end">20 %</text><line x1="65" y1="126.8" x2="70" y2="126.8" stroke="#6f655f"/><text class="tick" x="62" y="130.8" text-anchor="end">30 %</text><line x1="65" y1="74.4" x2="70" y2="74.4" stroke="#6f655f"/><text class="tick" x="62" y="78.4" text-anchor="end">40 %</text><line x1="65" y1="22.0" x2="70" y2="22.0" stroke="#6f655f"/><text class="tick" x="62" y="26.0" text-anchor="end">50 %</text><text x="383.0" y="328" text-anchor="middle">length of the watch, in seconds (logarithmic)</text><line x1="239.2" y1="259.5" x2="239.2" y2="284.0" stroke="#d9d0c2" stroke-dasharray="3 4"/><line x1="327.7" y1="121.4" x2="327.7" y2="284.0" stroke="#d9d0c2" stroke-dasharray="3 4"/><line x1="493.8" y1="68.6" x2="493.8" y2="284.0" stroke="#d9d0c2" stroke-dasharray="3 4"/><line x1="663.0" y1="63.2" x2="663.0" y2="284.0" stroke="#d9d0c2" stroke-dasharray="3 4"/><polyline fill="none" stroke="#7a1f2b" stroke-width="2" points="239.2,259.5 327.7,121.4 493.8,68.6 663.0,63.2"/><circle cx="239.2" cy="259.5" r="4.5" fill="#1c1518"/><text x="231.2" y="248.5" text-anchor="end">4.68 %</text><circle cx="327.7" cy="121.4" r="4.5" fill="#1c1518"/><text x="319.7" y="110.4" text-anchor="end">31.04 %</text><circle cx="493.8" cy="68.6" r="4.5" fill="#1c1518"/><text x="485.8" y="57.6" text-anchor="end">41.10 %</text><circle cx="663.0" cy="63.2" r="4.5" fill="#1c1518"/><text x="655.0" y="52.2" text-anchor="end">42.13 %</text></svg></div>
+<figcaption><span class="pfig__n">Figure 15.1</span>Share \(\Sigma(t)\) of the window map's 8 294 400 strikes whose twins have parted by the time \(t\), against \(t\) on a logarithmic axis (in seconds), at the four watches 3 s, 10 s, 95.8 s and 958 s; the four measured points (4.68 %, 31.04 %, 41.10 %, 42.13 %) are joined by straight lines, which are not measurements. The window map covers \(|p_1| \le 14.4\) and \(|p_2| \le 8.1\) kg·m²/s. Most of the parting happens between 3 s and 10 s; from 10 s to 95.8 s another 10 points part, and from 95.8 s to 958 s only one more. (Numbers: §15.3 and its Data note 15.1.)</figcaption>
+</figure>
+<h4 id="s-15-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">15.4</span>A short watch can fake a structure</h4>
+<p>A long exposure shows stars a short one misses; a short one can also invent shapes that are not there.</p>
+<p>The first parting-time map of this window (Data note 15.2) watched every strike for only 31.9 s. In its zoomed-in
+pictures the black, not-parted region was cut by fine stripes, and their fractal dimension was measured as 1.68 to 1.71,
+the mark of a fractal border (Fact: page sec. 42; how such a dimension is measured is <a href="#ch-19">chapter 19</a>). One of those zooms, a
+small square \(1/64\) kg m²/s wide near \(\mathbf p = (5.40, 2.03)\) kg m²/s, was then computed again with four strikes per old
+pixel and watched for 95.8 s. In that square 14.8 % of the pixels had been black at 31.9 s; of those black pixels,
+99.77 % now had all four strikes parted, and only 0.010 % of the square stayed black (Fact: Data note 15.2). The stripes
+were strikes whose twins had not yet had time to part. The "dimension" measured where the 31.9 s line happened to fall,
+not a border of the motion.</p>
+<p>This is a statement about the striped zoom, not about the whole window. On the whole window the black hardly shrinks
+between the two watches: 61.19 % at 31.9 s, 58.90 % at 95.8 s (Fact: Data note 15.2). Most of the window's black is calm
+islands, which a longer watch does not erase.</p>
+<p>The rule this teaches (Inference): a border on a map of parting times is a property of the pendulum only where lengthening
+the watch no longer moves it. <a href="#ch-19">Chapter 19</a> measures a border that way.</p>
+<h4 id="s-15-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">15.5</span>The colour scale ★</h4>
+<p>This section is the only place where the colours of the parting-time pictures are defined. Every other chapter, appendix
+B and every station cite it as <a href="#eq-15-5">(15.5)</a>.</p>
+<p><b>What it must do.</b> The parting times on the maps run from a fifth of a second to an hour: the first pair on the disc map
+parts at 0.19 s, the last at 3900 s (Fact: page sec. 54). That is more than four powers of ten. On a scale even in \(t\),
+everything before 100 s, which is 95 % of all partings (Fact: page sec. 54), would be squeezed into the first 2.6 % of the
+bar (\(100/3900\)). So the scale is even
+in the <b>log time</b>, written \(\ln t\) for short,</p>
+<span class="peq" id="eq-15-4"></span>\[ \ln\big(t / 1\ \mathrm s\big), \tag{15.4} \]
+<p>on which equal <i>ratios</i> of time get equal steps: 1 s to 10 s is as long as 100 s to 1000 s.</p>
+<p><b>The position on the colour bar.</b> Each parted strike gets a number \(\mathrm{pos}\) between 0 and 1, its place on the bar, and \(\mathrm{pos}\)
+decides the colour. For \(t^* \le 2000\) s</p>
+<span class="peq" id="eq-15-5"></span>\[ \mathrm{pos} = 0.06 + 0.94\,\Big(1 - \big[\,0.7\,\mathrm{crowd}(t^*) + 0.3\,\mathrm{even}(t^*)\,\big]\Big). \tag{15.5} \]
+<p>The two curves are:</p>
+<ul>
+<li>\(\mathrm{even}(t) = \dfrac{\ln(t/0.3\ \mathrm s)}{\ln(2000\ \mathrm s/0.3\ \mathrm s)}\), held at 0 below 0.3 s and at 1 above 2000 s. It
+is even in \(\ln t\): equal ratios of time, equal steps of colour.</li>
+<li>\(\mathrm{crowd}(t)\) is the share of parted strikes whose parting time is at most \(t\). It follows the partings themselves:
+it rises steeply where many strikes part and slowly where few do, so that the colour changes fastest where the picture
+holds the most points. It was counted once, on the 315 947 parted strikes of a wide picture of the sheet (out to 600 J,
+watched 2000 s), and then <b>frozen</b>: it is the same function on every picture, whatever map or watch the picture shows.</li>
+</ul>
+<p>Both rise from 0 to 1 between 0.3 s and 2000 s, so \(\mathrm{pos}\) falls from 1 (earliest) to 0.06 at 2000 s (latest
+before the tail). The stored scale holds \(\mathrm{pos}\) at 64 times from 0.3 s to 2000 s and joins them by straight lines in
+\(\ln t\) (Fact for the rule, the counting set and the knots: Data note 15.4). What the weights do, measured on the stored
+scale: 53 % of the bar goes to partings between 1 s and 10 s, where most strikes part, against 10 % for 100 s to 1000 s
+(Fact: Data note 15.4).</p>
+<p>The weights say how the bar is shared: seven tenths of it follows where the partings are, three tenths keeps every decade
+of time visible, even a decade in which almost nothing parts.</p>
+<p><b>After 2000 s.</b> A strike can part after 2000 s on a longer watch. Its colour must stay darker than every earlier one and
+must never become black, because black is reserved for "not parted". The tail</p>
+<span class="peq" id="eq-15-6"></span>\[ \mathrm{pos}(t) = \frac{\mathrm{pos}(2000\ \mathrm s)}{1 + \log_{10}(t/2000\ \mathrm s)}, \qquad t &gt; 2000\ \mathrm s, \tag{15.6} \]
+<p>does both. At \(t = 2000\) s the denominator is 1, so the tail joins <a href="#eq-15-5">(15.5)</a> without a jump. Each further factor of ten in
+time adds 1 to the denominator, so \(\mathrm{pos}\) keeps falling, by less and less, and is never zero for any finite \(t\). Check with the
+stored values (Fact: Data note 15.4): \(\mathrm{pos}(2000\ \mathrm s) = 0.06\), so <a href="#eq-15-6">(15.6)</a> gives
+\(\mathrm{pos}(20\,000\ \mathrm s) = 0.06/2 = 0.03\) and \(\mathrm{pos}(200\,000\ \mathrm s) = 0.06/3 = 0.02\), the two stored values. At 958 s the
+stored value is \(\mathrm{pos} = 0.0961\). (The offset 0.06 in <a href="#eq-15-5">(15.5)</a> is there so that the part up to 2000 s ends exactly
+where the tail starts.)</p>
+<p><b>The colours.</b> The position \(\mathrm{pos}\) is turned into a colour along one ramp of reds, from dark to bright, with six
+colour stops evenly placed on the bar and smooth blending between them:</p>
+<table class="ptab">
+<thead><tr><th></th><th>not parted</th><th>latest partings</th><th></th><th></th><th></th><th></th><th>earliest partings</th></tr></thead>
+<tbody>
+<tr><td>at \(\mathrm{pos}\)</td><td>—</td><td>0</td><td>0.2</td><td>0.4</td><td>0.6</td><td>0.8</td><td>1</td></tr>
+<tr><td>colour</td><td>black</td><td><code>#5a000c</code></td><td><code>#6a0010</code></td><td><code>#d01020</code></td><td><code>#ff6b5e</code></td><td><code>#ff9a2e</code></td><td><code>#ffe94a</code></td></tr>
+<tr><td>reads as</td><td>black</td><td>very dark red</td><td>dark red</td><td>red</td><td>light red</td><td>orange</td><td>yellow</td></tr>
+</tbody>
+</table>
+<p>Black means "not parted within the watch". A parted strike runs from dark red (\(\mathrm{pos}\) near 0, the latest partings) through
+red and orange to yellow (\(\mathrm{pos}\) near 1, the earliest). <b>Yellow is first, dark red is last, black has not parted.</b> The
+lightness rises strictly along the ramp, from 16.5 at the dark end to 91.7 at the yellow end (CIELAB lightness, on a scale of 0 to 100) (Fact: Data note
+15.4), so the order of times is also the order from dark to light, and it survives a grey print.</p>
+<p>Why this direction (Opinion): the eye is drawn to light colours first, and the first partings are the strongest chaos;
+the late fringes, the subject of <a href="#ch-19">chapter 19</a>, sit darkly at the borders of the black calm, which is where they are.</p>
+<p>Every parting-time picture and film of this story, <a href="#film-14">Film 14</a> included, uses <a href="#eq-15-5">(15.5)</a>–<a href="#eq-15-6">(15.6)</a> (Data note 15.5).</p>
+<h4 id="s-15-7" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">15.7</span>Checks</h4>
+<p><i>Units and range.</i> \(\ln(t/1\ \mathrm s)\) is a pure number; <a href="#eq-15-5">(15.5)</a> and <a href="#eq-15-6">(15.6)</a> give \(\mathrm{pos} \in (0, 1]\): in <a href="#eq-15-5">(15.5)</a> because
+\(0 \le 0.7\mathrm{crowd} + 0.3\mathrm{even} \le 1\), so \(0.06 \le \mathrm{pos} \le 1\); in <a href="#eq-15-6">(15.6)</a> because \(\mathrm{pos}(2000\ \mathrm s) = 0.06 &gt; 0\)
+and the denominator is at least 1. The bar's shares of Data note 15.4 add up to 93.97 % from 0.3 s to 2000 s, which is
+\(1 - 0.06\) to rounding. ✓</p>
+<p><i>Monotone.</i> \(\mathrm{crowd}\) and \(\mathrm{even}\) both rise with \(\ln t\), so <a href="#eq-15-5">(15.5)</a> falls; <a href="#eq-15-6">(15.6)</a> falls because \(\log_{10}\) rises. A later parting is
+always darker. At \(t = 2000\) s both formulas give \(\mathrm{pos}(2000\ \mathrm s)\): no step in colour.</p>
+<p><i>Counting.</i> <a href="#eq-15-2">(15.2)</a> at 958 s: \(0.4213 \times 8\,294\,400 = 3\,494\,431\) strikes parted on the window map (Inference,
+arithmetic; the stored count is not quoted on the page).</p>
+<h4 id="ch-15-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<ol>
+<li>Use the table of <a href="#s-15-3">§15.3</a> to find what share of the window parts between 10 s and 95.8 s, and how many strikes that is.
+(Answer: 10.06 %, about 834 000 strikes.)</li>
+<li>With <a href="#eq-15-6">(15.6)</a> and \(\mathrm{pos}(2000\ \mathrm s) = 0.06\), find the time at which \(\mathrm{pos} = 0.015\). Explain why no finite time gives
+\(\mathrm{pos} = 0\). (Answer: \(1 + \log_{10}(t/2000) = 4\), \(t = 2\times10^6\) s, about 23 days.)</li>
+<li>A map is watched 31.9 s and shows a black stripe 2 pixels wide. Watched 95.8 s, the stripe is gone. Is the stripe a
+border of the motion? What watch would you need before you call a stripe a border? (Answer in §15.4.)</li>
+<li>Two strikes part at 2 s and 20 s; two others at 200 s and 2000 s. On a scale even in \(t\), which pair is further
+apart in colour? On \(\mathrm{even}\) alone? (Answer: even in \(t\), the second pair, by a factor 100; on \(\mathrm{even}\), both pairs are one
+decade apart and get the same step.)</li>
+</ol>
+<h4 id="ch-15-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<p><b>15.1 The share table.</b> Page sec. 42 and <a href="#fig-15-1">Figure 15.1</a>. The four shares were counted from the stored arrays
+<code>eye_t_3000.npy</code> and the merged full tails, R2 indexes <code>kaggle-v4.json</code>, <code>kaggle-t1.json</code>, <code>kaggle-f-eye1.json</code>,
+<code>kaggle-f-eye2.json</code> in <code>notes/fig13/runs/r2/</code>, recounted in <code>notes/fig13/collection/films/audit/AUDIT.md</code>; the figure is
+drawn by <code>tools/fig13/organiser/part5_figures.py</code>. 0.075 % of 4 361 866: <code>notes/fig13/collection/films/state.md</code>
+(7 December, 19:30). The runs: v4 (every strike to 95.8 s), t1 (the near group to 958 s), f-eye1 and f-eye2 (the far
+group, 4 361 866 strikes, to 958 s); all run on Kaggle with two T4 graphics cards, in 64-bit arithmetic, each run checked against the
+processor on its own sample (page sec. 42). The near-group size 523 536 is derived above, not quoted by the page.
+The map's frame: <code>tools/fig13/kaggle_fractal_deep.py</code> line 50 (<code>eye4k</code>, centre (0, 0), width 28.8 kg m²/s at 3840 × 2160,
+so height 16.2; line 36: "centre and width in kg m^2/s"), lines 92, 96, 104 (the follow-on jobs, same frame);
+<code>notes/fig13/fractal-time/deep/wall-relation.json</code>, key <code>eye</code> (p₁ from −14.4 to 14.4, p₂ from −8.1 to 8.1). An earlier
+text of this chapter gave the whole window, |p₁| ≤ 35.56, |p₂| ≤ 20; that is the figure's window, not this map's frame.</p>
+<p><b>15.2 The short watch.</b> Run A1 (31.9 s, step 1/2400 s) and its derived set ft1 (box dimension 1.68–1.71 of the zooms);
+run v3 (Kaggle <code>fig-13-fractal-time</code> v3, 3 December 2026, <code>F_E5_zoom4long</code>): A1's zoom 4, centre
+(5.404650052, 2.027496781) kg m²/s, width 1/64, 3840 × 2160, step 1/1200 s, watch 300 t₀ = 95.83 s. Not parted at 95.83 s:
+0.010 % (A1 at 31.94 s: 14.8 %); of A1's not-parted pixels, 99.77 % have all four new strikes parted within 95.83 s.
+Whole window, run v4: not parted 58.90 % at 95.83 s against A1's 61.19 % at 31.94 s. Sources: <code>notes/fig13/RUNS.md</code> rows ft1
+and v3; <code>notes/fig13/fractal-time/deep/state.md</code>, sections "Run v3" and "Run v4" (lines 59–75).</p>
+<p><b>15.2a Calm twins.</b> The same-doughnut argument and its measurements are in <a href="#ch-17">chapter 17</a>, Data note 17.5a. The 75.6 J calm
+strike (seventeenfold in 958 s, log-log slope about 0.35): <a href="#ch-5">chapter 5</a>, Data note 3.</p>
+<p><b>15.3 <a href="#fig-15-1">Figure 15.1</a>, caption in physics terms</b> (proposed): "Share \(\Sigma(t)\) of the window map's 8 294 400 strikes whose
+twins have parted by the time \(t\), against \(t\) on a logarithmic axis, at the four watches 3 s, 10 s, 95.8 s and 958 s.
+The curve has nearly stopped rising after 10 s." The storage sentence moves here.</p>
+<p><b>15.4 The colour scale.</b> Approved by Numa on 8 December 2026 (project decision, recorded in the project's memory). The
+scale file is in R2, <code>data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json</code>, index
+<code>notes/fig13/runs/r2/fig13-scale-v2.json</code>; that index records the measured lightness at the six stops (16.51, 20.45, 44.07,
+63.83, 72.61, 91.7), the position (called \(s\) there) at 958 s, 2000 s, 20 000 s and 200 000 s (0.0961, 0.06, 0.03, 0.02), and the share of the bar per
+range of \(t\) (0.3–1 s: 4.87 %; 1–10 s: 53.41 %; 10–100 s: 22.16 %; 100–1000 s: 10.11 %; 1000–2000 s: 3.42 %;
+2000–20 000 s: 3 %). The script named there, <code>tools/fig13/scale/fig13_scale_v2.py</code>, is not in the repository. The R2 file
+itself (<a href="https://phyeinusul.com/r2/data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json">https://phyeinusul.com/r2/data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json</a>, read 12 December 2026) holds the
+rule: <code>s = 0.06 + 0.94 (1 - 0.7 F - 0.3 G)</code> up to 2000 s, "linear in ln t between knots; t &lt; 0.3 s: the first knot";
+F = "share of parted kicks with parting time &lt;= t"; G = "ln(t / 0.3 s) / ln(2000 s / 0.3 s), clamped 0..1"; tail
+<code>0.06 / (1 + log10(t / 2000 s))</code>; 64 knots from (0.3 s, 0.99965) to (2000 s, 0.06); stops at 0, 0.2, 0.4, 0.6, 0.8, 1.0;
+<code>built_from</code>: the wide view of the film <i>The eye, in time</i> (stored window map plus run eyetime1, strikes out to 600 J,
+watched 2000 s; <code>wide_t.bin</code>, index <code>notes/fig13/runs/r2/eye-in-time-film.json</code>), 315 947 parted strikes, t* from
+0.1875 s to 1999.97 s. Its note <code>why_reweighted</code>: version 1 put s(2000 s) at 0.047, so the part up to 2000 s was rescaled
+into [0.06, 1]. The earlier text of this chapter wrote <a href="#eq-15-5">(15.5)</a> without the 0.06 + 0.94 and said crowd was counted on the
+disc map; both corrected from this file. Here crowd = F and even = G. Open point recorded in the index: the darkest parted
+colour reaches only 1.49:1 contrast against black at 2000 s (1.5:1 was asked).</p>
+<p><b>15.5 Which pictures use which scale.</b> The scale of Data note 15.4 colours every parting-time picture and film of the
+story: the pictures of page sec. 54 (Figures 54.2, 54.3) state it, and <a href="#film-14">Film 14</a>'s map and book are painted on it (project
+decision of 12 December 2026; the R2 path of the film as placed on the page is recorded by the page, not here). The film
+data come from <code>tools/fig13/film_watch_data.py</code> and <code>tools/fig13/gift/book3d.html</code>; their numbers on screen are read from
+the stored arrays (page sec. 43: 144 of 144 checks pass for the first render; the repainted film on scale v2 passes 147 of
+147, index <code>notes/fig13/runs/r2/film-combined-v2.json</code>), and the colour is a function of the stored \(t^*\) alone. Axes:
+page sec. 44 defines the book as \((\theta_2, p_2, E)\) and the wall as its plane \(\theta_2 = 0\) with \(p_2\) across and \(E\) up.
+Checked against the film itself (visuals check, 12 December 2026, frame at about 4:48 of the v2 film, scene 32 "The leaf"):
+the screen says "height: energy E in joules, up = more energy" and "colour: parting time t*, the same scale as the map; not
+the height"; the wall is labelled "θ₂ = 0, our map".</p>
+<h4 id="ch-15-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>No outside source is needed for this chapter's algebra. The parting time and the Lyapunov exponent are cited from
+<a href="#ch-5">chapter 5</a> (<a href="#eq-5-8">(5.8)</a>, <a href="#eq-5-5">(5.5)</a>), which carries their sources.</li>
+<li>Project data and code, as in the Data notes above (read in the repository, 12 December 2026).</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-16">
+<h3><span class="psec__n">16</span>Where the strikes sit among all motions</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-16">Back to the story</a></p>
+<h4 id="s-16-2" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">16.2</span>The model</h4>
+<p>All of this is already defined.</p>
+<ul>
+<li>The state is \((\boldsymbol\theta, \mathbf p) = (\theta_1, \theta_2, p_1, p_2)\); the energy is <a href="#eq-1-13">(1.13)</a> with the height
+energy zero when both rods hang:
+<span class="peq" id="eq-16-1"></span>\[ H = \tfrac12\,\mathbf p^{\mathsf T}M(\Delta)^{-1}\mathbf p + U_1(1-\cos\theta_1) + U_2(1-\cos\theta_2),\qquad
+\Delta = \theta_2 - \theta_1 . \tag{16.1} \]
+For the equal rods \(A = \tfrac43\), \(B = \tfrac13\), \(C = \tfrac12\) kg m², \(U_1 = 14.7\) J, \(U_2 = 4.9\) J (<a href="#ch-1">chapter 1</a>).</li>
+<li>A motion stays on its <b>floor</b>, \(H = E\) <a href="#eq-4-2">(4.2)</a>.</li>
+<li>The <b>strobe</b> flashes when \(\theta_1 = 0\) with the upper rod turning one chosen way; it records \((\theta_2, p_2)\)
+<a href="#eq-4-5">(4.5)</a>. The flash-to-flash map is the return map \(\mathcal P\) <a href="#eq-4-8">(4.8)</a>.</li>
+<li>A <b>strike</b> is the state \(\theta_1 = \theta_2 = 0\) with momenta \((p_1, p_2)\); its energy is \(E = K(p_1,p_2)\), <a href="#eq-1-17">(1.17)</a>,
+<a href="#eq-1-18">(1.18)</a> <a href="#eq-2-1">(2.1)</a>.</li>
+<li>The <b>mirror</b> <a href="#eq-1-19">(1.19)</a> is \((\boldsymbol\theta, \mathbf p) \to (-\boldsymbol\theta, -\mathbf p)\) <a href="#eq-1-19">(1.19)</a>; the
+<b>time reversal</b> <a href="#eq-1-20">(1.20)</a> is \(R: (\boldsymbol\theta, \mathbf p, t) \to (-\boldsymbol\theta, \mathbf p, -t)\)
+<a href="#eq-1-20">(1.20)</a>. It is time reversal <i>with the mirror</i>: the reversal a physicist first thinks of, \(\mathbf p \to -\mathbf p\)
+at fixed angles, is \(R\) followed by the mirror <a href="#eq-1-19">(1.19)</a>. This chapter proves what <a href="#eq-1-20">(1.20)</a> states and uses it.</li>
+</ul>
+<h4 id="s-16-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">16.3</span>The leaf: which momenta a flash allows</h4>
+<p>At a flash \(\theta_1 = 0\), so \(\Delta = \theta_2\) and \(\cos\Delta = \cos\theta_2\). Write \(c = \cos\theta_2\) and
+\(\det M = AB - C^2c^2\) (it lies between 0.194 and 0.444 kg² m⁴ for the equal rods). Put \(\theta_1 = 0\) into
+<a href="#eq-16-1">(16.1)</a> and use the inverse matrix <a href="#eq-1-12">(1.12)</a>:</p>
+<span class="peq" id="eq-16-2"></span>\[ E = \frac{B\,p_1^2 - 2Cc\,p_1p_2 + A\,p_2^2}{2\det M} + U_2(1 - \cos\theta_2). \tag{16.2} \]
+<p>It is nothing new: it is the energy <a href="#eq-1-13">(1.13)</a> evaluated on the strobe, with the height energy zero when both rods hang
+(Data note 16.2a).</p>
+<p><b>The motion energy left at the flash.</b> Move the height term to the left and name what remains,</p>
+<span class="peq" id="eq-16-3"></span>\[ E_k(\theta_2) = E - U_2(1-\cos\theta_2). \tag{16.3} \]
+<p>It is the energy of motion the pendulum has at that flash: the total, less what it costs to lift the lower rod to the
+angle \(\theta_2\).</p>
+<p><b>Solve for \(p_1\).</b> Multiply <a href="#eq-16-2">(16.2)</a> by \(2\det M\) and collect the powers of \(p_1\):</p>
+\[ B\,p_1^2 - 2Cc\,p_2\,p_1 + \big(A\,p_2^2 - 2\det M\,E_k\big) = 0 . \]
+<p>The two roots are</p>
+<span class="peq" id="eq-16-3a"></span>\[ p_1 = \frac{Cc\,p_2 \pm \sqrt{\mathcal D}}{B},\qquad
+   \mathcal D = C^2c^2p_2^2 - B\big(A\,p_2^2 - 2\det M\,E_k\big). \tag{16.3a} \]
+<p>Simplify the discriminant \(\mathcal D\). Its \(p_2^2\) terms are \((C^2c^2 - AB)\,p_2^2 = -\det M\,p_2^2\), so</p>
+<span class="peq" id="eq-16-4"></span>\[ \mathcal D = \det M\,\big(2B\,E_k - p_2^2\big). \tag{16.4} \]
+<p><b>Which root is which.</b> The upper rod's speed is the first of Hamilton's equations, <a href="#eq-1-14">(1.14)</a>, \(\dot\theta_1 = \partial H/\partial p_1\).
+At the flash this is</p>
+\[ \dot\theta_1 = \frac{B\,p_1 - Cc\,p_2}{\det M}. \]
+<p>Put in the root: \(B p_1 - Cc\,p_2 = \pm\sqrt{\mathcal D}\). So</p>
+<span class="peq" id="eq-16-5"></span>\[ \dot\theta_1 = \pm\frac{\sqrt{\mathcal D}}{\det M} = \pm\sqrt{\frac{2B\,E_k - p_2^2}{\det M}} . \tag{16.5} \]
+<p>The plus root is the upper rod passing the bottom one way, the minus root the other way. Choosing one root is choosing the
+strobe's "one chosen way".</p>
+<p><b>What the leaf covers.</b> A flash exists only where \(\mathcal D \ge 0\). Since \(\det M &gt; 0\), <a href="#eq-16-4">(16.4)</a> asks</p>
+\[ p_2^2 \le 2B\,E_k(\theta_2) = 2B\big[E - U_2(1-\cos\theta_2)\big]. \]
+<p><i>Picture.</i> On the edge of the leaf, \(\dot\theta_1 = 0\): the upper rod is momentarily still at the bottom. Then the lower
+rod carries all the motion, \(p_2 = B\dot\theta_2\), and its energy of motion is \(\tfrac12 B\dot\theta_2^2 = p_2^2/(2B)\). The
+edge is where that energy uses up all of \(E_k\). Inside the leaf the upper rod moves too, and the two roots tell which way.</p>
+<p><i>Check, equal rods, \(\theta_2 = 0\):</i> \(p_2^2 \le \tfrac23 E\). At the stored leaf's 91.06 J, \(|p_2| \le \sqrt{60.71} = 7.79\) kg m²/s, the range of the stored leaf's middle column (Data note 16.2).</p>
+<p><b>The two roots are one picture.</b> The mirror <a href="#eq-1-19">(1.19)</a> sends \((\theta_1, \theta_2, p_1, p_2)\) to \((-\theta_1, -\theta_2, -p_1, -p_2)\). It keeps \(\theta_1 = 0\), keeps \(E\) (the energy is even in \(\boldsymbol\theta\) and quadratic in \(\mathbf p\)), and by
+<a href="#eq-16-5">(16.5)</a> with \(p_1, p_2 \to -p_1, -p_2\) it flips the sign of \(\dot\theta_1\). So the leaf of the minus root is the leaf of the
+plus root turned half a turn about its centre, \((\theta_2, p_2) \to (-\theta_2, -p_2)\). The stored leaf is the minus
+root, \(\dot\theta_1 &lt; 0\) (Data note 16.2); <a href="#ch-4">chapter 4</a>'s strobe takes the plus root; they show the same thing.</p>
+<h4 id="s-16-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">16.4</span>The wall: the strikes stood on edge ★</h4>
+<p>Every strike starts with \(\theta_1 = \theta_2 = 0\). That is a flash (\(\theta_1 = 0\)) whose lower rod hangs
+(\(\theta_2 = 0\)). So every strike is a point of the line \(\theta_2 = 0\) of the leaf of its own energy, on the branch
+given by the sign of its \(\dot\theta_1\). Collect them over all energies, and the strikes fill the part of the plane
+\(\theta_2 = 0\) above the bowl (below), once on each branch: the wall.</p>
+<p><b>The fold.</b> The renaming below sends two strikes to each wall point \((p_2, E)\), the two roots of <a href="#eq-16-3a">(16.3a)</a>: one with
+\(\dot\theta_1 &gt; 0\), one with \(\dot\theta_1 &lt; 0\). So a book of one branch holds only half the sheet, the strikes on one side of
+the line \(\dot\theta_1 = 0\). The other half is not lost: the mirror <a href="#eq-1-19">(1.19)</a> sends a strike \((p_1, p_2)\) with \(\dot\theta_1 &gt; 0\)
+to the strike \((-p_1, -p_2)\) with the same energy and \(\dot\theta_1 &lt; 0\), which sits on the same wall at \((-p_2, E)\). So the
+wall of one branch is the whole sheet folded along the line \(\dot\theta_1 = 0\), with the far half turned through its centre
+first. The fold line is the bowl, the wall's lower edge.</p>
+<p>To draw the sheet of strikes as the wall, each strike \((p_1, p_2)\) must be renamed by its wall coordinates \((p_2, E)\) and
+its side, the sign of \(\dot\theta_1\). Here is the renaming, one step at a time.</p>
+<p><i>Energy.</i> \(E = K(p_1, p_2)\) by <a href="#eq-1-18">(1.18)</a>.</p>
+<p><i>Side.</i> At \(\boldsymbol\theta = 0\), \(c = 1\) and \(\det M = AB - C^2 = \tfrac49 - \tfrac14 = \tfrac{7}{36}\) kg² m⁴, so</p>
+<span class="peq" id="eq-16-6"></span>\[ \dot\theta_1 = \frac{B\,p_1 - C\,p_2}{AB - C^2} = \frac{36}{7}\Big(\frac{p_1}{3} - \frac{p_2}{2}\Big)
+   = \frac{12}{7}\,p_1 - \frac{18}{7}\,p_2 . \tag{16.6} \]
+<p>It vanishes on the line \(p_1 = \tfrac{C}{B}p_2 = \tfrac32 p_2\), the line that cuts the sheet into its two sides <a href="#eq-2-5">(2.5)</a>.
+Strikes on one side leave the upper rod swinging one way, those on the other side the other way.</p>
+<p><i>Back from \((p_2, E)\) to \(p_1\).</i> For given \(p_2\) and \(E\), the roots <a href="#eq-16-3a">(16.3a)</a> with <a href="#eq-16-4">(16.4)</a> at \(\theta_2 = 0\) (\(c = 1\),
+\(E_k = E\)) give the two strikes</p>
+\[ p_1 = \tfrac32\,p_2 \pm \tfrac{\sqrt{\mathcal D}}{B} = \tfrac32\,p_2 \pm 3\sqrt{\tfrac{7}{36}\big(\tfrac23E - p_2^2\big)}
+   = \tfrac32\,p_2 \pm \tfrac{7}{12}\sqrt{\tfrac{24}{7}E - \tfrac{36}{7}p_2^2}. \]
+<p>(Last step, in terms of the one quantity \(\tfrac23E - p_2^2\): on the left \(3\sqrt{\tfrac{7}{36}(\tfrac23E - p_2^2)} = \tfrac{\sqrt7}{2}\sqrt{\tfrac23E - p_2^2}\);
+on the right \(\tfrac{24}{7}E - \tfrac{36}{7}p_2^2 = \tfrac{36}{7}(\tfrac23E - p_2^2)\), so \(\tfrac{7}{12}\sqrt{\tfrac{36}{7}(\tfrac23E - p_2^2)} = \tfrac{7}{12}\cdot\tfrac{6}{\sqrt7}\sqrt{\tfrac23E - p_2^2} = \tfrac{\sqrt7}{2}\sqrt{\tfrac23E - p_2^2}\). The same.) The stored wall was drawn with
+this formula (Data note 16.1).</p>
+<p><b>The bowl.</b> The wall has a lower edge: at a given \(p_2\) there is a cheapest strike. Two ways to find it, and they must
+agree.</p>
+<p><i>From the leaf's edge.</i> Strikes exist where \(\mathcal D \ge 0\), that is \(E \ge p_2^2/(2B) = \tfrac32 p_2^2\).</p>
+<p><i>By minimising the energy.</i> Hold \(p_2\) fixed and minimise <a href="#eq-1-18">(1.18)</a> over \(p_1\):
+\(\partial K/\partial p_1 = \tfrac{12}{7}p_1 - \tfrac{18}{7}p_2 = 0\), so \(p_1 = \tfrac32 p_2\), and</p>
+<span class="peq" id="eq-16-7"></span>\[ K_{\min}(p_2) = \tfrac67\big(\tfrac32p_2\big)^2 - \tfrac{18}{7}\big(\tfrac32p_2\big)p_2 + \tfrac{24}{7}p_2^2
+   = \Big(\tfrac{27}{14} - \tfrac{54}{14} + \tfrac{48}{14}\Big)p_2^2 = \tfrac32\,p_2^2 . \tag{16.7} \]
+<p>Both give \(\tfrac32 p_2^2\) <a href="#eq-2-6">(2.6)</a>. They must: \(\partial K/\partial p_1\) is <a href="#eq-16-6">(16.6)</a> itself, because
+\(\dot\theta_1 = \partial H/\partial p_1\). The cheapest strike for a given \(p_2\) is the one that leaves the upper rod still,
+and it sits on the line between the two sides. In words: to set the lower rod turning with momentum \(p_2\) costs at least
+\(\tfrac32 p_2^2\) joules, and the cheapest way does not move the upper rod at all.</p>
+<p><b>Wall and leaf meet on one line.</b> A leaf is the horizontal floor at height \(E\) in the book; the wall is the upright plane
+\(\theta_2 = 0\). They cross along the line \(\theta_2 = 0\) of that leaf, which is the wall's row at height \(E\). Two stored
+pictures, made by different runs on different grids, can be compared there. At 91.06 J the stored wall and the stored leaf
+give the same verdict, parted within 319 s or not, on 98.0 to 98.2 % of that line; their parting times differ by a median
+factor of 1.23 to 1.25 (Fact: Data note 16.3). The grids do not sample quite the same states. The leaf's middle columns lie
+0.0008 rad from \(\theta_2 = 0\), eight times the twin's offset of \(10^{-4}\). The wall's rows nearest the leaf are rings at
+91.0, 91.1 and 91.2 J, so the nearest lies 0.04 J off (Fact, same note). At fixed \(p_2\) an energy step \(dE\) moves the strike
+by \(dp_1 = dE/\dot\theta_1\), because \(\partial K/\partial p_1 = \dot\theta_1\) <a href="#eq-16-6">(16.6)</a>; in the middle of the line
+\(|\dot\theta_1| \approx \sqrt{2BE/\det M} = \sqrt{312} \approx 18\) rad/s by <a href="#eq-16-5">(16.5)</a>, so 0.04 J moves \(p_1\) by about
+0.002 kg m²/s, twenty times the twin's offset in the units of the gap (<a href="#ch-5">chapter 5</a>) (Inference, arithmetic). A parting time
+depends on its starting state at that scale (<a href="#ch-5">chapter 5</a>), so a factor of 1.23 is what two neighbouring samples give
+(Inference).</p>
+<h4 id="s-16-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">16.5</span>Time reversal ★</h4>
+<p><b>The claim.</b> Run a film of the pendulum backwards <i>and</i> look at it in a mirror held across the pin, so that every angle
+changes sign. What you see is again a possible motion of the pendulum. In symbols: if \((\boldsymbol\theta(t), \mathbf p(t))\) solves Hamilton's equations, so does</p>
+<span class="peq" id="eq-16-8"></span>\[ \boldsymbol\theta_R(t) = -\boldsymbol\theta(-t),\qquad \mathbf p_R(t) = \mathbf p(-t). \tag{16.8} \]
+<p>(The label \(R\) marks the reversed motion.)</p>
+<p><b>Why, one step at a time.</b> Everything follows from one property of <a href="#eq-16-1">(16.1)</a>: the energy depends on the angles only through
+\(\cos\theta_1\), \(\cos\theta_2\) and \(\cos\Delta\), and cosine is even. So</p>
+<span class="peq" id="eq-16-9"></span>\[ H(-\boldsymbol\theta, \mathbf p) = H(\boldsymbol\theta, \mathbf p). \tag{16.9} \]
+<p>Differentiate <a href="#eq-16-9">(16.9)</a>. The derivative in \(\mathbf p\) is unchanged, and the derivative in \(\boldsymbol\theta\) changes sign
+(chain rule, inner derivative \(-1\)):</p>
+<span class="peq" id="eq-16-10"></span>\[ \frac{\partial H}{\partial\mathbf p}(-\boldsymbol\theta, \mathbf p) = \frac{\partial H}{\partial\mathbf p}(\boldsymbol\theta, \mathbf p),\qquad
+   \frac{\partial H}{\partial\boldsymbol\theta}(-\boldsymbol\theta, \mathbf p) = -\frac{\partial H}{\partial\boldsymbol\theta}(\boldsymbol\theta, \mathbf p). \tag{16.10} \]
+<p>Now check the two equations of <a href="#eq-1-14">(1.14)</a> for <a href="#eq-16-8">(16.8)</a>. Write \(t' = -t\) for the reversed time.</p>
+<p><i>Angles.</i> \(\dfrac{d\boldsymbol\theta_R}{dt} = -\dfrac{d}{dt}\boldsymbol\theta(-t) = +\dot{\boldsymbol\theta}(t') = \dfrac{\partial H}{\partial\mathbf p}(\boldsymbol\theta(t'), \mathbf p(t')) = \dfrac{\partial H}{\partial\mathbf p}(\boldsymbol\theta_R(t), \mathbf p_R(t))\), by the first half of <a href="#eq-16-10">(16.10)</a>. ✓</p>
+<p><i>Momenta.</i> \(\dfrac{d\mathbf p_R}{dt} = \dfrac{d}{dt}\mathbf p(-t) = -\dot{\mathbf p}(t') = +\dfrac{\partial H}{\partial\boldsymbol\theta}(\boldsymbol\theta(t'), \mathbf p(t')) = -\dfrac{\partial H}{\partial\boldsymbol\theta}(\boldsymbol\theta_R(t), \mathbf p_R(t))\), by the second half. ✓</p>
+<p>Two signs cancel in each line: one from running time backwards, one from the mirror. Note what the first line says: the
+angular speeds \(\dot\theta_i\) keep their sign under \(R\), because both the angle and the time flip.</p>
+<p><i>In the equations of motion <a href="#eq-1-15">(1.15)</a></i>, the same check by eye: the right-hand side of \(\dot{\boldsymbol\theta}\) holds only
+\(\mathbf p\) and \(\cos\Delta\), unchanged; the right-hand side of \(\dot{\mathbf p}\) holds \(\sin\theta_1\), \(\sin\theta_2\),
+\(\sin\Delta\), each of which changes sign, while \(\dot\theta_1\dot\theta_2\) does not; and the left-hand side \(\dot{\mathbf p}\)
+changes sign because time runs backwards. Both sides flip together.</p>
+<p><b>Its fixed set: four planes.</b> Which states does \(R\) leave alone? \(R(\boldsymbol\theta, \mathbf p) = (\boldsymbol\theta, \mathbf p)\) asks \(-\theta_i = \theta_i\) <i>as an angle</i>, that is up to whole turns: \(2\theta_i = 0\) or \(2\pi\), so
+\(\theta_i = 0\) or \(\pi\). The momenta are free. So the fixed set is</p>
+<span class="peq" id="eq-16-11"></span>\[ \mathrm{Fix}(R) = \{(\theta_1, \theta_2) \in \{0, \pi\}^2,\ \mathbf p \text{ arbitrary}\}, \tag{16.11} \]
+<p>four planes in the four-dimensional state space, one for each pose with both rods vertical: both down (the strikes), upper
+down and lower up, upper up and lower down, both up. This is <a href="#eq-1-20">(1.20)</a> <a href="#eq-1-20">(1.20)</a>. Note that \(-\pi\) and \(\pi\) are the same
+angle, so the fixed set is four planes, not one (Data note 16.2a). <b>The strikes are one of the four fixed planes.</b></p>
+<p><b>A motion through a fixed plane is its own reversal.</b> Let a motion pass a state \(\mathbf z_0 \in \mathrm{Fix}(R)\) at
+\(t = 0\). Build the reversed motion <a href="#eq-16-8">(16.8)</a> from it. At \(t = 0\) it starts at \(R \mathbf z_0 = \mathbf z_0\), the same state. Hamilton's
+equations have one solution per starting state, so the two motions are the same:</p>
+\[ \boldsymbol\theta(-t) = -\boldsymbol\theta(t),\qquad \mathbf p(-t) = \mathbf p(t). \]
+<p>In words: what a struck pendulum does after the strike is what it did before, played backwards in the mirror. Every strike
+motion is symmetric. (Devaney calls such orbits <i>symmetric</i>; Sources, Devaney 1976 §1.)</p>
+<p><b>Two fixed planes make a period.</b> Let the same motion meet a fixed plane again at a time \(t_h &gt; 0\). The argument above,
+run about \(t_h\) instead of 0, gives \(\mathbf z(t_h + t') = R\,\mathbf z(t_h - t')\) for every \(t'\); about 0 it gave
+\(\mathbf z(-t'') = R\,\mathbf z(t'')\) for every \(t''\). Write \(t_h - t' = -(t' - t_h)\) and use the second relation with \(t'' = t' - t_h\), then
+\(R^2 = 1\):</p>
+<p>\[ \mathbf z(t_h + t') = R\,\mathbf z\big(-(t' - t_h)\big) = R\,R\,\mathbf z(t' - t_h) = \mathbf z(t' - t_h). \]
+With \(t'' = t' - t_h\): \(\mathbf z(t'' + 2t_h) = \mathbf z(t'')\) for all \(t''\). The
+motion is periodic with period \(2t_h\). So a struck pendulum that later passes again through a pose with both rods vertical
+repeats itself for ever. Conversely, a symmetric periodic motion meets the fixed set exactly twice in each period (Sources:
+Devaney 1976, after Proposition 4.3). These are the simplest calm motions, and they are tied to the fixed planes.</p>
+<h4 id="s-16-6" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">16.6</span>The reversal on the leaf ★</h4>
+<p><b>\(R\) maps the leaf to itself.</b> \(R\) keeps \(\theta_1 = 0\) (since \(-0 = 0\)). It keeps the sign of \(\dot\theta_1\) (first
+line of the check in <a href="#s-16-5">§16.5</a>). And it keeps \(E\), by <a href="#eq-16-9">(16.9)</a>. So \(R\) maps the leaf of energy \(E\), on the chosen branch, to
+itself, by</p>
+\[ (\theta_2, p_2) \to (-\theta_2, p_2): \]
+<p>a reflection in the line \(\theta_2 = 0\), which is also a reflection in the line \(\theta_2 = \pi\) (because \(-\pi = \pi\)).
+The leaf has <b>two mirror lines</b>: the middle line, lower rod hanging, which is the wall's row; and the side edge
+\(\theta_2 = \pm\pi\), lower rod straight up. They are where the leaf meets the fixed planes <a href="#eq-16-11">(16.11)</a> with \(\theta_1 = 0\).</p>
+<p><b>\(R\) turns the strobe map into its inverse.</b> Let \(\mathbf z\) be a flash and \(\mathcal P \mathbf z\) the next flash, a time \(t_r\) later.
+Reverse the piece of motion from \(\mathbf z\) to \(\mathcal P \mathbf z\): by <a href="#s-16-5">§16.5</a> it is a motion that starts at \(R\mathcal P \mathbf z\) and reaches
+\(R \mathbf z\) after the same time \(t_r\), with no flash in between (a flash in between would be the reversal of a flash between \(\mathbf z\)
+and \(\mathcal P \mathbf z\), and there is none). So the next flash after \(R\mathcal P \mathbf z\) is \(R \mathbf z\):</p>
+<span class="peq" id="eq-16-12"></span>\[ \mathcal P(R\,\mathcal P\,\mathbf z) = R\,\mathbf z\quad\Longrightarrow\quad R\,\mathcal P\,R = \mathcal P^{-1}. \tag{16.12} \]
+<p>(Second step: apply \(R\) on the left of \(\mathcal P R \mathcal P = R\) and use \(R^2 = 1\): \(R\mathcal P R\mathcal P = 1\), so
+\(R\mathcal P R\) undoes \(\mathcal P\).) A map with <a href="#eq-16-12">(16.12)</a> is called <b>reversible</b>. Equivalently, \(R\mathcal P\) satisfies
+\((R\mathcal P)^2 = R\mathcal P R\mathcal P = 1\), so \(\mathcal P = R\,(R\mathcal P)\) is a product of two reflections, the form Devaney's §4 starts
+from.</p>
+<p><i>Consequence for the pictures.</i> If a curve of dots is invariant under \(\mathcal P\), its reflection by \(R\) is invariant under
+\(\mathcal P^{-1}\), hence under \(\mathcal P\) as well. So the reflection of an island is an island, and the reflection of the
+sea is sea. That is a statement about the whole motion, forwards and backwards for ever. A parting time is not: it watches
+only the <i>future</i> of a state, and by <a href="#eq-16-8">(16.8)</a> the future of \(R\mathbf z\) is the mirror image of the <i>past</i> of \(\mathbf z\).
+Deep inside an island or the sea, past and future behave alike; near an island's edge, over a finite watch, they need not.
+The stored leaf gives the same verdict at reflected points on <b>99.81 %</b> of its 8 062 820 states (Fact: Data note 16.2).
+The rest has two causes (Inference): the verdict at \(R\mathbf z\) is about the motion <i>before</i> \(\mathbf z\), which over 319 s
+need not match the motion after it near an island's edge; and the twin of a state sits \(10^{-4}\) rad further round in
+\(\theta_1\), while the reflection of that twin is not the twin of the reflection (same reason as the next paragraph).</p>
+<p><b>The other symmetry.</b> The mirror <a href="#eq-1-19">(1.19)</a> maps the sheet of strikes onto itself through its centre,
+\((p_1, p_2) \to (-p_1, -p_2)\). The stored window map gives the same verdict at the two points on 99.95 % of the strikes,
+but the same \(t^*\) on only 62.0 % (Fact: Data note 16.4). The motion is exactly symmetric. The twin is not: the image of
+the twin \(\theta_1 + 10^{-4}\) is a twin at \(\theta_1 - 10^{-4}\), a different twin, and \(t^*\) depends on which twin is
+used, by a burst rather than by its verdict (<a href="#ch-5">chapter 5</a>).</p>
+<h4 id="s-16-7" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">16.7</span>Why the wall is darker than the floor</h4>
+<p><b>The data.</b> On the whole leaf at 91.06 J, 95.9 % of the states part within 319 s. On its middle line, the line of
+strikes, only 40.4 % do. Step off the line and the share climbs: 51 % at 0.01 rad, 73 % at 0.02, 76 % at 0.05, 80 % at
+0.1, 84 % at 0.2 and 96 % at 0.5 rad (Fact: Data note 16.2). The wall is a far calmer place than a typical line of the leaf.</p>
+<p><b>Why the islands sit on the mirror lines.</b> Take one calm island, a connected region of the leaf whose twins do not part. By
+<a href="#s-16-6">§16.6</a> its reflection is also an island. Two cases:</p>
+<ol>
+<li>The island is its own reflection. Pick a point \(\mathbf z\) in it on one side of the mirror lines; its image \(R\mathbf z\) is in the
+island too, on the other side. The two sides of the leaf (the strips \(0 &lt; \theta_2 &lt; \pi\) and \(-\pi &lt; \theta_2 &lt; 0\))
+are separated by the two mirror lines, so any path inside the island from \(\mathbf z\) to \(R\mathbf z\) must cross one of them. The
+island straddles a mirror line. (Fact: this step is plain topology.)</li>
+<li>It is not; then it has a twin island on the other side, and the two form a reflected pair.</li>
+</ol>
+<p>Which case is common? An island surrounds a periodic motion that is stable. Symmetric periodic motions of a reversible
+system are not rare accidents: they come in one-parameter families, and they meet the fixed set (Devaney 1976, sections 4
+and 7). Stable periodic motions that are not symmetric also exist; they come in mirror pairs (Devaney, after
+Proposition 4.3), and their islands are of the second kind. The theory alone does not say which kind is more common here.
+We expect most of the large islands to be of the first kind and to straddle the mirror lines (Inference; the data below
+test it).</p>
+<p><b>The data say so directly.</b> Of the 2 414 separate black regions (twins not parted within 319 s) of the stored leaf, only
+22 cross the middle line, and those 22 hold 57 % of all the black (Fact: Data note 16.5). A few large islands strung on the
+mirror line, like beads on a string, carry most of the calm.</p>
+<p><b>What it means for the strikes.</b> All strikes lie on a mirror line. They pass through the symmetric islands along the
+islands' own axis of symmetry. A line laid across the leaf at random would mostly miss them. That is why
+the sheet of strikes of Parts I and II has so much more order than a typical slice of the pendulum's motion (Inference,
+supported by the shares above).</p>
+<h4 id="s-16-8" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">16.8</span>Checks</h4>
+<ul>
+<li><i>Units of <a href="#eq-16-2">(16.2)</a>.</i> \(p^2/\det M\): (kg m²/s)²/(kg² m⁴) = 1/s²; times \(B\) (kg m²) gives kg m²/s² = J. ✓ \(U_2(1 - \cos\theta_2)\)
+is in J. ✓</li>
+<li><i>Units of <a href="#eq-16-5">(16.5)</a>.</i> \((2BE_k - p_2^2)/\det M\): (kg m² · J)/(kg² m⁴) = (kg m²)²/s² /(kg² m⁴) = 1/s². Square root: rad/s. ✓</li>
+<li><i>Limit \(\theta_2 = 0\):</i> <a href="#eq-16-2">(16.2)</a> becomes <a href="#eq-1-17">(1.17)</a> with \(\det M = AB - C^2\), and \(E_k = E\): the leaf's middle line is the
+strikes. ✓</li>
+<li><i>Edge = bowl:</i> the leaf's edge at \(\theta_2 = 0\), \(p_2^2 = 2BE\), is the bowl <a href="#eq-16-7">(16.7)</a>, \(E = \tfrac32 p_2^2\) with \(B = \tfrac13\). ✓</li>
+<li><i><a href="#eq-16-6">(16.6)</a> and <a href="#eq-16-7">(16.7)</a> agree</i> because \(\partial K/\partial p_1 = \dot\theta_1\) (Hamilton). ✓</li>
+<li><i>Reversal:</i> \(R\) applied twice is the identity; \(R\) keeps \(H\); <a href="#eq-16-10">(16.10)</a> gives both of Hamilton's equations. Checked
+symbolically for the full equations (Data note 16.6).</li>
+<li><i>Stored data:</i> same verdict at reflected points 99.81 % on the leaf (reversal), at mirrored points 99.95 % on the sheet (mirror <a href="#eq-1-19">(1.19)</a>); wall against leaf 98.0–98.2 %.</li>
+</ul>
+<h4 id="s-16-9" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">16.9</span>Worked example</h4>
+<p>A strike with \(p_2 = 4\) kg m²/s. Cheapest energy <a href="#eq-16-7">(16.7)</a>: \(K_{\min} = \tfrac32\cdot 16 = 24\) J, at \(p_1 = \tfrac32\cdot4 = 6\)
+kg m²/s, upper rod still: <a href="#eq-16-6">(16.6)</a> gives \(\tfrac{12}{7}\cdot 6 - \tfrac{18}{7}\cdot 4 = \tfrac{72 - 72}{7} = 0\). ✓</p>
+<p>The same \(p_2\) at \(E = 91.06\) J: the two strikes are \(p_1 = 6 \pm \tfrac{7}{12}\sqrt{\tfrac{24}{7}\cdot 91.06 - \tfrac{36}{7}\cdot16} = 6 \pm \tfrac{7}{12}\sqrt{312.21 - 82.29} = 6 \pm \tfrac{7}{12}\cdot 15.163 = 6 \pm 8.845\), so
+\(p_1 = 14.85\) or \(-2.85\) kg m²/s. Check the energy of the second with <a href="#eq-1-18">(1.18)</a>:
+\(\tfrac67(8.12) - \tfrac{18}{7}(-2.85)(4) + \tfrac{24}{7}(16) = 6.96 + 29.31 + 54.86 = 91.13\) J, equal to 91.06 J within the
+rounding of \(p_1\) to two decimals. ✓ The second strike has \(\dot\theta_1 = \tfrac{12}{7}(-2.85) - \tfrac{18}{7}(4) = -15.2\)
+rad/s, negative: it is on the stored leaf's branch, on its middle line at \(p_2 = 4\).</p>
+<h4 id="ch-16-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<ol>
+<li>Show from <a href="#eq-1-18">(1.18)</a> that the strike with \(p_1 = \tfrac32 p_2\) has \(K = \tfrac32 p_2^2\), and that every other strike with
+the same \(p_2\) costs more. (Hint: \(K\) is a parabola in \(p_1\) with positive leading coefficient \(\tfrac67\).)
+<i>Answer:</i> <a href="#eq-16-7">(16.7)</a>; \(K - K_{\min} = \tfrac67\big(p_1 - \tfrac32 p_2\big)^2 \ge 0\).</li>
+<li>(Page problem 3, rewritten.) Check that \(t \to -t\), \(\boldsymbol\theta \to -\boldsymbol\theta\), \(\mathbf p \to \mathbf p\)
+leaves the equation for \(\dot p_2\) in <a href="#eq-1-15">(1.15)</a> unchanged. Which states does this reversal leave fixed? Show that the
+strikes are one of four such planes, and name the poses of the other three.
+<i>Answer:</i> each side of \(\dot p_2 = -C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_2\sin\theta_2\) changes sign (<a href="#s-16-5">§16.5</a>). The
+fixed states have \(\theta_1, \theta_2 \in \{0, \pi\}\), any momenta <a href="#eq-16-11">(16.11)</a>: both rods down (strikes); upper down, lower
+up; upper up, lower down; both up.</li>
+<li>A strike motion reaches the pose "upper rod down, lower rod straight up" at \(t = 1.7\) s. What can you say about the
+motion? <i>Answer:</i> it is periodic with period 3.4 s (<a href="#s-16-5">§16.5</a>, two fixed planes).</li>
+<li>On the leaf at 91.06 J, how far can \(|p_2|\) go at \(\theta_2 = \pi\)? <i>Answer:</i> \(E_k = 91.06 - 2\cdot4.9 = 81.26\) J,
+\(|p_2| \le \sqrt{\tfrac23\cdot81.26} = 7.36\) kg m²/s.</li>
+<li>Show that \(R\mathcal P\) is an involution, \((R\mathcal P)^2 = 1\), using <a href="#eq-16-12">(16.12)</a>. If a strobe point lies on a mirror line of \(R\)
+and \(\mathcal P\) maps it onto that line again, what is its period? <i>Answer:</i> \((R\mathcal P)^2 = R\mathcal P R\mathcal P = \mathcal P^{-1}\mathcal P = 1\). A point \(\mathbf z\) with \(R\mathbf z = \mathbf z\) and \(R\mathcal P \mathbf z = \mathcal P \mathbf z\): the first step of
+<a href="#eq-16-12">(16.12)</a>, \(\mathcal P(R\mathcal P \mathbf z) = R\mathbf z\), becomes \(\mathcal P(\mathcal P \mathbf z) = \mathbf z\). Period 2 (or 1).</li>
+</ol>
+<h4 id="ch-16-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<p><b>16.1 The wall.</b> Drawn by <code>tools/fig13/wall_data.py</code> (lines 1–9 state the renaming (p₁, p₂) → (p₂, E, side) and the
+roots p₁ = 1.5 p₂ ∓ (7/12)√((24/7)E − (36/7)p₂²); lines 30–42 build the wall from the energy rings of run r1, every second
+ring, 0.2 J per row, the branch θ̇₁ &lt; 0 (the code's <code>w1 &lt; 0</code>), watched 958 s). On the page, the wall's colours follow the scale of <a href="#ch-15">chapter 15</a>,
+<a href="#eq-15-5">(15.5)</a> (Data note 15.5).</p>
+<p><b>16.2a Corrections to the page.</b> The page's (73) is <a href="#eq-16-2">(16.2)</a>; the page writes \(-U_1 - U_2\cos\theta_2\) because it puts the
+zero of height energy at the pin, while this story puts it at hanging (notation.md §5), so the constant \(U_1 + U_2\) is
+gone. Page sec. 44 said the fixed points of the reversal are "exactly θ₁ = θ₂ = 0, the strikes"; that forgets that −π and
+π are the same angle <a href="#eq-16-11">(16.11)</a>. Its sentence that the angular speeds keep their sign under R is right.</p>
+<p><b>16.2 The leaf.</b> Run s1 of <code>tools/fig13/kaggle_fractal_deep.py</code> (lines 41–43): the strobe θ₁ = 0 at E = 91.060 266 7 J
+(height energy zero hanging; <code>sheet_grid</code>, lines 484–494, computes p₁ from E − U₂(1 − cos θ₂) exactly as <a href="#eq-16-3">(16.3)</a>–<a href="#eq-16-4">(16.4)</a>),
+branch −1 (θ̇₁ &lt; 0), 3840 × 2160 grid of which 8 062 820 states are reachable, watched 1000 t₀ = 319.4 s, step
+1/1200 s (<a href="#ch-a">appendix A</a> <a href="#tab-A-1">Table A.1</a>). Shares on and near the middle line and the mirror check 99.81 %:
+<code>notes/fig13/collection/films/state.md</code> lines 23–25. Array <code>sheet_E91_4k_t.npy</code> (R2, run s1).</p>
+<p><b>16.3 Wall against leaf.</b> <code>wall_data.py</code> lines 44–53 (key <code>leaf_vs_wall</code>, stored in
+<code>notes/fig13/fractal-time/deep/wall-relation.json</code>): the three rings nearest 91.06 J, labelled 91.0, 91.1 and 91.2 J
+("rings are 0.1 J apart, so none is exactly at 91.06 J"), verdict at 319 s, 2 148 points each; same verdict 98.23 %,
+98.04 %, 98.09 %; median parting-time ratio 1.228, 1.228, 1.252. The leaf's middle columns at θ₂ = ±0.0008 rad (line 46).
+<code>notes/fig13/collection/films/audit/AUDIT.md</code> item 3 (the 0.04 J and 0.0008 rad offsets).</p>
+<p><b>16.4 Point mirror of the sheet.</b> <code>wall_data.py</code> lines 54–56 (key <code>mirror</code>); <code>AUDIT.md</code> item 2: same verdict 99.95 %,
+same t* 62.0 %.</p>
+<p><b>16.5 Black regions.</b> <code>notes/fig13/runs/r2/film-combined-data.json</code>, note field (line 6): 22 of 2 414 black regions of the
+s1 leaf cross the middle line and hold 57 % of the black (Kaggle CPU run of <code>tools/fig13/film_combined_data.py</code>,
+7 December 2026).</p>
+<p><b>16.6 Symbolic checks</b> of <a href="#eq-16-4">(16.4)</a>, <a href="#eq-16-5">(16.5)</a>, <a href="#eq-16-7">(16.7)</a>, the worked example and the reversal of <a href="#eq-1-15">(1.15)</a>: <code>P5-check.py</code>, output
+<code>P5-check.out.txt</code>, this folder.</p>
+<h4 id="ch-16-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>R. L. Devaney, "Reversible diffeomorphisms and flows", <i>Transactions of the American Mathematical Society</i> 218, 89–113
+(1976), read at <a href="https://legacy-www.math.harvard.edu/~knill/diplom/lit/DevaneyReversible.pdf">https://legacy-www.math.harvard.edu/~knill/diplom/lit/DevaneyReversible.pdf</a>: §1, Proposition 1.1
+(a reversing involution keeps H and satisfies φ_t R = R φ_−t, the flow form of 16.5); §1 text after it (a symmetric
+periodic orbit meets the fixed set exactly twice per period); §4, Propositions 4.1–4.3 (a reversible map is the
+product of two involutions; symmetric periodic points lie on the symmetry lines); text after Proposition 4.3 ("all
+symmetric periodic orbits have exactly two intersections with F(R) in any prime period"; non-symmetric ones come in
+pairs γ and R(γ)); §7 (symmetric periodic orbits come in one-parameter families). Devaney's example of a second,
+non-classical reversing involution (the Störmer problem, §2) is of the same kind as our R. Opened 12 December 2026.</li>
+<li>J. S. W. Lamb, J. A. G. Roberts, "Time-reversal symmetry in dynamical systems: a survey", <i>Physica D</i> 112, 1–39 (1998),
+abstract read at <a href="https://www.ma.imperial.ac.uk/~jswlamb/papers/survey.abs">https://www.ma.imperial.ac.uk/~jswlamb/papers/survey.abs</a> (reversing symmetries, symmetric periodic
+orbits). The full text was not reached; the statements used here are taken from Devaney, which was read.</li>
+<li>Project data and code, as in the Data notes above.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-17">
+<h3><span class="psec__n">17</span>Why calm motions stay calm</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-17">Back to the story</a></p>
+<h4 id="s-17-2" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">17.2</span>The breathing ellipse and the fixed dome</h4>
+<span class="panchor" id="t-dome"></span>
+<p><b>The model.</b> The momenta are \(\mathbf p = M(\Delta)\dot{\boldsymbol\theta}\), <a href="#eq-1-10">(1.10)</a>, and the energy of motion is</p>
+<span class="peq" id="eq-17-1"></span>\[ T = \tfrac12\,\dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta} = \tfrac12\,\mathbf p^{\mathsf T}M^{-1}\mathbf p = E - V(\boldsymbol\theta). \tag{17.1} \]
+<p>(The middle step: \(\dot{\boldsymbol\theta} = M^{-1}\mathbf p\), and \(M\) is symmetric, so \(\dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta} = \mathbf p^{\mathsf T}M^{-1}MM^{-1}\mathbf p = \mathbf p^{\mathsf T}M^{-1}\mathbf p\).)</p>
+<p><b>Freeze the pose.</b> Then \(V\) is fixed, so \(T\) is fixed, and the momenta the pendulum can have there fill the curve</p>
+<span class="peq" id="eq-17-2"></span>\[ \mathbf p^{\mathsf T}M(\Delta)^{-1}\mathbf p = 2\,(E - V) . \tag{17.2} \]
+<p>\(M^{-1}\) is symmetric with positive eigenvalues, so this is an ellipse in the \((p_1, p_2)\) plane, centred at zero. As the
+pendulum moves, two things change it.</p>
+<p><i>Its size.</i> Raising the rods raises \(V\), takes energy from motion and shrinks the ellipse.</p>
+<p><i>Its tilt.</i> Folding the elbow changes \(\cos\Delta\), which changes the shape of \(M\). The axes of the ellipse are the
+eigenvectors of \(M^{-1}\), which are those of \(M\). \(M(\Delta)\) is \(M_0\) with the tie \(C\)
+replaced by \(C\cos\Delta\), so the diagonalisation of <a href="#ch-7">chapter 7</a> <a href="#eq-7-3">(7.3)</a>, with that one replacement, gives the tilt of the long
+axis at any bend (at \(\Delta = 0\) it is the \(\beta\) of <a href="#ch-7">chapter 7</a>; here \(\beta\) follows the bend):</p>
+\[ \tan 2\beta = \frac{2C\cos\Delta}{A - B} . \]
+<p>For the equal rods \(2C = 1\) and \(A - B = 1\) kg m², so \(\tan 2\beta = \cos\Delta\), which lies between −1 and 1. Hence
+\(|2\beta| \le 45°\) and the ellipse rocks by at most <b>22.5° either way</b>: 22.5° with the rods in line, 0° at a right angle,
+−22.5° folded back. Both stored strikes reach exactly ±22.5° (Fact: Data note 17.1).</p>
+<p><i>Its area.</i> An ellipse \(\mathbf p^{\mathsf T}Q\,\mathbf p = c\) with \(Q\) symmetric and positive has, in the axes of \(Q\),
+the form \(q_1u^2 + q_2v^2 = c\), with half-axes \(\sqrt{c/q_1}\) and \(\sqrt{c/q_2}\), so its area is
+\(\pi\sqrt{c/q_1}\sqrt{c/q_2} = \pi c/\sqrt{\det Q}\). Here \(Q = M^{-1}\), \(\det Q = 1/\det M\), \(c = 2(E - V)\):</p>
+<span class="peq" id="eq-17-3"></span>\[ \text{area} = 2\pi\,(E - V)\sqrt{\det M},\qquad \det M = \tfrac49 - \tfrac14\cos^2\Delta \in [0.194,\ 0.444]\ \mathrm{kg^2\,m^4}. \tag{17.3} \]
+<p>The area is a product of two factors that move independently: the energy of motion \(E - V\) and the square root of
+\(\det M\), which is smallest with the rods in line and largest at a right angle. So the area can <i>grow</i> while the rods rise,
+if the elbow bends at the same time. Along the calm strike the area swings between 0.75 and 1.38 times its value at the
+strike; along the wild strike between 0.026 and 1.37 (Fact: Data note 17.1). The wild strike nearly stops: once its energy
+of motion falls to 1.03 J (both rods high), the ellipse is a sliver.</p>
+<p><b>Straighten the ellipse.</b> Make the ellipse a circle by a change of variables that depends on the pose. Any symmetric
+positive matrix \(M\) can be written \(M = \mathrm{Rot}(\beta)\,\mathrm{diag}(M_+, M_-)\,\mathrm{Rot}(\beta)^{\mathsf T}\), with \(\mathrm{Rot}(\beta)\) the rotation by the tilt
+\(\beta\) and \(M_\pm\) the two eigenvalues of \(M\), named like the principal values \(G_\pm\) of chapter 7. (For \(M(\Delta)\): \(M_\pm = \tfrac{A+B}{2} \pm \sqrt{\big(\tfrac{A-B}{2}\big)^2 + C^2\cos^2\Delta}\), both positive since their product is \(\det M &gt; 0\) and their sum \(A + B &gt; 0\).) Its <b>square
+root</b> is the matrix with the same axes and the square roots of the eigenvalues, \(M^{1/2} = \mathrm{Rot}(\beta)\,\mathrm{diag}(\sqrt{M_+}, \sqrt{M_-})\,\mathrm{Rot}(\beta)^{\mathsf T}\), and its inverse square root is</p>
+\[ M^{-1/2} = \mathrm{Rot}(\beta)\,\mathrm{diag}\big(M_+^{-1/2}, M_-^{-1/2}\big)\,\mathrm{Rot}(\beta)^{\mathsf T},\qquad \text{so that}\quad
+   M^{-1/2}M^{-1/2} = \mathrm{Rot}(\beta)\,\mathrm{diag}\big(M_+^{-1}, M_-^{-1}\big)\,\mathrm{Rot}(\beta)^{\mathsf T} = M^{-1}, \]
+<p>because \(\mathrm{Rot}(\beta)^{\mathsf T}\mathrm{Rot}(\beta) = 1\) in the middle. It is the only symmetric positive matrix whose square is \(M^{-1}\). Now set</p>
+\[ \begin{pmatrix}\tilde X\\ \tilde Y\end{pmatrix} = \mathrm{Rot}_0\,\frac{M(\Delta)^{-1/2}}{\sqrt2}\,\mathbf p . \]
+<p>Then \(\tilde X^2 + \tilde Y^2 = \tfrac12\,\mathbf p^{\mathsf T}M^{-1/2}\mathrm{Rot}_0^{\mathsf T}\mathrm{Rot}_0M^{-1/2}\mathbf p = \tfrac12\,\mathbf p^{\mathsf T}M^{-1}\mathbf p = T\), for <i>any</i> rotation \(\mathrm{Rot}_0\). The ellipse <a href="#eq-17-2">(17.2)</a> has become the
+circle \(\tilde X^2 + \tilde Y^2 = E - V\).</p>
+<p><b>Which turn.</b> The fixed rotation \(\mathrm{Rot}_0\) is chosen so that at the hanging pose, \(\Delta = 0\), the new
+coordinates are exactly the spin and fold coordinates \((X, Y) = \mathcal T\mathbf p\) of <a href="#ch-8">chapter 8</a> <a href="#eq-8-6">(8.6)</a>, <a href="#eq-8-7">(8.7)</a>.
+That asks \(\mathrm{Rot}_0\,M_0^{-1/2}/\sqrt2 = \mathcal T\), so</p>
+\[ \mathrm{Rot}_0 = \sqrt2\;\mathcal T\,M_0^{1/2}. \]
+<p>It is a rotation because \(\mathcal T^{\mathsf T}\mathcal T = \tfrac12 M_0^{-1}\) (both give \(K = |\mathcal T\mathbf p|^2 = \tfrac12\mathbf p^{\mathsf T}M_0^{-1}\mathbf p\)), so \(\mathrm{Rot}_0^{\mathsf T}\mathrm{Rot}_0 = 2\,M_0^{1/2}\cdot\tfrac12M_0^{-1}\cdot M_0^{1/2} = 1\). With the equal rods' numbers,</p>
+\[ \mathrm{Rot}_0 = \begin{pmatrix} 0.8724 &amp; 0.4888\\ -0.4888 &amp; 0.8724\end{pmatrix} = \mathrm{Rot}(-29.26°), \]
+<p>a turn by 29.26° clockwise (Fact: the stored matrix, Data note 17.2, where the symbolic check is also recorded).</p>
+<p><b>The dome.</b> Add a third axis for the height, \(Z = \sqrt V\). Then <a href="#eq-17-1">(17.1)</a> reads</p>
+<span class="peq" id="eq-17-4"></span>\[ \tilde X^2 + \tilde Y^2 + Z^2 = E , \tag{17.4} \]
+<p>and every state at energy \(E\) lies on one fixed half-sphere of radius \(\sqrt{E} = \sqrt{40\ \mathrm J} = 6.32\ \sqrt{\mathrm J}\),
+the <b>dome</b>, the same for every motion of that energy. The breathing ellipse was the
+dome seen from above at one pose. (\(Z \le \sqrt{39.2} = 6.26\ \sqrt{\mathrm J}\), so a small cap at the top is never
+reached.)</p>
+<p><i>Measured.</i> Divide the dome into 288 patches: 12 bands of equal height times 24 sectors. On a sphere, bands of equal height
+have equal area (Archimedes), so the patches are equal. In its first minute the calm strike visits 2.8 % of them (8 of 288);
+the wild strike 82.6 % (238) (Fact: Data note 17.1). The calm motion keeps to a thin band. Something holds it there.</p>
+<h4 id="s-17-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">17.3</span>Islands and the sea</h4>
+<span class="panchor" id="t-islands"></span>
+<p><b>The strobe at 40 J.</b> Flash the strobe of <a href="#ch-4">chapter 4</a> <a href="#eq-4-5">(4.5)</a> (\(\theta_1 = 0\) passed with \(\dot\theta_1 &gt; 0\), the upper rod
+swinging through the bottom to the right; recording \((\theta_2, p_2)\)) for 600 s
+on the two strikes and on 288 further motions started on the leaf (Fact: Data note 17.3). The calm strike, at \(\chi = 80.86°\) on the energy ring <a href="#eq-9-12">(9.12)</a> (\(\chi\) is the angle from pure spin, \(X = \sqrt E\cos\chi\),
+\(Y = \sqrt E\sin\chi\)), leaves its dots on one closed loop, with the lower rod always within 4.5° of straight up: the loop
+sits on the leaf's second mirror line \(\theta_2 = \pi\) of chapter 16. The wild strike, at \(\chi = 21.09°\), scatters its
+dots over an area.</p>
+<p>That the calm strike's loop sits on \(\theta_2 = \pi\) and not on \(\theta_2 = 0\) looks odd at first, because the strike itself
+has both rods hanging. The strike is a flash of the <i>other</i> branch: by <a href="#eq-16-6">(16.6)</a> it leaves the upper rod swinging with
+\(\dot\theta_1 = \tfrac{12}{7}(-0.789) - \tfrac{18}{7}(3.110) = -9.35\) rad/s, to the left, so it lies on the wall of
+<a href="#ch-16">chapter 16</a> (branch \(\dot\theta_1 &lt; 0\), \(\theta_2 = 0\)). The flashes of this section come when the upper rod passes the
+bottom going right, and at those moments the lower rod is up. This fits a motion in which the upper rod rocks once for
+every turn of the lower rod, passing the bottom leftwards with the lower rod down and rightwards with it up; the strike's
+motion then meets two fixed planes of <a href="#s-16-5">§16.5</a>, as a symmetric periodic motion must (Inference; the flashes of the other
+branch were not stored for this motion).</p>
+<p><b>How to tell a curve from an area: the nearest-neighbour test.</b> Lay \(N\) dots evenly over a set of dimension \(D\), and
+measure lengths in units of the set's size. Each dot owns a share \(1/N\) of the set, a little patch of width about
+\(d_{\text{nn}}\) with \(d_{\text{nn}}^{\,D} \approx 1/N\). So the typical distance from a dot to its nearest neighbour is</p>
+<span class="peq" id="eq-17-5"></span>\[ d_{\text{nn}} \approx N^{-1/D},\qquad \log d_{\text{nn}} = -\tfrac1D\log N . \tag{17.5} \]
+<p>Plot \(\log d_{\text{nn}}\) against \(\log N\) for the first 25, 50, 100, 200 and all dots: the slope has size \(1/D\). A curve (\(D = 1\)) gives
+1; an area (\(D = 2\)) gives 0.5. The calm strike's dots give <b>0.94</b> (\(D \approx 1.06\), a curve) and the wild strike's
+<b>0.50</b> (\(D \approx 2\), an area) (Fact: Data note 17.3). This is not box counting (<a href="#ch-19">chapter 19</a> uses box counting
+on borders): box counting covers a set with boxes and counts how many are needed, and on an area it gives 2, not 0.5.
+The slopes are \(1/D\).</p>
+<p><b>Islands and sea.</b> Of the 290 motions, 37 are calm and 253 are wild (Fact: Data note 17.3). Calm here means that the
+twins' gap grows at a rate below 0.1 per second, less than a factor \(e\) every 10 s; the calm ones are also the ones
+that draw loops. The calm
+ones draw closed loops on the leaf: the <b>islands</b>. The wild ones scatter: the <b>sea</b>. The calm ones sit on two islands:</p>
+<ul>
+<li><b>Island A</b>, which holds the calm strike: the lower rod turns forward over the top 163 times a minute, 2.716 turns a
+second, while the upper rod rocks within 24° of hanging.</li>
+<li><b>Island B</b>: the lower rod turns backwards, −2.66 turns a second (−159.8 turns in 60 s), and \(\dot\theta_2\) is never
+positive in the minute recorded; its upper rod rocks within 46° (Fact: Data note 17.3).</li>
+</ul>
+<p><b>Why a loop.</b> Each flash records two numbers, but a motion at fixed energy has three free numbers. If, besides the energy,
+some other quantity were exactly kept, the motion would be confined to a two-dimensional surface in the floor, and a bounded
+surface on which a flow runs for ever without stopping points is a torus, a doughnut (<a href="#ch-4">chapter 4</a> <a href="#eq-4-10">(4.10)</a>). The strobe's
+plane cuts the doughnut in a closed curve, and the dots fall on that curve.</p>
+<p>The double pendulum has no such second quantity on the whole floor: if it had, there would be no sea. What the loop shows
+is weaker and local. The motion stays on a surface <b>as if</b> a second quantity were kept, a <b>KAM torus</b>: the
+Kolmogorov–Arnold–Moser theorem says that most doughnuts of an orderly motion survive a small push, while those whose two
+rhythms are in a simple ratio break up and leave the sea between them <a href="#eq-4-12">(4.12)</a> (a standard result, Inference here; Data
+note 17.3). The orderly motion is the pendulum without gravity, \(g = 0\), which keeps its angular momentum as well as its
+energy <a href="#eq-9-4">(9.4)</a>; the push is gravity, of relative size \(\varepsilon = 2(U_1 + U_2)/E = 39.2/40 = 0.98\) at 40 J <a href="#eq-9-3">(9.3)</a>.
+So the loop of island A is a surviving doughnut, not a sign of a global law. The push here is not small; why island A
+survives it anyway is the question of §17.5.</p>
+<h4 id="s-17-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">17.4</span>A ruler for the pendulum ★</h4>
+<span class="panchor" id="t-ruler"></span>
+<p>Light crossing from air into water bends, because it takes the path of least time. A pendulum of fixed energy takes the
+path of least length, if the ruler is chosen right.</p>
+<p><b>The question.</b> Put the momenta aside and look only at the pose \((\theta_1, \theta_2)\), a point on a map. As the pendulum
+moves, the point draws a path. Between two poses A and B of the path countless lines can be drawn; at 40 J the pendulum
+takes one. What singles it out?</p>
+<p><b>The action of a step.</b> The reduced action of a small step \(d\boldsymbol\theta\) is \(\mathbf p\cdot d\boldsymbol\theta\).
+With \(\mathbf p = M\dot{\boldsymbol\theta}\) and \(d\boldsymbol\theta = \dot{\boldsymbol\theta}\,dt\):</p>
+<span class="peq" id="eq-17-6"></span>\[ \mathbf p\cdot d\boldsymbol\theta = \dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta}\,dt = 2T\,dt . \tag{17.6} \]
+<p>Measure the plain length of the step with the masses, \(\sqrt{d\boldsymbol\theta^{\mathsf T}M\,d\boldsymbol\theta} = \sqrt{\dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta}}\,dt = \sqrt{2T}\,dt\). So \(dt = \sqrt{d\boldsymbol\theta^{\mathsf T}M\,d\boldsymbol\theta}/\sqrt{2T}\),
+and <a href="#eq-17-6">(17.6)</a> becomes</p>
+<span class="peq" id="eq-17-7"></span>\[ \mathbf p\cdot d\boldsymbol\theta = 2T\,\frac{\sqrt{d\boldsymbol\theta^{\mathsf T}M\,d\boldsymbol\theta}}{\sqrt{2T}}
+   = \sqrt{2T}\,\sqrt{d\boldsymbol\theta^{\mathsf T}M\,d\boldsymbol\theta}
+   = \sqrt{2\,(E - V(\boldsymbol\theta))}\;\sqrt{d\boldsymbol\theta^{\mathsf T}M\,d\boldsymbol\theta}. \tag{17.7} \]
+<p>The time has gone. What is left depends only on where the step is and which way it points: it is a length, measured with
+the <b>Jacobi ruler</b></p>
+<span class="peq" id="eq-17-8"></span>\[ ds^2 = 2\,(E - V(\boldsymbol\theta))\;d\boldsymbol\theta^{\mathsf T}M(\Delta)\,d\boldsymbol\theta . \tag{17.8} \]
+<p>Where the pendulum is low, \(V\) is small and \(E - V\) large, so each radian counts for more; where it is high, less; and at
+the edge \(V = E\) the ruler shrinks to nothing. <i>Units:</i> J × kg m² = J² s², so \(s\) is measured in J s, the unit of action.</p>
+<p><b>The clock comes back.</b> On a real path \(ds = \sqrt{2T}\cdot\sqrt{2T}\,dt = 2T\,dt\) by <a href="#eq-17-7">(17.7)</a>, so</p>
+<span class="peq" id="eq-17-9"></span>\[ dt = \frac{ds}{2\,(E - V)} . \tag{17.9} \]
+<p><b>Least action becomes shortest path: the variation.</b> Maupertuis' principle says that among all paths from A to B at the
+energy \(E\), the real one makes the reduced action \(\int\mathbf p\cdot d\boldsymbol\theta\) stationary (Casetti, Pettini and
+Cohen eqs. (5)–(10)). By <a href="#eq-17-7">(17.7)</a> that action is the ruler length \(\int ds\). Here is the variation
+written out, so that nothing rests on the name.</p>
+<p>Describe a path by any parameter \(\tilde t\), \(\boldsymbol\theta(\tilde t)\), with \(\boldsymbol\theta' = d\boldsymbol\theta/d\tilde t\)
+(the tilde says: a time-like label, not yet the time). Write \(E_k = E - V(\boldsymbol\theta)\) for the energy of motion
+left at the pose, and \(\tilde T = \tfrac12\boldsymbol\theta'^{\mathsf T}M\,\boldsymbol\theta'\) for the kinetic energy the path
+would have if \(\tilde t\) were the time. By the line element, \(ds^2 = 2E_k\cdot2\tilde T\,d\tilde t^{\,2}\), so the ruler length is</p>
+<span class="peq" id="eq-17-10"></span>\[ \int ds = \int \mathcal L_J\,d\tilde t,\qquad \mathcal L_J = 2\sqrt{E_k\,\tilde T},\quad E_k = E - V(\boldsymbol\theta),\quad
+   \tilde T = \tfrac12\boldsymbol\theta'^{\mathsf T}M\,\boldsymbol\theta'. \tag{17.10} \]
+<p>A path that makes it stationary obeys the Euler–Lagrange equations \(\frac{d}{d\tilde t}\frac{\partial\mathcal L_J}{\partial\boldsymbol\theta'} = \frac{\partial\mathcal L_J}{\partial\boldsymbol\theta}\). Compute the two sides.</p>
+<p><i>Left.</i> \(\partial\tilde T/\partial\boldsymbol\theta' = M\boldsymbol\theta'\), so
+\(\dfrac{\partial\mathcal L_J}{\partial\boldsymbol\theta'} = \dfrac{2E_k}{2\sqrt{E_k\tilde T}}\,M\boldsymbol\theta' = \sqrt{\dfrac{E_k}{\tilde T}}\,M\boldsymbol\theta'\).</p>
+<p><i>Right.</i> \(\dfrac{\partial\mathcal L_J}{\partial\boldsymbol\theta} = \dfrac{1}{\sqrt{E_k\tilde T}}\Big(\tilde T\dfrac{\partial E_k}{\partial\boldsymbol\theta} + E_k\dfrac{\partial\tilde T}{\partial\boldsymbol\theta}\Big)\), where \(\partial\tilde T/\partial\boldsymbol\theta = \tfrac12\boldsymbol\theta'^{\mathsf T} (\partial M/\partial\boldsymbol\theta)\boldsymbol\theta'\).</p>
+<p><i>Choose the parameter.</i> \(\mathcal L_J\) is of first degree in \(\boldsymbol\theta'\): running along the same path twice as
+fast doubles \(\boldsymbol\theta'\), doubles \(\sqrt{\tilde T}\) and so doubles \(\mathcal L_J\), while it halves \(d\tilde t\).
+So \(\mathcal L_J\,d\tilde t\), the ruler length of a step, does not depend on the parameter, and the Euler–Lagrange
+equations hold in any parameter. We may therefore fix the parameter after varying, and choose, along the path, the one
+for which \(\tilde T = E_k\). That is exactly \(\tfrac12\boldsymbol\theta'^{\mathsf T}M\boldsymbol\theta' = E - V\), the energy law <a href="#eq-17-1">(17.1)</a>:
+the chosen parameter is the time \(t\). With \(\tilde T = E_k\):</p>
+<span class="peq" id="eq-17-11"></span>\[ \frac{\partial\mathcal L_J}{\partial\boldsymbol\theta'} = M\dot{\boldsymbol\theta} = \mathbf p,\qquad
+   \frac{\partial\mathcal L_J}{\partial\boldsymbol\theta} = \frac{\partial E_k}{\partial\boldsymbol\theta} + \frac{\partial\tilde T}{\partial\boldsymbol\theta}
+   = -\frac{\partial V}{\partial\boldsymbol\theta} + \tfrac12\,\dot{\boldsymbol\theta}^{\mathsf T}\frac{\partial M}{\partial\boldsymbol\theta}\dot{\boldsymbol\theta}
+   = \frac{\partial\mathcal L}{\partial\boldsymbol\theta}, \tag{17.11} \]
+<p>where \(\mathcal L = \tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta} - V\) is the Lagrangian of <a href="#ch-1">chapter 1</a>
+<a href="#eq-1-8">(1.8)</a>, with the height energy zero hanging. So the Euler–Lagrange equations of the ruler length, in the parameter \(t\), are
+\(\dot{\mathbf p} = \partial\mathcal L/\partial\boldsymbol\theta\): Lagrange's equations <a href="#eq-1-9">(1.9)</a>. Read both ways: every motion
+of energy \(E\) makes the ruler length stationary, and every path of stationary ruler length, run at the speed <a href="#eq-17-9">(17.9)</a>, is a
+motion of energy \(E\). The real paths are the <b>geodesics</b> of the ruler, the straight lines of a curved map.</p>
+<p><i>"Stationary", not "shortest".</i> A geodesic is the shortest path between its end points only over stretches short enough
+that no neighbouring geodesic from A meets it again (the first such meeting point is called a conjugate point; Casetti et
+al. <a href="#ch-a">Appendix A</a> treat it). The measurements below use a stretch of 0.2 s.</p>
+<p><b>Measured.</b> On the stretch \(t = 1.0\) to 1.2 s of the calm path, its length on the ruler is 14.8617 J s and its action
+\(\int 2T\,dt\) is 14.8594 J s, equal to 0.015 %. Bent by 41 amounts in each of two ways, and by 300 random three-wave bends,
+the path never got shorter; the smallest excess was 0.0131 J s. A geodesic computed from the ruler alone, started at A in
+the direction of the path, retraces the stored motion within \(3\times10^{-5}\) rad (Fact: Data note 17.4).</p>
+<p><b>One object seen three ways.</b> The ruler <a href="#eq-17-8">(17.8)</a> measures steps with \(2(E - V)\,M\). Momenta are measured with the
+inverse of that, \(M^{-1}/\big(2(E - V)\big)\). In that measure every momentum the pendulum can have at the pose has length
+exactly 1: \(\mathbf p^{\mathsf T}M^{-1}\mathbf p/\big(2(E - V)\big) = 2T/2T = 1\), the breathing ellipse <a href="#eq-17-2">(17.2)</a> again. The moving
+ellipse, the circle of the dome and the small ellipses of the ruler are one thing, the masses and the energy of motion,
+seen three ways.</p>
+<h4 id="s-17-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">17.5</span>Curvature, the swing and the beat ★</h4>
+<span class="panchor" id="t-curve"></span>
+<p>Two people walk north from the equator side by side, each perfectly straight, and meet at the pole. On a sphere, straight
+lines lean together; on a saddle they lean apart.</p>
+<p><b>The Jacobi equation.</b> Follow two neighbouring geodesics of the ruler and let \(\xi(s)\) be their gap measured across the
+path, in the ruler's own length. On a two-dimensional surface with Gaussian curvature \(\kappa\), the gap obeys</p>
+<span class="peq" id="eq-17-12"></span>\[ \frac{d^2\xi}{ds^2} + \kappa(s)\,\xi = 0 . \tag{17.12} \]
+<p>(Source: this is the Jacobi equation, Casetti, Pettini and Cohen eq. (27), with the Jacobi field taken across the path,
+their eq. (28). In two dimensions the curvature tensor has one component, the Gaussian curvature, and (27) becomes the
+scalar equation <a href="#eq-17-12">(17.12)</a>; they state this after their eq. (58).) It is a swing whose spring is the curvature underfoot.
+Where \(\kappa &gt; 0\), on dome-like ground, the spring pulls the gap back. Where \(\kappa &lt; 0\), on a saddle, it pushes the gap
+away. The ruler <a href="#eq-17-8">(17.8)</a> makes the map of poses curved. On a grid of 1024² poses at 40 J its curvature runs from −21.4 to
++1.12 per (J s)², and 42.7 % of the map is saddle (Fact: Data note 17.5).</p>
+<p><b>What the gap has to do with the twins.</b> Two twins start at almost the same pose with almost the same energy: the twin's
+extra \(10^{-4}\) rad of the upper rod adds \(U_1(1 - \cos10^{-4}) \approx 7\times10^{-8}\) J of height energy, negligible.
+Their separation in the pose map has two parts. One lies <i>along</i> the path: one twin is a little ahead of the other, a lag.
+The other lies <i>across</i> the path, and at fixed energy, in two dimensions, that part is \(\xi\).</p>
+<p>In the sea the part across grows exponentially and swamps the lag, so the growth rate of <a href="#eq-17-12">(17.12)</a> should be the rate at which
+twins part. For all 253 sea motions it is: median ratio of the two rates 0.997, correlation 0.998 (Fact: Data note 17.5;
+the method is Casetti, Pettini and Cohen's).</p>
+<p>On an island neither part grows exponentially, and the question is whether either grows at all. Two neighbouring
+doughnuts turn at slightly different rhythms <a href="#eq-4-11">(4.11)</a>, so a twin started on a <i>neighbouring</i> doughnut would fall
+behind steadily, its lag growing in proportion to time. The twins of this story are not of that kind. The strike's pose,
+both rods hanging, is a fixed plane of the reversal, and the strike's motion is its own mirror image there (<a href="#s-16-5">§16.5</a>). Count
+the directions that \(R\) turns round at such a point in two ways. In the pendulum's own terms \(R\) flips the angles and keeps
+the momenta, so the reversed directions are the changes of angle. In the doughnut's terms (<a href="#ch-4">chapter 4</a>) \(R\) carries the
+doughnut through the point onto itself, flipping its two angles \(\psi_i\) and keeping its two actions \(J_i\), so the
+reversed directions are the steps <i>along</i> the doughnut. Both counts give a plane of two directions, so they are the same
+plane: a change of angle at the strike is a step along its own doughnut. The twin changes only an angle, so it starts on the very same doughnut, to first order in its \(10^{-4}\) rad
+offset, with the same rhythms (Inference, from <a href="#s-16-5">§16.5</a> and <a href="#ch-4">chapter 4</a>; Data note 17.5a). Its lag then wobbles and does not
+accumulate, and its gap across the path stays bounded too. The stored numbers agree: on the calm strike the twins' whole
+gap is at most 4.7 times its start during the minute and 1.5 times at its end, and on a regular strike watched 319 s the
+gap stays within 4.3 times its start, for offsets from \(10^{-6}\) to \(3\times10^{-2}\) rad alike (Fact: Data note 17.5a).
+A twin offset in <i>momentum</i> would sit on a neighbouring doughnut and drift apart in proportion to time; the same test
+shows exactly that (Data note 17.5a).</p>
+<p><b>Why saddles do not doom the calm motion.</b> The calm path spends 57 % of its time on saddles, more than the wild one
+(41 %). Written per second squared, the spring of <a href="#eq-17-12">(17.12)</a> along it is \(\kappa\cdot(2T)^2\) (because \(ds = 2T\,dt\), <a href="#eq-17-9">(17.9)</a>;
+leaving aside a small friction-like term that comes from the changing speed \(2T\)), and it swings between −164 and
++265 s⁻² (Fact: Data note 17.5). Yet the calm gap stays small. The reason is the rhythm of
+the spring: 97.1 % of its variation lies at one beat, 2.716 per second, and its overtones (three, four and five times that).
+That is exactly the rate at which the lower rod turns over the top (2.716 turns a second, 163 a minute). The ground under
+the calm path repeats in step with the motion's own turning.</p>
+<p><b>Hill's equation.</b> Equation <a href="#eq-17-12">(17.12)</a> with a spring that repeats exactly, \(\kappa(s + P) = \kappa(s)\), is Hill's equation
+(a standard name; Sources). Here is what one period of it does, derived step by step.</p>
+<p><i>One beat is a linear map.</i> Let \(\xi_a\) start with \((\xi, \xi') = (1, 0)\) and \(\xi_b\) with \((0, 1)\). Any solution is
+\(\xi = \xi(0)\,\xi_a + \xi'(0)\,\xi_b\), because <a href="#eq-17-12">(17.12)</a> is linear. So one beat carries the pair \((\xi, \xi')\) by the matrix</p>
+<span class="peq" id="eq-17-13"></span>\[ \Phi_\xi = \begin{pmatrix} \xi_a(P) &amp; \xi_b(P)\\ \xi_a'(P) &amp; \xi_b'(P)\end{pmatrix}, \tag{17.13} \]
+<p>the <b>monodromy</b> of the swing.</p>
+<p><i>Its determinant is 1.</i> The Wronskian \(\xi_a\xi_b' - \xi_a'\xi_b\) has derivative
+\(\xi_a\xi_b'' - \xi_a''\xi_b = \xi_a(-\kappa\xi_b) - (-\kappa\xi_a)\xi_b = 0\). It is constant, 1 at \(s = 0\), so
+\(\det\Phi_\xi = 1\). (No friction in <a href="#eq-17-12">(17.12)</a>: no term in \(\xi'\).)</p>
+<p><i>Its two eigenvalues.</i> They solve \(\Lambda^2 - (\operatorname{tr}\Phi_\xi)\Lambda + \det\Phi_\xi = 0\), so their product
+is 1 and their sum is the trace:</p>
+\[ \Lambda_1\Lambda_2 = 1,\qquad \Lambda_1 + \Lambda_2 = \operatorname{tr}\Phi_\xi . \]
+<p><i>Two cases.</i> If \(|\operatorname{tr}\Phi_\xi| &gt; 2\), the eigenvalues are real, one larger than 1 in size: the gap grows by
+that factor every beat. If \(|\operatorname{tr}\Phi_\xi| &lt; 2\), they are complex, of size 1, \(\Lambda = e^{\pm i\vartheta}\),
+and \(\Lambda_1 + \Lambda_2 = 2\cos\vartheta\) gives</p>
+<span class="peq" id="eq-17-14"></span>\[ \cos\vartheta = \tfrac12\operatorname{tr}\Phi_\xi . \tag{17.14} \]
+<p>Each beat then only turns the pair \((\xi, \xi')\) by the angle \(\vartheta\) round an ellipse; it never stretches it for good.
+Pushes can add up only when the beat turns by 0° or 180° (\(\operatorname{tr}\Phi_\xi = \pm2\)), a resonance: then each push
+lands at the same phase as the last.</p>
+<p><b>Measured.</b> Over one turn of the lower rod, taken at three places along the minute (starting at 1 s, 20 s and 40 s), the
+trace of the swing's monodromy is 0.402, 0.427 and 0.399 (Fact: Data note 17.5). By <a href="#eq-17-14">(17.14)</a> the turn per beat is</p>
+\[ \vartheta = \arccos(0.201) = 78.4°,\quad \arccos(0.2135) = 77.7°,\quad \arccos(0.1995) = 78.5°. \]
+<p>(These three angles are the three traces put through <a href="#eq-17-14">(17.14)</a>, not a separate measurement; Data note 17.5.)</p>
+<p>Whatever the exact angle, it is far from 0° and 180°, so no push builds up. Started with \((\xi, \xi') = (1, 0)\), the calm
+swing never exceeds 1.03 times its start in the whole minute. A start in the worst direction does a little worse: over
+the stretch from 1 s to 59 s the largest stretch of the swing is \(e^{2.27} \approx 9.7\) (Fact: Data note 17.5), a slow
+drift, because one turn is not an exact period (below), and nothing like exponential growth. The wild path's spring has no
+beat: only 26.7 % of its variation lies in its four strongest lines. Its swing grows 1 100-fold in the first 8 s, a rate of
+\(\ln 1100/8 = 0.88\) per second, still settling; over the stretch from 1 s to 59 s its largest stretch is \(e^{78.7}\), a rate
+of \(78.7/58 = 1.36\) per second, against the 1.32 per second at which real twins on it part (Fact: Data note 17.5), a ratio
+of 1.03, as for the sea above.</p>
+<p><i>A caution (Inference).</i> The calm spring repeats only to 97.1 %; treating one turn as an exact period is an approximation.
+The traces were computed from the actual spring over one turn at three different places, and they agree to 0.03, which is
+what makes the approximation trustworthy here.</p>
+<h4 id="s-17-6" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">17.6</span>Checks</h4>
+<ul>
+<li><i>Units.</i> <a href="#eq-17-2">(17.2)</a>: (kg m²/s)²/(kg m²) = J. ✓ <a href="#eq-17-3">(17.3)</a>: J × kg m² = J·kg m²; the area of a region in the \((p_1, p_2)\) plane has
+units (kg m²/s)² = J·kg m². ✓ <a href="#eq-17-8">(17.8)</a>: J² s², so \(s\) in J s. ✓ \(\kappa\) in 1/(J s)², \(\kappa(2T)^2\) in 1/s². ✓</li>
+<li><i>Limit.</i> At the hanging pose, \(\Delta = 0\), \(V = 0\): <a href="#eq-17-4">(17.4)</a> is \(X^2 + Y^2 = E = K\), <a href="#ch-8">chapter 8</a>'s ring. ✓</li>
+<li><i>Tilt.</i> \(\tan 2\beta = \cos\Delta\) gives ±22.5°, the stored extremes. ✓</li>
+<li><i>Ruler.</i> Length 14.8617 against action 14.8594 J s on the same stretch. ✓</li>
+<li><i>Hill.</i> \(\det\Phi_\xi = 1\) (Wronskian); \(|\operatorname{tr}| &lt; 2\) for all three traces. ✓</li>
+<li>Symbolic checks: the area formula, the tilt, \(\mathrm{Rot}_0\) orthogonal with angle −29.26°, <a href="#eq-17-11">(17.11)</a>, the Wronskian,
+the friction-like term of the spring in time, the calm strike's \(\dot\theta_1\) (Data note 17.6).</li>
+</ul>
+<h4 id="s-17-7" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">17.7</span>Worked example: the calm strike</h4>
+<span class="panchor" id="t-film-b"></span>
+<p>The calm strike has \(\mathbf p = (-0.789, 3.110)\) kg m²/s (Data note 17.1). Its energy by <a href="#eq-1-18">(1.18)</a>:
+\(\tfrac67(0.623) - \tfrac{18}{7}(-0.789)(3.110) + \tfrac{24}{7}(9.672) = 0.534 + 6.310 + 33.16 = 40.00\) J. ✓</p>
+<p>Its angle on the ring: \(X = \tfrac{\sqrt3}{4}(p_1 + p_2) = 0.4330 \cdot 2.321 = 1.005\), \(Y = \tfrac{\sqrt{3/7}}{4}(11p_2 - 5p_1) = 0.1637\cdot(34.21 + 3.945) = 6.245\) (in √J); \(X^2 + Y^2 = 1.01 + 39.00 = 40.0\) J ✓ and \(\chi = \arctan(6.245/1.005) = 80.86°\) ✓, nearly a pure fold.</p>
+<p>Along its path \(V\) never exceeds 9.81 J, so the energy of motion never falls below 30.19 J (Data note 17.1): the calm
+motion stays low and fast, the lower rod whirling over the top 2.716 times a second while the upper rod rocks. One whirl is
+one beat of the curvature, and the swing turns by about 78° per whirl.</p>
+<h4 id="ch-17-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<ol>
+<li>Show that the ellipse \(\mathbf p^{\mathsf T}M^{-1}\mathbf p = c\) has area \(\pi c\sqrt{\det M}\). At which elbow angle is
+it largest for a given \(E - V\)? <i>Answer:</i> <a href="#s-17-2">§17.2</a>; at \(\Delta = 90°\), where \(\det M = \tfrac49\).</li>
+<li>(Page problem 4.) From <a href="#eq-17-6">(17.6)</a> and <a href="#eq-17-7">(17.7)</a>, show that the time along a path is \(dt = ds/\big(2(E - V)\big)\). Where on the
+map of poses does the pendulum spend the least time per unit of ruler length? <i>Answer:</i> <a href="#eq-17-9">(17.9)</a>; where \(E - V\) is
+largest, at the hanging pose, \(V = 0\): \(dt/ds = 1/(2E) = 1/80\) per J at 40 J.</li>
+<li>(Page problem 5.) A monodromy matrix has trace 0.40. Find the turn per beat from <a href="#eq-17-14">(17.14)</a>. What trace would make the gap
+grow, and what would that mean for the island? <i>Answer:</i> \(\vartheta = \arccos 0.20 = 78.5°\). Any \(|\operatorname{tr}| &gt; 2\):
+then one eigenvalue exceeds 1 in size, the gap grows by that factor each beat, and the motion would be in the sea, not
+on an island.</li>
+<li>400 dots of a strobe have a median nearest-neighbour distance of 0.02; 100 of them have 0.04. What is \(D\)? <i>Answer:</i>
+slope \(\log(0.04/0.02)/\log(400/100) = 0.5\), so \(D = 2\): an area.</li>
+<li>Show that \(\mathrm{Rot}_0^{\mathsf T}\mathrm{Rot}_0 = 1\) follows from \(K = |\mathcal T\mathbf p|^2 = \tfrac12\mathbf p^{\mathsf T}M_0^{-1}\mathbf p\)
+for every \(\mathbf p\). <i>Answer:</i> the identity for all \(\mathbf p\) gives \(\mathcal T^{\mathsf T}\mathcal T = \tfrac12M_0^{-1}\); then as in §17.2.</li>
+</ol>
+<h4 id="ch-17-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<p><b>17.1 The two strikes.</b> <code>public/simulations/fig13/ruler/islands_combined.json</code>, keys <code>kicks.calm</code> and <code>kicks.wild</code>:
+momenta <code>p</code>, <code>phi_deg</code> (the angle χ), <code>area_min</code>/<code>area_max</code> (area ratio (E − V)√det M / (E√(AB − C²)), as <a href="#eq-17-3">(17.3)</a> divided
+by its value at the strike), <code>tilt_min</code>/<code>tilt_max</code> (±22.5°), <code>V_max</code>, <code>T_min</code> (calm 9.81 J, 30.19 J; wild 38.97 J,
+1.03 J), <code>dome_cover_60s</code> (0.0278, 0.8264). Written by <code>tools/fig13/kaggle_islands_film_data.py</code> lines 92–117 from the
+Kaggle run fig-13-islands-film-data v4, RK4 at 1/1200 s (<a href="#ch-a">appendix A</a> <a href="#tab-A-1">Table A.1</a>).</p>
+<p><b>17.2 Rot₀.</b> The same file, key <code>physics.R</code> = [[0.872393, 0.488804], [−0.488804, 0.872393]]; built in
+<code>kaggle_islands_film_data.py</code> lines 81–88 as <code>SF @ inv(Sroot(1.0))</code> (SF is 𝒯, Sroot(1) is M₀^{−½}/√2), with the check
+<code>dome_R_orthogonal</code>. Angle atan2(−0.4888, 0.8724) = −29.26°.</p>
+<p><b>17.3 Strobe at 40 J.</b> Branch θ̇₁ &gt; 0: <code>tools/fig13/kaggle_topology.py</code> l.4 ("crossed with w1 &gt; 0"), l.75 (a hit is
+recorded when θ₁ passes 0 from below) and l.136 (starts on the branch w1 &gt; 0). <a href="#ch-16">Chapter 16</a>'s stored leaf is the other branch,
+θ̇₁ &lt; 0, its mirror image. Key <code>strobe</code>: 290 motions (2 strikes, 288 started on the leaf), 600 s each; <code>slope_calm</code> 0.944,
+<code>slope_wild</code> 0.495 (the nearest-neighbour test, <code>nn_slope</code>, lines 153–159: median nearest-neighbour distance for the first
+25, 50, 100, 200 and all dots, slope of log d against log N); <code>island</code> = Lyapunov rate below 0.1 /s (line 149), 37 of 290;
+<code>calm_upright_dev_deg</code> 4.50; KAM's statement is standard and taken from a secondary source (Sources); key <code>bottom_island</code>: −159.8 turns in 60 s, <code>w2_positive_share</code> 0, <code>upper_rod_max_deg</code> 45.9;
+checks <code>top_island_spins_forward</code> (163.0 turns, upper rod within 24.2°).</p>
+<p><b>17.4 Ruler.</b> Keys <code>bend</code> (<code>L_real</code> 14.86167, <code>L_action</code> 14.85944, 41 bends each way, 300 random, smallest excess
+0.01313 J s) and <code>jacobi.geodesic_gap_rad</code> 2.97e-5; checks <code>ruler_length_equals_action</code>,
+<code>real_path_is_shortest_on_stretch</code>.</p>
+<p><b>17.5 Curvature and swing.</b> <code>jacobi.K_min</code> −21.36, <code>K_max</code> 1.125, <code>K_saddle_share</code> 0.4272 (curvature by the Brioschi
+formula, lines 60–73); <code>kicks.calm.K_saddle_share</code> 0.569, wild 0.409; <code>stiffness_min/max</code> −163.7, +264.5 s⁻² (the column
+<code>stiffness_t</code> = κ·(2T)², line 106); <code>rhythm_lines_hz</code> 2.716, 8.149, 13.58, 10.86 and <code>rhythm_share</code> 0.971 (wild 0.267);
+<code>floquet_traces</code> 0.4017, 0.4272, 0.3989, computed over one lower-rod turn starting at t = 1, 20 and 40 s (lines 134–138; the start times on line 136);
+<code>swing.calm.turn_angle_deg</code> = degrees(arccos(tr/2)) of those traces (line 255), <b>not a separate measurement</b>;
+<code>swing.calm.J_abs_max</code> 1.03, <code>swing.wild.J_abs_max</code> 1 098 (within 8 s); <code>kicks.wild.twin_rate</code> 1.324 /s;
+<code>strobe.jlc_ratio_median_sea</code> 0.9969, <code>jlc_corr_sea</code> 0.9980.</p>
+<p><b>17.5a Calm twins.</b> Calm strike, <code>islands_combined.json</code> key <code>kicks.calm</code>: <code>twin_ln_max</code> 1.540 (largest gap e^1.54 = 4.66
+times its start over the 60 s series), <code>twin_ln_end</code> 0.382 (1.47 at 60 s), <code>twin_rate</code> 0.0064 /s; <code>swing.calm.J_abs_max</code>
+1.031 for the start (ξ, ξ′) = (1, 0) (<code>tools/fig13/kaggle_islands_film_data.py</code> line 243, <code>J, Jp = 1.0, 0.0</code>); <code>kicks.calm.swing_ln_stretch_1_59s</code> 2.273, the log
+of the largest singular value of the swing's transfer matrix from 1 s to 59 s (lines 139–140). Wild:
+<code>swing.wild.J_abs_max</code> 1 098 within 8 s, <code>swing_ln_stretch_1_59s</code> 78.70, <code>twin_rate</code> 1.324 /s. The same-doughnut argument is
+written out, with sources (Cincotta, Giordano and Simó 2003, eq. (7) and the text below eq. (11)), in
+<code>notes/fig13/fractal-time/deep/indicator.md</code> §5; its tests (<a href="#s-6-1">§6.1</a>, regular strike 2 J at χ = 0°, RK4 at 1/2400 s): tangent
+vector along θ₁ grows at most 4.29-fold in 319 s, along θ₂ 1.91-fold; along p₁ or p₂ it grows in proportion to time
+(⟨Y⟩ → 2); real twins with offsets 10⁻⁶, 10⁻⁴, 10⁻³, 10⁻², 3×10⁻² rad: largest gap over offset 4.288, 4.288, 4.287, 4.279,
+4.272, with no growth in time. <a href="#s-6-4">§6.4</a>, 2 048 strikes of the eye: in the regular class the θ₁ vector's largest growth over
+319 s has quantiles (min, 5 %, median, 95 %, max) 2.6, 3.6, 5.1, 17.9, 307. The argument assumes that nearby doughnuts are
+labelled one-to-one by the strikes near the given one (the generic case), and holds to first order in the offset.
+Correction to the page: sec. 47–48 left the twins' along-path part unstated; an earlier text of <a href="#ch-15">chapter 15</a> said calm twins
+drift apart in proportion to time.</p>
+<p><b>17.6 Symbolic checks.</b> <code>P5-check.py</code> and <code>P5-check.out.txt</code>, this folder.</p>
+<p><b>17.7 Corrections to the page.</b> Sec. 45: "a fixed turn R" without its angle (now Rot₀ = Rot(−29.26°)); the dome is the
+page's (77). Sec. 46: the test was called "box-counting"; it is the nearest-neighbour test, with slopes 1/D. Sec. 48: the
+turn angles were called "three successive turns" and a separate direct measurement; they are arccos(tr/2) of three
+traces at three places in the minute.</p>
+<p><b><a href="#film-13">Film 13</a></b>, <i>A ruler for the pendulum</i> (9:03, 40 scenes), tells 17.2 to 17.5 as one story with the algebra computed on
+screen; index <code>notes/fig13/runs/r2/films-ruler.json</code>. It belongs after this chapter. Its on-screen letters are the page's
+old ones (J, K, μ, R); a caption should map them to ξ, κ, ϑ, Rot₀ (Opinion).</p>
+<h4 id="ch-17-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>L. Casetti, M. Pettini, E. G. D. Cohen, "Geometric approach to Hamiltonian dynamics and statistical mechanics",
+<i>Physics Reports</i> 337, 237–341 (2000), arXiv:cond-mat/9912092, read in full text: §III.A.1 eqs. (5)–(8) (Maupertuis'
+principle, δ∫2T dt = 0), (9)–(11) (Jacobi metric, ds² = 4(E − V)²dt²), (12)–(14) (geodesics give Newton's equations),
+and the Theorem after (14) (a general kinetic matrix, as here); eqs. (26)–(28) (the Jacobi equation and the field
+across the path); the text after eq. (58) (in two dimensions the Jacobi equation is scalar with the Gaussian
+curvature). Opened 12 December 2026.</li>
+<li>V. I. Arnold, <i>Mathematical Methods of Classical Mechanics</i>, 2nd ed., Springer (1989), §45 (Maupertuis' principle,
+Jacobi metric) and §49 (Liouville–Arnold): cited by the page; <b>not opened</b> in this session, and no longer cited for
+content here (Maupertuis' principle and conjugate points are taken from Casetti, Pettini and Cohen, which was read).</li>
+<li>Wikipedia, "Hill differential equation" (periodic coefficient, Floquet solutions, monodromy), opened 12 December 2026.
+A secondary source for a standard result; the monodromy algebra of <a href="#s-17-5">§17.5</a> is derived in the text and does not rest on it.
+No primary source on Hill's equation was opened.</li>
+<li>Wikipedia, "Kolmogorov–Arnold–Moser theorem" (survival of most invariant tori under small perturbation; resonant tori
+break), opened 12 December 2026. A secondary source for a standard theorem, used only for its statement; the original
+papers were not opened.</li>
+<li>Wikipedia, "Minkowski–Bouligand dimension" (box counting, to say what the nearest-neighbour test is not), opened
+12 December 2026.</li>
+<li>Project data and code, as in the Data notes above.</li>
+</ul>
+</section>
+</div>
+</div>
+</article>
+    </main>
+
+    <script src="../../scripts/fold.js"></script>
+    <script src="../../scripts/sim.js"></script>
+    <script src="../../scripts/fig13-where.js"></script>
+</body>
+</html>

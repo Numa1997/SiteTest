@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- written by tools/fig13/story_build.py from notes/fig13/readability/chapters/: do not edit by hand -->
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The working of Part III, Hard strikes, other rods, the tip · Spirographs in Momentum Space</title>
+    <meta name="description" content="The derivations, appendices and data behind Fig. 13, Spirographs in Momentum Space: every equation written out, how every number was made, every data set.">
+    <meta name="theme-color" content="#f5f1ea">
+    <link rel="stylesheet" href="../../styles/motion.css">
+    <link rel="stylesheet" href="../../styles/sim.css">
+    <link rel="stylesheet" href="../../styles/fold.css"><link rel="stylesheet" href="../../styles/i18n.css"><!--I18N-ALTERNATES--><link rel="alternate" hreflang="en" href="https://phyeinusul.com/simulations/fig13/working-iii.html" /><link rel="alternate" hreflang="de" href="https://phyeinusul.com/de/simulations/fig13/working-iii.html" /><link rel="alternate" hreflang="ar" href="https://phyeinusul.com/ar/simulations/fig13/working-iii.html" /><link rel="alternate" hreflang="x-default" href="https://phyeinusul.com/simulations/fig13/working-iii.html" /><!--/I18N-ALTERNATES-->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../styles/fig13-story.css">
+</head>
+<body data-tex="near" data-bracket-fit data-f13-sub data-f13page="working-iii">
+    <header class="sim-top">
+            <span style="display:inline-flex;align-items:center;gap:14px"><a href="../../index.html" aria-label="Phyein Usul, home page" style="display:inline-block;line-height:0"><img src="../../images/phyein-usul-mark.svg" alt="Phyein Usul" width="87" height="48"></a><a href="../../simulations.html">← All simulations</a></span>
+            <nav class="sim-nav" aria-label="Simulations">
+                <span>Fig.</span>
+                <a href="../Circular Wave Interference Visualization.html">1</a>
+                <a href="../Double Pendulum.html">2</a>
+                <a href="../Interactive Double-Slit Experiment Visualization.html">3</a>
+                <a href="../Transverse and longitudinal waves.html">4</a>
+                <a href="../water-wave.html">5</a>
+                <a href="../wave-interference.html">6</a>
+                <a href="../phasor-sums.html">7</a>
+                <a href="../draw-decompose.html">8</a>
+                <a href="../driven-oscillator.html">9</a>
+                <a href="../wind-turbine.html">10</a>
+                <a href="../pendulum-control.html">11</a> <a href="../guinness-kaggle.html">12</a> <a href="../momentum-spirographs.html" aria-current="page">13</a> <a href="../schrodinger-sphere.html">14</a> <a href="../resonant-tunnelling.html">15</a> <a href="../guinness-cart-control.html">16</a> <a href="../living-scenes.html">17</a>
+            </nav><span class="lang-switch" role="group" aria-label="Language" translate="no"><!--I18N-SWITCH--><a href="../../simulations/fig13/working-iii.html" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../../de/simulations/fig13/working-iii.html" hreflang="de" lang="de">Deutsch</a> · <a href="../../ar/simulations/fig13/working-iii.html" hreflang="ar" lang="ar" dir="rtl">العربية</a><!--/I18N-SWITCH--></span>
+        </header>
+    <noscript><p style="padding:16px">This figure needs JavaScript.</p></noscript>
+
+    <main class="sim f13page">
+        <div class="sim__head">
+            <p class="sim__num">Fig. 13 · classical mechanics · chaos</p>
+            <h1>The working<span class="dot">.</span></h1>
+        </div>
+
+        <nav class="f13menu f13menu--sub" data-fold-bar aria-label="This page">
+            <div class="f13menu__cats"><a href="../momentum-spirographs.html"><i>←</i>The story</a><a href="working-i.html"><i>I</i>Foundations</a><a href="working-ii.html"><i>II</i>Twins and the eye</a><a href="working-iii.html" aria-current="true"><i>III</i>Hard strikes, other rods, the tip</a><a href="working-iv.html"><i>IV</i>Closed orbits, the butterfly, the catch</a><a href="working-v.html"><i>V</i>The parting time</a><a href="working-vi.html"><i>VI</i>High energy, the border, the long watch</a><a href="computing.html"><i>5</i>Computing</a><a href="data-log.html"><i>6</i>Data log</a></div>
+        </nav>
+
+        <p class="f13sub__lede">The algebra behind the chapters of this part of the story, written out. Every part below is closed: tap one to open it; each chapter links back to its place in the story.</p>
+
+        <article class="paper" id="paper">
+<div class="paper__grid">
+<nav class="paper__toc" aria-label="Contents">
+<p>Contents</p>
+<ol>
+<li><a href="#wk-9"><span>9</span>Gravity off: the streaks at 60°</a></li>
+<li><a href="#wk-10"><span>10</span>Other rods: two numbers, not five</a></li>
+<li><a href="#wk-11"><span>11</span>What the tip draws</a></li>
+</ol>
+</nav>
+<div class="paper__body">
+
+<div class="story-part" id="wkpart-iii">
+<p class="story-part__k">Part III</p>
+<h2 class="story-part__t">Hard strikes, other rods, the tip</h2>
+</div>
+
+<section class="psec is-story" id="wk-9">
+<h3><span class="psec__n">09</span>Gravity off: the streaks at 60°</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-9">Back to the story</a></p>
+<h4 id="s-9-2" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">9.2</span>The model: the pendulum on an air-hockey table</h4>
+<p>To see what a hard strike does, take gravity away, in a way that can be built. Lay the pendulum flat on an air-hockey
+table and turn its pin into a vertical axle. Each rod still has its weight, pulling straight down into the table, and the
+cushion of air pushes straight back up. Both forces are parallel to the axle, so neither can turn a rod about it. The
+rods, the pin, the elbow and the way the rods pull on each other are unchanged; only gravity's torque is gone.</p>
+<p>In the equations this is \(g = 0\), so \(U_1 = U_2 = 0\). The kinetic energy <a href="#eq-1-5">(1.5)</a> is untouched and the potential energy is
+zero, so the energy of the motion is the kinetic energy alone:</p>
+<span class="peq" id="eq-9-1"></span>\[ H = \tfrac12\,\mathbf p^{\mathsf T}M(\Delta)^{-1}\mathbf p \qquad (g = 0). \tag{9.1} \]
+<p><b>Where the table is a fair stand-in.</b> The hanging pendulum is not on a table, so we must say when the table tells the
+truth about it. It does so in two places, and only there.</p>
+<p><i>First, during the strike.</i> Hanging straight down, \(\sin\theta_1 = \sin\theta_2 = 0\), so gravity has no torque at that
+moment. During a blow of duration \(t_b\) the angles move a little, and gravity's torque grows with them. By the last
+equation of <a href="#eq-1-15">(1.15)</a> summed with the one before it (the check "Only gravity turns the whole pendulum" in <a href="#s-1-10">§1.10</a>), the
+angular momentum about the pin changes at the rate \(-U_1\sin\theta_1 - U_2\sin\theta_2\), so during the blow it changes by</p>
+\[ |\Delta L| = \Big|\int_0^{t_b}\big(U_1\sin\theta_1 + U_2\sin\theta_2\big)\,dt\Big|
+\le \int_0^{t_b}\big(U_1|\theta_1| + U_2|\theta_2|\big)\,dt , \]
+<p>using \(|\sin x| \le |x|\). To go further we need the <b>shape of the blow</b>: how the force is spread over the millisecond.
+Take both blows with the same time profile: each speed grows from 0 to its final value \(\dot\theta_i\), and the fraction
+\(\dot\theta_i(t)/\dot\theta_i\) reached at time \(t\) is the same for both rods, rising from 0 at \(t = 0\) to 1 at \(t = t_b\).</p>
+<ul>
+<li><i>A constant force</i> (or any force that does not weaken during the blow) gives \(\dot\theta_i(t)/\dot\theta_i \le t/t_b\). Integrate once:
+\(|\theta_i(t)| \le |\dot\theta_i|\,t^2/(2t_b) \le |\dot\theta_i|\,t/2\). Integrate again over the blow:
+\(\int_0^{t_b}|\dot\theta_i|\,t/2\,dt = |\dot\theta_i|\,t_b^2/4\). So</li>
+</ul>
+<span class="peq" id="eq-9-2"></span>\[ |\Delta L| \le \big(U_1|\dot\theta_1| + U_2|\dot\theta_2|\big)\,\frac{t_b^2}{4}. \tag{9.2} \]
+<ul>
+<li><i>The whole impulse at the first instant</i> (the worst case for any force that keeps its sign, since
+the fraction is at most 1 throughout) gives \(|\theta_i(t)| \le |\dot\theta_i|\,t\) and the bound doubles, to \(t_b^2/2\).</li>
+</ul>
+<p>Take a strike in the middle of the sheet, \(\mathbf p = (3.03,\ 4.03)\ \mathrm{kg\,m^2/s}\), with \(L = 7.06\ \mathrm{kg\,m^2/s}\)
+(the worked example of <a href="#s-1-11">§1.11</a> and of <a href="#eq-7-1">(7.1)</a>; it is reached by two blows, <a href="#eq-8-10">(8.10)</a>). Its speeds after the blow are
+\(\dot\theta_1 = -5.17\) and \(\dot\theta_2 = 19.84\ \mathrm{rad/s}\) (<a href="#s-1-11">§1.11</a>). With \(U_1 = 14.7\) and \(U_2 = 4.9\ \mathrm J\) and
+\(t_b = 1\ \mathrm{ms}\), <a href="#eq-9-2">(9.2)</a> gives \((76.0 + 97.2)\times10^{-6}/4 = 4.33\times10^{-5}\ \mathrm{kg\,m^2/s}\) for the constant
+force, and \(8.66\times10^{-5}\ \mathrm{kg\,m^2/s}\) for the impulse at once. Against the \(7.06\ \mathrm{kg\,m^2/s}\) the hammer gives,
+these are about six and twelve parts in a million. The bounds ignore that \(\theta_1\) swings backwards while \(\theta_2\) swings
+forwards, so that the two torques partly cancel; keeping the signs, the change is \(3.5\times10^{-6}\) for the constant
+force and \(1.06\times10^{-5}\ \mathrm{kg\,m^2/s}\) for the impulse at once (Fact: Data note 2).
+The strike rule <a href="#eq-1-16">(1.16)</a>, which chapters 7 and 8 use, rests on this.</p>
+<p><i>Second, for hard strikes.</i> With the energy zero at the hanging position, the height energy \(V\) lies between \(0\)
+(hanging) and \(2(U_1 + U_2)\) (both rods straight up), which is \(39.2\ \mathrm J\) for the equal rods. The energy of the
+motion \(E = T + V\) stays fixed; gravity only moves energy between the kinetic energy \(T\) and the height energy \(V\), and it
+can move at most \(2(U_1 + U_2)\). We measure the size of gravity's shake by</p>
+<p><span class="peq" id="eq-9-3"></span>\[ \varepsilon = \frac{2(U_1 + U_2)}{E} \qquad \Big(= \frac{39.2\ \mathrm J}{E}\ \text{for the equal rods}\Big).
+\tag{9.3} \]</p>
+<p>At \(E = 196\ \mathrm J\), \(\varepsilon = 0.2\); at \(600\ \mathrm J\), \(\varepsilon = 0.065\). A strike of several hundred joules is
+only bent by gravity, not steered by it.</p>
+<p>The table is no guide in the iris, where the strike and gravity are a match (\(\varepsilon\) between 1 and 4, from 39.2 J
+down to 9.8 J). There it would show
+no chaos at all, as the next section proves.</p>
+<h4 id="s-9-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">9.3</span>What the table keeps</h4>
+<p>Something is kept on the table that is not kept on the hook. <a href="#ch-1">Chapter 1</a> (<a href="#s-1-10">§1.10</a>, "Only gravity turns the whole pendulum")
+added the last two equations of <a href="#eq-1-15">(1.15)</a>: the terms in \(C\) cancel, and
+\(\dot L = \dot p_1 + \dot p_2 = -U_1\sin\theta_1 - U_2\sin\theta_2\), the torque of the two weights about the pin. With
+\(g = 0\) this torque is zero:</p>
+<p><span class="peq" id="eq-9-4"></span>\[ \frac{dL}{dt} = 0, \qquad L = p_1 + p_2 \qquad (g = 0). \tag{9.4} \]</p>
+<p>The same result follows from symmetry. On the table nothing singles out a direction in the plane: turn the whole pendulum
+by any angle about the pin and its energy <a href="#eq-9-1">(9.1)</a> does not change, because \(M\) depends on the bend \(\Delta\) alone. A turning
+symmetry keeps the angular momentum [Tong, <i>Classical Dynamics</i>, ch. 2, <a href="#s-2-4">§2.4</a>, eq. (2.60) and the text after it: isotropy of
+space gives conservation of angular momentum]. In <a href="#s-9-4">§9.4</a> we shall see this explicitly: in the angles \((\theta_1, \Delta)\)
+the energy does not contain \(\theta_1\), so the momentum of \(\theta_1\), which is \(L\), cannot change.</p>
+<p>Rafat, Wheatland and Bedding make the same point for the pendulum spun very hard: "The total angular momentum is conserved,
+because in the absence of gravity, there is no torque on the pendulum" [Rafat, Wheatland and Bedding, arXiv:0812.0393,
+§III.B "Motion at high energies"].</p>
+<p><b>Two kept quantities for two angles.</b> On the table the energy \(K\) and the angular momentum \(L\) are both kept, and the
+pendulum has two angles. A system with as many independent kept quantities as it has angles, whose kept quantities do not
+disturb each other (here: \(L\) is kept along the motion that \(K\) generates, which is what <a href="#eq-9-4">(9.4)</a> says), is called
+<b>Liouville integrable</b>. Its motion is regular for every starting point: no chaos (<a href="#ch-4">chapter 4</a>, <a href="#eq-4-10">(4.10)</a>). Almost every
+motion is confined to a torus; the borderline motions of <a href="#s-9-5">§9.5</a>, the separatrices, lie on no torus but on the seams between
+two families of tori, and they are regular too. Rafat and co-authors say the same in words: the motion "is regular … because a system with two degrees of freedom
+and two constraints (conservation of total energy and total angular momentum) cannot exhibit chaos" [ibid., §III.B].</p>
+<p>So on the table every strike is regular. What remains to decide is what the elbow does. Either the bend \(\Delta\) keeps
+turning, the arms folding through each other once per turn and the tip passing through the pin, or \(\Delta\) rocks back
+and forth and the tip stays out on a ring (<a href="#ch-11">chapter 11</a> draws both).</p>
+<h4 id="s-9-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">9.4</span>The elbow's valley</h4>
+<p>To follow the elbow at every bend, describe the pendulum by \(\theta_1\) and the bend \(\Delta\), so that</p>
+\[ \theta_2 = \theta_1 + \Delta, \qquad \dot\theta_2 = \dot\theta_1 + \dot\Delta . \]
+<p><b>Substitute into the kinetic energy.</b> By <a href="#eq-1-5">(1.5)</a>, \(T = \tfrac12\big[A\dot\theta_1^2 + 2C\cos\Delta\,\dot\theta_1\dot\theta_2 + B\dot\theta_2^2\big]\).
+Put in \(\dot\theta_2 = \dot\theta_1 + \dot\Delta\) and expand each term:</p>
+<ul>
+<li>\(2C\cos\Delta\,\dot\theta_1(\dot\theta_1 + \dot\Delta) = 2C\cos\Delta\,\dot\theta_1^2 + 2C\cos\Delta\,\dot\theta_1\dot\Delta\);</li>
+<li>\(B(\dot\theta_1 + \dot\Delta)^2 = B\dot\theta_1^2 + 2B\dot\theta_1\dot\Delta + B\dot\Delta^2\).</li>
+</ul>
+<p><b>Collect by powers of \(\dot\theta_1\):</b></p>
+<span class="peq" id="eq-9-5"></span>\[ T = \tfrac12\Big[I(\Delta)\,\dot\theta_1^2 + 2\,(B + C\cos\Delta)\,\dot\theta_1\dot\Delta + B\,\dot\Delta^2\Big],
+\qquad I(\Delta) = A + B + 2C\cos\Delta . \tag{9.5} \]
+<p>\(I(\Delta)\) is the moment of inertia about the pin of the pendulum frozen with its elbow bent by \(\Delta\): set \(\dot\Delta = 0\)
+and <a href="#eq-9-5">(9.5)</a> is \(\tfrac12 I\dot\theta_1^2\), the energy of one rigid body turning about the pin. It is largest straight,
+\(I(0) = A + B + 2C = I_s\), and smallest folded, \(I(\pi) = A + B - 2C = I_f\). For the equal rods \(I_s = \tfrac83\) and
+\(I_f = \tfrac23\ \mathrm{kg\,m^2}\).</p>
+<p><i>A check on \(I_f\).</i> Folded, the two rods lie along one line: the upper from the pin out to \(l\), the lower doubled back from
+\(l\) to the pin. Each is a rod of length \(l\) turning about one end, so \(I_f = 2\cdot\tfrac13 ml^2 = \tfrac23\ \mathrm{kg\,m^2}\),
+a quarter of the straight stick's \(\tfrac83\).</p>
+<p><b>The momentum of \(\theta_1\).</b> Differentiate <a href="#eq-9-5">(9.5)</a> by \(\dot\theta_1\) at fixed \(\dot\Delta\):</p>
+<span class="peq" id="eq-9-6"></span>\[ \frac{\partial T}{\partial\dot\theta_1}\Big|_{\dot\Delta} = I(\Delta)\,\dot\theta_1 + (B + C\cos\Delta)\,\dot\Delta = L. \tag{9.6} \]
+<p>Why this is \(L = p_1 + p_2\): at fixed \(\dot\Delta\), a change of \(\dot\theta_1\) changes \(\dot\theta_2\) by the same amount, so by
+the chain rule \(\partial T/\partial\dot\theta_1|_{\dot\Delta} = \partial T/\partial\dot\theta_1 + \partial T/\partial\dot\theta_2 = p_1 + p_2\).
+The energy <a href="#eq-9-5">(9.5)</a> holds \(\Delta\) but not \(\theta_1\), so \(\theta_1\)'s momentum is kept: the symmetry argument of <a href="#s-9-3">§9.3</a>, now in
+the equations.</p>
+<p><b>Complete the square in \(\dot\theta_1\).</b> In the bracket of <a href="#eq-9-5">(9.5)</a>,</p>
+\[ I\dot\theta_1^2 + 2(B + C\cos\Delta)\,\dot\theta_1\dot\Delta
+= I\Big[\dot\theta_1 + \frac{(B + C\cos\Delta)\,\dot\Delta}{I}\Big]^2 - \frac{(B + C\cos\Delta)^2\,\dot\Delta^2}{I}, \]
+<p>as one checks by expanding the square. By <a href="#eq-9-6">(9.6)</a> the square bracket is \(L/I\). With no height energy on the table, the
+energy is \(E = T\):</p>
+<p><span class="peq" id="eq-9-7"></span>\[ E = \frac{L^2}{2I(\Delta)} + \tfrac12\,I_b(\Delta)\,\dot\Delta^2, \qquad
+I_b(\Delta) = B - \frac{(B + C\cos\Delta)^2}{I(\Delta)} = \frac{\det M(\Delta)}{I(\Delta)} = \frac{AB - C^2\cos^2\Delta}{I(\Delta)}. \tag{9.7} \]</p>
+<p>The last step: with \(I = A + B + 2C\cos\Delta\),
+\(B\,I - (B + C\cos\Delta)^2 = AB + B^2 + 2BC\cos\Delta - B^2 - 2BC\cos\Delta - C^2\cos^2\Delta = AB - C^2\cos^2\Delta\),
+and divide by \(I\). Since \(\det M(\Delta) &gt; 0\)
+(<a href="#ch-1">chapter 1</a>) and \(I(\Delta) &gt; 0\), the <b>inertia of the bend</b> \(I_b(\Delta)\) is positive at every bend. At \(\Delta = 0\) it is
+\((AB - C^2)/I_s = \tfrac{7}{96}\ \mathrm{kg\,m^2}\), the \(I_b\) of <a href="#ch-8">chapter 8</a>, and \(L^2/2I_s\) is the spin energy \(X^2\) of <a href="#eq-8-6">(8.6)</a>.
+At the fold, \(I_b(\pi) = (AB - C^2)/I_f = \tfrac{7}{24}\ \mathrm{kg\,m^2}\) for the equal rods.</p>
+<p><b>What <a href="#eq-9-7">(9.7)</a> says.</b> \(L\) is fixed, so <a href="#eq-9-7">(9.7)</a> is the energy of one angle, \(\Delta\), with a positive inertia \(I_b(\Delta)\) and
+a potential energy \(L^2/2I(\Delta)\). The elbow moves like a ball rolling in a valley whose floor has the height
+\(L^2/2I(\Delta)\): lowest when the pendulum is straight, highest when it is folded. Whatever energy is left above the floor
+moves the elbow. This is the skater's effort, as a landscape. Drawn in units of the spin energy \(X^2\), the floor is
+\(I_s/I(\Delta) = (8/3)/(5/3 + \cos\Delta)\) for the equal rods: 1 straight and 4 folded (Data note 6).</p>
+<figure class="pfig" id="fig-9-1">
+<div class="pfig__plate"><svg viewBox="0 0 720 312" role="img" aria-label="The elbow's valley on the air-hockey table: the height L squared over 2 I of Delta, in units of the spin energy, against the bend Delta from minus 180 to 180 degrees. It is 1 when the pendulum is straight and 4 when it is folded. A strike 55 degrees from pure spin has 3.04 and turns back at plus or minus 142 degrees; a strike 65 degrees from pure spin has 5.60 and passes over the fold.">
+                                <rect x="0" y="0" width="720" height="312" fill="#fff"/>
+                                <line x1="80" y1="258.0" x2="690" y2="258.0" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="72" y="262.0" text-anchor="end">0</text>
+                                <line x1="80" y1="219.7" x2="690" y2="219.7" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="72" y="223.7" text-anchor="end">1</text>
+                                <line x1="80" y1="181.3" x2="690" y2="181.3" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="72" y="185.3" text-anchor="end">2</text>
+                                <line x1="80" y1="143.0" x2="690" y2="143.0" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="72" y="147.0" text-anchor="end">3</text>
+                                <line x1="80" y1="104.7" x2="690" y2="104.7" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="72" y="108.7" text-anchor="end">4</text>
+                                <line x1="80" y1="66.3" x2="690" y2="66.3" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="72" y="70.3" text-anchor="end">5</text>
+                                <line x1="80" y1="28.0" x2="690" y2="28.0" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="72" y="32.0" text-anchor="end">6</text>
+                                <line x1="80.0" y1="28" x2="80.0" y2="258" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="80.0" y="276" text-anchor="middle">-180°</text>
+                                <line x1="156.2" y1="28" x2="156.2" y2="258" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="156.2" y="276" text-anchor="middle">-135°</text>
+                                <line x1="232.5" y1="28" x2="232.5" y2="258" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="232.5" y="276" text-anchor="middle">-90°</text>
+                                <line x1="308.8" y1="28" x2="308.8" y2="258" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="308.8" y="276" text-anchor="middle">-45°</text>
+                                <line x1="385.0" y1="28" x2="385.0" y2="258" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="385.0" y="276" text-anchor="middle">0°</text>
+                                <line x1="461.2" y1="28" x2="461.2" y2="258" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="461.2" y="276" text-anchor="middle">45°</text>
+                                <line x1="537.5" y1="28" x2="537.5" y2="258" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="537.5" y="276" text-anchor="middle">90°</text>
+                                <line x1="613.8" y1="28" x2="613.8" y2="258" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="613.8" y="276" text-anchor="middle">135°</text>
+                                <line x1="690.0" y1="28" x2="690.0" y2="258" stroke="#ece4d6" stroke-width="1"/>
+                                <text class="tick" x="690.0" y="276" text-anchor="middle">180°</text>
+                                <line x1="80" y1="258" x2="690" y2="258" stroke="#8b8079" stroke-width="1.2"/>
+                                <line x1="80" y1="28" x2="80" y2="258" stroke="#8b8079" stroke-width="1.2"/>
+                                <line x1="144.2" y1="141.5" x2="625.8" y2="141.5" stroke="#8b8079" stroke-width="1.6" stroke-dasharray="6 4"/>
+                                <circle cx="144.2" cy="141.5" r="4.5" fill="#fff" stroke="#4a413d" stroke-width="1.6"/>
+                                <circle cx="625.8" cy="141.5" r="4.5" fill="#fff" stroke="#4a413d" stroke-width="1.6"/>
+                                <text class="lbl" x="385.0" y="133.5" text-anchor="middle">55° from pure spin: 3.04, turns back at Δ = ±142°</text>
+                                <line x1="80" y1="43.4" x2="690" y2="43.4" stroke="#7a1f2b" stroke-width="1.6" stroke-dasharray="6 4"/>
+                                <text class="lbl acc" x="385.0" y="35.4" text-anchor="middle">65° from pure spin: 5.60, passes over the fold</text>
+                                <polyline points="80.0,104.7 81.7,104.7 83.4,104.8 85.1,105.0 86.8,105.2 88.5,105.5 90.2,105.9 91.9,106.4 93.6,106.9 95.2,107.4 96.9,108.1 98.6,108.8 100.3,109.5 102.0,110.3 103.7,111.2 105.4,112.1 107.1,113.1 108.8,114.1 110.5,115.2 112.2,116.3 113.9,117.4 115.6,118.6 117.3,119.8 119.0,121.0 120.7,122.3 122.4,123.6 124.1,124.9 125.8,126.2 127.4,127.6 129.1,128.9 130.8,130.3 132.5,131.7 134.2,133.1 135.9,134.5 137.6,136.0 139.3,137.4 141.0,138.8 142.7,140.2 144.4,141.7 146.1,143.1 147.8,144.5 149.5,145.9 151.2,147.3 152.9,148.7 154.6,150.1 156.2,151.5 157.9,152.8 159.6,154.2 161.3,155.5 163.0,156.9 164.7,158.2 166.4,159.5 168.1,160.7 169.8,162.0 171.5,163.3 173.2,164.5 174.9,165.7 176.6,166.9 178.3,168.1 180.0,169.2 181.7,170.4 183.4,171.5 185.1,172.6 186.8,173.7 188.4,174.8 190.1,175.8 191.8,176.9 193.5,177.9 195.2,178.9 196.9,179.9 198.6,180.8 200.3,181.8 202.0,182.7 203.7,183.6 205.4,184.5 207.1,185.4 208.8,186.3 210.5,187.1 212.2,187.9 213.9,188.7 215.6,189.5 217.2,190.3 218.9,191.1 220.6,191.8 222.3,192.6 224.0,193.3 225.7,194.0 227.4,194.7 229.1,195.4 230.8,196.0 232.5,196.7 234.2,197.3 235.9,197.9 237.6,198.5 239.3,199.1 241.0,199.7 242.7,200.3 244.4,200.8 246.1,201.4 247.8,201.9 249.4,202.5 251.1,203.0 252.8,203.5 254.5,204.0 256.2,204.4 257.9,204.9 259.6,205.4 261.3,205.8 263.0,206.3 264.7,206.7 266.4,207.1 268.1,207.5 269.8,207.9 271.5,208.3 273.2,208.7 274.9,209.1 276.6,209.4 278.2,209.8 279.9,210.1 281.6,210.5 283.3,210.8 285.0,211.1 286.7,211.5 288.4,211.8 290.1,212.1 291.8,212.4 293.5,212.7 295.2,212.9 296.9,213.2 298.6,213.5 300.3,213.7 302.0,214.0 303.7,214.2 305.4,214.5 307.1,214.7 308.8,214.9 310.4,215.2 312.1,215.4 313.8,215.6 315.5,215.8 317.2,216.0 318.9,216.2 320.6,216.4 322.3,216.5 324.0,216.7 325.7,216.9 327.4,217.0 329.1,217.2 330.8,217.4 332.5,217.5 334.2,217.6 335.9,217.8 337.6,217.9 339.2,218.0 340.9,218.2 342.6,218.3 344.3,218.4 346.0,218.5 347.7,218.6 349.4,218.7 351.1,218.8 352.8,218.9 354.5,218.9 356.2,219.0 357.9,219.1 359.6,219.2 361.3,219.2 363.0,219.3 364.7,219.3 366.4,219.4 368.1,219.4 369.8,219.5 371.4,219.5 373.1,219.6 374.8,219.6 376.5,219.6 378.2,219.6 379.9,219.6 381.6,219.7 383.3,219.7 385.0,219.7 386.7,219.7 388.4,219.7 390.1,219.6 391.8,219.6 393.5,219.6 395.2,219.6 396.9,219.6 398.6,219.5 400.2,219.5 401.9,219.4 403.6,219.4 405.3,219.3 407.0,219.3 408.7,219.2 410.4,219.2 412.1,219.1 413.8,219.0 415.5,218.9 417.2,218.9 418.9,218.8 420.6,218.7 422.3,218.6 424.0,218.5 425.7,218.4 427.4,218.3 429.1,218.2 430.8,218.0 432.4,217.9 434.1,217.8 435.8,217.6 437.5,217.5 439.2,217.4 440.9,217.2 442.6,217.0 444.3,216.9 446.0,216.7 447.7,216.5 449.4,216.4 451.1,216.2 452.8,216.0 454.5,215.8 456.2,215.6 457.9,215.4 459.6,215.2 461.2,214.9 462.9,214.7 464.6,214.5 466.3,214.2 468.0,214.0 469.7,213.7 471.4,213.5 473.1,213.2 474.8,212.9 476.5,212.7 478.2,212.4 479.9,212.1 481.6,211.8 483.3,211.5 485.0,211.1 486.7,210.8 488.4,210.5 490.1,210.1 491.8,209.8 493.4,209.4 495.1,209.1 496.8,208.7 498.5,208.3 500.2,207.9 501.9,207.5 503.6,207.1 505.3,206.7 507.0,206.3 508.7,205.8 510.4,205.4 512.1,204.9 513.8,204.4 515.5,204.0 517.2,203.5 518.9,203.0 520.6,202.5 522.2,201.9 523.9,201.4 525.6,200.8 527.3,200.3 529.0,199.7 530.7,199.1 532.4,198.5 534.1,197.9 535.8,197.3 537.5,196.7 539.2,196.0 540.9,195.4 542.6,194.7 544.3,194.0 546.0,193.3 547.7,192.6 549.4,191.8 551.1,191.1 552.8,190.3 554.4,189.5 556.1,188.7 557.8,187.9 559.5,187.1 561.2,186.3 562.9,185.4 564.6,184.5 566.3,183.6 568.0,182.7 569.7,181.8 571.4,180.8 573.1,179.9 574.8,178.9 576.5,177.9 578.2,176.9 579.9,175.8 581.6,174.8 583.2,173.7 584.9,172.6 586.6,171.5 588.3,170.4 590.0,169.2 591.7,168.1 593.4,166.9 595.1,165.7 596.8,164.5 598.5,163.3 600.2,162.0 601.9,160.7 603.6,159.5 605.3,158.2 607.0,156.9 608.7,155.5 610.4,154.2 612.1,152.8 613.8,151.5 615.4,150.1 617.1,148.7 618.8,147.3 620.5,145.9 622.2,144.5 623.9,143.1 625.6,141.7 627.3,140.2 629.0,138.8 630.7,137.4 632.4,136.0 634.1,134.5 635.8,133.1 637.5,131.7 639.2,130.3 640.9,128.9 642.6,127.6 644.2,126.2 645.9,124.9 647.6,123.6 649.3,122.3 651.0,121.0 652.7,119.8 654.4,118.6 656.1,117.4 657.8,116.3 659.5,115.2 661.2,114.1 662.9,113.1 664.6,112.1 666.3,111.2 668.0,110.3 669.7,109.5 671.4,108.8 673.1,108.1 674.8,107.4 676.4,106.9 678.1,106.4 679.8,105.9 681.5,105.5 683.2,105.2 684.9,105.0 686.6,104.8 688.3,104.7 690.0,104.7" fill="none" stroke="#1c1518" stroke-width="2.4"/>
+                                <text class="lbl" x="385.0" y="239.7" text-anchor="middle">straight: 1</text>
+                                <text class="lbl" x="88.0" y="98.7" text-anchor="start">folded: 4</text>
+                                <text class="lbl" x="682.0" y="98.7" text-anchor="end">folded: 4</text>
+                                <text class="m" x="385.0" y="302" text-anchor="middle">Δ</text>
+                                <text class="lbl" x="14" y="143.0" transform="rotate(-90 14 143.0)" text-anchor="middle">valley height ÷ spin energy X²</text>
+                                </svg></div>
+<figcaption><span class="pfig__n">Figure 9.1</span>The elbow's valley on the air-hockey table, from (9.7): the floor \(L^2/2I(\Delta)\) divided by the spin energy \(X^2 = L^2/2I_s\), which is \(I_s/I(\Delta) = (8/3)/(5/3 + \cos\Delta)\) for the equal rods. It is 1 straight and 4 folded. A strike \(55^\circ\) from pure spin has \(E = 3.04\,X^2\): its elbow turns back at \(\Delta = \pm142^\circ\) and swings. A strike \(65^\circ\) from pure spin has \(E = 5.60\,X^2\) and passes over the fold, again and again (Example 9.1).</figcaption>
+</figure>
+<h4 id="s-9-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">9.5</span>When the elbow folds through</h4>
+<p>The ball goes over the top of the valley when its energy is more than the floor at the top. The top is the fold,
+\(\Delta = \pi\), where \(I = I_f\). The elbow <b>folds through</b> (Δ passes π) when</p>
+<p><span class="peq" id="eq-9-8"></span>\[ E &gt; \frac{L^2}{2I_f} = \frac{I_s}{I_f}\cdot\frac{L^2}{2I_s} = \frac{I_s}{I_f}\,X^2 . \tag{9.8} \]</p>
+<p>On the table \(E = K\), the strike's energy <a href="#eq-1-17">(1.17)</a>. This is the one fold-through condition of the story; every later
+chapter cites it as <a href="#eq-9-8">(9.8)</a> (Data note 6).</p>
+<p><b>Equal rods.</b> \(K = \tfrac67p_1^2 - \tfrac{18}{7}p_1p_2 + \tfrac{24}{7}p_2^2\) by <a href="#eq-1-18">(1.18)</a>, and
+\(L^2/2I_f = \tfrac34(p_1 + p_2)^2\). Multiply \(K - L^2/2I_f\) by 28 to clear the fractions:</p>
+\[ 28\Big(K - \frac{L^2}{2I_f}\Big) = 24p_1^2 - 72p_1p_2 + 96p_2^2 - 21(p_1^2 + 2p_1p_2 + p_2^2) = 3p_1^2 - 114\,p_1p_2 + 75\,p_2^2 . \]
+<p>So the elbow folds through when</p>
+<span class="peq" id="eq-9-9"></span>\[ 3p_1^2 - 114\,p_1p_2 + 75\,p_2^2 &gt; 0 \qquad\text{(equal rods)}. \tag{9.9} \]
+<p><b>The border is two straight lines.</b> Both sides of <a href="#eq-9-8">(9.8)</a> grow as the square of the strike, so doubling the strike
+changes nothing: the border depends on the strike's direction, not its size. Divide <a href="#eq-9-9">(9.9)</a> by \(3p_2^2\); the ratio
+\(p_1/p_2\) then obeys \((p_1/p_2)^2 - 38\,(p_1/p_2) + 25 = 0\), so \(p_1/p_2 = 19 \pm \sqrt{361 - 25} = 19 \pm 4\sqrt{21}\):</p>
+<p><span class="peq" id="eq-9-10"></span>\[ p_1 = (19 \mp 4\sqrt{21})\,p_2:\qquad p_1 = 0.6697\,p_2\ \ (56.19^\circ\ \text{above the}\ p_1\ \text{axis}),\qquad
+p_1 = 37.33\,p_2\ \ (1.534^\circ). \tag{9.10} \]</p>
+<p>The left side of <a href="#eq-9-9">(9.9)</a> is positive outside the wedge between the two lines (from 1.53° to 56.19° above the \(p_1\) axis,
+54.7° wide, and the opposite wedge) and negative inside it. A test point
+settles which is which: \(\mathbf p = (0,\ 1)\) gives \(75 &gt; 0\) (a snap of the shin folds the elbow through), and
+\(\mathbf p = (1,\ 1)\) gives \(-36 &lt; 0\) (a strike that turns the arm as one does not).</p>
+<p><b>On the lines</b> the elbow has exactly enough energy to reach the fold and none to pass it. It creeps up to the folded
+position and takes for ever to arrive, like a pendulum given exactly enough to stand on its head. Such a borderline motion
+is a <b>separatrix</b>: it separates the strikes that fold through from those that rock back (<a href="#s-9-7">§9.7</a>).</p>
+<h4 id="s-9-6" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">9.6</span>Why the lines stand at 60° from a pure spin</h4>
+<span class="panchor" id="n-sixty"></span>
+<p><a href="#ch-8">Chapter 8</a> turned the strike into the spin and fold coordinates \(X = L/\sqrt{2I_s}\) and \(Y = p_\Delta/\sqrt{2I_b}\), with
+\(K = X^2 + Y^2\) (<a href="#eq-8-6">(8.6)</a>). On these axes every strike energy is a circle. A pure spin (<a href="#s-9-1">§9.1</a>) lies on the \(X\) axis, \(Y = 0\).
+Write the strike's direction as the angle \(\chi\) from a pure spin: \(X = \sqrt E\cos\chi\), \(Y = \sqrt E\sin\chi\).</p>
+<p><b>Rewrite <a href="#eq-9-8">(9.8)</a> in \(\chi\).</b> The right side is \((I_s/I_f)X^2 = (I_s/I_f)E\cos^2\chi\). Divide both sides by \(E\):</p>
+<span class="peq" id="eq-9-11"></span>\[ 1 &gt; \frac{I_s}{I_f}\cos^2\chi \quad\Longleftrightarrow\quad \cos^2\chi &lt; \frac{I_f}{I_s}. \tag{9.11} \]
+<p>The border is the <b>streak angle</b> \(\chi_s\),</p>
+<p><span class="peq" id="eq-9-12"></span>\[ \cos^2\chi_s = \frac{I_f}{I_s} = \frac{A + B - 2C}{A + B + 2C}, \qquad\text{streaks at}\ \chi = \pm\chi_s,\ \pi \pm \chi_s. \tag{9.12} \]</p>
+<p>Four rays, because <a href="#eq-9-11">(9.11)</a> holds \(\cos^2\chi\): the strike and its mirror image \(-\mathbf p\) fold alike (<a href="#eq-1-19">(1.19)</a>). On the
+sheet each opposite pair of rays is one straight line through the centre, so the four rays are the two lines <a href="#eq-9-10">(9.10)</a>.</p>
+<p><b>Equal rods.</b> \(I_f/I_s = \tfrac{2/3}{8/3} = \tfrac14\), so \(\cos\chi_s = \tfrac12\) and \(\chi_s = 60^\circ\) exactly. In
+\(X\) and \(Y\): \(X^2 + Y^2 &gt; 4X^2\), that is \(Y^2 &gt; 3X^2\), that is \(|\tan\chi| &gt; \sqrt3\). The angle is exactly 60° because a
+folded pair of equal uniform rods has a quarter of the straight stick's inertia: folding at fixed \(L\) costs four times the
+spin energy, and a strike folds through when its fold energy \(Y^2\) is more than three times its spin energy \(X^2\).</p>
+<p><i>Check through the straightening map.</i> By <a href="#eq-8-7">(8.7)</a>, \(X = \tfrac{\sqrt3}{4}(p_1 + p_2)\) and
+\(Y = \tfrac{\sqrt{21}}{28}(11p_2 - 5p_1)\). On the line \(p_1 = 0.6697\,p_2\), take \(p_2 = 1\): \(X = 0.4330\times1.6697 = 0.7230\) and
+\(Y = 0.16366\times7.6515 = 1.2523\), so \(\tan\chi = 1.732 = \sqrt3\) and \(\chi = +60^\circ\). The other line,
+\(p_1 = 37.33\,p_2\), lands at \(\chi = -60^\circ\). Both are exact: on either line \(K = L^2/2I_f = 4X^2\), which is \(Y^2 = 3X^2\)
+(checked symbolically, Data note 1).</p>
+<p><b>Why it holds, in one sentence.</b> On the table \(L\) is kept, so folding the elbow costs the difference between spinning a
+short stick and a long one with the same \(L\); a strike folds through when it carries more than that, and because both
+the cost and the strike's energy grow as the square of the strike, the border is a fixed direction, \(60^\circ\) from a pure
+spin for two equal rods.</p>
+<h5>Worked example 9.1 · two strikes of 40 J on the table</h5>
+<p><i>At \(\chi = 55^\circ\).</i> \(X = \sqrt{40}\cos55^\circ = 3.628\) and \(Y = \sqrt{40}\sin55^\circ = 5.181\ \sqrt{\mathrm J}\); by
+\(\mathcal T^{-1}\) (<a href="#eq-8-7">(8.7)</a>) this is the strike \(\mathbf p = (3.781,\ 4.596)\ \mathrm{kg\,m^2/s}\). Its energy in units
+of its spin energy is \(E/X^2 = 1/\cos^2 55^\circ = 3.04\), less than the 4 at the fold, so it cannot fold through.</p>
+<p><i>Second route, from the strike itself.</i> \(L = 3.781 + 4.596 = 8.377\ \mathrm{kg\,m^2/s}\), so \(X^2 = L^2/2I_s = \tfrac{3}{16}L^2 = 13.16\ \mathrm J\);
+<a href="#eq-1-18">(1.18)</a> gives \(K = 39.99\ \mathrm J\) (40 J to the rounding of \(\mathbf p\)); and \(40/13.16 = 3.04\). Same number.</p>
+<p><i>Where it turns back.</i> The elbow stops where the floor of the valley reaches its energy: \(L^2/2I(\Delta) = E\), that is
+\(I(\Delta) = L^2/2E = I_s X^2/E = I_s\cos^2\chi = \tfrac83\times0.3290 = 0.877\ \mathrm{kg\,m^2}\). With
+\(I(\Delta) = \tfrac53 + \cos\Delta\) this gives \(\cos\Delta = -0.789\) and \(\Delta = \pm142.1^\circ\). The elbow swings between
+these two bends, and the tip draws a ring (<a href="#ch-11">chapter 11</a>).</p>
+<p><i>At \(\chi = 65^\circ\).</i> The strike \((2.055,\ 4.118)\) of the same 40 J has \(E/X^2 = 1/\cos^2 65^\circ = 5.60\), more than 4:
+its elbow passes over the fold every turn, and the tip draws lobes through the pin.</p>
+<p>The two strikes lie on either side of the 60° streak, 5° from it each way.</p>
+<h4 id="s-9-7" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">9.7</span>The separatrix</h4>
+<p>What happens to a strike that lies very close to a streak? Its elbow climbs almost to the fold and lingers there. We now
+measure how long it lingers, because that lingering is where gravity will act.</p>
+<p><b>The top of the valley is a hilltop.</b> Let \(\delta\Delta = \Delta - \pi\) be the bend measured from the fold. By the addition formula
+\(\cos(\pi + \delta\Delta) = -\cos \delta\Delta\), so \(I(\pi + \delta\Delta) = A + B - 2C\cos \delta\Delta\). Expand \(\cos \delta\Delta = 1 - \delta\Delta^2/2 + O(\delta\Delta^4)\):</p>
+\[ I(\pi + \delta\Delta) = I_f + C\,\delta\Delta^2 + O(\delta\Delta^4). \]
+<p><b>Expand the floor.</b> \(1/(I_f + C\,\delta\Delta^2) = (1/I_f)(1 - C\,\delta\Delta^2/I_f + \dots)\), so</p>
+<span class="peq" id="eq-9-13"></span>\[ \frac{L^2}{2I(\pi + \delta\Delta)} = \frac{L^2}{2I_f} - \frac{L^2C}{2I_f^2}\,\delta\Delta^2 + O(\delta\Delta^4). \tag{9.13} \]
+<p>The floor near the fold is an upside-down parabola: a hilltop.</p>
+<p><b>The motion near the top.</b> Put <a href="#eq-9-13">(9.13)</a> into <a href="#eq-9-7">(9.7)</a>, with \(I_b(\Delta) \approx I_b(\pi)\) near the top, and write
+\(\delta E = E - L^2/2I_f\) for the strike's energy above the hilltop:</p>
+<span class="peq" id="eq-9-14"></span>\[ \tfrac12\,I_b(\pi)\,\delta\dot\Delta^2 - \tfrac12\,I_b(\pi)\,\omega_f^2\,\delta\Delta^2 = \delta E, \qquad
+\omega_f = \frac{|L|}{I_f}\sqrt{\frac{C}{I_b(\pi)}} . \tag{9.14} \]
+<p>\(\omega_f\) is the rate at which the hilltop pushes the elbow away from the fold. For the equal rods,
+\(\omega_f = \tfrac32|L|\sqrt{(1/2)/(7/24)} = \tfrac32|L|\sqrt{12/7} = 1.964\,|L|\) per second, with \(L\) in \(\mathrm{kg\,m^2/s}\).</p>
+<p><b>The time to cross the top.</b> Solve <a href="#eq-9-14">(9.14)</a> for the speed, \(\delta\dot\Delta = \sqrt{\dot\Delta_{\text{top}}^2 + \omega_f^2\delta\Delta^2}\) with \(\dot\Delta_{\text{top}}^2 = 2\,\delta E/I_b(\pi)\) (the squared bend speed at the very top),
+separate the variables and integrate from \(-\delta\Delta_0\) to \(\delta\Delta_0\), a fixed small stretch around the fold:</p>
+<p><span class="peq" id="eq-9-15"></span>\[ t_{\text{cross}} = \int_{-\delta\Delta_0}^{\delta\Delta_0}\frac{d\,\delta\Delta}{\sqrt{\dot\Delta_{\text{top}}^2 + \omega_f^2\delta\Delta^2}} = \frac{2}{\omega_f}\,\operatorname{asinh}\frac{\omega_f\delta\Delta_0}{\dot\Delta_{\text{top}}}
+\;\approx\; \frac{1}{\omega_f}\,\ln\frac{4\omega_f^2\delta\Delta_0^2}{\dot\Delta_{\text{top}}^2} \qquad (\dot\Delta_{\text{top}}^2 \to 0). \tag{9.15} \]</p>
+<p>(Differentiate \(\operatorname{asinh}(\omega_f\,\delta\Delta/\dot\Delta_{\text{top}})/\omega_f\) to check the integral; for a large argument,
+\(\operatorname{asinh}\) of a number is \(\ln\) of twice that number, up to terms of order its inverse square.) As the strike approaches the streak, \(\delta E \to 0\), and the crossing time
+grows like \(\ln(1/\delta E)\), without bound. On the streak itself the elbow never gets over.</p>
+<p>A strike just below the streak (\(\delta E &lt; 0\)) has \(\dot\Delta_{\text{top}}^2 = 2\,\delta E/I_b(\pi) &lt; 0\): it never reaches the
+top. By <a href="#eq-9-14">(9.14)</a> its elbow turns back where \(\delta\dot\Delta = 0\), at \(|\delta\Delta| = |\dot\Delta_{\text{top}}|/\omega_f\),
+with \(|\dot\Delta_{\text{top}}| = \sqrt{2|\delta E|/I_b(\pi)}\). The same integral, from \(\delta\Delta_0\) in to the turning
+point and back out, gives</p>
+\[ t_{\text{back}} = \frac{2}{\omega_f}\,\operatorname{acosh}\frac{\omega_f\delta\Delta_0}{|\dot\Delta_{\text{top}}|}
+\;\approx\; \frac{1}{\omega_f}\,\ln\frac{4\omega_f^2\delta\Delta_0^2}{|\dot\Delta_{\text{top}}|^2}
+\qquad (\dot\Delta_{\text{top}}^2 \to 0^-), \]
+<p>the same logarithm as <a href="#eq-9-15">(9.15)</a>: a strike just below the streak lingers just as long before it rolls back. (Differentiate
+\(\operatorname{acosh}(\omega_f\,\delta\Delta/|\dot\Delta_{\text{top}}|)/\omega_f\) to check; for a large argument \(\operatorname{acosh}\),
+like \(\operatorname{asinh}\), is \(\ln\) of twice the argument.)</p>
+<p>This logarithm is the general rule near a separatrix. Soskin, Mannella and Yevtushenko write the frequency of motion near
+a separatrix as \(\omega(E) \propto 1/\ln\big(\Delta H/|E - E_s|\big)\), with \(E_s\) the separatrix energy [Soskin, Mannella and
+Yevtushenko, arXiv:0711.4827, §2, eq. (3)]: the period, and so the time spent near the top, grows like the logarithm of
+\(1/|E - E_s|\), which is <a href="#eq-9-15">(9.15)</a>.</p>
+<p>Dullin, studying the double pendulum, notes the same structure in the limit without gravity: the pendulum becomes "two
+dynamically coupled rotators with a stable orbit in the stretched configuration \(\Delta = 0\), and an unstable orbit in the
+folded configuration \(\Delta = \pi\)" [Dullin, Z. Phys. B 93, 521 (1994), §2, p. 4 of the preprint (Sources used)]. The stable orbit is the bottom of our valley, the unstable one its hilltop.</p>
+<h4 id="s-9-8" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">9.8</span>Gravity back on: why the streaks are bright</h4>
+<p>Hang the pendulum back on its hook, with gravity weak compared with the strike (\(\varepsilon \ll 1\)). By <a href="#eq-1-15">(1.15)</a> gravity's
+torque changes \(L\) a little during every turn, and with \(L\) it moves the top of the valley, \(L^2/2I_f\), up or down a little.
+It also moves up to \(\varepsilon E\) back and forth between the kinetic energy \(T\) and the height energy \(V\); the total \(E\)
+stays fixed. What the elbow has to climb with is the kinetic energy, so with gravity on the margin above the hilltop is
+\(\delta E = T - L^2/2I_f\) (on the table \(T = E\), and this is the \(\delta E\) of <a href="#s-9-7">§9.7</a>). Both \(T\) and \(L\) now change a little
+from turn to turn.</p>
+<p><b>Far from a streak</b> these small changes only bend the rhythms. The elbow either clears the top with room to spare or
+turns back far below it, every turn, and the motion stays on a slightly deformed torus (<a href="#ch-4">chapter 4</a>, <a href="#eq-4-12">(4.12)</a>).</p>
+<p><b>Near a streak</b> the elbow arrives at the fold almost at rest and lingers there for a time that grows like
+\(\ln(1/|\delta E|)\), by <a href="#eq-9-15">(9.15)</a>. While it lingers, the whole pendulum keeps spinning at the rate \(\dot\theta_1 = L/I_f\)
+(set \(\dot\Delta = 0\) in <a href="#eq-9-6">(9.6)</a>), so gravity's torque, \(-(U_1 - U_2)\sin\theta_1\) for the folded pendulum, swings back and
+forth at that rate. How much \(L\) and \(\delta E\) change during the passage depends on which way the pendulum points while
+the elbow lingers. That direction depends on how long the elbow lingered, and so, through the logarithm, very strongly on
+\(\delta E\). A strike a hair higher arrives at the next passage pointing somewhere else and gets a different push.
+Whether the elbow goes over or turns back is then decided afresh at each passage, in a way that a tiny difference in the
+strike changes completely. <i>Inference:</i> two twins (<a href="#ch-5">chapter 5</a>, <a href="#eq-5-3">(5.3)</a>) that arrive close enough to the streak can disagree
+at the first such decision; no parting time of such a strike is measured here.</p>
+<p>This is the standard picture of how chaos starts in a nearly regular system [Soskin, Mannella and Yevtushenko,
+arXiv:0711.4827, §1, first paragraph: "Even a weak perturbation of an integrable system possessing a separatrix results
+in the onset of chaotic motion inside a layer"; §2, eq. (2), the separatrix map, and the first idea after it: a state at
+the separatrix energy is chaotic "due to the divergence of \(\omega^{-1}(E \to E_s)\)"]. Shevchenko builds the same picture
+from Chirikov's work on the perturbed pendulum [Shevchenko, arXiv:1312.7099, Phys. Lett. A 372, 808 (2008), §1 and §2,
+eq. (1)].</p>
+<p><i>Inference.</i> For the hard strikes the decision is what makes the two lines bright on the map. The evidence is the measured
+table below (Fact), together with <a href="#eq-9-15">(9.15)</a> and the sources above; no source I read derives it for this pendulum.</p>
+<p><b>How thin the layer is (Inference).</b> By the time scaling of <a href="#ch-11">chapter 11</a> (<a href="#eq-11-5">(11.5)</a>), every rate of the table's motion
+grows as \(\sqrt E\). The hilltop rate \(\omega_f\) and gravity's swing rate \(|L|/I_f\) both grow in proportion to \(|L|\). The
+ratio of gravity's swing rate to the hilltop rate, \((|L|/I_f)/\omega_f = \sqrt{I_b(\pi)/C} = \sqrt{7/12} = 0.764\) for the
+equal rods, is the same at every energy. Measured in the motion's
+own time, the only thing that changes with the strike's energy is the size of gravity's shake, \(\varepsilon\) of <a href="#eq-9-3">(9.3)</a>. So
+the chaotic layer around each streak can only depend on \(\varepsilon\), and it closes onto the streak as \(\varepsilon \to 0\):
+the harder the strike, the thinner the streak. Soskin and co-authors report that the usual heuristic criteria give a largest
+width of the order of the perturbation's size \(h\), and that the true largest width is typically larger, "either by a
+numerical factor or by the logarithmic factor" \(\ln(1/h)\) [arXiv:0711.4827, §1, the paragraph on heuristic criteria; §4,
+eqs. (8)–(10)]. Shevchenko notes that by Chirikov's formulas the layer is "exponentially thin
+with the ratio of perturbation frequency to the frequency of small-amplitude phase oscillations" [arXiv:1312.7099, §1]. Here the small swings of the elbow about \(\Delta = 0\) also have a
+rate proportional to \(|L|\) (expand the floor of <a href="#eq-9-7">(9.7)</a> about \(\Delta = 0\) as <a href="#eq-9-13">(9.13)</a> does about \(\pi\)), so every ratio of
+rates is a fixed number of order one, the same at every energy, and no exponential thinning with energy is expected. Both points are Inference: no source I read computes the layer for the double pendulum with
+weak gravity. Dullin says such a calculation "could be done" for this limit and studies another case instead
+[Dullin, §2, p. 4 of the preprint]. The layer's width is measured, not derived, in <a href="#ch-18">chapter 18</a> (<a href="#eq-18-4">(18.4)</a>).</p>
+<p><b>Measured on the map</b> (Fact: page sec. 6, recounted from the stored glow map, Data note 3). The map is the glow map of
+<a href="#ch-5">chapter 5</a>: 921 600 strikes of the window, each watched 6.67 s. "Chaotic" means chaotic by the glow, \(v &gt; 0.5\) in <a href="#eq-5-3">(5.3)</a>. The
+angle is measured on the sheet: the direction of \(\mathbf p\), \(\operatorname{atan2}(p_2, p_1)\), minus the direction of the
+nearer of the two lines <a href="#eq-9-10">(9.10)</a>, taken modulo 180°, so that a strike and its mirror \(-\mathbf p\) count alike. (On the
+\((X, Y)\) axes the same strikes lie at other angles, because \(\mathcal T\) does not keep angles.) Only strikes above 196 J
+(\(\varepsilon &lt; 0.2\)) are counted; they fill 80.91 % of the window, and the remaining 19.09 % are the strikes below 196 J.</p>
+<table class="ptab">
+<thead><tr><th>Direction of the strike, sheet angle from the nearer line of <a href="#eq-9-10">(9.10)</a></th><th>Share of the window</th><th>Chaotic by the glow</th></tr></thead>
+<tbody>
+<tr><td>within 0.02 rad (1.1°)</td><td>2.06 %</td><td>65.9 %</td></tr>
+<tr><td>0.02 to 0.05 rad</td><td>3.08 %</td><td>13.6 %</td></tr>
+<tr><td>0.05 to 0.10 rad</td><td>5.14 %</td><td>2.2 %</td></tr>
+<tr><td>more than 0.10 rad (5.7°)</td><td>70.63 %</td><td>0.0 %</td></tr>
+</tbody>
+</table>
+<p>Within 0.02 rad of the lines, two hard strikes in three are chaotic by the glow; beyond 0.1 rad none is, on this 6.67 s
+map. The bright streaks lie on the lines <a href="#eq-9-10">(9.10)</a>. The map does not say that the strikes away from them are regular for ever:
+it says only that their twins stayed together for 6.67 s.</p>
+<p><b>Where the table is no guide.</b> The strike of <a href="#s-9-2">§9.2</a>, \(\mathbf p = (3.03,\ 4.03)\), lies at \(\chi = 57.4^\circ\), just inside
+the 60° streak, so on the table it would rock back. But it carries only 32 J, less than the 39.2 J gravity can hold as
+height energy (\(\varepsilon &gt; 1\)): it sits in the iris, where gravity is a match for the strike and the table predicts nothing.</p>
+<h4 id="s-9-9" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">9.9</span>Checks</h4>
+<p><i>Units.</i> \(L^2/I\) is \((\mathrm{kg\,m^2/s})^2/(\mathrm{kg\,m^2}) = \mathrm{kg\,m^2/s^2} = \mathrm J\), so the floor of <a href="#eq-9-7">(9.7)</a> is an
+energy; \(I_b\dot\Delta^2\) is \(\mathrm{kg\,m^2}\cdot\mathrm{s^{-2}} = \mathrm J\). In <a href="#eq-9-14">(9.14)</a>, \(L/I_f\) is in \(\mathrm{s^{-1}}\) and
+\(\sqrt{C/I_b}\) has no unit, so \(\omega_f\) is a rate. In <a href="#eq-9-2">(9.2)</a>, \(\mathrm J\cdot\mathrm{s^{-1}}\cdot\mathrm{s^2} = \mathrm{J\,s} = \mathrm{kg\,m^2/s}\), an
+angular momentum.</p>
+<p><i>A conservation law.</i> <a href="#eq-9-7">(9.7)</a> is the energy at every bend; at \(\Delta = 0\) it reduces to \(K = X^2 + Y^2\) of <a href="#eq-8-6">(8.6)</a>, since
+\(L^2/2I_s = X^2\) and \(\tfrac12 I_b\dot\Delta^2 = Y^2\) there.</p>
+<p><i>The tie switched off.</i> With \(C = 0\), \(I(\Delta) = A + B\) at every bend: the valley is flat, \(I_s = I_f\), and <a href="#eq-9-12">(9.12)</a> gives
+\(\chi_s = 0\): the fold border collapses onto the spin axis, and every strike except a pure spin folds through. With a
+flat valley there is no hilltop to linger on, so no streak stands out on the sheet. This is the machine with no tie of
+chapter 10.</p>
+<p><i>Point masses.</i> Two equal point masses on massless rods have \(I_s = 5\), \(I_f = 1\) (in \(ml^2\)), so their streaks stand at
+\(\arccos\sqrt{1/5} = 63.43^\circ\) (Problem 1), not 60°: the 60° belongs to uniform rods.</p>
+<h4 id="ch-9-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<ol>
+<li>Two equal point masses \(m\) on massless rods of length \(l\) have \(A = 2ml^2\), \(B = C = ml^2\) (<a href="#ch-1">chapter 1</a>, Problem 1). Find
+\(I_s\), \(I_f\) and \(\chi_s\). <i>(Answer: \(5ml^2\), \(ml^2\), \(63.43^\circ\).)</i></li>
+<li>For the 65° strike of Example 9.1, find the energy left over at the fold and the bend's speed there. <i>(Answer:
+\(40 - 4\times40\cos^2 65^\circ = 11.42\ \mathrm J\); \(\dot\Delta = \sqrt{2\times11.42/(7/24)} = 8.85\ \mathrm{rad/s}\).)</i></li>
+<li>Show from <a href="#eq-9-5">(9.5)</a> that the momentum of \(\Delta\) in the description \((\theta_1, \Delta)\) is
+\(\partial T/\partial\dot\Delta = (B + C\cos\Delta)\dot\theta_1 + B\dot\Delta\), and that this is \(p_2\). <i>(Hint: at fixed
+\(\dot\theta_1\), a change of \(\dot\Delta\) changes only \(\dot\theta_2\).) This \(p_2\) is not the bend momentum \(p_\Delta\) of
+<a href="#ch-8">chapter 8</a>: the momentum of \(\Delta\) depends on which angle is held fixed beside it, \(\theta_1\) here and the spin angle
+\(\varphi\) there. At the hanging pose \(p_\Delta = (11p_2 - 5p_1)/16 \ne p_2\).</i></li>
+<li>At what strike energy is gravity's shake \(\varepsilon = 0.2\), and at what energy is it 0.065, for the equal rods? Why
+does the table of <a href="#s-9-8">§9.8</a> use "above 196 J"? <i>(Answer: 196 J and 600 J by <a href="#eq-9-3">(9.3)</a>; above 196 J gravity can move at most a
+fifth of the energy between motion and height.)</i></li>
+</ol>
+<h4 id="ch-9-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<ol>
+<li>Every new algebra step of this chapter is checked symbolically by
+<code>notes/fig13/readability/chapters/check_09-11.py</code> (SymPy; run <code>python3 check_09-11.py</code>, it prints PASS or FAIL per tag and
+exits 1 on any failure). Tags for this chapter: 9.2–9.4b (substitution, momentum, completed square), 9.If, 9.Is, 9.6,
+9.7, 9.7n, 9.7a, 9.7s (the lines and the test points), 9.T, 9.8, 9.9 (the lines at exactly ±60°), 9.blow–9.blow4 and
+9.w (the blow bounds), Ex9.1–Ex9.1d (Example 9.1, both routes), 9.Ibpi, Pr9.2, 9.ex71 (57.38°), 9.hill, 9.hill2, 9.rate,
+9.ratio, 9.log (the hilltop and the crossing time), Pr9.1, 9.eps. Result on 12 December 2026: all pass.</li>
+<li>The blow bounds and their signed values are also in <code>notes/fig13/check-note.md</code>, line 103, and
+<code>tools/fig13/derivation_numbers.py</code>, line 107.</li>
+<li>The measured table is page section 6 (<code>tools/fig13/fig13_note.html</code>, lines 112–117). Recounted in the cold read
+(12 December 2026) from the stored glow map <code>public/images/fig13/chaos-map-rods-P20.png</code> (1280 × 720, the 6.67 s glow
+map) by <code>notes/fig13/readability/coldread/recount_shares.py</code>: v = (alpha/255)^(1/0.8) as <code>tools/fig13/map_png.py</code> stores
+it, chaotic = v &gt; 0.5, K &gt; 196 J, angle = |atan2(p₂, p₁) − line| taken modulo π, to the nearer of the two lines <a href="#eq-9-10">(9.10)</a>.
+All eight numbers are reproduced to the digits shown; the same run gives 80.91 % of the window above 196 J.</li>
+<li>The equal-rod numbers of <a href="#eq-9-10">(9.10)</a>, 0.6697 and 37.33, are also computed in <code>tools/fig13/derivation_numbers.py</code>, lines
+126–127.</li>
+<li>Algebra added in the cold read (12 December 2026) and checked by SymPy in the editor's scratch, not yet tagged in
+<code>check_09-11.py</code>: the \(\delta E &lt; 0\) return time (\(\tfrac{d}{dx}\operatorname{acosh}(\omega x/a)/\omega = 1/\sqrt{\omega^2x^2 - a^2}\), and
+the logarithmic form to \(6\times10^{-8}\) at \(a = 10^{-3}\)); the ratio \(\sqrt{7/12} = 0.7638\); the sheet angle of the cell
+\((17.78, 2)\) used in chapter 11.</li>
+<li>Handles for readers of the page: the air-hockey table is the page's Gravity slider at 0; the valley's floor
+in units of \(X^2\) is <a href="#fig-9-1">Figure 9.1</a>, "The elbow's valley on the air-hockey table"; <a href="#eq-9-8">(9.8)</a> is the page's (8), (32), (49)
+and (84); <a href="#eq-9-12">(9.12)</a> for equal rods is the page's (84), \(\cos^2 = \tfrac14\) at 60°, 120°, 240°, 300° (page sec. 50), with
+\(\chi\) for the page's \(\varphi\).</li>
+</ol>
+<h4 id="ch-9-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>Rafat, M. Z., Wheatland, M. S. and Bedding, T. R., "Dynamics of a double pendulum with distributed mass",
+arXiv:0812.0393, §III.B "Motion at high energies". <a href="https://arxiv.org/abs/0812.0393">https://arxiv.org/abs/0812.0393</a>. Read (§III.B, whole).</li>
+<li>Tong, D., <i>Classical Dynamics</i>, Cambridge lecture notes, ch. 2, <a href="#s-2-4">§2.4</a> (symmetry and conservation, eq. (2.60)).
+<a href="http://www.damtp.cam.ac.uk/user/tong/dynamics/two.pdf">http://www.damtp.cam.ac.uk/user/tong/dynamics/two.pdf</a>. Read (<a href="#s-2-4">§2.4</a>–2.6).</li>
+<li>Soskin, S. M., Mannella, R. and Yevtushenko, O. M., "Separatrix chaos: new approach to the theoretical treatment",
+arXiv:0711.4827, §1 and §2, eqs. (1)–(3); §4, eqs. (8)–(10). <a href="https://arxiv.org/abs/0711.4827">https://arxiv.org/abs/0711.4827</a>. Read (§1, §2, §4).</li>
+<li>Shevchenko, I. I., "The width of a chaotic layer", arXiv:1312.7099, Phys. Lett. A 372,
+808 (2008), §1 and §2, eq. (1). <a href="https://arxiv.org/abs/1312.7099">https://arxiv.org/abs/1312.7099</a>. Read (§1, §2).</li>
+<li>Dullin, H. R., "Melnikov's method applied to the double pendulum", Z. Phys. B 93, 521 (1994). Read in the preprint
+version, <a href="https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a> (dated 10 August 2002), §2, p. 4; the
+journal version was not opened.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-10">
+<h3><span class="psec__n">10</span>Other rods: two numbers, not five</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-10">Back to the story</a></p>
+<h4 id="s-10-2" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">10.2</span>The machine with any uniform rods</h4>
+<p>Two uniform rods hang from a pin, the upper of mass \(m_1\) and length \(l_1\), the lower of mass \(m_2\) and length \(l_2\) hung
+from the end of the upper. For a uniform rod the centre sits at the middle, \(a_i = l_i/2\), and the inertia about the centre
+is \(I_i = m_il_i^2/12\) (<a href="#s-1-2">§1.2</a>). Put these into <a href="#eq-1-5">(1.5)</a> and <a href="#eq-1-7">(1.7)</a>, one coefficient at a time:</p>
+<ul>
+<li>\(A = m_1a_1^2 + I_1 + m_2l_1^2 = \tfrac14m_1l_1^2 + \tfrac1{12}m_1l_1^2 + m_2l_1^2 = \tfrac13 l_1^2\,(m_1 + 3m_2)\);</li>
+<li>\(B = m_2a_2^2 + I_2 = \tfrac14m_2l_2^2 + \tfrac1{12}m_2l_2^2 = \tfrac13m_2l_2^2\);</li>
+<li>\(C = m_2l_1a_2 = \tfrac12m_2l_1l_2\);</li>
+<li>\(U_1 = g(m_1a_1 + m_2l_1) = \tfrac12 g\,l_1(m_1 + 2m_2)\);</li>
+<li>\(U_2 = g\,m_2a_2 = \tfrac12 g\,m_2l_2\). \(\qquad (10.2)\)</li>
+</ul>
+<p>For two rods of 1 kg and 1 m these are \(A = \tfrac43\), \(B = \tfrac13\), \(C = \tfrac12\ \mathrm{kg\,m^2}\), \(U_1 = 14.7\) and
+\(U_2 = 4.9\ \mathrm J\), as in chapter 1. The strike is as before, <a href="#eq-1-16">(1.16)</a>: it changes only the momenta, and just after it
+\(\mathbf p = M_0\,\dot{\boldsymbol\theta}\) with the hanging matrix \(M_0\).</p>
+<h4 id="s-10-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">10.3</span>The pendulum's own units</h4>
+<p><b>Choose the units.</b> Measure mass in \(m_1\), length in \(l_1\) and time in \(t_0 = \sqrt{l_1/g}\) (<a href="#eq-3-5">(3.5)</a>; 0.31944 s for
+\(l_1 = 1\) m). In the time \(t_0\) a stone dropped from rest falls \(\tfrac12 g t_0^2 = \tfrac12 l_1\): exactly half the upper
+rod. Then</p>
+<ul>
+<li>inertia is measured in \(m_1l_1^2\),</li>
+<li>angular momentum in \(m_1l_1^2/t_0 = m_1\sqrt{g\,l_1^3}\),</li>
+<li>energy in \(m_1l_1^2/t_0^2 = m_1g\,l_1\).</li>
+</ul>
+<p><b>Write every quantity as unit times number.</b> With a small ring for the pure number (used in this section only),
+\[ \mathbf p = m_1\sqrt{g\,l_1^3}\;\mathring{\mathbf p},\qquad t = t_0\,\mathring t,\qquad M = m_1l_1^2\,\mathring M,\qquad V = m_1g\,l_1\,\mathring V , \]
+and leave the angles alone (an angle has no unit).</p>
+<p><b>The energy scales as one piece.</b> The kinetic part of <a href="#eq-1-13">(1.13)</a> is
+\(\tfrac12\mathbf p^{\mathsf T}M^{-1}\mathbf p = \dfrac{m_1^2g\,l_1^3}{m_1l_1^2}\,\tfrac12\mathring{\mathbf p}^{\mathsf T}\mathring M^{-1}\mathring{\mathbf p} = m_1g\,l_1\cdot\tfrac12\mathring{\mathbf p}^{\mathsf T}\mathring M^{-1}\mathring{\mathbf p}\),
+the same factor as the height energy. So \(H = m_1g\,l_1\,\mathring H\), with \(\mathring H\) built from pure numbers only.</p>
+<p><b>Hamilton's equations scale alike on both sides.</b> In <a href="#eq-1-14">(1.14)</a>, \(d\theta/dt = t_0^{-1}\,d\theta/d\mathring t\) on the left;
+on the right, \(\partial H/\partial p = \dfrac{m_1g\,l_1}{m_1\sqrt{g\,l_1^3}}\,\partial\mathring H/\partial\mathring p = \sqrt{g/l_1}\;\partial\mathring H/\partial\mathring p = t_0^{-1}\,\partial\mathring H/\partial\mathring p\).
+For the momenta, \(dp/dt = m_1\sqrt{g\,l_1^3}\,t_0^{-1}\,d\mathring p/d\mathring t = m_1g\,l_1\,d\mathring p/d\mathring t\) and
+\(\partial H/\partial\theta = m_1g\,l_1\,\partial\mathring H/\partial\theta\). Cancel the common factors:</p>
+<p><span class="peq" id="eq-10-3"></span>\[ \frac{d\theta_i}{d\mathring t} = \frac{\partial\mathring H}{\partial\mathring p_i},\qquad
+\frac{d\mathring p_i}{d\mathring t} = -\frac{\partial\mathring H}{\partial\theta_i}. \tag{10.3} \]</p>
+<p>The equations in the pendulum's units are the same equations, with every coefficient a pure number. Dullin reduces the
+double pendulum's parameters in the same way, by scales of energy and time [Dullin, Z. Phys. B 93, 521 (1994), §2,
+eqs. (1)–(7), read in the preprint]; Jiménez López and García-Garrido write the point-mass double pendulum in such units,
+with time in \(\sqrt{l_2/g}\) and energy in \(m_2l_2g\) [arXiv:2403.07000, §2, eqs. (9)–(22); their ratios are \(l_1/l_2\) and
+\(m_1/m_2\), the inverses of ours, because they measure in the lower rod].</p>
+<p><b>The coefficients become shape numbers.</b> Divide (10.2) by \(m_1l_1^2\) (inertias) or by \(m_1g\,l_1\) (energies), and use
+\(m_2 = \mu m_1\), \(l_2 = \lambda l_1\):</p>
+<p><span class="peq" id="eq-10-4"></span>\[ A = \frac{1 + 3\mu}{3},\quad B = \frac{\mu\lambda^2}{3},\quad C = \frac{\mu\lambda}{2},\qquad
+U_1 = \frac{1 + 2\mu}{2},\quad U_2 = \frac{\mu\lambda}{2}. \tag{10.4} \]</p>
+<p><b>Why the map has only two numbers.</b> Both pendulums start hanging and are struck with momenta \(\mathring{\mathbf p}\); the twin
+starts \(10^{-4}\) rad away in \(\theta_1\), an angle, so the same number in any units. The gap between twins (<a href="#eq-5-3">(5.3)</a>) adds
+angle gaps to momentum gaps; measured with momenta in \(m_1\sqrt{g\,l_1^3}\) it is the same number for both. So two
+pendulums with the same \(\mu\) and \(\lambda\) have the same map once their axes, their watch and the momentum part of the
+gap are all read in their own units. The left-hand maps of the figure "Change the pendulum, keep the question" (<a href="#ch-b">appendix B</a>)
+are computed exactly so, with \(m_1 = l_1 = g = 1\) (Fact: page section 9, paragraph "The pendulum's own units"). That is
+the whole content of "two numbers, not five".</p>
+<p><b>The strike's energy.</b> Invert \(M_0\) with <a href="#eq-10-4">(10.4)</a> as in <a href="#eq-1-12">(1.12)</a>. First the determinant:
+\(AB - C^2 = \tfrac{(1+3\mu)\mu\lambda^2}{9} - \tfrac{\mu^2\lambda^2}{4} = \tfrac{\mu\lambda^2(4 + 12\mu - 9\mu)}{36} = \tfrac{\mu\lambda^2(4 + 3\mu)}{36}\).
+Then <a href="#eq-1-17">(1.17)</a>, \(K = (Bp_1^2 - 2Cp_1p_2 + Ap_2^2)/2(AB - C^2)\), becomes</p>
+<p><span class="peq" id="eq-10-5"></span>\[ K = \frac{6\,\big(\lambda^2\mu\,p_1^2 - 3\lambda\mu\,p_1p_2 + (1 + 3\mu)\,p_2^2\big)}{\lambda^2\mu\,(4 + 3\mu)}, \tag{10.5} \]</p>
+<p>which for \(\mu = \lambda = 1\) is \(\tfrac67p_1^2 - \tfrac{18}{7}p_1p_2 + \tfrac{24}{7}p_2^2\), <a href="#eq-1-18">(1.18)</a>.</p>
+<h4 id="s-10-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">10.4</span>The three energies of the eye</h4>
+<p>The lower rod can go over the top once the strike carries its own rise, \(2U_2\); the upper rod once it carries \(2U_1\); both
+together once it carries \(2(U_1 + U_2)\) (the thresholds of <a href="#ch-6">chapter 6</a>, <a href="#eq-6-1">(6.1)</a>). In the pendulum's units, by <a href="#eq-10-4">(10.4)</a>:</p>
+<p><span class="peq" id="eq-10-6"></span>\[ 2U_2 = \mu\lambda,\qquad 2U_1 = 1 + 2\mu,\qquad 2(U_1 + U_2) = 1 + 2\mu + \mu\lambda\qquad (\times\, m_1g\,l_1). \tag{10.6} \]</p>
+<p>For equal rods these are 1, 3 and 4, that is 9.8, 29.4 and 39.2 J. A short, light lower rod (\(\mu\lambda\) small) shrinks the
+pupil almost to nothing: such a rod goes over the top with a small strike. The first two trade places when the lower rod is
+long: \(\mu\lambda &gt; 1 + 2\mu\) once \(\lambda &gt; 2 + 1/\mu\) (divide by \(\mu\)), as at \(\mu = \lambda = 4\), where they are 16
+and 9.</p>
+<h4 id="s-10-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">10.5</span>Spin and fold for any rods</h4>
+<p><a href="#ch-8">Chapter 8</a> turned the two angles into the angle of the whole pendulum and the bend of the elbow (<a href="#eq-8-1">(8.1)</a>). For any rods
+the formulas are those of <a href="#ch-8">chapter 8</a> with the coefficients <a href="#eq-10-4">(10.4)</a>:</p>
+<ul>
+<li>the inertias \(I_s = A + B + 2C\) (straight) and \(I_b = (AB - C^2)/I_s\) (the bend);</li>
+<li>the weight \(u = -(B + C)/I_s\), so \(1 + u = (A + C)/I_s\), and the bend momentum \(p_\Delta = (1 + u)\,p_2 + u\,p_1\);</li>
+<li>the spin and fold coordinates \(X = L/\sqrt{2I_s}\), \(Y = p_\Delta/\sqrt{2I_b}\), with \(K = X^2 + Y^2\) (<a href="#eq-8-6">(8.6)</a>).</li>
+</ul>
+<p>With <a href="#eq-10-4">(10.4)</a>:</p>
+<span class="peq" id="eq-10-7"></span>\[ 1 + u = \frac{A + C}{I_s} = \frac{2 + 3(2 + \lambda)\mu}{2 + 2(3 + 3\lambda + \lambda^2)\mu}\quad\Big(=\tfrac{11}{16}\ \text{equal rods}\Big). \tag{10.7} \]
+<p>(Multiply \(A + C = \tfrac{1 + 3\mu}{3} + \tfrac{\mu\lambda}{2}\) and \(I_s = \tfrac{1 + 3\mu + \mu\lambda^2}{3} + \mu\lambda\) by 6.)
+On the \((X, Y)\) axes every pendulum's eye is drawn with circles.</p>
+<p><b>The shear.</b> The lean of the eye on the sheet's own \((p_1, p_2)\) axes comes from the shear of <a href="#ch-7">chapter 7</a> (<a href="#eq-7-8">(7.8)</a>), whose amount is</p>
+<span class="peq" id="eq-10-8"></span>\[ \frac CB = \frac{\mu\lambda/2}{\mu\lambda^2/3} = \frac{3}{2\lambda}. \tag{10.8} \]
+<p>The mass ratio drops out of the shear. As \(\lambda \to 0\) the tie \(C = \mu\lambda/2\) shrinks, but \(C/B = 3/(2\lambda)\) grows
+without bound: beside the lower rod's own inertia \(B\) the tie never becomes small, and the shear of <a href="#ch-7">chapter 7</a> does not die
+away. The streaks, though, depend on the tie beside \(A + B\), not beside \(B\) (<a href="#s-10-7">§10.7</a>), and that ratio does vanish for a very
+short, very long or very light lower rod (<a href="#s-10-8">§10.8</a>). There the streaks close onto the spin axis, as for the machine with no tie
+at all, \(C = 0\) (a lower rod hung at its middle; <a href="#s-1-10">§1.10</a>), whose ellipses do not lean and whose map shows no streak (<a href="#s-9-9">§9.9</a>).</p>
+<h4 id="s-10-6" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">10.6</span>The tilt of the eye</h4>
+<p>The mass ratio is gone from the shear but not from the tilt the reader sees. On the sheet's axes the eye lies along the
+<b>long axis</b> of the equal-energy ellipse \(K = \mathbf p^{\mathsf T}G\,\mathbf p\), with \(G = \tfrac12M_0^{-1}\) (<a href="#eq-7-3">(7.3)</a>):</p>
+<span class="peq" id="eq-10-9"></span>\[ G = \frac{1}{2(AB - C^2)}\begin{pmatrix} B &amp; -C\\ -C &amp; A\end{pmatrix}. \tag{10.9} \]
+<p><b>Which axis is long.</b> Along the unit direction \(\mathbf n_\beta = (\cos\beta, \sin\beta)\), at the angle \(\beta\) above the
+\(p_1\) axis, the ellipse reaches out to \(|\mathbf p| = \sqrt{E/\mathbf n_\beta^{\mathsf T}G\,\mathbf n_\beta}\).
+It reaches furthest where \(\mathbf n_\beta^{\mathsf T}G\,\mathbf n_\beta\) is smallest: along the eigenvector of \(G\)'s smaller eigenvalue
+\(G_-\). Since \(G\) is a multiple of \(M_0^{-1}\), that is the eigenvector of \(M_0\)'s larger eigenvalue: the direction of strike
+that costs least energy is the one in which the pendulum carries most inertia.</p>
+<p><b>Turn the axes to find it.</b> Turn the axes by the angle \(\beta\): \(\mathbf p = \mathrm{Rot}(\beta)\,\mathbf q\) with
+\(\mathrm{Rot}(\beta) = \bigl(\begin{smallmatrix}\cos\beta &amp; -\sin\beta\\ \sin\beta &amp; \cos\beta\end{smallmatrix}\bigr)\). Write
+\(G = \bigl(\begin{smallmatrix}G_{11} &amp; G_{12}\\ G_{12} &amp; G_{22}\end{smallmatrix}\bigr)\); it becomes \(\mathrm{Rot}(\beta)^{\mathsf T}G\,\mathrm{Rot}(\beta)\),
+whose off-diagonal element is, multiplying out and using \(2\sin\beta\cos\beta = \sin2\beta\) and
+\(\cos^2\beta - \sin^2\beta = \cos2\beta\),</p>
+\[ \tfrac12(G_{22} - G_{11})\sin2\beta + G_{12}\cos2\beta . \]
+<p>The new axes are the ellipse's own axes when this vanishes. By <a href="#eq-10-9">(10.9)</a>, \(G_{11}\), \(G_{12}\), \(G_{22}\) are proportional to \(B\),
+\(-C\), \(A\) (the common factor \(1/2(AB - C^2)\) does not matter), so the condition is \(\tfrac12(A - B)\sin2\beta - C\cos2\beta = 0\):</p>
+<p><span class="peq" id="eq-10-10"></span>\[ \tan 2\beta = \frac{2C}{A - B} = \frac{3\mu\lambda}{1 + 3\mu - \mu\lambda^2}. \tag{10.10} \]</p>
+<p><b>Which of the two solutions.</b> <a href="#eq-10-10">(10.10)</a> has two solutions 90° apart, the two axes. The inertia in the direction
+\(\mathbf n_\beta\) is
+\(I_\beta = \mathbf n_\beta^{\mathsf T}M_0\,\mathbf n_\beta = \tfrac{A + B}{2} + \tfrac{A - B}{2}\cos2\beta + C\sin2\beta\),
+largest where \((\cos2\beta, \sin2\beta)\) points along \((\tfrac{A - B}{2}, C)\). Since \(C &gt; 0\), \(\sin2\beta &gt; 0\) there:
+the long axis is the solution with \(2\beta\) between 0° and 180°.</p>
+<p><i>Equal rods</i>: \(\tan2\beta = 1\), \(\beta = 22.5^\circ\), the lean of chapter 7. <i>A short lower rod</i> (\(\lambda = \tfrac14\)) holds
+little of the inertia and the eye lies almost flat, at 3° to 7° over the range \(\tfrac14 \le \mu \le 4\). <i>A long one</i>
+(\(\lambda = 4\)) holds most of it; a push on the lower rod is the cheap direction, and the eye stands at 63° to 68°
+(denominator negative, \(2\beta\) past 90°). The shear \(C/B\) is one factor of the split of <a href="#ch-7">chapter 7</a> and only that; the tilt
+also holds the stretch, which depends on \(\mu\).</p>
+<h4 id="s-10-7" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">10.7</span>The streaks for any rods</h4>
+<p>The argument of <a href="#ch-9">chapter 9</a> holds word for word: for strikes many times the \(1 + 2\mu + \mu\lambda\) that gravity can hold
+as height energy, the table is a fair stand-in, the elbow folds through when \(K &gt; L^2/2I_f\) <a href="#eq-9-8">(9.8)</a>, and the streaks stand at \(\pm\chi_s\)
+from the spin axis <a href="#eq-9-12">(9.12)</a>. With <a href="#eq-10-4">(10.4)</a>, \(I_s = \tfrac13(1 + 3\mu + \mu\lambda^2) + \mu\lambda\) and
+\(I_f = \tfrac13(1 + 3\mu + \mu\lambda^2) - \mu\lambda\). Multiply both by 3; with \(3(A + B) = 1 + 3\mu + \mu\lambda^2\),</p>
+<p><span class="peq" id="eq-10-11"></span>\[ \cos^2\chi_s = \frac{I_f}{I_s} = \frac{3(A + B) - 3\mu\lambda}{3(A + B) + 3\mu\lambda}
+= \frac{1 + 3\mu + \mu\lambda^2 - 3\mu\lambda}{1 + 3\mu + \mu\lambda^2 + 3\mu\lambda}. \tag{10.11} \]</p>
+<p><b>The streaks never reach 90°.</b> The numerator is \(1 + \mu(\lambda^2 - 3\lambda + 3)\). The bracket has the discriminant
+\(9 - 12 = -3 &lt; 0\), so it has no real root and is positive for every \(\lambda\); the numerator is positive. A folded pendulum
+never loses all its inertia, and \(\chi_s &lt; 90^\circ\).</p>
+<p>The table below (Fact: page sec. 9; each entry agrees with <a href="#eq-10-11">(10.11)</a> to 0.05°, Data note 1)
+gives \(\chi_s\) for five of the nine values of each ratio in the figure "Change the pendulum, keep the question" (<a href="#ch-b">appendix B</a>);
+the figure also has the four values between them, each a factor \(\sqrt2\) from its neighbours.</p>
+<table class="ptab">
+<thead><tr><th>\(\mu\) \ \(\lambda\)</th><th>1/4</th><th>1/2</th><th>1</th><th>2</th><th>4</th></tr></thead>
+<tbody>
+<tr><td>1/4</td><td>26.0°</td><td>35.8°</td><td>47.6°</td><td>57.2°</td><td>55.9°</td></tr>
+<tr><td>1/2</td><td>30.5°</td><td>41.8°</td><td>54.7°</td><td>63.4°</td><td>58.5°</td></tr>
+<tr><td>1</td><td>33.9°</td><td>46.2°</td><td>60.0°</td><td>67.8°</td><td>60.0°</td></tr>
+<tr><td>2</td><td>36.1°</td><td>49.1°</td><td>63.4°</td><td>70.5°</td><td>60.8°</td></tr>
+<tr><td>4</td><td>37.4°</td><td>50.8°</td><td>65.5°</td><td>72.1°</td><td>61.2°</td></tr>
+</tbody>
+</table>
+<p>Two pendulums of different shape, \((\mu, \lambda) = (1, 1)\) and \((1, 4)\), both have their streaks at exactly 60°: by
+<a href="#eq-10-11">(10.11)</a>, \((5 - 3)/(5 + 3) = \tfrac14\) and \((20 - 12)/(20 + 12) = \tfrac14\), so \(I_s = 4I_f\) for both.</p>
+<h4 id="s-10-8" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">10.8</span>Where the streaks open widest</h4>
+<p><b>Reduce to one ratio.</b> With \(I_{s,f} = A + B \pm 2C\), <a href="#eq-10-11">(10.11)</a> is \(\cos^2\chi_s = (1 - \text{tie ratio})/(1 + \text{tie ratio})\),
+where the <b>tie ratio</b> is
+\[ \frac{2C}{A + B} = \frac{3\mu\lambda}{1 + 3\mu + \mu\lambda^2}, \]
+the tie measured against the two rods' own inertias. \(\cos^2\chi_s\) falls as the tie ratio grows, so \(\chi_s\) is largest
+where the tie ratio is.</p>
+<p><b>Differentiate in \(\lambda\) at fixed \(\mu\)</b> (quotient rule):</p>
+\[ \frac{d}{d\lambda}\,\frac{2C}{A + B} = \frac{3\mu(1 + 3\mu + \mu\lambda^2) - 3\mu\lambda\cdot2\mu\lambda}{(1 + 3\mu + \mu\lambda^2)^2}
+= \frac{3\mu\,(1 + 3\mu - \mu\lambda^2)}{(1 + 3\mu + \mu\lambda^2)^2}. \]
+<p>The sign is the sign of \(1 + 3\mu - \mu\lambda^2\): positive for small \(\lambda\), negative for large. So the tie ratio, and with it
+\(\chi_s\), has one maximum, where \(\mu\lambda^2 = 1 + 3\mu\):</p>
+<p><span class="peq" id="eq-10-12"></span>\[ \lambda_{\max} = \sqrt{3 + 1/\mu}, \qquad \cos^2\chi_{s} = \frac{2\lambda_{\max} - 3}{2\lambda_{\max} + 3}\ \text{there}. \tag{10.12} \]</p>
+<p>(The second form: at the maximum \(1 + 3\mu + \mu\lambda^2 = 2\mu\lambda^2\), so the tie ratio is \(3/(2\lambda)\); put it into
+\((1 - \text{tie ratio})/(1 + \text{tie ratio})\).)
+\(\lambda_{\max}\) is 2 for equal masses, which gives \(\cos^2\chi_s = \tfrac17\) and 67.79°, the 67.8° in the middle row of the
+table; 2.65 for a light lower rod (\(\mu = \tfrac14\)); 1.80 for a heavy one (\(\mu = 4\)).</p>
+<p><i>Observation (algebra, Data note 1).</i> The condition \(1 + 3\mu = \mu\lambda^2\) is \(A = B\) by <a href="#eq-10-4">(10.4)</a>. Then <a href="#eq-10-10">(10.10)</a> has a
+zero denominator and \(2\beta = 90^\circ\): where the streaks open widest, the eye stands at exactly 45° on the sheet's axes.</p>
+<p><b>On either side the streaks close.</b> A very short or very long lower rod, or a very light one, gives
+\(3\mu\lambda \ll 1 + 3\mu + \mu\lambda^2\), so the tie ratio \(\to 0\), \(I_f \to I_s\) and \(\chi_s \to 0\): folding then costs almost nothing
+beyond spinning, and the two streaks fall onto the spin axis.</p>
+<p><b>Why it holds, in one sentence.</b> In the pendulum's own units the equations hold only \(\mu\) and \(\lambda\) <a href="#eq-10-3">(10.3)</a>–<a href="#eq-10-4">(10.4)</a>, so
+every feature of the map, its energies <a href="#eq-10-6">(10.6)</a>, its tilt <a href="#eq-10-10">(10.10)</a> and its streak angle <a href="#eq-10-11">(10.11)</a>, is a function of those two
+numbers alone.</p>
+<h5>Worked example 10.1 · a short, heavy lower rod</h5>
+<p>Take \(\mu = 2\), \(\lambda = \tfrac12\): the lower rod twice as heavy and half as long as the upper.</p>
+<ul>
+<li>By <a href="#eq-10-4">(10.4)</a>: \(A = \tfrac{1 + 6}{3} = \tfrac73\), \(B = \tfrac{2\cdot\frac14}{3} = \tfrac16\), \(C = \tfrac{2\cdot\frac12}{2} = \tfrac12\).</li>
+<li>Energies <a href="#eq-10-6">(10.6)</a>: \(\mu\lambda = 1\), \(1 + 2\mu = 5\), and 6.</li>
+<li>Inertias: \(I_s = \tfrac73 + \tfrac16 + 1 = \tfrac72\), \(I_f = \tfrac73 + \tfrac16 - 1 = \tfrac32\), so
+\(\cos^2\chi_s = \tfrac37\) and \(\chi_s = 49.1^\circ\).</li>
+<li><i>Second route</i>, by <a href="#eq-10-11">(10.11)</a> directly: \((1 + 6 + 0.5 - 3)/(1 + 6 + 0.5 + 3) = 4.5/10.5 = \tfrac37\). Same number, and the
+table's entry for \((\mu, \lambda) = (2, \tfrac12)\).</li>
+<li>Spin and fold: \(1 + u = (A + C)/I_s = \tfrac{17/6}{7/2} = \tfrac{17}{21}\); \(I_b = (AB - C^2)/I_s = \tfrac{7/18 - 1/4}{7/2} = \tfrac{5}{126}\).</li>
+<li>Tilt <a href="#eq-10-10">(10.10)</a>: \(\tan2\beta = 3/6.5\), \(\beta = 12.4^\circ\): a short lower rod, so a nearly flat eye.</li>
+<li>For a real pendulum of 1 kg and 1 m above, 2 kg and 0.5 m below, multiply energies by \(m_1gl_1 = 9.8\ \mathrm J\): 9.8, 49
+and 58.8 J.</li>
+</ul>
+<h4 id="s-10-10" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">10.10</span>What the units do to a map in fixed units</h4>
+<p>The right-hand figure of "Change the pendulum, keep the question" (<a href="#ch-b">appendix B</a>) keeps the figure's own axes, kg·m²/s, and
+its own watch, 6.67 s, and changes the mass, the length or gravity of two equal rods. The shape is then always
+\(\mu = \lambda = 1\), yet the map changes, for three reasons that belong to how we measure, not to the pendulum
+(Fact: page sec. 9; the reasons follow from <a href="#s-10-3">§10.3</a>):</p>
+<ul>
+<li>A strike of fixed size in kg·m²/s is \(p/(m\sqrt{g\,l^3})\) in the pendulum's units, so heavier or longer rods, or stronger
+gravity, make the same point a gentler strike, and the eye grows on the paper.</li>
+<li>A watch of 6.67 s is \(6.67\sqrt{g/l}\) in the pendulum's own time, so stronger gravity or shorter rods let the twins part for
+longer. Gravity therefore does two things at once: it enlarges the eye and lengthens the watch.</li>
+<li>The gap between twins adds an angle to a momentum: change the unit of momentum and the same pair of motions gives another
+gap, so the brightness changes too.</li>
+</ul>
+<h4 id="s-10-11" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">10.11</span>Checks</h4>
+<p><i>Units.</i> <a href="#eq-10-3">(10.3)</a> has \(\mathrm{rad}/\mathrm{(unit\ time)}\) on both sides; \(m_1\sqrt{g\,l_1^3}\) is
+\(\mathrm{kg}\cdot\mathrm{m^{1/2}s^{-1}}\cdot\mathrm{m^{3/2}} = \mathrm{kg\,m^2/s}\), an angular momentum; \(m_1gl_1\) is in J.</p>
+<p><i>Equal rods.</i> \(\mu = \lambda = 1\) in <a href="#eq-10-4">(10.4)</a>, <a href="#eq-10-5">(10.5)</a>, <a href="#eq-10-6">(10.6)</a>, <a href="#eq-10-7">(10.7)</a>, <a href="#eq-10-8">(10.8)</a>, <a href="#eq-10-10">(10.10)</a>, <a href="#eq-10-11">(10.11)</a> gives \(A, B, C = \tfrac43, \tfrac13, \tfrac12\);
+<a href="#eq-1-18">(1.18)</a>; 1, 3, 4; \(\tfrac{11}{16}\); \(\tfrac32\); 22.5°; 60°.</p>
+<p><i>Limits.</i> \(\lambda \to 0\) or \(\mu \to 0\): \(\chi_s \to 0\) and the tilt \(\to 0\) (the eye lies along \(p_1\), the streaks on the spin
+axis). \(\lambda \to \infty\): \(\chi_s \to 0\) again and \(2\beta \to 180^\circ\), \(\beta \to 90^\circ\) (the eye stands along \(p_2\)).</p>
+<p><i>Positivity.</i> \(AB - C^2 = \mu\lambda^2(4 + 3\mu)/36 &gt; 0\) for every shape, as <a href="#ch-1">chapter 1</a> proved in general.</p>
+<h4 id="ch-10-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<ol>
+<li>Show that two pendulums with \((\mu, \lambda) = (1, 1)\) and \((1, 4)\) both have \(I_s = 4I_f\), and find a third shape on the
+line \(\mu = 1\) with \(\chi_s = 60^\circ\). <i>(Answer: \(\cos^2\chi_s = \tfrac14\) needs \(1 + 3 + \lambda^2 = 5\lambda\), so
+\(\lambda^2 - 5\lambda + 4 = 0\): \(\lambda = 1\) or 4 and no third.)</i></li>
+<li>Point masses: with \(I_1 = I_2 = 0\) and \(a_i = l_i\), <a href="#eq-1-5">(1.5)</a> and <a href="#eq-1-7">(1.7)</a> give \(A = (m_1 + m_2)l_1^2\), \(B = m_2l_2^2\),
+\(C = m_2l_1l_2\). Write them in the pendulum's units and find \(\cos^2\chi_s\) for \(\mu = \lambda = 1\).
+<i>(Answer: \(A = 1 + \mu\), \(B = \mu\lambda^2\), \(C = \mu\lambda\); \(\cos^2\chi_s = (2 + 1 - 2)/(2 + 1 + 2) = \tfrac15\), the 63.43° of
+Problem 9.1.)</i></li>
+<li>For \(\mu = 4\), find the length ratio at which the first two energies of <a href="#eq-10-6">(10.6)</a> are equal. <i>(Answer: \(\lambda = 2 + \tfrac14 = 2.25\).)</i></li>
+<li>Check <a href="#eq-10-15">(10.15)</a> at \(\mu = 1\) against <a href="#ch-3">chapter 3</a>'s equal-rod mode equation. <i>(Answer: \(\tfrac{7}{36}\omega^4 - \tfrac76\omega^2 + \tfrac34 = 0\);
+multiply by 36: \(7\omega^4 - 42\omega^2 + 27 = 0\), \(\omega^2 = 3 \mp \sqrt{9 - 27/7}\), \(\omega = 0.856\) and \(2.295\).)</i></li>
+</ol>
+<h4 id="ch-10-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<ol>
+<li><code>notes/fig13/readability/chapters/check_09-11.py</code> (SymPy), tags for this chapter: 10.1 (uniform-rod coefficients), 10.4
+(10.4 itself), 10.2, 10.3 (the scaling of \(H\) and of Hamilton's equations), 10.det, 10.5 <a href="#eq-10-5">(10.5)</a>, 10.6, 10.7, 10.7b, 10.8,
+10.9 (the off-diagonal element after a turn), 10.9b, 10.10, 10.10b (\(m(\beta)\)), 10.11, 10.11b (tilt ranges), 10.12,
+10.12b (the discriminant), 10.13 (all 25 table entries), 10.14–10.14d (\(dr/d\lambda\), \(\lambda_{\max}\), \(A = B\) and 45°,
+the values 2, 2.65, 1.80, the 67.79°), 10.15 (energies trade places), Ex10.1, 10.16, 10.16b, 10.17, 10.17r (the curve
+and its roots). All pass on 12 December 2026.
+Check tags named in the text: 10.13 (the 25 table entries), 10.14b (\(A = B\) at \(\lambda_{\max}\)), 10.17r (the roots).
+The script's variable for the tie ratio is still called r; the text now writes it out.</li>
+<li>The page states that every formula of its section 9 is checked symbolically in <code>tools/fig13/ratio_study_check.wl</code>
+(the file exists; not rerun here).</li>
+<li>Curve maps: Kaggle run <code>numakoudsie/fig-13-curve-b</code> (8 December 2026), sweep <code>canti48</code> of <code>tools/fig13/kaggle_sweep.py</code>:
+<code>machine()</code> sets m₁ = l₁ = 1, m₂ = μ, l₂ = λ, g = 9.8; <code>RUN</code> sets watch_units = 100 (31.9 s), thr = 0.1, twin = 1e-4,
+px_kick = 960 × 540, kfac = 4; <code>grid('kick')</code> lays the strikes on X, Y with R = √(kfac·E_top), |X| ≤ 16R/9, |Y| ≤ R; the
+gap test in <code>advance()</code> is the plain sum of squares of the angle and momentum differences. Run card:
+<code>notes/fig13/collection/films/runcard-curves.md</code>. Maps: <code>data/fig13/fractal-time/runs/kaggle/canti48/</code>;
+<code>notes/fig13/runs/r2/sweeps-curves-canti48.json</code>; <a href="#fig-10-1">Figure 10.1</a> drawn by <code>tools/fig13/organiser/curve_b.py</code>; the film
+<a href="#fig-10-2">Figure 10.2</a>, repainted on scale v2 on 12 December 2026 by <code>tools/fig13/curveb_v2/film.py</code> (index
+<code>notes/fig13/runs/r2/sweeps-films-canti48-v2.json</code>; the first version, on the reversed 5 December scale, is kept under
+<code>sweeps-films-canti48.json</code>).</li>
+</ol>
+<h4 id="ch-10-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>Dullin, H. R., "Melnikov's method applied to the double pendulum", Z. Phys. B 93, 521 (1994),
+<a href="https://link.springer.com/doi/10.1007/BF01314257">https://link.springer.com/doi/10.1007/BF01314257</a>; read in the preprint
+<a href="https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a>, §2, eqs. (1)–(7).</li>
+<li>Jiménez López, J. and García-Garrido, V. J., "Chaos and Regularity in the Double Pendulum with Lagrangian Descriptors",
+arXiv:2403.07000, §2, eqs. (9)–(22) (non-dimensional equations); §4 (for a given mass ratio the chaotic fraction is
+largest at equal lengths, point masses). <a href="https://arxiv.org/abs/2403.07000">https://arxiv.org/abs/2403.07000</a>. Read (§2, §4).</li>
+<li>Tong, D., <i>Classical Dynamics</i>, ch. 2, <a href="#s-2-6">§2.6</a>, eqs. (2.113)–(2.122), and §2.6.1, eqs. (2.130)–(2.132).
+<a href="http://www.damtp.cam.ac.uk/user/tong/dynamics/two.pdf">http://www.damtp.cam.ac.uk/user/tong/dynamics/two.pdf</a>. Read.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-11">
+<h3><span class="psec__n">11</span>What the tip draws</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-11">Back to the story</a></p>
+<h4 id="s-11-2" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">11.2</span>Where the tip is</h4>
+<p>Use the complex position of <a href="#ch-2">chapter 2</a> (<a href="#eq-2-2">(2.2)</a>): \(\zeta = y + i\,x\), real axis pointing down, imaginary axis to the right. A
+rod of length \(l\) at the angle \(\theta\) from straight down is the arrow \(l\,e^{i\theta}\), and the tip is the sum of the two
+arrows:</p>
+\[ \zeta = l_1e^{i\theta_1} + l_2e^{i\theta_2}. \]
+<p><b>Equal rods.</b> Write the two angles through their mean \(\bar\theta = (\theta_1 + \theta_2)/2\) and the bend
+\(\Delta = \theta_2 - \theta_1\): \(\theta_1 = \bar\theta - \Delta/2\) and \(\theta_2 = \bar\theta + \Delta/2\). Take
+\(e^{i\bar\theta}\) out of both terms; what is left is \(l\,(e^{-i\Delta/2} + e^{i\Delta/2}) = 2l\cos(\Delta/2)\) (Euler's formula):</p>
+<p><span class="peq" id="eq-11-1"></span>\[ \zeta = l\,e^{i\theta_1} + l\,e^{i\theta_2} = 2l\cos\frac{\Delta}{2}\;e^{i\bar\theta}. \tag{11.1} \]</p>
+<p>The tip lies along the mean angle \(\bar\theta\), at the signed distance \(2l\cos(\Delta/2)\) from the pin. When the arms line up
+(\(\Delta = 0\), or a whole number of turns) it is on the rim, \(2l\) away; when they fold (\(\Delta = \pi\)) it is at the pin.
+(Since \(\cos\) is even, the formula is the same if the bend is counted the other way, \(\theta_1 - \theta_2\); Data note 2.)</p>
+<p><b>Any rods.</b> Multiply \(\zeta\) by its complex conjugate:
+\(|\zeta|^2 = l_1^2 + l_2^2 + l_1l_2\,(e^{i(\theta_1 - \theta_2)} + e^{-i(\theta_1 - \theta_2)}) = l_1^2 + l_2^2 + 2l_1l_2\cos\Delta\).
+The tip is furthest out, \(l_1 + l_2\), when the arms line up, and nearest in, \(|l_1 - l_2|\), when they fold. Only equal
+lengths bring the tip through the pin; for unequal rods each lobe passes the pin at the distance \(|l_1 - l_2|\).</p>
+<p><b>Where a lobe points.</b> At an alignment, \(\Delta = 2\pi n\), so \(\theta_1\) and \(\theta_2\) differ by whole turns and
+\(\zeta = (l_1 + l_2)\,e^{i\theta_2}\): the tip of the lobe lies in the direction of the lower rod at that moment.</p>
+<p><b>Lobes and rings.</b> If the elbow folds through, <a href="#eq-9-8">(9.8)</a>, \(\Delta\) keeps turning: the tip runs out to the rim, back through
+the pin, out to the rim on the other side, and one full turn of \(\Delta\) draws one lobe. If it does not, \(\Delta\) rocks
+between \(\pm\Delta_{\max} &lt; \pi\), and the tip stays at least \(2l\cos(\Delta_{\max}/2)\) from the pin. For the 55° strike of
+Example 9.1, \(\Delta_{\max} = 142.1^\circ\) and the tip never comes closer than \(2\cos71.05^\circ = 0.65\ \mathrm m\): a ring.</p>
+<p>Every pendulum in this story starts hanging, \(\theta_1 = \theta_2 = 0\): the arms are lined up, so the start is itself a lobe
+tip, and every rosette here has a lobe pointing straight down.</p>
+<h4 id="s-11-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">11.3</span>The lobe turn and closure</h4>
+<span class="panchor" id="h-petal"></span>
+<p>Call \(\delta\), the <b>lobe turn</b>, the angle the lower rod turns between two successive alignments. By <a href="#s-11-2">§11.2</a> the next lobe
+tip lies \(\delta\) further round than the last. A motion that keeps folding through therefore draws lobes turned, one after
+another, by \(\delta\): a <b>rosette</b>.</p>
+<p><b>On the table the rosette is exact.</b> Take gravity away (<a href="#ch-9">chapter 9</a>). At each alignment \(\Delta \equiv 0 \pmod{2\pi}\); the energy <a href="#eq-9-7">(9.7)</a> and
+the kept \(L\) then fix \(\dot\Delta\) (its size by <a href="#eq-9-7">(9.7)</a>, its sign because \(\Delta\) keeps turning one way) and so \(\dot\theta_1\)
+by <a href="#eq-9-6">(9.6)</a>. So the state at every alignment is the same, except for the direction the pendulum points. Turning the whole
+pendulum about the pin is a symmetry of the table (<a href="#s-9-3">§9.3</a>), so the motion after each alignment is the motion after the first,
+turned by the angle the pendulum has turned. Every lobe is the first lobe, turned by a whole number of \(\delta\)'s.</p>
+<p><b>When it closes.</b> After \(k\) lobes the drawing has turned by \(k\delta\). It joins up with its start when \(k\delta\) is a
+whole number of turns:</p>
+<p><span class="peq" id="eq-11-4"></span>\[ \frac{\delta}{2\pi} = \frac qk \pmod 1, \qquad q, k\ \text{whole numbers with no common factor}. \tag{11.4} \]</p>
+<p>Then the motion is periodic, and the tip draws a <b>closed rosette</b> of \(k\) lobes. Its lobes visit \(k\) directions in turn,
+so the lobe direction goes all the way round: a <b>turning rosette</b>. On the table every closed rosette with \(q \ne 0\) is of
+this kind. The word earns its keep with gravity on, where a closed rosette can also have a lobe direction that swings back
+and forth instead of going round: the butterfly of <a href="#s-11-5">§11.5</a> and chapter 13. If \(\delta/2\pi\) is irrational the rosette never closes and its
+lobes fill a disc.</p>
+<p><b>With gravity</b>, turning the pendulum is no longer a symmetry: down is special. Successive lobes are not exact copies,
+\(\delta\) changes from lobe to lobe, and <a href="#eq-11-4">(11.4)</a> with the mean \(\delta\) is necessary for a closed rosette but not enough. A
+closed rosette must then be found as a whole periodic motion, by shooting (<a href="#ch-12">chapter 12</a>, <a href="#eq-12-4">(12.4)</a>).</p>
+<h4 id="s-11-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">11.4</span>Without gravity, the direction decides</h4>
+<span class="panchor" id="h-g0"></span>
+<p><b>The equations have no clock of their own.</b> With \(g = 0\) the Lagrangian is the kinetic energy alone,
+\(\mathcal L = T = \tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M(\Delta)\dot{\boldsymbol\theta}\), which is homogeneous of degree 2 in
+the time derivatives. Let \(\boldsymbol\theta(t)\) be a motion and \(c &gt; 0\) a number, and try \(\boldsymbol\theta_c(t) = \boldsymbol\theta(ct)\).
+Its velocities are \(c\,\dot{\boldsymbol\theta}(ct)\) and its accelerations \(c^2\ddot{\boldsymbol\theta}(ct)\). In each
+Euler–Lagrange equation, \(\frac{d}{dt}\partial T/\partial\dot\theta_i - \partial T/\partial\theta_i = 0\), every term is either
+\(M\) times an acceleration or a product of two velocities; each therefore picks up exactly \(c^2\), and the equation still
+holds. So:</p>
+<p><span class="peq" id="eq-11-5"></span>\[ g = 0:\qquad \boldsymbol\theta(t)\ \text{a motion with the strike}\ \mathbf p\ \Longrightarrow\ \boldsymbol\theta(ct)\ \text{a motion with the strike}\ c\,\mathbf p,\ \text{energy}\ c^2K. \tag{11.5} \]</p>
+<p>(The momenta \(\mathbf p = M\dot{\boldsymbol\theta}\) pick up one factor \(c\), the energy two.) Kick twice as hard and the same
+curve is drawn twice as fast. With gravity the terms \(U_i\sin\theta_i\) have no time derivative and pick up no \(c^2\), so
+<a href="#eq-11-5">(11.5)</a> fails (Data note 1). This is mechanical similarity in its simplest case: multiplying the Lagrangian by a constant
+leaves the equations of motion unchanged, and a change of the time scale does exactly that when the Lagrangian is the
+kinetic energy alone [Fowler, UVa Physics 7010, lecture 5 "Mechanical Similarity", section "Lagrangian Treatment"; Fowler
+follows Landau and Lifshitz, <i>Mechanics</i>, §10, which is cited here only through him].</p>
+<p><b>So \(\delta\) depends on the strike's direction only.</b> The drawing of \(\boldsymbol\theta(ct)\) is the drawing of
+\(\boldsymbol\theta(t)\), so the lobe turn is the same for \(\mathbf p\) and \(c\,\mathbf p\). A direction can be named by the angle
+\(\chi\) from a pure spin on the \((X, Y)\) axes (<a href="#eq-8-6">(8.6)</a>), or by the angle \(\operatorname{atan2}(p_2, p_1)\) on the sheet; the
+straightening map \(\mathcal T\) is linear (<a href="#eq-8-7">(8.7)</a>), so each fixes the other. Whether the rosette exists at all is also
+a matter of direction: the elbow folds through for \(\cos^2\chi &lt; I_f/I_s\), <a href="#eq-9-11">(9.11)</a>.</p>
+<h5>δ as one integral ★</h5>
+<p>Along one fold-through, \(\Delta\) runs once from one alignment to the next, from 0 to \(2\pi\) (take it increasing; a decreasing one is the mirror image).
+<b>Change the variable from time to bend:</b> \(dt = d\Delta/\dot\Delta\), and \(\dot\Delta\) never vanishes on a fold-through.
+<b>Use <a href="#eq-9-6">(9.6)</a></b> for the upper rod's speed, \(\dot\theta_1 = [L - (B + C\cos\Delta)\dot\Delta]/I(\Delta)\), and add \(\dot\Delta\) for the
+lower rod's:</p>
+<span class="peq" id="eq-11-6"></span>\[ \delta = \int\dot\theta_2\,dt = \int_0^{2\pi}\frac{\dot\theta_1 + \dot\Delta}{\dot\Delta}\,d\Delta
+= 2\pi + \int_0^{2\pi}\Big[\frac{L}{I(\Delta)\,\dot\Delta} - \frac{B + C\cos\Delta}{I(\Delta)}\Big]d\Delta , \tag{11.6} \]
+<p>with \(\dot\Delta(\Delta) = \sqrt{2\,[E - L^2/2I(\Delta)]/I_b(\Delta)}\) from <a href="#eq-9-7">(9.7)</a>. The \(2\pi\) does not matter mod \(2\pi\). Under
+<a href="#eq-11-5">(11.5)</a>, \(L \to cL\), \(E \to c^2E\), \(\dot\Delta \to c\dot\Delta\), and the integrand is unchanged: <a href="#eq-11-6">(11.6)</a> shows directly that
+\(\delta\) depends on the direction only (Data note 1). It also shows what happens at a streak: there \(E \to L^2/2I_f\),
+\(\dot\Delta \to 0\) at \(\Delta = \pi\), and the first term grows without bound like the logarithm of <a href="#eq-9-15">(9.15)</a>. Near the streaks the
+lobe turn changes fastest with the direction (Inference from <a href="#eq-11-6">(11.6)</a> and <a href="#eq-9-15">(9.15)</a>).</p>
+<p>Bocci and Mingari Scarpello solve the gravity-free double pendulum of two point masses this way [arXiv:2104.13211, §3,
+eqs. <a href="#eq-3-1">(3.1)</a>–<a href="#eq-3-7">(3.7)</a>]: the momentum of the upper angle is kept, and both the time and the upper angle are integrals over the
+cosine of the angle between the arms. <a href="#eq-11-6">(11.6)</a> is the same kind of integral for two rods, with \(A\), \(B\), \(C\) in place of the
+point masses' coefficients.</p>
+<h5>Measured: the lobe turn against the direction</h5>
+<p>One turn of \(\Delta\) was integrated for 1800 strike directions, 0.1° apart, and \(\delta\) read off; solving <a href="#eq-11-4">(11.4)</a> on that
+curve gives 80 directions for closed rosettes of 2 to 12 lobes (Fact: page sec. 21; Data note 2). The curve is drawn
+against the sheet angle \(\operatorname{atan2}(p_2, p_1)\) from 0° to 180°, in the chart "Without gravity: δ/2π for each
+kick direction" of the hunt for periodic orbits (<a href="#ch-b">appendix B</a>); dots mark the closed rosettes at \(g = 0\) with \(k \le 8\),
+and a ring the strike being tried, measured with gravity (Fact: Data note 2).</p>
+<p>Two checks (Fact: page sec. 24): the fold-through edges found by integration, 0.0262 and 0.9791 rad above
+the \(p_1\) axis, agree with the lines <a href="#eq-9-10">(9.10)</a>, 0.0268 rad (1.534°) and 0.9807 rad (56.19°), to one scan step; and on the bench,
+with gravity, the 7-lobe closed rosette from the strike \((-30.04,\ 2.52)\ \mathrm{kg\,m^2/s}\) keeps \(\delta/2\pi\) within
+\(4\times10^{-5}\) of \(\tfrac47\) over 64 lobes.</p>
+<p><b>Why it holds, in one sentence.</b> The tip is the sum of two arrows, so it reaches the pin exactly when the arms fold; on the
+table every fold-through is a turned copy of the first, so the drawing is a rosette turned by \(\delta\) per lobe, and because
+the gravity-free equations have no clock of their own, \(\delta\) is fixed by the strike's direction alone.</p>
+<h5>Worked example 11.1 · the two strikes of Example 9.1, drawn on the table (\(g = 0\))</h5>
+<ul>
+<li><i>55° from pure spin, 40 J.</i> No fold-through (Example 9.1): \(\Delta\) rocks between \(\pm142.1^\circ\). By <a href="#eq-11-1">(11.1)</a> the tip stays
+between \(2\cos(142.1^\circ/2) = 0.65\ \mathrm m\) and \(2\ \mathrm m\) from the pin: a ring.
+<i>Second route</i>, by \(|\zeta|^2 = 2 + 2\cos\Delta\) with \(\cos\Delta = -0.789\): \(|\zeta| = \sqrt{0.422} = 0.65\ \mathrm m\). Same.</li>
+<li><i>65° from pure spin, 40 J.</i> Fold-through: a rosette whose lobes pass through the pin, turned by a \(\delta\) fixed by 65°
+alone. Struck at 160 J in the same direction (\(c = 2\)), it draws the same rosette in half the time.</li>
+<li><i>With gravity.</i> At 40 J gravity can hold 39.2 J as height energy (\(\varepsilon = 0.98\), <a href="#eq-9-3">(9.3)</a>), so the hanging pendulum
+struck with these momenta draws something else; the table predicts nothing there (<a href="#s-9-8">§9.8</a>). At 160 J (\(\varepsilon = 0.25\))
+and above the table's drawing is a fair first guide, bent by gravity.</li>
+</ul>
+<h4 id="s-11-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">11.5</span>Reading the cells</h4>
+<span class="panchor" id="n-cells"></span>
+<p>The sheet of a hundred strikes of Fig. 13 (<a href="#ch-2">chapter 2</a>, <a href="#eq-2-1">(2.1)</a>) shows four kinds of drawing (Fact: page sec. 10).</p>
+<ul>
+<li><b>Rings.</b> Between the two streaks, in the wedge that holds the direction \((1, 1)\), towards the corners where \(p_1\) and
+\(p_2\) have the same sign: <a href="#eq-9-9">(9.9)</a> fails there. The elbow does not fold through; it rocks, and the whole pendulum whirls
+round the pin. The tip stays outside a circle of radius \(2l\cos(\Delta_{\max}/2)\) (<a href="#s-11-2">§11.2</a>): near 2 m for a strike close to
+pure spin, where the arm stays nearly straight, and smaller as the strike approaches a streak (0.65 m at 55°, Example
+11.1).</li>
+<li><b>Rosettes.</b> Where <a href="#eq-9-9">(9.9)</a> holds. Each turn of the elbow draws one lobe through the pin, the next turned by \(\delta\); when
+\(\delta/2\pi = q/k\) the rosette closes with \(k\) lobes, <a href="#eq-11-4">(11.4)</a>. The hunt for periodic orbits finds these strikes
+(<a href="#ch-12">chapter 12</a>).</li>
+<li><b>Butterflies.</b> The column \(p_1 = 3.56\), upper half: pin the cell \((3.56,\ 10)\). Here each lobe lands almost on the last,
+so the lobe direction drifts slowly, and gravity makes it swing about straight down like a pendulum; the lobes pile up at
+the two turning points, the wings. Tuned to \((3.557,\ 12.211)\) it closes after 24 lobes: the butterfly (Fact:
+<a href="#eq-13-1">(13.1)</a>; <a href="#ch-13">chapter 13</a>).</li>
+<li><b>Tangles.</b> The cells on the glow, chaotic by the glow (<a href="#eq-5-3">(5.3)</a>). Six of the hundred strikes, three mirror pairs:
+\((3.56,\ 6)\) and \((-3.56,\ -6)\), \((-3.56,\ 2)\) and \((3.56,\ -2)\), \((17.78,\ 2)\) and \((-17.78,\ -2)\). The last pair lies
+near the flat streak: on the sheet its direction is 6.42° above the \(p_1\) axis, 0.085 rad (4.9°) from the line at 1.53°;
+in \(\chi\) it is at −52.0°, 8.0° from the streak at −60°. It carries 193 J, so gravity's shake is still \(\varepsilon = 0.20\).
+Their drawings never settle into a figure; restart and they draw the same tangle again, because the computer repeats the same arithmetic, but strike a hair differently and the tangle is another one.</li>
+</ul>
+<p><b>How many of each.</b> On the table, <a href="#eq-9-9">(9.9)</a> sorts the hundred cell centres exactly (counted here from the centres):</p>
+<table class="ptab">
+<thead><tr><th>On the table, by <a href="#eq-9-9">(9.9)</a></th><th>Cells</th><th>Among them</th></tr></thead>
+<tbody>
+<tr><td>fold through: lobes</td><td>60</td><td>the butterfly column \((3.56,\ 10)\) to \((3.56,\ 18)\); four tangles, \((\pm3.56,\ \pm6)\) and \((\mp3.56,\ \pm2)\)</td></tr>
+<tr><td>rock: rings</td><td>38</td><td>two tangles, \((\pm17.78,\ \pm2)\)</td></tr>
+<tr><td>rock: rings, but in the pupil</td><td>2</td><td>\((3.56,\ 2)\) and \((-3.56,\ -2)\), 6.3 J each, below the pupil's 9.8 J</td></tr>
+</tbody>
+</table>
+<p>With gravity on, the two lowest cells lie in the pupil, where the lower rod cannot go over the top and the table says
+nothing. The figure shows, by the page's count (Fact: page sec. 6, the paragraph after its table), 60 cells with lobes,
+32 with rings, and six of the 38 table rings that fold through all the same, because gravity changes \(L\) on the way. Which
+six these are is not recorded, and they need not be tangles: four of the six tangles are fold-through cells by <a href="#eq-9-9">(9.9)</a>. The
+tangles are a different cut through the same hundred cells, by the glow rather than by the drawing.</p>
+<p>Every drawing has a twin on the opposite side of the centre, mirrored left to right: the symmetry
+\((\boldsymbol\theta, \mathbf p) \to (-\boldsymbol\theta, -\mathbf p)\) of <a href="#ch-1">chapter 1</a> (<a href="#eq-1-19">(1.19)</a>). By <a href="#eq-11-1">(11.1)</a> it sends \(\zeta\) to its
+complex conjugate, \(y + ix \to y - ix\): a left–right mirror.</p>
+<h4 id="s-11-6" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">11.6</span>Checks</h4>
+<p><i>Units.</i> In <a href="#eq-11-6">(11.6)</a>, \(L/(I\dot\Delta)\) is \((\mathrm{kg\,m^2/s})/(\mathrm{kg\,m^2}\cdot\mathrm{s^{-1}})\), a pure number, and so is
+\((B + C\cos\Delta)/I\): \(\delta\) is an angle, as it must be.</p>
+<p><i>A limit: no tie.</i> With \(C = 0\), <a href="#eq-9-6">(9.6)</a> gives \(\dot\theta_1 = [L - B\dot\Delta]/(A + B)\), and \(I\) and \(I_b\) are constant, so
+\(\dot\Delta\) is constant and \(\delta = 2\pi + 2\pi(L/\dot\Delta - B)/(A + B)\): a smooth function of the direction, with no
+streak where it runs away.</p>
+<p><i>A symmetry.</i> The mirror \(\mathbf p \to -\mathbf p\) reverses \(L\) and \(\dot\Delta\) together, so the integrand of <a href="#eq-11-6">(11.6)</a> keeps its
+value while the direction of integration reverses: \(\delta \to -\delta\), the mirrored rosette.</p>
+<h4 id="ch-11-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<ol>
+<li>Two rods of 1 m and 0.5 m. How far from the pin does each lobe pass, and how far out does it reach? <i>(Answer: 0.5 m and
+1.5 m, from \(|\zeta|^2 = l_1^2 + l_2^2 + 2l_1l_2\cos\Delta\).)</i></li>
+<li>A rosette has \(\delta/2\pi = 0.4\). After how many lobes does it close, and how many times has the lobe direction gone round?
+<i>(Answer: \(0.4 = \tfrac25\): 5 lobes, 2 turns.)</i></li>
+<li>Show that <a href="#eq-11-5">(11.5)</a> also holds for a motion that does not fold through, and that the period of a ring's rocking is
+proportional to \(1/|\mathbf p|\). <i>(Hint: <a href="#eq-11-5">(11.5)</a> does not use folding; the rocking period of \(\boldsymbol\theta(ct)\) is the old
+one divided by \(c\).)</i></li>
+<li>With gravity, write the Euler–Lagrange equation for \(\theta_1\) along \(\boldsymbol\theta(ct)\) and show that it holds only if
+\(U_1\sin\theta_1\) is multiplied by \(c^2\), that is, if \(g\) is replaced by \(c^2g\). What does this say about a pendulum
+struck twice as hard under four times the gravity? <i>(Answer: it draws the same curve, twice as fast: the scaling of
+<a href="#ch-10">chapter 10</a> in another form.)</i></li>
+</ol>
+<h4 id="ch-11-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<ol>
+<li><code>notes/fig13/readability/chapters/check_09-11.py</code>, tags for this chapter (tags named in the text: 11.4g, 11.5): 11.1 <a href="#eq-11-1">(11.1)</a>, 11.2 (\(|\zeta|^2\)), 11.3 (the lobe tip
+along \(\theta_2\)), 11.4 and 11.4g (the scaling with and without gravity), 11.5 and 11.5b (the integrand of <a href="#eq-11-6">(11.6)</a> is free of
+the strike's size; \(\dot\theta_1\) from <a href="#eq-9-6">(9.6)</a>), 11.6 (0.65 m), 11.7 (the integrand of <a href="#eq-11-6">(11.6)</a>). All pass on 12 December 2026.</li>
+<li>The δ-curve and the 80 directions: <code>tools/fig13/hunt.py</code>; the chart: subpage "The hunt for periodic orbits",
+<code>public/simulations/flower-hunt.html</code>, lines 134–136 (caption) and 379–400 (drawing): wine dots for the closed rosettes,
+a rose ring for the kick on the bench. The page's phrase "the bench's chart" means this chart; the page's (47) counts the bend as
+θ₁ − θ₂. The page's existing figures for this chapter are that chart and the sheet's cells
+(page sections 10 and 6); no new figure is made.
+Cell counts of <a href="#s-11-5">§11.5</a> recomputed in the cold read (12 December 2026) from the cell centres p₁ = ±3.556, ±10.67, ±17.78,
+±24.89, ±32.00 and p₂ = ±2, ±6, ±10, ±14, ±18 with <a href="#eq-9-9">(9.9)</a> and <a href="#eq-1-18">(1.18)</a>: 60 fold, 40 not, K(±3.56, ±2) = 6.26 J; the angles
+of (17.78, 2) (sheet 6.42°, χ = −51.96°, K = 193.19 J). Arithmetic only, no integration.</li>
+<li>Section 24's checks: the page's "How the hunt was checked" paragraph (<code>public/simulations/momentum-spirographs.html</code>,
+line 1381); scripts <code>tools/fig13/hunt.py</code>, <code>hunt_inspect.py</code>, <code>butterfly.py</code>.</li>
+</ol>
+<h4 id="ch-11-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>Fowler, M., <i>Graduate Classical Mechanics</i> (UVa Physics 7010), lecture 5 "Mechanical Similarity", section "Lagrangian
+Treatment", <a href="https://galileoandeinstein.phys.virginia.edu/7010/CM_05_MechSim.html">https://galileoandeinstein.phys.virginia.edu/7010/CM_05_MechSim.html</a>. Read. It follows Landau and Lifshitz,
+<i>Mechanics</i>, §10 (not opened here).</li>
+<li>Bocci, A. and Mingari Scarpello, G., "The Differential Equations of Gravity-free Double Pendulum: Lauricella Hypergeometric
+Solutions and Their Inversion", arXiv:2104.13211v2 (2022), DOI 10.9734/ARJOM/2022/v18i330362; §3, eqs. <a href="#eq-3-1">(3.1)</a>–<a href="#eq-3-7">(3.7)</a>: point
+masses, the momentum of the upper angle kept, time and upper angle as quadratures in the cosine of the relative angle.
+<a href="https://arxiv.org/abs/2104.13211">https://arxiv.org/abs/2104.13211</a>. Read (§3), 12 December 2026.</li>
+<li>Dullin, H. R., Z. Phys. B 93, 521 (1994), preprint <code>dopePRELIM.pdf</code>, §2, p. 4: without gravity the motion reduces to
+hyperelliptic functions. Read.</li>
+</ul>
+</section>
+</div>
+</div>
+</article>
+    </main>
+
+    <script src="../../scripts/fold.js"></script>
+    <script src="../../scripts/sim.js"></script>
+    <script src="../../scripts/fig13-where.js"></script>
+</body>
+</html>

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- written by tools/fig13/story_build.py from notes/fig13/readability/chapters/: do not edit by hand -->
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computing · Spirographs in Momentum Space</title>
+    <meta name="description" content="The derivations, appendices and data behind Fig. 13, Spirographs in Momentum Space: every equation written out, how every number was made, every data set.">
+    <meta name="theme-color" content="#f5f1ea">
+    <link rel="stylesheet" href="../../styles/motion.css">
+    <link rel="stylesheet" href="../../styles/sim.css">
+    <link rel="stylesheet" href="../../styles/fold.css"><link rel="stylesheet" href="../../styles/i18n.css"><!--I18N-ALTERNATES--><link rel="alternate" hreflang="en" href="https://phyeinusul.com/simulations/fig13/computing.html" /><link rel="alternate" hreflang="de" href="https://phyeinusul.com/de/simulations/fig13/computing.html" /><link rel="alternate" hreflang="ar" href="https://phyeinusul.com/ar/simulations/fig13/computing.html" /><link rel="alternate" hreflang="x-default" href="https://phyeinusul.com/simulations/fig13/computing.html" /><!--/I18N-ALTERNATES-->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../styles/fig13-story.css">
+</head>
+<body data-tex="near" data-bracket-fit data-f13-sub data-f13page="computing">
+    <header class="sim-top">
+            <span style="display:inline-flex;align-items:center;gap:14px"><a href="../../index.html" aria-label="Phyein Usul, home page" style="display:inline-block;line-height:0"><img src="../../images/phyein-usul-mark.svg" alt="Phyein Usul" width="87" height="48"></a><a href="../../simulations.html">← All simulations</a></span>
+            <nav class="sim-nav" aria-label="Simulations">
+                <span>Fig.</span>
+                <a href="../Circular Wave Interference Visualization.html">1</a>
+                <a href="../Double Pendulum.html">2</a>
+                <a href="../Interactive Double-Slit Experiment Visualization.html">3</a>
+                <a href="../Transverse and longitudinal waves.html">4</a>
+                <a href="../water-wave.html">5</a>
+                <a href="../wave-interference.html">6</a>
+                <a href="../phasor-sums.html">7</a>
+                <a href="../draw-decompose.html">8</a>
+                <a href="../driven-oscillator.html">9</a>
+                <a href="../wind-turbine.html">10</a>
+                <a href="../pendulum-control.html">11</a> <a href="../guinness-kaggle.html">12</a> <a href="../momentum-spirographs.html" aria-current="page">13</a> <a href="../schrodinger-sphere.html">14</a> <a href="../resonant-tunnelling.html">15</a> <a href="../guinness-cart-control.html">16</a> <a href="../living-scenes.html">17</a>
+            </nav><span class="lang-switch" role="group" aria-label="Language" translate="no"><!--I18N-SWITCH--><a href="../../simulations/fig13/computing.html" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../../de/simulations/fig13/computing.html" hreflang="de" lang="de">Deutsch</a> · <a href="../../ar/simulations/fig13/computing.html" hreflang="ar" lang="ar" dir="rtl">العربية</a><!--/I18N-SWITCH--></span>
+        </header>
+    <noscript><p style="padding:16px">This figure needs JavaScript.</p></noscript>
+
+    <main class="sim f13page">
+        <div class="sim__head">
+            <p class="sim__num">Fig. 13 · classical mechanics · chaos</p>
+            <h1>Computing<span class="dot">.</span></h1>
+        </div>
+
+        <nav class="f13menu f13menu--sub" data-fold-bar aria-label="This page">
+            <div class="f13menu__cats"><a href="../momentum-spirographs.html"><i>←</i>The story</a><a href="working-i.html"><i>I</i>Foundations</a><a href="working-ii.html"><i>II</i>Twins and the eye</a><a href="working-iii.html"><i>III</i>Hard strikes, other rods, the tip</a><a href="working-iv.html"><i>IV</i>Closed orbits, the butterfly, the catch</a><a href="working-v.html"><i>V</i>The parting time</a><a href="working-vi.html"><i>VI</i>High energy, the border, the long watch</a><a href="computing.html" aria-current="true"><i>5</i>Computing</a><a href="data-log.html"><i>6</i>Data log</a></div>
+        </nav>
+
+        <p class="f13sub__lede">The code the page itself runs, the table from each equation to the screen, and the sources.</p>
+
+        <article class="paper" id="paper">
+<div class="paper__grid">
+<nav class="paper__toc" aria-label="Contents">
+<p>Contents</p>
+<ol>
+<li><a href="#ch-a"><span>A</span>How the page computes</a></li>
+<li><a href="#ch-b"><span>B</span>Equation to screen</a></li>
+<li><a href="#ch-c"><span>C</span>Sources</a></li>
+</ol>
+</nav>
+<div class="paper__body">
+
+<div class="story-part" id="story-part-a">
+<p class="story-part__k">Back matter</p>
+<h2 class="story-part__t">Appendices</h2>
+<p class="story-part__say">How the page computes, the register from equation to screen, and the sources.</p>
+</div>
+
+<section class="psec" id="ch-a">
+<h3><span class="psec__n">A</span>How the page computes</h3>
+<span class="panchor" id="n-method"></span>
+<p class="psec__purpose">How the page computes every number and picture it shows.</p>
+<h4 id="s-A-1"><span class="psub__n">A.1</span>The picture</h4>
+<p>A computer cannot follow a smooth motion. It walks the pendulum forward in small steps, like a hiker who looks at the slope
+under her feet, walks a little way in that direction, looks again, and so on. Each step is a little wrong, because the
+slope changes during the step. The art is to look at the slope cleverly and to take steps small enough that the errors stay
+below what matters, for as long as the watch lasts.</p>
+<p>This appendix says which walking rule the page uses, how long each step is for every picture and number in the story (one
+table), why the arithmetic must carry 16 digits and not 7, and how each result was checked.</p>
+<h4 id="s-A-2"><span class="psub__n">A.2</span>The walking rule: fourth-order Runge–Kutta</h4>
+<p>The state is \(\mathbf z = (\theta_1, \theta_2, p_1, p_2)\) and Hamilton's equations <a href="#eq-1-14">(1.14)</a> give its velocity as a function of
+the state, \(\dot{\mathbf z} = \dot{\mathbf z}(\mathbf z)\), the velocity field of chapter 4. Over one step of
+length \(\Delta t\) the classical fourth-order Runge–Kutta method (RK4) looks at the slope four times and averages:</p>
+<span class="peq" id="eq-A-1"></span>\[ \begin{aligned}
+\dot{\mathbf z}^{(1)} &amp;= \dot{\mathbf z}(\mathbf z_n), &amp; \dot{\mathbf z}^{(2)} &amp;= \dot{\mathbf z}\big(\mathbf z_n + \tfrac{\Delta t}2 \dot{\mathbf z}^{(1)}\big),\\
+\dot{\mathbf z}^{(3)} &amp;= \dot{\mathbf z}\big(\mathbf z_n + \tfrac{\Delta t}2 \dot{\mathbf z}^{(2)}\big), &amp; \dot{\mathbf z}^{(4)} &amp;= \dot{\mathbf z}\big(\mathbf z_n + \Delta t\,\dot{\mathbf z}^{(3)}\big),
+\end{aligned}\qquad
+\mathbf z_{n+1} = \mathbf z_n + \frac{\Delta t}6\big(\dot{\mathbf z}^{(1)} + 2\dot{\mathbf z}^{(2)} + 2\dot{\mathbf z}^{(3)} + \dot{\mathbf z}^{(4)}\big). \tag{A.1} \]
+<p>In words: the slope at the start; the slope half a step ahead, reached with the first slope; again half a step ahead,
+reached with the second; and the slope a full step ahead, reached with the third. The weights 1, 2, 2, 1 (over 6) are
+Simpson's rule for the integral of the slope over the step (Sources: Wikipedia, "Runge–Kutta methods", section "The
+Runge–Kutta method").</p>
+<p><b>How wrong is one step.</b> Expand the exact solution and <a href="#eq-A-1">(A.1)</a> in powers of \(\Delta t\). The weights are chosen so that the two
+agree in the terms \(\Delta t, \Delta t^2, \Delta t^3, \Delta t^4\); the first disagreement is in \(\Delta t^5\). So the error of one step, the <i>local error</i>, is
+proportional to \(\Delta t^5\), with a factor set by the higher derivatives of the motion (same source: "the local truncation error is on the
+order of \(O(h^5)\), while the total accumulated error is on the order of \(O(h^4)\)").</p>
+<p><b>How wrong is a whole watch.</b> A watch of length \(t\) takes \(t/\Delta t\) steps. If the local errors simply added up, the
+total would be \((t/\Delta t)\cdot\Delta t^5 = t\,\Delta t^4\) times that factor:</p>
+<span class="peq" id="eq-A-2"></span>\[ \Delta E(t) \propto t\,\Delta t^4 . \tag{A.2} \]
+<p>Two things in this line are assumptions, not results.</p>
+<ol>
+<li><i>That errors add.</i> They can also partly cancel (then the total grows more slowly than \(t\)) or be amplified by the motion
+itself (then faster). For a chaotic motion, an error made at one moment grows like the twins' gap (<a href="#ch-5">chapter 5</a>), so the
+<i>state</i> error is not described by <a href="#eq-A-2">(A.2)</a> at all after a few seconds; only a quantity the motion keeps, the energy, can be
+tracked this way.</li>
+<li><i>That the energy error grows in proportion to \(t\).</i> This is the simplest guess (Data note A.2a). It was not derived. What was measured (A.4) is the energy error at one step and two
+watch lengths, and those numbers stand on their own. <a href="#ch-20">Chapter 20</a> <a href="#eq-20-2">(20.2)</a> uses <a href="#eq-A-2">(A.2)</a> only for the factor
+\(2^4 = 16\) gained by halving the step, which needs only the power \(\Delta t^4\), not the growth in \(t\).</li>
+</ol>
+<p>The robust content of <a href="#eq-A-2">(A.2)</a> is the power: halving the step divides the error by 16 and doubles the work.</p>
+<h4 id="s-A-3"><span class="psub__n">A.3</span>One table of steps ★</h4>
+<p>Every picture and number of the story was computed with RK4 <a href="#eq-A-1">(A.1)</a> in 64-bit arithmetic, except where the table says
+otherwise. The step of each was read from the code that made it (Fact; the file and line of each row are in Data note
+A.1, numbered as in the last column).</p>
+<table class="ptab">
+<thead><tr><th>What</th><th>Where in the story</th><th>Step</th><th>Watch</th><th>Record</th></tr></thead>
+<tbody>
+<tr><td>Live pendulums of the garden (the cells)</td><td>ch. 2 and Part I pictures</td><td>1/4500 s = 0.222 ms</td><td>live</td><td>A.1 (1)</td></tr>
+<tr><td>The bench (closed orbits, live check)</td><td>ch. 12–13</td><td>1/9000 s = 0.111 ms</td><td>live</td><td>A.1 (2)</td></tr>
+<tr><td>Glow map, 921 600 twin pairs</td><td>ch. 6</td><td>1/2400 s = 0.417 ms</td><td>6.67 s (16 000 steps)</td><td>A.1 (3)</td></tr>
+<tr><td>First parting-time map A1</td><td>15.4</td><td>1/2400 s</td><td>31.9 s</td><td>A.1 (4)</td></tr>
+<tr><td>Ratio sweeps (mass and length ratio)</td><td>ch. 10</td><td>1/2400 s</td><td>31.9 s</td><td>A.1 (5)</td></tr>
+<tr><td><b>Window map</b> (8 294 400 strikes)</td><td>ch. 15</td><td><b>1/1200 s = 0.833 ms</b> (twice the base step)</td><td>95.8 s, then 958 s</td><td>A.1 (6)</td></tr>
+<tr><td>Leaf at 91.06 J</td><td>ch. 16</td><td>1/1200 s</td><td>319 s</td><td>A.1 (7)</td></tr>
+<tr><td>Energy rings (the wall, the tree)</td><td>ch. 16, 18</td><td>1/1200 s</td><td>958 s</td><td>A.1 (8)</td></tr>
+<tr><td>Islands, ruler, swing at 40 J</td><td>ch. 17</td><td>1/1200 s</td><td>600 s strobe, 60 s paths</td><td>A.1 (9)</td></tr>
+<tr><td>Trunk windows (edges of the four trunks)</td><td>ch. 18</td><td>1/2400 s × √(600 J/E), no energy projection</td><td>3000 t₀ × √(600 J/E)</td><td>ch. 18, Data note on the windows</td></tr>
+<tr><td>GPU against processor checks</td><td>A.6</td><td>the job's own step (each map compared at its own step); the separate check job at 1/2400 s</td><td>per job</td><td>A.1 (10)</td></tr>
+<tr><td><b>Disc map</b> (823 471 strikes)</td><td>ch. 20</td><td><b>1/2400 s, with energy projection</b></td><td>3900 s</td><td>A.1 (11)</td></tr>
+<tr><td>Controller, one control step</td><td>ch. 14</td><td>T/2400 = 1.108 ms</td><td>live</td><td>A.1 (12)</td></tr>
+<tr><td>Controller, integration inside a control step</td><td>ch. 14</td><td>4 sub-steps of 0.277 ms</td><td>live</td><td>A.1 (13)</td></tr>
+<tr><td>Butterfly lap drawn in the browser</td><td>ch. 13–14</td><td>at most 0.2 ms</td><td>one lap</td><td>A.1 (14)</td></tr>
+<tr><td>Offline search, butterflies, release checks</td><td>ch. 12–14</td><td>adaptive (DOP853)</td><td>per orbit</td><td>A.1 (15)</td></tr>
+</tbody>
+</table>
+<span class="ptab__a" id="tab-A-1"></span><p><a href="#tab-A-1">Table A.1</a> (anchor A:steps). DOP853 is an adaptive Runge–Kutta method of order 8 that chooses its own step to keep the
+estimated error below the given tolerances (rtol relative, atol absolute).</p>
+<p><b>Which step the maps used.</b> The offline kernel's base step is \(0.05/120\) s \(= 1/2400\) s, and the glow map, A1 and the
+GPU checks used it. Every parting-time map after A1, the window map, the leaf and the rings, ran at twice the base step,
+\(1/1200\) s. So: <i>every parting-time map after A1 (window map, leaf, rings; chapters 15 to 18) was computed with steps of
+1/1200 s; the disc map of <a href="#ch-20">chapter 20</a> with 1/2400 s and an energy projection</i> (Inference from the code lines of Data note
+A.1, which are the only evidence; no run log contradicts it). The page's two statements about the step are reconciled in
+Data note A.2a.</p>
+<h4 id="s-A-4"><span class="psub__n">A.4</span>Is the step small enough?</h4>
+<p>Three measurements answer this for the three kinds of work.</p>
+<p><b>The glow map.</b> At a step of 0.05/30 s, the step our first map took over from 2swap's description of his renderer
+(Data note A.2), the highest-energy corner of the map showed twin divergence that was the integrator's, not the
+pendulum's. For the corner strike \(\mathbf p = (-34, 19)\) the twins' mean gap was \(2.35\times10^{-2}\) at that step,
+\(9.13\times10^{-4}\) at a quarter of it, and \(9.10\times10^{-4}\) at a sixteenth (Fact: Data note A.2, 8 November 2026). A
+quarter of the step was taken: the answer had stopped changing.</p>
+<p><b>The parting-time maps at 1/1200 s.</b> On a line of 3 072 strikes through a stripe of A1's zoom, doubling the step from
+1/2400 s to 1/1200 s changed the parting time by more than 0.01 s for 0.07 % of the strikes, and doubling again to 1/600 s
+for 0.62 % (Fact: Data note A.2). The kernel's own rule, written beside that test, is "Pictures may use 2h; measurements
+use h". The window map is both a picture and the source of <a href="#ch-15">chapter 15</a>'s shares. A share \(\Sigma(t)\) changes only where a
+parting time crosses \(t\). If 0.07 % of the window's strikes moved as on the test line, the shares would be safe to about
+±0.07 points, which is coarser than the two decimals printed: 42.13 % should be read as 42.1 % (Inference). The test line
+was 3 072 strikes in one stripe, all parting between 22 s and 84 s; late partings near 958 s were not tested, and they may
+be more sensitive to the step (Open; a rerun of the window at 1/2400 s would settle it).</p>
+<p><b>Long watches and the energy.</b> The pendulum has no friction, so its energy must stay what the strike gave it; any change
+is the computer's own error. At 1/1200 s without projection, plain RK4 lost up to 0.4 % of the energy in 300 s at 600 J and
+2.5 % in 2000 s (Fact: Data note A.2). Two remedies were taken for the disc map: half the step, 1/2400 s, which by <a href="#eq-A-2">(A.2)</a>
+divides the error by 16, and after every step a projection of the state back onto its own energy, one Newton step along
+the gradient of \(H\) (derived in <a href="#ch-20">chapter 20</a> <a href="#eq-20-3">(20.3)</a>). Together they held the energy error to about \(2\times10^{-12}\)
+in the checks and to \(3.8\times10^{-11}\) after 2000 s of the disc map, and the twin gap agreed with a check run at
+1/9600 s, a quarter of the run's step, to 0.03 in its base-10 logarithm (Fact: Data note A.2; page sec. 54). The records
+do not say whether the two energy errors are in joules or relative to the strike's energy (Open); either way they are
+millions of times smaller than the 0.4 % they replace. The projection does not hold the twins together: each twin is moved
+onto <i>its own</i> energy, which differs from its partner's by the twin's head start (<a href="#ch-20">chapter 20</a>).</p>
+<p><b>Live pendulums.</b> Running the page for 10 s of motion at 1/4500 s: the energy of the median pendulum changed by
+\(2\times10^{-5}\) J; the worst, the corner strike \((-32, 18)\), by 0.14 J of 3470 J, a relative error of \(4\times10^{-5}\)
+(Fact: page sec. 11; the energy 3470 J is <a href="#eq-1-18">(1.18)</a> at \((-32, 18)\), Data note A.2a). For a calm pendulum this shifts the timing slightly. For a chaotic one any error grows like the
+twins' gap, so after a few seconds the drawn tangle is <i>one possible</i> tangle, not the one an exact computation would draw;
+what stays true is its kind (Inference).</p>
+<h4 id="s-A-5"><span class="psub__n">A.5</span>Why 16 digits and not 7</h4>
+<p>The offline maps use 64-bit numbers, about 16 significant digits. The browser's graphics cards offer only 32-bit numbers,
+about 7. A test on 2 000 random strikes of the window map's frame, watched \(100\,t_0 = 31.9\) s: plain 32-bit RK4 gave the
+same verdict as 64-bit on only 51 % of them, and called 88 % parted where the true share is 40 %; 64-bit states with 32-bit
+forces gave 71 % (Fact: Data note A.3).</p>
+<p><i>Why</i> (Inference, from the same notes' diagnosis): the twins start \(10^{-4}\) rad apart, and their gap is found by
+subtracting two states. With 7 digits, a momentum of order 10 kg m²/s is stored to about \(10^{-6}\), and every step adds a
+rounding error of that size to each twin independently. That is noise only a hundred times below the starting gap, and
+chaos amplifies it like any other difference, so the twins "part" from rounding alone. The notes found a cure (carry the
+twin as its difference from the main motion, with the forces' differences written without subtracting nearly equal
+numbers: 100 % same verdict), but no published picture uses the browser for parting times. That is why every parting-time
+picture of the story is computed offline and only shown in the browser.</p>
+<h4 id="s-A-6"><span class="psub__n">A.6</span>How each result was checked ★</h4>
+<span class="panchor" id="h-check"></span>
+<span class="panchor" id="c-checks"></span>
+<span class="panchor" id="t-know"></span>
+<p>Anchor A:checks. Every check below is a Fact with its record in the Data note.</p>
+<p><b>The same arithmetic on two machines.</b> Every map ran on two graphics cards (Kaggle, two T4) by one kernel, and every run
+was compared with the processor on its own random sample (for example 1 024 strikes, or 512 inside the leaf job):
+identical unless stated. On the whole grid of the ratio sweeps, 1 036 800 strikes, the graphics-card kernel and the
+processor agreed on 1 036 799, the last one a single step apart.</p>
+<p><b>An independent integrator.</b> An integrator written from a separate derivation of the equations recomputed 400 random
+parted strikes of the window map, 400 states of the leaf to 319 s and 400 ring strikes to 958 s: 1 200 of 1 200 part at
+exactly the stored step, and the not-parted ones stay not parted. Every share printed in the films was recounted from the
+arrays, and 17 of 17 stored files match their SHA-256 fingerprint.</p>
+<p><b>The geometry.</b> \(K(\mathbf p) = X^2 + Y^2\) (<a href="#ch-8">chapter 8</a>) holds to \(1.4\times10^{-13}\) J on 400 ring strikes; the leaf's
+\(p_1\) from <a href="#eq-16-2">(16.2)</a> to \(6\times10^{-14}\) J; the ruler's curvature recomputed against the stored one to \(5\times10^{-7}\); the
+data of <a href="#ch-17">chapter 17</a> carry 37 named checks, all passed.</p>
+<p><b>Labels corrected.</b> A check of the films found claims that went beyond the data: "never parted" for strikes watched
+95.8 s; "watched 958 s" where only strikes near a parted one had been followed; "same states, same colours" for states
+0.04 J apart. Each was corrected; <a href="#ch-15">chapter 15</a> states the window map's watch, <a href="#ch-16">chapter 16</a> the 0.04 J (Data note A.4).</p>
+<p><b>The bench and the controller.</b> The bench measures \(\delta/2\pi\) for the 7-lobe rotating orbit at \((-30.04, 2.52)\)
+within \(4\times10^{-5}\) of \(4/7\) over 64 lobes (page sec. 24). The butterfly integrated in the browser (RK4, step at most
+0.2 ms) agrees with the offline orbit (DOP853) to \(3.9\times10^{-7}\) rad over a lap and closes to \(4\times10^{-7}\); the
+strike's energy agrees in both codes, 390.7777 J counted from \(V = -19.6\) J hanging as the codes count it, which is
+\(E_B = 410.38\) J on this story's zero <a href="#eq-13-1">(13.1)</a>. One RK4 step per 1.108 ms control step let the free orbit drift
+\(2\times10^{-3}\) a lap, and a count of "30 of 30" made that way was withdrawn; with four sub-steps the drift is
+\(4\times10^{-6}\) a lap, and the catch count, repeated with 8 and 16 sub-steps, was 100 of 100 each time (page sec. 36).
+The controller's gains computed in the browser by finite differences agree with those from the variational equations in
+Python to three decimals (page sec. 36; the gains themselves are <a href="#ch-14">chapter 14</a>).</p>
+<p><b>What cannot be checked by comparing two runs.</b> The time to the catch from one given start is not a fixed number: chaos
+amplifies the last digit of the arithmetic, so two browsers disagree, and so does a strike changed by \(10^{-6}\). Only
+counts over many starts can be compared, and those are what the story reports (page sec. 36).</p>
+<h4 id="s-A-7"><span class="psub__n">A.7</span>The live picture: what is drawn and what is stored</h4>
+<p>Each live pendulum's tip is recorded every fifth step, 900 points a second. Each short piece of path deposits light on the
+pixels it crosses, the same amount per unit length, so a place the tip passes ten times is ten times as exposed: the
+brightness counts passes, as on a long-exposure photograph. Every frame the whole plate fades by
+\(e^{-\Delta t_{\text{frame}}/t_{\text{trail}}}\), where \(\Delta t_{\text{frame}}\) is the time between two frames; the trail
+memory \(t_{\text{trail}}\) (1.5 s by default) is how long the plate remembers. The exposure \(\Xi\) is turned into colour
+through \(\ln(1 + \Xi/\Xi_0)\), which keeps both faint single passes and bright crossings visible (Fact: page sec. 11).</p>
+<p><i>Where the drawing and the computation differ</i> (a rule of the project: say so). The plate shows passes, smoothed by the
+fade and compressed by the logarithm; it is not a record of the states. The states themselves are not stored by the live
+page. A pinned reading of a pendulum (<a href="#ch-2">chapter 2</a>) reads the integrated state, not the plate.</p>
+<p><b>The controller as it runs.</b> While the catch runs, the controller computes a torque every control step of 1.108 ms from
+the law of its phase, holds it, and integrates over the step with four RK4 sub-steps of 0.277 ms; the state is recorded
+every four steps for the drawing. The run integrates 0.15 s ahead of the film's clock, so a press is answered at once; the
+motion is computed as you watch, never replayed (Fact: page sec. 35; the phases and laws are <a href="#ch-14">chapter 14</a>). Before it starts,
+the browser integrates the butterfly from its strike and stores its 2 401 states, finds the linear response of one control
+step by central differences (\(10^{-6}\) in the state, \(10^{-3}\) N m in the torque), and iterates the gain recursion of
+<a href="#ch-14">chapter 14</a> round the lap until it changes by less than \(10^{-9}\) of itself per lap, about 0.1 s in all.</p>
+<h4 id="s-A-8"><span class="psub__n">A.8</span>Where everything is</h4>
+<p>Every array, picture and film is kept in cloud storage, not with the text; an index of sizes and fingerprints, a list of
+everything, one row per computation and one per picture are kept beside the notes (Data note A.5a). No run output is kept
+in the repository (project rule).</p>
+<h4 id="ch-a-key-result">Key result</h4>
+<div class="pbox">
+<p>All of the story's motions are computed by fourth-order Runge–Kutta in 64-bit arithmetic: live at 1/4500 s, on the
+bench at 1/9000 s; the glow map and the first parting-time map A1 at 1/2400 s; <b>every parting-time map after A1 (window
+map, leaf, rings; chapters 15 to 18) at 1/1200 s</b>; the disc map of <a href="#ch-20">chapter 20</a> at 1/2400 s with an energy projection; the controller at 1.108 ms in four
+sub-steps; offline searches adaptively (DOP853). One step's error is of size \(\Delta t^5\), a watch's of size \(\Delta t^4\); the growth
+of the energy error in proportion to the watch is an assumption, the power \(\Delta t^4\) is not. 32-bit arithmetic gets the
+verdict wrong on half the strikes. Every stored map was spot-checked on a second machine (a random sample per run) and
+by a second integrator (400 strikes per data set: 1 200 of 1 200 agree).</p>
+</div>
+<h4 id="ch-a-problems">Problems</h4>
+<ol>
+<li>(Page problem 8.) By <a href="#eq-A-2">(A.2)</a>, by what factor does halving the step cut the energy error of a watch? How many more steps
+does the watch then take, and why is the trade worth it? <i>Answer:</i> 16; twice as many steps; sixteen times less error
+for twice the work, because the error falls as the fourth power of the step and the work only as the first.</li>
+<li>A window map at 1/1200 s takes how many steps to watch 958 s? And the disc map to 3900 s? <i>Answer:</i> 1 149 600; at
+1/2400 s, 9 360 000 (page sec. 54 states 9 360 000).</li>
+<li>Show that the RK4 weights 1, 2, 2, 1 over 6 integrate a slope \(t^2\) exactly over \([0, \Delta t]\) if the second and third slopes are both
+taken at \(t = \Delta t/2\). <i>Answer:</i> \(\tfrac{\Delta t}6(0 + 2\cdot\tfrac{\Delta t^2}{4} + 2\cdot\tfrac{\Delta t^2}{4} + \Delta t^2) = \tfrac{\Delta t^3}{3}\). ✓</li>
+<li>A momentum of 20 kg m²/s is stored with 7 significant digits. What is the smallest change it can show, compared with a
+twin offset of \(10^{-4}\)? <i>Answer:</i> about \(2\times10^{-6}\), one fiftieth of the offset.</li>
+</ol>
+<h4 id="ch-a-data-and-checks">Data and checks</h4>
+<p><b>A.1 Steps.</b> <a href="#tab-A-1">Table A.1</a>, read 12 December 2026, row by row (file and line of the step):
+(1) Live pendulums of the garden (the cells): <code>public/simulations/momentum-spirographs.html</code> line 2005 (<code>H = 1 / 4500</code>).
+(2) The bench (closed orbits, live check): <code>public/simulations/flower-hunt.html</code> line 238.
+(3) Glow map, 921 600 twin pairs: <code>tools/fig13/chaos_map.py</code> line 24 (<code>h=0.05 / 30 / 4</code>).
+(4) First parting-time map A1: <code>tools/fig13/kaggle_fractal_time.py</code> line 20 (<code>h=0.05 / 120</code>).
+(5) Ratio sweeps (mass and length ratio): <code>tools/fig13/kaggle_ratio_study.py</code> line 32.
+(6) Window map (8 294 400 strikes): <code>tools/fig13/kaggle_fractal_deep.py</code> line 25 (<code>h=0.05 / 120</code>), line 39 (<code>step_mult=2</code> in the picture settings), lines 92, 96, 104 (the follow-on jobs, <code>step_mult=2</code>), line 278 (<code>h = H0 * sm</code>).
+(7) Leaf at 91.06 J: same file, line 43 (<code>step_mult=2</code>).
+(8) Energy rings (the wall, the tree): same file, lines 57–85 and 100 (<code>step_mult=2</code>).
+(9) Islands, ruler, swing at 40 J: <code>tools/fig13/kaggle_islands_film_data.py</code> line 21 (<code>h = 0.05 / 60</code>).
+(10) GPU against processor checks: <code>kaggle_fractal_deep.py</code> lines 505–506 (a 512-point sample compared inside the leaf job; the other jobs alike), line 289 (check job, <code>step_mult=1</code>).
+(11) Disc map (823 471 strikes): <code>tools/fig13/eye_live/phys.py</code> lines 13 and 17 (<code>HRUN = H / 2</code> with <code>H = 2 * 0.05 / 120</code>); projection <code>dp_kernel.c</code> lines 15–18, 62.
+(12) Controller, one control step: <code>public/simulations/fig13/pendulum.js</code> line 72 (<code>M = 2400, H = T / M</code>, T = 2.659 s, line 16).
+(13) Controller, integration inside a control step: same file, line 83 (<code>SUB = 4</code>).
+(14) Butterfly lap drawn in the browser: same file, lines 37–41.
+(15) Offline search, butterflies, release checks: <code>tools/fig13/hunt.py</code> line 28 (rtol 10⁻¹¹, atol 10⁻¹²); <code>butterfly_physics.py</code> line 31 (10⁻¹², 10⁻¹³); <code>release_check.py</code> (10⁻¹¹, 10⁻¹²).
+The window map's step: base step <code>h = 0.05/120</code> s, and <code>step_mult = 2</code> in the picture settings and the follow-on jobs, so
+<code>h = H0 * sm</code> = 1/1200 s. The disc map: <code>HRUN = H / 2</code> with <code>H = 2 * 0.05 / 120</code>.</p>
+<p><b>A.2 Step tests.</b> <code>tools/fig13/chaos_map.py</code> lines 25–26 (corner strike at h, h/4, h/16); <code>tools/fig13/kaggle_fractal_deep.py</code>
+lines 15–16 (2h, 4h on 3 072 strikes, and the rule "Pictures may use 2h; measurements use h"); the line's strikes part
+between 22.36 s and 84.20 s (<code>notes/fig13/fractal-time/deep/indicator.md</code> <a href="#s-6-3">§6.3</a>); <code>tools/fig13/eye_live/phys.py</code> lines 13–17
+(energy loss at 1/1200 s; projection at 1/2400 s; "agrees with a run at H/8 to 3e-2 in log10", H/8 = 1/9600 s; "the energy
+holds to 2e-12", no unit given); projection code <code>tools/fig13/eye_live/dp_kernel.c</code> lines 15–18 and 62, citing Hairer,
+Lubich, Wanner IV.4; energy error at 2000 s 3.8 × 10⁻¹¹, no unit given: <code>notes/fig13/eye-live/state.md</code> line 27
+(8 December 2026). The step 0.05/30 s: <code>tools/fig13/chaos_map.py</code> lines 6–7 and 24–26, which take it from swaptube's
+<code>PendulumFractal.cu</code> and a project file of 2swap's video ("4000 steps of 0.05/30 s"); that attribution is the code
+comment's and was not checked against swaptube's source here.</p>
+<p><b>A.2a Corrections to the page.</b> The page's (92) wrote ΔE(t) ≈ c t h⁴ (its h is the step Δt, its c a constant; neither
+letter is kept), as if derived. Section 41 wrote "the step h = 0.05/120 = 0.417 ms (or 2h)", section 54 "the step of every
+earlier map, 1/1200 s": both are true of different maps, and section 41's "(or 2h)" hid that the doubled step was the rule
+after A1. Section 11 gives the corner strike (−32, 18) as 3450 J; <a href="#eq-1-18">(1.18)</a> gives
+6/7·1024 + 18/7·576 + 24/7·324 = 877.7 + 1481.1 + 1110.9 = 3469.7 J.</p>
+<p><b>A.3 32-bit tests.</b> <code>notes/fig13/fractal-time/deep/state.md</code> lines 276–285 (from line 278: random strikes of "the eye",
+the window map's frame, at 100 units = 100 t₀), tests in <code>notes/fig13/live/</code> (2 000 random pixels each, results in the
+.json files there).</p>
+<p><b>A.4 Checks.</b> GPU against processor on the sweeps' grid: <code>notes/fig13/collection/mother/INDEX.md</code> line 36
+(<code>kaggle-one.json</code>, <code>notes/fig13/runs/one/kaggle-vs-cpu.json</code>), run <code>fig-13-one</code> v1, 6 December 2026. Independent
+integrator, recounts and SHA-256: <code>notes/fig13/collection/films/audit/AUDIT.md</code> lines 14, 27–31, 38 (scripts <code>a1_eye.py</code>,
+<code>a3_leaf_rings.py</code>, <code>a2_black.py</code>). <a href="#ch-17">Chapter 17</a>'s 37 checks: <code>public/simulations/fig13/ruler/islands_combined.json</code>, key
+<code>checks</code>. Bench and controller: page sections 24 and 36; repeat with <code>node tools/fig13/catch_stats.cjs</code> and
+<code>python3 tools/fig13/release_check.py</code> (as the page states).</p>
+<p><b>A.5 Symbolic checks</b> of <a href="#eq-A-2">(A.2)</a>'s factor, the problems and the corner strike's energy: <code>P5-check.py</code>.</p>
+<p><b>A.5a Where everything is.</b> Cloudflare R2, served under <code>/r2/</code>; index of sizes and SHA-256 fingerprints in
+<code>notes/fig13/runs/r2/</code>; a list of everything in <code>notes/fig13/organiser/INVENTORY.md</code>; one row per computation in
+<code>notes/fig13/RUNS.md</code>; every picture in <code>notes/fig13/PLOTS.md</code>.</p>
+<h4 id="ch-a-sources-used">Sources used</h4>
+<ul class="prefs">
+<li>Wikipedia, "Runge–Kutta methods", section "The Runge–Kutta method" (the classical RK4 formula, its Butcher tableau with
+weights 1/6, 1/3, 1/3, 1/6, and "the local truncation error is on the order of O(h⁵), while the total accumulated error
+is on the order of O(h⁴)"), opened 12 December 2026.</li>
+<li>E. Hairer, C. Lubich, G. Wanner, <i>Geometric Numerical Integration</i>, 2nd ed., Springer (2006), §IV.4 (projection
+methods): cited by the project's code; located, not opened, and not used for content here. The derivation of the
+projection is <a href="#ch-20">chapter 20</a>'s, which carries its source.</li>
+<li>Project code and notes, as in the Data notes above.</li>
+</ul>
+</section>
+
+<section class="psec" id="ch-b">
+<h3><span class="psec__n">B</span>Equation to screen</h3>
+<span class="panchor" id="n-screen"></span>
+<p class="psec__purpose">The register from each equation to the code line and the pixel on screen.</p>
+<h4 id="s-B-1"><span class="psub__n">B.1</span>The picture</h4>
+<p>An instrument is only as honest as its legend. A barometer whose dial says "fair" and "stormy" but not "hPa" can be read,
+but not checked. This appendix is the legend of every picture on the Fig. 13 page: what each mark is, which equation draws it,
+its axes and units, and where the drawing differs from the model. The physics is in the chapters; here is only how it reaches
+the screen. Every colour that encodes a parting time is the Fig. 13 scale of <a href="#ch-15">chapter 15</a> <a href="#eq-15-5">(15.5)</a> and is not described again.</p>
+<h4 id="s-B-2"><span class="psub__n">B.2</span>The sheet (page Fig. 13)</h4>
+<p><b>A cell's place: the strike.</b> Each of the hundred cells is one strike of the hanging pendulum <a href="#eq-2-1">(2.1)</a>. The small numbers
+along the left edge are \(p_2\) of each row, those along the bottom \(p_1\) of each column, in kg·m²/s.</p>
+<p><b>A cell's drawing.</b> The path of that pendulum's tip <a href="#eq-2-2">(2.2)</a>, in metres, with the pin at the cell's centre; 2 m, the full
+reach of the two rods, is 0.4 of the cell's shorter side. The button <b>Rods</b> draws the two rods themselves.</p>
+<p><b>The glow.</b> The map value \(v\) for the strike at that point of the sheet (<a href="#ch-5">chapter 5</a>), from 921 600 strikes, each with its
+twin, watched 6.67 s; drawn from wine to rose, transparent where \(v = 0\); "chaotic" means \(v &gt; 0.5\). This is not the parting-time
+scale of <a href="#ch-15">chapter 15</a>; it is the older, short-watch map.</p>
+<p><b>Press Energy limits</b> (interface text of page sec. 5). The button draws the curves of <a href="#ch-6">chapter 6</a> on the sheet: the green
+ellipse is \(K = 2U_2 = 9.8\) J (the pupil's edge), the yellow one \(K = 2(U_1 + U_2) = 39.2\) J, both from the strike energy of
+<a href="#ch-2">chapter 2</a> with the sliders' values; the dashed lines are the fold-through directions <a href="#eq-9-8">(9.8)</a> in their general form.</p>
+<p><b>The pinned pendulum.</b> The page opens with the butterfly's strike \((p_1, p_2) = (3.557, 12.211)\) kg·m²/s pinned; a tap on a
+cell pins another. A ring marks the pinned strike. Dragging the ring strikes the pinned pendulum afresh at the strike under the
+finger, about eleven times a second, anywhere on the sheet; a strike within 8 % of a cell of its centre takes that cell. The
+panel shows the strike, \(K\), the map's \(v\) at that strike and the part of the eye it lies in, rewritten at most four times a
+second. The small picture has three views:</p>
+<ol>
+<li><b>Tip path</b>: the pinned pendulum enlarged, with the last 3 s of its tip's path.</li>
+<li><b>Angles</b>: \(\theta_2\) (up) against \(\theta_1\) (across), each between −180° and +180°, hanging straight down in the middle.
+Left and right edges are the same line, as are top and bottom: the square is a torus cut open and laid flat. A rod that
+goes over the top leaves through one edge and returns through the opposite one. The path is kept from the moment of
+pinning.</li>
+<li><b>Section</b>: the strobe of <a href="#ch-4">chapter 4</a> <a href="#eq-4-5">(4.5)</a>: one dot at \((\theta_2, p_2)\) each time the upper rod passes straight down,
+\(\theta_1 = 0 \pmod{2\pi}\). The moment of passing is found inside one integration step of 1/4500 s by a straight line
+between the two states on either side. <b>Backward passes are mirrored</b>, see B.2.4.</li>
+</ol>
+<p><b>Zoom.</b> The sheet is a window on the plane of strikes. <i>Zoom +</i> (or a second tap on the pinned cell) halves its width and
+height around the pinned strike; the cells are computed afresh for the new strikes. The glow behind is one stored picture with
+a value every 0.056 kg·m²/s; zoomed in further, it shows its own grain and nothing new. With a mouse the window can be dragged.
+<i>Whole</i> goes back and keeps the pin.</p>
+<p><b>Try this</b> (buttons): the energy limits; ten times closer around a chaotic strike, with the section; a closed rosette of
+8 lobes; the butterfly of 24 turns; gravity off; a lower rod three times as heavy; the start values. Every parameter a button
+changes is marked in the panel <i>Parameters</i>, which has a button back to the start values.</p>
+<p><b>Atlas.</b> The fourteen closed curves of the orbit hunt (<a href="#ch-12">chapter 12</a>): ten closed rosettes and four butterflies. Choosing one
+sets equal rods under \(g = 9.8\) m/s², puts that strike on the centre of a cell, pins it, and shows 1 kg·m²/s of \(p_2\) either
+side, so the neighbours show how the curve opens when the strike is slightly off.</p>
+<h5 id="s-B-2-4">B.2.4 Why backward passes are mirrored, and what that means</h5>
+<p><b>Fact</b> (page sec. 12): a pass with the upper rod turning backwards (\(\dot\theta_1 &lt; 0\)) is drawn at \((-\theta_2, -p_2)\).</p>
+<p><b>Derivation.</b> The energy <a href="#eq-1-13">(1.13)</a> depends on the angles only through \(\cos\theta_1\), \(\cos\theta_2\) and \(\cos(\theta_2 - \theta_1)\),
+and on the momenta only through a quadratic form. So it is unchanged by the <b>mirror</b> \((\boldsymbol\theta, \mathbf p) \to (-\boldsymbol\theta, -\mathbf p)\):</p>
+\[ H(-\boldsymbol\theta, -\mathbf p) = H(\boldsymbol\theta, \mathbf p) \]
+<p>Differentiate: \(\partial H/\partial\mathbf p\) and \(\partial H/\partial\boldsymbol\theta\) change sign under the
+mirror. Hamilton's equations \(\dot{\boldsymbol\theta} = \partial H/\partial\mathbf p\), \(\dot{\mathbf p} = -\partial H/\partial\boldsymbol\theta\)
+therefore carry over: if \(\mathbf z(t)\) is a motion, so is \(-\mathbf z(t)\), with the same energy. A pass of \(\mathbf z\) through
+\(\theta_1 = 0\) with \(\dot\theta_1 &lt; 0\) is a pass of \(-\mathbf z\) through \(\theta_1 = 0\) with \(\dot\theta_1 &gt; 0\), at
+\((-\theta_2, -p_2)\).</p>
+<p><b>Meaning.</b> The picture is a strobe with \(\dot\theta_1 &gt; 0\) only, but it holds the forward passes of the motion <i>and</i> those of
+its mirror image. For a motion that is its own mirror image (up to a time shift) nothing extra appears. For any other motion
+the section overlays two motions: a torus and its mirror torus, or a closed orbit's dots and their mirror dots. A reader who
+counts the dots of a closed orbit in the Section view should expect up to twice the dots of the one-sided strobe of
+chapter 4. (Inference from the derivation.)</p>
+<h5 id="s-B-2-5">B.2.5 Where drawing and model differ</h5>
+<ul>
+<li><b>The plate forgets; the model does not.</b> See B.3.</li>
+<li><b>The sheet stops while it is off the screen</b>, and on a slow device it runs slower than real time rather than skipping steps,
+so the time \(t\) under the figure is the model's time, not the clock's.</li>
+<li><b>The colour of the paths is a logarithm of the exposure</b> (B.3).</li>
+<li><b>The glow is 6.67 s of twins</b>, so a strike whose twins part only later counts as regular there.</li>
+</ul>
+<h4 id="s-B-3"><span class="psub__n">B.3</span>The plate (interface text of page sec. 11)</h4>
+<p>The hundred live pendulums are integrated with the classical fourth-order Runge–Kutta step of 1/4500 s <a href="#tab-A-1">Table A.1</a>. The tip
+is recorded every fifth step, \(4500/5 = 900\) points a second. Each short piece of path deposits light on the
+pixels it crosses, the same amount per unit length, so a place the tip visits ten times is ten times as exposed: the
+brightness counts passes, as on a long-exposure photograph. Call that exposure \(\Xi\).</p>
+<p>Every frame, the whole plate fades:</p>
+\[ \Xi \to \Xi\,e^{-\Delta t_{\text{frame}}/t_{\text{trail}}} , \]
+<p>where \(\Delta t_{\text{frame}}\) is the model time advanced between two frames and \(t_{\text{trail}}\) the plate's memory, 1.5 s
+by default. On a slow device a frame advances less model time (B.2.5), and the plate fades by that model time, not by the
+clock's. After
+\(t_{\text{trail}}\) of model time an old pass keeps \(e^{-1} = 37\ \%\) of its light. The exposure becomes colour through</p>
+\[ \ln(1 + \Xi/\Xi_0) , \]
+<p>with a reference exposure \(\Xi_0\): this keeps both faint single passes and bright crossings visible. The glow behind (B.2) was
+computed once, offline, and is shown as an image under the plate.</p>
+<h4 id="s-B-4"><span class="psub__n">B.4</span>The stations</h4>
+<span class="panchor" id="c-program"></span>
+<span class="panchor" id="c-screen"></span>
+<h5>The shape station (#shapes; interface text of page secs. 9 and 53)</h5>
+<p><b>What it shows.</b> The parting-time map of one pendulum shape: across, the spin \(X\); up, the fold \(Y\) (<a href="#eq-8-6">(8.6)</a>, in the shape's own
+units, energy \(m_1 g l_1\)); each pixel a strike; colour its parting time on <a href="#eq-15-5">(15.5)</a>, from 0.3 s to the end of the watch,
+31.9 s, which is \(100\sqrt{l_1/g}\); "not parted within 31.9 s" in its own colour.</p>
+<p><b>The controls.</b> Two bars, one for the mass ratio \(\mu = m_2/m_1\) and one for the length ratio \(\lambda = l_2/l_1\) (chapter
+10), each from 1/4 to 4, and a small square in which one finger moves both. <i>Play</i> walks one of four lines through the
+equal-rod pendulum: length only, mass only, both together, and "short heavy → long light" (\(\mu\lambda = 1\)).</p>
+<p><b>What was computed</b> (Fact: the station's own text). A grid of 17 × 17 shapes, \(\mu\) and \(\lambda\) in steps of a factor
+\(2^{1/4} = 1.19\), of which 285 of the 289 were computed (the run stopped at its time limit before four shapes
+at \(\mu = 4\)); and four lines of 48 shapes each. Grid maps are 480 × 270 pixels, line maps 960 × 540. The marks on the bars and
+the dots in the small square are the computed shapes.</p>
+<p><b>Where drawing and model differ.</b> While a bar moves, the shape asked for lies between four computed grid shapes, and the
+picture is a <b>blend</b>: every pixel the weighted mean of the four stored colours there, the nearer map weighing more. A blend
+is not a map, and a caption says so. When the finger lifts, the bars glide (0.26 s) to the nearest computed shape and the
+picture becomes that stored map, pixel for pixel.</p>
+<p><b>The text beside it</b> was rewritten on 12 December 2026 from the station's own text above (477 shapes, the 17 × 17 grid and the four lines; a blend while moving, the stored map at rest). The earlier text gave 192 shapes and a gap of "a factor of about 1.7"; both described an earlier station.</p>
+<p><b>The two fixed figures of page sec. 9</b> are listed in B.6 (rows 15 and 16).</p>
+<h5>The catch station (#catch; page sec. 37 and the program of sec. 35)</h5>
+<p><b>What each drawn thing is</b> (Fact: page sec. 37).</p>
+<ul>
+<li><b>The rods</b>: \(\theta_1, \theta_2\) of the live run. The pen at the tip draws \(x = l(\sin\theta_1 + \sin\theta_2)\),
+\(h = -l(\cos\theta_1 + \cos\theta_2)\) (<a href="#eq-2-2">(2.2)</a>; \(h\) is height, negative below the pin). The trail is the last
+0.8 s while the pendulum is free or being searched for, the last two laps once caught.</li>
+<li><b>The motor</b>: six stator coils glow in proportion to the size of the current, \(|\tau|/k_t\). The motor constant \(k_t = 2.5\) N·m/A
+is assumed (a direct-drive torque motor; 60 N·m at 24 A); it is not part of the model, which takes the torque \(\tau\) as
+given (<a href="#ch-14">chapter 14</a>). The four rotor magnets turn with \(\theta_1\). The arc beside the motor is \(\tau\), its length
+\(|\tau|/(60\ \mathrm{N\,m})\) of a full arc.</li>
+<li><b>The faint butterfly</b> is the target \(\mathbf z_B(t)\); it fades once the pendulum is held.</li>
+<li><b>Energy</b> is the bar of \(H\); its mark is the butterfly's energy \(E_B = 410.38\) J. (Since 12 December 2026 the station shows energies counted from hanging still, as this story does: 410.4 J. Before, it wrote 390.78 J: that is the same energy with the height energy counted from the pin, \(V = -19.6\) J hanging, as page sec. 38's own problem shows. With \(V = 0\) hanging, the zero of this story, \(E_B = K = 410.38\) J for the strike (3.557, 12.211) kg·m²/s.) <b>Distance</b> is \(d_B(\mathbf z)\), shown from the waiting phase on.</li>
+<li><b>The clock</b>: the free pendulum at real speed; the motor at work and the butterfly at half speed (the butterfly's lower rod
+turns nine times a second); a new try after a miss at double speed. The physics does not change with the clock, only what
+one second of film shows.</li>
+</ul>
+<p><b>The program</b> (interface text of page sec. 35; the physics of each law is in <a href="#ch-14">chapter 14</a>). The <b>design step</b> runs once
+before the film starts, about 0.1 s in the browser: it integrates the butterfly from its strike and stores its 2401 states; obtains
+each one-step map \(\Phi_n\) and torque column \(\mathbf b_n\) by central differences of one control step (\(10^{-6}\) in the state,
+\(10^{-3}\) N·m in the torque); runs the Riccati recursion around the lap until \(\Pi_n\) changes by less than \(10^{-9}\) of itself
+in a lap; keeps the \(N_{\text{lap}} = 2400\) gain rows \(\Gamma_n\).</p>
+<p>The <b>phase machine</b> has five phases (page Fig. 1 of sec. 35; register row 18). It is stepped every control step of
+\(t_{\text{lap}}/2400 = 1.108\) ms, with the torque held over the step and integrated by four Runge–Kutta sub-steps of
+0.277 ms:</p>
+<table class="ptab">
+<thead><tr><th>Phase</th><th>Torque</th><th>Leaves when</th></tr></thead>
+<tbody>
+<tr><td>1 chaos</td><td>motor off</td><td>the reader presses <i>Catch it</i> or taps a pattern → 2</td></tr>
+<tr><td>2 pump</td><td>pump-and-steer law (<a href="#ch-14">chapter 14</a>)</td><td>\(|E - E_B| &lt; 5\) J and \(|L_{\text{reach}} - L_{\text{reach},B}| &lt; 3\) kg·m²/s, with \(L_{\text{reach},B} = 15.77\) kg·m²/s (<a href="#ch-14">chapter 14</a>) → 3</td></tr>
+<tr><td>3 wait</td><td>motor off; \(d_B\) watched</td><td>\(d_B &lt; 0.6\) → 4; 12 s with nothing near → miss</td></tr>
+<tr><td>4 catch, hold</td><td>\(\tau_n = -\Gamma_n\,\delta\mathbf z_n\) around the nearest point of the butterfly or its mirror</td><td>\(d_B &gt; 1\) (slip) → miss; held until <i>Let go</i> → 5</td></tr>
+<tr><td>5 let go</td><td>motor off</td><td></td></tr>
+</tbody>
+</table>
+<p>A miss drains the energy to 60 J on the page's zero (79.6 J with \(V = 0\) hanging) with the same pump law, lets chaos scramble the state, and tries again. The torque is always
+clipped to ±60 N·m. The film's clock asks for the state at its own time and the run integrates just ahead of it (0.15 s),
+so the motion is computed as one watches, never recorded.</p>
+<h5>The disc-map station (#eye-live)</h5>
+<p><a href="#fig-20-2">Figure 20.2</a> of chapter 20. The station is a player of a finished recording: <i>Play</i>/<i>Pause</i>, speed real time, 10 or 100 times
+faster (pendulum seconds per second), <i>Restart</i> from 0 s; a clock in pendulum seconds. Across, the spin of the strike; up, its
+fold <a href="#eq-8-6">(8.6)</a>, out to 600 J. Colour by <a href="#eq-15-5">(15.5)</a>, black not parted. Nothing is computed; every colour comes from the stored
+parting step.</p>
+<h5>The films panel</h5>
+<p>The films of the page play in one panel; each film is registered in B.6 with its figure. <a href="#films">Film 1</a> of the panel (the gift) writes the strike's energy as 390.8 J, counted from the pin; this note counts
+from both rods hanging still, which gives 410.4 J for the same strike, 19.6 J more.</p>
+<figure class="pfig" id="fig-b-1">
+<div class="pfig__plate"><svg viewBox="0 0 760 250" role="img" aria-label="The controller's phases: chaos, pump and steer, wait, catch and hold, let go; a miss returns to pump and steer through a drain into chaos">
+                                    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7a1f2b"/></marker></defs>
+                                    <g fill="#fff" stroke="#7a1f2b" stroke-width="1.5">
+                                        <rect x="10" y="40" width="120" height="70" rx="10"/><rect x="165" y="40" width="130" height="70" rx="10"/><rect x="330" y="40" width="120" height="70" rx="10"/><rect x="485" y="40" width="130" height="70" rx="10"/><rect x="650" y="40" width="100" height="70" rx="10"/>
+                                        <rect x="290" y="170" width="200" height="56" rx="10" stroke-dasharray="5 4"/>
+                                    </g>
+                                    <g text-anchor="middle">
+                                        <text x="70" y="70" class="acc">1 chaos</text><text x="70" y="92" class="lbl">motor off</text>
+                                        <text x="230" y="70" class="acc">2 pump, steer</text><text x="230" y="92" class="lbl">law (14.3)</text>
+                                        <text x="390" y="70" class="acc">3 wait</text><text x="390" y="92" class="lbl">motor off, d<tspan baseline-shift="sub" font-size="75%">B</tspan>(z)</text>
+                                        <text x="550" y="70" class="acc">4 catch, hold</text><text x="550" y="92" class="lbl">τ = −Γ δz, (14.9)</text>
+                                        <text x="700" y="70" class="acc">5 let go</text><text x="700" y="92" class="lbl">motor off</text>
+                                        <text x="390" y="195" class="acc">miss: drain to 79.6 J</text><text x="390" y="214" class="lbl">chaos scrambles, try again</text>
+                                    </g>
+                                    <g stroke="#7a1f2b" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+                                        <path d="M130 75 H163"/><path d="M295 75 H328"/><path d="M450 75 H483"/><path d="M615 75 H648"/>
+                                        <path d="M390 110 V168"/><path d="M550 110 Q550 198 492 198"/><path d="M290 198 Q230 198 230 112"/>
+                                    </g>
+                                    <g class="tick" text-anchor="middle">
+                                        <text x="147" y="32">your press</text><text x="312" y="32">E, L settled</text><text x="467" y="32">d<tspan baseline-shift="sub" font-size="75%">B</tspan> &lt; 0.6</text><text x="632" y="32">held, d<tspan baseline-shift="sub" font-size="75%">B</tspan> &lt; 0.005</text>
+                                        <text x="405" y="140" text-anchor="start">12 s, nothing near</text><text x="575" y="160" text-anchor="start">slip: d<tspan baseline-shift="sub" font-size="75%">B</tspan> &gt; 1</text><text x="200" y="150" text-anchor="end">not settled in 12 s</text>
+                                    </g>
+                                </svg></div>
+<figcaption><span class="pfig__n">Figure B.1</span>The phases of the catch program, <code>Run.prototype.ctrl</code> in <code>public/simulations/fig13/pendulum.js</code> (and <code>catch_anywhere</code> in <code>tools/fig13/butterfly_control.py</code>). Arrows carry the condition that changes the phase (chapter 14).</figcaption>
+</figure>
+<h4 id="s-B-5"><span class="psub__n">B.5</span>Apparatus symbols</h4>
+<p>These letters belong to the drawing, not to the physics (notation.md, "Apparatus only").</p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th><th>Used in</th></tr></thead>
+<tbody>
+<tr><td>\(t_{\text{trail}}\)</td><td>memory of the plate, 1.5 s by default</td><td>s</td><td>B.3</td></tr>
+<tr><td>\(\Delta t_{\text{frame}}\)</td><td>model time advanced between two frames</td><td>s</td><td>B.3</td></tr>
+<tr><td>\(\Xi\), \(\Xi_0\)</td><td>exposure of the plate (passes counted) and its reference</td><td>1</td><td>B.3</td></tr>
+<tr><td>\(\nu\)</td><td>turning angle of a view in the butterfly dashboard</td><td>rad</td><td><a href="#ch-13">chapter 13</a>, dashboard box</td></tr>
+<tr><td>\(t_c\)</td><td>time ago at the centre of a dashboard panel (drawn \(k\,t_c\) pixels from the edge, \(k\) in pixels per second)</td><td>s</td><td><a href="#ch-13">chapter 13</a>, dashboard box</td></tr>
+<tr><td>\(r_w\), \(\omega_w\)</td><td>radius and angular rate of the drawing wheel</td><td>m, rad/s</td><td><a href="#ch-13">chapter 13</a>, dashboard box</td></tr>
+</tbody>
+</table>
+<h4 id="s-B-6"><span class="psub__n">B.6</span>Register of figures and stations</h4>
+<p><code></code></p>
+<p>The chapter column says where each picture belongs in the rewritten story; it follows the section-to-chapter table of
+parts.md (Inference where a figure sits outside a numbered section). The numbers in brackets are lines of the page's
+source (Data note B.1).</p>
+<table class="ptab">
+<thead><tr><th>#</th><th>Page figure (line)</th><th>Chapter</th><th>Marks</th><th>Axes and units</th><th>Colour</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Fig. 13, the sheet (432)</td><td>2; B.2</td><td>one tip path per cell; ring = pinned strike; Energy-limit ellipses and dashed fold lines on request</td><td>across \(p_1\), up \(p_2\), kg·m²/s; tip paths in m (2 m = 0.4 cell)</td><td>glow \(v\), wine to rose (B.2)</td></tr>
+<tr><td>2</td><td>One strike, one point (588)</td><td>2</td><td>the strike as two numbers, \(p_2\) and \(p_1 + p_2\)</td><td>sketch</td><td>—</td></tr>
+<tr><td>3</td><td>How the eye is built (591)</td><td>5, 6</td><td>the eye from the stored map; live re-measurement of two strikes beside the map's value</td><td>the same map as the sheet (row 1); the explainer's own axes not checked here</td><td>\(v\), "chaotic" \(v &gt; 0.5\)</td></tr>
+<tr><td>4</td><td>The air-hockey table (613)</td><td>9</td><td>weight (blue) and air cushion (gold) cancel; blows in the table's plane</td><td>sketch</td><td>—</td></tr>
+<tr><td>5</td><td>The tie (630)</td><td>7</td><td>arrows: horizontal velocities of elbow and tip after three strikes</td><td>sketch</td><td>—</td></tr>
+<tr><td>6</td><td>The bend and the overall direction (636)</td><td>8</td><td>the bend \(\Delta\) and the overall direction; spin and fold motions with elbow and tip speeds</td><td>sketch</td><td>—</td></tr>
+<tr><td>7</td><td>Twelve strikes of 20 J (642)</td><td>8</td><td>gold: pure spin; blue: pure fold</td><td>left: \(p_1\), \(p_2\); right: \(X\), \(Y\) in √J</td><td>—</td></tr>
+<tr><td>8</td><td>Three views of the eye (645)</td><td>8</td><td>"As struck", "Spin and fold" (map watched 26.67 s), "Unrolled" (whole sheet, 6.67 s)</td><td>\(p_1, p_2\) in kg·m²/s; \(X, Y\) in √J</td><td>\(v\)</td></tr>
+<tr><td>9</td><td>Three moves (660)</td><td>8</td><td>grey: the old \(p_1, p_2\) grid carried along; wine: the 9.8 and 39.2 J energies; dashed gold and blue: spin and fold directions</td><td>the plane of strikes</td><td>—</td></tr>
+<tr><td>10</td><td>Two strikers (682)</td><td>8</td><td>hammer at 16/11 of a rod length below the pin (pure spin); motor at the elbow (pure fold); right: a machine with no tie</td><td>sketch</td><td>—</td></tr>
+<tr><td>11</td><td>The elbow's valley (696), <a href="#fig-9-1">Figure 9.1</a> (1107)</td><td>9</td><td>the floor \(L^2/2I(\Delta)\) in units of \(X^2\): 1 straight, 4 folded; strikes 55° (swings, turns back at ±142°) and 65° (folds through) from pure spin</td><td>across \(\Delta\), rad; up energy / \(X^2\)</td><td>—</td></tr>
+<tr><td>12</td><td>Where closed orbits live (725)</td><td>12</td><td>lines where the lower rod's angle at a pass changes sign; small rings = the 228 motions of the catalogue; lines drawn wider than they are</td><td>across \(p_1\) ±35.56, up \(p_2\) ±20, kg·m²/s</td><td>stability from one lap of the linearised motion; its marks are in the page's legend, not described here</td></tr>
+<tr><td>13</td><td>Zoom into the border (744)</td><td>19</td><td>successive zooms; the factor 1.37 is \(2^{0.45}\), with 0.45 a rounded value between <a href="#ch-19">chapter 19</a>'s two measured exponents, 0.47 along \(\chi\) and 0.40 along \(E\)</td><td>as row 12</td><td>\(v\)</td></tr>
+<tr><td>14</td><td>The catalogue viewer (763)</td><td>12</td><td>one closed drawing at a time with its facts</td><td>tip path, m</td><td>—</td></tr>
+<tr><td>15</td><td>Change the pendulum, keep the question (798)</td><td>10</td><td>circles: the three energies \(\mu\lambda\), \(1 + 2\mu\) (dashed), \(1 + 2\mu + \mu\lambda\), in \(m_1 g l_1\); two lines at \(\pm\chi_s\), \(\cos^2\chi_s = I_f/I_s\)</td><td>\(X\) across, \(Y\) up, in \(\sqrt{m_1 g l_1}\); each window reaches 16 times the top energy at its edge</td><td>\(v\); watch in units of \(\sqrt{l_1/g}\), 20.87 = 6.67 s</td></tr>
+<tr><td>16</td><td>Why the units seem to matter (813)</td><td>10</td><td>ellipses at \(mgl\), \(3mgl\) (dashed), \(4mgl\); blue: the fold-through lines</td><td>across \(p_1\) ±35.56, up \(p_2\) ±20, kg·m²/s</td><td>\(v\), watch 6.67 s</td></tr>
+<tr><td>17</td><td>The shape station (#shapes)</td><td>10</td><td>B.4</td><td>\(X\), \(Y\) in the shape's units</td><td><a href="#eq-15-5">(15.5)</a>, watch 31.9 s</td></tr>
+<tr><td>18</td><td>The phases of the catch program (1514, page "Fig. 1" of sec. 35)</td><td>14; B.4</td><td>five phases; arrows carry the condition that changes the phase</td><td>diagram</td><td>—</td></tr>
+<tr><td>19</td><td>The catch station (#catch)</td><td>14; B.4</td><td>B.4</td><td>pendulum in m; torque arc \(|\tau|/60\) N·m</td><td>—</td></tr>
+<tr><td>20</td><td>Page <a href="#fig-15-1">Figure 15.1</a> (1655)</td><td>15</td><td>the window map's share parted against the watch length</td><td>across \(t_w\), s; up share, %</td><td>—</td></tr>
+<tr><td>21</td><td><a href="#film-14">Film 14</a>, "One kick, one map, one book", 6:22 (1666)</td><td>15, 16</td><td>a clock hand sweeps 0.3 to 958 s; a strobe makes a section; the map stands up as a wall</td><td>as the window map</td><td><a href="#eq-15-5">(15.5)</a></td></tr>
+<tr><td>22</td><td><a href="#film-13">Film 13</a>, "A ruler for the pendulum", 9:03 (1741)</td><td>17</td><td>the machine, the breathing ellipse, the fixed dome, the strobe islands, the Jacobi ruler</td><td>various, labelled on screen</td><td>—</td></tr>
+<tr><td>23</td><td>Page <a href="#fig-18-1">Figure 18.1</a> (1758)</td><td>18, as <a href="#fig-18-1">Figure 18.1</a></td><td>dots with standard errors; wine line: fit <a href="#eq-18-4">(18.4)</a>; dashed: \(1/E\)</td><td>across \(E\), J, log; up \(\chi_w\), degrees, log</td><td>—</td></tr>
+<tr><td>24</td><td>Page <a href="#fig-10-1">Figure 10.1</a> (1803)</td><td>10</td><td>share parted within 31.9 s on each of the 48 maps of the \(\mu\lambda = 1\) line; dashed: equal rods</td><td>across the shape parameter (log), up share, %</td><td>—</td></tr>
+<tr><td>25</td><td>Page <a href="#fig-10-2">Figure 10.2</a>, film of the \(\mu\lambda = 1\) line, 43 s (1870)</td><td>10</td><td>each shape beside its map; between stored maps a cross-fade (a blend, not a map)</td><td>\(X\), \(Y\)</td><td><a href="#eq-15-5">(15.5)</a>, watch 31.9 s</td></tr>
+<tr><td>26</td><td>Page <a href="#fig-20-1">Figure 20.1</a> (1892)</td><td>20, as <a href="#fig-20-1">Figure 20.1</a></td><td>cumulative share; dashed at 958 s and 2000 s</td><td>across \(t\), s, log; up share, %</td><td>—</td></tr>
+<tr><td>27</td><td>Play the hour back (#eye-live)</td><td>20, as <a href="#fig-20-2">Figure 20.2</a></td><td>B.4</td><td>\(X\), \(Y\) in √J, to 600 J</td><td><a href="#eq-15-5">(15.5)</a>, black not parted</td></tr>
+<tr><td>28</td><td>Page <a href="#fig-20-3">Figure 20.3</a> (1918)</td><td>20, as <a href="#fig-20-3">Figure 20.3</a></td><td>the middle of the disc map at 3900 s</td><td>\(X\), \(Y\) in √J</td><td><a href="#eq-15-5">(15.5)</a></td></tr>
+<tr><td>29</td><td>Page <a href="#fig-20-4">Figure 20.4</a>, film "The eye, in time", 3:15 (1923)</td><td>20, as <a href="#fig-20-4">Figure 20.4</a></td><td>17 scenes; scenes 13 to 17 in 3-D, height \(1/t^*\) in partings per second, up = faster</td><td>\(X\), \(Y\) in √J; height 1/s</td><td><a href="#eq-15-5">(15.5)</a></td></tr>
+</tbody>
+</table>
+<p>Not on the list: the butterfly dashboard and the other "Inside Fig. 13" pieces (wheel, turning, bell, dive), which <a href="#ch-13">chapter 13</a>'s
+dashboard box owns, and the films panel's other films, which are registered with the chapters that show them.</p>
+<h4 id="ch-b-data-and-checks">Data and checks</h4>
+<p>B.1 Page text: <code>public/simulations/momentum-spirographs.html</code> at main 8d81caa, sections 5, 9, 11, 12, 35, 37, 53; figure lines
+as in B.6 refer to this file. The design step is <code>PEND.design()</code>, the phase machine <code>Run.prototype.ctrl</code>, both in
+<code>fig13/pendulum.js</code>. The plate's fade: <code>momentum-spirographs.html</code> near line 2098 (<code>decay *= Math.exp(-sec / tau)</code>, <code>sec</code> the
+model time advanced) and line 2157 (<code>Math.exp(-m.n * H / tau)</code>); the slow-device rule in <code>request(dt)</code> (line 2159). Stations: <code>public/simulations/fig13/shapes.html</code>, <code>fig13/live-catch.html</code>, <code>fig13/eye-live.html</code> (visible text
+and their head comments). The glow map: <code>tools/fig13/chaos_map.py</code> (921 600 twin pairs, 16 000 steps each). The catch program:
+<code>Run.prototype.ctrl</code> in <code>fig13/pendulum.js</code>, <code>catch_anywhere</code> in <code>butterfly_control.py</code>. The shape maps' colour: R2
+<code>data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json</code>.</p>
+<p>B.2 Algebra and arithmetic: <code>part6_checks.py</code> (output <code>part6_checks.out.txt</code>, 0 failures): <code>B.mirror</code> (the mirror invariance
+of the equal-rod energy, symbolically), <code>B.trace</code> (B.2.4), <code>B.plate</code> (900 points a second), <code>B.watch</code> (31.9 s, 6.67 s),
+<code>B.grid</code> (\(2^{1/4}\)), <code>B.pen</code> (the pen), <code>B.ctrl</code> (1.108 ms, 0.277 ms), <code>B.EB</code>, <code>B.zoom</code> (\(2^{0.45}\)), <code>B.circles</code> (row 15).</p>
+<h4 id="ch-b-sources-used">Sources used</h4>
+<ul class="prefs">
+<li>None beyond the page and the code: this appendix describes the apparatus. The mirror symmetry is derived here from the
+energy <a href="#eq-1-13">(1.13)</a>; <a href="#ch-1">chapter 1</a> owns the fact.</li>
+</ul>
+</section>
+
+<section class="psec" id="ch-c">
+<h3><span class="psec__n">C</span>Sources</h3>
+<span class="panchor" id="n-src"></span>
+<span class="panchor" id="h-src"></span>
+<span class="panchor" id="c-src"></span>
+<p class="psec__purpose">The sources used, and how far each was checked.</p>
+<p>One list for the whole story, sorted by author. Each entry gives the full reference, an open link where one exists, the
+places used and the chapters that use them, and how far the source was read:</p>
+<ul>
+<li><b>read here</b>: opened and read at the places named by the thread that wrote chapters 0 to 4;</li>
+<li><b>read (derivation check)</b>: read at the places named by the derivation-check thread (Data note 2);</li>
+<li><b>read (page)</b>: the page states that it was read by the session that made the measurement;</li>
+<li><b>abstract read</b>: only the abstract was read;</li>
+<li><b>located</b>: the citation was checked and the place found, but the text was not read whole;</li>
+<li><b>cited from the page</b>: taken from the page's own list, not opened here.</li>
+</ul>
+<p>No source is cited for anything it does not say at the place named. Where only an abstract was read, only the abstract's
+claim is used.</p>
+<table class="ptab">
+<thead><tr><th>#</th><th>Source</th><th>Places used</th><th>Chapters</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2swap, "Double Pendulums are Chaoticn't" (video, YouTube, 11 July 2025, 8:58), <a href="https://www.youtube.com/watch?v=dtjb2OhEQcU">https://www.youtube.com/watch?v=dtjb2OhEQcU</a>, 7:08 to 7:20; the open-source renderer swaptube</td><td>the picture of spirographs across a sheet of strikes and the twin-distance map (the idea of Fig. 13)</td><td>0</td><td>title, date, length and channel located (12 Dec 2026); the 7:08–7:20 scene cited from the page (sec. 14, 25), not watched</td></tr>
+<tr><td>2</td><td>V. I. Arnold, <i>Mathematical Methods of Classical Mechanics</i>, 2nd ed., Springer (1989)</td><td>§49 Liouville–Arnold theorem; §45 Maupertuis' principle and the Jacobi metric</td><td>4, 17</td><td>cited from the page (sec. 55)</td></tr>
+<tr><td>3</td><td>K. J. Åström, K. Furuta, "Swinging up a pendulum by energy control", <i>Automatica</i> 36 (2000) 287–295; the 1996 conference version, <a href="https://www.control.utoronto.ca/~broucke/ece1653s/Intro/ast_fur96.pdf">https://www.control.utoronto.ca/~broucke/ece1653s/Intro/ast_fur96.pdf</a></td><td>the energy law and its Lyapunov function \((E - E_0)^2/2\); combining energy control with a catching controller; 1996 version §3 "Energy control", eqs. (3)–(4)</td><td>14</td><td>2000 version: read (page, sec. 39); 1996 version §3: read (part 4, 12 Dec)</td></tr>
+<tr><td>4</td><td>S. Lall, EE363 (Stanford) lecture "Linear quadratic regulator: discrete-time finite horizon", <a href="https://ee363.stanford.edu/lectures/015_dlqr.pdf">https://ee363.stanford.edu/lectures/015_dlqr.pdf</a> (the page and parts.md named it after Boyd; the slides carry Lall's name)</td><td>slide 3 (cost), 14 (dynamic programming), 19 (optimal input), 20 (Riccati recursion), 26–27 (steady state, time-varying)</td><td>14</td><td>read (part 4, 12 Dec)</td></tr>
+<tr><td>5</td><td>S. Cabrera, E. D. Leonel, A. C. Marti, "Regular and chaotic phase space fraction in the double pendulum", arXiv:2312.13436 (2023), <a href="https://arxiv.org/abs/2312.13436">https://arxiv.org/abs/2312.13436</a></td><td>abstract: regular at low energy, chaos abundant in between, regular again at high energy; the chaotic fraction grows exponentially at low energy</td><td>6, 18</td><td>abstract read (ch. 6 thread; authors' names checked on arXiv in the cold read)</td></tr>
+<tr><td>6</td><td>L. Casetti, M. Pettini, E. G. D. Cohen, "Geometric approach to Hamiltonian dynamics and statistical mechanics", <i>Phys. Rep.</i> 337 (2000) 237–341, arXiv:cond-mat/9912092</td><td>§III.A.1 eqs. (5)–(8) (Maupertuis), (9)–(11) (Jacobi metric), (12)–(14) and the Theorem after (14); eqs. (26)–(28) (Jacobi equation); text after eq. (58) (two dimensions: Gaussian curvature)</td><td>17</td><td>read (ch. 17 thread, full text)</td></tr>
+<tr><td>7</td><td>L. Chierchia, J. N. Mather, "Kolmogorov–Arnold–Moser theory", <i>Scholarpedia</i> 5(9):2123 (2010), <a href="http://www.scholarpedia.org/article/Kolmogorov-Arnold-Moser_theory">http://www.scholarpedia.org/article/Kolmogorov-Arnold-Moser_theory</a></td><td>introduction ("most … tori persist (slightly deformed)"); "Nearly-integrable Hamiltonian systems"; "Remarks" (non-degeneracy = frequency map a local diffeomorphism); "Iso-energetic tori and perpetual stability" (in two degrees of freedom tori separate the energy level)</td><td>4</td><td>read here</td></tr>
+<tr><td>8</td><td>D. Cline, <i>Variational Principles in Classical Mechanics</i> (LibreTexts), §6.12 "Impulsive forces"</td><td>eq. 6.79, the generalised impulse \(\Delta p_j = \sum\tilde{\mathbf P}\cdot\partial\mathbf r/\partial q_j\)</td><td>1</td><td>read (derivation check)</td></tr>
+<tr><td>9</td><td>P. Cvitanović et al., <i>ChaosBook.org</i>, version 16, <a href="https://chaosbook.org">https://chaosbook.org</a></td><td>ch. 5 "Cycle stability" §5.2.1, §5.3.1, <a href="#s-5-4">§5.4</a>, <a href="#s-5-5">§5.5</a>, fig. 5.2; ch. 6 "Lyapunov exponents" <a href="#s-6-1">§6.1</a> (rotation matrices), <a href="#s-6-2">§6.2</a> eqs. (6.5)–(6.11), remark 6.1; ch. 8 "Hamiltonian dynamics" <a href="#s-8-4">§8.4</a> eq. (8.21) (if Λ is a multiplier of a symplectic map, so is 1/Λ), <a href="#s-8-5">§8.5</a> eq. (8.24); ch. 16 "Fixed points, and how to get them" eq. <a href="#eq-16-2">(16.2)</a>, <a href="#s-16-3">§16.3</a>; chapter on Poincaré sections</td><td>4, 5, 7, 8, 12, 14</td><td>read at these places (ch. 5, 7, 8, 12 threads; derivation check); <a href="#s-5-3">§5.3</a> and <a href="#s-8-4">§8.4</a> reread in the cold read (12 Dec)</td></tr>
+<tr><td>10</td><td>Drew's Campfire, "Pushing Simulations to the LIMIT to Turn Chaos into Order" (video)</td><td>credited by 2swap as an inspiration</td><td>0</td><td>cited from the page (sec. 14, 25)</td></tr>
+<tr><td>11</td><td>H. R. Dullin, "Melnikov's method applied to the double pendulum", <i>Z. Phys. B</i> 93 (1994) 521–528, <a href="https://link.springer.com/doi/10.1007/BF01314257">https://link.springer.com/doi/10.1007/BF01314257</a>; preprint <a href="https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a></td><td>abstract ("proving it to be a chaotic system"); eqs. (1)–(7) (Lagrangian with \(V_i(1 - \cos\varphi_i)\), \(\Delta = \varphi_2 - \varphi_1\), \(M_1M_2 &gt; C^2\)); §2, p. 4 (integrable cases \(g = 0\) and \(C = 0\); hyperelliptic functions without gravity; the weak-gravity layer "could be done"); §4 (zeros of the Melnikov function)</td><td>1, 4, 9, 10, 11</td><td>read (preprint; the journal version not opened)</td></tr>
+<tr><td>12</td><td>C. Grebogi, S. W. McDonald, E. Ott, J. A. Yorke, "Final state sensitivity: an obstruction to predictability", <i>Phys. Lett. A</i> 99 (1983) 415</td><td>the original definition of the uncertainty exponent</td><td>19</td><td>not read (no open copy found); cited through row 12a and Daza et al.'s ref. 15</td></tr>
+<tr><td>13</td><td>E. Hairer, C. Lubich, G. Wanner, <i>Geometric Numerical Integration</i>, 2nd ed., Springer (2006)</td><td>§IV.4 projection onto an invariant</td><td>20, A</td><td>located (derivation check)</td></tr>
+<tr><td>14</td><td>J. S. Heyl, <i>The Double Pendulum Fractal</i> (2008), <a href="https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf">https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf</a></td><td>eq. 4 (the same \(A, B, C\)), eqs. 5–7 (strike energy as a quadratic form), eqs. 5–10 (Hamilton's equations for this pendulum), eq. 12; eq. (7) the energy argument for which rod can flip</td><td>1, 2, 6</td><td>read (derivation check)</td></tr>
+<tr><td>15</td><td>J. Jiménez López, V. J. García-Garrido, "Chaos and Regularity in the Double Pendulum with Lagrangian Descriptors", arXiv:2403.07000 (2024), <a href="https://arxiv.org/abs/2403.07000">https://arxiv.org/abs/2403.07000</a></td><td>§2 eqs. (9)–(22) (non-dimensional equations); §4 (for a given mass ratio the chaotic fraction is largest at equal lengths); abstract (an exponential law for the chaotic fraction explored as a hypothesis)</td><td>10, 18</td><td>read (§2, §4; ch. 10 thread)</td></tr>
+<tr><td>16</td><td>J. S. W. Lamb, J. A. G. Roberts, "Time-reversal symmetry in dynamical systems: a survey", <i>Physica D</i> 112 (1998) 1; abstract <a href="https://www.imperial.ac.uk/~jswlamb/papers/survey.abs">https://www.imperial.ac.uk/~jswlamb/papers/survey.abs</a></td><td>reversing symmetries and their fixed sets</td><td>1, 16</td><td>abstract read (derivation check)</td></tr>
+<tr><td>17</td><td>J. D. Meiss, "Hamiltonian systems", <i>Scholarpedia</i> 2(8):1943 (2007), <a href="http://www.scholarpedia.org/article/Hamiltonian_systems">http://www.scholarpedia.org/article/Hamiltonian_systems</a></td><td>eq. (1) the flow \(\dot z = J\nabla H\); Liouville's theorem; eq. (9) Poincaré–Cartan integral invariant \(\oint p\,dq - H\,dt\); eq. (10) symplectic maps, and the return map to the section \(q_n = 0\), \(\dot q_n &gt; 0\), \(H = E\) is symplectic; eq. (11) action-angle variables; KAM section (twist condition, island chains, chaotic layers)</td><td>3, 4</td><td>read here</td></tr>
+<tr><td>18</td><td>E. Ott, C. Grebogi, J. A. Yorke, "Controlling chaos", <i>Phys. Rev. Lett.</i> 64 (1990) 1196; open overview: Wikipedia "Control of chaos"</td><td>waiting for a chaotic motion to come near an unstable periodic orbit and holding it</td><td>14</td><td>located; full text not opened (page, sec. 39)</td></tr>
+<tr><td>19</td><td>M. Z. Rafat, M. S. Wheatland, T. R. Bedding, "Dynamics of a double pendulum with distributed mass", <i>Am. J. Phys.</i> 77 (2009), arXiv:0812.0393, <a href="https://arxiv.org/abs/0812.0393">https://arxiv.org/abs/0812.0393</a></td><td>eqs. 1–3 (rods' energies); §III.B (no torque without gravity, angular momentum kept; read whole); §IV eq. (21) (energy unit \(\tfrac1{12}m_2gL\)); §V.B (first chaos at \(E \approx 4\)–4.5, below the 16.97 at which the outer plate can turn over; global chaos at \(E \approx 25\), below 37.95); §V.C (simple double pendulum: first chaos at 0.42 of the outer mass's turn-over energy)</td><td>1, 3, 6, 9</td><td>read (derivation check; §III.B by the ch. 9 thread; §IV–§V reread in the cold read, 12 Dec)</td></tr>
+<tr><td>20</td><td>V. Salnikov, "Integrability of the double pendulum – the Ramis' question", arXiv:1303.4904, <a href="https://arxiv.org/abs/1303.4904">https://arxiv.org/abs/1303.4904</a></td><td>non-integrability of the double pendulum in constant gravity</td><td>4</td><td>abstract read</td></tr>
+<tr><td>20a</td><td>A. S. Shiriaev, L. B. Freidovich, S. V. Gusev, "Transverse linearization for mechanical systems with several passive degrees of freedom with applications to orbital stabilization", <i>Proc. 2009 American Control Conference</i>, St. Louis, 10–12 June 2009, p. 3039, <a href="https://folk.ntnu.no/skoge/prost/proceedings/acc09/data/papers/0312.pdf">https://folk.ntnu.no/skoge/prost/proceedings/acc09/data/papers/0312.pdf</a></td><td>transverse (orbital) linearisation as the next model for the catch (the page's "Shiriaev and co-workers", sec. 38)</td><td>21</td><td>abstract read (part 6, 12 Dec)</td></tr>
+<tr><td>21</td><td>S. M. Soskin, R. Mannella, O. M. Yevtushenko, "Separatrix chaos: new approach to the theoretical treatment", arXiv:0711.4827 (2007), §1, §2 eqs. (1)–(3), §4 eqs. (8)–(11); I. I. Shevchenko, "The width of a chaotic layer", <i>Phys. Lett. A</i> 372 (2008) 808–816, arXiv:1312.7099, §1, §2 eq. (1), §3 eq. (8) and the paragraph after it</td><td>the width of the chaotic layer near a separatrix; the slowly pulsating separatrix</td><td>9, 18</td><td>read at these places (ch. 9 and 18 threads); authors and journal checked on arXiv in the cold read</td></tr>
+<tr><td>22</td><td>G. J. Sussman, J. Wisdom, <i>Structure and Interpretation of Classical Mechanics</i> (SICM)</td><td><a href="#s-4-5">§4.5</a> Poincaré–Birkhoff (read); <a href="#s-4-6">§4.6</a> KAM (located)</td><td>4, 12, 17</td><td>read / located (derivation check)</td></tr>
+<tr><td>23</td><td>D. Tong, <i>Classical Dynamics</i> (Cambridge lecture notes), <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a> (read from the davidtong.org copies of chapters 2 and 4)</td><td><a href="#s-2-1">§2.1</a> principle of least action; <a href="#s-2-4">§2.4</a> symmetries (Noether); <a href="#s-2-6">§2.6</a> eq. (2.129) normal modes \(V\mu = \omega^2T\mu\); §2.6.1 point-mass double pendulum, \(\omega^2 = (2 \mp \sqrt2)g/l\); <a href="#s-3-2">§3.2</a> eq. (3.23) the rod's \(I = ml^2/12\); §3.2.2 eq. (3.27) angular momentum; <a href="#s-3-3">§3.3</a> eq. (3.30) the kinetic-energy split into centre motion and rotation (usually called König's theorem; Tong does not use the name); <a href="#s-4-1">§4.1</a> Legendre transform and Hamilton's equations; <a href="#s-4-2">§4.2</a> Liouville's theorem (the sentence "the area of phase space is invariant under any Hamiltonian evolution" is in §4.6.1); <a href="#s-4-4">§4.4</a> canonical transformations; §4.5.1 the oscillator in action-angle variables; §4.5.2 eqs. (4.131)–(4.132) and the unnumbered Liouville theorem on integrable systems. Tong does not treat KAM or Poincaré sections.</td><td>1, 2, 3, 4</td><td>read here: chapters 2, 3 and 4 reopened in the cold read (12 Dec) and every place in this row checked</td></tr>
+<tr><td>24</td><td>Wikipedia, "Pendulum (mechanics)", revision 1381752772, <a href="https://en.wikipedia.org/wiki/Pendulum_(mechanics)">https://en.wikipedia.org/wiki/Pendulum_(mechanics)</a></td><td>"Arbitrary-amplitude period", power series \(T = T_0(1 + \theta_0^2/16 + \dots)\); "Compound pendulum", a uniform rod swings like a simple pendulum of \(\tfrac23\) its length</td><td>3</td><td>read here</td></tr>
+<tr><td>25</td><td>Wikipedia, "Kolmogorov–Arnold–Moser theorem" and "Poincaré map"</td><td>statement of KAM; a periodic orbit is stable if and only if the fixed point of its Poincaré map is</td><td>4</td><td>read here (background; <a href="#ch-4">chapter 4</a> cites the Scholarpedia articles instead)</td></tr>
+<tr><td>26</td><td>R. L. Devaney, "Reversible diffeomorphisms and flows", <i>Trans. Amer. Math. Soc.</i> 218 (1976) 89–113, <a href="https://legacy-www.math.harvard.edu/~knill/diplom/lit/DevaneyReversible.pdf">https://legacy-www.math.harvard.edu/~knill/diplom/lit/DevaneyReversible.pdf</a></td><td>§1 Proposition 1.1 and the text after it; §4 Propositions 4.1–4.3 and the text after 4.3; §7 (families of symmetric periodic orbits); §2 (the Störmer problem)</td><td>16</td><td>read (ch. 16 thread)</td></tr>
+<tr><td>27</td><td>M. Fowler, <i>Graduate Classical Mechanics</i> (University of Virginia, Physics 7010), lecture 5 "Mechanical Similarity", <a href="https://galileoandeinstein.phys.virginia.edu/7010/CM_05_MechSim.html">https://galileoandeinstein.phys.virginia.edu/7010/CM_05_MechSim.html</a> (following Landau and Lifshitz, <i>Mechanics</i>, §10, not opened)</td><td>section "Lagrangian Treatment": scaling the time when the potential is absent or homogeneous</td><td>11</td><td>read (ch. 11 thread)</td></tr>
+<tr><td>28</td><td>A. Bocci, G. Mingari Scarpello, "The Differential Equations of Gravity-free Double Pendulum: Lauricella Hypergeometric Solutions and Their Inversion", arXiv:2104.13211, <i>Asian Res. J. Math.</i> 18(3) (2022) 1–18</td><td>abstract: the gravity-free double pendulum solved in closed form by hyperelliptic quadratures</td><td>11</td><td>abstract read</td></tr>
+<tr><td>29</td><td>A. Daza, A. Wagemakers, B. Georgeot, D. Guéry-Odelin, M. A. F. Sanjuán, "Basin entropy: a new tool to analyze uncertainty in dynamical systems", <i>Sci. Rep.</i> 6 (2016) 31416, arXiv:1605.02342</td><td>§1 eq. (1) (uncertainty exponent = dimension of the space − box dimension of the border); §2 eqs. (5), (6), (9) (box counts)</td><td>19</td><td>read in full (ch. 19 thread)</td></tr>
+<tr><td>30</td><td>S. W. McDonald, C. Grebogi, E. Ott, J. A. Yorke, "Fractal basin boundaries", <i>Physica D</i> 17 (1985) 125, abstract at <a href="https://ireap.umd.edu/node/3586">https://ireap.umd.edu/node/3586</a></td><td>locally connected and locally disconnected fractal borders</td><td>19</td><td>abstract read</td></tr>
+<tr><td>31</td><td>Wikipedia, "Runge–Kutta methods", <a href="https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods">https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods</a>, section "The Runge–Kutta method"</td><td>the classical RK4 formula and weights; local error \(O(\Delta t^5)\), total \(O(\Delta t^4)\)</td><td>20, A</td><td>read (12 Dec 2026)</td></tr>
+<tr><td>32</td><td>Wikipedia, "Hill differential equation"; "Minkowski–Bouligand dimension"; "Uncertainty exponent"</td><td>Floquet solutions and the monodromy of a periodic coefficient; box counting (to say what the nearest-neighbour test is not); \(f \sim \varepsilon^\gamma\), \(D_0 = N - \gamma\)</td><td>17, 19</td><td>read (12 Dec 2026), as background</td></tr>
+</tbody>
+</table>
+<h4 id="ch-c-what-is-not-sourced">What is not sourced</h4>
+<p>Training memory is not a source. Where a fact in chapters 0 to 4 rests on none of the sources above, it is derived in the
+text itself and checked symbolically (Data note 3).</p>
+<h4 id="ch-c-data-and-checks">Data and checks</h4>
+<ol>
+<li>Places marked "read here" were opened in this thread on 12 December 2026 through the free web tools (WebSearch, the
+web-fetch agent and TinyFish fetch); Tong's notes were read from davidtong.org because damtp.cam.ac.uk was not reachable
+from this thread.</li>
+<li>Places marked "read (derivation check)" are those listed in <code>notes/fig13/readability/derivation-check.md</code> §2, §5 and §6.</li>
+<li>The symbolic checks of chapters 0 to 4: <code>part1_checks.py</code> in this folder (0 failures on 12 December 2026, rerun after
+the cold read); <code>notes/fig13/readability/check_derivations.py</code> checks the page's own equations. Tong's chapters 2 and 3 were read in the
+cold read from damtp.cam.ac.uk, <a href="#ch-4">chapter 4</a> from the davidtong.org copy (damtp.cam.ac.uk did not answer for it);
+ChaosBook ch. 5 and 8 from chaosbook.org/chapters; Rafat et al. from arxiv.org/pdf/0812.0393.</li>
+</ol>
+<h4 id="ch-c-links">Links kept from the earlier page</h4>
+<ul class="prefs">
+<li>Drew's Campfire, "Pushing Simulations to the LIMIT to Turn Chaos into Order" (row 10): <a href="https://www.youtube.com/watch?v=8jVogdTJESw">https://www.youtube.com/watch?v=8jVogdTJESw</a>.</li>
+<li>K. J. Åström and K. Furuta, "Swinging up a pendulum by energy control", <i>Automatica</i> 36 (2000) 287–295: <a href="https://doi.org/10.1016/S0005-1098(99)00140-5">doi:10.1016/S0005-1098(99)00140-5</a>.</li>
+<li>E. Ott, C. Grebogi and J. A. Yorke, "Controlling chaos" (row 18): <a href="https://doi.org/10.1103/PhysRevLett.64.1196">doi:10.1103/PhysRevLett.64.1196</a>.</li>
+<li>On this site: <a href="Double%20Pendulum.html">Fig. 2, the point-mass double pendulum</a>; <a href="driven-oscillator.html">Fig. 9, the driven oscillator</a> (proportional, integral and derivative control as physical parts). The butterfly dashboard, the hunt for periodic orbits and catching the butterfly were once pages of their own; they are now the stations <a href="#butterfly">of chapter 11</a>, <a href="#hunt">of chapter 12</a> and <a href="#catch">of chapter 14</a>, and their old addresses lead there. Their notes became chapters 11 to 14.</li>
+</ul>
+</section>
+</div>
+</div>
+</article>
+    </main>
+
+    <script src="../../scripts/fold.js"></script>
+    <script src="../../scripts/sim.js"></script>
+    <script src="../../scripts/fig13-where.js"></script>
+</body>
+</html>

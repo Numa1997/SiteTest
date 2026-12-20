@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+    <!-- written by tools/fig13/story_build.py from notes/fig13/readability/chapters/: do not edit by hand -->
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Die Rechnung zu Teil I, Grundlagen · Spirographen im Impulsraum</title>
+    <meta name="description" content="Die Herleitungen, Anhänge und Daten hinter Abb. 13, Spirographen im Impulsraum: jede Gleichung ausgeschrieben, wie jede Zahl entstand, jeder Datensatz.">
+    <meta name="theme-color" content="#f5f1ea">
+    <link rel="stylesheet" href="../../../styles/motion.css">
+    <link rel="stylesheet" href="../../../styles/sim.css">
+    <link rel="stylesheet" href="../../../styles/fold.css"><link rel="stylesheet" href="../../../styles/i18n.css"><link rel="alternate" hreflang="en" href="https://phyeinusul.com/simulations/fig13/working-i.html" /><link rel="alternate" hreflang="de" href="https://phyeinusul.com/de/simulations/fig13/working-i.html" /><link rel="alternate" hreflang="ar" href="https://phyeinusul.com/ar/simulations/fig13/working-i.html" /><link rel="alternate" hreflang="x-default" href="https://phyeinusul.com/simulations/fig13/working-i.html" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../../styles/fig13-story.css">
+
+    <script src="../../../scripts/i18n/strings-de.js"></script>
+    <meta name="translated-from" content="English public/simulations/fig13/working-i.html, commit unknown" />
+  </head>
+<body data-tex="near" data-bracket-fit data-f13-sub data-f13page="working-i">
+    <header class="sim-top">
+            <span style="display:inline-flex;align-items:center;gap:14px"><a href="../../index.html" aria-label="Phyein Usul, Startseite" style="display:inline-block;line-height:0"><img src="../../../images/phyein-usul-mark.svg" alt="Phyein Usul" width="87" height="48"></a><a href="../../simulations.html">← Alle Simulationen</a></span>
+            <nav class="sim-nav" aria-label="Simulationen">
+                <span>Abb.</span>
+                <a href="../Circular Wave Interference Visualization.html">1</a>
+                <a href="../Double Pendulum.html">2</a>
+                <a href="../Interactive Double-Slit Experiment Visualization.html">3</a>
+                <a href="../Transverse and longitudinal waves.html">4</a>
+                <a href="../water-wave.html">5</a>
+                <a href="../wave-interference.html">6</a>
+                <a href="../phasor-sums.html">7</a>
+                <a href="../draw-decompose.html">8</a>
+                <a href="../driven-oscillator.html">9</a>
+                <a href="../wind-turbine.html">10</a>
+                <a href="../pendulum-control.html">11</a> <a href="../../../simulations/guinness-kaggle.html">12</a> <a href="../momentum-spirographs.html" aria-current="page">13</a> <a href="../../../simulations/schrodinger-sphere.html">14</a> <a href="../../../simulations/resonant-tunnelling.html">15</a> <a href="../../../simulations/guinness-cart-control.html">16</a> <a href="../../../simulations/living-scenes.html">17</a>
+            </nav><span class="lang-switch" role="group" aria-label="Sprache" translate="no"><a href="../../../simulations/fig13/working-i.html" hreflang="en" lang="en">English</a> · <a href="../../../de/simulations/fig13/working-i.html" hreflang="de" lang="de" aria-current="page">Deutsch</a> · <a href="../../../ar/simulations/fig13/working-i.html" hreflang="ar" lang="ar" dir="rtl">العربية</a></span>
+        </header>
+    <noscript><p style="padding:16px">Diese Abbildung braucht JavaScript.</p></noscript>
+
+    <main class="sim f13page">
+        <div class="sim__head">
+            <p class="sim__num">Abb. 13 · klassische Mechanik · Chaos</p>
+            <h1>Die Rechnung<span class="dot">.</span></h1>
+        </div>
+
+        <nav class="f13menu f13menu--sub" data-fold-bar aria-label="Diese Seite">
+            <div class="f13menu__cats"><a href="../momentum-spirographs.html"><i>←</i>Die Geschichte</a><a href="working-i.html" aria-current="true"><i>I</i>Grundlagen</a><a href="working-ii.html"><i>II</i>Zwillinge und das Auge</a><a href="working-iii.html"><i>III</i>Harte Stöße, andere Stäbe, die Spitze</a><a href="working-iv.html"><i>IV</i>Geschlossene Bahnen, der Schmetterling, das Einfangen</a><a href="working-v.html"><i>V</i>Die Trennzeit</a><a href="working-vi.html"><i>VI</i>Hohe Energie, die Grenze, die lange Beobachtung</a><a href="computing.html"><i>5</i>Rechnen</a><a href="data-log.html"><i>6</i>Datenprotokoll</a></div>
+        </nav>
+
+        <p class="f13sub__lede">Die Algebra hinter den Kapiteln dieses Teils der Geschichte, ausgeschrieben. Jeder Teil unten ist geschlossen: Tippen Sie einen an, um ihn zu öffnen; jedes Kapitel verweist zurück auf seinen Platz in der Geschichte.</p>
+
+        <article class="paper" id="paper">
+<div class="paper__grid">
+<nav class="paper__toc" aria-label="Inhalt">
+<p>Inhalt</p>
+<ol>
+<li><a href="#wk-0"><span>0</span>Was Sie sehen</a></li>
+<li><a href="#wk-1"><span>1</span>Die Maschine</a></li>
+<li><a href="#wk-2"><span>2</span>Der Stoß und das Blatt der Stöße</a></li>
+<li><a href="#wk-3"><span>3</span>Kleine Schwingungen</a></li>
+<li><a href="#wk-4"><span>4</span>Der Phasenraum in einem Kapitel</a></li>
+</ol>
+</nav>
+<div class="paper__body">
+
+<div class="story-part" id="wkpart-i">
+<p class="story-part__k">Teil I</p>
+<h2 class="story-part__t">Grundlagen</h2>
+</div>
+
+<section class="psec is-story" id="wk-0">
+<h3><span class="psec__n">00</span>Was Sie sehen</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-0">Zurück zur Geschichte</a></p>
+<h4 id="s-0-4" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">0.4</span>Wörter, die nur in einem Sinn gebraucht werden</h4>
+<table class="ptab">
+<thead><tr><th>Wort</th><th>Bedeutung</th></tr></thead>
+<tbody>
+<tr><td>Stoß</td><td>ein hängendes Pendel erhält die Impulse \((p_1, p_2)\); auch der Punkt \((p_1, p_2)\) selbst</td></tr>
+<tr><td>Schlag</td><td>ein Aufprall an einem Punkt; ein Stoß kann aus zwei Schlägen bestehen</td></tr>
+<tr><td>die Kopplung</td><td>\(C\), die Trägheit, die die beiden Stäbe koppelt</td></tr>
+<tr><td>Blatt, Fenster, Zelle</td><td>die Ebene aller Stöße; der gezeichnete Teil davon, \(|p_1| \le 35.56\ \mathrm{kg\,m^2/s}\) (\(\tfrac{16}{9}\) von 20, die Form des Bildschirms) und \(|p_2| \le 20\ \mathrm{kg\,m^2/s}\); eine seiner \(10 \times 10\) Zeichnungen</td></tr>
+<tr><td>Zwillinge</td><td>ein Pendel und seine Kopie, gestartet mit dem oberen Stab um \(10^{-4}\) rad weiter gedreht (\(\theta_1\) größer um \(10^{-4}\))</td></tr>
+<tr><td>getrennt</td><td>der Abstand der Zwillinge erreichte innerhalb der Beobachtung 0.1; immer zusammen mit der Beobachtung genannt</td></tr>
+<tr><td>chaotisch (nach dem Leuchten)</td><td>Leuchtwert \(v &gt; 0.5\) auf der 6.67-s-Leuchtkarte (\(v\) in <a href="#s-0-5">§0.5</a>), das heißt, der mittlere Abstand der Zwillinge \(\bar d\) über 0.032 (<a href="#ch-5">Kapitel 5</a>); eine Aussage über die Karte, nicht über das Pendel. Nicht derselbe Test wie „getrennt“</td></tr>
+<tr><td>Leuchtkarte, Fensterkarte, Scheibenkarte</td><td>921 600 Stöße, 6.67 s lang beobachtet; 8 294 400 Stöße, 958 s lang beobachtet (42.13 % getrennt); 823 471 Stöße bis 600 J, 3900 s lang beobachtet (16.93 % getrennt)</td></tr>
+<tr><td>das Auge; Pupille, Iris; Streifen</td><td>die Form, die auf jeder Karte zu sehen ist; Stöße unter 9.8 J und von 9.8 bis 39.2 J; die zwei Linien der Stöße nahe der Grenze</td></tr>
+<tr><td>Drehen, Falten; Knick; gefaltet, durchfalten</td><td>Drehung des ganzen Pendels; eine Bewegung, die den Knick ändert (<a href="#ch-8">Kapitel 8</a>); der Winkel \(\Delta = \theta_2 - \theta_1\) am Ellbogen; die Stellung \(\Delta = \pi\), der untere Stab zurück entlang des oberen gelegt; der Knick geht durch \(\pi\) (<a href="#ch-9">Kapitel 9</a>)</td></tr>
+<tr><td>Boden, Stroboskop, Buchblatt, Buch, Wand</td><td>eine Energiefläche; der Blitz \(\theta_1 = 0\), \(\dot\theta_1 &gt; 0\); das Bild einer Energie darauf; die gestapelten Buchblätter; die Stöße im Buch</td></tr>
+<tr><td>Ausrichtungs-Stroboskop</td><td>ein zweiter Blitz, in den Augenblicken, in denen die beiden Stäbe in einer Linie liegen: der Knick \(\Delta\) durchläuft ein Vielfaches von \(2\pi\), während er wächst (\(\dot\Delta &gt; 0\)) (<a href="#ch-12">Kapitel 12</a>)</td></tr>
+<tr><td>Inseln, Meer</td><td>geschlossene Schleifen aus Stroboskoppunkten; verstreute Punkte</td></tr>
+</tbody>
+</table>
+<p>Jedes spätere Wort wird dort definiert, wo es zuerst vorkommt (die vollständige Wortliste: Datennotiz 2).</p>
+<h4 id="s-0-5" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">0.5</span>Symbole</h4>
+<p>Ein Symbol hat in der ganzen Geschichte eine Bedeutung. Jedes wird dort, wo es zuerst vorkommt, erneut definiert; diese Tabelle dient zum Nachschlagen. Fette Buchstaben sind Vektoren (\(\boldsymbol\theta = (\theta_1, \theta_2)\), \(\mathbf p = (p_1, p_2)\)), und ein Punkt ist eine zeitliche Änderungsrate.</p>
+<p><b>Maschine, Stoß, Energien (Kapitel 1 bis 3)</b></p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Bedeutung</th><th>Einheit</th><th>Kap.</th></tr></thead>
+<tbody>
+<tr><td>θ₁, θ₂</td><td>Winkel des oberen, unteren Stabs gegen die Senkrechte nach unten</td><td>rad</td><td>1</td></tr>
+<tr><td><b>θ</b></td><td>(θ₁, θ₂)</td><td>rad</td><td>1</td></tr>
+<tr><td>Δ</td><td>Knick des Ellbogens, Δ = θ₂ − θ₁</td><td>rad</td><td>1</td></tr>
+<tr><td>θ̄</td><td>mittlerer Winkel, (θ₁ + θ₂)/2</td><td>rad</td><td>11</td></tr>
+<tr><td>m₁, m₂; l₁, l₂</td><td>Massen; Längen der Stäbe</td><td>kg; m</td><td>1</td></tr>
+<tr><td>a₁, a₂</td><td>Abstand des Schwerpunkts eines Stabs unterhalb seines oberen Gelenks</td><td>m</td><td>1</td></tr>
+<tr><td>I₁, I₂</td><td>Trägheitsmoment eines Stabs um seinen Schwerpunkt</td><td>kg·m²</td><td>1</td></tr>
+<tr><td>g</td><td>Fallbeschleunigung, 9.8 m/s²</td><td>m/s²</td><td>1</td></tr>
+<tr><td>x, y, h</td><td>waagerechte (nach rechts), senkrechte (nach unten) Koordinate; Höhe h = −y</td><td>m</td><td>1</td></tr>
+<tr><td>ζ</td><td>komplexe Lage eines Punktes, ζ = y + i x; Spitze ζ = l₁e^{iθ₁} + l₂e^{iθ₂}</td><td>m</td><td>2</td></tr>
+<tr><td><b>r</b>_c1, <b>r</b>_c2, <b>r</b>_e, <b>r</b>_P</td><td>Lage der Schwerpunkte, des Ellbogens, eines gestoßenen Punktes</td><td>m</td><td>1</td></tr>
+<tr><td><b>e</b>_i, <b>e</b>′_i</td><td>(sin θ_i, cos θ_i), (cos θ_i, −sin θ_i)</td><td>1</td><td>1</td></tr>
+<tr><td>O</td><td>der Punkt, auf den ein Drehimpuls bezogen wird</td><td></td><td>1</td></tr>
+<tr><td>A, B, C</td><td>Trägheiten von T; C ist <b>die Kopplung</b></td><td>kg·m²</td><td>1</td></tr>
+<tr><td>M(Δ), M₀</td><td>Massenmatrix; M₀ = M(0), die hängende Stellung</td><td>kg·m²</td><td>1</td></tr>
+<tr><td>det M(Δ)</td><td>AB − C²cos²Δ</td><td>kg²·m⁴</td><td>1</td></tr>
+<tr><td>U₁, U₂</td><td>Lageenergien, U₁ = g(m₁a₁ + m₂l₁), U₂ = g m₂a₂</td><td>J</td><td>1</td></tr>
+<tr><td>U</td><td>diag(U₁, U₂), die Steifigkeitsmatrix kleiner Schwingungen</td><td>J</td><td>3</td></tr>
+<tr><td>T</td><td>kinetische Energie (T₁, T₂ jedes Stabs)</td><td>J</td><td>1</td></tr>
+<tr><td>V</td><td>Lageenergie, <b>V = U₁(1 − cos θ₁) + U₂(1 − cos θ₂)</b>, null im Hängen</td><td>J</td><td>1</td></tr>
+<tr><td>𝓛</td><td>Lagrange-Funktion, T − V</td><td>J</td><td>1</td></tr>
+<tr><td>p₁, p₂; <b>p</b></td><td>zu θ₁, θ₂ konjugierte Impulse</td><td>kg·m²/s</td><td>1</td></tr>
+<tr><td>P</td><td>Matrix (<b>n</b>_s <b>n</b>_b) des Übergangs von (θ₁, θ₂) zu Dreh- und Knickwinkel, det P = 1</td><td>1</td><td>8</td></tr>
+<tr><td>L</td><td>p₁ + p₂, Drehimpuls des ganzen Pendels um das Gelenk</td><td>kg·m²/s</td><td>1</td></tr>
+<tr><td>ℓ</td><td>Drehimpuls eines Stabs um einen Punkt (nur ★ Beweis)</td><td>kg·m²/s</td><td>1</td></tr>
+<tr><td>H</td><td>Hamilton-Funktion, T + V in (θ, p)</td><td>J</td><td>1</td></tr>
+<tr><td>E</td><td>Energie der Bewegung, E = T + V (also mit V = 0 im Hängen <b>E = K für jeden Stoß</b>)</td><td>J</td><td>1</td></tr>
+<tr><td><b>z</b></td><td>Zustand, (θ₁, θ₂, p₁, p₂)</td><td>rad, kg·m²/s</td><td>1</td></tr>
+<tr><td>R</td><td>die Umkehrung: die übliche Zeitumkehr (θ, p, t) → (θ, −p, −t), gefolgt von der Spiegelung (θ, p) → (−θ, −p) (die beiden vertauschen), also (θ, p, t) → (−θ, p, −t); Fixmenge: die vier Ebenen (θ₁, θ₂) ∈ {0, π}²</td><td></td><td>1</td></tr>
+<tr><td><b>F</b>(t)</td><td>Kraft eines Schlags</td><td>N</td><td>1</td></tr>
+<tr><td>Q_i</td><td>verallgemeinerte Kraft, <b>F</b>·∂<b>r</b>_P/∂θ_i</td><td>N·m</td><td>1</td></tr>
+<tr><td>Ĵ</td><td>Kraftstoß eines Schlags, ∫<b>F</b> dt (immer mit Dach)</td><td>N·s</td><td>1</td></tr>
+<tr><td>t_b</td><td>Dauer eines Schlags (t_b → 0)</td><td>s</td><td>1</td></tr>
+<tr><td>r</td><td>Abstand eines gestoßenen Punktes unterhalb des Gelenks oder unterhalb des Ellbogens</td><td>m</td><td>1</td></tr>
+<tr><td>K(p₁, p₂)</td><td>Energie, die ein Stoß dem hängenden Pendel gibt, ½ <b>p</b>ᵀM₀⁻¹<b>p</b></td><td>J</td><td>1</td></tr>
+<tr><td>K_min(p₂)</td><td>billigster Stoß mit gegebenem p₂, (3/2)p₂² für gleiche Stäbe</td><td>J</td><td>2</td></tr>
+<tr><td>N_c</td><td>Zellen pro Seite des Blatts (standardmäßig 10)</td><td>1</td><td>2</td></tr>
+<tr><td>ω₁, ω₂</td><td>Kreisfrequenzen der Eigenschwingungen kleiner Schwingungen, ω₁ &lt; ω₂</td><td>rad/s</td><td>3</td></tr>
+<tr><td>t₀</td><td>natürliche Zeiteinheit √(l₁/g), 0.31944 s für l₁ = 1 m</td><td>s</td><td>3</td></tr>
+</tbody>
+</table>
+<p><b>Phasenraum und Zwillinge (Kapitel 4 und 5)</b></p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Bedeutung</th><th>Einheit</th><th>Kap.</th></tr></thead>
+<tbody>
+<tr><td>Φ(t)</td><td>Jacobi-Matrix des Flusses, ∂<b>z</b>(t)/∂<b>z</b>(0)</td><td>gemischt</td><td>4</td></tr>
+<tr><td>𝒫</td><td>Poincaré-Abbildung (Rückkehrabbildung) eines Stroboskops</td><td></td><td>4</td></tr>
+<tr><td>D𝒫</td><td>Jacobi-Matrix von 𝒫</td><td></td><td>4</td></tr>
+<tr><td>ψ₁, ψ₂</td><td>Winkel auf einem Torus (die zwei Rhythmen)</td><td>rad</td><td>4</td></tr>
+<tr><td>Ω₁, Ω₂</td><td>ihre Raten</td><td>rad/s</td><td>4</td></tr>
+<tr><td>J₁, J₂</td><td>Wirkungen (die erhaltenen Größen, die einen Torus kennzeichnen)</td><td>J·s</td><td>4</td></tr>
+<tr><td>d(t)</td><td>Abstand der Zwillinge, √(δθ₁² + δθ₂² + δp₁² + δp₂²), Winkel in rad und Impulse in kg·m²/s als reine Zahlen addiert</td><td>gemischt (siehe <a href="#s-5-2">§5.2</a>)</td><td>5</td></tr>
+<tr><td>d(0) = d₀</td><td>Anfangsabstand der Zwillinge, 10⁻⁴ (eine Verschiebung von θ₁ um 10⁻⁴ rad) auf jeder Karte</td><td>Einheiten von d (hier eine reine Winkelverschiebung)</td><td>5</td></tr>
+<tr><td>d̄</td><td>zeitliches Mittel von min(1, d(t)) über die Beobachtung</td><td>gemischt</td><td>5</td></tr>
+<tr><td>v</td><td>Leuchtwert, clip(ln(1000 d̄)/ln 1000, 0, 1)</td><td>1</td><td>5</td></tr>
+<tr><td>σ</td><td>größter Ljapunow-Exponent (Grenzwertdefinition in Kap. 5)</td><td>1/s</td><td>5</td></tr>
+<tr><td>t*</td><td>Trennzeit, erstes t mit d(t) ≥ 0.1</td><td>s</td><td>5</td></tr>
+<tr><td>t_w</td><td>Länge einer Beobachtung: 6.67 s (Leuchtkarte); 31.9, 95.8, 319, 958 s (100, 300, 1000, 3000 t₀); 3900 s (Scheibenkarte); andere dort genannt, wo sie verwendet werden</td><td>s</td><td>5</td></tr>
+<tr><td>Δt</td><td>Zeitschritt: der Integration (<a href="#ch-5">Kapitel 5</a>); in <a href="#ch-14">Kapitel 14</a> der Schritt des Reglers, 1.108 ms</td><td>s</td><td>5, 14</td></tr>
+<tr><td>n*</td><td>Schrittzahl bei der Trennung, t* = n* Δt</td><td>1</td><td>20</td></tr>
+</tbody>
+</table>
+<p><b>Das Auge, seine Neigung, Drehen und Falten (Kapitel 6 bis 10)</b></p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Bedeutung</th><th>Einheit</th><th>Kap.</th></tr></thead>
+<tbody>
+<tr><td>G</td><td>½M₀⁻¹, also K = <b>p</b>ᵀG<b>p</b></td><td>1/(kg·m²)</td><td>2</td></tr>
+<tr><td>G₊, G₋</td><td>Hauptwerte von G (3.961, 0.3246 für gleiche Stäbe)</td><td>1/(kg·m²)</td><td>2</td></tr>
+<tr><td>β</td><td>Neigung der langen Achse einer Ellipse gleicher Energie über der p₁-Achse (22.5° bei gleichen Stäben)</td><td>rad (° im Text)</td><td>2</td></tr>
+<tr><td>η</td><td>Winkel zwischen der p₁- und der p₂-Achse, wenn das Blatt auf den Dreh- und Faltachsen gezeichnet wird, cos η = −C/√(AB) (138.6°)</td><td>rad</td><td>7</td></tr>
+<tr><td>S</td><td>die Scherung [[1, −C/B], [0, 1]]</td><td>1</td><td>7</td></tr>
+<tr><td>Rot(·)</td><td>Drehmatrix um den Winkel in Klammern</td><td>1</td><td>7</td></tr>
+<tr><td>φ</td><td>Drehwinkel, der Winkel des Pendels als Ganzes, φ = [(A+C)θ₁ + (B+C)θ₂]/I_s</td><td>rad</td><td>8</td></tr>
+<tr><td>u</td><td>freies Gewicht in der Herleitung von φ, θ₁ = φ + uΔ; die Wahl ist u = −(B+C)/I_s</td><td>1</td><td>8</td></tr>
+<tr><td><b>n</b>_s, <b>n</b>_b</td><td>Drehrichtung (1, 1) und Knickrichtung (u, 1 + u) in der θ-Ebene</td><td>1</td><td>8</td></tr>
+<tr><td>I_s</td><td>A + B + 2C, Trägheit des gestreckt gehaltenen Pendels (8/3 kg·m²)</td><td>kg·m²</td><td>8</td></tr>
+<tr><td>I_f</td><td>A + B − 2C, Trägheit des auf sich selbst zurückgefalteten Pendels (2/3 kg·m²)</td><td>kg·m²</td><td>8</td></tr>
+<tr><td>I(Δ)</td><td>A + B + 2C cos Δ, Trägheit um das Gelenk beim Knick Δ</td><td>kg·m²</td><td>9</td></tr>
+<tr><td>I_b, I_b(Δ)</td><td>Trägheit des Knicks: (AB − C²)/I_s = 7/96 kg·m²; bei beliebigem Knick det M(Δ)/I(Δ)</td><td>kg·m²</td><td>8</td></tr>
+<tr><td>p_φ, p_Δ</td><td>Dreh- und Knickimpuls; p_φ = L</td><td>kg·m²/s</td><td>8</td></tr>
+<tr><td>X, Y</td><td>Dreh- und Faltkoordinaten eines Stoßes, X = L/√(2I_s), Y = p_Δ/√(2I_b); K = X² + Y²</td><td>√J</td><td>8</td></tr>
+<tr><td>𝒯</td><td>Geraderichtungsabbildung, (X, Y) = 𝒯<b>p</b></td><td>√J/(kg·m²/s)</td><td>8</td></tr>
+<tr><td>ℓ̂</td><td>Drehimpulsstoß des Ellbogenmotors</td><td>N·m·s</td><td>8</td></tr>
+<tr><td>χ</td><td>Winkel eines Stoßes gegen reine Drehung auf den (X, Y)-Achsen: X = √E cos χ, Y = √E sin χ</td><td>rad (° im Text)</td><td>9</td></tr>
+<tr><td>χ_s</td><td>Streifenwinkel, cos²χ_s = I_f/I_s (60° für gleiche Stäbe); Streifen bei ±χ_s, π ± χ_s</td><td>rad</td><td>9</td></tr>
+<tr><td>ε</td><td>Stärke des Rüttelns der Schwerkraft bei hoher Energie, ε = 2(U₁ + U₂)/E</td><td>1</td><td>9</td></tr>
+<tr><td>μ</td><td>Massenverhältnis m₂/m₁</td><td>1</td><td>10</td></tr>
+<tr><td>λ</td><td>Längenverhältnis l₂/l₁</td><td>1</td><td>10</td></tr>
+<tr><td>λ_max</td><td>Längenverhältnis, bei dem sich die Streifen am weitesten öffnen, √(3 + 1/μ)</td><td>1</td><td>10</td></tr>
+</tbody>
+</table>
+<p><b>Zeichnungen, geschlossene Bahnen, Schmetterling, Einfangen (Kapitel 11 bis 14)</b></p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Bedeutung</th><th>Einheit</th><th>Kap.</th></tr></thead>
+<tbody>
+<tr><td>δ</td><td>Schleifendrehung, der Winkel zwischen aufeinanderfolgenden Schleifen</td><td>rad</td><td>11</td></tr>
+<tr><td>q, k</td><td>Schließung δ/2π = q/k (teilerfremd); k = Zahl der Schleifen einer geschlossenen Rosette</td><td>1</td><td>11</td></tr>
+<tr><td>c</td><td>Zeitskalenfaktor: θ(ct) ist eine Bewegung für den Stoß c<b>p</b>, wenn g = 0</td><td>1</td><td>11</td></tr>
+<tr><td>N₂</td><td>ganze Umdrehungen des unteren Stabs nach k Schleifen, θ₂(t_k) = 2πN₂</td><td>1</td><td>12</td></tr>
+<tr><td>t_k</td><td>Zeitpunkt der k-ten Ausrichtung der Arme</td><td>s</td><td>12</td></tr>
+<tr><td>Θ</td><td>Schließungslücke einer fast geschlossenen Bahn nach k Schleifen, (θ₂ − 2πN₂, Änderung von p₁)</td><td>rad; kg·m²/s</td><td>12</td></tr>
+<tr><td><b>F</b>_pin</td><td>Kraft des festen Gelenks auf das Pendel</td><td>N</td><td>13</td></tr>
+<tr><td>ρ</td><td>Flächengewicht in (θ₂, p₁) auf dem Ausrichtungs-Stroboskop, ρ = Δ̇/θ̇₂</td><td>1</td><td>12</td></tr>
+<tr><td>Λ₊, Λ₋</td><td>Multiplikatoren eines Fixpunkts <a href="#eq-4-9">(4.9)</a>; Floquet-Multiplikatoren einer geschlossenen Bahn (1.01977 und 0.98062 für den Schmetterling)</td><td>1</td><td>4, 12</td></tr>
+<tr><td>t_lap</td><td>Periode einer geschlossenen Bahn (Schmetterling: 2.659405 s)</td><td>s</td><td>12</td></tr>
+<tr><td>τ</td><td>Motormoment am oberen Gelenk</td><td>N·m</td><td>14</td></tr>
+<tr><td>E_B, <b>z</b>_B(t)</td><td>Energie und Zustand des Ziel-Schmetterlings (410.38 J)</td><td>J; gemischt</td><td>14</td></tr>
+<tr><td>L_reach, L_reach,B</td><td>der Drehimpuls-Hebel von <a href="#eq-14-3">(14.3)</a> und sein Wert für den Schmetterling</td><td>kg·m²/s</td><td>14</td></tr>
+<tr><td>Γ_E, Γ_A, Γ_{I,E}, Γ_{I,A}</td><td>Verstärkungen des Pump-und-Lenk-Gesetzes <a href="#eq-14-3">(14.3)</a></td><td>siehe Kap. 14</td><td>14</td></tr>
+<tr><td><b>w</b></td><td>Zustandsgewichte (1, 1, 0.05, 0.05) im Abstand zum Schmetterling</td><td>gemischt</td><td>14</td></tr>
+<tr><td>d_B(<b>z</b>)</td><td>gewichteter Abstand eines Zustands zum Schmetterling oder zu seinem Spiegelbild</td><td>gemischt</td><td>14</td></tr>
+<tr><td>Φ_n, <b>b</b>_n</td><td>Ein-Schritt-Zustandsabbildung und Momentenspalte entlang der Bahn</td><td>gemischt</td><td>14</td></tr>
+<tr><td><b>g</b>_n</td><td>was ein Einheitsmoment im Schritt n am Zustand am Ende der Runde bewirkt, Φ_{N_lap−1}⋯Φ_{n+1}<b>b</b>_n</td><td>gemischt</td><td>14</td></tr>
+<tr><td>c_n</td><td>Krümmung der Kosten von Schritt n in τ_n, w_τ + <b>b</b>_nᵀΠ_{n+1}<b>b</b>_n</td><td>s·(N·m)⁻²</td><td>14</td></tr>
+<tr><td>N_lap</td><td>Schritte des Reglers pro Runde (2400)</td><td>1</td><td>14</td></tr>
+<tr><td>W</td><td>Steuerbarkeits-Gramsche</td><td>gemischt</td><td>14</td></tr>
+<tr><td>𝒥</td><td>Kosten des Einfangens</td><td>gemischt</td><td>14</td></tr>
+<tr><td>w_τ</td><td>Gewicht des Moments in 𝒥, 10⁻³ s·(N·m)⁻²</td><td>s·(N·m)⁻²</td><td>14</td></tr>
+<tr><td>Π_n</td><td>Riccati-Matrix</td><td>gemischt</td><td>14</td></tr>
+<tr><td>Γ_n</td><td>LQR-Verstärkungszeile, τ_n = −Γ_n δ<b>z</b>_n</td><td>N·m pro Zustandseinheit</td><td>14</td></tr>
+<tr><td>α₀, α₁, α_Ψ</td><td>Koeffizienten der Verriegelung: α₀, α₁ des Momentengesetzes (in jedem Schritt berechnet), α_Ψ der Schleifendrift (angepasst)</td><td>siehe Kap. 14</td><td>14</td></tr>
+<tr><td>Ψ</td><td>Richtung der Schleifen einer sich drehenden Rosette (der Winkel, um den sie sich gedreht hat)</td><td>rad</td><td>14</td></tr>
+<tr><td>Γ_Ψ</td><td>Verstärkung der Richtungsverriegelung, 0.8 s⁻¹</td><td>1/s</td><td>14</td></tr>
+<tr><td>Γ_Ė, Γ_L̇</td><td>Schließraten der Verriegelung für E und L (2 und 1.5 s⁻¹)</td><td>1/s</td><td>14</td></tr>
+<tr><td>E_R</td><td>Energie der sich drehenden Ziel-Rosette</td><td>J</td><td>14</td></tr>
+<tr><td>L̄, L_ref</td><td>Rundenmittel von L; sein Bezugswert in der Verriegelung</td><td>kg·m²/s</td><td>14</td></tr>
+</tbody>
+</table>
+<p><b>Lange Beobachtungen und Geometrie (Kapitel 15 bis 20)</b></p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Bedeutung</th><th>Einheit</th><th>Kap.</th></tr></thead>
+<tbody>
+<tr><td>X̃, Ỹ, Z</td><td>Kuppelkoordinaten in jeder Stellung: (X̃, Ỹ) = Rot₀ M^{−½}<b>p</b>/√2, Z = √V; X̃² + Ỹ² + Z² = E</td><td>√J</td><td>17</td></tr>
+<tr><td>Rot₀</td><td>die feste Drehung, die die Achsen der Kuppel festlegt</td><td>1</td><td>17</td></tr>
+<tr><td>s</td><td>Bogenlänge des Jacobi-Lineals, ds² = 2(E − V) d<b>θ</b>ᵀM d<b>θ</b></td><td>J·s</td><td>17</td></tr>
+<tr><td>κ</td><td>Gaußsche Krümmung des Jacobi-Lineals</td><td>1/(J·s)²</td><td>17</td></tr>
+<tr><td>ξ</td><td>Abstand zwischen benachbarten Geodäten des Lineals</td><td>J·s</td><td>17</td></tr>
+<tr><td>Φ_ξ</td><td>Monodromie der Jacobi-Gleichung entlang einer ruhigen Bahn</td><td>1</td><td>17</td></tr>
+<tr><td>ϑ</td><td>Drehung pro Takt, cos ϑ = ½ tr Φ_ξ (78.4°)</td><td>rad (° im Text)</td><td>17</td></tr>
+<tr><td>D</td><td>Dimension einer Punktmenge (Box-Counting oder 1/Steigung des Nächster-Nachbar-Tests)</td><td>1</td><td>17</td></tr>
+<tr><td>χ_w(E)</td><td>volle Breite in χ der chaotischen Schicht bei der Energie E (60°- und 120°-Schichten zusammengezählt)</td><td>rad (° im Text)</td><td>18</td></tr>
+<tr><td>υ</td><td>Zielfehler (griechisches Ypsilon, nicht der Leuchtwert v): Verschiebung eines Stoßes auf dem Kartengitter (nicht der Zwillingsabstand d₀)</td><td>Gitterschritte</td><td>19</td></tr>
+<tr><td>f(υ)</td><td>Anteil der Stöße, deren Urteil sich unter einer Verschiebung υ ändert</td><td>1</td><td>19</td></tr>
+<tr><td>γ</td><td>Unsicherheitsexponent, f ∝ υ^γ, D = 2 − γ</td><td>1</td><td>19</td></tr>
+<tr><td>E_max</td><td>600 J, Energieschranke der Scheibenkarte, X² + Y² ≤ E_max</td><td>J</td><td>20</td></tr>
+</tbody>
+</table>
+<p><b>Apparat (nur der Kasten von <a href="#ch-13">Kapitel 13</a> und <a href="#ch-b">Anhang B</a>)</b></p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Bedeutung</th><th>Einheit</th><th>Kap.</th></tr></thead>
+<tbody>
+<tr><td>ν</td><td>Drehwinkel der Ansicht</td><td>rad</td><td>13, B</td></tr>
+<tr><td>t_c</td><td>Mitte der Zeitachse</td><td>s</td><td>13, B</td></tr>
+<tr><td>r_w, ω_w</td><td>Radius und Rate des Zeichenrads</td><td>m; rad/s</td><td>13, B</td></tr>
+</tbody>
+</table>
+<h4 id="ch-0-data-and-checks" class="pwork"><span class="pwork__k">Die Rechnung</span>Daten und Proben</h4>
+<ol>
+<li>Die Zahlen der Zusammenfassung (Fakt): 921 600 Stöße, 6.67 s, \(10^{-4}\) rad, 9.8, 29.4, 39.2 J, 64 % (die Anteilstabelle der Seite gibt 63.8 %), 22.5°: Zusammenfassung der Seite und Abschn. 5; Fensterkarte und Scheibenkarte: notation.md §7 und Seite Abschn. 42, 54. „Auf dieser kurzen Karte ist keiner von ihnen chaotisch nach dem Leuchten“ ist die 0.0-%-Zeile der Seite unter 9.8 J (Abschn. 5; <a href="#tab-6-1">Tabelle 6.1</a>), keine Aussage über das Pendel (<a href="#ch-3">Kapitel 3</a>, <a href="#s-3-6">§3.6</a>). Die 64 % sind der Anteil, der chaotisch nach dem Leuchten ist (\(v &gt; 0.5\)), nicht der getrennte Anteil; <a href="#ch-5">Kapitel 5</a> vergleicht die beiden Tests.</li>
+<li>In diesem Kapitel wird nichts hergeleitet; die Symboltabelle ist aus <code>notes/fig13/readability/notation.md</code> §2 übernommen (mit den kapitelbezogenen Zeilen U, Θ, <b>F</b>_pin, Γ_Ė, Γ_L̇, E_R und den Apparat-Zeilen dieser Datei), die Worttabelle aus <code>notes/fig13/readability/notation.md</code> §7, die die vollständige Wortliste enthält. \(|p_1| \le 35.56 = 20 \times 16/9\): <a href="#ch-2">Kapitel 2</a>, Datennotiz 2.</li>
+</ol>
+<h4 id="ch-0-sources-used" class="pwork"><span class="pwork__k">Die Rechnung</span>Verwendete Quellen</h4>
+<ul class="prefs">
+<li>2swap, „Double Pendulums are Chaoticn't“ (2025), 7:08 bis 7:20; der Renderer swaptube. Zitiert nach der Seite, Abschn. 14 und 25. Unvoreingenommenes Lesen, 12. Dezember 2026: Das Video existiert wie genannt auf dem YouTube-Kanal von 2swap, <a href="https://www.youtube.com/watch?v=dtjb2OhEQcU">https://www.youtube.com/watch?v=dtjb2OhEQcU</a>, veröffentlicht am 11. Juli 2025, 8:58 lang (Suchliste des Kanals; der Titel der YouTube-Seite stimmt überein). Es ließ sich kein Transkript lesen, daher stützt sich die Szene bei 7:08 bis 7:20 auf die Seite; das Video wurde nicht angesehen.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-1">
+<h3><span class="psec__n">01</span>Die Maschine</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-1">Zurück zur Geschichte</a></p>
+<h4 id="s-1-3" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">1.3</span>Wo die Teile sind</h4>
+<p>Der Schwerpunkt des oberen Stabs liegt \(a_1\) weit entlang dieses Stabs; der Ellbogen liegt \(l_1\) weit entlang desselben Stabs; der Schwerpunkt des unteren Stabs liegt noch einmal \(a_2\) weiter, entlang des unteren Stabs:</p>
+<span class="peq" id="eq-1-1"></span>\[ \mathbf r_{c1} = a_1\begin{pmatrix}\sin\theta_1\\ \cos\theta_1\end{pmatrix},\qquad
+\mathbf r_{e} = l_1\begin{pmatrix}\sin\theta_1\\ \cos\theta_1\end{pmatrix},\qquad
+\mathbf r_{c2} = l_1\begin{pmatrix}\sin\theta_1\\ \cos\theta_1\end{pmatrix} + a_2\begin{pmatrix}\sin\theta_2\\ \cos\theta_2\end{pmatrix}. \tag{1.1} \]
+<h4 id="s-1-4" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">1.4</span>Die Bewegungsenergie</h4>
+<p>Die kinetische Energie eines starren Körpers ist die Energie der Bewegung seines Schwerpunkts plus die Energie seiner Drehung um den Schwerpunkt. Tong leitet diese Aufteilung her und folgert, dass „die Dynamik in die Bewegung des Schwerpunkts … zusammen mit der Drehung um den Schwerpunkt zerfällt“ (unsere Übersetzung) [Tong, <i>Classical Dynamics</i>, <a href="#s-3-3">§3.3</a>, Gl. (3.30)]; die Aufteilung heißt gewöhnlich Satz von König, ein Name, den Tong nicht verwendet. Für einen Stab, der sich in der Ebene mit der Winkelgeschwindigkeit \(\dot\theta_i\) dreht, gilt</p>
+<span class="peq" id="eq-1-2"></span>\[ T_i = \tfrac12 m_i\,|\dot{\mathbf r}_{ci}|^2 + \tfrac12 I_i\,\dot\theta_i^2 . \tag{1.2} \]
+<p><b>Oberer Stab.</b> Leiten Sie \(\mathbf r_{c1}\) nach der Zeit ab: \(\dot{\mathbf r}_{c1} = a_1\dot\theta_1(\cos\theta_1,\ -\sin\theta_1)\), also \(|\dot{\mathbf r}_{c1}|^2 = a_1^2\dot\theta_1^2(\cos^2\theta_1 + \sin^2\theta_1) = a_1^2\dot\theta_1^2\) und</p>
+<span class="peq" id="eq-1-3"></span>\[ T_1 = \tfrac12\,(m_1a_1^2 + I_1)\,\dot\theta_1^2 . \tag{1.3} \]
+<p>Für einen homogenen Stab ist \(m_1a_1^2 + I_1 = m_1l_1^2/4 + m_1l_1^2/12 = m_1l_1^2/3\), das Trägheitsmoment eines Stabs um sein Ende, wie es sein muss: Der obere Stab dreht sich einfach um das Gelenk.</p>
+<p><b>Unterer Stab.</b> Sein Schwerpunkt bewegt sich aus zwei Gründen, und hier entsteht der Zug nach hinten, den das Bein spürte. Der Ellbogen trägt ihn mit, und der untere Stab dreht sich um den Ellbogen:</p>
+\[ \dot{\mathbf r}_{c2} = l_1\dot\theta_1\begin{pmatrix}\cos\theta_1\\ -\sin\theta_1\end{pmatrix} + a_2\dot\theta_2\begin{pmatrix}\cos\theta_2\\ -\sin\theta_2\end{pmatrix}. \]
+<p>Quadrieren Sie. Die beiden Quadrate ergeben wie zuvor \(l_1^2\dot\theta_1^2\) und \(a_2^2\dot\theta_2^2\). Der gemischte Term ist das Doppelte des Skalarprodukts der beiden Pfeile:</p>
+\[ 2\,l_1a_2\,\dot\theta_1\dot\theta_2\,(\cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2) = 2\,l_1a_2\,\dot\theta_1\dot\theta_2\cos(\theta_1 - \theta_2), \]
+<p>nach dem Additionstheorem \(\cos(\theta_1 - \theta_2) = \cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2\). Also</p>
+<span class="peq" id="eq-1-4"></span>\[ T_2 = \tfrac12 m_2\big(l_1^2\dot\theta_1^2 + a_2^2\dot\theta_2^2 + 2l_1a_2\cos\Delta\,\dot\theta_1\dot\theta_2\big) + \tfrac12 I_2\dot\theta_2^2 , \tag{1.4} \]
+<p>wobei \(\cos(\theta_1 - \theta_2) = \cos\Delta\), weil der Kosinus eine gerade Funktion ist.</p>
+<p><b>Zusammen.</b> Addieren Sie <a href="#eq-1-3">(1.3)</a> und <a href="#eq-1-4">(1.4)</a> und ordnen Sie nach \(\dot\theta_1^2\), \(\dot\theta_2^2\) und \(\dot\theta_1\dot\theta_2\):</p>
+<span class="peq" id="eq-1-5"></span>\[ T = \tfrac12 A\,\dot\theta_1^2 + \tfrac12 B\,\dot\theta_2^2 + C\cos\Delta\;\dot\theta_1\dot\theta_2 ,\qquad
+A = m_1a_1^2 + I_1 + m_2l_1^2,\quad B = m_2a_2^2 + I_2,\quad C = m_2\,l_1a_2 . \tag{1.5} \]
+<p>Jede der drei Größen ist eine Trägheit, in \(\mathrm{kg\,m^2}\). \(A\) ist der obere Stab, der sich um das Gelenk dreht und an seinem Ende die ganze Masse des unteren Stabs trägt. \(B\) ist der untere Stab, der sich um den Ellbogen dreht. \(C\), <b>die Kopplung</b>, gibt es nur, weil der untere Stab an einem bewegten Punkt hängt; sie ist der einzige Term, der die beiden Stäbe mischt. Für die gleichen Stäbe</p>
+\[ A = \tfrac14 + \tfrac1{12} + 1 = \tfrac43,\qquad B = \tfrac14 + \tfrac1{12} = \tfrac13,\qquad C = 1\cdot1\cdot\tfrac12 = \tfrac12\ \ \mathrm{kg\,m^2}. \]
+<p>In Matrixform \(T = \tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M(\Delta)\,\dot{\boldsymbol\theta}\) mit der <b>Massenmatrix</b></p>
+<span class="peq" id="eq-1-6"></span>\[ M(\Delta) = \begin{pmatrix} A &amp; C\cos\Delta\\ C\cos\Delta &amp; B\end{pmatrix}. \tag{1.6} \]
+<p>Dieselbe Form, mit denselben drei Trägheiten unter anderen Namen, ist der Ausgangspunkt von Heyls Untersuchung dieses Pendels [Heyl, <i>The Double Pendulum Fractal</i>, 2008, Gl. 4] und der von Dullin [Dullin 1994, Gln. (1)–(2), wo \(M_1 = A\), \(M_2 = B\), und auch die Kopplung \(C\) heißt].</p>
+<h4 id="s-1-5" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">1.5</span>Die Lageenergie</h4>
+<p>Die potentielle Energie jedes Stabs ist sein Gewicht mal die Höhe seines Schwerpunkts über einem festen Niveau. Wir wählen das Niveau so, dass <b>die Lageenergie null ist, wenn beide Stäbe senkrecht nach unten hängen</b>. Der Schwerpunkt von Stab 1 liegt um \(a_1\cos\theta_1\) tiefer als das Gelenk und damit um \(a_1(1 - \cos\theta_1)\) höher als seine hängende Lage; der Schwerpunkt von Stab 2 liegt um \(l_1(1 - \cos\theta_1) + a_2(1 - \cos\theta_2)\) höher als seine hängende Lage. Mit den Gewichten \(m_ig\) multiplizieren und addieren:</p>
+<span class="peq" id="eq-1-7"></span>\[ V = m_1 g\,a_1(1 - \cos\theta_1) + m_2 g\,\big(l_1(1 - \cos\theta_1) + a_2(1 - \cos\theta_2)\big) = U_1(1 - \cos\theta_1) + U_2(1 - \cos\theta_2) ,\qquad
+U_1 = g\,(m_1a_1 + m_2l_1),\quad U_2 = g\,m_2a_2 . \tag{1.7} \]
+<p>Für die gleichen Stäbe \(U_1 = 9.8\times1.5 = 14.7\ \mathrm J\) und \(U_2 = 9.8\times0.5 = 4.9\ \mathrm J\). Der obere Winkel zählt dreimal so viel, weil das Drehen des oberen Stabs auch den unteren Stab anhebt. Still hängend ist \(V = 0\). Stab \(i\) von senkrecht unten nach senkrecht oben zu heben, ändert \(\cos\theta_i\) von \(+1\) auf \(-1\), also \(1 - \cos\theta_i\) von 0 auf 2, und kostet \(2U_i\): 9.8 J für den unteren Stab, 29.4 J für den oberen, 39.2 J für beide. Das sind die Schwellen des Auges aus Kapitel 6. Dullin schreibt die Lageenergie desselben Pendels genau in dieser Form, \(V_i(1 - \cos\varphi_i)\) [Dullin 1994, Gl. (1)].</p>
+<p>Jede andere Wahl des Niveaus fügt \(V\) eine Konstante hinzu. Eine Konstante ändert keine Kraft, denn Kräfte kommen aus Ableitungen von \(V\) (<a href="#s-1-6">§1.6</a>). Diese Wahl macht die Energie des hängenden Pendels zu null, sodass die Energie eines gestoßenen Pendels allein die Energie des Stoßes ist (<a href="#s-1-11">§1.11</a>).</p>
+<h4 id="s-1-6" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">1.6</span>Eine Funktion für die ganze Bewegung</h4>
+<p>Die <b>Lagrange-Funktion</b> ist die Bewegungsenergie minus die Lageenergie,</p>
+<span class="peq" id="eq-1-8"></span>\[ \mathcal L(\theta_1, \theta_2, \dot\theta_1, \dot\theta_2) = T - V
+= \tfrac12 A\,\dot\theta_1^2 + \tfrac12 B\,\dot\theta_2^2 + C\cos\Delta\,\dot\theta_1\dot\theta_2 - U_1(1 - \cos\theta_1) - U_2(1 - \cos\theta_2) . \tag{1.8} \]
+<p>Das Hamiltonsche Prinzip besagt, dass die wirkliche Bewegung zwischen zwei gegebenen Stellungen zu zwei gegebenen Zeiten das Integral \(\int\mathcal L\,dt\) stationär macht und dass dies einer Gleichung pro Winkel gleichwertig ist, der Euler-Lagrange-Gleichung [Tong, <i>Classical Dynamics</i>, <a href="#s-2-1">§2.1</a>, „The principle of least action“]:</p>
+<span class="peq" id="eq-1-9"></span>\[ \frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot\theta_i} = \frac{\partial\mathcal L}{\partial\theta_i}\qquad(i = 1, 2). \tag{1.9} \]
+<p>Die Zwangskräfte der Stäbe an den Gelenken verrichten bei keiner Bewegung, die die Gelenke zulassen, Arbeit, deshalb tauchen sie nie auf: Darum genügen zwei Winkel statt vier Koordinaten und zwei unbekannter Kräfte. Die Konstanten \(-U_1 - U_2\), die in <a href="#eq-1-8">(1.8)</a> stecken, fallen aus \(\partial\mathcal L/\partial\theta_i\) heraus, weshalb die Wahl des Nullpunkts von \(V\) an der Bewegung nichts ändert.</p>
+<h4 id="s-1-7" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">1.7</span>Die Impulse und was sie bedeuten</h4>
+<p>Der zu einem Winkel <b>konjugierte Impuls</b> ist \(p_i = \partial\mathcal L/\partial\dot\theta_i\). Aus <a href="#eq-1-8">(1.8)</a> folgt</p>
+<span class="peq" id="eq-1-10"></span>\[ p_1 = A\,\dot\theta_1 + C\cos\Delta\,\dot\theta_2 ,\qquad p_2 = C\cos\Delta\,\dot\theta_1 + B\,\dot\theta_2 ,\qquad
+\text{das heißt}\quad \mathbf p = M(\Delta)\,\dot{\boldsymbol\theta}. \tag{1.10} \]
+<p>Sie sind Drehimpulse, gemessen in \(\mathrm{kg\,m^2/s}\). Welche, zeigt der ★-Absatz unten; das Ergebnis ist <a href="#eq-1-11">(1.11)</a>.</p>
+<p>★ <i>Der Beweis.</i> Der Drehimpuls eines starren Körpers um einen Punkt \(O\) ist die Drehung um seinen Schwerpunkt plus die Bewegung des Schwerpunkts, von \(O\) aus gesehen, \(\ell = I\dot\theta + m\,(\mathbf r_c - \mathbf r_O)\times\dot{\mathbf r}_c\) (der Drehanteil ist Tongs \(\mathbf L = I\boldsymbol\omega\) um den Schwerpunkt [<i>Classical Dynamics</i>, §3.2.2, Gl. (3.27)]; der zweite Term ist die Bewegung des Schwerpunkts, abgespalten wie in <a href="#eq-1-2">(1.2)</a>). In der Ebene ist \(\mathbf u\times\mathbf v\) die einzelne Zahl \(u_xv_y - u_yv_x\); mit \(\mathbf e_i = (\sin\theta_i, \cos\theta_i)\) und \(\mathbf e_i' = (\cos\theta_i, -\sin\theta_i)\) findet man \(\mathbf e_i\times\mathbf e_j' = -\cos(\theta_i - \theta_j)\), mit demselben Vorzeichen für jedes Paar, das wir aufnehmen, indem wir den Drehimpuls im Sinn wachsender \(\theta\) positiv zählen.</p>
+<p><i>Der untere Stab um den Ellbogen.</i> \(\mathbf r_{c2} - \mathbf r_e = a_2\mathbf e_2\) und \(\dot{\mathbf r}_{c2} = l_1\dot\theta_1\mathbf e_1' + a_2\dot\theta_2\mathbf e_2'\), also \(\ell_2 = I_2\dot\theta_2 + m_2a_2(a_2\dot\theta_2 + l_1\dot\theta_1\cos\Delta) = B\dot\theta_2 + C\cos\Delta\,\dot\theta_1 = p_2\).</p>
+<p><i>Beide Stäbe um das feste Gelenk.</i> Der obere Stab liefert \((m_1a_1^2 + I_1)\dot\theta_1\). Der untere Stab liefert \(I_2\dot\theta_2 + m_2(l_1\mathbf e_1 + a_2\mathbf e_2)\times(l_1\dot\theta_1\mathbf e_1' + a_2\dot\theta_2\mathbf e_2') = I_2\dot\theta_2 + m_2\big(l_1^2\dot\theta_1 + a_2^2\dot\theta_2 + l_1a_2\cos\Delta\,(\dot\theta_1 + \dot\theta_2)\big)\). Addieren und Vergleichen mit <a href="#eq-1-5">(1.5)</a> ergibt die Summe \(p_1 + p_2\). <i>(Ende von ★.)</i></p>
+<span class="peq" id="eq-1-11"></span>\[ L \equiv p_1 + p_2 = \text{der Drehimpuls des ganzen Pendels um den festen Zapfen}, \qquad p_2 = \text{der des unteren Stabs um den Ellbogen}. \tag{1.11} \]
+<p>Das ist wieder das Bein. Schnellen Sie den Unterschenkel vor, \(\mathbf p = (0, p_2)\): Der Unterschenkel gewinnt Drehimpuls um das Knie, und der Oberschenkel muss sich in Bewegung setzen, damit die Buchführung von <a href="#eq-1-10">(1.10)</a> aufgeht. Abschnitt 1.11 gibt dafür eine Zahl an.</p>
+<h4 id="s-1-8" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">1.8</span>Von den Impulsen zurück zu den Geschwindigkeiten</h4>
+<p>Um die Bewegung in Impulsen zu schreiben, müssen wir <a href="#eq-1-10">(1.10)</a> nach den Geschwindigkeiten auflösen. Eine 2 × 2-Matrix wird invertiert, indem man die Diagonalelemente vertauscht, die Vorzeichen der übrigen umkehrt und durch die Determinante teilt:</p>
+<span class="peq" id="eq-1-12"></span>\[ \dot{\boldsymbol\theta} = M^{-1}\mathbf p ,\qquad
+M^{-1} = \frac{1}{\det M(\Delta)}\begin{pmatrix} B &amp; -C\cos\Delta\\ -C\cos\Delta &amp; A\end{pmatrix},\qquad \det M(\Delta) = AB - C^2\cos^2\Delta . \tag{1.12} \]
+<p><b>\(\det M(\Delta)\) ist nie null.</b> Multiplizieren Sie \(AB - C^2\) mit <a href="#eq-1-5">(1.5)</a> aus: \(AB = (m_1a_1^2 + I_1)B + m_2l_1^2(m_2a_2^2 + I_2)\), und nach Abziehen von \(C^2 = m_2^2l_1^2a_2^2\) bleibt</p>
+\[ AB - C^2 = (m_1a_1^2 + I_1)\,B + m_2\,l_1^2\,I_2 &gt; 0 , \]
+<p>eine Summe positiver Terme für beliebige reale Stäbe. Da \(\cos^2\Delta \le 1\), gilt \(\det M(\Delta) \ge AB - C^2 &gt; 0\) in jeder Stellung. Für die gleichen Stäbe \(AB - C^2 = \tfrac49 - \tfrac14 = \tfrac{7}{36}\ \mathrm{kg^2m^4}\). Physikalisch: Keine Bewegung der Stäbe hat die kinetische Energie null, also sind die Geschwindigkeiten durch die Impulse immer festgelegt.</p>
+<h4 id="s-1-9" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">1.9</span>Die Hamilton-Funktion und die Hamiltonschen Gleichungen</h4>
+<p>Die <b>Hamilton-Funktion</b> ist \(H = \mathbf p\cdot\dot{\boldsymbol\theta} - \mathcal L\), geschrieben in \((\boldsymbol\theta, \mathbf p)\) [Tong, <i>Classical Dynamics</i>, <a href="#s-4-1">§4.1</a>, die Legendre-Transformation]. Mit \(\mathbf p = M\dot{\boldsymbol\theta}\) ist \(\mathbf p\cdot\dot{\boldsymbol\theta} = \dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta} = 2T\), also \(H = 2T - (T - V) = T + V\), die Gesamtenergie. In Impulsen \(T = \tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta} = \tfrac12\mathbf p^{\mathsf T}M^{-1}\mathbf p\), und mit <a href="#eq-1-12">(1.12)</a></p>
+<span class="peq" id="eq-1-13"></span>\[ H(\boldsymbol\theta, \mathbf p) = \frac{B\,p_1^2 - 2C\cos\Delta\,p_1p_2 + A\,p_2^2}{2\,(AB - C^2\cos^2\Delta)} + U_1(1 - \cos\theta_1) + U_2(1 - \cos\theta_2) . \tag{1.13} \]
+<p>Die Hamiltonschen Gleichungen ersetzen die zwei Gleichungen zweiter Ordnung <a href="#eq-1-9">(1.9)</a> durch vier erster Ordnung [Tong, <i>Classical Dynamics</i>, <a href="#s-4-1">§4.1</a>; für dieses Pendel ausgearbeitet bei Heyl 2008, Gl. 5–10]:</p>
+<span class="peq" id="eq-1-14"></span>\[ \dot\theta_i = \frac{\partial H}{\partial p_i},\qquad \dot p_i = -\frac{\partial H}{\partial\theta_i}. \tag{1.14} \]
+<p>Vier Gleichungen erster Ordnung brauchen vier Anfangszahlen, \((\theta_1, \theta_2, p_1, p_2)\): Das ist der <b>Zustand</b>, geschrieben \(\mathbf z\).</p>
+<p><b>Das erste Paar.</b> \(\partial(\tfrac12\mathbf p^{\mathsf T}M^{-1}\mathbf p)/\partial\mathbf p = M^{-1}\mathbf p\), weil \(M^{-1}\) symmetrisch ist; das erste Paar von <a href="#eq-1-14">(1.14)</a> ist also wieder <a href="#eq-1-12">(1.12)</a>, nichts Neues: Die Geschwindigkeiten sind die Impulse geteilt durch die Trägheit.</p>
+<p><b>Das zweite Paar.</b> <a href="#eq-1-13">(1.13)</a> nach \(\theta_i\) bei festem \(\mathbf p\) abzuleiten ist unübersichtlich, weil \(\theta\) auch in \(\det M(\Delta)\) steckt. Eine kurze Identität umgeht das. Ihr Ergebnis ist alles, was wir brauchen: \[ \dot p_i = -\frac{\partial H}{\partial\theta_i}\Big|_{\mathbf p} = \frac{\partial\mathcal L}{\partial\theta_i}\Big|_{\dot{\boldsymbol\theta}} , \] Die Änderungsrate eines Impulses ist die Steigung der Lagrange-Funktion in seinem Winkel, genommen bei festen Geschwindigkeiten.</p>
+<p>★ <i>Die Identität.</i> Schreiben Sie \(H(\boldsymbol\theta, \mathbf p) = \mathbf p\cdot\dot{\boldsymbol\theta}(\boldsymbol\theta, \mathbf p) - \mathcal L(\boldsymbol\theta, \dot{\boldsymbol\theta}(\boldsymbol\theta, \mathbf p))\) und leiten Sie nach \(\theta_i\) ab:</p>
+\[ \frac{\partial H}{\partial\theta_i} = \mathbf p\cdot\frac{\partial\dot{\boldsymbol\theta}}{\partial\theta_i} - \frac{\partial\mathcal L}{\partial\theta_i} - \frac{\partial\mathcal L}{\partial\dot{\boldsymbol\theta}}\cdot\frac{\partial\dot{\boldsymbol\theta}}{\partial\theta_i} = -\frac{\partial\mathcal L}{\partial\theta_i}, \]
+<p>da \(\partial\mathcal L/\partial\dot{\boldsymbol\theta} = \mathbf p\) den ersten Term aufhebt. <i>(Ende von ★.)</i></p>
+<p>Wir leiten also \(\mathcal L\) bei festen Geschwindigkeiten ab. In <a href="#eq-1-8">(1.8)</a> kommen die Winkel in \(\cos\Delta\) und in \(V\) vor. Mit \(\Delta = \theta_2 - \theta_1\) ist \(\partial\cos\Delta/\partial\theta_1 = \sin\Delta\) und \(\partial\cos\Delta/\partial\theta_2 = -\sin\Delta\); und \(\partial V/\partial\theta_i = U_i\sin\theta_i\). Daher</p>
+<span class="peq" id="eq-1-15"></span>\[ \boxed{\;\dot\theta_1 = \frac{Bp_1 - C\cos\Delta\,p_2}{\det M(\Delta)},\quad \dot\theta_2 = \frac{Ap_2 - C\cos\Delta\,p_1}{\det M(\Delta)},\quad
+\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1,\quad \dot p_2 = -C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_2\sin\theta_2\;} \tag{1.15} \]
+<p>wobei die Geschwindigkeiten rechts aus den ersten beiden genommen werden. Das sind die Gleichungen, die jedes Bild der Geschichte integriert.</p>
+<p><b>Warum es gilt, in einem Satz.</b> Die Gelenke verrichten keine Arbeit und die Schwerkraft hat ein Potential, also ist die ganze Bewegung durch die eine Energiefunktion <a href="#eq-1-8">(1.8)</a> festgelegt, und <a href="#eq-1-15">(1.15)</a> ist nichts anderes als „der Impuls ändert sich mit der Rate des Drehmoments“ für jeden Winkel, wobei das Drehmoment den Schub einschließt, den jeder Stab über den bewegten Ellbogen vom anderen erhält.</p>
+<h4 id="s-1-10" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">1.10</span>Proben</h4>
+<p><i>Einheiten.</i> \(p^2/(\mathrm{kg\,m^2})\) ist \(\mathrm{kg\,m^2/s^2} = \mathrm J\), also ist <a href="#eq-1-13">(1.13)</a> eine Energie; \(C\,\dot\theta_1\dot\theta_2\) und \(U_i\) sind Drehmomente in \(\mathrm{N\,m}\), also ist \(\dot p_i\) in \(\mathrm{kg\,m^2/s^2}\), wie es eine Änderungsrate des Drehimpulses sein muss.</p>
+<p><i>Die Energie bleibt erhalten.</i> Entlang <a href="#eq-1-14">(1.14)</a> gilt \(\dot H = \sum_i(\partial_{\theta_i}H\,\dot\theta_i + \partial_{p_i}H\,\dot p_i) = \sum_i(\partial_{\theta_i}H\,\partial_{p_i}H - \partial_{p_i}H\,\partial_{\theta_i}H) = 0.\) Der Wert von \(H\) entlang einer Bewegung ist ihre <b>Energie</b> \(E\).</p>
+<p><i>Nur die Schwerkraft dreht das ganze Pendel.</i> Addieren Sie die letzten beiden Gleichungen von <a href="#eq-1-15">(1.15)</a>: Die \(C\)-Terme heben sich auf, und \(\dot L = \dot p_1 + \dot p_2 = -U_1\sin\theta_1 - U_2\sin\theta_2\), das Drehmoment der beiden Gewichte um das Gelenk. Mit \(g = 0\) bleibt \(L\) erhalten; <a href="#ch-9">Kapitel 9</a> baut darauf auf. Rafat, Wheatland und Bedding machen dieselbe Beobachtung für ihr Pendel aus Platten: Ohne Schwerkraft „gibt es kein Drehmoment“ (unsere Übersetzung), und der Gesamtdrehimpuls bleibt erhalten [Rafat et al. 2009, §III.B].</p>
+<p><i>Keine Kopplung, keine Wechselwirkung.</i> Mit \(C = 0\) (was \(a_2 = 0\) erfordert, einen in seiner Mitte aufgehängten unteren Stab, und dann auch \(U_2 = 0\)) zerfällt <a href="#eq-1-15">(1.15)</a> in ein gewöhnliches Pendel, \(\dot\theta_1 = p_1/A\), \(\dot p_1 = -U_1\sin\theta_1\), und einen freien Kreisel, \(\dot p_2 = 0\). Dullin nennt dieselben zwei Grenzfälle, \(g = 0\) und \(C = 0\), als die Fälle, in denen sich das Doppelpendel lösen lässt [Dullin 1994, §2].</p>
+<h4 id="s-1-11" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">1.11</span>Der Stoß</h4>
+<p>Ein Hammerschlag auf einen hängenden Stab dauert etwa eine Millisekunde. In dieser Zeit kann sich der Stab nicht merklich drehen, aber seine Geschwindigkeit springt. Sie kennen das von einer Tür: Drücken Sie sie an der Klinke, schwingt sie leicht auf; drücken Sie sie genauso neben dem Scharnier, bewegt sie sich kaum. Wo der Schlag trifft, entscheidet, wie viel Drehung er bewirkt.</p>
+<p>Fügen Sie eine Kraft \(\mathbf F(t)\) hinzu, die an einem Punkt \(\mathbf r_P(\boldsymbol\theta)\) des Pendels angreift. Ihre Arbeit bei einer kleinen Änderung der Winkel ist \(\mathbf F\cdot\delta\mathbf r_P = \sum_i(\mathbf F\cdot\partial\mathbf r_P/\partial\theta_i)\,\delta\theta_i\), also fügt sie die <b>verallgemeinerte Kraft</b> \(Q_i = \mathbf F\cdot\partial\mathbf r_P/\partial\theta_i\) auf der rechten Seite von <a href="#eq-1-9">(1.9)</a> hinzu: \(\dot p_i = \partial\mathcal L/\partial\theta_i + Q_i\). Integrieren Sie über den Schlag, der von \(0\) bis \(t_b\) dauert:</p>
+\[ p_i(t_b) - p_i(0) = \int_0^{t_b}\frac{\partial\mathcal L}{\partial\theta_i}\,dt + \int_0^{t_b} Q_i\,dt . \]
+<p>Das erste Integral ist eine beschränkte Größe mal \(t_b\) und verschwindet für \(t_b\to0\). Im zweiten ändern sich die Winkel, und damit \(\partial\mathbf r_P/\partial\theta_i\), während des Schlags um einen Betrag, der ebenfalls mit \(t_b\) verschwindet, weil die Geschwindigkeiten beschränkt bleiben, während die Impulse um einen endlichen Betrag springen. Im Grenzfall kann \(\partial\mathbf r_P/\partial\theta_i\) aus dem Integral herausgezogen werden. Mit dem <b>Kraftstoß</b> \(\hat{\mathbf J} = \int\mathbf F\,dt\) (in N·s):</p>
+<span class="peq" id="eq-1-16"></span>\[ \Delta p_i = \hat{\mathbf J}\cdot\frac{\partial\mathbf r_P}{\partial\theta_i}. \tag{1.16} \]
+<p>Das ist die Stoßform der Lagrange-Gleichungen [Cline, <i>Variational Principles in Classical Mechanics</i>, LibreTexts, §6.12 „Impulsive forces“, Gl. 6.79].</p>
+<p>Ein seitlicher Schlag, \(\hat{\mathbf J} = (\hat J, 0)\), auf das hängende Pendel (\(\theta_1 = \theta_2 = 0\), also jedes \(\cos\theta_i = 1\)):</p>
+<ul>
+<li>auf den oberen Stab im Abstand \(r\) unterhalb des Gelenks, \(x_P = r\sin\theta_1\): \(\Delta\mathbf p = (\hat J r,\ 0)\);</li>
+<li>auf den unteren Stab im Abstand \(r\) unterhalb des Ellbogens, \(x_P = l_1\sin\theta_1 + r\sin\theta_2\): \(\Delta\mathbf p = (\hat J l_1,\ \hat J r)\).</li>
+</ul>
+<p>Der zweite Schlag ändert auch \(p_1\), weil eine seitliche Bewegung eines Punktes des unteren Stabs auch den oberen Stab schwingen lässt. Zwei Schläge erreichen jedes \((p_1, p_2)\). \(p_1\) und \(p_2\) sind also nicht abstrakt: Sie sagen, wie stark und wo das hängende Pendel getroffen wurde. Das Ereignis „das hängende Pendel erhält die Impulse \(\mathbf p\)“ heißt ein <b>Stoß</b>; ein Stoß kann aus einem Schlag oder aus zweien bestehen.</p>
+<p><b>Die Energie, die ein Stoß gibt.</b> Im Hängen ist \(\Delta = 0\) und \(\cos\Delta = 1\), also ist \(M\) die feste Matrix \(M_0 = M(0) = \bigl(\begin{smallmatrix}A &amp; C\\ C &amp; B\end{smallmatrix}\bigr)\), und \(V = 0\). Der Stoß fügt die kinetische Energie hinzu</p>
+<span class="peq" id="eq-1-17"></span>\[ K(p_1, p_2) = \tfrac12\mathbf p^{\mathsf T}M_0^{-1}\mathbf p = \frac{B\,p_1^2 - 2C\,p_1p_2 + A\,p_2^2}{2(AB - C^2)} . \tag{1.17} \]
+<p>Weil beim Stoß \(V = 0\) gilt, ist die Energie der folgenden Bewegung \(E = K\), für jeden Stoß. Für die gleichen Stäbe ist \(2(AB - C^2) = \tfrac{7}{18}\); teilt man jeden Koeffizienten dadurch, folgt</p>
+<span class="peq" id="eq-1-18"></span>\[ K = \tfrac{18}{7}\Big(\tfrac13p_1^2 - p_1p_2 + \tfrac43p_2^2\Big) = \tfrac67\,p_1^2 - \tfrac{18}{7}\,p_1p_2 + \tfrac{24}{7}\,p_2^2\quad(\mathrm J,\ p\ \text{in}\ \mathrm{kg\,m^2/s}). \tag{1.18} \]
+<p>Dieselbe quadratische Form steht bei Heyl [2008, Gl. 5–7] und bei Rafat et al. [2009, Gl. 3]. Der gemischte Term, \(-\tfrac{18}{7}p_1p_2\), kommt allein von der Kopplung \(C\). Er ist der Grund, warum Stöße gleicher Energie auf einer geneigten Ellipse liegen, dem Umriss des Auges (Kapitel 2 und 7).</p>
+<p><b>Rechenbeispiel.</b> Stoßen Sie die hängenden gleichen Stäbe mit \(\mathbf p = (3.03,\ 4.03)\ \mathrm{kg\,m^2/s}\).</p>
+<ul>
+<li>Geschwindigkeiten, nach <a href="#eq-1-12">(1.12)</a> mit \(M_0^{-1} = \tfrac{36}{7}\bigl(\begin{smallmatrix}1/3 &amp; -1/2\\ -1/2 &amp; 4/3\end{smallmatrix}\bigr)\): \(\dot\theta_1 = \tfrac{36}{7}(1.010 - 2.015) = -5.17\ \mathrm{rad/s}\) und \(\dot\theta_2 = \tfrac{36}{7}(-1.515 + 5.373) = 19.84\ \mathrm{rad/s}\). Der obere Stab startet <b>rückwärts</b>, obwohl beide Impulse positiv sind: der Zug des Beins nach hinten, gemessen.</li>
+<li>Energie, nach <a href="#eq-1-18">(1.18)</a>: \(\tfrac67(9.181) - \tfrac{18}{7}(12.211) + \tfrac{24}{7}(16.241) = 7.87 - 31.40 + 55.68 = 32.15\ \mathrm J\).</li>
+<li>Probe auf dem anderen Weg, \(K = \tfrac12\,\mathbf p\cdot\dot{\boldsymbol\theta} = \tfrac12(3.03\times(-5.17) + 4.03\times19.84) = \tfrac12(-15.66 + 79.96) = 32.15\ \mathrm J\). Dieselbe Zahl.</li>
+<li>Die Energie der Bewegung nach dem Stoß ist \(E = K + V = 32.15 + 0 = 32.15\ \mathrm J\): genug, um den unteren Stab über den höchsten Punkt zu heben (9.8 J) oder den oberen Stab mit dem daran hängenden unteren (29.4 J), aber nicht beide Stäbe zugleich nach oben (39.2 J).</li>
+</ul>
+<h4 id="s-1-12" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">1.12</span>Zwei Symmetrien</h4>
+<p>Filmen Sie das Pendel und betrachten Sie den Film in einem Spiegel. Was Sie sehen, ist wieder eine mögliche Bewegung: Der Spiegel vertauscht links und rechts, und der Schwerkraft, den Gelenken und den Stäben sind links und rechts gleich. In den Winkeln ist der Spiegel \(\theta_i \to -\theta_i\), also wechseln die Geschwindigkeiten und, nach <a href="#eq-1-10">(1.10)</a>, auch die Impulse das Vorzeichen:</p>
+<span class="peq" id="eq-1-19"></span>\[ \text{Spiegel:}\qquad (\boldsymbol\theta, \mathbf p) \to (-\boldsymbol\theta, -\mathbf p) \quad\text{bildet jede Bewegung auf eine Bewegung ab.} \tag{1.19} \]
+<p><i>Die Probe in einer Zeile.</i> In <a href="#eq-1-15">(1.15)</a> ist \(\cos\Delta\) gerade und \(\det M(\Delta)\) gerade, also sind die rechten Seiten von \(\dot\theta_1\), \(\dot\theta_2\) ungerade in \(\mathbf p\) und wechseln das Vorzeichen, wie es \(\dot\theta_i\) muss. Die Produkte \(\dot\theta_1\dot\theta_2\) behalten ihr Vorzeichen, während \(\sin\Delta\) und \(\sin\theta_i\) es wechseln, also wechseln die rechten Seiten von \(\dot p_1\), \(\dot p_2\) das Vorzeichen, wie es \(\dot p_i\) muss. Für einen Stoß heißt das: Ein Stoß mit \(-\mathbf p\) ergibt das Spiegelbild der Bewegung, die ein Stoß mit \(\mathbf p\) ergibt [Symmetrien und was sie erhalten: Tong, <i>Classical Dynamics</i>, <a href="#s-2-4">§2.4</a>].</p>
+<p>Spielen Sie den Film nun rückwärts ab <b>und</b> betrachten Sie ihn im Spiegel. Rückwärts allein ist keine Bewegung desselben Stoßes, aber es ist eine Bewegung: Ohne Reibung bevorzugt nichts in den Gleichungen eine Zeitrichtung. Rückwärts abgespielt wechselt jede Geschwindigkeit das Vorzeichen; im Spiegel gesehen wechselt jede Geschwindigkeit es noch einmal, sodass die Geschwindigkeiten, und mit ihnen die Impulse, so herauskommen, wie sie waren, während die Winkel gespiegelt sind. Nennen Sie das die <b>Umkehrung</b> \(R\):</p>
+<span class="peq" id="eq-1-20"></span>\[ R:\qquad (\boldsymbol\theta, \mathbf p, t) \to (-\boldsymbol\theta, \mathbf p, -t) \quad\text{bildet jede Bewegung auf eine Bewegung ab.} \tag{1.20} \]
+<p><i>Die Probe.</i> Sei \(\boldsymbol\theta(t), \mathbf p(t)\) eine Bewegung, und setzen Sie \(\tilde{\boldsymbol\theta}(t) = -\boldsymbol\theta(-t)\), \(\tilde{\mathbf p}(t) = \mathbf p(-t)\). Dann gilt \(d\tilde\theta_i/dt = +\dot\theta_i(-t)\) und \(d\tilde p_i/dt = -\dot p_i(-t)\). In <a href="#eq-1-15">(1.15)</a> hängen die rechten Seiten von \(\dot\theta_i\) nur von \(\mathbf p\) und von \(\cos\Delta\) ab, die sich bei \(\boldsymbol\theta \to -\boldsymbol\theta\) nicht ändern; die rechten Seiten von \(\dot p_i\) enthalten \(\sin\Delta\) oder \(\sin\theta_i\) einmal, mal Größen, die sich nicht ändern, also wechseln sie das Vorzeichen. Beides ist das, was die neue Bewegung braucht. Umkehrsymmetrien dieser Art und die besondere Rolle der Zustände, die sie an ihrem Platz lassen, behandeln Lamb und Roberts in einer Übersicht [1998, Abstract].</p>
+<p><b>Welche Zustände lässt \(R\) an ihrem Platz?</b> Diejenigen mit \(\boldsymbol\theta = -\boldsymbol\theta\). Winkel leben auf einem Kreis, also bedeutet das \(2\theta_i = 0\) bis auf eine ganze Umdrehung, \(\theta_i = 0\) oder \(\theta_i = \pi\), für jeden Stab. Die Fixmenge von \(R\) besteht daher aus <b>vier Ebenen</b> im vierdimensionalen Zustandsraum, einer für jede der vier Stellungen \((\theta_1, \theta_2) \in \{0, \pi\}^2\), und jede Ebene enthält jedes Impulspaar:</p>
+<table class="ptab">
+<thead><tr><th>\((\theta_1, \theta_2)\)</th><th>Stellung</th></tr></thead>
+<tbody>
+<tr><td>\((0, 0)\)</td><td>beide Stäbe hängend: <b>die Stöße</b></td></tr>
+<tr><td>\((0, \pi)\)</td><td>oberer Stab hängend, unterer Stab vom Ellbogen aus senkrecht nach oben stehend</td></tr>
+<tr><td>\((\pi, 0)\)</td><td>oberer Stab senkrecht nach oben, unterer Stab daran hängend, an ihm entlang zurückgefaltet</td></tr>
+<tr><td>\((\pi, \pi)\)</td><td>beide Stäbe senkrecht nach oben, in einer Linie</td></tr>
+</tbody>
+</table>
+<p>Das sind die vier Stellungen, in denen das Pendel stillstehen kann. Die Stöße sind eine der vier Ebenen, nicht die ganze Fixmenge. Eine Bewegung, die durch eine von ihnen geht, ist ihre eigene Umkehrung: Was sie nach diesem Augenblick tut, ist das, was sie vorher tat, rückwärts im Spiegel abgespielt. Für einen Stoß: Die Bewegung nach dem Schlag ist die Bewegung, die mit genau den Impulsen \(\mathbf p\) in der hängenden Stellung angekommen wäre, gespiegelt und rückwärts abgespielt, \(\boldsymbol\theta_\text{after}(t) = -\boldsymbol\theta_\text{before}(-t)\). Die Bahn der Spitze nach dem Schlag ist also das Spiegelbild ihrer Bahn davor, in umgekehrter Richtung durchlaufen. <a href="#ch-16">Kapitel 16</a> baut darauf auf.</p>
+<div class="pbox">
+<p><b>Ein Motor am Gelenk</b> (erst ab <a href="#ch-14">Kapitel 14</a> verwendet; überspringen Sie dies bis dahin). Ein Motor zwischen der festen Aufhängung und dem oberen Stab übt ein Drehmoment \(\tau\) (in N·m) aus. Seine Arbeit bei einer kleinen Änderung der Winkel ist \(\tau\,\delta\theta_1\), also ist seine verallgemeinerte Kraft \(Q_1 = \tau\), \(Q_2 = 0\), und von <a href="#eq-1-15">(1.15)</a> ändert sich nur eine Gleichung: \(\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1 + \tau\). Was der Motor mit der Energie und mit \(L\) macht, wird dort ausgerechnet, wo er verwendet wird, <a href="#eq-14-1">(14.1)</a> und <a href="#eq-14-2">(14.2)</a>. Mit ausgeschaltetem \(\tau\) gilt alles in diesem Kapitel wie geschrieben.</p>
+</div>
+<h4 id="ch-1-problems" class="pwork"><span class="pwork__k">Die Rechnung</span>Aufgaben</h4>
+<ol>
+<li>Eine Punktmasse \(m\) an einem masselosen Stab ist der Grenzfall \(I_i \to 0\), \(a_i = l_i\). Schreiben Sie \(A\), \(B\), \(C\), \(U_1\), \(U_2\) für zwei gleiche Punktmassen auf und prüfen Sie \(AB - C^2 &gt; 0\). (Lösung: \(A = 2ml^2\), \(B = C = ml^2\), \(U_1 = 2mgl\), \(U_2 = mgl\), \(AB - C^2 = m^2l^4\).)</li>
+<li>Zeigen Sie aus <a href="#eq-1-16">(1.16)</a>, dass ein Paar gleich großer, entgegengesetzter Schläge auf den unteren Stab im Abstand \(d\) (ein Kräftepaar) \(p_2\) dem Betrag nach um \(\hat J d\) ändert und \(p_1\) gar nicht. Warum setzt es trotzdem den oberen Stab in Bewegung? (Lösung: Schläge \(+\hat J\) bei \(r\) und \(-\hat J\) bei \(r + d\) unterhalb des Ellbogens ergeben nach der zweiten Zeile von <a href="#eq-1-16">(1.16)</a> \(\Delta p_1 = \hat Jl_1 - \hat Jl_1 = 0\) und \(\Delta p_2 = \hat Jr - \hat J(r + d) = -\hat Jd\). Die Geschwindigkeiten sind \(M_0^{-1}\Delta\mathbf p\), und der Nebendiagonaleintrag von \(M_0^{-1}\), die Kopplung, ergibt \(\dot\theta_1 = -C\,\Delta p_2/(AB - C^2) = C\hat Jd/(AB - C^2) \ne 0\): Den unteren Stab um den Ellbogen zu drehen, schiebt den Ellbogen, wie beim Tritt in §1.1.)</li>
+<li>Schnellen Sie den Unterschenkel vor: \(\mathbf p = (0,\ 1)\ \mathrm{kg\,m^2/s}\). Bestimmen Sie \(\dot\theta_1\), \(\dot\theta_2\), die seitliche Geschwindigkeit des Ellbogens und der Spitze sowie die zugeführte Energie. (Lösungen: \(-2.57\) und \(6.86\ \mathrm{rad/s}\); \(-2.57\) und \(+4.29\ \mathrm{m/s}\); \(3.43\ \mathrm J\).)</li>
+<li>Prüfen Sie, dass der Spiegel <a href="#eq-1-19">(1.19)</a> die Gleichung für \(\dot p_1\) in <a href="#eq-1-15">(1.15)</a> unverändert lässt und dass die Umkehrung <a href="#eq-1-20">(1.20)</a> es ebenfalls tut. Nehmen Sie dann den Zustand \((\theta_1, \theta_2) = (\pi, 0)\) mit irgendwelchen Impulsen: Beschreiben Sie in Worten die Bewegung kurz bevor und kurz nachdem sie diese Stellung durchläuft, mithilfe von <a href="#eq-1-20">(1.20)</a>. (Lösung: Unter dem Spiegel ist \(\dot p_1 \to -\dot p_1\), und rechts wechseln \(\sin\Delta\) und \(\sin\theta_1\) das Vorzeichen, \(\dot\theta_1\dot\theta_2\) dagegen nicht, also wechseln beide Seiten das Vorzeichen, und die Gleichung gilt wieder. Unter \(R\) wechselt die linke Seite \(d\tilde p_1/dt = -\dot p_1(-t)\) das Vorzeichen, und die rechte Seite aus demselben Grund ebenso. Die Stellung \((\pi, 0)\) bleibt unter \(R\) an ihrem Platz, da \(-\pi\) und \(\pi\) derselbe Winkel sind; nach <a href="#s-1-12">§1.12</a> ist die Bewegung also um diesen Augenblick herum ihre eigene Umkehrung: War die Stellung eine Zeit \(s\) davor \((\pi - a,\ b)\), so ist sie eine Zeit \(s\) danach \((\pi + a,\ -b)\), mit denselben Impulsen. Der obere Stab geht über den höchsten Punkt hinweg und weiter auf die andere Seite, der untere Stab schwingt durch seine hängende Lage, und die zweite Hälfte des Durchgangs ist das Spiegelbild der ersten, rückwärts durchlaufen.)</li>
+</ol>
+<h4 id="ch-1-data-and-checks" class="pwork"><span class="pwork__k">Die Rechnung</span>Daten und Proben</h4>
+<ol>
+<li>Die gesamte Algebra dieses Kapitels wird in SymPy neu hergeleitet: die Gleichungen der Vorlage mit <code>notes/fig13/readability/check_derivations.py</code> (Marken <code>(1,2)</code>, <code>(3a)</code>, <code>(3b)</code>, <code>(4)n</code>, <code>S1.*</code>), die Änderungen dieses Entwurfs mit <code>part1_checks.py</code> in diesem Ordner (Marken <code>1.7c</code>, <code>1.7h</code>, <code>1.13</code>, <code>1.15</code> für den neuen Nullpunkt von \(V\); <code>1.19</code>, <code>1.20</code>, <code>1.20f</code> für die Symmetrien; <code>1.ex</code> für \(E = K = 32.153\) J). Erneut ausführen: <code>pip install sympy &amp;&amp; python3 notes/fig13/readability/chapters/part1_checks.py</code> (0 Fehler am 12. Dezember 2026; Ausgabe in <code>part1_checks.out.txt</code>). Die Aufgaben: Marken <code>S1.pr1</code>, <code>S1.pr2</code>, <code>S1.pr3</code> von <code>notes/fig13/readability/check_derivations.py</code> (Aufgaben 1 bis 3); die Lösungen zu den Aufgaben 2 und 4 kamen beim unvoreingenommenen Lesen (12. Dezember) hinzu und stützen sich auf <a href="#eq-1-16">(1.16)</a>, <a href="#eq-1-12">(1.12)</a>, §1.12.</li>
+<li>Die Gleichungen <a href="#eq-1-15">(1.15)</a> sind (3) und (54) der Seite, ohne und mit Motor; die Seite integriert sie im Browser und auf Kaggle (<a href="#ch-a">Anhang A</a>).</li>
+</ol>
+<h4 id="ch-1-sources-used" class="pwork"><span class="pwork__k">Die Rechnung</span>Verwendete Quellen</h4>
+<ul class="prefs">
+<li>D. Tong, <i>Classical Dynamics</i> (Vorlesungsskript, Cambridge), <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>: <a href="#s-2-1">§2.1</a> (Prinzip der kleinsten Wirkung), <a href="#s-2-4">§2.4</a> (Symmetrien), <a href="#s-3-2">§3.2</a> Gl. (3.23) (Trägheitsmoment eines Stabs), §3.2.2 Gl. (3.27) (Drehimpuls), <a href="#s-3-3">§3.3</a> Gl. (3.30) (die Aufteilung der kinetischen Energie; Tong nennt sie nicht nach König), <a href="#s-4-1">§4.1</a> (Legendre-Transformation, Hamiltonsche Gleichungen). Unvoreingenommenes Lesen, 12. Dezember 2026: Kapitel 2, 3 und 4 erneut geöffnet (die Fassungen auf damtp.cam.ac.uk von Kapitel 2 und 3, die Fassung auf davidtong.org von <a href="#ch-4">Kapitel 4</a>) und jede obige Abschnitts- und Gleichungsnummer an ihrer Stelle geprüft.</li>
+<li>J. S. Heyl, <i>The Double Pendulum Fractal</i> (2008), <a href="https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf">https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf</a>, Gl. 4–10. Gelesen vom Thread zur Prüfung der Herleitungen.</li>
+<li>H. R. Dullin, „Melnikov's method applied to the double pendulum“, Z. Phys. B 93 (1994) 521; Preprint <a href="https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a>, Gl. (1)–(2) und §2. In diesem Thread gelesen.</li>
+<li>M. Z. Rafat, M. S. Wheatland, T. R. Bedding, „Dynamics of a double pendulum with distributed mass“, Am. J. Phys. 77 (2009), <a href="https://arxiv.org/abs/0812.0393">https://arxiv.org/abs/0812.0393</a>, Gl. 3, §III.B. Gelesen vom Thread zur Prüfung der Herleitungen.</li>
+<li>D. Cline, <i>Variational Principles in Classical Mechanics</i> (LibreTexts), §6.12 „Impulsive forces“, Gl. 6.79. Gelesen vom Thread zur Prüfung der Herleitungen.</li>
+<li>J. S. W. Lamb, J. A. G. Roberts, „Time-reversal symmetry in dynamical systems: a survey“, Physica D 112 (1998) 1; Abstract <a href="https://www.imperial.ac.uk/~jswlamb/papers/survey.abs">https://www.imperial.ac.uk/~jswlamb/papers/survey.abs</a>. Abstract gelesen vom Thread zur Prüfung der Herleitungen.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-2">
+<h3><span class="psec__n">02</span>Der Stoß und das Blatt der Stöße</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-2">Zurück zur Geschichte</a></p>
+<h4 id="s-2-4" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">2.4</span>Der Spiegel auf dem Blatt</h4>
+<p>Der Spiegel <a href="#eq-1-19">(1.19)</a> schickt den Zustand \((\mathbf 0, \mathbf p)\) nach \((\mathbf 0, -\mathbf p)\): Er bildet das Blatt auf sich selbst ab, durch eine halbe Drehung um seine Mitte. Das mit \(-\mathbf p\) gestoßene Pendel bewegt sich also als Spiegelbild des mit \(\mathbf p\) gestoßenen, und nach <a href="#eq-2-2">(2.2)</a> ist seine Spitze bei \((-x, y)\), wann immer die des anderen bei \((x, y)\) ist, weil \(x\) ungerade in den Winkeln ist und \(y\) gerade. <b>Jede Zeichnung in Abb. 13 ist das Links-rechts-Spiegelbild der Zeichnung in der Zelle, die ihr bezüglich der Mitte des Blatts gegenüberliegt.</b> Das ist das Erste, was ein Leser mit bloßem Auge prüfen kann.</p>
+<h4 id="s-2-5" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">2.5</span>Die Energie eines Stoßes auf dem Blatt</h4>
+<p>Die Energie, die ein Stoß gibt, ist \(K(\mathbf p) = \tfrac12\mathbf p^{\mathsf T}M_0^{-1}\mathbf p\), <a href="#eq-1-17">(1.17)</a>; für die gleichen Stäbe \(K = \tfrac67p_1^2 - \tfrac{18}{7}p_1p_2 + \tfrac{24}{7}p_2^2\), <a href="#eq-1-18">(1.18)</a>. Weil beim Stoß \(V = 0\) gilt, ist \(K\) die Energie \(E\) der ganzen folgenden Bewegung (<a href="#s-1-11">§1.11</a>). Zwei Tatsachen über \(K\) auf dem Blatt tragen den Rest der Geschichte.</p>
+<p><b>Die Steigung von \(K\) ist die Geschwindigkeit.</b> Leiten Sie <a href="#eq-1-17">(1.17)</a> ab: \(M_0^{-1}\) ist symmetrisch, also</p>
+<span class="peq" id="eq-2-3"></span>\[ \frac{\partial K}{\partial\mathbf p} = M_0^{-1}\mathbf p = \dot{\boldsymbol\theta}\big|_{\text{gleich nach dem Stoß}} . \tag{2.3} \]
+<p>Die Raten, mit denen sich die Stäbe zu drehen beginnen, sind die Steigung der Energie auf dem Blatt. Den Stoß um \(d\mathbf p\) zu ändern, ändert seine Energie um \(dK = \dot{\boldsymbol\theta}\cdot d\mathbf p\): Ein senkrecht zu \(\dot{\boldsymbol\theta}\) geänderter Stoß behält seine Energie.</p>
+<p><b>Stöße gleicher Energie liegen auf einer Ellipse.</b> \(K\) ist eine quadratische Form in \((p_1, p_2)\), und sie ist für jedes \(\mathbf p \ne 0\) positiv, weil sie eine kinetische Energie ist und keine Bewegung der Stäbe die kinetische Energie null hat (<a href="#s-1-8">§1.8</a>). Algebraisch: Die Matrix \(M_0^{-1}\) hat den positiven Diagonaleintrag \(B/(AB - C^2)\) und die positive Determinante \(1/(AB - C^2)\), und eine symmetrische 2 × 2-Matrix mit beidem ist positiv definit. Eine positive quadratische Form, gleich einer Konstanten gesetzt, ist eine Ellipse um den Ursprung. Schreiben Sie \(K = \mathbf p^{\mathsf T}G\,\mathbf p\) mit \(G = \tfrac12M_0^{-1}\); ihre zwei Hauptwerte \(G_+ &gt; G_-\) (die Eigenwerte von \(G\)) und deren Richtungen ergeben die Achsen der Ellipse: In Richtung von \(G_\mp\) reicht die Ellipse \(K = \text{const}\) bis \(\sqrt{K/G_\mp}\). Für die gleichen Stäbe, ausgerechnet in <a href="#ch-7">Kapitel 7</a> <a href="#eq-7-3">(7.3)</a>,</p>
+<span class="peq" id="eq-2-4"></span>\[ K = \text{const}:\ \text{eine Ellipse mit den Halbachsen}\ \sqrt{K/G_-}\ \text{und}\ \sqrt{K/G_+},\qquad
+G_\pm = \tfrac{15 \pm 9\sqrt2}{7} = 3.961,\ 0.3246\ \mathrm{(kg\,m^2)^{-1}},\qquad
+\text{lange Achse}\ \beta = 22.5^\circ\ \text{über der Achse}\ p_1\ \text{}. \tag{2.4} \]
+<p>Die lange Achse ist \(\sqrt{G_+/G_-} = 3.49\)-mal so lang wie die kurze. Entlang der langen Achse trägt ein Stoß für seine Größe die wenigste Energie, sodass ein Pendel dort bei gegebener Energie am stärksten gestoßen werden kann. Die drei Energien von <a href="#s-1-5">§1.5</a> sind drei solche ineinanderliegende Ellipsen: \(K = 9.8\) J (Halbachsen \(\sqrt{9.8/0.3246} = 5.49\) und \(\sqrt{9.8/3.961} = 1.57\ \mathrm{kg\,m^2/s}\)), 29.4 J und 39.2 J. Sie umreißen das Auge (<a href="#ch-6">Kapitel 6</a> <a href="#eq-6-1">(6.1)</a>); <a href="#ch-7">Kapitel 7</a> erklärt, warum die Ellipse geneigt ist, und der gemischte Term \(-\tfrac{18}{7}p_1p_2\) von <a href="#eq-1-18">(1.18)</a>, die Kopplung, ist der ganze Grund.</p>
+<h4 id="s-2-6" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">2.6</span>Zwei Seiten des Blatts</h4>
+<p>In welche Richtung startet der obere Stab? Nach <a href="#eq-1-12">(1.12)</a> bei \(\Delta = 0\) ist</p>
+<span class="peq" id="eq-2-5"></span>\[ \dot\theta_1 = \frac{B\,p_1 - C\,p_2}{AB - C^2}\quad\Big(= \tfrac{12}{7}p_1 - \tfrac{18}{7}p_2\ \text{für gleiche Stäbe}\Big),\qquad
+\dot\theta_1 = 0 \iff B\,p_1 = C\,p_2 \iff p_1 = \tfrac{C}{B}\,p_2 = \tfrac32\,p_2 . \tag{2.5} \]
+<p>Die Gerade \(p_1 = \tfrac32 p_2\), um \(\arctan(2/3) = 33.7°\) über der \(p_1\)-Achse, teilt das Blatt in zwei Hälften. Unterhalb und rechts von ihr ist \(Bp_1 &gt; Cp_2\), und der obere Stab startet nach rechts, \(\dot\theta_1 &gt; 0\); oberhalb und links startet er nach links. Das Rechenbeispiel von <a href="#ch-1">Kapitel 1</a>, \(\mathbf p = (3.03, 4.03)\), liegt auf der linken Seite: \(\tfrac{12}{7}\cdot3.03 - \tfrac{18}{7}\cdot4.03 = 5.19 - 10.36 &lt; 0\), also startet der obere Stab rückwärts, wie dort gefunden. <a href="#ch-4">Kapitel 4</a> braucht diese Teilung, weil sein Stroboskop die Durchgänge des oberen Stabs nur in einer Richtung zählt.</p>
+<h4 id="s-2-7" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">2.7</span>Der billigste Stoß</h4>
+<p>Wie wenig Energie muss ein Stoß aufwenden, um den unteren Stab mit einem gegebenen Impuls \(p_2\) um den Ellbogen in Drehung zu versetzen? Halten Sie \(p_2\) fest und variieren Sie \(p_1\). Nach <a href="#eq-2-3">(2.3)</a> ist \(\partial K/\partial p_1 = \dot\theta_1\), also ist \(K\) am kleinsten, wo \(\dot\theta_1 = 0\), auf der Geraden <a href="#eq-2-5">(2.5)</a>, und die zweite Ableitung \(\partial^2K/\partial p_1^2 = B/(AB - C^2) &gt; 0\) sagt, dass es ein Minimum ist. Setzen Sie \(p_1 = (C/B)\,p_2\) in <a href="#eq-1-17">(1.17)</a> ein:</p>
+\[ K = \frac{B\,\frac{C^2}{B^2}p_2^2 - 2C\,\frac{C}{B}p_2^2 + A\,p_2^2}{2(AB - C^2)} = \frac{p_2^2\,(A - C^2/B)}{2(AB - C^2)} = \frac{p_2^2\,(AB - C^2)/B}{2(AB - C^2)} , \]
+<span class="peq" id="eq-2-6"></span>\[ K_{\min}(p_2) = \frac{p_2^2}{2B}\quad\Big(= \tfrac32\,p_2^2\ \text{für gleiche Stäbe}\Big). \tag{2.6} \]
+<p><b>Bedeutung.</b> Der billigste Stoß lässt den oberen Stab in Ruhe. Dann dreht sich nur der untere Stab, um den Ellbogen, mit \(p_2 = B\dot\theta_2\) nach <a href="#eq-1-10">(1.10)</a>, und seine Energie ist \(\tfrac12B\dot\theta_2^2 = p_2^2/(2B)\): genau <a href="#eq-2-6">(2.6)</a>. Jede Bewegung des oberen Stabs ist zusätzliche Energie bei gleichem \(p_2\). Geometrisch geht die Gerade <a href="#eq-2-5">(2.5)</a> durch den obersten und den untersten Punkt jeder Ellipse <a href="#eq-2-4">(2.4)</a>: Im höchsten Punkt einer Ellipse muss die Steigung \(\partial K/\partial p_1\) verschwinden. Eine Ellipse der Energie \(K\) reicht also bis \(|p_2| = \sqrt{2BK}\) hinauf; für den Rand der Pupille, 9.8 J, ist das \(\sqrt{2\cdot\tfrac13\cdot9.8} = 2.56\ \mathrm{kg\,m^2/s}\). <a href="#ch-16">Kapitel 16</a> verwendet <a href="#eq-2-6">(2.6)</a> als unteren Rand, die Schale, der Wand der Stöße <a href="#eq-16-6">(16.6)</a>.</p>
+<p><b>Warum es gilt, in einem Satz.</b> Die Steigung der Energie auf dem Blatt ist die Anfangsgeschwindigkeit der Stäbe, <a href="#eq-2-3">(2.3)</a>, also ist die Energie bei fester Drehung des unteren Stabs dort am kleinsten, wo der obere Stab sich nicht zu drehen beginnt.</p>
+<h4 id="s-2-8" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">2.8</span>Proben</h4>
+<p><i>Einheiten.</i> In <a href="#eq-2-6">(2.6)</a> ist \(p_2^2/B\) gleich \((\mathrm{kg\,m^2/s})^2/(\mathrm{kg\,m^2}) = \mathrm J\). In <a href="#eq-2-5">(2.5)</a> ist \(Bp_1/(AB - C^2)\) gleich \(\mathrm{kg\,m^2}\cdot\mathrm{kg\,m^2/s}/(\mathrm{kg^2m^4}) = 1/\mathrm s\), eine Rate.</p>
+<p><i>Ein Grenzfall.</i> Ohne Kopplung, \(C = 0\), ist die Gerade <a href="#eq-2-5">(2.5)</a> gleich \(p_1 = 0\): Nur ein Stoß ohne \(p_1\) lässt den oberen Stab in Ruhe, wie es sein muss, wenn die Stäbe nicht gekoppelt sind. Die Energie <a href="#eq-1-17">(1.17)</a> ist dann \(K = p_1^2/(2A) + p_2^2/(2B)\), eine Summe der Energien zweier getrennter Stäbe ohne gemischten Term, also liegen die Achsen ihrer Ellipsen entlang \(p_1\) und \(p_2\), und sie sind nicht geneigt. Die Neigung kommt allein von \(C\).</p>
+<p><i>Zwei Wege zu einer Zahl.</i> Für die gleichen Stäbe bei \(p_2 = 2\) ergibt <a href="#eq-2-6">(2.6)</a> 6 J. Direkt aus <a href="#eq-1-18">(1.18)</a> bei \(p_1 = 3\), \(p_2 = 2\): \(\tfrac67\cdot9 - \tfrac{18}{7}\cdot6 + \tfrac{24}{7}\cdot4 = 7.71 - 15.43 + 13.71 = 6.00\) J. Dieselbe Zahl.</p>
+<h4 id="s-2-9" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">2.9</span>Rechenbeispiel: der Stoß des Schmetterlings</h4>
+<p>Der Stoß \(\mathbf p = (3.557,\ 12.211)\ \mathrm{kg\,m^2/s}\) zeichnet den Schmetterling aus Kapitel 13. (Er liegt 0.002 rechts von der Zellenspalte bei \(p_1 = 3.556\); die geschlossene Bahn wurde entlang dieser Spalte gesucht und hier gefunden, Kapitel 13.)</p>
+<ul>
+<li>Energie nach <a href="#eq-1-18">(1.18)</a>: \(\tfrac67(12.652) - \tfrac{18}{7}(43.435) + \tfrac{24}{7}(149.109) = 10.84 - 111.69 + 511.23 = 410.38\ \mathrm J\), das ist das 10.47-Fache der 39.2 J, die nötig sind, um beide Stäbe aufzurichten.</li>
+<li>Seite nach <a href="#eq-2-5">(2.5)</a>: \(\dot\theta_1 = \tfrac{12}{7}(3.557) - \tfrac{18}{7}(12.211) = 6.098 - 31.400 = -25.30\ \mathrm{rad/s}\): Der obere Stab startet rückwärts. Und \(\dot\theta_2 = \tfrac{36}{7}\big(-\tfrac12\cdot3.557 + \tfrac43\cdot12.211\big) = 74.59\ \mathrm{rad/s}\).</li>
+<li>Probe auf dem anderen Weg: \(K = \tfrac12\,\mathbf p\cdot\dot{\boldsymbol\theta} = \tfrac12\big(3.557\times(-25.30) + 12.211\times74.59\big) = \tfrac12(-90.0 + 910.8) = 410.4\ \mathrm J\). Dieselbe Zahl, bis auf die Rundung der Geschwindigkeiten.</li>
+<li>Der billigste Stoß mit demselben \(p_2\) kostet \(K_{\min} = \tfrac32(12.211)^2 = 223.7\ \mathrm J\), <a href="#eq-2-6">(2.6)</a>. Der Stoß des Schmetterlings bezahlt 186.7 J mehr, alles dafür, den oberen Stab rückwärts in Drehung zu versetzen.</li>
+</ul>
+<h4 id="ch-2-problems" class="pwork"><span class="pwork__k">Die Rechnung</span>Aufgaben</h4>
+<ol>
+<li>Wo schneidet der Rand der Pupille, \(K = 9.8\) J, die beiden Achsen des Blatts? Setzen Sie \(p_2 = 0\) in <a href="#eq-1-18">(1.18)</a>, dann \(p_1 = 0\). Warum ist die Ellipse breiter als hoch? (Lösungen: \(|p_1| = \sqrt{9.8\cdot7/6} = 3.38\), \(|p_2| = \sqrt{9.8\cdot7/24} = 1.69\ \mathrm{kg\,m^2/s}\). Ein Stoß mit \(p_2 = 0\) kostet \(K = p_1^2/(2\cdot\tfrac{7}{12})\), einer mit \(p_1 = 0\) kostet \(K = p_2^2/(2\cdot\tfrac{7}{48})\): Nach <a href="#eq-1-18">(1.18)</a> ist die Trägheit, auf die \(p_1\) allein trifft, \(\det M_0/B = A - C^2/B = 7/12\ \mathrm{kg\,m^2}\), die, auf die \(p_2\) allein trifft, \(\det M_0/A = B - C^2/A = 7/48\ \mathrm{kg\,m^2}\), viermal kleiner. \(p_2\) ist der Drehimpuls des leichten unteren Stabs um den Ellbogen; er braucht eine schnelle Drehung und damit viel Energie. Trägheiten im Verhältnis 4 machen die Ellipse doppelt so breit wie hoch.)</li>
+<li>Zeigen Sie aus <a href="#eq-1-18">(1.18)</a>, dass der Stoß, der den oberen Stab in Ruhe lässt, \(p_1 = \tfrac32p_2\), \(K = \tfrac32p_2^2\) hat und daher nach <a href="#eq-2-6">(2.6)</a> der billigste Stoß mit diesem \(p_2\) ist.</li>
+<li>Versetzen Sie nur den oberen Stab in Drehung, \(\mathbf p = (1,\ 0)\ \mathrm{kg\,m^2/s}\). Bestimmen Sie die Anfangsgeschwindigkeiten und zeigen Sie, dass die Spitze mit 0.86 m/s rückwärts startet. (Lösung: \(\dot\theta_1 = \tfrac{12}{7} = 1.71\), \(\dot\theta_2 = -\tfrac{18}{7} = -2.57\ \mathrm{rad/s}\); Geschwindigkeit der Spitze \(l_1\dot\theta_1 + l_2\dot\theta_2 = -0.86\ \mathrm{m/s}\).)</li>
+<li>Wiederholen Sie <a href="#s-2-7">§2.7</a> mit festem \(p_1\) und freiem \(p_2\). Zeigen Sie, dass der billigste Stoß nun den <b>unteren</b> Stab stillstehen lässt und \(p_1^2/(2A)\) kostet und dass die Ellipse der Energie \(K\) bis \(|p_1| = \sqrt{2AK}\) hinausreicht. (Lösung: Nach <a href="#eq-2-3">(2.3)</a> liegt das Minimum dort, wo \(\partial K/\partial p_2 = \dot\theta_2 = 0\). Dann ergibt <a href="#eq-1-10">(1.10)</a> bei \(\Delta = 0\) den Wert \(p_1 = A\dot\theta_1\), also \(K = \tfrac12A\dot\theta_1^2 = p_1^2/(2A)\). „Stillstehen“ heißt hier, dass sich der untere Stab nicht dreht: Er behält seine Richtung und wird vom Ellbogen mitgetragen. Sein Drehimpuls um den Ellbogen ist nicht null, \(p_2 = C\dot\theta_1\), weil sich der Ellbogen selbst bewegt. Für die gleichen Stäbe ist \(\sqrt{2AK} = \sqrt{8K/3}\), das sind 5.11 kg·m²/s bei 9.8 J.)</li>
+</ol>
+<h4 id="ch-2-data-and-checks" class="pwork"><span class="pwork__k">Die Rechnung</span>Daten und Proben</h4>
+<ol>
+<li>Algebra: <code>part1_checks.py</code> in diesem Ordner, Tags <code>2.K</code> <a href="#eq-1-18">(1.18)</a>, <code>2.tip</code> <a href="#eq-2-2">(2.2)</a>, <code>2.dK</code> <a href="#eq-2-3">(2.3)</a>, <code>2.G</code>, <code>2.pupil</code>, <code>2.ratio</code> <a href="#eq-2-4">(2.4)</a>, <code>2.sides</code>, <code>2.sidesn</code> <a href="#eq-2-5">(2.5)</a>, <code>2.Kmin</code>, <code>2.Kminn</code>, <code>2.Kmin2</code>, <code>2.pb4</code>, <code>2.two</code>, <code>2.top</code> <a href="#eq-2-6">(2.6)</a>, <code>2.pb5</code> (Aufgabe 4), <code>2.pb1</code>–<code>2.pb3</code> (die 410.385 J des Schmetterlings und die Aufgaben). Die Hauptwerte und die Neigung prüft außerdem <code>notes/fig13/readability/check_derivations.py</code>, Tags <code>(12)</code>, <code>(13)</code>, <code>(13)b</code> (Prüfung der Herleitungen, Abschnitt 2, Zeilen für Abschn. 7).</li>
+<li>Fenster und Zellen (Fakt: Seite, Abschn. 3): \(p_1\) von −35.56 bis +35.56, \(p_2\) von −20 bis +20 kg·m²/s; Zellmitten wie in §2.2 aufgeführt. Die halbe Breite 35.56 = 20 × 16/9 kg·m²/s ist die, die auch die Datendateien verwenden (Fakt: <code>tools/fig13/kaggle_fractal_deep.py</code> Zeile 33, <code>check_half=(35.5555555556, 20.0)</code>; <code>tools/fig13/kaggle_ratio_study.py</code> Zeile 41, <code>SI_P, ASPECT = 20.0, 16 / 9</code>; <code>tools/fig13/families_ground.py</code> Zeile 4), und die aufgeführten Mitten, ±3.556 … ±32.00 (der Schmetterling wurde auf der Spalte \(p_1 = 3.556\) gesucht; die dort gefundene geschlossene Bahn hat das verfeinerte \(p_1 = 3.557313\), <code>tools/fig13/release_check.py</code> Zeile 16), sind die dieses Fensters. Die Seite nennt dieses Fenster „Bereich \(P = 20\)“. Die Seite rundet auf 35.6; die Suche nach geschlossenen Bahnen behält Bahnen mit \(|p_1| \le 35.6\) (<code>tools/fig13/hunt.py</code> Zeile 130), eine Rundung, die ihren Filter nur um 0.04 erweitert.</li>
+<li>Die Zeichnung (Fakt: Seite, Abschn. 3 und 12): Reichweite 2 m = 0.4 der kürzeren Seite der Zelle; auf einem breiten Bildschirm steht die Höhe einer Zelle für 4 kg·m²/s Stoß und etwa 5 m Zeichnung; auf einem Telefon wird das Blatt quadratisch gezeichnet. Wie jede Marke gezeichnet wird, steht in <a href="#ch-b">Anhang B</a> <a href="#s-B-6">§B.6</a>.</li>
+<li>Abbildung: Abb. 13 selbst; ihre Schaltfläche „Energiegrenzen“ zeichnet die Ellipsen <a href="#eq-2-4">(2.4)</a> bei 9.8 J und 39.2 J (Seite, Abschn. 12).</li>
+</ol>
+<h4 id="ch-2-sources-used" class="pwork"><span class="pwork__k">Die Rechnung</span>Verwendete Quellen</h4>
+<ul class="prefs">
+<li>J. S. Heyl, <i>The Double Pendulum Fractal</i> (2008), Gl. 5–7 (dieselbe quadratische Form der Stoßenergie), <a href="https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf">https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf</a>. Vom Thread der Herleitungsprüfung gelesen.</li>
+<li>Hauptachsen einer quadratischen Form: D. Tong, <i>Classical Dynamics</i>, <a href="#s-2-6">§2.6</a> (dieselbe Diagonalisierung einer positiven quadratischen Form, dort für kleine Schwingungen verwendet), <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>. In diesem Thread gelesen.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-3">
+<h3><span class="psec__n">03</span>Kleine Schwingungen</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-3">Zurück zur Geschichte</a></p>
+<h4 id="s-3-2" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">3.2</span>Das Modell: nur die erste Ordnung behalten</h4>
+<p>„Klein“ heißt, dass die Winkel und die Geschwindigkeiten klein sind, sodass ein Produkt aus zweien von ihnen viel kleiner ist als jeder der beiden Faktoren. Die Hamiltonschen Gleichungen <a href="#eq-1-15">(1.15)</a> lauten</p>
+\[ \dot{\boldsymbol\theta} = M(\Delta)^{-1}\mathbf p,\qquad
+\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1,\qquad \dot p_2 = -C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_2\sin\theta_2 . \]
+<p>Gehen Sie sie Term für Term durch und behalten Sie nur die Terme erster Ordnung in den kleinen Größen \(\theta_i\), \(p_i\).</p>
+<ul>
+<li>\(\sin\theta_i = \theta_i - \theta_i^3/6 + \dots\), also \(\sin\theta_i \to \theta_i\).</li>
+<li>\(\cos\Delta = 1 - \Delta^2/2 + \dots\), also \(M(\Delta) \to M(0) = M_0\), und \(M(\Delta)^{-1}\mathbf p \to M_0^{-1}\mathbf p\); die Änderung ist \(\Delta^2\,\mathbf p\), also von dritter Ordnung.</li>
+<li>\(C\sin\Delta\,\dot\theta_1\dot\theta_2\) ist ein Produkt aus drei kleinen Größen: gestrichen.</li>
+</ul>
+<p>Übrig bleibt</p>
+<span class="peq" id="eq-3-1"></span>\[ \dot{\boldsymbol\theta} = M_0^{-1}\mathbf p,\qquad \dot{\mathbf p} = -U\boldsymbol\theta,\qquad U = \begin{pmatrix}U_1 &amp; 0\\ 0 &amp; U_2\end{pmatrix};\qquad
+\text{zusammen:}\quad M_0\,\ddot{\boldsymbol\theta} = -U\boldsymbol\theta . \tag{3.1} \]
+<p>Das ist das Newtonsche Gesetz für zwei Massen an Federn: \(M_0\) spielt die Rolle der Masse, \(U\) die der Steifigkeit. Dasselbe Ergebnis folgt aus der Energie <a href="#eq-1-8">(1.8)</a>, bis zur zweiten Ordnung behalten, \(\tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M_0\dot{\boldsymbol\theta} + \tfrac12\boldsymbol\theta^{\mathsf T}U\boldsymbol\theta\), da \(1 - \cos\theta_i \approx \theta_i^2/2\). Beachten Sie, wo die Kopplung sitzt: Die Schwerkraft zieht jeden Stab für sich zurück (\(U\) ist diagonal); die Stäbe sprechen nur über das Nebendiagonalelement \(C\) von \(M_0\) miteinander, die Kopplung. Das schnelle Flattern aus <a href="#s-3-1">§3.1</a> ist die sichtbar gewordene Kopplung.</p>
+<h4 id="s-3-3" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">3.3</span>Zwei Rhythmen</h4>
+<p>Suchen Sie eine Bewegung, bei der beide Stäbe mit einer einzigen Kreisfrequenz \(\omega\) schwingen, mit fester Form:</p>
+<span class="peq" id="eq-3-2"></span>\[ \boldsymbol\theta(t) = \begin{pmatrix}1\\ \Upsilon\end{pmatrix}\varsigma(t),\qquad \varsigma(t) = \hat\varsigma\,\sin\omega t . \tag{3.2} \]
+<p>Der obere Stab schwingt mit der Amplitude \(\hat\varsigma\), der untere \(\Upsilon\)-mal so weit; \(\varsigma(t)\) ist die <b>Normalkoordinate</b>. (Eine Bewegung, die an einem Umkehrpunkt beginnt, hat stattdessen \(\cos\omega t\); am Folgenden ändert sich nichts.)</p>
+<p>Dann gilt \(\ddot{\boldsymbol\theta} = -\omega^2\boldsymbol\theta\), und <a href="#eq-3-1">(3.1)</a> wird zu jeder Zeit zu \((U - \omega^2M_0)\,(1, \Upsilon)^{\mathsf T}\varsigma(t) = 0\), also \((U - \omega^2M_0)\,(1, \Upsilon)^{\mathsf T} = 0\). Eine 2 × 2-Matrix bildet einen von null verschiedenen Vektor nur dann auf null ab, wenn ihre Determinante verschwindet:</p>
+\[ \det(U - \omega^2M_0) = (U_1 - \omega^2A)(U_2 - \omega^2B) - \omega^4C^2 = 0 , \]
+<p>und ausmultipliziert,</p>
+<span class="peq" id="eq-3-3"></span>\[ (AB - C^2)\,\omega^4 - (AU_2 + BU_1)\,\omega^2 + U_1U_2 = 0 . \tag{3.3} \]
+<p>Das ist eine quadratische Gleichung in \(\omega^2\). Ihre beiden Lösungen sind positiv: Ihr Produkt \(U_1U_2/(AB - C^2)\) und ihre Summe \((AU_2 + BU_1)/(AB - C^2)\) sind positiv, weil \(AB - C^2 &gt; 0\) (<a href="#s-1-8">§1.8</a>). Also hat jedes Doppelpendel, mit beliebigen Stäben, genau zwei Rhythmen \(0 &lt; \omega_1 &lt; \omega_2\). (Tong <a href="#s-2-6">§2.6</a> Gl. (2.129) ist diese Gleichung für beliebig viele Koordinaten, geschrieben als \(V\mu = \omega^2T\mu\).)</p>
+<p><b>Gleiche Stäbe.</b> Setzen Sie \(A = \tfrac43\), \(B = \tfrac13\), \(C = \tfrac12\) (in \(m\,l^2\)) und \(U_1 = \tfrac32\), \(U_2 = \tfrac12\) (in \(m g l\)) ein und schreiben Sie \(\varpi = \omega^2 l/g\), die quadrierte Kreisfrequenz in Einheiten von \(g/l\). Dann ist \(AB - C^2 = \tfrac49 - \tfrac14 = \tfrac{7}{36}\) und \(AU_2 + BU_1 = \tfrac23 + \tfrac12 = \tfrac76\), und <a href="#eq-3-3">(3.3)</a> lautet \(\tfrac{7}{36}\varpi^2 - \tfrac76\varpi + \tfrac34 = 0\), oder, mit 36 multipliziert,</p>
+\[ 7\varpi^2 - 42\varpi + 27 = 0,\qquad \varpi = \frac{42 \pm \sqrt{42^2 - 4\cdot7\cdot27}}{14} = \frac{42 \pm \sqrt{1008}}{14} = 3 \pm \frac{6}{\sqrt7} , \]
+<p>weil \(\sqrt{1008} = 12\sqrt7\). Also \(\varpi_1 = 0.7322\), \(\varpi_2 = 5.2678\), und</p>
+<span class="peq" id="eq-3-4"></span>\[ \omega_1 = 0.856\,\sqrt{g/l},\qquad \omega_2 = 2.295\,\sqrt{g/l}\qquad\text{(gleiche Stäbe)}. \tag{3.4} \]
+<p><b>Die natürliche Uhr.</b> Den Maßstab all dieser Kreisfrequenzen setzt die Zeit</p>
+<span class="peq" id="eq-3-5"></span>\[ t_0 = \sqrt{l_1/g} = 0.31944\ \mathrm s\quad(l_1 = 1\ \mathrm m,\ g = 9.8\ \mathrm{m/s^2}), \tag{3.5} \]
+<p>die Zeit, die ein Stein braucht, um eine halbe Stablänge zu fallen (\(\tfrac12 g t_0^2 = l_1/2\)). Damit ist \(\omega_1 = 0.856/t_0 = 2.679\) rad/s und \(\omega_2 = 2.295/t_0 = 7.185\) rad/s: Das langsame Wiegen dauert \(2\pi/\omega_1 = 2.35\) s, das Flattern \(2\pi/\omega_2 = 0.87\) s. Das Flattern ist 2.68-mal so schnell.</p>
+<h4 id="s-3-4" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">3.4</span>Die beiden Formen</h4>
+<p>Die erste Zeile von \((U - \omega^2M_0)(1, \Upsilon)^{\mathsf T} = 0\) lautet \((U_1 - \omega^2A) - \omega^2C\,\Upsilon = 0\), also ist die Form jeder Eigenschwingung das Verhältnis</p>
+<span class="peq" id="eq-3-6"></span>\[ \Upsilon = \frac{U_1 - \omega^2A}{\omega^2C}\quad\Big(= \frac{3}{\varpi} - \frac83\ \text{für gleiche Stäbe}\Big). \tag{3.6} \]
+<p>Für die gleichen Stäbe ergibt \(\varpi_1 = 3 - 6/\sqrt7\) den Wert \(\Upsilon_1 = -\tfrac13 + \tfrac{2\sqrt7}{3} = +1.431\), und \(\varpi_2\) ergibt \(\Upsilon_2 = -\tfrac13 - \tfrac{2\sqrt7}{3} = -2.097\).</p>
+<ul>
+<li><b>Langsame Eigenschwingung</b>, \(\Upsilon_1 = +1.43\): Beide Stäbe neigen sich zur selben Seite, der untere 1.43-mal so weit. Das Pendel wiegt sich wie ein einziger gebogener Stock.</li>
+<li><b>Schnelle Eigenschwingung</b>, \(\Upsilon_2 = -2.10\): Die Stäbe neigen sich zu entgegengesetzten Seiten, der untere doppelt so weit. Der Ellbogen geht in die eine Richtung, die Spitze in die andere; der obere Stab schwingt halb so weit wie der untere.</li>
+</ul>
+<p>Die beiden Formen sind <b>orthogonal</b>, in einem Sinn, den die Massen festlegen. Nennen Sie die beiden Formen \(\boldsymbol\Upsilon_1 = (1, \Upsilon_1)\) und \(\boldsymbol\Upsilon_2 = (1, \Upsilon_2)\). Schreiben Sie die Gleichung für beide Eigenschwingungen auf, \(U\boldsymbol\Upsilon_1 = \omega_1^2M_0\boldsymbol\Upsilon_1\) und \(U\boldsymbol\Upsilon_2 = \omega_2^2M_0\boldsymbol\Upsilon_2\). Multiplizieren Sie die erste von links mit \(\boldsymbol\Upsilon_2^{\mathsf T}\), die zweite mit \(\boldsymbol\Upsilon_1^{\mathsf T}\), und ziehen Sie sie voneinander ab. Weil \(U\) und \(M_0\) symmetrisch sind, gilt \(\boldsymbol\Upsilon_2^{\mathsf T}U\boldsymbol\Upsilon_1 = \boldsymbol\Upsilon_1^{\mathsf T}U\boldsymbol\Upsilon_2\) und dasselbe für \(M_0\), also</p>
+<span class="peq" id="eq-3-7"></span>\[ 0 = (\omega_1^2 - \omega_2^2)\,\boldsymbol\Upsilon_1^{\mathsf T}M_0\,\boldsymbol\Upsilon_2\quad\Longrightarrow\quad \boldsymbol\Upsilon_1^{\mathsf T}M_0\,\boldsymbol\Upsilon_2 = 0,\quad\text{und dann}\quad \boldsymbol\Upsilon_1^{\mathsf T}U\boldsymbol\Upsilon_2 = 0 . \tag{3.7} \]
+<p>Probe mit Zahlen, \(\boldsymbol\Upsilon_i = (1, \Upsilon_i)\): \(\tfrac43 + \tfrac12(\Upsilon_1 + \Upsilon_2) + \tfrac13\Upsilon_1\Upsilon_2 = 1.3333 - 0.3333 - 1.0000 = 0\), da \(\Upsilon_1 + \Upsilon_2 = -\tfrac23\) und \(\Upsilon_1\Upsilon_2 = \tfrac19 - \tfrac{28}{9} = -3\).</p>
+<p><b>Warum das wichtig ist.</b> Jede kleine Bewegung ist eine Summe der beiden Eigenschwingungen, \(\boldsymbol\theta(t) = \varsigma_1(t)\,\boldsymbol\Upsilon_1 + \varsigma_2(t)\,\boldsymbol\Upsilon_2\). Setzen Sie das in die Energie ein; nach <a href="#eq-3-7">(3.7)</a> fällt jeder Kreuzterm \(\varsigma_1\varsigma_2\) heraus:</p>
+<span class="peq" id="eq-3-8"></span>\[ E = \sum_{i = 1, 2}\Big(\tfrac12\,\iota_i\,\dot\varsigma_i^2 + \tfrac12\,\iota_i\,\omega_i^2\,\varsigma_i^2\Big),\qquad \iota_i = \boldsymbol\Upsilon_i^{\mathsf T}M_0\,\boldsymbol\Upsilon_i,\quad \iota_i\omega_i^2 = \boldsymbol\Upsilon_i^{\mathsf T}U\boldsymbol\Upsilon_i . \tag{3.8} \]
+<p>Zwei getrennte Federn. Jede Eigenschwingung behält ihre eigene Energie \(E_i\) für immer, weil nichts in <a href="#eq-3-8">(3.8)</a> Energie von der einen zur anderen weitergibt. Das ist der ganze Inhalt von „zwei unabhängigen Schwingungen“.</p>
+<h4 id="s-3-5" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">3.5</span>Ein Stoß, in Eigenschwingungen zerlegt</h4>
+<p>Ein Stoß startet das Pendel bei \(\boldsymbol\theta = 0\), also startet jede Eigenschwingung bei \(\varsigma_i = 0\) und schwingt als \(\varsigma_i = \hat\varsigma_i\sin\omega_it\). Die Anfangsgeschwindigkeiten kommen aus dem Stoß, \(\dot{\boldsymbol\theta}(0) = M_0^{-1}\mathbf p\) nach <a href="#eq-1-12">(1.12)</a>. Zerlegen Sie sie entlang der Formen, \(\dot{\boldsymbol\theta}(0) = \dot\varsigma_{10}\boldsymbol\Upsilon_1 + \dot\varsigma_{20}\boldsymbol\Upsilon_2\); dann ist \(\hat\varsigma_i = \dot\varsigma_{i0}/\omega_i\) und \(E_i = \tfrac12\iota_i\dot\varsigma_{i0}^2\).</p>
+<p><b>Reine Eigenschwingungen.</b> Ein Stoß startet die langsame Eigenschwingung allein, wenn \(\dot{\boldsymbol\theta}(0) \propto \boldsymbol\Upsilon_1\), das heißt \(\mathbf p \propto M_0\boldsymbol\Upsilon_1\). Für die gleichen Stäbe ist das \(M_0\boldsymbol\Upsilon_1 = (\tfrac43 + \tfrac12\Upsilon_1,\ \tfrac12 + \tfrac13\Upsilon_1)\), die Richtung \(p_2/p_1 = 0.477\) auf dem Blatt; die schnelle Eigenschwingung allein braucht \(p_2/p_1 = -0.699\). Zwei Geraden durch die Mitte des Blatts. Nahe dieser Mitte erzeugen Stöße auf ihnen die beiden reinen Rhythmen; jeder andere sanfte Stoß erzeugt eine Mischung.</p>
+<p><b>Durchgerechnetes Beispiel.</b> Stoßen Sie nur den oberen Stab an, \(\mathbf p = (1, 0)\ \mathrm{kg\,m^2/s}\) (gleiche Stäbe, \(m = 1\) kg, \(l = 1\) m).</p>
+<ul>
+<li>Anfangsgeschwindigkeiten (Aufgabe 3 aus <a href="#ch-2">Kapitel 2</a>): \(\dot{\boldsymbol\theta}(0) = (\tfrac{12}{7},\ -\tfrac{18}{7}) = (1.714,\ -2.571)\) rad/s.</li>
+<li>Zerlegung: \(\dot\varsigma_{10} + \dot\varsigma_{20} = 1.714\) und \(1.431\,\dot\varsigma_{10} - 2.097\,\dot\varsigma_{20} = -2.571\). Aus der ersten folgt \(\dot\varsigma_{10} = 1.714 - \dot\varsigma_{20}\); in die zweite eingesetzt \(2.453 - 3.528\,\dot\varsigma_{20} = -2.571\), also \(\dot\varsigma_{20} = 1.424\) und \(\dot\varsigma_{10} = 0.290\) rad/s.</li>
+<li>Trägheiten der Eigenschwingungen: \(\iota_1 = \tfrac43 + \Upsilon_1 + \tfrac13\Upsilon_1^2 = 3.446\), \(\iota_2 = \tfrac43 + \Upsilon_2 + \tfrac13\Upsilon_2^2 = 0.702\) (kg·m²).</li>
+<li>Energien: \(E_1 = \tfrac12(3.446)(0.290)^2 = 0.145\) J, \(E_2 = \tfrac12(0.702)(1.424)^2 = 0.712\) J.</li>
+<li>Probe auf dem anderen Weg: Die Stoßenergie <a href="#eq-1-18">(1.18)</a> ist \(K = \tfrac67 = 0.857\) J, und \(0.145 + 0.712 = 0.857\) J. Dieselbe Zahl. 83 % der Energie gehen in das Flattern: Wer nur den oberen Stab in Drehung versetzt, bringt vor allem den unteren Stab dazu, gegen ihn zu knicken.</li>
+<li>Amplituden: \(\hat\varsigma_1 = 0.290/2.679 = 0.108\) rad, \(\hat\varsigma_2 = 1.424/7.185 = 0.198\) rad. Also \(|\theta_1| \le \hat\varsigma_1 + \hat\varsigma_2 = 0.31\) rad und \(|\theta_2| \le 1.431\hat\varsigma_1 + 2.097\hat\varsigma_2 = 0.57\) rad (33°).</li>
+</ul>
+<p>Bei 0.57 rad weicht \(\sin\theta\) um 5.3 % von \(\theta\) ab. Dieser Stoß, mit weniger als einem Zehntel der 9.8 J, die der untere Stab zum Überschlagen braucht, liegt schon am Rand dessen, was „klein“ bedeutet.</p>
+<h4 id="s-3-6" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">3.6</span>Warum sanfte Stöße regulär sind und wo das aufhört</h4>
+<p><b>Der Grund.</b> Im linearen Modell <a href="#eq-3-1">(3.1)</a> ist die Bewegung für immer durch vier Zahlen festgelegt: die beiden Energien der Eigenschwingungen \(E_1, E_2\) und die beiden Phasen. Jede Eigenschwingung ist eine Uhr mit eigenem Zeiger. Zwei Stöße, die sich ein wenig unterscheiden, starten die Uhren mit ein wenig verschiedener Amplitude und die Zeiger ein wenig auseinander, und sie bleiben ein wenig auseinander: Der Fehler wächst nicht, weil jede Uhr ihren eigenen gleichmäßigen Gang behält. In der Sprache von <a href="#ch-4">Kapitel 4</a> liegt jede Bewegung auf einem Torus, der durch seine beiden Wirkungen \(J_i = E_i/\omega_i\) <a href="#eq-4-10">(4.10)</a> festgelegt ist. Deshalb ist die Mitte von Abb. 13, wo die Stöße sanft sind, der ruhige Teil des Blatts.</p>
+<p><b>Die Grenzen.</b> Drei Effekte wachsen, wenn der Stoß härter wird.</p>
+<ol>
+<li><i>Die Rhythmen beginnen von der Größe der Schwingung abzuhängen.</i> Ein einfaches Pendel, weit ausgelenkt, braucht für jede Schwingung länger: \(T = T_0\,(1 + \theta_0^2/16 + \dots)\) für die Amplitude \(\theta_0\) (Fakt: Wikipedia, „Pendulum (mechanics)“, Abschnitt „Arbitrary-amplitude period“, Potenzreihe). Dasselbe geschieht mit beiden Eigenschwingungen des Doppelpendels. Im linearen Modell hängen die Kreisfrequenzen überhaupt nicht von den Energien ab, also ist diese „Verdrillung“ <a href="#eq-4-11">(4.11)</a> ganz und gar ein nichtlinearer Effekt.</li>
+<li><i>Die Eigenschwingungen beginnen, Energie auszutauschen.</i> Die gestrichenen Terme, \(\theta^3\) aus \(\sin\theta\), \(\Delta^2\) aus \(\cos\Delta\) und das Produkt \(C\sin\Delta\,\dot\theta_1\dot\theta_2\), enthalten sowohl \(\varsigma_1\) als auch \(\varsigma_2\), also zerfällt <a href="#eq-3-8">(3.8)</a> nicht mehr in zwei getrennte Federn.</li>
+<li><i>Die meisten Bewegungen bleiben regulär, aber nicht alle.</i> Bei Verdrillung und schwachem Austausch sagt das KAM-Theorem <a href="#eq-4-12">(4.12)</a>, dass die meisten der oben beschriebenen Tori überleben, leicht verbogen; zwischen ihnen erscheinen dünne Schichten chaotischer Bewegung, zuerst nahe bei Rhythmen in einfachem ganzzahligem Verhältnis. Folgerung: Das Chaos muss also nicht warten, bis ein Stab sich überschlagen kann (KAM sagt, welche Tori überleben; es sagt für sich allein nicht, wie breit die Schichten zwischen ihnen sind). Fakt: Für ein Doppelpendel aus zwei quadratischen Platten finden Rafat, Wheatland und Bedding die ersten chaotischen Bahnen bei einer Energie von etwa einem Viertel (0.24) der Energie, bei der sich die äußere Platte überschlagen kann, und Chaos im ganzen Schnitt bei etwa zwei Dritteln der Energie, bei der das die innere Platte kann; für ein einfaches Doppelpendel aus zwei Punktmassen finden sie das erste Chaos bei 0.42 der Überschlagsenergie der äußeren Masse (arXiv:0812.0393, §V.B und §V.C; in ihrer Einheit, einem Zwölftel aus Gewicht einer Platte mal ihrer Seitenlänge, sind das \(E \approx 4\) gegen 16.97, \(E \approx 25\) gegen 37.95 und \(E \approx 10\) gegen 24). Fakt: Der eigene Abschnitt 54 der Seite zählt Stöße, die sich zwischen 10 und 100 s trennen, „einige davon unter 9.8 J“.</li>
+</ol>
+<p><b>Was Abb. 13 sieht.</b> Die Leuchtkarte beobachtet jeden Stoß 6.67 s lang, weniger als drei langsame Schwingungen (6.67 s / 2.35 s = 2.8). Auf ihr gilt kein Stoß unter 9.8 J als chaotisch (Fakt: Seite, Abschn. 5, Anteilstabelle, 0.0 % unter 9.8 J). Folgerung: Die chaotischen Schichten sind dort dünn und langsam, also löst eine kurze Beobachtung mit einem winzigen Anfangsunterschied zwischen den Zwillingen sie nicht auf; das ist eine Aussage über die Karte, nicht über das Pendel. Die Kapitel 5 und 6 messen, wo sich die Zwillinge trennen <a href="#eq-5-3">(5.3)</a>, <a href="#eq-6-1">(6.1)</a>; <a href="#ch-10">Kapitel 10</a> verwendet <a href="#eq-3-3">(3.3)</a> entlang einer Kurve von Stabformen <a href="#eq-10-14">(10.14)</a>.</p>
+<p><b>Warum es gilt, in einem Satz.</b> Nahe dem tiefsten Punkt ist das Pendel zwei unabhängige Federn, und unabhängige Federn können einen kleinen Unterschied nicht verstärken; erst die nichtlinearen Terme, die mit dem Stoß wachsen, lassen die beiden Rhythmen aufeinander einwirken.</p>
+<h5>Proben</h5>
+<p><i>Einheiten.</i> In <a href="#eq-3-3">(3.3)</a> ist \(AB\,\omega^4\) gleich \(\mathrm{kg^2m^4\,s^{-4}}\) und \(U_1U_2\) gleich \(\mathrm J^2 = \mathrm{kg^2m^4\,s^{-4}}\); die Gleichung ist homogen.</p>
+<p><i>Grenzfall ohne Kopplung.</i> Mit \(C = 0\) zerfällt <a href="#eq-3-3">(3.3)</a> in \((U_1 - \omega^2A)(U_2 - \omega^2B) = 0\): zwei getrennte Pendel mit \(\omega^2 = U_1/A\) und \(U_2/B\). Für einen homogenen Stab an einem Gelenk ist \(U/I = (mg\,l/2)/(ml^2/3) = 3g/(2l)\), der „Stab schwingt wie ein einfaches Pendel von zwei Dritteln seiner Länge“ (unsere Übersetzung) aus Wikipedia, „Pendulum (mechanics)“, Abschnitt „Compound pendulum“.</p>
+<p><i>Grenzfall Punktmassen.</i> Für zwei gleiche Punktmassen an masselosen Stäben ist \(A = 2\), \(B = C = 1\) (in \(ml^2\)), \(U_1 = 2\), \(U_2 = 1\) (in \(mgl\)), und <a href="#eq-3-3">(3.3)</a> ergibt \(\varpi^2 - 4\varpi + 2 = 0\), \(\omega^2 = (2 \mp \sqrt2)\,g/l\): Tongs Ergebnis, §2.6.1.</p>
+<h4 id="ch-3-problems" class="pwork"><span class="pwork__k">Die Rechnung</span>Aufgaben</h4>
+<ol>
+<li>Zeigen Sie, dass die langsame Eigenschwingung langsamer ist als ein einzelner homogener Stab der Länge \(l_1 + l_2 = 2l\), der am Gelenk hängt und die Kreisfrequenz \(\sqrt{3g/(2\cdot2l)} = 0.866\sqrt{g/l}\) hat. (Lösung: Setzen Sie die gerade Form \(\boldsymbol\Upsilon = (1, 1)\) in das Verhältnis \(\boldsymbol\Upsilon^{\mathsf T}U\boldsymbol\Upsilon/\boldsymbol\Upsilon^{\mathsf T}M_0\boldsymbol\Upsilon = (\tfrac32 + \tfrac12)/(\tfrac43 + 1 + \tfrac13) = \tfrac34\) ein, also \(\omega = 0.866\sqrt{g/l}\), der gerade Stab. Das \(\omega_1^2\) der langsamen Eigenschwingung ist der kleinste Wert, den dieses Verhältnis über alle Formen annimmt, also kann es durch Biegen des Stocks zu \(\Upsilon_1 = 1.43\) nur sinken: \(0.856 &lt; 0.866\).)</li>
+<li>Bestimmen Sie den Stoß auf dem Blatt mit der Energie 0.1 J, der die langsame Eigenschwingung allein startet, mit \(p_1 &gt; 0\). (Lösung: Richtung \(p_2 = 0.477\,p_1\); nach <a href="#eq-1-18">(1.18)</a> ist \(K = p_1^2(\tfrac67 - \tfrac{18}{7}0.477 + \tfrac{24}{7}0.477^2) = 0.410\,p_1^2\), also \(p_1 = 0.494\), \(p_2 = 0.236\ \mathrm{kg\,m^2/s}\).)</li>
+<li>Warum steckt der Stoß \(\mathbf p = (1, 0)\) aus <a href="#s-3-5">§3.5</a> den größten Teil seiner Energie in die schnelle Eigenschwingung, obwohl er nur den oberen Stab anstößt? (Lösung: Er erzeugt \(\dot\theta_2 &lt; 0\) gegen \(\dot\theta_1 &gt; 0\), durch die Kopplung; entgegengesetztes Drehen ist die Form der schnellen Eigenschwingung.)</li>
+</ol>
+<h4 id="ch-3-data-and-checks" class="pwork"><span class="pwork__k">Die Rechnung</span>Daten und Proben</h4>
+<ol>
+<li>Algebra: <code>part1_checks.py</code> in diesem Ordner, Tags <code>3.lin</code> <a href="#eq-3-1">(3.1)</a>, <code>3.modes</code> <a href="#eq-3-3">(3.3)</a>, <code>3.eq</code>, <code>3.roots</code>, <code>3.w</code> <a href="#eq-3-4">(3.4)</a>, <code>3.t0</code>, <code>3.wrad</code> <a href="#eq-3-5">(3.5)</a>, <code>3.shape</code> <a href="#eq-3-6">(3.6)</a>, <code>3.orth</code> <a href="#eq-3-7">(3.7)</a>, <code>3.tong</code>, <code>3.p90</code>, <code>3.ex</code> (durchgerechnetes Beispiel), <code>3.pb1</code>, <code>3.pb2</code> (Aufgaben), dazu die ausgegebenen Zeilen für Amplituden, Richtungen der reinen Eigenschwingungen und den Sinusfehler von 5.3 %. Alle bestanden. Gleichung (90) der Seite, Abschn. 53: Auf der Kurve \(m_2l_2 = m_1l_1\) ist <a href="#eq-3-3">(3.3)</a> mit den Koeffizienten (89) der Seite genau deren (90), und bei dem \(s = 1\) der Seite ergibt sie wieder 0.856 und 2.295 (Tag <code>3.p90</code>); <a href="#ch-10">Kapitel 10</a> <a href="#eq-10-14">(10.14)</a> verwendet <a href="#eq-3-3">(3.3)</a> auf dieser Kurve in eigenen Buchstaben.</li>
+<li>Der chaotische Anteil von 0.0 % unter 9.8 J und die Beobachtung von 6.67 s stammen von der Seite (Abschn. 5, Anteilstabelle; notation.md §7, Leuchtkarte).</li>
+</ol>
+<h4 id="ch-3-sources-used" class="pwork"><span class="pwork__k">Die Rechnung</span>Verwendete Quellen</h4>
+<ul class="prefs">
+<li>D. Tong, <i>Classical Dynamics</i>, <a href="#s-2-6">§2.6</a> Gl. (2.129) (Eigenschwingungen, \(V\mu = \omega^2T\mu\)), §2.6.1 (Doppelpendel aus Punktmassen, \(\omega^2 = (2 \mp \sqrt2)g/l\)), <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>. In diesem Thread gelesen (Kopie auf davidtong.org).</li>
+<li>Wikipedia, „Pendulum (mechanics)“, Abschnitte „Arbitrary-amplitude period“ (\(T = T_0(1 + \theta_0^2/16 + \dots)\)) und „Compound pendulum“ (homogener Stab, äquivalente Länge \(\tfrac23\ell\)), <a href="https://en.wikipedia.org/wiki/Pendulum_(mechanics)">https://en.wikipedia.org/wiki/Pendulum_(mechanics)</a>, Version 1381752772. In diesem Thread gelesen.</li>
+<li>M. Z. Rafat, M. S. Wheatland, T. R. Bedding, <i>Dynamics of a double pendulum with distributed mass</i>, Am. J. Phys. 77 (2009), §IV Gl. (21) (die Energieeinheit, \(\tfrac1{12}m_2gL\)), §V.B (erstes Chaos bei \(E \approx 4\)–4.5, unterhalb von \(E_1 = 16.97\); globales Chaos bei \(E \approx 25\), unterhalb von \(E_2 = 37.95\)), §V.C (einfaches Doppelpendel: erstes Chaos bei \(E_{c,s} \approx 10\), \(E_{c,s}/E_{1,s} \approx 0.42\)), <a href="https://arxiv.org/abs/0812.0393">https://arxiv.org/abs/0812.0393</a>. Vom Thread der Herleitungsprüfung gelesen; §IV–§V beim kalten Gegenlesen am 12. Dezember 2026 erneut gelesen.</li>
+<li>J. D. Meiss, „Hamiltonian systems“, Scholarpedia 2(8):1943 (2007), Abschnitt KAM (Twist-Bedingung; Inselketten und chaotische Schichten), <a href="http://www.scholarpedia.org/article/Hamiltonian_systems">http://www.scholarpedia.org/article/Hamiltonian_systems</a>. In diesem Thread gelesen.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-4">
+<h3><span class="psec__n">04</span>Der Phasenraum in einem Kapitel</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-4">Zurück zur Geschichte</a></p>
+<h4 id="s-4-2" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">4.2</span>Der Fluss und der Boden</h4>
+<p>Schreiben Sie die Hamiltonschen Gleichungen <a href="#eq-1-14">(1.14)</a> als eine einzige Gleichung für den Zustand:</p>
+<span class="peq" id="eq-4-1"></span>\[ \dot{\mathbf z}(\mathbf z) = \Big(\frac{\partial H}{\partial p_1},\ \frac{\partial H}{\partial p_2},\ -\frac{\partial H}{\partial\theta_1},\ -\frac{\partial H}{\partial\theta_2}\Big). \tag{4.1} \]
+<p>Dieses <b>Geschwindigkeitsfeld</b> \(\dot{\mathbf z}(\mathbf z)\) ist der Wind der Wetterkarte, und ihm von einem Anfangszustand aus zu folgen, ist der <b>Fluss</b>. Zwei Bewegungen kreuzen sich nie: An einer Kreuzung hätte derselbe Zustand zwei Zukünfte, was <a href="#eq-4-1">(4.1)</a> verbietet.</p>
+<p>Die Energie \(H\) ändert sich entlang des Flusses nicht (<a href="#s-1-9">§1.9</a>): \(\dot H = \sum_i(\partial H/\partial\theta_i)\dot\theta_i + (\partial H/\partial p_i)\dot p_i = \sum_i(\partial H/\partial\theta_i)(\partial H/\partial p_i) - (\partial H/\partial p_i)(\partial H/\partial\theta_i) = 0\). Also verlässt eine Bewegung nie die Menge</p>
+<span class="peq" id="eq-4-2"></span>\[ \text{der Boden:}\qquad H(\mathbf z) = E, \tag{4.2} \]
+<p>eine dreidimensionale Fläche im vierdimensionalen Raum, eine für jede Energie. Jeder Stoß beginnt auf dem Boden \(E = K\) seiner eigenen Stoßenergie (<a href="#s-1-11">§1.11</a>). Stellen Sie sich einen Stapel von Flächen vor, eine für jede Energie, die einander nie schneiden: Jede Bewegung läuft für immer auf einer von ihnen.</p>
+<h4 id="s-4-3" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">4.3</span>Der Fluss erhält das Volumen (Satz von Liouville)</h4>
+<p>Nehmen Sie nicht einen Anfangszustand, sondern ein kleines Klümpchen davon, einen Tintentropfen im Wind. Das Klümpchen bewegt sich, wird gestreckt und gefaltet, aber sein vierdimensionales Volumen ändert sich nicht.</p>
+<p><b>Warum.</b> Das Volumen eines kleinen Klümpchens ändert sich mit der Rate (Ausfluss minus Zufluss pro Volumeneinheit) × Volumen, und diese Rate ist die Divergenz des Windes:</p>
+<span class="peq" id="eq-4-3"></span>\[ \nabla\cdot\dot{\mathbf z} = \sum_{i}\Big(\frac{\partial\dot\theta_i}{\partial\theta_i} + \frac{\partial\dot p_i}{\partial p_i}\Big)
+= \sum_i\Big(\frac{\partial^2H}{\partial\theta_i\,\partial p_i} - \frac{\partial^2H}{\partial p_i\,\partial\theta_i}\Big) = 0,\qquad\text{also}\qquad \det\Phi(t) = 1 . \tag{4.3} \]
+<p>Hier ist \(\Phi(t) = \partial\mathbf z(t)/\partial\mathbf z(0)\) die Jacobi-Matrix des Flusses: Eine kleine Änderung \(\delta\mathbf z(0)\) des Anfangs wird zu \(\delta\mathbf z(t) = \Phi(t)\,\delta\mathbf z(0)\), und \(\det\Phi\) ist der Faktor, um den kleine Volumina wachsen. Der Schritt von \(\nabla\cdot\dot{\mathbf z} = 0\) zu \(\det\Phi = 1\): \(\Phi\) gehorcht \(\dot\Phi = D\dot{\mathbf z}\,\Phi\) mit \(\Phi(0) = 1\), und für jede solche Matrix gilt \(\frac{d}{dt}\det\Phi = \operatorname{tr}(D\dot{\mathbf z})\det\Phi\); die Spur von \(D\dot{\mathbf z}\) ist die Divergenz, null, also bleibt \(\det\Phi\) gleich 1.</p>
+<p><b>Bedeutung.</b> Der Fluss gleicht einer inkompressiblen Flüssigkeit. Er kann ein Klümpchen in einer Richtung nur zusammendrücken, indem er es in einer anderen streckt. Es gibt keinen Ort, an dem sich Bewegungen ansammeln könnten: Ein Hamiltonsches System hat keinen Attraktor, keinen Zustand, in den alle benachbarten Bewegungen fallen. Das ist der Unterschied zwischen dem reibungsfreien Pendel und jedem wirklichen. (Fakt: Tong, <a href="#s-4-2">§4.2</a>, „Der Satz von Liouville besagt, dass die Fläche des Phasenraums unter jeder Hamiltonschen Zeitentwicklung invariant ist“ (unsere Übersetzung), in den Worten von §4.6.1; Meiss, Scholarpedia, „Hamiltonian systems“, Abschnitt zum Satz von Liouville.)</p>
+<p><b>Mehr als das Volumen.</b> Der Fluss erhält etwas Feineres als das Volumen (<a href="#s-4-5">§4.5</a> braucht dieses Ergebnis; nur der schrittweise Beweis <a href="#eq-4-4">(4.4)</a> darf übersprungen werden ★). Nehmen Sie eine geschlossene Schleife von Zuständen und tragen Sie jeden Punkt gleich lange mit dem Fluss mit. Das Integral \(\oint\mathbf p\cdot d\boldsymbol\theta\) ändert sich nicht:</p>
+<span class="peq" id="eq-4-4"></span>\[ \frac{d}{dt}\oint\mathbf p\cdot d\boldsymbol\theta = \oint\big(\dot{\mathbf p}\cdot d\boldsymbol\theta + \mathbf p\cdot d\dot{\boldsymbol\theta}\big)
+= \oint\big(\dot{\mathbf p}\cdot d\boldsymbol\theta - \dot{\boldsymbol\theta}\cdot d\mathbf p\big)
+= -\oint\Big(\frac{\partial H}{\partial\boldsymbol\theta}\cdot d\boldsymbol\theta + \frac{\partial H}{\partial\mathbf p}\cdot d\mathbf p\Big) = -\oint dH = 0 . \tag{4.4} \]
+<p>Der zweite Schritt wälzt die Ableitung durch partielle Integration von \(d\dot{\boldsymbol\theta}\) ab, was auf einer geschlossenen Schleife keinen Randterm hinterlässt; der dritte verwendet <a href="#eq-4-1">(4.1)</a>. \(\oint\mathbf p\cdot d\boldsymbol\theta\) ist eine Summe von Flächen, eine in jeder Ebene \((\theta_i, p_i)\) aus einer Koordinate und ihrem Impuls (nach dem Satz von Green), also sagt <a href="#eq-4-4">(4.4)</a>, dass der Fluss die Summe der Flächen erhält, die eine Schleife in den beiden Ebenen \((\theta_1, p_1)\) und \((\theta_2, p_2)\) umschließt. Werden die Punkte der Schleife zu verschiedenen Zeiten genommen, gilt dasselbe für \(\oint(\mathbf p\cdot d\boldsymbol\theta - H\,dt)\) (Fakt: Meiss, Scholarpedia, „Hamiltonian systems“, Gl. (9), die Poincaré-Cartan-Integralinvariante). Das ist es, was <a href="#s-4-5">§4.5</a> verwendet.</p>
+<h4 id="s-4-4" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">4.4</span>Das Stroboskop, das Buchblatt und das Buch</h4>
+<p>Eine vierdimensionale Bewegung lässt sich nicht zeichnen. Ein Kunstgriff von Poincaré macht sie flach.</p>
+<p><b>Das Bild.</b> Eine Tänzerin, im Stroboskoplicht fotografiert: Jeder Blitz hält sie in einem Augenblick fest, und hundert Blitze auf einer Platte zeigen ihren ganzen Tanz auf einen Blick (Seite, Abschn. 44).</p>
+<p><b>Das Stroboskop.</b> Blitzen Sie jedes Mal, wenn der obere Stab senkrecht nach unten durchgeht und dabei vorwärts schwingt, und notieren Sie, wo der untere Stab ist und wie er sich dreht:</p>
+\[ \text{Blitz:}\quad \theta_1 = 0,\ \ \dot\theta_1 &gt; 0;\qquad\text{notiere}\ (\theta_2,\ p_2). \]
+<p>Bei einem Blitz ist \(\theta_1 = 0\) bekannt, und \((\theta_2, p_2)\) werden notiert; die vierte Zahl, \(p_1\), wird durch die Energie festgelegt. Mit \(\theta_1 = 0\) ist die Winkeldifferenz \(\Delta = \theta_2\), die Lageenergie ist \(U_2(1 - \cos\theta_2)\), und <a href="#eq-1-13">(1.13)</a> lautet</p>
+<span class="peq" id="eq-4-5"></span>\[ E = \frac{B\,p_1^2 - 2C\cos\theta_2\,p_1p_2 + A\,p_2^2}{2\det M(\theta_2)} + U_2(1 - \cos\theta_2),\qquad \det M(\theta_2) = AB - C^2\cos^2\theta_2 . \tag{4.5} \]
+<p><b>Ihre beiden Lösungen.</b> Schreiben Sie \(T = E - U_2(1 - \cos\theta_2)\): die Energie, die in dieser Stellung für Bewegung übrig bleibt, also die kinetische Energie beim Blitz. Multiplizieren Sie <a href="#eq-4-5">(4.5)</a> mit \(2\det M\) und ordnen Sie nach Potenzen von \(p_1\):</p>
+\[ B\,p_1^2 - 2C\cos\theta_2\,p_2\;p_1 + \big(A\,p_2^2 - 2\det M\,T\big) = 0 . \]
+<p>Die Lösungsformel für quadratische Gleichungen ergibt \(p_1 = \big[C\cos\theta_2\,p_2 \pm \sqrt{C^2\cos^2\theta_2\,p_2^2 - B(Ap_2^2 - 2\det M\,T)}\big]/B\). Unter der Wurzel steht \(C^2\cos^2\theta_2\,p_2^2 - AB\,p_2^2 = -\det M\,p_2^2\), also</p>
+<span class="peq" id="eq-4-6"></span>\[ p_1 = \frac{C\cos\theta_2\,p_2 \pm \sqrt{\det M(\theta_2)\,\big(2BT - p_2^2\big)}}{B} . \tag{4.6} \]
+<p>Welche Lösung ist welche? Nach <a href="#eq-1-12">(1.12)</a> ist \(\dot\theta_1 = (B\,p_1 - C\cos\theta_2\,p_2)/\det M\). Setzen Sie <a href="#eq-4-6">(4.6)</a> ein: Das \(C\cos\theta_2\,p_2\) hebt sich weg, und</p>
+<span class="peq" id="eq-4-7"></span>\[ \dot\theta_1 = \pm\sqrt{\frac{2BT - p_2^2}{\det M(\theta_2)}} . \tag{4.7} \]
+<p>Das obere Vorzeichen gehört zum Vorwärtsdurchgang, das untere zum Rückwärtsdurchgang. Die Regel des Stroboskops „\(\dot\theta_1 &gt; 0\)“ wählt also die Lösung \(+\), und das notierte Paar \((\theta_2, p_2)\) legt den ganzen Zustand fest.</p>
+<p><b>Das Buchblatt.</b> Bei einer Energie \(E\) füllen die notierten Punkte das Gebiet, in dem die Wurzel reell ist, \(p_2^2 \le 2BT\), das heißt</p>
+\[ p_2^2 \le 2B\big[E - U_2(1 - \cos\theta_2)\big] . \]
+<p>Dieses Gebiet ist das <b>Buchblatt</b> der Energie \(E\): ein Band über \(-\pi &lt; \theta_2 \le \pi\), am breitesten bei \(\theta_2 = 0\), am schmalsten bei \(\theta_2 = \pi\). Auf seinem Rand ist \(\dot\theta_1 = 0\): Der obere Stab geht in Ruhe durch den tiefsten Punkt. Bei \(\theta_2 = 0\) ist der Rand \(E = p_2^2/(2B)\), der billigste Stoß \(K_{\min}\) aus <a href="#eq-2-6">(2.6)</a>: Der Rand des Buchblatts und die Schüssel aus <a href="#ch-2">Kapitel 2</a> sind dieselbe Kurve. Ist \(E &lt; 2U_2\), kann der untere Stab nicht senkrecht nach oben gelangen, und das Buchblatt reicht nicht bis \(\theta_2 = \pi\). Stapeln Sie die Buchblätter nach der Energie, und Sie erhalten das <b>Buch</b>, den dreidimensionalen Raum \((\theta_2, p_2, E)\); <a href="#ch-16">Kapitel 16</a> stellt das Blatt der Stöße als Wand <a href="#eq-16-6">(16.6)</a> hinein.</p>
+<p><b>Rückwärtsdurchgänge, gespiegelt.</b> Ein Rückwärtsdurchgang im Zustand \((0, \theta_2, p_1, p_2)\) ist nach der Spiegelung <a href="#eq-1-19">(1.19)</a> ein Vorwärtsdurchgang der gespiegelten Bewegung bei \((0, -\theta_2, -p_1, -p_2)\). Wer also einen Rückwärtsdurchgang bei \((-\theta_2, -p_2)\) notiert, zeichnet einen Vorwärtsdurchgang einer echten Bewegung auf demselben Buchblatt, und das Stroboskop kann beide Durchgänge nutzen, ohne die Regel zu verlassen. Das eigene Schnittbild von Abb. 13 tut genau das (wie es gezeichnet wird, steht in <a href="#ch-b">Anhang B</a> <a href="#s-B-6">§B.6</a>).</p>
+<p>Das Stroboskop ist das, was andere Bücher einen <b>Poincaré-Schnitt</b> nennen; das Wort „Stroboskop“ steht hier, damit das englische Wort „section“ den Abschnitten dieses Textes vorbehalten bleibt. <a href="#film-14">Film 14</a>, „Ein Stoß, eine Karte, ein Buch“ (Seite, Abschn. 43), zeigt das Stroboskop beim Blitzen und die Buchblätter beim Stapeln.</p>
+<h4 id="s-4-5" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">4.5</span>Die Rückkehrabbildung erhält die Fläche</h4>
+<p>Folgt man dem Fluss von einem Blitz zum nächsten, so erhält man eine Abbildung des Buchblatts auf sich selbst:</p>
+<span class="peq" id="eq-4-8"></span>\[ \mathcal P:\ (\theta_2,\ p_2)_n \mapsto (\theta_2,\ p_2)_{n+1},\qquad D\mathcal P = \frac{\partial(\theta_2, p_2)_{n+1}}{\partial(\theta_2, p_2)_n},\qquad \det D\mathcal P = 1 . \tag{4.8} \]
+<p><b>Warum die Determinante 1 ist.</b> Zeichnen Sie eine kleine geschlossene Schleife auf das Buchblatt. Ihre Punkte haben dieselbe Energie und \(\theta_1 = 0\). Tragen Sie jeden Punkt entlang seiner Bewegung bis zu seinem nächsten Blitz: Das Bild ist eine Schleife auf demselben Buchblatt, deren Punkte zu verschiedenen Zeiten erreicht werden. Nach der Poincaré-Cartan-Invariante (<a href="#s-4-3">§4.3</a>) ist \(\oint(\mathbf p\cdot d\boldsymbol\theta - H\,dt)\) auf beiden Schleifen gleich. Auf einem Buchblatt verschwinden zwei Terme: \(d\theta_1 = 0\), da jeder Punkt \(\theta_1 = 0\) hat; und \(\oint H\,dt = E\oint dt = 0\), da auf der ganzen Schleife \(H = E\) gilt und \(t\) zu seinem Anfang zurückkehrt. Übrig bleibt \(\oint p_2\,d\theta_2\), die Fläche, die die Schleife in der Ebene \((\theta_2, p_2)\) umschließt. Die Schleife und ihr Bild umschließen also dieselbe Fläche, für jede kleine Schleife, und eine Abbildung, die jede kleine Fläche erhält, hat \(\det D\mathcal P = 1\). (Fakt: Meiss, Scholarpedia, „Hamiltonian systems“, Abschnitt über Poincaré-Abbildungen: Für den Schnitt \(q_n = 0\), \(\dot q_n &gt; 0\), \(H = E\) ist „die resultierende Rückkehrabbildung auf Q symplektisch“ (unsere Übersetzung); in zwei Dimensionen heißt das flächenerhaltend.)</p>
+<p><b>Wo es gilt und wo nicht.</b> Das Argument hat benutzt, dass das notierte Paar eine Koordinate und <i>ihr eigener</i> Impuls ist, ein konjugiertes Paar. In \((\theta_2, p_2)\) erhält die Rückkehrabbildung die Fläche exakt. In einem Paar, das nicht konjugiert ist, etwa \((\theta_2, p_1)\), muss sie das nicht; an einem Fixpunkt hat sie trotzdem die Determinante 1, im Allgemeinen aber nicht (Datennotiz 3). <a href="#ch-12">Kapitel 12</a> wendet <a href="#eq-4-8">(4.8)</a> auf geschlossene Bahnen an und gibt das Gewicht an, das die eine Fläche in die andere umrechnet <a href="#eq-12-7">(12.7)</a>.</p>
+<h4 id="s-4-6" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">4.6</span>Multiplikatoren kommen paarweise</h4>
+<p>Ein <b>Fixpunkt</b> von \(\mathcal P\) ist ein Punkt, der nach einem Blitz zu sich selbst zurückkehrt: eine geschlossene Bahn des Pendels. In seiner Nähe wirkt \(\mathcal P\) auf eine kleine Verschiebung wie die 2 × 2-Matrix \(D\mathcal P\). Ihre Eigenwerte, die <b>Multiplikatoren</b> \(\Lambda\), sagen, was mit einer kleinen Verschiebung in einer Runde geschieht: Entlang eines Eigenvektors wird sie mit \(\Lambda\) multipliziert. Die Eigenwerte einer 2 × 2-Matrix lösen \(\Lambda^2 - (\text{Spur})\,\Lambda + \text{Determinante} = 0\). Mit \(\det D\mathcal P = 1\) aus <a href="#eq-4-8">(4.8)</a>:</p>
+<span class="peq" id="eq-4-9"></span>\[ \Lambda^2 - (\operatorname{tr}D\mathcal P)\,\Lambda + 1 = 0,\qquad \Lambda_+\Lambda_- = 1 . \tag{4.9} \]
+<p>Das Produkt der Lösungen einer quadratischen Gleichung ist ihr konstanter Term. Die Multiplikatoren kommen also als \(\Lambda\) und \(1/\Lambda\), und abgesehen vom Grenzfall \(|\operatorname{tr}| = 2\) (eine doppelte Lösung \(\Lambda = \pm1\)) gibt es zwei Arten von Fixpunkten:</p>
+<ul>
+<li>\(|\operatorname{tr}| &lt; 2\): Die Lösungen sind ein komplexes Paar, \(\Lambda_\pm = \tfrac12\operatorname{tr} \pm \tfrac{i}{2}\sqrt{4 - \operatorname{tr}^2}\), beide vom Betrag 1. Im linearen Bild kreist ein benachbarter Punkt um den Fixpunkt: <b>linear stabil</b> (elliptisch). Folgerung: Mit Verdrillung (<a href="#s-4-8">§4.8</a>) ist der Fixpunkt die Mitte einer Insel aus Schleifen (Datennotiz 3).</li>
+<li>\(|\operatorname{tr}| &gt; 2\): Die Lösungen sind reell, \(\Lambda\) und \(1/\Lambda\) mit \(|\Lambda| &gt; 1\). Ein benachbarter Punkt wird in einer Richtung pro Runde um \(\Lambda\) weggedrückt und in der anderen zusammengedrückt: <b>instabil</b>, ein Sattel.</li>
+</ul>
+<p>Ein Fixpunkt, der von allen Seiten anzieht, \(|\Lambda_\pm| &lt; 1\), ist unmöglich: Er würde Flächen schrumpfen lassen. Der Test über die Spur und seine Anwendung auf den Schmetterling gehören in <a href="#ch-12">Kapitel 12</a> <a href="#eq-12-10">(12.10)</a>. (Fakt: ChaosBook, Version 16, Kap. 8 „Hamiltonian dynamics“, <a href="#s-8-4">§8.4</a>: Ist für eine symplektische Abbildung \(\Lambda\) ein Multiplikator, so auch \(1/\Lambda\); Kap. 5 „Cycle stability“, <a href="#s-5-3">§5.3</a>: Die Multiplikatoren einer geschlossenen Bahn sind dieselben, welchen ihrer Punkte das Stroboskop auch erfasst.)</p>
+<h4 id="s-4-7" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">4.7</span>Ruhige Bewegung: Tori, Wirkungen, Winkel</h4>
+<p><b>Der einfachste Fall.</b> Die kleinen Schwingungen aus <a href="#ch-3">Kapitel 3</a> sind zwei getrennte Federn. Jede behält ihre eigene Energie, also erhält die Bewegung zwei Zahlen, und ihr Zustand, vier Zahlen, von denen zwei erhalten bleiben, bewegt sich auf einer zweidimensionalen Fläche. Jede Feder läuft auf ihrer eigenen Ellipse in ihrer eigenen Ebene um, \((\varsigma_i, \dot\varsigma_i)\) aus <a href="#ch-3">Kapitel 3</a>, also ist die Fläche „eine Ellipse mal eine Ellipse“: ein <b>Torus</b>, die Oberfläche eines Donuts. Die beiden Richtungen um den Donut herum sind die beiden Rhythmen.</p>
+<p><b>Allgemein.</b> Erhält ein System mit zwei Koordinaten zwei unabhängige Größen (die Energie und eine weitere, mit einer technischen Bedingung, „in Involution“), so sagt der Satz von Liouville-Arnold, dass jedes zusammenhängende, beschränkte Stück einer Menge, auf der beide fest sind (und auf der die beiden unabhängig sind), ein Torus ist und dass man auf ihm zwei <b>Winkel</b> \(\psi_1, \psi_2\) wählen kann, die mit gleichmäßigen Raten fortschreiten, und zwei <b>Wirkungen</b> \(J_1, J_2\), die den Torus kennzeichnen (Fakt: Tong, §4.5.2, Gl. (4.131)–(4.132) und der unnummerierte „Liouville's Theorem on Integrable Systems“; Meiss, Scholarpedia, „Hamiltonian systems“, Gl. (11)):</p>
+<span class="peq" id="eq-4-10"></span>\[ \dot J_i = 0,\qquad \dot\psi_i = \Omega_i(J_1, J_2),\qquad J_i = \frac{1}{2\pi}\oint_{\text{entlang des }i\text{-ten Wegs}}\mathbf p\cdot d\boldsymbol\theta . \tag{4.10} \]
+<p>Die Wirkung ist eine Fläche geteilt durch \(2\pi\). <b>Probe an einer Eigenschwingung aus Kapitel 3.</b> Mit der Normalkoordinate \(\varsigma\), der Trägheit \(\iota\) und dem Impuls \(p_\varsigma = \iota\dot\varsigma\) hat die Ellipse \(p_\varsigma^2/(2\iota) + \tfrac12\iota\omega^2\varsigma^2 = E\) die Halbachsen \(\sqrt{2\iota E}\) und \(\sqrt{2E/(\iota\omega^2)}\), also die Fläche \(\pi\cdot2E/\omega\) und \(J = E/\omega\). Dann ist \(E = \omega J\) und \(\Omega = \partial E/\partial J = \omega\), die Kreisfrequenz der Feder, wie es sein muss.</p>
+<p><b>Der Torus auf dem Stroboskop.</b> Ein Torus im dreidimensionalen Boden trifft das zweidimensionale Buchblatt des Stroboskops in einer geschlossenen Kurve. Die Blitze einer ruhigen Bewegung fallen alle auf diese Kurve, einer nach dem anderen, und laufen auf ihr herum: eine <b>Schleife</b> aus Punkten.</p>
+<h4 id="s-4-8" class="pwork"><span class="pwork__k">Die Rechnung</span><span class="psub__n">4.8</span>Verdrillung, KAM, Inseln und das Meer</h4>
+<p><b>Verdrillung.</b> Zwei benachbarte Tori mit den Wirkungen \(J\) und \(J + \delta J\) haben fast gleiche Raten. Starten Sie auf jedem eine Bewegung. Ihre Winkel sind \(\psi(t) = \psi(0) + \Omega(J)\,t\), also wächst die Differenz wie</p>
+<span class="peq" id="eq-4-11"></span>\[ \delta\psi(t) = \delta\psi(0) + \frac{\partial\Omega}{\partial J}\,\delta J\;t . \tag{4.11} \]
+<p>Der Abstand wächst proportional zur Zeit, wie bei zwei Läufern mit fast gleichem Tempo, nicht exponentiell wie bei chaotischer Bewegung <a href="#eq-5-5">(5.5)</a>. \(\partial\Omega/\partial J\) ist die <b>Verdrillung</b>: wie sich die Rate von Torus zu Torus ändert. Auf dem Stroboskop heißt Verdrillung, dass benachbarte Schleifen sich verschieden schnell drehen, wie die Bahnen einer Laufbahn. Die linearen Schwingungen aus <a href="#ch-3">Kapitel 3</a> haben keine Verdrillung (\(\Omega_i = \omega_i\) für jedes \(J\)). Folgerung: Ein wirkliches Pendel, weiter ausgelenkt, ist langsamer (<a href="#ch-3">Kapitel 3</a>, <a href="#s-3-6">§3.6</a>), also sind auch die ruhigen Bewegungen des Doppelpendels verdrillt. Hier nicht geprüft: dass sich auf einem festen Boden das <i>Verhältnis</i> \(\Omega_1/\Omega_2\) von Torus zu Torus ändert, was KAM weiter unten braucht.</p>
+<p><b>Ist das Doppelpendel eines dieser Systeme?</b> Nein. Es erhält die Energie, aber keine zweite Größe, die auf dem ganzen Phasenraum definiert ist. (Fakt: H. R. Dullin, <i>Melnikov's method applied to the double pendulum</i>, Z. Phys. B 93, 521 (1994): „Die Melnikov-Methode wird auf das ebene Doppelpendel angewandt und beweist, dass es ein chaotisches System ist“ (unsere Übersetzung), Zusammenfassung, Preprint gelesen; Salnikov, arXiv:1303.4904, beweist die Nichtintegrabilität bei konstanter Schwerkraft, Zusammenfassung gelesen.) Zwei Sonderfälle sind integrabel: ohne Schwerkraft (\(g = 0\), wo \(L = p_1 + p_2\) erhalten bleibt) und ohne Kopplung (\(C = 0\), zwei getrennte Pendel) (Fakt: Dullin, §2).</p>
+<p><b>KAM in Worten.</b> Das KAM-Theorem (Kolmogorow, Arnold, Moser) sagt, was zwischen diesen Extremen geschieht. Nehmen Sie ein integrables System mit Verdrillung,</p>
+<span class="peq" id="eq-4-12"></span>\[ \det\Big(\frac{\partial\Omega_i}{\partial J_j}\Big) \ne 0\qquad\text{(die Raten ändern sich von Torus zu Torus)}, \tag{4.12} \]
+<p>und fügen Sie einen kleinen Anstoß hinzu, der nicht integrabel ist. Dann überleben die meisten Tori, leicht verbogen; die überlebenden Tori füllen einen immer größeren Teil des Phasenraums, je kleiner der Anstoß wird. Es brechen die Tori, deren beide Rhythmen in einem ganzzahligen Verhältnis stehen oder ihm zu nahe kommen; dort schaukelt sich der Anstoß Runde um Runde auf, und der Torus zerfällt in eine Kette kleiner <b>Inseln</b> mit dünnen Schichten chaotischer Bewegung dazwischen. (Fakt: Chierchia und Mather, „Kolmogorov–Arnold–Moser theory“, Scholarpedia 5(9):2123, Einleitung: „die meisten (im maßtheoretischen Sinn) solcher Tori bleiben unter kleinen Hamiltonschen Störungen (leicht deformiert) erhalten“ (unsere Übersetzung); „Remarks“: Nichtdegeneriertheit bedeutet, dass die Frequenzabbildung ein lokaler Diffeomorphismus ist. Meiss, Scholarpedia, „Hamiltonian systems“, Abschnitt KAM: Inselketten und chaotische Schichten.) Auf einem festen Boden kommt es darauf an, dass sich das <i>Verhältnis</i> der beiden Raten von Torus zu Torus ändert, Arnolds isoenergetische Fassung (Chierchia und Mather, „Iso-energetic tori and perpetual stability“).</p>
+<p><b>Zwei Freiheitsgrade: Wände.</b> Für ein System mit zwei Koordinaten ist ein überlebender Torus eine zweidimensionale Fläche im dreidimensionalen Boden, und er teilt den Boden, wie eine geschlossene Fläche einen Raum teilt. Eine Bewegung zwischen zwei Tori kann sie nie überqueren (Fakt: Chierchia und Mather, derselbe Abschnitt: „solche Tori trennen die Energieniveaufläche, und eine generische Trajektorie liegt entweder auf einem invarianten Torus oder ist zwischen zweien von ihnen gefangen“ (unsere Übersetzung)). Auf dem Stroboskop sind die überlebenden Schleifen Zäune, die die chaotischen Punkte nicht überqueren können.</p>
+<p><b>Was eine Schleife auf dem Stroboskop bedeutet.</b> Das Bild vom Buchblatt des Doppelpendels ist also: geschlossene Schleifen (KAM-Tori) um stabile Fixpunkte, die <b>Inseln</b>; zwischen und um sie herum Punkte, die sich über eine Fläche verstreuen, das chaotische <b>Meer</b>. Eine ruhige Bewegung, deren Punkte eine Schleife zeichnen, erhält tatsächlich eine zweite Größe, ihre Wirkung auf diesem Torus, aber nur dort, für die Bewegungen dieser Insel; es gibt keine Formel dafür, die auf dem ganzen Boden gilt, weil das Meer keine solche Größe hat. <a href="#films">Film 15</a>, Teil 2, „Manche Schwingungen sind ruhig“ (ab 1:25), zeigt eine Schleife und eine Streuung nebeneinander; die Inseln des Blatts der Stöße behandelt <a href="#ch-16">Kapitel 16</a> <a href="#eq-16-12">(16.12)</a>.</p>
+<h4 id="ch-4-problems" class="pwork"><span class="pwork__k">Die Rechnung</span>Aufgaben</h4>
+<ol>
+<li>Zeigen Sie, dass bei \(E = 2U_2 = 9.8\) J (gleiche Stäbe) das Buchblatt gerade bis \(\theta_2 = \pi\) reicht, als einzelner Punkt \(p_2 = 0\). Was tut das Pendel dort? (Lösung: \(T = E - 2U_2 = 0\), also \(p_2^2 \le 0\), und alle Geschwindigkeiten verschwinden. Der einzige Zustand dort ist das ruhende Pendel in der Stellung \((0, \pi)\), der obere Stab hängend, der untere senkrecht nach oben: eine Ruhestellung der Fixmenge der Umkehrung <a href="#eq-1-20">(1.20)</a>. Es ist ein instabiles Gleichgewicht, dem sich eine Bewegung mit genau dieser Energie nur nähern, das sie aber nie erreichen kann.)</li>
+<li>Zeigen Sie, dass eine 2 × 2-Matrix mit Determinante 1 und Spur 2.5 die Multiplikatoren \(\Lambda = 2\) und \(1/\Lambda = \tfrac12\) hat: Ein kleiner Schritt entlang des einen Eigenvektors verdoppelt sich, einer entlang des anderen halbiert sich, und ein kleiner Kreis geht in eine Ellipse gleicher Fläche über. Warum kann eine Abbildung des Buchblatts nie beide Multiplikatoren unter 1 haben? (Lösung: \(\Lambda^2 - 2.5\Lambda + 1 = 0\) ergibt 2 und ½. Das Produkt der Multiplikatoren ist die Determinante, nach <a href="#eq-4-9">(4.9)</a> gleich 1, also liegt, wenn einer dem Betrag nach unter 1 liegt, der andere darüber. Vorsicht: Die Halbachsen der Ellipse sind nur dann 2 und ½, wenn die beiden Eigenvektoren senkrecht aufeinander stehen; \(\begin{pmatrix}2&amp;1\\0&amp;\frac12\end{pmatrix}\) hat dieselben Multiplikatoren, streckt einen Kreis aber auf die Halbachsen 2.25 und 0.44.)</li>
+<li>Prüfen Sie für eine Eigenschwingung \(J = E/\omega\), indem Sie \(\oint p_\varsigma\,d\varsigma\) entlang \(\varsigma = \hat\varsigma\sin\omega t\), \(p_\varsigma = \iota\hat\varsigma\omega\cos\omega t\) über eine Periode berechnen. (Lösung: \(\oint p_\varsigma\,d\varsigma = \int_0^{2\pi/\omega}\iota\hat\varsigma^2\omega^2\cos^2\omega t\,dt = \pi\iota\hat\varsigma^2\omega\) und \(E = \tfrac12\iota\omega^2\hat\varsigma^2\), also \(J = \tfrac12\iota\hat\varsigma^2\omega = E/\omega\).)</li>
+<li>Warum landet ein Rückwärtsdurchgang, notiert bei \((-\theta_2, -p_2)\), auf demselben Buchblatt? (Lösung: Die Spiegelung <a href="#eq-1-19">(1.19)</a> erhält \(H\), also hat das Spiegelbild dieselbe Energie, und es geht vorwärts durch.)</li>
+</ol>
+<h4 id="ch-4-data-and-checks" class="pwork"><span class="pwork__k">Die Rechnung</span>Daten und Proben</h4>
+<ol>
+<li>Algebra: <code>part1_checks.py</code> in diesem Ordner, Tags <code>4.div</code> <a href="#eq-4-3">(4.3)</a>, <code>4.DfJS</code>, <code>4.sympl</code> (die stärkere symplektische Form aus <a href="#s-4-3">§4.3</a> ★), <code>4.loop</code> <a href="#eq-4-4">(4.4)</a>, <code>4.leaf</code> <a href="#eq-4-5">(4.5)</a>, <code>4.roots</code> <a href="#eq-4-6">(4.6)</a>, <code>4.sign</code> (4.7, numerisch an drei Punkten geprüft), <code>4.edge</code> (Rand des Buchblatts = <a href="#eq-2-6">(2.6)</a>), <code>4.pairs</code> <a href="#eq-4-9">(4.9)</a>, <code>4.J</code> (Wirkung einer Feder), <code>4.twist</code> <a href="#eq-4-11">(4.11)</a>, <code>4.ex</code> (durchgerechnetes Beispiel), <code>4.pb1</code>, <code>4.pb3</code> (Aufgaben). Alle bestanden.</li>
+<li>In diesem Kapitel wird nichts gemessen. Die Bilder, die es nennt, sind die der Seite: die Schnittansicht von Abb. 13 (Seite, Abschn. 12, gezeichnet, wie <a href="#ch-b">Anhang B</a> es beschreibt), <a href="#film-14">Film 14</a> und <a href="#films">Film 15</a>, Teil 2.</li>
+<li>Wo dieses Kapitel die Seite berichtigt oder umbenennt. <a href="#eq-4-5">(4.5)</a> ist Gleichung (73) der Seite mit dem alten Nullpunkt von \(V\): Mit \(V = 0\) hängend wird ihr \(-U_1 - U_2\cos\theta_2\) zu \(U_2(1 - \cos\theta_2)\). <a href="#eq-4-11">(4.11)</a> ist Gleichung (72) der Seite, mit \(\psi, J\) für ihr \(\varphi, I\). Abschnitt 22 der Seite gibt det = 1 für das Paar \((\theta_2, p_1)\) an; das gilt an einem Fixpunkt (wo die beiden Abbildungen ähnliche Matrizen sind), aber nicht im Allgemeinen. Abschnitt 46 der Seite („eine geschlossene Schleife von Punkten bedeutet eine zweite Größe …, die sich entlang der Bewegung nicht ändert“) stimmt nur im lokalen Sinn von §4.8. Dass ein elliptischer Fixpunkt einer flächenerhaltenden Abbildung mit Verdrillung von geschlossenen Schleifen umgeben ist, ist die Form, die KAM für solche Abbildungen annimmt (Mosers Twist-Theorem); keine für dieses Kapitel gelesene Quelle sagt das ausdrücklich für Abbildungen, darum kennzeichnet <a href="#s-4-6">§4.6</a> es als Folgerung, und es wurde für keinen bestimmten Fixpunkt dieses Pendels geprüft.</li>
+</ol>
+<h4 id="ch-4-sources-used" class="pwork"><span class="pwork__k">Die Rechnung</span>Verwendete Quellen</h4>
+<ul class="prefs">
+<li>D. Tong, <i>Classical Dynamics</i>, <a href="#s-4-2">§4.2</a> (Satz von Liouville; der zitierte Satz steht in §4.6.1), <a href="#s-4-4">§4.4</a> (kanonische Transformationen), §4.5.2 Gl. (4.131)–(4.132) und der unnummerierte Satz von Liouville über integrable Systeme, <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>. In diesem Thread gelesen (Kopie auf davidtong.org). Tong behandelt weder KAM noch Poincaré-Schnitte.</li>
+<li>J. D. Meiss, „Hamiltonian systems“, Scholarpedia 2(8):1943 (2007): Gl. (1) der Fluss, Satz von Liouville, Gl. (9) Poincaré-Cartan-Invariante, Gl. (10) symplektische Abbildungen und die Rückkehrabbildung auf einen Schnitt, Gl. (11) Wirkungs-Winkel-Variablen, Abschnitt KAM, <a href="http://www.scholarpedia.org/article/Hamiltonian_systems">http://www.scholarpedia.org/article/Hamiltonian_systems</a>. In diesem Thread gelesen.</li>
+<li>L. Chierchia und J. N. Mather, „Kolmogorov–Arnold–Moser theory“, Scholarpedia 5(9):2123 (2010): Einleitung, „Remarks“, „Iso-energetic tori and perpetual stability“, <a href="http://www.scholarpedia.org/article/Kolmogorov-Arnold-Moser_theory">http://www.scholarpedia.org/article/Kolmogorov-Arnold-Moser_theory</a>. In diesem Thread gelesen.</li>
+<li>H. R. Dullin, <i>Melnikov's method applied to the double pendulum</i>, Z. Phys. B 93, 521–528 (1994): Zusammenfassung, Gl. (1)–(2), §2 (integrable Fälle), §4; Preprint <a href="https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a>. In diesem Thread gelesen.</li>
+<li>Salnikov, Nichtintegrabilität des Doppelpendels bei konstanter Schwerkraft, arXiv:1303.4904, <a href="https://arxiv.org/abs/1303.4904">https://arxiv.org/abs/1303.4904</a>. Zusammenfassung in diesem Thread gelesen (die Initialen des Autors sind hier nicht vermerkt; entnehmen Sie sie der arXiv-Seite).</li>
+<li>P. Cvitanović et al., <i>ChaosBook.org</i>, Version 16: Kap. 5 „Cycle stability“ (Datei <code>invariants.pdf</code>, daher die alte Bezeichnung „Invariants“), <a href="#s-5-3">§5.3</a> „Floquet multipliers are invariant“; Kap. 8 „Hamiltonian dynamics“, <a href="#s-8-4">§8.4</a> „Symplectic maps“ („ist Λ ein Eigenwert von J, so auch 1/Λ, Λ* und 1/Λ*“ (unsere Übersetzung)), <a href="https://chaosbook.org">https://chaosbook.org</a>. Vom Thread der Herleitungsprüfung gelesen; beide Stellen beim kalten Gegenlesen am 12. Dezember 2026 erneut gelesen.</li>
+</ul>
+</section>
+</div>
+</div>
+</article>
+    </main>
+
+    <script src="../../../scripts/fold.js"></script>
+    <script src="../../../scripts/sim.js"></script>
+    <script src="../../../scripts/fig13-where.js"></script>
+</body>
+</html>
