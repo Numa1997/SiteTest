@@ -541,3 +541,7 @@ would be flipped by rtlcss when it writes `sim.rtl.css`.
 **Until the simulations list is drawn** (since 31 October 2026): the last two rules of `catalog.css` (lines 381–390) hide what follows
 the list, and the footer of a page with `#catalog`, until the page marks itself `cat-drawn` after its first drawing (or after 8 s),
 so nothing on screen jumps down when the list appears ([performance.md](performance.md), change 4).
+
+## fig13-story.css (20 December 2026)
+
+[public/styles/fig13-story.css](../public/styles/fig13-story.css): the inline `<style>` of the Fig. 13 story page (51 676 B), moved out unchanged so that the page is cacheable and shorter, and linked from `momentum-spirographs.html` and the eight working pages. Added at its end: `.pwork-door` (the one link at the end of a chapter to its working), `.pwork-back` (the link back), `.f13dpart` (part headings in the Derivations door), `.f13sub__lede`, and `.f13menu--sub` (the tab bar of the working pages: one row, scrolls sideways on a phone). Arabic loads it unmirrored, as it did when it was inline; one rule flips the door arrow.

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- written by tools/fig13/story_build.py from notes/fig13/readability/chapters/: do not edit by hand -->
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The working of Part VI, High energy, the border, the long watch · Spirographs in Momentum Space</title>
+    <meta name="description" content="The derivations, appendices and data behind Fig. 13, Spirographs in Momentum Space: every equation written out, how every number was made, every data set.">
+    <meta name="theme-color" content="#f5f1ea">
+    <link rel="stylesheet" href="../../styles/motion.css">
+    <link rel="stylesheet" href="../../styles/sim.css">
+    <link rel="stylesheet" href="../../styles/fold.css"><link rel="stylesheet" href="../../styles/i18n.css"><!--I18N-ALTERNATES--><link rel="alternate" hreflang="en" href="https://phyeinusul.com/simulations/fig13/working-vi.html" /><link rel="alternate" hreflang="de" href="https://phyeinusul.com/de/simulations/fig13/working-vi.html" /><link rel="alternate" hreflang="ar" href="https://phyeinusul.com/ar/simulations/fig13/working-vi.html" /><link rel="alternate" hreflang="x-default" href="https://phyeinusul.com/simulations/fig13/working-vi.html" /><!--/I18N-ALTERNATES-->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../styles/fig13-story.css">
+</head>
+<body data-tex="near" data-bracket-fit data-f13-sub data-f13page="working-vi">
+    <header class="sim-top">
+            <span style="display:inline-flex;align-items:center;gap:14px"><a href="../../index.html" aria-label="Phyein Usul, home page" style="display:inline-block;line-height:0"><img src="../../images/phyein-usul-mark.svg" alt="Phyein Usul" width="87" height="48"></a><a href="../../simulations.html">← All simulations</a></span>
+            <nav class="sim-nav" aria-label="Simulations">
+                <span>Fig.</span>
+                <a href="../Circular Wave Interference Visualization.html">1</a>
+                <a href="../Double Pendulum.html">2</a>
+                <a href="../Interactive Double-Slit Experiment Visualization.html">3</a>
+                <a href="../Transverse and longitudinal waves.html">4</a>
+                <a href="../water-wave.html">5</a>
+                <a href="../wave-interference.html">6</a>
+                <a href="../phasor-sums.html">7</a>
+                <a href="../draw-decompose.html">8</a>
+                <a href="../driven-oscillator.html">9</a>
+                <a href="../wind-turbine.html">10</a>
+                <a href="../pendulum-control.html">11</a> <a href="../guinness-kaggle.html">12</a> <a href="../momentum-spirographs.html" aria-current="page">13</a> <a href="../schrodinger-sphere.html">14</a> <a href="../resonant-tunnelling.html">15</a> <a href="../guinness-cart-control.html">16</a> <a href="../living-scenes.html">17</a>
+            </nav><span class="lang-switch" role="group" aria-label="Language" translate="no"><!--I18N-SWITCH--><a href="../../simulations/fig13/working-vi.html" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../../de/simulations/fig13/working-vi.html" hreflang="de" lang="de">Deutsch</a> · <a href="../../ar/simulations/fig13/working-vi.html" hreflang="ar" lang="ar" dir="rtl">العربية</a><!--/I18N-SWITCH--></span>
+        </header>
+    <noscript><p style="padding:16px">This figure needs JavaScript.</p></noscript>
+
+    <main class="sim f13page">
+        <div class="sim__head">
+            <p class="sim__num">Fig. 13 · classical mechanics · chaos</p>
+            <h1>The working<span class="dot">.</span></h1>
+        </div>
+
+        <nav class="f13menu f13menu--sub" data-fold-bar aria-label="This page">
+            <div class="f13menu__cats"><a href="../momentum-spirographs.html"><i>←</i>The story</a><a href="working-i.html"><i>I</i>Foundations</a><a href="working-ii.html"><i>II</i>Twins and the eye</a><a href="working-iii.html"><i>III</i>Hard strikes, other rods, the tip</a><a href="working-iv.html"><i>IV</i>Closed orbits, the butterfly, the catch</a><a href="working-v.html"><i>V</i>The parting time</a><a href="working-vi.html" aria-current="true"><i>VI</i>High energy, the border, the long watch</a><a href="computing.html"><i>5</i>Computing</a><a href="data-log.html"><i>6</i>Data log</a></div>
+        </nav>
+
+        <p class="f13sub__lede">The algebra behind the chapters of this part of the story, written out. Every part below is closed: tap one to open it; each chapter links back to its place in the story.</p>
+
+        <article class="paper" id="paper">
+<div class="paper__grid">
+<nav class="paper__toc" aria-label="Contents">
+<p>Contents</p>
+<ol>
+<li><a href="#wk-18"><span>18</span>High energy: the four trunks</a></li>
+<li><a href="#wk-19"><span>19</span>Into a border: a fractal that looks straight</a></li>
+<li><a href="#wk-20"><span>20</span>The disc map watched for an hour</a></li>
+<li><a href="#wk-21"><span>21</span>Limits and open questions</a></li>
+</ol>
+</nav>
+<div class="paper__body">
+
+<div class="story-part" id="wkpart-vi">
+<p class="story-part__k">Part VI</p>
+<h2 class="story-part__t">High energy, the border, the long watch</h2>
+</div>
+
+<section class="psec is-story" id="wk-18">
+<h3><span class="psec__n">18</span>High energy: the four trunks ★</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-18">Back to the story</a></p>
+<h4 id="s-18-2" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">18.2</span>Rings of strikes</h4>
+<p>On the spin and fold axes the energy of a strike is a sum of two squares <a href="#eq-8-6">(8.6)</a>:</p>
+\[ E = X^2 + Y^2 , \]
+<p>because with the height energy counted from the hanging pendulum (\(V = 0\) hanging, <a href="#ch-1">chapter 1</a>) the energy of the motion
+just after a strike is the strike's energy \(K\) alone. So the strikes of one energy \(E\) form a <b>ring</b> of radius \(\sqrt E\),
+and a strike on it is fixed by one angle, its angle \(\chi\) from pure spin (<a href="#ch-9">chapter 9</a>):</p>
+<span class="peq" id="eq-18-1"></span>\[ X = \sqrt E\cos\chi ,\qquad Y = \sqrt E\sin\chi . \tag{18.1} \]
+<p>\(\chi = 0\) is a pure spin (the pendulum turns as one straight stick), \(\chi = 90°\) a pure fold (the elbow bends and the
+pendulum as a whole does not turn). A ring is the natural way to ask the question of this chapter: every strike on it carries
+the same energy, so a difference between two of its strikes is a difference of <i>direction</i> only.</p>
+<p><b>The measurement</b> (Fact, note 18.1). 2048 strikes were spaced evenly round each ring, one ring every 0.1 J from 0 to
+200 J and every 0.5 J from 200 to 600 J, about 5.7 million strikes in all. The motion was computed with the classical
+Runge–Kutta step of 1/1200 s and no correction of the energy <a href="#tab-A-1">Table A.1</a>; <a href="#ch-20">chapter 20</a> shows that at this step the energy of the
+hardest strikes drifts slowly over a long watch. Each strike was watched with its twin (<a href="#ch-5">chapter 5</a>) in two passes. First every
+strike was watched 95.8 s. Then every strike still together and lying within 8 strikes of a parted one was followed on to
+\(t_w = 958\) s.</p>
+<p>The strikes far from any parted one thus had only the short watch at first. Below 200 J a second run followed all of them,
+1 994 237 strikes, to 958 s: 1 007 more parted, 0.05 % of them, never more than 8 of the 2048 on one ring. The shares quoted
+below are those of the first run. The second run raises a ring's share by at most 8/2048 = 0.4 points, and on average by far
+less; how much it adds at exactly 200 J is not in these notes (Open, note 18.1). Above 200 J no such follow-up was made. At
+600 J a later run watched every strike of the ring to 958 s at the same step: it found 90 parted strikes where the first run
+found 88 (Fact, note 18.4).</p>
+<p><b>The tree.</b> Now stack the rings: \(\chi\) across, from 0° to 360°, and \(E\) upwards. Paint the strikes that did <i>not</i>
+part black. The black region looks like a fir tree standing on its tip at \(E = 0\); this chapter calls it <b>the tree</b>. Read
+it from the bottom up (Fact, note 18.1):</p>
+<ul>
+<li>Below about 5 J almost nothing parts, even in 958 s: the bottom of the stack is black all the way round. This lies inside
+the pupil of the eye (strikes below 9.8 J, <a href="#ch-6">chapter 6</a>). Between about 5 and 9.8 J, still in the pupil, a few strikes part on
+this long watch that do not part on the short watch of chapter 6.</li>
+<li>Around 22.5 J, 96 % of a ring parts. This is the widest crown of chaos, in the iris (<a href="#ch-6">chapter 6</a>).</li>
+<li>Above it the parted share falls: 50 % at 80 J, 8.4 % at 200 J, 4.3 % at 600 J (88 of 2048 strikes).</li>
+<li>What chaos remains above a few hundred joules runs upwards in <b>four thin vertical bands</b>, the <b>trunks</b>. Between them
+the black returns.</li>
+</ul>
+<h4 id="s-18-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">18.3</span>Why four, and why at 60°</h4>
+<p><b>Gravity's shake.</b> Gravity can give or take at most the energy of lifting both rods from hanging to straight up,
+\(2(U_1 + U_2) = 39.2\) J for the equal rods (<a href="#ch-1">chapter 1</a>). Against the energy \(E\) of the motion that is the small number</p>
+\[ \varepsilon = \frac{2(U_1 + U_2)}{E} = \frac{39.2\ \mathrm J}{E} \tag{9.3} \]
+<p>of <a href="#ch-9">chapter 9</a>: \(\varepsilon = 0.065\) at 600 J, \(0.002\) at 19 200 J.</p>
+<p><b>Gravity off.</b> Set \(\varepsilon = 0\). Then nothing turns the whole pendulum about the pin, so the angular momentum
+\(L = p_1 + p_2\) is kept as well as the energy, and with two kept quantities for two angles the motion is orderly
+(<a href="#ch-9">chapter 9</a>). In it the elbow does one of two things: it swings back and forth, or it <b>folds through</b>, the lower rod
+passing the upper one again and again. Between the two lies the <b>separatrix</b>, the motion that just reaches the folded
+position with no bend speed left <a href="#eq-9-15">(9.15)</a>. <a href="#ch-9">Chapter 9</a> showed that a strike folds through when its energy exceeds
+\((I_s/I_f)\,X^2\), the spin energy multiplied by the ratio of the straight to the folded inertia <a href="#eq-9-8">(9.8)</a>, and so that the
+separatrix lies where</p>
+\[ \cos^2\chi_s = \frac{I_f}{I_s} = \frac{2/3}{8/3} = \frac14 \tag{9.12} \]
+<p>for the equal rods. On a full ring, \(0 \le \chi &lt; 360°\), the equation \(\cos^2\chi = \tfrac14\) has four solutions,
+\(\cos\chi = \pm\tfrac12\):</p>
+\[ \chi = 60°,\quad 120°,\quad 240°,\quad 300° \qquad(\text{that is } \pm\chi_s \text{ and } 180° \pm \chi_s). \]
+<p>Each is a direction of strike, the same at every energy, because both sides of the fold-through
+condition grow like \(E\).</p>
+<p><b>Gravity back on.</b> Far from the separatrix the shake only bends the rhythms of the motion a little: a swinging elbow
+keeps swinging, a folding one keeps folding. On the separatrix the elbow arrives at the fold almost stopped and lingers
+there; a small push from gravity then decides, passage by passage, whether it goes over or falls back, and two strikes a
+hair apart are decided differently. That is chaos, confined to a thin layer around each of the four directions. The
+argument is the standard picture of chaos near a separatrix (<a href="#ch-9">chapter 9</a> gives it with its sources); here it is the
+prediction to test.</p>
+<p><b>The test</b> (Fact, notes 18.2 and 18.3).</p>
+<ul>
+<li><i>Where the trunks stand.</i> The parted strikes between 150 and 200 J sit at the mean angles 61.3°, 120.2°, 241.3° and
+300.2°. Four trunks, at the four directions.</li>
+<li><i>They are the eye's streaks.</i> The two streaks of the eye (<a href="#ch-6">chapter 6</a>), the lines where the elbow just reaches the fold
+(<a href="#ch-9">chapter 9</a>), are the same separatrix seen on the sheet of strikes. The tree is the eye followed upwards in energy, ring by
+ring. (Inference: the same condition <a href="#eq-9-12">(9.12)</a> fixes both.)</li>
+<li><i>The edge of a trunk is soft.</i> Across the outer edge of the 60° trunk, between 100 and 150 J and from 64.5° to 67.5°,
+540 × 960 strikes were watched. Every strike parts up to about 65.3°. Then the parted share falls, from 95 % at 65.4°
+through 46 % at 66.0° to 5 % at 66.6°: an edge about one degree wide. Watching ten times longer, 958 s instead of 95.8 s,
+moves it out by about 0.2°: at 66.0° the share rises from 26 % to 46 %. This edge was measured with the parting test only,
+at the step of the rings. Part of it may not be chaos: <a href="#s-18-4">§18.4</a> shows that beside a trunk some orderly strikes part by slow
+drift, and a slow drift reaches 0.1 later, so a longer watch would push such an edge outwards, as seen. A chaotic layer that
+some strikes enter only late would do the same. Which of the two makes the 0.2° was not tested (Open).</li>
+</ul>
+<div class="pbox">
+<p><b>Why it holds, in one sentence.</b> With gravity off, the strike's energy and angular momentum fix the elbow's motion
+completely, and the only place where a small push can change its course is the knife-edge between swinging and folding,
+which lies at the four directions \(\cos^2\chi = I_f/I_s\).</p>
+</div>
+<h4 id="s-18-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">18.4</span>How fast the trunks thin</h4>
+<p><b>What is measured.</b> Let \(\chi_w(E)\) be the width, in degrees of \(\chi\), of chaos at energy \(E\), defined as the width of
+the chaotic layer at 60° plus that of the layer at 120°. Each is counted as the number of chaotic strikes in a narrow window
+across the trunk times the spacing of the strikes (Fact, note 18.4). At 600 J it is \(2.333° + 2.042° = 4.375°\). The layers
+at 240° and 300° need no count of their own. The mirror \((\boldsymbol\theta, \mathbf p) \to (-\boldsymbol\theta, -\mathbf p)\)
+of <a href="#ch-b">appendix B</a>.2.4 turns a strike from rest into the strike \(-\mathbf p\), which sits at \(\chi + 180°\) on the ring; so the 240°
+layer is the mirror image of the 60° layer, and the 300° layer that of the 120° layer. The 60° and 120° layers are not mirror
+images of each other, so both are measured.</p>
+<p><i>The windows.</i> 768 strikes lie in a window 16° wide at 600 J, centred on 60° or on 120°. The window halves with each doubling
+of the energy, so the strikes lie 1/48° apart at 600 J and 1/1536° apart at 19 200 J. At 19 200 J the two layers still hold
+222 and 117 chaotic strikes, so the spacing does not limit the count. To compare energies fairly, the step and the watch were
+scaled with the turning rate, which grows like \(\sqrt E\): a step of 1/2400 s at 600 J, shorter in proportion to \(1/\sqrt E\)
+above, and a watch of as many turns as 958 s gives at 600 J (169 s at 19 200 J). With these steps the energy drifted by at
+most 0.024 % in any window (Fact, note 18.4).</p>
+<p>"Chaotic" here is not the parting test used elsewhere in this chapter and in chapters 15 to 20. Each strike's largest
+Lyapunov exponent \(\sigma\) <a href="#eq-5-5">(5.5)</a> was estimated: 9 216 strikes in the twelve windows (60° and 120°, six energies from
+600 to 19 200 J), every one watched to the end of the scaled watch. The chaotic and the orderly strikes differ in \(\sigma\) by a
+factor of about a thousand, with an empty gap between the two groups (Fact, note 18.4). So whether a strike is chaotic is not
+a matter of where a threshold is put, and the width is a count, not a fit.</p>
+<p><b>The first-order expectation, step by step.</b></p>
+<p><i>Step 1: an angle is an energy margin.</i> At a fixed energy, how far a strike is from the separatrix can be measured by its
+<b>fold margin</b> \(m_{\rm f}\), the share of the energy left over after paying the barrier of the fold:</p>
+\[ m_{\rm f}(\chi) = \frac{E - (I_s/I_f)X^2}{E} = 1 - \frac{I_s}{I_f}\cos^2\chi , \]
+<p>by <a href="#eq-18-1">(18.1)</a>. \(m_{\rm f} &gt; 0\) folds through, \(m_{\rm f} &lt; 0\) swings, \(m_{\rm f} = 0\) is the separatrix. Differentiate in \(\chi\):</p>
+\[ \frac{dm_{\rm f}}{d\chi} = \frac{I_s}{I_f}\,2\cos\chi\sin\chi = \frac{I_s}{I_f}\sin 2\chi . \]
+<p>At \(\chi_s\), with \(\cos\chi_s = \sqrt{I_f/I_s}\) and \(\sin\chi_s = \sqrt{1 - I_f/I_s}\),</p>
+<span class="peq" id="eq-18-2"></span>\[ \frac{dm_{\rm f}}{d\chi}\bigg|_{\chi_s} = 2\,\frac{I_s}{I_f}\sqrt{\frac{I_f}{I_s}}\sqrt{1 - \frac{I_f}{I_s}} = 2\sqrt{\frac{I_s}{I_f} - 1} = 2\sqrt3 \tag{18.2} \]
+<p>for the equal rods, 0.0605 per degree. Near a trunk the angle and the margin are
+proportional: a layer of margin \(\Delta m_{\rm f}\) is a layer of angle \(\Delta m_{\rm f}/(2\sqrt3)\) radians. So whatever law the margin
+obeys, the angle obeys it too.</p>
+<p><i>Step 2: the margin is shaken by an amount proportional to \(\varepsilon\).</i> Over one turn gravity moves at most
+\(2(U_1 + U_2) = \varepsilon E\) between height and motion, and its torque changes \(L\), so the barrier \(L^2/2I(\Delta)\) of the
+elbow's valley (<a href="#ch-9">chapter 9</a>) moves up and down by a share of order \(\varepsilon\) of the energy. The theory of a periodically
+shaken separatrix, in its simplest form, says the chaotic layer is as wide in energy as the shake is large: Shevchenko
+derives the layer's half-width in energy as proportional to the perturbation's amplitude at a fixed ratio of frequencies
+[Shevchenko, arXiv:1312.7099, §3, eq. (8)], and in the limit of slow shaking finds the half-width equal to \(2\varepsilon\)
+in his relative energy units ["slowly pulsating separatrix", same section, the paragraph after eq. (8)]; whether the shake
+here is slow in his sense has not been checked. His model is a pendulum pushed by an outside clock. Treating the double
+pendulum's own turning as such a clock, which shakes the elbow's pendulum-like motion, is itself an Inference.</p>
+<p><i>Step 3: the ratio of frequencies does not change with \(E\).</i> "At a fixed ratio of frequencies" matters, because the
+layer's width also depends on how fast the shake is compared with the motion it shakes. Here it does not change. With
+gravity off, a strike \(c\) times harder gives the same motion run \(c\) times faster <a href="#eq-11-5">(11.5)</a>; so the elbow's own rhythm
+grows like \(\sqrt E\). Gravity's push repeats once per turn of the pendulum, and the turning rate grows like \(\sqrt E\) as well.
+Their ratio is the same at every energy (Inference from <a href="#eq-11-5">(11.5)</a>). Only the size of the shake, \(\varepsilon \propto 1/E\),
+changes.</p>
+<p><i>Result.</i> At first order the layer's width in margin is proportional to \(\varepsilon\), so by <a href="#eq-18-2">(18.2)</a> its width in angle is
+too:</p>
+<span class="peq" id="eq-18-3"></span>\[ \chi_w(E) \propto \varepsilon \propto \frac1E\qquad(\text{first order}). \tag{18.3} \]
+<p>(Inference, from Steps 1 to 3 and the cited theory.)</p>
+<p><b>What was measured</b> (Fact, note 18.4; <a href="#fig-18-1">Figure 18.1</a>):</p>
+<span class="peq" id="eq-18-4"></span>\[ \chi_w(E) \propto E^{-0.866\,\pm\,0.021}\qquad(\text{chi-square } 2.4\ \text{for 4 degrees of freedom}), \tag{18.4} \]
+<p>the weighted fit of a power law to the widths at the six energies 600, 1200, 2400, 4800, 9600 and 19 200 J. The number after
+± is the fit's standard error; the chi-square says how well one power law fits all six widths (six widths, two fitted numbers,
+four degrees of freedom). Two readings of the exponent:</p>
+<ul>
+<li>Each doubling of the energy keeps \(2^{-0.866} = 0.549\) of the layer, not \(2^{-1} = 0.50\).</li>
+<li>The exponent lies \((1 - 0.866)/0.021 = 6.38\) standard errors from \(-1\). The first-order law <a href="#eq-18-3">(18.3)</a> is excluded.</li>
+</ul>
+<p><b>Why shallower than −1: one candidate.</b> The simple theory is not the whole story near a separatrix. Soskin, Mannella and
+Yevtushenko show that the chaotic layer's width in energy can be larger than the shake by a <i>logarithmic</i> factor: for one
+class of shaken systems the width is of order \(h\ln(1/h)\), where \(h\) is the size of the shake, for another it stays of
+order \(h\) with a large numerical factor [Soskin, Mannella, Yevtushenko, arXiv:0711.4827, §1 (introduction), and §4,
+eqs. (9)–(11)]. Suppose the first case applied here, \(\chi_w \propto \varepsilon\ln(\varepsilon_c/\varepsilon)\) with some
+number \(\varepsilon_c\).
+Take logarithms and differentiate in \(\ln E\), using \(d\ln\varepsilon/d\ln E = -1\):</p>
+<span class="peq" id="eq-18-5"></span>\[ \ln\chi_w = \ln\varepsilon + \ln\ln\frac{\varepsilon_c}{\varepsilon} + \text{const},\qquad
+\frac{d\ln\chi_w}{d\ln E} = -1 + \frac{1}{\ln(\varepsilon_c/\varepsilon)} . \tag{18.5} \]
+<p>The local slope is shallower than \(-1\), as measured, and creeps towards \(-1\) as \(E\) grows. To give
+\(-0.866\) in the middle of the measured range (\(E = \sqrt{600 \times 19\,200} = 3394\) J, \(\varepsilon = 0.0116\)) it needs
+\(\ln(\varepsilon_c/\varepsilon) = 7.46\), \(\varepsilon_c \approx 20\); the local slope would then run from \(-0.825\) at
+600 J to \(-0.891\) at 19 200 J. This is an Inference, not a test: \(\varepsilon_c\) is not known from theory here, and which of
+the two classes the double pendulum belongs to is not settled. Nor can the six widths decide it. The slopes between
+neighbouring energies are \(-0.88\), \(-0.81\), \(-1.04\), \(-0.74\) and \(-0.83\), each uncertain by 0.11 to 0.14 (Fact, note 18.4).
+A drift of 0.07 across the whole range is smaller than the error of any one of them, so these widths can neither show it nor
+exclude it (Inference).</p>
+<p><b>What follows for whole rings</b> (Fact, note 18.4). Four layers, of total width \(2\chi_w\), make the chaotic share of a
+ring \(2\chi_w/360°\): 2.43 % at 600 J, 0.37 % at 4800 J and 0.12 % at 19 200 J. There is no floor. An earlier fit of the ring
+counts with a constant floor of 3.6 % is rejected.</p>
+<p>The parting test of <a href="#s-18-2">§18.2</a> gives more at 600 J: 4.3 % of the ring parts, against 2.43 % chaotic. The gap is 1.9 points, 6.7°
+of the ring. Part of it is measured; part is not.</p>
+<ul>
+<li><i>0.8 points: strikes that part without being chaotic.</i> In the two windows at 600 J, watched with the finer step, 278 strikes
+part and 210 of them are chaotic. The other 68, 1.42° for the 60° and 120° layers together, are orderly. In a ring that is
+\(2 \times 1.42°/360° = 0.8\) points, and the windows' whole parted share is \(2 \times 5.79°/360° = 3.22\) %. Most of these
+strikes lie beside a trunk's edge. Their twins drift apart slowly and steadily, as twins on neighbouring tori do <a href="#eq-4-11">(4.11)</a>,
+and over a long watch even that slow drift reaches 0.1. Sorted by how fast the twins part, this drift band is 1.1° wide
+(the two layers together) at 600 J. It narrows up to 2400 J and then stops narrowing, at about 0.29° from 2400 to
+19 200 J; above about 5000 J it is the larger part of what parts. A count of parted strikes therefore mixes a layer that
+thins with a band that does not, which is why a floor once looked plausible.</li>
+<li><i>1.1 points: not accounted for.</i> The ring of <a href="#s-18-2">§18.2</a> parts 4.3 %, the windows 3.22 %. Twin, threshold and watch are the same
+at 600 J, and the windows contain every parted strike of the ring. Two things differ: the ring's step is twice as long
+(1/1200 s against 1/2400 s), and its strikes lie 0.18° apart against 1/48° in the windows. Fact: of the ring's strikes inside
+the windows, 14 that parted have a window strike less than 0.011° away that did not, and all 14 parted late, after 100 s;
+only one such pair differs the other way. Inference: the longer step, whose energy error grows with the watch (<a href="#ch-20">chapter 20</a>),
+probably makes many of these late partings. But a strike 0.01° away is not the same strike, and the ring's count of 88 has a
+counting error of about ±9 strikes, ±0.45 points. So the cause of this part is Open.</li>
+</ul>
+<p>Within the measured range, then, the trunks do not end; they thin. That they never end is an Inference from <a href="#eq-18-3">(18.3)</a> and
+<a href="#eq-18-5">(18.5)</a>, which have no floor; nothing was measured beyond 19 200 J.</p>
+<figure class="pfig" id="fig-18-1">
+<div class="pfig__plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="Width of the chaotic trunks against strike energy"><defs><clipPath id="clipW"><rect x="78" y="22" width="618" height="320"/></clipPath></defs><rect x="78" y="22" width="618" height="320" fill="none" stroke="#d9d0c2"/><line x1="109.9" y1="342" x2="109.9" y2="347" stroke="#6f655f"/><text class="tick" x="109.9" y="361" text-anchor="middle">500</text><line x1="209.2" y1="342" x2="209.2" y2="347" stroke="#6f655f"/><text class="tick" x="209.2" y="361" text-anchor="middle">1000</text><line x1="308.4" y1="342" x2="308.4" y2="347" stroke="#6f655f"/><text class="tick" x="308.4" y="361" text-anchor="middle">2000</text><line x1="439.5" y1="342" x2="439.5" y2="347" stroke="#6f655f"/><text class="tick" x="439.5" y="361" text-anchor="middle">5000</text><line x1="538.7" y1="342" x2="538.7" y2="347" stroke="#6f655f"/><text class="tick" x="538.7" y="361" text-anchor="middle">10000</text><line x1="638.0" y1="342" x2="638.0" y2="347" stroke="#6f655f"/><text class="tick" x="638.0" y="361" text-anchor="middle">20000</text><line x1="73" y1="342.0" x2="78" y2="342.0" stroke="#6f655f"/><text class="tick" x="70" y="346.0" text-anchor="end">0.1°</text><line x1="73" y1="291.4" x2="78" y2="291.4" stroke="#6f655f"/><text class="tick" x="70" y="295.4" text-anchor="end">0.2°</text><line x1="73" y1="224.5" x2="78" y2="224.5" stroke="#6f655f"/><text class="tick" x="70" y="228.5" text-anchor="end">0.5°</text><line x1="73" y1="173.9" x2="78" y2="173.9" stroke="#6f655f"/><text class="tick" x="70" y="177.9" text-anchor="end">1°</text><line x1="73" y1="123.2" x2="78" y2="123.2" stroke="#6f655f"/><text class="tick" x="70" y="127.2" text-anchor="end">2°</text><line x1="73" y1="56.3" x2="78" y2="56.3" stroke="#6f655f"/><text class="tick" x="70" y="60.3" text-anchor="end">5°</text><text x="387.0" y="386" text-anchor="middle">strike energy E, in joules (logarithmic)</text><text x="18" y="182.0" text-anchor="middle" transform="rotate(-90 18 182.0)">width of the chaotic layer χ_w, degrees of χ</text><g clip-path="url(#clipW)"><line x1="85.0" y1="44.1" x2="686.1" y2="309.8" stroke="#7a1f2b" stroke-width="2"/><line x1="85.0" y1="40.0" x2="686.1" y2="346.7" stroke="#8a8285" stroke-width="1.4" stroke-dasharray="6 5"/><line x1="136.0" y1="61.2" x2="136.0" y2="71.3" stroke="#1c1518" stroke-width="1.4"/><circle cx="136.0" cy="66.1" r="4.5" fill="#1c1518"/><line x1="235.3" y1="105.7" x2="235.3" y2="115.4" stroke="#1c1518" stroke-width="1.4"/><circle cx="235.3" cy="110.4" r="4.5" fill="#1c1518"/><line x1="334.5" y1="147.0" x2="334.5" y2="156.1" stroke="#1c1518" stroke-width="1.4"/><circle cx="334.5" cy="151.4" r="4.5" fill="#1c1518"/><line x1="433.7" y1="199.9" x2="433.7" y2="209.1" stroke="#1c1518" stroke-width="1.4"/><circle cx="433.7" cy="204.3" r="4.5" fill="#1c1518"/><line x1="532.9" y1="237.9" x2="532.9" y2="246.3" stroke="#1c1518" stroke-width="1.4"/><circle cx="532.9" cy="242.0" r="4.5" fill="#1c1518"/><line x1="632.1" y1="280.3" x2="632.1" y2="288.3" stroke="#1c1518" stroke-width="1.4"/><circle cx="632.1" cy="284.2" r="4.5" fill="#1c1518"/></g><text x="345.9" y="145.4" fill="#7a1f2b">width ∝ E^-0.866 ± 0.021</text><text x="267.2" y="267.8" fill="#6f655f">1/E, the first-order theory</text></svg></div>
+<figcaption><span class="pfig__n">Figure 18.1</span>The width \(\chi_w\) of the chaotic layer against the strike energy \(E\), as defined above:
+the chaotic widths of the 60° and the 120° layer added. Across: \(E\) in
+joules, logarithmic, 500 to 20 000 J. Up: \(\chi_w\) in degrees of \(\chi\), logarithmic, 0.1° to 5°. Dots: the six measured
+widths with their standard errors (the bars are short: at most ±7 % of the width, at 600 J). Solid line: the weighted fit <a href="#eq-18-4">(18.4)</a>. Dashed line: \(1/E\) through the first point, the
+first-order law <a href="#eq-18-3">(18.3)</a>. On logarithmic axes a power law is a straight line whose slope is the exponent; the fit's line is
+visibly shallower than the dashed one.</figcaption>
+</figure>
+<h4 id="ch-18-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<p><b>Problem 18.1.</b> (Page problem 6 of section 55.) The 60° and 120° layers together are 4.375° wide at 600 J. With <a href="#eq-18-4">(18.4)</a>, how wide is it at 76 800 J? With the
+   first-order law \(1/E\)? <i>Answer:</i> \(76\,800/600 = 128 = 2^7\); by <a href="#eq-18-4">(18.4)</a> \(4.375° \times 128^{-0.866} = 0.0655°\); by \(1/E\)
+   \(4.375°/128 = 0.0342°\), half as wide. Seven doublings at 0.549 against seven at 0.5.
+<b>Problem 18.2.</b> Show from <a href="#eq-18-2">(18.2)</a> that for rods of any shape a layer of fold margin \(\Delta m_{\rm f}\) is
+   \(\Delta m_{\rm f}/\bigl(2\sqrt{I_s/I_f - 1}\bigr)\) radians of \(\chi\) wide. For which shape would a given margin be the widest
+   angle? <i>Hint:</i> \(I_s/I_f \to 1\); what does it mean for the folded and the straight pendulum?
+<b>Problem 18.3.</b> Using <a href="#eq-18-5">(18.5)</a>, at what energy would the local slope reach \(-0.95\) if \(\varepsilon_c = 20\)? <i>Answer:</i> \(\ln(20/\varepsilon) = 20\), so
+   \(\varepsilon = 20e^{-20} \approx 4.1\times10^{-8}\), \(E = 39.2\ \mathrm J/\varepsilon \approx 10^{9}\) J. Opinion: this is why
+   a logarithmic correction is hard to see in any measured range.</p>
+<h4 id="ch-18-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<p>18.1 The rings: run r1 (Kaggle), index <code>notes/fig13/runs/r2/kaggle-r1.json</code> (pass A to 300 units = 95.8 s on every strike;
+pass B to 3000 units = 958 s on the unparted strikes within 8 grid points of a parted one). Step: <code>step_mult=2</code>, that is
+1/1200 s, no energy projection: <code>tools/fig13/kaggle_fractal_deep.py</code> lines 57–85 and 100; <a href="#ch-a">appendix A</a>, <a href="#tab-A-1">Table A.1</a>. The
+follow-up of 1 994 237 strikes from 95.8 s to 958 s on 8 December: run r200,
+<code>notes/fig13/runs/r2/kaggle-full-tails-r200.json</code> (1 007 parted, at most 8 per ring; the per-ring counts are in R2, not in the
+repo, so the change at 200 J is not stated here). The shares 96 % (22.5 J), 50 % (80 J), 8.4 % (200 J), 4.3 % (600 J) are
+r1's, as on the page, section 50, which cites r1 for them. The page's "every share quoted here holds to the digits given" is
+not repeated, because 8 of 2048 is 0.4 points. "The Christmas tree" is the page's name for the tree (sec. 50).</p>
+<p>18.2 The mean angles of the parted strikes between 150 and 200 J: <code>notes/fig13/bigstructure/freelimit.py</code> (as cited by the
+page).</p>
+<p>18.3 The edge of the 60° trunk (540 × 960 strikes, 100 to 150 J, 64.5° to 67.5°, watches 95.8 s and 958 s): run w1,
+<code>notes/fig13/runs/r2/kaggle-trunk-edge-w1.json</code>.</p>
+<p>18.4 The width law, the Lyapunov windows, the ring shares 2.43 %, 0.37 %, 0.12 %, the rejected floor and the drift band:
+the work "the edges of the Christmas tree" (7 December 2026), <code>notes/fig13/tree-edges/REPORT.md</code> items 3 to 5 and "Checks
+made", <code>notes/fig13/tree-edges/derivation.md</code> §§8–9, data <code>notes/fig13/tree-edges/data/lyap_summary.json</code> and
+<code>windows_summary.json</code>.</p>
+<ul>
+<li><code>lyap_summary.json</code>, key <code>windows</code>, per energy and trunk: <code>starts</code> 768; <code>cell_deg</code> 0.020833 at 600 J, 0.00065 at 19 200 J;
+<code>chaotic</code> 112 and 98 at 600 J, 222 and 117 at 19 200 J; <code>width_deg</code> = chaotic × cell (<code>600_60</code> 2.3333, <code>600_120</code> 2.0417,
+together the 4.375° of problem 6); <code>energy_drift_max</code> at most 2.4e-4. Key <code>fit</code>: exponent −0.86641, stderr 0.02118,
+chi2 2.395, dof 4.</li>
+<li>Step and watch of the windows: <code>tools/fig13/tree_edges/lyap_cpu.py</code> line 37, <code>run_lyap.sh</code>, <code>run_windows.sh</code>
+(h = 0.05/120 s × √(600/E); watch 3000 √(600/E) units; momentum part of the gap divided by √(E/600); half-width 8° × 600/E).
+No energy projection. Local slopes between neighbouring energies: derivation.md §9.3.</li>
+<li>Parting counts in the windows (<code>windows_summary.json</code>): <code>600_60</code> all 154 (drift class 38), <code>600_120</code> all 124 (drift 16);
+all-parted widths 3.208° and 2.583°, together 5.79°. The drift class (time ratio t(0.1)/t(0.01) above 5) by energy:
+derivation.md <a href="#s-8-3">§8.3</a> (1.13° at 600 J, 0.28 to 0.30° from 2400 to 19 200 J); Lyapunov against parting classes: §9.2. Mirror
+images of the 240° and 300° trunks: derivation.md §8.1.</li>
+<li>The 600 J ring at r1's step with every strike to 958 s: <code>data/r600_full.json</code> (h 1/1200 s, 90 parted, energy drift max
+1.3 %, median 0.08 %); r1's 4.30 % and the start-by-start comparison: REPORT.md "Checks made". The 14 + 1 differing nearest
+neighbours: <code>data/r600_full.npz</code> against <code>data/w600_60.npz</code> and <code>w600_120.npz</code>, nearest window strike to each ring angle
+inside the windows (computed for this chapter on 12 December; arithmetic on stored arrays, no new run).</li>
+<li>The report writes "6.4 sigma" and the page 6.3; the quotient is 6.38. The page states the same suspicion of a logarithmic
+correction ("not yet tested"). <a href="#fig-18-1">Figure 18.1</a> was redrawn by <code>tools/fig13/organiser/part5_figures.py</code> from the stored widths;
+the page states that the refit equals the stored exponent, error and chi-square to 12 digits (not checked here).</li>
+</ul>
+<p>18.5 Algebra and arithmetic: <code>part6_checks.py</code> in this folder (SymPy; output <code>part6_checks.out.txt</code>, 0 failures): <code>18.eps</code>
+(ε at 600 and 19 200 J), <code>18.chis</code> (the four roots), <code>18.dq</code>, <code>18.dqdeg</code> <a href="#eq-18-2">(18.2)</a>, <code>18.width</code> (4.375°), <code>18.85a</code>, <code>18.85b</code>
+(0.549 and 6.38), <code>18.log</code>, <code>18.logn</code> (<a href="#eq-18-5">(18.5)</a> and ε_c ≈ 20), <code>18.pr6</code> (problem 18.1), <code>18.gap</code> (the split of the 600 J
+gap), <code>18.cells</code> (window spacing and scaled watch).</p>
+<h4 id="ch-18-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>I. I. Shevchenko, "The width of a chaotic layer", Phys. Lett. A 372, 808 (2008), open at
+<a href="https://arxiv.org/abs/1312.7099">https://arxiv.org/abs/1312.7099</a>: §3 "The case of the least perturbed border", eq. (8), and the paragraph after it on the
+slowly pulsating separatrix (read).</li>
+<li>S. M. Soskin, R. Mannella, O. M. Yevtushenko, "Separatrix chaos: new approach to the theoretical treatment" (2007), open
+at <a href="https://arxiv.org/abs/0711.4827">https://arxiv.org/abs/0711.4827</a>: §1 and §4, eqs. (8)–(11) (read).</li>
+<li><a href="#ch-9">Chapter 9</a>'s sources for chaos near a separatrix (cited there, not restated).</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-19">
+<h3><span class="psec__n">19</span>Into a border: a fractal that looks straight ★</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-19">Back to the story</a></p>
+<h4 id="s-19-2" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">19.2</span>Where the border was examined</h4>
+<p>In the tree of <a href="#ch-18">chapter 18</a> <a href="#eq-18-1">(18.1)</a>, at a few tens of joules, chaos is widespread: around 22.5 J 96 % of a ring parts. Inside
+this chaotic crown lies a <b>calm island</b>, a patch of strikes near the pure fold (\(\chi \approx 90°\)) that do not part. Its
+full extent was not mapped. The grids below were laid across its right-hand edge, the side of larger \(\chi\) when \(\chi\) runs
+across as in the tree: the calm side lies towards smaller \(\chi\), and in the coarse window 57 % of the strikes part within
+958 s (Fact, note 19.1). Two grids of strikes were laid across that edge:</p>
+<ul>
+<li><b>The coarse window</b>: \(E = 25\) to 36 J and \(\chi = 88.5°\) to \(97.5°\), 1100 × 1800 strikes, so one strike every 0.01 J and
+every 0.005°.</li>
+<li><b>The fine window</b>: ten times finer, inside the coarse window's most mixed block, \(E = 32.155\) to 33.254 J and
+\(\chi = 94.3525°\) to \(95.252°\).</li>
+</ul>
+<p>Every strike not yet parted was followed to \(t_w = 958\) s. The fine window spans 110 × 180 points of the coarse grid, so the
+two grids share 110 × 180 = 19 800 strikes; on every one of them the two runs give the same verdict (Fact,
+note 19.1). Where the coarse window looked like noise, the fine one resolves it into <b>straight stripes of many widths</b>.</p>
+<p>This chapter measures that border; it does not map the island beyond the coarse window.</p>
+<h4 id="s-19-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">19.3</span>The uncertainty exponent</h4>
+<p><b>Model.</b> Lay the verdicts on a grid in a plane (here \(E\) and \(\chi\)). Shift every strike by \(\upsilon\) grid steps in one
+direction, and let \(f(\upsilon)\) be the share of strikes whose verdict changes. This is the dart experiment with a wobble
+\(\upsilon\). It needs no picture of the border, only verdicts on a grid.</p>
+<p><b>Algebra.</b></p>
+<p><i>Step 1.</i> A strike's verdict can change under a shift \(\upsilon\) only if the border passes within \(\upsilon\) of it. So \(f(\upsilon)\) is,
+up to a factor of order one, the area within \(\upsilon\) of the border divided by the area of the window.</p>
+<p><i>Step 2.</i> Cover the border with square boxes of side \(\upsilon\). Let \(N(\upsilon)\) be how many are needed. The <b>box
+dimension</b> \(D\) of the border is defined by</p>
+\[ N(\upsilon) \propto \upsilon^{-D}\qquad(\upsilon \to 0). \]
+<p>A smooth line needs its length divided by \(\upsilon\) boxes, so \(D = 1\); a region needs its area divided by
+\(\upsilon^2\), so \(D = 2\).</p>
+<p><i>Step 3.</i> The boxes of Step 2 cover the strip of width about \(\upsilon\) around the border, and each has area \(\upsilon^2\). So</p>
+<span class="peq" id="eq-19-1"></span>\[ f(\upsilon) \approx \frac{N(\upsilon)\,\upsilon^2}{\text{area}} \propto \upsilon^{-D}\upsilon^2 = \upsilon^{2-D} \equiv \upsilon^{\gamma},
+\qquad D = 2 - \gamma . \tag{19.1} \]
+<p>\(\gamma\) is the <b>uncertainty exponent</b>. A smooth border has \(\gamma = 1\): the wrong verdicts are proportional
+to the wobble. A rough border has \(\gamma &lt; 1\).</p>
+<p><b>Meaning.</b> Halve the wobble: by <a href="#eq-19-1">(19.1)</a> \(f(\upsilon/2)/f(\upsilon) = 2^{-\gamma}\), so the better aim removes only
+\(1 - 2^{-\gamma}\) of the wrong verdicts. For \(\gamma = 1\) that is half; for \(\gamma = 0.47\) it is \(1 - 2^{-0.47} = 0.28\). The
+other way round: to halve \(f\) the wobble must shrink by \(2^{1/\gamma}\), a factor 2 for a smooth border and \(2^{1/0.47} = 4.4\)
+here. A rough border is a border where precision buys little.</p>
+<p><b>Source.</b> This is the final-state sensitivity of Grebogi, McDonald, Ott and Yorke (Phys. Lett. A 99, 415, 1983; not read
+here, known through the next source). Daza and co-workers state it in exactly this form: the uncertainty exponent is the
+dimension of the space minus the box dimension of the border, their eq. (1), \(\alpha = D - d\) in their letters; and with the
+boxes of side \(\varepsilon\) on the border counted as \(N_k = n_k\varepsilon^{-D_k}\) against all \(N = \tilde n\varepsilon^{-D}\), the
+share of boxes on the border is \(N_k/N \propto \varepsilon^{\alpha_k}\), their eq. (9) [Daza, Wagemakers, Georgeot,
+Guéry-Odelin, Sanjuán, "Basin entropy", arXiv:1605.02342, §1 eq. (1) and §2 eqs. (5), (6), (9)]. Their letters \(D\), \(d\),
+\(\alpha\), \(\varepsilon\) are, in this text, 2, \(D\), \(\gamma\) and \(\upsilon\). Their systems have basins of attraction or escape
+basins; here the two "basins" are <i>parted by \(t_w\)</i> and <i>not parted by \(t_w\)</i>. Daza and co-workers apply the same counting to
+the escape basins of a Hamiltonian system (Hénon and Heiles, their §3), so friction is not needed for it (Fact, same source).</p>
+<h4 id="s-19-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">19.4</span>The measurement</h4>
+<p>The share \(f\) was counted on both windows for shifts along \(\chi\) and along \(E\) (Fact, note 19.1).</p>
+<ul>
+<li><b>Along \(\chi\)</b>: \(f(\upsilon) \propto \upsilon^{0.47}\) from 0.1 to 30 coarse grid steps, a range of 300, that is
+\(\log_{10}300 = 2.5\) decades. Below one coarse step only the fine window can supply the counts (Inference from the grid steps).</li>
+<li><b>Along \(E\)</b>: \(f \propto \upsilon^{0.40}\), until \(f\) saturates (at large shifts nearly every strike near the border has
+changed).</li>
+</ul>
+<p>By <a href="#eq-19-1">(19.1)</a>,</p>
+<span class="peq" id="eq-19-2"></span>\[ D = 2 - \gamma \approx 1.55 \pm 0.05 . \tag{19.2} \]
+<p>The two directions give \(2 - 0.47 = 1.53\) and \(2 - 0.40 = 1.60\). A box dimension does not depend on the direction of the
+shift: for straight stripes, a shift that is not along them moves each strike across the stripes by a fixed fraction of
+\(\upsilon\), which changes the factor in front of \(f\) but not the power. So the two values measure one \(D\), and their difference, 0.07,
+is a measure of the error of the measurement; \(1.55 \pm 0.05\) spans both (Inference). A border of dimension 1.55 is far from a
+smooth line.</p>
+<h4 id="s-19-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">19.5</span>A second count: cutting across the stripes</h4>
+<p><b>The argument in one line.</b> If the border is a set of points \(C\) on a line multiplied by a line (straight stripes), then the
+share of strikes within \(\upsilon\) of the border is the share of a single cut within \(\upsilon\) of a point of \(C\), which is
+\(N_C(\upsilon)\,\upsilon \propto \upsilon^{-D_{\text{cut}}}\,\upsilon\):</p>
+<span class="peq" id="eq-19-3"></span>\[ \gamma = 1 - D_{\text{cut}} ,\qquad D = 2 - \gamma = 1 + D_{\text{cut}} . \tag{19.3} \]
+<p>Written out: along one straight cut across the stripes, the verdict switches at the points of \(C\), whose box dimension is
+\(D_{\text{cut}}\) (Step 2 of <a href="#s-19-3">§19.3</a> on a line: \(N_C(\upsilon) \propto \upsilon^{-D_{\text{cut}}}\)). A point of the cut is
+within \(\upsilon\) of a switch if it lies in one of the \(N_C(\upsilon)\) intervals of length about \(\upsilon\) around them, a share
+\(\propto N_C(\upsilon)\upsilon = \upsilon^{1 - D_{\text{cut}}}\) of the cut. Every parallel cut meets the same \(C\), because the
+stripes are straight, so the share over the whole window is the same. Compare with <a href="#eq-19-1">(19.1)</a>. (Note 19.4 tries this on the
+Cantor set of §19.7.)</p>
+<p><b>Measured</b> (Fact, note 19.2). Against the grid step, \(D_{\text{cut}} = 0.57\) along \(E\) and \(0.52\) along \(\chi\), against
+\(1 - \gamma = 0.60\) and \(0.53\) from §19.4. Two counts that share no step agree to 0.03. A first estimator of
+\(D_{\text{cut}}\) had disagreed; tried on a set with a known answer, the Cantor set of <a href="#s-19-7">§19.7</a>, it gave 0.615 for the true 0.631,
+so it was biased, and the corrected estimator is the one quoted.</p>
+<h4 id="s-19-6" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">19.6</span>The controls</h4>
+<p>A power law fitted over a whole range proves little, because many curves look straight enough on logarithmic axes. Three
+controls were run (Fact, notes 19.1 and 19.3).</p>
+<ul>
+<li><b>No fractal at all.</b> Maps with smooth borders, made up with a known answer and measured the same way, can fake a small
+exponent. Sixty smooth stripes of random widths give a fitted \(\gamma = 0.34\), where a smooth border should give 1. The
+reason shows in the <b>local slope</b> \(d\ln f/d\ln\upsilon\): it is about 1 at small shifts, as it must be, and then drops,
+because once the shift is as large as the narrower stripes and gaps, \(f\) stops growing (a strike shifted across a whole
+stripe is wrong no more often than one shifted halfway). One straight line fitted across that bend returns a number
+between, which is no dimension. Six smooth stripes with 0.5 % of the verdicts flipped at random give 0.71. Here the flipped
+verdicts change under any shift, so they lay a floor under \(f\) at small shifts; the local slope starts near 0.5 and rises
+towards 1 as the border's own share takes over, and again one fit returns a number between. Six smooth stripes alone give a
+local slope of 0.9 to 1 throughout. So a single fitted number is not enough. What separates a fractal from these controls is
+a local slope that stays flat over decades, and the pendulum's stays flat over the 2.5 decades of §19.4.</li>
+<li><b>The watch length.</b> A verdict depends on how long one watches (\(t_w\)): a strike that has not parted by 31.9 s may part by
+958 s. The coarse window's local slope was measured at \(t_w = 31.9\), 95.8, 319 and 958 s, and is the same within ±0.05.
+The exponent is a property of the border, not of the watch.</li>
+<li><b>A claim that did not survive.</b> Earlier box counts of the window map's border <a href="#eq-15-3">(15.3)</a> give a local slope that bends
+from 1.2 to 1.8 across the scales. A bending slope is no dimension, so none is claimed for that border.</li>
+</ul>
+<h4 id="s-19-7" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">19.7</span>A fractal that looks straight</h4>
+<p>The stripes of the fine window are straight. That does not contradict <a href="#eq-19-2">(19.2)</a>. Take a strip; cut out its middle third; cut
+the middle third out of each of the two pieces left; and go on forever. The pieces are straight bands, but any line across
+them meets a <b>Cantor set</b>. After \(n\) cuts there are \(2^n\) pieces of length \(3^{-n}\), so \(N(3^{-n}) = 2^n\) boxes of side
+\(3^{-n}\) cover the set, and by Step 2 of <a href="#s-19-3">§19.3</a></p>
+\[ D_{\text{cut}} = \frac{\ln N}{\ln(1/\text{side})} = \frac{\ln 2^n}{\ln 3^n} = \frac{\ln 2}{\ln 3} = 0.631 \]
+<p>The strip's border has \(D = 1.631\) and, by <a href="#eq-19-3">(19.3)</a>, \(\gamma = 1 - 0.631 = 0.369\). The roughness lies in
+how the stripes are spaced, not in their shape. The island's border is of this kind: a stack of straight stripes whose widths
+repeat at every scale.</p>
+<p>Why such borders should arise is a separate question. Inference: in a chaotic Hamiltonian system the strikes that take a
+long time to part lie close to a set of motions that never part, and borders that are a Cantor set times a line are the
+<b>locally disconnected</b> kind of fractal border that McDonald, Grebogi, Ott and Yorke classify (Physica D 17, 125, 1985;
+abstract read only). This chapter does not show that mechanism for the pendulum.</p>
+<h4 id="ch-19-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<p><b>Problem 19.1.</b> (Page problem 7 of section 55.) A border has \(\gamma = 0.45\) (a rounded value between the two measured,
+0.40 and 0.47). What is its dimension? By how much must the aim improve to halve the share of wrong verdicts? <i>Answer:</i>
+\(D = 2 - 0.45 = 1.55\); \(2^{1/0.45} = 4.67\) times finer. Halving the aim removes only \(1 - 2^{-0.45} = 0.27\) of the wrong verdicts.</p>
+<p><b>Problem 19.2.</b> Remove the middle <i>half</i> of a strip instead of the middle third, and repeat. Find \(D_{\text{cut}}\), \(D\) and
+\(\gamma\). <i>Answer:</i> \(2^n\) pieces of length \(4^{-n}\), \(D_{\text{cut}} = \ln2/\ln4 = 0.5\), \(D = 1.5\), \(\gamma = 0.5\).</p>
+<p><b>Problem 19.3.</b> A circle of radius \(r\) in a square of side \(L\) separates two verdicts. Show directly, without boxes, that
+\(f(\upsilon) \approx 4r\,\upsilon/L^2\) for small \(\upsilon\), so \(\gamma = 1\). <i>Hint:</i> the strikes whose verdict changes are those
+inside the disc but outside its shifted copy, or the other way round: two thin crescents, each of area about \(2r\upsilon\).
+Why is the factor of order one in Step 1 of <a href="#s-19-3">§19.3</a> (here \(4r\) against the perimeter \(2\pi r\)) harmless for \(\gamma\)?</p>
+<h4 id="ch-19-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<p>19.1 The coarse window: run z3, <code>notes/fig13/runs/r2/z3-fractal-tests.json</code> (also the four watch lengths 31.9 to 958 s and
+the stripe controls); run card in <code>tools/fig13/kaggle_fractal_deep.py</code> (version z3: "the right edge of the calm island of the
+tree"); step 1/1200 s (<code>step_mult=2</code>). Parted share of the coarse window 49.5 % at 31.9 s and 56.9 % at 958 s, the controls'
+local slopes (60 stripes: about 1 at small shifts, then dropping; 6 stripes + 0.5 % noise: rising from about 0.5; 6 smooth
+stripes: 0.9 to 1): <code>notes/fig13/bigstructure/state.md</code>, 6 December entry; the controls are made by
+<code>notes/fig13/bigstructure/fractal_tests.py</code> (<code>smooth_stripes</code>, <code>with_noise</code>, <code>SYN</code>: the noise control is six stripes, not
+sixty). The fine window: run z4, <code>notes/fig13/runs/r2/kaggle-z4.json</code>. Exponents and the 19 800 shared strikes as on the
+page, section 51; the page names the island and the window's place on it. The page's single value \(D = 1.55 \pm 0.05\) is
+kept; the reading of the 0.07 difference as error is this chapter's.</p>
+<p>19.2 The cut dimension, the biased estimator and its Cantor test: <code>notes/fig13/runs/r2/kaggle-z4.json</code>;
+<code>notes/fig13/collection/daughter/INDEX.md</code>, section 6.</p>
+<p>19.3 The bending box counts of the window map's border: page section 42 and <code>notes/fig13/borders/border_from_stored.py</code>.</p>
+<p>19.4 Algebra and arithmetic: <code>part6_checks.py</code> (output <code>part6_checks.out.txt</code>, 0 failures): <code>19.grid</code> (spacings, 19 800),
+<code>19.D</code> (<a href="#eq-19-1">(19.1)</a>), <code>19.Dmean</code> (1.53, 1.60), <code>19.cut</code> (1 − γ), <code>19.cutslope</code> (<a href="#eq-19-3">(19.3)</a> on the Cantor set), <code>19.cantor</code> (0.631),
+<code>19.pr7</code> (problem 19.1), <code>19.pr3</code> (problem 19.3: the two crescents, 2(πr² − lens) = 4rυ + O(υ³)).</p>
+<h4 id="ch-19-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>A. Daza, A. Wagemakers, B. Georgeot, D. Guéry-Odelin, M. A. F. Sanjuán, "Basin entropy: a new tool to analyze uncertainty
+in dynamical systems", Sci. Rep. 6, 31416 (2016), open at <a href="https://arxiv.org/abs/1605.02342">https://arxiv.org/abs/1605.02342</a>: §1 eq. (1) (uncertainty
+exponent = dimension of the space − box dimension of the border; \(\alpha = 1\) smooth, \(\alpha &lt; 1\) fractal) and §2
+eqs. (5), (6), (9) (box counts) (read in full).</li>
+<li>C. Grebogi, S. W. McDonald, E. Ott, J. A. Yorke, "Final state sensitivity: an obstruction to predictability", Phys. Lett.
+A 99, 415 (1983): the original definition; not read (no open copy found), cited through Daza et al. ref. 15.</li>
+<li>S. W. McDonald, C. Grebogi, E. Ott, J. A. Yorke, "Fractal basin boundaries", Physica D 17, 125 (1985): abstract read at
+<a href="https://ireap.umd.edu/node/3586">https://ireap.umd.edu/node/3586</a> (locally connected and locally disconnected fractal borders).</li>
+<li>"Uncertainty exponent", Wikipedia, <a href="https://en.wikipedia.org/wiki/Uncertainty_exponent">https://en.wikipedia.org/wiki/Uncertainty_exponent</a> (\(f \sim \varepsilon^\gamma\),
+\(D_0 = N - \gamma\)) (read).</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-20">
+<h3><span class="psec__n">20</span>The disc map watched for an hour</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-20">Back to the story</a></p>
+<h4 id="s-20-2" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">20.2</span>What was watched: the disc map</h4>
+<p>Each strike of the hanging pendulum is a point on the spin and fold axes <a href="#eq-8-6">(8.6)</a>, where the strikes of one energy form a circle
+of radius \(\sqrt E\). A square grid of 1024 × 1024 points was laid over the disc out to \(E_{\max} = 600\) J:</p>
+<span class="peq" id="eq-20-1"></span>\[ X_j = -\sqrt{E_{\max}} + (j + 1)\,\frac{2\sqrt{E_{\max}}}{1024},\qquad
+   Y_i = -\sqrt{E_{\max}} + (i + 1)\,\frac{2\sqrt{E_{\max}}}{1024},\qquad
+   X_j^2 + Y_i^2 \le E_{\max} , \tag{20.1} \]
+<p>with \(i, j = 0, 1, \dots, 1023\), and the points inside the disc were kept. This is <b>the disc map</b>.</p>
+<p><b>How many points.</b> A disc fills \(\pi/4\) of its square, so about \(\tfrac{\pi}{4}\,1024^2 = 823\,550\) are expected. The count
+is 823 471 (Fact, note 20.1). The grid of <a href="#eq-20-1">(20.1)</a> runs from \(-\sqrt{E_{\max}}\) plus one cell to exactly \(+\sqrt{E_{\max}}\): it
+is shifted half a cell from a grid centred on the disc, whose points would sit at \((j + \tfrac12)\) cells and number 823 592.
+The two counts differ from \(\pi/4 \cdot 1024^2\) by 79 and 42 points, the usual ragged edge of a disc drawn on squares.</p>
+<p>Every point, with its twin <a href="#eq-5-1">(5.1)</a>, was followed for 9 360 000 steps of \(\Delta t = 1/2400\) s, that is 3900 s
+and the step at which the twins first stood 0.1 apart was stored.</p>
+<p><b>Not the window map.</b> <a href="#ch-15">Chapter 15</a>'s window map <a href="#eq-15-3">(15.3)</a> is a different grid of 8 294 400 strikes over a different region,
+watched 958 s. Its share of 42.13 % and this chapter's 16.93 % count different things and are not to be compared.</p>
+<h4 id="s-20-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">20.3</span>Why the clock was made finer</h4>
+<p><b>The picture.</b> A computer cannot follow a smooth motion. It moves the pendulum forward in small steps, each a little wrong.
+The method used for every map of this note is the fourth-order Runge–Kutta step: within one step it looks ahead four times
+and averages the four slopes (<a href="#ch-a">appendix A</a>).</p>
+<p><b>The error, step by step.</b></p>
+<p><i>Step 1: one step.</i> The error the method makes in one step of length \(\Delta t\) is of order \(\Delta t^5\) [Runge–Kutta methods,
+Wikipedia: "the local truncation error is on the order of \(O(h^5)\), while the total accumulated error is on the order of
+\(O(h^4)\)", \(h\) being the step].</p>
+<p><i>Step 2: many steps.</i> A watch of length \(t\) takes \(t/\Delta t\) steps.</p>
+<p><i>Step 3: adding them up.</i> <b>Assumption:</b> the energy errors of the steps add with one sign, as a steady drift, rather than
+partly cancelling. Then</p>
+<span class="peq" id="eq-20-2"></span>\[ \Delta E(t) \propto \frac{t}{\Delta t}\,\Delta t^5 = t\,\Delta t^4 . \tag{20.2} \]
+<p>The growth in \(t\) is the assumption of Step 3, not a theorem: errors that partly cancel would grow more slowly, and for some
+problems errors grow faster. The power \(\Delta t^4\) does not depend on it.</p>
+<p><b>Why energy.</b> The pendulum has no friction (<a href="#ch-1">chapter 1</a>): its energy \(E_0\) must stay exactly what the strike gave it. So any
+change in the computed energy is the computer's own error, and it is the easiest error to measure.</p>
+<p><b>What was found</b> (Fact, note 20.2). With the step used for the earlier long watches, 1/1200 s <a href="#tab-A-1">Table A.1</a>, the energy of
+the hardest strikes had drifted by up to 2.5 % by 2000 s. At 600 J, 2.5 % is 15 J, as if the pendulum had been struck a
+second time.</p>
+<p><b>Two remedies, taken together.</b></p>
+<p><i>Remedy 1: halve the step.</i> By <a href="#eq-20-2">(20.2)</a>, halving \(\Delta t\) divides the error by \(2^4 = 16\), at the price of twice as many steps.</p>
+<p><i>Remedy 2: put the energy back.</i> After every step the state \(\mathbf z = (\theta_1, \theta_2, p_1, p_2)\) is moved back onto
+its own energy. Its four components carry different units, rad and kg·m²/s, so a "length" of a step in \(\mathbf z\) needs a
+choice of how to weigh them. The computer simply uses the SI numbers, with the units dropped; we do the same here, so every
+component below is a plain number. The steepest way back is then against the slope of the energy,</p>
+\[ \nabla H = \Bigl(\frac{\partial H}{\partial\theta_1},\ \frac{\partial H}{\partial\theta_2},\ \frac{\partial H}{\partial p_1},\ \frac{\partial H}{\partial p_2}\Bigr) . \]
+<p>Move the state a multiple \(f\) of it, \(\mathbf z \to \mathbf z - f\,\nabla H\). Expand \(H\) to second order in \(f\) (Taylor):</p>
+\[ H(\mathbf z - f\nabla H) = H(\mathbf z) - f\,|\nabla H|^2 + \tfrac12 f^2\,\nabla H^{\mathsf T}\,\mathsf{Hess}\,H\,\nabla H + O(f^3), \]
+<p>where \(\mathsf{Hess}\,H\) is the matrix of second derivatives of \(H\). Choose \(f\) so that the first-order change
+\(-f|\nabla H|^2\) cancels the error \(H(\mathbf z) - E_0\), that is \(f = (H(\mathbf z) - E_0)/|\nabla H|^2\):</p>
+<span class="peq" id="eq-20-3"></span>\[ \mathbf z \;\to\; \mathbf z - \frac{H(\mathbf z) - E_0}{|\nabla H|^2}\,\nabla H . \tag{20.3} \]
+<p>Put this \(f\) back into the expansion: the first two terms give \(H(\mathbf z) - (H(\mathbf z) - E_0) = E_0\), and what is left is</p>
+\[ H_{\text{new}} - E_0 = \frac{(H(\mathbf z) - E_0)^2}{2|\nabla H|^4}\,\nabla H^{\mathsf T}\,\mathsf{Hess}\,H\,\nabla H + \dots , \]
+<p>of second order in the error. This is one step of Newton's method for the equation \(H(\mathbf z) = E_0\) along the
+direction \(\nabla H\). Numerical analysts call such a step a <b>projection method</b> [Hairer, Lubich, Wanner, <i>Geometric
+Numerical Integration</i>, 2nd ed., §IV.4 "Projection Methods", p. 109; cited for the name only, text not read].</p>
+<p><b>Why it is allowed.</b> The pendulum really does keep its energy, so the projection removes only the computer's error. It does
+not hold the twins together, because each twin is moved back onto <i>its own</i> energy, and the twin's energy differs from the
+pendulum's by the hair it was given. (Inference.) The choice of SI numbers made above is a convention: with any other
+weighing of the four components the same construction, with the gradient weighed alike, still lands on \(H = E_0\) to second
+order, because only the first-order condition was used (Inference from the expansion above).</p>
+<p><b>Result</b> (Fact, note 20.2). With both remedies the largest relative energy error at 2000 s, \(|H - E_0|/E_0\) over the
+strikes still being watched, was \(3.8\times10^{-11}\), where it had been 2.5 %. The runs were set to stop if it ever passed
+\(10^{-8}\); they ran to 3900 s.</p>
+<h4 id="s-20-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">20.4</span>What it changes in the older pictures</h4>
+<p>The window map of <a href="#ch-15">chapter 15</a> (watched 958 s) and the earlier film of the eye to 2000 s were computed with the old step and no
+projection (Fact, note 20.3).</p>
+<ul>
+<li><b>Early partings stand.</b> Compared with the new watch, 96.6 % of the partings before 100 s happen within one second of the
+old time.</li>
+<li><b>Late partings at high energy do not.</b> 831 points that the old 2000 s watch counted as parted, at a median energy of
+479 J and a median parting time of 1184 s, do not part in the new watch by 2000 s. Their twins stay about 0.005 apart,
+twenty times short of 0.1.</li>
+</ul>
+<p>That the old watch's lost energy made those 831 partings is an <b>Inference</b>, not a test: they lie where the drift was largest
+(hard strikes, long times), and they vanish when the drift is removed. For times past a few hundred seconds this chapter's
+numbers replace the older ones of the disc. The window map of <a href="#ch-15">chapter 15</a> and the rings of <a href="#ch-18">chapter 18</a> were computed with the
+same old step and were not re-examined this way; their late partings at high energy carry the same doubt. For the ring at
+600 J, <a href="#ch-18">chapter 18</a> <a href="#s-18-4">§18.4</a> compares it with a finer step and finds part of its parted share unexplained.</p>
+<h4 id="s-20-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">20.5</span>How many part, and when</h4>
+<p>A parting stored at step \(n^*\) happened at <a href="#eq-5-8">(5.8)</a></p>
+<span class="peq" id="eq-20-4"></span>\[ t^* = n^*\,\Delta t = \frac{n^*}{2400}\ \mathrm s . \tag{20.4} \]
+<p>Count the points whose \(t^*\) is below a time \(t\) and divide by 823 471: that is the share parted by \(t\), <a href="#fig-20-1">Figure 20.1</a>. (Fact,
+note 20.4, for every number in this section.)</p>
+<ul>
+<li>The first pair parts at 0.19 s.</li>
+<li>By 1 s only 0.26 % have parted; by 10 s, 12.2 %; by 100 s, 16.0 %.</li>
+<li>By 3900 s,</li>
+</ul>
+<span class="peq" id="eq-20-5"></span>\[ \frac{139\,451}{823\,471} = 16.93\ \% \tag{20.5} \]
+<ul>
+<li><b>Most chaos is quick:</b> 72 % of all partings happen in the first 10 s, 95 % in the first 100 s.</li>
+<li><b>The rest is a trickle that does not stop.</b> 3386 points part after 958 s, 2266 after 2000 s: 1120 between 958 and 2000 s,
+1223 between 2000 and 3000 s, 1043 in the last 900 s. That is 1.07, 1.22 and 1.16 points per second:
+a steady pace of about one point every second of watch.</li>
+<li><b>The late ones are hard strikes.</b> Of the 2266 after 2000 s, 1818, four in five, lie above 300 J; their median energy is
+458 J.</li>
+</ul>
+<p><b>A lower bound.</b> The curve of <a href="#fig-20-1">Figure 20.1</a> is still rising at 3900 s, so 16.93 % is a lower bound on the share that ever
+parts, not its value. At the paces above, 1.07 to 1.22 points per second, each further hour would add about 3 900 to 4 400
+points, 0.47 to 0.53 % of the disc (Inference; it assumes the pace stays steady, which has not been tested).</p>
+<figure class="pfig" id="fig-20-1">
+<div class="pfig__plate"><svg viewBox="0 0 640 300" role="img" aria-label="Share of the 823 471 starting points parted, against the time on the watch, 0.1 s to 3900 s" style="width:100%;max-width:640px;height:auto;font:12px 'IBM Plex Mono',monospace">
+<rect x="64" y="20" width="552" height="232" fill="none" stroke="#bfb2a3"/>
+<line x1="64.0" y1="252" x2="64.0" y2="257" stroke="#7a6a5e"/><text x="64.0" y="271" text-anchor="middle" fill="#7a6a5e">0.1</text>
+<line x1="184.2" y1="252" x2="184.2" y2="257" stroke="#7a6a5e"/><text x="184.2" y="271" text-anchor="middle" fill="#7a6a5e">1</text>
+<line x1="304.5" y1="252" x2="304.5" y2="257" stroke="#7a6a5e"/><text x="304.5" y="271" text-anchor="middle" fill="#7a6a5e">10</text>
+<line x1="424.7" y1="252" x2="424.7" y2="257" stroke="#7a6a5e"/><text x="424.7" y="271" text-anchor="middle" fill="#7a6a5e">100</text>
+<line x1="544.9" y1="252" x2="544.9" y2="257" stroke="#7a6a5e"/><text x="544.9" y="271" text-anchor="middle" fill="#7a6a5e">1000</text>
+<text x="56" y="256.0" text-anchor="end" fill="#7a6a5e">0 %</text>
+<text x="56" y="191.6" text-anchor="end" fill="#7a6a5e">5 %</text>
+<text x="56" y="127.1" text-anchor="end" fill="#7a6a5e">10 %</text>
+<text x="56" y="62.7" text-anchor="end" fill="#7a6a5e">15 %</text>
+<line x1="542.7" y1="20" x2="542.7" y2="252" stroke="#bfb2a3" stroke-dasharray="4 4"/><text x="538.7" y="200.4" text-anchor="end" fill="#7a6a5e">958 s</text>
+<line x1="581.1" y1="20" x2="581.1" y2="252" stroke="#bfb2a3" stroke-dasharray="4 4"/><text x="585.1" y="200.4" text-anchor="start" fill="#7a6a5e">2000 s</text>
+<polyline points="97.1,252.0 100.2,252.0 108.8,252.0 117.4,251.9 126.0,251.9 134.6,251.8 143.2,251.6 151.8,251.4 160.4,251.1 169.0,250.4 177.6,249.6 186.2,248.2 194.8,246.2 203.4,243.2 212.0,239.1 220.5,233.7 229.1,226.4 237.7,216.5 246.3,203.1 254.9,186.4 263.5,167.7 272.1,147.5 280.7,129.6 289.3,114.0 297.9,102.0 306.5,92.8 315.1,85.3 323.7,79.1 332.3,73.8 340.9,69.0 349.5,64.8 358.1,61.2 366.7,57.9 375.3,55.2 383.9,53.0 392.5,50.8 401.1,49.1 409.7,47.5 418.3,46.2 426.9,45.2 435.5,44.3 444.1,43.5 452.7,42.8 461.3,42.3 469.9,41.8 478.5,41.4 487.0,41.0 495.6,40.6 504.2,40.3 512.8,40.0 521.4,39.7 530.0,39.4 538.6,39.1 547.2,38.9 555.8,38.6 564.4,38.2 573.0,37.8 581.6,37.3 590.2,36.6 598.8,35.8 607.4,34.6 616.0,33.7" fill="none" stroke="#8c1d2c" stroke-width="2"/>
+<circle cx="616.0" cy="33.7" r="3" fill="#8c1d2c"/><text x="610.0" y="25.7" text-anchor="end" fill="#3b2f2a">16.9 % at 3900 s</text>
+<text x="340.0" y="292" text-anchor="middle" fill="#3b2f2a">time on the watch, seconds (logarithmic)</text></svg></div>
+<figcaption><span class="pfig__n">Figure 20.1</span>The share of the 823 471 points of the disc map whose twins have parted, against the time
+on the watch. Across: time in seconds, logarithmic, 0.1 to 3900 s. Up: the share parted, 0 to 17 %. The curve is the
+cumulative count from the stored parting steps, in 60 bins even in \(\ln t\). Dashed vertical lines mark 958 s and 2000 s, the
+ends of the two older watches; a label marks 16.9 % at 3900 s. The curve has not flattened at the right edge.</figcaption>
+</figure>
+<h4 id="ch-20-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<p><b>Problem 20.1.</b> (Page problem 8 of section 55.) By <a href="#eq-20-2">(20.2)</a>, by what factor does halving the step cut the energy error of a
+watch? How many more steps does the watch then take, and why is the trade worth it? <i>Answer:</i> \(2^4 = 16\); twice as many steps
+(9 360 000 instead of 4 680 000 for 3900 s); the cost doubles while the error falls sixteenfold, so the error per unit of
+computing falls eightfold.</p>
+<p><b>Problem 20.2.</b> Show that a single projection <a href="#eq-20-3">(20.3)</a> applied to a state whose energy is off by \(10^{-3}\) of \(E_0\) leaves it
+off by a number of order \(10^{-6}\) of \(E_0\), and that a second projection would leave \(10^{-12}\). Which assumption about
+\(\mathsf{Hess}\,H\) do you need?</p>
+<p><b>Problem 20.3.</b> With \(E_{\max} = 600\) J and 1024 cells across, how wide is one cell in \(\sqrt{\mathrm J}\)? What energy
+difference does one cell make on the ring of 300 J? <i>Answer:</i> \(2\sqrt{600}/1024 = 0.0478\ \sqrt{\mathrm J}\); \(dE = 2\sqrt E\,dX = 2 \times 17.32 \times 0.0478 = 1.66\) J.</p>
+<h4 id="ch-20-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<p>20.1 The disc map: run eye-live v1, index <code>notes/fig13/runs/r2/eye-live-v1.json</code>; state notes <code>notes/fig13/eye-live/state.md</code>.
+How it ran: every second row and column, 205 892 points, ran first on a processor, to 2100 s in a cloud computer and on to
+3900 s on Kaggle, where its 11-hour guard stopped it; the other 617 579 points then filled in the grid on GitHub's computers,
+with the same arithmetic, to the same last step. In the merged map the first points are identical bit for bit, and 500 points
+recomputed for a test gave the same verdict in 500 cases and the same step in 99 %. Merge report: R2
+<code>data/fig13/fractal-time/eye-live/v1/checks/organiser-survey-2026-12-09/survey.json</code>. The state of every point not parted
+by 3900 s, pendulum and twin, is stored in R2 <code>data/fig13/fractal-time/eye-live/v1/state/k0009360000.npz</code>.</p>
+<p>20.2 The step and the projection: <code>tools/fig13/eye_live/dp_kernel.c</code> (projection after each step, \(\nabla H\) at line 17, in SI
+numbers); the energy errors (2.5 % by 2000 s with 1/1200 s; \(3.8\times10^{-11}\) with both remedies, "energy error 3.8e-11" at
+2000 s): <code>notes/fig13/eye-live/state.md</code>, 8 December. The quantity logged is the largest relative error
+\(|H - E_0|/E_0\) of pendulum and twin over the points still together (<code>tools/fig13/eye_live/engine.py</code> lines 122–130); every
+part of the run stops above <code>E_TOL = 1e-8</code> (engine.py lines 29, 138; <code>kaggle_fill.py</code> lines 28, 194; <code>fill_shard.py</code> lines 16, 74). The value at 3900 s is not in these
+notes. The page cites Hairer, Lubich and Wanner §IV.4 as well. Step sizes of the other maps: <a href="#ch-a">appendix A</a> <a href="#tab-A-1">Table A.1</a>.</p>
+<p>20.3 The 96.6 % and the 831 points: R2 <code>data/fig13/fractal-time/eye-live/v1/checks/check2000.json</code>.</p>
+<p>20.4 The shares, the trickle and <a href="#fig-20-1">Figure 20.1</a>: survey.json above, recounted by <code>tools/fig13/organiser/eye_long.py</code>.
+Figures 20.3 and 20.4: index <code>notes/fig13/runs/r2/eye-in-time-film.json</code> (PNG 1 MB; MP4 41 MB, SHA-256 2dc2caae…).</p>
+<p>20.5 Algebra and arithmetic: <code>part6_checks.py</code> (output <code>part6_checks.out.txt</code>, 0 failures): <code>20.grid</code> (823 471, 823 592),
+<code>20.diff</code> (differences 79 and 42), <code>20.half</code>, <code>20.steps</code> (9 360 000), <code>20.err</code>, <code>20.proj</code>, <code>20.proj2</code> (<a href="#eq-20-3">(20.3)</a> and its second-order
+residual, run on the equal-rod energy with \(V = 0\) hanging), <code>20.share</code> (<a href="#eq-20-5">(20.5)</a>), <code>20.trickle</code>, <code>20.rate</code>, <code>20.top</code> (1818 of
+2266), <code>20.extra</code> (3 900 to 4 400 points per hour), <code>20.film</code>, <code>20.pr</code>.</p>
+<h4 id="ch-20-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>"Runge–Kutta methods", Wikipedia, <a href="https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods">https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods</a>, section on the classic
+fourth-order method: local error \(O(h^5)\), total \(O(h^4)\) (read).</li>
+<li>E. Hairer, C. Lubich, G. Wanner, <i>Geometric Numerical Integration</i>, 2nd ed., Springer (2006): §IV.4 "Projection Methods",
+p. 109, cited for the name of the method only (located in the table of contents of the open extract at unige.ch; the text
+itself not read). Its §X.3 on linear error growth was cited in an earlier draft for <a href="#eq-20-2">(20.2)</a>; it sits in the chapter on
+symplectic methods (by its place in the table of contents), not on RK4, and is no longer cited.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-21">
+<h3><span class="psec__n">21</span>Limits and open questions</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-21">Back to the story</a></p>
+<h4 id="s-21-2" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">21.2</span>The model</h4>
+<table class="ptab">
+<thead><tr><th>Limit</th><th>What it changes</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td><b>No friction</b> at the pins and no air drag.</td><td>Energy is kept exactly (\(E\) fixed after the strike), which every map relies on. A real pendulum loses energy, so over a long watch it drifts down through the energies of the maps, and a calm hard strike may drift into the chaotic iris (9.8 to 39.2 J); the long-watch results (chapters 15 to 20) describe the ideal pendulum only.</td><td>1</td></tr>
+<tr><td><b>The strike is instantaneous.</b></td><td>A strike changes the momenta and not the angles <a href="#eq-2-1">(2.1)</a>. A real blow of duration \(t_b\) also moves the rods a little during the blow.</td><td>2</td></tr>
+<tr><td><b>Equal uniform rods</b> in most maps.</td><td>The streak angle 60° and the trunks at 60°, 120°, 240°, 300° come from \(I_f/I_s = 1/4\) <a href="#eq-9-12">(9.12)</a>, true for equal rods only. Other rods move them (<a href="#ch-10">chapter 10</a>).</td><td>9, 10, 18</td></tr>
+</tbody>
+</table>
+<h4 id="s-21-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">21.3</span>The measurements</h4>
+<table class="ptab">
+<thead><tr><th>Limit</th><th>What it changes</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td><b>The sheet is one slice</b> of the four-dimensional state space: the pendulums that start hanging still.</td><td>A pendulum released from a raised position is not on it. Every map of strikes describes this slice only.</td><td>2</td></tr>
+<tr><td><b>The verdict depends on the twin and the threshold.</b> The twin starts \(d_0 = 10^{-4}\) away; parting means \(d \ge 0.1\); the early glow of <a href="#ch-6">chapter 6</a> used a watch of 6.67 s and \(v &gt; 0.5\).</td><td>It is a finite-time measure, not a Lyapunov exponent. For a chaotic strike a different twin or threshold shifts \(t^*\) by a little (worked example below), not the verdict; for an orderly strike near a chaotic layer it can change the verdict (the 0.29° drift band of <a href="#ch-18">chapter 18</a>).</td><td>5, 6, 18</td></tr>
+<tr><td><b>Finite watches.</b> 958 s for the window map and the rings (on the rings above 200 J only near parted strikes; the others 95.8 s); 3900 s for the disc map; 31.9 s for the ratio sweeps.</td><td>Every "not parted" means "not parted by \(t_w\)". The disc map's share, 16.93 %, is still rising at 3900 s, so it is a lower bound <a href="#eq-20-5">(20.5)</a>.</td><td>15, 18, 20</td></tr>
+<tr><td><b>The ratio sweeps watched 31.9 s only</b> (four lines of 48 shapes each, <a href="#ch-b">appendix B</a>.4).</td><td>Their colours stop early on the scale <a href="#eq-15-5">(15.5)</a>. On the line that changes the length ratio \(\lambda\) alone (equal masses), 9.7 % parted at \(\lambda = 0.25\) and 23.2 % at \(\lambda = 1.56\). They are not comparable with the 958 s maps.</td><td>10</td></tr>
+<tr><td><b>The section is one cut</b>, at \(\theta_1 = 0\) <a href="#eq-4-5">(4.5)</a>.</td><td>A motion whose upper rod seldom passes straight down fills it slowly.</td><td>4</td></tr>
+<tr><td><b>Only two leaves were computed in full</b>: 91.06 J (the stored leaf of the book, <a href="#ch-16">chapter 16</a>) and 40 J (the islands, <a href="#ch-17">chapter 17</a>).</td><td>Statements about tori and islands are about those two energies.</td><td>4, 16, 17</td></tr>
+<tr><td><b>The fractal dimension is one window.</b> \(D \approx 1.55 \pm 0.05\) over 2.5 decades, at the right edge of the calm island.</td><td>Other windows and other borders are not measured. The window map's border gave no dimension at all (its local slope bends).</td><td>19</td></tr>
+<tr><td><b>The width law ends at 19 200 J.</b></td><td><a href="#eq-18-4">(18.4)</a> is measured from 600 to 19 200 J; beyond that it is an extrapolation.</td><td>18</td></tr>
+<tr><td><b>The old long watches lost energy.</b> With the step of 1/1200 s and no projection the energy drifted up to 2.5 % by 2000 s. The window map, the leaf and the rings used that step.</td><td>Late partings at high energy in the older pictures are not reliable; 831 of them vanish in the corrected watch of the disc. Early partings stand (96.6 % within 1 s). The window map and the rings were not re-examined; at 600 J the ring's 4.3 % exceeds a finer-step count, 3.22 %, by a margin whose cause is open.</td><td>15, 18, 20</td></tr>
+</tbody>
+</table>
+<p><b>Worked example: how much the threshold matters.</b> For a chaotic strike the twins' gap grows exponentially at the
+Lyapunov rate \(\sigma\) <a href="#eq-5-5">(5.5)</a>, \(d(t) \approx d_0 e^{\sigma t}\). Parting at \(d = 0.1\) then gives</p>
+\[ t^* \approx \frac{1}{\sigma}\ln\frac{0.1}{d_0} . \]
+<p>Replace the threshold 0.1 by \(a \times 0.1\), or the twin \(d_0\) by \(d_0/a\): in both cases \(t^*\) grows by \(\ln a/\sigma\). For
+\(\sigma = 1.2\) per second (page problem 1), \(t^* = \ln(1000)/1.2 = 5.76\) s; doubling the threshold adds \(\ln 2/1.2 = 0.58\) s,
+a twin ten times closer adds \(\ln 10/1.2 = 1.92\) s. The verdict at 958 s is untouched. For an orderly strike the gap grows
+only linearly, \(d \approx d_0 + \dot d\,t\) with a steady rate \(\dot d\) <a href="#eq-4-11">(4.11)</a>, so \(t^* \approx (0.1 - d_0)/\dot d\) and
+doubling the threshold nearly doubles \(t^*\): there the threshold and the watch length decide the verdict. This is why the orderly
+band beside a trunk "parts" in a long watch (<a href="#ch-18">chapter 18</a>). (Inference, from the two growth laws.)</p>
+<h4 id="s-21-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">21.4</span>The theory</h4>
+<table class="ptab">
+<thead><tr><th>Limit</th><th>What it changes</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td><b>The streak argument is not proved for this system.</b></td><td>The streaks at 60° rest on the standard picture of chaos near a separatrix, supported by measurement.</td><td>9</td></tr>
+<tr><td><b>Why the width falls as \(E^{-0.866}\) and not as \(1/E\) is open.</b></td><td>A logarithmic factor is a candidate <a href="#eq-18-5">(18.5)</a>, untested; which class of shaken systems the double pendulum belongs to is not settled. Dullin (1994) and two recent preprints treat chaos at the double pendulum's separatrix but give no law for the high-energy fall (read in full by the work behind <a href="#ch-18">chapter 18</a>; not reread for this text).</td><td>18</td></tr>
+<tr><td><b>The mechanism of the fractal border is not shown.</b></td><td>That a Cantor-set-times-line border comes from a set of motions that never part is an Inference from the general theory.</td><td>19</td></tr>
+</tbody>
+</table>
+<h4 id="s-21-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">21.5</span>The catch</h4>
+<span class="panchor" id="c-limits"></span>
+<p>The catching controller (<a href="#ch-14">chapter 14</a>) works on an ideal machine. The pins have no friction; the motor makes exactly the torque
+asked, at once, held over each 1.1 ms; the controller knows the state exactly. A real machine would add (page sec. 38):</p>
+<ul>
+<li><b>Friction.</b> At 9 whirls a second it would drain the butterfly's energy and make the motor work all the time, not only to
+catch. How fast it would drain it has not been calculated (<a href="#s-21-6">§21.6</a>, item 8).</li>
+<li><b>The motor's electrical dynamics.</b> Between the command and the torque stand the winding's resistance, its inductance and
+the back-emf. In words: the supply voltage equals the resistance times the current, plus the inductance times the rate of
+change of the current, plus \(k_t\dot\theta_1\), where \(k_t\) is the motor constant. (\(k_t = 2.5\) N·m/A is assumed on the catch
+station, not part of the model; <a href="#ch-b">appendix B</a>.)</li>
+<li><b>Measurement.</b> An encoder reads angles; the momenta \(p_1, p_2\) must be estimated by an observer.</li>
+<li><b>Speed limits</b> of the motor.</li>
+</ul>
+<p><b>No proof of global success.</b> The measured catch rate is a statistic over 100 starts, not a theorem.</p>
+<p><b>Two next models.</b></p>
+<ul>
+<li>A <b>transverse (orbital) linearisation</b>, which linearises the motion only across the target orbit, so that the timing
+along the orbit drops out of the design. Reference: A. S. Shiriaev, L. B. Freidovich, S. V. Gusev, "Transverse
+linearization for mechanical systems with several passive degrees of freedom with applications to orbital stabilization",
+Proc. 2009 American Control Conference, St. Louis, 10 to 12 June 2009, p. 3039, open at
+<a href="https://folk.ntnu.no/skoge/prost/proceedings/acc09/data/papers/0312.pdf">https://folk.ntnu.no/skoge/prost/proceedings/acc09/data/papers/0312.pdf</a> (abstract read: the method builds a moving
+Poincaré section around the orbit and designs on the linearised transverse dynamics).</li>
+<li><b>Model-predictive control</b>, which plans the approach over a lap instead of waiting for it. No source is cited for it
+here.</li>
+</ul>
+<h4 id="s-21-6" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">21.6</span>What is not shown, and what this part could not justify</h4>
+<p><b>Not shown yet</b> (Fact: page sec. 24 and 13).</p>
+<ul>
+<li>The stable partners of the three unstable butterflies (chapters 12 and 13).</li>
+<li>Rotating orbits of 6 and of 9 to 12 lobes with gravity: Newton's method did not converge from the starting kicks tried
+(<a href="#ch-12">chapter 12</a>, <a href="#ch-a">appendix A</a>).</li>
+<li>The same orbit hunt, and the same maps, for point masses and for unequal rods (chapters 10 and 12).</li>
+</ul>
+<p><b>Claims of Part 6 that rest on Inference or on nothing.</b> Listed so that a reader can see them, not papered over.</p>
+<ol>
+<li>The cause of the exponent \(-0.866\) (<a href="#ch-18">chapter 18</a>): the logarithmic correction <a href="#eq-18-5">(18.5)</a> is consistent with the data only if
+\(\varepsilon_c \approx 20\), and \(\varepsilon_c\) is not known from theory.</li>
+<li>Which of Soskin and co-workers' two classes of shaken systems the double pendulum belongs to (<a href="#ch-18">chapter 18</a>).</li>
+<li>That the ratio of the shake's frequency to the elbow's does not change with \(E\) (<a href="#ch-18">chapter 18</a>, from <a href="#eq-11-5">(11.5)</a>): an
+Inference from the scaling of the motion with gravity off.</li>
+<li>The extent of the calm island beyond the coarse window (<a href="#ch-19">chapter 19</a>): not mapped.</li>
+<li>That the 831 vanished partings were made by the old watch's lost energy (<a href="#ch-20">chapter 20</a>): an Inference.</li>
+<li>That energy errors grow linearly in \(t\), <a href="#eq-20-2">(20.2)</a>: an assumption.</li>
+<li>That the late trickle of about one parting per second continues past 3900 s, giving 0.47 to 0.53 % per further hour
+(<a href="#ch-20">chapter 20</a>): an Inference from a steady pace over 2900 s.</li>
+<li>How fast friction would drain the butterfly (<a href="#s-21-5">§21.5</a>): page sec. 38 says "within seconds", without a calculation.</li>
+<li>What makes the ring at 600 J part 4.3 % when the chaotic share is 2.43 % and a finer-step count of the same windows gives
+3.22 % (<a href="#ch-18">chapter 18</a>): the last 1.1 points may come from the ring's longer step or from its coarse spacing; not settled.</li>
+<li>Whether the soft edge of the 60° trunk at 100 to 150 J, and its outward move with a longer watch, is chaos or slow drift
+(<a href="#ch-18">chapter 18</a>): measured with the parting test only.</li>
+</ol>
+<h4 id="ch-21-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<p>21.1 The limits are collected from the page, sections 13, 24, 38 and 55 (main at 8d81caa). The ratio sweeps:
+<code>notes/fig13/runs/r2/kaggle-lam48.json</code>.</p>
+<p>21.2 Arithmetic of the worked example: <code>part6_checks.py</code>, checks <code>21.shift</code> (5.76, 0.58, 1.92 s) and <code>21.lin</code> (linear
+growth) (output <code>part6_checks.out.txt</code>, 0 failures).</p>
+<p>21.3 The ratio-sweep line: <code>kaggle-lam48.json</code> describes a sweep of the length ratio from 1/4 to 4 with equal masses, 48
+frames, watch 100 units = 31.9 s; the 9.7 % and 23.2 % are the page's (sec. 55, limits paragraph) for that sweep. Dullin
+(Z. Phys. B 93, 521, 1994), Cabrera, Leonel, Marti (arXiv:2312.13436) and Jiménez-López, García-Garrido (arXiv:2403.07000):
+"read in full" per <code>notes/fig13/tree-edges/REPORT.md</code> and the page's source list (sec. 55). The "within seconds" of
+friction: page sec. 38.</p>
+<h4 id="ch-21-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>A. S. Shiriaev, L. B. Freidovich, S. V. Gusev, ACC 2009, p. 3039, as above (abstract read). Also for <a href="#ch-c">appendix C</a>.</li>
+<li>The sources of chapters 18 to 20 for the items that cite those chapters.</li>
+</ul>
+</section>
+</div>
+</div>
+</article>
+    </main>
+
+    <script src="../../scripts/fold.js"></script>
+    <script src="../../scripts/sim.js"></script>
+    <script src="../../scripts/fig13-where.js"></script>
+</body>
+</html>

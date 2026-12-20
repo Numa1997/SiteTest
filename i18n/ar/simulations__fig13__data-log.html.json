@@ -1,0 +1,746 @@
+{
+ "00ba3c4a6957": {
+  "src": "<span class=\"psub__n\">D.1</span>Why Kaggle, and what it is used for",
+  "tr": "<span class=\"psub__n\">⁦D.1⁩</span>لماذا ⁦Kaggle⁩، وفيمَ يُستعمل"
+ },
+ "00efde502365": {
+  "src": "topology, control, islands-film-data, film-combined-data, film-data-refresh",
+  "tr": "⁦topology, control, islands-film-data, film-combined-data, film-data-refresh⁩"
+ },
+ "069fa2cd2ff0": {
+  "src": "The PDFs: the story, the short book, the Kaggle computations.",
+  "tr": "ملفات PDF: القصة، والكتاب القصير، وحسابات Kaggle."
+ },
+ "06cfe17f91e1": {
+  "src": "numba",
+  "tr": "⁦numba⁩"
+ },
+ "06cfec4470d1": {
+  "src": "Fig 13 · other pendulum shapes (mu, lam)",
+  "tr": "الشكل 13 · أشكال أخرى للنوّاس ⁦(mu, lam)⁩"
+ },
+ "0a3607581348": {
+  "src": "<span class=\"psub__n\">D.7</span>Exact code, exact result",
+  "tr": "<span class=\"psub__n\">⁦D.7⁩</span>الشيفرة الدقيقة، والنتيجة الدقيقة"
+ },
+ "0a798bafb201": {
+  "src": "cdiag48",
+  "tr": "⁦cdiag48⁩"
+ },
+ "0c2c5416c951": {
+  "src": "<span class=\"psub__n\">D.6</span>The six record notebooks",
+  "tr": "<span class=\"psub__n\">⁦D.6⁩</span>دفاتر التسجيل الستة"
+ },
+ "0d8e4130c3c7": {
+  "src": "Project code and notes, as in the Data notes above.",
+  "tr": "شيفرة المشروع وملاحظاته، كما في ملاحظات البيانات أعلاه."
+ },
+ "0ea875be5307": {
+  "src": "3 840 × 2 160 kicks, a window 28.8 × 16.2 kg·m²/s centred on \\((p_1, p_2) = (0, 0)\\), each watched for 114 998 steps (300 units).",
+  "tr": "⁦3 840 × 2 160⁩ ضربةً، في نافذةٍ مقدارها ⁦28.8 × 16.2 kg·m²/s⁩ مركزها \\((p_1, p_2) = (0, 0)\\)، وتُراقَب كلٌّ منها 114 998 خطوة (300 وحدة)."
+ },
+ "0fe3ce12b0b4": {
+  "src": "A1, A2, v3, v4, v5, t1, t2, s1, f-eye1, f-eye2, merge, eyetime1",
+  "tr": "⁦A1, A2, v3, v4, v5, t1, t2, s1, f-eye1, f-eye2, merge, eyetime1⁩"
+ },
+ "1054ae8db7ce": {
+  "src": "<span>D</span>How it was computed on Kaggle",
+  "tr": "<span>⁦D⁩</span>كيف حُسِب على ⁦Kaggle⁩"
+ },
+ "11be74f55a8e": {
+  "src": "t* and flip time; sheet 1920 × 1080, eye, six zooms",
+  "tr": "⁦t*⁩ وزمن الانقلاب؛ الورقة ⁦1920 × 1080⁩، والعين، وستّ تكبيرات"
+ },
+ "12ba20a6d221": {
+  "src": "Derived arrays and studies",
+  "tr": "مصفوفات ودراسات مشتقّة"
+ },
+ "133988291bcf": {
+  "src": "<i>VI</i>High energy, the border, the long watch",
+  "tr": "<i>VI</i>الطاقة العالية، والحدّ الفاصل، والمراقبة الطويلة"
+ },
+ "13e5958b505d": {
+  "src": "canti48",
+  "tr": "⁦canti48⁩"
+ },
+ "14091a9f2461": {
+  "src": "merge",
+  "tr": "⁦merge⁩"
+ },
+ "14f11d197518": {
+  "src": "<b>Code.</b> Every run is pinned to the git commit that holds its script (<code>notes/fig13/kaggle/pins.md</code>). Three kinds of pin: <i>stamped</i> (the run wrote its own commit into its <code>params.json</code>), <i>text match</i> (the settings it stored occur word for word only from one commit on) and <i>line diff</i> (the script on Kaggle was compared line by line with the repository). A pinned copy of each script, with its SHA-256, is in <code>tools/kaggle/pinned-code/</code>. Because the repository's main branch was squash-merged, the commits themselves are not on main; the pinned copies are.",
+  "tr": "<b>الشيفرة.</b> تُثبَّت كلّ تشغيلةٍ على إيداع ⁦git⁩ الذي يحوي نصّها (<code>notes/fig13/kaggle/pins.md</code>). وللتثبيت ثلاثة أنواع: <i>مختوم</i> (كتبت التشغيلة إيداعها بنفسها في <code>params.json</code>)، و<i>مطابقة نصّية</i> (الإعدادات التي خزّنتها ترد حرفيًّا من إيداعٍ معيّن فصاعدًا فقط)، و<i>فرق الأسطر</i> (قورن النصّ على ⁦Kaggle⁩ بالمستودع سطرًا سطرًا). ونسخةٌ مثبَّتة من كلّ نصٍّ، مع ⁦SHA-256⁩ الخاصّ بها، في <code>tools/kaggle/pinned-code/</code>. ولأنّ الفرع الرئيسي للمستودع دُمج بالسحق ⁦(squash)⁩، فالإيداعات نفسها ليست على ⁦main⁩؛ أمّا النسخ المثبَّتة فهي فيه."
+ },
+ "17086a3d63fb": {
+  "src": "<b>The model.</b> Two equal uniform rods, \\(m = 1\\) kg, \\(l = 1\\) m, \\(g = 9.8\\) m/s², absolute angles \\(\\theta_1,\\theta_2\\), with the Hamiltonian of chapter 1. A kick is a pair of momenta \\((p_1,p_2)\\) given at rest at \\(\\theta_1=\\theta_2=0\\). The run integrates Hamilton's equations of <a href=\"#ch-1\">chapter 1</a> for the kick and for its <b>twin</b>, which differs by \\(10^{-4}\\) rad in \\(\\theta_1\\) (<a href=\"#ch-5\">chapter 5</a>).",
+  "tr": "<b>النموذج.</b> قضيبان متماثلان متجانسان، \\(m = 1\\) ⁦kg⁩ و\\(l = 1\\) ⁦m⁩ و\\(g = 9.8\\) ⁦m/s²⁩، وزاويتان مطلقتان \\(\\theta_1,\\theta_2\\)، مع هاملتونيان الفصل 1. الضربة زوجٌ من الزخمين \\((p_1,p_2)\\) يُعطى من السكون عند \\(\\theta_1=\\theta_2=0\\). وتكامل التشغيلةُ معادلات هاملتون من <a href=\"#ch-1\">الفصل 1</a> للضربة ولـ<b>توأمها</b> الذي يختلف عنها بمقدار \\(10^{-4}\\) ⁦rad⁩ في \\(\\theta_1\\) (<a href=\"#ch-5\">الفصل 5</a>)."
+ },
+ "1a1873ab51c7": {
+  "src": "Commit",
+  "tr": "الإيداع ⁦(commit)⁩"
+ },
+ "1b0c0701592e": {
+  "src": "rings 0..200 J: the starts r1 never followed past 300 units, to 3000 units",
+  "tr": "حلقات ⁦0..200 J⁩: البدايات التي لم تتبعها ⁦r1⁩ بعد 300 وحدة، حتى 3000 وحدة"
+ },
+ "1c76df752bbe": {
+  "src": "grid17",
+  "tr": "⁦grid17⁩"
+ },
+ "1eee7d326e16": {
+  "src": "Chapters 5 to 20 rest on numbers that no browser could produce: millions of pendulum pairs, each followed for minutes of pendulum time at steps of a thousandth of a second. This appendix says where those numbers were computed, with what, and how a reader can find the code, the machine, the time and the stored result of each one. It does not repeat the physics; the equations are in <a href=\"#ch-1\">chapter 1</a>, the twin and the gap in <a href=\"#ch-5\">chapter 5</a>, the integrator in <a href=\"#ch-a\">Appendix A</a>.",
+  "tr": "تقوم الفصول من 5 إلى 20 على أرقامٍ لا يستطيع أيّ متصفّح إنتاجها: ملايين أزواج النوّاس، يُتتبَّع كلٌّ منها دقائقَ من زمن النوّاس بخطوات قدرها جزءٌ من ألف من الثانية. يبيّن هذا الملحق أين حُسِبت تلك الأرقام، وبماذا، وكيف يجد القارئ لكلٍّ منها الشيفرة والآلة والزمن والنتيجة المخزَّنة. وهو لا يكرّر الفيزياء؛ فالمعادلات في <a href=\"#ch-1\">الفصل 1</a>، والتوأم والفجوة في <a href=\"#ch-5\">الفصل 5</a>، والمكامِل في <a href=\"#ch-a\">الملحق ⁦A⁩</a>."
+ },
+ "22f0cb8f0ba2": {
+  "src": "the arrays, storage and checks",
+  "tr": "المصفوفات والتخزين والفحوص"
+ },
+ "25d518f6479b": {
+  "src": "lam48",
+  "tr": "⁦lam48⁩"
+ },
+ "25e6f388aba6": {
+  "src": "Every recorded film, its versions, and the data each was drawn from.",
+  "tr": "كل فيلم مسجَّل، ونسخه، والبيانات التي رُسم منها."
+ },
+ "272c392c395a": {
+  "src": "<b>Older notebook versions:</b> Kaggle serves only the latest version's source, log and output, so for earlier versions the pin is the commit that matches the stored settings (Inference), not a stamp.",
+  "tr": "<b>نسخ الدفاتر الأقدم:</b> لا تقدّم ⁦Kaggle⁩ إلا مصدر أحدث نسخةٍ وسجلّها وناتجها، فالتثبيت للنسخ الأقدم هو الإيداع الذي يطابق الإعدادات المخزَّنة (استنتاج)، لا ختمٌ."
+ },
+ "27ce34b5e3a9": {
+  "src": "Kaggle runs and sweeps",
+  "tr": "تشغيلات Kaggle والمسوح"
+ },
+ "28375a65a205": {
+  "src": "scipy",
+  "tr": "⁦scipy⁩"
+ },
+ "2a5a3c2bc83f": {
+  "src": "Fig 13 · the eye watched to 3900 s",
+  "tr": "الشكل 13 · العين مراقَبةً حتى ⁦3900 s⁩"
+ },
+ "2aeede80be6f": {
+  "src": "control",
+  "tr": "⁦control⁩"
+ },
+ "2b961dea1dc0": {
+  "src": "Functions",
+  "tr": "الدوالّ"
+ },
+ "2c6d7da45816": {
+  "src": "1×T4, ~5 s (stopped)",
+  "tr": "⁦1×T4⁩، ⁦~5 s (⁩أُوقفت)"
+ },
+ "2ca04016ae7f": {
+  "src": "16 data sets · 430.6 MB",
+  "tr": "16 مجموعة بيانات · ⁦430.6 MB⁩"
+ },
+ "2fa4e7ba0177": {
+  "src": "mu = lam = 1 exactly, the frame the films start from",
+  "tr": "⁦mu = lam = 1⁩ تمامًا، وهو الإطار الذي تبدأ منه الأفلام"
+ },
+ "36e9c7a5789d": {
+  "src": "ratio study: the 56 further maps of the 9 × 9 (mu, lam) grid",
+  "tr": "دراسة النِّسَب: الخرائط الستّ والخمسون الباقية من الشبكة ⁦9 × 9 (mu, lam)⁩"
+ },
+ "37dea5d0c06a": {
+  "src": "17 × 17 (mu, lam) grid, kick maps 480 × 270, end states saved",
+  "tr": "شبكة ⁦17 × 17⁩ من ⁦(mu, lam)⁩، وخرائط ضربات ⁦480 × 270⁩، مع حفظ الحالات النهائية"
+ },
+ "38b4ac304789": {
+  "src": "compiles the kernel for the card and the processor",
+  "tr": "تترجم النواة ⁦(kernel)⁩ إلى بطاقة الرسوميات والمعالج"
+ },
+ "396ba97d9073": {
+  "src": "The notebooks are private to the owner's Kaggle account. Saving them with Kaggle's \"quick save\" still ran each once for about a minute on a processor; with <code>JOB = None</code> that run printed the table and nothing else (Fact: session status of 14 December 2026).",
+  "tr": "الدفاتر خاصّةٌ بحساب المالك على ⁦Kaggle⁩. وعند حفظها بـ«الحفظ السريع» في ⁦Kaggle⁩ جرى كلٌّ منها مرّةً واحدة نحو دقيقةٍ على معالج؛ ومع <code>JOB = None</code> طبعت تلك التشغيلةُ الجدولَ ولا شيء غيره (حقيقة: حالة الجلسة في 14 كانون الأوّل/ديسمبر 2026)."
+ },
+ "3c0c917cc2c0": {
+  "src": "What it computed",
+  "tr": "ما حسبته"
+ },
+ "3e60c5e38bb3": {
+  "src": "<span class=\"psec__n\">D</span>How it was computed on Kaggle",
+  "tr": "<span class=\"psec__n\">⁦D⁩</span>كيف حُسِب على ⁦Kaggle⁩"
+ },
+ "40628d7a2b15": {
+  "src": "border windows 3 and 2, every second unparted kick, to 3000 units",
+  "tr": "نافذتا الحافّة 3 و2، كلّ ضربةٍ ثانية لم تفترق، حتى 3000 وحدة"
+ },
+ "461725221db7": {
+  "src": "<span class=\"psub__n\">D.3</span>The 35 recorded jobs ★",
+  "tr": "<span class=\"psub__n\">⁦D.3⁩</span>المهامّ الخمس والثلاثون المسجَّلة ★"
+ },
+ "46e26bf2fb44": {
+  "src": "<b>A2:</b> its pin is the only commit of its script before its start (02:21 Berlin, 3 December), not a stamp.",
+  "tr": "<b>⁦A2⁩:</b> تثبيتها هو الإيداع الوحيد لنصّها قبل بدايتها (02:21 بتوقيت برلين، 3 كانون الأوّل/ديسمبر)، لا ختمٌ."
+ },
+ "477864d3ab28": {
+  "src": "Kaggle, \"Notebooks\" and \"Efficient GPU usage tips\" documentation (weekly GPU quota, session limits): cited from the project's pipeline notes, not re-opened for this appendix.",
+  "tr": "⁦Kaggle⁩، توثيق «⁦Notebooks»⁩ و«⁦Efficient GPU usage tips» (⁩حصّة ⁦GPU⁩ الأسبوعية وحدود الجلسات): مقتبسٌ من ملاحظات خطّ الإنتاج في المشروع، ولم يُعَد فتحه لهذا الملحق."
+ },
+ "484f82dcbea2": {
+  "src": "<a href=\"#tab-D-1\">Table D.1</a> lists every job that has a notebook of its own on Kaggle, in the order of the six record notebooks (D.6). The wall time is the time the run itself reported, or, with a tilde, the time found in the project's audit; a blank time means the run was not timed. \"2×T4\" means two Tesla T4 cards, \"CPU\" a processor only.",
+  "tr": "يسرد <a href=\"#tab-D-1\">الجدول ⁦D.1⁩</a> كلّ مهمّةٍ لها دفترٌ خاصّ على ⁦Kaggle⁩، بترتيب دفاتر التسجيل الستة ⁦(D.6)⁩. والزمن الكلّي هو الزمن الذي أبلغت به التشغيلة نفسها، أو، مع علامة التقريب، الزمن الموجود في تدقيق المشروع؛ والزمن الفارغ يعني أنّ التشغيلة لم تُقَس. و«⁦2×T4»⁩ تعني بطاقتَي ⁦Tesla T4⁩، و«⁦CPU»⁩ معالجًا فقط."
+ },
+ "48e2c4081e58": {
+  "src": "zoom 2: E 101.67..111.67 J × phi 41.33..45.33 deg, 1920 × 3072",
+  "tr": "التكبير ⁦2: E 101.67..111.67 J × phi 41.33..45.33⁩ درجة، ⁦1920 × 3072⁩"
+ },
+ "499160039e57": {
+  "src": "<b>The totals.</b> The wall times in the table add to 164 103 s on the graphics cards (45.6 hours) and 39 600 s on a processor (the long eye watch, about 11 hours). The project's own audit of the Kaggle quota gives about 47 hours of GPU time in all; the difference is runs that left no output or were cancelled, which have no row here (Inference: the two numbers come from different sources and have not been reconciled run by run).",
+  "tr": "<b>المجاميع.</b> تبلغ الأزمنة الكلّية في الجدول ⁦164 103 s⁩ على بطاقات الرسوميات (45.6 ساعة) و⁦39 600 s⁩ على معالج (مراقبة العين الطويلة، نحو 11 ساعة). ويعطي تدقيقُ المشروع نفسه لحصّة ⁦Kaggle⁩ نحو 47 ساعة من زمن ⁦GPU⁩ في المجموع؛ والفرق هو تشغيلاتٌ لم تترك ناتجًا أو أُلغيت، فلا صفّ لها هنا (استنتاج: العددان من مصدرين مختلفين ولم يُوفَّق بينهما تشغيلةً تشغيلة)."
+ },
+ "4a4eacc7c481": {
+  "src": "islands-film-data",
+  "tr": "⁦islands-film-data⁩"
+ },
+ "4abe64f5e0c9": {
+  "src": "eyetime1",
+  "tr": "⁦eyetime1⁩"
+ },
+ "4e62d5b478fc": {
+  "src": "<b>D.5</b> Library survey: <code>notes/fig13/kaggle/survey.json</code> (script <code>tools/fig13/kaggle_pdf/survey.py</code>, which reads the scripts and runs none).",
+  "tr": "<b>⁦D.5⁩</b> مسح المكتبات: <code>notes/fig13/kaggle/survey.json</code> (النصّ <code>tools/fig13/kaggle_pdf/survey.py</code> الذي يقرأ النصوص ولا يشغّل أيًّا منها)."
+ },
+ "4ec496749f52": {
+  "src": "curve B: mu = s, lam = 1/s",
+  "tr": "المنحنى ⁦B: mu = s⁩، و⁦lam = 1/s⁩"
+ },
+ "4ed239426810": {
+  "src": "contours and pictures in the analysis runs",
+  "tr": "الكنتورات والصور في تشغيلات التحليل"
+ },
+ "4f2aa67f326b": {
+  "src": "fills the 1024 eye lattice",
+  "tr": "تملأ شبكة العين ذات 1024"
+ },
+ "529338d41db8": {
+  "src": "Machine, wall time",
+  "tr": "الآلة، الزمن الكلّي"
+ },
+ "56d9a1057af7": {
+  "src": "What the logs record (Fact): Python 3.13.16, numba 0.61.2, numpy 2.1.3, two Tesla T4 cards, in the Kaggle image <code>gcr.io/kaggle-private-byod/python@sha256:fc720c15…</code> (reported by Kaggle for the latest versions of the notebooks).",
+  "tr": "ما تسجّله السجلّات (حقيقة): ⁦Python 3.13.16⁩، و⁦numba 0.61.2⁩، و⁦numpy 2.1.3⁩، وبطاقتا ⁦Tesla T4⁩، في صورة ⁦Kaggle⁩ <code>gcr.io/kaggle-private-byod/python@sha256:fc720c15…</code> (كما أبلغت بها ⁦Kaggle⁩ لأحدث نسخ الدفاتر)."
+ },
+ "5d2936bd4a91": {
+  "src": "Films and film data",
+  "tr": "الأفلام وبياناتها"
+ },
+ "6049e3a19658": {
+  "src": "<a href=\"#tab-D-1\">Table D.1</a> (anchor D:jobs). The 35 jobs behind the figures. \"Commit\" is the git commit that holds the run's exact code (<a href=\"#ch-d\">Appendix D</a>, D.7). The stored results of each job are under the R2 prefix named in Data note D.3.",
+  "tr": "<a href=\"#tab-D-1\">الجدول ⁦D.1⁩</a> (المرساة ⁦D:jobs⁩). المهامّ الخمس والثلاثون الكامنة وراء الأشكال. «الإيداع» ⁦(commit)⁩ هو إيداع ⁦git⁩ الذي يحوي الشيفرة الدقيقة للتشغيلة (<a href=\"#ch-d\">الملحق ⁦D⁩</a>، ⁦D.7⁩). والنتائج المخزَّنة لكلّ مهمّةٍ تحت بادئة ⁦R2⁩ المذكورة في ملاحظة البيانات ⁦D.3⁩."
+ },
+ "60e6b9bcdc36": {
+  "src": "the straightened eye 1536 × 1536 to 600 J, watch 2000 s",
+  "tr": "العين المفرودة ⁦1536 × 1536⁩ حتى ⁦600 J⁩، ومراقبة ⁦2000 s⁩"
+ },
+ "64e89b7cf9e2": {
+  "src": "curve A: mu = lam = s, s = 1/4..4",
+  "tr": "المنحنى ⁦A: mu = lam = s⁩، و⁦s = 1/4..4⁩"
+ },
+ "656043f2c339": {
+  "src": "<i>V</i>The parting time",
+  "tr": "<i>V</i>زمن الافتراق"
+ },
+ "65be77199425": {
+  "src": "zoom 4, ten times finer than z3: E 32.155..33.254 J × phi 94.35..95.25 deg",
+  "tr": "التكبير 4، أدقّ من ⁦z3⁩ عشر مرّات: ⁦E 32.155..33.254 J × phi 94.35..95.25⁩ درجة"
+ },
+ "65d6791d0392": {
+  "src": "scikit-image, PIL",
+  "tr": "⁦scikit-image, PIL⁩"
+ },
+ "65d7cc7e2099": {
+  "src": "film data of the full eye (watch, strobe, wall, combined)",
+  "tr": "بيانات أفلام العين الكاملة (المراقبة، والوميض، والجدار، والمدمَج)"
+ },
+ "66db2d478d4e": {
+  "src": "cf1, rs2, rs3",
+  "tr": "⁦cf1, rs2, rs3⁩"
+ },
+ "6858affe56ad": {
+  "src": "<b>grid17:</b> the commit that adds the grid job was made 54 minutes after the run started, so the pin is an inference.",
+  "tr": "<b>⁦grid17⁩:</b> الإيداع الذي يضيف مهمّة الشبكة أُجري بعد بدء التشغيلة بـ54 دقيقة، فالتثبيت استنتاج."
+ },
+ "686f08cb477d": {
+  "src": "<b>D.4</b> v4: <code>timing.json</code>, <code>progress.log</code>, <code>F_E5_eye4k.json</code> under <code>data/fig13/fractal-time/runs/kaggle/v4/</code>.",
+  "tr": "<b>⁦D.4⁩</b> ⁦v4⁩: <code>timing.json</code> و<code>progress.log</code> و<code>F_E5_eye4k.json</code> تحت <code>data/fig13/fractal-time/runs/kaggle/v4/</code>."
+ },
+ "687c82861c95": {
+  "src": "Documents",
+  "tr": "المستندات"
+ },
+ "6905e4a37d57": {
+  "src": "Pictures and maps",
+  "tr": "صور وخرائط"
+ },
+ "69cb3e17bcaa": {
+  "src": "length ratio lam = 1/4..4, 48 frames, mu = 1",
+  "tr": "نسبة الأطوال ⁦lam = 1/4..4⁩، 48 إطارًا، و⁦mu = 1⁩"
+ },
+ "6c4c11bf854c": {
+  "src": "<b>The gap.</b> The 4-dimensional distance between the two states is not capped. The first time it exceeds 0.01, 0.1 and 1 is the <i>parting time</i> \\(t^*\\) for that threshold, stored with a resolution of one step. A kick whose gap never reaches the threshold within the watch is stored as unparted.",
+  "tr": "<b>الفجوة.</b> المسافة الرباعية الأبعاد بين الحالتين غير مقيَّدة بحدٍّ أعلى. وأوّل زمنٍ تتجاوز فيه 0.01 و0.1 و1 هو <i>زمن الافتراق</i> \\(t^*\\) لتلك العتبة، ويُخزَّن بدقّة خطوةٍ واحدة. والضربة التي لا تبلغ فجوتها العتبة خلال المراقبة تُخزَّن على أنّها لم تفترق."
+ },
+ "6ccc795fbc7c": {
+  "src": "whole sheet 3840 × 2160, six nested zooms 1920 × 1080, the eye 3840 × 2160, watch 6.67 s and 26.67 s",
+  "tr": "الورقة كاملةً ⁦3840 × 2160⁩، وستّ تكبيراتٍ متداخلة ⁦1920 × 1080⁩، والعين ⁦3840 × 2160⁩، ومراقبة ⁦6.67 s⁩ و⁦26.67 s⁩"
+ },
+ "6dcb334b2e11": {
+  "src": "Fig 13 · islands at 40 J",
+  "tr": "الشكل 13 · الجزر عند ⁦40 J⁩"
+ },
+ "6e4ffdc199b5": {
+  "src": "the offline checks, not the maps",
+  "tr": "الفحوص المنفصلة، لا الخرائط"
+ },
+ "702b201c4b40": {
+  "src": "Phyein Usul",
+  "tr": "Phyein Usul"
+ },
+ "7049625453a0": {
+  "src": "<i>III</i>Hard strikes, other rods, the tip",
+  "tr": "<i>III</i>الضربات القويّة، وقضبانٌ أخرى، والطرف"
+ },
+ "73b06b5dec27": {
+  "src": "Data log · Spirographs in Momentum Space",
+  "tr": "سجلّ البيانات · رسوم السبيروغراف في فضاء الزخم"
+ },
+ "74b23587c4ae": {
+  "src": "transfer between islands at 40 J, step h = 0.05/60 s",
+  "tr": "الانتقال بين الجزر عند ⁦40 J⁩، بخطوة ⁦h = 0.05/60 s⁩"
+ },
+ "761b8d2eaecc": {
+  "src": "The 33 notebooks that grew during the work are reorganised into six, one per family. They are <i>record</i> notebooks: each holds the code of its runs, a table of the runs (the same rows as <a href=\"#tab-D-1\">Table D.1</a>) and a setting <code>JOB</code>. With <code>JOB = None</code>, which is how they were saved, a notebook prints its table and computes nothing. To repeat a run, set <code>JOB</code> to its name, check that the card is a T4 pair, and run it; the notebook fetches the pinned script from the repository and runs it with the settings of the table.",
+  "tr": "أُعيد تنظيم الدفاتر الثلاثة والثلاثين التي نشأت أثناء العمل في ستّة، واحدٌ لكلّ عائلة. وهي دفاتر <i>تسجيل</i>: يضمّ كلٌّ منها شيفرة تشغيلاته، وجدولًا بها (الصفوف نفسها في <a href=\"#tab-D-1\">الجدول ⁦D.1⁩</a>)، وإعدادًا اسمه <code>JOB</code>. وعند <code>JOB = None</code>، وهو ما حُفظت عليه، يطبع الدفتر جدوله ولا يحسب شيئًا. ولإعادة تشغيلةٍ يُضبط <code>JOB</code> على اسمها، ويُتحقَّق من أنّ البطاقة زوج ⁦T4⁩، ثم تُشغَّل؛ فيجلب الدفتر النصّ المثبَّت من المستودع ويشغّله بإعدادات الجدول."
+ },
+ "767bd3585f4a": {
+  "src": "<b>Results.</b> Each run's output is in Cloudflare R2 under the prefix of <a href=\"#tab-D-1\">Table D.1</a>, once, with sizes and SHA-256 fingerprints in an index file under <code>notes/fig13/runs/r2/</code>. Nothing is stored in git. The Kaggle interface keeps only the latest version of each notebook's output, which is why the R2 copies are the record.",
+  "tr": "<b>النتائج.</b> ناتج كلّ تشغيلةٍ في ⁦Cloudflare R2⁩ تحت بادئة <a href=\"#tab-D-1\">الجدول ⁦D.1⁩</a>، مرّةً واحدة، مع الأحجام وبصمات ⁦SHA-256⁩ في ملفّ فهرسٍ تحت <code>notes/fig13/runs/r2/</code>. ولا يُخزَّن شيءٌ في ⁦git⁩. وتحتفظ واجهة ⁦Kaggle⁩ بأحدث نسخةٍ فقط من ناتج كلّ دفتر، ولهذا فنسخ ⁦R2⁩ هي السجلّ."
+ },
+ "77c921a51b1e": {
+  "src": "Every run of <a href=\"#tab-D-1\">Table D.1</a> is the same machine with different settings (Fact: the pinned scripts, D.7).",
+  "tr": "كلّ تشغيلةٍ في <a href=\"#tab-D-1\">الجدول ⁦D.1⁩</a> هي الآلة نفسها بإعداداتٍ مختلفة (حقيقة: النصوص البرمجية المثبَّتة، ⁦D.7⁩)."
+ },
+ "786317b576ab": {
+  "src": "\\(1.3087\\times10^{12}\\) pendulum steps at \\(4.64\\times10^{8}\\) per second.",
+  "tr": "\\(1.3087\\times10^{12}\\) خطوة نوّاس بمعدّل \\(4.64\\times10^{8}\\) في الثانية."
+ },
+ "79b6a972b69d": {
+  "src": "What was computed from the raw runs: merged arrays, borders, indicators, tests.",
+  "tr": "ما حُسب من التشغيلات الخام: مصفوفات مدموجة، وحدود، ومؤشرات، واختبارات."
+ },
+ "7aeb3017931f": {
+  "src": "<i>IV</i>Closed orbits, the butterfly, the catch",
+  "tr": "<i>IV</i>المدارات المغلقة، والفراشة، والالتقاط"
+ },
+ "7aec9744ba15": {
+  "src": "fill",
+  "tr": "⁦fill⁩"
+ },
+ "7be26bc4ea0e": {
+  "src": "31 data sets · 5.5 GB",
+  "tr": "31 مجموعة بيانات · ⁦5.5 GB⁩"
+ },
+ "7cc5f1992cce": {
+  "src": "packing and fingerprints of the stored files",
+  "tr": "ضغط الملفّات المخزَّنة وبصماتها"
+ },
+ "7e0ce3e17a4c": {
+  "src": "checks, E0 against the CPU run, A1 zoom 4 at 3840 × 2160, 300 units",
+  "tr": "فحوص، و⁦E0⁩ مقابل تشغيلة المعالج، وتكبير ⁦A1⁩ الرابع عند ⁦3840 × 2160⁩، و300 وحدة"
+ },
+ "7f58805639f2": {
+  "src": "CPU, ~39,600 s",
+  "tr": "⁦CPU⁩، ⁦~39,600 s⁩"
+ },
+ "81b6034d2037": {
+  "src": "cf1",
+  "tr": "⁦cf1⁩"
+ },
+ "842850f720e3": {
+  "src": "How the long computations were run on Kaggle GPUs, step by step.",
+  "tr": "كيف أُجريت الحسابات الطويلة على معالجات Kaggle الرسومية، خطوةً خطوة."
+ },
+ "882c7c3d07c2": {
+  "src": "THE EYE: centre (0, 0), 28.8 × 16.2 kg·m²/s, 3840 × 2160, 300 units",
+  "tr": "العين: المركز (0, 0)، ⁦28.8 × 16.2 kg·m²/s⁩، ⁦3840 × 2160⁩، و300 وحدة"
+ },
+ "89886cda9335": {
+  "src": "the eye: first half of the starts never followed past 300 units, to 3000 units",
+  "tr": "العين: النصف الأوّل من البدايات التي لم تُتبَّع قطّ بعد 300 وحدة، حتى 3000 وحدة"
+ },
+ "8a71547aa44b": {
+  "src": "<b>v3:</b> two commits fit (65cd5c88 and b30b6ed1); they differ by an assert and one error message.",
+  "tr": "<b>⁦v3⁩:</b> يصلح إيداعان (⁦65cd5c88⁩ و⁦b30b6ed1⁩)؛ ويختلفان في تأكيدٍ ⁦(assert)⁩ واحد ورسالة خطأ واحدة."
+ },
+ "8ada27b1a754": {
+  "src": "<i>I</i>Foundations",
+  "tr": "<i>I</i>الأسس"
+ },
+ "8b81c7a25d79": {
+  "src": "Where each number on this page was computed, and every data set the computations left behind.",
+  "tr": "أين حُسب كل رقم في هذه الصفحة، وكل مجموعة بيانات خلّفتها الحسابات."
+ },
+ "8d1d476fed59": {
+  "src": "NVIDIA, Tesla T4 data sheet: 2 560 CUDA cores per card; cited from the same notes, not re-opened.",
+  "tr": "⁦NVIDIA⁩، صحيفة بيانات ⁦Tesla T4: 2 560⁩ نواة ⁦CUDA⁩ في كلّ بطاقة؛ مقتبسٌ من الملاحظات نفسها، ولم يُعَد فتحه."
+ },
+ "8daccff2fc5a": {
+  "src": "<b>The graphics card.</b> The kernel is written with <code>numba.cuda</code> and is launched per chunk of 2 000 steps. After each chunk the kicks that have parted are removed, and when fewer than 80 % of a tile are still running the tile is compacted, so the cards do not spend steps on finished kicks. A tile has at most \\(2^{21}\\) kicks and never more than half a job. Two Python threads run one card each (<code>select_device</code>). The speed with nothing stopping is \\(5.24\\times10^{8}\\) pendulum steps per second for the two cards together (Fact: <code>F_E5_eye4k.json</code>).",
+  "tr": "<b>بطاقة الرسوميات.</b> كُتبت النواة ⁦(kernel)⁩ بـ<code>numba.cuda</code> وتُطلَق لكلّ دفعةٍ من 2 000 خطوة. وبعد كلّ دفعةٍ تُزال الضربات التي افترقت، وحين يبقى أقلّ من 80 % من الرقعة قيد التشغيل تُضغط الرقعة، فلا تُهدر البطاقتان خطواتٍ على ضرباتٍ انتهت. وللرقعة \\(2^{21}\\) ضربةً على الأكثر، ولا تزيد أبدًا على نصف مهمّة. ويدير خيطا ⁦Python⁩ بطاقةً واحدة لكلٍّ منهما (<code>select_device</code>). والسرعة حين لا يتوقّف شيء \\(5.24\\times10^{8}\\) خطوة نوّاس في الثانية للبطاقتين معًا (حقيقة: <code>F_E5_eye4k.json</code>)."
+ },
+ "8df81274fa91": {
+  "src": "The derivations, appendices and data behind Fig. 13, Spirographs in Momentum Space: every equation written out, how every number was made, every data set.",
+  "tr": "الاشتقاقات والملاحق والبيانات خلف الشكل 13، رسوم السبيروغراف في فضاء الزخم: كل معادلة مكتوبة بتفاصيلها، وكيف نشأ كل رقم، وكل مجموعة بيانات."
+ },
+ "8ec6cdb879c6": {
+  "src": "f-eye1",
+  "tr": "⁦f-eye1⁩"
+ },
+ "91576d231654": {
+  "src": "topology",
+  "tr": "⁦topology⁩"
+ },
+ "9239a8f230c3": {
+  "src": "zlib, base64, hashlib",
+  "tr": "⁦zlib, base64, hashlib⁩"
+ },
+ "94adc2a1a9d5": {
+  "src": "3 data sets · 50.4 MB",
+  "tr": "3 مجموعات بيانات · ⁦50.4 MB⁩"
+ },
+ "95a80df7c267": {
+  "src": "continues the eye watch from R2 checkpoint k0005040000",
+  "tr": "تواصل مراقبة العين من نقطة الحفظ ⁦k0005040000⁩ في ⁦R2⁩"
+ },
+ "97bfb5925aba": {
+  "src": "Data log<span class=\"dot\">.</span>",
+  "tr": "سجلّ البيانات<span class=\"dot\">.</span>"
+ },
+ "9a95a28abe57": {
+  "src": "Key result",
+  "tr": "النتيجة الأساسية"
+ },
+ "9dad42d7a7fe": {
+  "src": "Share not parted by 300 units: 0.5890. Median parting time 5.758 s.",
+  "tr": "نسبة ما لم يفترق حتى 300 وحدة: 0.5890. ووسيط زمن الافتراق ⁦5.758 s⁩."
+ },
+ "9edad63fa62a": {
+  "src": "<b>D.2</b> Kernel and settings: <code>tools/kaggle/pinned-code/</code> (the 14 distinct scripts), <code>tools/fig13/kaggle_fractal_deep.py</code> (parting time), <code>tools/fig13/kaggle_sweep.py</code> (shape sweeps), <code>tools/fig13/kaggle_ratio_study.py</code> (ratio study); constants <code>chunk_steps = 2000</code>, <code>compact_below = 0.8</code>, step \\(0.05/120\\) s.",
+  "tr": "<b>⁦D.2⁩</b> النواة والإعدادات: <code>tools/kaggle/pinned-code/</code> (النصوص الـ14 المختلفة)، و<code>tools/fig13/kaggle_fractal_deep.py</code> (زمن الافتراق)، و<code>tools/fig13/kaggle_sweep.py</code> (مسوح الأشكال)، و<code>tools/fig13/kaggle_ratio_study.py</code> (دراسة النِّسَب)؛ والثوابت <code>chunk_steps = 2000</code> و<code>compact_below = 0.8</code> والخطوة \\(0.05/120\\) ⁦s⁩."
+ },
+ "a082d77e139f": {
+  "src": "algebra checks, Brioschi curvature, fans, Floquet multipliers",
+  "tr": "فحوص جبرية، وانحناء بريوسكي، والمراوح، ومضاعِفات فلوكيه"
+ },
+ "a13a4089f255": {
+  "src": "Fig 13 · energy stack (the trees)",
+  "tr": "الشكل 13 · رصّ الطاقة (الأشجار)"
+ },
+ "a17a01488bd2": {
+  "src": "the eye: second half of those starts",
+  "tr": "العين: النصف الثاني من تلك البدايات"
+ },
+ "a33ecd7d4d85": {
+  "src": "Data and checks",
+  "tr": "البيانات والفحوص"
+ },
+ "a4ce3a9be794": {
+  "src": "← All simulations",
+  "tr": "→ جميع المحاكاة"
+ },
+ "a59ef501b285": {
+  "src": "The raw output of every long computation: arrays of parting times, final states, logs.",
+  "tr": "المخرجات الخام لكل حساب طويل: مصفوفات أزمنة الافتراق، والحالات النهائية، والسجلّات."
+ },
+ "a65e1d3845cf": {
+  "src": "numpy",
+  "tr": "⁦numpy⁩"
+ },
+ "a6c8c169145d": {
+  "src": "This figure needs JavaScript.",
+  "tr": "يحتاج هذا الشكل إلى JavaScript."
+ },
+ "a75c9f5df179": {
+  "src": "leaf mirror and islands analysis from the s1 sheet",
+  "tr": "انعكاس الورقة وتحليل الجزر من ورقة ⁦s1⁩"
+ },
+ "a7aea11f2d27": {
+  "src": "f-eye2",
+  "tr": "⁦f-eye2⁩"
+ },
+ "abb57a4d6c7c": {
+  "src": "kaggle1, fill",
+  "tr": "⁦kaggle1, fill⁩"
+ },
+ "ac35bd975855": {
+  "src": "Fig 13 · parting time of the twins",
+  "tr": "الشكل 13 · زمن افتراق التوأمين"
+ },
+ "ace962bef4f7": {
+  "src": "99 data sets, 9.2 GB in all, are stored once in Cloudflare R2. Each has an index file in the repository that lists its files, their sizes and SHA-256 checksums, and how it was made. The descriptions are the ones written when the data were stored, in English.",
+  "tr": "99 مجموعة بيانات، مجموعها ⁦9.2 GB⁩، مخزَّنة مرةً واحدة في ⁦Cloudflare R2⁩. لكلٍّ منها ملفّ فهرس في المستودع يسرد ملفاتها وأحجامها ومجاميع التحقق ⁦SHA-256⁩ وكيف صُنعت. والأوصاف هي التي كُتبت حين خُزِّنت البيانات، بالإنجليزية."
+ },
+ "ad41b9ac97a3": {
+  "src": "eye tail: unparted kicks of v4 with a parted kick within 8 pixels, to 3000 units",
+  "tr": "ذيل العين: ضربات ⁦v4⁩ التي لم تفترق وفي جوارها ضربةٌ افترقت ضمن 8 بكسلات، حتى 3000 وحدة"
+ },
+ "ad6c5b1ead46": {
+  "src": "17 data sets · 612.8 MB",
+  "tr": "17 مجموعة بيانات · ⁦612.8 MB⁩"
+ },
+ "ad91c5feee00": {
+  "src": "The versions of scipy, sympy, matplotlib, scikit-image and Pillow are not recorded in any log (D.8). The complete list, library by library, is <a href=\"#ch-a\">Appendix A</a> of the computation PDF.",
+  "tr": "إصدارات ⁦scipy⁩ و⁦sympy⁩ و⁦matplotlib⁩ و⁦scikit-image⁩ و⁦Pillow⁩ غير مسجَّلة في أيّ سجلّ ⁦(D.8)⁩. والقائمة الكاملة، مكتبةً مكتبة، في <a href=\"#ch-a\">الملحق ⁦A⁩</a> من ملفّ ⁦PDF⁩ الحسابات."
+ },
+ "adeb77356f06": {
+  "src": "one thread per card",
+  "tr": "خيطٌ واحد لكلّ بطاقة"
+ },
+ "b19fef923d79": {
+  "src": "The same material, with every library and function the code calls, is typeset as a separate PDF, in English (<a href=\"https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf\">https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf</a>), with its pages as pictures that open on a phone.",
+  "tr": "المادّة نفسها، مع كلّ مكتبةٍ ودالّةٍ تستدعيها الشيفرة، منضَّدةٌ في ملفّ ⁦PDF⁩ مستقلّ بالإنجليزية (<a href=\"https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf\">⁦https://phyeinusul.com/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf⁩</a>)، وصفحاته صورٌ تُفتح على الهاتف."
+ },
+ "b1b392607dea": {
+  "src": "Run",
+  "tr": "التشغيلة"
+ },
+ "b41f3dc71384": {
+  "src": "What the code calls (Fact: read from the 14 pinned scripts with the <code>ast</code> module, nothing run): 178 distinct library functions from 26 libraries. The core of the computation uses only a few:",
+  "tr": "ما تستدعيه الشيفرة (حقيقة: قُرئ من النصوص الـ14 المثبَّتة بوحدة <code>ast</code> دون تشغيل شيء): 178 دالّةً مكتبيةً مختلفة من 26 مكتبة. ولا يستعمل لبّ الحساب منها إلا القليل:"
+ },
+ "b465964d0a25": {
+  "src": "kaggle1",
+  "tr": "⁦kaggle1⁩"
+ },
+ "b6cb373227cb": {
+  "src": "<b>D.3</b> Rows of <a href=\"#tab-D-1\">Table D.1</a> are read from the <code>JOBS</code> table of each record notebook in <code>tools/kaggle/figures/fig-13/</code> (script <code>tools/fig13/kaggle_pdf/jobs.py</code>); R2 prefixes: <code>data/fig13/fractal-time/runs/kaggle/&lt;run&gt;/</code> for the parting-time, energy-stack and shape runs, <code>data/fig13/ratios/2026-12-03/</code> for rs2 and rs3, <code>data/fig13/fractal-time/eye-live/v1/</code> for the long eye watch; indexes <code>notes/fig13/runs/r2/*.json</code>.",
+  "tr": "<b>⁦D.3⁩</b> صفوف <a href=\"#tab-D-1\">الجدول ⁦D.1⁩</a> مقروءةٌ من جدول <code>JOBS</code> في كلّ دفتر تسجيل ضمن <code>tools/kaggle/figures/fig-13/</code> (النصّ <code>tools/fig13/kaggle_pdf/jobs.py</code>)؛ وبادئات ⁦R2⁩: <code>data/fig13/fractal-time/runs/kaggle/&lt;run&gt;/</code> لتشغيلات زمن الافتراق ورصّ الطاقة والأشكال، و<code>data/fig13/ratios/2026-12-03/</code> لـ⁦rs2⁩ و⁦rs3⁩، و<code>data/fig13/fractal-time/eye-live/v1/</code> لمراقبة العين الطويلة؛ والفهارس <code>notes/fig13/runs/r2/*.json</code>."
+ },
+ "b7cb0f38c6c7": {
+  "src": "rs2",
+  "tr": "⁦rs2⁩"
+ },
+ "b8100f5ba8bd": {
+  "src": "Library",
+  "tr": "المكتبة"
+ },
+ "b869c6bec5ad": {
+  "src": "<b>The old measure.</b> The first chaos map (cf1) and the ratio study (rs2, rs3) used the <i>mean capped gap</i> of the twins, not the parting time; <a href=\"#ch-10\">chapter 10</a> says which pictures those are.",
+  "tr": "<b>المقياس القديم.</b> استعملت أوّلُ خريطة فوضى ⁦(cf1)⁩ ودراسةُ النِّسَب (⁦rs2⁩، ⁦rs3⁩) <i>متوسّط الفجوة المقيَّدة</i> للتوأمين، لا زمن الافتراق؛ ويبيّن <a href=\"#ch-10\">الفصل 10</a> أيّ الصور هي تلك."
+ },
+ "b87c193615f9": {
+  "src": "What it does in the runs",
+  "tr": "وظيفتها في التشغيلات"
+ },
+ "bb876692fa53": {
+  "src": "zoom 1: E 85..135 J × phi 38..58 deg, 1200 × 1920",
+  "tr": "التكبير ⁦1: E 85..135 J × phi 38..58⁩ درجة، ⁦1200 × 1920⁩"
+ },
+ "bbb1869e9a69": {
+  "src": "<span class=\"psub__n\">D.8</span>What was not recorded",
+  "tr": "<span class=\"psub__n\">⁦D.8⁩</span>ما لم يُسجَّل"
+ },
+ "be0cdbc5100e": {
+  "src": "<span class=\"psub__n\">D.4</span>What the eye run shows ★",
+  "tr": "<span class=\"psub__n\">⁦D.4⁩</span>ما تُظهره تشغيلةُ العين ★"
+ },
+ "be8a2fd1b700": {
+  "src": "film-combined-data",
+  "tr": "⁦film-combined-data⁩"
+ },
+ "bfcdff78f251": {
+  "src": "(Fact: <code>timing.json</code>, <code>progress.log</code> and <code>F_E5_eye4k.json</code> of run v4, Data note D.4.) The \\(8.2\\times10^{-4}\\) is the floating-point difference between a card and a processor, which round the same sums in different orders; it is far smaller than the \\(10^{-4}\\) rad that separates the twins, and it does not move any kick across a threshold in the 1 024.",
+  "tr": "(حقيقة: <code>timing.json</code> و<code>progress.log</code> و<code>F_E5_eye4k.json</code> للتشغيلة ⁦v4⁩، ملاحظة البيانات ⁦D.4⁩.) والمقدار \\(8.2\\times10^{-4}\\) هو فرق الفاصلة العائمة بين بطاقةٍ ومعالج، إذ يقرّبان المجاميع نفسها بترتيبٍ مختلف؛ وهو أصغر بكثير من \\(10^{-4}\\) ⁦rad⁩ التي تفصل التوأمين، ولا ينقل أيّ ضربةٍ من الـ1 024 عبر عتبة."
+ },
+ "c14f548e6005": {
+  "src": "<b>The integrator.</b> Classical fourth-order Runge–Kutta, float64, base step \\(h = 0.05/120\\) s \\(= 1/2400\\) s. Pictures use \\(2h = 1/1200\\) s (<a href=\"#ch-a\">Appendix A</a>, <a href=\"#tab-A-1\">Table A.1</a>). The time unit of the plots is \\(\\sqrt{l/g} = 0.31944\\) s, so 300 units are \\(114\\,998\\) steps of \\(2h\\), or 95.83 s.",
+  "tr": "<b>المكامِل.</b> رونغه–كوتا الكلاسيكي من الرتبة الرابعة، بدقّة ⁦float64⁩، وخطوة أساسية \\(h = 0.05/120\\) ⁦s⁩ \\(= 1/2400\\) ⁦s⁩. وتستعمل الصور \\(2h = 1/1200\\) ⁦s (⁩<a href=\"#ch-a\">الملحق ⁦A⁩</a>، <a href=\"#tab-A-1\">الجدول ⁦A.1⁩</a>). ووحدة الزمن في الرسوم \\(\\sqrt{l/g} = 0.31944\\) ⁦s⁩، فالـ300 وحدة تساوي \\(114\\,998\\) خطوةً من \\(2h\\)، أي ⁦95.83 s⁩."
+ },
+ "c3015aa700cc": {
+  "src": "threading",
+  "tr": "⁦threading⁩"
+ },
+ "c3dec6e54c01": {
+  "src": "Run time 2 820.1 s of computing, 2 896.7 s from start to end (3 December, 07:01:06 to 07:49:23 Berlin time). Worst case, every kick running to the end, 3 638.9 s.",
+  "tr": "زمن التشغيل ⁦2 820.1 s⁩ من الحساب، و⁦2 896.7 s⁩ من البداية إلى النهاية (3 كانون الأوّل/ديسمبر، من 07:01:06 إلى 07:49:23 بتوقيت برلين). وفي أسوأ الحالات، حين تعمل كلّ ضربةٍ حتى النهاية، ⁦3 638.9 s⁩."
+ },
+ "c5da6e63eb73": {
+  "src": "Notebook (Kaggle title)",
+  "tr": "الدفتر (عنوانه في ⁦Kaggle⁩)"
+ },
+ "c7b56fbbca71": {
+  "src": "Fig. 13 rests on 35 recorded jobs, 28 of them on two Tesla T4 cards (45.6 hours of recorded wall time; one of the 28 was stopped after 5 s), each pinned to the git commit of its code, each with its stored result in R2, and six Kaggle notebooks that print the table of them and compute nothing until a reader sets <code>JOB</code>. The eye (run v4) is \\(1.31\\times10^{12}\\) pendulum steps in 47 minutes, and a check on 1 024 kicks shows the card and the processor agree on every parting.",
+  "tr": "يقوم الشكل 13 على 35 مهمّةً مسجَّلة، منها 28 على بطاقتَي ⁦Tesla T4 (45.6⁩ ساعة من الزمن الكلّي المسجَّل؛ وإحداها (من الـ28) أُوقفت بعد ⁦5 s⁩)، وكلٌّ منها مثبَّتٌ على إيداع ⁦git⁩ لشيفرتها، ولكلٍّ نتيجتها المخزَّنة في ⁦R2⁩، وعلى ستّة دفاتر ⁦Kaggle⁩ تطبع جدولها ولا تحسب شيئًا حتى يضبط القارئ <code>JOB</code>. والعين (التشغيلة ⁦v4⁩) هي \\(1.31\\times10^{12}\\) خطوة نوّاس في 47 دقيقة، ويُظهر فحصٌ على 1 024 ضربة أنّ البطاقة والمعالج يتّفقان في كلّ افتراق."
+ },
+ "c843810b60d7": {
+  "src": "Poincare section at 40 J, Lyapunov, Jacobi-metric curvature",
+  "tr": "مقطع بوانكاريه عند ⁦40 J⁩، وليابونوف، وانحناء متريّة جاكوبي"
+ },
+ "c889f5952a3d": {
+  "src": "CPU, not timed",
+  "tr": "⁦CPU⁩، لم تُقَس"
+ },
+ "cd13b82a72bb": {
+  "src": "<i>5</i>Computing",
+  "tr": "<i>5</i>الحساب"
+ },
+ "cfaf56950244": {
+  "src": "THE LEAF: the section theta1 = 0 at E = 91.06 J, 3840 × 2160, 1000 units",
+  "tr": "الورقة النباتية: المقطع ⁦theta1 = 0⁩ عند ⁦E = 91.06 J⁩، ⁦3840 × 2160⁩، و1000 وحدة"
+ },
+ "d03d18feed18": {
+  "src": "Fig. 13 · classical mechanics · chaos",
+  "tr": "الشكل 13 · الميكانيك الكلاسيكي · الفوضى"
+ },
+ "d0df3acb3ae0": {
+  "src": "zoom 3: island edge E 25..36 J × phi 88.5..97.5 deg, every unparted start to 3000 units",
+  "tr": "التكبير 3: حافّة الجزيرة ⁦E 25..36 J × phi 88.5..97.5⁩ درجة، كلّ بدايةٍ لم تفترق حتى 3000 وحدة"
+ },
+ "d1622a8321e0": {
+  "src": "Phyein Usul, home page",
+  "tr": "Phyein Usul، الصفحة الرئيسية"
+ },
+ "d367eba3ef86": {
+  "src": "right edge of the 60 degree trunk: E 100..150 J × phi 64.5..67.5 deg",
+  "tr": "الحافّة اليمنى لجذع الستّين درجة: ⁦E 100..150 J × phi 64.5..67.5⁩ درجة"
+ },
+ "d3efb373fcce": {
+  "src": "Sources used",
+  "tr": "المصادر المستعملة"
+ },
+ "d47d29f5f5a1": {
+  "src": "<b>Check on 1 024 kicks, GPU against processor:</b> identical sets of parted kicks for all three thresholds, largest difference in the step of parting 0, largest relative difference of the largest gap \\(8.2\\times10^{-4}\\). The graphics card took 6.06 s, the processor 28.6 s.",
+  "tr": "<b>فحص على 1 024 ضربة، ⁦GPU⁩ مقابل المعالج:</b> مجموعاتٌ متطابقة من الضربات المفترقة للعتبات الثلاث كلّها، وأكبر فرقٍ في خطوة الافتراق 0، وأكبر فرقٍ نسبيّ في أكبر فجوة \\(8.2\\times10^{-4}\\). واستغرقت بطاقة الرسوميات ⁦6.06 s⁩، والمعالج ⁦28.6 s⁩."
+ },
+ "d85606763949": {
+  "src": "mu48",
+  "tr": "⁦mu48⁩"
+ },
+ "d929322e4b16": {
+  "src": "Fig.",
+  "tr": "الشكل"
+ },
+ "d951919833c6": {
+  "src": "<b>D.1</b> Quota and cards: <code>notes/fig13/gpu-audit.md</code>; Kaggle's weekly allowance was 30 hours at the time of the runs.",
+  "tr": "<b>⁦D.1⁩</b> الحصّة والبطاقات: <code>notes/fig13/gpu-audit.md</code>؛ وكان المخصَّص الأسبوعي في ⁦Kaggle 30⁩ ساعة وقت التشغيلات."
+ },
+ "d9a3682d39d6": {
+  "src": "ratio study: 41 maps 1280 × 720 (25 natural-unit shapes, 16 SI knobs)",
+  "tr": "دراسة النِّسَب: 41 خريطة ⁦1280 × 720 (25⁩ شكلًا بالوحدات الطبيعية، و16 مقبضًا بوحدات ⁦SI⁩)"
+ },
+ "d9d942a6a3dc": {
+  "src": "A browser can integrate one pendulum pair in real time. The window map of <a href=\"#ch-15\">chapter 15</a> follows 8 294 400 pairs, and the eye of <a href=\"#ch-20\">chapter 20</a> follows 8 294 400 pairs for 114 998 steps each. That is \\(1.31\\times10^{12}\\) pendulum steps for one run (Fact: <code>timing.json</code> of run v4), which a two-core container does not finish in a lifetime and a graphics card does in 47 minutes. Kaggle lends two Tesla T4 graphics cards for sessions of up to twelve hours, free, within a weekly quota. The rule of the project follows from that: <b>Kaggle computes data, once; the page only reads it.</b> Pictures, films and the book are made elsewhere, from the stored data. Nothing on a page starts a computation.",
+  "tr": "يستطيع المتصفّح أن يكامل زوجًا واحدًا من النوّاس في الزمن الحقيقي. وخريطة النافذة في <a href=\"#ch-15\">الفصل 15</a> تتبّع 8 294 400 زوج، والعين في <a href=\"#ch-20\">الفصل 20</a> تتبّع 8 294 400 زوج لمدّة 114 998 خطوة لكلٍّ منها. وهذا يساوي \\(1.31\\times10^{12}\\) خطوة نوّاس في تشغيلةٍ واحدة (حقيقة: <code>timing.json</code> للتشغيلة ⁦v4⁩)، وهو ما لا تُنهيه حاويةٌ ذات نواتين في عمرٍ كامل، وتُنهيه بطاقة رسوميات في 47 دقيقة. تُعير ⁦Kaggle⁩ بطاقتَي رسوميات ⁦Tesla T4⁩ لجلساتٍ تصل إلى اثنتي عشرة ساعة، مجّانًا، ضمن حصّةٍ أسبوعية. ومن ذلك تأتي قاعدة المشروع: <b>⁦Kaggle⁩ تحسب البيانات مرّةً واحدة؛ والصفحة تقرؤها فقط.</b> أمّا الصور والأفلام والكتاب فتُصنع في مكانٍ آخر، من البيانات المخزَّنة. ولا شيء في الصفحة يبدأ حسابًا."
+ },
+ "da05037a4341": {
+  "src": "This page",
+  "tr": "هذه الصفحة"
+ },
+ "db2c29269143": {
+  "src": "three nested windows on the border of the eye (widths 1, 1/8, 1/64)",
+  "tr": "ثلاث نوافذ متداخلة على حافّة العين (العروض 1 و1/8 و1/64)"
+ },
+ "db75684bdd3c": {
+  "src": "merges v4, t1, f-eye1, f-eye2 into the full eye t*",
+  "tr": "تدمج ⁦v4⁩ و⁦t1⁩ و⁦f-eye1⁩ و⁦f-eye2⁩ في ⁦t*⁩ العين الكامل"
+ },
+ "dcf9b9d2218f": {
+  "src": "t* at 0.01, 0.1, 1: sheet 3840 × 2160, six zooms, the eye; watch 100 units",
+  "tr": "⁦t*⁩ عند 0.01 و0.1 و1: الورقة ⁦3840 × 2160⁩، وستّ تكبيرات، والعين؛ ومراقبة 100 وحدة"
+ },
+ "dd507160159a": {
+  "src": "<b>Versions</b> of scipy, sympy, matplotlib, scikit-image and Pillow: no log prints them. The versions of numba, numpy and Python are known only for runs whose <code>progress.log</code> names them.",
+  "tr": "<b>إصدارات</b> ⁦scipy⁩ و⁦sympy⁩ و⁦matplotlib⁩ و⁦scikit-image⁩ و⁦Pillow⁩: لا يطبعها أيّ سجلّ. وإصدارات ⁦numba⁩ و⁦numpy⁩ و⁦Python⁩ معروفةٌ فقط للتشغيلات التي يذكرها <code>progress.log</code> الخاصّ بها."
+ },
+ "e47d49d65aa4": {
+  "src": "<span class=\"psub__n\">D.2</span>What one run does",
+  "tr": "<span class=\"psub__n\">⁦D.2⁩</span>ماذا تفعل تشغيلةٌ واحدة"
+ },
+ "e540cdd1328b": {
+  "src": "index",
+  "tr": "الفهرس"
+ },
+ "e94b18c6211a": {
+  "src": "<i>II</i>Twins and the eye",
+  "tr": "<i>II</i>التوأمان والعين"
+ },
+ "e985ddc4009d": {
+  "src": "Fig 13 · chaos map (mean twin gap)",
+  "tr": "الشكل 13 · خريطة الفوضى (متوسّط فجوة التوأمين)"
+ },
+ "eac213066492": {
+  "src": "Painted maps, previews, contact sheets and the colour-scale tests.",
+  "tr": "خرائط ملوَّنة، ومعاينات، وأوراق تلامس، واختبارات سلّم الألوان."
+ },
+ "eb630764474d": {
+  "src": "The data sets",
+  "tr": "مجموعات البيانات"
+ },
+ "ebdcdfb9d0e5": {
+  "src": "<i>6</i>Data log",
+  "tr": "<i>6</i>سجلّ البيانات"
+ },
+ "ee97cc1d2eef": {
+  "src": "<b>Runs without output:</b> one v5 run, z4 v9 (the same job as the z4 of <a href=\"#tab-D-1\">Table D.1</a>), rs1, fill1 and fill2 left no stored output. They are not in the table.",
+  "tr": "<b>تشغيلات بلا ناتج:</b> تشغيلةٌ واحدة من ⁦v5⁩، و⁦z4 v9 (⁩المهمّة نفسها كـ⁦z4⁩ في <a href=\"#tab-D-1\">الجدول ⁦D.1⁩</a>)، و⁦rs1⁩ و⁦fill1⁩ و⁦fill2⁩، لم تترك ناتجًا مخزَّنًا. وليست في الجدول."
+ },
+ "ef6b462855e1": {
+  "src": "<i>←</i>The story",
+  "tr": "<i>→</i>القصة"
+ },
+ "f022e4940be6": {
+  "src": "rings 0..200 J every 0.1 J and 200.5..600 J every 0.5 J, × 2048 angles",
+  "tr": "حلقات ⁦0..200 J⁩ كلّ ⁦0.1 J⁩ و⁦200.5..600 J⁩ كلّ ⁦0.5 J⁩، × 2048 زاوية"
+ },
+ "f166f50509b6": {
+  "src": "The eye (run v4) is the run the chapters lean on most, so it is given in full.",
+  "tr": "العين (التشغيلة ⁦v4⁩) هي التشغيلة التي تعتمد عليها الفصول أكثر من غيرها، ولذلك تُعرض كاملةً."
+ },
+ "f47e247421b2": {
+  "src": "rs3",
+  "tr": "⁦rs3⁩"
+ },
+ "f52a21e1e54f": {
+  "src": "lam48, mu48, one, cdiag48, canti48, grid17",
+  "tr": "⁦lam48, mu48, one, cdiag48, canti48, grid17⁩"
+ },
+ "f5cbdf6bfb51": {
+  "src": "Contents",
+  "tr": "المحتويات"
+ },
+ "f5d6c5a56cbc": {
+  "src": "film-data-refresh",
+  "tr": "⁦film-data-refresh⁩"
+ },
+ "f6fb5fa8fe76": {
+  "src": "32 data sets · 2.6 GB",
+  "tr": "32 مجموعة بيانات · ⁦2.6 GB⁩"
+ },
+ "f72f0eda6052": {
+  "src": "Simulations",
+  "tr": "المحاكيات"
+ },
+ "fa61812dbc9e": {
+  "src": "<span class=\"psub__n\">D.5</span>Software and libraries",
+  "tr": "<span class=\"psub__n\">⁦D.5⁩</span>البرمجيات والمكتبات"
+ },
+ "fb49a802ed78": {
+  "src": "The picture: a T4 is a hall with 2 560 small calculators that all do the same arithmetic in step. A kick is one pendulum pair, so 2 560 kicks advance at once, and the hall is refilled whenever kicks finish. That is why the computation is arranged as one thread per kick (D.2).",
+  "tr": "الصورة: بطاقة ⁦T4⁩ قاعةٌ فيها 2 560 آلةً حاسبةً صغيرة تُجري كلُّها العمليّة الحسابية نفسها بخطًى متّحدة. والضربة زوجٌ واحدٌ من النوّاس، فتتقدّم 2 560 ضربةً معًا، وتُملأ القاعة من جديد كلّما انتهت ضربات. ولهذا رُتِّب الحساب على أن يكون لكلّ ضربةٍ خيطٌ واحد ⁦(D.2)⁩."
+ },
+ "fb58492a2b0e": {
+  "src": "mass ratio mu = 1/4..4, 48 frames, lam = 1",
+  "tr": "نسبة الكتل ⁦mu = 1/4..4⁩، 48 إطارًا، و⁦lam = 1⁩"
+ },
+ "fcde5c325dc9": {
+  "src": "Runs",
+  "tr": "التشغيلات"
+ },
+ "fe05bcdcdc49": {
+  "src": "one",
+  "tr": "⁦one⁩"
+ }
+}

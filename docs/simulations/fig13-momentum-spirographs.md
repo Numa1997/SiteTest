@@ -711,3 +711,26 @@ Measured in headless Chromium against a local gzip server, once as a desktop (12
 Causes found by measurement: (1) KaTeX typeset all 6 785 formulas in one block as soon as the story came within 1 600 px (`public/scripts/sim.js`); (2) the browser laid out the whole 14 000-element article at load; (3) three station scripts fetched 1 MB of images far below the fold at load.
 Fixes: `runLazy()` in `sim.js` typesets the host element of each formula (found by a text walk) when it comes within 900 px of the window, 10 ms at a time, so a formula in a closed fold is typeset when the fold opens; a link to an anchor typesets that part at once, `beforeprint` and `window.typesetAll()` typeset everything (`story_check.cjs` calls it). `content-visibility: auto` on the story's blocks and the three hubs (off when printing); a small script re-scrolls to a far anchor while the layout settles (until the reader scrolls). `fig13-families.js` and `fig13-straight.js` set `img.loading = 'lazy'`.
 Not measured: the time to the first frame of a film, which is the download of its MP4 from R2 after the tap (poster first, 20-40 kB). Real compression on Cloudflare is brotli, so the HTML (1.06 MB, 330 kB gzip) is smaller still.
+
+## Smaller and in order (20 December 2026, thread "Shrink and reorder the Fig. 13 page")
+
+Numa: the page was too big and too disorganised. The one scrolling page is now nine pages, and nothing was deleted. Plan, measurements and state: `notes/fig13/shrink/plan.md`, `notes/fig13/shrink/state.md`.
+
+- **Order.** `momentum-spirographs.html` keeps the story: Watch, Explore, Understand (chapters 0-21 with the working folded out), then the doors and Downloads. The end of every chapter has one link, "The working of this chapter", to `simulations/fig13/working-<i…vi>.html#wk-N`, one page per part of the story (I Foundations, II Twins and the eye, III Hard strikes and tip drawings, IV Closed orbits and the butterfly, V First long watches, VI Last long watches). Each working page has a tab bar (The story, I-VI, Computing, Data log) and a link back to the chapter. Appendices A-C are `fig13/computing.html`; appendix D and the 99 data sets are `fig13/data-log.html`. The Derivations door on the story page lists the six parts and their chapters; the contents panel lists parts and chapters only.
+- **Nothing lost.** `python3 tools/fig13/shrink_lost.py [rev]` compares the page before (default `4ad9e1f`) with the nine pages: 756 old ids and 3 301 text blocks, 0 lost (the sentences rewritten on purpose are named in the file). All 187 equation tags are present once, plus two deliberate restatements.
+- **Links.** English text and `#anchors` are unchanged; `public/scripts/fig13-where.js` and `fig13-where.json` send a link to an id that sits on another page to that page ([docs/scripts/fig13-where.md](../scripts/fig13-where.md)). The old story anchors still work from outside.
+- **Built by** `tools/fig13/story_build.py` (`Out` lines are tagged front or working at each `h4`; `sub_page()` writes the subpages; `--check` verifies all nine pages and the JSON). Never edit the generated pages. The inline style moved to `public/styles/fig13-story.css` ([styles.md](../styles.md)).
+- **German and Arabic.** Nine pages each, per-page tables ([i18n.md](../i18n.md)); `build.py --check` is clean.
+- **Check.** `NODE_PATH=$(npm root -g) node tools/fig13/shrink_check.cjs http://localhost:8731/simulations <1280|390> <dir>` (all nine pages: errors, KaTeX, raw formulas, overflow, failed requests, unique ids, dead links, equation tags, a cross-page click). It replaces `story_check.cjs` for the split page, which still expects the whole article on one page.
+
+| Measured (local server, `speed_check.cjs`) | before | after |
+|---|---|---|
+| story page HTML (de / ar) | 1 136 kB (1 239 / 1 457) | 343 kB (366 / 414) |
+| bytes received at load | 2 343 kB | 1 621 kB |
+| page height at 1280 px | 63 713 px | 55 833 px |
+| elements | 14 808 | 4 332 |
+| phone load event | 13.1 s | 9.4 s |
+| phone main thread blocked while scrolling | 14.5 s | 0.35 s |
+| desktop load event | 0.53 s | 0.44 s |
+
+The text is the same, moved: 114 350 words once, now 21 255 on the story page and 98 000 on the eight others (in-page tables of contents counted twice). The working pages are 80-123 kB each.

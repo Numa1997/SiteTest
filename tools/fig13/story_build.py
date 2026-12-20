@@ -22,7 +22,7 @@ What it does:
     chapter they illustrate, each film with what it shows and what to watch for (FILMS).
   * The build fails on an anchor that does not resolve, a duplicate id, or an equation number out of order within a chapter.
 """
-import html, re, sys, pathlib
+import html, json, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / 'story'))
 from films import FILMS, FILM_PLACES, WATCH_13, WATCH_14, STATION_TEXT, PART_OPEN, CH_PURPOSE   # page text of the films and stations shown in place
 
@@ -61,6 +61,10 @@ OLD_IDS = {
 # the parts of each chapter that read open (besides its opening, n.1 and the key result); the rest fold away as "the working".
 # The short book's front matter (tools/fig13/book/short/short.py, SPEC) plus the parts that hold a film or station.
 FRONT = {'0': {'0.2', '0.3'}, '1': {'1.2'}, '2': {'2.2', '2.3'}, '10': {'10.9'}, '15': {'15.6'}, '20': {'20.6'}}
+STORY_PARTS = [('0', 'i'), ('5', 'ii'), ('9', 'iii'), ('12', 'iv'), ('15', 'v'), ('18', 'vi')]   # first chapter of each part -> its working page
+WORK_PAGE = {str(n): 'fig13/working-' + [r for c, r in STORY_PARTS if int(c) <= n][-1] for n in range(22)}      # chapter -> its working page (under simulations/)
+SUBDIR = ROOT / 'public/simulations/fig13'
+WHERE = ROOT / 'public/scripts/fig13-where.json'
 WORK_K = '<span class="pwork__k">The working</span>'   # the kicker on every closed part of a story chapter
 BLOCKS = pathlib.Path(__file__).resolve().parent / 'story' / 'blocks'
 FIG_RENUMBER = {'8.1': '9.1', '42.1': '15.1', '50.1': '18.1', '53.1': '10.1', '53.2': '10.2', '54.1': '20.1', '54.2': '20.3', '54.3': '20.4'}
@@ -160,6 +164,25 @@ class Inline:
 
     def __call__(self, s):
         return self.restore(self.fmt(self.protect(s)))
+
+
+class Out(list):
+    """The lines of one chapter, each tagged with the side it belongs to once the chapter is split (20 December 2026): 'front' (read open
+    on the story page) or 'work' (the closed "The working" parts, which sit on the working pages). The side changes at every h4: the
+    way fold.js folds a story chapter at run time, a part runs from its h4.pwork to the next h4."""
+    side = 'both'
+
+    def __init__(self):
+        super().__init__()
+        self.sides = []
+
+    def append(self, x):
+        if x.startswith('<h4'): self.side = 'work' if 'class="pwork"' in x.split('>')[0] else 'front'
+        super().append(x)
+        self.sides.append(self.side)
+
+    def extend(self, xs):
+        for x in xs: self.append(x)
 
 
 # ---------------------------------------------------------------- the build
@@ -313,12 +336,13 @@ class Build:
         cid = self.id('ch-' + num.lower())
         blocks = self.blocks(text, num)
         abstract = None
-        out, part = [], None
+        out, part = Out(), None
         star = '★' in title
         title = title.replace('★', '').strip()
         story = num.isdigit()           # chapters 0-21 read open; the appendices stay closed cards
         out.append('<section class="psec%s" id="%s"%s>' % (' is-story' if story else '', cid, ' translate="no"' if num in NOT_YET_TRANSLATED else ''))
         out.append('<h3><span class="psec__n">%s</span>%s%s</h3>' % (num if not num.isdigit() else '%02d' % int(num), inl(title), ' ★' if star else ''))
+        out.side = 'front'
         out.extend(self.old_anchors(num, None))
         if num in CH_PURPOSE: out.append('<p class="psec__purpose">%s</p>' % CH_PURPOSE[num])
         pending_table_id = None
@@ -358,9 +382,20 @@ class Build:
             out.append(self.render_block(b, inl, num, part))
         out.extend(self.close_part(num, part))
         out.extend(self.inserts(num, None, 'end'))
+        k = sum(1 for x in out if x.startswith('<h4') and 'class="pwork"' in x.split('>')[0])
+        self.work = getattr(self, 'work', {}); self.work[num] = k
+        if story and k:
+            out.side = 'front'
+            out.append('<p class="pwork-door"><a href="%s#wk-%s">The working of this chapter: derivations, worked examples, problems and data notes</a></p>'
+                       % (WORK_PAGE[num] + '.html', num))
+        out.side = 'both'
         out.append('</section>')
-        self.work = getattr(self, 'work', {}); self.work[num] = sum(1 for x in out if x.startswith('<h4') and 'class="pwork"' in x)
-        return '\n'.join(x for x in out if x), abstract
+        if not story: return '\n'.join(x for x in out if x), None, abstract
+        front = '\n'.join(x for x, sd in zip(out, out.sides) if x and sd != 'work')
+        wk = [x for x, sd in zip(out, out.sides) if x and sd != 'front']
+        wk[0] = wk[0].replace('id="%s"' % cid, 'id="wk-%s"' % num, 1)
+        wk.insert(2, '<p class="pwork-back"><a href="../momentum-spirographs.html#%s">Back to the story</a></p>' % cid)
+        return front, '\n'.join(wk), abstract
 
     def render_block(self, b, inl, num, part):
         kind = b[0]
@@ -424,42 +459,61 @@ class Build:
             return FILM14(inl(cap))
         return None
 
-    # -- the whole article
+    # -- the whole article, in pieces (20 December 2026): the story page keeps what reads open; the working, the appendices and the
+    # data log have pages of their own, and every id stays on exactly one of them
     def article(self):
-        secs, toc, abstract = [], [], None
-        parts = dict(PARTS)
+        secs, toc, abstract, wk, apx = [], [], None, {}, []
         for num, title, text in self.chapters:
+            front, work, ab = self.render_chapter(num, title, text)
+            if ab: abstract = ab
+            t = re.sub(r'<[^>]+>', '', Inline(self)(title.replace('★', '').strip()))
+            if not num.isdigit():
+                apx.append((num, t, front)); continue
             if num in PART_OPEN:
                 r, t0 = PART_OPEN[num][:2]
                 toc.append('<li class="toc-part"><a href="#story-part-%s">%s%s</a></li>' % (num.lower(), (r + ' · ') if r else '', t0))
                 secs.append(part_open(num))
-            h, ab = self.render_chapter(num, title, text)
-            if ab: abstract = ab
-            if num == '0': h = h.replace('</section>', ADDED_0 + '\n</section>') if False else h
-            secs.append(h)
-            t = re.sub(r'<[^>]+>', '', Inline(self)(title.replace('★', '').strip()))
-            toc.append('<li%s><a href="#ch-%s"><span>%s</span>%s</a></li>' % (' translate="no"' if num in NOT_YET_TRANSLATED else '', num.lower(), num, t))
+            secs.append(front)
+            toc.append('<li><a href="#ch-%s"><span>%s</span>%s</a></li>' % (num.lower(), num, t))
+            if work: wk.setdefault(WORK_PAGE[num], []).append((num, t, work))
         head = HEAD % dict(abstract=' '.join(abstract))
         art = (head + '<div class="paper__grid">\n<nav class="paper__toc" aria-label="Contents">\n<p>Contents</p>\n<ol>\n' + '\n'.join(toc) +
                '\n</ol>\n</nav>\n<div class="paper__body">\n\n' + '\n\n'.join(secs) + '\n</div>\n</div>\n')
+        self.subs = {}
+        for c, r in STORY_PARTS:
+            pg = 'fig13/working-' + r
+            self.subs[pg] = ('<div class="story-part" id="wkpart-%s">\n<p class="story-part__k">Part %s</p>\n<h2 class="story-part__t">%s</h2>\n</div>\n\n' % (r, PART_OPEN[c][0], PART_OPEN[c][1])
+                             + '\n\n'.join(h for _n, _t, h in wk[pg]), [(n, t) for n, t, _h in wk[pg]])
+        self.subs['fig13/computing'] = (part_open('A').split('\n')[0] + '\n' + '\n'.join(part_open('A').split('\n')[1:]) + '\n\n' + '\n\n'.join(h for n, _t, h in apx if n in 'ABC'), [(n.lower(), t) for n, t, _h in apx if n in 'ABC'])
+        self.dl = datalog_parts()
+        self.subs['fig13/data-log'] = ('\n\n'.join(h for n, _t, h in apx if n == 'D') + '\n\n' + self.dl[2], [(n.lower(), t) for n, t, _h in apx if n == 'D'] + [('data-sets', 'The data sets')])
         ids = re.findall(r'\sid="([^"]+)"', art)
+        self.where = {}
+        for pg, (body, _l) in self.subs.items():
+            for i in re.findall(r'\sid="([^"]+)"', body): self.where[i] = pg
+            ids += re.findall(r'\sid="([^"]+)"', body)
         dup = {i for i in ids if ids.count(i) > 1}
         assert not dup, 'duplicate ids: %s' % dup
         for i in OLD_IDS: assert i in ids, 'old id lost: ' + i
-        for h in set(re.findall(r'href="#([^"]+)"', art)):
-            assert h in ids or h in OUTSIDE_IDS, 'link to a missing id #' + h
+        every = ' '.join([art] + [b for b, _l in self.subs.values()])
+        for h in set(re.findall(r'href="#([^"]+)"', every)):
+            assert h in ids or h in OUTSIDE_IDS or h in HUB_IDS, 'link to a missing id #' + h
+        for pg, (body, _l) in self.subs.items():        # live pictures, films and stations belong to the story page
+            for bad in ('sfilm', 'class="station', '<canvas', 'data-film'):
+                assert bad not in body, '%s holds %s: it must stay on the story page' % (pg, bad)
         return art
 
 
 HEAD = '''<article class="paper" id="paper" aria-labelledby="paper-title">
 <header class="paper__head">
-<p class="paper__kicker">The story · Fig. 13 · six parts, 22 chapters and four appendices</p>
+<p class="paper__kicker">The story · Fig. 13 · six parts and 22 chapters</p>
 <h2 class="paper__title" id="paper-title">Strike a pendulum once: when can you predict it, and why?</h2>
 <p class="paper__by">Numa Koudsie · the picture is 2swap's idea; the derivations and measurements are our own</p>
 <div class="paper__abstract"><b>Abstract.</b> %(abstract)s</div>
 </header>
 '''
 # ids outside the article that the chapters may link to (the stations and the films panel above it)
+HUB_IDS = {'derivations', 'computing', 'data-log', 'downloads', 'data-sets', 'story'}   # sections of the story page that the pages of the working and of the data link back to
 OUTSIDE_IDS = {'films', 'sheet', 'eye', 'straight', 'sixty', 'families', 'catalogue', 'ratios', 'shapes', 'butterfly', 'hunt', 'catch', 'start', 'zoom-title'}
 ADDED_0 = ''
 NOT_YET_TRANSLATED = set()   # chapters kept English-only with translate="no" until their German and Arabic pieces exist (none since 15 Dec 2026: Appendix D is translated)
@@ -595,8 +649,8 @@ def data_sets():
     return rows
 
 
-def datalog():
-    """Section 6 of the page: the record of the computations and of every data set they left in R2."""
+def datalog_parts():
+    """The record of every data set the computations left in R2: (their number, their size, the section for the data-log page)."""
     rows, groups = data_sets(), []
     left = list(rows)
     for title, say, test in DATA_GROUPS:
@@ -614,18 +668,25 @@ def datalog():
                      for n, k, z, d, w in sorted(mine, key=lambda r: (r[3] or '9', r[0])))
         det.append('<details class="dlog"><summary><b>%s</b><span>%d data sets · %s</span></summary>\n<p>%s</p>\n<ol class="dlog__list">\n%s</ol>\n</details>'
                    % (title, len(mine), size_si(sum(r[2] for r in mine)), say, li))
-    return ('<section class="f13sec f13sec--hub" id="data-log" aria-labelledby="dlog-title">\n'
-        '<header class="f13sec__head"><p class="f13sec__k">6 · Data log</p><h2 id="dlog-title">The record of every computation</h2>\n'
-        '<p class="f13sec__say">Where each number on this page was computed, and every data set the computations left behind.</p></header>\n'
-        '<ul class="f13cards">\n'
-        '<li><a href="#ch-d"><b>The Kaggle runs</b><span>Appendix D: the 35 recorded jobs (Table D.1), the machine they ran on, the eye run in full.</span></a></li>\n'
-        '<li><a href="#ch-a"><b>The page’s own computing</b><span>Appendix A: what your browser computes while you watch, and its checks.</span></a></li>\n'
-        '<li><a href="/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf"><b>The computations as a document</b><span>Every run, its code and its results, 162 kB PDF.</span></a></li>\n'
-        '</ul>\n'
+    body = ('<section class="f13sec f13sec--hub" id="data-sets-sec">\n'
         '<h3 class="dlog__h" id="data-sets">The data sets</h3>\n'
         '<p>%d data sets, %s in all, are stored once in Cloudflare R2. Each has an index file in the repository that lists its files, their sizes and '
         'SHA-256 checksums, and how it was made. The descriptions are the ones written when the data were stored, in English.</p>\n'
         % (len(rows), size_si(total)) + '\n'.join(det) + '\n</section>\n')
+    return len(rows), size_si(total), body
+
+
+def datalog_door(n, size):
+    """Section 6 of the story page: a door to the data-log page (Appendix D and the data sets)."""
+    return ('<section class="f13sec f13sec--hub" id="data-log" aria-labelledby="dlog-title">\n'
+        '<header class="f13sec__head"><p class="f13sec__k">6 · Data log</p><h2 id="dlog-title">The record of every computation</h2>\n'
+        '<p class="f13sec__say">Where each number on this page was computed, and every data set the computations left behind.</p></header>\n'
+        '<ul class="f13cards">\n'
+        '<li><a href="fig13/data-log.html#ch-d"><b>The Kaggle runs</b><span>Appendix D: the 35 recorded jobs (Table D.1), the machine they ran on, the eye run in full.</span></a></li>\n'
+        '<li><a href="fig13/data-log.html#data-sets"><b>The data sets</b><span>%d data sets, %s in all, stored once in R2, each with its checksums.</span></a></li>\n'
+        '<li><a href="fig13/computing.html#ch-a"><b>The page’s own computing</b><span>Appendix A: what your browser computes while you watch, and its checks.</span></a></li>\n'
+        '<li><a href="/r2/data/fig13/kaggle-pdf/2026-12-14/fig13-kaggle-computations.pdf"><b>The computations as a document</b><span>Every run, its code and its results, 162 kB PDF.</span></a></li>\n'
+        '</ul>\n</section>\n') % (n, size)
 
 
 CATS = [('start', 'Watch'), ('explore', 'Explore'), ('story', 'Understand'), ('derivations', 'Derivations'), ('computing', 'Computing'),
@@ -635,23 +696,27 @@ CATS = [('start', 'Watch'), ('explore', 'Explore'), ('story', 'Understand'), ('d
 def contents(b):
     """The contents panel under the page's menu: the seven sections, and inside Understand the parts and chapters."""
     titles = {num: re.sub(r'<[^>]+>', '', Inline(b)(t.replace('★', '').strip())) for num, t, _ in b.chapters}
+    wk = lambda r: 'fig13/working-%s.html' % r
     sub = {
         'start': [('film-start', 'Film 14: the eye appears'), ('film-15', 'Film 15: the story in plain words'), ('films', 'All fifteen films')],
         'explore': [('sheet', 'The live sheet'), ('stations', 'Five stations')],
-        'computing': [('ch-a', 'Appendix A'), ('ch-b', 'Appendix B'), ('ch-c', 'Appendix C')],
-        'data-log': [('ch-d', 'The Kaggle runs'), ('data-sets', 'The data sets')],
+        'derivations': [(wk(r), '%s · %s' % (PART_OPEN[c][0], PART_OPEN[c][1])) for c, r in STORY_PARTS],
+        'computing': [('fig13/computing.html#ch-a', 'Appendix A'), ('fig13/computing.html#ch-b', 'Appendix B'), ('fig13/computing.html#ch-c', 'Appendix C')],
+        'data-log': [('fig13/data-log.html#ch-d', 'The Kaggle runs'), ('fig13/data-log.html#data-sets', 'The data sets')],
     }
+    link = lambda x: ('<li><a href="%s">%s</a></li>' % (x if '.' in x[0] else '#' + x[0], x[1]))
     out = []
     for i, (cid, name) in enumerate(CATS, 1):
         li = []
         if cid == 'story':
             for num, _t, _x in b.chapters:
+                if not num.isdigit(): continue
                 if num in PART_OPEN:
                     r, t0 = PART_OPEN[num][:2]
                     li.append('<li class="f13toc__part"><a href="#story-part-%s">%s%s</a></li>' % (num.lower(), (r + ' · ') if r else '', t0))
                 li.append('<li><a href="#ch-%s"><span>%s</span>%s</a></li>' % (num.lower(), num, titles[num]))
         else:
-            li = ['<li><a href="#%s">%s</a></li>' % x for x in sub.get(cid, [])]
+            li = [link(x) for x in sub.get(cid, [])]
         out.append('<li class="f13toc__cat"><a href="#%s"><i>%d</i>%s</a>%s</li>' % (cid, i, name, ('\n<ol>\n' + '\n'.join(li) + '\n</ol>') if li else ''))
     return ('<!-- f13toc: written by tools/fig13/story_build.py -->\n'
             '<div class="f13toc" id="f13toc" hidden>\n<div class="f13toc__panel" role="dialog" aria-modal="true" aria-labelledby="f13toc-title">\n'
@@ -663,28 +728,30 @@ def hubs(b):
     """Derivations, Computing and Downloads: the last three sections of the page, after the story."""
     titles = {num: re.sub(r'<[^>]+>', '', Inline(b)(t.replace('★', '').strip())) for num, t, _ in b.chapters}
     rows = []
-    for num, _t, _x in b.chapters:
-        k = b.work.get(num, 0)
-        if num.isdigit() and k:
-            rows.append('<li><a href="#ch-%s"><b>%s</b><span>%s</span></a></li>' % (num, num, titles[num]))
+    for c, r in STORY_PARTS:
+        pg = 'fig13/working-' + r + '.html'
+        rows.append('<h3 class="f13dpart"><i translate="no">%s</i><a href="%s">%s</a></h3>\n<ol class="f13rows">' % (PART_OPEN[c][0], pg, PART_OPEN[c][1]))
+        for num, _t, _x in b.chapters:
+            if num.isdigit() and b.work.get(num, 0) and WORK_PAGE[num] == 'fig13/working-' + r:
+                rows.append('<li><a href="%s#wk-%s"><b>%s</b><span>%s</span></a></li>' % (pg, num, num, titles[num]))
+        rows.append('</ol>')
     R = '/r2/data/fig13/'
     return ('<!-- hubs: written by tools/fig13/story_build.py -->\n'
         '<section class="f13sec f13sec--hub" id="derivations" aria-labelledby="deriv-title">\n'
         '<header class="f13sec__head"><p class="f13sec__k">4 · Derivations</p><h2 id="deriv-title">Every equation, derived</h2>\n'
-        '<p class="f13sec__say">All the algebra is written out. It sits inside the chapters, in folded parts marked “The working”: open one with a tap, or all of them with the button.</p></header>\n'
-        '<p><button type="button" class="btn" data-open-working>Open all the working</button> '
-        '<a class="btn btn--ghost" href="fig13/straightening-derivation.pdf">The eye derived in 17 pages (PDF)</a> '
+        '<p class="f13sec__say">All the algebra is written out, chapter by chapter, on six pages, one for each part of the story. Every chapter’s working is a set of closed parts: open one with a tap.</p></header>\n'
+        '<p><a class="btn btn--ghost" href="fig13/straightening-derivation.pdf">The eye derived in 17 pages (PDF)</a> '
         '<a class="btn btn--ghost" href="#film-12">The same derivation as a film</a></p>\n'
-        '<ol class="f13rows">\n' + '\n'.join(rows) + '\n</ol>\n</section>\n'
+        + '\n'.join(rows) + '\n</section>\n'
         '<section class="f13sec f13sec--hub" id="computing" aria-labelledby="comp-title">\n'
         '<header class="f13sec__head"><p class="f13sec__k">5 · Computing</p><h2 id="comp-title">How every number was made</h2>\n'
         '<p class="f13sec__say">The code the page itself runs, the table from each equation to the screen, and the sources. The Kaggle runs and the data they left are in the Data log.</p></header>\n'
         '<ul class="f13cards">\n'
-        '<li><a href="#ch-a"><b>Appendix A</b><span>How the page computes: the integrator, the steps, the checks.</span></a></li>\n'
-        '<li><a href="#ch-b"><b>Appendix B</b><span>From each equation to the code line and the pixel.</span></a></li>\n'
-        '<li><a href="#ch-c"><b>Appendix C</b><span>The sources, and how far each was checked.</span></a></li>\n'
+        '<li><a href="fig13/computing.html#ch-a"><b>Appendix A</b><span>How the page computes: the integrator, the steps, the checks.</span></a></li>\n'
+        '<li><a href="fig13/computing.html#ch-b"><b>Appendix B</b><span>From each equation to the code line and the pixel.</span></a></li>\n'
+        '<li><a href="fig13/computing.html#ch-c"><b>Appendix C</b><span>The sources, and how far each was checked.</span></a></li>\n'
         '<li><a href="#data-log"><b>Data log</b><span>The Kaggle runs (Appendix D) and every data set they left.</span></a></li>\n'
-        '</ul>\n</section>\n' + datalog() +
+        '</ul>\n</section>\n' + datalog_door(b.dl[0], b.dl[1]) +
         '<section class="f13sec f13sec--hub" id="downloads" aria-labelledby="dl-title">\n'
         '<header class="f13sec__head"><p class="f13sec__k">7 · Downloads</p><h2 id="dl-title">Take it with you</h2>\n'
         '<p class="f13sec__say">The story as a PDF, the shorter book, the computation document and the films as files.</p></header>\n'
@@ -699,7 +766,78 @@ def hubs(b):
         '</ul>\n</section>\n<!-- /hubs -->')
 
 
+# ---------------------------------------------------------------- the subpages (20 December 2026)
+SUB_TITLES = {'fig13/computing': ('Computing', 'How every number was made'), 'fig13/data-log': ('Data log', 'The record of every computation')}
+SUB_DESC = 'The derivations, appendices and data behind Fig. 13, Spirographs in Momentum Space: every equation written out, how every number was made, every data set.'
+
+
+def sub_header():
+    """The top bar of the story page (logo, figure links, language switch), re-aimed one folder down."""
+    page = PAGE.read_text(encoding='utf8')
+    h = page[page.index('<header class="sim-top">'):page.index('</header>', page.index('<header class="sim-top">')) + len('</header>')]
+    return re.sub(r'(href|src)="(?!https?:|#|/|data:|mailto:)([^"]*)"', r'\1="../\2"', h)
+
+
+def sub_page(pg, b):
+    """One subpage of the story: the working of a part (working-i ... vi), the appendices (computing) or the data log. Same shell as the
+    story page: the shared stylesheet, fold.js (every chapter's working is a closed fold), sim.js (the formulas), fig13-where.js (links
+    to ids that live on another page)."""
+    body, items = b.subs[pg]
+    name = pg.split('/')[1]
+    if name.startswith('working-'):
+        r = name[8:]
+        c = [c for c, x in STORY_PARTS if x == r][0]
+        h1 = 'The working'
+        lede = 'The algebra behind the chapters of this part of the story, written out. Every part below is closed: tap one to open it; each chapter links back to its place in the story.'
+        ttl = 'The working of Part %s, %s · Spirographs in Momentum Space' % (PART_OPEN[c][0], PART_OPEN[c][1])
+        toc = ''.join('<li><a href="#wk-%s"><span>%s</span>%s</a></li>\n' % (n, n, t) for n, t in items)
+    else:
+        h1, lede = SUB_TITLES[pg]
+        lede = {'fig13/computing': 'The code the page itself runs, the table from each equation to the screen, and the sources.',
+                'fig13/data-log': 'Where each number on this page was computed, and every data set the computations left behind.'}[pg]
+        ttl = SUB_TITLES[pg][0] + ' · Spirographs in Momentum Space'
+        toc = ''.join(('<li><a href="#data-sets">%s</a></li>\n' % t) if n == 'data-sets' else '<li><a href="#ch-%s"><span>%s</span>%s</a></li>\n' % (n, n.upper(), t) for n, t in items)
+    bar = ['<a href="../momentum-spirographs.html"><i>←</i>The story</a>']
+    for c2, r2 in STORY_PARTS:
+        bar.append('<a href="working-%s.html"%s><i>%s</i>%s</a>' % (r2, ' aria-current="true"' if 'working-' + r2 == name else '', PART_OPEN[c2][0], PART_OPEN[c2][1]))
+    bar.append('<a href="computing.html"%s><i>5</i>Computing</a>' % (' aria-current="true"' if name == 'computing' else ''))
+    bar.append('<a href="data-log.html"%s><i>6</i>Data log</a>' % (' aria-current="true"' if name == 'data-log' else ''))
+    first = '<div class="f13menu__cats">' + ''.join(bar) + '</div>'
+    return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n'
+            '    <!-- written by tools/fig13/story_build.py from notes/fig13/readability/chapters/: do not edit by hand -->\n'
+            '    <meta charset="UTF-8">\n'
+            '    <meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\'; connect-src \'self\'; worker-src \'self\'; object-src \'none\'; base-uri \'self\'; form-action \'self\'; upgrade-insecure-requests">\n'
+            '    <meta name="referrer" content="strict-origin-when-cross-origin">\n'
+            '    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+            '    <title>%s</title>\n    <meta name="description" content="%s">\n    <meta name="theme-color" content="#f5f1ea">\n'
+            '    <link rel="stylesheet" href="../../styles/motion.css">\n    <link rel="stylesheet" href="../../styles/sim.css">\n'
+            '    <link rel="stylesheet" href="../../styles/fold.css"><link rel="stylesheet" href="../../styles/i18n.css"><!--I18N-ALTERNATES--><!--/I18N-ALTERNATES-->\n'
+            '    <link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 64\'%%3E%%3Crect width=\'64\' height=\'64\' rx=\'12\' fill=\'%%237a1f2b\'/%%3E%%3Ctext x=\'32\' y=\'45\' text-anchor=\'middle\' font-family=\'Georgia,serif\' font-size=\'38\' fill=\'%%23f5f1ea\'%%3EN%%3C/text%%3E%%3C/svg%%3E">\n'
+            '    <link rel="stylesheet" href="../../styles/fig13-story.css">\n</head>\n'
+            '<body data-tex="near" data-bracket-fit data-f13-sub data-f13page="%s">\n    %s\n    <noscript><p style="padding:16px">This figure needs JavaScript.</p></noscript>\n\n'
+            '    <main class="sim f13page">\n        <div class="sim__head">\n            <p class="sim__num">Fig. 13 · classical mechanics · chaos</p>\n            <h1>%s<span class="dot">.</span></h1>\n        </div>\n\n'
+            '        <nav class="f13menu f13menu--sub" data-fold-bar aria-label="This page">\n            %s\n        </nav>\n\n'
+            '        <p class="f13sub__lede">%s</p>\n\n'
+            '        <article class="paper" id="paper">\n<div class="paper__grid">\n<nav class="paper__toc" aria-label="Contents">\n<p>Contents</p>\n<ol>\n%s</ol>\n</nav>\n<div class="paper__body">\n\n%s\n</div>\n</div>\n</article>\n    </main>\n\n'
+            '    <script src="../../scripts/fold.js"></script>\n    <script src="../../scripts/sim.js"></script>\n    <script src="../../scripts/fig13-where.js"></script>\n</body>\n</html>\n'
+            % (ttl, SUB_DESC, name, sub_header().replace('\n', '\n    '), h1, first, lede, toc, body))
+
+
+def where_json(b):
+    """Which page holds each id that is not on the story page (fig13-where.js reads it when a link or address names an id the page lacks)."""
+    pages = sorted(set(b.where.values()))
+    names = [x.split('/')[1] for x in pages]
+    ids = {i: names.index(pg.split('/')[1]) for i, pg in sorted(b.where.items())}
+    return json.dumps({'pages': names, 'ids': ids}, separators=(',', ':'), ensure_ascii=False) + '\n'
+
+
 ANCHOR_MARK = r'[ \t]*\n?% anchor [0-9A-D]+:[\w-]+'
+
+
+def neutral(t):
+    """A generated subpage as the generator writes it, with what tools/i18n/build.py adds between its markers taken out."""
+    t = re.sub(r'(<!--I18N-(?:SWITCH|ALTERNATES)-->).*?(<!--/I18N-(?:SWITCH|ALTERNATES)-->)', r'\1\2', t, flags=re.S)
+    return re.sub(r'(<link rel="alternate"[^>]*>)', '', t)
 
 
 def main():
@@ -707,15 +845,22 @@ def main():
     # "% anchor N:key" marks an equation for cross-references; once the anchors are read it is dropped, or a mark written on the line
     # after \] would show as words on the page (19 places until 16 December 2026)
     art = re.sub(ANCHOR_MARK, '', b.article())
+    for k, (body, items) in list(b.subs.items()): b.subs[k] = (re.sub(ANCHOR_MARK, '', body), items)
     page = PAGE.read_text(encoding='utf8')
     a, e = page.index('<article class="paper"'), page.index('</article>')
-    n_eq = len(re.findall(r'\\tag\{', art))
+    n_eq = len(re.findall(r'\\tag\{', art)) + sum(len(re.findall(r'\\tag\{', x)) for x, _i in b.subs.values())
+    subs = {pg: sub_page(pg, b) for pg in b.subs}
+    where = where_json(b)
     if '--check' in sys.argv:
         i0, i1 = page.index('<!-- films-index'), page.index('<!-- /films-index -->') + len('<!-- /films-index -->')
         h0, h1 = page.index('<!-- hubs'), page.index('<!-- /hubs -->') + len('<!-- /hubs -->')
         c0, c1 = page.index('<!-- f13toc'), page.index('<!-- /f13toc -->') + len('<!-- /f13toc -->')
         if page[a:e] != art or page[i0:i1] != films_index() or page[h0:h1] != hubs(b) or page[c0:c1] != contents(b): sys.exit('the article in momentum-spirographs.html is not what the chapters give: run tools/fig13/story_build.py')
-        print('article up to date: %d chapters, %d numbered equations' % (len(b.chapters), n_eq)); return
+        for pg, t in subs.items():
+            f = ROOT / 'public/simulations' / (pg + '.html')
+            if not f.exists() or neutral(f.read_text(encoding='utf8')) != neutral(t): sys.exit('%s.html is not what the chapters give: run tools/fig13/story_build.py' % pg)
+        if not WHERE.exists() or WHERE.read_text(encoding='utf8') != where: sys.exit('public/scripts/fig13-where.json is not what the chapters give: run tools/fig13/story_build.py')
+        print('article up to date: %d chapters, %d numbered equations, %d subpages' % (len(b.chapters), n_eq, len(subs))); return
     i0, i1 = page.index('<!-- films-index'), page.index('<!-- /films-index -->') + len('<!-- /films-index -->')
     page = page[:i0] + films_index() + page[i1:]
     a, e = page.index('<article class="paper"'), page.index('</article>')
@@ -724,7 +869,16 @@ def main():
     page = page[:h0] + hubs(b) + page[h1:]
     c0, c1 = page.index('<!-- f13toc'), page.index('<!-- /f13toc -->') + len('<!-- /f13toc -->')
     PAGE.write_text(page[:c0] + contents(b) + page[c1:], encoding='utf8')
-    print('wrote the article: %d chapters, %d numbered equations, %d bytes' % (len(b.chapters), n_eq, len(art)))
+    for pg, t in subs.items():
+        f = ROOT / 'public/simulations' / (pg + '.html')
+        old = f.read_text(encoding='utf8') if f.exists() else ''
+        # keep what tools/i18n/build.py wrote between its markers
+        for m in ('SWITCH', 'ALTERNATES'):
+            mm = re.search(r'<!--I18N-%s-->.*?<!--/I18N-%s-->' % (m, m), old, flags=re.S)
+            if mm: t = re.sub(r'<!--I18N-%s--><!--/I18N-%s-->' % (m, m), lambda _x: mm.group(0), t, count=1)
+        f.parent.mkdir(parents=True, exist_ok=True); f.write_text(t, encoding='utf8')
+    WHERE.write_text(where, encoding='utf8')
+    print('wrote the article: %d chapters, %d numbered equations, %d bytes, and %d subpages' % (len(b.chapters), n_eq, len(art), len(subs)))
 
 
 if __name__ == '__main__':

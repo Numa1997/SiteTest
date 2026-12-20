@@ -1,0 +1,1090 @@
+{
+ "0021e7a6f0de": {
+  "src": "M. Z. Rafat, M. S. Wheatland, T. R. Bedding, <i>Dynamics of a double pendulum with distributed mass</i>, Am. J. Phys. 77 (2009), arXiv:0812.0393, §V (first chaotic orbits below the turn-over energy). Read by the derivation-check thread.",
+  "tr": "M. Z. Rafat, M. S. Wheatland, T. R. Bedding, <i>Dynamics of a double pendulum with distributed mass</i>, Am. J. Phys. 77 (2009), arXiv:0812.0393, §V (erste chaotische Bahnen unterhalb der Überschlagsenergie). Gelesen vom Thread, der die Herleitungen prüfte."
+ },
+ "01c61bd57c20": {
+  "src": "A blow on the upper rod at any distance \\(r &lt; l_1\\) below the pin gives \\((\\hat Jr,\\ 0)\\) <a href=\"#eq-1-16\">(1.16)</a>. Use <a href=\"#eq-8-7\">(8.7)</a> to show that, whatever \\(r\\), this strike lies \\(62.1^\\circ\\) from a pure spin. With <a href=\"#eq-8-9\">(8.9)</a>, explain why this angle is the angle of the turn. (Answer: \\(\\mathcal T(1, 0) = (0.4330, -0.8183)\\), at \\(\\tan^{-1}(0.8183/0.4330) = 62.11^\\circ\\) below the \\(X\\) axis; the shear and the stretch leave the \\(p_1\\) axis horizontal, so only the turn moves it.)",
+  "tr": "Ein Schlag auf den oberen Stab in beliebigem Abstand \\(r &lt; l_1\\) unter dem festen Gelenk ergibt \\((\\hat Jr,\\ 0)\\) <a href=\"#eq-1-16\">(1.16)</a>. Zeigen Sie mit <a href=\"#eq-8-7\">(8.7)</a>, dass dieser Stoß, was auch immer \\(r\\) ist, \\(62.1^\\circ\\) von einer reinen Drehung entfernt liegt. Erklären Sie mit <a href=\"#eq-8-9\">(8.9)</a>, warum dieser Winkel der Winkel der Rotation ist. (Lösung: \\(\\mathcal T(1, 0) = (0.4330, -0.8183)\\), bei \\(\\tan^{-1}(0.8183/0.4330) = 62.11^\\circ\\) unter der \\(X\\)-Achse; Scherung und Streckung lassen die \\(p_1\\)-Achse waagerecht, also bewegt sie nur die Rotation.)"
+ },
+ "02f1db4ab2cc": {
+  "src": "The algebra behind the chapters of this part of the story, written out. Every part below is closed: tap one to open it; each chapter links back to its place in the story.",
+  "tr": "Die Algebra hinter den Kapiteln dieses Teils der Geschichte, ausgeschrieben. Jeder Teil unten ist geschlossen: Tippen Sie einen an, um ihn zu öffnen; jedes Kapitel verweist zurück auf seinen Platz in der Geschichte."
+ },
+ "034e0498438d": {
+  "src": "with upright ellipses and nothing to straighten. But with \\(C = 0\\) and \\(U_2 = 0\\) the equations <a href=\"#eq-1-15\">(1.15)</a> fall apart (<a href=\"#s-1-10\">§1.10</a>, \"No tie, no coupling\"): \\(\\dot p_2 = 0\\), the lower rod keeps for ever the spin the strike gave it, and \\(\\dot\\theta_1 = p_1/A\\), \\(\\dot p_1 = -U_1\\sin\\theta_1\\), a plain pendulum. Each is a motion of one angle with its own kept energy; with two kept quantities for two angles the motion lies on tori (<a href=\"#eq-4-10\">(4.10)</a>) and cannot be chaotic. Its map is upright and dark everywhere. Our pendulum's map leans because its rods are tied, and the same tie is what allows it to be chaotic. That is a different machine; the straightening of this chapter is not.",
+  "tr": "mit aufrechten Ellipsen und nichts zu begradigen. Aber mit \\(C = 0\\) und \\(U_2 = 0\\) zerfallen die Gleichungen <a href=\"#eq-1-15\">(1.15)</a> (<a href=\"#s-1-10\">§1.10</a>, „Ohne Kopplung kein Zusammenspiel“): \\(\\dot p_2 = 0\\), der untere Stab behält für immer die Drehung, die ihm der Stoß gab, und \\(\\dot\\theta_1 = p_1/A\\), \\(\\dot p_1 = -U_1\\sin\\theta_1\\), ein einfaches Pendel. Jedes ist eine Bewegung eines einzigen Winkels mit seiner eigenen erhaltenen Energie; mit zwei Erhaltungsgrößen für zwei Winkel liegt die Bewegung auf Tori (<a href=\"#eq-4-10\">(4.10)</a>) und kann nicht chaotisch sein. Seine Karte steht aufrecht und ist überall dunkel. Die Karte unseres Pendels ist geneigt, weil seine Stäbe gekoppelt sind, und dieselbe Kopplung ist es, die ihm Chaos erlaubt. Das ist eine andere Maschine; das Begradigen in diesem Kapitel ist es nicht."
+ },
+ "035fc00250cf": {
+  "src": "Every point of the sheet is a strike of the hanging pendulum (<a href=\"#eq-2-1\">(2.1)</a>). With the height energy counted from the hanging pose, <a href=\"#eq-1-7\">(1.7)</a>, as in the symbol table of <a href=\"#ch-0\">chapter 0</a>,",
+  "tr": "Jeder Punkt des Blatts ist ein Stoß des hängenden Pendels (<a href=\"#eq-2-1\">(2.1)</a>). Wird die Lageenergie von der hängenden Stellung aus gezählt, <a href=\"#eq-1-7\">(1.7)</a>, wie in der Symboltabelle von <a href=\"#ch-0\">Kapitel 0</a>,"
+ },
+ "0738a61c9b94": {
+  "src": "The working<span class=\"dot\">.</span>",
+  "tr": "Die Rechnung<span class=\"dot\">.</span>"
+ },
+ "076ba6b8d6a7": {
+  "src": "A calm gap that grows like <a href=\"#eq-5-2\">(5.2)</a>, \\(d(t) \\approx d_0(1 + t/t_g)\\) with some growth time \\(t_g\\), has the mean \\(\\bar d \\approx d_0(1 + t_w/2t_g)\\); to reach 0.0316 it would have to grow 630-fold within the watch. That is not what regular twins do (the calm strike of section 5.3 grew seventeenfold in 958 s), so the glow and the clock agree that it is calm.",
+  "tr": "Ein ruhiger Abstand, der wie in <a href=\"#eq-5-2\">(5.2)</a> wächst, \\(d(t) \\approx d_0(1 + t/t_g)\\) mit einer Wachstumszeit \\(t_g\\), hat den Mittelwert \\(\\bar d \\approx d_0(1 + t_w/2t_g)\\); um 0.0316 zu erreichen, müsste er innerhalb der Beobachtung auf das 630-Fache wachsen. Das tun reguläre Zwillinge nicht (der ruhige Stoß aus Abschnitt 5.3 wuchs in 958 s auf das Siebzehnfache), also sind sich Leuchten und Uhr einig, dass er ruhig ist."
+ },
+ "098a01a39350": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">7.3</span>The tie: the backward kick",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">7.3</span>Die Kopplung: der Rückstoß nach hinten"
+ },
+ "0bd170cd356c": {
+  "src": "<a href=\"#ch-8\">Chapter 8</a> shows that this shear, followed by a stretch and a turn, straightens the eye completely.",
+  "tr": "<a href=\"#ch-8\">Kapitel 8</a> zeigt, dass diese Scherung, gefolgt von einer Streckung und einer Drehung, das Auge vollständig begradigt."
+ },
+ "0c5c7a2842a5": {
+  "src": "<i>Small strikes: two coupled swings.</i> For a gentle strike the angles stay small, and <a href=\"#eq-1-15\">(1.15)</a> may be linearised about the hanging pose: \\(\\sin\\theta_i \\approx \\theta_i\\), \\(\\cos\\Delta \\approx 1\\), and the term \\(C\\sin\\Delta\\,\\dot\\theta_1\\dot\\theta_2\\) is of third order (\\(\\sin\\Delta\\) times a product of two speeds) and drops. What is left is a linear system whose every motion is a sum of two <b>normal modes</b>, two steady swings with the angular frequencies \\(\\omega_1 = 0.856\\sqrt{g/l}\\) and \\(\\omega_2 = 2.295\\sqrt{g/l}\\) for the equal rods (<a href=\"#eq-3-3\">(3.3)</a>). In a linear system the twin's gap obeys the same linear equations as the motion itself, so it is a sum of the same two swings with amplitudes of the size of \\(d_0\\): it oscillates and does not grow at all. A pair of wind chimes struck almost alike keep chiming almost alike.",
+  "tr": "<i>Kleine Stöße: zwei gekoppelte Schwingungen.</i> Bei einem sanften Stoß bleiben die Winkel klein, und <a href=\"#eq-1-15\">(1.15)</a> darf um die hängende Stellung linearisiert werden: \\(\\sin\\theta_i \\approx \\theta_i\\), \\(\\cos\\Delta \\approx 1\\), und der Term \\(C\\sin\\Delta\\,\\dot\\theta_1\\dot\\theta_2\\) ist von dritter Ordnung (\\(\\sin\\Delta\\) mal ein Produkt zweier Geschwindigkeiten) und fällt weg. Übrig bleibt ein lineares System, dessen jede Bewegung eine Summe zweier <b>Eigenschwingungen</b> ist, zweier gleichmäßiger Schwingungen mit den Kreisfrequenzen \\(\\omega_1 = 0.856\\sqrt{g/l}\\) und \\(\\omega_2 = 2.295\\sqrt{g/l}\\) für die gleichen Stäbe (<a href=\"#eq-3-3\">(3.3)</a>). In einem linearen System gehorcht der Abstand des Zwillings denselben linearen Gleichungen wie die Bewegung selbst, also ist er eine Summe derselben beiden Schwingungen mit Amplituden von der Größe von \\(d_0\\): Er schwingt und wächst überhaupt nicht. Zwei Windspiele, fast gleich angeschlagen, klingen weiter fast gleich."
+ },
+ "0d81a0e668a4": {
+  "src": "Of the hundred cells of the sheet (\\(N_c = 10\\)), two lie in the pupil: the strikes \\((3.556,\\ 2)\\) and \\((-3.556,\\ -2)\\) \\(\\mathrm{kg\\,m^2/s}\\). By <a href=\"#eq-1-18\">(1.18)</a>,",
+  "tr": "Von den hundert Zellen des Blatts (\\(N_c = 10\\)) liegen zwei in der Pupille: die Stöße \\((3.556,\\ 2)\\) und \\((-3.556,\\ -2)\\) \\(\\mathrm{kg\\,m^2/s}\\). Nach <a href=\"#eq-1-18\">(1.18)</a> gilt"
+ },
+ "0defc3e7e9cd": {
+  "src": "Show from <a href=\"#eq-5-3\">(5.3)</a> that \\(v = 1/3\\) and \\(v = 2/3\\) correspond to \\(\\bar d = 0.01\\) and \\(\\bar d = 0.1\\). (Answer: \\(1000\\,\\bar d = 1000^{v}\\).)",
+  "tr": "Zeigen Sie mit <a href=\"#eq-5-3\">(5.3)</a>, dass \\(v = 1/3\\) und \\(v = 2/3\\) den Werten \\(\\bar d = 0.01\\) und \\(\\bar d = 0.1\\) entsprechen. (Antwort: \\(1000\\,\\bar d = 1000^{v}\\).)"
+ },
+ "0f300ab8f5d8": {
+  "src": "Measured on one calm strike at 75.6 J, the largest value of \\(d(t)\\) over the watch grew only seventeenfold in 958 s, from \\(10^{-4}\\) to \\(1.7\\times10^{-3}\\) (Fact: page sec. 41; Data note 3). On a log-log plot this largest gap rises with a slope of about 0.35 (Fact, an estimate from one sample per second; Data note 3), less than the slope 1 of a gap that grows in proportion to time. Inference: much of the gap is a bounded wobble that does not accumulate.",
+  "tr": "Gemessen an einem ruhigen Stoß bei 75.6 J wuchs der größte Wert von \\(d(t)\\) über die Beobachtung in 958 s nur auf das Siebzehnfache, von \\(10^{-4}\\) auf \\(1.7\\times10^{-3}\\) (Fakt: Seite, Abschn. 41; Datennotiz 3). In doppelt logarithmischer Auftragung steigt dieser größte Abstand mit einer Steigung von etwa 0.35 (Fakt, eine Schätzung aus einem Wert pro Sekunde; Datennotiz 3), weniger als die Steigung 1 eines Abstands, der proportional zur Zeit wächst. Folgerung: Ein großer Teil des Abstands ist ein beschränktes Wackeln, das sich nicht aufsummiert."
+ },
+ "10d483ad9a0c": {
+  "src": "The axis \\(Y = 0\\) holds the strikes with \\(p_\\Delta = 0\\), which by <a href=\"#eq-8-4\">(8.4)</a> means \\(\\dot\\Delta = 0\\): they turn the pendulum without bending it at all, a <b>pure spin</b>. A pure spin has \\(\\dot{\\boldsymbol\\theta} \\propto \\mathbf n_s\\), so \\(\\mathbf p = M_0\\dot{\\boldsymbol\\theta} \\propto M_0\\mathbf n_s = (A + C,\\ B + C) \\propto (11,\\ 5)\\): on the sheet, 24.4° above the \\(p_1\\) axis (\\(\\tan^{-1}(5/11)\\)).",
+  "tr": "Die Achse \\(Y = 0\\) enthält die Stöße mit \\(p_\\Delta = 0\\), was nach <a href=\"#eq-8-4\">(8.4)</a> \\(\\dot\\Delta = 0\\) bedeutet: Sie drehen das Pendel, ohne es überhaupt zu knicken, eine <b>reine Drehung</b>. Eine reine Drehung hat \\(\\dot{\\boldsymbol\\theta} \\propto \\mathbf n_s\\), also \\(\\mathbf p = M_0\\dot{\\boldsymbol\\theta} \\propto M_0\\mathbf n_s = (A + C,\\ B + C) \\propto (11,\\ 5)\\): auf dem Blatt 24.4° über der \\(p_1\\)-Achse (\\(\\tan^{-1}(5/11)\\))."
+ },
+ "12c8b7027c32": {
+  "src": "<i>Units.</i> \\(L/\\sqrt{2I_s}\\): \\((\\mathrm{kg\\,m^2/s})/\\sqrt{\\mathrm{kg\\,m^2}} = \\sqrt{\\mathrm{kg\\,m^2}}/\\mathrm s = \\sqrt{\\mathrm J}\\). \\(Y = \\sqrt{I_b/2}\\,\\dot\\Delta\\): \\(\\sqrt{\\mathrm{kg\\,m^2}}/\\mathrm s\\), the same.",
+  "tr": "<i>Einheiten.</i> \\(L/\\sqrt{2I_s}\\): \\((\\mathrm{kg\\,m^2/s})/\\sqrt{\\mathrm{kg\\,m^2}} = \\sqrt{\\mathrm{kg\\,m^2}}/\\mathrm s = \\sqrt{\\mathrm J}\\). \\(Y = \\sqrt{I_b/2}\\,\\dot\\Delta\\): \\(\\sqrt{\\mathrm{kg\\,m^2}}/\\mathrm s\\), dieselbe."
+ },
+ "133937a7bbf2": {
+  "src": "S. Cabrera, E. D. Leonel, A. C. Marti, <i>Regular and chaotic phase space fraction in the double pendulum</i>, arXiv:2312.13436 (2023), abstract. <a href=\"https://arxiv.org/abs/2312.13436\">https://arxiv.org/abs/2312.13436</a>. Abstract read in this thread.",
+  "tr": "S. Cabrera, E. D. Leonel, A. C. Marti, <i>Regular and chaotic phase space fraction in the double pendulum</i>, arXiv:2312.13436 (2023), Abstract. <a href=\"https://arxiv.org/abs/2312.13436\">https://arxiv.org/abs/2312.13436</a>. Abstract in diesem Thread gelesen."
+ },
+ "133988291bcf": {
+  "src": "<i>VI</i>High energy, the border, the long watch",
+  "tr": "<i>VI</i>Hohe Energie, die Grenze, die lange Beobachtung"
+ },
+ "1492e1e3a8f7": {
+  "src": "<b>The other way to an upright map: remove the tie.</b> Hang the lower rod from the elbow by its middle, like a propeller. Its centre is then at the elbow, \\(a_2 = 0\\), so by <a href=\"#eq-1-5\">(1.5)</a> and <a href=\"#eq-1-7\">(1.7)</a> \\(C = m_2l_1a_2 = 0\\) and \\(U_2 = gm_2a_2 = 0\\), and about its middle \\(B = m_2l_2^2/12\\). Its strike energy is",
+  "tr": "<b>Der andere Weg zu einer aufrechten Karte: die Kopplung entfernen.</b> Hängen Sie den unteren Stab an seiner Mitte am Ellbogen auf, wie einen Propeller. Sein Schwerpunkt liegt dann im Ellbogen, \\(a_2 = 0\\), also nach <a href=\"#eq-1-5\">(1.5)</a> und <a href=\"#eq-1-7\">(1.7)</a> \\(C = m_2l_1a_2 = 0\\) und \\(U_2 = gm_2a_2 = 0\\), und um seine Mitte \\(B = m_2l_2^2/12\\). Seine Stoßenergie ist"
+ },
+ "152d9f94c01e": {
+  "src": "\\(\\tfrac12(A - C^2/B)\\,\\dot\\theta_1^2\\) is the upper rod turning at its speed \\(\\dot\\theta_1\\) with the inertia \\(A - C^2/B\\). That is the inertia the upper rod has when the lower rod is left free, \\(p_2 = 0\\): the lower rod then swings back, \\(\\dot\\theta_2 = -(C/B)\\,\\dot\\theta_1\\), and \\(p_1 = A\\dot\\theta_1 + C\\dot\\theta_2 = (A - C^2/B)\\,\\dot\\theta_1\\). For the equal rods it is \\(\\tfrac{7}{12}\\) instead of \\(\\tfrac43\\ \\mathrm{kg\\,m^2}\\): a free lower rod makes the upper rod much easier to turn.",
+  "tr": "\\(\\tfrac12(A - C^2/B)\\,\\dot\\theta_1^2\\) ist der obere Stab, der sich mit seiner Geschwindigkeit \\(\\dot\\theta_1\\) und der Trägheit \\(A - C^2/B\\) dreht. Das ist die Trägheit, die der obere Stab hat, wenn der untere Stab frei gelassen wird, \\(p_2 = 0\\): Der untere Stab schwingt dann zurück, \\(\\dot\\theta_2 = -(C/B)\\,\\dot\\theta_1\\), und \\(p_1 = A\\dot\\theta_1 + C\\dot\\theta_2 = (A - C^2/B)\\,\\dot\\theta_1\\). Für die gleichen Stäbe ist sie \\(\\tfrac{7}{12}\\) statt \\(\\tfrac43\\ \\mathrm{kg\\,m^2}\\): Ein freier unterer Stab macht den oberen Stab viel leichter drehbar."
+ },
+ "168937be9401": {
+  "src": "For two equal point masses on massless rods (\\(A = 2ml^2\\), \\(B = C = ml^2\\)), find \\(u\\), \\(I_s\\), \\(I_b\\) and where the hammer of <a href=\"#eq-8-10\">(8.10)</a> must strike. (Answer: \\(u = -\\tfrac25\\), \\(I_s = 5ml^2\\), \\(I_b = \\tfrac15ml^2\\), \\(r/l = \\tfrac23\\): on the lower rod, two thirds of the way from the elbow to the mass.)",
+  "tr": "Bestimmen Sie für zwei gleiche Punktmassen an masselosen Stäben (\\(A = 2ml^2\\), \\(B = C = ml^2\\)) \\(u\\), \\(I_s\\), \\(I_b\\) und die Stelle, an der der Hammer aus <a href=\"#eq-8-10\">(8.10)</a> treffen muss. (Lösung: \\(u = -\\tfrac25\\), \\(I_s = 5ml^2\\), \\(I_b = \\tfrac15ml^2\\), \\(r/l = \\tfrac23\\): auf dem unteren Stab, zwei Drittel des Weges vom Ellbogen zur Masse.)"
+ },
+ "171b42a7fbfd": {
+  "src": "<b>Necessary, not sufficient.</b> <a href=\"#eq-6-1\">(6.1)</a> says what a strike must have to send a rod over; it does not say that a strike which has it will. A strike of 12 J may put most of its energy into the upper rod's swing and never bring the lower rod near the top. So below 9.8 J no rod can go over; above 9.8 J the lower rod <i>may</i> go over, if the motion brings the energy to it.",
+  "tr": "<b>Notwendig, nicht hinreichend.</b> <a href=\"#eq-6-1\">(6.1)</a> sagt, was ein Stoß haben muss, um einen Stab hinüberzuschicken; es sagt nicht, dass ein Stoß, der es hat, das auch tut. Ein Stoß von 12 J kann den Großteil seiner Energie in das Schwingen des oberen Stabs stecken und den unteren Stab nie in die Nähe des höchsten Punkts bringen. Unter 9.8 J kann also kein Stab hinüber; über 9.8 J <i>kann</i> der untere Stab hinüber, wenn die Bewegung ihm die Energie zuführt."
+ },
+ "172b4d599316": {
+  "src": "Check: \\(M_0^{-1}(1, \\tfrac5{11})^{\\mathsf T} = \\tfrac{36}{7}(\\tfrac13 - \\tfrac{5}{22},\\ \\tfrac{20}{33} - \\tfrac12) = \\tfrac{36}{7}(\\tfrac{7}{66},\\ \\tfrac{7}{66})\\): both rods start at the same rate, a straight stick. Struck there, the pendulum swings off as one stick, and the strength of the blow reads \\(X\\) directly.",
+  "tr": "Probe: \\(M_0^{-1}(1, \\tfrac5{11})^{\\mathsf T} = \\tfrac{36}{7}(\\tfrac13 - \\tfrac{5}{22},\\ \\tfrac{20}{33} - \\tfrac12) = \\tfrac{36}{7}(\\tfrac{7}{66},\\ \\tfrac{7}{66})\\): Beide Stäbe beginnen mit derselben Winkelgeschwindigkeit, ein gerader Stab. Dort gestoßen, schwingt das Pendel als ein einziger Stab davon, und die Stärke des Schlags liest man direkt als \\(X\\) ab."
+ },
+ "1a5d3f649125": {
+  "src": "<b>The watches in the pendulum's own time.</b> The two long watches of later chapters, 95.8 s and 958 s, are 300 and 3000 of the pendulum's time units \\(t_0 = \\sqrt{l_1/g} = 0.31944\\ \\mathrm s\\) (<a href=\"#eq-3-5\">(3.5)</a>); the glow's 6.67 s is about \\(21\\,t_0\\).",
+  "tr": "<b>Die Beobachtungen in der eigenen Zeitskala des Pendels.</b> Die beiden langen Beobachtungen späterer Kapitel, 95.8 s und 958 s, sind 300 und 3000 Zeiteinheiten \\(t_0 = \\sqrt{l_1/g} = 0.31944\\ \\mathrm s\\) des Pendels (<a href=\"#eq-3-5\">(3.5)</a>); die 6.67 s des Leuchtens sind etwa \\(21\\,t_0\\)."
+ },
+ "1c6cf4967a46": {
+  "src": "\\(I_b\\) plays the part of the reduced mass of a two-body problem: the inertia of the relative motion once the common motion is taken out. A check that needs no expansion: the change of angles has \\(\\det P = 1\\), so \\(\\det(P^{\\mathsf T}M_0P) = \\det M_0\\,(\\det P)^2 = \\det M_0\\), and \\(P^{\\mathsf T}M_0P = \\operatorname{diag}(I_s, I_b)\\); hence \\(I_sI_b = \\det M_0\\), which is <a href=\"#eq-8-4\">(8.4)</a>.",
+  "tr": "\\(I_b\\) spielt die Rolle der reduzierten Masse eines Zweikörperproblems: die Trägheit der Relativbewegung, wenn die gemeinsame Bewegung herausgenommen ist. Eine Probe, die ohne Ausmultiplizieren auskommt: Der Wechsel der Winkel hat \\(\\det P = 1\\), also \\(\\det(P^{\\mathsf T}M_0P) = \\det M_0\\,(\\det P)^2 = \\det M_0\\), und \\(P^{\\mathsf T}M_0P = \\operatorname{diag}(I_s, I_b)\\); folglich \\(I_sI_b = \\det M_0\\), und das ist <a href=\"#eq-8-4\">(8.4)</a>."
+ },
+ "1ca283d0c05c": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">7.6</span>The same lean as a shear",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">7.6</span>Dieselbe Neigung als Scherung"
+ },
+ "20c00a4105f6": {
+  "src": "The first uses the same energy argument that Heyl uses for two equal rods released from rest [Heyl, <i>The Double Pendulum Fractal</i> (2008), eq. 12: a flip of either rod needs θ₁ = π or θ₂ = π, the lower rod's flip the less energy]; here the energy comes from a strike instead of from the starting angles. The other two follow the same way.",
+  "tr": "Die erste Aussage verwendet dasselbe Energieargument, das Heyl für zwei gleiche, aus der Ruhe losgelassene Stäbe verwendet [Heyl, <i>The Double Pendulum Fractal</i> (2008), Gl. 12: Ein Überschlag eines der Stäbe erfordert θ₁ = π oder θ₂ = π, der Überschlag des unteren Stabs die geringere Energie]; hier kommt die Energie von einem Stoß statt von den Startwinkeln. Die anderen beiden folgen auf dieselbe Weise."
+ },
+ "2188b35372d0": {
+  "src": "above 196 J",
+  "tr": "über 196 J"
+ },
+ "23792bf52a8b": {
+  "src": "Measured on the glow map, the pupil holds 0.96 % of the window, 8 810 of the 921 600 strikes, and not one of them is chaotic by the glow; the brightest has \\(v = 0.31\\) (Fact: Data note 2, <a href=\"#tab-6-1\">Table 6.1</a> below). <b>On this 6.67 s map no strike below 9.8 J counts as chaotic.</b> Why the pupil is calm, and how far that statement reaches, takes three steps.",
+  "tr": "Auf der Karte des Leuchtens gemessen, umfasst die Pupille 0.96 % des Fensters, 8 810 der 921 600 Stöße, und kein einziger davon ist chaotisch nach dem Leuchten; der hellste hat \\(v = 0.31\\) (Fakt: Datennotiz 2, <a href=\"#tab-6-1\">Tabelle 6.1</a> unten). <b>Auf dieser 6.67-s-Karte gilt kein Stoß unter 9.8 J als chaotisch.</b> Warum die Pupille ruhig ist und wie weit diese Aussage reicht, braucht drei Schritte."
+ },
+ "242f32aacf3e": {
+  "src": "<b>Order: two runners.</b> Two runners at almost the same pace start together. After one minute they are a few metres apart, after ten minutes ten times as far: the gap grows in proportion to time. This is how twins part in a calm motion. <a href=\"#ch-4\">Chapter 4</a> showed that a calm motion of the pendulum winds round a torus, with two angles \\(\\psi_1, \\psi_2\\) that advance at steady rates \\(\\Omega_1, \\Omega_2\\) set by the two actions \\(J_1, J_2\\) (<a href=\"#eq-4-10\">(4.10)</a>). The twin starts on a neighbouring torus, its rates differ by a small fixed amount, and its angles slide away from the pendulum's at a constant speed (<a href=\"#eq-4-11\">(4.11)</a>). Write the two torus angles as a column \\(\\boldsymbol\\psi = (\\psi_1, \\psi_2)\\), their rates as \\(\\boldsymbol\\Omega\\) and the two actions as \\(\\mathbf J\\). The difference of the actions, \\(\\delta\\mathbf J\\), is a fixed column, and the rates change with the actions through the 2 × 2 matrix \\(\\partial\\boldsymbol\\Omega/\\partial\\mathbf J\\) (the twist), so",
+  "tr": "<b>Ordnung: zwei Läufer.</b> Zwei Läufer mit fast demselben Tempo starten gemeinsam. Nach einer Minute liegen sie ein paar Meter auseinander, nach zehn Minuten zehnmal so weit: Der Abstand wächst proportional zur Zeit. So laufen Zwillinge in einer ruhigen Bewegung auseinander. <a href=\"#ch-4\">Kapitel 4</a> hat gezeigt, dass sich eine ruhige Bewegung des Pendels um einen Torus windet, mit zwei Winkeln \\(\\psi_1, \\psi_2\\), die mit gleichmäßigen Raten \\(\\Omega_1, \\Omega_2\\) voranschreiten, festgelegt durch die beiden Wirkungsvariablen \\(J_1, J_2\\) (<a href=\"#eq-4-10\">(4.10)</a>). Der Zwilling startet auf einem benachbarten Torus, seine Raten unterscheiden sich um einen kleinen festen Betrag, und seine Winkel gleiten mit konstanter Geschwindigkeit von denen des Pendels weg (<a href=\"#eq-4-11\">(4.11)</a>). Schreiben Sie die beiden Toruswinkel als Spalte \\(\\boldsymbol\\psi = (\\psi_1, \\psi_2)\\), ihre Raten als \\(\\boldsymbol\\Omega\\) und die beiden Wirkungsvariablen als \\(\\mathbf J\\). Die Differenz der Wirkungsvariablen, \\(\\delta\\mathbf J\\), ist eine feste Spalte, und die Raten ändern sich mit den Wirkungsvariablen über die 2 × 2-Matrix \\(\\partial\\boldsymbol\\Omega/\\partial\\mathbf J\\) (die Verdrillung), also"
+ },
+ "24830c833167": {
+  "src": "Expand the numerator term by term: \\(A(B^2 + 2BC + C^2) - 2C(AB + AC + BC + C^2) + B(A^2 + 2AC + C^2)\\) \\(= AB^2 + A^2B + 2ABC - AC^2 - BC^2 - 2C^3\\) \\(= AB(A + B + 2C) - C^2(A + B + 2C) = (AB - C^2)\\,I_s\\). Therefore",
+  "tr": "Multiplizieren Sie den Zähler Term für Term aus: \\(A(B^2 + 2BC + C^2) - 2C(AB + AC + BC + C^2) + B(A^2 + 2AC + C^2)\\) \\(= AB^2 + A^2B + 2ABC - AC^2 - BC^2 - 2C^3\\) \\(= AB(A + B + 2C) - C^2(A + B + 2C) = (AB - C^2)\\,I_s\\). Daher"
+ },
+ "24e0bc89ae43": {
+  "src": "Gravity does not enter: <a href=\"#eq-1-16\">(1.16)</a> showed that during a blow of vanishing duration the bounded torques, gravity's among them, change the momenta by nothing, and <a href=\"#eq-1-12\">(1.12)</a> involves only the inertias. So what follows holds for the hanging pendulum exactly, and for a pendulum with gravity switched off alike. For the equal rods \\(A = \\tfrac43\\), \\(B = \\tfrac13\\), \\(C = \\tfrac12\\ \\mathrm{kg\\,m^2}\\) and \\(AB - C^2 = \\det M_0 = \\tfrac{7}{36}\\ \\mathrm{kg^2m^4}\\), so \\(M_0^{-1} = \\tfrac{36}{7}\\bigl(\\begin{smallmatrix}1/3 &amp; -1/2\\\\ -1/2 &amp; 4/3\\end{smallmatrix}\\bigr)\\).",
+  "tr": "Die Schwerkraft geht nicht ein: <a href=\"#eq-1-16\">(1.16)</a> hat gezeigt, dass während eines Schlags verschwindender Dauer die beschränkten Drehmomente, darunter das der Schwerkraft, die Impulse um nichts ändern, und <a href=\"#eq-1-12\">(1.12)</a> enthält nur die Trägheiten. Was folgt, gilt also exakt für das hängende Pendel und ebenso für ein Pendel mit abgeschalteter Schwerkraft. Für die gleichen Stäbe ist \\(A = \\tfrac43\\), \\(B = \\tfrac13\\), \\(C = \\tfrac12\\ \\mathrm{kg\\,m^2}\\) und \\(AB - C^2 = \\det M_0 = \\tfrac{7}{36}\\ \\mathrm{kg^2m^4}\\), also \\(M_0^{-1} = \\tfrac{36}{7}\\bigl(\\begin{smallmatrix}1/3 &amp; -1/2\\\\ -1/2 &amp; 4/3\\end{smallmatrix}\\bigr)\\)."
+ },
+ "24faebc264af": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.9</span>Shear, stretch and turn",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">8.9</span>Scherung, Streckung und Rotation"
+ },
+ "25400d8f5f2c": {
+  "src": "\\(p_2^2/2B\\) is the energy of the lower rod spinning about a held elbow (\\(\\dot\\theta_1 = 0\\), so \\(p_2 = B\\dot\\theta_2\\)) with the same \\(p_2\\).",
+  "tr": "\\(p_2^2/2B\\) ist die Energie des unteren Stabs, der sich um einen festgehaltenen Ellbogen dreht (\\(\\dot\\theta_1 = 0\\), also \\(p_2 = B\\dot\\theta_2\\)), mit demselben \\(p_2\\)."
+ },
+ "258685607c87": {
+  "src": "So \\(v &gt; 0.5\\) means \\(\\bar d &gt; 0.032\\): on average over the watch the twins were more than 300 times their starting gap apart. By this count 5.5 % of the window is chaotic by the glow (Fact: page sec. 4).",
+  "tr": "\\(v &gt; 0.5\\) bedeutet also \\(\\bar d &gt; 0.032\\): Im Mittel über die Beobachtung lagen die Zwillinge mehr als 300-mal so weit auseinander wie zu Beginn. Nach dieser Zählung sind 5.5 % des Fensters chaotisch nach dem Leuchten (Fakt: Seite, Abschn. 4)."
+ },
+ "25e14f631901": {
+  "src": "(\\(\\mathcal T^{-1}\\) by the 2 × 2 rule of <a href=\"#s-1-8\">§1.8</a>: swap the diagonal, change the signs off it, divide by \\(\\det\\mathcal T\\).) \\(AB - C^2 = \\det M_0 &gt; 0\\) for every real pendulum (<a href=\"#s-1-8\">§1.8</a>), so for any rods every strike has exactly one spin-and-fold name, and every name exactly one strike.",
+  "tr": "(\\(\\mathcal T^{-1}\\) nach der 2 × 2-Regel aus <a href=\"#s-1-8\">§1.8</a>: die Diagonale vertauschen, die Vorzeichen außerhalb umkehren, durch \\(\\det\\mathcal T\\) teilen.) \\(AB - C^2 = \\det M_0 &gt; 0\\) gilt für jedes reale Pendel (<a href=\"#s-1-8\">§1.8</a>), also hat bei beliebigen Stäben jeder Stoß genau einen Namen aus Drehung und Faltung, und jeder Name genau einen Stoß."
+ },
+ "26a9a423d5df": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">7.8</span>Checks",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">7.8</span>Proben"
+ },
+ "270cf199eb14": {
+  "src": "<b>What the sheared coordinate measures.</b> With \\(p_1 = A\\dot\\theta_1 + C\\dot\\theta_2\\) and \\(p_2 = C\\dot\\theta_1 + B\\dot\\theta_2\\) at the hanging pose <a href=\"#eq-1-10\">(1.10)</a>,",
+  "tr": "<b>Was die gescherte Koordinate misst.</b> Mit \\(p_1 = A\\dot\\theta_1 + C\\dot\\theta_2\\) und \\(p_2 = C\\dot\\theta_1 + B\\dot\\theta_2\\) in der hängenden Stellung <a href=\"#eq-1-10\">(1.10)</a> gilt"
+ },
+ "28161bdf91e3": {
+  "src": "<i><a href=\"#tab-6-1\">Table 6.1</a>.</i> The glow map is made by <code>tools/fig13/chaos_map.py</code> and stored as <code>public/images/fig13/chaos-map-rods-P20.png</code> by <code>tools/fig13/map_png.py</code> (alpha = 255 v^0.8). Recounted in the cold read (12 December 2026) by <code>notes/fig13/readability/coldread/recount_shares.py</code>: v from the alpha channel, K = ½ pᵀM₀⁻¹p per pixel, binned at 9.8, 29.4, 39.2, 78.4 and 196 J. Every share and every chaotic fraction of the table is reproduced to the digits shown (output <code>coldread/recount_shares.out.txt</code>). The same script (its last block, same output file) gives: 8 810 pixels with K &lt; 9.8 J, none with v &gt; 0.5, largest v 0.306; of the chaotic pixels above 196 J, 71.7 % lie within 0.02 rad of the nearer line of <a href=\"#eq-9-10\">(9.10)</a>, 94.0 % within 0.05 rad, 100 % within 0.10 rad.",
+  "tr": "<i><a href=\"#tab-6-1\">Tabelle 6.1</a>.</i> Die Karte des Leuchtens wird von <code>tools/fig13/chaos_map.py</code> erzeugt und als <code>public/images/fig13/chaos-map-rods-P20.png</code> von <code>tools/fig13/map_png.py</code> gespeichert (alpha = 255 v^0.8). Beim kalten Lesen (12. Dezember 2026) nachgezählt von <code>notes/fig13/readability/coldread/recount_shares.py</code>: v aus dem Alphakanal, K = ½ pᵀM₀⁻¹p pro Pixel, eingeteilt bei 9.8, 29.4, 39.2, 78.4 und 196 J. Jeder Anteil und jeder chaotische Bruchteil der Tabelle wird auf die angegebenen Stellen reproduziert (Ausgabe <code>coldread/recount_shares.out.txt</code>). Dasselbe Skript (sein letzter Block, dieselbe Ausgabedatei) ergibt: 8 810 Pixel mit K &lt; 9.8 J, keines mit v &gt; 0.5, größtes v 0.306; von den chaotischen Pixeln über 196 J liegen 71.7 % innerhalb von 0.02 rad der näheren Geraden aus <a href=\"#eq-9-10\">(9.10)</a>, 94.0 % innerhalb von 0.05 rad, 100 % innerhalb von 0.10 rad."
+ },
+ "293d1c46e6d3": {
+  "src": "The last number checks the assumption that the cap was not reached. <b>Reading (Inference, for the pure exponential gap):</b> a strike is chaotic by the glow roughly when its twins part (reach 0.1) by about 5.9 s of the 6.67 s watch, that is, when \\(\\sigma\\) exceeds about \\(1.2\\ \\mathrm{s^{-1}}\\). A chaotic motion with a smaller exponent, \\(\\sigma = 0.5\\ \\mathrm{s^{-1}}\\) say, would part only after \\(6.91/0.5 = 14\\ \\mathrm s\\) and look calm on the glow map. The bursts blur this border by a factor of about 1.8 in the gap, which is about \\(0.6/\\sigma\\), half a second near the border, in the time.",
+  "tr": "Die letzte Zahl prüft die Annahme, dass die Kappung nicht erreicht wurde. <b>Lesart (Folgerung, für den rein exponentiellen Abstand):</b> Ein Stoß ist ungefähr dann chaotisch nach dem Leuchten, wenn sich seine Zwillinge bis etwa 5.9 s der 6.67 s langen Beobachtung trennen (0.1 erreichen), das heißt, wenn \\(\\sigma\\) etwa \\(1.2\\ \\mathrm{s^{-1}}\\) übersteigt. Eine chaotische Bewegung mit kleinerem Exponenten, etwa \\(\\sigma = 0.5\\ \\mathrm{s^{-1}}\\), würde sich erst nach \\(6.91/0.5 = 14\\ \\mathrm s\\) trennen und auf der Karte des Leuchtens ruhig aussehen. Die Schübe verwischen diese Grenze um einen Faktor von etwa 1.8 im Abstand, das sind etwa \\(0.6/\\sigma\\), nahe der Grenze eine halbe Sekunde, in der Zeit."
+ },
+ "2aac862c7ccc": {
+  "src": "With <a href=\"#eq-8-7\">(8.7)</a> directly: \\(X = 0.4330\\times7.06 = 3.057\\) and \\(Y = -0.8183\\times3.03 + 1.8003\\times4.03 = 4.776\\ \\sqrt{\\mathrm J}\\); \\(X^2 + Y^2 = 9.35 + 22.81\\). Same numbers.",
+  "tr": "Direkt mit <a href=\"#eq-8-7\">(8.7)</a>: \\(X = 0.4330\\times7.06 = 3.057\\) und \\(Y = -0.8183\\times3.03 + 1.8003\\times4.03 = 4.776\\ \\sqrt{\\mathrm J}\\); \\(X^2 + Y^2 = 9.35 + 22.81\\). Dieselben Zahlen."
+ },
+ "2b01afc82155": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">5.3</span>Two ways a gap can grow",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">5.3</span>Zwei Arten, wie ein Abstand wachsen kann"
+ },
+ "2cd540206b51": {
+  "src": "A change of angles can always be undone; here \\(\\theta_1 = \\varphi - \\tfrac{5}{16}\\Delta\\) and \\(\\theta_2 = \\varphi + \\tfrac{11}{16}\\Delta\\), and \\(\\det P = 1\\). So the change of momenta \\(P^{\\mathsf T}\\) can be undone too, and it keeps areas on the sheet. \\(\\mathcal T\\) adds only the two scale factors:",
+  "tr": "Ein Wechsel der Winkel lässt sich immer umkehren; hier ist \\(\\theta_1 = \\varphi - \\tfrac{5}{16}\\Delta\\) und \\(\\theta_2 = \\varphi + \\tfrac{11}{16}\\Delta\\), und \\(\\det P = 1\\). Also lässt sich auch der Wechsel der Impulse \\(P^{\\mathsf T}\\) umkehren, und er erhält Flächen auf dem Blatt. \\(\\mathcal T\\) fügt nur die beiden Skalenfaktoren hinzu:"
+ },
+ "2e2e2b2f104d": {
+  "src": "<b>The bursts.</b> The limit <a href=\"#eq-5-5\">(5.5)</a> is an average. Over a finite time the gap does not climb a straight line in \\(\\ln d\\): it climbs in bursts, each time the motion passes near a pose where the rods are nearly folded. For one chaotic strike, a least-squares line through \\(\\ln d(t)\\) has the slope 0.829 per second; the bursts scatter about the line by a factor of about \\(e^{0.6} \\approx 1.8\\) (Fact: page sec. 41; Data note 3). In a system with calm islands among the chaos a motion can also stick near an island for a long time, and over that stretch its growth rate dips towards zero [ChaosBook, <a href=\"#s-6-2\">§6.2</a>, the paragraph after eq. (6.11)].",
+  "tr": "<b>Die Schübe.</b> Der Grenzwert <a href=\"#eq-5-5\">(5.5)</a> ist ein Mittelwert. Über eine endliche Zeit steigt der Abstand nicht entlang einer Geraden in \\(\\ln d\\): Er steigt in Schüben, jedes Mal, wenn die Bewegung nahe an einer Stellung vorbeikommt, in der die Stäbe fast zusammengeklappt sind. Für einen chaotischen Stoß hat eine Ausgleichsgerade nach der Methode der kleinsten Quadrate durch \\(\\ln d(t)\\) die Steigung 0.829 pro Sekunde; die Schübe streuen um die Gerade um einen Faktor von etwa \\(e^{0.6} \\approx 1.8\\) (Fakt: Seite, Abschn. 41; Datennotiz 3). In einem System mit ruhigen Inseln inmitten des Chaos kann eine Bewegung außerdem lange in der Nähe einer Insel hängen bleiben, und über diese Strecke sinkt ihre Wachstumsrate gegen null [ChaosBook, <a href=\"#s-6-2\">§6.2</a>, der Absatz nach Gl. (6.11)]."
+ },
+ "2e8466d6fd57": {
+  "src": "In <a href=\"#eq-5-6\">(5.6)</a> take two directions only, with \\(s_1 = e^{t}\\) and \\(s_2 = e^{-t}\\) (the pair of a Hamiltonian flow, <a href=\"#eq-4-9\">(4.9)</a>), and a twin with \\(c_1 = 0.01\\), \\(c_2 = 0.99995\\). When does the first term overtake the second? (Answer: when \\(0.01\\,e^{t} = 0.99995\\,e^{-t}\\), \\(t = \\tfrac12\\ln 99.995 = 2.3\\) time units.)",
+  "tr": "Nehmen Sie in <a href=\"#eq-5-6\">(5.6)</a> nur zwei Richtungen, mit \\(s_1 = e^{t}\\) und \\(s_2 = e^{-t}\\) (das Paar eines Hamiltonschen Flusses, <a href=\"#eq-4-9\">(4.9)</a>), und einen Zwilling mit \\(c_1 = 0.01\\), \\(c_2 = 0.99995\\). Wann überholt der erste Term den zweiten? (Antwort: wenn \\(0.01\\,e^{t} = 0.99995\\,e^{-t}\\), \\(t = \\tfrac12\\ln 99.995 = 2.3\\) Zeiteinheiten.)"
+ },
+ "2f9a351325ee": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">7.7</span>Worked example: the iris strike, by columns and by the shear",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">7.7</span>Durchgerechnetes Beispiel: der Iris-Stoß, über die Spalten und über die Scherung"
+ },
+ "3057ea1e1cef": {
+  "src": "Verify that the long axis is at 22.5° and not at 112.5° by putting \\((\\cos112.5^\\circ, \\sin112.5^\\circ)\\) into \\(\\mathbf p^{\\mathsf T}G\\mathbf p\\). (Answer: 3.961, the larger principal value, so that is the short axis.)",
+  "tr": "Prüfen Sie, dass die lange Achse bei 22.5° liegt und nicht bei 112.5°, indem Sie \\((\\cos112.5^\\circ, \\sin112.5^\\circ)\\) in \\(\\mathbf p^{\\mathsf T}G\\mathbf p\\) einsetzen. (Antwort: 3.961, der größere Hauptwert, also ist das die kurze Achse.)"
+ },
+ "30d0a5becbe2": {
+  "src": "Take the strike \\((p_1, p_2) = (3.03,\\ 4.03)\\ \\mathrm{kg\\,m^2/s}\\) of <a href=\"#s-1-11\">§1.11</a>: \\(K = 32.15\\ \\mathrm J\\), in the iris (<a href=\"#ch-6\">chapter 6</a>), with \\(\\dot{\\boldsymbol\\theta} = (-5.17,\\ 19.84)\\ \\mathrm{rad/s}\\), the elbow moving back at 5.17 m/s while the tip moves forward at \\(-5.17 + 19.84 = 14.67\\ \\mathrm{m/s}\\).",
+  "tr": "Nehmen Sie den Stoß \\((p_1, p_2) = (3.03,\\ 4.03)\\ \\mathrm{kg\\,m^2/s}\\) aus <a href=\"#s-1-11\">§1.11</a>: \\(K = 32.15\\ \\mathrm J\\), in der Iris (<a href=\"#ch-6\">Kapitel 6</a>), mit \\(\\dot{\\boldsymbol\\theta} = (-5.17,\\ 19.84)\\ \\mathrm{rad/s}\\); der Ellbogen bewegt sich mit 5.17 m/s nach hinten, während sich die Spitze mit \\(-5.17 + 19.84 = 14.67\\ \\mathrm{m/s}\\) nach vorn bewegt."
+ },
+ "31d8a832566e": {
+  "src": "<b>The definition.</b> Let the twins start a distance \\(d_0\\) apart and let \\(d_0\\) shrink to zero, so that the twin stays close to the pendulum for as long as we like. The <b>largest Lyapunov exponent</b> of the motion that starts at \\(\\mathbf z(0)\\) is",
+  "tr": "<b>Die Definition.</b> Die Zwillinge sollen im Abstand \\(d_0\\) starten, und \\(d_0\\) soll gegen null gehen, sodass der Zwilling beliebig lange in der Nähe des Pendels bleibt. Der <b>größte Ljapunow-Exponent</b> der Bewegung, die bei \\(\\mathbf z(0)\\) startet, ist"
+ },
+ "320d3c6c6b61": {
+  "src": "<i>A limit.</i> As \\(\\sigma \\to 0\\) in <a href=\"#eq-5-9\">(5.9)</a>, \\(e^{\\sigma t_w} - 1 \\to \\sigma t_w\\) and \\(\\bar d \\to d_0\\): a gap that does not grow averages to its start, \\(v = \\operatorname{clip}(\\ln 0.1/\\ln 1000,\\ 0,\\ 1) = \\operatorname{clip}(-\\tfrac13,\\ 0,\\ 1) = 0\\). Dark, as it must be.",
+  "tr": "<i>Ein Grenzfall.</i> Für \\(\\sigma \\to 0\\) gilt in <a href=\"#eq-5-9\">(5.9)</a> \\(e^{\\sigma t_w} - 1 \\to \\sigma t_w\\) und \\(\\bar d \\to d_0\\): Ein Abstand, der nicht wächst, mittelt sich zu seinem Startwert, \\(v = \\operatorname{clip}(\\ln 0.1/\\ln 1000,\\ 0,\\ 1) = \\operatorname{clip}(-\\tfrac13,\\ 0,\\ 1) = 0\\). Dunkel, wie es sein muss."
+ },
+ "3389087aa208": {
+  "src": "The angles and momenta \\((\\theta_1, \\theta_2, p_1, p_2)\\) are smooth, bounded functions of the angles on the torus, so a difference of the torus angles that grows in proportion to \\(t\\) makes a gap \\(d\\) that grows at most in proportion to \\(t\\). If \\(d(t) \\approx d_0\\,(1 + t/t_g)\\), with some growth time \\(t_g\\), a thousandfold growth needs \\(t \\approx 1000\\,t_g\\).",
+  "tr": "Die Winkel und Impulse \\((\\theta_1, \\theta_2, p_1, p_2)\\) sind glatte, beschränkte Funktionen der Winkel auf dem Torus; eine Differenz der Toruswinkel, die proportional zu \\(t\\) wächst, erzeugt daher einen Abstand \\(d\\), der höchstens proportional zu \\(t\\) wächst. Ist \\(d(t) \\approx d_0\\,(1 + t/t_g)\\) mit einer Wachstumszeit \\(t_g\\), so braucht ein tausendfaches Wachstum \\(t \\approx 1000\\,t_g\\)."
+ },
+ "345478b9b860": {
+  "src": "J. S. Heyl, <i>The Double Pendulum Fractal</i> (2008), eq. 12 (flip energies; two identical thin rods, I = Ml²/12, released from rest), <a href=\"https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf\">https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf</a>. Read by the derivation-check thread; eq. 12 and its setting re-read in the cold read, 12 December 2026.",
+  "tr": "J. S. Heyl, <i>The Double Pendulum Fractal</i> (2008), Gl. 12 (Überschlagsenergien; zwei gleiche dünne Stäbe, I = Ml²/12, aus der Ruhe losgelassen), <a href=\"https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf\">https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf</a>. Gelesen vom Thread, der die Herleitungen prüfte; Gl. 12 und ihr Rahmen beim kalten Lesen am 12. Dezember 2026 erneut gelesen."
+ },
+ "3ad37df8b5d9": {
+  "src": "both can stand straight up",
+  "tr": "beide können senkrecht aufrecht stehen"
+ },
+ "3b934743b50f": {
+  "src": "<span class=\"pwork__k\">The working</span>Sources used",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span>Verwendete Quellen"
+ },
+ "3c880b290075": {
+  "src": "The first of the two numbers is the <b>glow</b>. Each strike of the window (\\(|p_1| \\le 35.56\\ \\mathrm{kg\\,m^2/s}\\), \\(|p_2| \\le 20\\ \\mathrm{kg\\,m^2/s}\\); the width \\(20 \\times 16/9 = 35.56\\) gives the window the 16 : 9 shape of a screen), on a grid of \\(1280 \\times 720 = 921\\,600\\) strikes, is watched with its twin for \\(t_w = 6.67\\ \\mathrm s\\). After every step of the computation the gap is capped at 1 (two twins farther apart than that are as unrelated as two strangers), and the capped gap is averaged over the watch:",
+  "tr": "Die erste der beiden Zahlen ist das <b>Leuchten</b>. Jeder Stoß des Fensters (\\(|p_1| \\le 35.56\\ \\mathrm{kg\\,m^2/s}\\), \\(|p_2| \\le 20\\ \\mathrm{kg\\,m^2/s}\\); die Breite \\(20 \\times 16/9 = 35.56\\) gibt dem Fenster das 16 : 9-Format eines Bildschirms), auf einem Gitter von \\(1280 \\times 720 = 921\\,600\\) Stößen, wird zusammen mit seinem Zwilling \\(t_w = 6.67\\ \\mathrm s\\) lang beobachtet. Nach jedem Rechenschritt wird der Abstand bei 1 gekappt (zwei Zwillinge, die weiter auseinanderliegen, haben so wenig miteinander zu tun wie zwei Fremde), und der gekappte Abstand wird über die Beobachtung gemittelt:"
+ },
+ "3db86ec91259": {
+  "src": "Take the strike \\(\\mathbf p = (-6,\\ 2)\\ \\mathrm{kg\\,m^2/s}\\), the chaotic strike of sections 5.5 and 5.6. By <a href=\"#eq-1-18\">(1.18)</a> its energy is \\(\\tfrac67\\cdot36 + \\tfrac{18}{7}\\cdot12 + \\tfrac{24}{7}\\cdot4 = 30.86 + 30.86 + 13.71 = 75.43\\ \\mathrm J\\). Its twins part at \\(t^* = 5.99\\ \\mathrm s\\) (Fact: page sec. 41), inside the 6.67 s watch of the glow. Section 5.7 says that a strike whose twins part by about 5.9 s sits at the glow's border, \\(v \\approx 0.5\\). We check that in two ways.",
+  "tr": "Nehmen Sie den Stoß \\(\\mathbf p = (-6,\\ 2)\\ \\mathrm{kg\\,m^2/s}\\), den chaotischen Stoß der Abschnitte 5.5 und 5.6. Nach <a href=\"#eq-1-18\">(1.18)</a> ist seine Energie \\(\\tfrac67\\cdot36 + \\tfrac{18}{7}\\cdot12 + \\tfrac{24}{7}\\cdot4 = 30.86 + 30.86 + 13.71 = 75.43\\ \\mathrm J\\). Seine Zwillinge trennen sich bei \\(t^* = 5.99\\ \\mathrm s\\) (Fakt: Seite, Abschn. 41), innerhalb der 6.67 s langen Beobachtung des Leuchtens. Abschnitt 5.7 sagt, dass ein Stoß, dessen Zwillinge sich bis etwa 5.9 s trennen, an der Grenze des Leuchtens liegt, \\(v \\approx 0.5\\). Wir prüfen das auf zwei Wegen."
+ },
+ "3e8358e14cb2": {
+  "src": "D. Tong, <i>Classical Dynamics</i>, <a href=\"#s-2-6\">§2.6</a> (a change of coordinates that diagonalises the kinetic energy; normal coordinates), <a href=\"https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf\">https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf</a>. Read by the derivation-check thread.",
+  "tr": "D. Tong, <i>Classical Dynamics</i>, <a href=\"#s-2-6\">§2.6</a> (ein Koordinatenwechsel, der die kinetische Energie diagonalisiert; Normalkoordinaten), <a href=\"https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf\">https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf</a>. Gelesen vom Thread zur Prüfung der Herleitungen."
+ },
+ "3ee3716111c2": {
+  "src": "The second number is a stopwatch. Start it at the strike and stop it when the twins are clearly in different places:",
+  "tr": "Die zweite Zahl ist eine Stoppuhr. Starten Sie sie beim Stoß und halten Sie sie an, wenn die Zwillinge deutlich an verschiedenen Orten sind:"
+ },
+ "3f35ce6c1aae": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">7.5</span>The sharper statement: the two pushes are not at right angles",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">7.5</span>Die schärfere Aussage: Die beiden Stöße stehen nicht senkrecht aufeinander"
+ },
+ "406542fcf7b3": {
+  "src": "P. Cvitanović et al., <i>ChaosBook.org</i>, <a href=\"#ch-6\">chapter 6</a>, <a href=\"#s-6-1\">§6.1</a> (before eq. (6.2), the definition of a proper orthogonal matrix: \\(R^{\\mathsf T}R = 1\\), \\(\\det R = +1\\); the 2 × 2 proof in <a href=\"#s-8-9\">§8.9</a> is our own), <a href=\"https://chaosbook.org/chapters/Lyapunov.pdf\">https://chaosbook.org/chapters/Lyapunov.pdf</a>. Read in this thread; re-read in the cold read, 12 December 2026.",
+  "tr": "P. Cvitanović et al., <i>ChaosBook.org</i>, <a href=\"#ch-6\">Kapitel 6</a>, <a href=\"#s-6-1\">§6.1</a> (vor Gl. (6.2), die Definition einer eigentlich orthogonalen Matrix: \\(R^{\\mathsf T}R = 1\\), \\(\\det R = +1\\); der 2 × 2-Beweis in <a href=\"#s-8-9\">§8.9</a> ist unser eigener), <a href=\"https://chaosbook.org/chapters/Lyapunov.pdf\">https://chaosbook.org/chapters/Lyapunov.pdf</a>. In diesem Thread gelesen; beim kalten Gegenlesen am 12. Dezember 2026 erneut gelesen."
+ },
+ "41ec2caae7ca": {
+  "src": "The glow is a finite-time verdict. It answers \"did the twins part within 6.67 s?\", not \"is this motion chaotic?\". A motion whose gap grows slowly, or late, is called calm by the glow. <a href=\"#ch-6\">Chapter 6</a> meets exactly this case below 9.8 J.",
+  "tr": "Das Leuchten ist ein Urteil über eine endliche Zeit. Es beantwortet „Haben sich die Zwillinge innerhalb von 6.67 s getrennt?“, nicht „Ist diese Bewegung chaotisch?“. Eine Bewegung, deren Abstand langsam oder spät wächst, gilt nach dem Leuchten als ruhig. <a href=\"#ch-6\">Kapitel 6</a> trifft unterhalb von 9.8 J genau auf diesen Fall."
+ },
+ "423c7ff98df6": {
+  "src": "The <b>iris</b> is the ring \\(2U_2 \\le K \\le 2(U_1 + U_2)\\), from 9.8 to 39.2 J. Here a rod can go over, but the strike's energy is of the same size as what gravity gives and takes during the motion. So a rod often arrives near the top with almost nothing left: the ball on the ridge. Inference (<a href=\"#ch-9\">chapter 9</a> makes the same argument exact for the borderline motion at high energy): near the top a rod is near an unstable balance, where any difference between the twins is magnified, and whether it goes over or falls back is decided by a hair. Each such decision sends the twins onto different paths, and they part within seconds. This is where the glow is bright.",
+  "tr": "Die <b>Iris</b> ist der Ring \\(2U_2 \\le K \\le 2(U_1 + U_2)\\), von 9.8 bis 39.2 J. Hier kann ein Stab hinüber, aber die Energie des Stoßes ist von derselben Größe wie das, was die Schwerkraft während der Bewegung gibt und nimmt. Ein Stab kommt also oft mit fast nichts übrig nahe am höchsten Punkt an: der Ball auf dem Grat. Folgerung (<a href=\"#ch-9\">Kapitel 9</a> macht dasselbe Argument für die Grenzbewegung bei hoher Energie exakt): Nahe dem höchsten Punkt ist ein Stab nahe einem instabilen Gleichgewicht, wo jeder Unterschied zwischen den Zwillingen vergrößert wird, und ob er hinübergeht oder zurückfällt, entscheidet ein Haar. Jede solche Entscheidung schickt die Zwillinge auf verschiedene Wege, und sie trennen sich innerhalb von Sekunden. Hier ist das Leuchten hell."
+ },
+ "43a6dc948762": {
+  "src": "<i>No tie.</i> \\(C = 0\\): \\(u = -B/(A + B)\\), \\(I_b = AB/(A + B)\\), the reduced inertia of two independent turners; \\(\\cos\\eta = 0\\).",
+  "tr": "<i>Ohne Kopplung.</i> \\(C = 0\\): \\(u = -B/(A + B)\\), \\(I_b = AB/(A + B)\\), die reduzierte Trägheit zweier unabhängiger Drehkörper; \\(\\cos\\eta = 0\\)."
+ },
+ "45b12fbe6c9e": {
+  "src": "(The second row is \\(\\tfrac{4\\sqrt{21}}{7}\\cdot(-\\tfrac{5}{16},\\ \\tfrac{11}{16})\\).) In general \\(\\mathcal T = \\operatorname{diag}\\big(1/\\sqrt{2I_s},\\ 1/\\sqrt{2I_b}\\big)\\,P^{\\mathsf T}\\), and <a href=\"#eq-8-6\">(8.6)</a> says \\(\\mathcal T^{\\mathsf T}\\mathcal T = G\\): the energy's matrix of <a href=\"#ch-7\">chapter 7</a> <a href=\"#eq-7-3\">(7.3)</a>. On the \\((X, Y)\\) axes the energy is the ordinary squared length, so the tilted ellipses of <a href=\"#ch-7\">chapter 7</a> are circles, and lengths and angles on the paper are the energy's lengths and angles. The \\(p_1\\) and \\(p_2\\) axes, drawn there, stand at the angle \\(\\eta = 138.6^\\circ\\) of <a href=\"#eq-7-7\">(7.7)</a>.",
+  "tr": "(Die zweite Zeile ist \\(\\tfrac{4\\sqrt{21}}{7}\\cdot(-\\tfrac{5}{16},\\ \\tfrac{11}{16})\\).) Allgemein ist \\(\\mathcal T = \\operatorname{diag}\\big(1/\\sqrt{2I_s},\\ 1/\\sqrt{2I_b}\\big)\\,P^{\\mathsf T}\\), und <a href=\"#eq-8-6\">(8.6)</a> besagt \\(\\mathcal T^{\\mathsf T}\\mathcal T = G\\): die Energiematrix aus <a href=\"#ch-7\">Kapitel 7</a> <a href=\"#eq-7-3\">(7.3)</a>. Auf den \\((X, Y)\\)-Achsen ist die Energie die gewöhnliche quadrierte Länge, also sind die geneigten Ellipsen aus <a href=\"#ch-7\">Kapitel 7</a> Kreise, und Längen und Winkel auf dem Papier sind die Längen und Winkel der Energie. Die \\(p_1\\)- und die \\(p_2\\)-Achse, dort eingezeichnet, stehen unter dem Winkel \\(\\eta = 138.6^\\circ\\) aus <a href=\"#eq-7-7\">(7.7)</a>."
+ },
+ "467c92863ab1": {
+  "src": "<b>The cost of a ridge.</b> Sending rod \\(i\\) from straight down to straight up changes \\(\\cos\\theta_i\\) from \\(+1\\) to \\(-1\\), so its term in \\(V\\) goes from \\(0\\) to \\(2U_i\\). A pose with the lower rod straight up (\\(\\theta_2 = \\pi\\)) has \\(V = U_1(1 - \\cos\\theta_1) + 2U_2 \\ge 2U_2\\), the least when the upper rod hangs (\\(\\theta_1 = 0\\)). A pose with the upper rod straight up (\\(\\theta_1 = \\pi\\)) has \\(V = 2U_1 + U_2(1 - \\cos\\theta_2) \\ge 2U_1\\), the least when the lower rod hangs from the raised elbow (\\(\\theta_2 = 0\\)). Both up costs \\(2(U_1 + U_2)\\). With \\(U_1 = 14.7\\ \\mathrm J\\) and \\(U_2 = 4.9\\ \\mathrm J\\) for the equal rods <a href=\"#eq-1-7\">(1.7)</a>:",
+  "tr": "<b>Die Kosten eines Grats.</b> Wird Stab \\(i\\) von senkrecht unten nach senkrecht oben gebracht, ändert sich \\(\\cos\\theta_i\\) von \\(+1\\) zu \\(-1\\), also geht sein Term in \\(V\\) von \\(0\\) zu \\(2U_i\\). Eine Stellung mit dem unteren Stab senkrecht nach oben (\\(\\theta_2 = \\pi\\)) hat \\(V = U_1(1 - \\cos\\theta_1) + 2U_2 \\ge 2U_2\\), am wenigsten, wenn der obere Stab hängt (\\(\\theta_1 = 0\\)). Eine Stellung mit dem oberen Stab senkrecht nach oben (\\(\\theta_1 = \\pi\\)) hat \\(V = 2U_1 + U_2(1 - \\cos\\theta_2) \\ge 2U_1\\), am wenigsten, wenn der untere Stab vom angehobenen Ellbogen herabhängt (\\(\\theta_2 = 0\\)). Beide oben kostet \\(2(U_1 + U_2)\\). Mit \\(U_1 = 14.7\\ \\mathrm J\\) und \\(U_2 = 4.9\\ \\mathrm J\\) für die gleichen Stäbe <a href=\"#eq-1-7\">(1.7)</a>:"
+ },
+ "48530bf8de43": {
+  "src": "with \\(C = 0\\) the shear is the identity and <a href=\"#eq-7-8\">(7.8)</a> is the upright \\(p_1^2/2A + p_2^2/2B\\).",
+  "tr": "mit \\(C = 0\\) ist die Scherung die Identität, und <a href=\"#eq-7-8\">(7.8)</a> ist das aufrechte \\(p_1^2/2A + p_2^2/2B\\)."
+ },
+ "49e4a23979d4": {
+  "src": "<b>The straightening map.</b> With the numbers of <a href=\"#eq-8-4\">(8.4)</a>, \\(1/\\sqrt{2I_s} = \\sqrt{3/16} = \\sqrt3/4\\) and \\(1/\\sqrt{2I_b} = \\sqrt{48/7} = 4\\sqrt{21}/7\\), so \\(X\\) and \\(Y\\) are a linear map of the strike:",
+  "tr": "<b>Die Begradigungsabbildung.</b> Mit den Zahlen von <a href=\"#eq-8-4\">(8.4)</a> ist \\(1/\\sqrt{2I_s} = \\sqrt{3/16} = \\sqrt3/4\\) und \\(1/\\sqrt{2I_b} = \\sqrt{48/7} = 4\\sqrt{21}/7\\), also sind \\(X\\) und \\(Y\\) eine lineare Abbildung des Stoßes:"
+ },
+ "4ac6d7b290e7": {
+  "src": "For contrast, the calm strike of section 5.3 lies next to \\((4,\\ -3)\\), which has exactly the same energy, 75.43 J; all four pixels around \\((4,\\ -3)\\) have \\(v = 0\\) (Fact: Data note 5). Same energy, opposite verdicts: the energy alone does not decide (<a href=\"#ch-6\">chapter 6</a>).",
+  "tr": "Zum Vergleich: Der ruhige Stoß aus Abschnitt 5.3 liegt neben dem Stoß \\((4,\\ -3)\\), der genau dieselbe Energie hat, 75.43 J; alle vier Pixel um \\((4,\\ -3)\\) haben \\(v = 0\\) (Fakt: Datennotiz 5). Gleiche Energie, entgegengesetzte Urteile: Die Energie allein entscheidet nicht (<a href=\"#ch-6\">Kapitel 6</a>)."
+ },
+ "4b0a457ea7c5": {
+  "src": "<span>7</span>Why the eye leans",
+  "tr": "<span>7</span>Warum das Auge geneigt ist"
+ },
+ "4c18da69dd3e": {
+  "src": "Energies, <a href=\"#eq-8-6\">(8.6)</a>: spin \\(X^2 = L^2/2I_s = 7.06^2/(16/3) = 9.35\\ \\mathrm J\\), fold \\(Y^2 = p_\\Delta^2/2I_b = 1.824^2/(7/48) = 22.81\\ \\mathrm J\\); together 32.15 J, as they must be.",
+  "tr": "Energien, <a href=\"#eq-8-6\">(8.6)</a>: Drehung \\(X^2 = L^2/2I_s = 7.06^2/(16/3) = 9.35\\ \\mathrm J\\), Faltung \\(Y^2 = p_\\Delta^2/2I_b = 1.824^2/(7/48) = 22.81\\ \\mathrm J\\); zusammen 32.15 J, wie es sein muss."
+ },
+ "4cd2c2dac5e2": {
+  "src": "A strike of 12 J. Can the lower rod go over the top? Must it? (Answer: it can, \\(12 &gt; 9.8\\); it need not, <a href=\"#eq-6-1\">(6.1)</a> is only necessary.)",
+  "tr": "Ein Stoß von 12 J. Kann der untere Stab über den höchsten Punkt? Muss er? (Antwort: Er kann, \\(12 &gt; 9.8\\); er muss nicht, <a href=\"#eq-6-1\">(6.1)</a> ist nur notwendig.)"
+ },
+ "501088733f16": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">6.5</span>Worked example: two cells in the pupil",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">6.5</span>Durchgerechnetes Beispiel: zwei Zellen in der Pupille"
+ },
+ "513b9e877522": {
+  "src": "9.8 to 29.4 J",
+  "tr": "9.8 bis 29.4 J"
+ },
+ "5193ffc7a219": {
+  "src": "For two equal point masses on massless rods, \\(U_1 = 2mgl\\) and \\(U_2 = mgl\\) (<a href=\"#ch-1\">chapter 1</a>, problem 1). Find the three thresholds for \\(m = 1\\ \\mathrm{kg}\\), \\(l = 1\\ \\mathrm m\\). (Answer: 19.6, 39.2 and 58.8 J.)",
+  "tr": "Für zwei gleiche Punktmassen an masselosen Stäben gilt \\(U_1 = 2mgl\\) und \\(U_2 = mgl\\) (<a href=\"#ch-1\">Kapitel 1</a>, Aufgabe 1). Bestimmen Sie die drei Schwellen für \\(m = 1\\ \\mathrm{kg}\\), \\(l = 1\\ \\mathrm m\\). (Antwort: 19.6, 39.2 und 58.8 J.)"
+ },
+ "5280c6c80e2e": {
+  "src": "Any matrix \\(N\\) with \\(N^{\\mathsf T}N = G\\) turns the energy into a sum of two squares, \\(|N\\mathbf p|^2 = \\mathbf p^{\\mathsf T}G\\mathbf p\\), and so turns the ellipses into circles. If \\(\\mathcal T\\) is one such matrix, \\(\\mathrm{Rot}(\\alpha)\\,\\mathcal T\\) is another for every turn, since \\(\\mathrm{Rot}(\\alpha)^{\\mathsf T}\\mathrm{Rot}(\\alpha) = \\mathbb 1\\). The mathematics leaves one angle free; physics fixes it.",
+  "tr": "Jede Matrix \\(N\\) mit \\(N^{\\mathsf T}N = G\\) macht die Energie zu einer Summe zweier Quadrate, \\(|N\\mathbf p|^2 = \\mathbf p^{\\mathsf T}G\\mathbf p\\), und damit die Ellipsen zu Kreisen. Ist \\(\\mathcal T\\) eine solche Matrix, so ist \\(\\mathrm{Rot}(\\alpha)\\,\\mathcal T\\) für jede Rotation eine weitere, denn \\(\\mathrm{Rot}(\\alpha)^{\\mathsf T}\\mathrm{Rot}(\\alpha) = \\mathbb 1\\). Die Mathematik lässt einen Winkel frei; die Physik legt ihn fest."
+ },
+ "52c7bcdd88c1": {
+  "src": "<span>8</span>Spin and fold: the eye straightened",
+  "tr": "<span>8</span>Drehen und Falten: das Auge geradegerichtet"
+ },
+ "53e1c4373f87": {
+  "src": "<b>Units again.</b> If the gap is measured in other units, \\(d\\) changes by at most a factor \\(c\\) (section 5.5), so the crossing of 0.1 moves by at most \\(|\\ln c|/\\sigma\\), the time a chaotic gap needs to grow by the factor \\(c\\). For \\(\\sigma \\approx 1\\) per second and a factor 10 that is about 2.3 s; the verdict \"parted within the watch\" changes only for strikes that part near its end (Inference).",
+  "tr": "<b>Noch einmal die Einheiten.</b> Wird der Abstand in anderen Einheiten gemessen, ändert sich \\(d\\) höchstens um einen Faktor \\(c\\) (Abschnitt 5.5), sodass sich der Durchgang durch 0.1 höchstens um \\(|\\ln c|/\\sigma\\) verschiebt, die Zeit, die ein chaotischer Abstand braucht, um um den Faktor \\(c\\) zu wachsen. Für \\(\\sigma \\approx 1\\) pro Sekunde und einen Faktor 10 sind das etwa 2.3 s; das Urteil „innerhalb der Beobachtung getrennt“ ändert sich nur für Stöße, die sich nahe ihrem Ende trennen (Folgerung)."
+ },
+ "546e7f4c47d4": {
+  "src": "Twins and the eye",
+  "tr": "Zwillinge und das Auge"
+ },
+ "571281c8880d": {
+  "src": "gravity is a small correction",
+  "tr": "die Schwerkraft ist eine kleine Korrektur"
+ },
+ "5754bdb950af": {
+  "src": "the lower rod can go over",
+  "tr": "der untere Stab kann hinüber"
+ },
+ "58485741b281": {
+  "src": "The <b>pupil</b> is the inside of the smallest ellipse, \\(K &lt; 2U_2 = 9.8\\ \\mathrm J\\). Its semi-axes are 5.49 and \\(1.57\\ \\mathrm{kg\\,m^2/s}\\), and it is tilted by 22.5° above the \\(p_1\\) axis (both derived in <a href=\"#ch-7\">chapter 7</a>, <a href=\"#eq-7-3\">(7.3)</a>). No strike in it can lift even the lower rod over the top: both rods only rock about the bottom.",
+  "tr": "Die <b>Pupille</b> ist das Innere der kleinsten Ellipse, \\(K &lt; 2U_2 = 9.8\\ \\mathrm J\\). Ihre Halbachsen sind 5.49 und \\(1.57\\ \\mathrm{kg\\,m^2/s}\\), und sie ist um 22.5° gegen die \\(p_1\\)-Achse nach oben geneigt (beides hergeleitet in <a href=\"#ch-7\">Kapitel 7</a>, <a href=\"#eq-7-3\">(7.3)</a>). Kein Stoß darin kann auch nur den unteren Stab über den höchsten Punkt heben: Beide Stäbe schaukeln nur um die tiefste Lage."
+ },
+ "5921cafa5f12": {
+  "src": "For the equal rods \\(2G_{12} = -\\tfrac{18}{7}\\) and \\(G_{11} - G_{22} = \\tfrac67 - \\tfrac{24}{7} = -\\tfrac{18}{7}\\), so \\(\\tan2\\beta = 1\\) and \\(\\beta = 22.5^\\circ\\) (also \\(2C/(A - B) = 1/1 = 1\\)). The equation also allows \\(\\beta + 90^\\circ = 112.5^\\circ\\): the two answers are the two axes.",
+  "tr": "Für die gleichen Stäbe ist \\(2G_{12} = -\\tfrac{18}{7}\\) und \\(G_{11} - G_{22} = \\tfrac67 - \\tfrac{24}{7} = -\\tfrac{18}{7}\\), also \\(\\tan2\\beta = 1\\) und \\(\\beta = 22.5^\\circ\\) (außerdem \\(2C/(A - B) = 1/1 = 1\\)). Die Gleichung erlaubt auch \\(\\beta + 90^\\circ = 112.5^\\circ\\): Die beiden Lösungen sind die beiden Achsen."
+ },
+ "598d94bc72a9": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">5.4</span>The glow: a quick verdict over 6.67 s",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">5.4</span>Das Leuchten: ein schnelles Urteil über 6.67 s"
+ },
+ "59a009a647a1": {
+  "src": "<i>Algebra.</i> Every equation and problem of this chapter is checked in <code>check_part2.py</code> (the speeds and the energy terms of the worked example <a href=\"#s-7-7\">§7.7</a>, added in the cold read, were checked with SymPy and are listed in <code>coldread/fixes-P2.md</code>); the page's (10)–(14) were also checked by the derivation-check thread (<code>notes/fig13/readability/check_derivations.py</code>, tags (10)–(14)).",
+  "tr": "<i>Algebra.</i> Jede Gleichung und jede Aufgabe dieses Kapitels wird in <code>check_part2.py</code> geprüft (die Geschwindigkeiten und die Energieterme des durchgerechneten Beispiels <a href=\"#s-7-7\">§7.7</a>, beim kalten Lesen hinzugefügt, wurden mit SymPy geprüft und sind in <code>coldread/fixes-P2.md</code> aufgelistet); die Gleichungen (10)–(14) der Seite wurden außerdem vom Thread geprüft, der die Herleitungen prüfte (<code>notes/fig13/readability/check_derivations.py</code>, Marken (10)–(14))."
+ },
+ "5a40d1825791": {
+  "src": "The pattern \\(\\mathbf n_s\\) turns both rods at the same rate: the pendulum turns as one straight stick, a <b>spin</b>. The pattern \\(\\mathbf n_b\\) changes the bend: a <b>fold</b> (the subscript b is for bend). Collect the two columns into the matrix \\(P = (\\mathbf n_s\\ \\ \\mathbf n_b)\\), so that \\(\\dot{\\boldsymbol\\theta} = P\\,(\\dot\\varphi, \\dot\\Delta)^{\\mathsf T}\\). Its determinant is \\(\\det P = 1\\cdot(1 + u) - u\\cdot1 = 1\\) for every \\(u\\), so the change of angles can always be undone.",
+  "tr": "Das Muster \\(\\mathbf n_s\\) dreht beide Stäbe mit derselben Rate: Das Pendel dreht sich wie ein gerader Stock, eine <b>Drehung</b>. Das Muster \\(\\mathbf n_b\\) ändert den Knick: eine <b>Faltung</b> (der Index b steht für das englische bend, den Knick). Fassen Sie die beiden Spalten zur Matrix \\(P = (\\mathbf n_s\\ \\ \\mathbf n_b)\\) zusammen, sodass \\(\\dot{\\boldsymbol\\theta} = P\\,(\\dot\\varphi, \\dot\\Delta)^{\\mathsf T}\\). Ihre Determinante ist \\(\\det P = 1\\cdot(1 + u) - u\\cdot1 = 1\\) für jedes \\(u\\), also lässt sich der Winkelwechsel immer rückgängig machen."
+ },
+ "5ad3bf0914cd": {
+  "src": "Keep the bend \\(\\Delta = \\theta_2 - \\theta_1\\) as one angle. As the other take an angle \\(\\varphi\\), a weighted mean of \\(\\theta_1\\) and \\(\\theta_2\\) whose weights are still to be fixed. Written the other way round, with a number \\(u\\) to be chosen,",
+  "tr": "Behalten Sie den Knick \\(\\Delta = \\theta_2 - \\theta_1\\) als einen Winkel. Als den anderen nehmen Sie einen Winkel \\(\\varphi\\), ein gewichtetes Mittel von \\(\\theta_1\\) und \\(\\theta_2\\), dessen Gewichte noch festzulegen sind. Umgekehrt geschrieben, mit einer noch zu wählenden Zahl \\(u\\):"
+ },
+ "5cab78d2370e": {
+  "src": "So the two maps are one idea read two ways. The glow is a quick verdict that needs only 6.67 s per strike and draws the whole window in fine detail; it sees chaos whose exponent is above about \\(1.2\\ \\mathrm{s^{-1}}\\). The parting time is a clock that keeps running as long as we can afford to watch; it sees slow chaos too, and it tells calm from chaotic without any threshold on \\(\\sigma\\), provided the watch is long enough. Chapters 15 and 20 use it.",
+  "tr": "Die beiden Karten sind also eine Idee, auf zwei Arten gelesen. Das Leuchten ist ein schnelles Urteil, das nur 6.67 s pro Stoß braucht und das ganze Fenster in feinem Detail zeichnet; es sieht Chaos, dessen Exponent über etwa \\(1.2\\ \\mathrm{s^{-1}}\\) liegt. Die Trennzeit ist eine Uhr, die so lange weiterläuft, wie wir uns das Beobachten leisten können; sie sieht auch langsames Chaos und unterscheidet ruhig von chaotisch ohne jede Schwelle für \\(\\sigma\\), sofern die Beobachtung lang genug ist. Die Kapitel 15 und 20 verwenden sie."
+ },
+ "5ccd449e9a77": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">6.2</span>The model: what a strike can afford",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">6.2</span>Das Modell: was sich ein Stoß leisten kann"
+ },
+ "5e851bb665b2": {
+  "src": "no rod over the top (pupil)",
+  "tr": "kein Stab über den höchsten Punkt (Pupille)"
+ },
+ "604ac7cd466d": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">7.4</span>The lean, measured",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">7.4</span>Die Neigung, gemessen"
+ },
+ "637221005af2": {
+  "src": "This holds for every double pendulum, whatever its rods: the motor's two couples cancel about the pin, so it cannot change \\(L\\). The machine's two dials read \\(X\\) and \\(Y\\) up to fixed factors, and its map, drawn on its own dials, is upright with circles of equal energy. It is the same pendulum with different strikers. Two blows reach any strike (<a href=\"#s-1-11\">§1.11</a>), and these two reach any \\((X, Y)\\).",
+  "tr": "Das gilt für jedes Doppelpendel, welche Stäbe es auch hat: Die beiden Kräftepaare des Motors heben sich um das feste Gelenk auf, also kann er \\(L\\) nicht ändern. Die beiden Skalen der Maschine zeigen \\(X\\) und \\(Y\\) bis auf feste Faktoren, und ihre Karte, auf ihren eigenen Skalen gezeichnet, steht aufrecht, mit Kreisen gleicher Energie. Es ist dasselbe Pendel mit anderen Stoßwerken. Zwei Schläge erreichen jeden Stoß (<a href=\"#s-1-11\">§1.11</a>), und diese beiden erreichen jedes \\((X, Y)\\)."
+ },
+ "6431297f3a30": {
+  "src": "<i>Algebra.</i> <a href=\"#eq-5-4\">(5.4)</a>, <a href=\"#eq-5-8\">(5.8)</a>, <a href=\"#eq-5-9\">(5.9)</a>–<a href=\"#eq-5-10\">(5.10)</a> and problems 1–4 are checked in <code>check_part2.py</code>. The new numbers of <a href=\"#s-5-6\">§5.6</a> and <a href=\"#s-5-8\">§5.8</a> (0.72 s, factor 7.0, 75.43 J, σ = 1.153, σt_w = 7.69, d̄ = 0.0283, v = 0.48 and 0.22, d(t_w) = 0.22) were checked in the cold read with SymPy and listed in <code>coldread/fixes-P2.md</code>; they are not yet lines of <code>check_part2.py</code>.",
+  "tr": "<i>Algebra.</i> <a href=\"#eq-5-4\">(5.4)</a>, <a href=\"#eq-5-8\">(5.8)</a>, <a href=\"#eq-5-9\">(5.9)</a>–<a href=\"#eq-5-10\">(5.10)</a> und die Aufgaben 1–4 werden in <code>check_part2.py</code> geprüft. Die neuen Zahlen aus <a href=\"#s-5-6\">§5.6</a> und <a href=\"#s-5-8\">§5.8</a> (0.72 s, Faktor 7.0, 75.43 J, σ = 1.153, σt_w = 7.69, d̄ = 0.0283, v = 0.48 und 0.22, d(t_w) = 0.22) wurden beim kalten Lesen mit SymPy geprüft und in <code>coldread/fixes-P2.md</code> aufgelistet; sie sind noch keine Zeilen von <code>check_part2.py</code>."
+ },
+ "651c4265b526": {
+  "src": "The working of Part II, Twins and the eye · Spirographs in Momentum Space",
+  "tr": "Die Rechnung zu Teil II, Zwillinge und das Auge · Spirographen im Impulsraum"
+ },
+ "656043f2c339": {
+  "src": "<i>V</i>The parting time",
+  "tr": "<i>V</i>Die Trennzeit"
+ },
+ "6584ae3252ed": {
+  "src": "<span class=\"psec__n\">08</span>Spin and fold: the eye straightened",
+  "tr": "<span class=\"psec__n\">08</span>Drehen und Falten: das begradigte Auge"
+ },
+ "660feef9063a": {
+  "src": "<i>The limit of the argument.</i> Tori are not all there is. Near the borders between families of tori a nonlinear system of two angles generally has thin chaotic layers. Inference: the double pendulum very likely has them below 9.8 J too. Three things point that way; none of them proves it for these rods:",
+  "tr": "<i>Die Grenze des Arguments.</i> Tori sind nicht alles. Nahe den Grenzen zwischen Familien von Tori hat ein nichtlineares System mit zwei Winkeln im Allgemeinen dünne chaotische Schichten. Folgerung: Das Doppelpendel hat sie sehr wahrscheinlich auch unter 9.8 J. Drei Dinge deuten darauf hin; keines davon beweist es für diese Stäbe:"
+ },
+ "67572c31b885": {
+  "src": "39.2 to 78.4 J",
+  "tr": "39.2 bis 78.4 J"
+ },
+ "678578366381": {
+  "src": "Cabrera, Leonel and Marti measure the fraction of chaotic motions against energy and find that regular motions predominate at low energy, with a chaotic fraction that grows exponentially with energy there [arXiv:2312.13436, abstract].",
+  "tr": "Cabrera, Leonel und Marti messen den Anteil chaotischer Bewegungen in Abhängigkeit von der Energie und finden, dass bei niedriger Energie reguläre Bewegungen überwiegen, mit einem chaotischen Anteil, der dort exponentiell mit der Energie wächst [arXiv:2312.13436, Abstract]."
+ },
+ "6b1999ee99cd": {
+  "src": "Here \\(\\operatorname{clip}(x, 0, 1)\\) is \\(x\\) held inside \\([0, 1]\\). The glow is \\(v = 0\\) when \\(\\bar d \\le 10^{-3}\\): the twins stayed within ten times their start on average. It comes close to \\(v = 1\\) only when the capped gap sits at 1 for nearly the whole watch, that is, when the twins parted almost at once; twins that part late in the watch get a middling \\(v\\). In between, \\(v\\) counts powers of ten of \\(\\bar d\\), on a scale where three powers fill the range.",
+  "tr": "Hier ist \\(\\operatorname{clip}(x, 0, 1)\\) gleich \\(x\\), festgehalten in \\([0, 1]\\). Das Leuchten ist \\(v = 0\\), wenn \\(\\bar d \\le 10^{-3}\\): Die Zwillinge blieben im Mittel innerhalb des Zehnfachen ihres Startabstands. Es kommt \\(v = 1\\) nur dann nahe, wenn der gekappte Abstand fast während der ganzen Beobachtung bei 1 liegt, das heißt, wenn sich die Zwillinge fast sofort getrennt haben; Zwillinge, die sich spät in der Beobachtung trennen, erhalten ein mittleres \\(v\\). Dazwischen zählt \\(v\\) Zehnerpotenzen von \\(\\bar d\\), auf einer Skala, auf der drei Potenzen den Bereich füllen."
+ },
+ "6c68c39b7a70": {
+  "src": "On the paper these two directions are \\(135^\\circ - 24.4^\\circ = 110.6^\\circ\\) apart; by energy they are at right angles: \\(G(-1, 1)^{\\mathsf T} = (-\\tfrac{15}{7},\\ \\tfrac{33}{7})^{\\mathsf T}\\) and \\((11, 5)\\cdot(-\\tfrac{15}{7}, \\tfrac{33}{7}) = \\tfrac{-165 + 165}{7} = 0\\). Any turned \\(\\mathrm{Rot}(\\alpha)\\mathcal T\\) would mix the two, and its axes would no longer be motions one can see. Among all the straightening maps, \\(\\mathcal T\\) is, up to swapping its two axes or reversing their sense, the one whose axes are motions of the real pendulum. (A mirror \\(O\\) also keeps \\(O^{\\mathsf T}O = \\mathbb 1\\), so \\(O\\mathcal T\\) straightens too; the mirrors and the turns by 90° and 180° are exactly the changes that keep the two axes and only swap or reverse them. We keep spin across and fold up, each positive in the sense of \\(L\\) and \\(p_\\Delta\\).)",
+  "tr": "Auf dem Papier liegen diese beiden Richtungen \\(135^\\circ - 24.4^\\circ = 110.6^\\circ\\) auseinander; nach der Energie stehen sie senkrecht aufeinander: \\(G(-1, 1)^{\\mathsf T} = (-\\tfrac{15}{7},\\ \\tfrac{33}{7})^{\\mathsf T}\\) und \\((11, 5)\\cdot(-\\tfrac{15}{7}, \\tfrac{33}{7}) = \\tfrac{-165 + 165}{7} = 0\\). Jede gedrehte \\(\\mathrm{Rot}(\\alpha)\\mathcal T\\) würde die beiden mischen, und ihre Achsen wären keine Bewegungen mehr, die man sehen kann. Unter allen Begradigungsabbildungen ist \\(\\mathcal T\\), bis auf das Vertauschen ihrer beiden Achsen oder die Umkehr ihres Richtungssinns, diejenige, deren Achsen Bewegungen des realen Pendels sind. (Eine Spiegelung \\(O\\) erhält ebenfalls \\(O^{\\mathsf T}O = \\mathbb 1\\), also begradigt auch \\(O\\mathcal T\\); die Spiegelungen und die Rotationen um 90° und 180° sind genau die Änderungen, die die beiden Achsen behalten und sie nur vertauschen oder umkehren. Wir legen die Drehung nach rechts und die Faltung nach oben, jede positiv im Sinn von \\(L\\) und \\(p_\\Delta\\).)"
+ },
+ "6d3e656bc283": {
+  "src": "It is one linear equation in \\(u\\), and it always has this one solution because \\(I_s &gt; 0\\). Then \\(1 + u = (A + C)/I_s\\), and solving <a href=\"#eq-8-1\">(8.1)</a> for \\(\\varphi\\), \\(\\varphi = \\theta_1 - u\\Delta = \\theta_1 + \\tfrac{B + C}{I_s}(\\theta_2 - \\theta_1)\\):",
+  "tr": "Das ist eine lineare Gleichung in \\(u\\), und sie hat immer genau diese eine Lösung, weil \\(I_s &gt; 0\\). Dann ist \\(1 + u = (A + C)/I_s\\), und <a href=\"#eq-8-1\">(8.1)</a> nach \\(\\varphi\\) aufgelöst ergibt \\(\\varphi = \\theta_1 - u\\Delta = \\theta_1 + \\tfrac{B + C}{I_s}(\\theta_2 - \\theta_1)\\):"
+ },
+ "6e3394bd5f5c": {
+  "src": "29.4 to 39.2 J",
+  "tr": "29.4 bis 39.2 J"
+ },
+ "6e7a000fa9b3": {
+  "src": "so that \\(d(0) = d_0\\).",
+  "tr": "sodass \\(d(0) = d_0\\)."
+ },
+ "6f42b402f5ff": {
+  "src": "<span class=\"psec__n\">05</span>How to tell order from chaos: twins",
+  "tr": "<span class=\"psec__n\">05</span>Wie man Ordnung von Chaos unterscheidet: Zwillinge"
+ },
+ "6fd6c18b81a1": {
+  "src": "The upper rod, which nothing touched, starts to turn <b>backwards</b>. Both rods hang, so a point at distance \\(r\\) below the pin on the upper rod moves sideways at \\(r\\dot\\theta_1\\), and a point at distance \\(r\\) below the elbow on the lower rod at \\(l_1\\dot\\theta_1 + r\\dot\\theta_2\\). The elbow moves at \\(l_1\\dot\\theta_1 = -2.57\\ \\mathrm{m/s}\\), the tip at \\(l_1\\dot\\theta_1 + l_2\\dot\\theta_2 = -2.57 + 6.86 = +4.29\\ \\mathrm{m/s}\\): the elbow goes back while the tip goes forward.",
+  "tr": "Der obere Stab, den nichts berührt hat, beginnt sich <b>rückwärts</b> zu drehen. Beide Stäbe hängen, also bewegt sich ein Punkt im Abstand \\(r\\) unter dem Gelenk auf dem oberen Stab seitlich mit \\(r\\dot\\theta_1\\), und ein Punkt im Abstand \\(r\\) unter dem Ellbogen auf dem unteren Stab mit \\(l_1\\dot\\theta_1 + r\\dot\\theta_2\\). Der Ellbogen bewegt sich mit \\(l_1\\dot\\theta_1 = -2.57\\ \\mathrm{m/s}\\), die Spitze mit \\(l_1\\dot\\theta_1 + l_2\\dot\\theta_2 = -2.57 + 6.86 = +4.29\\ \\mathrm{m/s}\\): Der Ellbogen geht zurück, während die Spitze nach vorn geht."
+ },
+ "702b201c4b40": {
+  "src": "Phyein Usul",
+  "tr": "Phyein Usul"
+ },
+ "7049625453a0": {
+  "src": "<i>III</i>Hard strikes, other rods, the tip",
+  "tr": "<i>III</i>Harte Stöße, andere Stäbe, die Spitze"
+ },
+ "7108951cb7a0": {
+  "src": "P. Cvitanović et al., <i>ChaosBook.org</i>, version 16.0, <a href=\"#ch-6\">chapter 6</a> \"Lyapunov exponents\", <a href=\"#s-6-2\">§6.2</a>, eqs. (6.5)–(6.11) and the expansion after (6.10); the paragraph after (6.11) (a Hamiltonian orbit captured near an elliptic island, its finite-time exponent dipping \"arbitrarily close to 0+\"); remark 6.1 (dependence of finite-time stretches on the norm; the Oseledec multiplicative ergodic theorem, by which the limits (6.7)–(6.11) exist for almost every point). <a href=\"https://chaosbook.org/chapters/Lyapunov.pdf\">https://chaosbook.org/chapters/Lyapunov.pdf</a>. Read in this thread; the after-(6.11) paragraph and remark 6.1 re-read in the cold read, 12 December 2026.",
+  "tr": "P. Cvitanović et al., <i>ChaosBook.org</i>, Version 16.0, <a href=\"#ch-6\">Kapitel 6</a> „Lyapunov exponents“, <a href=\"#s-6-2\">§6.2</a>, Gln. (6.5)–(6.11) und die Entwicklung nach (6.10); der Absatz nach (6.11) (eine Hamiltonsche Bahn, die nahe einer elliptischen Insel eingefangen ist und deren Exponent über endliche Zeit „beliebig nahe an 0+“ sinkt (unsere Übersetzung)); Bemerkung 6.1 (Abhängigkeit der Streckungen über endliche Zeit von der Norm; der multiplikative Ergodensatz von Oseledec, nach dem die Grenzwerte (6.7)–(6.11) für fast jeden Punkt existieren). <a href=\"https://chaosbook.org/chapters/Lyapunov.pdf\">https://chaosbook.org/chapters/Lyapunov.pdf</a>. In diesem Thread gelesen; der Absatz nach (6.11) und Bemerkung 6.1 beim kalten Lesen am 12. Dezember 2026 erneut gelesen."
+ },
+ "719750481494": {
+  "src": "<b>Chaos: compound interest.</b> Money at a fixed rate of interest does not grow by a fixed amount each year; it grows by a fixed <i>factor</i>. A chaotic gap does the same: it multiplies by about the same factor every fraction of a second, so that \\(\\ln d\\) climbs a straight line in time, \\(d(t) \\approx d_0\\,e^{\\sigma t}\\). The slope \\(\\sigma\\) of that line is the subject of section 5.5.",
+  "tr": "<b>Chaos: Zinseszins.</b> Geld zu einem festen Zinssatz wächst nicht jedes Jahr um einen festen Betrag, sondern um einen festen <i>Faktor</i>. Ein chaotischer Abstand tut dasselbe: Er vervielfacht sich in jedem Bruchteil einer Sekunde um ungefähr denselben Faktor, sodass \\(\\ln d\\) in der Zeit entlang einer Geraden steigt, \\(d(t) \\approx d_0\\,e^{\\sigma t}\\). Die Steigung \\(\\sigma\\) dieser Geraden ist das Thema von Abschnitt 5.5."
+ },
+ "728d77ad26e6": {
+  "src": "2 to 5 times the 39.2 J",
+  "tr": "das 2- bis 5-Fache von 39.2 J"
+ },
+ "72916d639902": {
+  "src": "The momentum of the spin is \\(L\\), the angular momentum of the whole pendulum about the pin <a href=\"#eq-1-11\">(1.11)</a>. In matrix form \\((p_\\varphi, p_\\Delta)^{\\mathsf T} = P^{\\mathsf T}\\mathbf p\\): momenta change with the transpose of the matrix that changes the angles. At the hanging pose, by <a href=\"#eq-8-4\">(8.4)</a>, also \\(p_\\varphi = I_s\\dot\\varphi\\) and \\(p_\\Delta = I_b\\dot\\Delta\\); at other bends \\(p_\\varphi = L\\) still holds, but the two speeds mix again (<a href=\"#ch-9\">chapter 9</a>).",
+  "tr": "Der Impuls der Drehung ist \\(L\\), der Drehimpuls des ganzen Pendels um das feste Gelenk <a href=\"#eq-1-11\">(1.11)</a>. In Matrixform \\((p_\\varphi, p_\\Delta)^{\\mathsf T} = P^{\\mathsf T}\\mathbf p\\): Die Impulse transformieren sich mit der Transponierten der Matrix, die die Winkel transformiert. In der hängenden Stellung gilt nach <a href=\"#eq-8-4\">(8.4)</a> auch \\(p_\\varphi = I_s\\dot\\varphi\\) und \\(p_\\Delta = I_b\\dot\\Delta\\); bei anderen Knicken gilt \\(p_\\varphi = L\\) weiterhin, aber die beiden Geschwindigkeiten mischen sich wieder (<a href=\"#ch-9\">Kapitel 9</a>)."
+ },
+ "72c2bf48a6ba": {
+  "src": "The idea of the spin and fold angles is the centre-of-mass and relative coordinates of a two-body problem; the derivation check points to Tong <a href=\"#s-2-5\">§2.5</a> for that idea (located by that thread, not read in this one).",
+  "tr": "Die Idee hinter den Dreh- und Faltwinkeln sind die Schwerpunkts- und Relativkoordinaten eines Zweikörperproblems; die Herleitungsprüfung verweist für diese Idee auf Tong <a href=\"#s-2-5\">§2.5</a> (von jenem Thread gefunden, in diesem nicht gelesen)."
+ },
+ "750aeffb8d89": {
+  "src": "the cheapest strike with a given \\(p_2\\) makes the first square zero, \\(p_1 = \\tfrac32p_2\\), the line <a href=\"#eq-7-2\">(7.2)</a>, and costs \\(\\tfrac32p_2^2\\): this is <a href=\"#eq-2-6\">(2.6)</a> again, now read from the energy;",
+  "tr": "Der billigste Stoß mit gegebenem \\(p_2\\) macht das erste Quadrat null, \\(p_1 = \\tfrac32p_2\\), die Gerade <a href=\"#eq-7-2\">(7.2)</a>, und kostet \\(\\tfrac32p_2^2\\): Das ist wieder <a href=\"#eq-2-6\">(2.6)</a>, jetzt an der Energie abgelesen;"
+ },
+ "7665cb06bac4": {
+  "src": "with \\(\\cos62.11^\\circ = \\sqrt{14}/8 = 0.4677\\). Read in order: the shear takes out the drag of the lower rod, so the horizontal axis measures the upper rod's own speed (<a href=\"#s-7-6\">§7.6</a>); the stretch gives the two squares equal weight, so the ellipses become circles; the turn puts the spin direction on the horizontal axis.",
+  "tr": "mit \\(\\cos62.11^\\circ = \\sqrt{14}/8 = 0.4677\\). Der Reihe nach gelesen: Die Scherung nimmt das Mitziehen durch den unteren Stab heraus, sodass die waagerechte Achse die eigene Geschwindigkeit des oberen Stabs misst (<a href=\"#s-7-6\">§7.6</a>); die Streckung gibt den beiden Quadraten gleiches Gewicht, sodass die Ellipsen zu Kreisen werden; die Rotation legt die Richtung der Drehung auf die waagerechte Achse."
+ },
+ "77aebbca4c0f": {
+  "src": "[ChaosBook, <a href=\"#s-6-2\">§6.2</a>, the expansion after eq. (6.10).] In a chaotic motion \\(s_1\\) grows like \\(e^{\\sigma t}\\) and outgrows every other stretch exponentially, so the bracket tends to 1. Take the logarithm and divide by \\(t\\): \\(\\tfrac1t\\ln(d/d_0) = \\tfrac1t\\ln|c_1| + \\tfrac1t\\ln s_1 + (\\text{a term that tends to } 0)\\), and the first term tends to 0 as well, because \\(c_1\\) settles to a fixed number. The same follows without the bracket: since \\(\\sum_k c_k^2 = 1\\) and \\(s_1\\) is the largest stretch, <a href=\"#eq-5-6\">(5.6)</a> gives \\(|c_1|\\,s_1 \\le d/d_0 \\le s_1\\), and both ends grow at the rate of \\(s_1\\). So the limit <a href=\"#eq-5-5\">(5.5)</a> is the growth rate of the largest stretch <b>for every starting direction with \\(c_1 \\ne 0\\)</b>. Only the twins started exactly at right angles to \\(\\mathbf u_1\\) escape, and a direction picked without knowledge of the motion, such as \"turn the upper rod a little\", is never exactly at right angles. In the picture of the stream: whatever way you place the two leaves, the rapids soon line them up along the direction in which the water pulls hardest.",
+  "tr": "[ChaosBook, <a href=\"#s-6-2\">§6.2</a>, die Entwicklung nach Gl. (6.10).] In einer chaotischen Bewegung wächst \\(s_1\\) wie \\(e^{\\sigma t}\\) und überholt jede andere Streckung exponentiell, sodass die Klammer gegen 1 geht. Logarithmieren Sie und teilen Sie durch \\(t\\): \\(\\tfrac1t\\ln(d/d_0) = \\tfrac1t\\ln|c_1| + \\tfrac1t\\ln s_1 + (\\text{a term that tends to } 0)\\), und auch der erste Term geht gegen 0, weil sich \\(c_1\\) auf eine feste Zahl einstellt. Dasselbe folgt auch ohne die Klammer: Da \\(\\sum_k c_k^2 = 1\\) und \\(s_1\\) die größte Streckung ist, liefert <a href=\"#eq-5-6\">(5.6)</a> \\(|c_1|\\,s_1 \\le d/d_0 \\le s_1\\), und beide Schranken wachsen mit der Rate von \\(s_1\\). Der Grenzwert <a href=\"#eq-5-5\">(5.5)</a> ist also die Wachstumsrate der größten Streckung <b>für jede Startrichtung mit \\(c_1 \\ne 0\\)</b>. Nur die Zwillinge, die genau senkrecht zu \\(\\mathbf u_1\\) gestartet sind, entkommen, und eine Richtung, die ohne Kenntnis der Bewegung gewählt wurde, etwa „den oberen Stab ein wenig verdrehen“, steht nie genau senkrecht. Im Bild des Stroms: Wie immer Sie die beiden Blätter auch hinlegen, die Stromschnellen richten sie bald entlang der Richtung aus, in der das Wasser am stärksten zieht."
+ },
+ "7a4b03eba23a": {
+  "src": "The threshold 0.1 is a thousand times the starting gap. If the twins have not parted by the end of the watch \\(t_w\\), the strike gets no \\(t^*\\), only the statement \"not parted within \\(t_w\\)\". (<a href=\"#ch-15\">Chapter 15</a> maps \\(t^*\\) over the window, with colours stated once in <a href=\"#eq-15-5\">(15.5)</a>: yellow for the earliest partings, through orange and red to dark red for the latest, black for strikes not parted within the watch.)",
+  "tr": "Die Schwelle 0.1 ist das Tausendfache des Startabstands. Haben sich die Zwillinge bis zum Ende der Beobachtung \\(t_w\\) nicht getrennt, erhält der Stoß kein \\(t^*\\), nur die Feststellung „nicht getrennt innerhalb von \\(t_w\\)“. (<a href=\"#ch-15\">Kapitel 15</a> kartiert \\(t^*\\) über das Fenster, mit Farben, die einmal in <a href=\"#eq-15-5\">(15.5)</a> festgelegt werden: Gelb für die frühesten Trennungen, über Orange und Rot bis Dunkelrot für die spätesten, Schwarz für Stöße, die sich innerhalb der Beobachtung nicht getrennt haben.)"
+ },
+ "7ab78489468a": {
+  "src": "78.4 to 196 J",
+  "tr": "78.4 bis 196 J"
+ },
+ "7aeb3017931f": {
+  "src": "<i>IV</i>Closed orbits, the butterfly, the catch",
+  "tr": "<i>IV</i>Geschlossene Bahnen, der Schmetterling, das Einfangen"
+ },
+ "7b6d29f6f366": {
+  "src": "The second, the <b>inertia of the bend</b>, is \\(I_b = \\mathbf n_b^{\\mathsf T}M_0\\mathbf n_b = A u^2 + 2Cu(1 + u) + B(1 + u)^2\\). Put in \\(u = -(B + C)/I_s\\) and \\(1 + u = (A + C)/I_s\\):",
+  "tr": "Die zweite, die <b>Trägheit des Knicks</b>, ist \\(I_b = \\mathbf n_b^{\\mathsf T}M_0\\mathbf n_b = A u^2 + 2Cu(1 + u) + B(1 + u)^2\\). Setzen Sie \\(u = -(B + C)/I_s\\) und \\(1 + u = (A + C)/I_s\\) ein:"
+ },
+ "7bc9507d4c4e": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">5.5</span>The Lyapunov exponent",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">5.5</span>Der Ljapunow-Exponent"
+ },
+ "7cf567f123fa": {
+  "src": "just outside the 39.2 J ellipse, where a third of the strikes are chaotic by the glow (<a href=\"#tab-6-1\">Table 6.1</a>); the map calls both chaotic (Fact: page sec. 5). The same push, aimed the other way across the tilt, costs seven times the energy. Check by symmetry: \\((3.556, -2)\\) and \\((-3.556, 2)\\) are mirror images, \\(\\mathbf p \\to -\\mathbf p\\) <a href=\"#eq-1-19\">(1.19)</a>, and \\(K\\) is even in \\(\\mathbf p\\), so they must share an energy, as they do.",
+  "tr": "knapp außerhalb der 39.2-J-Ellipse, wo ein Drittel der Stöße chaotisch nach dem Leuchten ist (<a href=\"#tab-6-1\">Tabelle 6.1</a>); die Karte nennt beide chaotisch (Fakt: Seite, Abschn. 5). Derselbe Stoß, quer zur Neigung in die andere Richtung gezielt, kostet das Siebenfache an Energie. Probe durch Symmetrie: \\((3.556, -2)\\) und \\((-3.556, 2)\\) sind Spiegelbilder, \\(\\mathbf p \\to -\\mathbf p\\) <a href=\"#eq-1-19\">(1.19)</a>, und \\(K\\) ist gerade in \\(\\mathbf p\\), also müssen sie eine Energie gemeinsam haben, wie sie es auch tun."
+ },
+ "7d13eb1444d6": {
+  "src": "<i>Algebra.</i> Every equation and problem here is checked in <code>check_part2.py</code>; the page's (15)–(28) were also checked by the derivation-check thread (<code>notes/fig13/readability/check_derivations.py</code>, tags (16-17) to (28)).",
+  "tr": "<i>Algebra.</i> Jede Gleichung und jede Aufgabe hier wird in <code>check_part2.py</code> geprüft; die Gleichungen (15)–(28) der Seite hat außerdem der Thread zur Prüfung der Herleitungen geprüft (<code>notes/fig13/readability/check_derivations.py</code>, Tags (16-17) bis (28))."
+ },
+ "7dae6ad73489": {
+  "src": "<i>Larger strikes inside the pupil: runners, not interest.</i> At a few joules the swings are no longer small, and the frequencies depend on the amplitude (a pendulum swung wider swings slower). The twin, struck a hair differently, swings at a slightly different rate and slides away in phase at a steady speed: the runners of <a href=\"#ch-5\">chapter 5</a>, <a href=\"#eq-5-2\">(5.2)</a>, (<a href=\"#eq-4-11\">(4.11)</a>). A gap growing in proportion to time needs far more than 6.67 s to reach the size the glow calls chaotic (<a href=\"#s-5-7\">§5.7</a>). Most motions of this energy lie on tori (<a href=\"#eq-4-12\">(4.12)</a>), and on a torus that is all a gap can do.",
+  "tr": "<i>Größere Stöße innerhalb der Pupille: Läufer, nicht Zinsen.</i> Bei einigen Joule sind die Schwingungen nicht mehr klein, und die Frequenzen hängen von der Amplitude ab (ein weiter ausschwingendes Pendel schwingt langsamer). Der Zwilling, um ein Haar anders gestoßen, schwingt mit einer leicht anderen Rate und gleitet mit gleichmäßiger Geschwindigkeit in der Phase davon: die Läufer aus <a href=\"#ch-5\">Kapitel 5</a>, <a href=\"#eq-5-2\">(5.2)</a>, (<a href=\"#eq-4-11\">(4.11)</a>). Ein proportional zur Zeit wachsender Abstand braucht weit mehr als 6.67 s, um die Größe zu erreichen, die das Leuchten chaotisch nennt (<a href=\"#s-5-7\">§5.7</a>). Die meisten Bewegungen dieser Energie liegen auf Tori (<a href=\"#eq-4-12\">(4.12)</a>), und auf einem Torus ist das alles, was ein Abstand tun kann."
+ },
+ "7dcb2586e506": {
+  "src": "The same happens the other way round. A twist of the upper rod alone, \\(\\mathbf p = (1,\\ 0)\\), picks out the first column: \\(\\dot{\\boldsymbol\\theta} = (B,\\ -C)/(AB - C^2) = \\tfrac{36}{7}(\\tfrac13,\\ -\\tfrac12) = (\\tfrac{12}{7},\\ -\\tfrac{18}{7}) = (1.71,\\ -2.57)\\ \\mathrm{rad/s}\\), and now the lower rod turns backwards.",
+  "tr": "Dasselbe geschieht umgekehrt. Eine Drehung des oberen Stabs allein, \\(\\mathbf p = (1,\\ 0)\\), greift die erste Spalte heraus: \\(\\dot{\\boldsymbol\\theta} = (B,\\ -C)/(AB - C^2) = \\tfrac{36}{7}(\\tfrac13,\\ -\\tfrac12) = (\\tfrac{12}{7},\\ -\\tfrac{18}{7}) = (1.71,\\ -2.57)\\ \\mathrm{rad/s}\\), und nun dreht sich der untere Stab rückwärts."
+ },
+ "7e541ca0fa51": {
+  "src": "Two routes to one energy.",
+  "tr": "Zwei Wege zu einer Energie."
+ },
+ "8047ce67ea33": {
+  "src": "<b>Keeping the upper rod still.</b> To leave the upper rod still at the first instant, both rods must be pushed, in the proportion that makes the first entry of \\(M_0^{-1}\\mathbf p\\) zero. <a href=\"#ch-2\">Chapter 2</a> found that proportion <a href=\"#eq-2-5\">(2.5)</a>; it is quoted here, not derived again:",
+  "tr": "<b>Den oberen Stab ruhig halten.</b> Damit der obere Stab im ersten Augenblick ruhig bleibt, müssen beide Stäbe gestoßen werden, in dem Verhältnis, das den ersten Eintrag von \\(M_0^{-1}\\mathbf p\\) null macht. <a href=\"#ch-2\">Kapitel 2</a> hat dieses Verhältnis gefunden <a href=\"#eq-2-5\">(2.5)</a>; es wird hier zitiert, nicht noch einmal hergeleitet:"
+ },
+ "8181848af617": {
+  "src": "Energy of the strike \\(K\\)",
+  "tr": "Energie des Stoßes \\(K\\)"
+ },
+ "8297a541c8c1": {
+  "src": "Without the tie, \\(C = 0\\), \\(G\\) would be diagonal, \\(K = p_1^2/2A + p_2^2/2B\\), and the curves of equal energy would be ellipses with their axes along \\(p_1\\) and \\(p_2\\). The off-diagonal \\(-C\\) tilts them. To find by how much, turn the axes.",
+  "tr": "Ohne die Kopplung, \\(C = 0\\), wäre \\(G\\) diagonal, \\(K = p_1^2/2A + p_2^2/2B\\), und die Kurven gleicher Energie wären Ellipsen mit ihren Achsen entlang \\(p_1\\) und \\(p_2\\). Das Nebendiagonalelement \\(-C\\) neigt sie. Um herauszufinden, wie stark, drehen Sie die Achsen."
+ },
+ "831fbca7f9ef": {
+  "src": "So a map of \\(t^*\\) is a map of \\(1/\\sigma\\), read backwards: a short parting time is a large exponent. The \"approximately\" is earned: because of the bursts, the twins part when one burst first reaches 0.1, not when the average line does. For the strike with slope 0.829 per second, <a href=\"#eq-5-8\">(5.8)</a> predicts \\(6.91/0.829 = 8.3\\ \\mathrm s\\); the twins actually part at 5.99 s (Fact: page sec. 41), 2.3 s early. One burst is a factor \\(e^{0.6}\\) in the gap, or \\(0.6/0.829 = 0.72\\ \\mathrm s\\) in time, so the miss is about three burst widths, a factor \\(e^{0.829\\times2.35} \\approx 7\\) in the gap. <a href=\"#eq-5-8\">(5.8)</a> assumes that the line starts at \\(d_0\\) at \\(t = 0\\). Where this strike's fitted line really starts is not stored, so how much of the miss comes from an early jump of the gap and how much from one strong late burst is open (Data note 3). For this strike <a href=\"#eq-5-8\">(5.8)</a> gives the parting time to within about a third, not to within a burst. Section 5.8 reads the same strike on the glow map.",
+  "tr": "Eine Karte von \\(t^*\\) ist also eine Karte von \\(1/\\sigma\\), rückwärts gelesen: Eine kurze Trennzeit ist ein großer Exponent. Das „ungefähr“ hat seinen Grund: Wegen der Schübe trennen sich die Zwillinge, wenn zuerst ein Schub 0.1 erreicht, nicht wenn die mittlere Gerade es tut. Für den Stoß mit der Steigung 0.829 pro Sekunde sagt <a href=\"#eq-5-8\">(5.8)</a> \\(6.91/0.829 = 8.3\\ \\mathrm s\\) voraus; tatsächlich trennen sich die Zwillinge bei 5.99 s (Fakt: Seite, Abschn. 41), 2.3 s zu früh. Ein Schub ist ein Faktor \\(e^{0.6}\\) im Abstand oder \\(0.6/0.829 = 0.72\\ \\mathrm s\\) in der Zeit, die Abweichung beträgt also etwa drei Schubbreiten, einen Faktor \\(e^{0.829\\times2.35} \\approx 7\\) im Abstand. <a href=\"#eq-5-8\">(5.8)</a> nimmt an, dass die Gerade bei \\(d_0\\) zur Zeit \\(t = 0\\) beginnt. Wo die angepasste Gerade dieses Stoßes wirklich beginnt, ist nicht gespeichert; wie viel der Abweichung von einem frühen Sprung des Abstands und wie viel von einem starken späten Schub kommt, ist daher offen (Datennotiz 3). Für diesen Stoß gibt <a href=\"#eq-5-8\">(5.8)</a> die Trennzeit auf etwa ein Drittel genau an, nicht auf einen Schub genau. Abschnitt 5.8 liest denselben Stoß auf der Karte des Leuchtens ab."
+ },
+ "8375b217652c": {
+  "src": "<b>Why almost every twin grows at the largest rate.</b> Write the small gap as a column \\(\\delta\\mathbf z\\). In the linear limit the gap at time \\(t\\) is the starting gap carried by the Jacobian of the flow, <a href=\"#ch-4\">chapter 4</a>'s \\(\\Phi(t)\\):",
+  "tr": "<b>Warum fast jeder Zwilling mit der größten Rate wächst.</b> Schreiben Sie den kleinen Abstand als Spalte \\(\\delta\\mathbf z\\). Im linearen Grenzfall ist der Abstand zur Zeit \\(t\\) der Startabstand, weitergetragen von der Jacobi-Matrix des Flusses aus <a href=\"#ch-4\">Kapitel 4</a>, \\(\\Phi(t)\\):"
+ },
+ "83a2bfb45b17": {
+  "src": "We fix \\(u\\) by one demand: at the hanging pose turning and bending should not mix, so the middle term must vanish. Since \\(M_0\\mathbf n_s = (A + C,\\ B + C)^{\\mathsf T}\\) (add the two columns of \\(M_0\\)),",
+  "tr": "Wir legen \\(u\\) durch eine Forderung fest: In der hängenden Stellung sollen sich Drehen und Knicken nicht mischen, also muss der mittlere Term verschwinden. Da \\(M_0\\mathbf n_s = (A + C,\\ B + C)^{\\mathsf T}\\) (addieren Sie die beiden Spalten von \\(M_0\\)),"
+ },
+ "85d6d3234645": {
+  "src": "Back to the story",
+  "tr": "Zurück zur Geschichte"
+ },
+ "860553dce8bd": {
+  "src": "Square its length: \\(d(t)^2 = \\delta\\mathbf z(0)^{\\mathsf T}\\,\\Phi^{\\mathsf T}\\Phi\\,\\delta\\mathbf z(0)\\). The matrix \\(\\Phi^{\\mathsf T}\\Phi\\) is symmetric and positive, so it has four orthogonal unit directions \\(\\mathbf u_1, \\dots, \\mathbf u_4\\) along which it simply multiplies, by \\(s_1^2 \\ge s_2^2 \\ge s_3^2 \\ge s_4^2 &gt; 0\\): the four stretches of a small ball of starting states after time \\(t\\). The directions \\(\\mathbf u_k\\) depend on \\(t\\), but for long times they settle to fixed directions, so the numbers \\(c_k\\) below settle to fixed numbers too (the Oseledec multiplicative ergodic theorem; ChaosBook, remark 6.1, which states that the limits exist for almost every starting point). Split the starting gap along them, \\(\\delta\\mathbf z(0) = d_0\\sum_k c_k\\mathbf u_k\\) with \\(\\sum_k c_k^2 = 1\\). Then",
+  "tr": "Quadrieren Sie seine Länge: \\(d(t)^2 = \\delta\\mathbf z(0)^{\\mathsf T}\\,\\Phi^{\\mathsf T}\\Phi\\,\\delta\\mathbf z(0)\\). Die Matrix \\(\\Phi^{\\mathsf T}\\Phi\\) ist symmetrisch und positiv, also hat sie vier zueinander senkrechte Einheitsrichtungen \\(\\mathbf u_1, \\dots, \\mathbf u_4\\), entlang derer sie einfach multipliziert, mit \\(s_1^2 \\ge s_2^2 \\ge s_3^2 \\ge s_4^2 &gt; 0\\): die vier Streckungen einer kleinen Kugel von Startzuständen nach der Zeit \\(t\\). Die Richtungen \\(\\mathbf u_k\\) hängen von \\(t\\) ab, stellen sich aber für lange Zeiten auf feste Richtungen ein, und so stellen sich auch die Zahlen \\(c_k\\) unten auf feste Zahlen ein (der multiplikative Ergodensatz von Oseledec; ChaosBook, Bemerkung 6.1, wo festgestellt wird, dass die Grenzwerte für fast jeden Startpunkt existieren). Zerlegen Sie den Startabstand entlang dieser Richtungen, \\(\\delta\\mathbf z(0) = d_0\\sum_k c_k\\mathbf u_k\\) mit \\(\\sum_k c_k^2 = 1\\). Dann gilt"
+ },
+ "87f5d9fc8340": {
+  "src": "On this line \\(\\dot\\theta_1 = 0\\), and it splits the sheet into strikes that start the upper rod forwards and backwards (<a href=\"#ch-2\">chapter 2</a>). What this chapter adds is the reason: <a href=\"#eq-7-1\">(7.1)</a> is why the line is not the \\(p_2\\) axis. The strike \\((1.5,\\ 1)\\) leaves the upper rod still and sets the lower rod turning alone at",
+  "tr": "Auf dieser Geraden ist \\(\\dot\\theta_1 = 0\\), und sie teilt das Blatt in Stöße, die den oberen Stab vorwärts, und solche, die ihn rückwärts in Gang setzen (<a href=\"#ch-2\">Kapitel 2</a>). Was dieses Kapitel hinzufügt, ist der Grund: <a href=\"#eq-7-1\">(7.1)</a> ist der Grund, warum die Gerade nicht die \\(p_2\\)-Achse ist. Der Stoß \\((1.5,\\ 1)\\) lässt den oberen Stab ruhig und setzt den unteren Stab allein in Drehung mit"
+ },
+ "8a9f4f853142": {
+  "src": "D. Tong, <i>Classical Dynamics</i>, <a href=\"#s-2-6\">§2.6</a> (small oscillations: diagonalising a quadratic form by its principal axes, the same step as <a href=\"#eq-7-4\">(7.4)</a>–<a href=\"#eq-7-5\">(7.5)</a>), <a href=\"https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf\">https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf</a>. Read by the derivation-check thread.",
+  "tr": "D. Tong, <i>Classical Dynamics</i>, <a href=\"#s-2-6\">§2.6</a> (kleine Schwingungen: Diagonalisieren einer quadratischen Form über ihre Hauptachsen, derselbe Schritt wie <a href=\"#eq-7-4\">(7.4)</a>–<a href=\"#eq-7-5\">(7.5)</a>), <a href=\"https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf\">https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf</a>. Gelesen vom Thread, der die Herleitungen prüfte."
+ },
+ "8ada27b1a754": {
+  "src": "<i>I</i>Foundations",
+  "tr": "<i>I</i>Grundlagen"
+ },
+ "8b37aab6ff21": {
+  "src": "<i>Algebra.</i> <a href=\"#eq-6-1\">(6.1)</a>, the semi-axes, the worked example and problems 1, 3, 4 are checked in <code>check_part2.py</code>.",
+  "tr": "<i>Algebra.</i> <a href=\"#eq-6-1\">(6.1)</a>, die Halbachsen, das durchgerechnete Beispiel und die Aufgaben 1, 3, 4 werden in <code>check_part2.py</code> geprüft."
+ },
+ "8ba252c99c20": {
+  "src": "Write <a href=\"#eq-8-4\">(8.4)</a> in momenta, \\(T = p_\\varphi^2/2I_s + p_\\Delta^2/2I_b\\). For a strike, \\(K = T\\) at the hanging pose, so",
+  "tr": "Schreiben Sie <a href=\"#eq-8-4\">(8.4)</a> in Impulsen, \\(T = p_\\varphi^2/2I_s + p_\\Delta^2/2I_b\\). Für einen Stoß gilt \\(K = T\\) in der hängenden Stellung, also"
+ },
+ "8df81274fa91": {
+  "src": "The derivations, appendices and data behind Fig. 13, Spirographs in Momentum Space: every equation written out, how every number was made, every data set.",
+  "tr": "Die Herleitungen, Anhänge und Daten hinter Abb. 13, Spirographen im Impulsraum: jede Gleichung ausgeschrieben, wie jede Zahl entstand, jeder Datensatz."
+ },
+ "8df99f4f6b45": {
+  "src": "At the hanging pose the kinetic energy is \\(T = \\tfrac12\\dot{\\boldsymbol\\theta}^{\\mathsf T}M_0\\dot{\\boldsymbol\\theta}\\) <a href=\"#eq-1-6\">(1.6)</a>. Put \\(\\dot{\\boldsymbol\\theta} = \\mathbf n_s\\dot\\varphi + \\mathbf n_b\\dot\\Delta\\) in and multiply out; the two cross terms are equal, \\(\\mathbf n_s^{\\mathsf T}M_0\\mathbf n_b = \\mathbf n_b^{\\mathsf T}M_0\\mathbf n_s\\), because \\(M_0\\) is symmetric:",
+  "tr": "In der hängenden Stellung ist die kinetische Energie \\(T = \\tfrac12\\dot{\\boldsymbol\\theta}^{\\mathsf T}M_0\\dot{\\boldsymbol\\theta}\\) <a href=\"#eq-1-6\">(1.6)</a>. Setzen Sie \\(\\dot{\\boldsymbol\\theta} = \\mathbf n_s\\dot\\varphi + \\mathbf n_b\\dot\\Delta\\) ein und multiplizieren Sie aus; die beiden gemischten Terme sind gleich, \\(\\mathbf n_s^{\\mathsf T}M_0\\mathbf n_b = \\mathbf n_b^{\\mathsf T}M_0\\mathbf n_s\\), weil \\(M_0\\) symmetrisch ist:"
+ },
+ "8ecb3aefb226": {
+  "src": "<span>6</span>The eye: pupil and iris",
+  "tr": "<span>6</span>Das Auge: Pupille und Iris"
+ },
+ "8fc4f4856640": {
+  "src": "<i>Units.</i> \\(\\sigma\\) is in \\(1/\\mathrm s\\), so \\(\\sigma t\\) and \\(\\ln 1000/\\sigma\\) have the right dimensions; \\(d\\) is a number in the fixed units of section 5.2.",
+  "tr": "<i>Einheiten.</i> \\(\\sigma\\) hat die Einheit \\(1/\\mathrm s\\), also haben \\(\\sigma t\\) und \\(\\ln 1000/\\sigma\\) die richtigen Dimensionen; \\(d\\) ist eine Zahl in den festen Einheiten von Abschnitt 5.2."
+ },
+ "90bc03cf094f": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">6.4</span>The iris: gravity decides every near miss",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">6.4</span>Die Iris: Die Schwerkraft entscheidet jeden Beinahe-Überschlag"
+ },
+ "918b3f30f568": {
+  "src": "Recall the three inertias <a href=\"#eq-1-5\">(1.5)</a>: \\(A\\) is the upper rod turning about the pin with the lower rod's mass carried at its end, \\(B\\) the lower rod turning about the elbow, and \\(C = m_2l_1a_2\\), <b>the tie</b>, which exists only because the lower rod hangs from the moving end of the upper one. It is the only entry of \\(M_0\\) that mixes the two angles.",
+  "tr": "Erinnern Sie sich an die drei Trägheiten <a href=\"#eq-1-5\">(1.5)</a>: \\(A\\) ist der obere Stab, der sich um das Gelenk dreht und die Masse des unteren Stabs an seinem Ende trägt, \\(B\\) der untere Stab, der sich um den Ellbogen dreht, und \\(C = m_2l_1a_2\\) ist <b>die Kopplung</b>, die nur deshalb existiert, weil der untere Stab am bewegten Ende des oberen hängt. Sie ist der einzige Eintrag von \\(M_0\\), der die beiden Winkel mischt."
+ },
+ "92f2dd9804c8": {
+  "src": "<i>Speeds, first way: the two columns of \\(M_0^{-1}\\).</i> By <a href=\"#eq-7-1\">(7.1)</a> and its twin for the upper rod, the strike is 3.03 twists of the upper rod and 4.03 twists of the lower one: \\(\\dot{\\boldsymbol\\theta} = 3.03\\,(\\tfrac{12}{7},\\ -\\tfrac{18}{7}) + 4.03\\,(-\\tfrac{18}{7},\\ \\tfrac{48}{7}) = (5.194 - 10.363,\\ -7.791 + 27.634) = (-5.169,\\ 19.843)\\ \\mathrm{rad/s}\\). The upper rod, though pushed forward, starts <b>backwards</b>: the lower rod's backward kick, \\(4.03 \\times 2.57\\), beats its own push, \\(3.03 \\times 1.71\\). Its elbow moves back at 5.17 m/s while the tip moves forward at \\(-5.17 + 19.84 = 14.67\\ \\mathrm{m/s}\\).",
+  "tr": "<i>Geschwindigkeiten, erster Weg: die beiden Spalten von \\(M_0^{-1}\\).</i> Nach <a href=\"#eq-7-1\">(7.1)</a> und seinem Gegenstück für den oberen Stab ist der Stoß 3.03 Drehungen des oberen Stabs und 4.03 Drehungen des unteren: \\(\\dot{\\boldsymbol\\theta} = 3.03\\,(\\tfrac{12}{7},\\ -\\tfrac{18}{7}) + 4.03\\,(-\\tfrac{18}{7},\\ \\tfrac{48}{7}) = (5.194 - 10.363,\\ -7.791 + 27.634) = (-5.169,\\ 19.843)\\ \\mathrm{rad/s}\\). Der obere Stab beginnt, obwohl nach vorn gestoßen, sich <b>rückwärts</b> zu drehen: Der Rückstoß des unteren Stabs, \\(4.03 \\times 2.57\\), übertrifft seinen eigenen Stoß, \\(3.03 \\times 1.71\\). Sein Ellbogen bewegt sich mit 5.17 m/s zurück, während die Spitze sich mit \\(-5.17 + 19.84 = 14.67\\ \\mathrm{m/s}\\) nach vorn bewegt."
+ },
+ "957f1d3b5c1a": {
+  "src": "V. I. Oseledec, \"A multiplicative ergodic theorem. Lyapunov characteristic numbers for dynamical systems\", Trans. Moscow Math. Soc. 19 (1968) 197–231. Cited through ChaosBook remark 6.1; not read in this thread.",
+  "tr": "V. I. Oseledec, „A multiplicative ergodic theorem. Lyapunov characteristic numbers for dynamical systems“, Trans. Moscow Math. Soc. 19 (1968) 197–231. Zitiert über ChaosBook, Bemerkung 6.1; in diesem Thread nicht gelesen."
+ },
+ "95c9cb5b310c": {
+  "src": "<i>The glow map.</i> Made by <code>tools/fig13/chaos_map.py</code>; its line 24 sets <code>steps=16000, h=0.05 / 30 / 4</code>, that is 16 000 steps of 1/2400 s = 0.417 ms, which is 6.67 s (Fact: read-only, file and line). The step is settled for the whole story in <a href=\"#ch-a\">appendix A</a> (<a href=\"#tab-A-1\">Table A.1</a>); the page's sec. 41 and sec. 54 disagree about the steps of the later maps, which <a href=\"#ch-a\">appendix A</a> resolves. The map's measure is the one of 2swap's open-source renderer swaptube (his video \"Double Pendulums are Chaoticn't\", 2025, 7:08 to 7:20, cited on the page in sec. 14), computed here with a step four times finer (<code>chaos_map.py</code> lines 1–8).",
+  "tr": "<i>Die Karte des Leuchtens.</i> Erzeugt von <code>tools/fig13/chaos_map.py</code>; dessen Zeile 24 setzt <code>steps=16000, h=0.05 / 30 / 4</code>, das heißt 16 000 Schritte von 1/2400 s = 0.417 ms, also 6.67 s (Fakt: nur gelesen, Datei und Zeile). Der Schritt wird für die ganze Geschichte in <a href=\"#ch-a\">Anhang A</a> (<a href=\"#tab-A-1\">Tabelle A.1</a>) festgelegt; Abschn. 41 und Abschn. 54 der Seite widersprechen sich bei den Schritten der späteren Karten, was <a href=\"#ch-a\">Anhang A</a> klärt. Das Maß der Karte ist das des quelloffenen Renderers swaptube von 2swap (sein Video „Double Pendulums are Chaoticn't“, 2025, 7:08 bis 7:20, auf der Seite in Abschn. 14 zitiert), hier mit einem viermal feineren Schritt berechnet (<code>chaos_map.py</code>, Zeilen 1–8)."
+ },
+ "9631ecb35424": {
+  "src": "On the drawing of the sheet the two momentum axes are at 90°; by energy they stand at 138.6° (\\(\\cos\\eta = -3/4\\)), closer to opposite than to square, because each twist drives the other rod backwards, <a href=\"#eq-7-1\">(7.1)</a>. That mismatch between the drawing and the pendulum is the lean. <a href=\"#ch-8\">Chapter 8</a> draws the sheet on axes where lengths and angles <i>are</i> the energy's; there the \\(p_1\\) and \\(p_2\\) axes appear at exactly this 138.6°. Since \\(AB - C^2 &gt; 0\\) (<a href=\"#s-1-8\">§1.8</a>), \\(|\\cos\\eta| &lt; 1\\) for every pendulum, and \\(\\eta = 90^\\circ\\) only when \\(C = 0\\).",
+  "tr": "In der Zeichnung des Blatts stehen die beiden Impulsachsen unter 90°; nach der Energie stehen sie unter 138.6° (\\(\\cos\\eta = -3/4\\)), näher an entgegengesetzt als an rechtwinklig, weil jede Drehung den anderen Stab rückwärts treibt, <a href=\"#eq-7-1\">(7.1)</a>. Dieses Missverhältnis zwischen der Zeichnung und dem Pendel ist die Neigung. <a href=\"#ch-8\">Kapitel 8</a> zeichnet das Blatt auf Achsen, auf denen Längen und Winkel die der Energie <i>sind</i>; dort erscheinen die \\(p_1\\)- und die \\(p_2\\)-Achse unter genau diesen 138.6°. Da \\(AB - C^2 &gt; 0\\) (<a href=\"#s-1-8\">§1.8</a>), gilt \\(|\\cos\\eta| &lt; 1\\) für jedes Pendel, und \\(\\eta = 90^\\circ\\) nur, wenn \\(C = 0\\)."
+ },
+ "96ce13cdbdfb": {
+  "src": "<i>Invariants.</i> \\(G_+ + G_- = \\tfrac{30}{7} = G_{11} + G_{22}\\) and \\(G_+G_- = \\tfrac{225 - 162}{49} = \\tfrac97 = \\det G\\); a turn keeps trace and determinant.",
+  "tr": "<i>Invarianten.</i> \\(G_+ + G_- = \\tfrac{30}{7} = G_{11} + G_{22}\\) und \\(G_+G_- = \\tfrac{225 - 162}{49} = \\tfrac97 = \\det G\\); eine Drehung erhält Spur und Determinante."
+ },
+ "978e49587049": {
+  "src": "The long watch of <a href=\"#ch-20\">chapter 20</a> finds partings between 10 and 100 s, \"some of them below 9.8 J\" (Fact: page sec. 54; Data note 4; <a href=\"#ch-20\">chapter 20</a>). A parting alone does not prove chaos: a calm twin with a strong twist can also reach a gap of 0.1 in that time, by the slow drift of <a href=\"#eq-5-2\">(5.2)</a>.",
+  "tr": "Die lange Beobachtung aus <a href=\"#ch-20\">Kapitel 20</a> findet Trennungen zwischen 10 und 100 s, „einige davon unter 9.8 J“ (Fakt: Seite, Abschn. 54; Datennotiz 4; <a href=\"#ch-20\">Kapitel 20</a>). Eine Trennung allein beweist kein Chaos: Auch ein ruhiger Zwilling mit starker Verdrillung kann in dieser Zeit einen Abstand von 0.1 erreichen, durch die langsame Drift aus <a href=\"#eq-5-2\">(5.2)</a>."
+ },
+ "980a6eea1de4": {
+  "src": "<b>The clock reads the exponent.</b> For a chaotic strike put \\(d(t) \\approx d_0\\,e^{\\sigma t}\\) into <a href=\"#eq-5-7\">(5.7)</a>:",
+  "tr": "<b>Die Uhr liest den Exponenten ab.</b> Setzen Sie für einen chaotischen Stoß \\(d(t) \\approx d_0\\,e^{\\sigma t}\\) in <a href=\"#eq-5-7\">(5.7)</a> ein:"
+ },
+ "99afd5773466": {
+  "src": "<b>The first striker: a hammer that gives a pure spin.</b> A sideways blow of impulse \\(\\hat J\\) on the lower rod, at the distance \\(r\\) below the elbow, gives \\(\\mathbf p = (\\hat J\\,l_1,\\ \\hat J\\,r)\\) <a href=\"#eq-1-16\">(1.16)</a>. It is a pure spin when this points along \\(M_0\\mathbf n_s = (A + C,\\ B + C)\\):",
+  "tr": "<b>Das erste Stoßwerk: ein Hammer, der eine reine Drehung erzeugt.</b> Ein seitlicher Schlag mit dem Kraftstoß \\(\\hat J\\) auf den unteren Stab, im Abstand \\(r\\) unter dem Ellbogen, ergibt \\(\\mathbf p = (\\hat J\\,l_1,\\ \\hat J\\,r)\\) <a href=\"#eq-1-16\">(1.16)</a>. Er ist eine reine Drehung, wenn dies entlang \\(M_0\\mathbf n_s = (A + C,\\ B + C)\\) zeigt:"
+ },
+ "9a34a209027f": {
+  "src": "Part II",
+  "tr": "Teil II"
+ },
+ "9b1e417d2d02": {
+  "src": "<i>Energy, two ways.</i> By <a href=\"#eq-1-18\">(1.18)</a>, \\(K = \\tfrac67(9.181) - \\tfrac{18}{7}(12.211) + \\tfrac{24}{7}(16.241) = 7.869 - 31.399 + 55.683 = 32.15\\ \\mathrm J\\). By <a href=\"#eq-7-8\">(7.8)</a>, \\(\\tfrac67(3.03 - 6.045)^2 + \\tfrac32(4.03)^2 = \\tfrac67(9.090) + 24.36\\) \\(= 7.79 + 24.36 = 32.15\\ \\mathrm J\\). In the second form the two parts have pictures: 7.79 J is the upper rod's own turning, 24.36 J the lower rod's spin about the elbow.",
+  "tr": "<i>Energie, auf zwei Wegen.</i> Nach <a href=\"#eq-1-18\">(1.18)</a> ist \\(K = \\tfrac67(9.181) - \\tfrac{18}{7}(12.211) + \\tfrac{24}{7}(16.241) = 7.869 - 31.399 + 55.683 = 32.15\\ \\mathrm J\\). Nach <a href=\"#eq-7-8\">(7.8)</a> ist \\(\\tfrac67(3.03 - 6.045)^2 + \\tfrac32(4.03)^2 = \\tfrac67(9.090) + 24.36\\) \\(= 7.79 + 24.36 = 32.15\\ \\mathrm J\\). In der zweiten Form haben die beiden Teile ein Bild: 7.79 J sind die eigene Drehung des oberen Stabs, 24.36 J die Drehung des unteren Stabs um den Ellbogen."
+ },
+ "9bda56950afa": {
+  "src": "Everything in this chapter happens in the instant just after the strike, while the pendulum still hangs straight down, \\(\\theta_1 = \\theta_2 = 0\\). There \\(\\Delta = 0\\), \\(\\cos\\Delta = 1\\), and the mass matrix is the fixed matrix \\(M_0 = \\bigl(\\begin{smallmatrix}A &amp; C\\\\ C &amp; B\\end{smallmatrix}\\bigr)\\) of <a href=\"#eq-1-6\">(1.6)</a>. The angular speeds just after a strike \\(\\mathbf p\\) are, by <a href=\"#eq-1-12\">(1.12)</a>,",
+  "tr": "Alles in diesem Kapitel geschieht im Augenblick unmittelbar nach dem Stoß, während das Pendel noch senkrecht nach unten hängt, \\(\\theta_1 = \\theta_2 = 0\\). Dort ist \\(\\Delta = 0\\), \\(\\cos\\Delta = 1\\), und die Massenmatrix ist die feste Matrix \\(M_0 = \\bigl(\\begin{smallmatrix}A &amp; C\\\\ C &amp; B\\end{smallmatrix}\\bigr)\\) aus <a href=\"#eq-1-6\">(1.6)</a>. Die Winkelgeschwindigkeiten unmittelbar nach einem Stoß \\(\\mathbf p\\) sind nach <a href=\"#eq-1-12\">(1.12)</a>"
+ },
+ "9c92a07afb80": {
+  "src": "<i>The threshold factor.</i> From \\(d_0 = 10^{-4}\\) to 0.1 is \\(\\ln 1000 = 6.908\\) e-foldings, the number in <a href=\"#eq-5-8\">(5.8)</a>.",
+  "tr": "<i>Der Schwellenfaktor.</i> Von \\(d_0 = 10^{-4}\\) bis 0.1 sind es \\(\\ln 1000 = 6.908\\) e-Faltungen, die Zahl in <a href=\"#eq-5-8\">(5.8)</a>."
+ },
+ "9d418bd4d560": {
+  "src": "Each new angle has its momentum, defined as in <a href=\"#s-1-7\">§1.7</a>: \\(p_\\varphi = \\partial T/\\partial\\dot\\varphi\\) and \\(p_\\Delta = \\partial T/\\partial\\dot\\Delta\\). By the chain rule, with \\(\\partial\\dot\\theta_i/\\partial\\dot\\varphi\\) the entries of \\(\\mathbf n_s\\) and \\(\\partial\\dot\\theta_i/\\partial\\dot\\Delta\\) those of \\(\\mathbf n_b\\),",
+  "tr": "Jeder neue Winkel hat seinen Impuls, definiert wie in <a href=\"#s-1-7\">§1.7</a>: \\(p_\\varphi = \\partial T/\\partial\\dot\\varphi\\) und \\(p_\\Delta = \\partial T/\\partial\\dot\\Delta\\). Nach der Kettenregel, mit \\(\\partial\\dot\\theta_i/\\partial\\dot\\varphi\\) den Einträgen von \\(\\mathbf n_s\\) und \\(\\partial\\dot\\theta_i/\\partial\\dot\\Delta\\) denen von \\(\\mathbf n_b\\),"
+ },
+ "9e7eeb3c95a6": {
+  "src": "Take the strike \\(\\mathbf p = (3.03,\\ 4.03)\\ \\mathrm{kg\\,m^2/s}\\) of §1.11. It pushes both rods forward, the lower one harder.",
+  "tr": "Nehmen Sie den Stoß \\(\\mathbf p = (3.03,\\ 4.03)\\ \\mathrm{kg\\,m^2/s}\\) aus §1.11. Er stößt beide Stäbe nach vorn, den unteren stärker."
+ },
+ "9f80d412f82d": {
+  "src": "Check that the strikes \\((3.556, 2)\\) and \\((3.556, -2)\\) differ in energy exactly by twice the middle term of <a href=\"#eq-1-18\">(1.18)</a>. (Answer: \\(42.84 - 6.26 = 36.58 = 2\\times\\tfrac{18}{7}\\times3.556\\times2\\).)",
+  "tr": "Prüfen Sie, dass sich die Stöße \\((3.556, 2)\\) und \\((3.556, -2)\\) in der Energie genau um das Doppelte des mittleren Terms von <a href=\"#eq-1-18\">(1.18)</a> unterscheiden. (Antwort: \\(42.84 - 6.26 = 36.58 = 2\\times\\tfrac{18}{7}\\times3.556\\times2\\).)"
+ },
+ "a0574a7c68e8": {
+  "src": "Show that a pure fold, \\(L = 0\\), starts the two rods turning in opposite senses at speeds in the ratio \\(5 : 11\\). (Answer: \\(\\dot{\\boldsymbol\\theta} = \\mathbf n_b\\dot\\Delta = (-\\tfrac{5}{16}, \\tfrac{11}{16})\\dot\\Delta\\).)",
+  "tr": "Zeigen Sie, dass eine reine Faltung, \\(L = 0\\), die beiden Stäbe in entgegengesetztem Sinn in Drehung versetzt, mit Winkelgeschwindigkeiten im Verhältnis \\(5 : 11\\). (Lösung: \\(\\dot{\\boldsymbol\\theta} = \\mathbf n_b\\dot\\Delta = (-\\tfrac{5}{16}, \\tfrac{11}{16})\\dot\\Delta\\).)"
+ },
+ "a4ce3a9be794": {
+  "src": "← All simulations",
+  "tr": "← Alle Simulationen"
+ },
+ "a6c8c169145d": {
+  "src": "This figure needs JavaScript.",
+  "tr": "Diese Abbildung braucht JavaScript."
+ },
+ "a6d66b95728a": {
+  "src": "<b>\\(\\mathcal T N_{\\rm sh}^{-1}\\) is a turn.</b> It is orthogonal: \\((\\mathcal T N_{\\rm sh}^{-1})^{\\mathsf T}(\\mathcal T N_{\\rm sh}^{-1}) = N_{\\rm sh}^{-\\mathsf T}\\,\\mathcal T^{\\mathsf T}\\mathcal T\\,N_{\\rm sh}^{-1} = N_{\\rm sh}^{-\\mathsf T}\\,G\\,N_{\\rm sh}^{-1} = \\mathbb 1\\), because \\(G = N_{\\rm sh}^{\\mathsf T}N_{\\rm sh}\\). And its determinant is \\(+1\\): \\(\\det\\mathcal T/(\\det\\operatorname{diag}(\\sqrt{6/7}, \\sqrt{3/2})\\cdot\\det S) = (3/\\sqrt7)/(\\sqrt{9/7}\\cdot1) = 1\\). A 2 × 2 matrix with these two properties is a turn: its columns have length 1 and are at right angles, so the first is \\((\\cos\\alpha,\\ \\sin\\alpha)\\) for some angle \\(\\alpha\\) and the second is \\(\\pm(-\\sin\\alpha,\\ \\cos\\alpha)\\); the determinant is then \\(\\pm1\\), and \\(+1\\) picks the upper sign, which is \\(\\mathrm{Rot}(\\alpha)\\) of §7.4. [ChaosBook, <a href=\"#s-6-1\">§6.1</a>, calls such a matrix proper orthogonal.] Multiplying out,",
+  "tr": "<b>\\(\\mathcal T N_{\\rm sh}^{-1}\\) ist eine Rotation.</b> Sie ist orthogonal: \\((\\mathcal T N_{\\rm sh}^{-1})^{\\mathsf T}(\\mathcal T N_{\\rm sh}^{-1}) = N_{\\rm sh}^{-\\mathsf T}\\,\\mathcal T^{\\mathsf T}\\mathcal T\\,N_{\\rm sh}^{-1} = N_{\\rm sh}^{-\\mathsf T}\\,G\\,N_{\\rm sh}^{-1} = \\mathbb 1\\), denn \\(G = N_{\\rm sh}^{\\mathsf T}N_{\\rm sh}\\). Und ihre Determinante ist \\(+1\\): \\(\\det\\mathcal T/(\\det\\operatorname{diag}(\\sqrt{6/7}, \\sqrt{3/2})\\cdot\\det S) = (3/\\sqrt7)/(\\sqrt{9/7}\\cdot1) = 1\\). Eine 2 × 2-Matrix mit diesen beiden Eigenschaften ist eine Rotation: Ihre Spalten haben die Länge 1 und stehen senkrecht aufeinander, also ist die erste \\((\\cos\\alpha,\\ \\sin\\alpha)\\) für einen Winkel \\(\\alpha\\) und die zweite \\(\\pm(-\\sin\\alpha,\\ \\cos\\alpha)\\); die Determinante ist dann \\(\\pm1\\), und \\(+1\\) wählt das obere Vorzeichen, und das ist \\(\\mathrm{Rot}(\\alpha)\\) aus §7.4. [ChaosBook, <a href=\"#s-6-1\">§6.1</a>, nennt eine solche Matrix eigentlich orthogonal.] Ausmultipliziert:"
+ },
+ "a811253271d5": {
+  "src": "either rod can go over",
+  "tr": "jeder der beiden Stäbe kann hinüber"
+ },
+ "a84a0c9e7f78": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.10</span>Worked example: the iris strike named both ways",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">8.10</span>Rechenbeispiel: der Iris-Stoß, auf beide Arten benannt"
+ },
+ "aa39b1667cf1": {
+  "src": "Two readings follow at once:",
+  "tr": "Zwei Lesarten folgen sofort:"
+ },
+ "ac0ed70dc672": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.11</span>Straightening renames; it moves no rod",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">8.11</span>Begradigen benennt um; es bewegt keinen Stab"
+ },
+ "ac263d79fc34": {
+  "src": "Why: the lower rod, turned about a point inside itself, swings its upper end backwards; that end is the elbow, and it drags the upper rod with it. In <a href=\"#eq-7-1\">(7.1)</a> the minus sign is the \\(-C\\): without the tie there would be no backward kick.",
+  "tr": "Warum: Der untere Stab, um einen Punkt in seinem Inneren gedreht, schwingt sein oberes Ende nach hinten; dieses Ende ist der Ellbogen, und er zieht den oberen Stab mit. In <a href=\"#eq-7-1\">(7.1)</a> ist das Minuszeichen das \\(-C\\): Ohne die Kopplung gäbe es keinen Rückstoß nach hinten."
+ },
+ "ac5f7cce094f": {
+  "src": "<span class=\"pwork__k\">The working</span>Data and checks",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span>Daten und Proben"
+ },
+ "adb620bedabe": {
+  "src": "<i>Late partings below 9.8 J.</i> The words \"some of them below 9.8 J\" are in <code>tools/fig13/organiser/part5.html</code>, line 216 (page sec. 54, \"What the picture shows\"); <a href=\"#ch-20\">chapter 20</a> cites the same sentence.",
+  "tr": "<i>Späte Trennungen unter 9.8 J.</i> Die Worte „some of them below 9.8 J“ stehen in <code>tools/fig13/organiser/part5.html</code>, Zeile 216 (Seite, Abschn. 54, „What the picture shows“); <a href=\"#ch-20\">Kapitel 20</a> zitiert denselben Satz."
+ },
+ "ae03e7371d7b": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.7</span>The map can be undone",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">8.7</span>Die Abbildung lässt sich umkehren"
+ },
+ "afdbba962fe2": {
+  "src": "[ChaosBook, ch. 6 \"Lyapunov exponents\", <a href=\"#s-6-2\">§6.2</a>, eqs. (6.5) and (6.7).] The inner limit makes the twin infinitesimally close, so that its gap obeys the equations of motion linearised about the pendulum's own path; the outer limit averages the growth rate over the whole motion. A calm motion has \\(\\sigma = 0\\): by <a href=\"#eq-5-2\">(5.2)</a> its gap grows like \\(t\\), and \\((\\ln t)/t \\to 0\\). A chaotic motion has \\(\\sigma &gt; 0\\).",
+  "tr": "[ChaosBook, Kap. 6 „Lyapunov exponents“, <a href=\"#s-6-2\">§6.2</a>, Gln. (6.5) und (6.7).] Der innere Grenzwert bringt den Zwilling infinitesimal nahe heran, sodass sein Abstand den um die eigene Bahn des Pendels linearisierten Bewegungsgleichungen gehorcht; der äußere Grenzwert mittelt die Wachstumsrate über die ganze Bewegung. Eine ruhige Bewegung hat \\(\\sigma = 0\\): Nach <a href=\"#eq-5-2\">(5.2)</a> wächst ihr Abstand wie \\(t\\), und \\((\\ln t)/t \\to 0\\). Eine chaotische Bewegung hat \\(\\sigma &gt; 0\\)."
+ },
+ "b20ff4405c8e": {
+  "src": "The bright region does not stop at the iris's outer edge, 39.2 J. Chaos fades over the next factor of five in energy, as the strike's energy grows from a match for gravity to many times what gravity can trade:",
+  "tr": "Der helle Bereich endet nicht am äußeren Rand der Iris, 39.2 J. Das Chaos verblasst über den nächsten Faktor fünf in der Energie, während die Energie des Stoßes von einer Größe, die der Schwerkraft gewachsen ist, auf ein Vielfaches dessen wächst, was die Schwerkraft umsetzen kann:"
+ },
+ "b2f2e0aaa48e": {
+  "src": "The rise and fall in the last column is what Cabrera, Leonel and Marti describe for the double pendulum in general: regular motions at low energy, abundant chaos in between, regular again at high energy [arXiv:2312.13436, abstract, re-read 12 December 2026] (Inference: the shape agrees; their measure, the largest Lyapunov exponent over all states of one energy, is not the glow over the strikes, so the numbers are not comparable). The last row's 2.3 % lies almost entirely on the two streaks of <a href=\"#ch-9\">chapter 9</a>: of the chaotic strikes above 196 J, 72 % lie within 0.02 rad (1.1°) of the two lines <a href=\"#eq-9-10\">(9.10)</a> and 94 % within 0.05 rad, and none is farther than 0.10 rad (Fact: Data note 2).",
+  "tr": "Das Steigen und Fallen in der letzten Spalte ist das, was Cabrera, Leonel und Marti für das Doppelpendel allgemein beschreiben: reguläre Bewegungen bei niedriger Energie, reichlich Chaos dazwischen, wieder regulär bei hoher Energie [arXiv:2312.13436, Abstract, erneut gelesen am 12. Dezember 2026] (Folgerung: Die Form stimmt überein; ihr Maß, der größte Ljapunow-Exponent über alle Zustände einer Energie, ist nicht das Leuchten über die Stöße, daher sind die Zahlen nicht vergleichbar). Die 2.3 % der letzten Zeile liegen fast vollständig auf den beiden Streifen aus <a href=\"#ch-9\">Kapitel 9</a>: Von den chaotischen Stößen über 196 J liegen 72 % innerhalb von 0.02 rad (1.1°) der beiden Geraden <a href=\"#eq-9-10\">(9.10)</a> und 94 % innerhalb von 0.05 rad, und keiner ist weiter als 0.10 rad entfernt (Fakt: Datennotiz 2)."
+ },
+ "b3d3cf83e798": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">5.9</span>Checks",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">5.9</span>Proben"
+ },
+ "b524652fb773": {
+  "src": "<i>Speeds, second way: the shear.</i> By <a href=\"#s-7-6\">§7.6</a>, \\(p_1 - \\tfrac32p_2 = \\tfrac{7}{12}\\dot\\theta_1\\): \\(3.03 - 6.045 = -3.015\\), so \\(\\dot\\theta_1 = -3.015 \\times \\tfrac{12}{7} = -5.169\\ \\mathrm{rad/s}\\), the same. The strike lies on the side of the line <a href=\"#eq-7-2\">(7.2)</a> that starts the upper rod backwards.",
+  "tr": "<i>Geschwindigkeiten, zweiter Weg: die Scherung.</i> Nach <a href=\"#s-7-6\">§7.6</a> ist \\(p_1 - \\tfrac32p_2 = \\tfrac{7}{12}\\dot\\theta_1\\): \\(3.03 - 6.045 = -3.015\\), also \\(\\dot\\theta_1 = -3.015 \\times \\tfrac{12}{7} = -5.169\\ \\mathrm{rad/s}\\), dasselbe. Der Stoß liegt auf der Seite der Geraden <a href=\"#eq-7-2\">(7.2)</a>, die den oberen Stab rückwärts in Gang setzt."
+ },
+ "b53662068dcd": {
+  "src": "with \\(A + C = \\tfrac{11}{6}\\), \\(B + C = \\tfrac56\\), \\(I_s = \\tfrac{16}{6} = \\tfrac83\\ \\mathrm{kg\\,m^2}\\) for the equal rods. \\(\\varphi\\) is the direction of the pendulum as a whole, the upper rod counting \\(11/16\\) and the lower \\(5/16\\) because the upper rod carries more inertia about the pin. In the fold the upper rod turns back by \\(5/16\\) while the lower rod turns forward by \\(11/16\\): the backward kick of <a href=\"#ch-7\">chapter 7</a>, built into the angle.",
+  "tr": "mit \\(A + C = \\tfrac{11}{6}\\), \\(B + C = \\tfrac56\\), \\(I_s = \\tfrac{16}{6} = \\tfrac83\\ \\mathrm{kg\\,m^2}\\) für die gleichen Stäbe. \\(\\varphi\\) ist die Richtung des Pendels als Ganzes, wobei der obere Stab mit \\(11/16\\) zählt und der untere mit \\(5/16\\), weil der obere Stab mehr Trägheit um das Gelenk trägt. Bei der Faltung dreht sich der obere Stab um \\(5/16\\) zurück, während sich der untere Stab um \\(11/16\\) nach vorn dreht: der Rückstoß aus <a href=\"#ch-7\">Kapitel 7</a>, in den Winkel eingebaut."
+ },
+ "b5b00ab9c720": {
+  "src": "Share of the window",
+  "tr": "Anteil am Fenster"
+ },
+ "b75f4e9621c1": {
+  "src": "<i>Second way: the stored glow map.</i> The strike lies on the corner where four pixels of the map meet. Their glow values, read back from the stored picture, are 0.44, 0.48, 0.59 and 0.61 (Fact: Data note 5): two just below the border, two just above. The map, too, puts this strike on the border.",
+  "tr": "<i>Zweiter Weg: die gespeicherte Karte des Leuchtens.</i> Der Stoß liegt auf der Ecke, an der vier Pixel der Karte zusammentreffen. Ihre Werte des Leuchtens, aus dem gespeicherten Bild zurückgelesen, sind 0.44, 0.48, 0.59 und 0.61 (Fakt: Datennotiz 5): zwei knapp unter der Grenze, zwei knapp darüber. Auch die Karte setzt diesen Stoß auf die Grenze."
+ },
+ "b77d5d81948e": {
+  "src": "The two ways agree. The fitted slope does not: a pure exponential at \\(\\sigma = 0.829\\ \\mathrm{s^{-1}}\\) would have \\(\\bar d = 10^{-4}(e^{5.53} - 1)/5.53 = 0.0045\\) and \\(v = 0.22\\), well inside the calm side. The glow, like the clock, is set by when the gap actually gets large, bursts included, not by the average slope.",
+  "tr": "Die beiden Wege stimmen überein. Die angepasste Steigung nicht: Ein rein exponentieller Abstand mit \\(\\sigma = 0.829\\ \\mathrm{s^{-1}}\\) hätte \\(\\bar d = 10^{-4}(e^{5.53} - 1)/5.53 = 0.0045\\) und \\(v = 0.22\\), deutlich auf der ruhigen Seite. Das Leuchten wird, wie die Uhr, davon bestimmt, wann der Abstand tatsächlich groß wird, Schübe eingeschlossen, nicht von der mittleren Steigung."
+ },
+ "b7c61101e05e": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.2</span>Two new angles",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">8.2</span>Zwei neue Winkel"
+ },
+ "b7ffee1e615c": {
+  "src": "After the shear, the horizontal axis measures the upper rod's own angular speed, with the drag of the lower rod taken out. So <a href=\"#eq-7-8\">(7.8)</a> splits the strike's energy into two parts that do not mix, and each has a plain picture.",
+  "tr": "Nach der Scherung misst die waagerechte Achse die eigene Winkelgeschwindigkeit des oberen Stabs, mit herausgenommenem Mitziehen durch den unteren Stab. <a href=\"#eq-7-8\">(7.8)</a> zerlegt die Energie des Stoßes also in zwei Teile, die sich nicht mischen, und jeder hat ein anschauliches Bild."
+ },
+ "b83fa95ef627": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">7.2</span>The model: the instant after the strike",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">7.2</span>Das Modell: der Augenblick nach dem Stoß"
+ },
+ "b9752b894495": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.4</span>The two inertias ★",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">8.4</span>Die beiden Trägheiten ★"
+ },
+ "b9e41118efdf": {
+  "src": "<b>The second striker: a motor at the elbow.</b> It twists the lower rod one way and the upper rod the other with equal and opposite couples. A couple of angular impulse \\(\\hat\\ell\\) (in N·m·s) on the lower rod adds \\(\\hat\\ell\\) to \\(p_2\\); its reaction on the upper rod adds \\(-\\hat\\ell\\) to \\(p_1\\) (1.16, as in <a href=\"#ch-1\">chapter 1</a>, problem 2): \\(\\mathbf p = (-\\hat\\ell,\\ \\hat\\ell)\\). Then \\(L = 0\\), and by <a href=\"#eq-8-5\">(8.5)</a> \\(p_\\Delta = [(B + C) + (A + C)]\\,\\hat\\ell/I_s = \\hat\\ell\\):",
+  "tr": "<b>Das zweite Stoßwerk: ein Motor im Ellbogen.</b> Er verdreht den unteren Stab in die eine und den oberen in die andere Richtung, mit gleichen und entgegengesetzten Kräftepaaren. Ein Kräftepaar mit dem Drehstoß \\(\\hat\\ell\\) (in N·m·s) auf den unteren Stab addiert \\(\\hat\\ell\\) zu \\(p_2\\); seine Reaktion auf den oberen Stab addiert \\(-\\hat\\ell\\) zu \\(p_1\\) (1.16, wie in <a href=\"#ch-1\">Kapitel 1</a>, Aufgabe 2): \\(\\mathbf p = (-\\hat\\ell,\\ \\hat\\ell)\\). Dann ist \\(L = 0\\), und nach <a href=\"#eq-8-5\">(8.5)</a> \\(p_\\Delta = [(B + C) + (A + C)]\\,\\hat\\ell/I_s = \\hat\\ell\\):"
+ },
+ "ba9f92c97d62": {
+  "src": "An ellipse \\(K = G_\\pm r^2\\) reaches out to \\(r = \\sqrt{K/G_\\pm}\\) along each axis, so <b>the long axis belongs to the smaller principal value</b>. Which axis is it? Put the direction \\((\\cos22.5^\\circ, \\sin22.5^\\circ)\\) into \\(\\mathbf p^{\\mathsf T}G\\mathbf p\\): it gives \\(0.3246 = G_-\\). So the long axis is the one at 22.5° above the \\(p_1\\) axis, and",
+  "tr": "Eine Ellipse \\(K = G_\\pm r^2\\) reicht entlang jeder Achse bis \\(r = \\sqrt{K/G_\\pm}\\), also gilt: <b>Die lange Achse gehört zum kleineren Hauptwert</b>. Welche Achse ist das? Setzen Sie die Richtung \\((\\cos22.5^\\circ, \\sin22.5^\\circ)\\) in \\(\\mathbf p^{\\mathsf T}G\\mathbf p\\) ein: Das ergibt \\(0.3246 = G_-\\). Die lange Achse ist also die um 22.5° gegen die \\(p_1\\)-Achse nach oben geneigte, und"
+ },
+ "bc1601d2bc37": {
+  "src": "(expand the square: \\(Bp_1^2 - 2Cp_1p_2 + (C^2/B)p_2^2\\), and the rest is \\((A - C^2/B)p_2^2\\)). Divide by \\(2(AB - C^2)\\) and use \\((A - C^2/B)/(AB - C^2) = 1/B\\):",
+  "tr": "(multiplizieren Sie das Quadrat aus: \\(Bp_1^2 - 2Cp_1p_2 + (C^2/B)p_2^2\\), und der Rest ist \\((A - C^2/B)p_2^2\\)). Teilen Sie durch \\(2(AB - C^2)\\) und verwenden Sie \\((A - C^2/B)/(AB - C^2) = 1/B\\):"
+ },
+ "bc513c13b838": {
+  "src": "For which strikes does the <i>lower</i> rod start still? Find the line and its angle on the sheet. (Answer: second entry of \\(M_0^{-1}\\mathbf p\\) zero, \\(Ap_2 = Cp_1\\), \\(p_2 = \\tfrac38p_1\\), 20.6° above the \\(p_1\\) axis.)",
+  "tr": "Für welche Stöße bleibt der <i>untere</i> Stab zunächst in Ruhe? Bestimmen Sie die Gerade und ihren Winkel auf dem Blatt. (Antwort: zweiter Eintrag von \\(M_0^{-1}\\mathbf p\\) null, \\(Ap_2 = Cp_1\\), \\(p_2 = \\tfrac38p_1\\), 20.6° über der \\(p_1\\)-Achse.)"
+ },
+ "bc6e76749fb6": {
+  "src": "below 9.8 J",
+  "tr": "unter 9.8 J"
+ },
+ "bca7f903b2f4": {
+  "src": "For a compound double pendulum of two plates, Rafat, Wheatland and Bedding find the first chaotic orbits at an energy well below the energy at which the outer plate can turn over, and \"global chaos\" before the inner plate can rotate [Rafat, Wheatland, Bedding, <i>Dynamics of a double pendulum with distributed mass</i>, Am. J. Phys. 77 (2009), arXiv:0812.0393, §V].",
+  "tr": "Für ein physikalisches Doppelpendel aus zwei Platten finden Rafat, Wheatland und Bedding die ersten chaotischen Bahnen bei einer Energie deutlich unter der, bei der sich die äußere Platte überschlagen kann, und „globales Chaos“ (unsere Übersetzung), bevor die innere Platte rotieren kann [Rafat, Wheatland, Bedding, <i>Dynamics of a double pendulum with distributed mass</i>, Am. J. Phys. 77 (2009), arXiv:0812.0393, §V]."
+ },
+ "bec745b984f6": {
+  "src": "<i>Figure.</i> The station \"The eye, straightened\", panel \"The tie\", draws the three strikes of <a href=\"#eq-7-1\">(7.1)</a> and <a href=\"#eq-7-2\">(7.2)</a> with the sideways speeds; its numbers (\\(-2.57\\), \\(+4.29\\); \\(+1.71\\), \\(-0.86\\); \\(0.00\\), \\(+3.00\\) m/s) agree with <a href=\"#eq-7-1\">(7.1)</a>, problem 1 and <a href=\"#eq-7-2\">(7.2)</a>.",
+  "tr": "<i>Abbildung.</i> Die Station „Das Auge, begradigt“, Feld „Die Kopplung“, zeichnet die drei Stöße aus <a href=\"#eq-7-1\">(7.1)</a> und <a href=\"#eq-7-2\">(7.2)</a> mit den seitlichen Geschwindigkeiten; ihre Zahlen (\\(-2.57\\), \\(+4.29\\); \\(+1.71\\), \\(-0.86\\); \\(0.00\\), \\(+3.00\\) m/s) stimmen mit <a href=\"#eq-7-1\">(7.1)</a>, Aufgabe 1 und <a href=\"#eq-7-2\">(7.2)</a> überein."
+ },
+ "bf7af239b4e9": {
+  "src": "below 9.8 J: its tip only rocks below the pin (pin it in the station \"One strike, one point\" to watch). Their mirror partners across the \\(p_1\\) axis, \\((3.556,\\ -2)\\) and \\((-3.556,\\ 2)\\), have the same size of strike, but the middle term changes sign:",
+  "tr": "unter 9.8 J: Seine Spitze schaukelt nur unterhalb des Gelenks (halten Sie ihn in der Station „Ein Stoß, ein Punkt“ fest, um zuzusehen). Ihre Spiegelpartner bezüglich der \\(p_1\\)-Achse, \\((3.556,\\ -2)\\) und \\((-3.556,\\ 2)\\), haben denselben Stoßbetrag, aber der mittlere Term wechselt das Vorzeichen:"
+ },
+ "c0447ff2c92c": {
+  "src": "<b>Why the units do not matter for \\(\\sigma\\).</b> Measure momenta in other units; then each \\(\\delta p_i\\) is multiplied by a fixed factor \\(c\\), and the new gap \\(d'\\) lies between \\(\\min(1, c)\\,d\\) and \\(\\max(1, c)\\,d\\). Then \\(\\tfrac1t\\ln(d'/d_0')\\) differs from \\(\\tfrac1t\\ln(d/d_0)\\) by at most \\(\\tfrac1t|\\ln c|\\) plus a fixed amount from the start, which vanishes as \\(t \\to \\infty\\). So \\(\\sigma\\) is the same in every units. (Inference, from the definition; ChaosBook remark 6.1 warns that the <i>finite-time</i> stretches do depend on the choice of distance, which is why the next section says how much the parting time can move.)",
+  "tr": "<b>Warum die Einheiten für \\(\\sigma\\) keine Rolle spielen.</b> Messen Sie die Impulse in anderen Einheiten; dann wird jedes \\(\\delta p_i\\) mit einem festen Faktor \\(c\\) multipliziert, und der neue Abstand \\(d'\\) liegt zwischen \\(\\min(1, c)\\,d\\) und \\(\\max(1, c)\\,d\\). Dann unterscheidet sich \\(\\tfrac1t\\ln(d'/d_0')\\) von \\(\\tfrac1t\\ln(d/d_0)\\) höchstens um \\(\\tfrac1t|\\ln c|\\) plus einen festen Betrag vom Start, der für \\(t \\to \\infty\\) verschwindet. Also ist \\(\\sigma\\) in allen Einheiten derselbe. (Folgerung, aus der Definition; ChaosBook, Bemerkung 6.1, warnt, dass die Streckungen über <i>endliche Zeit</i> sehr wohl von der Wahl des Abstandsmaßes abhängen, weshalb der nächste Abschnitt angibt, wie weit sich die Trennzeit verschieben kann.)"
+ },
+ "c08a07fac86b": {
+  "src": "the same strike with the upper rod turned by \\(d_0\\). Both states then move by <a href=\"#eq-1-15\">(1.15)</a>, the pendulum with no friction and gravity \\(g = 9.8\\ \\mathrm{m/s^2}\\). The <b>gap</b> between the twins at time \\(t\\) is the plain distance between their four numbers,",
+  "tr": "demselben Stoß, mit dem oberen Stab um \\(d_0\\) verdreht. Beide Zustände bewegen sich dann nach <a href=\"#eq-1-15\">(1.15)</a>, das Pendel ohne Reibung und mit der Schwerkraft \\(g = 9.8\\ \\mathrm{m/s^2}\\). Der <b>Abstand</b> zwischen den Zwillingen zur Zeit \\(t\\) ist einfach der Abstand zwischen ihren vier Zahlen,"
+ },
+ "c15f0433a508": {
+  "src": "Check \\(\\mathcal T^{\\mathsf T}\\mathcal T = G\\) entry by entry with <a href=\"#eq-8-7\">(8.7)</a> and <a href=\"#eq-7-3\">(7.3)</a>. (Answer: \\(\\tfrac3{16} + \\tfrac{75}{112} = \\tfrac67\\); \\(\\tfrac3{16} - \\tfrac{165}{112} = -\\tfrac97\\); \\(\\tfrac3{16} + \\tfrac{363}{112} = \\tfrac{24}{7}\\).)",
+  "tr": "Prüfen Sie \\(\\mathcal T^{\\mathsf T}\\mathcal T = G\\) Eintrag für Eintrag mit <a href=\"#eq-8-7\">(8.7)</a> und <a href=\"#eq-7-3\">(7.3)</a>. (Lösung: \\(\\tfrac3{16} + \\tfrac{75}{112} = \\tfrac67\\); \\(\\tfrac3{16} - \\tfrac{165}{112} = -\\tfrac97\\); \\(\\tfrac3{16} + \\tfrac{363}{112} = \\tfrac{24}{7}\\).)"
+ },
+ "c164d0f51d7a": {
+  "src": "Where does the pupil's edge, \\(K = 9.8\\ \\mathrm J\\), cross the two axes of the sheet? Set \\(p_2 = 0\\) in <a href=\"#eq-1-18\">(1.18)</a>, then \\(p_1 = 0\\). Why is the pupil wider than it is tall? (Answer: \\(p_1 = \\pm\\sqrt{9.8\\cdot7/6} = \\pm3.38\\), \\(p_2 = \\pm\\sqrt{9.8\\cdot7/24} = \\pm1.69\\ \\mathrm{kg\\,m^2/s}\\); a unit of \\(p_2\\) costs four times the energy of a unit of \\(p_1\\), \\(\\tfrac{24}{7}\\) against \\(\\tfrac67\\): in <a href=\"#eq-1-17\">(1.17)</a> the coefficients of \\(p_1^2\\) and \\(p_2^2\\) are \\(B\\) and \\(A\\) over the same \\(2\\det M_0\\), and \\(A = 4B\\) for equal rods. The tilt (<a href=\"#ch-7\">chapter 7</a>) then turns the long axis 22.5° away from \\(p_1\\).)",
+  "tr": "Wo schneidet der Rand der Pupille, \\(K = 9.8\\ \\mathrm J\\), die beiden Achsen des Blatts? Setzen Sie \\(p_2 = 0\\) in <a href=\"#eq-1-18\">(1.18)</a>, dann \\(p_1 = 0\\). Warum ist die Pupille breiter als hoch? (Antwort: \\(p_1 = \\pm\\sqrt{9.8\\cdot7/6} = \\pm3.38\\), \\(p_2 = \\pm\\sqrt{9.8\\cdot7/24} = \\pm1.69\\ \\mathrm{kg\\,m^2/s}\\); eine Einheit von \\(p_2\\) kostet die vierfache Energie einer Einheit von \\(p_1\\), \\(\\tfrac{24}{7}\\) gegenüber \\(\\tfrac67\\): In <a href=\"#eq-1-17\">(1.17)</a> sind die Koeffizienten von \\(p_1^2\\) und \\(p_2^2\\) gleich \\(B\\) und \\(A\\) über demselben \\(2\\det M_0\\), und \\(A = 4B\\) für gleiche Stäbe. Die Neigung (<a href=\"#ch-7\">Kapitel 7</a>) dreht dann die lange Achse um 22.5° von \\(p_1\\) weg.)"
+ },
+ "c2b9b4dc1bec": {
+  "src": "The map \\((p_1, p_2) \\to (p_1 - \\tfrac CB p_2,\\ p_2)\\) is a <b>shear</b>, \\(S = \\bigl(\\begin{smallmatrix}1 &amp; -C/B\\\\ 0 &amp; 1\\end{smallmatrix}\\bigr)\\): it slides each row of the sheet sideways in proportion to its height, and its amount is the ratio \\(C/B = 3/2\\) of <a href=\"#eq-7-2\">(7.2)</a>.",
+  "tr": "Die Abbildung \\((p_1, p_2) \\to (p_1 - \\tfrac CB p_2,\\ p_2)\\) ist eine <b>Scherung</b>, \\(S = \\bigl(\\begin{smallmatrix}1 &amp; -C/B\\\\ 0 &amp; 1\\end{smallmatrix}\\bigr)\\): Sie verschiebt jede Zeile des Blatts seitlich proportional zu ihrer Höhe, und ihr Betrag ist das Verhältnis \\(C/B = 3/2\\) aus <a href=\"#eq-7-2\">(7.2)</a>."
+ },
+ "c2e12b25e69b": {
+  "src": "The axis \\(X = 0\\) holds the strikes with \\(L = 0\\), which give the pendulum no angular momentum about the pin, a <b>pure fold</b>: on the sheet along \\((-1,\\ 1)\\), at 135°.",
+  "tr": "Die Achse \\(X = 0\\) enthält die Stöße mit \\(L = 0\\), die dem Pendel keinen Drehimpuls um das feste Gelenk geben, eine <b>reine Faltung</b>: auf dem Blatt entlang \\((-1,\\ 1)\\), bei 135°."
+ },
+ "c30a1cf60d4f": {
+  "src": "<b>Turning the axes.</b> Let \\(\\mathbf p = \\mathrm{Rot}(\\beta)\\,\\mathbf q\\) with the rotation \\(\\mathrm{Rot}(\\beta) = \\bigl(\\begin{smallmatrix}\\cos\\beta &amp; -\\sin\\beta\\\\ \\sin\\beta &amp; \\cos\\beta\\end{smallmatrix}\\bigr)\\). Then \\(K = \\mathbf q^{\\mathsf T}\\big(\\mathrm{Rot}(\\beta)^{\\mathsf T}G\\,\\mathrm{Rot}(\\beta)\\big)\\mathbf q\\). Multiply out the matrix in brackets; its off-diagonal entry is",
+  "tr": "<b>Die Achsen drehen.</b> Sei \\(\\mathbf p = \\mathrm{Rot}(\\beta)\\,\\mathbf q\\) mit der Drehung \\(\\mathrm{Rot}(\\beta) = \\bigl(\\begin{smallmatrix}\\cos\\beta &amp; -\\sin\\beta\\\\ \\sin\\beta &amp; \\cos\\beta\\end{smallmatrix}\\bigr)\\). Dann gilt \\(K = \\mathbf q^{\\mathsf T}\\big(\\mathrm{Rot}(\\beta)^{\\mathsf T}G\\,\\mathrm{Rot}(\\beta)\\big)\\mathbf q\\). Multiplizieren Sie die Matrix in Klammern aus; ihr Nebendiagonalelement ist"
+ },
+ "c410fe8a3e89": {
+  "src": "<b>How the two are followed.</b> The twins are not solved by hand; <a href=\"#eq-1-15\">(1.15)</a> is integrated step by step on a computer, with the method and the step size stated once, in <a href=\"#ch-a\">appendix A</a> (<a href=\"#tab-A-1\">Table A.1</a>). Here only the result matters: two state curves \\(\\mathbf z(t)\\) and \\(\\mathbf z'(t)\\), and their gap \\(d(t)\\).",
+  "tr": "<b>Wie die beiden verfolgt werden.</b> Die Zwillinge werden nicht von Hand gelöst; <a href=\"#eq-1-15\">(1.15)</a> wird auf einem Computer Schritt für Schritt integriert, wobei Verfahren und Schrittweite ein einziges Mal angegeben werden, in <a href=\"#ch-a\">Anhang A</a> (<a href=\"#tab-A-1\">Tabelle A.1</a>). Hier zählt nur das Ergebnis: zwei Zustandskurven \\(\\mathbf z(t)\\) und \\(\\mathbf z'(t)\\) und ihr Abstand \\(d(t)\\)."
+ },
+ "c9331eae4270": {
+  "src": "The demand holds at \\(\\Delta = 0\\) only. At another bend \\(M(\\Delta)\\) has \\(C\\cos\\Delta\\) in place of \\(C\\) and the cross term returns; <a href=\"#ch-9\">chapter 9</a> follows the energy at every bend (<a href=\"#eq-9-7\">(9.7)</a>). For the strike, which happens at \\(\\Delta = 0\\), <a href=\"#eq-8-3\">(8.3)</a> is exact.",
+  "tr": "Die Forderung gilt nur bei \\(\\Delta = 0\\). Bei einem anderen Knick hat \\(M(\\Delta)\\) \\(C\\cos\\Delta\\) anstelle von \\(C\\), und der gemischte Term kehrt zurück; <a href=\"#ch-9\">Kapitel 9</a> verfolgt die Energie bei jedem Knick (<a href=\"#eq-9-7\">(9.7)</a>). Für den Stoß, der bei \\(\\Delta = 0\\) stattfindet, ist <a href=\"#eq-8-3\">(8.3)</a> exakt."
+ },
+ "c9563e2b770c": {
+  "src": "With the middle term gone, <a href=\"#eq-8-2\">(8.2)</a> keeps two numbers, both inertias. The first is",
+  "tr": "Ohne den mittleren Term behält <a href=\"#eq-8-2\">(8.2)</a> zwei Zahlen, beides Trägheiten. Die erste ist"
+ },
+ "ca3fba67c389": {
+  "src": "<b>A word on units.</b> <a href=\"#eq-5-1\">(5.1)</a> adds radians to \\(\\mathrm{kg\\,m^2/s}\\). It is a number only once we fix the units: radians for the angles and \\(\\mathrm{kg\\,m^2/s}\\) for the momenta of these rods (1 kg, 1 m). Another choice, say momenta in \\(\\mathrm{g\\,m^2/s}\\), would weigh the momentum differences a thousand times more. Section 5.5 shows that the exponent \\(\\sigma\\) does not depend on the units at all, and section 5.6 that the parting time moves by at most a known amount, \\(|\\ln c|/\\sigma\\) when the momenta are measured in units smaller by the factor \\(c\\).",
+  "tr": "<b>Ein Wort zu den Einheiten.</b> <a href=\"#eq-5-1\">(5.1)</a> addiert Radiant zu \\(\\mathrm{kg\\,m^2/s}\\). Eine Zahl ist das erst, wenn wir die Einheiten festlegen: Radiant für die Winkel und \\(\\mathrm{kg\\,m^2/s}\\) für die Impulse dieser Stäbe (1 kg, 1 m). Eine andere Wahl, etwa Impulse in \\(\\mathrm{g\\,m^2/s}\\), würde die Impulsdifferenzen tausendmal stärker gewichten. Abschnitt 5.5 zeigt, dass der Exponent \\(\\sigma\\) überhaupt nicht von den Einheiten abhängt, und Abschnitt 5.6, dass sich die Trennzeit höchstens um einen bekannten Betrag verschiebt, \\(|\\ln c|/\\sigma\\), wenn die Impulse in um den Faktor \\(c\\) kleineren Einheiten gemessen werden."
+ },
+ "cb85c6894d79": {
+  "src": "the pendulum hangs at \\(V = 0\\), and the energy of the motion after a strike is the strike's energy, \\(E = K\\) <a href=\"#eq-1-17\">(1.17)</a>. From then on \\(E\\) is kept (<a href=\"#s-1-10\">§1.10</a>). At every later moment \\(T \\ge 0\\), so",
+  "tr": "so hängt das Pendel bei \\(V = 0\\), und die Energie der Bewegung nach einem Stoß ist die Energie des Stoßes, \\(E = K\\) <a href=\"#eq-1-17\">(1.17)</a>. Von da an bleibt \\(E\\) erhalten (<a href=\"#s-1-10\">§1.10</a>). In jedem späteren Augenblick gilt \\(T \\ge 0\\), also"
+ },
+ "cc019aa3785a": {
+  "src": "Set it equal to the threshold <a href=\"#eq-5-4\">(5.4)</a>, \\(\\bar d = 1/\\sqrt{1000}\\), with \\(d_0 = 10^{-4}\\) and \\(t_w = 6.67\\ \\mathrm s\\), and solve for \\(\\sigma\\) (one equation in one unknown; Newton's method or a few trials): \\(\\sigma t_w = 7.81\\), so",
+  "tr": "Setzen Sie ihn gleich der Schwelle <a href=\"#eq-5-4\">(5.4)</a>, \\(\\bar d = 1/\\sqrt{1000}\\), mit \\(d_0 = 10^{-4}\\) und \\(t_w = 6.67\\ \\mathrm s\\), und lösen Sie nach \\(\\sigma\\) auf (eine Gleichung mit einer Unbekannten; Newton-Verfahren oder ein paar Versuche): \\(\\sigma t_w = 7.81\\), also"
+ },
+ "cc13e27078e5": {
+  "src": "(Subtract: \\(\\theta_2 - \\theta_1 = \\Delta\\), as it must be, whatever \\(u\\).) Differentiate in time:",
+  "tr": "(Subtrahieren Sie: \\(\\theta_2 - \\theta_1 = \\Delta\\), wie es sein muss, was auch immer \\(u\\) ist.) Leiten Sie nach der Zeit ab:"
+ },
+ "cc22e4cb89ed": {
+  "src": "<b>How long each axis is.</b> Along a turned axis the energy is \\(K = G_\\pm\\,r^2\\), where \\(G_\\pm\\) are the diagonal entries of the turned matrix, the <b>principal values</b> of \\(G\\). They are the roots of \\(\\det(G - x\\,\\mathbb 1) = 0\\), that is \\(x^2 - (G_{11} + G_{22})\\,x + \\det G = 0\\). With \\(G_{11} + G_{22} = \\tfrac{30}{7}\\) and \\(\\det G = \\tfrac67\\cdot\\tfrac{24}{7} - \\tfrac{81}{49} = \\tfrac{63}{49} = \\tfrac97\\) (equal to \\(1/(4\\det M_0)\\), as it must be for \\(G = \\tfrac12M_0^{-1}\\)):",
+  "tr": "<b>Wie lang jede Achse ist.</b> Entlang einer gedrehten Achse ist die Energie \\(K = G_\\pm\\,r^2\\), wobei \\(G_\\pm\\) die Diagonaleinträge der gedrehten Matrix sind, die <b>Hauptwerte</b> von \\(G\\). Sie sind die Nullstellen von \\(\\det(G - x\\,\\mathbb 1) = 0\\), das heißt \\(x^2 - (G_{11} + G_{22})\\,x + \\det G = 0\\). Mit \\(G_{11} + G_{22} = \\tfrac{30}{7}\\) und \\(\\det G = \\tfrac67\\cdot\\tfrac{24}{7} - \\tfrac{81}{49} = \\tfrac{63}{49} = \\tfrac97\\) (gleich \\(1/(4\\det M_0)\\), wie es für \\(G = \\tfrac12M_0^{-1}\\) sein muss):"
+ },
+ "cc98f2795220": {
+  "src": "The motion can only visit poses whose height energy the strike has paid for.",
+  "tr": "Die Bewegung kann nur Stellungen besuchen, deren Lageenergie der Stoß bezahlt hat."
+ },
+ "cd13b82a72bb": {
+  "src": "<i>5</i>Computing",
+  "tr": "<i>5</i>Rechnen"
+ },
+ "cdc3f119783d": {
+  "src": "<i>Units.</i> \\(G\\) is in \\(1/(\\mathrm{kg\\,m^2})\\), so \\(\\mathbf p^{\\mathsf T}G\\mathbf p\\) is in \\((\\mathrm{kg\\,m^2/s})^2/(\\mathrm{kg\\,m^2}) = \\mathrm J\\). \\(\\cos\\eta = -C/\\sqrt{AB}\\) is a ratio of inertias, a pure number.",
+  "tr": "<i>Einheiten.</i> \\(G\\) hat die Einheit \\(1/(\\mathrm{kg\\,m^2})\\), also hat \\(\\mathbf p^{\\mathsf T}G\\mathbf p\\) die Einheit \\((\\mathrm{kg\\,m^2/s})^2/(\\mathrm{kg\\,m^2}) = \\mathrm J\\). \\(\\cos\\eta = -C/\\sqrt{AB}\\) ist ein Verhältnis von Trägheiten, eine reine Zahl."
+ },
+ "ce17d4425e2e": {
+  "src": "Show from <a href=\"#eq-7-4\">(7.4)</a> that the lean vanishes only without the tie, and that a heavier lower rod (\\(m_2 = 3\\) kg, other values as before) leans more: compute \\(A\\), \\(B\\), \\(C\\) from <a href=\"#eq-1-5\">(1.5)</a> and \\(\\beta\\). (Answer: \\(A = \\tfrac13 + 3 = \\tfrac{10}{3}\\), \\(B = 1\\), \\(C = \\tfrac32\\); \\(\\tan2\\beta = 3/(7/3) = 9/7\\), \\(\\beta = 26.1^\\circ\\).)",
+  "tr": "Zeigen Sie mit <a href=\"#eq-7-4\">(7.4)</a>, dass die Neigung nur ohne die Kopplung verschwindet und dass ein schwererer unterer Stab (\\(m_2 = 3\\) kg, die übrigen Werte wie zuvor) stärker geneigt ist: Berechnen Sie \\(A\\), \\(B\\), \\(C\\) aus <a href=\"#eq-1-5\">(1.5)</a> und \\(\\beta\\). (Antwort: \\(A = \\tfrac13 + 3 = \\tfrac{10}{3}\\), \\(B = 1\\), \\(C = \\tfrac32\\); \\(\\tan2\\beta = 3/(7/3) = 9/7\\), \\(\\beta = 26.1^\\circ\\).)"
+ },
+ "ceefd85f61b0": {
+  "src": "\\(X^2\\) is the <b>spin energy</b>, the energy of the pendulum turning as a straight stick with the angular momentum \\(L\\); \\(Y^2\\) is the <b>fold energy</b>, the energy of bending the elbow. \\(X\\) and \\(Y\\) are in \\(\\sqrt{\\mathrm J}\\). Nothing in <a href=\"#eq-8-6\">(8.6)</a> used equal rods: it holds for any \\(A\\), \\(B\\), \\(C\\).",
+  "tr": "\\(X^2\\) ist die <b>Drehenergie</b>, die Energie des Pendels, das sich als gerader Stab mit dem Drehimpuls \\(L\\) dreht; \\(Y^2\\) ist die <b>Faltenergie</b>, die Energie des Knickens im Ellbogen. \\(X\\) und \\(Y\\) werden in \\(\\sqrt{\\mathrm J}\\) gemessen. Nichts in <a href=\"#eq-8-6\">(8.6)</a> hat gleiche Stäbe benutzt: Es gilt für beliebige \\(A\\), \\(B\\), \\(C\\)."
+ },
+ "cfb763f17ff9": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">5.7</span>How the glow and the clock relate",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">5.7</span>Wie das Leuchten und die Uhr zusammenhängen"
+ },
+ "cfde6efde983": {
+  "src": "<span class=\"pwork__k\">The working</span>Problems",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span>Aufgaben"
+ },
+ "cfe90176e131": {
+  "src": "<span class=\"psec__n\">07</span>Why the eye leans",
+  "tr": "<span class=\"psec__n\">07</span>Warum das Auge geneigt ist"
+ },
+ "d03157da2e5e": {
+  "src": "<span>5</span>How to tell order from chaos: twins",
+  "tr": "<span>5</span>Wie man Ordnung von Chaos unterscheidet: Zwillinge"
+ },
+ "d03d18feed18": {
+  "src": "Fig. 13 · classical mechanics · chaos",
+  "tr": "Abb. 13 · klassische Mechanik · Chaos"
+ },
+ "d08c1d8fafd6": {
+  "src": "The energy of a strike <a href=\"#eq-1-17\">(1.17)</a> is a quadratic form. Write it with one symmetric matrix:",
+  "tr": "Die Energie eines Stoßes <a href=\"#eq-1-17\">(1.17)</a> ist eine quadratische Form. Schreiben Sie sie mit einer symmetrischen Matrix:"
+ },
+ "d1622a8321e0": {
+  "src": "Phyein Usul, home page",
+  "tr": "Phyein Usul, Startseite"
+ },
+ "d2da2f500d32": {
+  "src": "Energy two ways.",
+  "tr": "Die Energie auf zwei Wegen."
+ },
+ "d3394a715b6a": {
+  "src": "With momenta measured in units ten times smaller (\\(c = 10\\)), how much earlier can a strike with \\(\\sigma = 2\\ \\mathrm{s^{-1}}\\) part? (Answer: at most \\(\\ln 10/2 = 1.15\\ \\mathrm s\\).)",
+  "tr": "Wenn die Impulse in zehnmal kleineren Einheiten gemessen werden (\\(c = 10\\)), um wie viel früher kann sich ein Stoß mit \\(\\sigma = 2\\ \\mathrm{s^{-1}}\\) trennen? (Antwort: höchstens \\(\\ln 10/2 = 1.15\\ \\mathrm s\\).)"
+ },
+ "d355746e3e11": {
+  "src": "<b>Why it holds, in one sentence.</b> The glow and the clock read the same gap, so a strike whose twins reach 0.1 just before the end of the watch has a mean gap just at the border, wherever the bursts fall.",
+  "tr": "<b>Warum es gilt, in einem Satz.</b> Leuchten und Uhr lesen denselben Abstand, also hat ein Stoß, dessen Zwillinge 0.1 kurz vor dem Ende der Beobachtung erreichen, einen mittleren Abstand genau an der Grenze, wo immer die Schübe liegen."
+ },
+ "d3e312c0eb08": {
+  "src": "<i>No tie.</i> \\(C = 0\\): <a href=\"#eq-7-1\">(7.1)</a> gives \\(\\dot\\theta_1 = 0\\) (no backward kick), <a href=\"#eq-7-4\">(7.4)</a> gives \\(\\beta = 0\\), <a href=\"#eq-7-7\">(7.7)</a> gives \\(\\eta = 90^\\circ\\).",
+  "tr": "<i>Keine Kopplung.</i> \\(C = 0\\): <a href=\"#eq-7-1\">(7.1)</a> liefert \\(\\dot\\theta_1 = 0\\) (kein Rückstoß nach hinten), <a href=\"#eq-7-4\">(7.4)</a> liefert \\(\\beta = 0\\), <a href=\"#eq-7-7\">(7.7)</a> liefert \\(\\eta = 90^\\circ\\)."
+ },
+ "d4ff54d54057": {
+  "src": "D. Tong, <i>Classical Dynamics</i> (Cambridge lecture notes), <a href=\"#s-4-5\">§4.5</a> (action-angle variables, the steady rates behind <a href=\"#eq-5-2\">(5.2)</a>), <a href=\"https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf\">https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf</a>. Read by the derivation-check thread; cited through <a href=\"#eq-4-11\">(4.11)</a>.",
+  "tr": "D. Tong, <i>Classical Dynamics</i> (Cambridge-Vorlesungsskript), <a href=\"#s-4-5\">§4.5</a> (Wirkungs- und Winkelvariablen, die gleichmäßigen Raten hinter <a href=\"#eq-5-2\">(5.2)</a>), <a href=\"https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf\">https://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf</a>. Gelesen vom Thread, der die Herleitungen prüfte; zitiert über <a href=\"#eq-4-11\">(4.11)</a>."
+ },
+ "d6bf17dc683f": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.3</span>Choosing \\(u\\): the energies must not mix",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">8.3</span>Die Wahl von \\(u\\): Die Energien dürfen sich nicht mischen"
+ },
+ "d6c7fbeab524": {
+  "src": "The ratio \\(C/B = 3/2\\) comes back in section 7.6 as the amount of a shear.",
+  "tr": "Das Verhältnis \\(C/B = 3/2\\) kehrt in Abschnitt 7.6 als Betrag einer Scherung wieder."
+ },
+ "d70fb8bda9a3": {
+  "src": "<i>The determinant two ways.</i> \\(\\det\\mathcal T\\) from <a href=\"#eq-8-7\">(8.7)</a>: \\(\\tfrac{\\sqrt3}{4}\\cdot\\tfrac{11\\sqrt{21}}{28} + \\tfrac{\\sqrt3}{4}\\cdot\\tfrac{5\\sqrt{21}}{28} = \\tfrac{16\\sqrt{63}}{112} = \\tfrac{3\\sqrt7}{7} = \\tfrac{3}{\\sqrt7}\\), as <a href=\"#eq-8-8\">(8.8)</a>.",
+  "tr": "<i>Die Determinante auf zwei Wegen.</i> \\(\\det\\mathcal T\\) aus <a href=\"#eq-8-7\">(8.7)</a>: \\(\\tfrac{\\sqrt3}{4}\\cdot\\tfrac{11\\sqrt{21}}{28} + \\tfrac{\\sqrt3}{4}\\cdot\\tfrac{5\\sqrt{21}}{28} = \\tfrac{16\\sqrt{63}}{112} = \\tfrac{3\\sqrt7}{7} = \\tfrac{3}{\\sqrt7}\\), wie <a href=\"#eq-8-8\">(8.8)</a>."
+ },
+ "d77d7d95f611": {
+  "src": "New momenta, <a href=\"#eq-8-5\">(8.5)</a>: \\(L = 3.03 + 4.03 = 7.06\\ \\mathrm{kg\\,m^2/s}\\) and \\(p_\\Delta = (11\\times4.03 - 5\\times3.03)/16 = (44.33 - 15.15)/16 = 1.824\\ \\mathrm{kg\\,m^2/s}\\).",
+  "tr": "Neue Impulse, <a href=\"#eq-8-5\">(8.5)</a>: \\(L = 3.03 + 4.03 = 7.06\\ \\mathrm{kg\\,m^2/s}\\) und \\(p_\\Delta = (11\\times4.03 - 5\\times3.03)/16 = (44.33 - 15.15)/16 = 1.824\\ \\mathrm{kg\\,m^2/s}\\)."
+ },
+ "d7e6ed71188a": {
+  "src": "There is a reason for that wobble. Our twins differ only in the angle \\(\\theta_1\\), and every strike starts hanging, at a point of the reversal's fixed set (the planes \\(\\theta_1, \\theta_2 \\in \\{0, \\pi\\}\\), <a href=\"#eq-1-20\">(1.20)</a>). A torus that crosses this set is carried onto itself by the reversal, so its actions take the same value at \\((\\theta, \\mathbf p)\\) and at \\((-\\theta, \\mathbf p)\\); at \\(\\theta = 0\\) their slope along \\(\\theta_1\\) is zero. A twin shifted only in \\(\\theta_1\\) therefore starts on the <i>same</i> torus to first order: \\(\\delta\\mathbf J\\) is of order \\(d_0^2 = 10^{-8}\\), and the steady drift of <a href=\"#eq-5-2\">(5.2)</a> is that much smaller. What is left is the bounded wobble of a shifted phase. A twin shifted in a momentum would drift at the steady rate of <a href=\"#eq-5-2\">(5.2)</a>. (Derivation: the symmetry argument above; measured on calm strikes in <a href=\"#ch-17\">chapter 17</a>, §17.5.)",
+  "tr": "Dieses Wackeln hat einen Grund. Unsere Zwillinge unterscheiden sich nur im Winkel \\(\\theta_1\\), und jeder Stoß startet hängend, in einem Punkt der Fixpunktmenge der Umkehrung (der Ebenen \\(\\theta_1, \\theta_2 \\in \\{0, \\pi\\}\\), <a href=\"#eq-1-20\">(1.20)</a>). Ein Torus, der diese Menge schneidet, wird von der Umkehrung auf sich selbst abgebildet, sodass seine Wirkungsvariablen bei \\((\\theta, \\mathbf p)\\) und bei \\((-\\theta, \\mathbf p)\\) denselben Wert annehmen; bei \\(\\theta = 0\\) ist ihre Steigung entlang \\(\\theta_1\\) null. Ein Zwilling, der nur in \\(\\theta_1\\) verschoben ist, startet daher in erster Ordnung auf <i>demselben</i> Torus: \\(\\delta\\mathbf J\\) ist von der Ordnung \\(d_0^2 = 10^{-8}\\), und die gleichmäßige Drift aus <a href=\"#eq-5-2\">(5.2)</a> ist entsprechend kleiner. Was bleibt, ist das beschränkte Wackeln einer verschobenen Phase. Ein in einem Impuls verschobener Zwilling würde mit der gleichmäßigen Rate aus <a href=\"#eq-5-2\">(5.2)</a> driften. (Herleitung: das Symmetrieargument oben; gemessen an ruhigen Stößen in <a href=\"#ch-17\">Kapitel 17</a>, §17.5.)"
+ },
+ "d929322e4b16": {
+  "src": "Fig.",
+  "tr": "Abb."
+ },
+ "da05037a4341": {
+  "src": "This page",
+  "tr": "Diese Seite"
+ },
+ "dbc90d076125": {
+  "src": "P. Cvitanović et al., <i>ChaosBook.org</i>, <a href=\"#ch-6\">chapter 6</a>, <a href=\"#s-6-1\">§6.1</a> (before eq. (6.2): \"A matrix R is orthogonal if RᵀR = 1, and proper orthogonal if det R = +1\"; used for Rot; the two-line proof that such a 2 × 2 matrix is a turn is in <a href=\"#s-8-9\">§8.9</a>), <a href=\"https://chaosbook.org/chapters/Lyapunov.pdf\">https://chaosbook.org/chapters/Lyapunov.pdf</a>. Read in this thread; the sentence re-read in the cold read, 12 Dec 2026.",
+  "tr": "P. Cvitanović et al., <i>ChaosBook.org</i>, <a href=\"#ch-6\">Kapitel 6</a>, <a href=\"#s-6-1\">§6.1</a> (vor Gl. (6.2): „Eine Matrix R ist orthogonal, wenn RᵀR = 1, und eigentlich orthogonal, wenn det R = +1“ (unsere Übersetzung); verwendet für Rot; der zweizeilige Beweis, dass eine solche 2 × 2-Matrix eine Drehung ist, steht in <a href=\"#s-8-9\">§8.9</a>), <a href=\"https://chaosbook.org/chapters/Lyapunov.pdf\">https://chaosbook.org/chapters/Lyapunov.pdf</a>. In diesem Thread gelesen; der Satz beim kalten Lesen am 12. Dez. 2026 erneut gelesen."
+ },
+ "dc378fec3499": {
+  "src": "<b><a href=\"#tab-6-1\">Table 6.1</a></b> The glow map (921 600 strikes, 6.67 s each) counted by the energy of the strike. Fact: page sec. 5; data handle in Data note 2.",
+  "tr": "<b><a href=\"#tab-6-1\">Tabelle 6.1</a></b> Die Karte des Leuchtens (921 600 Stöße, je 6.67 s), gezählt nach der Energie des Stoßes. Fakt: Seite, Abschn. 5; Datenbeleg in Datennotiz 2."
+ },
+ "de0cbe8be689": {
+  "src": "Energy gives every strike a length, \\(\\|\\mathbf p\\|^2 = K(\\mathbf p) = \\mathbf p^{\\mathsf T}G\\,\\mathbf p\\), and so it also gives an angle between two strikes, through the product \\(\\langle\\mathbf p, \\mathbf q\\rangle = \\mathbf p^{\\mathsf T}G\\,\\mathbf q\\) (the cosine of the angle is the product divided by the two lengths, as for ordinary arrows). Measured this way, the unit twist of the upper rod, \\((1,\\ 0)\\), and the unit twist of the lower rod, \\((0,\\ 1)\\), stand at the angle \\(\\eta\\) with",
+  "tr": "Die Energie gibt jedem Stoß eine Länge, \\(\\|\\mathbf p\\|^2 = K(\\mathbf p) = \\mathbf p^{\\mathsf T}G\\,\\mathbf p\\), und damit auch einen Winkel zwischen zwei Stößen, über das Produkt \\(\\langle\\mathbf p, \\mathbf q\\rangle = \\mathbf p^{\\mathsf T}G\\,\\mathbf q\\) (der Kosinus des Winkels ist das Produkt geteilt durch die beiden Längen, wie bei gewöhnlichen Pfeilen). So gemessen stehen die Einheitsdrehung des oberen Stabs, \\((1,\\ 0)\\), und die Einheitsdrehung des unteren Stabs, \\((0,\\ 1)\\), unter dem Winkel \\(\\eta\\) mit"
+ },
+ "df0f8f70c35b": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">5.2</span>The model: twins and their gap",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">5.2</span>Das Modell: Zwillinge und ihr Abstand"
+ },
+ "df78536ba71e": {
+  "src": "Chaotic by the glow (\\(v &gt; 0.5\\))",
+  "tr": "Chaotisch nach dem Leuchten (\\(v &gt; 0.5\\))"
+ },
+ "e02f15612ae0": {
+  "src": "The same \\(\\mathcal T\\) can be built from three simple moves, which is one way to animate it and no more. <a href=\"#ch-7\">Chapter 7</a>, <a href=\"#eq-7-8\">(7.8)</a>, wrote \\(K = \\tfrac67(p_1 - \\tfrac32p_2)^2 + \\tfrac32p_2^2\\): the shear \\(S = \\bigl(\\begin{smallmatrix}1 &amp; -3/2\\\\ 0 &amp; 1\\end{smallmatrix}\\bigr)\\) followed by the stretch \\(\\operatorname{diag}(\\sqrt{6/7},\\ \\sqrt{3/2})\\) (the matrix with these two numbers on its diagonal and zeros off it) already makes \\(K\\) a sum of squares. Call the product of the two moves \\(N_{\\rm sh} = \\operatorname{diag}(\\sqrt{6/7},\\ \\sqrt{3/2})\\,S\\); then \\(N_{\\rm sh}^{\\mathsf T}N_{\\rm sh} = G\\), so \\(N_{\\rm sh}\\) is one of the matrices \\(N\\) of §8.8. Write \\(\\mathcal T = (\\mathcal T N_{\\rm sh}^{-1})\\,N_{\\rm sh}\\). What is left to show is that the factor \\(\\mathcal T N_{\\rm sh}^{-1}\\) is a turn.",
+  "tr": "Dasselbe \\(\\mathcal T\\) lässt sich aus drei einfachen Schritten aufbauen; das ist eine Möglichkeit, es zu animieren, und nicht mehr. <a href=\"#ch-7\">Kapitel 7</a>, <a href=\"#eq-7-8\">(7.8)</a>, schrieb \\(K = \\tfrac67(p_1 - \\tfrac32p_2)^2 + \\tfrac32p_2^2\\): Die Scherung \\(S = \\bigl(\\begin{smallmatrix}1 &amp; -3/2\\\\ 0 &amp; 1\\end{smallmatrix}\\bigr)\\), gefolgt von der Streckung \\(\\operatorname{diag}(\\sqrt{6/7},\\ \\sqrt{3/2})\\) (der Matrix mit diesen beiden Zahlen auf der Diagonale und Nullen außerhalb), macht \\(K\\) bereits zu einer Summe von Quadraten. Nennen Sie das Produkt der beiden Schritte \\(N_{\\rm sh} = \\operatorname{diag}(\\sqrt{6/7},\\ \\sqrt{3/2})\\,S\\); dann ist \\(N_{\\rm sh}^{\\mathsf T}N_{\\rm sh} = G\\), also ist \\(N_{\\rm sh}\\) eine der Matrizen \\(N\\) aus §8.8. Schreiben Sie \\(\\mathcal T = (\\mathcal T N_{\\rm sh}^{-1})\\,N_{\\rm sh}\\). Zu zeigen bleibt, dass der Faktor \\(\\mathcal T N_{\\rm sh}^{-1}\\) eine Rotation ist."
+ },
+ "e09b89f9b82f": {
+  "src": "<b>Where 0.5 sits.</b> We call a strike <b>chaotic by the glow</b> when \\(v &gt; 0.5\\). Put \\(v = \\tfrac12\\) into <a href=\"#eq-5-3\">(5.3)</a>:",
+  "tr": "<b>Wo 0.5 liegt.</b> Wir nennen einen Stoß <b>chaotisch nach dem Leuchten</b>, wenn \\(v &gt; 0.5\\). Setzen Sie \\(v = \\tfrac12\\) in <a href=\"#eq-5-3\">(5.3)</a> ein:"
+ },
+ "e12405816168": {
+  "src": "For the pupil's edge, \\(K = 9.8\\ \\mathrm J\\), the semi-axes are \\(\\sqrt{9.8/0.3246} = 5.49\\) and \\(\\sqrt{9.8/3.961} = 1.57\\ \\mathrm{kg\\,m^2/s}\\), the numbers quoted in chapter 6. This is the lean of the eye: along 22.5° a strike carries the least energy for its size.",
+  "tr": "Für den Rand der Pupille, \\(K = 9.8\\ \\mathrm J\\), sind die Halbachsen \\(\\sqrt{9.8/0.3246} = 5.49\\) und \\(\\sqrt{9.8/3.961} = 1.57\\ \\mathrm{kg\\,m^2/s}\\), die in Kapitel 6 genannten Zahlen. Das ist die Neigung des Auges: Entlang 22.5° trägt ein Stoß für seine Größe die geringste Energie."
+ },
+ "e26adb2adc92": {
+  "src": "<i>First way: the clock, through <a href=\"#eq-5-9\">(5.9)</a>.</i> Read the exponent off the parting time as if the gap were a pure exponential, \\(\\sigma = 6.908/5.99 = 1.153\\ \\mathrm{s^{-1}}\\), so \\(\\sigma t_w = 7.69\\). Then <a href=\"#eq-5-9\">(5.9)</a> gives \\(\\bar d = 10^{-4}\\,(e^{7.69} - 1)/7.69 = 0.0283\\), and <a href=\"#eq-5-3\">(5.3)</a> gives \\(v = \\ln 28.3/\\ln 1000 = 0.48\\). The gap at the end of the watch, \\(10^{-4}e^{7.69} = 0.22\\), is below the cap, so <a href=\"#eq-5-9\">(5.9)</a> applies. The clock says: just below the border.",
+  "tr": "<i>Erster Weg: die Uhr, über <a href=\"#eq-5-9\">(5.9)</a>.</i> Lesen Sie den Exponenten an der Trennzeit ab, als wäre der Abstand rein exponentiell, \\(\\sigma = 6.908/5.99 = 1.153\\ \\mathrm{s^{-1}}\\), also \\(\\sigma t_w = 7.69\\). Dann liefert <a href=\"#eq-5-9\">(5.9)</a> \\(\\bar d = 10^{-4}\\,(e^{7.69} - 1)/7.69 = 0.0283\\), und <a href=\"#eq-5-3\">(5.3)</a> liefert \\(v = \\ln 28.3/\\ln 1000 = 0.48\\). Der Abstand am Ende der Beobachtung, \\(10^{-4}e^{7.69} = 0.22\\), liegt unter der Kappung, also gilt <a href=\"#eq-5-9\">(5.9)</a>. Die Uhr sagt: knapp unter der Grenze."
+ },
+ "e29be5165ce5": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.5</span>The new momenta",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">8.5</span>Die neuen Impulse"
+ },
+ "e475d9830496": {
+  "src": "Give the lower rod alone a twist: two equal and opposite sideways blows on it, close together, which turn it without pushing it as a whole. Such a pair (a couple) does work only when \\(\\theta_2\\) changes, so by <a href=\"#eq-1-16\">(1.16)</a> it adds to \\(p_2\\) and nothing to \\(p_1\\) (<a href=\"#ch-1\">chapter 1</a>, problem 2). Take the twist that gives \\(\\mathbf p = (0,\\ 1)\\ \\mathrm{kg\\,m^2/s}\\). Multiply by \\(M_0^{-1}\\), which picks out its second column:",
+  "tr": "Versetzen Sie dem unteren Stab allein eine Drehung: zwei gleich große, entgegengesetzte seitliche Schläge dicht nebeneinander, die ihn drehen, ohne ihn als Ganzes zu verschieben. Ein solches Paar (ein Kräftepaar) verrichtet nur Arbeit, wenn sich \\(\\theta_2\\) ändert, also fügt es nach <a href=\"#eq-1-16\">(1.16)</a> etwas zu \\(p_2\\) hinzu und nichts zu \\(p_1\\) (<a href=\"#ch-1\">Kapitel 1</a>, Aufgabe 2). Nehmen Sie die Drehung, die \\(\\mathbf p = (0,\\ 1)\\ \\mathrm{kg\\,m^2/s}\\) ergibt. Multiplizieren Sie mit \\(M_0^{-1}\\), was dessen zweite Spalte herausgreift:"
+ },
+ "e66a35e4593e": {
+  "src": "There is a second way to remove the cross term, without turning: complete the square in the numerator of <a href=\"#eq-1-17\">(1.17)</a>,",
+  "tr": "Es gibt einen zweiten Weg, den gemischten Term zu beseitigen, ohne Drehung: Ergänzen Sie im Zähler von <a href=\"#eq-1-17\">(1.17)</a> quadratisch,"
+ },
+ "e6c254174f4c": {
+  "src": "<b>Why the eye is long and tilted.</b> The ellipses of <a href=\"#eq-6-1\">(6.1)</a> are long and lean by 22.5°. Along the long axis a strike carries the least energy for its size, so a pendulum can be struck hardest there and still stay in the pupil. Why the ellipses lean at all is a property of the machine, the tie \\(C\\) between the rods; <a href=\"#ch-7\">chapter 7</a> traces it.",
+  "tr": "<b>Warum das Auge lang und geneigt ist.</b> Die Ellipsen aus <a href=\"#eq-6-1\">(6.1)</a> sind lang und um 22.5° geneigt. Entlang der langen Achse trägt ein Stoß für seine Größe die geringste Energie, sodass ein Pendel dort am stärksten gestoßen werden kann und trotzdem in der Pupille bleibt. Warum die Ellipsen überhaupt geneigt sind, ist eine Eigenschaft der Maschine, der Kopplung \\(C\\) zwischen den Stäben; <a href=\"#ch-7\">Kapitel 7</a> verfolgt sie."
+ },
+ "e708e5af37f5": {
+  "src": "What it allows",
+  "tr": "Was sie erlaubt"
+ },
+ "e7359225e320": {
+  "src": "<b>Each threshold is an ellipse.</b> \\(K\\) is a quadratic form in \\(\\mathbf p\\) <a href=\"#eq-1-18\">(1.18)</a>, so the strikes of one energy lie on an ellipse centred on the hanging pendulum (<a href=\"#eq-2-4\">(2.4)</a>). The three thresholds are three nested ellipses of the same shape, scaled by \\(\\sqrt{9.8} : \\sqrt{29.4} : \\sqrt{39.2} = 1 : 1.73 : 2\\).",
+  "tr": "<b>Jede Schwelle ist eine Ellipse.</b> \\(K\\) ist eine quadratische Form in \\(\\mathbf p\\) <a href=\"#eq-1-18\">(1.18)</a>, also liegen die Stöße einer Energie auf einer Ellipse um das hängende Pendel (<a href=\"#eq-2-4\">(2.4)</a>). Die drei Schwellen sind drei ineinanderliegende Ellipsen derselben Form, skaliert mit \\(\\sqrt{9.8} : \\sqrt{29.4} : \\sqrt{39.2} = 1 : 1.73 : 2\\)."
+ },
+ "e94b18c6211a": {
+  "src": "<i>II</i>Twins and the eye",
+  "tr": "<i>II</i>Zwillinge und das Auge"
+ },
+ "e9e4e8fa4d89": {
+  "src": "Take a strike \\(\\mathbf p = (p_1, p_2)\\) of the hanging pendulum (<a href=\"#ch-1\">chapter 1</a>). Its state just after the strike is \\(\\mathbf z(0) = (0, 0, p_1, p_2)\\). The twin starts at",
+  "tr": "Nehmen Sie einen Stoß \\(\\mathbf p = (p_1, p_2)\\) des hängenden Pendels (<a href=\"#ch-1\">Kapitel 1</a>). Sein Zustand unmittelbar nach dem Stoß ist \\(\\mathbf z(0) = (0, 0, p_1, p_2)\\). Der Zwilling startet bei"
+ },
+ "ea0c9444ecbd": {
+  "src": "the moment of inertia of the straight stick about the pin. Check: a uniform stick of mass \\(2\\ \\mathrm{kg}\\) and length \\(2\\ \\mathrm m\\) about its end has \\(\\tfrac13(2)(2)^2 = \\tfrac83\\ \\mathrm{kg\\,m^2}\\).",
+  "tr": "das Trägheitsmoment des geraden Stocks um das Gelenk. Probe: Ein homogener Stock der Masse \\(2\\ \\mathrm{kg}\\) und der Länge \\(2\\ \\mathrm m\\) hat um sein Ende \\(\\tfrac13(2)(2)^2 = \\tfrac83\\ \\mathrm{kg\\,m^2}\\)."
+ },
+ "ebdcdfb9d0e5": {
+  "src": "<i>6</i>Data log",
+  "tr": "<i>6</i>Datenprotokoll"
+ },
+ "ecdd2ee0f917": {
+  "src": "<i>Integrator.</i> Fourth-order Runge–Kutta in 64-bit arithmetic (page sec. 4 and 41); <a href=\"#ch-a\">appendix A</a>.",
+  "tr": "<i>Integrator.</i> Runge-Kutta-Verfahren vierter Ordnung in 64-Bit-Arithmetik (Seite, Abschn. 4 und 41); <a href=\"#ch-a\">Anhang A</a>."
+ },
+ "ed5046f332da": {
+  "src": "<b>Why it holds, in one sentence.</b> The tie makes each rod's push drive the other backwards, and the shear is the bookkeeping that takes this drag out, so both routes must give the same speeds and the same energy.",
+  "tr": "<b>Warum es gilt, in einem Satz.</b> Die Kopplung lässt den Stoß auf jeden Stab den anderen rückwärts treiben, und die Scherung ist die Buchführung, die dieses Mitziehen herausnimmt, also müssen beide Wege dieselben Geschwindigkeiten und dieselbe Energie ergeben."
+ },
+ "ee6233daee41": {
+  "src": "<span class=\"psec__n\">06</span>The eye: pupil and iris",
+  "tr": "<span class=\"psec__n\">06</span>Das Auge: Pupille und Iris"
+ },
+ "eefed38ef624": {
+  "src": "Inference: if such layers exist below 9.8 J, they are thin and their exponents are small, so a 6.67 s watch with a \\(10^{-4}\\) rad twin does not see them (by <a href=\"#s-5-7\">§5.7</a> the glow needs \\(\\sigma \\gtrsim 1.2\\ \\mathrm{s^{-1}}\\)). Either way the pupil is calm <b>on this map</b>, which is not the same as calm by a law of the pendulum. Opinion: below 39.2 J, going over the top is not the cause of chaos; it is what makes chaos fast enough for a 6.67 s watch to see.",
+  "tr": "Folgerung: Falls es solche Schichten unter 9.8 J gibt, sind sie dünn und ihre Exponenten klein, sodass eine 6.67-s-Beobachtung mit einem um \\(10^{-4}\\) rad versetzten Zwilling sie nicht sieht (nach <a href=\"#s-5-7\">§5.7</a> braucht das Leuchten \\(\\sigma \\gtrsim 1.2\\ \\mathrm{s^{-1}}\\)). So oder so ist die Pupille <b>auf dieser Karte</b> ruhig, was nicht dasselbe ist wie ruhig nach einem Gesetz des Pendels. Meinung: Unter 39.2 J ist das Überschlagen nicht die Ursache des Chaos; es macht das Chaos schnell genug, dass eine 6.67-s-Beobachtung es sieht."
+ },
+ "ef1d488adeb8": {
+  "src": "<i>Measured numbers.</i> 5.5 % chaotic by the glow (page sec. 4); slope 0.829 per second, parting at 5.99 s, burst scatter \\(e^{0.6}\\) (page sec. 41, handle <code>notes/fig13/collection/films/audit/a4_gaps.py</code>); the calm strike at 75.6 J grew seventeenfold in 958 s with log-log slope about 0.35 (page sec. 41, handle <code>notes/fig13/collection/films/audit/AUDIT.md</code> item 7). Copied from the page; not checked here. <code>a4_gaps.py</code> fits the line <code>np.polyfit(tw, ln gap, 1)</code> over 0 to 5.99 s (7191 steps of 1/1200 s) and prints only its slope, the predicted time and the scatter; the intercept is printed nowhere and no output file is stored (searched 12 December 2026), so <a href=\"#s-5-6\">§5.6</a> leaves the cause of the 2.3 s miss open. The numbers belong to the film's pixels: the chaotic strike is (−5.996, 2.000), 75.33 J, stored t* = 5.9925 s; the calm one (4.001, −3.004), 75.56 J (AUDIT.md items 5 and 6; the exact strikes (−6, 2) and (4, −3) both have 75.43 J).",
+  "tr": "<i>Gemessene Zahlen.</i> 5.5 % chaotisch nach dem Leuchten (Seite, Abschn. 4); Steigung 0.829 pro Sekunde, Trennung bei 5.99 s, Streuung der Schübe \\(e^{0.6}\\) (Seite, Abschn. 41, Beleg <code>notes/fig13/collection/films/audit/a4_gaps.py</code>); der ruhige Stoß bei 75.6 J wuchs in 958 s auf das Siebzehnfache, mit einer doppelt logarithmischen Steigung von etwa 0.35 (Seite, Abschn. 41, Beleg <code>notes/fig13/collection/films/audit/AUDIT.md</code>, Punkt 7). Von der Seite übernommen; hier nicht geprüft. <code>a4_gaps.py</code> passt die Gerade <code>np.polyfit(tw, ln gap, 1)</code> über 0 bis 5.99 s an (7191 Schritte von 1/1200 s) und gibt nur ihre Steigung, die vorhergesagte Zeit und die Streuung aus; der Achsenabschnitt wird nirgends ausgegeben, und keine Ausgabedatei ist gespeichert (gesucht am 12. Dezember 2026), daher lässt <a href=\"#s-5-6\">§5.6</a> die Ursache der Abweichung um 2.3 s offen. Die Zahlen gehören zu den Pixeln des Films: Der chaotische Stoß ist (−5.996, 2.000), 75.33 J, gespeichertes t* = 5.9925 s; der ruhige (4.001, −3.004), 75.56 J (AUDIT.md, Punkte 5 und 6; die exakten Stöße (−6, 2) und (4, −3) haben beide 75.43 J)."
+ },
+ "ef6b462855e1": {
+  "src": "<i>←</i>The story",
+  "tr": "<i>←</i>Die Geschichte"
+ },
+ "f165fe8391b6": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.8</span>Why this map and no other",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">8.8</span>Warum diese Abbildung und keine andere"
+ },
+ "f1c1dfbf468a": {
+  "src": "Both numbers watch the same gap; the glow averages it over a fixed 6.67 s, the clock records when it crosses 0.1. To link them, take the simplest chaotic gap, \\(d(t) = d_0\\,e^{\\sigma t}\\), which stays below the cap 1 for the whole watch. Its time mean over \\(t_w\\) is",
+  "tr": "Beide Zahlen beobachten denselben Abstand; das Leuchten mittelt ihn über feste 6.67 s, die Uhr hält fest, wann er 0.1 überschreitet. Um sie zu verbinden, nehmen Sie den einfachsten chaotischen Abstand, \\(d(t) = d_0\\,e^{\\sigma t}\\), der während der ganzen Beobachtung unter der Kappung 1 bleibt. Sein zeitlicher Mittelwert über \\(t_w\\) ist"
+ },
+ "f52114053e82": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">6.3</span>The pupil: no ridge can be crossed",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">6.3</span>Die Pupille: kein Grat kann überquert werden"
+ },
+ "f5cbdf6bfb51": {
+  "src": "Contents",
+  "tr": "Inhalt"
+ },
+ "f6f34dcbe878": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.12</span>Checks",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">8.12</span>Kontrollen"
+ },
+ "f72f0eda6052": {
+  "src": "Simulations",
+  "tr": "Simulationen"
+ },
+ "f7ab6ace003f": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">5.8</span>Worked example: one strike, read by the clock and by the glow",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">5.8</span>Durchgerechnetes Beispiel: ein Stoß, gelesen mit der Uhr und mit dem Leuchten"
+ },
+ "f7d431d1b1a9": {
+  "src": "The same pendulum, struck the same way, is \"3.03 and 4.03 of twist\" in one description and \"9.35 J of spin and 22.81 J of fold\" in the other. Its direction on the straightened map, \\(\\tan^{-1}(4.776/3.057) = 57.4^\\circ\\) from pure spin, is the angle <a href=\"#ch-9\">chapter 9</a> needs.",
+  "tr": "Dasselbe Pendel, auf dieselbe Weise gestoßen, ist in der einen Beschreibung „3.03 und 4.03 an Drall“ und in der anderen „9.35 J Drehung und 22.81 J Faltung“. Seine Richtung auf der begradigten Karte, \\(\\tan^{-1}(4.776/3.057) = 57.4^\\circ\\) von der reinen Drehung entfernt, ist der Winkel, den <a href=\"#ch-9\">Kapitel 9</a> braucht."
+ },
+ "f9127617f369": {
+  "src": "Twist the upper rod alone, \\(\\mathbf p = (1,\\ 0)\\ \\mathrm{kg\\,m^2/s}\\). Find the angular speeds just after the strike and show that the tip starts backwards at 0.86 m/s. (Answer: \\((12/7, -18/7)\\ \\mathrm{rad/s}\\); tip \\(l_1\\dot\\theta_1 + l_2\\dot\\theta_2 = 1.714 - 2.571 = -0.857\\ \\mathrm{m/s}\\).)",
+  "tr": "Drehen Sie den oberen Stab allein, \\(\\mathbf p = (1,\\ 0)\\ \\mathrm{kg\\,m^2/s}\\). Bestimmen Sie die Winkelgeschwindigkeiten unmittelbar nach dem Stoß und zeigen Sie, dass die Spitze mit 0.86 m/s rückwärts startet. (Antwort: \\((12/7, -18/7)\\ \\mathrm{rad/s}\\); Spitze \\(l_1\\dot\\theta_1 + l_2\\dot\\theta_2 = 1.714 - 2.571 = -0.857\\ \\mathrm{m/s}\\).)"
+ },
+ "f9fba267b854": {
+  "src": "<i>Glow of the worked example.</i> Read back from <code>public/images/fig13/chaos-map-rods-P20.png</code> with the conventions of <code>coldread/recount_shares.py</code> (pixel centres as in <code>chaos_map.py</code>, v = (alpha/255)^(1/0.8), checked against the red channel, which is linear in v). Around (−6, 2): pixels (531, 323), (532, 323), (531, 324), (532, 324) at p = (−6.028, 2.028), (−5.972, 2.028), (−6.028, 1.972), (−5.972, 1.972) have v = 0.607, 0.481, 0.443, 0.589 (alpha 171, 142, 133, 167). Around (4, −3): pixels (711–712, 413–414) all have alpha 0, v = 0. The map's step (1/2400 s) is half the step of <code>a4_gaps.py</code> (1/1200 s), and its pixels are 0.028 kg m²/s off the strike; the parting time is sensitive to that (the pixel at p₁ = −6.004 parts at 6.08 s, AUDIT.md item 6), so the agreement is \"on the border\", not a digit.",
+  "tr": "<i>Leuchten des durchgerechneten Beispiels.</i> Zurückgelesen aus <code>public/images/fig13/chaos-map-rods-P20.png</code> mit den Konventionen von <code>coldread/recount_shares.py</code> (Pixelmitten wie in <code>chaos_map.py</code>, v = (alpha/255)^(1/0.8), geprüft am Rotkanal, der linear in v ist). Um (−6, 2): Die Pixel (531, 323), (532, 323), (531, 324), (532, 324) bei p = (−6.028, 2.028), (−5.972, 2.028), (−6.028, 1.972), (−5.972, 1.972) haben v = 0.607, 0.481, 0.443, 0.589 (alpha 171, 142, 133, 167). Um (4, −3): Die Pixel (711–712, 413–414) haben alle alpha 0, v = 0. Der Schritt der Karte (1/2400 s) ist halb so groß wie der von <code>a4_gaps.py</code> (1/1200 s), und ihre Pixel liegen 0.028 kg m²/s neben dem Stoß; die Trennzeit reagiert darauf empfindlich (das Pixel bei p₁ = −6.004 trennt sich bei 6.08 s, AUDIT.md, Punkt 6), daher lautet die Übereinstimmung „an der Grenze“, nicht auf eine Stelle genau."
+ },
+ "fa4cfb634e17": {
+  "src": "<i>Figures.</i> The station \"The eye, straightened\" draws the change of angles, the twelve strikes of 20 J (a tilted squashed ring as struck, a round ring named by spin and fold), the three moves of <a href=\"#eq-8-9\">(8.9)</a> applied to the whole plane, and the two strikers and the propeller; its maps are the glow and long-watch maps redrawn by <code>tools/fig13/spin_fold.py</code> with no pendulum run again (page, station note). The station's own captions write \\(\\mu\\) or \\(\\mu_f\\) for \\(I_b\\) and \\(I\\) for \\(I_s\\); <a href=\"#ch-b\">appendix B</a> brings them to this notation.",
+  "tr": "<i>Abbildungen.</i> Die Station „Das Auge, begradigt“ zeichnet den Wechsel der Winkel, die zwölf Stöße zu 20 J (ein geneigter, gestauchter Ring wie gestoßen, ein runder Ring, benannt nach Drehung und Faltung), die drei Schritte aus <a href=\"#eq-8-9\">(8.9)</a>, angewandt auf die ganze Ebene, sowie die beiden Stoßwerke und den Propeller; ihre Karten sind die Karten des Leuchtens und der langen Beobachtung, neu gezeichnet von <code>tools/fig13/spin_fold.py</code>, ohne dass ein Pendel erneut gerechnet wurde (Seite, Stationsnotiz). Die eigenen Bildunterschriften der Station schreiben \\(\\mu\\) oder \\(\\mu_f\\) für \\(I_b\\) und \\(I\\) für \\(I_s\\); <a href=\"#ch-b\">Anhang B</a> überführt sie in diese Notation."
+ },
+ "fa60a8b6c763": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">8.6</span>The energy as a sum of two squares",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">8.6</span>Die Energie als Summe zweier Quadrate"
+ },
+ "fa9ad98127ef": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">5.6</span>The parting time: a clock",
+  "tr": "<span class=\"pwork__k\">Die Rechnung</span><span class=\"psub__n\">5.6</span>Die Trennzeit: eine Uhr"
+ },
+ "fcd277e7b3d7": {
+  "src": "<i>Figure.</i> The station \"One strike, one point\" draws the eye and, under the button \"Energy limits\" in the bar under the main figure, the three ellipses of <a href=\"#eq-6-1\">(6.1)</a>; how to use these controls belongs to <a href=\"#ch-b\">appendix B</a>.",
+  "tr": "<i>Abbildung.</i> Die Station „Ein Stoß, ein Punkt“ zeichnet das Auge und, unter der Schaltfläche „Energiegrenzen“ in der Leiste unter der Hauptabbildung, die drei Ellipsen aus <a href=\"#eq-6-1\">(6.1)</a>; wie diese Bedienelemente benutzt werden, gehört in <a href=\"#ch-b\">Anhang B</a>."
+ },
+ "fd0403d14549": {
+  "src": "using \\(2\\sin\\beta\\cos\\beta = \\sin2\\beta\\) and \\(\\cos^2\\beta - \\sin^2\\beta = \\cos2\\beta\\). It vanishes, and the turned axes are the axes of the ellipse, when",
+  "tr": "mit \\(2\\sin\\beta\\cos\\beta = \\sin2\\beta\\) und \\(\\cos^2\\beta - \\sin^2\\beta = \\cos2\\beta\\). Es verschwindet, und die gedrehten Achsen sind die Achsen der Ellipse, wenn"
+ },
+ "fd42ed4bd660": {
+  "src": "A chaotic strike has \\(\\sigma = 1.2\\) per second. Use <a href=\"#eq-5-8\">(5.8)</a> to estimate its parting time. By what factor does the gap grow in one more second? (Answer: \\(6.91/1.2 = 5.76\\ \\mathrm s\\); \\(e^{1.2} = 3.32\\).)",
+  "tr": "Ein chaotischer Stoß hat \\(\\sigma = 1.2\\) pro Sekunde. Schätzen Sie mit <a href=\"#eq-5-8\">(5.8)</a> seine Trennzeit ab. Um welchen Faktor wächst der Abstand in einer weiteren Sekunde? (Antwort: \\(6.91/1.2 = 5.76\\ \\mathrm s\\); \\(e^{1.2} = 3.32\\).)"
+ },
+ "fd9aacf04d85": {
+  "src": "Every point of the straightened map is the same strike as before, on the same pendulum, followed by the same equations <a href=\"#eq-1-15\">(1.15)</a> with the same gravity, and it keeps its glow; only its name changes. There is even a machine whose own controls give these names: a striking machine with two strikers.",
+  "tr": "Jeder Punkt der begradigten Karte ist derselbe Stoß wie zuvor, am selben Pendel, verfolgt mit denselben Gleichungen <a href=\"#eq-1-15\">(1.15)</a> bei derselben Schwerkraft, und er behält sein Leuchten; nur sein Name ändert sich. Es gibt sogar eine Maschine, deren eigene Bedienelemente diese Namen liefern: eine Stoßmaschine mit zwei Stoßwerken."
+ }
+}

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- written by tools/fig13/story_build.py from notes/fig13/readability/chapters/: do not edit by hand -->
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطوات الحساب للجزء I،‏ الأسس · رسوم السبيروغراف في فضاء الزخم</title>
+    <meta name="description" content="الاشتقاقات والملاحق والبيانات خلف الشكل 13،‏ رسوم السبيروغراف في فضاء الزخم: كل معادلة مكتوبة بتفاصيلها،‏ وكيف نشأ كل رقم،‏ وكل مجموعة بيانات.">
+    <meta name="theme-color" content="#f5f1ea">
+    <link rel="stylesheet" href="../../../styles/motion.css">
+    <link rel="stylesheet" href="../../../styles/sim.rtl.css">
+    <link rel="stylesheet" href="../../../styles/fold.rtl.css"><link rel="stylesheet" href="../../../styles/i18n.css"><link rel="alternate" hreflang="en" href="https://phyeinusul.com/simulations/fig13/working-i.html" /><link rel="alternate" hreflang="de" href="https://phyeinusul.com/de/simulations/fig13/working-i.html" /><link rel="alternate" hreflang="ar" href="https://phyeinusul.com/ar/simulations/fig13/working-i.html" /><link rel="alternate" hreflang="x-default" href="https://phyeinusul.com/simulations/fig13/working-i.html" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../../styles/fig13-story.css">
+
+    <link rel="stylesheet" href="../../../fonts/arabic.css" />
+    <script src="../../../scripts/i18n/strings-ar.js"></script>
+    <meta name="translated-from" content="English public/simulations/fig13/working-i.html, commit unknown" />
+  </head>
+<body data-tex="near" data-bracket-fit data-f13-sub data-f13page="working-i">
+    <header class="sim-top">
+            <span style="display:inline-flex;align-items:center;gap:14px"><a href="../../index.html" aria-label="Phyein Usul،‏ الصفحة الرئيسية" style="display:inline-block;line-height:0"><img src="../../../images/phyein-usul-mark.svg" alt="Phyein Usul" width="87" height="48"></a><a href="../../simulations.html">→ جميع المحاكاة</a></span>
+            <nav class="sim-nav" aria-label="المحاكيات">
+                <span>الشكل</span>
+                <a href="../Circular Wave Interference Visualization.html">1</a>
+                <a href="../Double Pendulum.html">2</a>
+                <a href="../Interactive Double-Slit Experiment Visualization.html">3</a>
+                <a href="../Transverse and longitudinal waves.html">4</a>
+                <a href="../water-wave.html">5</a>
+                <a href="../wave-interference.html">6</a>
+                <a href="../phasor-sums.html">7</a>
+                <a href="../draw-decompose.html">8</a>
+                <a href="../driven-oscillator.html">9</a>
+                <a href="../wind-turbine.html">10</a>
+                <a href="../pendulum-control.html">11</a> <a href="../../../simulations/guinness-kaggle.html">12</a> <a href="../momentum-spirographs.html" aria-current="page">13</a> <a href="../../../simulations/schrodinger-sphere.html">14</a> <a href="../../../simulations/resonant-tunnelling.html">15</a> <a href="../../../simulations/guinness-cart-control.html">16</a> <a href="../../../simulations/living-scenes.html">17</a>
+            </nav><span class="lang-switch" role="group" aria-label="اللغة" translate="no"><a href="../../../simulations/fig13/working-i.html" hreflang="en" lang="en">English</a> · <a href="../../../de/simulations/fig13/working-i.html" hreflang="de" lang="de">Deutsch</a> · <a href="../../../ar/simulations/fig13/working-i.html" hreflang="ar" lang="ar" dir="rtl" aria-current="page">العربية</a></span>
+        </header>
+    <noscript><p style="padding:16px">يحتاج هذا الشكل إلى JavaScript.</p></noscript>
+
+    <main class="sim f13page">
+        <div class="sim__head">
+            <p class="sim__num">الشكل 13 · الميكانيك الكلاسيكي · الفوضى</p>
+            <h1>خطوات الحساب<span class="dot">.</span></h1>
+        </div>
+
+        <nav class="f13menu f13menu--sub" data-fold-bar aria-label="هذه الصفحة">
+            <div class="f13menu__cats"><a href="../momentum-spirographs.html"><i>→</i>القصة</a><a href="working-i.html" aria-current="true"><i>I</i>الأسس</a><a href="working-ii.html"><i>II</i>التوأمان والعين</a><a href="working-iii.html"><i>III</i>الضربات القويّة،‏ وقضبانٌ أخرى،‏ والطرف</a><a href="working-iv.html"><i>IV</i>المدارات المغلقة،‏ والفراشة،‏ والالتقاط</a><a href="working-v.html"><i>V</i>زمن الافتراق</a><a href="working-vi.html"><i>VI</i>الطاقة العالية،‏ والحدّ الفاصل،‏ والمراقبة الطويلة</a><a href="computing.html"><i>5</i>الحساب</a><a href="data-log.html"><i>6</i>سجلّ البيانات</a></div>
+        </nav>
+
+        <p class="f13sub__lede">الجبر الذي تقوم عليه فصول هذا الجزء من القصة،‏ مكتوبًا بتفاصيله. كل جزءٍ أدناه مطويّ: المس أحدها لتفتحه؛ ويرجع كل فصلٍ برابطٍ إلى موضعه في القصة.</p>
+
+        <article class="paper" id="paper">
+<div class="paper__grid">
+<nav class="paper__toc" aria-label="المحتويات">
+<p>المحتويات</p>
+<ol>
+<li><a href="#wk-0"><span>0</span>ما الذي تنظر إليه</a></li>
+<li><a href="#wk-1"><span>1</span>الآلة</a></li>
+<li><a href="#wk-2"><span>2</span>الضربة وورقة الضربات</a></li>
+<li><a href="#wk-3"><span>3</span>التأرجحات الصغيرة</a></li>
+<li><a href="#wk-4"><span>4</span>فضاء الطور في فصلٍ واحد</a></li>
+</ol>
+</nav>
+<div class="paper__body">
+
+<div class="story-part" id="wkpart-i">
+<p class="story-part__k">الجزء I</p>
+<h2 class="story-part__t">الأسس</h2>
+</div>
+
+<section class="psec is-story" id="wk-0">
+<h3><span class="psec__n">00</span>ما الذي تنظر إليه</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-0">العودة إلى القصة</a></p>
+<h4 id="s-0-4" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">0.4</span>كلماتٌ تُستعمل بمعنى واحد فقط</h4>
+<table class="ptab">
+<thead><tr><th>الكلمة</th><th>معناها</th></tr></thead>
+<tbody>
+<tr><td>الضربة</td><td>يتلقّى نوّاسٌ معلّق الزخمين \((p_1, p_2)\)؛ وكذلك النقطة \((p_1, p_2)\) نفسها</td></tr>
+<tr><td>الصدمة</td><td>اصطدامٌ واحد في نقطةٍ واحدة؛ ويمكن أن تتألّف الضربة من صدمتين</td></tr>
+<tr><td>الاقتران</td><td>\(C\)،‏ العطالة التي تربط القضيبين</td></tr>
+<tr><td>الورقة،‏ النافذة،‏ الخلية</td><td>مستوي جميع الضربات؛ الجزء المرسوم منه،‏ \(|p_1| \le 35.56\ \mathrm{kg\,m^2/s}\) (\(\tfrac{16}{9}\) من 20،‏ بشكل الشاشة) و⁠\(|p_2| \le 20\ \mathrm{kg\,m^2/s}\)؛ واحدٌ من رسومه البالغ عددها \(10 \times 10\)</td></tr>
+<tr><td>التوأمان</td><td>نوّاسٌ ونسخته التي بدأت والقضيب العلوي مُدارٌ أبعد بمقدار \(10^{-4}\) rad (\(\theta_1\) أكبر بمقدار \(10^{-4}\))</td></tr>
+<tr><td>افترقا</td><td>بلغت الفجوة بين التوأمين 0.1 ضمن المراقبة؛ ويُقال دائمًا مع ذكر المراقبة</td></tr>
+<tr><td>فوضوي (بمقياس التوهّج)</td><td>قيمة التوهّج \(v &gt; 0.5\) على خريطة التوهّج ذات ⁦6.67 s⁩ (\(v\) في <a href="#s-0-5">⁦§0.5⁩</a>)،‏ أي أنّ متوسّط فجوة التوأمين \(\bar d\) أكبر من 0.032 (<a href="#ch-5">الفصل 5</a>)؛ وهي عبارةٌ عن الخريطة،‏ لا عن النوّاس. وليست الاختبار نفسه الذي تعنيه «افترقا»</td></tr>
+<tr><td>خريطة التوهّج،‏ خريطة النافذة،‏ خريطة القرص</td><td>921 600 ضربة رُوقبت ⁦6.67 s⁩؛ 8 294 400 ضربة رُوقبت ⁦958 s⁩ (افترق منها ⁦42.13 %⁩)؛ 823 471 ضربة حتى ⁦600 J⁩ رُوقبت ⁦3900 s⁩ (افترق منها ⁦16.93 %⁩)</td></tr>
+<tr><td>العين؛ البؤبؤ،‏ القزحية؛ الخطّ اللامع</td><td>الشكل الذي يُرى على أيّ خريطة؛ الضربات دون ⁦9.8 J⁩ والضربات من 9.8 إلى ⁦39.2 J⁩؛ الخطّان المؤلّفان من ضرباتٍ قريبة من الحدّ</td></tr>
+<tr><td>الدوران،‏ الطيّ؛ الانثناء؛ مطويّ،‏ يعبر الانطواء</td><td>دوران النوّاس كلّه؛ حركةٌ تغيّر الانثناء (<a href="#ch-8">الفصل 8</a>)؛ الزاوية \(\Delta = \theta_2 - \theta_1\) عند المرفق؛ الوضعيّة \(\Delta = \pi\)،‏ والقضيب السفلي مطويٌّ على امتداد العلوي؛ الانثناء يعبر \(\pi\) (<a href="#ch-9">الفصل 9</a>)</td></tr>
+<tr><td>الأرضيّة،‏ الوامض،‏ الصفحة،‏ الكتاب،‏ الجدار</td><td>سطح طاقة؛ الومضة \(\theta_1 = 0\)،‏ \(\dot\theta_1 &gt; 0\)؛ صورة طاقةٍ واحدة عليها؛ الصفحات مكدّسة؛ الضربات في الكتاب</td></tr>
+<tr><td>وامض الاصطفاف</td><td>ومضةٌ ثانية،‏ في اللحظات التي يصطفّ فيها القضيبان: يعبر الانثناء \(\Delta\) مضاعفًا لـ⁠\(2\pi\) وهو يتزايد (\(\dot\Delta &gt; 0\)) (<a href="#ch-12">الفصل 12</a>)</td></tr>
+<tr><td>الجزر،‏ البحر</td><td>حلقاتٌ مغلقة من نقاط الوامض؛ نقاطٌ متناثرة</td></tr>
+</tbody>
+</table>
+<p>كلّ كلمةٍ لاحقة تُعرَّف حيث تظهر أوّل مرّة (القائمة الكاملة للكلمات: ملاحظة البيانات 2).</p>
+<h4 id="s-0-5" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">0.5</span>الرموز</h4>
+<p>للرمز الواحد معنى واحد في القصة كلّها. ويُعرَّف كلّ رمزٍ من جديد حيث يظهر أوّل مرّة؛ وهذا الجدول للمراجعة. الحروف الغامقة متّجهات (\(\boldsymbol\theta = (\theta_1, \theta_2)\)،‏ \(\mathbf p = (p_1, p_2)\))،‏ والنقطة معدّل تغيّرٍ بالنسبة إلى الزمن.</p>
+<p><b>الآلة،‏ الضربة،‏ الطاقات (الفصول من 1 إلى 3)</b></p>
+<table class="ptab">
+<thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th><th>الفصل</th></tr></thead>
+<tbody>
+<tr><td>θ₁, θ₂</td><td>زاوية القضيب العلوي،‏ السفلي عن الشاقول نحو الأسفل</td><td>rad</td><td>1</td></tr>
+<tr><td><b>θ</b></td><td>(θ₁, θ₂)</td><td>rad</td><td>1</td></tr>
+<tr><td>Δ</td><td>انثناء المرفق،‏ Δ = θ₂ − θ₁</td><td>rad</td><td>1</td></tr>
+<tr><td>θ̄</td><td>الزاوية الوسطى،‏ (θ₁ + θ₂)/2</td><td>rad</td><td>11</td></tr>
+<tr><td>m₁, m₂; l₁, l₂</td><td>الكتلتان؛ طولا القضيبين</td><td>kg؛ m</td><td>1</td></tr>
+<tr><td>a₁, a₂</td><td>بُعد مركز كتلة القضيب تحت مِفصله العلوي</td><td>m</td><td>1</td></tr>
+<tr><td>I₁, I₂</td><td>عزم عطالة القضيب حول مركزه</td><td>kg·m²</td><td>1</td></tr>
+<tr><td>g</td><td>تسارع الثقالة،‏ ⁦9.8 m/s²⁩</td><td>m/s²</td><td>1</td></tr>
+<tr><td>x, y, h</td><td>الإحداثي الأفقي (نحو اليمين)،‏ والشاقولي (نحو الأسفل)؛ الارتفاع h = −y</td><td>m</td><td>1</td></tr>
+<tr><td>ζ</td><td>الموضع العقدي لنقطة،‏ ζ = y + i x؛ الطرف ζ = l₁e^{iθ₁} + l₂e^{iθ₂}</td><td>m</td><td>2</td></tr>
+<tr><td><b>r</b>_c1, <b>r</b>_c2, <b>r</b>_e, <b>r</b>_P</td><td>موضع المركزين،‏ والمرفق،‏ ونقطةٍ مضروبة</td><td>m</td><td>1</td></tr>
+<tr><td><b>e</b>_i, <b>e</b>′_i</td><td>(sin θ_i, cos θ_i), (cos θ_i, −sin θ_i)</td><td>1</td><td>1</td></tr>
+<tr><td>O</td><td>النقطة التي يُؤخذ حولها زخمٌ زاوي</td><td></td><td>1</td></tr>
+<tr><td>A, B, C</td><td>عطالات T؛ C هو <b>الاقتران</b></td><td>kg·m²</td><td>1</td></tr>
+<tr><td>M(Δ), M₀</td><td>مصفوفة الكتلة؛ M₀ = M(0)،‏ الوضعيّة المتدلّية</td><td>kg·m²</td><td>1</td></tr>
+<tr><td>det M(Δ)</td><td>AB − C²cos²Δ</td><td>kg²·m⁴</td><td>1</td></tr>
+<tr><td>U₁, U₂</td><td>طاقتا الارتفاع،‏ U₁ = g(m₁a₁ + m₂l₁)،‏ U₂ = g m₂a₂</td><td>J</td><td>1</td></tr>
+<tr><td>U</td><td>diag(U₁, U₂)،‏ مصفوفة الصلابة للتأرجحات الصغيرة</td><td>J</td><td>3</td></tr>
+<tr><td>T</td><td>الطاقة الحركية (T₁،‏ T₂ لكلّ قضيب)</td><td>J</td><td>1</td></tr>
+<tr><td>V</td><td>طاقة الارتفاع،‏ <b>V = U₁(1 − cos θ₁) + U₂(1 − cos θ₂)</b>،‏ صفرٌ في الوضع المتدلّي</td><td>J</td><td>1</td></tr>
+<tr><td>𝓛</td><td>اللاغرانجيان،‏ T − V</td><td>J</td><td>1</td></tr>
+<tr><td>p₁, p₂; <b>p</b></td><td>الزخمان المرافقان لـ θ₁،‏ θ₂</td><td>kg·m²/s</td><td>1</td></tr>
+<tr><td>P</td><td>مصفوفة (<b>n</b>_s <b>n</b>_b) للتحويل من (θ₁, θ₂) إلى زاويتي الدوران والانثناء،‏ det P = 1</td><td>1</td><td>8</td></tr>
+<tr><td>L</td><td>p₁ + p₂،‏ الزخم الزاوي للنوّاس كلّه حول المِفصل</td><td>kg·m²/s</td><td>1</td></tr>
+<tr><td>ℓ</td><td>الزخم الزاوي لقضيبٍ واحد حول نقطة (★ للبرهان فقط)</td><td>kg·m²/s</td><td>1</td></tr>
+<tr><td>H</td><td>دالّة هاملتون،‏ T + V بدلالة (θ, p)</td><td>J</td><td>1</td></tr>
+<tr><td>E</td><td>الطاقة الكلّية للحركة،‏ E = T + V (فمع V = 0 في الوضع المتدلّي،‏ <b>E = K لكلّ ضربة</b>)</td><td>J</td><td>1</td></tr>
+<tr><td><b>z</b></td><td>الحالة،‏ (θ₁, θ₂, p₁, p₂)</td><td>rad،‏ kg·m²/s</td><td>1</td></tr>
+<tr><td>R</td><td>الانعكاس: العكس الزمني المعتاد (θ, p, t) → (θ, −p, −t) متبوعًا بالمرآة (θ, p) → (−θ, −p) (والعمليتان تتبادلان)،‏ إذن (θ, p, t) → (−θ, p, −t)؛ المجموعة الثابتة: المستويات الأربعة (θ₁, θ₂) ∈ {0, π}²</td><td></td><td>1</td></tr>
+<tr><td><b>F</b>(t)</td><td>قوّة الصدمة</td><td>N</td><td>1</td></tr>
+<tr><td>Q_i</td><td>القوّة المعمّمة،‏ <b>F</b>·∂<b>r</b>_P/∂θ_i</td><td>N·m</td><td>1</td></tr>
+<tr><td>Ĵ</td><td>دفع الصدمة،‏ ∫<b>F</b> dt (دائمًا مع القبّعة)</td><td>N·s</td><td>1</td></tr>
+<tr><td>t_b</td><td>مدّة الصدمة (t_b → 0)</td><td>s</td><td>1</td></tr>
+<tr><td>r</td><td>بُعد نقطةٍ مضروبة تحت المِفصل أو تحت المرفق</td><td>m</td><td>1</td></tr>
+<tr><td>K(p₁, p₂)</td><td>الطاقة التي تعطيها الضربة للنوّاس المتدلّي،‏ ½ <b>p</b>ᵀM₀⁻¹<b>p</b></td><td>J</td><td>1</td></tr>
+<tr><td>K_min(p₂)</td><td>أرخص ضربةٍ بقيمةٍ معطاة لـ p₂،‏ (3/2)p₂² للقضيبين المتساويين</td><td>J</td><td>2</td></tr>
+<tr><td>N_c</td><td>عدد الخلايا في كلّ ضلعٍ من الورقة (10 افتراضيًّا)</td><td>1</td><td>2</td></tr>
+<tr><td>ω₁, ω₂</td><td>الترددات الزاوية للأنماط الطبيعية في التأرجحات الصغيرة،‏ ω₁ &lt; ω₂</td><td>rad/s</td><td>3</td></tr>
+<tr><td>t₀</td><td>وحدة الزمن الطبيعية √(l₁/g)،‏ ⁦0.31944 s⁩ لـ l₁ = ⁦1 m⁩</td><td>s</td><td>3</td></tr>
+</tbody>
+</table>
+<p><b>فضاء الطور والتوأمان (الفصلان 4 و5)</b></p>
+<table class="ptab">
+<thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th><th>الفصل</th></tr></thead>
+<tbody>
+<tr><td>Φ(t)</td><td>المصفوفة اليعقوبية للتدفّق،‏ ∂<b>z</b>(t)/∂<b>z</b>(0)</td><td>مختلطة</td><td>4</td></tr>
+<tr><td>𝒫</td><td>تطبيق بوانكاريه (تطبيق العودة) لوامض</td><td></td><td>4</td></tr>
+<tr><td>D𝒫</td><td>المصفوفة اليعقوبية لـ 𝒫</td><td></td><td>4</td></tr>
+<tr><td>ψ₁, ψ₂</td><td>زاويتان على طارة (الإيقاعان)</td><td>rad</td><td>4</td></tr>
+<tr><td>Ω₁, Ω₂</td><td>معدّلاتهما</td><td>rad/s</td><td>4</td></tr>
+<tr><td>J₁, J₂</td><td>متغيّرات الفعل (الكمّيات المحفوظة التي تعلّم الطارة)</td><td>J·s</td><td>4</td></tr>
+<tr><td>d(t)</td><td>الفجوة بين التوأمين،‏ √(δθ₁² + δθ₂² + δp₁² + δp₂²)،‏ تُجمع فيها الزوايا بالراديان والزخوم بـ kg·m²/s أعدادًا مجرّدة</td><td>مختلطة (انظر <a href="#s-5-2">⁦§5.2⁩</a>)</td><td>5</td></tr>
+<tr><td>d(0) = d₀</td><td>الفجوة الابتدائية بين التوأمين،‏ 10⁻⁴ (إزاحة θ₁ بمقدار 10⁻⁴ rad) على كلّ خريطة</td><td>وحدات d (هنا إزاحةٌ زاويّة صِرفة)</td><td>5</td></tr>
+<tr><td>d̄</td><td>المتوسّط الزمني لـ min(1, d(t)) على مدى المراقبة</td><td>مختلطة</td><td>5</td></tr>
+<tr><td>v</td><td>قيمة التوهّج،‏ clip(ln(⁦1000 d⁩̄)/ln 1000, 0, 1)</td><td>1</td><td>5</td></tr>
+<tr><td>σ</td><td>أكبر أُسّ ليابونوف (تعريفه بالنهاية في الفصل 5)</td><td>1/s</td><td>5</td></tr>
+<tr><td>t*</td><td>زمن الافتراق،‏ أوّل t يكون عنده d(t) ≥ 0.1</td><td>s</td><td>5</td></tr>
+<tr><td>t_w</td><td>مدّة المراقبة: ⁦6.67 s⁩ (خريطة التوهّج)؛ 31.9،‏ 95.8،‏ 319،‏ ⁦958 s⁩ (100،‏ 300،‏ 1000،‏ ⁦3000 t⁩₀)؛ ⁦3900 s⁩ (خريطة القرص)؛ وغيرها يُذكر حيث يُستعمل</td><td>s</td><td>5</td></tr>
+<tr><td>Δt</td><td>الخطوة الزمنية: خطوة التكامل (<a href="#ch-5">الفصل 5</a>)؛ وفي <a href="#ch-14">الفصل 14</a> خطوة المتحكّم،‏ ⁦1.108 ms⁩</td><td>s</td><td>5, 14</td></tr>
+<tr><td>n*</td><td>عدد الخطوات عند الافتراق،‏ t* = n* Δt</td><td>1</td><td>20</td></tr>
+</tbody>
+</table>
+<p><b>العين،‏ وميلها،‏ والدوران والطيّ (الفصول من 6 إلى 10)</b></p>
+<table class="ptab">
+<thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th><th>الفصل</th></tr></thead>
+<tbody>
+<tr><td>G</td><td>½M₀⁻¹،‏ إذن K = <b>p</b>ᵀG<b>p</b></td><td>1/(kg·m²)</td><td>2</td></tr>
+<tr><td>G₊, G₋</td><td>القيم الرئيسية لـ G (3.961 و0.3246 للقضيبين المتساويين)</td><td>1/(kg·m²)</td><td>2</td></tr>
+<tr><td>β</td><td>ميل المحور الطويل لقطعٍ ناقص متساوي الطاقة فوق المحور p₁ (⁦22.5°⁩ للقضيبين المتساويين)</td><td>rad (° في النصّ)</td><td>2</td></tr>
+<tr><td>η</td><td>الزاوية بين المحورين p₁ وp₂ حين تُرسم الورقة على محوري الدوران والطيّ،‏ cos η = −C/√(AB) (⁦138.6°⁩)</td><td>rad</td><td>7</td></tr>
+<tr><td>S</td><td>القصّ [[1, −C/B], [0, 1]]</td><td>1</td><td>7</td></tr>
+<tr><td>Rot(·)</td><td>مصفوفة الدوران بالزاوية الواردة بين القوسين</td><td>1</td><td>7</td></tr>
+<tr><td>φ</td><td>زاوية الدوران،‏ زاوية النوّاس ككلّ،‏ φ = [(A+C)θ₁ + (B+C)θ₂]/I_s</td><td>rad</td><td>8</td></tr>
+<tr><td>u</td><td>وزنٌ حرّ في اشتقاق φ،‏ θ₁ = φ + uΔ؛ والاختيار هو u = −(B+C)/I_s</td><td>1</td><td>8</td></tr>
+<tr><td><b>n</b>_s, <b>n</b>_b</td><td>اتجاه الدوران (1, 1) واتجاه الانثناء (u, 1 + u) في المستوي θ</td><td>1</td><td>8</td></tr>
+<tr><td>I_s</td><td>A + B + ⁦2C⁩،‏ عطالة النوّاس ممسوكًا مستقيمًا (8/⁦3 kg⁩·m²)</td><td>kg·m²</td><td>8</td></tr>
+<tr><td>I_f</td><td>A + B − ⁦2C⁩،‏ العطالة وهو مطويّ على نفسه (2/⁦3 kg⁩·m²)</td><td>kg·m²</td><td>8</td></tr>
+<tr><td>I(Δ)</td><td>A + B + ⁦2C⁩ cos Δ،‏ العطالة حول المِفصل عند الانثناء Δ</td><td>kg·m²</td><td>9</td></tr>
+<tr><td>I_b, I_b(Δ)</td><td>عطالة الانثناء: (AB − C²)/I_s = 7/⁦96 kg⁩·m²؛ وعند أيّ انثناء det M(Δ)/I(Δ)</td><td>kg·m²</td><td>8</td></tr>
+<tr><td>p_φ, p_Δ</td><td>زخما الدوران والانثناء؛ p_φ = L</td><td>kg·m²/s</td><td>8</td></tr>
+<tr><td>X, Y</td><td>إحداثيّا الدوران والطيّ لضربة،‏ X = L/√(⁦2I⁩_s)،‏ Y = p_Δ/√(⁦2I⁩_b)؛ K = X² + Y²</td><td>√J</td><td>8</td></tr>
+<tr><td>𝒯</td><td>تطبيق التقويم،‏ (X, Y) = 𝒯<b>p</b></td><td>√J/(kg·m²/s)</td><td>8</td></tr>
+<tr><td>ℓ̂</td><td>الدفع الزاوي لمحرّك المرفق</td><td>N·m·s</td><td>8</td></tr>
+<tr><td>χ</td><td>زاوية الضربة عن الدوران الصِّرف على المحورين (X, Y): X = √E cos χ،‏ Y = √E sin χ</td><td>rad (° في النصّ)</td><td>9</td></tr>
+<tr><td>χ_s</td><td>زاوية الخطّ اللامع،‏ cos²χ_s = I_f/I_s (⁦60°⁩ للقضيبين المتساويين)؛ الخطّان اللامعان عند ±χ_s،‏ π ± χ_s</td><td>rad</td><td>9</td></tr>
+<tr><td>ε</td><td>مقدار هزّة الثقالة عند الطاقة العالية،‏ ε = 2(U₁ + U₂)/E</td><td>1</td><td>9</td></tr>
+<tr><td>μ</td><td>نسبة الكتلتين m₂/m₁</td><td>1</td><td>10</td></tr>
+<tr><td>λ</td><td>نسبة الطولين l₂/l₁</td><td>1</td><td>10</td></tr>
+<tr><td>λ_max</td><td>نسبة الطولين التي ينفتح عندها الخطّان اللامعان أوسع ما يكون،‏ √(3 + 1/μ)</td><td>1</td><td>10</td></tr>
+</tbody>
+</table>
+<p><b>الرسوم،‏ المدارات المغلقة،‏ الفراشة،‏ الالتقاط (الفصول من 11 إلى 14)</b></p>
+<table class="ptab">
+<thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th><th>الفصل</th></tr></thead>
+<tbody>
+<tr><td>δ</td><td>دورة الفصّ،‏ الزاوية بين فصّين متتاليين</td><td>rad</td><td>11</td></tr>
+<tr><td>q, k</td><td>الانغلاق δ/2π = q/k (بلا عاملٍ مشترك)؛ k = عدد فصوص الوردة المغلقة</td><td>1</td><td>11</td></tr>
+<tr><td>c</td><td>عامل مقياس الزمن: θ(ct) حركةٌ للضربة c<b>p</b> حين g = 0</td><td>1</td><td>11</td></tr>
+<tr><td>N₂</td><td>عدد الدورات الكاملة للقضيب السفلي بعد k فصًّا،‏ θ₂(t_k) = 2πN₂</td><td>1</td><td>12</td></tr>
+<tr><td>t_k</td><td>زمن الاصطفاف رقم k للذراعين</td><td>s</td><td>12</td></tr>
+<tr><td>Θ</td><td>فجوة الانغلاق لمدارٍ شبه مغلق بعد k فصًّا،‏ (θ₂ − 2πN₂،‏ تغيّر p₁)</td><td>rad؛ kg·m²/s</td><td>12</td></tr>
+<tr><td><b>F</b>_pin</td><td>قوّة المِفصل الثابت على النوّاس</td><td>N</td><td>13</td></tr>
+<tr><td>ρ</td><td>وزن المساحة في (θ₂, p₁) على وامض الاصطفاف،‏ ρ = Δ̇/θ̇₂</td><td>1</td><td>12</td></tr>
+<tr><td>Λ₊, Λ₋</td><td>مضاعِفات نقطةٍ ثابتة <a href="#eq-4-9">(4.9)</a>؛ مضاعِفات فلوكيه لمدارٍ مغلق (1.01977 و0.98062 للفراشة)</td><td>1</td><td>4, 12</td></tr>
+<tr><td>t_lap</td><td>دور المدار المغلق (الفراشة: ⁦2.659405 s⁩)</td><td>s</td><td>12</td></tr>
+<tr><td>τ</td><td>عزم المحرّك عند المِفصل العلوي</td><td>N·m</td><td>14</td></tr>
+<tr><td>E_B, <b>z</b>_B(t)</td><td>طاقة الفراشة الهدف وحالتها (⁦410.38 J⁩)</td><td>J؛ مختلطة</td><td>14</td></tr>
+<tr><td>L_reach, L_reach,B</td><td>ذراع الزخم الزاوي في <a href="#eq-14-3">(14.3)</a> وقيمتها للفراشة</td><td>kg·m²/s</td><td>14</td></tr>
+<tr><td>Γ_E, Γ_A, Γ_{I,E}, Γ_{I,A}</td><td>معاملات كسب قانون الضخّ والتوجيه <a href="#eq-14-3">(14.3)</a></td><td>انظر الفصل 14</td><td>14</td></tr>
+<tr><td><b>w</b></td><td>أوزان الحالة (1, 1, 0.05, 0.05) في المسافة إلى الفراشة</td><td>مختلطة</td><td>14</td></tr>
+<tr><td>d_B(<b>z</b>)</td><td>المسافة الموزونة لحالةٍ عن الفراشة أو عن مرآتها</td><td>مختلطة</td><td>14</td></tr>
+<tr><td>Φ_n, <b>b</b>_n</td><td>تطبيق الحالة لخطوةٍ واحدة وعمود العزم على امتداد المدار</td><td>مختلطة</td><td>14</td></tr>
+<tr><td><b>g</b>_n</td><td>ما يفعله عزمُ وحدةٍ عند الخطوة n بالحالة في نهاية الدورة،‏ Φ_{N_lap−1}⋯Φ_{n+1}<b>b</b>_n</td><td>مختلطة</td><td>14</td></tr>
+<tr><td>c_n</td><td>انحناء كلفة الخطوة n بالنسبة إلى τ_n،‏ w_τ + <b>b</b>_nᵀΠ_{n+1}<b>b</b>_n</td><td>s·(N·m)⁻²</td><td>14</td></tr>
+<tr><td>N_lap</td><td>عدد خطوات المتحكّم في الدورة (2400)</td><td>1</td><td>14</td></tr>
+<tr><td>W</td><td>مصفوفة غراميان لقابلية التحكّم</td><td>مختلطة</td><td>14</td></tr>
+<tr><td>𝒥</td><td>كلفة الالتقاط</td><td>مختلطة</td><td>14</td></tr>
+<tr><td>w_τ</td><td>وزن العزم في 𝒥،‏ 10⁻³ s·(N·m)⁻²</td><td>s·(N·m)⁻²</td><td>14</td></tr>
+<tr><td>Π_n</td><td>مصفوفة ريكاتي</td><td>مختلطة</td><td>14</td></tr>
+<tr><td>Γ_n</td><td>صفّ معاملات كسب LQR،‏ τ_n = −Γ_n δ<b>z</b>_n</td><td>N·m لكلّ وحدة حالة</td><td>14</td></tr>
+<tr><td>α₀, α₁, α_Ψ</td><td>معاملات القفل: α₀،‏ α₁ في قانون العزم (تُحسب في كلّ خطوة)،‏ وα_Ψ لانجراف الفصوص (مُستخرَج بالتوفيق)</td><td>انظر الفصل 14</td><td>14</td></tr>
+<tr><td>Ψ</td><td>اتجاه فصوص وردةٍ دوّارة (الزاوية التي دارتها)</td><td>rad</td><td>14</td></tr>
+<tr><td>Γ_Ψ</td><td>معامل كسب قفل الاتجاه،‏ ⁦0.8 s⁻⁩¹</td><td>1/s</td><td>14</td></tr>
+<tr><td>Γ_Ė, Γ_L̇</td><td>معدّلا إغلاق القفل لـ E وL (2 و⁦1.5 s⁻⁩¹)</td><td>1/s</td><td>14</td></tr>
+<tr><td>E_R</td><td>طاقة الوردة الدوّارة الهدف</td><td>J</td><td>14</td></tr>
+<tr><td>L̄, L_ref</td><td>متوسّط L على الدورة؛ وقيمته المرجعية في القفل</td><td>kg·m²/s</td><td>14</td></tr>
+</tbody>
+</table>
+<p><b>المراقبات الطويلة والهندسة (الفصول من 15 إلى 20)</b></p>
+<table class="ptab">
+<thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th><th>الفصل</th></tr></thead>
+<tbody>
+<tr><td>X̃, Ỹ, Z</td><td>إحداثيّات القبّة عند أيّ وضعيّة: (X̃, Ỹ) = Rot₀ M^{−½}<b>p</b>/√2،‏ Z = √V؛ X̃² + Ỹ² + Z² = E</td><td>√J</td><td>17</td></tr>
+<tr><td>Rot₀</td><td>الدوران الثابت الذي يحدّد محاور القبّة</td><td>1</td><td>17</td></tr>
+<tr><td>s</td><td>طول القوس في مسطرة ياكوبي،‏ ds² = 2(E − V) d<b>θ</b>ᵀM d<b>θ</b></td><td>J·s</td><td>17</td></tr>
+<tr><td>κ</td><td>انحناء غاوس لمسطرة ياكوبي</td><td>1/(J·s)²</td><td>17</td></tr>
+<tr><td>ξ</td><td>الفجوة بين جيوديسيّاتٍ متجاورة في المسطرة</td><td>J·s</td><td>17</td></tr>
+<tr><td>Φ_ξ</td><td>مونودرومي معادلة ياكوبي على امتداد مدارٍ هادئ</td><td>1</td><td>17</td></tr>
+<tr><td>ϑ</td><td>الدوران في كلّ نبضة،‏ cos ϑ = ½ tr Φ_ξ (⁦78.4°⁩)</td><td>rad (° في النصّ)</td><td>17</td></tr>
+<tr><td>D</td><td>بُعد مجموعةٍ من النقاط (عدّ الصناديق،‏ أو 1/الميل في اختبار الجار الأقرب)</td><td>1</td><td>17</td></tr>
+<tr><td>χ_w(E)</td><td>العرض الكامل بدلالة χ للطبقة الفوضوية عند الطاقة E (مجموع طبقتي ⁦60°⁩ و⁦120°⁩)</td><td>rad (° في النصّ)</td><td>18</td></tr>
+<tr><td>υ</td><td>خطأ التصويب (الحرف اليوناني أُبسيلون،‏ لا قيمة التوهّج v): إزاحة ضربةٍ على شبكة الخريطة (لا فجوة التوأمين d₀)</td><td>خطوات الشبكة</td><td>19</td></tr>
+<tr><td>f(υ)</td><td>نسبة الضربات التي يتغيّر حكمها تحت إزاحةٍ υ</td><td>1</td><td>19</td></tr>
+<tr><td>γ</td><td>أُسّ عدم اليقين،‏ f ∝ υ^γ،‏ D = 2 − γ</td><td>1</td><td>19</td></tr>
+<tr><td>E_max</td><td>⁦600 J⁩،‏ حدّ الطاقة لخريطة القرص،‏ X² + Y² ≤ E_max</td><td>J</td><td>20</td></tr>
+</tbody>
+</table>
+<p><b>أدوات العرض (لإطار <a href="#ch-13">الفصل 13</a> و<a href="#ch-b">الملحق B</a> فقط)</b></p>
+<table class="ptab">
+<thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th><th>الفصل</th></tr></thead>
+<tbody>
+<tr><td>ν</td><td>زاوية دوران المنظر</td><td>rad</td><td>13, B</td></tr>
+<tr><td>t_c</td><td>مركز محور الزمن</td><td>s</td><td>13, B</td></tr>
+<tr><td>r_w, ω_w</td><td>نصف قطر عجلة الرسم ومعدّل دورانها</td><td>m؛ rad/s</td><td>13, B</td></tr>
+</tbody>
+</table>
+<h4 id="ch-0-data-and-checks" class="pwork"><span class="pwork__k">خطوات الحساب</span>البيانات والفحوص</h4>
+<ol>
+<li>أرقام الملخّص (حقيقة): 921 600 ضربة،‏ ⁦6.67 s⁩،‏ \(10^{-4}\) rad،‏ 9.8 و29.4 و⁦39.2 J⁩،‏ ⁦64 %⁩ (جدول النسب في الصفحة يعطي ⁦63.8 %⁩)،‏ ⁦22.5°⁩: ملخّص الصفحة والقسم 5 منها؛ خريطة النافذة وخريطة القرص: notation.md ⁦§7⁩ والقسمان 42 و54 من الصفحة. عبارة «وعلى هذه الخريطة القصيرة لا واحدة منها فوضوية بمقياس التوهّج» هي صفّ الـ ⁦0.0 %⁩ في الصفحة دون ⁦9.8 J⁩ (القسم 5؛ <a href="#tab-6-1">الجدول 6.1</a>)،‏ وليست ادّعاءً عن النوّاس (<a href="#ch-3">الفصل 3</a>،‏ <a href="#s-3-6">⁦§3.6⁩</a>). والـ ⁦64 %⁩ هي نسبة الضربات الفوضوية بمقياس التوهّج (\(v &gt; 0.5\))،‏ لا نسبة الضربات التي افترقت؛ ويقارن <a href="#ch-5">الفصل 5</a> بين الاختبارين.</li>
+<li>لا شيء في هذا الفصل مشتقّ؛ جدول الرموز منسوخ من <code>notes/fig13/readability/notation.md</code> ⁦§2⁩ (مع الصفوف الخاصّة بالفصول U وΘ و<b>F</b>_pin وΓ_Ė وΓ_L̇ وE_R،‏ وصفوف أدوات العرض في ذلك الملف)،‏ وجدول الكلمات من <code>notes/fig13/readability/notation.md</code> ⁦§7⁩،‏ الذي يضمّ القائمة الكاملة للكلمات. \(|p_1| \le 35.56 = 20 \times 16/9\): <a href="#ch-2">الفصل 2</a>،‏ ملاحظة البيانات 2.</li>
+</ol>
+<h4 id="ch-0-sources-used" class="pwork"><span class="pwork__k">خطوات الحساب</span>المصادر المستعملة</h4>
+<ul class="prefs">
+<li>⁦2swap⁩،‏ «Double Pendulums are Chaoticn't» (2025)،‏ من 7:08 إلى 7:20؛ أداة العرض swaptube. مستشهَدٌ به من الصفحة،‏ القسمان 14 و25. قراءة مستقلّة،‏ 12 كانون الأول 2026: الفيديو موجود بالاسم المذكور،‏ على قناة ⁦2swap⁩ في YouTube،‏ <a href="https://www.youtube.com/watch?v=dtjb2OhEQcU">https://www.youtube.com/watch?v=dtjb2OhEQcU</a>،‏ نُشر في 11 تموز 2025،‏ ومدّته 8:58 (قائمة نتائج البحث في القناة؛ وعنوان صفحة YouTube مطابق). لم يتسنَّ قراءة أيّ نصٍّ مكتوب لكلام الفيديو،‏ فالمشهد من 7:08 إلى 7:20 يستند إلى الصفحة؛ ولم يُشاهَد الفيديو.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-1">
+<h3><span class="psec__n">01</span>الآلة</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-1">العودة إلى القصة</a></p>
+<h4 id="s-1-3" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">1.3</span>أين تقع الأجزاء</h4>
+<p>يقع مركز القضيب العلوي على بعد \(a_1\) على امتداد ذلك القضيب؛ ويقع المرفق على بعد \(l_1\) على امتداده؛ ويقع مركز القضيب السفلي على بعد \(a_2\) أخرى على امتداد القضيب السفلي:</p>
+<span class="peq" id="eq-1-1"></span>\[ \mathbf r_{c1} = a_1\begin{pmatrix}\sin\theta_1\\ \cos\theta_1\end{pmatrix},\qquad
+\mathbf r_{e} = l_1\begin{pmatrix}\sin\theta_1\\ \cos\theta_1\end{pmatrix},\qquad
+\mathbf r_{c2} = l_1\begin{pmatrix}\sin\theta_1\\ \cos\theta_1\end{pmatrix} + a_2\begin{pmatrix}\sin\theta_2\\ \cos\theta_2\end{pmatrix}. \tag{1.1} \]
+<h4 id="s-1-4" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">1.4</span>طاقة الحركة</h4>
+<p>الطاقة الحركية لجسمٍ صلب هي طاقة حركة مركزه مضافًا إليها طاقة دورانه حول المركز. يشتقّ تونغ هذا التقسيم ويخلص إلى أنّ «الديناميك ينفصل إلى حركة مركز الكتلة … مع الدوران حول مركز الكتلة» (ترجمتنا) [تونغ،‏ <i>Classical Dynamics</i>،‏ <a href="#s-3-3">⁦§3.3⁩</a>،‏ المعادلة (3.30)]؛ ويُسمّى هذا التقسيم عادةً مبرهنة كونيغ،‏ وهو اسمٌ لا يستعمله تونغ. لقضيبٍ يدور في المستوي بالسرعة الزاوية \(\dot\theta_i\):</p>
+<span class="peq" id="eq-1-2"></span>\[ T_i = \tfrac12 m_i\,|\dot{\mathbf r}_{ci}|^2 + \tfrac12 I_i\,\dot\theta_i^2 . \tag{1.2} \]
+<p><b>القضيب العلوي.</b> اشتقّ \(\mathbf r_{c1}\) بالنسبة إلى الزمن: \(\dot{\mathbf r}_{c1} = a_1\dot\theta_1(\cos\theta_1,\ -\sin\theta_1)\)،‏ إذن \(|\dot{\mathbf r}_{c1}|^2 = a_1^2\dot\theta_1^2(\cos^2\theta_1 + \sin^2\theta_1) = a_1^2\dot\theta_1^2\)،‏ ومنه</p>
+<span class="peq" id="eq-1-3"></span>\[ T_1 = \tfrac12\,(m_1a_1^2 + I_1)\,\dot\theta_1^2 . \tag{1.3} \]
+<p>للقضيب المنتظم \(m_1a_1^2 + I_1 = m_1l_1^2/4 + m_1l_1^2/12 = m_1l_1^2/3\)،‏ وهو عزم عطالة قضيبٍ حول طرفه،‏ كما ينبغي: فالقضيب العلوي يدور ببساطة حول المِفصل.</p>
+<p><b>القضيب السفلي.</b> يتحرّك مركزه لسببين،‏ وهنا تولد الشدّة إلى الخلف التي أحسّت بها الرِّجل. فالمرفق يحمله معه،‏ والقضيب السفلي يدور حول المرفق:</p>
+\[ \dot{\mathbf r}_{c2} = l_1\dot\theta_1\begin{pmatrix}\cos\theta_1\\ -\sin\theta_1\end{pmatrix} + a_2\dot\theta_2\begin{pmatrix}\cos\theta_2\\ -\sin\theta_2\end{pmatrix}. \]
+<p>ربِّع السرعة. يعطي المربّعان \(l_1^2\dot\theta_1^2\) و⁠\(a_2^2\dot\theta_2^2\) كما من قبل. والحدّ المختلط ضِعفُ الجداء السلّمي للسهمين:</p>
+\[ 2\,l_1a_2\,\dot\theta_1\dot\theta_2\,(\cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2) = 2\,l_1a_2\,\dot\theta_1\dot\theta_2\cos(\theta_1 - \theta_2), \]
+<p>بصيغة جمع الزاويتين \(\cos(\theta_1 - \theta_2) = \cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2\). إذن</p>
+<span class="peq" id="eq-1-4"></span>\[ T_2 = \tfrac12 m_2\big(l_1^2\dot\theta_1^2 + a_2^2\dot\theta_2^2 + 2l_1a_2\cos\Delta\,\dot\theta_1\dot\theta_2\big) + \tfrac12 I_2\dot\theta_2^2 , \tag{1.4} \]
+<p>حيث \(\cos(\theta_1 - \theta_2) = \cos\Delta\) لأنّ جيب التمام دالّةٌ زوجية.</p>
+<p><b>معًا.</b> اجمع <a href="#eq-1-3">(1.3)</a> و<a href="#eq-1-4">(1.4)</a> ورتّب بحسب \(\dot\theta_1^2\) و⁠\(\dot\theta_2^2\) و⁠\(\dot\theta_1\dot\theta_2\):</p>
+<span class="peq" id="eq-1-5"></span>\[ T = \tfrac12 A\,\dot\theta_1^2 + \tfrac12 B\,\dot\theta_2^2 + C\cos\Delta\;\dot\theta_1\dot\theta_2 ,\qquad
+A = m_1a_1^2 + I_1 + m_2l_1^2,\quad B = m_2a_2^2 + I_2,\quad C = m_2\,l_1a_2 . \tag{1.5} \]
+<p>كلٌّ من المقادير الثلاثة عطالةٌ،‏ تُقاس بوحدة \(\mathrm{kg\,m^2}\). \(A\) هو القضيب العلوي يدور حول المِفصل حاملًا كامل كتلة القضيب السفلي عند طرفه. \(B\) هو القضيب السفلي يدور حول المرفق. \(C\)،‏ <b>الاقتران</b>،‏ لا يوجد إلا لأنّ القضيب السفلي معلّق بنقطةٍ متحرّكة؛ وهو الحدّ الوحيد الذي يمزج القضيبين. للقضيبين المتساويين</p>
+\[ A = \tfrac14 + \tfrac1{12} + 1 = \tfrac43,\qquad B = \tfrac14 + \tfrac1{12} = \tfrac13,\qquad C = 1\cdot1\cdot\tfrac12 = \tfrac12\ \ \mathrm{kg\,m^2}. \]
+<p>وبصيغة المصفوفات \(T = \tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M(\Delta)\,\dot{\boldsymbol\theta}\) مع <b>مصفوفة الكتلة</b></p>
+<span class="peq" id="eq-1-6"></span>\[ M(\Delta) = \begin{pmatrix} A &amp; C\cos\Delta\\ C\cos\Delta &amp; B\end{pmatrix}. \tag{1.6} \]
+<p>الصيغة نفسها،‏ بالعطالات الثلاث نفسها تحت أسماء أخرى،‏ هي نقطة انطلاق دراسة هايل لهذا النوّاس [هايل،‏ <i>The Double Pendulum Fractal</i>،‏ 2008،‏ المعادلة 4] ودراسة دولين [دولين 1994،‏ المعادلتان (1)–(2)،‏ حيث \(M_1 = A\) و⁠\(M_2 = B\)،‏ ويُسمّى الاقتران فيها أيضًا \(C\)].</p>
+<h4 id="s-1-5" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">1.5</span>طاقة الارتفاع</h4>
+<p>الطاقة الكامنة لكلّ قضيبٍ هي وزنه مضروبًا في ارتفاع مركزه فوق مستوًى ثابتٍ ما. نختار المستوى بحيث <b>تكون طاقة الارتفاع صفرًا حين يتدلّى القضيبان كلاهما مستقيمين نحو الأسفل</b>. مركز القضيب 1 أخفض من المِفصل بمقدار \(a_1\cos\theta_1\)،‏ ومن ثَمّ أعلى من موضع تدلّيه بمقدار \(a_1(1 - \cos\theta_1)\)؛ ومركز القضيب 2 أعلى من موضع تدلّيه بمقدار \(l_1(1 - \cos\theta_1) + a_2(1 - \cos\theta_2)\). اضرب في الوزنين \(m_ig\) واجمع:</p>
+<span class="peq" id="eq-1-7"></span>\[ V = m_1 g\,a_1(1 - \cos\theta_1) + m_2 g\,\big(l_1(1 - \cos\theta_1) + a_2(1 - \cos\theta_2)\big) = U_1(1 - \cos\theta_1) + U_2(1 - \cos\theta_2) ,\qquad
+U_1 = g\,(m_1a_1 + m_2l_1),\quad U_2 = g\,m_2a_2 . \tag{1.7} \]
+<p>للقضيبين المتساويين \(U_1 = 9.8\times1.5 = 14.7\ \mathrm J\) و⁠\(U_2 = 9.8\times0.5 = 4.9\ \mathrm J\). تُعدّ الزاوية العليا بثلاثة أضعاف لأنّ تدوير القضيب العلوي يرفع القضيب السفلي أيضًا. في التدلّي الساكن \(V = 0\). رفع القضيب \(i\) من الشاقول نحو الأسفل إلى الشاقول نحو الأعلى يغيّر \(\cos\theta_i\) من \(+1\) إلى \(-1\)،‏ أي يغيّر \(1 - \cos\theta_i\) من 0 إلى 2،‏ ويكلّف \(2U_i\): ⁦9.8 J⁩ للقضيب السفلي،‏ و⁦29.4 J⁩ للعلوي،‏ و⁦39.2 J⁩ للاثنين معًا. هذه عتبات العين في الفصل 6. يكتب دولين طاقة الارتفاع للنوّاس نفسه بهذه الصيغة تمامًا،‏ \(V_i(1 - \cos\varphi_i)\) [دولين 1994،‏ المعادلة (1)].</p>
+<p>أيّ اختيارٍ آخر للمستوى يضيف ثابتًا إلى \(V\). والثابت لا يغيّر أيّ قوّة،‏ لأنّ القوى تأتي من مشتقّات \(V\) (<a href="#s-1-6">⁦§1.6⁩</a>). هذا الاختيار يجعل طاقة النوّاس المتدلّي صفرًا،‏ فتكون طاقة النوّاس المضروب هي طاقة الضربة وحدها (<a href="#s-1-11">⁦§1.11⁩</a>).</p>
+<h4 id="s-1-6" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">1.6</span>دالّةٌ واحدة للحركة كلّها</h4>
+<p><b>اللاغرانجيان</b> هو طاقة الحركة ناقص طاقة الارتفاع،‏</p>
+<span class="peq" id="eq-1-8"></span>\[ \mathcal L(\theta_1, \theta_2, \dot\theta_1, \dot\theta_2) = T - V
+= \tfrac12 A\,\dot\theta_1^2 + \tfrac12 B\,\dot\theta_2^2 + C\cos\Delta\,\dot\theta_1\dot\theta_2 - U_1(1 - \cos\theta_1) - U_2(1 - \cos\theta_2) . \tag{1.8} \]
+<p>ينصّ مبدأ هاملتون على أنّ الحركة الحقيقية بين وضعيّتين معطاتين في لحظتين معطاتين تجعل التكامل \(\int\mathcal L\,dt\) مستقرًّا،‏ وعلى أنّ هذا يكافئ معادلةً واحدة لكلّ زاوية،‏ هي معادلة أويلر–لاغرانج [تونغ،‏ <i>Classical Dynamics</i>،‏ <a href="#s-2-1">⁦§2.1⁩</a>،‏ «The principle of least action»]:</p>
+<span class="peq" id="eq-1-9"></span>\[ \frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot\theta_i} = \frac{\partial\mathcal L}{\partial\theta_i}\qquad(i = 1, 2). \tag{1.9} \]
+<p>قوى القيد التي تؤثّر بها المفاصل في القضيبين لا تبذل شغلًا في أيّ حركةٍ تسمح بها المفاصل،‏ فلا تظهر أبدًا: لهذا تكفي زاويتان،‏ لا أربعة إحداثيّات وقوّتان مجهولتان. والثوابت \(-U_1 - U_2\) المختبئة في <a href="#eq-1-8">(1.8)</a> تختفي من \(\partial\mathcal L/\partial\theta_i\)،‏ ولهذا لا يغيّر اختيار صفر \(V\) شيئًا في الحركة.</p>
+<h4 id="s-1-7" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">1.7</span>الزخوم،‏ وما تعنيه</h4>
+<p><b>الزخم المرافق</b> لزاويةٍ هو \(p_i = \partial\mathcal L/\partial\dot\theta_i\). ومن <a href="#eq-1-8">(1.8)</a>،‏</p>
+<span class="peq" id="eq-1-10"></span>\[ p_1 = A\,\dot\theta_1 + C\cos\Delta\,\dot\theta_2 ,\qquad p_2 = C\cos\Delta\,\dot\theta_1 + B\,\dot\theta_2 ,\qquad
+\text{⁧أي⁩}\quad \mathbf p = M(\Delta)\,\dot{\boldsymbol\theta}. \tag{1.10} \]
+<p>إنّها زخومٌ زاويّة،‏ تُقاس بـ \(\mathrm{kg\,m^2/s}\). أيّها بالتحديد؟ تبيّن ذلك الفقرة ★ أدناه؛ والنتيجة هي <a href="#eq-1-11">(1.11)</a>.</p>
+<p>★ <i>البرهان.</i> الزخم الزاوي لجسمٍ صلب حول نقطة \(O\) هو دورانه حول مركزه مضافًا إليه حركة المركز كما تُرى من \(O\)،‏ \(\ell = I\dot\theta + m\,(\mathbf r_c - \mathbf r_O)\times\dot{\mathbf r}_c\) (جزء الدوران هو \(\mathbf L = I\boldsymbol\omega\) عند تونغ حول المركز [<i>Classical Dynamics</i>،‏ ⁦§3.2.2⁩،‏ المعادلة (3.27)]؛ والحدّ الثاني هو حركة المركز،‏ مفصولةً كما في <a href="#eq-1-2">(1.2)</a>). في المستوي،‏ \(\mathbf u\times\mathbf v\) هو العدد الوحيد \(u_xv_y - u_yv_x\)؛ ومع \(\mathbf e_i = (\sin\theta_i, \cos\theta_i)\) و⁠\(\mathbf e_i' = (\cos\theta_i, -\sin\theta_i)\) نجد \(\mathbf e_i\times\mathbf e_j' = -\cos(\theta_i - \theta_j)\)،‏ بالإشارة نفسها لكلّ زوج،‏ ونمتصّها بعدّ الزخم الزاوي موجبًا في اتجاه تزايد \(\theta\).</p>
+<p><i>القضيب السفلي حول المرفق.</i> \(\mathbf r_{c2} - \mathbf r_e = a_2\mathbf e_2\) و⁠\(\dot{\mathbf r}_{c2} = l_1\dot\theta_1\mathbf e_1' + a_2\dot\theta_2\mathbf e_2'\)،‏ إذن \(\ell_2 = I_2\dot\theta_2 + m_2a_2(a_2\dot\theta_2 + l_1\dot\theta_1\cos\Delta) = B\dot\theta_2 + C\cos\Delta\,\dot\theta_1 = p_2\).</p>
+<p><i>القضيبان حول المِفصل الثابت.</i> يعطي القضيب العلوي \((m_1a_1^2 + I_1)\dot\theta_1\). ويعطي القضيب السفلي \(I_2\dot\theta_2 + m_2(l_1\mathbf e_1 + a_2\mathbf e_2)\times(l_1\dot\theta_1\mathbf e_1' + a_2\dot\theta_2\mathbf e_2') = I_2\dot\theta_2 + m_2\big(l_1^2\dot\theta_1 + a_2^2\dot\theta_2 + l_1a_2\cos\Delta\,(\dot\theta_1 + \dot\theta_2)\big)\). وبالجمع والمقارنة مع <a href="#eq-1-5">(1.5)</a> نجد المجموع \(p_1 + p_2\). <i>(نهاية ★.)</i></p>
+<span class="peq" id="eq-1-11"></span>\[ L \equiv p_1 + p_2 = \text{⁧الزخم الزاوي للنوّاس كلّه حول المحور الثابت⁩}, \qquad p_2 = \text{⁧زخم القضيب السفلي حول المرفق⁩}. \tag{1.11} \]
+<p>هذه هي الرِّجل من جديد. اقذف الساق،‏ \(\mathbf p = (0, p_2)\): تكسب الساق زخمًا زاويًّا حول الركبة،‏ وعلى الفخذ أن يبدأ بالحركة كي يستقيم حساب <a href="#eq-1-10">(1.10)</a>. ويضع القسم 1.11 رقمًا لذلك.</p>
+<h4 id="s-1-8" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">1.8</span>من الزخوم عودةً إلى السرعات</h4>
+<p>لنكتب الحركة بدلالة الزخوم يجب أن نحلّ <a href="#eq-1-10">(1.10)</a> لإيجاد السرعات. تُعكس مصفوفةٌ 2 × 2 بتبديل عنصري القطر،‏ وتغيير إشارة العنصرين خارجه،‏ والقسمة على المحدِّد:</p>
+<span class="peq" id="eq-1-12"></span>\[ \dot{\boldsymbol\theta} = M^{-1}\mathbf p ,\qquad
+M^{-1} = \frac{1}{\det M(\Delta)}\begin{pmatrix} B &amp; -C\cos\Delta\\ -C\cos\Delta &amp; A\end{pmatrix},\qquad \det M(\Delta) = AB - C^2\cos^2\Delta . \tag{1.12} \]
+<p><b>\(\det M(\Delta)\) لا يساوي الصفر أبدًا.</b> انشر \(AB - C^2\) مع <a href="#eq-1-5">(1.5)</a>: \(AB = (m_1a_1^2 + I_1)B + m_2l_1^2(m_2a_2^2 + I_2)\)،‏ وبطرح \(C^2 = m_2^2l_1^2a_2^2\) يبقى</p>
+\[ AB - C^2 = (m_1a_1^2 + I_1)\,B + m_2\,l_1^2\,I_2 &gt; 0 , \]
+<p>مجموعُ حدودٍ موجبة لأيّ قضبانٍ حقيقية. وبما أنّ \(\cos^2\Delta \le 1\)،‏ فإنّ \(\det M(\Delta) \ge AB - C^2 &gt; 0\) في كلّ وضعيّة. للقضيبين المتساويين \(AB - C^2 = \tfrac49 - \tfrac14 = \tfrac{7}{36}\ \mathrm{kg^2m^4}\). فيزيائيًّا: لا توجد حركةٌ للقضيبين طاقتها الحركية صفر،‏ فالسرعات تتحدّد دائمًا بالزخوم.</p>
+<h4 id="s-1-9" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">1.9</span>دالّة هاملتون ومعادلات هاملتون</h4>
+<p><b>دالّة هاملتون</b> هي \(H = \mathbf p\cdot\dot{\boldsymbol\theta} - \mathcal L\) مكتوبةً بدلالة \((\boldsymbol\theta, \mathbf p)\) [تونغ،‏ <i>Classical Dynamics</i>،‏ <a href="#s-4-1">⁦§4.1⁩</a>،‏ تحويل لوجاندر]. ومع \(\mathbf p = M\dot{\boldsymbol\theta}\)،‏ \(\mathbf p\cdot\dot{\boldsymbol\theta} = \dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta} = 2T\)،‏ إذن \(H = 2T - (T - V) = T + V\)،‏ الطاقة الكلّية. وبدلالة الزخوم \(T = \tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta} = \tfrac12\mathbf p^{\mathsf T}M^{-1}\mathbf p\)،‏ ومع <a href="#eq-1-12">(1.12)</a></p>
+<span class="peq" id="eq-1-13"></span>\[ H(\boldsymbol\theta, \mathbf p) = \frac{B\,p_1^2 - 2C\cos\Delta\,p_1p_2 + A\,p_2^2}{2\,(AB - C^2\cos^2\Delta)} + U_1(1 - \cos\theta_1) + U_2(1 - \cos\theta_2) . \tag{1.13} \]
+<p>تضع معادلات هاملتون مكان المعادلتين من الرتبة الثانية <a href="#eq-1-9">(1.9)</a> أربعَ معادلاتٍ من الرتبة الأولى [تونغ،‏ <i>Classical Dynamics</i>،‏ <a href="#s-4-1">⁦§4.1⁩</a>؛ ومحسوبةً لهذا النوّاس عند هايل 2008،‏ المعادلات ⁦5–10⁩]:</p>
+<span class="peq" id="eq-1-14"></span>\[ \dot\theta_i = \frac{\partial H}{\partial p_i},\qquad \dot p_i = -\frac{\partial H}{\partial\theta_i}. \tag{1.14} \]
+<p>تحتاج أربع معادلاتٍ من الرتبة الأولى إلى أربعة أعدادٍ ابتدائية،‏ \((\theta_1, \theta_2, p_1, p_2)\): تلك هي <b>الحالة</b>،‏ وتُكتب \(\mathbf z\).</p>
+<p><b>الزوج الأول.</b> \(\partial(\tfrac12\mathbf p^{\mathsf T}M^{-1}\mathbf p)/\partial\mathbf p = M^{-1}\mathbf p\)،‏ لأنّ \(M^{-1}\) متناظرة؛ فالزوج الأول من <a href="#eq-1-14">(1.14)</a> هو <a href="#eq-1-12">(1.12)</a> مرّةً أخرى،‏ لا جديد فيه: السرعات هي الزخوم مقسومةً على العطالة.</p>
+<p><b>الزوج الثاني.</b> اشتقاق <a href="#eq-1-13">(1.13)</a> بالنسبة إلى \(\theta_i\) عند ثبات \(\mathbf p\) عملٌ غير مرتّب،‏ لأنّ \(\theta\) موجودةٌ في \(\det M(\Delta)\) أيضًا. تتجنّب ذلك متطابقةٌ قصيرة. ونتيجتها كلّ ما نحتاج إليه: \[ \dot p_i = -\frac{\partial H}{\partial\theta_i}\Big|_{\mathbf p} = \frac{\partial\mathcal L}{\partial\theta_i}\Big|_{\dot{\boldsymbol\theta}} , \] معدّل تغيّر الزخم هو ميل اللاغرانجيان بالنسبة إلى زاويته،‏ مأخوذًا عند ثبات السرعات.</p>
+<p>★ <i>المتطابقة.</i> اكتب \(H(\boldsymbol\theta, \mathbf p) = \mathbf p\cdot\dot{\boldsymbol\theta}(\boldsymbol\theta, \mathbf p) - \mathcal L(\boldsymbol\theta, \dot{\boldsymbol\theta}(\boldsymbol\theta, \mathbf p))\) واشتقّ بالنسبة إلى \(\theta_i\):</p>
+\[ \frac{\partial H}{\partial\theta_i} = \mathbf p\cdot\frac{\partial\dot{\boldsymbol\theta}}{\partial\theta_i} - \frac{\partial\mathcal L}{\partial\theta_i} - \frac{\partial\mathcal L}{\partial\dot{\boldsymbol\theta}}\cdot\frac{\partial\dot{\boldsymbol\theta}}{\partial\theta_i} = -\frac{\partial\mathcal L}{\partial\theta_i}, \]
+<p>لأنّ \(\partial\mathcal L/\partial\dot{\boldsymbol\theta} = \mathbf p\) يحذف الحدّ الأول. <i>(نهاية ★.)</i></p>
+<p>إذن نشتقّ \(\mathcal L\) عند ثبات السرعات. في <a href="#eq-1-8">(1.8)</a> تظهر الزاويتان في \(\cos\Delta\) وفي \(V\). ومع \(\Delta = \theta_2 - \theta_1\)،‏ \(\partial\cos\Delta/\partial\theta_1 = \sin\Delta\) و⁠\(\partial\cos\Delta/\partial\theta_2 = -\sin\Delta\)؛ و⁠\(\partial V/\partial\theta_i = U_i\sin\theta_i\). لذلك</p>
+<span class="peq" id="eq-1-15"></span>\[ \boxed{\;\dot\theta_1 = \frac{Bp_1 - C\cos\Delta\,p_2}{\det M(\Delta)},\quad \dot\theta_2 = \frac{Ap_2 - C\cos\Delta\,p_1}{\det M(\Delta)},\quad
+\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1,\quad \dot p_2 = -C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_2\sin\theta_2\;} \tag{1.15} \]
+<p>حيث تؤخذ السرعات في الطرف الأيمن من المعادلتين الأوليين. هذه هي المعادلات التي تكاملها كلّ صورةٍ في القصة.</p>
+<p><b>لماذا تصحّ،‏ في جملةٍ واحدة.</b> المفاصل لا تبذل شغلًا وللثقالة كمون،‏ فالحركة كلّها تتحدّد بدالّة الطاقة الواحدة <a href="#eq-1-8">(1.8)</a>،‏ و<a href="#eq-1-15">(1.15)</a> ليست سوى «يتغيّر الزخم بمعدّل العزم» لكلّ زاوية،‏ والعزم يشمل الدفعة التي يتلقّاها كلّ قضيبٍ من الآخر عبر المرفق المتحرّك.</p>
+<h4 id="s-1-10" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">1.10</span>التحقّقات</h4>
+<p><i>الوحدات.</i> \(p^2/(\mathrm{kg\,m^2})\) هي \(\mathrm{kg\,m^2/s^2} = \mathrm J\)،‏ إذن <a href="#eq-1-13">(1.13)</a> طاقة؛ و⁠\(C\,\dot\theta_1\dot\theta_2\) و⁠\(U_i\) عزمان بوحدة \(\mathrm{N\,m}\)،‏ إذن \(\dot p_i\) بوحدة \(\mathrm{kg\,m^2/s^2}\)،‏ كما يجب أن يكون معدّل تغيّر الزخم الزاوي.</p>
+<p><i>الطاقة محفوظة.</i> على امتداد <a href="#eq-1-14">(1.14)</a>،‏ \(\dot H = \sum_i(\partial_{\theta_i}H\,\dot\theta_i + \partial_{p_i}H\,\dot p_i) = \sum_i(\partial_{\theta_i}H\,\partial_{p_i}H - \partial_{p_i}H\,\partial_{\theta_i}H) = 0.\) قيمة \(H\) على امتداد حركةٍ هي <b>طاقتها</b> \(E\).</p>
+<p><i>الثقالة وحدها تدير النوّاس كلّه.</i> اجمع المعادلتين الأخيرتين من <a href="#eq-1-15">(1.15)</a>: تتلاشى حدود \(C\)،‏ و⁠\(\dot L = \dot p_1 + \dot p_2 = -U_1\sin\theta_1 - U_2\sin\theta_2\)،‏ وهو عزم الوزنين حول المِفصل. ومع \(g = 0\) يكون \(L\) محفوظًا؛ وعلى هذا يُبنى <a href="#ch-9">الفصل 9</a>. ويلاحظ رأفت وويتلاند وبيدينغ الأمرَ نفسه لنوّاسهم المصنوع من صفائح: من دون ثقالة «لا يوجد عزم» (ترجمتنا) والزخم الزاوي الكلّي محفوظ [رأفت وآخرون 2009،‏ §III.B].</p>
+<p><i>لا اقتران،‏ لا ربط.</i> مع \(C = 0\) (وهذا يتطلّب \(a_2 = 0\)،‏ أي قضيبًا سفليًّا معلّقًا من منتصفه،‏ ومن ثَمّ أيضًا \(U_2 = 0\))،‏ تنفصل <a href="#eq-1-15">(1.15)</a> إلى نوّاسٍ بسيط،‏ \(\dot\theta_1 = p_1/A\)،‏ \(\dot p_1 = -U_1\sin\theta_1\)،‏ ودوّارٍ حرّ،‏ \(\dot p_2 = 0\). ويذكر دولين الحالتين الحدّيتين نفسيهما،‏ \(g = 0\) و⁠\(C = 0\)،‏ بوصفهما الحالتين اللتين يمكن فيهما حلّ النوّاس المزدوج [دولين 1994،‏ ⁦§2⁩].</p>
+<h4 id="s-1-11" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">1.11</span>الضربة</h4>
+<p>تدوم صدمة المطرقة على قضيبٍ متدلٍّ نحو جزءٍ من ألف من الثانية. في هذا الزمن لا يستطيع القضيب أن يدور دورانًا ملحوظًا،‏ لكنّ سرعته تقفز. تعرف هذا من الباب: ادفعه عند المقبض فيدور بسهولة؛ وادفعه بالطريقة نفسها قرب المفصّلة فلا يكاد يتحرّك. موضع وقوع الصدمة يقرّر مقدار الدوران الذي تشتريه.</p>
+<p>أضف قوّةً \(\mathbf F(t)\) تؤثّر في نقطةٍ واحدة \(\mathbf r_P(\boldsymbol\theta)\) من النوّاس. شغلها في تغيّرٍ صغير للزاويتين هو \(\mathbf F\cdot\delta\mathbf r_P = \sum_i(\mathbf F\cdot\partial\mathbf r_P/\partial\theta_i)\,\delta\theta_i\)،‏ فهي تضيف <b>القوّة المعمّمة</b> \(Q_i = \mathbf F\cdot\partial\mathbf r_P/\partial\theta_i\) إلى الطرف الأيمن من <a href="#eq-1-9">(1.9)</a>: \(\dot p_i = \partial\mathcal L/\partial\theta_i + Q_i\). كامِل على مدى الصدمة،‏ التي تدوم من \(0\) إلى \(t_b\):</p>
+\[ p_i(t_b) - p_i(0) = \int_0^{t_b}\frac{\partial\mathcal L}{\partial\theta_i}\,dt + \int_0^{t_b} Q_i\,dt . \]
+<p>التكامل الأول كمّيةٌ محدودة مضروبةٌ في \(t_b\) ويتلاشى حين \(t_b\to0\). وفي الثاني تتغيّر الزاويتان،‏ ومعهما \(\partial\mathbf r_P/\partial\theta_i\)،‏ أثناء الصدمة بمقدارٍ يتلاشى أيضًا مع \(t_b\)،‏ لأنّ السرعات تبقى محدودة بينما تقفز الزخوم بمقدارٍ منتهٍ. وفي النهاية يمكن إخراج \(\partial\mathbf r_P/\partial\theta_i\) من التكامل. ومع <b>الدفع</b> \(\hat{\mathbf J} = \int\mathbf F\,dt\) (بوحدة N·s):</p>
+<span class="peq" id="eq-1-16"></span>\[ \Delta p_i = \hat{\mathbf J}\cdot\frac{\partial\mathbf r_P}{\partial\theta_i}. \tag{1.16} \]
+<p>هذه هي الصيغة الدفعية لمعادلات لاغرانج [كلاين،‏ <i>Variational Principles in Classical Mechanics</i>،‏ LibreTexts،‏ ⁦§6.12⁩ «Impulsive forces»،‏ المعادلة 6.79].</p>
+<p>صدمةٌ جانبية،‏ \(\hat{\mathbf J} = (\hat J, 0)\)،‏ على النوّاس المتدلّي (\(\theta_1 = \theta_2 = 0\)،‏ إذن كلّ \(\cos\theta_i = 1\)):</p>
+<ul>
+<li>على القضيب العلوي على بُعد \(r\) تحت المِفصل،‏ \(x_P = r\sin\theta_1\): \(\Delta\mathbf p = (\hat J r,\ 0)\)؛</li>
+<li>على القضيب السفلي على بُعد \(r\) تحت المرفق،‏ \(x_P = l_1\sin\theta_1 + r\sin\theta_2\): \(\Delta\mathbf p = (\hat J l_1,\ \hat J r)\).</li>
+</ul>
+<p>الصدمة الثانية تغيّر \(p_1\) أيضًا،‏ لأنّ تحريك نقطةٍ من القضيب السفلي جانبيًّا يؤرجح القضيب العلوي كذلك. وصدمتان تبلغان أيّ \((p_1, p_2)\). إذن \(p_1\) و⁠\(p_2\) ليسا مجرّدين: إنّهما يقولان بأيّ قوّة،‏ وأين،‏ ضُرب النوّاس المتدلّي. والحدث «يتلقّى النوّاس المتدلّي الزخمين \(\mathbf p\)» يُسمّى <b>ضربة</b>؛ ويمكن أن تتألّف الضربة من صدمةٍ واحدة أو من صدمتين.</p>
+<p><b>الطاقة التي تعطيها الضربة.</b> في التدلّي \(\Delta = 0\) و⁠\(\cos\Delta = 1\)،‏ إذن \(M\) هي المصفوفة الثابتة \(M_0 = M(0) = \bigl(\begin{smallmatrix}A &amp; C\\ C &amp; B\end{smallmatrix}\bigr)\)،‏ و⁠\(V = 0\). تضيف الضربة الطاقة الحركية</p>
+<span class="peq" id="eq-1-17"></span>\[ K(p_1, p_2) = \tfrac12\mathbf p^{\mathsf T}M_0^{-1}\mathbf p = \frac{B\,p_1^2 - 2C\,p_1p_2 + A\,p_2^2}{2(AB - C^2)} . \tag{1.17} \]
+<p>ولأنّ \(V = 0\) عند الضربة،‏ فإنّ طاقة الحركة التي تليها هي \(E = K\)،‏ لكلّ ضربة. للقضيبين المتساويين \(2(AB - C^2) = \tfrac{7}{18}\)،‏ فبقسمة كلّ معاملٍ عليه،‏</p>
+<span class="peq" id="eq-1-18"></span>\[ K = \tfrac{18}{7}\Big(\tfrac13p_1^2 - p_1p_2 + \tfrac43p_2^2\Big) = \tfrac67\,p_1^2 - \tfrac{18}{7}\,p_1p_2 + \tfrac{24}{7}\,p_2^2\quad(\mathrm J,\ p\ \text{⁧بـ⁩}\ \mathrm{kg\,m^2/s}). \tag{1.18} \]
+<p>الصيغة التربيعية نفسها موجودة عند هايل [2008،‏ المعادلات ⁦5–7⁩] وعند رأفت وآخرين [2009،‏ المعادلة 3]. والحدّ المختلط،‏ \(-\tfrac{18}{7}p_1p_2\)،‏ يأتي من الاقتران \(C\) وحده. وهو سبب وقوع الضربات المتساوية الطاقة على قطعٍ ناقص مائل،‏ هو حدّ العين (الفصلان 2 و7).</p>
+<p><b>مثال محلول.</b> اضرب القضيبين المتساويين المتدلّيين بـ \(\mathbf p = (3.03,\ 4.03)\ \mathrm{kg\,m^2/s}\).</p>
+<ul>
+<li>السرعات،‏ من <a href="#eq-1-12">(1.12)</a> مع \(M_0^{-1} = \tfrac{36}{7}\bigl(\begin{smallmatrix}1/3 &amp; -1/2\\ -1/2 &amp; 4/3\end{smallmatrix}\bigr)\): \(\dot\theta_1 = \tfrac{36}{7}(1.010 - 2.015) = -5.17\ \mathrm{rad/s}\) و⁠\(\dot\theta_2 = \tfrac{36}{7}(-1.515 + 5.373) = 19.84\ \mathrm{rad/s}\). يبدأ القضيب العلوي حركته <b>إلى الخلف</b>،‏ مع أنّ الزخمين كليهما موجبان: إنّها شدّة الرِّجل إلى الخلف،‏ مَقيسةً.</li>
+<li>الطاقة،‏ من <a href="#eq-1-18">(1.18)</a>: \(\tfrac67(9.181) - \tfrac{18}{7}(12.211) + \tfrac{24}{7}(16.241) = 7.87 - 31.40 + 55.68 = 32.15\ \mathrm J\).</li>
+<li>تحقّق بالطريق الآخر،‏ \(K = \tfrac12\,\mathbf p\cdot\dot{\boldsymbol\theta} = \tfrac12(3.03\times(-5.17) + 4.03\times19.84) = \tfrac12(-15.66 + 79.96) = 32.15\ \mathrm J\). العدد نفسه.</li>
+<li>طاقة الحركة بعد الضربة هي \(E = K + V = 32.15 + 0 = 32.15\ \mathrm J\): تكفي لرفع القضيب السفلي فوق القمّة (⁦9.8 J⁩)،‏ أو القضيب العلوي والسفلي متدلٍّ منه (⁦29.4 J⁩)،‏ لكنّها لا تكفي لرفع القضيبين كليهما معًا (⁦39.2 J⁩).</li>
+</ul>
+<h4 id="s-1-12" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">1.12</span>تناظران</h4>
+<p>صوِّر النوّاس فيلمًا وشاهد الفيلم في مرآة. ما تراه حركةٌ ممكنة أيضًا: فالمرآة تبادل اليسار باليمين،‏ والثقالة والمفاصل والقضبان لا تبالي باليسار واليمين. وبدلالة الزاويتين المرآةُ هي \(\theta_i \to -\theta_i\)،‏ فتتغيّر إشارة السرعات،‏ ومن ثَمّ بحسب <a href="#eq-1-10">(1.10)</a> إشارة الزخوم أيضًا:</p>
+<span class="peq" id="eq-1-19"></span>\[ \text{⁧المرآة:⁩}\qquad (\boldsymbol\theta, \mathbf p) \to (-\boldsymbol\theta, -\mathbf p) \quad\text{⁧تنقل كلّ حركة إلى حركة.⁩} \tag{1.19} \]
+<p><i>الفحص في سطرٍ واحد.</i> في <a href="#eq-1-15">(1.15)</a>،‏ \(\cos\Delta\) زوجية و⁠\(\det M(\Delta)\) زوجية،‏ فالأطراف اليمنى لـ \(\dot\theta_1\)،‏ \(\dot\theta_2\) فرديّة في \(\mathbf p\) وتتغيّر إشارتها،‏ كما يجب أن يحدث لـ \(\dot\theta_i\). والجداءات \(\dot\theta_1\dot\theta_2\) تحافظ على إشارتها بينما تتغيّر إشارة \(\sin\Delta\) و⁠\(\sin\theta_i\)،‏ فتتغيّر إشارة الأطراف اليمنى لـ \(\dot p_1\)،‏ \(\dot p_2\)،‏ كما يجب أن يحدث لـ \(\dot p_i\). وبالنسبة إلى الضربة يعني ذلك: الضرب بـ \(-\mathbf p\) يعطي صورة المرآة للحركة المضروبة بـ \(\mathbf p\) [التناظرات وما تحفظه: تونغ،‏ <i>Classical Dynamics</i>،‏ <a href="#s-2-4">⁦§2.4⁩</a>].</p>
+<p>والآن شغّل الفيلم إلى الوراء <b>و</b> شاهده في المرآة. التشغيل إلى الوراء وحده ليس حركةً للضربة نفسها،‏ لكنّه حركة: فمن دون احتكاك لا شيء في المعادلات يفضّل اتجاهًا للزمن. عند التشغيل إلى الوراء تتغيّر إشارة كلّ سرعة؛ وعند رؤيته في المرآة أيضًا تتغيّر إشارة كلّ سرعةٍ مرّةً أخرى،‏ فتخرج السرعات،‏ ومعها الزخوم،‏ كما كانت،‏ بينما تنعكس الزاويتان. سمِّ هذا <b>الانعكاس</b> \(R\):</p>
+<span class="peq" id="eq-1-20"></span>\[ R:\qquad (\boldsymbol\theta, \mathbf p, t) \to (-\boldsymbol\theta, \mathbf p, -t) \quad\text{⁧تنقل كلّ حركة إلى حركة.⁩} \tag{1.20} \]
+<p><i>الفحص.</i> لتكن \(\boldsymbol\theta(t), \mathbf p(t)\) حركةً،‏ وضَع \(\tilde{\boldsymbol\theta}(t) = -\boldsymbol\theta(-t)\)،‏ \(\tilde{\mathbf p}(t) = \mathbf p(-t)\). عندئذٍ \(d\tilde\theta_i/dt = +\dot\theta_i(-t)\) و⁠\(d\tilde p_i/dt = -\dot p_i(-t)\). في <a href="#eq-1-15">(1.15)</a> تعتمد الأطراف اليمنى لـ \(\dot\theta_i\) على \(\mathbf p\) وعلى \(\cos\Delta\) فقط،‏ ولا يتغيّر هذان حين \(\boldsymbol\theta \to -\boldsymbol\theta\)؛ والأطراف اليمنى لـ \(\dot p_i\) تحوي \(\sin\Delta\) أو \(\sin\theta_i\) مرّةً واحدة،‏ مضروبًا في أشياء لا تتغيّر،‏ فتتغيّر إشارتها. وكلا الأمرين هو ما تحتاج إليه الحركة الجديدة. وقد استعرض لامب وروبرتس تناظرات الانعكاس من هذا النوع،‏ والدور الخاصّ للحالات التي تتركها في مكانها [Lamb and Roberts 1998،‏ الملخّص].</p>
+<p><b>ما الحالات التي يتركها \(R\) في مكانها؟</b> تلك التي فيها \(\boldsymbol\theta = -\boldsymbol\theta\). الزوايا تعيش على دائرة،‏ فهذا يعني \(2\theta_i = 0\) حتى دورةٍ كاملة،‏ \(\theta_i = 0\) أو \(\theta_i = \pi\)،‏ لكلّ قضيب. فالمجموعة الثابتة لـ \(R\) هي إذن <b>أربعة مستويات</b> في فضاء الحالات الرباعيّ الأبعاد،‏ واحدٌ لكلٍّ من الوضعيّات الأربع \((\theta_1, \theta_2) \in \{0, \pi\}^2\)،‏ وكلّ مستوٍ يضمّ كلّ زوجٍ من الزخمين:</p>
+<table class="ptab">
+<thead><tr><th>\((\theta_1, \theta_2)\)</th><th>الوضعيّة</th></tr></thead>
+<tbody>
+<tr><td>\((0, 0)\)</td><td>القضيبان متدلّيان: <b>الضربات</b></td></tr>
+<tr><td>\((0, \pi)\)</td><td>القضيب العلوي متدلٍّ،‏ والسفلي منتصبٌ إلى الأعلى من المرفق</td></tr>
+<tr><td>\((\pi, 0)\)</td><td>القضيب العلوي منتصبٌ إلى الأعلى،‏ والسفلي متدلٍّ منه،‏ مطويٌّ على امتداده</td></tr>
+<tr><td>\((\pi, \pi)\)</td><td>القضيبان منتصبان إلى الأعلى،‏ على خطٍّ واحد</td></tr>
+</tbody>
+</table>
+<p>هذه هي الوضعيّات الأربع التي يمكن أن يقف فيها النوّاس ساكنًا. والضربات مستوٍ واحد من المستويات الأربعة،‏ لا المجموعة الثابتة كلّها. الحركة التي تمرّ بأيٍّ منها هي انعكاس نفسها: ما تفعله بعد تلك اللحظة هو ما فعلته قبلها،‏ مشغَّلًا إلى الوراء في المرآة. وبالنسبة إلى الضربة: الحركة بعد الصدمة هي الحركة التي كانت ستصل إلى وضعيّة التدلّي بالزخمين \(\mathbf p\) تمامًا،‏ معكوسةً في المرآة ومشغَّلةً إلى الوراء،‏ \(\boldsymbol\theta_\text{after}(t) = -\boldsymbol\theta_\text{before}(-t)\). فمسار الطرف بعد الصدمة هو صورة المرآة لمساره قبلها،‏ مقطوعًا في الاتجاه المعاكس. ويبني <a href="#ch-16">الفصل 16</a> على هذا.</p>
+<div class="pbox">
+<p><b>محرّكٌ عند المِفصل</b> (لا يُستعمل إلا ابتداءً من <a href="#ch-14">الفصل 14</a>؛ تخطَّه حتى ذلك الحين). محرّكٌ بين الحامل الثابت والقضيب العلوي يطبّق عزمًا \(\tau\) (بوحدة N·m). شغله في تغيّرٍ صغير للزاويتين هو \(\tau\,\delta\theta_1\)،‏ فقوّته المعمّمة هي \(Q_1 = \tau\)،‏ \(Q_2 = 0\)،‏ ومن <a href="#eq-1-15">(1.15)</a> لا تتغيّر إلا معادلةٌ واحدة: \(\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1 + \tau\). وما يفعله المحرّك بالطاقة وبـ \(L\) يُحسب حيث يُستعمل،‏ <a href="#eq-14-1">(14.1)</a> و<a href="#eq-14-2">(14.2)</a>. ومع \(\tau\) مطفأً،‏ يصحّ كلّ ما في هذا الفصل كما كُتب.</p>
+</div>
+<h4 id="ch-1-problems" class="pwork"><span class="pwork__k">خطوات الحساب</span>مسائل</h4>
+<ol>
+<li>الكتلة النقطية \(m\) على قضيبٍ عديم الكتلة هي الحالة الحدّية \(I_i \to 0\)،‏ \(a_i = l_i\). اكتب \(A\)،‏ \(B\)،‏ \(C\)،‏ \(U_1\)،‏ \(U_2\) لكتلتين نقطيّتين متساويتين وتحقّق من \(AB - C^2 &gt; 0\). (الجواب: \(A = 2ml^2\)،‏ \(B = C = ml^2\)،‏ \(U_1 = 2mgl\)،‏ \(U_2 = mgl\)،‏ \(AB - C^2 = m^2l^4\).)</li>
+<li>بيِّن من <a href="#eq-1-16">(1.16)</a> أنّ زوجًا من الصدمات المتساوية المتعاكسة على القضيب السفلي،‏ بينهما مسافة \(d\) (مزدوجة)،‏ يغيّر \(p_2\) بمقدار \(\hat J d\) في القيمة،‏ ولا يغيّر \(p_1\) شيئًا. لماذا يحرّك القضيب العلوي مع ذلك؟ (الجواب: الصدمتان \(+\hat J\) عند \(r\) و⁠\(-\hat J\) عند \(r + d\) تحت المرفق تعطيان،‏ بحسب السطر الثاني من <a href="#eq-1-16">(1.16)</a>،‏ \(\Delta p_1 = \hat Jl_1 - \hat Jl_1 = 0\) و⁠\(\Delta p_2 = \hat Jr - \hat J(r + d) = -\hat Jd\). السرعات هي \(M_0^{-1}\Delta\mathbf p\)،‏ والعنصر غير القطري من \(M_0^{-1}\)،‏ أي الاقتران،‏ يعطي \(\dot\theta_1 = -C\,\Delta p_2/(AB - C^2) = C\hat Jd/(AB - C^2) \ne 0\): تدوير القضيب السفلي حول المرفق يدفع المرفق،‏ كما في الركلة في ⁦§1.1.⁩)</li>
+<li>اقذف الساق: \(\mathbf p = (0,\ 1)\ \mathrm{kg\,m^2/s}\). أوجد \(\dot\theta_1\)،‏ \(\dot\theta_2\)،‏ والسرعة الجانبية للمرفق وللطرف،‏ والطاقة المعطاة. (الأجوبة: \(-2.57\) و⁠\(6.86\ \mathrm{rad/s}\)؛ \(-2.57\) و⁠\(+4.29\ \mathrm{m/s}\)؛ \(3.43\ \mathrm J\).)</li>
+<li>تحقّق من أنّ المرآة <a href="#eq-1-19">(1.19)</a> تترك معادلة \(\dot p_1\) في <a href="#eq-1-15">(1.15)</a> دون تغيير،‏ وأنّ الانعكاس <a href="#eq-1-20">(1.20)</a> يتركها كذلك. ثمّ خُذ الحالة \((\theta_1, \theta_2) = (\pi, 0)\) مع زخومٍ ما: صِف بالكلمات الحركة قبيل مرورها بهذه الوضعيّة وبُعيده،‏ مستعملًا <a href="#eq-1-20">(1.20)</a>. (الجواب: تحت المرآة \(\dot p_1 \to -\dot p_1\)،‏ وفي الطرف الأيمن تتغيّر إشارة \(\sin\Delta\) و⁠\(\sin\theta_1\) بينما لا تتغيّر إشارة \(\dot\theta_1\dot\theta_2\)،‏ فتتغيّر إشارة الطرفين كليهما وتصحّ المعادلة من جديد. وتحت \(R\) تتغيّر إشارة الطرف الأيسر \(d\tilde p_1/dt = -\dot p_1(-t)\)،‏ وكذلك الطرف الأيمن،‏ للسبب نفسه. والوضعيّة \((\pi, 0)\) يتركها \(R\) في مكانها،‏ لأنّ \(-\pi\) و⁠\(\pi\) الزاوية نفسها،‏ فبحسب <a href="#s-1-12">⁦§1.12⁩</a> تكون الحركة انعكاس نفسها حول تلك اللحظة: إذا كانت الوضعيّة قبلها بزمن \(s\) هي \((\pi - a,\ b)\)،‏ فهي بعدها بزمن \(s\) \((\pi + a,\ -b)\)،‏ بالزخوم نفسها. يمرّ القضيب العلوي فوق القمّة ويمضي إلى الجهة الأخرى،‏ ويتأرجح القضيب السفلي عبر موضع تدلّيه،‏ والنصف الثاني من العبور صورة المرآة للنصف الأول،‏ مقطوعًا إلى الوراء.)</li>
+</ol>
+<h4 id="ch-1-data-and-checks" class="pwork"><span class="pwork__k">خطوات الحساب</span>البيانات والفحوص</h4>
+<ol>
+<li>أُعيد اشتقاق كلّ جبر هذا الفصل في SymPy: معادلات العيّنة بواسطة <code>notes/fig13/readability/check_derivations.py</code> (الوسوم <code>(1,2)</code>،‏ <code>(⁦3a⁩)</code>،‏ <code>(⁦3b⁩)</code>،‏ <code>(4)n</code>،‏ <code>S1.*</code>)،‏ وتغييرات هذه المسوّدة بواسطة <code>part1_checks.py</code> في هذا المجلّد (الوسوم <code>⁦1.7c⁩</code>،‏ <code>⁦1.7h⁩</code>،‏ <code>1.13</code>،‏ <code>1.15</code> للصفر الجديد لـ \(V\)؛ <code>1.19</code>،‏ <code>1.20</code>،‏ <code>⁦1.20f⁩</code> للتناظرات؛ <code>⁦1.ex⁩</code> لـ \(E = K = 32.153\) J). لإعادة التشغيل: <code>pip install sympy &amp;&amp; python3 notes/fig13/readability/chapters/part1_checks.py</code> (0 إخفاقات في 12 كانون الأول 2026؛ الخرج في <code>part1_checks.out.txt</code>). المسائل: الوسوم <code>S1.pr1</code>،‏ <code>S1.pr2</code>،‏ <code>S1.pr3</code> من <code>notes/fig13/readability/check_derivations.py</code> (المسائل من 1 إلى 3)؛ وأُضيف جوابا المسألتين 2 و4 في القراءة المستقلّة (12 كانون الأول)،‏ ويستندان إلى <a href="#eq-1-16">(1.16)</a>،‏ <a href="#eq-1-12">(1.12)</a>،‏ ⁦§1.12.⁩</li>
+<li>المعادلات <a href="#eq-1-15">(1.15)</a> هي المعادلتان (3) و(54) في الصفحة،‏ من دون المحرّك ومعه؛ وتكاملها الصفحة في المتصفّح وعلى Kaggle (<a href="#ch-a">الملحق A</a>).</li>
+</ol>
+<h4 id="ch-1-sources-used" class="pwork"><span class="pwork__k">خطوات الحساب</span>المصادر المستعملة</h4>
+<ul class="prefs">
+<li>D. Tong،‏ <i>Classical Dynamics</i> (محاضرات كامبريدج)،‏ <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>: <a href="#s-2-1">⁦§2.1⁩</a> (مبدأ الفعل الأدنى)،‏ <a href="#s-2-4">⁦§2.4⁩</a> (التناظرات)،‏ <a href="#s-3-2">⁦§3.2⁩</a> المعادلة (3.23) (عزم عطالة القضيب)،‏ ⁦§3.2.2⁩ المعادلة (3.27) (الزخم الزاوي)،‏ <a href="#s-3-3">⁦§3.3⁩</a> المعادلة (3.30) (تقسيم الطاقة الحركية؛ لا يسمّيه Tong مبرهنة König)،‏ <a href="#s-4-1">⁦§4.1⁩</a> (تحويل لوجاندر،‏ معادلات هاملتون). قراءة مستقلّة،‏ 12 كانون الأول 2026: فُتحت الفصول 2 و3 و4 من جديد (نسختا damtp.cam.ac.uk للفصلين 2 و3،‏ ونسخة davidtong.org لـ <a href="#ch-4">الفصل 4</a>) وتُحقّق من كلّ رقم قسمٍ ومعادلةٍ أعلاه في موضعه.</li>
+<li>J. S. Heyl،‏ <i>The Double Pendulum Fractal</i> (2008)،‏ <a href="https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf">https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf</a>،‏ المعادلات ⁦4–10.⁩ قرأه خيط التحقّق من الاشتقاقات.</li>
+<li>H. R. Dullin،‏ «Melnikov's method applied to the double pendulum»،‏ Z. Phys. B 93 (1994) 521؛ النسخة الأولية <a href="https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a>،‏ المعادلتان (1)–(2) و⁦§2.⁩ قُرئ في هذا الخيط.</li>
+<li>M. Z. Rafat،‏ M. S. Wheatland،‏ T. R. Bedding،‏ «Dynamics of a double pendulum with distributed mass»،‏ Am. J. Phys. 77 (2009)،‏ <a href="https://arxiv.org/abs/0812.0393">https://arxiv.org/abs/0812.0393</a>،‏ المعادلة 3،‏ §III.B. قرأه خيط التحقّق من الاشتقاقات.</li>
+<li>D. Cline،‏ <i>Variational Principles in Classical Mechanics</i> (LibreTexts)،‏ ⁦§6.12⁩ «Impulsive forces»،‏ المعادلة 6.79. قرأه خيط التحقّق من الاشتقاقات.</li>
+<li>J. S. W. Lamb،‏ J. A. G. Roberts،‏ «Time-reversal symmetry in dynamical systems: a survey»،‏ Physica D 112 (1998) 1؛ الملخّص <a href="https://www.imperial.ac.uk/~jswlamb/papers/survey.abs">https://www.imperial.ac.uk/~jswlamb/papers/survey.abs</a>. قرأ خيط التحقّق من الاشتقاقات الملخّص.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-2">
+<h3><span class="psec__n">02</span>الضربة وورقة الضربات</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-2">العودة إلى القصة</a></p>
+<h4 id="s-2-4" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">2.4</span>المرآة على الورقة</h4>
+<p>ترسل المرآة <a href="#eq-1-19">(1.19)</a> الحالة \((\mathbf 0, \mathbf p)\) إلى \((\mathbf 0, -\mathbf p)\): فهي تنقل الورقة إلى نفسها،‏ بنصف دورةٍ حول مركزها. فالنوّاس المضروب بـ \(-\mathbf p\) يتحرّك بوصفه صورة المرآة للنوّاس المضروب بـ \(\mathbf p\)،‏ وبحسب <a href="#eq-2-2">(2.2)</a> يكون طرفه عند \((-x, y)\) كلّما كان طرف الآخر عند \((x, y)\)،‏ لأنّ \(x\) فرديّة في الزاويتين و⁠\(y\) زوجية. <b>كلّ رسمٍ في الشكل 13 هو صورة المرآة،‏ يمينًا ويسارًا،‏ للرسم في الخلية المقابلة له عبر مركز الورقة.</b> وهذا أوّل ما يستطيع القارئ التحقّق منه بالعين.</p>
+<h4 id="s-2-5" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">2.5</span>طاقة الضربة على الورقة</h4>
+<p>الطاقة التي تعطيها الضربة هي \(K(\mathbf p) = \tfrac12\mathbf p^{\mathsf T}M_0^{-1}\mathbf p\)،‏ <a href="#eq-1-17">(1.17)</a>؛ وللقضيبين المتساويين \(K = \tfrac67p_1^2 - \tfrac{18}{7}p_1p_2 + \tfrac{24}{7}p_2^2\)،‏ <a href="#eq-1-18">(1.18)</a>. ولأنّ \(V = 0\) عند الضربة،‏ فإنّ \(K\) هي الطاقة \(E\) للحركة كلّها التي تليها (<a href="#s-1-11">⁦§1.11⁩</a>). وحقيقتان عن \(K\) على الورقة تحملان بقيّة القصة.</p>
+<p><b>ميل \(K\) هو السرعة.</b> اشتقّ <a href="#eq-1-17">(1.17)</a>: \(M_0^{-1}\) متناظرة،‏ إذن</p>
+<span class="peq" id="eq-2-3"></span>\[ \frac{\partial K}{\partial\mathbf p} = M_0^{-1}\mathbf p = \dot{\boldsymbol\theta}\big|_{\text{⁧بعد الضربة مباشرة⁩}} . \tag{2.3} \]
+<p>المعدّلات التي يبدأ بها القضيبان الدوران هي ميل الطاقة على الورقة. تغيير الضربة بمقدار \(d\mathbf p\) يغيّر طاقتها بمقدار \(dK = \dot{\boldsymbol\theta}\cdot d\mathbf p\): والضربة التي تتغيّر عموديًّا على \(\dot{\boldsymbol\theta}\) تحافظ على طاقتها.</p>
+<p><b>الضربات المتساوية الطاقة تقع على قطعٍ ناقص.</b> \(K\) صيغةٌ تربيعية في \((p_1, p_2)\) وهي موجبةٌ لكلّ \(\mathbf p \ne 0\)،‏ لأنّها طاقةٌ حركية ولا توجد حركةٌ للقضيبين طاقتها الحركية صفر (<a href="#s-1-8">⁦§1.8⁩</a>). جبريًّا: للمصفوفة \(M_0^{-1}\) العنصر القطري الموجب \(B/(AB - C^2)\) والمحدِّد الموجب \(1/(AB - C^2)\)،‏ والمصفوفة المتناظرة 2 × 2 التي لها كلاهما موجبة التعريف. والصيغة التربيعية الموجبة المساوية لثابتٍ قطعٌ ناقص مركزه المبدأ. اكتب \(K = \mathbf p^{\mathsf T}G\,\mathbf p\) مع \(G = \tfrac12M_0^{-1}\)؛ قيمتاها الرئيسيتان \(G_+ &gt; G_-\) (القيم الذاتية لـ \(G\)) واتجاهاهما تعطي محورَي القطع الناقص: في اتجاه \(G_\mp\) يمتدّ القطع الناقص \(K = \text{const}\) حتى \(\sqrt{K/G_\mp}\). وللقضيبين المتساويين،‏ كما يُحسب في <a href="#ch-7">الفصل 7</a> <a href="#eq-7-3">(7.3)</a>،‏</p>
+<span class="peq" id="eq-2-4"></span>\[ K = \text{const}:\ \text{⁧قطع ناقص نصفا محوريه⁩}\ \sqrt{K/G_-}\ \text{⁧و⁩}\ \sqrt{K/G_+},\qquad
+G_\pm = \tfrac{15 \pm 9\sqrt2}{7} = 3.961,\ 0.3246\ \mathrm{(kg\,m^2)^{-1}},\qquad
+\text{⁧المحور الطويل⁩}\ \beta = 22.5^\circ\ \text{⁧فوق محور⁩}\ p_1\ \text{}. \tag{2.4} \]
+<p>المحور الطويل يساوي \(\sqrt{G_+/G_-} = 3.49\) ضعف المحور القصير. وعلى امتداد المحور الطويل تحمل الضربة أقلّ طاقةٍ بالنسبة إلى مقدارها،‏ فيمكن ضرب النوّاس هناك أقوى ما يمكن لطاقةٍ معطاة. والطاقات الثلاث في <a href="#s-1-5">⁦§1.5⁩</a> ثلاثة قطوعٍ ناقصة من هذا النوع متداخلة: \(K = 9.8\) J (نصفا المحورين \(\sqrt{9.8/0.3246} = 5.49\) و⁠\(\sqrt{9.8/3.961} = 1.57\ \mathrm{kg\,m^2/s}\))،‏ و⁦29.4 J⁩ و⁦39.2 J⁩. إنّها ترسم حدود العين (<a href="#ch-6">الفصل 6</a> <a href="#eq-6-1">(6.1)</a>)؛ ويشرح <a href="#ch-7">الفصل 7</a> لماذا يميل القطع الناقص،‏ والحدّ المختلط \(-\tfrac{18}{7}p_1p_2\) في <a href="#eq-1-18">(1.18)</a>،‏ أي الاقتران،‏ هو السبب كلّه.</p>
+<h4 id="s-2-6" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">2.6</span>جهتا الورقة</h4>
+<p>في أيّ اتجاهٍ يبدأ القضيب العلوي؟ بحسب <a href="#eq-1-12">(1.12)</a> عند \(\Delta = 0\)،‏</p>
+<span class="peq" id="eq-2-5"></span>\[ \dot\theta_1 = \frac{B\,p_1 - C\,p_2}{AB - C^2}\quad\Big(= \tfrac{12}{7}p_1 - \tfrac{18}{7}p_2\ \text{⁧للقضيبين المتساويين⁩}\Big),\qquad
+\dot\theta_1 = 0 \iff B\,p_1 = C\,p_2 \iff p_1 = \tfrac{C}{B}\,p_2 = \tfrac32\,p_2 . \tag{2.5} \]
+<p>المستقيم \(p_1 = \tfrac32 p_2\)،‏ عند \(\arctan(2/3) = 33.7°\) فوق المحور \(p_1\)،‏ يقسم الورقة نصفين. تحته وإلى يمينه \(Bp_1 &gt; Cp_2\)،‏ ويبدأ القضيب العلوي نحو اليمين،‏ \(\dot\theta_1 &gt; 0\)؛ وفوقه وإلى يساره يبدأ نحو اليسار. المثال المحلول في <a href="#ch-1">الفصل 1</a>،‏ \(\mathbf p = (3.03, 4.03)\)،‏ يقع في الجهة اليسرى: \(\tfrac{12}{7}\cdot3.03 - \tfrac{18}{7}\cdot4.03 = 5.19 - 10.36 &lt; 0\)،‏ فيبدأ القضيب العلوي إلى الخلف،‏ كما وُجد هناك. ويحتاج <a href="#ch-4">الفصل 4</a> إلى هذا التقسيم،‏ لأنّ وامضه يعدّ مرور القضيب العلوي في اتجاهٍ واحد فقط.</p>
+<h4 id="s-2-7" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">2.7</span>أرخص ضربة</h4>
+<p>لتجعل القضيب السفلي يدور بزخمٍ معطى \(p_2\) حول المرفق،‏ ما أقلّ طاقةٍ يمكن أن تنفقها الضربة؟ ثبّت \(p_2\) وغيّر \(p_1\). بحسب <a href="#eq-2-3">(2.3)</a>،‏ \(\partial K/\partial p_1 = \dot\theta_1\)،‏ إذن \(K\) أصغر ما تكون حيث \(\dot\theta_1 = 0\)،‏ على المستقيم <a href="#eq-2-5">(2.5)</a>،‏ والمشتقّة الثانية \(\partial^2K/\partial p_1^2 = B/(AB - C^2) &gt; 0\) تقول إنّها قيمةٌ صغرى. ضع \(p_1 = (C/B)\,p_2\) في <a href="#eq-1-17">(1.17)</a>:</p>
+\[ K = \frac{B\,\frac{C^2}{B^2}p_2^2 - 2C\,\frac{C}{B}p_2^2 + A\,p_2^2}{2(AB - C^2)} = \frac{p_2^2\,(A - C^2/B)}{2(AB - C^2)} = \frac{p_2^2\,(AB - C^2)/B}{2(AB - C^2)} , \]
+<span class="peq" id="eq-2-6"></span>\[ K_{\min}(p_2) = \frac{p_2^2}{2B}\quad\Big(= \tfrac32\,p_2^2\ \text{⁧للقضيبين المتساويين⁩}\Big). \tag{2.6} \]
+<p><b>المعنى.</b> أرخص ضربةٍ تترك القضيب العلوي ساكنًا. عندئذٍ لا يدور إلا القضيب السفلي،‏ حول المرفق،‏ مع \(p_2 = B\dot\theta_2\) بحسب <a href="#eq-1-10">(1.10)</a>،‏ وطاقته \(\tfrac12B\dot\theta_2^2 = p_2^2/(2B)\): وهي <a href="#eq-2-6">(2.6)</a> تمامًا. وأيّ حركةٍ للقضيب العلوي طاقةٌ زائدة للقيمة نفسها من \(p_2\). هندسيًّا،‏ يمرّ المستقيم <a href="#eq-2-5">(2.5)</a> بالنقطتين العليا والسفلى لكلّ قطعٍ ناقص <a href="#eq-2-4">(2.4)</a>: ففي أعلى نقطةٍ من القطع الناقص يجب أن ينعدم الميل \(\partial K/\partial p_1\). إذن يمتدّ القطع الناقص ذو الطاقة \(K\) إلى الأعلى حتى \(|p_2| = \sqrt{2BK}\)؛ ولحافّة البؤبؤ،‏ ⁦9.8 J⁩،‏ يكون ذلك \(\sqrt{2\cdot\tfrac13\cdot9.8} = 2.56\ \mathrm{kg\,m^2/s}\). ويستعمل <a href="#ch-16">الفصل 16</a> <a href="#eq-2-6">(2.6)</a> حافّةً سفلى،‏ هي الوعاء،‏ لجدار الضربات <a href="#eq-16-6">(16.6)</a>.</p>
+<p><b>لماذا تصحّ،‏ في جملةٍ واحدة.</b> ميل الطاقة على الورقة هو السرعة الابتدائية للقضيبين،‏ <a href="#eq-2-3">(2.3)</a>،‏ فتكون الطاقة أقلّ ما يمكن،‏ لدورانٍ معطى للقضيب السفلي،‏ حيث لا يبدأ القضيب العلوي بالدوران.</p>
+<h4 id="s-2-8" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">2.8</span>التحقّقات</h4>
+<p><i>الوحدات.</i> في <a href="#eq-2-6">(2.6)</a>،‏ \(p_2^2/B\) هي \((\mathrm{kg\,m^2/s})^2/(\mathrm{kg\,m^2}) = \mathrm J\). وفي <a href="#eq-2-5">(2.5)</a>،‏ \(Bp_1/(AB - C^2)\) هي \(\mathrm{kg\,m^2}\cdot\mathrm{kg\,m^2/s}/(\mathrm{kg^2m^4}) = 1/\mathrm s\)،‏ أي معدّل.</p>
+<p><i>حالة حدّية.</i> من دون اقتران،‏ \(C = 0\)،‏ يكون المستقيم <a href="#eq-2-5">(2.5)</a> هو \(p_1 = 0\): لا تترك القضيب العلوي ساكنًا إلا ضربةٌ بلا \(p_1\)،‏ كما يجب حين لا يكون القضيبان مقترنين. والطاقة <a href="#eq-1-17">(1.17)</a> تصبح عندئذٍ \(K = p_1^2/(2A) + p_2^2/(2B)\)،‏ مجموع طاقتَي قضيبين منفصلين بلا حدٍّ مختلط،‏ فتكون محاور قطوعها الناقصة على امتداد \(p_1\) و⁠\(p_2\) ولا تميل. فالميل يأتي من \(C\) وحده.</p>
+<p><i>طريقان إلى عددٍ واحد.</i> للقضيبين المتساويين عند \(p_2 = 2\)،‏ تعطي <a href="#eq-2-6">(2.6)</a> القيمة ⁦6 J⁩. ومباشرةً من <a href="#eq-1-18">(1.18)</a> عند \(p_1 = 3\)،‏ \(p_2 = 2\): \(\tfrac67\cdot9 - \tfrac{18}{7}\cdot6 + \tfrac{24}{7}\cdot4 = 7.71 - 15.43 + 13.71 = 6.00\) J. العدد نفسه.</p>
+<h4 id="s-2-9" class="pwork"><span class="pwork__k">خطوات الحساب</span><span class="psub__n">2.9</span>مثال محلول: ضربة الفراشة</h4>
+<p>الضربة \(\mathbf p = (3.557,\ 12.211)\ \mathrm{kg\,m^2/s}\) ترسم فراشة الفصل 13. (تقع على بُعد 0.002 إلى يمين عمود الخلايا عند \(p_1 = 3.556\)؛ بُحث عن المدار المغلق على امتداد ذلك العمود ووُجد هنا،‏ الفصل 13.)</p>
+<ul>
+<li>الطاقة من <a href="#eq-1-18">(1.18)</a>: \(\tfrac67(12.652) - \tfrac{18}{7}(43.435) + \tfrac{24}{7}(149.109) = 10.84 - 111.69 + 511.23 = 410.38\ \mathrm J\)،‏ وهي 10.47 ضعف الـ ⁦39.2 J⁩ اللازمة لإيقاف القضيبين كليهما منتصبين.</li>
+<li>الجهة من <a href="#eq-2-5">(2.5)</a>: \(\dot\theta_1 = \tfrac{12}{7}(3.557) - \tfrac{18}{7}(12.211) = 6.098 - 31.400 = -25.30\ \mathrm{rad/s}\): يبدأ القضيب العلوي إلى الخلف. و⁠\(\dot\theta_2 = \tfrac{36}{7}\big(-\tfrac12\cdot3.557 + \tfrac43\cdot12.211\big) = 74.59\ \mathrm{rad/s}\).</li>
+<li>تحقّق بالطريق الآخر: \(K = \tfrac12\,\mathbf p\cdot\dot{\boldsymbol\theta} = \tfrac12\big(3.557\times(-25.30) + 12.211\times74.59\big) = \tfrac12(-90.0 + 910.8) = 410.4\ \mathrm J\). العدد نفسه،‏ ضمن تقريب السرعات.</li>
+<li>أرخص ضربةٍ بالقيمة نفسها من \(p_2\) تكلّف \(K_{\min} = \tfrac32(12.211)^2 = 223.7\ \mathrm J\)،‏ <a href="#eq-2-6">(2.6)</a>. وضربة الفراشة تدفع ⁦186.7 J⁩ زيادةً،‏ كلّها لجعل القضيب العلوي يدور إلى الخلف.</li>
+</ul>
+<h4 id="ch-2-problems" class="pwork"><span class="pwork__k">خطوات الحساب</span>مسائل</h4>
+<ol>
+<li>أين تقطع حافّة البؤبؤ،‏ \(K = 9.8\) J،‏ محورَي الورقة؟ ضع \(p_2 = 0\) في <a href="#eq-1-18">(1.18)</a>،‏ ثمّ \(p_1 = 0\). لماذا القطع الناقص أعرض منه ارتفاعًا؟ (الأجوبة: \(|p_1| = \sqrt{9.8\cdot7/6} = 3.38\)،‏ \(|p_2| = \sqrt{9.8\cdot7/24} = 1.69\ \mathrm{kg\,m^2/s}\). الضربة التي فيها \(p_2 = 0\) تكلّف \(K = p_1^2/(2\cdot\tfrac{7}{12})\)،‏ والتي فيها \(p_1 = 0\) تكلّف \(K = p_2^2/(2\cdot\tfrac{7}{48})\): بحسب <a href="#eq-1-18">(1.18)</a> العطالة التي يلاقيها \(p_1\) وحده هي \(\det M_0/B = A - C^2/B = 7/12\ \mathrm{kg\,m^2}\)،‏ والتي يلاقيها \(p_2\) وحده هي \(\det M_0/A = B - C^2/A = 7/48\ \mathrm{kg\,m^2}\)،‏ أصغر بأربع مرّات. \(p_2\) هو الزخم الزاوي للقضيب السفلي الخفيف حول المرفق؛ ويحتاج إلى دورانٍ سريع،‏ ومن ثَمّ إلى طاقةٍ كبيرة. والعطالتان بنسبة 4 تجعلان القطع الناقص أعرض بمرّتين من ارتفاعه.)</li>
+<li>بيِّن من <a href="#eq-1-18">(1.18)</a> أنّ الضربة التي تترك القضيب العلوي ساكنًا،‏ \(p_1 = \tfrac32p_2\)،‏ فيها \(K = \tfrac32p_2^2\)،‏ ومن ثَمّ فهي بحسب <a href="#eq-2-6">(2.6)</a> أرخص ضربةٍ بتلك القيمة من \(p_2\).</li>
+<li>أدِر القضيب العلوي وحده،‏ \(\mathbf p = (1,\ 0)\ \mathrm{kg\,m^2/s}\). أوجد السرعتين الابتدائيتين،‏ وبيّن أنّ الطرف ينطلق إلى الخلف بسرعة ⁦0.86 m/s⁩. (الجواب: \(\dot\theta_1 = \tfrac{12}{7} = 1.71\)،‏ \(\dot\theta_2 = -\tfrac{18}{7} = -2.57\ \mathrm{rad/s}\)؛ سرعة الطرف \(l_1\dot\theta_1 + l_2\dot\theta_2 = -0.86\ \mathrm{m/s}\).)</li>
+<li>أعِد <a href="#s-2-7">⁦§2.7⁩</a> مع تثبيت \(p_1\) وترك \(p_2\) حرًّا. بيّن أنّ أرخص ضربة تترك الآن القضيبَ <b>السفلي</b> ساكنًا وتكلّف \(p_1^2/(2A)\)،‏ وأنّ القطع الناقص للطاقة \(K\) يمتدّ حتى \(|p_1| = \sqrt{2AK}\). (الجواب: بحسب <a href="#eq-2-3">(2.3)</a> تقع القيمة الدنيا حيث \(\partial K/\partial p_2 = \dot\theta_2 = 0\). ثمّ تعطي <a href="#eq-1-10">(1.10)</a> عند \(\Delta = 0\) أنّ \(p_1 = A\dot\theta_1\)،‏ إذن \(K = \tfrac12A\dot\theta_1^2 = p_1^2/(2A)\). و«ساكن» هنا تعني أنّ القضيب السفلي لا يدور: فهو يحافظ على اتجاهه ويحمله المرفق معه. وزخمه حول المرفق ليس صفرًا،‏ \(p_2 = C\dot\theta_1\)،‏ لأنّ المرفق نفسه يتحرّك. وللقضيبين المتساويين \(\sqrt{2AK} = \sqrt{8K/3}\)،‏ أي ⁦5.11 kg⁩·m²/s عند ⁦9.8 J⁩.)</li>
+</ol>
+<h4 id="ch-2-data-and-checks" class="pwork"><span class="pwork__k">خطوات الحساب</span>البيانات والفحوص</h4>
+<ol>
+<li>الجبر: <code>part1_checks.py</code> في هذا المجلّد،‏ الوسوم <code>⁦2.K⁩</code> <a href="#eq-1-18">(1.18)</a>،‏ <code>⁦2.tip⁩</code> <a href="#eq-2-2">(2.2)</a>،‏ <code>⁦2.dK⁩</code> <a href="#eq-2-3">(2.3)</a>،‏ <code>⁦2.G⁩</code>،‏ <code>⁦2.pupil⁩</code>،‏ <code>⁦2.ratio⁩</code> <a href="#eq-2-4">(2.4)</a>،‏ <code>⁦2.sides⁩</code>،‏ <code>⁦2.sidesn⁩</code> <a href="#eq-2-5">(2.5)</a>،‏ <code>⁦2.Kmin⁩</code>،‏ <code>⁦2.Kminn⁩</code>،‏ <code>2.Kmin2</code>،‏ <code>2.pb4</code>،‏ <code>⁦2.two⁩</code>،‏ <code>⁦2.top⁩</code> <a href="#eq-2-6">(2.6)</a>،‏ <code>2.pb5</code> (المسألة 4)،‏ <code>2.pb1</code>–<code>2.pb3</code> (قيمة الفراشة ⁦410.385 J⁩ والمسائل). ويُتحقَّق أيضًا من القيم الرئيسية ومن الميلان بواسطة <code>notes/fig13/readability/check_derivations.py</code>،‏ الوسوم <code>(12)</code>،‏ <code>(13)</code>،‏ <code>(13)b</code> (التحقّق من الاشتقاقات،‏ القسم 2،‏ صفوف القسم 7).</li>
+<li>النافذة والخلايا (حقيقة: الصفحة،‏ القسم 3): \(p_1\) من −35.56 إلى +35.56،‏ و⁠\(p_2\) من −20 إلى +⁦20 kg⁩·m²/s؛ ومراكز الخلايا كما أُدرجت في ⁦§2.2.⁩ نصف العرض 35.56 = 20 × 16/⁦9 kg⁩·m²/s هو الذي تستعمله ملفّات البيانات (حقيقة: <code>tools/fig13/kaggle_fractal_deep.py</code> السطر 33،‏ <code>check_half=(35.5555555556, 20.0)</code>؛ <code>tools/fig13/kaggle_ratio_study.py</code> السطر 41،‏ <code>SI_P, ASPECT = 20.0, 16 / 9</code>؛ <code>tools/fig13/families_ground.py</code> السطر 4)،‏ والمراكز المدرجة،‏ ±3.556 … ±32.00 (بُحث عن الفراشة على العمود \(p_1 = 3.556\)؛ والمدار المغلق الذي وُجد هناك قيمته المنقّحة \(p_1 = 3.557313\)،‏ <code>tools/fig13/release_check.py</code> السطر 16)،‏ هي مراكز تلك النافذة. تسمّي الصفحة هذه النافذة «المدى \(P = 20\)». وتقرّبها الصفحة إلى 35.6؛ ويُبقي البحث عن المدارات المغلقة المداراتِ التي تحقّق \(|p_1| \le 35.6\) (<code>tools/fig13/hunt.py</code> السطر 130)،‏ وهو تقريب لا يوسّع مرشّحه إلا بمقدار 0.04.</li>
+<li>الرسم (حقيقة: الصفحة،‏ القسمان 3 و12): الامتداد ⁦2 m⁩ = 0.4 من الضلع الأقصر للخلية؛ على شاشة عريضة يمثّل ارتفاع خلية واحدة ⁦4 kg⁩·m²/s من الضربة ونحو ⁦5 m⁩ من الرسم؛ وعلى الهاتف تُرسم الورقة مربّعة. أمّا كيف تُرسم كلّ علامة ففي <a href="#ch-b">الملحق B</a> <a href="#s-B-6">§B.6</a>.</li>
+<li>الشكل: الشكل 13 نفسه؛ زرّه «حدود الطاقة» يرسم القطوع الناقصة <a href="#eq-2-4">(2.4)</a> عند ⁦9.8 J⁩ و⁦39.2 J⁩ (الصفحة،‏ القسم 12).</li>
+</ol>
+<h4 id="ch-2-sources-used" class="pwork"><span class="pwork__k">خطوات الحساب</span>المصادر المستعملة</h4>
+<ul class="prefs">
+<li>J. S. Heyl،‏ <i>The Double Pendulum Fractal</i> (2008)،‏ المعادلات ⁦5–7⁩ (الصيغة التربيعية نفسها لطاقة الضربة)،‏ <a href="https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf">https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf</a>. قرأه خيطُ التحقّق من الاشتقاقات.</li>
+<li>المحاور الرئيسية لصيغة تربيعية: D. Tong،‏ <i>Classical Dynamics</i>،‏ <a href="#s-2-6">⁦§2.6⁩</a> (التقطير نفسه لصيغة تربيعية موجبة،‏ مستعمَلًا للاهتزازات الصغيرة)،‏ <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>. قُرئ في هذا الخيط.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-3">
+<h3><span class="psec__n">03</span>التأرجحات الصغيرة</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-3">العودة إلى القصة</a></p>
+<h4 id="s-3-2" class="pwork"><span class="pwork__k">الحساب</span><span class="psub__n">3.2</span>النموذج: لا نُبقي إلا ما هو من المرتبة الأولى</h4>
+<p>«صغيرة» تعني أنّ الزوايا والسرعات صغيرة،‏ بحيث يكون جداء اثنين منها أصغر بكثير من كلٍّ منهما. معادلات هاملتون <a href="#eq-1-15">(1.15)</a> هي</p>
+\[ \dot{\boldsymbol\theta} = M(\Delta)^{-1}\mathbf p,\qquad
+\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1,\qquad \dot p_2 = -C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_2\sin\theta_2 . \]
+<p>مُرَّ عليها حدًّا حدًّا،‏ ولا تُبقِ إلا الحدود التي من المرتبة الأولى في المقادير الصغيرة \(\theta_i\) و⁠\(p_i\).</p>
+<ul>
+<li>\(\sin\theta_i = \theta_i - \theta_i^3/6 + \dots\)،‏ إذن \(\sin\theta_i \to \theta_i\).</li>
+<li>\(\cos\Delta = 1 - \Delta^2/2 + \dots\)،‏ إذن \(M(\Delta) \to M(0) = M_0\)،‏ و⁠\(M(\Delta)^{-1}\mathbf p \to M_0^{-1}\mathbf p\)؛ والتغيّر \(\Delta^2\,\mathbf p\)،‏ من المرتبة الثالثة.</li>
+<li>\(C\sin\Delta\,\dot\theta_1\dot\theta_2\) جداء ثلاثة مقادير صغيرة: يُهمَل.</li>
+</ul>
+<p>والذي يبقى هو</p>
+<span class="peq" id="eq-3-1"></span>\[ \dot{\boldsymbol\theta} = M_0^{-1}\mathbf p,\qquad \dot{\mathbf p} = -U\boldsymbol\theta,\qquad U = \begin{pmatrix}U_1 &amp; 0\\ 0 &amp; U_2\end{pmatrix};\qquad
+\text{⁧معًا:⁩}\quad M_0\,\ddot{\boldsymbol\theta} = -U\boldsymbol\theta . \tag{3.1} \]
+<p>هذا قانون نيوتن لكتلتين على نابضين: \(M_0\) تؤدّي دور الكتلة،‏ و⁠\(U\) دور الصلابة. والنتيجة نفسها تأتي من الطاقة <a href="#eq-1-8">(1.8)</a> محتفَظًا بها حتى المرتبة الثانية،‏ \(\tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M_0\dot{\boldsymbol\theta} + \tfrac12\boldsymbol\theta^{\mathsf T}U\boldsymbol\theta\)،‏ لأنّ \(1 - \cos\theta_i \approx \theta_i^2/2\). لاحظ أين يقع الربط بين القضيبين: الثقالة تشدّ كلّ قضيب عائدًا بمفرده (\(U\) قطرية)؛ ولا يتخاطب القضيبان إلا عبر العنصر غير القطري \(C\) من \(M_0\)،‏ أي الاقتران. والارتجاف السريع في <a href="#s-3-1">⁦§3.1⁩</a> هو الاقتران وقد صار مرئيًّا.</p>
+<h4 id="s-3-3" class="pwork"><span class="pwork__k">الحساب</span><span class="psub__n">3.3</span>إيقاعان</h4>
+<p>ابحث عن حركة يتأرجح فيها القضيبان كلاهما بمعدّل واحد \(\omega\)،‏ بشكلٍ ثابت:</p>
+<span class="peq" id="eq-3-2"></span>\[ \boldsymbol\theta(t) = \begin{pmatrix}1\\ \Upsilon\end{pmatrix}\varsigma(t),\qquad \varsigma(t) = \hat\varsigma\,\sin\omega t . \tag{3.2} \]
+<p>يتأرجح القضيب العلوي بسعة \(\hat\varsigma\)،‏ والسفلي أبعد منه بـ \(\Upsilon\) مرّة؛ و⁠\(\varsigma(t)\) هو <b>إحداثيّ النمط</b>. (الحركة التي تبدأ من نقطة ارتداد يكون لها \(\cos\omega t\) بدلًا من ذلك؛ ولا يتغيّر شيء مما يلي.)</p>
+<p>عندئذٍ \(\ddot{\boldsymbol\theta} = -\omega^2\boldsymbol\theta\) وتصبح <a href="#eq-3-1">(3.1)</a> \((U - \omega^2M_0)\,(1, \Upsilon)^{\mathsf T}\varsigma(t) = 0\) في كلّ لحظة،‏ إذن \((U - \omega^2M_0)\,(1, \Upsilon)^{\mathsf T} = 0\). والمصفوفة 2 × 2 لا ترسل متّجهًا غير صفري إلى الصفر إلا إذا انعدمت محدّدتها:</p>
+\[ \det(U - \omega^2M_0) = (U_1 - \omega^2A)(U_2 - \omega^2B) - \omega^4C^2 = 0 , \]
+<p>وبفكّ الأقواس،‏</p>
+<span class="peq" id="eq-3-3"></span>\[ (AB - C^2)\,\omega^4 - (AU_2 + BU_1)\,\omega^2 + U_1U_2 = 0 . \tag{3.3} \]
+<p>هذه معادلة تربيعية في \(\omega^2\). وجذراها كلاهما موجبان: جداؤهما \(U_1U_2/(AB - C^2)\) ومجموعهما \((AU_2 + BU_1)/(AB - C^2)\) موجبان،‏ لأنّ \(AB - C^2 &gt; 0\) (<a href="#s-1-8">⁦§1.8⁩</a>). إذن لكلّ نوّاس مزدوج،‏ أيًّا كان قضيباه،‏ إيقاعان بالضبط \(0 &lt; \omega_1 &lt; \omega_2\). (عند تونغ <a href="#s-2-6">⁦§2.6⁩</a> المعادلة (2.129) هي هذه المعادلة لأيّ عدد من الإحداثيات،‏ مكتوبةً \(V\mu = \omega^2T\mu\).)</p>
+<p><b>القضيبان المتساويان.</b> عوّض \(A = \tfrac43\)،‏ \(B = \tfrac13\)،‏ \(C = \tfrac12\) (بوحدة \(m\,l^2\)) و⁠\(U_1 = \tfrac32\)،‏ \(U_2 = \tfrac12\) (بوحدة \(m g l\))،‏ واكتب \(\varpi = \omega^2 l/g\)،‏ أي مربّع المعدّل بوحدات \(g/l\). عندئذٍ \(AB - C^2 = \tfrac49 - \tfrac14 = \tfrac{7}{36}\) و⁠\(AU_2 + BU_1 = \tfrac23 + \tfrac12 = \tfrac76\)،‏ وتصبح <a href="#eq-3-3">(3.3)</a> \(\tfrac{7}{36}\varpi^2 - \tfrac76\varpi + \tfrac34 = 0\)،‏ أو،‏ بالضرب في 36،‏</p>
+\[ 7\varpi^2 - 42\varpi + 27 = 0,\qquad \varpi = \frac{42 \pm \sqrt{42^2 - 4\cdot7\cdot27}}{14} = \frac{42 \pm \sqrt{1008}}{14} = 3 \pm \frac{6}{\sqrt7} , \]
+<p>لأنّ \(\sqrt{1008} = 12\sqrt7\). إذن \(\varpi_1 = 0.7322\)،‏ \(\varpi_2 = 5.2678\)،‏ و</p>
+<span class="peq" id="eq-3-4"></span>\[ \omega_1 = 0.856\,\sqrt{g/l},\qquad \omega_2 = 2.295\,\sqrt{g/l}\qquad\text{⁧(قضيبان متساويان)⁩}. \tag{3.4} \]
+<p><b>الساعة الطبيعية.</b> مقياس كلّ هذه المعدّلات هو الزمن</p>
+<span class="peq" id="eq-3-5"></span>\[ t_0 = \sqrt{l_1/g} = 0.31944\ \mathrm s\quad(l_1 = 1\ \mathrm m,\ g = 9.8\ \mathrm{m/s^2}), \tag{3.5} \]
+<p>وهو الزمن الذي يستغرقه حجرٌ ليسقط نصف طول قضيب (\(\tfrac12 g t_0^2 = l_1/2\)). وبه يكون \(\omega_1 = 0.856/t_0 = 2.679\) rad/s و⁠\(\omega_2 = 2.295/t_0 = 7.185\) rad/s: يستغرق التمايل البطيء \(2\pi/\omega_1 = 2.35\) s،‏ والارتجاف \(2\pi/\omega_2 = 0.87\) s. فالارتجاف أسرع بـ 2.68 مرّة.</p>
+<h4 id="s-3-4" class="pwork"><span class="pwork__k">الحساب</span><span class="psub__n">3.4</span>الشكلان</h4>
+<p>الصفّ الأول من \((U - \omega^2M_0)(1, \Upsilon)^{\mathsf T} = 0\) هو \((U_1 - \omega^2A) - \omega^2C\,\Upsilon = 0\)،‏ إذن شكل كلّ نمط هو النسبة</p>
+<span class="peq" id="eq-3-6"></span>\[ \Upsilon = \frac{U_1 - \omega^2A}{\omega^2C}\quad\Big(= \frac{3}{\varpi} - \frac83\ \text{⁧للقضيبين المتساويين⁩}\Big). \tag{3.6} \]
+<p>للقضيبين المتساويين،‏ يعطي \(\varpi_1 = 3 - 6/\sqrt7\) القيمة \(\Upsilon_1 = -\tfrac13 + \tfrac{2\sqrt7}{3} = +1.431\) ويعطي \(\varpi_2\) القيمة \(\Upsilon_2 = -\tfrac13 - \tfrac{2\sqrt7}{3} = -2.097\).</p>
+<ul>
+<li><b>النمط البطيء</b>،‏ \(\Upsilon_1 = +1.43\): يميل القضيبان في الاتجاه نفسه،‏ والسفلي أبعد بـ 1.43 مرّة. يتمايل النوّاس كعصا واحدة منثنية.</li>
+<li><b>النمط السريع</b>،‏ \(\Upsilon_2 = -2.10\): يميل القضيبان في اتجاهين متعاكسين،‏ والسفلي أبعد بمرّتين. يذهب المرفق في اتجاه،‏ والطرف في الاتجاه الآخر؛ ويتأرجح القضيب العلوي نصف ما يتأرجحه السفلي.</li>
+</ul>
+<p>الشكلان <b>متعامدان</b> بمعنى تحدّده الكتل. سمِّ الشكلين \(\boldsymbol\Upsilon_1 = (1, \Upsilon_1)\) و⁠\(\boldsymbol\Upsilon_2 = (1, \Upsilon_2)\). اكتب معادلة النمط لكلا النمطين،‏ \(U\boldsymbol\Upsilon_1 = \omega_1^2M_0\boldsymbol\Upsilon_1\) و⁠\(U\boldsymbol\Upsilon_2 = \omega_2^2M_0\boldsymbol\Upsilon_2\). اضرب الأولى من اليسار في \(\boldsymbol\Upsilon_2^{\mathsf T}\)،‏ والثانية في \(\boldsymbol\Upsilon_1^{\mathsf T}\)،‏ واطرح. ولأنّ \(U\) و⁠\(M_0\) متناظرتان،‏ \(\boldsymbol\Upsilon_2^{\mathsf T}U\boldsymbol\Upsilon_1 = \boldsymbol\Upsilon_1^{\mathsf T}U\boldsymbol\Upsilon_2\) والأمر نفسه لـ \(M_0\)،‏ إذن</p>
+<span class="peq" id="eq-3-7"></span>\[ 0 = (\omega_1^2 - \omega_2^2)\,\boldsymbol\Upsilon_1^{\mathsf T}M_0\,\boldsymbol\Upsilon_2\quad\Longrightarrow\quad \boldsymbol\Upsilon_1^{\mathsf T}M_0\,\boldsymbol\Upsilon_2 = 0,\quad\text{⁧ثم⁩}\quad \boldsymbol\Upsilon_1^{\mathsf T}U\boldsymbol\Upsilon_2 = 0 . \tag{3.7} \]
+<p>تحقّق بالأرقام،‏ \(\boldsymbol\Upsilon_i = (1, \Upsilon_i)\): \(\tfrac43 + \tfrac12(\Upsilon_1 + \Upsilon_2) + \tfrac13\Upsilon_1\Upsilon_2 = 1.3333 - 0.3333 - 1.0000 = 0\)،‏ لأنّ \(\Upsilon_1 + \Upsilon_2 = -\tfrac23\) و⁠\(\Upsilon_1\Upsilon_2 = \tfrac19 - \tfrac{28}{9} = -3\).</p>
+<p><b>لماذا يهمّ ذلك.</b> كلّ حركة صغيرة هي مجموع النمطين،‏ \(\boldsymbol\theta(t) = \varsigma_1(t)\,\boldsymbol\Upsilon_1 + \varsigma_2(t)\,\boldsymbol\Upsilon_2\). عوّض هذا في الطاقة؛ فبحسب <a href="#eq-3-7">(3.7)</a> يسقط كلّ حدّ مختلط \(\varsigma_1\varsigma_2\):</p>
+<span class="peq" id="eq-3-8"></span>\[ E = \sum_{i = 1, 2}\Big(\tfrac12\,\iota_i\,\dot\varsigma_i^2 + \tfrac12\,\iota_i\,\omega_i^2\,\varsigma_i^2\Big),\qquad \iota_i = \boldsymbol\Upsilon_i^{\mathsf T}M_0\,\boldsymbol\Upsilon_i,\quad \iota_i\omega_i^2 = \boldsymbol\Upsilon_i^{\mathsf T}U\boldsymbol\Upsilon_i . \tag{3.8} \]
+<p>نابضان منفصلان. يحتفظ كلّ نمط بطاقته \(E_i\) إلى الأبد،‏ لأنّه لا شيء في <a href="#eq-3-8">(3.8)</a> ينقل الطاقة من أحدهما إلى الآخر. وهذا هو كلّ مضمون عبارة «تأرجحان مستقلّان».</p>
+<h4 id="s-3-5" class="pwork"><span class="pwork__k">الحساب</span><span class="psub__n">3.5</span>الضربة بلغة الأنماط</h4>
+<p>تُطلق الضربةُ النوّاسَ من \(\boldsymbol\theta = 0\)،‏ فيبدأ كلّ نمط من \(\varsigma_i = 0\) ويتأرجح وفق \(\varsigma_i = \hat\varsigma_i\sin\omega_it\). والسرعتان الابتدائيتان تأتيان من الضربة،‏ \(\dot{\boldsymbol\theta}(0) = M_0^{-1}\mathbf p\) بحسب <a href="#eq-1-12">(1.12)</a>. حلّلهما على امتداد الشكلين،‏ \(\dot{\boldsymbol\theta}(0) = \dot\varsigma_{10}\boldsymbol\Upsilon_1 + \dot\varsigma_{20}\boldsymbol\Upsilon_2\)؛ عندئذٍ \(\hat\varsigma_i = \dot\varsigma_{i0}/\omega_i\) و⁠\(E_i = \tfrac12\iota_i\dot\varsigma_{i0}^2\).</p>
+<p><b>أنماط نقيّة.</b> تُطلق الضربة النمطَ البطيء وحده إذا كان \(\dot{\boldsymbol\theta}(0) \propto \boldsymbol\Upsilon_1\)،‏ أي \(\mathbf p \propto M_0\boldsymbol\Upsilon_1\). وللقضيبين المتساويين \(M_0\boldsymbol\Upsilon_1 = (\tfrac43 + \tfrac12\Upsilon_1,\ \tfrac12 + \tfrac13\Upsilon_1)\)،‏ وهو الاتجاه \(p_2/p_1 = 0.477\) على الورقة؛ أمّا النمط السريع وحده فيحتاج إلى \(p_2/p_1 = -0.699\). خطّان يمرّان بمركز الورقة. وقرب مركزها،‏ تُحدث الضربات الواقعة عليهما الإيقاعين النقيّين؛ وكلّ ضربة خفيفة أخرى تُحدث مزيجًا.</p>
+<p><b>مثال محلول.</b> اضرب القضيب العلوي وحده،‏ \(\mathbf p = (1, 0)\ \mathrm{kg\,m^2/s}\) (قضيبان متساويان،‏ \(m = 1\) kg،‏ \(l = 1\) m).</p>
+<ul>
+<li>السرعتان الابتدائيتان (المسألة 3 من <a href="#ch-2">الفصل 2</a>): \(\dot{\boldsymbol\theta}(0) = (\tfrac{12}{7},\ -\tfrac{18}{7}) = (1.714,\ -2.571)\) rad/s.</li>
+<li>التحليل: \(\dot\varsigma_{10} + \dot\varsigma_{20} = 1.714\) و⁠\(1.431\,\dot\varsigma_{10} - 2.097\,\dot\varsigma_{20} = -2.571\). من الأولى،‏ \(\dot\varsigma_{10} = 1.714 - \dot\varsigma_{20}\)؛ وبالتعويض في الثانية،‏ \(2.453 - 3.528\,\dot\varsigma_{20} = -2.571\)،‏ إذن \(\dot\varsigma_{20} = 1.424\) و⁠\(\dot\varsigma_{10} = 0.290\) rad/s.</li>
+<li>عطالتا النمطين: \(\iota_1 = \tfrac43 + \Upsilon_1 + \tfrac13\Upsilon_1^2 = 3.446\)،‏ \(\iota_2 = \tfrac43 + \Upsilon_2 + \tfrac13\Upsilon_2^2 = 0.702\) (kg·m²).</li>
+<li>الطاقتان: \(E_1 = \tfrac12(3.446)(0.290)^2 = 0.145\) J،‏ \(E_2 = \tfrac12(0.702)(1.424)^2 = 0.712\) J.</li>
+<li>تحقّق بالطريق الآخر: طاقة الضربة <a href="#eq-1-18">(1.18)</a> هي \(K = \tfrac67 = 0.857\) J،‏ و⁠\(0.145 + 0.712 = 0.857\) J. العدد نفسه. يذهب ⁦83 %⁩ من الطاقة إلى الارتجاف: فإدارة القضيب العلوي وحده تجعل القضيب السفلي في الغالب ينثني مقابله.</li>
+<li>السعتان: \(\hat\varsigma_1 = 0.290/2.679 = 0.108\) rad،‏ \(\hat\varsigma_2 = 1.424/7.185 = 0.198\) rad. إذن \(|\theta_1| \le \hat\varsigma_1 + \hat\varsigma_2 = 0.31\) rad و⁠\(|\theta_2| \le 1.431\hat\varsigma_1 + 2.097\hat\varsigma_2 = 0.57\) rad (⁦33°⁩).</li>
+</ul>
+<p>عند ⁦0.57 rad⁩،‏ يختلف \(\sin\theta\) عن \(\theta\) بنسبة ⁦5.3 %⁩. وهذه الضربة،‏ بأقلّ من عُشر الـ ⁦9.8 J⁩ التي يحتاج إليها القضيب السفلي لينقلب،‏ تقف بالفعل على حافّة ما تعنيه كلمة «صغيرة».</p>
+<h4 id="s-3-6" class="pwork"><span class="pwork__k">الحساب</span><span class="psub__n">3.6</span>لماذا تكون الضربات الخفيفة منتظمة،‏ وأين يتوقّف ذلك</h4>
+<p><b>السبب.</b> في النموذج الخطّي <a href="#eq-3-1">(3.1)</a> تتحدّد الحركة إلى الأبد بأربعة أعداد: طاقتَي النمطين \(E_1, E_2\) والطورين. كلّ نمط ساعةٌ لها عقربها الخاص. والضربتان المختلفتان قليلًا تُطلقان الساعتين بسعتين مختلفتين قليلًا وبعقربين متباعدين قليلًا،‏ ويبقى العقربان متباعدين قليلًا: لا ينمو الخطأ،‏ لأنّ كلّ ساعة تحافظ على وتيرتها الثابتة. وبلغة <a href="#ch-4">الفصل 4</a>،‏ تقع كلّ حركة على طارةٍ يحدّدها فعلاها \(J_i = E_i/\omega_i\) <a href="#eq-4-10">(4.10)</a>. ولهذا كان مركز الشكل 13،‏ حيث الضربات خفيفة،‏ هو الجزء الهادئ من الورقة.</p>
+<p><b>الحدود.</b> ثلاثة آثار تكبر كلّما اشتدّت الضربة.</p>
+<ol>
+<li><i>تبدأ الإيقاعات بالاعتماد على حجم التأرجح.</i> النوّاس البسيط إذا تأرجح بعيدًا استغرق كلّ تأرجح منه زمنًا أطول: \(T = T_0\,(1 + \theta_0^2/16 + \dots)\) للسعة \(\theta_0\) (حقيقة: ويكيبيديا،‏ «Pendulum (mechanics)»،‏ القسم «Arbitrary-amplitude period»،‏ متسلسلة قوى). ويحدث الشيء نفسه لنمطَي النوّاس المزدوج كليهما. وفي النموذج الخطّي لا تعتمد المعدّلات على الطاقتين إطلاقًا،‏ لذا فهذا «الالتواء» <a href="#eq-4-11">(4.11)</a> أثرٌ لاخطّي بالكامل.</li>
+<li><i>يبدأ النمطان بتبادل الطاقة.</i> الحدود المُهمَلة،‏ \(\theta^3\) من \(\sin\theta\)،‏ و⁠\(\Delta^2\) من \(\cos\Delta\)،‏ والجداء \(C\sin\Delta\,\dot\theta_1\dot\theta_2\)،‏ تحتوي على \(\varsigma_1\) و⁠\(\varsigma_2\) كليهما،‏ لذا لم تعد <a href="#eq-3-8">(3.8)</a> تنفصل إلى نابضين منفصلين.</li>
+<li><i>تبقى معظم الحركات منتظمة،‏ لكن ليس جميعها.</i> مع الالتواء وتبادلٍ ضعيف،‏ تقول مبرهنة KAM <a href="#eq-4-12">(4.12)</a> إنّ معظم الطارات الموصوفة أعلاه تبقى،‏ منحنيةً قليلًا؛ وبينها تظهر طبقات رقيقة من الحركة الفوضوية،‏ أوّلًا قرب الإيقاعات التي بينها نسبة بسيطة من أعداد صحيحة. استنتاج: لذلك لا تحتاج الفوضى إلى أن تنتظر حتى يستطيع قضيبٌ أن ينقلب فوق القمّة (تقول KAM أيّ الطارات تبقى؛ ولا تقول وحدها كم تتّسع الطبقات بينها). حقيقة: لنوّاس مزدوج من صفيحتين مربّعتين،‏ يجد رافات وويتلاند وبيدنغ أولى المدارات الفوضوية عند طاقة تقارب ربع (0.24) الطاقة التي تستطيع عندها الصفيحة الخارجية أن تنقلب،‏ والفوضى في المقطع كلّه عند نحو ثلثي الطاقة التي تستطيع عندها الصفيحة الداخلية ذلك؛ ولنوّاس مزدوج بسيط من كتلتين نقطيتين يجدون أولى الفوضى عند 0.42 من طاقة انقلاب الكتلة الخارجية (arXiv:0812.0393،‏ §V.B و§V.C؛ وبوحدتهم،‏ أي جزء من اثني عشر من وزن الصفيحة مضروبًا في ضلعها،‏ هذه القيم هي \(E \approx 4\) مقابل 16.97،‏ و⁠\(E \approx 25\) مقابل 37.95،‏ و⁠\(E \approx 10\) مقابل 24). حقيقة: يعدّ القسم 54 من الصفحة نفسها ضرباتٍ يفترق توأماها بين 10 و⁦100 s⁩،‏ «بعضها دون ⁦9.8 J⁩» (ترجمتنا).</li>
+</ol>
+<p><b>ما يراه الشكل 13.</b> تراقب خريطة التوهّج كلّ ضربة مدّة ⁦6.67 s⁩،‏ أي أقلّ من ثلاثة تمايلات بطيئة (⁦6.67 s⁩ / ⁦2.35 s⁩ = 2.8). وعليها لا تُعدّ أيّ ضربة دون ⁦9.8 J⁩ فوضوية (حقيقة: الصفحة،‏ القسم 5،‏ جدول الحصص،‏ ⁦0.0 %⁩ دون ⁦9.8 J⁩). استنتاج: الطبقات الفوضوية هناك رقيقة وبطيئة،‏ فلا تكشفها مراقبةٌ قصيرة بفرق ابتدائي ضئيل بين التوأمين؛ وهذا حكمٌ على الخريطة،‏ لا على النوّاس. يقيس الفصلان 5 و6 أين يفترق التوأمان <a href="#eq-5-3">(5.3)</a>،‏ <a href="#eq-6-1">(6.1)</a>؛ ويستعمل <a href="#ch-10">الفصل 10</a> <a href="#eq-3-3">(3.3)</a> على امتداد منحنٍ من أشكال القضيبين <a href="#eq-10-14">(10.14)</a>.</p>
+<p><b>لماذا يصحّ ذلك،‏ في جملة واحدة.</b> قرب القاع يكون النوّاس نابضين مستقلّين،‏ والنوابض المستقلّة لا تستطيع تضخيم فرق صغير؛ ووحدها الحدود اللاخطّية،‏ التي تكبر مع الضربة،‏ تدع الإيقاعين يدفع أحدهما الآخر.</p>
+<h5>التحقّق</h5>
+<p><i>الوحدات.</i> في <a href="#eq-3-3">(3.3)</a>،‏ \(AB\,\omega^4\) هو \(\mathrm{kg^2m^4\,s^{-4}}\) و⁠\(U_1U_2\) هو \(\mathrm J^2 = \mathrm{kg^2m^4\,s^{-4}}\)؛ فالمعادلة متجانسة.</p>
+<p><i>حالة حدّية،‏ بلا اقتران.</i> مع \(C = 0\)،‏ تتحلّل <a href="#eq-3-3">(3.3)</a> إلى \((U_1 - \omega^2A)(U_2 - \omega^2B) = 0\): نوّاسان منفصلان مع \(\omega^2 = U_1/A\) و⁠\(U_2/B\). ولقضيب منتظم واحد على مِفصل،‏ \(U/I = (mg\,l/2)/(ml^2/3) = 3g/(2l)\)،‏ وهذا هو «القضيب يتأرجح كنوّاس بسيط طوله ثلثا طوله» (ترجمتنا) في ويكيبيديا،‏ «Pendulum (mechanics)»،‏ القسم «Compound pendulum».</p>
+<p><i>حالة حدّية،‏ كتل نقطية.</i> لكتلتين نقطيتين متساويتين على قضيبين عديمَي الكتلة،‏ \(A = 2\)،‏ \(B = C = 1\) (بوحدة \(ml^2\))،‏ \(U_1 = 2\)،‏ \(U_2 = 1\) (بوحدة \(mgl\))،‏ وتعطي <a href="#eq-3-3">(3.3)</a> \(\varpi^2 - 4\varpi + 2 = 0\)،‏ \(\omega^2 = (2 \mp \sqrt2)\,g/l\): وهي نتيجة تونغ،‏ ⁦§2.6.1.⁩</p>
+<h4 id="ch-3-problems" class="pwork"><span class="pwork__k">خطوات الحساب</span>مسائل</h4>
+<ol>
+<li>بيّن أنّ النمط البطيء أبطأ من قضيب منتظم واحد طوله \(l_1 + l_2 = 2l\) متدلٍّ من المِفصل،‏ معدّله \(\sqrt{3g/(2\cdot2l)} = 0.866\sqrt{g/l}\). (الجواب: عوّض الشكل المستقيم \(\boldsymbol\Upsilon = (1, 1)\) في النسبة \(\boldsymbol\Upsilon^{\mathsf T}U\boldsymbol\Upsilon/\boldsymbol\Upsilon^{\mathsf T}M_0\boldsymbol\Upsilon = (\tfrac32 + \tfrac12)/(\tfrac43 + 1 + \tfrac13) = \tfrac34\)،‏ فتحصل على \(\omega = 0.866\sqrt{g/l}\)،‏ أي القضيب المستقيم. و⁠\(\omega_1^2\) للنمط البطيء هي أصغر قيمة تأخذها هذه النسبة على جميع الأشكال،‏ لذا فثني العصا إلى \(\Upsilon_1 = 1.43\) لا يمكن إلا أن يخفضها: \(0.856 &lt; 0.866\).)</li>
+<li>أوجد الضربة على الورقة،‏ ذات الطاقة ⁦0.1 J⁩،‏ التي تُطلق النمط البطيء وحده مع \(p_1 &gt; 0\). (الجواب: الاتجاه \(p_2 = 0.477\,p_1\)؛ بحسب <a href="#eq-1-18">(1.18)</a> \(K = p_1^2(\tfrac67 - \tfrac{18}{7}0.477 + \tfrac{24}{7}0.477^2) = 0.410\,p_1^2\)،‏ إذن \(p_1 = 0.494\)،‏ \(p_2 = 0.236\ \mathrm{kg\,m^2/s}\).)</li>
+<li>لماذا تضع الضربة \(\mathbf p = (1, 0)\) في <a href="#s-3-5">⁦§3.5⁩</a> معظم طاقتها في النمط السريع،‏ مع أنها لا تدفع إلا القضيب العلوي؟ (الجواب: تعطي \(\dot\theta_2 &lt; 0\) مقابل \(\dot\theta_1 &gt; 0\)،‏ بفعل الاقتران؛ والدوران المتعاكس هو شكل النمط السريع.)</li>
+</ol>
+<h4 id="ch-3-data-and-checks" class="pwork"><span class="pwork__k">خطوات الحساب</span>البيانات والفحوص</h4>
+<ol>
+<li>الجبر: <code>part1_checks.py</code> في هذا المجلّد،‏ الوسوم <code>⁦3.lin⁩</code> <a href="#eq-3-1">(3.1)</a>،‏ <code>⁦3.modes⁩</code> <a href="#eq-3-3">(3.3)</a>،‏ <code>⁦3.eq⁩</code>،‏ <code>⁦3.roots⁩</code>،‏ <code>⁦3.w⁩</code> <a href="#eq-3-4">(3.4)</a>،‏ <code>3.t0</code>،‏ <code>⁦3.wrad⁩</code> <a href="#eq-3-5">(3.5)</a>،‏ <code>⁦3.shape⁩</code> <a href="#eq-3-6">(3.6)</a>،‏ <code>⁦3.orth⁩</code> <a href="#eq-3-7">(3.7)</a>،‏ <code>⁦3.tong⁩</code>،‏ <code>3.p90</code>،‏ <code>⁦3.ex⁩</code> (المثال المحلول)،‏ <code>3.pb1</code>،‏ <code>3.pb2</code> (المسائل)،‏ والأسطر المطبوعة للسعات واتجاهات الأنماط النقيّة وخطأ الجيب ⁦5.3 %⁩. كلّها تنجح. المعادلة (90) في الصفحة،‏ القسم 53 من الصفحة: على المنحني \(m_2l_2 = m_1l_1\)،‏ تكون <a href="#eq-3-3">(3.3)</a> بمعاملات الصفحة (89) هي بالضبط (90) في الصفحة،‏ وعند \(s = 1\) في الصفحة تعيد 0.856 و2.295 (الوسم <code>3.p90</code>)؛ ويستعمل <a href="#ch-10">الفصل 10</a> <a href="#eq-10-14">(10.14)</a> المعادلة <a href="#eq-3-3">(3.3)</a> على ذلك المنحني بحروفه الخاصة.</li>
+<li>حصّة الفوضى ⁦0.0 %⁩ دون ⁦9.8 J⁩ ومراقبة الـ ⁦6.67 s⁩ مأخوذتان من الصفحة (القسم 5،‏ جدول الحصص؛ notation.md ⁦§7⁩،‏ خريطة التوهّج).</li>
+</ol>
+<h4 id="ch-3-sources-used" class="pwork"><span class="pwork__k">خطوات الحساب</span>المصادر المستعملة</h4>
+<ul class="prefs">
+<li>D. Tong،‏ <i>Classical Dynamics</i>،‏ <a href="#s-2-6">⁦§2.6⁩</a> المعادلة (2.129) (الأنماط الطبيعية،‏ \(V\mu = \omega^2T\mu\))،‏ ⁦§2.6.1⁩ (النوّاس المزدوج ذو الكتل النقطية،‏ \(\omega^2 = (2 \mp \sqrt2)g/l\))،‏ <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>. قُرئ في هذا الخيط (نسخة davidtong.org).</li>
+<li>ويكيبيديا،‏ «Pendulum (mechanics)»،‏ القسمان «Arbitrary-amplitude period» (\(T = T_0(1 + \theta_0^2/16 + \dots)\)) و«Compound pendulum» (قضيب منتظم،‏ الطول المكافئ \(\tfrac23\ell\))،‏ <a href="https://en.wikipedia.org/wiki/Pendulum_(mechanics)">https://en.wikipedia.org/wiki/Pendulum_(mechanics)</a>،‏ المراجعة 1381752772. قُرئ في هذا الخيط.</li>
+<li>M. Z. Rafat, M. S. Wheatland, T. R. Bedding،‏ <i>Dynamics of a double pendulum with distributed mass</i>،‏ Am. J. Phys. 77 (2009)،‏ §IV المعادلة (21) (وحدة الطاقة،‏ \(\tfrac1{12}m_2gL\))،‏ §V.B (أولى الفوضى عند \(E \approx 4\)–4.5،‏ دون \(E_1 = 16.97\)؛ الفوضى الشاملة عند \(E \approx 25\)،‏ دون \(E_2 = 37.95\))،‏ §V.C (النوّاس المزدوج البسيط: أولى الفوضى عند \(E_{c,s} \approx 10\)،‏ \(E_{c,s}/E_{1,s} \approx 0.42\))،‏ <a href="https://arxiv.org/abs/0812.0393">https://arxiv.org/abs/0812.0393</a>. قرأه خيط التحقّق من الاشتقاقات؛ وأُعيدت قراءة §IV–§V في القراءة بعينٍ جديدة،‏ 12 كانون الأول 2026.</li>
+<li>J. D. Meiss،‏ «Hamiltonian systems»،‏ Scholarpedia 2(8):1943 (2007)،‏ قسم KAM (شرط الالتواء؛ سلاسل الجزر والطبقات الفوضوية)،‏ <a href="http://www.scholarpedia.org/article/Hamiltonian_systems">http://www.scholarpedia.org/article/Hamiltonian_systems</a>. قُرئ في هذا الخيط.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-4">
+<h3><span class="psec__n">04</span>فضاء الطور في فصل واحد</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-4">العودة إلى القصة</a></p>
+<h4 id="s-4-2" class="pwork"><span class="pwork__k">الحساب</span><span class="psub__n">4.2</span>الجريان والأرضيّة</h4>
+<p>اكتب معادلات هاملتون <a href="#eq-1-14">(1.14)</a> معادلةً واحدة للحالة:</p>
+<span class="peq" id="eq-4-1"></span>\[ \dot{\mathbf z}(\mathbf z) = \Big(\frac{\partial H}{\partial p_1},\ \frac{\partial H}{\partial p_2},\ -\frac{\partial H}{\partial\theta_1},\ -\frac{\partial H}{\partial\theta_2}\Big). \tag{4.1} \]
+<p><b>حقل السرعة</b> هذا \(\dot{\mathbf z}(\mathbf z)\) هو ريح خريطة الطقس،‏ وتتبّعه انطلاقًا من حالة ابتدائية هو <b>الجريان</b>. لا تتقاطع حركتان أبدًا: فعند التقاطع يكون للحالة نفسها مستقبلان،‏ وهذا ما تمنعه <a href="#eq-4-1">(4.1)</a>.</p>
+<p>لا تتغيّر الطاقة \(H\) على امتداد الجريان (<a href="#s-1-9">⁦§1.9⁩</a>): \(\dot H = \sum_i(\partial H/\partial\theta_i)\dot\theta_i + (\partial H/\partial p_i)\dot p_i = \sum_i(\partial H/\partial\theta_i)(\partial H/\partial p_i) - (\partial H/\partial p_i)(\partial H/\partial\theta_i) = 0\). لذا لا تغادر الحركة أبدًا المجموعة</p>
+<span class="peq" id="eq-4-2"></span>\[ \text{⁧الأرضية:⁩}\qquad H(\mathbf z) = E, \tag{4.2} \]
+<p>وهي سطح ثلاثي الأبعاد في الفضاء رباعي الأبعاد،‏ سطحٌ لكلّ طاقة. كلّ ضربة تبدأ على الأرضيّة \(E = K\) الخاصة بطاقة ضربتها (<a href="#s-1-11">⁦§1.11⁩</a>). تخيّل كومةً من السطوح،‏ سطحٌ لكلّ طاقة،‏ لا يقطع أحدها الآخر أبدًا: كلّ حركة تجري على واحد منها إلى الأبد.</p>
+<h4 id="s-4-3" class="pwork"><span class="pwork__k">الحساب</span><span class="psub__n">4.3</span>الجريان يحفظ الحجم (مبرهنة ليوفيل)</h4>
+<p>خذ لا حالةً ابتدائية واحدة بل لطخةً صغيرة منها،‏ قطرةَ حبرٍ في الريح. تتحرّك اللطخة وتتمطّط وتنطوي،‏ لكنّ حجمها رباعي الأبعاد لا يتغيّر.</p>
+<p><b>لماذا.</b> يتغيّر حجم لطخة صغيرة بمعدّل (التدفّق الخارج ناقص التدفّق الداخل لكلّ وحدة حجم) × الحجم،‏ وهذا المعدّل هو تباعد الريح:</p>
+<span class="peq" id="eq-4-3"></span>\[ \nabla\cdot\dot{\mathbf z} = \sum_{i}\Big(\frac{\partial\dot\theta_i}{\partial\theta_i} + \frac{\partial\dot p_i}{\partial p_i}\Big)
+= \sum_i\Big(\frac{\partial^2H}{\partial\theta_i\,\partial p_i} - \frac{\partial^2H}{\partial p_i\,\partial\theta_i}\Big) = 0,\qquad\text{⁧إذن⁩}\qquad \det\Phi(t) = 1 . \tag{4.3} \]
+<p>هنا \(\Phi(t) = \partial\mathbf z(t)/\partial\mathbf z(0)\) هي المصفوفة اليعقوبية للجريان: التغيّر الصغير \(\delta\mathbf z(0)\) في البداية يصبح \(\delta\mathbf z(t) = \Phi(t)\,\delta\mathbf z(0)\)،‏ و⁠\(\det\Phi\) هو العامل الذي تكبر به الحجوم الصغيرة. الخطوة من \(\nabla\cdot\dot{\mathbf z} = 0\) إلى \(\det\Phi = 1\): \(\Phi\) تحقّق \(\dot\Phi = D\dot{\mathbf z}\,\Phi\) مع \(\Phi(0) = 1\)،‏ ولأيّ مصفوفة كهذه \(\frac{d}{dt}\det\Phi = \operatorname{tr}(D\dot{\mathbf z})\det\Phi\)؛ وأثر \(D\dot{\mathbf z}\) هو التباعد،‏ أي صفر،‏ لذا يبقى \(\det\Phi\) مساويًا 1.</p>
+<p><b>المعنى.</b> الجريان كمائعٍ غير قابل للانضغاط. لا يستطيع أن يضغط لطخةً في اتجاه إلا بأن يمطّها في اتجاه آخر. لا مكان تتكدّس فيه الحركات: ليس للنظام الهاملتوني جاذب،‏ أي حالة تسقط فيها كلّ الحركات القريبة. وهذا هو الفرق بين النوّاس عديم الاحتكاك وأيّ نوّاس حقيقي. (حقيقة: تونغ،‏ <a href="#s-4-2">⁦§4.2⁩</a>،‏ «تنصّ مبرهنة ليوفيل على أنّ مساحة فضاء الطور لا تتغيّر تحت أيّ تطوّر هاملتوني» (ترجمتنا)،‏ بعبارة ⁦§4.6.1⁩؛ مايس،‏ Scholarpedia،‏ «Hamiltonian systems»،‏ قسم مبرهنة ليوفيل.)</p>
+<p><b>أكثر من الحجم.</b> يحفظ الجريان شيئًا أدقّ من الحجم (يحتاج <a href="#s-4-5">⁦§4.5⁩</a> إلى هذه النتيجة؛ ولا يمكن تخطّي سوى البرهان المفصّل خطوةً خطوة <a href="#eq-4-4">(4.4)</a> ★). خذ حلقةً مغلقة من الحالات واحمل كلّ نقطة منها مع الجريان المدّةَ نفسها. التكامل \(\oint\mathbf p\cdot d\boldsymbol\theta\) لا يتغيّر:</p>
+<span class="peq" id="eq-4-4"></span>\[ \frac{d}{dt}\oint\mathbf p\cdot d\boldsymbol\theta = \oint\big(\dot{\mathbf p}\cdot d\boldsymbol\theta + \mathbf p\cdot d\dot{\boldsymbol\theta}\big)
+= \oint\big(\dot{\mathbf p}\cdot d\boldsymbol\theta - \dot{\boldsymbol\theta}\cdot d\mathbf p\big)
+= -\oint\Big(\frac{\partial H}{\partial\boldsymbol\theta}\cdot d\boldsymbol\theta + \frac{\partial H}{\partial\mathbf p}\cdot d\mathbf p\Big) = -\oint dH = 0 . \tag{4.4} \]
+<p>تنقل الخطوة الثانية المشتقّة عن \(d\dot{\boldsymbol\theta}\) بالتكامل بالتجزئة،‏ وهذا لا يترك حدًّا طرفيًّا على حلقة مغلقة؛ وتستعمل الثالثة <a href="#eq-4-1">(4.1)</a>. \(\oint\mathbf p\cdot d\boldsymbol\theta\) مجموع مساحات،‏ واحدة في كلّ مستوٍ \((\theta_i, p_i)\) مؤلّف من إحداثيّ وزخمه (بمبرهنة غرين)،‏ لذا تقول <a href="#eq-4-4">(4.4)</a> إنّ الجريان يحفظ مجموع المساحتين اللتين تحيط بهما حلقةٌ في المستويين \((\theta_1, p_1)\) و⁠\((\theta_2, p_2)\). وإذا أُخذت نقاط الحلقة في أزمنة مختلفة،‏ يصحّ الأمر نفسه لـ \(\oint(\mathbf p\cdot d\boldsymbol\theta - H\,dt)\) (حقيقة: مايس،‏ Scholarpedia،‏ «Hamiltonian systems»،‏ المعادلة (9)،‏ اللامتغيّر التكاملي لبوانكاريه–كارتان). وهذا ما يستعمله <a href="#s-4-5">⁦§4.5⁩</a>.</p>
+<h4 id="s-4-4" class="pwork"><span class="pwork__k">الحساب</span><span class="psub__n">4.4</span>الوامض والصحيفة والكتاب</h4>
+<p>لا يمكن رسم حركة رباعية الأبعاد. لكنّ حيلةً من حيل بوانكاريه تجعلها مسطّحة.</p>
+<p><b>الصورة.</b> راقصةٌ تُصوَّر بضوء وامض: كلّ ومضة تلتقطها في لحظة واحدة،‏ ومئة ومضة على لوح واحد تُظهر رقصتها كلّها بنظرة واحدة (الصفحة،‏ القسم 44).</p>
+<p><b>الوامض.</b> أطلِق ومضةً في كلّ مرّة يمرّ فيها القضيب العلوي بالشاقول نحو الأسفل متأرجحًا إلى الأمام،‏ وسجّل أين القضيب السفلي وكيف يدور:</p>
+\[ \text{⁧الوميض:⁩}\quad \theta_1 = 0,\ \ \dot\theta_1 &gt; 0;\qquad\text{⁧سجّل⁩}\ (\theta_2,\ p_2). \]
+<p>عند الومضة يكون \(\theta_1 = 0\) معلومًا ويُسجَّل \((\theta_2, p_2)\)؛ والعدد الرابع،‏ \(p_1\)،‏ تحدّده الطاقة. ومع \(\theta_1 = 0\)،‏ يكون فرق الزاويتين \(\Delta = \theta_2\)،‏ وطاقة الارتفاع \(U_2(1 - \cos\theta_2)\)،‏ وتصبح <a href="#eq-1-13">(1.13)</a></p>
+<span class="peq" id="eq-4-5"></span>\[ E = \frac{B\,p_1^2 - 2C\cos\theta_2\,p_1p_2 + A\,p_2^2}{2\det M(\theta_2)} + U_2(1 - \cos\theta_2),\qquad \det M(\theta_2) = AB - C^2\cos^2\theta_2 . \tag{4.5} \]
+<p><b>جذراها.</b> اكتب \(T = E - U_2(1 - \cos\theta_2)\): الطاقة المتبقّية للحركة في هذه الوضعيّة،‏ وهي الطاقة الحركية عند الومضة. اضرب <a href="#eq-4-5">(4.5)</a> في \(2\det M\) ورتّب بحسب قوى \(p_1\):</p>
+\[ B\,p_1^2 - 2C\cos\theta_2\,p_2\;p_1 + \big(A\,p_2^2 - 2\det M\,T\big) = 0 . \]
+<p>تعطي صيغة حلّ المعادلة التربيعية \(p_1 = \big[C\cos\theta_2\,p_2 \pm \sqrt{C^2\cos^2\theta_2\,p_2^2 - B(Ap_2^2 - 2\det M\,T)}\big]/B\). وتحت الجذر،‏ \(C^2\cos^2\theta_2\,p_2^2 - AB\,p_2^2 = -\det M\,p_2^2\)،‏ إذن</p>
+<span class="peq" id="eq-4-6"></span>\[ p_1 = \frac{C\cos\theta_2\,p_2 \pm \sqrt{\det M(\theta_2)\,\big(2BT - p_2^2\big)}}{B} . \tag{4.6} \]
+<p>أيّ الجذرين هو أيّهما؟ بحسب <a href="#eq-1-12">(1.12)</a>،‏ \(\dot\theta_1 = (B\,p_1 - C\cos\theta_2\,p_2)/\det M\). عوّض <a href="#eq-4-6">(4.6)</a>: يُختصر \(C\cos\theta_2\,p_2\) و</p>
+<span class="peq" id="eq-4-7"></span>\[ \dot\theta_1 = \pm\sqrt{\frac{2BT - p_2^2}{\det M(\theta_2)}} . \tag{4.7} \]
+<p>الإشارة العليا للمرور الأمامي،‏ والسفلى للمرور الخلفي. لذا فقاعدة الوامض «\(\dot\theta_1 &gt; 0\)» تختار الجذر \(+\)،‏ والزوج المسجّل \((\theta_2, p_2)\) يحدّد الحالة كلّها.</p>
+<p><b>الصحيفة.</b> عند طاقة واحدة \(E\) تملأ النقاط المسجّلة المنطقة التي يكون فيها الجذر حقيقيًّا،‏ \(p_2^2 \le 2BT\)،‏ أي</p>
+\[ p_2^2 \le 2B\big[E - U_2(1 - \cos\theta_2)\big] . \]
+<p>هذه المنطقة هي <b>صحيفة</b> الطاقة \(E\): شريطٌ فوق \(-\pi &lt; \theta_2 \le \pi\)،‏ أعرض ما يكون عند \(\theta_2 = 0\)،‏ وأضيق ما يكون عند \(\theta_2 = \pi\). على حافّتها \(\dot\theta_1 = 0\): يمرّ القضيب العلوي بالقاع ساكنًا. وعند \(\theta_2 = 0\) تكون الحافّة \(E = p_2^2/(2B)\)،‏ أي أرخص ضربة \(K_{\min}\) في <a href="#eq-2-6">(2.6)</a>: فحافّة الصحيفة ووعاء <a href="#ch-2">الفصل 2</a> منحنٍ واحد. وإذا كان \(E &lt; 2U_2\) فلا يستطيع القضيب السفلي أن يبلغ الوضع الشاقولي نحو الأعلى،‏ ولا تبلغ الصحيفة \(\theta_2 = \pi\). رُصَّ الصحائف بحسب الطاقة تحصل على <b>الكتاب</b>،‏ الفضاء ثلاثي الأبعاد \((\theta_2, p_2, E)\)؛ ويضع <a href="#ch-16">الفصل 16</a> ورقة الضربات فيه جدارًا <a href="#eq-16-6">(16.6)</a>.</p>
+<p><b>المرور الخلفي،‏ معكوسًا.</b> المرور الخلفي عند الحالة \((0, \theta_2, p_1, p_2)\) هو،‏ بحسب المرآة <a href="#eq-1-19">(1.19)</a>،‏ مرورٌ أمامي للحركة المعكوسة مرآتيًّا عند \((0, -\theta_2, -p_1, -p_2)\). لذا فتسجيل مرور خلفي عند \((-\theta_2, -p_2)\) يرسم مرورًا أماميًّا لحركة حقيقية على الصحيفة نفسها،‏ ويستطيع الوامض أن يستعمل المرورين كليهما دون الخروج عن القاعدة. وصورة المقطع الخاصة بالشكل 13 تفعل ذلك (طريقة رسمها في <a href="#ch-b">الملحق B</a> <a href="#s-B-6">§B.6</a>).</p>
+<p>الوامض هو ما تسمّيه كتب أخرى <b>مقطع بوانكاريه</b>؛ ونستعمل هنا كلمة «الوامض» كي تبقى كلمة «section» لأقسام هذا النص. <a href="#film-14">الفيلم 14</a>،‏ «ضربة واحدة،‏ خريطة واحدة،‏ كتاب واحد» (الصفحة،‏ القسم 43)،‏ يُظهر الوامض وهو يومض والصحائف وهي تتراكم.</p>
+<h4 id="s-4-5" class="pwork"><span class="pwork__k">الحساب</span><span class="psub__n">4.5</span>تطبيق العودة يحفظ المساحة</h4>
+<p>تتبّع الجريان من ومضة إلى الومضة التالية يعرّف تطبيقًا للصحيفة على نفسها:</p>
+<span class="peq" id="eq-4-8"></span>\[ \mathcal P:\ (\theta_2,\ p_2)_n \mapsto (\theta_2,\ p_2)_{n+1},\qquad D\mathcal P = \frac{\partial(\theta_2, p_2)_{n+1}}{\partial(\theta_2, p_2)_n},\qquad \det D\mathcal P = 1 . \tag{4.8} \]
+<p><b>لماذا تساوي المحدّدة 1.</b> ارسم حلقةً مغلقة صغيرة على الصحيفة. لنقاطها الطاقة نفسها و⁠\(\theta_1 = 0\). احمل كلّ نقطة على امتداد حركتها إلى ومضتها التالية: الصورة حلقةٌ على الصحيفة نفسها،‏ تُبلَغ نقاطها في أزمنة مختلفة. وبحسب لامتغيّر بوانكاريه–كارتان (<a href="#s-4-3">⁦§4.3⁩</a>)،‏ يكون \(\oint(\mathbf p\cdot d\boldsymbol\theta - H\,dt)\) نفسه على الحلقتين. وعلى الصحيفة ينعدم حدّان: \(d\theta_1 = 0\)،‏ لأنّ لكلّ نقطة \(\theta_1 = 0\)؛ و⁠\(\oint H\,dt = E\oint dt = 0\)،‏ لأنّ \(H = E\) على الحلقة كلّها و⁠\(t\) يعود إلى بدايته. يبقى \(\oint p_2\,d\theta_2\)،‏ أي المساحة التي تحيط بها الحلقة في المستوي \((\theta_2, p_2)\). إذن تحيط الحلقة وصورتها بالمساحة نفسها،‏ لكلّ حلقة صغيرة،‏ والتطبيق الذي يحفظ كلّ مساحة صغيرة له \(\det D\mathcal P = 1\). (حقيقة: مايس،‏ Scholarpedia،‏ «Hamiltonian systems»،‏ القسم الخاص بتطبيقات بوانكاريه: للمقطع \(q_n = 0\)،‏ \(\dot q_n &gt; 0\)،‏ \(H = E\)،‏ «تطبيق العودة الناتج إلى Q سِمبلِكتي» (ترجمتنا)؛ وفي بعدين يعني ذلك حفظ المساحة.)</p>
+<p><b>أين يصحّ ذلك،‏ وأين لا يصحّ.</b> استعمل البرهانُ أنّ الزوج المسجّل إحداثيٌّ وزخمُه <i>الخاصّ به</i>،‏ أي زوج مترافق. في \((\theta_2, p_2)\) يحفظ تطبيق العودة المساحة تمامًا. أمّا في زوج غير مترافق،‏ مثل \((\theta_2, p_1)\)،‏ فلا يلزم ذلك؛ فعند نقطة ثابتة تبقى محدّدته 1،‏ لكن ليس في العموم (ملاحظة البيانات 3). يطبّق <a href="#ch-12">الفصل 12</a> <a href="#eq-4-8">(4.8)</a> على المدارات المغلقة ويعطي الوزن الذي يحوّل إحدى المساحتين إلى الأخرى <a href="#eq-12-7">(12.7)</a>.</p>
+<h4 id="s-4-6" class="pwork"><span class="pwork__k">الحساب</span><span class="psub__n">4.6</span>المضاعِفات تأتي أزواجًا</h4>
+<p><b>النقطة الثابتة</b> لـ \(\mathcal P\) نقطةٌ تعود إلى نفسها بعد ومضة واحدة: مدار مغلق للنوّاس. وقربها يؤثّر \(\mathcal P\) في الإزاحة الصغيرة كالمصفوفة 2 × 2 \(D\mathcal P\). وقيمها الذاتية،‏ <b>المضاعِفات</b> \(\Lambda\)،‏ تقول ما يحدث لإزاحة صغيرة في دورة واحدة: على امتداد متّجه ذاتي تُضرب في \(\Lambda\). والقيم الذاتية لمصفوفة 2 × 2 تحقّق \(\Lambda^2 - (\text{⁧الأثر⁩})\,\Lambda + \text{⁧المحدِّد⁩} = 0\). ومع \(\det D\mathcal P = 1\) من <a href="#eq-4-8">(4.8)</a>:</p>
+<span class="peq" id="eq-4-9"></span>\[ \Lambda^2 - (\operatorname{tr}D\mathcal P)\,\Lambda + 1 = 0,\qquad \Lambda_+\Lambda_- = 1 . \tag{4.9} \]
+<p>جداء جذرَي معادلة تربيعية هو حدّها الثابت. إذن تأتي المضاعِفات على الصورة \(\Lambda\) و⁠\(1/\Lambda\)،‏ وباستثناء الحالة الحدّية \(|\operatorname{tr}| = 2\) (جذر مضاعف \(\Lambda = \pm1\))،‏ هناك نوعان من النقاط الثابتة:</p>
+<ul>
+<li>\(|\operatorname{tr}| &lt; 2\): الجذران زوجٌ عقدي،‏ \(\Lambda_\pm = \tfrac12\operatorname{tr} \pm \tfrac{i}{2}\sqrt{4 - \operatorname{tr}^2}\)،‏ طويلة كلٍّ منهما 1. في الصورة الخطّية تدور نقطةٌ قريبة حول النقطة الثابتة: <b>مستقرّة خطّيًّا</b> (إهليلجية). استنتاج: مع الالتواء (<a href="#s-4-8">⁦§4.8⁩</a>)،‏ تكون النقطة الثابتة مركزَ جزيرة من الحلقات (ملاحظة البيانات 3).</li>
+<li>\(|\operatorname{tr}| &gt; 2\): الجذران حقيقيان،‏ \(\Lambda\) و⁠\(1/\Lambda\) مع \(|\Lambda| &gt; 1\). النقطة القريبة تُدفع بعيدًا على امتداد أحد الاتجاهين بالعامل \(\Lambda\) في كلّ دورة بينما تُضغط على امتداد الآخر: <b>غير مستقرّة</b>،‏ نقطة سرجية.</li>
+</ul>
+<p>النقطة الثابتة التي تجذب من كلّ الجهات،‏ \(|\Lambda_\pm| &lt; 1\)،‏ مستحيلة: إذ إنّها ستقلّص المساحات. واختبار الأثر واستعماله للفراشة موضعهما <a href="#ch-12">الفصل 12</a> <a href="#eq-12-10">(12.10)</a>. (حقيقة: ChaosBook،‏ الإصدار 16،‏ الفصل 8 «Hamiltonian dynamics»،‏ <a href="#s-8-4">⁦§8.4⁩</a>: في التطبيق السِمبلِكتي،‏ إذا كان \(\Lambda\) مضاعِفًا فكذلك \(1/\Lambda\)؛ الفصل 5 «Cycle stability»،‏ <a href="#s-5-3">⁦§5.3⁩</a>: مضاعِفات المدار المغلق هي نفسها أيًّا كانت النقطة التي يلتقطها الوامض منه.)</p>
+<h4 id="s-4-7" class="pwork"><span class="pwork__k">الحساب</span><span class="psub__n">4.7</span>الحركة الهادئة: الطارات ومتغيّرات الفعل والزاوية</h4>
+<p><b>أبسط حالة.</b> التأرجحات الصغيرة في <a href="#ch-3">الفصل 3</a> نابضان منفصلان. يحتفظ كلٌّ منهما بطاقته،‏ لذا تحفظ الحركة عددين،‏ وحالتها،‏ أربعة أعداد اثنان منها محفوظان،‏ تتحرّك على سطح ثنائي الأبعاد. كلّ نابض يدور حول قطعه الناقص في مستويه،‏ \((\varsigma_i, \dot\varsigma_i)\) في <a href="#ch-3">الفصل 3</a>،‏ لذا فالسطح «قطع ناقص في قطع ناقص»: <b>طارة</b>،‏ سطح كعكة الدونات. والاتجاهان حول الكعكة هما الإيقاعان.</p>
+<p><b>في العموم.</b> حين يحفظ نظامٌ ذو إحداثيين مقدارين مستقلّين (الطاقة ومقدارًا آخر،‏ مع شرط تقني،‏ «في وضع التبادل» (in involution))،‏ تقول مبرهنة ليوفيل–أرنولد إنّ كلّ قطعة مترابطة ومحدودة من مجموعةٍ يكون فيها المقداران ثابتين (ويكونان فيها مستقلّين) هي طارة،‏ وإنّه يمكن عليها اختيار <b>زاويتين</b> \(\psi_1, \psi_2\) تتقدّمان بمعدّلين ثابتين و<b>فعلين</b> \(J_1, J_2\) يَسِمان الطارة (حقيقة: تونغ،‏ ⁦§4.5.2⁩،‏ المعادلتان (4.131)–(4.132) و«Liouville's Theorem on Integrable Systems» غير المرقّمة؛ مايس،‏ Scholarpedia،‏ «Hamiltonian systems»،‏ المعادلة (11)):</p>
+<span class="peq" id="eq-4-10"></span>\[ \dot J_i = 0,\qquad \dot\psi_i = \Omega_i(J_1, J_2),\qquad J_i = \frac{1}{2\pi}\oint_{\text{⁧على الطريق رقم⁩ }i\text{}}\mathbf p\cdot d\boldsymbol\theta . \tag{4.10} \]
+<p>الفعل مساحةٌ مقسومة على \(2\pi\). <b>تحقّق على نمط واحد من الفصل 3.</b> مع إحداثيّ النمط \(\varsigma\)،‏ والعطالة \(\iota\) والزخم \(p_\varsigma = \iota\dot\varsigma\)،‏ يكون للقطع الناقص \(p_\varsigma^2/(2\iota) + \tfrac12\iota\omega^2\varsigma^2 = E\) نصفا محورين \(\sqrt{2\iota E}\) و⁠\(\sqrt{2E/(\iota\omega^2)}\)،‏ فمساحته \(\pi\cdot2E/\omega\) و⁠\(J = E/\omega\). عندئذٍ \(E = \omega J\) و⁠\(\Omega = \partial E/\partial J = \omega\)،‏ أي معدّل النابض،‏ كما ينبغي.</p>
+<p><b>الطارة على الوامض.</b> تلتقي الطارة في الأرضيّة ثلاثية الأبعاد بصحيفة الوامض ثنائية الأبعاد في منحنٍ مغلق. ومضات الحركة الهادئة كلّها تقع على ذلك المنحني،‏ واحدةً بعد أخرى،‏ دائرةً حوله: <b>حلقة</b> من النقاط.</p>
+<h4 id="s-4-8" class="pwork"><span class="pwork__k">الحساب</span><span class="psub__n">4.8</span>الالتواء وKAM والجزر والبحر</h4>
+<p><b>الالتواء.</b> طارتان متجاورتان،‏ فعلاهما \(J\) و⁠\(J + \delta J\)،‏ لهما معدّلان متساويان تقريبًا. ابدأ حركةً على كلّ منهما. زاويتاهما \(\psi(t) = \psi(0) + \Omega(J)\,t\)،‏ لذا ينمو الفرق وفق</p>
+<span class="peq" id="eq-4-11"></span>\[ \delta\psi(t) = \delta\psi(0) + \frac{\partial\Omega}{\partial J}\,\delta J\;t . \tag{4.11} \]
+<p>تنمو الفجوة بالتناسب مع الزمن،‏ كعدّاءَين بوتيرتين متقاربتين جدًّا،‏ لا أسّيًّا كما في الحركة الفوضوية <a href="#eq-5-5">(5.5)</a>. \(\partial\Omega/\partial J\) هو <b>الالتواء</b>: كيف يتغيّر المعدّل من طارة إلى طارة. وعلى الوامض،‏ يعني الالتواء أنّ الحلقات المتجاورة تدور بسرعات مختلفة،‏ كمسارات مضمار الركض. والتأرجحات الخطّية في <a href="#ch-3">الفصل 3</a> لا التواء فيها (\(\Omega_i = \omega_i\) لكلّ \(J\)). استنتاج: النوّاس الحقيقي إذا تأرجح أبعد صار أبطأ (<a href="#ch-3">الفصل 3</a>،‏ <a href="#s-3-6">⁦§3.6⁩</a>)،‏ لذا تلتوي الحركات الهادئة للنوّاس المزدوج أيضًا. لم يُتحقَّق هنا من أنّ <i>النسبة</i> \(\Omega_1/\Omega_2\) على أرضيّة ثابتة تتغيّر من طارة إلى طارة،‏ وهو ما تحتاج إليه KAM أدناه.</p>
+<p><b>هل النوّاس المزدوج واحد من هذه الأنظمة؟</b> لا. فهو يحفظ الطاقة،‏ لكنّه لا يحفظ مقدارًا ثانيًا معرّفًا على فضاء الطور كلّه. (حقيقة: دولين (H. R. Dullin)،‏ <i>Melnikov's method applied to the double pendulum</i>،‏ Z. Phys. B 93, 521 (1994): «طُبّقت طريقة ميلنيكوف على النوّاس المزدوج المستوي فأثبتت أنّه نظام فوضوي» (ترجمتنا)،‏ الملخّص،‏ قُرئت المسودّة؛ سالنيكوف،‏ arXiv:1303.4904،‏ يثبت عدم قابلية التكامل في ثقالة ثابتة،‏ قُرئ الملخّص.) حالتان خاصّتان قابلتان للتكامل: بلا ثقالة (\(g = 0\)،‏ حيث يُحفظ \(L = p_1 + p_2\)) وبلا اقتران (\(C = 0\)،‏ نوّاسان منفصلان) (حقيقة: دولين،‏ ⁦§2⁩).</p>
+<p><b>KAM بالكلمات.</b> تقول مبرهنة KAM (كولموغوروف،‏ أرنولد،‏ موزر) ما يحدث بين هذين الطرفين. خذ نظامًا قابلًا للتكامل فيه التواء،‏</p>
+<span class="peq" id="eq-4-12"></span>\[ \det\Big(\frac{\partial\Omega_i}{\partial J_j}\Big) \ne 0\qquad\text{⁧(تتغيّر المعدّلات من طارة إلى طارة)⁩}, \tag{4.12} \]
+<p>وأضِف دفعةً صغيرة غير قابلة للتكامل. عندئذٍ تبقى معظم الطارات،‏ منحنيةً قليلًا؛ وتملأ الطارات الباقية جزءًا متزايدًا من فضاء الطور كلّما صغرت الدفعة. والطارات التي تنكسر هي تلك التي يكون إيقاعاها في نسبة من أعداد صحيحة،‏ أو قريبين منها أكثر مما ينبغي؛ هناك تتراكم الدفعة دورةً بعد دورة،‏ وتنكسر الطارة إلى سلسلة من <b>الجزر</b> الصغيرة بينها طبقات رقيقة من الحركة الفوضوية. (حقيقة: كيركيا وماذر،‏ «Kolmogorov–Arnold–Moser theory»،‏ Scholarpedia 5(9):2123،‏ المقدّمة: «معظم هذه الطارات (بمعنى نظرية القياس) تبقى (مشوّهةً قليلًا) تحت اضطرابات هاملتونية صغيرة» (ترجمتنا)؛ «Remarks»: عدم الانحلال يعني أنّ تطبيق التردّدات تشاكلٌ تفاضلي موضعي. مايس،‏ Scholarpedia،‏ «Hamiltonian systems»،‏ قسم KAM: سلاسل الجزر والطبقات الفوضوية.) وعلى أرضيّة ثابتة،‏ الشرط المهمّ هو أن تتغيّر <i>نسبة</i> المعدّلين من طارة إلى طارة،‏ وهي صيغة أرنولد متساوية الطاقة (كيركيا وماذر،‏ «Iso-energetic tori and perpetual stability»).</p>
+<p><b>درجتا حرّية: جدران.</b> في نظام ذي إحداثيين تكون الطارة الباقية سطحًا ثنائي الأبعاد داخل الأرضيّة ثلاثية الأبعاد،‏ وهي تقسم الأرضيّة كما يقسم سطحٌ مغلق غرفةً. والحركة الواقعة بين طارتين لا تستطيع أبدًا أن تعبرهما (حقيقة: كيركيا وماذر،‏ القسم نفسه: «هذه الطارات تفصل مستوى الطاقة،‏ والمسار النموذجي إمّا يقع على طارة لامتغيّرة وإمّا يكون محصورًا بين اثنتين منها» (ترجمتنا)). وعلى الوامض،‏ الحلقات الباقية أسوارٌ لا تستطيع النقاط الفوضوية عبورها.</p>
+<p><b>ما تعنيه حلقة على الوامض.</b> إذن صورة صحيفة النوّاس المزدوج هي: حلقات مغلقة (طارات KAM) حول نقاط ثابتة مستقرّة،‏ هي <b>الجزر</b>؛ وبينها وحولها نقاط تتبعثر على مساحة،‏ هي <b>البحر</b> الفوضوي. الحركة الهادئة التي ترسم نقاطها حلقةً تحفظ فعلًا مقدارًا ثانيًا،‏ هو فعلها على تلك الطارة،‏ لكن هناك فقط،‏ لحركات تلك الجزيرة؛ ولا صيغة له تصحّ على الأرضيّة كلّها،‏ لأنّ البحر لا يملك مثل هذا المقدار. <a href="#films">الفيلم 15</a>،‏ الجزء 2،‏ «بعض التأرجحات هادئة» (من 1:25)،‏ يُظهر حلقةً وتبعثرًا جنبًا إلى جنب؛ وجزر ورقة الضربات في <a href="#ch-16">الفصل 16</a> <a href="#eq-16-12">(16.12)</a>.</p>
+<h4 id="ch-4-problems" class="pwork"><span class="pwork__k">خطوات الحساب</span>مسائل</h4>
+<ol>
+<li>بيّن أنّه عند \(E = 2U_2 = 9.8\) J (قضيبان متساويان) تبلغ الصحيفة \(\theta_2 = \pi\) بالكاد،‏ نقطةً واحدة \(p_2 = 0\). ماذا يفعل النوّاس هناك؟ (الجواب: \(T = E - 2U_2 = 0\)،‏ إذن \(p_2^2 \le 0\) وتنعدم كلّ السرعات. الحالة الوحيدة هناك هي النوّاس ساكنًا في الوضعيّة \((0, \pi)\)،‏ القضيب العلوي متدلٍّ والسفلي قائم نحو الأعلى: وضعيّة سكون من المجموعة الثابتة للعكس <a href="#eq-1-20">(1.20)</a>. إنّها توازن غير مستقرّ،‏ لا تستطيع حركةٌ بهذه الطاقة بالضبط إلا أن تقترب منه،‏ ولا تبلغه أبدًا.)</li>
+<li>بيّن أنّ مصفوفة 2 × 2 محدّدتها 1 وأثرها 2.5 لها المضاعِفان \(\Lambda = 2\) و⁠\(1/\Lambda = \tfrac12\): خطوةٌ صغيرة على امتداد أحد المتّجهين الذاتيين تتضاعف،‏ وعلى امتداد الآخر تنتصف،‏ وتتحوّل دائرة صغيرة إلى قطع ناقص له المساحة نفسها. لماذا لا يمكن أبدًا أن يكون لتطبيق الصحيفة مضاعِفان كلاهما أصغر من 1؟ (الجواب: \(\Lambda^2 - 2.5\Lambda + 1 = 0\) يعطي 2 و½. جداء المضاعِفين هو المحدّدة،‏ 1 بحسب <a href="#eq-4-9">(4.9)</a>،‏ فإذا كانت طويلة أحدهما أصغر من 1 كانت طويلة الآخر أكبر. انتبه: نصفا محورَي القطع الناقص هما 2 و½ فقط حين يكون المتّجهان الذاتيان متعامدين؛ و⁠\(\begin{pmatrix}2&amp;1\\0&amp;\frac12\end{pmatrix}\) لها المضاعِفان أنفسهما لكنّها تمطّ الدائرة إلى نصفَي محورين 2.25 و0.44.)</li>
+<li>لنمط واحد،‏ تحقّق من \(J = E/\omega\) بحساب \(\oint p_\varsigma\,d\varsigma\) على امتداد \(\varsigma = \hat\varsigma\sin\omega t\)،‏ \(p_\varsigma = \iota\hat\varsigma\omega\cos\omega t\) خلال دور واحد. (الجواب: \(\oint p_\varsigma\,d\varsigma = \int_0^{2\pi/\omega}\iota\hat\varsigma^2\omega^2\cos^2\omega t\,dt = \pi\iota\hat\varsigma^2\omega\) و⁠\(E = \tfrac12\iota\omega^2\hat\varsigma^2\)،‏ إذن \(J = \tfrac12\iota\hat\varsigma^2\omega = E/\omega\).)</li>
+<li>لماذا يقع المرور الخلفي،‏ المسجَّل عند \((-\theta_2, -p_2)\)،‏ على الصحيفة نفسها؟ (الجواب: المرآة <a href="#eq-1-19">(1.19)</a> تحفظ \(H\)،‏ لذا فللصورة المرآتية الطاقة نفسها،‏ وهي تمرّ إلى الأمام.)</li>
+</ol>
+<h4 id="ch-4-data-and-checks" class="pwork"><span class="pwork__k">خطوات الحساب</span>البيانات والفحوص</h4>
+<ol>
+<li>الجبر: <code>part1_checks.py</code> في هذا المجلّد،‏ الوسوم <code>⁦4.div⁩</code> <a href="#eq-4-3">(4.3)</a>،‏ <code>⁦4.DfJS⁩</code>،‏ <code>⁦4.sympl⁩</code> (الصيغة السِمبلِكتية الأقوى في <a href="#s-4-3">⁦§4.3⁩</a> ★)،‏ <code>⁦4.loop⁩</code> <a href="#eq-4-4">(4.4)</a>،‏ <code>⁦4.leaf⁩</code> <a href="#eq-4-5">(4.5)</a>،‏ <code>⁦4.roots⁩</code> <a href="#eq-4-6">(4.6)</a>،‏ <code>⁦4.sign⁩</code> (4.7،‏ مُتحقَّق منها عدديًّا عند ثلاث نقاط)،‏ <code>⁦4.edge⁩</code> (حافّة الصحيفة = <a href="#eq-2-6">(2.6)</a>)،‏ <code>⁦4.pairs⁩</code> <a href="#eq-4-9">(4.9)</a>،‏ <code>⁦4.J⁩</code> (فعل نابض)،‏ <code>⁦4.twist⁩</code> <a href="#eq-4-11">(4.11)</a>،‏ <code>⁦4.ex⁩</code> (المثال المحلول)،‏ <code>4.pb1</code>،‏ <code>4.pb3</code> (المسائل). كلّها تنجح.</li>
+<li>لا شيء في هذا الفصل مقيس. الصور التي يذكرها هي صور الصفحة: منظر المقطع في الشكل 13 (الصفحة،‏ القسم 12،‏ مرسومًا كما يصف <a href="#ch-b">الملحق B</a>)،‏ و<a href="#film-14">الفيلم 14</a> و<a href="#films">الفيلم 15</a> الجزء 2.</li>
+<li>حيث يصحّح هذا الفصل الصفحةَ أو يعيد التسمية. <a href="#eq-4-5">(4.5)</a> هي (73) في الصفحة مع الصفر القديم لـ \(V\): مع \(V = 0\) متدلّيًا،‏ يصبح \(-U_1 - U_2\cos\theta_2\) فيها \(U_2(1 - \cos\theta_2)\). <a href="#eq-4-11">(4.11)</a> هي (72) في الصفحة،‏ مع \(\psi, J\) بدل \(\varphi, I\) فيها. ينصّ القسم 22 من الصفحة على det = 1 للزوج \((\theta_2, p_1)\)؛ وهذا يصحّ عند نقطة ثابتة (حيث يكون التطبيقان مصفوفتين متشابهتين) لكن ليس في العموم. والقسم 46 من الصفحة («حلقة مغلقة من النقاط تعني مقدارًا ثانيًا … لا يتغيّر على امتداد الحركة» (ترجمتنا)) صحيح فقط بالمعنى الموضعي في ⁦§4.8.⁩ أمّا أنّ النقطة الثابتة الإهليلجية لتطبيقٍ يحفظ المساحة وفيه التواء تحيط بها حلقات مغلقة،‏ فهو الصيغة التي تتّخذها KAM لمثل هذه التطبيقات (مبرهنة الالتواء لموزر)؛ ولا ينصّ عليه صراحةً للتطبيقات أيّ مصدر قُرئ لهذا الفصل،‏ لذا يَسِمه <a href="#s-4-6">⁦§4.6⁩</a> استنتاجًا،‏ ولم يُتحقَّق منه لأيّ نقطة ثابتة بعينها لهذا النوّاس.</li>
+</ol>
+<h4 id="ch-4-sources-used" class="pwork"><span class="pwork__k">خطوات الحساب</span>المصادر المستعملة</h4>
+<ul class="prefs">
+<li>D. Tong،‏ <i>Classical Dynamics</i>،‏ <a href="#s-4-2">⁦§4.2⁩</a> (مبرهنة ليوفيل؛ الجملة المقتبسة في ⁦§4.6.1⁩)،‏ <a href="#s-4-4">⁦§4.4⁩</a> (التحويلات القانونية)،‏ ⁦§4.5.2⁩ المعادلتان (4.131)–(4.132) ومبرهنة ليوفيل غير المرقّمة في الأنظمة القابلة للتكامل،‏ <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>. قُرئ في هذا الخيط (نسخة davidtong.org). لا يتناول تونغ KAM ولا مقاطع بوانكاريه.</li>
+<li>J. D. Meiss،‏ «Hamiltonian systems»،‏ Scholarpedia 2(8):1943 (2007): المعادلة (1) الجريان،‏ مبرهنة ليوفيل،‏ المعادلة (9) لامتغيّر بوانكاريه–كارتان،‏ المعادلة (10) التطبيقات السِمبلِكتية وتطبيق العودة إلى مقطع،‏ المعادلة (11) متغيّرات الفعل والزاوية،‏ قسم KAM،‏ <a href="http://www.scholarpedia.org/article/Hamiltonian_systems">http://www.scholarpedia.org/article/Hamiltonian_systems</a>. قُرئ في هذا الخيط.</li>
+<li>L. Chierchia and J. N. Mather،‏ «Kolmogorov–Arnold–Moser theory»،‏ Scholarpedia 5(9):2123 (2010): المقدّمة،‏ «Remarks»،‏ «Iso-energetic tori and perpetual stability»،‏ <a href="http://www.scholarpedia.org/article/Kolmogorov-Arnold-Moser_theory">http://www.scholarpedia.org/article/Kolmogorov-Arnold-Moser_theory</a>. قُرئ في هذا الخيط.</li>
+<li>H. R. Dullin،‏ <i>Melnikov's method applied to the double pendulum</i>،‏ Z. Phys. B 93, ⁦521–528⁩ (1994): الملخّص،‏ المعادلتان (1)–(2)،‏ ⁦§2⁩ (الحالات القابلة للتكامل)،‏ ⁦§4⁩؛ المسودّة <a href="https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a>. قُرئ في هذا الخيط.</li>
+<li>Salnikov،‏ عدم قابلية النوّاس المزدوج للتكامل في ثقالة ثابتة،‏ arXiv:1303.4904،‏ <a href="https://arxiv.org/abs/1303.4904">https://arxiv.org/abs/1303.4904</a>. قُرئ الملخّص في هذا الخيط (لم تُسجَّل هنا الأحرف الأولى من اسم المؤلّف؛ خذها من صفحة arXiv).</li>
+<li>P. Cvitanović et al.،‏ <i>ChaosBook.org</i>،‏ الإصدار 16: الفصل 5 «Cycle stability» (الملف <code>invariants.pdf</code>،‏ ومن هنا التسمية القديمة «Invariants»)،‏ <a href="#s-5-3">⁦§5.3⁩</a> «Floquet multipliers are invariant»؛ الفصل 8 «Hamiltonian dynamics»،‏ <a href="#s-8-4">⁦§8.4⁩</a> «Symplectic maps» («إذا كانت Λ قيمةً ذاتية لـ J،‏ فكذلك 1/Λ وΛ* و1/Λ*» (ترجمتنا))،‏ <a href="https://chaosbook.org">https://chaosbook.org</a>. قرأه خيط التحقّق من الاشتقاقات؛ وأُعيدت قراءة الموضعين كليهما في القراءة بعينٍ جديدة،‏ 12 كانون الأول 2026.</li>
+</ul>
+</section>
+</div>
+</div>
+</article>
+    </main>
+
+    <script src="../../../scripts/fold.js"></script>
+    <script src="../../../scripts/sim.js"></script>
+    <script src="../../../scripts/fig13-where.js"></script>
+</body>
+</html>

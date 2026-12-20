@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- written by tools/fig13/story_build.py from notes/fig13/readability/chapters/: do not edit by hand -->
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The working of Part I, Foundations · Spirographs in Momentum Space</title>
+    <meta name="description" content="The derivations, appendices and data behind Fig. 13, Spirographs in Momentum Space: every equation written out, how every number was made, every data set.">
+    <meta name="theme-color" content="#f5f1ea">
+    <link rel="stylesheet" href="../../styles/motion.css">
+    <link rel="stylesheet" href="../../styles/sim.css">
+    <link rel="stylesheet" href="../../styles/fold.css"><link rel="stylesheet" href="../../styles/i18n.css"><!--I18N-ALTERNATES--><link rel="alternate" hreflang="en" href="https://phyeinusul.com/simulations/fig13/working-i.html" /><link rel="alternate" hreflang="de" href="https://phyeinusul.com/de/simulations/fig13/working-i.html" /><link rel="alternate" hreflang="ar" href="https://phyeinusul.com/ar/simulations/fig13/working-i.html" /><link rel="alternate" hreflang="x-default" href="https://phyeinusul.com/simulations/fig13/working-i.html" /><!--/I18N-ALTERNATES-->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../styles/fig13-story.css">
+</head>
+<body data-tex="near" data-bracket-fit data-f13-sub data-f13page="working-i">
+    <header class="sim-top">
+            <span style="display:inline-flex;align-items:center;gap:14px"><a href="../../index.html" aria-label="Phyein Usul, home page" style="display:inline-block;line-height:0"><img src="../../images/phyein-usul-mark.svg" alt="Phyein Usul" width="87" height="48"></a><a href="../../simulations.html">← All simulations</a></span>
+            <nav class="sim-nav" aria-label="Simulations">
+                <span>Fig.</span>
+                <a href="../Circular Wave Interference Visualization.html">1</a>
+                <a href="../Double Pendulum.html">2</a>
+                <a href="../Interactive Double-Slit Experiment Visualization.html">3</a>
+                <a href="../Transverse and longitudinal waves.html">4</a>
+                <a href="../water-wave.html">5</a>
+                <a href="../wave-interference.html">6</a>
+                <a href="../phasor-sums.html">7</a>
+                <a href="../draw-decompose.html">8</a>
+                <a href="../driven-oscillator.html">9</a>
+                <a href="../wind-turbine.html">10</a>
+                <a href="../pendulum-control.html">11</a> <a href="../guinness-kaggle.html">12</a> <a href="../momentum-spirographs.html" aria-current="page">13</a> <a href="../schrodinger-sphere.html">14</a> <a href="../resonant-tunnelling.html">15</a> <a href="../guinness-cart-control.html">16</a> <a href="../living-scenes.html">17</a>
+            </nav><span class="lang-switch" role="group" aria-label="Language" translate="no"><!--I18N-SWITCH--><a href="../../simulations/fig13/working-i.html" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../../de/simulations/fig13/working-i.html" hreflang="de" lang="de">Deutsch</a> · <a href="../../ar/simulations/fig13/working-i.html" hreflang="ar" lang="ar" dir="rtl">العربية</a><!--/I18N-SWITCH--></span>
+        </header>
+    <noscript><p style="padding:16px">This figure needs JavaScript.</p></noscript>
+
+    <main class="sim f13page">
+        <div class="sim__head">
+            <p class="sim__num">Fig. 13 · classical mechanics · chaos</p>
+            <h1>The working<span class="dot">.</span></h1>
+        </div>
+
+        <nav class="f13menu f13menu--sub" data-fold-bar aria-label="This page">
+            <div class="f13menu__cats"><a href="../momentum-spirographs.html"><i>←</i>The story</a><a href="working-i.html" aria-current="true"><i>I</i>Foundations</a><a href="working-ii.html"><i>II</i>Twins and the eye</a><a href="working-iii.html"><i>III</i>Hard strikes, other rods, the tip</a><a href="working-iv.html"><i>IV</i>Closed orbits, the butterfly, the catch</a><a href="working-v.html"><i>V</i>The parting time</a><a href="working-vi.html"><i>VI</i>High energy, the border, the long watch</a><a href="computing.html"><i>5</i>Computing</a><a href="data-log.html"><i>6</i>Data log</a></div>
+        </nav>
+
+        <p class="f13sub__lede">The algebra behind the chapters of this part of the story, written out. Every part below is closed: tap one to open it; each chapter links back to its place in the story.</p>
+
+        <article class="paper" id="paper">
+<div class="paper__grid">
+<nav class="paper__toc" aria-label="Contents">
+<p>Contents</p>
+<ol>
+<li><a href="#wk-0"><span>0</span>What you are looking at</a></li>
+<li><a href="#wk-1"><span>1</span>The machine</a></li>
+<li><a href="#wk-2"><span>2</span>The strike and the sheet of strikes</a></li>
+<li><a href="#wk-3"><span>3</span>Small swings</a></li>
+<li><a href="#wk-4"><span>4</span>Phase space in one chapter</a></li>
+</ol>
+</nav>
+<div class="paper__body">
+
+<div class="story-part" id="wkpart-i">
+<p class="story-part__k">Part I</p>
+<h2 class="story-part__t">Foundations</h2>
+</div>
+
+<section class="psec is-story" id="wk-0">
+<h3><span class="psec__n">00</span>What you are looking at</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-0">Back to the story</a></p>
+<h4 id="s-0-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">0.4</span>Words used in one sense only</h4>
+<table class="ptab">
+<thead><tr><th>Word</th><th>Means</th></tr></thead>
+<tbody>
+<tr><td>strike</td><td>a hanging pendulum receives the momenta \((p_1, p_2)\); also the point \((p_1, p_2)\) itself</td></tr>
+<tr><td>blow</td><td>one impact at one point; a strike can be made of two blows</td></tr>
+<tr><td>the tie</td><td>\(C\), the inertia that couples the two rods</td></tr>
+<tr><td>sheet, window, cell</td><td>the plane of all strikes; the part of it drawn, \(|p_1| \le 35.56\ \mathrm{kg\,m^2/s}\) (\(\tfrac{16}{9}\) of 20, the screen's shape) and \(|p_2| \le 20\ \mathrm{kg\,m^2/s}\); one of its \(10 \times 10\) drawings</td></tr>
+<tr><td>twins</td><td>a pendulum and its copy started with the upper rod \(10^{-4}\) rad further round (\(\theta_1\) larger by \(10^{-4}\))</td></tr>
+<tr><td>parted</td><td>the twins' gap reached 0.1 within the watch; always said with the watch</td></tr>
+<tr><td>chaotic (by the glow)</td><td>glow value \(v &gt; 0.5\) on the 6.67 s glow map (\(v\) in <a href="#s-0-5">§0.5</a>), that is, the twins' mean gap \(\bar d\) above 0.032 (<a href="#ch-5">chapter 5</a>); a statement about the map, not about the pendulum. Not the same test as "parted"</td></tr>
+<tr><td>glow map, window map, disc map</td><td>921 600 strikes watched 6.67 s; 8 294 400 strikes watched 958 s (42.13 % parted); 823 471 strikes up to 600 J watched 3900 s (16.93 % parted)</td></tr>
+<tr><td>the eye; pupil, iris; streak</td><td>the shape seen on any map; strikes below 9.8 J and from 9.8 to 39.2 J; the two lines of near-borderline strikes</td></tr>
+<tr><td>spin, fold; bend; folded, fold through</td><td>turning of the whole pendulum; a motion that changes the bend (<a href="#ch-8">chapter 8</a>); the angle \(\Delta = \theta_2 - \theta_1\) at the elbow; the pose \(\Delta = \pi\), lower rod laid back along the upper one; the bend passing \(\pi\) (<a href="#ch-9">chapter 9</a>)</td></tr>
+<tr><td>floor, strobe, leaf, book, wall</td><td>an energy surface; the flash \(\theta_1 = 0\), \(\dot\theta_1 &gt; 0\); one energy's picture on it; the leaves stacked; the strikes in the book</td></tr>
+<tr><td>alignment strobe</td><td>a second flash, at the moments the two rods line up: the bend \(\Delta\) passes a multiple of \(2\pi\) while increasing (\(\dot\Delta &gt; 0\)) (<a href="#ch-12">chapter 12</a>)</td></tr>
+<tr><td>islands, sea</td><td>closed loops of strobe dots; scattered dots</td></tr>
+</tbody>
+</table>
+<p>Every later word is defined where it first appears (the full word list: Data note 2).</p>
+<h4 id="s-0-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">0.5</span>Symbols</h4>
+<p>One symbol has one meaning in the whole story. Each is defined again where it first appears; this table is for looking
+up. Bold letters are vectors (\(\boldsymbol\theta = (\theta_1, \theta_2)\), \(\mathbf p = (p_1, p_2)\)), and a dot is a rate of change in time.</p>
+<p><b>Machine, strike, energies (chapters 1 to 3)</b></p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th><th>Ch.</th></tr></thead>
+<tbody>
+<tr><td>θ₁, θ₂</td><td>angle of the upper, lower rod from straight down</td><td>rad</td><td>1</td></tr>
+<tr><td><b>θ</b></td><td>(θ₁, θ₂)</td><td>rad</td><td>1</td></tr>
+<tr><td>Δ</td><td>bend of the elbow, Δ = θ₂ − θ₁</td><td>rad</td><td>1</td></tr>
+<tr><td>θ̄</td><td>mean angle, (θ₁ + θ₂)/2</td><td>rad</td><td>11</td></tr>
+<tr><td>m₁, m₂; l₁, l₂</td><td>masses; lengths of the rods</td><td>kg; m</td><td>1</td></tr>
+<tr><td>a₁, a₂</td><td>distance of a rod's centre of mass below its upper pin</td><td>m</td><td>1</td></tr>
+<tr><td>I₁, I₂</td><td>moment of inertia of a rod about its centre</td><td>kg·m²</td><td>1</td></tr>
+<tr><td>g</td><td>gravitational acceleration, 9.8 m/s²</td><td>m/s²</td><td>1</td></tr>
+<tr><td>x, y, h</td><td>horizontal (right), vertical (down) coordinate; height h = −y</td><td>m</td><td>1</td></tr>
+<tr><td>ζ</td><td>complex position of a point, ζ = y + i x; tip ζ = l₁e^{iθ₁} + l₂e^{iθ₂}</td><td>m</td><td>2</td></tr>
+<tr><td><b>r</b>_c1, <b>r</b>_c2, <b>r</b>_e, <b>r</b>_P</td><td>position of the centres, the elbow, a struck point</td><td>m</td><td>1</td></tr>
+<tr><td><b>e</b>_i, <b>e</b>′_i</td><td>(sin θ_i, cos θ_i), (cos θ_i, −sin θ_i)</td><td>1</td><td>1</td></tr>
+<tr><td>O</td><td>the point about which an angular momentum is taken</td><td></td><td>1</td></tr>
+<tr><td>A, B, C</td><td>inertias of T; C is <b>the tie</b></td><td>kg·m²</td><td>1</td></tr>
+<tr><td>M(Δ), M₀</td><td>mass matrix; M₀ = M(0), the hanging pose</td><td>kg·m²</td><td>1</td></tr>
+<tr><td>det M(Δ)</td><td>AB − C²cos²Δ</td><td>kg²·m⁴</td><td>1</td></tr>
+<tr><td>U₁, U₂</td><td>height energies, U₁ = g(m₁a₁ + m₂l₁), U₂ = g m₂a₂</td><td>J</td><td>1</td></tr>
+<tr><td>U</td><td>diag(U₁, U₂), the stiffness matrix of small swings</td><td>J</td><td>3</td></tr>
+<tr><td>T</td><td>kinetic energy (T₁, T₂ of each rod)</td><td>J</td><td>1</td></tr>
+<tr><td>V</td><td>height energy, <b>V = U₁(1 − cos θ₁) + U₂(1 − cos θ₂)</b>, zero hanging</td><td>J</td><td>1</td></tr>
+<tr><td>𝓛</td><td>Lagrangian, T − V</td><td>J</td><td>1</td></tr>
+<tr><td>p₁, p₂; <b>p</b></td><td>momenta conjugate to θ₁, θ₂</td><td>kg·m²/s</td><td>1</td></tr>
+<tr><td>P</td><td>matrix (<b>n</b>_s <b>n</b>_b) of the change from (θ₁, θ₂) to spin and bend angles, det P = 1</td><td>1</td><td>8</td></tr>
+<tr><td>L</td><td>p₁ + p₂, angular momentum of the whole pendulum about the pin</td><td>kg·m²/s</td><td>1</td></tr>
+<tr><td>ℓ</td><td>angular momentum of one rod about a point (★ proof only)</td><td>kg·m²/s</td><td>1</td></tr>
+<tr><td>H</td><td>Hamiltonian, T + V in (θ, p)</td><td>J</td><td>1</td></tr>
+<tr><td>E</td><td>energy of the motion, E = T + V (so with V = 0 hanging, <b>E = K for every strike</b>)</td><td>J</td><td>1</td></tr>
+<tr><td><b>z</b></td><td>state, (θ₁, θ₂, p₁, p₂)</td><td>rad, kg·m²/s</td><td>1</td></tr>
+<tr><td>R</td><td>the reversal: the usual time reversal (θ, p, t) → (θ, −p, −t) followed by the mirror (θ, p) → (−θ, −p) (the two commute), so (θ, p, t) → (−θ, p, −t); fixed set: the four planes (θ₁, θ₂) ∈ {0, π}²</td><td></td><td>1</td></tr>
+<tr><td><b>F</b>(t)</td><td>force of a blow</td><td>N</td><td>1</td></tr>
+<tr><td>Q_i</td><td>generalised force, <b>F</b>·∂<b>r</b>_P/∂θ_i</td><td>N·m</td><td>1</td></tr>
+<tr><td>Ĵ</td><td>impulse of a blow, ∫<b>F</b> dt (always with the hat)</td><td>N·s</td><td>1</td></tr>
+<tr><td>t_b</td><td>duration of a blow (t_b → 0)</td><td>s</td><td>1</td></tr>
+<tr><td>r</td><td>distance of a struck point below the pin or below the elbow</td><td>m</td><td>1</td></tr>
+<tr><td>K(p₁, p₂)</td><td>energy given by a strike to the hanging pendulum, ½ <b>p</b>ᵀM₀⁻¹<b>p</b></td><td>J</td><td>1</td></tr>
+<tr><td>K_min(p₂)</td><td>cheapest strike with a given p₂, (3/2)p₂² for equal rods</td><td>J</td><td>2</td></tr>
+<tr><td>N_c</td><td>cells per side of the sheet (10 by default)</td><td>1</td><td>2</td></tr>
+<tr><td>ω₁, ω₂</td><td>normal-mode angular frequencies of small swings, ω₁ &lt; ω₂</td><td>rad/s</td><td>3</td></tr>
+<tr><td>t₀</td><td>natural time unit √(l₁/g), 0.31944 s for l₁ = 1 m</td><td>s</td><td>3</td></tr>
+</tbody>
+</table>
+<p><b>Phase space and twins (chapters 4 and 5)</b></p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th><th>Ch.</th></tr></thead>
+<tbody>
+<tr><td>Φ(t)</td><td>Jacobian of the flow, ∂<b>z</b>(t)/∂<b>z</b>(0)</td><td>mixed</td><td>4</td></tr>
+<tr><td>𝒫</td><td>Poincaré (return) map of a strobe</td><td></td><td>4</td></tr>
+<tr><td>D𝒫</td><td>Jacobian of 𝒫</td><td></td><td>4</td></tr>
+<tr><td>ψ₁, ψ₂</td><td>angles on a torus (the two rhythms)</td><td>rad</td><td>4</td></tr>
+<tr><td>Ω₁, Ω₂</td><td>their rates</td><td>rad/s</td><td>4</td></tr>
+<tr><td>J₁, J₂</td><td>actions (the kept quantities that label a torus)</td><td>J·s</td><td>4</td></tr>
+<tr><td>d(t)</td><td>gap between twins, √(δθ₁² + δθ₂² + δp₁² + δp₂²), angles in rad and momenta in kg·m²/s added as pure numbers</td><td>mixed (see <a href="#s-5-2">§5.2</a>)</td><td>5</td></tr>
+<tr><td>d(0) = d₀</td><td>starting gap of the twins, 10⁻⁴ (a shift of θ₁ by 10⁻⁴ rad) on every map</td><td>units of d (here a pure angle shift)</td><td>5</td></tr>
+<tr><td>d̄</td><td>time mean of min(1, d(t)) over the watch</td><td>mixed</td><td>5</td></tr>
+<tr><td>v</td><td>glow value, clip(ln(1000 d̄)/ln 1000, 0, 1)</td><td>1</td><td>5</td></tr>
+<tr><td>σ</td><td>largest Lyapunov exponent (limit definition in ch. 5)</td><td>1/s</td><td>5</td></tr>
+<tr><td>t*</td><td>parting time, first t with d(t) ≥ 0.1</td><td>s</td><td>5</td></tr>
+<tr><td>t_w</td><td>length of a watch: 6.67 s (glow map); 31.9, 95.8, 319, 958 s (100, 300, 1000, 3000 t₀); 3900 s (disc map); others named where used</td><td>s</td><td>5</td></tr>
+<tr><td>Δt</td><td>time step: of the integration (<a href="#ch-5">chapter 5</a>); in <a href="#ch-14">chapter 14</a> the controller's step, 1.108 ms</td><td>s</td><td>5, 14</td></tr>
+<tr><td>n*</td><td>step count at parting, t* = n* Δt</td><td>1</td><td>20</td></tr>
+</tbody>
+</table>
+<p><b>The eye, its lean, spin and fold (chapters 6 to 10)</b></p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th><th>Ch.</th></tr></thead>
+<tbody>
+<tr><td>G</td><td>½M₀⁻¹, so K = <b>p</b>ᵀG<b>p</b></td><td>1/(kg·m²)</td><td>2</td></tr>
+<tr><td>G₊, G₋</td><td>principal values of G (3.961, 0.3246 for equal rods)</td><td>1/(kg·m²)</td><td>2</td></tr>
+<tr><td>β</td><td>tilt of the long axis of an equal-energy ellipse above the p₁ axis (22.5° equal rods)</td><td>rad (° in text)</td><td>2</td></tr>
+<tr><td>η</td><td>angle between the p₁ and p₂ axes when the sheet is drawn on the spin and fold axes, cos η = −C/√(AB) (138.6°)</td><td>rad</td><td>7</td></tr>
+<tr><td>S</td><td>the shear [[1, −C/B], [0, 1]]</td><td>1</td><td>7</td></tr>
+<tr><td>Rot(·)</td><td>rotation matrix by the angle in brackets</td><td>1</td><td>7</td></tr>
+<tr><td>φ</td><td>spin angle, the angle of the pendulum as a whole, φ = [(A+C)θ₁ + (B+C)θ₂]/I_s</td><td>rad</td><td>8</td></tr>
+<tr><td>u</td><td>free weight in the derivation of φ, θ₁ = φ + uΔ; the choice is u = −(B+C)/I_s</td><td>1</td><td>8</td></tr>
+<tr><td><b>n</b>_s, <b>n</b>_b</td><td>spin direction (1, 1) and bend direction (u, 1 + u) in the θ plane</td><td>1</td><td>8</td></tr>
+<tr><td>I_s</td><td>A + B + 2C, inertia of the pendulum held straight (8/3 kg·m²)</td><td>kg·m²</td><td>8</td></tr>
+<tr><td>I_f</td><td>A + B − 2C, inertia folded back on itself (2/3 kg·m²)</td><td>kg·m²</td><td>8</td></tr>
+<tr><td>I(Δ)</td><td>A + B + 2C cos Δ, inertia about the pin at bend Δ</td><td>kg·m²</td><td>9</td></tr>
+<tr><td>I_b, I_b(Δ)</td><td>inertia of the bend: (AB − C²)/I_s = 7/96 kg·m²; at any bend det M(Δ)/I(Δ)</td><td>kg·m²</td><td>8</td></tr>
+<tr><td>p_φ, p_Δ</td><td>spin and bend momenta; p_φ = L</td><td>kg·m²/s</td><td>8</td></tr>
+<tr><td>X, Y</td><td>spin and fold coordinates of a strike, X = L/√(2I_s), Y = p_Δ/√(2I_b); K = X² + Y²</td><td>√J</td><td>8</td></tr>
+<tr><td>𝒯</td><td>straightening map, (X, Y) = 𝒯<b>p</b></td><td>√J/(kg·m²/s)</td><td>8</td></tr>
+<tr><td>ℓ̂</td><td>angular impulse of the elbow motor</td><td>N·m·s</td><td>8</td></tr>
+<tr><td>χ</td><td>angle of a strike from pure spin on the (X, Y) axes: X = √E cos χ, Y = √E sin χ</td><td>rad (° in text)</td><td>9</td></tr>
+<tr><td>χ_s</td><td>streak angle, cos²χ_s = I_f/I_s (60° for equal rods); streaks at ±χ_s, π ± χ_s</td><td>rad</td><td>9</td></tr>
+<tr><td>ε</td><td>size of gravity's shake at high energy, ε = 2(U₁ + U₂)/E</td><td>1</td><td>9</td></tr>
+<tr><td>μ</td><td>mass ratio m₂/m₁</td><td>1</td><td>10</td></tr>
+<tr><td>λ</td><td>length ratio l₂/l₁</td><td>1</td><td>10</td></tr>
+<tr><td>λ_max</td><td>length ratio at which the streaks open widest, √(3 + 1/μ)</td><td>1</td><td>10</td></tr>
+</tbody>
+</table>
+<p><b>Drawings, closed orbits, butterfly, catch (chapters 11 to 14)</b></p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th><th>Ch.</th></tr></thead>
+<tbody>
+<tr><td>δ</td><td>lobe turn, the angle between successive lobes</td><td>rad</td><td>11</td></tr>
+<tr><td>q, k</td><td>closure δ/2π = q/k (no common factor); k = number of lobes of a closed rosette</td><td>1</td><td>11</td></tr>
+<tr><td>c</td><td>time-scale factor: θ(ct) is a motion for the strike c<b>p</b> when g = 0</td><td>1</td><td>11</td></tr>
+<tr><td>N₂</td><td>whole turns of the lower rod after k lobes, θ₂(t_k) = 2πN₂</td><td>1</td><td>12</td></tr>
+<tr><td>t_k</td><td>time of the k-th alignment of the arms</td><td>s</td><td>12</td></tr>
+<tr><td>Θ</td><td>closure gap of a near-closed orbit after k lobes, (θ₂ − 2πN₂, change of p₁)</td><td>rad; kg·m²/s</td><td>12</td></tr>
+<tr><td><b>F</b>_pin</td><td>force of the fixed pin on the pendulum</td><td>N</td><td>13</td></tr>
+<tr><td>ρ</td><td>area weight in (θ₂, p₁) on the alignment strobe, ρ = Δ̇/θ̇₂</td><td>1</td><td>12</td></tr>
+<tr><td>Λ₊, Λ₋</td><td>multipliers of a fixed point <a href="#eq-4-9">(4.9)</a>; Floquet multipliers of a closed orbit (1.01977 and 0.98062 for the butterfly)</td><td>1</td><td>4, 12</td></tr>
+<tr><td>t_lap</td><td>period of a closed orbit (butterfly: 2.659405 s)</td><td>s</td><td>12</td></tr>
+<tr><td>τ</td><td>motor torque at the upper pin</td><td>N·m</td><td>14</td></tr>
+<tr><td>E_B, <b>z</b>_B(t)</td><td>energy and state of the target butterfly (410.38 J)</td><td>J; mixed</td><td>14</td></tr>
+<tr><td>L_reach, L_reach,B</td><td>the angular-momentum lever of <a href="#eq-14-3">(14.3)</a> and its butterfly value</td><td>kg·m²/s</td><td>14</td></tr>
+<tr><td>Γ_E, Γ_A, Γ_{I,E}, Γ_{I,A}</td><td>gains of the pump-and-steer law <a href="#eq-14-3">(14.3)</a></td><td>see ch. 14</td><td>14</td></tr>
+<tr><td><b>w</b></td><td>state weights (1, 1, 0.05, 0.05) in the distance to the butterfly</td><td>mixed</td><td>14</td></tr>
+<tr><td>d_B(<b>z</b>)</td><td>weighted distance of a state to the butterfly or its mirror</td><td>mixed</td><td>14</td></tr>
+<tr><td>Φ_n, <b>b</b>_n</td><td>one-step state map and torque column along the orbit</td><td>mixed</td><td>14</td></tr>
+<tr><td><b>g</b>_n</td><td>what a unit torque at step n does to the state at the end of the lap, Φ_{N_lap−1}⋯Φ_{n+1}<b>b</b>_n</td><td>mixed</td><td>14</td></tr>
+<tr><td>c_n</td><td>curvature of the step-n cost in τ_n, w_τ + <b>b</b>_nᵀΠ_{n+1}<b>b</b>_n</td><td>s·(N·m)⁻²</td><td>14</td></tr>
+<tr><td>N_lap</td><td>steps per lap of the controller (2400)</td><td>1</td><td>14</td></tr>
+<tr><td>W</td><td>controllability Gramian</td><td>mixed</td><td>14</td></tr>
+<tr><td>𝒥</td><td>cost of the catch</td><td>mixed</td><td>14</td></tr>
+<tr><td>w_τ</td><td>weight of the torque in 𝒥, 10⁻³ s·(N·m)⁻²</td><td>s·(N·m)⁻²</td><td>14</td></tr>
+<tr><td>Π_n</td><td>Riccati matrix</td><td>mixed</td><td>14</td></tr>
+<tr><td>Γ_n</td><td>LQR gain row, τ_n = −Γ_n δ<b>z</b>_n</td><td>N·m per unit state</td><td>14</td></tr>
+<tr><td>α₀, α₁, α_Ψ</td><td>coefficients of the lock: α₀, α₁ of the torque law (computed each step), α_Ψ of the lobe drift (fitted)</td><td>see ch. 14</td><td>14</td></tr>
+<tr><td>Ψ</td><td>direction of the lobes of a turning rosette (the angle it has turned)</td><td>rad</td><td>14</td></tr>
+<tr><td>Γ_Ψ</td><td>gain of the direction lock, 0.8 s⁻¹</td><td>1/s</td><td>14</td></tr>
+<tr><td>Γ_Ė, Γ_L̇</td><td>closing rates of the lock for E and L (2 and 1.5 s⁻¹)</td><td>1/s</td><td>14</td></tr>
+<tr><td>E_R</td><td>energy of the target turning rosette</td><td>J</td><td>14</td></tr>
+<tr><td>L̄, L_ref</td><td>lap mean of L; its reference value in the lock</td><td>kg·m²/s</td><td>14</td></tr>
+</tbody>
+</table>
+<p><b>Long watches and geometry (chapters 15 to 20)</b></p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th><th>Ch.</th></tr></thead>
+<tbody>
+<tr><td>X̃, Ỹ, Z</td><td>dome coordinates at any pose: (X̃, Ỹ) = Rot₀ M^{−½}<b>p</b>/√2, Z = √V; X̃² + Ỹ² + Z² = E</td><td>√J</td><td>17</td></tr>
+<tr><td>Rot₀</td><td>the fixed turn that sets the dome's axes</td><td>1</td><td>17</td></tr>
+<tr><td>s</td><td>arc length of the Jacobi ruler, ds² = 2(E − V) d<b>θ</b>ᵀM d<b>θ</b></td><td>J·s</td><td>17</td></tr>
+<tr><td>κ</td><td>Gaussian curvature of the Jacobi ruler</td><td>1/(J·s)²</td><td>17</td></tr>
+<tr><td>ξ</td><td>gap between neighbouring geodesics of the ruler</td><td>J·s</td><td>17</td></tr>
+<tr><td>Φ_ξ</td><td>monodromy of the Jacobi equation along a calm orbit</td><td>1</td><td>17</td></tr>
+<tr><td>ϑ</td><td>turn per beat, cos ϑ = ½ tr Φ_ξ (78.4°)</td><td>rad (° in text)</td><td>17</td></tr>
+<tr><td>D</td><td>dimension of a set of points (box-counting, or 1/slope of the nearest-neighbour test)</td><td>1</td><td>17</td></tr>
+<tr><td>χ_w(E)</td><td>full width in χ of the chaotic layer at energy E (60° and 120° layers summed)</td><td>rad (° in text)</td><td>18</td></tr>
+<tr><td>υ</td><td>aim error (Greek upsilon, not the glow value v): shift of a strike on the map grid (not the twins' gap d₀)</td><td>grid steps</td><td>19</td></tr>
+<tr><td>f(υ)</td><td>share of strikes whose verdict changes under a shift υ</td><td>1</td><td>19</td></tr>
+<tr><td>γ</td><td>uncertainty exponent, f ∝ υ^γ, D = 2 − γ</td><td>1</td><td>19</td></tr>
+<tr><td>E_max</td><td>600 J, energy bound of the disc map, X² + Y² ≤ E_max</td><td>J</td><td>20</td></tr>
+</tbody>
+</table>
+<p><b>Apparatus (the box of <a href="#ch-13">chapter 13</a> and <a href="#ch-b">appendix B</a> only)</b></p>
+<table class="ptab">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th><th>Ch.</th></tr></thead>
+<tbody>
+<tr><td>ν</td><td>turning angle of the view</td><td>rad</td><td>13, B</td></tr>
+<tr><td>t_c</td><td>centre of the time axis</td><td>s</td><td>13, B</td></tr>
+<tr><td>r_w, ω_w</td><td>radius and rate of the drawing wheel</td><td>m; rad/s</td><td>13, B</td></tr>
+</tbody>
+</table>
+<h4 id="ch-0-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<ol>
+<li>The numbers of the abstract (Fact): 921 600 strikes, 6.67 s, \(10^{-4}\) rad, 9.8, 29.4, 39.2 J, 64 % (the page's share
+table gives 63.8 %), 22.5°: page abstract and sec. 5; window map and disc map: notation.md §7 and page sec. 42, 54.
+"On this short map none of them is chaotic by the glow" is the page's 0.0 % row below 9.8 J (sec. 5; <a href="#tab-6-1">Table 6.1</a>), not a
+claim about the pendulum (<a href="#ch-3">chapter 3</a>, <a href="#s-3-6">§3.6</a>). The 64 % is the share chaotic by the glow (\(v &gt; 0.5\)), not the share
+parted; <a href="#ch-5">chapter 5</a> compares the two tests.</li>
+<li>Nothing in this chapter is derived; the symbol table is copied from <code>notes/fig13/readability/notation.md</code> §2 (with the chapter-local rows U,
+Θ, <b>F</b>_pin, Γ_Ė, Γ_L̇, E_R and the apparatus rows of that file), the word table from <code>notes/fig13/readability/notation.md</code> §7, which holds
+the full word list. \(|p_1| \le 35.56 = 20 \times 16/9\): <a href="#ch-2">chapter 2</a>, Data note 2.</li>
+</ol>
+<h4 id="ch-0-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>2swap, "Double Pendulums are Chaoticn't" (2025), 7:08 to 7:20; the renderer swaptube. Cited from the page, sec. 14 and
+25. Cold read, 12 December 2026: the video exists as named, on 2swap's YouTube channel, <a href="https://www.youtube.com/watch?v=dtjb2OhEQcU">https://www.youtube.com/watch?v=dtjb2OhEQcU</a>,
+published 11 July 2025, 8:58 long (search listing of the channel; the YouTube page title matches). No transcript could be
+read, so the scene at 7:08 to 7:20 rests on the page; the video was not watched.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-1">
+<h3><span class="psec__n">01</span>The machine</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-1">Back to the story</a></p>
+<h4 id="s-1-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">1.3</span>Where the parts are</h4>
+<p>The centre of the upper rod sits \(a_1\) along that rod; the elbow sits \(l_1\) along it; the centre of the lower rod sits a
+further \(a_2\) along the lower rod:</p>
+<span class="peq" id="eq-1-1"></span>\[ \mathbf r_{c1} = a_1\begin{pmatrix}\sin\theta_1\\ \cos\theta_1\end{pmatrix},\qquad
+\mathbf r_{e} = l_1\begin{pmatrix}\sin\theta_1\\ \cos\theta_1\end{pmatrix},\qquad
+\mathbf r_{c2} = l_1\begin{pmatrix}\sin\theta_1\\ \cos\theta_1\end{pmatrix} + a_2\begin{pmatrix}\sin\theta_2\\ \cos\theta_2\end{pmatrix}. \tag{1.1} \]
+<h4 id="s-1-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">1.4</span>The energy of motion</h4>
+<p>A rigid body's kinetic energy is the energy of its centre moving plus the energy of its turning about the centre. Tong
+derives this split and concludes that "the dynamics separates into the motion of the centre of mass … together with
+rotation about the centre of mass" [Tong, <i>Classical Dynamics</i>, <a href="#s-3-3">§3.3</a>, eq. (3.30)]; the split is usually called König's
+theorem, a name Tong does not use. For a rod turning in the plane at the rate \(\dot\theta_i\),</p>
+<span class="peq" id="eq-1-2"></span>\[ T_i = \tfrac12 m_i\,|\dot{\mathbf r}_{ci}|^2 + \tfrac12 I_i\,\dot\theta_i^2 . \tag{1.2} \]
+<p><b>Upper rod.</b> Differentiate \(\mathbf r_{c1}\) in time: \(\dot{\mathbf r}_{c1} = a_1\dot\theta_1(\cos\theta_1,\ -\sin\theta_1)\), so
+\(|\dot{\mathbf r}_{c1}|^2 = a_1^2\dot\theta_1^2(\cos^2\theta_1 + \sin^2\theta_1) = a_1^2\dot\theta_1^2\) and</p>
+<span class="peq" id="eq-1-3"></span>\[ T_1 = \tfrac12\,(m_1a_1^2 + I_1)\,\dot\theta_1^2 . \tag{1.3} \]
+<p>For a uniform rod \(m_1a_1^2 + I_1 = m_1l_1^2/4 + m_1l_1^2/12 = m_1l_1^2/3\), the moment of inertia of a rod about its end, as it
+must be: the upper rod simply turns about the pin.</p>
+<p><b>Lower rod.</b> Its centre moves for two reasons, and this is where the leg's backward pull is born. The elbow carries it
+along, and the lower rod turns about the elbow:</p>
+\[ \dot{\mathbf r}_{c2} = l_1\dot\theta_1\begin{pmatrix}\cos\theta_1\\ -\sin\theta_1\end{pmatrix} + a_2\dot\theta_2\begin{pmatrix}\cos\theta_2\\ -\sin\theta_2\end{pmatrix}. \]
+<p>Square it. The two squares give \(l_1^2\dot\theta_1^2\) and \(a_2^2\dot\theta_2^2\) as before. The cross term is twice the scalar
+product of the two arrows:</p>
+\[ 2\,l_1a_2\,\dot\theta_1\dot\theta_2\,(\cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2) = 2\,l_1a_2\,\dot\theta_1\dot\theta_2\cos(\theta_1 - \theta_2), \]
+<p>by the addition formula \(\cos(\theta_1 - \theta_2) = \cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2\). So</p>
+<span class="peq" id="eq-1-4"></span>\[ T_2 = \tfrac12 m_2\big(l_1^2\dot\theta_1^2 + a_2^2\dot\theta_2^2 + 2l_1a_2\cos\Delta\,\dot\theta_1\dot\theta_2\big) + \tfrac12 I_2\dot\theta_2^2 , \tag{1.4} \]
+<p>where \(\cos(\theta_1 - \theta_2) = \cos\Delta\) because the cosine is even.</p>
+<p><b>Together.</b> Add <a href="#eq-1-3">(1.3)</a> and <a href="#eq-1-4">(1.4)</a> and sort by \(\dot\theta_1^2\), \(\dot\theta_2^2\) and \(\dot\theta_1\dot\theta_2\):</p>
+<span class="peq" id="eq-1-5"></span>\[ T = \tfrac12 A\,\dot\theta_1^2 + \tfrac12 B\,\dot\theta_2^2 + C\cos\Delta\;\dot\theta_1\dot\theta_2 ,\qquad
+A = m_1a_1^2 + I_1 + m_2l_1^2,\quad B = m_2a_2^2 + I_2,\quad C = m_2\,l_1a_2 . \tag{1.5} \]
+<p>Each of the three numbers is an inertia, in \(\mathrm{kg\,m^2}\). \(A\) is the upper rod turning about the pin, carrying the
+lower rod's whole mass at its end. \(B\) is the lower rod turning about the elbow. \(C\), <b>the tie</b>, exists only because the
+lower rod hangs from a moving point; it is the only term that mixes the two rods. For the equal rods</p>
+\[ A = \tfrac14 + \tfrac1{12} + 1 = \tfrac43,\qquad B = \tfrac14 + \tfrac1{12} = \tfrac13,\qquad C = 1\cdot1\cdot\tfrac12 = \tfrac12\ \ \mathrm{kg\,m^2}. \]
+<p>In matrix form \(T = \tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M(\Delta)\,\dot{\boldsymbol\theta}\) with the <b>mass matrix</b></p>
+<span class="peq" id="eq-1-6"></span>\[ M(\Delta) = \begin{pmatrix} A &amp; C\cos\Delta\\ C\cos\Delta &amp; B\end{pmatrix}. \tag{1.6} \]
+<p>The same form, with the same three inertias under other names, is the starting point of Heyl's study of this pendulum
+[Heyl, <i>The Double Pendulum Fractal</i>, 2008, eq. 4] and of Dullin's [Dullin 1994, eqs. (1)–(2), where \(M_1 = A\), \(M_2 = B\),
+and the tie is also called \(C\)].</p>
+<h4 id="s-1-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">1.5</span>The energy of height</h4>
+<p>The potential energy of each rod is its weight times the height of its centre above some fixed level. We choose the level so
+that <b>the energy of height is zero when both rods hang straight down</b>. The centre of rod 1 is lower than the pin by
+\(a_1\cos\theta_1\) and so higher than its hanging place by \(a_1(1 - \cos\theta_1)\); the centre of rod 2 is higher than its hanging
+place by \(l_1(1 - \cos\theta_1) + a_2(1 - \cos\theta_2)\). Multiply by the weights \(m_ig\) and add:</p>
+<span class="peq" id="eq-1-7"></span>\[ V = m_1 g\,a_1(1 - \cos\theta_1) + m_2 g\,\big(l_1(1 - \cos\theta_1) + a_2(1 - \cos\theta_2)\big) = U_1(1 - \cos\theta_1) + U_2(1 - \cos\theta_2) ,\qquad
+U_1 = g\,(m_1a_1 + m_2l_1),\quad U_2 = g\,m_2a_2 . \tag{1.7} \]
+<p>For the equal rods \(U_1 = 9.8\times1.5 = 14.7\ \mathrm J\) and \(U_2 = 9.8\times0.5 = 4.9\ \mathrm J\). The upper angle counts three
+times as much because turning the upper rod lifts the lower rod too. Hanging still, \(V = 0\). Raising rod \(i\) from straight
+down to straight up changes \(\cos\theta_i\) from \(+1\) to \(-1\), so \(1 - \cos\theta_i\) from 0 to 2, and costs \(2U_i\): 9.8 J for the
+lower rod, 29.4 J for the upper one, 39.2 J for both. These are the eye's thresholds of chapter 6. Dullin writes the
+height energy of the same pendulum in exactly this form, \(V_i(1 - \cos\varphi_i)\) [Dullin 1994, eq. (1)].</p>
+<p>Any other choice of the level adds a constant to \(V\). A constant does not change any force, because forces come from
+derivatives of \(V\) (<a href="#s-1-6">§1.6</a>). This choice makes the energy of the hanging pendulum zero, so the energy of a struck pendulum is
+the energy of the strike alone (<a href="#s-1-11">§1.11</a>).</p>
+<h4 id="s-1-6" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">1.6</span>One function for the whole motion</h4>
+<p>The <b>Lagrangian</b> is the energy of motion minus the energy of height,</p>
+<span class="peq" id="eq-1-8"></span>\[ \mathcal L(\theta_1, \theta_2, \dot\theta_1, \dot\theta_2) = T - V
+= \tfrac12 A\,\dot\theta_1^2 + \tfrac12 B\,\dot\theta_2^2 + C\cos\Delta\,\dot\theta_1\dot\theta_2 - U_1(1 - \cos\theta_1) - U_2(1 - \cos\theta_2) . \tag{1.8} \]
+<p>Hamilton's principle says that the real motion between two given poses at two given times makes the integral
+\(\int\mathcal L\,dt\) stationary, and that this is equivalent to one equation per angle, the Euler–Lagrange equation
+[Tong, <i>Classical Dynamics</i>, <a href="#s-2-1">§2.1</a>, "The principle of least action"]:</p>
+<span class="peq" id="eq-1-9"></span>\[ \frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot\theta_i} = \frac{\partial\mathcal L}{\partial\theta_i}\qquad(i = 1, 2). \tag{1.9} \]
+<p>The rods' constraint forces at the pins do no work in any motion the pins allow, so they never appear: this is why two
+angles, not four coordinates and two unknown forces, are enough. The constants \(-U_1 - U_2\) hidden in <a href="#eq-1-8">(1.8)</a> drop out of
+\(\partial\mathcal L/\partial\theta_i\), which is why the choice of the zero of \(V\) changes nothing in the motion.</p>
+<h4 id="s-1-7" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">1.7</span>The momenta, and what they mean</h4>
+<p>The <b>momentum conjugate</b> to an angle is \(p_i = \partial\mathcal L/\partial\dot\theta_i\). From <a href="#eq-1-8">(1.8)</a>,</p>
+<span class="peq" id="eq-1-10"></span>\[ p_1 = A\,\dot\theta_1 + C\cos\Delta\,\dot\theta_2 ,\qquad p_2 = C\cos\Delta\,\dot\theta_1 + B\,\dot\theta_2 ,\qquad
+\text{that is}\quad \mathbf p = M(\Delta)\,\dot{\boldsymbol\theta}. \tag{1.10} \]
+<p>They are angular momenta, measured in \(\mathrm{kg\,m^2/s}\). Which ones is shown in the ★ paragraph below; the result is
+<a href="#eq-1-11">(1.11)</a>.</p>
+<p>★ <i>The proof.</i> The angular momentum of a rigid body about a point \(O\) is the turning about its centre plus the motion of the
+centre seen from \(O\), \(\ell = I\dot\theta + m\,(\mathbf r_c - \mathbf r_O)\times\dot{\mathbf r}_c\) (the turning part is Tong's
+\(\mathbf L = I\boldsymbol\omega\) about the centre [<i>Classical Dynamics</i>, §3.2.2, eq. (3.27)]; the second term is the centre's motion,
+split off as in <a href="#eq-1-2">(1.2)</a>). In the plane, \(\mathbf u\times\mathbf v\) is the single number \(u_xv_y - u_yv_x\); with
+\(\mathbf e_i = (\sin\theta_i, \cos\theta_i)\) and \(\mathbf e_i' = (\cos\theta_i, -\sin\theta_i)\) one finds
+\(\mathbf e_i\times\mathbf e_j' = -\cos(\theta_i - \theta_j)\), the same sign for every pair, which we absorb by counting angular
+momentum positive in the sense of increasing \(\theta\).</p>
+<p><i>The lower rod about the elbow.</i> \(\mathbf r_{c2} - \mathbf r_e = a_2\mathbf e_2\) and \(\dot{\mathbf r}_{c2} = l_1\dot\theta_1\mathbf e_1' + a_2\dot\theta_2\mathbf e_2'\), so
+\(\ell_2 = I_2\dot\theta_2 + m_2a_2(a_2\dot\theta_2 + l_1\dot\theta_1\cos\Delta) = B\dot\theta_2 + C\cos\Delta\,\dot\theta_1 = p_2\).</p>
+<p><i>Both rods about the fixed pin.</i> The upper rod gives \((m_1a_1^2 + I_1)\dot\theta_1\). The lower rod gives
+\(I_2\dot\theta_2 + m_2(l_1\mathbf e_1 + a_2\mathbf e_2)\times(l_1\dot\theta_1\mathbf e_1' + a_2\dot\theta_2\mathbf e_2') = I_2\dot\theta_2 + m_2\big(l_1^2\dot\theta_1 + a_2^2\dot\theta_2 + l_1a_2\cos\Delta\,(\dot\theta_1 + \dot\theta_2)\big)\).
+Adding and comparing with <a href="#eq-1-5">(1.5)</a> gives the sum \(p_1 + p_2\). <i>(End of ★.)</i></p>
+<span class="peq" id="eq-1-11"></span>\[ L \equiv p_1 + p_2 = \text{the angular momentum of the whole pendulum about the fixed pin}, \qquad p_2 = \text{that of the lower rod about the elbow}. \tag{1.11} \]
+<p>This is the leg again. Snap the shin, \(\mathbf p = (0, p_2)\): the shin gains angular momentum about the knee, and the thigh must
+start moving to make the bookkeeping of <a href="#eq-1-10">(1.10)</a> come out. Section 1.11 puts a number on it.</p>
+<h4 id="s-1-8" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">1.8</span>From momenta back to speeds</h4>
+<p>To write the motion in momenta we must solve <a href="#eq-1-10">(1.10)</a> for the speeds. A 2 × 2 matrix is inverted by swapping the diagonal,
+changing the sign off it, and dividing by the determinant:</p>
+<span class="peq" id="eq-1-12"></span>\[ \dot{\boldsymbol\theta} = M^{-1}\mathbf p ,\qquad
+M^{-1} = \frac{1}{\det M(\Delta)}\begin{pmatrix} B &amp; -C\cos\Delta\\ -C\cos\Delta &amp; A\end{pmatrix},\qquad \det M(\Delta) = AB - C^2\cos^2\Delta . \tag{1.12} \]
+<p><b>\(\det M(\Delta)\) is never zero.</b> Multiply out \(AB - C^2\) with <a href="#eq-1-5">(1.5)</a>: \(AB = (m_1a_1^2 + I_1)B + m_2l_1^2(m_2a_2^2 + I_2)\), and
+subtracting \(C^2 = m_2^2l_1^2a_2^2\) leaves</p>
+\[ AB - C^2 = (m_1a_1^2 + I_1)\,B + m_2\,l_1^2\,I_2 &gt; 0 , \]
+<p>a sum of positive terms for any real rods. Since \(\cos^2\Delta \le 1\), \(\det M(\Delta) \ge AB - C^2 &gt; 0\) in every pose. For the
+equal rods \(AB - C^2 = \tfrac49 - \tfrac14 = \tfrac{7}{36}\ \mathrm{kg^2m^4}\). Physically: no motion of the rods has zero kinetic
+energy, so the speeds are always fixed by the momenta.</p>
+<h4 id="s-1-9" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">1.9</span>The Hamiltonian and Hamilton's equations</h4>
+<p>The <b>Hamiltonian</b> is \(H = \mathbf p\cdot\dot{\boldsymbol\theta} - \mathcal L\) written in \((\boldsymbol\theta, \mathbf p)\)
+[Tong, <i>Classical Dynamics</i>, <a href="#s-4-1">§4.1</a>, the Legendre transform]. With \(\mathbf p = M\dot{\boldsymbol\theta}\),
+\(\mathbf p\cdot\dot{\boldsymbol\theta} = \dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta} = 2T\), so \(H = 2T - (T - V) = T + V\), the total
+energy. In momenta, \(T = \tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M\dot{\boldsymbol\theta} = \tfrac12\mathbf p^{\mathsf T}M^{-1}\mathbf p\), and with <a href="#eq-1-12">(1.12)</a></p>
+<span class="peq" id="eq-1-13"></span>\[ H(\boldsymbol\theta, \mathbf p) = \frac{B\,p_1^2 - 2C\cos\Delta\,p_1p_2 + A\,p_2^2}{2\,(AB - C^2\cos^2\Delta)} + U_1(1 - \cos\theta_1) + U_2(1 - \cos\theta_2) . \tag{1.13} \]
+<p>Hamilton's equations replace the two second-order equations <a href="#eq-1-9">(1.9)</a> by four first-order ones [Tong, <i>Classical Dynamics</i>,
+<a href="#s-4-1">§4.1</a>; worked out for this pendulum in Heyl 2008, eqs. 5–10]:</p>
+<span class="peq" id="eq-1-14"></span>\[ \dot\theta_i = \frac{\partial H}{\partial p_i},\qquad \dot p_i = -\frac{\partial H}{\partial\theta_i}. \tag{1.14} \]
+<p>Four first-order equations need four starting numbers, \((\theta_1, \theta_2, p_1, p_2)\): that is the <b>state</b>, written
+\(\mathbf z\).</p>
+<p><b>The first pair.</b> \(\partial(\tfrac12\mathbf p^{\mathsf T}M^{-1}\mathbf p)/\partial\mathbf p = M^{-1}\mathbf p\), because \(M^{-1}\) is symmetric; so the first pair
+of <a href="#eq-1-14">(1.14)</a> is <a href="#eq-1-12">(1.12)</a> again, nothing new: the speeds are the momenta divided by the inertia.</p>
+<p><b>The second pair.</b> Differentiating <a href="#eq-1-13">(1.13)</a> in \(\theta_i\) at fixed \(\mathbf p\) is untidy, because \(\theta\) sits in
+\(\det M(\Delta)\) too. A short identity avoids it. Its result is all we need:
+\[ \dot p_i = -\frac{\partial H}{\partial\theta_i}\Big|_{\mathbf p} = \frac{\partial\mathcal L}{\partial\theta_i}\Big|_{\dot{\boldsymbol\theta}} , \]
+the rate of change of a momentum is the slope of the Lagrangian in its angle, taken at fixed speeds.</p>
+<p>★ <i>The identity.</i> Write
+\(H(\boldsymbol\theta, \mathbf p) = \mathbf p\cdot\dot{\boldsymbol\theta}(\boldsymbol\theta, \mathbf p) - \mathcal L(\boldsymbol\theta, \dot{\boldsymbol\theta}(\boldsymbol\theta, \mathbf p))\) and differentiate in \(\theta_i\):</p>
+\[ \frac{\partial H}{\partial\theta_i} = \mathbf p\cdot\frac{\partial\dot{\boldsymbol\theta}}{\partial\theta_i} - \frac{\partial\mathcal L}{\partial\theta_i} - \frac{\partial\mathcal L}{\partial\dot{\boldsymbol\theta}}\cdot\frac{\partial\dot{\boldsymbol\theta}}{\partial\theta_i} = -\frac{\partial\mathcal L}{\partial\theta_i}, \]
+<p>since \(\partial\mathcal L/\partial\dot{\boldsymbol\theta} = \mathbf p\) cancels the first term. <i>(End of ★.)</i></p>
+<p>So we differentiate \(\mathcal L\) at fixed speeds. In <a href="#eq-1-8">(1.8)</a> the angles appear in \(\cos\Delta\) and in \(V\). With \(\Delta = \theta_2 - \theta_1\),
+\(\partial\cos\Delta/\partial\theta_1 = \sin\Delta\) and \(\partial\cos\Delta/\partial\theta_2 = -\sin\Delta\); and
+\(\partial V/\partial\theta_i = U_i\sin\theta_i\). Therefore</p>
+<span class="peq" id="eq-1-15"></span>\[ \boxed{\;\dot\theta_1 = \frac{Bp_1 - C\cos\Delta\,p_2}{\det M(\Delta)},\quad \dot\theta_2 = \frac{Ap_2 - C\cos\Delta\,p_1}{\det M(\Delta)},\quad
+\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1,\quad \dot p_2 = -C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_2\sin\theta_2\;} \tag{1.15} \]
+<p>with the speeds on the right taken from the first two. These are the equations every picture of the story integrates.</p>
+<p><b>Why it holds, in one sentence.</b> The pins do no work and gravity has a potential, so the whole motion is fixed by the one
+energy function <a href="#eq-1-8">(1.8)</a>, and <a href="#eq-1-15">(1.15)</a> is nothing but "momentum changes at the rate of the torque" for each angle, the torque
+including the push each rod gets from the other through the moving elbow.</p>
+<h4 id="s-1-10" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">1.10</span>Checks</h4>
+<p><i>Units.</i> \(p^2/(\mathrm{kg\,m^2})\) is \(\mathrm{kg\,m^2/s^2} = \mathrm J\), so <a href="#eq-1-13">(1.13)</a> is an energy; \(C\,\dot\theta_1\dot\theta_2\) and \(U_i\) are
+torques in \(\mathrm{N\,m}\), so \(\dot p_i\) is in \(\mathrm{kg\,m^2/s^2}\), as a rate of change of angular momentum must be.</p>
+<p><i>Energy is kept.</i> Along <a href="#eq-1-14">(1.14)</a>,
+\(\dot H = \sum_i(\partial_{\theta_i}H\,\dot\theta_i + \partial_{p_i}H\,\dot p_i) = \sum_i(\partial_{\theta_i}H\,\partial_{p_i}H - \partial_{p_i}H\,\partial_{\theta_i}H) = 0.\)
+The value of \(H\) along a motion is its <b>energy</b> \(E\).</p>
+<p><i>Only gravity turns the whole pendulum.</i> Add the last two equations of <a href="#eq-1-15">(1.15)</a>: the \(C\) terms cancel, and
+\(\dot L = \dot p_1 + \dot p_2 = -U_1\sin\theta_1 - U_2\sin\theta_2\), the torque of the two weights about the pin. With \(g = 0\),
+\(L\) is kept; <a href="#ch-9">chapter 9</a> is built on this. Rafat, Wheatland and Bedding make the same observation for their pendulum of plates:
+without gravity "there is no torque" and the total angular momentum is conserved [Rafat et al. 2009, §III.B].</p>
+<p><i>No tie, no coupling.</i> With \(C = 0\) (which needs \(a_2 = 0\), a lower rod hung at its middle, and then also \(U_2 = 0\)), <a href="#eq-1-15">(1.15)</a>
+splits into a plain pendulum, \(\dot\theta_1 = p_1/A\), \(\dot p_1 = -U_1\sin\theta_1\), and a free spinner, \(\dot p_2 = 0\). Dullin
+lists the same two limits, \(g = 0\) and \(C = 0\), as the cases in which the double pendulum can be solved
+[Dullin 1994, §2].</p>
+<h4 id="s-1-11" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">1.11</span>The strike</h4>
+<p>A hammer blow on a hanging rod lasts about a millisecond. In that time the rod cannot turn noticeably, but its speed jumps.
+You know this from a door: push it at the handle and it swings easily; push it the same way next to the hinge and it barely
+moves. Where the blow lands decides how much turning it buys.</p>
+<p>Add a force \(\mathbf F(t)\) acting on one point \(\mathbf r_P(\boldsymbol\theta)\) of the pendulum. Its work in a small change of
+the angles is \(\mathbf F\cdot\delta\mathbf r_P = \sum_i(\mathbf F\cdot\partial\mathbf r_P/\partial\theta_i)\,\delta\theta_i\), so it adds the
+<b>generalised force</b> \(Q_i = \mathbf F\cdot\partial\mathbf r_P/\partial\theta_i\) to the right of <a href="#eq-1-9">(1.9)</a>: \(\dot p_i = \partial\mathcal L/\partial\theta_i + Q_i\).
+Integrate over the blow, which lasts from \(0\) to \(t_b\):</p>
+\[ p_i(t_b) - p_i(0) = \int_0^{t_b}\frac{\partial\mathcal L}{\partial\theta_i}\,dt + \int_0^{t_b} Q_i\,dt . \]
+<p>The first integral is a bounded quantity times \(t_b\) and vanishes as \(t_b\to0\). In the second the angles, and so
+\(\partial\mathbf r_P/\partial\theta_i\), change during the blow by an amount that also vanishes with \(t_b\), because the speeds stay
+bounded while the momenta jump by a finite amount. In the limit \(\partial\mathbf r_P/\partial\theta_i\) can be taken out of the
+integral. With the <b>impulse</b> \(\hat{\mathbf J} = \int\mathbf F\,dt\) (in N·s):</p>
+<span class="peq" id="eq-1-16"></span>\[ \Delta p_i = \hat{\mathbf J}\cdot\frac{\partial\mathbf r_P}{\partial\theta_i}. \tag{1.16} \]
+<p>This is the impulsive form of Lagrange's equations [Cline, <i>Variational Principles in Classical Mechanics</i>, LibreTexts,
+§6.12 "Impulsive forces", eq. 6.79].</p>
+<p>A sideways blow, \(\hat{\mathbf J} = (\hat J, 0)\), on the hanging pendulum (\(\theta_1 = \theta_2 = 0\), so every \(\cos\theta_i = 1\)):</p>
+<ul>
+<li>on the upper rod at the distance \(r\) below the pin, \(x_P = r\sin\theta_1\): \(\Delta\mathbf p = (\hat J r,\ 0)\);</li>
+<li>on the lower rod at the distance \(r\) below the elbow, \(x_P = l_1\sin\theta_1 + r\sin\theta_2\): \(\Delta\mathbf p = (\hat J l_1,\ \hat J r)\).</li>
+</ul>
+<p>The second blow changes \(p_1\) too, because moving a point of the lower rod sideways also swings the upper rod. Two blows
+reach any \((p_1, p_2)\). So \(p_1\) and \(p_2\) are not abstract: they say how hard, and where, the hanging pendulum was hit. The
+event "the hanging pendulum receives the momenta \(\mathbf p\)" is called a <b>strike</b>; a strike may be made of one blow or two.</p>
+<p><b>The energy a strike gives.</b> Hanging, \(\Delta = 0\) and \(\cos\Delta = 1\), so \(M\) is the fixed matrix
+\(M_0 = M(0) = \bigl(\begin{smallmatrix}A &amp; C\\ C &amp; B\end{smallmatrix}\bigr)\), and \(V = 0\). The strike adds the kinetic energy</p>
+<span class="peq" id="eq-1-17"></span>\[ K(p_1, p_2) = \tfrac12\mathbf p^{\mathsf T}M_0^{-1}\mathbf p = \frac{B\,p_1^2 - 2C\,p_1p_2 + A\,p_2^2}{2(AB - C^2)} . \tag{1.17} \]
+<p>Because \(V = 0\) at the strike, the energy of the motion that follows is \(E = K\), for every strike. For the equal rods,
+\(2(AB - C^2) = \tfrac{7}{18}\), so dividing each coefficient by it,</p>
+<span class="peq" id="eq-1-18"></span>\[ K = \tfrac{18}{7}\Big(\tfrac13p_1^2 - p_1p_2 + \tfrac43p_2^2\Big) = \tfrac67\,p_1^2 - \tfrac{18}{7}\,p_1p_2 + \tfrac{24}{7}\,p_2^2\quad(\mathrm J,\ p\ \text{in}\ \mathrm{kg\,m^2/s}). \tag{1.18} \]
+<p>The same quadratic form is in Heyl [2008, eqs. 5–7] and in Rafat et al. [2009, eq. 3]. The cross term, \(-\tfrac{18}{7}p_1p_2\),
+comes from the tie \(C\) alone. It is why strikes of equal energy lie on a tilted ellipse, the outline of the eye (chapters 2
+and 7).</p>
+<p><b>Worked example.</b> Strike the hanging equal rods with \(\mathbf p = (3.03,\ 4.03)\ \mathrm{kg\,m^2/s}\).</p>
+<ul>
+<li>Speeds, by <a href="#eq-1-12">(1.12)</a> with \(M_0^{-1} = \tfrac{36}{7}\bigl(\begin{smallmatrix}1/3 &amp; -1/2\\ -1/2 &amp; 4/3\end{smallmatrix}\bigr)\):
+\(\dot\theta_1 = \tfrac{36}{7}(1.010 - 2.015) = -5.17\ \mathrm{rad/s}\) and \(\dot\theta_2 = \tfrac{36}{7}(-1.515 + 5.373) = 19.84\ \mathrm{rad/s}\).
+The upper rod starts <b>backwards</b>, though both momenta are positive: the leg's backward pull, measured.</li>
+<li>Energy, by <a href="#eq-1-18">(1.18)</a>: \(\tfrac67(9.181) - \tfrac{18}{7}(12.211) + \tfrac{24}{7}(16.241) = 7.87 - 31.40 + 55.68 = 32.15\ \mathrm J\).</li>
+<li>Check by the other route, \(K = \tfrac12\,\mathbf p\cdot\dot{\boldsymbol\theta} = \tfrac12(3.03\times(-5.17) + 4.03\times19.84) = \tfrac12(-15.66 + 79.96) = 32.15\ \mathrm J\). Same number.</li>
+<li>The energy of the motion after the strike is \(E = K + V = 32.15 + 0 = 32.15\ \mathrm J\): enough to lift the lower rod over the
+top (9.8 J), or the upper rod with the lower one hanging from it (29.4 J), but not both rods up at once (39.2 J).</li>
+</ul>
+<h4 id="s-1-12" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">1.12</span>Two symmetries</h4>
+<p>Film the pendulum and watch the film in a mirror. What you see is again a possible motion: the mirror swaps left and right,
+and gravity, the pins and the rods do not care about left and right. In the angles the mirror is \(\theta_i \to -\theta_i\), so the
+speeds and, by <a href="#eq-1-10">(1.10)</a>, the momenta change sign too:</p>
+<span class="peq" id="eq-1-19"></span>\[ \text{mirror:}\qquad (\boldsymbol\theta, \mathbf p) \to (-\boldsymbol\theta, -\mathbf p) \quad\text{maps every motion to a motion.} \tag{1.19} \]
+<p><i>The one-line check.</i> In <a href="#eq-1-15">(1.15)</a>, \(\cos\Delta\) is even and \(\det M(\Delta)\) is even, so the right sides of \(\dot\theta_1\), \(\dot\theta_2\) are odd
+in \(\mathbf p\) and change sign, as \(\dot\theta_i\) must. The products \(\dot\theta_1\dot\theta_2\) keep their sign while \(\sin\Delta\) and
+\(\sin\theta_i\) change it, so the right sides of \(\dot p_1\), \(\dot p_2\) change sign, as \(\dot p_i\) must. For a strike it says: striking
+with \(-\mathbf p\) gives the mirror image of the motion struck with \(\mathbf p\) [symmetries and what they keep: Tong,
+<i>Classical Dynamics</i>, <a href="#s-2-4">§2.4</a>].</p>
+<p>Now run the film backwards <b>and</b> watch it in the mirror. Backwards alone is not a motion of the same strike, but it is a
+motion: without friction nothing in the equations prefers a direction of time. Played backwards, every speed changes sign;
+seen in the mirror as well, every speed changes sign again, so the speeds, and with them the momenta, come out as they were,
+while the angles are mirrored. Call this the <b>reversal</b> \(R\):</p>
+<span class="peq" id="eq-1-20"></span>\[ R:\qquad (\boldsymbol\theta, \mathbf p, t) \to (-\boldsymbol\theta, \mathbf p, -t) \quad\text{maps every motion to a motion.} \tag{1.20} \]
+<p><i>The check.</i> Let \(\boldsymbol\theta(t), \mathbf p(t)\) be a motion and set \(\tilde{\boldsymbol\theta}(t) = -\boldsymbol\theta(-t)\), \(\tilde{\mathbf p}(t) = \mathbf p(-t)\).
+Then \(d\tilde\theta_i/dt = +\dot\theta_i(-t)\) and \(d\tilde p_i/dt = -\dot p_i(-t)\). In <a href="#eq-1-15">(1.15)</a> the right sides of \(\dot\theta_i\) depend
+on \(\mathbf p\) and on \(\cos\Delta\) only, which do not change when \(\boldsymbol\theta \to -\boldsymbol\theta\); the right sides of \(\dot p_i\)
+contain \(\sin\Delta\) or \(\sin\theta_i\) once, times things that do not change, so they change sign. Both are what the new motion
+needs. Reversing symmetries of this kind, and the special role of the states they leave in place, are surveyed by Lamb and
+Roberts [1998, abstract].</p>
+<p><b>Which states does \(R\) leave in place?</b> Those with \(\boldsymbol\theta = -\boldsymbol\theta\). Angles live on a circle, so this means
+\(2\theta_i = 0\) up to a whole turn, \(\theta_i = 0\) or \(\theta_i = \pi\), for each rod. The fixed set of \(R\) is therefore <b>four
+planes</b> in the four-dimensional space of states, one for each of the four poses \((\theta_1, \theta_2) \in \{0, \pi\}^2\), each plane
+holding every pair of momenta:</p>
+<table class="ptab">
+<thead><tr><th>\((\theta_1, \theta_2)\)</th><th>pose</th></tr></thead>
+<tbody>
+<tr><td>\((0, 0)\)</td><td>both rods hanging: <b>the strikes</b></td></tr>
+<tr><td>\((0, \pi)\)</td><td>upper rod hanging, lower rod standing straight up from the elbow</td></tr>
+<tr><td>\((\pi, 0)\)</td><td>upper rod straight up, lower rod hanging from it, folded back along it</td></tr>
+<tr><td>\((\pi, \pi)\)</td><td>both rods straight up, in one line</td></tr>
+</tbody>
+</table>
+<p>These are the four poses in which the pendulum can stand still. The strikes are one of the four planes, not the whole fixed
+set. A motion that passes through any of them is its own reversal: what it does after that moment is what it did before,
+played backwards in the mirror. For a strike: the motion after the blow is the motion that would have arrived at the
+hanging pose with exactly the momenta \(\mathbf p\), mirrored and played backwards, \(\boldsymbol\theta_\text{after}(t) = -\boldsymbol\theta_\text{before}(-t)\). So the tip's path after the blow is the mirror image of its path before, run the other way.
+<a href="#ch-16">Chapter 16</a> builds on this.</p>
+<div class="pbox">
+<p><b>A motor at the pin</b> (used only from <a href="#ch-14">chapter 14</a> on; skip it until then). A motor between the fixed support and the upper rod applies a torque
+\(\tau\) (in N·m). Its work in a small change of the angles is \(\tau\,\delta\theta_1\), so its generalised force is \(Q_1 = \tau\),
+\(Q_2 = 0\), and of <a href="#eq-1-15">(1.15)</a> only one equation changes: \(\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1 + \tau\).
+What the motor does to the energy and to \(L\) is worked out where it is used, <a href="#eq-14-1">(14.1)</a> and <a href="#eq-14-2">(14.2)</a>. With \(\tau\)
+switched off, everything in this chapter holds as written.</p>
+</div>
+<h4 id="ch-1-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<ol>
+<li>A point mass \(m\) on a massless rod is the limit \(I_i \to 0\), \(a_i = l_i\). Write \(A\), \(B\), \(C\), \(U_1\), \(U_2\) for two equal
+point masses and check \(AB - C^2 &gt; 0\). (Answer: \(A = 2ml^2\), \(B = C = ml^2\), \(U_1 = 2mgl\), \(U_2 = mgl\), \(AB - C^2 = m^2l^4\).)</li>
+<li>Show from <a href="#eq-1-16">(1.16)</a> that a pair of equal and opposite blows on the lower rod, a distance \(d\) apart (a couple), changes \(p_2\)
+by \(\hat J d\) in size and \(p_1\) by nothing. Why does it still set the upper rod moving? (Answer: blows \(+\hat J\) at \(r\) and
+\(-\hat J\) at \(r + d\) below the elbow give, by the second line of <a href="#eq-1-16">(1.16)</a>, \(\Delta p_1 = \hat Jl_1 - \hat Jl_1 = 0\) and
+\(\Delta p_2 = \hat Jr - \hat J(r + d) = -\hat Jd\). The speeds are \(M_0^{-1}\Delta\mathbf p\), and the off-diagonal entry of \(M_0^{-1}\),
+the tie, gives \(\dot\theta_1 = -C\,\Delta p_2/(AB - C^2) = C\hat Jd/(AB - C^2) \ne 0\): spinning the lower rod about the elbow
+pushes the elbow, as in the kick of §1.1.)</li>
+<li>Snap the shin: \(\mathbf p = (0,\ 1)\ \mathrm{kg\,m^2/s}\). Find \(\dot\theta_1\), \(\dot\theta_2\), the sideways speed of the elbow and
+of the tip, and the energy given. (Answers: \(-2.57\) and \(6.86\ \mathrm{rad/s}\); \(-2.57\) and \(+4.29\ \mathrm{m/s}\); \(3.43\ \mathrm J\).)</li>
+<li>Check that the mirror <a href="#eq-1-19">(1.19)</a> leaves the equation for \(\dot p_1\) in <a href="#eq-1-15">(1.15)</a> unchanged, and that the reversal <a href="#eq-1-20">(1.20)</a> does
+too. Then take the state \((\theta_1, \theta_2) = (\pi, 0)\) with some momenta: describe in words the motion just before and just
+after it passes this pose, using <a href="#eq-1-20">(1.20)</a>. (Answer: under the mirror \(\dot p_1 \to -\dot p_1\), and on the right \(\sin\Delta\) and
+\(\sin\theta_1\) change sign while \(\dot\theta_1\dot\theta_2\) does not, so both sides change sign and the equation holds again. Under
+\(R\) the left side \(d\tilde p_1/dt = -\dot p_1(-t)\) changes sign, and so does the right side, for the same reason. The pose
+\((\pi, 0)\) is left in place by \(R\), since \(-\pi\) and \(\pi\) are the same angle, so by <a href="#s-1-12">§1.12</a> the motion is its own reversal
+about that moment: if a time \(s\) before it the pose was \((\pi - a,\ b)\), a time \(s\) after it is \((\pi + a,\ -b)\), with the
+same momenta. The upper rod passes over the top and goes on to the other side, the lower rod swings through its hanging
+position, and the second half of the passage is the mirror image of the first, run backwards.)</li>
+</ol>
+<h4 id="ch-1-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<ol>
+<li>All algebra of this chapter is rederived in SymPy: the sample's equations by <code>notes/fig13/readability/check_derivations.py</code> (tags <code>(1,2)</code>,
+<code>(3a)</code>, <code>(3b)</code>, <code>(4)n</code>, <code>S1.*</code>), the changes of this draft by <code>part1_checks.py</code> in this folder (tags <code>1.7c</code>, <code>1.7h</code>,
+<code>1.13</code>, <code>1.15</code> for the new zero of \(V\); <code>1.19</code>, <code>1.20</code>, <code>1.20f</code> for the symmetries; <code>1.ex</code> for \(E = K = 32.153\) J). Rerun:
+<code>pip install sympy &amp;&amp; python3 notes/fig13/readability/chapters/part1_checks.py</code> (0 failures on 12 December 2026; output
+in <code>part1_checks.out.txt</code>). The problems: tags <code>S1.pr1</code>, <code>S1.pr2</code>, <code>S1.pr3</code> of <code>notes/fig13/readability/check_derivations.py</code> (problems 1 to 3);
+the answers to problems 2 and 4 were added in the cold read (12 December) and rest on <a href="#eq-1-16">(1.16)</a>, <a href="#eq-1-12">(1.12)</a>, §1.12.</li>
+<li>The equations <a href="#eq-1-15">(1.15)</a> are the page's (3) and (54) without and with the motor; the page integrates them in the browser and
+on Kaggle (<a href="#ch-a">appendix A</a>).</li>
+</ol>
+<h4 id="ch-1-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>D. Tong, <i>Classical Dynamics</i> (Cambridge lecture notes), <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>:
+<a href="#s-2-1">§2.1</a> (principle of least action), <a href="#s-2-4">§2.4</a> (symmetries), <a href="#s-3-2">§3.2</a> eq. (3.23) (rod's moment of inertia), §3.2.2 eq. (3.27)
+(angular momentum), <a href="#s-3-3">§3.3</a> eq. (3.30) (the kinetic-energy split; Tong does not call it König's), <a href="#s-4-1">§4.1</a> (Legendre transform,
+Hamilton's equations). Cold read, 12 December 2026: chapters 2, 3 and 4 opened again (damtp.cam.ac.uk copies of
+chapters 2 and 3, the davidtong.org copy of <a href="#ch-4">chapter 4</a>) and every section and equation number above checked at its place.</li>
+<li>J. S. Heyl, <i>The Double Pendulum Fractal</i> (2008), <a href="https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf">https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf</a>, eqs. 4–10.
+Read by the derivation-check thread.</li>
+<li>H. R. Dullin, "Melnikov's method applied to the double pendulum", Z. Phys. B 93 (1994) 521; preprint
+<a href="https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a>, eqs. (1)–(2) and §2. Read in this thread.</li>
+<li>M. Z. Rafat, M. S. Wheatland, T. R. Bedding, "Dynamics of a double pendulum with distributed mass", Am. J. Phys. 77 (2009),
+<a href="https://arxiv.org/abs/0812.0393">https://arxiv.org/abs/0812.0393</a>, eq. 3, §III.B. Read by the derivation-check thread.</li>
+<li>D. Cline, <i>Variational Principles in Classical Mechanics</i> (LibreTexts), §6.12 "Impulsive forces", eq. 6.79. Read by the
+derivation-check thread.</li>
+<li>J. S. W. Lamb, J. A. G. Roberts, "Time-reversal symmetry in dynamical systems: a survey", Physica D 112 (1998) 1;
+abstract <a href="https://www.imperial.ac.uk/~jswlamb/papers/survey.abs">https://www.imperial.ac.uk/~jswlamb/papers/survey.abs</a>. Abstract read by the derivation-check thread.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-2">
+<h3><span class="psec__n">02</span>The strike and the sheet of strikes</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-2">Back to the story</a></p>
+<h4 id="s-2-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">2.4</span>The mirror on the sheet</h4>
+<p>The mirror <a href="#eq-1-19">(1.19)</a> sends the state \((\mathbf 0, \mathbf p)\) to \((\mathbf 0, -\mathbf p)\): it maps the sheet onto itself, by a half turn
+about its centre. So the pendulum struck with \(-\mathbf p\) moves as the mirror image of the one struck with \(\mathbf p\), and by
+<a href="#eq-2-2">(2.2)</a> its tip is at \((-x, y)\) whenever the other's is at \((x, y)\), because \(x\) is odd in the angles and \(y\) even. <b>Every
+drawing on Fig. 13 is the left-right mirror image of the drawing in the cell opposite it through the centre of the sheet.</b>
+This is the first thing a reader can check by eye.</p>
+<h4 id="s-2-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">2.5</span>The energy of a strike on the sheet</h4>
+<p>The energy a strike gives is \(K(\mathbf p) = \tfrac12\mathbf p^{\mathsf T}M_0^{-1}\mathbf p\), <a href="#eq-1-17">(1.17)</a>; for the equal rods
+\(K = \tfrac67p_1^2 - \tfrac{18}{7}p_1p_2 + \tfrac{24}{7}p_2^2\), <a href="#eq-1-18">(1.18)</a>. Because \(V = 0\) at the strike, \(K\) is the energy \(E\) of the
+whole motion that follows (<a href="#s-1-11">§1.11</a>). Two facts about \(K\) on the sheet carry the rest of the story.</p>
+<p><b>The slope of \(K\) is the speed.</b> Differentiate <a href="#eq-1-17">(1.17)</a>: \(M_0^{-1}\) is symmetric, so</p>
+<span class="peq" id="eq-2-3"></span>\[ \frac{\partial K}{\partial\mathbf p} = M_0^{-1}\mathbf p = \dot{\boldsymbol\theta}\big|_{\text{just after the strike}} . \tag{2.3} \]
+<p>The rates at which the rods start to turn are the slope of the energy on the sheet. Changing the strike by \(d\mathbf p\)
+changes its energy by \(dK = \dot{\boldsymbol\theta}\cdot d\mathbf p\): a strike changed at right angles to \(\dot{\boldsymbol\theta}\) keeps its energy.</p>
+<p><b>Strikes of equal energy lie on an ellipse.</b> \(K\) is a quadratic form in \((p_1, p_2)\) and it is positive for every
+\(\mathbf p \ne 0\), because it is a kinetic energy and no motion of the rods has zero kinetic energy (<a href="#s-1-8">§1.8</a>). Algebraically: the
+matrix \(M_0^{-1}\) has the positive diagonal entry \(B/(AB - C^2)\) and the positive determinant \(1/(AB - C^2)\), and a symmetric
+2 × 2 matrix with both is positive definite. A positive quadratic form set equal to a constant is an ellipse centred on the
+origin. Write \(K = \mathbf p^{\mathsf T}G\,\mathbf p\) with \(G = \tfrac12M_0^{-1}\); its two principal values \(G_+ &gt; G_-\) (the eigenvalues
+of \(G\)) and their directions give the ellipse's axes: along the direction of \(G_\mp\) the ellipse \(K = \text{const}\) reaches out to
+\(\sqrt{K/G_\mp}\). For the equal rods, worked out in <a href="#ch-7">chapter 7</a> <a href="#eq-7-3">(7.3)</a>,</p>
+<span class="peq" id="eq-2-4"></span>\[ K = \text{const}:\ \text{an ellipse with semi-axes}\ \sqrt{K/G_-}\ \text{and}\ \sqrt{K/G_+},\qquad
+G_\pm = \tfrac{15 \pm 9\sqrt2}{7} = 3.961,\ 0.3246\ \mathrm{(kg\,m^2)^{-1}},\qquad
+\text{long axis}\ \beta = 22.5^\circ\ \text{above the}\ p_1\ \text{axis}. \tag{2.4} \]
+<p>The long axis is \(\sqrt{G_+/G_-} = 3.49\) times the short one. Along the long axis a strike carries the least energy for its
+size, so a pendulum can be struck hardest there for a given energy. The three energies of <a href="#s-1-5">§1.5</a> are three such ellipses
+nested inside each other: \(K = 9.8\) J (semi-axes \(\sqrt{9.8/0.3246} = 5.49\) and \(\sqrt{9.8/3.961} = 1.57\ \mathrm{kg\,m^2/s}\)),
+29.4 J and 39.2 J. They outline the eye (<a href="#ch-6">chapter 6</a> <a href="#eq-6-1">(6.1)</a>); <a href="#ch-7">chapter 7</a> explains why the ellipse leans, and the
+cross term \(-\tfrac{18}{7}p_1p_2\) of <a href="#eq-1-18">(1.18)</a>, the tie, is the whole reason.</p>
+<h4 id="s-2-6" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">2.6</span>Two sides of the sheet</h4>
+<p>Which way does the upper rod start? By <a href="#eq-1-12">(1.12)</a> at \(\Delta = 0\),</p>
+<span class="peq" id="eq-2-5"></span>\[ \dot\theta_1 = \frac{B\,p_1 - C\,p_2}{AB - C^2}\quad\Big(= \tfrac{12}{7}p_1 - \tfrac{18}{7}p_2\ \text{for equal rods}\Big),\qquad
+\dot\theta_1 = 0 \iff B\,p_1 = C\,p_2 \iff p_1 = \tfrac{C}{B}\,p_2 = \tfrac32\,p_2 . \tag{2.5} \]
+<p>The line \(p_1 = \tfrac32 p_2\), at \(\arctan(2/3) = 33.7°\) above the \(p_1\) axis, splits the sheet into two halves. Below
+and to the right of it, \(Bp_1 &gt; Cp_2\), and the upper rod starts to the right, \(\dot\theta_1 &gt; 0\); above and to the left it starts
+to the left. The worked example of <a href="#ch-1">chapter 1</a>, \(\mathbf p = (3.03, 4.03)\), lies on the left side: \(\tfrac{12}{7}\cdot3.03 - \tfrac{18}{7}\cdot4.03 = 5.19 - 10.36 &lt; 0\), so the upper rod starts backwards, as found there. <a href="#ch-4">Chapter 4</a> needs this split, because its strobe counts
+the passes of the upper rod in one direction only.</p>
+<h4 id="s-2-7" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">2.7</span>The cheapest strike</h4>
+<p>To set the lower rod turning with a given momentum \(p_2\) about the elbow, how little energy can a strike spend? Hold \(p_2\) fixed
+and vary \(p_1\). By <a href="#eq-2-3">(2.3)</a>, \(\partial K/\partial p_1 = \dot\theta_1\), so \(K\) is smallest where \(\dot\theta_1 = 0\), on the line <a href="#eq-2-5">(2.5)</a>, and the
+second derivative \(\partial^2K/\partial p_1^2 = B/(AB - C^2) &gt; 0\) says it is a minimum. Put \(p_1 = (C/B)\,p_2\) into <a href="#eq-1-17">(1.17)</a>:</p>
+\[ K = \frac{B\,\frac{C^2}{B^2}p_2^2 - 2C\,\frac{C}{B}p_2^2 + A\,p_2^2}{2(AB - C^2)} = \frac{p_2^2\,(A - C^2/B)}{2(AB - C^2)} = \frac{p_2^2\,(AB - C^2)/B}{2(AB - C^2)} , \]
+<span class="peq" id="eq-2-6"></span>\[ K_{\min}(p_2) = \frac{p_2^2}{2B}\quad\Big(= \tfrac32\,p_2^2\ \text{for equal rods}\Big). \tag{2.6} \]
+<p><b>Meaning.</b> The cheapest strike leaves the upper rod still. Then only the lower rod turns, about the elbow, with
+\(p_2 = B\dot\theta_2\) by <a href="#eq-1-10">(1.10)</a>, and its energy is \(\tfrac12B\dot\theta_2^2 = p_2^2/(2B)\): exactly <a href="#eq-2-6">(2.6)</a>. Any motion of the upper rod is
+extra energy for the same \(p_2\). Geometrically, the line <a href="#eq-2-5">(2.5)</a> passes through the top and the bottom point of every ellipse
+<a href="#eq-2-4">(2.4)</a>: at the highest point of an ellipse the slope \(\partial K/\partial p_1\) must vanish. So an ellipse of energy \(K\) reaches up
+to \(|p_2| = \sqrt{2BK}\); for the pupil's edge, 9.8 J, that is \(\sqrt{2\cdot\tfrac13\cdot9.8} = 2.56\ \mathrm{kg\,m^2/s}\). <a href="#ch-16">Chapter 16</a> uses
+<a href="#eq-2-6">(2.6)</a> as the lower edge, the bowl, of the wall of strikes <a href="#eq-16-6">(16.6)</a>.</p>
+<p><b>Why it holds, in one sentence.</b> The slope of the energy on the sheet is the starting speed of the rods, <a href="#eq-2-3">(2.3)</a>, so the
+energy is least, for a fixed turn of the lower rod, where the upper rod does not start to turn.</p>
+<h4 id="s-2-8" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">2.8</span>Checks</h4>
+<p><i>Units.</i> In <a href="#eq-2-6">(2.6)</a>, \(p_2^2/B\) is \((\mathrm{kg\,m^2/s})^2/(\mathrm{kg\,m^2}) = \mathrm J\). In <a href="#eq-2-5">(2.5)</a>, \(Bp_1/(AB - C^2)\) is
+\(\mathrm{kg\,m^2}\cdot\mathrm{kg\,m^2/s}/(\mathrm{kg^2m^4}) = 1/\mathrm s\), a rate.</p>
+<p><i>A limit.</i> With no tie, \(C = 0\), the line <a href="#eq-2-5">(2.5)</a> is \(p_1 = 0\): only a strike with no \(p_1\) leaves the upper rod still, as it
+must when the rods are not coupled. The energy <a href="#eq-1-17">(1.17)</a> is then \(K = p_1^2/(2A) + p_2^2/(2B)\), a sum of two separate rods'
+energies with no cross term, so its ellipses have their axes along \(p_1\) and \(p_2\) and do not lean. The tilt comes from \(C\)
+alone.</p>
+<p><i>Two routes to one number.</i> For the equal rods at \(p_2 = 2\), <a href="#eq-2-6">(2.6)</a> gives 6 J. Directly from <a href="#eq-1-18">(1.18)</a> at \(p_1 = 3\), \(p_2 = 2\):
+\(\tfrac67\cdot9 - \tfrac{18}{7}\cdot6 + \tfrac{24}{7}\cdot4 = 7.71 - 15.43 + 13.71 = 6.00\) J. Same number.</p>
+<h4 id="s-2-9" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">2.9</span>Worked example: the butterfly's strike</h4>
+<p>The strike \(\mathbf p = (3.557,\ 12.211)\ \mathrm{kg\,m^2/s}\) draws the butterfly of chapter 13. (It lies 0.002 to the right of
+the column of cells at \(p_1 = 3.556\); the closed orbit was searched for along that column and found here, chapter 13.)</p>
+<ul>
+<li>Energy by <a href="#eq-1-18">(1.18)</a>: \(\tfrac67(12.652) - \tfrac{18}{7}(43.435) + \tfrac{24}{7}(149.109) = 10.84 - 111.69 + 511.23 = 410.38\ \mathrm J\), which is
+10.47 times the 39.2 J needed to stand both rods up.</li>
+<li>Side by <a href="#eq-2-5">(2.5)</a>: \(\dot\theta_1 = \tfrac{12}{7}(3.557) - \tfrac{18}{7}(12.211) = 6.098 - 31.400 = -25.30\ \mathrm{rad/s}\): the upper rod starts
+backwards. And \(\dot\theta_2 = \tfrac{36}{7}\big(-\tfrac12\cdot3.557 + \tfrac43\cdot12.211\big) = 74.59\ \mathrm{rad/s}\).</li>
+<li>Check by the other route: \(K = \tfrac12\,\mathbf p\cdot\dot{\boldsymbol\theta} = \tfrac12\big(3.557\times(-25.30) + 12.211\times74.59\big) = \tfrac12(-90.0 + 910.8) = 410.4\ \mathrm J\). Same
+number, within the rounding of the speeds.</li>
+<li>The cheapest strike with the same \(p_2\) costs \(K_{\min} = \tfrac32(12.211)^2 = 223.7\ \mathrm J\), <a href="#eq-2-6">(2.6)</a>. The butterfly's strike pays
+186.7 J more, all of it for setting the upper rod turning backwards.</li>
+</ul>
+<h4 id="ch-2-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<ol>
+<li>Where does the pupil's edge, \(K = 9.8\) J, cross the two axes of the sheet? Set \(p_2 = 0\) in <a href="#eq-1-18">(1.18)</a>, then \(p_1 = 0\). Why is
+the ellipse wider than it is tall? (Answers: \(|p_1| = \sqrt{9.8\cdot7/6} = 3.38\), \(|p_2| = \sqrt{9.8\cdot7/24} = 1.69\ \mathrm{kg\,m^2/s}\).
+A strike with \(p_2 = 0\) costs \(K = p_1^2/(2\cdot\tfrac{7}{12})\), one with \(p_1 = 0\) costs \(K = p_2^2/(2\cdot\tfrac{7}{48})\): by <a href="#eq-1-18">(1.18)</a> the
+inertia that \(p_1\) alone meets is \(\det M_0/B = A - C^2/B = 7/12\ \mathrm{kg\,m^2}\), the one \(p_2\) alone meets is
+\(\det M_0/A = B - C^2/A = 7/48\ \mathrm{kg\,m^2}\), four times smaller. \(p_2\) is the angular momentum of the light lower rod about
+the elbow; it needs a fast spin, and so much energy. Inertias in the ratio 4 make the ellipse twice as wide as tall.)</li>
+<li>Show from <a href="#eq-1-18">(1.18)</a> that the strike that leaves the upper rod still, \(p_1 = \tfrac32p_2\), has \(K = \tfrac32p_2^2\), and so by <a href="#eq-2-6">(2.6)</a> it is
+the cheapest strike with that \(p_2\).</li>
+<li>Twist the upper rod alone, \(\mathbf p = (1,\ 0)\ \mathrm{kg\,m^2/s}\). Find the starting speeds and show that the tip starts
+backwards at 0.86 m/s. (Answer: \(\dot\theta_1 = \tfrac{12}{7} = 1.71\), \(\dot\theta_2 = -\tfrac{18}{7} = -2.57\ \mathrm{rad/s}\); tip speed
+\(l_1\dot\theta_1 + l_2\dot\theta_2 = -0.86\ \mathrm{m/s}\).)</li>
+<li>Repeat <a href="#s-2-7">§2.7</a> with \(p_1\) fixed and \(p_2\) free. Show that the cheapest strike now leaves the <b>lower</b> rod still and costs
+\(p_1^2/(2A)\), and that the ellipse of energy \(K\) reaches out to \(|p_1| = \sqrt{2AK}\). (Answer: by <a href="#eq-2-3">(2.3)</a> the minimum is where
+\(\partial K/\partial p_2 = \dot\theta_2 = 0\). Then <a href="#eq-1-10">(1.10)</a> at \(\Delta = 0\) gives \(p_1 = A\dot\theta_1\), so \(K = \tfrac12A\dot\theta_1^2 = p_1^2/(2A)\).
+"Still" here means the lower rod does not turn: it keeps its direction and is carried along by the elbow. Its momentum
+about the elbow is not zero, \(p_2 = C\dot\theta_1\), because the elbow itself moves. For the equal rods \(\sqrt{2AK} = \sqrt{8K/3}\), which is 5.11 kg·m²/s at 9.8 J.)</li>
+</ol>
+<h4 id="ch-2-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<ol>
+<li>Algebra: <code>part1_checks.py</code> in this folder, tags <code>2.K</code> <a href="#eq-1-18">(1.18)</a>, <code>2.tip</code> <a href="#eq-2-2">(2.2)</a>, <code>2.dK</code> <a href="#eq-2-3">(2.3)</a>, <code>2.G</code>, <code>2.pupil</code>, <code>2.ratio</code>
+<a href="#eq-2-4">(2.4)</a>, <code>2.sides</code>, <code>2.sidesn</code> <a href="#eq-2-5">(2.5)</a>, <code>2.Kmin</code>, <code>2.Kminn</code>, <code>2.Kmin2</code>, <code>2.pb4</code>, <code>2.two</code>, <code>2.top</code> <a href="#eq-2-6">(2.6)</a>, <code>2.pb5</code> (problem 4), <code>2.pb1</code>–<code>2.pb3</code> (the butterfly's
+410.385 J and the problems). The principal values and the tilt are also checked by <code>notes/fig13/readability/check_derivations.py</code>, tags
+<code>(12)</code>, <code>(13)</code>, <code>(13)b</code> (derivation check, section 2, rows for sec. 7).</li>
+<li>Window and cells (Fact: page sec. 3): \(p_1\) from −35.56 to +35.56, \(p_2\) from −20 to +20 kg·m²/s; cell centres as listed in
+§2.2. The half-width 35.56 = 20 × 16/9 kg·m²/s is the one the data files use (Fact: <code>tools/fig13/kaggle_fractal_deep.py</code>
+line 33, <code>check_half=(35.5555555556, 20.0)</code>; <code>tools/fig13/kaggle_ratio_study.py</code> line 41, <code>SI_P, ASPECT = 20.0, 16 / 9</code>;
+<code>tools/fig13/families_ground.py</code> line 4), and the listed centres, ±3.556 … ±32.00 (the butterfly was searched for on the column
+\(p_1 = 3.556\); the closed orbit found there has the refined \(p_1 = 3.557313\), <code>tools/fig13/release_check.py</code> line 16),
+are those of that window. The page calls this window "range \(P = 20\)". The page rounds it to 35.6; the closed-orbit search keeps orbits with \(|p_1| \le 35.6\)
+(<code>tools/fig13/hunt.py</code> line 130), a rounding that only widens its filter by 0.04.</li>
+<li>The drawing (Fact: page sec. 3 and 12): reach 2 m = 0.4 of the cell's shorter side; on a wide screen one cell's height
+stands for 4 kg·m²/s of strike and about 5 m of drawing; on a phone the sheet is drawn square. How each mark is drawn is
+<a href="#ch-b">appendix B</a> <a href="#s-B-6">§B.6</a>.</li>
+<li>Figure: Fig. 13 itself; its "Energy limits" button draws the ellipses <a href="#eq-2-4">(2.4)</a> at 9.8 J and 39.2 J (page sec. 12).</li>
+</ol>
+<h4 id="ch-2-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>J. S. Heyl, <i>The Double Pendulum Fractal</i> (2008), eqs. 5–7 (the same quadratic form of the strike energy),
+<a href="https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf">https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf</a>. Read by the derivation-check thread.</li>
+<li>Principal axes of a quadratic form: D. Tong, <i>Classical Dynamics</i>, <a href="#s-2-6">§2.6</a> (the same diagonalisation of a positive quadratic
+form, used for small oscillations), <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>. Read in this thread.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-3">
+<h3><span class="psec__n">03</span>Small swings</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-3">Back to the story</a></p>
+<h4 id="s-3-2" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">3.2</span>The model: keep only what is first order</h4>
+<p>"Small" means that the angles and the speeds are small, so that a product of two of them is much smaller than either.
+Hamilton's equations <a href="#eq-1-15">(1.15)</a> are</p>
+\[ \dot{\boldsymbol\theta} = M(\Delta)^{-1}\mathbf p,\qquad
+\dot p_1 = +C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_1\sin\theta_1,\qquad \dot p_2 = -C\sin\Delta\,\dot\theta_1\dot\theta_2 - U_2\sin\theta_2 . \]
+<p>Go through them term by term and keep only the terms of first order in the small quantities \(\theta_i\), \(p_i\).</p>
+<ul>
+<li>\(\sin\theta_i = \theta_i - \theta_i^3/6 + \dots\), so \(\sin\theta_i \to \theta_i\).</li>
+<li>\(\cos\Delta = 1 - \Delta^2/2 + \dots\), so \(M(\Delta) \to M(0) = M_0\), and \(M(\Delta)^{-1}\mathbf p \to M_0^{-1}\mathbf p\); the change is \(\Delta^2\,\mathbf p\), third order.</li>
+<li>\(C\sin\Delta\,\dot\theta_1\dot\theta_2\) is a product of three small quantities: dropped.</li>
+</ul>
+<p>What is left is</p>
+<span class="peq" id="eq-3-1"></span>\[ \dot{\boldsymbol\theta} = M_0^{-1}\mathbf p,\qquad \dot{\mathbf p} = -U\boldsymbol\theta,\qquad U = \begin{pmatrix}U_1 &amp; 0\\ 0 &amp; U_2\end{pmatrix};\qquad
+\text{together:}\quad M_0\,\ddot{\boldsymbol\theta} = -U\boldsymbol\theta . \tag{3.1} \]
+<p>This is Newton's law for two masses on springs: \(M_0\) plays the mass, \(U\) the stiffness. The same result comes from the
+energy <a href="#eq-1-8">(1.8)</a> kept to second order, \(\tfrac12\dot{\boldsymbol\theta}^{\mathsf T}M_0\dot{\boldsymbol\theta} + \tfrac12\boldsymbol\theta^{\mathsf T}U\boldsymbol\theta\), since \(1 - \cos\theta_i \approx \theta_i^2/2\).
+Note where the coupling sits: gravity pulls each rod back on its own (\(U\) is diagonal); the rods talk to each other only
+through the off-diagonal \(C\) of \(M_0\), the tie. The fast flutter of <a href="#s-3-1">§3.1</a> is the tie made visible.</p>
+<h4 id="s-3-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">3.3</span>Two rhythms</h4>
+<p>Look for a motion in which both rods swing at one rate \(\omega\), with fixed shape:</p>
+<span class="peq" id="eq-3-2"></span>\[ \boldsymbol\theta(t) = \begin{pmatrix}1\\ \Upsilon\end{pmatrix}\varsigma(t),\qquad \varsigma(t) = \hat\varsigma\,\sin\omega t . \tag{3.2} \]
+<p>The upper rod swings with amplitude \(\hat\varsigma\), the lower one \(\Upsilon\) times as far; \(\varsigma(t)\) is the <b>mode coordinate</b>. (A motion that
+starts at a turning point has \(\cos\omega t\) instead; nothing below changes.)</p>
+<p>Then \(\ddot{\boldsymbol\theta} = -\omega^2\boldsymbol\theta\) and <a href="#eq-3-1">(3.1)</a> becomes \((U - \omega^2M_0)\,(1, \Upsilon)^{\mathsf T}\varsigma(t) = 0\) at every time, so
+\((U - \omega^2M_0)\,(1, \Upsilon)^{\mathsf T} = 0\). A 2 × 2 matrix sends a nonzero vector to zero only if its determinant vanishes:</p>
+\[ \det(U - \omega^2M_0) = (U_1 - \omega^2A)(U_2 - \omega^2B) - \omega^4C^2 = 0 , \]
+<p>and multiplying out,</p>
+<span class="peq" id="eq-3-3"></span>\[ (AB - C^2)\,\omega^4 - (AU_2 + BU_1)\,\omega^2 + U_1U_2 = 0 . \tag{3.3} \]
+<p>This is a quadratic in \(\omega^2\). Both its roots are positive: their product \(U_1U_2/(AB - C^2)\) and their sum
+\((AU_2 + BU_1)/(AB - C^2)\) are positive, because \(AB - C^2 &gt; 0\) (<a href="#s-1-8">§1.8</a>). So every double pendulum, of any rods, has exactly
+two rhythms \(0 &lt; \omega_1 &lt; \omega_2\). (Tong <a href="#s-2-6">§2.6</a> eq. (2.129) is this equation for any number of coordinates, written
+\(V\mu = \omega^2T\mu\).)</p>
+<p><b>Equal rods.</b> Put in \(A = \tfrac43\), \(B = \tfrac13\), \(C = \tfrac12\) (in \(m\,l^2\)) and \(U_1 = \tfrac32\), \(U_2 = \tfrac12\) (in \(m g l\)), and write
+\(\varpi = \omega^2 l/g\), the squared rate in units of \(g/l\). Then \(AB - C^2 = \tfrac49 - \tfrac14 = \tfrac{7}{36}\) and \(AU_2 + BU_1 = \tfrac23 + \tfrac12 = \tfrac76\), and <a href="#eq-3-3">(3.3)</a> is
+\(\tfrac{7}{36}\varpi^2 - \tfrac76\varpi + \tfrac34 = 0\), or, times 36,</p>
+\[ 7\varpi^2 - 42\varpi + 27 = 0,\qquad \varpi = \frac{42 \pm \sqrt{42^2 - 4\cdot7\cdot27}}{14} = \frac{42 \pm \sqrt{1008}}{14} = 3 \pm \frac{6}{\sqrt7} , \]
+<p>because \(\sqrt{1008} = 12\sqrt7\). So \(\varpi_1 = 0.7322\), \(\varpi_2 = 5.2678\), and</p>
+<span class="peq" id="eq-3-4"></span>\[ \omega_1 = 0.856\,\sqrt{g/l},\qquad \omega_2 = 2.295\,\sqrt{g/l}\qquad\text{(equal rods)}. \tag{3.4} \]
+<p><b>The natural clock.</b> The scale of all these rates is the time</p>
+<span class="peq" id="eq-3-5"></span>\[ t_0 = \sqrt{l_1/g} = 0.31944\ \mathrm s\quad(l_1 = 1\ \mathrm m,\ g = 9.8\ \mathrm{m/s^2}), \tag{3.5} \]
+<p>the time a stone takes to fall half a rod length (\(\tfrac12 g t_0^2 = l_1/2\)). With it, \(\omega_1 = 0.856/t_0 = 2.679\) rad/s and
+\(\omega_2 = 2.295/t_0 = 7.185\) rad/s: the slow sway takes \(2\pi/\omega_1 = 2.35\) s, the flutter \(2\pi/\omega_2 = 0.87\) s. The flutter
+is 2.68 times faster.</p>
+<h4 id="s-3-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">3.4</span>The two shapes</h4>
+<p>The first row of \((U - \omega^2M_0)(1, \Upsilon)^{\mathsf T} = 0\) reads \((U_1 - \omega^2A) - \omega^2C\,\Upsilon = 0\), so the shape of each mode is
+the ratio</p>
+<span class="peq" id="eq-3-6"></span>\[ \Upsilon = \frac{U_1 - \omega^2A}{\omega^2C}\quad\Big(= \frac{3}{\varpi} - \frac83\ \text{for equal rods}\Big). \tag{3.6} \]
+<p>For the equal rods, \(\varpi_1 = 3 - 6/\sqrt7\) gives \(\Upsilon_1 = -\tfrac13 + \tfrac{2\sqrt7}{3} = +1.431\) and \(\varpi_2\) gives \(\Upsilon_2 = -\tfrac13 - \tfrac{2\sqrt7}{3} = -2.097\).</p>
+<ul>
+<li><b>Slow mode</b>, \(\Upsilon_1 = +1.43\): both rods lean the same way, the lower one 1.43 times as far. The pendulum sways as one
+bent stick.</li>
+<li><b>Fast mode</b>, \(\Upsilon_2 = -2.10\): the rods lean opposite ways, the lower one twice as far. The elbow goes one way, the tip the
+other; the upper rod swings half as far as the lower.</li>
+</ul>
+<p>The two shapes are <b>orthogonal</b> in a sense set by the masses. Call the two shapes \(\boldsymbol\Upsilon_1 = (1, \Upsilon_1)\) and \(\boldsymbol\Upsilon_2 = (1, \Upsilon_2)\). Write the mode equation for both modes,
+\(U\boldsymbol\Upsilon_1 = \omega_1^2M_0\boldsymbol\Upsilon_1\) and \(U\boldsymbol\Upsilon_2 = \omega_2^2M_0\boldsymbol\Upsilon_2\). Multiply the first on the left by \(\boldsymbol\Upsilon_2^{\mathsf T}\), the second by
+\(\boldsymbol\Upsilon_1^{\mathsf T}\), and subtract. Because \(U\) and \(M_0\) are symmetric, \(\boldsymbol\Upsilon_2^{\mathsf T}U\boldsymbol\Upsilon_1 = \boldsymbol\Upsilon_1^{\mathsf T}U\boldsymbol\Upsilon_2\) and the same for \(M_0\), so</p>
+<span class="peq" id="eq-3-7"></span>\[ 0 = (\omega_1^2 - \omega_2^2)\,\boldsymbol\Upsilon_1^{\mathsf T}M_0\,\boldsymbol\Upsilon_2\quad\Longrightarrow\quad \boldsymbol\Upsilon_1^{\mathsf T}M_0\,\boldsymbol\Upsilon_2 = 0,\quad\text{and then}\quad \boldsymbol\Upsilon_1^{\mathsf T}U\boldsymbol\Upsilon_2 = 0 . \tag{3.7} \]
+<p>Check with numbers, \(\boldsymbol\Upsilon_i = (1, \Upsilon_i)\): \(\tfrac43 + \tfrac12(\Upsilon_1 + \Upsilon_2) + \tfrac13\Upsilon_1\Upsilon_2 = 1.3333 - 0.3333 - 1.0000 = 0\), since \(\Upsilon_1 + \Upsilon_2 = -\tfrac23\)
+and \(\Upsilon_1\Upsilon_2 = \tfrac19 - \tfrac{28}{9} = -3\).</p>
+<p><b>Why it matters.</b> Any small motion is a sum of the two modes,
+\(\boldsymbol\theta(t) = \varsigma_1(t)\,\boldsymbol\Upsilon_1 + \varsigma_2(t)\,\boldsymbol\Upsilon_2\). Put this into the energy; by <a href="#eq-3-7">(3.7)</a> every cross term \(\varsigma_1\varsigma_2\) drops out:</p>
+<span class="peq" id="eq-3-8"></span>\[ E = \sum_{i = 1, 2}\Big(\tfrac12\,\iota_i\,\dot\varsigma_i^2 + \tfrac12\,\iota_i\,\omega_i^2\,\varsigma_i^2\Big),\qquad \iota_i = \boldsymbol\Upsilon_i^{\mathsf T}M_0\,\boldsymbol\Upsilon_i,\quad \iota_i\omega_i^2 = \boldsymbol\Upsilon_i^{\mathsf T}U\boldsymbol\Upsilon_i . \tag{3.8} \]
+<p>Two separate springs. Each mode keeps its own energy \(E_i\) for ever, because nothing in <a href="#eq-3-8">(3.8)</a> passes energy from one to the
+other. That is the whole content of "two independent swings".</p>
+<h4 id="s-3-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">3.5</span>A strike in modes</h4>
+<p>A strike starts the pendulum at \(\boldsymbol\theta = 0\), so each mode starts at \(\varsigma_i = 0\) and swings as \(\varsigma_i = \hat\varsigma_i\sin\omega_it\). The
+starting speeds come from the strike, \(\dot{\boldsymbol\theta}(0) = M_0^{-1}\mathbf p\) by <a href="#eq-1-12">(1.12)</a>. Split them along the shapes,
+\(\dot{\boldsymbol\theta}(0) = \dot\varsigma_{10}\boldsymbol\Upsilon_1 + \dot\varsigma_{20}\boldsymbol\Upsilon_2\); then \(\hat\varsigma_i = \dot\varsigma_{i0}/\omega_i\) and \(E_i = \tfrac12\iota_i\dot\varsigma_{i0}^2\).</p>
+<p><b>Pure modes.</b> A strike starts the slow mode alone if \(\dot{\boldsymbol\theta}(0) \propto \boldsymbol\Upsilon_1\), that is \(\mathbf p \propto M_0\boldsymbol\Upsilon_1\). For the equal
+rods \(M_0\boldsymbol\Upsilon_1 = (\tfrac43 + \tfrac12\Upsilon_1,\ \tfrac12 + \tfrac13\Upsilon_1)\), the direction \(p_2/p_1 = 0.477\) on the sheet; the fast mode alone
+needs \(p_2/p_1 = -0.699\). Two lines through the centre of the sheet. Near its centre, strikes on them make the two pure
+rhythms; every other gentle strike makes a mix.</p>
+<p><b>Worked example.</b> Strike the upper rod alone, \(\mathbf p = (1, 0)\ \mathrm{kg\,m^2/s}\) (equal rods, \(m = 1\) kg, \(l = 1\) m).</p>
+<ul>
+<li>Starting speeds (problem 3 of <a href="#ch-2">chapter 2</a>): \(\dot{\boldsymbol\theta}(0) = (\tfrac{12}{7},\ -\tfrac{18}{7}) = (1.714,\ -2.571)\) rad/s.</li>
+<li>Split: \(\dot\varsigma_{10} + \dot\varsigma_{20} = 1.714\) and \(1.431\,\dot\varsigma_{10} - 2.097\,\dot\varsigma_{20} = -2.571\). From the first, \(\dot\varsigma_{10} = 1.714 - \dot\varsigma_{20}\); into the second,
+\(2.453 - 3.528\,\dot\varsigma_{20} = -2.571\), so \(\dot\varsigma_{20} = 1.424\) and \(\dot\varsigma_{10} = 0.290\) rad/s.</li>
+<li>Inertias of the modes: \(\iota_1 = \tfrac43 + \Upsilon_1 + \tfrac13\Upsilon_1^2 = 3.446\), \(\iota_2 = \tfrac43 + \Upsilon_2 + \tfrac13\Upsilon_2^2 = 0.702\) (kg·m²).</li>
+<li>Energies: \(E_1 = \tfrac12(3.446)(0.290)^2 = 0.145\) J, \(E_2 = \tfrac12(0.702)(1.424)^2 = 0.712\) J.</li>
+<li>Check by the other route: the strike energy <a href="#eq-1-18">(1.18)</a> is \(K = \tfrac67 = 0.857\) J, and \(0.145 + 0.712 = 0.857\) J. Same number.
+83 % of the energy goes into the flutter: twisting the upper rod alone mostly sets the lower rod kinking against it.</li>
+<li>Amplitudes: \(\hat\varsigma_1 = 0.290/2.679 = 0.108\) rad, \(\hat\varsigma_2 = 1.424/7.185 = 0.198\) rad. So \(|\theta_1| \le \hat\varsigma_1 + \hat\varsigma_2 = 0.31\) rad and
+\(|\theta_2| \le 1.431\hat\varsigma_1 + 2.097\hat\varsigma_2 = 0.57\) rad (33°).</li>
+</ul>
+<p>At 0.57 rad, \(\sin\theta\) differs from \(\theta\) by 5.3 %. This strike, with under a tenth of the 9.8 J that the lower rod needs to
+turn over, is already at the edge of what "small" means.</p>
+<h4 id="s-3-6" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">3.6</span>Why gentle strikes are regular, and where that stops</h4>
+<p><b>The reason.</b> In the linear model <a href="#eq-3-1">(3.1)</a> the motion is fixed for ever by four numbers: the two mode energies \(E_1, E_2\) and
+the two phases. Each mode is a clock with its own hand. Two strikes that differ a little start the clocks with a little
+different amplitude and the hands a little apart, and they stay a little apart: the error does not grow, because each
+clock keeps its own steady rate. In the language of <a href="#ch-4">chapter 4</a>, every motion lies on a torus fixed by its two actions
+\(J_i = E_i/\omega_i\) <a href="#eq-4-10">(4.10)</a>. That is why the centre of Fig. 13, where strikes are gentle, is the calm part of the sheet.</p>
+<p><b>The limits.</b> Three effects grow as the strike gets harder.</p>
+<ol>
+<li><i>The rhythms start to depend on the size of the swing.</i> A single pendulum swung wide takes longer per swing:
+\(T = T_0\,(1 + \theta_0^2/16 + \dots)\) for amplitude \(\theta_0\) (Fact: Wikipedia, "Pendulum (mechanics)", section "Arbitrary-amplitude
+period", power series). The same happens to both modes of the double pendulum. In the linear model the rates do not
+depend on the energies at all, so this "twist" <a href="#eq-4-11">(4.11)</a> is entirely a nonlinear effect.</li>
+<li><i>The modes start to trade energy.</i> The dropped terms, \(\theta^3\) from \(\sin\theta\), \(\Delta^2\) from \(\cos\Delta\), and the product
+\(C\sin\Delta\,\dot\theta_1\dot\theta_2\), contain both \(\varsigma_1\) and \(\varsigma_2\), so <a href="#eq-3-8">(3.8)</a> no longer splits into two separate springs.</li>
+<li><i>Most motions still stay regular, but not all.</i> With twist and a weak exchange, the KAM theorem <a href="#eq-4-12">(4.12)</a> says most of the
+tori described above survive, slightly bent; between them thin layers of chaotic motion appear, first near rhythms in simple
+whole-number ratio. Inference: chaos therefore need not wait until a rod can go over the top (KAM says which tori survive;
+it does not by itself say how wide the layers between them are). Fact: for a double pendulum of two square plates,
+Rafat, Wheatland and Bedding find the first chaotic orbits at an energy about a quarter (0.24) of the energy at which
+the outer plate can turn over, and chaos over the whole section at about two thirds of the energy at which the inner
+plate can; for a simple double pendulum of two point masses they find the first chaos at 0.42 of the outer mass's
+turn-over energy (arXiv:0812.0393, §V.B and §V.C; in their unit, one twelfth of a plate's weight times its side, these
+are \(E \approx 4\) against 16.97, \(E \approx 25\) against 37.95, and \(E \approx 10\) against 24). Fact: the page's own section 54 counts strikes that part between 10 and 100 s, "some of
+them below 9.8 J".</li>
+</ol>
+<p><b>What Fig. 13 sees.</b> The glow map watches each strike for 6.67 s, fewer than three slow swings (6.67 s / 2.35 s = 2.8).
+On it no strike below 9.8 J counts as chaotic (Fact: page sec. 5, share table, 0.0 % below 9.8 J). Inference: the chaotic
+layers there are thin and slow, so a short watch with a tiny starting difference between twins does not resolve them; it
+is a statement about the map, not about the pendulum. Chapters 5 and 6 measure where the twins part <a href="#eq-5-3">(5.3)</a>,
+<a href="#eq-6-1">(6.1)</a>; <a href="#ch-10">chapter 10</a> uses <a href="#eq-3-3">(3.3)</a> along a curve of rod shapes <a href="#eq-10-14">(10.14)</a>.</p>
+<p><b>Why it holds, in one sentence.</b> Near the bottom the pendulum is two independent springs, and independent springs cannot
+amplify a small difference; only the nonlinear terms, which grow with the strike, let the two rhythms push each other.</p>
+<h5>Checks</h5>
+<p><i>Units.</i> In <a href="#eq-3-3">(3.3)</a>, \(AB\,\omega^4\) is \(\mathrm{kg^2m^4\,s^{-4}}\) and \(U_1U_2\) is \(\mathrm J^2 = \mathrm{kg^2m^4\,s^{-4}}\); the equation is homogeneous.</p>
+<p><i>Limit, no tie.</i> With \(C = 0\), <a href="#eq-3-3">(3.3)</a> factors into \((U_1 - \omega^2A)(U_2 - \omega^2B) = 0\): two separate pendulums with
+\(\omega^2 = U_1/A\) and \(U_2/B\). For one uniform rod on a pin, \(U/I = (mg\,l/2)/(ml^2/3) = 3g/(2l)\), the "rod swings like a simple
+pendulum two thirds its length" of Wikipedia, "Pendulum (mechanics)", section "Compound pendulum".</p>
+<p><i>Limit, point masses.</i> For two equal point masses on massless rods, \(A = 2\), \(B = C = 1\) (in \(ml^2\)), \(U_1 = 2\), \(U_2 = 1\) (in \(mgl\)),
+and <a href="#eq-3-3">(3.3)</a> gives \(\varpi^2 - 4\varpi + 2 = 0\), \(\omega^2 = (2 \mp \sqrt2)\,g/l\): Tong's result, §2.6.1.</p>
+<h4 id="ch-3-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<ol>
+<li>Show that the slow mode is slower than a single uniform rod of length \(l_1 + l_2 = 2l\) hanging from the pin, whose rate is
+\(\sqrt{3g/(2\cdot2l)} = 0.866\sqrt{g/l}\). (Answer: put the straight shape \(\boldsymbol\Upsilon = (1, 1)\) into the ratio
+\(\boldsymbol\Upsilon^{\mathsf T}U\boldsymbol\Upsilon/\boldsymbol\Upsilon^{\mathsf T}M_0\boldsymbol\Upsilon = (\tfrac32 + \tfrac12)/(\tfrac43 + 1 + \tfrac13) = \tfrac34\), so \(\omega = 0.866\sqrt{g/l}\), the straight rod. The slow mode's \(\omega_1^2\) is
+the smallest value this ratio takes over all shapes, so bending the stick to \(\Upsilon_1 = 1.43\) can only lower it: \(0.856 &lt; 0.866\).)</li>
+<li>Find the strike on the sheet, of energy 0.1 J, that starts the slow mode alone with \(p_1 &gt; 0\). (Answer: direction
+\(p_2 = 0.477\,p_1\); by <a href="#eq-1-18">(1.18)</a> \(K = p_1^2(\tfrac67 - \tfrac{18}{7}0.477 + \tfrac{24}{7}0.477^2) = 0.410\,p_1^2\), so \(p_1 = 0.494\),
+\(p_2 = 0.236\ \mathrm{kg\,m^2/s}\).)</li>
+<li>Why does the strike \(\mathbf p = (1, 0)\) of <a href="#s-3-5">§3.5</a> put most of its energy into the fast mode, although it pushes only the upper
+rod? (Answer: it gives \(\dot\theta_2 &lt; 0\) against \(\dot\theta_1 &gt; 0\), by the tie; opposite turning is the fast shape.)</li>
+</ol>
+<h4 id="ch-3-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<ol>
+<li>Algebra: <code>part1_checks.py</code> in this folder, tags <code>3.lin</code> <a href="#eq-3-1">(3.1)</a>, <code>3.modes</code> <a href="#eq-3-3">(3.3)</a>, <code>3.eq</code>, <code>3.roots</code>, <code>3.w</code> <a href="#eq-3-4">(3.4)</a>, <code>3.t0</code>,
+<code>3.wrad</code> <a href="#eq-3-5">(3.5)</a>, <code>3.shape</code> <a href="#eq-3-6">(3.6)</a>, <code>3.orth</code> <a href="#eq-3-7">(3.7)</a>, <code>3.tong</code>, <code>3.p90</code>, <code>3.ex</code> (worked example), <code>3.pb1</code>, <code>3.pb2</code> (problems), and the printed lines for
+amplitudes, pure-mode directions and the 5.3 % sine error. All pass.
+The page's (90), page sec. 53: on the curve \(m_2l_2 = m_1l_1\), <a href="#eq-3-3">(3.3)</a> with the page's coefficients (89) is exactly the
+page's (90), and at the page's \(s = 1\) it gives back 0.856 and 2.295 (tag <code>3.p90</code>); <a href="#ch-10">chapter 10</a> <a href="#eq-10-14">(10.14)</a> uses <a href="#eq-3-3">(3.3)</a>
+on that curve in its own letters.</li>
+<li>The 0.0 % chaotic share below 9.8 J and the 6.67 s watch are the page's (sec. 5 share table; notation.md §7, glow map).</li>
+</ol>
+<h4 id="ch-3-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>D. Tong, <i>Classical Dynamics</i>, <a href="#s-2-6">§2.6</a> eq. (2.129) (normal modes, \(V\mu = \omega^2T\mu\)), §2.6.1 (point-mass double pendulum,
+\(\omega^2 = (2 \mp \sqrt2)g/l\)), <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>. Read in this thread (davidtong.org copy).</li>
+<li>Wikipedia, "Pendulum (mechanics)", sections "Arbitrary-amplitude period" (\(T = T_0(1 + \theta_0^2/16 + \dots)\)) and
+"Compound pendulum" (uniform rod, equivalent length \(\tfrac23\ell\)), <a href="https://en.wikipedia.org/wiki/Pendulum_(mechanics)">https://en.wikipedia.org/wiki/Pendulum_(mechanics)</a>,
+revision 1381752772. Read in this thread.</li>
+<li>M. Z. Rafat, M. S. Wheatland, T. R. Bedding, <i>Dynamics of a double pendulum with distributed mass</i>, Am. J. Phys. 77 (2009),
+§IV eq. (21) (the energy unit, \(\tfrac1{12}m_2gL\)), §V.B (first chaos at \(E \approx 4\)–4.5, below \(E_1 = 16.97\); global chaos
+at \(E \approx 25\), below \(E_2 = 37.95\)), §V.C (simple double pendulum: first chaos at \(E_{c,s} \approx 10\), \(E_{c,s}/E_{1,s} \approx 0.42\)),
+<a href="https://arxiv.org/abs/0812.0393">https://arxiv.org/abs/0812.0393</a>. Read by the derivation-check thread; §IV–§V reread in the cold read, 12 December 2026.</li>
+<li>J. D. Meiss, "Hamiltonian systems", Scholarpedia 2(8):1943 (2007), KAM section (twist condition; island chains and
+chaotic layers), <a href="http://www.scholarpedia.org/article/Hamiltonian_systems">http://www.scholarpedia.org/article/Hamiltonian_systems</a>. Read in this thread.</li>
+</ul>
+</section>
+
+<section class="psec is-story" id="wk-4">
+<h3><span class="psec__n">04</span>Phase space in one chapter</h3>
+<p class="pwork-back"><a href="../momentum-spirographs.html#ch-4">Back to the story</a></p>
+<h4 id="s-4-2" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">4.2</span>The flow and the floor</h4>
+<p>Write Hamilton's equations <a href="#eq-1-14">(1.14)</a> as one equation for the state:</p>
+<span class="peq" id="eq-4-1"></span>\[ \dot{\mathbf z}(\mathbf z) = \Big(\frac{\partial H}{\partial p_1},\ \frac{\partial H}{\partial p_2},\ -\frac{\partial H}{\partial\theta_1},\ -\frac{\partial H}{\partial\theta_2}\Big). \tag{4.1} \]
+<p>This <b>velocity field</b> \(\dot{\mathbf z}(\mathbf z)\) is the wind of the weather map, and following it from a starting state is the <b>flow</b>. Two motions never cross:
+at a crossing the same state would have two futures, which <a href="#eq-4-1">(4.1)</a> forbids.</p>
+<p>The energy \(H\) does not change along the flow (<a href="#s-1-9">§1.9</a>): \(\dot H = \sum_i(\partial H/\partial\theta_i)\dot\theta_i + (\partial H/\partial p_i)\dot p_i = \sum_i(\partial H/\partial\theta_i)(\partial H/\partial p_i) - (\partial H/\partial p_i)(\partial H/\partial\theta_i) = 0\). So a motion never leaves the set</p>
+<span class="peq" id="eq-4-2"></span>\[ \text{the floor:}\qquad H(\mathbf z) = E, \tag{4.2} \]
+<p>a three-dimensional surface in the four-dimensional space, one for each energy. Every strike starts on the floor \(E = K\)
+of its own strike energy (<a href="#s-1-11">§1.11</a>). Picture a stack of surfaces, one for each energy, that never cut each other: each motion
+runs on one of them for ever.</p>
+<h4 id="s-4-3" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">4.3</span>The flow keeps volume (Liouville's theorem)</h4>
+<p>Take not one starting state but a small blob of them, a drop of ink in the wind. The blob moves, stretches and folds, but
+its four-dimensional volume does not change.</p>
+<p><b>Why.</b> The volume of a small blob changes at the rate (outflow minus inflow per unit volume) × volume, and that rate is
+the divergence of the wind:</p>
+<span class="peq" id="eq-4-3"></span>\[ \nabla\cdot\dot{\mathbf z} = \sum_{i}\Big(\frac{\partial\dot\theta_i}{\partial\theta_i} + \frac{\partial\dot p_i}{\partial p_i}\Big)
+= \sum_i\Big(\frac{\partial^2H}{\partial\theta_i\,\partial p_i} - \frac{\partial^2H}{\partial p_i\,\partial\theta_i}\Big) = 0,\qquad\text{so}\qquad \det\Phi(t) = 1 . \tag{4.3} \]
+<p>Here \(\Phi(t) = \partial\mathbf z(t)/\partial\mathbf z(0)\) is the Jacobian of the flow: a small change \(\delta\mathbf z(0)\) of the start becomes
+\(\delta\mathbf z(t) = \Phi(t)\,\delta\mathbf z(0)\), and \(\det\Phi\) is the factor by which small volumes grow. The step from \(\nabla\cdot\dot{\mathbf z} = 0\) to
+\(\det\Phi = 1\): \(\Phi\) obeys \(\dot\Phi = D\dot{\mathbf z}\,\Phi\) with \(\Phi(0) = 1\), and for any such matrix \(\frac{d}{dt}\det\Phi = \operatorname{tr}(D\dot{\mathbf z})\det\Phi\); the trace of
+\(D\dot{\mathbf z}\) is the divergence, zero, so \(\det\Phi\) stays 1.</p>
+<p><b>Meaning.</b> The flow is like an incompressible fluid. It can squeeze a blob in one direction only by stretching it in
+another. There is nowhere for motions to pile up: a Hamiltonian system has no attractor, no state that nearby motions all
+fall into. This is the difference between the frictionless pendulum and any real one. (Fact: Tong, <a href="#s-4-2">§4.2</a>, "Liouville's
+theorem states that the area of phase space is invariant under any Hamiltonian evolution", in the words of §4.6.1;
+Meiss, Scholarpedia, "Hamiltonian systems", Liouville's theorem section.)</p>
+<p><b>More than volume.</b> The flow keeps a finer thing than volume (<a href="#s-4-5">§4.5</a> needs this result; only the step-by-step proof
+<a href="#eq-4-4">(4.4)</a> may be skipped ★). Take a closed loop of states and carry every point
+along with the flow for the same time. The integral \(\oint\mathbf p\cdot d\boldsymbol\theta\) does not change:</p>
+<span class="peq" id="eq-4-4"></span>\[ \frac{d}{dt}\oint\mathbf p\cdot d\boldsymbol\theta = \oint\big(\dot{\mathbf p}\cdot d\boldsymbol\theta + \mathbf p\cdot d\dot{\boldsymbol\theta}\big)
+= \oint\big(\dot{\mathbf p}\cdot d\boldsymbol\theta - \dot{\boldsymbol\theta}\cdot d\mathbf p\big)
+= -\oint\Big(\frac{\partial H}{\partial\boldsymbol\theta}\cdot d\boldsymbol\theta + \frac{\partial H}{\partial\mathbf p}\cdot d\mathbf p\Big) = -\oint dH = 0 . \tag{4.4} \]
+<p>The second step moves the derivative off \(d\dot{\boldsymbol\theta}\) by parts, which leaves no boundary term on a closed loop; the third
+uses <a href="#eq-4-1">(4.1)</a>. \(\oint\mathbf p\cdot d\boldsymbol\theta\) is a sum of areas, one in each plane \((\theta_i, p_i)\) of a coordinate and its momentum (by Green's
+theorem), so <a href="#eq-4-4">(4.4)</a> says the flow keeps the sum of the areas that a loop encloses in the two planes \((\theta_1, p_1)\) and
+\((\theta_2, p_2)\). If the points of the loop are taken at different times, the same holds for \(\oint(\mathbf p\cdot d\boldsymbol\theta - H\,dt)\) (Fact:
+Meiss, Scholarpedia, "Hamiltonian systems", eq. (9), the Poincaré–Cartan integral invariant). This is what <a href="#s-4-5">§4.5</a> uses.</p>
+<h4 id="s-4-4" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">4.4</span>The strobe, the leaf and the book</h4>
+<p>A four-dimensional motion cannot be drawn. A trick of Poincaré's makes it flat.</p>
+<p><b>The picture.</b> A dancer photographed by a strobe light: every flash catches her at one moment, and a hundred flashes on
+one plate show her whole dance at a glance (page sec. 44).</p>
+<p><b>The strobe.</b> Flash every time the upper rod passes straight down, swinging forwards, and write down where the lower rod
+is and how it turns:</p>
+\[ \text{strobe:}\quad \theta_1 = 0,\ \ \dot\theta_1 &gt; 0;\qquad\text{record}\ (\theta_2,\ p_2). \]
+<p>At a flash \(\theta_1 = 0\) is known and \((\theta_2, p_2)\) are recorded; the fourth number, \(p_1\), is fixed by the energy. With \(\theta_1 = 0\),
+the difference of angles is \(\Delta = \theta_2\), the height energy is \(U_2(1 - \cos\theta_2)\), and <a href="#eq-1-13">(1.13)</a> reads</p>
+<span class="peq" id="eq-4-5"></span>\[ E = \frac{B\,p_1^2 - 2C\cos\theta_2\,p_1p_2 + A\,p_2^2}{2\det M(\theta_2)} + U_2(1 - \cos\theta_2),\qquad \det M(\theta_2) = AB - C^2\cos^2\theta_2 . \tag{4.5} \]
+<p><b>Its two roots.</b> Write \(T = E - U_2(1 - \cos\theta_2)\): the energy left over for motion at this pose, which is the kinetic energy at the flash. Multiply <a href="#eq-4-5">(4.5)</a> by
+\(2\det M\) and order by powers of \(p_1\):</p>
+\[ B\,p_1^2 - 2C\cos\theta_2\,p_2\;p_1 + \big(A\,p_2^2 - 2\det M\,T\big) = 0 . \]
+<p>The quadratic formula gives \(p_1 = \big[C\cos\theta_2\,p_2 \pm \sqrt{C^2\cos^2\theta_2\,p_2^2 - B(Ap_2^2 - 2\det M\,T)}\big]/B\). Under the root,
+\(C^2\cos^2\theta_2\,p_2^2 - AB\,p_2^2 = -\det M\,p_2^2\), so</p>
+<span class="peq" id="eq-4-6"></span>\[ p_1 = \frac{C\cos\theta_2\,p_2 \pm \sqrt{\det M(\theta_2)\,\big(2BT - p_2^2\big)}}{B} . \tag{4.6} \]
+<p>Which root is which? By <a href="#eq-1-12">(1.12)</a>, \(\dot\theta_1 = (B\,p_1 - C\cos\theta_2\,p_2)/\det M\). Put in <a href="#eq-4-6">(4.6)</a>: the \(C\cos\theta_2\,p_2\) cancels and</p>
+<span class="peq" id="eq-4-7"></span>\[ \dot\theta_1 = \pm\sqrt{\frac{2BT - p_2^2}{\det M(\theta_2)}} . \tag{4.7} \]
+<p>The upper sign is the forward pass, the lower the backward pass. So the strobe's rule "\(\dot\theta_1 &gt; 0\)" picks the \(+\) root,
+and the recorded pair \((\theta_2, p_2)\) fixes the whole state.</p>
+<p><b>The leaf.</b> At one energy \(E\) the recorded points fill the region where the root is real, \(p_2^2 \le 2BT\), that is</p>
+\[ p_2^2 \le 2B\big[E - U_2(1 - \cos\theta_2)\big] . \]
+<p>This region is the <b>leaf</b> of energy \(E\): a band over \(-\pi &lt; \theta_2 \le \pi\), widest at \(\theta_2 = 0\), narrowest at \(\theta_2 = \pi\). On its edge
+\(\dot\theta_1 = 0\): the upper rod passes the bottom at rest. At \(\theta_2 = 0\) the edge is \(E = p_2^2/(2B)\), the cheapest strike \(K_{\min}\) of
+<a href="#eq-2-6">(2.6)</a>: the leaf's edge and the bowl of <a href="#ch-2">chapter 2</a> are the same curve. If \(E &lt; 2U_2\) the lower rod cannot reach straight up and
+the leaf does not reach \(\theta_2 = \pi\). Stack the leaves by energy and you get the <b>book</b>, the three-dimensional space
+\((\theta_2, p_2, E)\); <a href="#ch-16">chapter 16</a> places the sheet of strikes in it as a wall <a href="#eq-16-6">(16.6)</a>.</p>
+<p><b>Backward passes, mirrored.</b> A backward pass at the state \((0, \theta_2, p_1, p_2)\) is, by the mirror <a href="#eq-1-19">(1.19)</a>, a forward pass of
+the mirror-image motion at \((0, -\theta_2, -p_1, -p_2)\). So recording a backward pass at \((-\theta_2, -p_2)\) draws a forward pass of a
+true motion on the same leaf, and the strobe can use both passes without leaving the rule. Fig. 13's own section picture
+does this (how it is drawn is <a href="#ch-b">appendix B</a> <a href="#s-B-6">§B.6</a>).</p>
+<p>The strobe is what other books call a <b>Poincaré section</b>; "strobe" is used here so that the word "section" can stay with
+the parts of this text. <a href="#film-14">Film 14</a>, "One kick, one map, one book" (page sec. 43), shows the strobe flashing and the leaves
+stacking.</p>
+<h4 id="s-4-5" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">4.5</span>The return map keeps area</h4>
+<p>Following the flow from one flash to the next defines a map of the leaf to itself:</p>
+<span class="peq" id="eq-4-8"></span>\[ \mathcal P:\ (\theta_2,\ p_2)_n \mapsto (\theta_2,\ p_2)_{n+1},\qquad D\mathcal P = \frac{\partial(\theta_2, p_2)_{n+1}}{\partial(\theta_2, p_2)_n},\qquad \det D\mathcal P = 1 . \tag{4.8} \]
+<p><b>Why the determinant is 1.</b> Draw a small closed loop on the leaf. Its points have the same energy and \(\theta_1 = 0\). Carry
+each point along its motion to its next flash: the image is a loop on the same leaf, its points reached at
+different times. By the Poincaré–Cartan invariant (<a href="#s-4-3">§4.3</a>), \(\oint(\mathbf p\cdot d\boldsymbol\theta - H\,dt)\) is the same on both loops. On a
+leaf two terms vanish: \(d\theta_1 = 0\), since every point has \(\theta_1 = 0\); and \(\oint H\,dt = E\oint dt = 0\), since \(H = E\) on the whole
+loop and \(t\) returns to its start. What remains is \(\oint p_2\,d\theta_2\), the area the loop encloses in the plane \((\theta_2, p_2)\). So
+the loop and its image enclose the same area, for every small loop, and a map that keeps every small area has
+\(\det D\mathcal P = 1\). (Fact: Meiss, Scholarpedia, "Hamiltonian systems", section on Poincaré maps: for the section \(q_n = 0\),
+\(\dot q_n &gt; 0\), \(H = E\), "the resulting return map to Q is symplectic"; in two dimensions that is area-keeping.)</p>
+<p><b>Where it holds, and where not.</b> The argument used that the recorded pair is a coordinate and <i>its own</i> momentum, a
+conjugate pair. In \((\theta_2, p_2)\) the return map keeps area exactly. In a pair that is not conjugate, such as \((\theta_2, p_1)\), it
+need not; at a fixed point it still has determinant 1, but not in general (Data note 3). <a href="#ch-12">Chapter 12</a>
+applies <a href="#eq-4-8">(4.8)</a> to closed orbits and gives the weight that converts one area into the other <a href="#eq-12-7">(12.7)</a>.</p>
+<h4 id="s-4-6" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">4.6</span>Multipliers come in pairs</h4>
+<p>A <b>fixed point</b> of \(\mathcal P\) is a point that returns to itself after one flash: a closed orbit of the pendulum. Near it,
+\(\mathcal P\) acts on a small displacement as the 2 × 2 matrix \(D\mathcal P\). Its eigenvalues, the <b>multipliers</b> \(\Lambda\), say what happens
+to a small displacement in one lap: along an eigenvector it is multiplied by \(\Lambda\). The eigenvalues of a 2 × 2 matrix solve
+\(\Lambda^2 - (\text{trace})\,\Lambda + \text{determinant} = 0\). With \(\det D\mathcal P = 1\) from <a href="#eq-4-8">(4.8)</a>:</p>
+<span class="peq" id="eq-4-9"></span>\[ \Lambda^2 - (\operatorname{tr}D\mathcal P)\,\Lambda + 1 = 0,\qquad \Lambda_+\Lambda_- = 1 . \tag{4.9} \]
+<p>The product of the roots of a quadratic is its constant term. So the multipliers come as \(\Lambda\) and \(1/\Lambda\), and, apart from
+the borderline \(|\operatorname{tr}| = 2\) (a double root \(\Lambda = \pm1\)), there are two kinds of fixed point:</p>
+<ul>
+<li>\(|\operatorname{tr}| &lt; 2\): the roots are a complex pair, \(\Lambda_\pm = \tfrac12\operatorname{tr} \pm \tfrac{i}{2}\sqrt{4 - \operatorname{tr}^2}\), both of size 1. In the
+linear picture a nearby point circles round the fixed point: <b>linearly stable</b> (elliptic). Inference: with twist (<a href="#s-4-8">§4.8</a>),
+the fixed point is the centre of an island of loops (Data note 3).</li>
+<li>\(|\operatorname{tr}| &gt; 2\): the roots are real, \(\Lambda\) and \(1/\Lambda\) with \(|\Lambda| &gt; 1\). A nearby point is pushed away along one direction by
+\(\Lambda\) per lap while squeezed along the other: <b>unstable</b>, a saddle.</li>
+</ul>
+<p>A fixed point that attracts from every side, \(|\Lambda_\pm| &lt; 1\), is impossible: it would shrink areas. The test on the trace
+and its use for the butterfly belong to <a href="#ch-12">chapter 12</a> <a href="#eq-12-10">(12.10)</a>. (Fact: ChaosBook, version 16, ch. 8 "Hamiltonian dynamics",
+<a href="#s-8-4">§8.4</a>: for a symplectic map, if \(\Lambda\) is a multiplier so is \(1/\Lambda\); ch. 5 "Cycle stability", <a href="#s-5-3">§5.3</a>: the multipliers of a closed
+orbit are the same whichever point of it the strobe catches.)</p>
+<h4 id="s-4-7" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">4.7</span>Calm motion: tori, actions, angles</h4>
+<p><b>The simplest case.</b> The small swings of <a href="#ch-3">chapter 3</a> are two separate springs. Each keeps its own energy, so the motion
+keeps two numbers, and its state, four numbers with two kept, moves on a two-dimensional surface. Each spring runs round
+its own ellipse in its own plane, \((\varsigma_i, \dot\varsigma_i)\) of <a href="#ch-3">chapter 3</a>, so the surface is "an ellipse times an ellipse": a <b>torus</b>, the surface
+of a doughnut. The two directions round the doughnut are the two rhythms.</p>
+<p><b>In general.</b> When a system of two coordinates keeps two independent quantities (the energy and one more, with a
+technical condition, "in involution"), the Liouville–Arnold theorem says that each connected, bounded piece of a set where
+both are fixed (and where the two are independent) is a torus, and that on it one can choose two <b>angles</b> \(\psi_1, \psi_2\) that advance at steady rates and two <b>actions</b> \(J_1, J_2\) that
+label the torus (Fact: Tong, §4.5.2, eqs. (4.131)–(4.132) and the unnumbered "Liouville's Theorem on Integrable
+Systems"; Meiss, Scholarpedia, "Hamiltonian systems", eq. (11)):</p>
+<span class="peq" id="eq-4-10"></span>\[ \dot J_i = 0,\qquad \dot\psi_i = \Omega_i(J_1, J_2),\qquad J_i = \frac{1}{2\pi}\oint_{\text{round the }i\text{-th way}}\mathbf p\cdot d\boldsymbol\theta . \tag{4.10} \]
+<p>The action is an area divided by \(2\pi\). <b>Check on one mode of chapter 3.</b> With mode coordinate \(\varsigma\), inertia \(\iota\) and momentum \(p_\varsigma = \iota\dot\varsigma\), the ellipse
+\(p_\varsigma^2/(2\iota) + \tfrac12\iota\omega^2\varsigma^2 = E\) has semi-axes \(\sqrt{2\iota E}\) and \(\sqrt{2E/(\iota\omega^2)}\), so area \(\pi\cdot2E/\omega\) and \(J = E/\omega\). Then \(E = \omega J\) and \(\Omega = \partial E/\partial J = \omega\), the spring's rate,
+as it must be.</p>
+<p><b>The torus on the strobe.</b> A torus in the three-dimensional floor meets the strobe's two-dimensional leaf in a closed
+curve. A calm motion's flashes all fall on that curve, one after another, going round it: a <b>loop</b> of dots.</p>
+<h4 id="s-4-8" class="pwork"><span class="pwork__k">The working</span><span class="psub__n">4.8</span>Twist, KAM, islands and the sea</h4>
+<p><b>Twist.</b> Two nearby tori, actions \(J\) and \(J + \delta J\), have nearly equal rates. Start one motion on each. Their angles are
+\(\psi(t) = \psi(0) + \Omega(J)\,t\), so the difference grows as</p>
+<span class="peq" id="eq-4-11"></span>\[ \delta\psi(t) = \delta\psi(0) + \frac{\partial\Omega}{\partial J}\,\delta J\;t . \tag{4.11} \]
+<p>The gap grows in proportion to time, like two runners at almost
+the same pace, not exponentially as for chaotic motion <a href="#eq-5-5">(5.5)</a>. \(\partial\Omega/\partial J\) is the <b>twist</b>: how the rate changes from
+torus to torus. On the strobe, twist means that neighbouring loops turn at different speeds, like the lanes of a running
+track. The linear swings of <a href="#ch-3">chapter 3</a> have no twist (\(\Omega_i = \omega_i\) for every \(J\)). Inference: a real pendulum swung wider is
+slower (<a href="#ch-3">chapter 3</a>, <a href="#s-3-6">§3.6</a>), so the double pendulum's calm motions twist too. Not checked here: that on a fixed floor the
+<i>ratio</i> \(\Omega_1/\Omega_2\) changes from torus to torus, which is what KAM needs below.</p>
+<p><b>Is the double pendulum one of these systems?</b> No. It keeps the energy, but no second quantity defined on the whole of
+phase space. (Fact: H. R. Dullin, <i>Melnikov's method applied to the double pendulum</i>, Z. Phys. B 93, 521 (1994): "Melnikov's
+method is applied to the planar double pendulum proving it to be a chaotic system", abstract, preprint read; Salnikov,
+arXiv:1303.4904, proves non-integrability in constant gravity, abstract read.) Two special cases are integrable: no gravity
+(\(g = 0\), where \(L = p_1 + p_2\) is kept) and no tie (\(C = 0\), two separate pendulums) (Fact: Dullin, §2).</p>
+<p><b>KAM in words.</b> The KAM theorem (Kolmogorov, Arnold, Moser) says what happens between these extremes. Take an integrable
+system with twist,</p>
+<span class="peq" id="eq-4-12"></span>\[ \det\Big(\frac{\partial\Omega_i}{\partial J_j}\Big) \ne 0\qquad\text{(the rates change from torus to torus)}, \tag{4.12} \]
+<p>and add a small push that is not integrable. Then most tori survive, slightly bent; the surviving tori fill more and more
+of phase space as the push gets smaller. The tori that break are those whose two rhythms are in, or too near, a
+whole-number ratio; there the push builds up lap after lap, and the torus breaks into a chain of small <b>islands</b> with thin
+layers of chaotic motion between them. (Fact: Chierchia and Mather, "Kolmogorov–Arnold–Moser theory", Scholarpedia
+5(9):2123, introduction: "most (in measure theoretic sense) of such tori persist (slightly deformed) under small Hamiltonian
+perturbations"; "Remarks": non-degeneracy means the frequency map is a local diffeomorphism. Meiss, Scholarpedia,
+"Hamiltonian systems", KAM section: island chains and chaotic layers.) On a fixed floor the condition that matters is that
+the <i>ratio</i> of the two rates changes from torus to torus, Arnold's iso-energetic version (Chierchia and Mather, "Iso-energetic
+tori and perpetual stability").</p>
+<p><b>Two degrees of freedom: walls.</b> For a system of two coordinates a surviving torus is a two-dimensional surface inside the
+three-dimensional floor, and it divides the floor, as a closed surface divides a room. A motion between two tori can never
+cross them (Fact: Chierchia and Mather, same section: "such tori separate the energy level, and a generic trajectory
+either lies on an invariant torus or is trapped among two of them"). On the strobe the surviving loops are fences the
+chaotic dots cannot cross.</p>
+<p><b>What a loop on the strobe means.</b> So the picture of the double pendulum's leaf is: closed loops (KAM tori) around stable
+fixed points, the <b>islands</b>; between and around them, dots that scatter over an area, the chaotic <b>sea</b>. A calm motion
+whose dots draw a loop does keep a second quantity, its action on that torus, but only there, for the motions of that
+island; there is no formula for it that holds on the whole floor, because the sea has none. <a href="#films">Film 15</a>,
+part 2, "Some swings are calm" (from 1:25), shows a loop and a scatter side by side; the islands of the strike sheet are
+<a href="#ch-16">chapter 16</a> <a href="#eq-16-12">(16.12)</a>.</p>
+<h4 id="ch-4-problems" class="pwork"><span class="pwork__k">The working</span>Problems</h4>
+<ol>
+<li>Show that at \(E = 2U_2 = 9.8\) J (equal rods) the leaf just reaches \(\theta_2 = \pi\), as a single point \(p_2 = 0\). What does the
+pendulum do there? (Answer: \(T = E - 2U_2 = 0\), so \(p_2^2 \le 0\) and all speeds vanish. The only state there is the
+pendulum at rest in the pose \((0, \pi)\), upper rod hanging, lower rod straight up: a resting pose of the reversal's fixed
+set <a href="#eq-1-20">(1.20)</a>. It is an unstable equilibrium, which a motion of exactly this energy can only approach, never reach.)</li>
+<li>Show that a 2 × 2 matrix with determinant 1 and trace 2.5 has the multipliers \(\Lambda = 2\) and \(1/\Lambda = \tfrac12\): a small
+step along one eigenvector doubles, one along the other halves, and a small circle goes to an ellipse of the same area.
+Why can a map of the leaf never have both multipliers below 1? (Answer: \(\Lambda^2 - 2.5\Lambda + 1 = 0\) gives 2 and ½. The
+product of the multipliers is the determinant, 1 by <a href="#eq-4-9">(4.9)</a>, so if one is below 1 in size the other is above. Careful: the
+ellipse's half-axes are 2 and ½ only when the two eigenvectors are perpendicular; \(\begin{pmatrix}2&amp;1\\0&amp;\frac12\end{pmatrix}\) has
+the same multipliers but stretches a circle into half-axes 2.25 and 0.44.)</li>
+<li>For one mode, check \(J = E/\omega\) by computing \(\oint p_\varsigma\,d\varsigma\) along \(\varsigma = \hat\varsigma\sin\omega t\), \(p_\varsigma = \iota\hat\varsigma\omega\cos\omega t\) over one
+period. (Answer: \(\oint p_\varsigma\,d\varsigma = \int_0^{2\pi/\omega}\iota\hat\varsigma^2\omega^2\cos^2\omega t\,dt = \pi\iota\hat\varsigma^2\omega\) and \(E = \tfrac12\iota\omega^2\hat\varsigma^2\), so
+\(J = \tfrac12\iota\hat\varsigma^2\omega = E/\omega\).)</li>
+<li>Why does a backward pass, recorded at \((-\theta_2, -p_2)\), land on the same leaf? (Answer: the mirror <a href="#eq-1-19">(1.19)</a> keeps \(H\), so the
+mirror image has the same energy, and it passes forwards.)</li>
+</ol>
+<h4 id="ch-4-data-and-checks" class="pwork"><span class="pwork__k">The working</span>Data and checks</h4>
+<ol>
+<li>Algebra: <code>part1_checks.py</code> in this folder, tags <code>4.div</code> <a href="#eq-4-3">(4.3)</a>, <code>4.DfJS</code>, <code>4.sympl</code> (the stronger symplectic form of
+<a href="#s-4-3">§4.3</a> ★), <code>4.loop</code> <a href="#eq-4-4">(4.4)</a>, <code>4.leaf</code> <a href="#eq-4-5">(4.5)</a>, <code>4.roots</code> <a href="#eq-4-6">(4.6)</a>, <code>4.sign</code> (4.7, checked numerically at three points),
+<code>4.edge</code> (leaf edge = <a href="#eq-2-6">(2.6)</a>), <code>4.pairs</code> <a href="#eq-4-9">(4.9)</a>, <code>4.J</code> (action of a spring), <code>4.twist</code> <a href="#eq-4-11">(4.11)</a>, <code>4.ex</code> (worked example),
+<code>4.pb1</code>, <code>4.pb3</code> (problems). All pass.</li>
+<li>Nothing in this chapter is measured. The pictures it names are the page's: Fig. 13's section view (page sec. 12, drawn
+as <a href="#ch-b">appendix B</a> describes), <a href="#film-14">film 14</a> and <a href="#films">film 15</a> part 2.</li>
+<li>Where this chapter corrects or renames the page. <a href="#eq-4-5">(4.5)</a> is the page's (73) with the old zero of \(V\): with \(V = 0\) hanging,
+its \(-U_1 - U_2\cos\theta_2\) becomes \(U_2(1 - \cos\theta_2)\). <a href="#eq-4-11">(4.11)</a> is the page's (72), with \(\psi, J\) for its \(\varphi, I\). The page's
+sec. 22 states det = 1 for the pair \((\theta_2, p_1)\); that holds at a fixed point (where the two maps are similar matrices) but not in general. The page's sec. 46 ("a closed loop of dots means a second quantity … that does
+not change along the motion") is true only in the local sense of §4.8. That an elliptic fixed point of an area-keeping
+map with twist is surrounded by closed loops is the form KAM takes for such maps (Moser's twist theorem); no source
+read for this chapter states it for maps in so many words, so <a href="#s-4-6">§4.6</a> marks it Inference, and it was not checked for any
+particular fixed point of this pendulum.</li>
+</ol>
+<h4 id="ch-4-sources-used" class="pwork"><span class="pwork__k">The working</span>Sources used</h4>
+<ul class="prefs">
+<li>D. Tong, <i>Classical Dynamics</i>, <a href="#s-4-2">§4.2</a> (Liouville's theorem; the sentence quoted is in §4.6.1), <a href="#s-4-4">§4.4</a> (canonical
+transformations), §4.5.2 eqs. (4.131)–(4.132) and the unnumbered Liouville theorem on integrable systems,
+<a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a>. Read in this thread (davidtong.org copy). Tong does not treat KAM or
+Poincaré sections.</li>
+<li>J. D. Meiss, "Hamiltonian systems", Scholarpedia 2(8):1943 (2007): eq. (1) the flow, Liouville's theorem, eq. (9)
+Poincaré–Cartan invariant, eq. (10) symplectic maps and the return map to a section, eq. (11) action-angle variables, KAM
+section, <a href="http://www.scholarpedia.org/article/Hamiltonian_systems">http://www.scholarpedia.org/article/Hamiltonian_systems</a>. Read in this thread.</li>
+<li>L. Chierchia and J. N. Mather, "Kolmogorov–Arnold–Moser theory", Scholarpedia 5(9):2123 (2010): introduction, "Remarks",
+"Iso-energetic tori and perpetual stability", <a href="http://www.scholarpedia.org/article/Kolmogorov-Arnold-Moser_theory">http://www.scholarpedia.org/article/Kolmogorov-Arnold-Moser_theory</a>. Read in
+this thread.</li>
+<li>H. R. Dullin, <i>Melnikov's method applied to the double pendulum</i>, Z. Phys. B 93, 521–528 (1994): abstract, eqs. (1)–(2),
+§2 (integrable cases), §4; preprint <a href="https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a>. Read in this thread.</li>
+<li>Salnikov, non-integrability of the double pendulum in constant gravity, arXiv:1303.4904, <a href="https://arxiv.org/abs/1303.4904">https://arxiv.org/abs/1303.4904</a>.
+Abstract read in this thread (author's initials not recorded here; take them from the arXiv page).</li>
+<li>P. Cvitanović et al., <i>ChaosBook.org</i>, version 16: ch. 5 "Cycle stability" (file <code>invariants.pdf</code>, hence the old
+label "Invariants"), <a href="#s-5-3">§5.3</a> "Floquet multipliers are invariant"; ch. 8 "Hamiltonian dynamics", <a href="#s-8-4">§8.4</a> "Symplectic maps"
+("if Λ is an eigenvalue of J, so are 1/Λ, Λ* and 1/Λ*"), <a href="https://chaosbook.org">https://chaosbook.org</a>. Read by the derivation-check thread;
+both places reread in the cold read, 12 December 2026.</li>
+</ul>
+</section>
+</div>
+</div>
+</article>
+    </main>
+
+    <script src="../../scripts/fold.js"></script>
+    <script src="../../scripts/sim.js"></script>
+    <script src="../../scripts/fig13-where.js"></script>
+</body>
+</html>

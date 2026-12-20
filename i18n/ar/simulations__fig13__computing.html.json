@@ -1,0 +1,1830 @@
+{
+ "00e67b51b216": {
+  "src": "18, as <a href=\"#fig-18-1\">Figure 18.1</a>",
+  "tr": "18، كما في <a href=\"#fig-18-1\">الشكل 18.1</a>"
+ },
+ "02cabbac6410": {
+  "src": "reversing symmetries and their fixed sets",
+  "tr": "التناظرات العاكسة ومجموعات نقاطها الثابتة"
+ },
+ "02debf9c3bb5": {
+  "src": "Page <a href=\"#fig-10-2\">Figure 10.2</a>, film of the \\(\\mu\\lambda = 1\\) line, 43 s (1870)",
+  "tr": "<a href=\"#fig-10-2\">الشكل 10.2</a> في الصفحة، فيلم خطّ \\(\\mu\\lambda = 1\\)، 43 s (1870)"
+ },
+ "034e27330489": {
+  "src": "Chapters",
+  "tr": "الفصول"
+ },
+ "04a048cdbbf3": {
+  "src": "the classical RK4 formula and weights; local error \\(O(\\Delta t^5)\\), total \\(O(\\Delta t^4)\\)",
+  "tr": "صيغة RK4 الكلاسيكية وأوزانها؛ الخطأ الموضعي \\(O(\\Delta t^5)\\)، والكلّي \\(O(\\Delta t^4)\\)"
+ },
+ "04a110d06392": {
+  "src": "The films panel",
+  "tr": "لوحة الأفلام"
+ },
+ "05deeffadc42": {
+  "src": "<b>The geometry.</b> \\(K(\\mathbf p) = X^2 + Y^2\\) (<a href=\"#ch-8\">chapter 8</a>) holds to \\(1.4\\times10^{-13}\\) J on 400 ring strikes; the leaf's \\(p_1\\) from <a href=\"#eq-16-2\">(16.2)</a> to \\(6\\times10^{-14}\\) J; the ruler's curvature recomputed against the stored one to \\(5\\times10^{-7}\\); the data of <a href=\"#ch-17\">chapter 17</a> carry 37 named checks, all passed.",
+  "tr": "<b>الهندسة.</b> \\(K(\\mathbf p) = X^2 + Y^2\\) (<a href=\"#ch-8\">الفصل 8</a>) تصحّ في حدود \\(1.4\\times10^{-13}\\) J على 400 ضربةٍ من الحلقات؛ و\\(p_1\\) للصفحة من <a href=\"#eq-16-2\">(16.2)</a> في حدود \\(6\\times10^{-14}\\) J؛ وانحناء المسطرة أُعيد حسابه مقابل المخزَّن في حدود \\(5\\times10^{-7}\\)؛ وبيانات <a href=\"#ch-17\">الفصل 17</a> تحمل 37 فحصًا مسمًّى، نجحت كلّها."
+ },
+ "060066b5f02c": {
+  "src": "<b>Derivation.</b> The energy <a href=\"#eq-1-13\">(1.13)</a> depends on the angles only through \\(\\cos\\theta_1\\), \\(\\cos\\theta_2\\) and \\(\\cos(\\theta_2 - \\theta_1)\\), and on the momenta only through a quadratic form. So it is unchanged by the <b>mirror</b> \\((\\boldsymbol\\theta, \\mathbf p) \\to (-\\boldsymbol\\theta, -\\mathbf p)\\):",
+  "tr": "<b>الاشتقاق.</b> تتوقّف الطاقة <a href=\"#eq-1-13\">(1.13)</a> على الزاويتين فقط من خلال \\(\\cos\\theta_1\\) و\\(\\cos\\theta_2\\) و\\(\\cos(\\theta_2 - \\theta_1)\\)، وعلى الزخمين فقط من خلال صيغةٍ تربيعية. لذا لا تتغيّر بـ<b>الانعكاس</b> \\((\\boldsymbol\\theta, \\mathbf p) \\to (-\\boldsymbol\\theta, -\\mathbf p)\\):"
+ },
+ "06970fdeec6d": {
+  "src": "across \\(p_1\\), up \\(p_2\\), kg·m²/s; tip paths in m (2 m = 0.4 cell)",
+  "tr": "أفقيًّا \\(p_1\\)، وعموديًّا \\(p_2\\)، kg·m²/s؛ مسارات الطرف بالمتر (2 m = 0.4 خليّة)"
+ },
+ "06d8bfe60a6c": {
+  "src": "\\(X\\), \\(Y\\) in √J",
+  "tr": "\\(X\\)، \\(Y\\) بوحدة √J"
+ },
+ "07806b1b0516": {
+  "src": "Wikipedia, \"Pendulum (mechanics)\", revision 1381752772, <a href=\"https://en.wikipedia.org/wiki/Pendulum_(mechanics)\">https://en.wikipedia.org/wiki/Pendulum_(mechanics)</a>",
+  "tr": "ويكيبيديا، «Pendulum (mechanics)»، المراجعة 1381752772، <a href=\"https://en.wikipedia.org/wiki/Pendulum_(mechanics)\">https://en.wikipedia.org/wiki/Pendulum_(mechanics)</a>"
+ },
+ "08470b09cabe": {
+  "src": "§1 eq. (1) (uncertainty exponent = dimension of the space − box dimension of the border); §2 eqs. (5), (6), (9) (box counts)",
+  "tr": "§1 المعادلة (1) (أُسّ عدم اليقين = بُعد الفضاء − البُعد الصندوقي للحدّ)؛ §2 المعادلات (5) و(6) و(9) (عدّ الصناديق)"
+ },
+ "08e4fb2962e2": {
+  "src": "The register from each equation to the code line and the pixel on screen.",
+  "tr": "السجلّ من كل معادلة إلى سطر الشيفرة والبكسل على الشاشة."
+ },
+ "09347fcbc2fc": {
+  "src": "<b>Press Energy limits</b> (interface text of page sec. 5). The button draws the curves of <a href=\"#ch-6\">chapter 6</a> on the sheet: the green ellipse is \\(K = 2U_2 = 9.8\\) J (the pupil's edge), the yellow one \\(K = 2(U_1 + U_2) = 39.2\\) J, both from the strike energy of <a href=\"#ch-2\">chapter 2</a> with the sliders' values; the dashed lines are the fold-through directions <a href=\"#eq-9-8\">(9.8)</a> in their general form.",
+  "tr": "<b>اضغط حدود الطاقة</b> (نصّ الواجهة في القسم 5 من الصفحة). يرسم الزرّ منحنيات <a href=\"#ch-6\">الفصل 6</a> على الورقة: القطع الناقص الأخضر هو \\(K = 2U_2 = 9.8\\) J (حافّة البؤبؤ)، والأصفر \\(K = 2(U_1 + U_2) = 39.2\\) J، كلاهما من طاقة الضربة في <a href=\"#ch-2\">الفصل 2</a> بقيم المنزلقات؛ والخطوط المتقطّعة هي اتجاهات الطيّ الكامل <a href=\"#eq-9-8\">(9.8)</a> بصيغتها العامّة."
+ },
+ "0998236e7eea": {
+  "src": "<i>That the energy error grows in proportion to \\(t\\).</i> This is the simplest guess (Data note A.2a). It was not derived. What was measured (A.4) is the energy error at one step and two watch lengths, and those numbers stand on their own. <a href=\"#ch-20\">Chapter 20</a> <a href=\"#eq-20-2\">(20.2)</a> uses <a href=\"#eq-A-2\">(A.2)</a> only for the factor \\(2^4 = 16\\) gained by halving the step, which needs only the power \\(\\Delta t^4\\), not the growth in \\(t\\).",
+  "tr": "<i>أنّ خطأ الطاقة ينمو بالتناسب مع \\(t\\).</i> هذا أبسط تخمين (ملاحظة البيانات A.2a). ولم يُشتقّ. ما قيس (A.4) هو خطأ الطاقة عند خطوةٍ واحدة وطولَي مراقبة، وتلك الأعداد قائمةٌ بذاتها. ويستعمل <a href=\"#ch-20\">الفصل 20</a> <a href=\"#eq-20-2\">(20.2)</a> المعادلة <a href=\"#eq-A-2\">(A.2)</a> فقط للعامل \\(2^4 = 16\\) المكتسَب بتنصيف الخطوة، وهو لا يحتاج إلا إلى القوّة \\(\\Delta t^4\\)، لا إلى النموّ في \\(t\\)."
+ },
+ "09ba648d8778": {
+  "src": "In words: the slope at the start; the slope half a step ahead, reached with the first slope; again half a step ahead, reached with the second; and the slope a full step ahead, reached with the third. The weights 1, 2, 2, 1 (over 6) are Simpson's rule for the integral of the slope over the step (Sources: Wikipedia, \"Runge–Kutta methods\", section \"The Runge–Kutta method\").",
+  "tr": "بالكلمات: الميل عند البداية؛ والميل على بعد نصف خطوةٍ إلى الأمام، يُبلَغ بالميل الأوّل؛ ومرّةً أخرى على بعد نصف خطوة، يُبلَغ بالثاني؛ والميل على بعد خطوةٍ كاملة، يُبلَغ بالثالث. والأوزان 1، 2، 2، 1 (مقسومةً على 6) هي قاعدة سمبسون لتكامل الميل على الخطوة (المصادر: ويكيبيديا، «Runge–Kutta methods»، القسم «The Runge–Kutta method»)."
+ },
+ "0a46f6cd7fb4": {
+  "src": "<a href=\"#tab-A-1\">Table A.1</a> (anchor A:steps). DOP853 is an adaptive Runge–Kutta method of order 8 that chooses its own step to keep the estimated error below the given tolerances (rtol relative, atol absolute).",
+  "tr": "<a href=\"#tab-A-1\">الجدول A.1</a> (المرساة A:steps). DOP853 طريقة رونغه–كوتا متكيّفة من المرتبة 8 تختار خطوتها بنفسها لتُبقي الخطأ المقدَّر دون التفاوتات المعطاة (rtol نسبي، وatol مطلق)."
+ },
+ "0a82ddf86d43": {
+  "src": "the middle of the disc map at 3900 s",
+  "tr": "وسط خريطة القرص عند 3900 s"
+ },
+ "0aa3c144b786": {
+  "src": "<span class=\"psub__n\">A.6</span>How each result was checked ★",
+  "tr": "<span class=\"psub__n\">A.6</span>كيف فُحصت كلّ نتيجة ★"
+ },
+ "0b2c6af62704": {
+  "src": "Links kept from the earlier page",
+  "tr": "روابط أُبقيت من الصفحة السابقة"
+ },
+ "0b6c33771ba0": {
+  "src": "The hundred live pendulums are integrated with the classical fourth-order Runge–Kutta step of 1/4500 s <a href=\"#tab-A-1\">Table A.1</a>. The tip is recorded every fifth step, \\(4500/5 = 900\\) points a second. Each short piece of path deposits light on the pixels it crosses, the same amount per unit length, so a place the tip visits ten times is ten times as exposed: the brightness counts passes, as on a long-exposure photograph. Call that exposure \\(\\Xi\\).",
+  "tr": "تُكامَل النوّاسات الحيّة المئة بخطوة رونغه–كوتا الكلاسيكية من المرتبة الرابعة مدّتها 1/4500 s <a href=\"#tab-A-1\">الجدول A.1</a>. يُسجَّل الطرف كلَّ خامس خطوة، أي \\(4500/5 = 900\\) نقطة في الثانية. وكلّ قطعةٍ قصيرة من المسار تضع ضوءًا على البكسلات التي تعبرها، بالمقدار نفسه لكلّ وحدة طول، فالموضع الذي يزوره الطرف عشر مرّات يتعرّض عشرة أضعاف: السطوع يعدّ العبورات، كما في صورةٍ فوتوغرافية طويلة التعريض. لنسمِّ هذا التعريض \\(\\Xi\\)."
+ },
+ "0b7207c5c36f": {
+  "src": "Where closed orbits live (725)",
+  "tr": "أين تعيش المدارات المغلقة (725)"
+ },
+ "0b92f62d5209": {
+  "src": "with a reference exposure \\(\\Xi_0\\): this keeps both faint single passes and bright crossings visible. The glow behind (B.2) was computed once, offline, and is shown as an image under the plate.",
+  "tr": "مع تعريضٍ مرجعي \\(\\Xi_0\\): وهذا يُبقي العبورات المفردة الخافتة والتقاطعات الساطعة كلتيهما مرئيّة. أمّا التوهّج في الخلفية (B.2) فقد حُسب مرّةً واحدة خارج المتصفّح، ويُعرض صورةً تحت اللوح."
+ },
+ "0be838488227": {
+  "src": "The bench (closed orbits, live check)",
+  "tr": "المنضدة (المدارات المغلقة، فحصٌ حيّ)"
+ },
+ "0c40595dc190": {
+  "src": "<b>Try this</b> (buttons): the energy limits; ten times closer around a chaotic strike, with the section; a closed rosette of 8 lobes; the butterfly of 24 turns; gravity off; a lower rod three times as heavy; the start values. Every parameter a button changes is marked in the panel <i>Parameters</i>, which has a button back to the start values.",
+  "tr": "<b>جرِّب هذا</b> (أزرار): حدود الطاقة؛ أقرب بعشر مرّاتٍ حول ضربةٍ فوضوية، مع المقطع؛ وردةٌ مغلقة من 8 فصوص؛ الفراشة ذات الـ24 لفّة؛ إطفاء الثقالة؛ قضيبٌ سفلي أثقل بثلاث مرّات؛ قيم البداية. وكلّ معاملٍ يغيّره زرٌّ مُعلَّمٌ في لوحة <i>المعاملات</i>، التي فيها زرٌّ للعودة إلى قيم البداية."
+ },
+ "0cf3f9ce7ad5": {
+  "src": "<span class=\"psub__n\">A.8</span>Where everything is",
+  "tr": "<span class=\"psub__n\">A.8</span>أين يوجد كلّ شيء"
+ },
+ "0d835b3e6cdc": {
+  "src": "1/2400 s, with energy projection",
+  "tr": "1/2400 s، مع إسقاطٍ للطاقة"
+ },
+ "0d8e4130c3c7": {
+  "src": "Project code and notes, as in the Data notes above.",
+  "tr": "شيفرة المشروع وملاحظاته، كما في ملاحظات البيانات أعلاه."
+ },
+ "0dbd6eb3c120": {
+  "src": "Training memory is not a source. Where a fact in chapters 0 to 4 rests on none of the sources above, it is derived in the text itself and checked symbolically (Data note 3).",
+  "tr": "ذاكرة التدريب ليست مصدرًا. وحيث لا تستند حقيقةٌ في الفصول من 0 إلى 4 إلى أيٍّ من المصادر أعلاه، فهي مشتقّة في النصّ نفسه ومفحوصة رمزيًّا (ملاحظة البيانات 3)."
+ },
+ "1007877ecd82": {
+  "src": "<b>Which step the maps used.</b> The offline kernel's base step is \\(0.05/120\\) s \\(= 1/2400\\) s, and the glow map, A1 and the GPU checks used it. Every parting-time map after A1, the window map, the leaf and the rings, ran at twice the base step, \\(1/1200\\) s. So: <i>every parting-time map after A1 (window map, leaf, rings; chapters 15 to 18) was computed with steps of 1/1200 s; the disc map of <a href=\"#ch-20\">chapter 20</a> with 1/2400 s and an energy projection</i> (Inference from the code lines of Data note A.1, which are the only evidence; no run log contradicts it). The page's two statements about the step are reconciled in Data note A.2a.",
+  "tr": "<b>أيّ خطوةٍ استعملتها الخرائط.</b> الخطوة الأساسية للنواة غير المتّصلة هي \\(0.05/120\\) s \\(= 1/2400\\) s، واستعملتها خريطة التوهّج وA1 وفحوص GPU. وكلّ خريطةٍ لزمن الافتراق بعد A1، خريطة النافذة والصفحة والحلقات، جرت بضِعف الخطوة الأساسية، \\(1/1200\\) s. إذن: <i>كلّ خريطةٍ لزمن الافتراق بعد A1 (خريطة النافذة، الصفحة، الحلقات؛ الفصول 15 إلى 18) حُسبت بخطواتٍ من 1/1200 s؛ وخريطة القرص في <a href=\"#ch-20\">الفصل 20</a> بـ1/2400 s مع إسقاطٍ للطاقة</i> (استنتاجٌ من أسطر الشيفرة في ملاحظة البيانات A.1، وهي الدليل الوحيد؛ ولا يناقضه أيّ سجلّ تشغيل). ويُوفَّق بين قولَي الصفحة عن الخطوة في ملاحظة البيانات A.2a."
+ },
+ "105438a9a70a": {
+  "src": "§IV.4 projection onto an invariant",
+  "tr": "§IV.4 الإسقاط على لامتغيّر"
+ },
+ "1056bb655086": {
+  "src": "\\(X\\), \\(Y\\) in the shape's units",
+  "tr": "\\(X\\)، \\(Y\\) بوحدات الشكل"
+ },
+ "1109883b8609": {
+  "src": "<b>The glow.</b> The map value \\(v\\) for the strike at that point of the sheet (<a href=\"#ch-5\">chapter 5</a>), from 921 600 strikes, each with its twin, watched 6.67 s; drawn from wine to rose, transparent where \\(v = 0\\); \"chaotic\" means \\(v &gt; 0.5\\). This is not the parting-time scale of <a href=\"#ch-15\">chapter 15</a>; it is the older, short-watch map.",
+  "tr": "<b>التوهّج.</b> قيمة الخريطة \\(v\\) للضربة عند تلك النقطة من الورقة (<a href=\"#ch-5\">الفصل 5</a>)، من 921 600 ضربة، كلٌّ مع توأمها، رُوقبت 6.67 s؛ مرسومةً من لون النبيذ إلى الوردي، وشفّافةً حيث \\(v = 0\\)؛ و«فوضوي» يعني \\(v &gt; 0.5\\). هذا ليس سلّم زمن الافتراق في <a href=\"#ch-15\">الفصل 15</a>؛ بل الخريطة الأقدم ذات المراقبة القصيرة."
+ },
+ "121aef6269f6": {
+  "src": "§49 Liouville–Arnold theorem; §45 Maupertuis' principle and the Jacobi metric",
+  "tr": "§49 مبرهنة ليوفيل–أرنولد؛ §45 مبدأ موبرتوي ومتريّة ياكوبي"
+ },
+ "12bdedaa9218": {
+  "src": "20, as <a href=\"#fig-20-2\">Figure 20.2</a>",
+  "tr": "20، كما في <a href=\"#fig-20-2\">الشكل 20.2</a>"
+ },
+ "133988291bcf": {
+  "src": "<i>VI</i>High energy, the border, the long watch",
+  "tr": "<i>VI</i>الطاقة العالية، والحدّ الفاصل، والمراقبة الطويلة"
+ },
+ "1340599c03cd": {
+  "src": "ch. 13–14",
+  "tr": "الفصلان 13–14"
+ },
+ "13b3385c5580": {
+  "src": "left: \\(p_1\\), \\(p_2\\); right: \\(X\\), \\(Y\\) in √J",
+  "tr": "يسارًا: \\(p_1\\)، \\(p_2\\)؛ يمينًا: \\(X\\)، \\(Y\\) بوحدة √J"
+ },
+ "147c17a64cf3": {
+  "src": "ch. 20",
+  "tr": "الفصل 20"
+ },
+ "1505e703a0d0": {
+  "src": "B.2 Algebra and arithmetic: <code>part6_checks.py</code> (output <code>part6_checks.out.txt</code>, 0 failures): <code>B.mirror</code> (the mirror invariance of the equal-rod energy, symbolically), <code>B.trace</code> (B.2.4), <code>B.plate</code> (900 points a second), <code>B.watch</code> (31.9 s, 6.67 s), <code>B.grid</code> (\\(2^{1/4}\\)), <code>B.pen</code> (the pen), <code>B.ctrl</code> (1.108 ms, 0.277 ms), <code>B.EB</code>, <code>B.zoom</code> (\\(2^{0.45}\\)), <code>B.circles</code> (row 15).",
+  "tr": "B.2 الجبر والحساب: <code>part6_checks.py</code> (المخرجات <code>part6_checks.out.txt</code>، 0 إخفاقات): <code>B.mirror</code> (لاتغيّر طاقة النوّاس متساوي القضيبين بالانعكاس، رمزيًّا)، <code>B.trace</code> (B.2.4)، <code>B.plate</code> (900 نقطة في الثانية)، <code>B.watch</code> (31.9 s، 6.67 s)، <code>B.grid</code> (\\(2^{1/4}\\))، <code>B.pen</code> (القلم)، <code>B.ctrl</code> (1.108 ms، 0.277 ms)، <code>B.EB</code>، <code>B.zoom</code> (\\(2^{0.45}\\))، <code>B.circles</code> (الصفّ 15)."
+ },
+ "16651b5deb32": {
+  "src": "4 sub-steps of 0.277 ms",
+  "tr": "4 خطواتٍ فرعية كلٌّ منها 0.277 ms"
+ },
+ "16b0d540eb53": {
+  "src": "The catalogue viewer (763)",
+  "tr": "عارض الفهرس (763)"
+ },
+ "16d4ba88e5e8": {
+  "src": "ch. 10",
+  "tr": "الفصل 10"
+ },
+ "18b2d1471557": {
+  "src": "Page <a href=\"#fig-15-1\">Figure 15.1</a> (1655)",
+  "tr": "<a href=\"#fig-15-1\">الشكل 15.1</a> في الصفحة (1655)"
+ },
+ "19cc5c008389": {
+  "src": "read (preprint; the journal version not opened)",
+  "tr": "قُرئ (المسوّدة؛ ونسخة المجلّة لم تُفتح)"
+ },
+ "19cd7d185cfd": {
+  "src": "Meaning",
+  "tr": "المعنى"
+ },
+ "19cd8f8a8c9c": {
+  "src": "5 let go",
+  "tr": "5 الإفلات"
+ },
+ "1ae7483c0065": {
+  "src": "waiting for a chaotic motion to come near an unstable periodic orbit and holding it",
+  "tr": "انتظار حركةٍ فوضوية حتى تقترب من مدارٍ دوري غير مستقرّ ثم إمساكها"
+ },
+ "1bc6160ecf45": {
+  "src": "<span class=\"psub__n\">B.3</span>The plate (interface text of page sec. 11)",
+  "tr": "<span class=\"psub__n\">B.3</span>اللوح (نصّ الواجهة في القسم 11 من الصفحة)"
+ },
+ "1c54132b8e5a": {
+  "src": "Record",
+  "tr": "السجلّ"
+ },
+ "1cb33b6b0d58": {
+  "src": "as the window map",
+  "tr": "كخريطة النافذة"
+ },
+ "1cd652881cee": {
+  "src": "20, as <a href=\"#fig-20-4\">Figure 20.4</a>",
+  "tr": "20، كما في <a href=\"#fig-20-4\">الشكل 20.4</a>"
+ },
+ "1d8b4eb4fcff": {
+  "src": "Two things in this line are assumptions, not results.",
+  "tr": "في هذا السطر أمران هما افتراضان، لا نتيجتان."
+ },
+ "1da38378401e": {
+  "src": "Wikipedia, \"Runge–Kutta methods\", <a href=\"https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods\">https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods</a>, section \"The Runge–Kutta method\"",
+  "tr": "ويكيبيديا، «Runge–Kutta methods»، <a href=\"https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods\">https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods</a>، القسم «The Runge–Kutta method»"
+ },
+ "1e9538f8b3e2": {
+  "src": "An instrument is only as honest as its legend. A barometer whose dial says \"fair\" and \"stormy\" but not \"hPa\" can be read, but not checked. This appendix is the legend of every picture on the Fig. 13 page: what each mark is, which equation draws it, its axes and units, and where the drawing differs from the model. The physics is in the chapters; here is only how it reaches the screen. Every colour that encodes a parting time is the Fig. 13 scale of <a href=\"#ch-15\">chapter 15</a> <a href=\"#eq-15-5\">(15.5)</a> and is not described again.",
+  "tr": "الأداة لا تكون أمينةً إلا بقدر مفتاحها. البارومتر الذي يكتب قرصه «صحو» و«عاصف» ولا يكتب «hPa» يمكن قراءته، لكن لا يمكن التحقّق منه. هذا الملحق هو مفتاح كلّ صورةٍ على صفحة الشكل 13: ما كلّ علامة، وأيّ معادلةٍ ترسمها، ومحاورها ووحداتها، وأين يختلف الرسم عن النموذج. الفيزياء في الفصول؛ وهنا فقط كيف تصل إلى الشاشة. وكلّ لونٍ يرمّز زمن افتراقٍ هو سلّم الشكل 13 في <a href=\"#ch-15\">الفصل 15</a> <a href=\"#eq-15-5\">(15.5)</a> ولا يُوصف ثانيةً."
+ },
+ "1eefeeba562c": {
+  "src": "<b>Zoom.</b> The sheet is a window on the plane of strikes. <i>Zoom +</i> (or a second tap on the pinned cell) halves its width and height around the pinned strike; the cells are computed afresh for the new strikes. The glow behind is one stored picture with a value every 0.056 kg·m²/s; zoomed in further, it shows its own grain and nothing new. With a mouse the window can be dragged. <i>Whole</i> goes back and keeps the pin.",
+  "tr": "<b>التكبير.</b> الورقة نافذةٌ على مستوي الضربات. <i>تكبير +</i> (أو نقرةٌ ثانية على الخليّة المثبَّتة) ينصّف عرضها وارتفاعها حول الضربة المثبَّتة؛ وتُحسب الخلايا من جديد للضربات الجديدة. والتوهّج في الخلفية صورةٌ مخزَّنة واحدة بقيمةٍ كلّ 0.056 kg·m²/s؛ وإذا كُبّرت أكثر أظهرت حبيباتها ولا شيء جديد. ويمكن سحب النافذة بالفأرة. <i>الكلّ</i> يعود إلى الوضع الأوّل ويحتفظ بالتثبيت."
+ },
+ "1ff429523e22": {
+  "src": "20, as <a href=\"#fig-20-1\">Figure 20.1</a>",
+  "tr": "20، كما في <a href=\"#fig-20-1\">الشكل 20.1</a>"
+ },
+ "1ffa8575a207": {
+  "src": "the reader presses <i>Catch it</i> or taps a pattern → 2",
+  "tr": "يضغط القارئ <i>التقطه</i> أو ينقر نمطًا ← 2"
+ },
+ "20feb5ed0520": {
+  "src": "<b>The controls.</b> Two bars, one for the mass ratio \\(\\mu = m_2/m_1\\) and one for the length ratio \\(\\lambda = l_2/l_1\\) (chapter 10), each from 1/4 to 4, and a small square in which one finger moves both. <i>Play</i> walks one of four lines through the equal-rod pendulum: length only, mass only, both together, and \"short heavy → long light\" (\\(\\mu\\lambda = 1\\)).",
+  "tr": "<b>أدوات التحكّم.</b> شريطان، أحدهما لنسبة الكتلتين \\(\\mu = m_2/m_1\\) والآخر لنسبة الطولين \\(\\lambda = l_2/l_1\\) (الفصل 10)، كلٌّ منهما من 1/4 إلى 4، ومربّع صغير يحرّك فيه إصبعٌ واحد الاثنين معًا. <i>تشغيل</i> يسير على أحد أربعة خطوط عبر النوّاس متساوي القضيبين: الطول وحده، والكتلة وحدها، والاثنان معًا، و«قصير ثقيل ← طويل خفيف» (\\(\\mu\\lambda = 1\\))."
+ },
+ "223c78d8061d": {
+  "src": "read (derivation check; §III.B by the ch. 9 thread; §IV–§V reread in the cold read, 12 Dec)",
+  "tr": "قُرئ (تدقيق الاشتقاق؛ §III.B بخيط الفصل 9؛ وأُعيدت قراءة §IV–§V في القراءة بعينٍ جديدة، 12 ديسمبر)"
+ },
+ "22447fb42489": {
+  "src": "<b>Where drawing and model differ.</b> While a bar moves, the shape asked for lies between four computed grid shapes, and the picture is a <b>blend</b>: every pixel the weighted mean of the four stored colours there, the nearer map weighing more. A blend is not a map, and a caption says so. When the finger lifts, the bars glide (0.26 s) to the nearest computed shape and the picture becomes that stored map, pixel for pixel.",
+  "tr": "<b>حيث يختلف الرسم عن النموذج.</b> ما دام الشريط يتحرّك يقع الشكل المطلوب بين أربعة أشكال محسوبة من الشبكة، وتكون الصورة <b>مزيجًا</b>: كلّ بكسل هو المتوسّط الموزون للألوان الأربعة المخزَّنة فيه، والخريطة الأقرب أثقل وزنًا. والمزيج ليس خريطة، وتقول ذلك عبارةٌ تحت الصورة. وحين يُرفع الإصبع ينزلق الشريطان (0.26 s) إلى أقرب شكلٍ محسوب، وتصير الصورة تلك الخريطة المخزَّنة، بكسلًا ببكسل."
+ },
+ "2252e4cfe33d": {
+  "src": "read (ch. 11 thread)",
+  "tr": "قُرئ (خيط الفصل 11)"
+ },
+ "22ee3bdb213e": {
+  "src": "the strike as two numbers, \\(p_2\\) and \\(p_1 + p_2\\)",
+  "tr": "الضربة بوصفها عددين، \\(p_2\\) و\\(p_1 + p_2\\)"
+ },
+ "231f0cbfba23": {
+  "src": "L. Chierchia, J. N. Mather, \"Kolmogorov–Arnold–Moser theory\", <i>Scholarpedia</i> 5(9):2123 (2010), <a href=\"http://www.scholarpedia.org/article/Kolmogorov-Arnold-Moser_theory\">http://www.scholarpedia.org/article/Kolmogorov-Arnold-Moser_theory</a>",
+  "tr": "L. Chierchia، J. N. Mather، «Kolmogorov–Arnold–Moser theory»، <i>Scholarpedia</i> 5(9):2123 (2010)، <a href=\"http://www.scholarpedia.org/article/Kolmogorov-Arnold-Moser_theory\">http://www.scholarpedia.org/article/Kolmogorov-Arnold-Moser_theory</a>"
+ },
+ "23d5365c6cc0": {
+  "src": "On this site: <a href=\"Double%20Pendulum.html\">Fig. 2, the point-mass double pendulum</a>; <a href=\"driven-oscillator.html\">Fig. 9, the driven oscillator</a> (proportional, integral and derivative control as physical parts). The butterfly dashboard, the hunt for periodic orbits and catching the butterfly were once pages of their own; they are now the stations <a href=\"#butterfly\">of chapter 11</a>, <a href=\"#hunt\">of chapter 12</a> and <a href=\"#catch\">of chapter 14</a>, and their old addresses lead there. Their notes became chapters 11 to 14.",
+  "tr": "في هذا الموقع: <a href=\"Double%20Pendulum.html\">الشكل 2، النوّاس المزدوج ذو الكتل النقطية</a>؛ <a href=\"driven-oscillator.html\">الشكل 9، المهتزّ القسري</a> (التحكّم التناسبي والتكاملي والتفاضلي بوصفها أجزاءً فيزيائية). كانت لوحة عدّادات الفراشة، وصيد المدارات الدورية، والتقاط الفراشة صفحاتٍ مستقلّة؛ وهي الآن محطّات <a href=\"#butterfly\">الفصل 11</a> و<a href=\"#hunt\">الفصل 12</a> و<a href=\"#catch\">الفصل 14</a>، وعناوينها القديمة تقود إليها. وصارت ملاحظاتها الفصولَ من 11 إلى 14."
+ },
+ "2433d6974f63": {
+  "src": "V. Salnikov, \"Integrability of the double pendulum – the Ramis' question\", arXiv:1303.4904, <a href=\"https://arxiv.org/abs/1303.4904\">https://arxiv.org/abs/1303.4904</a>",
+  "tr": "V. Salnikov، «Integrability of the double pendulum – the Ramis' question»، arXiv:1303.4904، <a href=\"https://arxiv.org/abs/1303.4904\">https://arxiv.org/abs/1303.4904</a>"
+ },
+ "24c73c60842f": {
+  "src": "each shape beside its map; between stored maps a cross-fade (a blend, not a map)",
+  "tr": "كلّ شكل بجانب خريطته؛ وبين الخرائط المخزَّنة تلاشٍ متقاطع (مزيجٌ، لا خريطة)"
+ },
+ "257d5f0ea9b0": {
+  "src": "<b>A cell's place: the strike.</b> Each of the hundred cells is one strike of the hanging pendulum <a href=\"#eq-2-1\">(2.1)</a>. The small numbers along the left edge are \\(p_2\\) of each row, those along the bottom \\(p_1\\) of each column, in kg·m²/s.",
+  "tr": "<b>موضع الخليّة: الضربة.</b> كلّ خليّةٍ من الخلايا المئة ضربةٌ واحدة للنوّاس المتدلّي <a href=\"#eq-2-1\">(2.1)</a>. الأعداد الصغيرة على طول الحافّة اليسرى هي \\(p_2\\) لكلّ صفّ، والتي على طول الأسفل \\(p_1\\) لكلّ عمود، بوحدة kg·m²/s."
+ },
+ "259cdbf117bb": {
+  "src": "pump-and-steer law (<a href=\"#ch-14\">chapter 14</a>)",
+  "tr": "قانون الضخّ والتوجيه (<a href=\"#ch-14\">الفصل 14</a>)"
+ },
+ "26b361c94453": {
+  "src": "ch. 14",
+  "tr": "الفصل 14"
+ },
+ "27ae43107555": {
+  "src": "1/2400 s = 0.417 ms",
+  "tr": "1/2400 s = 0.417 ms"
+ },
+ "27e610b65baa": {
+  "src": "not settled in 12 s",
+  "tr": "⁧لم تستقرّ خلال 12 s⁩"
+ },
+ "28ce41dd11a3": {
+  "src": "not read (no open copy found); cited through row 12a and Daza et al.'s ref. 15",
+  "tr": "لم يُقرأ (لم توجد نسخة مفتوحة)؛ مستشهَد به عبر الصفّ 12a والمرجع 15 عند دازا وزملائه"
+ },
+ "28df9bdb47af": {
+  "src": "E. Hairer, C. Lubich, G. Wanner, <i>Geometric Numerical Integration</i>, 2nd ed., Springer (2006), §IV.4 (projection methods): cited by the project's code; located, not opened, and not used for content here. The derivation of the projection is <a href=\"#ch-20\">chapter 20</a>'s, which carries its source.",
+  "tr": "E. Hairer, C. Lubich, G. Wanner، <i>Geometric Numerical Integration</i>، الطبعة 2، Springer ‏(2006)، §IV.4 (طرائق الإسقاط): تستشهد به شيفرة المشروع؛ حُدّد موضعه، ولم يُفتح، ولم يُستعمل لمضمونٍ هنا. واشتقاق الإسقاط هو اشتقاق <a href=\"#ch-20\">الفصل 20</a>، الذي يحمل مصدره."
+ },
+ "294fd6594752": {
+  "src": "Wikipedia, \"Kolmogorov–Arnold–Moser theorem\" and \"Poincaré map\"",
+  "tr": "ويكيبيديا، «Kolmogorov–Arnold–Moser theorem» و«Poincaré map»"
+ },
+ "2a547074badc": {
+  "src": "<b>The faint butterfly</b> is the target \\(\\mathbf z_B(t)\\); it fades once the pendulum is held.",
+  "tr": "<b>الفراشة الباهتة</b> هي الهدف \\(\\mathbf z_B(t)\\)؛ وتخبو حين يُمسَك النوّاس."
+ },
+ "2acf282fa125": {
+  "src": "abstract read",
+  "tr": "قُرئ الملخّص"
+ },
+ "2adee9b0e589": {
+  "src": "various, labelled on screen",
+  "tr": "متنوّعة، ومسمّاة على الشاشة"
+ },
+ "30a606309a5c": {
+  "src": "read (part 4, 12 Dec)",
+  "tr": "قُرئ (الجزء 4، 12 ديسمبر)"
+ },
+ "31ddf74a6838": {
+  "src": "time ago at the centre of a dashboard panel (drawn \\(k\\,t_c\\) pixels from the edge, \\(k\\) in pixels per second)",
+  "tr": "الزمن المنقضي عند مركز لوحةٍ في لوحة القياس (مرسوم على بعد \\(k\\,t_c\\) بكسل من الحافّة، \\(k\\) بالبكسل في الثانية)"
+ },
+ "320215b47116": {
+  "src": "<b>read (page)</b>: the page states that it was read by the session that made the measurement;",
+  "tr": "<b>قُرئ (الصفحة)</b>: تذكر الصفحة أنّ الجلسة التي أجرت القياس قرأته؛"
+ },
+ "329b032dfe2f": {
+  "src": "the plane of strikes",
+  "tr": "مستوي الضربات"
+ },
+ "341ae029607f": {
+  "src": "read (ch. 16 thread)",
+  "tr": "قُرئ (خيط الفصل 16)"
+ },
+ "3638521090ad": {
+  "src": "<b>The same arithmetic on two machines.</b> Every map ran on two graphics cards (Kaggle, two T4) by one kernel, and every run was compared with the processor on its own random sample (for example 1 024 strikes, or 512 inside the leaf job): identical unless stated. On the whole grid of the ratio sweeps, 1 036 800 strikes, the graphics-card kernel and the processor agreed on 1 036 799, the last one a single step apart.",
+  "tr": "<b>الحساب نفسه على آلتين.</b> جرت كلّ خريطةٍ على بطاقتَي رسوميات (Kaggle، بطاقتا T4) بنواةٍ واحدة، وقورن كلّ تشغيلٍ بالمعالج على عيّنته العشوائية الخاصّة (مثلًا 1 024 ضربة، أو 512 داخل مهمّة الصفحة): متطابقة ما لم يُذكر غير ذلك. وعلى الشبكة الكاملة لمسوح النسب، 1 036 800 ضربة، اتّفقت نواة بطاقة الرسوميات والمعالج على 1 036 799، والأخيرة بفارق خطوةٍ واحدة."
+ },
+ "365710ea764a": {
+  "src": "<span class=\"psec__n\">C</span>Sources",
+  "tr": "<span class=\"psec__n\">C</span>المصادر"
+ },
+ "3669283b1a93": {
+  "src": "<b>The clock</b>: the free pendulum at real speed; the motor at work and the butterfly at half speed (the butterfly's lower rod turns nine times a second); a new try after a miss at double speed. The physics does not change with the clock, only what one second of film shows.",
+  "tr": "<b>الساعة</b>: النوّاس الحرّ بسرعته الحقيقية؛ والمحرّك أثناء عمله والفراشة بنصف السرعة (القضيب السفلي للفراشة يدور تسع مرّات في الثانية)؛ ومحاولةٌ جديدة بعد الإخفاق بضعف السرعة. الفيزياء لا تتغيّر مع الساعة، بل يتغيّر فقط ما تعرضه ثانيةٌ واحدة من الفيلم."
+ },
+ "37493a17e6c3": {
+  "src": "one lap",
+  "tr": "دورةٌ واحدة"
+ },
+ "374fef645dce": {
+  "src": "<b>cited from the page</b>: taken from the page's own list, not opened here.",
+  "tr": "<b>مستشهَد به من الصفحة</b>: مأخوذ من قائمة الصفحة نفسها، ولم يُفتح هنا."
+ },
+ "3951664efc3c": {
+  "src": "Drew's Campfire, \"Pushing Simulations to the LIMIT to Turn Chaos into Order\" (video)",
+  "tr": "Drew's Campfire، «Pushing Simulations to the LIMIT to Turn Chaos into Order» (فيديو)"
+ },
+ "39d7ce71d6b6": {
+  "src": "the machine, the breathing ellipse, the fixed dome, the strobe islands, the Jacobi ruler",
+  "tr": "الآلة، والقطع الناقص المتنفّس، والقبّة الثابتة، وجزر الوامض، ومسطرة ياكوبي"
+ },
+ "3a2f315076e7": {
+  "src": "Page <a href=\"#fig-20-3\">Figure 20.3</a> (1918)",
+  "tr": "<a href=\"#fig-20-3\">الشكل 20.3</a> في الصفحة (1918)"
+ },
+ "3a70cf739166": {
+  "src": "where \\(\\Delta t_{\\text{frame}}\\) is the model time advanced between two frames and \\(t_{\\text{trail}}\\) the plate's memory, 1.5 s by default. On a slow device a frame advances less model time (B.2.5), and the plate fades by that model time, not by the clock's. After \\(t_{\\text{trail}}\\) of model time an old pass keeps \\(e^{-1} = 37\\ \\%\\) of its light. The exposure becomes colour through",
+  "tr": "حيث \\(\\Delta t_{\\text{frame}}\\) زمن النموذج الذي يتقدّم بين إطارين، و\\(t_{\\text{trail}}\\) ذاكرة اللوح، وهي 1.5 s افتراضيًّا. على جهازٍ بطيء يتقدّم الإطار زمنَ نموذجٍ أقلّ (B.2.5)، ويخبو اللوح بزمن النموذج هذا، لا بزمن الساعة. وبعد \\(t_{\\text{trail}}\\) من زمن النموذج يحتفظ العبور القديم بـ\\(e^{-1} = 37\\ \\%\\) من ضوئه. ويصير التعريض لونًا عبر"
+ },
+ "3a7506389587": {
+  "src": "(Page problem 8.) By <a href=\"#eq-A-2\">(A.2)</a>, by what factor does halving the step cut the energy error of a watch? How many more steps does the watch then take, and why is the trade worth it? <i>Answer:</i> 16; twice as many steps; sixteen times less error for twice the work, because the error falls as the fourth power of the step and the work only as the first.",
+  "tr": "(مسألة الصفحة 8.) بحسب <a href=\"#eq-A-2\">(A.2)</a>، بأيّ عاملٍ يخفّض تنصيفُ الخطوة خطأَ الطاقة في مراقبة؟ وكم خطوةً إضافية تستغرق المراقبة عندئذٍ، ولماذا تستحقّ المقايضة؟ <i>الجواب:</i> 16؛ ضِعف عدد الخطوات؛ خطأٌ أقلّ بستّ عشرة مرّة مقابل ضِعف العمل، لأنّ الخطأ يتناقص بالقوّة الرابعة للخطوة والعمل بالقوّة الأولى فقط."
+ },
+ "3a8d0bdfe14a": {
+  "src": "S. Cabrera, E. D. Leonel, A. C. Marti, \"Regular and chaotic phase space fraction in the double pendulum\", arXiv:2312.13436 (2023), <a href=\"https://arxiv.org/abs/2312.13436\">https://arxiv.org/abs/2312.13436</a>",
+  "tr": "S. Cabrera، E. D. Leonel، A. C. Marti، «Regular and chaotic phase space fraction in the double pendulum»، arXiv:2312.13436 (2023)، <a href=\"https://arxiv.org/abs/2312.13436\">https://arxiv.org/abs/2312.13436</a>"
+ },
+ "3b77e51f9df5": {
+  "src": "Places used",
+  "tr": "المواضع المستعملة"
+ },
+ "3be5e70fe8cc": {
+  "src": "Back matter",
+  "tr": "الملاحق"
+ },
+ "3c0cf16d0f7e": {
+  "src": "<b>Tip path</b>: the pinned pendulum enlarged, with the last 3 s of its tip's path.",
+  "tr": "<b>مسار الطرف</b>: النوّاس المثبَّت مكبَّرًا، مع آخر 3 s من مسار طرفه."
+ },
+ "3c502f67fe4d": {
+  "src": "ch. 2 and Part I pictures",
+  "tr": "الفصل 2 وصور الجزء I"
+ },
+ "3d6456c7d074": {
+  "src": "The elbow's valley (696), <a href=\"#fig-9-1\">Figure 9.1</a> (1107)",
+  "tr": "وادي المرفق (696)، <a href=\"#fig-9-1\">الشكل 9.1</a> (1107)"
+ },
+ "3dc563e69f70": {
+  "src": "The symbolic checks of chapters 0 to 4: <code>part1_checks.py</code> in this folder (0 failures on 12 December 2026, rerun after the cold read); <code>notes/fig13/readability/check_derivations.py</code> checks the page's own equations. Tong's chapters 2 and 3 were read in the cold read from damtp.cam.ac.uk, <a href=\"#ch-4\">chapter 4</a> from the davidtong.org copy (damtp.cam.ac.uk did not answer for it); ChaosBook ch. 5 and 8 from chaosbook.org/chapters; Rafat et al. from arxiv.org/pdf/0812.0393.",
+  "tr": "الفحوص الرمزية للفصول من 0 إلى 4: <code>part1_checks.py</code> في هذا المجلّد (0 إخفاقات في 12 ديسمبر 2026، وأُعيد تشغيله بعد القراءة بعينٍ جديدة)؛ و<code>notes/fig13/readability/check_derivations.py</code> يفحص معادلات الصفحة نفسها. قُرئ الفصلان 2 و3 من تونغ في القراءة بعينٍ جديدة من damtp.cam.ac.uk، و<a href=\"#ch-4\">الفصل 4</a> من نسخة davidtong.org (لم يستجب damtp.cam.ac.uk له)؛ والفصلان 5 و8 من ChaosBook من chaosbook.org/chapters؛ ورفعت وزملاؤه من arxiv.org/pdf/0812.0393."
+ },
+ "3e771427c356": {
+  "src": "gold: pure spin; blue: pure fold",
+  "tr": "الذهبي: دورانٌ خالص؛ الأزرق: طيٌّ خالص"
+ },
+ "3e862665217a": {
+  "src": "sketch",
+  "tr": "رسمٌ تخطيطي"
+ },
+ "3eae0fa7c577": {
+  "src": "The sources used, and how far each was checked.",
+  "tr": "المصادر المستعملة، وإلى أي مدى فُحص كلٌّ منها."
+ },
+ "3f84ef531f9d": {
+  "src": "Symbol",
+  "tr": "الرمز"
+ },
+ "400d73d54c55": {
+  "src": "the picture of spirographs across a sheet of strikes and the twin-distance map (the idea of Fig. 13)",
+  "tr": "صورة رسوم السبيروغراف عبر ورقةٍ من الضربات، وخريطة المسافة بين التوأمين (فكرة الشكل 13)"
+ },
+ "403be50afe5b": {
+  "src": "ch. 18, Data note on the windows",
+  "tr": "الفصل 18، ملاحظة البيانات عن النوافذ"
+ },
+ "403dc35b1bf4": {
+  "src": "<b>The rods</b>: \\(\\theta_1, \\theta_2\\) of the live run. The pen at the tip draws \\(x = l(\\sin\\theta_1 + \\sin\\theta_2)\\), \\(h = -l(\\cos\\theta_1 + \\cos\\theta_2)\\) (<a href=\"#eq-2-2\">(2.2)</a>; \\(h\\) is height, negative below the pin). The trail is the last 0.8 s while the pendulum is free or being searched for, the last two laps once caught.",
+  "tr": "<b>القضيبان</b>: \\(\\theta_1, \\theta_2\\) للتشغيل الحيّ. والقلم عند الطرف يرسم \\(x = l(\\sin\\theta_1 + \\sin\\theta_2)\\)، \\(h = -l(\\cos\\theta_1 + \\cos\\theta_2)\\) (<a href=\"#eq-2-2\">(2.2)</a>؛ \\(h\\) هو الارتفاع، سالبٌ تحت المِفصل). والأثر هو آخر 0.8 s ما دام النوّاس حرًّا أو يُبحث عنه، وآخر دورتين بعد التقاطه."
+ },
+ "40aabf248f0e": {
+  "src": "read in full (ch. 19 thread)",
+  "tr": "قُرئ كاملًا (خيط الفصل 19)"
+ },
+ "412e596580c4": {
+  "src": "E. Ott, C. Grebogi, J. A. Yorke, \"Controlling chaos\", <i>Phys. Rev. Lett.</i> 64 (1990) 1196; open overview: Wikipedia \"Control of chaos\"",
+  "tr": "E. Ott، C. Grebogi، J. A. Yorke، «Controlling chaos»، <i>Phys. Rev. Lett.</i> 64 (1990) 1196؛ عرضٌ مفتوح: ويكيبيديا «Control of chaos»"
+ },
+ "4150189753a8": {
+  "src": "<span class=\"psub__n\">A.1</span>The picture",
+  "tr": "<span class=\"psub__n\">A.1</span>الصورة"
+ },
+ "4171335f2d4f": {
+  "src": "The air-hockey table (613)",
+  "tr": "طاولة الهوكي الهوائي (613)"
+ },
+ "41cde7897d17": {
+  "src": "read (12 Dec 2026), as background",
+  "tr": "قُرئ (12 ديسمبر 2026)، خلفيةً"
+ },
+ "41d0100814cd": {
+  "src": "Butterfly lap drawn in the browser",
+  "tr": "دورة الفراشة المرسومة في المتصفّح"
+ },
+ "43d5f949262d": {
+  "src": "The robust content of <a href=\"#eq-A-2\">(A.2)</a> is the power: halving the step divides the error by 16 and doubles the work.",
+  "tr": "المضمون المتين في <a href=\"#eq-A-2\">(A.2)</a> هو القوّة: تنصيف الخطوة يقسم الخطأ على 16 ويضاعف العمل."
+ },
+ "441fdee7c6e6": {
+  "src": "§III.A.1 eqs. (5)–(8) (Maupertuis), (9)–(11) (Jacobi metric), (12)–(14) and the Theorem after (14); eqs. (26)–(28) (Jacobi equation); text after eq. (58) (two dimensions: Gaussian curvature)",
+  "tr": "§III.A.1 المعادلات (5)–(8) (موبرتوي)، و(9)–(11) (متريّة ياكوبي)، و(12)–(14) والمبرهنة التي تلي (14)؛ والمعادلات (26)–(28) (معادلة ياكوبي)؛ والنصّ بعد المعادلة (58) (بُعدان: انحناء غاوس)"
+ },
+ "442478aba845": {
+  "src": "glow \\(v\\), wine to rose (B.2)",
+  "tr": "التوهّج \\(v\\)، من الخمري إلى الورديّ (B.2)"
+ },
+ "4441503a1324": {
+  "src": "95.8 s, then 958 s",
+  "tr": "95.8 s، ثمّ 958 s"
+ },
+ "464dac07ea6e": {
+  "src": "<b>The two fixed figures of page sec. 9</b> are listed in B.6 (rows 15 and 16).",
+  "tr": "<b>الشكلان الثابتان في القسم 9 من الصفحة</b> مدرجان في B.6 (الصفّان 15 و16)."
+ },
+ "4661f65eb432": {
+  "src": "<a href=\"#film-14\">Film 14</a>, \"One kick, one map, one book\", 6:22 (1666)",
+  "tr": "<a href=\"#film-14\">الفيلم 14</a>، «ضربةٌ واحدة، خريطةٌ واحدة، كتابٌ واحد»، 6:22 (1666)"
+ },
+ "46886e7526ba": {
+  "src": "cited from the page (sec. 14, 25)",
+  "tr": "مستشهَد به من الصفحة (القسمان 14 و25)"
+ },
+ "46b005909e66": {
+  "src": "Chapter",
+  "tr": "الفصل"
+ },
+ "47a9c226739f": {
+  "src": "K. J. Åström, K. Furuta, \"Swinging up a pendulum by energy control\", <i>Automatica</i> 36 (2000) 287–295; the 1996 conference version, <a href=\"https://www.control.utoronto.ca/~broucke/ece1653s/Intro/ast_fur96.pdf\">https://www.control.utoronto.ca/~broucke/ece1653s/Intro/ast_fur96.pdf</a>",
+  "tr": "K. J. Åström، K. Furuta، «Swinging up a pendulum by energy control»، <i>Automatica</i> 36 (2000) 287–295؛ ونسخة المؤتمر لعام 1996، <a href=\"https://www.control.utoronto.ca/~broucke/ece1653s/Intro/ast_fur96.pdf\">https://www.control.utoronto.ca/~broucke/ece1653s/Intro/ast_fur96.pdf</a>"
+ },
+ "47e20e17ee5a": {
+  "src": "across \\(t\\), s, log; up share, %",
+  "tr": "أفقيًّا \\(t\\)، s، لوغاريتمي؛ وعموديًّا الحصّة، %"
+ },
+ "480e6a925def": {
+  "src": "circles: the three energies \\(\\mu\\lambda\\), \\(1 + 2\\mu\\) (dashed), \\(1 + 2\\mu + \\mu\\lambda\\), in \\(m_1 g l_1\\); two lines at \\(\\pm\\chi_s\\), \\(\\cos^2\\chi_s = I_f/I_s\\)",
+  "tr": "الدوائر: الطاقات الثلاث \\(\\mu\\lambda\\)، \\(1 + 2\\mu\\) (متقطّعة)، \\(1 + 2\\mu + \\mu\\lambda\\)، بوحدة \\(m_1 g l_1\\)؛ وخطّان عند \\(\\pm\\chi_s\\)، \\(\\cos^2\\chi_s = I_f/I_s\\)"
+ },
+ "49ac9d65f9fb": {
+  "src": "<span class=\"psub__n\">B.6</span>Register of figures and stations",
+  "tr": "<span class=\"psub__n\">B.6</span>سجلّ الأشكال والمحطّات"
+ },
+ "4a420a2cb87d": {
+  "src": "Fig. 13, the sheet (432)",
+  "tr": "الشكل 13، الورقة (432)"
+ },
+ "4a9d32ce91c9": {
+  "src": "1 chaos",
+  "tr": "1 الفوضى"
+ },
+ "4b283d7bf52d": {
+  "src": "T/2400 = 1.108 ms",
+  "tr": "T/2400 = 1.108 ms"
+ },
+ "4c183ef9dc5c": {
+  "src": "a clock hand sweeps 0.3 to 958 s; a strobe makes a section; the map stands up as a wall",
+  "tr": "عقرب ساعة يمسح من 0.3 إلى 958 s؛ والوامض يصنع مقطعًا؛ والخريطة تنتصب جدارًا"
+ },
+ "4c35af7ddc98": {
+  "src": "<a href=\"#film-13\">Film 13</a>, \"A ruler for the pendulum\", 9:03 (1741)",
+  "tr": "<a href=\"#film-13\">الفيلم 13</a>، «مسطرةٌ للنوّاس»، 9:03 (1741)"
+ },
+ "4d0adbdbc35d": {
+  "src": "ch. 17",
+  "tr": "الفصل 17"
+ },
+ "50b646256d40": {
+  "src": "statement of KAM; a periodic orbit is stable if and only if the fixed point of its Poincaré map is",
+  "tr": "نصّ مبرهنة KAM؛ يكون المدار الدوري مستقرًّا إذا وفقط إذا كانت النقطة الثابتة لتطبيق بوانكاريه الخاصّ به مستقرّة"
+ },
+ "527e26a02527": {
+  "src": "J. S. W. Lamb, J. A. G. Roberts, \"Time-reversal symmetry in dynamical systems: a survey\", <i>Physica D</i> 112 (1998) 1; abstract <a href=\"https://www.imperial.ac.uk/~jswlamb/papers/survey.abs\">https://www.imperial.ac.uk/~jswlamb/papers/survey.abs</a>",
+  "tr": "J. S. W. Lamb، J. A. G. Roberts، «Time-reversal symmetry in dynamical systems: a survey»، <i>Physica D</i> 112 (1998) 1؛ الملخّص <a href=\"https://www.imperial.ac.uk/~jswlamb/papers/survey.abs\">https://www.imperial.ac.uk/~jswlamb/papers/survey.abs</a>"
+ },
+ "53d71d97a1a3": {
+  "src": "ch. 5 \"Cycle stability\" §5.2.1, §5.3.1, <a href=\"#s-5-4\">§5.4</a>, <a href=\"#s-5-5\">§5.5</a>, fig. 5.2; ch. 6 \"Lyapunov exponents\" <a href=\"#s-6-1\">§6.1</a> (rotation matrices), <a href=\"#s-6-2\">§6.2</a> eqs. (6.5)–(6.11), remark 6.1; ch. 8 \"Hamiltonian dynamics\" <a href=\"#s-8-4\">§8.4</a> eq. (8.21) (if Λ is a multiplier of a symplectic map, so is 1/Λ), <a href=\"#s-8-5\">§8.5</a> eq. (8.24); ch. 16 \"Fixed points, and how to get them\" eq. <a href=\"#eq-16-2\">(16.2)</a>, <a href=\"#s-16-3\">§16.3</a>; chapter on Poincaré sections",
+  "tr": "الفصل 5 «Cycle stability» §5.2.1، §5.3.1، <a href=\"#s-5-4\">§5.4</a>، <a href=\"#s-5-5\">§5.5</a>، الشكل 5.2؛ الفصل 6 «Lyapunov exponents» <a href=\"#s-6-1\">§6.1</a> (مصفوفات الدوران)، <a href=\"#s-6-2\">§6.2</a> المعادلات (6.5)–(6.11)، الملاحظة 6.1؛ الفصل 8 «Hamiltonian dynamics» <a href=\"#s-8-4\">§8.4</a> المعادلة (8.21) (إذا كان Λ مضاعِفًا لتطبيقٍ سِمبلِكتي فكذلك 1/Λ)، <a href=\"#s-8-5\">§8.5</a> المعادلة (8.24)؛ الفصل 16 «Fixed points, and how to get them» المعادلة <a href=\"#eq-16-2\">(16.2)</a>، <a href=\"#s-16-3\">§16.3</a>؛ والفصل الخاصّ بمقاطع بوانكاريه"
+ },
+ "543b779b9b81": {
+  "src": "ch. 18",
+  "tr": "الفصل 18"
+ },
+ "5520c2e7fd77": {
+  "src": "\\(d_B &gt; 1\\) (slip) → miss; held until <i>Let go</i> → 5",
+  "tr": "\\(d_B &gt; 1\\) (انفلات) ← إخفاق؛ يبقى ممسوكًا حتى <i>أفلِت</i> ← 5"
+ },
+ "55778b190be4": {
+  "src": "The shape station (#shapes; interface text of page secs. 9 and 53)",
+  "tr": "محطّة الأشكال (#shapes؛ نصّ الواجهة في القسمين 9 و53 من الصفحة)"
+ },
+ "55d4a352eabc": {
+  "src": "read (ch. 17 thread, full text)",
+  "tr": "قُرئ (خيط الفصل 17، النصّ الكامل)"
+ },
+ "568cd26cee49": {
+  "src": "Controller, integration inside a control step",
+  "tr": "المتحكّم، التكامل داخل خطوة التحكّم"
+ },
+ "56d316bd0f40": {
+  "src": "share parted within 31.9 s on each of the 48 maps of the \\(\\mu\\lambda = 1\\) line; dashed: equal rods",
+  "tr": "الحصّة التي افترقت خلال 31.9 s في كلّ خريطة من الخرائط الـ48 لخطّ \\(\\mu\\lambda = 1\\)؛ المتقطّع: قضيبان متساويان"
+ },
+ "579650751225": {
+  "src": "<b>The pinned pendulum.</b> The page opens with the butterfly's strike \\((p_1, p_2) = (3.557, 12.211)\\) kg·m²/s pinned; a tap on a cell pins another. A ring marks the pinned strike. Dragging the ring strikes the pinned pendulum afresh at the strike under the finger, about eleven times a second, anywhere on the sheet; a strike within 8 % of a cell of its centre takes that cell. The panel shows the strike, \\(K\\), the map's \\(v\\) at that strike and the part of the eye it lies in, rewritten at most four times a second. The small picture has three views:",
+  "tr": "<b>النوّاس المثبَّت.</b> تُفتح الصفحة وضربة الفراشة \\((p_1, p_2) = (3.557, 12.211)\\) kg·m²/s مثبَّتة؛ ونقرةٌ على خليّةٍ تثبّت غيرها. وتعلّم حلقةٌ الضربةَ المثبَّتة. وسحب الحلقة يضرب النوّاس المثبَّت من جديد بالضربة التي تحت الإصبع، نحو إحدى عشرة مرّةً في الثانية، في أيّ مكانٍ من الورقة؛ والضربة التي تقع في حدود 8 % من خليّةٍ حول مركزها تأخذ تلك الخليّة. وتعرض اللوحة الضربةَ، و\\(K\\)، وقيمة الخريطة \\(v\\) عند تلك الضربة، وجزء العين الذي تقع فيه، وتُعاد كتابتها أربع مرّاتٍ في الثانية على الأكثر. وللصورة الصغيرة ثلاثة مناظر:"
+ },
+ "58db6e59226e": {
+  "src": "<b>1/1200 s = 0.833 ms</b> (twice the base step)",
+  "tr": "<b>1/1200 s = 0.833 ms</b> (ضِعف الخطوة الأساسية)"
+ },
+ "58e0c1401ae5": {
+  "src": "§2 eqs. (9)–(22) (non-dimensional equations); §4 (for a given mass ratio the chaotic fraction is largest at equal lengths); abstract (an exponential law for the chaotic fraction explored as a hypothesis)",
+  "tr": "§2 المعادلات (9)–(22) (المعادلات اللابُعدية)؛ §4 (لنسبة كتلتين معطاة تكون الحصّة الفوضوية أكبر ما يمكن عند تساوي الطولين)؛ الملخّص (قانونٌ أسّي للحصّة الفوضوية مدروسٌ بوصفه فرضية)"
+ },
+ "58f02719f447": {
+  "src": "Twelve strikes of 20 J (642)",
+  "tr": "اثنتا عشرة ضربة من 20 J (642)"
+ },
+ "5932825260c5": {
+  "src": "abstract read (part 6, 12 Dec)",
+  "tr": "قُرئ الملخّص (الجزء 6، 12 ديسمبر)"
+ },
+ "5a45d45440e2": {
+  "src": "None beyond the page and the code: this appendix describes the apparatus. The mirror symmetry is derived here from the energy <a href=\"#eq-1-13\">(1.13)</a>; <a href=\"#ch-1\">chapter 1</a> owns the fact.",
+  "tr": "لا شيء غير الصفحة والشيفرة: هذا الملحق يصف الأدوات. والتناظر المرآتي مشتقٌّ هنا من الطاقة <a href=\"#eq-1-13\">(1.13)</a>؛ و<a href=\"#ch-1\">الفصل 1</a> هو صاحب هذه الحقيقة."
+ },
+ "5a69ee1b99ec": {
+  "src": "read (derivation check)",
+  "tr": "قُرئ (تدقيق الاشتقاق)"
+ },
+ "5ae26eea01f3": {
+  "src": "K. J. Åström and K. Furuta, \"Swinging up a pendulum by energy control\", <i>Automatica</i> 36 (2000) 287–295: <a href=\"https://doi.org/10.1016/S0005-1098(99)00140-5\">doi:10.1016/S0005-1098(99)00140-5</a>.",
+  "tr": "K. J. Åström وK. Furuta، «Swinging up a pendulum by energy control»، <i>Automatica</i> 36 (2000) 287–295: <a href=\"https://doi.org/10.1016/S0005-1098(99)00140-5\">doi:10.1016/S0005-1098(99)00140-5</a>."
+ },
+ "5baeecd07738": {
+  "src": "Used in",
+  "tr": "يُستعمل في"
+ },
+ "5c678fa01ee2": {
+  "src": "ch. 15",
+  "tr": "الفصل 15"
+ },
+ "5d32c5eeb1a7": {
+  "src": "2 pump, steer",
+  "tr": "⁧2 الضخّ والتوجيه⁩"
+ },
+ "5f66d70b3cd4": {
+  "src": "<span class=\"psub__n\">A.4</span>Is the step small enough?",
+  "tr": "<span class=\"psub__n\">A.4</span>هل الخطوة صغيرةٌ بما يكفي؟"
+ },
+ "5f9c7e69bbc8": {
+  "src": "read / located (derivation check)",
+  "tr": "قُرئ / حُدّد موضعه (تدقيق الاشتقاق)"
+ },
+ "5fb004d20cf0": {
+  "src": "The shape station (#shapes)",
+  "tr": "محطّة الأشكال (#shapes)"
+ },
+ "60045e7f9f47": {
+  "src": "\\(X\\) across, \\(Y\\) up, in \\(\\sqrt{m_1 g l_1}\\); each window reaches 16 times the top energy at its edge",
+  "tr": "\\(X\\) أفقيًّا، و\\(Y\\) عموديًّا، بوحدة \\(\\sqrt{m_1 g l_1}\\)؛ وكلّ نافذة تبلغ عند حافّتها 16 ضعف طاقة القمّة"
+ },
+ "60969b14fe02": {
+  "src": "The chapter column says where each picture belongs in the rewritten story; it follows the section-to-chapter table of parts.md (Inference where a figure sits outside a numbered section). The numbers in brackets are lines of the page's source (Data note B.1).",
+  "tr": "يبيّن عمود الفصل أين تنتمي كلّ صورة في القصّة المعاد كتابتها؛ ويتبع جدولَ مطابقة الأقسام بالفصول في parts.md (استنتاجٌ حيث يقع الشكل خارج قسمٍ مرقَّم). والأرقام بين القوسين أسطرٌ من مصدر الصفحة (ملاحظة البيانات B.1)."
+ },
+ "6104bba343ed": {
+  "src": "radius and angular rate of the drawing wheel",
+  "tr": "نصف قطر عجلة الرسم ومعدّلها الزاوي"
+ },
+ "614171a72b49": {
+  "src": "G. J. Sussman, J. Wisdom, <i>Structure and Interpretation of Classical Mechanics</i> (SICM)",
+  "tr": "G. J. Sussman، J. Wisdom، <i>Structure and Interpretation of Classical Mechanics</i> (SICM)"
+ },
+ "62b07f07d51c": {
+  "src": "across \\(t_w\\), s; up share, %",
+  "tr": "أفقيًّا \\(t_w\\)، s؛ وعموديًّا الحصّة، %"
+ },
+ "635ba1167344": {
+  "src": "All of the story's motions are computed by fourth-order Runge–Kutta in 64-bit arithmetic: live at 1/4500 s, on the bench at 1/9000 s; the glow map and the first parting-time map A1 at 1/2400 s; <b>every parting-time map after A1 (window map, leaf, rings; chapters 15 to 18) at 1/1200 s</b>; the disc map of <a href=\"#ch-20\">chapter 20</a> at 1/2400 s with an energy projection; the controller at 1.108 ms in four sub-steps; offline searches adaptively (DOP853). One step's error is of size \\(\\Delta t^5\\), a watch's of size \\(\\Delta t^4\\); the growth of the energy error in proportion to the watch is an assumption, the power \\(\\Delta t^4\\) is not. 32-bit arithmetic gets the verdict wrong on half the strikes. Every stored map was spot-checked on a second machine (a random sample per run) and by a second integrator (400 strikes per data set: 1 200 of 1 200 agree).",
+  "tr": "كلّ حركات القصّة تُحسب بطريقة رونغه–كوتا من المرتبة الرابعة بحسابٍ من 64 بتًّا: حيّةً عند 1/4500 s، وعلى المنضدة عند 1/9000 s؛ وخريطة التوهّج وأوّل خريطةٍ لزمن الافتراق A1 عند 1/2400 s؛ و<b>كلّ خريطةٍ لزمن الافتراق بعد A1 (خريطة النافذة، الصفحة، الحلقات؛ الفصول 15 إلى 18) عند 1/1200 s</b>؛ وخريطة القرص في <a href=\"#ch-20\">الفصل 20</a> عند 1/2400 s مع إسقاطٍ للطاقة؛ والمتحكّم عند 1.108 ms بأربع خطواتٍ فرعية؛ والبحوث غير المتّصلة بخطوةٍ متكيّفة (DOP853). خطأ الخطوة الواحدة بحجم \\(\\Delta t^5\\)، وخطأ المراقبة بحجم \\(\\Delta t^4\\)؛ ونموّ خطأ الطاقة بالتناسب مع المراقبة افتراض، أمّا القوّة \\(\\Delta t^4\\) فليست كذلك. والحساب بـ32 بتًّا يخطئ الحكم في نصف الضربات. وفُحصت كلّ خريطةٍ مخزَّنة بالعيّنة على آلةٍ ثانية (عيّنةٌ عشوائية لكلّ تشغيل) وبطريقة تكاملٍ ثانية (400 ضربةٍ لكلّ مجموعة بيانات: 1 200 من 1 200 متّفقة)."
+ },
+ "64d59d19b1d5": {
+  "src": "<b>What each drawn thing is</b> (Fact: page sec. 37).",
+  "tr": "<b>ما يمثّله كلّ شيء مرسوم</b> (حقيقة: القسم 37 من الصفحة)."
+ },
+ "64db3b1a1322": {
+  "src": "D. Tong, <i>Classical Dynamics</i> (Cambridge lecture notes), <a href=\"https://www.damtp.cam.ac.uk/user/tong/dynamics.html\">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a> (read from the davidtong.org copies of chapters 2 and 4)",
+  "tr": "D. Tong، <i>Classical Dynamics</i> (ملاحظات محاضرات كامبريدج)، <a href=\"https://www.damtp.cam.ac.uk/user/tong/dynamics.html\">https://www.damtp.cam.ac.uk/user/tong/dynamics.html</a> (قُرئ من نسخ davidtong.org للفصلين 2 و4)"
+ },
+ "651a4e5064d8": {
+  "src": "<b>Atlas.</b> The fourteen closed curves of the orbit hunt (<a href=\"#ch-12\">chapter 12</a>): ten closed rosettes and four butterflies. Choosing one sets equal rods under \\(g = 9.8\\) m/s², puts that strike on the centre of a cell, pins it, and shows 1 kg·m²/s of \\(p_2\\) either side, so the neighbours show how the curve opens when the strike is slightly off.",
+  "tr": "<b>الأطلس.</b> المنحنيات المغلقة الأربعة عشر لصيد المدارات (<a href=\"#ch-12\">الفصل 12</a>): عشر ورودٍ مغلقة وأربع فراشات. واختيار أحدها يضبط قضيبين متساويين تحت \\(g = 9.8\\) m/s²، ويضع تلك الضربة في مركز خليّة، ويثبّتها، ويعرض 1 kg·m²/s من \\(p_2\\) على كلّ جانب، فتُظهر الجارات كيف ينفتح المنحني حين تنحرف الضربة قليلًا."
+ },
+ "656043f2c339": {
+  "src": "<i>V</i>The parting time",
+  "tr": "<i>V</i>زمن الافتراق"
+ },
+ "656e10f10811": {
+  "src": "ch. 6",
+  "tr": "الفصل 6"
+ },
+ "65cda7d7edd5": {
+  "src": "<b>The controller as it runs.</b> While the catch runs, the controller computes a torque every control step of 1.108 ms from the law of its phase, holds it, and integrates over the step with four RK4 sub-steps of 0.277 ms; the state is recorded every four steps for the drawing. The run integrates 0.15 s ahead of the film's clock, so a press is answered at once; the motion is computed as you watch, never replayed (Fact: page sec. 35; the phases and laws are <a href=\"#ch-14\">chapter 14</a>). Before it starts, the browser integrates the butterfly from its strike and stores its 2 401 states, finds the linear response of one control step by central differences (\\(10^{-6}\\) in the state, \\(10^{-3}\\) N m in the torque), and iterates the gain recursion of <a href=\"#ch-14\">chapter 14</a> round the lap until it changes by less than \\(10^{-9}\\) of itself per lap, about 0.1 s in all.",
+  "tr": "<b>المتحكّم أثناء عمله.</b> أثناء جريان الالتقاط يحسب المتحكّم عزمًا في كلّ خطوة تحكّمٍ من 1.108 ms من قانون مرحلته، ويثبّته، ويكامل على الخطوة بأربع خطواتٍ فرعية من RK4 كلٌّ منها 0.277 ms؛ وتُسجَّل الحالة كلّ أربع خطواتٍ للرسم. ويكامل التشغيل متقدّمًا 0.15 s على ساعة الفيلم، فيُجاب الضغط فورًا؛ وتُحسب الحركة وأنت تشاهد، ولا تُعاد أبدًا (حقيقة: الصفحة، القسم 35؛ والمراحل والقوانين في <a href=\"#ch-14\">الفصل 14</a>). وقبل أن يبدأ، يكامل المتصفّح الفراشة من ضربتها ويخزّن حالاتها الـ2 401، ويجد الاستجابة الخطّية لخطوة تحكّمٍ واحدة بالفروق المركزية (\\(10^{-6}\\) في الحالة، و\\(10^{-3}\\) N m في العزم)، ويكرّر علاقة الكسب التراجعية في <a href=\"#ch-14\">الفصل 14</a> حول الدورة حتى يتغيّر بأقلّ من \\(10^{-9}\\) من نفسه في كلّ دورة، نحو 0.1 s إجمالًا."
+ },
+ "66409c495bb1": {
+  "src": "<b>The glow map.</b> At a step of 0.05/30 s, the step our first map took over from 2swap's description of his renderer (Data note A.2), the highest-energy corner of the map showed twin divergence that was the integrator's, not the pendulum's. For the corner strike \\(\\mathbf p = (-34, 19)\\) the twins' mean gap was \\(2.35\\times10^{-2}\\) at that step, \\(9.13\\times10^{-4}\\) at a quarter of it, and \\(9.10\\times10^{-4}\\) at a sixteenth (Fact: Data note A.2, 8 November 2026). A quarter of the step was taken: the answer had stopped changing.",
+  "tr": "<b>خريطة التوهّج.</b> بخطوة 0.05/30 s، وهي الخطوة التي أخذتها خريطتنا الأولى من وصف 2swap لبرنامج الرسم عنده (ملاحظة البيانات A.2)، أظهرت الزاوية الأعلى طاقةً من الخريطة تباعدًا بين التوأمين مصدره طريقة التكامل، لا النوّاس. ولضربة الزاوية \\(\\mathbf p = (-34, 19)\\) كان متوسّط الفجوة بين التوأمين \\(2.35\\times10^{-2}\\) بتلك الخطوة، و\\(9.13\\times10^{-4}\\) بربعها، و\\(9.10\\times10^{-4}\\) بجزءٍ من ستّة عشر منها (حقيقة: ملاحظة البيانات A.2، 8 نوفمبر 2026). فأُخذ ربع الخطوة: إذ كان الجواب قد كفّ عن التغيّر."
+ },
+ "667bc06f18c4": {
+  "src": "across \\(p_1\\) ±35.56, up \\(p_2\\) ±20, kg·m²/s",
+  "tr": "أفقيًّا \\(p_1\\) ±35.56، وعموديًّا \\(p_2\\) ±20، kg·m²/s"
+ },
+ "66ede0e36dcb": {
+  "src": "Trunk windows (edges of the four trunks)",
+  "tr": "نوافذ الجذوع (حوافّ الجذوع الأربعة)"
+ },
+ "66f61638b7b8": {
+  "src": "<b>A cell's drawing.</b> The path of that pendulum's tip <a href=\"#eq-2-2\">(2.2)</a>, in metres, with the pin at the cell's centre; 2 m, the full reach of the two rods, is 0.4 of the cell's shorter side. The button <b>Rods</b> draws the two rods themselves.",
+  "tr": "<b>رسم الخليّة.</b> مسار طرف ذلك النوّاس <a href=\"#eq-2-2\">(2.2)</a>، بالأمتار، والمِفصل في مركز الخليّة؛ و2 m، المدى الكامل للقضيبين، تساوي 0.4 من الضلع الأقصر للخليّة. والزرّ <b>القضيبان</b> يرسم القضيبين نفسيهما."
+ },
+ "6864c366e688": {
+  "src": "the width of the chaotic layer near a separatrix; the slowly pulsating separatrix",
+  "tr": "عرض الطبقة الفوضوية قرب المنحني الفاصل؛ والمنحني الفاصل النابض ببطء"
+ },
+ "6867097beccd": {
+  "src": "<b>An independent integrator.</b> An integrator written from a separate derivation of the equations recomputed 400 random parted strikes of the window map, 400 states of the leaf to 319 s and 400 ring strikes to 958 s: 1 200 of 1 200 part at exactly the stored step, and the not-parted ones stay not parted. Every share printed in the films was recounted from the arrays, and 17 of 17 stored files match their SHA-256 fingerprint.",
+  "tr": "<b>طريقة تكاملٍ مستقلّة.</b> طريقة تكاملٍ كُتبت من اشتقاقٍ منفصل للمعادلات أعادت حساب 400 ضربةٍ مفترقة عشوائية من خريطة النافذة، و400 حالةٍ من الصفحة حتى 319 s، و400 ضربةٍ من الحلقات حتى 958 s: 1 200 من 1 200 تفترق عند الخطوة المخزَّنة تمامًا، وغير المفترقة تبقى غير مفترقة. وأُعيد عدّ كلّ حصّةٍ مطبوعة في الأفلام من المصفوفات، و17 من 17 ملفًّا مخزَّنًا تطابق بصمة SHA-256 الخاصّة بها."
+ },
+ "686eaaecbd55": {
+  "src": "How the page computes, the register from equation to screen, and the sources.",
+  "tr": "كيف تحسب الصفحة، والسجلّ من المعادلة إلى الشاشة، والمصادر."
+ },
+ "690e58f4196a": {
+  "src": "<b>Long watches and the energy.</b> The pendulum has no friction, so its energy must stay what the strike gave it; any change is the computer's own error. At 1/1200 s without projection, plain RK4 lost up to 0.4 % of the energy in 300 s at 600 J and 2.5 % in 2000 s (Fact: Data note A.2). Two remedies were taken for the disc map: half the step, 1/2400 s, which by <a href=\"#eq-A-2\">(A.2)</a> divides the error by 16, and after every step a projection of the state back onto its own energy, one Newton step along the gradient of \\(H\\) (derived in <a href=\"#ch-20\">chapter 20</a> <a href=\"#eq-20-3\">(20.3)</a>). Together they held the energy error to about \\(2\\times10^{-12}\\) in the checks and to \\(3.8\\times10^{-11}\\) after 2000 s of the disc map, and the twin gap agreed with a check run at 1/9600 s, a quarter of the run's step, to 0.03 in its base-10 logarithm (Fact: Data note A.2; page sec. 54). The records do not say whether the two energy errors are in joules or relative to the strike's energy (Open); either way they are millions of times smaller than the 0.4 % they replace. The projection does not hold the twins together: each twin is moved onto <i>its own</i> energy, which differs from its partner's by the twin's head start (<a href=\"#ch-20\">chapter 20</a>).",
+  "tr": "<b>المراقبات الطويلة والطاقة.</b> لا احتكاك في النوّاس، فيجب أن تبقى طاقته كما أعطته إيّاها الضربة؛ وأيّ تغيّرٍ هو خطأ الحاسوب نفسه. عند 1/1200 s من دون إسقاط، فقدت RK4 العادية ما يصل إلى 0.4 % من الطاقة في 300 s عند 600 J، و2.5 % في 2000 s (حقيقة: ملاحظة البيانات A.2). وأُخذ علاجان لخريطة القرص: نصف الخطوة، 1/2400 s، الذي يقسم الخطأ على 16 بحسب <a href=\"#eq-A-2\">(A.2)</a>، وبعد كلّ خطوةٍ إسقاطٌ للحالة عائدًا إلى طاقتها هي، خطوة نيوتن واحدة على امتداد تدرّج \\(H\\) (مشتقّة في <a href=\"#ch-20\">الفصل 20</a> <a href=\"#eq-20-3\">(20.3)</a>). وقد أبقيا معًا خطأ الطاقة عند نحو \\(2\\times10^{-12}\\) في الفحوص وعند \\(3.8\\times10^{-11}\\) بعد 2000 s من خريطة القرص، واتّفقت فجوة التوأمين مع تشغيلٍ فاحص عند 1/9600 s، ربع خطوة التشغيل، في حدود 0.03 في لوغاريتمها ذي الأساس 10 (حقيقة: ملاحظة البيانات A.2؛ الصفحة، القسم 54). ولا تذكر السجلّات هل خطآ الطاقة بالجول أم نسبةً إلى طاقة الضربة (مفتوح)؛ وفي الحالتين هما أصغر بملايين المرّات من الـ0.4 % التي يحلّان محلّها. ولا يُبقي الإسقاط التوأمين معًا: فكلّ توأمٍ يُنقل إلى طاقته <i>هو</i>، التي تختلف عن طاقة شريكه بفارق البداية الذي أُعطيه التوأم (<a href=\"#ch-20\">الفصل 20</a>)."
+ },
+ "698ecc22cbfa": {
+  "src": "What is not sourced",
+  "tr": "ما ليس له مصدر"
+ },
+ "6abf1ea0e126": {
+  "src": "The <b>phase machine</b> has five phases (page Fig. 1 of sec. 35; register row 18). It is stepped every control step of \\(t_{\\text{lap}}/2400 = 1.108\\) ms, with the torque held over the step and integrated by four Runge–Kutta sub-steps of 0.277 ms:",
+  "tr": "لـ<b>آلة المراحل</b> خمس مراحل (الشكل 1 من القسم 35 في الصفحة؛ الصفّ 18 من السجلّ). وتُخطى في كلّ خطوة تحكّم مدّتها \\(t_{\\text{lap}}/2400 = 1.108\\) ms، مع إبقاء العزم ثابتًا طوال الخطوة وتكاملها بأربع خطوات فرعية من رونغه–كوتا مدّة كلٍّ منها 0.277 ms:"
+ },
+ "6b46aaba1f74": {
+  "src": "Page <a href=\"#fig-20-4\">Figure 20.4</a>, film \"The eye, in time\", 3:15 (1923)",
+  "tr": "<a href=\"#fig-20-4\">الشكل 20.4</a> في الصفحة، فيلم «العين في الزمن»، 3:15 (1923)"
+ },
+ "6bb0345b494f": {
+  "src": "weight (blue) and air cushion (gold) cancel; blows in the table's plane",
+  "tr": "الوزن (بالأزرق) والوسادة الهوائية (بالذهبي) يلغي أحدهما الآخر؛ والضربات في مستوي الطاولة"
+ },
+ "6c454b6366bf": {
+  "src": "ellipses at \\(mgl\\), \\(3mgl\\) (dashed), \\(4mgl\\); blue: the fold-through lines",
+  "tr": "قطوعٌ ناقصة عند \\(mgl\\)، \\(3mgl\\) (متقطّع)، \\(4mgl\\)؛ الأزرق: خطوط الانطواء حتى النهاية"
+ },
+ "6c4f0833daee": {
+  "src": "Energy rings (the wall, the tree)",
+  "tr": "حلقات الطاقة (الجدار، الشجرة)"
+ },
+ "6cfb95a00102": {
+  "src": "Floquet solutions and the monodromy of a periodic coefficient; box counting (to say what the nearest-neighbour test is not); \\(f \\sim \\varepsilon^\\gamma\\), \\(D_0 = N - \\gamma\\)",
+  "tr": "حلول فلوكيه ومونودرومي المعامل الدوري؛ عدّ الصناديق (لبيان ما ليس عليه اختبار الجار الأقرب)؛ \\(f \\sim \\varepsilon^\\gamma\\)، \\(D_0 = N - \\gamma\\)"
+ },
+ "6d71791456ce": {
+  "src": "stability from one lap of the linearised motion; its marks are in the page's legend, not described here",
+  "tr": "الاستقرار من دورةٍ واحدة للحركة المخطَّطة؛ وعلاماته في مفتاح الصفحة، ولا تُوصف هنا"
+ },
+ "6da13addb000": {
+  "src": "Source",
+  "tr": "المصدر"
+ },
+ "6e4addbcf299": {
+  "src": "<b>The sheet stops while it is off the screen</b>, and on a slow device it runs slower than real time rather than skipping steps, so the time \\(t\\) under the figure is the model's time, not the clock's.",
+  "tr": "<b>تتوقّف الورقة ما دامت خارج الشاشة</b>، وعلى جهازٍ بطيء تجري أبطأ من الزمن الحقيقي بدل أن تتخطّى خطوات، لذا فالزمن \\(t\\) تحت الشكل هو زمن النموذج، لا زمن الساعة."
+ },
+ "6e63d6aa7d74": {
+  "src": "Three moves (660)",
+  "tr": "ثلاث حركات (660)"
+ },
+ "6e687d8f2174": {
+  "src": "one closed drawing at a time with its facts",
+  "tr": "رسمٌ مغلق واحد في كلّ مرّة مع حقائقه"
+ },
+ "6f10b052f10f": {
+  "src": "H. R. Dullin, \"Melnikov's method applied to the double pendulum\", <i>Z. Phys. B</i> 93 (1994) 521–528, <a href=\"https://link.springer.com/doi/10.1007/BF01314257\">https://link.springer.com/doi/10.1007/BF01314257</a>; preprint <a href=\"https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf\">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a>",
+  "tr": "H. R. Dullin، «Melnikov's method applied to the double pendulum»، <i>Z. Phys. B</i> 93 (1994) 521–528، <a href=\"https://link.springer.com/doi/10.1007/BF01314257\">https://link.springer.com/doi/10.1007/BF01314257</a>؛ المسوّدة <a href=\"https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf\">https://secure.maths.usyd.edu.au/u/dullin/preprints/dopePRELIM.pdf</a>"
+ },
+ "700c333f0039": {
+  "src": "the energy law and its Lyapunov function \\((E - E_0)^2/2\\); combining energy control with a catching controller; 1996 version §3 \"Energy control\", eqs. (3)–(4)",
+  "tr": "قانون الطاقة ودالّة ليابونوف الخاصّة به \\((E - E_0)^2/2\\)؛ والجمع بين التحكّم بالطاقة ومتحكّمٍ للالتقاط؛ نسخة 1996 §3 «Energy control»، المعادلتان (3)–(4)"
+ },
+ "702b201c4b40": {
+  "src": "Phyein Usul",
+  "tr": "Phyein Usul"
+ },
+ "7049625453a0": {
+  "src": "<i>III</i>Hard strikes, other rods, the tip",
+  "tr": "<i>III</i>الضربات القويّة، وقضبانٌ أخرى، والطرف"
+ },
+ "7110807d4920": {
+  "src": "<span class=\"psec__n\">A</span>How the page computes",
+  "tr": "<span class=\"psec__n\">A</span>كيف تحسب الصفحة"
+ },
+ "719b025adcd0": {
+  "src": "The catch station (#catch; page sec. 37 and the program of sec. 35)",
+  "tr": "محطّة الالتقاط (#catch؛ القسم 37 من الصفحة وبرنامج القسم 35)"
+ },
+ "721018e7bcc0": {
+  "src": "A momentum of 20 kg m²/s is stored with 7 significant digits. What is the smallest change it can show, compared with a twin offset of \\(10^{-4}\\)? <i>Answer:</i> about \\(2\\times10^{-6}\\), one fiftieth of the offset.",
+  "tr": "زخمٌ قدره 20 kg m²/s يُخزَّن بـ7 أرقامٍ معنوية. ما أصغر تغيّرٍ يمكن أن يُظهره، مقارنةً بإزاحة توأمٍ قدرها \\(10^{-4}\\)؟ <i>الجواب:</i> نحو \\(2\\times10^{-6}\\)، أي جزءٌ من خمسين من الإزاحة."
+ },
+ "72fae44f2850": {
+  "src": "Wikipedia, \"Runge–Kutta methods\", section \"The Runge–Kutta method\" (the classical RK4 formula, its Butcher tableau with weights 1/6, 1/3, 1/3, 1/6, and \"the local truncation error is on the order of O(h⁵), while the total accumulated error is on the order of O(h⁴)\"), opened 12 December 2026.",
+  "tr": "ويكيبيديا، «Runge–Kutta methods»، القسم «The Runge–Kutta method» (صيغة RK4 الكلاسيكية، وجدول بوتشر الخاصّ بها بالأوزان 1/6، 1/3، 1/3، 1/6، و«the local truncation error is on the order of O(h⁵), while the total accumulated error is on the order of O(h⁴)»)، فُتح في 12 ديسمبر 2026."
+ },
+ "734a4f1ab25e": {
+  "src": "Differentiate: \\(\\partial H/\\partial\\mathbf p\\) and \\(\\partial H/\\partial\\boldsymbol\\theta\\) change sign under the mirror. Hamilton's equations \\(\\dot{\\boldsymbol\\theta} = \\partial H/\\partial\\mathbf p\\), \\(\\dot{\\mathbf p} = -\\partial H/\\partial\\boldsymbol\\theta\\) therefore carry over: if \\(\\mathbf z(t)\\) is a motion, so is \\(-\\mathbf z(t)\\), with the same energy. A pass of \\(\\mathbf z\\) through \\(\\theta_1 = 0\\) with \\(\\dot\\theta_1 &lt; 0\\) is a pass of \\(-\\mathbf z\\) through \\(\\theta_1 = 0\\) with \\(\\dot\\theta_1 &gt; 0\\), at \\((-\\theta_2, -p_2)\\).",
+  "tr": "اشتقّ: \\(\\partial H/\\partial\\mathbf p\\) و\\(\\partial H/\\partial\\boldsymbol\\theta\\) تتغيّر إشارتاهما تحت الانعكاس. لذا تنتقل معادلات هاملتون \\(\\dot{\\boldsymbol\\theta} = \\partial H/\\partial\\mathbf p\\)، \\(\\dot{\\mathbf p} = -\\partial H/\\partial\\boldsymbol\\theta\\) كما هي: إذا كانت \\(\\mathbf z(t)\\) حركةً، فكذلك \\(-\\mathbf z(t)\\)، بالطاقة نفسها. ومرور \\(\\mathbf z\\) عبر \\(\\theta_1 = 0\\) مع \\(\\dot\\theta_1 &lt; 0\\) هو مرور \\(-\\mathbf z\\) عبر \\(\\theta_1 = 0\\) مع \\(\\dot\\theta_1 &gt; 0\\)، عند \\((-\\theta_2, -p_2)\\)."
+ },
+ "738056da909b": {
+  "src": "Marks",
+  "tr": "العلامات"
+ },
+ "73973cfd168d": {
+  "src": "Appendices",
+  "tr": "الملاحق"
+ },
+ "740285c25aa2": {
+  "src": "C. Grebogi, S. W. McDonald, E. Ott, J. A. Yorke, \"Final state sensitivity: an obstruction to predictability\", <i>Phys. Lett. A</i> 99 (1983) 415",
+  "tr": "C. Grebogi، S. W. McDonald، E. Ott، J. A. Yorke، «Final state sensitivity: an obstruction to predictability»، <i>Phys. Lett. A</i> 99 (1983) 415"
+ },
+ "744d21c5f8b7": {
+  "src": "<a href=\"#s-4-5\">§4.5</a> Poincaré–Birkhoff (read); <a href=\"#s-4-6\">§4.6</a> KAM (located)",
+  "tr": "<a href=\"#s-4-5\">§4.5</a> بوانكاريه–بيركهوف (قُرئ)؛ <a href=\"#s-4-6\">§4.6</a> KAM (حُدّد موضعه)"
+ },
+ "7483ed32dc63": {
+  "src": "<i>That errors add.</i> They can also partly cancel (then the total grows more slowly than \\(t\\)) or be amplified by the motion itself (then faster). For a chaotic motion, an error made at one moment grows like the twins' gap (<a href=\"#ch-5\">chapter 5</a>), so the <i>state</i> error is not described by <a href=\"#eq-A-2\">(A.2)</a> at all after a few seconds; only a quantity the motion keeps, the energy, can be tracked this way.",
+  "tr": "<i>أنّ الأخطاء تتجمّع.</i> فقد يلغي بعضها بعضًا جزئيًّا (فينمو المجموع أبطأ من \\(t\\)) أو تضخّمها الحركة نفسها (فأسرع). وفي الحركة الفوضوية ينمو الخطأ المرتكَب في لحظةٍ ما كما تنمو الفجوة بين التوأمين (<a href=\"#ch-5\">الفصل 5</a>)، فلا يُوصف خطأ <i>الحالة</i> بـ<a href=\"#eq-A-2\">(A.2)</a> على الإطلاق بعد ثوانٍ قليلة؛ ولا يمكن أن يُتتبّع بهذه الطريقة إلا مقدارٌ تحفظه الحركة، هو الطاقة."
+ },
+ "75ab7bb8375c": {
+  "src": "per orbit",
+  "tr": "لكلّ مدار"
+ },
+ "766b02176867": {
+  "src": "Computing · Spirographs in Momentum Space",
+  "tr": "الحساب · رسوم السبيروغراف في فضاء الزخم"
+ },
+ "76996dbcf4fc": {
+  "src": "§1 Proposition 1.1 and the text after it; §4 Propositions 4.1–4.3 and the text after 4.3; §7 (families of symmetric periodic orbits); §2 (the Störmer problem)",
+  "tr": "§1 القضية 1.1 والنصّ الذي يليها؛ §4 القضايا 4.1–4.3 والنصّ بعد 4.3؛ §7 (عائلات المدارات الدورية المتناظرة)؛ §2 (مسألة شتورمر)"
+ },
+ "774012a2a50a": {
+  "src": "The disc-map station (#eye-live)",
+  "tr": "محطّة خريطة القرص (#eye-live)"
+ },
+ "77916ffcca97": {
+  "src": "<b>A.3 32-bit tests.</b> <code>notes/fig13/fractal-time/deep/state.md</code> lines 276–285 (from line 278: random strikes of \"the eye\", the window map's frame, at 100 units = 100 t₀), tests in <code>notes/fig13/live/</code> (2 000 random pixels each, results in the .json files there).",
+  "tr": "<b>A.3 اختبارات 32 بتًّا.</b> <code>notes/fig13/fractal-time/deep/state.md</code> الأسطر 276–285 (من السطر 278: ضرباتٌ عشوائية من «العين»، إطار خريطة النافذة، عند 100 وحدة = 100 t₀)، والاختبارات في <code>notes/fig13/live/</code> (2 000 بكسلٍ عشوائي لكلٍّ منها، والنتائج في ملفّات .json هناك)."
+ },
+ "77ae70d60ea3": {
+  "src": "located; full text not opened (page, sec. 39)",
+  "tr": "حُدّد موضعه؛ والنصّ الكامل لم يُفتح (الصفحة، القسم 39)"
+ },
+ "77dcba7bb7b0": {
+  "src": "One strike, one point (588)",
+  "tr": "ضربةٌ واحدة، نقطةٌ واحدة (588)"
+ },
+ "792469aa8dd3": {
+  "src": "<b>Live pendulums.</b> Running the page for 10 s of motion at 1/4500 s: the energy of the median pendulum changed by \\(2\\times10^{-5}\\) J; the worst, the corner strike \\((-32, 18)\\), by 0.14 J of 3470 J, a relative error of \\(4\\times10^{-5}\\) (Fact: page sec. 11; the energy 3470 J is <a href=\"#eq-1-18\">(1.18)</a> at \\((-32, 18)\\), Data note A.2a). For a calm pendulum this shifts the timing slightly. For a chaotic one any error grows like the twins' gap, so after a few seconds the drawn tangle is <i>one possible</i> tangle, not the one an exact computation would draw; what stays true is its kind (Inference).",
+  "tr": "<b>النوّاسات الحيّة.</b> بتشغيل الصفحة 10 s من الحركة عند 1/4500 s: تغيّرت طاقة النوّاس الوسيط بمقدار \\(2\\times10^{-5}\\) J؛ والأسوأ، ضربة الزاوية \\((-32, 18)\\)، بمقدار 0.14 J من 3470 J، أي خطأٌ نسبي قدره \\(4\\times10^{-5}\\) (حقيقة: الصفحة، القسم 11؛ والطاقة 3470 J هي <a href=\"#eq-1-18\">(1.18)</a> عند \\((-32, 18)\\)، ملاحظة البيانات A.2a). للنوّاس الهادئ يزيح هذا التوقيتَ قليلًا. أمّا للفوضوي فأيّ خطأٍ ينمو كما تنمو الفجوة بين التوأمين، فبعد ثوانٍ قليلة يكون التشابك المرسوم <i>تشابكًا ممكنًا</i>، لا الذي كان حسابٌ دقيق سيرسمه؛ وما يبقى صحيحًا هو نوعه (استنتاج)."
+ },
+ "7a2c218c2759": {
+  "src": "Zoom into the border (744)",
+  "tr": "تكبيرٌ نحو الحدّ (744)"
+ },
+ "7aeb3017931f": {
+  "src": "<i>IV</i>Closed orbits, the butterfly, the catch",
+  "tr": "<i>IV</i>المدارات المغلقة، والفراشة، والالتقاط"
+ },
+ "7d7660745c0f": {
+  "src": "<span class=\"psub__n\">B.1</span>The picture",
+  "tr": "<span class=\"psub__n\">B.1</span>الصورة"
+ },
+ "7dd56e0f781a": {
+  "src": "model time advanced between two frames",
+  "tr": "زمن النموذج الذي يتقدّم بين إطارين"
+ },
+ "7e678f0eedfb": {
+  "src": "<span>B</span>Equation to screen",
+  "tr": "<span>B</span>من المعادلة إلى الشاشة"
+ },
+ "7f3cd6532b72": {
+  "src": "M. Z. Rafat, M. S. Wheatland, T. R. Bedding, \"Dynamics of a double pendulum with distributed mass\", <i>Am. J. Phys.</i> 77 (2009), arXiv:0812.0393, <a href=\"https://arxiv.org/abs/0812.0393\">https://arxiv.org/abs/0812.0393</a>",
+  "tr": "M. Z. Rafat، M. S. Wheatland، T. R. Bedding، «Dynamics of a double pendulum with distributed mass»، <i>Am. J. Phys.</i> 77 (2009)، arXiv:0812.0393، <a href=\"https://arxiv.org/abs/0812.0393\">https://arxiv.org/abs/0812.0393</a>"
+ },
+ "7f992d09219f": {
+  "src": "Computing<span class=\"dot\">.</span>",
+  "tr": "الحساب<span class=\"dot\">.</span>"
+ },
+ "80267eec6f03": {
+  "src": "<b>What was computed</b> (Fact: the station's own text). A grid of 17 × 17 shapes, \\(\\mu\\) and \\(\\lambda\\) in steps of a factor \\(2^{1/4} = 1.19\\), of which 285 of the 289 were computed (the run stopped at its time limit before four shapes at \\(\\mu = 4\\)); and four lines of 48 shapes each. Grid maps are 480 × 270 pixels, line maps 960 × 540. The marks on the bars and the dots in the small square are the computed shapes.",
+  "tr": "<b>ما حُسب</b> (حقيقة: نصّ المحطّة نفسه). شبكة من 17 × 17 شكلًا، \\(\\mu\\) و\\(\\lambda\\) بخطوات قدرها العامل \\(2^{1/4} = 1.19\\)، حُسب منها 285 من 289 (توقّف الحساب عند حدّه الزمني قبل أربعة أشكال عند \\(\\mu = 4\\))؛ وأربعة خطوط في كلٍّ منها 48 شكلًا. خرائط الشبكة 480 × 270 بكسلًا، وخرائط الخطوط 960 × 540. والعلامات على الشريطين والنقاط في المربّع الصغير هي الأشكال المحسوبة."
+ },
+ "809d0bb21e9c": {
+  "src": "\\(p_1, p_2\\) in kg·m²/s; \\(X, Y\\) in √J",
+  "tr": "\\(p_1, p_2\\) بوحدة kg·m²/s؛ \\(X, Y\\) بوحدة √J"
+ },
+ "80d84382baa3": {
+  "src": "ch. 12–13",
+  "tr": "الفصلان 12–13"
+ },
+ "80edc3c41e49": {
+  "src": "read here (background; <a href=\"#ch-4\">chapter 4</a> cites the Scholarpedia articles instead)",
+  "tr": "قُرئ هنا (خلفية؛ <a href=\"#ch-4\">الفصل 4</a> يستشهد بمقالات Scholarpedia بدلًا منها)"
+ },
+ "8130e0ac5f01": {
+  "src": "<b>read here</b>: opened and read at the places named by the thread that wrote chapters 0 to 4;",
+  "tr": "<b>قُرئ هنا</b>: فُتح وقُرئ في المواضع التي سمّاها الخيط الذي كتب الفصول من 0 إلى 4؛"
+ },
+ "81a0f06f4ec9": {
+  "src": "Wikipedia, \"Hill differential equation\"; \"Minkowski–Bouligand dimension\"; \"Uncertainty exponent\"",
+  "tr": "ويكيبيديا، «Hill differential equation»؛ «Minkowski–Bouligand dimension»؛ «Uncertainty exponent»"
+ },
+ "81b495a3363a": {
+  "src": "<b>A.1 Steps.</b> <a href=\"#tab-A-1\">Table A.1</a>, read 12 December 2026, row by row (file and line of the step): (1) Live pendulums of the garden (the cells): <code>public/simulations/momentum-spirographs.html</code> line 2005 (<code>H = 1 / 4500</code>). (2) The bench (closed orbits, live check): <code>public/simulations/flower-hunt.html</code> line 238. (3) Glow map, 921 600 twin pairs: <code>tools/fig13/chaos_map.py</code> line 24 (<code>h=0.05 / 30 / 4</code>). (4) First parting-time map A1: <code>tools/fig13/kaggle_fractal_time.py</code> line 20 (<code>h=0.05 / 120</code>). (5) Ratio sweeps (mass and length ratio): <code>tools/fig13/kaggle_ratio_study.py</code> line 32. (6) Window map (8 294 400 strikes): <code>tools/fig13/kaggle_fractal_deep.py</code> line 25 (<code>h=0.05 / 120</code>), line 39 (<code>step_mult=2</code> in the picture settings), lines 92, 96, 104 (the follow-on jobs, <code>step_mult=2</code>), line 278 (<code>h = H0 * sm</code>). (7) Leaf at 91.06 J: same file, line 43 (<code>step_mult=2</code>). (8) Energy rings (the wall, the tree): same file, lines 57–85 and 100 (<code>step_mult=2</code>). (9) Islands, ruler, swing at 40 J: <code>tools/fig13/kaggle_islands_film_data.py</code> line 21 (<code>h = 0.05 / 60</code>). (10) GPU against processor checks: <code>kaggle_fractal_deep.py</code> lines 505–506 (a 512-point sample compared inside the leaf job; the other jobs alike), line 289 (check job, <code>step_mult=1</code>). (11) Disc map (823 471 strikes): <code>tools/fig13/eye_live/phys.py</code> lines 13 and 17 (<code>HRUN = H / 2</code> with <code>H = 2 * 0.05 / 120</code>); projection <code>dp_kernel.c</code> lines 15–18, 62. (12) Controller, one control step: <code>public/simulations/fig13/pendulum.js</code> line 72 (<code>M = 2400, H = T / M</code>, T = 2.659 s, line 16). (13) Controller, integration inside a control step: same file, line 83 (<code>SUB = 4</code>). (14) Butterfly lap drawn in the browser: same file, lines 37–41. (15) Offline search, butterflies, release checks: <code>tools/fig13/hunt.py</code> line 28 (rtol 10⁻¹¹, atol 10⁻¹²); <code>butterfly_physics.py</code> line 31 (10⁻¹², 10⁻¹³); <code>release_check.py</code> (10⁻¹¹, 10⁻¹²). The window map's step: base step <code>h = 0.05/120</code> s, and <code>step_mult = 2</code> in the picture settings and the follow-on jobs, so <code>h = H0 * sm</code> = 1/1200 s. The disc map: <code>HRUN = H / 2</code> with <code>H = 2 * 0.05 / 120</code>.",
+  "tr": "<b>A.1 الخطوات.</b> <a href=\"#tab-A-1\">الجدول A.1</a>، قُرئ في 12 ديسمبر 2026، صفًّا صفًّا (ملفّ الخطوة وسطرها): (1) النوّاسات الحيّة في الحديقة (الخلايا): <code>public/simulations/momentum-spirographs.html</code> السطر 2005 (<code>H = 1 / 4500</code>). (2) المنضدة (المدارات المغلقة، فحصٌ حيّ): <code>public/simulations/flower-hunt.html</code> السطر 238. (3) خريطة التوهّج، 921 600 زوجٍ من التوائم: <code>tools/fig13/chaos_map.py</code> السطر 24 (<code>h=0.05 / 30 / 4</code>). (4) أوّل خريطةٍ لزمن الافتراق A1: <code>tools/fig13/kaggle_fractal_time.py</code> السطر 20 (<code>h=0.05 / 120</code>). (5) مسوح النسب (نسبة الكتلة ونسبة الطول): <code>tools/fig13/kaggle_ratio_study.py</code> السطر 32. (6) خريطة النافذة (8 294 400 ضربة): <code>tools/fig13/kaggle_fractal_deep.py</code> السطر 25 (<code>h=0.05 / 120</code>)، والسطر 39 (<code>step_mult=2</code> في إعدادات الصورة)، والأسطر 92، 96، 104 (المهامّ اللاحقة، <code>step_mult=2</code>)، والسطر 278 (<code>h = H0 * sm</code>). (7) الصفحة عند 91.06 J: الملفّ نفسه، السطر 43 (<code>step_mult=2</code>). (8) حلقات الطاقة (الجدار، الشجرة): الملفّ نفسه، الأسطر 57–85 و100 (<code>step_mult=2</code>). (9) الجزر، المسطرة، التأرجح عند 40 J: <code>tools/fig13/kaggle_islands_film_data.py</code> السطر 21 (<code>h = 0.05 / 60</code>). (10) فحوص GPU مقابل المعالج: <code>kaggle_fractal_deep.py</code> السطران 505–506 (عيّنةٌ من 512 نقطةً قورنت داخل مهمّة الصفحة؛ والمهامّ الأخرى كذلك)، والسطر 289 (مهمّة الفحص، <code>step_mult=1</code>). (11) خريطة القرص (823 471 ضربة): <code>tools/fig13/eye_live/phys.py</code> السطران 13 و17 (<code>HRUN = H / 2</code> مع <code>H = 2 * 0.05 / 120</code>)؛ والإسقاط <code>dp_kernel.c</code> الأسطر 15–18، 62. (12) المتحكّم، خطوة تحكّمٍ واحدة: <code>public/simulations/fig13/pendulum.js</code> السطر 72 (<code>M = 2400, H = T / M</code>، وT = 2.659 s، السطر 16). (13) المتحكّم، التكامل داخل خطوة التحكّم: الملفّ نفسه، السطر 83 (<code>SUB = 4</code>). (14) دورة الفراشة المرسومة في المتصفّح: الملفّ نفسه، الأسطر 37–41. (15) بحثٌ غير متّصل، الفراشات، فحوص الإصدار: <code>tools/fig13/hunt.py</code> السطر 28 (rtol 10⁻¹¹، atol 10⁻¹²)؛ <code>butterfly_physics.py</code> السطر 31 (10⁻¹²، 10⁻¹³)؛ <code>release_check.py</code> (10⁻¹¹، 10⁻¹²). خطوة خريطة النافذة: الخطوة الأساسية <code>h = 0.05/120</code> s، و<code>step_mult = 2</code> في إعدادات الصورة والمهامّ اللاحقة، إذن <code>h = H0 * sm</code> = 1/1200 s. خريطة القرص: <code>HRUN = H / 2</code> مع <code>H = 2 * 0.05 / 120</code>."
+ },
+ "8401d52cdbca": {
+  "src": "Page <a href=\"#fig-10-1\">Figure 10.1</a> (1803)",
+  "tr": "<a href=\"#fig-10-1\">الشكل 10.1</a> في الصفحة (1803)"
+ },
+ "850bbede7d7a": {
+  "src": "J. D. Meiss, \"Hamiltonian systems\", <i>Scholarpedia</i> 2(8):1943 (2007), <a href=\"http://www.scholarpedia.org/article/Hamiltonian_systems\">http://www.scholarpedia.org/article/Hamiltonian_systems</a>",
+  "tr": "J. D. Meiss، «Hamiltonian systems»، <i>Scholarpedia</i> 2(8):1943 (2007)، <a href=\"http://www.scholarpedia.org/article/Hamiltonian_systems\">http://www.scholarpedia.org/article/Hamiltonian_systems</a>"
+ },
+ "85a6ecdb7caf": {
+  "src": "<b>Section</b>: the strobe of <a href=\"#ch-4\">chapter 4</a> <a href=\"#eq-4-5\">(4.5)</a>: one dot at \\((\\theta_2, p_2)\\) each time the upper rod passes straight down, \\(\\theta_1 = 0 \\pmod{2\\pi}\\). The moment of passing is found inside one integration step of 1/4500 s by a straight line between the two states on either side. <b>Backward passes are mirrored</b>, see B.2.4.",
+  "tr": "<b>المقطع</b>: الوامض في <a href=\"#ch-4\">الفصل 4</a> <a href=\"#eq-4-5\">(4.5)</a>: نقطةٌ واحدة عند \\((\\theta_2, p_2)\\) في كلّ مرّةٍ يمرّ فيها القضيب العلوي بالشاقول نحو الأسفل، \\(\\theta_1 = 0 \\pmod{2\\pi}\\). وتُوجد لحظة المرور داخل خطوة تكاملٍ واحدة من 1/4500 s بخطٍّ مستقيم بين الحالتين على جانبيها. <b>المرورات العكسية تُعكَس مرآويًّا</b>، انظر B.2.4."
+ },
+ "86adda8ca148": {
+  "src": "title, date, length and channel located (12 Dec 2026); the 7:08–7:20 scene cited from the page (sec. 14, 25), not watched",
+  "tr": "حُدّد العنوان والتاريخ والطول والقناة (12 ديسمبر 2026)؛ والمشهد 7:08–7:20 مستشهَد به من الصفحة (القسمان 14 و25)، ولم يُشاهَد"
+ },
+ "86bff698fabc": {
+  "src": "the job's own step (each map compared at its own step); the separate check job at 1/2400 s",
+  "tr": "خطوة المهمّة نفسها (كلّ خريطةٍ تُقارَن عند خطوتها هي)؛ ومهمّة الفحص المنفصلة عند 1/2400 s"
+ },
+ "8737093597f4": {
+  "src": "diagram",
+  "tr": "مخطّط"
+ },
+ "88ddc851dc94": {
+  "src": "cumulative share; dashed at 958 s and 2000 s",
+  "tr": "الحصّة التراكمية؛ خطّان متقطّعان عند 958 s و2000 s"
+ },
+ "8961b98e94d5": {
+  "src": "GPU against processor checks",
+  "tr": "فحوص GPU مقابل المعالج"
+ },
+ "89fb3c309b20": {
+  "src": "Glow map, 921 600 twin pairs",
+  "tr": "خريطة التوهّج، 921 600 زوجٍ من التوائم"
+ },
+ "8aa46dcdd7c1": {
+  "src": "motor off, d<tspan baseline-shift=\"sub\" font-size=\"75%\">B</tspan>(z)",
+  "tr": "⁧المحرّك متوقّف، d<tspan baseline-shift=\"sub\" font-size=\"75%\">B</tspan>(z)⁩"
+ },
+ "8ada27b1a754": {
+  "src": "<i>I</i>Foundations",
+  "tr": "<i>I</i>الأسس"
+ },
+ "8b0dd3c9d72c": {
+  "src": "<a href=\"#fig-20-2\">Figure 20.2</a> of chapter 20. The station is a player of a finished recording: <i>Play</i>/<i>Pause</i>, speed real time, 10 or 100 times faster (pendulum seconds per second), <i>Restart</i> from 0 s; a clock in pendulum seconds. Across, the spin of the strike; up, its fold <a href=\"#eq-8-6\">(8.6)</a>, out to 600 J. Colour by <a href=\"#eq-15-5\">(15.5)</a>, black not parted. Nothing is computed; every colour comes from the stored parting step.",
+  "tr": "<a href=\"#fig-20-2\">الشكل 20.2</a> من الفصل 20. المحطّة مشغّلٌ لتسجيلٍ منتهٍ: <i>تشغيل</i>/<i>إيقاف مؤقّت</i>، والسرعة بالزمن الحقيقي، أو أسرع بـ10 أو 100 مرّة (ثوانٍ نوّاسية في كلّ ثانية)، و<i>إعادة التشغيل</i> من 0 s؛ وساعة بالثواني النوّاسية. أفقيًّا دوران الضربة، وعموديًّا طيّها <a href=\"#eq-8-6\">(8.6)</a>، حتى 600 J. التلوين بحسب <a href=\"#eq-15-5\">(15.5)</a>، والأسود لم يفترق. لا يُحسب شيء؛ فكلّ لون يأتي من خطوة الافتراق المخزَّنة."
+ },
+ "8b1ac5d74119": {
+  "src": "\\(|E - E_B| &lt; 5\\) J and \\(|L_{\\text{reach}} - L_{\\text{reach},B}| &lt; 3\\) kg·m²/s, with \\(L_{\\text{reach},B} = 15.77\\) kg·m²/s (<a href=\"#ch-14\">chapter 14</a>) → 3",
+  "tr": "\\(|E - E_B| &lt; 5\\) J و\\(|L_{\\text{reach}} - L_{\\text{reach},B}| &lt; 3\\) kg·m²/s، مع \\(L_{\\text{reach},B} = 15.77\\) kg·m²/s (<a href=\"#ch-14\">الفصل 14</a>) ← 3"
+ },
+ "8b2480fc710f": {
+  "src": "<b>A.2 Step tests.</b> <code>tools/fig13/chaos_map.py</code> lines 25–26 (corner strike at h, h/4, h/16); <code>tools/fig13/kaggle_fractal_deep.py</code> lines 15–16 (2h, 4h on 3 072 strikes, and the rule \"Pictures may use 2h; measurements use h\"); the line's strikes part between 22.36 s and 84.20 s (<code>notes/fig13/fractal-time/deep/indicator.md</code> <a href=\"#s-6-3\">§6.3</a>); <code>tools/fig13/eye_live/phys.py</code> lines 13–17 (energy loss at 1/1200 s; projection at 1/2400 s; \"agrees with a run at H/8 to 3e-2 in log10\", H/8 = 1/9600 s; \"the energy holds to 2e-12\", no unit given); projection code <code>tools/fig13/eye_live/dp_kernel.c</code> lines 15–18 and 62, citing Hairer, Lubich, Wanner IV.4; energy error at 2000 s 3.8 × 10⁻¹¹, no unit given: <code>notes/fig13/eye-live/state.md</code> line 27 (8 December 2026). The step 0.05/30 s: <code>tools/fig13/chaos_map.py</code> lines 6–7 and 24–26, which take it from swaptube's <code>PendulumFractal.cu</code> and a project file of 2swap's video (\"4000 steps of 0.05/30 s\"); that attribution is the code comment's and was not checked against swaptube's source here.",
+  "tr": "<b>A.2 اختبارات الخطوة.</b> <code>tools/fig13/chaos_map.py</code> السطران 25–26 (ضربة الزاوية عند h، h/4، h/16)؛ <code>tools/fig13/kaggle_fractal_deep.py</code> السطران 15–16 (2h، 4h على 3 072 ضربة، والقاعدة «للصور أن تستعمل 2h؛ والقياسات تستعمل h» (ترجمتنا))؛ وضربات الخطّ تفترق بين 22.36 s و84.20 s (<code>notes/fig13/fractal-time/deep/indicator.md</code> <a href=\"#s-6-3\">§6.3</a>)؛ <code>tools/fig13/eye_live/phys.py</code> الأسطر 13–17 (فقد الطاقة عند 1/1200 s؛ الإسقاط عند 1/2400 s؛ «agrees with a run at H/8 to 3e-2 in log10»، وH/8 = 1/9600 s؛ «the energy holds to 2e-12»، بلا وحدة)؛ شيفرة الإسقاط <code>tools/fig13/eye_live/dp_kernel.c</code> الأسطر 15–18 و62، مستشهدةً بهايرر ولوبيش وفانر IV.4؛ خطأ الطاقة عند 2000 s ‏3.8 × 10⁻¹¹، بلا وحدة: <code>notes/fig13/eye-live/state.md</code> السطر 27 (8 ديسمبر 2026). الخطوة 0.05/30 s: <code>tools/fig13/chaos_map.py</code> السطران 6–7 والأسطر 24–26، التي تأخذها من <code>PendulumFractal.cu</code> في swaptube ومن ملفّ مشروعٍ لفيديو 2swap («4000 steps of 0.05/30 s»)؛ وهذه النسبة هي نسبة تعليق الشيفرة ولم تُفحص هنا مقابل مصدر swaptube."
+ },
+ "8b77ed0cd314": {
+  "src": "\\(d_B &lt; 0.6\\) → 4; 12 s with nothing near → miss",
+  "tr": "\\(d_B &lt; 0.6\\) ← 4؛ 12 s دون اقتراب ← إخفاق"
+ },
+ "8b94deb9cd38": {
+  "src": "Places marked \"read here\" were opened in this thread on 12 December 2026 through the free web tools (WebSearch, the web-fetch agent and TinyFish fetch); Tong's notes were read from davidtong.org because damtp.cam.ac.uk was not reachable from this thread.",
+  "tr": "المواضع الموسومة «قُرئ هنا» فُتحت في هذا الخيط في 12 ديسمبر 2026 عبر أدوات الويب المجّانية (WebSearch، ووكيل جلب الويب، وTinyFish fetch)؛ وقُرئت ملاحظات تونغ من davidtong.org لأنّ damtp.cam.ac.uk لم يكن بلوغه ممكنًا من هذا الخيط."
+ },
+ "8bcaeb61badf": {
+  "src": "abstract read (ch. 6 thread; authors' names checked on arXiv in the cold read)",
+  "tr": "قُرئ الملخّص (خيط الفصل 6؛ وفُحصت أسماء المؤلّفين على arXiv في القراءة بعينٍ جديدة)"
+ },
+ "8c12e3b71762": {
+  "src": "Torque",
+  "tr": "العزم"
+ },
+ "8d6c6a3bacea": {
+  "src": "M. Fowler, <i>Graduate Classical Mechanics</i> (University of Virginia, Physics 7010), lecture 5 \"Mechanical Similarity\", <a href=\"https://galileoandeinstein.phys.virginia.edu/7010/CM_05_MechSim.html\">https://galileoandeinstein.phys.virginia.edu/7010/CM_05_MechSim.html</a> (following Landau and Lifshitz, <i>Mechanics</i>, §10, not opened)",
+  "tr": "M. Fowler، <i>Graduate Classical Mechanics</i> (University of Virginia، Physics 7010)، المحاضرة 5 «Mechanical Similarity»، <a href=\"https://galileoandeinstein.phys.virginia.edu/7010/CM_05_MechSim.html\">https://galileoandeinstein.phys.virginia.edu/7010/CM_05_MechSim.html</a> (متّبعًا لانداو وليفشيتز، <i>Mechanics</i>، §10، ولم يُفتح)"
+ },
+ "8dc5333fc9df": {
+  "src": "eq. 6.79, the generalised impulse \\(\\Delta p_j = \\sum\\tilde{\\mathbf P}\\cdot\\partial\\mathbf r/\\partial q_j\\)",
+  "tr": "المعادلة 6.79، الدفع المعمَّم \\(\\Delta p_j = \\sum\\tilde{\\mathbf P}\\cdot\\partial\\mathbf r/\\partial q_j\\)"
+ },
+ "8df81274fa91": {
+  "src": "The derivations, appendices and data behind Fig. 13, Spirographs in Momentum Space: every equation written out, how every number was made, every data set.",
+  "tr": "الاشتقاقات والملاحق والبيانات خلف الشكل 13، رسوم السبيروغراف في فضاء الزخم: كل معادلة مكتوبة بتفاصيلها، وكيف نشأ كل رقم، وكل مجموعة بيانات."
+ },
+ "8e1737c4dd66": {
+  "src": "The colour of the paths is a logarithm of the exposure",
+  "tr": "لون المسارات لوغاريتمُ التعريض"
+ },
+ "8e56c53327ca": {
+  "src": "across \\(E\\), J, log; up \\(\\chi_w\\), degrees, log",
+  "tr": "أفقيًّا \\(E\\)، J، لوغاريتمي؛ وعموديًّا \\(\\chi_w\\)، بالدرجات، لوغاريتمي"
+ },
+ "8e57a7fc3a1d": {
+  "src": "4 catch, hold",
+  "tr": "4 الالتقاط والإمساك"
+ },
+ "8e6b86dce8c4": {
+  "src": "Problems",
+  "tr": "مسائل"
+ },
+ "8f1b0f93d7b0": {
+  "src": "V. I. Arnold, <i>Mathematical Methods of Classical Mechanics</i>, 2nd ed., Springer (1989)",
+  "tr": "V. I. Arnold، <i>Mathematical Methods of Classical Mechanics</i>، الطبعة 2، Springer (1989)"
+ },
+ "8f2b8761af59": {
+  "src": "B.2.4 Why backward passes are mirrored, and what that means",
+  "tr": "B.2.4 لماذا تُعكَس المرورات العكسية مرآويًّا، وما معنى ذلك"
+ },
+ "8f803eb5241c": {
+  "src": "the original definition of the uncertainty exponent",
+  "tr": "التعريف الأصلي لأُسّ عدم اليقين"
+ },
+ "90b1e7a8adf8": {
+  "src": "S. W. McDonald, C. Grebogi, E. Ott, J. A. Yorke, \"Fractal basin boundaries\", <i>Physica D</i> 17 (1985) 125, abstract at <a href=\"https://ireap.umd.edu/node/3586\">https://ireap.umd.edu/node/3586</a>",
+  "tr": "S. W. McDonald، C. Grebogi، E. Ott، J. A. Yorke، «Fractal basin boundaries»، <i>Physica D</i> 17 (1985) 125، الملخّص في <a href=\"https://ireap.umd.edu/node/3586\">https://ireap.umd.edu/node/3586</a>"
+ },
+ "91e2a7f66253": {
+  "src": "read at these places (ch. 9 and 18 threads); authors and journal checked on arXiv in the cold read",
+  "tr": "قُرئ في هذه المواضع (خيطا الفصلين 9 و18)؛ وفُحص المؤلّفون والمجلّة على arXiv في القراءة بعينٍ جديدة"
+ },
+ "9280155ee10e": {
+  "src": "eqs. 1–3 (rods' energies); §III.B (no torque without gravity, angular momentum kept; read whole); §IV eq. (21) (energy unit \\(\\tfrac1{12}m_2gL\\)); §V.B (first chaos at \\(E \\approx 4\\)–4.5, below the 16.97 at which the outer plate can turn over; global chaos at \\(E \\approx 25\\), below 37.95); §V.C (simple double pendulum: first chaos at 0.42 of the outer mass's turn-over energy)",
+  "tr": "المعادلات 1–3 (طاقتا القضيبين)؛ §III.B (لا عزم بلا ثقالة، والزخم الزاوي محفوظ؛ قُرئ كاملًا)؛ §IV المعادلة (21) (وحدة الطاقة \\(\\tfrac1{12}m_2gL\\))؛ §V.B (أوّل فوضى عند \\(E \\approx 4\\)–4.5، دون القيمة 16.97 التي يمكن عندها للصفيحة الخارجية أن تنقلب؛ والفوضى الشاملة عند \\(E \\approx 25\\)، دون 37.95)؛ §V.C (النوّاس المزدوج البسيط: أوّل فوضى عند 0.42 من طاقة انقلاب الكتلة الخارجية)"
+ },
+ "92e254d554d6": {
+  "src": "<span class=\"psub__n\">A.5</span>Why 16 digits and not 7",
+  "tr": "<span class=\"psub__n\">A.5</span>لماذا 16 رقمًا لا 7"
+ },
+ "930fed2ea644": {
+  "src": "<span class=\"psub__n\">B.5</span>Apparatus symbols",
+  "tr": "<span class=\"psub__n\">B.5</span>رموز الأدوات"
+ },
+ "932366508b14": {
+  "src": "D. Cline, <i>Variational Principles in Classical Mechanics</i> (LibreTexts), §6.12 \"Impulsive forces\"",
+  "tr": "D. Cline، <i>Variational Principles in Classical Mechanics</i> (LibreTexts)، §6.12 «Impulsive forces»"
+ },
+ "93312e5e9130": {
+  "src": "<b>The bench and the controller.</b> The bench measures \\(\\delta/2\\pi\\) for the 7-lobe rotating orbit at \\((-30.04, 2.52)\\) within \\(4\\times10^{-5}\\) of \\(4/7\\) over 64 lobes (page sec. 24). The butterfly integrated in the browser (RK4, step at most 0.2 ms) agrees with the offline orbit (DOP853) to \\(3.9\\times10^{-7}\\) rad over a lap and closes to \\(4\\times10^{-7}\\); the strike's energy agrees in both codes, 390.7777 J counted from \\(V = -19.6\\) J hanging as the codes count it, which is \\(E_B = 410.38\\) J on this story's zero <a href=\"#eq-13-1\">(13.1)</a>. One RK4 step per 1.108 ms control step let the free orbit drift \\(2\\times10^{-3}\\) a lap, and a count of \"30 of 30\" made that way was withdrawn; with four sub-steps the drift is \\(4\\times10^{-6}\\) a lap, and the catch count, repeated with 8 and 16 sub-steps, was 100 of 100 each time (page sec. 36). The controller's gains computed in the browser by finite differences agree with those from the variational equations in Python to three decimals (page sec. 36; the gains themselves are <a href=\"#ch-14\">chapter 14</a>).",
+  "tr": "<b>المنضدة والمتحكّم.</b> تقيس المنضدة \\(\\delta/2\\pi\\) للمدار الدوّار ذي الفصوص الـ7 عند \\((-30.04, 2.52)\\) في حدود \\(4\\times10^{-5}\\) من \\(4/7\\) على مدى 64 فصًّا (الصفحة، القسم 24). والفراشة المكاملة في المتصفّح (RK4، والخطوة 0.2 ms على الأكثر) تتّفق مع المدار غير المتّصل (DOP853) في حدود \\(3.9\\times10^{-7}\\) rad على مدى دورة وتنغلق في حدود \\(4\\times10^{-7}\\)؛ وطاقة الضربة متّفقةٌ في الشيفرتين، 390.7777 J محسوبةً من \\(V = -19.6\\) J للتدلّي كما تحسبها الشيفرتان، وهي \\(E_B = 410.38\\) J على صفر هذه القصّة <a href=\"#eq-13-1\">(13.1)</a>. خطوةُ RK4 واحدةٌ لكلّ خطوة تحكّمٍ من 1.108 ms تركت المدار الحرّ ينجرف \\(2\\times10^{-3}\\) في الدورة، وسُحب عدُّ «30 من 30» صُنع بهذه الطريقة؛ وبأربع خطواتٍ فرعية يكون الانجراف \\(4\\times10^{-6}\\) في الدورة، وكان عدّ الالتقاط، المكرَّر بـ8 و16 خطوةً فرعية، 100 من 100 في كلّ مرّة (الصفحة، القسم 36). ومعاملات كسب المتحكّم المحسوبة في المتصفّح بالفروق المنتهية تتّفق مع تلك المحسوبة من معادلات التغاير في Python حتى ثلاث منازل عشرية (الصفحة، القسم 36؛ ومعاملات الكسب نفسها في <a href=\"#ch-14\">الفصل 14</a>)."
+ },
+ "93731b41b1e7": {
+  "src": "\\(X\\), \\(Y\\) in √J, to 600 J",
+  "tr": "\\(X\\)، \\(Y\\) بوحدة √J، حتى 600 J"
+ },
+ "937f2c066ba9": {
+  "src": "The phases of the catch program (1514, page \"Fig. 1\" of sec. 35)",
+  "tr": "مراحل برنامج الالتقاط (1514، «الشكل 1» من القسم 35 في الصفحة)"
+ },
+ "9540c212bd7a": {
+  "src": "the floor \\(L^2/2I(\\Delta)\\) in units of \\(X^2\\): 1 straight, 4 folded; strikes 55° (swings, turns back at ±142°) and 65° (folds through) from pure spin",
+  "tr": "الأرضيّة \\(L^2/2I(\\Delta)\\) بوحدات \\(X^2\\): 1 مستقيمًا، 4 مطويًّا؛ ضربتان على 55° (تتأرجح وترتدّ عند ±142°) و65° (تنطوي حتى النهاية) من الدوران الخالص"
+ },
+ "96645e561776": {
+  "src": "This appendix says which walking rule the page uses, how long each step is for every picture and number in the story (one table), why the arithmetic must carry 16 digits and not 7, and how each result was checked.",
+  "tr": "يقول هذا الملحق أيّ قاعدة سيرٍ تستعملها الصفحة، وكم طول كلّ خطوةٍ لكلّ صورةٍ وعددٍ في القصّة (جدولٌ واحد)، ولماذا يجب أن يحمل الحساب 16 رقمًا لا 7، وكيف فُحصت كلّ نتيجة."
+ },
+ "9684c79f78f3": {
+  "src": "<b>located</b>: the citation was checked and the place found, but the text was not read whole;",
+  "tr": "<b>حُدّد موضعه</b>: فُحص الاستشهاد ووُجد الموضع، لكنّ النصّ لم يُقرأ كاملًا؛"
+ },
+ "97211a888812": {
+  "src": "What",
+  "tr": "ماذا"
+ },
+ "976271d4ab05": {
+  "src": "<span class=\"psub__n\">B.4</span>The stations",
+  "tr": "<span class=\"psub__n\">B.4</span>المحطّات"
+ },
+ "97a1f582190e": {
+  "src": "arrows: horizontal velocities of elbow and tip after three strikes",
+  "tr": "الأسهم: السرعات الأفقية للمرفق والطرف بعد ثلاث ضربات"
+ },
+ "985247326688": {
+  "src": "S. Lall, EE363 (Stanford) lecture \"Linear quadratic regulator: discrete-time finite horizon\", <a href=\"https://ee363.stanford.edu/lectures/015_dlqr.pdf\">https://ee363.stanford.edu/lectures/015_dlqr.pdf</a> (the page and parts.md named it after Boyd; the slides carry Lall's name)",
+  "tr": "S. Lall، محاضرة EE363 (Stanford) «Linear quadratic regulator: discrete-time finite horizon»، <a href=\"https://ee363.stanford.edu/lectures/015_dlqr.pdf\">https://ee363.stanford.edu/lectures/015_dlqr.pdf</a> (نسبتها الصفحة وparts.md إلى بويد؛ والشرائح تحمل اسم لال)"
+ },
+ "98aadb37083e": {
+  "src": "live",
+  "tr": "حيّ"
+ },
+ "9982d494410d": {
+  "src": "A. Bocci, G. Mingari Scarpello, \"The Differential Equations of Gravity-free Double Pendulum: Lauricella Hypergeometric Solutions and Their Inversion\", arXiv:2104.13211, <i>Asian Res. J. Math.</i> 18(3) (2022) 1–18",
+  "tr": "A. Bocci، G. Mingari Scarpello، «The Differential Equations of Gravity-free Double Pendulum: Lauricella Hypergeometric Solutions and Their Inversion»، arXiv:2104.13211، <i>Asian Res. J. Math.</i> 18(3) (2022) 1–18"
+ },
+ "99af330ebb2d": {
+  "src": "grey: the old \\(p_1, p_2\\) grid carried along; wine: the 9.8 and 39.2 J energies; dashed gold and blue: spin and fold directions",
+  "tr": "الرمادي: الشبكة القديمة \\(p_1, p_2\\) محمولةً معها؛ الخمري: الطاقتان 9.8 و39.2 J؛ الذهبي والأزرق المتقطّعان: اتجاها الدوران والطيّ"
+ },
+ "99b1892c3e2e": {
+  "src": "located (derivation check)",
+  "tr": "حُدّد موضعه (تدقيق الاشتقاق)"
+ },
+ "9a23b60c8d98": {
+  "src": "<b>How wrong is one step.</b> Expand the exact solution and <a href=\"#eq-A-1\">(A.1)</a> in powers of \\(\\Delta t\\). The weights are chosen so that the two agree in the terms \\(\\Delta t, \\Delta t^2, \\Delta t^3, \\Delta t^4\\); the first disagreement is in \\(\\Delta t^5\\). So the error of one step, the <i>local error</i>, is proportional to \\(\\Delta t^5\\), with a factor set by the higher derivatives of the motion (same source: \"the local truncation error is on the order of \\(O(h^5)\\), while the total accumulated error is on the order of \\(O(h^4)\\)\").",
+  "tr": "<b>كم تخطئ خطوةٌ واحدة.</b> انشر الحلّ الدقيق و<a href=\"#eq-A-1\">(A.1)</a> في قوى \\(\\Delta t\\). تُختار الأوزان بحيث يتّفق الاثنان في الحدود \\(\\Delta t, \\Delta t^2, \\Delta t^3, \\Delta t^4\\)؛ وأوّل اختلافٍ في \\(\\Delta t^5\\). إذن خطأ الخطوة الواحدة، <i>الخطأ الموضعي</i>، يتناسب مع \\(\\Delta t^5\\)، بعاملٍ تحدّده المشتقّات العليا للحركة (المصدر نفسه: «خطأ البتر الموضعي من رتبة \\(O(h^5)\\)، في حين أنّ الخطأ الكلّي المتراكم من رتبة \\(O(h^4)\\)» (ترجمتنا))."
+ },
+ "9a95a28abe57": {
+  "src": "Key result",
+  "tr": "النتيجة الأساسية"
+ },
+ "9accdd52331e": {
+  "src": "2swap, \"Double Pendulums are Chaoticn't\" (video, YouTube, 11 July 2025, 8:58), <a href=\"https://www.youtube.com/watch?v=dtjb2OhEQcU\">https://www.youtube.com/watch?v=dtjb2OhEQcU</a>, 7:08 to 7:20; the open-source renderer swaptube",
+  "tr": "2swap، «Double Pendulums are Chaoticn't» (فيديو، YouTube، 11 يوليو 2025، 8:58)، <a href=\"https://www.youtube.com/watch?v=dtjb2OhEQcU\">https://www.youtube.com/watch?v=dtjb2OhEQcU</a>، من 7:08 إلى 7:20؛ وأداة التصيير مفتوحة المصدر swaptube"
+ },
+ "9b53e0e530d9": {
+  "src": "<b>Disc map</b> (823 471 strikes)",
+  "tr": "<b>خريطة القرص</b> (823 471 ضربة)"
+ },
+ "9d060e508c60": {
+  "src": "Offline search, butterflies, release checks",
+  "tr": "بحثٌ غير متّصل، الفراشات، فحوص الإصدار"
+ },
+ "9d435862e48c": {
+  "src": "\\(X\\), \\(Y\\) in √J; height 1/s",
+  "tr": "\\(X\\)، \\(Y\\) بوحدة √J؛ والارتفاع 1/s"
+ },
+ "9d9e51fda9f4": {
+  "src": "successive zooms; the factor 1.37 is \\(2^{0.45}\\), with 0.45 a rounded value between <a href=\"#ch-19\">chapter 19</a>'s two measured exponents, 0.47 along \\(\\chi\\) and 0.40 along \\(E\\)",
+  "tr": "تكبيرات متتالية؛ العامل 1.37 هو \\(2^{0.45}\\)، حيث 0.45 قيمةٌ مقرَّبة بين الأُسّين المقيسين في <a href=\"#ch-19\">الفصل 19</a>، 0.47 على امتداد \\(\\chi\\) و0.40 على امتداد \\(E\\)"
+ },
+ "9eae9f74ba4e": {
+  "src": "<b>What it shows.</b> The parting-time map of one pendulum shape: across, the spin \\(X\\); up, the fold \\(Y\\) (<a href=\"#eq-8-6\">(8.6)</a>, in the shape's own units, energy \\(m_1 g l_1\\)); each pixel a strike; colour its parting time on <a href=\"#eq-15-5\">(15.5)</a>, from 0.3 s to the end of the watch, 31.9 s, which is \\(100\\sqrt{l_1/g}\\); \"not parted within 31.9 s\" in its own colour.",
+  "tr": "<b>ما تعرضه.</b> خريطة زمن الافتراق لشكلٍ واحد من أشكال النوّاس: أفقيًّا الدوران \\(X\\)، وعموديًّا الطيّ \\(Y\\) (<a href=\"#eq-8-6\">(8.6)</a>، بوحدات الشكل نفسه، والطاقة \\(m_1 g l_1\\))؛ كلّ بكسل ضربة؛ ولونه زمن افتراقها على <a href=\"#eq-15-5\">(15.5)</a>، من 0.3 s حتى نهاية المراقبة، 31.9 s، وهي \\(100\\sqrt{l_1/g}\\)؛ و«لم يفترقا خلال 31.9 s» بلونٍ خاصّ به."
+ },
+ "a01042811398": {
+  "src": "S. M. Soskin, R. Mannella, O. M. Yevtushenko, \"Separatrix chaos: new approach to the theoretical treatment\", arXiv:0711.4827 (2007), §1, §2 eqs. (1)–(3), §4 eqs. (8)–(11); I. I. Shevchenko, \"The width of a chaotic layer\", <i>Phys. Lett. A</i> 372 (2008) 808–816, arXiv:1312.7099, §1, §2 eq. (1), §3 eq. (8) and the paragraph after it",
+  "tr": "S. M. Soskin، R. Mannella، O. M. Yevtushenko، «Separatrix chaos: new approach to the theoretical treatment»، arXiv:0711.4827 (2007)، §1، §2 المعادلات (1)–(3)، §4 المعادلات (8)–(11)؛ I. I. Shevchenko، «The width of a chaotic layer»، <i>Phys. Lett. A</i> 372 (2008) 808–816، arXiv:1312.7099، §1، §2 المعادلة (1)، §3 المعادلة (8) والفقرة التي تليها"
+ },
+ "a08144cfa3cc": {
+  "src": "How the page computes every number and picture it shows.",
+  "tr": "كيف تحسب الصفحة كل رقم وصورة تعرضها."
+ },
+ "a1477088e1be": {
+  "src": "motor off",
+  "tr": "المحرّك متوقّف"
+ },
+ "a33ecd7d4d85": {
+  "src": "Data and checks",
+  "tr": "البيانات والفحوص"
+ },
+ "a3a895115b31": {
+  "src": "Play the hour back (#eye-live)",
+  "tr": "أعِد تشغيل الساعة (#eye-live)"
+ },
+ "a4ce3a9be794": {
+  "src": "← All simulations",
+  "tr": "→ جميع المحاكاة"
+ },
+ "a4f249801cb9": {
+  "src": "read (§2, §4; ch. 10 thread)",
+  "tr": "قُرئ (§2، §4؛ خيط الفصل 10)"
+ },
+ "a62d875c923d": {
+  "src": "<span>A</span>How the page computes",
+  "tr": "<span>A</span>كيف تحسب الصفحة"
+ },
+ "a66db18038d5": {
+  "src": "J. Jiménez López, V. J. García-Garrido, \"Chaos and Regularity in the Double Pendulum with Lagrangian Descriptors\", arXiv:2403.07000 (2024), <a href=\"https://arxiv.org/abs/2403.07000\">https://arxiv.org/abs/2403.07000</a>",
+  "tr": "J. Jiménez López، V. J. García-Garrido، «Chaos and Regularity in the Double Pendulum with Lagrangian Descriptors»، arXiv:2403.07000 (2024)، <a href=\"https://arxiv.org/abs/2403.07000\">https://arxiv.org/abs/2403.07000</a>"
+ },
+ "a6c8c169145d": {
+  "src": "This figure needs JavaScript.",
+  "tr": "يحتاج هذا الشكل إلى JavaScript."
+ },
+ "a6c9149f410e": {
+  "src": "transverse (orbital) linearisation as the next model for the catch (the page's \"Shiriaev and co-workers\", sec. 38)",
+  "tr": "التقريب الخطّي المستعرض (المداري) بوصفه النموذج التالي للالتقاط («شيريايف وزملاؤه» في الصفحة، القسم 38)"
+ },
+ "a700d0604ba3": {
+  "src": "Drew's Campfire, \"Pushing Simulations to the LIMIT to Turn Chaos into Order\" (row 10): <a href=\"https://www.youtube.com/watch?v=8jVogdTJESw\">https://www.youtube.com/watch?v=8jVogdTJESw</a>.",
+  "tr": "Drew's Campfire، «Pushing Simulations to the LIMIT to Turn Chaos into Order» (الصفّ 10): <a href=\"https://www.youtube.com/watch?v=8jVogdTJESw\">https://www.youtube.com/watch?v=8jVogdTJESw</a>."
+ },
+ "a8a4d2d3b629": {
+  "src": "<a href=\"#eq-15-5\">(15.5)</a>, black not parted",
+  "tr": "<a href=\"#eq-15-5\">(15.5)</a>، والأسود لم يفترق"
+ },
+ "a98a2e6757b8": {
+  "src": "m, rad/s",
+  "tr": "m، rad/s"
+ },
+ "a990c35a3ed6": {
+  "src": "Page <a href=\"#fig-20-1\">Figure 20.1</a> (1892)",
+  "tr": "<a href=\"#fig-20-1\">الشكل 20.1</a> في الصفحة (1892)"
+ },
+ "a9ad070a008b": {
+  "src": "exposure of the plate (passes counted) and its reference",
+  "tr": "تعريض اللوح (العبورات المعدودة) وقيمته المرجعية"
+ },
+ "a9bf03ac4443": {
+  "src": "<span>C</span>Sources",
+  "tr": "<span>C</span>المصادر"
+ },
+ "ac0ab2482518": {
+  "src": "The offline maps use 64-bit numbers, about 16 significant digits. The browser's graphics cards offer only 32-bit numbers, about 7. A test on 2 000 random strikes of the window map's frame, watched \\(100\\,t_0 = 31.9\\) s: plain 32-bit RK4 gave the same verdict as 64-bit on only 51 % of them, and called 88 % parted where the true share is 40 %; 64-bit states with 32-bit forces gave 71 % (Fact: Data note A.3).",
+  "tr": "تستعمل الخرائط غير المتّصلة أعدادًا من 64 بتًّا، نحو 16 رقمًا معنويًّا. أمّا بطاقات الرسوميات في المتصفّح فلا تقدّم إلا أعدادًا من 32 بتًّا، نحو 7. اختبارٌ على 2 000 ضربةٍ عشوائية من إطار خريطة النافذة، رُوقبت \\(100\\,t_0 = 31.9\\) s: أعطت RK4 العادية بـ32 بتًّا الحكم نفسه الذي أعطته بـ64 بتًّا في 51 % منها فقط، وعدّت 88 % مفترقةً حيث الحصّة الحقيقية 40 %؛ والحالات بـ64 بتًّا مع القوى بـ32 بتًّا أعطت 71 % (حقيقة: ملاحظة البيانات A.3)."
+ },
+ "ac75b7af5935": {
+  "src": "the same map as the sheet (row 1); the explainer's own axes not checked here",
+  "tr": "الخريطة نفسها التي في الورقة (الصفّ 1)؛ ومحاور الشرح الخاصّة به لم تُفحص هنا"
+ },
+ "ac90c6f96339": {
+  "src": "cited from the page (sec. 55)",
+  "tr": "مستشهَد به من الصفحة (القسم 55)"
+ },
+ "acca514461fa": {
+  "src": "<i>Why</i> (Inference, from the same notes' diagnosis): the twins start \\(10^{-4}\\) rad apart, and their gap is found by subtracting two states. With 7 digits, a momentum of order 10 kg m²/s is stored to about \\(10^{-6}\\), and every step adds a rounding error of that size to each twin independently. That is noise only a hundred times below the starting gap, and chaos amplifies it like any other difference, so the twins \"part\" from rounding alone. The notes found a cure (carry the twin as its difference from the main motion, with the forces' differences written without subtracting nearly equal numbers: 100 % same verdict), but no published picture uses the browser for parting times. That is why every parting-time picture of the story is computed offline and only shown in the browser.",
+  "tr": "<i>لماذا</i> (استنتاج، من تشخيص الملاحظات نفسها): يبدأ التوأمان على بعد \\(10^{-4}\\) rad، وتُوجد فجوتهما بطرح حالتين. وبـ7 أرقام يُخزَّن زخمٌ من رتبة 10 kg m²/s بدقّة نحو \\(10^{-6}\\)، وكلّ خطوةٍ تضيف خطأ تقريبٍ بهذا الحجم إلى كلّ توأمٍ على حدة. هذا ضجيجٌ أدنى من فجوة البداية بمئة مرّةٍ فقط، والفوضى تضخّمه كأيّ فرقٍ آخر، فـ«يفترق» التوأمان من التقريب وحده. ووجدت الملاحظات علاجًا (حمل التوأم بوصفه فرقه عن الحركة الرئيسية، مع كتابة فروق القوى من دون طرح أعدادٍ شبه متساوية: الحكم نفسه في 100 %)، لكنّ أيّ صورةٍ منشورة لا تستعمل المتصفّح لأزمنة الافتراق. ولهذا تُحسب كلّ صورةٍ لزمن الافتراق في القصّة خارج المتصفّح، ولا تُعرض فيه إلا عرضًا."
+ },
+ "ad39967fa462": {
+  "src": "\\(v\\); watch in units of \\(\\sqrt{l_1/g}\\), 20.87 = 6.67 s",
+  "tr": "\\(v\\)؛ المراقبة بوحدات \\(\\sqrt{l_1/g}\\)، 20.87 = 6.67 s"
+ },
+ "adc39daa31f7": {
+  "src": "E. Hairer, C. Lubich, G. Wanner, <i>Geometric Numerical Integration</i>, 2nd ed., Springer (2006)",
+  "tr": "E. Hairer، C. Lubich، G. Wanner، <i>Geometric Numerical Integration</i>، الطبعة 2، Springer (2006)"
+ },
+ "adc5d85da682": {
+  "src": "Every picture and number of the story was computed with RK4 <a href=\"#eq-A-1\">(A.1)</a> in 64-bit arithmetic, except where the table says otherwise. The step of each was read from the code that made it (Fact; the file and line of each row are in Data note A.1, numbered as in the last column).",
+  "tr": "حُسبت كلّ صورةٍ وكلّ عددٍ في القصّة بطريقة RK4 <a href=\"#eq-A-1\">(A.1)</a> بحسابٍ من 64 بتًّا، إلا حيث يقول الجدول غير ذلك. وقُرئت خطوة كلٍّ منها من الشيفرة التي صنعته (حقيقة؛ ملفّ كلّ صفٍّ وسطره في ملاحظة البيانات A.1، مرقّمةً كما في العمود الأخير)."
+ },
+ "ae8eac7c67cd": {
+  "src": "credited by 2swap as an inspiration",
+  "tr": "يذكره 2swap مصدرَ إلهام"
+ },
+ "aebc18fc0b0d": {
+  "src": "across \\(\\Delta\\), rad; up energy / \\(X^2\\)",
+  "tr": "أفقيًّا \\(\\Delta\\)، rad؛ عموديًّا الطاقة / \\(X^2\\)"
+ },
+ "b18055bdb0e1": {
+  "src": "<b>Window map</b> (8 294 400 strikes)",
+  "tr": "<b>خريطة النافذة</b> (8 294 400 ضربة)"
+ },
+ "b193b03e1a76": {
+  "src": "across the shape parameter (log), up share, %",
+  "tr": "أفقيًّا معامل الشكل (لوغاريتمي)، وعموديًّا الحصّة، %"
+ },
+ "b1befb1c66b4": {
+  "src": "The controller's phases: chaos, pump and steer, wait, catch and hold, let go; a miss returns to pump and steer through a drain into chaos",
+  "tr": "مراحل المتحكّم: الفوضى، الضخّ والتوجيه، الانتظار، الالتقاط والإمساك، الإفلات؛ والإخفاق يعود إلى الضخّ والتوجيه عبر تفريغٍ إلى الفوضى"
+ },
+ "b20e0a1960e5": {
+  "src": "These letters belong to the drawing, not to the physics (notation.md, \"Apparatus only\").",
+  "tr": "تخصّ هذه الحروف الرسمَ لا الفيزياء (notation.md، «Apparatus only»)."
+ },
+ "b356299cc90f": {
+  "src": "<b>abstract read</b>: only the abstract was read;",
+  "tr": "<b>قُرئ الملخّص</b>: لم يُقرأ إلا الملخّص؛"
+ },
+ "b42956c055a3": {
+  "src": "One list for the whole story, sorted by author. Each entry gives the full reference, an open link where one exists, the places used and the chapters that use them, and how far the source was read:",
+  "tr": "قائمةٌ واحدة للقصّة كلّها، مرتّبة بحسب المؤلّف. يعطي كلّ مدخل المرجع كاملًا، ورابطًا مفتوحًا إن وُجد، والمواضع المستعملة والفصول التي تستعملها، ومدى ما قُرئ من المصدر:"
+ },
+ "b4ba3b3eeccf": {
+  "src": "non-integrability of the double pendulum in constant gravity",
+  "tr": "عدم قابلية النوّاس المزدوج للتكامل في ثقالةٍ ثابتة"
+ },
+ "b59414127e72": {
+  "src": "<span class=\"pfig__n\">Figure B.1</span>The phases of the catch program, <code>Run.prototype.ctrl</code> in <code>public/simulations/fig13/pendulum.js</code> (and <code>catch_anywhere</code> in <code>tools/fig13/butterfly_control.py</code>). Arrows carry the condition that changes the phase (chapter 14).",
+  "tr": "<span class=\"pfig__n\">الشكل B.1</span>مراحل برنامج الالتقاط، <code>Run.prototype.ctrl</code> في <code>public/simulations/fig13/pendulum.js</code> (و<code>catch_anywhere</code> في <code>tools/fig13/butterfly_control.py</code>). وتحمل الأسهم الشرط الذي يغيّر المرحلة (الفصل 14)."
+ },
+ "b644f25237a7": {
+  "src": "<b>Meaning.</b> The picture is a strobe with \\(\\dot\\theta_1 &gt; 0\\) only, but it holds the forward passes of the motion <i>and</i> those of its mirror image. For a motion that is its own mirror image (up to a time shift) nothing extra appears. For any other motion the section overlays two motions: a torus and its mirror torus, or a closed orbit's dots and their mirror dots. A reader who counts the dots of a closed orbit in the Section view should expect up to twice the dots of the one-sided strobe of chapter 4. (Inference from the derivation.)",
+  "tr": "<b>المعنى.</b> الصورة وامضٌ بالشرط \\(\\dot\\theta_1 &gt; 0\\) وحده، لكنها تحمل العبورات الأمامية للحركة <i>و</i> عبورات صورتها المرآتية. فالحركة التي هي صورة نفسها في المرآة (حتى إزاحةٍ زمنية) لا يظهر لها شيء إضافي. أمّا أيّ حركة أخرى فيُركِّب المقطعُ فيها حركتين: طارةً وطارتها المرآتية، أو نقاطَ مدارٍ مغلق ونقاطَها المرآتية. ومن يعدّ نقاط مدارٍ مغلق في عرض المقطع فليتوقّع حتى ضعف نقاط الوامض ذي الجهة الواحدة في الفصل 4. (استنتاج من الاشتقاق.)"
+ },
+ "b672447e49eb": {
+  "src": "abstract (\"proving it to be a chaotic system\"); eqs. (1)–(7) (Lagrangian with \\(V_i(1 - \\cos\\varphi_i)\\), \\(\\Delta = \\varphi_2 - \\varphi_1\\), \\(M_1M_2 &gt; C^2\\)); §2, p. 4 (integrable cases \\(g = 0\\) and \\(C = 0\\); hyperelliptic functions without gravity; the weak-gravity layer \"could be done\"); §4 (zeros of the Melnikov function)",
+  "tr": "الملخّص («إثبات أنّه نظام فوضوي» (ترجمتنا))؛ المعادلات (1)–(7) (اللاغرانجيان مع \\(V_i(1 - \\cos\\varphi_i)\\)، \\(\\Delta = \\varphi_2 - \\varphi_1\\)، \\(M_1M_2 &gt; C^2\\))؛ §2، ص. 4 (الحالتان القابلتان للتكامل \\(g = 0\\) و\\(C = 0\\)؛ ودوالّ فوق ناقصية بلا ثقالة؛ وطبقة الثقالة الضعيفة «يمكن إنجازها» (ترجمتنا))؛ §4 (أصفار دالّة ملنيكوف)"
+ },
+ "b76133693d88": {
+  "src": "Leaf at 91.06 J",
+  "tr": "الصفحة عند 91.06 J"
+ },
+ "b761fdb2ec50": {
+  "src": "introduction (\"most … tori persist (slightly deformed)\"); \"Nearly-integrable Hamiltonian systems\"; \"Remarks\" (non-degeneracy = frequency map a local diffeomorphism); \"Iso-energetic tori and perpetual stability\" (in two degrees of freedom tori separate the energy level)",
+  "tr": "المقدّمة («معظم … الطارات تبقى (مشوّهةً قليلًا)» (ترجمتنا))؛ «Nearly-integrable Hamiltonian systems»؛ «Remarks» (عدم التحلّل = تطبيق الترددات تشاكلٌ تفاضلي موضعي)؛ «Iso-energetic tori and perpetual stability» (في درجتَي حرّية تفصل الطاراتُ مستوى الطاقة)"
+ },
+ "b7b062a0ab3a": {
+  "src": "Leaves when",
+  "tr": "تنتهي حين"
+ },
+ "b99b628551ab": {
+  "src": "slide 3 (cost), 14 (dynamic programming), 19 (optimal input), 20 (Riccati recursion), 26–27 (steady state, time-varying)",
+  "tr": "الشريحة 3 (الكلفة)، و14 (البرمجة الديناميكية)، و19 (الدخل الأمثل)، و20 (تكرار ريكاتي)، و26–27 (الحالة المستقرّة، والمتغيّر مع الزمن)"
+ },
+ "ba18861e9d05": {
+  "src": "17 scenes; scenes 13 to 17 in 3-D, height \\(1/t^*\\) in partings per second, up = faster",
+  "tr": "17 مشهدًا؛ المشاهد من 13 إلى 17 ثلاثية الأبعاد (3-D)، والارتفاع \\(1/t^*\\) بعدد الافتراقات في الثانية، والأعلى = الأسرع"
+ },
+ "ba4d189c0bf1": {
+  "src": "motor off; \\(d_B\\) watched",
+  "tr": "المحرّك متوقّف؛ \\(d_B\\) تحت المراقبة"
+ },
+ "bac1dad386ed": {
+  "src": "read here: chapters 2, 3 and 4 reopened in the cold read (12 Dec) and every place in this row checked",
+  "tr": "قُرئ هنا: أُعيد فتح الفصول 2 و3 و4 في القراءة بعينٍ جديدة (12 ديسمبر) وفُحص كلّ موضعٍ في هذا الصفّ"
+ },
+ "bade5d26b78d": {
+  "src": "rad",
+  "tr": "rad"
+ },
+ "bae7d5be7082": {
+  "src": "Status",
+  "tr": "الحالة"
+ },
+ "bb060b03006f": {
+  "src": "<b>Energy</b> is the bar of \\(H\\); its mark is the butterfly's energy \\(E_B = 410.38\\) J. (Since 12 December 2026 the station shows energies counted from hanging still, as this story does: 410.4 J. Before, it wrote 390.78 J: that is the same energy with the height energy counted from the pin, \\(V = -19.6\\) J hanging, as page sec. 38's own problem shows. With \\(V = 0\\) hanging, the zero of this story, \\(E_B = K = 410.38\\) J for the strike (3.557, 12.211) kg·m²/s.) <b>Distance</b> is \\(d_B(\\mathbf z)\\), shown from the waiting phase on.",
+  "tr": "<b>الطاقة</b> هي شريط \\(H\\)؛ وعلامته طاقة الفراشة \\(E_B = 410.38\\) J. (منذ 12 ديسمبر 2026 تعرض المحطّة الطاقات محسوبةً من التدلّي الساكن، كما تفعل هذه القصّة: 410.4 J. وكانت تكتب قبل ذلك 390.78 J: وهي الطاقة نفسها مع حساب طاقة الارتفاع من المِفصل، \\(V = -19.6\\) J عند التدلّي، كما تُظهر المسألة الخاصّة بالقسم 38 من الصفحة. ومع \\(V = 0\\) عند التدلّي، وهو صفر هذه القصّة، \\(E_B = K = 410.38\\) J للضربة (3.557, 12.211) kg·m²/s.) <b>المسافة</b> هي \\(d_B(\\mathbf z)\\)، وتُعرض ابتداءً من مرحلة الانتظار."
+ },
+ "bb4c5cf45c76": {
+  "src": "the window map's share parted against the watch length",
+  "tr": "حصّة ما افترق من خريطة النافذة مقابل طول المراقبة"
+ },
+ "bbde2d45c0a6": {
+  "src": "<b>How wrong is a whole watch.</b> A watch of length \\(t\\) takes \\(t/\\Delta t\\) steps. If the local errors simply added up, the total would be \\((t/\\Delta t)\\cdot\\Delta t^5 = t\\,\\Delta t^4\\) times that factor:",
+  "tr": "<b>كم تخطئ مراقبةٌ كاملة.</b> مراقبةٌ طولها \\(t\\) تستغرق \\(t/\\Delta t\\) خطوة. لو تجمّعت الأخطاء الموضعية ببساطة، لكان المجموع \\((t/\\Delta t)\\cdot\\Delta t^5 = t\\,\\Delta t^4\\) مرّةً ذلك العامل:"
+ },
+ "bc3042b49899": {
+  "src": "<b>Fact</b> (page sec. 12): a pass with the upper rod turning backwards (\\(\\dot\\theta_1 &lt; 0\\)) is drawn at \\((-\\theta_2, -p_2)\\).",
+  "tr": "<b>حقيقة</b> (الصفحة، القسم 12): المرور الذي يدور فيه القضيب العلوي إلى الخلف (\\(\\dot\\theta_1 &lt; 0\\)) يُرسم عند \\((-\\theta_2, -p_2)\\)."
+ },
+ "bccd2b59b12d": {
+  "src": "1/9000 s = 0.111 ms",
+  "tr": "1/9000 s = 0.111 ms"
+ },
+ "bdc9f203361f": {
+  "src": "J. S. Heyl, <i>The Double Pendulum Fractal</i> (2008), <a href=\"https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf\">https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf</a>",
+  "tr": "J. S. Heyl، <i>The Double Pendulum Fractal</i> (2008)، <a href=\"https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf\">https://www.famaf.unc.edu.ar/~vmarconi/fiscomp/Double.pdf</a>"
+ },
+ "be9ee6f2be32": {
+  "src": "<a href=\"#s-2-1\">§2.1</a> principle of least action; <a href=\"#s-2-4\">§2.4</a> symmetries (Noether); <a href=\"#s-2-6\">§2.6</a> eq. (2.129) normal modes \\(V\\mu = \\omega^2T\\mu\\); §2.6.1 point-mass double pendulum, \\(\\omega^2 = (2 \\mp \\sqrt2)g/l\\); <a href=\"#s-3-2\">§3.2</a> eq. (3.23) the rod's \\(I = ml^2/12\\); §3.2.2 eq. (3.27) angular momentum; <a href=\"#s-3-3\">§3.3</a> eq. (3.30) the kinetic-energy split into centre motion and rotation (usually called König's theorem; Tong does not use the name); <a href=\"#s-4-1\">§4.1</a> Legendre transform and Hamilton's equations; <a href=\"#s-4-2\">§4.2</a> Liouville's theorem (the sentence \"the area of phase space is invariant under any Hamiltonian evolution\" is in §4.6.1); <a href=\"#s-4-4\">§4.4</a> canonical transformations; §4.5.1 the oscillator in action-angle variables; §4.5.2 eqs. (4.131)–(4.132) and the unnumbered Liouville theorem on integrable systems. Tong does not treat KAM or Poincaré sections.",
+  "tr": "<a href=\"#s-2-1\">§2.1</a> مبدأ الفعل الأدنى؛ <a href=\"#s-2-4\">§2.4</a> التناظرات (نوتر)؛ <a href=\"#s-2-6\">§2.6</a> المعادلة (2.129) الأنماط الطبيعية \\(V\\mu = \\omega^2T\\mu\\)؛ §2.6.1 النوّاس المزدوج ذو الكتل النقطية، \\(\\omega^2 = (2 \\mp \\sqrt2)g/l\\)؛ <a href=\"#s-3-2\">§3.2</a> المعادلة (3.23) \\(I = ml^2/12\\) للقضيب؛ §3.2.2 المعادلة (3.27) الزخم الزاوي؛ <a href=\"#s-3-3\">§3.3</a> المعادلة (3.30) تقسيم الطاقة الحركية إلى حركة المركز والدوران (تُسمّى عادةً مبرهنة كونيغ؛ ولا يستعمل تونغ هذا الاسم)؛ <a href=\"#s-4-1\">§4.1</a> تحويل لوجاندر ومعادلات هاملتون؛ <a href=\"#s-4-2\">§4.2</a> مبرهنة ليوفيل (والجملة «مساحة فضاء الطور لامتغيّرة تحت أيّ تطوّرٍ هاملتوني» (ترجمتنا) في §4.6.1)؛ <a href=\"#s-4-4\">§4.4</a> التحويلات القانونية؛ §4.5.1 المهتزّ بمتغيّرات الفعل والزاوية؛ §4.5.2 المعادلتان (4.131)–(4.132) ومبرهنة ليوفيل غير المرقَّمة عن الأنظمة القابلة للتكامل. لا يتناول تونغ KAM ولا مقاطع بوانكاريه."
+ },
+ "bfbe676208a5": {
+  "src": "<span class=\"psub__n\">A.2</span>The walking rule: fourth-order Runge–Kutta",
+  "tr": "<span class=\"psub__n\">A.2</span>قاعدة السير: طريقة رونغه–كوتا من المرتبة الرابعة"
+ },
+ "bfe9065af7c0": {
+  "src": "Islands, ruler, swing at 40 J",
+  "tr": "الجزر، المسطرة، التأرجح عند 40 J"
+ },
+ "bff34055cf2f": {
+  "src": "B.1 Page text: <code>public/simulations/momentum-spirographs.html</code> at main 8d81caa, sections 5, 9, 11, 12, 35, 37, 53; figure lines as in B.6 refer to this file. The design step is <code>PEND.design()</code>, the phase machine <code>Run.prototype.ctrl</code>, both in <code>fig13/pendulum.js</code>. The plate's fade: <code>momentum-spirographs.html</code> near line 2098 (<code>decay *= Math.exp(-sec / tau)</code>, <code>sec</code> the model time advanced) and line 2157 (<code>Math.exp(-m.n * H / tau)</code>); the slow-device rule in <code>request(dt)</code> (line 2159). Stations: <code>public/simulations/fig13/shapes.html</code>, <code>fig13/live-catch.html</code>, <code>fig13/eye-live.html</code> (visible text and their head comments). The glow map: <code>tools/fig13/chaos_map.py</code> (921 600 twin pairs, 16 000 steps each). The catch program: <code>Run.prototype.ctrl</code> in <code>fig13/pendulum.js</code>, <code>catch_anywhere</code> in <code>butterfly_control.py</code>. The shape maps' colour: R2 <code>data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json</code>.",
+  "tr": "B.1 نصّ الصفحة: <code>public/simulations/momentum-spirographs.html</code> عند main 8d81caa، الأقسام 5 و9 و11 و12 و35 و37 و53؛ وأسطر الأشكال كما في B.6 تشير إلى هذا الملفّ. خطوة التصميم هي <code>PEND.design()</code>، وآلة المراحل <code>Run.prototype.ctrl</code>، وكلتاهما في <code>fig13/pendulum.js</code>. خفوت اللوح: <code>momentum-spirographs.html</code> قرب السطر 2098 (<code>decay *= Math.exp(-sec / tau)</code>، حيث <code>sec</code> زمن النموذج المتقدِّم) والسطر 2157 (<code>Math.exp(-m.n * H / tau)</code>)؛ وقاعدة الجهاز البطيء في <code>request(dt)</code> (السطر 2159). المحطّات: <code>public/simulations/fig13/shapes.html</code>، <code>fig13/live-catch.html</code>، <code>fig13/eye-live.html</code> (النصّ الظاهر وتعليقاتها في الرأس). خريطة التوهّج: <code>tools/fig13/chaos_map.py</code> (921 600 زوج من التوائم، 16 000 خطوة لكلٍّ منها). برنامج الالتقاط: <code>Run.prototype.ctrl</code> في <code>fig13/pendulum.js</code>، و<code>catch_anywhere</code> في <code>butterfly_control.py</code>. لون خرائط الأشكال: R2 <code>data/fig13/scale-tests/2026-12-08/fig13-scale-v2.json</code>."
+ },
+ "c064a286c48a": {
+  "src": "<b>The text beside it</b> was rewritten on 12 December 2026 from the station's own text above (477 shapes, the 17 × 17 grid and the four lines; a blend while moving, the stored map at rest). The earlier text gave 192 shapes and a gap of \"a factor of about 1.7\"; both described an earlier station.",
+  "tr": "<b>النصّ المجاور لها</b> أُعيدت كتابته في 12 ديسمبر 2026 انطلاقًا من نصّ المحطّة نفسه أعلاه (477 شكلًا، الشبكة 17 × 17 والخطوط الأربعة؛ مزيجٌ أثناء الحركة، والخريطة المخزَّنة عند السكون). كان النصّ السابق يذكر 192 شكلًا وفاصلًا «بعامل يقارب 1.7»؛ وكلاهما وصفَ محطّةً سابقة."
+ },
+ "c06d927264b1": {
+  "src": "eq. (1) the flow \\(\\dot z = J\\nabla H\\); Liouville's theorem; eq. (9) Poincaré–Cartan integral invariant \\(\\oint p\\,dq - H\\,dt\\); eq. (10) symplectic maps, and the return map to the section \\(q_n = 0\\), \\(\\dot q_n &gt; 0\\), \\(H = E\\) is symplectic; eq. (11) action-angle variables; KAM section (twist condition, island chains, chaotic layers)",
+  "tr": "المعادلة (1) التدفّق \\(\\dot z = J\\nabla H\\)؛ مبرهنة ليوفيل؛ المعادلة (9) لامتغيّر بوانكاريه–كارتان التكاملي \\(\\oint p\\,dq - H\\,dt\\)؛ المعادلة (10) التطبيقات السِمبلِكتية، وتطبيق العودة إلى المقطع \\(q_n = 0\\)، \\(\\dot q_n &gt; 0\\)، \\(H = E\\) سِمبلِكتي؛ المعادلة (11) متغيّرات الفعل والزاوية؛ قسم KAM (شرط الالتواء، وسلاسل الجزر، والطبقات الفوضوية)"
+ },
+ "c0a03135ef6b": {
+  "src": "law (14.3)",
+  "tr": "⁧القانون (14.3)⁩"
+ },
+ "c1076847bccb": {
+  "src": "Anchor A:checks. Every check below is a Fact with its record in the Data note.",
+  "tr": "المرساة A:checks. كلّ فحصٍ أدناه حقيقة، وسجلّه في ملاحظة البيانات."
+ },
+ "c11324200f34": {
+  "src": "miss: drain to 79.6 J",
+  "tr": "⁧إخفاق: تفريغ إلى 79.6 J⁩"
+ },
+ "c1bab048dc62": {
+  "src": "abstract read (derivation check)",
+  "tr": "قُرئ الملخّص (تدقيق الاشتقاق)"
+ },
+ "c2653f4269f9": {
+  "src": "the bend \\(\\Delta\\) and the overall direction; spin and fold motions with elbow and tip speeds",
+  "tr": "الانثناء \\(\\Delta\\) والاتجاه العامّ؛ حركتا الدوران والطيّ مع سرعتي المرفق والطرف"
+ },
+ "c2a02a3d0039": {
+  "src": "your press",
+  "tr": "⁧ضغطتك⁩"
+ },
+ "c352cbc71d3d": {
+  "src": "Show that the RK4 weights 1, 2, 2, 1 over 6 integrate a slope \\(t^2\\) exactly over \\([0, \\Delta t]\\) if the second and third slopes are both taken at \\(t = \\Delta t/2\\). <i>Answer:</i> \\(\\tfrac{\\Delta t}6(0 + 2\\cdot\\tfrac{\\Delta t^2}{4} + 2\\cdot\\tfrac{\\Delta t^2}{4} + \\Delta t^2) = \\tfrac{\\Delta t^3}{3}\\). ✓",
+  "tr": "بيِّن أنّ أوزان RK4 ‏1، 2، 2، 1 مقسومةً على 6 تكامل ميلًا \\(t^2\\) تكاملًا دقيقًا على \\([0, \\Delta t]\\) إذا أُخذ الميلان الثاني والثالث كلاهما عند \\(t = \\Delta t/2\\). <i>الجواب:</i> \\(\\tfrac{\\Delta t}6(0 + 2\\cdot\\tfrac{\\Delta t^2}{4} + 2\\cdot\\tfrac{\\Delta t^2}{4} + \\Delta t^2) = \\tfrac{\\Delta t^3}{3}\\). ✓"
+ },
+ "c525a62fd229": {
+  "src": "Where in the story",
+  "tr": "أين في القصّة"
+ },
+ "c54495f23fe6": {
+  "src": "Every array, picture and film is kept in cloud storage, not with the text; an index of sizes and fingerprints, a list of everything, one row per computation and one per picture are kept beside the notes (Data note A.5a). No run output is kept in the repository (project rule).",
+  "tr": "كلّ مصفوفةٍ وصورةٍ وفيلم محفوظٌ في التخزين السحابي، لا مع النصّ؛ ويُحفظ بجانب الملاحظات فهرسٌ للأحجام والبصمات، وقائمةٌ بكلّ شيء، وصفٌّ لكلّ حساب وصفٌّ لكلّ صورة (ملاحظة البيانات A.5a). ولا تُحفظ أيّ مخرجات تشغيلٍ في المستودع (قاعدة المشروع)."
+ },
+ "c65958bc6c5c": {
+  "src": "<b>The parting-time maps at 1/1200 s.</b> On a line of 3 072 strikes through a stripe of A1's zoom, doubling the step from 1/2400 s to 1/1200 s changed the parting time by more than 0.01 s for 0.07 % of the strikes, and doubling again to 1/600 s for 0.62 % (Fact: Data note A.2). The kernel's own rule, written beside that test, is \"Pictures may use 2h; measurements use h\". The window map is both a picture and the source of <a href=\"#ch-15\">chapter 15</a>'s shares. A share \\(\\Sigma(t)\\) changes only where a parting time crosses \\(t\\). If 0.07 % of the window's strikes moved as on the test line, the shares would be safe to about ±0.07 points, which is coarser than the two decimals printed: 42.13 % should be read as 42.1 % (Inference). The test line was 3 072 strikes in one stripe, all parting between 22 s and 84 s; late partings near 958 s were not tested, and they may be more sensitive to the step (Open; a rerun of the window at 1/2400 s would settle it).",
+  "tr": "<b>خرائط زمن الافتراق عند 1/1200 s.</b> على خطٍّ من 3 072 ضربةً عبر شريطٍ من تكبير A1، غيّرت مضاعفة الخطوة من 1/2400 s إلى 1/1200 s زمنَ الافتراق بأكثر من 0.01 s لـ0.07 % من الضربات، ومضاعفتها ثانيةً إلى 1/600 s لـ0.62 % (حقيقة: ملاحظة البيانات A.2). وقاعدة النواة نفسها، المكتوبة بجانب ذلك الاختبار، هي «للصور أن تستعمل 2h؛ والقياسات تستعمل h» (ترجمتنا). وخريطة النافذة صورةٌ ومصدرٌ لحصص <a href=\"#ch-15\">الفصل 15</a> معًا. والحصّة \\(\\Sigma(t)\\) لا تتغيّر إلا حيث يعبر زمن افتراقٍ \\(t\\). فلو تحرّك 0.07 % من ضربات النافذة كما على خطّ الاختبار، لكانت الحصص مأمونةً في حدود نحو ±0.07 نقطة مئوية، وهذا أخشن من المنزلتين العشريتين المطبوعتين: فينبغي أن تُقرأ 42.13 % على أنّها 42.1 % (استنتاج). كان خطّ الاختبار 3 072 ضربةً في شريطٍ واحد، كلّها تفترق بين 22 s و84 s؛ ولم تُختبر الافتراقات المتأخّرة قرب 958 s، وقد تكون أشدّ حساسيةً للخطوة (مفتوح؛ إعادة تشغيل النافذة عند 1/2400 s تحسم ذلك)."
+ },
+ "c7324092be51": {
+  "src": "memory of the plate, 1.5 s by default",
+  "tr": "ذاكرة اللوح، 1.5 s افتراضيًّا"
+ },
+ "c73eef0eaa28": {
+  "src": "6.67 s (16 000 steps)",
+  "tr": "6.67 s (16 000 خطوة)"
+ },
+ "c77650e87007": {
+  "src": "Page <a href=\"#fig-18-1\">Figure 18.1</a> (1758)",
+  "tr": "<a href=\"#fig-18-1\">الشكل 18.1</a> في الصفحة (1758)"
+ },
+ "c7dbc75b3759": {
+  "src": "3 wait",
+  "tr": "3 الانتظار"
+ },
+ "c82bdc6be17b": {
+  "src": "\"As struck\", \"Spin and fold\" (map watched 26.67 s), \"Unrolled\" (whole sheet, 6.67 s)",
+  "tr": "«كما ضُربت»، «الدوران والطيّ» (خريطة روقبت 26.67 s)، «مبسوطة» (الورقة كاملة، 6.67 s)"
+ },
+ "c841393975af": {
+  "src": "locally connected and locally disconnected fractal borders",
+  "tr": "حدود كُسورية متّصلة موضعيًّا وغير متّصلة موضعيًّا"
+ },
+ "c8c74f17de14": {
+  "src": "ch. 16",
+  "tr": "الفصل 16"
+ },
+ "ca38ea53ba15": {
+  "src": "<span class=\"psec__n\">B</span>Equation to screen",
+  "tr": "<span class=\"psec__n\">B</span>من المعادلة إلى الشاشة"
+ },
+ "ca49327ea51b": {
+  "src": "five phases; arrows carry the condition that changes the phase",
+  "tr": "خمس مراحل؛ والأسهم تحمل الشرط الذي يغيّر المرحلة"
+ },
+ "cb1c13bbb853": {
+  "src": "2000 version: read (page, sec. 39); 1996 version §3: read (part 4, 12 Dec)",
+  "tr": "نسخة 2000: قُرئ (الصفحة، القسم 39)؛ نسخة 1996 §3: قُرئ (الجزء 4، 12 ديسمبر)"
+ },
+ "cb90ef974558": {
+  "src": "Change the pendulum, keep the question (798)",
+  "tr": "غيِّر النوّاس، وأبقِ السؤال (798)"
+ },
+ "cd13b82a72bb": {
+  "src": "<i>5</i>Computing",
+  "tr": "<i>5</i>الحساب"
+ },
+ "cd5b621da8d2": {
+  "src": "B.2.5 Where drawing and model differ",
+  "tr": "B.2.5 حيث يختلف الرسم عن النموذج"
+ },
+ "cd845b337d0a": {
+  "src": "<b>The glow is 6.67 s of twins</b>, so a strike whose twins part only later counts as regular there.",
+  "tr": "<b>التوهّج هو 6.67 s من التوائم</b>، فالضربة التي لا يفترق توأماها إلا بعد ذلك تُعدّ منتظمةً هناك."
+ },
+ "cdc2d6861ef8": {
+  "src": "Ratio sweeps (mass and length ratio)",
+  "tr": "مسوح النسب (نسبة الكتلة ونسبة الطول)"
+ },
+ "ce857ba92f2e": {
+  "src": "The films of the page play in one panel; each film is registered in B.6 with its figure. <a href=\"#films\">Film 1</a> of the panel (the gift) writes the strike's energy as 390.8 J, counted from the pin; this note counts from both rods hanging still, which gives 410.4 J for the same strike, 19.6 J more.",
+  "tr": "تُعرض أفلام الصفحة في لوحةٍ واحدة؛ وكلّ فيلم مسجَّل في B.6 مع شكله. <a href=\"#films\">الفيلم 1</a> في اللوحة (الهديّة) يكتب طاقة الضربة 390.8 J، محسوبةً من المِفصل؛ أمّا هذه الملاحظة فتحسب من تدلّي القضيبين ساكنَين، وهذا يعطي 410.4 J للضربة نفسها، أي 19.6 J زيادة."
+ },
+ "cea4c45025e4": {
+  "src": "20, as <a href=\"#fig-20-3\">Figure 20.3</a>",
+  "tr": "20، كما في <a href=\"#fig-20-3\">الشكل 20.3</a>"
+ },
+ "cf3200c730e3": {
+  "src": "adaptive (DOP853)",
+  "tr": "متكيّفة (DOP853)"
+ },
+ "d03d18feed18": {
+  "src": "Fig. 13 · classical mechanics · chaos",
+  "tr": "الشكل 13 · الميكانيك الكلاسيكي · الفوضى"
+ },
+ "d09b578abc93": {
+  "src": "<b>The program</b> (interface text of page sec. 35; the physics of each law is in <a href=\"#ch-14\">chapter 14</a>). The <b>design step</b> runs once before the film starts, about 0.1 s in the browser: it integrates the butterfly from its strike and stores its 2401 states; obtains each one-step map \\(\\Phi_n\\) and torque column \\(\\mathbf b_n\\) by central differences of one control step (\\(10^{-6}\\) in the state, \\(10^{-3}\\) N·m in the torque); runs the Riccati recursion around the lap until \\(\\Pi_n\\) changes by less than \\(10^{-9}\\) of itself in a lap; keeps the \\(N_{\\text{lap}} = 2400\\) gain rows \\(\\Gamma_n\\).",
+  "tr": "<b>البرنامج</b> (نصّ الواجهة في القسم 35 من الصفحة؛ وفيزياء كلّ قانون في <a href=\"#ch-14\">الفصل 14</a>). تجري <b>خطوة التصميم</b> مرّةً واحدة قبل أن يبدأ الفيلم، في نحو 0.1 s داخل المتصفّح: فهي تكامل الفراشة من ضربتها وتخزّن حالاتها البالغة 2401؛ وتحصل على كلّ تطبيقٍ للخطوة الواحدة \\(\\Phi_n\\) وكلّ عمود عزم \\(\\mathbf b_n\\) بالفروق المركزية لخطوة تحكّمٍ واحدة (\\(10^{-6}\\) في الحالة، و\\(10^{-3}\\) N·m في العزم)؛ وتُجري تكرار ريكاتي حول الدورة إلى أن يتغيّر \\(\\Pi_n\\) بأقلّ من \\(10^{-9}\\) من نفسه في دورة؛ وتحتفظ بصفوف الكسب \\(N_{\\text{lap}} = 2400\\) \\(\\Gamma_n\\)."
+ },
+ "d1622a8321e0": {
+  "src": "Phyein Usul, home page",
+  "tr": "Phyein Usul، الصفحة الرئيسية"
+ },
+ "d24faf7ba9fd": {
+  "src": "ch. 12–14",
+  "tr": "الفصول 12–14"
+ },
+ "d337cc63d7e8": {
+  "src": "First parting-time map A1",
+  "tr": "أوّل خريطةٍ لزمن الافتراق A1"
+ },
+ "d3eb0abb0a1f": {
+  "src": "section \"Lagrangian Treatment\": scaling the time when the potential is absent or homogeneous",
+  "tr": "القسم «Lagrangian Treatment»: تغيير مقياس الزمن حين يغيب الكمون أو يكون متجانسًا"
+ },
+ "d3efb373fcce": {
+  "src": "Sources used",
+  "tr": "المصادر المستعملة"
+ },
+ "d46fc0c9ea1c": {
+  "src": "<b>Angles</b>: \\(\\theta_2\\) (up) against \\(\\theta_1\\) (across), each between −180° and +180°, hanging straight down in the middle. Left and right edges are the same line, as are top and bottom: the square is a torus cut open and laid flat. A rod that goes over the top leaves through one edge and returns through the opposite one. The path is kept from the moment of pinning.",
+  "tr": "<b>الزاويتان</b>: \\(\\theta_2\\) (رأسيًّا) مقابل \\(\\theta_1\\) (أفقيًّا)، كلٌّ منهما بين −180° و+180°، والتدلّي الشاقولي نحو الأسفل في الوسط. الحافّتان اليسرى واليمنى خطٌّ واحد، وكذلك العليا والسفلى: فالمربّع طارةٌ مشقوقة ومبسوطة. والقضيب الذي يجتاز القمّة يخرج من حافّةٍ ويعود من الحافّة المقابلة. ويُحتفظ بالمسار منذ لحظة التثبيت."
+ },
+ "d48a2c94125a": {
+  "src": "1/4500 s = 0.222 ms",
+  "tr": "1/4500 s = 0.222 ms"
+ },
+ "d4e0a538eb8b": {
+  "src": "Every frame, the whole plate fades:",
+  "tr": "في كلّ إطار يخبو اللوح كلّه:"
+ },
+ "d5274f524747": {
+  "src": "<span class=\"psub__n\">A.3</span>One table of steps ★",
+  "tr": "<span class=\"psub__n\">A.3</span>جدولٌ واحد للخطوات ★"
+ },
+ "d698faa0a3ab": {
+  "src": "<b>A.5a Where everything is.</b> Cloudflare R2, served under <code>/r2/</code>; index of sizes and SHA-256 fingerprints in <code>notes/fig13/runs/r2/</code>; a list of everything in <code>notes/fig13/organiser/INVENTORY.md</code>; one row per computation in <code>notes/fig13/RUNS.md</code>; every picture in <code>notes/fig13/PLOTS.md</code>.",
+  "tr": "<b>A.5a أين يوجد كلّ شيء.</b> Cloudflare R2، يُقدَّم تحت <code>/r2/</code>؛ فهرس الأحجام وبصمات SHA-256 في <code>notes/fig13/runs/r2/</code>؛ وقائمةٌ بكلّ شيء في <code>notes/fig13/organiser/INVENTORY.md</code>؛ وصفٌّ لكلّ حساب في <code>notes/fig13/RUNS.md</code>؛ وكلّ صورةٍ في <code>notes/fig13/PLOTS.md</code>."
+ },
+ "d6a03a0b457a": {
+  "src": "per job",
+  "tr": "لكلّ مهمّة"
+ },
+ "d7198a529d29": {
+  "src": "Each live pendulum's tip is recorded every fifth step, 900 points a second. Each short piece of path deposits light on the pixels it crosses, the same amount per unit length, so a place the tip passes ten times is ten times as exposed: the brightness counts passes, as on a long-exposure photograph. Every frame the whole plate fades by \\(e^{-\\Delta t_{\\text{frame}}/t_{\\text{trail}}}\\), where \\(\\Delta t_{\\text{frame}}\\) is the time between two frames; the trail memory \\(t_{\\text{trail}}\\) (1.5 s by default) is how long the plate remembers. The exposure \\(\\Xi\\) is turned into colour through \\(\\ln(1 + \\Xi/\\Xi_0)\\), which keeps both faint single passes and bright crossings visible (Fact: page sec. 11).",
+  "tr": "يُسجَّل طرف كلّ نوّاسٍ حيّ كلّ خمس خطوات، 900 نقطةٍ في الثانية. وكلّ قطعةٍ قصيرة من المسار تودع ضوءًا على البكسلات التي تعبرها، بالمقدار نفسه لكلّ وحدة طول، فالمكان الذي يمرّ به الطرف عشر مرّات يتعرّض عشرة أضعاف: السطوع يعدّ المرّات، كما في صورةٍ فوتوغرافية طويلة التعريض. وفي كلّ إطارٍ تبهت اللوحة كلّها بمقدار \\(e^{-\\Delta t_{\\text{frame}}/t_{\\text{trail}}}\\)، حيث \\(\\Delta t_{\\text{frame}}\\) الزمن بين إطارين؛ وذاكرة الأثر \\(t_{\\text{trail}}\\) (1.5 s افتراضيًّا) هي مدّة تذكّر اللوحة. ويُحوَّل التعريض \\(\\Xi\\) إلى لونٍ عبر \\(\\ln(1 + \\Xi/\\Xi_0)\\)، التي تُبقي المرورات المفردة الخافتة والتقاطعات الساطعة كلتيهما مرئيّة (حقيقة: الصفحة، القسم 11)."
+ },
+ "d739738c5b54": {
+  "src": "Three measurements answer this for the three kinds of work.",
+  "tr": "ثلاثة قياساتٍ تجيب عن ذلك للأنواع الثلاثة من العمل."
+ },
+ "d766e6c1bce4": {
+  "src": "<span class=\"psub__n\">A.7</span>The live picture: what is drawn and what is stored",
+  "tr": "<span class=\"psub__n\">A.7</span>الصورة الحيّة: ما يُرسم وما يُخزَّن"
+ },
+ "d7c1353f5af8": {
+  "src": "The tie (630)",
+  "tr": "الاقتران (630)"
+ },
+ "d7d8e357b37b": {
+  "src": "tip path, m",
+  "tr": "مسار الطرف، m"
+ },
+ "d869e9c728cc": {
+  "src": "E, L settled",
+  "tr": "⁧E وL استقرّتا⁩"
+ },
+ "d8ab44372f0a": {
+  "src": "ch. 16, 18",
+  "tr": "الفصلان 16، 18"
+ },
+ "d91ebf5887cf": {
+  "src": "Watch",
+  "tr": "المراقبة"
+ },
+ "d929322e4b16": {
+  "src": "Fig.",
+  "tr": "الشكل"
+ },
+ "da05037a4341": {
+  "src": "This page",
+  "tr": "هذه الصفحة"
+ },
+ "da98471fc29c": {
+  "src": "The bend and the overall direction (636)",
+  "tr": "الانثناء والاتجاه العامّ (636)"
+ },
+ "daa885bca004": {
+  "src": "Live pendulums of the garden (the cells)",
+  "tr": "النوّاسات الحيّة في الحديقة (الخلايا)"
+ },
+ "dc416e1088e4": {
+  "src": "Step",
+  "tr": "الخطوة"
+ },
+ "dd1f9d023095": {
+  "src": "<a href=\"#eq-15-5\">(15.5)</a>, watch 31.9 s",
+  "tr": "<a href=\"#eq-15-5\">(15.5)</a>، المراقبة 31.9 s"
+ },
+ "de1c4aed51ec": {
+  "src": "<b>A.5 Symbolic checks</b> of <a href=\"#eq-A-2\">(A.2)</a>'s factor, the problems and the corner strike's energy: <code>P5-check.py</code>.",
+  "tr": "<b>A.5 فحوصٌ رمزية</b> لعامل <a href=\"#eq-A-2\">(A.2)</a>، وللمسائل، ولطاقة ضربة الزاوية: <code>P5-check.py</code>."
+ },
+ "de4f637b5839": {
+  "src": "<b>Labels corrected.</b> A check of the films found claims that went beyond the data: \"never parted\" for strikes watched 95.8 s; \"watched 958 s\" where only strikes near a parted one had been followed; \"same states, same colours\" for states 0.04 J apart. Each was corrected; <a href=\"#ch-15\">chapter 15</a> states the window map's watch, <a href=\"#ch-16\">chapter 16</a> the 0.04 J (Data note A.4).",
+  "tr": "<b>تسمياتٌ صُحّحت.</b> وجد فحصٌ للأفلام ادّعاءاتٍ تتجاوز البيانات: «لم يفترق أبدًا» لضرباتٍ رُوقبت 95.8 s؛ و«رُوقب 958 s» حيث لم تُتابَع إلا الضربات القريبة من ضربةٍ مفترقة؛ و«الحالات نفسها، الألوان نفسها» لحالاتٍ بينها 0.04 J. وصُحّح كلٌّ منها؛ يذكر <a href=\"#ch-15\">الفصل 15</a> مدّة مراقبة خريطة النافذة، و<a href=\"#ch-16\">الفصل 16</a> الـ0.04 J (ملاحظة البيانات A.4)."
+ },
+ "dedb3104e0b6": {
+  "src": "Axes and units",
+  "tr": "المحاور والوحدات"
+ },
+ "df69f27711f8": {
+  "src": "A window map at 1/1200 s takes how many steps to watch 958 s? And the disc map to 3900 s? <i>Answer:</i> 1 149 600; at 1/2400 s, 9 360 000 (page sec. 54 states 9 360 000).",
+  "tr": "كم خطوةً تستغرق خريطة نافذةٍ عند 1/1200 s لتراقب 958 s؟ وخريطة القرص حتى 3900 s؟ <i>الجواب:</i> 1 149 600؛ وعند 1/2400 s، 9 360 000 (يذكر القسم 54 من الصفحة 9 360 000)."
+ },
+ "df6e8558d2e9": {
+  "src": "\"Arbitrary-amplitude period\", power series \\(T = T_0(1 + \\theta_0^2/16 + \\dots)\\); \"Compound pendulum\", a uniform rod swings like a simple pendulum of \\(\\tfrac23\\) its length",
+  "tr": "«Arbitrary-amplitude period»، متسلسلة القوى \\(T = T_0(1 + \\theta_0^2/16 + \\dots)\\)؛ «Compound pendulum»، القضيب المنتظم يتأرجح كنوّاسٍ بسيط طوله \\(\\tfrac23\\) من طوله"
+ },
+ "e0fd3b140154": {
+  "src": "Three views of the eye (645)",
+  "tr": "ثلاثة عروض للعين (645)"
+ },
+ "e14eeb72b551": {
+  "src": "12 s, nothing near",
+  "tr": "⁧12 s، ولا شيء قريب⁩"
+ },
+ "e1b06c120160": {
+  "src": "one tip path per cell; ring = pinned strike; Energy-limit ellipses and dashed fold lines on request",
+  "tr": "مسار طرفٍ واحد في كلّ خليّة؛ الحلقة = الضربة المثبَّتة؛ القطوع الناقصة لحدّ الطاقة وخطوط الطيّ المتقطّعة عند الطلب"
+ },
+ "e210aaa79f6c": {
+  "src": "pendulum in m; torque arc \\(|\\tau|/60\\) N·m",
+  "tr": "النوّاس بالمتر؛ قوس العزم \\(|\\tau|/60\\) N·m"
+ },
+ "e22a0f82263b": {
+  "src": "held, d<tspan baseline-shift=\"sub\" font-size=\"75%\">B</tspan> &lt; 0.005",
+  "tr": "⁧ممسوك، d<tspan baseline-shift=\"sub\" font-size=\"75%\">B</tspan> &lt; 0.005⁩"
+ },
+ "e3654070b8a8": {
+  "src": "\\(v\\), watch 6.67 s",
+  "tr": "\\(v\\)، المراقبة 6.67 s"
+ },
+ "e37bd027c8ef": {
+  "src": "The code the page itself runs, the table from each equation to the screen, and the sources.",
+  "tr": "الشيفرة التي تشغّلها الصفحة نفسها، والجدول من كل معادلة إلى الشاشة، والمصادر."
+ },
+ "e4a281e2b2c8": {
+  "src": "eq. 4 (the same \\(A, B, C\\)), eqs. 5–7 (strike energy as a quadratic form), eqs. 5–10 (Hamilton's equations for this pendulum), eq. 12; eq. (7) the energy argument for which rod can flip",
+  "tr": "المعادلة 4 (\\(A, B, C\\) نفسها)، والمعادلات 5–7 (طاقة الضربة صيغةً تربيعية)، والمعادلات 5–10 (معادلات هاملتون لهذا النوّاس)، والمعادلة 12؛ والمعادلة (7) حجّة الطاقة في أيّ القضيبين يمكن أن ينقلب"
+ },
+ "e5c50c3f4f73": {
+  "src": "1/2400 s × √(600 J/E), no energy projection",
+  "tr": "1/2400 s × √(600 J/E)، بلا إسقاطٍ للطاقة"
+ },
+ "e6787bd38b9a": {
+  "src": "P. Cvitanović et al., <i>ChaosBook.org</i>, version 16, <a href=\"https://chaosbook.org\">https://chaosbook.org</a>",
+  "tr": "P. Cvitanović et al.، <i>ChaosBook.org</i>، الإصدار 16، <a href=\"https://chaosbook.org\">https://chaosbook.org</a>"
+ },
+ "e6f05e6b53e1": {
+  "src": "lines where the lower rod's angle at a pass changes sign; small rings = the 228 motions of the catalogue; lines drawn wider than they are",
+  "tr": "خطوط يتغيّر عندها إشارةُ زاوية القضيب السفلي عند العبور؛ الحلقات الصغيرة = الحركات الـ228 في الفهرس؛ والخطوط مرسومة أعرض ممّا هي عليه"
+ },
+ "e7302280fe72": {
+  "src": "Why the units seem to matter (813)",
+  "tr": "لماذا تبدو الوحدات مهمّة (813)"
+ },
+ "e750a6304e97": {
+  "src": "R. L. Devaney, \"Reversible diffeomorphisms and flows\", <i>Trans. Amer. Math. Soc.</i> 218 (1976) 89–113, <a href=\"https://legacy-www.math.harvard.edu/~knill/diplom/lit/DevaneyReversible.pdf\">https://legacy-www.math.harvard.edu/~knill/diplom/lit/DevaneyReversible.pdf</a>",
+  "tr": "R. L. Devaney، «Reversible diffeomorphisms and flows»، <i>Trans. Amer. Math. Soc.</i> 218 (1976) 89–113، <a href=\"https://legacy-www.math.harvard.edu/~knill/diplom/lit/DevaneyReversible.pdf\">https://legacy-www.math.harvard.edu/~knill/diplom/lit/DevaneyReversible.pdf</a>"
+ },
+ "e832651f50db": {
+  "src": "The state is \\(\\mathbf z = (\\theta_1, \\theta_2, p_1, p_2)\\) and Hamilton's equations <a href=\"#eq-1-14\">(1.14)</a> give its velocity as a function of the state, \\(\\dot{\\mathbf z} = \\dot{\\mathbf z}(\\mathbf z)\\), the velocity field of chapter 4. Over one step of length \\(\\Delta t\\) the classical fourth-order Runge–Kutta method (RK4) looks at the slope four times and averages:",
+  "tr": "الحالة هي \\(\\mathbf z = (\\theta_1, \\theta_2, p_1, p_2)\\)، ومعادلات هاملتون <a href=\"#eq-1-14\">(1.14)</a> تعطي سرعتها دالّةً في الحالة، \\(\\dot{\\mathbf z} = \\dot{\\mathbf z}(\\mathbf z)\\)، وهو حقل السرعة في الفصل 4. وعلى خطوةٍ واحدة طولها \\(\\Delta t\\) تنظر طريقة رونغه–كوتا الكلاسيكية من المرتبة الرابعة (RK4) إلى الميل أربع مرّات وتأخذ المتوسّط:"
+ },
+ "e94b18c6211a": {
+  "src": "<i>II</i>Twins and the eye",
+  "tr": "<i>II</i>التوأمان والعين"
+ },
+ "e9e74095a659": {
+  "src": "turning angle of a view in the butterfly dashboard",
+  "tr": "زاوية تدوير عرضٍ في لوحة عدّادات الفراشة"
+ },
+ "e9e75ead5541": {
+  "src": "chaos scrambles, try again",
+  "tr": "⁧الفوضى تخلط من جديد، حاول ثانيةً⁩"
+ },
+ "eb8c847136a0": {
+  "src": "abstract: the gravity-free double pendulum solved in closed form by hyperelliptic quadratures",
+  "tr": "الملخّص: النوّاس المزدوج بلا ثقالة محلولٌ بصيغةٍ مغلقة بتربيعات فوق ناقصية"
+ },
+ "ebb76a6a16f2": {
+  "src": "slip: d<tspan baseline-shift=\"sub\" font-size=\"75%\">B</tspan> &gt; 1",
+  "tr": "⁧انفلات: d<tspan baseline-shift=\"sub\" font-size=\"75%\">B</tspan> &gt; 1⁩"
+ },
+ "ebd4e3af0ed9": {
+  "src": "2 pump",
+  "tr": "2 الضخّ"
+ },
+ "ebdcdfb9d0e5": {
+  "src": "<i>6</i>Data log",
+  "tr": "<i>6</i>سجلّ البيانات"
+ },
+ "ebf1f874fa3e": {
+  "src": "hammer at 16/11 of a rod length below the pin (pure spin); motor at the elbow (pure fold); right: a machine with no tie",
+  "tr": "مطرقة على بعد 16/11 من طول القضيب تحت المِفصل (دورانٌ خالص)؛ ومحرّك عند المرفق (طيٌّ خالص)؛ يمينًا: آلة بلا اقتران"
+ },
+ "ec8b0b261eca": {
+  "src": "600 s strobe, 60 s paths",
+  "tr": "الوامض 600 s، المسارات 60 s"
+ },
+ "ecc0bf73d89c": {
+  "src": "Two strikers (682)",
+  "tr": "ضاربان (682)"
+ },
+ "ed2f2f7d60c1": {
+  "src": "read here",
+  "tr": "قُرئ هنا"
+ },
+ "edae2ac8e18b": {
+  "src": "at most 0.2 ms",
+  "tr": "0.2 ms على الأكثر"
+ },
+ "ee81e3d56999": {
+  "src": "No source is cited for anything it does not say at the place named. Where only an abstract was read, only the abstract's claim is used.",
+  "tr": "لا يُستشهد بمصدرٍ على شيءٍ لا يقوله في الموضع المسمّى. وحيث لم يُقرأ إلا الملخّص، لا يُستعمل إلا ما يدّعيه الملخّص."
+ },
+ "ef047d7444d2": {
+  "src": "\\(\\tau_n = -\\Gamma_n\\,\\delta\\mathbf z_n\\) around the nearest point of the butterfly or its mirror",
+  "tr": "\\(\\tau_n = -\\Gamma_n\\,\\delta\\mathbf z_n\\) حول أقرب نقطة من الفراشة أو من صورتها المرآتية"
+ },
+ "ef067a082373": {
+  "src": "\\(v\\), \"chaotic\" \\(v &gt; 0.5\\)",
+  "tr": "\\(v\\)، «فوضوي» \\(v &gt; 0.5\\)"
+ },
+ "ef6b462855e1": {
+  "src": "<i>←</i>The story",
+  "tr": "<i>→</i>القصة"
+ },
+ "efa141f8af28": {
+  "src": "A computer cannot follow a smooth motion. It walks the pendulum forward in small steps, like a hiker who looks at the slope under her feet, walks a little way in that direction, looks again, and so on. Each step is a little wrong, because the slope changes during the step. The art is to look at the slope cleverly and to take steps small enough that the errors stay below what matters, for as long as the watch lasts.",
+  "tr": "لا يستطيع الحاسوب أن يتتبّع حركةً ملساء. إنّه يسير بالنوّاس إلى الأمام بخطواتٍ صغيرة، كمتنزّهةٍ تنظر إلى الميل تحت قدميها، وتمشي قليلًا في ذلك الاتجاه، ثمّ تنظر ثانيةً، وهكذا. كلّ خطوةٍ خاطئةٌ قليلًا، لأنّ الميل يتغيّر أثناء الخطوة. والبراعة أن تنظر إلى الميل بذكاء وأن تخطو خطواتٍ صغيرةً بما يكفي لتبقى الأخطاء دون ما يهمّ، طوال مدّة المراقبة."
+ },
+ "eff181ca5591": {
+  "src": "<b>The plate forgets; the model does not.</b> See B.3.",
+  "tr": "<b>اللوح ينسى؛ والنموذج لا ينسى.</b> انظر B.3."
+ },
+ "f02c8871fc6c": {
+  "src": "abstract: regular at low energy, chaos abundant in between, regular again at high energy; the chaotic fraction grows exponentially at low energy",
+  "tr": "الملخّص: منتظمٌ عند الطاقة المنخفضة، والفوضى وفيرة فيما بين ذلك، ثم منتظمٌ من جديد عند الطاقة العالية؛ والحصّة الفوضوية تنمو نموًّا أسّيًّا عند الطاقة المنخفضة"
+ },
+ "f1f0e217c1d3": {
+  "src": "A miss drains the energy to 60 J on the page's zero (79.6 J with \\(V = 0\\) hanging) with the same pump law, lets chaos scramble the state, and tries again. The torque is always clipped to ±60 N·m. The film's clock asks for the state at its own time and the run integrates just ahead of it (0.15 s), so the motion is computed as one watches, never recorded.",
+  "tr": "عند الإخفاق تُفرَّغ الطاقة إلى 60 J على صفر الصفحة (79.6 J مع \\(V = 0\\) عند التدلّي) بقانون الضخّ نفسه، ثم تُترك الفوضى تبعثر الحالة، وتُعاد المحاولة. والعزم مقصوص دائمًا ضمن ±60 N·m. تطلب ساعة الفيلم الحالة عند زمنها هي، ويُجري التشغيل التكامل متقدّمًا عليها قليلًا (0.15 s)، فتُحسب الحركة بينما يشاهدها المرء، ولا تُسجَّل أبدًا."
+ },
+ "f20a6c832776": {
+  "src": "as row 12",
+  "tr": "كما في الصفّ 12"
+ },
+ "f27e54b9ef85": {
+  "src": "<b>A.2a Corrections to the page.</b> The page's (92) wrote ΔE(t) ≈ c t h⁴ (its h is the step Δt, its c a constant; neither letter is kept), as if derived. Section 41 wrote \"the step h = 0.05/120 = 0.417 ms (or 2h)\", section 54 \"the step of every earlier map, 1/1200 s\": both are true of different maps, and section 41's \"(or 2h)\" hid that the doubled step was the rule after A1. Section 11 gives the corner strike (−32, 18) as 3450 J; <a href=\"#eq-1-18\">(1.18)</a> gives 6/7·1024 + 18/7·576 + 24/7·324 = 877.7 + 1481.1 + 1110.9 = 3469.7 J.",
+  "tr": "<b>A.2a تصحيحاتٌ للصفحة.</b> كتبت الصفحة في (92) ΔE(t) ≈ c t h⁴ (حيث h عندها الخطوة Δt، وc ثابت؛ ولم يُحتفظ بأيٍّ من الحرفين)، كأنّها مشتقّة. وكتب القسم 41 «the step h = 0.05/120 = 0.417 ms (or 2h)»، والقسم 54 «the step of every earlier map, 1/1200 s»: كلاهما صحيحٌ لخرائط مختلفة، وأخفت «(or 2h)» في القسم 41 أنّ الخطوة المضاعفة كانت القاعدة بعد A1. ويعطي القسم 11 ضربة الزاوية (−32, 18) بطاقة 3450 J؛ أمّا <a href=\"#eq-1-18\">(1.18)</a> فتعطي 6/7·1024 + 18/7·576 + 24/7·324 = 877.7 + 1481.1 + 1110.9 = 3469.7 J."
+ },
+ "f28563a477a9": {
+  "src": "Colour",
+  "tr": "اللون"
+ },
+ "f2af027d8d84": {
+  "src": "Places marked \"read (derivation check)\" are those listed in <code>notes/fig13/readability/derivation-check.md</code> §2, §5 and §6.",
+  "tr": "المواضع الموسومة «قُرئ (تدقيق الاشتقاق)» هي المدرجة في <code>notes/fig13/readability/derivation-check.md</code> §2 و§5 و§6."
+ },
+ "f51557f07065": {
+  "src": "The catch station (#catch)",
+  "tr": "محطّة الالتقاط (#catch)"
+ },
+ "f5cbdf6bfb51": {
+  "src": "Contents",
+  "tr": "المحتويات"
+ },
+ "f6371a4980da": {
+  "src": "Phase",
+  "tr": "المرحلة"
+ },
+ "f67edf303e82": {
+  "src": "<i>Where the drawing and the computation differ</i> (a rule of the project: say so). The plate shows passes, smoothed by the fade and compressed by the logarithm; it is not a record of the states. The states themselves are not stored by the live page. A pinned reading of a pendulum (<a href=\"#ch-2\">chapter 2</a>) reads the integrated state, not the plate.",
+  "tr": "<i>حيث يختلف الرسم عن الحساب</i> (قاعدةٌ من قواعد المشروع: قل ذلك). تُظهر اللوحة المرورات، مُنعَّمةً بالبهتان ومضغوطةً باللوغاريتم؛ وليست سجلًّا للحالات. والصفحة الحيّة لا تخزّن الحالات نفسها. والقراءة المثبَّتة لنوّاسٍ (<a href=\"#ch-2\">الفصل 2</a>) تقرأ الحالة المكاملة، لا اللوحة."
+ },
+ "f6b935ab3371": {
+  "src": "Unit",
+  "tr": "الوحدة"
+ },
+ "f72f0eda6052": {
+  "src": "Simulations",
+  "tr": "المحاكيات"
+ },
+ "f742b0d06940": {
+  "src": "read at these places (ch. 5, 7, 8, 12 threads; derivation check); <a href=\"#s-5-3\">§5.3</a> and <a href=\"#s-8-4\">§8.4</a> reread in the cold read (12 Dec)",
+  "tr": "قُرئ في هذه المواضع (خيوط الفصول 5 و7 و8 و12؛ وتدقيق الاشتقاق)؛ وأُعيدت قراءة <a href=\"#s-5-3\">§5.3</a> و<a href=\"#s-8-4\">§8.4</a> في القراءة بعينٍ جديدة (12 ديسمبر)"
+ },
+ "f7497871cc8b": {
+  "src": "Page figure (line)",
+  "tr": "شكل الصفحة (السطر)"
+ },
+ "f83b33d5145b": {
+  "src": "<span class=\"psub__n\">B.2</span>The sheet (page Fig. 13)",
+  "tr": "<span class=\"psub__n\">B.2</span>الورقة (الشكل 13 في الصفحة)"
+ },
+ "f97e2c07a060": {
+  "src": "A. S. Shiriaev, L. B. Freidovich, S. V. Gusev, \"Transverse linearization for mechanical systems with several passive degrees of freedom with applications to orbital stabilization\", <i>Proc. 2009 American Control Conference</i>, St. Louis, 10–12 June 2009, p. 3039, <a href=\"https://folk.ntnu.no/skoge/prost/proceedings/acc09/data/papers/0312.pdf\">https://folk.ntnu.no/skoge/prost/proceedings/acc09/data/papers/0312.pdf</a>",
+  "tr": "A. S. Shiriaev، L. B. Freidovich، S. V. Gusev، «Transverse linearization for mechanical systems with several passive degrees of freedom with applications to orbital stabilization»، <i>Proc. 2009 American Control Conference</i>، St. Louis، 10–12 يونيو 2009، ص. 3039، <a href=\"https://folk.ntnu.no/skoge/prost/proceedings/acc09/data/papers/0312.pdf\">https://folk.ntnu.no/skoge/prost/proceedings/acc09/data/papers/0312.pdf</a>"
+ },
+ "fa2acf40993f": {
+  "src": "<b>A.4 Checks.</b> GPU against processor on the sweeps' grid: <code>notes/fig13/collection/mother/INDEX.md</code> line 36 (<code>kaggle-one.json</code>, <code>notes/fig13/runs/one/kaggle-vs-cpu.json</code>), run <code>fig-13-one</code> v1, 6 December 2026. Independent integrator, recounts and SHA-256: <code>notes/fig13/collection/films/audit/AUDIT.md</code> lines 14, 27–31, 38 (scripts <code>a1_eye.py</code>, <code>a3_leaf_rings.py</code>, <code>a2_black.py</code>). <a href=\"#ch-17\">Chapter 17</a>'s 37 checks: <code>public/simulations/fig13/ruler/islands_combined.json</code>, key <code>checks</code>. Bench and controller: page sections 24 and 36; repeat with <code>node tools/fig13/catch_stats.cjs</code> and <code>python3 tools/fig13/release_check.py</code> (as the page states).",
+  "tr": "<b>A.4 الفحوص.</b> GPU مقابل المعالج على شبكة المسوح: <code>notes/fig13/collection/mother/INDEX.md</code> السطر 36 (<code>kaggle-one.json</code>، <code>notes/fig13/runs/one/kaggle-vs-cpu.json</code>)، التشغيل <code>fig-13-one</code> v1، 6 ديسمبر 2026. طريقة التكامل المستقلّة وإعادة العدّ وSHA-256: <code>notes/fig13/collection/films/audit/AUDIT.md</code> الأسطر 14، 27–31، 38 (البرامج <code>a1_eye.py</code>، <code>a3_leaf_rings.py</code>، <code>a2_black.py</code>). فحوص <a href=\"#ch-17\">الفصل 17</a> الـ37: <code>public/simulations/fig13/ruler/islands_combined.json</code>، المفتاح <code>checks</code>. المنضدة والمتحكّم: الصفحة، القسمان 24 و36؛ وللتكرار <code>node tools/fig13/catch_stats.cjs</code> و<code>python3 tools/fig13/release_check.py</code> (كما تذكر الصفحة)."
+ },
+ "fa5c6bc92678": {
+  "src": "<b>The motor</b>: six stator coils glow in proportion to the size of the current, \\(|\\tau|/k_t\\). The motor constant \\(k_t = 2.5\\) N·m/A is assumed (a direct-drive torque motor; 60 N·m at 24 A); it is not part of the model, which takes the torque \\(\\tau\\) as given (<a href=\"#ch-14\">chapter 14</a>). The four rotor magnets turn with \\(\\theta_1\\). The arc beside the motor is \\(\\tau\\), its length \\(|\\tau|/(60\\ \\mathrm{N\\,m})\\) of a full arc.",
+  "tr": "<b>المحرّك</b>: ستّ ملفّات في الجزء الثابت تتوهّج بنسبة مقدار التيار، \\(|\\tau|/k_t\\). ثابت المحرّك \\(k_t = 2.5\\) N·m/A مفترَض (محرّك عزمٍ بالتدوير المباشر؛ 60 N·m عند 24 A)؛ وهو ليس جزءًا من النموذج، الذي يأخذ العزم \\(\\tau\\) معطًى (<a href=\"#ch-14\">الفصل 14</a>). والمغانط الأربعة في الدوّار تدور مع \\(\\theta_1\\). والقوس بجانب المحرّك هو \\(\\tau\\)، وطوله \\(|\\tau|/(60\\ \\mathrm{N\\,m})\\) من القوس الكامل."
+ },
+ "fb91de2d1f1c": {
+  "src": "How the eye is built (591)",
+  "tr": "كيف تُبنى العين (591)"
+ },
+ "fc2b45ae1a62": {
+  "src": "Controller, one control step",
+  "tr": "المتحكّم، خطوة تحكّمٍ واحدة"
+ },
+ "fc5f00737150": {
+  "src": "read (12 Dec 2026)",
+  "tr": "قُرئ (12 ديسمبر 2026)"
+ },
+ "fcb1c4611eba": {
+  "src": "<b>read (derivation check)</b>: read at the places named by the derivation-check thread (Data note 2);",
+  "tr": "<b>قُرئ (تدقيق الاشتقاق)</b>: قُرئ في المواضع التي سمّاها خيط تدقيق الاشتقاق (ملاحظة البيانات 2)؛"
+ },
+ "fcd7c40ae629": {
+  "src": "the eye from the stored map; live re-measurement of two strikes beside the map's value",
+  "tr": "العين من الخريطة المخزَّنة؛ وإعادة قياسٍ حيّة لضربتين بجانب قيمة الخريطة"
+ },
+ "fda605278a96": {
+  "src": "E. Ott, C. Grebogi and J. A. Yorke, \"Controlling chaos\" (row 18): <a href=\"https://doi.org/10.1103/PhysRevLett.64.1196\">doi:10.1103/PhysRevLett.64.1196</a>.",
+  "tr": "E. Ott وC. Grebogi وJ. A. Yorke، «Controlling chaos» (الصفّ 18): <a href=\"https://doi.org/10.1103/PhysRevLett.64.1196\">doi:10.1103/PhysRevLett.64.1196</a>."
+ },
+ "fdecfe379239": {
+  "src": "L. Casetti, M. Pettini, E. G. D. Cohen, \"Geometric approach to Hamiltonian dynamics and statistical mechanics\", <i>Phys. Rep.</i> 337 (2000) 237–341, arXiv:cond-mat/9912092",
+  "tr": "L. Casetti، M. Pettini، E. G. D. Cohen، «Geometric approach to Hamiltonian dynamics and statistical mechanics»، <i>Phys. Rep.</i> 337 (2000) 237–341، arXiv:cond-mat/9912092"
+ },
+ "fdf4422b6cca": {
+  "src": "<a href=\"#ch-13\">chapter 13</a>, dashboard box",
+  "tr": "<a href=\"#ch-13\">الفصل 13</a>، إطار لوحة القياس"
+ },
+ "fecc4585742c": {
+  "src": "Not on the list: the butterfly dashboard and the other \"Inside Fig. 13\" pieces (wheel, turning, bell, dive), which <a href=\"#ch-13\">chapter 13</a>'s dashboard box owns, and the films panel's other films, which are registered with the chapters that show them.",
+  "tr": "ليست في القائمة: لوحة عدّادات الفراشة وسائر قطع «داخل الشكل 13» (العجلة، والتدوير، والجرس، والغوص)، التي يملكها إطار لوحة القياس في <a href=\"#ch-13\">الفصل 13</a>، وسائر أفلام لوحة الأفلام، المسجَّلة مع الفصول التي تعرضها."
+ },
+ "ff2494a71733": {
+  "src": "dots with standard errors; wine line: fit <a href=\"#eq-18-4\">(18.4)</a>; dashed: \\(1/E\\)",
+  "tr": "نقاط مع أخطائها المعيارية؛ الخطّ الخمري: المواءمة <a href=\"#eq-18-4\">(18.4)</a>؛ المتقطّع: \\(1/E\\)"
+ },
+ "ffa17edcbbf7": {
+  "src": "<b>What cannot be checked by comparing two runs.</b> The time to the catch from one given start is not a fixed number: chaos amplifies the last digit of the arithmetic, so two browsers disagree, and so does a strike changed by \\(10^{-6}\\). Only counts over many starts can be compared, and those are what the story reports (page sec. 36).",
+  "tr": "<b>ما لا يمكن فحصه بمقارنة تشغيلين.</b> الزمن حتى الالتقاط من بدايةٍ معيّنة ليس عددًا ثابتًا: فالفوضى تضخّم الرقم الأخير من الحساب، فيختلف متصفّحان، وكذلك ضربةٌ غُيّرت بمقدار \\(10^{-6}\\). لا يمكن مقارنة إلا الأعداد على بداياتٍ كثيرة، وهي ما تذكره القصّة (الصفحة، القسم 36)."
+ },
+ "ffae569e4f5b": {
+  "src": "A. Daza, A. Wagemakers, B. Georgeot, D. Guéry-Odelin, M. A. F. Sanjuán, \"Basin entropy: a new tool to analyze uncertainty in dynamical systems\", <i>Sci. Rep.</i> 6 (2016) 31416, arXiv:1605.02342",
+  "tr": "A. Daza، A. Wagemakers، B. Georgeot، D. Guéry-Odelin، M. A. F. Sanjuán، «Basin entropy: a new tool to analyze uncertainty in dynamical systems»، <i>Sci. Rep.</i> 6 (2016) 31416، arXiv:1605.02342"
+ }
+}

@@ -1,0 +1,1086 @@
+{
+ "00e9bd94b55d": {
+  "src": "<i>Step 3: the ratio of frequencies does not change with \\(E\\).</i> \"At a fixed ratio of frequencies\" matters, because the layer's width also depends on how fast the shake is compared with the motion it shakes. Here it does not change. With gravity off, a strike \\(c\\) times harder gives the same motion run \\(c\\) times faster <a href=\"#eq-11-5\">(11.5)</a>; so the elbow's own rhythm grows like \\(\\sqrt E\\). Gravity's push repeats once per turn of the pendulum, and the turning rate grows like \\(\\sqrt E\\) as well. Their ratio is the same at every energy (Inference from <a href=\"#eq-11-5\">(11.5)</a>). Only the size of the shake, \\(\\varepsilon \\propto 1/E\\), changes.",
+  "tr": "<i>الخطوة 3: نسبة الترددات لا تتغيّر مع \\(E\\).</i> لعبارة «عند نسبة ترددات ثابتة» أهمّية، لأنّ عرض الطبقة يتوقّف أيضًا على سرعة الهزّة مقارنةً بالحركة التي تهزّها. وهنا لا تتغيّر. فحين تكون الثقالة مُطفأة، تعطي ضربةٌ أقوى \\(c\\) مرّة الحركةَ نفسها جاريةً أسرع \\(c\\) مرّة <a href=\"#eq-11-5\">(11.5)</a>؛ فيكبر إيقاع المرفق الخاصّ مثل \\(\\sqrt E\\). ودفعة الثقالة تتكرّر مرّة في كل لفّة للنوّاس، ومعدّل الدوران يكبر مثل \\(\\sqrt E\\) أيضًا. فنسبتهما واحدة عند كل طاقة (استنتاج من <a href=\"#eq-11-5\">(11.5)</a>). ولا يتغيّر إلا حجم الهزّة، \\(\\varepsilon \\propto 1/E\\)."
+ },
+ "01b726d06fd4": {
+  "src": "<b>Early partings stand.</b> Compared with the new watch, 96.6 % of the partings before 100 s happen within one second of the old time.",
+  "tr": "<b>الافتراقات المبكرة تصمد.</b> بالمقارنة مع المراقبة الجديدة، يقع 96.6 % من الافتراقات قبل 100 s في حدود ثانيةٍ واحدة من الزمن القديم."
+ },
+ "01e6f8c00bba": {
+  "src": "<span>19</span>Into a border: a fractal that looks straight",
+  "tr": "<span>19</span>إلى داخل حدٍّ: كُسوريٌّ يبدو مستقيمًا"
+ },
+ "02776c64a656": {
+  "src": "<b>Late partings at high energy do not.</b> 831 points that the old 2000 s watch counted as parted, at a median energy of 479 J and a median parting time of 1184 s, do not part in the new watch by 2000 s. Their twins stay about 0.005 apart, twenty times short of 0.1.",
+  "tr": "<b>الافتراقات المتأخّرة عند الطاقة العالية لا تصمد.</b> 831 نقطةً عدّتها المراقبة القديمة حتى 2000 s مفترقة، بطاقةٍ وسيطة 479 J وزمن افتراقٍ وسيط 1184 s، لا تفترق في المراقبة الجديدة حتى 2000 s. يبقى توأماها على بعد نحو 0.005، أي دون 0.1 بعشرين مرّة."
+ },
+ "0290ab27dc02": {
+  "src": "Other windows and other borders are not measured. The window map's border gave no dimension at all (its local slope bends).",
+  "tr": "النوافذ الأخرى والحدود الأخرى لم تُقَس. وحدّ خريطة النافذة لم يُعطِ بُعدًا على الإطلاق (ميله الموضعي ينحني)."
+ },
+ "02a6580a9693": {
+  "src": "<b>Measurement.</b> An encoder reads angles; the momenta \\(p_1, p_2\\) must be estimated by an observer.",
+  "tr": "<b>القياس.</b> يقرأ المرمِّز الزوايا؛ أمّا الزخوم \\(p_1, p_2\\) فيجب أن يقدّرها مراقِبُ حالة."
+ },
+ "02f1db4ab2cc": {
+  "src": "The algebra behind the chapters of this part of the story, written out. Every part below is closed: tap one to open it; each chapter links back to its place in the story.",
+  "tr": "الجبر الذي تقوم عليه فصول هذا الجزء من القصة، مكتوبًا بتفاصيله. كل جزءٍ أدناه مطويّ: المس أحدها لتفتحه؛ ويرجع كل فصلٍ برابطٍ إلى موضعه في القصة."
+ },
+ "04ba4af7e37a": {
+  "src": "That energy errors grow linearly in \\(t\\), <a href=\"#eq-20-2\">(20.2)</a>: an assumption.",
+  "tr": "أنّ أخطاء الطاقة تنمو خطّيًّا في \\(t\\)، <a href=\"#eq-20-2\">(20.2)</a>: افتراض."
+ },
+ "05da0c61236b": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">18.2</span>Rings of strikes",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">18.2</span>حلقات الضربات"
+ },
+ "062351779ad8": {
+  "src": "20.1 The disc map: run eye-live v1, index <code>notes/fig13/runs/r2/eye-live-v1.json</code>; state notes <code>notes/fig13/eye-live/state.md</code>. How it ran: every second row and column, 205 892 points, ran first on a processor, to 2100 s in a cloud computer and on to 3900 s on Kaggle, where its 11-hour guard stopped it; the other 617 579 points then filled in the grid on GitHub's computers, with the same arithmetic, to the same last step. In the merged map the first points are identical bit for bit, and 500 points recomputed for a test gave the same verdict in 500 cases and the same step in 99 %. Merge report: R2 <code>data/fig13/fractal-time/eye-live/v1/checks/organiser-survey-2026-12-09/survey.json</code>. The state of every point not parted by 3900 s, pendulum and twin, is stored in R2 <code>data/fig13/fractal-time/eye-live/v1/state/k0009360000.npz</code>.",
+  "tr": "20.1 خريطة القرص: التشغيل eye-live v1، الفهرس <code>notes/fig13/runs/r2/eye-live-v1.json</code>؛ ملاحظات الحالة <code>notes/fig13/eye-live/state.md</code>. كيف جرى: كلّ صفٍّ ثانٍ وعمودٍ ثانٍ، 205 892 نقطة، جرت أوّلًا على معالج، حتى 2100 s في حاسوبٍ سحابي ثمّ حتى 3900 s على Kaggle، حيث أوقفها حارس الساعات الـ11؛ ثمّ ملأت النقاط الـ617 579 الأخرى الشبكة على حواسيب GitHub، بالحساب نفسه، حتى الخطوة الأخيرة نفسها. في الخريطة المدمجة النقاط الأولى متطابقةٌ بتًّا ببتّ، و500 نقطةٍ أُعيد حسابها اختبارًا أعطت الحكم نفسه في 500 حالة والخطوة نفسها في 99 %. تقرير الدمج: R2 <code>data/fig13/fractal-time/eye-live/v1/checks/organiser-survey-2026-12-09/survey.json</code>. حالة كلّ نقطةٍ لم تفترق حتى 3900 s، النوّاس والتوأم، مخزَّنة في R2 <code>data/fig13/fractal-time/eye-live/v1/state/k0009360000.npz</code>."
+ },
+ "0738a61c9b94": {
+  "src": "The working<span class=\"dot\">.</span>",
+  "tr": "خطوات الحساب<span class=\"dot\">.</span>"
+ },
+ "090ee3c2a0ee": {
+  "src": "Parting counts in the windows (<code>windows_summary.json</code>): <code>600_60</code> all 154 (drift class 38), <code>600_120</code> all 124 (drift 16); all-parted widths 3.208° and 2.583°, together 5.79°. The drift class (time ratio t(0.1)/t(0.01) above 5) by energy: derivation.md <a href=\"#s-8-3\">§8.3</a> (1.13° at 600 J, 0.28 to 0.30° from 2400 to 19 200 J); Lyapunov against parting classes: §9.2. Mirror images of the 240° and 300° trunks: derivation.md §8.1.",
+  "tr": "أعداد الافتراق في النوافذ (<code>windows_summary.json</code>): <code>600_60</code> الكلّ 154 (صنف الانجراف 38)، <code>600_120</code> الكلّ 124 (الانجراف 16)؛ عرضا كلّ المفترقة 3.208° و2.583°، ومعًا 5.79°. صنف الانجراف (نسبة الأزمنة t(0.1)/t(0.01) فوق 5) بحسب الطاقة: derivation.md <a href=\"#s-8-3\">§8.3</a> (1.13° عند 600 J، ومن 0.28 إلى 0.30° من 2400 إلى 19 200 J)؛ ليابونوف مقابل أصناف الافتراق: §9.2. الصور المرآتية لجذعي 240° و300°: derivation.md §8.1."
+ },
+ "0a84172156f2": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">19.7</span>A fractal that looks straight",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">19.7</span>شكل كُسوري يبدو مستقيمًا"
+ },
+ "0c4981a3f928": {
+  "src": "<i>Step 2: the margin is shaken by an amount proportional to \\(\\varepsilon\\).</i> Over one turn gravity moves at most \\(2(U_1 + U_2) = \\varepsilon E\\) between height and motion, and its torque changes \\(L\\), so the barrier \\(L^2/2I(\\Delta)\\) of the elbow's valley (<a href=\"#ch-9\">chapter 9</a>) moves up and down by a share of order \\(\\varepsilon\\) of the energy. The theory of a periodically shaken separatrix, in its simplest form, says the chaotic layer is as wide in energy as the shake is large: Shevchenko derives the layer's half-width in energy as proportional to the perturbation's amplitude at a fixed ratio of frequencies [Shevchenko, arXiv:1312.7099, §3, eq. (8)], and in the limit of slow shaking finds the half-width equal to \\(2\\varepsilon\\) in his relative energy units [\"slowly pulsating separatrix\", same section, the paragraph after eq. (8)]; whether the shake here is slow in his sense has not been checked. His model is a pendulum pushed by an outside clock. Treating the double pendulum's own turning as such a clock, which shakes the elbow's pendulum-like motion, is itself an Inference.",
+  "tr": "<i>الخطوة 2: يهتزّ الهامش بمقدار يتناسب مع \\(\\varepsilon\\).</i> خلال لفّة واحدة تنقل الثقالة على الأكثر \\(2(U_1 + U_2) = \\varepsilon E\\) بين الارتفاع والحركة، ويتغيّر عزمها \\(L\\)، فيرتفع حاجز \\(L^2/2I(\\Delta)\\) وادي المرفق (<a href=\"#ch-9\">الفصل 9</a>) وينخفض بحصّة من الطاقة رتبتها \\(\\varepsilon\\). ونظرية المنحني الفاصل المهتزّ دوريًّا تقول، في أبسط صورها، إنّ الطبقة الفوضوية عريضة في الطاقة بقدر ما الهزّة كبيرة: يشتقّ شيفتشينكو نصف عرض الطبقة في الطاقة متناسبًا مع سعة الاضطراب عند نسبة ترددات ثابتة [Shevchenko، arXiv:1312.7099، §3، المعادلة (8)]، ويجد في حدّ الهزّ البطيء أنّ نصف العرض يساوي \\(2\\varepsilon\\) بوحدات الطاقة النسبية عنده [«منحنٍ فاصل نابض ببطء» (ترجمتنا)، القسم نفسه، الفقرة التي تلي المعادلة (8)]؛ ولم يُتحقَّق ممّا إذا كانت الهزّة هنا بطيئة بمعناه. نموذجه نوّاس تدفعه ساعة خارجية. ومعاملة دوران النوّاس المزدوج نفسه على أنه ساعة كهذه، تهزّ حركة المرفق الشبيهة بحركة النوّاس، هي بحدّ ذاتها استنتاج."
+ },
+ "0d7b43a73401": {
+  "src": "C. Grebogi, S. W. McDonald, E. Ott, J. A. Yorke, \"Final state sensitivity: an obstruction to predictability\", Phys. Lett. A 99, 415 (1983): the original definition; not read (no open copy found), cited through Daza et al. ref. 15.",
+  "tr": "C. Grebogi, S. W. McDonald, E. Ott, J. A. Yorke, \"Final state sensitivity: an obstruction to predictability\", Phys. Lett. A 99, 415 (1983): التعريف الأصلي؛ لم يُقرأ (لم توجد نسخة متاحة)، ويُستشهد به عن طريق Daza et al. المرجع 15."
+ },
+ "0e8577115970": {
+  "src": "<b>Finite watches.</b> 958 s for the window map and the rings (on the rings above 200 J only near parted strikes; the others 95.8 s); 3900 s for the disc map; 31.9 s for the ratio sweeps.",
+  "tr": "<b>مراقباتٌ محدودة.</b> 958 s لخريطة النافذة والحلقات (على الحلقات فوق 200 J قرب الضربات المفترقة فقط؛ والباقي 95.8 s)؛ و3900 s لخريطة القرص؛ و31.9 s لمسوح النسب."
+ },
+ "0fe1a70370b9": {
+  "src": "That the ratio of the shake's frequency to the elbow's does not change with \\(E\\) (<a href=\"#ch-18\">chapter 18</a>, from <a href=\"#eq-11-5\">(11.5)</a>): an Inference from the scaling of the motion with gravity off.",
+  "tr": "أنّ نسبة تردّد الهزّ إلى تردّد المرفق لا تتغيّر مع \\(E\\) (<a href=\"#ch-18\">الفصل 18</a>، من <a href=\"#eq-11-5\">(11.5)</a>): استنتاجٌ من تحجيم الحركة مع إطفاء الثقالة."
+ },
+ "120407281e8e": {
+  "src": "The strikes far from any parted one thus had only the short watch at first. Below 200 J a second run followed all of them, 1 994 237 strikes, to 958 s: 1 007 more parted, 0.05 % of them, never more than 8 of the 2048 on one ring. The shares quoted below are those of the first run. The second run raises a ring's share by at most 8/2048 = 0.4 points, and on average by far less; how much it adds at exactly 200 J is not in these notes (Open, note 18.1). Above 200 J no such follow-up was made. At 600 J a later run watched every strike of the ring to 958 s at the same step: it found 90 parted strikes where the first run found 88 (Fact, note 18.4).",
+  "tr": "فالضربات البعيدة عن أيّ ضربة مفترقة لم تحظَ في البداية إلا بالمراقبة القصيرة. دون 200 J تتبّع تشغيلٌ ثانٍ جميعها، 1 994 237 ضربة، حتى 958 s: افترقت 1 007 ضربات أخرى، أي 0.05 % منها، ولم يزد عددها قطّ على 8 من الـ2048 في حلقة واحدة. النسب المذكورة أدناه هي نسب التشغيل الأول. يرفع التشغيل الثاني نسبة الحلقة بما لا يزيد على 8/2048 = 0.4 نقطة، وفي المتوسط بأقلّ من ذلك بكثير؛ أمّا مقدار ما يضيفه عند 200 J بالضبط فليس في هذه الملاحظات (مسألة مفتوحة، الملاحظة 18.1). وفوق 200 J لم يُجرَ مثل هذا التتبّع. وعند 600 J راقب تشغيلٌ لاحق كلّ ضربة في الحلقة حتى 958 s بالخطوة نفسها: فوجد 90 ضربة مفترقة حيث وجد التشغيل الأول 88 (حقيقة، الملاحظة 18.4)."
+ },
+ "13217d44b3b3": {
+  "src": "19.4 Algebra and arithmetic: <code>part6_checks.py</code> (output <code>part6_checks.out.txt</code>, 0 failures): <code>19.grid</code> (spacings, 19 800), <code>19.D</code> (<a href=\"#eq-19-1\">(19.1)</a>), <code>19.Dmean</code> (1.53, 1.60), <code>19.cut</code> (1 − γ), <code>19.cutslope</code> (<a href=\"#eq-19-3\">(19.3)</a> on the Cantor set), <code>19.cantor</code> (0.631), <code>19.pr7</code> (problem 19.1), <code>19.pr3</code> (problem 19.3: the two crescents, 2(πr² − lens) = 4rυ + O(υ³)).",
+  "tr": "19.4 الجبر والحساب: <code>part6_checks.py</code> (المخرجات <code>part6_checks.out.txt</code>، 0 إخفاقات): <code>19.grid</code> (المسافات، 19 800)، <code>19.D</code> (<a href=\"#eq-19-1\">(19.1)</a>)، <code>19.Dmean</code> (1.53، 1.60)، <code>19.cut</code> (1 − γ)، <code>19.cutslope</code> (<a href=\"#eq-19-3\">(19.3)</a> على مجموعة كانتور)، <code>19.cantor</code> (0.631)، <code>19.pr7</code> (المسألة 19.1)، <code>19.pr3</code> (المسألة 19.3: الهلالان، 2(πr² − lens) = 4rυ + O(υ³))."
+ },
+ "133988291bcf": {
+  "src": "<i>VI</i>High energy, the border, the long watch",
+  "tr": "<i>VI</i>الطاقة العالية، والحدّ الفاصل، والمراقبة الطويلة"
+ },
+ "1346d3a46932": {
+  "src": "<i>The edge of a trunk is soft.</i> Across the outer edge of the 60° trunk, between 100 and 150 J and from 64.5° to 67.5°, 540 × 960 strikes were watched. Every strike parts up to about 65.3°. Then the parted share falls, from 95 % at 65.4° through 46 % at 66.0° to 5 % at 66.6°: an edge about one degree wide. Watching ten times longer, 958 s instead of 95.8 s, moves it out by about 0.2°: at 66.0° the share rises from 26 % to 46 %. This edge was measured with the parting test only, at the step of the rings. Part of it may not be chaos: <a href=\"#s-18-4\">§18.4</a> shows that beside a trunk some orderly strikes part by slow drift, and a slow drift reaches 0.1 later, so a longer watch would push such an edge outwards, as seen. A chaotic layer that some strikes enter only late would do the same. Which of the two makes the 0.2° was not tested (Open).",
+  "tr": "<i>حافّة الجذع ليّنة.</i> عبر الحافّة الخارجية لجذع 60°، بين 100 و150 J ومن 64.5° إلى 67.5°، رُوقبت 540 × 960 ضربة. كلّ ضربة تفترق حتى نحو 65.3°. ثم تهبط النسبة المفترقة، من 95 % عند 65.4° مرورًا بـ46 % عند 66.0° إلى 5 % عند 66.6°: حافّة عرضها نحو درجة واحدة. والمراقبة لمدّة أطول عشر مرّات، 958 s بدلًا من 95.8 s، تُزيحها إلى الخارج بنحو 0.2°: عند 66.0° ترتفع النسبة من 26 % إلى 46 %. قيست هذه الحافّة باختبار الافتراق وحده، بخطوة الحلقات. وقد لا يكون بعضها فوضى: يبيّن <a href=\"#s-18-4\">§18.4</a> أنّ بعض الضربات المنتظمة بجانب الجذع تفترق بانجراف بطيء، والانجراف البطيء يبلغ 0.1 متأخّرًا، فالمراقبة الأطول تدفع مثل هذه الحافّة إلى الخارج، كما رُئي. وطبقةٌ فوضوية لا تدخلها بعض الضربات إلا متأخّرةً تفعل الشيء نفسه. ولم يُختبر أيّ الأمرين يصنع الـ0.2° (مسألة مفتوحة)."
+ },
+ "1349cc9c8c11": {
+  "src": "<b>No friction</b> at the pins and no air drag.",
+  "tr": "<b>لا احتكاك</b> في المفاصل ولا مقاومة للهواء."
+ },
+ "134fd167c9ae": {
+  "src": "<i>The windows.</i> 768 strikes lie in a window 16° wide at 600 J, centred on 60° or on 120°. The window halves with each doubling of the energy, so the strikes lie 1/48° apart at 600 J and 1/1536° apart at 19 200 J. At 19 200 J the two layers still hold 222 and 117 chaotic strikes, so the spacing does not limit the count. To compare energies fairly, the step and the watch were scaled with the turning rate, which grows like \\(\\sqrt E\\): a step of 1/2400 s at 600 J, shorter in proportion to \\(1/\\sqrt E\\) above, and a watch of as many turns as 958 s gives at 600 J (169 s at 19 200 J). With these steps the energy drifted by at most 0.024 % in any window (Fact, note 18.4).",
+  "tr": "<i>النوافذ.</i> تقع 768 ضربة في نافذة عرضها 16° عند 600 J، مركزها 60° أو 120°. ويتنصّف عرض النافذة مع كل تضاعف للطاقة، فتكون المسافة بين الضربات 1/48° عند 600 J و1/1536° عند 19 200 J. وعند 19 200 J لا تزال الطبقتان تضمّان 222 و117 ضربة فوضوية، فلا تحدّ المسافة بين الضربات من العدّ. ولمقارنة الطاقات مقارنةً منصفة، عُدِّلت الخطوة والمراقبة بحسب معدّل الدوران، الذي يكبر مثل \\(\\sqrt E\\): خطوة 1/2400 s عند 600 J، تقصر فوق ذلك بالتناسب مع \\(1/\\sqrt E\\)، ومراقبة بعدد اللفّات الذي تعطيه 958 s عند 600 J (169 s عند 19 200 J). وبهذه الخطوات لم تنجرف الطاقة بأكثر من 0.024 % في أيّ نافذة (حقيقة، الملاحظة 18.4)."
+ },
+ "17061dad2087": {
+  "src": "<b>Gravity off.</b> Set \\(\\varepsilon = 0\\). Then nothing turns the whole pendulum about the pin, so the angular momentum \\(L = p_1 + p_2\\) is kept as well as the energy, and with two kept quantities for two angles the motion is orderly (<a href=\"#ch-9\">chapter 9</a>). In it the elbow does one of two things: it swings back and forth, or it <b>folds through</b>, the lower rod passing the upper one again and again. Between the two lies the <b>separatrix</b>, the motion that just reaches the folded position with no bend speed left <a href=\"#eq-9-15\">(9.15)</a>. <a href=\"#ch-9\">Chapter 9</a> showed that a strike folds through when its energy exceeds \\((I_s/I_f)\\,X^2\\), the spin energy multiplied by the ratio of the straight to the folded inertia <a href=\"#eq-9-8\">(9.8)</a>, and so that the separatrix lies where",
+  "tr": "<b>الثقالة مُطفأة.</b> لنضع \\(\\varepsilon = 0\\). عندئذ لا شيء يُدير النوّاس كلّه حول المِفصل، فيُحفظ الزخم الزاوي \\(L = p_1 + p_2\\) إلى جانب الطاقة، ومع كمّيتين محفوظتين لزاويتين تكون الحركة منتظمة (<a href=\"#ch-9\">الفصل 9</a>). وفيها يفعل المرفق أحد أمرين: إمّا أن يتأرجح ذهابًا وإيابًا، وإمّا أن <b>ينطوي عابرًا</b>، فيمرّ القضيب السفلي بالعلوي مرّة بعد مرّة. وبين الحالتين يقع <b>المنحني الفاصل</b>، وهو الحركة التي تبلغ الوضع المطويّ بالكاد دون أن يبقى لها شيء من سرعة الانثناء <a href=\"#eq-9-15\">(9.15)</a>. وقد بيّن <a href=\"#ch-9\">الفصل 9</a> أنّ الضربة تنطوي عابرةً حين تتجاوز طاقتها \\((I_s/I_f)\\,X^2\\)، أي طاقة الدوران مضروبةً في نسبة العطالة المستقيمة إلى العطالة المطويّة <a href=\"#eq-9-8\">(9.8)</a>، ولذا يقع المنحني الفاصل حيث"
+ },
+ "17f08f6821c7": {
+  "src": "16.9 % at 3900 s",
+  "tr": "⁧16.9 % عند 3900 s⁩"
+ },
+ "1a652b18d621": {
+  "src": "<b>Equal uniform rods</b> in most maps.",
+  "tr": "<b>قضيبان منتظمان متساويان</b> في معظم الخرائط."
+ },
+ "1a70025bc64c": {
+  "src": "<b>The section is one cut</b>, at \\(\\theta_1 = 0\\) <a href=\"#eq-4-5\">(4.5)</a>.",
+  "tr": "<b>المقطع قطعٌ واحد</b>، عند \\(\\theta_1 = 0\\) <a href=\"#eq-4-5\">(4.5)</a>."
+ },
+ "1fc2967bab28": {
+  "src": "The width law ends at 19 200 J.",
+  "tr": "قانون العرض ينتهي عند 19 200 J."
+ },
+ "2005dc514244": {
+  "src": "A. S. Shiriaev, L. B. Freidovich, S. V. Gusev, ACC 2009, p. 3039, as above (abstract read). Also for <a href=\"#ch-c\">appendix C</a>.",
+  "tr": "A. S. Shiriaev, L. B. Freidovich, S. V. Gusev، ACC 2009، ص. 3039، كما أعلاه (قُرئ الملخّص). وكذلك لـ<a href=\"#ch-c\">الملحق C</a>."
+ },
+ "20730a2963bc": {
+  "src": "The mechanism of the fractal border is not shown.",
+  "tr": "آليّة الحدّ الكُسوري غير مُبيَّنة."
+ },
+ "20b33f55bf10": {
+  "src": "<b>The late ones are hard strikes.</b> Of the 2266 after 2000 s, 1818, four in five, lie above 300 J; their median energy is 458 J.",
+  "tr": "<b>المتأخّرة ضرباتٌ شديدة.</b> من الـ2266 بعد 2000 s، تقع 1818، أي أربعٌ من كلّ خمس، فوق 300 J؛ وطاقتها الوسيطة 458 J."
+ },
+ "2141ad696c75": {
+  "src": "<b>No fractal at all.</b> Maps with smooth borders, made up with a known answer and measured the same way, can fake a small exponent. Sixty smooth stripes of random widths give a fitted \\(\\gamma = 0.34\\), where a smooth border should give 1. The reason shows in the <b>local slope</b> \\(d\\ln f/d\\ln\\upsilon\\): it is about 1 at small shifts, as it must be, and then drops, because once the shift is as large as the narrower stripes and gaps, \\(f\\) stops growing (a strike shifted across a whole stripe is wrong no more often than one shifted halfway). One straight line fitted across that bend returns a number between, which is no dimension. Six smooth stripes with 0.5 % of the verdicts flipped at random give 0.71. Here the flipped verdicts change under any shift, so they lay a floor under \\(f\\) at small shifts; the local slope starts near 0.5 and rises towards 1 as the border's own share takes over, and again one fit returns a number between. Six smooth stripes alone give a local slope of 0.9 to 1 throughout. So a single fitted number is not enough. What separates a fractal from these controls is a local slope that stays flat over decades, and the pendulum's stays flat over the 2.5 decades of §19.4.",
+  "tr": "<b>لا شكل كُسوري إطلاقًا.</b> الخرائط ذات الحدود الملساء، المصنوعة بجواب معروف والمقيسة بالطريقة نفسها، يمكن أن تزيّف أسًّا صغيرًا. ستّون شريطًا أملس بعروض عشوائية تعطي \\(\\gamma = 0.34\\) مُلاءَمًا، حيث ينبغي للحدّ الأملس أن يعطي 1. ويظهر السبب في <b>الميل المحلّي</b> \\(d\\ln f/d\\ln\\upsilon\\): إنه نحو 1 عند الإزاحات الصغيرة، كما يجب، ثم يهبط، لأنه حالما تصير الإزاحة بقدر الأشرطة والفجوات الأضيق، تكفّ \\(f\\) عن النموّ (فالضربة المُزاحة عبر شريط كامل لا تخطئ أكثر من ضربة مُزاحة نصف المسافة). وخطّ مستقيم واحد مُلاءَم عبر ذلك الانعطاف يعطي عددًا بينهما، ليس بُعدًا. وستّة أشرطة ملساء مع 0.5 % من الأحكام مقلوبة عشوائيًّا تعطي 0.71. هنا تتغيّر الأحكام المقلوبة تحت أيّ إزاحة، فتضع حدًّا أدنى تحت \\(f\\) عند الإزاحات الصغيرة؛ ويبدأ الميل المحلّي قرب 0.5 ويرتفع نحو 1 حين تغلب حصّة الحدّ نفسه، ومرّة أخرى تعطي ملاءمةٌ واحدة عددًا بينهما. أمّا ستّة أشرطة ملساء وحدها فتعطي ميلًا محلّيًّا من 0.9 إلى 1 في كل المجال. فالعدد المُلاءَم الواحد لا يكفي. ما يفصل الشكل الكُسوري عن هذه الضوابط ميلٌ محلّي يبقى مستويًا على مدى عقود عشرية، وميل النوّاس يبقى مستويًا على مدى العقود العشرية الـ2.5 في §19.4."
+ },
+ "225494c81a5d": {
+  "src": "Step and watch of the windows: <code>tools/fig13/tree_edges/lyap_cpu.py</code> line 37, <code>run_lyap.sh</code>, <code>run_windows.sh</code> (h = 0.05/120 s × √(600/E); watch 3000 √(600/E) units; momentum part of the gap divided by √(E/600); half-width 8° × 600/E). No energy projection. Local slopes between neighbouring energies: derivation.md §9.3.",
+  "tr": "خطوة النوافذ ومراقبتها: <code>tools/fig13/tree_edges/lyap_cpu.py</code> السطر 37، و<code>run_lyap.sh</code>، و<code>run_windows.sh</code> (h = 0.05/120 s × √(600/E)؛ المراقبة 3000 √(600/E) وحدة؛ جزء الزخم من الفجوة مقسومًا على √(E/600)؛ نصف العرض 8° × 600/E). بلا إسقاط للطاقة. الميول المحلّية بين الطاقات المتجاورة: derivation.md §9.3."
+ },
+ "2465fed7f316": {
+  "src": "The catching controller (<a href=\"#ch-14\">chapter 14</a>) works on an ideal machine. The pins have no friction; the motor makes exactly the torque asked, at once, held over each 1.1 ms; the controller knows the state exactly. A real machine would add (page sec. 38):",
+  "tr": "متحكّم الالتقاط (<a href=\"#ch-14\">الفصل 14</a>) يعمل على آلةٍ مثالية. لا احتكاك في المفاصل؛ والمحرّك يُنتج العزم المطلوب تمامًا، فورًا، ثابتًا على كلّ 1.1 ms؛ والمتحكّم يعرف الحالة تمامًا. أمّا الآلة الحقيقية فتضيف (الصفحة، القسم 38):"
+ },
+ "24d948e4bdbe": {
+  "src": "Limit",
+  "tr": "الحدّ"
+ },
+ "264639d50d9b": {
+  "src": "18.2 The mean angles of the parted strikes between 150 and 200 J: <code>notes/fig13/bigstructure/freelimit.py</code> (as cited by the page).",
+  "tr": "18.2 الزوايا الوسطى للضربات المفترقة بين 150 و200 J: <code>notes/fig13/bigstructure/freelimit.py</code> (كما تستشهد به الصفحة)."
+ },
+ "269020ade869": {
+  "src": "<b>The watch length.</b> A verdict depends on how long one watches (\\(t_w\\)): a strike that has not parted by 31.9 s may part by 958 s. The coarse window's local slope was measured at \\(t_w = 31.9\\), 95.8, 319 and 958 s, and is the same within ±0.05. The exponent is a property of the border, not of the watch.",
+  "tr": "<b>طول المراقبة.</b> يتوقّف الحكم على مدّة المراقبة (\\(t_w\\)): فالضربة التي لم تفترق بحلول 31.9 s قد تفترق بحلول 958 s. قيس الميل المحلّي للنافذة الخشنة عند \\(t_w = 31.9\\) و95.8 و319 و958 s، وهو نفسه ضمن ±0.05. فالأسّ خاصّية للحدّ، لا للمراقبة."
+ },
+ "26d69824a58a": {
+  "src": "The share \\(f\\) was counted on both windows for shifts along \\(\\chi\\) and along \\(E\\) (Fact, note 19.1).",
+  "tr": "عُدّت النسبة \\(f\\) على النافذتين لإزاحات على امتداد \\(\\chi\\) وعلى امتداد \\(E\\) (حقيقة، الملاحظة 19.1)."
+ },
+ "273ab005323c": {
+  "src": "21.1 The limits are collected from the page, sections 13, 24, 38 and 55 (main at 8d81caa). The ratio sweeps: <code>notes/fig13/runs/r2/kaggle-lam48.json</code>.",
+  "tr": "21.1 جُمعت الحدود من الصفحة، الأقسام 13 و24 و38 و55 (main عند 8d81caa). مسوح النسب: <code>notes/fig13/runs/r2/kaggle-lam48.json</code>."
+ },
+ "29e1df35d105": {
+  "src": "\\(\\chi = 0\\) is a pure spin (the pendulum turns as one straight stick), \\(\\chi = 90°\\) a pure fold (the elbow bends and the pendulum as a whole does not turn). A ring is the natural way to ask the question of this chapter: every strike on it carries the same energy, so a difference between two of its strikes is a difference of <i>direction</i> only.",
+  "tr": "\\(\\chi = 0\\) دوران خالص (يدور النوّاس كعصًا مستقيمة واحدة)، و\\(\\chi = 90°\\) طيّ خالص (ينثني المرفق ولا يدور النوّاس ككلّ). والحلقة هي الطريقة الطبيعية لطرح سؤال هذا الفصل: فكلّ ضربة عليها تحمل الطاقة نفسها، فيكون الفرق بين ضربتين منها فرقًا في <i>الاتجاه</i> وحده."
+ },
+ "2a034519d8af": {
+  "src": "Width of the chaotic trunks against strike energy",
+  "tr": "عرض الجذوع الفوضوية مقابل طاقة الضربة"
+ },
+ "2a8b2376b67c": {
+  "src": "Around 22.5 J, 96 % of a ring parts. This is the widest crown of chaos, in the iris (<a href=\"#ch-6\">chapter 6</a>).",
+  "tr": "عند نحو 22.5 J تفترق 96 % من الحلقة. هذا أعرض تاج للفوضى، في القزحية (<a href=\"#ch-6\">الفصل 6</a>)."
+ },
+ "2ad89877bc7b": {
+  "src": "The growth in \\(t\\) is the assumption of Step 3, not a theorem: errors that partly cancel would grow more slowly, and for some problems errors grow faster. The power \\(\\Delta t^4\\) does not depend on it.",
+  "tr": "النموّ في \\(t\\) هو افتراض الخطوة 3، لا مبرهنة: فالأخطاء التي يلغي بعضها بعضًا جزئيًّا تنمو أبطأ، وفي بعض المسائل تنمو الأخطاء أسرع. أمّا القوّة \\(\\Delta t^4\\) فلا تتوقّف عليه."
+ },
+ "2b163f2a3f63": {
+  "src": "20.5 Algebra and arithmetic: <code>part6_checks.py</code> (output <code>part6_checks.out.txt</code>, 0 failures): <code>20.grid</code> (823 471, 823 592), <code>20.diff</code> (differences 79 and 42), <code>20.half</code>, <code>20.steps</code> (9 360 000), <code>20.err</code>, <code>20.proj</code>, <code>20.proj2</code> (<a href=\"#eq-20-3\">(20.3)</a> and its second-order residual, run on the equal-rod energy with \\(V = 0\\) hanging), <code>20.share</code> (<a href=\"#eq-20-5\">(20.5)</a>), <code>20.trickle</code>, <code>20.rate</code>, <code>20.top</code> (1818 of 2266), <code>20.extra</code> (3 900 to 4 400 points per hour), <code>20.film</code>, <code>20.pr</code>.",
+  "tr": "20.5 الجبر والحساب: <code>part6_checks.py</code> (المخرجات <code>part6_checks.out.txt</code>، 0 إخفاقات): <code>20.grid</code> (823 471، 823 592)، <code>20.diff</code> (الفرقان 79 و42)، <code>20.half</code>، <code>20.steps</code> (9 360 000)، <code>20.err</code>، <code>20.proj</code>، <code>20.proj2</code> (<a href=\"#eq-20-3\">(20.3)</a> وباقيها من الرتبة الثانية، مُجرًى على طاقة القضيبين المتساويين مع \\(V = 0\\) متدلّيًا)، <code>20.share</code> (<a href=\"#eq-20-5\">(20.5)</a>)، <code>20.trickle</code>، <code>20.rate</code>، <code>20.top</code> (1818 من 2266)، <code>20.extra</code> (3 900 إلى 4 400 نقطة في الساعة)، <code>20.film</code>، <code>20.pr</code>."
+ },
+ "2b21c18d276f": {
+  "src": "<b>Not the window map.</b> <a href=\"#ch-15\">Chapter 15</a>'s window map <a href=\"#eq-15-3\">(15.3)</a> is a different grid of 8 294 400 strikes over a different region, watched 958 s. Its share of 42.13 % and this chapter's 16.93 % count different things and are not to be compared.",
+  "tr": "<b>ليست خريطة النافذة.</b> خريطة النافذة في <a href=\"#ch-15\">الفصل 15</a> <a href=\"#eq-15-3\">(15.3)</a> شبكة أخرى من 8 294 400 ضربة فوق منطقة أخرى، مراقَبة 958 s. ونسبتها البالغة 42.13 % ونسبة هذا الفصل البالغة 16.93 % تعدّان شيئين مختلفين ولا تجوز المقارنة بينهما."
+ },
+ "2b438373baec": {
+  "src": "<b>Source.</b> This is the final-state sensitivity of Grebogi, McDonald, Ott and Yorke (Phys. Lett. A 99, 415, 1983; not read here, known through the next source). Daza and co-workers state it in exactly this form: the uncertainty exponent is the dimension of the space minus the box dimension of the border, their eq. (1), \\(\\alpha = D - d\\) in their letters; and with the boxes of side \\(\\varepsilon\\) on the border counted as \\(N_k = n_k\\varepsilon^{-D_k}\\) against all \\(N = \\tilde n\\varepsilon^{-D}\\), the share of boxes on the border is \\(N_k/N \\propto \\varepsilon^{\\alpha_k}\\), their eq. (9) [Daza, Wagemakers, Georgeot, Guéry-Odelin, Sanjuán, \"Basin entropy\", arXiv:1605.02342, §1 eq. (1) and §2 eqs. (5), (6), (9)]. Their letters \\(D\\), \\(d\\), \\(\\alpha\\), \\(\\varepsilon\\) are, in this text, 2, \\(D\\), \\(\\gamma\\) and \\(\\upsilon\\). Their systems have basins of attraction or escape basins; here the two \"basins\" are <i>parted by \\(t_w\\)</i> and <i>not parted by \\(t_w\\)</i>. Daza and co-workers apply the same counting to the escape basins of a Hamiltonian system (Hénon and Heiles, their §3), so friction is not needed for it (Fact, same source).",
+  "tr": "<b>المصدر.</b> هذه هي حساسية الحالة النهائية عند غريبوغي وماكدونالد وأوت ويورك (Phys. Lett. A 99, 415, 1983؛ لم تُقرأ هنا، وعُرفت عن طريق المصدر التالي). يذكرها دازا وزملاؤه بهذه الصيغة تمامًا: أسّ الارتياب هو بُعد الفضاء ناقصًا بُعد الصناديق للحدّ، معادلتهم (1)، \\(\\alpha = D - d\\) بحروفهم؛ ومع عدّ الصناديق التي ضلعها \\(\\varepsilon\\) على الحدّ \\(N_k = n_k\\varepsilon^{-D_k}\\) مقابل كلّ الصناديق \\(N = \\tilde n\\varepsilon^{-D}\\)، تكون نسبة الصناديق الواقعة على الحدّ \\(N_k/N \\propto \\varepsilon^{\\alpha_k}\\)، معادلتهم (9) [Daza, Wagemakers, Georgeot, Guéry-Odelin, Sanjuán، «Basin entropy»، arXiv:1605.02342، §1 المعادلة (1) و§2 المعادلات (5) و(6) و(9)]. حروفهم \\(D\\) و\\(d\\) و\\(\\alpha\\) و\\(\\varepsilon\\) هي في هذا النصّ 2 و\\(D\\) و\\(\\gamma\\) و\\(\\upsilon\\). لأنظمتهم أحواض جذب أو أحواض هروب؛ أمّا هنا فـ«الحوضان» هما <i>مفترقة بحلول \\(t_w\\)</i> و<i>غير مفترقة بحلول \\(t_w\\)</i>. ويطبّق دازا وزملاؤه العدّ نفسه على أحواض الهروب لنظام هاملتوني (هينون وهايلز، القسم §3 عندهم)، فلا يحتاج إلى احتكاك (حقيقة، المصدر نفسه)."
+ },
+ "2c17c513098d": {
+  "src": "\"Chaotic\" here is not the parting test used elsewhere in this chapter and in chapters 15 to 20. Each strike's largest Lyapunov exponent \\(\\sigma\\) <a href=\"#eq-5-5\">(5.5)</a> was estimated: 9 216 strikes in the twelve windows (60° and 120°, six energies from 600 to 19 200 J), every one watched to the end of the scaled watch. The chaotic and the orderly strikes differ in \\(\\sigma\\) by a factor of about a thousand, with an empty gap between the two groups (Fact, note 18.4). So whether a strike is chaotic is not a matter of where a threshold is put, and the width is a count, not a fit.",
+  "tr": "«فوضوي» هنا ليس اختبار الافتراق المستعمل في سائر هذا الفصل وفي الفصول 15 إلى 20. فقد قُدِّر لكلّ ضربة أكبر أُسّ ليابونوف \\(\\sigma\\) <a href=\"#eq-5-5\">(5.5)</a>: 9 216 ضربة في النوافذ الاثنتي عشرة (60° و120°، وست طاقات من 600 إلى 19 200 J)، رُوقبت كلّ واحدة منها حتى نهاية المراقبة المعدَّلة. تختلف الضربات الفوضوية عن المنتظمة في \\(\\sigma\\) بعامل يقارب الألف، مع فجوة فارغة بين المجموعتين (حقيقة، الملاحظة 18.4). فكون الضربة فوضوية ليس رهنًا بموضع العتبة، والعرض عدٌّ لا ملاءمة."
+ },
+ "2d3b65c2e577": {
+  "src": "<i>Step 2.</i> Cover the border with square boxes of side \\(\\upsilon\\). Let \\(N(\\upsilon)\\) be how many are needed. The <b>box dimension</b> \\(D\\) of the border is defined by",
+  "tr": "<i>الخطوة 2.</i> غطِّ الحدّ بصناديق مربّعة ضلعها \\(\\upsilon\\). ولتكن \\(N(\\upsilon)\\) عدد الصناديق اللازمة. يُعرَّف <b>بُعد الصناديق</b> \\(D\\) للحدّ بالعلاقة"
+ },
+ "2d5d26bc935a": {
+  "src": "A power law fitted over a whole range proves little, because many curves look straight enough on logarithmic axes. Three controls were run (Fact, notes 19.1 and 19.3).",
+  "tr": "قانون القوّة المُلاءَم على مدى كامل لا يُثبت إلا القليل، لأنّ منحنيات كثيرة تبدو مستقيمة بما يكفي على محاور لوغاريتمية. فأُجريت ثلاثة ضوابط (حقيقة، الملاحظتان 19.1 و19.3)."
+ },
+ "2dc69d826af8": {
+  "src": "<b>The sheet is one slice</b> of the four-dimensional state space: the pendulums that start hanging still.",
+  "tr": "<b>الورقة شريحةٌ واحدة</b> من فضاء الحالة الرباعي الأبعاد: النوّاسات التي تبدأ متدلّيةً ساكنة."
+ },
+ "32db76e82d96": {
+  "src": "Within the measured range, then, the trunks do not end; they thin. That they never end is an Inference from <a href=\"#eq-18-3\">(18.3)</a> and <a href=\"#eq-18-5\">(18.5)</a>, which have no floor; nothing was measured beyond 19 200 J.",
+  "tr": "ضمن المجال المقيس إذن لا تنتهي الجذوع؛ بل تترقّق. أمّا أنها لا تنتهي أبدًا فاستنتاجٌ من <a href=\"#eq-18-3\">(18.3)</a> و<a href=\"#eq-18-5\">(18.5)</a>، اللتين لا حدّ أدنى لهما؛ ولم يُقَس شيء فوق 19 200 J."
+ },
+ "3443f82ec8e1": {
+  "src": "<code>lyap_summary.json</code>, key <code>windows</code>, per energy and trunk: <code>starts</code> 768; <code>cell_deg</code> 0.020833 at 600 J, 0.00065 at 19 200 J; <code>chaotic</code> 112 and 98 at 600 J, 222 and 117 at 19 200 J; <code>width_deg</code> = chaotic × cell (<code>600_60</code> 2.3333, <code>600_120</code> 2.0417, together the 4.375° of problem 6); <code>energy_drift_max</code> at most 2.4e-4. Key <code>fit</code>: exponent −0.86641, stderr 0.02118, chi2 2.395, dof 4.",
+  "tr": "<code>lyap_summary.json</code>، المفتاح <code>windows</code>، لكل طاقة وجذع: <code>starts</code> 768؛ <code>cell_deg</code> 0.020833 عند 600 J، و0.00065 عند 19 200 J؛ <code>chaotic</code> 112 و98 عند 600 J، و222 و117 عند 19 200 J؛ <code>width_deg</code> = chaotic × cell (<code>600_60</code> 2.3333، <code>600_120</code> 2.0417، ومعًا الـ4.375° في المسألة 6)؛ <code>energy_drift_max</code> على الأكثر 2.4e-4. المفتاح <code>fit</code>: الأسّ −0.86641، والخطأ المعياري 0.02118، وكاي مربّع (chi2) 2.395، ودرجات الحرّية 4."
+ },
+ "357481f29a2f": {
+  "src": "<b>What was measured</b> (Fact, note 18.4; <a href=\"#fig-18-1\">Figure 18.1</a>):",
+  "tr": "<b>ما قِيس</b> (حقيقة، الملاحظة 18.4؛ <a href=\"#fig-18-1\">الشكل 18.1</a>):"
+ },
+ "358d901eea47": {
+  "src": "<i>Remedy 2: put the energy back.</i> After every step the state \\(\\mathbf z = (\\theta_1, \\theta_2, p_1, p_2)\\) is moved back onto its own energy. Its four components carry different units, rad and kg·m²/s, so a \"length\" of a step in \\(\\mathbf z\\) needs a choice of how to weigh them. The computer simply uses the SI numbers, with the units dropped; we do the same here, so every component below is a plain number. The steepest way back is then against the slope of the energy,",
+  "tr": "<i>العلاج 2: أعِد الطاقة.</i> بعد كلّ خطوة تُعاد الحالة \\(\\mathbf z = (\\theta_1, \\theta_2, p_1, p_2)\\) إلى طاقتها هي. لمركّباتها الأربع وحداتٌ مختلفة، rad وkg·m²/s، فيحتاج «طول» خطوةٍ في \\(\\mathbf z\\) إلى اختيارٍ لكيفية وزنها. والحاسوب يستعمل ببساطة أعداد SI بعد إسقاط الوحدات؛ ونفعل الشيء نفسه هنا، فكلّ مركّبةٍ فيما يلي عددٌ مجرّد. وأشدّ طرق العودة انحدارًا هي عندئذٍ عكس ميل الطاقة،"
+ },
+ "37d920800fa9": {
+  "src": "<b>Problem 19.2.</b> Remove the middle <i>half</i> of a strip instead of the middle third, and repeat. Find \\(D_{\\text{cut}}\\), \\(D\\) and \\(\\gamma\\). <i>Answer:</i> \\(2^n\\) pieces of length \\(4^{-n}\\), \\(D_{\\text{cut}} = \\ln2/\\ln4 = 0.5\\), \\(D = 1.5\\), \\(\\gamma = 0.5\\).",
+  "tr": "<b>المسألة 19.2.</b> أزِل <i>النصف</i> الأوسط من شريط بدلًا من الثلث الأوسط، وكرّر. أوجد \\(D_{\\text{cut}}\\) و\\(D\\) و\\(\\gamma\\). <i>الجواب:</i> \\(2^n\\) قطعة طولها \\(4^{-n}\\)، \\(D_{\\text{cut}} = \\ln2/\\ln4 = 0.5\\)، \\(D = 1.5\\)، \\(\\gamma = 0.5\\)."
+ },
+ "37f97776a871": {
+  "src": "A parting stored at step \\(n^*\\) happened at <a href=\"#eq-5-8\">(5.8)</a>",
+  "tr": "افتراقٌ مخزَّن عند الخطوة \\(n^*\\) حدث عند <a href=\"#eq-5-8\">(5.8)</a>"
+ },
+ "385626533a70": {
+  "src": "<b>Meaning.</b> Halve the wobble: by <a href=\"#eq-19-1\">(19.1)</a> \\(f(\\upsilon/2)/f(\\upsilon) = 2^{-\\gamma}\\), so the better aim removes only \\(1 - 2^{-\\gamma}\\) of the wrong verdicts. For \\(\\gamma = 1\\) that is half; for \\(\\gamma = 0.47\\) it is \\(1 - 2^{-0.47} = 0.28\\). The other way round: to halve \\(f\\) the wobble must shrink by \\(2^{1/\\gamma}\\), a factor 2 for a smooth border and \\(2^{1/0.47} = 4.4\\) here. A rough border is a border where precision buys little.",
+  "tr": "<b>المعنى.</b> نصِّف الارتجاف: بحسب <a href=\"#eq-19-1\">(19.1)</a> \\(f(\\upsilon/2)/f(\\upsilon) = 2^{-\\gamma}\\)، فلا يُزيل التصويب الأفضل إلا \\(1 - 2^{-\\gamma}\\) من الأحكام الخاطئة. عند \\(\\gamma = 1\\) يكون ذلك النصف؛ وعند \\(\\gamma = 0.47\\) يكون \\(1 - 2^{-0.47} = 0.28\\). وبالعكس: لتنصيف \\(f\\) يجب أن يصغر الارتجاف بعامل \\(2^{1/\\gamma}\\)، أي 2 للحدّ الأملس و\\(2^{1/0.47} = 4.4\\) هنا. الحدّ الخشن حدٌّ لا تشتري فيه الدقّة إلا القليل."
+ },
+ "38751a2f0b2a": {
+  "src": "time on the watch, seconds (logarithmic)",
+  "tr": "⁧زمن المراقبة، بالثواني (لوغاريتمي)⁩"
+ },
+ "387a55469b9e": {
+  "src": "<b>Gravity back on.</b> Far from the separatrix the shake only bends the rhythms of the motion a little: a swinging elbow keeps swinging, a folding one keeps folding. On the separatrix the elbow arrives at the fold almost stopped and lingers there; a small push from gravity then decides, passage by passage, whether it goes over or falls back, and two strikes a hair apart are decided differently. That is chaos, confined to a thin layer around each of the four directions. The argument is the standard picture of chaos near a separatrix (<a href=\"#ch-9\">chapter 9</a> gives it with its sources); here it is the prediction to test.",
+  "tr": "<b>الثقالة تعود.</b> بعيدًا عن المنحني الفاصل لا تفعل الهزّة إلا أن تحرف إيقاعات الحركة قليلًا: فالمرفق المتأرجح يبقى متأرجحًا، والمنطوي يبقى منطويًا. أمّا على المنحني الفاصل فيصل المرفق إلى الطيّ وقد كاد يتوقّف، ويتلبّث هناك؛ فتحسم دفعةٌ صغيرة من الثقالة، مرورًا بعد مرور، هل يعبر أم يرتدّ، وتُحسَم ضربتان لا يفصل بينهما إلا قيد شعرة على نحوين مختلفين. هذه هي الفوضى، محصورةً في طبقة رقيقة حول كلّ من الاتجاهات الأربعة. والحجّة هي الصورة المعيارية للفوضى قرب منحنٍ فاصل (يقدّمها <a href=\"#ch-9\">الفصل 9</a> مع مصادرها)؛ وهي هنا التنبّؤ الذي يجب اختباره."
+ },
+ "3923a6734eac": {
+  "src": "The extent of the calm island beyond the coarse window (<a href=\"#ch-19\">chapter 19</a>): not mapped.",
+  "tr": "امتداد الجزيرة الهادئة خارج النافذة الخشنة (<a href=\"#ch-19\">الفصل 19</a>): لم يُرسم."
+ },
+ "395f72dbdde2": {
+  "src": "I. I. Shevchenko, \"The width of a chaotic layer\", Phys. Lett. A 372, 808 (2008), open at <a href=\"https://arxiv.org/abs/1312.7099\">https://arxiv.org/abs/1312.7099</a>: §3 \"The case of the least perturbed border\", eq. (8), and the paragraph after it on the slowly pulsating separatrix (read).",
+  "tr": "I. I. Shevchenko, \"The width of a chaotic layer\", Phys. Lett. A 372, 808 (2008)، متاح على <a href=\"https://arxiv.org/abs/1312.7099\">https://arxiv.org/abs/1312.7099</a>: §3 «The case of the least perturbed border»، المعادلة (8)، والفقرة التي تليها عن المنحني الفاصل النابض ببطء (قُرئ)."
+ },
+ "399be8f57978": {
+  "src": "Every \"not parted\" means \"not parted by \\(t_w\\)\". The disc map's share, 16.93 %, is still rising at 3900 s, so it is a lower bound <a href=\"#eq-20-5\">(20.5)</a>.",
+  "tr": "كلّ «لم يفترق» تعني «لم يفترق حتى \\(t_w\\)». وحصّة خريطة القرص، 16.93 %، ما زالت صاعدةً عند 3900 s، فهي حدٌّ أدنى <a href=\"#eq-20-5\">(20.5)</a>."
+ },
+ "3b7d545e450b": {
+  "src": "19.1 The coarse window: run z3, <code>notes/fig13/runs/r2/z3-fractal-tests.json</code> (also the four watch lengths 31.9 to 958 s and the stripe controls); run card in <code>tools/fig13/kaggle_fractal_deep.py</code> (version z3: \"the right edge of the calm island of the tree\"); step 1/1200 s (<code>step_mult=2</code>). Parted share of the coarse window 49.5 % at 31.9 s and 56.9 % at 958 s, the controls' local slopes (60 stripes: about 1 at small shifts, then dropping; 6 stripes + 0.5 % noise: rising from about 0.5; 6 smooth stripes: 0.9 to 1): <code>notes/fig13/bigstructure/state.md</code>, 6 December entry; the controls are made by <code>notes/fig13/bigstructure/fractal_tests.py</code> (<code>smooth_stripes</code>, <code>with_noise</code>, <code>SYN</code>: the noise control is six stripes, not sixty). The fine window: run z4, <code>notes/fig13/runs/r2/kaggle-z4.json</code>. Exponents and the 19 800 shared strikes as on the page, section 51; the page names the island and the window's place on it. The page's single value \\(D = 1.55 \\pm 0.05\\) is kept; the reading of the 0.07 difference as error is this chapter's.",
+  "tr": "19.1 النافذة الخشنة: التشغيل z3، <code>notes/fig13/runs/r2/z3-fractal-tests.json</code> (وفيه أيضًا أطوال المراقبة الأربعة من 31.9 إلى 958 s وضوابط الأشرطة)؛ بطاقة التشغيل في <code>tools/fig13/kaggle_fractal_deep.py</code> (الإصدار z3: «the right edge of the calm island of the tree»)؛ الخطوة 1/1200 s (<code>step_mult=2</code>). النسبة المفترقة من النافذة الخشنة 49.5 % عند 31.9 s و56.9 % عند 958 s، والميول المحلّية للضوابط (60 شريطًا: نحو 1 عند الإزاحات الصغيرة ثم تهبط؛ 6 أشرطة + 0.5 % ضجيج: ترتفع من نحو 0.5؛ 6 أشرطة ملساء: من 0.9 إلى 1): <code>notes/fig13/bigstructure/state.md</code>، مدخل 6 كانون الأول؛ والضوابط يصنعها <code>notes/fig13/bigstructure/fractal_tests.py</code> (<code>smooth_stripes</code>، <code>with_noise</code>، <code>SYN</code>: ضابط الضجيج ستّة أشرطة، لا ستّون). النافذة الدقيقة: التشغيل z4، <code>notes/fig13/runs/r2/kaggle-z4.json</code>. الأسس والضربات المشتركة الـ19 800 كما في الصفحة، القسم 51؛ والصفحة تسمّي الجزيرة وموضع النافذة عليها. أُبقيت القيمة الواحدة في الصفحة \\(D = 1.55 \\pm 0.05\\)؛ أمّا قراءة الفرق 0.07 على أنه خطأ فهي من هذا الفصل."
+ },
+ "3b934743b50f": {
+  "src": "<span class=\"pwork__k\">The working</span>Sources used",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span>المصادر المستعملة"
+ },
+ "3c65fc210b21": {
+  "src": "The strike is instantaneous.",
+  "tr": "الضربة آنيّة."
+ },
+ "3d9890b1962b": {
+  "src": "<i>Where the trunks stand.</i> The parted strikes between 150 and 200 J sit at the mean angles 61.3°, 120.2°, 241.3° and 300.2°. Four trunks, at the four directions.",
+  "tr": "<i>أين تقف الجذوع.</i> تقع الضربات المفترقة بين 150 و200 J عند الزوايا الوسطى 61.3° و120.2° و241.3° و300.2°. أربعة جذوع، عند الاتجاهات الأربعة."
+ },
+ "3daf3de91e8d": {
+  "src": "<i>Step 1.</i> A strike's verdict can change under a shift \\(\\upsilon\\) only if the border passes within \\(\\upsilon\\) of it. So \\(f(\\upsilon)\\) is, up to a factor of order one, the area within \\(\\upsilon\\) of the border divided by the area of the window.",
+  "tr": "<i>الخطوة 1.</i> لا يمكن أن يتغيّر حكم ضربة تحت إزاحة \\(\\upsilon\\) إلا إذا مرّ الحدّ على بعد \\(\\upsilon\\) منها. فـ\\(f(\\upsilon)\\) هي، باستثناء عامل من رتبة الواحد، المساحة الواقعة على بعد \\(\\upsilon\\) من الحدّ مقسومةً على مساحة النافذة."
+ },
+ "3dcc9f651200": {
+  "src": "A pendulum released from a raised position is not on it. Every map of strikes describes this slice only.",
+  "tr": "النوّاس الذي يُفلَت من وضعٍ مرفوع ليس عليها. وكلّ خريطةٍ للضربات تصف هذه الشريحة وحدها."
+ },
+ "3dfb36b6d5ab": {
+  "src": "\\(\\gamma\\) is the <b>uncertainty exponent</b>. A smooth border has \\(\\gamma = 1\\): the wrong verdicts are proportional to the wobble. A rough border has \\(\\gamma &lt; 1\\).",
+  "tr": "\\(\\gamma\\) هو <b>أسّ الارتياب</b>. للحدّ الأملس \\(\\gamma = 1\\): الأحكام الخاطئة تتناسب مع الارتجاف. وللحدّ الخشن \\(\\gamma &lt; 1\\)."
+ },
+ "407c6a537435": {
+  "src": "Each is a direction of strike, the same at every energy, because both sides of the fold-through condition grow like \\(E\\).",
+  "tr": "كلٌّ منها اتجاهُ ضربةٍ، هو نفسه عند كل طاقة، لأنّ طرفي شرط الانطواء العابر يكبران كلاهما مثل \\(E\\)."
+ },
+ "40818ed08cc4": {
+  "src": "Every point, with its twin <a href=\"#eq-5-1\">(5.1)</a>, was followed for 9 360 000 steps of \\(\\Delta t = 1/2400\\) s, that is 3900 s and the step at which the twins first stood 0.1 apart was stored.",
+  "tr": "تُتُبّعت كلّ نقطة، مع توأمها <a href=\"#eq-5-1\">(5.1)</a>، خلال 9 360 000 خطوة طول كلٍّ منها \\(\\Delta t = 1/2400\\) s، أي 3900 s، وخُزّنت الخطوة التي ابتعد عندها التوأمان 0.1 لأوّل مرّة."
+ },
+ "40c4e48300f0": {
+  "src": "The working of Part VI, High energy, the border, the long watch · Spirographs in Momentum Space",
+  "tr": "خطوات الحساب للجزء VI، الطاقة العالية، والحدّ الفاصل، والمراقبة الطويلة · رسوم السبيروغراف في فضاء الزخم"
+ },
+ "41985ceecf15": {
+  "src": "<b>Why shallower than −1: one candidate.</b> The simple theory is not the whole story near a separatrix. Soskin, Mannella and Yevtushenko show that the chaotic layer's width in energy can be larger than the shake by a <i>logarithmic</i> factor: for one class of shaken systems the width is of order \\(h\\ln(1/h)\\), where \\(h\\) is the size of the shake, for another it stays of order \\(h\\) with a large numerical factor [Soskin, Mannella, Yevtushenko, arXiv:0711.4827, §1 (introduction), and §4, eqs. (9)–(11)]. Suppose the first case applied here, \\(\\chi_w \\propto \\varepsilon\\ln(\\varepsilon_c/\\varepsilon)\\) with some number \\(\\varepsilon_c\\). Take logarithms and differentiate in \\(\\ln E\\), using \\(d\\ln\\varepsilon/d\\ln E = -1\\):",
+  "tr": "<b>لماذا أقلّ انحدارًا من −1: سببٌ مرشَّح.</b> ليست النظرية البسيطة القصّة كلّها قرب المنحني الفاصل. يبيّن سوسكين ومانيلا ويفتوشينكو أنّ عرض الطبقة الفوضوية في الطاقة قد يزيد على الهزّة بعامل <i>لوغاريتمي</i>: ففي صنف من الأنظمة المهتزّة يكون العرض من رتبة \\(h\\ln(1/h)\\)، حيث \\(h\\) حجم الهزّة، وفي صنف آخر يبقى من رتبة \\(h\\) مع عامل عددي كبير [Soskin, Mannella, Yevtushenko، arXiv:0711.4827، §1 (المقدّمة)، و§4، المعادلات (9)–(11)]. لنفترض أنّ الحالة الأولى تنطبق هنا، \\(\\chi_w \\propto \\varepsilon\\ln(\\varepsilon_c/\\varepsilon)\\) مع عدد ما \\(\\varepsilon_c\\). خذ اللوغاريتمات واشتقّ بالنسبة إلى \\(\\ln E\\)، مستعملًا \\(d\\ln\\varepsilon/d\\ln E = -1\\):"
+ },
+ "422c1a786886": {
+  "src": "<b>The ratio sweeps watched 31.9 s only</b> (four lines of 48 shapes each, <a href=\"#ch-b\">appendix B</a>.4).",
+  "tr": "<b>مسوح النسب رُوقبت 31.9 s فقط</b> (أربعة خطوط، في كلٍّ منها 48 شكلًا، <a href=\"#ch-b\">الملحق B</a>.4)."
+ },
+ "43fce42e26f6": {
+  "src": "The streaks at 60° rest on the standard picture of chaos near a separatrix, supported by measurement.",
+  "tr": "الخطوط اللامعة عند 60° تستند إلى الصورة المعتادة للفوضى قرب منحنٍ فاصل، ويدعمها القياس."
+ },
+ "4554c7bd4b54": {
+  "src": "<b>Problem 18.1.</b> (Page problem 6 of section 55.) The 60° and 120° layers together are 4.375° wide at 600 J. With <a href=\"#eq-18-4\">(18.4)</a>, how wide is it at 76 800 J? With the first-order law \\(1/E\\)? <i>Answer:</i> \\(76\\,800/600 = 128 = 2^7\\); by <a href=\"#eq-18-4\">(18.4)</a> \\(4.375° \\times 128^{-0.866} = 0.0655°\\); by \\(1/E\\) \\(4.375°/128 = 0.0342°\\), half as wide. Seven doublings at 0.549 against seven at 0.5. <b>Problem 18.2.</b> Show from <a href=\"#eq-18-2\">(18.2)</a> that for rods of any shape a layer of fold margin \\(\\Delta m_{\\rm f}\\) is \\(\\Delta m_{\\rm f}/\\bigl(2\\sqrt{I_s/I_f - 1}\\bigr)\\) radians of \\(\\chi\\) wide. For which shape would a given margin be the widest angle? <i>Hint:</i> \\(I_s/I_f \\to 1\\); what does it mean for the folded and the straight pendulum? <b>Problem 18.3.</b> Using <a href=\"#eq-18-5\">(18.5)</a>, at what energy would the local slope reach \\(-0.95\\) if \\(\\varepsilon_c = 20\\)? <i>Answer:</i> \\(\\ln(20/\\varepsilon) = 20\\), so \\(\\varepsilon = 20e^{-20} \\approx 4.1\\times10^{-8}\\), \\(E = 39.2\\ \\mathrm J/\\varepsilon \\approx 10^{9}\\) J. Opinion: this is why a logarithmic correction is hard to see in any measured range.",
+  "tr": "<b>المسألة 18.1.</b> (المسألة 6 في الصفحة، من القسم 55.) عرض طبقتي 60° و120° معًا 4.375° عند 600 J. ما عرضهما عند 76 800 J بحسب <a href=\"#eq-18-4\">(18.4)</a>؟ وبحسب قانون الرتبة الأولى \\(1/E\\)؟ <i>الجواب:</i> \\(76\\,800/600 = 128 = 2^7\\)؛ بحسب <a href=\"#eq-18-4\">(18.4)</a> \\(4.375° \\times 128^{-0.866} = 0.0655°\\)؛ وبحسب \\(1/E\\) \\(4.375°/128 = 0.0342°\\)، أي نصف العرض. سبعة تضاعفات بعامل 0.549 مقابل سبعة بعامل 0.5. <b>المسألة 18.2.</b> بيّن انطلاقًا من <a href=\"#eq-18-2\">(18.2)</a> أنّه، لقضبان من أيّ شكل، يكون عرض طبقة هامش طيّها \\(\\Delta m_{\\rm f}\\) مساويًا \\(\\Delta m_{\\rm f}/\\bigl(2\\sqrt{I_s/I_f - 1}\\bigr)\\) راديان من \\(\\chi\\). لأيّ شكل يكون لهامش معطى أعرض زاوية؟ <i>تلميح:</i> \\(I_s/I_f \\to 1\\)؛ ماذا يعني ذلك للنوّاس المطويّ والمستقيم؟ <b>المسألة 18.3.</b> باستعمال <a href=\"#eq-18-5\">(18.5)</a>، عند أيّ طاقة يبلغ الميل المحلّي \\(-0.95\\) إذا كان \\(\\varepsilon_c = 20\\)؟ <i>الجواب:</i> \\(\\ln(20/\\varepsilon) = 20\\)، إذن \\(\\varepsilon = 20e^{-20} \\approx 4.1\\times10^{-8}\\)، \\(E = 39.2\\ \\mathrm J/\\varepsilon \\approx 10^{9}\\) J. رأي: لهذا يصعب رؤية تصحيح لوغاريتمي في أيّ مجال مقيس."
+ },
+ "47a7410f5fc2": {
+  "src": "<b>Why energy.</b> The pendulum has no friction (<a href=\"#ch-1\">chapter 1</a>): its energy \\(E_0\\) must stay exactly what the strike gave it. So any change in the computed energy is the computer's own error, and it is the easiest error to measure.",
+  "tr": "<b>لماذا الطاقة.</b> لا احتكاك في النوّاس (<a href=\"#ch-1\">الفصل 1</a>): فيجب أن تبقى طاقته \\(E_0\\) تمامًا كما أعطته إيّاها الضربة. لذا فأيّ تغيّرٍ في الطاقة المحسوبة هو خطأ الحاسوب نفسه، وهو أسهل الأخطاء قياسًا."
+ },
+ "47d6db3aa16e": {
+  "src": "20.2 The step and the projection: <code>tools/fig13/eye_live/dp_kernel.c</code> (projection after each step, \\(\\nabla H\\) at line 17, in SI numbers); the energy errors (2.5 % by 2000 s with 1/1200 s; \\(3.8\\times10^{-11}\\) with both remedies, \"energy error 3.8e-11\" at 2000 s): <code>notes/fig13/eye-live/state.md</code>, 8 December. The quantity logged is the largest relative error \\(|H - E_0|/E_0\\) of pendulum and twin over the points still together (<code>tools/fig13/eye_live/engine.py</code> lines 122–130); every part of the run stops above <code>E_TOL = 1e-8</code> (engine.py lines 29, 138; <code>kaggle_fill.py</code> lines 28, 194; <code>fill_shard.py</code> lines 16, 74). The value at 3900 s is not in these notes. The page cites Hairer, Lubich and Wanner §IV.4 as well. Step sizes of the other maps: <a href=\"#ch-a\">appendix A</a> <a href=\"#tab-A-1\">Table A.1</a>.",
+  "tr": "20.2 الخطوة والإسقاط: <code>tools/fig13/eye_live/dp_kernel.c</code> (الإسقاط بعد كلّ خطوة، \\(\\nabla H\\) في السطر 17، بأعداد SI)؛ أخطاء الطاقة (2.5 % حتى 2000 s بخطوة 1/1200 s؛ \\(3.8\\times10^{-11}\\) بالعلاجين، «energy error 3.8e-11» عند 2000 s): <code>notes/fig13/eye-live/state.md</code>، 8 ديسمبر. المقدار المسجَّل هو أكبر خطأٍ نسبي \\(|H - E_0|/E_0\\) للنوّاس والتوأم على النقاط التي ما زالت معًا (<code>tools/fig13/eye_live/engine.py</code> الأسطر 122–130)؛ وكلّ جزءٍ من التشغيل يتوقّف فوق <code>E_TOL = 1e-8</code> (engine.py السطران 29، 138؛ <code>kaggle_fill.py</code> السطران 28، 194؛ <code>fill_shard.py</code> السطران 16، 74). القيمة عند 3900 s ليست في هذه الملاحظات. وتستشهد الصفحة أيضًا بهايرر ولوبيش وفانر §IV.4. أطوال الخطوة للخرائط الأخرى: <a href=\"#ch-a\">الملحق A</a> <a href=\"#tab-A-1\">الجدول A.1</a>."
+ },
+ "492f91c753aa": {
+  "src": "The streak angle 60° and the trunks at 60°, 120°, 240°, 300° come from \\(I_f/I_s = 1/4\\) <a href=\"#eq-9-12\">(9.12)</a>, true for equal rods only. Other rods move them (<a href=\"#ch-10\">chapter 10</a>).",
+  "tr": "زاوية الخطّ اللامع 60° والجذوع عند 60° و120° و240° و300° تأتي من \\(I_f/I_s = 1/4\\) <a href=\"#eq-9-12\">(9.12)</a>، وهذا صحيح للقضيبين المتساويين فقط. والقضبان الأخرى تزيحها (<a href=\"#ch-10\">الفصل 10</a>)."
+ },
+ "4c3fd1350a45": {
+  "src": "with \\(i, j = 0, 1, \\dots, 1023\\), and the points inside the disc were kept. This is <b>the disc map</b>.",
+  "tr": "مع \\(i, j = 0, 1, \\dots, 1023\\)، وأُبقيت النقاط الواقعة داخل القرص. هذه هي <b>خريطة القرص</b>."
+ },
+ "4dc12cee8d3b": {
+  "src": "of second order in the error. This is one step of Newton's method for the equation \\(H(\\mathbf z) = E_0\\) along the direction \\(\\nabla H\\). Numerical analysts call such a step a <b>projection method</b> [Hairer, Lubich, Wanner, <i>Geometric Numerical Integration</i>, 2nd ed., §IV.4 \"Projection Methods\", p. 109; cited for the name only, text not read].",
+  "tr": "وهو من الرتبة الثانية في الخطأ. هذه خطوةٌ واحدة من طريقة نيوتن للمعادلة \\(H(\\mathbf z) = E_0\\) على امتداد الاتجاه \\(\\nabla H\\). ويسمّي علماء التحليل العددي مثل هذه الخطوة <b>طريقة إسقاط</b> [هايرر، لوبيش، فانر، <i>Geometric Numerical Integration</i>، الطبعة 2، §IV.4 «Projection Methods»، ص. 109؛ يُستشهد به للاسم فقط، ولم يُقرأ النصّ]."
+ },
+ "5138d3130043": {
+  "src": "18.1 The rings: run r1 (Kaggle), index <code>notes/fig13/runs/r2/kaggle-r1.json</code> (pass A to 300 units = 95.8 s on every strike; pass B to 3000 units = 958 s on the unparted strikes within 8 grid points of a parted one). Step: <code>step_mult=2</code>, that is 1/1200 s, no energy projection: <code>tools/fig13/kaggle_fractal_deep.py</code> lines 57–85 and 100; <a href=\"#ch-a\">appendix A</a>, <a href=\"#tab-A-1\">Table A.1</a>. The follow-up of 1 994 237 strikes from 95.8 s to 958 s on 8 December: run r200, <code>notes/fig13/runs/r2/kaggle-full-tails-r200.json</code> (1 007 parted, at most 8 per ring; the per-ring counts are in R2, not in the repo, so the change at 200 J is not stated here). The shares 96 % (22.5 J), 50 % (80 J), 8.4 % (200 J), 4.3 % (600 J) are r1's, as on the page, section 50, which cites r1 for them. The page's \"every share quoted here holds to the digits given\" is not repeated, because 8 of 2048 is 0.4 points. \"The Christmas tree\" is the page's name for the tree (sec. 50).",
+  "tr": "18.1 الحلقات: التشغيل r1 (Kaggle)، الفهرس <code>notes/fig13/runs/r2/kaggle-r1.json</code> (المرحلة A حتى 300 وحدة = 95.8 s على كل ضربة؛ والمرحلة B حتى 3000 وحدة = 958 s على الضربات غير المفترقة الواقعة ضمن 8 نقاط شبكة من ضربة مفترقة). الخطوة: <code>step_mult=2</code>، أي 1/1200 s، بلا إسقاط للطاقة: <code>tools/fig13/kaggle_fractal_deep.py</code> الأسطر 57–85 و100؛ <a href=\"#ch-a\">الملحق A</a>، <a href=\"#tab-A-1\">الجدول A.1</a>. تتبّع 1 994 237 ضربة من 95.8 s إلى 958 s في 8 كانون الأول: التشغيل r200، <code>notes/fig13/runs/r2/kaggle-full-tails-r200.json</code> (1 007 مفترقة، 8 على الأكثر في كل حلقة؛ أعداد كل حلقة موجودة في R2 لا في المستودع، فلا يُذكر هنا التغيّر عند 200 J). النسب 96 % (22.5 J)، و50 % (80 J)، و8.4 % (200 J)، و4.3 % (600 J) هي نسب r1، كما في الصفحة، القسم 50، الذي يستشهد بـr1 لها. ولا تُكرَّر عبارة الصفحة «كلّ نسبة مذكورة هنا صحيحة حتى الخانات المعطاة»، لأنّ 8 من 2048 تساوي 0.4 نقطة. و«شجرة الميلاد» هو اسم الشجرة في الصفحة (القسم 50)."
+ },
+ "51f54e200e40": {
+  "src": "That the 831 vanished partings were made by the old watch's lost energy (<a href=\"#ch-20\">chapter 20</a>): an Inference.",
+  "tr": "أنّ الافتراقات الـ831 المختفية صنعتها الطاقة المفقودة في المراقبة القديمة (<a href=\"#ch-20\">الفصل 20</a>): استنتاج."
+ },
+ "525f61b67292": {
+  "src": "Where",
+  "tr": "أين"
+ },
+ "52e447ab3911": {
+  "src": "Written out: along one straight cut across the stripes, the verdict switches at the points of \\(C\\), whose box dimension is \\(D_{\\text{cut}}\\) (Step 2 of <a href=\"#s-19-3\">§19.3</a> on a line: \\(N_C(\\upsilon) \\propto \\upsilon^{-D_{\\text{cut}}}\\)). A point of the cut is within \\(\\upsilon\\) of a switch if it lies in one of the \\(N_C(\\upsilon)\\) intervals of length about \\(\\upsilon\\) around them, a share \\(\\propto N_C(\\upsilon)\\upsilon = \\upsilon^{1 - D_{\\text{cut}}}\\) of the cut. Every parallel cut meets the same \\(C\\), because the stripes are straight, so the share over the whole window is the same. Compare with <a href=\"#eq-19-1\">(19.1)</a>. (Note 19.4 tries this on the Cantor set of §19.7.)",
+  "tr": "بالتفصيل: على امتداد قطع مستقيم واحد عبر الأشرطة، يتبدّل الحكم عند نقاط \\(C\\)، التي بُعد صناديقها \\(D_{\\text{cut}}\\) (الخطوة 2 من <a href=\"#s-19-3\">§19.3</a> على خطّ: \\(N_C(\\upsilon) \\propto \\upsilon^{-D_{\\text{cut}}}\\)). وتقع نقطة من القطع على بعد \\(\\upsilon\\) من تبدّلٍ إذا وقعت في أحد المجالات الـ\\(N_C(\\upsilon)\\) التي طولها نحو \\(\\upsilon\\) حولها، أي نسبة \\(\\propto N_C(\\upsilon)\\upsilon = \\upsilon^{1 - D_{\\text{cut}}}\\) من القطع. وكلّ قطع موازٍ يلاقي \\(C\\) نفسها، لأنّ الأشرطة مستقيمة، فالنسبة على النافذة كلّها هي نفسها. قارن مع <a href=\"#eq-19-1\">(19.1)</a>. (تجرّب الملاحظة 19.4 هذا على مجموعة كانتور في §19.7.)"
+ },
+ "550c90aef163": {
+  "src": "<b>Speed limits</b> of the motor.",
+  "tr": "<b>حدود السرعة</b> للمحرّك."
+ },
+ "5541347e8ed7": {
+  "src": "<b>Claims of Part 6 that rest on Inference or on nothing.</b> Listed so that a reader can see them, not papered over.",
+  "tr": "<b>ادّعاءات الجزء 6 التي تستند إلى استنتاجٍ أو إلى لا شيء.</b> مُدرجةٌ ليراها القارئ، لا مُغطّاة."
+ },
+ "56049ebd8402": {
+  "src": "Which of Soskin and co-workers' two classes of shaken systems the double pendulum belongs to (<a href=\"#ch-18\">chapter 18</a>).",
+  "tr": "إلى أيّ الصنفين من الأنظمة المهزوزة عند سوسكين وزملائه ينتمي النوّاس المزدوج (<a href=\"#ch-18\">الفصل 18</a>)."
+ },
+ "58436d3930e7": {
+  "src": "Each doubling of the energy keeps \\(2^{-0.866} = 0.549\\) of the layer, not \\(2^{-1} = 0.50\\).",
+  "tr": "كلّ تضاعف للطاقة يُبقي \\(2^{-0.866} = 0.549\\) من الطبقة، لا \\(2^{-1} = 0.50\\)."
+ },
+ "5a0a3da543f3": {
+  "src": "18.4 The width law, the Lyapunov windows, the ring shares 2.43 %, 0.37 %, 0.12 %, the rejected floor and the drift band: the work \"the edges of the Christmas tree\" (7 December 2026), <code>notes/fig13/tree-edges/REPORT.md</code> items 3 to 5 and \"Checks made\", <code>notes/fig13/tree-edges/derivation.md</code> §§8–9, data <code>notes/fig13/tree-edges/data/lyap_summary.json</code> and <code>windows_summary.json</code>.",
+  "tr": "18.4 قانون العرض، ونوافذ ليابونوف، ونسب الحلقات 2.43 % و0.37 % و0.12 %، والحدّ الأدنى المرفوض، وشريط الانجراف: العمل «حوافّ شجرة الميلاد» (7 كانون الأول 2026)، <code>notes/fig13/tree-edges/REPORT.md</code> البنود 3 إلى 5 و«Checks made»، و<code>notes/fig13/tree-edges/derivation.md</code> §§8–9، والبيانات <code>notes/fig13/tree-edges/data/lyap_summary.json</code> و<code>windows_summary.json</code>."
+ },
+ "5c450b8dbcc8": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">20.4</span>What it changes in the older pictures",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">20.4</span>ما الذي يغيّره في الصور الأقدم"
+ },
+ "5e755ff34fe3": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">19.6</span>The controls",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">19.6</span>الضوابط"
+ },
+ "5f5260804c51": {
+  "src": "The 600 J ring at r1's step with every strike to 958 s: <code>data/r600_full.json</code> (h 1/1200 s, 90 parted, energy drift max 1.3 %, median 0.08 %); r1's 4.30 % and the start-by-start comparison: REPORT.md \"Checks made\". The 14 + 1 differing nearest neighbours: <code>data/r600_full.npz</code> against <code>data/w600_60.npz</code> and <code>w600_120.npz</code>, nearest window strike to each ring angle inside the windows (computed for this chapter on 12 December; arithmetic on stored arrays, no new run).",
+  "tr": "حلقة 600 J بخطوة r1 مع مراقبة كل ضربة حتى 958 s: <code>data/r600_full.json</code> (h 1/1200 s، 90 مفترقة، أقصى انجراف للطاقة 1.3 %، والوسيط 0.08 %)؛ نسبة r1 البالغة 4.30 % والمقارنة ضربةً بضربة: REPORT.md «Checks made». أقرب الجيران المختلفة الـ14 + 1: <code>data/r600_full.npz</code> مقابل <code>data/w600_60.npz</code> و<code>w600_120.npz</code>، أقرب ضربة من النافذة إلى كل زاوية من زوايا الحلقة داخل النافذتين (حُسبت لهذا الفصل في 12 كانون الأول؛ حساب على مصفوفات مخزّنة، بلا تشغيل جديد)."
+ },
+ "5fb463f64e7f": {
+  "src": "The error, step by step.",
+  "tr": "الخطأ، خطوةً خطوة."
+ },
+ "612e147b5814": {
+  "src": "1/E, the first-order theory",
+  "tr": "⁧1/E، نظرية الرتبة الأولى⁩"
+ },
+ "620cdd66538f": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">19.5</span>A second count: cutting across the stripes",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">19.5</span>عدٌّ ثانٍ: القطع عبر الأشرطة"
+ },
+ "63283ed8b367": {
+  "src": "The window map of <a href=\"#ch-15\">chapter 15</a> (watched 958 s) and the earlier film of the eye to 2000 s were computed with the old step and no projection (Fact, note 20.3).",
+  "tr": "خريطة النافذة في <a href=\"#ch-15\">الفصل 15</a> (مراقبة 958 s) والفيلم الأقدم للعين حتى 2000 s حُسبا بالخطوة القديمة ومن دون إسقاط (حقيقة، الملاحظة 20.3)."
+ },
+ "632fda15785d": {
+  "src": "width ∝ E^-0.866 ± 0.021",
+  "tr": "⁧العرض ∝ E^-0.866 ± 0.021⁩"
+ },
+ "63700ed8289b": {
+  "src": "<i>Step 1: one step.</i> The error the method makes in one step of length \\(\\Delta t\\) is of order \\(\\Delta t^5\\) [Runge–Kutta methods, Wikipedia: \"the local truncation error is on the order of \\(O(h^5)\\), while the total accumulated error is on the order of \\(O(h^4)\\)\", \\(h\\) being the step].",
+  "tr": "<i>الخطوة 1: خطوة واحدة.</i> الخطأ الذي ترتكبه الطريقة في خطوةٍ واحدة طولها \\(\\Delta t\\) من رتبة \\(\\Delta t^5\\) [Runge–Kutta methods، ويكيبيديا: «خطأ البتر الموضعي من رتبة \\(O(h^5)\\)، في حين أنّ الخطأ الكلّي المتراكم من رتبة \\(O(h^4)\\)» (ترجمتنا)، و\\(h\\) هي الخطوة]."
+ },
+ "63838c3ac5d0": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">19.3</span>The uncertainty exponent",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">19.3</span>أسّ الارتياب"
+ },
+ "640d4a91f02b": {
+  "src": "<b>The picture.</b> A computer cannot follow a smooth motion. It moves the pendulum forward in small steps, each a little wrong. The method used for every map of this note is the fourth-order Runge–Kutta step: within one step it looks ahead four times and averages the four slopes (<a href=\"#ch-a\">appendix A</a>).",
+  "tr": "<b>الصورة.</b> لا يستطيع الحاسوب أن يتبع حركة ملساء. إنه يدفع النوّاس إلى الأمام بخطوات صغيرة، كلٌّ منها خاطئة قليلًا. والطريقة المستعملة في كل خرائط هذه الملاحظة هي خطوة رونغه–كوتا من المرتبة الرابعة: تنظر داخل الخطوة الواحدة إلى الأمام أربع مرّات وتأخذ متوسّط الميول الأربعة (<a href=\"#ch-a\">الملحق A</a>)."
+ },
+ "6537ac4cd7b6": {
+  "src": "<b>Measured</b> (Fact, note 19.2). Against the grid step, \\(D_{\\text{cut}} = 0.57\\) along \\(E\\) and \\(0.52\\) along \\(\\chi\\), against \\(1 - \\gamma = 0.60\\) and \\(0.53\\) from §19.4. Two counts that share no step agree to 0.03. A first estimator of \\(D_{\\text{cut}}\\) had disagreed; tried on a set with a known answer, the Cantor set of <a href=\"#s-19-7\">§19.7</a>, it gave 0.615 for the true 0.631, so it was biased, and the corrected estimator is the one quoted.",
+  "tr": "<b>المقيس</b> (حقيقة، الملاحظة 19.2). مقابل خطوة الشبكة، \\(D_{\\text{cut}} = 0.57\\) على امتداد \\(E\\) و\\(0.52\\) على امتداد \\(\\chi\\)، مقابل \\(1 - \\gamma = 0.60\\) و\\(0.53\\) من §19.4. عدّان لا يشتركان في أيّ خطوة يتّفقان ضمن 0.03. وكان مقدِّرٌ أوّل لـ\\(D_{\\text{cut}}\\) قد خالف ذلك؛ وحين جُرّب على مجموعة ذات جواب معروف، مجموعة كانتور في <a href=\"#s-19-7\">§19.7</a>، أعطى 0.615 بدل القيمة الحقيقية 0.631، فكان منحازًا، والمقدِّر المصحَّح هو المذكور."
+ },
+ "656043f2c339": {
+  "src": "<i>V</i>The parting time",
+  "tr": "<i>V</i>زمن الافتراق"
+ },
+ "66d2221ce52b": {
+  "src": "How fast friction would drain the butterfly (<a href=\"#s-21-5\">§21.5</a>): page sec. 38 says \"within seconds\", without a calculation.",
+  "tr": "مدى سرعة استنزاف الاحتكاك للفراشة (<a href=\"#s-21-5\">§21.5</a>): يقول القسم 38 من الصفحة «في غضون ثوانٍ»، من دون حساب."
+ },
+ "69ad4e25a879": {
+  "src": "Algebra.",
+  "tr": "الجبر."
+ },
+ "6a8e25a2d024": {
+  "src": "<span class=\"pfig__n\">Figure 18.1</span>The width \\(\\chi_w\\) of the chaotic layer against the strike energy \\(E\\), as defined above: the chaotic widths of the 60° and the 120° layer added. Across: \\(E\\) in joules, logarithmic, 500 to 20 000 J. Up: \\(\\chi_w\\) in degrees of \\(\\chi\\), logarithmic, 0.1° to 5°. Dots: the six measured widths with their standard errors (the bars are short: at most ±7 % of the width, at 600 J). Solid line: the weighted fit <a href=\"#eq-18-4\">(18.4)</a>. Dashed line: \\(1/E\\) through the first point, the first-order law <a href=\"#eq-18-3\">(18.3)</a>. On logarithmic axes a power law is a straight line whose slope is the exponent; the fit's line is visibly shallower than the dashed one.",
+  "tr": "<span class=\"pfig__n\">الشكل 18.1</span>عرض الطبقة الفوضوية \\(\\chi_w\\) مقابل طاقة الضربة \\(E\\)، كما عُرِّف أعلاه: مجموع العرضين الفوضويين لطبقتي 60° و120°. أفقيًّا: \\(E\\) بالجول، بمقياس لوغاريتمي، من 500 إلى 20 000 J. عموديًّا: \\(\\chi_w\\) بدرجات \\(\\chi\\)، بمقياس لوغاريتمي، من 0.1° إلى 5°. النقاط: العروض الستة المقيسة مع أخطائها المعيارية (القضبان قصيرة: ±7 % من العرض على الأكثر، عند 600 J). الخطّ المتّصل: الملاءمة الموزونة <a href=\"#eq-18-4\">(18.4)</a>. الخطّ المتقطّع: \\(1/E\\) مارًّا بالنقطة الأولى، أي قانون الرتبة الأولى <a href=\"#eq-18-3\">(18.3)</a>. على محاور لوغاريتمية يكون قانون القوّة خطًّا مستقيمًا ميله الأسّ؛ وخطّ الملاءمة أقلّ انحدارًا من المتقطّع بوضوح."
+ },
+ "6b4ca6b28bab": {
+  "src": "<b>How many points.</b> A disc fills \\(\\pi/4\\) of its square, so about \\(\\tfrac{\\pi}{4}\\,1024^2 = 823\\,550\\) are expected. The count is 823 471 (Fact, note 20.1). The grid of <a href=\"#eq-20-1\">(20.1)</a> runs from \\(-\\sqrt{E_{\\max}}\\) plus one cell to exactly \\(+\\sqrt{E_{\\max}}\\): it is shifted half a cell from a grid centred on the disc, whose points would sit at \\((j + \\tfrac12)\\) cells and number 823 592. The two counts differ from \\(\\pi/4 \\cdot 1024^2\\) by 79 and 42 points, the usual ragged edge of a disc drawn on squares.",
+  "tr": "<b>كم نقطة.</b> يملأ القرص \\(\\pi/4\\) من مربّعه، فالمتوقّع نحو \\(\\tfrac{\\pi}{4}\\,1024^2 = 823\\,550\\). والعدد 823 471 (حقيقة، الملاحظة 20.1). تمتدّ شبكة <a href=\"#eq-20-1\">(20.1)</a> من \\(-\\sqrt{E_{\\max}}\\) زائد خليّة واحدة إلى \\(+\\sqrt{E_{\\max}}\\) بالضبط: فهي مُزاحة نصف خليّة عن شبكة متمركزة على القرص، كانت نقاطها ستقع عند \\((j + \\tfrac12)\\) خليّة وعددها 823 592. ويختلف العددان عن \\(\\pi/4 \\cdot 1024^2\\) بـ79 و42 نقطة، وهي الحافّة المسنّنة المعتادة لقرص مرسوم على مربّعات."
+ },
+ "6b9b71a5f17a": {
+  "src": "<span>18</span>High energy: the four trunks",
+  "tr": "<span>18</span>الطاقة العالية: الجذوع الأربعة"
+ },
+ "6f578e9c23dc": {
+  "src": "The parting test of <a href=\"#s-18-2\">§18.2</a> gives more at 600 J: 4.3 % of the ring parts, against 2.43 % chaotic. The gap is 1.9 points, 6.7° of the ring. Part of it is measured; part is not.",
+  "tr": "يعطي اختبار الافتراق في <a href=\"#s-18-2\">§18.2</a> أكثر عند 600 J: تفترق 4.3 % من الحلقة، مقابل 2.43 % فوضوية. الفجوة 1.9 نقطة، أي 6.7° من الحلقة. بعضها مقيس؛ وبعضها ليس كذلك."
+ },
+ "6f7cca71cb8b": {
+  "src": "Why such borders should arise is a separate question. Inference: in a chaotic Hamiltonian system the strikes that take a long time to part lie close to a set of motions that never part, and borders that are a Cantor set times a line are the <b>locally disconnected</b> kind of fractal border that McDonald, Grebogi, Ott and Yorke classify (Physica D 17, 125, 1985; abstract read only). This chapter does not show that mechanism for the pendulum.",
+  "tr": "أمّا لماذا تنشأ مثل هذه الحدود فسؤال آخر. استنتاج: في نظام هاملتوني فوضوي تقع الضربات التي تستغرق وقتًا طويلًا لتفترق قريبةً من مجموعة حركات لا تفترق أبدًا، والحدود التي هي مجموعة كانتور مضروبةً في خطّ هي النوع <b>المنفصل محلّيًّا</b> من الحدود الكُسورية الذي يصنّفه ماكدونالد وغريبوغي وأوت ويورك (Physica D 17, 125, 1985؛ قُرئ الملخّص فقط). ولا يُظهر هذا الفصل تلك الآلية في النوّاس."
+ },
+ "6fa591e1e57d": {
+  "src": "The report writes \"6.4 sigma\" and the page 6.3; the quotient is 6.38. The page states the same suspicion of a logarithmic correction (\"not yet tested\"). <a href=\"#fig-18-1\">Figure 18.1</a> was redrawn by <code>tools/fig13/organiser/part5_figures.py</code> from the stored widths; the page states that the refit equals the stored exponent, error and chi-square to 12 digits (not checked here).",
+  "tr": "يكتب التقرير «6.4 sigma» والصفحة 6.3؛ والحاصل 6.38. وتذكر الصفحة الشكّ نفسه في تصحيح لوغاريتمي («لم يُختبر بعد»). أُعيد رسم <a href=\"#fig-18-1\">الشكل 18.1</a> بواسطة <code>tools/fig13/organiser/part5_figures.py</code> من العروض المخزّنة؛ وتذكر الصفحة أنّ إعادة الملاءمة تساوي الأسّ والخطأ وكاي مربّع المخزّنة حتى 12 خانة (لم يُتحقَّق من ذلك هنا)."
+ },
+ "702b201c4b40": {
+  "src": "Phyein Usul",
+  "tr": "Phyein Usul"
+ },
+ "7049625453a0": {
+  "src": "<i>III</i>Hard strikes, other rods, the tip",
+  "tr": "<i>III</i>الضربات القويّة، وقضبانٌ أخرى، والطرف"
+ },
+ "71201a2e9d9f": {
+  "src": "the weighted fit of a power law to the widths at the six energies 600, 1200, 2400, 4800, 9600 and 19 200 J. The number after ± is the fit's standard error; the chi-square says how well one power law fits all six widths (six widths, two fitted numbers, four degrees of freedom). Two readings of the exponent:",
+  "tr": "الملاءمة الموزونة لقانون قوّة على العروض عند الطاقات الست 600 و1200 و2400 و4800 و9600 و19 200 J. العدد بعد ± هو الخطأ المعياري للملاءمة؛ وتقول قيمة كاي مربّع مدى ملاءمة قانون قوّة واحد للعروض الستة كلّها (ستة عروض، وعددان ملاءَمان، وأربع درجات حرّية). قراءتان للأسّ:"
+ },
+ "719680105875": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">20.3</span>Why the clock was made finer",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">20.3</span>لماذا جُعلت الساعة أدقّ"
+ },
+ "74864e24eb53": {
+  "src": "<span class=\"psec__n\">19</span>Into a border: a fractal that looks straight ★",
+  "tr": "<span class=\"psec__n\">19</span>داخل حدٍّ فاصل: شكل كُسوري يبدو مستقيمًا ★"
+ },
+ "76a9bdd8c0e5": {
+  "src": "The exponent lies \\((1 - 0.866)/0.021 = 6.38\\) standard errors from \\(-1\\). The first-order law <a href=\"#eq-18-3\">(18.3)</a> is excluded.",
+  "tr": "يقع الأسّ على بعد \\((1 - 0.866)/0.021 = 6.38\\) من الأخطاء المعيارية عن \\(-1\\). فقانون الرتبة الأولى <a href=\"#eq-18-3\">(18.3)</a> مستبعَد."
+ },
+ "78f940a19e9a": {
+  "src": "where \\(\\mathsf{Hess}\\,H\\) is the matrix of second derivatives of \\(H\\). Choose \\(f\\) so that the first-order change \\(-f|\\nabla H|^2\\) cancels the error \\(H(\\mathbf z) - E_0\\), that is \\(f = (H(\\mathbf z) - E_0)/|\\nabla H|^2\\):",
+  "tr": "حيث \\(\\mathsf{Hess}\\,H\\) مصفوفة المشتقّات الثانية لـ\\(H\\). اختر \\(f\\) بحيث يلغي التغيّرُ من الرتبة الأولى \\(-f|\\nabla H|^2\\) الخطأَ \\(H(\\mathbf z) - E_0\\)، أي \\(f = (H(\\mathbf z) - E_0)/|\\nabla H|^2\\):"
+ },
+ "7aeb3017931f": {
+  "src": "<i>IV</i>Closed orbits, the butterfly, the catch",
+  "tr": "<i>IV</i>المدارات المغلقة، والفراشة، والالتقاط"
+ },
+ "7b3c70ff54fd": {
+  "src": "<span>20</span>The disc map watched for an hour",
+  "tr": "<span>20</span>خريطة القرص مراقَبةً ساعةً كاملة"
+ },
+ "7b439c5e612f": {
+  "src": "<i>Step 2: many steps.</i> A watch of length \\(t\\) takes \\(t/\\Delta t\\) steps.",
+  "tr": "<i>الخطوة 2: خطواتٌ كثيرة.</i> مراقبةٌ طولها \\(t\\) تستغرق \\(t/\\Delta t\\) خطوة."
+ },
+ "7baeaf00528c": {
+  "src": "The stripes of the fine window are straight. That does not contradict <a href=\"#eq-19-2\">(19.2)</a>. Take a strip; cut out its middle third; cut the middle third out of each of the two pieces left; and go on forever. The pieces are straight bands, but any line across them meets a <b>Cantor set</b>. After \\(n\\) cuts there are \\(2^n\\) pieces of length \\(3^{-n}\\), so \\(N(3^{-n}) = 2^n\\) boxes of side \\(3^{-n}\\) cover the set, and by Step 2 of <a href=\"#s-19-3\">§19.3</a>",
+  "tr": "أشرطة النافذة الدقيقة مستقيمة. وهذا لا يناقض <a href=\"#eq-19-2\">(19.2)</a>. خذ شريطًا؛ واقطع ثلثه الأوسط؛ ثم اقطع الثلث الأوسط من كلٍّ من القطعتين الباقيتين؛ واستمرّ إلى ما لا نهاية. القطع أشرطة مستقيمة، لكنّ أيّ خطّ يعبرها يلاقي <b>مجموعة كانتور</b>. بعد \\(n\\) قطعًا يكون هناك \\(2^n\\) قطعة طولها \\(3^{-n}\\)، فتغطّي المجموعةَ \\(N(3^{-n}) = 2^n\\) صندوقًا ضلعه \\(3^{-n}\\)، وبحسب الخطوة 2 من <a href=\"#s-19-3\">§19.3</a>"
+ },
+ "7ccef0b492ec": {
+  "src": "A <b>transverse (orbital) linearisation</b>, which linearises the motion only across the target orbit, so that the timing along the orbit drops out of the design. Reference: A. S. Shiriaev, L. B. Freidovich, S. V. Gusev, \"Transverse linearization for mechanical systems with several passive degrees of freedom with applications to orbital stabilization\", Proc. 2009 American Control Conference, St. Louis, 10 to 12 June 2009, p. 3039, open at <a href=\"https://folk.ntnu.no/skoge/prost/proceedings/acc09/data/papers/0312.pdf\">https://folk.ntnu.no/skoge/prost/proceedings/acc09/data/papers/0312.pdf</a> (abstract read: the method builds a moving Poincaré section around the orbit and designs on the linearised transverse dynamics).",
+  "tr": "<b>تقريبٌ خطّيٌّ مستعرض (مداري)</b>، يقرّب الحركة خطّيًّا عبر المدار الهدف فقط، فيسقط التوقيت على امتداد المدار من التصميم. المرجع: A. S. Shiriaev, L. B. Freidovich, S. V. Gusev، «Transverse linearization for mechanical systems with several passive degrees of freedom with applications to orbital stabilization»، Proc. 2009 American Control Conference، سانت لويس، 10 إلى 12 يونيو 2009، ص. 3039، متاحٌ على <a href=\"https://folk.ntnu.no/skoge/prost/proceedings/acc09/data/papers/0312.pdf\">https://folk.ntnu.no/skoge/prost/proceedings/acc09/data/papers/0312.pdf</a> (قُرئ الملخّص: تبني الطريقة مقطع بوانكاريه متحرّكًا حول المدار وتصمّم على الديناميك المستعرض المقرَّب خطّيًّا)."
+ },
+ "7de472674260": {
+  "src": "The two directions give \\(2 - 0.47 = 1.53\\) and \\(2 - 0.40 = 1.60\\). A box dimension does not depend on the direction of the shift: for straight stripes, a shift that is not along them moves each strike across the stripes by a fixed fraction of \\(\\upsilon\\), which changes the factor in front of \\(f\\) but not the power. So the two values measure one \\(D\\), and their difference, 0.07, is a measure of the error of the measurement; \\(1.55 \\pm 0.05\\) spans both (Inference). A border of dimension 1.55 is far from a smooth line.",
+  "tr": "يعطي الاتجاهان \\(2 - 0.47 = 1.53\\) و\\(2 - 0.40 = 1.60\\). ولا يتوقّف بُعد الصناديق على اتجاه الإزاحة: ففي الأشرطة المستقيمة، الإزاحة غير الموازية لها تنقل كلّ ضربة عبر الأشرطة بكسر ثابت من \\(\\upsilon\\)، وهذا يغيّر العامل أمام \\(f\\) لا القوّة. فالقيمتان تقيسان \\(D\\) واحدًا، والفرق بينهما، 0.07، مقياس لخطأ القياس؛ و\\(1.55 \\pm 0.05\\) تشمل الاثنين (استنتاج). والحدّ الذي بُعده 1.55 بعيد كلّ البعد عن الخطّ الأملس."
+ },
+ "7eeafccb873c": {
+  "src": "<i>Remedy 1: halve the step.</i> By <a href=\"#eq-20-2\">(20.2)</a>, halving \\(\\Delta t\\) divides the error by \\(2^4 = 16\\), at the price of twice as many steps.",
+  "tr": "<i>العلاج 1: نصِّف الخطوة.</i> بحسب <a href=\"#eq-20-2\">(20.2)</a>، يقسم تنصيفُ \\(\\Delta t\\) الخطأَ على \\(2^4 = 16\\)، والثمن ضِعفُ عدد الخطوات."
+ },
+ "7f2138db3da2": {
+  "src": "<span class=\"psec__n\">20</span>The disc map watched for an hour",
+  "tr": "<span class=\"psec__n\">20</span>خريطة القرص مراقَبةً ساعةً كاملة"
+ },
+ "808c6d21deff": {
+  "src": "A smooth line needs its length divided by \\(\\upsilon\\) boxes, so \\(D = 1\\); a region needs its area divided by \\(\\upsilon^2\\), so \\(D = 2\\).",
+  "tr": "الخطّ الأملس يحتاج إلى طوله مقسومًا على \\(\\upsilon\\) صندوقًا، إذن \\(D = 1\\)؛ والمنطقة تحتاج إلى مساحتها مقسومةً على \\(\\upsilon^2\\)، إذن \\(D = 2\\)."
+ },
+ "837f499dc33a": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">21.3</span>The measurements",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">21.3</span>القياسات"
+ },
+ "8535efde72bc": {
+  "src": "<b>Friction.</b> At 9 whirls a second it would drain the butterfly's energy and make the motor work all the time, not only to catch. How fast it would drain it has not been calculated (<a href=\"#s-21-6\">§21.6</a>, item 8).",
+  "tr": "<b>الاحتكاك.</b> عند 9 دوراتٍ في الثانية سيستنزف طاقة الفراشة ويجعل المحرّك يعمل طوال الوقت، لا عند الالتقاط فقط. ولم يُحسب مدى سرعة استنزافه لها (<a href=\"#s-21-6\">§21.6</a>، البند 8)."
+ },
+ "859f0911c4b4": {
+  "src": "That the old watch's lost energy made those 831 partings is an <b>Inference</b>, not a test: they lie where the drift was largest (hard strikes, long times), and they vanish when the drift is removed. For times past a few hundred seconds this chapter's numbers replace the older ones of the disc. The window map of <a href=\"#ch-15\">chapter 15</a> and the rings of <a href=\"#ch-18\">chapter 18</a> were computed with the same old step and were not re-examined this way; their late partings at high energy carry the same doubt. For the ring at 600 J, <a href=\"#ch-18\">chapter 18</a> <a href=\"#s-18-4\">§18.4</a> compares it with a finer step and finds part of its parted share unexplained.",
+  "tr": "أنّ الطاقة المفقودة في المراقبة القديمة هي التي صنعت تلك الافتراقات الـ831 هو <b>استنتاج</b>، لا اختبار: فهي تقع حيث كان الانجراف أكبر (الضربات الشديدة، الأزمنة الطويلة)، وتختفي حين يُزال الانجراف. وللأزمنة التي تتجاوز بضع مئات من الثواني تحلّ أعداد هذا الفصل محلّ الأعداد الأقدم للقرص. أمّا خريطة النافذة في <a href=\"#ch-15\">الفصل 15</a> والحلقات في <a href=\"#ch-18\">الفصل 18</a> فقد حُسبت بالخطوة القديمة نفسها ولم يُعَد فحصها بهذه الطريقة؛ وافتراقاتها المتأخّرة عند الطاقة العالية تحمل الشكّ نفسه. وللحلقة عند 600 J، يقارنها <a href=\"#ch-18\">الفصل 18</a> <a href=\"#s-18-4\">§18.4</a> بخطوةٍ أدقّ ويجد جزءًا من حصّتها المفترقة بلا تفسير."
+ },
+ "85d6d3234645": {
+  "src": "Back to the story",
+  "tr": "العودة إلى القصة"
+ },
+ "85f37045ba9c": {
+  "src": "Two next models.",
+  "tr": "نموذجان تاليان."
+ },
+ "85fdc7ec4123": {
+  "src": "<b>What was found</b> (Fact, note 20.2). With the step used for the earlier long watches, 1/1200 s <a href=\"#tab-A-1\">Table A.1</a>, the energy of the hardest strikes had drifted by up to 2.5 % by 2000 s. At 600 J, 2.5 % is 15 J, as if the pendulum had been struck a second time.",
+  "tr": "<b>ما وُجد</b> (حقيقة، الملاحظة 20.2). بالخطوة المستعملة في المراقبات الطويلة السابقة، 1/1200 s <a href=\"#tab-A-1\">الجدول A.1</a>، انجرفت طاقة أشدّ الضربات بما يصل إلى 2.5 % عند 2000 s. وعند 600 J تبلغ 2.5 % مقدار 15 J، كأنّ النوّاس قد ضُرب مرّةً ثانية."
+ },
+ "87b54314e639": {
+  "src": "<b>Only two leaves were computed in full</b>: 91.06 J (the stored leaf of the book, <a href=\"#ch-16\">chapter 16</a>) and 40 J (the islands, <a href=\"#ch-17\">chapter 17</a>).",
+  "tr": "<b>لم تُحسب كاملةً إلا صفحتان</b>: 91.06 J (الصفحة المخزَّنة من الكتاب، <a href=\"#ch-16\">الفصل 16</a>) و40 J (الجزر، <a href=\"#ch-17\">الفصل 17</a>)."
+ },
+ "8803cd6145d0": {
+  "src": "The first pair parts at 0.19 s.",
+  "tr": "يفترق أوّل زوجٍ عند 0.19 s."
+ },
+ "881b267d35e5": {
+  "src": "A strike changes the momenta and not the angles <a href=\"#eq-2-1\">(2.1)</a>. A real blow of duration \\(t_b\\) also moves the rods a little during the blow.",
+  "tr": "تغيّر الضربة الزخوم ولا تغيّر الزوايا <a href=\"#eq-2-1\">(2.1)</a>. والضربة الحقيقية التي تدوم \\(t_b\\) تحرّك القضيبين أيضًا قليلًا أثناء الضربة."
+ },
+ "882fb4484dbf": {
+  "src": "It is a finite-time measure, not a Lyapunov exponent. For a chaotic strike a different twin or threshold shifts \\(t^*\\) by a little (worked example below), not the verdict; for an orderly strike near a chaotic layer it can change the verdict (the 0.29° drift band of <a href=\"#ch-18\">chapter 18</a>).",
+  "tr": "إنّه مقياسٌ لزمنٍ محدود، لا أُسّ ليابونوف. فللضربة الفوضوية يزيح توأمٌ آخر أو عتبةٌ أخرى \\(t^*\\) قليلًا (المثال المحلول أدناه)، لا الحكم؛ أمّا للضربة المنتظمة قرب طبقةٍ فوضوية فقد يغيّر الحكم (نطاق الانجراف 0.29° في <a href=\"#ch-18\">الفصل 18</a>)."
+ },
+ "89332d59a9a5": {
+  "src": "A. Daza, A. Wagemakers, B. Georgeot, D. Guéry-Odelin, M. A. F. Sanjuán, \"Basin entropy: a new tool to analyze uncertainty in dynamical systems\", Sci. Rep. 6, 31416 (2016), open at <a href=\"https://arxiv.org/abs/1605.02342\">https://arxiv.org/abs/1605.02342</a>: §1 eq. (1) (uncertainty exponent = dimension of the space − box dimension of the border; \\(\\alpha = 1\\) smooth, \\(\\alpha &lt; 1\\) fractal) and §2 eqs. (5), (6), (9) (box counts) (read in full).",
+  "tr": "A. Daza, A. Wagemakers, B. Georgeot, D. Guéry-Odelin, M. A. F. Sanjuán, \"Basin entropy: a new tool to analyze uncertainty in dynamical systems\", Sci. Rep. 6, 31416 (2016)، متاح على <a href=\"https://arxiv.org/abs/1605.02342\">https://arxiv.org/abs/1605.02342</a>: §1 المعادلة (1) (أسّ الارتياب = بُعد الفضاء − بُعد الصناديق للحدّ؛ \\(\\alpha = 1\\) أملس، \\(\\alpha &lt; 1\\) كُسوري) و§2 المعادلات (5) و(6) و(9) (أعداد الصناديق) (قُرئ كاملًا)."
+ },
+ "8ada27b1a754": {
+  "src": "<i>I</i>Foundations",
+  "tr": "<i>I</i>الأسس"
+ },
+ "8bcf28364188": {
+  "src": "<b>Problem 20.3.</b> With \\(E_{\\max} = 600\\) J and 1024 cells across, how wide is one cell in \\(\\sqrt{\\mathrm J}\\)? What energy difference does one cell make on the ring of 300 J? <i>Answer:</i> \\(2\\sqrt{600}/1024 = 0.0478\\ \\sqrt{\\mathrm J}\\); \\(dE = 2\\sqrt E\\,dX = 2 \\times 17.32 \\times 0.0478 = 1.66\\) J.",
+  "tr": "<b>المسألة 20.3.</b> مع \\(E_{\\max} = 600\\) J و1024 خليّةً أفقيًّا، كم عرض خليّةٍ واحدة في \\(\\sqrt{\\mathrm J}\\)؟ ما فرق الطاقة الذي تُحدثه خليّةٌ واحدة على حلقة 300 J؟ <i>الجواب:</i> \\(2\\sqrt{600}/1024 = 0.0478\\ \\sqrt{\\mathrm J}\\)؛ \\(dE = 2\\sqrt E\\,dX = 2 \\times 17.32 \\times 0.0478 = 1.66\\) J."
+ },
+ "8d92cf487c8f": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">19.4</span>The measurement",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">19.4</span>القياس"
+ },
+ "8dd406bd24b5": {
+  "src": "21.2 Arithmetic of the worked example: <code>part6_checks.py</code>, checks <code>21.shift</code> (5.76, 0.58, 1.92 s) and <code>21.lin</code> (linear growth) (output <code>part6_checks.out.txt</code>, 0 failures).",
+  "tr": "21.2 حساب المثال المحلول: <code>part6_checks.py</code>، الفحوص <code>21.shift</code> (5.76، 0.58، 1.92 s) و<code>21.lin</code> (النموّ الخطّي) (المخرجات <code>part6_checks.out.txt</code>، 0 إخفاقات)."
+ },
+ "8dd908828976": {
+  "src": "Rotating orbits of 6 and of 9 to 12 lobes with gravity: Newton's method did not converge from the starting kicks tried (<a href=\"#ch-12\">chapter 12</a>, <a href=\"#ch-a\">appendix A</a>).",
+  "tr": "مداراتٌ دوّارة ذات 6 فصوص ومن 9 إلى 12 فصًّا مع الثقالة: لم تتقارب طريقة نيوتن من الضربات الابتدائية التي جُرّبت (<a href=\"#ch-12\">الفصل 12</a>، <a href=\"#ch-a\">الملحق A</a>)."
+ },
+ "8df81274fa91": {
+  "src": "The derivations, appendices and data behind Fig. 13, Spirographs in Momentum Space: every equation written out, how every number was made, every data set.",
+  "tr": "الاشتقاقات والملاحق والبيانات خلف الشكل 13، رسوم السبيروغراف في فضاء الزخم: كل معادلة مكتوبة بتفاصيلها، وكيف نشأ كل رقم، وكل مجموعة بيانات."
+ },
+ "924e2c8f56dc": {
+  "src": "Why the width falls as \\(E^{-0.866}\\) and not as \\(1/E\\) is open.",
+  "tr": "لماذا يتناقص العرض بحسب \\(E^{-0.866}\\) لا بحسب \\(1/E\\) سؤالٌ مفتوح."
+ },
+ "931ba1158547": {
+  "src": "(Inference, from Steps 1 to 3 and the cited theory.)",
+  "tr": "(استنتاج، من الخطوات 1 إلى 3 والنظرية المستشهَد بها.)"
+ },
+ "94d87acabdaf": {
+  "src": "At \\(\\chi_s\\), with \\(\\cos\\chi_s = \\sqrt{I_f/I_s}\\) and \\(\\sin\\chi_s = \\sqrt{1 - I_f/I_s}\\),",
+  "tr": "عند \\(\\chi_s\\)، مع \\(\\cos\\chi_s = \\sqrt{I_f/I_s}\\) و\\(\\sin\\chi_s = \\sqrt{1 - I_f/I_s}\\)،"
+ },
+ "95be172a1140": {
+  "src": "Statements about tori and islands are about those two energies.",
+  "tr": "ما يُقال عن الطارات والجزر يخصّ هاتين الطاقتين."
+ },
+ "96210ef3d4fa": {
+  "src": "<i>Step 3: adding them up.</i> <b>Assumption:</b> the energy errors of the steps add with one sign, as a steady drift, rather than partly cancelling. Then",
+  "tr": "<i>الخطوة 3: جمعها.</i> <b>الافتراض:</b> أخطاء الطاقة في الخطوات تتجمّع بإشارةٍ واحدة، انجرافًا مطّردًا، بدلًا من أن يلغي بعضها بعضًا جزئيًّا. عندئذٍ"
+ },
+ "96a9ab2de869": {
+  "src": "Two remedies, taken together.",
+  "tr": "علاجان، يُؤخذان معًا."
+ },
+ "96f2cf759b3c": {
+  "src": "21.3 The ratio-sweep line: <code>kaggle-lam48.json</code> describes a sweep of the length ratio from 1/4 to 4 with equal masses, 48 frames, watch 100 units = 31.9 s; the 9.7 % and 23.2 % are the page's (sec. 55, limits paragraph) for that sweep. Dullin (Z. Phys. B 93, 521, 1994), Cabrera, Leonel, Marti (arXiv:2312.13436) and Jiménez-López, García-Garrido (arXiv:2403.07000): \"read in full\" per <code>notes/fig13/tree-edges/REPORT.md</code> and the page's source list (sec. 55). The \"within seconds\" of friction: page sec. 38.",
+  "tr": "21.3 خطّ مسح النسب: يصف <code>kaggle-lam48.json</code> مسحًا لنسبة الطول من 1/4 إلى 4 بكتلتين متساويتين، 48 إطارًا، ومراقبة 100 وحدة = 31.9 s؛ والـ9.7 % والـ23.2 % من الصفحة (القسم 55، فقرة الحدود) لذلك المسح. دولين (Z. Phys. B 93, 521, 1994)، وكابريرا وليونيل ومارتي (arXiv:2312.13436)، وخيمينيث-لوبيث وغارثيا-غاريدو (arXiv:2403.07000): «قُرئت كاملةً» بحسب <code>notes/fig13/tree-edges/REPORT.md</code> وقائمة مصادر الصفحة (القسم 55). و«في غضون ثوانٍ» للاحتكاك: الصفحة، القسم 38."
+ },
+ "97716db5f7a9": {
+  "src": "<b>Problem 20.1.</b> (Page problem 8 of section 55.) By <a href=\"#eq-20-2\">(20.2)</a>, by what factor does halving the step cut the energy error of a watch? How many more steps does the watch then take, and why is the trade worth it? <i>Answer:</i> \\(2^4 = 16\\); twice as many steps (9 360 000 instead of 4 680 000 for 3900 s); the cost doubles while the error falls sixteenfold, so the error per unit of computing falls eightfold.",
+  "tr": "<b>المسألة 20.1.</b> (مسألة الصفحة 8 من القسم 55.) بحسب <a href=\"#eq-20-2\">(20.2)</a>، بأيّ عاملٍ يخفّض تنصيفُ الخطوة خطأَ الطاقة في مراقبة؟ وكم خطوةً إضافية تستغرق المراقبة عندئذٍ، ولماذا تستحقّ المقايضة؟ <i>الجواب:</i> \\(2^4 = 16\\)؛ ضِعف عدد الخطوات (9 360 000 بدلًا من 4 680 000 لـ3900 s)؛ تتضاعف الكلفة بينما ينخفض الخطأ ستّ عشرة مرّة، فينخفض الخطأ لكلّ وحدة حسابٍ ثماني مرّات."
+ },
+ "9914efbd955d": {
+  "src": "Part VI",
+  "tr": "الجزء VI"
+ },
+ "993023586687": {
+  "src": "<i>Step 1: an angle is an energy margin.</i> At a fixed energy, how far a strike is from the separatrix can be measured by its <b>fold margin</b> \\(m_{\\rm f}\\), the share of the energy left over after paying the barrier of the fold:",
+  "tr": "<i>الخطوة 1: الزاوية هامشٌ في الطاقة.</i> عند طاقة ثابتة يمكن قياس بُعد الضربة عن المنحني الفاصل بـ<b>هامش الطيّ</b> \\(m_{\\rm f}\\)، أي حصّة الطاقة الباقية بعد دفع حاجز الطيّ:"
+ },
+ "9d174cc9c46c": {
+  "src": "strike energy E, in joules (logarithmic)",
+  "tr": "⁧طاقة الضربة E، بالجول (لوغاريتمي)⁩"
+ },
+ "9d28dd4919f1": {
+  "src": "<a href=\"#ch-9\">Chapter 9</a>'s sources for chaos near a separatrix (cited there, not restated).",
+  "tr": "مصادر <a href=\"#ch-9\">الفصل 9</a> عن الفوضى قرب المنحني الفاصل (مستشهَد بها هناك، ولا تُعاد هنا)."
+ },
+ "9d2a1e4f8449": {
+  "src": "Above it the parted share falls: 50 % at 80 J, 8.4 % at 200 J, 4.3 % at 600 J (88 of 2048 strikes).",
+  "tr": "وفوقه تهبط النسبة المفترقة: 50 % عند 80 J، و8.4 % عند 200 J، و4.3 % عند 600 J (88 من 2048 ضربة)."
+ },
+ "9dde4a44dd52": {
+  "src": "The cause of the exponent \\(-0.866\\) (<a href=\"#ch-18\">chapter 18</a>): the logarithmic correction <a href=\"#eq-18-5\">(18.5)</a> is consistent with the data only if \\(\\varepsilon_c \\approx 20\\), and \\(\\varepsilon_c\\) is not known from theory.",
+  "tr": "سبب الأسّ \\(-0.866\\) (<a href=\"#ch-18\">الفصل 18</a>): التصحيح اللوغاريتمي <a href=\"#eq-18-5\">(18.5)</a> يتّفق مع البيانات فقط إذا كان \\(\\varepsilon_c \\approx 20\\)، و\\(\\varepsilon_c\\) غير معروفٍ من النظرية."
+ },
+ "9e6ffdd2faf2": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">21.6</span>What is not shown, and what this part could not justify",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">21.6</span>ما لم يُعرض، وما لم يستطع هذا الجزء تسويغه"
+ },
+ "a16bd6069a6f": {
+  "src": "Late partings at high energy in the older pictures are not reliable; 831 of them vanish in the corrected watch of the disc. Early partings stand (96.6 % within 1 s). The window map and the rings were not re-examined; at 600 J the ring's 4.3 % exceeds a finer-step count, 3.22 %, by a margin whose cause is open.",
+  "tr": "الافتراقات المتأخّرة عند الطاقة العالية في الصور الأقدم غير موثوقة؛ 831 منها تختفي في المراقبة المصحَّحة للقرص. والافتراقات المبكرة تصمد (96.6 % في حدود 1 s). خريطة النافذة والحلقات لم يُعَد فحصها؛ وعند 600 J تتجاوز نسبة الحلقة 4.3 % عدًّا بخطوةٍ أدقّ، 3.22 %، بفارقٍ سببه مفتوح."
+ },
+ "a2f7e5124940": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">21.5</span>The catch",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">21.5</span>الالتقاط"
+ },
+ "a30532f5f3c7": {
+  "src": "19.2 The cut dimension, the biased estimator and its Cantor test: <code>notes/fig13/runs/r2/kaggle-z4.json</code>; <code>notes/fig13/collection/daughter/INDEX.md</code>, section 6.",
+  "tr": "19.2 بُعد القطع، والمقدِّر المنحاز واختباره على كانتور: <code>notes/fig13/runs/r2/kaggle-z4.json</code>؛ <code>notes/fig13/collection/daughter/INDEX.md</code>، القسم 6."
+ },
+ "a36350461066": {
+  "src": "<span class=\"psec__n\">21</span>Limits and open questions",
+  "tr": "<span class=\"psec__n\">21</span>الحدود والأسئلة المفتوحة"
+ },
+ "a4145852c1f1": {
+  "src": "The same orbit hunt, and the same maps, for point masses and for unequal rods (chapters 10 and 12).",
+  "tr": "صيد المدارات نفسه، والخرائط نفسها، للكتل النقطية وللقضبان غير المتساوية (الفصلان 10 و12)."
+ },
+ "a4a7fd9a5483": {
+  "src": "width of the chaotic layer χ_w, degrees of χ",
+  "tr": "⁧عرض الطبقة الفوضوية χ_w، بدرجات χ⁩"
+ },
+ "a4ce3a9be794": {
+  "src": "← All simulations",
+  "tr": "→ جميع المحاكاة"
+ },
+ "a632f9161429": {
+  "src": "Put this \\(f\\) back into the expansion: the first two terms give \\(H(\\mathbf z) - (H(\\mathbf z) - E_0) = E_0\\), and what is left is",
+  "tr": "عوِّض \\(f\\) هذه في النشر: يعطي الحدّان الأوّلان \\(H(\\mathbf z) - (H(\\mathbf z) - E_0) = E_0\\)، ويبقى"
+ },
+ "a6b504daa04c": {
+  "src": "The stable partners of the three unstable butterflies (chapters 12 and 13).",
+  "tr": "الشركاء المستقرّون للفراشات الثلاث غير المستقرّة (الفصلان 12 و13)."
+ },
+ "a6c8c169145d": {
+  "src": "This figure needs JavaScript.",
+  "tr": "يحتاج هذا الشكل إلى JavaScript."
+ },
+ "a760953dbe0c": {
+  "src": "High energy, the border, the long watch",
+  "tr": "الطاقة العالية، والحدّ الفاصل، والمراقبة الطويلة"
+ },
+ "a7db86b7dd23": {
+  "src": "Each strike of the hanging pendulum is a point on the spin and fold axes <a href=\"#eq-8-6\">(8.6)</a>, where the strikes of one energy form a circle of radius \\(\\sqrt E\\). A square grid of 1024 × 1024 points was laid over the disc out to \\(E_{\\max} = 600\\) J:",
+  "tr": "كلّ ضربة للنوّاس المتدلّي نقطةٌ على محوري الدوران والطيّ <a href=\"#eq-8-6\">(8.6)</a>، حيث تشكّل ضربات الطاقة الواحدة دائرةً نصف قطرها \\(\\sqrt E\\). مُدّت شبكة مربّعة من 1024 × 1024 نقطة فوق القرص حتى \\(E_{\\max} = 600\\) J:"
+ },
+ "a8b426113ec4": {
+  "src": "<span>21</span>Limits and open questions",
+  "tr": "<span>21</span>الحدود والأسئلة المفتوحة"
+ },
+ "a911c0fd79c8": {
+  "src": "<i>1.1 points: not accounted for.</i> The ring of <a href=\"#s-18-2\">§18.2</a> parts 4.3 %, the windows 3.22 %. Twin, threshold and watch are the same at 600 J, and the windows contain every parted strike of the ring. Two things differ: the ring's step is twice as long (1/1200 s against 1/2400 s), and its strikes lie 0.18° apart against 1/48° in the windows. Fact: of the ring's strikes inside the windows, 14 that parted have a window strike less than 0.011° away that did not, and all 14 parted late, after 100 s; only one such pair differs the other way. Inference: the longer step, whose energy error grows with the watch (<a href=\"#ch-20\">chapter 20</a>), probably makes many of these late partings. But a strike 0.01° away is not the same strike, and the ring's count of 88 has a counting error of about ±9 strikes, ±0.45 points. So the cause of this part is Open.",
+  "tr": "<i>1.1 نقطة: غير مفسَّرة.</i> يفترق من حلقة <a href=\"#s-18-2\">§18.2</a> 4.3 %، ومن النافذتين 3.22 %. التوأم والعتبة والمراقبة واحدة عند 600 J، والنافذتان تحتويان كلّ ضربة مفترقة من الحلقة. ويختلف أمران: خطوة الحلقة أطول بمرّتين (1/1200 s مقابل 1/2400 s)، وضرباتها متباعدة 0.18° مقابل 1/48° في النافذتين. حقيقة: من ضربات الحلقة داخل النافذتين، 14 ضربة افترقت لها ضربة من النافذة على بعد أقلّ من 0.011° لم تفترق، وكلّ الـ14 افترقت متأخّرةً، بعد 100 s؛ وزوجٌ واحد فقط من هذا النوع يختلف في الاتجاه المعاكس. استنتاج: الخطوة الأطول، التي يكبر خطأ طاقتها مع المراقبة (<a href=\"#ch-20\">الفصل 20</a>)، تصنع على الأرجح كثيرًا من هذه الافتراقات المتأخّرة. لكنّ ضربةً على بعد 0.01° ليست الضربة نفسها، ولعدد الحلقة 88 خطأ عدٍّ قدره نحو ±9 ضربات، أي ±0.45 نقطة. فسبب هذا الجزء مسألة مفتوحة."
+ },
+ "aa074c7b2dce": {
+  "src": "<b>What is measured.</b> Let \\(\\chi_w(E)\\) be the width, in degrees of \\(\\chi\\), of chaos at energy \\(E\\), defined as the width of the chaotic layer at 60° plus that of the layer at 120°. Each is counted as the number of chaotic strikes in a narrow window across the trunk times the spacing of the strikes (Fact, note 18.4). At 600 J it is \\(2.333° + 2.042° = 4.375°\\). The layers at 240° and 300° need no count of their own. The mirror \\((\\boldsymbol\\theta, \\mathbf p) \\to (-\\boldsymbol\\theta, -\\mathbf p)\\) of <a href=\"#ch-b\">appendix B</a>.2.4 turns a strike from rest into the strike \\(-\\mathbf p\\), which sits at \\(\\chi + 180°\\) on the ring; so the 240° layer is the mirror image of the 60° layer, and the 300° layer that of the 120° layer. The 60° and 120° layers are not mirror images of each other, so both are measured.",
+  "tr": "<b>ما الذي يُقاس.</b> لتكن \\(\\chi_w(E)\\) عرض الفوضى، بدرجات \\(\\chi\\)، عند الطاقة \\(E\\)، معرَّفًا بأنه عرض الطبقة الفوضوية عند 60° مضافًا إليه عرض الطبقة عند 120°. ويُعَدّ كلٌّ منهما على أنه عدد الضربات الفوضوية في نافذة ضيّقة عبر الجذع مضروبًا في المسافة بين الضربات (حقيقة، الملاحظة 18.4). عند 600 J يساوي \\(2.333° + 2.042° = 4.375°\\). ولا تحتاج الطبقتان عند 240° و300° إلى عدٍّ خاصّ بهما. فالانعكاس \\((\\boldsymbol\\theta, \\mathbf p) \\to (-\\boldsymbol\\theta, -\\mathbf p)\\) في <a href=\"#ch-b\">الملحق B</a>.2.4 يحوّل ضربةً من السكون إلى الضربة \\(-\\mathbf p\\)، التي تقع عند \\(\\chi + 180°\\) على الحلقة؛ فطبقة 240° صورة مرآتية لطبقة 60°، وطبقة 300° صورة مرآتية لطبقة 120°. أمّا طبقتا 60° و120° فليست إحداهما صورة مرآتية للأخرى، ولذا تُقاس كلتاهما."
+ },
+ "aa4c6345fc0e": {
+  "src": "This chapter measures that border; it does not map the island beyond the coarse window.",
+  "tr": "يقيس هذا الفصل ذلك الحدّ؛ ولا يرسم الجزيرة خارج النافذة الخشنة."
+ },
+ "ab9fb9f7b537": {
+  "src": "The strip's border has \\(D = 1.631\\) and, by <a href=\"#eq-19-3\">(19.3)</a>, \\(\\gamma = 1 - 0.631 = 0.369\\). The roughness lies in how the stripes are spaced, not in their shape. The island's border is of this kind: a stack of straight stripes whose widths repeat at every scale.",
+  "tr": "لحدّ الشريط \\(D = 1.631\\)، وبحسب <a href=\"#eq-19-3\">(19.3)</a>، \\(\\gamma = 1 - 0.631 = 0.369\\). فالخشونة كامنة في تباعد الأشرطة، لا في شكلها. وحدّ الجزيرة من هذا النوع: كومة من الأشرطة المستقيمة تتكرّر عروضها عند كل مقياس."
+ },
+ "ac5f7cce094f": {
+  "src": "<span class=\"pwork__k\">The working</span>Data and checks",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span>البيانات والفحوص"
+ },
+ "af625be05b7e": {
+  "src": "18.3 The edge of the 60° trunk (540 × 960 strikes, 100 to 150 J, 64.5° to 67.5°, watches 95.8 s and 958 s): run w1, <code>notes/fig13/runs/r2/kaggle-trunk-edge-w1.json</code>.",
+  "tr": "18.3 حافّة جذع 60° (540 × 960 ضربة، من 100 إلى 150 J، ومن 64.5° إلى 67.5°، بمراقبتين 95.8 s و958 s): التشغيل w1، <code>notes/fig13/runs/r2/kaggle-trunk-edge-w1.json</code>."
+ },
+ "af86220579a9": {
+  "src": "<b>A claim that did not survive.</b> Earlier box counts of the window map's border <a href=\"#eq-15-3\">(15.3)</a> give a local slope that bends from 1.2 to 1.8 across the scales. A bending slope is no dimension, so none is claimed for that border.",
+  "tr": "<b>ادّعاءٌ لم يصمد.</b> أعداد الصناديق السابقة لحدّ خريطة النافذة <a href=\"#eq-15-3\">(15.3)</a> تعطي ميلًا محلّيًّا ينعطف من 1.2 إلى 1.8 عبر المقاييس. والميل المنعطف ليس بُعدًا، فلا يُدّعى أيّ بُعد لذلك الحدّ."
+ },
+ "b0bab6958cb0": {
+  "src": "Move the state a multiple \\(f\\) of it, \\(\\mathbf z \\to \\mathbf z - f\\,\\nabla H\\). Expand \\(H\\) to second order in \\(f\\) (Taylor):",
+  "tr": "حرِّك الحالة بمضاعَفٍ \\(f\\) منه، \\(\\mathbf z \\to \\mathbf z - f\\,\\nabla H\\). انشر \\(H\\) حتى الرتبة الثانية في \\(f\\) (تايلور):"
+ },
+ "b21775a32b94": {
+  "src": "<b>Why it is allowed.</b> The pendulum really does keep its energy, so the projection removes only the computer's error. It does not hold the twins together, because each twin is moved back onto <i>its own</i> energy, and the twin's energy differs from the pendulum's by the hair it was given. (Inference.) The choice of SI numbers made above is a convention: with any other weighing of the four components the same construction, with the gradient weighed alike, still lands on \\(H = E_0\\) to second order, because only the first-order condition was used (Inference from the expansion above).",
+  "tr": "<b>لماذا يجوز ذلك.</b> النوّاس يحفظ طاقته حقًّا، فلا يزيل الإسقاط إلا خطأ الحاسوب. ولا يُبقي التوأمين متلاصقين، لأنّ كلّ توأمٍ يُعاد إلى طاقته <i>هو</i>، وطاقة التوأم تختلف عن طاقة النوّاس بالشعرة التي أُعطيها. (استنتاج.) واختيار أعداد SI أعلاه اصطلاح: فبأيّ وزنٍ آخر للمركّبات الأربع، يصل البناء نفسه، مع وزن التدرّج بالطريقة ذاتها، إلى \\(H = E_0\\) حتى الرتبة الثانية، لأنّه لم يُستعمل إلا شرط الرتبة الأولى (استنتاج من النشر أعلاه)."
+ },
+ "b25dc716dfbf": {
+  "src": "<i>Step 3.</i> The boxes of Step 2 cover the strip of width about \\(\\upsilon\\) around the border, and each has area \\(\\upsilon^2\\). So",
+  "tr": "<i>الخطوة 3.</i> صناديق الخطوة 2 تغطّي الشريط الذي عرضه نحو \\(\\upsilon\\) حول الحدّ، ومساحة كلٍّ منها \\(\\upsilon^2\\). إذن"
+ },
+ "b35ac1679bd1": {
+  "src": "By <a href=\"#eq-19-1\">(19.1)</a>,",
+  "tr": "بحسب <a href=\"#eq-19-1\">(19.1)</a>،"
+ },
+ "b39e6c173776": {
+  "src": "<b>Problem 19.3.</b> A circle of radius \\(r\\) in a square of side \\(L\\) separates two verdicts. Show directly, without boxes, that \\(f(\\upsilon) \\approx 4r\\,\\upsilon/L^2\\) for small \\(\\upsilon\\), so \\(\\gamma = 1\\). <i>Hint:</i> the strikes whose verdict changes are those inside the disc but outside its shifted copy, or the other way round: two thin crescents, each of area about \\(2r\\upsilon\\). Why is the factor of order one in Step 1 of <a href=\"#s-19-3\">§19.3</a> (here \\(4r\\) against the perimeter \\(2\\pi r\\)) harmless for \\(\\gamma\\)?",
+  "tr": "<b>المسألة 19.3.</b> دائرة نصف قطرها \\(r\\) في مربّع ضلعه \\(L\\) تفصل بين حكمين. بيّن مباشرةً، دون صناديق، أنّ \\(f(\\upsilon) \\approx 4r\\,\\upsilon/L^2\\) عند \\(\\upsilon\\) الصغيرة، إذن \\(\\gamma = 1\\). <i>تلميح:</i> الضربات التي يتغيّر حكمها هي التي تقع داخل القرص وخارج نسخته المُزاحة، أو العكس: هلالان رقيقان، مساحة كلٍّ منهما نحو \\(2r\\upsilon\\). لماذا لا يضرّ العامل الذي من رتبة الواحد في الخطوة 1 من <a href=\"#s-19-3\">§19.3</a> (هنا \\(4r\\) مقابل المحيط \\(2\\pi r\\)) بـ\\(\\gamma\\)؟"
+ },
+ "b3dc3913483e": {
+  "src": "<b>Along \\(E\\)</b>: \\(f \\propto \\upsilon^{0.40}\\), until \\(f\\) saturates (at large shifts nearly every strike near the border has changed).",
+  "tr": "<b>على امتداد \\(E\\)</b>: \\(f \\propto \\upsilon^{0.40}\\)، إلى أن تتشبّع \\(f\\) (عند الإزاحات الكبيرة يكون حكم كلّ ضربة تقريبًا قرب الحدّ قد تغيّر)."
+ },
+ "b443119567b1": {
+  "src": "Replace the threshold 0.1 by \\(a \\times 0.1\\), or the twin \\(d_0\\) by \\(d_0/a\\): in both cases \\(t^*\\) grows by \\(\\ln a/\\sigma\\). For \\(\\sigma = 1.2\\) per second (page problem 1), \\(t^* = \\ln(1000)/1.2 = 5.76\\) s; doubling the threshold adds \\(\\ln 2/1.2 = 0.58\\) s, a twin ten times closer adds \\(\\ln 10/1.2 = 1.92\\) s. The verdict at 958 s is untouched. For an orderly strike the gap grows only linearly, \\(d \\approx d_0 + \\dot d\\,t\\) with a steady rate \\(\\dot d\\) <a href=\"#eq-4-11\">(4.11)</a>, so \\(t^* \\approx (0.1 - d_0)/\\dot d\\) and doubling the threshold nearly doubles \\(t^*\\): there the threshold and the watch length decide the verdict. This is why the orderly band beside a trunk \"parts\" in a long watch (<a href=\"#ch-18\">chapter 18</a>). (Inference, from the two growth laws.)",
+  "tr": "استبدل بالعتبة 0.1 القيمةَ \\(a \\times 0.1\\)، أو بالتوأم \\(d_0\\) القيمةَ \\(d_0/a\\): في الحالتين يزداد \\(t^*\\) بمقدار \\(\\ln a/\\sigma\\). ولـ\\(\\sigma = 1.2\\) في الثانية (مسألة الصفحة 1)، \\(t^* = \\ln(1000)/1.2 = 5.76\\) s؛ ومضاعفة العتبة تضيف \\(\\ln 2/1.2 = 0.58\\) s، والتوأم الأقرب بعشر مرّات يضيف \\(\\ln 10/1.2 = 1.92\\) s. والحكم عند 958 s لا يتأثّر. أمّا للضربة المنتظمة فالفجوة تنمو خطّيًّا فقط، \\(d \\approx d_0 + \\dot d\\,t\\) بمعدّلٍ ثابت \\(\\dot d\\) <a href=\"#eq-4-11\">(4.11)</a>، إذن \\(t^* \\approx (0.1 - d_0)/\\dot d\\) ومضاعفة العتبة تضاعف \\(t^*\\) تقريبًا: هناك تقرّر العتبةُ وطولُ المراقبة الحكمَ. ولهذا «يفترق» النطاق المنتظم المحاذي لجذعٍ في مراقبةٍ طويلة (<a href=\"#ch-18\">الفصل 18</a>). (استنتاج، من قانونَي النموّ.)"
+ },
+ "b6e8ca986198": {
+  "src": "<span class=\"pfig__n\">Figure 20.1</span>The share of the 823 471 points of the disc map whose twins have parted, against the time on the watch. Across: time in seconds, logarithmic, 0.1 to 3900 s. Up: the share parted, 0 to 17 %. The curve is the cumulative count from the stored parting steps, in 60 bins even in \\(\\ln t\\). Dashed vertical lines mark 958 s and 2000 s, the ends of the two older watches; a label marks 16.9 % at 3900 s. The curve has not flattened at the right edge.",
+  "tr": "<span class=\"pfig__n\">الشكل 20.1</span>حصّة النقاط الـ823 471 في خريطة القرص التي افترق توأماها، مقابل الزمن على المراقبة. أفقيًّا: الزمن بالثواني، لوغاريتميًّا، من 0.1 إلى 3900 s. رأسيًّا: الحصّة المفترقة، من 0 إلى 17 %. المنحني هو العدّ التراكمي من خطوات الافتراق المخزَّنة، في 60 فئةً متساوية في \\(\\ln t\\). خطّان رأسيّان متقطّعان يعلّمان 958 s و2000 s، نهايتَي المراقبتين الأقدم؛ وتسميةٌ تعلّم 16.9 % عند 3900 s. لم يستوِ المنحني عند الحافّة اليمنى."
+ },
+ "b7103f49622a": {
+  "src": "S. W. McDonald, C. Grebogi, E. Ott, J. A. Yorke, \"Fractal basin boundaries\", Physica D 17, 125 (1985): abstract read at <a href=\"https://ireap.umd.edu/node/3586\">https://ireap.umd.edu/node/3586</a> (locally connected and locally disconnected fractal borders).",
+  "tr": "S. W. McDonald, C. Grebogi, E. Ott, J. A. Yorke, \"Fractal basin boundaries\", Physica D 17, 125 (1985): قُرئ الملخّص على <a href=\"https://ireap.umd.edu/node/3586\">https://ireap.umd.edu/node/3586</a> (حدود كُسورية متّصلة محلّيًّا ومنفصلة محلّيًّا)."
+ },
+ "b7d39d6fd07d": {
+  "src": "<i>Result.</i> At first order the layer's width in margin is proportional to \\(\\varepsilon\\), so by <a href=\"#eq-18-2\">(18.2)</a> its width in angle is too:",
+  "tr": "<i>النتيجة.</i> في الرتبة الأولى يتناسب عرض الطبقة في الهامش مع \\(\\varepsilon\\)، ولذا يتناسب معه عرضها في الزاوية أيضًا بحسب <a href=\"#eq-18-2\">(18.2)</a>:"
+ },
+ "b88de212d22d": {
+  "src": "20.4 The shares, the trickle and <a href=\"#fig-20-1\">Figure 20.1</a>: survey.json above, recounted by <code>tools/fig13/organiser/eye_long.py</code>. Figures 20.3 and 20.4: index <code>notes/fig13/runs/r2/eye-in-time-film.json</code> (PNG 1 MB; MP4 41 MB, SHA-256 2dc2caae…).",
+  "tr": "20.4 الحصص والقطر و<a href=\"#fig-20-1\">الشكل 20.1</a>: survey.json أعلاه، أُعيد عدّها بـ<code>tools/fig13/organiser/eye_long.py</code>. الشكلان 20.3 و20.4: الفهرس <code>notes/fig13/runs/r2/eye-in-time-film.json</code> (PNG 1 MB؛ MP4 41 MB، SHA-256 2dc2caae…)."
+ },
+ "b9dd26589368": {
+  "src": "<span class=\"psec__n\">18</span>High energy: the four trunks ★",
+  "tr": "<span class=\"psec__n\">18</span>الطاقة العالية: الجذوع الأربعة ★"
+ },
+ "bafd32407af2": {
+  "src": "<i>They are the eye's streaks.</i> The two streaks of the eye (<a href=\"#ch-6\">chapter 6</a>), the lines where the elbow just reaches the fold (<a href=\"#ch-9\">chapter 9</a>), are the same separatrix seen on the sheet of strikes. The tree is the eye followed upwards in energy, ring by ring. (Inference: the same condition <a href=\"#eq-9-12\">(9.12)</a> fixes both.)",
+  "tr": "<i>إنها خطوط العين اللامعة.</i> الخطّان اللامعان للعين (<a href=\"#ch-6\">الفصل 6</a>)، وهما الخطّان اللذان يبلغ عندهما المرفق الطيّ بالكاد (<a href=\"#ch-9\">الفصل 9</a>)، هما المنحني الفاصل نفسه مرئيًّا على ورقة الضربات. فالشجرة هي العين متتبَّعةً صعودًا في الطاقة، حلقةً بعد حلقة. (استنتاج: الشرط نفسه <a href=\"#eq-9-12\">(9.12)</a> يحدّد الاثنين.)"
+ },
+ "c1409146ca75": {
+  "src": "Count the points whose \\(t^*\\) is below a time \\(t\\) and divide by 823 471: that is the share parted by \\(t\\), <a href=\"#fig-20-1\">Figure 20.1</a>. (Fact, note 20.4, for every number in this section.)",
+  "tr": "عُدَّ النقاط التي يقلّ \\(t^*\\) لها عن زمنٍ \\(t\\) واقسم على 823 471: تلك هي الحصّة المفترقة حتى \\(t\\)، <a href=\"#fig-20-1\">الشكل 20.1</a>. (حقيقة، الملاحظة 20.4، لكلّ عددٍ في هذا القسم.)"
+ },
+ "c20e83c746d5": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">18.4</span>How fast the trunks thin",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">18.4</span>بأيّ سرعة تترقّق الجذوع"
+ },
+ "c384a86affb2": {
+  "src": "Energy is kept exactly (\\(E\\) fixed after the strike), which every map relies on. A real pendulum loses energy, so over a long watch it drifts down through the energies of the maps, and a calm hard strike may drift into the chaotic iris (9.8 to 39.2 J); the long-watch results (chapters 15 to 20) describe the ideal pendulum only.",
+  "tr": "الطاقة محفوظة تمامًا (\\(E\\) ثابتة بعد الضربة)، وعلى ذلك تعتمد كلّ خريطة. النوّاس الحقيقي يفقد الطاقة، فينجرف على مدى مراقبةٍ طويلة نزولًا عبر طاقات الخرائط، وقد تنجرف ضربةٌ شديدة هادئة إلى القزحية الفوضوية (9.8 إلى 39.2 J)؛ ونتائج المراقبة الطويلة (الفصول 15 إلى 20) تصف النوّاس المثالي وحده."
+ },
+ "c3a76a38c8ba": {
+  "src": "because with the height energy counted from the hanging pendulum (\\(V = 0\\) hanging, <a href=\"#ch-1\">chapter 1</a>) the energy of the motion just after a strike is the strike's energy \\(K\\) alone. So the strikes of one energy \\(E\\) form a <b>ring</b> of radius \\(\\sqrt E\\), and a strike on it is fixed by one angle, its angle \\(\\chi\\) from pure spin (<a href=\"#ch-9\">chapter 9</a>):",
+  "tr": "لأنه، إذا حُسبت طاقة الارتفاع ابتداءً من النوّاس المتدلّي (\\(V = 0\\) عند التدلّي، <a href=\"#ch-1\">الفصل 1</a>)، تكون طاقة الحركة بعد الضربة مباشرةً هي طاقة الضربة \\(K\\) وحدها. فالضربات ذات الطاقة الواحدة \\(E\\) تشكّل <b>حلقة</b> نصف قطرها \\(\\sqrt E\\)، وتتحدّد الضربة عليها بزاوية واحدة، هي زاويتها \\(\\chi\\) عن الدوران الخالص (<a href=\"#ch-9\">الفصل 9</a>):"
+ },
+ "c414f726dafd": {
+  "src": "The local slope is shallower than \\(-1\\), as measured, and creeps towards \\(-1\\) as \\(E\\) grows. To give \\(-0.866\\) in the middle of the measured range (\\(E = \\sqrt{600 \\times 19\\,200} = 3394\\) J, \\(\\varepsilon = 0.0116\\)) it needs \\(\\ln(\\varepsilon_c/\\varepsilon) = 7.46\\), \\(\\varepsilon_c \\approx 20\\); the local slope would then run from \\(-0.825\\) at 600 J to \\(-0.891\\) at 19 200 J. This is an Inference, not a test: \\(\\varepsilon_c\\) is not known from theory here, and which of the two classes the double pendulum belongs to is not settled. Nor can the six widths decide it. The slopes between neighbouring energies are \\(-0.88\\), \\(-0.81\\), \\(-1.04\\), \\(-0.74\\) and \\(-0.83\\), each uncertain by 0.11 to 0.14 (Fact, note 18.4). A drift of 0.07 across the whole range is smaller than the error of any one of them, so these widths can neither show it nor exclude it (Inference).",
+  "tr": "الميل المحلّي أقلّ انحدارًا من \\(-1\\)، كما قِيس، ويزحف نحو \\(-1\\) كلّما كبرت \\(E\\). ولكي يعطي \\(-0.866\\) في وسط المجال المقيس (\\(E = \\sqrt{600 \\times 19\\,200} = 3394\\) J، \\(\\varepsilon = 0.0116\\)) يلزم \\(\\ln(\\varepsilon_c/\\varepsilon) = 7.46\\)، \\(\\varepsilon_c \\approx 20\\)؛ وعندئذ يمتدّ الميل المحلّي من \\(-0.825\\) عند 600 J إلى \\(-0.891\\) عند 19 200 J. هذا استنتاج لا اختبار: فـ\\(\\varepsilon_c\\) غير معروف هنا من النظرية، ولم يُحسَم إلى أيّ الصنفين ينتمي النوّاس المزدوج. ولا تستطيع العروض الستة أن تحسم ذلك. فالميول بين الطاقات المتجاورة هي \\(-0.88\\) و\\(-0.81\\) و\\(-1.04\\) و\\(-0.74\\) و\\(-0.83\\)، ولكلٍّ منها ارتياب من 0.11 إلى 0.14 (حقيقة، الملاحظة 18.4). وانجراف قدره 0.07 عبر المجال كلّه أصغر من خطأ أيٍّ منها، فلا تستطيع هذه العروض أن تُظهره ولا أن تستبعده (استنتاج)."
+ },
+ "c4ccac34c13d": {
+  "src": "<b>Worked example: how much the threshold matters.</b> For a chaotic strike the twins' gap grows exponentially at the Lyapunov rate \\(\\sigma\\) <a href=\"#eq-5-5\">(5.5)</a>, \\(d(t) \\approx d_0 e^{\\sigma t}\\). Parting at \\(d = 0.1\\) then gives",
+  "tr": "<b>مثالٌ محلول: كم تهمّ العتبة.</b> للضربة الفوضوية تنمو الفجوة بين التوأمين أسّيًّا بمعدّل ليابونوف \\(\\sigma\\) <a href=\"#eq-5-5\">(5.5)</a>، \\(d(t) \\approx d_0 e^{\\sigma t}\\). والافتراق عند \\(d = 0.1\\) يعطي عندئذٍ"
+ },
+ "c6ac248b2bc0": {
+  "src": "20.3 The 96.6 % and the 831 points: R2 <code>data/fig13/fractal-time/eye-live/v1/checks/check2000.json</code>.",
+  "tr": "20.3 الـ96.6 % والنقاط الـ831: R2 <code>data/fig13/fractal-time/eye-live/v1/checks/check2000.json</code>."
+ },
+ "c73be0b8dfeb": {
+  "src": "<b>Problem 20.2.</b> Show that a single projection <a href=\"#eq-20-3\">(20.3)</a> applied to a state whose energy is off by \\(10^{-3}\\) of \\(E_0\\) leaves it off by a number of order \\(10^{-6}\\) of \\(E_0\\), and that a second projection would leave \\(10^{-12}\\). Which assumption about \\(\\mathsf{Hess}\\,H\\) do you need?",
+  "tr": "<b>المسألة 20.2.</b> بيِّن أنّ إسقاطًا واحدًا <a href=\"#eq-20-3\">(20.3)</a> يُطبَّق على حالةٍ تنحرف طاقتها بمقدار \\(10^{-3}\\) من \\(E_0\\) يتركها منحرفةً بعددٍ من رتبة \\(10^{-6}\\) من \\(E_0\\)، وأنّ إسقاطًا ثانيًا يترك \\(10^{-12}\\). ما الافتراض الذي تحتاج إليه حول \\(\\mathsf{Hess}\\,H\\)؟"
+ },
+ "c745171ad6d6": {
+  "src": "By 1 s only 0.26 % have parted; by 10 s, 12.2 %; by 100 s, 16.0 %.",
+  "tr": "حتى 1 s لم يفترق إلا 0.26 %؛ وحتى 10 s، 12.2 %؛ وحتى 100 s، 16.0 %."
+ },
+ "c7aa98425d06": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">19.2</span>Where the border was examined",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">19.2</span>أين فُحص الحدّ"
+ },
+ "c93b4b1558bb": {
+  "src": "<b>A lower bound.</b> The curve of <a href=\"#fig-20-1\">Figure 20.1</a> is still rising at 3900 s, so 16.93 % is a lower bound on the share that ever parts, not its value. At the paces above, 1.07 to 1.22 points per second, each further hour would add about 3 900 to 4 400 points, 0.47 to 0.53 % of the disc (Inference; it assumes the pace stays steady, which has not been tested).",
+  "tr": "<b>حدٌّ أدنى.</b> ما زال منحني <a href=\"#fig-20-1\">الشكل 20.1</a> صاعدًا عند 3900 s، فالـ16.93 % حدٌّ أدنى للحصّة التي تفترق في أيّ وقت، لا قيمتها. وبالإيقاعات أعلاه، 1.07 إلى 1.22 نقطةً في الثانية، تضيف كلّ ساعةٍ أخرى نحو 3 900 إلى 4 400 نقطة، أي 0.47 إلى 0.53 % من القرص (استنتاج؛ يفترض أنّ الإيقاع يبقى ثابتًا، وهو ما لم يُختبر)."
+ },
+ "cd13b82a72bb": {
+  "src": "<i>5</i>Computing",
+  "tr": "<i>5</i>الحساب"
+ },
+ "cd212e33e282": {
+  "src": "by <a href=\"#eq-18-1\">(18.1)</a>. \\(m_{\\rm f} &gt; 0\\) folds through, \\(m_{\\rm f} &lt; 0\\) swings, \\(m_{\\rm f} = 0\\) is the separatrix. Differentiate in \\(\\chi\\):",
+  "tr": "بحسب <a href=\"#eq-18-1\">(18.1)</a>. \\(m_{\\rm f} &gt; 0\\) تنطوي عابرةً، و\\(m_{\\rm f} &lt; 0\\) تتأرجح، و\\(m_{\\rm f} = 0\\) هي المنحني الفاصل. اشتقّ بالنسبة إلى \\(\\chi\\):"
+ },
+ "cd59f17d83ef": {
+  "src": "What chaos remains above a few hundred joules runs upwards in <b>four thin vertical bands</b>, the <b>trunks</b>. Between them the black returns.",
+  "tr": "ما يبقى من الفوضى فوق بضع مئات من الجولات يمتدّ صعودًا في <b>أربعة أشرطة عمودية رقيقة</b>، هي <b>الجذوع</b>. وبينها يعود السواد."
+ },
+ "cdbfc45bbc86": {
+  "src": "<b>Problem 19.1.</b> (Page problem 7 of section 55.) A border has \\(\\gamma = 0.45\\) (a rounded value between the two measured, 0.40 and 0.47). What is its dimension? By how much must the aim improve to halve the share of wrong verdicts? <i>Answer:</i> \\(D = 2 - 0.45 = 1.55\\); \\(2^{1/0.45} = 4.67\\) times finer. Halving the aim removes only \\(1 - 2^{-0.45} = 0.27\\) of the wrong verdicts.",
+  "tr": "<b>المسألة 19.1.</b> (المسألة 7 في الصفحة، من القسم 55.) لحدٍّ \\(\\gamma = 0.45\\) (قيمة مقرّبة بين القيمتين المقيستين، 0.40 و0.47). ما بُعده؟ وبكم يجب أن يتحسّن التصويب لتنصيف نسبة الأحكام الخاطئة؟ <i>الجواب:</i> \\(D = 2 - 0.45 = 1.55\\)؛ أدقّ \\(2^{1/0.45} = 4.67\\) مرّة. وتنصيف خطأ التصويب لا يُزيل إلا \\(1 - 2^{-0.45} = 0.27\\) من الأحكام الخاطئة."
+ },
+ "cfa8ede40425": {
+  "src": "<b>The verdict depends on the twin and the threshold.</b> The twin starts \\(d_0 = 10^{-4}\\) away; parting means \\(d \\ge 0.1\\); the early glow of <a href=\"#ch-6\">chapter 6</a> used a watch of 6.67 s and \\(v &gt; 0.5\\).",
+  "tr": "<b>الحكم يتوقّف على التوأم وعلى العتبة.</b> يبدأ التوأم على بعد \\(d_0 = 10^{-4}\\)؛ والافتراق يعني \\(d \\ge 0.1\\)؛ واستعمل التوهّج المبكر في <a href=\"#ch-6\">الفصل 6</a> مراقبةً مدّتها 6.67 s و\\(v &gt; 0.5\\)."
+ },
+ "cfde6efde983": {
+  "src": "<span class=\"pwork__k\">The working</span>Problems",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span>مسائل"
+ },
+ "d03d18feed18": {
+  "src": "Fig. 13 · classical mechanics · chaos",
+  "tr": "الشكل 13 · الميكانيك الكلاسيكي · الفوضى"
+ },
+ "d0a86be5fb88": {
+  "src": "What it changes",
+  "tr": "ما يغيّره"
+ },
+ "d1622a8321e0": {
+  "src": "Phyein Usul, home page",
+  "tr": "Phyein Usul، الصفحة الرئيسية"
+ },
+ "d1ef4838e640": {
+  "src": "<b>The tree.</b> Now stack the rings: \\(\\chi\\) across, from 0° to 360°, and \\(E\\) upwards. Paint the strikes that did <i>not</i> part black. The black region looks like a fir tree standing on its tip at \\(E = 0\\); this chapter calls it <b>the tree</b>. Read it from the bottom up (Fact, note 18.1):",
+  "tr": "<b>الشجرة.</b> والآن كدّس الحلقات: \\(\\chi\\) أفقيًّا من 0° إلى 360°، و\\(E\\) نحو الأعلى. لوّن بالأسود الضربات التي <i>لم</i> تفترق. تبدو المنطقة السوداء كشجرة تنّوب واقفة على قمّتها عند \\(E = 0\\)؛ ويسمّيها هذا الفصل <b>الشجرة</b>. اقرأها من الأسفل إلى الأعلى (حقيقة، الملاحظة 18.1):"
+ },
+ "d2565ff9fc75": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">20.5</span>How many part, and when",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">20.5</span>كم يفترق، ومتى"
+ },
+ "d26f1626e827": {
+  "src": "That a Cantor-set-times-line border comes from a set of motions that never part is an Inference from the general theory.",
+  "tr": "أنّ حدًّا على شكل «مجموعة كانتور مضروبةً في خطّ» ينشأ عن مجموعةٍ من الحركات التي لا تفترق أبدًا هو استنتاجٌ من النظرية العامّة."
+ },
+ "d3c99c8128f8": {
+  "src": "<b>No proof of global success.</b> The measured catch rate is a statistic over 100 starts, not a theorem.",
+  "tr": "<b>لا برهان على نجاحٍ شامل.</b> معدّل الالتقاط المقيس إحصاءٌ على 100 بداية، لا مبرهنة."
+ },
+ "d6220d5cce32": {
+  "src": "<b>The coarse window</b>: \\(E = 25\\) to 36 J and \\(\\chi = 88.5°\\) to \\(97.5°\\), 1100 × 1800 strikes, so one strike every 0.01 J and every 0.005°.",
+  "tr": "<b>النافذة الخشنة</b>: \\(E = 25\\) إلى 36 J و\\(\\chi = 88.5°\\) إلى \\(97.5°\\)، 1100 × 1800 ضربة، أي ضربة كلّ 0.01 J وكلّ 0.005°."
+ },
+ "d6d482f630c0": {
+  "src": "<b>The rest is a trickle that does not stop.</b> 3386 points part after 958 s, 2266 after 2000 s: 1120 between 958 and 2000 s, 1223 between 2000 and 3000 s, 1043 in the last 900 s. That is 1.07, 1.22 and 1.16 points per second: a steady pace of about one point every second of watch.",
+  "tr": "<b>والباقي قطرٌ لا يتوقّف.</b> تفترق 3386 نقطةً بعد 958 s، و2266 بعد 2000 s: 1120 بين 958 و2000 s، و1223 بين 2000 و3000 s، و1043 في آخر 900 s. أي 1.07 و1.22 و1.16 نقطةً في الثانية: إيقاعٌ ثابت قدره نحو نقطةٍ واحدة في كلّ ثانيةٍ من المراقبة."
+ },
+ "d728a996eb21": {
+  "src": "<b>Gravity's shake.</b> Gravity can give or take at most the energy of lifting both rods from hanging to straight up, \\(2(U_1 + U_2) = 39.2\\) J for the equal rods (<a href=\"#ch-1\">chapter 1</a>). Against the energy \\(E\\) of the motion that is the small number",
+  "tr": "<b>هزّة الثقالة.</b> يمكن للثقالة أن تعطي أو تأخذ على الأكثر طاقةَ رفع القضيبين من التدلّي إلى الوضع القائم، \\(2(U_1 + U_2) = 39.2\\) J للقضيبين المتساويين (<a href=\"#ch-1\">الفصل 1</a>). وبالمقارنة مع طاقة الحركة \\(E\\) يكون ذلك العددَ الصغير"
+ },
+ "d730d3217873": {
+  "src": "Below about 5 J almost nothing parts, even in 958 s: the bottom of the stack is black all the way round. This lies inside the pupil of the eye (strikes below 9.8 J, <a href=\"#ch-6\">chapter 6</a>). Between about 5 and 9.8 J, still in the pupil, a few strikes part on this long watch that do not part on the short watch of chapter 6.",
+  "tr": "دون نحو 5 J لا يفترق شيء تقريبًا، حتى في 958 s: أسفل الكومة أسود على امتداد الدائرة كلّها. وهذا يقع داخل بؤبؤ العين (الضربات دون 9.8 J، <a href=\"#ch-6\">الفصل 6</a>). وبين نحو 5 و9.8 J، ولا نزال في البؤبؤ، تفترق في هذه المراقبة الطويلة بضع ضربات لا تفترق في المراقبة القصيرة للفصل 6."
+ },
+ "d77919bf9486": {
+  "src": "<b>The old long watches lost energy.</b> With the step of 1/1200 s and no projection the energy drifted up to 2.5 % by 2000 s. The window map, the leaf and the rings used that step.",
+  "tr": "<b>المراقبات الطويلة القديمة فقدت طاقة.</b> بخطوة 1/1200 s ومن دون إسقاط انجرفت الطاقة بما يصل إلى 2.5 % حتى 2000 s. وقد استعملت خريطة النافذة والصفحة والحلقات تلك الخطوة."
+ },
+ "d7a0c4143977": {
+  "src": "Whether the soft edge of the 60° trunk at 100 to 150 J, and its outward move with a longer watch, is chaos or slow drift (<a href=\"#ch-18\">chapter 18</a>): measured with the parting test only.",
+  "tr": "هل الحافّة الليّنة للجذع عند 60° بين 100 و150 J، وانتقالها إلى الخارج مع مراقبةٍ أطول، فوضى أم انجرافٌ بطيء (<a href=\"#ch-18\">الفصل 18</a>): قيس باختبار الافتراق وحده."
+ },
+ "d7af3b57bfde": {
+  "src": "By 3900 s,",
+  "tr": "وحتى 3900 s،"
+ },
+ "d86c7720f531": {
+  "src": "<b>The fractal dimension is one window.</b> \\(D \\approx 1.55 \\pm 0.05\\) over 2.5 decades, at the right edge of the calm island.",
+  "tr": "<b>البُعد الكُسوري نافذةٌ واحدة.</b> \\(D \\approx 1.55 \\pm 0.05\\) على مدى 2.5 عقدًا، عند الحافّة اليمنى للجزيرة الهادئة."
+ },
+ "d88505639588": {
+  "src": "of <a href=\"#ch-9\">chapter 9</a>: \\(\\varepsilon = 0.065\\) at 600 J, \\(0.002\\) at 19 200 J.",
+  "tr": "الذي في <a href=\"#ch-9\">الفصل 9</a>: \\(\\varepsilon = 0.065\\) عند 600 J، و\\(0.002\\) عند 19 200 J."
+ },
+ "d929322e4b16": {
+  "src": "Fig.",
+  "tr": "الشكل"
+ },
+ "d9de8fd42d43": {
+  "src": "\"Uncertainty exponent\", Wikipedia, <a href=\"https://en.wikipedia.org/wiki/Uncertainty_exponent\">https://en.wikipedia.org/wiki/Uncertainty_exponent</a> (\\(f \\sim \\varepsilon^\\gamma\\), \\(D_0 = N - \\gamma\\)) (read).",
+  "tr": "«Uncertainty exponent»، ويكيبيديا، <a href=\"https://en.wikipedia.org/wiki/Uncertainty_exponent\">https://en.wikipedia.org/wiki/Uncertainty_exponent</a> (\\(f \\sim \\varepsilon^\\gamma\\)، \\(D_0 = N - \\gamma\\)) (قُرئ)."
+ },
+ "da05037a4341": {
+  "src": "This page",
+  "tr": "هذه الصفحة"
+ },
+ "daf42dcbe165": {
+  "src": "E. Hairer, C. Lubich, G. Wanner, <i>Geometric Numerical Integration</i>, 2nd ed., Springer (2006): §IV.4 \"Projection Methods\", p. 109, cited for the name of the method only (located in the table of contents of the open extract at unige.ch; the text itself not read). Its §X.3 on linear error growth was cited in an earlier draft for <a href=\"#eq-20-2\">(20.2)</a>; it sits in the chapter on symplectic methods (by its place in the table of contents), not on RK4, and is no longer cited.",
+  "tr": "E. Hairer, C. Lubich, G. Wanner، <i>Geometric Numerical Integration</i>، الطبعة 2، Springer ‏(2006): §IV.4 «Projection Methods»، ص. 109، يُستشهد به لاسم الطريقة فقط (حُدّد موضعه في فهرس المحتويات من المقتطف المفتوح على unige.ch؛ ولم يُقرأ النصّ نفسه). وقد استُشهد بقسمه §X.3 عن نموّ الخطأ الخطّي في مسوّدةٍ سابقة لـ<a href=\"#eq-20-2\">(20.2)</a>؛ وهو يقع في الفصل الخاصّ بالطرائق السِّمبلِكتية (بحسب موضعه في فهرس المحتويات)، لا في RK4، ولم يعد يُستشهد به."
+ },
+ "dc576b3ae29b": {
+  "src": "Their colours stop early on the scale <a href=\"#eq-15-5\">(15.5)</a>. On the line that changes the length ratio \\(\\lambda\\) alone (equal masses), 9.7 % parted at \\(\\lambda = 0.25\\) and 23.2 % at \\(\\lambda = 1.56\\). They are not comparable with the 958 s maps.",
+  "tr": "تتوقّف ألوانها مبكّرًا على السلّم <a href=\"#eq-15-5\">(15.5)</a>. على الخطّ الذي يغيّر نسبة الطول \\(\\lambda\\) وحدها (كتلتان متساويتان)، افترق 9.7 % عند \\(\\lambda = 0.25\\) و23.2 % عند \\(\\lambda = 1.56\\). وهي لا تُقارَن بخرائط الـ958 s."
+ },
+ "df876271f750": {
+  "src": "<i>0.8 points: strikes that part without being chaotic.</i> In the two windows at 600 J, watched with the finer step, 278 strikes part and 210 of them are chaotic. The other 68, 1.42° for the 60° and 120° layers together, are orderly. In a ring that is \\(2 \\times 1.42°/360° = 0.8\\) points, and the windows' whole parted share is \\(2 \\times 5.79°/360° = 3.22\\) %. Most of these strikes lie beside a trunk's edge. Their twins drift apart slowly and steadily, as twins on neighbouring tori do <a href=\"#eq-4-11\">(4.11)</a>, and over a long watch even that slow drift reaches 0.1. Sorted by how fast the twins part, this drift band is 1.1° wide (the two layers together) at 600 J. It narrows up to 2400 J and then stops narrowing, at about 0.29° from 2400 to 19 200 J; above about 5000 J it is the larger part of what parts. A count of parted strikes therefore mixes a layer that thins with a band that does not, which is why a floor once looked plausible.",
+  "tr": "<i>0.8 نقطة: ضربات تفترق دون أن تكون فوضوية.</i> في النافذتين عند 600 J، المراقَبتين بالخطوة الأدقّ، تفترق 278 ضربة، 210 منها فوضوية. أمّا الـ68 الأخرى، أي 1.42° لطبقتي 60° و120° معًا، فمنتظمة. وفي الحلقة يساوي ذلك \\(2 \\times 1.42°/360° = 0.8\\) نقطة، والنسبة المفترقة الكلّية للنافذتين \\(2 \\times 5.79°/360° = 3.22\\) %. ومعظم هذه الضربات يقع بجانب حافّة جذع. يبتعد توأماها ببطء وانتظام، كما يفعل التوائم على طارات متجاورة <a href=\"#eq-4-11\">(4.11)</a>، وفي مراقبة طويلة يبلغ حتى ذلك الانجراف البطيء 0.1. وإذا رُتّبت بحسب سرعة افتراق التوأمين، كان عرض شريط الانجراف هذا 1.1° (للطبقتين معًا) عند 600 J. يضيق حتى 2400 J ثم يكفّ عن الضيق، عند نحو 0.29° من 2400 إلى 19 200 J؛ وفوق نحو 5000 J يكون الجزء الأكبر ممّا يفترق. فعدّ الضربات المفترقة يخلط إذن طبقةً تترقّق بشريطٍ لا يترقّق، ولهذا بدا الحدّ الأدنى الثابت مقبولًا يومًا ما."
+ },
+ "e1386a75df6c": {
+  "src": "<b>Not shown yet</b> (Fact: page sec. 24 and 13).",
+  "tr": "<b>لم يُعرض بعد</b> (حقيقة: الصفحة، القسمان 24 و13)."
+ },
+ "e25ec29a77dc": {
+  "src": "<b>Model.</b> Lay the verdicts on a grid in a plane (here \\(E\\) and \\(\\chi\\)). Shift every strike by \\(\\upsilon\\) grid steps in one direction, and let \\(f(\\upsilon)\\) be the share of strikes whose verdict changes. This is the dart experiment with a wobble \\(\\upsilon\\). It needs no picture of the border, only verdicts on a grid.",
+  "tr": "<b>النموذج.</b> ضع الأحكام على شبكة في مستوٍ (هنا \\(E\\) و\\(\\chi\\)). أزِح كلّ ضربة \\(\\upsilon\\) خطوة شبكة في اتجاه واحد، ولتكن \\(f(\\upsilon)\\) نسبة الضربات التي يتغيّر حكمها. هذه تجربة السهام مع ارتجاف \\(\\upsilon\\). وهي لا تحتاج إلى صورة للحدّ، بل إلى أحكام على شبكة فحسب."
+ },
+ "e32b84f039ca": {
+  "src": "<b>Result</b> (Fact, note 20.2). With both remedies the largest relative energy error at 2000 s, \\(|H - E_0|/E_0\\) over the strikes still being watched, was \\(3.8\\times10^{-11}\\), where it had been 2.5 %. The runs were set to stop if it ever passed \\(10^{-8}\\); they ran to 3900 s.",
+  "tr": "<b>النتيجة</b> (حقيقة، الملاحظة 20.2). بالعلاجين معًا كان أكبر خطأٍ نسبيٍّ في الطاقة عند 2000 s، \\(|H - E_0|/E_0\\) على الضربات التي ما زالت تحت المراقبة، \\(3.8\\times10^{-11}\\)، بعد أن كان 2.5 %. وضُبطت التشغيلات لتتوقّف إن تجاوزه يومًا \\(10^{-8}\\)؛ فاستمرّت حتى 3900 s."
+ },
+ "e33546fc27a1": {
+  "src": "\"Runge–Kutta methods\", Wikipedia, <a href=\"https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods\">https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods</a>, section on the classic fourth-order method: local error \\(O(h^5)\\), total \\(O(h^4)\\) (read).",
+  "tr": "«Runge–Kutta methods»، ويكيبيديا، <a href=\"https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods\">https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods</a>، القسم الخاصّ بالطريقة الكلاسيكية من المرتبة الرابعة: الخطأ الموضعي \\(O(h^5)\\)، والكلّي \\(O(h^4)\\) (مقروء)."
+ },
+ "e37937a6d9a3": {
+  "src": "<b>The argument in one line.</b> If the border is a set of points \\(C\\) on a line multiplied by a line (straight stripes), then the share of strikes within \\(\\upsilon\\) of the border is the share of a single cut within \\(\\upsilon\\) of a point of \\(C\\), which is \\(N_C(\\upsilon)\\,\\upsilon \\propto \\upsilon^{-D_{\\text{cut}}}\\,\\upsilon\\):",
+  "tr": "<b>الحجّة في سطر واحد.</b> إذا كان الحدّ مجموعة نقاط \\(C\\) على خطّ مضروبةً في خطّ (أشرطة مستقيمة)، فنسبة الضربات الواقعة على بعد \\(\\upsilon\\) من الحدّ هي نسبة قطعٍ واحد على بعد \\(\\upsilon\\) من نقطة من \\(C\\)، وهي \\(N_C(\\upsilon)\\,\\upsilon \\propto \\upsilon^{-D_{\\text{cut}}}\\,\\upsilon\\):"
+ },
+ "e4795899d695": {
+  "src": "<b>Most chaos is quick:</b> 72 % of all partings happen in the first 10 s, 95 % in the first 100 s.",
+  "tr": "<b>معظم الفوضى سريع:</b> يقع 72 % من كلّ الافتراقات في أوّل 10 s، و95 % في أوّل 100 s."
+ },
+ "e4f3178fd89e": {
+  "src": "<b>Along \\(\\chi\\)</b>: \\(f(\\upsilon) \\propto \\upsilon^{0.47}\\) from 0.1 to 30 coarse grid steps, a range of 300, that is \\(\\log_{10}300 = 2.5\\) decades. Below one coarse step only the fine window can supply the counts (Inference from the grid steps).",
+  "tr": "<b>على امتداد \\(\\chi\\)</b>: \\(f(\\upsilon) \\propto \\upsilon^{0.47}\\) من 0.1 إلى 30 خطوة من خطوات الشبكة الخشنة، أي مدى قدره 300، وهو \\(\\log_{10}300 = 2.5\\) عقد عشرية. ودون خطوة خشنة واحدة لا تستطيع أن تقدّم الأعداد إلا النافذة الدقيقة (استنتاج من خطوات الشبكة)."
+ },
+ "e54103369d0c": {
+  "src": "What makes the ring at 600 J part 4.3 % when the chaotic share is 2.43 % and a finer-step count of the same windows gives 3.22 % (<a href=\"#ch-18\">chapter 18</a>): the last 1.1 points may come from the ring's longer step or from its coarse spacing; not settled.",
+  "tr": "ما الذي يجعل الحلقة عند 600 J تفترق بنسبة 4.3 % حين تكون الحصّة الفوضوية 2.43 % ويعطي عدٌّ بخطوةٍ أدقّ للنوافذ نفسها 3.22 % (<a href=\"#ch-18\">الفصل 18</a>): قد تأتي النقاط المئوية الـ1.1 الأخيرة من خطوة الحلقة الأطول أو من تباعدها الخشن؛ لم يُحسم."
+ },
+ "e5c3e74cefde": {
+  "src": "<b>What follows for whole rings</b> (Fact, note 18.4). Four layers, of total width \\(2\\chi_w\\), make the chaotic share of a ring \\(2\\chi_w/360°\\): 2.43 % at 600 J, 0.37 % at 4800 J and 0.12 % at 19 200 J. There is no floor. An earlier fit of the ring counts with a constant floor of 3.6 % is rejected.",
+  "tr": "<b>ما يترتّب على الحلقات كاملةً</b> (حقيقة، الملاحظة 18.4). أربع طبقات، عرضها الكلّي \\(2\\chi_w\\)، تجعل النسبة الفوضوية من الحلقة \\(2\\chi_w/360°\\): 2.43 % عند 600 J، و0.37 % عند 4800 J، و0.12 % عند 19 200 J. لا يوجد حدّ أدنى ثابت. ومُلاءمةٌ سابقة لأعداد الحلقات بحدّ أدنى ثابت قدره 3.6 % مرفوضة."
+ },
+ "e94b18c6211a": {
+  "src": "<i>II</i>Twins and the eye",
+  "tr": "<i>II</i>التوأمان والعين"
+ },
+ "e9d267cc86ec": {
+  "src": "for the equal rods, 0.0605 per degree. Near a trunk the angle and the margin are proportional: a layer of margin \\(\\Delta m_{\\rm f}\\) is a layer of angle \\(\\Delta m_{\\rm f}/(2\\sqrt3)\\) radians. So whatever law the margin obeys, the angle obeys it too.",
+  "tr": "للقضيبين المتساويين، أي 0.0605 لكل درجة. قرب الجذع تتناسب الزاوية والهامش: فطبقة هامشها \\(\\Delta m_{\\rm f}\\) هي طبقة زاويتها \\(\\Delta m_{\\rm f}/(2\\sqrt3)\\) راديان. فأيًّا كان القانون الذي يخضع له الهامش، تخضع له الزاوية أيضًا."
+ },
+ "ebdcdfb9d0e5": {
+  "src": "<i>6</i>Data log",
+  "tr": "<i>6</i>سجلّ البيانات"
+ },
+ "ec4330e5af5a": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">18.3</span>Why four, and why at 60°",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">18.3</span>لماذا أربعة، ولماذا عند 60°"
+ },
+ "eca9db29b0d5": {
+  "src": "18.5 Algebra and arithmetic: <code>part6_checks.py</code> in this folder (SymPy; output <code>part6_checks.out.txt</code>, 0 failures): <code>18.eps</code> (ε at 600 and 19 200 J), <code>18.chis</code> (the four roots), <code>18.dq</code>, <code>18.dqdeg</code> <a href=\"#eq-18-2\">(18.2)</a>, <code>18.width</code> (4.375°), <code>18.85a</code>, <code>18.85b</code> (0.549 and 6.38), <code>18.log</code>, <code>18.logn</code> (<a href=\"#eq-18-5\">(18.5)</a> and ε_c ≈ 20), <code>18.pr6</code> (problem 18.1), <code>18.gap</code> (the split of the 600 J gap), <code>18.cells</code> (window spacing and scaled watch).",
+  "tr": "18.5 الجبر والحساب: <code>part6_checks.py</code> في هذا المجلّد (SymPy؛ المخرجات <code>part6_checks.out.txt</code>، 0 إخفاقات): <code>18.eps</code> (ε عند 600 و19 200 J)، <code>18.chis</code> (الجذور الأربعة)، <code>18.dq</code>، <code>18.dqdeg</code> <a href=\"#eq-18-2\">(18.2)</a>، <code>18.width</code> (4.375°)، <code>18.85a</code>، <code>18.85b</code> (0.549 و6.38)، <code>18.log</code>، <code>18.logn</code> (<a href=\"#eq-18-5\">(18.5)</a> وε_c ≈ 20)، <code>18.pr6</code> (المسألة 18.1)، <code>18.gap</code> (تقسيم فجوة 600 J)، <code>18.cells</code> (المسافة بين ضربات النافذة والمراقبة المعدَّلة)."
+ },
+ "ecf9bde794bd": {
+  "src": "for the equal rods. On a full ring, \\(0 \\le \\chi &lt; 360°\\), the equation \\(\\cos^2\\chi = \\tfrac14\\) has four solutions, \\(\\cos\\chi = \\pm\\tfrac12\\):",
+  "tr": "للقضيبين المتساويين. وعلى حلقة كاملة، \\(0 \\le \\chi &lt; 360°\\)، للمعادلة \\(\\cos^2\\chi = \\tfrac14\\) أربعة حلول، \\(\\cos\\chi = \\pm\\tfrac12\\):"
+ },
+ "edd2849adb00": {
+  "src": "<b>Why it holds, in one sentence.</b> With gravity off, the strike's energy and angular momentum fix the elbow's motion completely, and the only place where a small push can change its course is the knife-edge between swinging and folding, which lies at the four directions \\(\\cos^2\\chi = I_f/I_s\\).",
+  "tr": "<b>لماذا يصحّ ذلك، في جملة واحدة.</b> حين تكون الثقالة مُطفأة، تحدّد طاقة الضربة وزخمها الزاوي حركة المرفق تحديدًا تامًّا، والموضع الوحيد الذي تستطيع فيه دفعةٌ صغيرة أن تغيّر مسارها هو حدّ السكّين بين التأرجح والطيّ، وهو يقع عند الاتجاهات الأربعة \\(\\cos^2\\chi = I_f/I_s\\)."
+ },
+ "edea978c33bd": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">21.2</span>The model",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">21.2</span>النموذج"
+ },
+ "ee4c7ec42449": {
+  "src": "<b>The motor's electrical dynamics.</b> Between the command and the torque stand the winding's resistance, its inductance and the back-emf. In words: the supply voltage equals the resistance times the current, plus the inductance times the rate of change of the current, plus \\(k_t\\dot\\theta_1\\), where \\(k_t\\) is the motor constant. (\\(k_t = 2.5\\) N·m/A is assumed on the catch station, not part of the model; <a href=\"#ch-b\">appendix B</a>.)",
+  "tr": "<b>الديناميك الكهربائي للمحرّك.</b> بين الأمر والعزم تقف مقاومة الملفّ ومحاثّته والقوّة الدافعة الكهربائية العكسية. بالكلمات: جهد التغذية يساوي المقاومة مضروبةً في التيار، زائد المحاثّة مضروبةً في معدّل تغيّر التيار، زائد \\(k_t\\dot\\theta_1\\)، حيث \\(k_t\\) ثابت المحرّك. (\\(k_t = 2.5\\) N·m/A مفترَضٌ في محطّة الالتقاط، وليس جزءًا من النموذج؛ <a href=\"#ch-b\">الملحق B</a>.)"
+ },
+ "ef6b462855e1": {
+  "src": "<i>←</i>The story",
+  "tr": "<i>→</i>القصة"
+ },
+ "efbf19323cbb": {
+  "src": "S. M. Soskin, R. Mannella, O. M. Yevtushenko, \"Separatrix chaos: new approach to the theoretical treatment\" (2007), open at <a href=\"https://arxiv.org/abs/0711.4827\">https://arxiv.org/abs/0711.4827</a>: §1 and §4, eqs. (8)–(11) (read).",
+  "tr": "S. M. Soskin, R. Mannella, O. M. Yevtushenko, \"Separatrix chaos: new approach to the theoretical treatment\" (2007)، متاح على <a href=\"https://arxiv.org/abs/0711.4827\">https://arxiv.org/abs/0711.4827</a>: §1 و§4، المعادلات (8)–(11) (قُرئ)."
+ },
+ "f07bcc2a0ec3": {
+  "src": "<b>The test</b> (Fact, notes 18.2 and 18.3).",
+  "tr": "<b>الاختبار</b> (حقيقة، الملاحظتان 18.2 و18.3)."
+ },
+ "f0e767ef403c": {
+  "src": "The streak argument is not proved for this system.",
+  "tr": "حجّة الخطوط اللامعة غير مُبرهَنة لهذا النظام."
+ },
+ "f18ab8e1be73": {
+  "src": "In the tree of <a href=\"#ch-18\">chapter 18</a> <a href=\"#eq-18-1\">(18.1)</a>, at a few tens of joules, chaos is widespread: around 22.5 J 96 % of a ring parts. Inside this chaotic crown lies a <b>calm island</b>, a patch of strikes near the pure fold (\\(\\chi \\approx 90°\\)) that do not part. Its full extent was not mapped. The grids below were laid across its right-hand edge, the side of larger \\(\\chi\\) when \\(\\chi\\) runs across as in the tree: the calm side lies towards smaller \\(\\chi\\), and in the coarse window 57 % of the strikes part within 958 s (Fact, note 19.1). Two grids of strikes were laid across that edge:",
+  "tr": "في شجرة <a href=\"#ch-18\">الفصل 18</a> <a href=\"#eq-18-1\">(18.1)</a>، عند بضع عشرات من الجولات، تكون الفوضى واسعة الانتشار: عند نحو 22.5 J تفترق 96 % من الحلقة. وداخل هذا التاج الفوضوي تقع <b>جزيرة هادئة</b>، رقعةٌ من الضربات قرب الطيّ الخالص (\\(\\chi \\approx 90°\\)) لا تفترق. لم يُرسم امتدادها كاملًا. مُدّت الشبكات أدناه عبر حافّتها اليمنى، أي جانب \\(\\chi\\) الأكبر حين تمتدّ \\(\\chi\\) أفقيًّا كما في الشجرة: يقع الجانب الهادئ نحو \\(\\chi\\) الأصغر، وفي النافذة الخشنة تفترق 57 % من الضربات خلال 958 s (حقيقة، الملاحظة 19.1). مُدّت شبكتان من الضربات عبر تلك الحافّة:"
+ },
+ "f1d97ce3804a": {
+  "src": "Share of the 823 471 starting points parted, against the time on the watch, 0.1 s to 3900 s",
+  "tr": "نسبة ما افترق من نقاط البداية الـ823 471، مقابل زمن المراقبة، من 0.1 s إلى 3900 s"
+ },
+ "f3c5d03a6b87": {
+  "src": "<a href=\"#eq-18-4\">(18.4)</a> is measured from 600 to 19 200 J; beyond that it is an extrapolation.",
+  "tr": "<a href=\"#eq-18-4\">(18.4)</a> مَقيسٌ من 600 إلى 19 200 J؛ وما بعد ذلك استقراء."
+ },
+ "f403d64c27b0": {
+  "src": "Every strike not yet parted was followed to \\(t_w = 958\\) s. The fine window spans 110 × 180 points of the coarse grid, so the two grids share 110 × 180 = 19 800 strikes; on every one of them the two runs give the same verdict (Fact, note 19.1). Where the coarse window looked like noise, the fine one resolves it into <b>straight stripes of many widths</b>.",
+  "tr": "تُتُبّعت كلّ ضربة لم تفترق بعد حتى \\(t_w = 958\\) s. تمتدّ النافذة الدقيقة على 110 × 180 نقطة من الشبكة الخشنة، فتشترك الشبكتان في 110 × 180 = 19 800 ضربة؛ وعلى كلّ واحدة منها يعطي التشغيلان الحكم نفسه (حقيقة، الملاحظة 19.1). وحيث بدت النافذة الخشنة كالضجيج، تفصّلها الدقيقة إلى <b>أشرطة مستقيمة بعروض كثيرة</b>."
+ },
+ "f4a2f733b86e": {
+  "src": "<b>The measurement</b> (Fact, note 18.1). 2048 strikes were spaced evenly round each ring, one ring every 0.1 J from 0 to 200 J and every 0.5 J from 200 to 600 J, about 5.7 million strikes in all. The motion was computed with the classical Runge–Kutta step of 1/1200 s and no correction of the energy <a href=\"#tab-A-1\">Table A.1</a>; <a href=\"#ch-20\">chapter 20</a> shows that at this step the energy of the hardest strikes drifts slowly over a long watch. Each strike was watched with its twin (<a href=\"#ch-5\">chapter 5</a>) in two passes. First every strike was watched 95.8 s. Then every strike still together and lying within 8 strikes of a parted one was followed on to \\(t_w = 958\\) s.",
+  "tr": "<b>القياس</b> (حقيقة، الملاحظة 18.1). وُزّعت 2048 ضربة بالتساوي حول كل حلقة، حلقة كلّ 0.1 J من 0 إلى 200 J وكلّ 0.5 J من 200 إلى 600 J، أي نحو 5.7 مليون ضربة في المجموع. حُسبت الحركة بخطوة رونغه–كوتا الكلاسيكية 1/1200 s دون أيّ تصحيح للطاقة <a href=\"#tab-A-1\">الجدول A.1</a>؛ ويبيّن <a href=\"#ch-20\">الفصل 20</a> أنّ طاقة أقوى الضربات تنجرف ببطء عند هذه الخطوة خلال مراقبة طويلة. رُوقبت كلّ ضربة مع توأمها (<a href=\"#ch-5\">الفصل 5</a>) على مرحلتين. في الأولى رُوقبت كلّ ضربة 95.8 s. ثم تُتُبّعت كلّ ضربة بقيت مع توأمها وتقع على بعد 8 ضربات على الأكثر من ضربة افترقت حتى \\(t_w = 958\\) s."
+ },
+ "f5026e8b13ea": {
+  "src": "That the late trickle of about one parting per second continues past 3900 s, giving 0.47 to 0.53 % per further hour (<a href=\"#ch-20\">chapter 20</a>): an Inference from a steady pace over 2900 s.",
+  "tr": "أنّ القطر المتأخّر من نحو افتراقٍ واحد في الثانية يستمرّ بعد 3900 s، فيعطي 0.47 إلى 0.53 % في كلّ ساعةٍ إضافية (<a href=\"#ch-20\">الفصل 20</a>): استنتاجٌ من إيقاعٍ ثابت على مدى 2900 s."
+ },
+ "f544de8f9efc": {
+  "src": "The sources of chapters 18 to 20 for the items that cite those chapters.",
+  "tr": "مصادر الفصول 18 إلى 20 للبنود التي تستشهد بتلك الفصول."
+ },
+ "f5626bcbcdb0": {
+  "src": "<b>The fine window</b>: ten times finer, inside the coarse window's most mixed block, \\(E = 32.155\\) to 33.254 J and \\(\\chi = 94.3525°\\) to \\(95.252°\\).",
+  "tr": "<b>النافذة الدقيقة</b>: أدقّ بعشر مرّات، داخل أكثر كتل النافذة الخشنة اختلاطًا، \\(E = 32.155\\) إلى 33.254 J و\\(\\chi = 94.3525°\\) إلى \\(95.252°\\)."
+ },
+ "f5cbdf6bfb51": {
+  "src": "Contents",
+  "tr": "المحتويات"
+ },
+ "f69ab6926761": {
+  "src": "A logarithmic factor is a candidate <a href=\"#eq-18-5\">(18.5)</a>, untested; which class of shaken systems the double pendulum belongs to is not settled. Dullin (1994) and two recent preprints treat chaos at the double pendulum's separatrix but give no law for the high-energy fall (read in full by the work behind <a href=\"#ch-18\">chapter 18</a>; not reread for this text).",
+  "tr": "العامل اللوغاريتمي مرشَّح <a href=\"#eq-18-5\">(18.5)</a>، غير مختبَر؛ ولم يُحسم إلى أيّ صنفٍ من الأنظمة المهزوزة ينتمي النوّاس المزدوج. ويعالج دولين (1994) وورقتان مسبقتان حديثتان الفوضى عند المنحني الفاصل للنوّاس المزدوج، لكنّها لا تعطي قانونًا للتناقص عند الطاقة العالية (قُرئت كاملةً في العمل الذي يقوم عليه <a href=\"#ch-18\">الفصل 18</a>؛ ولم يُعَد قراءتها لهذا النصّ)."
+ },
+ "f72f0eda6052": {
+  "src": "Simulations",
+  "tr": "المحاكيات"
+ },
+ "f7cddf9e3525": {
+  "src": "On the spin and fold axes the energy of a strike is a sum of two squares <a href=\"#eq-8-6\">(8.6)</a>:",
+  "tr": "على محوري الدوران والطيّ تكون طاقة الضربة مجموع مربّعين <a href=\"#eq-8-6\">(8.6)</a>:"
+ },
+ "f80d468a8ca0": {
+  "src": "A motion whose upper rod seldom passes straight down fills it slowly.",
+  "tr": "الحركة التي قلّما يمرّ قضيبها العلوي بالشاقول نحو الأسفل تملؤه ببطء."
+ },
+ "f8ebe049edaf": {
+  "src": "19.3 The bending box counts of the window map's border: page section 42 and <code>notes/fig13/borders/border_from_stored.py</code>.",
+  "tr": "19.3 أعداد الصناديق المنعطفة لحدّ خريطة النافذة: القسم 42 من الصفحة و<code>notes/fig13/borders/border_from_stored.py</code>."
+ },
+ "fa4f73c4d9d5": {
+  "src": "The first-order expectation, step by step.",
+  "tr": "التوقّع من الرتبة الأولى، خطوةً خطوة."
+ },
+ "fae1a5f92505": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">20.2</span>What was watched: the disc map",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">20.2</span>ما الذي رُوقب: خريطة القرص"
+ },
+ "fd5530d28ed6": {
+  "src": "<span class=\"pwork__k\">The working</span><span class=\"psub__n\">21.4</span>The theory",
+  "tr": "<span class=\"pwork__k\">خطوات الحساب</span><span class=\"psub__n\">21.4</span>النظرية"
+ },
+ "feb4d937da65": {
+  "src": "<b>Model-predictive control</b>, which plans the approach over a lap instead of waiting for it. No source is cited for it here.",
+  "tr": "<b>التحكّم التنبّؤي بالنموذج</b>، الذي يخطّط الاقتراب على مدى دورةٍ بدلًا من انتظارها. ولا يُستشهد هنا بمصدرٍ له."
+ }
+}
