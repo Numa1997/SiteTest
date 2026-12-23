@@ -5,7 +5,8 @@
 //       2. sims/<sim>/YYYY-MM-DD-v<N>/<file>
 //       3. data/<folder>/<more path>  (fig12, fig13, fig16, schrodinger-sphere, resonant-tunnelling, sims)
 //       4. simulations/fig13/dive/<file>
-//   - /rel/<tag>/<file> from GitHub releases (legacy path kept while pages still read it).
+//   - /rel/<tag>/<file> from GitHub releases (legacy path; no page requested it on 23 December 2026).
+//   - Run files at their plain /data/ addresses, from R2 first and from the assets if R2 has no such key (runDataKey below).
 // Pages check every downloaded file or part against SHA-256 hashes in the repository index, so the Worker needs no trust logic.
 
 const SEG = /^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/;
@@ -72,14 +73,14 @@ function isAllowedKey(key) {
 }
 
 // The R2 key for a run file asked for by its plain address, or null. The registries that change when new runs arrive
-// (generations.json, data/sims/status/, data/fig13/ratios/index.json) stay with the repository and are never read from R2.
+// (generations.json, data/sims/status/, data/sims/bench/, data/fig13/ratios/index.json) stay with the repository and are never read from R2.
 const FIG13_DATA = new Set(['simulations/fig13/reem.json', 'simulations/fig13/orbit24.json', 'simulations/fig13/ruler/islands_combined.json',
   'simulations/fig13/dive/dive.json', 'simulations/fig13/dive/dive.bin']);
 function runDataKey(rawPath) {
   const key = rawPath.slice(1);
   if (FIG13_DATA.has(key)) return key;
   if (!/^data\/.+\.(bin|json)$/.test(key)) return null;
-  if (/(^|\/)generations\.json$/.test(key) || key.startsWith('data/sims/status/') || key === 'data/fig13/ratios/index.json') return null;
+  if (/(^|\/)generations\.json$/.test(key) || key.startsWith('data/sims/status/') || key.startsWith('data/sims/bench/') || key === 'data/fig13/ratios/index.json') return null;
   return key;
 }
 

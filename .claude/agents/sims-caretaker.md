@@ -18,7 +18,7 @@ Check, and write down what you ran and what it printed:
 2. **The reports are true.** Rerun the model `tools/sims/<slug>.py` locally (a small case if the full one is long) and compare
    with the numbers the reports quote. Recompute at least one check (a conserved quantity or a known limit) yourself.
 3. **The stored data is what the reports say.** The newest entry of this simulation in `public/data/sims/generations.json`:
-   files present, sizes, SHA-256 recomputed, array shapes and number types read from the files, the model's own checks inside.
+   files present (for a `"store": "r2"` entry read them from `https://phyeinusul.com/r2/sims/<slug>/<run>/`; git holds only the index), sizes, SHA-256 recomputed, array shapes and number types read from the files, the model's own checks inside.
 4. **The live page plays it.** Open the live page (the site in `tools/sims/registry.json`) in headless Chromium at 1600 and
    390 px: no console errors, the probe reports `sha_ok` and the right commit, moving each control changes the picture, and no
    request recomputes what the model computed (search the page's scripts for the old integrator). Check alpha before colour

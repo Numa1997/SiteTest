@@ -3,14 +3,11 @@
 This is Numa Koudsie's physics website, Phyein Usul. Owner: Numa. Changes need Numa's explicit request.
 
 The GitHub repository `Numa1997/SiteTest` is its source: `index.html` and `public/` are the site; `README.md`, `docs/` (what every file
-and script is and how it works) and `tools/` sit beside them. It runs in two places:
-- Primary, since 20 October 2026: <https://phyeinusul.com> (and www), Cloudflare Worker `phyein-usul`, static assets only, built from
+and script is and how it works) and `tools/` sit beside them. It runs in one place:
+- Primary, since 20 October 2026: <https://phyeinusul.com> (and www), Cloudflare Worker `phyein-usul`: static assets plus `worker/r2.js`, which serves run data from R2 (read `docs/usul.md`, "The run store"), built from
   `main` (`npm run build`, then `npx wrangler deploy`; settings in `wrangler.jsonc`). Since 21 October 2026 Cloudflare Workers Builds
   runs both commands by itself on every push or merge to `main`, so merging into `main` publishes the live site. See `docs/usul.md`.
-- GitHub Pages, <https://numa1997.github.io/SiteTest/>: switched on in the repository's settings, it republishes `main` on every
-  push (GitHub's "pages build and deployment" runs, since 16 January 2026). Numa's decision, 29 October 2026: keep it on as a backup
-  copy (this replaces the "no GitHub Pages" decision of 14 October 2026, which was written down but never switched off). It serves
-  the repository as it is, without the Vite build: see `docs/usul.md`, "GitHub Pages".
+- GitHub Pages, <https://numa1997.github.io/SiteTest/>: switched off (Numa, 9 December 2026).
 Change the repository first, build and check it, update the `docs/` pages that describe the change, and run
 `python3 tools/inventory.py` (it rewrites `docs/files.md` and fails if a file is undescribed). After adding, renaming or removing
 a page, run `python3 tools/redirects.py` (it rewrites `public/_redirects`, which serves each page at its short address on

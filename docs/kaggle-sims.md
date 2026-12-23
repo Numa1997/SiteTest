@@ -21,6 +21,9 @@ Kaggle cannot animate: it only produces files. The picture is always drawn by th
 
 ## Pipeline A, step by step
 
+Steps 6 to 8 describe the repository store. Every simulation that is not a `release` test entry now uses the R2 store
+([below](#the-data-in-cloudflare-r2-25-november-2026)): the run files go to R2 and only the index and `generations.json` are committed.
+
 | Step | What happens | Where | Who does it |
 |---|---|---|---|
 | 1 | The scene's model `tools/sims/<sim>.py` is added or changed on `main` | GitHub | a person or a session |

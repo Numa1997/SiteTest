@@ -47,7 +47,7 @@ In one sentence: **one source, generated copies, a check before every door, and 
 | Shared machinery | `public/scripts/` (`sim.js`, `dataset.js`, `datalog.js`, `fold.js`, `catalog.js`, `walk/`), `public/styles/` | Loaded in a fixed order: folds, helpers, data store, the page's own script, the data panel (`docs/architecture.md`). |
 | Generated pages | `public/de/`, `public/ar/`, `public/portfolios/<name>/`, `*.rtl.css`, `public/_redirects`, `docs/files.md` | Never edited by hand. Edit the source and run the generator; each generator has a `--check` that fails when its output is stale. |
 | Sources of generated pages | `portfolios-src/<name>/`, `i18n/<lang>/` tables | Not served to visitors. |
-| Stored computation | `public/data/<project>/<date>/`, the R2 bucket `phyein-usul-runs` | A run file never changes; a new run gets a new name. Each file's SHA-256 is listed in an index in the repository. |
+| Stored computation | The R2 bucket `phyein-usul-runs` (main source); lists of runs and fallback copies in `public/data/` | A run file never changes; a new run gets a new name. Each file's SHA-256 is listed in an index in the repository. |
 | Work records | `notes/` | Not served. Plans, checks, referee reports, handoff and state files of each piece of work. |
 | Explanation | `docs/` (44 pages), `README.md` | A change is not done until the page of `docs/` that describes the changed file says what the code now does. |
 | Maintenance scripts | `tools/` | `inventory.py` (file list), `redirects.py` (addresses), `i18n/build.py` (translations), `perf/`, `kaggle/`. |
@@ -115,8 +115,8 @@ record of why things are as they are.
    `public/` unchanged into `dist/`.
 4. `wrangler deploy` publishes `dist/` as the static assets of the Worker `phyein-usul`, reachable at `phyeinusul.com`,
    `www.phyeinusul.com` and a `workers.dev` address.
-5. The Worker's one script, `worker/r2.js`, answers only `GET` and `HEAD` under `/r2/` for keys of one fixed pattern, from
-   the R2 bucket; every other request is a static file.
+5. The Worker's one script, `worker/r2.js`, serves run files from the R2 bucket, under `/r2/` and at their `/data/`
+   addresses; every other request is a static file.
 6. GitHub Pages republishes `main` as it is, without the build, at `numa1997.github.io/SiteTest/`, kept as a backup.
 
 So **merging into `main` is publishing**. There is no server code beyond that one script, no database and no login.
@@ -169,13 +169,14 @@ The picture in `docs/kaggle-pipeline.md` is a bakery that bakes at night: Kaggle
 ahead of time, and the website only hands out what is stored. The rules stated there:
 
 - **Store first.** A page plays back stored runs; where a run is missing it shows a rough live preview and says so.
-- **Named by the date of generation.** `public/data/<project>/<YYYY-MM-DD>/` with an `index.json` holding the notebook
+- **Named by the date of generation.** `data/<project>/<YYYY-MM-DD>/` with an `index.json` holding the notebook
   reference, the solver's git commit and each file's size and SHA-256. Nothing already published is rewritten.
 - **One notebook and one dataset per figure** on Kaggle (rule of 14 November 2026).
 - **Compact on the site, full on Kaggle.** Symmetry is used before storing three-dimensional fields.
-- **Too large for the repository goes to R2**, served under `/r2/`, and the page checks each file's hash against the
-  index in the repository, so the bucket needs no trust of its own.
-- A page cannot order a new run: the on-demand Worker `kaggle-bridge` was dropped on 20 November 2026 (owner's decision).
+- **Run data goes to R2**, whatever its size; the page checks each file's hash against its index, so the
+  bucket needs no trust of its own.
+- A page cannot order a new run: the on-demand Worker `kaggle-bridge` was dropped on 20 November 2026 (owner's decision). No
+  page calls it; on 23 December 2026 the Worker itself was still deployed in the Cloudflare account.
 
 ---
 

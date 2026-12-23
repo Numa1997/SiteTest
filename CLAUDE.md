@@ -50,7 +50,13 @@ Project facts (layout, where the site runs, boundaries) are in AGENTS.md.
   sessions' work on `main` and tested in a real browser, merge it and publish without asking, then verify the live site; Numa checks the
   result himself. See `docs/usul.md`.
 - The GitHub Pages backup (<https://numa1997.github.io/SiteTest/>) is switched off (Numa, 9 December 2026: its deploys timed out and e-mailed failures).
-- Data lives in R2, never in git: no `.bin` or other run output under `public/data/` (848 MB had to be moved out on 9 December 2026).
+- Run data lives in R2; git holds code, pages and the lists of runs. Read `docs/usul.md`, "The run store", before touching data.
+  - New run output goes to R2, never under `public/data/` or `public/simulations/`. Upload with `tools/sims/r2.py` from a GitHub workflow
+    that has the repository's R2 secrets (from a cloud session: a temporary branch `film-transit-*`). Never read, print or ask for a key.
+  - A stored file is never changed in place: R2 is read first, so editing the copy in git has no effect. Use a new dated path.
+  - `generations.json`, `data/sims/status/`, `data/sims/bench/` and `data/fig13/ratios/index.json` change, so they stay in git only.
+  - Run files still in `public/data/` are fallback copies. Delete them only when the owner says so.
+  - The cloud session's git connection refused to delete a branch (403, 23 December 2026). Tell the owner; do not work around it.
 - A change is not done until the docs pages that describe the changed files say what the code now does.
 
 ## A data table is a pipeline, not a second simulation

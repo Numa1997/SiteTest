@@ -22,11 +22,15 @@ carrying finished Kaggle output into the repository without a person or a Claude
 |---|---|---|
 | Notebook that computes one block of runs | per project, e.g. [tools/kaggle/schrodinger-sphere/](../tools/kaggle/schrodinger-sphere/) | working; Fig. 14's 405 runs computed and stored |
 | Converter to the site's format | per project, e.g. [to_site.py](../tools/kaggle/schrodinger-sphere/to_site.py) | working |
-| The store the page reads | one base address per page (`DATA_BASE` in the page's script) | on the website itself, `public/data/<project>/<YYYY-MM-DD>/` (Numa's decision, 12 November 2026; see Storage) |
+| The store the page reads | one base address per page (`DATA_BASE` in the page's script) | R2, at the address `/data/<project>/<YYYY-MM-DD>/` (since 23 December 2026; see Storage) |
 | The shared page script | [public/scripts/kaggle-flow.js](../public/scripts/kaggle-flow.js), [public/styles/kaggle-flow.css](../public/styles/kaggle-flow.css) | working on Fig. 14 |
 | Live preview | per project, a Web Worker, e.g. [schrodinger-live-worker.js](../public/scripts/schrodinger-live-worker.js) | working on Fig. 14 |
 
 ## Storage: on the website and with the notebook, named by the date of generation
+
+**Since 23 December 2026** "on the website" means the R2 bucket, under the key `data/<project>/<YYYY-MM-DD>/…`, served at the same
+`/data/…` address ([usul.md](usul.md), "The run store"). `generations.json` stays in the repository. The paths below are those keys
+and addresses; new run files are not committed.
 
 Numa's rule, 12 November 2026, for every project: the data is placed **on the website** and **stays with its Kaggle notebook**,
 both named by the date Kaggle generated it.

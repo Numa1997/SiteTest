@@ -13,8 +13,8 @@ It is built from this repository's `main` branch and served by Cloudflare. The G
 | Part | Where | Notes |
 |---|---|---|
 | Domain `phyeinusul.com` | A zone in Numa's Cloudflare account | Zone plan: Free. Active since 20 October 2026. |
-| Website | Cloudflare Worker `phyein-usul`: static assets, plus one small script for stored runs | No database, no login. Every request is a file: a static asset, or (under `/r2/`) a stored run file from R2. |
-| Run store | R2 bucket `phyein-usul-runs` (binding `RUNS`), served by [`worker/r2.js`](../worker/r2.js) under `/r2/<key>` | Since 14 November 2026, for files too large for the repository (Fig. 15 generation 2). See "The run store" below. |
+| Website | Cloudflare Worker `phyein-usul`: static assets, plus one small script for stored runs | No database, no login. Every request is a file: a static asset, or a stored run file from R2 (under `/r2/`, or at its `/data/` address). |
+| Run store | R2 bucket `phyein-usul-runs` (binding `RUNS`), served by [`worker/r2.js`](../worker/r2.js) under `/r2/<key>` | The main source of run data since 23 December 2026. See "The run store" below. |
 | Addresses | `phyeinusul.com`, `www.phyeinusul.com` (Worker custom domains), `phyein-usul.phyeinusul.workers.dev` | All three serve the same files. |
 | Source | GitHub `Numa1997/SiteTest`, branch `main` | `index.html` and `public/` are the site; `docs/` and `tools/` are not served. |
 | Config | [`wrangler.jsonc`](../wrangler.jsonc) | Worker name, the `dist/` folder, the two custom domains, the script `worker/r2.js` and the R2 binding. |
@@ -32,21 +32,23 @@ Fig. 15's second generation holds about 3700 run files, several GB: too much for
 20 000-file asset limits it would be close to). They live in the R2 bucket `phyein-usul-runs` on the same Cloudflare account; the
 owner switched R2 on on 13 November 2026. What changed and what did not:
 
-- `wrangler.jsonc` names a script, `worker/r2.js`, and binds the bucket as `RUNS`. The script answers only `GET` and `HEAD` under
-  `/r2/`, and only for keys of the form `resonant-tunnelling/YYYY-MM-DD/runs/<name>.bin` (anything else under `/r2/` is a 404,
-  other methods 405). It sends `cache-control: public, max-age=31536000, immutable` (a run file never changes; a new run gets a new
+- `wrangler.jsonc` names a script, `worker/r2.js`, and binds the bucket as `RUNS`. Under `/r2/` the script answers only `GET` and `HEAD`,
+  for the key families listed at the top of `worker/r2.js` (anything else is a 404, other methods 405). It sends `cache-control: public, max-age=31536000, immutable` (a run file never changes; a new run gets a new
   name), `content-type: application/octet-stream` and `x-content-type-options: nosniff`.
 - Since 23 December 2026 R2 is the main source of run data. `/data/**.json`, `/data/**.bin` and the figure 13 data files under
   `/simulations/fig13/` reach the Worker first (`run_worker_first` in `wrangler.jsonc`); it answers from R2 under the same path, and
-  from the site's assets only if R2 has no such key. `generations.json`, `data/sims/status/` and `data/fig13/ratios/index.json`
+  from the site's assets only if R2 has no such key. `generations.json`, `data/sims/status/`, `data/sims/bench/` and `data/fig13/ratios/index.json`
   change when runs arrive, so they are always read from the repository. A stored file is never changed in place: editing the
   repository copy of a file R2 holds has no effect, so a new result goes under a new dated path.
 - Every other request goes to `env.ASSETS.fetch(request)`, so the static site is served exactly as before (`html_handling: none`,
   `_redirects`, `_headers`). Checked before the merge with `tools/perf/addresses.cjs` against `wrangler dev`.
-- The bucket needs no trust of its own: each page checks every run file's SHA-256 against its index, which lives in the repository.
-- Upload: the Cloudflare REST API, `PUT /client/v4/accounts/<account>/r2/buckets/phyein-usul-runs/objects/<key>`, with an R2
-  token (Admin Read & Write) that the cloud session's proxy injects; the token is never written anywhere. After each upload R2's
-  etag is compared with the file's MD5.
+- The bucket needs no trust of its own: each page checks every run file's SHA-256 against its index.
+- Upload: [`tools/sims/r2.py`](../tools/sims/r2.py), run in a GitHub workflow with the repository secrets `R2_ACCOUNT_ID`,
+  `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`. It never overwrites a key and reads every upload back (size and SHA-256). From a
+  cloud session, push a temporary branch `film-transit-*` that carries the workflow (model: `tools/fig13/book/land.yml`); it never
+  goes to `main`. No session needs to see a key.
+- Testing on your own machine: `wrangler dev` starts with an empty R2, so files that exist only in R2 answer 404 there; `npm run dev`
+  (Vite) does not run the Worker at all.
 - Cost (checked 14 November 2026, [R2 pricing](https://developers.cloudflare.com/r2/pricing/)): the free tier is 10 GB-month of storage, 1 million writes and 10 million reads a month, and no charge for traffic out.
   Above 10 GB it is $0.015 per GB-month. The measured size is stated in the Fig. 15 doc.
 
@@ -56,7 +58,8 @@ Since 7 December 2026 the script sends each file with its media type, taken from
 
 Since 23 November 2026 the same script also answers `/rel/<tag>/<file>.pack`: large simulation data that the Kaggle line stored
 as files of a GitHub release of this repository (`sims-<sim>-<date>`; [kaggle-sims.md](kaggle-sims.md), "Large data"). It fetches the
-file from GitHub, passes a `Range` request through and sends the same headers as for `/r2/`. Anything else under `/rel/` is a 404.
+file from GitHub, passes a `Range` request through and sends the same headers as for `/r2/`. Anything else under `/rel/` is a 404. On 23 December 2026 no
+page file requested `/rel/`.
 
 ## Build and deploy
 

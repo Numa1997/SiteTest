@@ -20,6 +20,9 @@ The three words mean different things here:
 
 ## 1. Recover: what the site consists of, and where each part lives
 
+The rows on stored runs are as measured on 20 November 2026. Since 23 December 2026 R2 is the main source of run data
+([usul.md](../usul.md), "The run store"), so R2 and Kaggle are what a recovery depends on.
+
 | Part | Where it lives | In the latest version? | Evidence | Gap |
 |---|---|---|---|---|
 | Pages, scripts, styles, drawings | repository, `index.html` and `public/` | yes | 202 of 202 built files are byte-identical to the live site (20 November 2026) | none found |
