@@ -71,6 +71,18 @@ function isAllowedKey(key) {
   return false;
 }
 
+// The R2 key for a run file asked for by its plain address, or null. The registries that change when new runs arrive
+// (generations.json, data/sims/status/, data/fig13/ratios/index.json) stay with the repository and are never read from R2.
+const FIG13_DATA = new Set(['simulations/fig13/reem.json', 'simulations/fig13/orbit24.json', 'simulations/fig13/ruler/islands_combined.json',
+  'simulations/fig13/dive/dive.json', 'simulations/fig13/dive/dive.bin']);
+function runDataKey(rawPath) {
+  const key = rawPath.slice(1);
+  if (FIG13_DATA.has(key)) return key;
+  if (!/^data\/.+\.(bin|json)$/.test(key)) return null;
+  if (/(^|\/)generations\.json$/.test(key) || key.startsWith('data/sims/status/') || key === 'data/fig13/ratios/index.json') return null;
+  return key;
+}
+
 // Parse a single HTTP byte range ("bytes=a-b", "bytes=a-", or "bytes=-n"). Anything else returns null so the caller ignores it.
 function parseSingleRange(header) {
   if (!header) return null;
@@ -132,7 +144,7 @@ function objectHeaders(obj, length) {
   return h;
 }
 
-async function serveR2(request, env, rawKey) {
+async function serveR2(request, env, rawKey, known = false) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return noStoreError('method not allowed', 405, { allow: 'GET, HEAD' });
   }
@@ -142,7 +154,7 @@ async function serveR2(request, env, rawKey) {
   } catch {
     return noStoreError('not found', 404);
   }
-  if (!isAllowedKey(key)) return noStoreError('not found', 404);
+  if (!(known && FIG13_DATA.has(key)) && !isAllowedKey(key)) return noStoreError('not found', 404);
 
   if (request.method === 'HEAD') {
     const obj = await env.RUNS.head(key);
@@ -202,12 +214,18 @@ export default {
     const rawPath = request.url.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]*/, '').split(/[?#]/)[0];
     if (rawPath.startsWith('/r2/')) return serveR2(request, env, rawPath.slice(4));
     if (url.pathname.startsWith('/r2/')) return serveR2(request, env, url.pathname.slice(4));
-    // Stored .bin files of Fig. 14 (data/schrodinger-sphere), Fig. 15 (data/resonant-tunnelling) and the Kaggle line (data/sims) moved from
-    // the repository to R2 on 9 December 2026, under the same path as their key. The pages keep their old addresses: a request for
-    // /data/<path>.bin finds no asset any more and arrives here, and is served from R2 key data/<path>.bin (same checks, ranges and cache
-    // as /r2/). A .bin still in the repository is an asset and never reaches this line.
-    const moved = /^\/data\/(.+\.bin)$/.exec(rawPath);
-    if (moved) return serveR2(request, env, 'data/' + moved[1]);
+    // Run data: R2 is the main source (23 December 2026), under the same path as the address. Pages keep their old addresses. If R2
+    // has no such key, the file is served from the site's assets (the copy in the repository). wrangler.jsonc sends these paths here
+    // before the assets are tried.
+    const run = runDataKey(rawPath);
+    if (run && (request.method === 'GET' || request.method === 'HEAD')) {
+      const res = await serveR2(request, env, run, true);
+      if (res.status !== 404) {
+        // A .json index is asked for again on each visit; a .bin keeps the one-year cache.
+        if (run.endsWith('.json')) res.headers.set('cache-control', 'public, max-age=0, must-revalidate');
+        return res;
+      }
+    }
     return env.ASSETS.fetch(request);
   },
 };

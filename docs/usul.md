@@ -36,6 +36,11 @@ owner switched R2 on on 13 November 2026. What changed and what did not:
   `/r2/`, and only for keys of the form `resonant-tunnelling/YYYY-MM-DD/runs/<name>.bin` (anything else under `/r2/` is a 404,
   other methods 405). It sends `cache-control: public, max-age=31536000, immutable` (a run file never changes; a new run gets a new
   name), `content-type: application/octet-stream` and `x-content-type-options: nosniff`.
+- Since 23 December 2026 R2 is the main source of run data. `/data/**.json`, `/data/**.bin` and the figure 13 data files under
+  `/simulations/fig13/` reach the Worker first (`run_worker_first` in `wrangler.jsonc`); it answers from R2 under the same path, and
+  from the site's assets only if R2 has no such key. `generations.json`, `data/sims/status/` and `data/fig13/ratios/index.json`
+  change when runs arrive, so they are always read from the repository. A stored file is never changed in place: editing the
+  repository copy of a file R2 holds has no effect, so a new result goes under a new dated path.
 - Every other request goes to `env.ASSETS.fetch(request)`, so the static site is served exactly as before (`html_handling: none`,
   `_redirects`, `_headers`). Checked before the merge with `tools/perf/addresses.cjs` against `wrangler dev`.
 - The bucket needs no trust of its own: each page checks every run file's SHA-256 against its index, which lives in the repository.

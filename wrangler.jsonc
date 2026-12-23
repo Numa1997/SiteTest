@@ -6,7 +6,8 @@
   "compatibility_date": "2026-10-06",
   // "html_handling": "none" (31 October 2026, Numa's decision): x.html is served at once, without the 307 to x that cost a round
   // trip on every click; the short addresses keep working through public/_redirects (tools/redirects.py). See docs/performance.md.
-  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "none" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "none",
+    "run_worker_first": ["/data/*", "/simulations/fig13/*.json", "/simulations/fig13/*.bin"] },
   // Large stored runs (Fig. 15 generation 2, several GB) live in R2 and are served under /r2/ by worker/r2.js; every other path is
   // an asset, served as before.
   "main": "worker/r2.js",
