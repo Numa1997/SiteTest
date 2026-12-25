@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3444 files, 180.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3446 files, 180.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -42,7 +42,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [GitHub Actions workflows](#github-actions-workflows) | 4 |
 | [GitHub Actions building blocks used by the workflows](#github-actions-building-blocks-used-by-the-workflows) | 1 |
 | [Documentation](#documentation) | 54 |
-| [Tools](#tools) | 668 |
+| [Tools](#tools) | 669 |
 | [Lists of films stored in R2 (no media files in git)](#lists-of-films-stored-in-r2-no-media-files-in-git) | 2 |
 | [Translation tables](#translation-tables) | 118 |
 | [Claude Code project settings](#claude-code-project-settings) | 1 |
@@ -51,7 +51,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Working notes of project 07, the electron beam](#working-notes-of-project-07-the-electron-beam) | 52 |
 | [Working notes of the Rotor Pendula study](#working-notes-of-the-rotor-pendula-study) | 86 |
 | [Working notes of the Droplet Collection study](#working-notes-of-the-droplet-collection-study) | 123 |
-| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1394 |
+| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1395 |
 
 ## Repository root
 
@@ -1194,7 +1194,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/simulations/fig04-transverse-longitudinal.md`](simulations/fig04-transverse-longitudinal.md) | 44.6 kB | Documentation: Fig. 4 · Transverse and Longitudinal Waves. | [fig04-transverse-longitudinal.md](simulations/fig04-transverse-longitudinal.md) |
 | [`docs/simulations/fig05-water-wave.md`](simulations/fig05-water-wave.md) | 40.3 kB | Documentation: Fig. 5 · Circular Water Waves. | [fig05-water-wave.md](simulations/fig05-water-wave.md) |
 | [`docs/simulations/fig06-wave-bench.md`](simulations/fig06-wave-bench.md) | 47.6 kB | Documentation: Fig. 6 · Wave Interference Simulator. | [fig06-wave-bench.md](simulations/fig06-wave-bench.md) |
-| [`docs/simulations/fig07-phasor-sums.md`](simulations/fig07-phasor-sums.md) | 46.3 kB | Documentation: Fig. 7 · Phasor Sums. | [fig07-phasor-sums.md](simulations/fig07-phasor-sums.md) |
+| [`docs/simulations/fig07-phasor-sums.md`](simulations/fig07-phasor-sums.md) | 47.3 kB | Documentation: Fig. 7 · Phasor Sums. | [fig07-phasor-sums.md](simulations/fig07-phasor-sums.md) |
 | [`docs/simulations/fig08-draw-decompose.md`](simulations/fig08-draw-decompose.md) | 40.2 kB | Documentation: Fig. 8 · Draw & Decompose. | [fig08-draw-decompose.md](simulations/fig08-draw-decompose.md) |
 | [`docs/simulations/fig09-driven-oscillator.md`](simulations/fig09-driven-oscillator.md) | 62.1 kB | Documentation: Fig. 9 · Driven Oscillator. | [fig09-driven-oscillator.md](simulations/fig09-driven-oscillator.md) |
 | [`docs/simulations/fig10-wind-turbine.md`](simulations/fig10-wind-turbine.md) | 57.3 kB | Documentation: Fig. 10 · Wind Turbine Control. | [fig10-wind-turbine.md](simulations/fig10-wind-turbine.md) |
@@ -1625,7 +1625,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/i18n/ingest.py`](../tools/i18n/ingest.py) | 1.9 kB | Stores checked translations made outside the tables (page pieces, script strings, walkthrough prose). | [i18n.md](i18n.md) |
 | [`tools/i18n/package.json`](../tools/i18n/package.json) | 285 B | The parser wrap.cjs needs (acorn); npm install --prefix tools/i18n. | [i18n.md](i18n.md) |
 | [`tools/i18n/wrap.cjs`](../tools/i18n/wrap.cjs) | 3.7 kB | Wraps the reader-visible strings of a page's scripts in _t(), with a JavaScript parser (acorn). | [i18n.md](i18n.md) |
-| [`tools/inventory.py`](../tools/inventory.py) | 199.2 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
+| [`tools/inventory.py`](../tools/inventory.py) | 199.5 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
 | [`tools/kaggle/figures/build.py`](../tools/kaggle/figures/build.py) | 10.3 kB | One Kaggle notebook per figure: writes each figure notebook (every job of the figure in one table, JOB = check verifies the figure dataset, any job name reruns it with the stored code at its pinned commit) and its kernel-metadata.json. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb) | 7.0 kB | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json) | 421 B | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
@@ -1889,9 +1889,10 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/sims/file_figure.py`](../tools/sims/file_figure.py) | 8.6 kB | Files every Kaggle notebook run of a figure made before the engine (code, whole output, log, SHA-256 manifest per notebook version) as the figure’s private Kaggle dataset; Run workflow with mode = figure. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/kaggle_sims.py`](../tools/sims/kaggle_sims.py) | 4.0 kB | Text of the Kaggle notebook phyein-usul-simulations: fetches tools/sims at a pinned commit and runs one simulation model. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/land.py`](../tools/sims/land.py) | 7.2 kB | Step 7 of the simulations pipeline: puts the new data and the run’s status file on the newest main from a separate worktree (generations.json merged entry by entry, docs/files.md generated again), so a merge made during a run cannot stop the save. | [kaggle-sims.md](kaggle-sims.md) |
+| [`tools/sims/phasor_sums.py`](../tools/sims/phasor_sums.py) | 8.5 kB | Reference model of Fig. 7: the cosine and sine table that serves every turning arm, and the closed pen path of each preset; computed once on Kaggle and stored in R2. | [fig07-phasor-sums.md](simulations/fig07-phasor-sums.md) |
 | [`tools/sims/pipeline.py`](../tools/sims/pipeline.py) | 26.4 kB | The simulations pipeline: push the notebook (one version per shard), wait, download, check every SHA-256, store the data (R2, the repository or a release), its generation and the run’s status; collect mode for versions that already ran. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/r2.py`](../tools/sims/r2.py) | 6.6 kB | The engine’s store: uploads a run’s files to the Cloudflare R2 bucket phyein-usul-runs, never over a different object, and reads every upload back to compare size and SHA-256. | [kaggle-sims.md](kaggle-sims.md) |
-| [`tools/sims/registry.json`](../tools/sims/registry.json) | 20.2 kB | Registry of the simulations computed on Kaggle: their model, their files and the live pages that play them; only names listed here go to Kaggle. | [kaggle-sims.md](kaggle-sims.md) |
+| [`tools/sims/registry.json`](../tools/sims/registry.json) | 20.9 kB | Registry of the simulations computed on Kaggle: their model, their files and the live pages that play them; only names listed here go to Kaggle. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/sims_smoke.py`](../tools/sims/sims_smoke.py) | 1.2 kB | The engine’s own test model (no physics): two small files whose bytes depend only on the shard, and a checks_passed switch; computed only by Run workflow. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/spinners.py`](../tools/sims/spinners.py) | 13.0 kB | Reference model of the spinners (home page band, scenes.html S4, Fig. 17): 648 overdamped rotors pulled by a wandering rotating field and their neighbours, twelve stored runs, the Adler and locking-radius checks. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/test_double_slit.cjs`](../tools/sims/test_double_slit.cjs) | 2.2 kB | Test of the Fig. 3 data: every stored value against the formulas the page computed in the browser before, over the whole grid. | [fig03-double-slit.md](simulations/fig03-double-slit.md) |
@@ -3916,6 +3917,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/sims/reports/double_pendulum/state.md`](../notes/sims/reports/double_pendulum/state.md) | 19.9 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
 | [`notes/sims/reports/double_pendulum/study.md`](../notes/sims/reports/double_pendulum/study.md) | 16.3 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
 | [`notes/sims/reports/double_slit/study.md`](../notes/sims/reports/double_slit/study.md) | 2.2 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
+| [`notes/sims/reports/phasor_sums/study.md`](../notes/sims/reports/phasor_sums/study.md) | 2.1 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
 | [`notes/sims/reports/wave_interference/state.md`](../notes/sims/reports/wave_interference/state.md) | 1.6 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
 | [`notes/sims/reports/wave_interference/study.md`](../notes/sims/reports/wave_interference/study.md) | 18.5 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
 | [`notes/skills/phyein-usul-data-panel/SKILL.md`](../notes/skills/phyein-usul-data-panel/SKILL.md) | 26.9 kB | The revised skill phyein-usul-data-panel, to be uploaded to Numa's account (the synced copy in a session is read-only). | [README.md](../notes/fig11/panel/README.md) |

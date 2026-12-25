@@ -2,6 +2,25 @@
  "about": "Registry of the simulations whose data is computed once on Kaggle: which files each model writes, and which live pages play them. Only names listed here are ever sent to Kaggle. tools/sims/verify_live.py reads it to check the live site after every run (docs/kaggle-sims.md, step 10).",
  "site": "https://phyeinusul.com",
  "sims": {
+  "phasor_sums": {
+   "store": "r2",
+   "dataset": "numakoudsie/fig7-phasor-sums",
+   "dataset_title": "Fig. 7 Phasor Sums: simulation data",
+   "model": "tools/sims/phasor_sums.py",
+   "files": [
+    "unit.bin",
+    "presets.bin",
+    "phasor_sums.json"
+   ],
+   "repo_files": [
+    "phasor_sums.json"
+   ],
+   "pages": [],
+   "figure": "Fig. 7 Phasor Sums",
+   "page_url": "https://phyeinusul.com/simulations/phasor-sums.html",
+   "dataset_subtitle": "Fig. 7 Phasor Sums: every Kaggle run behind the page",
+   "dataset_about": "Turning arms joined tip to tail: one table of cosine and sine that serves every arm, and the closed pen path of each preset."
+  },
   "double_slit": {
    "store": "r2",
    "dataset": "numakoudsie/fig3-double-slit",

@@ -17,6 +17,21 @@ A *Final shape* view draws the whole closed curve at once and morphs it when a s
 the radii ("Auto Dance"), and a performance of slider changes can be recorded, replayed and saved as JSON. The page
 opens on the 3-petal rose ([L1472](../../public/simulations/phasor-sums.html#L1472)).
 
+## Data computed once on Kaggle
+
+Since 25 December 2026 the model [tools/sims/phasor_sums.py](../../tools/sims/phasor_sums.py) is run on Kaggle and its files
+are stored in Cloudflare R2. **The page does not read them yet: it still computes everything in the browser.**
+
+| File | What it holds |
+|---|---|
+| `unit.bin` | cos θ and sin θ at 65 536 angles (float32). Any arm at any time is A times a blend of two rows at θ = ωt + φ |
+| `presets.bin` | the closed pen path of each of the ten presets, 12 001 points (float32), with period, symmetry count and mean size |
+| `phasor_sums.json` | the header of `presets.bin`, readable; also kept in git |
+
+Adding the arms is left to the browser; a blended read of `unit.bin` differs from float64 cos and sin by at most 3.1 × 10⁻⁸
+per unit of arm length. What can only be live (the clock, a visitor's song, the Random button's choice) is listed in
+[notes/sims/reports/phasor_sums/study.md](../../notes/sims/reports/phasor_sums/study.md).
+
 ## The physics in one picture
 
 Everyday picture: a fairground ride whose cars spin on the ends of a turning arm, Ptolemy's epicycles, a Spirograph,
