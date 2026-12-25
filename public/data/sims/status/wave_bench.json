@@ -1,0 +1,27 @@
+{
+ "sim": "wave_bench",
+ "state": "queued",
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "run": null,
+ "version": 31,
+ "versions": [
+  31
+ ],
+ "shard": 1,
+ "shards": 1,
+ "card": "cpu",
+ "queued_at": "2026-12-25T22:58:02+00:00",
+ "started_at": null,
+ "ended_at": null,
+ "queue_s": null,
+ "run_s": null,
+ "code_commit": "17a19fc2e29b693f2cffe5fe293d5f343b4d3399",
+ "data_commit": null,
+ "bytes_stored": 0,
+ "failure": null,
+ "expected_s": null,
+ "expected_done": null,
+ "expected_note": "no benchmark file public/data/sims/bench/wave_bench.json yet",
+ "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page."
+}
