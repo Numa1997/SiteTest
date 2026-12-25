@@ -23,6 +23,26 @@
    "dataset_subtitle": "Fig. 3 Double-Slit Interference: every Kaggle run behind the page",
    "dataset_about": "Two slits and one point: the two path lengths, their difference for every slider setting, and the difference along the directions of the far-field pattern."
   },
+    "transverse_longitudinal": {
+      "store": "r2",
+      "dataset": "numakoudsie/fig4-transverse-longitudinal",
+      "dataset_title": "Fig. 4 Waves: simulation data",
+      "model": "tools/sims/transverse_longitudinal.py",
+      "files": [
+        "common.bin",
+        "kx_220.bin",
+        "transverse_longitudinal.json"
+      ],
+      "repo_files": [
+        "transverse_longitudinal.json"
+      ],
+      "files_note": "32 files: common.bin, one kx_LLL.bin per 10 px of wavelength, and the summary. The live check lists what the page opens with.",
+      "pages": [],
+      "figure": "Fig. 4 Transverse and Longitudinal Waves",
+      "page_url": "https://phyeinusul.com/simulations/Transverse%20and%20longitudinal%20waves.html",
+      "dataset_subtitle": "Fig. 4 Transverse and Longitudinal Waves: every Kaggle run",
+      "dataset_about": "A travelling wave on a row of particles: sine and cosine of the spatial phase of every particle for every wavelength and particle number, which compose with the phase of the source to give displacements, velocities and density."
+    },
   "barton": {
    "store": "r2",
    "dataset": "numakoudsie/phyein-usul-barton",

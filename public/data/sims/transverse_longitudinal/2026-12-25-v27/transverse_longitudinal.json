@@ -1,0 +1,49 @@
+{
+ "model": "transverse_longitudinal",
+ "version": 1,
+ "params": {
+  "length_px": 640,
+  "A_px": [
+   5,
+   40,
+   1
+  ],
+  "f_hz": [
+   0.1,
+   2,
+   0.05
+  ],
+  "lambda_px": [
+   100,
+   400,
+   0.1
+  ],
+  "N": [
+   10,
+   40,
+   1
+  ],
+  "cap_AL_k": 0.8,
+  "n_phase": 3600,
+  "lambda_per_file": 100,
+  "particle_points": 775,
+  "curve_points": 215,
+  "shade_points": 65,
+  "slider_states": 130615524
+ },
+ "layout": "kx_LLL: sin_kx, cos_kx float64 [lambda, point], then k, cap, L_over_lambda [lambda], slope_deg [lambda, A]; common: see arrays",
+ "checks": {
+  "mpmath_points": 3000,
+  "mpmath_max_err_sin_cos": 5.484328933108105e-15,
+  "mpmath_max_err_slope_deg": 1.5359543121987264e-14,
+  "compose_max_diff": 3.677613769070831e-15,
+  "phase_table_blend_max_err": 3.807716055792554e-07,
+  "wave_speed_max_diff": 1.4210854715202004e-14,
+  "density_fd_max_rel": 3.5204512638387087e-09,
+  "small_strain_max_diff": 1.0001000250170478e-08,
+  "max_strain_AL_k": 0.8000000000000003
+ },
+ "checks_passed": true,
+ "bytes": 51683592,
+ "wall_s": 6.1
+}
