@@ -29,8 +29,8 @@ WORK = [
 ]
 PROJECTS = [
     dict(d="laufend", r="Phyein Usul", o="phyeinusul.com · Physik und Ideen von mir, Umsetzung zusammen mit Claude (KI)",
-         b=["{{Der Weg eines Elektrons|https://phyeinusul.com/portfolios/electron-beam/}} (auf Englisch): zehn Kapitel von der Feldemissionsspitze bis zur gemessenen Linienbreite; Bewegung im elektrischen und magnetischen Feld numerisch gelöst, die Zahlen im Text von einer zweiten Python-Rechnung nachgerechnet",
-            "17 Simulationen und 7 Projekte, zuerst {{Spirographen im Impulsraum|https://phyeinusul.com/de/simulations/momentum-spirographs.html}} (Chaos und Regelung), dann die Regelungsstudien {{Doppelpendel am Wagen|https://phyeinusul.com/de/simulations/pendulum-control.html}}, {{zwei Stäbe auf einem Wagen|https://phyeinusul.com/de/simulations/double-inverted-pendulum.html}}, {{Windturbine mit Generatormoment|https://phyeinusul.com/de/simulations/wind-turbine.html}} und {{hydraulische Presse mit 60 kN|https://phyeinusul.com/portfolios/hydraulics/de.html}}"]),
+         b=["Der Weg eines Elektrons (auf Englisch): zehn Kapitel von der Feldemissionsspitze bis zur gemessenen Linienbreite; Bewegung im elektrischen und magnetischen Feld numerisch gelöst, die Zahlen im Text von einer zweiten Python-Rechnung nachgerechnet",
+            "17 Simulationen und 7 Projekte, zuerst Spirographen im Impulsraum (Chaos und Regelung), dann die Regelungsstudien Doppelpendel am Wagen, zwei Stäbe auf einem Wagen, Windturbine mit Generatormoment und hydraulische Presse mit 60 kN"]),
 ]
 RESEARCH = [
     ("07.2022 – 12.2022", "Bachelorarbeit", "Universität Leipzig und TROPOS", "Kollisionsgleichung für Tropfen und Eis in Wolken numerisch mit Python gelöst, Annahmen offen dargelegt, Note 2,1"),
@@ -76,8 +76,8 @@ EN_WORK = [
 ]
 EN_PROJECTS = [
     dict(d="ongoing", r="Phyein Usul", o="phyeinusul.com · physics and ideas by me, built together with Claude (AI)",
-         b=["{{The path of an electron|https://phyeinusul.com/portfolios/electron-beam/}}: ten chapters from the field-emission tip to the measured line width; motion in electric and magnetic fields solved numerically, the numbers in the text recomputed by a second Python calculation",
-            "17 simulations and 7 projects, first {{Spirographs in Momentum Space|https://phyeinusul.com/simulations/momentum-spirographs.html}} (chaos and control), then the control studies {{double pendulum on a cart|https://phyeinusul.com/simulations/pendulum-control.html}}, {{two rods on a cart|https://phyeinusul.com/simulations/double-inverted-pendulum.html}}, {{wind turbine with generator torque|https://phyeinusul.com/simulations/wind-turbine.html}} and {{hydraulic press at 60 kN|https://phyeinusul.com/portfolios/hydraulics/index.html}}"]),
+         b=["The path of an electron: ten chapters from the field-emission tip to the measured line width; motion in electric and magnetic fields solved numerically, the numbers in the text recomputed by a second Python calculation",
+            "17 simulations and 7 projects, first Spirographs in Momentum Space (chaos and control), then the control studies double pendulum on a cart, two rods on a cart, wind turbine with generator torque and hydraulic press at 60 kN"]),
 ]
 EN_RESEARCH = [
     ("07.2022 – 12.2022", "Bachelor thesis", "University of Leipzig and TROPOS", "Solved the collision equation for droplets and ice in clouds numerically with Python, assumptions stated openly, grade 2.1"),
