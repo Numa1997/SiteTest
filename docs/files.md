@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3448 files, 180.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3450 files, 180.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -16,7 +16,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Walkthroughs](#walkthroughs) | 36 |
 | [Ledgers of the data panel](#ledgers-of-the-data-panel) | 5 |
 | [Shared scripts](#shared-scripts) | 48 |
-| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 97 |
+| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 99 |
 | [Stylesheets](#stylesheets) | 20 |
 | [KaTeX](#katex) | 24 |
 | [three.js](#threejs) | 3 |
@@ -440,7 +440,9 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/data/sims/double_pendulum_gpu/2026-11-23/index-double_pendulum_gpu.json`](../public/data/sims/double_pendulum_gpu/2026-11-23/index-double_pendulum_gpu.json) | 3.7 kB | Simulation data computed on Kaggle on 2026-11-23: provenance of the double_pendulum_gpu run (notebook, commit, machine, files with SHA-256). | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/double_pendulum_smoke/2026-11-23/double_pendulum.json`](../public/data/sims/double_pendulum_smoke/2026-11-23/double_pendulum.json) | 2.3 kB | Simulation data computed on Kaggle on 2026-11-23: parameters and checks of the double_pendulum_smoke model run. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/double_pendulum_smoke/2026-11-23/index-double_pendulum_smoke.json`](../public/data/sims/double_pendulum_smoke/2026-11-23/index-double_pendulum_smoke.json) | 678 B | Simulation data computed on Kaggle on 2026-11-23: provenance of the double_pendulum_smoke run (notebook, commit, machine, files with SHA-256). | [kaggle-sims.md](kaggle-sims.md) |
-| [`public/data/sims/generations.json`](../public/data/sims/generations.json) | 217.9 kB | Simulation data computed on Kaggle: one entry per simulation and date, with the Kaggle notebook, version, code commit and each file's SHA-256; written by tools/sims/pipeline.py. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/double_slit/2026-12-25-v26/double_slit.json`](../public/data/sims/double_slit/2026-12-25-v26/double_slit.json) | 946 B | Small summary file of the double_slit run of 2026-12-25 (Kaggle notebook version 26) kept in the repository (registry "repo_files"); every file of the run is also in R2. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/double_slit/2026-12-25-v26/index-double_slit.json`](../public/data/sims/double_slit/2026-12-25-v26/index-double_slit.json) | 18.2 kB | Index of the double_slit run of 2026-12-25 (Kaggle notebook version 26): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/double_slit/2026-12-25-v26/. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/generations.json`](../public/data/sims/generations.json) | 235.0 kB | Simulation data computed on Kaggle: one entry per simulation and date, with the Kaggle notebook, version, code commit and each file's SHA-256; written by tools/sims/pipeline.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/sims_smoke/2026-11-30-v19/index-sims_smoke.json`](../public/data/sims/sims_smoke/2026-11-30-v19/index-sims_smoke.json) | 1.1 kB | Index of the sims_smoke run of 2026-11-30 (Kaggle notebook version 19): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/sims_smoke/2026-11-30-v19/. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/spinners/2026-11-26/index-spinners.json`](../public/data/sims/spinners/2026-11-26/index-spinners.json) | 2.3 kB | Simulation data computed on Kaggle on 2026-11-26: provenance of the spinners run (notebook, commit, machine, files with SHA-256). | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/spinners/2026-11-26/spinners.json`](../public/data/sims/spinners/2026-11-26/spinners.json) | 19.5 kB | Simulation data computed on Kaggle on 2026-11-26: parameters and checks of the spinners model run. | [kaggle-sims.md](kaggle-sims.md) |
@@ -450,7 +452,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/data/sims/status/double_pendulum_film_push.json`](../public/data/sims/status/double_pendulum_film_push.json) | 923 B | Where the engine’s newest run of double_pendulum_film_push stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/double_pendulum_film_ring.json`](../public/data/sims/status/double_pendulum_film_ring.json) | 923 B | Where the engine’s newest run of double_pendulum_film_ring stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/double_pendulum_film_smoke.json`](../public/data/sims/status/double_pendulum_film_smoke.json) | 922 B | Where the engine’s newest run of double_pendulum_film_smoke stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
-| [`public/data/sims/status/double_slit.json`](../public/data/sims/status/double_slit.json) | 741 B | Where the engine’s newest run of double_slit stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/status/double_slit.json`](../public/data/sims/status/double_slit.json) | 890 B | Where the engine’s newest run of double_slit stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/sims_smoke.json`](../public/data/sims/status/sims_smoke.json) | 886 B | Where the engine’s newest run of sims_smoke stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/spinners.json`](../public/data/sims/status/spinners.json) | 816 B | Where the engine’s newest run of spinners stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/windpend.json`](../public/data/sims/status/windpend.json) | 816 B | Where the engine’s newest run of windpend stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
@@ -701,9 +703,9 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`public/cv/Numa_Koudsie_CV.pdf`](../public/cv/Numa_Koudsie_CV.pdf) | 150.4 kB | The CV as a two-page PDF (German, then English) made by tools/cv/, linked from the CV page. | [pages.md](pages.md) |
-| [`public/cv/cv-de.webp`](../public/cv/cv-de.webp) | 265.5 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
-| [`public/cv/cv-en.webp`](../public/cv/cv-en.webp) | 241.0 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
+| [`public/cv/Numa_Koudsie_CV.pdf`](../public/cv/Numa_Koudsie_CV.pdf) | 150.8 kB | The CV as a two-page PDF (German, then English) made by tools/cv/, linked from the CV page. | [pages.md](pages.md) |
+| [`public/cv/cv-de.webp`](../public/cv/cv-de.webp) | 266.7 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
+| [`public/cv/cv-en.webp`](../public/cv/cv-en.webp) | 242.1 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
 | [`public/cv/index.html`](../public/cv/index.html) | 3.5 kB | The CV page (phyeinusul.com/cv/): both pages of the CV as images, with Open and Download PDF. | [pages.md](pages.md) |
 
 ## Project copy: Droplet Collection
@@ -1171,7 +1173,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/method/trajectory.md`](method/trajectory.md) | 17.4 kB | Documentation: The build film of Phyein Usul: trajectory, moves and laws. | [trajectory.md](method/trajectory.md) |
 | [`docs/minor-issues-report.md`](minor-issues-report.md) | 19.5 kB | Documentation: Minor issues · final verification report. | [minor-issues-report.md](minor-issues-report.md) |
 | [`docs/notes.md`](notes.md) | 5.4 kB | Documentation: The lecture-note review: `notes/` and `.claude/agents/`. | [notes.md](notes.md) |
-| [`docs/pages.md`](pages.md) | 61.9 kB | Documentation: The site's own pages: home, simulations catalog, Portfolios, robots.txt. | [pages.md](pages.md) |
+| [`docs/pages.md`](pages.md) | 62.3 kB | Documentation: The site's own pages: home, simulations catalog, Portfolios, robots.txt. | [pages.md](pages.md) |
 | [`docs/performance.md`](performance.md) | 53.8 kB | Documentation: Performance: what was measured, what was slow, what changed. | [performance.md](performance.md) |
 | [`docs/portfolios.md`](portfolios.md) | 68.5 kB | Documentation: The four research projects: `public/portfolios/`. | [portfolios.md](portfolios.md) |
 | [`docs/research-theory-audit.md`](research-theory-audit.md) | 30.0 kB | Documentation: Readability audit: Droplet Collection and Rotor Pendula. | [research-theory-audit.md](research-theory-audit.md) |
@@ -1216,7 +1218,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | File | Size | What it is | Explained in |
 |---|---|---|---|
 | [`tools/cv/cv.py`](../tools/cv/cv.py) | 7.1 kB | CV builder: writes the one-page A4 CV as HTML from cv_content.py, per variant (language, accent colour); house fonts, no network. | [pages.md](pages.md) |
-| [`tools/cv/cv_content.py`](../tools/cv/cv_content.py) | 9.3 kB | CV content in German and English: positions, research, education, skills, languages. | [pages.md](pages.md) |
+| [`tools/cv/cv_content.py`](../tools/cv/cv_content.py) | 9.7 kB | CV content in German and English: positions, research, education, skills, languages. | [pages.md](pages.md) |
 | [`tools/cv/fonts/OFL-IBM-Plex.txt`](../tools/cv/fonts/OFL-IBM-Plex.txt) | 4.5 kB | SIL Open Font License of a font used by the CV builder. | [pages.md](pages.md) |
 | [`tools/cv/fonts/OFL-Instrument-Serif.txt`](../tools/cv/fonts/OFL-Instrument-Serif.txt) | 4.4 kB | SIL Open Font License of a font used by the CV builder. | [pages.md](pages.md) |
 | [`tools/cv/fonts/ibm-plex-mono-latin-400-normal.woff2`](../tools/cv/fonts/ibm-plex-mono-latin-400-normal.woff2) | 14.6 kB | Font file for the CV builder (IBM Plex Sans 400 to 600, IBM Plex Mono, Instrument Serif), from @fontsource. | [pages.md](pages.md) |
