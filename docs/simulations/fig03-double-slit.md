@@ -380,3 +380,11 @@ walkthrough check finds 63 of its 66 quoted lines, as before this change.
 A curve now puts its exact value on the slider instead of the nearest step, so the thumb glides and the page follows p(u)
 itself; a hand on the slider puts it back on its steps ([curve.md](../scripts/curve.md), "Exact values on the slider"). On this page: the `about` sentence ([L941](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L941)); the labels of d and b round to 1 px ([L610](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L610), [L612](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L612)), and the walkthrough
 lines that quote them were updated.
+
+## The stored data (since 26 December 2026)
+
+[tools/sims/double_slit.py](../../tools/sims/double_slit.py) computes the figure's numbers once on Kaggle; they are stored in R2 under
+`/r2/sims/double_slit/<run>/`. Its docstring gives the equations, the file layout and the checks. 123 files, 47.9 MB:
+`geom_bNN.bin` (one per slit separation: L1, L2, δs for every d and α), `curve_bNN.bin` (δs along the directions of Fig. 3b) and
+`common.bin` (tan α, sin α, sin θ, the bright directions). `node tools/sims/test_double_slit.cjs <folder>` compares every stored
+value with the formulas the page computed in the browser; the largest difference is 1.1e-13 px.
