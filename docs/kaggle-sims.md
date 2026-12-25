@@ -65,6 +65,7 @@ By itself, when a simulation's model `tools/sims/<sim>.py` is added or changed o
 | Fig. 4, Transverse and longitudinal waves (`transverse_longitudinal`, since 25 December 2026) | [tools/sims/transverse_longitudinal.py](../tools/sims/transverse_longitudinal.py) | 32 files, 51.7 MB in R2: sin kX and cos kX per wavelength and point (`kx_LLL.bin`), rest positions, ω, T and a phase table (`common.bin`) ([fig04-transverse-longitudinal.md](simulations/fig04-transverse-longitudinal.md)) | not yet played by the page |
 | Fig. 5, Circular water waves (`water_wave`, since 25 December 2026) | [tools/sims/water_wave.py](../tools/sims/water_wave.py) | 3 files, 8.7 MB in R2: per wavelength the wave number, frequency, period, speeds, amplitude cap and decay with depth (`common.bin`), per wavelength and amplitude what follows from it (`amp.bin`), and the overridden-frequency speeds (`free.bin`) ([fig05-water-wave.md](simulations/fig05-water-wave.md)) | not yet played by the page |
 | Fig. 6, Wave interference bench (`wave_bench`) | [tools/sims/wave_bench.py](../tools/sims/wave_bench.py) | 6 files, 5.4 MB in R2: one sine table from which every wave is read, one unit wave per slider frequency, and the three preset sums with their spectra in full ([fig06-wave-bench.md](simulations/fig06-wave-bench.md)) | not yet played by the page; the player is in a separate change |
+| Fig. 8, Draw and decompose (`draw_decompose`, since 25 December 2026) | [tools/sims/draw_decompose.py](../tools/sims/draw_decompose.py) | 13 files, 11.6 MB in R2: per preset shape the coefficients and every K's errors and sums, and the K-term curve at 601 phases ([fig08-draw-decompose.md](simulations/fig08-draw-decompose.md)); a hand-drawn curve cannot be stored | not yet played by the page; the player is in a separate change |
 
 ## Pipeline B in the page
 
@@ -152,7 +153,6 @@ The owner asked for one line for every simulation, not only the background scene
 **`numakoudsie/phyein-usul-simulations`** (a new notebook; the old one stays on Kaggle until the owner deletes it), data
 `public/data/scenes/<date>/` → **`public/data/sims/<sim>/<date>/`**, guide `docs/scenes-pipeline.md` → this file. The old data was
 removed and Barton's pendulums were computed again through the renamed line.
-| Fig. 8, Draw and decompose (`draw_decompose`, since 25 December 2026) | [tools/sims/draw_decompose.py](../tools/sims/draw_decompose.py) | 13 files, 11.6 MB in R2: per preset shape the coefficients and every K's errors and sums, and the K-term curve at 601 phases ([fig08-draw-decompose.md](simulations/fig08-draw-decompose.md)); a hand-drawn curve cannot be stored | not yet played by the page; the player is in a separate change |
 
 ## Large data, the GPU, and saving without clashes (23 November 2026)
 
