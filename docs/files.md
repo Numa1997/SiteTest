@@ -701,9 +701,9 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`public/cv/Numa_Koudsie_CV.pdf`](../public/cv/Numa_Koudsie_CV.pdf) | 150.4 kB | The CV as a two-page PDF (German, then English) made by tools/cv/, linked from the CV page. | [pages.md](pages.md) |
-| [`public/cv/cv-de.webp`](../public/cv/cv-de.webp) | 265.5 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
-| [`public/cv/cv-en.webp`](../public/cv/cv-en.webp) | 241.0 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
+| [`public/cv/Numa_Koudsie_CV.pdf`](../public/cv/Numa_Koudsie_CV.pdf) | 150.8 kB | The CV as a two-page PDF (German, then English) made by tools/cv/, linked from the CV page. | [pages.md](pages.md) |
+| [`public/cv/cv-de.webp`](../public/cv/cv-de.webp) | 266.7 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
+| [`public/cv/cv-en.webp`](../public/cv/cv-en.webp) | 242.1 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
 | [`public/cv/index.html`](../public/cv/index.html) | 3.5 kB | The CV page (phyeinusul.com/cv/): both pages of the CV as images, with Open and Download PDF. | [pages.md](pages.md) |
 
 ## Project copy: Droplet Collection
@@ -1171,7 +1171,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/method/trajectory.md`](method/trajectory.md) | 17.4 kB | Documentation: The build film of Phyein Usul: trajectory, moves and laws. | [trajectory.md](method/trajectory.md) |
 | [`docs/minor-issues-report.md`](minor-issues-report.md) | 19.5 kB | Documentation: Minor issues · final verification report. | [minor-issues-report.md](minor-issues-report.md) |
 | [`docs/notes.md`](notes.md) | 5.4 kB | Documentation: The lecture-note review: `notes/` and `.claude/agents/`. | [notes.md](notes.md) |
-| [`docs/pages.md`](pages.md) | 61.9 kB | Documentation: The site's own pages: home, simulations catalog, Portfolios, robots.txt. | [pages.md](pages.md) |
+| [`docs/pages.md`](pages.md) | 62.3 kB | Documentation: The site's own pages: home, simulations catalog, Portfolios, robots.txt. | [pages.md](pages.md) |
 | [`docs/performance.md`](performance.md) | 53.8 kB | Documentation: Performance: what was measured, what was slow, what changed. | [performance.md](performance.md) |
 | [`docs/portfolios.md`](portfolios.md) | 68.5 kB | Documentation: The four research projects: `public/portfolios/`. | [portfolios.md](portfolios.md) |
 | [`docs/research-theory-audit.md`](research-theory-audit.md) | 30.0 kB | Documentation: Readability audit: Droplet Collection and Rotor Pendula. | [research-theory-audit.md](research-theory-audit.md) |
@@ -1216,7 +1216,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | File | Size | What it is | Explained in |
 |---|---|---|---|
 | [`tools/cv/cv.py`](../tools/cv/cv.py) | 7.1 kB | CV builder: writes the one-page A4 CV as HTML from cv_content.py, per variant (language, accent colour); house fonts, no network. | [pages.md](pages.md) |
-| [`tools/cv/cv_content.py`](../tools/cv/cv_content.py) | 9.3 kB | CV content in German and English: positions, research, education, skills, languages. | [pages.md](pages.md) |
+| [`tools/cv/cv_content.py`](../tools/cv/cv_content.py) | 9.7 kB | CV content in German and English: positions, research, education, skills, languages. | [pages.md](pages.md) |
 | [`tools/cv/fonts/OFL-IBM-Plex.txt`](../tools/cv/fonts/OFL-IBM-Plex.txt) | 4.5 kB | SIL Open Font License of a font used by the CV builder. | [pages.md](pages.md) |
 | [`tools/cv/fonts/OFL-Instrument-Serif.txt`](../tools/cv/fonts/OFL-Instrument-Serif.txt) | 4.4 kB | SIL Open Font License of a font used by the CV builder. | [pages.md](pages.md) |
 | [`tools/cv/fonts/ibm-plex-mono-latin-400-normal.woff2`](../tools/cv/fonts/ibm-plex-mono-latin-400-normal.woff2) | 14.6 kB | Font file for the CV builder (IBM Plex Sans 400 to 600, IBM Plex Mono, Instrument Serif), from @fontsource. | [pages.md](pages.md) |
