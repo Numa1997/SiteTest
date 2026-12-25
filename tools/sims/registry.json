@@ -356,6 +356,26 @@
    "page_url": "https://phyeinusul.com/simulations/living-scenes.html",
    "dataset_subtitle": "Rotors in oil locked by a wandering rotating field (Adler and Kuramoto): every Kaggle run",
    "dataset_about": "A lattice of small rotors, each with its own rate, in a rotating magnetic field that wanders over them: those whose rate is near the field's lock to it while it passes (Adler's equation). The scene before the simulations on the Phyein Usul home page, and Fig. 17."
+  },
+  "draw_decompose": {
+   "store": "r2",
+   "dataset": "numakoudsie/fig8-draw-decompose",
+   "dataset_title": "Fig. 8 Draw and Decompose: simulation data",
+   "model": "tools/sims/draw_decompose.py",
+   "files": [
+    "heart.bin",
+    "heart_full.bin",
+    "draw_decompose.json"
+   ],
+   "repo_files": [
+    "draw_decompose.json"
+   ],
+   "files_note": "13 files: per preset shape <shape>.bin and <shape>_full.bin, and draw_decompose.json. The live check lists what the page opens with.",
+   "pages": [],
+   "figure": "Fig. 8 Draw and Decompose",
+   "page_url": "https://phyeinusul.com/simulations/draw-decompose.html",
+   "dataset_subtitle": "Fig. 8 Draw and Decompose: every Kaggle run behind the page",
+   "dataset_about": "Six preset closed curves taken apart into 120 rotating circles by a discrete Fourier transform, and what the largest K circles draw, for every K."
   }
  }
 }

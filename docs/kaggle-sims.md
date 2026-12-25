@@ -149,6 +149,7 @@ The owner asked for one line for every simulation, not only the background scene
 **`numakoudsie/phyein-usul-simulations`** (a new notebook; the old one stays on Kaggle until the owner deletes it), data
 `public/data/scenes/<date>/` → **`public/data/sims/<sim>/<date>/`**, guide `docs/scenes-pipeline.md` → this file. The old data was
 removed and Barton's pendulums were computed again through the renamed line.
+| Fig. 8, Draw and decompose (`draw_decompose`, since 25 December 2026) | [tools/sims/draw_decompose.py](../tools/sims/draw_decompose.py) | 13 files, 11.6 MB in R2: per preset shape the coefficients and every K's errors and sums, and the K-term curve at 601 phases ([fig08-draw-decompose.md](simulations/fig08-draw-decompose.md)); a hand-drawn curve cannot be stored | not yet played by the page; the player is in a separate change |
 
 ## Large data, the GPU, and saving without clashes (23 November 2026)
 

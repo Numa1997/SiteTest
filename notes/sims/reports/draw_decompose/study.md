@@ -13,7 +13,7 @@ it. Page, lecture note and walkthrough are not touched. Over 100 MB or any GPU t
 | kept, Parseval error, measured error, kept share, outer radius, overshoot | shape, K | stored, 120 rows |
 | K-term sum at the 256 sample times, and the error at each sample | shape, K | stored |
 | K-term curve at 601 phases. Row K at phase t is also joint K of the arm chain at t | shape, K, t | stored (`<shape>_full.bin`) |
-| Arm chain, pen and trail between two of the 601 phases | t (continuous) | drawing: the page may blend two stored phases (error measured by the model) |
+| Arm chain, pen and trail between two of the 601 phases | t (continuous) | drawing: the page shows the nearest stored phase, or turns the stored arms. It must not blend two phases: that is off by up to 0.012 units (open wave, large K) |
 | Hand-drawn stroke: everything above | the visitor's drawing | **live by nature** |
 | Time per loop, zoom, pan, follow, switches, screen positions, colours, spectrum bar pixels | view | drawing |
 
@@ -28,7 +28,7 @@ The data finder offers the six presets only.
 Six presets exist (heart, star, square, figure eight, trefoil, open wave), so none is added. Zoom and time per loop change
 only the view. Axes: shape (6), K (1 … 120), sample n (0 … 255), phase i (0 … 600, t = 2πi/600).
 Per shape: `<shape>.bin` (coefficients, per-K table, sums at the samples) about 0.8 MB and `<shape>_full.bin`
-(120 × 601 × 2) 1.2 MB, both float64; `draw_decompose.json` with parameters and checks. In total about 12 MB.
+(120 × 601 × 2) 1.2 MB, both float64; `draw_decompose.json` with parameters and checks. In total 11.6 MB (computed).
 Binary layout as Fig. 3: 4 bytes `DRD1`, uint32 header length, JSON header, little-endian float64 arrays.
 
 ## Left

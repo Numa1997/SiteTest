@@ -17,6 +17,27 @@ the reader can pan, zoom (slider, wheel or pinch) and follow the pen. Readouts c
 samples with the error predicted by Parseval's theorem. The page opens on the heart
 ([L1410–1411](../../public/simulations/draw-decompose.html#L1410-L1411)).
 
+## Data computed once on Kaggle (since 25 December 2026)
+
+The page does **not** play this yet: it still computes everything in the browser. The numbers it will play, and that can be
+looked up by shape and K, are written by [tools/sims/draw_decompose.py](../../tools/sims/draw_decompose.py) and stored in
+Cloudflare R2 (simulation `draw_decompose`).
+
+| File | What is in it |
+|---|---|
+| `<shape>.bin` (heart, star, square, eight, trefoil, wave) | the preset's points, its 256 samples, the 120 coefficients sorted by radius, and for every K the kept energy, both errors, kept share, outer radius, overshoot, the K-term sum at the sample times and the error there |
+| `<shape>_full.bin` | the K-term curve at 601 phases for every K; row K at one phase is also joint K of the arm chain |
+| `draw_decompose.json` | parameters, checks, a short summary per shape (also kept in git) |
+
+A hand-drawn curve is **not** stored: it does not exist until it is drawn, so that case stays computed in the browser.
+
+Three things differ from a plain reading of the formulas. The figure eight, the square and the open wave have circles of
+equal radius; the page orders them by rounding noise, and the model records the page's order so that the stored numbers are
+the ones on screen. Between two stored phases a straight blend is off by up to 0.012 units, so a page shows the nearest
+phase or turns the stored arms. [tools/sims/test_draw_decompose.cjs](../../tools/sims/test_draw_decompose.cjs) compares
+every stored value with the page's code: 1 444 156 numbers, largest difference 6.8e-12 (a phase angle), the rest at most
+7e-13 (computed, 25 December 2026). Study: [notes/sims/reports/draw_decompose/study.md](../../notes/sims/reports/draw_decompose/study.md).
+
 ## The physics in one picture
 
 Everyday picture: a bead sliding at constant speed along a wire bent into the drawn shape; a music equaliser that

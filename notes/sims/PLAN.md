@@ -66,7 +66,7 @@ Checked page by page (which scripts each page loads, and whether they compute or
 | 5 | Fig. 5 Circular water waves | `public/simulations/water-wave.html` |
 | 6 | Fig. 6 Wave interference simulator | `public/simulations/wave-interference.html` |
 | 7 | Fig. 7 Phasor sums | `public/simulations/phasor-sums.html` |
-| 8 | Fig. 8 Draw and decompose | `public/simulations/draw-decompose.html` |
+| 8 | Fig. 8 Draw and decompose | `public/simulations/draw-decompose.html` · data model `tools/sims/draw_decompose.py` since 25 December 2026 (six preset shapes, stored in R2; the page still computes live, a hand-drawn curve always will); [study](reports/draw_decompose/study.md) |
 | 9 | Driven oscillator | `public/simulations/driven-oscillator.html` |
 | 10 | Fig. 10 Wind turbine control | `public/simulations/wind-turbine.html` |
 | 11 | Fig. 11 Double pendulum under control | `public/simulations/pendulum-control.html` |
