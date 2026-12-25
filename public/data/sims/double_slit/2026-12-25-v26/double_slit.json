@@ -1,0 +1,51 @@
+{
+ "model": "double_slit",
+ "version": 1,
+ "params": {
+  "d_px": [
+   100,
+   300,
+   1
+  ],
+  "alpha_deg": [
+   0,
+   30,
+   0.5
+  ],
+  "b_px": [
+   20,
+   80,
+   1
+  ],
+  "lambda_px": [
+   8,
+   40,
+   0.5
+  ],
+  "theta_deg": [
+   0,
+   30,
+   0.1
+  ],
+  "n_theta": 301,
+  "m_max": 5,
+  "slider_states": 48614865,
+  "geometry_states": 747921
+ },
+ "layout": "geom_bNN: L1, L2, ds float64 [d, alpha]; curve_bNN: ds float64 [d, theta]; common: see arrays",
+ "checks": {
+  "mpmath_points": 2012,
+  "mpmath_max_err_L_px": 3.922420673147436e-14,
+  "mpmath_max_err_ds_px": 9.28465043406788e-15,
+  "direct_subtraction_max_diff_px": 6.750155989720952e-14,
+  "central_max_ds_px": 0.0,
+  "fringe_points": 1505088,
+  "fringe_max_err_px": 1.4210854715202004e-14,
+  "far_field_at_1e8_px": 1.8332002582610585e-12,
+  "grid_max_ds_minus_far_px": 0.0,
+  "grating_max_err_px": 7.105427357601002e-15
+ },
+ "checks_passed": true,
+ "bytes": 47941256,
+ "wall_s": 1.2
+}

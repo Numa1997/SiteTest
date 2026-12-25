@@ -1,0 +1,664 @@
+{
+ "project": "sims",
+ "job": "double_slit",
+ "sim": "double_slit",
+ "run": "2026-12-25-v26",
+ "date": "2026-12-25",
+ "format": 1,
+ "store": "r2",
+ "source": {
+  "repo": "Numa1997/SiteTest",
+  "commit": "2b3307e5da0a1f9fca3af9a3ba6d412c9df0c57d",
+  "path": "tools/sims/double_slit.py"
+ },
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "versions": [
+  26
+ ],
+ "shards": 1,
+ "machine": {
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3"
+ },
+ "card": "cpu",
+ "libraries": {
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "jax": "0.11.1",
+  "jax_devices": [
+   "cpu:0"
+  ]
+ },
+ "checks_passed": true,
+ "grid_parts": [
+  null
+ ],
+ "files": {
+  "common.bin": {
+   "bytes": 416400,
+   "sha256": "5e0a556ab2ecbafd4554bcc4f20e1c0aa3294ff1e0d9af767f3adf96e29532bf",
+   "shard": 1
+  },
+  "curve_b20.bin": {
+   "bytes": 484360,
+   "sha256": "ac35bb90a88246985203d2a207469e2c80ac78397ee41f2491d64d97bf1f8f87",
+   "shard": 1
+  },
+  "curve_b21.bin": {
+   "bytes": 484360,
+   "sha256": "d9e0863f4887208ea9cf21a02476dce48d8495b38715e667dfac607af381be6f",
+   "shard": 1
+  },
+  "curve_b22.bin": {
+   "bytes": 484360,
+   "sha256": "f245c87ffb234a98fe575724d7d3d25f23e3a4df36ad8e6d4b168a333006c1a5",
+   "shard": 1
+  },
+  "curve_b23.bin": {
+   "bytes": 484360,
+   "sha256": "cb3c0caee5202cafc213a4d1e9c9089b29a6626fab9187f72877048d6c73ad38",
+   "shard": 1
+  },
+  "curve_b24.bin": {
+   "bytes": 484360,
+   "sha256": "5bc6613bc2949fcd1a87f1d24f5de5b00ce97f7ede6fdf0112a9d16cb84d2acb",
+   "shard": 1
+  },
+  "curve_b25.bin": {
+   "bytes": 484360,
+   "sha256": "006c7f175141f786ef5b6a7a9be5158508e5fdaa78a383c28b1865cf54b789cb",
+   "shard": 1
+  },
+  "curve_b26.bin": {
+   "bytes": 484360,
+   "sha256": "0f1b4d4b144f86135c3d405bf07b8a1bf7486ec2b88bc19369c44bb9cf0da466",
+   "shard": 1
+  },
+  "curve_b27.bin": {
+   "bytes": 484360,
+   "sha256": "a259ceb63bfd2ec5f783f3c436c8aeeb15e1b5dec12ebb0c33740e54cb52cb6e",
+   "shard": 1
+  },
+  "curve_b28.bin": {
+   "bytes": 484360,
+   "sha256": "94ff8d8fba8bb846eabfaeb5605cc5512378269fd9f6cabc8e939d5befcf1d5f",
+   "shard": 1
+  },
+  "curve_b29.bin": {
+   "bytes": 484360,
+   "sha256": "e53e74d9f2a8a706846a5a46a3edafd888c2db41de5fe4110147f1ae9a737e87",
+   "shard": 1
+  },
+  "curve_b30.bin": {
+   "bytes": 484360,
+   "sha256": "a0907f6edef8ebe17295948b48412c524232dd8005bb3f839cd81966fb825f3d",
+   "shard": 1
+  },
+  "curve_b31.bin": {
+   "bytes": 484360,
+   "sha256": "20eade96272edcabd18d88540f77187f307d07edffb0c6c4e2e964847e6830c1",
+   "shard": 1
+  },
+  "curve_b32.bin": {
+   "bytes": 484360,
+   "sha256": "6ebbd5732339fb34cb3d01933b114083daded3b1c27fb876659fd4fbd52417e6",
+   "shard": 1
+  },
+  "curve_b33.bin": {
+   "bytes": 484360,
+   "sha256": "56010b9dbdd0366e2eb2290d50aa77bc65c7ff0fe7022cbd3f9f16f69241a787",
+   "shard": 1
+  },
+  "curve_b34.bin": {
+   "bytes": 484360,
+   "sha256": "ab9f051b527f25ff97761a7445a24ec0f64d2626e22c8c25b118922e4c926360",
+   "shard": 1
+  },
+  "curve_b35.bin": {
+   "bytes": 484360,
+   "sha256": "2103301956ba1a09d3fe24c62fca44ee3f1a9d57fdb2ab379cc48d88f924d270",
+   "shard": 1
+  },
+  "curve_b36.bin": {
+   "bytes": 484360,
+   "sha256": "b712d516c027c8687894a26bf4d1e54b2c98cfb30ad43226fabd9a9443382600",
+   "shard": 1
+  },
+  "curve_b37.bin": {
+   "bytes": 484360,
+   "sha256": "98647b34b8534a8c964bf9a7d32f5af232010656a461c9b2dcaaef4d8eab1e33",
+   "shard": 1
+  },
+  "curve_b38.bin": {
+   "bytes": 484360,
+   "sha256": "02184964d49d26fe1d87ad86b3b4fc8de75d3501f547ecd04696d2b20e19a1c0",
+   "shard": 1
+  },
+  "curve_b39.bin": {
+   "bytes": 484360,
+   "sha256": "982261749838b3f71546fd1749946e7efc604440da8ffdf21e2e83884f2e999e",
+   "shard": 1
+  },
+  "curve_b40.bin": {
+   "bytes": 484360,
+   "sha256": "b5d5e0f1f3ffd7212cb25b01f735d2b6fe9347ecc2d268f687f3af2d6ced63bc",
+   "shard": 1
+  },
+  "curve_b41.bin": {
+   "bytes": 484360,
+   "sha256": "1281364b524da74d5af210a67cc43ed7b04e584205c3f70efe8fa78c5436095d",
+   "shard": 1
+  },
+  "curve_b42.bin": {
+   "bytes": 484360,
+   "sha256": "f7ae83939ace2c0a5afcc7c0e97cb62af2fa311ffd24aa42ef1e75df9ce1fdaf",
+   "shard": 1
+  },
+  "curve_b43.bin": {
+   "bytes": 484360,
+   "sha256": "bd76f86c14ab60e1d9e20c245f74251f4e00d1e3952a69dbc0b70c5134639616",
+   "shard": 1
+  },
+  "curve_b44.bin": {
+   "bytes": 484360,
+   "sha256": "5874da888350578dfcb2f9fc942700cab3728dbbf43a43287f7e3dd1f4c5461d",
+   "shard": 1
+  },
+  "curve_b45.bin": {
+   "bytes": 484360,
+   "sha256": "98138ed08a68f8b4aef79d174c39592735f0a4f403ff9529d1eaab0bad3c39da",
+   "shard": 1
+  },
+  "curve_b46.bin": {
+   "bytes": 484360,
+   "sha256": "6d3faadc7bd44e682f12e2ec370eec6c1240c1b730b864c68bcff44036b59189",
+   "shard": 1
+  },
+  "curve_b47.bin": {
+   "bytes": 484360,
+   "sha256": "a06d98c14e6657b6ac2b3663af31ad2b7190492883b75763bf8e099be63c7e49",
+   "shard": 1
+  },
+  "curve_b48.bin": {
+   "bytes": 484360,
+   "sha256": "6365b0dfd68c95a6a143702977f8795094d55c6f21a9145473a420006ec7712f",
+   "shard": 1
+  },
+  "curve_b49.bin": {
+   "bytes": 484360,
+   "sha256": "ac2c7c233c258930beba3a734ec01e318f3f359e6cdcbae018390ec3309881f8",
+   "shard": 1
+  },
+  "curve_b50.bin": {
+   "bytes": 484360,
+   "sha256": "a3e0b9884ac2214c6d4eacc318ae927b4b9aa9a6a29199ff9a470df509b3474a",
+   "shard": 1
+  },
+  "curve_b51.bin": {
+   "bytes": 484360,
+   "sha256": "225e507bfb15fe5564ed158da8f2cfe5181bcaec8744bd1149c85a23f32634db",
+   "shard": 1
+  },
+  "curve_b52.bin": {
+   "bytes": 484360,
+   "sha256": "f11532976399875c60514812c5a95eefc873974160197454a0c359bb0ebad743",
+   "shard": 1
+  },
+  "curve_b53.bin": {
+   "bytes": 484360,
+   "sha256": "9c52d92219e21298853c5beadba9ba10e66b10936f0cfda4ce225adc36f23a26",
+   "shard": 1
+  },
+  "curve_b54.bin": {
+   "bytes": 484360,
+   "sha256": "817f235e4c4d8d85d3749f1c82393f7a2ab6f4075e25c31ae3dd528a60e9464b",
+   "shard": 1
+  },
+  "curve_b55.bin": {
+   "bytes": 484360,
+   "sha256": "bc29cbc28f7d1c48724658cbf14c8bf702c5810b21b382458199725b00b931b3",
+   "shard": 1
+  },
+  "curve_b56.bin": {
+   "bytes": 484360,
+   "sha256": "2045d44e8e77da9c4751d82d1c16d8aef55bfa1390a6a9f4c2adba0787d6e20d",
+   "shard": 1
+  },
+  "curve_b57.bin": {
+   "bytes": 484360,
+   "sha256": "1d6a74d60c762ca64d32ef5d276c09bcc86253d5b43e0b1bd9ddb911da00e495",
+   "shard": 1
+  },
+  "curve_b58.bin": {
+   "bytes": 484360,
+   "sha256": "3c8ccfa8167ab231edca4a0c9f04e3f0cc1bd7b1ec134db6945d1d0d44249d8a",
+   "shard": 1
+  },
+  "curve_b59.bin": {
+   "bytes": 484360,
+   "sha256": "3001db3d5b2352a576f4e098a0616075f50295766b5f3f84d8fda97c7d73ef87",
+   "shard": 1
+  },
+  "curve_b60.bin": {
+   "bytes": 484360,
+   "sha256": "366227d774fdfbe57440421f1e7c8c0b4d88da811aa7a745f3868b884575ca56",
+   "shard": 1
+  },
+  "curve_b61.bin": {
+   "bytes": 484360,
+   "sha256": "7f098a246147c205a3cecfae85bb2e6a3437d80b1e892c9eefdf2834c6d8c50e",
+   "shard": 1
+  },
+  "curve_b62.bin": {
+   "bytes": 484360,
+   "sha256": "cf15f2cf047a135fbd76a28c5f4809b598f3dc7c7c7bbf4e42acf7a13eddfc81",
+   "shard": 1
+  },
+  "curve_b63.bin": {
+   "bytes": 484360,
+   "sha256": "eaf3bd84bb95bd673ba93681b5e9f1bc4989854482b326cabe5ad9780ca64452",
+   "shard": 1
+  },
+  "curve_b64.bin": {
+   "bytes": 484360,
+   "sha256": "7b6178948c9c87595364ccba19c107469d3eb1264526b050ae40682b67596149",
+   "shard": 1
+  },
+  "curve_b65.bin": {
+   "bytes": 484360,
+   "sha256": "bd6a696ad8a974ee77c1e5fa3678ac2875e5affe207e77a7923793292926483a",
+   "shard": 1
+  },
+  "curve_b66.bin": {
+   "bytes": 484360,
+   "sha256": "ce2ea3abbefce33c419e36386a1c182e9580e6f153d15f60a1dd086d5813e314",
+   "shard": 1
+  },
+  "curve_b67.bin": {
+   "bytes": 484360,
+   "sha256": "d3af363b05d7eb23253c887b7b45f08dc6e7b2c1672d940c956c0be32db8dba1",
+   "shard": 1
+  },
+  "curve_b68.bin": {
+   "bytes": 484360,
+   "sha256": "ba9e1ac5b9cff987e5b9be9db113868e0f529a5fe9b3bdd89d309ebe365c973a",
+   "shard": 1
+  },
+  "curve_b69.bin": {
+   "bytes": 484360,
+   "sha256": "bd4dc42bac54f400d631fd2d6e014af9f2cd8c3e0fd886bd6a582ae36f026b58",
+   "shard": 1
+  },
+  "curve_b70.bin": {
+   "bytes": 484360,
+   "sha256": "159021d9eda4277863c57f724ea3be5ecbabceee4331c64fa50188e8ef4e8987",
+   "shard": 1
+  },
+  "curve_b71.bin": {
+   "bytes": 484360,
+   "sha256": "60ef95bce76832d96f859c16efd4108c3603ed62f26d095ff1910c6d0959fc8f",
+   "shard": 1
+  },
+  "curve_b72.bin": {
+   "bytes": 484360,
+   "sha256": "d358b13fe8738a15c13b7e0f66e67b0d5c1aadcb91c655f0d143555d22b9251b",
+   "shard": 1
+  },
+  "curve_b73.bin": {
+   "bytes": 484360,
+   "sha256": "4a4d911a3b0b7bd32649aaba4be691684d16c3fe2d9f4987f221c9418998ceef",
+   "shard": 1
+  },
+  "curve_b74.bin": {
+   "bytes": 484360,
+   "sha256": "36927764cd75c7b599e8bc3bc57633bf5b2d40a4ec4cb3c81cb08f081c509e9a",
+   "shard": 1
+  },
+  "curve_b75.bin": {
+   "bytes": 484360,
+   "sha256": "4d5dc645368fea537c14e8109a53e2fae9aee4c66b08c278aa0bb81327f9f600",
+   "shard": 1
+  },
+  "curve_b76.bin": {
+   "bytes": 484360,
+   "sha256": "f24d94ff40c5320318403ef49470569cc1ee398822ca844ced2b4c996fc9306c",
+   "shard": 1
+  },
+  "curve_b77.bin": {
+   "bytes": 484360,
+   "sha256": "0b26dc50b2e7734427c25fcdddf43b5d67f98c39727e19069cb6e9d1631cca61",
+   "shard": 1
+  },
+  "curve_b78.bin": {
+   "bytes": 484360,
+   "sha256": "a7922606454635b65eb96de5db54d61a5aff1cf5bb9422b4659b10ee8cacbeb8",
+   "shard": 1
+  },
+  "curve_b79.bin": {
+   "bytes": 484360,
+   "sha256": "dcff38efcff5712f5ed50f7f4dbb5adcb8f5c95a1ad44dbe79ed60e827347b7a",
+   "shard": 1
+  },
+  "curve_b80.bin": {
+   "bytes": 484360,
+   "sha256": "cb9246be21cfd1d4020bcecdc046e9367d1014ff59105ebbf4b4a4df67c9c352",
+   "shard": 1
+  },
+  "double_slit.json": {
+   "bytes": 946,
+   "sha256": "6dc91887a2f5a2b127fbac75d3c6b1a0f7c5e62d89e9c5658b345b898091fc94",
+   "shard": 1
+  },
+  "geom_b20.bin": {
+   "bytes": 294736,
+   "sha256": "dc54e7998525a26216c828c449d0304196703e63aa36298e51baf2bfc8974532",
+   "shard": 1
+  },
+  "geom_b21.bin": {
+   "bytes": 294736,
+   "sha256": "3a564620816616738a3df74eac19c10bbce4f5e950c48440117ef23efbe5d7ee",
+   "shard": 1
+  },
+  "geom_b22.bin": {
+   "bytes": 294736,
+   "sha256": "111c9fcd5c5aaca1033f15d6acf0bb91d3c2d180762484aeb6bf5bb2dd720f01",
+   "shard": 1
+  },
+  "geom_b23.bin": {
+   "bytes": 294736,
+   "sha256": "7400786b28663bb7fa10f3b53e5cd8054f823799896af73019791fd208d23245",
+   "shard": 1
+  },
+  "geom_b24.bin": {
+   "bytes": 294736,
+   "sha256": "efbafda80c8c3a8a6b3eb281a4826fd058de21249cd29b56ba4e33afca61afd0",
+   "shard": 1
+  },
+  "geom_b25.bin": {
+   "bytes": 294736,
+   "sha256": "11432e03d4d00c9510536fdcba3913c0e6e09525d40a56f8ef9293ef79da3f70",
+   "shard": 1
+  },
+  "geom_b26.bin": {
+   "bytes": 294736,
+   "sha256": "efbfe76d8ea5bc60c689b10960ca7a540e3f514e8b98ff4d3b279e2029eee1ef",
+   "shard": 1
+  },
+  "geom_b27.bin": {
+   "bytes": 294736,
+   "sha256": "645b4454701f1e390e27d26b3b06a1839cfab67ec9e48fd8e25117eaec250b4c",
+   "shard": 1
+  },
+  "geom_b28.bin": {
+   "bytes": 294736,
+   "sha256": "ebedde9310971ce247efb2c3a499e2d4eba977a338550e9535fff0bfdce011e6",
+   "shard": 1
+  },
+  "geom_b29.bin": {
+   "bytes": 294736,
+   "sha256": "6b49aae9cff35140a7ddf9cad0e4d6945565b35f425fb4e4a811aac344ab004e",
+   "shard": 1
+  },
+  "geom_b30.bin": {
+   "bytes": 294736,
+   "sha256": "25362073e3b034a067a437b99abf693631f53c7b168e951f45c67c286b360afc",
+   "shard": 1
+  },
+  "geom_b31.bin": {
+   "bytes": 294736,
+   "sha256": "98849cea28376b58023748cc5d839046fec68a8bb94d2d9682c6ac5af2efbdf4",
+   "shard": 1
+  },
+  "geom_b32.bin": {
+   "bytes": 294736,
+   "sha256": "b9c9235a2741b4f9f7165f93ef97c695170537aaaa21602b201ec34ca73d3db6",
+   "shard": 1
+  },
+  "geom_b33.bin": {
+   "bytes": 294736,
+   "sha256": "4366231d110b13c2fc3f6490fbcfff1ae5a8e949eb49a45fa51491b400928710",
+   "shard": 1
+  },
+  "geom_b34.bin": {
+   "bytes": 294736,
+   "sha256": "14c6518313e3e7b6ccec530bb1239f46dcc4a38025ff5982e59938eafc689adb",
+   "shard": 1
+  },
+  "geom_b35.bin": {
+   "bytes": 294736,
+   "sha256": "57661e93386a0cfd109f100d4fbb51f7816e236da47c07434f8ba3719b17c6a0",
+   "shard": 1
+  },
+  "geom_b36.bin": {
+   "bytes": 294736,
+   "sha256": "b29f91aec16bda2b3982831c6df4cb40afb19dfd1bb40768a1af44ff562f02c8",
+   "shard": 1
+  },
+  "geom_b37.bin": {
+   "bytes": 294736,
+   "sha256": "a34056734e597973ff3409a3562ced56f7880170cbc0ddc373b1163b03a4b3f0",
+   "shard": 1
+  },
+  "geom_b38.bin": {
+   "bytes": 294736,
+   "sha256": "9736f3a75adab8aaf7a6286af88aca88dec7f8d0f3c9919c7fad05110fa1c445",
+   "shard": 1
+  },
+  "geom_b39.bin": {
+   "bytes": 294736,
+   "sha256": "753e58e33271c4c2597b88c8f80f68042f70f9a78307adb1592a0d1f5f488a4b",
+   "shard": 1
+  },
+  "geom_b40.bin": {
+   "bytes": 294736,
+   "sha256": "8ae61f0ff2cc0c0bfc2d90f90ef9f1e4beca6f0db6e0546251e86354798443a6",
+   "shard": 1
+  },
+  "geom_b41.bin": {
+   "bytes": 294736,
+   "sha256": "d6dd535d48ec33bd35b671543d73b09f2aa9a04d700d86e1d8ff878afb204c0f",
+   "shard": 1
+  },
+  "geom_b42.bin": {
+   "bytes": 294736,
+   "sha256": "72d24c8395f938cf9763103c529ff1f3e971418b5eebc4fc7b14c8ed5304208d",
+   "shard": 1
+  },
+  "geom_b43.bin": {
+   "bytes": 294736,
+   "sha256": "5ff8bb1cc74feb5d0c24d3e9ed7bf293bd7199f6ff917fc0765cc5ee31dc0968",
+   "shard": 1
+  },
+  "geom_b44.bin": {
+   "bytes": 294736,
+   "sha256": "44f7b91af0400a75652ab85d7656561220d0ee2a04b36b352fd1458ca74f1f07",
+   "shard": 1
+  },
+  "geom_b45.bin": {
+   "bytes": 294736,
+   "sha256": "7dcfa22a56a840495723c113970d5de9823e0546cf241cc1133d80c835370f8b",
+   "shard": 1
+  },
+  "geom_b46.bin": {
+   "bytes": 294736,
+   "sha256": "7184f24785d09c8b09a7b11da9d78213176e80bca4a14923a3f96952a305cf43",
+   "shard": 1
+  },
+  "geom_b47.bin": {
+   "bytes": 294736,
+   "sha256": "20d5059008aa4db8cbdbb586826fc806662e82f71cb1fac4db062fbac17ab19e",
+   "shard": 1
+  },
+  "geom_b48.bin": {
+   "bytes": 294736,
+   "sha256": "05166b99f44c21a185131c8867da4a3af2f4d291951011e4bab8e7c65de22984",
+   "shard": 1
+  },
+  "geom_b49.bin": {
+   "bytes": 294736,
+   "sha256": "380ae6fe4147eb8b3e0e27f2cbfcbfa257937867e26c3c5077d0b8457bb2f4d1",
+   "shard": 1
+  },
+  "geom_b50.bin": {
+   "bytes": 294736,
+   "sha256": "547e7cf3325add7bf88d9ec77b57b37703fd997a4c70b123b12f16fd8411023d",
+   "shard": 1
+  },
+  "geom_b51.bin": {
+   "bytes": 294736,
+   "sha256": "93c6e20cdb1d571aefa2ba96654b11ba5a82759c88b5489d4586dd63a777ac37",
+   "shard": 1
+  },
+  "geom_b52.bin": {
+   "bytes": 294736,
+   "sha256": "50c53326791b4bacba72f5e8aab89c3ee3f3e8ac93d09db948ef61b7f568e22d",
+   "shard": 1
+  },
+  "geom_b53.bin": {
+   "bytes": 294736,
+   "sha256": "76f24a7c37b50cd834012f45505df060ba6b5cb9b0fef4ecbe1484746bd9e365",
+   "shard": 1
+  },
+  "geom_b54.bin": {
+   "bytes": 294736,
+   "sha256": "8d0abe3731daa3fa4f8461bcd0f753a35a8e3f2a22ff7bc2e8161d985411cfac",
+   "shard": 1
+  },
+  "geom_b55.bin": {
+   "bytes": 294736,
+   "sha256": "9a5282042fc3952086bbb38559bf20c1ade65ee774734fde7e34aab31f87fc65",
+   "shard": 1
+  },
+  "geom_b56.bin": {
+   "bytes": 294736,
+   "sha256": "0e4d971e3b31371a5e1e11e2f7ec3df45b404998b071177904e6f4846da01d93",
+   "shard": 1
+  },
+  "geom_b57.bin": {
+   "bytes": 294736,
+   "sha256": "1099e7daa6388ab3a9e9fd476f88a84bcfab641fb3ed5e86822d2fdddd829764",
+   "shard": 1
+  },
+  "geom_b58.bin": {
+   "bytes": 294736,
+   "sha256": "f2b352575b6f47a215dc596515a88ac1e08ba99bff53a1c6571523dd032c9dec",
+   "shard": 1
+  },
+  "geom_b59.bin": {
+   "bytes": 294736,
+   "sha256": "fe3a9c8d0fa0f04212707b9bba4039a0ba234caf2e7b06e6dd6264e00a4ab3b0",
+   "shard": 1
+  },
+  "geom_b60.bin": {
+   "bytes": 294736,
+   "sha256": "3399b02675c8966771c014a609529362c004f3c510c03f6f364077dd80a682ac",
+   "shard": 1
+  },
+  "geom_b61.bin": {
+   "bytes": 294736,
+   "sha256": "833525a529f373e7a4ab457d4b8e8e6997d138e014661358e4cb32981e5abd6c",
+   "shard": 1
+  },
+  "geom_b62.bin": {
+   "bytes": 294736,
+   "sha256": "1605d0fa6fbaa4e8224f922a5dd9519d825f0d75279d6febd69e286a5e7065a4",
+   "shard": 1
+  },
+  "geom_b63.bin": {
+   "bytes": 294736,
+   "sha256": "1b06c06b1218453e7696d838a5f2d6518abbf5e92e970d51aa4ae5c7808326dd",
+   "shard": 1
+  },
+  "geom_b64.bin": {
+   "bytes": 294736,
+   "sha256": "2b1b3d610ffa0e69cf9d1126c43615855f4bc7265d1878f9f67959addfd34650",
+   "shard": 1
+  },
+  "geom_b65.bin": {
+   "bytes": 294736,
+   "sha256": "fb2644704ff71026578f5d23411dffb6d6091c74be460448c3d8d12d2b78984a",
+   "shard": 1
+  },
+  "geom_b66.bin": {
+   "bytes": 294736,
+   "sha256": "fbb77ada0e9ef646ff833bf8468137db90a63e5ce1f746807ddb62ba13c084db",
+   "shard": 1
+  },
+  "geom_b67.bin": {
+   "bytes": 294736,
+   "sha256": "fef9a9cd4e43e37510cb3a334806c8d4b5721541e12345d90778bde614002f26",
+   "shard": 1
+  },
+  "geom_b68.bin": {
+   "bytes": 294736,
+   "sha256": "951ebde3fadc81481cb2d1c02da587c2abe3b6827d9cd4d287bdc2f283664c04",
+   "shard": 1
+  },
+  "geom_b69.bin": {
+   "bytes": 294736,
+   "sha256": "1063ce712416d9713cc960e9c1de241e7d5936bd9f39b0d9d4b2a351166c78d4",
+   "shard": 1
+  },
+  "geom_b70.bin": {
+   "bytes": 294736,
+   "sha256": "6c84274140185fb2fa1e151f94abfb9f05094e304ac47e0b1f932b72e997dbf7",
+   "shard": 1
+  },
+  "geom_b71.bin": {
+   "bytes": 294736,
+   "sha256": "35627a50babcf88a1f49e53e0e616fa3bab159ed109643ac873a3b72e115d4cf",
+   "shard": 1
+  },
+  "geom_b72.bin": {
+   "bytes": 294736,
+   "sha256": "c7a335dc05b800d82e744e2fd22ef4306bd8162b0deb622ff6eca6a9fc756578",
+   "shard": 1
+  },
+  "geom_b73.bin": {
+   "bytes": 294736,
+   "sha256": "25a0c7c6920efe03720a0f11e5e5f65da101b28fa177c8f9dbaa6382000e777f",
+   "shard": 1
+  },
+  "geom_b74.bin": {
+   "bytes": 294736,
+   "sha256": "6ca961f00a404385a3865aae2102a565dbdf9f3fc9a5ac4fe0fc518d159f71fe",
+   "shard": 1
+  },
+  "geom_b75.bin": {
+   "bytes": 294736,
+   "sha256": "ea014143b506734934ecb37f25b51806e3520a2d2cbba117b5846bf004cb57ba",
+   "shard": 1
+  },
+  "geom_b76.bin": {
+   "bytes": 294736,
+   "sha256": "b0dd403b7f363c2c6a41bfb393c75d375080670d9bed1f8073453885c196d258",
+   "shard": 1
+  },
+  "geom_b77.bin": {
+   "bytes": 294736,
+   "sha256": "b4756a6a9ae701e0908e7391a8f087717e85b0b73d8aee08c870fee57f41c86f",
+   "shard": 1
+  },
+  "geom_b78.bin": {
+   "bytes": 294736,
+   "sha256": "7cd14b884d4b6638a992d3d427b608bafaa9b9d3cb7784009528998767e82878",
+   "shard": 1
+  },
+  "geom_b79.bin": {
+   "bytes": 294736,
+   "sha256": "a62afa3dfb65f135e554eb3be2797343297893ebb9c260f5f073a9bd4337c03b",
+   "shard": 1
+  },
+  "geom_b80.bin": {
+   "bytes": 294736,
+   "sha256": "c5ae19b89f18daf678c88155217f0351b359693befa3183ac9835f5c22baefea",
+   "shard": 1
+  }
+ },
+ "wall_s": 11.0,
+ "collected": "2026-12-25T22:32:25+00:00"
+}
