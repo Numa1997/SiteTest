@@ -184,7 +184,7 @@ Line numbers link into `water-wave.html`.
 | Show orbits | `orbits` | on ([:60](../../public/simulations/water-wave.html#L60)) | Orbit circles drawn when on and $r s > 1.2$ ([:749](../../public/simulations/water-wave.html#L749)); stored as `orbits`. |
 | Deep-water dispersion ω² = gk | `disp` | on ([:61](../../public/simulations/water-wave.html#L61)) | `f()` uses the dispersion relation; `couple()` sets and disables the frequency slider ([:644-652](../../public/simulations/water-wave.html#L644-L652)). |
 | Amplitude a (orbit radius) | `amp` | 5–50 px, step 1, default 24 ([:68](../../public/simulations/water-wave.html#L68)) | $A$; $a = \min(A, 0.9/k)$; calls `readouts()`. |
-| Wavelength λ | `lambda` | 120–400 px, step 5, default 260 ([:72](../../public/simulations/water-wave.html#L72)) | $k$; calls `couple()`. |
+| Wavelength λ | `lambda` | 120–400 px, step 0.1, default 260 ([:72](../../public/simulations/water-wave.html#L72)) | $k$; calls `couple()`. |
 | Frequency f | `freq` | 0.1–1.5 Hz, step 0.01, default 0.5 ([:76](../../public/simulations/water-wave.html#L76)); set to 0.77 at load by `couple()` | Used only with dispersion off; calls `readouts()`. |
 | Particles per layer | `count` | 8–36, step 1, default 18 ([:84](../../public/simulations/water-wave.html#L84)) | $N$, read by `draw()` every frame; no callback. |
 | Depth layers | `layers` | 1–5, step 1, default 5 ([:88](../../public/simulations/water-wave.html#L88)) | $L$ in `draw()`; the deepest-orbit readout; calls `readouts()`. |
