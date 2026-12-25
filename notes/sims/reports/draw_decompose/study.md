@@ -31,5 +31,8 @@ Per shape: `<shape>.bin` (coefficients, per-K table, sums at the samples) about 
 (120 × 601 × 2) 1.2 MB, both float64; `draw_decompose.json` with parameters and checks. In total 11.6 MB (computed).
 Binary layout as Fig. 3: 4 bytes `DRD1`, uint32 header length, JSON header, little-endian float64 arrays.
 
-## Left
-Model and local checks → pull request and Kaggle run → check stored values against the page → theory.md. Then stop.
+## State (25 December 2026)
+Computed on Kaggle (notebook version 28, code 17a19fc, run `2026-12-25-v28`, 13 files, 11 575 730 bytes in R2), live check
+passed. The 12 `.bin` files have the same SHA-256 as the files compared locally with the page's code (largest difference
+6.8e-12 over 1 444 156 numbers); `draw_decompose.json` differs only in its wall time. theory.md is written.
+Left: the page player and data finder, after Fig. 3 has been judged.
