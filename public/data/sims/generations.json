@@ -7043,6 +7043,158 @@
    "dataset_paths": [
     "phyein-usul-simulations/v26/"
    ]
+  },
+  {
+   "sim": "transverse_longitudinal",
+   "date": "2026-12-25",
+   "run": "2026-12-25-v27",
+   "version": 27,
+   "versions": [
+    27
+   ],
+   "notebook": "numakoudsie/phyein-usul-simulations",
+   "commit": "fb47bb898b8a5662c2bb6e56cee082e1ffc74ea6",
+   "format": 1,
+   "store": "r2",
+   "shards": 1,
+   "index": "transverse_longitudinal/2026-12-25-v27/index-transverse_longitudinal.json",
+   "files": {
+    "common.bin": {
+     "bytes": 67600,
+     "sha256": "27f207aaeaff5e897b512d2af419cef3223d332e0aa62cfa0ab8a7f93739f722"
+    },
+    "kx_100.bin": {
+     "bytes": 1719960,
+     "sha256": "6eef5cb8e8024d90469180a936751e7ab77746cb33fd76ee7c4832105f7dc059"
+    },
+    "kx_110.bin": {
+     "bytes": 1719960,
+     "sha256": "58552185ce35062aa6f4405b0f3bf0ef04ecf87a1000243a54e5c506f5ca2e2a"
+    },
+    "kx_120.bin": {
+     "bytes": 1719960,
+     "sha256": "28332e923262bd4796ab6dd474226661fdfeffaeeafc7bc00b9298332c96ccb3"
+    },
+    "kx_130.bin": {
+     "bytes": 1719960,
+     "sha256": "5199862215cf1196352f669411fa61e9322689524805f99268e5842edafa72ab"
+    },
+    "kx_140.bin": {
+     "bytes": 1719960,
+     "sha256": "9bef9bafc652d7e3b9a8aa5c39d6f32067bed4f534b3a6428159fe62e189ad7d"
+    },
+    "kx_150.bin": {
+     "bytes": 1719960,
+     "sha256": "03921b9ac8a579563dff5832e782be0202b53033a000faf4303ead37c9131e39"
+    },
+    "kx_160.bin": {
+     "bytes": 1719960,
+     "sha256": "1680184003cd09382dfe5596b927436a19c14e1fc8e578ab203abbf4423f6191"
+    },
+    "kx_170.bin": {
+     "bytes": 1719960,
+     "sha256": "7ec3e1774419fe45339071925edbb99773c672e6405dc22cfd2fc66dc7909173"
+    },
+    "kx_180.bin": {
+     "bytes": 1719960,
+     "sha256": "31720ed2869205538e623dd00e6d4ddd5b662656700ea4953dfe8a96f3c2db2c"
+    },
+    "kx_190.bin": {
+     "bytes": 1719960,
+     "sha256": "be890d1b452b29434457e159fd4a310ae5e033b2c2f0a7c891e0002ed09b9da5"
+    },
+    "kx_200.bin": {
+     "bytes": 1719960,
+     "sha256": "a9b40297a85f8c96d47bf54ef7f2b27c4551cf3ed8d4fd1192e0f9b2c9f62e69"
+    },
+    "kx_210.bin": {
+     "bytes": 1719960,
+     "sha256": "72f7e4f5269feb5c50ea5f5a39e2c3b2c6290fa6e59bc076ccd73ee3757e233f"
+    },
+    "kx_220.bin": {
+     "bytes": 1719960,
+     "sha256": "2ef6dddeb0606b938086d2158dbfb295891213e945ecc742ef66729e7012de46"
+    },
+    "kx_230.bin": {
+     "bytes": 1719960,
+     "sha256": "5dfcc9095a51a534a1d199fce1dfb6bcd397049438f88c33515820f728d83b9e"
+    },
+    "kx_240.bin": {
+     "bytes": 1719960,
+     "sha256": "15d6c7fdbe31d0e2b42015635c99f0c4302cc3aeaee5f86a704447ee70f9d03a"
+    },
+    "kx_250.bin": {
+     "bytes": 1719960,
+     "sha256": "b699ba4663164cb61636ed06a624067c999cb257c33c2dbc0400c24bad262fc9"
+    },
+    "kx_260.bin": {
+     "bytes": 1719960,
+     "sha256": "53a73572169db74f1ca0b7c36737d9b8c8983ec14d011510e4d32af35e546eeb"
+    },
+    "kx_270.bin": {
+     "bytes": 1719960,
+     "sha256": "a24168b157bcbb1245288dd6d7c7a65604ca2573ce442f4161eb1221746cd8b6"
+    },
+    "kx_280.bin": {
+     "bytes": 1719960,
+     "sha256": "3555ffd820002bc04f413e277b462f03661f3be3c66e622b500e6a3d84d8ed14"
+    },
+    "kx_290.bin": {
+     "bytes": 1719960,
+     "sha256": "6a2da3810c6ed58f74339080ca4e66480f58eb04a7cdba1fedf3537b89b57af3"
+    },
+    "kx_300.bin": {
+     "bytes": 1719960,
+     "sha256": "af9c4bbc784268e35f3a338ee36393cf5448262e1108f6d5211723ed0a78dc1a"
+    },
+    "kx_310.bin": {
+     "bytes": 1719960,
+     "sha256": "1c8ea77f7f1aa732519cf02c089073e420778913b18393624cbcc994c15ba3c9"
+    },
+    "kx_320.bin": {
+     "bytes": 1719960,
+     "sha256": "63c3c00d218f37bf508e550afe53af3c9d3325e7dad9ab8bcaa5d4c0950e1d95"
+    },
+    "kx_330.bin": {
+     "bytes": 1719960,
+     "sha256": "962d0af78be015c453ddea00a161904d91c0aa6cd1ea276aa0a535f29b249078"
+    },
+    "kx_340.bin": {
+     "bytes": 1719960,
+     "sha256": "e15cee0e34d26cc3e4b43bdd828985f464bb03d7761f9d83dac324260f6503fa"
+    },
+    "kx_350.bin": {
+     "bytes": 1719960,
+     "sha256": "ca98f8f10262aa44be41e61e7294ee88eeab8e5ccdc19070dda5440cb098171e"
+    },
+    "kx_360.bin": {
+     "bytes": 1719960,
+     "sha256": "0ce984f63d1f3ccff97812f7c43bbf57c091040a6ad4a005def399418383b52c"
+    },
+    "kx_370.bin": {
+     "bytes": 1719960,
+     "sha256": "f2d5dd13f031bbf2472b1efcee389568e32c6e63a7a2e17abb6e80ebdc58fb30"
+    },
+    "kx_380.bin": {
+     "bytes": 1719960,
+     "sha256": "8ba17bb7e074be5a2386093bb0e351c161084e198864b4a2ba207d8304a2402d"
+    },
+    "kx_390.bin": {
+     "bytes": 1737152,
+     "sha256": "b8f5c792fe71dcd6bffe5f28dca7fe6a2a2f1c6803f329970105c956835a42a9"
+    },
+    "transverse_longitudinal.json": {
+     "bytes": 1042,
+     "sha256": "93341cb2f658d4d636fc957254fc36015b897c050925fd235e42021507e2c572"
+    }
+   },
+   "gpu": false,
+   "wall_s": 16.9,
+   "collected": "2026-12-25T22:41:51+00:00",
+   "dataset": "numakoudsie/fig4-transverse-longitudinal",
+   "dataset_paths": [
+    "phyein-usul-simulations/v27/"
+   ]
   }
  ]
 }

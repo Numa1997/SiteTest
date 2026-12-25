@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3451 files, 180.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3453 files, 180.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -16,7 +16,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Walkthroughs](#walkthroughs) | 36 |
 | [Ledgers of the data panel](#ledgers-of-the-data-panel) | 5 |
 | [Shared scripts](#shared-scripts) | 48 |
-| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 100 |
+| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 102 |
 | [Stylesheets](#stylesheets) | 20 |
 | [KaTeX](#katex) | 24 |
 | [three.js](#threejs) | 3 |
@@ -442,7 +442,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/data/sims/double_pendulum_smoke/2026-11-23/index-double_pendulum_smoke.json`](../public/data/sims/double_pendulum_smoke/2026-11-23/index-double_pendulum_smoke.json) | 678 B | Simulation data computed on Kaggle on 2026-11-23: provenance of the double_pendulum_smoke run (notebook, commit, machine, files with SHA-256). | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/double_slit/2026-12-25-v26/double_slit.json`](../public/data/sims/double_slit/2026-12-25-v26/double_slit.json) | 946 B | Small summary file of the double_slit run of 2026-12-25 (Kaggle notebook version 26) kept in the repository (registry "repo_files"); every file of the run is also in R2. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/double_slit/2026-12-25-v26/index-double_slit.json`](../public/data/sims/double_slit/2026-12-25-v26/index-double_slit.json) | 18.2 kB | Index of the double_slit run of 2026-12-25 (Kaggle notebook version 26): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/double_slit/2026-12-25-v26/. | [kaggle-sims.md](kaggle-sims.md) |
-| [`public/data/sims/generations.json`](../public/data/sims/generations.json) | 235.0 kB | Simulation data computed on Kaggle: one entry per simulation and date, with the Kaggle notebook, version, code commit and each file's SHA-256; written by tools/sims/pipeline.py. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/generations.json`](../public/data/sims/generations.json) | 239.9 kB | Simulation data computed on Kaggle: one entry per simulation and date, with the Kaggle notebook, version, code commit and each file's SHA-256; written by tools/sims/pipeline.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/sims_smoke/2026-11-30-v19/index-sims_smoke.json`](../public/data/sims/sims_smoke/2026-11-30-v19/index-sims_smoke.json) | 1.1 kB | Index of the sims_smoke run of 2026-11-30 (Kaggle notebook version 19): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/sims_smoke/2026-11-30-v19/. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/spinners/2026-11-26/index-spinners.json`](../public/data/sims/spinners/2026-11-26/index-spinners.json) | 2.3 kB | Simulation data computed on Kaggle on 2026-11-26: provenance of the spinners run (notebook, commit, machine, files with SHA-256). | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/spinners/2026-11-26/spinners.json`](../public/data/sims/spinners/2026-11-26/spinners.json) | 19.5 kB | Simulation data computed on Kaggle on 2026-11-26: parameters and checks of the spinners model run. | [kaggle-sims.md](kaggle-sims.md) |
@@ -457,6 +457,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/data/sims/status/spinners.json`](../public/data/sims/status/spinners.json) | 816 B | Where the engine’s newest run of spinners stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/transverse_longitudinal.json`](../public/data/sims/status/transverse_longitudinal.json) | 807 B | Where the engine’s newest run of transverse_longitudinal stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/windpend.json`](../public/data/sims/status/windpend.json) | 816 B | Where the engine’s newest run of windpend stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/transverse_longitudinal/2026-12-25-v27/index-transverse_longitudinal.json`](../public/data/sims/transverse_longitudinal/2026-12-25-v27/index-transverse_longitudinal.json) | 5.3 kB | Index of the transverse_longitudinal run of 2026-12-25 (Kaggle notebook version 27): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/transverse_longitudinal/2026-12-25-v27/. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/transverse_longitudinal/2026-12-25-v27/transverse_longitudinal.json`](../public/data/sims/transverse_longitudinal/2026-12-25-v27/transverse_longitudinal.json) | 1.0 kB | Small summary file of the transverse_longitudinal run of 2026-12-25 (Kaggle notebook version 27) kept in the repository (registry "repo_files"); every file of the run is also in R2. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/wave_interference2/2026-11-23/index-wave_interference2.json`](../public/data/sims/wave_interference2/2026-11-23/index-wave_interference2.json) | 37.8 kB | Simulation data computed on Kaggle on 2026-11-23: provenance of the wave_interference2 run (notebook, commit, machine, files with SHA-256). | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/wave_interference2/2026-11-23/wave_interference2.json`](../public/data/sims/wave_interference2/2026-11-23/wave_interference2.json) | 11.3 kB | Simulation data computed on Kaggle on 2026-11-23: parameters and checks of the wave_interference2 model run. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/windpend/2026-11-25/index-windpend.json`](../public/data/sims/windpend/2026-11-25/index-windpend.json) | 883 B | Simulation data computed on Kaggle on 2026-11-25: provenance of the windpend run (notebook, commit, machine, files with SHA-256). | [kaggle-sims.md](kaggle-sims.md) |
