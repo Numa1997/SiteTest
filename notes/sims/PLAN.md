@@ -63,10 +63,10 @@ Checked page by page (which scripts each page loads, and whether they compute or
 | 2 | Fig. 2 Double pendulum chaos | `public/simulations/Double Pendulum.html` · **flip-time films from Kaggle since 3 December 2026** (Fig. 2b, five curves through the parameter space, stored in R2; the live figure still computes in the browser, by the user's rule for chaotic simulations, [chaos-and-storage.md](chaos-and-storage.md)); [state](reports/double_pendulum/state.md) |
 | 3 | Fig. 3 Double-slit interference | `public/simulations/Interactive Double-Slit Experiment Visualization.html` |
 | 4 | Fig. 4 Transverse and longitudinal waves | `public/simulations/Transverse and longitudinal waves.html` · data model `tools/sims/transverse_longitudinal.py` (R2); the page still computes live |
-| 5 | Fig. 5 Circular water waves | `public/simulations/water-wave.html` |
+| 5 | Fig. 5 Circular water waves | `public/simulations/water-wave.html` · data model `tools/sims/water_wave.py` (25 December 2026, stored in R2); the page still computes in the browser ([study](reports/water_wave/study.md)) |
 | 6 | Fig. 6 Wave interference simulator | `public/simulations/wave-interference.html` |
 | 7 | Fig. 7 Phasor sums | `public/simulations/phasor-sums.html` |
-| 8 | Fig. 8 Draw and decompose | `public/simulations/draw-decompose.html` |
+| 8 | Fig. 8 Draw and decompose | `public/simulations/draw-decompose.html` · data model `tools/sims/draw_decompose.py` since 25 December 2026 (six preset shapes, stored in R2; the page still computes live, a hand-drawn curve always will); [study](reports/draw_decompose/study.md) |
 | 9 | Driven oscillator | `public/simulations/driven-oscillator.html` |
 | 10 | Fig. 10 Wind turbine control | `public/simulations/wind-turbine.html` |
 | 11 | Fig. 11 Double pendulum under control | `public/simulations/pendulum-control.html` |
