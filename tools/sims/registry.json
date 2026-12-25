@@ -2,6 +2,27 @@
  "about": "Registry of the simulations whose data is computed once on Kaggle: which files each model writes, and which live pages play them. Only names listed here are ever sent to Kaggle. tools/sims/verify_live.py reads it to check the live site after every run (docs/kaggle-sims.md, step 10).",
  "site": "https://phyeinusul.com",
  "sims": {
+  "double_slit": {
+   "store": "r2",
+   "dataset": "numakoudsie/fig3-double-slit",
+   "dataset_title": "Fig. 3 Double Slit: simulation data",
+   "model": "tools/sims/double_slit.py",
+   "files": [
+    "common.bin",
+    "geom_b40.bin",
+    "curve_b40.bin",
+    "double_slit.json"
+   ],
+   "repo_files": [
+    "double_slit.json"
+   ],
+   "files_note": "123 files: common.bin, and per slit separation b one geom_bNN.bin and one curve_bNN.bin. The live check lists what the page opens with.",
+   "pages": [],
+   "figure": "Fig. 3 Double-Slit Interference",
+   "page_url": "https://phyeinusul.com/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html",
+   "dataset_subtitle": "Fig. 3 Double-Slit Interference: every Kaggle run behind the page",
+   "dataset_about": "Two slits and one point: the two path lengths, their difference for every slider setting, and the difference along the directions of the far-field pattern."
+  },
   "barton": {
    "store": "r2",
    "dataset": "numakoudsie/phyein-usul-barton",
