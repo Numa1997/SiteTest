@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3450 files, 180.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3451 files, 180.7 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -16,7 +16,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Walkthroughs](#walkthroughs) | 36 |
 | [Ledgers of the data panel](#ledgers-of-the-data-panel) | 5 |
 | [Shared scripts](#shared-scripts) | 48 |
-| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 99 |
+| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 100 |
 | [Stylesheets](#stylesheets) | 20 |
 | [KaTeX](#katex) | 24 |
 | [three.js](#threejs) | 3 |
@@ -455,6 +455,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/data/sims/status/double_slit.json`](../public/data/sims/status/double_slit.json) | 890 B | Where the engine’s newest run of double_slit stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/sims_smoke.json`](../public/data/sims/status/sims_smoke.json) | 886 B | Where the engine’s newest run of sims_smoke stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/spinners.json`](../public/data/sims/status/spinners.json) | 816 B | Where the engine’s newest run of spinners stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/status/transverse_longitudinal.json`](../public/data/sims/status/transverse_longitudinal.json) | 765 B | Where the engine’s newest run of transverse_longitudinal stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/windpend.json`](../public/data/sims/status/windpend.json) | 816 B | Where the engine’s newest run of windpend stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/wave_interference2/2026-11-23/index-wave_interference2.json`](../public/data/sims/wave_interference2/2026-11-23/index-wave_interference2.json) | 37.8 kB | Simulation data computed on Kaggle on 2026-11-23: provenance of the wave_interference2 run (notebook, commit, machine, files with SHA-256). | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/wave_interference2/2026-11-23/wave_interference2.json`](../public/data/sims/wave_interference2/2026-11-23/wave_interference2.json) | 11.3 kB | Simulation data computed on Kaggle on 2026-11-23: parameters and checks of the wave_interference2 model run. | [kaggle-sims.md](kaggle-sims.md) |
