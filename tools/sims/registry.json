@@ -23,6 +23,26 @@
    "dataset_subtitle": "Fig. 3 Double-Slit Interference: every Kaggle run behind the page",
    "dataset_about": "Two slits and one point: the two path lengths, their difference for every slider setting, and the difference along the directions of the far-field pattern."
   },
+  "water_wave": {
+   "store": "r2",
+   "dataset": "numakoudsie/fig5-water-waves",
+   "dataset_title": "Fig. 5 Water Waves: simulation data",
+   "model": "tools/sims/water_wave.py",
+   "files": [
+    "common.bin",
+    "amp.bin",
+    "free.bin",
+    "water_wave.json"
+   ],
+   "repo_files": [
+    "water_wave.json"
+   ],
+   "pages": [],
+   "figure": "Fig. 5 Circular Water Waves",
+   "page_url": "https://phyeinusul.com/simulations/water-wave.html",
+   "dataset_subtitle": "Fig. 5 Circular Water Waves: every Kaggle run behind the page",
+   "dataset_about": "A deep-water wave: wave number, frequency, period, speeds and orbit decay with depth for every wavelength setting, and what follows from the amplitude and from an overridden frequency."
+  },
   "barton": {
    "store": "r2",
    "dataset": "numakoudsie/phyein-usul-barton",
