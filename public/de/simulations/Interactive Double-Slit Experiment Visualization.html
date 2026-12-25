@@ -27,9 +27,10 @@
         }
         .verdict { font-family: var(--tex); font-style: italic; font-size: 17px; color: var(--accent); margin: 0; }
     </style>
+    <link rel="stylesheet" href="../../styles/finder.css" data-played="double_slit">
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/Interactive Double-Slit Experiment Visualization.html, commit 8e9ecf1a" />
+    <meta name="translated-from" content="English public/simulations/Interactive Double-Slit Experiment Visualization.html, commit c61756ab+" />
   </head>
 <body>
     <header class="sim-top">
@@ -546,6 +547,10 @@
     <script src="../../scripts/fold.js"></script>
     <script src="../../scripts/sim.js"></script>
     <script src="../../scripts/dataset.js"></script><script src="../../scripts/curve.js"></script>
+    <script src="../../scripts/simdata.js" data-played="double_slit"></script>
+    <script src="../../scripts/finder.js" data-played="double_slit"></script>
+    <script src="../../scripts/player.js" data-played="double_slit"></script>
+    <script src="../../scripts/sheets/double_slit.js" data-played="double_slit"></script>
     <script>
     (function () {
         'use strict';
@@ -610,7 +615,7 @@
         var aS = Sim.slider('alpha', { format: function (v) { return v.toFixed(1) + '°'; }, onInput: update });
         var bS = Sim.slider('b', { format: function (v) { return v.toFixed(0) + ' px'; }, onInput: update });
         var lS = Sim.slider('lambda', { format: function (v) { return v.toFixed(1) + ' px'; }, onInput: update });
-        var curve = Sim.curve({ ds: ds, after: document.querySelector('.sim__grid > .panel').querySelectorAll('.panel__group')[1], knobs: [{ id: 'alpha', slider: aS, name: _t('Angle α'), symbol: 'α', units: '°', digits: 1 }, { id: 'lambda', slider: lS, name: _t('Wavelength λ'), symbol: 'λ', units: 'px', digits: 1 }, { id: 'b', slider: bS, name: _t('Slit separation b'), symbol: 'b', units: 'px', digits: 0 }, { id: 'd', slider: dS, name: _t('Distance d'), symbol: 'd', units: 'px', digits: 0 }], examples: [{ knob: 'alpha', shape: 'line', from: 0, to: 30, T: 20, set: { d: 200, b: 40, lambda: 13.5 }, name: _t('Walk P across the fringes'), why: _t('P moves outward along the observation line at a steady angular rate, as a detector does when it scans Young’s fringes. With d = 200 px, b = 40 px and λ = 13.5 px the exact path difference δs reaches ½λ, a dark fringe, at α = 9.76°, and λ, the first bright fringe, at α = 19.81°; the far-field rule b sin θ = λ puts it at 19.72°. At 30° δs is 1.48 λ, just short of the next dark fringe.') }, { knob: 'lambda', shape: 'exp', from: 8, to: 40, T: 20, set: { d: 200, b: 40, alpha: 20 }, name: _t('Change the colour: longer waves turn farther'), why: _t('λ grows from 8 to 40 px exponentially, equal time for each doubling. P, held at α = 20°, goes dark at λ = 9.09 px (δs = 1.5 λ), bright at 13.63 px (δs = λ) and dark again at 27.26 px (δs = ½λ). The first bright direction θ₁ = asin(λ/b) moves out from 11.5° to 90°: longer waves make wider fringes, which is why fringes in white light have coloured edges, red on the outside.') }, { knob: 'b', shape: 'inv', from: 80, to: 20, T: 20, set: { lambda: 13.5 }, name: _t('Slits drawn together: the fringes open up'), why: _t('The slits move together from b = 80 to 20 px, with 1/b rising at a steady rate, so the fringe spacing λ/b in sin θ, and Δy = λD/b on a far screen (equation 9), grows at a steady rate: λ/b from 0.169 to 0.675, while the first bright direction θ₁ moves from 9.72° to 42.45°.') }, { knob: 'd', shape: 'jerk', from: 100, to: 300, T: 10, set: { b: 80, alpha: 30, lambda: 13.5 }, name: _t('From near field to far field'), why: _t('The note’s exercise setting, b = 80 px and α = 30°, with P carried away from the slits from d = 100 to 300 px along a minimum-jerk S-curve. The exact δs climbs from 38.27 to 39.80 px towards the far-field b sin α = 40 px (equation 4), and the intensity at P from 0.754 to 0.974 towards the far-field 0.987: the dashed curve of Fig. 3b closes on the burgundy one. The Fresnel number F = b²/(λd), with the slit spacing as the size, falls from 4.74 to 1.58; the far-field law holds when F ≪ 1.') }], play: function () { anim.checked = true; clk.set(true); }, playing: function () { return clk.playing; }, extra: function () { return _t('I/I₀ = {I} at P', { I: ds.get('I').toFixed(3) }); } });
+        var curve = Sim.curve({ ds: ds, after: document.querySelector('.sim__grid > .panel').querySelectorAll('.panel__group')[1], knobs: [{ id: 'alpha', steps: true, slider: aS, name: _t('Angle α'), symbol: 'α', units: '°', digits: 1 }, { id: 'lambda', steps: true, slider: lS, name: _t('Wavelength λ'), symbol: 'λ', units: 'px', digits: 1 }, { id: 'b', steps: true, slider: bS, name: _t('Slit separation b'), symbol: 'b', units: 'px', digits: 0 }, { id: 'd', steps: true, slider: dS, name: _t('Distance d'), symbol: 'd', units: 'px', digits: 0 }], examples: [{ knob: 'alpha', shape: 'line', from: 0, to: 30, T: 20, set: { d: 200, b: 40, lambda: 13.5 }, name: _t('Walk P across the fringes'), why: _t('P moves outward along the observation line at a steady angular rate, as a detector does when it scans Young’s fringes. With d = 200 px, b = 40 px and λ = 13.5 px the exact path difference δs reaches ½λ, a dark fringe, at α = 9.76°, and λ, the first bright fringe, at α = 19.81°; the far-field rule b sin θ = λ puts it at 19.72°. At 30° δs is 1.48 λ, just short of the next dark fringe.') }, { knob: 'lambda', shape: 'exp', from: 8, to: 40, T: 20, set: { d: 200, b: 40, alpha: 20 }, name: _t('Change the colour: longer waves turn farther'), why: _t('λ grows from 8 to 40 px exponentially, equal time for each doubling. P, held at α = 20°, goes dark at λ = 9.09 px (δs = 1.5 λ), bright at 13.63 px (δs = λ) and dark again at 27.26 px (δs = ½λ). The first bright direction θ₁ = asin(λ/b) moves out from 11.5° to 90°: longer waves make wider fringes, which is why fringes in white light have coloured edges, red on the outside.') }, { knob: 'b', shape: 'inv', from: 80, to: 20, T: 20, set: { lambda: 13.5 }, name: _t('Slits drawn together: the fringes open up'), why: _t('The slits move together from b = 80 to 20 px, with 1/b rising at a steady rate, so the fringe spacing λ/b in sin θ, and Δy = λD/b on a far screen (equation 9), grows at a steady rate: λ/b from 0.169 to 0.675, while the first bright direction θ₁ moves from 9.72° to 42.45°.') }, { knob: 'd', shape: 'jerk', from: 100, to: 300, T: 10, set: { b: 80, alpha: 30, lambda: 13.5 }, name: _t('From near field to far field'), why: _t('The note’s exercise setting, b = 80 px and α = 30°, with P carried away from the slits from d = 100 to 300 px along a minimum-jerk S-curve. The exact δs climbs from 38.27 to 39.80 px towards the far-field b sin α = 40 px (equation 4), and the intensity at P from 0.754 to 0.974 towards the far-field 0.987: the dashed curve of Fig. 3b closes on the burgundy one. The Fresnel number F = b²/(λd), with the slit spacing as the size, falls from 4.74 to 1.58; the far-field law holds when F ≪ 1.') }], play: function () { anim.checked = true; clk.set(true); }, playing: function () { return clk.playing; }, extra: function () { return _t('I/I₀ = {I} at P', { I: ds.get('I').toFixed(3) }); } });
         function n(v) { return v.toFixed(2); }
         function dist(p, q) { return Math.hypot(p.x - q.x, p.y - q.y); }
         function line(a, b, attrs) { return '<line x1="' + n(a.x) + '" y1="' + n(a.y) + '" x2="' + n(b.x) + '" y2="' + n(b.y) + '" ' + attrs + '/>'; }
@@ -621,9 +626,9 @@
             var d = dS.value, a = aS.value * DEG, b = bS.value;
             var S1 = { x: X0 - b / 2, y: Y0 }, S2 = { x: X0 + b / 2, y: Y0 };
             var P = { x: X0 - d * Math.tan(a), y: Y0 - d };
-            var L1 = dist(S1, P), L2 = dist(S2, P);
+            var L1 = Sim.play.get('L1'), L2 = Sim.play.get('L2');
             ds.set('L1', L1); ds.set('L2', L2);
-            var deltaS = 2 * b * d * Math.tan(a) / (L1 + L2);
+            var deltaS = Sim.play.get('ds');
             ds.set('ds', deltaS);
             var ux = (S2.x - P.x) / L2, uy = (S2.y - P.y) / L2;
             var Q = { x: P.x + ux * L1, y: P.y + uy * L1 };
@@ -684,6 +689,7 @@
         }
 
         function drawWaves() {
+            if (!Sim.play.ready()) return;
             var G = geo, lam = G.lambda, s = '<g clip-path="url(#above)">', maxR = 430, rr = [];
             [G.S1, G.S2].forEach(function (S) {
                 for (var r = phase * lam; r < maxR; r += lam) {
@@ -713,7 +719,7 @@
             /* exact path difference for a point at distance d in direction th */
             var Iexact = function (th) {
                 var x = G.d * Math.tan(th), l1 = Math.hypot(x - G.b / 2, G.d), l2 = Math.hypot(x + G.b / 2, G.d);
-                var c = Math.cos(Math.PI * (2 * G.b * x / (l1 + l2)) / G.lambda);
+                var c = Math.cos(Math.PI * Sim.play.get('curve', { theta: th / DEG }) / G.lambda);
                 return c * c;
             };
             var s = '', pts = [], ex = [], thA = ds.alloc('theta'), IfA = ds.alloc('I_far'), IeA = ds.alloc('I_exact'), IdA = ds.alloc('I_diff');
@@ -737,7 +743,7 @@
             ds.dim('m', nm);
             var mS = ds.alloc('m_sin'), mT = ds.alloc('m_theta'), mX = ds.alloc('m_x');
             for (var m = 0; m < nm; m++) {
-                var tm = Math.asin(m * G.lambda / G.b);
+                var tm = Sim.play.get('theta_m', { m: m });
                 if (m < nm) { mS[m] = m * G.lambda / G.b; mT[m] = tm / DEG; mX[m] = G.d * Math.tan(tm); }
                 /* the order m in maths italic; m = 0 sits on the axis, so its label starts right of it, clear of the tick label 1 */
                 s += text(X(tm) + (m === 0 ? 6 : 0), yt - 9, '<tspan class="svg-m">m</tspan> = ' + m, 'svg-num', m === 0 ? 'start' : 'middle');
@@ -783,6 +789,7 @@
         }
 
         function update() {
+            if (!Sim.play.ready(update)) return;
             geo = compute();
             drawShapes();
             drawWaves();
@@ -849,7 +856,7 @@
         Sim.data = {
             ds: ds, kicker: _t('Fig. 3 · data'), file: 'fig3-double-slit',
             playing: function () { return clk.playing; },
-            groups: [
+            groups: [Sim.play.group(ds), 
                 { title: _t('Physical parameters'), note: _t('what you set with the sliders'), vars: ['d', 'alpha_deg', 'alpha', 'b', 'lambda'] },
                 { title: _t('Geometry'), note: _t('points in figure coordinates: x to the right, y downwards'), vars: ['pt_x', 'pt_y', 'L1', 'L2', 'ux', 'uy'] },
                 { title: _t('Path difference and phase'), note: _t('what decides bright or dark'), vars: ['ds', 'ds_direct', 'S2Q', 'b_sin_a', 'ds_err', 'ratio', 'frac', 'phi', 'phi_pi', 'sin_theta1', 'theta1'] },
