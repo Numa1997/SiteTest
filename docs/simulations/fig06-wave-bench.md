@@ -277,6 +277,7 @@ is not the sum curve.
 Model: [tools/sims/wave_bench.py](../../tools/sims/wave_bench.py), registry name `wave_bench`, stored in R2, 5.4 MB. The page still
 computes in the browser; the player is a separate change.
 
+- Check: `node tools/sims/test_wave_bench.cjs <folder>` compares every stored value with the formulas taken out of the page.
 - `tables.bin`: the sine over one turn (16001 float32 entries), the slider values of f, phi and s, and cos phi, sin phi. Every wave
   is read from this one table: `u = f X / 200 - f s t + phi / 2 pi`, drop whole turns, straight line between two entries, times A.
 - `unit.bin`: one wave of amplitude 1 for each of the 59 slider frequencies, X = 0 ... 800 px, for look-up by frequency.
