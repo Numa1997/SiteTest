@@ -1,6 +1,6 @@
 {
  "sim": "water_wave",
- "state": "saved",
+ "state": "live_ok",
  "notebook": "numakoudsie/phyein-usul-simulations",
  "run": "2026-12-25-v30",
  "version": 30,
@@ -23,5 +23,6 @@
  "expected_done": null,
  "expected_note": "no benchmark file public/data/sims/bench/water_wave.json yet",
  "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
- "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page."
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page.",
+ "live_checked": "2026-12-25T23:04:17+00:00"
 }
