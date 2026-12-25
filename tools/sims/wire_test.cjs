@@ -1,0 +1,119 @@
+/* The test of a wired page: the page before wiring (which computes) against the page after (which looks up stored values).
+     node tools/sims/wire_test.cjs <name> <page before.html> [--data <folder of the stored files> | --origin <live site>]
+   Every control at both ends (all corners), the defaults and 300 seeded random positions: the numbers the page stores and the
+   texts it shows must agree within the sheet's tolerance; the pictures at the defaults must agree; no console errors; the data
+   finder's row for the defaults must equal the page's numbers. Prints one JSON line last; exit 1 with the failing case. */
+'use strict';
+const fs = require('fs'), path = require('path'), http = require('http');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '../..'), PUB = path.join(ROOT, 'public');
+const [name, oldPage, ...rest] = process.argv.slice(2);
+const opt = {}; for (let i = 0; i < rest.length; i += 2) opt[rest[i].slice(2)] = rest[i + 1];
+const sheet = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/sims', name + '.play.json'), 'utf8')), cmp = sheet.compare;
+const pageUrl = '/' + sheet.page.replace(/^public\//, ''), oldUrl = pageUrl.replace(/[^/]+$/, '__before__.html');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+
+function serve() {
+    return new Promise(ok => {
+        const s = http.createServer(async (q, r) => {
+            const u = decodeURIComponent(q.url.split('?')[0]);
+            try {
+                let body;
+                if (u.startsWith('/r2/')) {
+                    if (opt.data) body = fs.readFileSync(path.join(opt.data, path.basename(u)));
+                    else { const x = await fetch(opt.origin + u); if (!x.ok) throw new Error(x.status); body = Buffer.from(await x.arrayBuffer()); }
+                } else body = fs.readFileSync(u === decodeURIComponent(oldUrl) ? oldPage : path.join(PUB, path.normalize(u)));
+                r.writeHead(200, { 'content-type': TYPES[path.extname(u)] || 'application/octet-stream' }); r.end(body);
+            } catch (e) { r.writeHead(404); r.end(); }
+        });
+        s.listen(0, '127.0.0.1', () => ok(s));
+    });
+}
+function fail(why) { console.log(why); process.exit(1); }
+
+function cases() {
+    const c = sheet.controls, base = null, out = [base];
+    for (let m = 0; m < (1 << c.length); m++) out.push(c.map((k, i) => (m >> i) & 1 ? k.max : k.min));
+    let seed = 20261226; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+    for (let n = 0; n < 300; n++) out.push(c.map(k => Math.round((k.min + k.step * Math.floor(rnd() * (Math.round((k.max - k.min) / k.step) + 1))) * 1e6) / 1e6));
+    return out;
+}
+
+async function at(page, values, wired) {
+    return page.evaluate(async ({ values, ids, texts, skip, wired }) => {
+        const inputs = ids.map(id => document.getElementById(id));
+        const move = () => inputs.forEach(e => e.dispatchEvent(new Event('input', { bubbles: true })));
+        inputs.forEach((e, i) => { e.value = values ? values[i] : e.defaultValue; }); move();
+        if (wired) {
+            for (let n = 0; !Sim.play.ready(); n++) {
+                if (n > 2000) return { error: 'the stored files did not load: ' + (document.querySelector('.simdata-fail') || {}).textContent };
+                Sim.play.ready(function () {}); await new Promise(ok => setTimeout(ok, 5));
+            }
+            move();
+        }
+        const out = {}, vars = Sim.data.ds.vars;
+        for (const k in vars) if (!skip.includes(k) && !k.startsWith('cv_') && vars[k].data !== undefined) out[k] = Array.from(typeof vars[k].data === 'object' ? vars[k].data : [vars[k].data]);
+        texts.forEach(id => { out['text:' + id] = [document.getElementById(id).textContent]; });
+        return { out };
+    }, { values, ids: sheet.controls.map(c => c.input), texts: cmp.text, skip: cmp.skip, wired });
+}
+
+(async () => {
+    const server = await serve(), base = 'http://127.0.0.1:' + server.address().port;
+    const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+    const errors = [], open = async (url, log) => {
+        const p = await browser.newPage({ viewport: { width: 1600, height: 1000 }, reducedMotion: 'reduce' });
+        if (log) { p.on('pageerror', e => errors.push(e.message)); p.on('console', m => m.type() === 'error' && errors.push(m.text())); }
+        await p.goto(base + url, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+        return p;
+    };
+    const before = await open(oldUrl, false), after = await open(pageUrl, true);
+
+    const shot = async p => { const out = []; for (const sel of cmp.picture instanceof Array ? cmp.picture : [cmp.picture]) out.push((await p.locator(sel).screenshot()).toString('base64')); return out; };
+    for (const [p, w] of [[before, false], [after, true]]) { const r = await at(p, null, w); if (r.error) fail(r.error); }
+    const a = await shot(before), b = await shot(after);
+    let pixels = 0;
+    for (let i = 0; i < a.length; i++) pixels = Math.max(pixels, await before.evaluate(async ([x, y]) => {
+        const load = s => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.src = 'data:image/png;base64,' + s; });
+        const [p, q] = [await load(x), await load(y)];
+        if (p.width !== q.width || p.height !== q.height) return 1;
+        const data = im => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); return g.getImageData(0, 0, im.width, im.height).data; };
+        const m = data(p), n = data(q); let d = 0;
+        for (let k = 0; k < m.length; k += 4) if (Math.abs(m[k] - n[k]) + Math.abs(m[k + 1] - n[k + 1]) + Math.abs(m[k + 2] - n[k + 2]) > 24) d++;
+        return d / (m.length / 4);
+    }, [a[i], b[i]]));
+    if (pixels > cmp.pixels) fail('the picture at the defaults differs in ' + (100 * pixels).toFixed(3) + ' % of its pixels');
+
+    let numbers = 0, largest = 0;
+    const list = cases();
+    for (const values of list) {
+        const x = await at(before, values, false), y = await at(after, values, true), where = JSON.stringify(values);
+        if (y.error) fail(where + ': ' + y.error);
+        for (const k in x.out) {
+            const p = x.out[k], q = y.out[k];
+            if (!q || p.length !== q.length) fail(where + ': ' + k + ' is missing or has another length');
+            for (let i = 0; i < p.length; i++) {
+                numbers++;
+                if (typeof p[i] !== 'number') { if (p[i] !== q[i]) fail(where + ': ' + k + ' was "' + p[i] + '", now "' + q[i] + '"'); continue; }
+                if (Number.isNaN(p[i]) && Number.isNaN(q[i])) continue;
+                const d = Math.abs(p[i] - q[i]);
+                if (!(d <= cmp.tolerance * Math.max(1, Math.abs(p[i])))) fail(where + ': ' + k + '[' + i + '] was ' + p[i] + ', now ' + q[i]);
+                largest = Math.max(largest, d);
+            }
+        }
+    }
+    if (sheet.finder) {
+        await at(after, null, true);
+        await after.click('.finder__bar button:nth-child(2)');
+        await after.click('.finder__bar button:nth-child(1)');
+        await after.waitForFunction(() => !document.querySelector('.finder__bar button:nth-child(3)').disabled);
+        await after.click('.finder__bar button:nth-child(3)');
+        await after.waitForSelector('.finder__table tbody tr');
+        const row = await after.$$eval('.finder__table tbody tr', rows => rows.map(r => Array.from(r.cells, c => c.textContent)));
+        const want = await after.evaluate(({ cols, ids }) => cols.filter(c => (c.op || 'lookup') === 'lookup').map(c => ({ i: ids.length + cols.indexOf(c), v: Sim.play.get(c.of).toFixed(c.digits) })), { cols: sheet.finder.columns, ids: sheet.controls.map(c => c.input) });
+        if (row.length !== 1 || want.some(w => row[0][w.i] !== w.v)) fail('the data finder\'s row for the defaults is not the page\'s: ' + JSON.stringify(row));
+    }
+    if (errors.length) fail('console errors: ' + errors.slice(0, 3).join(' | '));
+    await browser.close(); server.close();
+    console.log(JSON.stringify({ positions: list.length, numbers: numbers, largest_difference: largest, pixels_differing: pixels, console_errors: 0 }));
+})().catch(e => fail('the test did not run: ' + e.message));
