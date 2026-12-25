@@ -23,26 +23,26 @@
    "dataset_subtitle": "Fig. 3 Double-Slit Interference: every Kaggle run behind the page",
    "dataset_about": "Two slits and one point: the two path lengths, their difference for every slider setting, and the difference along the directions of the far-field pattern."
   },
-    "transverse_longitudinal": {
-      "store": "r2",
-      "dataset": "numakoudsie/fig4-transverse-longitudinal",
-      "dataset_title": "Fig. 4 Waves: simulation data",
-      "model": "tools/sims/transverse_longitudinal.py",
-      "files": [
-        "common.bin",
-        "kx_220.bin",
-        "transverse_longitudinal.json"
-      ],
-      "repo_files": [
-        "transverse_longitudinal.json"
-      ],
-      "files_note": "32 files: common.bin, one kx_LLL.bin per 10 px of wavelength, and the summary. The live check lists what the page opens with.",
-      "pages": [],
-      "figure": "Fig. 4 Transverse and Longitudinal Waves",
-      "page_url": "https://phyeinusul.com/simulations/Transverse%20and%20longitudinal%20waves.html",
-      "dataset_subtitle": "Fig. 4 Transverse and Longitudinal Waves: every Kaggle run",
-      "dataset_about": "A travelling wave on a row of particles: sine and cosine of the spatial phase of every particle for every wavelength and particle number, which compose with the phase of the source to give displacements, velocities and density."
-    },
+  "transverse_longitudinal": {
+   "store": "r2",
+   "dataset": "numakoudsie/fig4-transverse-longitudinal",
+   "dataset_title": "Fig. 4 Waves: simulation data",
+   "model": "tools/sims/transverse_longitudinal.py",
+   "files": [
+    "common.bin",
+    "kx_220.bin",
+    "transverse_longitudinal.json"
+   ],
+   "repo_files": [
+    "transverse_longitudinal.json"
+   ],
+   "files_note": "32 files: common.bin, one kx_LLL.bin per 10 px of wavelength, and the summary. The live check lists what the page opens with.",
+   "pages": [],
+   "figure": "Fig. 4 Transverse and Longitudinal Waves",
+   "page_url": "https://phyeinusul.com/simulations/Transverse%20and%20longitudinal%20waves.html",
+   "dataset_subtitle": "Fig. 4 Transverse and Longitudinal Waves: every Kaggle run",
+   "dataset_about": "A travelling wave on a row of particles: sine and cosine of the spatial phase of every particle for every wavelength and particle number, which compose with the phase of the source to give displacements, velocities and density."
+  },
   "barton": {
    "store": "r2",
    "dataset": "numakoudsie/phyein-usul-barton",
@@ -396,6 +396,26 @@
    "page_url": "https://phyeinusul.com/simulations/draw-decompose.html",
    "dataset_subtitle": "Fig. 8 Draw and Decompose: every Kaggle run behind the page",
    "dataset_about": "Six preset closed curves taken apart into 120 rotating circles by a discrete Fourier transform, and what the largest K circles draw, for every K."
+  },
+  "water_wave": {
+   "store": "r2",
+   "dataset": "numakoudsie/fig5-water-waves",
+   "dataset_title": "Fig. 5 Water Waves: simulation data",
+   "model": "tools/sims/water_wave.py",
+   "files": [
+    "common.bin",
+    "amp.bin",
+    "free.bin",
+    "water_wave.json"
+   ],
+   "repo_files": [
+    "water_wave.json"
+   ],
+   "pages": [],
+   "figure": "Fig. 5 Circular Water Waves",
+   "page_url": "https://phyeinusul.com/simulations/water-wave.html",
+   "dataset_subtitle": "Fig. 5 Circular Water Waves: every Kaggle run behind the page",
+   "dataset_about": "A deep-water wave: wave number, frequency, period, speeds and orbit decay with depth for every wavelength setting, and what follows from the amplitude and from an overridden frequency."
   }
  }
 }
