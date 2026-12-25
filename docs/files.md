@@ -460,7 +460,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/data/sims/status/spinners.json`](../public/data/sims/status/spinners.json) | 816 B | Where the engine’s newest run of spinners stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/transverse_longitudinal.json`](../public/data/sims/status/transverse_longitudinal.json) | 914 B | Where the engine’s newest run of transverse_longitudinal stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/water_wave.json`](../public/data/sims/status/water_wave.json) | 780 B | Where the engine’s newest run of water_wave stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
-| [`public/data/sims/status/wave_bench.json`](../public/data/sims/status/wave_bench.json) | 739 B | Where the engine’s newest run of wave_bench stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/status/wave_bench.json`](../public/data/sims/status/wave_bench.json) | 780 B | Where the engine’s newest run of wave_bench stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/windpend.json`](../public/data/sims/status/windpend.json) | 816 B | Where the engine’s newest run of windpend stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/transverse_longitudinal/2026-12-25-v27/index-transverse_longitudinal.json`](../public/data/sims/transverse_longitudinal/2026-12-25-v27/index-transverse_longitudinal.json) | 5.3 kB | Index of the transverse_longitudinal run of 2026-12-25 (Kaggle notebook version 27): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/transverse_longitudinal/2026-12-25-v27/. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/transverse_longitudinal/2026-12-25-v27/transverse_longitudinal.json`](../public/data/sims/transverse_longitudinal/2026-12-25-v27/transverse_longitudinal.json) | 1.0 kB | Small summary file of the transverse_longitudinal run of 2026-12-25 (Kaggle notebook version 27) kept in the repository (registry "repo_files"); every file of the run is also in R2. | [kaggle-sims.md](kaggle-sims.md) |
@@ -711,9 +711,9 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`public/cv/Numa_Koudsie_CV.pdf`](../public/cv/Numa_Koudsie_CV.pdf) | 150.8 kB | The CV as a two-page PDF (German, then English) made by tools/cv/, linked from the CV page. | [pages.md](pages.md) |
-| [`public/cv/cv-de.webp`](../public/cv/cv-de.webp) | 266.7 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
-| [`public/cv/cv-en.webp`](../public/cv/cv-en.webp) | 242.1 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
+| [`public/cv/Numa_Koudsie_CV.pdf`](../public/cv/Numa_Koudsie_CV.pdf) | 146.6 kB | The CV as a two-page PDF (German, then English) made by tools/cv/, linked from the CV page. | [pages.md](pages.md) |
+| [`public/cv/cv-de.webp`](../public/cv/cv-de.webp) | 268.6 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
+| [`public/cv/cv-en.webp`](../public/cv/cv-en.webp) | 243.5 kB | One page of the CV rendered at 170 dpi, shown on the CV page. | [pages.md](pages.md) |
 | [`public/cv/index.html`](../public/cv/index.html) | 3.5 kB | The CV page (phyeinusul.com/cv/): both pages of the CV as images, with Open and Download PDF. | [pages.md](pages.md) |
 
 ## The bachelor thesis PDF
@@ -1187,7 +1187,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/method/trajectory.md`](method/trajectory.md) | 17.4 kB | Documentation: The build film of Phyein Usul: trajectory, moves and laws. | [trajectory.md](method/trajectory.md) |
 | [`docs/minor-issues-report.md`](minor-issues-report.md) | 19.5 kB | Documentation: Minor issues · final verification report. | [minor-issues-report.md](minor-issues-report.md) |
 | [`docs/notes.md`](notes.md) | 5.4 kB | Documentation: The lecture-note review: `notes/` and `.claude/agents/`. | [notes.md](notes.md) |
-| [`docs/pages.md`](pages.md) | 63.0 kB | Documentation: The site's own pages: home, simulations catalog, Portfolios, robots.txt. | [pages.md](pages.md) |
+| [`docs/pages.md`](pages.md) | 63.1 kB | Documentation: The site's own pages: home, simulations catalog, Portfolios, robots.txt. | [pages.md](pages.md) |
 | [`docs/performance.md`](performance.md) | 53.8 kB | Documentation: Performance: what was measured, what was slow, what changed. | [performance.md](performance.md) |
 | [`docs/portfolios.md`](portfolios.md) | 68.5 kB | Documentation: The four research projects: `public/portfolios/`. | [portfolios.md](portfolios.md) |
 | [`docs/research-theory-audit.md`](research-theory-audit.md) | 30.0 kB | Documentation: Readability audit: Droplet Collection and Rotor Pendula. | [research-theory-audit.md](research-theory-audit.md) |
@@ -1232,7 +1232,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | File | Size | What it is | Explained in |
 |---|---|---|---|
 | [`tools/cv/cv.py`](../tools/cv/cv.py) | 7.1 kB | CV builder: writes the one-page A4 CV as HTML from cv_content.py, per variant (language, accent colour); house fonts, no network. | [pages.md](pages.md) |
-| [`tools/cv/cv_content.py`](../tools/cv/cv_content.py) | 9.7 kB | CV content in German and English: positions, research, education, skills, languages. | [pages.md](pages.md) |
+| [`tools/cv/cv_content.py`](../tools/cv/cv_content.py) | 9.0 kB | CV content in German and English: positions, research, education, skills, languages. | [pages.md](pages.md) |
 | [`tools/cv/fonts/OFL-IBM-Plex.txt`](../tools/cv/fonts/OFL-IBM-Plex.txt) | 4.5 kB | SIL Open Font License of a font used by the CV builder. | [pages.md](pages.md) |
 | [`tools/cv/fonts/OFL-Instrument-Serif.txt`](../tools/cv/fonts/OFL-Instrument-Serif.txt) | 4.4 kB | SIL Open Font License of a font used by the CV builder. | [pages.md](pages.md) |
 | [`tools/cv/fonts/ibm-plex-mono-latin-400-normal.woff2`](../tools/cv/fonts/ibm-plex-mono-latin-400-normal.woff2) | 14.6 kB | Font file for the CV builder (IBM Plex Sans 400 to 600, IBM Plex Mono, Instrument Serif), from @fontsource. | [pages.md](pages.md) |
@@ -2421,7 +2421,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/.gitignore`](../notes/.gitignore) | 118 B | Keeps the review's screenshots out of the repository. | [notes.md](notes.md) |
 | [`notes/STANDARD.md`](../notes/STANDARD.md) | 8.7 kB | The standard the lecture notes are judged against, and Numa's verdicts. | [notes.md](notes.md) |
 | [`notes/STATUS.md`](../notes/STATUS.md) | 2.9 kB | Status of the lecture-note review, one row per figure. | [notes.md](notes.md) |
-| [`notes/cv/STATE.md`](../notes/cv/STATE.md) | 1.2 kB | State of the CV rebuild (tools/cv/): what is live, what the owner still has to confirm. | [pages.md](pages.md) |
+| [`notes/cv/STATE.md`](../notes/cv/STATE.md) | 1.5 kB | State of the CV rebuild (tools/cv/): what is live, what the owner still has to confirm. | [pages.md](pages.md) |
 | [`notes/fig01/check-out.txt`](../notes/fig01/check-out.txt) | 2.2 kB | Fig. 1: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/fig01/check.md`](../notes/fig01/check.md) | 23.9 kB | Fig. 1: the derivation checker's table of equations and numbers. | [notes.md](notes.md) |
 | [`notes/fig01/check.py`](../notes/fig01/check.py) | 6.3 kB | Fig. 1: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
