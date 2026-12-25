@@ -15,3 +15,5 @@ commits authored by the owner alone.
 The default CV (German page, English page) is now aimed at Berechnungsingenieur and Berechnungsphysiker roles (Numa's word). Content in
 `tools/cv/cv_content.py`, described in docs/pages.md. The earlier production-and-process version is commit 4ad9e1f0 (`git show 4ad9e1f0:public/cv/Numa_Koudsie_CV.pdf`).
 Open: confirm the till maker's name (Vectron) as before. Not claimed: transformers, high voltage, FEM tools.
+
+25 December 2026, later (Numa): portfolio and simulation links removed from the CV, both pages. Only contact links remain (mailto, phyeinusul.com, GitHub, LinkedIn). PDF and webp rebuilt; page fit unchanged (DE slack 19 px, EN 4 px).
