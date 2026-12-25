@@ -62,7 +62,7 @@
     if (typeof module !== 'undefined' && module.exports) { module.exports = core; return; }
 
     var T = root.T || function (s) { return s; };
-    var sheet = null, tables = {}, loading = {}, store = null, failed = false;
+    var sheet = null, tables = {}, loading = {}, store = null, failed = false, woken = false;
 
     function el(id) { return document.getElementById(id); }
     function state() { var s = {}; sheet.controls.forEach(function (c) { s[c.key] = +el(c.input).value; }); return s; }
@@ -105,7 +105,10 @@
                 return true;
             }
             if (redraw) Promise.all(names.map(load)).then(function () {
-                if (files(state()).join() === names.join()) redraw();
+                if (files(state()).join() !== names.join()) return;
+                redraw();
+                /* the data panel read the page before the numbers had arrived: one slider event makes it read again */
+                if (!woken) { woken = true; el(sheet.controls[0].input).dispatchEvent(new Event('input', { bubbles: true })); }
             }, function (err) { if (files(state()).join() === names.join()) blank(err); });
             return false;
         },

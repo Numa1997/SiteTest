@@ -41,7 +41,7 @@ A replaced line calls `Sim.play.get(name, {axis: value})`. A redraw function sta
 `wire_page.py <name> --data <folder>` tries it locally (`--force` ignores the switch; the tree is left wired).
 
 The test sets 317 positions on both pages (defaults, all corners of the controls, 300 seeded random ones) and compares every
-number in the page's store and the listed texts within `tolerance`; it compares the pictures at the defaults, requires no console
+number in the page's store and the listed texts within `tolerance`; it compares the pictures and the data panel as it opens at the defaults, requires no console
 errors, and checks the finder's row for the defaults. Pass: one commit with this figure's page, its German and Arabic pages, the
 translation strings, the generated sheet and the status file. Fail: the files are put back and the failing case is written under
 `wire` in `public/data/sims/status/<name>.json`.
