@@ -504,6 +504,10 @@ phyeinusul.com (20 October 2026). To keep a path out of search engines, add a `D
     under **Image sizes**). Before, they were the `viewBox` numbers times 1000 (400520 × 188969 and the like), which made the pictures
     295 522 to 405 740 px wide when no stylesheet loads (audit repair, commit [32c240c](https://github.com/Numa1997/SiteTest/commit/32c240c52fd0535d39a0cef608dc404cf4219484)).
 
+## Bachelor thesis (`public/thesis/`)
+
+`public/thesis/Bachelor_Thesis_Numa_Koudsie.pdf` is the bachelor thesis "Collisional Ice Multiplication Processes in Clouds" (Leipzig University and TROPOS, October 2022, 53 pages), served at <https://phyeinusul.com/thesis/Bachelor_Thesis_Numa_Koudsie.pdf>. Published 25 December 2026 at Numa's request, byte for byte as he supplied it. Checked before publishing: the only personal detail is his name on the cover (and the supervisors' names); no matriculation number, signature, declaration page, address, e-mail or phone number, no author in the PDF metadata, images only on figure pages 3 to 28. No page of the site links to it yet; the application letters do. The Droplet Collection portfolio is the same work rebuilt as lecture notes.
+
 ## CV page (`public/cv/`)
 
 `public/cv/index.html` is served at <https://phyeinusul.com/cv/>, a link made to send on its own. It shows both pages of the CV
