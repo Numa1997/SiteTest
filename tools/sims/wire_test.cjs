@@ -72,6 +72,16 @@ async function at(page, values, wired) {
     const shot = async p => { const out = []; for (const sel of cmp.picture instanceof Array ? cmp.picture : [cmp.picture]) out.push((await p.locator(sel).screenshot()).toString('base64')); return out; };
     for (const [p, w] of [[before, false], [after, true]]) { const r = await at(p, null, w); if (r.error) fail(r.error); }
     const a = await shot(before), b = await shot(after);
+
+    /* the data panel as it opens, before any control is touched: every row the old page shows must read the same */
+    const panel = async url => {
+        const p = await open(url, false); await p.waitForTimeout(3000);
+        const rows = await p.$$eval('.dp-tbl tr', t => t.map(r => { const s = r.querySelector('.c-sym'), v = r.querySelector('.c-val'); return s && v ? [s.textContent.trim(), v.textContent.trim()] : null; }).filter(Boolean));
+        await p.close(); return rows;
+    };
+    const shown = await panel(oldUrl), now = await panel(pageUrl);
+    const moving = /^(t|wall|fps|phase)$|clock/;
+    for (const [sym, v] of shown) if (!moving.test(sym) && !now.some(r => r[0] === sym && r[1] === v)) fail('the data panel as it opens shows ' + sym + ' = ' + v + ' on the old page, not on the new one');
     let pixels = 0;
     for (let i = 0; i < a.length; i++) pixels = Math.max(pixels, await before.evaluate(async ([x, y]) => {
         const load = s => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.src = 'data:image/png;base64,' + s; });
