@@ -2,28 +2,28 @@
  "about": "Registry of the simulations whose data is computed once on Kaggle: which files each model writes, and which live pages play them. Only names listed here are ever sent to Kaggle. tools/sims/verify_live.py reads it to check the live site after every run (docs/kaggle-sims.md, step 10).",
  "site": "https://phyeinusul.com",
  "sims": {
-    "wave_bench": {
-      "store": "r2",
-      "dataset": "numakoudsie/fig6-wave-bench",
-      "dataset_title": "Fig. 6 Wave Interference Bench: simulation data",
-      "model": "tools/sims/wave_bench.py",
-      "files": [
-        "tables.bin",
-        "unit.bin",
-        "ref_one.bin",
-        "ref_beats.bin",
-        "ref_square.bin",
-        "wave_bench.json"
-      ],
-      "repo_files": [
-        "wave_bench.json"
-      ],
-      "pages": [],
-      "figure": "Fig. 6 Wave Interference Simulator",
-      "page_url": "https://phyeinusul.com/simulations/wave-interference.html",
-      "dataset_subtitle": "Fig. 6 Wave Interference Simulator: every Kaggle run behind the page",
-      "dataset_about": "A table of one sine period from which any wave of the bench is read, one unit wave per slider frequency, and the three preset sums with their spectra in full."
-    },
+  "wave_bench": {
+   "store": "r2",
+   "dataset": "numakoudsie/fig6-wave-bench",
+   "dataset_title": "Fig. 6 Wave Interference Bench: simulation data",
+   "model": "tools/sims/wave_bench.py",
+   "files": [
+    "tables.bin",
+    "unit.bin",
+    "ref_one.bin",
+    "ref_beats.bin",
+    "ref_square.bin",
+    "wave_bench.json"
+   ],
+   "repo_files": [
+    "wave_bench.json"
+   ],
+   "pages": [],
+   "figure": "Fig. 6 Wave Interference Simulator",
+   "page_url": "https://phyeinusul.com/simulations/wave-interference.html",
+   "dataset_subtitle": "Fig. 6 Wave Interference Simulator: every Kaggle run behind the page",
+   "dataset_about": "A table of one sine period from which any wave of the bench is read, one unit wave per slider frequency, and the three preset sums with their spectra in full."
+  },
   "double_slit": {
    "store": "r2",
    "dataset": "numakoudsie/fig3-double-slit",
@@ -438,6 +438,25 @@
    "page_url": "https://phyeinusul.com/simulations/water-wave.html",
    "dataset_subtitle": "Fig. 5 Circular Water Waves: every Kaggle run behind the page",
    "dataset_about": "A deep-water wave: wave number, frequency, period, speeds and orbit decay with depth for every wavelength setting, and what follows from the amplitude and from an overridden frequency."
+  },
+  "phasor_sums": {
+   "store": "r2",
+   "dataset": "numakoudsie/fig7-phasor-sums",
+   "dataset_title": "Fig. 7 Phasor Sums: simulation data",
+   "model": "tools/sims/phasor_sums.py",
+   "files": [
+    "unit.bin",
+    "presets.bin",
+    "phasor_sums.json"
+   ],
+   "repo_files": [
+    "phasor_sums.json"
+   ],
+   "pages": [],
+   "figure": "Fig. 7 Phasor Sums",
+   "page_url": "https://phyeinusul.com/simulations/phasor-sums.html",
+   "dataset_subtitle": "Fig. 7 Phasor Sums: every Kaggle run behind the page",
+   "dataset_about": "Turning arms joined tip to tail: one table of cosine and sine that serves every arm, and the closed pen path of each preset."
   }
  }
 }
