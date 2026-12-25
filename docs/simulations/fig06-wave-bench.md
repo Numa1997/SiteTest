@@ -272,6 +272,21 @@ read back." ([datalog.js:836](../../public/scripts/datalog.js#L836)). Before, it
 rgba(90, 80, 75, 0.45) ([:641](../../public/simulations/wave-interference.html#L641)); that pixel is dark enough for the luminance test, so the check passed on a line that
 is not the sum curve.
 
+## Data computed on Kaggle (stored, not yet played)
+
+Model: [tools/sims/wave_bench.py](../../tools/sims/wave_bench.py), registry name `wave_bench`, stored in R2, 5.4 MB. The page still
+computes in the browser; the player is a separate change.
+
+- `tables.bin`: the sine over one turn (16001 float32 entries), the slider values of f, phi and s, and cos phi, sin phi. Every wave
+  is read from this one table: `u = f X / 200 - f s t + phi / 2 pi`, drop whole turns, straight line between two entries, times A.
+- `unit.bin`: one wave of amplitude 1 for each of the 59 slider frequencies, X = 0 ... 800 px, for look-up by frequency.
+- `ref_one.bin`, `ref_beats.bin`, `ref_square.bin`: the three preset buttons in full (every wave, the sum, the spectrum lines).
+
+The combinations of up to six waves cannot be stored, so the sum is an addition of stored values made in the browser; the error
+is at most 2.0e-6 px per wave (1.2e-5 px for six). The square preset's fourth card shows "4 px" while the curve uses 4.3 px
+(the slider has whole steps); the stored sum uses 4.3, as the page does. What was chosen and why:
+[study](../../notes/sims/reports/wave_bench/study.md).
+
 ## Page structure
 
 **Head** ([:3-27](../../public/simulations/wave-interference.html#L3-L27)): title, description, theme colour; the security
