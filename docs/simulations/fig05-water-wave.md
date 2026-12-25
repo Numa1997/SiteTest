@@ -184,7 +184,7 @@ Line numbers link into `water-wave.html`.
 | Show orbits | `orbits` | on ([:60](../../public/simulations/water-wave.html#L60)) | Orbit circles drawn when on and $r s > 1.2$ ([:749](../../public/simulations/water-wave.html#L749)); stored as `orbits`. |
 | Deep-water dispersion ω² = gk | `disp` | on ([:61](../../public/simulations/water-wave.html#L61)) | `f()` uses the dispersion relation; `couple()` sets and disables the frequency slider ([:644-652](../../public/simulations/water-wave.html#L644-L652)). |
 | Amplitude a (orbit radius) | `amp` | 5–50 px, step 1, default 24 ([:68](../../public/simulations/water-wave.html#L68)) | $A$; $a = \min(A, 0.9/k)$; calls `readouts()`. |
-| Wavelength λ | `lambda` | 120–400 px, step 5, default 260 ([:72](../../public/simulations/water-wave.html#L72)) | $k$; calls `couple()`. |
+| Wavelength λ | `lambda` | 120–400 px, step 0.1, default 260 ([:72](../../public/simulations/water-wave.html#L72)) | $k$; calls `couple()`. |
 | Frequency f | `freq` | 0.1–1.5 Hz, step 0.01, default 0.5 ([:76](../../public/simulations/water-wave.html#L76)); set to 0.77 at load by `couple()` | Used only with dispersion off; calls `readouts()`. |
 | Particles per layer | `count` | 8–36, step 1, default 18 ([:84](../../public/simulations/water-wave.html#L84)) | $N$, read by `draw()` every frame; no callback. |
 | Depth layers | `layers` | 1–5, step 1, default 5 ([:88](../../public/simulations/water-wave.html#L88)) | $L$ in `draw()`; the deepest-orbit readout; calls `readouts()`. |
@@ -398,3 +398,14 @@ A curve now puts its exact value on the slider instead of the nearest step, so t
 itself; a hand on the slider puts it back on its steps ([curve.md](../scripts/curve.md), "Exact values on the slider"). On this page: the `about` sentence ([L883](../../public/simulations/water-wave.html#L883)); Depth layers and Particles per layer keep whole steps (`steps: true`,
 [L652](../../public/simulations/water-wave.html#L652)); with deep-water dispersion on, the Frequency slider now shows f from ω² = gk exactly (`Sim.curve.loosen`,
 [L647](../../public/simulations/water-wave.html#L647)) instead of to 0.01 Hz; the labels of A and λ round to 1 px and 0.1 px ([L631](../../public/simulations/water-wave.html#L631), [L632](../../public/simulations/water-wave.html#L632)).
+
+## Data computed on Kaggle · 25 December 2026 (not yet played by the page)
+
+The page still computes everything itself. [tools/sims/water_wave.py](../../tools/sims/water_wave.py) computes the same numbers once
+on Kaggle and stores them in R2 (registry entry `water_wave`, `"store": "r2"`, `pages` empty). Three files of little-endian float64,
+8.7 MB together: `common.bin` (per wavelength, 120 … 400 px in 0.1 px: k, ω, f, T, c, c_g, the amplitude cap 0.9/k and the decay
+e^{−k·56j} of the five layers), `amp.bin` (per wavelength and amplitude: a, ak, the Stokes drift, the surface speed, the crest
+fraction) and `free.bin` (dispersion switch off: ω and T per frequency, c per wavelength and frequency). `water_wave.json` holds the
+parameters and the model's checks. The sines and cosines of the running phase kX₀ − ωt are not stored, because t has no end.
+[tools/sims/test_water_wave.cjs](../../tools/sims/test_water_wave.cjs) compares every stored value with the page's own `k()`, `f()`
+and `a()`, cut out of the page file. Study and notes: [notes/sims/reports/water_wave/](../../notes/sims/reports/water_wave/).
