@@ -126,6 +126,15 @@ derived scalars ([page:802–814](../../public/simulations/Transverse%20and%20lo
 `--ar: 16 / 8` (16 / 10 until 5 November 2026, with an empty band under the longitudinal row) and, below 900 px, `--ar-m: 1 / 1.05` ([page:45](../../public/simulations/Transverse%20and%20longitudinal%20waves.html#L45),
 [sim.css:68](../../public/styles/sim.css#L68), [sim.css:215](../../public/styles/sim.css#L215)).
 
+## Data computed on Kaggle (not yet played by the page)
+
+Model: [tools/sims/transverse_longitudinal.py](../../tools/sims/transverse_longitudinal.py), stored in R2 under
+`sims/transverse_longitudinal/<run>/`: `common.bin` (rest positions, ω and T per frequency, a 3 600-step phase table) and
+`kx_100.bin` … `kx_390.bin` (per wavelength: sin kX and cos kX of every particle and drawing point, k, the cap, 640/λ and
+the slope angle per amplitude), 51.7 MB. What each column gives: [study](../../notes/sims/reports/transverse_longitudinal/study.md).
+[tools/sims/test_transverse_longitudinal.cjs](../../tools/sims/test_transverse_longitudinal.cjs) compares every stored value
+with the page's formulas. The page still computes live.
+
 ## Function map
 
 All functions live in one IIFE ([page:737–1082](../../public/simulations/Transverse%20and%20longitudinal%20waves.html#L737-L1082)).
