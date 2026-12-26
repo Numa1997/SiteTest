@@ -388,7 +388,8 @@
             card.addEventListener(ev, function (e) { var t = e.target.closest('[data-k]'); if (t) light(t.getAttribute('data-k'), false); });
         });
         function read() {
-            try { return window.Sim.live ? window.Sim.live() : {}; } catch (err) { return {}; }
+            /* a figure without its stored data has no values now: the Now column shows dashes, not the page's zeros */
+            try { if (window.Sim.play && window.Sim.play.missing()) return {}; return window.Sim.live ? window.Sim.live() : {}; } catch (err) { return {}; }
         }
         /* while held, every step shows the same frozen instant; a cell is written only when its text changes, and not while out of view */
         function update(force) {

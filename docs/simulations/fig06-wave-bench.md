@@ -60,6 +60,26 @@ the stem height is the length of the summed arrow, and at $\nu = 0$ the constant
 
 $$C_\nu = \left|\sum_{i:\ \nu_i = \nu} A_i\,e^{\mathrm{i}\varphi_i}\right| \ (\nu > 0), \qquad C_0 = \left|\sum_{i:\ \nu_i = 0} A_i \sin\varphi_i\right| .$$
 
+## Played by the page since 26 December 2026
+
+The page reads one stored file, `tables.bin` (the sine of one turn, 16 000 steps, float32), from the newest checked run of
+`tools/sims/wave_bench.py`. The wiring is `tools/sims/wave_bench.play.json`; the generated sheet is
+`public/scripts/sheets/wave_bench.js`.
+
+- **Read from the store:** every sine of every wave, `yᵢ = Aᵢ · sn(u)` with `u = fᵢ (X/200 − sᵢ t) + φᵢ/2π`, blended with a
+  straight line between two entries (at most 0.000002 px from the formula for a 40 px wave), and the cosine and sine of the
+  phases in the spectrum.
+- **Still computed in the browser**, because up to six free sliders and a running time cannot be stored: the argument `u`, the
+  multiplication by the amplitude, the sum of the waves, its peak and ratio, the spectrum line lengths (`Math.hypot` of the sum
+  of arrows), the wave numbers and beat numbers in the data panel, and pixel positions.
+- **The data panel's Check** of `y_400`, `y_comp` and `A_line` recomputes with the browser's own sine and allows the table's
+  stated error (3e-6 px, 2e-5 px for a line), so a wrong table shows as a mismatch.
+- **Not used by the page:** `unit.bin` and the three `ref_*.bin` preset files.
+- While `tables.bin` is loading or if it fails its SHA-256 check, the two canvases are cleared, the readouts show a dash and the
+  note "No stored data: nothing is drawn." appears under the figure.
+- Checked on 26 December 2026 with `tools/sims/wire_test.cjs`: 317 positions of Wave 1's four sliders, 794 402 numbers, largest
+  difference from the old page 0.0000039, no pixel differs.
+
 ## How the code computes it
 
 **State.** One inline script, an immediately invoked function
@@ -277,7 +297,8 @@ is not the sum curve.
 Model: [tools/sims/wave_bench.py](../../tools/sims/wave_bench.py), registry name `wave_bench`, stored in R2, 5.4 MB. The page still
 computes in the browser; the player is a separate change.
 
-- Check: `node tools/sims/test_wave_bench.cjs <folder>` compares every stored value with the formulas taken out of the page.
+- Check: `node tools/sims/test_wave_bench.cjs <folder>` compares every stored value with the formulas taken out of the page,
+  and exits with an error if any difference is over its limit (sine 3.1e-8, one wave 2.5e-6 px, sum 1.2e-5 px).
 - `tables.bin`: the sine over one turn (16001 float32 entries), the slider values of f, phi and s, and cos phi, sin phi. Every wave
   is read from this one table: `u = f X / 200 - f s t + phi / 2 pi`, drop whole turns, straight line between two entries, times A.
 - `unit.bin`: one wave of amplitude 1 for each of the 59 slider frequencies, X = 0 ... 800 px, for look-up by frequency.

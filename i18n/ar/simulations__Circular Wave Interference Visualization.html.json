@@ -618,5 +618,9 @@
  "fe70fc4dc1bb": {
   "src": "Wave Interference<span class=\"dot\">.</span>",
   "tr": "تداخل الأمواج<span class=\"dot\">.</span>"
+ },
+ "9b0102518634": {
+  "src": "The stored angles and heights are whole numbers, in steps of \\(2\\pi/65536\\) and \\(1/65535\\). Against the field computed straight from (6), at every wavelength and every damping the sliders can take, \\(C\\) and \\(S\\) differ by at most 0.0010, most of it from the blend of the heights, and the colour drawn differs by one step of the next section’s table at 0.39 % of points and instants. \\(C\\), \\(S\\) and \\(\\psi\\) are kept as 32-bit floating-point numbers, about seven significant figures.",
+  "tr": "الزوايا والارتفاعات المخزّنة أعداد صحيحة، بخطوات قدرها \\(2\\pi/65536\\) و\\(1/65535\\). مقارنةً بالحقل المحسوب مباشرة من (6)، عند كل طول موجة وكل تخامد يمكن للمنزلقات أن تأخذه، يختلف \\(C\\) و\\(S\\) بما لا يزيد على 0.0010، وأكثره من مزج الارتفاعات، ويختلف اللون المرسوم بدرجة واحدة من جدول القسم التالي عند 0.39 % من النقاط واللحظات. تُحفظ \\(C\\) و\\(S\\) و\\(\\psi\\) أعدادًا عشرية بدقة 32 بت، أي نحو سبعة أرقام معنوية."
  }
 }

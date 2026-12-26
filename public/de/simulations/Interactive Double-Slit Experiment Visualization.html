@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="../../styles/finder.css" data-played="double_slit">
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/Interactive Double-Slit Experiment Visualization.html, commit 305fa6c9" />
+    <meta name="translated-from" content="English public/simulations/Interactive Double-Slit Experiment Visualization.html, commit 305fa6c9+" />
   </head>
 <body>
     <header class="sim-top">
@@ -572,11 +572,11 @@
         ds.dim('pt', 5);
         ds.var('pt_x', ['pt'], Float64Array, { symbol: 'x', units: 'px', long_name: 'the five construction points S₁, S₂, M, P, Q: x', computed_in: 'compute()', formula: 'S₁ = X₀ − b/2, S₂ = X₀ + b/2, M = X₀, P = X₀ − d tan α, Q = P + u L₁', digits: 3, updates: 'when a slider moves' });
         ds.var('pt_y', ['pt'], Float64Array, { symbol: 'y', units: 'px', long_name: 'the five construction points: y, downwards', computed_in: 'compute()', formula: 'slits and M at Y₀; P at Y₀ − d; Q = P + u L₁', digits: 3, updates: 'when a slider moves' });
-        ds.var('L1', [], 'float', { symbol: 'L<sub>1</sub>', units: 'px', long_name: 'path length S₁ → P', computed_in: 'compute()', formula: '|P − S₁|', digits: 4 });
-        ds.var('L2', [], 'float', { symbol: 'L<sub>2</sub>', units: 'px', long_name: 'path length S₂ → P', computed_in: 'compute()', formula: '|P − S₂|', digits: 4 });
+        ds.var('L1', [], 'float', { symbol: 'L<sub>1</sub>', units: 'px', long_name: 'path length S₁ → P', computed_in: 'stored: geom file, computed on Kaggle', formula: '|P − S₁|', digits: 4 });
+        ds.var('L2', [], 'float', { symbol: 'L<sub>2</sub>', units: 'px', long_name: 'path length S₂ → P', computed_in: 'stored: geom file, computed on Kaggle', formula: '|P − S₂|', digits: 4 });
         ds.var('ux', [], 'float', { symbol: 'u<sub>x</sub>', long_name: 'unit vector from P towards S₂, x', computed_in: 'compute()', formula: '(S₂ − P)<sub>x</sub> / L₂', digits: 5 });
         ds.var('uy', [], 'float', { symbol: 'u<sub>y</sub>', long_name: 'unit vector from P towards S₂, y', computed_in: 'compute()', formula: '(S₂ − P)<sub>y</sub> / L₂', digits: 5 });
-        ds.var('ds', [], 'float', { symbol: 'δs', units: 'px', long_name: 'exact path difference', computed_in: 'compute()', formula: 'δs = 2 b d tan α / (L₁ + L₂)', digits: 4 });
+        ds.var('ds', [], 'float', { symbol: 'δs', units: 'px', long_name: 'exact path difference', computed_in: 'stored: geom file, computed on Kaggle', formula: 'δs = 2 b d tan α / (L₁ + L₂)', digits: 4 });
         ds.var('ds_direct', [], 'float', { symbol: 'L<sub>2</sub> − L<sub>1</sub>', units: 'px', long_name: 'the same number by direct subtraction', computed_in: 'storeDerived(), in compute()', formula: 'L₂ − L₁', digits: 4 });
         ds.var('S2Q', [], 'float', { symbol: '|S<sub>2</sub>Q|', units: 'px', long_name: 'the same number read off the construction', computed_in: 'storeDerived(), in compute()', formula: '|Q − S₂|', digits: 4 });
         ds.var('b_sin_a', [], 'float', { symbol: 'b sin α', units: 'px', long_name: 'far-field approximation of δs', computed_in: 'storeDerived(), in compute()', formula: 'b sin α', digits: 4 });
@@ -593,7 +593,7 @@
         ds.dim('th', 301);
         ds.coord('theta', 'th', Float64Array, { symbol: 'θ', units: '°', long_name: 'direction, 301 steps from 0° to 30°', computed_in: 'drawPattern()', formula: 'θ = 30° · i / 300', digits: 2 });
         ds.var('I_far', ['th'], Float64Array, { symbol: 'I far', long_name: 'the solid curve: far-field intensity', computed_in: 'drawPattern()', formula: 'cos²(π b sin θ / λ)', digits: 4, updates: 'when a slider moves' });
-        ds.var('I_exact', ['th'], Float64Array, { symbol: 'I exact', long_name: 'the dashed curve: with the exact path difference at distance d', computed_in: 'drawPattern()', formula: 'cos²(π δs(θ) / λ), δs(θ) = 2 b x / (l₁ + l₂), x = d tan θ', digits: 4, updates: 'when a slider moves' });
+        ds.var('I_exact', ['th'], Float64Array, { symbol: 'I exact', long_name: 'the dashed curve: with the exact path difference at distance d', computed_in: 'drawPattern(): cos² of the stored δs(θ), curve file', formula: 'cos²(π δs(θ) / λ), δs(θ) computed on Kaggle', digits: 4, updates: 'when a slider moves' });
         ds.var('I_diff', ['th'], Float64Array, { symbol: 'exact − far', long_name: 'how much the far-field curve is off at this distance', computed_in: 'drawPattern()', formula: 'I exact − I far', digits: 4, updates: 'when a slider moves' });
         ds.dim('m', 0);
         ds.coord('m_sin', 'm', Float64Array, { symbol: 'sin θ<sub>m</sub>', long_name: 'bright fringes in the far field, one per order m', computed_in: 'drawPattern()', formula: 'm λ / b', digits: 4, updates: 'when b or λ moves' });
@@ -625,7 +625,7 @@
         function compute() {
             var d = dS.value, a = aS.value * DEG, b = bS.value;
             var S1 = { x: X0 - b / 2, y: Y0 }, S2 = { x: X0 + b / 2, y: Y0 };
-            var P = { x: X0 - d * Math.tan(a), y: Y0 - d };
+            var P = { x: X0 - d * Sim.play.get('tan_alpha'), y: Y0 - d };
             var L1 = Sim.play.get('L1'), L2 = Sim.play.get('L2');
             ds.set('L1', L1); ds.set('L2', L2);
             var deltaS = Sim.play.get('ds');
@@ -715,7 +715,7 @@
             var G = geo, x0 = 56, x1 = 556, yb = 142, yt = 24, amax = 30 * DEG;
             var X = function (th) { return x0 + (th / amax) * (x1 - x0); };
             var Y = function (I) { return yb - I * (yb - yt); };
-            var I = function (th) { var c = Math.cos(Math.PI * G.b * Math.sin(th) / G.lambda); return c * c; };
+            var I = function (th) { var c = Math.cos(Math.PI * G.b * Sim.play.get('sin_theta', { theta: th / DEG }) / G.lambda); return c * c; };
             /* exact path difference for a point at distance d in direction th */
             var Iexact = function (th) {
                 var x = G.d * Math.tan(th), l1 = Math.hypot(x - G.b / 2, G.d), l2 = Math.hypot(x + G.b / 2, G.d);
@@ -744,7 +744,7 @@
             var mS = ds.alloc('m_sin'), mT = ds.alloc('m_theta'), mX = ds.alloc('m_x');
             for (var m = 0; m < nm; m++) {
                 var tm = Sim.play.get('theta_m', { m: m });
-                if (m < nm) { mS[m] = m * G.lambda / G.b; mT[m] = tm / DEG; mX[m] = G.d * Math.tan(tm); }
+                if (m < nm) { mS[m] = m * G.lambda / G.b; mT[m] = tm / DEG; mX[m] = G.d * Sim.play.get('tan_theta_m', { m: m }); }
                 /* the order m in maths italic; m = 0 sits on the axis, so its label starts right of it, clear of the tick label 1 */
                 s += text(X(tm) + (m === 0 ? 6 : 0), yt - 9, '<tspan class="svg-m">m</tspan> = ' + m, 'svg-num', m === 0 ? 'start' : 'middle');
             }
@@ -759,7 +759,7 @@
 
         function storeDerived(G) {
             var ratio = G.ds / G.lambda, phi = 2 * Math.PI * ratio;
-            var ff = G.b * Math.sin(G.a);
+            var ff = G.b * Sim.play.get('sin_alpha');
             var f = ratio - Math.floor(ratio), verdict;
             if (f < 0.08 || f > 0.92) verdict = _t('Constructive · bright fringe, m = ') + Math.round(ratio);
             else if (Math.abs(f - 0.5) < 0.08) verdict = _t('Destructive · dark fringe between m = ') + Math.floor(ratio) + _t(' and ') + (Math.floor(ratio) + 1);
@@ -773,7 +773,7 @@
             ds.set('I', Math.pow(Math.cos(phi / 2), 2)); ds.set('I_far_P', Math.pow(Math.cos(Math.PI * ff / G.lambda), 2)); ds.set('verdict', verdict);
             ds.set('phi_pi', phi / Math.PI);
             var sl = G.lambda / G.b;
-            ds.set('sin_theta1', sl); ds.set('theta1', sl <= 1 ? Math.asin(sl) / DEG : NaN);
+            ds.set('sin_theta1', sl); ds.set('theta1', Sim.play.get('theta_1') / DEG);
             ds.set('fringe_px', G.lambda * G.d / G.b); ds.set('ring_speed', 0.8 * G.lambda);
         }
 
@@ -944,7 +944,7 @@
             },
             round: curve.round({ time: 'wall', mode: 'change', label: function () { return _t('ten seconds of slider changes: move a slider while it records'); }, length: function () { return 10; },
                 columns: ['d', 'alpha_deg', 'b', 'lambda', 'L1', 'L2', 'ds', 'ratio', 'I'], point: function () { return { pt: 3 }; } }),
-            about: _t('Here nothing is sampled on a grid: the figure is drawn as SVG shapes from the stored points, with coordinates written to two decimals. The intensity plot samples 301 directions; the pattern is drawn as a smooth line through them. The wavelets are decoration: their radii are stored, but they carry no physics beyond λ.') + ' ' + _t('A curve puts its exact value on the slider, between the slider’s own steps (α 0.5°, λ 0.5 px, b and d 1 px), so the figure follows p(u) itself: p<sub>set</sub> is p(u), kept inside the slider’s range. A hand on the slider puts it back on its steps.')
+            about: _t('Here nothing is sampled on a grid: the figure is drawn as SVG shapes from the stored points, with coordinates written to two decimals. The intensity plot samples 301 directions; the pattern is drawn as a smooth line through them. The wavelets are decoration: their radii are stored, but they carry no physics beyond λ.') + ' ' + _t('A curve moves each slider in the slider’s own steps (α 0.5°, λ 0.5 px, b and d 1 px), the values for which data is stored: p<sub>set</sub> is p(u), kept inside the slider’s range and put on its steps.')
         };
         curve.extend(Sim.data); update();
     })();

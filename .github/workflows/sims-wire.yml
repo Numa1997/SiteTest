@@ -14,6 +14,7 @@ on:
       sim: { description: "one simulation name, or empty for every one whose switch is on", required: false, default: "" }
 permissions:
   contents: write
+  statuses: write      # the status "checks" on what is published (tools/sims/gate.py)
 concurrency:
   group: sims-wire
   cancel-in-progress: false
@@ -42,12 +43,15 @@ jobs:
       - if: steps.which.outputs.sims != ''
         uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - if: steps.which.outputs.sims != ''
+        uses: actions/setup-node@v4
+        with: { node-version: "22" }
       - name: Headless browser
         if: steps.which.outputs.sims != ''
-        run: npm install --no-save --prefix /tmp/pw playwright@1.56.1 && /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+        run: npm install --no-save --prefix /tmp/pw playwright@1.65.2 && /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
       - name: Wire, test, commit
         if: steps.which.outputs.sims != ''
-        env: { NODE_PATH: /tmp/pw/node_modules }
+        env: { NODE_PATH: /tmp/pw/node_modules, ENGINE_GATE: "1", GH_TOKEN: "${{ github.token }}" }
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -60,6 +64,15 @@ jobs:
             git add --pathspec-from-file=/tmp/files
             python3 tools/inventory.py && git add docs/files.md
             git commit -m "$what"
-            git push
+            # checks, the status "checks", then main; a refused or unpublished commit must not ride along with the next figure
+            rc=0
+            for i in 1 2 3; do
+              rc=0; python3 tools/sims/gate.py . || rc=$?
+              [ "$rc" = 3 ] || break     # 3: main moved while the checks ran
+              git pull -q --rebase origin main || { git rebase --abort; break; }
+            done
+            if [ "$rc" != 0 ]; then
+              echo "::error::not published: $what"; failed=1; git fetch -q origin main; git reset -q --hard origin/main
+            fi
           done
           exit $failed

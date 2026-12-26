@@ -32,7 +32,7 @@ Steps 6 to 8 describe the repository store. Every simulation that is not a `rele
 | 4 | It waits for the run (asking Kaggle every 20 s, at most 30 min) | GitHub Actions | `pipeline.py` step 3 |
 | 5 | It downloads the run's output and checks every file's size and SHA-256 against `index-<sim>.json`, which the notebook wrote on Kaggle; any difference stops everything | GitHub Actions | `pipeline.py` step 4 |
 | 6 | It copies the files to `public/data/sims/<sim>/<date of generation>/` and adds the run to `public/data/sims/generations.json` (simulation, date, notebook, version, commit, files with SHA-256, run time) | the repository | `pipeline.py` step 5 |
-| 7 | It commits as `github-actions[bot]` and pushes to `main` | GitHub | the workflow's last step |
+| 7 | It commits as `github-actions[bot]` and publishes to `main` through the gate (below) | GitHub | the workflow's last step, [tools/sims/land.py](../tools/sims/land.py), [tools/sims/gate.py](../tools/sims/gate.py) |
 | 8 | Cloudflare Workers Builds sees the push, builds and publishes the site; the files appear at `https://phyeinusul.com/data/sims/<sim>/<date>/…` | Cloudflare | Cloudflare, by itself (since 21 October 2026) |
 | 9 | Pipeline B (below) plays it | the visitor's browser | `bg-scenes.js` |
 | 10 | A second job waits until the live site lists the new generation, downloads the files from phyeinusul.com and compares their SHA-256, then opens every live page that plays the scene in headless Chromium and requires: no page errors, the file loaded, the scene reports it checked and from the same commit. The result is written to the run's summary page | GitHub Actions, [tools/sims/verify_live.py](../tools/sims/verify_live.py), pages listed in [tools/sims/registry.json](../tools/sims/registry.json) | GitHub, by itself |
@@ -67,7 +67,7 @@ By itself, when a simulation's model `tools/sims/<sim>.py` is added or changed o
 | Fig. 4, Transverse and longitudinal waves (`transverse_longitudinal`, since 25 December 2026) | [tools/sims/transverse_longitudinal.py](../tools/sims/transverse_longitudinal.py) | 32 files, 51.7 MB in R2: sin kX and cos kX per wavelength and point (`kx_LLL.bin`), rest positions, ω, T and a phase table (`common.bin`) ([fig04-transverse-longitudinal.md](simulations/fig04-transverse-longitudinal.md)) | not yet played by the page |
 | Fig. 5, Circular water waves (`water_wave`, since 25 December 2026) | [tools/sims/water_wave.py](../tools/sims/water_wave.py) | 3 files, 8.7 MB in R2: per wavelength the wave number, frequency, period, speeds, amplitude cap and decay with depth (`common.bin`), per wavelength and amplitude what follows from it (`amp.bin`), and the overridden-frequency speeds (`free.bin`) ([fig05-water-wave.md](simulations/fig05-water-wave.md)) | not yet played by the page |
 | Figs. 15 and 16, check of the stored data (`verify_stored`, since 26 December 2026) | [tools/sims/verify_stored.py](../tools/sims/verify_stored.py) | `report.json`: every file of Fig. 15's played generation (6.2 GB) and every Fig. 16 ride downloaded from the live site and compared with the SHA-256 in git; Fig. 15's exact curves computed again. `checks_passed` is false on any mismatch; the list is then in the notebook's log | computes no new data |
-| Fig. 16, two gentle rides again (`fig16_gentle`, since 26 December 2026, GPU) | [tools/sims/fig16_gentle.py](../tools/sims/fig16_gentle.py) | the five-bump and single-bump rides with control, with the newer solver at 60 pictures a second ([fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md)) | not yet played by the page |
+| Fig. 16, two gentle rides again (`fig16_gentle`, since 26 December 2026, GPU) | [tools/sims/fig16_gentle.py](../tools/sims/fig16_gentle.py) | the five-bump and single-bump rides with control, with the newer solver at 60 pictures a second ([fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md)) | run stopped on 26 December 2026 before it started; nothing computed; started only by hand |
 | Fig. 6, Wave interference bench (`wave_bench`) | [tools/sims/wave_bench.py](../tools/sims/wave_bench.py) | 6 files, 5.4 MB in R2: one sine table from which every wave is read, one unit wave per slider frequency, and the three preset sums with their spectra in full ([fig06-wave-bench.md](simulations/fig06-wave-bench.md)) | the Fig. 3 page reads L1, L2, δs, the curve of Fig. 3b and the bright directions through its play sheet, with a data finder |
 | Fig. 8, Draw and decompose (`draw_decompose`, since 25 December 2026) | [tools/sims/draw_decompose.py](../tools/sims/draw_decompose.py) | 13 files, 11.6 MB in R2: per preset shape the coefficients and every K's errors and sums, and the K-term curve at 601 phases ([fig08-draw-decompose.md](simulations/fig08-draw-decompose.md)); a hand-drawn curve cannot be stored | the Fig. 3 page reads L1, L2, δs, the curve of Fig. 3b and the bright directions through its play sheet, with a data finder |
 
@@ -315,6 +315,18 @@ the workflow's identity (commit message "Simulation status: <sim> <state>"); eac
 **Landing without disturbing the run** ([tools/sims/land.py](../tools/sims/land.py)). Every push to main (the data and every status
 change) is built in a separate git worktree of the newest main, made once per runner and reset for each push, never in the run's own
 checkout; `docs/files.md` is generated again there; if main moved meanwhile, it starts again on the newest main (five tries).
+
+**The gate** ([tools/sims/gate.py](../tools/sims/gate.py), since 26 December 2026), so that `main` can require the status check
+`checks`. It applies to everything the engine publishes: data and status (`land.py`), a wired page
+([sims-wire.yml](../.github/workflows/sims-wire.yml)) and the caretaker's report (the Kaggelize stage action). The new commit goes to
+the scratch branch `engine-scratch`, is checked in a checkout that holds exactly that commit, gets the commit status `checks`, and
+is then pushed to `main`. No pull request is opened and no extra key or bypass is needed. A commit that changes only run data, the
+engine's notes and `docs/files.md` gets short checks (the changed JSON files parse, `tools/inventory.py --check`); any other commit
+also gets `redirects.py --check`, `i18n/build.py --check`, the build, the Worker test and the data loader test. Neither set is the
+whole pull-request test ([test.yml](../.github/workflows/test.yml)). A failed check leaves `main` as it was; a run's data is still
+in R2 and can be landed again (mode `collect`). The workflows switch the gate on with `ENGINE_GATE: "1"` and need the permission
+`statuses: write`. A new workflow that pushes to `main` must use the gate, or the required check refuses its push.
+`python3 tools/sims/test_gate.py` tests it against a local origin that refuses a commit without the status.
 
 **The live check** ([tools/sims/verify_live.py](../tools/sims/verify_live.py)) for an r2 run: it waits until the live
 `generations.json` lists the run, downloads and hashes every file through `/r2/` while the total stays at most 100 MB, and asks every

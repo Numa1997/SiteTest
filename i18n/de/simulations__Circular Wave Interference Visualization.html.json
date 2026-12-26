@@ -618,5 +618,9 @@
  "fe70fc4dc1bb": {
   "src": "Wave Interference<span class=\"dot\">.</span>",
   "tr": "Welleninterferenz<span class=\"dot\">.</span>"
+ },
+ "9b0102518634": {
+  "src": "The stored angles and heights are whole numbers, in steps of \\(2\\pi/65536\\) and \\(1/65535\\). Against the field computed straight from (6), at every wavelength and every damping the sliders can take, \\(C\\) and \\(S\\) differ by at most 0.0010, most of it from the blend of the heights, and the colour drawn differs by one step of the next section’s table at 0.39 % of points and instants. \\(C\\), \\(S\\) and \\(\\psi\\) are kept as 32-bit floating-point numbers, about seven significant figures.",
+  "tr": "Die gespeicherten Winkel und Höhen sind ganze Zahlen, in Schritten von \\(2\\pi/65536\\) und \\(1/65535\\). Gegenüber dem direkt aus (6) berechneten Feld weichen \\(C\\) und \\(S\\) bei jeder Wellenlänge und jeder Dämpfung, die die Regler annehmen können, um höchstens 0.0010 ab, das meiste davon aus der Mischung der Höhen, und die gezeichnete Farbe weicht an 0.39 % der Punkte und Zeitpunkte um eine Stufe der Tabelle des nächsten Abschnitts ab. \\(C\\), \\(S\\) und \\(\\psi\\) werden als 32-Bit-Gleitkommazahlen gehalten, etwa sieben signifikante Stellen."
  }
 }

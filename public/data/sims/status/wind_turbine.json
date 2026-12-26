@@ -1,0 +1,28 @@
+{
+ "sim": "wind_turbine",
+ "state": "live_ok",
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "run": "2026-12-26-v34",
+ "version": 34,
+ "versions": [
+  34
+ ],
+ "shard": 1,
+ "shards": 1,
+ "card": "cpu",
+ "queued_at": "2026-12-26T22:12:04+00:00",
+ "started_at": "2026-12-26T22:12:42+00:00",
+ "ended_at": "2026-12-26T22:59:59+00:00",
+ "queue_s": 38,
+ "run_s": null,
+ "code_commit": "dbc8108e71ee3a57cae508da1fdcb8bfab896739",
+ "data_commit": "181a266dc2f22a505099f081caa4238e74b142f3",
+ "bytes_stored": 607014352,
+ "failure": null,
+ "expected_s": null,
+ "expected_done": null,
+ "expected_note": "no benchmark file public/data/sims/bench/wind_turbine.json yet",
+ "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page.",
+ "live_checked": "2026-12-26T23:03:35+00:00"
+}

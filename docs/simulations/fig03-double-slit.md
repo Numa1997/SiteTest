@@ -364,3 +364,9 @@ lines that quote them were updated.
 `common.bin` (tan α, sin α, sin θ, the bright directions). `node tools/sims/test_double_slit.cjs <folder>` compares every stored
 value with the formulas the page computed in the browser; the largest difference is 1.1e-13 px. Theory notes for the lecture note:
 [theory.md](../../notes/sims/reports/double_slit/theory.md).
+
+**After the audit of 26 December 2026.** The page also reads the stored $\tan\alpha$, $\sin\alpha$, $\sin\theta$,
+$\tan\theta_m$ and $\theta_1$. Still done in the browser: the drawing points $P$, $Q$ and the unit vector, $\delta s/\lambda$,
+$\Delta\varphi$, the two $\cos^2$ intensities (the solid curve and the dashed curve over stored path differences), the fringe
+spacing and the wavelet arcs. Storing the intensities for every setting would be about 240 million numbers for the dashed
+curve alone, so they stay. A missing or altered file empties the panel's numbers as well as the figure.

@@ -15,6 +15,7 @@ permissions:
   contents: write     # push the sessions' branches, the data and the reports
   issues: write       # the board
   actions: read       # a corrector reads the log of a failed step
+  statuses: write     # the status "checks" on what the engine publishes (tools/sims/gate.py)
 concurrency:          # one Kaggelize run at a time; a second one waits
   group: kaggelize
   cancel-in-progress: false

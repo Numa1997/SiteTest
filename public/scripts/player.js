@@ -72,21 +72,56 @@
     if (typeof module !== 'undefined' && module.exports) { module.exports = core; return; }
 
     var T = root.T || function (s) { return s; };
-    var sheet = null, tables = {}, loading = {}, store = null, failed = false, woken = false;
+    var sheet = null, tables = {}, loading = {}, store = null, woken = false;
 
     function el(id) { return document.getElementById(id); }
-    function state() { var s = {}; sheet.controls.forEach(function (c) { s[c.key] = +el(c.input).value; }); return derive(sheet, s); }
+    /* a control may be a slider the reader can remove (Fig. 6's wave cards): it then holds no value */
+    function state() { var s = {}; sheet.controls.forEach(function (c) { var e = el(c.input); if (e) s[c.key] = +e.value; }); return derive(sheet, s); }
     function files(s) { return Object.keys(sheet.files).map(function (k) { return fileName(sheet.files[k], s); }); }
     function figure() { return document.querySelector(sheet.figure); }
     function load(name) {
         if (!loading[name]) loading[name] = store.then(function (gen) { return gen.file(name); }).then(function (buf) { return (tables[name] = unpack(buf)); });
         return loading[name];
     }
-    function blank(err) {
-        failed = true;
+    /* while the files of the present settings are not here (on their way, or refused), neither the picture nor the panel may keep
+       the numbers of other settings: the figure's canvases are cleared, the readouts show a dash, the panel's numbers go empty
+       (the sliders themselves stay where they are). What was emptied is put back before the page draws again, so that numbers the redraw
+       does not set (the clock's) are not lost. */
+    var shown = false, saved = null, refused = '', waiting = 0;
+    function empty(why) {
+        if (!book) return;
+        var keep = {};
+        Object.keys(book.vars).forEach(function (n) {
+            var v = book.vars[n];
+            if (typeof v.data === 'number') { keep[n] = v.data; book.set(n, NaN); }
+            else if (v.data && v.data.fill && typeof v.data[0] === 'number') { keep[n] = v.data.slice(); v.data.fill(NaN); book.touch(n); }
+        });
+        saved = saved || keep;
+        book.set('files', why);
+    }
+    function restore() {
+        if (!saved) return;
+        Object.keys(saved).forEach(function (n) {
+            var v = book.vars[n];
+            if (typeof saved[n] === 'number') book.set(n, saved[n]);
+            else if (v.data.length === saved[n].length) { v.data.set(saved[n]); book.touch(n); }
+        });
+        saved = null;
+    }
+    function clear(message, why) {
+        shown = false;
+        Array.prototype.forEach.call(figure().querySelectorAll('.stage__canvas canvas'), function (c) {
+            var g = c.getContext('2d'); if (!g) return;
+            g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.restore();
+        });
         sheet.blank.empty.forEach(function (id) { el(id).textContent = ''; });
         sheet.blank.dash.forEach(function (id) { el(id).textContent = '—'; });
-        el(sheet.blank.message).textContent = T('No stored data: nothing is drawn.');
+        el(sheet.blank.message).textContent = message;
+        empty(why);
+    }
+    function blank(err, names) {
+        refused = names.join();
+        clear(T('No stored data: nothing is drawn.'), T('a stored file is missing or altered'));
         root.SimData.fail(figure(), err.message);
     }
     /* the data panel names the run and the files every number on the page is read from */
@@ -110,18 +145,34 @@
         ready: function (redraw) {
             var names = files(state());
             if (names.every(function (n) { return tables[n]; })) {
-                if (failed) { failed = false; var p = figure().querySelector('.simdata-fail'); if (p) p.remove(); }
+                if (refused) { refused = ''; var p = figure().querySelector('.simdata-fail'); if (p) p.remove(); }
+                restore();
+                shown = true;
                 name(names);
                 return true;
             }
-            if (redraw) Promise.all(names.map(load)).then(function () {
+            if (redraw && refused !== names.join()) {
+                if (refused) { refused = ''; var q = figure().querySelector('.simdata-fail'); if (q) q.remove(); }
+                /* a file that takes longer than a blink: empty the figure while it is on its way */
+                if (!waiting) waiting = setTimeout(function () {
+                    waiting = 0;
+                    if (!files(state()).every(function (n) { return tables[n]; }) && refused !== files(state()).join())
+                        clear(T('Loading stored data…'), T('loading'));
+                }, 300);
+                Promise.all(names.map(load)).then(function () {
                 if (files(state()).join() !== names.join()) return;
                 redraw();
                 /* the data panel read the page before the numbers had arrived: one slider event makes it read again */
-                if (!woken) { woken = true; el(sheet.controls[0].input).dispatchEvent(new Event('input', { bubbles: true })); }
-            }, function (err) { if (files(state()).join() === names.join()) blank(err); });
+                if (!woken && el(sheet.controls[0].input)) { woken = true; el(sheet.controls[0].input).dispatchEvent(new Event('input', { bubbles: true })); }
+                }, function (err) { if (files(state()).join() === names.join() && refused !== names.join()) blank(err, names); });
+            } else if (refused && refused === names.join()) {
+                /* a page's draw() may have painted something since: keep it empty */
+                sheet.blank.dash.forEach(function (id) { el(id).textContent = '—'; });
+            }
             return false;
         },
+        /* true while the figure holds no checked data (on its way, or refused) */
+        missing: function () { return !!sheet && !shown; },
         group: group,
         get: function (q, extra) {
             var s = state(); for (var k in extra || {}) s[k] = extra[k];

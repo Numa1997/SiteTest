@@ -1,0 +1,59 @@
+{
+ "project": "sims",
+ "job": "driven_oscillator",
+ "sim": "driven_oscillator",
+ "run": "2026-12-26-v33",
+ "date": "2026-12-26",
+ "format": 1,
+ "store": "r2",
+ "source": {
+  "repo": "Numa1997/SiteTest",
+  "commit": "dbc8108e71ee3a57cae508da1fdcb8bfab896739",
+  "path": "tools/sims/driven_oscillator.py"
+ },
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "versions": [
+  33
+ ],
+ "shards": 1,
+ "machine": {
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3"
+ },
+ "card": "cpu",
+ "libraries": {
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "jax": "0.11.1",
+  "jax_devices": [
+   "cpu:0"
+  ]
+ },
+ "checks_passed": true,
+ "grid_parts": [
+  null
+ ],
+ "files": {
+  "driven_oscillator.json": {
+   "bytes": 1942,
+   "sha256": "a94c059269d4fabaaadfe3ef685fbe5bc3384e10b14d2e9902264e255b946c1e",
+   "shard": 1
+  },
+  "g.idx": {
+   "bytes": 243000,
+   "sha256": "0d4dd744a1e748740297fef535925b8d524ecb02fc1525343eb110b43ff84f60",
+   "shard": 1
+  },
+  "g.pack": {
+   "bytes": 100056822,
+   "sha256": "8c5745cc614ddc011a5530e20e5ad9c4f269ecdd97e22d02d924281306e94782",
+   "shard": 1
+  }
+ },
+ "wall_s": 27.4,
+ "collected": "2026-12-26T22:12:02+00:00"
+}

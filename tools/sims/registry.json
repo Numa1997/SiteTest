@@ -21,7 +21,7 @@
    "dataset_about": "Reports of the check that downloads every stored file of Figs. 15 and 16 from the live site and compares it with the fingerprints in the repository."
   },
   "fig16_gentle": {
-   "model": "tools/sims/fig16_gentle.py",
+   "model": "tools/sims/fig16_gentle.py", "manual": true,
    "gpu": true,
    "store": "r2",
    "timeout_s": 10800,
@@ -490,6 +490,7 @@
     "common.bin",
     "amp.bin",
     "free.bin",
+    "phase.bin",
     "water_wave.json"
    ],
    "repo_files": [

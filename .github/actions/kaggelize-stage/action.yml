@@ -54,7 +54,16 @@ runs:
         git() { command git -c core.hooksPath=/dev/null "$@"; }
         URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
         if [ "$BRANCH" = main ]; then      # the caretaker's report goes straight to main: it is notes only (stage.py made sure)
-          for i in 1 2 3; do git -c user.name=kaggelize -c user.email=kaggelize@users.noreply.github.com pull --rebase -q origin main && git push -q "$URL" HEAD:main && exit 0; sleep 5; done; exit 1
+          git fetch -q "$URL" main
+          git show FETCH_HEAD:tools/sims/gate.py > "$RUNNER_TEMP/gate.py"    # main's copy, not the one the session could have edited
+          WT="$RUNNER_TEMP/report"; git worktree add -q --detach "$WT" HEAD    # exactly the commit, nothing the session left around
+          for i in 1 2 3; do
+            git -C "$WT" fetch -q "$URL" main
+            git -C "$WT" -c user.name=kaggelize -c user.email=kaggelize@users.noreply.github.com rebase -q FETCH_HEAD
+            ENGINE_GATE=1 python3 -I "$RUNNER_TEMP/gate.py" "$WT" --remote "$URL" && exit 0
+            sleep 5
+          done
+          exit 1
         fi
         case "$BRANCH" in kaggelize/*-fix[0-9]) F=--force ;; *) F= ;; esac
         git push -q $F "$URL" "HEAD:refs/heads/$BRANCH"

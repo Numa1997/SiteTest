@@ -19,7 +19,7 @@
 
     <link rel="stylesheet" href="../../fonts/arabic.css" />
     <script src="../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/Circular Wave Interference Visualization.html, commit c61756ab" />
+    <meta name="translated-from" content="English public/simulations/Circular Wave Interference Visualization.html, commit c61756ab+" />
   </head>
 <body>
     <header class="sim-top">
@@ -463,7 +463,7 @@
                             <li>في كل إطار يتقدّم الطور المشترك بالزمن الحقيقي \(\Delta t\) منذ الإطار السابق،‏ بحدّ أقصاه \(0.05\ \mathrm{s}\)،‏ حتى تسير الموجات بالتردد المختار على أي شاشة: \(\omega t \leftarrow \omega t + 2\pi f\,\Delta t\). وعندئذٍ تكلّف كل نقطة عمليتي ضرب وعملية جمع واحدة،‏ مهما كان \(N\).</li>
                             <li>الشبكة هي التي حُسبت عليها الجداول،‏ وهي نفسها على كل شاشة: 250 عمودًا عرض كل منها \(3.2\ \mathrm{px}\)،‏ وصفوف ارتفاع كل منها \(3.2\ \mathrm{px}\) تُعدّ صعودًا من الحافة السفلى،‏ 250 على الأكثر؛ وكل قيمة تخص مركز خليتها. يقع المصدر على أقرب موضع من 501 موضع تفصل بينها \(1.6\ \mathrm{px}\)،‏ لذا فكل مسافة بين مصدر ونقطة من الشبكة هي إحدى 125 000 قيمة مخزّنة. قيس في Chromium دون واجهة: 250 × 113 = 28 250 نقطة في نوافذ عرضها ⁦1100–1600 px⁩،‏ و250 × 250 = 62 500 على هاتف عرضه ⁦390 px⁩. وعند أقصر طول موجة،‏ \(16\ \mathrm{px}\)،‏ يعني ذلك 5 نقاط لكل طول موجة،‏ وهو ما يزال أكثر من النقطتين اللازمتين لإظهار موجة أصلًا.</li>
                             <li>لـ<em>صفّ من 16</em> على الشاشة العريضة،‏ تقرأ إعادة البناء الواحدة \(4 \times 16 \times 28\,250 = 1\,808\,000\) عددًا مخزّنًا،‏ زاويتين وارتفاعين لكل مصدر ونقطة؛ واستغرقت ⁦8–44 ms⁩ في خمس تشغيلات في Chromium دون واجهة،‏ بينما استغرق الإطار ⁦0.6–0.7 ms⁩. تتوقف هذه الأزمنة على الجهاز.</li>
-                            <li>الزوايا والارتفاعات المخزّنة أعداد صحيحة،‏ بخطوات قدرها \(2\pi/65536\) و⁠\(1/65535\). مقارنةً بالحقل المحسوب مباشرة من (6)،‏ عند كل طول موجة وكل تخامد يمكن للمنزلقات أن تأخذه،‏ يختلف \(C\) و⁠\(S\) بما لا يزيد على 0.00065،‏ وأكثره من مزج الارتفاعات،‏ ويختلف اللون المرسوم بدرجة واحدة من جدول القسم التالي عند ⁦0.39 %⁩ من النقاط واللحظات. تُحفظ \(C\) و⁠\(S\) و⁠\(\psi\) أعدادًا عشرية بدقة 32 بت،‏ أي نحو سبعة أرقام معنوية.</li>
+                            <li>الزوايا والارتفاعات المخزّنة أعداد صحيحة،‏ بخطوات قدرها \(2\pi/65536\) و⁠\(1/65535\). مقارنةً بالحقل المحسوب مباشرة من (6)،‏ عند كل طول موجة وكل تخامد يمكن للمنزلقات أن تأخذه،‏ يختلف \(C\) و⁠\(S\) بما لا يزيد على 0.0010،‏ وأكثره من مزج الارتفاعات،‏ ويختلف اللون المرسوم بدرجة واحدة من جدول القسم التالي عند ⁦0.39 %⁩ من النقاط واللحظات. تُحفظ \(C\) و⁠\(S\) و⁠\(\psi\) أعدادًا عشرية بدقة 32 بت،‏ أي نحو سبعة أرقام معنوية.</li>
                         </ul>
                     </section>
 
@@ -564,7 +564,7 @@
         ds.var('playing', [], 'bool', { symbol: 'playing', long_name: 'the clock runs', computed_in: 'Sim.clock', source: 'The state of the Play button.' }); ds.var('builds', [], 'int', { symbol: 'builds', long_name: 'times C and S were rebuilt from the stored tables', computed_in: 'superpose()', digits: 0, source: 'Counted at each rebuild.' });
         ds.var('build_ms', [], 'float', { symbol: 'build time', units: 'ms', long_name: 'last rebuild of C and S from the stored tables', computed_in: 'superpose()', digits: 2, source: 'Measured with performance.now().' }); ds.var('reads', [], 'int', { symbol: 'stored reads', long_name: 'stored numbers read in one rebuild: two angles and two heights per source and cell', computed_in: 'superpose()', formula: '4 · N · P', digits: 0 });
         ds.var('draw_ms', [], 'float', { symbol: 'draw time', units: 'ms', long_name: 'last frame, every pixel', computed_in: 'render()', digits: 2, source: 'Measured with performance.now().' }); ds.var('renders', [], 'int', { symbol: 'renders', long_name: 'frames drawn so far', computed_in: 'render()', digits: 0, source: 'Counted at each render.' });
-        ds.var('gen', [], 'str', { symbol: 'generation', long_name: 'date the stored data was computed on Kaggle, and the commit of its model', computed_in: 'stored(): data/sims/generations.json', source: 'The newest entry of wave_interference in generations.json.' }); ds.var('files', [], 'str', { symbol: 'files in use', long_name: 'the stored files the picture is built from', computed_in: 'load()', source: 'Named by the stored nodes on either side of the sliders.' }); ds.var('tk', [], 'float', { symbol: 't', long_name: 'blend weight of the upper stored wave number', computed_in: 'load()', formula: 't = (k − k<sub>n</sub>) / (k<sub>n+1</sub> − k<sub>n</sub>)', digits: 4 }); ds.var('ug', [], 'float', { symbol: 'u', long_name: 'blend weight of the upper stored damping', computed_in: 'load()', formula: 'u = (γ − γ<sub>g</sub>) / 0.025', digits: 4 });
+        ds.var('gen', [], 'str', { symbol: 'generation', long_name: 'date the stored data was computed on Kaggle, and the commit of its model', computed_in: 'stored(): data/sims/generations.json', source: 'The newest entry of wave_interference2 in generations.json.' }); ds.var('files', [], 'str', { symbol: 'files in use', long_name: 'the stored files the picture is built from', computed_in: 'load()', source: 'Named by the stored nodes on either side of the sliders.' }); ds.var('tk', [], 'float', { symbol: 't', long_name: 'blend weight of the upper stored wave number', computed_in: 'load()', formula: 't = (k − k<sub>n</sub>) / (k<sub>n+1</sub> − k<sub>n</sub>)', digits: 4 }); ds.var('ug', [], 'float', { symbol: 'u', long_name: 'blend weight of the upper stored damping', computed_in: 'load()', formula: 'u = (γ − γ<sub>g</sub>) / 0.025', digits: 4 });
         ds.var('sha_ok', [], 'bool', { symbol: 'SHA-256 checked', long_name: 'every file in use matched its SHA-256 in generations.json', computed_in: 'stored(): crypto.subtle.digest', source: 'Computed by the browser from the downloaded bytes.' }); ds.var('bytes', [], 'int', { symbol: 'bytes loaded', long_name: 'stored bytes downloaded so far', computed_in: 'stored()', digits: 0, source: 'Counted at each download.' });
 
         /* colour map: trough (ink) → rest (card) → crest (burgundy) */
@@ -590,7 +590,7 @@
         function stored(file) {
             if (FILES[file]) return FILES[file];
             GEN = GEN || fetch(DATA + 'generations.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('generations.json ' + r.status); return r.json(); }).then(function (g) {
-                var e = g.generations.filter(function (q) { return q.sim === 'wave_interference2'; }).pop(); if (!e) throw new Error(_t('no stored data for this figure yet')); ds.set('gen', e.date + ', ' + e.commit.slice(0, 7)); window.__simData.gen = e; return e; });
+                var e = g.generations.filter(function (q) { return q.sim === 'wave_interference2' && q.live_ok !== false; }).pop(); if (!e) throw new Error(_t('no stored data for this figure yet')); ds.set('gen', e.date + ', ' + e.commit.slice(0, 7)); window.__simData.gen = e; return e; });
             return FILES[file] = GEN.then(function (e) {
                 var url = e.store === 'r2' ? new URL('../../r2/sims/wave_interference2/' + e.run + '/' + file, DATA).href : DATA + 'wave_interference2/' + e.date + '/' + file;   /* a generation stored in R2 ("store": "r2") lives at r2/sims/<sim>/<run>/ */
                 return fetch(url).then(function (r) { if (!r.ok) throw new Error(file + ' ' + r.status); return r.arrayBuffer(); }).then(function (buf) {
@@ -604,7 +604,7 @@
                 });
             }, function (err) { delete FILES[file]; throw err; });
         }
-        function pad(v) { return ('00' + v).slice(-3); } function fail(e) { var m = String(e.message || e); window.__simData.err = m; wait.hidden = false; wait.textContent = _t('The stored data of this figure could not be loaded, so the field stays empty: ') + m; }
+        function pad(v) { return ('00' + v).slice(-3); } function fail(e) { var m = String(e.message || e); window.__simData.err = m; RING = null; window.__simData.sha_ok = false; off.getContext('2d').clearRect(0, 0, off.width, off.height); ctx.clearRect(0, 0, box.w, box.h); wait.hidden = false; wait.textContent = _t('The stored data of this figure could not be loaded, so the field stays empty: ') + m; }
         function load() {   /* the stored rings at the two wave numbers k around the slider's, the heights at the two dampings around γ, and the distances; only the bottom halves while the field has at most 125 rows */
             if (!G) { stored('geometry.bin').then(function (g) { G = g; load(); }, fail); return; }
             var K = G.hdr.k_nodes, Gn = G.hdr.gamma_nodes, dk = K[1] - K[0], lam = lambda.value, gam = damp.value, k = 2 * Math.PI / lam, n = Math.min(K.length - 2, Math.max(0, Math.floor((k - K[0]) / dk + 1e-9))), g = Math.min(Gn.length - 2, Math.max(0, Math.floor(gam / 0.025 + 1e-9)));

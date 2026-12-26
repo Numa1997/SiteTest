@@ -86,7 +86,7 @@ async function at(page, values, wired) {
         await p.close(); return rows;
     };
     const shown = await panel(baseOld + pageUrl), now = await panel(base + pageUrl);
-    const moving = /^(t|wall|fps|phase)$|clock/;
+    const moving = /^(t|wall|fps|phase|frames|frame rate|Δt)$|clock/;
     for (const [sym, v] of shown) if (!moving.test(sym) && !now.some(r => r[0] === sym && r[1] === v)) fail('the data panel as it opens shows ' + sym + ' = ' + v + ' on the old page, not on the new one');
     let pixels = 0;
     for (let i = 0; i < a.length; i++) pixels = Math.max(pixels, await before.evaluate(async ([x, y]) => {
