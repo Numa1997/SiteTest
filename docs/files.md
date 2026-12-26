@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3504 files, 182.2 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3509 files, 182.2 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -52,7 +52,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Working notes of project 07, the electron beam](#working-notes-of-project-07-the-electron-beam) | 52 |
 | [Working notes of the Rotor Pendula study](#working-notes-of-the-rotor-pendula-study) | 86 |
 | [Working notes of the Droplet Collection study](#working-notes-of-the-droplet-collection-study) | 123 |
-| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1405 |
+| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1410 |
 
 ## Repository root
 
@@ -3969,10 +3969,15 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`notes/sims/engine/neon/N-6.md`](../notes/sims/engine/neon/N-6.md) | 57.2 kB | One numbered request to Neon, the model that writes the code of the engine rebuild: goal, files whole, rules, tests, answer format. | [kaggle-sims.md](kaggle-sims.md) |
 | [`notes/sims/engine/state.md`](../notes/sims/engine/state.md) | 12.2 kB | State of the engine rebuild on R2: aim, what is live, the plan, the requests to Neon, commits, the rules. Read first after a compaction. | [kaggle-sims.md](kaggle-sims.md) |
 
-<details><summary>16 files: Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots.</summary>
+<details><summary>21 files: Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots.</summary>
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
+| [`notes/sims/reports/audit_fig_4/audit.cjs`](../notes/sims/reports/audit_fig_4/audit.cjs) | 6.4 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
+| [`notes/sims/reports/audit_fig_4/indep.py`](../notes/sims/reports/audit_fig_4/indep.py) | 2.2 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
+| [`notes/sims/reports/audit_fig_4/report.md`](../notes/sims/reports/audit_fig_4/report.md) | 5.7 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
+| [`notes/sims/reports/audit_fig_4/t1.cjs`](../notes/sims/reports/audit_fig_4/t1.cjs) | 2.0 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
+| [`notes/sims/reports/audit_fig_4/t2.cjs`](../notes/sims/reports/audit_fig_4/t2.cjs) | 6.0 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
 | [`notes/sims/reports/double_pendulum/state.md`](../notes/sims/reports/double_pendulum/state.md) | 19.9 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
 | [`notes/sims/reports/double_pendulum/study.md`](../notes/sims/reports/double_pendulum/study.md) | 16.3 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
 | [`notes/sims/reports/double_slit/study.md`](../notes/sims/reports/double_slit/study.md) | 2.5 kB | Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots. | [kaggelize.md](kaggelize.md) |
