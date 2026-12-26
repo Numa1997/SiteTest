@@ -399,14 +399,22 @@ itself; a hand on the slider puts it back on its steps ([curve.md](../scripts/cu
 [L652](../../public/simulations/water-wave.html#L652)); with deep-water dispersion on, the Frequency slider now shows f from ω² = gk exactly (`Sim.curve.loosen`,
 [L647](../../public/simulations/water-wave.html#L647)) instead of to 0.01 Hz; the labels of A and λ round to 1 px and 0.1 px ([L631](../../public/simulations/water-wave.html#L631), [L632](../../public/simulations/water-wave.html#L632)).
 
-## Data computed on Kaggle · 25 December 2026 (not yet played by the page)
+## Data computed on Kaggle · 25 December 2026
 
-The page still computes everything itself. [tools/sims/water_wave.py](../../tools/sims/water_wave.py) computes the same numbers once
+[tools/sims/water_wave.py](../../tools/sims/water_wave.py) computes the same numbers once
 on Kaggle and stores them in R2 (registry entry `water_wave`, `"store": "r2"`, `pages` empty). Three tables and the sine table, files of little-endian float64,
 8.7 MB together: `common.bin` (per wavelength, 120 … 400 px in 0.1 px: k, ω, f, T, c, c_g, the amplitude cap 0.9/k and the decay
 e^{−k·56j} of the five layers), `amp.bin` (per wavelength and amplitude: a, ak, the Stokes drift, the surface speed, the crest
 fraction) and `free.bin` (dispersion switch off: ω and T per frequency, c per wavelength and frequency). `water_wave.json` holds the
 parameters and the model's checks. A fourth file, `phase.bin` (since 26 December 2026), holds the sine and cosine at 3601 angles of one turn; the running phase
 kX₀ − ωt has no end, but blending between two neighbouring rows gives its sine and cosine within 4·10⁻⁷.
-[tools/sims/test_water_wave.cjs](../../tools/sims/test_water_wave.cjs) compares every stored value with the page's own `k()`, `f()`
-and `a()`, cut out of the page file. Study and notes: [notes/sims/reports/water_wave/](../../notes/sims/reports/water_wave/).
+[tools/sims/test_water_wave.cjs](../../tools/sims/test_water_wave.cjs) compares every stored value with the deep-water formulas, written out in the
+test as the page computed them before it read the store. Study and notes: [notes/sims/reports/water_wave/](../../notes/sims/reports/water_wave/).
+
+**Played by the page since 26 December 2026.** [`tools/sims/water_wave.play.json`](../../tools/sims/water_wave.play.json) wires the
+page to the stored tables: k, f, ω, T, c, c_g, the capped amplitude, steepness, decay with depth and the sine and cosine of the
+phase are read from the files, the walkthrough quotes those lines, and the data panel marks them "stored run". Still computed in
+the browser: the running phase ωt, kX − ωt for each point, the blend between two rows of the sine table, products such as
+r ω cos θ, the values with deep-water dispersion switched off that are products of stored numbers (surface speed, Stokes drift,
+c/2), and pixel positions. A curve moves the sliders in their own steps.
+

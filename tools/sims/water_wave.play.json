@@ -1,0 +1,247 @@
+{
+ "sim": "water_wave",
+ "format": 1,
+ "page": "public/simulations/water-wave.html",
+ "figure": ".sim__grid",
+ "controls": [
+  {
+   "key": "A",
+   "input": "amp",
+   "symbol": "A",
+   "unit": "px",
+   "min": 5,
+   "max": 50,
+   "step": 1
+  },
+  {
+   "key": "lambda",
+   "input": "lambda",
+   "symbol": "λ",
+   "unit": "px",
+   "min": 120,
+   "max": 400,
+   "step": 0.1
+  },
+  {
+   "key": "f",
+   "input": "freq",
+   "symbol": "f",
+   "unit": "Hz",
+   "min": 0.1,
+   "max": 1.5,
+   "step": 0.01
+  }
+ ],
+ "derive": [],
+ "axes": {},
+ "files": {
+  "common": "common.bin",
+  "amp": "amp.bin",
+  "free": "free.bin",
+  "phase": "phase.bin"
+ },
+ "quantities": {},
+ "replace": [
+  {
+   "find": "function k() { return 2 * Math.PI / lambda.value; }",
+   "with": "function refresh() { couple(); draw(); }\n        /* stored: the row of the wavelength, of (wavelength, amplitude) and of the frequency in the stored tables */\n        function iL() { return Math.round(lambda.value * 10) - 1200; }\n        function iA() { return iL() * 46 + Math.round(+amp.value) - 5; }\n        function iF() { return Math.round(freq.value * 100) - 10; }\n        function com(name) { return Sim.play.table('common', name)[iL()]; }\n        function amAt(name) { return Sim.play.table('amp', name)[iA()]; }\n        function freeAt(name) { return Sim.play.table('free', name)[name === 'c' ? iL() * 141 + iF() : iF()]; }\n        function omNow() { return dispBox.checked ? com('omega') : freeAt('omega'); }\n        function TNow() { return dispBox.checked ? com('T') : freeAt('T'); }\n        function cNow() { return dispBox.checked ? com('c') : freeAt('c'); }\n        function decayAt(j) { return Sim.play.table('common', 'decay')[iL() * 5 + j]; }\n        /* sin and cos of the running phase, blended from the stored table of one turn */\n        function sc(th) {\n            var s = Sim.play.table('phase', 'sin'), c = Sim.play.table('phase', 'cos');\n            var u = th / (2 * Math.PI) * 3600, j = Math.floor(u), b = u - j;\n            j = ((j % 3600) + 3600) % 3600;\n            return { sin: s[j] + b * (s[j + 1] - s[j]), cos: c[j] + b * (c[j + 1] - c[j]) };\n        }\n        function k() { return com('k_px'); }"
+  },
+  {
+   "find": "return dispBox.checked ? Math.sqrt(G * k() * PX_PER_M) / (2 * Math.PI) : freq.value;",
+   "with": "return dispBox.checked ? com('f') : Sim.play.table('free', 'f_hz')[iF()];"
+  },
+  {
+   "find": "function a() { return Math.min(amp.value, 0.9 / k()); }",
+   "with": "function a() { return amAt('a'); }"
+  },
+  {
+   "find": "function couple() {\n            if (dispBox.checked) {\n                var km = 2 * Math.PI / (lambda.value / PX_PER_M);\n                Sim.curve.loosen(freq.el); freq.set(Math.sqrt(G * km) / (2 * Math.PI));   /* f exact on the slider, not on its 0.01 Hz steps */\n            }\n            freq.el.disabled = dispBox.checked;",
+   "with": "function couple() {\n            freq.el.disabled = dispBox.checked;\n            if (!Sim.play.ready(refresh)) return;\n            if (dispBox.checked) {\n                Sim.curve.loosen(freq.el); freq.set(com('f'));   /* f exact on the slider, not on its 0.01 Hz steps */\n            } else if (freq.el.step === 'any') {\n                freq.el.step = '0.01'; freq.set(Math.round(freq.value * 100) / 100);   /* back on the steps the stored table holds */\n            }"
+  },
+  {
+   "find": "function readouts() {\n            var c = f() * lambda.value / PX_PER_M;",
+   "with": "function readouts() {\n            if (!Sim.play.ready(refresh)) return;\n            var c = cNow();"
+  },
+  {
+   "find": "document.getElementById('r-t').textContent = (1 / f()).toFixed(2) + ' s';",
+   "with": "document.getElementById('r-t').textContent = TNow().toFixed(2) + ' s';"
+  },
+  {
+   "find": "document.getElementById('r-ak').textContent = (a() * k()).toFixed(2)",
+   "with": "document.getElementById('r-ak').textContent = amAt('ak').toFixed(2)"
+  },
+  {
+   "find": "var deep = Math.exp(-k() * DZ * (layers.value - 1));",
+   "with": "var deep = decayAt(layers.value - 1);"
+  },
+  {
+   "find": "var kk = k(), ff = f(), aa = a(), om = 2 * Math.PI * ff, am = aa / PX_PER_M;",
+   "with": "var kk = k(), ff = f(), aa = a(), om = omNow(), am = aa / PX_PER_M, on = dispBox.checked;"
+  },
+  {
+   "find": "ds.set('crest_frac', 0.5 - aa * kk / Math.PI); ds.set('u_surf', om * am);",
+   "with": "ds.set('crest_frac', amAt('crest_frac')); ds.set('u_surf', on ? amAt('u_surf') : om * am);"
+  },
+  {
+   "find": "ds.set('k_m', kk * PX_PER_M); ds.set('omega', om); ds.set('T', 1 / ff); ds.set('c', c); ds.set('c_deep', Math.sqrt(G / (kk * PX_PER_M))); ds.set('cg', c / 2);",
+   "with": "ds.set('k_m', com('k_m')); ds.set('omega', om); ds.set('T', TNow()); ds.set('c', c); ds.set('c_deep', com('c')); ds.set('cg', on ? com('c_g') : c / 2);"
+  },
+  {
+   "find": "ds.set('ak', aa * kk); ds.set('stokes', om * kk * PX_PER_M * am * am);",
+   "with": "ds.set('ak', amAt('ak')); ds.set('stokes', on ? amAt('stokes') : om * com('k_m') * am * am);"
+  },
+  {
+   "find": "ds.set('r1', aa * Math.exp(-kk * DZ));",
+   "with": "ds.set('r1', aa * decayAt(1));"
+  },
+  {
+   "find": "function draw() {\n            WORLD_W = box.w < 560 ? 400 : 800;",
+   "with": "function draw() {\n            if (!Sim.play.ready(refresh)) { ctx.clearRect(0, 0, box.w, box.h); return; }\n            WORLD_W = box.w < 560 ? 400 : 800;"
+  },
+  {
+   "find": "var NP = count.value, NL = layers.value, om = 2 * Math.PI * f(), q;",
+   "with": "var NP = count.value, NL = layers.value, om = omNow(), q;"
+  },
+  {
+   "find": "var sx = (X - A * Math.sin(th)) * s, sy = ys - A * Math.cos(th) * s;",
+   "with": "var p = sc(th), sx = (X - A * p.sin) * s, sy = ys - A * p.cos * s;"
+  },
+  {
+   "find": "var ux = (X - A * Math.sin(th)) * s, uy = ys - A * Math.cos(th) * s;",
+   "with": "var p2 = sc(th), ux = (X - A * p2.sin) * s, uy = ys - A * p2.cos * s;"
+  },
+  {
+   "find": "var z0 = -j * DZ, r = A * Math.exp(kk * z0), cy",
+   "with": "var z0 = -j * DZ, r = A * decayAt(j), cy"
+  },
+  {
+   "find": "var px = (X0 - r * Math.sin(th)) * s, py = cy - r * Math.cos(th) * s;",
+   "with": "var w3 = sc(th), px = (X0 - r * w3.sin) * s, py = cy - r * w3.cos * s;"
+  },
+  {
+   "find": "xiM[q] = -r * Math.sin(th); zeM[q] = r * Math.cos(th); uM[q] = r * om * Math.cos(th); wM[q] = r * om * Math.sin(th);",
+   "with": "xiM[q] = -r * w3.sin; zeM[q] = r * w3.cos; uM[q] = r * om * w3.cos; wM[q] = r * om * w3.sin;"
+  },
+  {
+   "find": "var clk = Sim.clock(function (dt, t) {\n            omegaT += 2 * Math.PI * f() * dt;",
+   "with": "var clk = Sim.clock(function (dt, t) {\n            if (!Sim.play.ready(refresh)) return;\n            omegaT += omNow() * dt;"
+  },
+  {
+   "find": "{ id: 'amp', slider:",
+   "with": "{ id: 'amp', steps: true, slider:"
+  },
+  {
+   "find": "{ id: 'lambda', slider:",
+   "with": "{ id: 'lambda', steps: true, slider:"
+  },
+  {
+   "find": "{ id: 'freq', slider:",
+   "with": "{ id: 'freq', steps: true, slider:"
+  },
+  {
+   "find": "ds.var('f', [], 'float', { symbol: 'f', units: 'Hz', long_name: 'frequency; set by ω² = gk while dispersion is on', computed_in: 'f(), in readouts()'",
+   "with": "ds.var('f', [], 'float', { symbol: 'f', units: 'Hz', long_name: 'frequency; set by ω² = gk while dispersion is on', computed_in: 'stored: common.bin (dispersion on) or free.bin (off), computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('k', [], 'float', { symbol: 'k', units: 'rad/px', long_name: 'wave number', computed_in: 'k(), in readouts()'",
+   "with": "ds.var('k', [], 'float', { symbol: 'k', units: 'rad/px', long_name: 'wave number', computed_in: 'stored: common.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('k_m', [], 'float', { symbol: 'k', units: 'rad/m', long_name: 'the same in metres', computed_in: 'readouts()'",
+   "with": "ds.var('k_m', [], 'float', { symbol: 'k', units: 'rad/m', long_name: 'the same in metres', computed_in: 'stored: common.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('omega', [], 'float', { symbol: 'ω', units: 'rad/s', long_name: 'angular frequency', computed_in: 'readouts()'",
+   "with": "ds.var('omega', [], 'float', { symbol: 'ω', units: 'rad/s', long_name: 'angular frequency', computed_in: 'stored: common.bin or free.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('T', [], 'float', { symbol: 'T', units: 's', long_name: 'period', computed_in: 'readouts()'",
+   "with": "ds.var('T', [], 'float', { symbol: 'T', units: 's', long_name: 'period', computed_in: 'stored: common.bin or free.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('c', [], 'float', { symbol: 'c', units: 'm/s', long_name: 'phase speed', computed_in: 'readouts()'",
+   "with": "ds.var('c', [], 'float', { symbol: 'c', units: 'm/s', long_name: 'phase speed', computed_in: 'stored: common.bin or free.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('c_deep', [], 'float', { symbol: '√(g/k)', units: 'm/s', long_name: 'deep-water phase speed; equals c while dispersion is on', computed_in: 'readouts()'",
+   "with": "ds.var('c_deep', [], 'float', { symbol: '√(g/k)', units: 'm/s', long_name: 'deep-water phase speed; equals c while dispersion is on', computed_in: 'stored: common.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('cg', [], 'float', { symbol: 'c<sub>g</sub>', units: 'm/s', long_name: 'group speed in deep water', computed_in: 'readouts()'",
+   "with": "ds.var('cg', [], 'float', { symbol: 'c<sub>g</sub>', units: 'm/s', long_name: 'group speed in deep water', computed_in: 'stored: common.bin; half the stored c with dispersion off'"
+  },
+  {
+   "find": "ds.var('a', [], 'float', { symbol: 'a', units: 'px', long_name: 'amplitude used, capped so the surface never folds', computed_in: 'a(), in readouts()'",
+   "with": "ds.var('a', [], 'float', { symbol: 'a', units: 'px', long_name: 'amplitude used, capped so the surface never folds', computed_in: 'stored: amp.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('ak', [], 'float', { symbol: 'ak', long_name: 'steepness', computed_in: 'readouts()'",
+   "with": "ds.var('ak', [], 'float', { symbol: 'ak', long_name: 'steepness', computed_in: 'stored: amp.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('stokes', [], 'float', { symbol: 'u<sub>S</sub>', units: 'm/s', long_name: 'Stokes drift at the surface: theory, not drawn, the orbits here are closed', computed_in: 'readouts()'",
+   "with": "ds.var('stokes', [], 'float', { symbol: 'u<sub>S</sub>', units: 'm/s', long_name: 'Stokes drift at the surface: theory, not drawn, the orbits here are closed', computed_in: 'stored: amp.bin; product of stored values with dispersion off'"
+  },
+  {
+   "find": "ds.var('deep', [], 'float', { symbol: 'e<sup>−k|z|</sup> deepest', long_name: 'orbit radius of the deepest layer as a fraction of a', computed_in: 'readouts()'",
+   "with": "ds.var('deep', [], 'float', { symbol: 'e<sup>−k|z|</sup> deepest', long_name: 'orbit radius of the deepest layer as a fraction of a', computed_in: 'stored: common.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('crest_frac', [], 'float', { symbol: 'crest fraction', long_name: 'part of each wavelength where the surface is above the line of orbit centres', computed_in: 'readouts()'",
+   "with": "ds.var('crest_frac', [], 'float', { symbol: 'crest fraction', long_name: 'part of each wavelength where the surface is above the line of orbit centres', computed_in: 'stored: amp.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('u_surf', [], 'float', { symbol: 'aω', units: 'm/s', long_name: 'speed of a surface parcel on its circle; ak times the phase speed c', computed_in: 'readouts()'",
+   "with": "ds.var('u_surf', [], 'float', { symbol: 'aω', units: 'm/s', long_name: 'speed of a surface parcel on its circle; ak times the phase speed c', computed_in: 'stored: amp.bin; product of stored values with dispersion off'"
+  },
+  {
+   "find": "groups: [",
+   "with": "groups: [Sim.play.group(ds), "
+  },
+  {
+   "find": "note: _t('computed by the page from the parameters')",
+   "with": "note: _t('read from the stored tables for these settings')"
+  },
+  {
+   "find": "A curve puts its exact value on the slider, between the slider’s own steps (A 1 px, λ 0.1 px, f 0.01 Hz), so the simulation follows p(u) itself; only the layers and the parcels per layer, counts, move in whole steps. A hand on the slider puts it back on its steps.",
+   "with": "A curve moves each slider in the slider’s own steps (A 1 px, λ 0.1 px, f 0.01 Hz), the values for which data is stored."
+  },
+  {
+   "find": "that are not parcels and are not stored;",
+   "with": "that are not parcels and are not listed here;"
+  },
+  {
+   "find": "}; curve.extend(Sim.data);",
+   "with": "}; Sim.play.loose(Sim.data.check, { xi: 2e-5, zeta: 2e-5, u: 2.5e-4, w: 2.5e-4, px: 6e-5, py: 6e-5 }); curve.extend(Sim.data);"
+  }
+ ],
+ "blank": {
+  "empty": [],
+  "dash": [
+   "r-c",
+   "r-t",
+   "r-ak",
+   "r-deep"
+  ],
+  "message": "cap-c"
+ },
+ "compare": {
+  "text": [
+   "r-c",
+   "cap-c",
+   "r-t",
+   "r-ak",
+   "r-deep"
+  ],
+  "skip": [
+   "t",
+   "dt",
+   "fps",
+   "frames",
+   "playing"
+  ],
+  "tolerance": 0.0003,
+  "picture": "#water",
+  "pixels": 0.001
+ }
+}

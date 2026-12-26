@@ -1,8 +1,8 @@
 {
  "sim": "verify_stored",
- "state": "running",
+ "state": "live_ok",
  "notebook": "numakoudsie/phyein-usul-simulations",
- "run": null,
+ "run": "2026-12-26-v36",
  "version": 36,
  "versions": [
   36
@@ -12,16 +12,17 @@
  "card": "cpu",
  "queued_at": "2026-12-26T23:22:55+00:00",
  "started_at": "2026-12-26T23:24:04+00:00",
- "ended_at": null,
+ "ended_at": "2026-12-26T23:27:13+00:00",
  "queue_s": 69,
  "run_s": null,
  "code_commit": "65b8eb1984fbaf0a186729092adb4b3be37554dc",
- "data_commit": null,
- "bytes_stored": 0,
+ "data_commit": "dfc6c6d015e810dd6fa1f87ba85a03031496511f",
+ "bytes_stored": 399,
  "failure": null,
  "expected_s": null,
  "expected_done": null,
  "expected_note": "no benchmark file public/data/sims/bench/verify_stored.json yet",
  "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
- "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page."
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page.",
+ "live_checked": "2026-12-26T23:29:00+00:00"
 }
