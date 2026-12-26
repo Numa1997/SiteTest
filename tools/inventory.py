@@ -321,6 +321,8 @@ RULES = [
     (r'tools/sims/agents/titles\.py', 'Kaggelize: turns the titles typed into the Run form into the list of simulations and their short names.', 'docs/kaggelize.md'),
     (r'docs/kaggelize\.md', 'Plain-words guide to Kaggelize: the button, the three sessions, the pauses, the board, the limits, setting up, what can go wrong.', 'docs/kaggelize.md'),
     (r'notes/sims/STATE-agents\.md', 'State of the Kaggelize work: aim, what is live, the design, the facts checked, what is open.', 'docs/kaggelize.md'),
+    (r'notes/sims/reports/sizes-figs-9-11\.md', 'Study of 26 December 2026: how much data it would take to precompute and replay Figs. 9, 10 and 11.', 'notes/sims/PLAN.md'),
+    (r'notes/sims/reports/sizes-figs-9-11/fig(9|10|11)\.(py|cjs)', lambda m: 'Script of the size study for Fig. ' + m.group(1) + ': the numbers quoted in sizes-figs-9-11.md.', 'notes/sims/PLAN.md'),
     (r'notes/sims/reports/[a-z0-9_]+/.+', 'Kaggelize reports of one simulation: the study, the build report, the caretaker reports and verdicts, the corrections, screenshots.', 'docs/kaggelize.md'),
     (r'tools/sims/(?!barton\.py|wave_interference2\.py|double_slit\.py|draw_decompose\.py|land\.py|dp_engine\.py|dp_film\.py|double_pendulum_film_[a-z]+\.py|dataset\.py|r2\.py|sims_smoke\.py|test_engine_r2\.py|transverse_longitudinal\.py|water_wave\.py|phasor_sums\.py)[a-z][a-z0-9_]*\.py', 'Reference model of one simulation, run once on Kaggle (written by a Kaggelize build session; its report is in notes/sims/reports/).', 'docs/kaggelize.md'),
     (r'docs/kaggle-sims\.md', 'Plain-words guide to Simulations on Kaggle: every step, key, cost and failure.', 'docs/kaggle-sims.md'),
