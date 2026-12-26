@@ -76,3 +76,6 @@ Only the studies in `notes/sims/reports/` were read, not the page code of Figs. 
 | 6 wave bench | no | The reader adds and removes waves, so the controls are not a fixed list; the sine table is read at a computed argument between entries. |
 | 7 phasor sums | no | A list of arms of any length, a running clock and a random button. |
 | 8 draw and decompose | no | The preset is chosen by name, not by a number, and a hand-drawn curve must still be computed live; the player has no live path. |
+
+A sheet's control may name a slider that the reader can remove (Fig. 6's wave cards). While it is absent it holds no value;
+such a control must not appear in a file name.
