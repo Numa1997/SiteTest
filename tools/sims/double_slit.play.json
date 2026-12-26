@@ -106,6 +106,37 @@
     "lambda",
     "m"
    ]
+  },
+  "tan_alpha": {
+   "file": "common",
+   "array": "tan_alpha",
+   "index": [
+    "alpha"
+   ]
+  },
+  "sin_theta": {
+   "file": "common",
+   "array": "sin_theta",
+   "index": [
+    "theta"
+   ]
+  },
+  "tan_theta_m": {
+   "file": "common",
+   "array": "tan_theta_m",
+   "index": [
+    "b",
+    "lambda",
+    "m"
+   ]
+  },
+  "theta_1": {
+   "file": "common",
+   "array": "theta_1",
+   "index": [
+    "b",
+    "lambda"
+   ]
   }
  },
  "replace": [
@@ -152,6 +183,46 @@
   {
    "find": "{ id: 'd', slider:",
    "with": "{ id: 'd', steps: true, slider:"
+  },
+  {
+   "find": "var P = { x: X0 - d * Math.tan(a), y: Y0 - d };",
+   "with": "var P = { x: X0 - d * Sim.play.get('tan_alpha'), y: Y0 - d };"
+  },
+  {
+   "find": "var I = function (th) { var c = Math.cos(Math.PI * G.b * Math.sin(th) / G.lambda); return c * c; };",
+   "with": "var I = function (th) { var c = Math.cos(Math.PI * G.b * Sim.play.get('sin_theta', { theta: th / DEG }) / G.lambda); return c * c; };"
+  },
+  {
+   "find": "mX[m] = G.d * Math.tan(tm); }",
+   "with": "mX[m] = G.d * Sim.play.get('tan_theta_m', { m: m }); }"
+  },
+  {
+   "find": "var ff = G.b * Math.sin(G.a);",
+   "with": "var ff = G.b * Sim.play.get('sin_alpha');"
+  },
+  {
+   "find": "ds.set('theta1', sl <= 1 ? Math.asin(sl) / DEG : NaN);",
+   "with": "ds.set('theta1', Sim.play.get('theta_1') / DEG);"
+  },
+  {
+   "find": "ds.var('L1', [], 'float', { symbol: 'L<sub>1</sub>', units: 'px', long_name: 'path length S₁ → P', computed_in: 'compute()'",
+   "with": "ds.var('L1', [], 'float', { symbol: 'L<sub>1</sub>', units: 'px', long_name: 'path length S₁ → P', computed_in: 'stored: geom file, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('L2', [], 'float', { symbol: 'L<sub>2</sub>', units: 'px', long_name: 'path length S₂ → P', computed_in: 'compute()'",
+   "with": "ds.var('L2', [], 'float', { symbol: 'L<sub>2</sub>', units: 'px', long_name: 'path length S₂ → P', computed_in: 'stored: geom file, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('ds', [], 'float', { symbol: 'δs', units: 'px', long_name: 'exact path difference', computed_in: 'compute()'",
+   "with": "ds.var('ds', [], 'float', { symbol: 'δs', units: 'px', long_name: 'exact path difference', computed_in: 'stored: geom file, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('I_exact', ['th'], Float64Array, { symbol: 'I exact', long_name: 'the dashed curve: with the exact path difference at distance d', computed_in: 'drawPattern()', formula: 'cos²(π δs(θ) / λ), δs(θ) = 2 b x / (l₁ + l₂), x = d tan θ'",
+   "with": "ds.var('I_exact', ['th'], Float64Array, { symbol: 'I exact', long_name: 'the dashed curve: with the exact path difference at distance d', computed_in: 'drawPattern(): cos² of the stored δs(θ), curve file', formula: 'cos²(π δs(θ) / λ), δs(θ) computed on Kaggle'"
+  },
+  {
+   "find": "A curve puts its exact value on the slider, between the slider’s own steps (α 0.5°, λ 0.5 px, b and d 1 px), so the figure follows p(u) itself: p<sub>set</sub> is p(u), kept inside the slider’s range. A hand on the slider puts it back on its steps.",
+   "with": "A curve moves each slider in the slider’s own steps (α 0.5°, λ 0.5 px, b and d 1 px), the values for which data is stored: p<sub>set</sub> is p(u), kept inside the slider’s range and put on its steps."
   }
  ],
  "blank": {

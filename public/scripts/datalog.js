@@ -143,7 +143,7 @@
     }
     var heads = ((L && L.headline) || []).map(function (h) { return typeof h === 'string' ? { v: h } : h; }).filter(function (h) { return V(h.v) && !V(h.v).dims.length; }).slice(0, 7);
     var books = ((L && L.books) || []).filter(function (b) { return V(b.total) && b.rows.every(function (r) { return V(r[1]); }); });
-    function howOf(n, sec) { return (L && L.how && L.how[n]) || sec.how || (A(n).formula ? 'formula' : ''); }
+    function howOf(n, sec) { return (L && L.how && L.how[n]) || sec.how || (/^stored:/.test(A(n).computed_in || '') ? 'run' : A(n).formula ? 'formula' : ''); }
     /* the dependents of each input: every variable whose inputs, followed back, reach it */
     var dependents = {};
     (function () {

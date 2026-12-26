@@ -188,6 +188,10 @@
   {
    "find": "ds.var('AL', [], 'float', { symbol: 'A<sub>L</sub>', units: 'px', long_name: 'longitudinal amplitude, capped so particles never pass each other', computed_in: 'longAmp(), in readouts()'",
    "with": "ds.var('AL', [], 'float', { symbol: 'A<sub>L</sub>', units: 'px', long_name: 'longitudinal amplitude, capped so particles never pass each other', computed_in: 'longAmp(): the smaller of A and the stored cap'"
+  },
+  {
+   "find": "note: _t('computed by the page from the parameters')",
+   "with": "note: _t('read from the stored tables for these settings')"
   }
  ],
  "blank": {

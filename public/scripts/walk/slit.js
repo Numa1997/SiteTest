@@ -21,7 +21,7 @@ var lS = Sim.slider('lambda', { format: function (v) { return v.toFixed(1) + ' p
 ...
 var ⟦d|d = dS.value⟧, ⟦a|a = aS.value * DEG⟧, ⟦b|b = bS.value⟧;
 var ⟦S1|S1 = { x: X0 - b / 2, y: Y0 }⟧, S2 = { x: X0 + b / 2, y: Y0 };
-var ⟦P|P = { x: X0 - d * Math.tan(a), y: Y0 - d }⟧;`,
+var ⟦P|P = { x: X0 - d * Sim.play.get(\'tan_alpha\'), y: Y0 - d }⟧;`,
             syms: [
                 ['d', 'd', 'dS.value', 'distance from the wall to the observation line through P, px'],
                 ['a', 'α', 'aS.value * DEG', 'direction of P from the normal; radians in the code, shown in degrees'],
@@ -66,8 +66,8 @@ ds.set('ds_direct', ⟦dsid|G.L2 - G.L1⟧); ...`,
             title: 'The far-field shortcut · (4)',
             where: 'storeDerived() — ff; readouts() — r-ff',
             math: 'P far from the slits: L<sub>1</sub> + L<sub>2</sub> ≈ 2r = 2d / cos α<br>⟦ff|δs ≈ b sin α⟧ &emsp;<span style="font-style:normal">(4)</span><br>★ δs = b sin α [1 − b² cos²α / (8r²) + …] &emsp;<span style="font-style:normal">(5)</span>',
-            note: 'When P is far from the slits compared with b, both paths are close to the distance r = d/cos α from M to P, so L₁ + L₂ ≈ 2d/cos α. Put into (3), the d cancels and tan α cos α = sin α, which is (4). The code evaluates (4) as ff = G.b * Math.sin(G.a), in px, with the same b and α (in radians) as step 1, and stores it as b_sin_a, together with the error δs − b sin α as ds_err; the readout b sin α prints it with two decimals. The page does not compute the correction (5) of Section 4.1 ★. It says that the shortcut is always a little too long, by the fraction b² cos²α/(8r²): at the defaults, 13.6808 px against the exact 13.6277 px, 0.39 % too long.',
-            code: `var ⟦ff|ff = G.b * Math.sin(G.a)⟧;
+            note: 'When P is far from the slits compared with b, both paths are close to the distance r = d/cos α from M to P, so L₁ + L₂ ≈ 2d/cos α. Put into (3), the d cancels and tan α cos α = sin α, which is (4). The code evaluates (4) as ff = G.b * Sim.play.get(\'sin_alpha\'), in px, with the same b and α (in radians) as step 1, and stores it as b_sin_a, together with the error δs − b sin α as ds_err; the readout b sin α prints it with two decimals. The page does not compute the correction (5) of Section 4.1 ★. It says that the shortcut is always a little too long, by the fraction b² cos²α/(8r²): at the defaults, 13.6808 px against the exact 13.6277 px, 0.39 % too long.',
+            code: `var ⟦ff|ff = G.b * Sim.play.get(\'sin_alpha\')⟧;
 ...
 ds.set('b_sin_a', ff); ds.set('ds_err', G.ds - ff); ...
 ...
@@ -119,14 +119,14 @@ document.getElementById('r-phi').textContent = ds.get('phi_pi').toFixed(2) + ' �
 ...
 for (var m = 0; m < nm; m++) {
     var tm = Sim.play.get('theta_m', { m: m });
-    if (m < nm) { mS[m] = ⟦sinm|m * G.lambda / G.b⟧; mT[m] = tm / DEG; mX[m] = G.d * Math.tan(tm); }
+    if (m < nm) { mS[m] = ⟦sinm|m * G.lambda / G.b⟧; mT[m] = tm / DEG; mX[m] = G.d * Sim.play.get(\'tan_theta_m\', { m: m }); }
 ...
 var sl = G.lambda / G.b;
-ds.set('sin_theta1', sl); ds.set('theta1', ⟦t1|sl <= 1 ? Math.asin(sl) / DEG : NaN⟧);
+ds.set('sin_theta1', sl); ds.set('theta1', ⟦t1|Sim.play.get(\'theta_1\') / DEG⟧);
 ds.set('fringe_px', G.lambda * G.d / G.b); ...`,
             syms: [
                 ['sinm', 'sin θ<sub>1</sub> = λ/b', 'sl', 'first order; the orders are spaced by this in sin θ'],
-                ['t1', 'θ<sub>1</sub>', 'Math.asin(sl) / DEG', 'first bright direction, °'],
+                ['t1', 'θ<sub>1</sub>', 'Sim.play.get(\'theta_1\') / DEG', 'first bright direction, °'],
                 ['lam', 'λ', 'G.lambda', 'wavelength, px'],
                 ['b', 'b', 'G.b', 'slit separation, px'],
                 ['d', 'd', 'G.d', 'distance from the wall, px']
@@ -179,7 +179,7 @@ document.getElementById('verdict').textContent = ⟦verdict|ds.get('verdict')⟧
             code: `var G = geo, x0 = 56, x1 = 556, yb = 142, yt = 24, amax = 30 * DEG;
 var X = function (th) { return x0 + (th / amax) * (x1 - x0); };
 var Y = function (I) { return yb - I * (yb - yt); };
-var ⟦Iff|I = function (th) { var c = Math.cos(Math.PI * G.b * Math.sin(th) / G.lambda); return c * c; }⟧;
+var ⟦Iff|I = function (th) { var c = Math.cos(Math.PI * G.b * Sim.play.get(\'sin_theta\', { theta: th / DEG }) / G.lambda); return c * c; }⟧;
 /* exact path difference for a point at distance d in direction th */
 var Iexact = function (th) {
     var c = Math.cos(Math.PI * Sim.play.get('curve', { theta: th / DEG }) / G.lambda);
