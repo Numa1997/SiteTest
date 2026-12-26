@@ -90,7 +90,7 @@ def cut(src, svg=False):   # svg=True (Fig. 13 pages): the words of inline SVG <
 
 CHECK = '--check' in sys.argv[1:]
 STALE = []   # with --check: generated files that differ from what the build would write, commit stamps aside
-STAMP = re.compile(r'(English (?:[^"]*?, )?commit )[0-9a-f]+\+?|(English commit )[0-9a-f]+\+?')   # file names may hold spaces
+STAMP = re.compile(r'(English (?:[^"]*?, )?commit )(?:[0-9a-f]+|unknown)\+?|(English commit )(?:[0-9a-f]+|unknown)\+?')   # file names may hold spaces
 
 def put(dst, out):
     """Writes a generated file; with --check writes nothing and notes the file if its content, commit stamps aside, would change."""

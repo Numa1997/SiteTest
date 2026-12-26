@@ -138,7 +138,7 @@ def wait(K, timeout, queue_limit, on_running):
         if "complete" in state: return started
         if any(w in state for w in ("error", "cancel")): raise Failed(f"the Kaggle run ended in state {state}")
         if "running" in state and started is None:
-            started = time.time(); on_running()
+            on_running(); started = time.time()   # after the status push, which may take seconds and must not count as running
         if started is not None and time.time() - started > timeout:
             raise Failed(f"no result within {timeout} s of running (last state: {state})")
         if started is None and time.time() - t_push > queue_limit:
@@ -286,9 +286,11 @@ def run_repo(a, sc, K):
         st.push(state="failed", failure=str(ex), ended_at=iso(now())); sys.exit(str(ex))
     commit = index["source"]["commit"]; day = index["date"]; tag = None
     large = {f: m for f, m in index["files"].items() if big(f)}
-    if large:   # 5a. large data into the GitHub release sims-<sim>-<date>; a rerun on the same day replaces it
+    if large:   # 5a. large data into the GitHub release sims-<sim>-<date>; a release is never replaced (/rel/ is cached for a year)
         tag = f"sims-{a.sim}-{day}"; G = a.gh.split()
-        subprocess.run(G + ["release", "delete", tag, "--yes", "--cleanup-tag"], capture_output=True)
+        if subprocess.run(G + ["release", "view", tag], capture_output=True).returncode == 0:
+            why = f"the release {tag} already exists and a stored file is never replaced: run again on another day, or remove that release by hand"
+            st.push(state="failed", failure=why, ended_at=iso(now())); sys.exit(why)
         r = subprocess.run(G + ["release", "create", tag, "--title", f"Simulation data: {a.sim}, {day}",
                                 "--notes", f"Computed on Kaggle ({REF}, version {version}) from commit {commit}. Fingerprints: public/data/sims/{a.sim}/{day}/index-{a.sim}.json. Served by the site under /rel/{tag}/."]
                            + [os.path.join(here, f) for f in sorted(large)], capture_output=True, text=True)

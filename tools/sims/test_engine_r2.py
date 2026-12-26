@@ -305,11 +305,17 @@ class T:
         r = vl(); assert r.returncode == 0, "verify_live failed on a good run: " + (r.stdout + r.stderr)[-1500:]
         assert self.status()["state"] == "live_ok", f"status after a good check: {self.status()['state']}"
         key = f"sims/sims_smoke/{run}/a.bin"; o = self.s3.head_object(Bucket=BUCKET, Key=key)
+        good = self.s3.get_object(Bucket=BUCKET, Key=key)["Body"].read()
         self.s3.put_object(Bucket=BUCKET, Key=key, Body=b"x" * o["ContentLength"], Metadata=o.get("Metadata") or {})
         sh("git", "pull", "-q", cwd=site)
         r = vl(); assert r.returncode != 0, "verify_live passed with a replaced object"
         assert "a.bin" in (r.stdout + r.stderr), "the failure does not name the file"
         st = self.status(); assert st["state"] == "failed" and "a.bin" in (st["failure"] or ""), f"status after a failed check: {st}"
+        mark = lambda: next(q for q in self.gens() if q.get("run") == run).get("live_ok")
+        assert mark() is False, "the failed run is not withdrawn in generations.json"
+        self.s3.put_object(Bucket=BUCKET, Key=key, Body=good, Metadata=o.get("Metadata") or {})
+        sh("git", "pull", "-q", cwd=site)
+        r = vl(); assert r.returncode == 0 and mark() is None, "a later good check does not remove the mark: " + (r.stdout + r.stderr)[-1500:]
 
 CASES = ["c1_r2_one_shard", "c2_three_shards", "c3_same_day_rerun", "c4_altered_file", "c5_never_overwrite", "c6_checks_failed",
          "c7_collect", "c8_status_errors", "c9_long_queue", "c10_main_moves", "c11_repo_store", "c12_verify_live"]
