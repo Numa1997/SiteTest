@@ -7,6 +7,9 @@ const page = fs.readFileSync(path.join(__dirname, '../../public/simulations/wave
 const grab = (re) => { const m = page.match(re); if (!m) throw new Error('page code not found: ' + re); return m[0]; };
 let simT = 0, waves = [];
 const T = { ink: 'ink' }, COLOURS = ['#1', '#2', '#3', '#4', '#5', '#6'];
+/* the page reads its sines from the stored table: give its sn() the table loaded below */
+const Sim = { play: { table: () => S } };
+const sn = eval('(' + grab(/function sn\(u\) \{.*?return S\[i\].*?\}/) + ')');
 const y = eval('(' + grab(/function y\(w, X\) \{.*?\}/) + ')');
 const lines = eval('(' + grab(/function lines\(\) \{[\s\S]*?\n        \}/) + ')');
 
@@ -28,13 +31,13 @@ const max = (k, v) => { if (!(v <= (out[k] || 0))) out[k] = v; };
 
 // 1. the table against Math.sin, every entry
 for (let n = 0; n <= N; n++) max('sine_max_err', Math.abs(S[n] - Math.sin(2 * Math.PI * n / N)));
-// 2. every slider (f, phi, s): a wave read from the table against the page's y(w, X)
+// 2. every slider (f, phi, s): the page's y(w, X), which reads the table, against equation (1)
 let cases = 0;
 for (const f of t.a.f) for (let ip = 0; ip < t.a.phi.length; ip++) for (const s of t.a.s) {
     const w = { A: 40, f, phi: t.a.phi[ip], s };
     for (const time of [0, 0.0167, 1.234567, 59.9]) for (const X of [0, 1, 137.3, 400, 635.5, 800]) {
         simT = time; cases++;
-        max('lookup_max_err_px', Math.abs(40 * lookup(f * X / 200 - f * s * time + w.phi / (2 * Math.PI)) - y(w, X)));
+        max('lookup_max_err_px', Math.abs(40 * Math.sin(2 * Math.PI * f * (X / 200 - s * time) + w.phi) - y(w, X)));
     }
 }
 out.lookup_cases = cases;

@@ -75,7 +75,8 @@
     var sheet = null, tables = {}, loading = {}, store = null, woken = false;
 
     function el(id) { return document.getElementById(id); }
-    function state() { var s = {}; sheet.controls.forEach(function (c) { s[c.key] = +el(c.input).value; }); return derive(sheet, s); }
+    /* a control may be a slider the reader can remove (Fig. 6's wave cards): it then holds no value */
+    function state() { var s = {}; sheet.controls.forEach(function (c) { var e = el(c.input); if (e) s[c.key] = +e.value; }); return derive(sheet, s); }
     function files(s) { return Object.keys(sheet.files).map(function (k) { return fileName(sheet.files[k], s); }); }
     function figure() { return document.querySelector(sheet.figure); }
     function load(name) {
@@ -162,7 +163,7 @@
                 if (files(state()).join() !== names.join()) return;
                 redraw();
                 /* the data panel read the page before the numbers had arrived: one slider event makes it read again */
-                if (!woken) { woken = true; el(sheet.controls[0].input).dispatchEvent(new Event('input', { bubbles: true })); }
+                if (!woken && el(sheet.controls[0].input)) { woken = true; el(sheet.controls[0].input).dispatchEvent(new Event('input', { bubbles: true })); }
                 }, function (err) { if (files(state()).join() === names.join() && refused !== names.join()) blank(err, names); });
             } else if (refused && refused === names.join()) {
                 /* a page's draw() may have painted something since: keep it empty */

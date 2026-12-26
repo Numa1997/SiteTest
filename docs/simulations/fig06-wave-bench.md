@@ -60,6 +60,24 @@ the stem height is the length of the summed arrow, and at $\nu = 0$ the constant
 
 $$C_\nu = \left|\sum_{i:\ \nu_i = \nu} A_i\,e^{\mathrm{i}\varphi_i}\right| \ (\nu > 0), \qquad C_0 = \left|\sum_{i:\ \nu_i = 0} A_i \sin\varphi_i\right| .$$
 
+## Played by the page since 26 December 2026
+
+The page reads one stored file, `tables.bin` (the sine of one turn, 16 000 steps, float32), from the newest checked run of
+`tools/sims/wave_bench.py`. The wiring is `tools/sims/wave_bench.play.json`; the generated sheet is
+`public/scripts/sheets/wave_bench.js`.
+
+- **Read from the store:** every sine of every wave, `yᵢ = Aᵢ · sn(u)` with `u = fᵢ (X/200 − sᵢ t) + φᵢ/2π`, blended with a
+  straight line between two entries (at most 0.000002 px from the formula for a 40 px wave), and the cosine and sine of the
+  phases in the spectrum.
+- **Still computed in the browser**, because up to six free sliders and a running time cannot be stored: the argument `u`, the
+  multiplication by the amplitude, the sum of the waves, its peak and ratio, the spectrum line lengths (`Math.hypot` of the sum
+  of arrows), the wave numbers and beat numbers in the data panel, and pixel positions.
+- **Not used by the page:** `unit.bin` and the three `ref_*.bin` preset files.
+- While `tables.bin` is loading or if it fails its SHA-256 check, the two canvases are cleared, the readouts show a dash and the
+  note "No stored data: nothing is drawn." appears under the figure.
+- Checked on 26 December 2026 with `tools/sims/wire_test.cjs`: 317 positions of Wave 1's four sliders, 794 402 numbers, largest
+  difference from the old page 0.0000039, no pixel differs.
+
 ## How the code computes it
 
 **State.** One inline script, an immediately invoked function

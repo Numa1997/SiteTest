@@ -25,6 +25,7 @@
         .wave input[type="range"] { --c: inherit; }
         .empty { font-family: var(--tex); font-style: italic; color: var(--muted); font-size: 15px; margin: 0; }
     </style>
+    <link rel="stylesheet" href="../styles/finder.css" data-played="wave_bench">
 </head>
 <body>
     <header class="sim-top">
@@ -61,7 +62,7 @@
                     </div>
                     <figcaption class="stage__cap">
                         <span><b>Fig. 6</b> · <span class="tx">\(y_i = A_i \sin\big(2\pi f_i\,(x/200 - s_i t) + \varphi_i\big)\)</span></span>
-                        <span id="cap-n">1 wave</span>
+                        <span id="cap-n">1 wave</span><span id="cap-data"></span>
                     </figcaption>
                 </figure>
                 <figure class="stage">
@@ -491,6 +492,10 @@
     <script src="../scripts/fold.js"></script>
     <script src="../scripts/sim.js"></script>
     <script src="../scripts/dataset.js"></script><script src="../scripts/curve.js"></script>
+    <script src="../scripts/simdata.js" data-played="wave_bench"></script>
+    <script src="../scripts/finder.js" data-played="wave_bench"></script>
+    <script src="../scripts/player.js" data-played="wave_bench"></script>
+    <script src="../scripts/sheets/wave_bench.js" data-played="wave_bench"></script>
     <script>
     (function () {
         'use strict';
@@ -621,7 +626,10 @@
             document.getElementById('cap-n').textContent = n === 1 ? _t('1 wave') : n + _t(' waves');
         }
 
-        function y(w, X) { return w.A * Math.sin(2 * Math.PI * w.f * (X / 200 - w.s * simT) + w.phi); }
+        /* stored: the sine of an angle given in turns, read from the table of one period, a straight line between two entries */
+        function sn(u) { var S = Sim.play.table('tables', 'sine'), N = S.length - 1, p = (u - Math.floor(u)) * N, i = Math.min(Math.floor(p), N - 1); return S[i] + (p - i) * (S[i + 1] - S[i]); }
+        function redraw() { draw(); drawSpectrum(); }
+        function y(w, X) { return w.A * sn(w.f * (X / 200 - w.s * simT) + w.phi / (2 * Math.PI)); }
 
         function nice(v) { return Math.max(20, Math.ceil(v / 10) * 10); }
 
@@ -651,6 +659,8 @@
         }
 
         function draw() {
+            if (!Sim.play.ready(redraw)) return;
+            document.getElementById('cap-data').textContent = '';
             var w = box.w, h = box.h, left = 44, right = w - 14, top1 = 30, gap = 44;
             var hSum = (h - top1 - gap - 14) * 0.56, top2 = top1 + hSum + gap, hComp = h - top2 - 14;
             var samples = Math.max(2, Math.round(right - left));
@@ -731,8 +741,8 @@
             waves.forEach(function (wv) {
                 var nu = Math.round(wv.f * wv.s * 1e6) / 1e6, g = groups[nu];
                 if (!g) { g = groups[nu] = { nu: nu, re: 0, im: 0, n: 0, colour: wv.colour }; out.push(g); }
-                g.re += wv.A * Math.cos(wv.phi);
-                g.im += wv.A * Math.sin(wv.phi);
+                g.re += wv.A * sn(wv.phi / (2 * Math.PI) + 0.25);
+                g.im += wv.A * sn(wv.phi / (2 * Math.PI));
                 g.n++;
             });
             return out.map(function (g) {
@@ -740,6 +750,7 @@
             });
         }
         function drawSpectrum() {
+            if (!Sim.play.ready(redraw)) return;
             var w = spec.w, h = spec.h, left = 44, right = w - 14, base = h - 24, top = 14;
             var X = function (nu) { return left + nu / NUMAX * (right - left); };
             sctx.clearRect(0, 0, w, h);
@@ -828,7 +839,7 @@
             ds.set('t', simT); ds.set('dt', dt); ds.set('fps', fps); ds.set('frames', ++frames); ds.set('playing', clk ? clk.playing : true);
             draw();
             drawSpectrum();
-            if ((frames - 1) % 8 === 0) {
+            if ((frames - 1) % 8 === 0 && Sim.play.ready()) {
                 document.getElementById('r-sum').textContent = ds.get('sum_A').toFixed(1) + ' px';
                 document.getElementById('r-peak').textContent = peak.toFixed(1) + ' px';
             }
@@ -846,7 +857,7 @@
         function onStroke(arr, i, off) { var M = ds.get('M'); if (i === 0) return { x: LEFT + 0.5, y: (arr[off] + arr[off + 1]) / 2, end: true }; if (i === M) return { x: LEFT + M - 0.5, y: (arr[off + M - 1] + arr[off + M]) / 2, end: true }; return { x: LEFT + i, y: arr[off + i], end: false }; }
         function sampleOf(q) { return q % (ds.get('M') + 1); }
         function waveInputs(wi) { return [['A', ds.get('A')[wi], 'px', 1], ['f', ds.get('f')[wi], 'Hz', 2], ['s', ds.get('s')[wi], '×', 2], ['φ', ds.get('phi')[wi], 'rad', 3], ['t', ds.get('t'), 's', 4]]; }
-        function yAt(wi, X) { var A = ds.get('A')[wi], f = ds.get('f')[wi], sp = ds.get('s')[wi], phi = ds.get('phi')[wi], t = ds.get('t'); return A * Math.sin(2 * Math.PI * f * (X / 200 - sp * t) + phi); }
+        function yAt(wi, X) { var A = ds.get('A')[wi], f = ds.get('f')[wi], sp = ds.get('s')[wi], phi = ds.get('phi')[wi], t = ds.get('t'); return A * sn(f * (X / 200 - sp * t) + phi / (2 * Math.PI)); }
         function niceOf(v) { return Math.max(20, Math.ceil(v / 10) * 10); }
         function sumA() { var A = ds.get('A'), v = 0; for (var i = 0; i < A.length; i++) v += A[i]; return v; }
         function linesNow() {
@@ -854,8 +865,8 @@
             for (var i = 0; i < nu.length; i++) {
                 var g = groups[nu[i]];
                 if (!g) { g = groups[nu[i]] = { nu: nu[i], re: 0, im: 0, n: 0 }; out.push(g); }
-                g.re += A[i] * Math.cos(phi[i]);
-                g.im += A[i] * Math.sin(phi[i]);
+                g.re += A[i] * sn(phi[i] / (2 * Math.PI) + 0.25);
+                g.im += A[i] * sn(phi[i] / (2 * Math.PI));
                 g.n++;
             }
             return out.map(function (g) { return { nu: g.nu, A: g.nu === 0 ? Math.abs(g.im) : Math.hypot(g.re, g.im), n: g.n }; });
@@ -871,6 +882,7 @@
             ds: ds, kicker: _t('Fig. 6 · data'), file: 'fig6-wave-bench',
             playing: function () { return clk.playing; },
             groups: [
+                Sim.play.group(ds),
                 { title: _t('Waves'), note: _t('one row per wave; A, f, φ, s come from the cards'), vars: ['N', 'A', 'f', 'phi', 's', 'k', 'omega', 'lam', 'v', 'nu', 'y_400', 'dphi2'] },
                 { title: _t('The sum'), note: _t('what the top panel shows'), vars: ['sum_A', 'peak', 'ratio', 'y_sum_400', 'y1_400', 'bl', 'T_beat', 'venv', 'vcar'] },
                 { title: _t('Time'), note: _t('advances only while it plays'), vars: ['t'] },
