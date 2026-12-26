@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3484 files, 182.0 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3492 files, 182.0 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -15,9 +15,9 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Simulation pages](#simulation-pages) | 59 |
 | [Walkthroughs](#walkthroughs) | 36 |
 | [Ledgers of the data panel](#ledgers-of-the-data-panel) | 5 |
-| [Shared scripts](#shared-scripts) | 48 |
+| [Shared scripts](#shared-scripts) | 50 |
 | [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 114 |
-| [Stylesheets](#stylesheets) | 20 |
+| [Stylesheets](#stylesheets) | 21 |
 | [KaTeX](#katex) | 24 |
 | [three.js](#threejs) | 3 |
 | [Latin Modern](#latin-modern) | 5 |
@@ -40,10 +40,10 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Shared by the portfolio sources (not served)](#shared-by-the-portfolio-sources-not-served) | 1 |
 | [Template sources](#template-sources) | 2 |
 | [The site’s Worker (Cloudflare)](#the-sites-worker-cloudflare) | 1 |
-| [GitHub Actions workflows](#github-actions-workflows) | 5 |
+| [GitHub Actions workflows](#github-actions-workflows) | 6 |
 | [GitHub Actions building blocks used by the workflows](#github-actions-building-blocks-used-by-the-workflows) | 1 |
-| [Documentation](#documentation) | 54 |
-| [Tools](#tools) | 679 |
+| [Documentation](#documentation) | 56 |
+| [Tools](#tools) | 681 |
 | [Lists of films stored in R2 (no media files in git)](#lists-of-films-stored-in-r2-no-media-files-in-git) | 2 |
 | [Translation tables](#translation-tables) | 118 |
 | [Claude Code project settings](#claude-code-project-settings) | 1 |
@@ -330,16 +330,18 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/scripts/fig13-where.json`](../public/scripts/fig13-where.json) | 6.6 kB | Fig. 13: written by story_build.py: the nine page addresses and, for every id, the page that holds it (6.5 kB). | [fig13-where.md](scripts/fig13-where.md) |
 | [`public/scripts/fig14-iso-worker.js`](../public/scripts/fig14-iso-worker.js) | 3.0 kB | Fig. 14 sheets, off the main thread (module worker): Lanczos resampling of the 3D field and marching cubes for Re psi = +c and -c. | [wave3d-view.md](scripts/wave3d-view.md) |
 | [`public/scripts/fig14-sheet-worker.js`](../public/scripts/fig14-sheet-worker.js) | 7.8 kB | Fig. 14 meshed sheet, off the main thread: band-limited resampling of a stored frame onto the sheet (1/6 a), and the numbers that scale its height. | [fig14-schrodinger-sphere.md](simulations/fig14-schrodinger-sphere.md) |
+| [`public/scripts/finder.js`](../public/scripts/finder.js) | 15.2 kB | The data finder: ranges of a figure’s settings, count, paged table, CSV download, a chosen row sets the figure; reads stored files only. | [finder.md](scripts/finder.md) |
 | [`public/scripts/flip.js`](../public/scripts/flip.js) | 3.5 kB | Turns the page over on a change of language (cross-document view transition), and only then. | [i18n.md](i18n.md) |
 | [`public/scripts/fold.js`](../public/scripts/fold.js) | 28.7 kB | Fold-out sections on every page: pinned header bands, remembered state, Expand/Collapse all. | [fold.md](scripts/fold.md) |
 | [`public/scripts/guinness-glass.js`](../public/scripts/guinness-glass.js) | 3.1 kB | Fig. 12: inner radius of the Guinness tulip pint every 0.5 mm, written by tools/fig12/glass_profile.py; do not edit. | [fig12-beer-slosh.md](simulations/fig12-beer-slosh.md) |
 | [`public/scripts/guinness-jax-play.js`](../public/scripts/guinness-jax-play.js) | 13.3 kB | Fig. 12 in JAX: plays the stored rides listed in index-jax.json in real time through StoutView2 (no interpolation, no slowing, each file checked against its SHA-256), the ride chooser, the road strip and the readings; computes nothing physical | [fig12-beer-slosh.md](simulations/fig12-beer-slosh.md) |
 | [`public/scripts/guinness16-play.js`](../public/scripts/guinness16-play.js) | 39.4 kB | Fig. 16: the player; Fig. 12's best stored ride and the new cart's on one clock, SHA-256 checked, the comparison table from both indexes. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
-| [`public/scripts/i18n/strings-ar.js`](../public/scripts/i18n/strings-ar.js) | 649.7 kB | The Arabic string table the scripts read through T(), generated; do not edit. | [i18n.md](i18n.md) |
-| [`public/scripts/i18n/strings-de.js`](../public/scripts/i18n/strings-de.js) | 548.9 kB | The German string table the scripts read through T(), generated; do not edit. | [i18n.md](i18n.md) |
+| [`public/scripts/i18n/strings-ar.js`](../public/scripts/i18n/strings-ar.js) | 651.8 kB | The Arabic string table the scripts read through T(), generated; do not edit. | [i18n.md](i18n.md) |
+| [`public/scripts/i18n/strings-de.js`](../public/scripts/i18n/strings-de.js) | 550.8 kB | The German string table the scripts read through T(), generated; do not edit. | [i18n.md](i18n.md) |
 | [`public/scripts/kaggle-flow.js`](../public/scripts/kaggle-flow.js) | 10.8 kB | The page side of the Kaggle pipeline: sliders that show the computed range and grow heavy near its edge, eased speed, the notice for a stop outside the stored grid. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`public/scripts/marching.js`](../public/scripts/marching.js) | 5.7 kB | Marching cubes on a rectangular grid (tables from three.js), shared by wave3d-view.js and fig14-iso-worker.js. | [wave3d-view.md](scripts/wave3d-view.md) |
 | [`public/scripts/pint3d-view.js`](../public/scripts/pint3d-view.js) | 10.4 kB | Figs. 12 and 16: the 3D close-up of the pint (three.js module): the stored stout surface, head, drops and lumps of one stored picture, riding with the glass. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
+| [`public/scripts/player.js`](../public/scripts/player.js) | 9.4 kB | The shared player of stored figures: reads a figure’s play sheet, loads and checks its files, hands stored values to the page. | [player.md](scripts/player.md) |
 | [`public/scripts/resonant-note.js`](../public/scripts/resonant-note.js) | 199.1 kB | Fig. 15 lecture note: the whole study, injected into the page’s <article> and typeset by sim.js (KaTeX); the 1D theory as the exact core, the 3D computation and its measured grid error, discs and shells, the device. | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
 | [`public/scripts/rt3d-view.js`](../public/scripts/rt3d-view.js) | 16.3 kB | Fig. 15: the 3D view (three.js): the meshed height sheet in the house colours and the barriers as static lit glass solids at their true place; turning by press and drag. | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
 | [`public/scripts/rt3d-worker.js`](../public/scripts/rt3d-worker.js) | 3.0 kB | Fig. 15: the background thread that fetches one stored 3D run, checks its SHA-256, inflates it and turns the 8-bit levels into ψ. | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
@@ -487,6 +489,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/styles/data.css`](../public/styles/data.css) | 39.7 kB | The data panel (headline, ledger table, books) and the Read values strip. | [styles.md](styles.md) |
 | [`public/styles/data.rtl.css`](../public/styles/data.rtl.css) | 39.8 kB | data.css with left and right exchanged, for the Arabic pages; generated with rtlcss, do not edit. | [styles.md](styles.md) |
 | [`public/styles/fig13-story.css`](../public/styles/fig13-story.css) | 53.4 kB | Fig. 13 story page and its working pages: the former inline style of momentum-spirographs.html, moved out unchanged, plus doors, back links, part headings and the tab bar of the subpages. | [styles.md](styles.md) |
+| [`public/styles/finder.css`](../public/styles/finder.css) | 3.8 kB | The data finder’s form and table. | [styles.md](styles.md) |
 | [`public/styles/fold.css`](../public/styles/fold.css) | 11.9 kB | The fold-out sections: cards, header bands, toggles, Expand/Collapse all. | [styles.md](styles.md) |
 | [`public/styles/fold.rtl.css`](../public/styles/fold.rtl.css) | 12.1 kB | fold.css with left and right exchanged, for the Arabic pages; generated with rtlcss, do not edit. | [styles.md](styles.md) |
 | [`public/styles/i18n.css`](../public/styles/i18n.css) | 7.8 kB | Language switch, Arabic fonts and the few right-to-left rules of the translated pages. | [styles.md](styles.md) |
@@ -1169,6 +1172,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`.github/workflows/kaggelize-one.yml`](../.github/workflows/kaggelize-one.yml) | 7.3 kB | Kaggelize for one simulation, start to end: study, PAUSE 1, build, landing, corrections, result. | [kaggelize.md](kaggelize.md) |
 | [`.github/workflows/kaggelize.yml`](../.github/workflows/kaggelize.yml) | 3.2 kB | Kaggelize, the Run button: type simulation titles; for each one a study session, the owner's approval, a build session, the owner's approval, the Kaggle line, a caretaker session, and up to two corrections. | [kaggelize.md](kaggelize.md) |
 | [`.github/workflows/sims-kaggle.yml`](../.github/workflows/sims-kaggle.yml) | 8.8 kB | Simulations on Kaggle: when a simulation model listed in tools/sims/registry.json is added or changed on main (or by hand), compute it once on Kaggle, check the output by SHA-256, commit it to public/data/sims/, check the live site. | [kaggle-sims.md](kaggle-sims.md) |
+| [`.github/workflows/sims-wire.yml`](../.github/workflows/sims-wire.yml) | 2.9 kB | Workflow: wires pages whose registry switch is on, tests them, commits one revertible change. | [player.md](scripts/player.md) |
 | [`.github/workflows/test.yml`](../.github/workflows/test.yml) | 1.8 kB | Checks run on every pull request: build, generated files, Worker, engine and figure-data tests. Needs no secret. | [build-and-deploy.md](build-and-deploy.md) |
 
 ## GitHub Actions building blocks used by the workflows
@@ -1189,7 +1193,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/i18n.md`](i18n.md) | 26.3 kB | Documentation: The site in German and Arabic: `tools/i18n/`, `i18n/`, `public/de/`, `public/ar/`. | [i18n.md](i18n.md) |
 | [`docs/kaggelize.md`](kaggelize.md) | 10.7 kB | Documentation: Kaggelize: one button that moves a simulation to data computed once on Kaggle. | [kaggelize.md](kaggelize.md) |
 | [`docs/kaggle-pipeline.md`](kaggle-pipeline.md) | 24.8 kB | Documentation: The Kaggle pipeline: computing on Kaggle, playing on the website. | [kaggle-pipeline.md](kaggle-pipeline.md) |
-| [`docs/kaggle-sims.md`](kaggle-sims.md) | 36.2 kB | Documentation: Simulations on Kaggle: computed once, stored (today in R2, [usul.md](usul.md)), served by Cloudflare, played by the page. | [kaggle-sims.md](kaggle-sims.md) |
+| [`docs/kaggle-sims.md`](kaggle-sims.md) | 36.4 kB | Documentation: Simulations on Kaggle: computed once, stored (today in R2, [usul.md](usul.md)), served by Cloudflare, played by the page. | [kaggle-sims.md](kaggle-sims.md) |
 | [`docs/kaggle.md`](kaggle.md) | 4.4 kB | Documentation: Computing on Kaggle: the Schrödinger test. | [kaggle.md](kaggle.md) |
 | [`docs/method/model.md`](method/model.md) | 16.2 kB | Documentation: How Phyein Usul is built: the model behind the repository. | [model.md](method/model.md) |
 | [`docs/method/rebuild.md`](method/rebuild.md) | 10.2 kB | Documentation: Can Phyein Usul be rebuilt? What exists, what is missing, what was saved. | [rebuild.md](method/rebuild.md) |
@@ -1207,9 +1211,11 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/scripts/datalog.md`](scripts/datalog.md) | 67.7 kB | Documentation: public/scripts/datalog.js. | [datalog.md](scripts/datalog.md) |
 | [`docs/scripts/dataset.md`](scripts/dataset.md) | 18.1 kB | Documentation: public/scripts/dataset.js. | [dataset.md](scripts/dataset.md) |
 | [`docs/scripts/fig13-where.md`](scripts/fig13-where.md) | 2.1 kB | Documentation: public/scripts/fig13-where.js. | [fig13-where.md](scripts/fig13-where.md) |
+| [`docs/scripts/finder.md`](scripts/finder.md) | 2.2 kB | Documentation: finder.js: the data finder. | [finder.md](scripts/finder.md) |
 | [`docs/scripts/fold.md`](scripts/fold.md) | 23.5 kB | Documentation: public/scripts/fold.js. | [fold.md](scripts/fold.md) |
+| [`docs/scripts/player.md`](scripts/player.md) | 5.6 kB | Documentation: player.js and wire_page.py: putting a page onto its stored data. | [player.md](scripts/player.md) |
 | [`docs/scripts/sim.md`](scripts/sim.md) | 35.0 kB | Documentation: public/scripts/sim.js. | [sim.md](scripts/sim.md) |
-| [`docs/scripts/simdata.md`](scripts/simdata.md) | 3.9 kB | Documentation: simdata.js: one loader of stored simulation data for every page. | [simdata.md](scripts/simdata.md) |
+| [`docs/scripts/simdata.md`](scripts/simdata.md) | 4.0 kB | Documentation: simdata.js: one loader of stored simulation data for every page. | [simdata.md](scripts/simdata.md) |
 | [`docs/scripts/twoway.md`](scripts/twoway.md) | 7.5 kB | Documentation: public/scripts/twoway.js. | [twoway.md](scripts/twoway.md) |
 | [`docs/scripts/walk.md`](scripts/walk.md) | 28.0 kB | Documentation: public/scripts/walk/*.js. | [walk.md](scripts/walk.md) |
 | [`docs/scripts/wave3d-view.md`](scripts/wave3d-view.md) | 4.4 kB | Documentation: `public/scripts/wave3d-view.js` · the lit 3D views of Fig. 14. | [wave3d-view.md](scripts/wave3d-view.md) |
@@ -1233,7 +1239,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/simulations/fig16-guinness-cart-control.md`](simulations/fig16-guinness-cart-control.md) | 19.0 kB | Documentation: Fig. 16 · A Pint of Guinness on a Cart Built to Carry It. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
 | [`docs/simulations/fig17-living-scenes.md`](simulations/fig17-living-scenes.md) | 3.5 kB | Documentation: Fig. 17 · Living Scenes. | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
 | [`docs/simulations/project06-rods-in-liquid.md`](simulations/project06-rods-in-liquid.md) | 9.7 kB | Documentation: Project 06 · Balancing Two Rods in a Liquid. | [project06-rods-in-liquid.md](simulations/project06-rods-in-liquid.md) |
-| [`docs/styles.md`](styles.md) | 56.8 kB | Documentation: Stylesheets: `public/styles/`. | [styles.md](styles.md) |
+| [`docs/styles.md`](styles.md) | 57.1 kB | Documentation: Stylesheets: `public/styles/`. | [styles.md](styles.md) |
 | [`docs/usul.md`](usul.md) | 20.8 kB | Documentation: Phyein Usul · the website at phyeinusul.com. | [usul.md](usul.md) |
 
 ## Tools
@@ -1650,7 +1656,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/i18n/ingest.py`](../tools/i18n/ingest.py) | 1.9 kB | Stores checked translations made outside the tables (page pieces, script strings, walkthrough prose). | [i18n.md](i18n.md) |
 | [`tools/i18n/package.json`](../tools/i18n/package.json) | 285 B | The parser wrap.cjs needs (acorn); npm install --prefix tools/i18n. | [i18n.md](i18n.md) |
 | [`tools/i18n/wrap.cjs`](../tools/i18n/wrap.cjs) | 3.7 kB | Wraps the reader-visible strings of a page's scripts in _t(), with a JavaScript parser (acorn). | [i18n.md](i18n.md) |
-| [`tools/inventory.py`](../tools/inventory.py) | 202.1 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
+| [`tools/inventory.py`](../tools/inventory.py) | 203.4 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
 | [`tools/kaggle/figures/build.py`](../tools/kaggle/figures/build.py) | 10.3 kB | One Kaggle notebook per figure: writes each figure notebook (every job of the figure in one table, JOB = check verifies the figure dataset, any job name reruns it with the stored code at its pinned commit) and its kernel-metadata.json. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb) | 7.0 kB | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json) | 421 B | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
@@ -1936,6 +1942,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/sims/wave_bench.py`](../tools/sims/wave_bench.py) | 12.6 kB | Reference model of one simulation, run once on Kaggle (written by a Kaggelize build session; its report is in notes/sims/reports/). | [kaggelize.md](kaggelize.md) |
 | [`tools/sims/wave_interference2.py`](../tools/sims/wave_interference2.py) | 15.1 kB | Reference model of Fig. 1, generation 2: ring angles at nodes even in k, which the page blends exactly, heights at damping steps of 0.025, every table in a bottom and a top half; computed once on Kaggle. | [fig01-wave-sources.md](simulations/fig01-wave-sources.md) |
 | [`tools/sims/windpend.py`](../tools/sims/windpend.py) | 19.6 kB | Reference model of the paper globes on threads in a wind with a Kármán vortex street (the right margin of the home page and scenes.html S3): the wind field and its streamlines, drag and the push of accelerating air, one settled period, checks. | [kaggle-sims.md](kaggle-sims.md) |
+| [`tools/sims/wire_page.py`](../tools/sims/wire_page.py) | 6.3 kB | Reference model of one simulation, run once on Kaggle (written by a Kaggelize build session; its report is in notes/sims/reports/). | [kaggelize.md](kaggelize.md) |
+| [`tools/sims/wire_test.cjs`](../tools/sims/wire_test.cjs) | 9.3 kB | Browser test of a wired page against the page before wiring. | [player.md](scripts/player.md) |
 | [`tools/spill/drag_check.py`](../tools/spill/drag_check.py) | 2.9 kB | The continuous spill model: its Kaggle CPU checks (pint at rest and a hard shove; the rest diagnostic; air drag against the textbook law). | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
 | [`tools/spill/rest_diag.py`](../tools/spill/rest_diag.py) | 2.4 kB | The continuous spill model: its Kaggle CPU checks (pint at rest and a hard shove; the rest diagnostic; air drag against the textbook law). | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
 | [`tools/spill/smoke_cpu.py`](../tools/spill/smoke_cpu.py) | 8.0 kB | The continuous spill model: its Kaggle CPU checks (pint at rest and a hard shove; the rest diagnostic; air drag against the textbook law). | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
@@ -2008,7 +2016,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`i18n/ar/simulations__water-wave.html.json`](../i18n/ar/simulations__water-wave.html.json) | 93.9 kB | Arabic table of simulations__water-wave.html: per piece, the English it was translated from and the translation. | [i18n.md](i18n.md) |
 | [`i18n/ar/simulations__wave-interference.html.json`](../i18n/ar/simulations__wave-interference.html.json) | 88.0 kB | Arabic table of simulations__wave-interference.html: per piece, the English it was translated from and the translation. | [i18n.md](i18n.md) |
 | [`i18n/ar/simulations__wind-turbine.html.json`](../i18n/ar/simulations__wind-turbine.html.json) | 68.7 kB | Arabic table of simulations__wind-turbine.html: per piece, the English it was translated from and the translation. | [i18n.md](i18n.md) |
-| [`i18n/ar/strings.json`](../i18n/ar/strings.json) | 640.7 kB | Arabic words of the scripts and of the catalog, with plural forms. | [i18n.md](i18n.md) |
+| [`i18n/ar/strings.json`](../i18n/ar/strings.json) | 642.8 kB | Arabic words of the scripts and of the catalog, with plural forms. | [i18n.md](i18n.md) |
 | [`i18n/ar/walk.json`](../i18n/ar/walk.json) | 590.5 kB | Arabic prose of the ten walkthroughs, keyed by the English. | [i18n.md](i18n.md) |
 | [`i18n/de/hydraulics__00_map.json`](../i18n/de/hydraulics__00_map.json) | 28.7 kB | German table of hydraulics__00_map: per piece, the English it was translated from and the translation. | [i18n.md](i18n.md) |
 | [`i18n/de/hydraulics__01_ideal.json`](../i18n/de/hydraulics__01_ideal.json) | 41.0 kB | German table of hydraulics__01_ideal: per piece, the English it was translated from and the translation. | [i18n.md](i18n.md) |
@@ -2067,7 +2075,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`i18n/de/simulations__water-wave.html.json`](../i18n/de/simulations__water-wave.html.json) | 85.2 kB | German table of simulations__water-wave.html: per piece, the English it was translated from and the translation. | [i18n.md](i18n.md) |
 | [`i18n/de/simulations__wave-interference.html.json`](../i18n/de/simulations__wave-interference.html.json) | 79.2 kB | German table of simulations__wave-interference.html: per piece, the English it was translated from and the translation. | [i18n.md](i18n.md) |
 | [`i18n/de/simulations__wind-turbine.html.json`](../i18n/de/simulations__wind-turbine.html.json) | 61.3 kB | German table of simulations__wind-turbine.html: per piece, the English it was translated from and the translation. | [i18n.md](i18n.md) |
-| [`i18n/de/strings.json`](../i18n/de/strings.json) | 550.7 kB | German words of the scripts and of the catalog, with plural forms. | [i18n.md](i18n.md) |
+| [`i18n/de/strings.json`](../i18n/de/strings.json) | 552.5 kB | German words of the scripts and of the catalog, with plural forms. | [i18n.md](i18n.md) |
 | [`i18n/de/walk.json`](../i18n/de/walk.json) | 518.1 kB | German prose of the ten walkthroughs, keyed by the English. | [i18n.md](i18n.md) |
 
 ## Claude Code project settings

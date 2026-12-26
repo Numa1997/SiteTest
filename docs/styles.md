@@ -548,3 +548,8 @@ so nothing on screen jumps down when the list appears ([performance.md](performa
 ## fig13-story.css (20 December 2026)
 
 [public/styles/fig13-story.css](../public/styles/fig13-story.css): the inline `<style>` of the Fig. 13 story page (51 676 B), moved out unchanged so that the page is cacheable and shorter, and linked from `momentum-spirographs.html` and the eight working pages. Added at its end: `.pwork-door` (the one link at the end of a chapter to its working), `.pwork-back` (the link back), `.f13dpart` (part headings in the Derivations door), `.f13sub__lede`, and `.f13menu--sub` (the tab bar of the working pages: one row, scrolls sideways on a phone). Arabic loads it unmirrored, as it did when it was inline; one rule flips the door arrow.
+
+## `finder.css` · the data finder (26 December 2026)
+
+Added to a page by `tools/sims/wire_page.py`. It uses the tokens of `sim.css` and logical properties, so there is no mirrored copy for
+Arabic; one breakpoint at 560 px. See [scripts/finder.md](scripts/finder.md).
