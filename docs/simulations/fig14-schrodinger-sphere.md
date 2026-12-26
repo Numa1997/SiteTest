@@ -17,6 +17,14 @@ seen from an angle the reader turns by dragging. The page plays runs of the time
 time on Kaggle's GPUs and stored. **It computes nothing for a stored run.** Beyond the stored grid it computes a coarser live
 preview in a Web Worker and says so on the figure.
 
+## The stops outside the first grid (engine model)
+
+[tools/sims/schrodinger_sphere.py](../../tools/sims/schrodinger_sphere.py) computes, on the site's Kaggle line
+([kaggle-sims.md](../kaggle-sims.md)), the 651 combinations of E, V₀ and R that the first grid left out. It also computes 12 of the
+405 older runs again and compares them with the published files; nothing is stored if they differ by more than 2 levels. Both use
+32-bit numbers, whose round-off moves the stored probabilities by up to about 0.0005 against a 64-bit run (measured on E = 4.5,
+V₀ = 0, R = 2). The page is not yet switched to these files.
+
 ## What the reader sees and sets
 
 - **The figure**: $|\psi|$ in the plane $z = 0$ through the sphere's centre, 128 × 128 stored points stretched over a square
