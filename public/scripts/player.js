@@ -16,10 +16,13 @@
     function unpack(buf) {
         var n = new DataView(buf).getUint32(4, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, n)));
         var out = {}, off = 8 + n;
-        head.arrays.forEach(function (a) {
+        /* a header without "arrays" describes the one array that follows, named by its "kind"; an "offset" counts from the first
+           byte after the header (some files pad their arrays to 8 bytes), otherwise the arrays follow one another */
+        (head.arrays || [{ name: head.kind, shape: head.shape, dtype: head.dtype }]).forEach(function (a) {
             var T = TYPES[a.dtype || 'float64'], len = a.shape.reduce(function (p, q) { return p * q; }, 1);
-            out[a.name] = { data: new T(buf.slice(off, off + len * T.BYTES_PER_ELEMENT)), shape: a.shape, scale: a.scale || 1 };
-            off += len * T.BYTES_PER_ELEMENT;
+            var at = a.offset === undefined ? off : 8 + n + a.offset;
+            out[a.name] = { data: new T(buf.slice(at, at + len * T.BYTES_PER_ELEMENT)), shape: a.shape, scale: a.scale || 1 };
+            off = at + len * T.BYTES_PER_ELEMENT;
         });
         return out;
     }
