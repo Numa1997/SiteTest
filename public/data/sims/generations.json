@@ -7727,6 +7727,34 @@
    "dataset_paths": [
     "phyein-usul-simulations/v35/"
    ]
+  },
+  {
+   "sim": "verify_stored",
+   "date": "2026-12-26",
+   "run": "2026-12-26-v36",
+   "version": 36,
+   "versions": [
+    36
+   ],
+   "notebook": "numakoudsie/phyein-usul-simulations",
+   "commit": "65b8eb1984fbaf0a186729092adb4b3be37554dc",
+   "format": 1,
+   "store": "r2",
+   "shards": 1,
+   "index": "verify_stored/2026-12-26-v36/index-verify_stored.json",
+   "files": {
+    "report.json": {
+     "bytes": 399,
+     "sha256": "6b9be6ccf5cbd0e9e855e1de665e5a184a5f4ece0c90844ce0d9ef2b81e860f2"
+    }
+   },
+   "gpu": false,
+   "wall_s": 89.6,
+   "collected": "2026-12-26T23:27:13+00:00",
+   "dataset": "numakoudsie/phyein-usul-verify-stored",
+   "dataset_paths": [
+    "phyein-usul-simulations/v36/"
+   ]
   }
  ]
 }
