@@ -1,0 +1,111 @@
+{
+ "sim": "wave_bench",
+ "format": 1,
+ "page": "public/simulations/wave-interference.html",
+ "figure": ".sim__grid",
+ "controls": [
+  {
+   "key": "A",
+   "input": "w1A",
+   "symbol": "A₁",
+   "unit": "px",
+   "min": 0,
+   "max": 40,
+   "step": 1
+  },
+  {
+   "key": "f",
+   "input": "w1f",
+   "symbol": "f₁",
+   "unit": "Hz",
+   "min": 0.1,
+   "max": 3,
+   "step": 0.05
+  },
+  {
+   "key": "phi",
+   "input": "w1p",
+   "symbol": "φ₁",
+   "unit": "rad",
+   "min": 0,
+   "max": 6.25,
+   "step": 0.05
+  },
+  {
+   "key": "s",
+   "input": "w1s",
+   "symbol": "s₁",
+   "unit": "×",
+   "min": 0,
+   "max": 2,
+   "step": 0.05
+  }
+ ],
+ "derive": [],
+ "axes": {},
+ "files": {
+  "tables": "tables.bin"
+ },
+ "quantities": {},
+ "replace": [
+  {
+   "find": "function y(w, X) { return w.A * Math.sin(2 * Math.PI * w.f * (X / 200 - w.s * simT) + w.phi); }",
+   "with": "/* stored: the sine of an angle given in turns, read from the table of one period, a straight line between two entries */\n        function sn(u) { var S = Sim.play.table('tables', 'sine'), N = S.length - 1, p = (u - Math.floor(u)) * N, i = Math.min(Math.floor(p), N - 1); return S[i] + (p - i) * (S[i + 1] - S[i]); }\n        function redraw() { draw(); drawSpectrum(); }\n        function y(w, X) { return w.A * sn(w.f * (X / 200 - w.s * simT) + w.phi / (2 * Math.PI)); }"
+  },
+  {
+   "find": "function draw() {\n            var w = box.w,",
+   "with": "function draw() {\n            if (!Sim.play.ready(redraw)) return;\n            document.getElementById('cap-data').textContent = '';\n            var w = box.w,"
+  },
+  {
+   "find": "function drawSpectrum() {\n",
+   "with": "function drawSpectrum() {\n            if (!Sim.play.ready(redraw)) return;\n"
+  },
+  {
+   "find": "g.re += wv.A * Math.cos(wv.phi);\n                g.im += wv.A * Math.sin(wv.phi);",
+   "with": "g.re += wv.A * sn(wv.phi / (2 * Math.PI) + 0.25);\n                g.im += wv.A * sn(wv.phi / (2 * Math.PI));"
+  },
+  {
+   "find": "if ((frames - 1) % 8 === 0) {",
+   "with": "if ((frames - 1) % 8 === 0 && Sim.play.ready()) {"
+  },
+  {
+   "find": "groups: [\n                { title: _t('Waves')",
+   "with": "groups: [\n                Sim.play.group(ds),\n                { title: _t('Waves')"
+  },
+  {
+   "find": "<span id=\"cap-n\">1 wave</span>",
+   "with": "<span id=\"cap-n\">1 wave</span><span id=\"cap-data\"></span>"
+  },
+  {
+   "find": "}; curve.extend(Sim.data);\n",
+   "with": "}; curve.extend(Sim.data);\n        /* the Checks recompute with the browser's own sine, not the table, and allow the table's stated error */\n        Sim.play.loose(Sim.data.check, { y_400: 3e-6, y_comp: 3e-6, A_line: 2e-5 });\n"
+  }
+ ],
+ "blank": {
+  "empty": [],
+  "dash": [
+   "r-sum",
+   "r-peak"
+  ],
+  "message": "cap-data"
+ },
+ "compare": {
+  "text": [
+   "r-n",
+   "cap-n"
+  ],
+  "skip": [
+   "t",
+   "dt",
+   "fps",
+   "frames",
+   "playing"
+  ],
+  "tolerance": 0.0003,
+  "picture": [
+   "#plot",
+   "#spec"
+  ],
+  "pixels": 0.001
+ }
+}

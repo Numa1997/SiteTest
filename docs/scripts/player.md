@@ -36,9 +36,11 @@ A header without `arrays` describes one array by its own `kind`, `shape` and `dt
 
 A replaced line calls `Sim.play.get(name, {axis: value})`, or takes a whole stored array with `Sim.play.table(file, array)` and
 `Sim.play.state()` and indexes it itself (Fig. 4). `Sim.play.loose(checks, {name: tol})` lets the Data panel's check of a value
-read from a blended table allow that table's stated error. A redraw function starts with `if (!Sim.play.ready(redraw)) return;`.
+read from a blended table allow that table's stated error. A Check recomputes with the browser's own formula, not with the
+table it is testing, so a wrong table shows as a mismatch (Figs. 6 and 7). A redraw function starts with `if (!Sim.play.ready(redraw)) return;`.
 `groups: [Sim.play.group(ds), ` adds the run address and file names to the data panel. While the files of the chosen settings are not there (longer than 0.3 s on their way, or missing or altered), the
-figure is emptied, the readouts show a dash and the panel's numbers go empty; a refused file is not asked for again until
+figure is emptied, the readouts show a dash the panel's numbers go empty and the walkthrough's "Now" column shows dashes (`Sim.play.missing()`, read by
+`sim.js`), also on the first load; a refused file is not asked for again until
 the page is reloaded.
 
 ## The switch and the step
@@ -76,3 +78,6 @@ Only the studies in `notes/sims/reports/` were read, not the page code of Figs. 
 | 6 wave bench | no | The reader adds and removes waves, so the controls are not a fixed list; the sine table is read at a computed argument between entries. |
 | 7 phasor sums | no | A list of arms of any length, a running clock and a random button. |
 | 8 draw and decompose | no | The preset is chosen by name, not by a number, and a hand-drawn curve must still be computed live; the player has no live path. |
+
+A sheet's control may name a slider that the reader can remove (Fig. 6's wave cards). While it is absent it holds no value;
+such a control must not appear in a file name.

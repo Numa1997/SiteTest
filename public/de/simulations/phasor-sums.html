@@ -40,9 +40,10 @@
         .formula .katex-display { margin: 0.2em 0; text-align: left; }
         .formula .katex-display > .katex { text-align: left; }
     </style>
+    <link rel="stylesheet" href="../../styles/finder.css" data-played="phasor_sums">
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/phasor-sums.html, commit c61756ab" />
+    <meta name="translated-from" content="English public/simulations/phasor-sums.html, commit b9b0e87d+" />
   </head>
 <body>
     <header class="sim-top">
@@ -79,7 +80,7 @@
                     </div>
                     <figcaption class="stage__cap">
                         <span><b>Abb. 7</b> · <span class="tx">\(z(t) = \sum_k A_k\, e^{i(\omega_k t + \varphi_k)}\)</span> · <span id="cap-mode">Live-Aufbau</span></span>
-                        <span id="cap-t"><i>t</i> = 0.00 s</span>
+                        <span id="cap-t"><i>t</i> = 0.00 s</span><span id="cap-data"></span>
                     </figcaption>
                 </figure>
 
@@ -602,7 +603,7 @@
 
                     <section class="psec" id="p-compute">
                         <h3><span class="psec__n">07</span>Wie die Seite es berechnet</h3>
-                        <p>Da (6) die Lage des Stifts zu jeder Zeit unmittelbar liefert, wird nichts integriert. Bei jedem Bild schreitet die Uhr \(t\) um \(\Delta t \cdot s\) voran, wobei \(\Delta t\) die reale Zeit seit dem vorigen Bild ist, begrenzt auf \(50\ \mathrm{ms}\), damit ein Tab, der aus dem Hintergrund zurückkehrt, nicht springt, und \(s\) der Regler <em>Geschwindigkeit</em> ist, von 0 bis 4, multipliziert mit einem Faktor aus der Musik, wenn Auto-Tanz eingeschaltet ist (Abschnitt 8). Die Seite wertet dann \(N\) Kosinusse und \(N\) Sinusse aus. Von Bild zu Bild baut sich kein Fehler auf: Jeder gezeichnete Punkt ist bis auf Rundung das exakte \(z(t)\), und die Rundung eines Winkels \(\omega_k t\) bleibt unter \(10^{-11}\ \mathrm{rad}\), selbst für \(\omega = 32\ \mathrm{rad/s}\) nach \(1000\ \mathrm{s}\).</p>
+                        <p>Da (6) die Lage des Stifts zu jeder Zeit unmittelbar liefert, wird nichts integriert. Bei jedem Bild schreitet die Uhr \(t\) um \(\Delta t \cdot s\) voran, wobei \(\Delta t\) die reale Zeit seit dem vorigen Bild ist, begrenzt auf \(50\ \mathrm{ms}\), damit ein Tab, der aus dem Hintergrund zurückkehrt, nicht springt, und \(s\) der Regler <em>Geschwindigkeit</em> ist, von 0 bis 4, multipliziert mit einem Faktor aus der Musik, wenn Auto-Tanz eingeschaltet ist (Abschnitt 8). Die Seite liest dann \(N\) Kosinusse und \(N\) Sinusse aus einer Tabelle mit 65 536 Winkeln einer Umdrehung, einmal auf Kaggle berechnet, mit einer geraden Linie zwischen zwei Zeilen. Von Bild zu Bild baut sich kein Fehler auf: Jeder gezeichnete Punkt ist \(z(t)\) auf \(10^{-7}\) der Gesamtlänge der Arme genau, und die Rundung eines Winkels \(\omega_k t\) bleibt unter \(10^{-11}\ \mathrm{rad}\), selbst für \(\omega = 32\ \mathrm{rad/s}\) nach \(1000\ \mathrm{s}\).</p>
                         <ul>
                             <li><em>Live-Spur</em>: die Stiftposition am Ende jedes Bildes; die Spur zeigt die jeweils letzten Punkte, deren Anzahl die <em>Spurlänge</em> angibt (100 bis 6000, Voreinstellung 2400; das sind \(40\ \mathrm{s}\) bei 60 Bildern pro Sekunde). Die Spur verbindet sie durch gerade Strecken. Bei der 3-blättrigen Rose, Geschwindigkeit 1.00× und 60 Bildern pro Sekunde weichen die Strecken höchstens um \(0.0007\) von der wahren Kurve ab, das sind 0.035 % ihres Radius; bei 4.00× Geschwindigkeit, sechzehnmal mehr, \(0.011\).</li>
                             <li><em>Endform</em>: die Kurve an \(n + 1\) gleichmäßig verteilten Zeitpunkten \(t_i = i\,T_\text{span}/n\) abgetastet, mit 700 Stützpunkten pro \(2\pi\ \mathrm{s}\), begrenzt auf den Bereich zwischen 1500 und 12 000. Ist <em>Eine volle Periode zeichnen</em> eingeschaltet, ist die Zeitspanne die Periode (12), höchstens aber \(60\times 2\pi\ \mathrm{s} = 377\ \mathrm{s}\), sodass eine Periode von \(628\ \mathrm{s}\) nur teilweise gezeichnet wird; ist sie ausgeschaltet, ist die Zeitspanne der Regler <em>Zeitspanne</em>, 1 bis 24, mal \(2\pi\ \mathrm{s}\). Jede Voreinstellung erhält \(n = 1500\).</li>
@@ -665,6 +666,10 @@
     <script src="../../scripts/fold.js"></script>
     <script src="../../scripts/sim.js"></script>
     <script src="../../scripts/dataset.js"></script><script src="../../scripts/curve.js"></script>
+    <script src="../../scripts/simdata.js" data-played="phasor_sums"></script>
+    <script src="../../scripts/finder.js" data-played="phasor_sums"></script>
+    <script src="../../scripts/player.js" data-played="phasor_sums"></script>
+    <script src="../../scripts/sheets/phasor_sums.js" data-played="phasor_sums"></script>
     <script>
     (function () {
         'use strict';
@@ -814,6 +819,30 @@
             return a;
         }
 
+        /* stored: cos and sin of 65 536 angles of one turn, a straight line between two neighbouring rows. UNIT stays null until the file
+           has arrived and passed its check: every value is then NaN and nothing is drawn */
+        var UNIT = null;
+        function cs(ang) {
+            if (!UNIT) return { c: NaN, s: NaN };
+            var N = UNIT.length / 2, u = ang / TAU, p = (u - Math.floor(u)) * N, i = Math.min(Math.floor(p), N - 1), j = (i + 1) % N, f = p - i;
+            return { c: UNIT[2 * i] + f * (UNIT[2 * j] - UNIT[2 * i]), s: UNIT[2 * i + 1] + f * (UNIT[2 * j + 1] - UNIT[2 * i + 1]) };
+        }
+        function redraw() { refinal(true); trail = []; readouts(); draw(); }
+        /* the table's rounding per unit of arm length: float32 blend (cos, sin) and float32 preset paths (2^-24) */
+        var UNIT_ERR = 3.2e-8, PATH_ERR = 6.1e-8;
+        /* the final path of an unedited preset over its closing period is stored: every (12000 / n)th point of presets.bin,
+           which holds the presets in the order of PRESETS. Any other list or span is summed from the table */
+        function storedPath(sp, n) {
+            var st = structure(phasors), names = Object.keys(PRESETS);
+            if (!UNIT || 12000 % n || !(st.g > 0) || Math.abs(sp - TAU / st.g) > 1e-9) return null;
+            for (var k = 0; k < names.length; k++) {
+                var P = PRESETS[names[k]];
+                if (P.length === phasors.length && P.every(function (a, i) { var p = phasors[i]; return p.amp === a[0] && p.freq === a[1] && p.phase === wrap(a[2] || 0); }))
+                    return { data: Sim.play.table('presets', 'presets'), at: k * 12001 * 2, step: 12000 / n };
+            }
+            return null;
+        }
+
         /* the phasor sum and its parts at one time */
         function sumAt(time, list, angles) {
             var x = 0, y = 0, parts = [];
@@ -821,7 +850,7 @@
                 var p = list[k];
                 var ang = p.freq * time + p.phase;
                 if (angles) angles[k] = ang;
-                var vx = p.amp * Math.cos(ang), vy = p.amp * Math.sin(ang);
+                var w = cs(ang), vx = p.amp * w.c, vy = p.amp * w.s;
                 x += vx;
                 y += vy;
                 parts.push({ vx: vx, vy: vy, amp: p.amp, color: p.color });
@@ -850,8 +879,9 @@
             var sp = spanNow();
             var n = Math.max(1500, Math.min(12000, Math.round(sp / TAU * 700)));
             finalPath = new Array(n + 1);
+            var S = storedPath(sp, n);
             for (var i = 0; i <= n; i++) {
-                var z = sumAt(i / n * sp, phasors);
+                var z = S ? { x: S.data[S.at + 2 * i * S.step], y: S.data[S.at + 2 * i * S.step + 1] } : sumAt(i / n * sp, phasors);
                 finalPath[i] = { x: z.x, y: z.y };
             }
             finalN = n;
@@ -1085,6 +1115,9 @@
             ctx.stroke();
         }
         function draw() {
+            if (!Sim.play.ready(redraw)) return;
+            UNIT = Sim.play.table('unit', 'unit');
+            $('cap-data').textContent = '';
             var w = box.w, h = box.h, cx = w / 2, cy = h / 2;
             ds.set('cx', cx); ds.set('cy', cy); ds.set('box_w', w); ds.set('box_h', h); ds.set('mode', mode); ds.set('scale_final', finalScale());
             ctx.clearRect(0, 0, w, h);
@@ -1148,7 +1181,7 @@
                 ox = nx;
                 oy = ny;
             });
-            var zdx = 0, zdy = 0; for (var zk = 0; zk < NA; zk++) { zdx -= live[zk].freq * live[zk].amp * Math.sin(ANG[zk]); zdy += live[zk].freq * live[zk].amp * Math.cos(ANG[zk]); } ds.set('zdot', Math.hypot(zdx, zdy)); ctx.beginPath();
+            var zdx = 0, zdy = 0; for (var zk = 0; zk < NA; zk++) { var zw = cs(ANG[zk]); zdx -= live[zk].freq * live[zk].amp * zw.s; zdy += live[zk].freq * live[zk].amp * zw.c; } ds.set('zdot', Math.hypot(zdx, zdy)); ctx.beginPath();
             ctx.arc(cx + cur.x * s, cy - cur.y * s, 5.5, 0, TAU);
             ctx.fillStyle = T.accent;
             ctx.fill();
@@ -1159,6 +1192,7 @@
 
         /* ---------- readouts ---------- */
         function readouts() {
+            if (!UNIT) return;
             var st = structure(phasors), z = sumAt(t, live.length === phasors.length ? live : phasors);
             var e = 0;
             phasors.forEach(function (p) { e += p.amp * p.amp; });
@@ -1330,7 +1364,7 @@
             if (mode === 'live' && dt > 0) {
                 t += dt * lastSpeed;
                 var z = sumAt(t, live);
-                trail.push({ x: z.x, y: z.y });
+                if (UNIT) trail.push({ x: z.x, y: z.y });
                 var max = trailS.value;
                 if (trail.length > max) trail.splice(0, trail.length - max);
             }
@@ -1366,6 +1400,7 @@
         function activeW() { var A = ds.get('A'), W = ds.get('omega'), w = []; for (var i = 0; i < A.length; i++) if (A[i] > 0) w.push(Math.round(W[i] * 100)); return w; }
         function structureNow() { var w = activeW(), G = 0, M = 0; w.forEach(function (x) { G = gcd(G, x); }); for (var i = 1; i < w.length; i++) M = gcd(M, w[i] - w[0]); return { n: w.length, G: G, g: G / 100, M: M, q: M ? M / gcd(w[0], M) : 0 }; }
         function sumNow(time) { var A = ds.get('A'), W = ds.get('omega'), P = ds.get('phi'), x = 0, y = 0; for (var k = 0; k < A.length; k++) { var ang = W[k] * time + P[k]; x += A[k] * Math.cos(ang); y += A[k] * Math.sin(ang); } return { x: x, y: y }; }
+        function armSum() { var A = ds.get('A'), s = 0; for (var k = 0; k < A.length; k++) s += Math.abs(A[k]); return s; }
         function armInputs(i) { return [['k', i + 1, '', 0], ['A′', ds.get('A_arm')[i], '', 5], ['θ', ds.get('ang')[i], 'rad', 5]]; }
         /* one round: the figure closes after 2π / g of phasor time; at most 20 s of real time */
         function phasorRound() {
@@ -1376,6 +1411,7 @@
             ds: ds, kicker: _t('Fig. 7 · data'), file: 'fig7-phasor-sums',
             playing: function () { return clk.playing; },
             groups: [
+                Sim.play.group(ds),
                 { title: _t('Circles'), note: _t('one row per circle: the list as stored, and the copy the dance scales'), vars: ['N', 'A', 'omega', 'phi', 'curve', 'mul', 'A_live', 'n_active', 'dphi2'] },
                 { title: _t('The sum z(t)'), note: _t('the pen'), vars: ['t', 'x', 'y', 'absz', 'absz2', 'E', 'zdot', 'Tb12'] },
                 { title: _t('Arms and joints'), note: _t('tip to tail, as drawn in the live view; point at a cell to find the joint'), vars: ['A_arm', 'ang', 'vx', 'vy', 'jx', 'jy', 'px', 'py', 'tip_px', 'tip_py'] },
@@ -1431,11 +1467,11 @@
                 y: function () { var J = ds.get('jy'); return { formula: 'the last joint, Im z_N', inputs: [['N', J.length, '', 0]], value: J.length ? J[J.length - 1] : 0 }; },
                 absz: function () { return { formula: '√(x² + y²)', inputs: [['x', ds.get('x'), '', 5], ['y', ds.get('y'), '', 5]], value: Math.hypot(ds.get('x'), ds.get('y')) }; },
                 absz2: function () { return { formula: 'x² + y²', inputs: [['x', ds.get('x'), '', 5], ['y', ds.get('y'), '', 5]], value: ds.get('x') * ds.get('x') + ds.get('y') * ds.get('y') }; },
-                E: function () { var A = ds.get('A'), e = 0; for (var i = 0; i < A.length; i++) e += A[i] * A[i]; return { formula: 'Σ Aₖ²', inputs: [['A', Array.prototype.join.call(A, ', '), '']], value: e }; }, zdot: function () { var W = ds.get('omega'), A = ds.get('A_arm'), th = ds.get('ang'), x = 0, y = 0; for (var k = 0; k < A.length; k++) { x -= W[k] * A[k] * Math.sin(th[k]); y += W[k] * A[k] * Math.cos(th[k]); } return { formula: '|Σ i ωₖ A′ₖ e<sup>iθₖ</sup>|', inputs: [['N', A.length, '', 0]], value: Math.hypot(x, y) }; }, Tb12: function () { var W = ds.get('omega'), ok = W.length > 1 && W[0] !== W[1]; return { formula: '2π / |ω₁ − ω₂|', inputs: [['ω₁', W[0], 'rad/s', 2], ['ω₂', W[1], 'rad/s', 2]], value: ok ? TAU / Math.abs(W[0] - W[1]) : NaN }; },
+                E: function () { var A = ds.get('A'), e = 0; for (var i = 0; i < A.length; i++) e += A[i] * A[i]; return { formula: 'Σ Aₖ²', inputs: [['A', Array.prototype.join.call(A, ', '), '']], value: e }; }, zdot: function () { var W = ds.get('omega'), A = ds.get('A_arm'), th = ds.get('ang'), x = 0, y = 0; for (var k = 0; k < A.length; k++) { x -= W[k] * A[k] * Math.sin(th[k]); y += W[k] * A[k] * Math.cos(th[k]); } for (var r = 0, b = 0; r < A.length; r++) b += Math.abs(W[r] * A[r]); return { formula: '|Σ i ωₖ A′ₖ e<sup>iθₖ</sup>|', inputs: [['N', A.length, '', 0]], value: Math.hypot(x, y), tol: Math.SQRT2 * UNIT_ERR * b }; }, Tb12: function () { var W = ds.get('omega'), ok = W.length > 1 && W[0] !== W[1]; return { formula: '2π / |ω₁ − ω₂|', inputs: [['ω₁', W[0], 'rad/s', 2], ['ω₂', W[1], 'rad/s', 2]], value: ok ? TAU / Math.abs(W[0] - W[1]) : NaN }; },
                 A_arm: function (i) { return { formula: 'A′ₖ, the live radius', inputs: [['A′', ds.get('A_live')[i], '', 5]], value: ds.get('A_live')[i] }; },
                 ang: function (i) { return { formula: 'θ = ω t + φ', inputs: [['ω', ds.get('omega')[i], 'rad/s', 2], ['t', ds.get('t'), 's', 5], ['φ', ds.get('phi')[i], 'rad', 3]], value: ds.get('omega')[i] * ds.get('t') + ds.get('phi')[i] }; },
-                vx: function (i) { return { formula: 'A′ cos θ', inputs: armInputs(i), value: ds.get('A_arm')[i] * Math.cos(ds.get('ang')[i]) }; },
-                vy: function (i) { return { formula: 'A′ sin θ', inputs: armInputs(i), value: ds.get('A_arm')[i] * Math.sin(ds.get('ang')[i]) }; },
+                vx: function (i) { return { formula: 'A′ cos θ', inputs: armInputs(i), value: ds.get('A_arm')[i] * Math.cos(ds.get('ang')[i]), tol: UNIT_ERR * Math.abs(ds.get('A_arm')[i]) }; },
+                vy: function (i) { return { formula: 'A′ sin θ', inputs: armInputs(i), value: ds.get('A_arm')[i] * Math.sin(ds.get('ang')[i]), tol: UNIT_ERR * Math.abs(ds.get('A_arm')[i]) }; },
                 jx: function (i) { return { formula: 'Re z<sub>k−1</sub> + Δxₖ', inputs: [['Re z<sub>k−1</sub>', i ? ds.get('jx')[i - 1] : 0, '', 5], ['Δx', ds.get('vx')[i], '', 5]], value: (i ? ds.get('jx')[i - 1] : 0) + ds.get('vx')[i] }; },
                 jy: function (i) { return { formula: 'Im z<sub>k−1</sub> + Δyₖ', inputs: [['Im z<sub>k−1</sub>', i ? ds.get('jy')[i - 1] : 0, '', 5], ['Δy', ds.get('vy')[i], '', 5]], value: (i ? ds.get('jy')[i - 1] : 0) + ds.get('vy')[i] }; },
                 px: function (i) { var o = i ? ds.get('px')[i - 1] : ds.get('cx'); return { formula: 'previous joint x + Δx · scale', inputs: [['previous', o, 'css px', 3], ['Δx', ds.get('vx')[i], '', 5], ['scale', ds.get('scale'), 'px per unit', 3]], value: o + ds.get('vx')[i] * ds.get('scale') }; },
@@ -1450,8 +1486,8 @@
                 sf: function () { return { formula: 'speed · (dance ? 1 + mid · d_speed : 1)', inputs: [['speed', ds.get('spd'), '×', 2], ['dance', ds.get('dance') ? 'on' : 'off', ''], ['mid', ds.get('mid'), '', 4], ['d_speed', ds.get('d_speed'), '', 2]], value: ds.get('spd') * (ds.get('dance') ? 1 + clamp01(ds.get('mid')) * ds.get('d_speed') : 1) }; },
                 n_path: function () { return { formula: 'max(1500, min(12000, round(span / 2π · 700)))', inputs: [['span', ds.get('span'), 's', 4]], value: Math.max(1500, Math.min(12000, Math.round(ds.get('span') / TAU * 700))) }; },
                 span: function () { var g = ds.get('g'); return { formula: 'auto and g > 0: min(2π / g, 60 · 2π); else slider · 2π', inputs: [['auto', ds.get('auto') ? 'on' : 'off', ''], ['g', g, 'rad/s', 2], ['slider', ds.get('span_slider'), '× 2π s', 0]], value: ds.get('auto') && g > 0 ? Math.min(TAU / g, 60 * TAU) : ds.get('span_slider') * TAU }; },
-                final_x: function (i) { var n = ds.get('n_path'), time = i / n * ds.get('span'); return { formula: 'Σ Aₖ cos(ωₖ tᵢ + φₖ), tᵢ = i / n · span', inputs: [['i', i, '', 0], ['n', n, '', 0], ['tᵢ', time, 's', 5]], value: sumNow(time).x }; },
-                final_y: function (i) { var n = ds.get('n_path'), time = i / n * ds.get('span'); return { formula: 'Σ Aₖ sin(ωₖ tᵢ + φₖ), tᵢ = i / n · span', inputs: [['i', i, '', 0], ['n', n, '', 0], ['tᵢ', time, 's', 5]], value: sumNow(time).y }; },
+                final_x: function (i) { var n = ds.get('n_path'), time = i / n * ds.get('span'); return { formula: 'Σ Aₖ cos(ωₖ tᵢ + φₖ), tᵢ = i / n · span', inputs: [['i', i, '', 0], ['n', n, '', 0], ['tᵢ', time, 's', 5]], value: sumNow(time).x, tol: PATH_ERR * armSum() }; },
+                final_y: function (i) { var n = ds.get('n_path'), time = i / n * ds.get('span'); return { formula: 'Σ Aₖ sin(ωₖ tᵢ + φₖ), tᵢ = i / n · span', inputs: [['i', i, '', 0], ['n', n, '', 0], ['tᵢ', time, 's', 5]], value: sumNow(time).y, tol: PATH_ERR * armSum() }; },
                 alpha: function () { return { formula: 'morph on: the slider; off: 1', inputs: [['morph', ds.get('morph_on') ? 'on' : 'off', ''], ['slider', ds.get('morph_slider'), '', 2]], value: ds.get('morph_on') ? ds.get('morph_slider') : 1 }; },
                 dev: function () { var X = ds.get('path_x'), Y = ds.get('path_y'), FX = ds.get('final_x'), FY = ds.get('final_y'), d = 0; for (var i = 0; i < X.length && i < FX.length; i++) d = Math.max(d, Math.hypot(X[i] - FX[i], Y[i] - FY[i])); return { formula: 'max over the path of |morph − final|', inputs: [['points', X.length, '', 0]], value: d }; },
                 scale_final: function () { var X = ds.get('path_x'), Y = ds.get('path_y'), m = 0; for (var i = 0; i < X.length; i++) m = Math.max(m, Math.hypot(X[i], Y[i])); return { formula: 'min(w, h) · 0.44 / max(max |morph|, 0.05) · zoom', inputs: [['min(w, h)', Math.min(ds.get('box_w'), ds.get('box_h')), 'css px', 0], ['max |morph|', m, '', 5], ['zoom', ds.get('zoom'), '×', 2]], value: Math.min(ds.get('box_w'), ds.get('box_h')) * 0.44 / Math.max(m, 0.05) * ds.get('zoom') }; },

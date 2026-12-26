@@ -180,7 +180,7 @@ Which page uses which helper (occurrences of `Sim.<name>` counted with grep in t
 | `walkthrough` | [323-408](../../public/scripts/sim.js#L323-L408) | Builds and runs the "From symbols to code" section. |
 | `light` (in `walkthrough`) | [355-359](../../public/scripts/sim.js#L355-L359) | Toggles `is-lit` on every element of the card with the same `data-k`. |
 | `show` (in `walkthrough`) | [360-384](../../public/scripts/sim.js#L360-L384) | Renders step `i` and forces one update of the "Now" column. |
-| `read` (in `walkthrough`) | [391-393](../../public/scripts/sim.js#L391-L393) | Calls `Sim.live()`; returns `{}` if it is missing or throws. |
+| `read` (in `walkthrough`) | [391-393](../../public/scripts/sim.js#L391-L393) | Calls `Sim.live()`; returns `{}` if it is missing or throws, or while a figure that plays stored data has none (`Sim.play.missing()`), so the column shows dashes. |
 | `update` (in `walkthrough`) | [395-402](../../public/scripts/sim.js#L395-L402) | Writes each `[data-v]` cell from the live (or held) values; a missing key shows `—`. |
 | `load` | [411-417](../../public/scripts/sim.js#L411-L417) | Appends a script to `<head>`; calls `done` on load or error. |
 | `typeset` | [418-461](../../public/scripts/sim.js#L418-L461) | KaTeX for papers and captions, skip link, contents highlighter. |

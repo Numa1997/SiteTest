@@ -75,7 +75,8 @@
     var sheet = null, tables = {}, loading = {}, store = null, woken = false;
 
     function el(id) { return document.getElementById(id); }
-    function state() { var s = {}; sheet.controls.forEach(function (c) { s[c.key] = +el(c.input).value; }); return derive(sheet, s); }
+    /* a control may be a slider the reader can remove (Fig. 6's wave cards): it then holds no value */
+    function state() { var s = {}; sheet.controls.forEach(function (c) { var e = el(c.input); if (e) s[c.key] = +e.value; }); return derive(sheet, s); }
     function files(s) { return Object.keys(sheet.files).map(function (k) { return fileName(sheet.files[k], s); }); }
     function figure() { return document.querySelector(sheet.figure); }
     function load(name) {
@@ -155,14 +156,14 @@
                 /* a file that takes longer than a blink: empty the figure while it is on its way */
                 if (!waiting) waiting = setTimeout(function () {
                     waiting = 0;
-                    if (shown && !files(state()).every(function (n) { return tables[n]; }) && refused !== files(state()).join())
+                    if (!files(state()).every(function (n) { return tables[n]; }) && refused !== files(state()).join())
                         clear(T('Loading stored data…'), T('loading'));
                 }, 300);
                 Promise.all(names.map(load)).then(function () {
                 if (files(state()).join() !== names.join()) return;
                 redraw();
                 /* the data panel read the page before the numbers had arrived: one slider event makes it read again */
-                if (!woken) { woken = true; el(sheet.controls[0].input).dispatchEvent(new Event('input', { bubbles: true })); }
+                if (!woken && el(sheet.controls[0].input)) { woken = true; el(sheet.controls[0].input).dispatchEvent(new Event('input', { bubbles: true })); }
                 }, function (err) { if (files(state()).join() === names.join() && refused !== names.join()) blank(err, names); });
             } else if (refused && refused === names.join()) {
                 /* a page's draw() may have painted something since: keep it empty */
@@ -170,6 +171,8 @@
             }
             return false;
         },
+        /* true while the figure holds no checked data (on its way, or refused) */
+        missing: function () { return !!sheet && !shown; },
         group: group,
         get: function (q, extra) {
             var s = state(); for (var k in extra || {}) s[k] = extra[k];

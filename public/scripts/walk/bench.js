@@ -42,8 +42,9 @@ add({ A: 20, f: 1 });`,
             title: 'One wave: equation (1)',
             where: 'y(w, X); draw() — each wave at the centre of the view',
             math: '⟦y1|y<sub>i</sub>(X, t)⟧ = ⟦A|A<sub>i</sub>⟧ sin(2π ⟦f|f<sub>i</sub>⟧ (X/200 − ⟦s|s<sub>i</sub>⟧ ⟦t|t⟧) + ⟦phi|φ<sub>i</sub>⟧) &nbsp; (1)',
-            note: 'The function <code>y</code> is equation (1) letter for letter. Its argument <code>w</code> is one wave object of step 1, so <code>w.A</code> is A<sub>i</sub> in px, <code>w.f</code> is f<sub>i</sub>, <code>w.s</code> is s<sub>i</sub> and <code>w.phi</code> is φ<sub>i</sub> in rad. <code>X</code> is the position in px from the left edge of the 800 px view, and <code>simT</code> is the time t in s, advanced by the clock (step 10). Dividing X by 200 measures the position in the units in which f<sub>i</sub> counts wavelengths, one unit being 200 px. The page calls this one function for every point of every curve, so each curve you see is (1) evaluated, not an approximation of it. The second line, in <code>draw()</code>, evaluates it once per wave at the centre of the view, X = 400 px, and stores the result in <code>y4</code>; the Now column shows the entry of Wave 1.',
-            code: `function ⟦y1|y(w, X)⟧ { return ⟦A|w.A⟧ * Math.sin(2 * Math.PI * ⟦f|w.f⟧ * (X / 200 - ⟦s|w.s⟧ * ⟦t|simT⟧) + ⟦phi|w.phi⟧); }
+            note: 'The function <code>y</code> is equation (1). Its argument <code>w</code> is one wave object of step 1, so <code>w.A</code> is A<sub>i</sub> in px, <code>w.f</code> is f<sub>i</sub>, <code>w.s</code> is s<sub>i</sub> and <code>w.phi</code> is φ<sub>i</sub> in rad. <code>X</code> is the position in px from the left edge of the 800 px view, and <code>simT</code> is the time t in s, advanced by the clock (step 10). Dividing X by 200 measures the position in the units in which f<sub>i</sub> counts wavelengths, one unit being 200 px. The page does not compute the sine itself: <code>sn</code> reads it from a table of one period, 16 000 steps, computed on Kaggle and stored, with a straight line between two entries, so its argument is the angle of (1) divided by 2π. The page calls <code>y</code> for every point of every curve, and each differs from (1) by at most 0.000002 px for a wave of 40 px. The second line, in <code>draw()</code>, evaluates it once per wave at the centre of the view, X = 400 px, and stores the result in <code>y4</code>; the Now column shows the entry of Wave 1.',
+            code: `function sn(u) { var S = Sim.play.table('tables', 'sine'), N = S.length - 1, p = (u - Math.floor(u)) * N, i = Math.min(Math.floor(p), N - 1); return S[i] + (p - i) * (S[i + 1] - S[i]); }
+function ⟦y1|y(w, X)⟧ { return ⟦A|w.A⟧ * sn(⟦f|w.f⟧ * (X / 200 - ⟦s|w.s⟧ * ⟦t|simT⟧) + ⟦phi|w.phi⟧ / (2 * Math.PI)); }
 ...
 ⟦y1|y4[wi] = y(wv0, 400)⟧; s400 += y4[wi];`,
             syms: [
@@ -94,9 +95,9 @@ Xs[i] = X; Ys[i] = v; PYs[i] = pts[i];`,
             title: 'Two waves of one frequency: phasors, equations (5) and (6)',
             where: 'lines() — the phasor sum of the waves that share a frequency',
             math: 'C e<sup>iψ</sup> = ⟦A|A<sub>1</sub>⟧ e<sup>i⟦phi|φ<sub>1</sub>⟧</sup> + A<sub>2</sub> e<sup>iφ<sub>2</sub></sup> &nbsp; (5)<br>C<sup>2</sup> = A<sub>1</sub><sup>2</sup> + A<sub>2</sub><sup>2</sup> + 2A<sub>1</sub>A<sub>2</sub> cos(φ<sub>1</sub> − φ<sub>2</sub>) &nbsp; (6)',
-            note: 'The curves never use (5): the sum curve of step 4 adds the sines point by point and gets the same answer the long way. The page uses (5) in one place, the spectrum. For every wave in a group of equal frequency, <code>g.re</code> collects A<sub>i</sub> cos φ<sub>i</sub> and <code>g.im</code> collects A<sub>i</sub> sin φ<sub>i</sub>, the real and imaginary parts of the arrow A<sub>i</sub>e<sup>iφ<sub>i</sub></sup> in px. After the loop the pair (<code>g.re</code>, <code>g.im</code>) is the tip of the tip-to-tail chain of Figure 2, that is C e<sup>iψ</sup>. On the last line, <code>Math.hypot(g.re, g.im)</code> is the length of that arrow, √(re² + im²), which is C in px; written out for two waves it is (6). In step, φ<sub>1</sub> = φ<sub>2</sub>, it gives A<sub>1</sub> + A<sub>2</sub>; half a turn apart, |A<sub>1</sub> − A<sub>2</sub>|. The angle ψ is never computed, because a stem shows only a length. You can watch (6) at work: press One wave, then Add wave +, and drag the Phase of Wave 2 to 1.00 π. The nearest slider step, 3.15 rad, misses π by 0.0084 rad, the stem falls to 0.17 px by (6), and the Peak |y| on screen readout, shown here as the peak, falls from 40.0 px to 0.2 px.',
-            code: `g.re += ⟦A|wv.A⟧ * Math.cos(⟦phi|wv.phi⟧);
-g.im += wv.A * Math.sin(wv.phi);
+            note: 'The curves never use (5): the sum curve of step 4 adds the sines point by point and gets the same answer the long way. The page uses (5) in one place, the spectrum. For every wave in a group of equal frequency, <code>g.re</code> collects A<sub>i</sub> cos φ<sub>i</sub> and <code>g.im</code> collects A<sub>i</sub> sin φ<sub>i</sub>, the real and imaginary parts of the arrow A<sub>i</sub>e<sup>iφ<sub>i</sub></sup> in px, with the cosine and sine read from the stored table of step 2 (a cosine is a sine a quarter turn ahead). After the loop the pair (<code>g.re</code>, <code>g.im</code>) is the tip of the tip-to-tail chain of Figure 2, that is C e<sup>iψ</sup>. On the last line, <code>Math.hypot(g.re, g.im)</code> is the length of that arrow, √(re² + im²), which is C in px; written out for two waves it is (6). In step, φ<sub>1</sub> = φ<sub>2</sub>, it gives A<sub>1</sub> + A<sub>2</sub>; half a turn apart, |A<sub>1</sub> − A<sub>2</sub>|. The angle ψ is never computed, because a stem shows only a length. You can watch (6) at work: press One wave, then Add wave +, and drag the Phase of Wave 2 to 1.00 π. The nearest slider step, 3.15 rad, misses π by 0.0084 rad, the stem falls to 0.17 px by (6), and the Peak |y| on screen readout, shown here as the peak, falls from 40.0 px to 0.2 px.',
+            code: `g.re += ⟦A|wv.A⟧ * sn(⟦phi|wv.phi⟧ / (2 * Math.PI) + 0.25);
+g.im += wv.A * sn(wv.phi / (2 * Math.PI));
 ...
 return { nu: g.nu, A: g.nu === 0 ? Math.abs(g.im) : Math.hypot(g.re, g.im), colour: g.n > 1 ? T.ink : g.colour };`,
             syms: [
@@ -168,7 +169,7 @@ return { nu: g.nu, A: g.nu === 0 ? Math.abs(g.im) : Math.hypot(g.re, g.im), colo
 ...
 ds.set('peak', peak); ⟦ratio|ds.set('ratio', ds.get('sum_A') > 0 ? peak / ds.get('sum_A') : NaN)⟧;
 ...
-if ((frames - 1) % 8 === 0) {
+if ((frames - 1) % 8 === 0 && Sim.play.ready()) {
 document.getElementById('r-sum').textContent = ⟦sA|ds.get('sum_A')⟧.toFixed(1) + ' px';
 document.getElementById('r-peak').textContent = ⟦pk|peak⟧.toFixed(1) + ' px';
 }`,

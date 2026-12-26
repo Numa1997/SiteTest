@@ -25,9 +25,10 @@
         .wave input[type="range"] { --c: inherit; }
         .empty { font-family: var(--tex); font-style: italic; color: var(--muted); font-size: 15px; margin: 0; }
     </style>
+    <link rel="stylesheet" href="../../styles/finder.css" data-played="wave_bench">
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/wave-interference.html, commit c61756ab" />
+    <meta name="translated-from" content="English public/simulations/wave-interference.html, commit dfdc7b2b+" />
   </head>
 <body>
     <header class="sim-top">
@@ -64,7 +65,7 @@
                     </div>
                     <figcaption class="stage__cap">
                         <span><b>Abb. 6</b> · <span class="tx">\(y_i = A_i \sin\big(2\pi f_i\,(x/200 - s_i t) + \varphi_i\big)\)</span></span>
-                        <span id="cap-n">1 Welle</span>
+                        <span id="cap-n">1 Welle</span><span id="cap-data"></span>
                     </figcaption>
                 </figure>
                 <figure class="stage">
@@ -447,10 +448,10 @@
                         <ul>
                             <li>Die Uhr addiert die reale Zeit seit dem letzten Bild, \(\Delta t,\) zu \(t,\) sodass sich die Wellen auf jedem Bildschirm mit ihren angegebenen Geschwindigkeiten bewegen. \(\Delta t\) ist begrenzt auf höchstens \(0.05\ \mathrm{s}{:}\) Schafft der Browser weniger als 20 Bilder pro Sekunde, wird die Bewegung langsamer, statt zu springen. <em>Pause</em> hält die Uhr an.</li>
                             <li>Das Diagramm wird einmal pro Bildschirmpixel über seine Breite abgetastet, an \(M + 1\) Punkten \(X_j = 800\,j/M\ \mathrm{px},\) \(j = 0, \dots, M,\) wobei \(M\) die Breite des Diagramms in Bildschirmpixeln minus 58 ist. In Chromium gemessen ergibt ein Fenster von 1440 × 900 ein Diagramm von 770 Pixeln Breite und \(M = 712,\) ein Abtastpunkt alle \(1.12\ \mathrm{px}\) des Mediums; ein Telefon mit 390 Pixeln Breite ergibt \(M = 298,\) ein Abtastpunkt alle \(2.68\ \mathrm{px}.\)</li>
-                            <li>Jede Welle wird an jedem Abtastpunkt exakt ausgewertet, und die Summe wird an denselben Punkten aufsummiert. Der Code ruft den Sinus pro Welle und Abtastpunkt dreimal auf, zweimal für die Teilkurve und einmal für die Summe: \(3N(M+1)\) Aufrufe, \(8\,556\) pro Bild für die Voreinstellung <em>Rechteckwelle</em> im breiten Fenster, dazu zwei Aufrufe pro Welle, einer für die gespeicherten Werte in der Mitte der Ansicht und einer für das Spektrum.</li>
+                            <li>Jede Welle wird an jedem Abtastpunkt ausgewertet, und die Summe wird an denselben Punkten aufsummiert. Die Seite berechnet die Sinusse nicht selbst: Sie liest sie aus einer Tabelle einer Periode mit 16 000 Schritten in float32, einmal auf Kaggle berechnet, mit einer geraden Linie zwischen zwei Einträgen. Sie liest die Tabelle pro Welle und Abtastpunkt dreimal, zweimal für die Teilkurve und einmal für die Summe: \(3N(M+1)\) Lesezugriffe, \(8\,556\) pro Bild für die Voreinstellung <em>Rechteckwelle</em> im breiten Fenster, dazu drei pro Welle, einer für den gespeicherten Wert in der Mitte der Ansicht und zwei für das Spektrum.</li>
                             <li><em>Spitzenwert |y| auf dem Bildschirm</em> ist das größte \(|y|\) unter den Abtastpunkten des aktuellen Bildes. Die Anzeigen werden alle acht Bilder neu geschrieben, also 7.5-mal pro Sekunde bei 60 Bildern pro Sekunde.</li>
                         </ul>
-                        <p>Die Werte selbst sind im Rahmen der Gleitkommaarithmetik doppelter Genauigkeit exakt, also auf etwa 16 signifikante Stellen. Die einzige Näherung liegt in der Zeichnung: Die Kurve ist eine Kette gerader Strecken zwischen den Abtastpunkten, und eine Sehne verläuft unter einem Scheitel, tiefer um etwa \(A k^2\,\Delta X^2/8,\) wobei \(\Delta X\) der Abstand der Abtastpunkte ist. Für die kürzeste Welle, die die Schieberegler erlauben, Frequenz 3 mit \(\lambda = 66.7\ \mathrm{px},\) bei der vollen Amplitude von \(40\ \mathrm{px},\) sind das \(0.06\ \mathrm{px}\) im breiten Fenster und \(0.32\ \mathrm{px}\) auf dem Telefon, wo noch etwa 25 Abtastpunkte jede Wellenlänge abdecken. Dieselbe kleine Lücke kann dazu führen, dass die Anzeige des Spitzenwerts den wahren Scheitel leicht verfehlt. Das Spektrum wird überhaupt nicht aus der Kurve gemessen: Es wird aus den Schiebereglerwerten mit (17) berechnet. Die Seite schreibt die hier verwendeten Größen, darunter \(t,\) \(\Delta t,\) \(M,\) \(\Delta X\) und den Spitzenwert, in ihren Datenspeicher an der Zeile, die sie berechnet, und das <em>Datenpanel</em> am Bildschirmrand listet sie auf.</p>
+                        <p>Jeder aus der Tabelle gelesene Sinus weicht um höchstens \(5\times10^{-8}\) vom wahren Wert ab, eine Welle von \(40\ \mathrm{px}\) also um höchstens \(0.000002\ \mathrm{px}\) von (1). Die einzige sichtbare Näherung liegt in der Zeichnung: Die Kurve ist eine Kette gerader Strecken zwischen den Abtastpunkten, und eine Sehne verläuft unter einem Scheitel, tiefer um etwa \(A k^2\,\Delta X^2/8,\) wobei \(\Delta X\) der Abstand der Abtastpunkte ist. Für die kürzeste Welle, die die Schieberegler erlauben, Frequenz 3 mit \(\lambda = 66.7\ \mathrm{px},\) bei der vollen Amplitude von \(40\ \mathrm{px},\) sind das \(0.06\ \mathrm{px}\) im breiten Fenster und \(0.32\ \mathrm{px}\) auf dem Telefon, wo noch etwa 25 Abtastpunkte jede Wellenlänge abdecken. Dieselbe kleine Lücke kann dazu führen, dass die Anzeige des Spitzenwerts den wahren Scheitel leicht verfehlt. Das Spektrum wird überhaupt nicht aus der Kurve gemessen: Es wird aus den Schiebereglerwerten mit (17) berechnet. Die Seite schreibt die hier verwendeten Größen, darunter \(t,\) \(\Delta t,\) \(M,\) \(\Delta X\) und den Spitzenwert, in ihren Datenspeicher an der Zeile, die sie berechnet, und das <em>Datenpanel</em> am Bildschirmrand listet sie auf.</p>
                     </section>
 
                     <section class="psec" id="p-screen">
@@ -494,6 +495,10 @@
     <script src="../../scripts/fold.js"></script>
     <script src="../../scripts/sim.js"></script>
     <script src="../../scripts/dataset.js"></script><script src="../../scripts/curve.js"></script>
+    <script src="../../scripts/simdata.js" data-played="wave_bench"></script>
+    <script src="../../scripts/finder.js" data-played="wave_bench"></script>
+    <script src="../../scripts/player.js" data-played="wave_bench"></script>
+    <script src="../../scripts/sheets/wave_bench.js" data-played="wave_bench"></script>
     <script>
     (function () {
         'use strict';
@@ -624,7 +629,10 @@
             document.getElementById('cap-n').textContent = n === 1 ? _t('1 wave') : n + _t(' waves');
         }
 
-        function y(w, X) { return w.A * Math.sin(2 * Math.PI * w.f * (X / 200 - w.s * simT) + w.phi); }
+        /* stored: the sine of an angle given in turns, read from the table of one period, a straight line between two entries */
+        function sn(u) { var S = Sim.play.table('tables', 'sine'), N = S.length - 1, p = (u - Math.floor(u)) * N, i = Math.min(Math.floor(p), N - 1); return S[i] + (p - i) * (S[i + 1] - S[i]); }
+        function redraw() { draw(); drawSpectrum(); }
+        function y(w, X) { return w.A * sn(w.f * (X / 200 - w.s * simT) + w.phi / (2 * Math.PI)); }
 
         function nice(v) { return Math.max(20, Math.ceil(v / 10) * 10); }
 
@@ -654,6 +662,8 @@
         }
 
         function draw() {
+            if (!Sim.play.ready(redraw)) return;
+            document.getElementById('cap-data').textContent = '';
             var w = box.w, h = box.h, left = 44, right = w - 14, top1 = 30, gap = 44;
             var hSum = (h - top1 - gap - 14) * 0.56, top2 = top1 + hSum + gap, hComp = h - top2 - 14;
             var samples = Math.max(2, Math.round(right - left));
@@ -734,8 +744,8 @@
             waves.forEach(function (wv) {
                 var nu = Math.round(wv.f * wv.s * 1e6) / 1e6, g = groups[nu];
                 if (!g) { g = groups[nu] = { nu: nu, re: 0, im: 0, n: 0, colour: wv.colour }; out.push(g); }
-                g.re += wv.A * Math.cos(wv.phi);
-                g.im += wv.A * Math.sin(wv.phi);
+                g.re += wv.A * sn(wv.phi / (2 * Math.PI) + 0.25);
+                g.im += wv.A * sn(wv.phi / (2 * Math.PI));
                 g.n++;
             });
             return out.map(function (g) {
@@ -743,6 +753,7 @@
             });
         }
         function drawSpectrum() {
+            if (!Sim.play.ready(redraw)) return;
             var w = spec.w, h = spec.h, left = 44, right = w - 14, base = h - 24, top = 14;
             var X = function (nu) { return left + nu / NUMAX * (right - left); };
             sctx.clearRect(0, 0, w, h);
@@ -831,7 +842,7 @@
             ds.set('t', simT); ds.set('dt', dt); ds.set('fps', fps); ds.set('frames', ++frames); ds.set('playing', clk ? clk.playing : true);
             draw();
             drawSpectrum();
-            if ((frames - 1) % 8 === 0) {
+            if ((frames - 1) % 8 === 0 && Sim.play.ready()) {
                 document.getElementById('r-sum').textContent = ds.get('sum_A').toFixed(1) + ' px';
                 document.getElementById('r-peak').textContent = peak.toFixed(1) + ' px';
             }
@@ -874,6 +885,7 @@
             ds: ds, kicker: _t('Fig. 6 · data'), file: 'fig6-wave-bench',
             playing: function () { return clk.playing; },
             groups: [
+                Sim.play.group(ds),
                 { title: _t('Waves'), note: _t('one row per wave; A, f, φ, s come from the cards'), vars: ['N', 'A', 'f', 'phi', 's', 'k', 'omega', 'lam', 'v', 'nu', 'y_400', 'dphi2'] },
                 { title: _t('The sum'), note: _t('what the top panel shows'), vars: ['sum_A', 'peak', 'ratio', 'y_sum_400', 'y1_400', 'bl', 'T_beat', 'venv', 'vcar'] },
                 { title: _t('Time'), note: _t('advances only while it plays'), vars: ['t'] },
@@ -968,6 +980,8 @@
             play: function () { clk.set(true); },
             about: _t('The curves are drawn with one sample per screen pixel column, M + 1 points, so what you see is exactly the stored arrays joined by straight segments; the canvas then smooths each stroke to fractions of a pixel. The spectrum groups waves with the same ν = f·s into one line whose height is the magnitude of their phasor sum, as stored in A_line. The readouts under the figure refresh every 8th frame; the store refreshes every frame.') + ' ' + _t('A curve puts its exact value on a slider of Wave 2, between the slider’s own steps (A 1 px; f, φ and s 0.05), so the bench follows p(u) itself; a hand on the slider puts it back on its steps. Turning f₂ or s₂, the curve also shifts the phase of Wave 2 so that it is not thrown sideways: the page computes each wave from its present f and s and the clock time t, so a new value late in the run would move it sideways by 2π Δf (X/200 − s t) or 2π f Δs t. The shift is kept at the centre of the view for f₂ and everywhere for s₂, its running total is stored as dphi2, and the Phase slider of Wave 2 shows it. A hand on a slider moves it without that shift, as before.')
         }; curve.extend(Sim.data);
+        /* the Checks recompute with the browser's own sine, not the table, and allow the table's stated error */
+        Sim.play.loose(Sim.data.check, { y_400: 3e-6, y_comp: 3e-6, A_line: 2e-5 });
 
         add({ A: 20, f: 1 });
         draw();

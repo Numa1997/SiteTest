@@ -1,0 +1,69 @@
+{
+ "project": "sims",
+ "job": "water_wave",
+ "sim": "water_wave",
+ "run": "2026-12-26-v35",
+ "date": "2026-12-26",
+ "format": 1,
+ "store": "r2",
+ "source": {
+  "repo": "Numa1997/SiteTest",
+  "commit": "f5c01920fceebfea12d0f1a2cc2fb7339ef9d2f5",
+  "path": "tools/sims/water_wave.py"
+ },
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "versions": [
+  35
+ ],
+ "shards": 1,
+ "machine": {
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3"
+ },
+ "card": "cpu",
+ "libraries": {
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "jax": "0.11.1",
+  "jax_devices": [
+   "cpu:0"
+  ]
+ },
+ "checks_passed": true,
+ "grid_parts": [
+  null
+ ],
+ "files": {
+  "amp.bin": {
+   "bytes": 5177296,
+   "sha256": "baba22212d60d705dcf6f5f559f55223c7ce61c09b945954a5135b5b22bae291",
+   "shard": 1
+  },
+  "common.bin": {
+   "bytes": 314592,
+   "sha256": "55348fbcd87e8f1aa5e0e2bb27365fe37b51f7c85ec20e66fd7eef567aa51fb0",
+   "shard": 1
+  },
+  "free.bin": {
+   "bytes": 3185896,
+   "sha256": "ee22373ee218d7c62225ba202f496a3c4cd29772cb87b95e4bdb15681068baee",
+   "shard": 1
+  },
+  "phase.bin": {
+   "bytes": 86832,
+   "sha256": "b645afebf17c30952d8d35b8609d960ff7b162cea2e4b847b76883e77bdf58df",
+   "shard": 1
+  },
+  "water_wave.json": {
+   "bytes": 2714,
+   "sha256": "8ddca308876d8ec4da352388754af575fecb58ea600cacdc1b8b296a55098215",
+   "shard": 1
+  }
+ },
+ "wall_s": 13.7,
+ "collected": "2026-12-26T23:08:17+00:00"
+}
