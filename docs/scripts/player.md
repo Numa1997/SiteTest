@@ -58,3 +58,15 @@ page edited later may no longer match its sheet; the step then fails without tou
 - The walkthrough and the lecture note quote page lines and describe browser computing; wiring does not rewrite them.
 - The finder cannot yet list a quantity on a free axis (a whole curve or profile).
 - If a page builds its state from a running integration (not from controls), this player does not fit.
+
+## Which figures fit (checked on paper against their studies, 26 December 2026)
+
+Only the studies in `notes/sims/reports/` were read, not the page code of Figs. 4 to 8.
+
+| Figure | Fits? | Why |
+|---|---|---|
+| 5 circular water waves | yes, with two conditions | Fixed files over λ, A, f. The curve knobs must keep to the slider steps (the study proposed interpolating; the player only takes stored values). The dispersion switch must be written into the replaced lines, since a sheet has no notion of a mode. |
+| 4 transverse and longitudinal | not yet | One file per 10 px of λ: a sheet cannot express "which file holds this value" or an axis that starts anew in each file. It also needs a running clock phase (`omega t`) combined from two tables. |
+| 6 wave bench | no | The reader adds and removes waves, so the controls are not a fixed list; the sine table is read at a computed argument between entries. |
+| 7 phasor sums | no | A list of arms of any length, a running clock and a random button. |
+| 8 draw and decompose | no | The preset is chosen by name, not by a number, and a hand-drawn curve must still be computed live; the player has no live path. |
