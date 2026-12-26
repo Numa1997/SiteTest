@@ -65,14 +65,6 @@
    "with": "g.re += wv.A * sn(wv.phi / (2 * Math.PI) + 0.25);\n                g.im += wv.A * sn(wv.phi / (2 * Math.PI));"
   },
   {
-   "find": "g.re += A[i] * Math.cos(phi[i]);\n                g.im += A[i] * Math.sin(phi[i]);",
-   "with": "g.re += A[i] * sn(phi[i] / (2 * Math.PI) + 0.25);\n                g.im += A[i] * sn(phi[i] / (2 * Math.PI));"
-  },
-  {
-   "find": "return A * Math.sin(2 * Math.PI * f * (X / 200 - sp * t) + phi); }",
-   "with": "return A * sn(f * (X / 200 - sp * t) + phi / (2 * Math.PI)); }"
-  },
-  {
    "find": "if ((frames - 1) % 8 === 0) {",
    "with": "if ((frames - 1) % 8 === 0 && Sim.play.ready()) {"
   },
@@ -83,6 +75,10 @@
   {
    "find": "<span id=\"cap-n\">1 wave</span>",
    "with": "<span id=\"cap-n\">1 wave</span><span id=\"cap-data\"></span>"
+  },
+  {
+   "find": "}; curve.extend(Sim.data);\n",
+   "with": "}; curve.extend(Sim.data);\n        /* the Checks recompute with the browser's own sine, not the table, and allow the table's stated error */\n        Sim.play.loose(Sim.data.check, { y_400: 3e-6, y_comp: 3e-6, A_line: 2e-5 });\n"
   }
  ],
  "blank": {

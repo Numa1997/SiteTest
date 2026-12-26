@@ -156,7 +156,7 @@
                 /* a file that takes longer than a blink: empty the figure while it is on its way */
                 if (!waiting) waiting = setTimeout(function () {
                     waiting = 0;
-                    if (shown && !files(state()).every(function (n) { return tables[n]; }) && refused !== files(state()).join())
+                    if (!files(state()).every(function (n) { return tables[n]; }) && refused !== files(state()).join())
                         clear(T('Loading stored data…'), T('loading'));
                 }, 300);
                 Promise.all(names.map(load)).then(function () {
@@ -171,6 +171,8 @@
             }
             return false;
         },
+        /* true while the figure holds no checked data (on its way, or refused) */
+        missing: function () { return !!sheet && !shown; },
         group: group,
         get: function (q, extra) {
             var s = state(); for (var k in extra || {}) s[k] = extra[k];

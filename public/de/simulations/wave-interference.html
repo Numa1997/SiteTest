@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="../../styles/finder.css" data-played="wave_bench">
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/wave-interference.html, commit c61756ab+" />
+    <meta name="translated-from" content="English public/simulations/wave-interference.html, commit dfdc7b2b+" />
   </head>
 <body>
     <header class="sim-top">
@@ -448,10 +448,10 @@
                         <ul>
                             <li>Die Uhr addiert die reale Zeit seit dem letzten Bild, \(\Delta t,\) zu \(t,\) sodass sich die Wellen auf jedem Bildschirm mit ihren angegebenen Geschwindigkeiten bewegen. \(\Delta t\) ist begrenzt auf höchstens \(0.05\ \mathrm{s}{:}\) Schafft der Browser weniger als 20 Bilder pro Sekunde, wird die Bewegung langsamer, statt zu springen. <em>Pause</em> hält die Uhr an.</li>
                             <li>Das Diagramm wird einmal pro Bildschirmpixel über seine Breite abgetastet, an \(M + 1\) Punkten \(X_j = 800\,j/M\ \mathrm{px},\) \(j = 0, \dots, M,\) wobei \(M\) die Breite des Diagramms in Bildschirmpixeln minus 58 ist. In Chromium gemessen ergibt ein Fenster von 1440 × 900 ein Diagramm von 770 Pixeln Breite und \(M = 712,\) ein Abtastpunkt alle \(1.12\ \mathrm{px}\) des Mediums; ein Telefon mit 390 Pixeln Breite ergibt \(M = 298,\) ein Abtastpunkt alle \(2.68\ \mathrm{px}.\)</li>
-                            <li>Jede Welle wird an jedem Abtastpunkt exakt ausgewertet, und die Summe wird an denselben Punkten aufsummiert. Der Code ruft den Sinus pro Welle und Abtastpunkt dreimal auf, zweimal für die Teilkurve und einmal für die Summe: \(3N(M+1)\) Aufrufe, \(8\,556\) pro Bild für die Voreinstellung <em>Rechteckwelle</em> im breiten Fenster, dazu zwei Aufrufe pro Welle, einer für die gespeicherten Werte in der Mitte der Ansicht und einer für das Spektrum.</li>
+                            <li>Jede Welle wird an jedem Abtastpunkt ausgewertet, und die Summe wird an denselben Punkten aufsummiert. Die Seite berechnet die Sinusse nicht selbst: Sie liest sie aus einer Tabelle einer Periode mit 16 000 Schritten in float32, einmal auf Kaggle berechnet, mit einer geraden Linie zwischen zwei Einträgen. Sie liest die Tabelle pro Welle und Abtastpunkt dreimal, zweimal für die Teilkurve und einmal für die Summe: \(3N(M+1)\) Lesezugriffe, \(8\,556\) pro Bild für die Voreinstellung <em>Rechteckwelle</em> im breiten Fenster, dazu drei pro Welle, einer für den gespeicherten Wert in der Mitte der Ansicht und zwei für das Spektrum.</li>
                             <li><em>Spitzenwert |y| auf dem Bildschirm</em> ist das größte \(|y|\) unter den Abtastpunkten des aktuellen Bildes. Die Anzeigen werden alle acht Bilder neu geschrieben, also 7.5-mal pro Sekunde bei 60 Bildern pro Sekunde.</li>
                         </ul>
-                        <p>Die Werte selbst sind im Rahmen der Gleitkommaarithmetik doppelter Genauigkeit exakt, also auf etwa 16 signifikante Stellen. Die einzige Näherung liegt in der Zeichnung: Die Kurve ist eine Kette gerader Strecken zwischen den Abtastpunkten, und eine Sehne verläuft unter einem Scheitel, tiefer um etwa \(A k^2\,\Delta X^2/8,\) wobei \(\Delta X\) der Abstand der Abtastpunkte ist. Für die kürzeste Welle, die die Schieberegler erlauben, Frequenz 3 mit \(\lambda = 66.7\ \mathrm{px},\) bei der vollen Amplitude von \(40\ \mathrm{px},\) sind das \(0.06\ \mathrm{px}\) im breiten Fenster und \(0.32\ \mathrm{px}\) auf dem Telefon, wo noch etwa 25 Abtastpunkte jede Wellenlänge abdecken. Dieselbe kleine Lücke kann dazu führen, dass die Anzeige des Spitzenwerts den wahren Scheitel leicht verfehlt. Das Spektrum wird überhaupt nicht aus der Kurve gemessen: Es wird aus den Schiebereglerwerten mit (17) berechnet. Die Seite schreibt die hier verwendeten Größen, darunter \(t,\) \(\Delta t,\) \(M,\) \(\Delta X\) und den Spitzenwert, in ihren Datenspeicher an der Zeile, die sie berechnet, und das <em>Datenpanel</em> am Bildschirmrand listet sie auf.</p>
+                        <p>Jeder aus der Tabelle gelesene Sinus weicht um höchstens \(5\times10^{-8}\) vom wahren Wert ab, eine Welle von \(40\ \mathrm{px}\) also um höchstens \(0.000002\ \mathrm{px}\) von (1). Die einzige sichtbare Näherung liegt in der Zeichnung: Die Kurve ist eine Kette gerader Strecken zwischen den Abtastpunkten, und eine Sehne verläuft unter einem Scheitel, tiefer um etwa \(A k^2\,\Delta X^2/8,\) wobei \(\Delta X\) der Abstand der Abtastpunkte ist. Für die kürzeste Welle, die die Schieberegler erlauben, Frequenz 3 mit \(\lambda = 66.7\ \mathrm{px},\) bei der vollen Amplitude von \(40\ \mathrm{px},\) sind das \(0.06\ \mathrm{px}\) im breiten Fenster und \(0.32\ \mathrm{px}\) auf dem Telefon, wo noch etwa 25 Abtastpunkte jede Wellenlänge abdecken. Dieselbe kleine Lücke kann dazu führen, dass die Anzeige des Spitzenwerts den wahren Scheitel leicht verfehlt. Das Spektrum wird überhaupt nicht aus der Kurve gemessen: Es wird aus den Schiebereglerwerten mit (17) berechnet. Die Seite schreibt die hier verwendeten Größen, darunter \(t,\) \(\Delta t,\) \(M,\) \(\Delta X\) und den Spitzenwert, in ihren Datenspeicher an der Zeile, die sie berechnet, und das <em>Datenpanel</em> am Bildschirmrand listet sie auf.</p>
                     </section>
 
                     <section class="psec" id="p-screen">
@@ -860,7 +860,7 @@
         function onStroke(arr, i, off) { var M = ds.get('M'); if (i === 0) return { x: LEFT + 0.5, y: (arr[off] + arr[off + 1]) / 2, end: true }; if (i === M) return { x: LEFT + M - 0.5, y: (arr[off + M - 1] + arr[off + M]) / 2, end: true }; return { x: LEFT + i, y: arr[off + i], end: false }; }
         function sampleOf(q) { return q % (ds.get('M') + 1); }
         function waveInputs(wi) { return [['A', ds.get('A')[wi], 'px', 1], ['f', ds.get('f')[wi], 'Hz', 2], ['s', ds.get('s')[wi], '×', 2], ['φ', ds.get('phi')[wi], 'rad', 3], ['t', ds.get('t'), 's', 4]]; }
-        function yAt(wi, X) { var A = ds.get('A')[wi], f = ds.get('f')[wi], sp = ds.get('s')[wi], phi = ds.get('phi')[wi], t = ds.get('t'); return A * sn(f * (X / 200 - sp * t) + phi / (2 * Math.PI)); }
+        function yAt(wi, X) { var A = ds.get('A')[wi], f = ds.get('f')[wi], sp = ds.get('s')[wi], phi = ds.get('phi')[wi], t = ds.get('t'); return A * Math.sin(2 * Math.PI * f * (X / 200 - sp * t) + phi); }
         function niceOf(v) { return Math.max(20, Math.ceil(v / 10) * 10); }
         function sumA() { var A = ds.get('A'), v = 0; for (var i = 0; i < A.length; i++) v += A[i]; return v; }
         function linesNow() {
@@ -868,8 +868,8 @@
             for (var i = 0; i < nu.length; i++) {
                 var g = groups[nu[i]];
                 if (!g) { g = groups[nu[i]] = { nu: nu[i], re: 0, im: 0, n: 0 }; out.push(g); }
-                g.re += A[i] * sn(phi[i] / (2 * Math.PI) + 0.25);
-                g.im += A[i] * sn(phi[i] / (2 * Math.PI));
+                g.re += A[i] * Math.cos(phi[i]);
+                g.im += A[i] * Math.sin(phi[i]);
                 g.n++;
             }
             return out.map(function (g) { return { nu: g.nu, A: g.nu === 0 ? Math.abs(g.im) : Math.hypot(g.re, g.im), n: g.n }; });
@@ -980,6 +980,8 @@
             play: function () { clk.set(true); },
             about: _t('The curves are drawn with one sample per screen pixel column, M + 1 points, so what you see is exactly the stored arrays joined by straight segments; the canvas then smooths each stroke to fractions of a pixel. The spectrum groups waves with the same ν = f·s into one line whose height is the magnitude of their phasor sum, as stored in A_line. The readouts under the figure refresh every 8th frame; the store refreshes every frame.') + ' ' + _t('A curve puts its exact value on a slider of Wave 2, between the slider’s own steps (A 1 px; f, φ and s 0.05), so the bench follows p(u) itself; a hand on the slider puts it back on its steps. Turning f₂ or s₂, the curve also shifts the phase of Wave 2 so that it is not thrown sideways: the page computes each wave from its present f and s and the clock time t, so a new value late in the run would move it sideways by 2π Δf (X/200 − s t) or 2π f Δs t. The shift is kept at the centre of the view for f₂ and everywhere for s₂, its running total is stored as dphi2, and the Phase slider of Wave 2 shows it. A hand on a slider moves it without that shift, as before.')
         }; curve.extend(Sim.data);
+        /* the Checks recompute with the browser's own sine, not the table, and allow the table's stated error */
+        Sim.play.loose(Sim.data.check, { y_400: 3e-6, y_comp: 3e-6, A_line: 2e-5 });
 
         add({ A: 20, f: 1 });
         draw();
