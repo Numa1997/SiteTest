@@ -1,0 +1,49 @@
+{
+ "project": "sims",
+ "job": "verify_stored",
+ "sim": "verify_stored",
+ "run": "2026-12-26-v36",
+ "date": "2026-12-26",
+ "format": 1,
+ "store": "r2",
+ "source": {
+  "repo": "Numa1997/SiteTest",
+  "commit": "65b8eb1984fbaf0a186729092adb4b3be37554dc",
+  "path": "tools/sims/verify_stored.py"
+ },
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "versions": [
+  36
+ ],
+ "shards": 1,
+ "machine": {
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3"
+ },
+ "card": "cpu",
+ "libraries": {
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "jax": "0.11.1",
+  "jax_devices": [
+   "cpu:0"
+  ]
+ },
+ "checks_passed": true,
+ "grid_parts": [
+  null
+ ],
+ "files": {
+  "report.json": {
+   "bytes": 399,
+   "sha256": "6b9be6ccf5cbd0e9e855e1de665e5a184a5f4ece0c90844ce0d9ef2b81e860f2",
+   "shard": 1
+  }
+ },
+ "wall_s": 89.6,
+ "collected": "2026-12-26T23:27:13+00:00"
+}
