@@ -1,0 +1,27 @@
+{
+ "sim": "fig16_gentle",
+ "state": "queued",
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "run": null,
+ "version": 32,
+ "versions": [
+  32
+ ],
+ "shard": 1,
+ "shards": 1,
+ "card": "gpu",
+ "queued_at": "2026-12-26T20:26:05+00:00",
+ "started_at": null,
+ "ended_at": null,
+ "queue_s": null,
+ "run_s": null,
+ "code_commit": "951d92ce92f3a4e0a7aa4adfa7652e4e4aec95f2",
+ "data_commit": null,
+ "bytes_stored": 0,
+ "failure": null,
+ "expected_s": null,
+ "expected_done": null,
+ "expected_note": "no benchmark file public/data/sims/bench/fig16_gentle.json yet",
+ "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page."
+}

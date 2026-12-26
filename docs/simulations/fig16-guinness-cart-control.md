@@ -63,6 +63,14 @@ notebook among five, on the kerb, with the few-mode stout of `tools/fig16/slosh_
 3. **Packing** (`tools/fig16/kaggle/pack16.py`, format conversion only): Fig. 12's file format plus the cart's signals, into
    `public/data/fig16/2026-11-14/` with `index-16.json` (SHA-256, measured numbers, the design and the notebook's version).
 
+## The two gentle rides, computed again (26 December 2026)
+
+The page's controlled rides on the two gentle roads are run 2's: 30 pictures a second, computed before the sign fix of the
+centripetal term and without the turning deck's forces on the stout. [tools/sims/fig16_gentle.py](../../tools/sims/fig16_gentle.py),
+run by the workflow "Simulations on Kaggle" on a GPU, computes them again with `run16.py` at the newer rides' settings (60 pictures a
+second, turning forces, area probes) and stores them in R2 under `sims/fig16_gentle/<run>/`. The old files stay. The page and the
+note's numbers still use the old rides until the new ones have been read and checked.
+
 ## Stored results (index-16.json)
 
 Kerb, 1.5 m/s: control on, tilt 2.64 mm, head spilled 0.004 mL, stout 0; control off, stopped at 0.77 s when its list of flying drops was
