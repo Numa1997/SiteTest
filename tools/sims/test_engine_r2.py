@@ -115,7 +115,7 @@ class T:
                         R2_BUCKET=BUCKET, POLL_S="0.2", LAND_WAIT="1", R2_WAIT_SCALE="0.01", FAKE_ORIGIN=self.origin,
                         TMPDIR=os.path.join(self.tmp, "t"))   # the engine's own temporary folders and landing worktrees stay inside the test's folder
         os.makedirs(self.env["TMPDIR"])
-        for k in ("R2_ACCOUNT_ID", "GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY", "SIMS_SMOKE_FAIL"): self.env.pop(k, None)
+        for k in ("R2_ACCOUNT_ID", "GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY", "SIMS_SMOKE_FAIL", "ENGINE_GATE", "GH_TOKEN"): self.env.pop(k, None)
         self.s3 = boto3.client("s3", endpoint_url=self.env["R2_ENDPOINT"], region_name="us-east-1", aws_access_key_id="test", aws_secret_access_key="test")
         self.s3.create_bucket(Bucket=BUCKET)
         self.fake_dir = os.path.join(self.tmp, "kaggle"); os.makedirs(self.fake_dir)

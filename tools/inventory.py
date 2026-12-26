@@ -302,6 +302,8 @@ RULES = [
     (r'tools/sims/r2\.py', 'The engine\u2019s store: uploads a run\u2019s files to the Cloudflare R2 bucket phyein-usul-runs, never over a different object, and reads every upload back to compare size and SHA-256.', 'docs/kaggle-sims.md'),
     (r'tools/sims/sims_smoke\.py', 'The engine\u2019s own test model (no physics): two small files whose bytes depend only on the shard, and a checks_passed switch; computed only by Run workflow.', 'docs/kaggle-sims.md'),
     (r'tools/sims/check_store_r2\.py', 'Dry run of the store choice: for the named simulations, which store pipeline.py picks (r2 or repo), with nothing run, and proof that public/data is unchanged.', 'docs/kaggle-sims.md'),
+    (r'tools/sims/gate\.py', 'The engine\u2019s way to main when main requires the status check "checks": scratch branch, checks, commit status, push.', 'docs/kaggle-sims.md'),
+    (r'tools/sims/test_gate\.py', 'Test of gate.py and of land.py publishing through it, against a local origin that refuses a commit without the status.', 'docs/kaggle-sims.md'),
     (r'tools/sims/test_worker\.mjs', 'Tests of the Worker (worker/r2.js) with stand-ins for R2 and the assets: allowed addresses, fallback to the site copy, security headers.', 'docs/usul.md'),
     (r'\.github/workflows/test\.yml', 'Checks run on every pull request: build, generated files, Worker, engine and figure-data tests. Needs no secret.', 'docs/build-and-deploy.md'),
     (r'tools/sims/test_engine_r2\.py', 'Local end-to-end test of the engine on R2: a bare git origin, a local S3 server, a stand-in for the Kaggle tool and a local site; 12 cases.', 'docs/kaggle-sims.md'),

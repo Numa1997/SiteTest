@@ -18,6 +18,7 @@ What it does instead, for the simulations named on the command line and the code
 push_status() does steps 2 to 4 for the status file alone; pipeline.py and verify_live.py call it while a run goes on.
 Usage: python3 tools/sims/land.py "<sim> [<sim> ...]" <commit>"""
 import datetime, json, os, shutil, subprocess, sys, tempfile, time
+import gate
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 GEN_REL = "public/data/sims/generations.json"
@@ -69,7 +70,7 @@ def push_to_main(steps, tries=5):
             if git("diff", "--cached", "--quiet", cwd=wt, check=False).returncode == 0: continue
             git(*BOT, "commit", "-q", "-m", msg, cwd=wt); prev = git("rev-parse", "HEAD", cwd=wt).stdout.strip(); made += 1
         if not made: print("nothing new"); return None
-        if git("push", "-q", "origin", "HEAD:main", cwd=wt, check=False).returncode == 0:
+        if gate.publish(wt):   # a plain push, or checks and the status "checks" first (tools/sims/gate.py)
             print(f"on main (try {attempt}): {prev}"); return prev
         print(f"main moved during try {attempt}; starting again from the newest main")
         time.sleep(float(os.environ.get("LAND_WAIT", 10)))

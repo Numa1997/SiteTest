@@ -32,7 +32,7 @@ Steps 6 to 8 describe the repository store. Every simulation that is not a `rele
 | 4 | It waits for the run (asking Kaggle every 20 s, at most 30 min) | GitHub Actions | `pipeline.py` step 3 |
 | 5 | It downloads the run's output and checks every file's size and SHA-256 against `index-<sim>.json`, which the notebook wrote on Kaggle; any difference stops everything | GitHub Actions | `pipeline.py` step 4 |
 | 6 | It copies the files to `public/data/sims/<sim>/<date of generation>/` and adds the run to `public/data/sims/generations.json` (simulation, date, notebook, version, commit, files with SHA-256, run time) | the repository | `pipeline.py` step 5 |
-| 7 | It commits as `github-actions[bot]` and pushes to `main` | GitHub | the workflow's last step |
+| 7 | It commits as `github-actions[bot]` and publishes to `main` through the gate (below) | GitHub | the workflow's last step, [tools/sims/land.py](../tools/sims/land.py), [tools/sims/gate.py](../tools/sims/gate.py) |
 | 8 | Cloudflare Workers Builds sees the push, builds and publishes the site; the files appear at `https://phyeinusul.com/data/sims/<sim>/<date>/…` | Cloudflare | Cloudflare, by itself (since 21 October 2026) |
 | 9 | Pipeline B (below) plays it | the visitor's browser | `bg-scenes.js` |
 | 10 | A second job waits until the live site lists the new generation, downloads the files from phyeinusul.com and compares their SHA-256, then opens every live page that plays the scene in headless Chromium and requires: no page errors, the file loaded, the scene reports it checked and from the same commit. The result is written to the run's summary page | GitHub Actions, [tools/sims/verify_live.py](../tools/sims/verify_live.py), pages listed in [tools/sims/registry.json](../tools/sims/registry.json) | GitHub, by itself |
@@ -311,6 +311,18 @@ the workflow's identity (commit message "Simulation status: <sim> <state>"); eac
 **Landing without disturbing the run** ([tools/sims/land.py](../tools/sims/land.py)). Every push to main (the data and every status
 change) is built in a separate git worktree of the newest main, made once per runner and reset for each push, never in the run's own
 checkout; `docs/files.md` is generated again there; if main moved meanwhile, it starts again on the newest main (five tries).
+
+**The gate** ([tools/sims/gate.py](../tools/sims/gate.py), since 26 December 2026), so that `main` can require the status check
+`checks`. It applies to everything the engine publishes: data and status (`land.py`), a wired page
+([sims-wire.yml](../.github/workflows/sims-wire.yml)) and the caretaker's report (the Kaggelize stage action). The new commit goes to
+the scratch branch `engine-scratch`, is checked in a checkout that holds exactly that commit, gets the commit status `checks`, and
+is then pushed to `main`. No pull request is opened and no extra key or bypass is needed. A commit that changes only run data, the
+engine's notes and `docs/files.md` gets short checks (the changed JSON files parse, `tools/inventory.py --check`); any other commit
+also gets `redirects.py --check`, `i18n/build.py --check`, the build, the Worker test and the data loader test. Neither set is the
+whole pull-request test ([test.yml](../.github/workflows/test.yml)). A failed check leaves `main` as it was; a run's data is still
+in R2 and can be landed again (mode `collect`). The workflows switch the gate on with `ENGINE_GATE: "1"` and need the permission
+`statuses: write`. A new workflow that pushes to `main` must use the gate, or the required check refuses its push.
+`python3 tools/sims/test_gate.py` tests it against a local origin that refuses a commit without the status.
 
 **The live check** ([tools/sims/verify_live.py](../tools/sims/verify_live.py)) for an r2 run: it waits until the live
 `generations.json` lists the run, downloads and hashes every file through `/r2/` while the total stays at most 100 MB, and asks every
