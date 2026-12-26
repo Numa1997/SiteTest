@@ -3933,5 +3933,19 @@
  "read": "مقروءة",
  "the stored files read for these settings, checked by SHA-256": "الملفات المخزّنة المقروءة لهذه الإعدادات، بعد التحقق منها بـ SHA-256",
  "the stored run every number on this page is read from": "التشغيلة المخزّنة التي يُقرأ منها كل عدد في هذه الصفحة",
- "to": "إلى"
+ "to": "إلى",
+ "Fetching the stored run…": "جارٍ جلب الحلّ المخزَّن…",
+ "The stored run could not be loaded: ": "تعذّر تحميل الحلّ المخزَّن: ",
+ "Computed on Kaggle with ": "حُسب على Kaggle بـ ",
+ " RK4 steps, fetched and checked in ": " خطوة RK4، وجُلب ودُقّق في ",
+ " ms: ": " ms: ",
+ " ms. Every frame shows one sample.": " ms. كل إطار يعرض عيّنة واحدة.",
+ "4-point cubic through the stored samples, one every 0.2 s": "منحنى تكعيبي ذو 4 نقاط يمرّ بالعيّنات المخزَّنة، واحدة كل 0.2 s",
+ "the last stored sample of the run, t = 120 s": "آخر عيّنة مخزَّنة من الحلّ، t = 120 s",
+ "the stored run the numbers of this page are read from; empty under a parameter curve": "الحلّ المخزَّن الذي تُقرأ منه أعداد هذه الصفحة؛ فارغ مع منحنى المعامل",
+ "the stored files read for these settings, each block checked by SHA-256": "الملفات المخزَّنة المقروءة لهذه الإعدادات، وكل كتلة مدقَّقة بـ SHA-256",
+ "time the browser took to fetch and unpack the stored run, or to solve it under a parameter curve": "الزمن الذي استغرقه المتصفّح في جلب الحلّ المخزَّن وفكّه، أو في حلّه مع منحنى المعامل",
+ "rotor speed, RK4 (computed on Kaggle, stored every 0.2 s)": "سرعة الدوّار، RK4 (محسوبة على Kaggle ومخزَّنة كل 0.2 s)",
+ "rotor angle, RK4 (computed on Kaggle, stored every 0.2 s)": "زاوية الدوّار، RK4 (محسوبة على Kaggle ومخزَّنة كل 0.2 s)",
+ "The two minutes of every slider setting were computed once on Kaggle with RK4 at h = 10 ms. The stored file holds ω, the controller’s memory I, θ, the energies and the air travel every 0.2 s; the page reads the samples every 20 ms from a 4-point cubic through them, and works out the wind, the torques, the powers, λ and c<sub>p</sub> from those by their formulas. Under a parameter curve the run is solved in your browser instead. Each frame draws the sample nearest to the playback time, without interpolation; the only arithmetic in the drawing turns metres, seconds, radians and watts into pixels, with the scales listed under Drawing. The blades are drawn at the stored rotor angle θ; the dashes of the air move by the stored travel ∫ v dt at 5 px per metre; the wind arrow is 6 px + 3.2 px per m/s long. The rotor disc is drawn as seen from the side at an angle, its horizontal shortened to half, so that both the turning and the wind can be seen. The charts draw about two stored samples per screen pixel.": "حُسبت الدقيقتان لكل وضعٍ من أوضاع المنزلقات مرّة واحدة على Kaggle بطريقة RK4 عند h = 10 ms. ويحتوي الملف المخزَّن على ω وذاكرة المتحكّم I والزاوية θ والطاقات ومسافة الهواء كل 0.2 s؛ وتقرأ الصفحة العيّنات كل 20 ms من منحنى تكعيبي ذي 4 نقاط يمرّ بها، وتحسب منها الريح والعزوم والقدرات وλ وc<sub>p</sub> بصيغها. أمّا مع منحنى المعامل فيُحلّ في متصفّحك بدلًا من ذلك. ويرسم كل إطار العيّنة الأقرب إلى زمن العرض دون استيفاء؛ والحساب الوحيد في الرسم يحوّل الأمتار والثواني والراديان والواط إلى بكسلات بالمقاييس المذكورة في «الرسم». وتُرسم الشفرات عند زاوية الدوّار المخزَّنة θ؛ وتتحرّك خطوط الهواء بالمسافة المخزَّنة ∫ v dt بمعدّل 5 px لكل متر؛ وطول سهم الريح 6 px + 3.2 px لكل m/s. ويُرسم قرص الدوّار كما يُرى من الجانب بزاوية، مع تقليص أفقيّه إلى النصف، حتى يُرى الدوران والريح معًا. وترسم المخطّطات نحو عيّنتين مخزَّنتين لكل بكسل من الشاشة."
 }

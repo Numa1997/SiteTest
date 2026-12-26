@@ -31,7 +31,7 @@
             { title: 'The stored run', note: 'one row per stored sample, every 20 ms of the 120 s; the dot marks the sample on screen', how: 'run', vars: ['ts', 'vw', 'om', 'rpm', 'rpm_set', 'vtip', 'th', 'lam', 'cpv', 'ta', 'tg', 'Ictl', 'Pa', 'Pg', 'Eas', 'Eg', 'sw'] },
             { title: 'Over the whole run', note: 'totals and extremes of the 120 s', how: 'run', vars: ['Ew', 'Ea', 'Eg_end', 'captured_pct', 'P_mean', 'rpm_min', 'rpm_max', 'balance'] },
             { title: 'Power curve', note: 'the curve of the second figure', how: 'formula', folded: true, vars: ['lamL', 'cpL'] },
-            { title: 'Solver', note: 'how the run was computed', how: 'solver', folded: true, vars: ['h', 'steps', 'solve_ms', 'stale'] },
+            { title: 'Solver', note: 'how the run was computed', how: 'solver', folded: true, vars: ['run', 'files', 'h', 'steps', 'solve_ms', 'stale'] },
             { title: 'Drawing', note: 'how stored values become pixels', how: 'drawing', folded: true, vars: ['v_hi', 'rpm_lo', 'rpm_hi', 'P_hi', 'px_per_m_air', 'hub_x', 'hub_y', 'r_px', 'box_w', 'box_h', 'fps'] }
         ],
         how: { t_play: 'set', playing: 'set', K0: 'run', h: 'constant', steps: 'constant', t0c: 'constant' },

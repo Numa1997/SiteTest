@@ -3879,5 +3879,19 @@
  "read": "gelesen",
  "the stored files read for these settings, checked by SHA-256": "die für diese Einstellungen gelesenen Dateien, mit SHA-256 geprüft",
  "the stored run every number on this page is read from": "der gespeicherte Lauf, aus dem jede Zahl dieser Seite gelesen wird",
- "to": "bis"
+ "to": "bis",
+ "Fetching the stored run…": "Gespeicherter Lauf wird geholt…",
+ "The stored run could not be loaded: ": "Der gespeicherte Lauf konnte nicht geladen werden: ",
+ "Computed on Kaggle with ": "Auf Kaggle berechnet mit ",
+ " RK4 steps, fetched and checked in ": " RK4-Schritten, geholt und geprüft in ",
+ " ms: ": " ms: ",
+ " ms. Every frame shows one sample.": " ms. Jedes Bild zeigt einen Abtastwert.",
+ "4-point cubic through the stored samples, one every 0.2 s": "kubische 4-Punkt-Interpolation durch die gespeicherten Abtastwerte, einer alle 0,2 s",
+ "the last stored sample of the run, t = 120 s": "der letzte gespeicherte Abtastwert des Laufs, t = 120 s",
+ "the stored run the numbers of this page are read from; empty under a parameter curve": "der gespeicherte Lauf, aus dem die Zahlen dieser Seite gelesen werden; leer bei einer Parameterkurve",
+ "the stored files read for these settings, each block checked by SHA-256": "die für diese Einstellungen gelesenen Dateien, jeder Block per SHA-256 geprüft",
+ "time the browser took to fetch and unpack the stored run, or to solve it under a parameter curve": "Zeit, die der Browser zum Holen und Entpacken des gespeicherten Laufs oder zum Lösen bei einer Parameterkurve brauchte",
+ "rotor speed, RK4 (computed on Kaggle, stored every 0.2 s)": "Rotordrehzahl, RK4 (auf Kaggle berechnet, alle 0,2 s gespeichert)",
+ "rotor angle, RK4 (computed on Kaggle, stored every 0.2 s)": "Rotorwinkel, RK4 (auf Kaggle berechnet, alle 0,2 s gespeichert)",
+ "The two minutes of every slider setting were computed once on Kaggle with RK4 at h = 10 ms. The stored file holds ω, the controller’s memory I, θ, the energies and the air travel every 0.2 s; the page reads the samples every 20 ms from a 4-point cubic through them, and works out the wind, the torques, the powers, λ and c<sub>p</sub> from those by their formulas. Under a parameter curve the run is solved in your browser instead. Each frame draws the sample nearest to the playback time, without interpolation; the only arithmetic in the drawing turns metres, seconds, radians and watts into pixels, with the scales listed under Drawing. The blades are drawn at the stored rotor angle θ; the dashes of the air move by the stored travel ∫ v dt at 5 px per metre; the wind arrow is 6 px + 3.2 px per m/s long. The rotor disc is drawn as seen from the side at an angle, its horizontal shortened to half, so that both the turning and the wind can be seen. The charts draw about two stored samples per screen pixel.": "Die zwei Minuten jeder Schiebereglerstellung wurden einmal auf Kaggle mit RK4 bei h = 10 ms berechnet. Die gespeicherte Datei enthält ω, das Gedächtnis I des Reglers, θ, die Energien und den Luftweg alle 0,2 s; die Seite liest die Werte alle 20 ms aus einer kubischen 4-Punkt-Interpolation und berechnet daraus Wind, Drehmomente, Leistungen, λ und c<sub>p</sub> mit ihren Formeln. Bei einer Parameterkurve wird der Lauf stattdessen in Ihrem Browser gelöst. Jedes Bild zeichnet ohne Interpolation den Abtastwert, der der Abspielzeit am nächsten liegt; die einzige Rechnung beim Zeichnen wandelt Meter, Sekunden, Radiant und Watt mit den unter „Zeichnung“ genannten Maßstäben in Pixel um. Die Blätter werden beim gespeicherten Rotorwinkel θ gezeichnet; die Striche der Luft bewegen sich um den gespeicherten Weg ∫ v dt mit 5 px je Meter; der Windpfeil ist 6 px + 3,2 px je m/s lang. Die Rotorscheibe ist schräg von der Seite gezeichnet, horizontal auf die Hälfte gestaucht, sodass man Drehung und Wind zugleich sieht. Die Diagramme zeichnen etwa zwei gespeicherte Werte je Bildschirmpixel."
 }
