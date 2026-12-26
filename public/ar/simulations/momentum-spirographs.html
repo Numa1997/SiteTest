@@ -16,7 +16,7 @@
 
     <link rel="stylesheet" href="../../fonts/arabic.css" />
     <script src="../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/momentum-spirographs.html, commit 3300f80+" />
+    <meta name="translated-from" content="English public/simulations/momentum-spirographs.html, commit 0175565+" />
   </head>
 <body data-tex="near" data-bracket-fit data-f13page="main">
     <header class="sim-top">
@@ -99,23 +99,23 @@
 </ol></li>
 <li class="f13toc__cat"><a href="#derivations"><i>4</i>الاشتقاقات</a>
 <ol>
-<li><a href="('fig13/working-i.html', 'I · Foundations')">I · الأسس</a></li>
-<li><a href="('fig13/working-ii.html', 'II · Twins and the eye')">II · التوأمان والعين</a></li>
-<li><a href="('fig13/working-iii.html', 'III · Hard strikes, other rods, the tip')">III · ضربات قوية،‏ قضبان أخرى،‏ الطرف</a></li>
-<li><a href="('fig13/working-iv.html', 'IV · Closed orbits, the butterfly, the catch')">IV · المدارات المغلقة،‏ الفراشة،‏ الالتقاط</a></li>
-<li><a href="('fig13/working-v.html', 'V · The parting time')">V · زمن الافتراق</a></li>
-<li><a href="('fig13/working-vi.html', 'VI · High energy, the border, the long watch')">VI · الطاقة العالية،‏ الحدّ،‏ المراقبة الطويلة</a></li>
+<li><a href="fig13/working-i.html">I · الأسس</a></li>
+<li><a href="fig13/working-ii.html">II · التوأمان والعين</a></li>
+<li><a href="fig13/working-iii.html">III · ضربات قوية،‏ قضبان أخرى،‏ الطرف</a></li>
+<li><a href="fig13/working-iv.html">IV · المدارات المغلقة،‏ الفراشة،‏ الالتقاط</a></li>
+<li><a href="fig13/working-v.html">V · زمن الافتراق</a></li>
+<li><a href="fig13/working-vi.html">VI · الطاقة العالية،‏ الحدّ،‏ المراقبة الطويلة</a></li>
 </ol></li>
 <li class="f13toc__cat"><a href="#computing"><i>5</i>الحساب</a>
 <ol>
-<li><a href="('fig13/computing.html#ch-a', 'Appendix A')">الملحق A</a></li>
-<li><a href="('fig13/computing.html#ch-b', 'Appendix B')">الملحق B</a></li>
-<li><a href="('fig13/computing.html#ch-c', 'Appendix C')">الملحق C</a></li>
+<li><a href="fig13/computing.html#ch-a">الملحق A</a></li>
+<li><a href="fig13/computing.html#ch-b">الملحق B</a></li>
+<li><a href="fig13/computing.html#ch-c">الملحق C</a></li>
 </ol></li>
 <li class="f13toc__cat"><a href="#data-log"><i>6</i>سجلّ البيانات</a>
 <ol>
-<li><a href="('fig13/data-log.html#ch-d', 'The Kaggle runs')">تشغيلات Kaggle</a></li>
-<li><a href="('fig13/data-log.html#data-sets', 'The data sets')">مجموعات البيانات</a></li>
+<li><a href="fig13/data-log.html#ch-d">تشغيلات Kaggle</a></li>
+<li><a href="fig13/data-log.html#data-sets">مجموعات البيانات</a></li>
 </ol></li>
 <li class="f13toc__cat"><a href="#downloads"><i>7</i>التنزيلات</a></li>
 </ol>
@@ -204,7 +204,7 @@
                         <p class="f13__hint" id="hint">اسحب الحلقة · انقر خلية</p>
                     </div>
                     <div class="f13__bar" role="toolbar" aria-label="الورقة">
-                        <button type="button" id="play" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg><span>إيقاف مؤقّت</span></button>
+                        <button type="button" id="play" data-playing="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg><span>إيقاف مؤقّت</span></button>
                         <button type="button" id="restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 4.5l1.9 5.4 5.4-1.9z"/></svg><span>إعادة التشغيل</span></button>
                         <span class="f13__sep" aria-hidden="true"></span>
                         <button type="button" id="zout"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5.5 5.5M7.5 10.5h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>تصغير −</span></button>
@@ -1837,7 +1837,7 @@ function draw(full = true) {
 // ---- controls ----
 let running = true;
 function rebuild() { setPar(); size(); makePalette(); draw(); }
-function setRunning(r) { running = r; $('play').setAttribute('aria-pressed', String(r)); $('play').querySelector('span').textContent = r ? 'Pause' : 'Play'; }
+function setRunning(r) { running = r; $('play').dataset.playing = String(r); $('play').querySelector('span').textContent = r ? 'Pause' : 'Play'; }
 $('play').onclick = () => setRunning(!running);
 $('restart').onclick = () => { build(); draw(); };
 $('rods').onclick = () => { showRods = !showRods; $('rods').setAttribute('aria-pressed', String(showRods)); draw(); };

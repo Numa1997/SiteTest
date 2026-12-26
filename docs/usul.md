@@ -42,7 +42,8 @@ owner switched R2 on on 13 November 2026. What changed and what did not:
   repository copy of a file R2 holds has no effect, so a new result goes under a new dated path.
 - Every other request goes to `env.ASSETS.fetch(request)`, so the static site is served exactly as before (`html_handling: none`,
   `_redirects`, `_headers`). Checked before the merge with `tools/perf/addresses.cjs` against `wrangler dev`.
-- The bucket needs no trust of its own: each page checks every run file's SHA-256 against its index.
+- The simulation players check a run file's SHA-256 against its index before using it. Not every page does: several Fig. 13
+  pages read their stored files without a hash check.
 - Upload: [`tools/sims/r2.py`](../tools/sims/r2.py), run in a GitHub workflow with the repository secrets `R2_ACCOUNT_ID`,
   `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`. It never overwrites a key and reads every upload back (size and SHA-256). From a
   cloud session, push a temporary branch `film-transit-*` that carries the workflow (model: `tools/fig13/book/land.yml`); it never
@@ -168,7 +169,9 @@ Two layers, both in the repository:
 1. **The meta tags in every page** (Content-Security-Policy and referrer rule), explained in
    [build-and-deploy.md](build-and-deploy.md#security). They admit the site's own files and nothing else.
 2. **Response headers** from [`public/_headers`](../public/_headers), which Cloudflare reads and never serves (asking for
-   `/_headers` gives 404). They do what a meta tag cannot:
+   `/_headers` gives 404). Cloudflare applies this file to static files only
+   ([Cloudflare: headers](https://developers.cloudflare.com/workers/static-assets/headers/)); a response that
+   `worker/r2.js` makes itself (stored runs, `/rel/`, errors) carries the headers that script sets. They do what a meta tag cannot:
 
 | Header | Value | Effect |
 |---|---|---|

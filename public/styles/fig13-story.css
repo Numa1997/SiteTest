@@ -70,8 +70,8 @@
 @media (min-width: 901px) { .f13__bar { gap: 6px; padding: 8px; } .f13__bar button { flex-direction: row; gap: 8px; min-height: 48px; font-size: 13px; } .f13__bar button svg { width: 20px; height: 20px; } }
 .f13__bar button:active { transform: scale(.96); }
 .f13__bar button[aria-pressed="true"]:not(#play) { background: var(--accent); color: var(--card); }
-#play .i-play, #play[aria-pressed="false"] .i-pause { display: none; }
-#play[aria-pressed="false"] .i-play { display: inline; }
+#play .i-play, #play[data-playing="false"] .i-pause { display: none; }
+#play[data-playing="false"] .i-play { display: inline; }
 .f13__t { flex: 0 0 auto; align-self: center; min-width: 8.5ch; padding: 0 8px; text-align: right; font: 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 /* "Try this": one tap sets the sheet up for one thing to see; the sentence under the row says what to look at */
 .f13__demos { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 10px; background: var(--card); }

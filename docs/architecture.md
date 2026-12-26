@@ -7,21 +7,21 @@ This page is the map. Every box on it has its own page in `docs/`; the links say
 ```
 index.html  (home: logo and note, CV, research, simulation plates)
   ├── public/simulations.html      the catalog: one card per simulation, in figure order
-  │     └── public/simulations/*.html   twelve simulation pages (Figs. 1–12)
-  └── public/portfolios.html       the four research projects
+  │     └── public/simulations/*.html   the simulation pages (Figs. 1–17)
+  └── public/portfolios.html       the six research projects
         ├── public/portfolios/droplet-collection/index.html#book|sim|problems|checks   one page, generated from portfolios-src/droplets/
         ├── public/portfolios/rotor-pendula/index.html#notes|sim|wind   one page, generated from portfolios-src/rotor-pendula/
         ├── public/portfolios/hydraulics/index.html#servo|ideal|theory  (+ de.html, ar.html)   generated from portfolios-src/hydraulics/
         └── public/portfolios/impact/index.html | de.html | ar.html   English, German and Arabic, generated from portfolios-src/impact/
 ```
 
-Every page is a plain HTML file. There is no server code, no database and no login: the server (Cloudflare for
-phyeinusul.com) hands out files, and everything else happens in the reader's browser. Pages: [pages.md](pages.md). Simulations: [simulations/](simulations/).
+Every page is a plain HTML file. There is no database and no login. Cloudflare hands out files; one small Worker
+(`worker/r2.js`) serves stored run data from R2, and everything else happens in the reader's browser. Pages: [pages.md](pages.md). Simulations: [simulations/](simulations/).
 Research projects: [portfolios.md](portfolios.md). German and Arabic pages: [i18n.md](i18n.md).
 
 ## Anatomy of a simulation page
 
-Each simulation page is one self-contained HTML file: its own markup, its own simulation script inline, and links to the
+Each of the pages of Figs. 1 to 11 is one HTML file: its own markup, its own simulation script inline, and links to the
 shared files. Read from top to bottom, a page holds:
 
 1. **The figure** (`<figure class="stage">`): a canvas or SVG that the page's script draws every frame, with a caption.
@@ -80,8 +80,8 @@ sample, and then only play the stored samples back. Nothing is integrated while 
 
 Every long page folds, with the mechanism of the Physik Radar app in one colour. Level 1 is a section card with a header
 band (number, title, a line of counts, a round toggle) that stays pinned to the top of the window while the card is open;
-level 2 is a part inside a card, pinned under its section's band. What a reader opens or closes is remembered per page in
-the browser (`localStorage`); Expand all / Collapse all act at once; a link into a closed fold opens it first; printing
+level 2 is a part inside a card, pinned under its section's band. What a reader opens or closes lasts for that visit
+only; Expand all / Collapse all move as one motion; a link into a closed fold opens it first; printing
 opens everything; without JavaScript every page reads fully open. The simulations catalog is one card per simulation,
 closed at first, in figure order, with no grouping by field or year (Numa's choice until the library is large).
 Details: [scripts/fold.md](scripts/fold.md).

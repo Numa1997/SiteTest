@@ -95,23 +95,23 @@
 </ol></li>
 <li class="f13toc__cat"><a href="#derivations"><i>4</i>Derivations</a>
 <ol>
-<li><a href="('fig13/working-i.html', 'I · Foundations')">I · Foundations</a></li>
-<li><a href="('fig13/working-ii.html', 'II · Twins and the eye')">II · Twins and the eye</a></li>
-<li><a href="('fig13/working-iii.html', 'III · Hard strikes, other rods, the tip')">III · Hard strikes, other rods, the tip</a></li>
-<li><a href="('fig13/working-iv.html', 'IV · Closed orbits, the butterfly, the catch')">IV · Closed orbits, the butterfly, the catch</a></li>
-<li><a href="('fig13/working-v.html', 'V · The parting time')">V · The parting time</a></li>
-<li><a href="('fig13/working-vi.html', 'VI · High energy, the border, the long watch')">VI · High energy, the border, the long watch</a></li>
+<li><a href="fig13/working-i.html">I · Foundations</a></li>
+<li><a href="fig13/working-ii.html">II · Twins and the eye</a></li>
+<li><a href="fig13/working-iii.html">III · Hard strikes, other rods, the tip</a></li>
+<li><a href="fig13/working-iv.html">IV · Closed orbits, the butterfly, the catch</a></li>
+<li><a href="fig13/working-v.html">V · The parting time</a></li>
+<li><a href="fig13/working-vi.html">VI · High energy, the border, the long watch</a></li>
 </ol></li>
 <li class="f13toc__cat"><a href="#computing"><i>5</i>Computing</a>
 <ol>
-<li><a href="('fig13/computing.html#ch-a', 'Appendix A')">Appendix A</a></li>
-<li><a href="('fig13/computing.html#ch-b', 'Appendix B')">Appendix B</a></li>
-<li><a href="('fig13/computing.html#ch-c', 'Appendix C')">Appendix C</a></li>
+<li><a href="fig13/computing.html#ch-a">Appendix A</a></li>
+<li><a href="fig13/computing.html#ch-b">Appendix B</a></li>
+<li><a href="fig13/computing.html#ch-c">Appendix C</a></li>
 </ol></li>
 <li class="f13toc__cat"><a href="#data-log"><i>6</i>Data log</a>
 <ol>
-<li><a href="('fig13/data-log.html#ch-d', 'The Kaggle runs')">The Kaggle runs</a></li>
-<li><a href="('fig13/data-log.html#data-sets', 'The data sets')">The data sets</a></li>
+<li><a href="fig13/data-log.html#ch-d">The Kaggle runs</a></li>
+<li><a href="fig13/data-log.html#data-sets">The data sets</a></li>
 </ol></li>
 <li class="f13toc__cat"><a href="#downloads"><i>7</i>Downloads</a></li>
 </ol>
@@ -200,7 +200,7 @@
                         <p class="f13__hint" id="hint">Drag the ring · tap a cell</p>
                     </div>
                     <div class="f13__bar" role="toolbar" aria-label="The sheet">
-                        <button type="button" id="play" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg><span>Pause</span></button>
+                        <button type="button" id="play" data-playing="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg><span>Pause</span></button>
                         <button type="button" id="restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 4.5l1.9 5.4 5.4-1.9z"/></svg><span>Restart</span></button>
                         <span class="f13__sep" aria-hidden="true"></span>
                         <button type="button" id="zout"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5.5 5.5M7.5 10.5h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Zoom −</span></button>
@@ -2202,7 +2202,7 @@ function draw(full = true) {
 // ---- controls ----
 let running = true;
 function rebuild() { setPar(); size(); makePalette(); draw(); }
-function setRunning(r) { running = r; $('play').setAttribute('aria-pressed', String(r)); $('play').querySelector('span').textContent = r ? 'Pause' : 'Play'; }
+function setRunning(r) { running = r; $('play').dataset.playing = String(r); $('play').querySelector('span').textContent = r ? 'Pause' : 'Play'; }
 $('play').onclick = () => setRunning(!running);
 $('restart').onclick = () => { build(); draw(); };
 $('rods').onclick = () => { showRods = !showRods; $('rods').setAttribute('aria-pressed', String(showRods)); draw(); };

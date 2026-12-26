@@ -1,7 +1,7 @@
 # Phyein Usul · Numa Koudsie's physics website — source and documentation
 
 This repository is the source of Numa Koudsie's physics website, **Phyein Usul**: seventeen interactive simulations
-(`public/scripts/catalog.js`), seven research projects, and a CV, in English, German and Arabic. One source, one place where it runs:
+(`public/scripts/catalog.js`), seven research projects, and a CV, in English and, for most pages, German and Arabic. One source, one place where it runs:
 
 | | Address | Built from | Doc |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Beside the site's files, `docs/` explains every file and every script and how th
 | Path | What it holds | Explained in |
 |---|---|---|
 | `index.html` | The home page. | [docs/pages.md](docs/pages.md) |
-| `public/simulations/` | The simulation pages, one self-contained HTML file each (Fig. 12, A Pint of Stout on a Suspension, since 5 November 2026, with a 3D view by three.js in `public/vendor/three/`). | [docs/simulations/](docs/simulations/) |
+| `public/simulations/` | The simulation pages (Figs. 1 to 17, two of the research projects and their sub-pages), one HTML file each; some 3D views use three.js in `public/vendor/three/`. | [docs/simulations/](docs/simulations/) |
 | `public/simulations.html`, `public/portfolios.html` | The simulations catalog and the Portfolios page. | [docs/pages.md](docs/pages.md) |
 | `public/scripts/` | Shared JavaScript: helpers, data store, data panel, folds, the catalog registry, and the walkthroughs in `walk/`. | [docs/scripts/](docs/scripts/) |
 | `public/styles/` | The eight stylesheets, and the right-to-left copies `*.rtl.css` that `tools/i18n/build.py` writes for the Arabic pages. | [docs/styles.md](docs/styles.md) |

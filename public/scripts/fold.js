@@ -4,8 +4,8 @@
    Level 1 is a section card: a header band (number, title, one line of counts, round toggle) and a body that
    unfolds beneath it; while open, the header pins to the top of the window. Level 2 is a part inside a section:
    a smaller band that pins just under its section's header. Cards (the simulations list) keep their details
-   behind More / Less. Everything starts open; what a reader closes is remembered in this browser, per page.
-   Expand all / Collapse all act at once, without animation. A link to anything inside a closed fold opens
+   behind More / Less. Everything starts closed; what a reader opens or closes lasts for that visit only.
+   Expand all / Collapse all move as one motion. A link to anything inside a closed fold opens
    the fold first, then scrolls to the target below the pinned headers. Folding happens in place, so the
    height really animates, and the scroll is managed so that nothing on screen jumps: a section that opens
    low is brought into view; a section closed from deep inside keeps its pinned header where it is.
@@ -158,7 +158,7 @@
         fold(node, open, true);
     }
 
-    /* all at once, as one motion: each fold on screen starts 28 ms after the one above it (0.3 s at most), so the page settles from the top down (Numa, 3 November 2026) */
+    /* all at once, as one motion: each fold on screen starts --rise-step (45 ms) after the one above it (360 ms at most), so the page settles from the top down (Numa, 3 November 2026) */
     function all(open) {
         var nodes = doc.querySelectorAll('[data-fold-level]'), cards = doc.querySelectorAll('[data-card]');
         if (!nodes.length && !cards.length) return;
