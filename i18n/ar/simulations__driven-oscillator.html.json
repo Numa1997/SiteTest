@@ -890,5 +890,29 @@
  "ffee58552336": {
   "src": "3 play",
   "tr": "3 شغّل"
+ },
+ "9e4e693eee37": {
+  "src": "A mass on a spring, pushed by a force that someone else controls. The free motion of this equation was computed beforehand; the page fetches the part your settings need, builds the whole run from it and plays it back, one row per frame.",
+  "tr": "كتلة على نابض، تدفعها قوّة يتحكّم بها طرف آخر. وقد حُسبت الحركة الحرّة لهذه المعادلة مسبقًا؛ فتجلب الصفحة الجزء الذي تتطلّبه إعداداتك، وتبني منه الحلّ كلّه، وتعرضه صفًّا في كل إطار."
+ },
+ "1e84be130915": {
+  "src": "Shown vs exact",
+  "tr": "المعروض مقابل الدقيق"
+ },
+ "087f506169b1": {
+  "src": "<strong>Fetch.</strong> Because the equation is linear, a run is the steady swing (closed formula) plus a free motion, and that free motion is a weighted sum of three functions \\(G, G', G''\\) of the time \\(\\tau = \\sqrt{k+K_p}\\,t\\) which depend on only two numbers, \\(\\alpha = (c+K_d)/\\sqrt{k+K_p}\\) and \\(\\rho = K_i\\big/\\big(\\alpha\\,(k+K_p)^{3/2}\\big)\\). They were computed once on Kaggle for a grid of \\(\\alpha\\) and \\(\\rho\\); the page fetches the 16 grid points around yours and blends them. The push, the target and the state you release only set the weights. Parameter curves and growing motion (\\(\\rho > 1\\)) are not stored; the browser solves those with the fourth-order Runge–Kutta method, \\(h = 1\\ \\mathrm{ms}\\).",
+  "tr": "<strong>الجلب.</strong> لأن المعادلة خطّية، فالحلّ هو الاهتزاز المستقرّ (صيغة مغلقة) مضافًا إليه حركة حرّة، وهذه الحركة الحرّة مجموع موزون لثلاث دوال \\(G, G', G''\\) في الزمن \\(\\tau = \\sqrt{k+K_p}\\,t\\) لا تعتمد إلا على عددين، \\(\\alpha = (c+K_d)/\\sqrt{k+K_p}\\) و\\(\\rho = K_i\\big/\\big(\\alpha\\,(k+K_p)^{3/2}\\big)\\). وقد حُسبت مرّة واحدة على Kaggle على شبكة من قيم \\(\\alpha\\) و\\(\\rho\\)؛ فتجلب الصفحة نقاط الشبكة الـ16 المحيطة بقيمك وتمزجها. أمّا الدفع والهدف والحالة التي تُفلت منها فلا تحدّد إلا الأوزان. ولا تُخزَّن منحنيات المعامل ولا الحركة المتنامية (\\(\\rho > 1\\))؛ فيحلّها المتصفّح بطريقة رونغه–كوتا من الرتبة الرابعة، \\(h = 1\\ \\mathrm{ms}\\)."
+ },
+ "2cb5ef6990a3": {
+  "src": "<strong>Store.</strong> The run is written into the page’s dataset every \\(10\\ \\mathrm{ms}\\), 6 001 rows, with \\(F\\), \\(E\\), \\(P_\\text{in}\\) and \\(P_\\text{loss}\\); \\(z\\), \\(W_\\text{in}\\) and \\(W_\\text{loss}\\) are summed from those rows. The exact solution (5) is stored next to it only to measure the difference, the <em>Shown vs exact</em> readout: about \\(10^{-5}\\ \\mathrm{m}\\) with the defaults.",
+  "tr": "<strong>التخزين.</strong> يُكتب الحلّ في مجموعة بيانات الصفحة كل \\(10\\ \\mathrm{ms}\\)، أي 6 001 صفًّا، مع \\(F\\) و\\(E\\) و\\(P_\\text{in}\\) و\\(P_\\text{loss}\\)؛ وتُجمَع \\(z\\) و\\(W_\\text{in}\\) و\\(W_\\text{loss}\\) من هذه الصفوف. ويُخزَّن الحلّ الدقيق (5) بجانبه لقياس الفرق فقط، وهو قراءة <em>المعروض مقابل الدقيق</em>: نحو \\(10^{-5}\\ \\mathrm{m}\\) بالقيم الأوّلية."
+ },
+ "0cf899d684b6": {
+  "src": "the block swinging with this amplitude about \\(x^*\\). The Bode plot draws this closed-loop response \\(H(i\\Omega)\\) in ink, with the bare plant \\(G(i\\Omega)\\) dashed behind it: the controller moves the peak to the new natural frequency, flattens it with \\(K_d\\), and the integral pushes the response at low frequencies to zero, because a slow push is simply held off. The page grades the run it shows against the exact closed-loop solution as well: the particular solution of (16) plus the free motion of (13), propagated sample by sample with the exact matrix exponential \\(e^{A\\,\\Delta t}\\) of the loop’s state matrix.",
+  "tr": "والكتلة تتأرجح بهذه السعة حول \\(x^*\\). ويرسم مخطّط بودي استجابة الحلقة المغلقة هذه \\(H(i\\Omega)\\) بلون الحبر، ومن خلفها المنظومة وحدها \\(G(i\\Omega)\\) بخطّ متقطّع: فالمتحكّم ينقل القمّة إلى التردد الطبيعي الجديد، ويسطّحها بـ\\(K_d\\)، ويدفع التكامل الاستجابة عند الترددات المنخفضة إلى الصفر، لأن الدفع البطيء يُصدّ ببساطة. وتدقّق الصفحة كذلك الحلَّ المعروض مقابل الحلّ الدقيق للحلقة المغلقة: الحلّ الخاصّ لـ(16) مضافًا إليه الحركة الحرّة لـ(13)، منقولةً من عيّنة إلى التي تليها بالأسّ المصفوفي الدقيق \\(e^{A\\,\\Delta t}\\) لمصفوفة حالة الحلقة."
+ },
+ "0498675052d7": {
+  "src": "A mass on a spring with damping, driven by an outside force F(t) = F0 cos Ωt. The motion is computed beforehand, fetched and played back from the data; resonance, phase lag and the Bode plot of the system.",
+  "tr": "كتلة على نابض مع تخامد، تؤثّر فيها قوّة خارجية F(t) = F0 cos Ωt. تُحسب الحركة مسبقًا وتُجلب وتُعرض من البيانات؛ الرنين وتأخّر الطور ومخطّط بودي للمنظومة."
  }
 }

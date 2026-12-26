@@ -6,7 +6,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Driven Oscillator · Numa Koudsie</title>
-    <meta name="description" content="A mass on a spring with damping, driven by an outside force F(t) = F0 cos Ωt. The motion is solved first with RK4 and stored, then played back from the data; resonance, phase lag and the Bode plot of the system.">
+    <meta name="description" content="A mass on a spring with damping, driven by an outside force F(t) = F0 cos Ωt. The motion is computed beforehand, fetched and played back from the data; resonance, phase lag and the Bode plot of the system.">
     <meta name="theme-color" content="#f5f1ea">
     <link rel="stylesheet" href="../styles/motion.css">
     <link rel="stylesheet" href="../styles/sim.css">
@@ -66,7 +66,7 @@
         <div class="sim__head">
             <p class="sim__num">Fig. 9 · control systems · forced oscillations</p>
             <h1>Driven Oscillator<span class="dot">.</span></h1>
-            <p class="sim__lede">A mass on a spring, pushed by a force that someone else controls. The equation of motion is solved first and the whole run is stored; the animation then plays the stored data back, one row per frame.</p>
+            <p class="sim__lede">A mass on a spring, pushed by a force that someone else controls. The free motion of this equation was computed beforehand; the page fetches the part your settings need, builds the whole run from it and plays it back, one row per frame.</p>
         </div>
 
         <div class="sim__grid">
@@ -197,7 +197,7 @@
                     <div><dt>Measured, last 10 s</dt><dd id="r-Xm">—</dd></div>
                     <div><dt>Phase lag φ</dt><dd id="r-phi">—</dd></div>
                     <div><dt>Quality factor Q</dt><dd id="r-Q">—</dd></div>
-                    <div><dt>RK4 vs exact</dt><dd id="r-err">—</dd></div>
+                    <div><dt>Shown vs exact</dt><dd id="r-err">—</dd></div>
                     <div><dt>Energy balance</dt><dd id="r-bal">—</dd></div>
                     <div><dt>Equilibrium x*</dt><dd id="r-eq">—</dd></div>
                     <div><dt>Closed loop</dt><dd id="r-stab">—</dd></div>
@@ -503,8 +503,8 @@
                         <h3><span class="psec__n">08</span>Solve first, then play</h3>
                         <p>Unlike the earlier figures, this page does not integrate while you watch. The force is a known function of time, and with the controller on a known function of time and of the state, so the whole future is fixed the moment you press <em>Solve</em> or let go of the block. The page uses that.</p>
                         <ol>
-                            <li><strong>Solve.</strong> The fourth-order Runge–Kutta method advances \((x, \dot x)\), and with the controller its memory \(z\), from \(t = 0\) to \(60\ \mathrm{s}\) in 60 000 steps of \(h = 1\ \mathrm{ms}\), carrying \(W_\text{in}\) and \(W_\text{loss}\) along in the same steps. Measured in headless Chromium, a solve took 5–13 ms, and up to 45 ms for the first one after the page loads; the time depends on the machine.</li>
-                            <li><strong>Store.</strong> Every tenth state is written into the page’s dataset, together with \(F\), \(E\), \(P_\text{in}\) and \(P_\text{loss}\): 6 001 rows, one every \(10\ \mathrm{ms}\). The exact solution (5) is stored next to it only to measure the error. With the defaults the largest difference over the run is \(5\times10^{-12}\ \mathrm{m}\), the <em>RK4 vs exact</em> readout.</li>
+                            <li><strong>Fetch.</strong> Because the equation is linear, a run is the steady swing (closed formula) plus a free motion, and that free motion is a weighted sum of three functions \(G, G', G''\) of the time \(\tau = \sqrt{k+K_p}\,t\) which depend on only two numbers, \(\alpha = (c+K_d)/\sqrt{k+K_p}\) and \(\rho = K_i\big/\big(\alpha\,(k+K_p)^{3/2}\big)\). They were computed once on Kaggle for a grid of \(\alpha\) and \(\rho\); the page fetches the 16 grid points around yours and blends them. The push, the target and the state you release only set the weights. Parameter curves and growing motion (\(\rho > 1\)) are not stored; the browser solves those with the fourth-order Runge–Kutta method, \(h = 1\ \mathrm{ms}\).</li>
+                            <li><strong>Store.</strong> The run is written into the page’s dataset every \(10\ \mathrm{ms}\), 6 001 rows, with \(F\), \(E\), \(P_\text{in}\) and \(P_\text{loss}\); \(z\), \(W_\text{in}\) and \(W_\text{loss}\) are summed from those rows. The exact solution (5) is stored next to it only to measure the difference, the <em>Shown vs exact</em> readout: about \(10^{-5}\ \mathrm{m}\) with the defaults.</li>
                             <li><strong>Play.</strong> Each frame converts the playback time into the nearest stored row, \(n = \operatorname{round}(t_\text{play}/10\,\mathrm{ms})\), and draws that row as it is. Nothing is interpolated or recomputed, so the picture and the data panel always show the same numbers, and the <em>Stored run</em> slider can jump to any instant.</li>
                         </ol>
                         <p>When you move a slider after solving, the page says so and keeps playing the old run until you solve again: the data on screen always belong to the settings of the last Solve. Two actions solve by themselves, because they are commands rather than changes of the machine: letting go of the block, and a new target \(r\), which takes effect from the state on screen at that moment.</p>
@@ -536,7 +536,7 @@
                         \[ (c + K_d)(k + K_p) > m\,K_i . \tag{15} \]
                         <p>Read it as a race: the damping available in the loop, times its stiffness, must beat the rate at which the memory accumulates force. The PID preset has \(128.9 > 10\) and is stable; set \(K_p = 5\), \(K_d = 0\), \(K_i = 60\) and the left side is 4.7 against 60: the block’s swings grow until the page stops the solver at \(|x| = 1000\ \mathrm m\), and the readout says so. The outside push still acts through the closed loop. Its steady answer is (3) with the coefficients of (13) and the integral’s term \(K_i/(i\Omega)\):</p>
                         \[ X = \frac{F_0}{\left|\,k + K_p - m\Omega^2 + i\left((c + K_d)\Omega - K_i/\Omega\right)\right|} , \tag{16} \]
-                        <p>the block swinging with this amplitude about \(x^*\). The Bode plot draws this closed-loop response \(H(i\Omega)\) in ink, with the bare plant \(G(i\Omega)\) dashed behind it: the controller moves the peak to the new natural frequency, flattens it with \(K_d\), and the integral pushes the response at low frequencies to zero, because a slow push is simply held off. The page grades its RK4 run against the exact closed-loop solution as well: the particular solution of (16) plus the free motion of (13), propagated sample by sample with the exact matrix exponential \(e^{A\,\Delta t}\) of the loop’s state matrix.</p>
+                        <p>the block swinging with this amplitude about \(x^*\). The Bode plot draws this closed-loop response \(H(i\Omega)\) in ink, with the bare plant \(G(i\Omega)\) dashed behind it: the controller moves the peak to the new natural frequency, flattens it with \(K_d\), and the integral pushes the response at low frequencies to zero, because a slow push is simply held off. The page grades the run it shows against the exact closed-loop solution as well: the particular solution of (16) plus the free motion of (13), propagated sample by sample with the exact matrix exponential \(e^{A\,\Delta t}\) of the loop’s state matrix.</p>
                         <p>Now take the block in your hand; the <em>Take control</em> box above the figure walks you through it. Switch the controller on, choose the target \(r\) with its slider or by dragging the flag on the ruler, then grab the block on the screen and drag it anywhere within the ruler. A new target takes effect at once: the page solves again from the state on screen, and the block moves to it. While you hold it, the page’s clock stops, but the controller keeps working: it reads your hand’s position, pulls against it with \(u\), and its integral keeps adding up the error, \(z = \int (r - x)\,\mathrm dt'\), second by second. A fourth arrow shows the force your hand must give, \(F_\text{hand} = kx + c\dot x - F\), the force that balances spring, damper and coil. Let go, and the page solves (12) again from the state you left behind, \(x(0)\), \(\dot x(0)\) (the speed of your hand, so you can throw the block) and \(z(0)\), and plays the new run from \(t = 0\), the outside push restarting with it. The equilibrium (14) does not depend on where the block starts, so the controller brings it back to \(x^*\) from wherever you left it; with the controller off you see instead the free, damped swing dying away with the decay time \(\tau\) of §3. Hold the block for a few seconds away from the target with the integral on, and the release overshoots far past \(r\): the memory has filled up with error while you held it, and it takes as long again to empty. That is integrator windup, the most common fault of real PI controllers, and the reason real ones limit their integral. The exact solutions need only their constants adjusted to the new start: in (5) they become \(C_1 = x(0) - X\cos\varphi\) and \(C_2 = (\dot x(0) + \zeta\omega_0 C_1 - X\Omega\sin\varphi)/\omega_d\), and in the closed loop the free motion starts from \(x(0)\), \(\dot x(0)\) and \(z(0)\) less the equilibrium and the steady swing. The page grades every released run against them as before.</p>
                         <p>The force profile under the motion shows who pushes when, in newtons, over the same window of the run: the outside push, the spring’s \(-kx\), the damper’s \(-c\dot x\), and with the controller on its force \(u\) and its three parts. After a release you can watch the division of labour: the proportional part jumps with the error, the derivative part brakes the fast motion, and the integral part rises slowly until it alone carries the spring at \(x^*\).</p>
                     </section>
@@ -599,7 +599,7 @@
 
     <script src="../scripts/fold.js"></script>
     <script src="../scripts/sim.js"></script>
-    <script src="../scripts/dataset.js"></script><script src="../scripts/curve.js"></script>
+    <script src="../scripts/dataset.js"></script><script src="../scripts/curve.js"></script><script src="../scripts/simdata.js" data-played="driven_oscillator"></script><script src="../scripts/blockstore.js"></script>
     <script>
     (function () {
         'use strict';
@@ -653,15 +653,17 @@
         ds.var('fr', [], 'float', { symbol: 'f<sub>r</sub>', units: 'Hz', long_name: 'drive frequency of largest amplitude', computed_in: 'solve()', formula: 'f<sub>0</sub> √(1 − 2ζ²), when ζ < 1/√2', digits: 4 });
         ds.var('h', [], 'float', { symbol: 'h', units: 's', long_name: 'RK4 step', computed_in: 'constant H', digits: 4 });
         ds.var('steps', [], 'int', { symbol: 'steps', long_name: 'RK4 steps in one solve', computed_in: 'solve()', formula: 'T<sub>end</sub> / h', digits: 0 });
-        ds.var('solve_ms', [], 'float', { symbol: 'solve time', units: 'ms', long_name: 'time the browser took to solve and store the run', computed_in: 'solve()', digits: 2, source: 'Measured with performance.now().' });
+        ds.var('solve_ms', [], 'float', { symbol: 'solve time', units: 'ms', long_name: 'time the browser took to get the run: fetching and combining the stored table, or solving with RK4', computed_in: 'solve()', digits: 2, source: 'Measured with performance.now().' });
+        ds.var('run', [], 'str', { symbol: 'run', long_name: 'the stored run the numbers of this page are read from; empty when the browser solves (a parameter curve, or growing motion)', computed_in: 'solve()' });
+        ds.var('files', [], 'str', { symbol: 'files', long_name: 'the stored files read for these settings, each block checked by SHA-256', computed_in: 'solve()' });
         ds.var('stale', [], 'bool', { symbol: 'stale', long_name: 'a slider moved since the last solve', computed_in: 'markStale()' }); ds.var('sc_on', [], 'bool', { symbol: 'curve run', long_name: 'the run on screen was solved with a parameter curve: one knob follows p(t) through the whole run', computed_in: 'solve(), from Play curve' }); ds.var('sc_knob', [], 'str', { symbol: 'knob', long_name: 'the knob the run’s curve moves', computed_in: 'solve()' }); ds.var('sc_shape', [], 'str', { symbol: 'curve', long_name: 'shape of the run’s curve', computed_in: 'solve()' }); ds.var('sc_a', [], 'float', { symbol: 'a', long_name: 'the run’s curve at t = 0', computed_in: 'solve()', digits: 4 }); ds.var('sc_b', [], 'float', { symbol: 'b', long_name: 'the run’s curve at t = T (for There and back and Swell: at the turn)', computed_in: 'solve()', digits: 4 }); ds.var('sc_T', [], 'float', { symbol: 'T<sub>c</sub>', units: 's', long_name: 'duration of one run of the curve; after it the knob stays at b, or the curve starts again with Repeat', computed_in: 'solve()', digits: 1 }); ds.var('sc_loop', [], 'bool', { symbol: 'repeat', long_name: 'the curve starts again after T', computed_in: 'solve()' }); ds.dim('sk', 0); ds.var('sc_ku', ['sk'], Float64Array, { symbol: 'u<sub>k</sub>', long_name: 'your own curve’s points, fraction of the run (none for a preset shape)', computed_in: 'solve()', digits: 4 }); ds.var('sc_kp', ['sk'], Float64Array, { symbol: 'p<sub>k</sub>', long_name: 'your own curve’s points, value of the knob', computed_in: 'solve()', digits: 4 }); ds.var('prev_sc', [], 'str', { symbol: 'curve<sup>prev</sup>', long_name: 'the curve of the previous run, written out (empty when it had none)', computed_in: 'solve()' });
         ds.dim('n', NS);
         ds.coord('ts', 'n', Float64Array, { symbol: 't<sub>n</sub>', units: 's', long_name: 'time of each stored sample', computed_in: 'solve()', formula: 'n · 10 h', digits: 2 });
-        ds.var('xs', ['n'], Float64Array, { symbol: 'x<sub>n</sub>', units: 'm', long_name: 'displacement, RK4', computed_in: 'solve()', formula: 'RK4 from x = v = 0, step h', digits: 6 });
-        ds.var('vs', ['n'], Float64Array, { symbol: 'v<sub>n</sub>', units: 'm/s', long_name: 'velocity, RK4', computed_in: 'solve()', formula: 'RK4 from x = v = 0, step h', digits: 6 });
+        ds.var('xs', ['n'], Float64Array, { symbol: 'x<sub>n</sub>', units: 'm', long_name: 'displacement', computed_in: 'solve()', formula: 'x* + X cos(Ωt − φ) + h(t), h from the stored table', digits: 6 });
+        ds.var('vs', ['n'], Float64Array, { symbol: 'v<sub>n</sub>', units: 'm/s', long_name: 'velocity', computed_in: 'solve()', formula: '−XΩ sin(Ωt − φ) + dh/dt, dh/dt from the stored table', digits: 6 });
         ds.var('Fs', ['n'], Float64Array, { symbol: 'F<sub>n</sub>', units: 'N', long_name: 'force of the coil on the block: the outside push plus the controller', computed_in: 'solve()', formula: 'F<sub>0</sub> cos(Ω t<sub>n</sub>) + u<sub>n</sub>', digits: 6 });
         ds.var('Fpush', ['n'], Float64Array, { symbol: 'F<sub>push, n</sub>', units: 'N', long_name: 'the outside push, open loop', computed_in: 'solve()', formula: 'F<sub>0</sub> cos(Ω t<sub>n</sub>)', digits: 6 });
-        ds.var('zs', ['n'], Float64Array, { symbol: 'z<sub>n</sub>', units: 'm·s', long_name: 'the controller’s memory: the error accumulated since t = 0', computed_in: 'solve(), RK4', formula: '∫<sub>0</sub><sup>t<sub>n</sub></sup> (r − x) dt', digits: 6 });
+        ds.var('zs', ['n'], Float64Array, { symbol: 'z<sub>n</sub>', units: 'm·s', long_name: 'the controller’s memory: the error accumulated since t = 0', computed_in: 'solve()', formula: '∫<sub>0</sub><sup>t<sub>n</sub></sup> (r − x) dt', digits: 6 });
         ds.var('us', ['n'], Float64Array, { symbol: 'u<sub>n</sub>', units: 'N', long_name: 'force the controller asks of the coil', computed_in: 'solve()', formula: 'K<sub>p</sub>(r − x<sub>n</sub>) + K<sub>i</sub> z<sub>n</sub> − K<sub>d</sub> v<sub>n</sub>', digits: 6 });
         ds.var('uP', ['n'], Float64Array, { symbol: 'u<sub>P, n</sub>', units: 'N', long_name: 'proportional part of the controller’s force', computed_in: 'solve()', formula: 'K<sub>p</sub>(r − x<sub>n</sub>)', digits: 6 });
         ds.var('uI', ['n'], Float64Array, { symbol: 'u<sub>I, n</sub>', units: 'N', long_name: 'integral part of the controller’s force', computed_in: 'solve()', formula: 'K<sub>i</sub> z<sub>n</sub>', digits: 6 });
@@ -674,18 +676,18 @@
         ds.var('Is', ['n'], Float64Array, { symbol: 'I<sub>n</sub>', units: 'A', long_name: 'current in the coil', computed_in: 'solve()', formula: 'F<sub>n</sub> / (Bℓ) = I<sub>0</sub> cos(Ω t<sub>n</sub>)', digits: 6 });
         ds.var('Fdamp', ['n'], Float64Array, { symbol: 'F<sub>c, n</sub>', units: 'N', long_name: 'force of the damper on the block', computed_in: 'solve()', formula: '−c v<sub>n</sub>', digits: 6 }); ds.var('as', ['n'], Float64Array, { symbol: 'a<sub>n</sub>', units: 'm/s²', long_name: 'acceleration, measured from the stored velocities by a central difference', computed_in: 'solve()', formula: '(v<sub>n+1</sub> − v<sub>n−1</sub>) / 2Δt', digits: 6 });
         ds.var('Fspr', ['n'], Float64Array, { symbol: 'F<sub>k, n</sub>', units: 'N', long_name: 'force of the spring on the block', computed_in: 'solve()', formula: '−k x<sub>n</sub>', digits: 6 });
-        ds.var('Wc', ['n'], Float64Array, { symbol: 'W<sub>in, n</sub>', units: 'J', long_name: 'work the coil has done on the block since t = 0', computed_in: 'solve(), integrated with RK4', formula: '∫<sub>0</sub><sup>t<sub>n</sub></sup> F v dt', digits: 6 });
-        ds.var('Qc', ['n'], Float64Array, { symbol: 'W<sub>loss, n</sub>', units: 'J', long_name: 'heat the damper has made since t = 0', computed_in: 'solve(), integrated with RK4', formula: '∫<sub>0</sub><sup>t<sub>n</sub></sup> c v² dt', digits: 6 });
+        ds.var('Wc', ['n'], Float64Array, { symbol: 'W<sub>in, n</sub>', units: 'J', long_name: 'work the coil has done on the block since t = 0', computed_in: 'solve()', formula: '∫<sub>0</sub><sup>t<sub>n</sub></sup> F v dt', digits: 6 });
+        ds.var('Qc', ['n'], Float64Array, { symbol: 'W<sub>loss, n</sub>', units: 'J', long_name: 'heat the damper has made since t = 0', computed_in: 'solve()', formula: '∫<sub>0</sub><sup>t<sub>n</sub></sup> c v² dt', digits: 6 });
         ds.var('xs_prev', ['n'], Float64Array, { symbol: 'x<sub>n</sub><sup>prev</sup>', units: 'm', long_name: 'displacement of the previous run, drawn dotted on the charts and as the outlined block', computed_in: 'solve(), copied from xs before the new run is solved', digits: 6 });
         ds.var('ph', ['n'], Float64Array, { symbol: 'Ωt<sub>n</sub>', units: 'rad', long_name: 'phase of the drive, the angle of the driver’s dial', computed_in: 'solve()', formula: 'Ω t<sub>n</sub> mod 2π; under a curve of f, θ(t<sub>n</sub>) mod 2π with θ = 2π∫f dt', digits: 5 }); ds.var('ps', ['n'], Float64Array, { symbol: 'p<sub>n</sub>', long_name: 'the curve’s knob at each stored sample, as the solver used it (NaN without a curve)', computed_in: 'solve(), at the line that stores sample n', formula: 'p(t<sub>n</sub>) of the run’s curve', digits: 6 }); ds.var('p_now', [], 'float', { symbol: 'p', long_name: 'the curve’s knob at the sample on screen; the slider shows this value', computed_in: 'the clock', formula: 'p<sub>n</sub>, n = n<sub>now</sub>', digits: 6 });
         ds.var('ylim', [], 'float', { symbol: 'y<sub>lim</sub>', units: 'm', long_name: 'half-height of the charts: 1.1 × the span the screen shows', computed_in: 'setSpan()', formula: '1.1 · span', digits: 5 });
         ds.var('G_drive', [], 'float', { symbol: '|G(iΩ)|', units: 'm/N', long_name: 'steady amplitude per newton at the drive frequency, exact', computed_in: 'solve()', formula: '1 / (m √((ω<sub>0</sub>² − Ω²)² + (2ζω<sub>0</sub>Ω)²))', digits: 6 });
         ds.var('Gm_drive', [], 'float', { symbol: 'X<sub>measured</sub>/F<sub>0</sub>', units: 'm/N', long_name: 'measured amplitude per newton, last 10 s of the run', computed_in: 'solve()', formula: 'X<sub>measured</sub> / F<sub>0</sub>', digits: 6 });
         ds.var('phi_deg', [], 'float', { symbol: 'φ', units: '°', long_name: 'phase lag in degrees, exact', computed_in: 'solve()', formula: 'φ · 180/π', digits: 3 });
-        ds.var('err_max', [], 'float', { symbol: 'max |x − x<sub>exact</sub>|', units: 'm', long_name: 'largest RK4 error over the stored run', computed_in: 'solve()', digits: 12 });
+        ds.var('err_max', [], 'float', { symbol: 'max |x − x<sub>exact</sub>|', units: 'm', long_name: 'largest difference between the run shown and the exact formula', computed_in: 'solve()', digits: 12 });
         ds.var('Xm', [], 'float', { symbol: 'X<sub>measured</sub>', units: 'm', long_name: 'largest distance from x* in the last 10 s of the run', computed_in: 'solve()', formula: 'max |x<sub>n</sub> − x*|, t<sub>n</sub> ≥ 50 s', digits: 5 });
-        ds.var('Win', [], 'float', { symbol: 'W<sub>in</sub>', units: 'J', long_name: 'work done by the driver over the run', computed_in: 'solve(), integrated with RK4', formula: '∫ F v dt', digits: 6 });
-        ds.var('Wloss', [], 'float', { symbol: 'W<sub>loss</sub>', units: 'J', long_name: 'heat made by the damper over the run', computed_in: 'solve(), integrated with RK4', formula: '∫ c v² dt', digits: 6 });
+        ds.var('Win', [], 'float', { symbol: 'W<sub>in</sub>', units: 'J', long_name: 'work done by the driver over the run', computed_in: 'solve()', formula: '∫ F v dt', digits: 6 });
+        ds.var('Wloss', [], 'float', { symbol: 'W<sub>loss</sub>', units: 'J', long_name: 'heat made by the damper over the run', computed_in: 'solve()', formula: '∫ c v² dt', digits: 6 });
         ds.var('balance', [], 'float', { symbol: 'balance', long_name: 'energy balance error, relative to W<sub>in</sub>', computed_in: 'solve()', formula: '|E(T) − E(0) − (W<sub>in</sub> − W<sub>loss</sub>)| / W<sub>in</sub>', digits: 12, sci: true });
         ds.var('i_now', [], 'int', { symbol: 'n<sub>now</sub>', long_name: 'stored sample shown in this frame', computed_in: 'the clock', formula: 'round(t<sub>play</sub> / 10h)', digits: 0 });
         ds.var('t_play', [], 'float', { symbol: 't<sub>play</sub>', units: 's', long_name: 'playback time in the stored run', computed_in: 'the clock', formula: 't<sub>play</sub> ← t<sub>play</sub> + speed · Δt', digits: 3 });
@@ -889,11 +891,88 @@
             p.r = rr.value; p.Kp = Kp.value; p.Ki = Ki.value; p.Kd = Kd.value;
             return p;
         }
+        /* The free motion h(t) of this linear equation is computed once on Kaggle for a grid of two numbers, α = (c + K_d)/√(k + K_p) and
+           ρ = K_i/(α (k + K_p)^1.5), against the time τ = √(k + K_p) t (tools/sims/driven_oscillator.py). The page fetches the 16 grid
+           points around its setting, checks each against its SHA-256 and blends them. The push, the target and the release state only
+           weigh the three stored functions G, G′, G″; the steady swing is the closed formula (16). Parameter curves and growing
+           motion (ρ > 1) are not stored: the browser solves those with RK4. */
+        var runStore = Sim.blocks('driven_oscillator', document.querySelector('.sim__grid')), ticket = 0, prevStored = null, stored = null;
+        function cubicW(t) { return [-(t - 1) * (t - 2) * (t - 3) / 6, t * (t - 2) * (t - 3) / 2, -t * (t - 1) * (t - 3) / 2, t * (t - 1) * (t - 2) / 6]; }
+        function tableAt(P, al, ka) {
+            // the 4 × 4 grid points around (α, ρ) and their weights: cubic in asinh(α/A0), Lagrange in asinh(ρ/R0)
+            var u = Math.asinh(al / P.A0) / P.du, i = Math.min(Math.max(Math.floor(u) - 1, 0), P.n_alpha - 4);
+            var w = Math.asinh(ka / al / P.R0), Wn = P.rho.map(function (r) { return Math.asinh(r / P.R0); }), count = 0, j, a, b, ks = [], ws = [];
+            while (count < Wn.length && Wn[count] <= w) count++;
+            j = Math.min(Math.max(count - 2, 0), P.n_rho - 4);
+            var wa = cubicW(u - i), wr = [0, 1, 2, 3].map(function (c) { return [0, 1, 2, 3].reduce(function (q, m) { return m === c ? q : q * (w - Wn[j + m]) / (Wn[j + c] - Wn[j + m]); }, 1); });
+            for (a = 0; a < 4; a++) for (b = 0; b < 4; b++) { ks.push((i + a) * P.n_rho + j + b); ws.push(wa[a] * wr[b]); }
+            return { ks: ks, ws: ws };
+        }
+        function nodeOf(buf) {
+            var d = new DataView(buf), n = d.getUint32(0, true);
+            return { n: n, scale: [d.getFloat64(4, true), d.getFloat64(12, true), d.getFloat64(20, true)], q: new Int16Array(buf, 28, 3 * n) };
+        }
+        function storedFree(run, tau) {
+            // G, G′, G″ at τ: a 4-point cubic in τ on each grid point (it holds its last value once settled), then the blend
+            var f = tau / run.dtau, i = Math.min(Math.max(Math.floor(f) - 1, 0), run.ntau - 4), w = cubicW(f - i), g = [0, 0, 0], a, m, d, node, sum;
+            for (a = 0; a < 16; a++) {
+                node = run.nodes[a];
+                for (d = 0; d < 3; d++) {
+                    for (sum = 0, m = 0; m < 4; m++) sum += w[m] * node.q[d * node.n + Math.min(i + m, node.n - 1)];
+                    g[d] += run.ws[a] * node.scale[d] * sum;
+                }
+            }
+            return g;
+        }
+        function storedRun(req, from, P, table, buffers) {
+            // x(t) = x* + X cos(Ωt − φ) + h(t); h starts from what the release state leaves over (h0, h1, h2 are h and its two τ-derivatives)
+            var p = req.p, a = p.c + p.Kd, b = p.k + p.Kp, sb = Math.sqrt(b), st = closed(p), xe = equilibrium(p), X = st.X, ph = st.phi, W = p.W;
+            var acc0 = (p.F0 + p.Kp * (p.r - from.x) + p.Ki * from.z - a * from.v - p.k * from.x) / M;
+            return { dtau: P.dtau, ntau: P.n_tau, nodes: buffers.map(nodeOf), ws: table.ws, al: a / sb, ka: p.Ki / (b * sb), sb: sb, X: X, phi: ph, W: W, xe: xe,
+                h0: from.x - xe - X * Math.cos(ph), h1: (from.v - W * X * Math.sin(ph)) / sb, h2: (acc0 + W * W * X * Math.cos(ph)) / b, run: runStore.run() };
+        }
+        function storedState(run, t) {
+            var g = storedFree(run, run.sb * t), al = run.al, ka = run.ka, h0 = run.h0, h1 = run.h1, h2 = run.h2;
+            var h = h0 * (g[2] + al * g[1] + g[0]) + h1 * (g[1] + al * g[0]) + h2 * g[0];
+            var hd = -ka * h0 * g[0] + h1 * (g[2] + al * g[1]) + h2 * g[1];
+            var c = Math.cos(run.W * t - run.phi), s = Math.sin(run.W * t - run.phi);
+            return { x: run.xe + run.X * c + h, v: -run.W * run.X * s + run.sb * hd };
+        }
+        function cumulate(f, dt) {
+            // ∫ f dt up to every sample: each step is the integral of the cubic through its four neighbours
+            var n = f.length, out = new Float64Array(n), i, step;
+            for (i = 0; i < n - 1; i++) {
+                if (i === 0) step = 9 * f[0] + 19 * f[1] - 5 * f[2] + f[3];
+                else if (i === n - 2) step = f[n - 4] - 5 * f[n - 3] + 19 * f[n - 2] + 9 * f[n - 1];
+                else step = -f[i - 1] + 13 * f[i] + 13 * f[i + 1] - f[i + 2];
+                out[i + 1] = out[i] + dt * step / 24;
+            }
+            return out;
+        }
         function solve(from, S) {
             // from: undefined for the Solve button (start at rest), or the state your hand let go of, { x, v, z }
-            var start = performance.now(), w0 = 2 * Math.PI * f0.value, p = sliderParams(); sched = S || null; if (!S && curve.running()) curve.stop(_t('Stopped: the run was solved again without the curve.'));   // S: the curve the run follows, { knob, fn: p(t) }, from Play curve
+            var start = performance.now(), mine = ++ticket, p = sliderParams();
             from = from && from.x !== undefined ? from : { x: 0, v: 0, z: 0 };
+            var req = { p: p, start: start, f0: f0.value, zeta: zeta.value, F0: F0.value, fd: fd.value, r: rr.value, Kp: Kp.value, Ki: Ki.value, Kd: Kd.value };
             p.x0 = from.x; p.v0 = from.v; p.z0 = from.z;
+            var b = p.k + p.Kp, al = (p.c + p.Kd) / Math.sqrt(b), ka = p.Ki / (b * Math.sqrt(b));
+            if (S || ka > al) { solveRun(from, S, req, null); return; }   // a parameter curve, or growing motion: not stored
+            clk.set(false);
+            statusEl.classList.remove('is-stale'); statusEl.textContent = _t('Fetching the stored run…');
+            runStore.file('driven_oscillator.json').then(function (buf) {
+                var P = JSON.parse(new TextDecoder().decode(buf)).params, table = tableAt(P, al, ka);
+                return runStore.get('g.pack', 'g.idx', table.ks).then(function (buffers) {
+                    if (mine === ticket) solveRun(from, S, req, storedRun(req, from, P, table, buffers));
+                });
+            }).catch(function (err) {
+                if (mine !== ticket) return;
+                runStore.fail(err); statusEl.textContent = _t('The stored run could not be loaded: ') + err.message;
+            });
+        }
+        function solveRun(from, S, req, tab) {
+            var start = req.start, p = req.p, w0 = 2 * Math.PI * req.f0; sched = S || null; if (!S && curve.running()) curve.stop(_t('Stopped: the run was solved again without the curve.'));   // S: the curve the run follows, { knob, fn: p(t) }, from Play curve
+            var f0 = { value: req.f0 }, zeta = { value: req.zeta }, F0 = { value: req.F0 }, fd = { value: req.fd }, rr = { value: req.r }, Kp = { value: req.Kp }, Ki = { value: req.Ki }, Kd = { value: req.Kd };   // the settings this run was asked with
+            prevStored = stored; stored = tab;
             // keep the run on screen as the previous run, so the new one can be compared with it at the same scale
             var had = !!solved, xprev = ds.alloc('xs_prev'); if (had) xprev.set(ds.get('xs'));
             ds.touch('xs_prev'); ds.set('has_prev', had); ds.set('xmax_prev', had ? ds.get('xmax') : 0);
@@ -902,6 +981,19 @@
             var Pin = ds.alloc('Pin'), Ploss = ds.alloc('Ploss'), xex = ds.alloc('xex'), Wc = ds.alloc('Wc'), Qc = ds.alloc('Qc');
             var zs = ds.alloc('zs'), Fpush = ds.alloc('Fpush'), us = ds.alloc('us'), uP = ds.alloc('uP'), uI = ds.alloc('uI'), uD = ds.alloc('uD'); var ps = ds.alloc('ps'), at = stages(S, p);
             var t = 0, x = p.x0, v = p.v0, z = p.z0, win = 0, wloss = 0, n = 0, step, blew = NaN;
+            if (tab) {
+                var dt = EVERY * H, err_ = new Float64Array(NS), pv = new Float64Array(NS), ph_ = new Float64Array(NS);
+                var q0 = at(0);
+                for (n = 0; n < NS; n++) { t = n * dt; var sm = storedState(tab, t); ts[n] = t; xs[n] = sm.x; vs[n] = sm.v; err_[n] = q0.r - sm.x; }
+                xs[0] = p.x0; vs[0] = p.v0;
+                var zi = cumulate(err_, dt);
+                for (n = 0; n < NS; n++) {
+                    x = xs[n]; v = vs[n]; z = p.z0 + zi[n]; zs[n] = z; Fpush[n] = drive(q0, ts[n]); ps[n] = NaN;
+                    uP[n] = q0.Kp * (q0.r - x); uI[n] = q0.Ki * z; uD[n] = -q0.Kd * v; us[n] = control(x, v, z, q0); Fs[n] = Fpush[n] + us[n];
+                    Es[n] = 0.5 * M * v * v + 0.5 * p.k * x * x; Pin[n] = Fs[n] * v; Ploss[n] = q0.c * v * v;
+                }
+                var wi = cumulate(Pin, dt), wl = cumulate(Ploss, dt); Wc.set(wi); Qc.set(wl); win = wi[NS - 1]; wloss = wl[NS - 1];
+            } else {
             for (step = 0; step <= TEND / H; step++) {
                 if (step % EVERY === 0) {
                     var q = at(2 * step); ts[n] = t; xs[n] = x; vs[n] = v; zs[n] = z; Fpush[n] = drive(q, t); ps[n] = S ? q.val : NaN;
@@ -924,7 +1016,8 @@
                 v += H / 6 * (a1 + 2 * a2 + 2 * a3 + a4);
                 t = (step + 1) * H;
             }
-            // the exact solution grades RK4: (5) with the controller off, the closed-loop solution with it on
+            }
+            // the exact solution grades the run: (5) with the controller off, the closed-loop solution with it on
             var on = p.Kp > 0 || p.Ki > 0 || p.Kd > 0, st = on ? closed(p) : steady(w0, zeta.value, p.W, p.F0), xe = equilibrium(p), err = 0, xm = 0, xmax = 1e-9;
             if (on) exactClosed(p, ts, xex);
             for (n = 0; n < NS; n++) {
@@ -959,7 +1052,7 @@
             ds.touch('orb_x'); ds.touch('orb_v'); ds.touch('strobe'); ds.set('vmax', vmax); ds.set('H_drive', 1 / Math.hypot(p.k + p.Kp - M * p.W * p.W, (p.c + p.Kd) * p.W - p.Ki / p.W));
             ds.set('omega0', w0); ds.set('k', p.k); ds.set('c', p.c); ds.set('Omega', p.W); ds.set('tau', 1 / (zeta.value * w0)); ds.set('Q', 1 / (2 * zeta.value));
             ds.set('X', st.X); ds.set('phi', st.phi); ds.set('fr', zeta.value < Math.SQRT1_2 ? f0.value * Math.sqrt(1 - 2 * zeta.value * zeta.value) : 0);
-            ds.set('h', H); ds.set('steps', TEND / H); ds.set('err_max', err); ds.set('Xm', xm); ds.set('xmax', xmax);
+            ds.set('h', H); ds.set('steps', tab ? 0 : TEND / H); ds.set('run', tab ? tab.run : ''); ds.set('files', tab ? 'g.pack, g.idx, driven_oscillator.json' : ''); ds.set('err_max', err); ds.set('Xm', xm); ds.set('xmax', xmax);
             ds.set('BL', BL); ds.set('I0', p.F0 / BL); ds.set('xst', p.F0 / p.k); ds.set('Wscale', wsc); ds.set('Ploss_max', pmax); ds.set('uscale', usc); ds.set('fprof', 1.1 * fpr); ds.set('need', Math.max(xmax, p.F0 / p.k, on ? Math.abs(p.r) : 0)); ds.set('ratio', had && ds.get('xmax_prev') > 0 ? xmax / ds.get('xmax_prev') : NaN);
             var before = had ? ds.get('span') : NaN;
             setSpan(had ? Math.max(before, ds.get('need')) : ds.get('need'), before, false);
@@ -973,6 +1066,7 @@
             readouts();
             playT = 0;
             clk.set(true);
+            markStale();   // a slider moved while the run was on its way
         }
 
         function field() {
@@ -1035,7 +1129,8 @@
             statusEl.classList.toggle('is-stale', ds.get('stale'));
             statusEl.textContent = ds.get('stale')
                 ? _t('A slider moved. The run on screen still belongs to the settings of the last Solve; press Solve to compute the new one.')
-                : _t('Solved ') + Sim.fmt(ds.get('steps'), 0) + _t(' RK4 steps in ') + ds.get('solve_ms').toFixed(1) + _t(' ms and stored ') + NS + _t(' samples, one every ') + (EVERY * H * 1000).toFixed(0) + _t(' ms. Every frame shows one stored sample.')
+                : (ds.get('run') ? _t('Read from the table computed on Kaggle, fetched and checked in ') + ds.get('solve_ms').toFixed(0) + _t(' ms: ') + NS + _t(' samples, one every ') + (EVERY * H * 1000).toFixed(0) + _t(' ms. Every frame shows one sample.')
+                    : _t('Solved ') + Sim.fmt(ds.get('steps'), 0) + _t(' RK4 steps in ') + ds.get('solve_ms').toFixed(1) + _t(' ms and stored ') + NS + _t(' samples, one every ') + (EVERY * H * 1000).toFixed(0) + _t(' ms. Every frame shows one stored sample.'))
                   + (isFinite(ds.get('ratio')) ? ' ' + _t('Largest swing {x} m, {r} times the previous run, which is drawn as the outlined block and the dotted curve.', { x: Sim.fmt(ds.get('xmax'), 3), r: Sim.fmt(ds.get('ratio'), 2) }) : '')
                   + (ds.get('held') ? ' ' + _t('The screen keeps the wider scale of an earlier run; Fit scale fills it with this one.') : '') + (ds.get('sc_on') ? ' ' + _t('This run follows a curve: {k} moves along p(t), solved for the whole run before it plays; the slider shows p at the sample on screen.', { k: ds.get('sc_knob') }) : '');
             document.getElementById('solve').classList.toggle('is-due', ds.get('stale'));
@@ -1532,6 +1627,7 @@
         };
 
         function frame() {
+            if (!solved) return;
             var i = Math.min(NS - 1, Math.max(0, Math.round(playT / (EVERY * H))));
             iNow = i;
             ds.set('i_now', i); ds.set('t_play', playT);
@@ -1585,6 +1681,7 @@
             if (Math.abs(q.x - ds.get('block_px')) > g.m.bw / 2 + 10 || Math.abs(q.y - ds.get('block_y')) > g.m.bh / 2 + 12) return;
             e.preventDefault(); oscEl.setPointerCapture(e.pointerId);
             var i = ds.get('i_now');
+            ticket++;   // a run still on its way is dropped: your hand holds the block now
             drag = { id: e.pointerId, x: ds.get('xs')[i], v: 0, z: ds.get('zs')[i], Fpush: ds.get('Fpush')[i], off: q.x - ds.get('block_px'), last: performance.now(), lastX: ds.get('xs')[i] };
             clk.set(true); holdState();
         });
@@ -1650,6 +1747,16 @@
             return { x: x, v: v, z: z, win: win, wloss: wloss };
         }
         var replayAll = null;
+        function storedCheck(n, key, unit, what) {
+            // recompute sample n from the 16 fetched grid points, and set beside it the RK4 of this browser at the same instant
+            return { formula: _t('the stored table blended at τ = √(k + K<sub>p</sub>) t<sub>n</sub>, weighted by the release state'), inputs: [['n', n, '', 0], ['t<sub>n</sub>', ds.get('ts')[n], 's', 2], [what, rk4Replay(n)[key], unit, 6]], value: n === 0 ? loopParams()[key + '0'] : storedState(stored, ds.get('ts')[n])[key] };
+        }
+        function integralCheck(n, name, label) {
+            var f = ds.get(name), e = name === 'xs' ? null : f, i, g = f;
+            if (name === 'xs') { g = new Float64Array(NS); for (i = 0; i < NS; i++) g[i] = ds.get('r') - f[i]; }
+            var sum = cumulate(g, EVERY * H);
+            return { formula: label, inputs: [['n', n, '', 0]], value: (name === 'xs' ? ds.get('z0') : 0) + sum[n] };
+        }
         function fullReplay() {
             // one rerun of the whole 60 s serves every check of a run-wide integral; it is redone when the run changes
             var key = runKey();
@@ -1698,7 +1805,7 @@
                 { title: _t('Phase space'), note: _t('fixed point, eigenvalues and the steady orbit of §11, and the phase portrait'), vars: ['fp_kind', 'n_eig', 'lam_re', 'lam_im', 'mu_max', 'orb_x', 'orb_v', 'strobe', 'vmax', 'vlim', 'fld_x', 'fld_v', 'fld_dx', 'fld_dv', 'ph_x_px', 'ph_v_px'] },
                 { title: _t('Closed loop'), note: _t('what the controller makes of the plant, §10'), vars: ['x_eq', 'F_eq', 'zeta_cl', 'margin', 'stable', 't_blow', 'H_drive'] },
                 { title: _t('Derived physics'), note: _t('computed from the parameters by solve()'), vars: ['omega0', 'k', 'c', 'Omega', 'tau', 'Q', 'BL', 'I0', 'xst', 'X', 'phi', 'phi_deg', 'G_drive', 'fr'] },
-                { title: _t('Solver'), note: _t('how the run was computed, and what it measured'), vars: ['h', 'steps', 'solve_ms', 'err_max', 'Xm', 'Gm_drive', 'Win', 'Wloss', 'balance', 'stale'] },
+                { title: _t('Solver'), note: _t('how the run was computed, and what it measured'), vars: ['run', 'files', 'h', 'steps', 'solve_ms', 'err_max', 'Xm', 'Gm_drive', 'Win', 'Wloss', 'balance', 'stale'] },
                 { title: _t('Stored run'), note: _t('one row per stored sample, every 10 ms of the 60 s'), vars: ['ts', 'xs', 'vs', 'zs', 'Fpush', 'us', 'uP', 'uI', 'uD', 'Fs', 'Is', 'Fdamp', 'Fspr', 'xqs', 'ph', 'Es', 'Pin', 'Ploss', 'Wc', 'Qc', 'xex', 'as', 'ps'] },
                 { title: _t('Previous run'), note: _t('the run before the last Solve, drawn as the outlined block and the dotted curve'), vars: ['has_prev', 'prev_f0', 'prev_zeta', 'prev_F0', 'prev_fd', 'prev_x0', 'prev_v0', 'prev_z0', 'prev_r', 'prev_Kp', 'prev_Ki', 'prev_Kd', 'xs_prev', 'xmax_prev', 'ratio'] },
                 { title: _t('Playback'), note: _t('the sample on screen now'), vars: ['i_now', 't_play', 'x_now', 'v_now', 'u_now', 'uP_now', 'uI_now', 'uD_now', 'F_now', 'I_now', 'Fc_now', 'Fk_now', 'ph_now', 'E_now', 'Pin_now', 'Ploss_now', 'Wc_now', 'Qc_now', 'E0', 'ma_now', 'bal_now', 'fres_now', 'p_now'] },
@@ -1761,7 +1868,7 @@
                 zeta_cl: function () { return { formula: '(c + K<sub>d</sub>) / (2 √(m (k + K<sub>p</sub>)))', inputs: [['c', ds.get('c'), 'kg/s', 4], ['K<sub>d</sub>', ds.get('Kd'), 'kg/s', 1], ['k', ds.get('k'), 'N/m', 4], ['K<sub>p</sub>', ds.get('Kp'), 'N/m', 1]], value: (ds.get('c') + ds.get('Kd')) / (2 * Math.sqrt(M * (ds.get('k') + ds.get('Kp')))) }; },
                 margin: function () { return { formula: '(c + K<sub>d</sub>)(k + K<sub>p</sub>) − m K<sub>i</sub>, (15)', inputs: [['c', ds.get('c'), 'kg/s', 4], ['K<sub>d</sub>', ds.get('Kd'), 'kg/s', 1], ['k', ds.get('k'), 'N/m', 4], ['K<sub>p</sub>', ds.get('Kp'), 'N/m', 1], ['K<sub>i</sub>', ds.get('Ki'), 'N/(m·s)', 1]], value: (ds.get('c') + ds.get('Kd')) * (ds.get('k') + ds.get('Kp')) - M * ds.get('Ki') }; },
                 H_drive: function () { var W = ds.get('Omega'); return { formula: '1 / |k + K<sub>p</sub> − mΩ² + i((c + K<sub>d</sub>)Ω − K<sub>i</sub>/Ω)|, (16)', inputs: [['Ω', W, 'rad/s', 6], ['k + K<sub>p</sub>', ds.get('k') + ds.get('Kp'), 'N/m', 4], ['c + K<sub>d</sub>', ds.get('c') + ds.get('Kd'), 'kg/s', 4], ['K<sub>i</sub>', ds.get('Ki'), 'N/(m·s)', 1]], value: 1 / Math.hypot(ds.get('k') + ds.get('Kp') - M * W * W, (ds.get('c') + ds.get('Kd')) * W - ds.get('Ki') / W) }; },
-                zs: function (n) { return { formula: 'the same RK4, rerun from t = 0 to sample n, carrying ∫(r − x) dt', inputs: [['n', n, '', 0], ['h', H, 's', 4]], value: rk4Replay(n).z }; },
+                zs: function (n) { if (ds.get('run')) return integralCheck(n, 'xs', _t('z(0) + ∫ (r − x) dt over the stored samples, by cubics')); return { formula: 'the same RK4, rerun from t = 0 to sample n, carrying ∫(r − x) dt', inputs: [['n', n, '', 0], ['h', H, 's', 4]], value: rk4Replay(n).z }; },
                 Fpush: function (n) { var q = pAt(n), crv = q.th !== undefined; return { formula: crv ? 'F<sub>0</sub> cos θ<sub>n</sub>, θ = 2π∫f dt' : 'F<sub>0</sub> cos(Ω t<sub>n</sub>)', inputs: [['F<sub>0</sub>', q.F0, 'N', 4], crv ? ['θ<sub>n</sub>', q.th, 'rad', 6] : ['Ω', q.W, 'rad/s', 6], ['t<sub>n</sub>', ds.get('ts')[n], 's', 3]], value: drive(q, ds.get('ts')[n]) }; },
                 uP: function (n) { var q = pAt(n); return { formula: 'K<sub>p</sub>(r − x<sub>n</sub>)', inputs: [['K<sub>p</sub>', q.Kp, 'N/m', 4], ['r', q.r, 'm', 6], ['x<sub>n</sub>', ds.get('xs')[n], 'm', 6]], value: q.Kp * (q.r - ds.get('xs')[n]) }; },
                 uI: function (n) { return { formula: 'K<sub>i</sub> z<sub>n</sub>', inputs: [['K<sub>i</sub>', pAt(n).Ki, 'N/(m·s)', 4], ['z<sub>n</sub>', ds.get('zs')[n], 'm·s', 6]], value: pAt(n).Ki * ds.get('zs')[n] }; },
@@ -1816,16 +1923,16 @@
                 G_drive: function () { var w0 = ds.get('omega0'), W = ds.get('Omega'), z = ds.get('zeta'); return { formula: '1 / (m √((ω<sub>0</sub>² − Ω²)² + (2ζω<sub>0</sub>Ω)²))', inputs: [['ω<sub>0</sub>', w0, 'rad/s', 6], ['Ω', W, 'rad/s', 6], ['ζ', z, '', 2]], value: 1 / (M * Math.sqrt(Math.pow(w0 * w0 - W * W, 2) + Math.pow(2 * z * w0 * W, 2))) }; },
                 fr: function () { var z = ds.get('zeta'); return { formula: 'f<sub>0</sub> √(1 − 2ζ²) when ζ < 1/√2, else 0 (no peak)', inputs: [['f<sub>0</sub>', ds.get('f0'), 'Hz', 2], ['ζ', z, '', 2]], value: z < Math.SQRT1_2 ? ds.get('f0') * Math.sqrt(1 - 2 * z * z) : 0 }; },
                 h: function () { return { formula: 'the constant H in the code', inputs: [], value: H }; },
-                steps: function () { return { formula: 'T<sub>end</sub> / h', inputs: [['T<sub>end</sub>', TEND, 's', 0], ['h', H, 's', 4]], value: TEND / H }; },
+                steps: function () { return { formula: _t('T<sub>end</sub> / h for RK4 in the browser; 0 for a stored run'), inputs: [['T<sub>end</sub>', TEND, 's', 0], ['h', H, 's', 4]], value: ds.get('run') ? 0 : TEND / H }; },
                 err_max: function () { var xs = ds.get('xs'), xe = ds.get('xex'), e = 0; for (var n = 0; n < NS; n++) e = Math.max(e, Math.abs(xs[n] - xe[n])); return { formula: 'max over n of |x<sub>n</sub> − x<sub>exact, n</sub>|, from the stored arrays', inputs: [['samples', NS, '', 0]], value: e }; },
                 Xm: function () { var xs = ds.get('xs'), ts = ds.get('ts'), xe = ds.get('x_eq'), e = 0; for (var n = 0; n < NS; n++) if (ts[n] >= TEND - 10) e = Math.max(e, Math.abs(xs[n] - xe)); return { formula: 'max |x<sub>n</sub> − x*| over t<sub>n</sub> ≥ 50 s, from the stored array', inputs: [['samples', NS, '', 0], ['x*', xe, 'm', 6]], value: e }; },
                 Gm_drive: function () { return { formula: 'X<sub>measured</sub> / F<sub>0</sub>', inputs: [['X<sub>measured</sub>', ds.get('Xm'), 'm', 6], ['F<sub>0</sub>', ds.get('F0'), 'N', 1]], value: ds.get('F0') > 0 ? ds.get('Xm') / ds.get('F0') : NaN }; },
-                Win: function () { return { formula: 'the same RK4, rerun over the whole run, carrying ∫ F v dt', inputs: [['steps', TEND / H, '', 0]], value: fullReplay().win }; },
-                Wloss: function () { return { formula: 'the same RK4, rerun over the whole run, carrying ∫ c v² dt', inputs: [['steps', TEND / H, '', 0]], value: fullReplay().wloss }; },
+                Win: function () { if (ds.get('run')) return integralCheck(NS - 1, 'Pin', _t('∫ F v dt over the stored samples, by cubics')); return { formula: 'the same RK4, rerun over the whole run, carrying ∫ F v dt', inputs: [['steps', TEND / H, '', 0]], value: fullReplay().win }; },
+                Wloss: function () { if (ds.get('run')) return integralCheck(NS - 1, 'Ploss', _t('∫ c v² dt over the stored samples, by cubics')); return { formula: 'the same RK4, rerun over the whole run, carrying ∫ c v² dt', inputs: [['steps', TEND / H, '', 0]], value: fullReplay().wloss }; },
                 balance: function () { var E = ds.get('Es'), wi = ds.get('Win'), wl = ds.get('Wloss'); return { formula: '|E(T) − E(0) − (W<sub>in</sub> − W<sub>loss</sub>)| / W<sub>in</sub>', inputs: [['E(T)', E[NS - 1], 'J', 6], ['E(0)', E[0], 'J', 6], ['W<sub>in</sub>', wi, 'J', 6], ['W<sub>loss</sub>', wl, 'J', 6]], value: wi > 0 ? Math.abs(E[NS - 1] - E[0] - (wi - wl)) / wi : 0 }; },
                 ts: function (n) { return { formula: 'n · 10 h', inputs: [['n', n, '', 0], ['h', H, 's', 4]], value: n * EVERY * H }; },
-                xs: function (n) { return { formula: 'the same RK4, rerun from t = 0 to sample n', inputs: [['n', n, '', 0], ['h', H, 's', 4]], value: rk4Replay(n).x }; },
-                vs: function (n) { return { formula: 'the same RK4, rerun from t = 0 to sample n', inputs: [['n', n, '', 0], ['h', H, 's', 4]], value: rk4Replay(n).v }; },
+                xs: function (n) { if (ds.get('run')) return storedCheck(n, 'x', 'm', _t('x by RK4 in this browser')); return { formula: 'the same RK4, rerun from t = 0 to sample n', inputs: [['n', n, '', 0], ['h', H, 's', 4]], value: rk4Replay(n).x }; },
+                vs: function (n) { if (ds.get('run')) return storedCheck(n, 'v', 'm/s', _t('v by RK4 in this browser')); return { formula: 'the same RK4, rerun from t = 0 to sample n', inputs: [['n', n, '', 0], ['h', H, 's', 4]], value: rk4Replay(n).v }; },
                 Fs: function (n) { return { formula: 'F<sub>push, n</sub> + u<sub>n</sub>', inputs: [['F<sub>push, n</sub>', ds.get('Fpush')[n], 'N', 6], ['u<sub>n</sub>', ds.get('us')[n], 'N', 6]], value: ds.get('Fpush')[n] + ds.get('us')[n] }; },
                 xqs: function (n) { return { formula: 'F<sub>n</sub> / k', inputs: [['F<sub>n</sub>', ds.get('Fs')[n], 'N', 6], ['k', ds.get('k'), 'N/m', 4]], value: ds.get('Fs')[n] / ds.get('k') }; },
                 ph: function (n) { var q = pAt(n), t = ds.get('ts')[n], crv = q.th !== undefined; return { formula: crv ? 'θ(t<sub>n</sub>) mod 2π, θ = 2π∫f dt' : 'Ω t<sub>n</sub> mod 2π', inputs: crv ? [['θ<sub>n</sub>', q.th, 'rad', 6]] : [['Ω', q.W, 'rad/s', 6], ['t<sub>n</sub>', t, 's', 3]], value: (crv ? q.th : q.W * t) % (2 * Math.PI) }; },
@@ -1834,8 +1941,8 @@
                 Is: function (n) { return { formula: 'F<sub>n</sub> / (Bℓ)', inputs: [['F<sub>n</sub>', ds.get('Fs')[n], 'N', 6], ['Bℓ', ds.get('BL'), 'T·m', 1]], value: ds.get('Fs')[n] / ds.get('BL') }; },
                 Fdamp: function (n) { return { formula: '−c v<sub>n</sub>', inputs: [['c', pAt(n).c, 'kg/s', 6], ['v<sub>n</sub>', ds.get('vs')[n], 'm/s', 6]], value: -pAt(n).c * ds.get('vs')[n] }; },
                 Fspr: function (n) { return { formula: '−k x<sub>n</sub>', inputs: [['k', ds.get('k'), 'N/m', 4], ['x<sub>n</sub>', ds.get('xs')[n], 'm', 6]], value: -ds.get('k') * ds.get('xs')[n] }; },
-                Wc: function (n) { return { formula: 'the same RK4, rerun from t = 0 to sample n, carrying ∫ F v dt', inputs: [['n', n, '', 0], ['h', H, 's', 4]], value: rk4Replay(n).win }; },
-                Qc: function (n) { return { formula: 'the same RK4, rerun from t = 0 to sample n, carrying ∫ c v² dt', inputs: [['n', n, '', 0], ['h', H, 's', 4]], value: rk4Replay(n).wloss }; },
+                Wc: function (n) { if (ds.get('run')) return integralCheck(n, 'Pin', _t('∫ F v dt over the stored samples, by cubics')); return { formula: 'the same RK4, rerun from t = 0 to sample n, carrying ∫ F v dt', inputs: [['n', n, '', 0], ['h', H, 's', 4]], value: rk4Replay(n).win }; },
+                Qc: function (n) { if (ds.get('run')) return integralCheck(n, 'Ploss', _t('∫ c v² dt over the stored samples, by cubics')); return { formula: 'the same RK4, rerun from t = 0 to sample n, carrying ∫ c v² dt', inputs: [['n', n, '', 0], ['h', H, 's', 4]], value: rk4Replay(n).wloss }; },
                 Ploss: function (n) { return { formula: 'c v<sub>n</sub>²', inputs: [['c', pAt(n).c, 'kg/s', 6], ['v<sub>n</sub>', ds.get('vs')[n], 'm/s', 6]], value: pAt(n).c * ds.get('vs')[n] * ds.get('vs')[n] }; },
                 xex: function (n) { if (ds.get('sc_on')) return { formula: _t('none: under a curve there is no closed-form solution, so the stored x_exact is NaN'), inputs: [], value: NaN }; if (ds.get('ctrl_on')) { var tmp = new Float64Array(n + 1); exactClosed(loopParams(), ds.get('ts').subarray(0, n + 1), tmp); return { formula: 'x* + X cos(Ωt − φ) + [e<sup>At</sup>(y(0) − y* − y<sub>p</sub>(0))]<sub>x</sub>, recomputed with exactClosed() up to sample n', inputs: [['t<sub>n</sub>', ds.get('ts')[n], 's', 3], ['x*', ds.get('x_eq'), 'm', 6], ['X', ds.get('X'), 'm', 6], ['φ', ds.get('phi'), 'rad', 6]], value: tmp[n] }; } return { formula: 'X cos(Ωt − φ) + e<sup>−ζω₀t</sup>(C₁ cos ω<sub>d</sub>t + C₂ sin ω<sub>d</sub>t)', inputs: [['t<sub>n</sub>', ds.get('ts')[n], 's', 3], ['X', ds.get('X'), 'm', 6], ['φ', ds.get('phi'), 'rad', 6]], value: exact(ds.get('ts')[n], ds.get('omega0'), ds.get('zeta'), ds.get('Omega'), { X: ds.get('X'), phi: ds.get('phi') }, ds.get('x0'), ds.get('v0')) }; },
                 i_now: function () { return { formula: 'round(t<sub>play</sub> / 10h), at most 6000', inputs: [['t<sub>play</sub>', ds.get('t_play'), 's', 4]], value: Math.min(NS - 1, Math.max(0, Math.round(ds.get('t_play') / (EVERY * H)))) }; },
@@ -1848,7 +1955,7 @@
                 px_per_m: function () { return { formula: 'A<sub>px</sub> / span', inputs: [['A<sub>px</sub>', ds.get('amp_px'), 'css px', 2], ['span', ds.get('span'), 'm', 6]], value: ds.get('amp_px') / ds.get('span') }; },
                 xmax_prev: function () { var xp = ds.get('xs_prev'), e = 0; if (ds.get('has_prev')) { e = 1e-9; for (var n = 0; n < NS; n++) e = Math.max(e, Math.abs(xp[n])); } return { formula: 'max |x<sub>n</sub><sup>prev</sup>| over the previous run, from the stored array (0 if none)', inputs: [['samples', NS, '', 0]], value: e }; },
                 ratio: function () { return { formula: 'max |x| / max |x<sup>prev</sup>|', inputs: [['max |x|', ds.get('xmax'), 'm', 6], ['max |x<sup>prev</sup>|', ds.get('xmax_prev'), 'm', 6]], value: ds.get('has_prev') && ds.get('xmax_prev') > 0 ? ds.get('xmax') / ds.get('xmax_prev') : NaN }; },
-                xs_prev: function (n) { return { formula: 'the same RK4, rerun from t = 0 to sample n with the previous run’s settings', inputs: [['n', n, '', 0], ['f<sub>0</sub><sup>prev</sup>', ds.get('prev_f0'), 'Hz', 2], ['ζ<sup>prev</sup>', ds.get('prev_zeta'), '', 2], ['F<sub>0</sub><sup>prev</sup>', ds.get('prev_F0'), 'N', 1], ['f<sup>prev</sup>', ds.get('prev_fd'), 'Hz', 2]], value: ds.get('has_prev') ? rk4Replay(n, prevParams(), prevCurve()).x : 0 }; },
+                xs_prev: function (n) { if (ds.get('has_prev') && prevStored) return { formula: _t('the previous run’s stored table at sample n'), inputs: [['n', n, '', 0], [_t('x by RK4 in this browser'), rk4Replay(n, prevParams(), prevCurve()).x, 'm', 6]], value: n === 0 ? ds.get('prev_x0') : storedState(prevStored, n * EVERY * H).x }; return { formula: 'the same RK4, rerun from t = 0 to sample n with the previous run’s settings', inputs: [['n', n, '', 0], ['f<sub>0</sub><sup>prev</sup>', ds.get('prev_f0'), 'Hz', 2], ['ζ<sup>prev</sup>', ds.get('prev_zeta'), '', 2], ['F<sub>0</sub><sup>prev</sup>', ds.get('prev_F0'), 'N', 1], ['f<sup>prev</sup>', ds.get('prev_fd'), 'Hz', 2]], value: ds.get('has_prev') ? rk4Replay(n, prevParams(), prevCurve()).x : 0 }; },
                 ghost_px: function () { var n = ds.get('i_now'); return { formula: 'x<sub>eq</sub> + x<sub>n</sub><sup>prev</sup> · px/m, n = n<sub>now</sub>', inputs: [['x<sub>eq</sub>', ds.get('eq_px'), 'css px', 1], ['x<sub>n</sub><sup>prev</sup>', ds.get('xs_prev')[n], 'm', 6], ['px/m', ds.get('px_per_m'), '', 4]], value: ds.get('eq_px') + ds.get('xs_prev')[n] * ds.get('px_per_m') }; },
                 block_px: function () { return { formula: 'x<sub>eq</sub> + x · px/m', inputs: [['x<sub>eq</sub>', ds.get('eq_px'), 'css px', 1], ['x', ds.get('x_now'), 'm', 6], ['px/m', ds.get('px_per_m'), '', 4]], value: ds.get('eq_px') + ds.get('x_now') * ds.get('px_per_m') }; },
                 win_T: function () { return { formula: 'clamp(4/f, 6 s, 20 s)', inputs: [['f', ds.get('fd'), 'Hz', 2]], value: Math.min(20, Math.max(6, 4 / ds.get('fd'))) }; },
@@ -1916,7 +2023,7 @@
                 columns: ['x_now', 'v_now', 'u_now', 'F_now', 'Fc_now', 'Fk_now', 'E_now', 'Pin_now'], point: function () { return { what: 'block' }; },
                 blocked: function () { return ds.get('t_play') + 1 / ds.get('fd') > TEND ? _t('the stored run ends before one more drive period; press From t = 0') : null; } }),
             play: function () { clk.set(true); },
-            about: _t('Nothing on this page is computed while you watch. The run is solved once, with RK4 at h = 1 ms on the state (x, v, z), where z = ∫(r − x) dt is the controller’s memory, and every tenth state is stored together with the outside push, the controller’s three parts and their sum u, the coil’s force F = F<sub>push</sub> + u and its current I = F/(Bℓ), the forces of damper and spring, the energy, the two powers, the coil’s work and the damper’s heat so far, and the exact solution. Each frame draws the stored sample nearest to the playback time, without interpolation; the only arithmetic in the drawing turns metres, seconds, newtons and joules into pixels, with the scales listed under Drawing. The window chart draws every stored sample between its edges; the strip of the whole run draws about two samples per screen pixel. The mechanism has one scale, px/m = A<sub>px</sub> / span, and the force arrows follow it: a force is drawn twice as long as the stretch F/k it would cause, px/N = 2 (px/m)/k. The span is kept from one Solve to the next and widens only when a run needs more room, so a run with more damping or less force swings visibly less than the outlined previous run; Fit scale sets the span to the present run. At instants when the previous run lies outside the span, its outlined block is left out. The oil of the damper is shaded by P<sub>loss</sub> / max P<sub>loss</sub>, the heat it makes at this instant relative to the most it makes in the run. The magnet, the coil’s size and the current source are schematic; the coil’s position is the block’s. The energy bars are scaled to the largest of the three energies over the run, and the controller’s bars to the largest of its forces, so both compare values within a run, not between runs. An unstable loop is solved until |x| passes 1000 m; the rest of the run holds that last state, and the readout names the time. While you hold the block, nothing is stored: the values on screen are your hand’s position, its speed smoothed over about 50 ms, the controller’s force for that state and its memory, added up in wall-clock time; the hand’s force leaves out the m ẍ of your hand’s own jerks. When you let go, that state is the start x(0), ẋ(0), z(0) of a new stored run. The force profile draws the same window of the run as the x chart; the frequency response draws the linear view from an even grid of 1281 frequencies (0.00125 Hz apart, fine enough for the sharpest peak, ζ = 0.01) and the Bode view from 241 log-spaced ones. The phase portrait draws the stored rows (x, ẋ) as they are; its arrows have one fixed length on screen and show only the direction of the stored free flow, and with integral action they are the slice z = z* of a three-dimensional flow.') + ' ' + _t('With a parameter curve the run is solved the same way, but the curve’s knob is read at every RK4 stage, at t, t + h/2 and t + h; for the drive frequency the push is F₀ cos θ with θ = 2π∫f dt, so the wave never jumps. The solver uses p(t) itself, and the slider shows it. What belongs to a steady drive is that of t = 0 (X, φ, the steady orbit, the Bode marker) or is not drawn (the dashed ±X lines), and x_exact is NaN: there is no closed form to grade against, though the books of energy and force still close.')
+            about: _t('Nothing on this page is computed while you watch. The free motion of the oscillator was computed once on Kaggle, on a grid of two dimensionless numbers; after Solve the page fetches the 16 grid points around your settings, checks them by SHA-256, blends them, adds the steady swing and stores the state every 10 ms, with the controller’s memory z = ∫(r − x) dt, together with the outside push, the controller’s three parts and their sum u, the coil’s force F = F<sub>push</sub> + u and its current I = F/(Bℓ), the forces of damper and spring, the energy, the two powers, the coil’s work and the damper’s heat so far, and, only to measure the difference, the exact solution. The blend differs from the exact solution by up to a few parts in 10⁴, so the books of energy close to 10⁻⁷ to 10⁻², not to rounding. Each frame draws the stored sample nearest to the playback time, without interpolation; the only arithmetic in the drawing turns metres, seconds, newtons and joules into pixels, with the scales listed under Drawing. The window chart draws every stored sample between its edges; the strip of the whole run draws about two samples per screen pixel. The mechanism has one scale, px/m = A<sub>px</sub> / span, and the force arrows follow it: a force is drawn twice as long as the stretch F/k it would cause, px/N = 2 (px/m)/k. The span is kept from one Solve to the next and widens only when a run needs more room, so a run with more damping or less force swings visibly less than the outlined previous run; Fit scale sets the span to the present run. At instants when the previous run lies outside the span, its outlined block is left out. The oil of the damper is shaded by P<sub>loss</sub> / max P<sub>loss</sub>, the heat it makes at this instant relative to the most it makes in the run. The magnet, the coil’s size and the current source are schematic; the coil’s position is the block’s. The energy bars are scaled to the largest of the three energies over the run, and the controller’s bars to the largest of its forces, so both compare values within a run, not between runs. Growing motion is not stored: the browser solves it with RK4 until |x| passes 1000 m; the rest of the run holds that last state, and the readout names the time. While you hold the block, nothing is stored: the values on screen are your hand’s position, its speed smoothed over about 50 ms, the controller’s force for that state and its memory, added up in wall-clock time; the hand’s force leaves out the m ẍ of your hand’s own jerks. When you let go, that state is the start x(0), ẋ(0), z(0) of a new stored run. The force profile draws the same window of the run as the x chart; the frequency response draws the linear view from an even grid of 1281 frequencies (0.00125 Hz apart, fine enough for the sharpest peak, ζ = 0.01) and the Bode view from 241 log-spaced ones. The phase portrait draws the stored rows (x, ẋ) as they are; its arrows have one fixed length on screen and show only the direction of the stored free flow, and with integral action they are the slice z = z* of a three-dimensional flow.') + ' ' + _t('With a parameter curve the run is solved in your browser with RK4 at h = 1 ms, but the curve’s knob is read at every RK4 stage, at t, t + h/2 and t + h; for the drive frequency the push is F₀ cos θ with θ = 2π∫f dt, so the wave never jumps. The solver uses p(t) itself, and the slider shows it. What belongs to a steady drive is that of t = 0 (X, φ, the steady orbit, the Bode marker) or is not drawn (the dashed ±X lines), and x_exact is NaN: there is no closed form to grade against, though the books of energy and force still close.')
 
 
         }; Sim.data.curve = curve;   // the ledger adds the curve to the panel (scripts/ledger/driven-oscillator.js)

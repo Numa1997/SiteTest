@@ -43,6 +43,7 @@
                     return index(gen, idx).then(function (table) { return Promise.all(ks.map(function (k) { return block(gen, pack, table, k); })); });
                 });
             },
+            file: function (name) { return open().then(function (gen) { return index(gen, name); }); },   // a whole file of the run, checked
             run: function () { return address; },
             fail: function (err) { window.SimData.fail(host, err.message); }
         };
