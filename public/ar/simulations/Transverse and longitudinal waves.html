@@ -13,10 +13,11 @@
     <link rel="stylesheet" href="../../styles/data.rtl.css">
     <link rel="stylesheet" href="../../styles/fold.rtl.css"><link rel="stylesheet" href="../../styles/i18n.css"><script src="../../scripts/flip.js"></script><link rel="alternate" hreflang="en" href="https://phyeinusul.com/simulations/Transverse and longitudinal waves.html" /><link rel="alternate" hreflang="de" href="https://phyeinusul.com/de/simulations/Transverse and longitudinal waves.html" /><link rel="alternate" hreflang="ar" href="https://phyeinusul.com/ar/simulations/Transverse and longitudinal waves.html" /><link rel="alternate" hreflang="x-default" href="https://phyeinusul.com/simulations/Transverse and longitudinal waves.html" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a1f2b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f1ea'%3EN%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../styles/finder.css" data-played="transverse_longitudinal">
 
     <link rel="stylesheet" href="../../fonts/arabic.css" />
     <script src="../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/Transverse and longitudinal waves.html, commit c61756ab" />
+    <meta name="translated-from" content="English public/simulations/Transverse and longitudinal waves.html, commit 55a054d+" />
   </head>
 <body>
     <header class="sim-top">
@@ -681,12 +682,12 @@
 
                     <section class="psec" id="p-frame">
                         <h3><span class="psec__n">07</span>كيف تحسب الصفحة الإطار</h3>
-                        <p>لأن الحلّ (1) معلوم تمامًا،‏ فالصفحة لا تحلّ شيئًا خطوة بخطوة. وكل إطار يحسب الصيغة من جديد عند كل جسيم،‏ فلا يتراكم خطأ في شكل الموجة؛ ولا يبقى إلا خطأ التدوير في حساب الفاصلة العائمة ذات الدقة المضاعفة. والكمية الوحيدة التي تُحمل من إطار إلى آخر هي طور المصدر،‏</p>
+                        <p>لأن الحلّ (1) معلوم تمامًا،‏ فلا حاجة إلى حلّ أيّ شيء خطوة بخطوة. حُسب جيب وجيب تمام \(kX\) لكل جسيم،‏ وللطور \(\omega t\) عند 3600 نقطة من الدور،‏ مرة واحدة على Kaggle؛ وكل إطار يركّبهما،‏ \(\sin(kX-\omega t) = \sin kX\cos\omega t - \cos kX\sin\omega t,\) ويقرأ جدول الطور بين نقاطه بخطأ لا يتجاوز \(4\times10^{-7}\) في الجيب. فلا يتراكم خطأ في شكل الموجة. والكمية الوحيدة التي تُحمل من إطار إلى آخر هي طور المصدر،‏</p>
                         \[ \omega t \;\leftarrow\; \omega t + 2\pi f\,\Delta t , \tag{16} \]
                         <p>حيث \(\Delta t\) الزمن الحقيقي المنقضي منذ الإطار السابق. وإن جُمع الطور تراكميًا،‏ بدلًا من حسابه على أنه \(2\pi f t\) من الساعة،‏ بقيت الموجة متصلة عند تحريك منزلق <em>التردد</em>: فلا يتغيّر إلا معدل نمو الطور. ولو حُسب الطور على أنه \(2\pi f t\) لقفز طور كل جسيم بمقدار \(2\pi\,\Delta f\,t,\) وهي قفزة تكبر مع زمن التشغيل المنقضي. أما تحريك منزلق <em>طول الموجة</em> فيغيّر \(k\) فورًا. ثم يُعاد رسم النمط ممدودًا حول الطرف الأيسر للصف،‏ \(X = 0,\) الذي لا يتعلّق طوره \(-\omega t\) بـ⁠\(k.\)</p>
                         <ul>
                             <li>عند الإيقاف المؤقت تكون \(\Delta t = 0\) ويبقى الطور ثابتًا. والإطار الذي يستغرق أكثر من \(0.05\ \mathrm{s}\) يُحسب كأنه \(0.05\ \mathrm{s},\) فبعد التعثّر تستأنف الموجة سيرها بدل أن تقفز إلى الأمام؛ وعند أعلى تردد،‏ \(2\ \mathrm{Hz},\) يحدّ هذا الخطوة بـ⁠\(2\pi \times 2 \times 0.05 = 0.63\ \mathrm{rad}\) في كل إطار.</li>
-                            <li>في كل إطار تحسب الصفحة،‏ لكل جسيم من الجسيمات \(N\)،‏ موضع السكون \(X_i = i \cdot 640/(N - 1)\) والطور؛ و⁠\(\xi\) و⁠\(u\) للصف العلوي؛ والإزاحة والموضع والسرعة والكثافة (10) والتظليل للصف السفلي. ويُكتب كل عدد في مخزن بيانات الصفحة عند السطر الذي يحسبه؛ و<em>لوحة البيانات</em> تقرأه من هناك ولا تعيد حساب شيء.</li>
+                            <li>في كل إطار تقرأ الصفحة أو تركّب،‏ لكل جسيم من الجسيمات \(N\)،‏ موضع السكون \(X_i = i \cdot 640/(N - 1)\) والطور؛ و⁠\(\xi\) و⁠\(u\) للصف العلوي؛ والإزاحة والموضع والسرعة والكثافة (10) والتظليل للصف السفلي. ويُكتب كل عدد في مخزن بيانات الصفحة عند السطر الذي يحسبه؛ و<em>لوحة البيانات</em> تقرأه من هناك ولا تعيد حساب شيء.</li>
                             <li>على جهاز ضُبط على تقليل الحركة،‏ تبدأ الساعة متوقفة.</li>
                         </ul>
                     </section>
@@ -701,7 +702,7 @@
                             <li>الصف السفلي: كل جسيم قرص نصف قطره \(4\ \mathrm{px}\) على عمود رأسي ارتفاعه \(56\ \mathrm{px}\)،‏ ليُقرأ التزاحم بوصفه كثافة. وحين يكون <em>تتبّع جسيم واحد</em> و<em>أوضاع التوازن</em> مفعّلين معًا،‏ يصل خطٌّ وردي الجسيم المتتبَّع بعلامة موضع سكونه.</li>
                             <li>خلف الصف السفلي شريط ارتفاعه \(68\ \mathrm{px}\)،‏ مصبوغ بلون عنابي بعتامة \(0.03 + 0.2\max(0,\,{-\cos(kX - \omega t)}),\) وتُحدَّد هذه العتامة عند 65 نقطة،‏ واحدة كل \(10\ \mathrm{px}\) من الوسط،‏ وتُستكمل خطيًا بينها. وتقع مثلثات التضاغط فوق الشريط.</li>
                         </ul>
-                        <p><strong>حين يختلف الرسم عن الأرقام المخزّنة.</strong> التظليل مؤشّر إلى مواضع التضاغطات،‏ وليس رسمًا للكثافة. وهو يتبع \(\max(0,\,{-\cos(kX - \omega t)}),\) وهو متماثل ويتوقف عند عتامة 0.23،‏ بينما الكثافة المخزّنة (10) غير متماثلة: 3.88 عند مراكز التضاغط و0.574 في التخلخلات بالإعدادات الافتراضية (الشكل 4). ويُرسم التظليل بحسب موضع السكون \(X\) وتُرسم الجسيمات بحسب \(X + \xi;\) ويتفقان عند مراكز التضاغط حيث \(\xi = 0.\) والصورة الأمينة للكثافة هي تزاحم الأعمدة نفسها. ويُرسم المنحنى العنابي والتظليل عبر نقاط عيّنة إضافية ليست جسيمات ولا تُخزَّن،‏ أما كل جسيم فيُرسم عند موضعه على الشاشة المخزَّن له بالضبط.</p>
+                        <p><strong>حين يختلف الرسم عن الأرقام المخزّنة.</strong> التظليل مؤشّر إلى مواضع التضاغطات،‏ وليس رسمًا للكثافة. وهو يتبع \(\max(0,\,{-\cos(kX - \omega t)}),\) وهو متماثل ويتوقف عند عتامة 0.23،‏ بينما الكثافة المخزّنة (10) غير متماثلة: 3.88 عند مراكز التضاغط و0.574 في التخلخلات بالإعدادات الافتراضية (الشكل 4). ويُرسم التظليل بحسب موضع السكون \(X\) وتُرسم الجسيمات بحسب \(X + \xi;\) ويتفقان عند مراكز التضاغط حيث \(\xi = 0.\) والصورة الأمينة للكثافة هي تزاحم الأعمدة نفسها. ويُرسم المنحنى العنابي والتظليل عبر نقاط عيّنة إضافية ليست جسيمات،‏ أما كل جسيم فيُرسم عند موضعه على الشاشة المخزَّن له بالضبط.</p>
                     </section>
 
                     <section class="psec" id="p-limits">
@@ -736,6 +737,10 @@
     <script src="../../scripts/fold.js"></script>
     <script src="../../scripts/sim.js"></script>
     <script src="../../scripts/dataset.js"></script><script src="../../scripts/curve.js"></script>
+    <script src="../../scripts/simdata.js" data-played="transverse_longitudinal"></script>
+    <script src="../../scripts/finder.js" data-played="transverse_longitudinal"></script>
+    <script src="../../scripts/player.js" data-played="transverse_longitudinal"></script>
+    <script src="../../scripts/sheets/transverse_longitudinal.js" data-played="transverse_longitudinal"></script>
     <script>
     (function () {
         'use strict';
@@ -753,22 +758,22 @@
         ds.var('f', [], 'float', { symbol: 'f', units: 'Hz', long_name: 'frequency', computed_in: 'freq slider', digits: 2 });
         ds.var('lambda', [], 'float', { symbol: 'λ', units: 'px', long_name: 'wavelength', computed_in: 'lambda slider', digits: 1 });
         ds.var('N', [], 'int', { symbol: 'N', long_name: 'particles in each row', computed_in: 'count slider', digits: 0 });
-        ds.var('k', [], 'float', { symbol: 'k', units: 'rad/px', long_name: 'wave number', computed_in: 'readouts()', formula: 'k = 2π / λ', digits: 5 });
-        ds.var('omega', [], 'float', { symbol: 'ω', units: 'rad/s', long_name: 'angular frequency', computed_in: 'readouts()', formula: 'ω = 2π f', digits: 4 });
-        ds.var('T', [], 'float', { symbol: 'T', units: 's', long_name: 'period', computed_in: 'readouts()', formula: 'T = 1 / f', digits: 3 });
+        ds.var('k', [], 'float', { symbol: 'k', units: 'rad/px', long_name: 'wave number', computed_in: 'stored: kx file, computed on Kaggle', formula: 'k = 2π / λ', digits: 5 });
+        ds.var('omega', [], 'float', { symbol: 'ω', units: 'rad/s', long_name: 'angular frequency', computed_in: 'stored: common.bin, computed on Kaggle', formula: 'ω = 2π f', digits: 4 });
+        ds.var('T', [], 'float', { symbol: 'T', units: 's', long_name: 'period', computed_in: 'stored: common.bin, computed on Kaggle', formula: 'T = 1 / f', digits: 3 });
         ds.var('v', [], 'float', { symbol: 'v', units: 'px/s', long_name: 'wave speed, the same for both rows', computed_in: 'readouts()', formula: 'v = f λ', digits: 1 });
-        ds.var('L_over_lam', [], 'float', { symbol: 'L/λ', long_name: 'wavelengths along the medium', computed_in: 'readouts()', formula: '640 / λ', digits: 3 });
-        ds.var('AL', [], 'float', { symbol: 'A<sub>L</sub>', units: 'px', long_name: 'longitudinal amplitude, capped so particles never pass each other', computed_in: 'longAmp(), in readouts()', formula: 'min(A, 0.8 λ / 2π)', digits: 2 });
+        ds.var('L_over_lam', [], 'float', { symbol: 'L/λ', long_name: 'wavelengths along the medium', computed_in: 'stored: kx file, computed on Kaggle', formula: '640 / λ', digits: 3 });
+        ds.var('AL', [], 'float', { symbol: 'A<sub>L</sub>', units: 'px', long_name: 'longitudinal amplitude, capped so particles never pass each other', computed_in: 'longAmp(): the smaller of A and the stored cap', formula: 'min(A, 0.8 λ / 2π)', digits: 2 });
         ds.var('cap', [], 'bool', { symbol: 'cap active', long_name: 'the longitudinal amplitude is capped', computed_in: 'readouts()', formula: 'A<sub>L</sub> < A' });
         ds.var('Ak', [], 'float', { symbol: 'Ak', long_name: 'largest slope of the transverse string', computed_in: 'readouts()', formula: 'A k', digits: 4 });
-        ds.var('ALk', [], 'float', { symbol: 'A<sub>L</sub>k', long_name: 'largest strain of the longitudinal row, below 1', computed_in: 'readouts()', formula: 'A<sub>L</sub> k', digits: 4 }); ds.var('rho_max', [], 'float', { symbol: 'ρ<sub>max</sub>/ρ₀', long_name: 'densest point of the longitudinal row, at the compression centres', computed_in: 'readouts()', formula: '1 / (1 − A<sub>L</sub>k)', digits: 3 }); ds.var('rho_min', [], 'float', { symbol: 'ρ<sub>min</sub>/ρ₀', long_name: 'thinnest point of the longitudinal row, in the rarefactions', computed_in: 'readouts()', formula: '1 / (1 + A<sub>L</sub>k)', digits: 3 }); ds.var('slope_deg', [], 'float', { symbol: 'θ<sub>max</sub>', units: '°', long_name: 'steepest angle of the transverse string', computed_in: 'readouts()', formula: 'atan(A k)', digits: 1 });
+        ds.var('ALk', [], 'float', { symbol: 'A<sub>L</sub>k', long_name: 'largest strain of the longitudinal row, below 1', computed_in: 'readouts()', formula: 'A<sub>L</sub> k', digits: 4 }); ds.var('rho_max', [], 'float', { symbol: 'ρ<sub>max</sub>/ρ₀', long_name: 'densest point of the longitudinal row, at the compression centres', computed_in: 'readouts()', formula: '1 / (1 − A<sub>L</sub>k)', digits: 3 }); ds.var('rho_min', [], 'float', { symbol: 'ρ<sub>min</sub>/ρ₀', long_name: 'thinnest point of the longitudinal row, in the rarefactions', computed_in: 'readouts()', formula: '1 / (1 + A<sub>L</sub>k)', digits: 3 }); ds.var('slope_deg', [], 'float', { symbol: 'θ<sub>max</sub>', units: '°', long_name: 'steepest angle of the transverse string', computed_in: 'stored: kx file, computed on Kaggle', formula: 'atan(A k)', digits: 1 });
         ds.var('Aomega', [], 'float', { symbol: 'Aω', units: 'px/s', long_name: 'largest particle speed, transverse row', computed_in: 'readouts()', formula: 'A ω', digits: 2 });
         ds.var('t', [], 'float', { symbol: 't', units: 's', long_name: 'play time since the page opened', computed_in: 'Sim.clock', digits: 2, source: 'The clock adds each frame’s Δt while playing.' });
         ds.var('omegaT', [], 'float', { symbol: 'ωt', units: 'rad', long_name: 'phase of the source', computed_in: 'Sim.clock callback', formula: 'ωt ← ωt + 2π f Δt', digits: 3, source: 'Accumulated frame by frame.' });
         ds.var('periods', [], 'float', { symbol: 'ωt / 2π', long_name: 'periods completed', computed_in: 'Sim.clock callback', formula: 'ωt / 2π', digits: 2 });
         ds.var('follow', [], 'int', { symbol: 'i<sub>follow</sub>', long_name: 'index of the followed particle, the middle one', computed_in: 'draw()', formula: 'floor((N − 1) / 2)', digits: 0 });
         ds.dim('p', 0);
-        ds.coord('X', 'p', Float64Array, { symbol: 'X', units: 'px', long_name: 'rest position of each particle', computed_in: 'draw()', formula: 'X = i · 640 / (N − 1)', digits: 1, updates: 'every frame' });
+        ds.coord('X', 'p', Float64Array, { symbol: 'X', units: 'px', long_name: 'rest position of each particle', computed_in: 'stored: common.bin, computed on Kaggle', formula: 'X = i · 640 / (N − 1)', digits: 1, updates: 'every frame' });
         ds.var('phase', ['p'], Float64Array, { symbol: 'kX − ωt', units: 'rad', long_name: 'phase of each particle', computed_in: 'draw()', formula: 'k X − ωt', digits: 3, updates: 'every frame' });
         ds.var('xi', ['p'], Float64Array, { symbol: 'ξ', units: 'px', long_name: 'transverse displacement', computed_in: 'draw(), transverse loop', formula: 'ξ = A sin(kX − ωt)', digits: 2, updates: 'every frame' });
         ds.var('vxi', ['p'], Float64Array, { symbol: '∂ξ/∂t', units: 'px/s', long_name: 'transverse velocity', computed_in: 'draw(), transverse loop', formula: '−A ω cos(kX − ωt)', digits: 1, updates: 'every frame' });
@@ -798,21 +803,36 @@
         var amp = Sim.slider('amp', { format: function (v) { return v.toFixed(0) + ' px'; }, onInput: readouts });
         var freq = Sim.slider('freq', { format: function (v) { return v.toFixed(2) + ' Hz'; }, onInput: readouts });
         var lambda = Sim.slider('lambda', { format: function (v) { return v.toFixed(1) + ' px'; }, onInput: readouts });
-        var count = Sim.slider('count', { format: function (v) { return String(v); } }); var curve = Sim.curve({ ds: ds, after: document.querySelector('.sim__grid > .panel').querySelectorAll('.panel__group')[1], knobs: [{ id: 'amp', slider: amp, name: _t('Amplitude A'), symbol: 'A', units: 'px', digits: 0 }, { id: 'freq', slider: freq, name: _t('Frequency f'), symbol: 'f', units: 'Hz', digits: 2 }, { id: 'lambda', slider: lambda, name: _t('Wavelength λ'), symbol: 'λ', units: 'px', digits: 1 }, { id: 'count', steps: true, slider: count, name: _t('Particles'), symbol: 'N', units: '', digits: 0 }], examples: [{ knob: 'amp', shape: 'jerk', from: 5, to: 40, T: 10, set: {lambda:220}, name: _t('Exercise 5.1: the lower row hits its cap'), why: _t('Exercise 5.1 as a curve, at λ = 220 px: the amplitude grows from 5 to 40 px along a minimum-jerk S-curve. The upper row just grows taller. The lower row crowds harder. By equation (10) its densest point is 1/(1 − A<sub>L</sub>k) times the rest density: 1.17 at A = 5 px, with the thinnest at 0.875, almost even. At 29 px, 6 s in, the cap (12) holds the lower row at A<sub>L</sub> = 28 px, where A<sub>L</sub>k = 0.8. Then the densest point is 5 and the thinnest 0.56, where the small-wave rule 1 ± A<sub>L</sub>k would say 1.8 and 0.2. The upper row climbs on to a slope of Ak = 1.14, or 49°, far past the small slopes of equation (4).') }, { knob: 'lambda', shape: 'inv', from: 400, to: 100, T: 30, set: {amp:26,freq:0.5}, name: _t('Shorter and steeper, at a steady rate'), why: _t('λ falls from 400 to 100 px so that k = 2π/λ grows at a steady rate, and with it the string’s steepest slope Ak (equation 3), from 0.41 to 1.63. The period stays 2 s and the top particle speed Aω stays 81.7 px/s, while the wave slows from v = 200 to 50 px/s (Exercise 3.1). Near 163 px, just before halfway, Ak passes 1: the upper particles now move faster than the pattern. The lower ones may not outrun it (§5): from about 204 px the cap (12) shrinks A<sub>L</sub>, to 12.7 px at the end. The pattern stretches about the left end (§7): crests enter there once a period but leave on the right only every 2.9 s, so the row fills from 1.6 to 6.4 wavelengths.') }, { knob: 'freq', shape: 'exp', from: 0.5, to: 2, T: 16, set: {lambda:220,amp:26}, name: _t('A frequency sweep: the pace changes, the shape does not'), why: _t('The frequency doubles every 8 s, from 0.5 to 2 Hz: the exponential sweep acousticians play through a room (Farina). The page adds up the phase frame by frame (equation 16), so the wave never jumps; in 16 s the source makes 17.3 cycles. The shape stays: a snapshot of (1) holds k, not ω, so the crests stay 220 px apart and the densest compression stays 3.88 times the rest density. The pace rises all together: the period falls from 2 to 0.5 s, v = fλ rises from 110 to 440 px/s and the top particle speed Aω from 81.7 to 327 px/s, so Aω/v = Ak stays 0.743 (equation 3). Here every particle hears the new frequency at once; on a real string it would travel out from the source (§4.4).') }, { knob: 'count', shape: 'line', from: 26, to: 10, T: 16, set: {lambda:100,freq:0.5}, name: _t('Too few particles: the dots tell a different story'), why: _t('The particles are only samples of the medium. Here λ = 100 px and their number falls from 26 to 10. Sampling needs more than two samples per wavelength (Shannon, 1949). With 14 particles, 49.2 px apart, the dots still show the wave. From 13 on (53.3 px apart, 12.5 s in) each particle lags its left neighbour by more than half a cycle, which looks just like leading by less: the dots seem to make a wave running left. In the lower row the bars crowd into a longer wave that runs left, 246 px long at 10 particles, while the tint and the triangles still run right at 50 px/s. The stored numbers stay exact; only the eye is fooled.') }], play: function () { clk.set(true); }, playing: function () { return clk.playing; }, extra: function () { return _t('v = {v} px/s', { v: Math.round(ds.get('v')) }) + (ds.get('cap') ? _t(' · lower row capped') : ''); } });
+        var count = Sim.slider('count', { format: function (v) { return String(v); } }); var curve = Sim.curve({ ds: ds, after: document.querySelector('.sim__grid > .panel').querySelectorAll('.panel__group')[1], knobs: [{ id: 'amp', steps: true, slider: amp, name: _t('Amplitude A'), symbol: 'A', units: 'px', digits: 0 }, { id: 'freq', steps: true, slider: freq, name: _t('Frequency f'), symbol: 'f', units: 'Hz', digits: 2 }, { id: 'lambda', steps: true, slider: lambda, name: _t('Wavelength λ'), symbol: 'λ', units: 'px', digits: 1 }, { id: 'count', steps: true, slider: count, name: _t('Particles'), symbol: 'N', units: '', digits: 0 }], examples: [{ knob: 'amp', shape: 'jerk', from: 5, to: 40, T: 10, set: {lambda:220}, name: _t('Exercise 5.1: the lower row hits its cap'), why: _t('Exercise 5.1 as a curve, at λ = 220 px: the amplitude grows from 5 to 40 px along a minimum-jerk S-curve. The upper row just grows taller. The lower row crowds harder. By equation (10) its densest point is 1/(1 − A<sub>L</sub>k) times the rest density: 1.17 at A = 5 px, with the thinnest at 0.875, almost even. At 29 px, 6 s in, the cap (12) holds the lower row at A<sub>L</sub> = 28 px, where A<sub>L</sub>k = 0.8. Then the densest point is 5 and the thinnest 0.56, where the small-wave rule 1 ± A<sub>L</sub>k would say 1.8 and 0.2. The upper row climbs on to a slope of Ak = 1.14, or 49°, far past the small slopes of equation (4).') }, { knob: 'lambda', shape: 'inv', from: 400, to: 100, T: 30, set: {amp:26,freq:0.5}, name: _t('Shorter and steeper, at a steady rate'), why: _t('λ falls from 400 to 100 px so that k = 2π/λ grows at a steady rate, and with it the string’s steepest slope Ak (equation 3), from 0.41 to 1.63. The period stays 2 s and the top particle speed Aω stays 81.7 px/s, while the wave slows from v = 200 to 50 px/s (Exercise 3.1). Near 163 px, just before halfway, Ak passes 1: the upper particles now move faster than the pattern. The lower ones may not outrun it (§5): from about 204 px the cap (12) shrinks A<sub>L</sub>, to 12.7 px at the end. The pattern stretches about the left end (§7): crests enter there once a period but leave on the right only every 2.9 s, so the row fills from 1.6 to 6.4 wavelengths.') }, { knob: 'freq', shape: 'exp', from: 0.5, to: 2, T: 16, set: {lambda:220,amp:26}, name: _t('A frequency sweep: the pace changes, the shape does not'), why: _t('The frequency doubles every 8 s, from 0.5 to 2 Hz: the exponential sweep acousticians play through a room (Farina). The page adds up the phase frame by frame (equation 16), so the wave never jumps; in 16 s the source makes 17.3 cycles. The shape stays: a snapshot of (1) holds k, not ω, so the crests stay 220 px apart and the densest compression stays 3.88 times the rest density. The pace rises all together: the period falls from 2 to 0.5 s, v = fλ rises from 110 to 440 px/s and the top particle speed Aω from 81.7 to 327 px/s, so Aω/v = Ak stays 0.743 (equation 3). Here every particle hears the new frequency at once; on a real string it would travel out from the source (§4.4).') }, { knob: 'count', shape: 'line', from: 26, to: 10, T: 16, set: {lambda:100,freq:0.5}, name: _t('Too few particles: the dots tell a different story'), why: _t('The particles are only samples of the medium. Here λ = 100 px and their number falls from 26 to 10. Sampling needs more than two samples per wavelength (Shannon, 1949). With 14 particles, 49.2 px apart, the dots still show the wave. From 13 on (53.3 px apart, 12.5 s in) each particle lags its left neighbour by more than half a cycle, which looks just like leading by less: the dots seem to make a wave running left. In the lower row the bars crowd into a longer wave that runs left, 246 px long at 10 particles, while the tint and the triangles still run right at 50 px/s. The stored numbers stay exact; only the eye is fooled.') }], play: function () { clk.set(true); }, playing: function () { return clk.playing; }, extra: function () { return _t('v = {v} px/s', { v: Math.round(ds.get('v')) }) + (ds.get('cap') ? _t(' · lower row capped') : ''); } });
 
-        function longAmp() { return Math.min(amp.value, 0.8 * lambda.value / (2 * Math.PI)); }
+        function refresh() { readouts(); draw(); }
+        /* stored: the row of the wavelength in its file, and the row's values */
+        function row() { return Math.round(lambda.value * 10) - Math.round(Sim.play.state().lbin * 10); }
+        function kStored() { return Sim.play.table('kx', 'k')[row()]; }
+        function fAt(name) { return Sim.play.table('common', name)[Math.round(freq.value * 20) - 2]; }
+        /* sin and cos of kX - wt, composed from the stored sin kX, cos kX and the stored table of the source's phase */
+        function wave() {
+            var sk = Sim.play.table('kx', 'sin_kx'), ck = Sim.play.table('kx', 'cos_kx'), sp = Sim.play.table('common', 'sin_phase'), cp = Sim.play.table('common', 'cos_phase');
+            var M = sp.length, u = omegaT / (2 * Math.PI) * M, j = Math.floor(u), b = u - j;
+            j = ((j % M) + M) % M;
+            var s = sp[j] + b * (sp[(j + 1) % M] - sp[j]), c = cp[j] + b * (cp[(j + 1) % M] - cp[j]);
+            var at = row() * Sim.play.table('common', 'X').length;
+            return { sin: function (p) { return sk[at + p] * c - ck[at + p] * s; }, cos: function (p) { return ck[at + p] * c + sk[at + p] * s; } };
+        }
+        function longAmp() { return Math.min(amp.value, Sim.play.table('kx', 'cap')[row()]); }
 
         function readouts() {
+            if (!Sim.play.ready(refresh)) return;
             var v = freq.value * lambda.value;
             document.getElementById('r-v').textContent = Math.round(v) + ' px/s';
             document.getElementById('cap-v').innerHTML = '<i>v</i> = ' + Math.round(v) + ' px/s';
-            document.getElementById('r-t').textContent = (1 / freq.value).toFixed(2) + ' s';
-            document.getElementById('r-k').textContent = (2 * Math.PI / lambda.value).toFixed(4) + ' /px';
+            document.getElementById('r-t').textContent = fAt('T').toFixed(2) + ' s';
+            document.getElementById('r-k').textContent = kStored().toFixed(4) + ' /px';
             var al = longAmp();
             document.getElementById('r-al').textContent = al.toFixed(0) + ' px' + (al < amp.value ? _t(' (cap)') : '');
-            var kk = 2 * Math.PI / lambda.value, om = 2 * Math.PI * freq.value;
-            ds.set('f', freq.value); ds.set('lambda', lambda.value); ds.set('A', amp.value); ds.set('v', v); ds.set('T', 1 / freq.value);
-            ds.set('k', kk); ds.set('omega', om); ds.set('AL', al); ds.set('cap', al < amp.value); ds.set('L_over_lam', LENGTH / lambda.value); ds.set('rho_max', 1 / (1 - al * kk)); ds.set('rho_min', 1 / (1 + al * kk)); ds.set('slope_deg', Math.atan(amp.value * kk) * 180 / Math.PI);
+            var kk = kStored(), om = fAt('omega');
+            ds.set('f', freq.value); ds.set('lambda', lambda.value); ds.set('A', amp.value); ds.set('v', v); ds.set('T', fAt('T'));
+            ds.set('k', kk); ds.set('omega', om); ds.set('AL', al); ds.set('cap', al < amp.value); ds.set('L_over_lam', Sim.play.table('kx', 'L_over_lambda')[row()]); ds.set('rho_max', 1 / (1 - al * kk)); ds.set('rho_min', 1 / (1 + al * kk)); ds.set('slope_deg', Sim.play.table('kx', 'slope_deg')[row() * 36 + Math.round(+amp.value) - 5]);
             ds.set('Ak', amp.value * kk); ds.set('ALk', al * kk); ds.set('Aomega', amp.value * om);
         }
 
@@ -836,14 +856,16 @@
 
         var LEFT = 22, BAND = 34, COMPRESSION_GAP = 6;
         function draw() {
+            if (!Sim.play.ready(refresh)) return;
             var w = box.w, h = box.h, left = LEFT, right = w - LEFT, s = (right - left) / LENGTH;
-            var k = 2 * Math.PI / lambda.value, N = count.value, A = amp.value, AL = longAmp();
+            var k = kStored(), N = count.value, A = amp.value, AL = longAmp();
             var yT = h * 0.3, yL = h * 0.77, follow = Math.floor((N - 1) / 2);
             var i, X, px, xi;
+            var SIN = wave(), XS = Sim.play.table('common', 'X'), p0 = Sim.play.table('common', 'N_start')[N - 10], curveAt = XS.length - 280;
             ds.set('N', N); ds.set('s_px', s); ds.set('yT', yT); ds.set('yL', yL); ds.set('follow', follow); ds.set('box_w', w); ds.set('box_h', h);
             ds.dim('p', N);
             var Xa = ds.alloc('X'), phA = ds.alloc('phase'), xiA = ds.alloc('xi'), vxA = ds.alloc('vxi'), yiA = ds.alloc('yi_px');
-            var sA = ds.alloc('sL'), xA = ds.alloc('xL'), vsA = ds.alloc('vs'), rhoA = ds.alloc('rho'), compA = ds.alloc('comp'), xlA = ds.alloc('xl_px'), om = 2 * Math.PI * freq.value;
+            var sA = ds.alloc('sL'), xA = ds.alloc('xL'), vsA = ds.alloc('vs'), rhoA = ds.alloc('rho'), compA = ds.alloc('comp'), xlA = ds.alloc('xl_px'), om = fAt('omega');
             ctx.clearRect(0, 0, w, h);
 
             // separators and titles
@@ -870,10 +892,10 @@
             ctx.lineWidth = 1.6;
             ctx.beginPath();
             for (X = 0; X <= LENGTH; X += 3) {
-                var y = yT - A * s * Math.sin(k * X - omegaT);
+                var y = yT - A * s * SIN.sin(curveAt + X / 3);
                 if (X === 0) ctx.moveTo(left + X * s, y); else ctx.lineTo(left + X * s, y);
             }
-            ctx.lineTo(right, yT - A * s * Math.sin(k * LENGTH - omegaT));
+            ctx.lineTo(right, yT - A * s * SIN.sin(curveAt + 214));
             ctx.stroke();
             var crest = (((Math.PI / 2 + omegaT) / k) % lambda.value + lambda.value) % lambda.value;
             for (X = crest; X <= LENGTH; X += lambda.value) marker(left + X * s, yT - A * s - 8);
@@ -884,10 +906,10 @@
             ds.set('crest', crest); ds.touch('crests');
 
             for (i = 0; i < N; i++) {
-                X = i * LENGTH / (N - 1);
+                X = XS[p0 + i];
                 px = left + X * s;
-                xi = A * s * Math.sin(k * X - omegaT);
-                Xa[i] = X; phA[i] = k * X - omegaT; xiA[i] = A * Math.sin(k * X - omegaT); vxA[i] = -A * om * Math.cos(k * X - omegaT); yiA[i] = yT - xi;
+                xi = A * s * SIN.sin(p0 + i);
+                Xa[i] = X; phA[i] = k * X - omegaT; xiA[i] = A * SIN.sin(p0 + i); vxA[i] = -A * om * SIN.cos(p0 + i); yiA[i] = yT - xi;
                 ctx.strokeStyle = T.rose;
                 ctx.lineWidth = 1.5;
                 ctx.beginPath();
@@ -900,10 +922,10 @@
                 }
             }
             for (i = 0; i < N; i++) {
-                X = i * LENGTH / (N - 1);
+                X = XS[p0 + i];
                 var isF = followBox.checked && i === follow;
                 ctx.beginPath();
-                ctx.arc(left + X * s, yT - A * s * Math.sin(k * X - omegaT), isF ? 6.5 : 4.5, 0, Math.PI * 2);
+                ctx.arc(left + X * s, yT - A * s * SIN.sin(p0 + i), isF ? 6.5 : 4.5, 0, Math.PI * 2);
                 ctx.fillStyle = isF ? T.accent : T.ink2;
                 ctx.fill();
                 if (isF) { ctx.lineWidth = 2; ctx.strokeStyle = T.card; ctx.stroke(); }
@@ -913,7 +935,7 @@
             var band = BAND;
             var grad = ctx.createLinearGradient(left, 0, right, 0);
             for (X = 0; X <= LENGTH; X += LENGTH / 64) {
-                var comp = Math.max(0, -Math.cos(k * X - omegaT));
+                var comp = Math.max(0, -SIN.cos(curveAt + 215 + X / 10));
                 grad.addColorStop(X / LENGTH, 'rgba(122, 31, 43, ' + (0.03 + 0.2 * comp).toFixed(3) + ')');
             }
             ctx.fillStyle = grad;
@@ -927,10 +949,10 @@
             ds.set('comp0', comp0); ds.touch('compressions');
 
             for (i = 0; i < N; i++) {
-                X = i * LENGTH / (N - 1);
-                px = left + (X + AL * Math.sin(k * X - omegaT)) * s;
-                sA[i] = AL * Math.sin(k * X - omegaT); xA[i] = X + sA[i]; vsA[i] = -AL * om * Math.cos(k * X - omegaT);
-                rhoA[i] = 1 / (1 + AL * k * Math.cos(k * X - omegaT)); compA[i] = Math.max(0, -Math.cos(k * X - omegaT)); xlA[i] = px;
+                X = XS[p0 + i];
+                px = left + (X + AL * SIN.sin(p0 + i)) * s;
+                sA[i] = AL * SIN.sin(p0 + i); xA[i] = X + sA[i]; vsA[i] = -AL * om * SIN.cos(p0 + i);
+                rhoA[i] = 1 / (1 + AL * k * SIN.cos(p0 + i)); compA[i] = Math.max(0, -SIN.cos(p0 + i)); xlA[i] = px;
                 var isFollowed = followBox.checked && i === follow;
                 if (eqBox.checked) {
                     ctx.fillStyle = T.rule;
@@ -979,7 +1001,7 @@
             };
         };
         var clk = Sim.clock(function (dt, t) {
-            omegaT += 2 * Math.PI * freq.value * dt;
+            omegaT += Sim.play.ready() ? fAt('omega') * dt : 0;
             if (dt > 0) { frames++; fps = fps ? fps + (1 / dt - fps) * 0.1 : 1 / dt; } curve.step(dt);
             ds.set('omegaT', omegaT); ds.set('periods', omegaT / (2 * Math.PI)); ds.set('t', t); ds.set('dt', dt); ds.set('fps', fps); ds.set('frames', frames); ds.set('playing', clk ? clk.playing : true);
             draw();
@@ -1000,7 +1022,7 @@
         Sim.data = {
             ds: ds, kicker: _t('Fig. 4 · data'), file: 'fig4-transverse-longitudinal',
             playing: function () { return clk.playing; },
-            groups: [
+            groups: [Sim.play.group(ds), 
                 { title: _t('Physical parameters'), note: _t('what you set with the sliders'), vars: ['A', 'f', 'lambda', 'N'] },
                 { title: _t('Derived physics'), note: _t('computed by the page from the parameters'), vars: ['k', 'omega', 'T', 'v', 'L_over_lam', 'AL', 'cap', 'Ak', 'ALk', 'Aomega', 'rho_max', 'rho_min', 'slope_deg'] },
                 { title: _t('Time'), note: _t('advances only while it plays'), vars: ['t', 'omegaT', 'periods'] },
@@ -1077,8 +1099,8 @@
             round: curve.round({ time: 't', label: function () { return _t('one period, T = ') + Sim.fmt(ds.get('T'), 3) + ' s'; }, length: function () { return ds.get('T'); },
                 columns: ['omegaT','v','AL','ALk','rho_max'], point: function () { return { row: 'T', i: ds.get('follow') }; } }),
             play: function () { clk.set(true); },
-            about: _t('Here every bead is drawn at its stored screen position, rounded to the pixel by the canvas. The smooth transverse curve and the compression shading are drawn through extra sample points, every 3 px and every 10 px, that are not particles and are not stored.') + ' ' + _t('A curve puts its exact value on the slider, between the slider’s own steps (A 1 px, f 0.05 Hz, λ 0.1 px), so the simulation follows p(u) itself; only the number of particles, a count, moves in whole steps. A hand on the slider puts it back on its steps. While λ changes, k changes along the whole row at once and the pattern stretches about the left end, so a crest at X moves at v − X (dk/dt)/k, not at the stored v = fλ: at the start of “Shorter and steeper” the crests at the right end move at 136 px/s while v = 200 px/s.')
-        }; curve.extend(Sim.data);
+            about: _t('Here every bead is drawn at its stored screen position, rounded to the pixel by the canvas. The smooth transverse curve and the compression shading are drawn through extra sample points, every 3 px and every 10 px, that are not particles and are not listed here.') + ' ' + _t('A curve moves each slider in the slider’s own steps (A 1 px, f 0.05 Hz, λ 0.1 px), the values for which data is stored. While λ changes, k changes along the whole row at once and the pattern stretches about the left end, so a crest at X moves at v − X (dk/dt)/k, not at the stored v = fλ: at the start of “Shorter and steeper” the crests at the right end move at 136 px/s while v = 200 px/s.')
+        }; Sim.play.loose(Sim.data.check, { xi: 2e-5, vxi: 2.5e-4, yi_px: 6e-5, sL: 2e-5, xL: 2e-5, vs: 2.5e-4, rho: 2e-5, comp: 1e-6, xl_px: 6e-5 }); curve.extend(Sim.data);
         readouts();
         draw();
         Sim.onResize(stage, function () { box.fit(); });

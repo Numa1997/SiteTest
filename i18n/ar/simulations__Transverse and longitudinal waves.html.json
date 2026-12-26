@@ -546,5 +546,17 @@
  "fb57a7ac8366": {
   "src": "This simulation needs JavaScript.",
   "tr": "هذه المحاكاة تحتاج إلى جافاسكربت."
+ },
+ "5cb28784a734": {
+  "src": "Because the solution (1) is known exactly, nothing has to be solved step by step. The sine and cosine of \\(kX\\) for every particle, and of the phase \\(\\omega t\\) at 3600 points of a period, were computed once on Kaggle; each frame combines them, \\(\\sin(kX-\\omega t) = \\sin kX\\cos\\omega t - \\cos kX\\sin\\omega t,\\) reading the phase table between its points, which is off by at most \\(4\\times10^{-7}\\) in the sine. No error builds up in the shape of the wave. The one quantity carried from frame to frame is the phase of the source,",
+  "tr": "لأن الحلّ (1) معلوم تمامًا، فلا حاجة إلى حلّ أيّ شيء خطوة بخطوة. حُسب جيب وجيب تمام \\(kX\\) لكل جسيم، وللطور \\(\\omega t\\) عند 3600 نقطة من الدور، مرة واحدة على Kaggle؛ وكل إطار يركّبهما، \\(\\sin(kX-\\omega t) = \\sin kX\\cos\\omega t - \\cos kX\\sin\\omega t,\\) ويقرأ جدول الطور بين نقاطه بخطأ لا يتجاوز \\(4\\times10^{-7}\\) في الجيب. فلا يتراكم خطأ في شكل الموجة. والكمية الوحيدة التي تُحمل من إطار إلى آخر هي طور المصدر،"
+ },
+ "f6a21c20f5d2": {
+  "src": "In each frame the page reads or combines, for every one of the \\(N\\) particles, the rest position \\(X_i = i \\cdot 640/(N - 1)\\) and the phase; \\(\\xi\\) and \\(u\\) for the upper row; and the displacement, position, velocity, density (10) and shading for the lower row. Each number is written into the page’s data store at the line that computes it; the <em>Data</em> panel reads it from there and recomputes nothing.",
+  "tr": "في كل إطار تقرأ الصفحة أو تركّب، لكل جسيم من الجسيمات \\(N\\)، موضع السكون \\(X_i = i \\cdot 640/(N - 1)\\) والطور؛ و\\(\\xi\\) و\\(u\\) للصف العلوي؛ والإزاحة والموضع والسرعة والكثافة (10) والتظليل للصف السفلي. ويُكتب كل عدد في مخزن بيانات الصفحة عند السطر الذي يحسبه؛ و<em>لوحة البيانات</em> تقرأه من هناك ولا تعيد حساب شيء."
+ },
+ "5030422ca771": {
+  "src": "<strong>Where the picture and the stored numbers differ.</strong> The tint is a guide to where the compressions are, not a plot of the density. It follows \\(\\max(0,\\,{-\\cos(kX - \\omega t)}),\\) which is symmetric and stops at an opacity of 0.23, whereas the stored density (10) is lopsided: 3.88 at the compression centres and 0.574 in the rarefactions for the defaults (Figure 4). The tint is laid out by rest position \\(X\\) and the particles by \\(X + \\xi;\\) the two agree at the compression centres, where \\(\\xi = 0.\\) The faithful picture of the density is the crowding of the bars themselves. The burgundy curve and the tint are drawn through extra sample points that are not particles, while every particle is drawn at exactly the screen position stored for it.",
+  "tr": "<strong>حين يختلف الرسم عن الأرقام المخزّنة.</strong> التظليل مؤشّر إلى مواضع التضاغطات، وليس رسمًا للكثافة. وهو يتبع \\(\\max(0,\\,{-\\cos(kX - \\omega t)}),\\) وهو متماثل ويتوقف عند عتامة 0.23، بينما الكثافة المخزّنة (10) غير متماثلة: 3.88 عند مراكز التضاغط و0.574 في التخلخلات بالإعدادات الافتراضية (الشكل 4). ويُرسم التظليل بحسب موضع السكون \\(X\\) وتُرسم الجسيمات بحسب \\(X + \\xi;\\) ويتفقان عند مراكز التضاغط حيث \\(\\xi = 0.\\) والصورة الأمينة للكثافة هي تزاحم الأعمدة نفسها. ويُرسم المنحنى العنابي والتظليل عبر نقاط عيّنة إضافية ليست جسيمات، أما كل جسيم فيُرسم عند موضعه على الشاشة المخزَّن له بالضبط."
  }
 }

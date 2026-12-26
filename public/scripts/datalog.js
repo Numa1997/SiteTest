@@ -514,7 +514,7 @@
         if (!r) return 'in';
         var stored = ds.get(n);
         if (typeof r.value === 'number' && !isFinite(r.value) && typeof stored === 'number' && isFinite(stored)) return 'na';
-        return agreement(stored, r.value, ds.dtype(n)).ok ? 'ok' : 'bad';
+        return agreement(stored, r.value, ds.dtype(n), r.tol).ok ? 'ok' : 'bad';
     }
 
     /* ---------- painting the ledger: words at most four times a second ---------- */
@@ -812,11 +812,11 @@
         show('check');
         runCheck();
     }
-    function agreement(stored, value, dtype) {
+    function agreement(stored, value, dtype, allowed) {
         if (typeof stored !== 'number' || typeof value !== 'number') return { ok: String(stored) === String(value), text: String(stored) === String(value) ? 'identical' : 'differ' };
         if (!isFinite(stored) || !isFinite(value)) return { ok: String(stored) === String(value), diff: 0, text: String(stored) === String(value) ? T('both undefined now (not applicable)') : T('DIFFER: one is undefined') };
         var diff = Math.abs(stored - value), scale = Math.max(Math.abs(stored), Math.abs(value), 1e-300);
-        var tol = (dtype === 'float32' ? 2e-6 : 1e-9) * Math.max(scale, 1e-12) + (dtype === 'float32' ? 1e-7 : 1e-12);
+        var tol = (dtype === 'float32' ? 2e-6 : 1e-9) * Math.max(scale, 1e-12) + (dtype === 'float32' ? 1e-7 : 1e-12) + (allowed || 0);
         var ok = diff <= tol, figs = diff === 0 ? '∞' : String(Math.max(0, Math.floor(-Math.log10(diff / scale))));
         return { ok: ok, diff: diff, text: ok ? (diff === 0 ? 'identical' : T('agree to ') + figs + T(' significant figures; the rest is ') + (dtype === 'float32' ? 'float32 storage' : 'rounding') + T(', difference ') + sci(diff)) : T('DIFFER by ') + sci(diff) };
     }
@@ -836,7 +836,7 @@
         var chk = spec.check && spec.check[n], r = chk ? safe(function () { return chk(idx); }, null) : null;
         h += '<section class="dp-check__sec"><h4><span>2</span>' + T('Recomputed now, from the stored inputs') + '</h4>';
         if (r) {
-            var ag = agreement(stored, r.value, ds.dtype(n));
+            var ag = agreement(stored, r.value, ds.dtype(n), r.tol);
             h += (r.formula ? '<p class="dp-check__formula">' + r.formula + '</p>' : '') +
                 '<table class="dp-check__in"><tbody>' + (r.inputs || []).map(function (row) {
                     return '<tr><th>' + row[0] + '</th><td dir="ltr">' + esc(typeof row[1] === 'number' ? num(row[1], row[3] === undefined ? 4 : row[3]) : String(row[1])) + '</td><td>' + (row[2] || '') + '</td></tr>';

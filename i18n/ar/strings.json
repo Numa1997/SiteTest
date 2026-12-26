@@ -3934,6 +3934,8 @@
  "the stored files read for these settings, checked by SHA-256": "الملفات المخزّنة المقروءة لهذه الإعدادات، بعد التحقق منها بـ SHA-256",
  "the stored run every number on this page is read from": "التشغيلة المخزّنة التي يُقرأ منها كل عدد في هذه الصفحة",
  "to": "إلى",
+ "A curve moves each slider in the slider’s own steps (A 1 px, f 0.05 Hz, λ 0.1 px), the values for which data is stored. While λ changes, k changes along the whole row at once and the pattern stretches about the left end, so a crest at X moves at v − X (dk/dt)/k, not at the stored v = fλ: at the start of “Shorter and steeper” the crests at the right end move at 136 px/s while v = 200 px/s.": "يحرّك المنحنى كل منزلق بخطوات المنزلق نفسه (A 1 px، f 0.05 Hz، λ 0.1 px)، وهي القيم التي خُزّنت لها البيانات. وبينما يتغيّر λ يتغيّر k على طول الصف كلّه في آن واحد ويتمدّد النمط حول الطرف الأيسر، فتتحرّك القمّة عند X بسرعة v − X (dk/dt)/k، لا بسرعة v = fλ المخزّنة: في بداية «أقصر وأشدّ انحدارًا» تتحرّك القمم عند الطرف الأيمن بسرعة 136 px/s بينما v = 200 px/s.",
+ "Here every bead is drawn at its stored screen position, rounded to the pixel by the canvas. The smooth transverse curve and the compression shading are drawn through extra sample points, every 3 px and every 10 px, that are not particles and are not listed here.": "هنا تُرسم كلّ خرزة عند موضعها المخزَّن على الشاشة، وتقرّبها لوحة الرسم (canvas) إلى أقرب بكسل. أمّا المنحنى المستعرض الناعم وتظليل التضاغطات فيُرسمان عبر نقاط عيّنة إضافية، كلّ 3 px وكلّ 10 px على الترتيب، وهي ليست جسيمات ولا تُدرج هنا.",
  "Fetching the stored run…": "جارٍ جلب الحلّ المخزَّن…",
  "The stored run could not be loaded: ": "تعذّر تحميل الحلّ المخزَّن: ",
  "Computed on Kaggle with ": "حُسب على Kaggle بـ ",

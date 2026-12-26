@@ -112,11 +112,20 @@
     "transverse_longitudinal.json"
    ],
    "files_note": "32 files: common.bin, one kx_LLL.bin per 10 px of wavelength, and the summary. The live check lists what the page opens with.",
-   "pages": [],
+   "pages": [
+    {
+     "path": "/simulations/Transverse%20and%20longitudinal%20waves.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 0,
+     "probe": "(()=>{const s=window.__simData;if(!s)return {error:'no stored-data loader on the page'};if(s.err)return {error:s.err};if(!s.sha_ok||!s.gen)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,files:s.files};})()"
+    }
+   ],
    "figure": "Fig. 4 Transverse and Longitudinal Waves",
    "page_url": "https://phyeinusul.com/simulations/Transverse%20and%20longitudinal%20waves.html",
    "dataset_subtitle": "Fig. 4 Transverse and Longitudinal Waves: every Kaggle run",
-   "dataset_about": "A travelling wave on a row of particles: sine and cosine of the spatial phase of every particle for every wavelength and particle number, which compose with the phase of the source to give displacements, velocities and density."
+   "dataset_about": "A travelling wave on a row of particles: sine and cosine of the spatial phase of every particle for every wavelength and particle number, which compose with the phase of the source to give displacements, velocities and density.",
+   "wire": true
   },
   "barton": {
    "store": "r2",
