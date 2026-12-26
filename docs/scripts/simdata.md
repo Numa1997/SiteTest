@@ -34,6 +34,8 @@ SimData.open('wave_interference2', { format: 1, base: '/', host: figureElement }
 | `g.prefetch(names)` | starts downloads now; a failure shows only when the page asks for that file |
 | `SimData.fail(host, message)` | one plain sentence in the figure: "The stored data for this figure could not be loaded (...)." |
 
+Figure pages that are wired to stored data do not call it themselves: [player.js](player.md) does, from the figure's play sheet.
+
 ## Rules it keeps
 
 - **Once per visit.** Every file and part is downloaded at most once per page visit, however often it is asked for, by however many

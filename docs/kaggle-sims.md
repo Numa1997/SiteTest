@@ -333,3 +333,8 @@ a repo-store entry (barton, as before); the live check (passes, then fails on a 
 
 **Disk.** The step that frees about 30 GB on the runner runs only for entries with `"free_disk": true` (the two release entries of
 the double pendulum have it).
+
+## Wiring the page to the data (26 December 2026)
+
+After the data is live, the workflow "Wire pages to stored data" puts a figure's page onto it, if the figure has a play sheet and
+its registry entry says `"wire": true`: [scripts/player.md](scripts/player.md).

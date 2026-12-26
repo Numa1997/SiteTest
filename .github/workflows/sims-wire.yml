@@ -1,0 +1,65 @@
+# Wiring a figure's page to its stored data (docs/scripts/player.md). It runs after the live data check of "Simulations on Kaggle",
+# when a play sheet or the registry changes on main, or by hand. It touches only figures whose registry entry has "wire": true.
+# No Kaggle run is started here. Pass: one commit with the wired page (one revert undoes it). Fail: only the status file.
+name: Wire pages to stored data
+on:
+  workflow_run:
+    workflows: ["Simulations on Kaggle"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["tools/sims/*.play.json", "tools/sims/registry.json"]
+  workflow_dispatch:
+    inputs:
+      sim: { description: "one simulation name, or empty for every one whose switch is on", required: false, default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: sims-wire
+  cancel-in-progress: false
+jobs:
+  wire:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Which figures wait for wiring
+        id: which
+        env: { SIM: "${{ inputs.sim }}" }
+        run: |
+          S=$(python3 -c "
+          import json,os,pathlib
+          r=json.load(open('tools/sims/registry.json'))['sims']; want=os.environ.get('SIM')
+          out=[]
+          for n,e in r.items():
+              s=pathlib.Path('tools/sims/%s.play.json'%n)
+              if (want and n!=want) or not e.get('wire') or not s.exists(): continue
+              if 'data-played=\"%s\"'%n not in pathlib.Path(json.loads(s.read_text())['page']).read_text(): out.append(n)
+          print(' '.join(out))")
+          echo "sims=$S" >> "$GITHUB_OUTPUT"
+      - if: steps.which.outputs.sims != ''
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Headless browser
+        if: steps.which.outputs.sims != ''
+        run: npm install --no-save --prefix /tmp/pw playwright@1.56.1 && /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+      - name: Wire, test, commit
+        if: steps.which.outputs.sims != ''
+        env: { NODE_PATH: /tmp/pw/node_modules }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          failed=0
+          for s in ${{ steps.which.outputs.sims }}; do
+            : > /tmp/files
+            if python3 tools/sims/wire_page.py "$s" --origin https://phyeinusul.com --list /tmp/files; then what="Wire $s: the page reads its stored data"
+            else what="Wiring status: $s failed, page unchanged"; failed=1; fi
+            [ -s /tmp/files ] || continue
+            git add --pathspec-from-file=/tmp/files
+            python3 tools/inventory.py && git add docs/files.md
+            git commit -m "$what"
+            git push
+          done
+          exit $failed
