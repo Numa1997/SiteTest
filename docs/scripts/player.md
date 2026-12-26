@@ -30,7 +30,8 @@ A column combines stored values in one of five ways (`op`): `lookup` (default); 
 phase-shifted profiles); `sum` (over every point of an axis, for several items).
 
 The files are the ones the Kaggle script writes: 4 bytes of label, a uint32 header length, a JSON header whose `arrays` lists
-`name`, `shape`, `dtype` (and optionally `scale`), then the arrays.
+`name`, `shape`, `dtype` (and optionally `scale` and `offset`, counted from the first byte after the header), then the arrays.
+A header without `arrays` describes one array by its own `kind`, `shape` and `dtype` (Fig. 7).
 
 A replaced line calls `Sim.play.get(name, {axis: value})`. A redraw function starts with `if (!Sim.play.ready(redraw)) return;`.
 `groups: [Sim.play.group(ds), ` adds the run address and file names to the data panel.
