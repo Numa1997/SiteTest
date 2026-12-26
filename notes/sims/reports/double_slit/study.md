@@ -26,5 +26,9 @@ d = 1e8 px: 1.8e-12 px. Size 47.9 MB (123 files).
 Stored values against the page's old formulas (`tools/sims/test_double_slit.cjs`, all 747 921 geometries and 3 690 561
 curve points): largest difference 1.1e-13 px (L2), δs 2.1e-14 px, intensity 7.2e-15.
 
+## State
+Model and data merged (pull request 327); Kaggle run 51857492266, notebook version 26, run `2026-12-25-v26`, live check passed.
+The page is wired by the shared player from `tools/sims/double_slit.play.json`; engine in pull request 334, page in its own pull request.
+
 ## Left
-Merge model PR → watch the Kaggle run → player, finder, tests → page PR (not merged).
+The owner judges both pull requests; neither is merged before. The engine (334) goes first, then the page.
