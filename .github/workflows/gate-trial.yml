@@ -24,13 +24,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Headless browser, as in sims-wire.yml
-        run: npm install --no-save --prefix /tmp/pw playwright@1.56.1 && /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+        run: npm install --no-save --prefix /tmp/pw playwright@1.65.2 && /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
       - name: A data commit and another commit, each published through the gate
         env: { NODE_PATH: /tmp/pw/node_modules }
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p notes/sims && echo '{"trial": 2}' > notes/sims/gate-trial.json
+          mkdir -p notes/sims && echo '{"trial": 3}' > notes/sims/gate-trial.json
           python3 tools/inventory.py && git add notes/sims/gate-trial.json docs/files.md && git commit -qm "Gate trial: data"
           python3 tools/sims/gate.py . --target "$T"
           echo "gate trial" >> README.md
