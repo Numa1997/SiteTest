@@ -15,14 +15,13 @@
    "pages": [],
    "dataset": "numakoudsie/phyein-usul-verify-stored",
    "dataset_title": "Phyein Usul: check of stored data",
-   "figure": "Fig. 15 (check of stored data)",
+   "figure": "Figs. 15 and 16 (check of stored data)",
    "page_url": "https://phyeinusul.com/simulations/resonant-tunnelling.html",
-   "dataset_subtitle": "Fingerprint check of the stored data of Fig. 15",
-   "dataset_about": "Reports of the check that downloads every stored file of Fig. 15 from the live site and compares it with the fingerprints in the repository."
+   "dataset_subtitle": "Fingerprint check of the stored data of Figs. 15 and 16",
+   "dataset_about": "Reports of the check that downloads every stored file of Figs. 15 and 16 from the live site and compares it with the fingerprints in the repository."
   },
   "fig16_gentle": {
-   "model": "tools/sims/fig16_gentle.py",
-   "manual": true,
+   "model": "tools/sims/fig16_gentle.py", "manual": true,
    "gpu": true,
    "store": "r2",
    "timeout_s": 10800,

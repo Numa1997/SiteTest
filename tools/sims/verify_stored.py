@@ -1,15 +1,19 @@
-"""Check of the stored data of Fig. 15, run on Kaggle (CPU) by the workflow "Simulations on Kaggle". It computes no new
+"""Check of the stored data of Figs. 15 and 16, run on Kaggle (CPU) by the workflow "Simulations on Kaggle". It computes no new
 simulation and changes no stored file. The reference is what git holds at the commit being run: the indexes, with each file's size
 and SHA-256.
   Fig. 15: every run of the generation the page plays is downloaded from the live site (/r2/, Cloudflare R2) and hashed; the live
            copy of the index is compared with git's; the exact one-dimensional curves that check the 3D runs
            (derived/exact-1d.json) are computed again (tools/kaggle/resonant-tunnelling/exact1d.py) and compared number by number.
+  Fig. 16: every ride in the two index-16.json files and Fig. 12's three comparison rides are downloaded from the live site and
+           hashed.
 Writes report.json: counts, bytes, every mismatch. checks_passed is true only with no mismatch at all."""
 import concurrent.futures as cf, hashlib, json, math, os, subprocess, sys, tempfile, time, urllib.request
 
 SITE = os.environ.get("VERIFY_SITE", "https://phyeinusul.com")
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-F15 = "public/data/resonant-tunnelling"
+F15, F16 = "public/data/resonant-tunnelling", "public/data/fig16"
+F12 = "public/data/fig12/2026-11-14-run10"
+BEST12 = ("ride_sharp30_slosh.json", "ride_resonant_joint.json", "ride_bump25_joint.json")   # as in scripts/guinness16-play.js
 
 
 def get(url):
@@ -62,7 +66,7 @@ def worst(a, b, path="", out=None):
 
 
 def run(out_dir):
-    subprocess.run(["git", "-C", ROOT, "sparse-checkout", "add", F15, "tools/kaggle/resonant-tunnelling"], check=True)
+    subprocess.run(["git", "-C", ROOT, "sparse-checkout", "add", F15, F16, F12, "tools/kaggle/resonant-tunnelling"], check=True)
     P = lambda *a: os.path.join(ROOT, *a); load = lambda *a: json.load(open(P(*a)))
     report = dict(site=SITE)
     # Fig. 15: the generation the page plays (the last one of kind rt3d2 that is not a preview, as the page picks it)
@@ -82,7 +86,16 @@ def run(out_dir):
     fig15["exact_1d"] = dict(largest_relative_difference=w["diff"], at=w["at"], differing_structure=w["structure"][:20], tolerance=1e-5,
                              ok=w["diff"] <= 1e-5 and not w["structure"])
     report["fig15"] = fig15
-    ok = not fig15["runs"]["mismatches"] and not fig15["lists"]["mismatches"] and fig15["exact_1d"]["ok"]
+    # Fig. 16 and Fig. 12's comparison rides
+    jobs = []
+    for date in ("2026-11-14", "2026-11-15"):
+        for f in load(F16, date, "index-16.json")["files"]:
+            jobs.append((f"{SITE}/data/fig16/{date}/{f['path']}", f.get("bytes"), f["sha256"]))
+    for f in load(F12, "index-jax.json")["files"]:
+        if f["path"] in BEST12: jobs.append((f"{SITE}/data/fig12/2026-11-14-run10/{f['path']}", f.get("bytes"), f["sha256"]))
+    report["fig16"] = dict(rides=check_all("Fig. 16", jobs, 4))
+    ok = (not fig15["runs"]["mismatches"] and not fig15["lists"]["mismatches"] and fig15["exact_1d"]["ok"]
+          and not report["fig16"]["rides"]["mismatches"])
     report["checks_passed"] = ok
     print(json.dumps(report, indent=1)[:20000])
     json.dump(report, open(os.path.join(out_dir, "report.json"), "w"), indent=1)
