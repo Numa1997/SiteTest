@@ -89,3 +89,4 @@ builds and publishes it to phyeinusul.com by itself (since 21 October 2026; [doc
 
 The [theory readability audit](docs/research-theory-audit.md) records the selective teaching revisions to the ten lecture notes and both research projects, with the mathematical corrections and verification scope.
 gate trial
+gate trial
