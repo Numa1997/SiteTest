@@ -10,9 +10,10 @@ window.WALK.dft = {
             title: 'The stroke, resampled at equal arc length',
             where: 'end of the page script; the pointermove handler; resamp(pts, N)',
             math: 's<sub>i</sub> = Σ<sub>j≤i</sub> |p<sub>j</sub> − p<sub>j−1</sub>|, &nbsp; ⟦L|L⟧ = s<sub>last</sub>, &nbsp; ⟦ds|Δs⟧ = L / (⟦N|N⟧ − 1)<br>r<sub>n</sub> = the point a distance nΔs along the stroke, &nbsp; n = 0, 1, …, N − 1<br>t = 2πs / L, &nbsp; so t<sub>n</sub> ≈ 2πn / N &emsp; (sections 2 and 7)',
-            note: 'The page starts with the Heart preset: SHAPES.heart() returns 1 201 points of a parametric heart, and play() sends them through the same pipeline as a drawing. When you draw, the pointermove handler keeps a pointer position only if it lies more than 0.006 units from the last one kept. The units are the page’s scale-free units, one unit being 0.46 of the shorter side of the figure. These points are the stroke points p<sub>j</sub> of the note.<br><br>In resamp() the first loop adds the length of each straight piece, Math.hypot of its x and y steps, to tot, and arcDistances keeps the running sum s<sub>i</sub>. After that loop tot is the total length L, stored as arcLen. The spacing Δs is step = tot / (N − 1) with N = NS = 256, so the last sample lands on the end of the stroke. For each sample number i (the note’s n), tgt = i · step is the distance wanted, the skipped lines find the straight piece that contains it, and res.push() places r<sub>n</sub> on that piece by linear interpolation.<br><br>Equal spacing makes the loop parameter t = 2πs/L of section 2 proportional to the distance travelled, so the bead, and later the pen, moves at constant speed. Because the spacing is L/(N − 1) and not L/N, the last sample repeats the first on a closed shape, and t<sub>n</sub> is very nearly, not exactly, 2πn/N (section 7.1).',
-            code: `stroke = SHAPES.heart();
-play(stroke, 'heart');
+            note: 'The page starts with the Heart preset. Its stroke, samples and coefficients were computed once on Kaggle, by the same steps as written here, and are read from the store; the code quoted here is what runs on your own drawing. When you draw, the pointermove handler keeps a pointer position only if it lies more than 0.006 units from the last one kept. The units are the page’s scale-free units, one unit being 0.46 of the shorter side of the figure. These points are the stroke points p<sub>j</sub> of the note.<br><br>In resamp() the first loop adds the length of each straight piece, Math.hypot of its x and y steps, to tot, and arcDistances keeps the running sum s<sub>i</sub>. After that loop tot is the total length L, stored as arcLen. The spacing Δs is step = tot / (N − 1) with N = NS = 256, so the last sample lands on the end of the stroke. For each sample number i (the note’s n), tgt = i · step is the distance wanted, the skipped lines find the straight piece that contains it, and res.push() places r<sub>n</sub> on that piece by linear interpolation.<br><br>Equal spacing makes the loop parameter t = 2πs/L of section 2 proportional to the distance travelled, so the bead, and later the pen, moves at constant speed. Because the spacing is L/(N − 1) and not L/N, the last sample repeats the first on a closed shape, and t<sub>n</sub> is very nearly, not exactly, 2πn/N (section 7.1).',
+            code: `pick('heart');
+...
+play(null, name);
 ...
 if (Math.hypot(p.x - l.x, p.y - l.y) > 0.006) draft.push(p);
 ...
@@ -84,7 +85,7 @@ for (var ⟦k1|k⟧ = -KMAX; k <= KMAX; k++) {
 }
 return out.sort(function (a, b) { return b.amp - a.amp; });
 ...
-coefs = dft(samples);
+coefs = D ? storedCoefs() : dft(samples);
 ...
 K.el.max = coefs.length;
 ⟦K|K.set(Math.min(K.value, coefs.length))⟧;`,
@@ -139,10 +140,10 @@ for (i = 0; i < NS; i++) {
             where: 'the Sim.clock callback; chainAt(time, n)',
             math: '⟦t|t⟧ ← t + 2π Δt / ⟦tl|T<sub>loop</sub>⟧, &emsp; z(t) = Σ<sub>rank &lt; ⟦K|K⟧</sub> |c<sub>k</sub>| e<sup>i(kt + arg c<sub>k</sub>)</sup> = ⟦x|x⟧ + i⟦y|y⟧ &emsp; (15)<br>arm j: θ<sub>j</sub> = k<sub>j</sub> t + arg c<sub>k<sub>j</sub></sub>, &nbsp; |c<sub>k<sub>j</sub></sub>| (cos θ<sub>j</sub> + i sin θ<sub>j</sub>) &emsp; (Figure 1)',
             note: 'Every frame the clock hands over dt, the real time since the last frame in seconds, at most 0.05 s and 0 while paused: this is the Δt of (15). The first line inside the test advances the loop parameter t, in radians, by 2π · dt / loop.value, where loop.value is T<sub>loop</sub>, the Time per loop slider in seconds (12 s by default). So t is not a clock reading; it grows by 2π in every loop.<br><br>chainAt(t, K.value) then evaluates the sum (15) in closed form. Its loop walks the sorted coefs by rank i from 0 to K − 1. For each circle, ang = k · t + arg c<sub>k</sub> is the arm’s angle θ<sub>j</sub> of Figure 1 in radians, vx and vy are the arm |c<sub>k</sub>|(cos θ<sub>j</sub>, sin θ<sub>j</sub>) in units, and x and y add the arms tip to tail. Each partial sum is a joint of the chain, and the last one, x + iy, is the pen.<br><br>Nothing is integrated, so no error builds up: after every loop the pen returns to the same place. Fig. 7 runs the same sum with circles you choose by hand; here the transform has chosen them. The trail line keeps the pen position and its t at the end of each frame, the history the burgundy trail is drawn from (step 9).',
-            code: `if (mode === 'play' && dt > 0) {
+            code: `if (mode === 'play' && dt > 0 && coefs.length) {
     ⟦t|t⟧ += TAU * dt / ⟦tl|loop.value⟧;
     var z = chainAt(t, ⟦K|K.value⟧);
-    trail.push({ x: z.x, y: z.y, t: t });
+    trail.push({ x: z.x, y: z.y, t: qt(t) });
 ...
 for (var i = 0; i < n; i++) {
     var c = coefs[i], ang = c.k * time + c.phase;
