@@ -8,7 +8,9 @@ For one simulation and the code commit it was computed from:
      206 with a Content-Range total equal to its size, which proves the object is there, whole, and served with byte ranges;
   3. open every live page that plays the simulation (tools/sims/registry.json) in headless Chromium and require: no page errors, the
      data file answered 200, and the page reports the file checked (sha_ok) and from that same commit.
-For an "r2" run the result goes into the run's status file on main: state live_ok, or failed with the reason.
+For an "r2" run the result goes into the run's status file on main: state live_ok, or failed with the reason. A failed run also
+gets "live_ok": false in generations.json, so that pages go back to the run before it (scripts/simdata.js); this is done only when
+such an earlier run of the same format exists. A later successful check removes the mark.
 Writes a summary to GitHub's job summary when it runs there. Exit status 0 only if all three hold.
 Usage: python3 tools/sims/verify_live.py <sim> <commit> [--timeout s] [--site <origin>] [--run <run address>]"""
 import argparse, datetime, hashlib, json, os, sys, time, urllib.error, urllib.request
@@ -56,6 +58,26 @@ def set_status(sim, run, ok, why=None):
     try: land.push_status(sim, d)
     except BaseException as ex: log("the status file could not be pushed:", ex)
 
+def mark(generations, sim, run, ok):
+    """Sets or removes "live_ok": false on the run's entry. A run without an older usable run stays in use. True if changed."""
+    fmt = lambda q: 1 if q.get("format") is None else q["format"]
+    e = next((q for q in generations if q["sim"] == sim and q.get("run") == run), None)
+    if e is None: return False
+    if ok: return e.pop("live_ok", None) is not None
+    if e.get("live_ok") is False: return False
+    if not any(q is not e and q["sim"] == sim and fmt(q) == fmt(e) and q.get("live_ok") is not False for q in generations): return False
+    e["live_ok"] = False
+    return True
+
+def set_entry(sim, run, ok):
+    """The same on main's generations.json, which is what the pages read."""
+    import land
+    def writer(wt):
+        p = os.path.join(wt, land.GEN_REL); g = json.load(open(p))
+        if mark(g["generations"], sim, run, ok): land.write_json(p, g)
+    try: land.push_to_main([(f"Simulation {sim}, run {run}: " + ("live check passed" if ok else "withdrawn, its live check failed"), writer)])
+    except BaseException as ex: log("generations.json could not be pushed:", ex)
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("sim"); ap.add_argument("commit"); ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--site", default=None, help="check this origin instead of the registry's site (the local test)")
@@ -66,9 +88,11 @@ def main():
         check(a, site, sc)
     except (SystemExit, Exception) as ex:   # an HTTP error of the site is a failed check like any other
         why = str(ex) if isinstance(ex, SystemExit) else f"{type(ex).__name__}: {ex}"
-        if sc.get("store") == "r2" and a.run_seen: set_status(a.sim, a.run_seen, False, why)
+        if sc.get("store") == "r2" and a.run_seen:
+            set_status(a.sim, a.run_seen, False, why); set_entry(a.sim, a.run_seen, False)
         sys.exit(why)
-    if sc.get("store") == "r2": set_status(a.sim, a.run_seen, True)
+    if sc.get("store") == "r2":
+        set_status(a.sim, a.run_seen, True); set_entry(a.sim, a.run_seen, True)
 
 def check(a, site, sc):
     a.run_seen = None

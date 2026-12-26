@@ -1,5 +1,5 @@
 // Cloudflare deployment of Phyein Usul (https://phyeinusul.com). See docs/usul.md.
-// Static files only: `npm run build` writes dist/, and `npx wrangler deploy` publishes it. Cloudflare Workers Builds runs both
+// `npm run build` writes dist/, `npx wrangler deploy` publishes it with the Worker worker/r2.js (run data from R2). Cloudflare Workers Builds runs both
 // on every push or merge to main (since 21 October 2026), so merging into main deploys.
 {
   "name": "phyein-usul",

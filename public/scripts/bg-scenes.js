@@ -9,7 +9,7 @@
    A scene only runs while its element is on screen (IntersectionObserver) and the tab is visible; thirty frames a second at
    most; canvas pixels are CSS pixels (not doubled on dense screens). Nothing is mounted when the reader asks for reduced motion.
 
-   The ten scenes (each an object with init() and draw(dt); all sizes come from the element, W x H):
+   The first ten scenes (four more came later: roots, wind, atlas and rails, see docs/scripts/bg-scenes.md; each an object with init() and draw(dt); all sizes come from the element, W x H):
      motes    dust trembling in a sunbeam, knocked by unseen atoms (Brownian motion)  (Lucretius II 112-141)
      seeds    a seed falls, a stem grows slowly into a rose, an ear of wheat or grapes  (I 174-175)
      swerve   atoms fall in parallel; one tilts; a cascade of collisions                (II 216-293)

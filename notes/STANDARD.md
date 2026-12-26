@@ -81,6 +81,10 @@ reason. Still out of bounds without his explicit word: page code, the walkthroug
 repositories, merging. Mismatches between a walkthrough and its note are listed with exact old → new text in
 `notes/figNN/walk.md`, ready to apply when Numa allows it.
 
+**3 November 2026, merging (recorded here 26 December 2026).** A finished change, checked against the other sessions' work on
+`main` and tested in a real browser, is merged and published without asking (`CLAUDE.md`, `AGENTS.md`). This replaces
+"merging" in the list of things above that need Numa's word; the rest of that list stands.
+
 **21 October 2026. This verdict overrides the "judge first, smallest change" rule above and the "relaxed, Feynman-like voice" of
 the teacher brief.** Numa, after reading the notes: "as it stands now, it is not readable, not understandable, and feels like
 slop." He wants every note rewritten until it reads as a chapter of a bachelor's textbook, and he chose the model:

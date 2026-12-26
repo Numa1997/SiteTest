@@ -2,19 +2,18 @@
 
 | | |
 |---|---|
-| File | [public/scripts/fold.js](../../public/scripts/fold.js), 414 lines, 24.5 kB (24 526 bytes; measured 29 October 2026) |
+| File | [public/scripts/fold.js](../../public/scripts/fold.js), about 400 lines |
 | Loaded by | [index.html:723](../../index.html#L691) (the home page); [portfolios.html:420](../../public/portfolios.html#L453); [simulations.html:124](../../public/simulations.html#L124), before `catalog.js`; the eleven simulation pages, first of the shared scripts (load-order table in [sim.md](sim.md#load-order-on-the-pages)) |
 | Defines | `window.Fold = { make, walk, all, openTo, setCard, onCard, onAll, tools }` ([fold.js:413](../../public/scripts/fold.js#L413)) |
-| Sets on `<html>` | CSS variables `--fold-open`, `--fold-close`, `--fold-ease` ([fold.js:21-23](../../public/scripts/fold.js#L21-L23)) and `--fold-top` ([fold.js:297](../../public/scripts/fold.js#L297)) |
+| Sets on `<html>` | CSS variable `--fold-top` ([fold.js:297](../../public/scripts/fold.js#L297)) |
 | Stores | nothing across visits since 3 November 2026; removes the old `localStorage['fold:<path>']` ([fold.js:64-67](../../public/scripts/fold.js#L64-L67)) |
-| Styles | [styles/fold.css](../../public/styles/fold.css) |
+| Styles | [styles/fold.css](../../public/styles/fold.css), which also sets `--fold-open`, `--fold-close`, `--fold-ease` from [motion.css](../../public/styles/motion.css) |
 
 `fold.js` turns the long pages of the site into fold-out sections, the mechanism of the Physik Radar app and the two project
 apps without their colour coding ([fold.js:1-12](../../public/scripts/fold.js#L1-L12)). A level-1 fold is a section card: a
 header band with a number, a title, one line of counts and a round toggle, and a body that unfolds beneath it; while open, its
 header pins to the top of the window. A level-2 fold is a part inside a section, whose smaller band pins just under its
-section's header. On the simulations list, cards keep their details behind More / Less. The file remembers per page what the
-reader opened or closed, opens the folds around any `#link` target, opens everything for printing, and, without JavaScript,
+section's header. On the simulations list, cards keep their details behind More / Less. What the reader opened or closed lasts for that visit only. The file opens the folds around any `#link` target, opens everything for printing, and, without JavaScript,
 leaves every page fully open.
 
 ## How it works
