@@ -7195,6 +7195,206 @@
    "dataset_paths": [
     "phyein-usul-simulations/v27/"
    ]
+  },
+  {
+   "sim": "draw_decompose",
+   "date": "2026-12-25",
+   "run": "2026-12-25-v28",
+   "version": 28,
+   "versions": [
+    28
+   ],
+   "notebook": "numakoudsie/phyein-usul-simulations",
+   "commit": "17a19fc2e29b693f2cffe5fe293d5f343b4d3399",
+   "format": 1,
+   "store": "r2",
+   "shards": 1,
+   "index": "draw_decompose/2026-12-25-v28/index-draw_decompose.json",
+   "files": {
+    "draw_decompose.json": {
+     "bytes": 5354,
+     "sha256": "6293a8cc4d09c37c90b8f163ccd8226b983e4cbd990a6ffa0635390ef18733d4"
+    },
+    "eight.bin": {
+     "bytes": 776648,
+     "sha256": "9c03c661fcb4ef673f4145f2320a42d9245fc62649457883cee5add91e1e821f"
+    },
+    "eight_full.bin": {
+     "bytes": 1154416,
+     "sha256": "aef0252df9c755c0266b23a4eb063ebbd3e4fcdd10422242af1c70c662acdfc1"
+    },
+    "heart.bin": {
+     "bytes": 776648,
+     "sha256": "956fe26808daa30f06c6cd1a2952b5923d6ef525060cc04700f837e5c2c97808"
+    },
+    "heart_full.bin": {
+     "bytes": 1154416,
+     "sha256": "fecf9ec9e54bd289e3a4d58f607e3de3d4af0777e7e9ba7f37742b90fc3cb6f4"
+    },
+    "square.bin": {
+     "bytes": 763848,
+     "sha256": "78d6e55d4851d3c16ebc1acba41cf4b79a2487c30c8ac4807c4a914c761e5def"
+    },
+    "square_full.bin": {
+     "bytes": 1154408,
+     "sha256": "272b76b99fee408fbc7c7660c0a57fb53e68baeb2efc3a12a0c6484402ee8eb1"
+    },
+    "star.bin": {
+     "bytes": 773448,
+     "sha256": "f34d421d8aa85b0683e7ce758f101fdf37949024a128d916b3ba01ecd4bb60fd"
+    },
+    "star_full.bin": {
+     "bytes": 1154416,
+     "sha256": "da7b443feae1c22e1c728b58aae3129b8913a0a23d0916d13fbe9286cad8dad5"
+    },
+    "trefoil.bin": {
+     "bytes": 776648,
+     "sha256": "fc032dfbf0b7ac32c56f4454f1d6bc2233d654a8a58d5a3e51a487e455b49fe3"
+    },
+    "trefoil_full.bin": {
+     "bytes": 1154416,
+     "sha256": "ce8c649a5be12a7f1959e009b133219296673da7a4d110a4fb29013b32123c93"
+    },
+    "wave.bin": {
+     "bytes": 776648,
+     "sha256": "836a5010aa54f0b13e268b3f5b3464c5a4d6f4a0883a9040e4ac75397e6210d8"
+    },
+    "wave_full.bin": {
+     "bytes": 1154416,
+     "sha256": "30371a41bf14a6a522012ffca2fbaef8f2984f4ad18f2850da73ba9e728b13ec"
+    }
+   },
+   "gpu": false,
+   "wall_s": 9.8,
+   "collected": "2026-12-25T22:52:16+00:00",
+   "dataset": "numakoudsie/fig8-draw-decompose",
+   "dataset_paths": [
+    "phyein-usul-simulations/v28/"
+   ]
+  },
+  {
+   "sim": "phasor_sums",
+   "date": "2026-12-25",
+   "run": "2026-12-25-v29",
+   "version": 29,
+   "versions": [
+    29
+   ],
+   "notebook": "numakoudsie/phyein-usul-simulations",
+   "commit": "17a19fc2e29b693f2cffe5fe293d5f343b4d3399",
+   "format": 1,
+   "store": "r2",
+   "shards": 1,
+   "index": "phasor_sums/2026-12-25-v29/index-phasor_sums.json",
+   "files": {
+    "phasor_sums.json": {
+     "bytes": 5241,
+     "sha256": "195bd753adf4bd2e6424ccc772e92704e9c62e4c33afd01bab46eb05f8c2db19"
+    },
+    "presets.bin": {
+     "bytes": 963684,
+     "sha256": "947ba50958cee50253b91c626b02885be8319aa94499be789cbb5b01f0ce8b4e"
+    },
+    "unit.bin": {
+     "bytes": 524512,
+     "sha256": "d5e0e458095677e73289587bd5739c40d033fece1ec529308774052a5506b3b7"
+    }
+   },
+   "gpu": false,
+   "wall_s": 9.8,
+   "collected": "2026-12-25T22:55:09+00:00",
+   "dataset": "numakoudsie/fig7-phasor-sums",
+   "dataset_paths": [
+    "phyein-usul-simulations/v29/"
+   ]
+  },
+  {
+   "sim": "water_wave",
+   "date": "2026-12-25",
+   "run": "2026-12-25-v30",
+   "version": 30,
+   "versions": [
+    30
+   ],
+   "notebook": "numakoudsie/phyein-usul-simulations",
+   "commit": "17a19fc2e29b693f2cffe5fe293d5f343b4d3399",
+   "format": 1,
+   "store": "r2",
+   "shards": 1,
+   "index": "water_wave/2026-12-25-v30/index-water_wave.json",
+   "files": {
+    "amp.bin": {
+     "bytes": 5177296,
+     "sha256": "58d25b6b9d3607501d761e642f2552b06215adf95ac1600c3f72ffed688ec58d"
+    },
+    "common.bin": {
+     "bytes": 314592,
+     "sha256": "9c793669c2027e29c25c57a08389718202a903b8356593d3114539a859589ebb"
+    },
+    "free.bin": {
+     "bytes": 3185896,
+     "sha256": "707f7bdbf5fd97a5466fcd856013358adcfdad838cb622c0079dbd2ae6685877"
+    },
+    "water_wave.json": {
+     "bytes": 2635,
+     "sha256": "cbe50d09568f59c98fd57b33d6ad8f689297b7610002c75ea50ca54503cb8ed3"
+    }
+   },
+   "gpu": false,
+   "wall_s": 14.3,
+   "collected": "2026-12-25T22:58:00+00:00",
+   "dataset": "numakoudsie/fig5-water-waves",
+   "dataset_paths": [
+    "phyein-usul-simulations/v30/"
+   ]
+  },
+  {
+   "sim": "wave_bench",
+   "date": "2026-12-25",
+   "run": "2026-12-25-v31",
+   "version": 31,
+   "versions": [
+    31
+   ],
+   "notebook": "numakoudsie/phyein-usul-simulations",
+   "commit": "17a19fc2e29b693f2cffe5fe293d5f343b4d3399",
+   "format": 1,
+   "store": "r2",
+   "shards": 1,
+   "index": "wave_bench/2026-12-25-v31/index-wave_bench.json",
+   "files": {
+    "ref_beats.bin": {
+     "bytes": 2307984,
+     "sha256": "7b71815e39ac1dc6862b53ee62b97df6e4da8778831e1fd4f5645e0aefd419ca"
+    },
+    "ref_one.bin": {
+     "bytes": 385560,
+     "sha256": "f3c65c6e1e4a94030a07421c029086879ca69e109998c7dfa6fe98c9860777a8"
+    },
+    "ref_square.bin": {
+     "bytes": 2404136,
+     "sha256": "40ceee3cb376feefab260e788ba99b49715057b6378c53c88e89ff61df1e4013"
+    },
+    "tables.bin": {
+     "bytes": 70176,
+     "sha256": "eb9677c50af38f2f5522ac1e58c74802a31e47d2d94202c7d9d9649cb7c0f735"
+    },
+    "unit.bin": {
+     "bytes": 189784,
+     "sha256": "4102949d8ada0c334361ef5e840fc283d5c28c38ab51e6e4326f7dd634e4dc68"
+    },
+    "wave_bench.json": {
+     "bytes": 3302,
+     "sha256": "b6e7f502c5fe45c0d4532ef7013ec485d69f1a73f72959f2690fac57bda48c0b"
+    }
+   },
+   "gpu": false,
+   "wall_s": 12.3,
+   "collected": "2026-12-25T23:01:31+00:00",
+   "dataset": "numakoudsie/fig6-wave-bench",
+   "dataset_paths": [
+    "phyein-usul-simulations/v31/"
+   ]
   }
  ]
 }

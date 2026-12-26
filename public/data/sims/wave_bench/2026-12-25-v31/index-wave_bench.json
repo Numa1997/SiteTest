@@ -1,0 +1,74 @@
+{
+ "project": "sims",
+ "job": "wave_bench",
+ "sim": "wave_bench",
+ "run": "2026-12-25-v31",
+ "date": "2026-12-25",
+ "format": 1,
+ "store": "r2",
+ "source": {
+  "repo": "Numa1997/SiteTest",
+  "commit": "17a19fc2e29b693f2cffe5fe293d5f343b4d3399",
+  "path": "tools/sims/wave_bench.py"
+ },
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "versions": [
+  31
+ ],
+ "shards": 1,
+ "machine": {
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3"
+ },
+ "card": "cpu",
+ "libraries": {
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "jax": "0.11.1",
+  "jax_devices": [
+   "cpu:0"
+  ]
+ },
+ "checks_passed": null,
+ "grid_parts": [
+  null
+ ],
+ "files": {
+  "ref_beats.bin": {
+   "bytes": 2307984,
+   "sha256": "7b71815e39ac1dc6862b53ee62b97df6e4da8778831e1fd4f5645e0aefd419ca",
+   "shard": 1
+  },
+  "ref_one.bin": {
+   "bytes": 385560,
+   "sha256": "f3c65c6e1e4a94030a07421c029086879ca69e109998c7dfa6fe98c9860777a8",
+   "shard": 1
+  },
+  "ref_square.bin": {
+   "bytes": 2404136,
+   "sha256": "40ceee3cb376feefab260e788ba99b49715057b6378c53c88e89ff61df1e4013",
+   "shard": 1
+  },
+  "tables.bin": {
+   "bytes": 70176,
+   "sha256": "eb9677c50af38f2f5522ac1e58c74802a31e47d2d94202c7d9d9649cb7c0f735",
+   "shard": 1
+  },
+  "unit.bin": {
+   "bytes": 189784,
+   "sha256": "4102949d8ada0c334361ef5e840fc283d5c28c38ab51e6e4326f7dd634e4dc68",
+   "shard": 1
+  },
+  "wave_bench.json": {
+   "bytes": 3302,
+   "sha256": "b6e7f502c5fe45c0d4532ef7013ec485d69f1a73f72959f2690fac57bda48c0b",
+   "shard": 1
+  }
+ },
+ "wall_s": 12.3,
+ "collected": "2026-12-25T23:01:31+00:00"
+}

@@ -1,0 +1,109 @@
+{
+ "project": "sims",
+ "job": "draw_decompose",
+ "sim": "draw_decompose",
+ "run": "2026-12-25-v28",
+ "date": "2026-12-25",
+ "format": 1,
+ "store": "r2",
+ "source": {
+  "repo": "Numa1997/SiteTest",
+  "commit": "17a19fc2e29b693f2cffe5fe293d5f343b4d3399",
+  "path": "tools/sims/draw_decompose.py"
+ },
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "versions": [
+  28
+ ],
+ "shards": 1,
+ "machine": {
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3"
+ },
+ "card": "cpu",
+ "libraries": {
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "jax": "0.11.1",
+  "jax_devices": [
+   "cpu:0"
+  ]
+ },
+ "checks_passed": true,
+ "grid_parts": [
+  null
+ ],
+ "files": {
+  "draw_decompose.json": {
+   "bytes": 5354,
+   "sha256": "6293a8cc4d09c37c90b8f163ccd8226b983e4cbd990a6ffa0635390ef18733d4",
+   "shard": 1
+  },
+  "eight.bin": {
+   "bytes": 776648,
+   "sha256": "9c03c661fcb4ef673f4145f2320a42d9245fc62649457883cee5add91e1e821f",
+   "shard": 1
+  },
+  "eight_full.bin": {
+   "bytes": 1154416,
+   "sha256": "aef0252df9c755c0266b23a4eb063ebbd3e4fcdd10422242af1c70c662acdfc1",
+   "shard": 1
+  },
+  "heart.bin": {
+   "bytes": 776648,
+   "sha256": "956fe26808daa30f06c6cd1a2952b5923d6ef525060cc04700f837e5c2c97808",
+   "shard": 1
+  },
+  "heart_full.bin": {
+   "bytes": 1154416,
+   "sha256": "fecf9ec9e54bd289e3a4d58f607e3de3d4af0777e7e9ba7f37742b90fc3cb6f4",
+   "shard": 1
+  },
+  "square.bin": {
+   "bytes": 763848,
+   "sha256": "78d6e55d4851d3c16ebc1acba41cf4b79a2487c30c8ac4807c4a914c761e5def",
+   "shard": 1
+  },
+  "square_full.bin": {
+   "bytes": 1154408,
+   "sha256": "272b76b99fee408fbc7c7660c0a57fb53e68baeb2efc3a12a0c6484402ee8eb1",
+   "shard": 1
+  },
+  "star.bin": {
+   "bytes": 773448,
+   "sha256": "f34d421d8aa85b0683e7ce758f101fdf37949024a128d916b3ba01ecd4bb60fd",
+   "shard": 1
+  },
+  "star_full.bin": {
+   "bytes": 1154416,
+   "sha256": "da7b443feae1c22e1c728b58aae3129b8913a0a23d0916d13fbe9286cad8dad5",
+   "shard": 1
+  },
+  "trefoil.bin": {
+   "bytes": 776648,
+   "sha256": "fc032dfbf0b7ac32c56f4454f1d6bc2233d654a8a58d5a3e51a487e455b49fe3",
+   "shard": 1
+  },
+  "trefoil_full.bin": {
+   "bytes": 1154416,
+   "sha256": "ce8c649a5be12a7f1959e009b133219296673da7a4d110a4fb29013b32123c93",
+   "shard": 1
+  },
+  "wave.bin": {
+   "bytes": 776648,
+   "sha256": "836a5010aa54f0b13e268b3f5b3464c5a4d6f4a0883a9040e4ac75397e6210d8",
+   "shard": 1
+  },
+  "wave_full.bin": {
+   "bytes": 1154416,
+   "sha256": "30371a41bf14a6a522012ffca2fbaef8f2984f4ad18f2850da73ba9e728b13ec",
+   "shard": 1
+  }
+ },
+ "wall_s": 9.8,
+ "collected": "2026-12-25T22:52:16+00:00"
+}
