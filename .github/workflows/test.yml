@@ -29,6 +29,8 @@ jobs:
           python3 tools/i18n/build.py --check
       - name: Worker
         run: node tools/sims/test_worker.mjs
+      - name: The engine's gate to main
+        run: python3 tools/sims/test_gate.py
       - name: Tools for the tests
         run: |
           pip install -q "moto[server]==5.1.16" boto3==1.40.70 numpy scipy
