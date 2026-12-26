@@ -2,14 +2,16 @@
 
 ## Where the site runs
 
-One source, one place: Cloudflare (since 20 October 2026). The GitHub Pages backup was switched off on 9 December 2026.
+One source, one place: Cloudflare (since 20 October 2026). The GitHub Pages backup was switched off on 9 December 2026
+([usul.md](usul.md#github-pages)).
 
 | | Address | Built from | How it is deployed |
 |---|---|---|---|
 | **Phyein Usul**, primary | <https://phyeinusul.com> | this repository's `main` | `npm run build`, then `npx wrangler deploy` (Cloudflare Worker `phyein-usul`, settings in `wrangler.jsonc`), run by Cloudflare Workers Builds on every push or merge to `main` since 21 October 2026: [usul.md](usul.md) |
 
 The repository comes first: a change is made and checked here, the documentation is brought up to date, the change is
-committed on a branch, and it reaches Cloudflare when it is merged into `main`, which happens only on Numa's word. `README.md`,
+committed on a branch, and it reaches Cloudflare when it is merged into `main`. Finished work, checked against the other
+sessions' work on `main` and tested in a real browser, is merged without asking (Numa, 3 November 2026; `AGENTS.md`). `README.md`,
 `docs/` and `tools/` are not served by Cloudflare.
 
 ## The build
@@ -63,7 +65,7 @@ fixed list, and the `#…` part of an address is only used to look up an element
 
 **Response headers** (framing, nosniff, referrer, permissions, opener isolation, HSTS) come from `public/_headers`, which
 Cloudflare reads and never serves ([usul.md](usul.md#security)). The site's source files are not served on phyeinusul.com.
-Whoever signs in to the Cloudflare account or can push to this repository can replace
+(The repository itself is public, so every file in it, `AGENTS.md` included, can be read on GitHub.) Whoever signs in to the Cloudflare account or can push to this repository can replace
 phyeinusul.com, so those accounts and their e-mail need two-step sign-in.
 
 **How it is tested.** In headless Chromium, on every page, desktop and a phone profile: no request refused by the policy, no

@@ -104,6 +104,6 @@ Latin Modern Roman with KaTeX maths, numbered equations and figures. Details: [s
 ## Where the source lives
 
 This repository is the source. Its `main` branch is built and served by Cloudflare as Phyein Usul, <https://phyeinusul.com>,
-rebuilt by Cloudflare Workers Builds on every merge into `main` ([usul.md](usul.md)); GitHub Pages republishes `main`, unbuilt,
-at <https://numa1997.github.io/SiteTest/> as a backup ([usul.md](usul.md#github-pages)). Build steps:
+rebuilt by Cloudflare Workers Builds on every merge into `main` ([usul.md](usul.md)). The GitHub Pages backup was switched off on
+9 December 2026 ([usul.md](usul.md#github-pages)). Build steps:
 [build-and-deploy.md](build-and-deploy.md).

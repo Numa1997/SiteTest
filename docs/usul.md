@@ -76,7 +76,8 @@ repository Numa1997/SiteTest, branch `main`, build command `npm run build`, depl
 The two commands above still work by hand from a computer signed in to Cloudflare. Checked 29 October 2026: the merge commit
 `3dffa3b` carries the check "Workers Builds: phyein-usul" (success), and the live `portfolios/rotor-pendula/` is byte-identical
 to the same file in a fresh build. A branch other than `main` gets the same check in red, failing at once: only `main` is set up to
-build. So merging into `main` is deploying, and it happens only on Numa's word.
+build. So merging into `main` is deploying. Finished work that has been checked against the other sessions' work on `main` and
+tested in a real browser is merged without asking (Numa, 3 November 2026; `AGENTS.md`).
 
 **Branch previews are switched off (9 December 2026).** Cloudflare had turned on "Previews" for the Worker: every push to any branch other
 than `main` ran `npm run build` and then `npx wrangler preview`, and every one of them failed (PRs 257 to 263 and all transit branches), so each
@@ -135,8 +136,9 @@ the dashboard lists them.
 
 ## GitHub Pages
 
-GitHub Pages is switched on for this repository (a setting under Settings → Pages on GitHub, not a file in the repository). It
-publishes `main` at <https://numa1997.github.io/SiteTest/> and republishes it on every push: GitHub's Actions list shows 63
+**Switched off since 9 December 2026** (the end of this section's first paragraph says why). What follows is the record of the
+time it ran, so its present tense describes that time. GitHub Pages was a setting under Settings → Pages on GitHub, not a file in the repository. It
+published `main` at <https://numa1997.github.io/SiteTest/> and republishes it on every push: GitHub's Actions list shows 63
 "pages build and deployment" runs on `main`, from 16 January 2026 to the merge `3dffa3b` on 28 October 2026
 (`curl -sS "https://api.github.com/repos/Numa1997/SiteTest/actions/runs?per_page=100&event=dynamic"`). On 14 October 2026 Numa
 decided "no GitHub Pages", but the switch was never turned off. **Numa's decision, 29 October 2026: keep it on, as a backup copy
