@@ -7683,6 +7683,50 @@
    "dataset_paths": [
     "phyein-usul-simulations/v34/"
    ]
+  },
+  {
+   "sim": "water_wave",
+   "date": "2026-12-26",
+   "run": "2026-12-26-v35",
+   "version": 35,
+   "versions": [
+    35
+   ],
+   "notebook": "numakoudsie/phyein-usul-simulations",
+   "commit": "f5c01920fceebfea12d0f1a2cc2fb7339ef9d2f5",
+   "format": 1,
+   "store": "r2",
+   "shards": 1,
+   "index": "water_wave/2026-12-26-v35/index-water_wave.json",
+   "files": {
+    "amp.bin": {
+     "bytes": 5177296,
+     "sha256": "baba22212d60d705dcf6f5f559f55223c7ce61c09b945954a5135b5b22bae291"
+    },
+    "common.bin": {
+     "bytes": 314592,
+     "sha256": "55348fbcd87e8f1aa5e0e2bb27365fe37b51f7c85ec20e66fd7eef567aa51fb0"
+    },
+    "free.bin": {
+     "bytes": 3185896,
+     "sha256": "ee22373ee218d7c62225ba202f496a3c4cd29772cb87b95e4bdb15681068baee"
+    },
+    "phase.bin": {
+     "bytes": 86832,
+     "sha256": "b645afebf17c30952d8d35b8609d960ff7b162cea2e4b847b76883e77bdf58df"
+    },
+    "water_wave.json": {
+     "bytes": 2714,
+     "sha256": "8ddca308876d8ec4da352388754af575fecb58ea600cacdc1b8b296a55098215"
+    }
+   },
+   "gpu": false,
+   "wall_s": 13.7,
+   "collected": "2026-12-26T23:08:17+00:00",
+   "dataset": "numakoudsie/fig5-water-waves",
+   "dataset_paths": [
+    "phyein-usul-simulations/v35/"
+   ]
   }
  ]
 }
