@@ -82,12 +82,24 @@
         if (!loading[name]) loading[name] = store.then(function (gen) { return gen.file(name); }).then(function (buf) { return (tables[name] = unpack(buf)); });
         return loading[name];
     }
+    /* with nothing drawn the data panel must not keep the last settings' numbers: all but the sliders' own values go empty */
+    function empty() {
+        if (!book) return;
+        Object.keys(book.vars).forEach(function (n) {
+            var v = book.vars[n];
+            if (/slider/.test((v.attrs || {}).computed_in || '')) return;
+            if (typeof v.data === 'number') book.set(n, NaN);
+            else if (v.data && v.data.fill && typeof v.data[0] === 'number') { v.data.fill(NaN); book.touch(n); }
+        });
+        book.set('files', T('a stored file is missing or altered'));
+    }
     function blank(err) {
         failed = true;
         sheet.blank.empty.forEach(function (id) { el(id).textContent = ''; });
         sheet.blank.dash.forEach(function (id) { el(id).textContent = '—'; });
         el(sheet.blank.message).textContent = T('No stored data: nothing is drawn.');
         root.SimData.fail(figure(), err.message);
+        empty();
     }
     /* the data panel names the run and the files every number on the page is read from */
     var book = null;

@@ -377,3 +377,7 @@ itself; a hand on the slider puts it back on its steps ([curve.md](../scripts/cu
 which under a curve read "36.1039222 px"), and the walkthrough line that quotes it was updated. With λ continuous the
 number of calm lines changes exactly when s/λ crosses a half-integer, so "Calm lines, one pair at a time" no longer
 inherits a rhythm from the slider's steps.
+
+**After the audit of 26 December 2026.** A refused file now empties the field instead of leaving the last wavelength moving,
+and the page skips a stored run whose live check failed. The browser still sums the stored rings over the sources (storing
+the summed field for every placement of the sources is not possible).
