@@ -1,0 +1,111 @@
+{
+ "model": "wind_turbine",
+ "version": 1,
+ "params": {
+  "rho": 1.225,
+  "R": 40.0,
+  "J": 4000000.0,
+  "tau_max": 1200000.0,
+  "omega_n": 0.6,
+  "zeta_c": 0.8,
+  "h": 0.01,
+  "t_end": 120.0,
+  "steps_per_sample": 20,
+  "samples": 601,
+  "lambda_opt": 8.10000000000095,
+  "cp_max": 0.4800119025103391,
+  "K_opt": 177972.4881421348,
+  "rpm": [
+   null,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0,
+   12.5,
+   13.0,
+   13.5,
+   14.0,
+   14.5,
+   15.0,
+   15.5,
+   16.0,
+   16.5,
+   17.0,
+   17.5,
+   18.0,
+   18.5,
+   19.0,
+   19.5,
+   20.0,
+   20.5,
+   21.0
+  ],
+  "v0": [
+   4,
+   14,
+   0.1
+  ],
+  "dv": [
+   0,
+   4,
+   0.1
+  ],
+  "kinds": [
+   "steady",
+   "gust",
+   "step",
+   "turb"
+  ]
+ },
+ "columns": [
+  {
+   "name": "om",
+   "unit": "rad/s",
+   "quantum": 1e-05
+  },
+  {
+   "name": "I",
+   "unit": "rad",
+   "quantum": 0.0001
+  },
+  {
+   "name": "th",
+   "unit": "rad",
+   "quantum": 0.0001
+  },
+  {
+   "name": "Eg",
+   "unit": "J",
+   "quantum": 100.0
+  },
+  {
+   "name": "Eas",
+   "unit": "J",
+   "quantum": 100.0
+  },
+  {
+   "name": "Ew",
+   "unit": "J",
+   "quantum": 100.0
+  },
+  {
+   "name": "sw",
+   "unit": "m",
+   "quantum": 0.001
+  }
+ ],
+ "layout": "wt_cCC.pack: blocks 4*i_v0+kind, zlib of byte-grouped int32 second differences; wt_cCC.idx: <II + SHA-256 per block",
+ "checks": {
+  "runs": 342188,
+  "energy_balance_worst_relative": 7.779008580549584e-12,
+  "readback_worst_in_quanta": 0.49999999969130293
+ },
+ "checks_passed": true,
+ "bytes": 607012823,
+ "wall_s": 2683.0
+}
