@@ -47,3 +47,9 @@ jobs:
             node tools/sims/test_$t.cjs "$RUNNER_TEMP/$t" > "$RUNNER_TEMP/$t.log" || { cat "$RUNNER_TEMP/$t.log" | tail -30; exit 1; }
             echo "PASS $t"
           done
+      - name: Stored figure data as the wired pages read it
+        run: |
+          for t in double_slit transverse_longitudinal water_wave phasor_sums wave_bench; do
+            node tools/sims/test_played.cjs "$t" "$RUNNER_TEMP/$t" > "$RUNNER_TEMP/$t.played.log" || { tail -30 "$RUNNER_TEMP/$t.played.log"; exit 1; }
+            echo "PASS $t"
+          done
