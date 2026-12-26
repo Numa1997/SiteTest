@@ -57,6 +57,9 @@ TASKS = [dict(name="rest", kind="free", end=end_(2.0)),
          dict(name="bump25_off", kind="ride", road=B25, v0=1.0, ctrl="off", end=end_(8.0)),
          dict(name="kerb_full_seed2", kind="ride", road=KERB, v0=1.5, ctrl="full", end=end_(4.0), seed=2),
          dict(name="kerb_off_seed2", kind="ride", road=KERB, v0=1.5, ctrl="off", end=end_(4.0), seed=2)]
+if os.environ.get("ONLY"):       # the two gentle roads with control, computed again on request (tools/sims/fig16_gentle.py)
+    TASKS += [dict(name=n, kind="ride", road=r, v0=1.0, ctrl="full", end=end_(8.0))
+              for n, r in (("resonant_full", RES), ("bump25_full", B25)) if n in os.environ["ONLY"].split(",")]
 if os.environ.get("ONLY"): TASKS = [t for t in TASKS if t["name"] in os.environ["ONLY"].split(",") + ["rest", "design"]]
 summary = dict(probe=PROBE, vol_corr=VOL_CORR, k_frac=K_FRAC, generated=STAMP, device=jax.devices()[0].device_kind, jax=jax.__version__, fill=FILL, rho=RHO, fps=FPS, cart=C4.CART4, rot=ROT,
                m_drops=M_DROPS, zS=C4.CART4["hg"] - C4.FLOOR_ABOVE_DECK,
