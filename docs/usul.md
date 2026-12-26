@@ -167,9 +167,9 @@ Two layers, both in the repository:
 1. **The meta tags in every page** (Content-Security-Policy and referrer rule), explained in
    [build-and-deploy.md](build-and-deploy.md#security). They admit the site's own files and nothing else.
 2. **Response headers** from [`public/_headers`](../public/_headers), which Cloudflare reads and never serves (asking for
-   `/_headers` gives 404). Cloudflare applies them to static files only, not to what `worker/r2.js` answers from R2
-   ([Cloudflare: headers](https://developers.cloudflare.com/workers/static-assets/headers/)); those responses carry the
-   headers the script sets itself. They do what a meta tag cannot:
+   `/_headers` gives 404). Cloudflare applies this file to static files only
+   ([Cloudflare: headers](https://developers.cloudflare.com/workers/static-assets/headers/)); a response that
+   `worker/r2.js` makes itself (stored runs, `/rel/`, errors) carries the headers that script sets. They do what a meta tag cannot:
 
 | Header | Value | Effect |
 |---|---|---|
