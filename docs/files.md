@@ -1169,7 +1169,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`.github/workflows/gate-trial.yml`](../.github/workflows/gate-trial.yml) | 1.4 kB | Temporary trial of gate.py. | [kaggle-sims.md](kaggle-sims.md) |
+| [`.github/workflows/gate-trial.yml`](../.github/workflows/gate-trial.yml) | 1.7 kB | Temporary trial of gate.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`.github/workflows/kaggelize-land.yml`](../.github/workflows/kaggelize-land.yml) | 2.6 kB | Kaggelize, the landing: the owner's approval, then the Kaggle line from the session's branch, then the caretaker session. | [kaggelize.md](kaggelize.md) |
 | [`.github/workflows/kaggelize-one.yml`](../.github/workflows/kaggelize-one.yml) | 7.3 kB | Kaggelize for one simulation, start to end: study, PAUSE 1, build, landing, corrections, result. | [kaggelize.md](kaggelize.md) |
 | [`.github/workflows/kaggelize.yml`](../.github/workflows/kaggelize.yml) | 3.3 kB | Kaggelize, the Run button: type simulation titles; for each one a study session, the owner's approval, a build session, the owner's approval, the Kaggle line, a caretaker session, and up to two corrections. | [kaggelize.md](kaggelize.md) |
