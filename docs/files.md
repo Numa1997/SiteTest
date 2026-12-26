@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3520 files, 182.4 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3521 files, 182.4 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -16,7 +16,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Walkthroughs](#walkthroughs) | 36 |
 | [Ledgers of the data panel](#ledgers-of-the-data-panel) | 5 |
 | [Shared scripts](#shared-scripts) | 56 |
-| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 123 |
+| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 124 |
 | [Stylesheets](#stylesheets) | 21 |
 | [KaTeX](#katex) | 24 |
 | [three.js](#threejs) | 3 |
@@ -475,6 +475,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/data/sims/status/sims_smoke.json`](../public/data/sims/status/sims_smoke.json) | 886 B | Where the engine’s newest run of sims_smoke stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/spinners.json`](../public/data/sims/status/spinners.json) | 816 B | Where the engine’s newest run of spinners stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/transverse_longitudinal.json`](../public/data/sims/status/transverse_longitudinal.json) | 1.1 kB | Where the engine’s newest run of transverse_longitudinal stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/status/verify_stored.json`](../public/data/sims/status/verify_stored.json) | 767 B | Where the engine’s newest run of verify_stored stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/water_wave.json`](../public/data/sims/status/water_wave.json) | 887 B | Where the engine’s newest run of water_wave stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/wave_bench.json`](../public/data/sims/status/wave_bench.json) | 887 B | Where the engine’s newest run of wave_bench stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/status/wind_turbine.json`](../public/data/sims/status/wind_turbine.json) | 892 B | Where the engine’s newest run of wind_turbine stands (queued, running, saved, live_ok or failed), with its times, Kaggle version and data commit; written during the run by tools/sims/pipeline.py, land.py and verify_live.py. | [kaggle-sims.md](kaggle-sims.md) |
@@ -1961,7 +1962,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/sims/transverse_longitudinal.play.json`](../tools/sims/transverse_longitudinal.play.json) | 10.6 kB | A figure’s play sheet: controls, stored files and quantities, the exact page lines to replace. | [player.md](scripts/player.md) |
 | [`tools/sims/transverse_longitudinal.py`](../tools/sims/transverse_longitudinal.py) | 9.5 kB | Reference model of Fig. 4: sine and cosine of kX for every wavelength and particle, the cap, the slope angles and a phase table; computed once on Kaggle and stored in R2. | [fig04-transverse-longitudinal.md](simulations/fig04-transverse-longitudinal.md) |
 | [`tools/sims/verify_live.py`](../tools/sims/verify_live.py) | 12.0 kB | Step 10 of the simulations pipeline: wait for the live site, compare the live files by SHA-256, open the live pages and check they play the data. | [kaggle-sims.md](kaggle-sims.md) |
-| [`tools/sims/verify_stored.py`](../tools/sims/verify_stored.py) | 6.1 kB | Check of the stored data of Figs. 15 and 16, run on Kaggle by the engine: every file downloaded from the live site and compared with its SHA-256, and Fig. 15’s exact curves computed again. | [kaggle-sims.md](kaggle-sims.md) |
+| [`tools/sims/verify_stored.py`](../tools/sims/verify_stored.py) | 5.2 kB | Check of the stored data of Fig. 15, run on Kaggle by the engine: every file downloaded from the live site and compared with its SHA-256, and the exact curves computed again. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/water_wave.play.json`](../tools/sims/water_wave.play.json) | 13.2 kB | A figure’s play sheet: controls, stored files and quantities, the exact page lines to replace. | [player.md](scripts/player.md) |
 | [`tools/sims/water_wave.py`](../tools/sims/water_wave.py) | 14.5 kB | Reference model of Fig. 5: wave number, frequency, period, speeds and orbit decay with depth per wavelength, and what follows from the amplitude and from an overridden frequency; computed once on Kaggle and stored in R2. | [fig05-water-wave.md](simulations/fig05-water-wave.md) |
 | [`tools/sims/wave_bench.play.json`](../tools/sims/wave_bench.play.json) | 3.0 kB | A figure’s play sheet: controls, stored files and quantities, the exact page lines to replace. | [player.md](scripts/player.md) |
