@@ -1213,7 +1213,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/scripts/fig13-where.md`](scripts/fig13-where.md) | 2.1 kB | Documentation: public/scripts/fig13-where.js. | [fig13-where.md](scripts/fig13-where.md) |
 | [`docs/scripts/finder.md`](scripts/finder.md) | 2.2 kB | Documentation: finder.js: the data finder. | [finder.md](scripts/finder.md) |
 | [`docs/scripts/fold.md`](scripts/fold.md) | 23.5 kB | Documentation: public/scripts/fold.js. | [fold.md](scripts/fold.md) |
-| [`docs/scripts/player.md`](scripts/player.md) | 4.3 kB | Documentation: player.js and wire_page.py: putting a page onto its stored data. | [player.md](scripts/player.md) |
+| [`docs/scripts/player.md`](scripts/player.md) | 5.4 kB | Documentation: player.js and wire_page.py: putting a page onto its stored data. | [player.md](scripts/player.md) |
 | [`docs/scripts/sim.md`](scripts/sim.md) | 35.1 kB | Documentation: public/scripts/sim.js. | [sim.md](scripts/sim.md) |
 | [`docs/scripts/simdata.md`](scripts/simdata.md) | 4.0 kB | Documentation: simdata.js: one loader of stored simulation data for every page. | [simdata.md](scripts/simdata.md) |
 | [`docs/scripts/twoway.md`](scripts/twoway.md) | 7.5 kB | Documentation: public/scripts/twoway.js. | [twoway.md](scripts/twoway.md) |
