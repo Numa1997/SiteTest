@@ -1,12 +1,13 @@
 # Phyein Usul · Numa Koudsie's physics website — source and documentation
 
-This repository is the source of Numa Koudsie's physics website, **Phyein Usul**: ten interactive simulations, each with a
-lecture note and a data panel, five research projects, and a CV, in English, German and Arabic. One source, two places where it runs:
+This repository is the source of Numa Koudsie's physics website, **Phyein Usul**: seventeen interactive simulations
+(`public/scripts/catalog.js`), seven research projects, and a CV, in English, German and Arabic. One source, one place where it runs:
 
 | | Address | Built from | Doc |
 |---|---|---|---|
 | **Phyein Usul** (primary, since 20 October 2026) | **<https://phyeinusul.com>** | this repository's `main`, served by Cloudflare | [docs/usul.md](docs/usul.md) |
-| GitHub Pages (backup, kept on since Numa's decision of 29 October 2026) | <https://numa1997.github.io/SiteTest/> | `main` as it is, without the Vite build (see the doc) | [docs/usul.md](docs/usul.md#github-pages) |
+
+The GitHub Pages backup was switched off on 9 December 2026 ([docs/usul.md](docs/usul.md#github-pages)).
 
 Beside the site's files, `docs/` explains every file and every script and how they work.
 
@@ -15,12 +16,12 @@ Beside the site's files, `docs/` explains every file and every script and how th
 | Path | What it holds | Explained in |
 |---|---|---|
 | `index.html` | The home page. | [docs/pages.md](docs/pages.md) |
-| `public/simulations/` | The twelve simulation pages, one self-contained HTML file each (Fig. 12, A Pint of Stout on a Suspension, since 5 November 2026, with a 3D view by three.js in `public/vendor/three/`). | [docs/simulations/](docs/simulations/) |
+| `public/simulations/` | The simulation pages, one self-contained HTML file each (Fig. 12, A Pint of Stout on a Suspension, since 5 November 2026, with a 3D view by three.js in `public/vendor/three/`). | [docs/simulations/](docs/simulations/) |
 | `public/simulations.html`, `public/portfolios.html` | The simulations catalog and the Portfolios page. | [docs/pages.md](docs/pages.md) |
 | `public/scripts/` | Shared JavaScript: helpers, data store, data panel, folds, the catalog registry, and the walkthroughs in `walk/`. | [docs/scripts/](docs/scripts/) |
 | `public/styles/` | The eight stylesheets, and the right-to-left copies `*.rtl.css` that `tools/i18n/build.py` writes for the Arabic pages. | [docs/styles.md](docs/styles.md) |
 | `public/vendor/katex/`, `public/fonts/`, `public/images/` | The maths typesetter, the typefaces (Latin Modern, IBM Plex, Instrument Serif, all served by the site itself), the thumbnails in `images/sims/` and the logo `images/phyein-usul-mark.svg`. | [docs/assets.md](docs/assets.md) |
-| `public/portfolios/` | Four of the five research projects, each generated from its source in `portfolios-src/` and never edited by hand: Droplet Collection, Rotor Pendula, the Hydraulic Press Study and Iron, Cotton and the Head (the last two also in German and Arabic, `de.html`, `ar.html`). The fifth, Balancing Two Rods on a Cart, is written by hand like a simulation page and lives at `public/simulations/double-inverted-pendulum.html`, so that the translation build makes its German and Arabic pages. | [docs/portfolios.md](docs/portfolios.md) |
+| `public/portfolios/` | Five of the seven research projects, each generated from its source in `portfolios-src/` and never edited by hand: Droplet Collection, Rotor Pendula, the Hydraulic Press Study and Iron, Cotton and the Head (these two also in German and Arabic, `de.html`, `ar.html`), and The Electron Beam. The other two, Balancing Two Rods on a Cart and Balancing Two Rods in a Liquid, are written by hand like simulation pages (`public/simulations/double-inverted-pendulum.html` and `rods-in-liquid.html`). | [docs/portfolios.md](docs/portfolios.md) |
 | `portfolios-src/droplets/`, `portfolios-src/rotor-pendula/` | The sources of Droplet Collection and Rotor Pendula: texts, models, generators and checks. Not served. | [docs/portfolios.md](docs/portfolios.md) |
 | `portfolios-src/hydraulics/` | The Hydraulic Press Study's source: its three pages, the textbook's sources, the generator and its checks. Not served. | [docs/portfolios.md](docs/portfolios.md#the-hydraulic-press-study-hydraulics) |
 | `portfolios-src/impact/` | Source of Iron, Cotton and the Head: the model, the page template, the English, German and Arabic texts, the generator and its checks. Not served. | [docs/portfolios.md](docs/portfolios.md#iron-cotton-and-the-head-impact) |
@@ -81,8 +82,9 @@ Or build it as Cloudflare serves it: `npm install`, `npm run build`, then `npx w
 
 The repository comes first (since 20 October 2026). A change is made here, built and checked in a browser, the pages of
 `docs/` that describe it are brought up to date, `python3 tools/inventory.py` rewrites the file list, the change is
-committed on a branch and merged into `main` on Numa's word; Cloudflare Workers Builds then builds and publishes it to
-phyeinusul.com by itself (since 21 October 2026; [docs/usul.md](docs/usul.md)), and GitHub Pages republishes `main` as a backup. The build is described in
+committed on a branch and, once finished, checked against the other sessions' work on `main` and tested in a real browser,
+merged into `main` without asking (Numa, 3 November 2026; a film only after he has judged it). Cloudflare Workers Builds then
+builds and publishes it to phyeinusul.com by itself (since 21 October 2026; [docs/usul.md](docs/usul.md)). The build is described in
 [docs/build-and-deploy.md](docs/build-and-deploy.md).
 
 The [theory readability audit](docs/research-theory-audit.md) records the selective teaching revisions to the ten lecture notes and both research projects, with the mathematical corrections and verification scope.
