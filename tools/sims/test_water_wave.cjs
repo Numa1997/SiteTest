@@ -29,7 +29,7 @@ const C = read('common.bin'), A = read('amp.bin'), F = read('free.bin');
 let worst = {}, n = 0;
 const see = (name, stored, live) => {
     const e = Math.abs(stored - live) / Math.max(Math.abs(live), name === 'crest_frac' ? 1 : 1e-300);
-    if (!(e <= (worst[name] || 0))) worst[name] = e;
+    if (!(e <= (worst[name] || 0))) worst[name] = Number.isFinite(e) ? e : Infinity;   /* a NaN is a failure */
     n++;
 };
 const nl = C.lambda_px.length, na = A.A_px.length, nf = F.f_hz.length;

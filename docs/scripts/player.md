@@ -39,6 +39,9 @@ and `"click"` the wiring test chooses it by the page's own buttons, which the pa
 numbers are read with `Sim.play.table(file, '_head')`. `compare.phase_of` names, for an angle, the amplitude below which
 (1e-12) it is rounding noise and not compared.
 
+`Sim.play.own()` is called when the reader's own input takes the place of the stored one (Fig. 8's drawing): it puts the
+emptied numbers back, removes the note of a refused or slow file, and stops a file still on its way from clearing the figure.
+
 A replaced line calls `Sim.play.get(name, {axis: value})`, or takes a whole stored array with `Sim.play.table(file, array)` and
 `Sim.play.state()` and indexes it itself (Fig. 4). `Sim.play.loose(checks, {name: tol})` lets the Data panel's check of a value
 read from a blended table allow that table's stated error. A Check recomputes with the browser's own formula, not with the

@@ -27,7 +27,7 @@ function load(name) {
 const t = load('tables.bin'), N = t.h.params.N, S = t.a.sine;
 function lookup(u) { const p = (u - Math.floor(u)) * N, i = Math.min(Math.floor(p), N - 1); return S[i] + (p - i) * (S[i + 1] - S[i]); }
 const out = {};
-const max = (k, v) => { if (!(v <= (out[k] || 0))) out[k] = v; };
+const max = (k, v) => { if (!Number.isFinite(v)) v = Infinity; if (!(v <= (out[k] || 0))) out[k] = v; };   /* a NaN is a failure */
 
 // 1. the table against Math.sin, every entry
 for (let n = 0; n <= N; n++) max('sine_max_err', Math.abs(S[n] - Math.sin(2 * Math.PI * n / N)));
