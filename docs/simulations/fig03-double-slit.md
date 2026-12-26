@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Page | [public/simulations/Interactive Double-Slit Experiment Visualization.html](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html) (949 lines, 175 291 bytes; 64 lines are longer than 300 characters, 56 of them in the lecture note) |
-| Walkthrough | [public/scripts/walk/slit.js](../../public/scripts/walk/slit.js) (227 lines, 11 steps) |
+| Walkthrough | [public/scripts/walk/slit.js](../../public/scripts/walk/slit.js) (225 lines, 11 steps) |
 | Thumbnail | [public/images/sims/double-slit.webp](../../public/images/sims/double-slit.webp) (800 × 500 px, 33.4 kB) |
 | Catalog entry | [public/scripts/catalog.js#L82](../../public/scripts/catalog.js#L82) (`id: 'double-slit'`, `fig: 3`, field `optics`, stage 1, `has: ALL`) |
 
@@ -248,6 +248,10 @@ step 2: [625](../../public/simulations/Interactive%20Double-Slit%20Experiment%20
 15 October 2026, they match the page text. A `...` on a line of its own stands for omitted lines. Once it stands inside a line:
 in step 7 ([slit.js:164](../../public/scripts/walk/slit.js#L164)) it replaces the end of page line [759](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L759), the two `m` values,
 before the closing semicolon.
+
+Since 26 December 2026 (stored data) the excerpts for $L_1$, $L_2$, $\delta s$, the bright directions and the exact curve quote
+the page's `Sim.play.get` lines, and their notes and Sections 3 and 8 of the lecture note say that these numbers were computed
+on Kaggle. The page line numbers in the paragraph above are from before that change.
 
 ## Where the drawing and the store differ
 

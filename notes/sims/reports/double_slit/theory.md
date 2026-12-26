@@ -46,12 +46,8 @@ Defaults d = 200, α = 20°, b = 40, λ = 13.5 unless said. Reproduce with the d
 | 9 | state space: geometries; slider states | 747 921; 48 614 865 |
 | 10 | stored against the page's old browser formulas, largest difference | 1.1·10⁻¹³ px |
 
-## Where the present note disagrees with the data
+## The note and the walkthrough against the data
 The numbers in Sections 3, 4 and 6 to 8 that were checked (206.85, 220.48, 13.6277, 13.6808, 0.39 %, 13.6275, 38.27,
-39.80, 1 % beyond d = 125) agree. These sentences become false once the page plays stored data (page change not yet merged):
-- Section 3: "The page computes δs from the right-hand side of (3)". The Kaggle model does; the page reads it.
-- Section 8, first sentence: "Every quantity has a closed formula and is recomputed whenever a slider moves". L₁, L₂, δs,
-  the curve's δs and the bright directions are read from stored files; the page only divides by λ, multiplies and takes cos².
-- Section 8: "The calculations use JavaScript's double-precision numbers". The geometry is NumPy float64 on Kaggle.
-- Walkthrough: 17 quoted code lines no longer exist in the page (`node notes/walkcheck.cjs`, key `slit`): those that read
-  the sliders into d, a, b; P; L1 and L2; deltaS; ff; G; the fringe loop (nm, tm, mS); theta1; and the functions I and Iexact.
+39.80, 1 % beyond d = 125) agree. On 26 December 2026 the sentences that the stored data had made false (Section 3, the
+first paragraph and the last bullet of Section 8) and the replaced code lines in the walkthrough were brought in line with
+the page; `node notes/walkcheck.cjs` finds every quoted line (912 of 912). The wording is otherwise as before.

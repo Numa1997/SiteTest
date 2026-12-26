@@ -5,7 +5,7 @@
 window.WALK = window.WALK || {};
 
 window.WALK.slit = {
-    intro: 'Eleven steps through the lecture note, in its order, from the four sliders to the moving wavelets. Each step sets one numbered equation of the note, with the same symbols and the same number, beside the lines of this page’s script that evaluate it, and the Now column shows the values behind the figure you are looking at. Nothing is stepped forward in time: every slider move recomputes everything from closed formulas. Lengths are in pixels (px) of the drawing; only the ratios b/λ and d/b and the angle matter.',
+    intro: 'Eleven steps through the lecture note, in its order, from the four sliders to the moving wavelets. Each step sets one numbered equation of the note, with the same symbols and the same number, beside the lines of this page’s script that evaluate it or read its stored value, and the Now column shows the values behind the figure you are looking at. Nothing is stepped forward in time: the path lengths, the path difference, the exact curve and the bright directions were computed once from closed formulas, on Kaggle, and are read from stored data; every slider move recomputes the rest. Lengths are in pixels (px) of the drawing; only the ratios b/λ and d/b and the angle matter.',
     steps: [
         {
             title: 'Where the slits and P sit · (1)',
@@ -35,10 +35,10 @@ var ⟦P|P = { x: X0 - d * Math.tan(a), y: Y0 - d }⟧;`,
             title: 'Two path lengths · (2)',
             where: 'dist(p, q); compute() — L1 and L2',
             math: '⟦L1|L<sub>1</sub>⟧ = |S<sub>1</sub>P| = √[(d tan α − b/2)² + d²]<br>⟦L2|L<sub>2</sub>⟧ = |S<sub>2</sub>P| = √[(d tan α + b/2)² + d²] &emsp;<span style="font-style:normal">(2)</span>',
-            note: 'Each path is the straight line from a slit to P, and its length is Pythagoras’ theorem applied to the coordinates of step 1. dist(p, q) does exactly that: Math.hypot returns the square root of the sum of the squared horizontal and vertical separations of the two points. For S1 and P these separations are d tan α − b/2 and d, the two terms under the root in (2), so L1 in the code is L₁ of the note, in px; for S2 the first term becomes d tan α + b/2, and L2 is L₂. The flipped y axis does not matter, because only squares enter. The second line writes both lengths into the page’s data store, from which the readouts Path S₁P and Path S₂P and the Now column read them. At the defaults (d = 200 px, α = 20°, b = 40 px) they are 206.85 px and 220.48 px.',
+            note: 'Each path is the straight line from a slit to P, and its length is Pythagoras’ theorem applied to the coordinates of step 1. The page does not take these square roots itself: a script run on Kaggle evaluated (2) once, for every d, α and b the sliders can reach, and Sim.play.get reads the stored number for the present setting. The function dist(p, q), quoted first, does the same Pythagoras, and the page still uses it in step 8: Math.hypot returns the square root of the sum of the squared horizontal and vertical separations of the two points. For S1 and P these separations are d tan α − b/2 and d, the two terms under the root in (2), so the L1 the page reads is L₁ of the note, in px; for S2 the first term becomes d tan α + b/2, and L2 is L₂. The flipped y axis does not matter, because only squares enter. The second line writes both lengths into the page’s data store, from which the readouts Path S₁P and Path S₂P and the Now column read them. At the defaults (d = 200 px, α = 20°, b = 40 px) they are 206.85 px and 220.48 px.',
             code: `function dist(p, q) { return Math.hypot(p.x - q.x, p.y - q.y); }
 ...
-var ⟦L1|L1 = dist(S1, P)⟧, ⟦L2|L2 = dist(S2, P)⟧;
+var ⟦L1|L1 = Sim.play.get('L1')⟧, ⟦L2|L2 = Sim.play.get('L2')⟧;
 ds.set('L1', L1); ds.set('L2', L2);`,
             syms: [
                 ['L1', 'L<sub>1</sub>', 'L1', 'path length S₁ → P, px'],
@@ -50,8 +50,8 @@ ds.set('L1', L1); ds.set('L2', L2);`,
             title: 'The exact path difference · (3)',
             where: 'compute() — deltaS; storeDerived() — the direct difference',
             math: '⟦ds|δs⟧ = L<sub>2</sub> − L<sub>1</sub> = (L<sub>2</sub>² − L<sub>1</sub>²) / (L<sub>1</sub> + L<sub>2</sub>) = 2 b d tan α / (L<sub>1</sub> + L<sub>2</sub>) &emsp;<span style="font-style:normal">(3)</span><br>check: ⟦dsid|L<sub>2</sub> − L<sub>1</sub>⟧ computed directly',
-            note: 'δs is how much further the wave from S₂ has travelled. Subtracting two square roots is awkward, but subtracting the squares of (2) is easy: the d² and the b²/4 cancel, and (d tan α + b/2)² − (d tan α − b/2)² = 2bd tan α. Dividing by L₁ + L₂ gives the right-hand side of (3), with no approximation. The variable deltaS is δs in px, computed from that right-hand side, and is stored under the name ds. The code avoids L2 − L1 on purpose: near the centre line the two lengths are almost equal, and subtracting two nearly equal numbers throws away significant digits, while 2bd tan α is exactly zero at α = 0. storeDerived() still stores the direct difference as ds_direct, so the two can be compared in the table; over every slider setting they differ by at most 1.4 × 10⁻¹³ px.',
-            code: `var ⟦ds|deltaS = 2 * b * d * Math.tan(a) / (L1 + L2)⟧;
+            note: 'δs is how much further the wave from S₂ has travelled. Subtracting two square roots is awkward, but subtracting the squares of (2) is easy: the d² and the b²/4 cancel, and (d tan α + b/2)² − (d tan α − b/2)² = 2bd tan α. Dividing by L₁ + L₂ gives the right-hand side of (3), with no approximation. The variable deltaS is δs in px, computed from that right-hand side on Kaggle, read here from the stored data and put into the page’s data store under the name ds. The Kaggle script avoids L2 − L1 on purpose: near the centre line the two lengths are almost equal, and subtracting two nearly equal numbers throws away significant digits, while 2bd tan α is exactly zero at α = 0. storeDerived() still stores the direct difference as ds_direct, so the two can be compared in the table; over every slider setting they differ by at most 1.4 × 10⁻¹³ px.',
+            code: `var ⟦ds|deltaS = Sim.play.get('ds')⟧;
 ds.set('ds', deltaS);
 ...
 ds.set('ds_direct', ⟦dsid|G.L2 - G.L1⟧); ...`,
@@ -114,11 +114,11 @@ document.getElementById('r-phi').textContent = ds.get('phi_pi').toFixed(2) + ' �
             title: 'Bright and dark directions · (8), (9)',
             where: 'drawPattern() — the orders m; storeDerived() — θ₁ and λd/b',
             math: 'bright: δs = mλ, &nbsp; dark: δs = (m + ½)λ, &nbsp; m = 0, 1, 2, … &emsp;<span style="font-style:normal">(8)</span><br>far field, δs = b sin θ: &nbsp; ⟦sinm|sin θ<sub>m</sub> = mλ / b⟧, &nbsp; ⟦t1|θ<sub>1</sub>⟧ = arcsin(λ/b)<br>spacing on a far screen: Δy = λD / b &emsp;<span style="font-style:normal">(9)</span>; &nbsp; on the page D → d',
-            note: 'P is bright when the two paths differ by a whole number m of wavelengths, the order, and dark half-way between. θ is any direction measured from the normal, the horizontal axis of the plot under the figure; with the far-field δs = b sin θ the bright directions are sin θ<sub>m</sub> = mλ/b. In drawPattern(), nm counts the orders that fit in the plot’s 30°: m runs while mλ/b ≤ sin 30°, with a tolerance of 10⁻⁹ so that an order lying exactly on the edge is kept. For each order, tm is θ<sub>m</sub> in radians; mS[m] stores sin θ<sub>m</sub>, mT[m] the angle in degrees and mX[m] = d tan θ<sub>m</sub>, where that direction meets the observation line, in px. The test m < nm inside the loop is always true. storeDerived() keeps the first order on its own, sin θ₁ = λ/b and θ₁ in degrees, or NaN when λ > b and there is no first order, and stores λd/b, the small-angle spacing (9) with the page’s d in place of the screen distance D. At the defaults that spacing is 67.5 px, but θ₁ = 19.72° lies outside the small-angle range, and d tan θ₁ = 71.7 px.',
+            note: 'P is bright when the two paths differ by a whole number m of wavelengths, the order, and dark half-way between. θ is any direction measured from the normal, the horizontal axis of the plot under the figure; with the far-field δs = b sin θ the bright directions are sin θ<sub>m</sub> = mλ/b. In drawPattern(), nm counts the orders that fit in the plot’s 30°: m runs while mλ/b ≤ sin 30°, with a tolerance of 10⁻⁹ so that an order lying exactly on the edge is kept. For each order, tm is θ<sub>m</sub> in radians, read from the stored data (computed on Kaggle); mS[m] stores sin θ<sub>m</sub>, mT[m] the angle in degrees and mX[m] = d tan θ<sub>m</sub>, where that direction meets the observation line, in px. The test m < nm inside the loop is always true. storeDerived() keeps the first order on its own, sin θ₁ = λ/b and θ₁ in degrees, or NaN when λ > b and there is no first order, and stores λd/b, the small-angle spacing (9) with the page’s d in place of the screen distance D. At the defaults that spacing is 67.5 px, but θ₁ = 19.72° lies outside the small-angle range, and d tan θ₁ = 71.7 px.',
             code: `var nm = Math.floor(Math.sin(amax) * G.b / G.lambda + 1e-9) + 1;
 ...
 for (var m = 0; m < nm; m++) {
-    var tm = Math.asin(m * G.lambda / G.b);
+    var tm = Sim.play.get('theta_m', { m: m });
     if (m < nm) { mS[m] = ⟦sinm|m * G.lambda / G.b⟧; mT[m] = tm / DEG; mX[m] = G.d * Math.tan(tm); }
 ...
 var sl = G.lambda / G.b;
@@ -175,15 +175,14 @@ document.getElementById('verdict').textContent = ⟦verdict|ds.get('verdict')⟧
             title: 'The intensity plot: 301 directions',
             where: 'drawPattern() — the scales, I(th), Iexact(th), the 301 samples and the dot at α',
             math: 'θ<sub>i</sub> = 30° · i / 300, &nbsp; i = 0, 1, …, 300<br>solid: ⟦Iff|I<sub>far</sub>(θ)⟧ = cos²(π b sin θ / λ)<br>dashed: I<sub>exact</sub>(θ) = cos²(π δs(θ) / λ), &nbsp; δs(θ) = 2bx / (l<sub>1</sub> + l<sub>2</sub>), &nbsp; x = d tan θ &emsp;<span style="font-style:normal">(2), (3)</span><br>dot: at θ = ⟦a|α⟧, height ⟦I|I/I<sub>0</sub>⟧',
-            note: 'The plot under the figure asks, for every direction θ from 0° to 30° in steps of 0.1°, how bright the far-field law makes it and how bright it really is at the page’s distance d. I(th) is the far-field law, the solid burgundy curve. Iexact(th) puts a point on the observation line at x = d tan θ from the centre line, finds its two path lengths l1 and l2 by (2) and its path difference by the cancellation-free form (3), and squares the cosine; that is the dashed ink curve. Where the two curves part, the far field is failing; shrink d and they separate at large angles. th is θ in radians; each sample is stored as theta (in degrees), I_far and I_exact. The scale X maps 0° to 30° onto x = 56 to 556, and Y maps I/I₀ = 0 to 1 onto y = 142 to 24, upwards on the screen. The dot is drawn at θ = α and at the height Iexact(G.a), which is the I/I₀ of step 6 for P itself. The Now column shows that value and the far-field value at α, I_far_P of step 6, which uses the same formula as I(th).',
+            note: 'The plot under the figure asks, for every direction θ from 0° to 30° in steps of 0.1°, how bright the far-field law makes it and how bright it really is at the page’s distance d. I(th) is the far-field law, the solid burgundy curve. Iexact(th) takes the point on the observation line at x = d tan θ from the centre line, reads its path difference from the stored data (computed on Kaggle by (2) and the cancellation-free form (3)) and squares the cosine; that is the dashed ink curve. Where the two curves part, the far field is failing; shrink d and they separate at large angles. th is θ in radians; each sample is stored as theta (in degrees), I_far and I_exact. The scale X maps 0° to 30° onto x = 56 to 556, and Y maps I/I₀ = 0 to 1 onto y = 142 to 24, upwards on the screen. The dot is drawn at θ = α and at the height Iexact(G.a), which is the I/I₀ of step 6 for P itself. The Now column shows that value and the far-field value at α, I_far_P of step 6, which uses the same formula as I(th).',
             code: `var G = geo, x0 = 56, x1 = 556, yb = 142, yt = 24, amax = 30 * DEG;
 var X = function (th) { return x0 + (th / amax) * (x1 - x0); };
 var Y = function (I) { return yb - I * (yb - yt); };
 var ⟦Iff|I = function (th) { var c = Math.cos(Math.PI * G.b * Math.sin(th) / G.lambda); return c * c; }⟧;
 /* exact path difference for a point at distance d in direction th */
 var Iexact = function (th) {
-    var x = G.d * Math.tan(th), l1 = Math.hypot(x - G.b / 2, G.d), l2 = Math.hypot(x + G.b / 2, G.d);
-    var c = Math.cos(Math.PI * (2 * G.b * x / (l1 + l2)) / G.lambda);
+    var c = Math.cos(Math.PI * Sim.play.get('curve', { theta: th / DEG }) / G.lambda);
     return c * c;
 };
 ...

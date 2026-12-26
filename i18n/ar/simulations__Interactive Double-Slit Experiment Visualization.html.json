@@ -1,7 +1,7 @@
 {
- "00dc93e1c8c6": {
-  "src": "The calculations use JavaScript’s double-precision numbers, about 16 significant digits; Section 3 shows that this is far more than the drawing needs.",
-  "tr": "تستعمل الحسابات أعداد JavaScript ذات الدقّة المضاعفة، أي نحو 16 رقمًا معنويًّا؛ ويُظهر القسم 3 أنّ هذا يفوق ما يحتاجه الرسم بكثير."
+ "576463aab7db": {
+  "src": "The stored numbers and the browser’s own calculations are both double-precision, about 16 significant digits; Section 3 shows that this is far more than the drawing needs. Before the page uses a stored file it checks the file’s SHA-256 fingerprint; if a file is missing or altered, nothing is drawn.",
+  "tr": "الأعداد المخزَّنة وحسابات المتصفّح نفسه كلتاهما بالدقّة المضاعفة، أي نحو 16 رقمًا معنويًّا؛ ويُظهر القسم 3 أنّ هذا يفوق ما يحتاجه الرسم بكثير. وقبل أن تستعمل الصفحة ملفًّا مخزَّنًا تتحقّق من بصمته SHA-256؛ فإذا كان الملف مفقودًا أو معدَّلًا لا يُرسم شيء."
  },
  "05476d85d5be": {
   "src": "<span class=\"sw\"></span>path difference δs",
@@ -103,9 +103,9 @@
   "src": "Real slits are not points. A slit of width \\(w\\) is a row of point sources side by side, and the waves from all of them must be added, just as the two slits were. Measure the position \\(x'\\) across one slit from its centre. Seen from a far-away point in the direction \\(\\theta,\\) the wave from \\(x'\\) has a path longer by \\(x'\\sin\\theta\\) than the wave from the centre, by the argument of (4). Adding all these waves with the complex notation of Section 5,",
   "tr": "الشقوق الحقيقية ليست نقاطًا. الشقّ ذو العرض \\(w\\) صفٌّ من المنابع النقطية المتجاورة، ويجب جمع الموجات الصادرة عنها جميعًا، تمامًا كما جمعنا موجتي الشقّين. لنقِس الموضع \\(x'\\) عبر أحد الشقّين بدءًا من مركزه. فمن نقطة بعيدة في الاتجاه \\(\\theta,\\) تقطع الموجة القادمة من \\(x'\\) مسارًا أطول بمقدار \\(x'\\sin\\theta\\) من الموجة القادمة من المركز، بالاستدلال نفسه الذي قادنا إلى (4). وبجمع كلّ هذه الموجات بالترميز العقدي من القسم 5،"
  },
- "39af6408cb2a": {
-  "src": "The page computes \\(\\delta s\\) from the right-hand side of (3), not as \\(L_2 - L_1.\\) Near the centre line the two lengths are almost equal, and subtracting two nearly equal numbers on a computer throws away significant digits. The form (3) has an exact zero at \\(\\alpha = 0\\) and keeps its relative precision for tiny path differences. Over every combination of slider values the two ways differ by at most \\(1.4\\times10^{-13}\\ \\mathrm{px},\\) so here the rearrangement is a good habit rather than a visible improvement.",
-  "tr": "تحسب الصفحة \\(\\delta s\\) من الطرف الأيمن للمعادلة (3)، لا بوصفه \\(L_2 - L_1.\\) فقرب الخطّ المركزي يكون الطولان متساويين تقريبًا، وطرح عددين متقاربين جدًّا في الحاسوب يُضيّع أرقامًا معنوية. وللصيغة (3) صفرٌ دقيق عند \\(\\alpha = 0\\)، وهي تحافظ على دقّتها النسبية حتى لفروق المسار الصغيرة جدًّا. وعلى كلّ توليفات قيم المنزلقات تختلف الطريقتان بما لا يزيد على \\(1.4\\times10^{-13}\\ \\mathrm{px},\\) لذلك فإعادة الترتيب هنا عادةٌ حسنة لا تحسينٌ ظاهر."
+ "8a0d2b22703c": {
+  "src": "The page takes \\(\\delta s\\) from the right-hand side of (3), not as \\(L_2 - L_1.\\) It does not evaluate (3) itself: a script run on Kaggle evaluated it once, in double precision, for every slider setting, and the page reads the stored number. Near the centre line the two lengths are almost equal, and subtracting two nearly equal numbers on a computer throws away significant digits. The form (3) has an exact zero at \\(\\alpha = 0\\) and keeps its relative precision for tiny path differences. Over every combination of slider values the two ways differ by at most \\(1.4\\times10^{-13}\\ \\mathrm{px},\\) so here the rearrangement is a good habit rather than a visible improvement.",
+  "tr": "تأخذ الصفحة \\(\\delta s\\) من الطرف الأيمن للمعادلة (3)، لا بوصفه \\(L_2 - L_1.\\) وهي لا تحسب (3) بنفسها: فقد حسبها برنامج شُغّل على Kaggle مرّة واحدة، بالدقّة المضاعفة، لكلّ إعدادٍ للمنزلقات، وتقرأ الصفحة العدد المخزَّن. فقرب الخطّ المركزي يكون الطولان متساويين تقريبًا، وطرح عددين متقاربين جدًّا في الحاسوب يُضيّع أرقامًا معنوية. وللصيغة (3) صفرٌ دقيق عند \\(\\alpha = 0\\)، وهي تحافظ على دقّتها النسبية حتى لفروق المسار الصغيرة جدًّا. وعلى كلّ توليفات قيم المنزلقات تختلف الطريقتان بما لا يزيد على \\(1.4\\times10^{-13}\\ \\mathrm{px},\\) لذلك فإعادة الترتيب هنا عادةٌ حسنة لا تحسينٌ ظاهر."
  },
  "3a6fceaca137": {
   "src": "Double-Slit Interference · Numa Koudsie",
@@ -351,9 +351,9 @@
   "src": "Path S₂P",
   "tr": "المسار S₂P"
  },
- "b4c94907a666": {
-  "src": "Nothing on this page is stepped forward in time. Every quantity has a closed formula and is recomputed whenever a slider moves:",
-  "tr": "لا يُحسب شيء في هذه الصفحة خطوةً خطوةً عبر الزمن. فلكلّ كمّيّة صيغة مغلقة يُعاد حسابها كلّما تحرّك منزلق:"
+ "96906def8639": {
+  "src": "Nothing on this page is stepped forward in time. Every quantity has a closed formula. \\(L_1,\\) \\(L_2,\\) \\(\\delta s,\\) the exact path difference along the directions of the intensity plot and the bright directions were computed from these formulas once, on Kaggle, and are read from stored data; everything else is recomputed whenever a slider moves:",
+  "tr": "لا يُحسب شيء في هذه الصفحة خطوةً خطوةً عبر الزمن. فلكلّ كمّيّة صيغة مغلقة. وقد حُسبت \\(L_1\\) و\\(L_2\\) و\\(\\delta s\\) وفرق المسار الدقيق على امتداد اتجاهات مخطّط الشدّة والاتجاهات المضيئة من هذه الصيغ مرّة واحدة على Kaggle، وهي تُقرأ من بيانات مخزَّنة؛ أمّا كلّ ما عداها فيُعاد حسابه كلّما تحرّك منزلق:"
  },
  "b796df5a0bb6": {
   "src": "On a flat screen at a large distance \\(D,\\) the bright lines of small order sit at \\(y_m = D\\tan\\theta_m \\approx m\\lambda D/b,\\) so they are evenly spaced by",
@@ -415,9 +415,9 @@
   "src": "Phyein Usul, home page",
   "tr": "Phyein Usul، الصفحة الرئيسية"
  },
- "d60a7d755f3a": {
-  "src": "Only the wavelets move. At each frame of the browser, the phase of the animation advances by \\(0.8\\,\\Delta t\\) periods, with \\(\\Delta t\\) the time since the previous frame, and the arcs are redrawn; the geometry and the readouts do not change. The page’s data panel stores every number named here at the line that computes it, including the direct difference \\(L_2 - L_1\\) and the length of the drawn bar \\(S_2Q,\\) so the three ways of getting \\(\\delta s\\) can be compared side by side.",
-  "tr": "لا تتحرّك إلّا الموجات الثانوية. ففي كلّ إطار من إطارات المتصفّح يزداد طور التحريك بمقدار \\(0.8\\,\\Delta t\\) دور، حيث \\(\\Delta t\\) الزمن المنقضي منذ الإطار السابق، ويُعاد رسم الأقواس؛ أمّا الهندسة والخانات فلا تتغيّر. وتخزّن لوحة البيانات في الصفحة كلّ عدد يُذكر هنا عند سطر الشيفرة الذي يحسبه، بما في ذلك الفرق المباشر \\(L_2 - L_1\\) وطول الشريط المرسوم \\(S_2Q,\\) حتى يمكن مقارنة الطرق الثلاث للحصول على \\(\\delta s\\) جنبًا إلى جنب."
+ "958c5bd4315c": {
+  "src": "Only the wavelets move. At each frame of the browser, the phase of the animation advances by \\(0.8\\,\\Delta t\\) periods, with \\(\\Delta t\\) the time since the previous frame, and the arcs are redrawn; the geometry and the readouts do not change. The page’s data panel stores every number named here at the line that computes or reads it, including the direct difference \\(L_2 - L_1\\) and the length of the drawn bar \\(S_2Q,\\) so the three ways of getting \\(\\delta s\\) can be compared side by side.",
+  "tr": "لا تتحرّك إلّا الموجات الثانوية. ففي كلّ إطار من إطارات المتصفّح يزداد طور التحريك بمقدار \\(0.8\\,\\Delta t\\) دور، حيث \\(\\Delta t\\) الزمن المنقضي منذ الإطار السابق، ويُعاد رسم الأقواس؛ أمّا الهندسة والخانات فلا تتغيّر. وتخزّن لوحة البيانات في الصفحة كلّ عدد يُذكر هنا عند سطر الشيفرة الذي يحسبه أو يقرأه، بما في ذلك الفرق المباشر \\(L_2 - L_1\\) وطول الشريط المرسوم \\(S_2Q,\\) حتى يمكن مقارنة الطرق الثلاث للحصول على \\(\\delta s\\) جنبًا إلى جنب."
  },
  "d62a8b826ff5": {
   "src": "The intensity plot under the figure samples 301 directions from \\(0^\\circ\\) to \\(30^\\circ,\\) one every \\(0.1^\\circ.\\) The burgundy curve is the far-field law \\(\\cos^2(\\pi b\\sin\\theta/\\lambda).\\) The dashed curve uses the exact path difference (3) for the point of the observation line in the direction \\(\\theta,\\) a distance \\(d\\tan\\theta\\) from the centre line; where the two curves part, the far field is failing. Even for the finest fringes the sliders allow, \\(b = 80\\ \\mathrm{px}\\) and \\(\\lambda = 8\\ \\mathrm{px},\\) one fringe spans 57 samples.",
