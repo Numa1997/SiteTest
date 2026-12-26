@@ -1,16 +1,15 @@
-// Fig. 5: every stored number against the formulas the page computes in the browser, over the whole grid.
-// The page's own k(), f(), a() are cut out of water-wave.html and evaluated here, so the comparison cannot drift from the page.
+// Fig. 5: every stored number against the deep-water formulas of the lecture note, over the whole grid.
+// The page reads these numbers from the store, so its formulas are written out here: the four lines the page computed them
+// with before it was wired (k, f, a and the constants), unchanged.
 // Usage: node tools/sims/test_water_wave.cjs <folder with common.bin, amp.bin, free.bin>
 'use strict';
 const fs = require('fs'), path = require('path'), assert = require('assert'), crypto = require('crypto');
 const dir = process.argv[2];
-const html = fs.readFileSync(path.join(__dirname, '../../public/simulations/water-wave.html'), 'utf8');
-const cut = re => { const m = html.match(re); assert(m, 'page line not found: ' + re); return m[0]; };
-const src = [cut(/var WORLD_W = 800, DZ = 56, PX_PER_M = 100, G = 9\.81;/), cut(/function k\(\) \{[^\n]*\}/),
-    cut(/function f\(\) \{[\s\S]*?\n {8}\}/), cut(/function a\(\) \{[^\n]*\}/)].join('\n');
-const page = new Function('lambda', 'freq', 'amp', 'dispBox', src + '\nreturn { k: k, f: f, a: a, DZ: DZ, P: PX_PER_M, G: G };');
 const lambda = { value: 0 }, freq = { value: 0 }, amp = { value: 0 }, disp = { checked: true };
-const P = page(lambda, freq, amp, disp);
+const P = { DZ: 56, P: 100, G: 9.81 };   /* orbit row spacing in px, px per metre, g in m/s^2 */
+P.k = () => 2 * Math.PI / lambda.value;
+P.f = () => disp.checked ? Math.sqrt(P.G * P.k() * P.P) / (2 * Math.PI) : freq.value;
+P.a = () => Math.min(amp.value, 0.9 / P.k());
 
 function read(name) {
     const b = fs.readFileSync(path.join(dir, name));
@@ -59,5 +58,5 @@ for (let m = 0; m < nf; m++) {
 console.log('values compared', n); console.log('largest relative difference', worst);
 const max = Math.max(...Object.values(worst));
 console.log('largest of all', max);
-assert(max < 1e-14, 'stored data and page formulas differ');
+assert(max < 1e-14, 'stored data and the formulas differ');
 console.log('PASS');
