@@ -16,7 +16,7 @@ Usage: python3 tools/sims/gate.py <checkout> [--remote <name or url>] [--target 
 import argparse, json, os, subprocess, sys, urllib.request
 
 CONTEXT = "checks"
-SCRATCH = "engine-scratch"
+SCRATCH = os.environ.get("ENGINE_SCRATCH") or "engine-scratch"
 DATA = ("public/data/sims/", "notes/sims/")
 GENERATED = ("docs/files.md",)
 
