@@ -181,8 +181,9 @@ function refinal(snap) {
     var ⟦span|sp = spanNow()⟧;
     var ⟦n|n = Math.max(1500, Math.min(12000, Math.round(sp / TAU * 700)))⟧;
     finalPath = new Array(n + 1);
+    var S = storedPath(sp, n);
     for (var i = 0; i <= n; i++) {
-        var z = sumAt(i / n * sp, phasors);
+        var z = S ? { x: S.data[S.at + 2 * i * S.step], y: S.data[S.at + 2 * i * S.step + 1] } : sumAt(i / n * sp, phasors);
         finalPath[i] = { x: z.x, y: z.y };
     }
     finalN = n;
