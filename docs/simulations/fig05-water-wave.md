@@ -402,10 +402,11 @@ itself; a hand on the slider puts it back on its steps ([curve.md](../scripts/cu
 ## Data computed on Kaggle · 25 December 2026 (not yet played by the page)
 
 The page still computes everything itself. [tools/sims/water_wave.py](../../tools/sims/water_wave.py) computes the same numbers once
-on Kaggle and stores them in R2 (registry entry `water_wave`, `"store": "r2"`, `pages` empty). Three files of little-endian float64,
+on Kaggle and stores them in R2 (registry entry `water_wave`, `"store": "r2"`, `pages` empty). Three tables and the sine table, files of little-endian float64,
 8.7 MB together: `common.bin` (per wavelength, 120 … 400 px in 0.1 px: k, ω, f, T, c, c_g, the amplitude cap 0.9/k and the decay
 e^{−k·56j} of the five layers), `amp.bin` (per wavelength and amplitude: a, ak, the Stokes drift, the surface speed, the crest
 fraction) and `free.bin` (dispersion switch off: ω and T per frequency, c per wavelength and frequency). `water_wave.json` holds the
-parameters and the model's checks. The sines and cosines of the running phase kX₀ − ωt are not stored, because t has no end.
+parameters and the model's checks. A fourth file, `phase.bin` (since 26 December 2026), holds the sine and cosine at 3601 angles of one turn; the running phase
+kX₀ − ωt has no end, but blending between two neighbouring rows gives its sine and cosine within 4·10⁻⁷.
 [tools/sims/test_water_wave.cjs](../../tools/sims/test_water_wave.cjs) compares every stored value with the page's own `k()`, `f()`
 and `a()`, cut out of the page file. Study and notes: [notes/sims/reports/water_wave/](../../notes/sims/reports/water_wave/).
