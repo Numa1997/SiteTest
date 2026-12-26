@@ -1,12 +1,13 @@
 # Phyein Usul · Numa Koudsie's physics website — source and documentation
 
-This repository is the source of Numa Koudsie's physics website, **Phyein Usul**: ten interactive simulations, each with a
-lecture note and a data panel, five research projects, and a CV, in English, German and Arabic. One source, two places where it runs:
+This repository is the source of Numa Koudsie's physics website, **Phyein Usul**: seventeen numbered figures (most with a
+lecture note and a data panel), six research projects, and a CV, in English and, for most pages, German and Arabic. One source, served from one place:
 
 | | Address | Built from | Doc |
 |---|---|---|---|
 | **Phyein Usul** (primary, since 20 October 2026) | **<https://phyeinusul.com>** | this repository's `main`, served by Cloudflare | [docs/usul.md](docs/usul.md) |
-| GitHub Pages (backup, kept on since Numa's decision of 29 October 2026) | <https://numa1997.github.io/SiteTest/> | `main` as it is, without the Vite build (see the doc) | [docs/usul.md](docs/usul.md#github-pages) |
+
+The GitHub Pages backup was switched off on 9 December 2026.
 
 Beside the site's files, `docs/` explains every file and every script and how they work.
 
@@ -15,7 +16,7 @@ Beside the site's files, `docs/` explains every file and every script and how th
 | Path | What it holds | Explained in |
 |---|---|---|
 | `index.html` | The home page. | [docs/pages.md](docs/pages.md) |
-| `public/simulations/` | The twelve simulation pages, one self-contained HTML file each (Fig. 12, A Pint of Stout on a Suspension, since 5 November 2026, with a 3D view by three.js in `public/vendor/three/`). | [docs/simulations/](docs/simulations/) |
+| `public/simulations/` | The simulation pages (Figs. 1 to 17, two of the research projects and their sub-pages), one HTML file each; some 3D views use three.js in `public/vendor/three/`. | [docs/simulations/](docs/simulations/) |
 | `public/simulations.html`, `public/portfolios.html` | The simulations catalog and the Portfolios page. | [docs/pages.md](docs/pages.md) |
 | `public/scripts/` | Shared JavaScript: helpers, data store, data panel, folds, the catalog registry, and the walkthroughs in `walk/`. | [docs/scripts/](docs/scripts/) |
 | `public/styles/` | The eight stylesheets, and the right-to-left copies `*.rtl.css` that `tools/i18n/build.py` writes for the Arabic pages. | [docs/styles.md](docs/styles.md) |
@@ -82,7 +83,7 @@ Or build it as Cloudflare serves it: `npm install`, `npm run build`, then `npx w
 The repository comes first (since 20 October 2026). A change is made here, built and checked in a browser, the pages of
 `docs/` that describe it are brought up to date, `python3 tools/inventory.py` rewrites the file list, the change is
 committed on a branch and merged into `main` on Numa's word; Cloudflare Workers Builds then builds and publishes it to
-phyeinusul.com by itself (since 21 October 2026; [docs/usul.md](docs/usul.md)), and GitHub Pages republishes `main` as a backup. The build is described in
+phyeinusul.com by itself (since 21 October 2026; [docs/usul.md](docs/usul.md)). The build is described in
 [docs/build-and-deploy.md](docs/build-and-deploy.md).
 
 The [theory readability audit](docs/research-theory-audit.md) records the selective teaching revisions to the ten lecture notes and both research projects, with the mathematical corrections and verification scope.

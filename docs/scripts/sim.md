@@ -174,7 +174,7 @@ Which page uses which helper (occurrences of `Sim.<name>` counted with grep in t
 | `font` (in `tex`) | [92-95](../../public/scripts/sim.js#L92-L95) | CSS font string for one run; upright runs fall back to `KaTeX_Main`, italic runs to `KaTeX_Math`. |
 | `paint` (in `slider`) | [157-161](../../public/scripts/sim.js#L157-L161) | Writes `--p` and the `<output>` text. |
 | `frame` (in `clock`) | [178-185](../../public/scripts/sim.js#L178-L185) | One animation frame: computes `dt`, advances `t`, calls `tick`, requests the next frame. |
-| `paint` (in `playButton`) | [200-203](../../public/scripts/sim.js#L200-L203) | Sets the label and `aria-pressed`. |
+| `paint` (in `playButton`) | [200-203](../../public/scripts/sim.js#L200-L203) | Sets the label. |
 | `esc` | [233](../../public/scripts/sim.js#L233) | Escapes `&`, `<`, `>`. |
 | `markup` | [236-244](../../public/scripts/sim.js#L236-L244) | Turns each `⟦key\|text⟧` into `<span class="k" data-k="key" tabindex="0">text</span>`; escapes the text in between when asked. |
 | `walkthrough` | [323-408](../../public/scripts/sim.js#L323-L408) | Builds and runs the "From symbols to code" section. |
@@ -199,7 +199,7 @@ Which page uses which helper (occurrences of `Sim.<name>` counted with grep in t
 - Per walkthrough: `cur` (current step), `held`, `snap` (the frozen values) ([sim.js:326](../../public/scripts/sim.js#L326),
   [sim.js:333](../../public/scripts/sim.js#L333)).
 - No `localStorage` or `sessionStorage`.
-- DOM it writes: the canvas bitmap size; `style="--p: …"` on sliders; button text and `aria-pressed`; `#sim-error`;
+- DOM it writes: the canvas bitmap size; `style="--p: …"` on sliders; button text; `#sim-error`;
   `a.skip-link` at the top of `<body>`; class `is-typeset` on `.paper`; class `tex-ready` on `<html>`; class `is-here` on
   contents links; the whole content of `#walk`, class `is-held` on it, class `is-lit` on marked spans and table rows,
   `aria-selected` on step buttons.
@@ -274,9 +274,8 @@ Listeners: `window` `error` ([sim.js:230](../../public/scripts/sim.js#L230)); `D
    down, needed the change; for the simulation pages the address is the same.
 4. The header comment ([sim.js:1-2](../../public/scripts/sim.js#L1-L2)) lists only the helpers, not the typesetting and the
    walkthrough engine that make up half the file.
-5. `playButton` sets `aria-pressed="true"` while the clock is paused and the label reads "Play"
-   ([sim.js:202-202](../../public/scripts/sim.js#L202-L202)), so a screen reader announces "Play, pressed" while nothing
-   plays. Whether this is intended is not determined from the code.
+5. Until 26 December 2026 `playButton` also set `aria-pressed`, so a screen reader announced "Play, pressed" while nothing
+   played. The button now says what it does by its label alone.
 6. The `error` listener ([sim.js:230](../../public/scripts/sim.js#L230)) reacts to any uncaught error on the page, also one
    thrown by `datalog.js` or a walkthrough file, and always says "This simulation stopped", even if the animation goes on.
 7. The "Now" column is looked at every 200 ms ([sim.js:403](../../public/scripts/sim.js#L403)), 5 times a second; since 31 October

@@ -585,7 +585,7 @@ INSERTS = {  # (chapter, part, 'start'|'end') -> figures the chapters discuss bu
         '<li>Drew\'s Campfire, "Pushing Simulations to the LIMIT to Turn Chaos into Order" (row 10): <a href="https://www.youtube.com/watch?v=8jVogdTJESw">https://www.youtube.com/watch?v=8jVogdTJESw</a>.</li>\n'
         '<li>K. J. Åström and K. Furuta, "Swinging up a pendulum by energy control", <i>Automatica</i> 36 (2000) 287–295: <a href="https://doi.org/10.1016/S0005-1098(99)00140-5">doi:10.1016/S0005-1098(99)00140-5</a>.</li>\n'
         '<li>E. Ott, C. Grebogi and J. A. Yorke, "Controlling chaos" (row 18): <a href="https://doi.org/10.1103/PhysRevLett.64.1196">doi:10.1103/PhysRevLett.64.1196</a>.</li>\n'
-        '<li>On this site: <a href="Double%20Pendulum.html">Fig. 2, the point-mass double pendulum</a>; <a href="driven-oscillator.html">Fig. 9, the driven oscillator</a> '
+        '<li>On this site: <a href="../Double%20Pendulum.html">Fig. 2, the point-mass double pendulum</a>; <a href="../driven-oscillator.html">Fig. 9, the driven oscillator</a> '
         '(proportional, integral and derivative control as physical parts). The butterfly dashboard, the hunt for periodic orbits and catching the butterfly '
         'were once pages of their own; they are now the stations <a href="#butterfly">of chapter 11</a>, <a href="#hunt">of chapter 12</a> and '
         '<a href="#catch">of chapter 14</a>, and their old addresses lead there. Their notes became chapters 11 to 14.</li>\n</ul>'],
@@ -704,7 +704,7 @@ def contents(b):
         'computing': [('fig13/computing.html#ch-a', 'Appendix A'), ('fig13/computing.html#ch-b', 'Appendix B'), ('fig13/computing.html#ch-c', 'Appendix C')],
         'data-log': [('fig13/data-log.html#ch-d', 'The Kaggle runs'), ('fig13/data-log.html#data-sets', 'The data sets')],
     }
-    link = lambda x: ('<li><a href="%s">%s</a></li>' % (x if '.' in x[0] else '#' + x[0], x[1]))
+    link = lambda x: ('<li><a href="%s">%s</a></li>' % (x[0] if '.' in x[0] else '#' + x[0], x[1]))
     out = []
     for i, (cid, name) in enumerate(CATS, 1):
         li = []
