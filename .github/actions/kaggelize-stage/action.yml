@@ -31,7 +31,7 @@ runs:
     - name: Tools the session needs (Claude Code, NumPy, SciPy, a real browser)
       shell: bash
       run: |
-        npm install -g @anthropic-ai/claude-code >/dev/null
+        npm install -g @anthropic-ai/claude-code@2.1.358 >/dev/null    # pinned: raise it on purpose
         pip install -q numpy scipy sympy playwright==1.65.2
         python -m playwright install --with-deps chromium >/dev/null
         claude --version
@@ -50,6 +50,8 @@ runs:
       shell: bash
       env: { GH_TOKEN: "${{ inputs.github_token }}", BRANCH: "${{ steps.session.outputs.branch }}" }
       run: |
+        export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1    # the session ran as this user: its git settings are not trusted
+        git() { command git -c core.hooksPath=/dev/null "$@"; }
         URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
         if [ "$BRANCH" = main ]; then      # the caretaker's report goes straight to main: it is notes only (stage.py made sure)
           for i in 1 2 3; do git -c user.name=kaggelize -c user.email=kaggelize@users.noreply.github.com pull --rebase -q origin main && git push -q "$URL" HEAD:main && exit 0; sleep 5; done; exit 1

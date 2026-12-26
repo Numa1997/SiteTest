@@ -42,7 +42,8 @@ owner switched R2 on on 13 November 2026. What changed and what did not:
   repository copy of a file R2 holds has no effect, so a new result goes under a new dated path.
 - Every other request goes to `env.ASSETS.fetch(request)`, so the static site is served exactly as before (`html_handling: none`,
   `_redirects`, `_headers`). Checked before the merge with `tools/perf/addresses.cjs` against `wrangler dev`.
-- The bucket needs no trust of its own: each page checks every run file's SHA-256 against its index.
+- The simulation players check a run file's SHA-256 against its index before using it. Not every page does: several Fig. 13
+  pages read their stored files without a hash check.
 - Upload: [`tools/sims/r2.py`](../tools/sims/r2.py), run in a GitHub workflow with the repository secrets `R2_ACCOUNT_ID`,
   `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`. It never overwrites a key and reads every upload back (size and SHA-256). From a
   cloud session, push a temporary branch `film-transit-*` that carries the workflow (model: `tools/fig13/book/land.yml`); it never
@@ -75,7 +76,8 @@ repository Numa1997/SiteTest, branch `main`, build command `npm run build`, depl
 The two commands above still work by hand from a computer signed in to Cloudflare. Checked 29 October 2026: the merge commit
 `3dffa3b` carries the check "Workers Builds: phyein-usul" (success), and the live `portfolios/rotor-pendula/` is byte-identical
 to the same file in a fresh build. A branch other than `main` gets the same check in red, failing at once: only `main` is set up to
-build. So merging into `main` is deploying, and it happens only on Numa's word.
+build. So merging into `main` is deploying. Finished work that has been checked against the other sessions' work on `main` and
+tested in a real browser is merged without asking (Numa, 3 November 2026; `AGENTS.md`).
 
 **Branch previews are switched off (9 December 2026).** Cloudflare had turned on "Previews" for the Worker: every push to any branch other
 than `main` ran `npm run build` and then `npx wrangler preview`, and every one of them failed (PRs 257 to 263 and all transit branches), so each
@@ -134,8 +136,9 @@ the dashboard lists them.
 
 ## GitHub Pages
 
-GitHub Pages is switched on for this repository (a setting under Settings → Pages on GitHub, not a file in the repository). It
-publishes `main` at <https://numa1997.github.io/SiteTest/> and republishes it on every push: GitHub's Actions list shows 63
+**Switched off since 9 December 2026** (the end of this section's first paragraph says why). What follows is the record of the
+time it ran, so its present tense describes that time. GitHub Pages was a setting under Settings → Pages on GitHub, not a file in the repository. It
+published `main` at <https://numa1997.github.io/SiteTest/> and republishes it on every push: GitHub's Actions list shows 63
 "pages build and deployment" runs on `main`, from 16 January 2026 to the merge `3dffa3b` on 28 October 2026
 (`curl -sS "https://api.github.com/repos/Numa1997/SiteTest/actions/runs?per_page=100&event=dynamic"`). On 14 October 2026 Numa
 decided "no GitHub Pages", but the switch was never turned off. **Numa's decision, 29 October 2026: keep it on, as a backup copy
@@ -166,7 +169,9 @@ Two layers, both in the repository:
 1. **The meta tags in every page** (Content-Security-Policy and referrer rule), explained in
    [build-and-deploy.md](build-and-deploy.md#security). They admit the site's own files and nothing else.
 2. **Response headers** from [`public/_headers`](../public/_headers), which Cloudflare reads and never serves (asking for
-   `/_headers` gives 404). They do what a meta tag cannot:
+   `/_headers` gives 404). Cloudflare applies this file to static files only
+   ([Cloudflare: headers](https://developers.cloudflare.com/workers/static-assets/headers/)); a response that
+   `worker/r2.js` makes itself (stored runs, `/rel/`, errors) carries the headers that script sets. They do what a meta tag cannot:
 
 | Header | Value | Effect |
 |---|---|---|

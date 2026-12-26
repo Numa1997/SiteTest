@@ -199,7 +199,6 @@
     function playButton(button, clk) {
         function paint(p) {
             button.textContent = p ? T('Pause') : T('Play');
-            button.setAttribute('aria-pressed', p ? 'false' : 'true');
         }
         button.addEventListener('click', clk.toggle);
         clk.onChange(paint);

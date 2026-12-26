@@ -1,0 +1,47 @@
+# Checks on every pull request. Needs no secret and writes nothing; it never touches Kaggle, R2 or the live site.
+# The job name "checks" is the one branch protection asks for.
+name: Test
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build the site
+        run: npm ci && npm run build
+      - name: Generated files are up to date
+        run: |
+          python3 tools/redirects.py --check
+          python3 tools/inventory.py --check
+          python3 tools/i18n/build.py --check
+      - name: Worker
+        run: node tools/sims/test_worker.mjs
+      - name: Tools for the tests
+        run: |
+          pip install -q "moto[server]==5.1.16" boto3==1.40.70 numpy scipy
+          npm install --no-save playwright@1.65.2
+          npx playwright install --with-deps chromium
+      - name: Engine, end to end with stand-ins
+        run: python3 tools/sims/test_engine_r2.py
+      - name: The page's loader of stored data
+        run: node tools/sims/test_simdata.cjs
+      - name: Stored figure data against the pages' formulas
+        run: |
+          for t in double_slit draw_decompose transverse_longitudinal water_wave phasor_sums wave_bench; do
+            python3 tools/sims/$t.py "$RUNNER_TEMP/$t" > /dev/null
+            node tools/sims/test_$t.cjs "$RUNNER_TEMP/$t" > "$RUNNER_TEMP/$t.log" || { cat "$RUNNER_TEMP/$t.log" | tail -30; exit 1; }
+            echo "PASS $t"
+          done
