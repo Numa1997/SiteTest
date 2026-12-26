@@ -27,7 +27,10 @@ html[lang='ar'] {
 }
 html[lang='ar'] body { line-height: 1.85; }
 /* the home page sets its titles in IBM Plex Serif; in Arabic they take Amiri */
-html[lang='ar'] .hero__name, html[lang='ar'] h1, html[lang='ar'] h2, html[lang='ar'] h3 { font-family: 'IBM Plex Serif', 'Amiri', Georgia, serif; }
+html[lang='ar'] .hero__name, html[lang='ar'] h1, html[lang='ar'] h2, html[lang='ar'] h3 { font-family: 'IBM Plex Serif', 'Instrument Serif', 'Amiri', Georgia, serif; }   /* Instrument Serif: spaces and full stops on pages that load no Plex Serif */
+/* The hidden screen-reader copy of a formula is positioned absolutely. Without a positioned box around the note it escapes the
+   note's clip, and on a right-to-left page a long formula then made the page scroll sideways into blank paper (up to 2097 px on Fig. 6). */
+html[dir='rtl'] .paper__body { position: relative; }
 html[lang='ar'] .cat h1, html[lang='ar'] .cat h2, html[lang='ar'] .cat h3, html[lang='ar'] .pf h1, html[lang='ar'] .pf h2, html[lang='ar'] .pf h3 { font-family: var(--serif); }
 /* Arabic letters join: spacing between letters breaks the words, and capitals do not exist */
 html[lang='ar'] body *:not(.katex):not(.katex *):not(code):not(code *) { letter-spacing: 0 !important; }

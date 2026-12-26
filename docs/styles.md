@@ -1,6 +1,6 @@
 # Stylesheets: `public/styles/`
 
-Eight stylesheets, plain CSS with no build step: the files are served as written (measured on 20 October 2026: all seven of
+Plain CSS with no build step: the files are served as written (measured on 20 October 2026: all seven of
 that day are byte-identical on the live site, <https://phyeinusul.com>). The eighth, `i18n.css`, came with the German and
 Arabic pages (23 October 2026); `tools/i18n/build.py` writes a right-to-left copy `<name>.rtl.css` of seven of them for the
 Arabic pages, never edited by hand ([i18n.md](i18n.md)).
@@ -16,6 +16,9 @@ Arabic pages, never edited by hand ([i18n.md](i18n.md)).
 | [`fold.css`](../public/styles/fold.css) | 169 | every page | Fold cards, header bands, toggles, Expand / Collapse all ([scripts/fold.md](scripts/fold.md)). |
 | [`portfolio.css`](../public/styles/portfolio.css) | 292 | Portfolios | The project cards. |
 | [`i18n.css`](../public/styles/i18n.css) | 59 | home, catalog, Portfolios, the ten simulation pages | The language switch and what the German and Arabic pages need (for example the Arabic title faces). |
+
+Further sheets added since this table: `bg-scenes.css` (living scenes), `fig13-story.css`, `kaggle-flow.css` and
+`lucretius-deco.css`. The page counts in the table are those of 29 October 2026; the site now has figures 1 to 17.
 
 The pages that use them are described in [pages.md](pages.md); the fonts and KaTeX files in [assets.md](assets.md).
 
@@ -129,7 +132,7 @@ CSS custom properties, all on `:root` unless noted.
 | `--fold-accent`, `--fold-card`, `--fold-line` | `var(--accent, #7a1f2b)`, `var(--card, #fffaf3)`, `var(--line-strong, #cdc1ae)` | [fold.css:6–8](../public/styles/fold.css#L6-L8) | The fold's colours, with fallbacks for pages without the tokens. |
 | `--fold-tint`, `--fold-tint-2`, `--fold-soft-line` | the accent mixed into the card at 5 %, 3 %, 28 % (`color-mix`) | [fold.css:9–11](../public/styles/fold.css#L9-L11) | Header band grounds, the open card's outline. |
 | `--fold-top` | `0px`, then set by fold.js | [fold.css:12](../public/styles/fold.css#L12), [fold.js:297](../public/scripts/fold.js#L297) | Height of a sticky full-width page bar; headers pin below it. |
-| `--fold-open`, `--fold-close`, `--fold-ease` | `320ms`, `240ms`, `cubic-bezier(0.4,0,0.2,1)` | set by [fold.js:21–23](../public/scripts/fold.js#L21-L23) | One clock for fold, chevron and scroll. |
+| `--fold-open`, `--fold-close`, `--fold-ease` | `var(--dur, .75s)`, `var(--dur, .75s)`, the shared ease | [fold.css](../public/styles/fold.css), from [motion.css](../public/styles/motion.css) | One clock for fold, chevron and scroll. |
 | `--head-h` | a section header's height, set per section | [fold.js:204–206](../public/scripts/fold.js#L204-L206) | Where level-2 headers pin. |
 | `--dp-w` | `600px`; `640px` from 1500 px | [data.css:7–8](../public/styles/data.css#L7-L8) | Data panel width. |
 | `--p`, `--c` | `50%`, `var(--accent)` on each range input | [sim.css:88](../public/styles/sim.css#L88); `--p` set by [sim.js:159](../public/scripts/sim.js#L159) | Slider fill up to the thumb. |
@@ -196,7 +199,7 @@ the tokens, base type, links and the `footer`; `catalog.css` changes `--serif` a
 | Fonts and tokens | `@import`, `:root` | [6–30](../public/styles/site.css#L6-L30) |
 | Base | `box-sizing`; `html` (paper ground, `scroll-behavior: smooth`, `scroll-padding-top: 24px`); `body` (Plex Sans 16 px / 1.6); `h1, h2, h3` in `--serif` (no weight given, so the browser's bold applies unless a rule sets one); `p`, `a`, `::selection`, `ul` reset | [32–85](../public/styles/site.css#L32-L85) |
 | Utilities | `.skip-link`, `.mono`, `.tag`, `.tag--soft` | [86–123](../public/styles/site.css#L86-L123) |
-| Hero | `.hero` (two columns 1.15 : 0.85), `.hero__name` (60–124 px, weight 600), `.hero__tag` (serif italic), `.hero__meta`, `.hero__cta`; staggered `rise` animation | [126–180](../public/styles/site.css#L126-L180) |
+| Hero | `.hero` (two columns 1.15 : 0.85), `.hero__name` (`clamp(32px, min(4.2vw, 6.2svh), 56px)`, 34 px at 480 px and below; weight 600), `.hero__tag` (serif italic), `.hero__meta`, `.hero__cta`; staggered `rise` animation | [126–180](../public/styles/site.css#L126-L180) |
 | Buttons | `.btn` (wine, white text, lifts 1 px and gains a shadow on hover), `.btn--ghost` | [181–216](../public/styles/site.css#L181-L216) |
 | Hero figure | `.figure`, `.figure__stage` (aspect 1 : 1.02, `--grid` at 24 px), `.figure__cap` | [218–272](../public/styles/site.css#L218-L272) |
 | Layout and index | `.layout` (260 px + content, 64 px gap; 300 px and 56 px from 981 px), `.index` (sticky at 28 px), `.index a.active` | [275–330](../public/styles/site.css#L275-L330) |

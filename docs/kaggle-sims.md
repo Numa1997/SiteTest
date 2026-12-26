@@ -1,4 +1,4 @@
-# Simulations on Kaggle: computed once, stored in GitHub, served by Cloudflare, played by the page
+# Simulations on Kaggle: computed once, stored (today in R2, [usul.md](usul.md)), served by Cloudflare, played by the page
 
 Built 20 November 2026. Every simulation on the site (the numbered figures, the projects and the living scenes behind the pages) is to play data
 computed once by a reference model on Kaggle, not physics computed in the visitor's browser. Renamed from "the scenes pipeline"

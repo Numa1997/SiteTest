@@ -31,6 +31,7 @@ Each session writes only in its own folder. Nothing is moved or deleted: the ind
 
 ## Rules that carry over (Numa)
 - Every computation runs on Kaggle; everything is saved (R2 plus an index in git); commits carry Numa Koudsie's name only.
-- Nothing goes to `main` or the site without Numa's yes; squash merge only.
+- A film goes on the site only after Numa has judged it. Other finished work, tested in a real browser and checked against
+  `main`, is merged without asking (`CLAUDE.md`); squash merge only.
 - Metric units, Berlin time. Colour: the warm scale of `tools/fig13/watch_scale.py` (dark red 0.3 s → pale yellow 958 s; black = not parted).
 - A data display only reads stored values; every picture is read back against the stored numbers.
