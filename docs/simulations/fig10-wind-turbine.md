@@ -514,3 +514,11 @@ the curve's own range on the wind knob removed ([L1161](../../public/simulations
 rewritten: the `about` paragraph ([L1159](../../public/simulations/wind-turbine.html#L1159)) and the ramp example ([L1161](../../public/simulations/wind-turbine.html#L1161)).
 Tested in headless Chromium: every example solves and plays; at 2.16 s into the gust the stored wind and the curve agree,
 7.034 m/s; no page errors.
+
+## Data computed on Kaggle (26 December 2026)
+
+[tools/sims/wind_turbine.py](../../tools/sims/wind_turbine.py) runs the page's own RK4 (h = 10 ms, 120 s) for every slider setting:
+follow the wind or 8 to 21 rpm, mean wind 4 to 14 m/s, steady wind or gust, step and turbulence with 40 sizes, 342 188 runs. Stored at
+5 samples a second: ω, I, θ, E_gen, E_aero, E_wind and the air travel. The model matches the page's own run to 10⁻¹⁵; a 4-point cubic
+through the stored samples is off by at most 2·10⁻⁴ rad/s in ω over eight compared settings. About 0.6 GB in R2, one `wt_cCC.pack` and
+`wt_cCC.idx` per controller setting. Drawn and built-in parameter curves are not stored.

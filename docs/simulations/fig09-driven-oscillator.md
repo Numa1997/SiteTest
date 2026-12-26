@@ -586,3 +586,12 @@ A curve now puts its exact value on the slider instead of the nearest step, so t
 itself; a hand on the slider puts it back on its steps ([curve.md](../scripts/curve.md), "Exact values on the slider"). On this page the slider shows exactly the value the solver used at the stored sample on screen; the
 descriptions of `sc_a` ([L656](../../public/simulations/driven-oscillator.html#L656)) and `p_now` ([L679](../../public/simulations/driven-oscillator.html#L679)) and the round's label ([L1918](../../public/simulations/driven-oscillator.html#L1918)) no longer say "on its steps",
 and the curve's ends are no longer put on the slider's steps.
+
+## Data computed on Kaggle (26 December 2026)
+
+[tools/sims/driven_oscillator.py](../../tools/sims/driven_oscillator.py) computes the three free responses G, G′, G″ of the controlled
+oscillator in the time τ = √(k + K_p) t, over α = (c + K_d)/√(k + K_p) (81 nodes) and ρ = K_i/((c + K_d)(k + K_p)) (75 nodes, 0 to 1).
+Every run of the page is the steady swing plus a weighted sum of these three curves, with weights set by the release state. Against the
+exact solution at 400 random slider states the stored table, read as the page reads it, is off by at most 0.1 % of a unit free response
+(99 % of states: 0.04 %). `g.pack` (100 MB) holds one compressed block per node, `g.idx` its place and SHA-256. Growing motion (ρ > 1,
+0.2 % of slider states) is not stored.
