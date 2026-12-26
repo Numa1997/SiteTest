@@ -35,13 +35,14 @@
  "derive": [],
  "axes": {},
  "files": {
-  "unit": "unit.bin"
+  "unit": "unit.bin",
+  "presets": "presets.bin"
  },
  "quantities": {},
  "replace": [
   {
    "find": "/* the phasor sum and its parts at one time */",
-   "with": "/* stored: cos and sin of 65 536 angles of one turn, a straight line between two neighbouring rows. UNIT stays null until the file\n           has arrived and passed its check: every value is then NaN and nothing is drawn */\n        var UNIT = null;\n        function cs(ang) {\n            if (!UNIT) return { c: NaN, s: NaN };\n            var N = UNIT.length / 2, u = ang / TAU, p = (u - Math.floor(u)) * N, i = Math.min(Math.floor(p), N - 1), j = (i + 1) % N, f = p - i;\n            return { c: UNIT[2 * i] + f * (UNIT[2 * j] - UNIT[2 * i]), s: UNIT[2 * i + 1] + f * (UNIT[2 * j + 1] - UNIT[2 * i + 1]) };\n        }\n        function redraw() { refinal(true); trail = []; readouts(); draw(); }\n\n        /* the phasor sum and its parts at one time */"
+   "with": "/* stored: cos and sin of 65 536 angles of one turn, a straight line between two neighbouring rows. UNIT stays null until the file\n           has arrived and passed its check: every value is then NaN and nothing is drawn */\n        var UNIT = null;\n        function cs(ang) {\n            if (!UNIT) return { c: NaN, s: NaN };\n            var N = UNIT.length / 2, u = ang / TAU, p = (u - Math.floor(u)) * N, i = Math.min(Math.floor(p), N - 1), j = (i + 1) % N, f = p - i;\n            return { c: UNIT[2 * i] + f * (UNIT[2 * j] - UNIT[2 * i]), s: UNIT[2 * i + 1] + f * (UNIT[2 * j + 1] - UNIT[2 * i + 1]) };\n        }\n        function redraw() { refinal(true); trail = []; readouts(); draw(); }\n        /* the table's rounding per unit of arm length: float32 blend (cos, sin) and float32 preset paths (2^-24) */\n        var UNIT_ERR = 3.2e-8, PATH_ERR = 6.1e-8;\n        /* the final path of an unedited preset over its closing period is stored: every (12000 / n)th point of presets.bin,\n           which holds the presets in the order of PRESETS. Any other list or span is summed from the table */\n        function storedPath(sp, n) {\n            var st = structure(phasors), names = Object.keys(PRESETS);\n            if (!UNIT || 12000 % n || !(st.g > 0) || Math.abs(sp - TAU / st.g) > 1e-9) return null;\n            for (var k = 0; k < names.length; k++) {\n                var P = PRESETS[names[k]];\n                if (P.length === phasors.length && P.every(function (a, i) { var p = phasors[i]; return p.amp === a[0] && p.freq === a[1] && p.phase === wrap(a[2] || 0); }))\n                    return { data: Sim.play.table('presets', 'presets'), at: k * 12001 * 2, step: 12000 / n };\n            }\n            return null;\n        }\n\n        /* the phasor sum and its parts at one time */"
   },
   {
    "find": "var vx = p.amp * Math.cos(ang), vy = p.amp * Math.sin(ang);",
@@ -72,8 +73,32 @@
    "with": "<span id=\"cap-t\"><i>t</i> = 0.00 s</span><span id=\"cap-data\"></span>"
   },
   {
-   "find": "curve.extend(Sim.data); Sim.onResize",
-   "with": "curve.extend(Sim.data); Sim.play.loose(Sim.data.check, { vx: 1e-6, vy: 1e-6, final_x: 1e-5, final_y: 1e-5 }); Sim.onResize"
+   "find": "            finalPath = new Array(n + 1);\n            for (var i = 0; i <= n; i++) {\n                var z = sumAt(i / n * sp, phasors);",
+   "with": "            finalPath = new Array(n + 1);\n            var S = storedPath(sp, n);\n            for (var i = 0; i <= n; i++) {\n                var z = S ? { x: S.data[S.at + 2 * i * S.step], y: S.data[S.at + 2 * i * S.step + 1] } : sumAt(i / n * sp, phasors);"
+  },
+  {
+   "find": "value: ds.get('A_arm')[i] * Math.cos(ds.get('ang')[i]) };",
+   "with": "value: ds.get('A_arm')[i] * Math.cos(ds.get('ang')[i]), tol: UNIT_ERR * Math.abs(ds.get('A_arm')[i]) };"
+  },
+  {
+   "find": "value: ds.get('A_arm')[i] * Math.sin(ds.get('ang')[i]) };",
+   "with": "value: ds.get('A_arm')[i] * Math.sin(ds.get('ang')[i]), tol: UNIT_ERR * Math.abs(ds.get('A_arm')[i]) };"
+  },
+  {
+   "find": "return { formula: '|Σ i ωₖ A′ₖ e<sup>iθₖ</sup>|', inputs: [['N', A.length, '', 0]], value: Math.hypot(x, y) }; },",
+   "with": "for (var r = 0, b = 0; r < A.length; r++) b += Math.abs(W[r] * A[r]); return { formula: '|Σ i ωₖ A′ₖ e<sup>iθₖ</sup>|', inputs: [['N', A.length, '', 0]], value: Math.hypot(x, y), tol: Math.SQRT2 * UNIT_ERR * b }; },"
+  },
+  {
+   "find": "function armInputs(i) {",
+   "with": "function armSum() { var A = ds.get('A'), s = 0; for (var k = 0; k < A.length; k++) s += Math.abs(A[k]); return s; }\n        function armInputs(i) {"
+  },
+  {
+   "find": "value: sumNow(time).x };",
+   "with": "value: sumNow(time).x, tol: PATH_ERR * armSum() };"
+  },
+  {
+   "find": "value: sumNow(time).y };",
+   "with": "value: sumNow(time).y, tol: PATH_ERR * armSum() };"
   }
  ],
  "blank": {

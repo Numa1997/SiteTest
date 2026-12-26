@@ -34,19 +34,21 @@ per unit of arm length. What can only be live (the clock, a visitor's song, the 
 
 ## Played by the page since 26 December 2026
 
-The page reads one stored file, `unit.bin` (cosine and sine of 65 536 angles of one turn, float32), from the newest checked
-run of `tools/sims/phasor_sums.py`. The wiring is `tools/sims/phasor_sums.play.json`; the generated sheet is
+The page reads two stored files, `unit.bin` (cosine and sine of 65 536 angles of one turn, float32) and `presets.bin` (the
+closed pen path of each of the ten presets, 12 001 points, float32), from the newest checked run of `tools/sims/phasor_sums.py`. The wiring is `tools/sims/phasor_sums.play.json`; the generated sheet is
 `public/scripts/sheets/phasor_sums.js`.
 
 - **Read from the store:** the cosine and sine of every arm's angle (`cs()` in the page, a straight line between two rows):
   the arms, the pen, the trail, the final shape and the speed of the pen.
-- **The data panel's Check** of the sum, `vx`, `vy` and the final shape recomputes with the browser's own cosine and sine,
-  within the table's stated error, so a wrong table shows as a mismatch.
+- **The final shape of an unedited preset**, over its closing period, is every (12 000 / n)th stored point of `presets.bin`
+  (`storedPath()`). An edited list, a random list or another span is summed from the table.
+- **The data panel's Check** of `|ż|`, `vx`, `vy` and the final shape recomputes with the browser's own cosine and sine. It
+  allows the float32 rounding of the stored numbers, worked out from the arms of that row (3.2e-8 per unit of arm length
+  from the table, 6.1e-8 for a stored path), so a wrong table shows as a mismatch.
 - **Still computed in the browser**, because the number of arms and their lengths, rates and angles are the reader's own: the
   angle `ωt + φ`, the multiplication by the arm length, the sum of the arms, `|z|`, the period and symmetry from integer
   divisors, the random preset, the audio analysis, the easing curves and pixel positions.
-- **Not used by the page:** `presets.bin`.
-- While `unit.bin` is loading or if it fails its SHA-256 check, nothing is drawn, the readouts show a dash and the note
+- While the files are loading or if one fails its SHA-256 check, nothing is drawn, the readouts show a dash and the note
   "No stored data: nothing is drawn." appears under the figure.
 - Checked on 26 December 2026 with `tools/sims/wire_test.cjs`: 309 positions of speed, zoom and span, 1 878 720 numbers,
   largest difference from the old page 0.000000056, no pixel differs.
