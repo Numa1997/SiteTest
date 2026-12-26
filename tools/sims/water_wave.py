@@ -22,9 +22,10 @@ What is stored, factored (never the product of all sliders):
     common.bin  per lambda (120 ... 400 px in 0.1 px): k_px, k_m, omega, f, T, c, c_g, a_cap = 0.9/k, decay e^{-k 56 j}, j = 0..4
     amp.bin     per (lambda, A = 5 ... 50 px): a, a k, u_S = w k_m a_m^2 (surface), u_surf = a w, crest fraction 1/2 - a k / pi
     free.bin    dispersion off: per f (0.10 ... 1.50 Hz) omega, T; per (lambda, f) c = f lambda / 100
+    phase.bin  sin and cos at 3601 angles from 0 to 2 pi: the player blends these for the running phase k X0 - wt (t runs for ever,
+               so the figure's positions cannot be tabled outright, but the sine of any angle can)
     water_wave.json   parameters, layout and checks
-The page multiplies these numbers and takes the sine and cosine of k X0 - wt (t runs for ever, so the phase cannot be tabled);
-it solves no equation and takes no root.
+The player multiplies these numbers; it solves no equation and takes no root.
 
 Binary layout: 4 bytes b"WWV1", uint32 little-endian header length, a JSON header padded with spaces so that the payload starts
 on a multiple of 8 bytes, then little-endian float64 arrays in the order of header["arrays"].
@@ -49,6 +50,7 @@ LAMBDA = np.arange(1200, 4001) / 10.0          # px, slider 120 ... 400 step 0.1
 AMP = np.arange(5, 51, dtype=np.float64)       # px, slider 5 ... 50 step 1
 FREQ = np.arange(10, 151) / 100.0              # Hz, slider 0.10 ... 1.50 step 0.01
 LAYER = np.arange(5)                           # j
+THETA = np.arange(3601) * (2 * math.pi / 3600)  # rad, one turn, both ends
 
 
 def deep(lam):
@@ -71,12 +73,19 @@ def amplitude(lam, A):
     return dict(a=a, ak=a * k, stokes=om * k_m * a_m * a_m, u_surf=om * a_m, crest_frac=0.5 - a * k / np.pi)
 
 
+def phase():
+    s, c = np.sin(THETA), np.cos(THETA)
+    mid = THETA[:-1] + math.pi / 3600              # where a straight line between nodes is furthest from the curve
+    err = max(np.max(np.abs(0.5 * (s[:-1] + s[1:]) - np.sin(mid))), np.max(np.abs(0.5 * (c[:-1] + c[1:]) - np.cos(mid))))
+    return s, c, float(err)
+
+
 def free():
     om = 2 * np.pi * FREQ
     return dict(omega=om, T=1 / FREQ, c=FREQ[None, :] * LAMBDA[:, None] / PX_PER_M)
 
 
-UNITS = dict(lambda_px="px", A_px="px", f_hz="Hz", k_px="rad/px", k_m="rad/m", omega="rad/s", f="Hz", T="s", c="m/s", c_g="m/s",
+UNITS = dict(lambda_px="px", A_px="px", f_hz="Hz", theta="rad", sin="", cos="", k_px="rad/px", k_m="rad/m", omega="rad/s", f="Hz", T="s", c="m/s", c_g="m/s",
              a_cap="px", decay="", a="px", ak="", stokes="m/s", u_surf="m/s", crest_frac="")
 
 
@@ -198,16 +207,19 @@ def run(out_dir="."):
     d, am, fr = deep(LAMBDA), amplitude(LAMBDA, AMP), free()
     P = dict(g_m_s2=G, px_per_m=PX_PER_M, dz_px=DZ, cap_ak=CAP, lambda_px=[120, 400, 0.1], A_px=[5, 50, 1], f_hz=[0.1, 1.5, 0.01],
              layers=5)
-    base = dict(model="water_wave", version=1, params=P)
+    base = dict(model="water_wave", version=2, params=P)
     write(os.path.join(out_dir, "common.bin"), dict(base, kind="common", axes={"0": "lambda", "decay": ["lambda", "layer"]}),
           [("lambda_px", LAMBDA)] + [(n, d[n]) for n in ("k_px", "k_m", "omega", "f", "T", "c", "c_g", "a_cap", "decay")])
     write(os.path.join(out_dir, "amp.bin"), dict(base, kind="amp", axes=["lambda", "A"]),
           [("lambda_px", LAMBDA), ("A_px", AMP)] + [(n, am[n]) for n in ("a", "ak", "stokes", "u_surf", "crest_frac")])
     write(os.path.join(out_dir, "free.bin"), dict(base, kind="free", axes={"omega": ["f"], "T": ["f"], "c": ["lambda", "f"]}),
           [("lambda_px", LAMBDA), ("f_hz", FREQ), ("omega", fr["omega"]), ("T", fr["T"]), ("c", fr["c"])])
+    s, co, blend = phase()
+    write(os.path.join(out_dir, "phase.bin"), dict(base, kind="phase", axes=["theta"]), [("theta", THETA), ("sin", s), ("cos", co)])
 
     c = dict(check_exact(d, am, fr), **check_field())
     c["ak_max"] = float(am["ak"].max())
+    c["phase_blend_max_abs_err"] = blend
     # (6): the circle, over every lambda, A and layer at 16 phases
     th = np.linspace(0, 2 * np.pi, 16, endpoint=False)
     r = am["a"][:, :, None] * d["decay"][:, None, :]
@@ -219,10 +231,11 @@ def run(out_dir="."):
               and c["kinematic_rel"] < 1e-20 and c["dynamic_rel"] < 1e-20 and c["dynamic_rel_dispersion_off_0p5Hz"] > 0.1
               and c["ak_max"] <= CAP + 1e-12 and c["circle_max_rel_err"] < 1e-14
               and abs(gaps[2]) < abs(gaps[1]) < abs(gaps[0]) and 3 < gaps[0] / gaps[1] < 5
-              and max(c["lambda_interp_max_rel_err"].values()) < 1e-4)
+              and max(c["lambda_interp_max_rel_err"].values()) < 1e-4
+              and c["phase_blend_max_abs_err"] < 4e-7)
     total = sum(os.path.getsize(os.path.join(out_dir, f)) for f in os.listdir(out_dir) if f.endswith(".bin"))
     rows = dict(common=int(LAMBDA.size), amp=int(LAMBDA.size * AMP.size), free=int(LAMBDA.size * FREQ.size))
-    hdr = dict(base, layout="common: per lambda; amp: [lambda, A]; free: omega, T per f and c [lambda, f]", rows=rows, checks=c,
+    hdr = dict(base, layout="common: per lambda; amp: [lambda, A]; free: omega, T per f and c [lambda, f]; phase: sin, cos per angle", rows=rows, checks=c,
                checks_passed=bool(passed), bytes=total, wall_s=round(time.time() - t0, 1))
     json.dump(hdr, open(os.path.join(out_dir, "water_wave.json"), "w"), indent=1)
     print(json.dumps(hdr, indent=1))

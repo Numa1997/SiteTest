@@ -490,6 +490,7 @@
     "common.bin",
     "amp.bin",
     "free.bin",
+    "phase.bin",
     "water_wave.json"
    ],
    "repo_files": [
