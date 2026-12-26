@@ -1,6 +1,6 @@
 {
  "sim": "verify_stored",
- "state": "saved",
+ "state": "live_ok",
  "notebook": "numakoudsie/phyein-usul-simulations",
  "run": "2026-12-26-v36",
  "version": 36,
@@ -23,5 +23,6 @@
  "expected_done": null,
  "expected_note": "no benchmark file public/data/sims/bench/verify_stored.json yet",
  "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
- "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page."
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page.",
+ "live_checked": "2026-12-26T23:29:00+00:00"
 }
