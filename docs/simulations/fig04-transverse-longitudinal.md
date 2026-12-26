@@ -409,3 +409,7 @@ count; the labels of A and λ round to 1 px and 0.1 px ([L795](../../public/simu
 ## Figure size (5 November 2026)
 
 At Numa's request ("the screen is too big") the figures of every simulation were measured at 1440 × 900: the box of each figure, and how much of a 16 × 10 grid laid over it holds anything drawn. Square drawings stretched over the 1030 px column and figures with an empty band were made shorter: this figure went from 16 : 10 (1030 × 644 px) to 16 : 8 (1030 × 515 px), removing the empty band under the longitudinal row. The drawing scales to the new height by its own fitting rule, so nothing else changed; the page loads without errors, maths errors or sideways scroll in English, German and Arabic at 1440 and 390 px.
+
+**After the audit of 26 December 2026.** Also still computed in the browser: the positions of the crest and compression
+triangles, ((π/2 + ωt)/k) mod λ and ((π + ωt)/k) mod λ, from the stored k. A refused or slow file now empties the figure and
+the panel's numbers, and the panel marks the values read from files as "stored run".

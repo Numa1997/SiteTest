@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../../styles/finder.css" data-played="transverse_longitudinal">
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/Transverse and longitudinal waves.html, commit c61756ab+" />
+    <meta name="translated-from" content="English public/simulations/Transverse and longitudinal waves.html, commit ddc75d45+" />
   </head>
 <body>
     <header class="sim-top">
@@ -1025,7 +1025,7 @@
             playing: function () { return clk.playing; },
             groups: [Sim.play.group(ds), 
                 { title: _t('Physical parameters'), note: _t('what you set with the sliders'), vars: ['A', 'f', 'lambda', 'N'] },
-                { title: _t('Derived physics'), note: _t('computed by the page from the parameters'), vars: ['k', 'omega', 'T', 'v', 'L_over_lam', 'AL', 'cap', 'Ak', 'ALk', 'Aomega', 'rho_max', 'rho_min', 'slope_deg'] },
+                { title: _t('Derived physics'), note: _t('read from the stored tables for these settings'), vars: ['k', 'omega', 'T', 'v', 'L_over_lam', 'AL', 'cap', 'Ak', 'ALk', 'Aomega', 'rho_max', 'rho_min', 'slope_deg'] },
                 { title: _t('Time'), note: _t('advances only while it plays'), vars: ['t', 'omegaT', 'periods'] },
                 { title: _t('Particles'), note: _t('one row per particle; click to open, point at a cell to find the bead'), vars: ['follow', 'X', 'phase', 'xi', 'vxi', 'sL', 'xL', 'vs', 'rho', 'comp', 'yi_px', 'xl_px'] },
                 { title: _t('Crests and compressions'), note: _t('the small triangles'), vars: ['crest', 'crests', 'comp0', 'compressions'] },

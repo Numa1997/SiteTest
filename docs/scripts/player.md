@@ -37,8 +37,9 @@ A header without `arrays` describes one array by its own `kind`, `shape` and `dt
 A replaced line calls `Sim.play.get(name, {axis: value})`, or takes a whole stored array with `Sim.play.table(file, array)` and
 `Sim.play.state()` and indexes it itself (Fig. 4). `Sim.play.loose(checks, {name: tol})` lets the Data panel's check of a value
 read from a blended table allow that table's stated error. A redraw function starts with `if (!Sim.play.ready(redraw)) return;`.
-`groups: [Sim.play.group(ds), ` adds the run address and file names to the data panel. When a file is missing or altered the figure is emptied and every number in the panel except the sliders' own goes
-empty too; a refused file is not asked for again until the page is reloaded.
+`groups: [Sim.play.group(ds), ` adds the run address and file names to the data panel. While the files of the chosen settings are not there (longer than 0.3 s on their way, or missing or altered), the
+figure is emptied, the readouts show a dash and the panel's numbers go empty; a refused file is not asked for again until
+the page is reloaded.
 
 ## The switch and the step
 
