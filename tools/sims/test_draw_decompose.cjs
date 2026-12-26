@@ -1,4 +1,6 @@
 // Fig. 8: every stored value against the page's own code, run in headless Chromium, for every preset and every K.
+// The page itself plays the stored numbers for the presets, so here the served copy is told to treat each preset shape as
+// the reader's own drawing: the page's code then computes everything itself, and that is what the store is compared with.
 // Usage: python3 tools/sims/draw_decompose.py /tmp/dd && node tools/sims/test_draw_decompose.cjs /tmp/dd
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
@@ -13,7 +15,12 @@ function read(name) {
 (async () => {
   const server = http.createServer((q, r) => {
     const f = path.join(root, decodeURIComponent(q.url.split('?')[0]));
-    fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(d); });
+    fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; }
+      if (f.endsWith('draw-decompose.html')) {
+        const own = "window.__own = function (s) { D = null; pending = null; play(SHAPES[s](), NAMES[s]); }; __own('heart');";
+        d = String(d); if (d.split("pick('heart');").length !== 2) throw new Error("the page no longer starts with pick('heart')");
+        d = d.replace("pick('heart');", own);
+      } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(d); });
   }).listen(0);
   const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
   await page.goto('http://127.0.0.1:' + server.address().port + '/simulations/draw-decompose.html');
@@ -22,7 +29,7 @@ function read(name) {
   const up = (key, v, where) => { if (!(key in worst) || v > worst[key]) { worst[key] = v; at[key] = where; } };
   for (const shape of ['heart', 'star', 'square', 'eight', 'trefoil', 'wave']) {
     const s = read(shape + '.bin'), full = read(shape + '_full.bin').full;
-    await page.click('[data-shape="' + shape + '"]');
+    await page.evaluate((shape) => window.__own(shape), shape);
     for (let K = 1; K <= 120; K++) {
       const q = await page.evaluate((K) => {
         const el = document.getElementById('K'); el.value = K; el.dispatchEvent(new Event('input', { bubbles: true }));

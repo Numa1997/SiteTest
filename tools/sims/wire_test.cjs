@@ -34,17 +34,21 @@ function fail(why) { console.log(why); process.exit(1); }
 
 function cases() {
     const c = sheet.controls, base = null, out = [base];
-    for (let m = 0; m < (1 << c.length); m++) out.push(c.map((k, i) => (m >> i) & 1 ? k.max : k.min));
+    for (let m = 0; m < (1 << c.length); m++) out.push(c.map((k, i) => (m >> i) & 1 ? (k.values ? k.values[k.values.length - 1] : k.max) : (k.values ? k.values[0] : k.min)));
     let seed = 20261226; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
-    for (let n = 0; n < 300; n++) out.push(c.map(k => Math.round((k.min + k.step * Math.floor(rnd() * (Math.round((k.max - k.min) / k.step) + 1))) * 1e6) / 1e6));
+    for (let n = 0; n < 300; n++) out.push(c.map(k => k.values ? k.values[Math.floor(rnd() * k.values.length)] : Math.round((k.min + k.step * Math.floor(rnd() * (Math.round((k.max - k.min) / k.step) + 1))) * 1e6) / 1e6));
     return out;
 }
 
 async function at(page, values, wired) {
-    return page.evaluate(async ({ values, ids, texts, skip, wired }) => {
+    return page.evaluate(async ({ values, ids, clicks, firsts, texts, skip, wired }) => {
         const inputs = ids.map(id => document.getElementById(id));
-        const move = () => inputs.forEach(e => e.dispatchEvent(new Event('input', { bubbles: true })));
-        inputs.forEach((e, i) => { e.value = values ? values[i] : e.defaultValue; }); move();
+        /* a control with a "click" selector is chosen by a button the page had before wiring too (Fig. 8's shapes) */
+        const move = () => inputs.forEach((e, i) => { if (!clicks[i]) e.dispatchEvent(new Event('input', { bubbles: true })); });
+        inputs.forEach((e, i) => {
+            if (clicks[i]) document.querySelector(clicks[i].replace('{v}', values ? values[i] : firsts[i])).click();
+            else e.value = values ? values[i] : e.defaultValue;
+        }); move();
         if (wired) {
             for (let n = 0; !Sim.play.ready(); n++) {
                 if (n > 2000) return { error: 'the stored files did not load: ' + (document.querySelector('.simdata-fail') || {}).textContent };
@@ -58,7 +62,7 @@ async function at(page, values, wired) {
         for (const k in vars) if (!skip.includes(k) && !k.startsWith('cv_') && vars[k].data !== undefined) out[k] = Array.from(typeof vars[k].data === 'object' ? vars[k].data : [vars[k].data]);
         texts.forEach(id => { out['text:' + id] = [document.getElementById(id).textContent]; });
         return { out };
-    }, { values, ids: sheet.controls.map(c => c.input), texts: cmp.text, skip: cmp.skip, wired });
+    }, { values, ids: sheet.controls.map(c => c.input), clicks: sheet.controls.map(c => c.click || null), firsts: sheet.controls.map(c => c.values && c.values[0]), texts: cmp.text, skip: cmp.skip, wired });
 }
 
 (async () => {
@@ -81,7 +85,7 @@ async function at(page, values, wired) {
     const panel = async url => {
         const p = await open(url, false); await p.waitForTimeout(3000);
         /* opening, the panel may narrow a paused figure after painting its words: one slider event paints them again */
-        await p.evaluate(id => document.getElementById(id).dispatchEvent(new Event('input', { bubbles: true })), sheet.controls[0].input); await p.waitForTimeout(1500);
+        await p.evaluate(id => document.getElementById(id).dispatchEvent(new Event('input', { bubbles: true })), sheet.controls.find(c => !c.click).input); await p.waitForTimeout(1500);
         const rows = await p.$$eval('.dp-tbl tr', t => t.map(r => { const s = r.querySelector('.c-sym'), v = r.querySelector('.c-val'); return s && v ? [s.textContent.trim(), v.textContent.trim()] : null; }).filter(Boolean));
         await p.close(); return rows;
     };
@@ -110,6 +114,9 @@ async function at(page, values, wired) {
             if (!q || p.length !== q.length) fail(where + ': ' + k + ' is missing or has another length');
             for (let i = 0; i < p.length; i++) {
                 numbers++;
+                /* the angle of a coefficient that is zero is rounding noise: cmp.phase_of names its amplitude, compared itself */
+                const amp = (cmp.phase_of || {})[k];
+                if (amp && Math.abs(x.out[amp][i]) < 1e-12 && Math.abs(y.out[amp][i]) < 1e-12) continue;
                 if (typeof p[i] !== 'number') { if (p[i] !== q[i]) fail(where + ': ' + k + ' was "' + p[i] + '", now "' + q[i] + '"'); continue; }
                 if (Number.isNaN(p[i]) && Number.isNaN(q[i])) continue;
                 const d = Math.abs(p[i] - q[i]);

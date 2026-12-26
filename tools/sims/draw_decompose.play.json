@@ -1,0 +1,169 @@
+{
+ "sim": "draw_decompose",
+ "format": 1,
+ "page": "public/simulations/draw-decompose.html",
+ "figure": ".sim__grid",
+ "controls": [
+  {
+   "key": "shape",
+   "input": "shape",
+   "text": true,
+   "symbol": "shape",
+   "unit": "",
+   "values": [
+    "heart",
+    "star",
+    "square",
+    "eight",
+    "trefoil",
+    "wave"
+   ],
+   "click": "[data-shape=\"{v}\"]"
+  },
+  {
+   "key": "K",
+   "input": "K",
+   "symbol": "K",
+   "unit": "",
+   "min": 1,
+   "max": 120,
+   "step": 1
+  }
+ ],
+ "derive": [],
+ "axes": {},
+ "files": {
+  "shape": "{shape}.bin",
+  "full": "{shape}_full.bin"
+ },
+ "quantities": {},
+ "replace": [
+  {
+   "find": "/* equal arc-length resampling of a polyline to N points */",
+   "with": "/* A preset is read from the store: resampling, transform and every number for every K were computed once on Kaggle. D is null for\n           your own drawing, which nobody could compute in advance, so the functions below compute it here. pending names a preset whose\n           files are not applied yet */\n        var D = null, pending = null;\n        function redraw() { draw(); spectrum(); }\n        function pick(shape) { pending = shape; $('shape').value = shape; redraw(); }\n        function pairs(a) { var out = new Array(a.length / 2); for (var i = 0; i < out.length; i++) out[i] = { x: a[2 * i], y: a[2 * i + 1] }; return out; }\n        function applyPreset() {\n            var name = NAMES[pending]; pending = null;\n            var g = function (n) { return Sim.play.table('shape', n); };\n            D = { head: g('_head'), stroke: g('stroke'), r: g('r'), z: g('z'), k: g('k'), re: g('re'), im: g('im'), amp: g('amp'), phase: g('phase'),\n                kept: g('kept'), errP: g('errP'), err: g('err'), cap: g('cap'), extR: g('extR'), over: g('over'), zr: g('zr'), e: g('e'), full: Sim.play.table('full', 'full') };\n            $('cap-data').textContent = '';\n            play(null, name);\n        }\n        function storedCoefs() { return Array.prototype.map.call(D.k, function (k, i) { return { k: k, re: D.re[i], im: D.im[i], amp: D.amp[i], phase: D.phase[i] }; }); }\n        /* the stored curve has 600 phases per loop: the pen and every joint are read at the nearest one */\n        function phaseAt(time) { return Math.round(time / TAU * 600); }\n        function qt(time) { return D ? TAU * phaseAt(time) / 600 : time; }\n        /* joint m of the chain is the tip of the m-term curve, full[m - 1] at that phase; an arm is the step from one joint to the next */\n        function storedChain(time, n) {\n            var p = ((phaseAt(time) % 600) + 600) % 600, x = 0, y = 0, parts = [];\n            for (var i = 0; i < n; i++) {\n                var at = (i * 601 + p) * 2, jx = D.full[at], jy = D.full[at + 1];\n                parts.push({ vx: jx - x, vy: jy - y, amp: D.amp[i] });\n                x = jx; y = jy;\n            }\n            return { x: x, y: y, parts: parts };\n        }\n        /* everything about the K-term curve, as stored for this K */\n        function fromStore(n) {\n            var at = n - 1, i;\n            kept = D.kept[at]; errP = D.errP[at]; err = D.err[at]; extR = D.extR[at];\n            var ZRX = ds.alloc('zr_x'), ZRY = ds.alloc('zr_y'), EI = ds.alloc('e_i');\n            for (i = 0; i < NS; i++) { ZRX[i] = D.zr[(at * NS + i) * 2]; ZRY[i] = D.zr[(at * NS + i) * 2 + 1]; EI[i] = D.e[at * NS + i]; }\n            ds.set('K', n); ds.set('kept', kept); ds.set('errP', errP); ds.set('err', err); ds.set('cap', D.cap[at]);\n            full = [];\n            ds.dim('full', 601);\n            var FX = ds.alloc('full_x'), FY = ds.alloc('full_y');\n            for (i = 0; i <= 600; i++) {\n                var x = D.full[(at * 601 + i) * 2], y = D.full[(at * 601 + i) * 2 + 1];\n                full.push({ x: x, y: y });\n                FX[i] = x; FY[i] = y;\n            }\n            ds.set('extR', extR); ds.set('over', D.over[at]);\n            trail = [];\n            readouts();\n            spectrum();\n        }\n\n        /* equal arc-length resampling of a polyline to N points */"
+  },
+  {
+   "find": "            var x = 0, y = 0, parts = [];\n            for (var i = 0; i < n; i++) {\n                var c = coefs[i], ang",
+   "with": "            n = Math.min(n, coefs.length);\n            if (D) return storedChain(time, n);\n            var x = 0, y = 0, parts = [];\n            for (var i = 0; i < n; i++) {\n                var c = coefs[i], ang"
+  },
+  {
+   "find": "var r = resamp(pts, NS);",
+   "with": "if (D) pts = pairs(D.stroke);\n            var r = D ? pairs(D.r) : resamp(pts, NS);"
+  },
+  {
+   "find": "            meanX = 0; meanY = 0;\n            r.forEach(function (p) { meanX += p.x; meanY += p.y; });\n            meanX /= NS; meanY /= NS;\n            samples = r.map(function (p) { return { x: p.x - meanX, y: p.y - meanY }; });\n            meanZ2 = 0;\n            samples.forEach(function (p) { meanZ2 += p.x * p.x + p.y * p.y; });\n            meanZ2 /= NS;\n",
+   "with": "            if (D) {\n                meanX = D.head.mx; meanY = D.head.my; meanZ2 = D.head.E; arcLen = D.head.L;\n                samples = pairs(D.z);\n            } else {\n                meanX = 0; meanY = 0;\n                r.forEach(function (p) { meanX += p.x; meanY += p.y; });\n                meanX /= NS; meanY /= NS;\n                samples = r.map(function (p) { return { x: p.x - meanX, y: p.y - meanY }; });\n                meanZ2 = 0;\n                samples.forEach(function (p) { meanZ2 += p.x * p.x + p.y * p.y; });\n                meanZ2 /= NS;\n            }\n"
+  },
+  {
+   "find": "ds.set('step', arcLen / (NS - 1));",
+   "with": "ds.set('step', D ? D.head.step : arcLen / (NS - 1));"
+  },
+  {
+   "find": "coefs = dft(samples);",
+   "with": "coefs = D ? storedCoefs() : dft(samples);"
+  },
+  {
+   "find": "var n = K.value, i;\n            kept = 0;",
+   "with": "var n = K.value, i;\n            if (D) { fromStore(n); return; }\n            kept = 0;"
+  },
+  {
+   "find": "            stroke = SHAPES[s]();\n            play(stroke, NAMES[s]);",
+   "with": "            pick(s);"
+  },
+  {
+   "find": "            draft = [];\n            setMode('draw');",
+   "with": "            draft = [];\n            pending = null;\n            setMode('draw');"
+  },
+  {
+   "find": "            stroke = draft;\n",
+   "with": "            D = null; pending = null; $('cap-data').textContent = ''; ds.set('files', _t('none: your own drawing is computed in your browser')); ds.set('run', '—');\n            stroke = draft;\n"
+  },
+  {
+   "find": "        function draw() {\n            placed = [];",
+   "with": "        function draw() {\n            if (pending) { if (!Sim.play.ready(redraw)) return; applyPreset(); }\n            placed = [];"
+  },
+  {
+   "find": "ANG[i] = coefs[i].k * t + coefs[i].phase;",
+   "with": "ANG[i] = coefs[i].k * qt(t) + coefs[i].phase;"
+  },
+  {
+   "find": "if (mode === 'play' && dt > 0) {",
+   "with": "if (mode === 'play' && dt > 0 && coefs.length) {"
+  },
+  {
+   "find": "trail.push({ x: z.x, y: z.y, t: t });",
+   "with": "trail.push({ x: z.x, y: z.y, t: qt(t) });"
+  },
+  {
+   "find": "ds.set('t', t); ds.set('viewR', viewR);",
+   "with": "ds.set('t', qt(t)); ds.set('viewR', viewR);"
+  },
+  {
+   "find": "        stroke = SHAPES.heart();\n        play(stroke, 'heart');",
+   "with": "        pick('heart');"
+  },
+  {
+   "find": "<span id=\"cap-src\">—</span>",
+   "with": "<span id=\"cap-src\">—</span><span id=\"cap-data\"></span>"
+  },
+  {
+   "find": "<button type=\"button\" class=\"btn btn--ghost\" data-shape=\"heart\">",
+   "with": "<input type=\"hidden\" id=\"shape\" value=\"heart\">\n                        <button type=\"button\" class=\"btn btn--ghost\" data-shape=\"heart\">"
+  },
+  {
+   "find": "            groups: [\n",
+   "with": "            groups: [\n                Sim.play.group(ds),\n"
+  },
+  {
+   "find": "<p>Every frame the loop parameter advances and the chain is evaluated in closed form,</p>",
+   "with": "<p>For the six presets all of this was done once, in advance, on Kaggle in double precision: the resampled points, the coefficients and, for every K from 1 to 120, the curve at 601 phases. The page reads these stored numbers and reads the pen and every joint at the nearest of 600 phases of the loop. Only your own drawing, which nobody could compute in advance, goes through the steps above in your browser.</p>\n                        <p>Every frame the loop parameter advances and the chain is evaluated in closed form,</p>"
+  }
+ ],
+ "blank": {
+  "empty": [],
+  "dash": [
+   "r-K",
+   "r-cap",
+   "r-k1",
+   "r-err",
+   "r-errp"
+  ],
+  "message": "cap-data"
+ },
+ "compare": {
+  "text": [
+   "r-K",
+   "r-cap",
+   "r-k1",
+   "r-err",
+   "r-errp",
+   "cap-mode",
+   "cap-src"
+  ],
+  "skip": [
+   "t_play",
+   "dt",
+   "fps",
+   "frames",
+   "playing",
+   "viewR",
+   "scale",
+   "cx",
+   "cy",
+   "px",
+   "py",
+   "tip_px",
+   "tip_py"
+  ],
+  "tolerance": 1e-09,
+  "phase_of": {
+   "c_phase": "c_amp",
+   "ang": "c_amp"
+  },
+  "picture": [
+   "#field",
+   "#spec"
+  ],
+  "pixels": 0.001
+ }
+}
