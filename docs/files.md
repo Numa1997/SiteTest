@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3495 files, 182.0 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3496 files, 182.1 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -43,7 +43,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [GitHub Actions workflows](#github-actions-workflows) | 6 |
 | [GitHub Actions building blocks used by the workflows](#github-actions-building-blocks-used-by-the-workflows) | 1 |
 | [Documentation](#documentation) | 56 |
-| [Tools](#tools) | 682 |
+| [Tools](#tools) | 683 |
 | [Lists of films stored in R2 (no media files in git)](#lists-of-films-stored-in-r2-no-media-files-in-git) | 2 |
 | [Translation tables](#translation-tables) | 118 |
 | [Claude Code project settings](#claude-code-project-settings) | 1 |
@@ -1926,7 +1926,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/sims/phasor_sums.py`](../tools/sims/phasor_sums.py) | 8.5 kB | Reference model of Fig. 7: the cosine and sine table that serves every turning arm, and the closed pen path of each preset; computed once on Kaggle and stored in R2. | [fig07-phasor-sums.md](simulations/fig07-phasor-sums.md) |
 | [`tools/sims/pipeline.py`](../tools/sims/pipeline.py) | 26.7 kB | The simulations pipeline: push the notebook (one version per shard), wait, download, check every SHA-256, store the data (R2, the repository or a release), its generation and the run’s status; collect mode for versions that already ran. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/r2.py`](../tools/sims/r2.py) | 6.6 kB | The engine’s store: uploads a run’s files to the Cloudflare R2 bucket phyein-usul-runs, never over a different object, and reads every upload back to compare size and SHA-256. | [kaggle-sims.md](kaggle-sims.md) |
-| [`tools/sims/registry.json`](../tools/sims/registry.json) | 24.7 kB | Registry of the simulations computed on Kaggle: their model, their files and the live pages that play them; only names listed here go to Kaggle. | [kaggle-sims.md](kaggle-sims.md) |
+| [`tools/sims/registry.json`](../tools/sims/registry.json) | 25.6 kB | Registry of the simulations computed on Kaggle: their model, their files and the live pages that play them; only names listed here go to Kaggle. | [kaggle-sims.md](kaggle-sims.md) |
+| [`tools/sims/schrodinger_sphere.py`](../tools/sims/schrodinger_sphere.py) | 12.8 kB | Reference model of one simulation, run once on Kaggle (written by a Kaggelize build session; its report is in notes/sims/reports/). | [kaggelize.md](kaggelize.md) |
 | [`tools/sims/sims_smoke.py`](../tools/sims/sims_smoke.py) | 1.2 kB | The engine’s own test model (no physics): two small files whose bytes depend only on the shard, and a checks_passed switch; computed only by Run workflow. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/spinners.py`](../tools/sims/spinners.py) | 13.0 kB | Reference model of the spinners (home page band, scenes.html S4, Fig. 17): 648 overdamped rotors pulled by a wandering rotating field and their neighbours, twelve stored runs, the Adler and locking-radius checks. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/test_double_slit.cjs`](../tools/sims/test_double_slit.cjs) | 2.2 kB | Test of the Fig. 3 data: every stored value against the formulas the page computed in the browser before, over the whole grid. | [fig03-double-slit.md](simulations/fig03-double-slit.md) |

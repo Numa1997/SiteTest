@@ -41,7 +41,13 @@
    ],
    "files_note": "123 files: common.bin, and per slit separation b one geom_bNN.bin and one curve_bNN.bin. The live check lists what the page opens with.",
    "pages": [
-    {"path": "/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html", "width": 1600, "height": 1000, "scroll": 0, "probe": "(()=>{const s=window.__simData;if(!s)return {error:'no stored-data loader on the page'};if(s.err)return {error:s.err};if(!s.sha_ok||!s.gen)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,files:s.files};})()"}
+    {
+     "path": "/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 0,
+     "probe": "(()=>{const s=window.__simData;if(!s)return {error:'no stored-data loader on the page'};if(s.err)return {error:s.err};if(!s.sha_ok||!s.gen)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,files:s.files};})()"
+    }
    ],
    "figure": "Fig. 3 Double-Slit Interference",
    "page_url": "https://phyeinusul.com/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html",
@@ -460,6 +466,26 @@
    "page_url": "https://phyeinusul.com/simulations/phasor-sums.html",
    "dataset_subtitle": "Fig. 7 Phasor Sums: every Kaggle run behind the page",
    "dataset_about": "Turning arms joined tip to tail: one table of cosine and sine that serves every arm, and the closed pen path of each preset."
+  },
+  "schrodinger_sphere": {
+   "model": "tools/sims/schrodinger_sphere.py",
+   "store": "r2",
+   "gpu": true,
+   "timeout_s": 14400,
+   "files": [
+    "schrodinger_sphere.json"
+   ],
+   "repo_files": [
+    "schrodinger_sphere.json"
+   ],
+   "files_note": "651 run files e<i>_v<j>_r<k>.bin and schrodinger_sphere.json.",
+   "dataset": "numakoudsie/fig14-schrodinger-sphere-engine",
+   "dataset_title": "Fig. 14 Wave Packet: engine runs",
+   "figure": "Fig. 14 A Wave Packet Meets a Sphere",
+   "page_url": "https://phyeinusul.com/simulations/schrodinger-sphere.html",
+   "dataset_subtitle": "Fig. 14 A Wave Packet Meets a Sphere: the runs added in December 2026",
+   "dataset_about": "A quantum wave packet meets a sphere of raised potential: the 3D Schrodinger runs at the control stops outside the first grid (split-step Fourier, JAX on Kaggle's GPUs).",
+   "pages": []
   }
  }
 }
