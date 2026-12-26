@@ -19,6 +19,9 @@ on:
       ref: { type: string, required: false, default: "" }
 permissions:
   contents: write
+  statuses: write      # the engine sets the status "checks" on what it publishes (tools/sims/gate.py)
+env:
+  ENGINE_GATE: "1"
 concurrency:            # one Kaggle run at a time (each run is a new version of the same notebook); filing a dataset has its own group per simulation
   group: ${{ (inputs.mode == 'dataset' || inputs.mode == 'figure') && format('sims-dataset-{0}', inputs.sim) || 'sims-kaggle' }}
   cancel-in-progress: false
@@ -84,6 +87,7 @@ jobs:
           for s in ${{ steps.which.outputs.sims }}; do python3 tools/sims/pipeline.py "$s" "${{ steps.which.outputs.sha }}"; done
       - name: Commit the data
         if: steps.which.outputs.sims != '' && inputs.mode != 'figure'
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -102,5 +106,6 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install playwright==1.65.2 && python -m playwright install --with-deps chromium
       - name: Check the live site
+        env: { GH_TOKEN: "${{ github.token }}" }
         # for an "r2" run the result is written into its status file on main (live_ok or failed), by the workflow's identity
         run: for s in ${{ needs.run.outputs.sims }}; do python3 tools/sims/verify_live.py "$s" "${{ needs.run.outputs.sha }}"; done

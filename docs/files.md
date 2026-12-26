@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3502 files, 182.2 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3504 files, 182.2 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -43,7 +43,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [GitHub Actions workflows](#github-actions-workflows) | 6 |
 | [GitHub Actions building blocks used by the workflows](#github-actions-building-blocks-used-by-the-workflows) | 1 |
 | [Documentation](#documentation) | 56 |
-| [Tools](#tools) | 687 |
+| [Tools](#tools) | 689 |
 | [Lists of films stored in R2 (no media files in git)](#lists-of-films-stored-in-r2-no-media-files-in-git) | 2 |
 | [Translation tables](#translation-tables) | 118 |
 | [Claude Code project settings](#claude-code-project-settings) | 1 |
@@ -1173,16 +1173,16 @@ to confirm that every file is described. Sizes are those of the files when the l
 |---|---|---|---|
 | [`.github/workflows/kaggelize-land.yml`](../.github/workflows/kaggelize-land.yml) | 2.6 kB | Kaggelize, the landing: the owner's approval, then the Kaggle line from the session's branch, then the caretaker session. | [kaggelize.md](kaggelize.md) |
 | [`.github/workflows/kaggelize-one.yml`](../.github/workflows/kaggelize-one.yml) | 7.3 kB | Kaggelize for one simulation, start to end: study, PAUSE 1, build, landing, corrections, result. | [kaggelize.md](kaggelize.md) |
-| [`.github/workflows/kaggelize.yml`](../.github/workflows/kaggelize.yml) | 3.2 kB | Kaggelize, the Run button: type simulation titles; for each one a study session, the owner's approval, a build session, the owner's approval, the Kaggle line, a caretaker session, and up to two corrections. | [kaggelize.md](kaggelize.md) |
-| [`.github/workflows/sims-kaggle.yml`](../.github/workflows/sims-kaggle.yml) | 8.8 kB | Simulations on Kaggle: when a simulation model listed in tools/sims/registry.json is added or changed on main (or by hand), compute it once on Kaggle, check the output by SHA-256, commit it to public/data/sims/, check the live site. | [kaggle-sims.md](kaggle-sims.md) |
-| [`.github/workflows/sims-wire.yml`](../.github/workflows/sims-wire.yml) | 2.9 kB | Workflow: wires pages whose registry switch is on, tests them, commits one revertible change. | [player.md](scripts/player.md) |
-| [`.github/workflows/test.yml`](../.github/workflows/test.yml) | 1.8 kB | Checks run on every pull request: build, generated files, Worker, engine and figure-data tests. Needs no secret. | [build-and-deploy.md](build-and-deploy.md) |
+| [`.github/workflows/kaggelize.yml`](../.github/workflows/kaggelize.yml) | 3.3 kB | Kaggelize, the Run button: type simulation titles; for each one a study session, the owner's approval, a build session, the owner's approval, the Kaggle line, a caretaker session, and up to two corrections. | [kaggelize.md](kaggelize.md) |
+| [`.github/workflows/sims-kaggle.yml`](../.github/workflows/sims-kaggle.yml) | 9.0 kB | Simulations on Kaggle: when a simulation model listed in tools/sims/registry.json is added or changed on main (or by hand), compute it once on Kaggle, check the output by SHA-256, commit it to public/data/sims/, check the live site. | [kaggle-sims.md](kaggle-sims.md) |
+| [`.github/workflows/sims-wire.yml`](../.github/workflows/sims-wire.yml) | 3.8 kB | Workflow: wires pages whose registry switch is on, tests them, commits one revertible change. | [player.md](scripts/player.md) |
+| [`.github/workflows/test.yml`](../.github/workflows/test.yml) | 1.9 kB | Checks run on every pull request: build, generated files, Worker, engine and figure-data tests. Needs no secret. | [build-and-deploy.md](build-and-deploy.md) |
 
 ## GitHub Actions building blocks used by the workflows
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
-| [`.github/actions/kaggelize-stage/action.yml`](../.github/actions/kaggelize-stage/action.yml) | 4.4 kB | One box of the Kaggelize flow: board row, tools, one Claude Code session through stage.py, push, board row. | [kaggelize.md](kaggelize.md) |
+| [`.github/actions/kaggelize-stage/action.yml`](../.github/actions/kaggelize-stage/action.yml) | 4.9 kB | One box of the Kaggelize flow: board row, tools, one Claude Code session through stage.py, push, board row. | [kaggelize.md](kaggelize.md) |
 
 ## Documentation
 
@@ -1196,7 +1196,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/i18n.md`](i18n.md) | 26.3 kB | Documentation: The site in German and Arabic: `tools/i18n/`, `i18n/`, `public/de/`, `public/ar/`. | [i18n.md](i18n.md) |
 | [`docs/kaggelize.md`](kaggelize.md) | 10.7 kB | Documentation: Kaggelize: one button that moves a simulation to data computed once on Kaggle. | [kaggelize.md](kaggelize.md) |
 | [`docs/kaggle-pipeline.md`](kaggle-pipeline.md) | 24.8 kB | Documentation: The Kaggle pipeline: computing on Kaggle, playing on the website. | [kaggle-pipeline.md](kaggle-pipeline.md) |
-| [`docs/kaggle-sims.md`](kaggle-sims.md) | 38.1 kB | Documentation: Simulations on Kaggle: computed once, stored (today in R2, [usul.md](usul.md)), served by Cloudflare, played by the page. | [kaggle-sims.md](kaggle-sims.md) |
+| [`docs/kaggle-sims.md`](kaggle-sims.md) | 39.6 kB | Documentation: Simulations on Kaggle: computed once, stored (today in R2, [usul.md](usul.md)), served by Cloudflare, played by the page. | [kaggle-sims.md](kaggle-sims.md) |
 | [`docs/kaggle.md`](kaggle.md) | 4.4 kB | Documentation: Computing on Kaggle: the Schrödinger test. | [kaggle.md](kaggle.md) |
 | [`docs/method/model.md`](method/model.md) | 16.2 kB | Documentation: How Phyein Usul is built: the model behind the repository. | [model.md](method/model.md) |
 | [`docs/method/rebuild.md`](method/rebuild.md) | 10.2 kB | Documentation: Can Phyein Usul be rebuilt? What exists, what is missing, what was saved. | [rebuild.md](method/rebuild.md) |
@@ -1659,7 +1659,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/i18n/ingest.py`](../tools/i18n/ingest.py) | 1.9 kB | Stores checked translations made outside the tables (page pieces, script strings, walkthrough prose). | [i18n.md](i18n.md) |
 | [`tools/i18n/package.json`](../tools/i18n/package.json) | 285 B | The parser wrap.cjs needs (acorn); npm install --prefix tools/i18n. | [i18n.md](i18n.md) |
 | [`tools/i18n/wrap.cjs`](../tools/i18n/wrap.cjs) | 3.7 kB | Wraps the reader-visible strings of a page's scripts in _t(), with a JavaScript parser (acorn). | [i18n.md](i18n.md) |
-| [`tools/inventory.py`](../tools/inventory.py) | 204.5 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
+| [`tools/inventory.py`](../tools/inventory.py) | 204.8 kB | Writes docs/files.md and checks that every file in the repository is described. | [files.md](files.md) |
 | [`tools/kaggle/figures/build.py`](../tools/kaggle/figures/build.py) | 10.3 kB | One Kaggle notebook per figure: writes each figure notebook (every job of the figure in one table, JOB = check verifies the figure dataset, any job name reruns it with the stored code at its pinned commit) and its kernel-metadata.json. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/fig-12-guinness-on-a-cart.ipynb) | 7.0 kB | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: the notebook as pushed. | [kaggle-pipeline.md](kaggle-pipeline.md) |
 | [`tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json`](../tools/kaggle/figures/fig-12-guinness-on-a-cart/kernel-metadata.json) | 421 B | The Kaggle notebook fig-12-guinness-on-a-cart (one notebook for the whole figure), written by build.py: its push settings (slug, dataset attached, CPU). | [kaggle-pipeline.md](kaggle-pipeline.md) |
@@ -1925,6 +1925,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/sims/fig16_gentle.py`](../tools/sims/fig16_gentle.py) | 4.4 kB | Fig. 16’s two gentle rides with control, computed again with the newer solver by the engine on Kaggle’s GPU. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
 | [`tools/sims/figure_datasets.json`](../tools/sims/figure_datasets.json) | 1.2 kB | For file_figure.py: per figure, its Kaggle dataset, title, subtitle, page and every notebook that made its data. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/file_figure.py`](../tools/sims/file_figure.py) | 8.6 kB | Files every Kaggle notebook run of a figure made before the engine (code, whole output, log, SHA-256 manifest per notebook version) as the figure’s private Kaggle dataset; Run workflow with mode = figure. | [kaggle-sims.md](kaggle-sims.md) |
+| [`tools/sims/gate.py`](../tools/sims/gate.py) | 5.6 kB | The engine’s way to main when main requires the status check "checks": scratch branch, checks, commit status, push. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/kaggle_sims.py`](../tools/sims/kaggle_sims.py) | 4.0 kB | Text of the Kaggle notebook phyein-usul-simulations: fetches tools/sims at a pinned commit and runs one simulation model. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/land.py`](../tools/sims/land.py) | 7.2 kB | Step 7 of the simulations pipeline: puts the new data and the run’s status file on the newest main from a separate worktree (generations.json merged entry by entry, docs/files.md generated again), so a merge made during a run cannot stop the save. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/phasor_sums.py`](../tools/sims/phasor_sums.py) | 8.5 kB | Reference model of Fig. 7: the cosine and sine table that serves every turning arm, and the closed pen path of each preset; computed once on Kaggle and stored in R2. | [fig07-phasor-sums.md](simulations/fig07-phasor-sums.md) |
@@ -1936,6 +1937,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`tools/sims/test_double_slit.cjs`](../tools/sims/test_double_slit.cjs) | 2.2 kB | Test of the Fig. 3 data: every stored value against the formulas the page computed in the browser before, over the whole grid. | [fig03-double-slit.md](simulations/fig03-double-slit.md) |
 | [`tools/sims/test_draw_decompose.cjs`](../tools/sims/test_draw_decompose.cjs) | 4.4 kB | Test of the Fig. 8 data: every stored value against the page's own code in headless Chromium, for every preset and every K. | [fig08-draw-decompose.md](simulations/fig08-draw-decompose.md) |
 | [`tools/sims/test_engine_r2.py`](../tools/sims/test_engine_r2.py) | 24.1 kB | Local end-to-end test of the engine on R2: a bare git origin, a local S3 server, a stand-in for the Kaggle tool and a local site; 12 cases. | [kaggle-sims.md](kaggle-sims.md) |
+| [`tools/sims/test_gate.py`](../tools/sims/test_gate.py) | 4.7 kB | Test of gate.py and of land.py publishing through it, against a local origin that refuses a commit without the status. | [kaggle-sims.md](kaggle-sims.md) |
 | [`tools/sims/test_phasor_sums.cjs`](../tools/sims/test_phasor_sums.cjs) | 4.1 kB | Test of the Fig. 7 data: every stored value against the formulas taken from the page source, and the error of adding arms from the stored table. | [fig07-phasor-sums.md](simulations/fig07-phasor-sums.md) |
 | [`tools/sims/test_simdata.cjs`](../tools/sims/test_simdata.cjs) | 21.8 kB | Test of simdata.js: a local server with stored generations and headless Chromium, 14 cases (choice of generation, addresses, files, parts, fingerprints, cache, retry, report). | [simdata.md](scripts/simdata.md) |
 | [`tools/sims/test_transverse_longitudinal.cjs`](../tools/sims/test_transverse_longitudinal.cjs) | 4.2 kB | Test of the Fig. 4 data: every stored value against the formulas the page computes in the browser, over the whole grid. | [fig04-transverse-longitudinal.md](simulations/fig04-transverse-longitudinal.md) |
