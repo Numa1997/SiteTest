@@ -41,7 +41,13 @@
    ],
    "files_note": "123 files: common.bin, and per slit separation b one geom_bNN.bin and one curve_bNN.bin. The live check lists what the page opens with.",
    "pages": [
-    {"path": "/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html", "width": 1600, "height": 1000, "scroll": 0, "probe": "(()=>{const s=window.__simData;if(!s)return {error:'no stored-data loader on the page'};if(s.err)return {error:s.err};if(!s.sha_ok||!s.gen)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,files:s.files};})()"}
+    {
+     "path": "/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html",
+     "width": 1600,
+     "height": 1000,
+     "scroll": 0,
+     "probe": "(()=>{const s=window.__simData;if(!s)return {error:'no stored-data loader on the page'};if(s.err)return {error:s.err};if(!s.sha_ok||!s.gen)return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,files:s.files};})()"
+    }
    ],
    "figure": "Fig. 3 Double-Slit Interference",
    "page_url": "https://phyeinusul.com/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html",
@@ -460,6 +466,45 @@
    "page_url": "https://phyeinusul.com/simulations/phasor-sums.html",
    "dataset_subtitle": "Fig. 7 Phasor Sums: every Kaggle run behind the page",
    "dataset_about": "Turning arms joined tip to tail: one table of cosine and sine that serves every arm, and the closed pen path of each preset."
+  },
+  "driven_oscillator": {
+   "store": "r2",
+   "dataset": "numakoudsie/fig9-driven-oscillator",
+   "dataset_title": "Fig. 9 Driven Oscillator: simulation data",
+   "model": "tools/sims/driven_oscillator.py",
+   "files": [
+    "g.pack",
+    "g.idx",
+    "driven_oscillator.json"
+   ],
+   "repo_files": [
+    "driven_oscillator.json"
+   ],
+   "pages": [],
+   "figure": "Fig. 9 Driven Oscillator",
+   "page_url": "https://phyeinusul.com/simulations/driven-oscillator.html",
+   "dataset_subtitle": "Fig. 9 Driven Oscillator: every Kaggle run behind the page",
+   "dataset_about": "The free motion of a damped oscillator with a PID controller, computed once over a grid of its two dimensionless numbers; every run of the page is a weighted sum of these three curves and the steady swing."
+  },
+  "wind_turbine": {
+   "store": "r2",
+   "timeout_s": 7200,
+   "dataset": "numakoudsie/fig10-wind-turbine",
+   "dataset_title": "Fig. 10 Wind Turbine: simulation data",
+   "model": "tools/sims/wind_turbine.py",
+   "files": [
+    "wt_c00.idx",
+    "wind_turbine.json"
+   ],
+   "repo_files": [
+    "wind_turbine.json"
+   ],
+   "files_note": "57 files: per controller setting one wt_cCC.pack (blocks of runs) and wt_cCC.idx, and wind_turbine.json.",
+   "pages": [],
+   "figure": "Fig. 10 Wind Turbine Control",
+   "page_url": "https://phyeinusul.com/simulations/wind-turbine.html",
+   "dataset_subtitle": "Fig. 10 Wind Turbine Control: every Kaggle run behind the page",
+   "dataset_about": "Two minutes of a wind turbine for every setting of the page's sliders: 342 188 runs of rotor speed, controller memory, rotor angle and energies, at 5 samples a second."
   }
  }
 }
