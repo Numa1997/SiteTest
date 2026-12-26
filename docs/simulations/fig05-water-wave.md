@@ -408,8 +408,8 @@ e^{−k·56j} of the five layers), `amp.bin` (per wavelength and amplitude: a, a
 fraction) and `free.bin` (dispersion switch off: ω and T per frequency, c per wavelength and frequency). `water_wave.json` holds the
 parameters and the model's checks. A fourth file, `phase.bin` (since 26 December 2026), holds the sine and cosine at 3601 angles of one turn; the running phase
 kX₀ − ωt has no end, but blending between two neighbouring rows gives its sine and cosine within 4·10⁻⁷.
-[tools/sims/test_water_wave.cjs](../../tools/sims/test_water_wave.cjs) compares every stored value with the page's own `k()`, `f()`
-and `a()`, cut out of the page file. Study and notes: [notes/sims/reports/water_wave/](../../notes/sims/reports/water_wave/).
+[tools/sims/test_water_wave.cjs](../../tools/sims/test_water_wave.cjs) compares every stored value with the deep-water formulas, written out in the
+test as the page computed them before it read the store. Study and notes: [notes/sims/reports/water_wave/](../../notes/sims/reports/water_wave/).
 
 **Played by the page since 26 December 2026.** [`tools/sims/water_wave.play.json`](../../tools/sims/water_wave.play.json) wires the
 page to the stored tables: k, f, ω, T, c, c_g, the capped amplitude, steepness, decay with depth and the sine and cosine of the
