@@ -2,7 +2,7 @@
  "sim": "verify_stored",
  "state": "running",
  "notebook": "numakoudsie/phyein-usul-simulations",
- "run": null,
+ "run": "2026-12-26-v36",
  "version": 36,
  "versions": [
   36
@@ -17,7 +17,7 @@
  "run_s": null,
  "code_commit": "65b8eb1984fbaf0a186729092adb4b3be37554dc",
  "data_commit": null,
- "bytes_stored": 0,
+ "bytes_stored": 399,
  "failure": null,
  "expected_s": null,
  "expected_done": null,
