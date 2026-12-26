@@ -1,6 +1,6 @@
 {
  "sim": "draw_decompose",
- "state": "running",
+ "state": "live_ok",
  "notebook": "numakoudsie/phyein-usul-simulations",
  "run": "2026-12-25-v28",
  "version": 28,
@@ -12,16 +12,17 @@
  "card": "cpu",
  "queued_at": "2026-12-25T22:49:06+00:00",
  "started_at": "2026-12-25T22:51:47+00:00",
- "ended_at": null,
+ "ended_at": "2026-12-25T22:52:16+00:00",
  "queue_s": 161,
  "run_s": null,
  "code_commit": "17a19fc2e29b693f2cffe5fe293d5f343b4d3399",
- "data_commit": null,
+ "data_commit": "0aafd8a645c5a5c8871815ead0476285ba9abbe8",
  "bytes_stored": 11575730,
  "failure": null,
  "expected_s": null,
  "expected_done": null,
  "expected_note": "no benchmark file public/data/sims/bench/draw_decompose.json yet",
  "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
- "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page."
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page.",
+ "live_checked": "2026-12-25T23:03:38+00:00"
 }
