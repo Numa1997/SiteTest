@@ -562,6 +562,7 @@
             spec.check.cv_u = function () { return { formula: 'u = t<sub>c</sub> / T<sub>c</sub>', inputs: [['t<sub>c</sub>', ds.get('cv_t'), 's', 3], ['T<sub>c</sub>', ds.get('cv_T'), 's', 1]], value: ds.get('cv_t') / ds.get('cv_T') }; };
             spec.check.cv_p = function () { return { formula: ds.get('cv_formula') + ', u = ' + Sim.fmt(ds.get('cv_u'), 4), inputs: [['u', ds.get('cv_u'), '', 4]].concat(inputsAB()), value: storedValue(ds.get('cv_u')) }; };
             spec.check.cv_set = function () {
+                if (!ds.get('cv_on')) return null;   /* no curve runs: the value is the slider's own, an input */
                 var el = knob().slider.el, p = ds.get('cv_p'), inp = [['p', p, knob().units || '', knob().digits + 3], ['min', parseFloat(el.min), '', 3], ['max', parseFloat(el.max), '', 3]];
                 if (!knob().steps) return { formula: 'min(max, max(min, p))', inputs: inp, value: inside(el, p) };
                 return { formula: 'min + round((p − min) / step) · step', inputs: inp.concat([['step', parseFloat(stepOf(el)) || 1, '', 3]]), value: snap(el, p) };

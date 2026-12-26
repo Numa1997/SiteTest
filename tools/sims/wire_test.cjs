@@ -10,10 +10,11 @@ const ROOT = path.resolve(__dirname, '../..'), PUB = path.join(ROOT, 'public');
 const [name, oldPage, ...rest] = process.argv.slice(2);
 const opt = {}; for (let i = 0; i < rest.length; i += 2) opt[rest[i].slice(2)] = rest[i + 1];
 const sheet = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/sims', name + '.play.json'), 'utf8')), cmp = sheet.compare;
-const pageUrl = '/' + sheet.page.replace(/^public\//, ''), oldUrl = pageUrl.replace(/[^/]+$/, '__before__.html');
+const pageUrl = '/' + sheet.page.replace(/^public\//, '');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
-function serve() {
+/* the page before wiring is served under the same address on a port of its own: a page may act on its file name */
+function serve(before) {
     return new Promise(ok => {
         const s = http.createServer(async (q, r) => {
             const u = decodeURIComponent(q.url.split('?')[0]);
@@ -22,7 +23,7 @@ function serve() {
                 if (u.startsWith('/r2/')) {
                     if (opt.data) body = fs.readFileSync(path.join(opt.data, path.basename(u)));
                     else { const x = await fetch(opt.origin + u); if (!x.ok) throw new Error(x.status); body = Buffer.from(await x.arrayBuffer()); }
-                } else body = fs.readFileSync(u === decodeURIComponent(oldUrl) ? oldPage : path.join(PUB, path.normalize(u)));
+                } else body = fs.readFileSync(before && u === decodeURIComponent(pageUrl) ? oldPage : path.join(PUB, path.normalize(u)));
                 r.writeHead(200, { 'content-type': TYPES[path.extname(u)] || 'application/octet-stream' }); r.end(body);
             } catch (e) { r.writeHead(404); r.end(); }
         });
@@ -51,6 +52,8 @@ async function at(page, values, wired) {
             }
             move();
         }
+        /* a page that draws in its clock has drawn the new position two frames later */
+        await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
         const out = {}, vars = Sim.data.ds.vars;
         for (const k in vars) if (!skip.includes(k) && !k.startsWith('cv_') && vars[k].data !== undefined) out[k] = Array.from(typeof vars[k].data === 'object' ? vars[k].data : [vars[k].data]);
         texts.forEach(id => { out['text:' + id] = [document.getElementById(id).textContent]; });
@@ -59,15 +62,16 @@ async function at(page, values, wired) {
 }
 
 (async () => {
-    const server = await serve(), base = 'http://127.0.0.1:' + server.address().port;
+    const server = await serve(false), base = 'http://127.0.0.1:' + server.address().port;
+    const older = await serve(true), baseOld = 'http://127.0.0.1:' + older.address().port;
     const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
     const errors = [], open = async (url, log) => {
         const p = await browser.newPage({ viewport: { width: 1600, height: 1000 }, reducedMotion: 'reduce' });
         if (log) { p.on('pageerror', e => errors.push(e.message)); p.on('console', m => m.type() === 'error' && errors.push(m.text())); }
-        await p.goto(base + url, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+        await p.goto(url, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
         return p;
     };
-    const before = await open(oldUrl, false), after = await open(pageUrl, true);
+    const before = await open(baseOld + pageUrl, false), after = await open(base + pageUrl, true);
 
     const shot = async p => { const out = []; for (const sel of cmp.picture instanceof Array ? cmp.picture : [cmp.picture]) out.push((await p.locator(sel).screenshot()).toString('base64')); return out; };
     for (const [p, w] of [[before, false], [after, true]]) { const r = await at(p, null, w); if (r.error) fail(r.error); }
@@ -76,10 +80,12 @@ async function at(page, values, wired) {
     /* the data panel as it opens, before any control is touched: every row the old page shows must read the same */
     const panel = async url => {
         const p = await open(url, false); await p.waitForTimeout(3000);
+        /* opening, the panel may narrow a paused figure after painting its words: one slider event paints them again */
+        await p.evaluate(id => document.getElementById(id).dispatchEvent(new Event('input', { bubbles: true })), sheet.controls[0].input); await p.waitForTimeout(1500);
         const rows = await p.$$eval('.dp-tbl tr', t => t.map(r => { const s = r.querySelector('.c-sym'), v = r.querySelector('.c-val'); return s && v ? [s.textContent.trim(), v.textContent.trim()] : null; }).filter(Boolean));
         await p.close(); return rows;
     };
-    const shown = await panel(oldUrl), now = await panel(pageUrl);
+    const shown = await panel(baseOld + pageUrl), now = await panel(base + pageUrl);
     const moving = /^(t|wall|fps|phase)$|clock/;
     for (const [sym, v] of shown) if (!moving.test(sym) && !now.some(r => r[0] === sym && r[1] === v)) fail('the data panel as it opens shows ' + sym + ' = ' + v + ' on the old page, not on the new one');
     let pixels = 0;
@@ -124,6 +130,6 @@ async function at(page, values, wired) {
         if (row.length !== 1 || want.some(w => row[0][w.i] !== w.v)) fail('the data finder\'s row for the defaults is not the page\'s: ' + JSON.stringify(row));
     }
     if (errors.length) fail('console errors: ' + errors.slice(0, 3).join(' | '));
-    await browser.close(); server.close();
+    await browser.close(); server.close(); older.close();
     console.log(JSON.stringify({ positions: list.length, numbers: numbers, largest_difference: largest, pixels_differing: pixels, console_errors: 0 }));
 })().catch(e => fail('the test did not run: ' + e.message));

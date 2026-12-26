@@ -29,6 +29,13 @@
     function fileName(pattern, state) {
         return pattern.replace(/\{(\w+)(?::(\d+))?\}/g, function (m, key, width) { var s = String(state[key]); while (width && s.length < +width) s = '0' + s; return s; });
     }
+    /* keys worked out from a control, for data split into files by ranges of it: the start of the range holding the value */
+    function derive(sheet, state) {
+        (sheet.derive || []).forEach(function (d) {
+            state[d.key] = Math.min(d.max, d.min + d.step * Math.floor((state[d.of] - d.min) / d.step + 1e-9));
+        });
+        return state;
+    }
     function axis(sheet, key) {
         for (var i = 0; i < sheet.controls.length; i++) if (sheet.controls[i].key === key) return sheet.controls[i];
         return sheet.axes[key];
@@ -61,14 +68,14 @@
         }
     };
     function value(sheet, tables, column, state) { return OPS[column.op || 'lookup'](sheet, tables, column, state); }
-    var core = { unpack: unpack, fileName: fileName, lookup: lookup, value: value };
+    var core = { unpack: unpack, derive: derive, fileName: fileName, lookup: lookup, value: value };
     if (typeof module !== 'undefined' && module.exports) { module.exports = core; return; }
 
     var T = root.T || function (s) { return s; };
     var sheet = null, tables = {}, loading = {}, store = null, failed = false, woken = false;
 
     function el(id) { return document.getElementById(id); }
-    function state() { var s = {}; sheet.controls.forEach(function (c) { s[c.key] = +el(c.input).value; }); return s; }
+    function state() { var s = {}; sheet.controls.forEach(function (c) { s[c.key] = +el(c.input).value; }); return derive(sheet, s); }
     function files(s) { return Object.keys(sheet.files).map(function (k) { return fileName(sheet.files[k], s); }); }
     function figure() { return document.querySelector(sheet.figure); }
     function load(name) {
@@ -119,6 +126,16 @@
         get: function (q, extra) {
             var s = state(); for (var k in extra || {}) s[k] = extra[k];
             return lookup(sheet, tables, q, s);
+        },
+        state: state,
+        /* a whole stored array of the present files, for lines that index it themselves */
+        table: function (file, array) { return tables[fileName(sheet.files[file], state())][array].data; },
+        /* checks that compare a stored table, blended between its entries, with the direct formula: the stated error is allowed */
+        loose: function (checks, tol) {
+            Object.keys(tol).forEach(function (n) {
+                var f = checks[n];
+                checks[n] = function (i) { var r = f(i); if (r) r.tol = tol[n]; return r; };
+            });
         },
         finder: function () {
             var f = sheet.finder, keys = sheet.controls.map(function (c) { return c.key; });
