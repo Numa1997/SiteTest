@@ -64,24 +64,16 @@
    "with": "                var z = sumAt(t, live);\n                if (UNIT) trail.push("
   },
   {
-   "find": "x += A[k] * Math.cos(ang); y += A[k] * Math.sin(ang); }",
-   "with": "var w = cs(ang); x += A[k] * w.c; y += A[k] * w.s; }"
-  },
-  {
-   "find": "value: ds.get('A_arm')[i] * Math.cos(ds.get('ang')[i]) }",
-   "with": "value: ds.get('A_arm')[i] * cs(ds.get('ang')[i]).c }"
-  },
-  {
-   "find": "value: ds.get('A_arm')[i] * Math.sin(ds.get('ang')[i]) }",
-   "with": "value: ds.get('A_arm')[i] * cs(ds.get('ang')[i]).s }"
-  },
-  {
    "find": "groups: [\n",
    "with": "groups: [\n                Sim.play.group(ds),\n"
   },
   {
    "find": "<span id=\"cap-t\"><i>t</i> = 0.00 s</span>",
    "with": "<span id=\"cap-t\"><i>t</i> = 0.00 s</span><span id=\"cap-data\"></span>"
+  },
+  {
+   "find": "curve.extend(Sim.data); Sim.onResize",
+   "with": "curve.extend(Sim.data); Sim.play.loose(Sim.data.check, { vx: 1e-6, vy: 1e-6, final_x: 1e-5, final_y: 1e-5 }); Sim.onResize"
   }
  ],
  "blank": {

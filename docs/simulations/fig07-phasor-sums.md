@@ -39,7 +39,9 @@ run of `tools/sims/phasor_sums.py`. The wiring is `tools/sims/phasor_sums.play.j
 `public/scripts/sheets/phasor_sums.js`.
 
 - **Read from the store:** the cosine and sine of every arm's angle (`cs()` in the page, a straight line between two rows):
-  the arms, the pen, the trail, the final shape, the speed of the pen and the data panel's checks.
+  the arms, the pen, the trail, the final shape and the speed of the pen.
+- **The data panel's Check** of the sum, `vx`, `vy` and the final shape recomputes with the browser's own cosine and sine,
+  within the table's stated error, so a wrong table shows as a mismatch.
 - **Still computed in the browser**, because the number of arms and their lengths, rates and angles are the reader's own: the
   angle `ωt + φ`, the multiplication by the arm length, the sum of the arms, `|z|`, the period and symmetry from integer
   divisors, the random preset, the audio analysis, the easing curves and pixel positions.

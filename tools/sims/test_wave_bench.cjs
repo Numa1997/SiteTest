@@ -59,3 +59,8 @@ for (const name of ['one', 'beats', 'square']) {
     L.forEach((g, i) => { max(name + '_line_max_err', Math.max(Math.abs(g.nu - r.a.nu_line[i]), Math.abs(g.A - r.a.A_line[i]))); });
 }
 console.log(JSON.stringify(out, null, 1));
+/* every error against its limit (the model's stated ones): a wrong stored number fails the run */
+const limit = (k) => k === 'sine_max_err' ? 3.1e-8 : k === 'unit_max_err' ? 1e-13 : /_sum_max_err_px$/.test(k) ? 1.2e-5 : /_line_max_err$/.test(k) ? 2e-5 : 2.5e-6;
+const over = Object.entries(out).filter(([k, v]) => k !== 'lookup_cases' && !(v <= limit(k)));
+if (over.length) { console.log('FAIL', JSON.stringify(over)); process.exit(1); }
+console.log('PASS');

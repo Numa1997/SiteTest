@@ -29,7 +29,7 @@
 
     <link rel="stylesheet" href="../../fonts/arabic.css" />
     <script src="../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/wave-interference.html, commit c61756ab+" />
+    <meta name="translated-from" content="English public/simulations/wave-interference.html, commit dfdc7b2b+" />
   </head>
 <body>
     <header class="sim-top">
@@ -446,10 +446,10 @@
                         <ul>
                             <li>تضيف الساعة الزمنَ الحقيقي منذ الإطار الأخير،‏ \(\Delta t,\) إلى \(t,\) فتتحرّك الأمواج بسرعاتها المعلنة على أيّ شاشة. و⁠\(\Delta t\) لا تتجاوز \(0.05\ \mathrm{s}{:}\) فإذا رسم المتصفّح أقلّ من 20 إطارًا في الثانية،‏ تبطؤ الحركة بدل أن تقفز. وزرّ <em>إيقاف مؤقّت</em> يوقف الساعة.</li>
                             <li>تُؤخذ عيّنات من الرسم مرّة واحدة لكلّ بكسل من الشاشة عبر عرضه،‏ عند \(M + 1\) نقطة \(X_j = 800\,j/M\ \mathrm{px},\) \(j = 0, \dots, M,\) حيث \(M\) عرض الرسم ببكسلات الشاشة مطروحًا منه 58. وبالقياس في Chromium،‏ تعطي نافذة 1440 × 900 رسمًا عرضه 770 بكسلًا و⁠\(M = 712,\) عيّنةً كلّ \(1.12\ \mathrm{px}\) من الوسط؛ وهاتف عرضه 390 بكسلًا يعطي \(M = 298,\) عيّنةً كلّ \(2.68\ \mathrm{px}.\)</li>
-                            <li>تُحسب كلّ موجة حسابًا دقيقًا عند كلّ عيّنة،‏ ويُراكَم المجموع عند النقاط نفسها. وتستدعي الشيفرة دالّة الجيب ثلاث مرّات لكلّ موجة وعيّنة: مرّتين للمنحنى الجزئي ومرّة للمجموع،‏ أي \(3N(M+1)\) استدعاءً،‏ و⁠\(8\,556\) في كلّ إطار للإعداد الجاهز <em>موجة مربّعة</em> في النافذة العريضة،‏ إضافةً إلى استدعاءين لكلّ موجة: واحد للقيم المخزّنة في وسط المشهد وواحد للطيف.</li>
+                            <li>تُحسب كلّ موجة عند كلّ عيّنة،‏ ويُراكَم المجموع عند النقاط نفسها. لا تحسب الصفحة الجيوب بنفسها: تقرؤها من جدول لدورة واحدة من 16 000 خطوة بصيغة float32،‏ حُسب مرّة واحدة على Kaggle،‏ بخط مستقيم بين مُدخلين. وتقرأ الجدول ثلاث مرّات لكلّ موجة وعيّنة: مرّتين للمنحنى الجزئي ومرّة للمجموع،‏ أي \(3N(M+1)\) قراءة،‏ و⁠\(8\,556\) في كلّ إطار للإعداد الجاهز <em>موجة مربّعة</em> في النافذة العريضة،‏ إضافةً إلى ثلاث قراءات لكلّ موجة: واحدة للقيمة المخزّنة في وسط المشهد واثنتان للطيف.</li>
                             <li><em>القيمة القصوى لـ |y| على الشاشة</em> هي أكبر \(|y|\) بين عيّنات الإطار الحالي. وتُعاد كتابة القراءات مرّةً كلّ ثمانية إطارات،‏ أي 7.5 مرّة في الثانية عند 60 إطارًا في الثانية.</li>
                         </ul>
-                        <p>القيم نفسها دقيقة ضمن دقّة حساب الفاصلة العائمة المضاعفة الدقّة،‏ أي نحو 16 رقمًا معنويًّا. والتقريب الوحيد يقع في الرسم: فالمنحنى سلسلة من القطع المستقيمة بين العيّنات،‏ وكلّ قطعة منها تمرّ تحت القمّة بنحو \(A k^2\,\Delta X^2/8,\) حيث \(\Delta X\) تباعد العيّنات. وبالنسبة إلى أقصر موجة تسمح بها المنزلقات،‏ أي التردد 3 مع \(\lambda = 66.7\ \mathrm{px},\) عند السعة الكاملة \(40\ \mathrm{px},\) يبلغ ذلك \(0.06\ \mathrm{px}\) في النافذة العريضة و⁠\(0.32\ \mathrm{px}\) على الهاتف،‏ حيث ما زالت نحو 25 عيّنة تغطّي كلّ طول موجة. وقد تجعل الفجوة الصغيرة نفسها قراءةَ القيمة القصوى تقصر قليلًا عن القمّة الحقيقية. ولا يُقاس الطيف من المنحنى أصلًا،‏ بل يُحسب من قيم المنزلقات بالمعادلة (17). وتكتب الصفحة الكمّيات المستعملة هنا،‏ ومنها \(t,\) \(\Delta t,\) \(M,\) \(\Delta X\) والقيمة القصوى،‏ في مخزن بياناتها عند السطر الذي يحسبها،‏ وتسردها <em>لوحة البيانات</em> عند حافة الشاشة.</p>
+                        <p>كلّ جيب يُقرأ من الجدول يبتعد عن القيمة الحقيقية بأقل من \(5\times10^{-8}\)،‏ فالموجة التي سعتها \(40\ \mathrm{px}\) تبتعد عن (1) بأقل من \(0.000002\ \mathrm{px}\). والتقريب الوحيد الذي يُرى يقع في الرسم: فالمنحنى سلسلة من القطع المستقيمة بين العيّنات،‏ وكلّ قطعة منها تمرّ تحت القمّة بنحو \(A k^2\,\Delta X^2/8,\) حيث \(\Delta X\) تباعد العيّنات. وبالنسبة إلى أقصر موجة تسمح بها المنزلقات،‏ أي التردد 3 مع \(\lambda = 66.7\ \mathrm{px},\) عند السعة الكاملة \(40\ \mathrm{px},\) يبلغ ذلك \(0.06\ \mathrm{px}\) في النافذة العريضة و⁠\(0.32\ \mathrm{px}\) على الهاتف،‏ حيث ما زالت نحو 25 عيّنة تغطّي كلّ طول موجة. وقد تجعل الفجوة الصغيرة نفسها قراءةَ القيمة القصوى تقصر قليلًا عن القمّة الحقيقية. ولا يُقاس الطيف من المنحنى أصلًا،‏ بل يُحسب من قيم المنزلقات بالمعادلة (17). وتكتب الصفحة الكمّيات المستعملة هنا،‏ ومنها \(t,\) \(\Delta t,\) \(M,\) \(\Delta X\) والقيمة القصوى،‏ في مخزن بياناتها عند السطر الذي يحسبها،‏ وتسردها <em>لوحة البيانات</em> عند حافة الشاشة.</p>
                     </section>
 
                     <section class="psec" id="p-screen">
@@ -858,7 +858,7 @@
         function onStroke(arr, i, off) { var M = ds.get('M'); if (i === 0) return { x: LEFT + 0.5, y: (arr[off] + arr[off + 1]) / 2, end: true }; if (i === M) return { x: LEFT + M - 0.5, y: (arr[off + M - 1] + arr[off + M]) / 2, end: true }; return { x: LEFT + i, y: arr[off + i], end: false }; }
         function sampleOf(q) { return q % (ds.get('M') + 1); }
         function waveInputs(wi) { return [['A', ds.get('A')[wi], 'px', 1], ['f', ds.get('f')[wi], 'Hz', 2], ['s', ds.get('s')[wi], '×', 2], ['φ', ds.get('phi')[wi], 'rad', 3], ['t', ds.get('t'), 's', 4]]; }
-        function yAt(wi, X) { var A = ds.get('A')[wi], f = ds.get('f')[wi], sp = ds.get('s')[wi], phi = ds.get('phi')[wi], t = ds.get('t'); return A * sn(f * (X / 200 - sp * t) + phi / (2 * Math.PI)); }
+        function yAt(wi, X) { var A = ds.get('A')[wi], f = ds.get('f')[wi], sp = ds.get('s')[wi], phi = ds.get('phi')[wi], t = ds.get('t'); return A * Math.sin(2 * Math.PI * f * (X / 200 - sp * t) + phi); }
         function niceOf(v) { return Math.max(20, Math.ceil(v / 10) * 10); }
         function sumA() { var A = ds.get('A'), v = 0; for (var i = 0; i < A.length; i++) v += A[i]; return v; }
         function linesNow() {
@@ -866,8 +866,8 @@
             for (var i = 0; i < nu.length; i++) {
                 var g = groups[nu[i]];
                 if (!g) { g = groups[nu[i]] = { nu: nu[i], re: 0, im: 0, n: 0 }; out.push(g); }
-                g.re += A[i] * sn(phi[i] / (2 * Math.PI) + 0.25);
-                g.im += A[i] * sn(phi[i] / (2 * Math.PI));
+                g.re += A[i] * Math.cos(phi[i]);
+                g.im += A[i] * Math.sin(phi[i]);
                 g.n++;
             }
             return out.map(function (g) { return { nu: g.nu, A: g.nu === 0 ? Math.abs(g.im) : Math.hypot(g.re, g.im), n: g.n }; });
@@ -978,6 +978,8 @@
             play: function () { clk.set(true); },
             about: _t('The curves are drawn with one sample per screen pixel column, M + 1 points, so what you see is exactly the stored arrays joined by straight segments; the canvas then smooths each stroke to fractions of a pixel. The spectrum groups waves with the same ν = f·s into one line whose height is the magnitude of their phasor sum, as stored in A_line. The readouts under the figure refresh every 8th frame; the store refreshes every frame.') + ' ' + _t('A curve puts its exact value on a slider of Wave 2, between the slider’s own steps (A 1 px; f, φ and s 0.05), so the bench follows p(u) itself; a hand on the slider puts it back on its steps. Turning f₂ or s₂, the curve also shifts the phase of Wave 2 so that it is not thrown sideways: the page computes each wave from its present f and s and the clock time t, so a new value late in the run would move it sideways by 2π Δf (X/200 − s t) or 2π f Δs t. The shift is kept at the centre of the view for f₂ and everywhere for s₂, its running total is stored as dphi2, and the Phase slider of Wave 2 shows it. A hand on a slider moves it without that shift, as before.')
         }; curve.extend(Sim.data);
+        /* the Checks recompute with the browser's own sine, not the table, and allow the table's stated error */
+        Sim.play.loose(Sim.data.check, { y_400: 3e-6, y_comp: 3e-6, A_line: 2e-5 });
 
         add({ A: 20, f: 1 });
         draw();
