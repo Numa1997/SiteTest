@@ -2,6 +2,50 @@
  "about": "Registry of the simulations whose data is computed once on Kaggle: which files each model writes, and which live pages play them. Only names listed here are ever sent to Kaggle. tools/sims/verify_live.py reads it to check the live site after every run (docs/kaggle-sims.md, step 10).",
  "site": "https://phyeinusul.com",
  "sims": {
+  "verify_stored": {
+   "model": "tools/sims/verify_stored.py",
+   "store": "r2",
+   "timeout_s": 7200,
+   "files": [
+    "report.json"
+   ],
+   "repo_files": [
+    "report.json"
+   ],
+   "pages": [],
+   "dataset": "numakoudsie/phyein-usul-verify-stored",
+   "dataset_title": "Phyein Usul: check of stored data",
+   "figure": "Figs. 15 and 16 (check of stored data)",
+   "page_url": "https://phyeinusul.com/simulations/resonant-tunnelling.html",
+   "dataset_subtitle": "Fingerprint check of the stored data of Figs. 15 and 16",
+   "dataset_about": "Reports of the check that downloads every stored file of Figs. 15 and 16 from the live site and compares it with the fingerprints in the repository."
+  },
+  "fig16_gentle": {
+   "model": "tools/sims/fig16_gentle.py",
+   "gpu": true,
+   "store": "r2",
+   "timeout_s": 10800,
+   "files": [
+    "resonant_full.json",
+    "bump25_full.json",
+    "index-16.json",
+    "summary.json",
+    "design.json",
+    "progress.log"
+   ],
+   "repo_files": [
+    "index-16.json",
+    "summary.json",
+    "design.json"
+   ],
+   "pages": [],
+   "dataset": "numakoudsie/phyein-usul-fig16-gentle",
+   "dataset_title": "Fig. 16: the two gentle rides, recomputed",
+   "figure": "Fig. 16 A Pint of Guinness on a Cart Built to Carry It",
+   "page_url": "https://phyeinusul.com/simulations/guinness-cart-control.html",
+   "dataset_subtitle": "Fig. 16: two controlled rides recomputed with the newer solver",
+   "dataset_about": "The five-bump and single-bump rides with the control system on, computed again with the turning deck's forces at 60 pictures a second."
+  },
   "wave_bench": {
    "store": "r2",
    "dataset": "numakoudsie/fig6-wave-bench",
