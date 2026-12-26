@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Page | [public/simulations/Interactive Double-Slit Experiment Visualization.html](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html) (949 lines, 175 291 bytes; 64 lines are longer than 300 characters, 56 of them in the lecture note) |
-| Walkthrough | [public/scripts/walk/slit.js](../../public/scripts/walk/slit.js) (227 lines, 11 steps) |
+| Walkthrough | [public/scripts/walk/slit.js](../../public/scripts/walk/slit.js) (225 lines, 11 steps) |
 | Thumbnail | [public/images/sims/double-slit.webp](../../public/images/sims/double-slit.webp) (800 × 500 px, 33.4 kB) |
 | Catalog entry | [public/scripts/catalog.js#L82](../../public/scripts/catalog.js#L82) (`id: 'double-slit'`, `fig: 3`, field `optics`, stage 1, `has: ALL`) |
 
@@ -16,7 +16,8 @@ the brightness $I/I_0$ against direction from 0° to 30°: the burgundy curve is
 uses the exact path difference at the chosen distance, and a dot marks the brightness at $P$. Four sliders set the distance
 $d$, the angle $\alpha$, the slit separation $b$ and the wavelength $\lambda$; six readouts and a one-line verdict
 ("Constructive", "Destructive" or "Partial") answer them ([page:85–127](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L85-L127)).
-Nothing is integrated in time: every number is a closed formula, recomputed when a slider moves; only the wavelets animate.
+Nothing is integrated in time. Since 26 December 2026 the lengths and directions are computed once on Kaggle and the page reads them from
+stored files ("The player and the data finder", below); only the wavelets animate.
 
 ## The physics in one picture
 
@@ -59,60 +60,28 @@ $\cos^2$ is Section 5; slit width (not modelled by the code) is Section 6; singl
 
 ## How the code computes it
 
-**State.** The page keeps very little state of its own: `geo` (the result of `compute()`), `phase` (fraction of a wavelet
-period, 0 to 1), `fps` ([page:559](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L559)).
-The slider values live in the inputs and are read through the objects `dS`, `aS`, `bS`, `lS` returned by `Sim.slider`
-([page:610–613](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L610-L613)). Every computed
-number is written into the store `ds` (next section). All arithmetic is JavaScript double precision.
+Since 26 December 2026 the page is wired to stored data by the shared step of [scripts/player.md](../scripts/player.md), from the play
+sheet [tools/sims/double_slit.play.json](../../tools/sims/double_slit.play.json). The page's own functions are unchanged except for
+the lines the sheet replaces. Line numbers further down describe the page before this change.
 
-**Method.** Closed-form geometry. There is no time step for the physics, so there is nothing to make stable. Measured in Node
-over every slider combination ($d$ 100–300 step 1, $\alpha$ 0–30° step 0.5, $b$ 20–80 step 1), the stored `ds` and the direct
-difference `L2 - L1` differ by at most $1.35\times10^{-13}$ px (at $d = 298$, $\alpha = 14^\circ$, $b = 29$).
+- `compute()` takes L₁, L₂ and δs from `geom_bNN.bin`; `drawPattern()` takes δs along the 301 directions from `curve_bNN.bin` and the
+  bright directions from `common.bin`.
+- `update()` and `drawWaves()` start with `Sim.play.ready()`: nothing is redrawn until the files for the present settings are loaded and
+  their SHA-256 matches. If one is missing or altered, the construction, wavelets and Fig. 3b are emptied, the readouts show "—" and the
+  page says so. There is no fallback to computing.
+- The parameter curves carry `steps: true`, so only stored slider values occur and nothing is interpolated.
+- **Still computed in the browser:** δs/λ, its fraction, the phase, the cos² intensities, b sin α, δs − b sin α, λ/b, λd/b, the verdict,
+  the construction points (P, û, Q, L₂ − L₁, |S₂Q|), pixel positions and the animation: one multiplication, division or cos² on stored
+  numbers, or drawing. Storing them for every λ would mean 48 614 865 states.
 
-**On a slider change.** `Sim.slider` calls `update` on every `input` event
-([page:610–613](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L610-L613),
-[sim.js:162–165](../../public/scripts/sim.js#L162-L165)). `update()` runs, in this order
-([page:786–792](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L786-L792)):
+## The data finder
 
-1. `compute()` places $S_1$, $S_2$, $P$, computes $L_1$, $L_2$, $\hat u$, $Q$ and $\delta s$, and returns them as `geo`
-   ([page:621–635](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L621-L635)).
-2. `drawShapes()` writes the whole `#shapes` group as one SVG string: observation line, centre normal, the wall with an 8 px gap
-   at each slit (`gap = 4` each side), both paths, the construction arc and the burgundy bar $S_2Q$ (only when $\delta s > 0.05$ px),
-   the $\alpha$ arc (only when $\alpha > 0.2^\circ$), the $b$ and $d$ dimension marks, the points and labels
-   ([page:637–685](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L637-L685)). The sweep
-   direction of the arc comes from the sign of a 2-D cross product ([page:651–653](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L651-L653)).
-3. `drawWaves()` redraws the wavelets (below).
-4. `drawPattern()` samples 301 directions, $\theta = 30^\circ \cdot i/300$, $i = 0 \dots 300$, evaluates $I_\mathrm{far}$ and
-   $I_\mathrm{exact}$ at each, draws the filled far-field curve, the dashed exact curve, the 0/10/20/30° ticks, one "m = …" label
-   per far-field bright order inside 30°, a dashed line at $\alpha$ and a dot at $I_\mathrm{exact}(\alpha)$
-   ([page:709–753](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L709-L753)). Plot axes:
-   $\theta$ maps to $x$ from `x0 = 56` to `x1 = 556`, $I$ maps to $y$ from `yb = 142` (0) to `yt = 24` (1)
-   ([page:710–712](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L710-L712)).
-5. `readouts()` fills the six readouts and the caption from stored values; `compute()` and its `storeDerived(G)` helper have already stored the geometry, derived scalars and verdict
-   ([page:775–784](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L775-L784)). Verdict rule:
-   `f < 0.08 || f > 0.92` gives "Constructive · bright fringe, m = round(δs/λ)", `|f − 0.5| < 0.08` gives "Destructive · dark
-   fringe between m = … and …", otherwise "Partial · I/I₀ = …" ([page:758–758](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L758-L758)).
-   A tolerance of 0.08 wavelengths means $\cos^2(0.08\pi) = 0.94$ at the edge of "bright".
+Under the figure, [finder.js](../scripts/finder.md) offers from/to ranges for d, α, b and λ and an optional range on L₁, L₂, δs, δs/λ,
+I/I₀ or b sin α; it shows the number of matching rows, lists them 25 at a time, downloads at most 200 000 as CSV and sets the figure
+from a chosen row. L₁, L₂ and δs are read from `geom_bNN.bin`; the other three are labelled "derived".
 
-**Each animation frame.** `Sim.clock` calls its callback every `requestAnimationFrame`, with `dt = 0` while paused and `dt` capped
-at 0.05 s ([sim.js:176–197](../../public/scripts/sim.js#L176-L197)). The page's callback
-([page:810–817](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L810-L817)):
+## Function map (the page before 26 December 2026)
 
-1. if `dt > 0`: `phase = (phase + dt * 0.8) % 1`, so the wavelets advance 0.8 periods per second, i.e. $0.8\lambda$ px/s;
-   then `drawWaves()`; then `fps` is updated as a running average of $1/\Delta t$ with weight 0.1;
-2. always: the store gets `clock_t`, `wall` (`performance.now()/1000`), `fps` and `animate`.
-
-`drawWaves()` ([page:687–707](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L687-L707))
-draws, around each slit, upper half-circles of radius $r = (\text{phase} + n)\lambda$ up to 430 px, skipping $r < 1$, with
-opacity $0.55(1 - r/430)$, clipped to $y \le 370$ by the `clipPath` `#above`
-([page:63](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L63)). Below the wall it draws
-straight lines at $y = Y_0 + (1 - \text{phase})\lambda + n\lambda$ up to 440, which move up in step with the arcs. It replaces
-the `#waves` group's `innerHTML` each time. The geometry, the pattern and the readouts are not redrawn per frame.
-
-**Precomputation and caching.** None beyond `geo`, which holds the geometry between slider changes so that `drawWaves()` can
-reuse it every frame. The plot arrays are recomputed only on slider input.
-
-## Function map
 
 All functions live in one IIFE ([page:551–944](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L551-L944)).
 
@@ -280,6 +249,10 @@ step 2: [625](../../public/simulations/Interactive%20Double-Slit%20Experiment%20
 in step 7 ([slit.js:164](../../public/scripts/walk/slit.js#L164)) it replaces the end of page line [759](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L759), the two `m` values,
 before the closing semicolon.
 
+Since 26 December 2026 (stored data) the excerpts for $L_1$, $L_2$, $\delta s$, the bright directions and the exact curve quote
+the page's `Sim.play.get` lines, and their notes and Sections 3 and 8 of the lecture note say that these numbers were computed
+on Kaggle. The page line numbers in the paragraph above are from before that change.
+
 ## Where the drawing and the store differ
 
 - SVG coordinates are written with two decimals (`n()`, [page:615](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L615)),
@@ -377,6 +350,8 @@ walkthrough check finds 63 of its 66 quoted lines, as before this change.
 
 ### Exact values on the sliders · 30 October 2026
 
+No longer true on this page since 26 December 2026: its curve knobs keep to the slider steps.
+
 A curve now puts its exact value on the slider instead of the nearest step, so the thumb glides and the page follows p(u)
 itself; a hand on the slider puts it back on its steps ([curve.md](../scripts/curve.md), "Exact values on the slider"). On this page: the `about` sentence ([L941](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L941)); the labels of d and b round to 1 px ([L610](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L610), [L612](../../public/simulations/Interactive%20Double-Slit%20Experiment%20Visualization.html#L612)), and the walkthrough
 lines that quote them were updated.
@@ -387,4 +362,5 @@ lines that quote them were updated.
 `/r2/sims/double_slit/<run>/`. Its docstring gives the equations, the file layout and the checks. 123 files, 47.9 MB:
 `geom_bNN.bin` (one per slit separation: L1, L2, δs for every d and α), `curve_bNN.bin` (δs along the directions of Fig. 3b) and
 `common.bin` (tan α, sin α, sin θ, the bright directions). `node tools/sims/test_double_slit.cjs <folder>` compares every stored
-value with the formulas the page computed in the browser; the largest difference is 1.1e-13 px.
+value with the formulas the page computed in the browser; the largest difference is 1.1e-13 px. Theory notes for the lecture note:
+[theory.md](../../notes/sims/reports/double_slit/theory.md).
