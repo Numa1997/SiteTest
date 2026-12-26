@@ -16,6 +16,7 @@
     function unpack(buf) {
         var n = new DataView(buf).getUint32(4, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, n)));
         var out = {}, off = 8 + n;
+        out._head = { data: head };   /* the header's own numbers, for a page that needs them (Fig. 8) */
         /* a header without "arrays" describes the one array that follows, named by its "kind"; an "offset" counts from the first
            byte after the header (some files pad their arrays to 8 bytes), otherwise the arrays follow one another */
         (head.arrays || [{ name: head.kind, shape: head.shape, dtype: head.dtype }]).forEach(function (a) {
@@ -75,8 +76,9 @@
     var sheet = null, tables = {}, loading = {}, store = null, woken = false;
 
     function el(id) { return document.getElementById(id); }
-    /* a control may be a slider the reader can remove (Fig. 6's wave cards): it then holds no value */
-    function state() { var s = {}; sheet.controls.forEach(function (c) { var e = el(c.input); if (e) s[c.key] = +e.value; }); return derive(sheet, s); }
+    /* a control may be a slider the reader can remove (Fig. 6's wave cards): it then holds no value. A "text" control holds a name
+       (Fig. 8's shape), which goes into the file name as it is */
+    function state() { var s = {}; sheet.controls.forEach(function (c) { var e = el(c.input); if (e) s[c.key] = c.text ? e.value : +e.value; }); return derive(sheet, s); }
     function files(s) { return Object.keys(sheet.files).map(function (k) { return fileName(sheet.files[k], s); }); }
     function figure() { return document.querySelector(sheet.figure); }
     function load(name) {

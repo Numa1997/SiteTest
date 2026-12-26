@@ -3941,6 +3941,7 @@
  "Loading stored data…": "يجري تحميل البيانات المخزّنة…",
  "loading": "قيد التحميل",
  "read from the stored tables for these settings": "تُقرأ من الجداول المخزّنة لهذه الإعدادات",
+ "none: your own drawing is computed in your browser": "لا ملفات: رسمك الخاص يُحسب في متصفحك",
  "Fetching the stored run…": "جارٍ جلب الحلّ المخزَّن…",
  "The stored run could not be loaded: ": "تعذّر تحميل الحلّ المخزَّن: ",
  "Computed on Kaggle with ": "حُسب على Kaggle بـ ",

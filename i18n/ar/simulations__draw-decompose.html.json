@@ -610,5 +610,9 @@
  "ff6e0b0af453": {
   "src": "The picture is the one of Fig. 7: \\(N\\) unit arrows, equally spaced in angle, close into a regular polygon and add to zero. So keeping all \\(N\\) coefficients of \\(N\\) neighbouring frequencies reproduces every sample exactly, \\(z_n = \\sum_k c_k\\, e^{2\\pi i k n/N}\\). To see it, put (4) in for each \\(c_k\\): the sum over the \\(N\\) frequencies is the same geometric series as (5), with \\(k\\) and \\(n\\) trading places, and it wipes out every sample except \\(z_n\\) itself.",
   "tr": "الصورة هي نفسها الصورة في الشكل 7: \\(N\\) سهمَ وحدةٍ متساويةَ التباعد في الزاوية تنغلق في مضلّع منتظم ومجموعها صفر. فإذا احتفظنا بكل المعاملات الـ\\(N\\) لـ\\(N\\) من الترددات المتجاورة، أعدنا إنتاج كل عيّنة بدقّة، \\(z_n = \\sum_k c_k\\, e^{2\\pi i k n/N}\\). ولرؤية ذلك، عوّض (4) عن كل \\(c_k\\): فالمجموع على الترددات الـ\\(N\\) هو المتسلسلة الهندسية نفسها في (5)، مع تبادل دور \\(k\\) و\\(n\\)، ويُلغي كل عيّنة ما عدا \\(z_n\\) نفسها."
+ },
+ "c230068ad145": {
+  "src": "For the six presets all of this was done once, in advance, on Kaggle in double precision: the resampled points, the coefficients and, for every K from 1 to 120, the curve at 601 phases. The page reads these stored numbers and reads the pen and every joint at the nearest of 600 phases of the loop. Only your own drawing, which nobody could compute in advance, goes through the steps above in your browser.",
+  "tr": "في الأشكال الستة الجاهزة أُنجز كل هذا مرّة واحدة مسبقًا على Kaggle بالدقّة المضاعفة: النقاط المعاد أخذ عيّناتها، والمعاملات، ولكل K من 1 إلى 120 المنحنى عند 601 طور. تقرأ الصفحة هذه الأعداد المخزّنة، وتقرأ القلم وكل مفصل عند أقرب طور من 600 طور في الدورة. وحده رسمك الخاص، الذي لا يمكن لأحد حسابه مسبقًا، يمرّ بالخطوات أعلاه في متصفحك."
  }
 }

@@ -3887,6 +3887,7 @@
  "Loading stored data…": "Gespeicherte Daten werden geladen …",
  "loading": "wird geladen",
  "read from the stored tables for these settings": "für diese Einstellungen aus den gespeicherten Tabellen gelesen",
+ "none: your own drawing is computed in your browser": "keine: Ihre eigene Zeichnung wird in Ihrem Browser berechnet",
  "Fetching the stored run…": "Gespeicherter Lauf wird geholt…",
  "The stored run could not be loaded: ": "Der gespeicherte Lauf konnte nicht geladen werden: ",
  "Computed on Kaggle with ": "Auf Kaggle berechnet mit ",
