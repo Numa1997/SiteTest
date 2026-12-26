@@ -32,6 +32,23 @@ Adding the arms is left to the browser; a blended read of `unit.bin` differs fro
 per unit of arm length. What can only be live (the clock, a visitor's song, the Random button's choice) is listed in
 [notes/sims/reports/phasor_sums/study.md](../../notes/sims/reports/phasor_sums/study.md).
 
+## Played by the page since 26 December 2026
+
+The page reads one stored file, `unit.bin` (cosine and sine of 65 536 angles of one turn, float32), from the newest checked
+run of `tools/sims/phasor_sums.py`. The wiring is `tools/sims/phasor_sums.play.json`; the generated sheet is
+`public/scripts/sheets/phasor_sums.js`.
+
+- **Read from the store:** the cosine and sine of every arm's angle (`cs()` in the page, a straight line between two rows):
+  the arms, the pen, the trail, the final shape, the speed of the pen and the data panel's checks.
+- **Still computed in the browser**, because the number of arms and their lengths, rates and angles are the reader's own: the
+  angle `ωt + φ`, the multiplication by the arm length, the sum of the arms, `|z|`, the period and symmetry from integer
+  divisors, the random preset, the audio analysis, the easing curves and pixel positions.
+- **Not used by the page:** `presets.bin`.
+- While `unit.bin` is loading or if it fails its SHA-256 check, nothing is drawn, the readouts show a dash and the note
+  "No stored data: nothing is drawn." appears under the figure.
+- Checked on 26 December 2026 with `tools/sims/wire_test.cjs`: 309 positions of speed, zoom and span, 1 878 720 numbers,
+  largest difference from the old page 0.000000056, no pixel differs.
+
 ## The physics in one picture
 
 Everyday picture: a fairground ride whose cars spin on the ends of a turning arm, Ptolemy's epicycles, a Spirograph,
