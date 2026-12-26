@@ -1,8 +1,11 @@
 // Fig. 8: every stored value against the page's own code, run in headless Chromium, for every preset and every K.
-// The page itself plays the stored numbers for the presets, so here the served copy is told to treat each preset shape as
-// the reader's own drawing: the page's code then computes everything itself, and that is what the store is compared with.
+// Two passes over the same comparison.
+//   stored: the page as it is, reading the files of this run (served here under the hashes of the local build), so that the way
+//           it picks rows and columns out of them is what is tested;
+//   own:    a copy of the page that treats each preset shape as the reader's own drawing, so that the page's code computes
+//           everything itself and the store is compared with that.
 // Usage: python3 tools/sims/draw_decompose.py /tmp/dd && node tools/sims/test_draw_decompose.cjs /tmp/dd
-const fs = require('fs'), path = require('path'), http = require('http');
+const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto');
 const { chromium } = require('playwright');
 const dir = process.argv[2] || '/tmp/dd', root = path.resolve(__dirname, '../../public');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
@@ -14,22 +17,36 @@ function read(name) {
 }
 (async () => {
   const server = http.createServer((q, r) => {
-    const f = path.join(root, decodeURIComponent(q.url.split('?')[0]));
+    const u = decodeURIComponent(q.url.split('?')[0]);
+    const f = /^\/(r2|data)\/sims\/draw_decompose\//.test(u) ? path.join(dir, path.basename(u)) : path.join(root, u);
     fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; }
-      if (f.endsWith('draw-decompose.html')) {
+      if (u === '/data/sims/generations.json') {
+        const g = JSON.parse(d);
+        for (const e of g.generations.filter((x) => x.sim === 'draw_decompose'))
+          for (const [n, v] of Object.entries(e.files)) { const x = fs.readFileSync(dir + '/' + n); v.sha256 = crypto.createHash('sha256').update(x).digest('hex'); v.bytes = x.length; }
+        d = JSON.stringify(g);
+      }
+      if (q.url.endsWith('draw-decompose.html?own')) {
         const own = "window.__own = function (s) { D = null; pending = null; play(SHAPES[s](), NAMES[s]); }; __own('heart');";
         d = String(d); if (d.split("pick('heart');").length !== 2) throw new Error("the page no longer starts with pick('heart')");
         d = d.replace("pick('heart');", own);
       } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(d); });
   }).listen(0);
   const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
-  await page.goto('http://127.0.0.1:' + server.address().port + '/simulations/draw-decompose.html');
-  await page.waitForFunction(() => window.Sim && Sim.data && Sim.data.ds.get('K') > 0);
+  const url = 'http://127.0.0.1:' + server.address().port + '/simulations/draw-decompose.html';
   const worst = {}, at = {}; let rows = 0, numbers = 0, orderDiff = 0;
-  const up = (key, v, where) => { if (!(key in worst) || v > worst[key]) { worst[key] = v; at[key] = where; } };
+  const up = (key, v, where) => { if (!Number.isFinite(v)) v = Infinity;   /* a NaN is a failure, not a small number */
+    if (!(key in worst) || v > worst[key]) { worst[key] = v; at[key] = where; } };
+  for (const pass of ['stored', 'own']) {
+  await page.goto(url + (pass === 'own' ? '?own' : ''));
+  await page.waitForFunction(() => window.Sim && Sim.data && Sim.data.ds.get('K') > 0);
   for (const shape of ['heart', 'star', 'square', 'eight', 'trefoil', 'wave']) {
     const s = read(shape + '.bin'), full = read(shape + '_full.bin').full;
-    await page.evaluate((shape) => window.__own(shape), shape);
+    if (pass === 'own') await page.evaluate((shape) => window.__own(shape), shape);
+    else {
+      await page.click('[data-shape="' + shape + '"]');
+      await page.waitForFunction((n) => !Sim.play.missing() && String(Sim.data.ds.get('files')).split(', ')[0] === n + '.bin', shape, { timeout: 60000 });
+    }
     for (let K = 1; K <= 120; K++) {
       const q = await page.evaluate((K) => {
         const el = document.getElementById('K'); el.value = K; el.dispatchEvent(new Event('input', { bubbles: true }));
@@ -38,7 +55,7 @@ function read(name) {
         for (const n of ['stroke_x', 'stroke_y', 'r_x', 'r_y', 'z_x', 'z_y', 'c_k', 'c_re', 'c_im', 'c_amp', 'c_phase', 'zr_x', 'zr_y', 'e_i', 'full_x', 'full_y']) o[n] = Array.from(ds.get(n));
         return o;
       }, K);
-      const where = shape + ' K=' + K, i = K - 1;
+      const where = pass + ' ' + shape + ' K=' + K, i = K - 1;
       if (q.K !== K) throw new Error('the page shows K=' + q.K + ' for ' + where);
       for (const n of ['kept', 'errP', 'err', 'cap', 'extR', 'over']) { up(n, Math.abs(q[n] - s[n][i]), where); numbers++; }
       const cmp = (key, got, stored) => { up(key, Math.abs(got - stored), where); numbers++; };
@@ -57,6 +74,7 @@ function read(name) {
       }
       rows++;
     }
+  }
   }
   await browser.close(); server.close();
   const largest = Math.max(...Object.values(worst));

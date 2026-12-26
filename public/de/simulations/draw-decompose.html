@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="../../styles/finder.css" data-played="draw_decompose">
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/draw-decompose.html, commit c61756ab+" />
+    <meta name="translated-from" content="English public/simulations/draw-decompose.html, commit 0d59f0f7+" />
   </head>
 <body>
     <header class="sim-top">
@@ -335,7 +335,7 @@
                             <span class="pbox__t">Die größten Kreise behalten</span>
                             <p>Nach (9) ist der quadratische Fehler die Summe der quadrierten Radien, die man weglässt. Um ihn mit \(K\) Kreisen so klein wie möglich zu machen, lässt man die kleinsten weg: Man behält die \(K\) größten \(|c_k|\). Unter den 120 Komponenten mit nicht verschwindender Frequenz, die die Seite berechnet, kommt keine andere Wahl von \(K\) Kreisen den Abtastwerten im Sinne der kleinsten Quadrate näher. Deshalb sortiert die Seite die Kreise nach ihrem Radius, und dieselbe Idee steckt hinter JPEG und MP3.</p>
                         </div>
-                        <p>Der RMS-Fehler vergleicht einander entsprechende Abtastwerte: Abtastwert \(n\) mit der Rekonstruktion beim selben Parameterwert. Er misst nicht den kürzesten Abstand zwischen zwei Umrissen, und er sagt nichts über die Kurve zwischen den Abtastwerten aus.</p><p>Das Bedienfeld zeigt dieses Ergebnis zweimal. <em>RMS-Fehler</em> wird Abtastwert für Abtastwert an der neu gezeichneten Kurve gemessen, und die Anzeige darunter, <em>… nach Parseval</em>, ist die rechte Seite von (9). Für jedes \(K\) von 1 bis 120 stimmen beide für das voreingestellte Herz bis auf \(3\) Teile von \(10^{10}\) überein (in der Seite selbst gemessen); die verbleibende Differenz stammt von der Subtraktion zweier fast gleicher Zahlen in (9). Die Anzeige <em>\(\langle |z|^2\rangle\) beibehalten</em> ist der Anteil \(\sum_{k\in S}|c_k|^2 / \langle |z|^2\rangle\), und der relative Fehler folgt daraus mit einer Quadratwurzel:</p>
+                        <p>Der RMS-Fehler vergleicht einander entsprechende Abtastwerte: Abtastwert \(n\) mit der Rekonstruktion beim selben Parameterwert. Er misst nicht den kürzesten Abstand zwischen zwei Umrissen, und er sagt nichts über die Kurve zwischen den Abtastwerten aus.</p><p>Das Bedienfeld zeigt dieses Ergebnis zweimal. <em>RMS-Fehler</em> wird Abtastwert für Abtastwert an der neu gezeichneten Kurve gemessen, und die Anzeige darunter, <em>… nach Parseval</em>, ist die rechte Seite von (9). Für jedes \(K\) von 1 bis 120 stimmen beide für das voreingestellte Herz bis auf etwa \(2\) Teile von \(10^{9}\) überein (aus den gespeicherten Zahlen gemessen); die verbleibende Differenz stammt von der Subtraktion zweier fast gleicher Zahlen in (9). Die Anzeige <em>\(\langle |z|^2\rangle\) beibehalten</em> ist der Anteil \(\sum_{k\in S}|c_k|^2 / \langle |z|^2\rangle\), und der relative Fehler folgt daraus mit einer Quadratwurzel:</p>
                         \[ \frac{e_K}{\sqrt{\langle |z|^2\rangle}} = \sqrt{1 - \frac{\sum_{k\in S}|c_k|^2}{\langle |z|^2\rangle}} . \tag{10} \]
                         <p>Die Quadratwurzel ist wichtig. Beim Herzen behält ein einziger Kreis (\(k = -1\): die Voreinstellung wird im Uhrzeigersinn durchlaufen) \(94.3\,\%\) von \(\langle |z|^2\rangle\), doch der relative Fehler beträgt \(\sqrt{0.057} = 24\,\%\). Beim Standardwert \(K = 24\) zeigt das Bedienfeld \(99.99\,\%\) beibehalten und einen RMS-Fehler von \(0.00541\), was noch \(0.75\,\%\) der RMS-Größe des Herzens \(\sqrt{0.5150} = 0.718\) ist. Abbildung 3 verfolgt den relativen Fehler für jedes K, und Abbildung 4 zeigt, wie er aussieht.</p>
                         <figure class="pfig">
@@ -745,7 +745,7 @@
         /* A preset is read from the store: resampling, transform and every number for every K were computed once on Kaggle. D is null for
            your own drawing, which nobody could compute in advance, so the functions below compute it here. pending names a preset whose
            files are not applied yet */
-        var D = null, pending = null;
+        var D = null, pending = null, dropped = null;
         function redraw() { draw(); spectrum(); }
         function pick(shape) { pending = shape; $('shape').value = shape; redraw(); }
         function pairs(a) { var out = new Array(a.length / 2); for (var i = 0; i < out.length; i++) out[i] = { x: a[2 * i], y: a[2 * i + 1] }; return out; }
@@ -880,7 +880,7 @@
 
         /* truncated series: full curve, point-wise error and the Parseval prediction */
         function rebuild() {
-            if (!coefs.length) return;
+            if (!coefs.length || pending) return;   /* a preset still on its way, or refused: the shape held is another one */
             var n = K.value, i;
             if (D) { fromStore(n); return; }
             kept = 0;
@@ -995,7 +995,7 @@
         }
         function startDraw() {
             draft = [];
-            pending = null;
+            dropped = pending; pending = null; Sim.play.own();
             setMode('draw');
         }
         function play(pts, name) {
@@ -1076,7 +1076,7 @@
         }, { passive: false });
         $('redraw').addEventListener('click', startDraw);
         $('clear-draft').addEventListener('click', function () { draft = []; $('go').disabled = true; });
-        $('cancel').addEventListener('click', function () { if (coefs.length) { draft = []; setMode('play'); } });
+        $('cancel').addEventListener('click', function () { if (coefs.length) { draft = []; setMode('play'); if (dropped) pick(dropped); } });
         $('go').addEventListener('click', function () {
             if (draft.length < 12) return;
             D = null; pending = null; $('cap-data').textContent = ''; ds.set('files', _t('none: your own drawing is computed in your browser')); ds.set('run', '—');
@@ -1267,6 +1267,7 @@
         }
 
         function spectrum() {
+            if (pending) return;
             var w = sbox.w, h = sbox.h, pad = 18, base = h - 22;
             ds.set('sbox_w', w); ds.set('sbox_h', h);
             sctx.clearRect(0, 0, w, h);
@@ -1345,7 +1346,7 @@
             lastNow = now; curve.step(mode === 'play' ? dt : 0);
             if (extR > viewR) viewR = extR;
             else viewR += (extR - viewR) * (1 - Math.exp(-real / 0.4));
-            if (mode === 'play' && dt > 0 && coefs.length) {
+            if (mode === 'play' && dt > 0 && coefs.length && !pending) {
                 t += TAU * dt / loop.value;
                 var z = chainAt(t, K.value);
                 trail.push({ x: z.x, y: z.y, t: qt(t) });

@@ -25,7 +25,7 @@
 
     <link rel="stylesheet" href="../../fonts/arabic.css" />
     <script src="../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/draw-decompose.html, commit c61756ab+" />
+    <meta name="translated-from" content="English public/simulations/draw-decompose.html, commit 0d59f0f7+" />
   </head>
 <body>
     <header class="sim-top">
@@ -335,7 +335,7 @@
                             <span class="pbox__t">الاحتفاظ بأكبر الدوائر</span>
                             <p>بحسب (9)،‏ يكون الخطأ التربيعي مجموع مربّعات أنصاف الأقطار التي تحذفها. ولجعله أصغر ما يمكن بـ⁠\(K\) دائرة،‏ احذف الأصغر: احتفظ بأكبر \(K\) من \(|c_k|\). ومن بين الـ120 مركّبة ذات التردد غير الصفري التي تحسبها الصفحة،‏ لا يوجد اختيار آخر لـ⁠\(K\) دائرة أقرب منه إلى العيّنات بمعنى المربعات الصغرى. ولهذا ترتّب الصفحة الدوائر حسب نصف القطر،‏ وعلى الفكرة نفسها يقوم JPEG وMP3.</p>
                         </div>
-                        <p>يقارن خطأ RMS العيّنات المتناظرة: العيّنة \(n\) مع إعادة البناء عند قيمة الوسيط نفسها. وهو لا يقيس أقصر مسافة بين محيطين،‏ ولا يقول شيئًا عن المنحنى بين العيّنات.</p><p>تُظهر اللوحة هذه النتيجة مرّتين. يُقاس <em>خطأ RMS</em> عيّنةً عيّنةً على المنحنى المعاد رسمه،‏ أما القراءة الظاهرة تحته،‏ <em>… بمبرهنة بارسيفال</em>،‏ فهي الطرف الأيمن من (9). ولكل \(K\) من 1 إلى 120 يتّفق الاثنان للقلب الافتراضي في حدود \(3\) أجزاء من \(10^{10}\) (مقيسةً في الصفحة نفسها)؛ والفرق المتبقّي يأتي من طرح عددين متقاربين جدًّا في (9). أما القراءة <em>\(\langle |z|^2\rangle\) المحتفَظ به</em> فهي الحصّة \(\sum_{k\in S}|c_k|^2 / \langle |z|^2\rangle\)،‏ ويُستنتج منها الخطأ النسبي بأخذ الجذر التربيعي:</p>
+                        <p>يقارن خطأ RMS العيّنات المتناظرة: العيّنة \(n\) مع إعادة البناء عند قيمة الوسيط نفسها. وهو لا يقيس أقصر مسافة بين محيطين،‏ ولا يقول شيئًا عن المنحنى بين العيّنات.</p><p>تُظهر اللوحة هذه النتيجة مرّتين. يُقاس <em>خطأ RMS</em> عيّنةً عيّنةً على المنحنى المعاد رسمه،‏ أما القراءة الظاهرة تحته،‏ <em>… بمبرهنة بارسيفال</em>،‏ فهي الطرف الأيمن من (9). ولكل \(K\) من 1 إلى 120 يتّفق الاثنان للقلب الافتراضي في حدود جزأين تقريبًا من \(10^{9}\) (مقيسةً من الأعداد المخزّنة)؛ والفرق المتبقّي يأتي من طرح عددين متقاربين جدًّا في (9). أما القراءة <em>\(\langle |z|^2\rangle\) المحتفَظ به</em> فهي الحصّة \(\sum_{k\in S}|c_k|^2 / \langle |z|^2\rangle\)،‏ ويُستنتج منها الخطأ النسبي بأخذ الجذر التربيعي:</p>
                         \[ \frac{e_K}{\sqrt{\langle |z|^2\rangle}} = \sqrt{1 - \frac{\sum_{k\in S}|c_k|^2}{\langle |z|^2\rangle}} . \tag{10} \]
                         <p>للجذر التربيعي أهمية. فبالنسبة إلى القلب،‏ تحتفظ دائرة واحدة (\(k = -1\): يُرسم الإعداد المسبق مع عقارب الساعة) بنسبة \(94.3\,\%\) من \(\langle |z|^2\rangle\)،‏ ومع ذلك يبلغ الخطأ النسبي \(\sqrt{0.057} = 24\,\%\). وعند القيمة الافتراضية \(K = 24\) تقرأ اللوحة \(99.99\,\%\) محتفَظًا بها،‏ وخطأ RMS مقداره \(0.00541\)،‏ وهو ما يزال \(0.75\,\%\) من حجم القلب بمقياس RMS \(\sqrt{0.5150} = 0.718\). ويتتبّع الشكل 3 الخطأ النسبي عند كل K،‏ ويُظهر الشكل 4 كيف يبدو ذلك.</p>
                         <figure class="pfig">
@@ -744,7 +744,7 @@
         /* A preset is read from the store: resampling, transform and every number for every K were computed once on Kaggle. D is null for
            your own drawing, which nobody could compute in advance, so the functions below compute it here. pending names a preset whose
            files are not applied yet */
-        var D = null, pending = null;
+        var D = null, pending = null, dropped = null;
         function redraw() { draw(); spectrum(); }
         function pick(shape) { pending = shape; $('shape').value = shape; redraw(); }
         function pairs(a) { var out = new Array(a.length / 2); for (var i = 0; i < out.length; i++) out[i] = { x: a[2 * i], y: a[2 * i + 1] }; return out; }
@@ -879,7 +879,7 @@
 
         /* truncated series: full curve, point-wise error and the Parseval prediction */
         function rebuild() {
-            if (!coefs.length) return;
+            if (!coefs.length || pending) return;   /* a preset still on its way, or refused: the shape held is another one */
             var n = K.value, i;
             if (D) { fromStore(n); return; }
             kept = 0;
@@ -994,7 +994,7 @@
         }
         function startDraw() {
             draft = [];
-            pending = null;
+            dropped = pending; pending = null; Sim.play.own();
             setMode('draw');
         }
         function play(pts, name) {
@@ -1075,7 +1075,7 @@
         }, { passive: false });
         $('redraw').addEventListener('click', startDraw);
         $('clear-draft').addEventListener('click', function () { draft = []; $('go').disabled = true; });
-        $('cancel').addEventListener('click', function () { if (coefs.length) { draft = []; setMode('play'); } });
+        $('cancel').addEventListener('click', function () { if (coefs.length) { draft = []; setMode('play'); if (dropped) pick(dropped); } });
         $('go').addEventListener('click', function () {
             if (draft.length < 12) return;
             D = null; pending = null; $('cap-data').textContent = ''; ds.set('files', _t('none: your own drawing is computed in your browser')); ds.set('run', '—');
@@ -1266,6 +1266,7 @@
         }
 
         function spectrum() {
+            if (pending) return;
             var w = sbox.w, h = sbox.h, pad = 18, base = h - 22;
             ds.set('sbox_w', w); ds.set('sbox_h', h);
             sctx.clearRect(0, 0, w, h);
@@ -1344,7 +1345,7 @@
             lastNow = now; curve.step(mode === 'play' ? dt : 0);
             if (extR > viewR) viewR = extR;
             else viewR += (extR - viewR) * (1 - Math.exp(-real / 0.4));
-            if (mode === 'play' && dt > 0 && coefs.length) {
+            if (mode === 'play' && dt > 0 && coefs.length && !pending) {
                 t += TAU * dt / loop.value;
                 var z = chainAt(t, K.value);
                 trail.push({ x: z.x, y: z.y, t: qt(t) });
