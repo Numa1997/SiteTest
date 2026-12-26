@@ -16,12 +16,12 @@ index.html  (home: logo and note, CV, research, simulation plates)
 ```
 
 Every page is a plain HTML file. There is no server code, no database and no login: the server (Cloudflare for
-phyeinusul.com, GitHub Pages for the backup copy) hands out files, and everything else happens in the reader's browser. Pages: [pages.md](pages.md). Simulations: [simulations/](simulations/).
+phyeinusul.com) hands out files, and everything else happens in the reader's browser. Pages: [pages.md](pages.md). Simulations: [simulations/](simulations/).
 Research projects: [portfolios.md](portfolios.md). German and Arabic pages: [i18n.md](i18n.md).
 
 ## Anatomy of a simulation page
 
-Each of the twelve pages is one self-contained HTML file: its own markup, its own simulation script inline, and links to the
+Each simulation page is one self-contained HTML file: its own markup, its own simulation script inline, and links to the
 shared files. Read from top to bottom, a page holds:
 
 1. **The figure** (`<figure class="stage">`): a canvas or SVG that the page's script draws every frame, with a caption.
@@ -104,6 +104,6 @@ Latin Modern Roman with KaTeX maths, numbered equations and figures. Details: [s
 ## Where the source lives
 
 This repository is the source. Its `main` branch is built and served by Cloudflare as Phyein Usul, <https://phyeinusul.com>,
-rebuilt by Cloudflare Workers Builds on every merge into `main` ([usul.md](usul.md)); GitHub Pages republishes `main`, unbuilt,
-at <https://numa1997.github.io/SiteTest/> as a backup ([usul.md](usul.md#github-pages)). Build steps:
+rebuilt by Cloudflare Workers Builds on every merge into `main` ([usul.md](usul.md)). The GitHub Pages backup was switched off on
+9 December 2026 ([usul.md](usul.md#github-pages)). Build steps:
 [build-and-deploy.md](build-and-deploy.md).

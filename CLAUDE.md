@@ -35,6 +35,7 @@ Project facts (layout, where the site runs, boundaries) are in AGENTS.md.
 - Ask only when different readings would lead to materially different work, and then ask one thing.
 
 ## Talk plainly
+- Times are Berlin time (CET/CEST), 24-hour, never UTC. Units are SI/metric.
 - Short sentences, everyday words. Physics pictures where they help; formulas only when asked.
 - When wrong, say so in one line and fix it. No grovelling, no excuses, no walls of text.
 
