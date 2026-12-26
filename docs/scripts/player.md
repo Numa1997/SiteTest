@@ -19,6 +19,7 @@ is involved. Later Kaggle runs need nothing: `simdata.js` picks the newest good 
 | `controls` | each control: `key` (stored axis), `input` (element id), `symbol`, `unit`, `min`, `max`, `step` |
 | `axes` | stored axes that are no control (a direction, an order): `min`, `step`, `count`; `periodic: true` wraps |
 | `files` | the files of one state; `{b:2}` is the control `b` written with at least 2 digits |
+| `derive` | keys worked out from a control for data split by ranges of it (Fig. 4: `lbin`, the 10 px range of λ, names the file) |
 | `quantities` | each: `file` (key of `files`), `array` (name in the file's header), `index` (axes, slowest first) |
 | `replace` | exact text of the page and what takes its place; each must occur exactly once. This is how calculations inside a closed function are reached without editing the page by hand |
 | `blank` | what is emptied or dashed, and where the message goes, when a file is missing or altered |
@@ -33,7 +34,9 @@ The files are the ones the Kaggle script writes: 4 bytes of label, a uint32 head
 `name`, `shape`, `dtype` (and optionally `scale` and `offset`, counted from the first byte after the header), then the arrays.
 A header without `arrays` describes one array by its own `kind`, `shape` and `dtype` (Fig. 7).
 
-A replaced line calls `Sim.play.get(name, {axis: value})`. A redraw function starts with `if (!Sim.play.ready(redraw)) return;`.
+A replaced line calls `Sim.play.get(name, {axis: value})`, or takes a whole stored array with `Sim.play.table(file, array)` and
+`Sim.play.state()` and indexes it itself (Fig. 4). `Sim.play.loose(checks, {name: tol})` lets the Data panel's check of a value
+read from a blended table allow that table's stated error. A redraw function starts with `if (!Sim.play.ready(redraw)) return;`.
 `groups: [Sim.play.group(ds), ` adds the run address and file names to the data panel.
 
 ## The switch and the step
@@ -67,7 +70,7 @@ Only the studies in `notes/sims/reports/` were read, not the page code of Figs. 
 | Figure | Fits? | Why |
 |---|---|---|
 | 5 circular water waves | yes, with two conditions | Fixed files over λ, A, f. The curve knobs must keep to the slider steps (the study proposed interpolating; the player only takes stored values). The dispersion switch must be written into the replaced lines, since a sheet has no notion of a mode. |
-| 4 transverse and longitudinal | not yet | One file per 10 px of λ: a sheet cannot express "which file holds this value" or an axis that starts anew in each file. It also needs a running clock phase (`omega t`) combined from two tables. |
+| 4 transverse and longitudinal | wired 26 December 2026 | With `derive` and `table`; the page lines compose the two tables themselves. |
 | 6 wave bench | no | The reader adds and removes waves, so the controls are not a fixed list; the sine table is read at a computed argument between entries. |
 | 7 phasor sums | no | A list of arms of any length, a running clock and a random button. |
 | 8 draw and decompose | no | The preset is chosen by name, not by a number, and a hand-drawn curve must still be computed live; the player has no live path. |

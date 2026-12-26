@@ -126,14 +126,18 @@ derived scalars ([page:802–814](../../public/simulations/Transverse%20and%20lo
 `--ar: 16 / 8` (16 / 10 until 5 November 2026, with an empty band under the longitudinal row) and, below 900 px, `--ar-m: 1 / 1.05` ([page:45](../../public/simulations/Transverse%20and%20longitudinal%20waves.html#L45),
 [sim.css:68](../../public/styles/sim.css#L68), [sim.css:215](../../public/styles/sim.css#L215)).
 
-## Data computed on Kaggle (not yet played by the page)
+## Data computed on Kaggle, played by the page (since 26 December 2026)
 
-Model: [tools/sims/transverse_longitudinal.py](../../tools/sims/transverse_longitudinal.py), stored in R2 under
-`sims/transverse_longitudinal/<run>/`: `common.bin` (rest positions, ω and T per frequency, a 3 600-step phase table) and
-`kx_100.bin` … `kx_390.bin` (per wavelength: sin kX and cos kX of every particle and drawing point, k, the cap, 640/λ and
-the slope angle per amplitude), 51.7 MB. What each column gives: [study](../../notes/sims/reports/transverse_longitudinal/study.md).
-[tools/sims/test_transverse_longitudinal.cjs](../../tools/sims/test_transverse_longitudinal.cjs) compares every stored value
-with the page's formulas. The page still computes live.
+The page no longer evaluates the wave itself. `tools/sims/transverse_longitudinal.py` computed, once on Kaggle (run
+`2026-12-25-v27`, stored in R2), $\sin kX$ and $\cos kX$ for every particle, curve and shading point at all 3001 wavelengths
+(one `kx_LLL.bin` per 10 px of wavelength), and $\sin\omega t$, $\cos\omega t$ at 3600 phases, $\omega$ and $T$ per frequency
+(`common.bin`). The play sheet `tools/sims/transverse_longitudinal.play.json` names the page lines that now read them; see
+[player.md](../scripts/player.md). The "How the code computes it" text and line links below describe the page before this change.
+
+**Still done in the browser:** composing $\sin(kX-\omega t) = \sin kX\cos\omega t - \cos kX\sin\omega t$ (the phase table is read
+between its points, error at most $4\times10^{-7}$), the clock's phase $\omega t \leftarrow \omega t + \omega\Delta t$, products of
+stored numbers ($v = f\lambda$, $Ak$, $A_Lk$, $A\omega$, $\rho/\rho_0$), the crest and compression positions, and screen pixels.
+The curves now move the sliders only in their own steps, because only those values are stored.
 
 ## Function map
 

@@ -1,0 +1,222 @@
+{
+ "sim": "transverse_longitudinal",
+ "format": 1,
+ "page": "public/simulations/Transverse and longitudinal waves.html",
+ "figure": ".sim__grid",
+ "controls": [
+  {
+   "key": "A",
+   "input": "amp",
+   "symbol": "A",
+   "unit": "px",
+   "min": 5,
+   "max": 40,
+   "step": 1
+  },
+  {
+   "key": "f",
+   "input": "freq",
+   "symbol": "f",
+   "unit": "Hz",
+   "min": 0.1,
+   "max": 2,
+   "step": 0.05
+  },
+  {
+   "key": "lambda",
+   "input": "lambda",
+   "symbol": "λ",
+   "unit": "px",
+   "min": 100,
+   "max": 400,
+   "step": 0.1
+  },
+  {
+   "key": "N",
+   "input": "count",
+   "symbol": "N",
+   "unit": "",
+   "min": 10,
+   "max": 40,
+   "step": 1
+  }
+ ],
+ "derive": [
+  {
+   "key": "lbin",
+   "of": "lambda",
+   "min": 100,
+   "step": 10,
+   "max": 390
+  }
+ ],
+ "axes": {},
+ "files": {
+  "common": "common.bin",
+  "kx": "kx_{lbin}.bin"
+ },
+ "quantities": {},
+ "replace": [
+  {
+   "find": "function longAmp() { return Math.min(amp.value, 0.8 * lambda.value / (2 * Math.PI)); }",
+   "with": "function refresh() { readouts(); draw(); }\n        /* stored: the row of the wavelength in its file, and the row's values */\n        function row() { return Math.round(lambda.value * 10) - Math.round(Sim.play.state().lbin * 10); }\n        function kStored() { return Sim.play.table('kx', 'k')[row()]; }\n        function fAt(name) { return Sim.play.table('common', name)[Math.round(freq.value * 20) - 2]; }\n        /* sin and cos of kX - wt, composed from the stored sin kX, cos kX and the stored table of the source's phase */\n        function wave() {\n            var sk = Sim.play.table('kx', 'sin_kx'), ck = Sim.play.table('kx', 'cos_kx'), sp = Sim.play.table('common', 'sin_phase'), cp = Sim.play.table('common', 'cos_phase');\n            var M = sp.length, u = omegaT / (2 * Math.PI) * M, j = Math.floor(u), b = u - j;\n            j = ((j % M) + M) % M;\n            var s = sp[j] + b * (sp[(j + 1) % M] - sp[j]), c = cp[j] + b * (cp[(j + 1) % M] - cp[j]);\n            var at = row() * Sim.play.table('common', 'X').length;\n            return { sin: function (p) { return sk[at + p] * c - ck[at + p] * s; }, cos: function (p) { return ck[at + p] * c + sk[at + p] * s; } };\n        }\n        function longAmp() { return Math.min(amp.value, Sim.play.table('kx', 'cap')[row()]); }"
+  },
+  {
+   "find": "function readouts() {\n            var v = freq.value * lambda.value;",
+   "with": "function readouts() {\n            if (!Sim.play.ready(refresh)) return;\n            var v = freq.value * lambda.value;"
+  },
+  {
+   "find": "document.getElementById('r-t').textContent = (1 / freq.value).toFixed(2) + ' s';",
+   "with": "document.getElementById('r-t').textContent = fAt('T').toFixed(2) + ' s';"
+  },
+  {
+   "find": "document.getElementById('r-k').textContent = (2 * Math.PI / lambda.value).toFixed(4) + ' /px';",
+   "with": "document.getElementById('r-k').textContent = kStored().toFixed(4) + ' /px';"
+  },
+  {
+   "find": "var kk = 2 * Math.PI / lambda.value, om = 2 * Math.PI * freq.value;",
+   "with": "var kk = kStored(), om = fAt('omega');"
+  },
+  {
+   "find": "ds.set('T', 1 / freq.value);",
+   "with": "ds.set('T', fAt('T'));"
+  },
+  {
+   "find": "ds.set('L_over_lam', LENGTH / lambda.value);",
+   "with": "ds.set('L_over_lam', Sim.play.table('kx', 'L_over_lambda')[row()]);"
+  },
+  {
+   "find": "ds.set('slope_deg', Math.atan(amp.value * kk) * 180 / Math.PI);",
+   "with": "ds.set('slope_deg', Sim.play.table('kx', 'slope_deg')[row() * 36 + Math.round(+amp.value) - 5]);"
+  },
+  {
+   "find": "var w = box.w, h = box.h, left = LEFT,",
+   "with": "if (!Sim.play.ready(refresh)) return;\n            var w = box.w, h = box.h, left = LEFT,"
+  },
+  {
+   "find": "var k = 2 * Math.PI / lambda.value, N = count.value,",
+   "with": "var k = kStored(), N = count.value,"
+  },
+  {
+   "find": "var i, X, px, xi;\n",
+   "with": "var i, X, px, xi;\n            var SIN = wave(), XS = Sim.play.table('common', 'X'), p0 = Sim.play.table('common', 'N_start')[N - 10], curveAt = XS.length - 280;\n"
+  },
+  {
+   "find": "var sA = ds.alloc('sL'), xA = ds.alloc('xL'), vsA = ds.alloc('vs'), rhoA = ds.alloc('rho'), compA = ds.alloc('comp'), xlA = ds.alloc('xl_px'), om = 2 * Math.PI * freq.value;",
+   "with": "var sA = ds.alloc('sL'), xA = ds.alloc('xL'), vsA = ds.alloc('vs'), rhoA = ds.alloc('rho'), compA = ds.alloc('comp'), xlA = ds.alloc('xl_px'), om = fAt('omega');"
+  },
+  {
+   "find": "var y = yT - A * s * Math.sin(k * X - omegaT);",
+   "with": "var y = yT - A * s * SIN.sin(curveAt + X / 3);"
+  },
+  {
+   "find": "ctx.lineTo(right, yT - A * s * Math.sin(k * LENGTH - omegaT));",
+   "with": "ctx.lineTo(right, yT - A * s * SIN.sin(curveAt + 214));"
+  },
+  {
+   "find": "                X = i * LENGTH / (N - 1);\n                px = left + X * s;\n                xi = A * s * Math.sin(k * X - omegaT);\n                Xa[i] = X; phA[i] = k * X - omegaT; xiA[i] = A * Math.sin(k * X - omegaT); vxA[i] = -A * om * Math.cos(k * X - omegaT); yiA[i] = yT - xi;",
+   "with": "                X = XS[p0 + i];\n                px = left + X * s;\n                xi = A * s * SIN.sin(p0 + i);\n                Xa[i] = X; phA[i] = k * X - omegaT; xiA[i] = A * SIN.sin(p0 + i); vxA[i] = -A * om * SIN.cos(p0 + i); yiA[i] = yT - xi;"
+  },
+  {
+   "find": "                X = i * LENGTH / (N - 1);\n                var isF = followBox.checked && i === follow;\n                ctx.beginPath();\n                ctx.arc(left + X * s, yT - A * s * Math.sin(k * X - omegaT),",
+   "with": "                X = XS[p0 + i];\n                var isF = followBox.checked && i === follow;\n                ctx.beginPath();\n                ctx.arc(left + X * s, yT - A * s * SIN.sin(p0 + i),"
+  },
+  {
+   "find": "var comp = Math.max(0, -Math.cos(k * X - omegaT));",
+   "with": "var comp = Math.max(0, -SIN.cos(curveAt + 215 + X / 10));"
+  },
+  {
+   "find": "                X = i * LENGTH / (N - 1);\n                px = left + (X + AL * Math.sin(k * X - omegaT)) * s;\n                sA[i] = AL * Math.sin(k * X - omegaT); xA[i] = X + sA[i]; vsA[i] = -AL * om * Math.cos(k * X - omegaT);\n                rhoA[i] = 1 / (1 + AL * k * Math.cos(k * X - omegaT)); compA[i] = Math.max(0, -Math.cos(k * X - omegaT)); xlA[i] = px;",
+   "with": "                X = XS[p0 + i];\n                px = left + (X + AL * SIN.sin(p0 + i)) * s;\n                sA[i] = AL * SIN.sin(p0 + i); xA[i] = X + sA[i]; vsA[i] = -AL * om * SIN.cos(p0 + i);\n                rhoA[i] = 1 / (1 + AL * k * SIN.cos(p0 + i)); compA[i] = Math.max(0, -SIN.cos(p0 + i)); xlA[i] = px;"
+  },
+  {
+   "find": "omegaT += 2 * Math.PI * freq.value * dt;",
+   "with": "omegaT += Sim.play.ready() ? fAt('omega') * dt : 0;"
+  },
+  {
+   "find": "}; curve.extend(Sim.data);",
+   "with": "}; Sim.play.loose(Sim.data.check, { xi: 2e-5, vxi: 2.5e-4, yi_px: 6e-5, sL: 2e-5, xL: 2e-5, vs: 2.5e-4, rho: 2e-5, comp: 1e-6, xl_px: 6e-5 }); curve.extend(Sim.data);"
+  },
+  {
+   "find": "{ id: 'amp', slider:",
+   "with": "{ id: 'amp', steps: true, slider:"
+  },
+  {
+   "find": "{ id: 'freq', slider:",
+   "with": "{ id: 'freq', steps: true, slider:"
+  },
+  {
+   "find": "{ id: 'lambda', slider:",
+   "with": "{ id: 'lambda', steps: true, slider:"
+  },
+  {
+   "find": "A curve puts its exact value on the slider, between the slider’s own steps (A 1 px, f 0.05 Hz, λ 0.1 px), so the simulation follows p(u) itself; only the number of particles, a count, moves in whole steps. A hand on the slider puts it back on its steps.",
+   "with": "A curve moves each slider in the slider’s own steps (A 1 px, f 0.05 Hz, λ 0.1 px), the values for which data is stored."
+  },
+  {
+   "find": "groups: [",
+   "with": "groups: [Sim.play.group(ds), "
+  },
+  {
+   "find": "that are not particles and are not stored.') + ' '",
+   "with": "that are not particles and are not listed here.') + ' '"
+  },
+  {
+   "find": "ds.var('k', [], 'float', { symbol: 'k', units: 'rad/px', long_name: 'wave number', computed_in: 'readouts()'",
+   "with": "ds.var('k', [], 'float', { symbol: 'k', units: 'rad/px', long_name: 'wave number', computed_in: 'stored: kx file, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('omega', [], 'float', { symbol: 'ω', units: 'rad/s', long_name: 'angular frequency', computed_in: 'readouts()'",
+   "with": "ds.var('omega', [], 'float', { symbol: 'ω', units: 'rad/s', long_name: 'angular frequency', computed_in: 'stored: common.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('T', [], 'float', { symbol: 'T', units: 's', long_name: 'period', computed_in: 'readouts()'",
+   "with": "ds.var('T', [], 'float', { symbol: 'T', units: 's', long_name: 'period', computed_in: 'stored: common.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('L_over_lam', [], 'float', { symbol: 'L/λ', long_name: 'wavelengths along the medium', computed_in: 'readouts()'",
+   "with": "ds.var('L_over_lam', [], 'float', { symbol: 'L/λ', long_name: 'wavelengths along the medium', computed_in: 'stored: kx file, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('slope_deg', [], 'float', { symbol: 'θ<sub>max</sub>', units: '°', long_name: 'steepest angle of the transverse string', computed_in: 'readouts()'",
+   "with": "ds.var('slope_deg', [], 'float', { symbol: 'θ<sub>max</sub>', units: '°', long_name: 'steepest angle of the transverse string', computed_in: 'stored: kx file, computed on Kaggle'"
+  },
+  {
+   "find": "ds.coord('X', 'p', Float64Array, { symbol: 'X', units: 'px', long_name: 'rest position of each particle', computed_in: 'draw()'",
+   "with": "ds.coord('X', 'p', Float64Array, { symbol: 'X', units: 'px', long_name: 'rest position of each particle', computed_in: 'stored: common.bin, computed on Kaggle'"
+  },
+  {
+   "find": "ds.var('AL', [], 'float', { symbol: 'A<sub>L</sub>', units: 'px', long_name: 'longitudinal amplitude, capped so particles never pass each other', computed_in: 'longAmp(), in readouts()'",
+   "with": "ds.var('AL', [], 'float', { symbol: 'A<sub>L</sub>', units: 'px', long_name: 'longitudinal amplitude, capped so particles never pass each other', computed_in: 'longAmp(): the smaller of A and the stored cap'"
+  }
+ ],
+ "blank": {
+  "empty": [],
+  "dash": [
+   "r-v",
+   "r-t",
+   "r-k",
+   "r-al"
+  ],
+  "message": "cap-v"
+ },
+ "compare": {
+  "text": [
+   "r-v",
+   "r-t",
+   "r-k",
+   "r-al",
+   "cap-v"
+  ],
+  "skip": [
+   "t",
+   "dt",
+   "fps",
+   "frames",
+   "playing"
+  ],
+  "tolerance": 0.0003,
+  "picture": "#waves",
+  "pixels": 0.001
+ }
+}
