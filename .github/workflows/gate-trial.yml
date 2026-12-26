@@ -33,3 +33,4 @@ jobs:
           echo "gate trial" >> README.md
           python3 tools/inventory.py && git add README.md docs/files.md && git commit -qm "Gate trial: full checks"
           python3 tools/sims/gate.py . --target "$T"
+# second attempt
