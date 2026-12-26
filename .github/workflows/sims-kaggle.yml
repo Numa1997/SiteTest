@@ -38,12 +38,24 @@ jobs:
       - run: pip install kaggle==2.2.5 six boto3==1.40.70   # kaggle 2.2.5 imports six without declaring it; boto3 speaks to R2 (tools/sims/r2.py)
       - name: Which simulations
         id: which
-        env: { SIM: "${{ inputs.sim }}", MODE: "${{ inputs.mode }}" }
+        env: { SIM: "${{ inputs.sim }}", MODE: "${{ inputs.mode }}", BEFORE: "${{ github.event.before }}" }
         run: |
+          # the name is typed by hand and later pasted into shell text: letters, digits and _ only
+          case "$SIM" in *[!a-z0-9_]*) echo "not a simulation name: $SIM"; exit 1 ;; esac
           if [ "$MODE" = "figure" ]; then echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; echo "sims=$SIM" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"     # the commit whose code Kaggle runs (a branch's commit when called with ref)
           if [ -n "$SIM" ]; then S="$SIM"
-          else S=$(git diff --name-only HEAD~1 HEAD -- 'tools/sims/*.py' | xargs -r -n1 basename | sed 's/\.py$//' | tr '\n' ' '); fi
+          else
+            # every commit of the push, not only the last one
+            git fetch -q --depth=1 origin "$BEFORE" || { echo "::warning::the commit before this push could not be fetched; only the last commit is compared"; BEFORE=HEAD~1; }
+            CHANGED=$(git diff --name-only "$BEFORE" HEAD -- 'tools/sims/*.py' | xargs -r -n1 basename | sed 's/\.py$//' | tr '\n' ' ')
+            # a shared module (dp_engine, dp_film) is no simulation: name the models that import it; they are not rerun by themselves
+            for m in $CHANGED; do
+              U=$(grep -lE "^(import|from) $m\b" tools/sims/*.py | xargs -r -n1 basename | sed 's/\.py$//' | tr '\n' ' ')
+              [ -z "$U" ] || echo "::warning::$m changed; not recomputed by itself, run by hand if the data should change: $U"
+            done
+            S="$CHANGED"
+          fi
           # only simulations listed in tools/sims/registry.json are computed; other files in the folder are the machinery. An entry
           # marked "manual" (the engine's test model) is computed only when named by Run workflow, never by a merge.
           S=$(python3 -c "import json,sys; r=json.load(open('tools/sims/registry.json'))['sims']; named=sys.argv[1]=='1'; print(' '.join(x for x in sys.argv[2:] if x in r and (named or not r[x].get('manual'))))" "$([ -n "$SIM" ] && echo 1 || echo 0)" $S)

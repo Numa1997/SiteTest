@@ -117,6 +117,9 @@ data the site plays is the one the workflow makes when a model lands on `main`.
 | A downloaded file differs from the index | stops naming the file; nothing is committed |
 | Someone else pushed to `main` meanwhile | pulls, puts the data commit on top, pushes (three tries) |
 
+A push that changes several models computes each of them (all its commits are compared). A change to a shared module
+(`dp_engine.py`, `dp_film.py`) recomputes nothing by itself; the run's log names the models that import it.
+
 A failed run leaves the site exactly as it was. GitHub e-mails the repository owner about failed workflow runs. A rerun on the
 same day replaces that day's entry in `generations.json`, so each scene has one entry per date.
 
@@ -181,7 +184,7 @@ summary. The generation in `generations.json` records `release`, `release_files`
 ([worker/r2.js](../worker/r2.js)) serves a release file under `/rel/<tag>/<file>` and passes a `Range` request through, so a page
 downloads only the bytes it needs and checks them against the fingerprint it has from the repository. The live check
 (`verify_live.py`, step 2b) asks every release file for its first 1024 bytes through `/rel/` and requires the right total size.
-No new key is needed: the workflow's own token may write releases (`permissions: contents: write`).
+No new key is needed: the workflow's own token may write releases (`permissions: contents: write`). A release that already exists is never replaced (`/rel/` answers are cached for a year): such a rerun stops and says so.
 
 `double_pendulum_smoke` ([tools/sims/double_pendulum_smoke.py](../tools/sims/double_pendulum_smoke.py)) is the test of all three: a small
 part of the double pendulum's grid (240 starts with their twins, one pack) computed by the same code as the full run
@@ -312,7 +315,8 @@ checkout; `docs/files.md` is generated again there; if main moved meanwhile, it 
 **The live check** ([tools/sims/verify_live.py](../tools/sims/verify_live.py)) for an r2 run: it waits until the live
 `generations.json` lists the run, downloads and hashes every file through `/r2/` while the total stays at most 100 MB, and asks every
 other file for its first 1 MiB with a Range header, requiring 206 and a Content-Range total equal to its size. The result goes into
-the status file. `--site` points it at another origin (the local test).
+the status file. A failed run also gets `"live_ok": false` in `generations.json`, so pages go back to the earlier run of the same
+format (only if there is one); a later successful check removes the mark. `--site` points it at another origin (the local test).
 
 **The test model** `sims_smoke` ([tools/sims/sims_smoke.py](../tools/sims/sims_smoke.py), registry `"manual": true`: computed only by
 Run workflow, never by a merge) writes two small files whose bytes depend only on the shard, and returns `checks_passed: false` when

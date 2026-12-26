@@ -2,17 +2,34 @@
 // stored simulation files that assets do not hold:
 //   - /r2/<key> from the R2 bucket bound as RUNS, with HTTP byte ranges, limited to four key families:
 //       1. resonant-tunnelling/YYYY-MM-DD/runs/<name>.bin
-//       2. sims/<sim>/YYYY-MM-DD-v<N>/<file>
+//       2. sims/<sim>/YYYY-MM-DD-v<N>/<file>, or .../shard-<i>-of-<n>/<file> for a sharded run
 //       3. data/<folder>/<more path>  (fig12, fig13, fig16, schrodinger-sphere, resonant-tunnelling, sims)
 //       4. simulations/fig13/dive/<file>
 //   - /rel/<tag>/<file> from GitHub releases (legacy path; no page requested it on 23 December 2026).
 //   - Run files at their plain /data/ addresses, from R2 first and from the assets if R2 has no such key (runDataKey below).
-// Pages check every downloaded file or part against SHA-256 hashes in the repository index, so the Worker needs no trust logic.
+// The loaders that have a stored SHA-256 (scripts/simdata.js and the Fig. 1, 12, 14, 15 and 16 players among them) check each
+// downloaded file against it; the Fig. 13 pages do not.
+// Responses made here carry the same security headers as public/_headers, which Cloudflare applies to static assets only.
 
 const SEG = /^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SIM = /^[a-z0-9_]+$/;
 const SIM_RUN = /^\d{4}-\d{2}-\d{2}-v\d+$/;
+const SHARD = /^shard-\d+-of-\d+$/;
+// Keep equal to the "/*" block of public/_headers (tools/sims/test_worker.mjs compares them).
+const SECURITY_HEADERS = {
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'SAMEORIGIN',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  'cross-origin-opener-policy': 'same-origin',
+  'content-security-policy': "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'",
+  'strict-transport-security': 'max-age=31536000',
+};
+function secured(response) {
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) response.headers.set(k, v);
+  return response;
+}
 const DATA_FOLDERS = new Set(['fig12', 'fig13', 'fig16', 'schrodinger-sphere', 'resonant-tunnelling', 'sims']);
 const SINGLE_RANGE = /^bytes=(\d*)-(\d*)$/;
 
@@ -23,7 +40,13 @@ const REL = /^(sims-[a-z0-9_]+-\d{4}-\d\d-\d\d)\/([A-Za-z0-9_.\-]+\.pack)$/;
 
 async function release(request, path) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('method not allowed', { status: 405 });
-  const m = REL.exec(decodeURIComponent(path));
+  let name;
+  try {
+    name = decodeURIComponent(path);
+  } catch {
+    return noStoreError('not found', 404);
+  }
+  const m = REL.exec(name);
   if (!m) return new Response('not found', { status: 404 });
   const ask = new Headers(), range = request.headers.get('range');
   if (range) ask.set('range', range);
@@ -61,7 +84,7 @@ function isAllowedKey(key) {
     return parts.length === 4 && DATE.test(parts[1]) && parts[2] === 'runs' && parts[3].endsWith('.bin');
   }
   if (parts[0] === 'sims') {
-    return parts.length === 4 && SIM.test(parts[1]) && SIM_RUN.test(parts[2]);
+    return SIM.test(parts[1] ?? '') && SIM_RUN.test(parts[2] ?? '') && (parts.length === 4 || (parts.length === 5 && SHARD.test(parts[3])));
   }
   if (parts[0] === 'data') {
     return parts.length >= 3 && DATA_FOLDERS.has(parts[1]);
@@ -210,21 +233,26 @@ async function serveR2(request, env, rawKey, known = false) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/rel/')) return release(request, url.pathname.slice(5));
+    if (url.pathname.startsWith('/rel/')) return secured(await release(request, url.pathname.slice(5)));
     // Read the raw path before URL normalization so any unencoded ".." segment is rejected instead of collapsed.
     const rawPath = request.url.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]*/, '').split(/[?#]/)[0];
-    if (rawPath.startsWith('/r2/')) return serveR2(request, env, rawPath.slice(4));
-    if (url.pathname.startsWith('/r2/')) return serveR2(request, env, url.pathname.slice(4));
+    if (rawPath.startsWith('/r2/')) return secured(await serveR2(request, env, rawPath.slice(4)));
+    if (url.pathname.startsWith('/r2/')) return secured(await serveR2(request, env, url.pathname.slice(4)));
     // Run data: R2 is the main source (23 December 2026), under the same path as the address. Pages keep their old addresses. If R2
     // has no such key, the file is served from the site's assets (the copy in the repository). wrangler.jsonc sends these paths here
     // before the assets are tried.
     const run = runDataKey(rawPath);
     if (run && (request.method === 'GET' || request.method === 'HEAD')) {
-      const res = await serveR2(request, env, run, true);
-      if (res.status !== 404) {
+      let res = null;
+      try {
+        res = await serveR2(request, env, run, true);
+      } catch (err) {
+        console.error('R2 read failed, serving the site copy:', run, err);
+      }
+      if (res && res.status !== 404) {
         // A .json index is asked for again on each visit; a .bin keeps the one-year cache.
         if (run.endsWith('.json')) res.headers.set('cache-control', 'public, max-age=0, must-revalidate');
-        return res;
+        return secured(res);
       }
     }
     return env.ASSETS.fetch(request);

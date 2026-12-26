@@ -99,9 +99,13 @@ what the session should know; `prompt_for` writes the one instruction; `run_sess
 ## The limits a session works inside
 
 - It never holds the GitHub token, so it cannot push, merge, comment or start workflows. The workflow pushes for it.
+- A commit or a branch switch made by the session is undone before the check, so its changes are checked like any other; changes to
+  git's own settings and hooks and to the runner's command files are put back, and the push step ignores hooks. This is not a
+  sandbox: the session runs as the same user on the same runner. Only a separate job for the push would be one.
 - Study and caretaker may only write inside `notes/sims/reports/<slug>/`. Anything else they change is thrown away.
 - Build and correction may not change the machinery: `.github/`, `.claude/`, `tools/sims/agents/`, `pipeline.py`,
-  `kaggle_sims.py`, `verify_live.py`, `public/data/sims/`, `CLAUDE.md`, `AGENTS.md`.
+  `kaggle_sims.py`, `verify_live.py`, `land.py`, `r2.py`, `dataset.py`, `file_figure.py`, `public/data/sims/`, `CLAUDE.md`, `AGENTS.md`,
+  `package-lock.json`.
 - Turn limits: study 120, build 300, caretaker 120, correction 200. Time limits: 90 min, 4 h, 90 min, 3 h.
 - One Kaggelize run at a time; at most 12 titles per run; at most two corrections per simulation.
 
