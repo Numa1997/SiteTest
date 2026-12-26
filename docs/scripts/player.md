@@ -34,6 +34,11 @@ The files are the ones the Kaggle script writes: 4 bytes of label, a uint32 head
 `name`, `shape`, `dtype` (and optionally `scale` and `offset`, counted from the first byte after the header), then the arrays.
 A header without `arrays` describes one array by its own `kind`, `shape` and `dtype` (Fig. 7).
 
+A control with `"text": true` holds a name that goes into the file name as it is (Fig. 8's hidden `#shape`); with `"values"`
+and `"click"` the wiring test chooses it by the page's own buttons, which the page had before wiring too. A file's header
+numbers are read with `Sim.play.table(file, '_head')`. `compare.phase_of` names, for an angle, the amplitude below which
+(1e-12) it is rounding noise and not compared.
+
 A replaced line calls `Sim.play.get(name, {axis: value})`, or takes a whole stored array with `Sim.play.table(file, array)` and
 `Sim.play.state()` and indexes it itself (Fig. 4). `Sim.play.loose(checks, {name: tol})` lets the Data panel's check of a value
 read from a blended table allow that table's stated error. A Check recomputes with the browser's own formula, not with the

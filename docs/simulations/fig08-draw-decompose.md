@@ -17,6 +17,26 @@ the reader can pan, zoom (slider, wheel or pinch) and follow the pen. Readouts c
 samples with the error predicted by Parseval's theorem. The page opens on the heart
 ([L1410–1411](../../public/simulations/draw-decompose.html#L1410-L1411)).
 
+## Played by the page since 27 December 2026
+
+For the six preset shapes the page reads `<shape>.bin` and `<shape>_full.bin` from the newest checked run of
+`tools/sims/draw_decompose.py`. The wiring is `tools/sims/draw_decompose.play.json`; the generated sheet is
+`public/scripts/sheets/draw_decompose.js`.
+
+- **Read from the store:** the stroke, its resampled and centred points, the mean, the length, the sorted coefficients, and
+  for the chosen K the kept share, both errors, the outer radius, the curve at 601 phases and the values at the 256 samples.
+  The pen and every joint are read at the nearest of the 600 stored phases of the loop, so the loop time advances in steps
+  of 1/600.
+- **Still computed in the browser:** your own drawing (all of the above, as before), because it cannot be computed in
+  advance; pixel positions and the view.
+- **The data panel's Check** recomputes with the browser's own sines from the stored inputs.
+- While the files of a shape are loading or if one fails its SHA-256 check, nothing is drawn, the readouts show a dash and a
+  note appears under the figure. Your own drawing still works.
+- `tools/sims/test_draw_decompose.cjs` serves a copy of the page that treats each preset shape as a drawing, so the page's
+  own code is still what the store is compared with.
+- Checked on 27 December 2026 with `tools/sims/wire_test.cjs`: 305 settings of shape and K, 1 929 059 numbers, largest
+  difference from the old page 6.8e-12, no pixel differs.
+
 ## Data computed once on Kaggle (since 25 December 2026)
 
 The page does **not** play this yet: it still computes everything in the browser. The numbers it will play, and that can be
