@@ -1,0 +1,49 @@
+{
+ "project": "sims",
+ "job": "fig15_exact",
+ "sim": "fig15_exact",
+ "run": "2026-12-27-v37",
+ "date": "2026-12-27",
+ "format": 1,
+ "store": "r2",
+ "source": {
+  "repo": "Numa1997/SiteTest",
+  "commit": "02d0e36fc8c2b1437683611e7b7040ef5dde8307",
+  "path": "tools/sims/fig15_exact.py"
+ },
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "versions": [
+  37
+ ],
+ "shards": 1,
+ "machine": {
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3"
+ },
+ "card": "cpu",
+ "libraries": {
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "jax": "0.11.1",
+  "jax_devices": [
+   "cpu:0"
+  ]
+ },
+ "checks_passed": true,
+ "grid_parts": [
+  null
+ ],
+ "files": {
+  "exact.json": {
+   "bytes": 57871,
+   "sha256": "945394fd8c5161147a85586861b47fb57b08c98329372663f813ea0a037fe60c",
+   "shard": 1
+  }
+ },
+ "wall_s": 13.3,
+ "collected": "2026-12-27T02:20:20+00:00"
+}
