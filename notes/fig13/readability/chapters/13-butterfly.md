@@ -31,8 +31,9 @@ Each time the two rods line up, the tip is at full reach and the drawing gets a 
 points at that moment. A pendulum is slow at the ends of its swing, so the lobes crowd there: two crowded fans, left and
 right. Those are the wings.
 
-This chapter puts numbers on that picture: the strike that makes it, what the rods do in one lap, why the drawing closes,
-why it is only weakly unstable, and how hard the pendulum pulls on its pin.
+Of all the closed drawings this is our favourite, and we want to understand it completely. So we put numbers on the picture:
+the strike that makes it, what the rods do in one lap, why the drawing closes, why it is only weakly unstable, and how hard
+the pendulum pulls on its pin.
 
 ## 13.2 The strike
 

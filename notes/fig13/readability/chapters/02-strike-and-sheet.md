@@ -25,8 +25,9 @@ same way. All taps lie in the plane in which the pendulums swing. What it then d
 the tap changes. The hall is a table of experiments laid out by their cause, like a seed tray in which each seed is planted a
 little deeper than its left neighbour and a little wetter than the one in front.
 
-Fig. 13 is a plan of that hall: at each pendulum's place lies a photograph of the path its tip traced. This chapter says exactly which experiments it lists, how each one is drawn, and what
-the energy of a strike looks like on the table.
+Fig. 13 is a plan of that hall: at each pendulum's place lies a photograph of the path its tip traced. We have the machine
+from chapter 1; now we must say exactly how we set it going. Hence this chapter fixes which experiments the figure lists, how
+each one is drawn, and what the energy of a strike looks like on the table.
 
 ## 2.2 The sheet
 
