@@ -43,7 +43,7 @@
     <link rel="stylesheet" href="../../styles/finder.css" data-played="phasor_sums">
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/phasor-sums.html, commit b479728+" />
+    <meta name="translated-from" content="English public/simulations/phasor-sums.html, commit 73eeb76" />
   </head>
 <body>
     <header class="sim-top">
@@ -309,7 +309,7 @@
                             </div>
                             <figcaption><span class="pfig__n">Abbildung 1</span>Eulersche Formel als Bild. Links: der Pfeil \(e^{i\theta}\) der Länge 1 unter dem Winkel \(\theta\), hier \(50^\circ\), reicht nach rechts bis \(\cos\theta\) und nach oben bis \(\sin\theta\). Rechts: Während \(\theta\) wächst, dreht sich der Pfeil, und die Höhe seiner Spitze, die über die gestrichelte Linie hinübergetragen wird, zeichnet die Sinuswelle (burgunderrot). Seine Reichweite nach rechts zeichnet den Kosinus (gestrichelt), dieselbe Welle, eine Vierteldrehung früher.</figcaption>
                         </figure>
-                        <h4><span class="psub__n">2.2</span>Eine Kontrolle mit Potenzreihen<span class="star" title="heavier mathematics">★</span>★</span></h4>
+                        <h4><span class="psub__n">2.2</span>Eine Kontrolle mit Potenzreihen<span class="star" title="anspruchsvollere Mathematik">★</span></h4>
                         <p>Falls dich der Stein nicht überzeugt, tut es die Potenzreihe. Mit \(e^x = 1 + x + x^2/2! + x^3/3! + \dots\) setzen wir \(x = i\theta\). Die Potenzen von \(i\) laufen im Viererkreis, \(i\), \(-1\), \(-i\), \(1\), wie vier Vierteldrehungen es müssen. Sammelt man die Glieder ohne \(i\) und die mit \(i\), so folgt</p>
                         \[ \begin{aligned} e^{i\theta} &= \left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \dots\right) \\ &\quad + i\left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \dots\right) \\ &= \cos\theta + i\sin\theta . \end{aligned} \tag{4} \]
                         <h4><span class="psub__n">2.3</span>Zeiger</h4>
@@ -452,7 +452,7 @@
                     </section>
 
                     <section class="psec" id="p-closure">
-                        <h3><span class="psec__n">05</span>Wann sich die Kurve schließt<span class="star" title="heavier mathematics">★</span>★</span></h3>
+                        <h3><span class="psec__n">05</span>Wann sich die Kurve schließt<span class="star" title="anspruchsvollere Mathematik">★</span></h3>
                         <p>Wann kommt der Stift dorthin zurück, wo er begann, und zeichnet dieselbe Linie noch einmal? Gesucht ist eine Zeit \(T\) mit \(z(t + T) = z(t)\) für jedes \(t\). Es genügt, dass jeder Arm ganze Umdrehungen gemacht hat: \(e^{i\omega_k T} = 1\), also jedes \(\omega_k T\) ein ganzes Vielfaches von \(2\pi\). Denk an Glocken, die alle paar Sekunden läuten, und frage, wann sie das nächste Mal zusammen läuten. Sind alle Frequenzen ganze Vielfache einer größten gemeinsamen Frequenz \(g\), so sind die Arme erstmals wieder zusammen nach</p>
                         \[ T = \frac{2\pi}{g}, \qquad g = \gcd(\omega_1, \dots, \omega_N) , \tag{12} \]
                         <p>wobei \(\gcd\), der größte gemeinsame Teiler, das größte \(g\) ist, für das jedes \(\omega_k/g\) ganz ist. Die 3-blättrige Rose hat \(g = \gcd(4, 2) = 2\ \mathrm{rad/s}\) und schließt sich nach \(\pi\ \mathrm{s} = 3{,}14\ \mathrm{s}\); jede andere Vorgabe hat \(g = 1\ \mathrm{rad/s}\) und schließt sich nach \(6{,}28\ \mathrm{s}\). Haben zwei Frequenzen ein irrationales Verhältnis, etwa \(1\) und \(\sqrt2\ \mathrm{rad/s}\), so gibt es kein \(T\): Die Kurve schließt sich nie, und bei zwei Armen kommt sie mit der Zeit jedem Punkt des Rings zwischen \(|A_1 - A_2|\) und \(A_1 + A_2\) beliebig nahe.</p>

@@ -29,7 +29,7 @@
     </style>
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/wind-turbine.html, commit c8f727f+" />
+    <meta name="translated-from" content="English public/simulations/wind-turbine.html, commit c618ca8" />
   </head>
 <body>
     <header class="sim-top">
@@ -223,7 +223,7 @@
                     </section>
 
                     <section class="psec" id="p-betz">
-                        <h3><span class="psec__n">03</span>Die Betz-Grenze<span class="star" title="heavier mathematics">★</span>></h3>
+                        <h3><span class="psec__n">03</span>Die Betz-Grenze<span class="star" title="schwerere Mathematik">★</span></h3>
                         <p>Ein Rotor kann nicht die ganze Energie des Windes aufnehmen: Luft, die ganz zum Stillstand käme, würde sich vor der Scheibe stauen und die Luft dahinter blockieren. Albert Betz bestimmte 1920 den bestmöglichen Anteil, indem er den Rotor durch eine idealisierte Scheibe ersetzte, gegen die die Luft drückt. Die Luft kommt mit der Geschwindigkeit \(v\) an, durchquert die Scheibe mit \(v(1-a)\) und hat im fernen Nachlauf die Geschwindigkeit \(v_w\). Die Zahl \(a\) misst, wie stark die Scheibe die Luft verlangsamt.</p>
                         <p>Die Bernoulli-Gleichung besagt, dass Druck plus \(\tfrac12\rho\) mal das Quadrat der Geschwindigkeit entlang der Strömung gleich bleibt, solange an der Luft keine Arbeit verrichtet wird. Sie gilt also vor der Scheibe und hinter ihr, aber nicht durch sie hindurch, wo die Scheibe Energie entzieht. Die Luft durchquert die dünne Scheibe mit einer einzigen Geschwindigkeit, \(v(1-a)\), denn was hineinfließt, muss auch herausfließen; nur der Druck springt dort, von \(p^+\) kurz vor der Scheibe auf \(p^-\) kurz dahinter. Weit stromauf und weit stromab ist der Druck der der freien Umgebung, \(p_0\). Vorne gilt \(p_0 + \tfrac12\rho v^2 = p^+ + \tfrac12\rho v^2(1-a)^2\); hinten \(p^- + \tfrac12\rho v^2(1-a)^2 = p_0 + \tfrac12\rho v_w^2\). Addiert man beide, fallen \(p_0\) und die Geschwindigkeit an der Scheibe heraus, und übrig bleibt der Drucksprung \(\Delta p = p^+ - p^- = \tfrac12\rho\,(v^2 - v_w^2)\).</p><p>Die Kraft auf die Scheibe, \(\Delta p\,A\), muss gleich dem Impuls sein, den die Luft pro Sekunde verliert, \(\rho A v(1-a)\,(v - v_w)\). Setzt man beides gleich und teilt durch \(v - v_w\) (erinnern Sie sich an \(v^2 - v_w^2 = (v - v_w)(v + v_w)\)), so zeigt sich, dass die Luft an der Scheibe genau den Mittelwert der beiden Geschwindigkeiten hat, \(v(1-a) = \tfrac12(v + v_w)\), also \(v_w = v(1-2a)\). Die Leistung, die die Scheibe entnimmt, ist Kraft mal die Geschwindigkeit der Luft durch sie hindurch:</p>
                         \[ \begin{aligned} P &= \rho A v(1-a)\cdot 2av\cdot v(1-a) = 2\rho A v^3\,a(1-a)^2, \\ c_p &= \frac{P}{\tfrac12\rho A v^3} = 4a(1-a)^2 . \end{aligned} \tag{3} \]
@@ -339,7 +339,7 @@
                     </section>
 
                     <section class="psec" id="p-control">
-                        <h3><span class="psec__n">06</span>Zwei Regler<span class="star" title="heavier mathematics">★</span>></h3>
+                        <h3><span class="psec__n">06</span>Zwei Regler<span class="star" title="schwerere Mathematik">★</span></h3>
                         <h4><span class="psub__n">6.1</span>Dem Wind folgen: das Gesetz des optimalen Drehmoments</h4>
                         <p>Um am meisten Energie zu gewinnen, sollte der Rotor stets mit \(\lambda_\text{opt}\) laufen. Der Regler kann den Wind am Rotor nicht zuverlässig messen, wohl aber \(\omega\). Liegt der Rotor im Optimum, dann gilt \(v = \omega R/\lambda_\text{opt}\), und (2) wird zu einer Funktion von \(\omega\) allein:</p>
                         \[ \begin{aligned} \tau_\text{aero}\big|_{\lambda_\text{opt}} &= \frac{\tfrac12\rho\pi R^2 c_{p,\max}}{\omega}\left(\frac{\omega R}{\lambda_\text{opt}}\right)^3 = K_\text{opt}\,\omega^2, \\ K_\text{opt} &= \frac{\rho\pi R^5 c_{p,\max}}{2\lambda_\text{opt}^3} . \end{aligned} \tag{8} \]

@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="../../styles/finder.css" data-played="draw_decompose">
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/draw-decompose.html, commit f7f6a8ff" />
+    <meta name="translated-from" content="English public/simulations/draw-decompose.html, commit f7f6a8f" />
   </head>
 <body>
     <header class="sim-top">
@@ -306,7 +306,7 @@
                     </section>
 
                     <section class="psec" id="p-dft">
-                        <h3><span class="psec__n">04</span>Vom Integral zu 256 Abtastwerten<span class="star" title="heavier mathematics">★</span>></h3>
+                        <h3><span class="psec__n">04</span>Vom Integral zu 256 Abtastwerten<span class="star" title="schwerere Mathematik">★</span></h3>
                         <p>Ein Computer kann eine von Hand gezeichnete Kurve nicht integrieren, wohl aber Abtastwerte aufsummieren. Die Seite nimmt \(N = 256\) Abtastwerte \(z_n = z(t_n)\) in gleichen Schritten \(t_n = 2\pi n/N\), \(n = 0, 1, \dots, N-1\) (nahezu: Die Seite setzt sie im Abstand \(L/(N-1)\) längs des Strichs, sodass der letzte den ersten wiederholt, Abschnitt 7.1), und ersetzt das Integral (3) durch eine Summe, die <em>diskrete Fourier-Transformation</em>, normiert mit \(1/N\):</p>
                         \[ c_k \approx \frac{1}{N}\sum_{n=0}^{N-1} z_n\, e^{-2\pi i k n/N} . \tag{4} \]
                         <p>Zwei verschiedene Dinge tragen nun den Namen \(c_k\), und es hilft, sie auseinanderzuhalten. Das Integral (3) gehört zur stetigen Kurve. Die Summe (4) gehört zu den 256 Abtastwerten: für sie ist sie exakt, wie Abschnitt 4.1 zeigt, während sie als Schätzung des Integrals nur näherungsweise gilt. Von hier an bedeutet \(c_k\) die berechnete Summe, außer in (6), wo die beiden verglichen werden.</p>
@@ -485,7 +485,7 @@
                     </section>
 
                     <section class="psec" id="p-decay">
-                        <h3><span class="psec__n">06</span>Ecken kosten Kreise<span class="star" title="heavier mathematics">★</span>></h3>
+                        <h3><span class="psec__n">06</span>Ecken kosten Kreise<span class="star" title="schwerere Mathematik">★</span></h3>
                         <p>Abbildung 3 zeigt, dass manche Formen viel mehr Kreise brauchen als andere. Der Grund liegt darin, wie schnell die Radien \(|c_k|\) mit wachsendem \(k\) abfallen, und diese wird dadurch bestimmt, wie glatt die Kurve ist. Integrieren Sie (3) partiell. Der Randterm verschwindet, weil \(z\) periodisch ist, und die Ableitung \(\dot z = \mathrm{d}z/\mathrm{d}t\) ist die Geschwindigkeit der Perle:</p>
                         \[ c_k = \frac{1}{ik}\,\frac{1}{2\pi}\int_0^{2\pi} \dot z(t)\, e^{-ikt}\,\mathrm{d}t . \tag{11} \]
                         <p>Jedes Mal, wenn die Kurve noch einmal ohne Sprung differenziert werden kann, lässt sich die partielle Integration wiederholen, und ein weiterer Faktor \(1/k\) tritt auf. Die Perle bewegt sich mit konstanter Geschwindigkeit \(v = L/2\pi\) pro Einheit von \(t\). An einer Ecke springt ihre Geschwindigkeit: Sie behält ihren Betrag, ändert aber sofort die Richtung. Springt die Geschwindigkeit um \(\Delta\dot z_j\) an den Umlaufpositionen \(t_j\), so ergibt eine zweite partielle Integration von (11)</p>
