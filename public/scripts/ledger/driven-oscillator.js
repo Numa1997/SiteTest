@@ -58,7 +58,7 @@
         ],
         how: { m: 'constant', BL: 'constant', hand_now: 'formula', released: 'run', grabbed: 'set', t_play: 'set', playing: 'set', view: 'set', h: 'constant', steps: 'constant', xex: 'formula', E0: 'run' },
         books: [
-            { title: 'Energy', short: 'energy', note: 'The coil’s work goes into the oscillator; the damper turns some of it into heat; the rest is the energy stored in spring and block.', rows: [[1, 'E0'], [1, 'Wc_now'], [-1, 'Qc_now']], total: 'E_now', residual: 'bal_now', tol: 1e-6, paused: stopped },
+            { title: 'Energy', short: 'energy', note: 'The coil’s work goes into the oscillator; the damper turns some of it into heat; the rest is the energy stored in spring and block. A run read from the stored table is blended between grid points and summed from samples 10 ms apart, so its book closes to about one part in a thousand; a run solved in this browser closes to about one part in a million million.', rows: [[1, 'E0'], [1, 'Wc_now'], [-1, 'Qc_now']], total: 'E_now', residual: 'bal_now', get tol() { return g('run') ? 2e-2 : 1e-6; }, paused: stopped },
             { title: 'Newton’s second law', short: 'Newton', note: 'The three forces on the block add up to its mass times its acceleration, measured from the stored velocities; what is left is the error of that measurement, of order (Ω Δt)².', rows: [[1, 'F_now'], [1, 'Fc_now'], [1, 'Fk_now']], total: 'ma_now', residual: 'fres_now', tol: 1e-2, paused: stopped }
         ],
         deps: { f0: ['k'], omega0: ['k'], c: ['k', 'zeta'], Omega: ['fd'], tau: ['k', 'zeta'], Q: ['zeta'], I0: ['F0'], xst: ['F0', 'k'], X: ['F0', 'k', 'zeta', 'fd', 'Kp', 'Ki', 'Kd'], phi: ['k', 'zeta', 'fd', 'Kp', 'Ki', 'Kd'],

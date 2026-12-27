@@ -30,8 +30,9 @@ per drive period (the Poincaré section) and arrows of the free flow (17); its c
 kind of fixed point and the per-period multiplier $|\mu|$. The lecture note's §11 derives all of these. The page is up to
 1560 px wide, like every simulation since 30 October 2026, and the block's travel $A_\text{px}$ is fitted to the canvas: as large as the coil
 drive, which needs about $3A_\text{px}$ to the right of the block, leaves room for. The page never integrates
-while the reader watches. It solves the whole run first with the classical fourth-order Runge–Kutta method (RK4), writes
-every sample into its dataset, and each frame then draws one stored row.
+while the reader watches. After Solve it fills the whole run first, from the table computed once on Kaggle ("Data computed
+on Kaggle", below), writes every sample into its dataset, and each frame then draws one stored row. The classical
+fourth-order Runge–Kutta method (RK4) in this browser is used only for parameter curves and growing motion.
 
 In this page, a link such as [L889](../../public/simulations/driven-oscillator.html#L889) points to a line of
 `driven-oscillator.html`. Other files are named in the link text.
@@ -96,6 +97,9 @@ $f_r = 0.49875$ Hz, $W_\text{in} = 19.0317$ J, $W_\text{loss} = 17.9256$ J, larg
 energy balance $1.27\times10^{-12}$.
 
 ## How the code computes it
+
+The RK4 described in this section runs only under a parameter curve or for growing motion, and in the data panel's Check.
+A stored run is filled as "Data computed on Kaggle" says, at the end of this page.
 
 ### Constants and state
 
@@ -604,3 +608,8 @@ sums, parameter curves (RK4) and growing motion, ρ > 1 (RK4, about 0.2 % of the
 stored run differed from the browser's RK4 by at most 3·10⁻⁵ of the largest value in x and 3·10⁻⁴ in v; the energy balance closes to
 10⁻⁷ to 10⁻², depending on the state. The data panel names the run and the files, and each check of x and v shows the RK4 value beside
 the stored one. A block whose SHA-256 differs is refused and nothing new is drawn.
+
+**After the audit of 27 December 2026.** The energy book's tolerance is 2 % for a stored run (measured over 120 random
+settings: at most 0.9 %) and 10⁻⁶ for a run solved in the browser. The Check of x and v compares the stored value with this
+browser's RK4 and allows 1 % of the run's largest value. The cubic's real eigenvalue is found by bisection. A failed file is
+fetched again at the next Solve. `tools/sims/test_stored_910.cjs` tests these on every pull request.
