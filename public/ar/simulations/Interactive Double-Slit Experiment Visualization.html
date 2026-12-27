@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" href="../../fonts/arabic.css" />
     <script src="../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/Interactive Double-Slit Experiment Visualization.html, commit 3876199+" />
+    <meta name="translated-from" content="English public/simulations/Interactive Double-Slit Experiment Visualization.html, commit 6e0311e" />
   </head>
 <body>
     <header class="sim-top">
@@ -276,7 +276,8 @@
                         <p>حين تكون \(P\) بعيدة عن الشقّين مقارنة بالمسافة بينهما يكون كل من المسارين بطول \(r\) تقريبًا،‏ أي \(L_1 + L_2 \approx 2r = 2d/\cos\alpha.\) نعوّض هذا في (3) فنرى \(d\) يُختصر،‏</p>
                         \[ \delta s \approx \frac{2\,b\,d\tan\alpha\,\cos\alpha}{2d} = b\sin\alpha . \tag{4} \]
                         <p>يعطي النصف الأيمن من الشكل 1 النتيجة نفسها دون أي جبر. أنزلوا عمودًا من \(S_1\) على المسار الآتي من \(S_2.\) بعد موطئه يتساوى المساران طولًا،‏ فالطول الزائد هو الضلع القصير في مثلث قائم ضلعه الأطول \(b.\) وقد دار العمود عن الجدار بالزاوية \(\alpha\) نفسها التي دارت بها المسارات عن الناظم،‏ ومن ثمّ فذلك الضلع القصير هو \(b\sin\alpha.\) هذا هو تقريب <em>الحقل البعيد</em> أو تقريب <em>فراونهوفر</em>. وتعرضه الصفحة في القراءة <em>\(b\sin\alpha\)</em> إلى جانب القيمة الدقيقة،‏ لتروا مدى جودته.</p>
-                        <h4><span class="psub__n">4.1</span>يتناقص الخطأ بتناسب عكسي مع مربّع المسافة<span class="star" title="heavier mathematics">★</span>                       <p>ما مقدار خطأ الاختصار؟ من (1) نجد \(L_{1,2}^2 = r^2 \mp b\,r\sin\alpha + b^2/4,\) ومن ثمّ \(L_{1,2} = r\sqrt{1+u}\) حيث \(u = \mp\varepsilon + \eta\) و⁠\(\varepsilon = b\sin\alpha/r\) و⁠\(\eta = b^2/(4r^2).\) ننشر \(\sqrt{1+u} = 1 + \tfrac12 u - \tfrac18 u^2 + \tfrac1{16}u^3 - \dots\) يؤدّي تغيير إشارة \(\varepsilon\) إلى تبادل المسارين،‏ لذا لا تبقى في فرقهما إلا القوى الفردية لـ⁠\(\varepsilon.\) وحتى المرتبة الثالثة في \(b/r\) يكون الفرق \(r\left(\varepsilon - \tfrac12\varepsilon\eta + \tfrac18\varepsilon^3\right),\) أي</p>
+                        <h4><span class="psub__n">4.1</span>يتناقص الخطأ بتناسب عكسي مع مربّع المسافة<span class="star" title="رياضيات أثقل">★</span></h4>
+                        <p>ما مقدار خطأ الاختصار؟ من (1) نجد \(L_{1,2}^2 = r^2 \mp b\,r\sin\alpha + b^2/4,\) ومن ثمّ \(L_{1,2} = r\sqrt{1+u}\) حيث \(u = \mp\varepsilon + \eta\) و⁠\(\varepsilon = b\sin\alpha/r\) و⁠\(\eta = b^2/(4r^2).\) ننشر \(\sqrt{1+u} = 1 + \tfrac12 u - \tfrac18 u^2 + \tfrac1{16}u^3 - \dots\) يؤدّي تغيير إشارة \(\varepsilon\) إلى تبادل المسارين،‏ لذا لا تبقى في فرقهما إلا القوى الفردية لـ⁠\(\varepsilon.\) وحتى المرتبة الثالثة في \(b/r\) يكون الفرق \(r\left(\varepsilon - \tfrac12\varepsilon\eta + \tfrac18\varepsilon^3\right),\) أي</p>
                         \[ \delta s = b\sin\alpha\left[\,1 - \frac{b^2\cos^2\alpha}{8\,r^2} + O\!\left(\frac{b^4}{r^4}\right)\right] . \tag{5} \]
                         <p>إذن الاختصار (4) أطول قليلًا دائمًا،‏ بالنسبة \(b^2\cos^2\alpha/(8r^2).\) ضاعفوا البعد فيصغر الخطأ أربع مرات. عند قيم البداية يعطي الاختصار \(13.6808\ \mathrm{px},\) أي أكثر بمقدار \(0.39\,\%\) من القيمة الدقيقة \(13.6277\ \mathrm{px},\) وتعطي الصيغة المصحّحة (5) القيمة \(13.6275\ \mathrm{px}.\) وبأطوال الموجة يخطئ الاختصار بمقدار \(0.0039\,\lambda,\) وهو أصغر كثيرًا من أن يحوّل المضيء إلى مظلم. ويتتبّع الشكل 2 الخطأ حين تقترب \(P\) من الشقّين.</p>
                         <figure class="pfig">
@@ -403,7 +404,8 @@
                     </section>
 
                     <section class="psec" id="p-width">
-                        <h3><span class="psec__n">06</span>شقوق ذات عرض محدود<span class="star" title="heavier mathematics">★</span>                       <p>الشقّ الحقيقي ليس نقطة. تخيّلوا فتحة عرضها \(w\) صفًّا من مصادر ضئيلة متجاورة،‏ تهزّها كلها القمة نفسها،‏ وعلينا أن نجمع أمواجها جميعًا كما جمعنا موجتَي الشقّين. نقيس الموضع \(x'\) عبر الشقّ الواحد من مركزه. من نقطة بعيدة في الاتجاه \(\theta\) يكون مسار الموجة الصادرة من \(x'\) أطول بمقدار \(x'\sin\theta\) من مسار الموجة الصادرة من المركز،‏ بالحجة التي أعطت (4)،‏ فيكون طورها أكبر بمقدار \(kx'\sin\theta.\) نجمعها كلها بالترميز المركّب من القسم 5. يعطي تكامل \(e^{ikx'\sin\theta}\) من \(-w/2\) إلى \(w/2\) المقدار \(\left(e^{i\beta} - e^{-i\beta}\right)/(ik\sin\theta) = w\sin\beta/\beta,\) حيث \(\beta = kw\sin\theta/2,\) أي</p>
+                        <h3><span class="psec__n">06</span>شقوق ذات عرض محدود<span class="star" title="رياضيات أثقل">★</span></h3>
+                        <p>الشقّ الحقيقي ليس نقطة. تخيّلوا فتحة عرضها \(w\) صفًّا من مصادر ضئيلة متجاورة،‏ تهزّها كلها القمة نفسها،‏ وعلينا أن نجمع أمواجها جميعًا كما جمعنا موجتَي الشقّين. نقيس الموضع \(x'\) عبر الشقّ الواحد من مركزه. من نقطة بعيدة في الاتجاه \(\theta\) يكون مسار الموجة الصادرة من \(x'\) أطول بمقدار \(x'\sin\theta\) من مسار الموجة الصادرة من المركز،‏ بالحجة التي أعطت (4)،‏ فيكون طورها أكبر بمقدار \(kx'\sin\theta.\) نجمعها كلها بالترميز المركّب من القسم 5. يعطي تكامل \(e^{ikx'\sin\theta}\) من \(-w/2\) إلى \(w/2\) المقدار \(\left(e^{i\beta} - e^{-i\beta}\right)/(ik\sin\theta) = w\sin\beta/\beta,\) حيث \(\beta = kw\sin\theta/2,\) أي</p>
                         \[ \begin{aligned} E(\theta) &\propto \int_{-w/2}^{w/2} e^{ikx'\sin\theta}\,\mathrm{d}x' = w\,\frac{\sin\beta}{\beta}, \\ \beta &= \frac{\pi w\sin\theta}{\lambda} . \end{aligned} \tag{10} \]
                         <p>يحمل الشقّان المعامل نفسه،‏ فيخرج من مجموع الشقّين،‏ والباقي هو ما كان لدينا من قبل. شدّة شقّين عرض كل منهما \(w\) هي نمط الشقّين (7) مضروبًا في معامل الشقّ الواحد،‏</p>
                         \[ \frac{I(\theta)}{I_0} = \cos^2\!\left(\frac{\pi b\sin\theta}{\lambda}\right)\left(\frac{\sin\beta}{\beta}\right)^{2} . \tag{11} \]

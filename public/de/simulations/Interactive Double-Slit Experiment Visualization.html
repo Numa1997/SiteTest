@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="../../styles/finder.css" data-played="double_slit">
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/Interactive Double-Slit Experiment Visualization.html, commit 3876199+" />
+    <meta name="translated-from" content="English public/simulations/Interactive Double-Slit Experiment Visualization.html, commit 6e0311e" />
   </head>
 <body>
     <header class="sim-top">
@@ -275,7 +275,7 @@
                         <p>Ist \(P\) im Vergleich zum Spaltabstand weit von den Spalten entfernt, sind beide Wege fast so lang wie \(r,\) also \(L_1 + L_2 \approx 2r = 2d/\cos\alpha.\) Wir setzen dies in (3) ein und sehen, wie \(d\) sich wegkürzt,</p>
                         \[ \delta s \approx \frac{2\,b\,d\tan\alpha\,\cos\alpha}{2d} = b\sin\alpha . \tag{4} \]
                         <p>Die rechte Hälfte von Abbildung 1 liefert dasselbe Ergebnis ganz ohne Algebra. Fällen Sie ein Lot von \(S_1\) auf den Weg von \(S_2.\) Jenseits seines Fußpunkts sind die beiden Wege gleich lang, die zusätzliche Länge ist also die kurze Seite eines rechtwinkligen Dreiecks, dessen längste Seite \(b\) ist. Das Lot ist gegen die Wand um denselben Winkel \(\alpha\) gedreht, um den die Wege gegen die Normale gedreht sind, und daher ist diese kurze Seite \(b\sin\alpha.\) Dies ist die <em>Fernfeld</em>- oder <em>Fraunhofer</em>-Näherung. Die Seite zeigt sie in der Anzeige <em>\(b\sin\alpha\)</em> neben dem exakten Wert, sodass Sie sehen, wie gut sie ist.</p>
-                        <h4><span class="psub__n">4.1</span>Der Fehler schrumpft mit dem Quadrat des Abstands<span class="star" title="heavier mathematics">★</span>★</span></h4>
+                        <h4><span class="psub__n">4.1</span>Der Fehler schrumpft mit dem Quadrat des Abstands<span class="star" title="anspruchsvollere Mathematik">★</span></h4>
                         <p>Wie falsch ist die Abkürzung? Aus (1) folgt \(L_{1.2}^2 = r^2 \mp b\,r\sin\alpha + b^2/4,\) also \(L_{1.2} = r\sqrt{1+u}\) mit \(u = \mp\varepsilon + \eta,\) \(\varepsilon = b\sin\alpha/r\) und \(\eta = b^2/(4r^2).\) Wir entwickeln \(\sqrt{1+u} = 1 + \tfrac12 u - \tfrac18 u^2 + \tfrac1{16}u^3 - \dots\) Ein Vorzeichenwechsel von \(\varepsilon\) vertauscht die beiden Wege, in ihrer Differenz können also nur ungerade Potenzen von \(\varepsilon\) überleben. Bis zur dritten Ordnung in \(b/r\) ist die Differenz \(r\left(\varepsilon - \tfrac12\varepsilon\eta + \tfrac18\varepsilon^3\right),\) das ist</p>
                         \[ \delta s = b\sin\alpha\left[\,1 - \frac{b^2\cos^2\alpha}{8\,r^2} + O\!\left(\frac{b^4}{r^4}\right)\right] . \tag{5} \]
                         <p>Die Abkürzung (4) ist also immer ein wenig zu lang, um den Bruchteil \(b^2\cos^2\alpha/(8r^2).\) Verdoppelt man den Abstand, sinkt der Fehler auf ein Viertel. Bei den Startwerten liefert die Abkürzung \(13.6808\ \mathrm{px},\) \(0.39\,\%\) mehr als die exakten \(13.6277\ \mathrm{px},\) und die korrigierte Form (5) liefert \(13.6275\ \mathrm{px}.\) In Wellenlängen gezählt liegt die Abkürzung um \(0.0039\,\lambda\) daneben, viel zu wenig, um aus hell dunkel zu machen. Abbildung 2 verfolgt den Fehler, während \(P\) zu den Spalten hin wandert.</p>
@@ -403,7 +403,7 @@
                     </section>
 
                     <section class="psec" id="p-width">
-                        <h3><span class="psec__n">06</span>Spalte endlicher Breite<span class="star" title="heavier mathematics">★</span>★</span></h3>
+                        <h3><span class="psec__n">06</span>Spalte endlicher Breite<span class="star" title="anspruchsvollere Mathematik">★</span></h3>
                         <p>Ein wirklicher Spalt ist kein Punkt. Stellen Sie sich eine Lücke der Breite \(w\) als eine Reihe winziger Quellen nebeneinander vor, jede vom selben Kamm geschüttelt, und wir müssen die Wellen aller addieren, wie wir die beiden Spalte addiert haben. Die Lage \(x'\) quer zu einem Spalt messen wir von seiner Mitte aus. Von einem fernen Punkt in der Richtung \(\theta\) gesehen hat die Welle von \(x'\) nach dem Argument, das (4) lieferte, einen um \(x'\sin\theta\) längeren Weg als die Welle aus der Mitte und damit eine um \(kx'\sin\theta\) größere Phase. Wir addieren sie alle mit der komplexen Schreibweise aus Abschnitt 5. Die Integration von \(e^{ikx'\sin\theta}\) von \(-w/2\) bis \(w/2\) ergibt \(\left(e^{i\beta} - e^{-i\beta}\right)/(ik\sin\theta) = w\sin\beta/\beta,\) mit \(\beta = kw\sin\theta/2,\) das heißt</p>
                         \[ \begin{aligned} E(\theta) &\propto \int_{-w/2}^{w/2} e^{ikx'\sin\theta}\,\mathrm{d}x' = w\,\frac{\sin\beta}{\beta}, \\ \beta &= \frac{\pi w\sin\theta}{\lambda} . \end{aligned} \tag{10} \]
                         <p>Beide Spalte tragen denselben Faktor, er lässt sich also aus der Zweispaltsumme herausziehen, und der Rest ist, was wir vorher hatten. Die Intensität zweier Spalte der Breite \(w\) ist das Zweispaltmuster (7) mal einem Einzelspaltfaktor,</p>
