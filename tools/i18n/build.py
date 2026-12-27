@@ -298,8 +298,13 @@ def translate(src, lang, T, svg=False):
             tags[(a, b)] = re.sub(r'(\b' + re.escape(name) + r'=)(["\'])(.*?)\2', lambda m: m.group(1) + m.group(2) + html.escape(html.unescape(isolate_ar(e['tr']) if lang == 'ar' else e['tr']), quote=True).replace('&#x27;', "'") + m.group(2), tag, count=1, flags=re.S)
         else:
             missing.append({'key': k, 'src': norm(val), 'attr': name})
-    for (a, b), new in tags.items(): edits.append((a, b, new))
-    # apply from the end; an attribute edit and a piece never overlap (attributes sit in start tags, pieces in contents)
+    # a tag can sit inside a piece (the star's title inside a heading): its translated attribute goes into the piece's replacement,
+    # never as a second edit over the same span, which ate the heading's closing tag (27 December 2026)
+    for (a, b), new in tags.items():
+        i = next((i for i, (x, y, _) in enumerate(edits) if x <= a and b <= y), None)
+        if i is None: edits.append((a, b, new))
+        else: x, y, r = edits[i]; edits[i] = (x, y, r.replace(src[a:b], new, 1))
+    # apply from the end; no two edits overlap
     out = src
     for a, b, r in sorted(edits, key=lambda e: e[0], reverse=True): out = out[:a] + r + out[b:]
     return out, missing, len(pieces) + len(attrs)
