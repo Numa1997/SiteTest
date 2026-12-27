@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3532 files, 182.6 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3534 files, 182.6 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -16,7 +16,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Walkthroughs](#walkthroughs) | 36 |
 | [Ledgers of the data panel](#ledgers-of-the-data-panel) | 5 |
 | [Shared scripts](#shared-scripts) | 57 |
-| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 129 |
+| [Computed data played back by the pages (named by date of generation)](#computed-data-played-back-by-the-pages-named-by-date-of-generation) | 131 |
 | [Stylesheets](#stylesheets) | 21 |
 | [KaTeX](#katex) | 24 |
 | [three.js](#threejs) | 3 |
@@ -457,7 +457,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/data/sims/driven_oscillator/2026-12-26-v33/driven_oscillator.json`](../public/data/sims/driven_oscillator/2026-12-26-v33/driven_oscillator.json) | 1.9 kB | Small summary file of the driven_oscillator run of 2026-12-26 (Kaggle notebook version 33) kept in the repository (registry "repo_files"); every file of the run is also in R2. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/driven_oscillator/2026-12-26-v33/index-driven_oscillator.json`](../public/data/sims/driven_oscillator/2026-12-26-v33/index-driven_oscillator.json) | 1.2 kB | Index of the driven_oscillator run of 2026-12-26 (Kaggle notebook version 33): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/driven_oscillator/2026-12-26-v33/. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/fig15_exact/2026-12-27-v37/index-fig15_exact.json`](../public/data/sims/fig15_exact/2026-12-27-v37/index-fig15_exact.json) | 944 B | Index of the fig15_exact run of 2026-12-27 (Kaggle notebook version 37): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/fig15_exact/2026-12-27-v37/. | [kaggle-sims.md](kaggle-sims.md) |
-| [`public/data/sims/generations.json`](../public/data/sims/generations.json) | 257.3 kB | Simulation data computed on Kaggle: one entry per simulation and date, with the Kaggle notebook, version, code commit and each file's SHA-256; written by tools/sims/pipeline.py. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/generations.json`](../public/data/sims/generations.json) | 259.0 kB | Simulation data computed on Kaggle: one entry per simulation and date, with the Kaggle notebook, version, code commit and each file's SHA-256; written by tools/sims/pipeline.py. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/phasor_sums/2026-12-25-v29/index-phasor_sums.json`](../public/data/sims/phasor_sums/2026-12-25-v29/index-phasor_sums.json) | 1.2 kB | Index of the phasor_sums run of 2026-12-25 (Kaggle notebook version 29): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/phasor_sums/2026-12-25-v29/. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/phasor_sums/2026-12-25-v29/phasor_sums.json`](../public/data/sims/phasor_sums/2026-12-25-v29/phasor_sums.json) | 5.2 kB | Small summary file of the phasor_sums run of 2026-12-25 (Kaggle notebook version 29) kept in the repository (registry "repo_files"); every file of the run is also in R2. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/sims_smoke/2026-11-30-v19/index-sims_smoke.json`](../public/data/sims/sims_smoke/2026-11-30-v19/index-sims_smoke.json) | 1.1 kB | Index of the sims_smoke run of 2026-11-30 (Kaggle notebook version 19): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/sims_smoke/2026-11-30-v19/. | [kaggle-sims.md](kaggle-sims.md) |
@@ -498,6 +498,8 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/data/sims/wave_interference2/2026-11-23/wave_interference2.json`](../public/data/sims/wave_interference2/2026-11-23/wave_interference2.json) | 11.3 kB | Simulation data computed on Kaggle on 2026-11-23: parameters and checks of the wave_interference2 model run. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/wind_turbine/2026-12-26-v34/index-wind_turbine.json`](../public/data/sims/wind_turbine/2026-12-26-v34/index-wind_turbine.json) | 8.7 kB | Index of the wind_turbine run of 2026-12-26 (Kaggle notebook version 34): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/wind_turbine/2026-12-26-v34/. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/wind_turbine/2026-12-26-v34/wind_turbine.json`](../public/data/sims/wind_turbine/2026-12-26-v34/wind_turbine.json) | 1.5 kB | Small summary file of the wind_turbine run of 2026-12-26 (Kaggle notebook version 34) kept in the repository (registry "repo_files"); every file of the run is also in R2. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/wind_turbine_curves/2026-12-27-v38/index-wind_turbine_curves.json`](../public/data/sims/wind_turbine_curves/2026-12-27-v38/index-wind_turbine_curves.json) | 2.0 kB | Index of the wind_turbine_curves run of 2026-12-27 (Kaggle notebook version 38): every file with its size, SHA-256 and shard; the files themselves are in Cloudflare R2 under /r2/sims/wind_turbine_curves/2026-12-27-v38/. | [kaggle-sims.md](kaggle-sims.md) |
+| [`public/data/sims/wind_turbine_curves/2026-12-27-v38/wind_turbine_curves.json`](../public/data/sims/wind_turbine_curves/2026-12-27-v38/wind_turbine_curves.json) | 3.3 kB | Small summary file of the wind_turbine_curves run of 2026-12-27 (Kaggle notebook version 38) kept in the repository (registry "repo_files"); every file of the run is also in R2. | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/windpend/2026-11-25/index-windpend.json`](../public/data/sims/windpend/2026-11-25/index-windpend.json) | 883 B | Simulation data computed on Kaggle on 2026-11-25: provenance of the windpend run (notebook, commit, machine, files with SHA-256). | [kaggle-sims.md](kaggle-sims.md) |
 | [`public/data/sims/windpend/2026-11-25/windpend.json`](../public/data/sims/windpend/2026-11-25/windpend.json) | 1.9 kB | Simulation data computed on Kaggle on 2026-11-25: parameters and checks of the windpend model run. | [kaggle-sims.md](kaggle-sims.md) |
 

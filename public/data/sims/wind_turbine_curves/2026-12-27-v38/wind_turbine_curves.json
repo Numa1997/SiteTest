@@ -1,0 +1,171 @@
+{
+ "model": "wind_turbine_curves",
+ "version": 1,
+ "params": {
+  "rho": 1.225,
+  "R": 40.0,
+  "J": 4000000.0,
+  "tau_max": 1200000.0,
+  "omega_n": 0.6,
+  "zeta_c": 0.8,
+  "h": 0.01,
+  "t_end": 120.0,
+  "t0": 30.0,
+  "steps_per_sample": 2,
+  "samples": 6001,
+  "K_opt": 177972.4881421348,
+  "lambda_opt": 8.10000000000095
+ },
+ "columns": [
+  {
+   "name": "om",
+   "unit": "rad/s"
+  },
+  {
+   "name": "I",
+   "unit": "rad"
+  },
+  {
+   "name": "th",
+   "unit": "rad"
+  },
+  {
+   "name": "Eg",
+   "unit": "J"
+  },
+  {
+   "name": "Eas",
+   "unit": "J"
+  },
+  {
+   "name": "Ew",
+   "unit": "J"
+  },
+  {
+   "name": "sw",
+   "unit": "m"
+  }
+ ],
+ "layout": "wtc_<key>.bin: little-endian float64, column after column, 6001 samples each",
+ "runs": [
+  {
+   "key": "ex1_pi",
+   "file": "wtc_ex1_pi.bin",
+   "ctrl": "pi",
+   "knob": "v0",
+   "shape": "gust",
+   "a": 8.0,
+   "b": 10.8554,
+   "T": 10.5,
+   "rpm": 15.0,
+   "v0": null,
+   "rpm_min": 14.431162289094788,
+   "rpm_max": 15.827507651144334,
+   "balance": 1.5534059092842951e-13,
+   "step_halving_om": 1.0538236949741986e-12
+  },
+  {
+   "key": "ex1_opt",
+   "file": "wtc_ex1_opt.bin",
+   "ctrl": "opt",
+   "knob": "v0",
+   "shape": "gust",
+   "a": 8.0,
+   "b": 10.8554,
+   "T": 10.5,
+   "rpm": 15.0,
+   "v0": null,
+   "rpm_min": 14.906425567909691,
+   "rpm_max": 16.973860067743907,
+   "balance": 6.087638018682675e-15,
+   "step_halving_om": 6.397105067890152e-13
+  },
+  {
+   "key": "ex2_pi",
+   "file": "wtc_ex2_pi.bin",
+   "ctrl": "pi",
+   "knob": "v0",
+   "shape": "rise",
+   "a": 7.0,
+   "b": 14.0,
+   "T": 10.0,
+   "rpm": 15.0,
+   "v0": null,
+   "rpm_min": 14.892150880521907,
+   "rpm_max": 15.939416237883627,
+   "balance": 2.355720858682379e-13,
+   "step_halving_om": 6.438724510560156e-05
+  },
+  {
+   "key": "ex2_opt",
+   "file": "wtc_ex2_opt.bin",
+   "ctrl": "opt",
+   "knob": "v0",
+   "shape": "rise",
+   "a": 7.0,
+   "b": 14.0,
+   "T": 10.0,
+   "rpm": 15.0,
+   "v0": null,
+   "rpm_min": 13.536127909967286,
+   "rpm_max": 30.60856430392145,
+   "balance": 3.006429584559706e-15,
+   "step_halving_om": 2.515421071436208e-08
+  },
+  {
+   "key": "ex3_opt",
+   "file": "wtc_ex3_opt.bin",
+   "ctrl": "opt",
+   "knob": "v0",
+   "shape": "line",
+   "a": 8.0,
+   "b": 14.0,
+   "T": 60.0,
+   "rpm": 15.0,
+   "v0": null,
+   "rpm_min": 15.469860468534042,
+   "rpm_max": 30.594595487662062,
+   "balance": 2.0022846800106084e-15,
+   "step_halving_om": 6.877962199780541e-09
+  },
+  {
+   "key": "ex3_pi",
+   "file": "wtc_ex3_pi.bin",
+   "ctrl": "pi",
+   "knob": "v0",
+   "shape": "line",
+   "a": 8.0,
+   "b": 14.0,
+   "T": 60.0,
+   "rpm": 15.0,
+   "v0": null,
+   "rpm_min": 14.997844986442331,
+   "rpm_max": 15.111267703476507,
+   "balance": 3.131508847115904e-16,
+   "step_halving_om": 8.859579736508749e-14
+  },
+  {
+   "key": "ex4_pi",
+   "file": "wtc_ex4_pi.bin",
+   "ctrl": "pi",
+   "knob": "rpm",
+   "shape": "jerk",
+   "a": 12.0,
+   "b": 15.5,
+   "T": 10.0,
+   "rpm": 12.0,
+   "v0": 8.0,
+   "rpm_min": 12.0,
+   "rpm_max": 15.779818476343898,
+   "balance": 6.476054727673361e-14,
+   "step_halving_om": 7.771561172376096e-13
+  }
+ ],
+ "checks": {
+  "energy_balance_worst_relative": 2.355720858682379e-13,
+  "step_halving_worst_om": 6.438724510560156e-05
+ },
+ "checks_passed": true,
+ "bytes": 2352392,
+ "wall_s": 20.5
+}
