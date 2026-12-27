@@ -157,29 +157,28 @@ frame to $N$ and $L$.
 
 **Arrays** (Float64Array, written every frame in `draw()`):
 
-| Name | Dims | Declared | Written | Meaning |
-|---|---|---|---|---|
-| `X0` (coordinate) | p | | | orbit centre of each column, px |
-| `depth` (coordinate) | z | | | depth of each layer, m |
-| `r_z` | z | | | orbit radius of each layer, px |
-| `cy_px` | z | | | screen height of the layer's orbit centres, css px |
-| `theta`, `xi`, `zeta`, `u`, `w` | z × p | | | phase (rad), displacement (px), velocity (px/s) |
-| `px`, `py` | z × p | | | screen position of each parcel, css px |
+| Name | Dims | Meaning |
+|---|---| `X0` (coordinate) | p | | | orbit centre of each column, px |
+| `depth` (coordinate) | z | depth of each layer, m |
+| `r_z` | z | orbit radius of each layer, px |
+| `cy_px` | z | screen height of the layer's orbit centres, css px |
+| `theta`, `xi`, `zeta`, `u`, `w` | z × p | phase (rad), displacement (px), velocity (px/s) |
+| `px`, `py` | z × p | screen position of each parcel, css px |
 
 Two-dimensional arrays are row-major, one row per layer: parcel $i$ of layer $j$ is at index $q = jN + i$. `probe`, `inspect`, `locate` and `parcelPixel` all rely on this.
 
 **Scalars.**
 
-| Written in | Line | Variables |
-|---|---|---|
-| `readouts()` (on control change) | | `amp`, `lambda`, `lambda_m`, `f`, `dispersion`, `N`, `layers`, `k`, `k_m`, `omega`, `T`, `c`, `c_deep`, `cg`, `a`, `cap`, `ak`, `stokes`, `deep`, `r1`, `z_deep_px` |
-| `draw()` (every frame) | | `N`, `layers`, `world_w`, `s_px`, `ys`, `box_w`, `box_h`, `orbits`, `follow`; `layers_drawn` |
-| clock callback (every frame) | | `omegaT`, `periods`, `t`, `dt`, `fps`, `frames`, `playing` |
+| Written in | Variables |
+|---|
+| `readouts()` (on control change) | `amp`, `lambda`, `lambda_m`, `f`, `dispersion`, `N`, `layers`, `k`, `k_m`, `omega`, `T`, `c`, `c_deep`, `cg`, `a`, `cap`, `ak`, `stokes`, `deep`, `r1`, `z_deep_px` |
+| `draw()` (every frame) | `N`, `layers`, `world_w`, `s_px`, `ys`, `box_w`, `box_h`, `orbits`, `follow`; `layers_drawn` |
+| clock callback (every frame) | `omegaT`, `periods`, `t`, `dt`, `fps`, `frames`, `playing` |
 
-Their declarations are and. The scalars of the first row do not depend on time, so they are
+The scalars of the first row do not depend on time, so they are
 written only when a control changes; the panel groups them as "Physical parameters" and "Derived physics".
 
-**One round** (`Sim.data.round`,): one period, length
+**One round** (`Sim.data.round`): one period, length
 `ds.get('T')` seconds of the time variable `t`, labelled "one period, T = … s". The chart column is `omegaT`, and the point
 followed is the burgundy surface parcel, `{ q: follow }`. The panel samples every numeric scalar at most 600 times in the
 round ([datalog.js:1052](../../public/scripts/datalog.js#L1052), [datalog.js:1081](../../public/scripts/datalog.js#L1081)).
@@ -234,36 +233,25 @@ stylesheets `../styles/sim.css` (which imports the self-hosted fonts, KaTeX's CS
 | 09 | `p-screen` | From metres to pixels | | eq. (23), the screen mapping; what differs from the store |
 | 10 | `p-limits` | What the model leaves out | | finite depth, surface tension, steep waves, viscosity; further reading |
 
-- The walkthrough host `<section class="walk" id="walk" data-walk="water">`
- . `sim.js` loads `../scripts/walk/water.js` from the `data-walk` key
+- The walkthrough host `<section class="walk" id="walk" data-walk="water">`. `sim.js` loads `../scripts/walk/water.js` from the `data-walk` key
   and builds the stepper ([sim.js:481-490](../../public/scripts/sim.js#L481-L490)); see [walk.md](../scripts/walk.md). The
   file has seven steps: pixels into metres and ω² = gk; phase speed and period; one parcel, one circle; orbits shrink with
   depth; the surface; the steepness limit; the clock and the picture ([water.js:7-216](../../public/scripts/walk/water.js#L7-L216)).
-- Footer, then the scripts in load order: `fold.js`, `sim.js`, `dataset.js`, the page's inline script, `datalog.js`
- .
+- Footer, then the scripts in load order: `fold.js`, `sim.js`, `dataset.js`, the page's inline script, `datalog.js`.
   `fold.js` turns each `.psec` and the walkthrough into fold cards ([fold.md](../scripts/fold.md)); `sim.js` typesets the note
   with KaTeX ([sim.js:418-461](../../public/scripts/sim.js#L418-L461)).
 
 ## Where the drawing and the store differ
 
-- **The surface line is not stored.** It runs through points every 3 px of rest position that are not parcels
- ; at a surface parcel the stored `zeta` is the surface height.
-  The page says so in its `about` paragraph and in note Section 09
- .
-- **Pixel rounding.** Each parcel is drawn at its stored `px`, `py`; the canvas rounds to its own pixel grid
- .
-- **Small orbits are hidden.** A circle is drawn only while its radius exceeds 1.2 css px
- ; its numbers are stored regardless.
-- **Layers below the canvas.** Every layer and parcel is computed and stored; drawing is skipped when its centre line lies within 8 css px of the bottom
- ; `layers_drawn` counts visible rows only.
-- **Stokes drift.** The orbits close exactly; `stokes` is stored as a theoretical number and labelled "theory, not drawn"
-  ([:599](../../public/simulations/water-wave.html#L599), note Section 07).
-- **The frequency slider rounds.** With dispersion on, the motion uses the exact $f$; the slider shows it to 0.01 Hz
- .
-- **Readouts round.** The side-panel readouts show at most two decimals; the store keeps full precision
- .
-- **The group speed** `cg` is a prediction: a single endless wave has no groups (note, line
- ).
+- **The surface line is not stored.** It runs through points every 3 px of rest position that are not parcels; at a surface parcel the stored `zeta` is the surface height.
+  The page says so in its `about` paragraph and in note Section 09.
+- **Pixel rounding.** Each parcel is drawn at its stored `px`, `py`; the canvas rounds to its own pixel grid.
+- **Small orbits are hidden.** A circle is drawn only while its radius exceeds 1.2 css px; its numbers are stored regardless.
+- **Layers below the canvas.** Every layer and parcel is computed and stored; drawing is skipped when its centre line lies within 8 css px of the bottom; `layers_drawn` counts visible rows only.
+- **Stokes drift.** The orbits close exactly; `stokes` is stored as a theoretical number and labelled "theory, not drawn" (note Section 07).
+- **The frequency slider rounds.** With dispersion on, the motion uses the exact $f$; the slider shows it to 0.01 Hz.
+- **Readouts round.** The side-panel readouts show at most two decimals; the store keeps full precision.
+- **The group speed** `cg` is a prediction: a single endless wave has no groups (note).
 
 ## How to change it safely
 
@@ -272,13 +260,11 @@ stylesheets `../styles/sim.css` (which imports the self-hosted fonts, KaTeX's CS
   repeated as text in the `formula` attributes, recomputed in
   the `check` functions and quoted as numbers in the lecture
   note (Sections 02, 06, 08, 09, Exercise 6.1). A change to one needs all four.
-- **The lecture note's numbers come from the defaults** (abstract,):
+- **The lecture note's numbers come from the defaults** (abstract):
   λ = 2.6 m, $a$ = 0.24 m, $ak$ = 0.58, $c$ = 2.01 m/s, the five radii of Section 06. Changing a slider default
   means recomputing them, and the table and Figures 2–3.
-- **Walkthrough excerpts.** `water.js` quotes these page lines verbatim: 635, 637-639, 640, 653, 654, 656, 657, 658, 680, 681,
-  691-693, 735, 740-742 and 792 (checked by script: every excerpt line is a substring of one of these lines). Keep them
-  identical, or edit `water.js` in the same change. When adding a store write, insert a new line after a quoted line, never
-  inside a quoted group ([AGENTS.md](../../AGENTS.md)).
+- **Walkthrough excerpts.** `water.js` quotes lines of the page verbatim, and `node notes/walkcheck.cjs` checks that each
+  quote still exists. Edit both in the same change, and edit `tools/sims/water_wave.play.json` when a line it replaces changes.
 - **Write where you compute.** A new quantity gets a `ds.var` declaration, a `ds.set` (or an array write) on the line that
   computes it, an entry in a `groups` list, and, if it has a formula, a `check` entry that recomputes it from stored inputs
   only. Do not recompute in `Sim.live`.
