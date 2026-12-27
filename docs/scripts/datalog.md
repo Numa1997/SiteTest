@@ -640,3 +640,9 @@ array's table; an `IntersectionObserver` on the array rows.
 13. Every page's `source` attribute (147 in all) is shown in Check through `T()` ([datalog.js:828](../../public/scripts/datalog.js#L828)),
     but `tools/i18n/build.py` does not collect `source:` yet, so on the German and Arabic pages these notes are still English.
     Left for the conversion of the other pages, where each page's notes are translated with its ledger.
+
+## Waking up
+
+The loop stops while a page's clock is stopped, for example while stored data are fetched. Twice a second an open, live
+panel compares the versions of the store's variables with those it saw last and repaints when they differ. A check may carry
+`tol` (an allowed difference) and `why` (where it comes from); a book's `tol` may be a getter.

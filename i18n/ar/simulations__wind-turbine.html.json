@@ -678,5 +678,13 @@
  "ae86472d5e00": {
   "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. Only a parameter curve is still solved in your browser.",
   "tr": "كما في الشكل 9، لا يُكامَل شيء بينما تشاهد. فالريح دالة معلومة للزمن، ولذلك يحدّد الضغط على <em>Solve</em> الحلَّ كلّه. وقد حُسبت حلول جميع أوضاع المنزلقات مرّة واحدة على Kaggle بالخطوات الواردة أدناه، وخُزّنت خمس مرّات في الثانية؛ فتجلب الصفحة حلّك وتملأ العيّنات الواقعة بينها بمنحنى تكعيبي. ولا يبقى ما يُحلّ في متصفّحك إلا منحنى المعامل."
+ },
+ "a330d04ea3b3": {
+  "src": "Above \\(\\lambda \\approx 13.4\\) the formula turns negative and the page sets \\(c_p = 0\\). This is a limit of the model. Ask for 21 rpm in a wind of 4 m/s (\\(\\lambda \\approx 22\\)) and nothing drives the rotor and nothing brakes it: it keeps turning, the wind does no work, and the <em>Energy balance</em> readout shows a dash because there is nothing to divide by.",
+  "tr": "فوق \\(\\lambda \\approx 13.4\\) تصير الصيغة سالبة فتضع الصفحة \\(c_p = 0\\). هذا حدّ من حدود النموذج. اطلب 21 rpm في ريح سرعتها 4 m/s (\\(\\lambda \\approx 22\\)) فلا شيء يدفع الدوّار ولا شيء يكبحه: يستمر في الدوران، ولا تبذل الريح شغلاً، وتعرض قراءة <em>Energy balance</em> شرطة لأنه لا يوجد ما يُقسَم عليه."
+ },
+ "df608e951b0c": {
+  "src": "<strong>Store.</strong> Every second state goes into the dataset: 6 001 rows of wind, speed, angle, tip-speed ratio, \\(c_p\\), both torques and both powers. With the default settings the energy balance (7) holds to about \\(10^{-7}\\) for a stored run, whose energies are kept to 100 J.",
+  "tr": "<strong>التخزين.</strong> تدخل كل حالة ثانية في مجموعة البيانات: 6 001 صفاً للريح والسرعة والزاوية ونسبة سرعة الطرف و\\(c_p\\) والعزمين والقدرتين. ومع القيم الافتراضية يصحّ ميزان الطاقة (7) إلى نحو \\(10^{-7}\\) لحلّ مخزَّن تُحفظ طاقاته إلى 100 J."
  }
 }

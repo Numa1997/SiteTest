@@ -8,3 +8,6 @@ Used by Fig. 10 (and Fig. 9). A *pack* is one file in R2 that holds many small z
 SHA-256 with the index and unpacks it with the browser's `DecompressionStream`. A block that differs is refused with an error and is
 not kept. Blocks already read are kept in memory. `file(name)` gives a whole checked file of the run. `run()` gives the address of the run, `fail(err)` shows the error on the page.
 It computes no physics.
+
+A failed request is not remembered: the next `get` or `file` asks again, and an answer that passes its checks removes the
+failure notice. `fail` and a later success are also written into `window.__simData`, which the live check reads.

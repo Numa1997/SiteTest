@@ -30,7 +30,7 @@
 
     <link rel="stylesheet" href="../../fonts/arabic.css" />
     <script src="../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/wind-turbine.html, commit 7001a89" />
+    <meta name="translated-from" content="English public/simulations/wind-turbine.html, commit 7001a89+" />
   </head>
 <body>
     <header class="sim-top">
@@ -241,6 +241,7 @@
                         <p>تستعمل هذه الصفحة ملاءمةً تجريبيةً لمنحنياتٍ مَقيسة لدوّارات،‏ تعود إلى هاير،‏ وزاويةُ خطوة الشفرات فيها صفر،‏</p>
                         \[ c_p(\lambda) = c_1\left(\frac{c_2}{\lambda_i} - c_4\right)e^{-c_5/\lambda_i} + c_6\,\lambda, \qquad \frac{1}{\lambda_i} = \frac{1}{\lambda} - 0.035, \tag{5} \]
                         <p>مع \(c_1 = 0.5176\)،‏ \(c_2 = 116\)،‏ \(c_4 = 5\)،‏ \(c_5 = 21\) و⁠\(c_6 = 0.0068\). وبمسح \(\lambda\) بخطوات 0.001 تكون القيمة العظمى \(c_{p,\max} = 0.4800\) عند \(\lambda_\text{opt} = 8.100\)،‏ وهي أدنى بفارق مريح من حدّ بيتز (الشكل 2). وثمّة نسخة شائعة من الصيغة تكتب الحدّ الأخير على الصورة \(c_6\lambda_i\)؛ وهذه النسخة تبلغ ذروتها 0.502 عند \(\lambda = 8.25\)،‏ ولا تطابق القيمة المثلى المذكورة،‏ لذلك تستعمل الصفحة \(c_6\lambda\).</p>
+                        <p>فوق \(\lambda \approx 13.4\) تصير الصيغة سالبة فتضع الصفحة \(c_p = 0\). هذا حدّ من حدود النموذج. اطلب ⁦21 rpm⁩ في ريح سرعتها ⁦4 m/s⁩ (\(\lambda \approx 22\)) فلا شيء يدفع الدوّار ولا شيء يكبحه: يستمر في الدوران،‏ ولا تبذل الريح شغلاً،‏ وتعرض قراءة <em>Energy balance</em> شرطة لأنه لا يوجد ما يُقسَم عليه.</p>
                         <figure class="pfig">
                             <div class="pfig__plate">
                                 <svg viewBox="0 0 720 326" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -509,7 +510,7 @@
                         <p>كما في الشكل 9،‏ لا يُكامَل شيء بينما تشاهد. فالريح دالة معلومة للزمن،‏ ولذلك يحدّد الضغط على <em>Solve</em> الحلَّ كلّه. وقد حُسبت حلول جميع أوضاع المنزلقات مرّة واحدة على Kaggle بالخطوات الواردة أدناه،‏ وخُزّنت خمس مرّات في الثانية؛ فتجلب الصفحة حلّك وتملأ العيّنات الواقعة بينها بمنحنى تكعيبي. ولا يبقى ما يُحلّ في متصفّحك إلا منحنى المعامل.</p>
                         <ol>
                             <li><strong>الحلّ.</strong> تُقدِّم طريقةُ رونغه–كوتا من المرتبة الرابعة (RK4) السرعةَ الزاوية \(\omega\) وتكامل المتحكّم من \(t = 0\) إلى \(120\ \mathrm{s}\) في 12 000 خطوة طول كلٍّ منها \(h = 10\ \mathrm{ms}\). وتحمل الخطوات نفسها طاقة المولّد،‏ والطاقة الهوائية،‏ وطاقة الريح المارّة عبر القرص،‏ والمسافة التي قطعها الهواء،‏ وزاوية الدوّار \(\theta\). ويبدأ الحلّ من حالة توازن: عند السرعة المُثلى حين يتبع الدوّار الريح،‏ أو عند السرعة المرجعية حين يتساوى عزم المولّد مع عزم الريح. والخطوة ⁦10 ms⁩ صغيرة بالنسبة إلى هذه المسألة: فمتحكّم السرعة يستجيب خلال ثوانٍ،‏ وأسرع موجات الريح دورها ⁦2 s⁩،‏ فتُقطَّع كلّ منها إلى مئات الخطوات،‏ وخطأ RK4 يتناقص بالتناسب مع \(h^4\). ولو أُعيد الحلّ بالقيم الافتراضية مع \(h = 5\ \mathrm{ms}\)،‏ فإنّ سرعة الدوّار المخزّنة تتغيّر بما لا يزيد على \(2\times10^{-11}\) rpm،‏ ومع \(h = 20\ \mathrm{ms}\) بـ16 ضعفَ ذلك،‏ كما يُنتظر من طريقةٍ من المرتبة الرابعة. وتفقد الطريقةُ مرتبتها العالية حيث يبلغ عزم المولّد أحد حدوده،‏ لأنّ للطرف الأيمن من المعادلة نقطةَ انكسار هناك؛ ولا يبلغ أيٌّ من الحلول الثمانية في القسم 7 حدًّا.</li>
-                            <li><strong>التخزين.</strong> تُحفَظ حالةٌ من كلّ حالتين في مجموعة البيانات: 6 001 صفّ فيها الريح والسرعة والزاوية ونسبة سرعة طرف الشفرة و⁠\(c_p\) والعزمان والقدرتان. وبالإعدادات الافتراضية تتحقّق معادلة ميزان الطاقة (7) بدقّة نحو \(10^{-12}\).</li>
+                            <li><strong>التخزين.</strong> تدخل كل حالة ثانية في مجموعة البيانات: 6 001 صفاً للريح والسرعة والزاوية ونسبة سرعة الطرف و⁠\(c_p\) والعزمين والقدرتين. ومع القيم الافتراضية يصحّ ميزان الطاقة (7) إلى نحو \(10^{-7}\) لحلّ مخزَّن تُحفظ طاقاته إلى ⁦100 J⁩.</li>
                             <li><strong>العرض.</strong> يعرض كل إطار الصفّ المخزَّن الأقرب إلى زمن العرض. وتُرسم الشفرات عند الزاوية المخزَّنة \(\theta\)،‏ فتدور تمامًا بالسرعة التي يعطيها الحلّ.</li>
                         </ol>
                     </section>
@@ -724,7 +725,7 @@
                 solveRun(req, { cols: unpackRun(bufs[0], Math.max(0, j)), file: name + '.pack, ' + name + '.idx', start: start });
             }).catch(function (err) {
                 if (mine !== ticket) return;
-                statusEl.textContent = _t('The stored run could not be loaded: ') + err.message;
+                statusEl.textContent = _t('The stored run could not be loaded: ') + err.message + (solved ? _t('. The figure still shows the run solved before; press Solve to try again.') : _t('. Press Solve to try again.'));
                 runStore.fail(err);
             });
         }
@@ -746,7 +747,7 @@
                 ts[n] = tn; vw[n] = vn; om[n] = w; rp[n] = w * 60 / (2 * Math.PI); th[n] = cubicAt(run.cols[2], n).v; lam[n] = w * R / vn; cpv[n] = cp(lam[n]); Eas[n] = cubicAt(run.cols[4], n).v;
                 ta[n] = tauAero(w, vn); tg[n] = tauGen(w, I, c); Pg[n] = tg[n] * w; Pa[n] = ta[n] * w; Eg[n] = cubicAt(run.cols[3], n).v; sw[n] = cubicAt(run.cols[6], n).v; Ic[n] = I; vt[n] = w * R;
             }
-            if (run) y = [run.cols[3][NK - 1], run.cols[4][NK - 1], run.cols[5][NK - 1], 0, 0];
+            if (run) { y = [run.cols[3][NK - 1], run.cols[4][NK - 1], run.cols[5][NK - 1], 0, 0]; KE0 = 0.5 * J * om[0] * om[0]; }   // the books start from the stored speed, not the unrounded one
             else for (step = 0; step <= TEND / H; step++) {
                 if (step % EVERY === 0) {
                     var v = wind(t, c);
@@ -796,7 +797,7 @@
             statusEl.classList.toggle('is-stale', ds.get('stale'));
             statusEl.textContent = ds.get('stale')
                 ? _t('A control changed. The run below is still the one for {ctrl}, {prof} wind, v₀ = {v} m/s. Press Solve to compute the new one.', { ctrl: NAMES[solved.ctrl], prof: NAMES[solved.prof], v: solved.v0.toFixed(1) })
-                : stored ? _t('Computed on Kaggle with ') + Sim.fmt(ds.get('steps'), 0) + _t(' RK4 steps, fetched and checked in ') + ds.get('solve_ms').toFixed(0) + _t(' ms: ') + NS + _t(' samples, one every ') + (EVERY * H * 1000).toFixed(0) + _t(' ms. Every frame shows one sample.')
+                : stored ? _t('Computed on Kaggle with ') + Sim.fmt(ds.get('steps'), 0) + _t(' RK4 steps, fetched and checked in ') + ds.get('solve_ms').toFixed(0) + _t(' ms: ') + NK + _t(' stored samples, one every 0.2 s, and ') + NS + _t(' drawn from them, one every ') + (EVERY * H * 1000).toFixed(0) + _t(' ms. Every frame shows one.')
                 : _t('Solved ') + Sim.fmt(ds.get('steps'), 0) + _t(' RK4 steps in ') + ds.get('solve_ms').toFixed(1) + _t(' ms and stored ') + NS + _t(' samples, one every ') + (EVERY * H * 1000).toFixed(0) + _t(' ms. Every frame shows one stored sample.');
             ['st-solve', 'st-store'].forEach(function (id) { document.getElementById(id).classList.toggle('is-done', !ds.get('stale')); });
         }
@@ -805,7 +806,7 @@
             document.getElementById('r-E').textContent = Sim.fmt(ds.get('Eg_end') / 3.6e6, 2) + ' kWh';
             document.getElementById('r-rpm').textContent = Sim.fmt(ds.get('rpm_min'), 1) + '–' + Sim.fmt(ds.get('rpm_max'), 1) + _t(' rpm');
             document.getElementById('r-eff').textContent = Sim.fmt(ds.get('captured_pct'), 1) + ' %';
-            document.getElementById('r-bal').textContent = ds.get('balance').toExponential(1).replace('-', '−');
+            document.getElementById('r-bal').textContent = isFinite(ds.get('balance')) ? ds.get('balance').toExponential(1).replace('-', '−') : '—';   // no wind work at all: nothing to divide by
             document.getElementById('r-ms').textContent = Sim.fmt(ds.get('solve_ms'), 1) + ' ms';
             status();
         }

@@ -96,6 +96,9 @@ the 120 s run the default wind measures 1.30 m/s for $\sigma = 1.5$ m/s, as the 
 
 ## How the code computes it
 
+Since 27 December 2026 the solver described here runs only under a parameter curve. A normal Solve reads the stored run
+("How the page plays it", at the end); residuals and errors quoted here for RK4 are those of the curve runs.
+
 ### Constants and state
 
 [L555–L558](../../public/simulations/wind-turbine.html#L555-L558) hold the turbine, the controller design and the run:
@@ -520,7 +523,7 @@ Tested in headless Chromium: every example solves and plays; at 2.16 s into the 
 [tools/sims/wind_turbine.py](../../tools/sims/wind_turbine.py) runs the page's own RK4 (h = 10 ms, 120 s) for every slider setting:
 follow the wind or 8 to 21 rpm, mean wind 4 to 14 m/s, steady wind or gust, step and turbulence with 40 sizes, 342 188 runs. Stored at
 5 samples a second: ω, I, θ, E_gen, E_aero, E_wind and the air travel. The model matches the page's own run to 10⁻¹⁵; a 4-point cubic
-through the stored samples is off by at most 2·10⁻⁴ rad/s in ω over eight compared settings. About 0.6 GB in R2, one `wt_cCC.pack` and
+through the stored samples is off by at most 4.8·10⁻⁴ rad/s (0.0046 rpm) in ω over all settings. About 0.6 GB in R2, one `wt_cCC.pack` and
 `wt_cCC.idx` per controller setting. Drawn and built-in parameter curves are not stored.
 
 **How the page plays it.** `solve()` takes the slider settings. It fetches the one block that holds this run
@@ -530,3 +533,8 @@ RK4 loop described above, which now runs only under a parameter curve (the wind 
 The data panel names the run and the files read, and its checks compare against the stored samples. A file or block whose SHA-256
 differs is refused and nothing new is drawn. The walkthrough's prose still says that Solve integrates the two minutes; changing
 the walkthrough needs the owner's permission.
+
+A stored run's energy book has a tolerance of 10⁻⁴, set by the storage steps (100 J, 10⁻⁵ rad/s). Above λ ≈ 13.4 the model's
+c_p is zero; 5 760 stored runs (low wind, high target speed) have no aerodynamic energy and their balance readout is a dash.
+The Kaggle energy check skips a batch that holds such a run; the audit of 27 December recomputed the others (worst 6·10⁻¹¹).
+`tools/sims/test_stored_910.cjs` tests the stored path on every pull request.

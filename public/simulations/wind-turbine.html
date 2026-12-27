@@ -238,6 +238,7 @@
                         <p>This page uses an empirical fit to measured rotor curves due to Heier, with the blades at zero pitch,</p>
                         \[ c_p(\lambda) = c_1\left(\frac{c_2}{\lambda_i} - c_4\right)e^{-c_5/\lambda_i} + c_6\,\lambda, \qquad \frac{1}{\lambda_i} = \frac{1}{\lambda} - 0.035, \tag{5} \]
                         <p>with \(c_1 = 0.5176\), \(c_2 = 116\), \(c_4 = 5\), \(c_5 = 21\) and \(c_6 = 0.0068\). Scanning \(\lambda\) in steps of 0.001, its maximum is \(c_{p,\max} = 0.4800\) at \(\lambda_\text{opt} = 8.100\), comfortably below the Betz limit (Figure 2). One widely copied reproduction of the formula writes the last term as \(c_6\lambda_i\); that version peaks at 0.502 at \(\lambda = 8.25\) and does not match the quoted optimum, so the page uses \(c_6\lambda\).</p>
+                        <p>Above \(\lambda \approx 13.4\) the formula turns negative and the page sets \(c_p = 0\). This is a limit of the model. Ask for 21 rpm in a wind of 4 m/s (\(\lambda \approx 22\)) and nothing drives the rotor and nothing brakes it: it keeps turning, the wind does no work, and the <em>Energy balance</em> readout shows a dash because there is nothing to divide by.</p>
                         <figure class="pfig">
                             <div class="pfig__plate">
                                 <svg viewBox="0 0 720 326" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -507,7 +508,7 @@
                         <p>As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. Only a parameter curve is still solved in your browser.</p>
                         <ol>
                             <li><strong>Solve.</strong> RK4 advances the rotor speed \(\omega\) and the controller’s integral from \(t = 0\) to \(120\ \mathrm{s}\) in 12 000 steps of \(h = 10\ \mathrm{ms}\). The same steps carry the generator energy, the aerodynamic energy, the energy of the wind through the disc, the distance the air has travelled and the rotor angle \(\theta\). The run starts in balance: at the optimum speed when following the wind, or at the target speed with the generator torque equal to the wind’s. A step of 10 ms is small for this problem: the speed controller answers within seconds and the quickest wind wave has a period of 2 s, so each is cut into hundreds of steps, and RK4’s error shrinks like \(h^4\). Solving the defaults again with \(h = 5\ \mathrm{ms}\) changes the stored rotor speed by at most \(2\times10^{-11}\) rpm, and with \(h = 20\ \mathrm{ms}\) by 16 times as much, as a fourth-order method should. The method would lose its high order where the generator torque hits one of its limits, because the right-hand side has a corner there; none of the eight runs of section 7 reaches a limit.</li>
-                            <li><strong>Store.</strong> Every second state goes into the dataset: 6 001 rows of wind, speed, angle, tip-speed ratio, \(c_p\), both torques and both powers. With the default settings the energy balance (7) holds to about \(10^{-12}\).</li>
+                            <li><strong>Store.</strong> Every second state goes into the dataset: 6 001 rows of wind, speed, angle, tip-speed ratio, \(c_p\), both torques and both powers. With the default settings the energy balance (7) holds to about \(10^{-7}\) for a stored run, whose energies are kept to 100 J.</li>
                             <li><strong>Play.</strong> Each frame shows the stored row nearest to the playback time. The blades are drawn at the stored angle \(\theta\), so they turn exactly as fast as the solution says.</li>
                         </ol>
                     </section>
@@ -722,7 +723,7 @@
                 solveRun(req, { cols: unpackRun(bufs[0], Math.max(0, j)), file: name + '.pack, ' + name + '.idx', start: start });
             }).catch(function (err) {
                 if (mine !== ticket) return;
-                statusEl.textContent = _t('The stored run could not be loaded: ') + err.message;
+                statusEl.textContent = _t('The stored run could not be loaded: ') + err.message + (solved ? _t('. The figure still shows the run solved before; press Solve to try again.') : _t('. Press Solve to try again.'));
                 runStore.fail(err);
             });
         }
@@ -744,7 +745,7 @@
                 ts[n] = tn; vw[n] = vn; om[n] = w; rp[n] = w * 60 / (2 * Math.PI); th[n] = cubicAt(run.cols[2], n).v; lam[n] = w * R / vn; cpv[n] = cp(lam[n]); Eas[n] = cubicAt(run.cols[4], n).v;
                 ta[n] = tauAero(w, vn); tg[n] = tauGen(w, I, c); Pg[n] = tg[n] * w; Pa[n] = ta[n] * w; Eg[n] = cubicAt(run.cols[3], n).v; sw[n] = cubicAt(run.cols[6], n).v; Ic[n] = I; vt[n] = w * R;
             }
-            if (run) y = [run.cols[3][NK - 1], run.cols[4][NK - 1], run.cols[5][NK - 1], 0, 0];
+            if (run) { y = [run.cols[3][NK - 1], run.cols[4][NK - 1], run.cols[5][NK - 1], 0, 0]; KE0 = 0.5 * J * om[0] * om[0]; }   // the books start from the stored speed, not the unrounded one
             else for (step = 0; step <= TEND / H; step++) {
                 if (step % EVERY === 0) {
                     var v = wind(t, c);
@@ -794,7 +795,7 @@
             statusEl.classList.toggle('is-stale', ds.get('stale'));
             statusEl.textContent = ds.get('stale')
                 ? _t('A control changed. The run below is still the one for {ctrl}, {prof} wind, v₀ = {v} m/s. Press Solve to compute the new one.', { ctrl: NAMES[solved.ctrl], prof: NAMES[solved.prof], v: solved.v0.toFixed(1) })
-                : stored ? _t('Computed on Kaggle with ') + Sim.fmt(ds.get('steps'), 0) + _t(' RK4 steps, fetched and checked in ') + ds.get('solve_ms').toFixed(0) + _t(' ms: ') + NS + _t(' samples, one every ') + (EVERY * H * 1000).toFixed(0) + _t(' ms. Every frame shows one sample.')
+                : stored ? _t('Computed on Kaggle with ') + Sim.fmt(ds.get('steps'), 0) + _t(' RK4 steps, fetched and checked in ') + ds.get('solve_ms').toFixed(0) + _t(' ms: ') + NK + _t(' stored samples, one every 0.2 s, and ') + NS + _t(' drawn from them, one every ') + (EVERY * H * 1000).toFixed(0) + _t(' ms. Every frame shows one.')
                 : _t('Solved ') + Sim.fmt(ds.get('steps'), 0) + _t(' RK4 steps in ') + ds.get('solve_ms').toFixed(1) + _t(' ms and stored ') + NS + _t(' samples, one every ') + (EVERY * H * 1000).toFixed(0) + _t(' ms. Every frame shows one stored sample.');
             ['st-solve', 'st-store'].forEach(function (id) { document.getElementById(id).classList.toggle('is-done', !ds.get('stale')); });
         }
@@ -803,7 +804,7 @@
             document.getElementById('r-E').textContent = Sim.fmt(ds.get('Eg_end') / 3.6e6, 2) + ' kWh';
             document.getElementById('r-rpm').textContent = Sim.fmt(ds.get('rpm_min'), 1) + '–' + Sim.fmt(ds.get('rpm_max'), 1) + _t(' rpm');
             document.getElementById('r-eff').textContent = Sim.fmt(ds.get('captured_pct'), 1) + ' %';
-            document.getElementById('r-bal').textContent = ds.get('balance').toExponential(1).replace('-', '−');
+            document.getElementById('r-bal').textContent = isFinite(ds.get('balance')) ? ds.get('balance').toExponential(1).replace('-', '−') : '—';   // no wind work at all: nothing to divide by
             document.getElementById('r-ms').textContent = Sim.fmt(ds.get('solve_ms'), 1) + ' ms';
             status();
         }
