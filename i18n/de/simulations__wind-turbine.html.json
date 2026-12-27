@@ -686,5 +686,9 @@
  "df608e951b0c": {
   "src": "<strong>Store.</strong> Every second state goes into the dataset: 6 001 rows of wind, speed, angle, tip-speed ratio, \\(c_p\\), both torques and both powers. With the default settings the energy balance (7) holds to about \\(10^{-7}\\) for a stored run, whose energies are kept to 100 J.",
   "tr": "<strong>Speichern.</strong> Jeder zweite Zustand kommt in den Datensatz: 6 001 Zeilen mit Wind, Drehzahl, Winkel, Schnelllaufzahl, \\(c_p\\), beiden Drehmomenten und beiden Leistungen. Bei den Vorgaben gilt die Energiebilanz (7) für einen gespeicherten Lauf, dessen Energien auf 100 J gehalten werden, auf etwa \\(10^{-7}\\)."
+ },
+ "68e2c35634af": {
+  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. The four built-in curves of the panel are stored too, at all 6 001 samples; only a curve that you change yourself is still solved in your browser.",
+  "tr": "Wie in Fig. 9 wird nichts integriert, während Sie zusehen. Der Wind ist eine bekannte Funktion der Zeit, daher legt ein Druck auf <em>Solve</em> den ganzen Lauf fest. Die Läufe aller Schiebereglerstellungen wurden einmal auf Kaggle mit den folgenden Schritten berechnet und fünfmal pro Sekunde gespeichert; die Seite holt Ihren Lauf und füllt die Abtastwerte dazwischen mit einer kubischen Interpolation auf. Auch die vier eingebauten Kurven des Bedienfelds sind gespeichert, mit allen 6 001 Abtastwerten; nur eine Kurve, die Sie selbst ändern, wird noch in Ihrem Browser gelöst."
  }
 }

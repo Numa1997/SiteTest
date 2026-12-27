@@ -57,4 +57,5 @@ jobs:
         run: |
           python3 tools/sims/driven_oscillator.py "$RUNNER_TEMP/driven" > /dev/null
           WT_CTRL=0,15 python3 tools/sims/wind_turbine.py "$RUNNER_TEMP/turbine" > /dev/null
-          node tools/sims/test_stored_910.cjs "$RUNNER_TEMP/driven" "$RUNNER_TEMP/turbine"
+          python3 tools/sims/wind_turbine_curves.py "$RUNNER_TEMP/curves" > /dev/null
+          node tools/sims/test_stored_910.cjs "$RUNNER_TEMP/driven" "$RUNNER_TEMP/turbine" "$RUNNER_TEMP/curves"

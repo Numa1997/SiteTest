@@ -686,5 +686,9 @@
  "df608e951b0c": {
   "src": "<strong>Store.</strong> Every second state goes into the dataset: 6 001 rows of wind, speed, angle, tip-speed ratio, \\(c_p\\), both torques and both powers. With the default settings the energy balance (7) holds to about \\(10^{-7}\\) for a stored run, whose energies are kept to 100 J.",
   "tr": "<strong>التخزين.</strong> تدخل كل حالة ثانية في مجموعة البيانات: 6 001 صفاً للريح والسرعة والزاوية ونسبة سرعة الطرف و\\(c_p\\) والعزمين والقدرتين. ومع القيم الافتراضية يصحّ ميزان الطاقة (7) إلى نحو \\(10^{-7}\\) لحلّ مخزَّن تُحفظ طاقاته إلى 100 J."
+ },
+ "68e2c35634af": {
+  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. The four built-in curves of the panel are stored too, at all 6 001 samples; only a curve that you change yourself is still solved in your browser.",
+  "tr": "كما في الشكل 9، لا يُكامَل شيء بينما تشاهد. فالريح دالة معلومة للزمن، ولذلك يحدّد الضغط على <em>Solve</em> الحلَّ كلّه. وقد حُسبت حلول جميع أوضاع المنزلقات مرّة واحدة على Kaggle بالخطوات الواردة أدناه، وخُزّنت خمس مرّات في الثانية؛ فتجلب الصفحة حلّك وتملأ العيّنات الواقعة بينها بمنحنى تكعيبي. والمنحنيات الأربعة المدمجة في اللوحة مخزَّنة أيضاً بكل عيّناتها الـ 6 001؛ ولا يُحلّ في متصفّحك إلا منحنى تغيّره بنفسك."
  }
 }

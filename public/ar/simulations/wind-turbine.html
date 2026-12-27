@@ -30,7 +30,7 @@
 
     <link rel="stylesheet" href="../../fonts/arabic.css" />
     <script src="../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/wind-turbine.html, commit 7001a89+" />
+    <meta name="translated-from" content="English public/simulations/wind-turbine.html, commit c8f727f+" />
   </head>
 <body>
     <header class="sim-top">
@@ -507,7 +507,7 @@
 
                     <section class="psec" id="p-solve">
                         <h3><span class="psec__n">08</span>الحلّ أولًا،‏ ثم التشغيل</h3>
-                        <p>كما في الشكل 9،‏ لا يُكامَل شيء بينما تشاهد. فالريح دالة معلومة للزمن،‏ ولذلك يحدّد الضغط على <em>Solve</em> الحلَّ كلّه. وقد حُسبت حلول جميع أوضاع المنزلقات مرّة واحدة على Kaggle بالخطوات الواردة أدناه،‏ وخُزّنت خمس مرّات في الثانية؛ فتجلب الصفحة حلّك وتملأ العيّنات الواقعة بينها بمنحنى تكعيبي. ولا يبقى ما يُحلّ في متصفّحك إلا منحنى المعامل.</p>
+                        <p>كما في الشكل 9،‏ لا يُكامَل شيء بينما تشاهد. فالريح دالة معلومة للزمن،‏ ولذلك يحدّد الضغط على <em>Solve</em> الحلَّ كلّه. وقد حُسبت حلول جميع أوضاع المنزلقات مرّة واحدة على Kaggle بالخطوات الواردة أدناه،‏ وخُزّنت خمس مرّات في الثانية؛ فتجلب الصفحة حلّك وتملأ العيّنات الواقعة بينها بمنحنى تكعيبي. والمنحنيات الأربعة المدمجة في اللوحة مخزَّنة أيضاً بكل عيّناتها الـ 6 001؛ ولا يُحلّ في متصفّحك إلا منحنى تغيّره بنفسك.</p>
                         <ol>
                             <li><strong>الحلّ.</strong> تُقدِّم طريقةُ رونغه–كوتا من المرتبة الرابعة (RK4) السرعةَ الزاوية \(\omega\) وتكامل المتحكّم من \(t = 0\) إلى \(120\ \mathrm{s}\) في 12 000 خطوة طول كلٍّ منها \(h = 10\ \mathrm{ms}\). وتحمل الخطوات نفسها طاقة المولّد،‏ والطاقة الهوائية،‏ وطاقة الريح المارّة عبر القرص،‏ والمسافة التي قطعها الهواء،‏ وزاوية الدوّار \(\theta\). ويبدأ الحلّ من حالة توازن: عند السرعة المُثلى حين يتبع الدوّار الريح،‏ أو عند السرعة المرجعية حين يتساوى عزم المولّد مع عزم الريح. والخطوة ⁦10 ms⁩ صغيرة بالنسبة إلى هذه المسألة: فمتحكّم السرعة يستجيب خلال ثوانٍ،‏ وأسرع موجات الريح دورها ⁦2 s⁩،‏ فتُقطَّع كلّ منها إلى مئات الخطوات،‏ وخطأ RK4 يتناقص بالتناسب مع \(h^4\). ولو أُعيد الحلّ بالقيم الافتراضية مع \(h = 5\ \mathrm{ms}\)،‏ فإنّ سرعة الدوّار المخزّنة تتغيّر بما لا يزيد على \(2\times10^{-11}\) rpm،‏ ومع \(h = 20\ \mathrm{ms}\) بـ16 ضعفَ ذلك،‏ كما يُنتظر من طريقةٍ من المرتبة الرابعة. وتفقد الطريقةُ مرتبتها العالية حيث يبلغ عزم المولّد أحد حدوده،‏ لأنّ للطرف الأيمن من المعادلة نقطةَ انكسار هناك؛ ولا يبلغ أيٌّ من الحلول الثمانية في القسم 7 حدًّا.</li>
                             <li><strong>التخزين.</strong> تدخل كل حالة ثانية في مجموعة البيانات: 6 001 صفاً للريح والسرعة والزاوية ونسبة سرعة الطرف و⁠\(c_p\) والعزمين والقدرتين. ومع القيم الافتراضية يصحّ ميزان الطاقة (7) إلى نحو \(10^{-7}\) لحلّ مخزَّن تُحفظ طاقاته إلى ⁦100 J⁩.</li>
@@ -586,7 +586,7 @@
         ds.var('rpm_ref', [], 'float', { symbol: 'n<sub>ref</sub>', units: 'rpm', long_name: 'target rotor speed in turns per minute', computed_in: 'solve()', source: 'The rpm slider value captured with the solved run; later slider changes do not alter this stored input.', digits: 3 });
         ds.var('cp_betz', [], 'float', { symbol: 'c<sub>p,Betz</sub>', long_name: 'Betz limit, the largest share any rotor can take', computed_in: 'optimum()', formula: '16/27', digits: 5 });
         ds.var('tau0', [], 'float', { symbol: 'τ<sub>0</sub>', units: 'N m', long_name: 'generator torque that balances the rotor at the start', computed_in: 'solve()', formula: 'τ<sub>aero</sub>(ω<sub>ref</sub>, v(0))', digits: 0 });
-        ds.var('run', [], 'str', { symbol: 'run', long_name: 'the stored run the numbers of this page are read from; empty under a parameter curve', computed_in: 'scripts/blockstore.js', source: 'Computed on Kaggle, stored in Cloudflare R2.' });
+        ds.var('run', [], 'str', { symbol: 'run', long_name: 'the stored run the numbers of this page are read from; empty for a run solved in this browser', computed_in: 'scripts/blockstore.js', source: 'Computed on Kaggle, stored in Cloudflare R2.' });
         ds.var('files', [], 'str', { symbol: 'files', long_name: 'the stored files read for these settings, each block checked by SHA-256', computed_in: 'scripts/blockstore.js', source: 'A block whose size or SHA-256 differs is refused.' });
         ds.var('solve_ms', [], 'float', { symbol: 'solve time', units: 'ms', long_name: 'time the browser took to fetch and unpack the stored run, or to solve it under a parameter curve', computed_in: 'solve()', digits: 1, source: 'Measured with performance.now().' });
         ds.var('stale', [], 'bool', { symbol: 'stale', long_name: 'a control changed since the last solve', computed_in: 'markStale()' });
@@ -598,9 +598,9 @@
         ds.dim('n', NS);
         ds.coord('ts', 'n', Float64Array, { symbol: 't<sub>n</sub>', units: 's', long_name: 'time of each stored sample', computed_in: 'solve()', formula: 'n · 2h', digits: 2 });
         ds.var('vw', ['n'], Float64Array, { symbol: 'v', units: 'm/s', long_name: 'wind speed', computed_in: 'wind(), in solve()', formula: 'the chosen profile', digits: 4 });
-        ds.var('om', ['n'], Float64Array, { symbol: 'ω', units: 'rad/s', long_name: 'rotor speed, RK4 (computed on Kaggle, stored every 0.2 s)', computed_in: 'solve()', formula: 'RK4, step h', digits: 6 });
+        ds.var('om', ['n'], Float64Array, { symbol: 'ω', units: 'rad/s', long_name: 'rotor speed, RK4 (computed on Kaggle)', computed_in: 'solve()', formula: 'RK4, step h', digits: 6 });
         ds.var('rpm', ['n'], Float64Array, { symbol: 'n<sub>rot</sub>', units: 'rpm', long_name: 'rotor speed in turns per minute', computed_in: 'solve()', formula: 'ω · 60 / 2π', digits: 3 }); ds.var('rpm_set', ['n'], Float64Array, { symbol: 'n<sub>ref</sub>', units: 'rpm', long_name: 'target rotor speed at each stored sample: the slider, or the parameter curve on the target', computed_in: 'solve()', formula: 'n<sub>ref</sub>, or p(t<sub>n</sub> − t<sub>0</sub>)', digits: 4 });
-        ds.var('th', ['n'], Float64Array, { symbol: 'θ', units: 'rad', long_name: 'rotor angle, RK4 (computed on Kaggle, stored every 0.2 s)', computed_in: 'solve()', formula: '∫ ω dt', digits: 5 });
+        ds.var('th', ['n'], Float64Array, { symbol: 'θ', units: 'rad', long_name: 'rotor angle, RK4 (computed on Kaggle)', computed_in: 'solve()', formula: '∫ ω dt', digits: 5 });
         ds.var('lam', ['n'], Float64Array, { symbol: 'λ', long_name: 'tip-speed ratio', computed_in: 'solve()', formula: 'ω R / v', digits: 4 });
         ds.var('cpv', ['n'], Float64Array, { symbol: 'c<sub>p</sub>', long_name: 'power coefficient', computed_in: 'cp(), in solve()', formula: 'c<sub>p</sub>(λ)', digits: 5 });
         ds.var('ta', ['n'], Float64Array, { symbol: 'τ<sub>aero</sub>', units: 'N m', long_name: 'aerodynamic torque', computed_in: 'tauAero(), in solve()', formula: '½ ρ A v³ c<sub>p</sub>(λ) / ω', digits: 1 });
@@ -698,7 +698,22 @@
         /* a curve on the target: at every RK4 stage time t the PI law aims at ω_ref(t) = p(t − t₀) · 2π / 60 */ var ratesOf = rates; rates = function (t, w, I, c) { if (c.sw) c.wref = Sim.curve.value(c.sw, t - T0C) * 2 * Math.PI / 60; return ratesOf(t, w, I, c); };
         /* ---------- 1 solve, 2 store: two minutes of operation, before anything is drawn ---------- */
         /* The runs of every slider setting are computed once on Kaggle (tools/sims/wind_turbine.py) and stored at 5 Hz; the page fetches the one
-           you set. Only a parameter curve, which no grid can hold, is still solved here. */
+           you set. The four built-in parameter curves are stored too, unrounded at every 20 ms (tools/sims/wind_turbine_curves.py). Only a
+           curve that you changed, which no grid can hold, is still solved here. */
+        var curveStore = Sim.blocks('wind_turbine_curves', document.querySelector('.sim__grid'));
+        var BUILT = [['v0', 'gust', 8, 10.8554, 10.5], ['v0', 'rise', 7, 14, 10], ['v0', 'line', 8, 14, 60], ['rpm', 'jerk', 12, 15.5, 10]];
+        function builtin(req) {   // the key of the stored run of a built-in example, or '' when this curve is not one of them
+            var s = req.sc, i, b;
+            if (!s || s.loop) return '';
+            for (i = 0; i < BUILT.length; i++) {
+                b = BUILT[i];
+                if (s.knob !== b[0] || s.shape !== b[1] || s.a !== b[2] || s.b !== b[3] || s.T !== b[4]) continue;
+                if (b[0] === 'rpm') return req.ctrl === 'pi' && req.prof === 'steady' && req.v0 === 8 ? 'ex4_pi' : '';
+                if (req.prof !== 'curve') return '';
+                return req.ctrl === 'opt' ? 'ex' + (i + 1) + '_opt' : req.rpm === 15 ? 'ex' + (i + 1) + '_pi' : '';
+            }
+            return '';
+        }
         var runStore = Sim.blocks('wind_turbine', document.querySelector('.sim__grid')), ticket = 0, stored = null, NK = 601, NC = 7;
         var QUANTUM = [1e-5, 1e-4, 1e-4, 100, 100, 100, 1e-3];   // the columns of a stored run: omega, I, theta, E_gen, E_aero, E_wind, s_air
         function cubicAt(y, n) {   // the 4-point cubic through the stored samples (every 0.2 s) at sample n of 20 ms
@@ -714,41 +729,66 @@
             }
             return cols;
         }
-        function solve() {
-            var req = { ctrl: ctrl, prof: prof, v0: v0.value, dv: dv.value, rpm: rpm.value }, mine = ++ticket;
-            if (req.prof === 'curve' || (req.ctrl === 'pi' && sched && sched.knob === 'rpm')) { solveRun(req, null); return; }
+        function solve(after) {
+            var req = { ctrl: ctrl, prof: prof, v0: v0.value, dv: dv.value, rpm: rpm.value, sc: sched }, mine = ++ticket;
+            function done(run) { solveRun(req, run); if (after) after(); }
+            function failed(store) {
+                return function (err) {
+                    if (mine !== ticket) return;
+                    statusEl.textContent = _t('The stored run could not be loaded: ') + err.message + (solved ? _t('. The figure still shows the run solved before; press Solve to try again.') : _t('. Press Solve to try again.'));
+                    store.fail(err);
+                };
+            }
+            if (req.prof === 'curve' || (req.ctrl === 'pi' && req.sc && req.sc.knob === 'rpm')) {
+                // the knob the curve moves starts where the curve starts, wherever its slider happens to stand
+                req[req.sc.knob] = Sim.curve.value(req.sc, 0);
+                var key = builtin(req), file = 'wtc_' + key + '.bin', from = performance.now();
+                if (!key) { done(null); return; }
+                statusEl.textContent = _t('Fetching the stored run…');
+                curveStore.file(file).then(function (buf) {
+                    if (mine !== ticket) return;
+                    var cols = [], k;
+                    for (k = 0; k < NC; k++) cols.push(new Float64Array(buf, 8 * NS * k, NS));
+                    done({ full: cols, file: file, start: from });
+                }).catch(failed(curveStore));
+                return;
+            }
             var cc = req.ctrl === 'opt' ? 0 : 1 + Math.round((req.rpm - 8) / 0.5), j = req.prof === 'steady' ? -1 : Math.round(req.dv * 10) - 1;
             var kind = j < 0 ? 0 : { gust: 1, step: 2, turb: 3 }[req.prof], k = 4 * Math.round((req.v0 - 4) * 10) + kind, name = 'wt_c' + (cc < 10 ? '0' : '') + cc, start = performance.now();
             statusEl.textContent = _t('Fetching the stored run…');
             runStore.get(name + '.pack', name + '.idx', [k]).then(function (bufs) {
                 if (mine !== ticket) return;
-                solveRun(req, { cols: unpackRun(bufs[0], Math.max(0, j)), file: name + '.pack, ' + name + '.idx', start: start });
-            }).catch(function (err) {
-                if (mine !== ticket) return;
-                statusEl.textContent = _t('The stored run could not be loaded: ') + err.message + (solved ? _t('. The figure still shows the run solved before; press Solve to try again.') : _t('. Press Solve to try again.'));
-                runStore.fail(err);
-            });
+                done({ cols: unpackRun(bufs[0], Math.max(0, j)), file: name + '.pack, ' + name + '.idx', start: start });
+            }).catch(failed(runStore));
         }
         function solveRun(req, run) {
             ds.set('h', H); ds.set('steps', TEND / H);
             var start = run ? run.start : performance.now();
             var ctrl = req.ctrl, prof = req.prof, v0 = { value: req.v0 }, dv = { value: req.dv }, rpm = { value: req.rpm };   // the settings as they were when Solve was pressed
             var c = { ctrl: ctrl, prof: prof, v0: v0.value, dv: dv.value, wref: rpm.value * 2 * Math.PI / 60 };
+            c.sv = prof === 'curve' ? req.sc : null;
             c.tau0 = tauAero(c.wref, wind(0, c));
             var dtd = (tauAero(c.wref + 1e-4, c.v0) - tauAero(c.wref - 1e-4, c.v0)) / 2e-4;
             c.Kp = 2 * ZC * WN * J + dtd; c.Ki = J * WN * WN;
-            var ts = ds.alloc('ts'), vw = ds.alloc('vw'), om = ds.alloc('om'), rp = ds.alloc('rpm'), th = ds.alloc('th'), lam = ds.alloc('lam'), cpv = ds.alloc('cpv'); c.sv = c.prof === 'curve' ? sched : null; c.sw = c.ctrl === 'pi' && sched && sched.knob === 'rpm' ? sched : null; c.w0 = c.wref; var rs = ds.alloc('rpm_set');
+            var ts = ds.alloc('ts'), vw = ds.alloc('vw'), om = ds.alloc('om'), rp = ds.alloc('rpm'), th = ds.alloc('th'), lam = ds.alloc('lam'), cpv = ds.alloc('cpv'); c.sv = c.prof === 'curve' ? req.sc : null; c.sw = c.ctrl === 'pi' && req.sc && req.sc.knob === 'rpm' ? req.sc : null; c.w0 = c.wref; var rs = ds.alloc('rpm_set');
             var ta = ds.alloc('ta'), tg = ds.alloc('tg'), Pg = ds.alloc('Pg'), Pa = ds.alloc('Pa'), Eg = ds.alloc('Eg'), sw = ds.alloc('sw'), Ic = ds.alloc('Ictl'), vt = ds.alloc('vtip'), Eas = ds.alloc('Eas');
             var t = 0, w = c.ctrl === 'opt' ? ds.get('lam_opt') * wind(0, c) / R : c.wref, I = 0;
             var y = [0, 0, 0, 0, 0], n = 0, KE0 = 0.5 * J * w * w, step, j;
-            stored = run;
-            if (run) for (n = 0; n < NS; n++) {   // the integrated quantities come from the stored run; the rest follows from them by formula
+            stored = run && run.cols ? run : null;   // a run of the slider grid, kept every 0.2 s
+            var full = run && run.full;              // a built-in curve, kept at every sample of this page
+            if (full) for (n = 0; n < NS; n++) {
+                var tf = n * EVERY * H, vf = wind(tf, c); w = full[0][n]; I = full[1][n];
+                ts[n] = tf; vw[n] = vf; om[n] = w; rp[n] = w * 60 / (2 * Math.PI); th[n] = full[2][n]; lam[n] = w * R / vf; cpv[n] = cp(lam[n]); Eas[n] = full[4][n];
+                ta[n] = tauAero(w, vf); if (c.sw) c.wref = Sim.curve.value(c.sw, tf - T0C) * 2 * Math.PI / 60; tg[n] = tauGen(w, I, c); Pg[n] = tg[n] * w; Pa[n] = ta[n] * w; Eg[n] = full[3][n]; sw[n] = full[6][n]; Ic[n] = I; vt[n] = w * R;
+            }
+            if (full) { y = [full[3][NS - 1], full[4][NS - 1], full[5][NS - 1], 0, 0]; KE0 = 0.5 * J * om[0] * om[0]; }
+            if (stored) for (n = 0; n < NS; n++) {   // the integrated quantities come from the stored run; the rest follows from them by formula
                 var tn = n * EVERY * H, vn = wind(tn, c); w = cubicAt(run.cols[0], n).v; I = cubicAt(run.cols[1], n).v;
                 ts[n] = tn; vw[n] = vn; om[n] = w; rp[n] = w * 60 / (2 * Math.PI); th[n] = cubicAt(run.cols[2], n).v; lam[n] = w * R / vn; cpv[n] = cp(lam[n]); Eas[n] = cubicAt(run.cols[4], n).v;
                 ta[n] = tauAero(w, vn); tg[n] = tauGen(w, I, c); Pg[n] = tg[n] * w; Pa[n] = ta[n] * w; Eg[n] = cubicAt(run.cols[3], n).v; sw[n] = cubicAt(run.cols[6], n).v; Ic[n] = I; vt[n] = w * R;
             }
-            if (run) { y = [run.cols[3][NK - 1], run.cols[4][NK - 1], run.cols[5][NK - 1], 0, 0]; KE0 = 0.5 * J * om[0] * om[0]; }   // the books start from the stored speed, not the unrounded one
-            else for (step = 0; step <= TEND / H; step++) {
+            if (stored) { y = [run.cols[3][NK - 1], run.cols[4][NK - 1], run.cols[5][NK - 1], 0, 0]; KE0 = 0.5 * J * om[0] * om[0]; }   // the books start from the stored speed, not the unrounded one
+            if (!run) for (step = 0; step <= TEND / H; step++) {
                 if (step % EVERY === 0) {
                     var v = wind(t, c);
                     ts[n] = t; vw[n] = v; om[n] = w; rp[n] = w * 60 / (2 * Math.PI); th[n] = y[4]; lam[n] = w * R / v; cpv[n] = cp(lam[n]); Eas[n] = y[1];
@@ -779,7 +819,7 @@
             ds.set('Ea', y[1]); ds.set('Ew', y[2]); ds.set('Eg_end', y[0]); ds.set('P_mean', y[0] / TEND);
             ds.set('balance', Math.abs(y[1] - y[0] - (KE - KE0)) / y[1]);
             ds.set('solve_ms', performance.now() - start); ds.set('stale', false); ds.set('K0', KE0);
-            ds.set('run', run ? runStore.run() : ''); ds.set('files', run ? run.file : ''); solved = { ctrl: c.ctrl, prof: c.prof, v0: c.v0, dv: c.dv, rpm: rpm.value }; solved.cv = c.sv || c.sw ? JSON.stringify(sched) : ''; solved.cvKnob = solved.cv ? sched.knob : ''; storeSched(solved.cv ? sched : null);
+            ds.set('run', run ? (full ? curveStore : runStore).run() : ''); ds.set('files', run ? run.file : ''); solved = { full: !!full, ctrl: c.ctrl, prof: c.prof, v0: c.v0, dv: c.dv, rpm: rpm.value }; solved.cv = c.sv || c.sw ? JSON.stringify(req.sc) : ''; solved.cvKnob = solved.cv ? req.sc.knob : ''; storeSched(solved.cv ? req.sc : null);
             readouts();
             playT = 0;
             markStale();
@@ -798,6 +838,7 @@
             statusEl.textContent = ds.get('stale')
                 ? _t('A control changed. The run below is still the one for {ctrl}, {prof} wind, v₀ = {v} m/s. Press Solve to compute the new one.', { ctrl: NAMES[solved.ctrl], prof: NAMES[solved.prof], v: solved.v0.toFixed(1) })
                 : stored ? _t('Computed on Kaggle with ') + Sim.fmt(ds.get('steps'), 0) + _t(' RK4 steps, fetched and checked in ') + ds.get('solve_ms').toFixed(0) + _t(' ms: ') + NK + _t(' stored samples, one every 0.2 s, and ') + NS + _t(' drawn from them, one every ') + (EVERY * H * 1000).toFixed(0) + _t(' ms. Every frame shows one.')
+                : solved.full ? _t('Computed on Kaggle with ') + Sim.fmt(ds.get('steps'), 0) + _t(' RK4 steps, fetched and checked in ') + ds.get('solve_ms').toFixed(0) + _t(' ms: ') + NS + _t(' stored samples, one every ') + (EVERY * H * 1000).toFixed(0) + _t(' ms. Every frame shows one.')
                 : _t('Solved ') + Sim.fmt(ds.get('steps'), 0) + _t(' RK4 steps in ') + ds.get('solve_ms').toFixed(1) + _t(' ms and stored ') + NS + _t(' samples, one every ') + (EVERY * H * 1000).toFixed(0) + _t(' ms. Every frame shows one stored sample.');
             ['st-solve', 'st-store'].forEach(function (id) { document.getElementById(id).classList.toggle('is-done', !ds.get('stale')); });
         }
@@ -1211,9 +1252,9 @@
                 columns: ['v_now', 'rpm_now', 'P_now', 'lam_now', 'cp_now', 'th_now'], point: function () { return { what: 'rotor' }; },
                 blocked: function () { return ds.get('t_play') + 60 / ds.get('rpm_now') > TEND ? _t('the stored run ends before one more turn; press From t = 0') : null; } },
             play: function () { clk.set(true); },
-            about: _t('The two minutes of every slider setting were computed once on Kaggle with RK4 at h = 10 ms. The stored file holds ω, the controller’s memory I, θ, the energies and the air travel every 0.2 s; the page reads the samples every 20 ms from a 4-point cubic through them, and works out the wind, the torques, the powers, λ and c<sub>p</sub> from those by their formulas. Under a parameter curve the run is solved in your browser instead. Each frame draws the sample nearest to the playback time, without interpolation; the only arithmetic in the drawing turns metres, seconds, radians and watts into pixels, with the scales listed under Drawing. The blades are drawn at the stored rotor angle θ; the dashes of the air move by the stored travel ∫ v dt at 5 px per metre; the wind arrow is 6 px + 3.2 px per m/s long. The rotor disc is drawn as seen from the side at an angle, its horizontal shortened to half, so that both the turning and the wind can be seen. The charts draw about two stored samples per screen pixel.') + ' ' + _t('A parameter curve is part of the solve: it begins 30 s into the run, the solver reads it at every RK4 stage (the wind, or the target speed), and the stored v or n_ref is the curve itself. During playback the slider shows the stored value.')
+            about: _t('The two minutes of every slider setting were computed once on Kaggle with RK4 at h = 10 ms. The stored file holds ω, the controller’s memory I, θ, the energies and the air travel every 0.2 s; the page reads the samples every 20 ms from a 4-point cubic through them, and works out the wind, the torques, the powers, λ and c<sub>p</sub> from those by their formulas. The four built-in curves are stored every 20 ms and read as they are; a curve that you have changed is solved in your browser. Each frame draws the sample nearest to the playback time, without interpolation; the only arithmetic in the drawing turns metres, seconds, radians and watts into pixels, with the scales listed under Drawing. The blades are drawn at the stored rotor angle θ; the dashes of the air move by the stored travel ∫ v dt at 5 px per metre; the wind arrow is 6 px + 3.2 px per m/s long. The rotor disc is drawn as seen from the side at an angle, its horizontal shortened to half, so that both the turning and the wind can be seen. The charts draw about two stored samples per screen pixel.') + ' ' + _t('A parameter curve is part of the solve: it begins 30 s into the run, the solver reads it at every RK4 stage (the wind, or the target speed), and the stored v or n_ref is the curve itself. During playback the slider shows the stored value.')
         };
-        curve = Sim.curve({ ds: ds, after: document.querySelectorAll('.sim__grid > .panel .panel__group')[2], knobs: [{ id: 'v0', slider: v0, name: _t('Wind speed v'), symbol: 'v', units: 'm/s', digits: 1, live: function () {} }, { id: 'rpm', slider: rpm, name: _t('Target rotor speed'), symbol: 'n_ref', units: 'rpm', digits: 1, live: function () {} }], examples: [{ knob: 'v0', shape: 'gust', from: 8, to: 10.8554, T: 10.5, press: ['#ctrl button[data-v="pi"]'], set: { rpm: 15 }, name: _t('IEC operating gust, the “Mexican hat”'), why: _t('The extreme operating gust of the standard IEC 61400-1, the “Mexican hat”, as the wind. The standard (3rd edition; equation 4 in Shirzadeh, Hangan and Crawford 2020) writes it V(t) = V_hub − 0.37 V_gust sin(3πt/T)(1 − cos(2πt/T)) for 0 ≤ t ≤ T = 10.5 s, with V_gust = min{1.35(V_e1 − V_hub), 3.3 σ₁/(1 + 0.1 D/Λ₁)} and σ₁ = I_ref(0.75 V_hub + 5.6 m/s). For this rotor (D = 80 m) on a hub above 60 m (Λ₁ = 42 m), turbulence category C (I_ref = 0.12) and V_hub = 8 m/s, σ₁ = 1.392 m/s and V_gust = 3.86 m/s; the wind falls to 6.97 m/s 2.46 s into the gust, rises to b = 10.86 m/s at 5.25 s and falls again. Holding 15 rpm, the generator takes the gust at once: its power swings between 522 kW and 1.47 MW (steady wind: 754 kW), the rotor stays within 14.43–15.83 rpm and the torque peaks at 890 kN m, below its 1.2 MN m limit. Choose Follow the wind and press Solve: the rotor speeds up to 16.97 rpm and stores the gust as kinetic energy, and the power stays between 677 and 999 kW. This is the page’s own Gust wind with Δv = 3.86 m/s, which the slider can only give in steps of 0.1 m/s.') }, { knob: 'v0', shape: 'rise', from: 7, to: 14, T: 10, press: ['#ctrl button[data-v="pi"]'], set: { rpm: 15 }, name: _t('IEC coherent gust, at half size'), why: _t('The extreme coherent gust of IEC 61400-1 at half its size, as the wind. The standard (4th edition; equations 2 and 3 in Hannesdóttir et al. 2023) has the wind rise by V_cg = 15 m/s along V(t) = V_hub + ½ V_cg (1 − cos(πt/T)) in T = 10 s and stay there, while its direction turns by θ_cg = 720°/V_hub, 103° at 7 m/s. This page has no yaw, so the rotor feels only the speed, here from 7 to 14 m/s. Holding 15 rpm, the blades stall: λ falls from 8.98 to 4.49 and c_p from 0.463 to 0.199. On the way the generator’s torque touches its 1.2 MN m limit on and off from 37.8 to 40.2 s and the rotor overshoots to 15.94 rpm; then it settles at 15 rpm and 1.68 MW. The full 15 m/s gust, solved with the same code on a wind knob widened to 25 m/s, pushes the rotor past its stall: the torque stays at its limit and the rotor runs away, to 61 rpm by the end of the run. Real turbines turn their blades (pitch) long before that.') }, { knob: 'v0', shape: 'line', from: 8, to: 14, T: 60, press: ['#ctrl button[data-v="opt"]'], name: _t('Wind ramp through rated speed'), why: _t('The wind rises at a steady rate from 8 to 14 m/s in a minute, through the speed at which this rotor meets its torque limit. Following the wind, the generator brakes with K_opt ω², so λ stays near λ_opt = 8.10 (never below 7.74 on the ramp) and the power grows like v³: 757 kW at 8 m/s, 1.78 MW as the wind passes 11 m/s. In steady wind K_opt ω² reaches the 1.2 MN m limit at 12.82 m/s (24.80 rpm, 3.12 MW); on the ramp the rotor lags a little and gets there at 13.12 m/s, 51.2 s into the ramp. Above that speed a real turbine holds its power by pitching its blades (region 3). This one cannot, so the rotor keeps speeding up: 30.6 rpm, 128 m/s at the blade tips and 3.84 MW by the end of the run. Choose Hold speed and press Solve: at 15 rpm the blades stall instead, and the power levels off near 1.69 MW.') }, { knob: 'rpm', shape: 'jerk', from: 12, to: 15.5, T: 10, press: ['#ctrl button[data-v="pi"]', '#prof button[data-v="steady"]'], set: { v0: 8 }, name: _t('Target speed raised, minimum jerk'), why: _t('The target speed moves from 12 to 15.5 rpm in 10 s along the minimum-jerk curve, which starts and stops at rest. In steady 8 m/s wind 12 rpm is too slow (λ = 6.28, c_p = 0.402, 633 kW); 15.5 rpm is close to the best speed, 15.47 rpm (λ = 8.12, 757 kW). To speed the rotor up the generator must brake less, so its power dips first while the rotor takes in ½ J (ω₁² − ω₀²) = 2.11 MJ. Because the curve begins and ends at rest, the torque’s rate of change starts from zero and stays below 87 kN m/s; a straight ramp over the same 10 s makes it jump to 145 kN m/s at once. The price is speed in the middle, 1.875 times the mean rate, so the power dips to 295 kW (straight ramp: 454 kW). Over 3 s either curve is too fast: the generator would have to drive the rotor, and its torque sits at zero for 1.58 s (minimum jerk) or 1.06 s (straight ramp).') }], solve: function (sc) { if (sc.knob === 'rpm' && ctrl !== 'pi') document.querySelector('#ctrl button[data-v="pi"]').click(); sched = sc; if (sc.knob === 'v0') { prof = 'curve'; Array.prototype.forEach.call(document.querySelectorAll('#prof button'), function (x) { x.setAttribute('aria-pressed', 'false'); }); controls(); } solve(); playT = T0C - 3; }, ended: function () { sched = null; if (prof === 'curve') document.querySelector('#prof button[data-v="' + lastProf + '"]').click(); else markStale(); }, playing: function () { return clk.playing; }, play: function () { clk.set(true); }, extra: function () { return ds.get('ts')[ds.get('i_now')] < T0C ? _t('the curve begins at t = 30 s of the run') : ''; } }); Sim.data.curve = curve;
+        curve = Sim.curve({ ds: ds, after: document.querySelectorAll('.sim__grid > .panel .panel__group')[2], knobs: [{ id: 'v0', slider: v0, name: _t('Wind speed v'), symbol: 'v', units: 'm/s', digits: 1, live: function () {} }, { id: 'rpm', slider: rpm, name: _t('Target rotor speed'), symbol: 'n_ref', units: 'rpm', digits: 1, live: function () {} }], examples: [{ knob: 'v0', shape: 'gust', from: 8, to: 10.8554, T: 10.5, press: ['#ctrl button[data-v="pi"]'], set: { rpm: 15 }, name: _t('IEC operating gust, the “Mexican hat”'), why: _t('The extreme operating gust of the standard IEC 61400-1, the “Mexican hat”, as the wind. The standard (3rd edition; equation 4 in Shirzadeh, Hangan and Crawford 2020) writes it V(t) = V_hub − 0.37 V_gust sin(3πt/T)(1 − cos(2πt/T)) for 0 ≤ t ≤ T = 10.5 s, with V_gust = min{1.35(V_e1 − V_hub), 3.3 σ₁/(1 + 0.1 D/Λ₁)} and σ₁ = I_ref(0.75 V_hub + 5.6 m/s). For this rotor (D = 80 m) on a hub above 60 m (Λ₁ = 42 m), turbulence category C (I_ref = 0.12) and V_hub = 8 m/s, σ₁ = 1.392 m/s and V_gust = 3.86 m/s; the wind falls to 6.97 m/s 2.46 s into the gust, rises to b = 10.86 m/s at 5.25 s and falls again. Holding 15 rpm, the generator takes the gust at once: its power swings between 522 kW and 1.47 MW (steady wind: 754 kW), the rotor stays within 14.43–15.83 rpm and the torque peaks at 890 kN m, below its 1.2 MN m limit. Choose Follow the wind and press Solve: the rotor speeds up to 16.97 rpm and stores the gust as kinetic energy, and the power stays between 677 and 999 kW. This is the page’s own Gust wind with Δv = 3.86 m/s, which the slider can only give in steps of 0.1 m/s.') }, { knob: 'v0', shape: 'rise', from: 7, to: 14, T: 10, press: ['#ctrl button[data-v="pi"]'], set: { rpm: 15 }, name: _t('IEC coherent gust, at half size'), why: _t('The extreme coherent gust of IEC 61400-1 at half its size, as the wind. The standard (4th edition; equations 2 and 3 in Hannesdóttir et al. 2023) has the wind rise by V_cg = 15 m/s along V(t) = V_hub + ½ V_cg (1 − cos(πt/T)) in T = 10 s and stay there, while its direction turns by θ_cg = 720°/V_hub, 103° at 7 m/s. This page has no yaw, so the rotor feels only the speed, here from 7 to 14 m/s. Holding 15 rpm, the blades stall: λ falls from 8.98 to 4.49 and c_p from 0.463 to 0.199. On the way the generator’s torque touches its 1.2 MN m limit on and off from 37.8 to 40.2 s and the rotor overshoots to 15.94 rpm; then it settles at 15 rpm and 1.68 MW. The full 15 m/s gust, solved with the same code on a wind knob widened to 25 m/s, pushes the rotor past its stall: the torque stays at its limit and the rotor runs away, to 61 rpm by the end of the run. Real turbines turn their blades (pitch) long before that.') }, { knob: 'v0', shape: 'line', from: 8, to: 14, T: 60, press: ['#ctrl button[data-v="opt"]'], name: _t('Wind ramp through rated speed'), why: _t('The wind rises at a steady rate from 8 to 14 m/s in a minute, through the speed at which this rotor meets its torque limit. Following the wind, the generator brakes with K_opt ω², so λ stays near λ_opt = 8.10 (never below 7.74 on the ramp) and the power grows like v³: 757 kW at 8 m/s, 1.78 MW as the wind passes 11 m/s. In steady wind K_opt ω² reaches the 1.2 MN m limit at 12.82 m/s (24.80 rpm, 3.12 MW); on the ramp the rotor lags a little and gets there at 13.12 m/s, 51.2 s into the ramp. Above that speed a real turbine holds its power by pitching its blades (region 3). This one cannot, so the rotor keeps speeding up: 30.6 rpm, 128 m/s at the blade tips and 3.84 MW by the end of the run. Choose Hold speed and press Solve: at 15 rpm the blades stall instead, and the power levels off near 1.69 MW.') }, { knob: 'rpm', shape: 'jerk', from: 12, to: 15.5, T: 10, press: ['#ctrl button[data-v="pi"]', '#prof button[data-v="steady"]'], set: { v0: 8 }, name: _t('Target speed raised, minimum jerk'), why: _t('The target speed moves from 12 to 15.5 rpm in 10 s along the minimum-jerk curve, which starts and stops at rest. In steady 8 m/s wind 12 rpm is too slow (λ = 6.28, c_p = 0.402, 633 kW); 15.5 rpm is close to the best speed, 15.47 rpm (λ = 8.12, 757 kW). To speed the rotor up the generator must brake less, so its power dips first while the rotor takes in ½ J (ω₁² − ω₀²) = 2.11 MJ. Because the curve begins and ends at rest, the torque’s rate of change starts from zero and stays below 87 kN m/s; a straight ramp over the same 10 s makes it jump to 145 kN m/s at once. The price is speed in the middle, 1.875 times the mean rate, so the power dips to 295 kW (straight ramp: 454 kW). Over 3 s either curve is too fast: the generator would have to drive the rotor, and its torque sits at zero for 1.58 s (minimum jerk) or 1.06 s (straight ramp).') }], solve: function (sc) { if (sc.knob === 'rpm' && ctrl !== 'pi') document.querySelector('#ctrl button[data-v="pi"]').click(); sched = sc; if (sc.knob === 'v0') { prof = 'curve'; Array.prototype.forEach.call(document.querySelectorAll('#prof button'), function (x) { x.setAttribute('aria-pressed', 'false'); }); controls(); } solve(function () { playT = T0C - 3; }); }, ended: function () { sched = null; if (prof === 'curve') document.querySelector('#prof button[data-v="' + lastProf + '"]').click(); else markStale(); }, playing: function () { return clk.playing; }, play: function () { clk.set(true); }, extra: function () { return ds.get('ts')[ds.get('i_now')] < T0C ? _t('the curve begins at t = 30 s of the run') : ''; } }); Sim.data.curve = curve;
         optimum();
         solve();
         Sim.onResize(stage, function () { box.fit(); frame(); });

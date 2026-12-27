@@ -36,7 +36,7 @@
         ],
         how: { t_play: 'set', playing: 'set', K0: 'run', h: 'constant', steps: 'constant', t0c: 'constant' },
         books: [
-            { title: 'Energy', short: 'energy', note: 'The wind’s work on the rotor either goes into the generator or changes how fast the rotor turns; what is left is the rotor’s kinetic energy. A stored run keeps its energies to 100 J and its speed to 0.00001 rad/s, every 0.2 s, so its book closes to about one part in a hundred thousand.', rows: [[1, 'K0'], [1, 'Ea_now'], [-1, 'Eg_now']], total: 'K_now', residual: 'ebal_now', get tol() { return g('run') ? 1e-4 : 1e-6; } }
+            { title: 'Energy', short: 'energy', note: 'The wind’s work on the rotor either goes into the generator or changes how fast the rotor turns; what is left is the rotor’s kinetic energy. A stored run keeps its energies to 100 J and its speed to 0.00001 rad/s, every 0.2 s, so its book closes to about one part in a hundred thousand. The built-in curves are stored unrounded at every 20 ms.', rows: [[1, 'K0'], [1, 'Ea_now'], [-1, 'Eg_now']], total: 'K_now', residual: 'ebal_now', get tol() { return g('run') ? 1e-4 : 1e-6; } }
         ],
         deps: { w_ref: ['rpm_ref'], dtau_dw: ['rpm_ref', 'v0'], Kp: ['dtau_dw'], tau0: ['rpm_ref', 'v0', 'dv', 'profile', 'sc_a'], rpm_set: ['rpm_ref', 'sc_knob', 'sc_shape', 'sc_a', 'sc_b', 'sc_T', 'sc_loop', 't0c'], vw: ['profile', 'v0', 'dv', 'sc_shape', 'sc_a', 'sc_b', 'sc_T', 'sc_loop', 't0c'], K0: ['rpm_ref', 'v0', 'ctrl', 'profile'] },
         controls: { rpm: 'rpm_ref' },

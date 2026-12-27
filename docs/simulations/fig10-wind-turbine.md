@@ -524,12 +524,18 @@ Tested in headless Chromium: every example solves and plays; at 2.16 s into the 
 follow the wind or 8 to 21 rpm, mean wind 4 to 14 m/s, steady wind or gust, step and turbulence with 40 sizes, 342 188 runs. Stored at
 5 samples a second: ω, I, θ, E_gen, E_aero, E_wind and the air travel. The model matches the page's own run to 10⁻¹⁵; a 4-point cubic
 through the stored samples is off by at most 4.8·10⁻⁴ rad/s (0.0046 rpm) in ω over all settings. About 0.6 GB in R2, one `wt_cCC.pack` and
-`wt_cCC.idx` per controller setting. Drawn and built-in parameter curves are not stored.
+`wt_cCC.idx` per controller setting. The four built-in parameter curves are stored apart (below); curves that the reader changes are not.
 
 **How the page plays it.** `solve()` takes the slider settings. It fetches the one block that holds this run
 ([blockstore.js](../scripts/blockstore.md)), and `solveRun()` fills the stored arrays from a 4-point cubic through the 5 Hz samples;
 λ, c_p, the torques, the powers and the controller's parts are worked out from those states by their formulas. This replaces the
-RK4 loop described above, which now runs only under a parameter curve (the wind or the target speed as a drawn or built-in curve).
+RK4 loop described above, which now runs only under a curve that the reader has changed or drawn.
+
+**The built-in curves** (since 27 December 2026). `tools/sims/wind_turbine_curves.py` computes the four examples once: seven runs
+(examples 1 to 3 under both controllers, example 4 under "Hold speed"), ω, I, θ, E_gen, E_aero, E_wind and the air travel at all
+6 001 samples as float64, one `wtc_<key>.bin` per run, 2.4 MB in all. When the curve and the settings are those of an example
+(`builtin()` in the page), Solve fetches that file and reads it as it is; the data panel's Check reruns RK4 in the browser and
+compares. Under a curve, the knob that it moves starts at the curve's first value, wherever its slider stands.
 The data panel names the run and the files read, and its checks compare against the stored samples. A file or block whose SHA-256
 differs is refused and nothing new is drawn. The walkthrough's prose still says that Solve integrates the two minutes; changing
 the walkthrough needs the owner's permission.
