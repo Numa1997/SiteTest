@@ -1,4 +1,8 @@
 {
+ "027a7c2182f4": {
+  "src": "Each wave is evaluated at every sample, and the sum is accumulated at the same points. The page does not compute the sines itself: it reads them from a table of one period, 16 000 steps in float32, computed once on Kaggle, with a straight line between two entries. It reads the table three times per wave and sample, twice for the component curve and once for the sum: \\(3N(M+1)\\) reads, \\(8\\,556\\) per frame for the <em>Square wave</em> preset in the wide window, plus three per wave, one for the stored value at the centre of the view and two for the spectrum.",
+  "tr": "تُحسب كلّ موجة عند كلّ عيّنة، ويُراكَم المجموع عند النقاط نفسها. لا تحسب الصفحة الجيوب بنفسها: تقرؤها من جدول لدورة واحدة من 16 000 خطوة بصيغة float32، حُسب مرّة واحدة على Kaggle، بخط مستقيم بين مُدخلين. وتقرأ الجدول ثلاث مرّات لكلّ موجة وعيّنة: مرّتين للمنحنى الجزئي ومرّة للمجموع، أي \\(3N(M+1)\\) قراءة، و\\(8\\,556\\) في كلّ إطار للإعداد الجاهز <em>موجة مربّعة</em> في النافذة العريضة، إضافةً إلى ثلاث قراءات لكلّ موجة: واحدة للقيمة المخزّنة في وسط المشهد واثنتان للطيف."
+ },
  "0436b85fb607": {
   "src": "Fig. 6 · superposition · Fourier analysis",
   "tr": "الشكل 6 · التراكب · تحليل فورييه"
@@ -6,6 +10,10 @@
  "060b42cf8509": {
   "src": "1 wave",
   "tr": "1 موجة"
+ },
+ "095c5759fcad": {
+  "src": "Beats come from two frequencies which are almost equal. We now take the opposite case, frequencies which are exact whole-number multiples of one fundamental. Here there is a puzzle. A sine has no corner anywhere and no flat piece, and a sum of four sines has none either. Can smooth curves of this kind build a shape which jumps?",
+  "tr": "تنشأ الضربات من ترددين يكادان يتساويان. ونأخذ الآن الحالة المعاكسة، ترددات هي مضاعفات صحيحة تماماً لتردد أساسي واحد. وهنا لغز. ليس للدالة الجيبية زاوية في أي مكان ولا قطعة مستوية، ولا لمجموع أربع دوال جيبية. فهل تستطيع منحنيات ملساء كهذه أن تبني شكلاً يقفز؟"
  },
  "09bc0084f3fb": {
   "src": "Square wave",
@@ -15,6 +23,10 @@
   "src": "<span>4</span>Beats",
   "tr": "<span>4</span>الضربات"
  },
+ "118436163cfd": {
+  "src": "We begin with the clothes line itself. Let \\(\\mu\\) be its mass per metre and \\(F\\) the tension in it, and look at the short piece between \\(X\\) and \\(X + \\mathrm{d}X,\\) here with \\(X\\) in metres. Its two neighbours pull on it, each along the direction of the line at that end. As long as the slopes are small, the upward part of each pull is the tension times the slope, so the two nearly cancel, and what is left over is the tension times the change of slope:",
+  "tr": "نبدأ بحبل الغسيل نفسه. لتكن \\(\\mu\\) كتلته لكل متر و\\(F\\) قوة الشد فيه، ولننظر إلى القطعة القصيرة بين \\(X\\) و\\(X + \\mathrm{d}X,\\) و\\(X\\) هنا بالمتر. يشدّها جارتاها، كلٌّ في اتجاه الحبل عند ذلك الطرف. ما دامت الميول صغيرة، فالمركبة الرأسية لكل شدّ هي قوة الشد مضروبة في الميل، فتكاد المركبتان تلغي إحداهما الأخرى، ويبقى قوة الشد مضروبة في تغيّر الميل:"
+ },
  "12aafda0ef58": {
   "src": "Beats",
   "tr": "الضربات"
@@ -22,6 +34,10 @@
  "1379c57d17af": {
   "src": "That slow pulsing is called a <em>beat</em>. If one string vibrates 110 times a second and the other 111 times, they fall out of step and back into step once every second, and you hear one swell per second. The air does nothing clever: each string sends out its own wave, and at your ear the air simply moves by the sum of the two.",
   "tr": "يُسمّى هذا النبض البطيء <em>الضربةَ</em>. إذا اهتزّ وتر 110 مرات في الثانية، والآخر 111 مرة، فإنهما يختلفان في الطور ثم يتّفقان مرة واحدة في كلّ ثانية، فتسمع تعاظمًا واحدًا للصوت في كلّ ثانية. وليس في سلوك الهواء أيّ حيلة: كلّ وتر يُرسل موجته الخاصّة، وعند أذنك يتحرّك الهواء ببساطة بمقدار مجموع الموجتين."
+ },
+ "149993f34e88": {
+  "src": "Each sine read from the table is within \\(5\\times10^{-8}\\) of the true value, so a wave of \\(40\\ \\mathrm{px}\\) is within \\(0.000002\\ \\mathrm{px}\\) of (1). The only approximation that can be seen is in the drawing: the curve is a chain of straight segments between samples, and a chord cuts under a crest by about \\(A k^2\\,\\Delta X^2/8,\\) with \\(\\Delta X\\) the sample spacing. For the shortest wave the sliders allow, Frequency 3 with \\(\\lambda = 66.7\\ \\mathrm{px},\\) at the full amplitude of \\(40\\ \\mathrm{px},\\) that is \\(0.06\\ \\mathrm{px}\\) in the wide window and \\(0.32\\ \\mathrm{px}\\) on the phone, where about 25 samples still cover each wavelength. The same small gap can make the peak readout fall slightly short of the true crest. The spectrum is not measured from the curve at all: it is computed from the slider values with (17). The page writes the quantities used here, among them \\(t,\\) \\(\\Delta t,\\) \\(M,\\) \\(\\Delta X\\) and the peak, into its data store at the line that computes them, and the <em>Data</em> panel at the edge of the screen lists them.",
+  "tr": "كلّ جيب يُقرأ من الجدول يبتعد عن القيمة الحقيقية بأقل من \\(5\\times10^{-8}\\)، فالموجة التي سعتها \\(40\\ \\mathrm{px}\\) تبتعد عن (1) بأقل من \\(0.000002\\ \\mathrm{px}\\). والتقريب الوحيد الذي يُرى يقع في الرسم: فالمنحنى سلسلة من القطع المستقيمة بين العيّنات، وكلّ قطعة منها تمرّ تحت القمّة بنحو \\(A k^2\\,\\Delta X^2/8,\\) حيث \\(\\Delta X\\) تباعد العيّنات. وبالنسبة إلى أقصر موجة تسمح بها المنزلقات، أي التردد 3 مع \\(\\lambda = 66.7\\ \\mathrm{px},\\) عند السعة الكاملة \\(40\\ \\mathrm{px},\\) يبلغ ذلك \\(0.06\\ \\mathrm{px}\\) في النافذة العريضة و\\(0.32\\ \\mathrm{px}\\) على الهاتف، حيث ما زالت نحو 25 عيّنة تغطّي كلّ طول موجة. وقد تجعل الفجوة الصغيرة نفسها قراءةَ القيمة القصوى تقصر قليلًا عن القمّة الحقيقية. ولا يُقاس الطيف من المنحنى أصلًا، بل يُحسب من قيم المنزلقات بالمعادلة (17). وتكتب الصفحة الكمّيات المستعملة هنا، ومنها \\(t,\\) \\(\\Delta t,\\) \\(M,\\) \\(\\Delta X\\) والقيمة القصوى، في مخزن بياناتها عند السطر الذي يحسبها، وتسردها <em>لوحة البيانات</em> عند حافة الشاشة."
  },
  "14a2f9ce51c5": {
   "src": "Numa Koudsie · for school students and first- and second-year undergraduates",
@@ -43,6 +59,10 @@
   "src": "Give both waves the same amplitude \\(A\\) and write their phases as \\(a = k_1X - \\omega_1 t + \\varphi_1\\) and \\(b = k_2X - \\omega_2 t + \\varphi_2.\\) The sum-to-product identity of trigonometry turns the sum into a product,",
   "tr": "لتكن للموجتين السعة نفسها \\(A\\)، ولنكتب طوريهما \\(a = k_1X - \\omega_1 t + \\varphi_1\\) و\\(b = k_2X - \\omega_2 t + \\varphi_2.\\) إنّ متطابقة حساب المثلّثات التي تحوّل مجموع جيبين إلى جداء تجعل هذا المجموع جداءً،"
  },
+ "1e3e92ada855": {
+  "src": "Two people walk side by side, one taking slightly quicker steps than the other. For a while their feet strike the ground together, then they strike in turn, then together again. Two waves of slightly different frequency do the same: their crests drift in and out of step, and the sum swells and fades. This is the guitarist’s beat.",
+  "tr": "يمشي شخصان جنباً إلى جنب، وخطوات أحدهما أسرع قليلاً من خطوات الآخر. تضرب أقدامهما الأرض معاً مدةً، ثم بالتناوب، ثم معاً من جديد. وتفعل موجتان متقاربتا التردد الشيء نفسه: تدخل قممهما في التوافق وتخرج منه، فيتضخم المجموع ويخفت. هذه ضربة عازف الغيتار."
+ },
  "1fb5e3e1331f": {
   "src": "In step, \\(\\varphi_1 = \\varphi_2,\\) the amplitudes add: \\(C = A_1 + A_2.\\) Half a turn apart, \\(\\varphi_2 - \\varphi_1 = \\pi,\\) they subtract: \\(C = |A_1 - A_2|,\\) and two equal waves cancel completely. That is the noise-cancelling headphone, and you can build one on the page. Press <em>One wave</em>, then <em>Add wave +</em>. The new wave is a copy of the first (Amplitude \\(20\\ \\mathrm{px},\\) Frequency 1.00, Speed 1×), the sum doubles to \\(40\\ \\mathrm{px},\\) and the spectrum shows a single stem of \\(40\\ \\mathrm{px}.\\) Now drag the <em>Phase</em> of Wave 2 to \\(1.00\\,\\pi.\\) The slider moves in steps of \\(0.05\\ \\mathrm{rad},\\) and its nearest step to \\(\\pi,\\) \\(3.15\\ \\mathrm{rad},\\) misses by \\(0.0084\\ \\mathrm{rad}.\\) By (6) the sum is then a wave of amplitude \\(0.17\\ \\mathrm{px},\\) and <em>Peak |y| on screen</em> reads \\(0.2\\ \\mathrm{px}.\\) A real headphone meets the same limit: it cancels only as well as it can match the phase.",
   "tr": "إذا كانت الموجتان متّفقتين في الطور، \\(\\varphi_1 = \\varphi_2,\\) جُمعت السعتان: \\(C = A_1 + A_2.\\) وإذا كانتا على بُعد نصف دورة، \\(\\varphi_2 - \\varphi_1 = \\pi,\\) طُرحت إحداهما من الأخرى: \\(C = |A_1 - A_2|,\\) فتُلغي موجتان متساويتان إحداهما الأخرى تمامًا. وهذا هو مبدأ سمّاعة الرأس المانعة للضجيج، ويمكنك أن تبني واحدة منها على هذه الصفحة. اضغط <em>موجة واحدة</em>، ثم <em>أضف موجة +</em>. الموجة الجديدة نسخة من الأولى (السعة \\(20\\ \\mathrm{px},\\) التردد 1.00، السرعة 1×)، فيتضاعف المجموع إلى \\(40\\ \\mathrm{px},\\) ويُظهر الطيف ساقًا واحدة بارتفاع \\(40\\ \\mathrm{px}.\\) والآن اسحب <em>الطور</em> للموجة 2 حتى \\(1.00\\,\\pi.\\) يتحرّك المنزلق بخطوات مقدارها \\(0.05\\ \\mathrm{rad},\\) وأقرب خطوة له إلى \\(\\pi,\\) وهي \\(3.15\\ \\mathrm{rad},\\) تخطئها بمقدار \\(0.0084\\ \\mathrm{rad}.\\) وعندئذ يصبح المجموع، بحسب (6)، موجةً سعتها \\(0.17\\ \\mathrm{px},\\) وتُظهر <em>القيمة القصوى لـ |y| على الشاشة</em> القيمة \\(0.2\\ \\mathrm{px}.\\) وسمّاعة الرأس الحقيقية تواجه الحدّ نفسه: فهي لا تُلغي الضجيج إلّا بقدر ما تستطيع مطابقة الطور."
@@ -50,6 +70,10 @@
  "26a3c7059c01": {
   "src": "3 (no Wave 4)",
   "tr": "3 (بلا الموجة 4)"
+ },
+ "2ad84519571b": {
+  "src": "We still owe the source of the numbers \\(4/(n\\pi).\\) Suppose a function \\(F(x)\\) of period \\(2\\pi\\) can be written as the series in the box. To find one coefficient, say \\(b_m,\\) we need a way to make all the other terms disappear, and the sines and cosines themselves provide it. Over a full period, for whole numbers \\(m, n \\ge 1,\\)",
+  "tr": "ما زلنا مدينين ببيان مصدر الأعداد \\(4/(n\\pi).\\) لنفترض أن دالة \\(F(x)\\) دورها \\(2\\pi\\) يمكن كتابتها بالمتسلسلة التي في الإطار. لإيجاد معامل واحد، وليكن \\(b_m,\\) نحتاج إلى وسيلة تُخفي بقية الحدود كلها، والدوال الجيبية وجيب التمام نفسها توفرها. على دور كامل، ولأعداد صحيحة \\(m, n \\ge 1,\\)"
  },
  "2e7f7fd2d878": {
   "src": "<span>6</span>The spectrum",
@@ -70,6 +94,10 @@
  "35ab2bdbf0f0": {
   "src": "<span class=\"psub__n\">5.2</span>The overshoot that never shrinks<span class=\"star\" title=\"heavier mathematics\">★</span>",
   "tr": "<span class=\"psub__n\">5.2</span>التجاوز الذي لا ينكمش<span class=\"star\" title=\"heavier mathematics\">★</span>"
+ },
+ "37c55bd57f8d": {
+  "src": "Press <em>Square wave</em> and look. The preset adds four waves with Frequencies 0.4, 1.2, 2.0 and 2.8, the first, third, fifth and seventh multiples of 0.4, and Amplitudes \\(30/n\\ \\mathrm{px}\\) for \\(n = 1, 3, 5, 7{:}\\) 30, 10, 6 and \\(4.3\\ \\mathrm{px},\\) the last rounded from \\(30/7 = 4.29.\\) All four have Phase 0 and Speed 1×. Already with four terms we see a flat-topped wave which jumps between two levels. The reason is Fourier’s series for the square wave \\(\\operatorname{sq}(x),\\) which equals \\(+1\\) for \\(0 < x < \\pi\\) and \\(-1\\) for \\(-\\pi < x < 0\\) and repeats every \\(2\\pi{:}\\)",
+  "tr": "اضغط <em>Square wave</em> وانظر. يجمع الإعداد المسبق أربع موجات تردداتها 0.4 و1.2 و2.0 و2.8، وهي المضاعفات الأول والثالث والخامس والسابع للعدد 0.4، وسعاتها \\(30/n\\ \\mathrm{px}\\) حيث \\(n = 1, 3, 5, 7{:}\\) وهي 30 و10 و6 و\\(4.3\\ \\mathrm{px},\\) والأخيرة مقرّبة من \\(30/7 = 4.29.\\) وللأربع جميعاً طور 0 وسرعة 1×. وبأربعة حدود فقط نرى موجة مسطّحة القمة تقفز بين مستويين. والسبب متسلسلة فورييه للموجة المربّعة \\(\\operatorname{sq}(x),\\) التي تساوي \\(+1\\) حين \\(0 < x < \\pi\\) و\\(-1\\) حين \\(-\\pi < x < 0\\) وتتكرر كل \\(2\\pi{:}\\)"
  },
  "3824b0b0c157": {
   "src": "This is the wave equation. For a string it says that each small piece accelerates in proportion to how sharply the string is bent there: Newton’s second law, with the tension supplying the force. When all the waves have the same speed \\(v,\\) they obey the same equation, \\(\\mathcal{L}y = 0\\) with \\(\\mathcal{L} = \\partial_t^2 - v^2\\,\\partial_X^2.\\) The derivative of a sum is the sum of the derivatives, so for any numbers \\(a\\) and \\(b\\)",
@@ -107,6 +135,10 @@
   "src": "Differentiate (1) twice. A sine differentiated twice comes back as minus itself, times \\(\\omega_i^2\\) if we differentiate in time and \\(k_i^2\\) if we differentiate in space, so",
   "tr": "نشتقّ (1) مرّتين. الجيب إذا اشتُقّ مرّتين يعود بإشارة معكوسة، مضروبًا في \\(\\omega_i^2\\) إذا اشتقَقنا بالنسبة إلى الزمن، وفي \\(k_i^2\\) إذا اشتقَقنا بالنسبة إلى المكان، فيكون"
  },
+ "429021fd06d0": {
+  "src": "We do not have to solve the wave equation step by step, since (1) gives every wave at every place and time directly and the page simply evaluates it. Each frame does the following.",
+  "tr": "لا نحتاج إلى حل معادلة الموجة خطوة خطوة، لأن (1) تعطي كل موجة في كل موضع وزمن مباشرةً، والصفحة تكتفي بحسابها. وفي كل إطار يحدث ما يلي."
+ },
  "43a781ba8de6": {
   "src": "R. P. Feynman, R. B. Leighton and M. Sands, <em>The Feynman Lectures on Physics</em>, Volume I, Addison-Wesley, 1963: chapters <a href=\"https://www.feynmanlectures.caltech.edu/I_48.html\">48 (Beats)</a> and <a href=\"https://www.feynmanlectures.caltech.edu/I_50.html\">50 (Harmonics)</a>, free in the Caltech online edition.",
   "tr": "R. P. Feynman وR. B. Leighton وM. Sands، <em>The Feynman Lectures on Physics</em>، المجلّد الأوّل، Addison-Wesley، 1963: الفصلان <a href=\"https://www.feynmanlectures.caltech.edu/I_48.html\">48 (Beats)</a> و<a href=\"https://www.feynmanlectures.caltech.edu/I_50.html\">50 (Harmonics)</a>، متاحان مجّانًا في النسخة الإلكترونية من Caltech."
@@ -131,9 +163,17 @@
   "src": "With equal speeds, \\(s_1 = s_2 = s,\\) both reduce to \\(200\\,s\\ \\mathrm{px/s}{:}\\) envelope and carrier move together and the whole pattern slides along unchanged. With different speeds they part company, and the envelope can even run backwards (Exercise 4.1). In the limit of close frequencies, \\(\\Delta\\omega/\\Delta k\\) becomes the derivative \\(v_\\text{g} = \\mathrm{d}\\omega/\\mathrm{d}k,\\) the <em>group velocity</em>. It is the speed of a long, slowly varying envelope, built from a narrow band of wavelengths, in a medium whose dispersion relation \\(\\omega(k)\\) fixes the frequency of each wavelength; for waves that lose no energy it is also the speed at which the energy, and any slow signal, travels. On this bench, though, there is no medium: you choose each wave’s speed by hand, nothing carries energy, and the envelope’s speed follows only from the two pairs \\((k, \\omega)\\) you set. That is why it can run backwards faster than either wave. A real medium could show the same envelope only if its \\(\\omega(k)\\) fell with \\(k\\) there, and then the energy would travel backwards with it. On deep water, for example, \\(\\omega = \\sqrt{gk}\\) with \\(g = 9.81\\ \\mathrm{m/s^2},\\) so \\(v_\\text{g}\\) is exactly half the phase speed: in a group of ocean swell, new crests appear at the back, run forward through the group and die out at the front.",
   "tr": "عند تساوي السرعات، \\(s_1 = s_2 = s,\\) تؤول كلتا السرعتين إلى \\(200\\,s\\ \\mathrm{px/s}{:}\\) فالمغلّف والحامل يتحرّكان معًا، وينزلق النمط كلّه دون تغيير. أمّا عند اختلاف السرعات فيفترقان، بل قد يسير المغلّف إلى الخلف (التمرين 4.1). وفي حدّ الترددات المتقاربة يصبح \\(\\Delta\\omega/\\Delta k\\) المشتقّةَ \\(v_\\text{g} = \\mathrm{d}\\omega/\\mathrm{d}k,\\) وهي <em>سرعة المجموعة</em>. وهي سرعة مغلّفٍ طويل بطيء التغيّر، مبنيّ من نطاق ضيّق من أطوال الموجات، في وسط تحدّد علاقةُ التشتّت \\(\\omega(k)\\) فيه تردّدَ كلّ طول موجة؛ وبالنسبة إلى الأمواج التي لا تفقد طاقة، هي أيضًا السرعة التي تنتقل بها الطاقة وأيّ إشارة بطيئة. لكن لا وسط على هذه المنضدة: فأنت تختار سرعة كلّ موجة بيدك، ولا شيء يحمل الطاقة، وسرعة المغلّف تتحدّد بالزوجين \\((k, \\omega)\\) اللذين تضبطهما وحدهما. ولهذا يمكن أن يسير إلى الخلف أسرع من أيٍّ من الموجتين. ولا يمكن لوسط حقيقي أن يُظهر المغلّف نفسه إلا إذا تناقص \\(\\omega(k)\\) فيه مع \\(k\\) في ذلك المجال، وعندئذ تنتقل الطاقة معه إلى الخلف. وعلى الماء العميق مثلًا، \\(\\omega = \\sqrt{gk}\\) مع \\(g = 9.81\\ \\mathrm{m/s^2},\\) فتكون \\(v_\\text{g}\\) نصف سرعة الطور تمامًا: في مجموعة من أمواج المحيط تظهر قمم جديدة في مؤخّرتها، وتسير إلى الأمام عبرها ثم تتلاشى عند مقدّمتها."
  },
+ "4a617de87ef4": {
+  "src": "Finally, we should be clear about what has been measured. The numbers for amplitudes, beats and the overshoot are computations from the formulas above, and no sound was recorded for this note. The only measurements are those of the page itself, such as the width of the plot in a browser window.",
+  "tr": "أخيراً، ينبغي أن نوضّح ما الذي قيس. الأعداد الخاصة بالسعات والضربات والتجاوز حسابات من الصيغ أعلاه، ولم يُسجَّل أي صوت لهذا النص. القياسات الوحيدة هي قياسات الصفحة نفسها، مثل عرض الرسم في نافذة المتصفح."
+ },
  "4a81ec85f9b8": {
   "src": "<span>9</span>What the model leaves out",
   "tr": "<span>9</span>ما يغفله النموذج"
+ },
+ "4fcc9ba4c6dc": {
+  "src": "This is the <em>wave equation</em>. When all the waves have the same speed \\(v,\\) they obey the same one, \\(\\mathcal{L}y = 0\\) with \\(\\mathcal{L} = \\partial_t^2 - v^2\\,\\partial_X^2.\\) The derivative of a sum is the sum of the derivatives, so for any numbers \\(a\\) and \\(b\\)",
+  "tr": "هذه هي <em>معادلة الموجة</em>. حين تكون لكل الموجات السرعة \\(v\\) نفسها فإنها تخضع للمعادلة نفسها، \\(\\mathcal{L}y = 0\\) حيث \\(\\mathcal{L} = \\partial_t^2 - v^2\\,\\partial_X^2.\\) ومشتقة المجموع هي مجموع المشتقات، فلأي عددين \\(a\\) و\\(b\\)"
  },
  "50aa21524b2b": {
   "src": "<span class=\"psub__n\">3.1</span>Two waves of one frequency make one wave",
@@ -219,6 +259,10 @@
   "src": "Pause",
   "tr": "إيقاف مؤقّت"
  },
+ "7a7a05b2fc07": {
+  "src": "Energy counts the harmonics differently, which at first is surprising. On the string above, a piece of length \\(\\mathrm{d}X\\) moving with the velocity \\(\\partial y/\\partial t\\) has the kinetic energy \\(\\tfrac12\\mu\\,\\mathrm{d}X\\,(\\partial y/\\partial t)^2.\\) A tilted piece is also longer than a flat one, \\(\\sqrt{1 + (\\partial y/\\partial X)^2}\\,\\mathrm{d}X \\approx \\mathrm{d}X + \\tfrac12(\\partial y/\\partial X)^2\\,\\mathrm{d}X,\\) and stretching it by the extra length against the tension \\(F\\) costs \\(\\tfrac12 F\\,(\\partial y/\\partial X)^2\\,\\mathrm{d}X.\\) For a wave running one way, \\(\\partial y/\\partial t = -v\\,\\partial y/\\partial X\\) and \\(F = \\mu v^2,\\) so the two are equal. A harmonic swings each point with a velocity of amplitude \\(\\omega_n A_n,\\) so its mean kinetic energy per length is \\(\\tfrac14\\mu\\,\\omega_n^2 A_n^2\\) and its total twice that; the cross terms average away as in (18), and the mean energy per length is \\(\\overline e = \\tfrac12\\mu\\sum_n \\omega_n^2 A_n^2.\\) The fast harmonics weigh more because they move faster. For a square wave \\(A_n \\propto 1/n\\) and \\(\\omega_n \\propto n,\\) so every odd harmonic carries the same energy (in the preset too, to within \\(0.7\\ \\%\\)) and the endless sum diverges: a string with true vertical steps would hold infinite energy in this small-slope model, though its mean square is only \\(H^2.\\) Hence the \\(95\\ \\%\\) above says how close the preset’s shape comes to the square wave, and nothing about the share of a string’s energy it would carry.",
+  "tr": "تحسب الطاقة التوافقيات حساباً مختلفاً، وهذا مفاجئ أول الأمر. على الحبل أعلاه، للقطعة التي طولها \\(\\mathrm{d}X\\) وتتحرك بالسرعة \\(\\partial y/\\partial t\\) طاقة حركية \\(\\tfrac12\\mu\\,\\mathrm{d}X\\,(\\partial y/\\partial t)^2.\\) والقطعة المائلة أطول من المستوية، \\(\\sqrt{1 + (\\partial y/\\partial X)^2}\\,\\mathrm{d}X \\approx \\mathrm{d}X + \\tfrac12(\\partial y/\\partial X)^2\\,\\mathrm{d}X,\\) ومطّها بهذا الطول الزائد ضد قوة الشد \\(F\\) يكلّف \\(\\tfrac12 F\\,(\\partial y/\\partial X)^2\\,\\mathrm{d}X.\\) لموجة تجري في اتجاه واحد \\(\\partial y/\\partial t = -v\\,\\partial y/\\partial X\\) و\\(F = \\mu v^2,\\) فالطاقتان متساويتان. التوافقية تؤرجح كل نقطة بسعة سرعة \\(\\omega_n A_n,\\) فمتوسط طاقتها الحركية لكل طول \\(\\tfrac14\\mu\\,\\omega_n^2 A_n^2\\) وطاقتها الكلية ضعف ذلك؛ وتتلاشى الحدود المتقاطعة في المتوسط كما في (18)، ومتوسط الطاقة لكل طول \\(\\overline e = \\tfrac12\\mu\\sum_n \\omega_n^2 A_n^2.\\) التوافقيات السريعة أثقل وزناً لأنها تتحرك أسرع. وللموجة المربّعة \\(A_n \\propto 1/n\\) و\\(\\omega_n \\propto n,\\) فتحمل كل توافقية فردية الطاقة نفسها (وكذلك في الإعداد المسبق بدقة \\(0.7\\ \\%\\)) ويتباعد المجموع اللانهائي: الوتر ذو الدرجات الرأسية الحقيقية يحمل في نموذج الميول الصغيرة هذا طاقة لانهائية، مع أن متوسط مربّعه ليس إلا \\(H^2.\\) فالـ\\(95\\ \\%\\) أعلاه تقول إذن إلى أي حد يقترب شكل الإعداد المسبق من الموجة المربّعة، ولا تقول شيئاً عن نصيبه من طاقة وتر."
+ },
  "7d252cd594b3": {
   "src": "All simulations ↑",
   "tr": "جميع المحاكاة ↑"
@@ -250,6 +294,10 @@
  "8615e651d62f": {
   "src": "The square wave is odd, \\(\\operatorname{sq}(-x) = -\\operatorname{sq}(x),\\) so all its cosine coefficients vanish, and the integrand in (13) is even, so the integral is twice that from 0 to \\(\\pi,\\) where \\(\\operatorname{sq} = 1{:}\\)",
   "tr": "الموجة المربّعة فردية، \\(\\operatorname{sq}(-x) = -\\operatorname{sq}(x),\\) فتتلاشى كلّ معاملات جيب التمام فيها، والمُكامل في (13) زوجي، فيكون التكامل ضعفَ التكامل من 0 إلى \\(\\pi,\\) حيث \\(\\operatorname{sq} = 1{:}\\)"
+ },
+ "863843eb109f": {
+  "src": "Take two waves which share both Frequency and Speed. Then they share \\(\\theta = kX - \\omega t\\) and differ only in amplitude and phase, and we will find that their sum is again a single sine of the same frequency. The neatest way to see this uses complex numbers: \\(\\sin\\alpha\\) is the imaginary part of \\(e^{\\mathrm{i}\\alpha} = \\cos\\alpha + \\mathrm{i}\\sin\\alpha,\\) with \\(\\mathrm{i}^2 = -1,\\) so",
+  "tr": "لنأخذ موجتين لهما التردد والسرعة نفسهما. عندئذ تشتركان في \\(\\theta = kX - \\omega t\\) ولا تختلفان إلا في السعة والطور، وسنجد أن مجموعهما دالة جيبية واحدة أيضاً بالتردد نفسه. أجمل طريقة لرؤية ذلك تستعمل الأعداد المركبة: \\(\\sin\\alpha\\) هو الجزء التخيلي من \\(e^{\\mathrm{i}\\alpha} = \\cos\\alpha + \\mathrm{i}\\sin\\alpha,\\) حيث \\(\\mathrm{i}^2 = -1,\\) ولذلك"
  },
  "8716854255ac": {
   "src": "<i>ν</i> from 0 to 6 Hz",
@@ -287,6 +335,10 @@
   "src": "Section 5.1 derives it. With \\(x = 2\\pi \\times 0.4\\,(X/200 - t),\\) the term \\(\\sin nx\\) is exactly the page’s wave of Frequency \\(0.4\\,n,\\) and the amplitudes \\(30/n\\) are those of (10) multiplied by a height \\(H\\) with \\(4H/\\pi = 30\\ \\mathrm{px}{:}\\)",
   "tr": "يشتقّ القسم 5.1 ذلك. مع \\(x = 2\\pi \\times 0.4\\,(X/200 - t),\\) يكون الحدّ \\(\\sin nx\\) تمامًا موجةَ الصفحة ذات التردد \\(0.4\\,n,\\) والسعات \\(30/n\\) هي سعات (10) مضروبةً في ارتفاع \\(H\\) حيث \\(4H/\\pi = 30\\ \\mathrm{px}{:}\\)"
  },
+ "97376e6fd609": {
+  "src": "On the workbench above we can try all of this with up to six waves. The lower half of the plot shows the ingredients, the upper half their sum, and the spectrum underneath says what is in the mix.",
+  "tr": "على طاولة العمل أعلاه يمكننا تجريب هذا كله بما يصل إلى ست موجات. يُظهر النصف السفلي من الرسم المكوّنات، والنصف العلوي مجموعها، ويقول الطيف في الأسفل ما الذي في المزيج."
+ },
  "97ec8ab1959a": {
   "src": "<b>Abstract.</b> Every sound that reaches your ear is many waves at once, and the air carries them by simply adding them up. This note shows why adding is allowed and what sums of sines can build: the slow throb of beats that guitarists tune by, the near-silence inside a noise-cancelling headphone, and a square wave assembled from odd harmonics, with an overshoot at its corners that no number of terms removes. It then explains the spectrum below the plot, the list of frequencies a wave contains, which is also how your inner ear takes a sound apart, and how the page computes and draws every curve. Subsections marked ★ carry the heavier mathematics and can be skipped on a first reading without losing the thread.",
   "tr": "<b>الملخّص.</b> كلّ صوت يصل إلى أذنك هو أمواج كثيرة في آن واحد، والهواء ينقلها بأن يجمعها ببساطة. تبيّن هذه المذكّرة لماذا يُسمح بالجمع، وما الذي يمكن أن تبنيه مجاميع الجيوب: الخفقان البطيء للضربات التي يضبط عليها عازفو الغيتار آلاتهم، والصمت شبه التام داخل سمّاعة الرأس المانعة للضجيج، وموجة مربّعة تُبنى من توافقيات فردية، مع تجاوز عند زواياها لا يُزيله أيّ عدد من الحدود. ثم تشرح الطيف الموجود أسفل الرسم، أي قائمة الترددات التي تحويها الموجة، وهو أيضًا ما تفعله أذنك الداخلية حين تفكّك الصوت، وكيف تحسب الصفحة كلّ منحنًى وترسمه. الأقسام المعلّمة بـ ★ تحوي الرياضيات الأثقل، ويمكن تخطّيها عند القراءة الأولى دون أن يضيع تسلسل الأفكار."
@@ -294,6 +346,10 @@
  "98ac15eeb354": {
   "src": "The view is \\(800\\ \\mathrm{px}\\) wide, so it always holds \\(4 f_i\\) wavelengths: four for the default Frequency 1, whatever the size of your screen.",
   "tr": "عرض المشهد \\(800\\ \\mathrm{px}\\)، فهو يحوي دائمًا \\(4 f_i\\) من أطوال الموجة: أربعة عند التردد الافتراضي 1، مهما كان حجم شاشتك."
+ },
+ "99b8d92d93d6": {
+  "src": "Drop two pebbles into a pond some distance apart. The two sets of rings run into each other, the water heaves in a complicated way where they overlap, and then each set comes out on the far side as round as before. The page relies on the same behaviour when it draws the sum by adding the curves point by point, and we now want to see where it comes from.",
+  "tr": "ألقِ حصاتين في بركة على مسافة إحداهما من الأخرى. تتداخل مجموعتا الحلقات، ويضطرب الماء اضطراباً معقداً حيث تتراكبان، ثم تخرج كل مجموعة من الجهة الأخرى مستديرة كما كانت. تعتمد الصفحة على هذا السلوك نفسه حين ترسم المجموع بجمع المنحنيات نقطة نقطة، ونريد الآن أن نرى من أين يأتي."
  },
  "9ae6cd1c64c2": {
   "src": "Call \\(S_N(x)\\) the sum of the first \\(N\\) terms of (10), up to \\(n = 2N - 1.\\) Its slope is a sum of cosines, and the sum telescopes: since \\(2\\sin x\\,\\cos(2k-1)x = \\sin 2kx - \\sin(2k-2)x,\\) adding these for \\(k = 1, \\dots, N\\) leaves only \\(\\sin 2Nx,\\) and",
@@ -310,6 +366,10 @@
  "9c48a3d4ea47": {
   "src": "The beat frequency is the full difference \\(|\\nu_1 - \\nu_2|,\\) not half of it: for the two guitar strings, \\(111 - 110 = 1\\) beat per second. The <em>Beats</em> preset uses Amplitude \\(18\\ \\mathrm{px}\\) and Speed 1× for both waves, with Frequencies 1.00 and 1.25. Then \\(\\lambda_\\text{beat} = 200/0.25 = 800\\ \\mathrm{px},\\) exactly one beat across the view, and at any fixed point the sum swells and fades every \\(1/0.25 = 4\\ \\mathrm{s}\\) (Figure 3). The carrier has the mean frequency \\(1.125\\ \\mathrm{Hz},\\) so nine carrier oscillations fit into two beats.",
   "tr": "وتردد الضربات هو الفرق الكامل \\(|\\nu_1 - \\nu_2|,\\) لا نصفه: فبالنسبة إلى وتري الغيتار، \\(111 - 110 = 1\\) ضربة في الثانية. ويستعمل الإعداد الجاهز <em>الضربات</em> السعة \\(18\\ \\mathrm{px}\\) والسرعة 1× للموجتين معًا، والتردّدين 1.00 و1.25. عندئذ يكون \\(\\lambda_\\text{beat} = 200/0.25 = 800\\ \\mathrm{px},\\) أي ضربة واحدة بالضبط عبر المشهد كلّه، وعند أيّ موضع ثابت يتعاظم المجموع ثم يخفت كلّ \\(1/0.25 = 4\\ \\mathrm{s}\\) (الشكل 3). وتردّد الحامل هو التردد المتوسّط \\(1.125\\ \\mathrm{Hz},\\) فتتّسع تسع اهتزازات للحامل في ضربتين."
+ },
+ "9c6e3804471c": {
+  "src": "The same rule covers things which at first seem to have nothing in common. A noise-cancelling headphone listens to the outside noise with a small microphone and plays the same wave turned upside down, so that the two add to almost nothing; this works best for a steady low hum such as that of an aircraft engine. A synthesizer goes the other way and mixes pure tones at whole-number multiples of one frequency, each with its own loudness, until the mixture sounds like an organ or a violin. The bowed string of a violin pulls on the bridge with a force shaped roughly like the teeth of a saw, which contains every multiple of the note, the \\(n\\)th with a strength proportional to \\(1/n.\\) The low notes of a clarinet are dominated by the odd multiples, and this is why a square wave, built from odd multiples alone, sounds hollow, a little like a clarinet.",
+  "tr": "تشمل القاعدة نفسها أشياء تبدو أول الأمر بلا رابط. سمّاعة إلغاء الضجيج تصغي إلى الضجيج الخارجي بميكروفون صغير وتشغّل الموجة نفسها مقلوبة، فيكاد مجموعهما يكون صفراً؛ وهي تعمل على أحسن وجه مع أزيز منخفض ثابت مثل أزيز محرك طائرة. والمُركِّب الصوتي يسلك الاتجاه المعاكس فيمزج نغمات نقية عند مضاعفات صحيحة لتردد واحد، لكلٍّ منها شدّتها، حتى يبدو المزيج كأرغن أو كمان. ووتر الكمان المشدود بالقوس يشدّ الفرس بقوة شكلها تقريباً أسنان المنشار، فيحتوي كل مضاعفات النغمة، والمضاعف \\(n\\) بشدة تتناسب مع \\(1/n.\\) أما النغمات المنخفضة للكلارينيت فتغلب عليها المضاعفات الفردية، ولهذا تبدو الموجة المربّعة، المبنية من المضاعفات الفردية وحدها، جوفاء قليلاً كصوت الكلارينيت."
  },
  "9dead516148c": {
   "src": "The spectrum is computed from the list of waves at \\(X = 0,\\) not measured. Two waves with the same \\(\\nu\\) but different wavelengths are merged with their relative phase at \\(X = 0;\\) at another point that phase differs, and so would the merged stem.",
@@ -330,6 +390,14 @@
  "a4ea10c6f220": {
   "src": "Now take two waves of slightly different frequency. Their crests drift in and out of step, and the sum swells and fades: the guitarist’s beat.",
   "tr": "والآن خذ موجتين مختلفتي التردد قليلًا. تخرج قممهما عن التوافق ثم تعود إليه، فيتعاظم المجموع ثم يخفت: إنّها الضربات التي يسمعها عازف الغيتار."
+ },
+ "a58b0007dc2f": {
+  "src": "The ear does the reverse of a synthesizer. Inside the snail-shaped cochlea lies a thin strip, the basilar membrane, and each place along it responds most strongly to one frequency, high near the entrance and low at the far end. Hence the ear takes the sum apart again and reports which frequencies are present and how strong each one is. This list is the <em>spectrum</em>, and it is what the panel below the plot, Fig. 6b, draws.",
+  "tr": "والأذن تفعل عكس المُركِّب الصوتي. في قوقعة الأذن الداخلية الحلزونية شريط رقيق هو الغشاء القاعدي، وكل موضع عليه يستجيب أشد استجابة لتردد واحد، عالٍ قرب المدخل ومنخفض في الطرف البعيد. وهكذا تفكّك الأذن المجموع من جديد وتُبلغ أي الترددات حاضرة وما شدة كلٍّ منها. هذه القائمة هي <em>الطيف</em>، وهي ما ترسمه اللوحة أسفل الرسم، الشكل 6b."
+ },
+ "a6ca65cdb9dd": {
+  "src": "<b>Abstract.</b> The sounds we hear are mostly many waves at once, and the air carries them by adding them up. Our aim is to understand why adding is allowed and what can be built by it: the slow throb by which a guitarist tunes, the near-silence inside a noise-cancelling headphone, and a square wave put together from smooth sines, with a small spike at each corner that will not go away however hard we try. We then read the list of frequencies below the plot, the spectrum, which is also how the inner ear takes a sound apart, and we say how the page computes and draws every curve. Subsections marked ★ carry the heavier mathematics and can be skipped on a first reading.",
+  "tr": "<b>الملخّص.</b> الأصوات التي نسمعها هي في الغالب موجات كثيرة في آنٍ واحد، والهواء يحملها بأن يجمعها جمعاً بسيطاً. هدفنا أن نفهم لماذا يجوز هذا الجمع وماذا يمكن أن يُبنى به: النبض البطيء الذي يضبط به عازف الغيتار أوتاره، والصمت شبه التام داخل سمّاعة تلغي الضجيج، وموجة مربّعة مركّبة من موجات جيبية ملساء، مع نتوء صغير عند كل زاوية لا يزول مهما حاولنا. ثم نقرأ قائمة الترددات أسفل الرسم، أي الطيف، وهي أيضاً الطريقة التي تفكّك بها الأذن الداخلية الصوت، ونبيّن كيف تحسب الصفحة كل منحنى وترسمه. الأقسام الفرعية المعلّمة بـ ★ تحمل الرياضيات الأثقل ويمكن تخطّيها في القراءة الأولى."
  },
  "a871b6bfd19e": {
   "src": "A real analyser, or an ear, listens for a finite time \\(T\\) and cannot separate frequencies closer than about \\(1/T,\\) so its lines have a width that these stems do not.",
@@ -359,6 +427,10 @@
   "src": "Here \\(k_i\\) is the wavenumber, \\(\\lambda_i\\) the wavelength, \\(\\omega_i\\) the angular frequency, \\(\\nu_i\\) the frequency you would measure at a fixed point, that is the number of crests passing it per second, and \\(v_i\\) the phase speed at which every crest moves. Three facts follow, and they are worth keeping in mind on the page.",
   "tr": "هنا \\(k_i\\) العدد الموجي، و\\(\\lambda_i\\) طول الموجة، و\\(\\omega_i\\) التردد الزاوي، و\\(\\nu_i\\) التردد الذي تقيسه عند موضع ثابت، أي عدد القمم التي تمرّ به في الثانية، و\\(v_i\\) سرعة الطور التي تتحرّك بها كلّ قمّة. ويترتّب على ذلك ثلاث حقائق تستحقّ أن تبقى في ذهنك على هذه الصفحة."
  },
+ "b3d44e04dba1": {
+  "src": "Close your eyes at a concert and you still hear which notes are played. The lower panel, Fig. 6b, is this report for one point of the medium: which frequencies are present there, and how strongly.",
+  "tr": "أغمض عينيك في حفلة موسيقية وستظل تسمع أي النغمات تُعزف. اللوحة السفلى، الشكل 6b، هي هذا التقرير عن نقطة واحدة من الوسط: أي الترددات حاضرة هناك وما شدتها."
+ },
  "b6f83a66d5a6": {
   "src": "The clock adds the real time since the last frame, \\(\\Delta t,\\) to \\(t,\\) so the waves move at their stated speeds on any screen. \\(\\Delta t\\) is capped at \\(0.05\\ \\mathrm{s}{:}\\) if the browser manages fewer than 20 frames a second, the motion slows down instead of jumping. <em>Pause</em> stops the clock.",
   "tr": "تضيف الساعة الزمنَ الحقيقي منذ الإطار الأخير، \\(\\Delta t,\\) إلى \\(t,\\) فتتحرّك الأمواج بسرعاتها المعلنة على أيّ شاشة. و\\(\\Delta t\\) لا تتجاوز \\(0.05\\ \\mathrm{s}{:}\\) فإذا رسم المتصفّح أقلّ من 20 إطارًا في الثانية، تبطؤ الحركة بدل أن تقفز. وزرّ <em>إيقاف مؤقّت</em> يوقف الساعة."
@@ -371,6 +443,10 @@
   "src": "The medium is infinite, uniform and lossless. The \\(800\\ \\mathrm{px}\\) view is a window onto it, and lengths are in pixels of that window rather than metres.",
   "tr": "الوسط لا نهائي ومتجانس وعديم الفقد. والمشهد البالغ \\(800\\ \\mathrm{px}\\) نافذةٌ تُطلّ عليه، والأطوال تُقاس ببكسلات هذه النافذة لا بالأمتار."
  },
+ "be7387294db1": {
+  "src": "Picture a long clothes line pulled tight. Left alone it lies straight and nothing happens. Now someone at one end moves a hand up and down at a steady beat: every small piece of the line repeats what the hand did a moment earlier, and a train of hills and valleys runs along it, although no piece of the line travels anywhere except up and down. Each wave on the bench is such a train, a sine travelling along a one-dimensional medium, of which \\(800\\ \\mathrm{px}\\) are in view. Wave \\(i\\) carries four numbers, one per slider on its card: the <em>Amplitude</em> \\(A_i\\) in px, the <em>Frequency</em> \\(f_i,\\) the <em>Phase</em> \\(\\varphi_i\\) in radians and the <em>Speed</em> factor \\(s_i.\\) Its displacement at position \\(X,\\) in px from the left edge of the view, and time \\(t,\\) in seconds, is",
+  "tr": "تخيّل حبل غسيل طويلاً مشدوداً. إذا تُرك وحده بقي مستقيماً ولم يحدث شيء. والآن يحرّك أحدهم عند طرفه يده صعوداً وهبوطاً بإيقاع ثابت: كل قطعة صغيرة من الحبل تكرر ما فعلته اليد قبل لحظة، ويجري على طوله قطار من التلال والوديان، مع أن أي قطعة من الحبل لا تنتقل إلا صعوداً وهبوطاً. كل موجة على الطاولة قطار من هذا النوع، دالة جيبية تنتقل في وسط أحادي البعد يظهر منه \\(800\\ \\mathrm{px}\\). تحمل الموجة \\(i\\) أربعة أعداد، عدداً لكل منزلق في بطاقتها: <em>السعة</em> \\(A_i\\) بالبكسل، و<em>التردد</em> \\(f_i،\\) و<em>الطور</em> \\(\\varphi_i\\) بالراديان، ومعامل <em>السرعة</em> \\(s_i.\\) وإزاحتها عند الموضع \\(X,\\) بالبكسل من الحافة اليسرى للمشهد، وفي الزمن \\(t,\\) بالثواني، هي"
+ },
  "beda57e16b2a": {
   "src": "What the spectrum leaves out is just as instructive. The stems record amplitudes, not phases, and to a good approximation the ear does the same for a steady tone, a rule known as Ohm’s acoustic law. Two waves with the same spectrum but different phases sound nearly alike, even when their shapes look nothing alike.",
   "tr": "وما يغفله الطيف لا يقلّ دلالة. فالسيقان تسجّل السعات لا الأطوار، والأذن تفعل الشيء نفسه بتقريب جيّد مع النغمة الثابتة، وهي قاعدة تُعرف بقانون أوم الصوتي. فموجتان لهما الطيف نفسه وأطوار مختلفة تُسمعان متشابهتين تقريبًا، حتى وإن بدا شكلاهما مختلفين تمامًا."
@@ -378,6 +454,10 @@
  "bee75ca77f75": {
   "src": "Controls",
   "tr": "أدوات التحكّم"
+ },
+ "c21d2b98d2da": {
+  "src": "Our aim is to find how long one swell lasts. We give both waves the same amplitude \\(A\\) and write their phases as \\(a = k_1X - \\omega_1 t + \\varphi_1\\) and \\(b = k_2X - \\omega_2 t + \\varphi_2.\\) With the mean \\(M = (a+b)/2\\) and half the difference \\(D = (a-b)/2\\) we have \\(a = M + D\\) and \\(b = M - D,\\) and the addition theorem gives \\(\\sin(M \\pm D) = \\sin M\\cos D \\pm \\cos M\\sin D.\\) On adding the two, the second terms cancel, and the sum has turned into a product,",
+  "tr": "هدفنا أن نعرف كم يدوم التضخّم الواحد. نعطي الموجتين السعة \\(A\\) نفسها ونكتب طوريهما \\(a = k_1X - \\omega_1 t + \\varphi_1\\) و\\(b = k_2X - \\omega_2 t + \\varphi_2.\\) بالمتوسط \\(M = (a+b)/2\\) ونصف الفرق \\(D = (a-b)/2\\) يكون \\(a = M + D\\) و\\(b = M - D,\\) وتعطي مبرهنة الجمع \\(\\sin(M \\pm D) = \\sin M\\cos D \\pm \\cos M\\sin D.\\) وعند جمع الاثنين يلغي الحدان الثانيان أحدهما الآخر، فيصير المجموع جداءً،"
  },
  "c59c013b2e92": {
   "src": "overshoot (%)",
@@ -387,6 +467,10 @@
   "src": "<span class=\"psec__n\">08</span>From the medium to the screen",
   "tr": "<span class=\"psec__n\">08</span>من الوسط إلى الشاشة"
  },
+ "c8c32a1429b2": {
+  "src": "Hence any weighted sum of solutions is again a solution. This is the <em>superposition principle</em>: each wave passes through the others as if they were not there, and the medium carries their sum. It rests on the small slopes we assumed; a line pulled violently would not obey it. With equal speeds the sum also travels at \\(v\\) without changing shape, such a medium is called <em>non-dispersive</em>, and air is very nearly one for sound. When we give the waves different Speeds, each obeys its own equation and the page adds them anyway. That imitates a <em>dispersive</em> medium, in which waves of different frequency travel at different speeds, and the sum then changes shape as it goes.",
+  "tr": "ومن ثم فكل مجموع موزون من الحلول حلٌّ أيضاً. هذا هو <em>مبدأ التراكب</em>: تمر كل موجة عبر الأخريات كأنها غير موجودة، والوسط يحمل مجموعها. وهو قائم على الميول الصغيرة التي افترضناها؛ فالحبل المشدود بعنف لا يطيعه. وبسرعات متساوية ينتقل المجموع أيضاً بالسرعة \\(v\\) دون أن يتغير شكله، ويسمّى مثل هذا الوسط <em>غير مشتّت</em>، والهواء قريب جداً من ذلك بالنسبة للصوت. حين نعطي الموجات سرعات مختلفة تخضع كلٌّ منها لمعادلتها الخاصة وتجمعها الصفحة مع ذلك. هذا يحاكي وسطاً <em>مشتّتاً</em> تنتقل فيه الموجات ذات الترددات المختلفة بسرعات مختلفة، فيتغير شكل المجموع أثناء انتقاله."
+ },
  "cad2dda3032c": {
   "src": "heavier mathematics",
   "tr": "رياضيات أعمق"
@@ -394,6 +478,10 @@
  "cbe28c0effec": {
   "src": "<span class=\"psec__n\">09</span>What the model leaves out",
   "tr": "<span class=\"psec__n\">09</span>ما يغفله النموذج"
+ },
+ "cce5faace95d": {
+  "src": "A straight piece feels no net force, however steeply it runs. Only a bent piece is accelerated, back towards the straight. Dividing by \\(\\mu\\,\\mathrm{d}X\\) gives \\(\\partial_t^2 y = v^2\\,\\partial_X^2 y\\) with \\(v = \\sqrt{F/\\mu},\\) a speed set by the line alone. The same equation follows from the Lagrangian per length, \\(\\Lambda = \\tfrac12\\mu\\,(\\partial_t y)^2 - \\tfrac12 F\\,(\\partial_X y)^2,\\) whose Euler–Lagrange equation is \\(\\mu\\,\\partial_t^2 y - F\\,\\partial_X^2 y = 0.\\) Now differentiate (1) twice. A sine differentiated twice comes back as minus itself, times \\(\\omega_i^2\\) if we differentiate in time and \\(k_i^2\\) if we differentiate in space, so every wave of the bench satisfies",
+  "tr": "القطعة المستقيمة لا تشعر بقوة محصلة مهما كانت شديدة الميل. القطعة المنحنية وحدها تتسارع، عائدةً نحو الاستقامة. بالقسمة على \\(\\mu\\,\\mathrm{d}X\\) نحصل على \\(\\partial_t^2 y = v^2\\,\\partial_X^2 y\\) حيث \\(v = \\sqrt{F/\\mu},\\) وهي سرعة يحددها الحبل وحده. وتنتج المعادلة نفسها من كثافة لاغرانج لكل طول، \\(\\Lambda = \\tfrac12\\mu\\,(\\partial_t y)^2 - \\tfrac12 F\\,(\\partial_X y)^2,\\) التي معادلة أويلر ولاغرانج لها هي \\(\\mu\\,\\partial_t^2 y - F\\,\\partial_X^2 y = 0.\\) والآن نشتق (1) مرتين. الدالة الجيبية المشتقة مرتين تعود بإشارة سالبة مضروبة في \\(\\omega_i^2\\) إذا اشتققنا بالنسبة للزمن وفي \\(k_i^2\\) إذا اشتققنا بالنسبة للمكان، فكل موجة على الطاولة تحقق"
  },
  "cd1395d44717": {
   "src": "<em>Peak |y| on screen</em> is the largest \\(|y|\\) among the samples of the current frame. The readouts are rewritten every eighth frame, 7.5 times a second at 60 frames a second.",
@@ -447,9 +535,17 @@
   "src": "E. Hecht, <em>Optics</em>, 5th edition, Pearson, 2017: chapter 7 (the superposition of waves); <a href=\"https://www.pearson.com/en-us/subject-catalog/p/optics/P200000006793\">publisher’s page</a> with the contents.",
   "tr": "E. Hecht، <em>Optics</em>، الطبعة 5، Pearson، 2017: الفصل 7 (تراكب الأمواج)؛ <a href=\"https://www.pearson.com/en-us/subject-catalog/p/optics/P200000006793\">صفحة الناشر</a> مع فهرس المحتويات."
  },
+ "db4dd3196073": {
+  "src": "Stand next to a guitarist who is tuning. Two strings that should give the same note are plucked together, and the sound swells and dies, swells and dies, more and more slowly as the peg is turned, until it holds steady. The ear notices this long before we can say what it is.",
+  "tr": "قف بجانب عازف غيتار يضبط آلته. يُنقر وتران يُفترض أن يعطيا النغمة نفسها معاً، فيعلو الصوت ويخفت، يعلو ويخفت، أبطأ فأبطأ كلما أُدير المفتاح، إلى أن يثبت. تلاحظ الأذن ذلك قبل أن نستطيع أن نقول ما هو بوقت طويل."
+ },
  "db7deff843b6": {
   "src": "Any repeating wave of reasonable shape, with period \\(2\\pi\\) in \\(x,\\) is a sum of sines and cosines at whole-number multiples of its fundamental frequency, \\(F(x) = \\tfrac12 a_0 + \\sum_{n\\ge1}\\left( a_n\\cos nx + b_n\\sin nx \\right),\\) and each amplitude is found by one integral, equation (13). The list of amplitudes is the wave’s spectrum. A synthesizer uses the theorem forwards, building a tone from its spectrum; your ear uses it backwards.",
   "tr": "كلّ موجة متكرّرة ذات شكل معقول، دورها \\(2\\pi\\) في \\(x,\\) هي مجموع جيوب وجيوب تمام عند مضاعفات صحيحة لتردّدها الأساسي، \\(F(x) = \\tfrac12 a_0 + \\sum_{n\\ge1}\\left( a_n\\cos nx + b_n\\sin nx \\right),\\) وتُحسب كلّ سعة بتكامل واحد، المعادلة (13). وقائمة السعات هي طيف الموجة. والمُركِّب الصوتي يستعمل المبرهنة في اتّجاهها المباشر فيبني نغمة من طيفها، أمّا أذنك فتستعملها في الاتّجاه المعاكس."
+ },
+ "dbbc2e5f23bb": {
+  "src": "The slow pulsing is called a <em>beat</em>. Suppose one string vibrates 110 times a second and the other 111 times. Once every second they fall out of step and come back into step, and we hear one swell per second. The air does nothing clever here. Each string sends out its own wave, and at the ear the air simply moves by the sum of the two.",
+  "tr": "يسمّى هذا النبض البطيء <em>ضربة</em>. لنفترض أن أحد الوترين يهتز 110 مرات في الثانية والآخر 111 مرة. مرة كل ثانية يخرجان عن التوافق ثم يعودان إليه، فنسمع تضخّماً واحداً كل ثانية. الهواء لا يفعل هنا شيئاً ذكياً. كل وتر يرسل موجته الخاصة، وعند الأذن يتحرك الهواء بمجموع الاثنتين فحسب."
  },
  "dec10feacdff": {
   "src": "Different Speeds imitate dispersion, but each wave’s speed is chosen by hand. In a real medium a dispersion relation \\(\\omega(k)\\) fixes it, as \\(\\omega = \\sqrt{gk}\\) does on deep water.",
@@ -478,6 +574,10 @@
  "e58734c4c29b": {
   "src": "<span class=\"psec__n\">07</span>Computing the curves",
   "tr": "<span class=\"psec__n\">07</span>حساب المنحنيات"
+ },
+ "e5c72551a9e9": {
+  "src": "Figure 4 shows what happens as we take more terms. One term is a plain sine whose crest stands \\(6.4\\ \\mathrm{px}\\) above the plateau, \\(13.7\\ \\%\\) of the jump. Four terms, the preset, already have flat tops with small ripples. Ten terms follow the square wave closely, except right next to each jump, where the sum shoots past. We might expect this spike to vanish with enough terms. It does not: it gets narrower, but from three terms on hardly lower, and settles at \\(8.95\\ \\%\\) of the jump, \\(4.22\\ \\mathrm{px}\\) above the plateau of the page’s square wave (Section 5.2).",
+  "tr": "يبيّن الشكل 4 ما يحدث حين نأخذ حدوداً أكثر. الحد الواحد دالة جيبية بسيطة تعلو قمتها فوق الهضبة بمقدار \\(6.4\\ \\mathrm{px}\\)، أي \\(13.7\\ \\%\\) من القفزة. وأربعة حدود، أي الإعداد المسبق، لها قمم مسطحة مع تموّجات صغيرة. وتتبع عشرة حدود الموجة المربّعة عن كثب، إلا بجوار كل قفزة تماماً حيث يتجاوزها المجموع. قد نتوقع أن يختفي هذا النتوء بعدد كافٍ من الحدود. لكنه لا يختفي: يضيق، ولكنه منذ ثلاثة حدود لا يكاد ينخفض، ويستقر عند \\(8.95\\ \\%\\) من القفزة، أي \\(4.22\\ \\mathrm{px}\\) فوق هضبة موجة الصفحة المربّعة (القسم 5.2)."
  },
  "e709e76ff542": {
   "src": "Presets",
@@ -563,6 +663,10 @@
   "src": "The even harmonics are missing because of a symmetry. Shifting the square wave by half a period turns it upside down, \\(\\operatorname{sq}(x + \\pi) = -\\operatorname{sq}(x),\\) while an even harmonic is unchanged by that shift, so it cannot take part.",
   "tr": "التوافقيات الزوجية غائبة بسبب تماثل. فإزاحة الموجة المربّعة بنصف دورة تقلبها رأسًا على عقب، \\(\\operatorname{sq}(x + \\pi) = -\\operatorname{sq}(x),\\) بينما تبقى التوافقية الزوجية دون تغيير بهذه الإزاحة، فلا تستطيع أن تشارك."
  },
+ "fa0eec36d70f": {
+  "src": "What the spectrum leaves out is just as interesting. The stems record amplitudes and forget phases, and to a good approximation the ear does the same for a steady tone, a rule known as Ohm’s acoustic law. Two waves with the same spectrum but different phases sound nearly alike, even when their shapes look nothing like each other.",
+  "tr": "وما يغفله الطيف لا يقل إثارة للاهتمام. تسجّل الخطوط السعات وتنسى الأطوار، وبتقريب جيد تفعل الأذن الشيء نفسه مع النغمة الثابتة، وهي قاعدة تُعرف بقانون أوم السمعي. موجتان لهما الطيف نفسه وأطوار مختلفة تبدوان متشابهتين في السمع تقريباً، حتى حين لا يتشابه شكلاهما في شيء."
+ },
  "fb57a7ac8366": {
   "src": "This simulation needs JavaScript.",
   "tr": "تحتاج هذه المحاكاة إلى JavaScript."
@@ -574,13 +678,5 @@
  "fe4fe79bf347": {
   "src": "A. P. French, <em>Vibrations and Waves</em>, W. W. Norton, 1971: chapters 2 (the superposition of periodic motions, including beats) and 6 (normal modes of continuous systems and Fourier analysis); <a href=\"https://archive.org/details/vibrationswaves0000fren\">Internet Archive record</a> with the contents.",
   "tr": "A. P. French، <em>Vibrations and Waves</em>، W. W. Norton، 1971: الفصلان 2 (تراكب الحركات الدورية، بما فيها الضربات) و6 (الأنماط الطبيعية للأنظمة المتصلة وتحليل فورييه)؛ <a href=\"https://archive.org/details/vibrationswaves0000fren\">سجلّ الكتاب في Internet Archive</a> مع فهرس المحتويات."
- },
- "027a7c2182f4": {
-  "src": "Each wave is evaluated at every sample, and the sum is accumulated at the same points. The page does not compute the sines itself: it reads them from a table of one period, 16 000 steps in float32, computed once on Kaggle, with a straight line between two entries. It reads the table three times per wave and sample, twice for the component curve and once for the sum: \\(3N(M+1)\\) reads, \\(8\\,556\\) per frame for the <em>Square wave</em> preset in the wide window, plus three per wave, one for the stored value at the centre of the view and two for the spectrum.",
-  "tr": "تُحسب كلّ موجة عند كلّ عيّنة، ويُراكَم المجموع عند النقاط نفسها. لا تحسب الصفحة الجيوب بنفسها: تقرؤها من جدول لدورة واحدة من 16 000 خطوة بصيغة float32، حُسب مرّة واحدة على Kaggle، بخط مستقيم بين مُدخلين. وتقرأ الجدول ثلاث مرّات لكلّ موجة وعيّنة: مرّتين للمنحنى الجزئي ومرّة للمجموع، أي \\(3N(M+1)\\) قراءة، و\\(8\\,556\\) في كلّ إطار للإعداد الجاهز <em>موجة مربّعة</em> في النافذة العريضة، إضافةً إلى ثلاث قراءات لكلّ موجة: واحدة للقيمة المخزّنة في وسط المشهد واثنتان للطيف."
- },
- "149993f34e88": {
-  "src": "Each sine read from the table is within \\(5\\times10^{-8}\\) of the true value, so a wave of \\(40\\ \\mathrm{px}\\) is within \\(0.000002\\ \\mathrm{px}\\) of (1). The only approximation that can be seen is in the drawing: the curve is a chain of straight segments between samples, and a chord cuts under a crest by about \\(A k^2\\,\\Delta X^2/8,\\) with \\(\\Delta X\\) the sample spacing. For the shortest wave the sliders allow, Frequency 3 with \\(\\lambda = 66.7\\ \\mathrm{px},\\) at the full amplitude of \\(40\\ \\mathrm{px},\\) that is \\(0.06\\ \\mathrm{px}\\) in the wide window and \\(0.32\\ \\mathrm{px}\\) on the phone, where about 25 samples still cover each wavelength. The same small gap can make the peak readout fall slightly short of the true crest. The spectrum is not measured from the curve at all: it is computed from the slider values with (17). The page writes the quantities used here, among them \\(t,\\) \\(\\Delta t,\\) \\(M,\\) \\(\\Delta X\\) and the peak, into its data store at the line that computes them, and the <em>Data</em> panel at the edge of the screen lists them.",
-  "tr": "كلّ جيب يُقرأ من الجدول يبتعد عن القيمة الحقيقية بأقل من \\(5\\times10^{-8}\\)، فالموجة التي سعتها \\(40\\ \\mathrm{px}\\) تبتعد عن (1) بأقل من \\(0.000002\\ \\mathrm{px}\\). والتقريب الوحيد الذي يُرى يقع في الرسم: فالمنحنى سلسلة من القطع المستقيمة بين العيّنات، وكلّ قطعة منها تمرّ تحت القمّة بنحو \\(A k^2\\,\\Delta X^2/8,\\) حيث \\(\\Delta X\\) تباعد العيّنات. وبالنسبة إلى أقصر موجة تسمح بها المنزلقات، أي التردد 3 مع \\(\\lambda = 66.7\\ \\mathrm{px},\\) عند السعة الكاملة \\(40\\ \\mathrm{px},\\) يبلغ ذلك \\(0.06\\ \\mathrm{px}\\) في النافذة العريضة و\\(0.32\\ \\mathrm{px}\\) على الهاتف، حيث ما زالت نحو 25 عيّنة تغطّي كلّ طول موجة. وقد تجعل الفجوة الصغيرة نفسها قراءةَ القيمة القصوى تقصر قليلًا عن القمّة الحقيقية. ولا يُقاس الطيف من المنحنى أصلًا، بل يُحسب من قيم المنزلقات بالمعادلة (17). وتكتب الصفحة الكمّيات المستعملة هنا، ومنها \\(t,\\) \\(\\Delta t,\\) \\(M,\\) \\(\\Delta X\\) والقيمة القصوى، في مخزن بياناتها عند السطر الذي يحسبها، وتسردها <em>لوحة البيانات</em> عند حافة الشاشة."
  }
 }
