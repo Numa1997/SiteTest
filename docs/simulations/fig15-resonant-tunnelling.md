@@ -159,3 +159,10 @@ errors, no horizontal overflow. The page has no walkthrough key.
 Stored frames only, interpolated smoothly; one brightness scale per run; heavy work in a worker; barriers static and solid at
 their true place (Fig. 14's open fault of an outline riding on the sheet is not copied); start state outside the barriers;
 derived data in its own place; replaced runs not shipped and named; every GPU launch approved with a bill.
+
+## The exact lines of Fig. 15d (27 December 2026)
+
+[tools/sims/fig15_exact.py](../../tools/sims/fig15_exact.py) computes on Kaggle, for every wall structure, the transmission T(E)
+at one energy and its average over the packet's wave numbers, and stores them in R2 as `exact.json`. The lines filed earlier in
+`index.json` (`exact`) cut the wave numbers at √(2·3.2), inside the packet at high energy, and were wrong by up to 0.034. The new
+values are compared with all 613 stored wall runs without voltage (largest difference 0.0014, gate 0.005).

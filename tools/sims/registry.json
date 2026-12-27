@@ -578,6 +578,7 @@
    "page_url": "https://phyeinusul.com/simulations/wind-turbine.html",
    "dataset_subtitle": "Fig. 10 Wind Turbine Control: the built-in parameter curves",
    "dataset_about": "The runs of the four built-in parameter curves of the wind-turbine page, at 50 samples a second."
+  },
+    "fig15_exact": {"model": "tools/sims/fig15_exact.py", "store": "r2", "timeout_s": 1800, "files": ["exact.json"], "repo_files": [], "pages": [], "dataset": "numakoudsie/fig15-exact-lines", "dataset_title": "Fig. 15 Resonant tunnelling: exact 1D lines", "figure": "Fig. 15 (exact 1D lines)", "page_url": "https://phyeinusul.com/simulations/resonant-tunnelling.html", "dataset_subtitle": "Exact transmission of the walls of Fig. 15d", "dataset_about": "Exact one-dimensional transmission against energy, single energy and packet average, for every wall structure of Fig. 15."}
   }
- }
 }
