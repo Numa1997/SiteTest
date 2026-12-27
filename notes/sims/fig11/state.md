@@ -1,8 +1,11 @@
 # Fig. 11: state of the move to stored Kaggle data
 
+Update 27 December 2026 (relayed by the coordinator): the owner keeps all of Fig. 11's physics sliders with their full continuous range. The card for
+the proposal below is withdrawn; the page stays as it is. The proposal is kept as a record only.
+
 Aim: the page plays Fig. 11 from data computed on Kaggle and stored in R2, data panel in sync. Starting point: the size study,
-`notes/sims/reports/sizes-figs-9-11.md` (branch `branch/project-thread-qwsqg6`). Nothing is live yet. Waiting for the owner's choice:
-which features may go and how much R2 storage. No model, no registry entry, no page change so far.
+`notes/sims/reports/sizes-figs-9-11.md` (branch `branch/project-thread-qwsqg6`). Nothing is live yet.
+No model, no registry entry, no page change so far.
 
 ## Blending between stored releases (26 December 2026, local run of the page's own functions)
 
