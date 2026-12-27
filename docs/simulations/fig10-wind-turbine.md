@@ -544,3 +544,9 @@ A stored run's energy book has a tolerance of 10⁻⁴, set by the storage steps
 c_p is zero; 5 760 stored runs (low wind, high target speed) have no aerodynamic energy and their balance readout is a dash.
 The Kaggle energy check skips a batch that holds such a run; the audit of 27 December recomputed the others (worst 6·10⁻¹¹).
 `tools/sims/test_stored_910.cjs` tests the stored path on every pull request.
+
+## The lecture note's voice
+
+Since 27 December 2026 the note is written in Numa's voice (the Fig. 3 sample): each part states its aim, pictures come before
+symbols, and the work-energy theorem, torque and power, Bernoulli's equation and the rotor's Lagrange equation are derived.
+The text was applied line by line by `notes/fig10/voice_rewrite.py`, so line links into the page did not move.
