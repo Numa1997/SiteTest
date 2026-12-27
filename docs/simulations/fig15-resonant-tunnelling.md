@@ -166,3 +166,13 @@ derived data in its own place; replaced runs not shipped and named; every GPU la
 at one energy and its average over the packet's wave numbers, and stores them in R2 as `exact.json`. The lines filed earlier in
 `index.json` (`exact`) cut the wave numbers at √(2·3.2), inside the packet at high energy, and were wrong by up to 0.034. The new
 values are compared with all 613 stored wall runs without voltage (largest difference 0.0014, gate 0.005).
+
+## What the page does with a bad or missing file (27 December 2026)
+
+- A run file whose SHA-256 differs from the index is refused by `rt3d-worker.js` and never drawn.
+- While a run that is not yet in memory loads, and after a load that failed, the picture, Figs. 15b to 15d, the readouts and the
+  run's rows of the data panel are empty, so nothing on screen belongs to other settings.
+- If the lists of runs cannot be read, the page says so.
+- Fig. 15d takes its exact lines from `fig15_exact` (R2); if that file cannot be loaded, no line is drawn.
+- Re ψ, Im ψ, |ψ|² under Read values and the run's largest |ψ| are the wave function itself: the stored levels times `peak0` of
+  the run's header (0.0484 for the short packet).
