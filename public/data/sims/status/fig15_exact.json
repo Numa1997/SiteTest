@@ -1,6 +1,6 @@
 {
  "sim": "fig15_exact",
- "state": "saved",
+ "state": "live_ok",
  "notebook": "numakoudsie/phyein-usul-simulations",
  "run": "2026-12-27-v37",
  "version": 37,
@@ -23,5 +23,6 @@
  "expected_done": null,
  "expected_note": "no benchmark file public/data/sims/bench/fig15_exact.json yet",
  "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
- "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page."
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page.",
+ "live_checked": "2026-12-27T02:22:37+00:00"
 }
