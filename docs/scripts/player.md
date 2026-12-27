@@ -42,6 +42,11 @@ numbers are read with `Sim.play.table(file, '_head')`. `compare.phase_of` names,
 `Sim.play.own()` is called when the reader's own input takes the place of the stored one (Fig. 8's drawing): it puts the
 emptied numbers back, removes the note of a refused or slow file, and stops a file still on its way from clearing the figure.
 
+Two tests run on every pull request for a wired figure: `tools/sims/test_<name>.cjs` compares the stored files with the
+formulas, and `tools/sims/test_played.cjs <name> <folder>` runs the page as it is on a local build of the files and
+compares what it picks out of them with the data panel's own Check, at the corners of the controls and 60 other positions,
+so that a broken row, column or file fails (Fig. 8's own test does both). Only quantities with a Check are covered.
+
 A replaced line calls `Sim.play.get(name, {axis: value})`, or takes a whole stored array with `Sim.play.table(file, array)` and
 `Sim.play.state()` and indexes it itself (Fig. 4). `Sim.play.loose(checks, {name: tol})` lets the Data panel's check of a value
 read from a blended table allow that table's stated error. A Check recomputes with the browser's own formula, not with the
