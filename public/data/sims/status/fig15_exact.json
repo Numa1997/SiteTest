@@ -1,0 +1,28 @@
+{
+ "sim": "fig15_exact",
+ "state": "live_ok",
+ "notebook": "numakoudsie/phyein-usul-simulations",
+ "run": "2026-12-27-v37",
+ "version": 37,
+ "versions": [
+  37
+ ],
+ "shard": 1,
+ "shards": 1,
+ "card": "cpu",
+ "queued_at": "2026-12-27T02:17:07+00:00",
+ "started_at": "2026-12-27T02:19:35+00:00",
+ "ended_at": "2026-12-27T02:20:20+00:00",
+ "queue_s": 148,
+ "run_s": null,
+ "code_commit": "02d0e36fc8c2b1437683611e7b7040ef5dde8307",
+ "data_commit": "b9d0ef45c8136087a5f20f641bd7c05d83ba4ca9",
+ "bytes_stored": 57871,
+ "failure": null,
+ "expected_s": null,
+ "expected_done": null,
+ "expected_note": "no benchmark file public/data/sims/bench/fig15_exact.json yet",
+ "log_url": "https://www.kaggle.com/code/numakoudsie/phyein-usul-simulations/log",
+ "progress_note": "Kaggle does not report progress during a run; watch the notebook's log page.",
+ "live_checked": "2026-12-27T02:22:37+00:00"
+}
