@@ -1,4 +1,8 @@
 {
+ "027a7c2182f4": {
+  "src": "Each wave is evaluated at every sample, and the sum is accumulated at the same points. The page does not compute the sines itself: it reads them from a table of one period, 16 000 steps in float32, computed once on Kaggle, with a straight line between two entries. It reads the table three times per wave and sample, twice for the component curve and once for the sum: \\(3N(M+1)\\) reads, \\(8\\,556\\) per frame for the <em>Square wave</em> preset in the wide window, plus three per wave, one for the stored value at the centre of the view and two for the spectrum.",
+  "tr": "Jede Welle wird an jedem Abtastpunkt ausgewertet, und die Summe wird an denselben Punkten aufsummiert. Die Seite berechnet die Sinusse nicht selbst: Sie liest sie aus einer Tabelle einer Periode mit 16 000 Schritten in float32, einmal auf Kaggle berechnet, mit einer geraden Linie zwischen zwei Einträgen. Sie liest die Tabelle pro Welle und Abtastpunkt dreimal, zweimal für die Teilkurve und einmal für die Summe: \\(3N(M+1)\\) Lesezugriffe, \\(8\\,556\\) pro Bild für die Voreinstellung <em>Rechteckwelle</em> im breiten Fenster, dazu drei pro Welle, einer für den gespeicherten Wert in der Mitte der Ansicht und zwei für das Spektrum."
+ },
  "0436b85fb607": {
   "src": "Fig. 6 · superposition · Fourier analysis",
   "tr": "Abb. 6 · Superposition · Fourier-Analyse"
@@ -6,6 +10,10 @@
  "060b42cf8509": {
   "src": "1 wave",
   "tr": "1 Welle"
+ },
+ "095c5759fcad": {
+  "src": "Beats come from two frequencies which are almost equal. We now take the opposite case, frequencies which are exact whole-number multiples of one fundamental. Here there is a puzzle. A sine has no corner anywhere and no flat piece, and a sum of four sines has none either. Can smooth curves of this kind build a shape which jumps?",
+  "tr": "Schwebungen entstehen aus zwei fast gleichen Frequenzen. Nun nehmen wir den entgegengesetzten Fall, Frequenzen, die genaue ganzzahlige Vielfache einer Grundfrequenz sind. Hier steckt ein Rätsel. Ein Sinus hat nirgends eine Ecke und nirgends ein ebenes Stück, und eine Summe von vier Sinuswellen auch nicht. Können glatte Kurven dieser Art eine Form bauen, die springt?"
  },
  "09bc0084f3fb": {
   "src": "Square wave",
@@ -15,6 +23,10 @@
   "src": "<span>4</span>Beats",
   "tr": "<span>4</span>Schwebungen"
  },
+ "118436163cfd": {
+  "src": "We begin with the clothes line itself. Let \\(\\mu\\) be its mass per metre and \\(F\\) the tension in it, and look at the short piece between \\(X\\) and \\(X + \\mathrm{d}X,\\) here with \\(X\\) in metres. Its two neighbours pull on it, each along the direction of the line at that end. As long as the slopes are small, the upward part of each pull is the tension times the slope, so the two nearly cancel, and what is left over is the tension times the change of slope:",
+  "tr": "Wir beginnen mit der Wäscheleine selbst. Sei \\(\\mu\\) ihre Masse pro Meter und \\(F\\) die Spannkraft in ihr, und betrachten wir das kurze Stück zwischen \\(X\\) und \\(X + \\mathrm{d}X,\\) hier mit \\(X\\) in Metern. Seine beiden Nachbarn ziehen daran, jeder in Richtung der Leine an diesem Ende. Solange die Steigungen klein sind, ist der senkrechte Anteil jedes Zuges die Spannkraft mal die Steigung, sodass sich beide fast aufheben, und übrig bleibt die Spannkraft mal die Änderung der Steigung:"
+ },
  "12aafda0ef58": {
   "src": "Beats",
   "tr": "Schwebung"
@@ -22,6 +34,10 @@
  "1379c57d17af": {
   "src": "That slow pulsing is called a <em>beat</em>. If one string vibrates 110 times a second and the other 111 times, they fall out of step and back into step once every second, and you hear one swell per second. The air does nothing clever: each string sends out its own wave, and at your ear the air simply moves by the sum of the two.",
   "tr": "Dieses langsame Pulsieren heißt <em>Schwebung</em>. Schwingt eine Saite 110-mal in der Sekunde und die andere 111-mal, so geraten sie einmal in der Sekunde außer Tritt und wieder in Tritt, und Sie hören ein Anschwellen pro Sekunde. Die Luft tut nichts Raffiniertes: Jede Saite sendet ihre eigene Welle aus, und an Ihrem Ohr bewegt sich die Luft einfach um die Summe beider."
+ },
+ "149993f34e88": {
+  "src": "Each sine read from the table is within \\(5\\times10^{-8}\\) of the true value, so a wave of \\(40\\ \\mathrm{px}\\) is within \\(0.000002\\ \\mathrm{px}\\) of (1). The only approximation that can be seen is in the drawing: the curve is a chain of straight segments between samples, and a chord cuts under a crest by about \\(A k^2\\,\\Delta X^2/8,\\) with \\(\\Delta X\\) the sample spacing. For the shortest wave the sliders allow, Frequency 3 with \\(\\lambda = 66.7\\ \\mathrm{px},\\) at the full amplitude of \\(40\\ \\mathrm{px},\\) that is \\(0.06\\ \\mathrm{px}\\) in the wide window and \\(0.32\\ \\mathrm{px}\\) on the phone, where about 25 samples still cover each wavelength. The same small gap can make the peak readout fall slightly short of the true crest. The spectrum is not measured from the curve at all: it is computed from the slider values with (17). The page writes the quantities used here, among them \\(t,\\) \\(\\Delta t,\\) \\(M,\\) \\(\\Delta X\\) and the peak, into its data store at the line that computes them, and the <em>Data</em> panel at the edge of the screen lists them.",
+  "tr": "Jeder aus der Tabelle gelesene Sinus weicht um höchstens \\(5\\times10^{-8}\\) vom wahren Wert ab, eine Welle von \\(40\\ \\mathrm{px}\\) also um höchstens \\(0.000002\\ \\mathrm{px}\\) von (1). Die einzige sichtbare Näherung liegt in der Zeichnung: Die Kurve ist eine Kette gerader Strecken zwischen den Abtastpunkten, und eine Sehne verläuft unter einem Scheitel, tiefer um etwa \\(A k^2\\,\\Delta X^2/8,\\) wobei \\(\\Delta X\\) der Abstand der Abtastpunkte ist. Für die kürzeste Welle, die die Schieberegler erlauben, Frequenz 3 mit \\(\\lambda = 66.7\\ \\mathrm{px},\\) bei der vollen Amplitude von \\(40\\ \\mathrm{px},\\) sind das \\(0.06\\ \\mathrm{px}\\) im breiten Fenster und \\(0.32\\ \\mathrm{px}\\) auf dem Telefon, wo noch etwa 25 Abtastpunkte jede Wellenlänge abdecken. Dieselbe kleine Lücke kann dazu führen, dass die Anzeige des Spitzenwerts den wahren Scheitel leicht verfehlt. Das Spektrum wird überhaupt nicht aus der Kurve gemessen: Es wird aus den Schiebereglerwerten mit (17) berechnet. Die Seite schreibt die hier verwendeten Größen, darunter \\(t,\\) \\(\\Delta t,\\) \\(M,\\) \\(\\Delta X\\) und den Spitzenwert, in ihren Datenspeicher an der Zeile, die sie berechnet, und das <em>Datenpanel</em> am Bildschirmrand listet sie auf."
  },
  "14a2f9ce51c5": {
   "src": "Numa Koudsie · for school students and first- and second-year undergraduates",
@@ -43,6 +59,10 @@
   "src": "Give both waves the same amplitude \\(A\\) and write their phases as \\(a = k_1X - \\omega_1 t + \\varphi_1\\) and \\(b = k_2X - \\omega_2 t + \\varphi_2.\\) The sum-to-product identity of trigonometry turns the sum into a product,",
   "tr": "Geben Sie beiden Wellen dieselbe Amplitude \\(A\\) und schreiben Sie ihre Phasen als \\(a = k_1X - \\omega_1 t + \\varphi_1\\) und \\(b = k_2X - \\omega_2 t + \\varphi_2.\\) Die trigonometrische Formel für die Summe zweier Sinusfunktionen verwandelt die Summe in ein Produkt,"
  },
+ "1e3e92ada855": {
+  "src": "Two people walk side by side, one taking slightly quicker steps than the other. For a while their feet strike the ground together, then they strike in turn, then together again. Two waves of slightly different frequency do the same: their crests drift in and out of step, and the sum swells and fades. This is the guitarist’s beat.",
+  "tr": "Zwei Menschen gehen nebeneinander, der eine mit etwas schnelleren Schritten als der andere. Eine Weile setzen ihre Füße gleichzeitig auf, dann abwechselnd, dann wieder gemeinsam. Zwei Wellen etwas verschiedener Frequenz tun dasselbe: Ihre Berge geraten in den Takt und wieder heraus, und die Summe schwillt an und ab. Das ist die Schwebung des Gitarristen."
+ },
  "1fb5e3e1331f": {
   "src": "In step, \\(\\varphi_1 = \\varphi_2,\\) the amplitudes add: \\(C = A_1 + A_2.\\) Half a turn apart, \\(\\varphi_2 - \\varphi_1 = \\pi,\\) they subtract: \\(C = |A_1 - A_2|,\\) and two equal waves cancel completely. That is the noise-cancelling headphone, and you can build one on the page. Press <em>One wave</em>, then <em>Add wave +</em>. The new wave is a copy of the first (Amplitude \\(20\\ \\mathrm{px},\\) Frequency 1.00, Speed 1×), the sum doubles to \\(40\\ \\mathrm{px},\\) and the spectrum shows a single stem of \\(40\\ \\mathrm{px}.\\) Now drag the <em>Phase</em> of Wave 2 to \\(1.00\\,\\pi.\\) The slider moves in steps of \\(0.05\\ \\mathrm{rad},\\) and its nearest step to \\(\\pi,\\) \\(3.15\\ \\mathrm{rad},\\) misses by \\(0.0084\\ \\mathrm{rad}.\\) By (6) the sum is then a wave of amplitude \\(0.17\\ \\mathrm{px},\\) and <em>Peak |y| on screen</em> reads \\(0.2\\ \\mathrm{px}.\\) A real headphone meets the same limit: it cancels only as well as it can match the phase.",
   "tr": "Im Takt, \\(\\varphi_1 = \\varphi_2,\\) addieren sich die Amplituden: \\(C = A_1 + A_2.\\) Um eine halbe Umdrehung versetzt, \\(\\varphi_2 - \\varphi_1 = \\pi,\\) subtrahieren sie sich: \\(C = |A_1 - A_2|,\\) und zwei gleiche Wellen löschen einander vollständig aus. Das ist der Noise-Cancelling-Kopfhörer, und Sie können auf dieser Seite selbst einen bauen. Drücken Sie <em>Eine Welle</em> und dann <em>Welle hinzufügen +</em>. Die neue Welle ist eine Kopie der ersten (Amplitude \\(20\\ \\mathrm{px},\\) Frequenz 1.00, Geschwindigkeit 1×), die Summe verdoppelt sich auf \\(40\\ \\mathrm{px},\\) und das Spektrum zeigt einen einzelnen Strich von \\(40\\ \\mathrm{px}.\\) Ziehen Sie nun die <em>Phase</em> der Welle 2 auf \\(1.00\\,\\pi.\\) Der Schieberegler springt in Schritten von \\(0.05\\ \\mathrm{rad},\\) und sein nächster Schritt zu \\(\\pi,\\) \\(3.15\\ \\mathrm{rad},\\) verfehlt ihn um \\(0.0084\\ \\mathrm{rad}.\\) Nach (6) ist die Summe dann eine Welle der Amplitude \\(0.17\\ \\mathrm{px},\\) und <em>Spitzenwert |y| auf dem Bildschirm</em> zeigt \\(0.2\\ \\mathrm{px}.\\) Ein echter Kopfhörer stößt auf dieselbe Grenze: Er löscht nur so gut aus, wie er die Phase treffen kann."
@@ -50,6 +70,10 @@
  "26a3c7059c01": {
   "src": "3 (no Wave 4)",
   "tr": "3 (ohne Welle 4)"
+ },
+ "2ad84519571b": {
+  "src": "We still owe the source of the numbers \\(4/(n\\pi).\\) Suppose a function \\(F(x)\\) of period \\(2\\pi\\) can be written as the series in the box. To find one coefficient, say \\(b_m,\\) we need a way to make all the other terms disappear, and the sines and cosines themselves provide it. Over a full period, for whole numbers \\(m, n \\ge 1,\\)",
+  "tr": "Noch sind wir die Herkunft der Zahlen \\(4/(n\\pi)\\) schuldig. Angenommen, eine Funktion \\(F(x)\\) der Periode \\(2\\pi\\) lässt sich als die Reihe im Kasten schreiben. Um einen Koeffizienten zu finden, etwa \\(b_m,\\) brauchen wir ein Mittel, alle anderen Terme zum Verschwinden zu bringen, und die Sinus- und Kosinusfunktionen liefern es selbst. Über eine volle Periode gilt für ganze Zahlen \\(m, n \\ge 1\\)"
  },
  "2e7f7fd2d878": {
   "src": "<span>6</span>The spectrum",
@@ -70,6 +94,10 @@
  "35ab2bdbf0f0": {
   "src": "<span class=\"psub__n\">5.2</span>The overshoot that never shrinks<span class=\"star\" title=\"heavier mathematics\">★</span>",
   "tr": "<span class=\"psub__n\">5.2</span>Das Überschwingen, das nie schrumpft<span class=\"star\" title=\"heavier mathematics\">★</span>"
+ },
+ "37c55bd57f8d": {
+  "src": "Press <em>Square wave</em> and look. The preset adds four waves with Frequencies 0.4, 1.2, 2.0 and 2.8, the first, third, fifth and seventh multiples of 0.4, and Amplitudes \\(30/n\\ \\mathrm{px}\\) for \\(n = 1, 3, 5, 7{:}\\) 30, 10, 6 and \\(4.3\\ \\mathrm{px},\\) the last rounded from \\(30/7 = 4.29.\\) All four have Phase 0 and Speed 1×. Already with four terms we see a flat-topped wave which jumps between two levels. The reason is Fourier’s series for the square wave \\(\\operatorname{sq}(x),\\) which equals \\(+1\\) for \\(0 < x < \\pi\\) and \\(-1\\) for \\(-\\pi < x < 0\\) and repeats every \\(2\\pi{:}\\)",
+  "tr": "Drücken Sie <em>Square wave</em> und schauen Sie. Die Voreinstellung addiert vier Wellen mit den Frequenzen 0.4, 1.2, 2.0 und 2.8, dem ersten, dritten, fünften und siebten Vielfachen von 0.4, und den Amplituden \\(30/n\\ \\mathrm{px}\\) für \\(n = 1, 3, 5, 7{:}\\) 30, 10, 6 und \\(4.3\\ \\mathrm{px},\\) die letzte aus \\(30/7 = 4.29\\) gerundet. Alle vier haben Phase 0 und Geschwindigkeit 1×. Schon mit vier Gliedern sehen wir eine oben abgeflachte Welle, die zwischen zwei Niveaus springt. Der Grund ist die Fourier-Reihe der Rechteckwelle \\(\\operatorname{sq}(x),\\) die \\(+1\\) für \\(0 < x < \\pi\\) und \\(-1\\) für \\(-\\pi < x < 0\\) ist und sich alle \\(2\\pi\\) wiederholt:"
  },
  "3824b0b0c157": {
   "src": "This is the wave equation. For a string it says that each small piece accelerates in proportion to how sharply the string is bent there: Newton’s second law, with the tension supplying the force. When all the waves have the same speed \\(v,\\) they obey the same equation, \\(\\mathcal{L}y = 0\\) with \\(\\mathcal{L} = \\partial_t^2 - v^2\\,\\partial_X^2.\\) The derivative of a sum is the sum of the derivatives, so for any numbers \\(a\\) and \\(b\\)",
@@ -107,6 +135,10 @@
   "src": "Differentiate (1) twice. A sine differentiated twice comes back as minus itself, times \\(\\omega_i^2\\) if we differentiate in time and \\(k_i^2\\) if we differentiate in space, so",
   "tr": "Leiten Sie (1) zweimal ab. Eine Sinusfunktion kommt, zweimal abgeleitet, mit umgekehrtem Vorzeichen zurück, multipliziert mit \\(\\omega_i^2\\), wenn wir nach der Zeit ableiten, und mit \\(k_i^2\\), wenn wir nach dem Ort ableiten, also"
  },
+ "429021fd06d0": {
+  "src": "We do not have to solve the wave equation step by step, since (1) gives every wave at every place and time directly and the page simply evaluates it. Each frame does the following.",
+  "tr": "Wir müssen die Wellengleichung nicht Schritt für Schritt lösen, denn (1) liefert jede Welle an jedem Ort und zu jeder Zeit unmittelbar, und die Seite wertet sie einfach aus. In jedem Bild geschieht Folgendes."
+ },
  "43a781ba8de6": {
   "src": "R. P. Feynman, R. B. Leighton and M. Sands, <em>The Feynman Lectures on Physics</em>, Volume I, Addison-Wesley, 1963: chapters <a href=\"https://www.feynmanlectures.caltech.edu/I_48.html\">48 (Beats)</a> and <a href=\"https://www.feynmanlectures.caltech.edu/I_50.html\">50 (Harmonics)</a>, free in the Caltech online edition.",
   "tr": "R. P. Feynman, R. B. Leighton und M. Sands, <em>The Feynman Lectures on Physics</em>, Band I, Addison-Wesley, 1963: Kapitel <a href=\"https://www.feynmanlectures.caltech.edu/I_48.html\">48 (Beats)</a> und <a href=\"https://www.feynmanlectures.caltech.edu/I_50.html\">50 (Harmonics)</a>, kostenlos in der Online-Ausgabe von Caltech."
@@ -131,9 +163,17 @@
   "src": "With equal speeds, \\(s_1 = s_2 = s,\\) both reduce to \\(200\\,s\\ \\mathrm{px/s}{:}\\) envelope and carrier move together and the whole pattern slides along unchanged. With different speeds they part company, and the envelope can even run backwards (Exercise 4.1). In the limit of close frequencies, \\(\\Delta\\omega/\\Delta k\\) becomes the derivative \\(v_\\text{g} = \\mathrm{d}\\omega/\\mathrm{d}k,\\) the <em>group velocity</em>. It is the speed of a long, slowly varying envelope, built from a narrow band of wavelengths, in a medium whose dispersion relation \\(\\omega(k)\\) fixes the frequency of each wavelength; for waves that lose no energy it is also the speed at which the energy, and any slow signal, travels. On this bench, though, there is no medium: you choose each wave’s speed by hand, nothing carries energy, and the envelope’s speed follows only from the two pairs \\((k, \\omega)\\) you set. That is why it can run backwards faster than either wave. A real medium could show the same envelope only if its \\(\\omega(k)\\) fell with \\(k\\) there, and then the energy would travel backwards with it. On deep water, for example, \\(\\omega = \\sqrt{gk}\\) with \\(g = 9.81\\ \\mathrm{m/s^2},\\) so \\(v_\\text{g}\\) is exactly half the phase speed: in a group of ocean swell, new crests appear at the back, run forward through the group and die out at the front.",
   "tr": "Bei gleichen Geschwindigkeiten, \\(s_1 = s_2 = s,\\) reduzieren sich beide auf \\(200\\,s\\ \\mathrm{px/s}{:}\\) Hüllkurve und Träger wandern gemeinsam, und das ganze Muster gleitet unverändert weiter. Bei verschiedenen Geschwindigkeiten gehen sie auseinander, und die Hüllkurve kann sogar rückwärts laufen (Aufgabe 4.1). Im Grenzfall nahe beieinander liegender Frequenzen wird \\(\\Delta\\omega/\\Delta k\\) zur Ableitung \\(v_\\text{g} = \\mathrm{d}\\omega/\\mathrm{d}k,\\) der <em>Gruppengeschwindigkeit</em>. Sie ist die Geschwindigkeit einer langen, langsam veränderlichen Hüllkurve, die aus einem schmalen Band von Wellenlängen aufgebaut ist, in einem Medium, dessen Dispersionsrelation \\(\\omega(k)\\) die Frequenz jeder Wellenlänge festlegt; für Wellen, die keine Energie verlieren, ist sie zugleich die Geschwindigkeit, mit der die Energie und jedes langsame Signal wandert. Auf dieser Werkbank gibt es jedoch kein Medium: Sie wählen die Geschwindigkeit jeder Welle von Hand, nichts trägt Energie, und die Geschwindigkeit der Hüllkurve folgt allein aus den beiden Paaren \\((k, \\omega)\\), die Sie einstellen. Deshalb kann sie rückwärts laufen, schneller als jede der beiden Wellen. Ein reales Medium könnte dieselbe Hüllkurve nur zeigen, wenn sein \\(\\omega(k)\\) dort mit \\(k\\) abnähme, und dann würde die Energie mit ihr rückwärts wandern. Auf tiefem Wasser zum Beispiel gilt \\(\\omega = \\sqrt{gk}\\) mit \\(g = 9.81\\ \\mathrm{m/s^2},\\) sodass \\(v_\\text{g}\\) genau die Hälfte der Phasengeschwindigkeit ist: In einer Gruppe von Meeresdünung entstehen hinten neue Wellenberge, laufen durch die Gruppe nach vorn und sterben vorn aus."
  },
+ "4a617de87ef4": {
+  "src": "Finally, we should be clear about what has been measured. The numbers for amplitudes, beats and the overshoot are computations from the formulas above, and no sound was recorded for this note. The only measurements are those of the page itself, such as the width of the plot in a browser window.",
+  "tr": "Schließlich sollten wir klar sagen, was gemessen wurde. Die Zahlen zu Amplituden, Schwebungen und zum Überschwingen sind Berechnungen aus den obigen Formeln, und für diesen Text wurde kein Klang aufgezeichnet. Die einzigen Messungen betreffen die Seite selbst, etwa die Breite des Diagramms in einem Browserfenster."
+ },
  "4a81ec85f9b8": {
   "src": "<span>9</span>What the model leaves out",
   "tr": "<span>9</span>Was das Modell weglässt"
+ },
+ "4fcc9ba4c6dc": {
+  "src": "This is the <em>wave equation</em>. When all the waves have the same speed \\(v,\\) they obey the same one, \\(\\mathcal{L}y = 0\\) with \\(\\mathcal{L} = \\partial_t^2 - v^2\\,\\partial_X^2.\\) The derivative of a sum is the sum of the derivatives, so for any numbers \\(a\\) and \\(b\\)",
+  "tr": "Dies ist die <em>Wellengleichung</em>. Haben alle Wellen dieselbe Geschwindigkeit \\(v,\\) so gehorchen sie derselben, \\(\\mathcal{L}y = 0\\) mit \\(\\mathcal{L} = \\partial_t^2 - v^2\\,\\partial_X^2.\\) Die Ableitung einer Summe ist die Summe der Ableitungen, also gilt für beliebige Zahlen \\(a\\) und \\(b\\)"
  },
  "50aa21524b2b": {
   "src": "<span class=\"psub__n\">3.1</span>Two waves of one frequency make one wave",
@@ -219,6 +259,10 @@
   "src": "Pause",
   "tr": "Pause"
  },
+ "7a7a05b2fc07": {
+  "src": "Energy counts the harmonics differently, which at first is surprising. On the string above, a piece of length \\(\\mathrm{d}X\\) moving with the velocity \\(\\partial y/\\partial t\\) has the kinetic energy \\(\\tfrac12\\mu\\,\\mathrm{d}X\\,(\\partial y/\\partial t)^2.\\) A tilted piece is also longer than a flat one, \\(\\sqrt{1 + (\\partial y/\\partial X)^2}\\,\\mathrm{d}X \\approx \\mathrm{d}X + \\tfrac12(\\partial y/\\partial X)^2\\,\\mathrm{d}X,\\) and stretching it by the extra length against the tension \\(F\\) costs \\(\\tfrac12 F\\,(\\partial y/\\partial X)^2\\,\\mathrm{d}X.\\) For a wave running one way, \\(\\partial y/\\partial t = -v\\,\\partial y/\\partial X\\) and \\(F = \\mu v^2,\\) so the two are equal. A harmonic swings each point with a velocity of amplitude \\(\\omega_n A_n,\\) so its mean kinetic energy per length is \\(\\tfrac14\\mu\\,\\omega_n^2 A_n^2\\) and its total twice that; the cross terms average away as in (18), and the mean energy per length is \\(\\overline e = \\tfrac12\\mu\\sum_n \\omega_n^2 A_n^2.\\) The fast harmonics weigh more because they move faster. For a square wave \\(A_n \\propto 1/n\\) and \\(\\omega_n \\propto n,\\) so every odd harmonic carries the same energy (in the preset too, to within \\(0.7\\ \\%\\)) and the endless sum diverges: a string with true vertical steps would hold infinite energy in this small-slope model, though its mean square is only \\(H^2.\\) Hence the \\(95\\ \\%\\) above says how close the preset’s shape comes to the square wave, and nothing about the share of a string’s energy it would carry.",
+  "tr": "Die Energie zählt die Obertöne anders, was zunächst überrascht. Auf der Leine oben hat ein Stück der Länge \\(\\mathrm{d}X,\\) das sich mit der Geschwindigkeit \\(\\partial y/\\partial t\\) bewegt, die kinetische Energie \\(\\tfrac12\\mu\\,\\mathrm{d}X\\,(\\partial y/\\partial t)^2.\\) Ein geneigtes Stück ist außerdem länger als ein flaches, \\(\\sqrt{1 + (\\partial y/\\partial X)^2}\\,\\mathrm{d}X \\approx \\mathrm{d}X + \\tfrac12(\\partial y/\\partial X)^2\\,\\mathrm{d}X,\\) und es um diese Zusatzlänge gegen die Spannkraft \\(F\\) zu dehnen kostet \\(\\tfrac12 F\\,(\\partial y/\\partial X)^2\\,\\mathrm{d}X.\\) Bei einer in eine Richtung laufenden Welle ist \\(\\partial y/\\partial t = -v\\,\\partial y/\\partial X\\) und \\(F = \\mu v^2,\\) sodass beide gleich sind. Eine Harmonische schwingt jeden Punkt mit einer Geschwindigkeitsamplitude \\(\\omega_n A_n,\\) also ist ihre mittlere kinetische Energie pro Länge \\(\\tfrac14\\mu\\,\\omega_n^2 A_n^2\\) und ihre Gesamtenergie das Doppelte; die gemischten Terme mitteln sich wie in (18) weg, und die mittlere Energie pro Länge ist \\(\\overline e = \\tfrac12\\mu\\sum_n \\omega_n^2 A_n^2.\\) Die schnellen Harmonischen wiegen mehr, weil sie sich schneller bewegen. Bei einer Rechteckwelle ist \\(A_n \\propto 1/n\\) und \\(\\omega_n \\propto n,\\) also trägt jede ungerade Harmonische dieselbe Energie (auch in der Voreinstellung, auf \\(0.7\\ \\%\\) genau), und die endlose Summe divergiert: Eine Saite mit echten senkrechten Stufen enthielte in diesem Modell kleiner Steigungen unendlich viel Energie, obwohl ihr mittleres Quadrat nur \\(H^2\\) ist. Die \\(95\\ \\%\\) von oben sagen also, wie nahe die Form der Voreinstellung der Rechteckwelle kommt, und nichts darüber, welchen Anteil der Energie einer Saite sie trüge."
+ },
  "7d252cd594b3": {
   "src": "All simulations ↑",
   "tr": "Alle Simulationen ↑"
@@ -250,6 +294,10 @@
  "8615e651d62f": {
   "src": "The square wave is odd, \\(\\operatorname{sq}(-x) = -\\operatorname{sq}(x),\\) so all its cosine coefficients vanish, and the integrand in (13) is even, so the integral is twice that from 0 to \\(\\pi,\\) where \\(\\operatorname{sq} = 1{:}\\)",
   "tr": "Die Rechteckwelle ist ungerade, \\(\\operatorname{sq}(-x) = -\\operatorname{sq}(x),\\) daher verschwinden alle ihre Kosinuskoeffizienten, und der Integrand in (13) ist gerade, sodass das Integral doppelt so groß ist wie das von 0 bis \\(\\pi,\\) wo \\(\\operatorname{sq} = 1{:}\\)"
+ },
+ "863843eb109f": {
+  "src": "Take two waves which share both Frequency and Speed. Then they share \\(\\theta = kX - \\omega t\\) and differ only in amplitude and phase, and we will find that their sum is again a single sine of the same frequency. The neatest way to see this uses complex numbers: \\(\\sin\\alpha\\) is the imaginary part of \\(e^{\\mathrm{i}\\alpha} = \\cos\\alpha + \\mathrm{i}\\sin\\alpha,\\) with \\(\\mathrm{i}^2 = -1,\\) so",
+  "tr": "Nehmen wir zwei Wellen mit gleicher Frequenz und gleicher Geschwindigkeit. Sie haben dann \\(\\theta = kX - \\omega t\\) gemeinsam und unterscheiden sich nur in Amplitude und Phase, und wir werden finden, dass ihre Summe wieder ein einzelner Sinus derselben Frequenz ist. Am elegantesten sieht man das mit komplexen Zahlen: \\(\\sin\\alpha\\) ist der Imaginärteil von \\(e^{\\mathrm{i}\\alpha} = \\cos\\alpha + \\mathrm{i}\\sin\\alpha,\\) mit \\(\\mathrm{i}^2 = -1,\\) also"
  },
  "8716854255ac": {
   "src": "<i>ν</i> from 0 to 6 Hz",
@@ -287,6 +335,10 @@
   "src": "Section 5.1 derives it. With \\(x = 2\\pi \\times 0.4\\,(X/200 - t),\\) the term \\(\\sin nx\\) is exactly the page’s wave of Frequency \\(0.4\\,n,\\) and the amplitudes \\(30/n\\) are those of (10) multiplied by a height \\(H\\) with \\(4H/\\pi = 30\\ \\mathrm{px}{:}\\)",
   "tr": "Abschnitt 5.1 leitet sie her. Mit \\(x = 2\\pi \\times 0.4\\,(X/200 - t),\\) ist der Term \\(\\sin nx\\) genau die Welle der Seite mit der Frequenz \\(0.4\\,n,\\) und die Amplituden \\(30/n\\) sind die aus (10), multipliziert mit einer Höhe \\(H\\) mit \\(4H/\\pi = 30\\ \\mathrm{px}{:}\\)"
  },
+ "97376e6fd609": {
+  "src": "On the workbench above we can try all of this with up to six waves. The lower half of the plot shows the ingredients, the upper half their sum, and the spectrum underneath says what is in the mix.",
+  "tr": "Auf der Werkbank oben können wir all das mit bis zu sechs Wellen ausprobieren. Die untere Hälfte des Diagramms zeigt die Zutaten, die obere ihre Summe, und das Spektrum darunter sagt, was in der Mischung steckt."
+ },
  "97ec8ab1959a": {
   "src": "<b>Abstract.</b> Every sound that reaches your ear is many waves at once, and the air carries them by simply adding them up. This note shows why adding is allowed and what sums of sines can build: the slow throb of beats that guitarists tune by, the near-silence inside a noise-cancelling headphone, and a square wave assembled from odd harmonics, with an overshoot at its corners that no number of terms removes. It then explains the spectrum below the plot, the list of frequencies a wave contains, which is also how your inner ear takes a sound apart, and how the page computes and draws every curve. Subsections marked ★ carry the heavier mathematics and can be skipped on a first reading without losing the thread.",
   "tr": "<b>Zusammenfassung.</b> Jeder Klang, der Ihr Ohr erreicht, besteht aus vielen Wellen gleichzeitig, und die Luft trägt sie, indem sie sie einfach addiert. Dieses Skript zeigt, warum Addieren erlaubt ist und was Summen von Sinusfunktionen aufbauen können: das langsame Pulsieren der Schwebungen, nach denen Gitarristen stimmen, die fast vollständige Stille im Inneren eines Noise-Cancelling-Kopfhörers und eine Rechteckwelle aus ungeraden Harmonischen mit einem Überschwingen an ihren Ecken, das keine noch so große Zahl von Termen beseitigt. Danach erklärt es das Spektrum unter dem Diagramm, also die Liste der Frequenzen, die eine Welle enthält, und damit zugleich, wie Ihr Innenohr einen Klang zerlegt, und schließlich, wie die Seite jede Kurve berechnet und zeichnet. Abschnitte mit ★ enthalten die schwerere Mathematik und können beim ersten Lesen übersprungen werden, ohne den roten Faden zu verlieren."
@@ -294,6 +346,10 @@
  "98ac15eeb354": {
   "src": "The view is \\(800\\ \\mathrm{px}\\) wide, so it always holds \\(4 f_i\\) wavelengths: four for the default Frequency 1, whatever the size of your screen.",
   "tr": "Die Ansicht ist \\(800\\ \\mathrm{px}\\) breit, es enthält also immer \\(4 f_i\\) Wellenlängen: vier bei der voreingestellten Frequenz 1, unabhängig von der Größe Ihres Bildschirms."
+ },
+ "99b8d92d93d6": {
+  "src": "Drop two pebbles into a pond some distance apart. The two sets of rings run into each other, the water heaves in a complicated way where they overlap, and then each set comes out on the far side as round as before. The page relies on the same behaviour when it draws the sum by adding the curves point by point, and we now want to see where it comes from.",
+  "tr": "Werfen Sie zwei Kieselsteine in einigem Abstand in einen Teich. Die beiden Ringsysteme laufen ineinander, das Wasser wogt dort, wo sie sich überlappen, auf verwickelte Weise, und dann kommt jedes System auf der anderen Seite so rund wie vorher heraus. Auf genau dieses Verhalten verlässt sich die Seite, wenn sie die Summe zeichnet, indem sie die Kurven Punkt für Punkt addiert, und wir wollen nun sehen, woher es kommt."
  },
  "9ae6cd1c64c2": {
   "src": "Call \\(S_N(x)\\) the sum of the first \\(N\\) terms of (10), up to \\(n = 2N - 1.\\) Its slope is a sum of cosines, and the sum telescopes: since \\(2\\sin x\\,\\cos(2k-1)x = \\sin 2kx - \\sin(2k-2)x,\\) adding these for \\(k = 1, \\dots, N\\) leaves only \\(\\sin 2Nx,\\) and",
@@ -310,6 +366,10 @@
  "9c48a3d4ea47": {
   "src": "The beat frequency is the full difference \\(|\\nu_1 - \\nu_2|,\\) not half of it: for the two guitar strings, \\(111 - 110 = 1\\) beat per second. The <em>Beats</em> preset uses Amplitude \\(18\\ \\mathrm{px}\\) and Speed 1× for both waves, with Frequencies 1.00 and 1.25. Then \\(\\lambda_\\text{beat} = 200/0.25 = 800\\ \\mathrm{px},\\) exactly one beat across the view, and at any fixed point the sum swells and fades every \\(1/0.25 = 4\\ \\mathrm{s}\\) (Figure 3). The carrier has the mean frequency \\(1.125\\ \\mathrm{Hz},\\) so nine carrier oscillations fit into two beats.",
   "tr": "Die Schwebungsfrequenz ist der volle Unterschied \\(|\\nu_1 - \\nu_2|,\\) nicht die Hälfte davon: Bei den beiden Gitarrensaiten ergibt \\(111 - 110 = 1\\) Schwebung pro Sekunde. Die Voreinstellung <em>Schwebung</em> verwendet für beide Wellen die Amplitude \\(18\\ \\mathrm{px}\\) und die Geschwindigkeit 1×, mit den Frequenzen 1.00 und 1.25. Dann ist \\(\\lambda_\\text{beat} = 200/0.25 = 800\\ \\mathrm{px},\\) genau eine Schwebung über die ganze Ansicht, und an jeder festen Stelle schwillt die Summe alle \\(1/0.25 = 4\\ \\mathrm{s}\\) an und ab (Abb. 3). Der Träger hat die mittlere Frequenz \\(1.125\\ \\mathrm{Hz},\\) sodass neun Trägerschwingungen in zwei Schwebungen passen."
+ },
+ "9c6e3804471c": {
+  "src": "The same rule covers things which at first seem to have nothing in common. A noise-cancelling headphone listens to the outside noise with a small microphone and plays the same wave turned upside down, so that the two add to almost nothing; this works best for a steady low hum such as that of an aircraft engine. A synthesizer goes the other way and mixes pure tones at whole-number multiples of one frequency, each with its own loudness, until the mixture sounds like an organ or a violin. The bowed string of a violin pulls on the bridge with a force shaped roughly like the teeth of a saw, which contains every multiple of the note, the \\(n\\)th with a strength proportional to \\(1/n.\\) The low notes of a clarinet are dominated by the odd multiples, and this is why a square wave, built from odd multiples alone, sounds hollow, a little like a clarinet.",
+  "tr": "Dieselbe Regel umfasst Dinge, die zunächst nichts gemeinsam zu haben scheinen. Ein Kopfhörer mit Geräuschunterdrückung hört mit einem kleinen Mikrofon auf den Lärm draußen und spielt dieselbe Welle auf den Kopf gestellt ab, sodass sich beide zu fast nichts addieren; am besten gelingt das bei einem gleichmäßigen tiefen Brummen wie dem eines Flugzeugtriebwerks. Ein Synthesizer geht den umgekehrten Weg und mischt reine Töne bei ganzzahligen Vielfachen einer Frequenz, jeden mit eigener Lautstärke, bis die Mischung wie eine Orgel oder eine Geige klingt. Die gestrichene Saite einer Geige zieht am Steg mit einer Kraft, die etwa wie die Zähne einer Säge verläuft und jedes Vielfache des Tons enthält, das \\(n\\)-te mit einer Stärke proportional zu \\(1/n.\\) Die tiefen Töne einer Klarinette werden von den ungeraden Vielfachen beherrscht, und darum klingt eine Rechteckwelle, die nur aus ungeraden Vielfachen gebaut ist, hohl, ein wenig wie eine Klarinette."
  },
  "9dead516148c": {
   "src": "The spectrum is computed from the list of waves at \\(X = 0,\\) not measured. Two waves with the same \\(\\nu\\) but different wavelengths are merged with their relative phase at \\(X = 0;\\) at another point that phase differs, and so would the merged stem.",
@@ -330,6 +390,14 @@
  "a4ea10c6f220": {
   "src": "Now take two waves of slightly different frequency. Their crests drift in and out of step, and the sum swells and fades: the guitarist’s beat.",
   "tr": "Nehmen Sie nun zwei Wellen mit leicht verschiedenen Frequenzen. Ihre Wellenberge wandern aus dem Takt und wieder hinein, und die Summe schwillt an und ab: die Schwebung des Gitarristen."
+ },
+ "a58b0007dc2f": {
+  "src": "The ear does the reverse of a synthesizer. Inside the snail-shaped cochlea lies a thin strip, the basilar membrane, and each place along it responds most strongly to one frequency, high near the entrance and low at the far end. Hence the ear takes the sum apart again and reports which frequencies are present and how strong each one is. This list is the <em>spectrum</em>, and it is what the panel below the plot, Fig. 6b, draws.",
+  "tr": "Das Ohr macht das Umgekehrte eines Synthesizers. In der schneckenförmigen Cochlea liegt ein dünner Streifen, die Basilarmembran, und jede Stelle darauf reagiert am stärksten auf eine Frequenz, hoch nahe dem Eingang und tief am anderen Ende. So zerlegt das Ohr die Summe wieder und meldet, welche Frequenzen vorhanden sind und wie stark jede ist. Diese Liste ist das <em>Spektrum</em>, und genau das zeichnet das Feld unter dem Diagramm, Abb. 6b."
+ },
+ "a6ca65cdb9dd": {
+  "src": "<b>Abstract.</b> The sounds we hear are mostly many waves at once, and the air carries them by adding them up. Our aim is to understand why adding is allowed and what can be built by it: the slow throb by which a guitarist tunes, the near-silence inside a noise-cancelling headphone, and a square wave put together from smooth sines, with a small spike at each corner that will not go away however hard we try. We then read the list of frequencies below the plot, the spectrum, which is also how the inner ear takes a sound apart, and we say how the page computes and draws every curve. Subsections marked ★ carry the heavier mathematics and can be skipped on a first reading.",
+  "tr": "<b>Zusammenfassung.</b> Was wir hören, sind meist viele Wellen zugleich, und die Luft trägt sie, indem sie sie einfach addiert. Unser Ziel ist zu verstehen, warum das Addieren erlaubt ist und was sich damit bauen lässt: das langsame Pochen, nach dem ein Gitarrist stimmt, die Beinahe-Stille in einem Kopfhörer mit Geräuschunterdrückung und eine Rechteckwelle aus glatten Sinuswellen, mit einer kleinen Spitze an jeder Ecke, die nicht verschwindet, wie sehr wir uns auch bemühen. Danach lesen wir die Liste der Frequenzen unter dem Diagramm, das Spektrum, mit dem auch das Innenohr einen Klang zerlegt, und sagen, wie die Seite jede Kurve berechnet und zeichnet. Mit ★ markierte Unterabschnitte enthalten die schwerere Mathematik und können beim ersten Lesen übersprungen werden."
  },
  "a871b6bfd19e": {
   "src": "A real analyser, or an ear, listens for a finite time \\(T\\) and cannot separate frequencies closer than about \\(1/T,\\) so its lines have a width that these stems do not.",
@@ -359,6 +427,10 @@
   "src": "Here \\(k_i\\) is the wavenumber, \\(\\lambda_i\\) the wavelength, \\(\\omega_i\\) the angular frequency, \\(\\nu_i\\) the frequency you would measure at a fixed point, that is the number of crests passing it per second, and \\(v_i\\) the phase speed at which every crest moves. Three facts follow, and they are worth keeping in mind on the page.",
   "tr": "Dabei ist \\(k_i\\) die Wellenzahl, \\(\\lambda_i\\) die Wellenlänge, \\(\\omega_i\\) die Kreisfrequenz, \\(\\nu_i\\) die Frequenz, die Sie an einer festen Stelle messen würden, also die Zahl der Wellenberge, die dort pro Sekunde vorbeikommen, und \\(v_i\\) die Phasengeschwindigkeit, mit der sich jeder Wellenberg bewegt. Drei Tatsachen folgen daraus, und es lohnt sich, sie auf dieser Seite im Auge zu behalten."
  },
+ "b3d44e04dba1": {
+  "src": "Close your eyes at a concert and you still hear which notes are played. The lower panel, Fig. 6b, is this report for one point of the medium: which frequencies are present there, and how strongly.",
+  "tr": "Schließen Sie im Konzert die Augen, und Sie hören noch immer, welche Töne gespielt werden. Das untere Feld, Abb. 6b, ist dieser Bericht für einen Punkt des Mediums: welche Frequenzen dort vorhanden sind und wie stark."
+ },
  "b6f83a66d5a6": {
   "src": "The clock adds the real time since the last frame, \\(\\Delta t,\\) to \\(t,\\) so the waves move at their stated speeds on any screen. \\(\\Delta t\\) is capped at \\(0.05\\ \\mathrm{s}{:}\\) if the browser manages fewer than 20 frames a second, the motion slows down instead of jumping. <em>Pause</em> stops the clock.",
   "tr": "Die Uhr addiert die reale Zeit seit dem letzten Bild, \\(\\Delta t,\\) zu \\(t,\\) sodass sich die Wellen auf jedem Bildschirm mit ihren angegebenen Geschwindigkeiten bewegen. \\(\\Delta t\\) ist begrenzt auf höchstens \\(0.05\\ \\mathrm{s}{:}\\) Schafft der Browser weniger als 20 Bilder pro Sekunde, wird die Bewegung langsamer, statt zu springen. <em>Pause</em> hält die Uhr an."
@@ -371,6 +443,10 @@
   "src": "The medium is infinite, uniform and lossless. The \\(800\\ \\mathrm{px}\\) view is a window onto it, and lengths are in pixels of that window rather than metres.",
   "tr": "Das Medium ist unendlich, gleichförmig und verlustfrei. Die \\(800\\ \\mathrm{px}\\) breite Ansicht ist ein Fenster darauf, und Längen werden in Pixeln dieses Fensters gemessen, nicht in Metern."
  },
+ "be7387294db1": {
+  "src": "Picture a long clothes line pulled tight. Left alone it lies straight and nothing happens. Now someone at one end moves a hand up and down at a steady beat: every small piece of the line repeats what the hand did a moment earlier, and a train of hills and valleys runs along it, although no piece of the line travels anywhere except up and down. Each wave on the bench is such a train, a sine travelling along a one-dimensional medium, of which \\(800\\ \\mathrm{px}\\) are in view. Wave \\(i\\) carries four numbers, one per slider on its card: the <em>Amplitude</em> \\(A_i\\) in px, the <em>Frequency</em> \\(f_i,\\) the <em>Phase</em> \\(\\varphi_i\\) in radians and the <em>Speed</em> factor \\(s_i.\\) Its displacement at position \\(X,\\) in px from the left edge of the view, and time \\(t,\\) in seconds, is",
+  "tr": "Stellen Sie sich eine lange, straff gespannte Wäscheleine vor. Sich selbst überlassen liegt sie gerade, und nichts geschieht. Nun bewegt jemand an einem Ende die Hand in gleichmäßigem Takt auf und ab: Jedes kleine Stück der Leine wiederholt, was die Hand einen Augenblick zuvor getan hat, und ein Zug von Bergen und Tälern läuft an ihr entlang, obwohl sich kein Stück der Leine anders als auf und ab bewegt. Jede Welle auf der Werkbank ist ein solcher Zug, ein Sinus, der durch ein eindimensionales Medium läuft, von dem \\(800\\ \\mathrm{px}\\) sichtbar sind. Welle \\(i\\) trägt vier Zahlen, eine pro Regler auf ihrer Karte: die <em>Amplitude</em> \\(A_i\\) in px, die <em>Frequenz</em> \\(f_i,\\) die <em>Phase</em> \\(\\varphi_i\\) in Radiant und den <em>Geschwindigkeits</em>faktor \\(s_i.\\) Ihre Auslenkung am Ort \\(X,\\) in px vom linken Rand der Ansicht, zur Zeit \\(t,\\) in Sekunden, ist"
+ },
  "beda57e16b2a": {
   "src": "What the spectrum leaves out is just as instructive. The stems record amplitudes, not phases, and to a good approximation the ear does the same for a steady tone, a rule known as Ohm’s acoustic law. Two waves with the same spectrum but different phases sound nearly alike, even when their shapes look nothing alike.",
   "tr": "Was das Spektrum weglässt, ist ebenso lehrreich. Die Striche halten Amplituden fest, nicht Phasen, und in guter Näherung macht das Ohr bei einem gleichmäßigen Ton dasselbe, eine Regel, die als akustisches Gesetz von Ohm bekannt ist. Zwei Wellen mit demselben Spektrum, aber verschiedenen Phasen klingen fast gleich, auch wenn ihre Formen nicht im Geringsten gleich aussehen."
@@ -378,6 +454,10 @@
  "bee75ca77f75": {
   "src": "Controls",
   "tr": "Bedienelemente"
+ },
+ "c21d2b98d2da": {
+  "src": "Our aim is to find how long one swell lasts. We give both waves the same amplitude \\(A\\) and write their phases as \\(a = k_1X - \\omega_1 t + \\varphi_1\\) and \\(b = k_2X - \\omega_2 t + \\varphi_2.\\) With the mean \\(M = (a+b)/2\\) and half the difference \\(D = (a-b)/2\\) we have \\(a = M + D\\) and \\(b = M - D,\\) and the addition theorem gives \\(\\sin(M \\pm D) = \\sin M\\cos D \\pm \\cos M\\sin D.\\) On adding the two, the second terms cancel, and the sum has turned into a product,",
+  "tr": "Unser Ziel ist herauszufinden, wie lange eine Anschwellung dauert. Wir geben beiden Wellen dieselbe Amplitude \\(A\\) und schreiben ihre Phasen als \\(a = k_1X - \\omega_1 t + \\varphi_1\\) und \\(b = k_2X - \\omega_2 t + \\varphi_2.\\) Mit dem Mittel \\(M = (a+b)/2\\) und der halben Differenz \\(D = (a-b)/2\\) ist \\(a = M + D\\) und \\(b = M - D,\\) und das Additionstheorem liefert \\(\\sin(M \\pm D) = \\sin M\\cos D \\pm \\cos M\\sin D.\\) Beim Addieren heben sich die zweiten Terme auf, und aus der Summe ist ein Produkt geworden,"
  },
  "c59c013b2e92": {
   "src": "overshoot (%)",
@@ -387,6 +467,10 @@
   "src": "<span class=\"psec__n\">08</span>From the medium to the screen",
   "tr": "<span class=\"psec__n\">08</span>Vom Medium zum Bildschirm"
  },
+ "c8c32a1429b2": {
+  "src": "Hence any weighted sum of solutions is again a solution. This is the <em>superposition principle</em>: each wave passes through the others as if they were not there, and the medium carries their sum. It rests on the small slopes we assumed; a line pulled violently would not obey it. With equal speeds the sum also travels at \\(v\\) without changing shape, such a medium is called <em>non-dispersive</em>, and air is very nearly one for sound. When we give the waves different Speeds, each obeys its own equation and the page adds them anyway. That imitates a <em>dispersive</em> medium, in which waves of different frequency travel at different speeds, and the sum then changes shape as it goes.",
+  "tr": "Somit ist jede gewichtete Summe von Lösungen wieder eine Lösung. Das ist das <em>Superpositionsprinzip</em>: Jede Welle läuft durch die anderen hindurch, als wären sie nicht da, und das Medium trägt ihre Summe. Es beruht auf den kleinen Steigungen, die wir angenommen haben; eine heftig gezerrte Leine würde ihm nicht gehorchen. Bei gleichen Geschwindigkeiten läuft auch die Summe mit \\(v,\\) ohne ihre Form zu ändern, ein solches Medium heißt <em>dispersionsfrei</em>, und Luft ist für Schall sehr nahe daran. Geben wir den Wellen verschiedene Geschwindigkeiten, so gehorcht jede ihrer eigenen Gleichung, und die Seite addiert sie trotzdem. Das ahmt ein <em>dispersives</em> Medium nach, in dem Wellen verschiedener Frequenz verschieden schnell laufen, und die Summe ändert dann unterwegs ihre Form."
+ },
  "cad2dda3032c": {
   "src": "heavier mathematics",
   "tr": "schwerere Mathematik"
@@ -394,6 +478,10 @@
  "cbe28c0effec": {
   "src": "<span class=\"psec__n\">09</span>What the model leaves out",
   "tr": "<span class=\"psec__n\">09</span>Was das Modell weglässt"
+ },
+ "cce5faace95d": {
+  "src": "A straight piece feels no net force, however steeply it runs. Only a bent piece is accelerated, back towards the straight. Dividing by \\(\\mu\\,\\mathrm{d}X\\) gives \\(\\partial_t^2 y = v^2\\,\\partial_X^2 y\\) with \\(v = \\sqrt{F/\\mu},\\) a speed set by the line alone. The same equation follows from the Lagrangian per length, \\(\\Lambda = \\tfrac12\\mu\\,(\\partial_t y)^2 - \\tfrac12 F\\,(\\partial_X y)^2,\\) whose Euler–Lagrange equation is \\(\\mu\\,\\partial_t^2 y - F\\,\\partial_X^2 y = 0.\\) Now differentiate (1) twice. A sine differentiated twice comes back as minus itself, times \\(\\omega_i^2\\) if we differentiate in time and \\(k_i^2\\) if we differentiate in space, so every wave of the bench satisfies",
+  "tr": "Ein gerades Stück spürt keine resultierende Kraft, wie steil es auch verläuft. Nur ein gebogenes Stück wird beschleunigt, zurück zur Geraden. Division durch \\(\\mu\\,\\mathrm{d}X\\) ergibt \\(\\partial_t^2 y = v^2\\,\\partial_X^2 y\\) mit \\(v = \\sqrt{F/\\mu},\\) eine Geschwindigkeit, die allein von der Leine festgelegt wird. Dieselbe Gleichung folgt aus der Lagrangedichte pro Länge, \\(\\Lambda = \\tfrac12\\mu\\,(\\partial_t y)^2 - \\tfrac12 F\\,(\\partial_X y)^2,\\) deren Euler-Lagrange-Gleichung \\(\\mu\\,\\partial_t^2 y - F\\,\\partial_X^2 y = 0\\) lautet. Nun differenzieren wir (1) zweimal. Ein zweimal differenzierter Sinus kommt als sein Negatives zurück, mal \\(\\omega_i^2,\\) wenn wir nach der Zeit, und mal \\(k_i^2,\\) wenn wir nach dem Ort ableiten, sodass jede Welle der Werkbank erfüllt"
  },
  "cd1395d44717": {
   "src": "<em>Peak |y| on screen</em> is the largest \\(|y|\\) among the samples of the current frame. The readouts are rewritten every eighth frame, 7.5 times a second at 60 frames a second.",
@@ -447,9 +535,17 @@
   "src": "E. Hecht, <em>Optics</em>, 5th edition, Pearson, 2017: chapter 7 (the superposition of waves); <a href=\"https://www.pearson.com/en-us/subject-catalog/p/optics/P200000006793\">publisher’s page</a> with the contents.",
   "tr": "E. Hecht, <em>Optics</em>, 5. Auflage, Pearson, 2017: Kapitel 7 (die Überlagerung von Wellen); <a href=\"https://www.pearson.com/en-us/subject-catalog/p/optics/P200000006793\">Seite des Verlags</a> mit dem Inhaltsverzeichnis."
  },
+ "db4dd3196073": {
+  "src": "Stand next to a guitarist who is tuning. Two strings that should give the same note are plucked together, and the sound swells and dies, swells and dies, more and more slowly as the peg is turned, until it holds steady. The ear notices this long before we can say what it is.",
+  "tr": "Stellen Sie sich neben einen Gitarristen, der seine Gitarre stimmt. Zwei Saiten, die denselben Ton geben sollen, werden zugleich angezupft, und der Klang schwillt an und erstirbt, schwillt an und erstirbt, immer langsamer, während der Wirbel gedreht wird, bis er ruhig steht. Das Ohr bemerkt das lange, bevor wir sagen können, was es ist."
+ },
  "db7deff843b6": {
   "src": "Any repeating wave of reasonable shape, with period \\(2\\pi\\) in \\(x,\\) is a sum of sines and cosines at whole-number multiples of its fundamental frequency, \\(F(x) = \\tfrac12 a_0 + \\sum_{n\\ge1}\\left( a_n\\cos nx + b_n\\sin nx \\right),\\) and each amplitude is found by one integral, equation (13). The list of amplitudes is the wave’s spectrum. A synthesizer uses the theorem forwards, building a tone from its spectrum; your ear uses it backwards.",
   "tr": "Jede sich wiederholende Welle von hinreichend regelmäßiger Form, mit der Periode \\(2\\pi\\) in \\(x,\\) ist eine Summe von Sinus- und Kosinusfunktionen bei ganzzahligen Vielfachen ihrer Grundfrequenz, \\(F(x) = \\tfrac12 a_0 + \\sum_{n\\ge1}\\left( a_n\\cos nx + b_n\\sin nx \\right),\\) und jede Amplitude wird durch ein einziges Integral gefunden, Gleichung (13). Die Liste der Amplituden ist das Spektrum der Welle. Ein Synthesizer wendet den Satz vorwärts an und baut aus dem Spektrum einen Ton auf; Ihr Ohr wendet ihn rückwärts an."
+ },
+ "dbbc2e5f23bb": {
+  "src": "The slow pulsing is called a <em>beat</em>. Suppose one string vibrates 110 times a second and the other 111 times. Once every second they fall out of step and come back into step, and we hear one swell per second. The air does nothing clever here. Each string sends out its own wave, and at the ear the air simply moves by the sum of the two.",
+  "tr": "Das langsame Pulsieren heißt <em>Schwebung</em>. Angenommen, eine Saite schwingt 110-mal in der Sekunde und die andere 111-mal. Einmal pro Sekunde geraten sie außer Takt und wieder in den Takt, und wir hören eine Anschwellung pro Sekunde. Die Luft tut dabei nichts Raffiniertes. Jede Saite sendet ihre eigene Welle aus, und am Ohr bewegt sich die Luft einfach um die Summe der beiden."
  },
  "dec10feacdff": {
   "src": "Different Speeds imitate dispersion, but each wave’s speed is chosen by hand. In a real medium a dispersion relation \\(\\omega(k)\\) fixes it, as \\(\\omega = \\sqrt{gk}\\) does on deep water.",
@@ -478,6 +574,10 @@
  "e58734c4c29b": {
   "src": "<span class=\"psec__n\">07</span>Computing the curves",
   "tr": "<span class=\"psec__n\">07</span>Die Kurven berechnen"
+ },
+ "e5c72551a9e9": {
+  "src": "Figure 4 shows what happens as we take more terms. One term is a plain sine whose crest stands \\(6.4\\ \\mathrm{px}\\) above the plateau, \\(13.7\\ \\%\\) of the jump. Four terms, the preset, already have flat tops with small ripples. Ten terms follow the square wave closely, except right next to each jump, where the sum shoots past. We might expect this spike to vanish with enough terms. It does not: it gets narrower, but from three terms on hardly lower, and settles at \\(8.95\\ \\%\\) of the jump, \\(4.22\\ \\mathrm{px}\\) above the plateau of the page’s square wave (Section 5.2).",
+  "tr": "Abbildung 4 zeigt, was geschieht, wenn wir mehr Glieder nehmen. Ein Glied ist ein reiner Sinus, dessen Berg \\(6.4\\ \\mathrm{px}\\) über dem Plateau steht, \\(13.7\\ \\%\\) des Sprungs. Vier Glieder, die Voreinstellung, haben schon flache Dächer mit kleinen Wellchen. Zehn Glieder folgen der Rechteckwelle eng, außer direkt neben jedem Sprung, wo die Summe darüber hinausschießt. Man könnte erwarten, dass diese Spitze bei genügend Gliedern verschwindet. Das tut sie nicht: Sie wird schmaler, aber ab drei Gliedern kaum niedriger, und pendelt sich bei \\(8.95\\ \\%\\) des Sprungs ein, \\(4.22\\ \\mathrm{px}\\) über dem Plateau der Rechteckwelle der Seite (Abschnitt 5.2)."
  },
  "e709e76ff542": {
   "src": "Presets",
@@ -563,6 +663,10 @@
   "src": "The even harmonics are missing because of a symmetry. Shifting the square wave by half a period turns it upside down, \\(\\operatorname{sq}(x + \\pi) = -\\operatorname{sq}(x),\\) while an even harmonic is unchanged by that shift, so it cannot take part.",
   "tr": "Die geraden Harmonischen fehlen wegen einer Symmetrie. Verschiebt man die Rechteckwelle um eine halbe Periode, so steht sie auf dem Kopf, \\(\\operatorname{sq}(x + \\pi) = -\\operatorname{sq}(x),\\) während eine gerade Harmonische durch diese Verschiebung unverändert bleibt; daher kann sie nicht mitwirken."
  },
+ "fa0eec36d70f": {
+  "src": "What the spectrum leaves out is just as interesting. The stems record amplitudes and forget phases, and to a good approximation the ear does the same for a steady tone, a rule known as Ohm’s acoustic law. Two waves with the same spectrum but different phases sound nearly alike, even when their shapes look nothing like each other.",
+  "tr": "Was das Spektrum weglässt, ist ebenso interessant. Die Linien halten Amplituden fest und vergessen Phasen, und in guter Näherung tut das Ohr bei einem gleichmäßigen Ton dasselbe, eine Regel, die als ohmsches Gesetz der Akustik bekannt ist. Zwei Wellen mit gleichem Spektrum, aber verschiedenen Phasen klingen fast gleich, auch wenn ihre Formen einander gar nicht ähneln."
+ },
  "fb57a7ac8366": {
   "src": "This simulation needs JavaScript.",
   "tr": "Diese Simulation benötigt JavaScript."
@@ -574,13 +678,5 @@
  "fe4fe79bf347": {
   "src": "A. P. French, <em>Vibrations and Waves</em>, W. W. Norton, 1971: chapters 2 (the superposition of periodic motions, including beats) and 6 (normal modes of continuous systems and Fourier analysis); <a href=\"https://archive.org/details/vibrationswaves0000fren\">Internet Archive record</a> with the contents.",
   "tr": "A. P. French, <em>Vibrations and Waves</em>, W. W. Norton, 1971: Kapitel 2 (die Überlagerung periodischer Bewegungen, einschließlich Schwebungen) und 6 (Eigenschwingungen kontinuierlicher Systeme und Fourier-Analyse); <a href=\"https://archive.org/details/vibrationswaves0000fren\">Eintrag im Internet Archive</a> mit dem Inhaltsverzeichnis."
- },
- "027a7c2182f4": {
-  "src": "Each wave is evaluated at every sample, and the sum is accumulated at the same points. The page does not compute the sines itself: it reads them from a table of one period, 16 000 steps in float32, computed once on Kaggle, with a straight line between two entries. It reads the table three times per wave and sample, twice for the component curve and once for the sum: \\(3N(M+1)\\) reads, \\(8\\,556\\) per frame for the <em>Square wave</em> preset in the wide window, plus three per wave, one for the stored value at the centre of the view and two for the spectrum.",
-  "tr": "Jede Welle wird an jedem Abtastpunkt ausgewertet, und die Summe wird an denselben Punkten aufsummiert. Die Seite berechnet die Sinusse nicht selbst: Sie liest sie aus einer Tabelle einer Periode mit 16 000 Schritten in float32, einmal auf Kaggle berechnet, mit einer geraden Linie zwischen zwei Einträgen. Sie liest die Tabelle pro Welle und Abtastpunkt dreimal, zweimal für die Teilkurve und einmal für die Summe: \\(3N(M+1)\\) Lesezugriffe, \\(8\\,556\\) pro Bild für die Voreinstellung <em>Rechteckwelle</em> im breiten Fenster, dazu drei pro Welle, einer für den gespeicherten Wert in der Mitte der Ansicht und zwei für das Spektrum."
- },
- "149993f34e88": {
-  "src": "Each sine read from the table is within \\(5\\times10^{-8}\\) of the true value, so a wave of \\(40\\ \\mathrm{px}\\) is within \\(0.000002\\ \\mathrm{px}\\) of (1). The only approximation that can be seen is in the drawing: the curve is a chain of straight segments between samples, and a chord cuts under a crest by about \\(A k^2\\,\\Delta X^2/8,\\) with \\(\\Delta X\\) the sample spacing. For the shortest wave the sliders allow, Frequency 3 with \\(\\lambda = 66.7\\ \\mathrm{px},\\) at the full amplitude of \\(40\\ \\mathrm{px},\\) that is \\(0.06\\ \\mathrm{px}\\) in the wide window and \\(0.32\\ \\mathrm{px}\\) on the phone, where about 25 samples still cover each wavelength. The same small gap can make the peak readout fall slightly short of the true crest. The spectrum is not measured from the curve at all: it is computed from the slider values with (17). The page writes the quantities used here, among them \\(t,\\) \\(\\Delta t,\\) \\(M,\\) \\(\\Delta X\\) and the peak, into its data store at the line that computes them, and the <em>Data</em> panel at the edge of the screen lists them.",
-  "tr": "Jeder aus der Tabelle gelesene Sinus weicht um höchstens \\(5\\times10^{-8}\\) vom wahren Wert ab, eine Welle von \\(40\\ \\mathrm{px}\\) also um höchstens \\(0.000002\\ \\mathrm{px}\\) von (1). Die einzige sichtbare Näherung liegt in der Zeichnung: Die Kurve ist eine Kette gerader Strecken zwischen den Abtastpunkten, und eine Sehne verläuft unter einem Scheitel, tiefer um etwa \\(A k^2\\,\\Delta X^2/8,\\) wobei \\(\\Delta X\\) der Abstand der Abtastpunkte ist. Für die kürzeste Welle, die die Schieberegler erlauben, Frequenz 3 mit \\(\\lambda = 66.7\\ \\mathrm{px},\\) bei der vollen Amplitude von \\(40\\ \\mathrm{px},\\) sind das \\(0.06\\ \\mathrm{px}\\) im breiten Fenster und \\(0.32\\ \\mathrm{px}\\) auf dem Telefon, wo noch etwa 25 Abtastpunkte jede Wellenlänge abdecken. Dieselbe kleine Lücke kann dazu führen, dass die Anzeige des Spitzenwerts den wahren Scheitel leicht verfehlt. Das Spektrum wird überhaupt nicht aus der Kurve gemessen: Es wird aus den Schiebereglerwerten mit (17) berechnet. Die Seite schreibt die hier verwendeten Größen, darunter \\(t,\\) \\(\\Delta t,\\) \\(M,\\) \\(\\Delta X\\) und den Spitzenwert, in ihren Datenspeicher an der Zeile, die sie berechnet, und das <em>Datenpanel</em> am Bildschirmrand listet sie auf."
  }
 }
