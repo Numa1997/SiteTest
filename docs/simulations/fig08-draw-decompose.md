@@ -32,8 +32,10 @@ For the six preset shapes the page reads `<shape>.bin` and `<shape>_full.bin` fr
 - **The data panel's Check** recomputes with the browser's own sines from the stored inputs.
 - While the files of a shape are loading or if one fails its SHA-256 check, nothing is drawn, the readouts show a dash and a
   note appears under the figure. Your own drawing still works.
-- `tools/sims/test_draw_decompose.cjs` serves a copy of the page that treats each preset shape as a drawing, so the page's
-  own code is still what the store is compared with.
+- `tools/sims/test_draw_decompose.cjs` runs twice: on the page as it is, so that the way it picks rows out of the files is
+  tested, and on a served copy that treats each preset as a drawing, so that the page's own code is compared with the store.
+  A value that is not a number fails the test.
+- While a preset is on its way or refused, the K slider draws nothing; your own drawing clears the note.
 - Checked on 27 December 2026 with `tools/sims/wire_test.cjs`: 305 settings of shape and K, 1 929 059 numbers, largest
   difference from the old page 6.8e-12, no pixel differs.
 

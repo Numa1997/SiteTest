@@ -89,7 +89,7 @@
        the numbers of other settings: the figure's canvases are cleared, the readouts show a dash, the panel's numbers go empty
        (the sliders themselves stay where they are). What was emptied is put back before the page draws again, so that numbers the redraw
        does not set (the clock's) are not lost. */
-    var shown = false, saved = null, refused = '', waiting = 0;
+    var shown = false, saved = null, refused = '', waiting = 0, turn = 0;
     function empty(why) {
         if (!book) return;
         var keep = {};
@@ -156,22 +156,32 @@
             if (redraw && refused !== names.join()) {
                 if (refused) { refused = ''; var q = figure().querySelector('.simdata-fail'); if (q) q.remove(); }
                 /* a file that takes longer than a blink: empty the figure while it is on its way */
+                var mine = turn;
                 if (!waiting) waiting = setTimeout(function () {
                     waiting = 0;
                     if (!files(state()).every(function (n) { return tables[n]; }) && refused !== files(state()).join())
                         clear(T('Loading stored data…'), T('loading'));
                 }, 300);
                 Promise.all(names.map(load)).then(function () {
-                if (files(state()).join() !== names.join()) return;
+                if (mine !== turn || files(state()).join() !== names.join()) return;
                 redraw();
                 /* the data panel read the page before the numbers had arrived: one slider event makes it read again */
                 if (!woken && el(sheet.controls[0].input)) { woken = true; el(sheet.controls[0].input).dispatchEvent(new Event('input', { bubbles: true })); }
-                }, function (err) { if (files(state()).join() === names.join() && refused !== names.join()) blank(err, names); });
+                }, function (err) { if (mine === turn && files(state()).join() === names.join() && refused !== names.join()) blank(err, names); });
             } else if (refused && refused === names.join()) {
                 /* a page's draw() may have painted something since: keep it empty */
                 sheet.blank.dash.forEach(function (id) { el(id).textContent = '—'; });
             }
             return false;
+        },
+        /* the reader's own input takes the place of the stored one (Fig. 8's drawing): what was emptied is put back, the note of a
+           refused or slow file goes, and a file still on its way may no longer clear the figure */
+        own: function () {
+            turn++; refused = ''; shown = true;
+            clearTimeout(waiting); waiting = 0;
+            restore();
+            var p = sheet && figure().querySelector('.simdata-fail'); if (p) p.remove();
+            if (sheet) el(sheet.blank.message).textContent = '';
         },
         /* true while the figure holds no checked data (on its way, or refused) */
         missing: function () { return !!sheet && !shown; },

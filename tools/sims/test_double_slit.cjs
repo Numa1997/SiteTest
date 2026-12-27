@@ -13,7 +13,7 @@ const DEG = Math.PI / 180, X0 = 300, Y0 = 370;
 const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
 const worst = { L1: 0, L2: 0, ds: 0, curve: 0, I: 0 };
 let states = 0, curvePoints = 0;
-const up = (k, v) => { if (v > worst[k]) worst[k] = v; };
+const up = (k, v) => { if (!Number.isFinite(v)) v = Infinity; if (v > worst[k]) worst[k] = v; };   /* a NaN is a failure */
 for (let b = 20; b <= 80; b++) {
   const bb = String(b).padStart(2, '0'), g = read('geom_b' + bb + '.bin'), c = read('curve_b' + bb + '.bin');
   for (let i = 0; i < 201; i++) {

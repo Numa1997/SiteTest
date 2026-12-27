@@ -332,7 +332,7 @@
                             <span class="pbox__t">Keep the largest circles</span>
                             <p>By (9), the squared error is the sum of the squared radii you drop. To make it as small as possible with \(K\) circles, drop the smallest ones: keep the \(K\) largest \(|c_k|\). Within the 120 nonzero-frequency components computed by the page, no other choice of \(K\) circles comes closer to the samples in the least-squares sense. That is why the page sorts the circles by radius, and the same idea lies behind JPEG and MP3.</p>
                         </div>
-                        <p>The RMS compares corresponding samples: sample \(n\) with the reconstruction at the same parameter value. It does not measure the shortest distance between two outlines, and it says nothing about the curve between the samples.</p><p>The panel shows this result twice. <em>RMS error</em> is measured sample by sample from the redrawn curve, and the readout under it, <em>… by Parseval</em>, is the right side of (9). Over every \(K\) from 1 to 120 they agree to within \(3\) parts in \(10^{10}\) for the default heart (measured in the page itself); the remaining difference comes from subtracting two nearly equal numbers in (9). The readout <em>\(\langle |z|^2\rangle\) kept</em> is the share \(\sum_{k\in S}|c_k|^2 / \langle |z|^2\rangle\), and the relative error follows from it with a square root:</p>
+                        <p>The RMS compares corresponding samples: sample \(n\) with the reconstruction at the same parameter value. It does not measure the shortest distance between two outlines, and it says nothing about the curve between the samples.</p><p>The panel shows this result twice. <em>RMS error</em> is measured sample by sample from the redrawn curve, and the readout under it, <em>… by Parseval</em>, is the right side of (9). Over every \(K\) from 1 to 120 they agree to within about \(2\) parts in \(10^{9}\) for the default heart (measured from the stored numbers); the remaining difference comes from subtracting two nearly equal numbers in (9). The readout <em>\(\langle |z|^2\rangle\) kept</em> is the share \(\sum_{k\in S}|c_k|^2 / \langle |z|^2\rangle\), and the relative error follows from it with a square root:</p>
                         \[ \frac{e_K}{\sqrt{\langle |z|^2\rangle}} = \sqrt{1 - \frac{\sum_{k\in S}|c_k|^2}{\langle |z|^2\rangle}} . \tag{10} \]
                         <p>The square root matters. For the heart a single circle (\(k = -1\): the preset is traced clockwise) keeps \(94.3\,\%\) of \(\langle |z|^2\rangle\), yet the relative error is \(\sqrt{0.057} = 24\,\%\). At the default \(K = 24\) the panel reads \(99.99\,\%\) kept and an RMS error of \(0.00541\), which is still \(0.75\,\%\) of the heart’s RMS size \(\sqrt{0.5150} = 0.718\). Figure 3 follows the relative error over every K, and Figure 4 shows what it looks like.</p>
                         <figure class="pfig">
@@ -742,7 +742,7 @@
         /* A preset is read from the store: resampling, transform and every number for every K were computed once on Kaggle. D is null for
            your own drawing, which nobody could compute in advance, so the functions below compute it here. pending names a preset whose
            files are not applied yet */
-        var D = null, pending = null;
+        var D = null, pending = null, dropped = null;
         function redraw() { draw(); spectrum(); }
         function pick(shape) { pending = shape; $('shape').value = shape; redraw(); }
         function pairs(a) { var out = new Array(a.length / 2); for (var i = 0; i < out.length; i++) out[i] = { x: a[2 * i], y: a[2 * i + 1] }; return out; }
@@ -877,7 +877,7 @@
 
         /* truncated series: full curve, point-wise error and the Parseval prediction */
         function rebuild() {
-            if (!coefs.length) return;
+            if (!coefs.length || pending) return;   /* a preset still on its way, or refused: the shape held is another one */
             var n = K.value, i;
             if (D) { fromStore(n); return; }
             kept = 0;
@@ -992,7 +992,7 @@
         }
         function startDraw() {
             draft = [];
-            pending = null;
+            dropped = pending; pending = null; Sim.play.own();
             setMode('draw');
         }
         function play(pts, name) {
@@ -1073,7 +1073,7 @@
         }, { passive: false });
         $('redraw').addEventListener('click', startDraw);
         $('clear-draft').addEventListener('click', function () { draft = []; $('go').disabled = true; });
-        $('cancel').addEventListener('click', function () { if (coefs.length) { draft = []; setMode('play'); } });
+        $('cancel').addEventListener('click', function () { if (coefs.length) { draft = []; setMode('play'); if (dropped) pick(dropped); } });
         $('go').addEventListener('click', function () {
             if (draft.length < 12) return;
             D = null; pending = null; $('cap-data').textContent = ''; ds.set('files', _t('none: your own drawing is computed in your browser')); ds.set('run', '—');
@@ -1264,6 +1264,7 @@
         }
 
         function spectrum() {
+            if (pending) return;
             var w = sbox.w, h = sbox.h, pad = 18, base = h - 22;
             ds.set('sbox_w', w); ds.set('sbox_h', h);
             sctx.clearRect(0, 0, w, h);
@@ -1342,7 +1343,7 @@
             lastNow = now; curve.step(mode === 'play' ? dt : 0);
             if (extR > viewR) viewR = extR;
             else viewR += (extR - viewR) * (1 - Math.exp(-real / 0.4));
-            if (mode === 'play' && dt > 0 && coefs.length) {
+            if (mode === 'play' && dt > 0 && coefs.length && !pending) {
                 t += TAU * dt / loop.value;
                 var z = chainAt(t, K.value);
                 trail.push({ x: z.x, y: z.y, t: qt(t) });

@@ -19,7 +19,7 @@ if (process.argv[3]) {
   }
 }
 const LENGTH = 640, worst = {};
-const up = (k, v) => { if (!(v <= (worst[k] || 0))) worst[k] = v; };
+const up = (k, v) => { if (!Number.isFinite(v)) v = Infinity; if (!(v <= (worst[k] || 0))) worst[k] = v; };   /* a NaN is a failure */
 const c = read('common.bin'), X = c.X, nPoints = X.length;
 // rest positions: the page's own expressions
 let p = 0;
