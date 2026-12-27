@@ -93,8 +93,9 @@ and $\varphi(\Omega)$ in degrees at 241 frequencies $f_j = 0.05\cdot 40^{j/240}$
 
 With the defaults ($f_0 = 0.5$ Hz, $\zeta = 0.05$, $F_0 = 1$ N, $f = 0.45$ Hz) the store holds, measured in headless
 Chromium: $k = 9.8696$ N/m, $c = 0.31416$ kg/s, $X = 0.48194$ m, $\varphi = 25.346°$, $\tau = 6.366$ s, $Q = 10$,
-$f_r = 0.49875$ Hz, $W_\text{in} = 19.0317$ J, $W_\text{loss} = 17.9256$ J, largest RK4 error $5.26\times10^{-12}$ m and
-energy balance $1.27\times10^{-12}$.
+$f_r = 0.49875$ Hz; from the stored table $W_\text{in} = 19.026$ J, $W_\text{loss} = 17.920$ J, largest difference from the exact
+solution $1.0\times10^{-5}$ m and energy balance $8.5\times10^{-7}$ (measured 27 December 2026). The RK4 figures further down
+belong to the browser's own solver, used now only for parameter curves and growing motion.
 
 ## How the code computes it
 
@@ -613,3 +614,11 @@ the stored one. A block whose SHA-256 differs is refused and nothing new is draw
 settings: at most 0.9 %) and 10⁻⁶ for a run solved in the browser. The Check of x and v compares the stored value with this
 browser's RK4 and allows 1 % of the run's largest value. The cubic's real eigenvalue is found by bisection. A failed file is
 fetched again at the next Solve. `tools/sims/test_stored_910.cjs` tests these on every pull request.
+
+## The note in Numa's voice (27 December 2026)
+
+The note's prose was rewritten after the Fig. 3 voice sample (in place of the Taylor voice of `notes/STANDARD.md` for this note),
+in English, German and Arabic. New: the parts and their motion with and without the push (§1), the Lagrangian with Rayleigh's
+function (§2), the work per period that sets the resonant amplitude (§4), and equations (8a), (8b) for the stored table (§8),
+checked against a matrix exponential. Figures, the other equations, the page code and the walkthrough are unchanged; the
+walkthrough still has no step for the stored table. Line links to the note above are from before the rewrite.
