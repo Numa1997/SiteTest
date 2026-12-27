@@ -5,7 +5,7 @@
 window.WALK = window.WALK || {};
 
 window.WALK.water = {
-    intro: 'Twelve steps from the page’s state to the dots on the screen, in the order of the lecture note. Sections 03 and 04 of the note set up Laplace’s equation (4) and the conditions (6), (8) and (9) at the edges of the water, and Section 05 solves them on paper. The code starts from that solution, so the first equation it evaluates is the dispersion relation (13). Each step pairs one numbered equation of the note with the lines that compute it. Lengths in the code are field pixels, with 100 px = 1 m. The Now column follows the burgundy parcel at the surface, the middle one of the top layer.',
+    intro: 'Here we follow the note into the code, twelve steps from the sliders to the dots on the screen. On paper we had to set up Laplace’s equation (4) and the conditions (6), (8) and (9) at the edges of the water (Sections 03 and 04) and solve them (Section 05). The code starts from that answer, so the first thing it needs is the dispersion relation (13), already computed and stored. Each step pairs one numbered equation of the note with the lines that use it. Lengths in the code are field pixels, with 100 px = 1 m. The Now column follows the burgundy parcel at the surface, the middle one of the top layer, so you can watch one particle of water through all twelve steps.',
     steps: [
         {
             title: 'What the page keeps: λ, a and the phase ωt',

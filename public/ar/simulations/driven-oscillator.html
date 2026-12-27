@@ -44,7 +44,7 @@
 
     <link rel="stylesheet" href="../../fonts/arabic.css" />
     <script src="../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/driven-oscillator.html, commit bf0e99f+" />
+    <meta name="translated-from" content="English public/simulations/driven-oscillator.html, commit c8f727f" />
   </head>
 <body>
     <header class="sim-top">
@@ -293,7 +293,7 @@
                     </section>
 
                     <section class="psec" id="p-exact">
-                        <h3><span class="psec__n">03</span>الحلّ الدقيق<span class="star" title="heavier mathematics">★</span>3>
+                        <h3><span class="psec__n">03</span>الحلّ الدقيق<span class="star" title="الرياضيات الأثقل">★</span></h3>
                         <p>المعادلة (2) خطّية،‏ لذلك يمكن جمع حلولها. الحلّ العامّ هو حلّ خاصّ يواكب المحرّك،‏ مضافًا إليه أيّ حلّ للمعادلة الحرّة (الطرف الأيمن صفر)،‏ يُختار بحيث يحقّق الشروط الابتدائية.</p>
                         <h4><span class="psub__n">3.1</span>الحالة المستقرّة</h4>
                         <p>نخمّن أنّه بعد أن تهدأ الأمور تتحرّك الكتلة بتردد المحرّك نفسه. تجعل الأعداد المركّبة التخمين سهلًا: نكتب حدّ القوّة \(F_0\cos\Omega t/m\) على أنه الجزء الحقيقي من \(\tfrac{F_0}{m}e^{i\Omega t}\)،‏ ونجرّب \(x = \operatorname{Re}\,Z e^{i\Omega t}\). يصبح كل مشتقّ زمني عاملًا \(i\Omega\)،‏ فتتحوّل (2) إلى جبر:</p>
@@ -412,7 +412,7 @@
                     </section>
 
                     <section class="psec" id="p-control">
-                        <h3><span class="psec__n">05</span>نظرة مهندس التحكّم<span class="star" title="heavier mathematics">★</span>3>
+                        <h3><span class="psec__n">05</span>نظرة مهندس التحكّم<span class="star" title="الرياضيات الأثقل">★</span></h3>
                         <p>يختصر المهندسون كل ما سبق في دالّة واحدة. نأخذ تحويل لابلاس للمعادلة (1) والكتلة ساكنة عند البداية: يصبح كل مشتقّ زمني عاملًا \(s\)،‏ ويكون الخرج هو الدخل مضروبًا في <em>دالّة التحويل</em> \(G(s)\). وهنا \(X(s)\) و⁠\(F(s)\) هما تحويلا \(x(t)\) و⁠\(F(t)\)،‏ لا السعة \(X\) في (4):</p>
                         \[ X(s) = G(s)\,F(s), \qquad G(s) = \frac{1}{ms^2 + cs + k} . \tag{7} \]
                         <p>أصفار المقام،‏ أي <em>الأقطاب</em> \(s = -\zeta\omega_0 \pm i\omega_d\)،‏ هي إيقاع المنظومة الخاصّ متنكّرًا: جزؤها الحقيقي هو معدّل الاضمحلال بإشارة سالبة،‏ \(-1/\tau\)،‏ وجزؤها التخيّلي هو تردد الاهتزاز \(\omega_d\). ويقع الاثنان في النصف الأيسر من المستوى المركّب،‏ وهذا ما يجعل المنظومة <em>مستقرّة</em>: إن تُركت وحدها عادت إلى السكون.</p>

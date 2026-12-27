@@ -230,14 +230,13 @@ stylesheets `../styles/sim.css` (which imports the self-hosted fonts, KaTeX's CS
 | 05 | `p-dispersion` | Gravity sets the pace: the dispersion relation | | eqs. (10)–(15); box ω² = gk; speed table; Figure 2, phase and group speed; Exercise 5.1 |
 | 06 | `p-orbits` | Every parcel runs in a circle | | eqs. (16)–(19); Figure 3, radius against depth; Exercise 6.1 |
 | 07 | `p-drift` | Stokes drift: the circles do not quite close ★ | | eqs. (20)–(21); Figure 4, RK4 path of a parcel |
-| 08 | `p-method` | Computing the picture | | eq. (22), the per-frame computation |
+| 08 | `p-method` | Computing the picture | | eq. (22), what is stored and what the browser works out per frame |
 | 09 | `p-screen` | From metres to pixels | | eq. (23), the screen mapping; what differs from the store |
 | 10 | `p-limits` | What the model leaves out | | finite depth, surface tension, steep waves, viscosity; further reading |
 
 - The walkthrough host `<section class="walk" id="walk" data-walk="water">`. `sim.js` loads `../scripts/walk/water.js` from the `data-walk` key
   and builds the stepper ([sim.js:481-490](../../public/scripts/sim.js#L481-L490)); see [walk.md](../scripts/walk.md). The
-  file has seven steps: pixels into metres and ω² = gk; phase speed and period; one parcel, one circle; orbits shrink with
-  depth; the surface; the steepness limit; the clock and the picture ([water.js:7-216](../../public/scripts/walk/water.js#L7-L216)).
+  file has twelve steps, from the stored wave number to the screen pixels ([water.js:7-216](../../public/scripts/walk/water.js#L7-L216)).
 - Footer, then the scripts in load order: `fold.js`, `sim.js`, `dataset.js`, the page's inline script, `datalog.js`.
   `fold.js` turns each `.psec` and the walkthrough into fold cards ([fold.md](../scripts/fold.md)); `sim.js` typesets the note
   with KaTeX ([sim.js:418-461](../../public/scripts/sim.js#L418-L461)).
@@ -274,7 +273,7 @@ stylesheets `../styles/sim.css` (which imports the self-hosted fonts, KaTeX's CS
 - **Re-test** in a real browser: at a wide window (≥ 1000 px) and at a window 901–980 px wide, where the field switches to
   400 px. Open the data panel, pause, and check `xi`, `zeta`, `px`, `py` of a parcel (stored, recomputed and read back should
   agree); set the amplitude to 50 px at λ = 260 px and confirm the "(cap)" readout and $ak$ = 0.90; switch dispersion off and on;
-  step through all seven walkthrough steps and confirm every "Now" cell fills.
+  step through all twelve walkthrough steps and confirm every "Now" cell fills.
 
 ## Notes for maintainers
 
@@ -355,3 +354,12 @@ the browser: the running phase ωt, kX − ωt for each point, the blend between
 r ω cos θ, the values with deep-water dispersion switched off that are products of stored numbers (surface speed, Stokes drift,
 c/2), and pixel positions. A curve moves the sliders in their own steps.
 
+
+## Voice revision · 27 December 2026
+
+The note's prose and the walkthrough's introduction were rewritten in Numa's voice, following the sample written for Fig. 3
+(aim stated first, "we", the physical picture before the formulas, open admissions of what was not measured or does not match).
+New in the note: the hump-of-water picture of how the wave is passed on (§02), the pressure forces on a box of water, a short
+derivation of Kelvin's theorem and of the identity behind Bernoulli's equation (§4.2), and the derivation of the crest fraction
+and mean surface height (§6.2). Section 08 now says that the wave numbers and the sine table are read from the stored Kaggle
+files. No equation was renumbered, no line was added to the page, and the figures and code are unchanged.

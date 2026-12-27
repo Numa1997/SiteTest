@@ -53,7 +53,7 @@
 </style>
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/pendulum-control.html, commit c61756ab+" />
+    <meta name="translated-from" content="English public/simulations/pendulum-control.html, commit 851905a" />
   </head>
 <body>
     <header class="sim-top">
@@ -422,7 +422,7 @@
 </section>
 
 <section class="psec" id="p-lagrange">
-<h3><span class="psec__n">07</span>Die Lagrange-Gleichungen, jeder Term<span class="star" title="heavier mathematics">★</span>></h3>
+<h3><span class="psec__n">07</span>Die Lagrange-Gleichungen, jeder Term<span class="star" title="schwerere Mathematik">★</span></h3>
 <p>Für jede Koordinate gilt \(\tfrac{d}{dt}\,\partial\mathcal L/\partial\dot q - \partial\mathcal L/\partial q = 0\). Um die Zeilen kurz zu halten, schreiben wir</p>
 \[ \mu = m_2l_1l_2, \quad c = \cos(\theta_1 - \theta_2), \quad s = \sin(\theta_1 - \theta_2) . \]
 <p>Nach der Kettenregel \(\dot c = -s\,(\dot\theta_1 - \dot\theta_2)\).</p>
@@ -473,7 +473,7 @@
 </section>
 
 <section class="psec" id="p-string">
-<h3><span class="psec__n">09</span>Kleine Schwingungen: die Gitarrensaite<span class="star" title="heavier mathematics">★</span>></h3>
+<h3><span class="psec__n">09</span>Kleine Schwingungen: die Gitarrensaite<span class="star" title="schwerere Mathematik">★</span></h3>
 <p>Nahe der hängenden Ruhelage ist die Bewegung klein, also entwickeln wir \(V\) in Potenzen von \(\theta_1, \theta_2, X\) und behalten Terme bis zur zweiten Ordnung: genug für die Kräfte in erster Ordnung. Vier Schritte.</p>
 <p><b>Schritt 1, die Schwerkraft.</b> Mit \(\cos\theta = 1 - \tfrac12\theta^2 + \dots\) wird der Schwerkraftanteil von (6) zu</p>
 \[ \begin{aligned} V_g \approx{}& \text{const} \\ &+ \tfrac12(m_1 + m_2)gl_1\theta_1^2 \\ &+ \tfrac12 m_2gl_2\theta_2^2 . \end{aligned} \]
@@ -499,7 +499,7 @@
 </section>
 
 <section class="psec" id="p-linear">
-<h3><span class="psec__n">10</span>Das lineare Modell<span class="star" title="heavier mathematics">★</span>></h3>
+<h3><span class="psec__n">10</span>Das lineare Modell<span class="star" title="schwerere Mathematik">★</span></h3>
 <p>Schreiben wir den Zustand als \(\mathbf y = (\mathbf q, \dot{\mathbf q})\), sechs Zahlen. Löst man (15) nach den Beschleunigungen auf, \(\ddot{\mathbf q} = \mathbf M^{-1}\mathbf b\), mit der resultierenden verallgemeinerten Kraft</p>
 \[ \mathbf b = \begin{pmatrix} 0 \\ 0 \\ F \end{pmatrix} - \mu s\begin{pmatrix} \dot\theta_2^2 \\ -\dot\theta_1^2 \\ 0 \end{pmatrix} - \nabla V . \]
 <p>In einer Ruhelage ist \(\mathbf b = 0\), und die Geschwindigkeiten sind es auch. Seien \(\tilde{\mathbf y} = \mathbf y - \mathbf y^*\) und \(\tilde F = F - F^*\) klein, und wir behalten die erste Ordnung. Nach der Produktregel</p>
@@ -521,7 +521,7 @@
 </section>
 
 <section class="psec" id="p-lqr">
-<h3><span class="psec__n">12</span>Der Regler<span class="star" title="heavier mathematics">★</span>></h3>
+<h3><span class="psec__n">12</span>Der Regler<span class="star" title="schwerere Mathematik">★</span></h3>
 <p>Der Regler schiebt mit der Haltekraft plus einer gewichteten Summe der sechs Abweichungen,</p>
 \[ F = F^* - \mathbf K\tilde{\mathbf y}, \tag{23} \]
 <p>begrenzt auf \(|F| \le \kappa I_\text{max}\). Er wählt die sechs Verstärkungen \(\mathbf K\) so, dass eine Rechnung so klein wie möglich wird:</p>

@@ -43,7 +43,7 @@
     </style>
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/driven-oscillator.html, commit bf0e99f+" />
+    <meta name="translated-from" content="English public/simulations/driven-oscillator.html, commit c8f727f" />
   </head>
 <body>
     <header class="sim-top">
@@ -292,7 +292,7 @@
                     </section>
 
                     <section class="psec" id="p-exact">
-                        <h3><span class="psec__n">03</span>Die exakte Lösung<span class="star" title="heavier mathematics">★</span>pan></h3>
+                        <h3><span class="psec__n">03</span>Die exakte Lösung<span class="star" title="schwierigere Mathematik">★</span></h3>
                         <p>Gleichung (2) ist linear, daher addieren sich ihre Lösungen. Die allgemeine Lösung ist eine spezielle Lösung, die mit dem Erreger Schritt hält, plus eine beliebige Lösung der freien Gleichung (rechte Seite null), die so gewählt wird, dass sie die Anfangsbedingungen erfüllt.</p>
                         <h4><span class="psub__n">3.1</span>Der stationäre Zustand</h4>
                         <p>Vermuten wir, dass sich der Block, sobald sich alles eingependelt hat, mit der Frequenz des Erregers bewegt. Komplexe Zahlen machen diese Vermutung mühelos: Man schreibe den Antriebsterm \(F_0\cos\Omega t/m\) als Realteil von \(\tfrac{F_0}{m}e^{i\Omega t}\) und probiere \(x = \operatorname{Re}\,Z e^{i\Omega t}\). Jede zeitliche Ableitung wird zu einem Faktor \(i\Omega\), und (2) wird zu Algebra:</p>
@@ -411,7 +411,7 @@
                     </section>
 
                     <section class="psec" id="p-control">
-                        <h3><span class="psec__n">05</span>Die Sicht der Regelungstechnik<span class="star" title="heavier mathematics">★</span>pan></h3>
+                        <h3><span class="psec__n">05</span>Die Sicht der Regelungstechnik<span class="star" title="schwierigere Mathematik">★</span></h3>
                         <p>Ingenieure fassen alles Obige in einer einzigen Funktion zusammen. Man bilde die Laplace-Transformation von (1) bei Start aus der Ruhe: Jede zeitliche Ableitung wird zu einem Faktor \(s\), und der Ausgang ist der Eingang multipliziert mit der <em>Übertragungsfunktion</em> \(G(s)\). Dabei sind \(X(s)\) und \(F(s)\) die Transformierten von \(x(t)\) und \(F(t)\), nicht die Amplitude \(X\) aus (4):</p>
                         \[ X(s) = G(s)\,F(s), \qquad G(s) = \frac{1}{ms^2 + cs + k} . \tag{7} \]
                         <p>Die Nullstellen des Nenners, die <em>Pole</em> \(s = -\zeta\omega_0 \pm i\omega_d\), sind der eigene Rhythmus der Strecke in verkleideter Form: Ihr Realteil ist die Abklingrate mit negativem Vorzeichen, \(-1/\tau\), ihr Imaginärteil die Schwingungsfrequenz \(\omega_d\). Beide liegen in der linken Halbebene der komplexen Zahlenebene, und das macht die Strecke <em>stabil</em>: Sich selbst überlassen kehrt sie in die Ruhe zurück.</p>

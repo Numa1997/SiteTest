@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" href="../../fonts/arabic.css" />
     <script src="../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/Interactive Double-Slit Experiment Visualization.html, commit 305fa6c9+" />
+    <meta name="translated-from" content="English public/simulations/Interactive Double-Slit Experiment Visualization.html, commit 3876199" />
   </head>
 <body>
     <header class="sim-top">
@@ -276,7 +276,8 @@
                         <p>عندما تكون \(P\) بعيدة عن الشقّين مقارنةً بالمسافة بينهما،‏ يقترب كلّ من المسارين من \(r,\) فيكون \(L_1 + L_2 \approx 2r = 2d/\cos\alpha.\) وبالتعويض في (3)،‏</p>
                         \[ \delta s \approx \frac{2\,b\,d\tan\alpha\,\cos\alpha}{2d} = b\sin\alpha . \tag{4} \]
                         <p>يُظهر النصف الأيمن من الشكل 1 النتيجة نفسها دون حسابات جبرية. أسقِط عمودًا من \(S_1\) على المسار القادم من \(S_2.\) بعد موقع العمود يكون المساران متساويين في الطول،‏ فالطول الإضافي هو الضلع القصير من المثلّث القائم الذي وتره \(b;\) والعمود مائل عن الحاجز بالزاوية نفسها \(\alpha\) التي يميل بها المساران عن الناظم،‏ لذلك يكون هذا الضلع \(b\sin\alpha.\) وهذا هو تقريب <em>الحقل البعيد</em> أو تقريب <em>فراونهوفر</em>،‏ وتعرضه الصفحة في الخانة <em>\(b\sin\alpha\)</em> بجوار القيمة الدقيقة.</p>
-                        <h4><span class="psub__n">4.1</span>يتناقص الخطأ بتناسب عكسي مع مربّع المسافة<span class="star" title="heavier mathematics">★</span>                       <p>من (1) نجد \(L_{1,2}^2 = r^2 \mp b\,r\sin\alpha + b^2/4,\) ومنه \(L_{1,2} = r\sqrt{1+u}\) حيث \(u = \mp\varepsilon + \eta,\) و⁠\(\varepsilon = b\sin\alpha/r\) و⁠\(\eta = b^2/(4r^2).\) ننشر \(\sqrt{1+u} = 1 + \tfrac12 u - \tfrac18 u^2 + \tfrac1{16}u^3 - \dots\) ويؤدّي تغيير إشارة \(\varepsilon\) إلى تبديل المسارين،‏ لذلك لا يبقى في الفرق إلّا القوى الفردية لـ⁠\(\varepsilon\)؛ وحتى الرتبة الثالثة في \(b/r\) تكون \(r\left(\varepsilon - \tfrac12\varepsilon\eta + \tfrac18\varepsilon^3\right),\) وهو ما</p>
+                        <h4><span class="psub__n">4.1</span>يتناقص الخطأ بتناسب عكسي مع مربّع المسافة<span class="star" title="رياضيات أثقل">★</span></h4>
+                        <p>من (1) نجد \(L_{1,2}^2 = r^2 \mp b\,r\sin\alpha + b^2/4,\) ومنه \(L_{1,2} = r\sqrt{1+u}\) حيث \(u = \mp\varepsilon + \eta,\) و⁠\(\varepsilon = b\sin\alpha/r\) و⁠\(\eta = b^2/(4r^2).\) ننشر \(\sqrt{1+u} = 1 + \tfrac12 u - \tfrac18 u^2 + \tfrac1{16}u^3 - \dots\) ويؤدّي تغيير إشارة \(\varepsilon\) إلى تبديل المسارين،‏ لذلك لا يبقى في الفرق إلّا القوى الفردية لـ⁠\(\varepsilon\)؛ وحتى الرتبة الثالثة في \(b/r\) تكون \(r\left(\varepsilon - \tfrac12\varepsilon\eta + \tfrac18\varepsilon^3\right),\) وهو ما</p>
                         \[ \delta s = b\sin\alpha\left[\,1 - \frac{b^2\cos^2\alpha}{8\,r^2} + O\!\left(\frac{b^4}{r^4}\right)\right] . \tag{5} \]
                         <p>التقريب (4) أطول قليلًا دائمًا من القيمة الدقيقة،‏ بنسبة قدرها \(b^2\cos^2\alpha/(8r^2)\): إذا ضوعفت المسافة هبط الخطأ إلى الربع. وعند القيم الافتراضية يعطي التقريب \(13.6808\ \mathrm{px},\) أي \(0.39\,\%\) أكثر من القيمة الدقيقة \(13.6277\ \mathrm{px};\) أمّا الصيغة المصحّحة (5) فتعطي \(13.6275\ \mathrm{px}.\) وإذا قيس الخطأ بأطوال الموجة كان \(0.0039\,\lambda,\) وهو أصغر بكثير من أن يحوّل هدبًا مضيئًا إلى هدب مظلم. ويتتبّع الشكل 2 الخطأ حين تقترب \(P\) من الشقّين.</p>
                         <figure class="pfig">
@@ -385,7 +386,8 @@
                     </section>
 
                     <section class="psec" id="p-width">
-                        <h3><span class="psec__n">06</span>شقوق ذات عرض محدود<span class="star" title="heavier mathematics">★</span>                       <p>الشقوق الحقيقية ليست نقاطًا. الشقّ ذو العرض \(w\) صفٌّ من المنابع النقطية المتجاورة،‏ ويجب جمع الموجات الصادرة عنها جميعًا،‏ تمامًا كما جمعنا موجتي الشقّين. لنقِس الموضع \(x'\) عبر أحد الشقّين بدءًا من مركزه. فمن نقطة بعيدة في الاتجاه \(\theta,\) تقطع الموجة القادمة من \(x'\) مسارًا أطول بمقدار \(x'\sin\theta\) من الموجة القادمة من المركز،‏ بالاستدلال نفسه الذي قادنا إلى (4). وبجمع كلّ هذه الموجات بالترميز العقدي من القسم 5،‏</p>
+                        <h3><span class="psec__n">06</span>شقوق ذات عرض محدود<span class="star" title="رياضيات أثقل">★</span></h3>
+                        <p>الشقوق الحقيقية ليست نقاطًا. الشقّ ذو العرض \(w\) صفٌّ من المنابع النقطية المتجاورة،‏ ويجب جمع الموجات الصادرة عنها جميعًا،‏ تمامًا كما جمعنا موجتي الشقّين. لنقِس الموضع \(x'\) عبر أحد الشقّين بدءًا من مركزه. فمن نقطة بعيدة في الاتجاه \(\theta,\) تقطع الموجة القادمة من \(x'\) مسارًا أطول بمقدار \(x'\sin\theta\) من الموجة القادمة من المركز،‏ بالاستدلال نفسه الذي قادنا إلى (4). وبجمع كلّ هذه الموجات بالترميز العقدي من القسم 5،‏</p>
                         \[ \begin{aligned} E(\theta) &\propto \int_{-w/2}^{w/2} e^{ikx'\sin\theta}\,\mathrm{d}x' = w\,\frac{\sin\beta}{\beta}, \\ \beta &= \frac{\pi w\sin\theta}{\lambda} . \end{aligned} \tag{10} \]
                         <p>يحمل الشقّان العامل نفسه،‏ فيخرج عاملًا مشتركًا من مجموع الشقّين،‏ ويبقى ذلك المجموع دون تغيير؛ فالشدّة لزوج من الشقوق عرض كلٍّ منها \(w\) هي نمط الشقّين (7) مضروبًا في عامل الشقّ المفرد:</p>
                         \[ \frac{I(\theta)}{I_0} = \cos^2\!\left(\frac{\pi b\sin\theta}{\lambda}\right)\left(\frac{\sin\beta}{\beta}\right)^{2} . \tag{11} \]

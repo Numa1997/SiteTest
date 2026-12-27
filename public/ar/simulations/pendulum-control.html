@@ -54,7 +54,7 @@
 
     <link rel="stylesheet" href="../../fonts/arabic.css" />
     <script src="../../scripts/i18n/strings-ar.js"></script>
-    <meta name="translated-from" content="English public/simulations/pendulum-control.html, commit c61756ab+" />
+    <meta name="translated-from" content="English public/simulations/pendulum-control.html, commit 851905a" />
   </head>
 <body>
     <header class="sim-top">
@@ -423,7 +423,8 @@
 </section>
 
 <section class="psec" id="p-lagrange">
-<h3><span class="psec__n">07</span>معادلات لاغرانج،‏ حدًّا حدًّا<span class="star" title="heavier mathematics">★</span>p>لكلّ إحداثي،‏ \(\tfrac{d}{dt}\,\partial\mathcal L/\partial\dot q - \partial\mathcal L/\partial q = 0\). ولتقصير السطور نكتب</p>
+<h3><span class="psec__n">07</span>معادلات لاغرانج،‏ حدًّا حدًّا<span class="star" title="رياضيات أعمق">★</span></h3>
+<p>لكلّ إحداثي،‏ \(\tfrac{d}{dt}\,\partial\mathcal L/\partial\dot q - \partial\mathcal L/\partial q = 0\). ولتقصير السطور نكتب</p>
 \[ \mu = m_2l_1l_2, \quad c = \cos(\theta_1 - \theta_2), \quad s = \sin(\theta_1 - \theta_2) . \]
 <p>وبقاعدة السلسلة،‏ \(\dot c = -s\,(\dot\theta_1 - \dot\theta_2)\).</p>
 <h4><span class="psub__n">7.1</span>القضيب العلوي،‏ \(\theta_1\)</h4>
@@ -473,7 +474,8 @@
 </section>
 
 <section class="psec" id="p-string">
-<h3><span class="psec__n">09</span>التأرجحات الصغيرة: وتر الغيتار<span class="star" title="heavier mathematics">★</span>p>قرب السكون المتدلّي تكون الحركة صغيرة،‏ فنفكّ \(V\) في قوى \(\theta_1, \theta_2, X\) ونُبقي الحدود حتّى الرتبة الثانية: وهذا يكفي للقوى في الرتبة الأولى. أربع خطوات.</p>
+<h3><span class="psec__n">09</span>التأرجحات الصغيرة: وتر الغيتار<span class="star" title="رياضيات أعمق">★</span></h3>
+<p>قرب السكون المتدلّي تكون الحركة صغيرة،‏ فنفكّ \(V\) في قوى \(\theta_1, \theta_2, X\) ونُبقي الحدود حتّى الرتبة الثانية: وهذا يكفي للقوى في الرتبة الأولى. أربع خطوات.</p>
 <p><b>الخطوة 1،‏ الجاذبية.</b> مع \(\cos\theta = 1 - \tfrac12\theta^2 + \dots\) يصير جزء الجاذبية من (6)</p>
 \[ \begin{aligned} V_g \approx{}& \text{const} \\ &+ \tfrac12(m_1 + m_2)gl_1\theta_1^2 \\ &+ \tfrac12 m_2gl_2\theta_2^2 . \end{aligned} \]
 <p>ترتفع كلّ كرة بمقدار \(l(1 - \cos\theta) \approx \tfrac12 l\theta^2\) حين يتأرجح قضيبها،‏ والجاذبية تتقاضى ثمن الارتفاع.</p>
@@ -498,7 +500,8 @@
 </section>
 
 <section class="psec" id="p-linear">
-<h3><span class="psec__n">10</span>النموذج الخطّي<span class="star" title="heavier mathematics">★</span>p>اكتب الحالة \(\mathbf y = (\mathbf q, \dot{\mathbf q})\)،‏ ستّة أعداد. وبحلّ (15) لإيجاد التسارعات،‏ \(\ddot{\mathbf q} = \mathbf M^{-1}\mathbf b\)،‏ مع القوّة المعمّمة الصافية</p>
+<h3><span class="psec__n">10</span>النموذج الخطّي<span class="star" title="رياضيات أعمق">★</span></h3>
+<p>اكتب الحالة \(\mathbf y = (\mathbf q, \dot{\mathbf q})\)،‏ ستّة أعداد. وبحلّ (15) لإيجاد التسارعات،‏ \(\ddot{\mathbf q} = \mathbf M^{-1}\mathbf b\)،‏ مع القوّة المعمّمة الصافية</p>
 \[ \mathbf b = \begin{pmatrix} 0 \\ 0 \\ F \end{pmatrix} - \mu s\begin{pmatrix} \dot\theta_2^2 \\ -\dot\theta_1^2 \\ 0 \end{pmatrix} - \nabla V . \]
 <p>عند السكون \(\mathbf b = 0\)،‏ وكذلك السرعات. ليكن \(\tilde{\mathbf y} = \mathbf y - \mathbf y^*\) و⁠\(\tilde F = F - F^*\) صغيرين،‏ ونُبقي الرتبة الأولى. وبقاعدة الضرب،‏</p>
 \[ \frac{\partial(\mathbf M^{-1}\mathbf b)}{\partial q} = \frac{\partial\mathbf M^{-1}}{\partial q}\,\mathbf b + \mathbf M^{-1}\frac{\partial\mathbf b}{\partial q} . \]
@@ -519,7 +522,8 @@
 </section>
 
 <section class="psec" id="p-lqr">
-<h3><span class="psec__n">12</span>المتحكّم<span class="star" title="heavier mathematics">★</span>p>يدفع المتحكّم بقوّة الإمساك مضافًا إليها مجموع موزون للأخطاء الستّة،‏</p>
+<h3><span class="psec__n">12</span>المتحكّم<span class="star" title="رياضيات أعمق">★</span></h3>
+<p>يدفع المتحكّم بقوّة الإمساك مضافًا إليها مجموع موزون للأخطاء الستّة،‏</p>
 \[ F = F^* - \mathbf K\tilde{\mathbf y}, \tag{23} \]
 <p>مقصوصًا إلى \(|F| \le \kappa I_\text{max}\). ويختار معاملات الكسب الستّة \(\mathbf K\) ليجعل فاتورة أصغر ما يمكن:</p>
 \[ J = \int_0^\infty \big(\tilde{\mathbf y}^{\mathsf T}\mathbf Q\,\tilde{\mathbf y} + \rho\,\tilde F^2\big)\,dt . \tag{24} \]
