@@ -1,7 +1,7 @@
 // Fig. 5: every stored number against the deep-water formulas of the lecture note, over the whole grid.
 // The page reads these numbers from the store, so its formulas are written out here: the four lines the page computed them
 // with before it was wired (k, f, a and the constants), unchanged.
-// Usage: node tools/sims/test_water_wave.cjs <folder with common.bin, amp.bin, free.bin>
+// Usage: node tools/sims/test_water_wave.cjs <folder with common.bin, amp.bin, free.bin, phase.bin>
 'use strict';
 const fs = require('fs'), path = require('path'), assert = require('assert'), crypto = require('crypto');
 const dir = process.argv[2];
@@ -54,6 +54,16 @@ for (let i = 0; i < nl; i++) {
 for (let m = 0; m < nf; m++) {
     assert.strictEqual(F.f_hz[m], Number((0.1 + m / 100).toFixed(2)));
     see('omega_free', F.omega[m], 2 * Math.PI * F.f_hz[m]); see('T_free', F.T[m], 1 / F.f_hz[m]);
+}
+/* the sine table: the position of every parcel comes from it */
+const T = read('phase.bin');
+assert.strictEqual(T.sin.length, 3601); assert.strictEqual(T.cos.length, 3601);
+for (let i = 0; i <= 3600; i++) {
+    const th = 2 * Math.PI * i / 3600;
+    assert.strictEqual(Number.isFinite(T.sin[i]) && Number.isFinite(T.cos[i]) && Number.isFinite(T.theta[i]), true, 'phase table: not a number at ' + i);
+    const e = Math.max(Math.abs(T.theta[i] - th), Math.abs(T.sin[i] - Math.sin(th)), Math.abs(T.cos[i] - Math.cos(th)));
+    if (e > (worst.phase || 0)) worst.phase = e;
+    n += 3;
 }
 console.log('values compared', n); console.log('largest relative difference', worst);
 const max = Math.max(...Object.values(worst));
