@@ -580,7 +580,8 @@
             };
             spec.drawn.cv_set = function () {
                 var el = knob().slider.el, v = parseFloat(el.value);
-                return { what: _t('the position of the {name} slider', { name: knob().name }), drawn: fmtv(v) + ' ' + (knob().units || ''), expected: fmtv(ds.get('cv_set')) + ' ' + (knob().units || ''), ok: v === ds.get('cv_set') };
+                /* with no curve running the slider is the reader's, and cv_set keeps the last value a curve gave it */
+                return { what: _t('the position of the {name} slider', { name: knob().name }), drawn: fmtv(v) + ' ' + (knob().units || ''), expected: fmtv(ds.get('cv_set')) + ' ' + (knob().units || ''), ok: ds.get('cv_on') ? v === ds.get('cv_set') : null };
             };
             return spec;
         }

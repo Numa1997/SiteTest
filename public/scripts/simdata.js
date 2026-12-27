@@ -111,6 +111,7 @@
         }
         return data.generations;
       })();
+      indexCache[url].catch(function () { delete indexCache[url]; });
     }
     return indexCache[url];
   }
@@ -295,6 +296,7 @@
         } catch (err) {
           const wrapped = err instanceof Error ? err : new Error(name + ': ' + String(err));
           cached.error = wrapped;
+          delete dataCache[cacheKey];   // a failed file is fetched again the next time it is asked for
           const waiters = cached.waiters;
           cached.waiters = [];
           for (let i = 0; i < waiters.length; i++) {

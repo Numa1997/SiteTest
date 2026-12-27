@@ -812,13 +812,13 @@
         show('check');
         runCheck();
     }
-    function agreement(stored, value, dtype, allowed) {
+    function agreement(stored, value, dtype, allowed, why) {
         if (typeof stored !== 'number' || typeof value !== 'number') return { ok: String(stored) === String(value), text: String(stored) === String(value) ? 'identical' : 'differ' };
         if (!isFinite(stored) || !isFinite(value)) return { ok: String(stored) === String(value), diff: 0, text: String(stored) === String(value) ? T('both undefined now (not applicable)') : T('DIFFER: one is undefined') };
         var diff = Math.abs(stored - value), scale = Math.max(Math.abs(stored), Math.abs(value), 1e-300);
         var tol = (dtype === 'float32' ? 2e-6 : 1e-9) * Math.max(scale, 1e-12) + (dtype === 'float32' ? 1e-7 : 1e-12) + (allowed || 0);
         var ok = diff <= tol, figs = diff === 0 ? '∞' : String(Math.max(0, Math.floor(-Math.log10(diff / scale))));
-        return { ok: ok, diff: diff, text: ok ? (diff === 0 ? 'identical' : T('agree to ') + figs + T(' significant figures; the rest is ') + (dtype === 'float32' ? 'float32 storage' : 'rounding') + T(', difference ') + sci(diff)) : T('DIFFER by ') + sci(diff) };
+        return { ok: ok, diff: diff, text: ok ? (diff === 0 ? 'identical' : T('agree to ') + figs + T(' significant figures; the rest is ') + (why || (dtype === 'float32' ? 'float32 storage' : 'rounding')) + T(', difference ') + sci(diff)) : T('DIFFER by ') + sci(diff) };
     }
     function runCheck() {
         if (!checking) return;
@@ -836,7 +836,7 @@
         var chk = spec.check && spec.check[n], r = chk ? safe(function () { return chk(idx); }, null) : null;
         h += '<section class="dp-check__sec"><h4><span>2</span>' + T('Recomputed now, from the stored inputs') + '</h4>';
         if (r) {
-            var ag = agreement(stored, r.value, ds.dtype(n), r.tol);
+            var ag = agreement(stored, r.value, ds.dtype(n), r.tol, r.why);
             h += (r.formula ? '<p class="dp-check__formula">' + r.formula + '</p>' : '') +
                 '<table class="dp-check__in"><tbody>' + (r.inputs || []).map(function (row) {
                     return '<tr><th>' + row[0] + '</th><td dir="ltr">' + esc(typeof row[1] === 'number' ? num(row[1], row[3] === undefined ? 4 : row[3]) : String(row[1])) + '</td><td>' + (row[2] || '') + '</td></tr>';
@@ -1419,6 +1419,17 @@
         else { running = false; safe(clearOverlay); if (isOpen) safe(function () { paint(false); everyFrame(); }); }
     }
     document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+    /* A page that fetches stored data stops its clock, which stops the loop above, and nothing the reader does starts it again. So twice a
+       second the panel compares the store's versions with what it saw last: a changed store wakes it, and so does a running clock. */
+    var storeSum = -1, roundKnown = false;
+    setInterval(function () {
+        if (!isOpen || !liveOn || document.hidden) return;
+        /* the round's length is described at load; on a page still waiting for its data it is not a number yet, so say it again once it is */
+        if (!roundKnown && spec.round && spec.round.length && isFinite(safe(spec.round.length, NaN))) { roundKnown = true; soon(); }
+        if (running) return;
+        var sum = 0; for (var k in ds.vars) sum += ds.vars[k].version;
+        if (sum !== storeSum) { storeSum = sum; poke(); soon(); } else kick();
+    }, 500);
     /* a reader's action can change the store while the clock stands still (a slider, Solve, a drag): watch for a moment */
     function poke() { pokeUntil = performance.now() + 1500; kick(); }
     ['input', 'change', 'click', 'keydown'].forEach(function (t) { document.addEventListener(t, poke, true); });

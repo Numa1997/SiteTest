@@ -15,10 +15,18 @@
     Sim.blocks = function (sim, host) {
         var opened = null, indexes = {}, blocks = {}, address = '';
         function open() {
-            return opened || (opened = window.SimData.open(sim, { format: 1, host: host }).then(function (gen) { address = gen.url(''); return gen; }));
+            if (!opened) {
+                opened = window.SimData.open(sim, { format: 1, host: host }).then(function (gen) { address = gen.url(''); return gen; });
+                opened.catch(function () { opened = null; });   // a failure is not remembered: the next Solve asks again
+            }
+            return opened;
         }
         function index(gen, name) {
-            return indexes[name] || (indexes[name] = gen.file(name));
+            if (!indexes[name]) {
+                indexes[name] = gen.file(name);
+                indexes[name].catch(function () { delete indexes[name]; });
+            }
+            return indexes[name];
         }
         function block(gen, pack, table, k) {
             var key = pack + '#' + k;
@@ -37,15 +45,28 @@
             blocks[key].catch(function () { delete blocks[key]; });
             return blocks[key];
         }
+        /* what window.__simData says about this figure's files, which the live check reads */
+        function record(err) {
+            var all = window.__simData, rec = all && all.all && all.all[sim];
+            if (!rec) return;
+            rec.err = err; rec.sha_ok = !err;
+            if (all.sim === sim) { all.err = err; all.sha_ok = !err; }
+        }
+        /* an answer that passed its checks takes the notice of an earlier failure away */
+        function passed(answer) {
+            record(null);
+            Array.prototype.forEach.call(host.querySelectorAll('p.simdata-fail'), function (p) { p.remove(); });
+            return answer;
+        }
         return {
             get: function (pack, idx, ks) {
                 return open().then(function (gen) {
-                    return index(gen, idx).then(function (table) { return Promise.all(ks.map(function (k) { return block(gen, pack, table, k); })); });
+                    return index(gen, idx).then(function (table) { return Promise.all(ks.map(function (k) { return block(gen, pack, table, k); })); }).then(passed);
                 });
             },
-            file: function (name) { return open().then(function (gen) { return index(gen, name); }); },   // a whole file of the run, checked
+            file: function (name) { return open().then(function (gen) { return index(gen, name); }).then(passed); },   // a whole file of the run, checked
             run: function () { return address; },
-            fail: function (err) { window.SimData.fail(host, err.message); }
+            fail: function (err) { record(err.message); window.SimData.fail(host, err.message); }
         };
     };
 })();

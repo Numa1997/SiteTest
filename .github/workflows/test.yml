@@ -53,3 +53,8 @@ jobs:
             node tools/sims/test_played.cjs "$t" "$RUNNER_TEMP/$t" > "$RUNNER_TEMP/$t.played.log" || { tail -30 "$RUNNER_TEMP/$t.played.log"; exit 1; }
             echo "PASS $t"
           done
+      - name: Figs. 9 and 10, the stored path as the reader runs it
+        run: |
+          python3 tools/sims/driven_oscillator.py "$RUNNER_TEMP/driven" > /dev/null
+          WT_CTRL=0,15 python3 tools/sims/wind_turbine.py "$RUNNER_TEMP/turbine" > /dev/null
+          node tools/sims/test_stored_910.cjs "$RUNNER_TEMP/driven" "$RUNNER_TEMP/turbine"
