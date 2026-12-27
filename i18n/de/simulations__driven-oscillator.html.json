@@ -890,5 +890,29 @@
  "ffee58552336": {
   "src": "3 play",
   "tr": "3 abspielen"
+ },
+ "9e4e693eee37": {
+  "src": "A mass on a spring, pushed by a force that someone else controls. The free motion of this equation was computed beforehand; the page fetches the part your settings need, builds the whole run from it and plays it back, one row per frame.",
+  "tr": "Eine Masse an einer Feder, angetrieben von einer Kraft, die jemand anderes bestimmt. Die freie Bewegung dieser Gleichung wurde vorab berechnet; die Seite holt den Teil, den Ihre Einstellungen brauchen, baut daraus den ganzen Lauf und spielt ihn ab, eine Zeile pro Bild."
+ },
+ "1e84be130915": {
+  "src": "Shown vs exact",
+  "tr": "Angezeigt gegen exakt"
+ },
+ "087f506169b1": {
+  "src": "<strong>Fetch.</strong> Because the equation is linear, a run is the steady swing (closed formula) plus a free motion, and that free motion is a weighted sum of three functions \\(G, G', G''\\) of the time \\(\\tau = \\sqrt{k+K_p}\\,t\\) which depend on only two numbers, \\(\\alpha = (c+K_d)/\\sqrt{k+K_p}\\) and \\(\\rho = K_i\\big/\\big(\\alpha\\,(k+K_p)^{3/2}\\big)\\). They were computed once on Kaggle for a grid of \\(\\alpha\\) and \\(\\rho\\); the page fetches the 16 grid points around yours and blends them. The push, the target and the state you release only set the weights. Parameter curves and growing motion (\\(\\rho > 1\\)) are not stored; the browser solves those with the fourth-order Runge–Kutta method, \\(h = 1\\ \\mathrm{ms}\\).",
+  "tr": "<strong>Holen.</strong> Weil die Gleichung linear ist, ist ein Lauf die stationäre Schwingung (geschlossene Formel) plus eine freie Bewegung, und diese ist eine gewichtete Summe dreier Funktionen \\(G, G', G''\\) der Zeit \\(\\tau = \\sqrt{k+K_p}\\,t\\), die nur von zwei Zahlen abhängen, \\(\\alpha = (c+K_d)/\\sqrt{k+K_p}\\) und \\(\\rho = K_i\\big/\\big(\\alpha\\,(k+K_p)^{3/2}\\big)\\). Sie wurden einmal auf Kaggle für ein Gitter von \\(\\alpha\\) und \\(\\rho\\) berechnet; die Seite holt die 16 Gitterpunkte um Ihre Werte und mischt sie. Antrieb, Sollwert und der losgelassene Zustand legen nur die Gewichte fest. Parameterkurven und wachsende Bewegung (\\(\\rho > 1\\)) sind nicht gespeichert; diese löst der Browser mit dem Runge-Kutta-Verfahren vierter Ordnung, \\(h = 1\\ \\mathrm{ms}\\)."
+ },
+ "2cb5ef6990a3": {
+  "src": "<strong>Store.</strong> The run is written into the page’s dataset every \\(10\\ \\mathrm{ms}\\), 6 001 rows, with \\(F\\), \\(E\\), \\(P_\\text{in}\\) and \\(P_\\text{loss}\\); \\(z\\), \\(W_\\text{in}\\) and \\(W_\\text{loss}\\) are summed from those rows. The exact solution (5) is stored next to it only to measure the difference, the <em>Shown vs exact</em> readout: about \\(10^{-5}\\ \\mathrm{m}\\) with the defaults.",
+  "tr": "<strong>Speichern.</strong> Der Lauf wird alle \\(10\\ \\mathrm{ms}\\) in den Datensatz der Seite geschrieben, 6 001 Zeilen, mit \\(F\\), \\(E\\), \\(P_\\text{in}\\) und \\(P_\\text{loss}\\); \\(z\\), \\(W_\\text{in}\\) und \\(W_\\text{loss}\\) werden aus diesen Zeilen aufsummiert. Die exakte Lösung (5) wird daneben nur gespeichert, um den Unterschied zu messen, die Anzeige <em>Angezeigt gegen exakt</em>: etwa \\(10^{-5}\\ \\mathrm{m}\\) mit den Voreinstellungen."
+ },
+ "0cf899d684b6": {
+  "src": "the block swinging with this amplitude about \\(x^*\\). The Bode plot draws this closed-loop response \\(H(i\\Omega)\\) in ink, with the bare plant \\(G(i\\Omega)\\) dashed behind it: the controller moves the peak to the new natural frequency, flattens it with \\(K_d\\), and the integral pushes the response at low frequencies to zero, because a slow push is simply held off. The page grades the run it shows against the exact closed-loop solution as well: the particular solution of (16) plus the free motion of (13), propagated sample by sample with the exact matrix exponential \\(e^{A\\,\\Delta t}\\) of the loop’s state matrix.",
+  "tr": "wobei der Block mit dieser Amplitude um \\(x^*\\) schwingt. Das Bode-Diagramm zeichnet diese Antwort \\(H(i\\Omega)\\) des geschlossenen Regelkreises dunkel durchgezogen, mit der bloßen Strecke \\(G(i\\Omega)\\) gestrichelt dahinter: Der Regler verschiebt den Gipfel zur neuen Eigenfrequenz, flacht ihn mit \\(K_d\\) ab, und das Integral drückt die Antwort bei niedrigen Frequenzen auf null, weil ein langsamer Antrieb einfach ausgeregelt wird. Die Seite prüft auch den gezeigten Lauf an der exakten Lösung des geschlossenen Regelkreises: die partikuläre Lösung von (16) plus die freie Bewegung von (13), Abtastwert für Abtastwert fortgeschrieben mit der exakten Matrixexponentialfunktion \\(e^{A\\,\\Delta t}\\) der Zustandsmatrix des Regelkreises."
+ },
+ "0498675052d7": {
+  "src": "A mass on a spring with damping, driven by an outside force F(t) = F0 cos Ωt. The motion is computed beforehand, fetched and played back from the data; resonance, phase lag and the Bode plot of the system.",
+  "tr": "Eine Masse an einer gedämpften Feder, angetrieben von einer äußeren Kraft F(t) = F0 cos Ωt. Die Bewegung wird vorab berechnet, geholt und aus den Daten abgespielt; Resonanz, Phasennacheilung und das Bode-Diagramm des Systems."
  }
 }

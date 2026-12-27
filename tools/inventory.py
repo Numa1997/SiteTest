@@ -575,6 +575,7 @@ RULES = [
     # shared scripts and styles
     (r'public/scripts/sim\.js', 'Shared helpers of the simulation pages: KaTeX typesetting of the notes, the walkthrough engine.', 'docs/scripts/sim.md'),
     (r'public/scripts/dataset\.js', 'Sim.dataset(): the one named data store each simulation writes its numbers into.', 'docs/scripts/dataset.md'),
+    (r'public/scripts/blockstore\.js', 'Reads single blocks of a stored pack (Figs. 9 and 10): byte-range fetch, SHA-256 against the pack\u2019s index, unpacking.', 'docs/scripts/blockstore.md'),
     (r'public/scripts/dp-film\.js', 'Fig. 2b, the double pendulum\u2019s flip-time film: plays the film computed on Kaggle (read from R2 through simdata.js), pins a start, reads its stored map value, checks it with the page\u2019s own RK4 and the film pixel, and hands the start to the live simulation.', 'docs/simulations/fig02-double-pendulum.md'),
     (r'public/scripts/simdata\.js', 'SimData: the one loader of stored simulation data for every page: newest live generation of a simulation and format, files from the repository or R2, byte ranges, SHA-256 checked, once per visit, report for the live check.', 'docs/scripts/simdata.md'),
     (r'tools/sims/verify_stored\.py', 'Check of the stored data of Fig. 15, run on Kaggle by the engine: every file downloaded from the live site and compared with its SHA-256, and the exact curves computed again.', 'docs/kaggle-sims.md'),

@@ -33,7 +33,7 @@ drive, which needs about $3A_\text{px}$ to the right of the block, leaves room f
 while the reader watches. It solves the whole run first with the classical fourth-order Runge–Kutta method (RK4), writes
 every sample into its dataset, and each frame then draws one stored row.
 
-In this page, a link such as [L887](../../public/simulations/driven-oscillator.html#L887) points to a line of
+In this page, a link such as [L889](../../public/simulations/driven-oscillator.html#L889) points to a line of
 `driven-oscillator.html`. Other files are named in the link text.
 
 ## The physics in one picture
@@ -50,34 +50,34 @@ the exact solution in section 3 ([L290](../../public/simulations/driven-oscillat
 section 4, the transfer function in section 5, beats in section 6 and the energy balance in section 7.
 
 **What the code evaluates.** The sliders give $f_0$, $\zeta$, $F_0$ and $f$; `solve()` turns them into the constants of the
-equation of motion ([L887](../../public/simulations/driven-oscillator.html#L887)):
+equation of motion ([L889](../../public/simulations/driven-oscillator.html#L889)):
 
 $$\omega_0 = 2\pi f_0,\qquad k = m\,\omega_0^2,\qquad c = 2\zeta m\,\omega_0,\qquad \Omega = 2\pi f .$$
 
-The right-hand side of the ODE is `accel()` ([L883–L885](../../public/simulations/driven-oscillator.html#L883-L885)):
+The right-hand side of the ODE is `accel()` ([L885–L887](../../public/simulations/driven-oscillator.html#L885-L887)):
 
 $$\dot x = v,\qquad \dot v = a(t, x, v) = \frac{F_0\cos\Omega t - c\,v - k\,x}{m} .$$
 
 Along the run the page also integrates the work of the driver and the heat of the damper
-([L919–L920](../../public/simulations/driven-oscillator.html#L919-L920)) and stores the energy and the two powers at each
-sample ([L907](../../public/simulations/driven-oscillator.html#L907)):
+([L1011–L1012](../../public/simulations/driven-oscillator.html#L1011-L1012)) and stores the energy and the two powers at each
+sample ([L999](../../public/simulations/driven-oscillator.html#L999)):
 
 $$W_\text{in} = \int_0^T F v\,\mathrm dt,\quad W_\text{loss} = \int_0^T c\,v^2\,\mathrm dt,\quad E = \tfrac12 m v^2 + \tfrac12 k x^2,\quad P_\text{in} = F v,\quad P_\text{loss} = c v^2 .$$
 
 The exact solution is used only to grade the numbers, never to draw them. `steady()`
-([L817–L820](../../public/simulations/driven-oscillator.html#L817-L820)) gives the steady amplitude and phase lag, and
-`exact()` ([L821–L826](../../public/simulations/driven-oscillator.html#L821-L826)) adds the transient that starts the block
+([L819–L822](../../public/simulations/driven-oscillator.html#L819-L822)) gives the steady amplitude and phase lag, and
+`exact()` ([L823–L828](../../public/simulations/driven-oscillator.html#L823-L828)) adds the transient that starts the block
 from rest:
 
 $$X = \frac{F_0/m}{\sqrt{(\omega_0^2-\Omega^2)^2 + (2\zeta\omega_0\Omega)^2}},\qquad \varphi = \operatorname{atan2}(2\zeta\omega_0\Omega,\ \omega_0^2-\Omega^2),$$
 
 $$x_\text{exact}(t) = X\cos(\Omega t-\varphi) + e^{-\zeta\omega_0 t}\left(C_1\cos\omega_d t + C_2\sin\omega_d t\right),\quad C_1 = -X\cos\varphi,\quad C_2 = \frac{\zeta\omega_0 C_1 - X\Omega\sin\varphi}{\omega_d},\quad \omega_d = \omega_0\sqrt{1-\zeta^2}.$$
 
-Further derived numbers ([L959–L968](../../public/simulations/driven-oscillator.html#L959-L968)): $\tau = 1/(\zeta\omega_0)$,
+Further derived numbers ([L1052–L1061](../../public/simulations/driven-oscillator.html#L1052-L1061)): $\tau = 1/(\zeta\omega_0)$,
 $Q = 1/(2\zeta)$, $f_r = f_0\sqrt{1-2\zeta^2}$ when $\zeta < 1/\sqrt2$ (else 0), $|G(i\Omega)| = X/F_0$, and the energy balance
 $|E(T)-E(0)-(W_\text{in}-W_\text{loss})|/W_\text{in}$. The Bode plot evaluates $|G(i\Omega)| = 1/(m\sqrt{(\omega_0^2-\Omega^2)^2+(2\zeta\omega_0\Omega)^2})$
 and $\varphi(\Omega)$ in degrees at 241 frequencies $f_j = 0.05\cdot 40^{j/240}$ Hz, from 0.05 to 2 Hz
-([L1002–L1009](../../public/simulations/driven-oscillator.html#L1002-L1009)).
+([L1096–L1103](../../public/simulations/driven-oscillator.html#L1096-L1103)).
 
 | Symbol | Meaning | Unit | In code |
 |---|---|---|---|
@@ -107,20 +107,20 @@ exactly 60 000, so `NS` is exactly 6 001 (checked in Node). The page keeps four 
 
 ### 1 Solve: classical RK4 over the whole run
 
-`solve()` ([L886–L975](../../public/simulations/driven-oscillator.html#L886-L975)) works on the state vector
+`solve()` ([L888–L1068](../../public/simulations/driven-oscillator.html#L888-L1068)) works on the state vector
 $s = (x, v)$ with the slope $f(t, s) = (v,\ a(t, x, v))$. It starts from rest, $x = v = 0$ at $t = 0$
-([L902](../../public/simulations/driven-oscillator.html#L902)). One step of size $h$ samples the slope four times: at the
-start, twice at the middle and at the end ([L913–L916](../../public/simulations/driven-oscillator.html#L913-L916)):
+([L981](../../public/simulations/driven-oscillator.html#L981)). One step of size $h$ samples the slope four times: at the
+start, twice at the middle and at the end ([L1005–L1008](../../public/simulations/driven-oscillator.html#L1005-L1008)):
 
 $$k_1 = f(t, s),\quad k_2 = f(t+\tfrac h2, s+\tfrac h2 k_1),\quad k_3 = f(t+\tfrac h2, s+\tfrac h2 k_2),\quad k_4 = f(t+h, s+h k_3),$$
 $$s(t+h) = s + \tfrac h6\,(k_1 + 2k_2 + 2k_3 + k_4) .$$
 
 In the code the $x$-components of the slopes are the velocities `v, v2, v3, v4` and the $v$-components are the
-accelerations `a1 … a4`; the update is [L922–L923](../../public/simulations/driven-oscillator.html#L922-L923). The two
+accelerations `a1 … a4`; the update is [L1014–L1015](../../public/simulations/driven-oscillator.html#L1014-L1015). The two
 work integrals are quadratures (their slopes do not feed back), carried with the same RK4 weights and the same stage
 velocities, with the force evaluated at $t$, $t+h/2$ and $t+h$
-([L918–L920](../../public/simulations/driven-oscillator.html#L918-L920)). Time is set from the step count,
-`t = (step + 1) * H` ([L924](../../public/simulations/driven-oscillator.html#L924)), so it does not collect round-off by
+([L1010–L1012](../../public/simulations/driven-oscillator.html#L1010-L1012)). Time is set from the step count,
+`t = (step + 1) * H` ([L1016](../../public/simulations/driven-oscillator.html#L1016)), so it does not collect round-off by
 repeated addition.
 
 Why RK4 with $h = 1$ ms: the code does not state the reason. What can be measured is the margin. The fastest natural motion
@@ -130,39 +130,39 @@ the exact solution over the run is $5.26\times10^{-12}$ m and the energy balance
 
 ### 2 Store: every tenth state
 
-The loop runs `step = 0 … 60 000` ([L904](../../public/simulations/driven-oscillator.html#L904)). At the top of each pass,
+The loop runs `step = 0 … 60 000` ([L983](../../public/simulations/driven-oscillator.html#L983)). At the top of each pass,
 before the step, every tenth state is written straight into the dataset arrays
-([L905–L910](../../public/simulations/driven-oscillator.html#L905-L910)): `ts`, `xs`, `vs`, `Fs`, `Es`, `Pin`, `Ploss`. So
+([L997–L1002](../../public/simulations/driven-oscillator.html#L997-L1002)): `ts`, `xs`, `vs`, `Fs`, `Es`, `Pin`, `Ploss`. So
 row $n$ holds the state at exactly $t_n = n\cdot 10h = n \cdot 10$ ms. After storing step 60 000 the loop stops without a
-further step ([L911](../../public/simulations/driven-oscillator.html#L911)): 60 000 RK4 steps, 6 001 rows.
+further step ([L1003](../../public/simulations/driven-oscillator.html#L1003)): 60 000 RK4 steps, 6 001 rows.
 
-Two passes over the stored rows follow. The first ([L926–L934](../../public/simulations/driven-oscillator.html#L926-L934))
+Two passes over the stored rows follow. The first ([L1018–L1027](../../public/simulations/driven-oscillator.html#L1018-L1027))
 fills `xex` with the exact solution and finds the largest error `err`, the largest $|x|$ (`xmax`, which sets the drawing
 scale) and the largest $|x|$ for $t_n \ge 50$ s (`Xm`, "Measured, last 10 s"). The second
-([L935–L943](../../public/simulations/driven-oscillator.html#L935-L943)) fills `xqs` $= F_n/k$, the drive phase
+([L1028–L1036](../../public/simulations/driven-oscillator.html#L1028-L1036)) fills `xqs` $= F_n/k$, the drive phase
 `ph` $= \Omega t_n \bmod 2\pi$ and the chart half-height `ylim`. Then the arrays are marked changed
-([L944](../../public/simulations/driven-oscillator.html#L944)) and every scalar is written
-([L945–L968](../../public/simulations/driven-oscillator.html#L945-L968)).
+([L1037](../../public/simulations/driven-oscillator.html#L1037)) and every scalar is written
+([L1038–L1061](../../public/simulations/driven-oscillator.html#L1038-L1061)).
 
-The arrays come from `ds.alloc(name)` ([L900–L901](../../public/simulations/driven-oscillator.html#L900-L901)), which
+The arrays come from `ds.alloc(name)` ([L979–L980](../../public/simulations/driven-oscillator.html#L979-L980)), which
 allocates a new typed array only when the length changes ([dataset.js:67](../../public/scripts/dataset.js#L67)); a re-solve
 overwrites the same `Float64Array`s in place. Memory, measured from the live store: 10 arrays × 6 001 × 8 B = 480 080 B for
 the run, plus 3 × 241 × 8 B = 5 784 B for the Bode curves, 485 864 B in all. One solve took 6–17 ms in headless Chromium
-(`solve_ms`, measured with `performance.now()` at [L886](../../public/simulations/driven-oscillator.html#L886) and
-[L969](../../public/simulations/driven-oscillator.html#L969)).
+(`solve_ms`, measured with `performance.now()` at [L888](../../public/simulations/driven-oscillator.html#L888) and
+[L1062](../../public/simulations/driven-oscillator.html#L1062)).
 
-Last, `solve()` records the settings it used in `solved` ([L970](../../public/simulations/driven-oscillator.html#L970)),
-recomputes the Bode curves (`bode()`, [L998–L1024](../../public/simulations/driven-oscillator.html#L998-L1024)), rewrites the
-readouts, sets `playT = 0` and starts the clock ([L971–L974](../../public/simulations/driven-oscillator.html#L971-L974)).
+Last, `solve()` records the settings it used in `solved` ([L1063](../../public/simulations/driven-oscillator.html#L1063)),
+recomputes the Bode curves (`bode()`, [L1092–L1118](../../public/simulations/driven-oscillator.html#L1092-L1118)), rewrites the
+readouts, sets `playT = 0` and starts the clock ([L1064–L1067](../../public/simulations/driven-oscillator.html#L1064-L1067)).
 
 ### When the run is solved again
 
-Only twice: once at load ([L1923](../../public/simulations/driven-oscillator.html#L1923)) and whenever **Solve** is pressed
-([L1611](../../public/simulations/driven-oscillator.html#L1611)). A slider only calls `markStale()`
-([L785–L790](../../public/simulations/driven-oscillator.html#L785-L790),
-[L1026–L1031](../../public/simulations/driven-oscillator.html#L1026-L1031)), which compares the four sliders with `solved`, sets
+Only twice: once at load ([L2030](../../public/simulations/driven-oscillator.html#L2030)) and whenever **Solve** is pressed
+([L1708](../../public/simulations/driven-oscillator.html#L1708)). A slider only calls `markStale()`
+([L787–L792](../../public/simulations/driven-oscillator.html#L787-L792),
+[L1120–L1125](../../public/simulations/driven-oscillator.html#L1120-L1125)), which compares the four sliders with `solved`, sets
 the `stale` flag and rewrites the status line in burgundy; the old run keeps playing, and its settings are named in the
-status text ([L1032–L1042](../../public/simulations/driven-oscillator.html#L1032-L1042)).
+status text ([L1126–L1137](../../public/simulations/driven-oscillator.html#L1126-L1137)).
 
 ### 3 Play: the frame loop, in order
 
@@ -170,11 +170,11 @@ status text ([L1032–L1042](../../public/simulations/driven-oscillator.html#L10
 `requestAnimationFrame`, with $\Delta t$ capped at 0.05 s and $\Delta t = 0$ while paused. Each tick:
 
 1. returns if nothing has been solved; updates the smoothed frame rate; advances `playT += speed · Δt`; at 60 s clamps and
-   pauses; stores `fps` and `playing`; marks step "3 play" ([L1546–L1561](../../public/simulations/driven-oscillator.html#L1546-L1561));
-2. `frame()` ([L1533–L1545](../../public/simulations/driven-oscillator.html#L1533-L1545)) picks the nearest stored row,
+   pauses; stores `fps` and `playing`; marks step "3 play" ([L1642–L1657](../../public/simulations/driven-oscillator.html#L1642-L1657));
+2. `frame()` ([L1628–L1641](../../public/simulations/driven-oscillator.html#L1628-L1641)) picks the nearest stored row,
    $n = \operatorname{round}(t_\text{play}/10\,\text{ms})$ clamped to 0 … 6 000, writes `i_now`, `t_play` and the six
    `*_now` copies of row $n$ into the store, moves the **Stored run** slider and the caption time, then calls `draw()`;
-3. `draw()` ([L1349–L1463](../../public/simulations/driven-oscillator.html#L1349-L1463)) sets the window width
+3. `draw()` ([L1444–L1558](../../public/simulations/driven-oscillator.html#L1444-L1558)) sets the window width
    $T_w = \text{clamp}(4/f, 6, 20)$ s and its left edge $t_0 = \text{clamp}(t_n - 0.7T_w, 0, 60 - T_w)$, gets the layout
    from `geom()`, turns $x_n$ into the block position `bx = eqX + xs[i] * sc` and $F_n$ into the arrow length, stores these
    pixel values, clears the canvas and draws `drawMechanism`, `drawWindow` and `drawOverview` in that order.
@@ -185,103 +185,103 @@ states; one `frame()` took about 1.5 ms (measured over 200 seek events at a 1 44
 
 ### Precomputation and caching
 
-- The Bode canvas is not redrawn per frame: only after a solve ([L1023](../../public/simulations/driven-oscillator.html#L1023)),
-  on resize ([L1927](../../public/simulations/driven-oscillator.html#L1927)) and when fonts are ready
-  ([L1928](../../public/simulations/driven-oscillator.html#L1928)).
-- `geom()` ([L1059–L1090](../../public/simulations/driven-oscillator.html#L1059-L1090)) is recomputed on every call; it reads
+- The Bode canvas is not redrawn per frame: only after a solve ([L1117](../../public/simulations/driven-oscillator.html#L1117)),
+  on resize ([L2034](../../public/simulations/driven-oscillator.html#L2034)) and when fonts are ready
+  ([L2035](../../public/simulations/driven-oscillator.html#L2035)).
+- `geom()` ([L1154–L1185](../../public/simulations/driven-oscillator.html#L1154-L1185)) is recomputed on every call; it reads
   `xmax`, `win_t0`, `win_T` and `ylim` from the store, so `draw()` must store the window before calling it
-  ([L1352–L1353](../../public/simulations/driven-oscillator.html#L1352-L1353)).
+  ([L1447–L1448](../../public/simulations/driven-oscillator.html#L1447-L1448)).
 - For the data panel's Check of $W_\text{in}$ and $W_\text{loss}$, `fullReplay()` reruns the whole 60 s once and caches the
-  result under a key made of the four settings ([L1651–L1657](../../public/simulations/driven-oscillator.html#L1651-L1657)).
+  result under a key made of the four settings ([L1748–L1764](../../public/simulations/driven-oscillator.html#L1748-L1764)).
 
 ## Function map
 
 | Function | Lines | What it does |
 |---|---|---|
-| `steady(w0, z, W, F)` | [817–820](../../public/simulations/driven-oscillator.html#L817-L820) | Exact steady amplitude $X$ and phase lag $\varphi$, equation (4) of the note. |
-| `exact(t, w0, z, W, st)` | [821–826](../../public/simulations/driven-oscillator.html#L821-L826) | Exact $x(t)$ from rest, equation (5); used only to measure the RK4 error. |
-| `control()` | [829–832](../../public/simulations/driven-oscillator.html#L829-L832) | The controller force $u = K_p(r-x) + K_i z - K_d v$, equation (12). |
-| `closed()` | [833–837](../../public/simulations/driven-oscillator.html#L833-L837) | Closed-loop steady amplitude and phase, (16). |
-| `equilibrium()` | [853](../../public/simulations/driven-oscillator.html#L853) | Equilibrium (14). |
-| `matmul()` | [854](../../public/simulations/driven-oscillator.html#L854) | Matrix product (for `expm`). |
-| `expm()` | [855–865](../../public/simulations/driven-oscillator.html#L855-L865) | Matrix exponential by scaling and squaring. |
-| `exactClosed()` | [866–880](../../public/simulations/driven-oscillator.html#L866-L880) | Exact closed-loop solution sample by sample; grades RK4 when the controller is on. |
-| `accel(t, x, v, u, p)` | [883–885](../../public/simulations/driven-oscillator.html#L883-L885) | Right-hand side: $(F_0\cos\Omega t + u - cv - kx)/m$. |
-| `solve()` | [891–975](../../public/simulations/driven-oscillator.html#L891-L975) | Solve and store the whole run (see above). |
-| `setSpan()` | [990–995](../../public/simulations/driven-oscillator.html#L990-L995) | Sets the held drawing span, `ylim`, `held`. |
-| `fitScale()` | [996](../../public/simulations/driven-oscillator.html#L996) | **Fit scale**: span ← need. |
-| `bode()` | [998–1024](../../public/simulations/driven-oscillator.html#L998-L1024) | Fills `fb`, `Gmag`, `Gphase` (241 points) and redraws the Bode plot. |
-| `markStale()` | [1026–1031](../../public/simulations/driven-oscillator.html#L1026-L1031) | Sets `stale` when a slider differs from the last solve. |
-| `status()` | [1032–1042](../../public/simulations/driven-oscillator.html#L1032-L1042) | Writes the status line and the "1 solve / 2 store" marks. |
-| `readouts()` | [1043–1055](../../public/simulations/driven-oscillator.html#L1043-L1055) | Writes the six readouts and the Bode caption $f_r$. |
-| `geom()` | [1059–1090](../../public/simulations/driven-oscillator.html#L1059-L1090) | Layout from canvas size and store: mechanism, window chart, overview strip, dial; mapping functions `wx`, `wy`, `ox`, `oy`, `inWin`. |
-| `arrow(c, …)` | [1091–1099](../../public/simulations/driven-oscillator.html#L1091-L1099) | Draws a straight arrow with a filled head. |
-| `spring(c, …)` | [1100–1106](../../public/simulations/driven-oscillator.html#L1100-L1106) | Draws a zigzag spring. |
-| `label(c, sym, value, …)` | [1107–1117](../../public/simulations/driven-oscillator.html#L1107-L1117) | A symbol in Latin Modern via `Sim.tex`, then its value in IBM Plex Mono. |
-| `drawMechanism(c, g, i, bx, cap, gx)` | [1118–1187](../../public/simulations/driven-oscillator.html#L1118-L1187) | Wall, floor, rest line, spring, damper (oil shaded by $P_\text{loss}$), outlined previous block, block on wheels, then `drawCoil`, `drawForces`, `drawEnergy`, `drawController`; ruler, target dot, equilibrium line. |
-| `drawCoil()` | [1188–1217](../../public/simulations/driven-oscillator.html#L1188-L1217) | Magnet, coil tube and winding, current dots and crosses, current source and leads. |
-| `drawForces()` | [1219–1236](../../public/simulations/driven-oscillator.html#L1219-L1236) | The three force arrows over the block. |
-| `drawController()` | [1253–1271](../../public/simulations/driven-oscillator.html#L1253-L1271) | The controller box: value read, P, I, D, u bars, command line. |
-| `drawEnergy()` | [1272–1283](../../public/simulations/driven-oscillator.html#L1272-L1283) | The three energy bars. |
-| `drawWindow(c, g, i)` | [1284–1327](../../public/simulations/driven-oscillator.html#L1284-L1327) | Window chart: ticks, $\pm X$, $F/k$, $x$ faint ahead and dark behind, cursor, key. |
-| `drawOverview(c, g, i)` | [1328–1348](../../public/simulations/driven-oscillator.html#L1328-L1348) | Strip of the whole run with the window band shaded. |
-| `draw()` | [1349–1368](../../public/simulations/driven-oscillator.html#L1349-L1368) | One frame of the main canvas. |
-| `bodeGeom()` | [1465–1478](../../public/simulations/driven-oscillator.html#L1465-L1478) | Bode layout: two panels side by side (stacked below 560 px), log $f$ axis 0.05–2 Hz, three decades of $\lvert G\rvert$, 0–180°. |
-| `drawBode()` | [1479–1514](../../public/simulations/driven-oscillator.html#L1479-L1514) | Draws both panels, the $f_0$ line, the curves, the dot at the exact value and the ring at the measured one. |
-| `Sim.live()` | [1517–1531](../../public/simulations/driven-oscillator.html#L1517-L1531) | Formatted store values for the walkthrough's "Now" column. |
-| `frame()` | [1533–1545](../../public/simulations/driven-oscillator.html#L1533-L1545) | Picks the stored row for `playT`, copies it to the `*_now` scalars, draws. |
-| `chartPos(n)`, `chartPosQ(n)` | [1621–1624](../../public/simulations/driven-oscillator.html#L1621-L1624) | Screen point of $x_n$ (or $F_n/k$) on the window chart, else on the overview strip. |
-| `chartPosQ()` | [1625–1628](../../public/simulations/driven-oscillator.html#L1625-L1628) |  |
-| `loopParams()` | [1629](../../public/simulations/driven-oscillator.html#L1629) | The eight settings of the last solve, for the checks. |
-| `fullReplay()` | [1652–1657](../../public/simulations/driven-oscillator.html#L1652-L1657) | Cached `rk4Replay(6000)`. |
-| `sliderCheck`, `at`, `neutralInk`, `readBack` | [1658](../../public/simulations/driven-oscillator.html#L1658) | Small helpers for the data panel's Check (slider value, row on screen, dark-ink test, pixel read-back). |
-| `at()` | [1659–1661](../../public/simulations/driven-oscillator.html#L1659-L1661) |  |
-| `neutralInk()` | [1662](../../public/simulations/driven-oscillator.html#L1662) |  |
-| `readBack()` | [1663–1666](../../public/simulations/driven-oscillator.html#L1663-L1666) |  |
-| `prevParams()` | [1667–1670](../../public/simulations/driven-oscillator.html#L1667-L1670) | Plant and loop of the previous run. |
-| `mutedInk()` | [1671](../../public/simulations/driven-oscillator.html#L1671) | Pixel test: grey ink. |
-| `chartPosPrev()` | [1672–1675](../../public/simulations/driven-oscillator.html#L1672-L1675) | Where sample n of the previous run is drawn. |
-| `roseInk()` | [1676](../../public/simulations/driven-oscillator.html#L1676) | Pixel test: rose. |
-| `ctrlBar()` | [1677](../../public/simulations/driven-oscillator.html#L1677) | Where a controller bar ends. |
-| `tanInk()` | [1678](../../public/simulations/driven-oscillator.html#L1678) | Pixel test: brown. |
-| `arrowPoint()` | [1679](../../public/simulations/driven-oscillator.html#L1679) | Mid-point of a force arrow. |
-| `barPoint()` | [1680](../../public/simulations/driven-oscillator.html#L1680) | End of an energy bar. |
-| `arrowBack()` | [1681–1685](../../public/simulations/driven-oscillator.html#L1681-L1685) | Read-back of a force arrow. |
-| `blockPixel()` | [1686–1690](../../public/simulations/driven-oscillator.html#L1686-L1690) | Reads back a pixel inside the burgundy block. |
-| `Sim.data` (object) | [1691–1921](../../public/simulations/driven-oscillator.html#L1691-L1921) | The data-panel contract: groups, colours, `probe`, `inspect`, `locate`, `check`, `drawn`, `round`, `about`. |
-| `ctrlHead()` | [1243–1247](../../public/simulations/driven-oscillator.html#L1243-L1247) | Header of the controller box: one word on narrow screens. |
-| `ctrlWidth()` | [1248–1252](../../public/simulations/driven-oscillator.html#L1248-L1252) | Width of the controller box, measured from its header. |
-| `sliderParams()` | [886–890](../../public/simulations/driven-oscillator.html#L886-L890) | The plant and loop parameters from the sliders (used by `solve` and the hand). |
-| `pointerX()` | [1564](../../public/simulations/driven-oscillator.html#L1564) | Pointer position in css px of the main canvas. |
-| `holdState()` | [1565–1576](../../public/simulations/driven-oscillator.html#L1565-L1576) | The state while your hand holds the block: controller force, hand force, status line; then `draw()`. |
-| `release()` | [1600–1606](../../public/simulations/driven-oscillator.html#L1600-L1606) | Ends a hold and calls `solve({x, v, z})`. |
-| `capArrow()` | [1218](../../public/simulations/driven-oscillator.html#L1218) | Caps a force arrow at 1.6 A<sub>px</sub> (drawn with a break mark). |
-| `ctrlScale()` | [1237–1242](../../public/simulations/driven-oscillator.html#L1237-L1242) | Scale of the controller bars: the run’s, or while held the largest force now. |
-| `forceGeom()` | [1372–1376](../../public/simulations/driven-oscillator.html#L1372-L1376) | Layout of the force-profile canvas. |
-| `forceCurves()` | [1377–1382](../../public/simulations/driven-oscillator.html#L1377-L1382) | Which force series the profile draws (controller parts only when on). |
-| `drawForceProfile()` | [1383–1410](../../public/simulations/driven-oscillator.html#L1383-L1410) | Draws the force profile for the present row. |
-| `setView()` | [1614](../../public/simulations/driven-oscillator.html#L1614) | Switches the frequency response between the linear view and the Bode view. |
-| `eigen()` | [838–852](../../public/simulations/driven-oscillator.html#L838-L852) | Eigenvalues of the free motion and the kind of fixed point, §11. |
-| `field()` | [977–989](../../public/simulations/driven-oscillator.html#L977-L989) | Arrow grid of the free flow and the height of the phase portrait. |
-| `phaseGeom()` | [1414–1418](../../public/simulations/driven-oscillator.html#L1414-L1418) | Layout of the phase portrait. |
-| `drawPhase()` | [1419–1454](../../public/simulations/driven-oscillator.html#L1419-L1454) | Draws the phase portrait for the present row. |
-| `eigText()` | [1459–1463](../../public/simulations/driven-oscillator.html#L1459-L1463) | Caption of the phase portrait: eigenvalues, kind, |μ|. |
-| `takeHint()` | [798–807](../../public/simulations/driven-oscillator.html#L798-L807) | The take-control hint and the highlighted preset. |
-| `fromNow()` | [811](../../public/simulations/driven-oscillator.html#L811) | The state on screen, the start of a run after a new target. |
-| `flagToR()` | [1590](../../public/simulations/driven-oscillator.html#L1590) | Converts a flag position on the ruler to r. |
+| `steady(w0, z, W, F)` | [819–822](../../public/simulations/driven-oscillator.html#L819-L822) | Exact steady amplitude $X$ and phase lag $\varphi$, equation (4) of the note. |
+| `exact(t, w0, z, W, st)` | [823–828](../../public/simulations/driven-oscillator.html#L823-L828) | Exact $x(t)$ from rest, equation (5); used only to measure the RK4 error. |
+| `control()` | [831–834](../../public/simulations/driven-oscillator.html#L831-L834) | The controller force $u = K_p(r-x) + K_i z - K_d v$, equation (12). |
+| `closed()` | [835–839](../../public/simulations/driven-oscillator.html#L835-L839) | Closed-loop steady amplitude and phase, (16). |
+| `equilibrium()` | [855](../../public/simulations/driven-oscillator.html#L855) | Equilibrium (14). |
+| `matmul()` | [856](../../public/simulations/driven-oscillator.html#L856) | Matrix product (for `expm`). |
+| `expm()` | [857–867](../../public/simulations/driven-oscillator.html#L857-L867) | Matrix exponential by scaling and squaring. |
+| `exactClosed()` | [868–882](../../public/simulations/driven-oscillator.html#L868-L882) | Exact closed-loop solution sample by sample; grades RK4 when the controller is on. |
+| `accel(t, x, v, u, p)` | [885–887](../../public/simulations/driven-oscillator.html#L885-L887) | Right-hand side: $(F_0\cos\Omega t + u - cv - kx)/m$. |
+| `solve()` | [893–1068](../../public/simulations/driven-oscillator.html#L893-L1068) | Solve and store the whole run (see above). |
+| `setSpan()` | [1084–1089](../../public/simulations/driven-oscillator.html#L1084-L1089) | Sets the held drawing span, `ylim`, `held`. |
+| `fitScale()` | [1090](../../public/simulations/driven-oscillator.html#L1090) | **Fit scale**: span ← need. |
+| `bode()` | [1092–1118](../../public/simulations/driven-oscillator.html#L1092-L1118) | Fills `fb`, `Gmag`, `Gphase` (241 points) and redraws the Bode plot. |
+| `markStale()` | [1120–1125](../../public/simulations/driven-oscillator.html#L1120-L1125) | Sets `stale` when a slider differs from the last solve. |
+| `status()` | [1126–1137](../../public/simulations/driven-oscillator.html#L1126-L1137) | Writes the status line and the "1 solve / 2 store" marks. |
+| `readouts()` | [1138–1150](../../public/simulations/driven-oscillator.html#L1138-L1150) | Writes the six readouts and the Bode caption $f_r$. |
+| `geom()` | [1154–1185](../../public/simulations/driven-oscillator.html#L1154-L1185) | Layout from canvas size and store: mechanism, window chart, overview strip, dial; mapping functions `wx`, `wy`, `ox`, `oy`, `inWin`. |
+| `arrow(c, …)` | [1186–1194](../../public/simulations/driven-oscillator.html#L1186-L1194) | Draws a straight arrow with a filled head. |
+| `spring(c, …)` | [1195–1201](../../public/simulations/driven-oscillator.html#L1195-L1201) | Draws a zigzag spring. |
+| `label(c, sym, value, …)` | [1202–1212](../../public/simulations/driven-oscillator.html#L1202-L1212) | A symbol in Latin Modern via `Sim.tex`, then its value in IBM Plex Mono. |
+| `drawMechanism(c, g, i, bx, cap, gx)` | [1213–1282](../../public/simulations/driven-oscillator.html#L1213-L1282) | Wall, floor, rest line, spring, damper (oil shaded by $P_\text{loss}$), outlined previous block, block on wheels, then `drawCoil`, `drawForces`, `drawEnergy`, `drawController`; ruler, target dot, equilibrium line. |
+| `drawCoil()` | [1283–1312](../../public/simulations/driven-oscillator.html#L1283-L1312) | Magnet, coil tube and winding, current dots and crosses, current source and leads. |
+| `drawForces()` | [1314–1331](../../public/simulations/driven-oscillator.html#L1314-L1331) | The three force arrows over the block. |
+| `drawController()` | [1348–1366](../../public/simulations/driven-oscillator.html#L1348-L1366) | The controller box: value read, P, I, D, u bars, command line. |
+| `drawEnergy()` | [1367–1378](../../public/simulations/driven-oscillator.html#L1367-L1378) | The three energy bars. |
+| `drawWindow(c, g, i)` | [1379–1422](../../public/simulations/driven-oscillator.html#L1379-L1422) | Window chart: ticks, $\pm X$, $F/k$, $x$ faint ahead and dark behind, cursor, key. |
+| `drawOverview(c, g, i)` | [1423–1443](../../public/simulations/driven-oscillator.html#L1423-L1443) | Strip of the whole run with the window band shaded. |
+| `draw()` | [1444–1463](../../public/simulations/driven-oscillator.html#L1444-L1463) | One frame of the main canvas. |
+| `bodeGeom()` | [1560–1573](../../public/simulations/driven-oscillator.html#L1560-L1573) | Bode layout: two panels side by side (stacked below 560 px), log $f$ axis 0.05–2 Hz, three decades of $\lvert G\rvert$, 0–180°. |
+| `drawBode()` | [1574–1609](../../public/simulations/driven-oscillator.html#L1574-L1609) | Draws both panels, the $f_0$ line, the curves, the dot at the exact value and the ring at the measured one. |
+| `Sim.live()` | [1612–1626](../../public/simulations/driven-oscillator.html#L1612-L1626) | Formatted store values for the walkthrough's "Now" column. |
+| `frame()` | [1628–1641](../../public/simulations/driven-oscillator.html#L1628-L1641) | Picks the stored row for `playT`, copies it to the `*_now` scalars, draws. |
+| `chartPos(n)`, `chartPosQ(n)` | [1718–1721](../../public/simulations/driven-oscillator.html#L1718-L1721) | Screen point of $x_n$ (or $F_n/k$) on the window chart, else on the overview strip. |
+| `chartPosQ()` | [1722–1725](../../public/simulations/driven-oscillator.html#L1722-L1725) |  |
+| `loopParams()` | [1726](../../public/simulations/driven-oscillator.html#L1726) | The eight settings of the last solve, for the checks. |
+| `fullReplay()` | [1749–1764](../../public/simulations/driven-oscillator.html#L1749-L1764) | Cached `rk4Replay(6000)`. |
+| `sliderCheck`, `at`, `neutralInk`, `readBack` | [1765](../../public/simulations/driven-oscillator.html#L1765) | Small helpers for the data panel's Check (slider value, row on screen, dark-ink test, pixel read-back). |
+| `at()` | [1766–1768](../../public/simulations/driven-oscillator.html#L1766-L1768) |  |
+| `neutralInk()` | [1769](../../public/simulations/driven-oscillator.html#L1769) |  |
+| `readBack()` | [1770–1773](../../public/simulations/driven-oscillator.html#L1770-L1773) |  |
+| `prevParams()` | [1774–1777](../../public/simulations/driven-oscillator.html#L1774-L1777) | Plant and loop of the previous run. |
+| `mutedInk()` | [1778](../../public/simulations/driven-oscillator.html#L1778) | Pixel test: grey ink. |
+| `chartPosPrev()` | [1779–1782](../../public/simulations/driven-oscillator.html#L1779-L1782) | Where sample n of the previous run is drawn. |
+| `roseInk()` | [1783](../../public/simulations/driven-oscillator.html#L1783) | Pixel test: rose. |
+| `ctrlBar()` | [1784](../../public/simulations/driven-oscillator.html#L1784) | Where a controller bar ends. |
+| `tanInk()` | [1785](../../public/simulations/driven-oscillator.html#L1785) | Pixel test: brown. |
+| `arrowPoint()` | [1786](../../public/simulations/driven-oscillator.html#L1786) | Mid-point of a force arrow. |
+| `barPoint()` | [1787](../../public/simulations/driven-oscillator.html#L1787) | End of an energy bar. |
+| `arrowBack()` | [1788–1792](../../public/simulations/driven-oscillator.html#L1788-L1792) | Read-back of a force arrow. |
+| `blockPixel()` | [1793–1797](../../public/simulations/driven-oscillator.html#L1793-L1797) | Reads back a pixel inside the burgundy block. |
+| `Sim.data` (object) | [1798–2028](../../public/simulations/driven-oscillator.html#L1798-L2028) | The data-panel contract: groups, colours, `probe`, `inspect`, `locate`, `check`, `drawn`, `round`, `about`. |
+| `ctrlHead()` | [1338–1342](../../public/simulations/driven-oscillator.html#L1338-L1342) | Header of the controller box: one word on narrow screens. |
+| `ctrlWidth()` | [1343–1347](../../public/simulations/driven-oscillator.html#L1343-L1347) | Width of the controller box, measured from its header. |
+| `sliderParams()` | [888–892](../../public/simulations/driven-oscillator.html#L888-L892) | The plant and loop parameters from the sliders (used by `solve` and the hand). |
+| `pointerX()` | [1660](../../public/simulations/driven-oscillator.html#L1660) | Pointer position in css px of the main canvas. |
+| `holdState()` | [1661–1672](../../public/simulations/driven-oscillator.html#L1661-L1672) | The state while your hand holds the block: controller force, hand force, status line; then `draw()`. |
+| `release()` | [1697–1703](../../public/simulations/driven-oscillator.html#L1697-L1703) | Ends a hold and calls `solve({x, v, z})`. |
+| `capArrow()` | [1313](../../public/simulations/driven-oscillator.html#L1313) | Caps a force arrow at 1.6 A<sub>px</sub> (drawn with a break mark). |
+| `ctrlScale()` | [1332–1337](../../public/simulations/driven-oscillator.html#L1332-L1337) | Scale of the controller bars: the run’s, or while held the largest force now. |
+| `forceGeom()` | [1467–1471](../../public/simulations/driven-oscillator.html#L1467-L1471) | Layout of the force-profile canvas. |
+| `forceCurves()` | [1472–1477](../../public/simulations/driven-oscillator.html#L1472-L1477) | Which force series the profile draws (controller parts only when on). |
+| `drawForceProfile()` | [1478–1505](../../public/simulations/driven-oscillator.html#L1478-L1505) | Draws the force profile for the present row. |
+| `setView()` | [1711](../../public/simulations/driven-oscillator.html#L1711) | Switches the frequency response between the linear view and the Bode view. |
+| `eigen()` | [840–854](../../public/simulations/driven-oscillator.html#L840-L854) | Eigenvalues of the free motion and the kind of fixed point, §11. |
+| `field()` | [1071–1083](../../public/simulations/driven-oscillator.html#L1071-L1083) | Arrow grid of the free flow and the height of the phase portrait. |
+| `phaseGeom()` | [1509–1513](../../public/simulations/driven-oscillator.html#L1509-L1513) | Layout of the phase portrait. |
+| `drawPhase()` | [1514–1549](../../public/simulations/driven-oscillator.html#L1514-L1549) | Draws the phase portrait for the present row. |
+| `eigText()` | [1554–1558](../../public/simulations/driven-oscillator.html#L1554-L1558) | Caption of the phase portrait: eigenvalues, kind, |μ|. |
+| `takeHint()` | [800–809](../../public/simulations/driven-oscillator.html#L800-L809) | The take-control hint and the highlighted preset. |
+| `fromNow()` | [813](../../public/simulations/driven-oscillator.html#L813) | The state on screen, the start of a run after a new target. |
+| `flagToR()` | [1687](../../public/simulations/driven-oscillator.html#L1687) | Converts a flag position on the ruler to r. |
 
 ## Controls
 
 | Control | Element id | Range / default | What it changes in the code |
 |---|---|---|---|
-| Solve | `solve` | button | Calls `solve()` ([L1611](../../public/simulations/driven-oscillator.html#L1611)). |
-| Pause / Play | `play` | button | Toggles the clock via `Sim.playButton` ([L1610](../../public/simulations/driven-oscillator.html#L1610), [sim.js:199](../../public/scripts/sim.js#L199)). |
-| From t = 0 | `restart` | button | `playT = 0` and play ([L1612](../../public/simulations/driven-oscillator.html#L1612)). |
-| Stored run | `seek` | 0–6000, step 1, default 0 ([L162](../../public/simulations/driven-oscillator.html#L162)) | Sets `playT = n · 10 ms` and draws ([L814](../../public/simulations/driven-oscillator.html#L814)); follows the playback ([L1542](../../public/simulations/driven-oscillator.html#L1542)). |
-| Playback speed | `speed` | 0.25–4, step 0.25, default 1 ([L166](../../public/simulations/driven-oscillator.html#L166)) | Multiplies $\Delta t$ ([L1556](../../public/simulations/driven-oscillator.html#L1556)). Does not mark the run stale. |
+| Solve | `solve` | button | Calls `solve()` ([L1708](../../public/simulations/driven-oscillator.html#L1708)). |
+| Pause / Play | `play` | button | Toggles the clock via `Sim.playButton` ([L1707](../../public/simulations/driven-oscillator.html#L1707), [sim.js:199](../../public/scripts/sim.js#L199)). |
+| From t = 0 | `restart` | button | `playT = 0` and play ([L1709](../../public/simulations/driven-oscillator.html#L1709)). |
+| Stored run | `seek` | 0–6000, step 1, default 0 ([L162](../../public/simulations/driven-oscillator.html#L162)) | Sets `playT = n · 10 ms` and draws ([L816](../../public/simulations/driven-oscillator.html#L816)); follows the playback ([L1638](../../public/simulations/driven-oscillator.html#L1638)). |
+| Playback speed | `speed` | 0.25–4, step 0.25, default 1 ([L166](../../public/simulations/driven-oscillator.html#L166)) | Multiplies $\Delta t$ ([L1652](../../public/simulations/driven-oscillator.html#L1652)). Does not mark the run stale. |
 | Spring constant $k$ | `kspring` | 1.5–90 N/m, step 0.01, default 9.87 | Sets $k$; $f_0 = \sqrt{k/m}/2\pi$ is shown beside it and used by the rest of the code; marks stale. |
 | Damping ratio $\zeta$ | `zeta` | 0.01–0.9, step 0.01, default 0.05 ([L178](../../public/simulations/driven-oscillator.html#L178)) | $c$ at the next solve; marks stale. The maximum 0.9 keeps $\omega_d$ real in `exact()`. |
-| Force amplitude $F_0$ | `F0` | 0–5 N, step 0.1, default 1 ([L186](../../public/simulations/driven-oscillator.html#L186)) | `p.F0`; marks stale. At 0 the drive arrow is hidden and `Gm_drive` is NaN ([L966](../../public/simulations/driven-oscillator.html#L966)). |
+| Force amplitude $F_0$ | `F0` | 0–5 N, step 0.1, default 1 ([L186](../../public/simulations/driven-oscillator.html#L186)) | `p.F0`; marks stale. At 0 the drive arrow is hidden and `Gm_drive` is NaN ([L1059](../../public/simulations/driven-oscillator.html#L1059)). |
 | Drive frequency $f$ | `fd` | 0.05–1.5 Hz, step 0.01, default 0.45 ([L190](../../public/simulations/driven-oscillator.html#L190)) | $\Omega$ at the next solve; marks stale. |
 | Fit scale | `fit` | button | `fitScale()`: span ← need, redraw. |
 | Linear / Bode, log | `view-amp`, `view-bode` | buttons, default Linear | `setView()`: amplitude function and phase difference on linear axes, or the Bode plot. |
@@ -297,12 +297,12 @@ states; one `frame()` took about 1.5 ms (measured over 200 seek events at a 1 44
 
 The store is made at [L616](../../public/simulations/driven-oscillator.html#L616):
 `Sim.dataset({ title: 'Driven oscillator', attrs: { figure: 9, page, equation, start } })`. It has two dimensions,
-`n` = 6 001 stored rows ([L657](../../public/simulations/driven-oscillator.html#L657)) and `b` = 241 Bode frequencies
-([L769](../../public/simulations/driven-oscillator.html#L769)), and 127 variables: 100 scalars and 27 `Float64Array`s, all
-declared at [L617–L774](../../public/simulations/driven-oscillator.html#L617-L774) (counted in the live store). The shared
+`n` = 6 001 stored rows ([L659](../../public/simulations/driven-oscillator.html#L659)) and `b` = 241 Bode frequencies
+([L771](../../public/simulations/driven-oscillator.html#L771)), and 127 variables: 100 scalars and 27 `Float64Array`s, all
+declared at [L617–L776](../../public/simulations/driven-oscillator.html#L617-L776) (counted in the live store). The shared
 store itself is described in [dataset.md](../scripts/dataset.md). Each variable carries `symbol`, `units`, `long_name`,
 `computed_in`, often `formula`, and `digits`. Listed by the panel groups of
-[L1694–L1706](../../public/simulations/driven-oscillator.html#L1694-L1706):
+[L1801–L1813](../../public/simulations/driven-oscillator.html#L1801-L1813):
 
 | Group | Variables | Written at |
 |---|---|---|
@@ -320,7 +320,7 @@ The `*_now` scalars are copies of row `i_now`, so a recorded round has scalar co
 
 **The ledger** (24 October 2026). The data panel shows this store as a bookkeeper; its layout is
 [scripts/ledger/driven-oscillator.js](../../public/scripts/ledger/driven-oscillator.js), loaded on the line that loads the panel
-([L1931](../../public/simulations/driven-oscillator.html#L1931)). Headline: $x$, $\dot x$, $F$, $u$, $E$, $W_\text{in}$, $W_\text{loss}$. Sections: what you set (the sliders,
+([L2038](../../public/simulations/driven-oscillator.html#L2038)). Headline: $x$, $\dot x$, $F$, $u$, $E$, $W_\text{in}$, $W_\text{loss}$. Sections: what you set (the sliders,
 $k$ among them, and the start your hand gave), what follows from it, the state now, the stored run, the previous run, the curves
 of the figures, the solver and the drawing; the last four start folded. Two books, each balanced by the page and again by the
 panel:
@@ -332,32 +332,32 @@ panel:
 
 For them the page stores five more numbers, each on a line that already existed, so no line number moved: `as`, the
 acceleration measured from the stored velocities by a central difference, $a_n = (v_{n+1} - v_{n-1})/2\Delta t$, one-sided at
-the two ends (declared [L674](../../public/simulations/driven-oscillator.html#L674), allocated [L936](../../public/simulations/driven-oscillator.html#L936), written [L938](../../public/simulations/driven-oscillator.html#L938)); `E0`, the energy at $t = 0$
-([L969](../../public/simulations/driven-oscillator.html#L969)); and `ma_now`, `bal_now`, `fres_now`, written with the other playback values ([L1542](../../public/simulations/driven-oscillator.html#L1542), declared
-[L704](../../public/simulations/driven-oscillator.html#L704)). The Newton book misses by the error of the central difference, of order $(\Omega\Delta t)^2/6$. While your
+the two ends (declared [L676](../../public/simulations/driven-oscillator.html#L676), allocated [L1029](../../public/simulations/driven-oscillator.html#L1029), written [L1031](../../public/simulations/driven-oscillator.html#L1031)); `E0`, the energy at $t = 0$
+([L1062](../../public/simulations/driven-oscillator.html#L1062)); and `ma_now`, `bal_now`, `fres_now`, written with the other playback values ([L1638](../../public/simulations/driven-oscillator.html#L1638), declared
+[L706](../../public/simulations/driven-oscillator.html#L706)). The Newton book misses by the error of the central difference, of order $(\Omega\Delta t)^2/6$. While your
 hand holds the block, or after a run that blew up, both books say they are paused instead of giving a verdict. The ledger file
 also adds checks the page lacked: each of the 16 `*_now` numbers against its stored row (or "from the drag" while held), `as`,
 `ma_now`, `E0`, `bal_now`, `fres_now`, `stable` and `fp_kind`; all answer "identical" (measured 24 October 2026).
 `Sim.data.colour` shades the `xs` and `Fs` table cells with `Sim.colourMap`
-([L1707](../../public/simulations/driven-oscillator.html#L1707), defined in
+([L1814](../../public/simulations/driven-oscillator.html#L1814), defined in
 [datalog.js:103](../../public/scripts/datalog.js#L103)); this is presentation only.
 
-**One round** (`Sim.data.round`, [L1914–L1916](../../public/simulations/driven-oscillator.html#L1914-L1916)) is one drive
+**One round** (`Sim.data.round`, [L2021–L2023](../../public/simulations/driven-oscillator.html#L2021-L2023)) is one drive
 period, $1/f$ seconds of the stored run, timed by `t_play`. Its columns are `x_now`, `v_now`, `u_now`, `F_now`, `Fc_now`, `Fk_now`, `E_now`, `Pin_now`;
 the default point is the block. Recording is refused when fewer than $1/f$ seconds of the run remain ("press From t = 0").
 The panel samples every frame of the round, at most 600 samples ([datalog.js:1052](../../public/scripts/datalog.js#L1052)).
 
-**`Sim.live()`** ([L1517–L1531](../../public/simulations/driven-oscillator.html#L1517-L1531)) returns formatted strings read from
+**`Sim.live()`** ([L1612–L1626](../../public/simulations/driven-oscillator.html#L1612-L1626)) returns formatted strings read from
 the store, for the keys the walkthrough uses: `k`, `c`, `W`, `w0`, `h`, `steps`, `n`, `t`, `x`, `v`, `F`, `E`, `X`, `phi`,
 `err`, `Win`, `Wloss`, `bal`, `bx`, `sc`, `I0`, `I`, `BL`, `Fc`, `Fk`, `fN`, `span`, `Wc`, `Qc`, `u`, `r`, `Kp`, `Ki`, `Kd`, `z`, `xeq`. The walkthrough polls it every 200 ms
 ([sim.js:403](../../public/scripts/sim.js#L403)).
 
-**Check and read-back.** `Sim.data.check` ([L1744–L1858](../../public/simulations/driven-oscillator.html#L1744-L1858))
+**Check and read-back.** `Sim.data.check` ([L1851–L1965](../../public/simulations/driven-oscillator.html#L1851-L1965))
 recomputes every stored value from its stored inputs; for the ODE solution (`xs`, `vs`) and the run integrals (`Win`,
 `Wloss`) it reruns the same RK4 from $t = 0$ (`rk4Replay`, up to 60 000 steps). `Sim.data.drawn`
-([L1859–L1913](../../public/simulations/driven-oscillator.html#L1859-L1913)) reads pixels back: the burgundy block, the
+([L1966–L2020](../../public/simulations/driven-oscillator.html#L1966-L2020)) reads pixels back: the burgundy block, the
 three force arrows (or their absence below 2 px), the energy bars, the controller's $u$ bar, the target dot, the equilibrium line, the previous run's dotted curve, $x_n$ and $F_n/k$ on the charts, and the Bode curves and dots (plant dashed grey when the loop is on).
-`probe` ([L1708–L1717](../../public/simulations/driven-oscillator.html#L1708-L1717)) pins the block when the click is within
+`probe` ([L1815–L1824](../../public/simulations/driven-oscillator.html#L1815-L1824)) pins the block when the click is within
 40 px across and 34 px up or down of its centre, otherwise the nearest stored sample within 16 px (outside the window chart
 only every fifth sample is tried). How the panel uses these hooks is in [datalog.md](../scripts/datalog.md).
 
@@ -394,33 +394,33 @@ small inline style for the solve box (`.solve`, `.solve__steps`, `.solve__status
 - `section#walk` with `data-walk="driven"` ([L591](../../public/simulations/driven-oscillator.html#L591)), filled by
   `sim.js` from `walk/driven.js` ([sim.js:481–490](../../public/scripts/sim.js#L481-L490)); see [walk.md](../scripts/walk.md);
 - footer; then the scripts in load order: `fold.js`, `sim.js`, `dataset.js`, the page's inline script, `datalog.js`
-  ([L599–L1930](../../public/simulations/driven-oscillator.html#L599-L1930)). Folds are described in
+  ([L599–L2037](../../public/simulations/driven-oscillator.html#L599-L2037)). Folds are described in
   [fold.md](../scripts/fold.md), the shared helpers in [sim.md](../scripts/sim.md).
 
-The walkthrough's seven steps quote these page lines: step 1 [L887](../../public/simulations/driven-oscillator.html#L887);
-step 2 [L883–L885](../../public/simulations/driven-oscillator.html#L883-L885); step 3
-[L913–L916](../../public/simulations/driven-oscillator.html#L913-L916) and
-[L922–L923](../../public/simulations/driven-oscillator.html#L922-L923); step 4
-[L905–L910](../../public/simulations/driven-oscillator.html#L905-L910); step 5
-[L919–L920](../../public/simulations/driven-oscillator.html#L919-L920) and
-[L969](../../public/simulations/driven-oscillator.html#L969); step 6
-[L818–L819](../../public/simulations/driven-oscillator.html#L818-L819) and
-[L931](../../public/simulations/driven-oscillator.html#L931); step 7
-[L1556](../../public/simulations/driven-oscillator.html#L1556), [L1534](../../public/simulations/driven-oscillator.html#L1534),
-[L1354](../../public/simulations/driven-oscillator.html#L1354). All seven excerpts match the page text at present.
+The walkthrough's seven steps quote these page lines: step 1 [L889](../../public/simulations/driven-oscillator.html#L889);
+step 2 [L885–L887](../../public/simulations/driven-oscillator.html#L885-L887); step 3
+[L1005–L1008](../../public/simulations/driven-oscillator.html#L1005-L1008) and
+[L1014–L1015](../../public/simulations/driven-oscillator.html#L1014-L1015); step 4
+[L997–L1002](../../public/simulations/driven-oscillator.html#L997-L1002); step 5
+[L1011–L1012](../../public/simulations/driven-oscillator.html#L1011-L1012) and
+[L1062](../../public/simulations/driven-oscillator.html#L1062); step 6
+[L820–L821](../../public/simulations/driven-oscillator.html#L820-L821) and
+[L1024](../../public/simulations/driven-oscillator.html#L1024); step 7
+[L1652](../../public/simulations/driven-oscillator.html#L1652), [L1629](../../public/simulations/driven-oscillator.html#L1629),
+[L1449](../../public/simulations/driven-oscillator.html#L1449). All seven excerpts match the page text at present.
 
 ## Where the drawing and the store differ
 
-The page states the differences in `Sim.data.about` ([L1918](../../public/simulations/driven-oscillator.html#L1918)), which
+The page states the differences in `Sim.data.about` ([L2025](../../public/simulations/driven-oscillator.html#L2025)), which
 the data panel prints. In detail:
 
 - **Nearest row, no interpolation.** `t_play` runs continuously, but the picture shows row
-  $\operatorname{round}(t_\text{play}/10\,\text{ms})$ ([L1534](../../public/simulations/driven-oscillator.html#L1534)). The
-  caption shows the row's time `ts[i]`, not `t_play` ([L1543](../../public/simulations/driven-oscillator.html#L1543)).
+  $\operatorname{round}(t_\text{play}/10\,\text{ms})$ ([L1629](../../public/simulations/driven-oscillator.html#L1629)). The
+  caption shows the row's time `ts[i]`, not `t_play` ([L1639](../../public/simulations/driven-oscillator.html#L1639)).
 - **Overview strip thinned.** The strip of the whole run draws every `stride`-th row,
-  `stride = max(1, floor(NS / (2 × strip width)))` ([L1330](../../public/simulations/driven-oscillator.html#L1330)): every 4th
+  `stride = max(1, floor(NS / (2 × strip width)))` ([L1425](../../public/simulations/driven-oscillator.html#L1425)): every 4th
   row at a 770 px canvas, every 10th at 356 px. The window chart draws every row between its edges
-  ([L1286](../../public/simulations/driven-oscillator.html#L1286)).
+  ([L1381](../../public/simulations/driven-oscillator.html#L1381)).
 - **Drawing scale is held between runs.** `span` (m) is the half-range the screen shows: it starts at the first run's
   `need = max(xmax, F0/k, |r|)`, grows only when a later run needs more, and **Fit scale** sets it to the present run
   (`setSpan()`). So `px_per_m = amp / span` is the same for consecutive runs unless one overflows, and a run with more
@@ -447,13 +447,13 @@ the data panel prints. In detail:
   is solved until $|x| > 1000$ m (`t_blow`); the rest of the run holds that state.
 - **Old item, superseded:** *Drawing scale changes with the run.* The block travels at most `amp = 0.11 × W0` pixels either side of rest, where
   `W0` is the width between wall and right margin, so `px_per_m = amp / xmax` differs from run to run
-  ([L1069](../../public/simulations/driven-oscillator.html#L1069), [L1075](../../public/simulations/driven-oscillator.html#L1075)).
-  The ruler under the floor shows $\pm$`xmax` in metres ([L1172](../../public/simulations/driven-oscillator.html#L1172)).
+  ([L1164](../../public/simulations/driven-oscillator.html#L1164), [L1170](../../public/simulations/driven-oscillator.html#L1170)).
+  The ruler under the floor shows $\pm$`xmax` in metres ([L1267](../../public/simulations/driven-oscillator.html#L1267)).
 - **Force arrow.** Its length is $F_n/F_0 \cdot L_F$ with $L_F = \min(88, 0.12\,w)$ px; arrows shorter than 2 px are not
-  drawn ([L1164](../../public/simulations/driven-oscillator.html#L1164)).
-- **Dial.** The arm points at the stored $\Omega t_n \bmod 2\pi$ ([L1177](../../public/simulations/driven-oscillator.html#L1177)).
+  drawn ([L1259](../../public/simulations/driven-oscillator.html#L1259)).
+- **Dial.** The arm points at the stored $\Omega t_n \bmod 2\pi$ ([L1272](../../public/simulations/driven-oscillator.html#L1272)).
 - **Bode plot.** The dot sits at the exact $|G(i\Omega)|$ and $\varphi$; the ring is the amplitude measured from the last
-  10 s of the stored run, per newton ([L1509–L1511](../../public/simulations/driven-oscillator.html#L1509-L1511)). With the
+  10 s of the stored run, per newton ([L1604–L1606](../../public/simulations/driven-oscillator.html#L1604-L1606)). With the
   defaults they differ by 0.03 % (0.48194 against 0.48209 m/N), the remains of the transient.
 - **Rounding.** Canvas labels and readouts round (for example $F$ to 2 decimals, $x$ to 3); the store keeps full doubles.
 
@@ -461,17 +461,17 @@ the data panel prints. In detail:
 
 - **Run length, step and storage stride.** `TEND`, `H` and `EVERY` ([L606](../../public/simulations/driven-oscillator.html#L606))
   determine `NS`. Keep `TEND / H` and `TEND / H / EVERY` whole numbers, because `step === TEND / H` and `step % EVERY` decide
-  the last row ([L904–L911](../../public/simulations/driven-oscillator.html#L904-L911)). These places repeat the numbers by
+  the last row ([L983–L1003](../../public/simulations/driven-oscillator.html#L983-L1003)). These places repeat the numbers by
   hand and must change with them: the seek slider `max="6000"` ([L162](../../public/simulations/driven-oscillator.html#L162));
-  the `formula` texts "n · 10 h", "t_n ≥ 50 s", "round(t_play / 10h)" ([L658](../../public/simulations/driven-oscillator.html#L658),
-  [L685](../../public/simulations/driven-oscillator.html#L685), [L689](../../public/simulations/driven-oscillator.html#L689));
-  the group note "every 10 ms of the 60 s" ([L1701](../../public/simulations/driven-oscillator.html#L1701)); the check text
-  "at most 6000" ([L1840](../../public/simulations/driven-oscillator.html#L1840)); the 10 s tick step of the overview
-  ([L1346](../../public/simulations/driven-oscillator.html#L1346)); the walkthrough's "step / 10", "60 000 steps" and
+  the `formula` texts "n · 10 h", "t_n ≥ 50 s", "round(t_play / 10h)" ([L660](../../public/simulations/driven-oscillator.html#L660),
+  [L687](../../public/simulations/driven-oscillator.html#L687), [L691](../../public/simulations/driven-oscillator.html#L691));
+  the group note "every 10 ms of the 60 s" ([L1808](../../public/simulations/driven-oscillator.html#L1808)); the check text
+  "at most 6000" ([L1947](../../public/simulations/driven-oscillator.html#L1947)); the 10 s tick step of the overview
+  ([L1441](../../public/simulations/driven-oscillator.html#L1441)); the walkthrough's "step / 10", "60 000 steps" and
   "6 001 rows" ([driven.js:169–170](../../public/scripts/walk/driven.js#L169-L170)); the lecture note section 8
   ([L505–L507](../../public/simulations/driven-oscillator.html#L505-L507)) and `about`.
-- **The integrator exists twice.** `solve()` ([L913–L924](../../public/simulations/driven-oscillator.html#L913-L924)) and
-  `rk4Replay()` ([L1636–L1647](../../public/simulations/driven-oscillator.html#L1636-L1647)) must stay identical, line for line,
+- **The integrator exists twice.** `solve()` ([L1005–L1016](../../public/simulations/driven-oscillator.html#L1005-L1016)) and
+  `rk4Replay()` ([L1733–L1744](../../public/simulations/driven-oscillator.html#L1733-L1744)) must stay identical, line for line,
   or the data panel's Check of `xs`, `vs`, `Win` and `Wloss` will no longer agree with the store.
 - **Walkthrough excerpts.** The seven excerpts listed under Page structure are quoted verbatim in `walk/driven.js`. If one
   of those page lines changes, change the excerpt in the same edit. Insert new code after a quoted line, never inside a
@@ -484,8 +484,8 @@ the data panel prints. In detail:
   recomputing them.
 - **Damping limit.** `exact()` divides by $\omega_d = \omega_0\sqrt{1-\zeta^2}$; the slider stops at 0.9. Allowing
   $\zeta \ge 1$ needs a different exact solution (section 10 says so, [L575](../../public/simulations/driven-oscillator.html#L575)).
-- **Frequency range.** The Bode axis covers 0.05–2 Hz ([L1003](../../public/simulations/driven-oscillator.html#L1003),
-  [L1473](../../public/simulations/driven-oscillator.html#L1473)); raising the $f_0$ or $f$ slider beyond 2 Hz would put the
+- **Frequency range.** The Bode axis covers 0.05–2 Hz ([L1097](../../public/simulations/driven-oscillator.html#L1097),
+  [L1568](../../public/simulations/driven-oscillator.html#L1568)); raising the $f_0$ or $f$ slider beyond 2 Hz would put the
   marks outside it.
 - **Re-test** in a browser at a wide and a phone-width window: no console error; status line after load; readouts with the
   defaults ($X$ = 0.482 m, error about $5\times10^{-12}$ m, balance about $10^{-12}$); move a slider and see the stale
@@ -501,8 +501,8 @@ the data panel prints. In detail:
 5. Fixed on 2026-10-15: the unread frame counter and overwritten sw initializer were removed (commit [8982ed3](https://github.com/Numa1997/SiteTest/commit/8982ed35e78161ea7cdd82ae1794f44ccfe39f3c)).
 6. **Redraw while paused.** The clock calls the tick on every animation frame with $\Delta t = 0$ while paused
    ([sim.js:178–185](../../public/scripts/sim.js#L178-L185)), and the tick always calls `frame()`
-   ([L1560](../../public/simulations/driven-oscillator.html#L1560)), so a paused page still redraws about 60 times a second
-   (about 1.5 ms per frame measured) and rewrites `#cap-t` each time ([L1543](../../public/simulations/driven-oscillator.html#L1543)).
+   ([L1656](../../public/simulations/driven-oscillator.html#L1656)), so a paused page still redraws about 60 times a second
+   (about 1.5 ms per frame measured) and rewrites `#cap-t` each time ([L1639](../../public/simulations/driven-oscillator.html#L1639)).
 7. Fixed on 2026-10-15: the note gives the measured default solve time of 9.5–12.4 ms and states that timing depends on the machine (commit [74ef7d9](https://github.com/Numa1997/SiteTest/commit/74ef7d94571f467f31d2289be6c9668b6809a09f)).
 8. **AGENTS.md** said the load order dataset.js → page → datalog.js holds for "all eight figures"; this page (Fig. 9)
    follows it too. Corrected to "all ten figures" on 14 October 2026.
@@ -560,13 +560,13 @@ frame: Play curve hands the whole curve p(t) to the solver, the page solves the 
 and plays it back; the slider shows the curve's exact value, the one the solver used, and the curve's dot follows the stored sample
 on screen (the engine's solver interface, [curve.md](../scripts/curve.md)). A run without a curve is unchanged bit for bit.
 
-On this page every knob but the spring constant can be scheduled ([L814](../../public/simulations/driven-oscillator.html#L814)): the drive frequency, the target, the damping
-ratio, the force and the three gains. `solve(from, S)` ([L891](../../public/simulations/driven-oscillator.html#L891)) reads the scheduled knob at every RK4 stage, at t, t + h/2
+On this page every knob but the spring constant can be scheduled ([L816](../../public/simulations/driven-oscillator.html#L816)): the drive frequency, the target, the damping
+ratio, the force and the three gains. `solve(from, S)` ([L893](../../public/simulations/driven-oscillator.html#L893)) reads the scheduled knob at every RK4 stage, at t, t + h/2
 and t + h; a frequency curve drives F₀ cos θ with θ = 2π∫f dt, so the phase never jumps (the linear and exponential chirps
 of Wikipedia's "Chirp" are matched within 1.7×10⁻¹³ rad). The solver stores the knob as it used it, `ps[n]`, beside `xs[n]`,
 and the curve's description (`sc_*`, from [L656](../../public/simulations/driven-oscillator.html#L656)); the walkthrough's excerpt of the solver (`scripts/walk/driven.js`) was
 updated in the same change, since the lines it quotes changed, and finds all 75 quoted lines. The curve steps with the
-playback ([L1537](../../public/simulations/driven-oscillator.html#L1537)); the round wraps into the rest of a running curve ([L1914](../../public/simulations/driven-oscillator.html#L1914)). Cost: a plain solve 9.6 → 15.9 ms median
+playback ([L1633](../../public/simulations/driven-oscillator.html#L1633)); the round wraps into the rest of a running curve ([L2021](../../public/simulations/driven-oscillator.html#L2021)). Cost: a plain solve 9.6 → 15.9 ms median
 in Node. Plan, patch and numbers from a research agent; its regression and example scripts rerun by me on the unified
 engine give byte-identical results.
 
@@ -584,7 +584,7 @@ Tested in headless Chromium: every example solves, plays, and the curve's checks
 
 A curve now puts its exact value on the slider instead of the nearest step, so the thumb glides and the page follows p(u)
 itself; a hand on the slider puts it back on its steps ([curve.md](../scripts/curve.md), "Exact values on the slider"). On this page the slider shows exactly the value the solver used at the stored sample on screen; the
-descriptions of `sc_a` ([L656](../../public/simulations/driven-oscillator.html#L656)) and `p_now` ([L679](../../public/simulations/driven-oscillator.html#L679)) and the round's label ([L1918](../../public/simulations/driven-oscillator.html#L1918)) no longer say "on its steps",
+descriptions of `sc_a` ([L656](../../public/simulations/driven-oscillator.html#L656)) and `p_now` ([L681](../../public/simulations/driven-oscillator.html#L681)) and the round's label ([L2025](../../public/simulations/driven-oscillator.html#L2025)) no longer say "on its steps",
 and the curve's ends are no longer put on the slider's steps.
 
 ## Data computed on Kaggle (26 December 2026)
@@ -595,3 +595,12 @@ Every run of the page is the steady swing plus a weighted sum of these three cur
 exact solution at 400 random slider states the stored table, read as the page reads it, is off by at most 0.1 % of a unit free response
 (99 % of states: 0.04 %). `g.pack` (100 MB) holds one compressed block per node, `g.idx` its place and SHA-256. Growing motion (ρ > 1,
 0.2 % of slider states) is not stored.
+
+**How the page plays it.** `solve()` takes the sliders and the release state. It fetches `driven_oscillator.json` and the 16 blocks of
+`g.pack` around (α, ρ) through [blockstore.js](../scripts/blockstore.md); `solveRun()` blends them (`storedState`), adds the steady
+swing, and sums z, W_in and W_loss from the 10 ms samples. This replaces the RK4 loop described above. Still computed in the browser:
+the steady swing and the other closed formulas (X, φ, Bode curves, eigenvalues), the exact solution used to grade the run, those
+sums, parameter curves (RK4) and growing motion, ρ > 1 (RK4, about 0.2 % of the slider states). Over 14 random slider states the
+stored run differed from the browser's RK4 by at most 3·10⁻⁵ of the largest value in x and 3·10⁻⁴ in v; the energy balance closes to
+10⁻⁷ to 10⁻², depending on the state. The data panel names the run and the files, and each check of x and v shows the RK4 value beside
+the stored one. A block whose SHA-256 differs is refused and nothing new is drawn.

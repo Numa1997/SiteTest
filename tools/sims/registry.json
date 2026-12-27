@@ -534,7 +534,7 @@
    "repo_files": [
     "driven_oscillator.json"
    ],
-   "pages": [],
+   "pages": [{"path": "/simulations/driven-oscillator.html", "width": 1600, "height": 1000, "scroll": 0, "probe": "(()=>{const s=window.__simData;if(!s)return {error:'no stored-data loader on the page'};if(s.err)return {error:s.err};if(!s.sha_ok||!s.gen||!Sim.data.ds.get('run'))return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,files:s.files};})()"}],
    "figure": "Fig. 9 Driven Oscillator",
    "page_url": "https://phyeinusul.com/simulations/driven-oscillator.html",
    "dataset_subtitle": "Fig. 9 Driven Oscillator: every Kaggle run behind the page",
@@ -554,7 +554,7 @@
     "wind_turbine.json"
    ],
    "files_note": "57 files: per controller setting one wt_cCC.pack (blocks of runs) and wt_cCC.idx, and wind_turbine.json.",
-   "pages": [],
+   "pages": [{"path": "/simulations/wind-turbine.html", "width": 1600, "height": 1000, "scroll": 0, "probe": "(()=>{const s=window.__simData;if(!s)return {error:'no stored-data loader on the page'};if(s.err)return {error:s.err};if(!s.sha_ok||!s.gen||!Sim.data.ds.get('run'))return {waiting:true};return {sha_ok:s.sha_ok,commit:s.gen.commit,date:s.gen.date,files:s.files};})()"}],
    "figure": "Fig. 10 Wind Turbine Control",
    "page_url": "https://phyeinusul.com/simulations/wind-turbine.html",
    "dataset_subtitle": "Fig. 10 Wind Turbine Control: every Kaggle run behind the page",

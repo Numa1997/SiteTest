@@ -670,5 +670,13 @@
  "ffee58552336": {
   "src": "3 play",
   "tr": "3 abspielen"
+ },
+ "0d8bf4b959da": {
+  "src": "The wind turns the rotor; the generator brakes it and turns that work into electricity. A controller decides how hard to brake: hold the rotor at one speed, or let it follow the wind. Two minutes of operation were computed beforehand for every setting of the sliders; the page fetches the one you set and plays it back.",
+  "tr": "Der Wind dreht den Rotor; der Generator bremst ihn und macht aus dieser Arbeit Strom. Eine Regelung entscheidet, wie stark gebremst wird: den Rotor auf einer Drehzahl halten oder ihn dem Wind folgen lassen. Zwei Minuten Betrieb wurden für jede Einstellung der Schieberegler vorab berechnet; die Seite holt die von Ihnen gewählte und spielt sie ab."
+ },
+ "ae86472d5e00": {
+  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. Only a parameter curve is still solved in your browser.",
+  "tr": "Wie in Fig. 9 wird nichts integriert, während Sie zusehen. Der Wind ist eine bekannte Funktion der Zeit, daher legt ein Druck auf <em>Solve</em> den ganzen Lauf fest. Die Läufe aller Schiebereglerstellungen wurden einmal auf Kaggle mit den folgenden Schritten berechnet und fünfmal pro Sekunde gespeichert; die Seite holt Ihren Lauf und füllt die Abtastwerte dazwischen mit einer kubischen Interpolation auf. Nur eine Parameterkurve wird noch in Ihrem Browser gelöst."
  }
 }
