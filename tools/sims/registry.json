@@ -560,6 +560,25 @@
    "dataset_subtitle": "Fig. 10 Wind Turbine Control: every Kaggle run behind the page",
    "dataset_about": "Two minutes of a wind turbine for every setting of the page's sliders: 342 188 runs of rotor speed, controller memory, rotor angle and energies, at 5 samples a second."
   },
+  "wind_turbine_curves": {
+   "store": "r2",
+   "timeout_s": 1200,
+   "dataset": "numakoudsie/fig10-wind-turbine-curves",
+   "dataset_title": "Fig. 10 Wind Turbine: curve runs",
+   "model": "tools/sims/wind_turbine_curves.py",
+   "files": [
+   "wind_turbine_curves.json"
+   ],
+   "repo_files": [
+   "wind_turbine_curves.json"
+   ],
+   "files_note": "8 files: one wtc_<example>_<controller>.bin per run (7 runs, 2.4 MB in all) and wind_turbine_curves.json.",
+   "pages": [],
+   "figure": "Fig. 10 Wind Turbine Control",
+   "page_url": "https://phyeinusul.com/simulations/wind-turbine.html",
+   "dataset_subtitle": "Fig. 10 Wind Turbine Control: the built-in parameter curves",
+   "dataset_about": "The runs of the four built-in parameter curves of the wind-turbine page, at 50 samples a second."
+  },
     "fig15_exact": {"model": "tools/sims/fig15_exact.py", "store": "r2", "timeout_s": 1800, "files": ["exact.json"], "repo_files": [], "pages": [], "dataset": "numakoudsie/fig15-exact-lines", "dataset_title": "Fig. 15 Resonant tunnelling: exact 1D lines", "figure": "Fig. 15 (exact 1D lines)", "page_url": "https://phyeinusul.com/simulations/resonant-tunnelling.html", "dataset_subtitle": "Exact transmission of the walls of Fig. 15d", "dataset_about": "Exact one-dimensional transmission against energy, single energy and packet average, for every wall structure of Fig. 15."}
   }
 }
