@@ -1,8 +1,8 @@
 {
  "sim": "fig15_exact",
- "state": "queued",
+ "state": "running",
  "notebook": "numakoudsie/phyein-usul-simulations",
- "run": null,
+ "run": "2026-12-27-v37",
  "version": 37,
  "versions": [
   37
@@ -11,13 +11,13 @@
  "shards": 1,
  "card": "cpu",
  "queued_at": "2026-12-27T02:17:07+00:00",
- "started_at": null,
+ "started_at": "2026-12-27T02:19:35+00:00",
  "ended_at": null,
- "queue_s": null,
+ "queue_s": 148,
  "run_s": null,
  "code_commit": "02d0e36fc8c2b1437683611e7b7040ef5dde8307",
  "data_commit": null,
- "bytes_stored": 0,
+ "bytes_stored": 57871,
  "failure": null,
  "expected_s": null,
  "expected_done": null,
