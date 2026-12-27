@@ -158,7 +158,8 @@ frame to $N$ and $L$.
 **Arrays** (Float64Array, written every frame in `draw()`):
 
 | Name | Dims | Meaning |
-|---|---| `X0` (coordinate) | p | | | orbit centre of each column, px |
+|---|---|---|
+| `X0` (coordinate) | p | orbit centre of each column, px |
 | `depth` (coordinate) | z | depth of each layer, m |
 | `r_z` | z | orbit radius of each layer, px |
 | `cy_px` | z | screen height of the layer's orbit centres, css px |
@@ -170,7 +171,7 @@ Two-dimensional arrays are row-major, one row per layer: parcel $i$ of layer $j$
 **Scalars.**
 
 | Written in | Variables |
-|---|
+|---|---|
 | `readouts()` (on control change) | `amp`, `lambda`, `lambda_m`, `f`, `dispersion`, `N`, `layers`, `k`, `k_m`, `omega`, `T`, `c`, `c_deep`, `cg`, `a`, `cap`, `ak`, `stokes`, `deep`, `r1`, `z_deep_px` |
 | `draw()` (every frame) | `N`, `layers`, `world_w`, `s_px`, `ys`, `box_w`, `box_h`, `orbits`, `follow`; `layers_drawn` |
 | clock callback (every frame) | `omegaT`, `periods`, `t`, `dt`, `fps`, `frames`, `playing` |
