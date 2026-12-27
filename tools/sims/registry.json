@@ -559,6 +559,25 @@
    "page_url": "https://phyeinusul.com/simulations/wind-turbine.html",
    "dataset_subtitle": "Fig. 10 Wind Turbine Control: every Kaggle run behind the page",
    "dataset_about": "Two minutes of a wind turbine for every setting of the page's sliders: 342 188 runs of rotor speed, controller memory, rotor angle and energies, at 5 samples a second."
+  },
+  "wind_turbine_curves": {
+   "store": "r2",
+   "timeout_s": 1200,
+   "dataset": "numakoudsie/fig10-wind-turbine-curves",
+   "dataset_title": "Fig. 10 Wind Turbine: curve runs",
+   "model": "tools/sims/wind_turbine_curves.py",
+   "files": [
+   "wind_turbine_curves.json"
+   ],
+   "repo_files": [
+   "wind_turbine_curves.json"
+   ],
+   "files_note": "8 files: one wtc_<example>_<controller>.bin per run (7 runs, 2.4 MB in all) and wind_turbine_curves.json.",
+   "pages": [],
+   "figure": "Fig. 10 Wind Turbine Control",
+   "page_url": "https://phyeinusul.com/simulations/wind-turbine.html",
+   "dataset_subtitle": "Fig. 10 Wind Turbine Control: the built-in parameter curves",
+   "dataset_about": "The runs of the four built-in parameter curves of the wind-turbine page, at 50 samples a second."
   }
  }
 }
