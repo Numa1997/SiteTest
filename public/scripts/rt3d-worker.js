@@ -1,7 +1,7 @@
 /* Fig. 15 (Resonant Tunnelling): the background thread that reads one stored 3D Kaggle run (an 'RT3C' file, written by
    tools/kaggle/resonant-tunnelling/rt3d_run.py), so the page's animation never stalls while a file arrives.
    It does three things and nothing else:
-     1. the SHA-256 of the bytes as they arrived (compared by the page with kaggle/index.json);
+     1. the SHA-256 of the bytes as they arrived, compared with the one in kaggle/index.json; a file that differs is not read;
      2. inflates the body (zlib) and splits it into its parts, exactly as read_rt3d.py does;
      3. hands over the 8-bit levels; the page turns them into numbers, two frames at a time: |psi| = q / 255 * peak_f (each
         frame's own peak, from the header) and arg psi = p / 255 * 2 pi - pi, so psi = |psi| (cos arg + i sin arg) on the stored
@@ -9,7 +9,7 @@
    The page interpolates in time and draws; it computes nothing else. Docs: docs/simulations/fig15-resonant-tunnelling.md. */
 'use strict';
 self.onmessage = async function (ev) {
-    const { url, id } = ev.data;
+    const { url, id, expected } = ev.data;
     try {
         const t0 = performance.now();
         const res = await fetch(url);
@@ -17,6 +17,7 @@ self.onmessage = async function (ev) {
         const buf = await res.arrayBuffer();
         const dig = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
         const sha = Array.from(dig, (b) => b.toString(16).padStart(2, '0')).join('');
+        if (sha !== expected) throw new Error('its SHA-256 does not match the index, so the file is not played');
         const u8 = new Uint8Array(buf);
         if (String.fromCharCode(u8[0], u8[1], u8[2], u8[3]) !== 'RT3C') throw new Error('not an RT3C file');
         const H = new DataView(buf).getUint32(4, true);
