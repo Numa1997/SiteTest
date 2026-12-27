@@ -27,6 +27,10 @@
   "src": "This is <em>Euler’s formula</em>. It packs a turn through the angle \\(\\theta\\) into a single number and turns rotation into multiplication: \\(e^{ia}\\,e^{ib} = e^{i(a+b)}\\), so multiplying any arrow by \\(e^{ib}\\) turns it by the angle \\(b\\).",
   "tr": "وهذه هي <em>صيغة أويلر</em>. فهي تختزل دوراناً بالزاوية \\(\\theta\\) في عدد واحد، وتحوّل الدوران إلى ضرب: \\(e^{ia}\\,e^{ib} = e^{i(a+b)}\\)، فضرب أيّ سهم في \\(e^{ib}\\) يديره بالزاوية \\(b\\)."
  },
+ "0b92621bfffe": {
+  "src": "Two arms of equal length \\(A\\) already show the two main things this machine can do. Set the phases to zero for the moment. The trick is to stand, in thought, on an arrow that turns at the average rate \\(\\bar\\omega = \\tfrac12(\\omega_1 + \\omega_2)\\). Seen from there, one arm runs ahead at \\(+\\tfrac12\\Delta\\omega\\) and the other falls behind at \\(-\\tfrac12\\Delta\\omega\\), where \\(\\Delta\\omega = \\omega_1 - \\omega_2\\): they open and close like a pair of scissors. Indeed \\(\\omega_1 = \\bar\\omega + \\tfrac12\\Delta\\omega\\) and \\(\\omega_2 = \\bar\\omega - \\tfrac12\\Delta\\omega\\), and factoring out the common turn gives",
+  "tr": "تُظهر ذراعان بطول واحد \\(A\\) الأمرين الرئيسيين اللذين تقدر عليهما هذه الآلة. لنجعل الطورين صفراً مؤقتاً. الحيلة أن نقف، في الخيال، على سهم يدور بالمعدّل المتوسط \\(\\bar\\omega = \\tfrac12(\\omega_1 + \\omega_2)\\). من هناك تتقدّم إحدى الذراعين بمعدّل \\(+\\tfrac12\\Delta\\omega\\) وتتأخر الأخرى بمعدّل \\(-\\tfrac12\\Delta\\omega\\)، حيث \\(\\Delta\\omega = \\omega_1 - \\omega_2\\): تنفتحان وتنغلقان كالمقصّ. وفعلاً \\(\\omega_1 = \\bar\\omega + \\tfrac12\\Delta\\omega\\) و\\(\\omega_2 = \\bar\\omega - \\tfrac12\\Delta\\omega\\)، وإخراج الدوران المشترك يعطي"
+ },
  "0c674f1ce739": {
   "src": "A beat is declared when the raw bass level is more than 35 % above the previous frame’s, exceeds 0.22, and at least \\(280\\ \\mathrm{ms}\\) have passed since the last beat. All radii are then multiplied by \\(1 + 0.9\\,d_\\text{burst}\\) on the beat frame, with \\(d_\\text{burst}\\) the <em>Beat burst</em>, and the factor falls by \\(0.1\\,d_\\text{burst}\\) each frame, back to 1 on the tenth. The tempo shown is \\(60\\,000\\) divided by the median of the last 8 intervals between beats in milliseconds.",
   "tr": "تُعَدّ النبضة قد وقعت حين يزيد المستوى الخام للجهير على مستواه في الإطار السابق بأكثر من 35 %، ويتجاوز 0.22، وتكون قد مرّت على النبضة الأخيرة \\(280\\ \\mathrm{ms}\\) على الأقل. ثم تُضرب كل أنصاف الأقطار في إطار النبضة في \\(1 + 0.9\\,d_\\text{burst}\\)، حيث \\(d_\\text{burst}\\) هو <em>دفعة النبضة</em>، ويهبط العامل بمقدار \\(0.1\\,d_\\text{burst}\\) في كل إطار، حتى يعود إلى 1 عند الإطار العاشر. ويُعرض الإيقاع بقسمة \\(60\\,000\\) على وسيط آخر 8 فواصل زمنية بين النبضات بالميلي ثانية."
@@ -59,9 +63,21 @@
   "src": "<span class=\"psub__n\">4.2</span>The same direction: beats",
   "tr": "<span class=\"psub__n\">4.2</span>في اتجاه واحد: الضربات"
  },
+ "12c50f24a3a9": {
+  "src": "<em>Final shape</em>: the curve at \\(n + 1\\) equally spaced times \\(t_i = i\\,T_\\text{span}/n\\), with 700 samples per \\(2\\pi\\ \\mathrm{s}\\), but never fewer than 1500 nor more than 12 000. With <em>Draw one full period</em> on, the span is the period (12), at most \\(60\\times 2\\pi\\ \\mathrm{s} = 377\\ \\mathrm{s}\\), so a period of \\(628\\ \\mathrm{s}\\) is drawn only in part; with it off, the span is the <em>Span</em> slider, 1 to 24, times \\(2\\pi\\ \\mathrm{s}\\). For an untouched preset over its own period nothing is summed at all: its path, 12 000 points computed on Kaggle, is stored, and the page takes every eighth point for its \\(n = 1500\\). Change anything on a card and the points are summed from the table again.",
+  "tr": "<em>الشكل النهائي</em>: المنحنى عند \\(n + 1\\) لحظة متساوية التباعد \\(t_i = i\\,T_\\text{span}/n\\)، بمعدّل 700 عيّنة لكل \\(2\\pi\\ \\mathrm{s}\\)، على ألا تقلّ عن 1500 ولا تزيد على 12 000. إذا كان <em>ارسم دوراً كاملاً</em> مفعّلاً فالمدى هو الدور (12)، بحدّ أقصى \\(60\\times 2\\pi\\ \\mathrm{s} = 377\\ \\mathrm{s}\\)، فدور طوله \\(628\\ \\mathrm{s}\\) يُرسم جزئياً فقط؛ وإلا فالمدى منزلق <em>المدى</em>، من 1 إلى 24، مضروباً في \\(2\\pi\\ \\mathrm{s}\\). وللإعداد الجاهز غير المعدَّل على دوره الخاص لا يُجمع شيء أصلاً: مساره، 12 000 نقطة محسوبة على Kaggle، مخزَّن، وتأخذ الصفحة كل ثامن نقطة من أجل \\(n = 1500\\). غيّر أي شيء في بطاقة فتُجمع النقاط من الجدول من جديد."
+ },
  "134cc88aa97b": {
   "src": "Readers who know the series \\(e^x = 1 + x + x^2/2! + x^3/3! + \\dots\\) can confirm (3) directly. Put \\(x = i\\theta\\), use \\(i^2 = -1\\), \\(i^3 = -i\\), \\(i^4 = 1\\), and collect the real and the imaginary terms:",
   "tr": "والقارئ الذي يعرف المتسلسلة \\(e^x = 1 + x + x^2/2! + x^3/3! + \\dots\\) يستطيع أن يتحقّق من (3) مباشرة. ضع \\(x = i\\theta\\)، واستعمل \\(i^2 = -1\\)، و\\(i^3 = -i\\)، و\\(i^4 = 1\\)، ثم اجمع الحدود الحقيقية والتخيّلية:"
+ },
+ "138a01e9019c": {
+  "src": "It is pure kinematics: the arms have no mass and exert no forces on each other. For two rods that do push and pull, see the double pendulum, Fig. 2.",
+  "tr": "إنها حركة مجرّدة: لا كتلة للأذرع ولا قوى تؤثّر بها إحداها في الأخرى. وعن قضيبين يتدافعان ويتشادّان حقاً انظر البندول المزدوج، الشكل 2."
+ },
+ "143a9812f197": {
+  "src": "Such a lag is called a first-order low-pass filter: slow changes pass, sudden ones are smoothed. The gap shrinks to \\(1/e\\) after \\(-1/\\ln(1-\\alpha)\\) frames, which for \\(\\alpha = 0.08\\) is 12.0 frames or \\(0.20\\ \\mathrm{s}\\) at 60 frames per second, and it falls below 1 % after 56 frames. What you see in between are point-by-point blends of the old and the new curve. For a change of radius these are exactly the curves of the radii in between, because (6) is linear in each \\(A_k\\); for a change of frequency or phase they are blends that no setting of the sliders would draw. If the number of samples changes there is nothing to blend, and the new curve appears at once. With <em>Smooth morphing</em> off, \\(\\alpha = 1\\).",
+  "tr": "يسمّى هذا التأخّر مرشّح تمرير منخفض من الرتبة الأولى: التغيّرات البطيئة تمرّ، والمفاجئة تُنعَّم. تنكمش الفجوة إلى \\(1/e\\) بعد \\(-1/\\ln(1-\\alpha)\\) إطاراً، أي لـ\\(\\alpha = 0.08\\) 12.0 إطاراً أو \\(0.20\\ \\mathrm{s}\\) عند 60 إطاراً في الثانية، وتهبط تحت 1 % بعد 56 إطاراً. وما تراه في الأثناء خلطات نقطةً نقطة من المنحنى القديم والجديد. في تغيير نصف القطر هي تماماً منحنيات أنصاف الأقطار الوسيطة، لأن (6) خطّية في كل \\(A_k\\)؛ وفي تغيير التردد أو الطور هي خلطات لا يرسمها أي ضبط للمنزلقات. وإن تغيّر عدد العيّنات فلا شيء يُخلط، ويظهر المنحنى الجديد فوراً. ومع إطفاء <em>الانتقال السلس</em> يكون \\(\\alpha = 1\\)."
  },
  "14683f46a59a": {
   "src": "The last step is (3) used twice: \\(e^{iu} + e^{-iu} = 2\\cos u\\). Read (8) as an arrow that turns at the average rate \\(\\bar\\omega\\) while its length \\(2A\\cos(\\Delta\\omega\\,t/2)\\) swells and shrinks. The cosine itself runs at half the difference rate, but its size peaks twice in each of its cycles, at crest and at trough, so the length rises and falls at the full difference rate. Which of the two motions is the fast one decides what you see.",
@@ -70,6 +86,10 @@
  "14a2f9ce51c5": {
   "src": "Numa Koudsie · for school students and first- and second-year undergraduates",
   "tr": "نعمة سائر قدسية · لتلاميذ المدارس وطلاب السنتين الأولى والثانية في الجامعة"
+ },
+ "177adbbd011b": {
+  "src": "The curve can be as tangled as you like, and yet its average squared distance from the centre is astonishingly simple. The squared length of an arrow is \\(|z|^2 = x^2 + y^2 = (x + iy)(x - iy) = z\\bar z\\), where \\(\\bar z\\) is \\(z\\) mirrored in the horizontal axis. We multiply the sum (6) by its mirror image, every term with every term. An arm with itself gives \\(A_k e^{i\\theta_k}\\,A_k e^{-i\\theta_k} = A_k^2\\). Arms \\(j\\) and \\(k\\) meet twice, as \\(A_jA_k\\left(e^{i(\\theta_j - \\theta_k)} + e^{-i(\\theta_j - \\theta_k)}\\right) = 2A_jA_k\\cos(\\theta_j - \\theta_k)\\), so that",
+  "tr": "قد يتشابك المنحنى كما تشاء، ومع ذلك فمتوسط مربّع بُعده عن المركز بسيط بساطة مدهشة. مربّع طول السهم \\(|z|^2 = x^2 + y^2 = (x + iy)(x - iy) = z\\bar z\\)، حيث \\(\\bar z\\) هو \\(z\\) منعكساً في المحور الأفقي. نضرب المجموع (6) في صورته المنعكسة، كل حدّ في كل حدّ. الذراع مع نفسها تعطي \\(A_k e^{i\\theta_k}\\,A_k e^{-i\\theta_k} = A_k^2\\). والذراعان \\(j\\) و\\(k\\) تلتقيان مرتين، على صورة \\(A_jA_k\\left(e^{i(\\theta_j - \\theta_k)} + e^{-i(\\theta_j - \\theta_k)}\\right) = 2A_jA_k\\cos(\\theta_j - \\theta_k)\\)، بحيث"
  },
  "194e900f464d": {
   "src": "Trefoil",
@@ -83,9 +103,21 @@
   "src": "Record",
   "tr": "تسجيل"
  },
+ "1ca22d26645f": {
+  "src": "Why does a star have five equal corners? Wait a little, a time \\(\\tau\\), and look again. Each term of (6) has picked up its own factor \\(e^{i\\omega_k\\tau}\\):",
+  "tr": "لماذا للنجمة خمسة رؤوس متساوية؟ انتظر قليلاً، زمناً \\(\\tau\\)، ثم انظر من جديد. يكون كل حدّ في (6) قد اكتسب عامله الخاص \\(e^{i\\omega_k\\tau}\\):"
+ },
  "1f5a37bcafc4": {
   "src": "<em>Star</em> has \\(\\omega = 1, -4, 6\\ \\mathrm{rad/s}\\): the differences are \\(-5\\) and \\(5\\), so \\(M = 5\\) and \\(\\omega_1/M = 1/5\\), five-fold. The 3-petal rose has \\(M = 6\\) and \\(\\omega_1/M = 4/6 = 2/3\\), three-fold (Figure 4). The phases enter neither \\(M\\) nor \\(q\\): moving a <em>Phase</em> slider reshapes or turns the curve but leaves its symmetry alone.",
   "tr": "للإعداد <em>نجمة</em> \\(\\omega = 1, -4, 6\\ \\mathrm{rad/s}\\): الفروق هي \\(-5\\) و\\(5\\)، فيكون \\(M = 5\\) و\\(\\omega_1/M = 1/5\\)، أي تناظر خماسي. وللوردة ذات 3 بتلات \\(M = 6\\) و\\(\\omega_1/M = 4/6 = 2/3\\)، أي تناظر ثلاثي (الشكل 4). ولا تدخل الأطوار في \\(M\\) ولا في \\(q\\): فتحريك منزلق <em>الطور</em> يعيد تشكيل المنحنى أو يديره، لكنه يترك تناظره على حاله."
+ },
+ "2043174915e5": {
+  "src": "where \\(\\gcd\\), the greatest common divisor, is the largest \\(g\\) for which every \\(\\omega_k/g\\) is a whole number. The 3-petal rose has \\(g = \\gcd(4, 2) = 2\\ \\mathrm{rad/s}\\) and closes after \\(\\pi\\ \\mathrm{s} = 3.14\\ \\mathrm{s}\\); every other preset has \\(g = 1\\ \\mathrm{rad/s}\\) and closes after \\(6.28\\ \\mathrm{s}\\). If two frequencies have an irrational ratio, such as \\(1\\) and \\(\\sqrt2\\ \\mathrm{rad/s}\\), no \\(T\\) exists: the curve never closes, and with two arms it comes, given time, as close as you like to every point of the ring between \\(|A_1 - A_2|\\) and \\(A_1 + A_2\\).",
+  "tr": "حيث \\(\\gcd\\)، القاسم المشترك الأكبر، هو أكبر \\(g\\) يكون معه كل \\(\\omega_k/g\\) عدداً صحيحاً. للوردة ذات البتلات الثلاث \\(g = \\gcd(4, 2) = 2\\ \\mathrm{rad/s}\\) وتنغلق بعد \\(\\pi\\ \\mathrm{s} = 3.14\\ \\mathrm{s}\\)؛ ولكل إعداد آخر \\(g = 1\\ \\mathrm{rad/s}\\) وينغلق بعد \\(6.28\\ \\mathrm{s}\\). وإذا كانت نسبة ترددين غير نسبية، مثل \\(1\\) و\\(\\sqrt2\\ \\mathrm{rad/s}\\)، فلا يوجد \\(T\\): لا ينغلق المنحنى أبداً، ومع ذراعين يقترب مع الزمن من كل نقطة في الحلقة بين \\(|A_1 - A_2|\\) و\\(A_1 + A_2\\) بقدر ما تشاء."
+ },
+ "226b4bdfff28": {
+  "src": "Hence \\(|z|\\) swings between \\(|A_1 - A_2|\\), arms opposed, and \\(A_1 + A_2\\), arms in line, and it can reach zero only when the arms are equal. The <em>Trefoil</em>, with arms 1 and 0.5, therefore never comes closer to the centre than 0.5 and never goes further than 1.5.",
+  "tr": "إذن يتأرجح \\(|z|\\) بين \\(|A_1 - A_2|\\)، والذراعان متعاكستان، و\\(A_1 + A_2\\)، وهما على خط واحد، ولا يبلغ الصفر إلا إذا تساوت الذراعان. فـ<em>ثلاثي الفصوص</em>، بذراعين 1 و0.5، لا يقترب من المركز أكثر من 0.5 ولا يبتعد أكثر من 1.5."
  },
  "247d18609f63": {
   "src": "Arms spinning on the tips of other arms. Add rotating complex numbers tip to tail and the last tip draws roses, beats and flowers; play a song and the bass makes the arms breathe.",
@@ -115,6 +147,10 @@
   "src": "Each cosine swings evenly about zero, so over one period, or over a long time, it averages to zero, provided its frequency \\(\\omega_j - \\omega_k\\) is not zero. Only the squares survive:",
   "tr": "وكل جيب تمام يتأرجح بالتساوي حول الصفر، فمتوسّطه صفر خلال دور واحد أو خلال زمن طويل، بشرط ألّا يكون تردّده \\(\\omega_j - \\omega_k\\) صفراً. ولا يبقى إلا المربّعات:"
  },
+ "3031d32c6503": {
+  "src": "If all these factors happen to be equal, say to \\(e^{i\\beta}\\), we may pull the common factor out of the sum, and the later curve is the old one turned by the angle \\(\\beta\\). The factors are equal when every difference \\((\\omega_j - \\omega_k)\\,\\tau\\) is a multiple of \\(2\\pi\\), which first happens at \\(\\tau = 2\\pi/M\\) with \\(M = \\gcd(\\omega_2 - \\omega_1, \\dots, \\omega_N - \\omega_1)\\). The turn is then \\(\\beta = \\omega_1\\tau = 2\\pi\\,\\omega_1/M\\). Write \\(\\omega_1/M = p/q\\) as a fraction in lowest terms. Each wait turns the curve by \\(2\\pi p/q\\), and since \\(p\\) and \\(q\\) share no factor, repeated waits reach every multiple of \\(2\\pi/q\\). Hence the curve maps onto itself under these turns: it has \\(q\\)-<em>fold symmetry</em>, which the <em>Symmetry</em> readout shows.",
+  "tr": "إذا اتفق أن تساوت كل هذه العوامل، وليكن \\(e^{i\\beta}\\)، جاز لنا إخراج العامل المشترك من المجموع، فيكون المنحنى اللاحق هو القديم مُداراً بالزاوية \\(\\beta\\). تتساوى العوامل حين يكون كل فرق \\((\\omega_j - \\omega_k)\\,\\tau\\) مضاعفاً لـ\\(2\\pi\\)، وأول ذلك عند \\(\\tau = 2\\pi/M\\) حيث \\(M = \\gcd(\\omega_2 - \\omega_1, \\dots, \\omega_N - \\omega_1)\\). والدوران عندئذ \\(\\beta = \\omega_1\\tau = 2\\pi\\,\\omega_1/M\\). اكتب \\(\\omega_1/M = p/q\\) كسراً في أبسط صورة. كل انتظار يدير المنحنى بمقدار \\(2\\pi p/q\\)، ولأن \\(p\\) و\\(q\\) لا عامل مشتركاً بينهما يبلغ التكرار كل مضاعف لـ\\(2\\pi/q\\). فالمنحنى ينطبق على نفسه تحت هذه الدورانات: له <em>تناظر دوراني من المرتبة \\(q\\)</em>، وهو ما تعرضه قراءة <em>التناظر</em>."
+ },
  "305a8c0152c1": {
   "src": "<span>5</span>When the curve closes&nbsp;★",
   "tr": "<span>5</span>متى ينغلق المنحنى&nbsp;★"
@@ -122,6 +158,18 @@
  "30f1168f9f12": {
   "src": "Audio · Auto Dance",
   "tr": "الصوت · الرقص التلقائي"
+ },
+ "313a9b838fed": {
+  "src": "Picture a fairground ride: a long arm turns slowly, and at its end a car spins quickly on a short arm of its own.",
+  "tr": "تخيّل لعبةً في مدينة الملاهي: ذراع طويلة تدور ببطء، وفي طرفها مقصورة تدور بسرعة على ذراع قصيرة خاصة بها."
+ },
+ "31af486e3b12": {
+  "src": "and the arrow to \\((-y, x)\\) is indeed the arrow to \\((x, y)\\) turned by \\(90^\\circ\\): what reached to the right now reaches up, and what reached up now reaches to the left. Two quarter turns make a half turn, which points the arrow backwards. That is all \\(i^2 = -1\\) says, and there is nothing imaginary about it.",
+  "tr": "والسهم المنتهي عند \\((-y, x)\\) هو فعلاً السهم المنتهي عند \\((x, y)\\) مُداراً بزاوية \\(90^\\circ\\): ما كان يمتدّ إلى اليمين صار يمتدّ إلى الأعلى، وما كان إلى الأعلى صار إلى اليسار. وربعا دورة يصنعان نصف دورة يوجّه السهم إلى الخلف. هذا كل ما تقوله \\(i^2 = -1\\)، ولا شيء «تخيّلياً» فيها."
+ },
+ "32501436d568": {
+  "src": "What if the two lengths differ? Then the two arms and the line from the centre to the pen form a triangle. Its angle at the joint is \\(\\pi\\) minus the angle \\(\\alpha\\) between the arms. The law of cosines gives \\(|z|^2 = A_1^2 + A_2^2 - 2A_1A_2\\cos(\\pi - \\alpha)\\), and since \\(\\cos(\\pi - \\alpha) = -\\cos\\alpha\\) the minus turns into a plus, with \\(\\alpha = (\\omega_1 - \\omega_2)\\,t + \\varphi_1 - \\varphi_2\\):",
+  "tr": "وماذا لو اختلف الطولان؟ عندئذ تكوّن الذراعان والخط من المركز إلى القلم مثلثاً، زاويته عند المفصل \\(\\pi\\) ناقص الزاوية \\(\\alpha\\) بين الذراعين. يعطي قانون جيب التمام \\(|z|^2 = A_1^2 + A_2^2 - 2A_1A_2\\cos(\\pi - \\alpha)\\)، ولأن \\(\\cos(\\pi - \\alpha) = -\\cos\\alpha\\) تصير الإشارة السالبة موجبة، مع \\(\\alpha = (\\omega_1 - \\omega_2)\\,t + \\varphi_1 - \\varphi_2\\):"
  },
  "33612df0f53f": {
   "src": "After \\(m\\) frames the gap has shrunk by \\((1-\\alpha)^m\\). This is a first-order low-pass filter with a time constant of \\(-1/\\ln(1-\\alpha)\\) frames: 12.0 frames, \\(0.20\\ \\mathrm{s}\\) at 60 frames per second, for \\(\\alpha = 0.08\\), and the gap falls below 1 % after 56 frames. The curves drawn in between are point-by-point blends of the old and the new curve. For a change of radius they are exactly the curves of in-between radii, because (6) is linear in each \\(A_k\\); for a change of frequency or phase they are blends that no in-between setting would draw. If the number of samples changes there is nothing to blend, and the new curve appears at once. With <em>Smooth morphing</em> off, \\(\\alpha = 1\\) and every change is immediate.",
@@ -134,6 +182,10 @@
  "341bc107acc0": {
   "src": "Draw one full period",
   "tr": "ارسم دوراً كاملاً"
+ },
+ "369651a43381": {
+  "src": "Because (6) gives the pen’s position at any time directly, nothing is integrated. Every frame the clock advances \\(t\\) by \\(\\Delta t \\cdot s\\), where \\(\\Delta t\\) is the real time since the previous frame, capped at \\(50\\ \\mathrm{ms}\\) so that a tab coming back from the background does not jump, and \\(s\\) is the <em>Speed</em> slider, from 0 to 4, multiplied by a factor from the music when Auto Dance is on (section 8). The page then reads \\(N\\) cosines and \\(N\\) sines from a table of 65 536 angles of one turn, computed once on Kaggle, with a straight line between two rows. No error builds up from frame to frame: every point drawn is \\(z(t)\\) within \\(10^{-7}\\) of the arms’ total length, and the rounding of an angle \\(\\omega_k t\\) stays below \\(10^{-11}\\ \\mathrm{rad}\\) even for \\(\\omega = 32\\ \\mathrm{rad/s}\\) after \\(1000\\ \\mathrm{s}\\).",
+  "tr": "وبما أن (6) يعطي موضع القلم في أي لحظة مباشرة، فلا يجري أي تكامل. وفي كل إطار تزيد الساعةُ \\(t\\) بمقدار \\(\\Delta t \\cdot s\\)، حيث \\(\\Delta t\\) هو الزمن الحقيقي منذ الإطار السابق، محدوداً بـ\\(50\\ \\mathrm{ms}\\) حتى لا يحدث قفز حين تعود علامة التبويب من الخلفية، و\\(s\\) هو منزلق <em>السرعة</em> من 0 إلى 4، مضروباً في عامل من الموسيقى حين يكون الرقص التلقائي مفعّلاً (القسم 8). ثم تقرأ الصفحة \\(N\\) قيمة لجيب التمام و\\(N\\) قيمة للجيب من جدول فيه 65 536 زاوية لدورة واحدة، حُسب مرّة واحدة على Kaggle، بخط مستقيم بين سطرين. ولا يتراكم خطأ من إطار إلى آخر: كل نقطة مرسومة هي \\(z(t)\\) بدقّة \\(10^{-7}\\) من الطول الكلّي للأذرع، وتقريب الزاوية \\(\\omega_k t\\) يبقى دون \\(10^{-11}\\ \\mathrm{rad}\\) حتى عند \\(\\omega = 32\\ \\mathrm{rad/s}\\) بعد \\(1000\\ \\mathrm{s}\\)."
  },
  "372ad5bd26e3": {
   "src": "<span class=\"psec__n\">04</span>Two arms: roses and beats",
@@ -155,6 +207,10 @@
   "src": "<em>Period and symmetry</em>: integer gcds of \\(\\mathrm{round}(100\\,\\omega_k)\\) by Euclid’s algorithm, recomputed whenever a card changes. Circles with \\(A = 0\\) are left out, since they draw nothing.",
   "tr": "<em>الدور والتناظر</em>: القاسم المشترك الأكبر (gcd) الصحيح لـ\\(\\mathrm{round}(100\\,\\omega_k)\\) بخوارزمية إقليدس، ويُعاد حسابه كلما تغيّرت بطاقة. وتُستبعد الدوائر التي لها \\(A = 0\\)، لأنها لا ترسم شيئاً."
  },
+ "3a3b92548213": {
+  "src": "The last step is (3) used twice. \\(e^{iu} = \\cos u + i\\sin u\\) and \\(e^{-iu} = \\cos u - i\\sin u\\), so in the sum the upward parts cancel and \\(e^{iu} + e^{-iu} = 2\\cos u\\). Read (8) as one arrow that turns at the average rate \\(\\bar\\omega\\) while its length \\(2A\\cos(\\Delta\\omega\\,t/2)\\) swells and shrinks. The cosine itself runs at half the difference rate, but we see its size, which peaks at the crest and again at the trough, so the length rises and falls at the full difference rate. Which of the two motions is the fast one decides what you see.",
+  "tr": "الخطوة الأخيرة هي (3) مرتين. \\(e^{iu} = \\cos u + i\\sin u\\) و\\(e^{-iu} = \\cos u - i\\sin u\\)، ففي المجموع يلغي الجزءان الرأسيان أحدهما الآخر ويكون \\(e^{iu} + e^{-iu} = 2\\cos u\\). اقرأ (8) سهماً واحداً يدور بالمعدّل المتوسط \\(\\bar\\omega\\) بينما ينتفخ طوله \\(2A\\cos(\\Delta\\omega\\,t/2)\\) وينكمش. جيب التمام نفسه يجري بنصف معدّل الفرق، لكننا نرى مقداره الذي يبلغ الذروة عند القمة ثم عند القاع، فيرتفع الطول وينخفض بمعدّل الفرق كاملاً. وأيّ الحركتين هي السريعة يحدّد ما تراه."
+ },
  "3b079b63943f": {
   "src": "This is the <em>rose</em>, or rhodonea. For a whole number \\(n\\) it has \\(n\\) petals if \\(n\\) is odd and \\(2n\\) if \\(n\\) is even; a negative \\(r\\) is drawn on the opposite side of the centre, which is how an odd \\(n\\) manages with \\(n\\) petals: since \\(\\cos n(\\theta+\\pi) = (-1)^n\\cos n\\theta,\\) for odd \\(n\\) the second half-turn retraces the petals of the first, and for even \\(n\\) it adds \\(n\\) new ones. The three rose presets are built from (9). <em>3-petal rose</em> has \\(\\omega = 4\\) and \\(-2\\ \\mathrm{rad/s}\\), so \\(\\bar\\omega = 1\\), \\(\\Delta\\omega = 6\\) and \\(n = 3\\). <em>4-petal rose</em> has \\(\\omega = 3, -1\\), so \\(n = 2\\) and four petals. <em>8-petal rose</em> has \\(\\omega = 5, -3\\), so \\(n = 4\\) and eight petals. Their phases, \\(-\\pi/2\\) and \\(+\\pi/2\\), change the cosine in (8) into a sine, which only turns the rose by \\(\\pi/(2n)\\) about the centre. The pen passes through the centre once for every petal.",
   "tr": "وهذه هي <em>الوردة</em>، أو الرودونيا (Rhodonea). فلكل عدد صحيح \\(n\\) تكون لها \\(n\\) بتلات إذا كان \\(n\\) فردياً، و\\(2n\\) إذا كان \\(n\\) زوجياً؛ ويُرسم \\(r\\) السالب في الجهة المقابلة للمركز، وبذلك يكتفي العدد الفردي \\(n\\) بـ\\(n\\) بتلات: فلأن \\(\\cos n(\\theta+\\pi) = (-1)^n\\cos n\\theta,\\)، يعيد نصف الدورة الثاني رسم بتلات النصف الأول إذا كان \\(n\\) فردياً، ويضيف \\(n\\) بتلات جديدة إذا كان \\(n\\) زوجياً. وتُبنى الإعدادات الجاهزة الثلاثة للوردة على (9). فالإعداد <em>وردة ذات 3 بتلات</em> له \\(\\omega = 4\\) و\\(-2\\ \\mathrm{rad/s}\\)، إذن \\(\\bar\\omega = 1\\) و\\(\\Delta\\omega = 6\\) و\\(n = 3\\). والإعداد <em>وردة ذات 4 بتلات</em> له \\(\\omega = 3, -1\\)، إذن \\(n = 2\\) وأربع بتلات. والإعداد <em>وردة ذات 8 بتلات</em> له \\(\\omega = 5, -3\\)، إذن \\(n = 4\\) وثماني بتلات. وطورا كلٍّ منها، \\(-\\pi/2\\) و\\(+\\pi/2\\)، يحوّلان جيب التمام في (8) إلى جيب، وكل ما يفعله ذلك أنه يدير الوردة بمقدار \\(\\pi/(2n)\\) حول المركز. ويمرّ القلم بالمركز مرّة واحدة لكل بتلة."
@@ -162,6 +218,10 @@
  "3cbd3dd898b3": {
   "src": "Drop an audio file here, or click to choose",
   "tr": "أفلِت ملفاً صوتياً هنا، أو انقر لاختيار ملف"
+ },
+ "3e2e74e8370d": {
+  "src": "Move a slider while the <em>Final shape</em> view is open and the curve does not jump, it flows. The page computes the new samples \\(q_i\\) at once, but the points \\(p_i\\) it draws only move the fraction \\(\\alpha\\) of the remaining way in each frame, \\(\\alpha\\) being the <em>Morph rate</em> (0.02 to 0.35, default 0.08). One step leaves the gap \\(p_i + \\alpha(q_i - p_i) - q_i = (1-\\alpha)(p_i - q_i)\\), and \\(m\\) steps multiply by that factor \\(m\\) times:",
+  "tr": "حرّك منزلقاً وعرض <em>الشكل النهائي</em> مفتوح، فلا يقفز المنحنى بل ينساب. تحسب الصفحة العيّنات الجديدة \\(q_i\\) فوراً، لكن النقاط \\(p_i\\) التي ترسمها لا تقطع في كل إطار إلا الكسر \\(\\alpha\\) من الطريق الباقي، و\\(\\alpha\\) هو <em>معدّل الانتقال</em> (من 0.02 إلى 0.35، والافتراضي 0.08). تترك خطوة واحدة الفجوة \\(p_i + \\alpha(q_i - p_i) - q_i = (1-\\alpha)(p_i - q_i)\\)، وتضرب \\(m\\) خطوة بهذا العامل \\(m\\) مرة:"
  },
  "3e3bef1dbc35": {
   "src": "rises and falls once every \\(2\\pi/|\\Delta\\omega| = 6.28\\ \\mathrm{s}\\). Figure 3 shows the shadow \\(\\mathrm{Re}\\,z(t)\\), which is what an oscilloscope would show, inside this envelope. Two tuning forks at \\(440\\) and \\(442\\ \\mathrm{Hz}\\) do the same with sound: the air pressure at your ear is the sum of two oscillations, and the loudness swells and dies twice a second, at the difference of the two frequencies. Musicians tune by slowing the beats until they vanish.",
@@ -207,6 +267,22 @@
   "src": "<span>9</span>What the model leaves out",
   "tr": "<span>9</span>ما الذي يتركه النموذج جانباً"
  },
+ "4b1662bbc0fb": {
+  "src": "We need a way to write an arrow as a number. Mark a point in the plane by the arrow that reaches it from the origin and write \\(z = x + iy\\): \\(x\\) says how far the arrow reaches to the right, \\(y\\) how far up, and the letter \\(i\\) is only the label “upwards”. Walking along one arrow and then along a second ends where their sum points, so \\((x_1 + iy_1) + (x_2 + iy_2) = (x_1 + x_2) + i\\,(y_1 + y_2)\\): arrows add like displacements.",
+  "tr": "نحتاج طريقة لكتابة السهم عدداً. علّم نقطة في المستوي بالسهم الذي يصلها من نقطة الأصل، واكتب \\(z = x + iy\\): يقول \\(x\\) كم يمتدّ السهم إلى اليمين، و\\(y\\) كم يمتدّ إلى الأعلى، والحرف \\(i\\) مجرّد بطاقة معناها «إلى الأعلى». إذا سرت على سهم ثم على آخر انتهيت حيث يشير مجموعهما، أي \\((x_1 + iy_1) + (x_2 + iy_2) = (x_1 + x_2) + i\\,(y_1 + y_2)\\): تُجمع الأسهم كما تُجمع الإزاحات."
+ },
+ "4b94f88ee1fc": {
+  "src": "The partial sums \\(z_k = \\sum_{m \\le k} A_m\\,e^{i(\\omega_m t + \\varphi_m)}\\) are the joints of the chain (Figure 2), and the pen is the last one, \\(z = z_N\\). A sum does not care about the order of its terms, so swapping two cards changes the look of the chain but not one point of the curve. We should also be honest about what is missing. Real rods joined at their ends would tug at each other, and could never keep such independent rates without motors. Here each angle is simply prescribed. This is <em>kinematics</em>, motion without forces, and no mass appears anywhere.",
+  "tr": "المجاميع الجزئية \\(z_k = \\sum_{m \\le k} A_m\\,e^{i(\\omega_m t + \\varphi_m)}\\) هي مفاصل السلسلة (الشكل 2)، والقلم آخرها، \\(z = z_N\\). لا يبالي المجموع بترتيب حدوده، فتبديل بطاقتين يغيّر مظهر السلسلة ولا يغيّر نقطة واحدة من المنحنى. ويجب أن نكون صادقين بشأن ما ينقص. فالقضبان الحقيقية الموصولة من أطرافها تتشادّ ولا تستطيع أن تحفظ معدّلات مستقلة كهذه دون محرّكات. أما هنا فكل زاوية مفروضة ببساطة. هذا <em>علم الحركة المجرّد</em> (kinematics)، حركة بلا قوى، ولا تظهر كتلة في أي مكان."
+ },
+ "4c2035814734": {
+  "src": "Each circle card on the page holds one triple \\((A_k, \\omega_k, \\varphi_k)\\): <em>Radius</em> \\(A\\) from 0 to 2, <em>Angular frequency</em> \\(\\omega\\) from \\(-32\\) to \\(32\\ \\mathrm{rad/s}\\) and <em>Phase</em> \\(\\varphi\\) from 0 to \\(6.28\\ \\mathrm{rad}\\), all in steps of 0.01. The lengths carry no unit, because the picture is scaled to fit (section 8), so only their ratios matter. The <em>Current formula</em> box prints (6) with the numbers of your cards.",
+  "tr": "تحمل كل بطاقة دائرة في الصفحة ثلاثية \\((A_k, \\omega_k, \\varphi_k)\\): <em>نصف القطر</em> \\(A\\) من 0 إلى 2، و<em>التردد الزاوي</em> \\(\\omega\\) من \\(-32\\) إلى \\(32\\ \\mathrm{rad/s}\\)، و<em>الطور</em> \\(\\varphi\\) من 0 إلى \\(6.28\\ \\mathrm{rad}\\)، كلها بخطوات 0.01. لا وحدة للأطوال لأن الصورة تُقاس لتلائم الإطار (القسم 8)، فلا يهمّ سوى نِسَبها. ويطبع مربّع <em>الصيغة الحالية</em> المعادلة (6) بأعداد بطاقاتك."
+ },
+ "4c628e409026": {
+  "src": "Two equal arms make a single arrow that turns at \\(\\bar\\omega\\) and has length \\(2A\\cos(\\Delta\\omega\\,t/2)\\). If the arms turn in opposite directions, \\(\\bar\\omega\\) is small and \\(\\Delta\\omega\\) large: the length pumps quickly while the direction creeps round, and the pen draws a <em>rose</em>. If they turn the same way at nearly the same rate, \\(\\bar\\omega\\) is large and \\(\\Delta\\omega\\) small: the direction spins quickly while the length changes slowly, and the pen draws <em>beats</em>.",
+  "tr": "تصنع ذراعان متساويتان سهماً واحداً يدور بمعدّل \\(\\bar\\omega\\) وطوله \\(2A\\cos(\\Delta\\omega\\,t/2)\\). إذا دارت الذراعان في اتجاهين متعاكسين كان \\(\\bar\\omega\\) صغيراً و\\(\\Delta\\omega\\) كبيراً: ينبض الطول بسرعة بينما يزحف الاتجاه، ويرسم القلم <em>وردة</em>. وإذا دارتا في الاتجاه نفسه بمعدّلين متقاربين كان \\(\\bar\\omega\\) كبيراً و\\(\\Delta\\omega\\) صغيراً: يدور الاتجاه بسرعة بينما يتغيّر الطول ببطء، ويرسم القلم <em>ضربات</em>."
+ },
  "4d489f63a077": {
   "src": "Press <em>3-petal rose</em>: the <em>Period</em> readout shows 3.14 s and <em>Symmetry</em> 3-fold. Click the <em>Angular frequency</em> slider of Circle 2 and press the left arrow key ten times, to \\(-2.10\\). Predict both readouts from (12) and from \\(\\omega_1/M\\) before you look; then press <em>Final shape</em>. The curve is a rose with 61 petals that closes after \\(62.83\\ \\mathrm{s}\\), drawn from 7000 samples. Repeat with \\(-2.50\\) (13 petals in \\(12.57\\ \\mathrm{s}\\)) and \\(-3.00\\) (7 petals in \\(6.28\\ \\mathrm{s}\\)), and check each petal count against \\(|\\omega_1 - \\omega_2|/g\\).",
   "tr": "اضغط <em>وردة ذات 3 بتلات</em>: تُظهر قراءة <em>الدور</em> 3.14 s، وقراءة <em>التناظر</em> من الرتبة 3. انقر منزلق <em>التردّد الزاوي</em> للدائرة 2، واضغط مفتاح السهم الأيسر عشر مرّات، حتى يصل إلى \\(-2.10\\). تنبّأ بالقراءتين من (12) ومن \\(\\omega_1/M\\) قبل أن تنظر؛ ثم اضغط <em>الشكل النهائي</em>. المنحنى وردة ذات 61 بتلة تنغلق بعد \\(62.83\\ \\mathrm{s}\\)، ويُرسم من 7000 عيّنة. كرّر مع \\(-2.50\\) (13 بتلة في \\(12.57\\ \\mathrm{s}\\)) و\\(-3.00\\) (7 بتلات في \\(6.28\\ \\mathrm{s}\\))، وقارن عدد البتلات في كل حالة بـ \\(|\\omega_1 - \\omega_2|/g\\)."
@@ -222,6 +298,10 @@
  "51400ad21cb1": {
   "src": "Epicycle",
   "tr": "أفلاك التدوير"
+ },
+ "53c113a62fde": {
+  "src": "Whirl a stone on a string above your head. At every instant the stone flies sideways to the string; the string pulls, but the stone comes no closer and gets no further away. In arrows: the velocity is the position turned by a quarter turn. For a string of length 1, going round at unit rate,",
+  "tr": "لوّح بحجر مربوط بخيط فوق رأسك. في كل لحظة يطير الحجر عمودياً على الخيط، والخيط يشدّه، لكنه لا يقترب ولا يبتعد. وبلغة الأسهم: السرعة هي الموضع مُداراً ربع دورة. فلخيط طوله 1 يدور بمعدّل الوحدة،"
  },
  "548733d72f2a": {
   "src": "Current formula",
@@ -239,6 +319,10 @@
   "src": "Exercise 5.1 · on the figure above",
   "tr": "التمرين 5.1 · على الشكل أعلاه"
  },
+ "58d128cbf4b7": {
+  "src": "where \\(\\theta\\) plays the part of time. The velocity is at right angles to the arrow, so the length stays 1, and the speed, which equals that length, is 1 too. After a time \\(\\theta\\) the stone has therefore travelled a distance \\(\\theta\\) along the unit circle, which is an angle of \\(\\theta\\) radians, and it sits at \\(\\cos\\theta + i\\sin\\theta\\) (Figure 1). There is a second way to solve (2). A quantity that always grows at \\(k\\) times its own size, like money in an account with a fixed interest rate, is the exponential \\(e^{k\\theta}\\), because \\(\\mathrm{d}e^{k\\theta}/\\mathrm{d}\\theta = k\\,e^{k\\theta}\\) and \\(e^0 = 1\\). Our stone has \\(k = i\\). Two descriptions of one motion, with the same start, must agree:",
+  "tr": "حيث يقوم \\(\\theta\\) مقام الزمن. السرعة عمودية على السهم، فيبقى الطول 1، ومقدار السرعة المساوي لهذا الطول 1 أيضاً. فبعد زمن \\(\\theta\\) يكون الحجر قد قطع مسافة \\(\\theta\\) على دائرة الوحدة، أي زاوية \\(\\theta\\) بالراديان، فيكون عند \\(\\cos\\theta + i\\sin\\theta\\) (الشكل 1). وهناك طريقة ثانية لحلّ (2). فالمقدار الذي يتزايد دائماً بمقدار \\(k\\) ضعف قيمته، كالمال في حساب بفائدة ثابتة، هو الدالة الأسّية \\(e^{k\\theta}\\)، لأن \\(\\mathrm{d}e^{k\\theta}/\\mathrm{d}\\theta = k\\,e^{k\\theta}\\) و\\(e^0 = 1\\). وفي حالة حجرنا \\(k = i\\). ووصفان لحركة واحدة بالبداية نفسها يجب أن يتطابقا:"
+ },
  "5d12bd53552c": {
   "src": "Play",
   "tr": "تشغيل"
@@ -246,6 +330,10 @@
  "5ddc159084ae": {
   "src": "The mid band speeds up time: \\(\\Delta t\\) is multiplied by \\(1 + \\text{mid}\\cdot d_\\text{speed}\\), with \\(d_\\text{speed}\\) the <em>Speed drive</em>.",
   "tr": "ويسرّع النطاقُ المتوسّط الزمنَ: يُضرب \\(\\Delta t\\) في \\(1 + \\text{mid}\\cdot d_\\text{speed}\\)، حيث \\(d_\\text{speed}\\) هو <em>قوّة السرعة</em>."
+ },
+ "5e9c2bb7729e": {
+  "src": "And now the puzzle from Exercise 4.1. With two equal frequencies \\(\\Omega = 0\\), we may not divide by it, and the cross term in (14) does not oscillate at all. The readout still shows \\(\\sum A_k^2 = 2.42\\), but the pen stays at \\(|z| = 2.197\\) from the centre, whose square is \\(4.828\\). The readout simply does not apply there, and the page does not say so.",
+  "tr": "وإليك لغز التمرين 4.1. مع ترددين متساويين يكون \\(\\Omega = 0\\)، فلا يجوز أن نقسم عليه، والحدّ المتقاطع في (14) لا يتذبذب أصلاً. لا تزال القراءة تعرض \\(\\sum A_k^2 = 2.42\\)، لكن القلم يبقى على \\(|z| = 2.197\\) من المركز ومربّعه \\(4.828\\). القراءة ببساطة لا تنطبق هناك، والصفحة لا تقول ذلك."
  },
  "5f12e48622fc": {
   "src": "R. P. Feynman, R. B. Leighton and M. Sands, <em>The Feynman Lectures on Physics</em>, Vol. I, Addison-Wesley, 1963: chapters 22 (Algebra, which ends with Euler’s formula) and 48 (Beats); free online edition: <a href=\"https://www.feynmanlectures.caltech.edu/I_22.html\">chapter 22</a>, <a href=\"https://www.feynmanlectures.caltech.edu/I_48.html\">chapter 48</a>.",
@@ -270,6 +358,10 @@
  "621ee068db69": {
   "src": "Final shape",
   "tr": "الشكل النهائي"
+ },
+ "622c348a668a": {
+  "src": "Now bolt a second arm onto the tip of the first, a third onto the tip of the second, and so on up to \\(N\\) arms. Each arm turns about the moving tip below it, but it keeps its own rate as seen by us, not as seen from the arm that carries it. To find the pen we walk along the arms one after the other, and walking along arrows is adding them. Hence the pen sits at",
+  "tr": "ثبّت الآن ذراعاً ثانية على طرف الأولى، وثالثة على طرف الثانية، وهكذا حتى \\(N\\) ذراعاً. تدور كل ذراع حول الطرف المتحرّك الذي تحتها، لكنها تحتفظ بمعدّلها الخاص كما نراه نحن، لا كما تراه الذراع الحاملة. ولنجد القلم نسير على الأذرع واحدة بعد أخرى، والسير على الأسهم هو جمعها. فيكون القلم عند"
  },
  "62abc4b47858": {
   "src": "bass",
@@ -299,6 +391,10 @@
   "src": "View",
   "tr": "العرض"
  },
+ "6a31db63fc66": {
+  "src": "Press <em>Beating pair</em> and leave <em>Speed</em> at 1.00×, so that one second of phasor time is one second on your clock. The \\(|z(t)|\\) readout starts at 2.197, falls to zero near \\(t = 3.04\\ \\mathrm{s}\\) (the caption under the figure shows \\(t\\)) and is back near 2.2 at \\(6.18\\ \\mathrm{s}\\). Now set the <em>Angular frequency</em> of Circle 2 to 5.50. Predict the new beat period from (10) before you look, then time it with the clock in the caption: it should be \\(12.57\\ \\mathrm{s}\\). Finally set it to 5.00, equal to Circle 1. The beats vanish, \\(|z|\\) stays at 2.197 and the pen runs round a plain circle. Keep an eye on the \\(\\langle|z|^2\\rangle\\) readout then: it is wrong, and section 6 explains why.",
+  "tr": "اضغط <em>زوج الضربات</em> واترك <em>السرعة</em> على 1.00×، فتكون ثانية من زمن المتّجه ثانية على ساعتك. تبدأ القراءة \\(|z(t)|\\) عند 2.197، وتهبط إلى الصفر قرب \\(t = 3.04\\ \\mathrm{s}\\) (يعرض التعليق أسفل الشكل \\(t\\))، وتعود قرب 2.2 عند \\(6.18\\ \\mathrm{s}\\). اضبط الآن <em>التردد الزاوي</em> للدائرة 2 على 5.50. تنبّأ بدور الضربات الجديد من (10) قبل أن تنظر، ثم وقّته بالساعة في التعليق: ينبغي أن يكون \\(12.57\\ \\mathrm{s}\\). وأخيراً اضبطه على 5.00، مساوياً للدائرة 1. تختفي الضربات، ويبقى \\(|z|\\) عند 2.197 ويدور القلم على دائرة عادية. راقب حينئذ القراءة \\(\\langle|z|^2\\rangle\\): إنها خاطئة، والقسم 6 يشرح السبب."
+ },
  "6bdb5557b422": {
   "src": "where \\(\\gcd\\) is the largest \\(g\\) for which every \\(\\omega_k/g\\) is a whole number. The 3-petal rose has \\(g = \\gcd(4, 2) = 2\\ \\mathrm{rad/s}\\) and closes after \\(\\pi\\ \\mathrm{s} = 3.14\\ \\mathrm{s}\\); every other preset has \\(g = 1\\ \\mathrm{rad/s}\\) and closes after \\(6.28\\ \\mathrm{s}\\). If two frequencies have an irrational ratio, such as \\(1\\) and \\(\\sqrt2\\ \\mathrm{rad/s}\\), no \\(T\\) exists: the curve never closes, and with two arms it passes, given time, as close as you like to every point of the ring between \\(|A_1 - A_2|\\) and \\(A_1 + A_2\\).",
   "tr": "حيث \\(\\gcd\\) هو أكبر \\(g\\) يكون عنده كل \\(\\omega_k/g\\) عدداً صحيحاً. والوردة ذات 3 بتلات لها \\(g = \\gcd(4, 2) = 2\\ \\mathrm{rad/s}\\) وتنغلق بعد \\(\\pi\\ \\mathrm{s} = 3.14\\ \\mathrm{s}\\)؛ وكل إعداد جاهز آخر له \\(g = 1\\ \\mathrm{rad/s}\\) وينغلق بعد \\(6.28\\ \\mathrm{s}\\). وإذا كانت النسبة بين تردّدين عدداً غير نسبي، مثل \\(1\\) و\\(\\sqrt2\\ \\mathrm{rad/s}\\)، فلا يوجد \\(T\\): لا ينغلق المنحنى أبداً، ومع ذراعين يقترب، بمرور الوقت، من كل نقطة في الحلقة بين \\(|A_1 - A_2|\\) و\\(A_1 + A_2\\) قدر ما تشاء."
@@ -315,6 +411,10 @@
   "src": "Now let both arms turn the same way at nearly the same rate. The <em>Beating pair</em> preset has \\(A = 1.1\\), \\(\\omega = 5\\) and \\(6\\ \\mathrm{rad/s}\\), and phases \\(0\\) and \\(0.1\\ \\mathrm{rad}\\). Its arrow spins at \\(\\bar\\omega = 5.5\\ \\mathrm{rad/s}\\), once every \\(1.14\\ \\mathrm{s}\\), while its length, by (8) with the phases put back,",
   "tr": "والآن لنجعل الذراعين يدوران في اتجاه واحد وبمعدّلين متقاربين جداً. والإعداد الجاهز <em>زوج الضربات</em> له \\(A = 1.1\\)، و\\(\\omega = 5\\) و\\(6\\ \\mathrm{rad/s}\\)، والأطوار \\(0\\) و\\(0.1\\ \\mathrm{rad}\\). ويدور سهمه بالمعدّل \\(\\bar\\omega = 5.5\\ \\mathrm{rad/s}\\)، دورة واحدة كل \\(1.14\\ \\mathrm{s}\\)، بينما يتغيّر طوله، حسب (8) مع إعادة الأطوار،"
  },
+ "6fc1ebcf3211": {
+  "src": "How fast is the pen? For one arm we differentiate: \\(e^{i\\omega t}\\) is (3) at the angle \\(\\omega t\\), and by the chain rule with (2) its rate of change is \\(i\\omega\\,e^{i\\omega t}\\). The derivative of a sum is the sum of the derivatives, hence",
+  "tr": "ما سرعة القلم؟ نشتق لذراع واحدة: \\(e^{i\\omega t}\\) هي (3) عند الزاوية \\(\\omega t\\)، وبقاعدة السلسلة مع (2) يكون معدّل تغيّرها \\(i\\omega\\,e^{i\\omega t}\\). ومشتقة المجموع مجموع المشتقات، فإذن"
+ },
  "6ffeca30a21c": {
   "src": "T. S. Kuhn, <em>The Copernican Revolution</em>, Harvard University Press, 1957 (<a href=\"https://www.hup.harvard.edu/books/9780674171039\">publisher’s page</a>): chapter 2 (the problem of the planets: deferents and epicycles).",
   "tr": "T. S. Kuhn، <em>The Copernican Revolution</em>، Harvard University Press، 1957 (<a href=\"https://www.hup.harvard.edu/books/9780674171039\">صفحة الناشر</a>): الفصل 2 (مشكلة الكواكب: الأفلاك الحاملة وأفلاك التدوير)."
@@ -326,6 +426,10 @@
  "710bff312d6a": {
   "src": "The time (12) brings every arm back to where it started, so it surely brings the pen back; but the pen can come back sooner when arms cancel. Two arms with the same frequency act as a single arm, their sum, and if that sum is zero they draw nothing at all. For example, \\(e^{it} - e^{it} + e^{2it} = e^{2it}\\) repeats after \\(\\pi\\ \\mathrm{s}\\), although its listed frequencies, \\(1\\) and \\(2\\ \\mathrm{rad/s}\\), give \\(T = 2\\pi\\ \\mathrm{s}\\). So to find the pen’s own shortest period, first add up the arms that share a frequency and drop any sum that vanishes. The <em>Period</em> readout skips this step: it uses every listed arm with \\(A &gt; 0\\).",
   "tr": "الزمن (12) يعيد كل ذراع إلى موضعه الأول، فيعيد القلم حتماً؛ لكن القلم قد يعود قبل ذلك إذا ألغت الأذرع بعضها بعضاً. والذراعان اللذان لهما التردّد نفسه يعملان كذراع واحد، هو مجموعهما، وإذا كان هذا المجموع صفراً فلا يرسمان شيئاً أصلاً. فمثلاً، \\(e^{it} - e^{it} + e^{2it} = e^{2it}\\) يتكرّر بعد \\(\\pi\\ \\mathrm{s}\\)، مع أن تردّديه المدرجين، \\(1\\) و\\(2\\ \\mathrm{rad/s}\\)، يعطيان \\(T = 2\\pi\\ \\mathrm{s}\\). لذلك، لكي نجد أقصر دور للقلم نفسه، نجمع أولاً الأذرع التي تشترك في تردّد، ونحذف كل مجموع يساوي صفراً. أما قراءة <em>الدور</em> فتتخطّى هذه الخطوة: إذ تستعمل كل ذراع مدرج له \\(A &gt; 0\\)."
+ },
+ "714d8a1916d7": {
+  "src": "This curve is the <em>rose</em>, or rhodonea. For a whole number \\(n\\) it has \\(n\\) petals if \\(n\\) is odd and \\(2n\\) if \\(n\\) is even, which looks odd at first. The reason is that a negative \\(r\\) is drawn on the opposite side of the centre, and \\(\\cos n(\\theta+\\pi) = (-1)^n\\cos n\\theta\\): for odd \\(n\\) the second half-turn lands on the petals already drawn, and for even \\(n\\) it adds \\(n\\) new ones. The three rose presets are built from (9). <em>3-petal rose</em> has \\(\\omega = 4\\) and \\(-2\\ \\mathrm{rad/s}\\), so \\(\\bar\\omega = 1\\), \\(\\Delta\\omega = 6\\) and \\(n = 3\\). <em>4-petal rose</em> has \\(\\omega = 3, -1\\), so \\(n = 2\\) and four petals. <em>8-petal rose</em> has \\(\\omega = 5, -3\\), so \\(n = 4\\) and eight petals. Their phases, \\(-\\pi/2\\) and \\(+\\pi/2\\), turn the cosine in (8) into a sine, which only rotates the rose by \\(\\pi/(2n)\\). The pen passes through the centre once for every petal.",
+  "tr": "هذا المنحنى هو <em>الوردة</em> (rhodonea). إذا كان \\(n\\) عدداً صحيحاً فله \\(n\\) بتلات إن كان \\(n\\) فردياً و\\(2n\\) إن كان زوجياً، وهذا يبدو غريباً أول الأمر. السبب أن \\(r\\) السالب يُرسم في الجهة المقابلة من المركز، و\\(\\cos n(\\theta+\\pi) = (-1)^n\\cos n\\theta\\): فللفردي يقع نصف الدورة الثاني على البتلات المرسومة، وللزوجي يضيف \\(n\\) بتلات جديدة. الإعدادات الثلاثة للورد مبنية من (9). ففي <em>وردة ذات 3 بتلات</em> \\(\\omega = 4\\) و\\(-2\\ \\mathrm{rad/s}\\)، فإذن \\(\\bar\\omega = 1\\) و\\(\\Delta\\omega = 6\\) و\\(n = 3\\). وفي <em>وردة ذات 4 بتلات</em> \\(\\omega = 3, -1\\)، فإذن \\(n = 2\\) وأربع بتلات. وفي <em>وردة ذات 8 بتلات</em> \\(\\omega = 5, -3\\)، فإذن \\(n = 4\\) وثماني بتلات. وطوراها \\(-\\pi/2\\) و\\(+\\pi/2\\) يحوّلان جيب التمام في (8) إلى جيب، وهذا يدير الوردة بمقدار \\(\\pi/(2n)\\) فحسب. ويمرّ القلم بالمركز مرة لكل بتلة."
  },
  "71cbcadb3062": {
   "src": "This is a <em>phasor</em>. The radius \\(A \\ge 0\\) is its length. The angular frequency \\(\\omega\\), in \\(\\mathrm{rad/s}\\), is how fast it turns, counter-clockwise for \\(\\omega > 0\\) and clockwise for \\(\\omega &lt; 0\\); one turn takes \\(2\\pi/|\\omega|\\). The phase \\(\\varphi\\) is its angle at \\(t = 0\\). Seen edge-on, the turning arrow is an oscillation: its shadow on the real axis, \\(A\\cos(\\omega t + \\varphi)\\), moves back and forth like a mass on a spring. That is why a single phasor can stand for an alternating voltage, a sound wave or a swinging pendulum: the circle carries the oscillation, plus a copy a quarter period behind it in the imaginary part.",
@@ -391,6 +495,10 @@
   "src": "Randomise",
   "tr": "توليد عشوائي"
  },
+ "826a9438ad72": {
+  "src": "Now average over one period \\(T\\). The squares do not move. For a cosine with a rate \\(\\Omega = \\omega_j - \\omega_k \\ne 0\\) and a phase \\(\\delta\\),\\[\\frac1T\\int_0^T\\cos(\\Omega t + \\delta)\\,\\mathrm{d}t = \\frac{\\sin(\\Omega T + \\delta) - \\sin\\delta}{\\Omega T} = 0 ,\\]because \\(\\Omega T\\) is a whole number of turns: the cosine spends as much above zero as below. Only the squares survive,",
+  "tr": "نأخذ الآن المتوسط على دور \\(T\\). المربّعات لا تتغيّر. ولجيب تمام بمعدّل \\(\\Omega = \\omega_j - \\omega_k \\ne 0\\) وطور \\(\\delta\\)،\\[\\frac1T\\int_0^T\\cos(\\Omega t + \\delta)\\,\\mathrm{d}t = \\frac{\\sin(\\Omega T + \\delta) - \\sin\\delta}{\\Omega T} = 0 ,\\]لأن \\(\\Omega T\\) عدد صحيح من الدورات: يقضي جيب التمام فوق الصفر ما يقضيه تحته. فلا يبقى إلا المربّعات،"
+ },
  "82d4a085e86b": {
   "src": "Fig. 7",
   "tr": "الشكل 7"
@@ -418,6 +526,18 @@
  "90bd85dced12": {
   "src": "E. Hecht, <em>Optics</em>, 5th edition, Pearson, 2017 (<a href=\"https://www.pearson.com/en-ca/subject-catalog/p/optics/P200000006793\">publisher’s page</a>): chapter 7 (the superposition of waves: adding phasors in 7.1, waves of different frequency in 7.2).",
   "tr": "E. Hecht، <em>Optics</em>، الطبعة الـ5، Pearson، 2017 (<a href=\"https://www.pearson.com/en-ca/subject-catalog/p/optics/P200000006793\">صفحة الناشر</a>): الفصل 7 (تراكب الموجات: جمع الطوريّات في 7.1، والموجات ذات التردّدات المختلفة في 7.2)."
+ },
+ "90d24cfc07f6": {
+  "src": "The sliders move in steps of \\(0.01\\ \\mathrm{rad/s}\\), so \\(100\\,\\omega_k\\) is always a whole number, and the page finds \\(g\\) exactly with Euclid’s algorithm: replace the larger of two integers by its remainder after division by the smaller, until nothing remains. Small changes can make the period long. Change the second arm of the 3-petal rose from \\(-2\\) to \\(-2.1\\ \\mathrm{rad/s}\\) and \\(g\\) drops to \\(0.1\\ \\mathrm{rad/s}\\), with \\(T = 62.83\\ \\mathrm{s}\\); change it to \\(-2.01\\) and \\(g = 0.01\\ \\mathrm{rad/s}\\), with \\(T = 628.32\\ \\mathrm{s}\\), more than ten minutes. For two arms the number of petals in one period, the times \\(|z|\\) swings out and back, is \\(|\\omega_1 - \\omega_2|/g\\): 3 for the 3-petal rose, 61 for \\(-2.1\\).",
+  "tr": "تتحرك المنزلقات بخطوات \\(0.01\\ \\mathrm{rad/s}\\)، فيكون \\(100\\,\\omega_k\\) عدداً صحيحاً دائماً، وتجد الصفحة \\(g\\) بدقة تامة بخوارزمية إقليدس: استبدل بأكبر العددين باقي قسمته على الأصغر حتى لا يبقى شيء. وقد تجعل تغييرات صغيرة الدور طويلاً. غيّر الذراع الثانية في وردة البتلات الثلاث من \\(-2\\) إلى \\(-2.1\\ \\mathrm{rad/s}\\) فينخفض \\(g\\) إلى \\(0.1\\ \\mathrm{rad/s}\\) و\\(T = 62.83\\ \\mathrm{s}\\)؛ وغيّرها إلى \\(-2.01\\) فيصير \\(g = 0.01\\ \\mathrm{rad/s}\\) و\\(T = 628.32\\ \\mathrm{s}\\)، أكثر من عشر دقائق. ولذراعين يكون عدد البتلات في دور واحد، أي مرات تأرجح \\(|z|\\) خروجاً وعودة، \\(|\\omega_1 - \\omega_2|/g\\): 3 للوردة ذات البتلات الثلاث، و61 عند \\(-2.1\\)."
+ },
+ "90ee1f0dabf1": {
+  "src": "<em>Live trail</em>: the pen position at the end of each frame, the newest <em>Trail length</em> of them (100 to 6000, default 2400, which is \\(40\\ \\mathrm{s}\\) at 60 frames per second), joined by straight segments. For the 3-petal rose at speed 1.00× and 60 frames per second the segments cut the true curve by at most \\(0.0007\\), 0.035 % of its radius; at 4.00×, with four times longer steps and hence sixteen times the error, by \\(0.011\\).",
+  "tr": "<em>الأثر المباشر</em>: موضع القلم في نهاية كل إطار، أحدث <em>طول الأثر</em> منها (من 100 إلى 6000، والافتراضي 2400، أي \\(40\\ \\mathrm{s}\\) عند 60 إطاراً في الثانية)، موصولة بقطع مستقيمة. في وردة البتلات الثلاث بسرعة 1.00× و60 إطاراً في الثانية تقطع القطع المنحنى الحقيقي بما لا يزيد على \\(0.0007\\)، أي 0.035 % من نصف قطره؛ وعند 4.00×، بخطوات أطول أربع مرات وخطأ أكبر ستّ عشرة مرة، بمقدار \\(0.011\\)."
+ },
+ "913f4844ed26": {
+  "src": "The figure above is this machine with as many arms as you like. Each circle card sets one arm: how long it is, how fast it turns and at which angle it starts. The arms are joined tip to tail, and the tip of the last one, the <em>pen</em>, leaves the burgundy trail. The same mathematics run backwards takes any closed drawing apart into circles; that is Fig. 8.",
+  "tr": "الشكل أعلاه هو هذه الآلة بأي عدد من الأذرع. كل بطاقة دائرة تضبط ذراعاً واحدة: طولها، وسرعة دورانها، والزاوية التي تبدأ منها. الأذرع موصولة رأساً إلى ذيل، وطرف الأخيرة، <em>القلم</em>، يترك الأثر العنّابي. والرياضيات نفسها إذا قُرئت بالعكس تفكّك أي رسم مغلق إلى دوائر، وذلك هو الشكل 8."
  },
  "91a753a5bae1": {
   "src": "<em>Final shape</em>: the curve sampled at \\(n + 1\\) equally spaced times \\(t_i = i\\,T_\\text{span}/n\\), with 700 samples per \\(2\\pi\\ \\mathrm{s}\\), clamped to between 1500 and 12 000. With <em>Draw one full period</em> on, the span is the period (12), but at most \\(60\\times 2\\pi\\ \\mathrm{s} = 377\\ \\mathrm{s}\\), so a period of \\(628\\ \\mathrm{s}\\) is drawn only in part; with it off, the span is the <em>Span</em> slider, 1 to 24, times \\(2\\pi\\ \\mathrm{s}\\). Every preset gets \\(n = 1500\\).",
@@ -455,6 +575,18 @@
   "src": "The figure above is this machine with as many arms as you add. Each circle card sets one arm: how long it is, how fast it turns and where it starts. The arms are joined tip to tail, and the tip of the last one, the <em>pen</em>, leaves the burgundy trail. The same mathematics run backwards takes any closed drawing apart into circles; that is Fig. 8.",
   "tr": "الشكل أعلاه هو هذه الآلة بعدد الأذرع الذي تضيفه. تحدّد كل بطاقة دائرة ذراعاً واحداً: طوله، وسرعة دورانه، ومكان بدايته. وتُوصل الأذرع رأساً إلى ذيل، ويترك طرف الأخير، وهو <em>القلم</em>، أثراً عنّابياً. وإذا طُبّقت الرياضيات نفسها بالعكس، فإنها تفكّك أي رسم مغلق إلى دوائر، وذلك ما يبيّنه الشكل 8."
  },
+ "968fe0800bdf": {
+  "src": "Sit in that car and feel what happens. You are carried once round the whole ride, smoothly and slowly, and at the same time you are flung round the little circle again and again. Where the two motions push you the same way you race; where the small circle runs against the big one you almost stand still for a moment, and you may even move backwards. A friend on the ground, watching your head, sees a big circle with small loops wound around it. That picture is all this figure is about, and our aim is to understand it well enough to say in advance what it will draw.",
+  "tr": "اجلس في تلك المقصورة وأحسّ بما يحدث. تُحمَل مرة واحدة حول اللعبة كلها بسلاسة وبطء، وفي الوقت نفسه تُقذف حول الدائرة الصغيرة مرة بعد مرة. حيث تدفعك الحركتان في الاتجاه نفسه تنطلق، وحيث تعاكس الدائرة الصغيرة الكبيرة تكاد تقف لحظة، بل قد ترجع إلى الوراء. وصديق على الأرض يراقب رأسك يرى دائرة كبيرة تلتفّ حولها حلقات صغيرة. هذه الصورة هي كل ما يدور حوله هذا الشكل، وهدفنا أن نفهمها فهماً يكفي لنقول مسبقاً ماذا سيرسم."
+ },
+ "96b0e78f3e9c": {
+  "src": "<em>Period and symmetry</em>: Euclid’s algorithm on the integers \\(\\mathrm{round}(100\\,\\omega_k)\\), repeated whenever a card changes. Circles with \\(A = 0\\) are left out, since they draw nothing.",
+  "tr": "<em>الدور والتناظر</em>: خوارزمية إقليدس على الأعداد الصحيحة \\(\\mathrm{round}(100\\,\\omega_k)\\)، تُعاد كلما تغيّرت بطاقة. وتُستثنى الدوائر ذات \\(A = 0\\) لأنها لا ترسم شيئاً."
+ },
+ "996f18a60be6": {
+  "src": "Now let both arms turn the same way at nearly the same rate. The <em>Beating pair</em> preset has \\(A = 1.1\\), \\(\\omega = 5\\) and \\(6\\ \\mathrm{rad/s}\\), and phases \\(0\\) and \\(0.1\\ \\mathrm{rad}\\). Picture two runners on a circular track, one slightly faster: for a while they run shoulder to shoulder, then they drift apart until they are on opposite sides, then the faster one catches up again. Side by side, the two arms make one long arrow; opposite, they cancel. The long arrow spins at \\(\\bar\\omega = 5.5\\ \\mathrm{rad/s}\\), once every \\(1.14\\ \\mathrm{s}\\), while its length, by (8) with the phases put back,",
+  "tr": "لتدُر الذراعان الآن في الاتجاه نفسه بمعدّلين متقاربين. في الإعداد <em>زوج الضربات</em> \\(A = 1.1\\) و\\(\\omega = 5\\) و\\(6\\ \\mathrm{rad/s}\\) والطوران \\(0\\) و\\(0.1\\ \\mathrm{rad}\\). تخيّل عدّاءين على مضمار دائري، أحدهما أسرع قليلاً: يجريان كتفاً إلى كتف مدة، ثم يبتعدان حتى يصيرا متقابلين، ثم يلحق الأسرع من جديد. متجاورتين تصنع الذراعان سهماً طويلاً واحداً، ومتقابلتين تلغي إحداهما الأخرى. يدور السهم الطويل بمعدّل \\(\\bar\\omega = 5.5\\ \\mathrm{rad/s}\\)، مرة كل \\(1.14\\ \\mathrm{s}\\)، بينما طوله، من (8) مع إعادة الطورين،"
+ },
  "9aa907b8b68f": {
   "src": "In polar coordinates the pen is at the angle \\(\\theta = \\bar\\omega t\\) and the distance \\(r = 2A\\cos(\\Delta\\omega\\,t/2)\\) from the centre. Eliminating \\(t\\),",
   "tr": "وفي الإحداثيات القطبية يقع القلم عند الزاوية \\(\\theta = \\bar\\omega t\\)، وعلى المسافة \\(r = 2A\\cos(\\Delta\\omega\\,t/2)\\) من المركز. وبحذف \\(t\\)،"
@@ -475,6 +607,10 @@
   "src": "and the arrow to \\((-y, x)\\) is the arrow to \\((x, y)\\) turned by \\(90^\\circ\\). Two quarter turns make a half turn, which points the arrow backwards: that is all \\(i^2 = -1\\) says.",
   "tr": "والسهم إلى \\((-y, x)\\) هو السهم إلى \\((x, y)\\) مدوّراً بزاوية \\(90^\\circ\\). وربعا دورة يصنعان نصف دورة، فيشير السهم إلى الخلف، وهذا كل ما تقوله \\(i^2 = -1\\)."
  },
+ "9d9fd0078bcd": {
+  "src": "Press <em>3-petal rose</em>: the <em>Period</em> readout shows 3.14 s and <em>Symmetry</em> 3-fold. Click the <em>Angular frequency</em> slider of Circle 2 and press the left arrow key ten times, to \\(-2.10\\). Predict both readouts from (12) and from \\(\\omega_1/M\\) before you look; then press <em>Final shape</em>. You get a rose with 61 petals that closes after \\(62.83\\ \\mathrm{s}\\), drawn from 7000 samples. Repeat with \\(-2.50\\) (13 petals in \\(12.57\\ \\mathrm{s}\\)) and \\(-3.00\\) (7 petals in \\(6.28\\ \\mathrm{s}\\)), and check each petal count against \\(|\\omega_1 - \\omega_2|/g\\).",
+  "tr": "اضغط <em>وردة ذات 3 بتلات</em>: تعرض قراءة <em>الدور</em> 3.14 s و<em>التناظر</em> ثلاثياً. انقر منزلق <em>التردد الزاوي</em> للدائرة 2 واضغط مفتاح السهم الأيسر عشر مرات حتى \\(-2.10\\). تنبّأ بالقراءتين من (12) ومن \\(\\omega_1/M\\) قبل أن تنظر، ثم اضغط <em>الشكل النهائي</em>. تحصل على وردة ذات 61 بتلة تنغلق بعد \\(62.83\\ \\mathrm{s}\\)، مرسومة من 7000 عيّنة. كرّر مع \\(-2.50\\) (13 بتلة في \\(12.57\\ \\mathrm{s}\\)) و\\(-3.00\\) (7 بتلات في \\(6.28\\ \\mathrm{s}\\))، وقارن كل عدد بتلات بـ\\(|\\omega_1 - \\omega_2|/g\\)."
+ },
  "9e253470c876": {
   "src": "Stop",
   "tr": "إيقاف"
@@ -491,13 +627,25 @@
   "src": "Symmetry",
   "tr": "التناظر"
  },
+ "a40a711c98f1": {
+  "src": "Now hold an arm out to the right and swing it a quarter turn to the left, so that it points straight ahead. That quarter turn is what we want “times \\(i\\)” to mean. With the single rule \\(i^2 = -1\\),",
+  "tr": "مدّ الآن ذراعك إلى اليمين وأدرها ربع دورة إلى اليسار حتى تشير إلى الأمام. هذا الربع من الدورة هو ما نريد أن يعنيه «الضرب في \\(i\\)». وبقاعدة واحدة \\(i^2 = -1\\)،"
+ },
  "a4ce3a9be794": {
   "src": "← All simulations",
   "tr": "→ جميع المحاكيات"
  },
+ "a51078cf2406": {
+  "src": "The screen counts pixels from its top left corner, downwards. We want the origin in the middle and the upward axis pointing up, hence a point \\(z = x + iy\\) is drawn at \\((c_x + s\\,x,\\ c_y - s\\,y)\\), with \\((c_x, c_y)\\) the centre of the canvas, the minus sign turning the picture the right way up, and the scale",
+  "tr": "تعدّ الشاشة البكسلات من ركنها الأعلى الأيسر نزولاً. نريد نقطة الأصل في الوسط والمحور الرأسي إلى الأعلى، لذا تُرسم النقطة \\(z = x + iy\\) عند \\((c_x + s\\,x,\\ c_y - s\\,y)\\)، حيث \\((c_x, c_y)\\) مركز لوحة الرسم، وإشارة السالب تقلب الصورة إلى وضعها الصحيح، والمقياس"
+ },
  "a5da676a06bc": {
   "src": "Watch a fairground ride whose cars spin on the ends of a turning arm. Each rider’s head draws a big, slow circle with small, fast loops wound around it.",
   "tr": "تأمّل لعبةً في مدينة الملاهي تدور عرباتها على أطراف ذراع دوّار. يرسم رأس كل راكب دائرة كبيرة بطيئة، تلتفّ حولها حلقات صغيرة سريعة."
+ },
+ "a638aeeba2f8": {
+  "src": "The idea is old. For about fourteen centuries, from Ptolemy of Alexandria around 150 CE until Kepler replaced the circles by ellipses in 1609, astronomers let each planet ride on a small circle, the <em>epicycle</em>, whose centre runs round a large one, the <em>deferent</em>. Seen from the Earth a planet mostly drifts one way against the stars, but now and then it stops, runs backwards for some weeks and turns forward again, just as you did in the spinning car. Whenever the sky disagreed with the model, one more circle could be bolted on, and hence the scheme survived for so long. A Spirograph is the same machine built from gears. Electrical engineers use it every day: the voltage at a European socket is the shadow of an arrow \\(325\\ \\mathrm{V}\\) long (that is \\(\\sqrt2\\) times 230 V) that turns fifty times a second, and the three phases of the mains are three such arrows a third of a turn apart, whose sum is zero at every instant.",
+  "tr": "الفكرة قديمة. فعلى مدى نحو أربعة عشر قرناً، من بطلميوس الإسكندري حوالي سنة 150 للميلاد إلى أن استبدل كبلر بالدوائر قطوعاً ناقصة سنة 1609، جعل الفلكيون كل كوكب يركب دائرة صغيرة هي <em>فلك التدوير</em>، يدور مركزها على دائرة كبيرة هي <em>الفلك الحامل</em>. يبدو الكوكب من الأرض منجرفاً في الغالب في اتجاه واحد بين النجوم، لكنه يتوقّف أحياناً ويرجع أسابيع ثم يتقدّم من جديد، تماماً كما فعلتَ في المقصورة الدوّارة. وكلما خالفت السماء النموذج ثُبّتت دائرة إضافية، ولهذا بقي المخطط طويلاً. وجهاز السبيروغراف هو الآلة نفسها من تروس. ويستعملها مهندسو الكهرباء كل يوم: فالجهد في مقبس أوروبي هو ظلّ سهم طوله \\(325\\ \\mathrm{V}\\) (أي \\(\\sqrt2\\) ضرب 230 V) يدور خمسين مرة في الثانية، وأطوار الشبكة الثلاثة ثلاثة أسهم كهذه يفصل بينها ثلث دورة، ومجموعها صفر في كل لحظة."
  },
  "a7bf92870302": {
   "src": "If all these factors are equal, say to \\(e^{i\\beta}\\), the shifted curve is the old one turned by the angle \\(\\beta\\). They are equal when every difference \\((\\omega_j - \\omega_k)\\,\\tau\\) is a multiple of \\(2\\pi\\), which first happens at \\(\\tau = 2\\pi/M\\) with \\(M = \\gcd(\\omega_2 - \\omega_1, \\dots, \\omega_N - \\omega_1)\\). The turn is then \\(\\beta = \\omega_1\\tau = 2\\pi\\,\\omega_1/M\\). Write \\(\\omega_1/M = p/q\\) as a fraction in lowest terms: each shift turns the curve by \\(2\\pi p/q\\), and since \\(p\\) and \\(q\\) share no factor, repeated shifts reach every multiple of \\(2\\pi/q\\). The curve maps onto itself under these turns: it has \\(q\\)-<em>fold symmetry</em>, which the <em>Symmetry</em> readout shows.",
@@ -506,6 +654,10 @@
  "a835d8d68d99": {
   "src": "<span class=\"psub__n\">2.3</span>Phasors",
   "tr": "<span class=\"psub__n\">2.3</span>الطوريّات"
+ },
+ "a8abcad99472": {
+  "src": "<b>Abstract.</b> Bolt a small spinning arm to the tip of a larger spinning arm, and the end of the small one draws loops, petals and stars. Our aim is to predict those curves before the machine has drawn them. We describe each arm by one complex number that turns at a steady rate, a <em>phasor</em>, and derive Euler’s formula from a stone on a string. Adding the arms tip to tail, we find why two equal arms draw a rose when they turn opposite ways and beats when they turn the same way at almost the same rate, when the curve closes, how often its pattern repeats around the centre, and how large it is on average. We end with how the page reads its cosines from a stored table and draws each point, and how a song was meant to make the arms breathe. Sections marked ★ carry the heavier mathematics; their results are repeated outside them, so you may skip them on a first reading.",
+  "tr": "<b>الملخّص.</b> ثبّت ذراعاً صغيرة دوّارة على طرف ذراع أكبر دوّارة، فيرسم طرف الصغيرة حلقات وبتلات ونجوماً. هدفنا أن نتنبّأ بهذه المنحنيات قبل أن ترسمها الآلة. نصف كل ذراع بعدد مركّب واحد يدور بمعدّل ثابت، أي <em>متّجه دوّار</em> (phasor)، ونستنتج صيغة أويلر من حجر في طرف خيط. وبجمع الأذرع رأساً إلى ذيل نعرف لماذا ترسم ذراعان متساويتان وردةً إذا دارتا في اتجاهين متعاكسين، وضرباتٍ إذا دارتا في الاتجاه نفسه بمعدّلين متقاربين، ومتى ينغلق المنحنى، وكم مرة يتكرّر نمطه حول المركز، وما حجمه في المتوسط. ونختم بكيف تقرأ الصفحة جيوب التمام من جدول مخزَّن وترسم كل نقطة، وكيف أُريد لأغنية أن تجعل الأذرع تتنفّس. الأقسام المعلَّمة بـ ★ تحمل الرياضيات الأثقل، ونتائجها مكرَّرة خارجها، فيمكنك تخطّيها في القراءة الأولى."
  },
  "aa4e47544be5": {
   "src": "However tangled the curve, its average squared distance from the centre is simple. Write \\(|z|^2 = z\\bar z\\), where \\(\\bar z\\) is \\(z\\) reflected in the real axis, and multiply out the two sums of (6). The terms with the same arm twice give \\(A_k^2\\); each pair of different arms gives a cosine, as in (11):",
@@ -519,6 +671,10 @@
   "src": "Flower",
   "tr": "زهرة"
  },
+ "ad7b9b45c75a": {
+  "src": "There is a catch here. (12) brings every arm back, so it surely brings the pen back, but the pen can be back sooner when arms cancel. Two arms with the same frequency act as a single arm, their sum, and if that sum is zero they draw nothing at all. In \\(e^{it} - e^{it} + e^{2it}\\) only \\(e^{2it}\\) is left, which repeats after \\(\\pi\\ \\mathrm{s}\\), although the listed frequencies, \\(1\\) and \\(2\\ \\mathrm{rad/s}\\), give \\(T = 2\\pi\\ \\mathrm{s}\\). The <em>Period</em> readout does not notice this: it uses every listed arm with \\(A &gt; 0\\).",
+  "tr": "هنا فخّ. تعيد (12) كل ذراع، فتعيد القلم حتماً، لكن القلم قد يعود أبكر حين تلغي أذرع بعضها. ذراعان بالتردد نفسه تعملان عمل ذراع واحدة هي مجموعهما، وإن كان المجموع صفراً لم ترسما شيئاً. ففي \\(e^{it} - e^{it} + e^{2it}\\) لا يبقى إلا \\(e^{2it}\\) الذي يتكرّر بعد \\(\\pi\\ \\mathrm{s}\\)، مع أن الترددين المذكورين، \\(1\\) و\\(2\\ \\mathrm{rad/s}\\)، يعطيان \\(T = 2\\pi\\ \\mathrm{s}\\). ولا تلاحظ قراءة <em>الدور</em> ذلك: فهي تستعمل كل ذراع مذكورة لها \\(A &gt; 0\\)."
+ },
  "ad975fd418e7": {
   "src": "Fig. 7 · complex analysis · epicycles",
   "tr": "الشكل 7 · التحليل العقدي · أفلاك التدوير"
@@ -530,6 +686,10 @@
  "af1f7e8d89cc": {
   "src": "— BPM",
   "tr": "— BPM"
+ },
+ "af8d475d2713": {
+  "src": "<em>Star</em> has \\(\\omega = 1, -4, 6\\ \\mathrm{rad/s}\\): the differences are \\(-5\\) and \\(5\\), so \\(M = 5\\) and \\(\\omega_1/M = 1/5\\), five corners. The 3-petal rose has \\(M = 6\\) and \\(\\omega_1/M = 4/6 = 2/3\\), three-fold (Figure 4). Notice what is not in this rule. The phases enter neither \\(M\\) nor \\(q\\), so a <em>Phase</em> slider may reshape or turn the curve but can never change its symmetry.",
+  "tr": "في <em>نجمة</em> \\(\\omega = 1, -4, 6\\ \\mathrm{rad/s}\\): الفرقان \\(-5\\) و\\(5\\)، فإذن \\(M = 5\\) و\\(\\omega_1/M = 1/5\\)، خمسة رؤوس. وللوردة ذات البتلات الثلاث \\(M = 6\\) و\\(\\omega_1/M = 4/6 = 2/3\\)، تناظر ثلاثي (الشكل 4). لاحظ ما ليس في هذه القاعدة. الأطوار لا تدخل في \\(M\\) ولا في \\(q\\)، فمنزلق <em>الطور</em> قد يعيد تشكيل المنحنى أو يديره لكنه لا يغيّر تناظره أبداً."
  },
  "b02b940e79be": {
   "src": "<span class=\"psec__n\">06</span>The average size of the curve",
@@ -554,6 +714,10 @@
  "b7a618d88bd7": {
   "src": "<span class=\"psec__n\">03</span>The model: arms joined tip to tail",
   "tr": "<span class=\"psec__n\">03</span>النموذج: أذرع متّصلة رأساً إلى ذيل"
+ },
+ "ba02b56c0720": {
+  "src": "The beat detector is a plain threshold rule, not a tempo tracker: it misses soft beats and can count a busy bass line twice.",
+  "tr": "كاشف الإيقاع قاعدة عتبة بسيطة لا متتبّع للسرعة: يفوّت الضربات الخافتة وقد يعدّ خط الجهير المزدحم مرتين."
  },
  "bc399052d420": {
   "src": "Export JSON",
@@ -591,6 +755,10 @@
   "src": "The beat detector is a threshold rule, not a tempo tracker: it misses soft beats and can count a busy bass line twice.",
   "tr": "كاشف النبضات قاعدة عتبة، وليس متتبّعاً للإيقاع: فهو يفوّت النبضات الخافتة، وقد يعدّ خطّ جهير مزدحماً مرّتين."
  },
+ "c5ca081df6b5": {
+  "src": "When does the pen come back to where it started and draw the same line again? We ask for a time \\(T\\) with \\(z(t + T) = z(t)\\) for every \\(t\\). It is enough that every arm has made a whole number of turns: \\(e^{i\\omega_k T} = 1\\), that is, every \\(\\omega_k T\\) a whole multiple of \\(2\\pi\\). Think of bells that ring every few seconds and ask when they next ring together. If all the frequencies are whole multiples of one largest common frequency \\(g\\), the arms are first back together after",
+  "tr": "متى يعود القلم إلى حيث بدأ ويرسم الخط نفسه من جديد؟ نطلب زمناً \\(T\\) يحقّق \\(z(t + T) = z(t)\\) لكل \\(t\\). يكفي أن تكون كل ذراع قد أتمّت عدداً صحيحاً من الدورات: \\(e^{i\\omega_k T} = 1\\)، أي أن كل \\(\\omega_k T\\) مضاعف صحيح لـ\\(2\\pi\\). تخيّل أجراساً تُقرع كل بضع ثوانٍ واسأل متى تُقرع معاً من جديد. إذا كانت كل الترددات مضاعفات صحيحة لأكبر تردد مشترك \\(g\\) عادت الأذرع معاً أول مرة بعد"
+ },
  "c73ee0cdaec6": {
   "src": "The band levels are smoothed per frame, so on a \\(120\\ \\mathrm{Hz}\\) screen the meters respond twice as fast as on a \\(60\\ \\mathrm{Hz}\\) screen.",
   "tr": "تُمهَّد مستويات الحزم في كل إطار، لذلك تستجيب المقاييس على شاشة \\(120\\ \\mathrm{Hz}\\) بضعف السرعة مقارنةً بشاشة \\(60\\ \\mathrm{Hz}\\)."
@@ -598,6 +766,10 @@
  "c7d07eaa2077": {
   "src": "It is pure kinematics: the arms have no mass and exert no forces on each other. For a chain of arms that does push and pull, see the double pendulum, Fig. 2.",
   "tr": "إنه علم حركة بحت: فالأذرع لا كتلة لها، ولا يؤثّر بعضها في بعض بأي قوّة. ولرؤية سلسلة أذرع يدفع بعضها بعضاً ويشدّه، انظر النوّاس المزدوج، الشكل 2."
+ },
+ "c8743d242586": {
+  "src": "This is <em>Euler’s formula</em>, and it is quite beautiful: a turn through the angle \\(\\theta\\) is packed into one number. Turning by \\(a\\) and then by \\(b\\) is turning by \\(a + b\\), which the exponential does by itself, \\(e^{ia}\\,e^{ib} = e^{i(a+b)}\\). Hence multiplying any arrow by \\(e^{ib}\\) turns it through the angle \\(b\\).",
+  "tr": "هذه <em>صيغة أويلر</em>، وهي جميلة حقاً: دوران بزاوية \\(\\theta\\) محزوم في عدد واحد. أن تدير بزاوية \\(a\\) ثم \\(b\\) هو أن تدير بزاوية \\(a + b\\)، والدالة الأسّية تفعل ذلك من تلقاء نفسها، \\(e^{ia}\\,e^{ib} = e^{i(a+b)}\\). ومن ثَمّ فإن ضرب أي سهم في \\(e^{ib}\\) يديره بالزاوية \\(b\\)."
  },
  "cad2dda3032c": {
   "src": "heavier mathematics",
@@ -627,13 +799,25 @@
   "src": "<span>3</span>The model",
   "tr": "<span>3</span>النموذج"
  },
+ "d6f1dd787ef1": {
+  "src": "This is the readout \\(\\langle|z|^2\\rangle = \\Sigma A^2\\) at the foot of the controls. In the language of waves, the power of a mixture of different frequencies is the sum of their separate powers. It is Parseval’s theorem, which Fig. 8 uses from the other side, to take a drawing apart into circles. For the Star, \\(1^2 + 0.5^2 + 0.18^2 = 1.2824\\), and by (14) \\(|z|^2 = 1.2824 + 1.36\\cos 5t + 0.18\\cos 10t\\) (Figure 5).",
+  "tr": "هذه هي القراءة \\(\\langle|z|^2\\rangle = \\Sigma A^2\\) أسفل أدوات التحكّم. وبلغة الموجات: قدرة خليط من ترددات مختلفة هي مجموع قدراتها المنفردة. إنها مبرهنة بارسيفال التي يستعملها الشكل 8 من الجهة الأخرى ليفكّك رسماً إلى دوائر. وللنجمة \\(1^2 + 0.5^2 + 0.18^2 = 1.2824\\)، ومن (14) \\(|z|^2 = 1.2824 + 1.36\\cos 5t + 0.18\\cos 10t\\) (الشكل 5)."
+ },
  "d6fdef573d73": {
   "src": "<span>2</span>A turning arrow: Euler’s formula",
   "tr": "<span>2</span>سهم دوّار: صيغة أويلر"
  },
+ "d859df414839": {
+  "src": "rises and falls once every \\(2\\pi/|\\Delta\\omega| = 6.28\\ \\mathrm{s}\\). Figure 3 shows the shadow \\(\\mathrm{Re}\\,z(t)\\), which is what an oscilloscope would show, inside this envelope. You can hear the same thing with two tuning forks at \\(440\\) and \\(442\\ \\mathrm{Hz}\\): the air pressure at your ear is the sum of the two oscillations, and the tone swells and dies twice a second, at the difference of the two frequencies. Musicians tune by slowing these beats until they vanish.",
+  "tr": "يرتفع وينخفض مرة كل \\(2\\pi/|\\Delta\\omega| = 6.28\\ \\mathrm{s}\\). يُظهر الشكل 3 الظلّ \\(\\mathrm{Re}\\,z(t)\\)، وهو ما يعرضه راسم الإشارة، داخل هذا الغلاف. وتسمع الشيء نفسه بشوكتين رنّانتين عند \\(440\\) و\\(442\\ \\mathrm{Hz}\\): ضغط الهواء عند أذنك مجموع الاهتزازين، والنغمة تعلو وتخبو مرتين في الثانية، بفرق الترددين. ويضبط الموسيقيون آلاتهم بإبطاء هذه الضربات حتى تختفي."
+ },
  "d929322e4b16": {
   "src": "Fig.",
   "tr": "الشكل"
+ },
+ "db8ca57ecaa8": {
+  "src": "The music rescales only copies \\(A'_k\\) of the radii: the stored \\(A_k\\), \\(\\omega_k\\) and \\(\\varphi_k\\) are never touched, so switching Auto Dance off gives back the exact curve. <em>Record</em> stores the whole list against the audio time on the first frame at least \\(50\\ \\mathrm{ms}\\) after the last snapshot: at 60 frames per second that is every third or fourth frame, \\(58\\ \\mathrm{ms}\\) apart on average (measured). <em>Replay</em> moves each value, every frame, the fraction \\(\\Delta t/(50\\ \\mathrm{ms})\\) of the way toward the stored list.",
+  "tr": "لا تغيّر الموسيقى إلا نسخاً \\(A'_k\\) من أنصاف الأقطار: أما \\(A_k\\) و\\(\\omega_k\\) و\\(\\varphi_k\\) المخزَّنة فلا تُمسّ، فإطفاء الرقص التلقائي يعيد المنحنى الدقيق. و<em>تسجيل</em> يحفظ القائمة كلها مقابل زمن الصوت في أول إطار بعد \\(50\\ \\mathrm{ms}\\) على الأقل من اللقطة السابقة: عند 60 إطاراً في الثانية يكون ذلك كل ثالث أو رابع إطار، بفاصل متوسط \\(58\\ \\mathrm{ms}\\) (مقيس). و<em>إعادة التشغيل</em> تحرّك كل قيمة، في كل إطار، بالكسر \\(\\Delta t/(50\\ \\mathrm{ms})\\) من الطريق نحو القائمة المخزَّنة."
  },
  "dccdd63d9c21": {
   "src": "A Spirograph does the same with gears. A toothed wheel rolls round inside a ring: its centre goes slowly round one way while the wheel turns quickly the other way about its centre, and the pen in one of its holes adds the two motions. Electrical engineers use the idea every day. The voltage at a European socket is the shadow of an arrow \\(325\\ \\mathrm{V}\\) long that turns fifty times a second; they call the arrow a <em>phasor</em>, and adding two alternating voltages means adding two such arrows tip to tail. The three phases of the mains are three equal arrows a third of a turn apart, and their sum is zero at every instant.",
@@ -651,9 +835,25 @@
   "src": "While Auto Dance is on, the radii change during the drawing, so the live trail is no longer one closed curve.",
   "tr": "ما دام الرقص التلقائي مفعّلاً، تتغيّر أنصاف الأقطار أثناء الرسم، فلم يعد الأثر الحيّ منحنى مغلقاً واحداً."
  },
+ "df6d519fe1bf": {
+  "src": "This is a <em>phasor</em>. The radius \\(A \\ge 0\\) is its length. The angular frequency \\(\\omega\\), in \\(\\mathrm{rad/s}\\), is how fast it turns, counter-clockwise for \\(\\omega > 0\\) and clockwise for \\(\\omega &lt; 0\\); one turn is \\(2\\pi\\) radians, so it takes \\(2\\pi/|\\omega|\\) seconds. The phase \\(\\varphi\\) is its angle at \\(t = 0\\). Look at the whirling stone with your eye in the plane of the circle and you see it only move to and fro, fast through the middle and slow at the ends, like a mass on a spring. That shadow is \\(A\\cos(\\omega t + \\varphi)\\), and hence one phasor can stand for an alternating voltage, a pure tone or a swinging pendulum.",
+  "tr": "هذا <em>متّجه دوّار</em>. نصف القطر \\(A \\ge 0\\) هو طوله. والتردد الزاوي \\(\\omega\\)، بوحدة \\(\\mathrm{rad/s}\\)، هو سرعة دورانه، عكس عقارب الساعة إذا \\(\\omega > 0\\) ومعها إذا \\(\\omega &lt; 0\\)؛ والدورة \\(2\\pi\\) راديان فتستغرق \\(2\\pi/|\\omega|\\) ثانية. والطور \\(\\varphi\\) زاويته عند \\(t = 0\\). انظر إلى الحجر وعينك في مستوي الدائرة فلا تراه إلا ذاهباً آيباً، سريعاً في الوسط بطيئاً عند الطرفين، ككتلة على نابض. ذلك الظلّ هو \\(A\\cos(\\omega t + \\varphi)\\)، ولهذا يمكن لمتّجه دوّار واحد أن يمثّل جهداً متناوباً أو نغمة صافية أو بندولاً يتأرجح."
+ },
+ "e0a81de85108": {
+  "src": "If the stone does not convince you, the power series will. With \\(e^x = 1 + x + x^2/2! + x^3/3! + \\dots\\), put \\(x = i\\theta\\). The powers of \\(i\\) go round in a cycle of four, \\(i\\), \\(-1\\), \\(-i\\), \\(1\\), as four quarter turns must. Collecting the terms without \\(i\\) and those with it,",
+  "tr": "إن لم يقنعك الحجر فستقنعك متسلسلة القوى. من \\(e^x = 1 + x + x^2/2! + x^3/3! + \\dots\\) نضع \\(x = i\\theta\\). قوى \\(i\\) تدور في دورة من أربع، \\(i\\) و\\(-1\\) و\\(-i\\) و\\(1\\)، كما ينبغي لأربعة أرباع دورة. وبتجميع الحدود الخالية من \\(i\\) وتلك التي فيها \\(i\\)،"
+ },
+ "e190a2277eac": {
+  "src": "Here \\(w\\) and \\(h\\) are the canvas size in CSS pixels and \\(R\\) is the farthest anything is drawn from the origin; the factor 0.44 leaves a margin, since half the canvas would be 0.5. In the Live view \\(R\\) is the larger of \\(\\sum_k A'_k\\), the arm lengths as drawn, and the farthest point still on the trail. No joint and no circle edge can lie further out than all the arms stretched in one line, so nothing leaves the figure. \\(R\\) grows at once when something would leave and shrinks back with a time constant of \\(0.6\\ \\mathrm{s}\\), so the picture neither spills over nor jitters. In the <em>Final shape</em> view \\(R\\) is the largest \\(|z|\\) on the curve as drawn. <em>Zoom</em> only zooms out, from \\(1\\times\\) to \\(0.3\\times\\). On a screen 1440&nbsp;px wide the canvas measures \\(770 \\times 601\\) CSS pixels, so the 3-petal rose, with \\(R = 2\\), is drawn at \\(132\\) pixels per unit and the trail’s straight segments miss the curve by \\(0.09\\ \\mathrm{px}\\) at speed 1.00× and \\(1.5\\ \\mathrm{px}\\) at 4.00×. On a phone 390&nbsp;px wide the canvas is \\(356 \\times 356\\)&nbsp;px.",
+  "tr": "هنا \\(w\\) و\\(h\\) قياس لوحة الرسم ببكسلات CSS، و\\(R\\) أبعد ما يُرسم عن نقطة الأصل؛ والعامل 0.44 يترك هامشاً لأن نصف اللوحة هو 0.5. في العرض المباشر \\(R\\) هو الأكبر من \\(\\sum_k A'_k\\)، أطوال الأذرع كما تُرسم، ومن أبعد نقطة ما زالت على الأثر. لا يمكن لمفصل أو حافة دائرة أن تبعد أكثر من كل الأذرع ممدودة على خط واحد، فلا يخرج شيء من الشكل. يكبر \\(R\\) فوراً حين يوشك شيء على الخروج، ويتقلّص من جديد بثابت زمني \\(0.6\\ \\mathrm{s}\\)، فلا تفيض الصورة ولا ترتعش. وفي عرض <em>الشكل النهائي</em> يكون \\(R\\) أكبر \\(|z|\\) على المنحنى المرسوم. و<em>التكبير</em> لا يصغّر إلا إلى الخارج، من \\(1\\times\\) إلى \\(0.3\\times\\). على شاشة عرضها 1440&nbsp;px تقيس لوحة الرسم \\(770 \\times 601\\) بكسل CSS، فتُرسم وردة البتلات الثلاث، حيث \\(R = 2\\)، بمقياس \\(132\\) بكسلاً للوحدة، وتخطئ قطع الأثر المستقيمة المنحنى بمقدار \\(0.09\\ \\mathrm{px}\\) بسرعة 1.00× و\\(1.5\\ \\mathrm{px}\\) عند 4.00×. وعلى هاتف عرضه 390&nbsp;px تكون اللوحة \\(356 \\times 356\\)&nbsp;px."
+ },
  "e1d329a7394b": {
   "src": "From symbols to code",
   "tr": "من الرموز إلى الشيفرة"
+ },
+ "e225f17f324a": {
+  "src": "Now let the string be of length \\(A\\) and the stone start at the angle \\(\\varphi\\) and go round \\(\\omega\\) radians every second. Its angle at the time \\(t\\) is what it had at the start plus rate times time, \\(\\theta = \\omega t + \\varphi\\), and hence",
+  "tr": "ليكن الآن طول الخيط \\(A\\)، وليبدأ الحجر من الزاوية \\(\\varphi\\) ويقطع \\(\\omega\\) راديان كل ثانية. زاويته في اللحظة \\(t\\) هي زاوية البداية زائد المعدّل في الزمن، \\(\\theta = \\omega t + \\varphi\\)، ومن ثَمّ"
  },
  "e30d1e9f4028": {
   "src": "live construction",
@@ -687,6 +887,14 @@
   "src": "Arms whose \\(|\\omega|\\) is at or below the median of all the \\(|\\omega_k|\\) breathe with the bass: \\(A' = A\\,\\big[1 + \\mathrm{ease}(\\text{bass})\\, d_\\text{bass}\\,(1 - 0.7\\,|\\omega|/|\\omega|_\\text{max})\\big]\\), where ease is the <em>Bounce curve</em> chosen on the card and \\(d_\\text{bass}\\) the <em>Bass drive</em>. Slow arms swing most.",
   "tr": "والأذرع التي يكون \\(|\\omega|\\) فيها أقل من وسيط كل \\(|\\omega_k|\\) أو مساوياً له، تتنفّس مع الجهير: \\(A' = A\\,\\big[1 + \\mathrm{ease}(\\text{bass})\\, d_\\text{bass}\\,(1 - 0.7\\,|\\omega|/|\\omega|_\\text{max})\\big]\\)، حيث ease هو <em>منحنى الارتداد</em> المختار على البطاقة، و\\(d_\\text{bass}\\) هو <em>قوّة الجهير</em>. والأذرع البطيئة تتأرجح أكثر من غيرها."
  },
+ "ee9cfc4cfb16": {
+  "src": "Formula (6) gives the pen’s position at any time directly, so nothing has to be integrated step by step and no error piles up. Every frame the clock advances \\(t\\) by \\(\\Delta t \\cdot s\\), where \\(\\Delta t\\) is the real time since the previous frame, capped at \\(50\\ \\mathrm{ms}\\) so that a tab coming back from the background does not jump, and \\(s\\) is the <em>Speed</em> slider, from 0 to 4, multiplied by a factor from the music when Auto Dance is on (section 8). The page does not even evaluate a cosine while you watch. A cosine depends only on where the angle lies within one turn, so one table serves every arm at every time: cosine and sine at 65 536 angles of one turn, computed once on Kaggle and stored. The page reads \\(N\\) pairs from it and draws a straight line between two neighbouring rows. The straight line misses the circle by at most \\((2\\pi/65536)^2/8 \\approx 10^{-9}\\); the larger part of the error comes from storing each number in 32 bits, and together every point is \\(z(t)\\) within \\(10^{-7}\\) of the arms’ total length. The rounding of the angle \\(\\omega_k t\\) itself stays below \\(10^{-11}\\ \\mathrm{rad}\\), even for \\(\\omega = 32\\ \\mathrm{rad/s}\\) after \\(1000\\ \\mathrm{s}\\). These are computed bounds, not measurements. If the table has not arrived, the page draws nothing.",
+  "tr": "تعطي الصيغة (6) موضع القلم في أي لحظة مباشرة، فلا حاجة إلى تكامل خطوة خطوة ولا يتراكم خطأ. في كل إطار تقدّم الساعة \\(t\\) بمقدار \\(\\Delta t \\cdot s\\)، حيث \\(\\Delta t\\) الزمن الفعلي منذ الإطار السابق، بحدّ أقصى \\(50\\ \\mathrm{ms}\\) كي لا يقفز تبويب عائد من الخلفية، و\\(s\\) منزلق <em>السرعة</em> من 0 إلى 4، مضروباً في عامل من الموسيقى حين يعمل الرقص التلقائي (القسم 8). والصفحة لا تحسب حتى جيب تمام واحداً وأنت تشاهد. يعتمد جيب التمام فقط على موقع الزاوية داخل الدورة، فيكفي جدول واحد لكل ذراع في كل لحظة: جيب التمام والجيب عند 65 536 زاوية من دورة، حُسبت مرة واحدة على Kaggle وخُزّنت. تقرأ الصفحة منه \\(N\\) زوجاً وترسم خطاً مستقيماً بين صفّين متجاورين. يخطئ المستقيمُ الدائرةَ بما لا يزيد على \\((2\\pi/65536)^2/8 \\approx 10^{-9}\\)؛ ومعظم الخطأ من تخزين كل عدد في 32 بتاً، ومعاً تقع كل نقطة على بعد أقل من \\(10^{-7}\\) من طول الأذرع الكلي من \\(z(t)\\). أما تدوير الزاوية \\(\\omega_k t\\) نفسها فيبقى تحت \\(10^{-11}\\ \\mathrm{rad}\\)، حتى عند \\(\\omega = 32\\ \\mathrm{rad/s}\\) بعد \\(1000\\ \\mathrm{s}\\). هذه حدود محسوبة لا قياسات. وإن لم يصل الجدول بعد لم ترسم الصفحة شيئاً."
+ },
+ "f0b846968745": {
+  "src": "By (8) the pen is at the angle \\(\\theta = \\bar\\omega t\\) and at the distance \\(r = 2A\\cos(\\Delta\\omega\\,t/2)\\) from the centre. We do not care when it gets to a given angle, only where it is, so we put \\(t = \\theta/\\bar\\omega\\) into \\(r\\):",
+  "tr": "من (8) يكون القلم عند الزاوية \\(\\theta = \\bar\\omega t\\) وعلى بعد \\(r = 2A\\cos(\\Delta\\omega\\,t/2)\\) من المركز. لا يهمّنا متى يبلغ زاوية ما، بل أين يكون، فنعوّض \\(t = \\theta/\\bar\\omega\\) في \\(r\\):"
+ },
  "f115dc669a64": {
   "src": "Morph rate α",
   "tr": "معدّل الانتقال α"
@@ -698,6 +906,10 @@
  "f235f22d8e81": {
   "src": "mid",
   "tr": "المتوسّط"
+ },
+ "f3905d7addcf": {
+  "src": "Each arm gives the pen a velocity of size \\(A_k|\\omega_k|\\), its length times its rate, at right angles to itself. The pen stops, \\(\\dot z = 0\\), only when these velocities cancel. For two arms that needs two things at once: equal tip speeds, \\(A_1|\\omega_1| = A_2|\\omega_2|\\), and a moment at which the two velocities point opposite ways. For two different frequencies such a moment returns every time the angle between the arms has changed by \\(2\\pi\\). Where the pen stops it usually draws a <em>cusp</em>, a sharp point, but not always: \\(z = e^{it} + e^{-it} = 2\\cos t\\) stops at each end of a straight line and simply runs back along it. The <em>Trefoil</em> preset has \\(A = 1, 0.5\\) and \\(\\omega = 1, -2\\ \\mathrm{rad/s}\\), so both tip speeds are 1. The angle between its arms grows by \\(3\\ \\mathrm{rad}\\) each second, and in each period of \\(2\\pi\\ \\mathrm{s}\\) the pen comes to rest three times, \\(2\\pi/3\\ \\mathrm{s}\\) apart. The curve it draws is the three-cornered <em>deltoid</em>, the same that a Spirograph wheel draws with the pen on its rim inside a ring three times its radius.",
+  "tr": "تعطي كل ذراع القلم سرعة مقدارها \\(A_k|\\omega_k|\\)، طولها في معدّلها، عمودية عليها. يقف القلم، \\(\\dot z = 0\\)، فقط حين تلغي هذه السرعات بعضها. ولذراعين يلزم أمران معاً: سرعتا طرف متساويتان، \\(A_1|\\omega_1| = A_2|\\omega_2|\\)، ولحظة تشير فيها السرعتان إلى اتجاهين متعاكسين. ولترددين مختلفين تعود هذه اللحظة كلما تغيّرت الزاوية بين الذراعين بمقدار \\(2\\pi\\). وحيث يقف القلم يرسم عادة <em>نتوءاً</em> حادّاً، لكن ليس دائماً: فـ\\(z = e^{it} + e^{-it} = 2\\cos t\\) يقف عند طرفي قطعة مستقيمة ويرجع عليها فحسب. في الإعداد الجاهز <em>ثلاثي الفصوص</em> يكون \\(A = 1, 0.5\\) و\\(\\omega = 1, -2\\ \\mathrm{rad/s}\\)، فسرعتا الطرفين 1. تزداد الزاوية بين ذراعيه \\(3\\ \\mathrm{rad}\\) كل ثانية، وفي كل دور طوله \\(2\\pi\\ \\mathrm{s}\\) يسكن القلم ثلاث مرات يفصل بينها \\(2\\pi/3\\ \\mathrm{s}\\). والمنحنى هو <em>الدالي</em> ذو الرؤوس الثلاثة (deltoid)، نفسه الذي ترسمه عجلة سبيروغراف بقلم على حافتها داخل حلقة نصف قطرها ثلاثة أمثال."
  },
  "f3d353eb1eaf": {
   "src": "<span>7</span>How the page computes it",
@@ -711,6 +923,10 @@
   "src": "Contents",
   "tr": "المحتويات"
  },
+ "f5dda5f15c2c": {
+  "src": "The page can also let a song move the arms. We have to admit at once that, as the site is served today, it does not: the page’s security rule does not allow the chosen file to be played, so Auto Dance stays silent and the radii stay still. What follows is what the code is written to do. The file stays in your browser and goes through the Web Audio analyser, whose fast Fourier transform of 2048 samples gives 1024 frequency bins, each \\(21.5\\ \\mathrm{Hz}\\) wide at a sampling rate of \\(44.1\\ \\mathrm{kHz}\\). The analyser does the opposite of this page: it takes a sound and finds the phasors in it. It reports each bin on a decibel scale and smooths it over time with a constant of 0.8. The page averages the bins in three bands, bass \\(20\\)–\\(150\\ \\mathrm{Hz}\\) (bins 1 to 7), mid \\(150\\)–\\(4000\\ \\mathrm{Hz}\\) and high \\(4\\)–\\(16\\ \\mathrm{kHz}\\), divides by 255 so that each level lies between 0 and 1, and smooths each level once more per frame, \\(e \\leftarrow e + 0.15\\,(e_\\text{raw} - e)\\).",
+  "tr": "يمكن للصفحة أيضاً أن تترك أغنية تحرّك الأذرع. ويجب أن نعترف فوراً أنها، بالطريقة التي يُقدَّم بها الموقع اليوم، لا تفعل: قاعدة الأمان في الصفحة لا تسمح بتشغيل الملف المختار، فيبقى الرقص التلقائي صامتاً وأنصاف الأقطار ساكنة. وما يلي هو ما كُتبت الشيفرة لتفعله. يبقى الملف في متصفّحك ويمرّ بمحلّل Web Audio، الذي يعطي تحويلُ فورييه السريع فيه على 2048 عيّنة 1024 خانة ترددية، عرض كل منها \\(21.5\\ \\mathrm{Hz}\\) بمعدّل أخذ عيّنات \\(44.1\\ \\mathrm{kHz}\\). يفعل المحلّل عكس هذه الصفحة: يأخذ صوتاً ويجد المتّجهات الدوّارة فيه. ويعطي كل خانة على مقياس الديسيبل وينعّمها زمنياً بثابت 0.8. تأخذ الصفحة متوسط الخانات في ثلاثة نطاقات: الجهير \\(20\\)–\\(150\\ \\mathrm{Hz}\\) (الخانات 1 إلى 7)، والأوسط \\(150\\)–\\(4000\\ \\mathrm{Hz}\\)، والعالي \\(4\\)–\\(16\\ \\mathrm{kHz}\\)، وتقسم على 255 فيقع كل مستوى بين 0 و1، ثم تنعّم كل مستوى مرة أخرى في كل إطار، \\(e \\leftarrow e + 0.15\\,(e_\\text{raw} - e)\\)."
+ },
  "f69ff6e8d889": {
   "src": "Galaxy",
   "tr": "مجرّة"
@@ -723,6 +939,10 @@
   "src": "When every active circle has the same \\(\\omega\\), the curve is a single circle, and the <em>Symmetry</em> readout shows 0-fold: with no difference of frequencies to take a gcd of, the code writes 0, although a circle is in fact mapped onto itself by every turn.",
   "tr": "حين يكون لكل دائرة نشطة \\(\\omega\\) نفسه، يصير المنحنى دائرة واحدة، وتُظهر قراءة <em>التناظر</em> القيمة 0: فلا يوجد فرق بين التردّدات يُؤخذ منه قاسم مشترك أكبر، فيكتب البرنامج 0، مع أن الدائرة في الحقيقة تنطبق على نفسها بأيّ دوران."
  },
+ "f9f61eacd258": {
+  "src": "Circles on circles can describe any closed orbit, as Fig. 8 shows, but they do not explain one. Ptolemy’s epicycles reproduced where the planets appear without any idea of what moves them; Kepler’s ellipses and Newton’s gravity need far fewer numbers.",
+  "tr": "يمكن لدوائر فوق دوائر أن تصف أي مدار مغلق، كما يُظهر الشكل 8، لكنها لا تفسّر أياً منها. فأفلاك تدوير بطلميوس أعادت إنتاج مواضع ظهور الكواكب دون أي فكرة عمّا يحرّكها؛ وقطوع كبلر الناقصة وجاذبية نيوتن تحتاج إلى أعداد أقل بكثير."
+ },
  "fb57a7ac8366": {
   "src": "This simulation needs JavaScript.",
   "tr": "هذه المحاكاة تحتاج إلى JavaScript."
@@ -734,9 +954,5 @@
  "fe3be79d634c": {
   "src": "T. Needham, <em>Visual Complex Analysis</em>, Oxford University Press, 1997; 25th anniversary edition, 2023 (<a href=\"https://global.oup.com/academic/product/visual-complex-analysis-9780192868923\">publisher’s page</a>): chapter 1 (geometry and complex arithmetic, with Euler’s formula as rotation).",
   "tr": "T. Needham، <em>Visual Complex Analysis</em>، Oxford University Press، 1997؛ طبعة الذكرى الـ25، 2023 (<a href=\"https://global.oup.com/academic/product/visual-complex-analysis-9780192868923\">صفحة الناشر</a>): الفصل 1 (الهندسة والحساب العقدي، مع صيغة أويلر بوصفها دوراناً)."
- },
- "369651a43381": {
-  "src": "Because (6) gives the pen’s position at any time directly, nothing is integrated. Every frame the clock advances \\(t\\) by \\(\\Delta t \\cdot s\\), where \\(\\Delta t\\) is the real time since the previous frame, capped at \\(50\\ \\mathrm{ms}\\) so that a tab coming back from the background does not jump, and \\(s\\) is the <em>Speed</em> slider, from 0 to 4, multiplied by a factor from the music when Auto Dance is on (section 8). The page then reads \\(N\\) cosines and \\(N\\) sines from a table of 65 536 angles of one turn, computed once on Kaggle, with a straight line between two rows. No error builds up from frame to frame: every point drawn is \\(z(t)\\) within \\(10^{-7}\\) of the arms’ total length, and the rounding of an angle \\(\\omega_k t\\) stays below \\(10^{-11}\\ \\mathrm{rad}\\) even for \\(\\omega = 32\\ \\mathrm{rad/s}\\) after \\(1000\\ \\mathrm{s}\\).",
-  "tr": "وبما أن (6) يعطي موضع القلم في أي لحظة مباشرة، فلا يجري أي تكامل. وفي كل إطار تزيد الساعةُ \\(t\\) بمقدار \\(\\Delta t \\cdot s\\)، حيث \\(\\Delta t\\) هو الزمن الحقيقي منذ الإطار السابق، محدوداً بـ\\(50\\ \\mathrm{ms}\\) حتى لا يحدث قفز حين تعود علامة التبويب من الخلفية، و\\(s\\) هو منزلق <em>السرعة</em> من 0 إلى 4، مضروباً في عامل من الموسيقى حين يكون الرقص التلقائي مفعّلاً (القسم 8). ثم تقرأ الصفحة \\(N\\) قيمة لجيب التمام و\\(N\\) قيمة للجيب من جدول فيه 65 536 زاوية لدورة واحدة، حُسب مرّة واحدة على Kaggle، بخط مستقيم بين سطرين. ولا يتراكم خطأ من إطار إلى آخر: كل نقطة مرسومة هي \\(z(t)\\) بدقّة \\(10^{-7}\\) من الطول الكلّي للأذرع، وتقريب الزاوية \\(\\omega_k t\\) يبقى دون \\(10^{-11}\\ \\mathrm{rad}\\) حتى عند \\(\\omega = 32\\ \\mathrm{rad/s}\\) بعد \\(1000\\ \\mathrm{s}\\)."
  }
 }

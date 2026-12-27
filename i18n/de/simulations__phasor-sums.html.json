@@ -27,6 +27,10 @@
   "src": "This is <em>Euler’s formula</em>. It packs a turn through the angle \\(\\theta\\) into a single number and turns rotation into multiplication: \\(e^{ia}\\,e^{ib} = e^{i(a+b)}\\), so multiplying any arrow by \\(e^{ib}\\) turns it by the angle \\(b\\).",
   "tr": "Das ist die <em>Eulersche Formel</em>. Sie fasst eine Drehung um den Winkel \\(\\theta\\) in einer einzigen Zahl zusammen und macht aus einer Drehung eine Multiplikation: \\(e^{ia}\\,e^{ib} = e^{i(a+b)}\\), Multipliziert man also einen beliebigen Pfeil mit \\(e^{ib}\\), so dreht er sich um den Winkel \\(b\\)."
  },
+ "0b92621bfffe": {
+  "src": "Two arms of equal length \\(A\\) already show the two main things this machine can do. Set the phases to zero for the moment. The trick is to stand, in thought, on an arrow that turns at the average rate \\(\\bar\\omega = \\tfrac12(\\omega_1 + \\omega_2)\\). Seen from there, one arm runs ahead at \\(+\\tfrac12\\Delta\\omega\\) and the other falls behind at \\(-\\tfrac12\\Delta\\omega\\), where \\(\\Delta\\omega = \\omega_1 - \\omega_2\\): they open and close like a pair of scissors. Indeed \\(\\omega_1 = \\bar\\omega + \\tfrac12\\Delta\\omega\\) and \\(\\omega_2 = \\bar\\omega - \\tfrac12\\Delta\\omega\\), and factoring out the common turn gives",
+  "tr": "Zwei gleich lange Arme der Länge \\(A\\) zeigen schon die beiden wichtigsten Dinge, die diese Maschine kann. Setzen wir die Phasen vorerst null. Der Kniff ist, sich in Gedanken auf einen Pfeil zu stellen, der mit der mittleren Rate \\(\\bar\\omega = \\tfrac12(\\omega_1 + \\omega_2)\\) dreht. Von dort aus eilt ein Arm mit \\(+\\tfrac12\\Delta\\omega\\) voraus und der andere fällt mit \\(-\\tfrac12\\Delta\\omega\\) zurück, wobei \\(\\Delta\\omega = \\omega_1 - \\omega_2\\): Sie öffnen und schließen sich wie eine Schere. Tatsächlich ist \\(\\omega_1 = \\bar\\omega + \\tfrac12\\Delta\\omega\\) und \\(\\omega_2 = \\bar\\omega - \\tfrac12\\Delta\\omega\\), und das Ausklammern der gemeinsamen Drehung ergibt"
+ },
  "0c674f1ce739": {
   "src": "A beat is declared when the raw bass level is more than 35 % above the previous frame’s, exceeds 0.22, and at least \\(280\\ \\mathrm{ms}\\) have passed since the last beat. All radii are then multiplied by \\(1 + 0.9\\,d_\\text{burst}\\) on the beat frame, with \\(d_\\text{burst}\\) the <em>Beat burst</em>, and the factor falls by \\(0.1\\,d_\\text{burst}\\) each frame, back to 1 on the tenth. The tempo shown is \\(60\\,000\\) divided by the median of the last 8 intervals between beats in milliseconds.",
   "tr": "Ein Schlag wird erkannt, wenn der rohe Bass-Pegel mehr als 35 % über dem des vorigen Bildes liegt, 0.22 übersteigt und seit dem letzten Schlag mindestens \\(280\\ \\mathrm{ms}\\) vergangen sind. Im Bild des Schlags werden alle Radien mit \\(1 + 0.9\\,d_\\text{burst}\\) multipliziert, wobei \\(d_\\text{burst}\\) der <em>Schlag-Impuls</em> ist; der Faktor fällt bei jedem Bild um \\(0.1\\,d_\\text{burst}\\) ab, bis er am zehnten Bild wieder 1 ist. Das angezeigte Tempo ist \\(60\\,000\\) geteilt durch den Median der letzten 8 Abstände zwischen den Schlägen in Millisekunden."
@@ -59,9 +63,21 @@
   "src": "<span class=\"psub__n\">4.2</span>The same direction: beats",
   "tr": "<span class=\"psub__n\">4.2</span>Gleiche Richtung: Schwebungen"
  },
+ "12c50f24a3a9": {
+  "src": "<em>Final shape</em>: the curve at \\(n + 1\\) equally spaced times \\(t_i = i\\,T_\\text{span}/n\\), with 700 samples per \\(2\\pi\\ \\mathrm{s}\\), but never fewer than 1500 nor more than 12 000. With <em>Draw one full period</em> on, the span is the period (12), at most \\(60\\times 2\\pi\\ \\mathrm{s} = 377\\ \\mathrm{s}\\), so a period of \\(628\\ \\mathrm{s}\\) is drawn only in part; with it off, the span is the <em>Span</em> slider, 1 to 24, times \\(2\\pi\\ \\mathrm{s}\\). For an untouched preset over its own period nothing is summed at all: its path, 12 000 points computed on Kaggle, is stored, and the page takes every eighth point for its \\(n = 1500\\). Change anything on a card and the points are summed from the table again.",
+  "tr": "<em>Endform</em>: die Kurve zu \\(n + 1\\) gleich verteilten Zeiten \\(t_i = i\\,T_\\text{span}/n\\), mit 700 Punkten je \\(2\\pi\\ \\mathrm{s}\\), aber nie weniger als 1500 und nie mehr als 12 000. Ist <em>Eine volle Periode zeichnen</em> an, ist die Spanne die Periode (12), höchstens \\(60\\times 2\\pi\\ \\mathrm{s} = 377\\ \\mathrm{s}\\), eine Periode von \\(628\\ \\mathrm{s}\\) wird also nur teilweise gezeichnet; ist es aus, ist die Spanne der Regler <em>Spanne</em>, 1 bis 24, mal \\(2\\pi\\ \\mathrm{s}\\). Bei einer unveränderten Vorgabe über ihre eigene Periode wird gar nichts summiert: Ihr Weg, 12 000 auf Kaggle berechnete Punkte, ist gespeichert, und die Seite nimmt jeden achten Punkt für ihr \\(n = 1500\\). Änderst du irgendetwas auf einer Karte, werden die Punkte wieder aus der Tabelle summiert."
+ },
  "134cc88aa97b": {
   "src": "Readers who know the series \\(e^x = 1 + x + x^2/2! + x^3/3! + \\dots\\) can confirm (3) directly. Put \\(x = i\\theta\\), use \\(i^2 = -1\\), \\(i^3 = -i\\), \\(i^4 = 1\\), and collect the real and the imaginary terms:",
   "tr": "Wer die Reihe \\(e^x = 1 + x + x^2/2! + x^3/3! + \\dots\\) kennt, kann (3) direkt bestätigen. Setzen Sie \\(x = i\\theta\\), nutzen Sie \\(i^2 = -1\\), \\(i^3 = -i\\), \\(i^4 = 1\\) und sortieren Sie die reellen und die imaginären Glieder:"
+ },
+ "138a01e9019c": {
+  "src": "It is pure kinematics: the arms have no mass and exert no forces on each other. For two rods that do push and pull, see the double pendulum, Fig. 2.",
+  "tr": "Es ist reine Kinematik: Die Arme haben keine Masse und üben keine Kräfte aufeinander aus. Für zwei Stangen, die sich wirklich stoßen und ziehen, siehe das Doppelpendel, Fig. 2."
+ },
+ "143a9812f197": {
+  "src": "Such a lag is called a first-order low-pass filter: slow changes pass, sudden ones are smoothed. The gap shrinks to \\(1/e\\) after \\(-1/\\ln(1-\\alpha)\\) frames, which for \\(\\alpha = 0.08\\) is 12.0 frames or \\(0.20\\ \\mathrm{s}\\) at 60 frames per second, and it falls below 1 % after 56 frames. What you see in between are point-by-point blends of the old and the new curve. For a change of radius these are exactly the curves of the radii in between, because (6) is linear in each \\(A_k\\); for a change of frequency or phase they are blends that no setting of the sliders would draw. If the number of samples changes there is nothing to blend, and the new curve appears at once. With <em>Smooth morphing</em> off, \\(\\alpha = 1\\).",
+  "tr": "Ein solches Nachhinken heißt Tiefpassfilter erster Ordnung: Langsame Änderungen kommen durch, plötzliche werden geglättet. Die Lücke schrumpft nach \\(-1/\\ln(1-\\alpha)\\) Bildern auf \\(1/e\\), das sind für \\(\\alpha = 0{,}08\\) 12,0 Bilder oder \\(0{,}20\\ \\mathrm{s}\\) bei 60 Bildern pro Sekunde, und sie fällt nach 56 Bildern unter 1 %. Was du dazwischen siehst, sind punktweise Mischungen der alten und der neuen Kurve. Bei einer Radiusänderung sind das genau die Kurven der Zwischenradien, weil (6) in jedem \\(A_k\\) linear ist; bei Änderung von Frequenz oder Phase sind es Mischungen, die keine Reglerstellung zeichnen würde. Ändert sich die Zahl der Punkte, gibt es nichts zu mischen, und die neue Kurve erscheint sofort. Ist <em>Sanftes Überblenden</em> aus, gilt \\(\\alpha = 1\\)."
  },
  "14683f46a59a": {
   "src": "The last step is (3) used twice: \\(e^{iu} + e^{-iu} = 2\\cos u\\). Read (8) as an arrow that turns at the average rate \\(\\bar\\omega\\) while its length \\(2A\\cos(\\Delta\\omega\\,t/2)\\) swells and shrinks. The cosine itself runs at half the difference rate, but its size peaks twice in each of its cycles, at crest and at trough, so the length rises and falls at the full difference rate. Which of the two motions is the fast one decides what you see.",
@@ -70,6 +86,10 @@
  "14a2f9ce51c5": {
   "src": "Numa Koudsie · for school students and first- and second-year undergraduates",
   "tr": "Numa Koudsie · für Schülerinnen und Schüler sowie Studierende im ersten und zweiten Studienjahr"
+ },
+ "177adbbd011b": {
+  "src": "The curve can be as tangled as you like, and yet its average squared distance from the centre is astonishingly simple. The squared length of an arrow is \\(|z|^2 = x^2 + y^2 = (x + iy)(x - iy) = z\\bar z\\), where \\(\\bar z\\) is \\(z\\) mirrored in the horizontal axis. We multiply the sum (6) by its mirror image, every term with every term. An arm with itself gives \\(A_k e^{i\\theta_k}\\,A_k e^{-i\\theta_k} = A_k^2\\). Arms \\(j\\) and \\(k\\) meet twice, as \\(A_jA_k\\left(e^{i(\\theta_j - \\theta_k)} + e^{-i(\\theta_j - \\theta_k)}\\right) = 2A_jA_k\\cos(\\theta_j - \\theta_k)\\), so that",
+  "tr": "Die Kurve darf beliebig verworren sein, und doch ist ihr mittleres Abstandsquadrat von der Mitte erstaunlich einfach. Das Längenquadrat eines Pfeils ist \\(|z|^2 = x^2 + y^2 = (x + iy)(x - iy) = z\\bar z\\), wobei \\(\\bar z\\) das an der waagrechten Achse gespiegelte \\(z\\) ist. Wir multiplizieren die Summe (6) mit ihrem Spiegelbild, jedes Glied mit jedem. Ein Arm mit sich selbst gibt \\(A_k e^{i\\theta_k}\\,A_k e^{-i\\theta_k} = A_k^2\\). Die Arme \\(j\\) und \\(k\\) treffen sich zweimal, als \\(A_jA_k\\left(e^{i(\\theta_j - \\theta_k)} + e^{-i(\\theta_j - \\theta_k)}\\right) = 2A_jA_k\\cos(\\theta_j - \\theta_k)\\), sodass"
  },
  "194e900f464d": {
   "src": "Trefoil",
@@ -83,9 +103,21 @@
   "src": "Record",
   "tr": "Aufnehmen"
  },
+ "1ca22d26645f": {
+  "src": "Why does a star have five equal corners? Wait a little, a time \\(\\tau\\), and look again. Each term of (6) has picked up its own factor \\(e^{i\\omega_k\\tau}\\):",
+  "tr": "Warum hat ein Stern fünf gleiche Ecken? Warte ein wenig, eine Zeit \\(\\tau\\), und schau wieder hin. Jedes Glied von (6) hat seinen eigenen Faktor \\(e^{i\\omega_k\\tau}\\) aufgesammelt:"
+ },
  "1f5a37bcafc4": {
   "src": "<em>Star</em> has \\(\\omega = 1, -4, 6\\ \\mathrm{rad/s}\\): the differences are \\(-5\\) and \\(5\\), so \\(M = 5\\) and \\(\\omega_1/M = 1/5\\), five-fold. The 3-petal rose has \\(M = 6\\) and \\(\\omega_1/M = 4/6 = 2/3\\), three-fold (Figure 4). The phases enter neither \\(M\\) nor \\(q\\): moving a <em>Phase</em> slider reshapes or turns the curve but leaves its symmetry alone.",
   "tr": "Der <em>Stern</em> hat \\(\\omega = 1, -4, 6\\ \\mathrm{rad/s}\\): Die Differenzen sind \\(-5\\) und \\(5\\), also \\(M = 5\\) und \\(\\omega_1/M = 1/5\\), fünfzählig. Die 3-blättrige Rose hat \\(M = 6\\) und \\(\\omega_1/M = 4/6 = 2/3\\), dreizählig (Abbildung 4). Die Phasen gehen weder in \\(M\\) noch in \\(q\\) ein: Ein Verschieben des Reglers <em>Phase</em> formt die Kurve um oder dreht sie, lässt ihre Symmetrie aber unverändert."
+ },
+ "2043174915e5": {
+  "src": "where \\(\\gcd\\), the greatest common divisor, is the largest \\(g\\) for which every \\(\\omega_k/g\\) is a whole number. The 3-petal rose has \\(g = \\gcd(4, 2) = 2\\ \\mathrm{rad/s}\\) and closes after \\(\\pi\\ \\mathrm{s} = 3.14\\ \\mathrm{s}\\); every other preset has \\(g = 1\\ \\mathrm{rad/s}\\) and closes after \\(6.28\\ \\mathrm{s}\\). If two frequencies have an irrational ratio, such as \\(1\\) and \\(\\sqrt2\\ \\mathrm{rad/s}\\), no \\(T\\) exists: the curve never closes, and with two arms it comes, given time, as close as you like to every point of the ring between \\(|A_1 - A_2|\\) and \\(A_1 + A_2\\).",
+  "tr": "wobei \\(\\gcd\\), der größte gemeinsame Teiler, das größte \\(g\\) ist, für das jedes \\(\\omega_k/g\\) ganz ist. Die 3-blättrige Rose hat \\(g = \\gcd(4, 2) = 2\\ \\mathrm{rad/s}\\) und schließt sich nach \\(\\pi\\ \\mathrm{s} = 3{,}14\\ \\mathrm{s}\\); jede andere Vorgabe hat \\(g = 1\\ \\mathrm{rad/s}\\) und schließt sich nach \\(6{,}28\\ \\mathrm{s}\\). Haben zwei Frequenzen ein irrationales Verhältnis, etwa \\(1\\) und \\(\\sqrt2\\ \\mathrm{rad/s}\\), so gibt es kein \\(T\\): Die Kurve schließt sich nie, und bei zwei Armen kommt sie mit der Zeit jedem Punkt des Rings zwischen \\(|A_1 - A_2|\\) und \\(A_1 + A_2\\) beliebig nahe."
+ },
+ "226b4bdfff28": {
+  "src": "Hence \\(|z|\\) swings between \\(|A_1 - A_2|\\), arms opposed, and \\(A_1 + A_2\\), arms in line, and it can reach zero only when the arms are equal. The <em>Trefoil</em>, with arms 1 and 0.5, therefore never comes closer to the centre than 0.5 and never goes further than 1.5.",
+  "tr": "Also schwankt \\(|z|\\) zwischen \\(|A_1 - A_2|\\), Arme gegeneinander, und \\(A_1 + A_2\\), Arme in einer Linie, und null kann es nur bei gleich langen Armen erreichen. Das <em>Kleeblatt</em> mit den Armen 1 und 0,5 kommt der Mitte daher nie näher als 0,5 und entfernt sich nie weiter als 1,5."
  },
  "247d18609f63": {
   "src": "Arms spinning on the tips of other arms. Add rotating complex numbers tip to tail and the last tip draws roses, beats and flowers; play a song and the bass makes the arms breathe.",
@@ -115,6 +147,10 @@
   "src": "Each cosine swings evenly about zero, so over one period, or over a long time, it averages to zero, provided its frequency \\(\\omega_j - \\omega_k\\) is not zero. Only the squares survive:",
   "tr": "Jeder Kosinus schwingt gleichmäßig um null, daher mittelt er sich über eine Periode oder über eine lange Zeit zu null, sofern seine Frequenz \\(\\omega_j - \\omega_k\\) nicht null ist. Nur die Quadrate bleiben übrig:"
  },
+ "3031d32c6503": {
+  "src": "If all these factors happen to be equal, say to \\(e^{i\\beta}\\), we may pull the common factor out of the sum, and the later curve is the old one turned by the angle \\(\\beta\\). The factors are equal when every difference \\((\\omega_j - \\omega_k)\\,\\tau\\) is a multiple of \\(2\\pi\\), which first happens at \\(\\tau = 2\\pi/M\\) with \\(M = \\gcd(\\omega_2 - \\omega_1, \\dots, \\omega_N - \\omega_1)\\). The turn is then \\(\\beta = \\omega_1\\tau = 2\\pi\\,\\omega_1/M\\). Write \\(\\omega_1/M = p/q\\) as a fraction in lowest terms. Each wait turns the curve by \\(2\\pi p/q\\), and since \\(p\\) and \\(q\\) share no factor, repeated waits reach every multiple of \\(2\\pi/q\\). Hence the curve maps onto itself under these turns: it has \\(q\\)-<em>fold symmetry</em>, which the <em>Symmetry</em> readout shows.",
+  "tr": "Sind zufällig alle diese Faktoren gleich, etwa gleich \\(e^{i\\beta}\\), so dürfen wir den gemeinsamen Faktor aus der Summe ziehen, und die spätere Kurve ist die alte, um den Winkel \\(\\beta\\) gedreht. Die Faktoren sind gleich, wenn jede Differenz \\((\\omega_j - \\omega_k)\\,\\tau\\) ein Vielfaches von \\(2\\pi\\) ist, was erstmals bei \\(\\tau = 2\\pi/M\\) geschieht, mit \\(M = \\gcd(\\omega_2 - \\omega_1, \\dots, \\omega_N - \\omega_1)\\). Die Drehung ist dann \\(\\beta = \\omega_1\\tau = 2\\pi\\,\\omega_1/M\\). Schreibe \\(\\omega_1/M = p/q\\) als gekürzten Bruch. Jedes Warten dreht die Kurve um \\(2\\pi p/q\\), und da \\(p\\) und \\(q\\) keinen Faktor gemeinsam haben, erreicht man durch wiederholtes Warten jedes Vielfache von \\(2\\pi/q\\). Also geht die Kurve unter diesen Drehungen in sich über: Sie hat <em>\\(q\\)-zählige Symmetrie</em>, die die Anzeige <em>Symmetrie</em> zeigt."
+ },
  "305a8c0152c1": {
   "src": "<span>5</span>When the curve closes&nbsp;★",
   "tr": "<span>5</span>Wann sich die Kurve schließt&nbsp;★"
@@ -122,6 +158,18 @@
  "30f1168f9f12": {
   "src": "Audio · Auto Dance",
   "tr": "Audio · Auto-Tanz"
+ },
+ "313a9b838fed": {
+  "src": "Picture a fairground ride: a long arm turns slowly, and at its end a car spins quickly on a short arm of its own.",
+  "tr": "Stell dir ein Karussell auf dem Jahrmarkt vor: Ein langer Arm dreht sich langsam, und an seinem Ende kreist eine Gondel schnell an einem eigenen kurzen Arm."
+ },
+ "31af486e3b12": {
+  "src": "and the arrow to \\((-y, x)\\) is indeed the arrow to \\((x, y)\\) turned by \\(90^\\circ\\): what reached to the right now reaches up, and what reached up now reaches to the left. Two quarter turns make a half turn, which points the arrow backwards. That is all \\(i^2 = -1\\) says, and there is nothing imaginary about it.",
+  "tr": "und der Pfeil nach \\((-y, x)\\) ist tatsächlich der um \\(90^\\circ\\) gedrehte Pfeil nach \\((x, y)\\): Was nach rechts reichte, reicht nun nach oben, und was nach oben reichte, reicht nun nach links. Zwei Vierteldrehungen ergeben eine halbe, die den Pfeil nach hinten zeigen lässt. Mehr sagt \\(i^2 = -1\\) nicht, und nichts daran ist imaginär."
+ },
+ "32501436d568": {
+  "src": "What if the two lengths differ? Then the two arms and the line from the centre to the pen form a triangle. Its angle at the joint is \\(\\pi\\) minus the angle \\(\\alpha\\) between the arms. The law of cosines gives \\(|z|^2 = A_1^2 + A_2^2 - 2A_1A_2\\cos(\\pi - \\alpha)\\), and since \\(\\cos(\\pi - \\alpha) = -\\cos\\alpha\\) the minus turns into a plus, with \\(\\alpha = (\\omega_1 - \\omega_2)\\,t + \\varphi_1 - \\varphi_2\\):",
+  "tr": "Und wenn die beiden Längen verschieden sind? Dann bilden die zwei Arme und die Strecke von der Mitte zum Stift ein Dreieck. Sein Winkel am Gelenk ist \\(\\pi\\) minus der Winkel \\(\\alpha\\) zwischen den Armen. Der Kosinussatz ergibt \\(|z|^2 = A_1^2 + A_2^2 - 2A_1A_2\\cos(\\pi - \\alpha)\\), und wegen \\(\\cos(\\pi - \\alpha) = -\\cos\\alpha\\) wird aus dem Minus ein Plus, mit \\(\\alpha = (\\omega_1 - \\omega_2)\\,t + \\varphi_1 - \\varphi_2\\):"
  },
  "33612df0f53f": {
   "src": "After \\(m\\) frames the gap has shrunk by \\((1-\\alpha)^m\\). This is a first-order low-pass filter with a time constant of \\(-1/\\ln(1-\\alpha)\\) frames: 12.0 frames, \\(0.20\\ \\mathrm{s}\\) at 60 frames per second, for \\(\\alpha = 0.08\\), and the gap falls below 1 % after 56 frames. The curves drawn in between are point-by-point blends of the old and the new curve. For a change of radius they are exactly the curves of in-between radii, because (6) is linear in each \\(A_k\\); for a change of frequency or phase they are blends that no in-between setting would draw. If the number of samples changes there is nothing to blend, and the new curve appears at once. With <em>Smooth morphing</em> off, \\(\\alpha = 1\\) and every change is immediate.",
@@ -134,6 +182,10 @@
  "341bc107acc0": {
   "src": "Draw one full period",
   "tr": "Eine volle Periode zeichnen"
+ },
+ "369651a43381": {
+  "src": "Because (6) gives the pen’s position at any time directly, nothing is integrated. Every frame the clock advances \\(t\\) by \\(\\Delta t \\cdot s\\), where \\(\\Delta t\\) is the real time since the previous frame, capped at \\(50\\ \\mathrm{ms}\\) so that a tab coming back from the background does not jump, and \\(s\\) is the <em>Speed</em> slider, from 0 to 4, multiplied by a factor from the music when Auto Dance is on (section 8). The page then reads \\(N\\) cosines and \\(N\\) sines from a table of 65 536 angles of one turn, computed once on Kaggle, with a straight line between two rows. No error builds up from frame to frame: every point drawn is \\(z(t)\\) within \\(10^{-7}\\) of the arms’ total length, and the rounding of an angle \\(\\omega_k t\\) stays below \\(10^{-11}\\ \\mathrm{rad}\\) even for \\(\\omega = 32\\ \\mathrm{rad/s}\\) after \\(1000\\ \\mathrm{s}\\).",
+  "tr": "Da (6) die Lage des Stifts zu jeder Zeit unmittelbar liefert, wird nichts integriert. Bei jedem Bild schreitet die Uhr \\(t\\) um \\(\\Delta t \\cdot s\\) voran, wobei \\(\\Delta t\\) die reale Zeit seit dem vorigen Bild ist, begrenzt auf \\(50\\ \\mathrm{ms}\\), damit ein Tab, der aus dem Hintergrund zurückkehrt, nicht springt, und \\(s\\) der Regler <em>Geschwindigkeit</em> ist, von 0 bis 4, multipliziert mit einem Faktor aus der Musik, wenn Auto-Tanz eingeschaltet ist (Abschnitt 8). Die Seite liest dann \\(N\\) Kosinusse und \\(N\\) Sinusse aus einer Tabelle mit 65 536 Winkeln einer Umdrehung, einmal auf Kaggle berechnet, mit einer geraden Linie zwischen zwei Zeilen. Von Bild zu Bild baut sich kein Fehler auf: Jeder gezeichnete Punkt ist \\(z(t)\\) auf \\(10^{-7}\\) der Gesamtlänge der Arme genau, und die Rundung eines Winkels \\(\\omega_k t\\) bleibt unter \\(10^{-11}\\ \\mathrm{rad}\\), selbst für \\(\\omega = 32\\ \\mathrm{rad/s}\\) nach \\(1000\\ \\mathrm{s}\\)."
  },
  "372ad5bd26e3": {
   "src": "<span class=\"psec__n\">04</span>Two arms: roses and beats",
@@ -155,6 +207,10 @@
   "src": "<em>Period and symmetry</em>: integer gcds of \\(\\mathrm{round}(100\\,\\omega_k)\\) by Euclid’s algorithm, recomputed whenever a card changes. Circles with \\(A = 0\\) are left out, since they draw nothing.",
   "tr": "<em>Periode und Symmetrie</em>: ganzzahlige größte gemeinsame Teiler von \\(\\mathrm{round}(100\\,\\omega_k)\\) nach dem euklidischen Algorithmus, neu berechnet, sobald sich eine Karte ändert. Kreise mit \\(A = 0\\) bleiben weg, da sie nichts zeichnen."
  },
+ "3a3b92548213": {
+  "src": "The last step is (3) used twice. \\(e^{iu} = \\cos u + i\\sin u\\) and \\(e^{-iu} = \\cos u - i\\sin u\\), so in the sum the upward parts cancel and \\(e^{iu} + e^{-iu} = 2\\cos u\\). Read (8) as one arrow that turns at the average rate \\(\\bar\\omega\\) while its length \\(2A\\cos(\\Delta\\omega\\,t/2)\\) swells and shrinks. The cosine itself runs at half the difference rate, but we see its size, which peaks at the crest and again at the trough, so the length rises and falls at the full difference rate. Which of the two motions is the fast one decides what you see.",
+  "tr": "Der letzte Schritt ist zweimal (3). \\(e^{iu} = \\cos u + i\\sin u\\) und \\(e^{-iu} = \\cos u - i\\sin u\\), in der Summe heben sich die senkrechten Teile auf und \\(e^{iu} + e^{-iu} = 2\\cos u\\). Lies (8) als einen Pfeil, der mit der mittleren Rate \\(\\bar\\omega\\) dreht, während seine Länge \\(2A\\cos(\\Delta\\omega\\,t/2)\\) an- und abschwillt. Der Kosinus selbst läuft mit der halben Differenzrate, wir sehen aber seinen Betrag, der im Wellenberg und noch einmal im Wellental am größten ist, sodass die Länge mit der vollen Differenzrate steigt und fällt. Welche der beiden Bewegungen die schnelle ist, entscheidet, was du siehst."
+ },
  "3b079b63943f": {
   "src": "This is the <em>rose</em>, or rhodonea. For a whole number \\(n\\) it has \\(n\\) petals if \\(n\\) is odd and \\(2n\\) if \\(n\\) is even; a negative \\(r\\) is drawn on the opposite side of the centre, which is how an odd \\(n\\) manages with \\(n\\) petals: since \\(\\cos n(\\theta+\\pi) = (-1)^n\\cos n\\theta,\\) for odd \\(n\\) the second half-turn retraces the petals of the first, and for even \\(n\\) it adds \\(n\\) new ones. The three rose presets are built from (9). <em>3-petal rose</em> has \\(\\omega = 4\\) and \\(-2\\ \\mathrm{rad/s}\\), so \\(\\bar\\omega = 1\\), \\(\\Delta\\omega = 6\\) and \\(n = 3\\). <em>4-petal rose</em> has \\(\\omega = 3, -1\\), so \\(n = 2\\) and four petals. <em>8-petal rose</em> has \\(\\omega = 5, -3\\), so \\(n = 4\\) and eight petals. Their phases, \\(-\\pi/2\\) and \\(+\\pi/2\\), change the cosine in (8) into a sine, which only turns the rose by \\(\\pi/(2n)\\) about the centre. The pen passes through the centre once for every petal.",
   "tr": "Das ist die <em>Rose</em>, oder Rhodonea. Für eine ganze Zahl \\(n\\) hat sie \\(n\\) Blütenblätter, wenn \\(n\\) ungerade ist, und \\(2n\\), wenn \\(n\\) gerade ist; ein negatives \\(r\\) wird auf der gegenüberliegenden Seite des Mittelpunkts gezeichnet, und so kommt ein ungerades \\(n\\) mit \\(n\\) Blütenblättern aus: Da \\(\\cos n(\\theta+\\pi) = (-1)^n\\cos n\\theta,\\) wiederholt für ungerades \\(n\\) der zweite Halbumlauf die Blütenblätter des ersten, und für gerades \\(n\\) fügt er \\(n\\) neue hinzu. Die drei Rosen-Voreinstellungen sind aus (9) aufgebaut. <em>3-blättrige Rose</em> hat \\(\\omega = 4\\) und \\(-2\\ \\mathrm{rad/s}\\), also \\(\\bar\\omega = 1\\), \\(\\Delta\\omega = 6\\) und \\(n = 3\\). <em>4-blättrige Rose</em> hat \\(\\omega = 3, -1\\), also \\(n = 2\\) und vier Blütenblätter. <em>8-blättrige Rose</em> hat \\(\\omega = 5, -3\\), also \\(n = 4\\) und acht Blütenblätter. Ihre Phasen \\(-\\pi/2\\) und \\(+\\pi/2\\) verwandeln den Kosinus in (8) in einen Sinus, der die Rose nur um \\(\\pi/(2n)\\) um den Mittelpunkt dreht. Der Stift durchläuft den Mittelpunkt einmal für jedes Blütenblatt."
@@ -162,6 +218,10 @@
  "3cbd3dd898b3": {
   "src": "Drop an audio file here, or click to choose",
   "tr": "Audiodatei hier ablegen oder klicken, um eine Datei auszuwählen"
+ },
+ "3e2e74e8370d": {
+  "src": "Move a slider while the <em>Final shape</em> view is open and the curve does not jump, it flows. The page computes the new samples \\(q_i\\) at once, but the points \\(p_i\\) it draws only move the fraction \\(\\alpha\\) of the remaining way in each frame, \\(\\alpha\\) being the <em>Morph rate</em> (0.02 to 0.35, default 0.08). One step leaves the gap \\(p_i + \\alpha(q_i - p_i) - q_i = (1-\\alpha)(p_i - q_i)\\), and \\(m\\) steps multiply by that factor \\(m\\) times:",
+  "tr": "Bewege einen Regler, während die Ansicht <em>Endform</em> offen ist, und die Kurve springt nicht, sie fließt. Die Seite berechnet die neuen Punkte \\(q_i\\) sofort, aber die Punkte \\(p_i\\), die sie zeichnet, legen in jedem Bild nur den Anteil \\(\\alpha\\) des restlichen Weges zurück; \\(\\alpha\\) ist die <em>Morph-Rate</em> (0,02 bis 0,35, Vorgabe 0,08). Ein Schritt lässt die Lücke \\(p_i + \\alpha(q_i - p_i) - q_i = (1-\\alpha)(p_i - q_i)\\), und \\(m\\) Schritte multiplizieren \\(m\\)-mal mit diesem Faktor:"
  },
  "3e3bef1dbc35": {
   "src": "rises and falls once every \\(2\\pi/|\\Delta\\omega| = 6.28\\ \\mathrm{s}\\). Figure 3 shows the shadow \\(\\mathrm{Re}\\,z(t)\\), which is what an oscilloscope would show, inside this envelope. Two tuning forks at \\(440\\) and \\(442\\ \\mathrm{Hz}\\) do the same with sound: the air pressure at your ear is the sum of two oscillations, and the loudness swells and dies twice a second, at the difference of the two frequencies. Musicians tune by slowing the beats until they vanish.",
@@ -207,6 +267,22 @@
   "src": "<span>9</span>What the model leaves out",
   "tr": "<span>9</span>Was das Modell weglässt"
  },
+ "4b1662bbc0fb": {
+  "src": "We need a way to write an arrow as a number. Mark a point in the plane by the arrow that reaches it from the origin and write \\(z = x + iy\\): \\(x\\) says how far the arrow reaches to the right, \\(y\\) how far up, and the letter \\(i\\) is only the label “upwards”. Walking along one arrow and then along a second ends where their sum points, so \\((x_1 + iy_1) + (x_2 + iy_2) = (x_1 + x_2) + i\\,(y_1 + y_2)\\): arrows add like displacements.",
+  "tr": "Wir brauchen eine Art, einen Pfeil als Zahl zu schreiben. Markiere einen Punkt der Ebene durch den Pfeil, der ihn vom Ursprung aus erreicht, und schreibe \\(z = x + iy\\): \\(x\\) sagt, wie weit der Pfeil nach rechts reicht, \\(y\\), wie weit nach oben, und der Buchstabe \\(i\\) ist nur das Etikett „nach oben“. Geht man einen Pfeil entlang und dann einen zweiten, so landet man dort, wohin ihre Summe zeigt, also \\((x_1 + iy_1) + (x_2 + iy_2) = (x_1 + x_2) + i\\,(y_1 + y_2)\\): Pfeile addieren sich wie Verschiebungen."
+ },
+ "4b94f88ee1fc": {
+  "src": "The partial sums \\(z_k = \\sum_{m \\le k} A_m\\,e^{i(\\omega_m t + \\varphi_m)}\\) are the joints of the chain (Figure 2), and the pen is the last one, \\(z = z_N\\). A sum does not care about the order of its terms, so swapping two cards changes the look of the chain but not one point of the curve. We should also be honest about what is missing. Real rods joined at their ends would tug at each other, and could never keep such independent rates without motors. Here each angle is simply prescribed. This is <em>kinematics</em>, motion without forces, and no mass appears anywhere.",
+  "tr": "Die Teilsummen \\(z_k = \\sum_{m \\le k} A_m\\,e^{i(\\omega_m t + \\varphi_m)}\\) sind die Gelenke der Kette (Abbildung 2), und der Stift ist das letzte, \\(z = z_N\\). Einer Summe ist die Reihenfolge der Glieder gleich, zwei Karten zu vertauschen ändert also das Aussehen der Kette, aber keinen Punkt der Kurve. Wir sollten auch ehrlich sagen, was fehlt. Echte Stangen, an den Enden verbunden, würden aneinander zerren und ohne Motoren nie so unabhängige Drehraten halten. Hier wird jeder Winkel einfach vorgegeben. Das ist <em>Kinematik</em>, Bewegung ohne Kräfte, und nirgends kommt eine Masse vor."
+ },
+ "4c2035814734": {
+  "src": "Each circle card on the page holds one triple \\((A_k, \\omega_k, \\varphi_k)\\): <em>Radius</em> \\(A\\) from 0 to 2, <em>Angular frequency</em> \\(\\omega\\) from \\(-32\\) to \\(32\\ \\mathrm{rad/s}\\) and <em>Phase</em> \\(\\varphi\\) from 0 to \\(6.28\\ \\mathrm{rad}\\), all in steps of 0.01. The lengths carry no unit, because the picture is scaled to fit (section 8), so only their ratios matter. The <em>Current formula</em> box prints (6) with the numbers of your cards.",
+  "tr": "Jede Kreiskarte der Seite hält ein Tripel \\((A_k, \\omega_k, \\varphi_k)\\): <em>Radius</em> \\(A\\) von 0 bis 2, <em>Kreisfrequenz</em> \\(\\omega\\) von \\(-32\\) bis \\(32\\ \\mathrm{rad/s}\\) und <em>Phase</em> \\(\\varphi\\) von 0 bis \\(6{,}28\\ \\mathrm{rad}\\), alle in Schritten von 0,01. Die Längen tragen keine Einheit, weil das Bild passend skaliert wird (Abschnitt 8), es zählen also nur ihre Verhältnisse. Der Kasten <em>Aktuelle Formel</em> zeigt (6) mit den Zahlen deiner Karten."
+ },
+ "4c628e409026": {
+  "src": "Two equal arms make a single arrow that turns at \\(\\bar\\omega\\) and has length \\(2A\\cos(\\Delta\\omega\\,t/2)\\). If the arms turn in opposite directions, \\(\\bar\\omega\\) is small and \\(\\Delta\\omega\\) large: the length pumps quickly while the direction creeps round, and the pen draws a <em>rose</em>. If they turn the same way at nearly the same rate, \\(\\bar\\omega\\) is large and \\(\\Delta\\omega\\) small: the direction spins quickly while the length changes slowly, and the pen draws <em>beats</em>.",
+  "tr": "Zwei gleiche Arme bilden einen einzigen Pfeil, der mit \\(\\bar\\omega\\) dreht und die Länge \\(2A\\cos(\\Delta\\omega\\,t/2)\\) hat. Drehen die Arme gegensinnig, ist \\(\\bar\\omega\\) klein und \\(\\Delta\\omega\\) groß: Die Länge pumpt schnell, während die Richtung langsam wandert, und der Stift zeichnet eine <em>Rose</em>. Drehen sie gleichsinnig mit fast gleicher Rate, ist \\(\\bar\\omega\\) groß und \\(\\Delta\\omega\\) klein: Die Richtung dreht schnell, während sich die Länge langsam ändert, und der Stift zeichnet <em>Schwebungen</em>."
+ },
  "4d489f63a077": {
   "src": "Press <em>3-petal rose</em>: the <em>Period</em> readout shows 3.14 s and <em>Symmetry</em> 3-fold. Click the <em>Angular frequency</em> slider of Circle 2 and press the left arrow key ten times, to \\(-2.10\\). Predict both readouts from (12) and from \\(\\omega_1/M\\) before you look; then press <em>Final shape</em>. The curve is a rose with 61 petals that closes after \\(62.83\\ \\mathrm{s}\\), drawn from 7000 samples. Repeat with \\(-2.50\\) (13 petals in \\(12.57\\ \\mathrm{s}\\)) and \\(-3.00\\) (7 petals in \\(6.28\\ \\mathrm{s}\\)), and check each petal count against \\(|\\omega_1 - \\omega_2|/g\\).",
   "tr": "Drücken Sie <em>3-blättrige Rose</em>: Die Anzeige <em>Periode</em> zeigt 3.14 s und <em>Symmetrie</em> 3-zählig. Klicken Sie auf den Regler <em>Kreisfrequenz</em> von Kreis 2 und drücken Sie zehnmal die Pfeiltaste nach links, bis \\(-2.10\\) erreicht ist. Sagen Sie beide Anzeigen aus (12) und aus \\(\\omega_1/M\\) voraus, bevor Sie hinschauen; drücken Sie dann <em>Endform</em>. Die Kurve ist eine Rose mit 61 Blütenblättern, die sich nach \\(62.83\\ \\mathrm{s}\\) schließt und aus 7000 Stützpunkten gezeichnet wird. Wiederholen Sie dies mit \\(-2.50\\) (13 Blütenblätter in \\(12.57\\ \\mathrm{s}\\)) und \\(-3.00\\) (7 Blütenblätter in \\(6.28\\ \\mathrm{s}\\)), und vergleichen Sie jede Blütenblattzahl mit \\(|\\omega_1 - \\omega_2|/g\\)."
@@ -222,6 +298,10 @@
  "51400ad21cb1": {
   "src": "Epicycle",
   "tr": "Epizykel"
+ },
+ "53c113a62fde": {
+  "src": "Whirl a stone on a string above your head. At every instant the stone flies sideways to the string; the string pulls, but the stone comes no closer and gets no further away. In arrows: the velocity is the position turned by a quarter turn. For a string of length 1, going round at unit rate,",
+  "tr": "Schleudere einen Stein an einer Schnur über deinem Kopf. In jedem Augenblick fliegt der Stein quer zur Schnur; die Schnur zieht, doch der Stein kommt weder näher noch weiter weg. In Pfeilen: Die Geschwindigkeit ist der Ort, um eine Vierteldrehung gedreht. Für eine Schnur der Länge 1, die mit der Winkelgeschwindigkeit eins umläuft,"
  },
  "548733d72f2a": {
   "src": "Current formula",
@@ -239,6 +319,10 @@
   "src": "Exercise 5.1 · on the figure above",
   "tr": "Übung 5.1 · zur Abbildung oben"
  },
+ "58d128cbf4b7": {
+  "src": "where \\(\\theta\\) plays the part of time. The velocity is at right angles to the arrow, so the length stays 1, and the speed, which equals that length, is 1 too. After a time \\(\\theta\\) the stone has therefore travelled a distance \\(\\theta\\) along the unit circle, which is an angle of \\(\\theta\\) radians, and it sits at \\(\\cos\\theta + i\\sin\\theta\\) (Figure 1). There is a second way to solve (2). A quantity that always grows at \\(k\\) times its own size, like money in an account with a fixed interest rate, is the exponential \\(e^{k\\theta}\\), because \\(\\mathrm{d}e^{k\\theta}/\\mathrm{d}\\theta = k\\,e^{k\\theta}\\) and \\(e^0 = 1\\). Our stone has \\(k = i\\). Two descriptions of one motion, with the same start, must agree:",
+  "tr": "wobei \\(\\theta\\) die Rolle der Zeit spielt. Die Geschwindigkeit steht senkrecht zum Pfeil, die Länge bleibt also 1, und die Bahngeschwindigkeit, die dieser Länge gleicht, ist auch 1. Nach der Zeit \\(\\theta\\) hat der Stein daher den Weg \\(\\theta\\) auf dem Einheitskreis zurückgelegt, das ist der Winkel \\(\\theta\\) im Bogenmaß, und er sitzt bei \\(\\cos\\theta + i\\sin\\theta\\) (Abbildung 1). Es gibt einen zweiten Weg, (2) zu lösen. Eine Größe, die stets mit dem \\(k\\)-fachen ihrer selbst wächst, wie Geld auf einem Konto mit festem Zins, ist die Exponentialfunktion \\(e^{k\\theta}\\), denn \\(\\mathrm{d}e^{k\\theta}/\\mathrm{d}\\theta = k\\,e^{k\\theta}\\) und \\(e^0 = 1\\). Unser Stein hat \\(k = i\\). Zwei Beschreibungen einer Bewegung mit demselben Start müssen übereinstimmen:"
+ },
  "5d12bd53552c": {
   "src": "Play",
   "tr": "Abspielen"
@@ -246,6 +330,10 @@
  "5ddc159084ae": {
   "src": "The mid band speeds up time: \\(\\Delta t\\) is multiplied by \\(1 + \\text{mid}\\cdot d_\\text{speed}\\), with \\(d_\\text{speed}\\) the <em>Speed drive</em>.",
   "tr": "Das Mitten-Band beschleunigt die Zeit: \\(\\Delta t\\) wird mit \\(1 + \\text{mid}\\cdot d_\\text{speed}\\) multipliziert, wobei \\(d_\\text{speed}\\) der <em>Tempo-Antrieb</em> ist."
+ },
+ "5e9c2bb7729e": {
+  "src": "And now the puzzle from Exercise 4.1. With two equal frequencies \\(\\Omega = 0\\), we may not divide by it, and the cross term in (14) does not oscillate at all. The readout still shows \\(\\sum A_k^2 = 2.42\\), but the pen stays at \\(|z| = 2.197\\) from the centre, whose square is \\(4.828\\). The readout simply does not apply there, and the page does not say so.",
+  "tr": "Und nun das Rätsel aus Aufgabe 4.1. Bei zwei gleichen Frequenzen ist \\(\\Omega = 0\\), wir dürfen nicht dadurch teilen, und das gemischte Glied in (14) schwingt überhaupt nicht. Die Anzeige zeigt weiter \\(\\sum A_k^2 = 2{,}42\\), der Stift bleibt aber bei \\(|z| = 2{,}197\\) von der Mitte, dessen Quadrat \\(4{,}828\\) ist. Die Anzeige gilt dort schlicht nicht, und die Seite sagt es nicht."
  },
  "5f12e48622fc": {
   "src": "R. P. Feynman, R. B. Leighton and M. Sands, <em>The Feynman Lectures on Physics</em>, Vol. I, Addison-Wesley, 1963: chapters 22 (Algebra, which ends with Euler’s formula) and 48 (Beats); free online edition: <a href=\"https://www.feynmanlectures.caltech.edu/I_22.html\">chapter 22</a>, <a href=\"https://www.feynmanlectures.caltech.edu/I_48.html\">chapter 48</a>.",
@@ -270,6 +358,10 @@
  "621ee068db69": {
   "src": "Final shape",
   "tr": "Endform"
+ },
+ "622c348a668a": {
+  "src": "Now bolt a second arm onto the tip of the first, a third onto the tip of the second, and so on up to \\(N\\) arms. Each arm turns about the moving tip below it, but it keeps its own rate as seen by us, not as seen from the arm that carries it. To find the pen we walk along the arms one after the other, and walking along arrows is adding them. Hence the pen sits at",
+  "tr": "Schraube nun einen zweiten Arm an die Spitze des ersten, einen dritten an die Spitze des zweiten und so fort bis zu \\(N\\) Armen. Jeder Arm dreht sich um die bewegte Spitze unter ihm, behält aber seine eigene Drehrate, wie wir sie sehen, nicht wie sie vom tragenden Arm aus erscheint. Um den Stift zu finden, gehen wir die Arme nacheinander ab, und Pfeile abgehen heißt sie addieren. Der Stift sitzt daher bei"
  },
  "62abc4b47858": {
   "src": "bass",
@@ -299,6 +391,10 @@
   "src": "View",
   "tr": "Ansicht"
  },
+ "6a31db63fc66": {
+  "src": "Press <em>Beating pair</em> and leave <em>Speed</em> at 1.00×, so that one second of phasor time is one second on your clock. The \\(|z(t)|\\) readout starts at 2.197, falls to zero near \\(t = 3.04\\ \\mathrm{s}\\) (the caption under the figure shows \\(t\\)) and is back near 2.2 at \\(6.18\\ \\mathrm{s}\\). Now set the <em>Angular frequency</em> of Circle 2 to 5.50. Predict the new beat period from (10) before you look, then time it with the clock in the caption: it should be \\(12.57\\ \\mathrm{s}\\). Finally set it to 5.00, equal to Circle 1. The beats vanish, \\(|z|\\) stays at 2.197 and the pen runs round a plain circle. Keep an eye on the \\(\\langle|z|^2\\rangle\\) readout then: it is wrong, and section 6 explains why.",
+  "tr": "Drücke <em>Schwebungspaar</em> und lass <em>Tempo</em> auf 1,00×, sodass eine Sekunde Zeigerzeit eine Sekunde auf deiner Uhr ist. Die Anzeige \\(|z(t)|\\) beginnt bei 2,197, fällt um \\(t = 3{,}04\\ \\mathrm{s}\\) auf null (die Bildunterschrift der Figur zeigt \\(t\\)) und ist bei \\(6{,}18\\ \\mathrm{s}\\) wieder nahe 2,2. Stelle nun die <em>Kreisfrequenz</em> von Kreis 2 auf 5,50. Sage die neue Schwebungsperiode aus (10) voraus, bevor du hinschaust, und stoppe sie dann mit der Uhr in der Unterschrift: Es sollten \\(12{,}57\\ \\mathrm{s}\\) sein. Stelle sie zuletzt auf 5,00, gleich Kreis 1. Die Schwebungen verschwinden, \\(|z|\\) bleibt bei 2,197 und der Stift läuft auf einem schlichten Kreis. Behalte dann die Anzeige \\(\\langle|z|^2\\rangle\\) im Auge: Sie ist falsch, und Abschnitt 6 erklärt, warum."
+ },
  "6bdb5557b422": {
   "src": "where \\(\\gcd\\) is the largest \\(g\\) for which every \\(\\omega_k/g\\) is a whole number. The 3-petal rose has \\(g = \\gcd(4, 2) = 2\\ \\mathrm{rad/s}\\) and closes after \\(\\pi\\ \\mathrm{s} = 3.14\\ \\mathrm{s}\\); every other preset has \\(g = 1\\ \\mathrm{rad/s}\\) and closes after \\(6.28\\ \\mathrm{s}\\). If two frequencies have an irrational ratio, such as \\(1\\) and \\(\\sqrt2\\ \\mathrm{rad/s}\\), no \\(T\\) exists: the curve never closes, and with two arms it passes, given time, as close as you like to every point of the ring between \\(|A_1 - A_2|\\) and \\(A_1 + A_2\\).",
   "tr": "wobei \\(\\gcd\\) das größte \\(g\\) ist, für das jedes \\(\\omega_k/g\\) eine ganze Zahl ist. Die 3-blättrige Rose hat \\(g = \\gcd(4, 2) = 2\\ \\mathrm{rad/s}\\) und schließt sich nach \\(\\pi\\ \\mathrm{s} = 3.14\\ \\mathrm{s}\\); jede andere Voreinstellung hat \\(g = 1\\ \\mathrm{rad/s}\\) und schließt sich nach \\(6.28\\ \\mathrm{s}\\). Haben zwei Frequenzen ein irrationales Verhältnis, etwa \\(1\\) und \\(\\sqrt2\\ \\mathrm{rad/s}\\), so existiert kein \\(T\\): Die Kurve schließt sich nie, und mit zwei Armen kommt sie bei genügend Zeit jedem Punkt des Rings zwischen \\(|A_1 - A_2|\\) und \\(A_1 + A_2\\) beliebig nahe."
@@ -315,6 +411,10 @@
   "src": "Now let both arms turn the same way at nearly the same rate. The <em>Beating pair</em> preset has \\(A = 1.1\\), \\(\\omega = 5\\) and \\(6\\ \\mathrm{rad/s}\\), and phases \\(0\\) and \\(0.1\\ \\mathrm{rad}\\). Its arrow spins at \\(\\bar\\omega = 5.5\\ \\mathrm{rad/s}\\), once every \\(1.14\\ \\mathrm{s}\\), while its length, by (8) with the phases put back,",
   "tr": "Nun lassen wir beide Arme in dieselbe Richtung und fast gleich schnell umlaufen. Die Voreinstellung <em>Schwebungspaar</em> hat \\(A = 1.1\\), \\(\\omega = 5\\) und \\(6\\ \\mathrm{rad/s}\\) und die Phasen \\(0\\) und \\(0.1\\ \\mathrm{rad}\\). Ihr Pfeil dreht sich mit \\(\\bar\\omega = 5.5\\ \\mathrm{rad/s}\\), einmal in \\(1.14\\ \\mathrm{s}\\), während seine Länge nach (8), mit den wieder eingesetzten Phasen,"
  },
+ "6fc1ebcf3211": {
+  "src": "How fast is the pen? For one arm we differentiate: \\(e^{i\\omega t}\\) is (3) at the angle \\(\\omega t\\), and by the chain rule with (2) its rate of change is \\(i\\omega\\,e^{i\\omega t}\\). The derivative of a sum is the sum of the derivatives, hence",
+  "tr": "Wie schnell ist der Stift? Für einen Arm leiten wir ab: \\(e^{i\\omega t}\\) ist (3) beim Winkel \\(\\omega t\\), und nach der Kettenregel mit (2) ist seine Änderungsrate \\(i\\omega\\,e^{i\\omega t}\\). Die Ableitung einer Summe ist die Summe der Ableitungen, also"
+ },
  "6ffeca30a21c": {
   "src": "T. S. Kuhn, <em>The Copernican Revolution</em>, Harvard University Press, 1957 (<a href=\"https://www.hup.harvard.edu/books/9780674171039\">publisher’s page</a>): chapter 2 (the problem of the planets: deferents and epicycles).",
   "tr": "T. S. Kuhn, <em>The Copernican Revolution</em>, Harvard University Press, 1957 (<a href=\"https://www.hup.harvard.edu/books/9780674171039\">Seite des Verlags</a>): Kapitel 2 (das Problem der Planeten: Deferenten und Epizykel)."
@@ -326,6 +426,10 @@
  "710bff312d6a": {
   "src": "The time (12) brings every arm back to where it started, so it surely brings the pen back; but the pen can come back sooner when arms cancel. Two arms with the same frequency act as a single arm, their sum, and if that sum is zero they draw nothing at all. For example, \\(e^{it} - e^{it} + e^{2it} = e^{2it}\\) repeats after \\(\\pi\\ \\mathrm{s}\\), although its listed frequencies, \\(1\\) and \\(2\\ \\mathrm{rad/s}\\), give \\(T = 2\\pi\\ \\mathrm{s}\\). So to find the pen’s own shortest period, first add up the arms that share a frequency and drop any sum that vanishes. The <em>Period</em> readout skips this step: it uses every listed arm with \\(A &gt; 0\\).",
   "tr": "Die Zeit aus (12) bringt jeden Arm an seinen Ausgangspunkt zurück, also bringt sie sicher auch den Stift zurück; der Stift kann aber früher zurückkehren, wenn sich Arme gegenseitig aufheben. Zwei Arme mit derselben Frequenz wirken wie ein einziger Arm, nämlich ihre Summe, und ist diese Summe null, zeichnen sie überhaupt nichts. Zum Beispiel wiederholt sich \\(e^{it} - e^{it} + e^{2it} = e^{2it}\\) nach \\(\\pi\\ \\mathrm{s}\\), obwohl seine aufgelisteten Frequenzen \\(1\\) und \\(2\\ \\mathrm{rad/s}\\) \\(T = 2\\pi\\ \\mathrm{s}\\) ergeben. Um die eigene kürzeste Periode des Stifts zu finden, addiert man daher zuerst die Arme mit gleicher Frequenz und streicht jede Summe, die verschwindet. Die Anzeige <em>Periode</em> überspringt diesen Schritt: Sie verwendet jeden aufgelisteten Arm mit \\(A &gt; 0\\)."
+ },
+ "714d8a1916d7": {
+  "src": "This curve is the <em>rose</em>, or rhodonea. For a whole number \\(n\\) it has \\(n\\) petals if \\(n\\) is odd and \\(2n\\) if \\(n\\) is even, which looks odd at first. The reason is that a negative \\(r\\) is drawn on the opposite side of the centre, and \\(\\cos n(\\theta+\\pi) = (-1)^n\\cos n\\theta\\): for odd \\(n\\) the second half-turn lands on the petals already drawn, and for even \\(n\\) it adds \\(n\\) new ones. The three rose presets are built from (9). <em>3-petal rose</em> has \\(\\omega = 4\\) and \\(-2\\ \\mathrm{rad/s}\\), so \\(\\bar\\omega = 1\\), \\(\\Delta\\omega = 6\\) and \\(n = 3\\). <em>4-petal rose</em> has \\(\\omega = 3, -1\\), so \\(n = 2\\) and four petals. <em>8-petal rose</em> has \\(\\omega = 5, -3\\), so \\(n = 4\\) and eight petals. Their phases, \\(-\\pi/2\\) and \\(+\\pi/2\\), turn the cosine in (8) into a sine, which only rotates the rose by \\(\\pi/(2n)\\). The pen passes through the centre once for every petal.",
+  "tr": "Diese Kurve ist die <em>Rose</em>, auch Rhodonea. Für ganzzahliges \\(n\\) hat sie \\(n\\) Blätter, wenn \\(n\\) ungerade ist, und \\(2n\\), wenn \\(n\\) gerade ist, was zunächst seltsam aussieht. Der Grund: Ein negatives \\(r\\) wird auf der gegenüberliegenden Seite der Mitte gezeichnet, und \\(\\cos n(\\theta+\\pi) = (-1)^n\\cos n\\theta\\): Bei ungeradem \\(n\\) fällt die zweite Halbdrehung auf die schon gezeichneten Blätter, bei geradem \\(n\\) kommen \\(n\\) neue hinzu. Die drei Rosenvorgaben sind aus (9) gebaut. <em>3-blättrige Rose</em> hat \\(\\omega = 4\\) und \\(-2\\ \\mathrm{rad/s}\\), also \\(\\bar\\omega = 1\\), \\(\\Delta\\omega = 6\\) und \\(n = 3\\). <em>4-blättrige Rose</em> hat \\(\\omega = 3, -1\\), also \\(n = 2\\) und vier Blätter. <em>8-blättrige Rose</em> hat \\(\\omega = 5, -3\\), also \\(n = 4\\) und acht Blätter. Ihre Phasen \\(-\\pi/2\\) und \\(+\\pi/2\\) machen aus dem Kosinus in (8) einen Sinus, was die Rose nur um \\(\\pi/(2n)\\) dreht. Der Stift läuft für jedes Blatt einmal durch die Mitte."
  },
  "71cbcadb3062": {
   "src": "This is a <em>phasor</em>. The radius \\(A \\ge 0\\) is its length. The angular frequency \\(\\omega\\), in \\(\\mathrm{rad/s}\\), is how fast it turns, counter-clockwise for \\(\\omega > 0\\) and clockwise for \\(\\omega &lt; 0\\); one turn takes \\(2\\pi/|\\omega|\\). The phase \\(\\varphi\\) is its angle at \\(t = 0\\). Seen edge-on, the turning arrow is an oscillation: its shadow on the real axis, \\(A\\cos(\\omega t + \\varphi)\\), moves back and forth like a mass on a spring. That is why a single phasor can stand for an alternating voltage, a sound wave or a swinging pendulum: the circle carries the oscillation, plus a copy a quarter period behind it in the imaginary part.",
@@ -391,6 +495,10 @@
   "src": "Randomise",
   "tr": "Zufällig wählen"
  },
+ "826a9438ad72": {
+  "src": "Now average over one period \\(T\\). The squares do not move. For a cosine with a rate \\(\\Omega = \\omega_j - \\omega_k \\ne 0\\) and a phase \\(\\delta\\),\\[\\frac1T\\int_0^T\\cos(\\Omega t + \\delta)\\,\\mathrm{d}t = \\frac{\\sin(\\Omega T + \\delta) - \\sin\\delta}{\\Omega T} = 0 ,\\]because \\(\\Omega T\\) is a whole number of turns: the cosine spends as much above zero as below. Only the squares survive,",
+  "tr": "Nun mitteln wir über eine Periode \\(T\\). Die Quadrate ändern sich nicht. Für einen Kosinus mit der Rate \\(\\Omega = \\omega_j - \\omega_k \\ne 0\\) und der Phase \\(\\delta\\) gilt\\[\\frac1T\\int_0^T\\cos(\\Omega t + \\delta)\\,\\mathrm{d}t = \\frac{\\sin(\\Omega T + \\delta) - \\sin\\delta}{\\Omega T} = 0 ,\\]weil \\(\\Omega T\\) eine ganze Zahl von Umdrehungen ist: Der Kosinus verbringt über null so viel wie unter null. Nur die Quadrate bleiben,"
+ },
  "82d4a085e86b": {
   "src": "Fig. 7",
   "tr": "Abb. 7"
@@ -418,6 +526,18 @@
  "90bd85dced12": {
   "src": "E. Hecht, <em>Optics</em>, 5th edition, Pearson, 2017 (<a href=\"https://www.pearson.com/en-ca/subject-catalog/p/optics/P200000006793\">publisher’s page</a>): chapter 7 (the superposition of waves: adding phasors in 7.1, waves of different frequency in 7.2).",
   "tr": "E. Hecht, <em>Optics</em>, 5. Auflage, Pearson, 2017 (<a href=\"https://www.pearson.com/en-ca/subject-catalog/p/optics/P200000006793\">Seite des Verlags</a>): Kapitel 7 (die Überlagerung von Wellen: Zeiger addieren in 7.1, Wellen verschiedener Frequenz in 7.2)."
+ },
+ "90d24cfc07f6": {
+  "src": "The sliders move in steps of \\(0.01\\ \\mathrm{rad/s}\\), so \\(100\\,\\omega_k\\) is always a whole number, and the page finds \\(g\\) exactly with Euclid’s algorithm: replace the larger of two integers by its remainder after division by the smaller, until nothing remains. Small changes can make the period long. Change the second arm of the 3-petal rose from \\(-2\\) to \\(-2.1\\ \\mathrm{rad/s}\\) and \\(g\\) drops to \\(0.1\\ \\mathrm{rad/s}\\), with \\(T = 62.83\\ \\mathrm{s}\\); change it to \\(-2.01\\) and \\(g = 0.01\\ \\mathrm{rad/s}\\), with \\(T = 628.32\\ \\mathrm{s}\\), more than ten minutes. For two arms the number of petals in one period, the times \\(|z|\\) swings out and back, is \\(|\\omega_1 - \\omega_2|/g\\): 3 for the 3-petal rose, 61 for \\(-2.1\\).",
+  "tr": "Die Regler bewegen sich in Schritten von \\(0{,}01\\ \\mathrm{rad/s}\\), also ist \\(100\\,\\omega_k\\) stets eine ganze Zahl, und die Seite findet \\(g\\) exakt mit dem euklidischen Algorithmus: Ersetze die größere zweier ganzer Zahlen durch ihren Rest bei Division durch die kleinere, bis nichts übrig bleibt. Kleine Änderungen können die Periode lang machen. Ändere den zweiten Arm der 3-blättrigen Rose von \\(-2\\) auf \\(-2{,}1\\ \\mathrm{rad/s}\\), und \\(g\\) fällt auf \\(0{,}1\\ \\mathrm{rad/s}\\), mit \\(T = 62{,}83\\ \\mathrm{s}\\); ändere ihn auf \\(-2{,}01\\), und \\(g = 0{,}01\\ \\mathrm{rad/s}\\), mit \\(T = 628{,}32\\ \\mathrm{s}\\), mehr als zehn Minuten. Bei zwei Armen ist die Zahl der Blätter in einer Periode, also wie oft \\(|z|\\) hinaus- und zurückschwingt, \\(|\\omega_1 - \\omega_2|/g\\): 3 bei der 3-blättrigen Rose, 61 bei \\(-2{,}1\\)."
+ },
+ "90ee1f0dabf1": {
+  "src": "<em>Live trail</em>: the pen position at the end of each frame, the newest <em>Trail length</em> of them (100 to 6000, default 2400, which is \\(40\\ \\mathrm{s}\\) at 60 frames per second), joined by straight segments. For the 3-petal rose at speed 1.00× and 60 frames per second the segments cut the true curve by at most \\(0.0007\\), 0.035 % of its radius; at 4.00×, with four times longer steps and hence sixteen times the error, by \\(0.011\\).",
+  "tr": "<em>Live-Spur</em>: die Stiftposition am Ende jedes Bildes, davon die neuesten <em>Spurlänge</em> viele (100 bis 6000, Vorgabe 2400, das sind \\(40\\ \\mathrm{s}\\) bei 60 Bildern pro Sekunde), durch gerade Stücke verbunden. Bei der 3-blättrigen Rose, Tempo 1,00× und 60 Bildern pro Sekunde schneiden die Stücke die wahre Kurve höchstens um \\(0{,}0007\\), 0,035 % ihres Radius; bei 4,00×, mit viermal längeren Schritten und daher sechzehnfachem Fehler, um \\(0{,}011\\)."
+ },
+ "913f4844ed26": {
+  "src": "The figure above is this machine with as many arms as you like. Each circle card sets one arm: how long it is, how fast it turns and at which angle it starts. The arms are joined tip to tail, and the tip of the last one, the <em>pen</em>, leaves the burgundy trail. The same mathematics run backwards takes any closed drawing apart into circles; that is Fig. 8.",
+  "tr": "Die Figur oben ist diese Maschine mit beliebig vielen Armen. Jede Kreiskarte stellt einen Arm ein: wie lang er ist, wie schnell er dreht und unter welchem Winkel er startet. Die Arme sind Spitze an Ende verbunden, und die Spitze des letzten, der <em>Stift</em>, hinterlässt die burgunderrote Spur. Rückwärts gelesen zerlegt dieselbe Mathematik jede geschlossene Zeichnung in Kreise; das ist Fig. 8."
  },
  "91a753a5bae1": {
   "src": "<em>Final shape</em>: the curve sampled at \\(n + 1\\) equally spaced times \\(t_i = i\\,T_\\text{span}/n\\), with 700 samples per \\(2\\pi\\ \\mathrm{s}\\), clamped to between 1500 and 12 000. With <em>Draw one full period</em> on, the span is the period (12), but at most \\(60\\times 2\\pi\\ \\mathrm{s} = 377\\ \\mathrm{s}\\), so a period of \\(628\\ \\mathrm{s}\\) is drawn only in part; with it off, the span is the <em>Span</em> slider, 1 to 24, times \\(2\\pi\\ \\mathrm{s}\\). Every preset gets \\(n = 1500\\).",
@@ -455,6 +575,18 @@
   "src": "The figure above is this machine with as many arms as you add. Each circle card sets one arm: how long it is, how fast it turns and where it starts. The arms are joined tip to tail, and the tip of the last one, the <em>pen</em>, leaves the burgundy trail. The same mathematics run backwards takes any closed drawing apart into circles; that is Fig. 8.",
   "tr": "Die Abbildung oben ist diese Maschine mit so vielen Armen, wie Sie hinzufügen. Jede Kreiskarte legt einen Arm fest: wie lang er ist, wie schnell er sich dreht und wo er beginnt. Die Arme sind aneinandergehängt, jeder sitzt an der Spitze des vorigen, und die Spitze des letzten, der <em>Stift</em>, hinterlässt die burgunderrote Spur. Dieselbe Mathematik rückwärts angewandt zerlegt jede geschlossene Zeichnung in Kreise; das ist Abb. 8."
  },
+ "968fe0800bdf": {
+  "src": "Sit in that car and feel what happens. You are carried once round the whole ride, smoothly and slowly, and at the same time you are flung round the little circle again and again. Where the two motions push you the same way you race; where the small circle runs against the big one you almost stand still for a moment, and you may even move backwards. A friend on the ground, watching your head, sees a big circle with small loops wound around it. That picture is all this figure is about, and our aim is to understand it well enough to say in advance what it will draw.",
+  "tr": "Setz dich in diese Gondel und spüre, was geschieht. Du wirst einmal, gleichmäßig und langsam, um die ganze Anlage getragen und dabei immer wieder um den kleinen Kreis geschleudert. Wo beide Bewegungen dich in dieselbe Richtung schieben, rast du; wo der kleine Kreis gegen den großen läuft, stehst du für einen Augenblick fast still und fährst vielleicht sogar rückwärts. Ein Freund am Boden, der deinen Kopf verfolgt, sieht einen großen Kreis, um den sich kleine Schleifen winden. Um dieses Bild geht es in der ganzen Figur, und wir wollen es so gut verstehen, dass wir vorher sagen können, was sie zeichnen wird."
+ },
+ "96b0e78f3e9c": {
+  "src": "<em>Period and symmetry</em>: Euclid’s algorithm on the integers \\(\\mathrm{round}(100\\,\\omega_k)\\), repeated whenever a card changes. Circles with \\(A = 0\\) are left out, since they draw nothing.",
+  "tr": "<em>Periode und Symmetrie</em>: der euklidische Algorithmus auf den ganzen Zahlen \\(\\mathrm{round}(100\\,\\omega_k)\\), wiederholt, sobald sich eine Karte ändert. Kreise mit \\(A = 0\\) bleiben außen vor, da sie nichts zeichnen."
+ },
+ "996f18a60be6": {
+  "src": "Now let both arms turn the same way at nearly the same rate. The <em>Beating pair</em> preset has \\(A = 1.1\\), \\(\\omega = 5\\) and \\(6\\ \\mathrm{rad/s}\\), and phases \\(0\\) and \\(0.1\\ \\mathrm{rad}\\). Picture two runners on a circular track, one slightly faster: for a while they run shoulder to shoulder, then they drift apart until they are on opposite sides, then the faster one catches up again. Side by side, the two arms make one long arrow; opposite, they cancel. The long arrow spins at \\(\\bar\\omega = 5.5\\ \\mathrm{rad/s}\\), once every \\(1.14\\ \\mathrm{s}\\), while its length, by (8) with the phases put back,",
+  "tr": "Nun sollen beide Arme gleichsinnig mit fast gleicher Rate drehen. Die Vorgabe <em>Schwebungspaar</em> hat \\(A = 1{,}1\\), \\(\\omega = 5\\) und \\(6\\ \\mathrm{rad/s}\\) und die Phasen \\(0\\) und \\(0{,}1\\ \\mathrm{rad}\\). Stell dir zwei Läufer auf einer Kreisbahn vor, einer etwas schneller: Eine Weile laufen sie Schulter an Schulter, dann driften sie auseinander, bis sie sich gegenüber sind, dann holt der schnellere wieder auf. Nebeneinander bilden die Arme einen langen Pfeil, gegenüber heben sie sich auf. Der lange Pfeil dreht mit \\(\\bar\\omega = 5{,}5\\ \\mathrm{rad/s}\\), einmal in \\(1{,}14\\ \\mathrm{s}\\), während seine Länge nach (8), mit den Phasen wieder eingesetzt,"
+ },
  "9aa907b8b68f": {
   "src": "In polar coordinates the pen is at the angle \\(\\theta = \\bar\\omega t\\) and the distance \\(r = 2A\\cos(\\Delta\\omega\\,t/2)\\) from the centre. Eliminating \\(t\\),",
   "tr": "In Polarkoordinaten steht der Stift beim Winkel \\(\\theta = \\bar\\omega t\\) und im Abstand \\(r = 2A\\cos(\\Delta\\omega\\,t/2)\\) vom Mittelpunkt. Wenn wir \\(t\\) eliminieren,"
@@ -475,6 +607,10 @@
   "src": "and the arrow to \\((-y, x)\\) is the arrow to \\((x, y)\\) turned by \\(90^\\circ\\). Two quarter turns make a half turn, which points the arrow backwards: that is all \\(i^2 = -1\\) says.",
   "tr": "und der Pfeil zu \\((-y, x)\\) ist der Pfeil zu \\((x, y)\\), um \\(90^\\circ\\) gedreht. Zwei Vierteldrehungen ergeben eine halbe Drehung, die den Pfeil in die Gegenrichtung zeigen lässt: Mehr sagt \\(i^2 = -1\\) nicht."
  },
+ "9d9fd0078bcd": {
+  "src": "Press <em>3-petal rose</em>: the <em>Period</em> readout shows 3.14 s and <em>Symmetry</em> 3-fold. Click the <em>Angular frequency</em> slider of Circle 2 and press the left arrow key ten times, to \\(-2.10\\). Predict both readouts from (12) and from \\(\\omega_1/M\\) before you look; then press <em>Final shape</em>. You get a rose with 61 petals that closes after \\(62.83\\ \\mathrm{s}\\), drawn from 7000 samples. Repeat with \\(-2.50\\) (13 petals in \\(12.57\\ \\mathrm{s}\\)) and \\(-3.00\\) (7 petals in \\(6.28\\ \\mathrm{s}\\)), and check each petal count against \\(|\\omega_1 - \\omega_2|/g\\).",
+  "tr": "Drücke <em>3-blättrige Rose</em>: Die Anzeige <em>Periode</em> zeigt 3,14 s und <em>Symmetrie</em> 3-zählig. Klicke auf den Regler <em>Kreisfrequenz</em> von Kreis 2 und drücke zehnmal die linke Pfeiltaste, bis \\(-2{,}10\\). Sage beide Anzeigen aus (12) und aus \\(\\omega_1/M\\) voraus, bevor du hinschaust; drücke dann <em>Endform</em>. Du bekommst eine Rose mit 61 Blättern, die sich nach \\(62{,}83\\ \\mathrm{s}\\) schließt, gezeichnet aus 7000 Stützpunkten. Wiederhole es mit \\(-2{,}50\\) (13 Blätter in \\(12{,}57\\ \\mathrm{s}\\)) und \\(-3{,}00\\) (7 Blätter in \\(6{,}28\\ \\mathrm{s}\\)) und prüfe jede Blätterzahl gegen \\(|\\omega_1 - \\omega_2|/g\\)."
+ },
  "9e253470c876": {
   "src": "Stop",
   "tr": "Stopp"
@@ -491,13 +627,25 @@
   "src": "Symmetry",
   "tr": "Symmetrie"
  },
+ "a40a711c98f1": {
+  "src": "Now hold an arm out to the right and swing it a quarter turn to the left, so that it points straight ahead. That quarter turn is what we want “times \\(i\\)” to mean. With the single rule \\(i^2 = -1\\),",
+  "tr": "Strecke nun einen Arm nach rechts aus und schwenke ihn eine Vierteldrehung nach links, sodass er geradeaus zeigt. Diese Vierteldrehung soll „mal \\(i\\)“ bedeuten. Mit der einen Regel \\(i^2 = -1\\) gilt"
+ },
  "a4ce3a9be794": {
   "src": "← All simulations",
   "tr": "← Alle Simulationen"
  },
+ "a51078cf2406": {
+  "src": "The screen counts pixels from its top left corner, downwards. We want the origin in the middle and the upward axis pointing up, hence a point \\(z = x + iy\\) is drawn at \\((c_x + s\\,x,\\ c_y - s\\,y)\\), with \\((c_x, c_y)\\) the centre of the canvas, the minus sign turning the picture the right way up, and the scale",
+  "tr": "Der Bildschirm zählt Pixel von seiner linken oberen Ecke aus, nach unten. Wir wollen den Ursprung in der Mitte und die senkrechte Achse nach oben, daher wird ein Punkt \\(z = x + iy\\) bei \\((c_x + s\\,x,\\ c_y - s\\,y)\\) gezeichnet, mit \\((c_x, c_y)\\) als Mitte der Zeichenfläche, wobei das Minuszeichen das Bild richtig herum dreht, und dem Maßstab"
+ },
  "a5da676a06bc": {
   "src": "Watch a fairground ride whose cars spin on the ends of a turning arm. Each rider’s head draws a big, slow circle with small, fast loops wound around it.",
   "tr": "Betrachten Sie ein Jahrmarktskarussell, dessen Wagen an den Enden eines sich drehenden Arms kreisen. Der Kopf jedes Fahrgasts beschreibt einen großen, langsamen Kreis, um den sich kleine, schnelle Schleifen winden."
+ },
+ "a638aeeba2f8": {
+  "src": "The idea is old. For about fourteen centuries, from Ptolemy of Alexandria around 150 CE until Kepler replaced the circles by ellipses in 1609, astronomers let each planet ride on a small circle, the <em>epicycle</em>, whose centre runs round a large one, the <em>deferent</em>. Seen from the Earth a planet mostly drifts one way against the stars, but now and then it stops, runs backwards for some weeks and turns forward again, just as you did in the spinning car. Whenever the sky disagreed with the model, one more circle could be bolted on, and hence the scheme survived for so long. A Spirograph is the same machine built from gears. Electrical engineers use it every day: the voltage at a European socket is the shadow of an arrow \\(325\\ \\mathrm{V}\\) long (that is \\(\\sqrt2\\) times 230 V) that turns fifty times a second, and the three phases of the mains are three such arrows a third of a turn apart, whose sum is zero at every instant.",
+  "tr": "Die Idee ist alt. Etwa vierzehn Jahrhunderte lang, von Ptolemäus von Alexandria um 150 n. Chr., bis Kepler 1609 die Kreise durch Ellipsen ersetzte, ließen die Astronomen jeden Planeten auf einem kleinen Kreis reiten, dem <em>Epizykel</em>, dessen Mittelpunkt auf einem großen, dem <em>Deferenten</em>, umläuft. Von der Erde aus zieht ein Planet meist in einer Richtung an den Sternen vorbei, hält aber ab und zu an, läuft einige Wochen rückwärts und dreht wieder vorwärts, genau wie du in der kreisenden Gondel. Widersprach der Himmel dem Modell, schraubte man einen weiteren Kreis an, und so hielt sich das Schema so lange. Ein Spirograph ist dieselbe Maschine aus Zahnrädern. Elektrotechniker benutzen sie täglich: Die Spannung an einer europäischen Steckdose ist der Schatten eines \\(325\\ \\mathrm{V}\\) langen Pfeils (das ist \\(\\sqrt2\\) mal 230 V), der sich fünfzigmal in der Sekunde dreht, und die drei Phasen des Netzes sind drei solche Pfeile im Abstand einer Drittelumdrehung, deren Summe in jedem Augenblick null ist."
  },
  "a7bf92870302": {
   "src": "If all these factors are equal, say to \\(e^{i\\beta}\\), the shifted curve is the old one turned by the angle \\(\\beta\\). They are equal when every difference \\((\\omega_j - \\omega_k)\\,\\tau\\) is a multiple of \\(2\\pi\\), which first happens at \\(\\tau = 2\\pi/M\\) with \\(M = \\gcd(\\omega_2 - \\omega_1, \\dots, \\omega_N - \\omega_1)\\). The turn is then \\(\\beta = \\omega_1\\tau = 2\\pi\\,\\omega_1/M\\). Write \\(\\omega_1/M = p/q\\) as a fraction in lowest terms: each shift turns the curve by \\(2\\pi p/q\\), and since \\(p\\) and \\(q\\) share no factor, repeated shifts reach every multiple of \\(2\\pi/q\\). The curve maps onto itself under these turns: it has \\(q\\)-<em>fold symmetry</em>, which the <em>Symmetry</em> readout shows.",
@@ -506,6 +654,10 @@
  "a835d8d68d99": {
   "src": "<span class=\"psub__n\">2.3</span>Phasors",
   "tr": "<span class=\"psub__n\">2.3</span>Zeiger"
+ },
+ "a8abcad99472": {
+  "src": "<b>Abstract.</b> Bolt a small spinning arm to the tip of a larger spinning arm, and the end of the small one draws loops, petals and stars. Our aim is to predict those curves before the machine has drawn them. We describe each arm by one complex number that turns at a steady rate, a <em>phasor</em>, and derive Euler’s formula from a stone on a string. Adding the arms tip to tail, we find why two equal arms draw a rose when they turn opposite ways and beats when they turn the same way at almost the same rate, when the curve closes, how often its pattern repeats around the centre, and how large it is on average. We end with how the page reads its cosines from a stored table and draws each point, and how a song was meant to make the arms breathe. Sections marked ★ carry the heavier mathematics; their results are repeated outside them, so you may skip them on a first reading.",
+  "tr": "<b>Zusammenfassung.</b> Schraubt man einen kleinen kreisenden Arm an die Spitze eines größeren kreisenden Arms, so zeichnet das Ende des kleinen Schleifen, Blütenblätter und Sterne. Unser Ziel ist, diese Kurven vorherzusagen, bevor die Maschine sie gezeichnet hat. Wir beschreiben jeden Arm durch eine einzige komplexe Zahl, die sich gleichmäßig dreht, einen <em>Zeiger</em>, und leiten die Eulersche Formel aus einem Stein an einer Schnur her. Indem wir die Arme Spitze an Ende addieren, finden wir, warum zwei gleich lange Arme eine Rose zeichnen, wenn sie gegensinnig drehen, und Schwebungen, wenn sie gleichsinnig fast gleich schnell drehen, wann sich die Kurve schließt, wie oft sich ihr Muster um die Mitte wiederholt und wie groß sie im Mittel ist. Am Ende steht, wie die Seite ihre Kosinuswerte aus einer gespeicherten Tabelle liest und jeden Punkt zeichnet und wie ein Lied die Arme atmen lassen sollte. Mit ★ markierte Abschnitte enthalten die schwerere Mathematik; ihre Ergebnisse werden außerhalb wiederholt, sodass du sie beim ersten Lesen überspringen kannst."
  },
  "aa4e47544be5": {
   "src": "However tangled the curve, its average squared distance from the centre is simple. Write \\(|z|^2 = z\\bar z\\), where \\(\\bar z\\) is \\(z\\) reflected in the real axis, and multiply out the two sums of (6). The terms with the same arm twice give \\(A_k^2\\); each pair of different arms gives a cosine, as in (11):",
@@ -519,6 +671,10 @@
   "src": "Flower",
   "tr": "Blume"
  },
+ "ad7b9b45c75a": {
+  "src": "There is a catch here. (12) brings every arm back, so it surely brings the pen back, but the pen can be back sooner when arms cancel. Two arms with the same frequency act as a single arm, their sum, and if that sum is zero they draw nothing at all. In \\(e^{it} - e^{it} + e^{2it}\\) only \\(e^{2it}\\) is left, which repeats after \\(\\pi\\ \\mathrm{s}\\), although the listed frequencies, \\(1\\) and \\(2\\ \\mathrm{rad/s}\\), give \\(T = 2\\pi\\ \\mathrm{s}\\). The <em>Period</em> readout does not notice this: it uses every listed arm with \\(A &gt; 0\\).",
+  "tr": "Hier gibt es einen Haken. (12) bringt jeden Arm zurück, also sicher auch den Stift, doch der Stift kann früher zurück sein, wenn sich Arme aufheben. Zwei Arme gleicher Frequenz wirken wie ein einziger, ihre Summe, und ist die null, zeichnen sie gar nichts. In \\(e^{it} - e^{it} + e^{2it}\\) bleibt nur \\(e^{2it}\\) übrig, das sich nach \\(\\pi\\ \\mathrm{s}\\) wiederholt, obwohl die eingetragenen Frequenzen, \\(1\\) und \\(2\\ \\mathrm{rad/s}\\), \\(T = 2\\pi\\ \\mathrm{s}\\) ergeben. Die Anzeige <em>Periode</em> merkt das nicht: Sie verwendet jeden eingetragenen Arm mit \\(A &gt; 0\\)."
+ },
  "ad975fd418e7": {
   "src": "Fig. 7 · complex analysis · epicycles",
   "tr": "Abb. 7 · komplexe Analysis · Epizykel"
@@ -530,6 +686,10 @@
  "af1f7e8d89cc": {
   "src": "— BPM",
   "tr": "— BPM"
+ },
+ "af8d475d2713": {
+  "src": "<em>Star</em> has \\(\\omega = 1, -4, 6\\ \\mathrm{rad/s}\\): the differences are \\(-5\\) and \\(5\\), so \\(M = 5\\) and \\(\\omega_1/M = 1/5\\), five corners. The 3-petal rose has \\(M = 6\\) and \\(\\omega_1/M = 4/6 = 2/3\\), three-fold (Figure 4). Notice what is not in this rule. The phases enter neither \\(M\\) nor \\(q\\), so a <em>Phase</em> slider may reshape or turn the curve but can never change its symmetry.",
+  "tr": "<em>Stern</em> hat \\(\\omega = 1, -4, 6\\ \\mathrm{rad/s}\\): Die Differenzen sind \\(-5\\) und \\(5\\), also \\(M = 5\\) und \\(\\omega_1/M = 1/5\\), fünf Ecken. Die 3-blättrige Rose hat \\(M = 6\\) und \\(\\omega_1/M = 4/6 = 2/3\\), dreizählig (Abbildung 4). Beachte, was in dieser Regel fehlt. Die Phasen gehen weder in \\(M\\) noch in \\(q\\) ein, ein Regler <em>Phase</em> kann die Kurve also umformen oder drehen, aber nie ihre Symmetrie ändern."
  },
  "b02b940e79be": {
   "src": "<span class=\"psec__n\">06</span>The average size of the curve",
@@ -554,6 +714,10 @@
  "b7a618d88bd7": {
   "src": "<span class=\"psec__n\">03</span>The model: arms joined tip to tail",
   "tr": "<span class=\"psec__n\">03</span>Das Modell: aneinandergehängte Arme"
+ },
+ "ba02b56c0720": {
+  "src": "The beat detector is a plain threshold rule, not a tempo tracker: it misses soft beats and can count a busy bass line twice.",
+  "tr": "Die Beat-Erkennung ist eine einfache Schwellenregel, keine Tempoverfolgung: Sie verpasst leise Schläge und kann eine lebhafte Basslinie doppelt zählen."
  },
  "bc399052d420": {
   "src": "Export JSON",
@@ -591,6 +755,10 @@
   "src": "The beat detector is a threshold rule, not a tempo tracker: it misses soft beats and can count a busy bass line twice.",
   "tr": "Der Schlagdetektor ist eine Schwellenregel und keine Tempoverfolgung: Er übersieht leise Schläge und kann eine dichte Bassline doppelt zählen."
  },
+ "c5ca081df6b5": {
+  "src": "When does the pen come back to where it started and draw the same line again? We ask for a time \\(T\\) with \\(z(t + T) = z(t)\\) for every \\(t\\). It is enough that every arm has made a whole number of turns: \\(e^{i\\omega_k T} = 1\\), that is, every \\(\\omega_k T\\) a whole multiple of \\(2\\pi\\). Think of bells that ring every few seconds and ask when they next ring together. If all the frequencies are whole multiples of one largest common frequency \\(g\\), the arms are first back together after",
+  "tr": "Wann kommt der Stift dorthin zurück, wo er begann, und zeichnet dieselbe Linie noch einmal? Gesucht ist eine Zeit \\(T\\) mit \\(z(t + T) = z(t)\\) für jedes \\(t\\). Es genügt, dass jeder Arm ganze Umdrehungen gemacht hat: \\(e^{i\\omega_k T} = 1\\), also jedes \\(\\omega_k T\\) ein ganzes Vielfaches von \\(2\\pi\\). Denk an Glocken, die alle paar Sekunden läuten, und frage, wann sie das nächste Mal zusammen läuten. Sind alle Frequenzen ganze Vielfache einer größten gemeinsamen Frequenz \\(g\\), so sind die Arme erstmals wieder zusammen nach"
+ },
  "c73ee0cdaec6": {
   "src": "The band levels are smoothed per frame, so on a \\(120\\ \\mathrm{Hz}\\) screen the meters respond twice as fast as on a \\(60\\ \\mathrm{Hz}\\) screen.",
   "tr": "Die Bandpegel werden pro Bild geglättet, daher reagieren die Pegelanzeigen auf einem Bildschirm mit \\(120\\ \\mathrm{Hz}\\) doppelt so schnell wie auf einem mit \\(60\\ \\mathrm{Hz}\\)."
@@ -598,6 +766,10 @@
  "c7d07eaa2077": {
   "src": "It is pure kinematics: the arms have no mass and exert no forces on each other. For a chain of arms that does push and pull, see the double pendulum, Fig. 2.",
   "tr": "Es ist reine Kinematik: Die Arme haben keine Masse und üben keine Kräfte aufeinander aus. Für eine Kette von Armen, die tatsächlich aneinander drücken und ziehen, siehe das Doppelpendel, Abb. 2."
+ },
+ "c8743d242586": {
+  "src": "This is <em>Euler’s formula</em>, and it is quite beautiful: a turn through the angle \\(\\theta\\) is packed into one number. Turning by \\(a\\) and then by \\(b\\) is turning by \\(a + b\\), which the exponential does by itself, \\(e^{ia}\\,e^{ib} = e^{i(a+b)}\\). Hence multiplying any arrow by \\(e^{ib}\\) turns it through the angle \\(b\\).",
+  "tr": "Das ist die <em>Eulersche Formel</em>, und sie ist richtig schön: Eine Drehung um den Winkel \\(\\theta\\) steckt in einer einzigen Zahl. Erst um \\(a\\), dann um \\(b\\) drehen heißt um \\(a + b\\) drehen, und das erledigt die Exponentialfunktion von selbst, \\(e^{ia}\\,e^{ib} = e^{i(a+b)}\\). Also dreht die Multiplikation mit \\(e^{ib}\\) jeden Pfeil um den Winkel \\(b\\)."
  },
  "cad2dda3032c": {
   "src": "heavier mathematics",
@@ -627,13 +799,25 @@
   "src": "<span>3</span>The model",
   "tr": "<span>3</span>Das Modell"
  },
+ "d6f1dd787ef1": {
+  "src": "This is the readout \\(\\langle|z|^2\\rangle = \\Sigma A^2\\) at the foot of the controls. In the language of waves, the power of a mixture of different frequencies is the sum of their separate powers. It is Parseval’s theorem, which Fig. 8 uses from the other side, to take a drawing apart into circles. For the Star, \\(1^2 + 0.5^2 + 0.18^2 = 1.2824\\), and by (14) \\(|z|^2 = 1.2824 + 1.36\\cos 5t + 0.18\\cos 10t\\) (Figure 5).",
+  "tr": "Das ist die Anzeige \\(\\langle|z|^2\\rangle = \\Sigma A^2\\) am Fuß der Bedienelemente. In der Sprache der Wellen: Die Leistung eines Gemischs verschiedener Frequenzen ist die Summe ihrer einzelnen Leistungen. Es ist der Satz von Parseval, den Fig. 8 von der anderen Seite nutzt, um eine Zeichnung in Kreise zu zerlegen. Für den Stern ist \\(1^2 + 0{,}5^2 + 0{,}18^2 = 1{,}2824\\), und nach (14) \\(|z|^2 = 1{,}2824 + 1{,}36\\cos 5t + 0{,}18\\cos 10t\\) (Abbildung 5)."
+ },
  "d6fdef573d73": {
   "src": "<span>2</span>A turning arrow: Euler’s formula",
   "tr": "<span>2</span>Ein sich drehender Pfeil: die Eulersche Formel"
  },
+ "d859df414839": {
+  "src": "rises and falls once every \\(2\\pi/|\\Delta\\omega| = 6.28\\ \\mathrm{s}\\). Figure 3 shows the shadow \\(\\mathrm{Re}\\,z(t)\\), which is what an oscilloscope would show, inside this envelope. You can hear the same thing with two tuning forks at \\(440\\) and \\(442\\ \\mathrm{Hz}\\): the air pressure at your ear is the sum of the two oscillations, and the tone swells and dies twice a second, at the difference of the two frequencies. Musicians tune by slowing these beats until they vanish.",
+  "tr": "alle \\(2\\pi/|\\Delta\\omega| = 6{,}28\\ \\mathrm{s}\\) einmal steigt und fällt. Abbildung 3 zeigt den Schatten \\(\\mathrm{Re}\\,z(t)\\), also das, was ein Oszilloskop zeigen würde, innerhalb dieser Einhüllenden. Dasselbe kannst du mit zwei Stimmgabeln zu \\(440\\) und \\(442\\ \\mathrm{Hz}\\) hören: Der Luftdruck an deinem Ohr ist die Summe der beiden Schwingungen, und der Ton schwillt zweimal in der Sekunde an und ab, mit der Differenz der beiden Frequenzen. Musiker stimmen, indem sie diese Schwebungen verlangsamen, bis sie verschwinden."
+ },
  "d929322e4b16": {
   "src": "Fig.",
   "tr": "Abb."
+ },
+ "db8ca57ecaa8": {
+  "src": "The music rescales only copies \\(A'_k\\) of the radii: the stored \\(A_k\\), \\(\\omega_k\\) and \\(\\varphi_k\\) are never touched, so switching Auto Dance off gives back the exact curve. <em>Record</em> stores the whole list against the audio time on the first frame at least \\(50\\ \\mathrm{ms}\\) after the last snapshot: at 60 frames per second that is every third or fourth frame, \\(58\\ \\mathrm{ms}\\) apart on average (measured). <em>Replay</em> moves each value, every frame, the fraction \\(\\Delta t/(50\\ \\mathrm{ms})\\) of the way toward the stored list.",
+  "tr": "Die Musik skaliert nur Kopien \\(A'_k\\) der Radien: Die gespeicherten \\(A_k\\), \\(\\omega_k\\) und \\(\\varphi_k\\) werden nie angetastet, Auto-Tanz auszuschalten bringt also die exakte Kurve zurück. <em>Aufnehmen</em> speichert die ganze Liste zur Audiozeit beim ersten Bild, das mindestens \\(50\\ \\mathrm{ms}\\) nach dem letzten Schnappschuss liegt: Bei 60 Bildern pro Sekunde ist das jedes dritte oder vierte Bild, im Mittel \\(58\\ \\mathrm{ms}\\) auseinander (gemessen). <em>Wiedergabe</em> bewegt jeden Wert in jedem Bild um den Anteil \\(\\Delta t/(50\\ \\mathrm{ms})\\) auf die gespeicherte Liste zu."
  },
  "dccdd63d9c21": {
   "src": "A Spirograph does the same with gears. A toothed wheel rolls round inside a ring: its centre goes slowly round one way while the wheel turns quickly the other way about its centre, and the pen in one of its holes adds the two motions. Electrical engineers use the idea every day. The voltage at a European socket is the shadow of an arrow \\(325\\ \\mathrm{V}\\) long that turns fifty times a second; they call the arrow a <em>phasor</em>, and adding two alternating voltages means adding two such arrows tip to tail. The three phases of the mains are three equal arrows a third of a turn apart, and their sum is zero at every instant.",
@@ -651,9 +835,25 @@
   "src": "While Auto Dance is on, the radii change during the drawing, so the live trail is no longer one closed curve.",
   "tr": "Solange Auto-Tanz eingeschaltet ist, ändern sich die Radien während des Zeichnens, daher ist die Live-Spur nicht mehr eine einzige geschlossene Kurve."
  },
+ "df6d519fe1bf": {
+  "src": "This is a <em>phasor</em>. The radius \\(A \\ge 0\\) is its length. The angular frequency \\(\\omega\\), in \\(\\mathrm{rad/s}\\), is how fast it turns, counter-clockwise for \\(\\omega > 0\\) and clockwise for \\(\\omega &lt; 0\\); one turn is \\(2\\pi\\) radians, so it takes \\(2\\pi/|\\omega|\\) seconds. The phase \\(\\varphi\\) is its angle at \\(t = 0\\). Look at the whirling stone with your eye in the plane of the circle and you see it only move to and fro, fast through the middle and slow at the ends, like a mass on a spring. That shadow is \\(A\\cos(\\omega t + \\varphi)\\), and hence one phasor can stand for an alternating voltage, a pure tone or a swinging pendulum.",
+  "tr": "Das ist ein <em>Zeiger</em>. Der Radius \\(A \\ge 0\\) ist seine Länge. Die Kreisfrequenz \\(\\omega\\), in \\(\\mathrm{rad/s}\\), sagt, wie schnell er dreht, gegen den Uhrzeigersinn für \\(\\omega > 0\\), im Uhrzeigersinn für \\(\\omega &lt; 0\\); eine Umdrehung sind \\(2\\pi\\) Radiant, sie dauert also \\(2\\pi/|\\omega|\\) Sekunden. Die Phase \\(\\varphi\\) ist sein Winkel bei \\(t = 0\\). Schau mit dem Auge in der Kreisebene auf den Stein: Du siehst ihn nur hin und her laufen, schnell durch die Mitte und langsam an den Enden, wie eine Masse an einer Feder. Dieser Schatten ist \\(A\\cos(\\omega t + \\varphi)\\), und so kann ein Zeiger für eine Wechselspannung, einen reinen Ton oder ein schwingendes Pendel stehen."
+ },
+ "e0a81de85108": {
+  "src": "If the stone does not convince you, the power series will. With \\(e^x = 1 + x + x^2/2! + x^3/3! + \\dots\\), put \\(x = i\\theta\\). The powers of \\(i\\) go round in a cycle of four, \\(i\\), \\(-1\\), \\(-i\\), \\(1\\), as four quarter turns must. Collecting the terms without \\(i\\) and those with it,",
+  "tr": "Falls dich der Stein nicht überzeugt, tut es die Potenzreihe. Mit \\(e^x = 1 + x + x^2/2! + x^3/3! + \\dots\\) setzen wir \\(x = i\\theta\\). Die Potenzen von \\(i\\) laufen im Viererkreis, \\(i\\), \\(-1\\), \\(-i\\), \\(1\\), wie vier Vierteldrehungen es müssen. Sammelt man die Glieder ohne \\(i\\) und die mit \\(i\\), so folgt"
+ },
+ "e190a2277eac": {
+  "src": "Here \\(w\\) and \\(h\\) are the canvas size in CSS pixels and \\(R\\) is the farthest anything is drawn from the origin; the factor 0.44 leaves a margin, since half the canvas would be 0.5. In the Live view \\(R\\) is the larger of \\(\\sum_k A'_k\\), the arm lengths as drawn, and the farthest point still on the trail. No joint and no circle edge can lie further out than all the arms stretched in one line, so nothing leaves the figure. \\(R\\) grows at once when something would leave and shrinks back with a time constant of \\(0.6\\ \\mathrm{s}\\), so the picture neither spills over nor jitters. In the <em>Final shape</em> view \\(R\\) is the largest \\(|z|\\) on the curve as drawn. <em>Zoom</em> only zooms out, from \\(1\\times\\) to \\(0.3\\times\\). On a screen 1440&nbsp;px wide the canvas measures \\(770 \\times 601\\) CSS pixels, so the 3-petal rose, with \\(R = 2\\), is drawn at \\(132\\) pixels per unit and the trail’s straight segments miss the curve by \\(0.09\\ \\mathrm{px}\\) at speed 1.00× and \\(1.5\\ \\mathrm{px}\\) at 4.00×. On a phone 390&nbsp;px wide the canvas is \\(356 \\times 356\\)&nbsp;px.",
+  "tr": "Dabei sind \\(w\\) und \\(h\\) die Größe der Zeichenfläche in CSS-Pixeln und \\(R\\) der größte Abstand vom Ursprung, in dem etwas gezeichnet wird; der Faktor 0,44 lässt einen Rand, denn die halbe Fläche wäre 0,5. In der Live-Ansicht ist \\(R\\) der größere Wert aus \\(\\sum_k A'_k\\), den Armlängen wie gezeichnet, und dem fernsten Punkt, der noch auf der Spur liegt. Kein Gelenk und kein Kreisrand kann weiter draußen liegen als alle Arme in einer Linie, also verlässt nichts die Figur. \\(R\\) wächst sofort, wenn etwas hinausragen würde, und schrumpft mit einer Zeitkonstante von \\(0{,}6\\ \\mathrm{s}\\) zurück, sodass das Bild weder überläuft noch zittert. In der Ansicht <em>Endform</em> ist \\(R\\) das größte \\(|z|\\) der gezeichneten Kurve. <em>Zoom</em> zoomt nur hinaus, von \\(1\\times\\) bis \\(0{,}3\\times\\). Auf einem 1440&nbsp;px breiten Bildschirm misst die Zeichenfläche \\(770 \\times 601\\) CSS-Pixel, die 3-blättrige Rose mit \\(R = 2\\) wird also mit \\(132\\) Pixeln je Einheit gezeichnet, und die geraden Spurstücke verfehlen die Kurve um \\(0{,}09\\ \\mathrm{px}\\) bei Tempo 1,00× und \\(1{,}5\\ \\mathrm{px}\\) bei 4,00×. Auf einem 390&nbsp;px breiten Telefon ist die Fläche \\(356 \\times 356\\)&nbsp;px groß."
+ },
  "e1d329a7394b": {
   "src": "From symbols to code",
   "tr": "Von den Symbolen zum Code"
+ },
+ "e225f17f324a": {
+  "src": "Now let the string be of length \\(A\\) and the stone start at the angle \\(\\varphi\\) and go round \\(\\omega\\) radians every second. Its angle at the time \\(t\\) is what it had at the start plus rate times time, \\(\\theta = \\omega t + \\varphi\\), and hence",
+  "tr": "Die Schnur habe nun die Länge \\(A\\), der Stein starte beim Winkel \\(\\varphi\\) und laufe jede Sekunde \\(\\omega\\) Radiant weiter. Sein Winkel zur Zeit \\(t\\) ist der Anfangswinkel plus Winkelgeschwindigkeit mal Zeit, \\(\\theta = \\omega t + \\varphi\\), und daher"
  },
  "e30d1e9f4028": {
   "src": "live construction",
@@ -687,6 +887,14 @@
   "src": "Arms whose \\(|\\omega|\\) is at or below the median of all the \\(|\\omega_k|\\) breathe with the bass: \\(A' = A\\,\\big[1 + \\mathrm{ease}(\\text{bass})\\, d_\\text{bass}\\,(1 - 0.7\\,|\\omega|/|\\omega|_\\text{max})\\big]\\), where ease is the <em>Bounce curve</em> chosen on the card and \\(d_\\text{bass}\\) the <em>Bass drive</em>. Slow arms swing most.",
   "tr": "Arme, deren \\(|\\omega|\\) höchstens dem Median aller \\(|\\omega_k|\\) entspricht, atmen mit dem Bass: \\(A' = A\\,\\big[1 + \\mathrm{ease}(\\text{bass})\\, d_\\text{bass}\\,(1 - 0.7\\,|\\omega|/|\\omega|_\\text{max})\\big]\\), wobei ease die auf der Karte gewählte <em>Bounce-Kurve</em> und \\(d_\\text{bass}\\) der <em>Bass-Antrieb</em> ist. Langsame Arme schwingen am stärksten."
  },
+ "ee9cfc4cfb16": {
+  "src": "Formula (6) gives the pen’s position at any time directly, so nothing has to be integrated step by step and no error piles up. Every frame the clock advances \\(t\\) by \\(\\Delta t \\cdot s\\), where \\(\\Delta t\\) is the real time since the previous frame, capped at \\(50\\ \\mathrm{ms}\\) so that a tab coming back from the background does not jump, and \\(s\\) is the <em>Speed</em> slider, from 0 to 4, multiplied by a factor from the music when Auto Dance is on (section 8). The page does not even evaluate a cosine while you watch. A cosine depends only on where the angle lies within one turn, so one table serves every arm at every time: cosine and sine at 65 536 angles of one turn, computed once on Kaggle and stored. The page reads \\(N\\) pairs from it and draws a straight line between two neighbouring rows. The straight line misses the circle by at most \\((2\\pi/65536)^2/8 \\approx 10^{-9}\\); the larger part of the error comes from storing each number in 32 bits, and together every point is \\(z(t)\\) within \\(10^{-7}\\) of the arms’ total length. The rounding of the angle \\(\\omega_k t\\) itself stays below \\(10^{-11}\\ \\mathrm{rad}\\), even for \\(\\omega = 32\\ \\mathrm{rad/s}\\) after \\(1000\\ \\mathrm{s}\\). These are computed bounds, not measurements. If the table has not arrived, the page draws nothing.",
+  "tr": "Formel (6) gibt die Stiftposition zu jeder Zeit direkt an, also muss nichts Schritt für Schritt integriert werden, und kein Fehler häuft sich an. In jedem Bild rückt die Uhr \\(t\\) um \\(\\Delta t \\cdot s\\) vor, wobei \\(\\Delta t\\) die reale Zeit seit dem letzten Bild ist, höchstens \\(50\\ \\mathrm{ms}\\), damit ein Tab, der aus dem Hintergrund zurückkommt, nicht springt, und \\(s\\) der Regler <em>Tempo</em> von 0 bis 4, mit einem Faktor aus der Musik, wenn Auto-Tanz läuft (Abschnitt 8). Die Seite berechnet, während du zuschaust, nicht einmal einen Kosinus. Ein Kosinus hängt nur davon ab, wo der Winkel innerhalb einer Umdrehung liegt, also dient eine Tabelle jedem Arm zu jeder Zeit: Kosinus und Sinus an 65 536 Winkeln einer Umdrehung, einmal auf Kaggle berechnet und gespeichert. Die Seite liest daraus \\(N\\) Paare und zieht zwischen zwei benachbarten Zeilen eine Gerade. Die Gerade verfehlt den Kreis höchstens um \\((2\\pi/65536)^2/8 \\approx 10^{-9}\\); der größere Teil des Fehlers kommt daher, dass jede Zahl in 32 Bit gespeichert ist, und zusammen liegt jeder Punkt innerhalb von \\(10^{-7}\\) der gesamten Armlänge bei \\(z(t)\\). Die Rundung des Winkels \\(\\omega_k t\\) selbst bleibt unter \\(10^{-11}\\ \\mathrm{rad}\\), auch für \\(\\omega = 32\\ \\mathrm{rad/s}\\) nach \\(1000\\ \\mathrm{s}\\). Das sind berechnete Schranken, keine Messungen. Ist die Tabelle noch nicht angekommen, zeichnet die Seite nichts."
+ },
+ "f0b846968745": {
+  "src": "By (8) the pen is at the angle \\(\\theta = \\bar\\omega t\\) and at the distance \\(r = 2A\\cos(\\Delta\\omega\\,t/2)\\) from the centre. We do not care when it gets to a given angle, only where it is, so we put \\(t = \\theta/\\bar\\omega\\) into \\(r\\):",
+  "tr": "Nach (8) steht der Stift beim Winkel \\(\\theta = \\bar\\omega t\\) und im Abstand \\(r = 2A\\cos(\\Delta\\omega\\,t/2)\\) von der Mitte. Wann er einen Winkel erreicht, ist uns gleich, nur wo er ist; also setzen wir \\(t = \\theta/\\bar\\omega\\) in \\(r\\) ein:"
+ },
  "f115dc669a64": {
   "src": "Morph rate α",
   "tr": "Überblendrate α"
@@ -698,6 +906,10 @@
  "f235f22d8e81": {
   "src": "mid",
   "tr": "Mitten"
+ },
+ "f3905d7addcf": {
+  "src": "Each arm gives the pen a velocity of size \\(A_k|\\omega_k|\\), its length times its rate, at right angles to itself. The pen stops, \\(\\dot z = 0\\), only when these velocities cancel. For two arms that needs two things at once: equal tip speeds, \\(A_1|\\omega_1| = A_2|\\omega_2|\\), and a moment at which the two velocities point opposite ways. For two different frequencies such a moment returns every time the angle between the arms has changed by \\(2\\pi\\). Where the pen stops it usually draws a <em>cusp</em>, a sharp point, but not always: \\(z = e^{it} + e^{-it} = 2\\cos t\\) stops at each end of a straight line and simply runs back along it. The <em>Trefoil</em> preset has \\(A = 1, 0.5\\) and \\(\\omega = 1, -2\\ \\mathrm{rad/s}\\), so both tip speeds are 1. The angle between its arms grows by \\(3\\ \\mathrm{rad}\\) each second, and in each period of \\(2\\pi\\ \\mathrm{s}\\) the pen comes to rest three times, \\(2\\pi/3\\ \\mathrm{s}\\) apart. The curve it draws is the three-cornered <em>deltoid</em>, the same that a Spirograph wheel draws with the pen on its rim inside a ring three times its radius.",
+  "tr": "Jeder Arm gibt dem Stift eine Geschwindigkeit der Größe \\(A_k|\\omega_k|\\), Länge mal Drehrate, senkrecht zu sich selbst. Der Stift steht, \\(\\dot z = 0\\), nur wenn sich diese Geschwindigkeiten aufheben. Bei zwei Armen braucht es zweierlei zugleich: gleiche Spitzengeschwindigkeiten, \\(A_1|\\omega_1| = A_2|\\omega_2|\\), und einen Augenblick, in dem die beiden Geschwindigkeiten entgegengesetzt zeigen. Bei verschiedenen Frequenzen kehrt ein solcher Augenblick jedes Mal wieder, wenn sich der Winkel zwischen den Armen um \\(2\\pi\\) geändert hat. Wo der Stift steht, zeichnet er meist eine <em>Spitze</em>, aber nicht immer: \\(z = e^{it} + e^{-it} = 2\\cos t\\) hält an beiden Enden einer geraden Strecke und läuft einfach auf ihr zurück. Die Vorgabe <em>Kleeblatt</em> hat \\(A = 1, 0{,}5\\) und \\(\\omega = 1, -2\\ \\mathrm{rad/s}\\), beide Spitzengeschwindigkeiten sind also 1. Der Winkel zwischen den Armen wächst jede Sekunde um \\(3\\ \\mathrm{rad}\\), und in jeder Periode von \\(2\\pi\\ \\mathrm{s}\\) kommt der Stift dreimal zur Ruhe, im Abstand von \\(2\\pi/3\\ \\mathrm{s}\\). Die Kurve ist die dreizipflige <em>Deltoide</em>, dieselbe, die ein Spirographenrad mit dem Stift am Rand in einem dreimal so großen Ring zeichnet."
  },
  "f3d353eb1eaf": {
   "src": "<span>7</span>How the page computes it",
@@ -711,6 +923,10 @@
   "src": "Contents",
   "tr": "Inhalt"
  },
+ "f5dda5f15c2c": {
+  "src": "The page can also let a song move the arms. We have to admit at once that, as the site is served today, it does not: the page’s security rule does not allow the chosen file to be played, so Auto Dance stays silent and the radii stay still. What follows is what the code is written to do. The file stays in your browser and goes through the Web Audio analyser, whose fast Fourier transform of 2048 samples gives 1024 frequency bins, each \\(21.5\\ \\mathrm{Hz}\\) wide at a sampling rate of \\(44.1\\ \\mathrm{kHz}\\). The analyser does the opposite of this page: it takes a sound and finds the phasors in it. It reports each bin on a decibel scale and smooths it over time with a constant of 0.8. The page averages the bins in three bands, bass \\(20\\)–\\(150\\ \\mathrm{Hz}\\) (bins 1 to 7), mid \\(150\\)–\\(4000\\ \\mathrm{Hz}\\) and high \\(4\\)–\\(16\\ \\mathrm{kHz}\\), divides by 255 so that each level lies between 0 and 1, and smooths each level once more per frame, \\(e \\leftarrow e + 0.15\\,(e_\\text{raw} - e)\\).",
+  "tr": "Die Seite kann auch ein Lied die Arme bewegen lassen. Wir müssen gleich zugeben, dass sie es, so wie die Website heute ausgeliefert wird, nicht tut: Die Sicherheitsregel der Seite erlaubt nicht, die gewählte Datei abzuspielen, also bleibt Auto-Tanz stumm, und die Radien stehen still. Was folgt, ist das, wofür der Code geschrieben ist. Die Datei bleibt in deinem Browser und läuft durch den Web-Audio-Analysator, dessen schnelle Fourier-Transformation von 2048 Abtastwerten 1024 Frequenzfächer liefert, jedes \\(21{,}5\\ \\mathrm{Hz}\\) breit bei einer Abtastrate von \\(44{,}1\\ \\mathrm{kHz}\\). Der Analysator tut das Gegenteil dieser Seite: Er nimmt einen Klang und findet die Zeiger darin. Er gibt jedes Fach auf einer Dezibelskala an und glättet es zeitlich mit der Konstante 0,8. Die Seite mittelt die Fächer in drei Bändern, Bass \\(20\\)–\\(150\\ \\mathrm{Hz}\\) (Fächer 1 bis 7), Mitten \\(150\\)–\\(4000\\ \\mathrm{Hz}\\) und Höhen \\(4\\)–\\(16\\ \\mathrm{kHz}\\), teilt durch 255, sodass jeder Pegel zwischen 0 und 1 liegt, und glättet jeden Pegel noch einmal pro Bild, \\(e \\leftarrow e + 0{,}15\\,(e_\\text{raw} - e)\\)."
+ },
  "f69ff6e8d889": {
   "src": "Galaxy",
   "tr": "Galaxie"
@@ -723,6 +939,10 @@
   "src": "When every active circle has the same \\(\\omega\\), the curve is a single circle, and the <em>Symmetry</em> readout shows 0-fold: with no difference of frequencies to take a gcd of, the code writes 0, although a circle is in fact mapped onto itself by every turn.",
   "tr": "Wenn jeder aktive Kreis dasselbe \\(\\omega\\) hat, ist die Kurve ein einziger Kreis, und die Anzeige <em>Symmetrie</em> zeigt 0-fach: Da es keine Differenz von Frequenzen gibt, aus der ein größter gemeinsamer Teiler zu bilden wäre, schreibt der Code 0, obwohl ein Kreis tatsächlich durch jede Drehung auf sich selbst abgebildet wird."
  },
+ "f9f61eacd258": {
+  "src": "Circles on circles can describe any closed orbit, as Fig. 8 shows, but they do not explain one. Ptolemy’s epicycles reproduced where the planets appear without any idea of what moves them; Kepler’s ellipses and Newton’s gravity need far fewer numbers.",
+  "tr": "Kreise auf Kreisen können jede geschlossene Bahn beschreiben, wie Fig. 8 zeigt, aber sie erklären keine. Die Epizykel des Ptolemäus gaben wieder, wo die Planeten erscheinen, ohne jede Vorstellung davon, was sie bewegt; Keplers Ellipsen und Newtons Gravitation brauchen viel weniger Zahlen."
+ },
  "fb57a7ac8366": {
   "src": "This simulation needs JavaScript.",
   "tr": "Diese Simulation benötigt JavaScript."
@@ -734,9 +954,5 @@
  "fe3be79d634c": {
   "src": "T. Needham, <em>Visual Complex Analysis</em>, Oxford University Press, 1997; 25th anniversary edition, 2023 (<a href=\"https://global.oup.com/academic/product/visual-complex-analysis-9780192868923\">publisher’s page</a>): chapter 1 (geometry and complex arithmetic, with Euler’s formula as rotation).",
   "tr": "T. Needham, <em>Visual Complex Analysis</em>, Oxford University Press, 1997; 25-jährige Jubiläumsausgabe, 2023 (<a href=\"https://global.oup.com/academic/product/visual-complex-analysis-9780192868923\">Seite des Verlags</a>): Kapitel 1 (Geometrie und komplexe Arithmetik, mit der Eulerschen Formel als Drehung)."
- },
- "369651a43381": {
-  "src": "Because (6) gives the pen’s position at any time directly, nothing is integrated. Every frame the clock advances \\(t\\) by \\(\\Delta t \\cdot s\\), where \\(\\Delta t\\) is the real time since the previous frame, capped at \\(50\\ \\mathrm{ms}\\) so that a tab coming back from the background does not jump, and \\(s\\) is the <em>Speed</em> slider, from 0 to 4, multiplied by a factor from the music when Auto Dance is on (section 8). The page then reads \\(N\\) cosines and \\(N\\) sines from a table of 65 536 angles of one turn, computed once on Kaggle, with a straight line between two rows. No error builds up from frame to frame: every point drawn is \\(z(t)\\) within \\(10^{-7}\\) of the arms’ total length, and the rounding of an angle \\(\\omega_k t\\) stays below \\(10^{-11}\\ \\mathrm{rad}\\) even for \\(\\omega = 32\\ \\mathrm{rad/s}\\) after \\(1000\\ \\mathrm{s}\\).",
-  "tr": "Da (6) die Lage des Stifts zu jeder Zeit unmittelbar liefert, wird nichts integriert. Bei jedem Bild schreitet die Uhr \\(t\\) um \\(\\Delta t \\cdot s\\) voran, wobei \\(\\Delta t\\) die reale Zeit seit dem vorigen Bild ist, begrenzt auf \\(50\\ \\mathrm{ms}\\), damit ein Tab, der aus dem Hintergrund zurückkehrt, nicht springt, und \\(s\\) der Regler <em>Geschwindigkeit</em> ist, von 0 bis 4, multipliziert mit einem Faktor aus der Musik, wenn Auto-Tanz eingeschaltet ist (Abschnitt 8). Die Seite liest dann \\(N\\) Kosinusse und \\(N\\) Sinusse aus einer Tabelle mit 65 536 Winkeln einer Umdrehung, einmal auf Kaggle berechnet, mit einer geraden Linie zwischen zwei Zeilen. Von Bild zu Bild baut sich kein Fehler auf: Jeder gezeichnete Punkt ist \\(z(t)\\) auf \\(10^{-7}\\) der Gesamtlänge der Arme genau, und die Rundung eines Winkels \\(\\omega_k t\\) bleibt unter \\(10^{-11}\\ \\mathrm{rad}\\), selbst für \\(\\omega = 32\\ \\mathrm{rad/s}\\) nach \\(1000\\ \\mathrm{s}\\)."
  }
 }
