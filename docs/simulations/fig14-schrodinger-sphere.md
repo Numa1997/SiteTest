@@ -327,3 +327,11 @@ SHA-256) and the exact code of every version (`v<N>/source.ipynb`), is in the pr
 folder `<notebook>/v<version>/`; `public/data/schrodinger-sphere/generations.json` names that folder for each generation
 (`dataset_path`). The figure has one notebook now, `numakoudsie/fig-14-schrodinger-sphere` (`tools/kaggle/figures/build.py`):
 `JOB = "check"` verifies the dataset, a job name reruns that computation with the stored code (see `docs/kaggle-pipeline.md`).
+
+## The lecture note in Numa's voice (30 December 2026)
+
+The note was reworded ([notes/fig14/voice_rewrite.py](../../notes/fig14/voice_rewrite.py)): the aim and the puzzle come first,
+four sensory pictures were added, and computed numbers are no longer called measured. Its texts now match the page: at R = 4
+the sphere plays the 48-frame cut (not the 32-frame true-3D files of 12 November), and section 9 no longer says that the coin,
+the tube, the sphere's wells and hard ball, or the spherical wave from the side still wait for Kaggle runs. No code or data changed.
+
