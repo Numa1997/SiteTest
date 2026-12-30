@@ -11,6 +11,10 @@
   "src": "25.30 kWh",
   "tr": "25.30 kWh"
  },
+ "0596ea1cf8c0": {
+  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle, a free computing service, with the steps below and are stored five times a second; your browser fetches the one you ask for and fills in the samples between with a cubic curve. We compared this filling-in with a direct computation at 50 samples a second: the rotor speed differs by at most 0.0046 rpm. The four built-in curves of the panel are stored too, at all 6 001 samples; only a curve that you change yourself is still solved in your browser.",
+  "tr": "Wie in Abb. 9 wird nichts integriert, während Sie zusehen. Der Wind ist eine bekannte Funktion der Zeit, also legt ein Druck auf <em>Lösen</em> den ganzen Lauf fest. Die Läufe jeder Reglerstellung wurden mit den folgenden Schritten einmal auf Kaggle, einem kostenlosen Rechendienst, berechnet und fünfmal je Sekunde gespeichert; Ihr Browser holt den verlangten Lauf und füllt die Werte dazwischen mit einer kubischen Kurve auf. Wir haben dieses Auffüllen mit einer direkten Rechnung mit 50 Werten je Sekunde verglichen: Die Drehzahl weicht höchstens um 0.0046 U/min ab. Auch die vier eingebauten Kurven des Kurvenfelds sind gespeichert, mit allen 6 001 Werten; nur eine Kurve, die Sie selbst ändern, wird noch in Ihrem Browser gelöst."
+ },
  "086f7510df4e": {
   "src": "This page uses an empirical fit to measured rotor curves due to Heier, with the blades at zero pitch,",
   "tr": "Diese Seite verwendet eine empirische Anpassung an gemessene Rotorkennlinien nach Heier, bei einem Blattwinkel von null,"
@@ -30,6 +34,10 @@
  "0c8b214ca8c5": {
   "src": "The turbine of this page has blades 40 m long. Their tips sweep a disc of radius \\(R\\) and area \\(\\pi R^2 = 5027\\ \\mathrm{m^2}\\), about 70 % of a football pitch. At its leisurely-looking 15 turns per minute, an angular speed \\(\\omega = 1.57\\ \\mathrm{rad/s}\\), the tips move at \\(\\omega R = 62.8\\ \\mathrm{m/s}\\), over 220 km/h. The wind pushes on the blades and makes the rotor turn; a generator in the nacelle brakes the rotor and turns the work of that braking into electrical energy.",
   "tr": "Die Turbine dieser Seite hat 40 m lange Blätter. Ihre Spitzen überstreichen eine Scheibe vom Radius \\(R\\) und der Fläche \\(\\pi R^2 = 5027\\ \\mathrm{m^2}\\), etwa 70 % eines Fußballfeldes. Bei gemächlich wirkenden 15 Umdrehungen pro Minute, einer Winkelgeschwindigkeit \\(\\omega = 1.57\\ \\mathrm{rad/s}\\), bewegen sich die Spitzen mit \\(\\omega R = 62.8\\ \\mathrm{m/s}\\), also über 220 km/h. Der Wind drückt auf die Blätter und dreht den Rotor; ein Generator im Maschinenhaus bremst den Rotor und wandelt die Arbeit dieser Bremsung in elektrische Energie um."
+ },
+ "0d8bf4b959da": {
+  "src": "The wind turns the rotor; the generator brakes it and turns that work into electricity. A controller decides how hard to brake: hold the rotor at one speed, or let it follow the wind. Two minutes of operation were computed beforehand for every setting of the sliders; the page fetches the one you set and plays it back.",
+  "tr": "Der Wind dreht den Rotor; der Generator bremst ihn und macht aus dieser Arbeit Strom. Eine Regelung entscheidet, wie stark gebremst wird: den Rotor auf einer Drehzahl halten oder ihn dem Wind folgen lassen. Zwei Minuten Betrieb wurden für jede Einstellung der Schieberegler vorab berechnet; die Seite holt die von Ihnen gewählte und spielt sie ab."
  },
  "12134ec6e890": {
   "src": "<span class=\"psec__n\">02</span>The power in the wind",
@@ -63,6 +71,14 @@
   "src": "Rotor speed",
   "tr": "Rotordrehzahl"
  },
+ "1b81d98be20d": {
+  "src": "A small speed error consequently obeys \\(J\\,\\delta\\dot\\omega\\approx-3K_{\\rm opt}\\omega_*\\,\\delta\\omega\\), whose solution dies away as \\(e^{-t/T}\\) with \\(T = J/(3K_{\\rm opt}\\omega_*)\\approx4.62\\) s at 8 m/s wind. That is the local picture. The global one follows from the net torque, which with \\(v = \\omega R/\\lambda\\) in (2) reads \\(\\tfrac12\\rho\\pi R^5\\omega^2\\left[c_p(\\lambda)/\\lambda^3 - c_{p,\\max}/\\lambda_\\text{opt}^3\\right]\\). The function \\(c_p(\\lambda)/\\lambda^3\\) is not monotone (it rises between \\(\\lambda = 2.4\\) and \\(4.3\\)), but it stays above its value at \\(\\lambda_\\text{opt}\\) for every \\(\\lambda\\) below \\(\\lambda_\\text{opt}\\) and below it for every \\(\\lambda\\) above, which we checked on a grid of step \\(10^{-4}\\). Above \\(\\lambda_\\text{opt}\\) this is automatic, because \\(c_p \\le c_{p,\\max}\\) while \\(\\lambda^3 > \\lambda_\\text{opt}^3\\); below, it is a property of this fit. This is a pleasant result: in steady wind, with the torque below its limit, the rotor returns to \\(\\lambda_\\text{opt}\\) from any start at which it is already turning. Too slow and the wind wins, too fast and the brake wins. (The code sets \\(c_p = 0\\) below \\(\\lambda = 0.05\\), so the page gives no torque at a standstill; the fit was not made for such slow running and says nothing about starting.) What the argument does not promise is the best capture in changing wind: the return takes a few relaxation times, and a gust shorter than that is over before the rotor has caught up.",
+  "tr": "Eine kleine Drehzahlabweichung gehorcht folglich \\(J\\,\\delta\\dot\\omega\\approx-3K_{\\rm opt}\\omega_*\\,\\delta\\omega\\), und die Lösung klingt wie \\(e^{-t/T}\\) ab, mit \\(T = J/(3K_{\\rm opt}\\omega_*)\\approx4.62\\) s bei 8 m/s Wind. Das ist das lokale Bild. Das globale folgt aus dem Nettomoment, das mit \\(v = \\omega R/\\lambda\\) in (2) \\(\\tfrac12\\rho\\pi R^5\\omega^2\\left[c_p(\\lambda)/\\lambda^3 - c_{p,\\max}/\\lambda_\\text{opt}^3\\right]\\) lautet. Die Funktion \\(c_p(\\lambda)/\\lambda^3\\) ist nicht monoton (sie steigt zwischen \\(\\lambda = 2.4\\) und \\(4.3\\)), bleibt aber für jedes \\(\\lambda\\) unterhalb von \\(\\lambda_\\text{opt}\\) über ihrem Wert bei \\(\\lambda_\\text{opt}\\) und für jedes \\(\\lambda\\) darüber darunter, was wir auf einem Gitter mit Schrittweite \\(10^{-4}\\) geprüft haben. Oberhalb von \\(\\lambda_\\text{opt}\\) ist das selbstverständlich, weil \\(c_p \\le c_{p,\\max}\\) und \\(\\lambda^3 > \\lambda_\\text{opt}^3\\); darunter ist es eine Eigenschaft dieser Anpassung. Das ist ein erfreuliches Ergebnis: Bei stetigem Wind und einem Moment unterhalb seiner Grenze kehrt der Rotor von jedem Start, in dem er sich schon dreht, zu \\(\\lambda_\\text{opt}\\) zurück. Zu langsam, und der Wind gewinnt; zu schnell, und die Bremse gewinnt. (Der Code setzt \\(c_p = 0\\) unterhalb von \\(\\lambda = 0.05\\), die Seite gibt also im Stillstand kein Moment; die Anpassung wurde nicht für so langsamen Lauf gemacht und sagt nichts über das Anlaufen.) Was das Argument nicht verspricht, ist die beste Ausbeute bei wechselndem Wind: Die Rückkehr braucht einige Relaxationszeiten, und eine kürzere Böe ist vorbei, bevor der Rotor nachgekommen ist."
+ },
+ "1b83e7b90983": {
+  "src": "Now we put both controllers into the same weather and see which one collects more. Figure 4 shows the page’s default wind, two minutes of turbulence around a mean of 8 m/s, built from sixteen sine waves between 0.005 and 0.5 Hz with amplitudes falling as \\(f^{-1/3}\\), and the two controllers’ responses to it.",
+  "tr": "Nun setzen wir beide Regelungen demselben Wetter aus und sehen, welche mehr einsammelt. Abbildung 4 zeigt den Standardwind der Seite, zwei Minuten Turbulenz um einen Mittelwert von 8 m/s, aufgebaut aus sechzehn Sinuswellen zwischen 0.005 und 0.5 Hz mit Amplituden, die wie \\(f^{-1/3}\\) fallen, und die Antworten der beiden Regelungen darauf."
+ },
  "1de7062c2939": {
   "src": "15.2–16.1 rpm",
   "tr": "15.2–16.1 rpm"
@@ -78,6 +94,10 @@
  "22f32d163611": {
   "src": "Sometimes a constant speed is wanted: for a generator tied to the grid’s frequency, for quiet operation, or to stay away from a tower resonance. The controller then compares \\(\\omega\\) with a target \\(\\omega_\\text{ref}\\) and brakes harder the faster the rotor turns, adding a term that remembers past errors:",
   "tr": "Manchmal ist eine konstante Drehzahl gewünscht: für einen Generator, der an die Netzfrequenz gekoppelt ist, für ruhigen Betrieb oder um eine Resonanz des Turms zu meiden. Der Regler vergleicht dann \\(\\omega\\) mit einem Sollwert \\(\\omega_\\text{ref}\\) und bremst umso stärker, je schneller sich der Rotor dreht; hinzu kommt ein Glied, das frühere Abweichungen speichert:"
+ },
+ "26683b1e0411": {
+  "src": "Notice the two time dependences in (6). The wind \\(v(t)\\) depends on time through the weather alone. The generator torque is chosen by the controller from the measured speed \\(\\omega\\). The first is a drive, as in Fig. 9; the second is <em>feedback</em> (Figure 3), and it is the only thing we are free to design.",
+  "tr": "Man beachte die beiden Zeitabhängigkeiten in (6). Der Wind \\(v(t)\\) hängt allein durch das Wetter von der Zeit ab. Das Generatormoment wählt die Regelung aus der gemessenen Drehzahl \\(\\omega\\). Das erste ist ein Antrieb wie in Abb. 9; das zweite ist <em>Rückkopplung</em> (Abbildung 3), und nur diese dürfen wir selbst entwerfen."
  },
  "26c89350ac56": {
   "src": "No pitch control. Holding a speed, the blades stall as the wind rises, and that alone caps the power: at 15 rpm it peaks at 1.69 MW near 14.7 m/s. Following the wind, the generator reaches its torque limit at 12.8 m/s; in stronger wind it cannot brake harder, and the rotor speeds up until its blades lose torque (30.6 rpm at 14 m/s, tips at 128 m/s). Real turbines pitch their blades above their rated wind speed instead.",
@@ -115,6 +135,18 @@
   "src": "turbulent, σ = 1.5 m/s",
   "tr": "turbulent, σ = 1.5 m/s"
  },
+ "349915840697": {
+  "src": "Hence the controller behaves like a spring with a damper that we are free to build: the integral term \\(K_i\\) is the spring that pulls the speed back, and \\(K_p\\), helped by the wind’s own slope, is the damper. Limits on the torque and a changing wind can take the rotor outside this approximation.",
+  "tr": "Die Regelung verhält sich also wie eine Feder mit Dämpfer, die wir frei bauen dürfen: Das integrale Glied \\(K_i\\) ist die Feder, die die Drehzahl zurückzieht, und \\(K_p\\), unterstützt durch die Steigung des Windes selbst, ist der Dämpfer. Momentgrenzen und wechselnder Wind können den Rotor aus dieser Näherung herausführen."
+ },
+ "36c5eb99a450": {
+  "src": "with \\(c_1 = 0.5176\\), \\(c_2 = 116\\), \\(c_4 = 5\\), \\(c_5 = 21\\) and \\(c_6 = 0.0068\\). Scanning \\(\\lambda\\) in steps of 0.001, we find the maximum \\(c_{p,\\max} = 0.4800\\) at \\(\\lambda_\\text{opt} = 8.100\\), comfortably below the Betz limit (Figure 2). A word of warning: a widely copied version of the formula writes the last term as \\(c_6\\lambda_i\\). That version peaks at 0.502 at \\(\\lambda = 8.25\\) and does not match the quoted optimum, so the page uses \\(c_6\\lambda\\).",
+  "tr": "mit \\(c_1 = 0.5176\\), \\(c_2 = 116\\), \\(c_4 = 5\\), \\(c_5 = 21\\) und \\(c_6 = 0.0068\\). Tastet man \\(\\lambda\\) in Schritten von 0.001 ab, so findet man das Maximum \\(c_{p,\\max} = 0.4800\\) bei \\(\\lambda_\\text{opt} = 8.100\\), deutlich unter der Betz-Grenze (Abbildung 2). Ein Wort der Warnung: Eine weit verbreitete Fassung der Formel schreibt das letzte Glied als \\(c_6\\lambda_i\\). Sie erreicht ihr Maximum 0.502 bei \\(\\lambda = 8.25\\) und passt nicht zum angegebenen Optimum, deshalb verwendet die Seite \\(c_6\\lambda\\)."
+ },
+ "38c50ec68abd": {
+  "src": "A rotor takes only a share \\(c_p\\), the <em>power coefficient</em>, of this flux. What turns the shaft is a torque: a force \\(F\\) at a distance \\(r\\) from the axis does the work \\(F r\\,\\mathrm{d}\\theta\\) while the rotor turns by the angle \\(\\mathrm{d}\\theta\\), and we call \\(\\tau = F r\\) the torque. Dividing the work \\(\\tau\\,\\mathrm{d}\\theta\\) by \\(\\mathrm{d}t\\) shows that power is torque times angular speed. The wind’s power and its torque on the rotor are therefore",
+  "tr": "Ein Rotor nimmt davon nur einen Anteil \\(c_p\\), den <em>Leistungsbeiwert</em>. Was die Welle dreht, ist ein Drehmoment: Eine Kraft \\(F\\) im Abstand \\(r\\) von der Achse verrichtet die Arbeit \\(F r\\,\\mathrm{d}\\theta\\), während sich der Rotor um den Winkel \\(\\mathrm{d}\\theta\\) dreht, und \\(\\tau = F r\\) nennen wir das Drehmoment. Teilt man die Arbeit \\(\\tau\\,\\mathrm{d}\\theta\\) durch \\(\\mathrm{d}t\\), so sieht man, dass die Leistung Drehmoment mal Winkelgeschwindigkeit ist. Die Leistung des Windes und sein Drehmoment auf den Rotor sind deshalb"
+ },
  "39cd0fbeaf65": {
   "src": "<span class=\"pfig__n\">Figure 4</span>The default turbulent wind (\\(v_0 = 8\\ \\mathrm{m/s}\\), \\(\\sigma = 1.5\\ \\mathrm{m/s}\\); over these 120 s its standard deviation is 1.30 m/s, because its slowest waves take longer than the run). Below it, the rotor speed and the generator power for the two controllers, computed with the page’s own algorithm. Holding the speed keeps the rotor between 14.4 and 15.7 rpm; following the wind lets it range from 12.5 to 19.8 rpm.",
   "tr": "<span class=\"pfig__n\">Abbildung 4</span>Der voreingestellte turbulente Wind (\\(v_0 = 8\\ \\mathrm{m/s}\\), \\(\\sigma = 1.5\\ \\mathrm{m/s}\\); über diese 120 s beträgt seine Standardabweichung 1.30 m/s, weil seine langsamsten Wellen länger dauern als der Lauf). Darunter die Rotordrehzahl und die Generatorleistung für beide Regler, berechnet mit dem eigenen Algorithmus der Seite. Beim Halten der Drehzahl bleibt der Rotor zwischen 14.4 und 15.7 rpm; beim Folgen des Windes reicht er von 12.5 bis 19.8 rpm."
@@ -146,6 +178,10 @@
  "402c133d31e0": {
   "src": "which the page checks after every solve: the <em>Energy balance</em> readout.",
   "tr": "was die Seite nach jeder Berechnung prüft: die Anzeige <em>Energiebilanz</em>."
+ },
+ "40b10f807121": {
+  "src": "<b>Abstract.</b> A wind turbine is a driven system like the oscillator of Fig. 9, with two differences: the drive, the wind, is set by the weather, and the turbine has a hand of its own, the generator, whose braking torque a controller can choose at every instant. Our aim is to find out how much of the wind’s power such a machine can take, and how the controller should brake to take it. We derive the power the wind carries, the reason why no rotor can take more than 16/27 of it (the Betz limit) and the rotor’s equation of motion. We then compare two controllers on the same two minutes of turbulent wind: one that holds the rotor at a constant speed, and one that lets the speed follow the wind. All the numbers here are computed; we have measured nothing on a real turbine. Sections marked ★ carry the heavier mathematics and can be skipped on a first reading.",
+  "tr": "<b>Zusammenfassung.</b> Eine Windturbine ist ein getriebenes System wie der Oszillator von Abb. 9, mit zwei Unterschieden: Den Antrieb, den Wind, bestimmt das Wetter, und die Turbine hat eine eigene Hand, den Generator, dessen Bremsmoment eine Regelung in jedem Augenblick wählen kann. Unser Ziel ist herauszufinden, wie viel von der Leistung des Windes eine solche Maschine aufnehmen kann und wie die Regelung dafür bremsen sollte. Wir leiten die Leistung des Windes her, den Grund, warum kein Rotor mehr als 16/27 davon aufnehmen kann (die Betz-Grenze), und die Bewegungsgleichung des Rotors. Danach vergleichen wir zwei Regelungen an denselben zwei Minuten böigen Windes: eine, die den Rotor auf fester Drehzahl hält, und eine, die die Drehzahl dem Wind folgen lässt. Alle Zahlen hier sind berechnet; an einer wirklichen Turbine haben wir nichts gemessen. Mit ★ markierte Abschnitte tragen die schwerere Mathematik und können beim ersten Lesen übersprungen werden."
  },
  "40f220bb83a0": {
   "src": "<span class=\"psub__n\">6.2</span>Hold speed: a PI controller",
@@ -179,6 +215,10 @@
   "src": "14.8–15.3 rpm",
   "tr": "14.8–15.3 rpm"
  },
+ "4b0a92e7577f": {
+  "src": "So the controller simply brakes with \\(\\tau_{\\rm gen}=K_{\\rm opt}\\omega^2\\), here \\(K_{\\rm opt}=1.78\\times10^5\\ \\mathrm{N\\,m\\,s^2}\\), and never needs to know the wind. But does the rotor find this speed, \\(\\omega_* = \\lambda_\\text{opt}v/R\\), by itself? Take a fixed wind and give the rotor a small push. At the top of \\(c_p\\) the slope \\(\\mathrm{d}c_p/\\mathrm{d}\\lambda\\) is zero, so the wind’s power \\(P_\\text{aero}\\) does not change to first order. The wind’s torque \\(P_\\text{aero}/\\omega\\) then falls like \\(1/\\omega\\), with slope \\(-P_\\text{aero}/\\omega_*^2 = -K_{\\rm opt}\\omega_*\\), because \\(P_\\text{aero} = \\tau_\\text{aero}\\omega_* = K_{\\rm opt}\\omega_*^3\\) there. The brake’s slope is \\(2K_{\\rm opt}\\omega_*\\). The net slope is therefore \\(-3K_{\\rm opt}\\omega_*\\lt0\\): a rotor that is too fast is braked, and one that is too slow is driven.",
+  "tr": "Die Regelung bremst also einfach mit \\(\\tau_{\\rm gen}=K_{\\rm opt}\\omega^2\\), hier \\(K_{\\rm opt}=1.78\\times10^5\\ \\mathrm{N\\,m\\,s^2}\\), und muss den Wind nie kennen. Aber findet der Rotor diese Drehzahl \\(\\omega_* = \\lambda_\\text{opt}v/R\\) von selbst? Nehmen wir festen Wind und geben dem Rotor einen kleinen Stoß. Im Maximum von \\(c_p\\) ist die Steigung \\(\\mathrm{d}c_p/\\mathrm{d}\\lambda\\) null, die Windleistung \\(P_\\text{aero}\\) ändert sich also in erster Ordnung nicht. Das Windmoment \\(P_\\text{aero}/\\omega\\) fällt dann wie \\(1/\\omega\\), mit der Steigung \\(-P_\\text{aero}/\\omega_*^2 = -K_{\\rm opt}\\omega_*\\), weil dort \\(P_\\text{aero} = \\tau_\\text{aero}\\omega_* = K_{\\rm opt}\\omega_*^3\\) ist. Die Steigung der Bremse ist \\(2K_{\\rm opt}\\omega_*\\). Die Nettosteigung ist also \\(-3K_{\\rm opt}\\omega_*\\lt0\\): Ein zu schneller Rotor wird gebremst, ein zu langsamer angetrieben."
+ },
  "4d54920cbdcb": {
   "src": "<span>9</span>On screen",
   "tr": "<span>9</span>Auf dem Bildschirm"
@@ -186,6 +226,10 @@
  "4f86e6c91a51": {
   "src": "Captured / in wind",
   "tr": "Aufgefangen / im Wind"
+ },
+ "5001567fdf9a": {
+  "src": "Imagine standing at the foot of the tower. High above, three blades 40 m long turn so calmly that one could count the turns, and each pass of a blade sends down a low swish. The calm is deceptive. The tips sweep a disc of radius \\(R\\) and area \\(\\pi R^2 = 5027\\ \\mathrm{m^2}\\), about 70 % of a football pitch, and at 15 turns per minute, an angular speed \\(\\omega = 1.57\\ \\mathrm{rad/s}\\), they move at \\(\\omega R = 62.8\\ \\mathrm{m/s}\\), over 220 km/h. The blades hang on a shaft, and at the other end of the shaft, in the nacelle behind the hub, sits the generator. The wind pushes the blades round; the generator resists, the way the pedals of a bicycle resist when a dynamo rubs on its tyre, and what it takes from the shaft by resisting leaves the tower as electricity.",
+  "tr": "Stellen Sie sich vor, Sie stehen am Fuß des Turms. Hoch oben drehen sich drei 40 m lange Blätter so ruhig, dass man die Umdrehungen zählen könnte, und jeder Vorbeizug eines Blattes schickt ein leises Rauschen herunter. Die Ruhe täuscht. Die Spitzen überstreichen eine Scheibe mit Radius \\(R\\) und Fläche \\(\\pi R^2 = 5027\\ \\mathrm{m^2}\\), etwa 70 % eines Fußballfeldes, und bei 15 Umdrehungen pro Minute, einer Winkelgeschwindigkeit \\(\\omega = 1.57\\ \\mathrm{rad/s}\\), bewegen sie sich mit \\(\\omega R = 62.8\\ \\mathrm{m/s}\\), über 220 km/h. Die Blätter sitzen auf einer Welle, und am anderen Ende der Welle, in der Gondel hinter der Nabe, sitzt der Generator. Der Wind schiebt die Blätter herum; der Generator widersetzt sich, so wie die Pedale eines Fahrrads schwerer gehen, wenn ein Dynamo am Reifen reibt, und was er der Welle dabei entnimmt, verlässt den Turm als Elektrizität."
  },
  "500b0c6be7f7": {
   "src": "The power coefficient responds instantly to the tip-speed ratio. Real rotors have dynamic inflow and stall effects with delays of seconds.",
@@ -255,9 +299,25 @@
   "src": "Solve",
   "tr": "Lösen"
  },
+ "68e2c35634af": {
+  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. The four built-in curves of the panel are stored too, at all 6 001 samples; only a curve that you change yourself is still solved in your browser.",
+  "tr": "Wie in Fig. 9 wird nichts integriert, während Sie zusehen. Der Wind ist eine bekannte Funktion der Zeit, daher legt ein Druck auf <em>Solve</em> den ganzen Lauf fest. Die Läufe aller Schiebereglerstellungen wurden einmal auf Kaggle mit den folgenden Schritten berechnet und fünfmal pro Sekunde gespeichert; die Seite holt Ihren Lauf und füllt die Abtastwerte dazwischen mit einer kubischen Interpolation auf. Auch die vier eingebauten Kurven des Bedienfelds sind gespeichert, mit allen 6 001 Abtastwerten; nur eine Kurve, die Sie selbst ändern, wird noch in Ihrem Browser gelöst."
+ },
+ "6a71c6febd5d": {
+  "src": "Comparing the two forms of (10) gives \\(\\omega_n^2 = K_i/J\\) and \\(2\\zeta_c\\omega_n = (K_p - \\partial\\tau_\\text{aero}/\\partial\\omega)/J\\). Picking a natural frequency \\(\\omega_n = 0.6\\ \\mathrm{rad/s}\\) and a damping ratio \\(\\zeta_c = 0.8\\) therefore fixes \\(K_i = J\\omega_n^2 = 1.44\\times10^6\\ \\mathrm{N\\,m}\\) and \\(K_p = 2\\zeta_c\\omega_n J + \\partial\\tau_\\text{aero}/\\partial\\omega\\). At 15 turns per minute in an 8 m/s wind, the aerodynamic slope is \\(-2.48\\times10^5\\ \\mathrm{N\\,m\\,s}\\): the wind itself damps the rotor a little. That gives \\(K_p = 3.59\\times10^6\\ \\mathrm{N\\,m\\,s}\\). An error then decays within a few seconds. Because \\(\\zeta_c\\) is a little below 1 it does swing once past zero, but only by a few per cent: after the wind rises by 1.5 m/s within 2 s in the <em>Step</em> run, the rotor overshoots the target by 0.39 rpm and then dips below it by just 0.01 rpm. The torque is kept between 0 and \\(1.2\\ \\mathrm{MN\\,m}\\), and the integral stops growing while the torque sits at a limit (anti-windup).",
+  "tr": "Der Vergleich der beiden Formen von (10) ergibt \\(\\omega_n^2 = K_i/J\\) und \\(2\\zeta_c\\omega_n = (K_p - \\partial\\tau_\\text{aero}/\\partial\\omega)/J\\). Wählt man die Eigenfrequenz \\(\\omega_n = 0.6\\ \\mathrm{rad/s}\\) und das Dämpfungsmaß \\(\\zeta_c = 0.8\\), so folgen \\(K_i = J\\omega_n^2 = 1.44\\times10^6\\ \\mathrm{N\\,m}\\) und \\(K_p = 2\\zeta_c\\omega_n J + \\partial\\tau_\\text{aero}/\\partial\\omega\\). Bei 15 Umdrehungen pro Minute und 8 m/s Wind ist die aerodynamische Steigung \\(-2.48\\times10^5\\ \\mathrm{N\\,m\\,s}\\): Der Wind selbst dämpft den Rotor ein wenig. Das gibt \\(K_p = 3.59\\times10^6\\ \\mathrm{N\\,m\\,s}\\). Eine Abweichung klingt dann innerhalb weniger Sekunden ab. Weil \\(\\zeta_c\\) etwas unter 1 liegt, schwingt sie einmal über null hinaus, aber nur um wenige Prozent: Nachdem der Wind im Lauf <em>Sprung</em> innerhalb von 2 s um 1.5 m/s gestiegen ist, überschießt der Rotor den Sollwert um 0.39 U/min und sinkt danach nur um 0.01 U/min darunter. Das Moment wird zwischen 0 und \\(1.2\\ \\mathrm{MN\\,m}\\) gehalten, und das Integral wächst nicht weiter, solange das Moment an einer Grenze liegt (Anti-Windup)."
+ },
+ "6aecc9451564": {
+  "src": "Hold a paper windmill out of a car window: the faster the car drives, the harder the air presses on your hand and the faster the toy spins. A modern wind turbine is the same toy, scaled up until each blade is longer than a jumbo jet’s wing.",
+  "tr": "Halten Sie ein Papierwindrad aus dem Autofenster: Je schneller der Wagen fährt, desto härter drückt die Luft gegen die Hand und desto schneller dreht sich das Spielzeug. Eine moderne Windturbine ist dasselbe Spielzeug, vergrößert, bis jedes Blatt länger ist als der Flügel eines Jumbojets."
+ },
  "6be8728a9e71": {
   "src": "Notice the two time dependences in (6). The wind \\(v(t)\\) depends on time through the weather alone. The generator torque is chosen by the controller from the measured speed \\(\\omega\\). The first is a drive, as in Fig. 9; the second is <em>feedback</em> (Figure 3).",
   "tr": "Beachten Sie die zwei zeitlichen Abhängigkeiten in (6). Der Wind \\(v(t)\\) hängt nur durch das Wetter von der Zeit ab. Das Generatordrehmoment wählt der Regler aus der gemessenen Drehzahl \\(\\omega\\). Das erste ist ein Antrieb, wie in Abb. 9; das zweite ist eine <em>Rückkopplung</em> (Abbildung 3)."
+ },
+ "6db977bc5b72": {
+  "src": "Here \\(\\tau_0 = \\tau_\\text{aero}(\\omega_\\text{ref}, v(0))\\) is the torque that balances the wind at the start, so the run begins in equilibrium with nothing yet to remember. It remains to choose the two gains \\(K_p\\) and \\(K_i\\). We look close to the target in steady wind. A small speed error \\(\\delta\\omega = \\omega - \\omega_\\text{ref}\\) changes the aerodynamic torque by \\((\\partial\\tau_\\text{aero}/\\partial\\omega)\\,\\delta\\omega\\). Putting this and (9) into (6), the constant torques cancel, because \\(\\tau_0\\) balances the wind, and what is left is \\(J\\,\\delta\\dot\\omega = (\\partial\\tau_\\text{aero}/\\partial\\omega - K_p)\\,\\delta\\omega - K_i\\int_0^t\\delta\\omega\\,\\mathrm{d}t'\\). Differentiating once in time removes the integral and gives an old friend, the damped oscillator of Fig. 9:",
+  "tr": "Hier ist \\(\\tau_0 = \\tau_\\text{aero}(\\omega_\\text{ref}, v(0))\\) das Moment, das dem Wind zu Beginn die Waage hält, sodass der Lauf im Gleichgewicht beginnt und noch nichts zu merken ist. Bleiben die beiden Verstärkungen \\(K_p\\) und \\(K_i\\) zu wählen. Wir schauen dicht um den Sollwert bei stetigem Wind. Eine kleine Abweichung \\(\\delta\\omega = \\omega - \\omega_\\text{ref}\\) ändert das aerodynamische Moment um \\((\\partial\\tau_\\text{aero}/\\partial\\omega)\\,\\delta\\omega\\). Setzt man dies und (9) in (6) ein, so heben sich die konstanten Momente auf, weil \\(\\tau_0\\) den Wind ausgleicht, und übrig bleibt \\(J\\,\\delta\\dot\\omega = (\\partial\\tau_\\text{aero}/\\partial\\omega - K_p)\\,\\delta\\omega - K_i\\int_0^t\\delta\\omega\\,\\mathrm{d}t'\\). Einmal nach der Zeit abgeleitet, verschwindet das Integral, und es erscheint ein alter Bekannter, der gedämpfte Oszillator aus Abb. 9:"
  },
  "6ff42b75c926": {
   "src": "Playback speed",
@@ -266,6 +326,10 @@
  "702b201c4b40": {
   "src": "Phyein Usul",
   "tr": "Phyein Usul"
+ },
+ "704bdc90e100": {
+  "src": "We now let the rotor move. Think of it as a heap of small masses \\(m_i\\), each at its distance \\(r_i\\) from the shaft. All share the angle \\(\\theta\\), so each moves with speed \\(r_i\\dot\\theta\\), and the kinetic energy is \\(T = \\sum \\tfrac12 m_i r_i^2\\dot\\theta^2 = \\tfrac12 J\\dot\\theta^2\\), with \\(J = \\sum m_i r_i^2\\) the moment of inertia. Gravity pulls on every piece: down on one side of the shaft, where it helps the turn, and on the way up against it. In the potential \\(V = \\sum m_i g\\,r_i\\cos(\\theta + \\varphi_i)\\) (\\(\\varphi_i\\) the angle of blade \\(i\\), measured from the upright) the three equal blades sit 120° apart, and three cosines shifted by 120° add up to zero. So \\(V\\) does not change as the rotor turns, and a balanced rotor gets no torque from its weight, although each blade is heavily bent by it. What remains are the two torques that do work: the wind’s, which drives, and the generator’s, which brakes, together \\(\\delta W = (\\tau_\\text{aero} - \\tau_\\text{gen})\\,\\delta\\theta\\). The Lagrange equation \\(\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot\\theta} - \\frac{\\partial L}{\\partial\\theta} = \\tau_\\text{aero} - \\tau_\\text{gen}\\), with \\(L = T - V\\) and \\(\\omega = \\dot\\theta\\), then reads",
+  "tr": "Nun lassen wir den Rotor sich bewegen. Denken wir ihn uns als Haufen kleiner Massen \\(m_i\\), jede im Abstand \\(r_i\\) von der Welle. Alle teilen den Winkel \\(\\theta\\), jede bewegt sich also mit \\(r_i\\dot\\theta\\), und die kinetische Energie ist \\(T = \\sum \\tfrac12 m_i r_i^2\\dot\\theta^2 = \\tfrac12 J\\dot\\theta^2\\), mit dem Trägheitsmoment \\(J = \\sum m_i r_i^2\\). Die Schwerkraft zieht an jedem Stück: auf der abwärts laufenden Seite hilft sie der Drehung, auf dem Weg nach oben hemmt sie. Im Potential \\(V = \\sum m_i g\\,r_i\\cos(\\theta + \\varphi_i)\\) (\\(\\varphi_i\\) der Winkel von Blatt \\(i\\), von der Senkrechten aus gemessen) stehen die drei gleichen Blätter 120° auseinander, und drei um 120° verschobene Kosinus summieren sich zu null. Also ändert sich \\(V\\) beim Drehen nicht, und ein ausgewuchteter Rotor erfährt kein Moment durch sein Gewicht, obwohl jedes Blatt davon stark gebogen wird. Übrig bleiben die beiden Drehmomente, die Arbeit verrichten: das antreibende des Windes und das bremsende des Generators, zusammen \\(\\delta W = (\\tau_\\text{aero} - \\tau_\\text{gen})\\,\\delta\\theta\\). Die Lagrange-Gleichung \\(\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot\\theta} - \\frac{\\partial L}{\\partial\\theta} = \\tau_\\text{aero} - \\tau_\\text{gen}\\) mit \\(L = T - V\\) und \\(\\omega = \\dot\\theta\\) lautet dann"
  },
  "7120137f90c8": {
   "src": "A three-bladed wind turbine turning in the wind; below, the stored wind speed, rotor speed and generator power over two minutes with a cursor at the frame being shown.",
@@ -291,9 +355,17 @@
   "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run.",
   "tr": "Wie in Abb. 9 wird beim Zuschauen nichts integriert. Der Wind ist eine bekannte Funktion der Zeit; ein Klick auf <em>Lösen</em> legt daher den ganzen Lauf fest."
  },
+ "74966751e28a": {
+  "src": "which the page checks for every run it shows: the <em>Energy balance</em> readout.",
+  "tr": "was die Seite für jeden gezeigten Lauf prüft: die Anzeige <em>Energiebilanz</em>."
+ },
  "74db203475c0": {
   "src": "step, +1.5 m/s from 30 s to 32 s",
   "tr": "Sprung, +1.5 m/s von 30 s bis 32 s"
+ },
+ "75d056b8e1a7": {
+  "src": "If both torques vanish, \\(\\omega\\) stays as it is and the rotor coasts for ever, since our model has no friction in the bearings. For the rotor and drive train together, the page takes \\(J = 4.0\\times10^6\\ \\mathrm{kg\\,m^2}\\). Multiplying (6) by \\(\\omega\\), and noting that \\(J\\omega\\dot\\omega\\) is the rate of change of \\(\\tfrac12 J\\omega^2\\), turns it into an energy statement: the wind’s power \\(\\tau_\\text{aero}\\omega\\) either goes into the generator, \\(P_\\text{gen} = \\tau_\\text{gen}\\omega\\), or into the rotor’s own spin. Integrated over the run,",
+  "tr": "Verschwinden beide Momente, so bleibt \\(\\omega\\) wie es ist, und der Rotor läuft ewig aus, denn unser Modell hat keine Lagerreibung. Für Rotor und Antriebsstrang zusammen nimmt die Seite \\(J = 4.0\\times10^6\\ \\mathrm{kg\\,m^2}\\) an. Multipliziert man (6) mit \\(\\omega\\) und beachtet, dass \\(J\\omega\\dot\\omega\\) die Änderungsrate von \\(\\tfrac12 J\\omega^2\\) ist, so wird daraus eine Energieaussage: Die Leistung des Windes \\(\\tau_\\text{aero}\\omega\\) geht entweder in den Generator, \\(P_\\text{gen} = \\tau_\\text{gen}\\omega\\), oder in die Drehung des Rotors selbst. Über den Lauf integriert,"
  },
  "7712c416a469": {
   "src": "754 kW",
@@ -322,6 +394,14 @@
  "7d252cd594b3": {
   "src": "All simulations ↑",
   "tr": "Alle Simulationen ↑"
+ },
+ "7db84f138da5": {
+  "src": "Let us first ask how much there is to take. We need the energy of moving air, so we start with a single piece of mass \\(m\\). To set it in motion a force \\(F = m\\,\\mathrm{d}v/\\mathrm{d}t\\) must act on it over a distance, and since \\(\\mathrm{d}x = v\\,\\mathrm{d}t\\), the work done is \\(\\int F\\,\\mathrm{d}x = \\int m v\\,\\mathrm{d}v = \\tfrac12 m v^2\\). This is what the piece can give back on being stopped. Next, picture the air heading for the disc as a long sausage of cross-section \\(A\\) sliding towards us. In a time \\(\\mathrm{d}t\\) a slice of length \\(v\\,\\mathrm{d}t\\) arrives, of mass \\(\\mathrm{d}m = \\rho A v\\,\\mathrm{d}t\\), where \\(\\rho\\) is the density of air. Its energy \\(\\tfrac12 v^2\\,\\mathrm{d}m\\), divided by \\(\\mathrm{d}t\\), is the power of the wind through the disc,",
+  "tr": "Fragen wir zuerst, wie viel es überhaupt zu holen gibt. Dazu brauchen wir die Energie bewegter Luft, und wir beginnen mit einem einzelnen Stück der Masse \\(m\\). Um es in Bewegung zu setzen, muss eine Kraft \\(F = m\\,\\mathrm{d}v/\\mathrm{d}t\\) längs eines Weges wirken, und weil \\(\\mathrm{d}x = v\\,\\mathrm{d}t\\) ist, beträgt die verrichtete Arbeit \\(\\int F\\,\\mathrm{d}x = \\int m v\\,\\mathrm{d}v = \\tfrac12 m v^2\\). Genau das kann das Stück wieder abgeben, wenn man es anhält. Nun stellen wir uns die Luft, die auf die Scheibe zuströmt, als lange Wurst vom Querschnitt \\(A\\) vor, die auf uns zugleitet. In der Zeit \\(\\mathrm{d}t\\) trifft ein Stück der Länge \\(v\\,\\mathrm{d}t\\) ein, mit der Masse \\(\\mathrm{d}m = \\rho A v\\,\\mathrm{d}t\\), wobei \\(\\rho\\) die Dichte der Luft ist. Seine Energie \\(\\tfrac12 v^2\\,\\mathrm{d}m\\), geteilt durch \\(\\mathrm{d}t\\), ist die Leistung des Windes durch die Scheibe,"
+ },
+ "81748029f013": {
+  "src": "A real rotor stays below this bound, and how far below depends mainly on one number, the <em>tip-speed ratio</em> \\(\\lambda = \\omega R/v\\), the speed of the blade tips in units of the wind speed. Picture the two bad cases. A rotor turning too slowly lets most of the air slip between its blades without touching them. A rotor turning too fast looks to the air almost like a solid wall, and the air flows around it. Behind both lies one mechanism. A cyclist on a windless day still feels wind in the face; a blade, moving across the wind, likewise meets air coming mostly from the direction it is heading. The speed and angle of this apparent wind decide how much lift, and so how much torque, the blade takes from the flow. A piece of blade at distance \\(r\\) from the hub moves across the wind at \\(\\omega r\\), so it meets the air coming from an angle whose tangent is the wind speed over the blade speed, \\(v/(\\omega r) = (R/r)/\\lambda\\). At the tip, at \\(\\lambda = 8.1\\), the undisturbed wind comes from only 7° off the plane of the rotor, and the air the rotor has already slowed, by about 18 % at \\(c_p = 0.48\\) according to (3), from about 6°. Change \\(\\omega\\) and \\(v\\) together, keeping \\(\\lambda\\), and every piece of blade meets the air at the same angle as before. Hence \\(c_p\\) depends on the ratio and not on \\(\\omega\\) and \\(v\\) separately. Between the two bad cases lies a best ratio.",
+  "tr": "Ein wirklicher Rotor bleibt unter dieser Schranke, und wie weit, hängt vor allem von einer Zahl ab, der <em>Schnelllaufzahl</em> \\(\\lambda = \\omega R/v\\), der Geschwindigkeit der Blattspitzen in Einheiten der Windgeschwindigkeit. Stellen wir uns die beiden schlechten Fälle vor. Ein zu langsam drehender Rotor lässt den größten Teil der Luft zwischen seinen Blättern durchschlüpfen, ohne sie zu berühren. Ein zu schnell drehender Rotor wirkt auf die Luft fast wie eine feste Wand, und die Luft strömt um ihn herum. Hinter beidem steckt ein Mechanismus. Wer an einem windstillen Tag Rad fährt, spürt trotzdem Wind im Gesicht; ebenso trifft ein Blatt, das sich quer zum Wind bewegt, auf Luft, die vor allem aus seiner Fahrtrichtung kommt. Geschwindigkeit und Winkel dieses scheinbaren Windes bestimmen, wie viel Auftrieb und damit wie viel Drehmoment das Blatt der Strömung entnimmt. Ein Blattstück im Abstand \\(r\\) von der Nabe bewegt sich mit \\(\\omega r\\) quer zum Wind und trifft die Luft unter einem Winkel, dessen Tangens Windgeschwindigkeit durch Blattgeschwindigkeit ist, \\(v/(\\omega r) = (R/r)/\\lambda\\). An der Spitze, bei \\(\\lambda = 8.1\\), kommt der ungestörte Wind nur 7° von der Rotorebene abweichend an, und die vom Rotor bereits verlangsamte Luft, nach (3) bei \\(c_p = 0.48\\) um etwa 18 %, unter etwa 6°. Ändert man \\(\\omega\\) und \\(v\\) gemeinsam bei festem \\(\\lambda\\), so trifft jedes Blattstück die Luft unter demselben Winkel wie vorher. Deshalb hängt \\(c_p\\) vom Verhältnis ab und nicht von \\(\\omega\\) und \\(v\\) einzeln. Zwischen den beiden schlechten Fällen liegt ein bestes Verhältnis."
  },
  "81be7b44f297": {
   "src": "Hold a paper windmill out of a car window and it spins faster the faster you drive. A modern wind turbine is the same toy, scaled up until each blade is longer than a jumbo jet’s wing.",
@@ -354,6 +434,10 @@
  "8ce35dc33af5": {
   "src": "K. Shirzadeh, H. Hangan and C. Crawford, <a href=\"https://doi.org/10.5194/wes-5-1755-2020\">“Experimental and numerical simulation of extreme operational conditions for horizontal axis wind turbines based on the IEC standard”</a>, <em>Wind Energy Science</em> 5, 1755–1770 (2020), open access: equation (4) gives the gust shape used by the page’s <em>Gust</em> wind.",
   "tr": "K. Shirzadeh, H. Hangan und C. Crawford, <a href=\"https://doi.org/10.5194/wes-5-1755-2020\">“Experimental and numerical simulation of extreme operational conditions for horizontal axis wind turbines based on the IEC standard”</a>, <em>Wind Energy Science</em> 5, 1755–1770 (2020), Open Access: Gleichung (4) liefert die Böenform, die die Seite für den Wind <em>Böe</em> verwendet."
+ },
+ "8e11e40c3050": {
+  "src": "We need one tool. Follow a small slice of air along the flow. Its volume is \\(V\\) and its mass \\(\\rho V\\), and the only thing that speeds it up or slows it down is that the pressure behind it differs from the pressure in front, a net force \\(-V\\,\\mathrm{d}p/\\mathrm{d}x\\). The weight of the slice is carried by the same change of pressure with height that carries it in still air, so we count \\(p\\) from the still air at the same height. Newton’s law, \\(-V\\,\\mathrm{d}p/\\mathrm{d}x = \\rho V v\\,\\mathrm{d}v/\\mathrm{d}x\\), integrates for air of constant density to \\(p + \\tfrac12\\rho v^2 = \\text{const}\\). This is Bernoulli’s equation. It holds as long as nothing does work on the air, so it holds in front of the disc and behind it, but not across it, where the disc takes energy out. The air crosses the thin disc at one speed, \\(v(1-a)\\), since what flows in must flow out; only the pressure jumps there, from \\(p^+\\) just in front to \\(p^-\\) just behind. Far upstream and far downstream the pressure is that of the open air, \\(p_0\\). In front, \\(p_0 + \\tfrac12\\rho v^2 = p^+ + \\tfrac12\\rho v^2(1-a)^2\\); behind, \\(p^- + \\tfrac12\\rho v^2(1-a)^2 = p_0 + \\tfrac12\\rho v_w^2\\). Adding the two, \\(p_0\\) and the speed at the disc drop out, and what is left is the pressure jump, \\(\\Delta p = p^+ - p^- = \\tfrac12\\rho\\,(v^2 - v_w^2)\\).",
+  "tr": "Wir brauchen ein Werkzeug. Folgen wir einem kleinen Luftstück längs der Strömung. Sein Volumen ist \\(V\\), seine Masse \\(\\rho V\\), und beschleunigt oder gebremst wird es nur dadurch, dass der Druck hinter ihm vom Druck vor ihm abweicht, mit der resultierenden Kraft \\(-V\\,\\mathrm{d}p/\\mathrm{d}x\\). Sein Gewicht wird von derselben Druckänderung mit der Höhe getragen, die es auch in ruhender Luft trägt; deshalb zählen wir \\(p\\) von der ruhenden Luft in gleicher Höhe aus. Newtons Gesetz, \\(-V\\,\\mathrm{d}p/\\mathrm{d}x = \\rho V v\\,\\mathrm{d}v/\\mathrm{d}x\\), lässt sich für Luft konstanter Dichte zu \\(p + \\tfrac12\\rho v^2 = \\text{const}\\) integrieren. Das ist die Bernoulli-Gleichung. Sie gilt, solange nichts Arbeit an der Luft verrichtet, also vor und hinter der Scheibe, aber nicht über sie hinweg, wo die Scheibe Energie entnimmt. Die Luft durchquert die dünne Scheibe mit einer einzigen Geschwindigkeit, \\(v(1-a)\\), denn was hineinströmt, muss herausströmen; nur der Druck springt dort, von \\(p^+\\) unmittelbar davor auf \\(p^-\\) unmittelbar dahinter. Weit stromauf und weit stromab herrscht der Druck der freien Luft, \\(p_0\\). Davor gilt \\(p_0 + \\tfrac12\\rho v^2 = p^+ + \\tfrac12\\rho v^2(1-a)^2\\), dahinter \\(p^- + \\tfrac12\\rho v^2(1-a)^2 = p_0 + \\tfrac12\\rho v_w^2\\). Addiert man beide, so fallen \\(p_0\\) und die Geschwindigkeit an der Scheibe heraus, und übrig bleibt der Drucksprung \\(\\Delta p = p^+ - p^- = \\tfrac12\\rho\\,(v^2 - v_w^2)\\)."
  },
  "8e16830cedef": {
   "src": "Mean wind speed v₀",
@@ -399,6 +483,10 @@
   "src": "From t = 0",
   "tr": "Ab t = 0"
  },
+ "a330d04ea3b3": {
+  "src": "Above \\(\\lambda \\approx 13.4\\) the formula turns negative and the page sets \\(c_p = 0\\). This is a limit of the model. Ask for 21 rpm in a wind of 4 m/s (\\(\\lambda \\approx 22\\)) and nothing drives the rotor and nothing brakes it: it keeps turning, the wind does no work, and the <em>Energy balance</em> readout shows a dash because there is nothing to divide by.",
+  "tr": "Oberhalb von \\(\\lambda \\approx 13.4\\) wird die Formel negativ, und die Seite setzt \\(c_p = 0\\). Das ist eine Grenze des Modells. Verlangt man 21 rpm bei 4 m/s Wind (\\(\\lambda \\approx 22\\)), so treibt nichts den Rotor an und nichts bremst ihn: er dreht sich weiter, der Wind verrichtet keine Arbeit, und die Anzeige <em>Energy balance</em> zeigt einen Strich, weil es nichts gibt, wodurch man teilen könnte."
+ },
  "a36a5ffa6e0d": {
   "src": "Controller",
   "tr": "Regler"
@@ -431,6 +519,10 @@
   "src": "757 kW",
   "tr": "757 kW"
  },
+ "ae86472d5e00": {
+  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. Only a parameter curve is still solved in your browser.",
+  "tr": "Wie in Fig. 9 wird nichts integriert, während Sie zusehen. Der Wind ist eine bekannte Funktion der Zeit, daher legt ein Druck auf <em>Solve</em> den ganzen Lauf fest. Die Läufe aller Schiebereglerstellungen wurden einmal auf Kaggle mit den folgenden Schritten berechnet und fünfmal pro Sekunde gespeichert; die Seite holt Ihren Lauf und füllt die Abtastwerte dazwischen mit einer kubischen Interpolation auf. Nur eine Parameterkurve wird noch in Ihrem Browser gelöst."
+ },
  "b02961738af2": {
   "src": "759 kW",
   "tr": "759 kW"
@@ -450,6 +542,10 @@
  "b266d09df42b": {
   "src": "Target rotor speed",
   "tr": "Solldrehzahl des Rotors"
+ },
+ "b2b85e10e29b": {
+  "src": "Hence the power grows with the cube of the wind speed, the most important fact in wind energy. Doubling the wind doubles the mass of air arriving each second and quadruples the energy of each kilogram: eight times the power. At \\(v = 8\\ \\mathrm{m/s}\\), with \\(\\rho = 1.225\\ \\mathrm{kg/m^3}\\), the air brings \\(1.58\\ \\mathrm{MW}\\) through this rotor; at \\(11\\ \\mathrm{m/s}\\) it brings \\(4.10\\ \\mathrm{MW}\\).",
+  "tr": "Die Leistung wächst also mit der dritten Potenz der Windgeschwindigkeit, die wichtigste Tatsache der Windenergie. Doppelt so starker Wind bedeutet doppelt so viel Luftmasse pro Sekunde und viermal so viel Energie in jedem Kilogramm: achtmal die Leistung. Bei \\(v = 8\\ \\mathrm{m/s}\\) und \\(\\rho = 1.225\\ \\mathrm{kg/m^3}\\) bringt die Luft \\(1.58\\ \\mathrm{MW}\\) durch diesen Rotor; bei \\(11\\ \\mathrm{m/s}\\) sind es \\(4.10\\ \\mathrm{MW}\\)."
  },
  "b3012de005fd": {
   "src": "Steady",
@@ -483,6 +579,10 @@
   "src": "Controls",
   "tr": "Bedienelemente"
  },
+ "c1d457831f8a": {
+  "src": "The rotor is drawn as a disc seen at an angle, foreshortened to 50 % across, so that both its turning and the wind passing it can be seen; the burgundy blade marks the stored angle \\(\\theta\\). The grey streaks are air: they move by the stored distance \\(\\int v\\,\\mathrm{d}t\\), at 5 px per metre of air, with a constant pattern of 16 px dashes and 22 px gaps. Only the wind arrow grows with the wind speed. The streaks pass through the rotor unchanged; the slowing of the air that we derived in section 3 is not drawn. The table at the top right lists the stored values of the present row. Below, the wind, the rotor speed (with the target dashed) and the generator power are drawn over the full two minutes, dark up to the present sample and pale after it. Behind the generator power, a rose curve shows the power the wind gives the rotor, \\(P_\\text{aero} = \\tau_\\text{aero}\\omega\\); the gap between the two is the rotor storing or returning kinetic energy, as in (7). Watch it open when a gust arrives. The second figure shows the \\(c_p\\) curve with the present operating point and its last three seconds as a trail: when following the wind it stays near the peak; when holding speed it slides along the curve with every gust.",
+  "tr": "Der Rotor ist als Scheibe dargestellt, schräg gesehen und auf 50 % der Breite verkürzt, damit man sowohl seine Drehung als auch den vorbeiziehenden Wind sieht; das bordeauxrote Blatt markiert den gespeicherten Winkel \\(\\theta\\). Die grauen Streifen sind Luft: Sie bewegen sich um die gespeicherte Strecke \\(\\int v\\,\\mathrm{d}t\\), mit 5 px pro Meter Luft, in einem festen Muster aus 16 px langen Strichen und 22 px langen Lücken. Nur der Windpfeil wächst mit der Windgeschwindigkeit. Die Streifen gehen unverändert durch den Rotor; die in Abschnitt 3 hergeleitete Verlangsamung der Luft wird nicht gezeichnet. Die Tabelle oben rechts listet die gespeicherten Werte der aktuellen Zeile. Darunter werden Wind, Rotordrehzahl (mit gestricheltem Sollwert) und Generatorleistung über die vollen zwei Minuten gezeichnet, dunkel bis zum aktuellen Wert und blass danach. Hinter der Generatorleistung zeigt eine rosa Kurve die Leistung, die der Wind dem Rotor gibt, \\(P_\\text{aero} = \\tau_\\text{aero}\\omega\\); die Lücke zwischen beiden ist kinetische Energie, die der Rotor speichert oder zurückgibt, wie in (7). Sehen Sie zu, wie sie sich öffnet, wenn eine Böe eintrifft. Die zweite Figur zeigt die \\(c_p\\)-Kurve mit dem aktuellen Betriebspunkt und seinen letzten drei Sekunden als Spur: Beim Folgen des Windes bleibt er nahe am Gipfel; beim Halten der Drehzahl gleitet er mit jeder Böe die Kurve entlang."
+ },
  "c56a58df6e51": {
   "src": "15.0–15.4 rpm",
   "tr": "15.0–15.4 rpm"
@@ -511,6 +611,10 @@
   "src": "Follow the wind",
   "tr": "Dem Wind folgen"
  },
+ "d1483720947f": {
+  "src": "Above \\(\\lambda \\approx 13.4\\) the formula turns negative and the page sets \\(c_p = 0\\). Here the model simply does not suffice. Ask for 21 rpm in a wind of 4 m/s (\\(\\lambda \\approx 22\\)) and nothing drives the rotor and nothing brakes it: it keeps turning, the wind does no work, and the <em>Energy balance</em> readout shows a dash because there is nothing to divide by.",
+  "tr": "Oberhalb von \\(\\lambda \\approx 13.4\\) wird die Formel negativ, und die Seite setzt \\(c_p = 0\\). Hier reicht das Modell schlicht nicht aus. Verlangt man 21 U/min bei 4 m/s Wind (\\(\\lambda \\approx 22\\)), so treibt nichts den Rotor und nichts bremst ihn: Er dreht weiter, der Wind verrichtet keine Arbeit, und die Anzeige <em>Energiebilanz</em> zeigt einen Strich, weil es nichts gibt, wodurch man teilen könnte."
+ },
  "d1622a8321e0": {
   "src": "Phyein Usul, home page",
   "tr": "Phyein Usul, Startseite"
@@ -527,6 +631,10 @@
   "src": "J. F. Manwell, J. G. McGowan and A. L. Rogers, <a href=\"https://doi.org/10.1002/9781119994367\"><em>Wind Energy Explained</em></a>, 2nd edition, Wiley, 2009.",
   "tr": "J. F. Manwell, J. G. McGowan und A. L. Rogers, <a href=\"https://doi.org/10.1002/9781119994367\"><em>Wind Energy Explained</em></a>, 2. Auflage, Wiley, 2009."
  },
+ "d70a199e0c2d": {
+  "src": "Working out that best ratio from the shape of the blade is beyond this note. Instead the page uses a formula due to Heier that was fitted to measured rotor curves, with the blades at zero pitch,",
+  "tr": "Dieses beste Verhältnis aus der Blattform zu berechnen, geht über diese Notiz hinaus. Stattdessen verwendet die Seite eine Formel nach Heier, die an gemessene Rotorkennlinien angepasst wurde, mit Blattwinkel null,"
+ },
  "d85eba7b2b37": {
   "src": "1 solve",
   "tr": "1 lösen"
@@ -535,9 +643,17 @@
   "src": "Fig.",
   "tr": "Abb."
  },
+ "d9303b430fbe": {
+  "src": "Now take one of the two away. Without the generator the wind would spin the rotor faster and faster, until the blades no longer bite into the air. Without wind the generator can only drag the rotor down to rest. The interesting physics lies in between. If the generator brakes too little, the rotor runs away; if it brakes too hard, the rotor slows until the blades stall and the wind slips past. A small computer, the controller, reads the rotor speed and decides how hard to brake. It cannot choose the wind, which is a drive that changes in time and is set by someone else, exactly like the force in Fig. 9.",
+  "tr": "Nehmen wir nun eines von beiden weg. Ohne Generator würde der Wind den Rotor immer schneller drehen, bis die Blätter nicht mehr in die Luft greifen. Ohne Wind kann der Generator den Rotor nur bis zum Stillstand herunterbremsen. Die interessante Physik liegt dazwischen. Bremst der Generator zu wenig, geht der Rotor durch; bremst er zu stark, wird der Rotor langsamer, bis die Strömung an den Blättern abreißt und der Wind vorbeistreicht. Ein kleiner Rechner, die Regelung, liest die Drehzahl und entscheidet, wie stark gebremst wird. Den Wind kann sie nicht wählen: Er ist ein zeitabhängiger Antrieb, den jemand anderes vorgibt, genau wie die Kraft in Abb. 9."
+ },
  "db367cf88021": {
   "src": "What the page does",
   "tr": "Was die Seite tut"
+ },
+ "dbf60a620cb7": {
+  "src": "Sometimes a constant speed is what we want: for a generator tied to the grid’s frequency, for quiet operation, or to stay away from a tower resonance. Think of holding a car at one speed on a hilly road. One presses harder the further the speed is from the target, and if it stays off for a while, one adds more and more until the error is gone. The controller does the same: it compares \\(\\omega\\) with a target \\(\\omega_\\text{ref}\\) and brakes harder the faster the rotor turns, adding a term that remembers past errors (a PI controller, for <em>proportional</em> and <em>integral</em>):",
+  "tr": "Manchmal wollen wir eine feste Drehzahl: für einen Generator, der an die Netzfrequenz gebunden ist, für leisen Betrieb oder um eine Turmresonanz zu meiden. Man denke daran, ein Auto auf hügeliger Straße auf einer Geschwindigkeit zu halten. Man drückt umso stärker, je weiter die Geschwindigkeit vom Ziel entfernt ist, und bleibt sie eine Weile daneben, gibt man immer mehr hinzu, bis die Abweichung verschwunden ist. Die Regelung macht dasselbe: Sie vergleicht \\(\\omega\\) mit einem Sollwert \\(\\omega_\\text{ref}\\) und bremst stärker, je schneller sich der Rotor dreht, und addiert ein Glied, das sich vergangene Abweichungen merkt (ein PI-Regler, für <em>proportional</em> und <em>integral</em>):"
  },
  "dc12ac9dc18f": {
   "src": "<span class=\"psec__n\">09</span>On screen",
@@ -546,6 +662,10 @@
  "dc416e1088e4": {
   "src": "Step",
   "tr": "Sprung"
+ },
+ "df608e951b0c": {
+  "src": "<strong>Store.</strong> Every second state goes into the dataset: 6 001 rows of wind, speed, angle, tip-speed ratio, \\(c_p\\), both torques and both powers. With the default settings the energy balance (7) holds to about \\(10^{-7}\\) for a stored run, whose energies are kept to 100 J.",
+  "tr": "<strong>Speichern.</strong> Jeder zweite Zustand kommt in den Datensatz: 6 001 Zeilen mit Wind, Drehzahl, Winkel, Schnelllaufzahl, \\(c_p\\), beiden Drehmomenten und beiden Leistungen. Bei den Vorgaben gilt die Energiebilanz (7) für einen gespeicherten Lauf, dessen Energien auf 100 J gehalten werden, auf etwa \\(10^{-7}\\)."
  },
  "dfd65cc1196a": {
   "src": "Stored run",
@@ -574,6 +694,14 @@
  "e70091e7cdb7": {
   "src": "wind",
   "tr": "Wind"
+ },
+ "e8813adfb688": {
+  "src": "Our aim is to keep the rotor at \\(\\lambda_\\text{opt}\\), where it takes the most. That asks for the wind speed, and this the controller cannot measure reliably at the rotor. It can measure \\(\\omega\\). Here is the way out: if the rotor is at the optimum, then \\(v = \\omega R/\\lambda_\\text{opt}\\), so the wind is already told by the speed, and (2) becomes a function of \\(\\omega\\) alone:",
+  "tr": "Unser Ziel ist, den Rotor bei \\(\\lambda_\\text{opt}\\) zu halten, wo er am meisten aufnimmt. Dazu bräuchte man die Windgeschwindigkeit, und die kann die Regelung am Rotor nicht zuverlässig messen. Messen kann sie \\(\\omega\\). Das ist der Ausweg: Steht der Rotor im Optimum, so ist \\(v = \\omega R/\\lambda_\\text{opt}\\), die Drehzahl verrät also den Wind, und (2) wird eine Funktion von \\(\\omega\\) allein:"
+ },
+ "eb987341d5b4": {
+  "src": "Two lessons stand out. In steady wind the two controllers do almost equally well, because 15 rpm is close to the optimum 15.5 rpm. When the wind changes, holding the speed costs energy: after the step to 9.5 m/s the rotor stays at 15 rpm, \\(\\lambda\\) falls to 6.6 and \\(c_p\\) drops from 0.48 to 0.43, which pulls the captured share of the whole run down to 0.44. Following the wind lets the speed move, and the reward is visible in the last column. Real turbines combine the two. Below their rated wind speed they follow the wind; above it they hold speed and power constant by turning the blades out of the wind (pitch control), which this model does not include.",
+  "tr": "Zwei Lehren fallen auf. Bei stetigem Wind schneiden die beiden Regelungen fast gleich gut ab, weil 15 U/min nahe am Optimum von 15.5 U/min liegen. Ändert sich der Wind, so kostet das Festhalten der Drehzahl Energie: Nach dem Sprung auf 9.5 m/s bleibt der Rotor bei 15 U/min, \\(\\lambda\\) fällt auf 6.6 und \\(c_p\\) sinkt von 0.48 auf 0.43, was den aufgenommenen Anteil des ganzen Laufs auf 0.44 drückt. Dem Wind zu folgen lässt die Drehzahl mitgehen, und der Lohn steht in der letzten Spalte. Wirkliche Turbinen verbinden beides. Unterhalb ihrer Nennwindgeschwindigkeit folgen sie dem Wind; darüber halten sie Drehzahl und Leistung konstant, indem sie die Blätter aus dem Wind drehen (Pitchregelung), was dieses Modell nicht enthält."
  },
  "ebe20b89256c": {
   "src": "Hold speed",
@@ -627,6 +755,10 @@
   "src": "A rotor takes a share \\(c_p\\), the <em>power coefficient</em>, of this flux; and since power is torque times angular speed, the wind’s torque on the rotor is that power divided by \\(\\omega\\):",
   "tr": "Ein Rotor nimmt einen Anteil \\(c_p\\), den <em>Leistungsbeiwert</em>, dieses Flusses auf; und da Leistung gleich Drehmoment mal Winkelgeschwindigkeit ist, ist das Drehmoment des Windes auf den Rotor diese Leistung geteilt durch \\(\\omega\\):"
  },
+ "f6d701349a7f": {
+  "src": "There is a second way to find the force on the disc, and comparing the two gives the answer. Force is momentum changed per second. Each second a mass \\(\\rho A v(1-a)\\) passes through, and it goes from speed \\(v\\) far in front to \\(v_w\\) far behind (we assume, as Betz did, that the pressure on the sides of the sausage adds up to nothing). So \\(\\Delta p\\,A = \\rho A v(1-a)\\,(v - v_w)\\). Equating the two and dividing by \\(v - v_w\\) (recall \\(v^2 - v_w^2 = (v - v_w)(v + v_w)\\)) shows that the disc sees exactly the average of the two speeds, \\(v(1-a) = \\tfrac12(v + v_w)\\), so \\(v_w = v(1-2a)\\). The power the disc extracts is force times the air’s speed through it:",
+  "tr": "Die Kraft auf die Scheibe lässt sich noch auf einem zweiten Weg finden, und der Vergleich liefert die Antwort. Kraft ist Impulsänderung pro Sekunde. In jeder Sekunde strömt die Masse \\(\\rho A v(1-a)\\) hindurch, und sie geht von der Geschwindigkeit \\(v\\) weit davor zu \\(v_w\\) weit dahinter über (wir nehmen wie Betz an, dass sich der Druck auf die Seiten der Wurst zu null summiert). Also ist \\(\\Delta p\\,A = \\rho A v(1-a)\\,(v - v_w)\\). Setzt man beide gleich und teilt durch \\(v - v_w\\) (man beachte \\(v^2 - v_w^2 = (v - v_w)(v + v_w)\\)), so zeigt sich, dass die Scheibe genau den Mittelwert der beiden Geschwindigkeiten sieht, \\(v(1-a) = \\tfrac12(v + v_w)\\), also \\(v_w = v(1-2a)\\). Die entnommene Leistung ist Kraft mal Luftgeschwindigkeit durch die Scheibe:"
+ },
  "f72f0eda6052": {
   "src": "Simulations",
   "tr": "Simulationen"
@@ -667,28 +799,16 @@
   "src": "26.18 kWh",
   "tr": "26.18 kWh"
  },
+ "fed135774b65": {
+  "src": "The share \\(c_p\\) is zero at \\(a = 0\\), where the disc does nothing, and zero at \\(a = 1\\), where it stops the air. To find the top in between we set \\(\\mathrm{d}c_p/\\mathrm{d}a = 4(1-a)(1-3a) = 0\\), which gives \\(a = 1/3\\), and",
+  "tr": "Der Anteil \\(c_p\\) ist null bei \\(a = 0\\), wo die Scheibe nichts tut, und null bei \\(a = 1\\), wo sie die Luft anhält. Das Maximum dazwischen finden wir aus \\(\\mathrm{d}c_p/\\mathrm{d}a = 4(1-a)(1-3a) = 0\\), was \\(a = 1/3\\) ergibt, und"
+ },
+ "ff9ffe351b35": {
+  "src": "Why not take everything? To take all of its energy we would have to stop the air, and stopped air would pile up in front of the disc and block the air behind it, so that nothing further could arrive. A rotor that lets the air pass untouched takes nothing either. The best must lie in between. Albert Betz worked it out in 1920 by replacing the rotor with an idealised thin disc that the air pushes against. Let the air arrive at speed \\(v\\), cross the disc at \\(v(1-a)\\) and leave in the far wake at \\(v_w\\). The number \\(a\\) measures how much the disc slows the air.",
+  "tr": "Warum nicht alles nehmen? Um die ganze Energie zu nehmen, müssten wir die Luft anhalten, und angehaltene Luft würde sich vor der Scheibe stauen und die Luft dahinter blockieren, sodass nichts mehr nachkäme. Ein Rotor, der die Luft unberührt durchlässt, nimmt auch nichts. Das Beste muss dazwischen liegen. Albert Betz bestimmte es 1920, indem er den Rotor durch eine idealisierte dünne Scheibe ersetzte, gegen die die Luft drückt. Die Luft kommt mit der Geschwindigkeit \\(v\\) an, durchquert die Scheibe mit \\(v(1-a)\\) und hat im fernen Nachlauf die Geschwindigkeit \\(v_w\\). Die Zahl \\(a\\) misst, wie stark die Scheibe die Luft verlangsamt."
+ },
  "ffee58552336": {
   "src": "3 play",
   "tr": "3 abspielen"
- },
- "0d8bf4b959da": {
-  "src": "The wind turns the rotor; the generator brakes it and turns that work into electricity. A controller decides how hard to brake: hold the rotor at one speed, or let it follow the wind. Two minutes of operation were computed beforehand for every setting of the sliders; the page fetches the one you set and plays it back.",
-  "tr": "Der Wind dreht den Rotor; der Generator bremst ihn und macht aus dieser Arbeit Strom. Eine Regelung entscheidet, wie stark gebremst wird: den Rotor auf einer Drehzahl halten oder ihn dem Wind folgen lassen. Zwei Minuten Betrieb wurden für jede Einstellung der Schieberegler vorab berechnet; die Seite holt die von Ihnen gewählte und spielt sie ab."
- },
- "ae86472d5e00": {
-  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. Only a parameter curve is still solved in your browser.",
-  "tr": "Wie in Fig. 9 wird nichts integriert, während Sie zusehen. Der Wind ist eine bekannte Funktion der Zeit, daher legt ein Druck auf <em>Solve</em> den ganzen Lauf fest. Die Läufe aller Schiebereglerstellungen wurden einmal auf Kaggle mit den folgenden Schritten berechnet und fünfmal pro Sekunde gespeichert; die Seite holt Ihren Lauf und füllt die Abtastwerte dazwischen mit einer kubischen Interpolation auf. Nur eine Parameterkurve wird noch in Ihrem Browser gelöst."
- },
- "a330d04ea3b3": {
-  "src": "Above \\(\\lambda \\approx 13.4\\) the formula turns negative and the page sets \\(c_p = 0\\). This is a limit of the model. Ask for 21 rpm in a wind of 4 m/s (\\(\\lambda \\approx 22\\)) and nothing drives the rotor and nothing brakes it: it keeps turning, the wind does no work, and the <em>Energy balance</em> readout shows a dash because there is nothing to divide by.",
-  "tr": "Oberhalb von \\(\\lambda \\approx 13.4\\) wird die Formel negativ, und die Seite setzt \\(c_p = 0\\). Das ist eine Grenze des Modells. Verlangt man 21 rpm bei 4 m/s Wind (\\(\\lambda \\approx 22\\)), so treibt nichts den Rotor an und nichts bremst ihn: er dreht sich weiter, der Wind verrichtet keine Arbeit, und die Anzeige <em>Energy balance</em> zeigt einen Strich, weil es nichts gibt, wodurch man teilen könnte."
- },
- "df608e951b0c": {
-  "src": "<strong>Store.</strong> Every second state goes into the dataset: 6 001 rows of wind, speed, angle, tip-speed ratio, \\(c_p\\), both torques and both powers. With the default settings the energy balance (7) holds to about \\(10^{-7}\\) for a stored run, whose energies are kept to 100 J.",
-  "tr": "<strong>Speichern.</strong> Jeder zweite Zustand kommt in den Datensatz: 6 001 Zeilen mit Wind, Drehzahl, Winkel, Schnelllaufzahl, \\(c_p\\), beiden Drehmomenten und beiden Leistungen. Bei den Vorgaben gilt die Energiebilanz (7) für einen gespeicherten Lauf, dessen Energien auf 100 J gehalten werden, auf etwa \\(10^{-7}\\)."
- },
- "68e2c35634af": {
-  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. The four built-in curves of the panel are stored too, at all 6 001 samples; only a curve that you change yourself is still solved in your browser.",
-  "tr": "Wie in Fig. 9 wird nichts integriert, während Sie zusehen. Der Wind ist eine bekannte Funktion der Zeit, daher legt ein Druck auf <em>Solve</em> den ganzen Lauf fest. Die Läufe aller Schiebereglerstellungen wurden einmal auf Kaggle mit den folgenden Schritten berechnet und fünfmal pro Sekunde gespeichert; die Seite holt Ihren Lauf und füllt die Abtastwerte dazwischen mit einer kubischen Interpolation auf. Auch die vier eingebauten Kurven des Bedienfelds sind gespeichert, mit allen 6 001 Abtastwerten; nur eine Kurve, die Sie selbst ändern, wird noch in Ihrem Browser gelöst."
  }
 }
