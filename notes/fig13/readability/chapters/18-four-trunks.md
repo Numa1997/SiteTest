@@ -33,10 +33,10 @@ speed its weight hardly bends the spin. Throw it gently and the weight takes ove
 depends on how you let go. Somewhere between these two throws the weight and the spin are an even match, and that is where
 small differences in the throw decide the outcome.
 
-A double pendulum struck very hard is that propeller. Gravity is then a small shake on a fast, orderly motion. This chapter
-asks where chaos survives when the strike is hard, and how fast it disappears as the strike grows. The answer: it survives
-only on four thin layers, it does not disappear anywhere in the measured range (to 19 200 J), and it thins a little more
-slowly than the simplest theory says.
+A double pendulum struck very hard is that propeller. Gravity is then a small shake on a fast, orderly motion, and one might
+guess that chaos is simply gone. We ask where it survives when the strike is hard, and how fast it disappears as the strike
+grows. It survives on four thin layers only. It does not disappear anywhere in the measured range (to 19 200 J), and it thins a
+little more slowly than the simplest theory says, which we did not expect from that theory.
 
 ## 18.2 Rings of strikes
 

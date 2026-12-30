@@ -37,9 +37,9 @@ saddle, nudged, rolls off. The first motion is **stable**, the second **unstable
 
 Chapter 11 showed that the double pendulum's tip draws a rosette whose lobes turn by an angle δ, and that the drawing
 closes when δ/2π is a fraction q/k {11:closure}. Without gravity this needs only the right direction of the strike
-{11:scaling}. With gravity the closure must be found for the whole motion, and then the same two questions as for the
-swing must be asked of it: does it close, and does a nudge stay small? This chapter answers both, with one tool: a map
-that looks at the pendulum only at the moments its arms line up.
+{11:scaling}. With gravity we must find the closure for the whole motion, and then ask of it the same two questions as of the
+swing: does it close, and does a nudge stay small? We answer both with one tool, a map that looks at the pendulum only at the
+moments its arms line up.
 
 ## 12.2 What "closed" means here
 
