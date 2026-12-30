@@ -15,6 +15,10 @@
   "src": "<span class=\"psec__n\">09</span>Where it flips: films along curves",
   "tr": "<span class=\"psec__n\">09</span>حيث ينقلب: أفلام على طول منحنيات"
  },
+ "05d434d351f0": {
+  "src": "<b>10.2</b> Differentiate \\(E = T + V\\) in time, and use (6) and (7) to show that \\(\\mathrm{d}E/\\mathrm{d}t = 0\\).",
+  "tr": "<b>10.2</b> اشتق \\(E = T + V\\) بالنسبة إلى الزمن، واستعمل (6) و(7) لتبيّن أن \\(\\mathrm{d}E/\\mathrm{d}t = 0\\)."
+ },
  "064555d25db3": {
   "src": "What is stored and what is drawn",
   "tr": "ما يُخزَّن وما يُرسم"
@@ -51,6 +55,10 @@
   "src": "Subtracting, the \\(\\omega_1\\omega_2\\) terms cancel once more, and dividing by \\(m_2 l_2\\) leaves",
   "tr": "وعند الطرح تتلاشى حدود \\(\\omega_1\\omega_2\\) مرة أخرى، وبقسمة على \\(m_2 l_2\\) نجد"
  },
+ "11e5abbfdbaa": {
+  "src": "Give it a small push and it rocks gently, mixing two steady rhythms that we will find in section 5. Start it high, as in the simulation above, and the lower arm whips over the top, stops, reverses and tumbles in a pattern that never seems to repeat. Here is the puzzle. Nothing random is involved: the laws we are about to derive fix the entire future once the starting angles and speeds are given, and the computer follows them so faithfully that in the first twenty seconds the total energy changes by less than one part in ten million. Yet two starts that differ by a thousandth of a radian, about one millimetre at the end of a one-metre rod, end up in completely unrelated places within five seconds.",
+  "tr": "ادفعه دفعة صغيرة فيتأرجح بلطف مازجاً إيقاعين منتظمين سنجدهما في القسم 5. ابدأه من مكان مرتفع، كما في المحاكاة أعلاه، فتنطلق الذراع السفلى فوق القمة وتتوقف وتعكس اتجاهها وتتقلب على نمط لا يبدو أنه يتكرر أبداً. وهنا اللغز. لا شيء عشوائي في الأمر: فالقوانين التي سنشتقها تحدد المستقبل كله متى أُعطيت زوايا البداية وسرعاتها، والحاسوب يتبعها بأمانة حتى إن الطاقة الكلية لا تتغير في الثواني العشرين الأولى بأكثر من جزء من عشرة ملايين. ومع ذلك فإن بدايتين تختلفان بجزء من ألف من الراديان، أي نحو ملّيمتر واحد في طرف قضيب طوله متر، تنتهيان في موضعين لا صلة بينهما خلال خمس ثوانٍ."
+ },
  "12ceced3e745": {
   "src": "At larger angles the small-angle shortcut breaks down. The sines can no longer be replaced by the angles, and the \\(\\omega^2\\) terms, the outward tugs of the circling balls, become as strong as gravity. Some starts then move chaotically. We recognise chaos not by how wild the motion looks, but by a precise test: <em>sensitive dependence on the starting state</em>. Start two pendulums whose upper angles differ by \\(0.001\\ \\mathrm{rad}\\), about one millimetre at the end of a one-metre rod, and follow the distance \\(d(t)\\) between their lower balls. Figure 3 shows this distance for a gentle start and a wild start, computed with the same equations and the same time step as the page.",
   "tr": "عند الزوايا الكبيرة يفشل تقريب الزوايا الصغيرة. لم تعد الجيوب تُستبدل بالزوايا، وتصبح حدود \\(\\omega^2\\)، أي الشدّ نحو الخارج الذي تُحدثه الكرتان الدائرتان، قوية بقدر الجاذبية. عندئذ تؤدّي بعض البدايات إلى حركة فوضوية. ولا نتعرّف على الفوضى من مدى جموح الحركة، بل بالاختبار الدقيق: <em>الحساسية للشروط الابتدائية</em>. أطلِق نوّاسين تختلف زاويتاهما العلويتان بمقدار \\(0.001\\ \\mathrm{rad}\\)، أي نحو مليمتر واحد عند طرف قضيب طوله متر، ثم تابع المسافة \\(d(t)\\) بين كرتيهما السفليين. يُظهر الشكل 3 هذه المسافة لبداية لطيفة وأخرى عنيفة، محسوبة بالمعادلات نفسها وبخطوة الزمن نفسها كما في الصفحة."
@@ -71,6 +79,10 @@
   "src": "Part of the picture is decided by energy alone. Released from rest, the pendulum has \\(E = V(\\theta_1, \\theta_2)\\), and to put a rod over the top it must reach a configuration with that rod at \\(\\pi\\). The lowest such configurations give two thresholds,",
   "tr": "جزء من الصورة تحسمه الطاقة وحدها. إذا أُفلت البندول من السكون كانت \\(E = V(\\theta_1, \\theta_2)\\)، ولكي يدفع قضيبًا فوق القمة يجب أن يبلغ وضعًا يكون فيه ذلك القضيب عند \\(\\pi\\). وأدنى هذه الأوضاع يعطي عتبتين،"
  },
+ "1a1b7209c5ef": {
+  "src": "<span class=\"psub__n\">10.1</span>Further reading",
+  "tr": "<span class=\"psub__n\">10.1</span>قراءات إضافية"
+ },
  "1cadcad9e9d8": {
   "src": "<b>9.1</b> Follow the three steps of section 4.2 for the lower angle yourself and arrive at (7). Check every sign that comes from \\(\\varphi = \\theta_1 - \\theta_2\\).",
   "tr": "<b>9.1</b> تتبّع بنفسك الخطوات الثلاث من القسم 4.2 للزاوية السفلى، وصل إلى المعادلة (7). تحقّق من كل إشارة تأتي من \\(\\varphi = \\theta_1 - \\theta_2\\)."
@@ -78,6 +90,10 @@
  "1f2104108ac9": {
   "src": "<span class=\"psec__n\">06</span>Chaos",
   "tr": "<span class=\"psec__n\">06</span>الفوضى"
+ },
+ "21d0e05e5ce9": {
+  "src": "Equations (9) give the accelerations in any state, but no formula gives the angles at a later time directly. So we do what a hiker does in fog: look at the slope where we stand, take a small step, and look again. We write the state as \\(s = (\\theta_1,\\theta_2,\\omega_1,\\omega_2)\\) and the laws of motion as \\(\\mathrm{d}s/\\mathrm{d}t = F(s) = (\\omega_1,\\omega_2,\\alpha_1,\\alpha_2)\\): the angles change at the angular velocities, and the angular velocities change at the accelerations (9). The simplest walk, <em>Euler's method</em>, takes \\(s(t+h) = s + h\\,F(s)\\) for a small time step \\(h\\). It is easy to understand and poor in practice, because it uses the slope only at the start of each step, and on a curving path that slope is already wrong halfway along. Applied to a pendulum, Euler's method makes the swing grow a little on every step, as if someone were secretly pushing it.",
+  "tr": "تعطي المعادلات (9) التسارعات في أي حالة، لكن لا توجد صيغة تعطي الزوايا في زمن لاحق مباشرة. لذا نفعل ما يفعله المتنزه في الضباب: ننظر إلى الانحدار حيث نقف، ونخطو خطوة صغيرة، ثم ننظر من جديد. نكتب الحالة بوصفها \\(s = (\\theta_1,\\theta_2,\\omega_1,\\omega_2)\\) وقوانين الحركة بوصفها \\(\\mathrm{d}s/\\mathrm{d}t = F(s) = (\\omega_1,\\omega_2,\\alpha_1,\\alpha_2)\\): تتغيّر الزوايا بالسرعات الزاوية، وتتغيّر السرعات الزاوية بالتسارعات (9). الطريقة الأبسط، وهي <em>طريقة أويلر</em>، تأخذ \\(s(t+h) = s + h\\,F(s)\\) لخطوة زمنية صغيرة \\(h\\). وهي سهلة الفهم وضعيفة في التطبيق، لأنها تستعمل الميل في بداية كل خطوة فقط، وعلى مسار منحنٍ يكون هذا الميل خاطئًا عند منتصف الطريق. وإذا طُبّقت على نوّاس، فإن طريقة أويلر تجعل التأرجح يكبر قليلًا في كل خطوة، كما لو أن أحدًا يدفعه سرًّا."
  },
  "22099d6b1f1e": {
   "src": "Stored first flip",
@@ -111,6 +127,10 @@
   "src": "The last limitation is the computer's, not the model's. After some fifteen to twenty Lyapunov times (\\(1/\\lambda \\approx 0.7\\ \\mathrm{s}\\) each; 10 to 14 s for the default start), the computed path is no longer the exact path from that start: tested against a computation with steps eight times smaller, the page's path is off by a millimetre after 10.9 s and by 10 cm after 14.3 s. It remains a faithful example of how the pendulum can move, just not the one that start would produce. Averages over many swings are usually robust, but they deserve a check too: halve the step, lengthen the run, and see that they stay.",
   "tr": "القيد الأخير يعود إلى الحاسوب لا إلى النموذج. بعد نحو خمسة عشر إلى عشرين زمنًا من أزمنة ليابونوف (\\(1/\\lambda \\approx 0.7\\ \\mathrm{s}\\) لكل منها؛ من 10 إلى 14 s للبداية الافتراضية)، لم يعد المسار المحسوب هو المسار الدقيق لهذه البداية. وبالمقارنة مع حساب بخطوات أصغر بثماني مرّات، يحيد مسار الصفحة بمقدار مليمتر واحد بعد 10.9 s، وبمقدار 10 cm بعد 14.3 s. ويبقى مثالًا أمينًا لكيفية تحرّك النوّاس، لكنه ليس المسار الذي تنتجه تلك البداية نفسها. والمتوسطات عبر تأرجحات كثيرة متينة في الغالب، لكنها تستحق فحصًا أيضًا: نصِّف الخطوة، وأطِل التشغيل، وتحقّق من أنها تبقى كما هي."
  },
+ "2701bb08b4c6": {
+  "src": "Hold a pen loosely between two fingers and let it swing. That is a pendulum, and for about four hundred years, since Galileo, we have known how to predict where it will be. Now hang a second pen from the tip of the first. We would expect the problem to be only a little harder. It is not.",
+  "tr": "أمسك قلمًا بين إصبعين بخفّة، ودعه يتأرجح. هذا نوّاس، ومنذ نحو أربعمئة عام، منذ غاليليو، ونحن نعرف كيف نتنبأ بموضعه. والآن علّق قلماً ثانياً بطرف الأول. قد نتوقع أن تصير المسألة أصعب قليلاً فقط. لكنها لا تفعل، بل تصير أصعب بكثير."
+ },
  "289222ae85a3": {
   "src": "Note the factor \\(m_1 + m_2\\) in the first term. When the upper rod tilts, it lifts not only its own ball but the whole lower pendulum with it.",
   "tr": "لاحظ العامل \\(m_1 + m_2\\) في الحدّ الأول. فحين يميل القضيب العلوي، يرفع لا كرته وحدها، بل النوّاس السفلي كلّه معها."
@@ -119,6 +139,10 @@
   "src": "<span>4</span>From energy to motion",
   "tr": "<span>4</span>من الطاقة إلى الحركة"
  },
+ "2d3de24ceb0c": {
+  "src": "This pairing of exact laws with practically unpredictable outcomes is called <em>deterministic chaos</em>. \"Deterministic\" means that the present fixes the future, with no dice thrown. \"Chaos\" means that the fixing is so delicate that any error in our knowledge of the present grows until it swallows the prediction. Hence the weather forecast fades after about two weeks: the air obeys equations we know well, but we can never measure today's atmosphere precisely enough.",
+  "tr": "هذا الاقتران بين قوانين دقيقة ونتائج لا يمكن التنبؤ بها عملياً يسمى <em>الشواش الحتمي</em>. \"حتمي\" تعني أن الحاضر يقرر المستقبل دون رمي أي نرد. و\"الشواش\" يعني أن هذا التقرير حساس إلى حد أن أي خطأ في معرفتنا بالحاضر ينمو حتى يبتلع التنبؤ. ولذلك يتلاشى التنبؤ بالطقس بعد نحو أسبوعين: فالهواء يخضع لمعادلات نعرفها جيداً، لكننا لا نستطيع أبداً قياس الغلاف الجوي اليوم بدقة كافية."
+ },
  "2d6e3c21e536": {
   "src": "The curve in its parameter plane, with the point of the frame shown",
   "tr": "المنحنى في مستوى معاملاته، مع نقطة الإطار المعروض"
@@ -126,6 +150,10 @@
  "2f68be0d5568": {
   "src": "<span class=\"psec__n\">04</span>From energy to motion",
   "tr": "<span class=\"psec__n\">04</span>من الطاقة إلى الحركة"
+ },
+ "316bd323107f": {
+  "src": "The last limitation is the computer's, not the model's. After some fifteen to twenty Lyapunov times (\\(1/\\lambda \\approx 0.7\\ \\mathrm{s}\\) each; 10 to 14 s for the default start), the computed path is no longer the exact path from that start: tested against a computation with steps eight times smaller, the page's path is off by a millimetre after 10.9 s and by 10 cm after 14.3 s. It remains a faithful example of how the pendulum can move, just not the one that start would produce. Averages over many swings are usually robust, but they deserve a check too: halve the step, lengthen the run, and see that they stay. All of this compares one computation with another. For a comparison with a real double pendulum, see the measurements of Shinbrot and co-workers listed below.",
+  "tr": "والقيد الأخير قيد الحاسوب لا قيد النموذج. بعد نحو خمسة عشر إلى عشرين من أزمنة ليابونوف (\\(1/\\lambda \\approx 0.7\\ \\mathrm{s}\\) لكل منها؛ 10 إلى 14 ثانية في البداية المفترضة) لا يعود المسار المحسوب هو المسار الدقيق من تلك البداية: فبالمقارنة مع حساب بخطوات أصغر ثماني مرات، يحيد مسار الصفحة ملّيمتراً بعد 10.9 ثانية وعشرة سنتيمترات بعد 14.3 ثانية. ويبقى مثالاً أميناً على كيفية تحرك النوّاس، لكنه ليس المسار الذي كانت تلك البداية لتنتجه. والمتوسطات على تأرجحات كثيرة متينة عادةً، لكنها تستحق الفحص أيضاً: نصّف الخطوة، وأطل الجولة، وتأكد من أنها تبقى. وكل هذا يقارن حساباً بحساب آخر. وللمقارنة مع نوّاس مزدوج حقيقي انظر قياسات شينبروت وزملائه المذكورة أدناه."
  },
  "32cfac8cae20": {
   "src": "<b>9.4</b> Repeat section 5 for equal masses but \\(l_2 = 2\\,l_1\\), and find the two normal-mode frequencies. Then set the length-ratio slider to 2 and compare with the page.",
@@ -167,6 +195,10 @@
   "src": "The period of a swing is the time for one full cycle, \\(2\\pi/\\Omega\\). For the page's equal rods of \\(1\\ \\mathrm{m}\\), the slow mode has period \\(2\\pi/2.397\\ \\mathrm{s} = 2.62\\ \\mathrm{s}\\) and the fast mode \\(2\\pi/5.787\\ \\mathrm{s} = 1.09\\ \\mathrm{s}\\). For comparison, a single pendulum of length \\(1\\ \\mathrm{m}\\) has period \\(2\\pi\\sqrt{l/g} = 2.01\\ \\mathrm{s}\\). Hanging a second pendulum below it splits that one rhythm into a slower one and a faster one.",
   "tr": "الدور هو الزمن اللازم لتأرجح كامل، \\(2\\pi/\\Omega\\). بالنسبة للقضيبين المتساويين، طول كل منهما \\(1\\ \\mathrm{m}\\)، يكون للنمط البطيء دور \\(2\\pi/2.397\\ \\mathrm{s} = 2.62\\ \\mathrm{s}\\)، وللنمط السريع \\(2\\pi/5.787\\ \\mathrm{s} = 1.09\\ \\mathrm{s}\\). للمقارنة، لنوّاس بسيط طوله \\(1\\ \\mathrm{m}\\) دور قدره \\(2\\pi\\sqrt{l/g} = 2.01\\ \\mathrm{s}\\). وتعليق نوّاس ثانٍ تحته يقسم هذا الإيقاع الواحد إلى إيقاع أبطأ وآخر أسرع."
  },
+ "3f0e6cd0e548": {
+  "src": "We now have the two energies, and our aim is to get the motion out of them without ever meeting the unknown rod forces. For this we use the method found by Lagrange in the 1780s and given its deepest form by Hamilton in the 1830s. Form the difference of the two energies, the <em>Lagrangian</em> \\(L = T - V\\). Imagine every conceivable way the two angles could get from a given starting shape to a given final shape in a given time: the real path, and also all the wrong ones that dawdle, rush or wobble. For each path, add up \\(L\\) moment by moment; this total, \\(S = \\int L\\,\\mathrm{d}t\\), is called the <em>action</em> of the path. <em>Hamilton's principle</em> states that the path nature takes is the one whose action does not change, to first order, when the path is bent slightly. It is like standing at the bottom of a valley: take one small step to the side and your height does not change at first. The rod forces never enter, because, as we saw in the box on energy, they do no net work on any motion the rods allow.",
+  "tr": "لدينا الآن الطاقتان، وهدفنا أن نستخرج منهما الحركة دون أن نلتقي أبداً بقوى القضيبين المجهولة. ولهذا نستعمل الطريقة التي وجدها لاغرانج في ثمانينيات القرن الثامن عشر وأعطاها هاملتون أعمق صيغها في ثلاثينيات القرن التاسع عشر. كوّن الفرق بين الطاقتين، أي <em>اللاغرانجيان</em> \\(L = T - V\\). تخيّل كل الطرق الممكنة التي يمكن أن تنتقل بها الزاويتان من شكل ابتدائي معيّن إلى شكل نهائي معيّن في زمن معيّن: الطريق الحقيقي، وكذلك كل الطرق الخاطئة التي تتباطأ أو تسرع أو تتمايل. لكل طريق، اجمع \\(L\\) لحظةً بعد لحظة؛ هذا المجموع، \\(S = \\int L\\,\\mathrm{d}t\\)، يُسمّى <em>فعلَ</em> الطريق. ينصّ <em>مبدأ هاملتون</em> على أن الطريق الذي تسلكه الطبيعة هو الذي لا يتغيّر فعله عند انحناء الطريق قليلًا، بالمرتبة الأولى. مثل وقوفك في قاع وادٍ: خطوة صغيرة جانبًا لا تغيّر ارتفاعك في البداية. لا تظهر قوى القضبان أبدًا، لأنها، كما رأينا في الإطار الخاص بالطاقة، لا تبذل شغلًا صافيًا في أي حركة تسمح بها القضبان."
+ },
  "3fdb4256ebec": {
   "src": "Energy is conserved",
   "tr": "الطاقة محفوظة"
@@ -174,6 +206,10 @@
  "40582e6c67ed": {
   "src": "★ RK4 loses energy rather than gaining it, and the simplest oscillation shows why. Apply it to \\(\\ddot x = -\\Omega^2 x\\). One exact step turns the point \\((x, \\dot x/\\Omega)\\) round a circle by the angle \\(\\Omega h\\) and keeps its distance from the centre. One RK4 step turns it by almost the same angle but multiplies the distance by \\(1 - (\\Omega h)^6/144\\), slightly less than one. Every step therefore shaves a tiny amount off the swing, as a very weak friction would. Methods built to avoid this, called <em>symplectic</em> integrators, keep the energy from drifting over long times, though they make other small errors.",
   "tr": "★ تفقد RK4 الطاقة بدلًا من أن تكسبها، ويوضّح ذلك أبسط تذبذب. طبّقها على \\(\\ddot x = -\\Omega^2 x\\). خطوة دقيقة واحدة تدير النقطة \\((x, \\dot x/\\Omega)\\) على دائرة بالزاوية \\(\\Omega h\\) وتُبقي بُعدها عن المركز كما هو. أما خطوة RK4 فتديرها بالزاوية نفسها تقريبًا، لكنها تضرب البُعد في \\(1 - (\\Omega h)^6/144\\)، وهو أقل من واحد بقليل. فكل خطوة تقتطع من التأرجح مقدارًا صغيرًا، كاحتكاك ضعيف جدًّا. أما الطرق التي تتجنّب ذلك، المسمّاة المكاملات <em>السيمبلكتية</em>، فتحفظ الطاقة من الانجراف على أزمنة طويلة، لكنها تُدخل أخطاءً صغيرة أخرى."
+ },
+ "4246df6857e3": {
+  "src": "One might now suspect that the computer has simply gone wrong. It has not. Chaos is not noise, since nothing random enters, and it is not a failure of energy conservation: the energy stays fixed while the motion wanders over much of what that energy allows. For the same reason a small energy drift in the computer proves no more than itself. Countless different paths share the same energy, so a drift of a few parts in \\(10^{8}\\) shows that the computation is sound, not that its positions are the true ones beyond the horizon of predictability.",
+  "tr": "قد يظن المرء الآن أن الحاسوب أخطأ ببساطة. لم يخطئ. الفوضى ليست ضوضاء، لأنه لا يدخل فيها أي عشوائية، وليست فشلًا في حفظ الطاقة: فالطاقة تبقى ثابتة بينما تتجوّل الحركة فوق معظم ما تسمح به هذه الطاقة. وللسبب نفسه لا يثبت انزياح صغير في الطاقة داخل الحاسوب أكثر من نفسه. فمسارات مختلفة لا تُحصى تتقاسم الطاقة نفسها، لذلك يدلّ انجراف قدره بضعة أجزاء من \\(10^{8}\\) على أن الحساب سليم، لا على أن مواضعه هي الحقيقية وراء أفق إمكانية التنبّؤ."
  },
  "426c4846bdef": {
   "src": "Each picture advances the motion by the real time that has passed, multiplied by the <em>Time scale</em> slider, in steps of \\(h\\). A single picture never counts for more than \\(0.05\\ \\mathrm{s}\\), and the Time scale never exceeds 1.5, so at most 45 steps are taken for one picture; the safety limit of 600 steps in the code is never reached. Moving a mass, length, angle or angular-velocity slider restarts the motion from those values; moving the Time scale slider does not.",
@@ -186,6 +222,10 @@
  "44deb33160c7": {
   "src": "This pairing of exact laws with practically unpredictable outcomes is called <em>deterministic chaos</em>. \"Deterministic\" means that the present fixes the future, with no dice thrown. \"Chaos\" means that the fixing is so delicate that any error in our knowledge of the present grows until it swallows the prediction. The weather behaves in the same way. The air obeys equations we know well, but we can never measure today's atmosphere precisely enough, and forecasts fade after about two weeks.",
   "tr": "هذا الجمع بين قوانين دقيقة ونتائج لا يمكن التنبّؤ بها عمليًّا يسمّى <em>الفوضى الحتمية</em>. «الحتمية» تعني أن الحاضر يحدّد المستقبل دون رمي نرد. و«الفوضى» تعني أن هذا التحديد حسّاس جدًّا، فأي خطأ في معرفتنا بالحاضر ينمو حتى يبتلع التنبّؤ. الطقس يسلك السلوك نفسه: الهواء يخضع لمعادلات نعرفها جيدًا، لكننا لا نستطيع أبدًا قياس الغلاف الجوي اليوم بدقّة كافية، وتتلاشى التوقّعات بعد نحو أسبوعين."
+ },
+ "455af1a05302": {
+  "src": "The default start has both balls at rest, so \\(T = 0\\), and \\(\\theta_1 = 120^\\circ\\), \\(\\theta_2 = 150^\\circ\\) with \\(m_1 = m_2 = 1\\ \\mathrm{kg}\\) and \\(l_1 = l_2 = 1\\ \\mathrm{m}\\). Equation (4) gives \\(V = -2\\times 9.81\\times\\cos 120^\\circ - 9.81\\times\\cos 150^\\circ = 9.81 + 8.50 = 18.31\\ \\mathrm{J}\\). Hanging straight down, the pendulum would have \\(V = -3\\times 9.81 = -29.43\\ \\mathrm{J}\\), so the default start carries \\(47.7\\ \\mathrm{J}\\) more than the resting pendulum. Standing the whole pendulum on its head, both rods straight up, would need \\(V = +29.43\\ \\mathrm{J}\\), more than the \\(18.31\\ \\mathrm{J}\\) available, so the upper rod can never reach the top. The lower rod alone, though, can swing over the top while the upper one hangs low: with \\(\\theta_1 = 0\\) and \\(\\theta_2 = 180^\\circ\\), \\(V = -19.62 + 9.81 = -9.81\\ \\mathrm{J}\\), well within reach. It is pleasing that a few lines of arithmetic already tell us what we see on the page: the lower arm flips over again and again, the upper arm never does.",
+  "tr": "في البداية المفترضة تكون الكرتان ساكنتين، فيكون \\(T = 0\\)، و\\(\\theta_1 = 120^\\circ\\)، \\(\\theta_2 = 150^\\circ\\) مع \\(m_1 = m_2 = 1\\ \\mathrm{kg}\\) و\\(l_1 = l_2 = 1\\ \\mathrm{m}\\). وتعطي المعادلة (4) \\(V = -2\\times 9.81\\times\\cos 120^\\circ - 9.81\\times\\cos 150^\\circ = 9.81 + 8.50 = 18.31\\ \\mathrm{J}\\). ولو تدلّى النوّاس إلى الأسفل لكان \\(V = -3\\times 9.81 = -29.43\\ \\mathrm{J}\\)، فالبداية المفترضة تحمل \\(47.7\\ \\mathrm{J}\\) أكثر من النوّاس الساكن. ولقلب النوّاس كله على رأسه، القضيبان إلى الأعلى، يلزم \\(V = +29.43\\ \\mathrm{J}\\)، وهو أكثر من \\(18.31\\ \\mathrm{J}\\) المتاحة، فلا يمكن للقضيب العلوي أن يبلغ القمة أبداً. أما القضيب السفلي وحده فيستطيع أن يدور فوق القمة بينما العلوي متدلٍّ: مع \\(\\theta_1 = 0\\) و\\(\\theta_2 = 180^\\circ\\) يكون \\(V = -19.62 + 9.81 = -9.81\\ \\mathrm{J}\\)، وهو في المتناول تماماً. ويسرّنا أن بضعة أسطر من الحساب تخبرنا بما نراه على الصفحة: الذراع السفلى تنقلب مرة بعد مرة، والعليا لا تنقلب أبداً."
  },
  "4653b1623e9f": {
   "src": "<span class=\"psub__n\">4.3</span>The equation for the lower angle",
@@ -259,6 +299,10 @@
   "src": "<span class=\"psub__n\">3.2</span>The two energies",
   "tr": "<span class=\"psub__n\">3.2</span>الطاقتان"
  },
+ "5f3aa0c74260": {
+  "src": "<b>10.4</b> Repeat section 5 for equal masses but \\(l_2 = 2\\,l_1\\), and find the two normal-mode frequencies. Then set the length-ratio slider to 2 and compare with the page.",
+  "tr": "<b>10.4</b> أعد القسم 5 لكتلتين متساويتين لكن \\(l_2 = 2\\,l_1\\)، وأوجد ترددي النمطين الطبيعيين. ثم اضبط منزلق نسبة الطول على 2 وقارن بالصفحة."
+ },
  "5fce91d8490a": {
   "src": "<span class=\"psec__n\">05</span>Small swings: two normal modes",
   "tr": "<span class=\"psec__n\">05</span>التأرجحات الصغيرة: نمطان طبيعيان"
@@ -270,6 +314,10 @@
  "6205c61dd83c": {
   "src": "Exercise 6.1 · on the figure above",
   "tr": "تمرين 6.1 · على الشكل أعلاه"
+ },
+ "623e8e96f696": {
+  "src": "We have the equations, and we have to admit that we cannot solve (9) with pencil and paper. Before handing them to the computer, we therefore look at the one case we can solve completely: gentle swings. When an angle is small, its sine is almost equal to the angle itself in radians. At \\(10^\\circ\\), for example, \\(\\theta = 0.1745\\) and \\(\\sin\\theta = 0.1736\\), half a percent apart. In the same way \\(\\cos\\varphi \\approx 1\\), and the terms with \\(\\omega^2\\) are products of two small quantities, far smaller than the rest, so we drop them. With equal masses \\(m\\) and equal lengths \\(l\\), and writing \\(\\ddot\\theta_i\\) for \\(\\alpha_i\\), equation (6) divided by \\(ml\\) becomes \\(2\\ddot\\theta_1 + \\ddot\\theta_2 = -2(g/l)\\,\\theta_1\\), and (7) divided by \\(l\\) becomes \\(\\ddot\\theta_1 + \\ddot\\theta_2 = -(g/l)\\,\\theta_2\\). In matrix form,",
+  "tr": "لدينا المعادلات، وعلينا أن نعترف بأننا لا نستطيع حلّ (9) بالقلم والورق. لذلك ننظر، قبل تسليمها إلى الحاسوب، في الحالة الوحيدة التي نستطيع حلّها كاملةً: التأرجحات اللطيفة. حين تكون الزاوية صغيرة يكاد جيبها يساوي الزاوية نفسها بالراديان. عند \\(10^\\circ\\) مثلاً يكون \\(\\theta = 0.1745\\) و\\(\\sin\\theta = 0.1736\\)، والفرق نصف بالمئة. وكذلك \\(\\cos\\varphi \\approx 1\\)، والحدود التي فيها \\(\\omega^2\\) جداءات لكميتين صغيرتين، أصغر بكثير من الباقي، فنهملها. مع كتلتين متساويتين \\(m\\) وطولين متساويين \\(l\\)، وبكتابة \\(\\ddot\\theta_i\\) بدل \\(\\alpha_i\\)، تصير المعادلة (6) مقسومة على \\(ml\\) هي \\(2\\ddot\\theta_1 + \\ddot\\theta_2 = -2(g/l)\\,\\theta_1\\)، وتصير (7) مقسومة على \\(l\\) هي \\(\\ddot\\theta_1 + \\ddot\\theta_2 = -(g/l)\\,\\theta_2\\). في صيغة المصفوفة"
  },
  "62e1f52a1c49": {
   "src": "Example 3.1 · the energy of the default start",
@@ -315,6 +363,10 @@
   "src": "<span class=\"psub__n\">4.2</span>The equation for the upper angle",
   "tr": "<span class=\"psub__n\">4.2</span>المعادلة الخاصة بالزاوية العليا"
  },
+ "7483109fd18d": {
+  "src": "<b>Abstract.</b> We hang one pendulum from the end of another and ask where it will be a few seconds later. The laws that govern it are exact and short, and still we shall find that we cannot predict it for long. In this note we start from what you can feel in your own arm, build the equations of motion from energy alone with Lagrange's method, solve the case of small swings completely, measure how fast two almost identical starts drift apart, and follow the page as it turns the equations into the moving picture above. Every new word is explained where it first appears, and the numbers are computed from the page's own equations; we have not measured a real pendulum. Paragraphs marked ★ carry extra mathematics. You can skip them, since the results they lead to are restated without the star.",
+  "tr": "<b>الملخص.</b> نعلّق نوّاساً في طرف نوّاس آخر ونسأل أين سيكون بعد ثوانٍ قليلة. القوانين التي تحكمه دقيقة وقصيرة، ومع ذلك سنجد أننا لا نستطيع التنبؤ به طويلاً. نبدأ في هذه المذكّرة مما تشعر به في ذراعك، ونبني معادلات الحركة من الطاقة وحدها بطريقة لاغرانج، ونحلّ حالة التأرجحات الصغيرة حلًّا كاملًا، ونقيس مدى سرعة ابتعاد حالتين ابتدائيتين متشابهتين جدًّا، ونتابع كيف تحوّل الصفحة المعادلات إلى الصورة المتحركة أعلاه. تُشرح كل كلمة جديدة حيث تظهر أول مرة، وقد حُسبت الأرقام من معادلات الصفحة نفسها؛ ولم نقِس نوّاساً حقيقياً. الفقرات المعلّمة بالعلامة ★ تحمل رياضيات إضافية. يمكنك تخطّيها، لأن النتائج التي تؤدي إليها تُعاد دون العلامة."
+ },
  "74b976092b5d": {
   "src": "Clear trail",
   "tr": "مسح الأثر"
@@ -326,6 +378,14 @@
  "753c84593cce": {
   "src": "We describe each rod by its angle from the straight-down direction, the dashed line in Figure 1, counted positive when the rod turns counter-clockwise. Angles are measured in <em>radians</em>. One radian is the angle at which the arc along a circle is exactly as long as the circle's radius, so a full turn is \\(2\\pi \\approx 6.28\\) radians and \\(1^\\circ \\approx 0.0175\\) radians. Radians are the natural unit for motion on a circle, because the length of an arc is then simply radius times angle.",
   "tr": "نحدّد كل قضيب بزاويته عن الاتجاه الشاقولي الهابط، أي الخط المتقطّع في الشكل 1، ونعدّها موجبة حين يدور القضيب عكس اتجاه عقارب الساعة. تُقاس الزوايا بـ<em>الراديان</em>. الراديان هو الزاوية التي يكون عندها طول القوس على الدائرة مساويًا تمامًا لنصف قطرها. فدورة كاملة هي \\(2\\pi \\approx 6.28\\) راديانًا، و\\(1^\\circ \\approx 0.0175\\) راديان. والراديان هو الوحدة الطبيعية للحركة على دائرة، لأن طول القوس عندئذٍ هو نصف القطر مضروبًا في الزاوية."
+ },
+ "75628e789124": {
+  "src": "<b>10.1</b> Follow the three steps of section 4.2 for the lower angle yourself and arrive at (7). Check every sign that comes from \\(\\varphi = \\theta_1 - \\theta_2\\).",
+  "tr": "<b>10.1</b> اتبع بنفسك خطوات القسم 4.2 الثلاث للزاوية السفلى لتصل إلى (7). وتحقق من كل إشارة تأتي من \\(\\varphi = \\theta_1 - \\theta_2\\)."
+ },
+ "7569877a9f96": {
+  "src": "<b>10.3</b> Let the upper mass become very heavy, \\(m_1 \\to \\infty\\), in (9). Show that the upper rod then swings as a simple pendulum, \\(\\alpha_1 = -(g/l_1)\\sin\\theta_1\\), and describe in words what the lower pendulum feels.",
+  "tr": "<b>10.3</b> لتصبح الكتلة العليا ثقيلة جداً، \\(m_1 \\to \\infty\\)، في (9). بيّن أن القضيب العلوي يتأرجح حينئذ كنوّاس بسيط، \\(\\alpha_1 = -(g/l_1)\\sin\\theta_1\\)، وصِف بالكلمات ما يحسّ به النوّاس السفلي."
  },
  "77f03f065271": {
   "src": "Numa Koudsie · for readers meeting the subject for the first time, from school to the second year of university",
@@ -371,6 +431,10 @@
   "src": "Coupling",
   "tr": "الاقتران"
  },
+ "8150a4eb3c68": {
+  "src": "We should be honest about what we left out in section 2. Real rods have mass and spread it along their length. A double pendulum made of two solid bars obeys equations of the same kind as ours, with different numbers in front of the terms, because each bar then has its own moment of inertia about its pivot. Real joints and air also take a little energy on every swing. A real double pendulum therefore slows down, its tumbling calms into small regular swings, and these die away; our model, without friction, keeps its energy for ever. In the model the balls may also pass through each other and through the pivot, where real rods would collide.",
+  "tr": "علينا أن نكون صادقين بشأن ما تركناه في القسم 2. القضبان الحقيقية لها كتلة توزّعها على طولها. ونوّاس مزدوج مصنوع من قضيبين مُصمتين يخضع لمعادلات من النوع نفسه كمعادلاتنا، مع معاملات عددية مختلفة أمام الحدود، لأن كل قضيب حينئذ له عزم عطالة خاص به حول نقطة ارتكازه. والمفاصل الحقيقية والهواء يأخذان أيضًا قدرًا من الطاقة في كل تأرجح. ولذلك يتباطأ النوّاس المزدوج الحقيقي، ويهدأ تقلّبه إلى تأرجحات صغيرة منتظمة ثم تخمد؛ أما نموذجنا الخالي من الاحتكاك فيحتفظ بطاقته إلى الأبد. وفي النموذج قد تعبر الكرات بعضها خلال بعض ومن خلال نقطة الارتكاز، حيث كانت القضبان الحقيقية ستصطدم."
+ },
  "85c64ccc2175": {
   "src": "The lower rod grows",
   "tr": "القضيب السفلي يطول"
@@ -378,6 +442,10 @@
  "85d07909db8c": {
   "src": "For equal masses and rods the same algebra gives \\(x_+/x_- = 3+2\\sqrt2\\), a ratio \\(1+\\sqrt2 = 2.414\\), the value of section 5, which is a check on the formula.",
   "tr": "لكتلتين وقضيبين متساويين يعطي الحساب نفسه \\(x_+/x_- = 3+2\\sqrt2\\)، أي نسبة \\(1+\\sqrt2 = 2.414\\)، وهي قيمة القسم 5، وذلك تحقق من الصيغة."
+ },
+ "86733b1b4694": {
+  "src": "Every term has a meaning you can feel, which is the pleasant part of this result. On the right, \\(-(m_1+m_2)g\\sin\\theta_1\\) is gravity pulling the whole tilted pendulum back towards the bottom, harder the further it is from straight down. The term with \\(\\omega_2^2\\) is the lower ball circling round the elbow and tugging outward on the end of the upper rod, the same tug you feel in your hand when you whirl a stone on a string. On the left, the term with \\(\\alpha_2\\) says that whenever the lower arm speeds up or slows down, it jerks the upper arm.",
+  "tr": "لكل حدّ معنى يمكنك أن تحسّ به، وهذا هو الجانب الممتع في هذه النتيجة. على اليمين، \\(-(m_1+m_2)g\\sin\\theta_1\\): الجاذبية تشدّ النوّاس المائل كلّه إلى أسفل، وتشتدّ كلّما ابتعد عن الشاقول الهابط. الحدّ الذي فيه \\(\\omega_2^2\\) هو الكرة السفلى تدور حول المرفق وتشدّ طرف القضيب العلوي إلى الخارج، وهو الشدّ نفسه الذي تشعر به في يدك حين تدير حجرًا على خيط. وعلى اليسار، الحدّ الذي فيه \\(\\alpha_2\\) يقول: كلّما تسارعت الذراع السفلى أو تباطأت، هزّت الذراع العليا."
  },
  "875cd17f6e93": {
   "src": "T. Shinbrot, C. Grebogi, J. Wisdom and J. A. Yorke, <a href=\"https://doi.org/10.1119/1.16860\">“Chaos in a double pendulum”</a>, <em>American Journal of Physics</em> 60, 491 (1992): measurements on a real double pendulum, compared with the model of this note.",
@@ -390,6 +458,10 @@
  "895636984c6e": {
   "src": "The lower arm feels gravity, \\(-g\\sin\\theta_2\\), and the outward tug of the upper ball's circling, \\(l_1\\omega_1^2\\sin\\varphi\\), which reaches it through the elbow.",
   "tr": "تشعر الذراع السفلى بالجاذبية، \\(-g\\sin\\theta_2\\)، وبالشدّ الخارجي من دوران الكرة العليا، \\(l_1\\omega_1^2\\sin\\varphi\\)، الذي يصلها عبر المرفق."
+ },
+ "89b4e440077f": {
+  "src": "At larger angles our shortcut simply does not suffice. At the default start, \\(\\theta_1 = 120^\\circ\\) is \\(2.09\\) radians while \\(\\sin\\theta_1 = 0.87\\), so replacing the sine by the angle would overstate the pull of gravity about \\(2.4\\) times. Moreover the \\(\\omega^2\\) terms, the outward tugs of the circling balls, become as strong as gravity. Some starts then move chaotically. We recognise chaos not by how wild the motion looks, but by a precise test: <em>sensitive dependence on the starting state</em>. We start two pendulums whose upper angles differ by \\(0.001\\ \\mathrm{rad}\\), about one millimetre at the end of a one-metre rod, and follow the distance \\(d(t)\\) between their lower balls. Figure 3 shows this distance for a gentle start and a wild start, computed with the same equations and the same time step as the page.",
+  "tr": "عند الزوايا الأكبر لا يكفي اختصارنا ببساطة. في البداية المفترضة \\(\\theta_1 = 120^\\circ\\) تساوي \\(2.09\\) راديان بينما \\(\\sin\\theta_1 = 0.87\\)، فاستبدال الزاوية بالجيب يبالغ في شدّ الجاذبية نحو \\(2.4\\) مرة. ثم إن حدود \\(\\omega^2\\)، أي شدّ الكرتين الدائرتين إلى الخارج، تصير بقوة الجاذبية. عندئذ تؤدّي بعض البدايات إلى حركة فوضوية. ولا نتعرّف على الفوضى من مدى جموح الحركة، بل بالاختبار الدقيق: <em>الحساسية للشروط الابتدائية</em>. نطلق نوّاسين تختلف زاويتاهما العلويتان بمقدار \\(0.001\\ \\mathrm{rad}\\)، أي نحو ملّيمتر في طرف قضيب طوله متر، ونتابع المسافة \\(d(t)\\) بين كرتيهما السفليتين. يُظهر الشكل 3 هذه المسافة لبداية لطيفة وأخرى عنيفة، محسوبة بالمعادلات نفسها وبخطوة الزمن نفسها كما في الصفحة."
  },
  "8b4d1f83501c": {
   "src": "You already own a double pendulum: your arm. Let it hang loose and give it a push from the shoulder. The upper arm turns about the shoulder, the forearm turns about the elbow, and your hand traces a curve that neither joint would draw on its own. You can feel the two parts tugging at each other: when the forearm flicks outward, the upper arm is pulled along, and when the upper arm stops, the forearm keeps going. A gymnast circling the high bar, a nunchaku, and the hook of a crane swinging on its cable are all the same machine: two masses, two rods, and gravity pulling down.",
@@ -419,6 +491,10 @@
   "src": "Home page",
   "tr": "الصفحة الرئيسية"
  },
+ "96503750c698": {
+  "src": "There is one place where our method struggles, and we would rather say so. Put the mass ratio at its top value of 10. Each time the rods pass within about ten degrees of a straight line, the heavy lower ball gives the light upper rod a sharp kick, with angular accelerations up to about \\(1300\\ \\mathrm{rad/s^2}\\), against \\(75\\ \\mathrm{rad/s^2}\\) for equal masses. Steps of \\(h\\) are then too coarse to follow the kick, and the drift reaches \\(-3.6\\times10^{-4}\\) within 20 s.",
+  "tr": "هناك موضع واحد تتعثر فيه طريقتنا، ونفضّل أن نقوله. اجعل نسبة الكتلتين عند أعلى قيمة لها وهي 10. في كل مرّة يقترب القضيبان من خط مستقيم إلى ما يقارب عشر درجات، تعطي الكرة السفلى الثقيلة القضيب العلوي الخفيف دفعة حادّة، بتسارعات زاوية تبلغ نحو \\(1300\\ \\mathrm{rad/s^2}\\)، مقابل \\(75\\ \\mathrm{rad/s^2}\\) عند الكتلتين المتساويتين. عندئذ تكون خطوات \\(h\\) خشنة أكثر من اللازم لتتبّع الدفعة، ويبلغ الانجراف \\(-3.6\\times10^{-4}\\) خلال 20 s."
+ },
  "983c824e888e": {
   "src": "<span class=\"psub__n\">9.2</span>Further reading",
   "tr": "<span class=\"psub__n\">9.2</span>قراءة إضافية"
@@ -447,6 +523,10 @@
   "src": "The default start has both balls at rest, so \\(T = 0\\), and \\(\\theta_1 = 120^\\circ\\), \\(\\theta_2 = 150^\\circ\\) with \\(m_1 = m_2 = 1\\ \\mathrm{kg}\\) and \\(l_1 = l_2 = 1\\ \\mathrm{m}\\). Equation (4) gives \\(V = -2\\times 9.81\\times\\cos 120^\\circ - 9.81\\times\\cos 150^\\circ = 9.81 + 8.50 = 18.31\\ \\mathrm{J}\\). Hanging straight down, the pendulum would have \\(V = -3\\times 9.81 = -29.43\\ \\mathrm{J}\\), so the default start carries \\(47.7\\ \\mathrm{J}\\) more than the resting pendulum. Standing the whole pendulum on its head, both rods straight up, would need \\(V = +29.43\\ \\mathrm{J}\\), more than the \\(18.31\\ \\mathrm{J}\\) available, so the upper rod can never reach the top. The lower rod alone, though, can swing over the top while the upper one hangs low: with \\(\\theta_1 = 0\\) and \\(\\theta_2 = 180^\\circ\\), \\(V = -19.62 + 9.81 = -9.81\\ \\mathrm{J}\\), well within reach. This is exactly what you see on the page: the lower arm flips over again and again, the upper arm never does.",
   "tr": "البداية الافتراضية تجعل الكرتين ساكنتين، فـ \\(T = 0\\)؛ والزاويتان \\(\\theta_1 = 120^\\circ\\) و\\(\\theta_2 = 150^\\circ\\)، والكتلتان \\(m_1 = m_2 = 1\\ \\mathrm{kg}\\)، والطولان \\(l_1 = l_2 = 1\\ \\mathrm{m}\\). تعطي المعادلة (4) \\(V = -2\\times 9.81\\times\\cos 120^\\circ - 9.81\\times\\cos 150^\\circ = 9.81 + 8.50 = 18.31\\ \\mathrm{J}\\). لو تدلّى النوّاس شاقوليًّا إلى الأسفل لكانت له طاقة وضع \\(V = -3\\times 9.81 = -29.43\\ \\mathrm{J}\\)، فتكون البداية الافتراضية تحمل \\(47.7\\ \\mathrm{J}\\) زيادةً على النوّاس الساكن. ولو أوقفنا النوّاس كلّه على رأسه، قضيباه مستقيمان إلى الأعلى، لاحتاج \\(V = +29.43\\ \\mathrm{J}\\)، وهو أكبر من \\(18.31\\ \\mathrm{J}\\) المتاحة، فلا يستطيع القضيب العلوي أن يبلغ القمّة أبدًا. أما القضيب السفلي وحده فيستطيع أن يتجاوز القمّة بينما يتدلّى العلوي: عند \\(\\theta_1 = 0\\) و\\(\\theta_2 = 180^\\circ\\) تكون \\(V = -19.62 + 9.81 = -9.81\\ \\mathrm{J}\\)، وهي في متناول اليد بسهولة. وهذا بالضبط ما تراه على الصفحة: الذراع السفلى تنقلب مرارًا وتكرارًا، والذراع العليا لا تنقلب أبدًا."
  },
+ "a250485365cf": {
+  "src": "The last term in (3) is where the two pendulums meet, and it carries the whole story. The lower ball rides on the upper one, the way a passenger walking down the aisle rides on a moving train: its velocity is its own velocity plus the train's. When the two rods point the same way and turn the same way, \\(\\cos\\varphi = 1\\) and the speeds simply add, \\(v_2 = l_1\\omega_1 + l_2\\omega_2\\), like walking forward in a forward-moving train. When the rods are at right angles, \\(\\cos\\varphi = 0\\), and the two speeds add like the two short sides of a right triangle. Because the rods' directions keep changing, the way the two motions combine keeps changing too. That is the mathematical form of what you felt in your arm: each rod is forever pushing and pulling on the other.",
+  "tr": "في الحدّ الأخير من (3) يلتقي النوّاسان، وهو يحمل القصة كلها. الكرة السفلى تركب على العليا، كراكب يمشي في ممرّ قطار متحرك: سرعته سرعته الخاصة زائد سرعة القطار. حين يشير القضيبان إلى الجهة نفسها ويدوران في الاتجاه نفسه يكون \\(\\cos\\varphi = 1\\) وتُجمع السرعتان ببساطة، \\(v_2 = l_1\\omega_1 + l_2\\omega_2\\)، كالسير إلى الأمام في قطار يسير إلى الأمام. وحين يكون القضيبان متعامدين يكون \\(\\cos\\varphi = 0\\)، وتُجمع السرعتان كضلعي مثلث قائم. ولأن اتجاهي القضيبين يتغيران باستمرار، تتغير أيضاً طريقة اجتماع الحركتين. هذه هي الصيغة الرياضية لما أحسست به في ذراعك: كل قضيب يدفع الآخر ويشدّه على الدوام."
+ },
  "a28272643323": {
   "src": "<span class=\"psec__n\">02</span>The model",
   "tr": "<span class=\"psec__n\">02</span>النموذج"
@@ -463,9 +543,17 @@
   "src": "← All simulations",
   "tr": "→ جميع المحاكاة"
  },
+ "a5229059568e": {
+  "src": "The <em>potential energy</em> is energy stored in height. To lift a mass \\(m\\) slowly you push upward with its weight \\(mg\\), and over a height \\(\\Delta y\\) this costs the work \\(\\int_0^{\\Delta y} m g\\,\\mathrm{d}y = m g\\,\\Delta y\\), which the mass gives back when it falls. Measuring heights from the pivot, each ball has potential energy \\(mgy\\), negative because the balls hang below the pivot. Only differences of potential energy ever matter, so the choice of zero is ours. From (1),",
+  "tr": "<em>الطاقة الكامنة</em> طاقة مخزّنة في الارتفاع. لرفع كتلة \\(m\\) ببطء تدفعها إلى الأعلى بثقلها \\(mg\\)، وعبر ارتفاع \\(\\Delta y\\) يكلّف ذلك الشغل \\(\\int_0^{\\Delta y} m g\\,\\mathrm{d}y = m g\\,\\Delta y\\)، وتردّه الكتلة حين تسقط. وبقياس الارتفاعات من نقطة التعليق تكون لكل كرة طاقة كامنة \\(mgy\\)، وهي سالبة لأن الكرتين تتدليان تحت نقطة التعليق. لا يهم إلا فروق الطاقة الكامنة، فاختيار الصفر لنا. ومن (1)،"
+ },
  "a6a90f99ab2c": {
   "src": "<b>Fig. 2b</b> · where the pendulum flips, filmed along a curve through its parameters · computed once on Kaggle, <span class=\"tx\">\\(\\theta_1\\)</span> across, <span class=\"tx\">\\(\\theta_2\\)</span> up, both −180° … 180°",
   "tr": "<b>Fig. 2b</b> · حيث ينقلب البندول، مصوَّرًا على طول منحنًى عبر معاملاته · حُسب مرة واحدة على Kaggle، <span class=\"tx\">\\(\\theta_1\\)</span> أفقيًا، <span class=\"tx\">\\(\\theta_2\\)</span> رأسيًا، كلاهما من −180° إلى 180°"
+ },
+ "aa542f4e1db7": {
+  "src": "Now comes the part we find quite beautiful: each frequency brings its own shape of motion, fixed by the first row of the bracket, \\(u_2/u_1 = 2\\,(g/l-\\Omega^2)/\\Omega^2\\). For the slow frequency this ratio is \\(+\\sqrt2 \\approx 1.41\\): both arms swing the same way, the lower one about 1.4 times as far, and the pendulum moves almost as one piece. For the fast frequency it is \\(-\\sqrt2\\): the arms swing against each other, the elbow going one way while the hand goes the other (Figure 2). These two motions are the <em>normal modes</em> of the pendulum, the two ways it can swing in which every part keeps step with every other at a single frequency. Any small motion is a mixture of the two. The ratio of the frequencies is \\(\\Omega_+/\\Omega_- = 1 + \\sqrt2 \\approx 2.41\\), an irrational number, so the mixture never repeats exactly; yet it stays perfectly regular and perfectly predictable. There is no chaos in small swings.",
+  "tr": "والآن يأتي الجزء الذي نجده جميلاً حقاً: كل تردد يأتي بشكل حركته الخاص، ويحدده السطر الأول من القوس، \\(u_2/u_1 = 2\\,(g/l-\\Omega^2)/\\Omega^2\\). بالنسبة للتردّد البطيء تكون هذه النسبة \\(+\\sqrt2 \\approx 1.41\\): يتأرجح الذراعان في الاتجاه نفسه، والسفلى أبعد بنحو 1.4 مرّة، ويتحرّك النوّاس تقريبًا كقطعة واحدة. وبالنسبة للتردّد السريع تكون \\(-\\sqrt2\\): يتأرجح الذراعان متعاكسين، والمرفق يذهب في اتجاه واليد في الاتجاه الآخر (الشكل 2). هاتان الحركتان هما <em>النمطان الطبيعيان</em> للنوّاس، أي الطريقتان للتأرجح اللتان يتابع فيهما كل جزء كل جزء آخر بتردّد واحد. وأي حركة صغيرة هي خليط من الاثنين. نسبة الترددين هي \\(\\Omega_+/\\Omega_- = 1 + \\sqrt2 \\approx 2.41\\)، وهي عدد غير نسبي، لذلك لا يتكرّر الخليط بالضبط؛ ومع ذلك يبقى منتظمًا تمامًا ويمكن التنبّؤ به تمامًا. لا توجد فوضى في التأرجحات الصغيرة."
  },
  "b134bd555a2f": {
   "src": "Restart",
@@ -474,6 +562,10 @@
  "b16c86aa3ad6": {
   "src": "Chaos twin · θ<sub>1</sub> + 0.001 rad",
   "tr": "توأم الفوضى · θ<sub>1</sub> + 0.001 rad"
+ },
+ "b1838a9f0a28": {
+  "src": "We now know where the balls are and what the state is. Our aim is to find how the state changes. The obvious way is Newton's: add up the forces on each ball and set force equal to mass times acceleration. For the double pendulum this turns out to be hard work, because each rod pulls or pushes on its balls with a force we do not know in advance. Hold the pendulum in your mind: that force changes in strength and direction at every instant, and it is always exactly as large as it must be to keep the rod's length fixed. There is a cleverer road that never needs these rod forces. It goes through energy, of which there are two kinds here, the energy of motion and the energy of height.",
+  "tr": "نعرف الآن أين الكرتان وما الحالة. وهدفنا أن نجد كيف تتغير الحالة. الطريق الواضح هو طريق نيوتن: اجمع القوى على كل كرة وساوِ القوة بالكتلة في التسارع. وفي النوّاس المزدوج يتبين أن هذا عمل شاق، لأن كل قضيب يشدّ كرتيه أو يدفعهما بقوة لا نعرفها مسبقاً. تصوّر النوّاس في ذهنك: تتغير هذه القوة شدةً واتجاهاً في كل لحظة، وهي دائماً بالضبط بالمقدار اللازم ليبقى طول القضيب ثابتاً. وهناك طريق أذكى لا يحتاج أبدًا إلى قوى القضبان هذه. إنه يمرّ عبر الطاقة، ومنها هنا نوعان: طاقة الحركة وطاقة الارتفاع."
  },
  "b1b392607dea": {
   "src": "Run",
@@ -526,6 +618,14 @@
  "c0c7b7411daf": {
   "src": "Double Pendulum Chaos · Numa Koudsie",
   "tr": "الفوضى في النوّاس المزدوج · نعمة سائر قدسية"
+ },
+ "c1131d0ab52f": {
+  "src": "Before we can calculate anything we have to decide what to leave out. A real pendulum has heavy rods, air pushing on it, friction in its joints and a wobble out of its plane, and a description that keeps all of this cannot be solved by anybody. We keep only what makes the double pendulum a double pendulum. Each mass is a <em>point mass</em>: all its weight sits at a single point, the way a small heavy ball behaves. Each rod is <em>rigid</em>, so it never stretches, and <em>massless</em>, so it only holds its ball at a fixed distance and carries no weight of its own. Everything moves in one vertical plane, with no friction and no air. Section 10 comes back to what these choices cost.",
+  "tr": "قبل أن نحسب أي شيء علينا أن نقرر ما الذي نتركه. للنوّاس الحقيقي قضبان ثقيلة، وهواء يدفعه، واحتكاك في مفاصله، وتمايل خارج مستويه، والوصف الذي يحتفظ بذلك كله لا يستطيع أحد حلّه. نحن نُبقي فقط ما يجعل النوّاس المزدوج نوّاسًا مزدوجًا. كل كتلة <em>نقطة مادّية</em>: كل وزنها في نقطة واحدة، كما تتصرّف كرة صغيرة ثقيلة. وكل قضيب <em>صلب</em> فلا يتمدّد أبدًا، و<em>عديم الكتلة</em> فهو يحفظ كرته على مسافة ثابتة فقط، ولا يحمل وزنًا خاصًّا به. كل الحركة تجري في مستوٍ شاقولي واحد، دون احتكاك ودون هواء. ويعود القسم 10 إلى ما تكلّفه هذه الخيارات."
+ },
+ "c12aadd5bad4": {
+  "src": "The computer now knows the angles, but the screen needs dots, so we have to translate. The pivot \\((x_0, y_0)\\) sits at the centre of the picture, which is \\(W\\) pixels wide and \\(H\\) high, and the scale is chosen so that the fully stretched pendulum just fits: \\(\\sigma = (\\min(W, H)/2 - 34)/(l_1 + l_2)\\) pixels per metre. On a screen, \\(y\\) is counted downward from the top, the opposite of our convention, so the minus signs of (1) turn into plus signs: ball 1 is drawn at \\((x_0 + \\sigma l_1\\sin\\theta_1,\\ y_0 + \\sigma l_1\\cos\\theta_1)\\), and ball 2 a further \\((\\sigma l_2\\sin\\theta_2,\\ \\sigma l_2\\cos\\theta_2)\\) beyond it. The protractor marks the angle every \\(30^\\circ\\) from the downward vertical, on a faint circle of radius \\(\\sigma(l_1 + l_2)\\), the farthest ball 2 can reach; the dashed circle inside it, of radius \\(\\sigma l_1\\), is the track of ball 1.",
+  "tr": "يعرف الحاسوب الآن الزوايا، لكن الشاشة تحتاج نقاطاً، فعلينا أن نترجم. تقع نقطة التعليق \\((x_0, y_0)\\) في مركز الصورة التي عرضها \\(W\\) بكسل وارتفاعها \\(H\\)، ويُختار المقياس بحيث يتسع النوّاس الممدود تماماً: \\(\\sigma = (\\min(W, H)/2 - 34)/(l_1 + l_2)\\) بكسل لكل متر. على الشاشة يُعدّ \\(y\\) من الأعلى إلى الأسفل، عكس اصطلاحنا، فتنقلب إشارات الناقص في (1) إلى زائد: تُرسم الكرة 1 عند \\((x_0 + \\sigma l_1\\sin\\theta_1,\\ y_0 + \\sigma l_1\\cos\\theta_1)\\)، والكرة 2 بعدها بمقدار \\((\\sigma l_2\\sin\\theta_2,\\ \\sigma l_2\\cos\\theta_2)\\). وتعلّم المنقلة الزاوية كل \\(30^\\circ\\) من الشاقول المتجه إلى الأسفل، على دائرة باهتة نصف قطرها \\(\\sigma(l_1 + l_2)\\)، وهو أبعد ما تبلغه الكرة 2؛ والدائرة المتقطعة داخلها، ونصف قطرها \\(\\sigma l_1\\)، هي مسار الكرة 1."
  },
  "c154447eebde": {
   "src": "<span>7</span>Solving it step by step",
@@ -599,6 +699,18 @@
   "src": "Phyein Usul, home page",
   "tr": "Phyein Usul، الصفحة الرئيسية"
  },
+ "d16f440cbcfd": {
+  "src": "We should not trust a formula of this length before testing it, and there are two quick tests. The first is <em>units</em>. An angular acceleration has units of \\(1/\\mathrm{s^2}\\), so every term of (9) must too, and it does: \\(g\\) divided by a length gives \\(1/\\mathrm{s^2}\\), \\(\\omega^2 l\\) divided by a length gives \\(1/\\mathrm{s^2}\\), and the masses appear above and below the fraction line and cancel. The second is an <em>extreme case</em> whose answer we already know. Make the lower ball so light that it hardly exists, \\(m_2 \\to 0\\). The upper arm then carries nothing and must swing like an ordinary single pendulum. Setting \\(m_2 = 0\\) in (9), every term with \\(m_2\\) drops out, the numerator of \\(\\alpha_1\\) becomes \\(-2m_1 g\\sin\\theta_1\\), the denominator becomes \\(2m_1 l_1\\), and \\(\\alpha_1 = -(g/l_1)\\sin\\theta_1\\), exactly the law of a simple pendulum of length \\(l_1\\). Both tests are passed.",
+  "tr": "لا ينبغي أن نثق بصيغة بهذا الطول قبل اختبارها، وهناك اختباران سريعان. الأول هو <em>الوحدات</em>. للتسارع الزاوي وحدة \\(1/\\mathrm{s^2}\\)، فيجب أن تكون لكل حدّ في (9) الوحدة نفسها، وهو كذلك: \\(g\\) مقسوماً على طول يعطي \\(1/\\mathrm{s^2}\\)، و\\(\\omega^2 l\\) مقسوماً على طول يعطي \\(1/\\mathrm{s^2}\\)، والكتل تظهر فوق خط الكسر وتحته فتختصر. والثاني <em>حالة حدّية</em> نعرف جوابها سلفاً. اجعل الكرة السفلى خفيفة حتى تكاد لا توجد، \\(m_2 \\to 0\\). عندئذ لا تحمل الذراع العليا شيئاً ويجب أن تتأرجح كنوّاس مفرد عادي. بوضع \\(m_2 = 0\\) في (9) يسقط كل حدّ فيه \\(m_2\\)، ويصير بسط \\(\\alpha_1\\) هو \\(-2m_1 g\\sin\\theta_1\\) والمقام \\(2m_1 l_1\\)، و\\(\\alpha_1 = -(g/l_1)\\sin\\theta_1\\)، وهو قانون النوّاس البسيط بطول \\(l_1\\) بالضبط. ينجح الاختباران كلاهما."
+ },
+ "d2c021c2068e": {
+  "src": "Our aim is to understand this second pen, and we need not build anything, because you already own a double pendulum: your arm. Let it hang loose and give it a push from the shoulder. The upper arm turns about the shoulder, the forearm turns about the elbow, and your hand traces a curve that neither joint would draw on its own. You can feel the two parts tugging at each other. When the forearm flicks outward, the upper arm is pulled along, and when the upper arm stops, the forearm keeps going. A gymnast circling the high bar, a nunchaku, and the hook of a crane swinging on its cable are all the same machine: two masses, two rods, and gravity pulling down.",
+  "tr": "هدفنا أن نفهم هذا القلم الثاني، ولا حاجة إلى أن نبني شيئاً، لأنك تملك بالفعل نوّاساً مزدوجاً: ذراعك. دعها تتدلّى بخفّة وادفعها من الكتف. يدور العضد حول الكتف، ويدور الساعد حول المرفق، وترسم يدك منحنى لا يرسمه أيٌّ من المفصلين وحده. تستطيع أن تحسّ بالجزأين يتجاذبان. حين يندفع الساعد إلى الخارج يُسحب العضد معه، وحين يتوقف العضد يواصل الساعد حركته. لاعب الجمباز الذي يدور حول العارضة، وعصا النونشاكو، وخطّاف الرافعة المتأرجح على حبله، كلّها الآلة نفسها: كتلتان وقضيبان، والجاذبية تشدّ نحو الأسفل."
+ },
+ "d390b1f0f445": {
+  "src": "The <em>kinetic energy</em> of a ball is the energy it has because it moves, and you feel it as the sting when a fast ball lands in your hand. We can derive it. Push a ball from rest with a force \\(F\\) along a path \\(x\\). By Newton, \\(F = m\\,\\mathrm{d}v/\\mathrm{d}t\\), and the distance covered in a moment is \\(\\mathrm{d}x = v\\,\\mathrm{d}t\\), so the work is \\(W = \\int F\\,\\mathrm{d}x = \\int_0^v m\\,v\\,\\mathrm{d}v = \\tfrac12 m v^2\\). For both balls together,",
+  "tr": "<em>الطاقة الحركية</em> لكرة هي الطاقة التي تملكها لأنها تتحرك، وتحسّ بها لسعةً حين تحطّ كرة سريعة في يدك. ويمكننا اشتقاقها. ادفع كرة من السكون بقوة \\(F\\) على طول مسار \\(x\\). بحسب نيوتن \\(F = m\\,\\mathrm{d}v/\\mathrm{d}t\\)، والمسافة المقطوعة في لحظة هي \\(\\mathrm{d}x = v\\,\\mathrm{d}t\\)، فالشغل إذن \\(W = \\int F\\,\\mathrm{d}x = \\int_0^v m\\,v\\,\\mathrm{d}v = \\tfrac12 m v^2\\). للكرتين معًا،"
+ },
  "d44541835075": {
   "src": "S. H. Strogatz, <a href=\"https://books.google.com/books/about/Nonlinear_Dynamics_and_Chaos.html?id=aNHPswEACAAJ\"><em>Nonlinear Dynamics and Chaos</em></a>, 2nd edition, Westview Press, 2015.",
   "tr": "S. H. Strogatz، <a href=\"https://books.google.com/books/about/Nonlinear_Dynamics_and_Chaos.html?id=aNHPswEACAAJ\"><em>Nonlinear Dynamics and Chaos</em></a>، الطبعة 2، Westview Press، 2015."
@@ -658,6 +770,10 @@
  "e1d329a7394b": {
   "src": "From symbols to code",
   "tr": "من الرموز إلى الشيفرة"
+ },
+ "e7ca8f4d5632": {
+  "src": "In section 6 we saw why the live figure cannot be replaced by stored runs. Two starts \\(d_0\\) apart separate as \\(d_0\\,e^{\\lambda t}\\) with \\(\\lambda \\approx 1.4\\ \\mathrm{s^{-1}}\\), so after 20 s the gap has grown by \\(e^{28}\\approx 10^{12}\\): no run between two stored ones can be made from them, and the sliders reach about \\(8\\times 10^{12}\\) different starts. A wave is different. Its equation is linear, solutions add, and one stored ring serves every source; here each start is its own history. So the page keeps its live computation, and what we compute in advance is something the browser could never do in a single picture: a map over the starts.",
+  "tr": "رأينا في القسم 6 لماذا لا يمكن استبدال الشكل الحي بجولات مخزّنة. تنفصل بدايتان بينهما \\(d_0\\) مثل \\(d_0\\,e^{\\lambda t}\\) مع \\(\\lambda \\approx 1.4\\ \\mathrm{s^{-1}}\\)، فبعد 20 ثانية تكون الفجوة قد كبرت بمقدار \\(e^{28}\\approx 10^{12}\\): لا يمكن صنع جولة بين جولتين مخزّنتين منهما، والمنزلقات تبلغ نحو \\(8\\times 10^{12}\\) بداية مختلفة. أما الموجة فمختلفة. معادلتها خطية، والحلول تُجمع، وحلقة واحدة مخزّنة تخدم كل منبع؛ أما هنا فكل بداية قصة قائمة بذاتها. لذا تحتفظ الصفحة بحسابها الحي، وما نحسبه مسبقاً شيء لا يستطيع المتصفح أبداً فعله في صورة واحدة: خريطة للبدايات."
  },
  "e7d4fd1f32d6": {
   "src": "In the third line the first term comes from \\(T\\), where \\(\\theta_1\\) hides inside \\(\\cos\\varphi\\), and the second from \\(-V\\). Subtracting the third line from the second, as (5) requires, the two terms containing \\(\\omega_1\\omega_2\\) cancel exactly, and dividing by \\(l_1\\) leaves",
