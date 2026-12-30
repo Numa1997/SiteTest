@@ -24,9 +24,10 @@ give it a small push: thigh and shin sway together, and after a while the sway p
 the shin forward hard, as in a kick. You feel the thigh pulled backwards at the hip in the same instant. Nothing pushed the
 thigh. It moved because the shin hangs from the knee, and the knee is the end of the thigh.
 
-A double pendulum is that leg made of two stiff rods and two frictionless hinges. Everything in this story, the eye, the
-butterflies, the parting twins, follows from one function of the two angles and their rates, built in this chapter from the
-positions of the two rods. Nothing else is put in.
+A double pendulum is that leg, made of two stiff rods and two frictionless hinges. Our aim in this chapter is to turn what
+you just felt into equations. It turns out that everything later in this story, the eye, the butterflies, the parting twins,
+follows from one function of the two angles and their rates, and we build that function from nothing but the positions of the
+two rods.
 
 ## 1.2 The model
 

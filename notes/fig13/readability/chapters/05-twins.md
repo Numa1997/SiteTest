@@ -24,12 +24,12 @@ Drop two leaves side by side into a mountain stream. In a calm pool they drift t
 slowly. Over the rapids they are a metre apart within seconds. Nobody pushed one leaf harder than the other: the water
 itself pulls neighbours apart, gently in the pool and violently in the rapids.
 
-The double pendulum is a stream of that kind, with pools and rapids. Strike it, and strike a **twin** the same way, except
-that the twin's upper rod starts turned by a ten-thousandth of a radian: 0.1 mm at the end of a 1 m rod, about the
-thickness of a hair. Both follow the same equations (1.15) exactly. If they stay side by side, the motion is predictable:
-a small error in how we struck it stays small. If they part, a hair decides the future. This chapter turns that test into
-two numbers, a quick verdict over a short watch (the **glow** $v$) and a clock (the **parting time** $t^*$), and shows that
-both measure one quantity of the motion, the **Lyapunov exponent** $\sigma$.
+The double pendulum is a stream of that kind, with pools and rapids, and we want to know which is which. So we strike it,
+and we strike a **twin** the same way, except that the twin's upper rod starts turned by a ten-thousandth of a radian: 0.1 mm
+at the end of a 1 m rod, about the thickness of a hair. Both follow the same equations (1.15) exactly. If they stay side by
+side, the motion is predictable, because a small error in how we struck it stays small. If they part, a hair decides the
+future. We turn this test into two numbers, a quick verdict over a short watch (the **glow** $v$) and a clock (the **parting
+time** $t^*$), and we show that both measure one quantity of the motion, the **Lyapunov exponent** $\sigma$.
 
 In pictures, without the mathematics: film 15, part 1, "A swing you can't predict", from 0:00, and part 2, "Some swings
 are calm", from 1:25. The eye station "One strike, one point", step 1, runs the twin test live for two strikes.

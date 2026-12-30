@@ -18,8 +18,8 @@ Cold read (12 Dec): friction row corrected (a slowly losing pendulum can drift i
 ## 21.1 The picture
 
 A map of a coastline is honest when its legend says what scale it was drawn at, which survey it comes from and which bays
-were never visited. This chapter is that legend for the whole story. Each limit is stated once, with what it changes and the
-chapter where the result it limits lives. Nothing here is a plan of new work; it says what the results do and do not cover.
+were never visited. We owe you that legend for the whole story. Each limit is stated once, with what it changes and the chapter
+where the result it limits lives. Nothing here is a plan of new work; it says what our results do and do not cover.
 
 ## 21.2 The model
 

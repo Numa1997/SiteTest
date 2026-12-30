@@ -734,3 +734,5 @@ Numa: the page was too big and too disorganised. The one scrolling page is now n
 | desktop load event | 0.53 s | 0.44 s |
 
 The text is the same, moved: 114 350 words once, now 21 255 on the story page and 98 000 on the eight others (in-page tables of contents counted twice). The working pages are 80-123 kB each.
+
+Since 27 December 2026 the abstract, the guide and the opening of chapters 1 to 21 speak in Numa's voice ("we", the aim first, the link to the chapter before). The chapters stay the source; `notes/fig13/voice_rewrite.py` records which paragraphs changed. The derivations are unchanged.
