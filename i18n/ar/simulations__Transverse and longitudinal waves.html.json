@@ -535,10 +535,6 @@
   "src": "A slinky on a table shows both kinds. Shake one end sideways and a kink runs along it: transverse again. Push the end in and out along the slinky and something different runs along it: a group of coils bunched together, a <em>compression</em>, followed by a stretch where the coils are spread apart, a <em>rarefaction</em>. Every coil moves only back and forth, along the direction in which the pattern travels. This is a <em>longitudinal</em> wave.",
   "tr": "يُظهر نابض لولبي (سلنكي) على الطاولة النوعين معًا. إذا هززنا أحد طرفيه جانبيًا، سار على طوله انثناء: موجة مستعرضة مرة أخرى. وإذا دفعنا الطرف إلى الداخل والخارج على امتداد النابض، سار عليه شيء مختلف: مجموعة من اللفّات المتقاربة، وهي <em>التضاغط</em>، تليها مسافة تتباعد فيها اللفّات، وهي <em>التخلخل</em>. تتحرك كل لفّة ذهابًا وإيابًا فقط، على امتداد اتجاه سير النمط. وهذه موجة <em>طولية</em>."
  },
- "f94cddac6777": {
-  "src": "Measured in headless Chromium, the canvas is \\(770 \\times 481\\) px in a \\(1440\\ \\mathrm{px}\\) wide window, so \\(s = 1.134,\\) and \\(356 \\times 374\\) px on a \\(390\\ \\mathrm{px}\\) wide phone, so \\(s = 0.4875.\\) The rest line of the upper row, \\(y_\\mathrm{T},\\) lies at \\(30\\,\\%\\) of the canvas height and the lower row at \\(77\\,\\%.\\) A transverse particle is drawn at height \\(y_\\mathrm{T} - s\\,\\xi,\\) with a minus sign because screen \\(y\\) points down.",
-  "tr": "مقيسةً في Chromium بلا واجهة، تكون لوحة الرسم \\(770 \\times 481\\) px في نافذة عرضها \\(1440\\ \\mathrm{px}\\)، فيكون \\(s = 1.134,\\) وتكون \\(356 \\times 374\\) px على هاتف عرضه \\(390\\ \\mathrm{px}\\)، فيكون \\(s = 0.4875.\\) ويقع خط السكون للصف العلوي، \\(y_\\mathrm{T},\\) عند \\(30\\,\\%\\) من ارتفاع لوحة الرسم، والصف السفلي عند \\(77\\,\\%.\\) والجسيم المستعرض يُرسم عند الارتفاع \\(y_\\mathrm{T} - s\\,\\xi,\\) بإشارة سالبة لأن محور \\(y\\) في الشاشة يتجه نحو الأسفل."
- },
  "fb194e991a8e": {
   "src": "Wavelength λ",
   "tr": "طول الموجة λ"
@@ -558,5 +554,125 @@
  "5030422ca771": {
   "src": "<strong>Where the picture and the stored numbers differ.</strong> The tint is a guide to where the compressions are, not a plot of the density. It follows \\(\\max(0,\\,{-\\cos(kX - \\omega t)}),\\) which is symmetric and stops at an opacity of 0.23, whereas the stored density (10) is lopsided: 3.88 at the compression centres and 0.574 in the rarefactions for the defaults (Figure 4). The tint is laid out by rest position \\(X\\) and the particles by \\(X + \\xi;\\) the two agree at the compression centres, where \\(\\xi = 0.\\) The faithful picture of the density is the crowding of the bars themselves. The burgundy curve and the tint are drawn through extra sample points that are not particles, while every particle is drawn at exactly the screen position stored for it.",
   "tr": "<strong>حين يختلف الرسم عن الأرقام المخزّنة.</strong> التظليل مؤشّر إلى مواضع التضاغطات، وليس رسمًا للكثافة. وهو يتبع \\(\\max(0,\\,{-\\cos(kX - \\omega t)}),\\) وهو متماثل ويتوقف عند عتامة 0.23، بينما الكثافة المخزّنة (10) غير متماثلة: 3.88 عند مراكز التضاغط و0.574 في التخلخلات بالإعدادات الافتراضية (الشكل 4). ويُرسم التظليل بحسب موضع السكون \\(X\\) وتُرسم الجسيمات بحسب \\(X + \\xi;\\) ويتفقان عند مراكز التضاغط حيث \\(\\xi = 0.\\) والصورة الأمينة للكثافة هي تزاحم الأعمدة نفسها. ويُرسم المنحنى العنابي والتظليل عبر نقاط عيّنة إضافية ليست جسيمات، أما كل جسيم فيُرسم عند موضعه على الشاشة المخزَّن له بالضبط."
+ },
+ "888ba4811250": {
+  "src": "<b>Abstract.</b> Our aim is to understand how a pattern can travel a long way while the material that carries it only shakes about where it was. We follow one formula, \\(\\xi = A\\sin(kX - \\omega t),\\) through both kinds of wave in the simulation above, across the direction of travel as on a rope, and along it as in sound. First we watch what happens. Then we find the speed of the pattern, derive the wave equation for a string, a rod and a gas from Newton’s second law, see why the lower row bunches up a quarter wavelength ahead of the crests, and work out the energy that the wave carries. At the end we say what the page computes and what it only reads from stored tables. Sections marked ★ carry the heavier mathematics, and you can skip them on a first reading.",
+  "tr": "<b>الملخّص.</b> هدفنا أن نفهم كيف يقطع نمطٌ مسافة طويلة بينما المادة التي تحمله لا تفعل سوى أن تهتز في مكانها. نتتبّع صيغة واحدة، \\(\\xi = A\\sin(kX - \\omega t),\\) عبر نوعَي الموجة في المحاكاة أعلاه: عرضيًّا على اتجاه الانتشار كما في حبل، وطوليًّا على امتداده كما في الصوت. نشاهد أولًا ما يحدث. ثم نجد سرعة النمط، ونشتق معادلة الموجة لوتر وقضيب وغاز من قانون نيوتن الثاني، ونرى لماذا يتزاحم الصف الأسفل على بُعد ربع طول موجة أمام القمم، ونحسب الطاقة التي تحملها الموجة. وفي النهاية نقول ما الذي تحسبه الصفحة وما الذي تقرؤه فقط من جداول مخزّنة. الأقسام المعلَّمة بـ ★ تحمل الرياضيات الأثقل، ويمكنك تخطّيها في القراءة الأولى."
+ },
+ "15b91aab26a1": {
+  "src": "That is the whole idea of a wave. Each spectator only stands up and sits down again, a moment after their neighbour. What travels round the stadium is the pattern “stand up now”. The people move up and down while the pattern moves sideways along the stands. The motion of the medium is <em>across</em> the direction of travel, and we call such a wave <em>transverse</em>.",
+  "tr": "هذه هي فكرة الموجة كلها. كل متفرج يقف ثم يجلس من جديد، بعد جاره بلحظة. ما يدور حول الملعب هو النمط «قفوا الآن». يتحرك الناس صعودًا وهبوطًا بينما يتحرك النمط جانبيًّا على امتداد المدرجات. حركة الوسط <em>متعامدة</em> مع اتجاه الانتشار، ونسمّي مثل هذه الموجة <em>مستعرضة</em>."
+ },
+ "9051cb8df8d8": {
+  "src": "Now picture the setup we are going to study. A long row of beads lies on a table, evenly spaced, each tied to the next by a short elastic band. Leave it alone and nothing happens: every bead sits in its place, and every band pulls equally hard to the left and to the right. Now take the leftmost bead and shake it steadily. It drags its neighbour, who drags the next one, but none of them can answer at once, since each bead has mass and needs a moment to get going. So bead after bead takes up the same swing, each a little later than the one before. Shake across the row and you see crests running along it. Shake along the row and you see crowds of beads running along it.",
+  "tr": "تخيّل الآن الترتيب الذي سندرسه. صف طويل من الخرز على طاولة، متساوي التباعد، كل خرزة مربوطة بالتالية بشريط مطاطي قصير. اتركه وشأنه فلا يحدث شيء: كل خرزة في مكانها، وكل شريط يشد يسارًا بقدر ما يشد يمينًا. خذ الآن الخرزة اليسرى القصوى وهزّها بانتظام. تجرّ جارتها، وهذه تجرّ التالية، لكن لا واحدة منها تستطيع أن تستجيب فورًا، لأن لكل خرزة كتلة وتحتاج لحظة حتى تنطلق. وهكذا تأخذ خرزة بعد خرزة الاهتزاز نفسه، كلٌّ بعد التي قبلها بقليل. هزّ بالعرض ترَ قممًا تجري على الصف. وهزّ بالطول ترَ تزاحمات من الخرز تجري عليه."
+ },
+ "59c188b43344": {
+  "src": "The simulation shows one and the same wave both ways. In the upper row each particle moves up and down, and in the lower row each moves left and right. In both rows the pattern runs to the right and no particle goes anywhere. Watch the burgundy particle in the middle of each row and you can convince yourself of this.",
+  "tr": "تُظهر المحاكاة الموجة نفسها بالطريقتين. في الصف الأعلى يتحرك كل جسيم صعودًا وهبوطًا، وفي الأسفل يسارًا ويمينًا. في الصفين يجري النمط إلى اليمين ولا يذهب أي جسيم إلى أي مكان. راقب الجسيم الخمري في وسط كل صف تقتنع بذلك."
+ },
+ "8d95faa8edb5": {
+  "src": "Where does that formula come from? From the delay. Let the left end, \\(X = 0,\\) swing as \\(\\xi(0,t) = -A\\sin\\omega t,\\) and let the pattern run to the right with a speed \\(v.\\) The particle at \\(X\\) does now what the left end did a time \\(X/v\\) ago. Hence",
+  "tr": "من أين تأتي هذه الصيغة؟ من التأخّر. ليهتز الطرف الأيسر، \\(X = 0,\\) على الصورة \\(\\xi(0,t) = -A\\sin\\omega t,\\) وليجرِ النمط إلى اليمين بسرعة \\(v.\\) فالجسيم عند \\(X\\) يفعل الآن ما فعله الطرف الأيسر قبل زمن \\(X/v\\) ومن ثَمّ"
+ },
+ "88d82cae4d04": {
+  "src": "where the last step uses \\(\\sin(-z) = -\\sin z.\\) One wavelength \\(\\lambda\\) is the distance that costs a delay of one whole period, so it adds \\(2\\pi\\) to the phase: \\(k\\lambda = 2\\pi.\\)",
+  "tr": "حيث تستعمل الخطوة الأخيرة \\(\\sin(-z) = -\\sin z.\\) وطول الموجة الواحد \\(\\lambda\\) هو المسافة التي تكلّف تأخّرًا قدره دور كامل، فيضيف \\(2\\pi\\) إلى الطور: \\(k\\lambda = 2\\pi.\\)"
+ },
+ "e206b4816d15": {
+  "src": "The page simply draws formula (1). It does not simulate any forces. A real string or column of air moves like this while the wave is small, and the equations below are derived for that case. The default wave is large on purpose, so that you can see the bunching in the lower row: there the amplitude \\(A_{\\rm L}\\) equals \\(A\\) at the default settings (Section 5 gives the rule), \\(A_{\\rm L}k\\approx0.743,\\) and at the compressions neighbours close to about a quarter of their rest spacing. A real medium pushed that hard would no longer move exactly like (1), and we come back to this in Section 9.",
+  "tr": "ترسم الصفحة الصيغة (1) فحسب. لا تحاكي أي قوى. الوتر الحقيقي أو عمود الهواء يتحرك هكذا ما دامت الموجة صغيرة، والمعادلات أدناه مشتقة لهذه الحالة. الموجة الافتراضية كبيرة عمدًا كي ترى التزاحم في الصف الأسفل: فهناك السعة \\(A_{\\rm L}\\) تساوي \\(A\\) عند الإعدادات الافتراضية (يعطي القسم 5 القاعدة)، و\\(A_{\\rm L}k\\approx0.743,\\) وفي الانضغاطات يقترب الجيران إلى نحو ربع تباعدهم عند السكون. لو دُفع وسط حقيقي بهذه الشدة لما تحرك تمامًا مثل (1)، وسنعود إلى ذلك في القسم 9."
+ },
+ "882f744c10e7": {
+  "src": "Equation (1) depends on two variables, so there are two natural ways to look at it. Freeze the time and you get a <em>snapshot</em>, a photograph of the whole row: \\(\\xi\\) against \\(X,\\) a sine curve that repeats every wavelength \\(\\lambda.\\) The upper row shows you this at each instant. Fix the place instead and you get a <em>history</em>, the diary of one particle: its displacement against time, a sine curve that repeats every period \\(T = 1/f.\\) The burgundy particle writes this diary in front of you. Figure 2 shows both, computed from (1) with the default sliders.",
+  "tr": "تعتمد المعادلة (1) على متغيرين، فهناك طريقتان طبيعيتان للنظر إليها. جمّد الزمن تحصل على <em>لقطة</em>، صورة فوتوغرافية للصف كله: \\(\\xi\\) بدلالة \\(X,\\) منحنى جيبي يتكرر كل طول موجة \\(\\lambda.\\) يريك الصف الأعلى هذا في كل لحظة. وثبّت المكان بدلًا من ذلك تحصل على <em>تاريخ</em>، مذكّرات جسيم واحد: إزاحته بدلالة الزمن، منحنى جيبي يتكرر كل دور \\(T = 1/f.\\) الجسيم الخمري يكتب هذه المذكّرات أمامك. يُظهر الشكل 2 كلتيهما، محسوبتين من (1) بالمنزلقات الافتراضية."
+ },
+ "e416797d67a8": {
+  "src": "Here is something to puzzle over. The pattern runs off to the right at a steady speed, and yet the matter goes nowhere. How fast do the particles themselves move? Differentiating (1) at fixed \\(X\\) gives the velocity \\(u\\) of a particle, and differentiating at fixed \\(t\\) gives the slope of the snapshot:",
+  "tr": "وهنا ما يستحق أن نتحيّر فيه. النمط يجري إلى اليمين بسرعة ثابتة، ومع ذلك لا تذهب المادة إلى أي مكان. فما سرعة الجسيمات نفسها؟ تفاضل (1) مع تثبيت \\(X\\) يعطي سرعة الجسيم \\(u\\) والتفاضل مع تثبيت \\(t\\) يعطي ميل اللقطة:"
+ },
+ "009876e9ac28": {
+  "src": "So the particle speed is at most \\(A\\omega,\\) which is \\(81.7\\ \\mathrm{px/s}\\) for the defaults. It depends on the amplitude and the frequency but not on the wavelength. Its ratio to the wave speed is \\(A\\omega/v = Ak = 0.743.\\) The particles move more slowly than the pattern, they turn round twice in every period, and on average they go nowhere at all. The last relation in (3) holds for any shape that moves to the right without changing, not only for a sine. Where the curve falls towards the right, the higher part behind a particle is about to arrive, so the particle is rising.",
+  "tr": "إذن سرعة الجسيم لا تتجاوز \\(A\\omega,\\) وهي \\(81.7\\ \\mathrm{px/s}\\) عند القيم الافتراضية. تعتمد على السعة والتردد لا على طول الموجة. ونسبتها إلى سرعة الموجة \\(A\\omega/v = Ak = 0.743.\\) الجسيمات تتحرك أبطأ من النمط، وتعكس اتجاهها مرتين في كل دور، وفي المتوسط لا تنتقل إطلاقًا. العلاقة الأخيرة في (3) تصح لأي شكل يتحرك إلى اليمين دون أن يتغير، لا للجيب وحده. حيث يهبط المنحنى نحو اليمين يكون الجزء الأعلى خلف الجسيم على وشك الوصول، فالجسيم يصعد."
+ },
+ "7a5482740ff4": {
+  "src": "Equation (1) describes the wave. It does not say why a rope or the air should carry it, or how fast. For that we need forces. It turns out, quite beautifully, that both kinds of wave lead us to the same equation.",
+  "tr": "تصف المعادلة (1) الموجة. لكنها لا تقول لماذا يحملها حبل أو الهواء، ولا بأي سرعة. لذلك نحتاج إلى القوى. ويتبيّن، وهذا جميل حقًّا، أن نوعَي الموجة يقوداننا إلى المعادلة نفسها."
+ },
+ "5d9526d1a2b9": {
+  "src": "Take a string stretched with tension \\(F,\\) a force in newtons, with mass \\(\\mu\\) per metre. While it lies straight, the two neighbours of any short piece pull on it equally hard in opposite directions, and it stays put. Now displace it sideways by \\(\\xi\\) and look at the piece between \\(X\\) and \\(X + \\mathrm{d}X.\\) At each end the pull points along the string. If the string there is tilted by an angle \\(\\theta,\\) then \\(\\tan\\theta = \\partial\\xi/\\partial X,\\) and the sideways part of the pull is",
+  "tr": "خذ وترًا مشدودًا بقوة شد \\(F,\\) وهي قوة بالنيوتن، وكتلته \\(\\mu\\) لكل متر. ما دام مستقيمًا يشدّ جارا أي قطعة قصيرة منه بالتساوي في اتجاهين متعاكسين، فتبقى مكانها. أزِحه الآن جانبًا بمقدار \\(\\xi\\) وانظر إلى القطعة بين \\(X\\) و\\(X + \\mathrm{d}X.\\) عند كل طرف يتجه الشد على امتداد الوتر. فإذا كان الوتر هناك مائلًا بزاوية \\(\\theta,\\) فإن \\(\\tan\\theta = \\partial\\xi/\\partial X,\\) والمركّبة الجانبية للشد هي"
+ },
+ "3a3517574d5e": {
+  "src": "for small slopes. The two ends pull in opposite senses, so what is left over is the difference between the slopes at the two ends. That difference vanishes where the string is straight and survives where it is curved. Newton’s second law for the piece, mass times acceleration equals net force, reads",
+  "tr": "عند الميول الصغيرة. يشد الطرفان في اتجاهين متعاكسين، فما يبقى هو الفرق بين الميلين عند الطرفين. يتلاشى هذا الفرق حيث الوتر مستقيم ويبقى حيث هو منحنٍ. قانون نيوتن الثاني للقطعة، الكتلة في التسارع تساوي محصلة القوى، يقرأ"
+ },
+ "f9e33f78c3ce": {
+  "src": "Read it with your hands: the acceleration of each bit of string is proportional to how sharply the string is bent there. A tighter string carries waves faster and a heavier one slower. That is how a guitarist tunes a string, and why the thick strings sound low.",
+  "tr": "اقرأها بيديك: تسارع كل جزء من الوتر متناسب مع حدّة انحناء الوتر هناك. الوتر الأشد توترًا يحمل الموجات أسرع، والأثقل أبطأ. هكذا يدوزن عازف الغيتار وتره، ولهذا تصدر الأوتار الغليظة أصواتًا خفيضة."
+ },
+ "1682f13a2408": {
+  "src": "A gas has no Young’s modulus, but it pushes back when squeezed. A strain \\(\\partial\\xi/\\partial X\\) changes the pressure by \\(\\delta p = -B\\,\\partial\\xi/\\partial X,\\) with \\(B\\) the bulk modulus, and the same steps give \\(v = \\sqrt{B/\\rho}.\\) How large is \\(B\\)? A sound wave squeezes and releases the air too quickly for heat to flow. For such adiabatic changes \\(pV^\\gamma\\) stays fixed, with \\(\\gamma\\) the ratio of the two heat capacities of the gas. Differentiate, \\(V^\\gamma\\,\\mathrm{d}p + \\gamma p\\,V^{\\gamma-1}\\,\\mathrm{d}V = 0,\\) and you find \\(\\mathrm{d}p = -\\gamma p\\,\\mathrm{d}V/V,\\) that is \\(B = \\gamma p.\\) For dry air at \\(20\\ {}^\\circ\\mathrm{C},\\) with \\(\\gamma = 1.40,\\) \\(p = 101\\,325\\ \\mathrm{Pa}\\) and \\(\\rho = 1.204\\ \\mathrm{kg/m^3},\\)",
+  "tr": "ليس للغاز معامل يونغ، لكنه يقاوم حين يُضغط. الانفعال \\(\\partial\\xi/\\partial X\\) يغيّر الضغط بمقدار \\(\\delta p = -B\\,\\partial\\xi/\\partial X,\\) حيث \\(B\\) معامل الانضغاط الحجمي، والخطوات نفسها تعطي \\(v = \\sqrt{B/\\rho}.\\) فكم هو \\(B\\)؟ الموجة الصوتية تضغط الهواء وتطلقه أسرع من أن تنتقل الحرارة. في مثل هذه التغيرات الأديباتية يبقى \\(pV^\\gamma\\) ثابتًا، حيث \\(\\gamma\\) نسبة السعتين الحراريتين للغاز. فاضل، \\(V^\\gamma\\,\\mathrm{d}p + \\gamma p\\,V^{\\gamma-1}\\,\\mathrm{d}V = 0,\\) تجد \\(\\mathrm{d}p = -\\gamma p\\,\\mathrm{d}V/V,\\) أي \\(B = \\gamma p.\\) للهواء الجاف عند \\(20\\ {}^\\circ\\mathrm{C},\\) مع \\(\\gamma = 1.40,\\) و\\(p = 101\\,325\\ \\mathrm{Pa}\\) و\\(\\rho = 1.204\\ \\mathrm{kg/m^3},\\)"
+ },
+ "1e5096158ec0": {
+  "src": "Density from the ideal-gas law with molar mass 28.97 g/mol at 293.15 K: 1.2043 kg/m³. Then √(1.40 × 101 325 / 1.204) = 343.2 m/s. This is a computation; we have not measured it.",
+  "tr": "الكثافة من قانون الغاز المثالي بكتلة مولية 28.97 g/mol عند 293.15 K: 1.2043 kg/m³. ثم √(1.40 × 101 325 / 1.204) = 343.2 m/s. هذا حساب؛ لم نقسه."
+ },
+ "69892403bdf1": {
+  "src": "Look at the lower row. Somewhere the bars stand shoulder to shoulder, and half a wavelength further on they stand far apart. Why? Here the displacement is along the line, so neighbouring particles can come closer together or move further apart. Two particles that rest \\(\\mathrm{d}X\\) apart are found at \\(X + \\xi(X)\\) and \\(X + \\mathrm{d}X + \\xi(X + \\mathrm{d}X),\\) a distance \\(\\mathrm{d}X\\,(1 + \\partial\\xi/\\partial X)\\) apart. The material between them is the same, so its density changes in inverse proportion:",
+  "tr": "انظر إلى الصف الأسفل. في موضعٍ تقف الأعمدة كتفًا إلى كتف، وبعد نصف طول موجة تتباعد كثيرًا. لماذا؟ هنا الإزاحة على امتداد الخط، فيمكن للجسيمات المتجاورة أن تتقارب أو تتباعد. جسيمان بينهما عند السكون \\(\\mathrm{d}X\\) نجدهما عند \\(X + \\xi(X)\\) و\\(X + \\mathrm{d}X + \\xi(X + \\mathrm{d}X),\\) أي على بُعد \\(\\mathrm{d}X\\,(1 + \\partial\\xi/\\partial X)\\) المادة بينهما هي نفسها، فتتغير كثافتها بالتناسب العكسي:"
+ },
+ "ad63e5d3bfec": {
+  "src": "A wave carries energy without carrying matter: in the stadium the effort of standing up travels round the stands while the spectators stay put. To count that energy on the string we take one piece, of mass \\(\\mu\\,\\mathrm{d}X.\\) Its kinetic energy is the work needed to bring it from rest to the velocity \\(u,\\)",
+  "tr": "تحمل الموجة الطاقة دون أن تحمل المادة: في الملعب يدور جهد الوقوف حول المدرجات بينما يبقى المتفرجون في أماكنهم. لنعدّ هذه الطاقة على الوتر نأخذ قطعة واحدة كتلتها \\(\\mu\\,\\mathrm{d}X.\\) طاقتها الحركية هي الشغل اللازم لنقلها من السكون إلى السرعة \\(u,\\)"
+ },
+ "450be9c7a8c4": {
+  "src": "Its potential energy comes from being stretched by its tilt. A piece of rest length \\(\\mathrm{d}X\\) tilted to the slope \\(\\partial\\xi/\\partial X\\) is \\(\\mathrm{d}X\\sqrt{1 + (\\partial\\xi/\\partial X)^2} \\approx \\mathrm{d}X\\,[1 + \\tfrac12(\\partial\\xi/\\partial X)^2]\\) long, and the tension does the work \\(F\\) times that extra length to stretch it. Per unit length, then,",
+  "tr": "وطاقتها الكامنة تأتي من أن ميلها يمطّها. قطعة طولها عند السكون \\(\\mathrm{d}X\\) مائلة بالميل \\(\\partial\\xi/\\partial X\\) طولها \\(\\mathrm{d}X\\sqrt{1 + (\\partial\\xi/\\partial X)^2} \\approx \\mathrm{d}X\\,[1 + \\tfrac12(\\partial\\xi/\\partial X)^2]\\) والشد يبذل شغلًا قدره \\(F\\) مضروبًا في ذلك الطول الزائد ليمطّها. إذن لكل وحدة طول"
+ },
+ "8395d3e454cd": {
+  "src": "Where does this energy go? Multiply the wave equation \\(\\mu\\,\\partial^2\\xi/\\partial t^2 = F\\,\\partial^2\\xi/\\partial X^2\\) by \\(\\partial\\xi/\\partial t.\\) The left side is the rate of change of the kinetic term,",
+  "tr": "إلى أين تذهب هذه الطاقة؟ اضرب معادلة الموجة \\(\\mu\\,\\partial^2\\xi/\\partial t^2 = F\\,\\partial^2\\xi/\\partial X^2\\) في \\(\\partial\\xi/\\partial t.\\) الطرف الأيسر هو معدل تغير الحد الحركي،"
+ },
+ "644363667402": {
+  "src": "and on the right side the product rule gives",
+  "tr": "وفي الطرف الأيمن تعطي قاعدة الضرب"
+ },
+ "1beb23625807": {
+  "src": "Collecting the time derivatives on one side, we find a local conservation law, of the same shape as the continuity equation for electric charge:",
+  "tr": "بجمع المشتقات الزمنية في طرف واحد نجد قانون حفظ موضعيًّا، له شكل معادلة الاستمرارية للشحنة الكهربائية نفسه:"
+ },
+ "a68cfb81119d": {
+  "src": "\\(P\\) is the power flowing past the point \\(X,\\) in watts: the energy of a piece of string changes only by flowing in at one end or out at the other. For a wave moving to the right, (3) gives \\(\\partial\\xi/\\partial X = -u/v,\\) so \\(P = (F/v)\\,u^2 = \\mu v\\,u^2 \\ge 0.\\) The energy flows in the direction of travel at every instant. The same substitution shows that the two terms of (13) are equal at every point and every moment. This is strange at first sight. A mass on a spring trades kinetic for potential energy, but a particle of the travelling wave, at the top of its swing, is at rest and lies on a flat piece of string, so it has neither. Its energy has not vanished. It has moved on to its neighbour. To average over a period we need the average of \\(\\cos^2,\\) and that follows without any integral: \\(\\cos^2\\) and \\(\\sin^2\\) are the same curve shifted by a quarter period, and their sum is always 1, so each averages to \\(\\tfrac12.\\) Then \\(u^2 = A^2\\omega^2\\cos^2(kX - \\omega t)\\) averages to \\(\\tfrac12 A^2\\omega^2,\\) and",
+  "tr": "\\(P\\) هي القدرة المارّة بالنقطة \\(X,\\) بالواط: طاقة قطعة من الوتر لا تتغير إلا بدخولها من طرف أو خروجها من الآخر. لموجة متحركة إلى اليمين تعطي (3) \\(\\partial\\xi/\\partial X = -u/v,\\) ومن ثَمّ \\(P = (F/v)\\,u^2 = \\mu v\\,u^2 \\ge 0.\\) تنساب الطاقة في اتجاه الانتشار في كل لحظة. والتعويض نفسه يبيّن أن حدَّي (13) متساويان عند كل نقطة وكل لحظة. وهذا غريب للوهلة الأولى. فالكتلة على نابض تبادل الطاقة الحركية بالكامنة، أما جسيم الموجة المتحركة فيكون في أعلى اهتزازه ساكنًا وعلى قطعة مستوية من الوتر، فليس له هذه ولا تلك. طاقته لم تختفِ. لقد انتقلت إلى جاره. وللمتوسط على دور نحتاج إلى متوسط \\(\\cos^2,\\) وهو يأتي دون أي تكامل: \\(\\cos^2\\) و\\(\\sin^2\\) منحنى واحد أُزيح بربع دور، ومجموعهما دائمًا 1، فمتوسط كلٍّ منهما \\(\\tfrac12.\\) إذن متوسط \\(u^2 = A^2\\omega^2\\cos^2(kX - \\omega t)\\) هو \\(\\tfrac12 A^2\\omega^2,\\) و"
+ },
+ "85ad48b32cfb": {
+  "src": "The energy travels at the wave speed, and the power grows with the square of both the amplitude and the frequency: double the frequency at the same amplitude and the string carries four times the power. For a rod, put \\(\\rho S\\) in place of \\(\\mu\\) and \\(ES\\) in place of \\(F,\\) and the result is the same.",
+  "tr": "تسير الطاقة بسرعة الموجة، وتنمو القدرة مع مربع السعة ومربع التردد معًا: ضاعف التردد بالسعة نفسها يحمل الوتر أربعة أضعاف القدرة. وللقضيب ضع \\(\\rho S\\) مكان \\(\\mu\\) و\\(ES\\) مكان \\(F,\\) والنتيجة هي نفسها."
+ },
+ "16c5b07bc4e5": {
+  "src": "<span class=\"psub__n\">6.1</span>The same equation from a Lagrangian",
+  "tr": "<span class=\"psub__n\">6.1</span>المعادلة نفسها من لاغرانجي"
+ },
+ "1400cf62c679": {
+  "src": "We can reach the wave equation a second way, from the two energies alone. The Lagrangian per unit length is kinetic minus potential energy, \\(\\mathcal{L} = \\tfrac12\\mu\\,\\xi_t^2 - \\tfrac12 F\\,\\xi_X^2,\\) where a subscript means a partial derivative. The motion makes the action \\(S = \\iint \\mathcal{L}\\,\\mathrm{d}X\\,\\mathrm{d}t\\) stationary. Change the motion by a small \\(\\delta\\xi\\) that vanishes at the borders of the region and of the time interval, and integrate each term by parts:",
+  "tr": "يمكننا بلوغ معادلة الموجة بطريق ثانٍ، من الطاقتين وحدهما. كثافة اللاغرانجي لكل وحدة طول هي الطاقة الحركية ناقص الكامنة، \\(\\mathcal{L} = \\tfrac12\\mu\\,\\xi_t^2 - \\tfrac12 F\\,\\xi_X^2,\\) حيث يدل الدليل السفلي على مشتقة جزئية. الحركة تجعل الفعل \\(S = \\iint \\mathcal{L}\\,\\mathrm{d}X\\,\\mathrm{d}t\\) مستقرًّا. غيّر الحركة بمقدار صغير \\(\\delta\\xi\\) ينعدم على حدود المنطقة وفترة الزمن، وكامل كل حد بالتجزئة:"
+ },
+ "cf382415cd3c": {
+  "src": "This can vanish for every \\(\\delta\\xi\\) only if \\(\\mu\\,\\xi_{tt} = F\\,\\xi_{XX},\\) which is equation (5) again.",
+  "tr": "لا ينعدم هذا لكل \\(\\delta\\xi\\) إلا إذا كان \\(\\mu\\,\\xi_{tt} = F\\,\\xi_{XX},\\) وهي المعادلة (5) من جديد."
+ },
+ "264b7f18542c": {
+  "src": "Because the solution (1) is known exactly, nothing has to be solved step by step. The sine and cosine of \\(kX\\) for every particle, and of the phase \\(\\omega t\\) at 3600 points of a period, were computed once on Kaggle and stored, together with \\(k,\\) \\(\\omega,\\) \\(T\\) and the cap of Section 5. In each frame your browser reads these tables and combines them, \\(\\sin(kX-\\omega t) = \\sin kX\\cos\\omega t - \\cos kX\\sin\\omega t.\\) Between the points of the phase table it interpolates linearly, which is off by at most \\(4\\times10^{-7}\\) in the sine. No error builds up in the shape of the wave. The one quantity carried from frame to frame is the phase of the source,",
+  "tr": "لأن الحل (1) معروف بالضبط، لا حاجة إلى حلّ أي شيء خطوة بخطوة. جيب وجيب تمام \\(kX\\) لكل جسيم، وللطور \\(\\omega t\\) عند 3600 نقطة من الدور، حُسبت مرة واحدة على Kaggle وخُزّنت، مع \\(k,\\) و\\(\\omega,\\) و\\(T\\) والحد المذكور في القسم 5. في كل إطار يقرأ متصفحك هذه الجداول ويركّبها، \\(\\sin(kX-\\omega t) = \\sin kX\\cos\\omega t - \\cos kX\\sin\\omega t.\\) وبين نقاط جدول الطور يستكمل خطيًّا، بخطأ لا يتجاوز \\(4\\times10^{-7}\\) في الجيب. لا يتراكم أي خطأ في شكل الموجة. الكمية الوحيدة المحمولة من إطار إلى إطار هي طور المصدر،"
+ },
+ "5a5cfe89a52f": {
+  "src": "In each frame the page reads or combines, for every one of the \\(N\\) particles, the rest position \\(X_i = i \\cdot 640/(N - 1),\\) the phase, \\(\\xi\\) and \\(u\\) for the upper row, and the displacement, position, velocity, density (10) and shading for the lower row. Each number is written into the page’s data store at the line that computes it. The <em>Data</em> panel reads it from there and recomputes nothing.",
+  "tr": "في كل إطار تقرأ الصفحة أو تركّب، لكل واحد من الجسيمات \\(N\\) موضع السكون \\(X_i = i \\cdot 640/(N - 1),\\) والطور، و\\(\\xi\\) و\\(u\\) للصف الأعلى، والإزاحة والموضع والسرعة والكثافة (10) والتظليل للصف الأسفل. يُكتب كل عدد في مخزن بيانات الصفحة عند السطر الذي يحسبه. ولوحة <em>البيانات</em> تقرؤه من هناك ولا تعيد حساب شيء."
+ },
+ "66da477bba7d": {
+  "src": "Measured in headless Chromium, the canvas is \\(1030 \\times 515\\) px in a \\(1440\\ \\mathrm{px}\\) wide window, so \\(s = 1.541,\\) and \\(356 \\times 374\\) px on a \\(390\\ \\mathrm{px}\\) wide phone, so \\(s = 0.4875.\\) The rest line of the upper row, \\(y_\\mathrm{T},\\) lies at \\(30\\,\\%\\) of the canvas height and the lower row at \\(77\\,\\%.\\) A transverse particle is drawn at height \\(y_\\mathrm{T} - s\\,\\xi,\\) with a minus sign because screen \\(y\\) points down.",
+  "tr": "مقيسةً في Chromium بلا واجهة، تكون لوحة الرسم \\(1030 \\times 515\\) px في نافذة عرضها \\(1440\\ \\mathrm{px}\\)، فيكون \\(s = 1.541,\\) وتكون \\(356 \\times 374\\) px على هاتف عرضه \\(390\\ \\mathrm{px}\\)، فيكون \\(s = 0.4875.\\) ويقع خط السكون للصف العلوي، \\(y_\\mathrm{T},\\) عند \\(30\\,\\%\\) من ارتفاع لوحة الرسم، والصف السفلي عند \\(77\\,\\%.\\) والجسيم المستعرض يُرسم عند الارتفاع \\(y_\\mathrm{T} - s\\,\\xi,\\) بإشارة سالبة لأن محور \\(y\\) في الشاشة يتجه نحو الأسفل."
  }
 }

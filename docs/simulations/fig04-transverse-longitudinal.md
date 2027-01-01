@@ -413,3 +413,12 @@ At Numa's request ("the screen is too big") the figures of every simulation were
 **After the audit of 26 December 2026.** Also still computed in the browser: the positions of the crest and compression
 triangles, ((π/2 + ωt)/k) mod λ and ((π + ωt)/k) mod λ, from the stored k. A refused or slow file now empties the figure and
 the panel's numbers, and the panel marks the values read from files as "stored run".
+
+## Note rewritten in Numa's voice (27 December 2026)
+
+Model: the voice sample for Fig. 3 (in the project's files, not in the repository), which replaces the Taylor voice of
+`notes/STANDARD.md` for this note. The nine sections, four figures, two exercises and the equation numbers (1) to (17) are
+unchanged. New in the text: the bead-row setup at rest and when shaken (§1), formula (1) derived from the delay X/v (§2),
+the sideways pull and the adiabatic step written out (§4), the kinetic energy and the conservation law derived step by step,
+and §6.1, the wave equation from a Lagrangian (§6). §7 says which tables come from Kaggle. The walkthrough changed in its
+intro and in one sentence of the clock step; its quoted code is as before. German and Arabic were updated with it.
