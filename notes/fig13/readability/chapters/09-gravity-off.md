@@ -37,11 +37,11 @@ the angular momentum of the whole pendulum about the pin is fixed, folding costs
 that energy cannot fold the elbow at all. The elbow then rocks back and forth like a ball rolling in a valley that is too
 deep to climb out of.
 
-Far outside the eye (chapter 7) a strike carries ten or a hundred times the 39.2 J that gravity can hold as height energy. One expects
-every such strike to be regular, and nearly all are. Yet two bright streaks run out to the edge of the sheet. This chapter
-shows that they are the strikes that carry just enough energy to fold the elbow, and that they stand at exactly 60° from a
-**pure spin** for two equal rods. A pure spin is a strike that turns the straight pendulum as one stick, with no bend of the
-elbow at the start (chapter 8: $Y = 0$, $p_\Delta = 0$).
+Now to a puzzle. Far outside the eye (chapter 7) a strike carries ten or a hundred times the 39.2 J that gravity can hold as
+height energy. We would expect every such strike to be regular, and nearly all are. Yet two bright streaks run out to the edge
+of the sheet. We show that they are the strikes that carry just enough energy to fold the elbow, and that they stand at exactly
+60° from a **pure spin** for two equal rods. A pure spin is a strike that turns the straight pendulum as one stick, with no
+bend of the elbow at the start (chapter 8: $Y = 0$, $p_\Delta = 0$).
 
 ## 9.2 The model: the pendulum on an air-hockey table
 

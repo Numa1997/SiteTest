@@ -370,3 +370,13 @@ $\tan\theta_m$ and $\theta_1$. Still done in the browser: the drawing points $P$
 $\Delta\varphi$, the two $\cos^2$ intensities (the solid curve and the dashed curve over stored path differences), the fringe
 spacing and the wavelet arcs. Storing the intensities for every setting would be about 240 million numbers for the dashed
 curve alone, so they stay. A missing or altered file empties the panel's numbers as well as the figure.
+
+## Rewrite in Numa's writing voice · 27 December 2026
+
+The lecture note and the walkthrough prose were rewritten in Numa's own voice (we, the aim stated first, what happens before any formula,
+a puzzle and its answer). For this figure that voice replaces the Taylor voice of `notes/STANDARD.md`. Section titles, figures, equation
+numbers (1) to (13), references, code and mathematics are unchanged. Section 5 now has six subsections (5.1 to 5.6): the cork in a water
+bath, one wave on its way, the sum, why we square, the energy puzzle, and from directions to places on a screen. It adds the derivation of
+the spring energy and one unnumbered display for the travelling wave E(L, t). German and Arabic were regenerated from the new English.
+Line numbers quoted elsewhere in this file refer to the page before the rewrite where they point into the note.
+

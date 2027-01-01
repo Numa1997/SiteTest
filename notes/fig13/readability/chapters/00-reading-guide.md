@@ -22,16 +22,19 @@ Cold read (12 Dec): abstract says "chaotic by the glow" (v > 0.5, v defined) ins
 
 ## Abstract
 
-Fig. 13 shows a hundred double pendulums, each hanging still and struck once. A cell's place is the strike it received;
-the drawing inside is the path of its tip. Behind them glows a map of 921 600 more strikes, each watched for 6.67 s beside
-a twin started $10^{-4}$ rad apart: bright where the twins soon drift apart. A strike counts as **chaotic by the glow**
-when its glow value $v$, a measure from 0 to 1 of how far apart the twins were on average over the watch, is above one
-half. The glow has the shape of an eye. Its dark pupil holds the strikes below 9.8 J, too weak to throw the lower rod over
-the top; on this short map none of them is chaotic by the glow. Between 29.4 J, enough to raise the upper rod straight up ($2U_1$), and 39.2 J, enough to raise
-both ($2U_1 + 2U_2$), 64 % are: there a rod can go over the top, but gravity still decides which way. Two bright streaks mark the strikes that carry just enough energy to fold the elbow
-through; strikes close to that border, on either side, linger with the elbow almost folded, and there gravity decides
-what they do. The eye leans 22.5° because the rods are tied. Longer watches, the window map to 958 s and the disc
-map to 3900 s, show calm islands in a chaotic sea.
+Our aim is simple to say. We hang a double pendulum at rest, strike it once, and ask what we can know about its motion
+afterwards. Fig. 13 does this a hundred times over: a cell's place is the strike it received, and the drawing inside is the path
+of the tip. Behind the drawings glows a map of 921 600 further strikes, each watched for 6.67 s beside a twin that started
+$10^{-4}$ rad apart. Where the two soon drift apart, the map is bright. We call a strike **chaotic by the glow** when its glow
+value $v$, a number from 0 to 1 that says how far apart the twins were on average, is above one half.
+
+The result is quite beautiful: the glow has the shape of an eye. Its dark pupil holds the strikes below 9.8 J, which are too
+weak to throw the lower rod over the top, and on this short map none of them is chaotic by the glow. Between 29.4 J, enough to
+raise the upper rod straight up ($2U_1$), and 39.2 J, enough to raise both ($2U_1 + 2U_2$), 64 % are. There a rod can go over
+the top, but gravity still decides which way. Two bright streaks mark the strikes that carry just enough energy to fold the
+elbow through; on either side of that border the elbow lingers almost folded, and gravity decides what happens next. The eye
+leans by 22.5° because the two rods are tied to each other. Longer watches, the window map to 958 s and the disc map to
+3900 s, show calm islands in a chaotic sea. All of these numbers come from computations, not from a pendulum on a bench.
 
 ## 0.1 The picture
 
@@ -43,8 +46,9 @@ hall, each where its pendulum hangs: that plan is Fig. 13. Where a photograph li
 what its lamp wrote tells you what the pendulum then did. Some lamps write a clean ring, some a rosette with a fixed number of lobes, a few a
 scribble that never repeats.
 
-Behind the lamps lies a second picture, made with many more pendulums and a different question: not "what does it draw"
-but "would its twin, tapped almost alike, draw the same". That picture glows in the shape of an eye.
+Behind the lamps lies a second picture, made with many more pendulums, and it asks another question. It does not ask "what
+does this pendulum draw" but "would its twin, tapped almost alike, draw the same". This second picture is the one that glows in
+the shape of an eye, and most of our story is spent finding out why.
 
 The picture of spirographs across a sheet of strikes, and the twin-distance map behind it, are the idea of **2swap**, the
 author of the video "Double Pendulums are Chaoticn't" (2025), 7:08 to 7:20 (the time stamp as the page cites it; not checked), made with the open-source
@@ -54,11 +58,12 @@ renderer swaptube (Fact: page sec. 14). The derivations and the measurements in 
 
 **Strike a hanging double pendulum once. When can you predict what it does, and why?**
 
-Every chapter answers one step of it. Chapters 1 to 4 build the tools: the machine and its equations (1), the strike and
-the sheet of strikes (2), the gentle swings, regular in the linear picture, and where that picture stops being true (3), and the space of all states in which order
-and chaos can be told apart (4). Chapters 5 to 10 read the eye; 11 to 14 follow the drawings to a closed orbit, the
-butterfly, and catch it with a motor; 15 to 20 watch the strikes for up to an hour; 21 lists what is still open.
-Appendix A says how the pictures are computed, B what every mark on every figure means, C where every outside fact comes from.
+We answer it one step at a time. Chapters 1 to 4 build the tools: the machine and its equations (1), the strike and
+the sheet of strikes (2), the gentle swings, which are regular as long as a linear picture holds, and where that picture fails
+(3), and the space of all states, in which order and chaos can be told apart (4). Chapters 5 to 10 then read the eye. Chapters
+11 to 14 follow the drawings to a closed orbit, the butterfly, and catch it with a motor. Chapters 15 to 20 watch the strikes
+for up to an hour, and chapter 21 says honestly what we have not settled. Appendix A says how the pictures are computed,
+appendix B what every mark on every figure means, and appendix C where every outside fact comes from.
 
 ## 0.3 How to read this story
 
