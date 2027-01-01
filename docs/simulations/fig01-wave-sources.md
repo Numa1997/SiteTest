@@ -381,3 +381,13 @@ inherits a rhythm from the slider's steps.
 **After the audit of 26 December 2026.** A refused file now empties the field instead of leaving the last wavelength moving,
 and the page skips a stored run whose live check failed. The browser still sums the stored rings over the sources (storing
 the summed field for every placement of the sources is not possible).
+
+## The note in the owner's voice · 27 December 2026
+
+The note's prose was rewritten in the voice of the owner's lab reports ("we", the aim first, a puzzle raised and then answered),
+with every step shown where a result was only quoted before: the wave equation (1) from a small square of a stretched sheet (§2),
+the ring equation (3) from a circular band and its far field from u = w/√r (§3), the two-source sum (9) from the two phasors (§5),
+the geometric series of (12) and the head start s sin θ (§6), and the extra path D²/(8r) behind (15) (§7). §2 also states the metre
+scale of the stored model (1 px = 0.5 mm), and §9 says which numbers are computed and which measured. Equations (1)–(19), figures,
+exercises, references, page code and the walkthrough are unchanged, and so are the line numbers. German and Arabic were made with
+`tools/i18n/fill.py` (tables in `notes/fig01/voice/`) and `tools/i18n/build.py`.
