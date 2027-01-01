@@ -36,6 +36,9 @@ hand passes the shoulder and goes out again on the other side. A double pendulum
 elbow folds through, the tip passes through (or near) the pin and draws one loop, a **lobe**. If the elbow never folds
 through, the tip never comes in, and it draws a **ring**.
 
+So far we have asked whether two twins stay together. We now return to the drawings themselves, the lamps in the hall, and
+ask what decides their shape.
+
 ## 11.2 Where the tip is
 
 Use the complex position of chapter 2 ({2:tip}): $\zeta = y + i\,x$, real axis pointing down, imaginary axis to the right. A

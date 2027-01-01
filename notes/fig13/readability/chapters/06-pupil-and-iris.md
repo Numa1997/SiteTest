@@ -25,12 +25,12 @@ with just about the energy the ridge costs, it creeps up to the top almost stopp
 whether it goes over or comes back. Throw it a hundred times in this middle range and you will not predict a single
 outcome.
 
-The double pendulum has two such ridges: each rod can be sent over the top. The glow map of chapter 5 shows the result. In
-the middle of the window there is a dark patch, the **pupil**; around it a bright ring; far out the map is dark again except
-for two thin streaks. Section 6.4 names the inner part of the bright ring, the strikes from 9.8 to 39.2 J, the **iris**; the
-brightness itself reaches a little further out. The whole shape, pupil, iris and streaks, is what this story calls **the eye**. It is a
-shape seen on every map of the window, never the name of a set of data. This chapter explains the pupil and the iris by the
-costs of the two ridges; chapter 7 explains why the eye leans; chapter 9 explains the streaks.
+The double pendulum has two such ridges, since each of its rods can be sent over the top. Look at the glow map of chapter 5
+and you see the result. In the middle of the window there is a dark patch, the **pupil**; around it a bright ring; far out the
+map is dark again except for two thin streaks. Section 6.4 names the inner part of the bright ring, the strikes from 9.8 to
+39.2 J, the **iris**; the brightness itself reaches a little further out. We call the whole shape, pupil, iris and streaks,
+**the eye**. It is a shape seen on every map of the window, never the name of a set of data. Our aim here is to explain the
+pupil and the iris by what the two ridges cost. The lean of the eye comes in chapter 7 and the streaks in chapter 9.
 
 In pictures: the eye station "One strike, one point", steps 3 ("energy") and 4 ("iris"), and its graph "How much of each
 energy is chaotic", which draws the ellipse of any pinned energy on the eye.

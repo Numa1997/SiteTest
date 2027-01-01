@@ -12,10 +12,19 @@
 | Brief & lessons | [notes/fig15/BRIEF.md](../../notes/fig15/BRIEF.md), [notes/fig15/LESSONS.md](../../notes/fig15/LESSONS.md) |
 | Catalog entry | [public/scripts/catalog.js](../../public/scripts/catalog.js) (`id: 'resonant-tunnelling'`, `fig: 15`, `field: 'quantum'`) |
 
-An electron wave packet meets two thin barriers in three dimensions: two walls, two discs (radius 2, 4, 6) or two
-spherical shells (radii 3 and 5.5), and each barrier alone. Barrier height `V₀ = 2`, thickness `d = 1`, centres `s = 2.5`
-apart; the pair resonates at `E = 0.735` (`Γ = 0.0704`, `τ = 14.2`). The figure continues Fig. 14: same method, grid and look.
-**The page plays stored 3D runs computed on Kaggle's GPUs; it computes nothing else.**
+An electron wave packet meets thin barriers in three dimensions: walls, discs or spherical shells, one to ten in a row, with
+several heights, thicknesses, spacings and radii, a short or a long packet, and a voltage across two walls or two discs.
+3,697 stored runs (generation 2026-11-18, see "The corrected generation"). The running example is two walls of height `V₀ = 2`,
+thickness `d = 1`, centres `s = 2.5` apart, which resonate at `E = 0.735` (`Γ = 0.0704`, `τ = 14.2`).
+**The page plays stored runs computed on Kaggle; it computes nothing else.** The sections "What was computed", "What the reader
+sees" and "Measured" below describe the first batch of 2026-11-13 where they give run counts and grids.
+
+Note on the drawn runs: kept first-batch runs absorb waves beyond |x| = 38.4, recomputed (x, ρ) runs beyond 76.8, rebuilt wall
+runs not at all, while Fig. 15b shades |x| > 38.4 for all of them. For a rebuilt wall run the dashed "1D twin" is the same exact
+solution, and the caption of Fig. 15b says so. Fig. 15d draws `T_ref`.
+
+Lecture note: rewritten in the owner's voice on 27 December 2026 (section openings, abstract, reading notes); equations and
+numbers unchanged ([notes/fig15/voice_rewrite.py](../../notes/fig15/voice_rewrite.py)).
 
 ## What was computed
 

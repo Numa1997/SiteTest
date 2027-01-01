@@ -63,7 +63,7 @@
         <div class="sim__head">
             <p class="sim__num">Fig. 15 · quantum mechanics · 3D, computed on Kaggle GPUs</p>
             <h1>Resonant Tunnelling<span class="dot">.</span></h1>
-            <p class="sim__lede">One thin barrier lets a slow electron through only now and then. Put a second barrier just behind it, and at one energy the wave piles up in the gap between them, rings there, and leaks out through the far side. Here an electron wave packet meets such barriers in three dimensions. Choose their shape (walls, discs or spherical shells), how many stand in a row (one to ten), their height, thickness and spacing, the length of the packet, and a voltage across them. Every frame is from a full 3D solution of the Schrödinger equation, run on Kaggle's GPUs and stored. The page only plays the stored frames back.</p>
+            <p class="sim__lede">One thin barrier lets a slow electron through only now and then. Put a second barrier just behind it, and at one energy the wave piles up in the gap between them, rings there, and leaks out through the far side. Here an electron wave packet meets such barriers in three dimensions. Choose their shape (walls, discs or spherical shells), how many stand in a row (one to ten), their height, thickness and spacing, the length of the packet, and a voltage across them. The frames are solutions of the Schrödinger equation in three dimensions, computed on Kaggle and stored: full 3D grid runs where they passed a check, exact formulas for the other walls, and runs that use the symmetry about the flight axis for the other discs and for the shells. The page only plays the stored frames back.</p>
         </div>
 
         <div class="sim__grid">
@@ -479,7 +479,7 @@
             if (run.prof1d) { plot(pxc, ax, xs, b, INK, 1.2, [4, 3]); items.push(['exact 1D twin (walls)', INK, [4, 3]]); }
             items.push(['potential V(x), right scale', SLATE]);
             legend(pxc, ax, items);
-            document.getElementById('cap-px').textContent = run.prof1d ? 'walls separate: the two must agree' : h.spec.shape === 'flat' ? 'this wall is built from the exact 1D solution itself' : 'no 1D twin for ' + (h.spec.shape === 'coin' ? 'discs' : 'shells');
+            document.getElementById('cap-px').textContent = run.prof1d && run.rec.status !== 'rebuilt' ? 'walls separate: the two must agree' : run.prof1d ? 'rebuilt wall: both curves are the same exact solution' : h.spec.shape === 'flat' ? 'this wall is built from the exact 1D solution itself' : 'no 1D twin for ' + (h.spec.shape === 'coin' ? 'discs' : 'shells');
         }
         function regionNames(s) {
             if (s.shape === 'shell') return s.N > 1 ? [['core', 'inside the inner shell', SLATE], ['gap', 'between the shells', WINE], ['out', 'outside', MUT]] : [['core', 'inside the shell', WINE], ['out', 'outside', MUT]];
@@ -638,7 +638,7 @@
             ds.var('E', [], 'float', { symbol: 'E', long_name: 'mean kinetic energy of the packet', computed_in: 'run header', digits: 3 });
             ds.var('k0', [], 'float', { symbol: 'k₀', units: '1/a', long_name: 'mean wave number', computed_in: 'drawFrame()', formula: '√(2E)', digits: 4 });
             ds.var('view', [], 'str', { symbol: 'view', long_name: 'what lifts the sheet', computed_in: 'control' });
-            ds.var('gain', [], 'float', { symbol: 'gain', long_name: 'height of the sheet: the start peak is drawn at this height', computed_in: 'control', digits: 0 });
+            ds.var('gain', [], 'float', { symbol: 'gain', long_name: 'height of the sheet: how many times the run’s largest |ψ| is drawn at height 1', computed_in: 'control', digits: 0 });
             ds.var('file', [], 'str', { symbol: 'file', long_name: 'the stored run file', computed_in: 'loadRun()' });
             ds.var('notebook', [], 'str', { symbol: 'notebook', long_name: 'the Kaggle notebook that computed it, and its version', computed_in: 'kaggle/index.json' });
             ds.var('sha_ok', [], 'bool', { symbol: 'SHA-256 ✓', long_name: 'the bytes matched their SHA-256 in the index', computed_in: 'rt3d-worker.js', source: 'crypto.subtle.digest on the bytes as they arrived' });
@@ -678,7 +678,7 @@
             var txt = 'This run is <code>' + r.file + '</code>, ' + (r.notebook ? 'computed on Kaggle (' + r.notebook + ', version ' + r.version + ', solver at commit <code>' + r.commit.slice(0, 7) + '</code>) on a ' + h.box.join(' × ') + ' grid, ' + h.steps + ' steps in ' + h.wall.toFixed(0) + ' s. ' : (r.status === 'rebuilt' ? 'rebuilt exactly' : 'recomputed') + ' on Kaggle in the correction of 15 November 2026 (' + r.method + '), written at the stored frame times and output grid; it replaces the run of ' + (r.parent ? r.parent.notebook : 'the earlier generation') + (r.T_old != null ? ', which failed the check against it. ' : ', whose stored index held no transmission to check. ')) +
                 'Its SHA-256 matched the index (a file that does not match is not played).' + ' The page interpolates between its ' + h.n + ' stored frames and computes nothing else. ' + IDX.runs.length + ' runs are stored in all.';
             if (r.status) txt += ' Reference T = ' + (r.T_ref != null ? r.T_ref.toFixed(4) : '—') + (r.T_old != null ? '; the earlier run gave ' + r.T_old.toFixed(4) + ' (' + (r.gate ? 'inside' : 'outside') + ' the gate of 0.005 or 1 %)' : '; the earlier shell runs stored no transmission to compare') + (r.status === 'kept' ? '; the earlier run is kept and played here.' : '.') + (r.T_unc != null ? ' At the end of the reference run ' + r.T_unc.toFixed(4) + ' of the probability was still inside the structure' + (r.provisional ? ', more than 0.005, so this value is provisional.' : '.') : '');
-            if (r.twin) txt += ' Walls separate, so the run carries its exact 1D twin; the two differ by at most ' + r.twin.sep_check_max.toExponential(1) + ' of the peak.';
+            if (r.twin && r.status !== 'rebuilt') txt += ' Walls separate, so the run carries its exact 1D twin; the two differ by at most ' + r.twin.sep_check_max.toExponential(1) + ' of the peak.';
             document.getElementById('src-t').innerHTML = ' ' + txt;
         }
         function writeFrameStore() {
@@ -742,7 +742,7 @@
             locate: function () { return null; },
             round: { time: 't', label: function () { return 'one run, ' + (run ? run.head.n : 0) + ' frames to t = ' + (run ? run.C.t[run.C.t.length - 1].toFixed(1) : '—'); },
                 length: function () { return run ? run.C.t[run.C.t.length - 1] : 10; }, columns: ['P_a', 'P_b', 'P_c', 'norm'] },
-            about: 'The frames are the 3D runs as Kaggle stored them: on the plane z = 0, half y ≥ 0, |ψ| and arg ψ as 8-bit levels of each frame’s own peak, 200 frames per run. Between two frames the page mixes them in the frame that turns at the packet energy (ψ = e^{−iEτ}[(1−s)ψ_f + s e^{iEΔt}ψ_{f+1}]); the region probabilities and the profile along x are mixed linearly. The sheet draws the stored half-plane and its mirror image y → −y, exact because every barrier and the start packet are symmetric about the flight axis. One scale per run. The file holds ψ in units of the start packet’s largest |ψ| (peak0 in the run’s header); Read values and the run’s largest |ψ| are multiplied by it, so they are ψ itself. The barriers are glass solids at their true place; they do not move. The potential drawn in Fig. 15b is the input of the run (its spec), not data. The current–voltage curve from the runs is integrated once, by file_rt3d2.py, and stored in the index.'
+            about: 'The frames are the 3D runs as Kaggle stored them: on the plane z = 0, half y ≥ 0, |ψ| and arg ψ as 8-bit levels of each frame’s own peak, 200 frames per run. Between two frames the page mixes them in the frame that turns at the packet energy (ψ = e^{−iEτ}[(1−s)ψ_f + s e^{iEΔt}ψ_{f+1}]); the region probabilities and the profile along x are mixed linearly. The sheet draws the stored half-plane and its mirror image y → −y, exact because every barrier and the start packet are symmetric about the flight axis. One scale per run. The file holds ψ in units of the start packet’s largest |ψ| (peak0 in the run’s header); Read values and the run’s largest |ψ| are multiplied by it, so they are ψ itself. The barriers are drawn as blocks as tall as their potential energy, at their true place in the plane; they do not move. The potential drawn in Fig. 15b is the input of the run (its spec), not data. The current–voltage curve from the runs is integrated once, by file_rt3d2.py, and stored in the index.'
         };
         /* Expand all / Collapse all (fold.js) also open and close the plain <details> boxes inside the lecture note */
         if (window.Fold) { var prevAll = Fold.onAll; Fold.onAll = function (open) { if (prevAll) prevAll(open); document.querySelectorAll('#paper details').forEach(function (d) { d.open = open; }); }; }

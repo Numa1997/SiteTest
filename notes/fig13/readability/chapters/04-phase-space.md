@@ -34,6 +34,9 @@ in which the state moves. This space of states is called **phase space**. This c
 the rest of the story uses: where a motion can go (§4.2), what the flow keeps (§4.3), how to see a four-dimensional motion
 on a flat page (§4.4–4.5), and what calm and wild motion look like there (§4.6–4.8). One picture per idea.
 
+The two rhythms of chapter 3 do not survive a hard strike, so we need a way of looking at a motion that does not assume
+them. That is what the map of states gives us.
+
 ## 4.2 The flow and the floor
 
 Write Hamilton's equations (1.14) as one equation for the state:

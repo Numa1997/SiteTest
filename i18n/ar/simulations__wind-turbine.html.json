@@ -11,6 +11,10 @@
   "src": "25.30 kWh",
   "tr": "25.30 kWh"
  },
+ "0596ea1cf8c0": {
+  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle, a free computing service, with the steps below and are stored five times a second; your browser fetches the one you ask for and fills in the samples between with a cubic curve. We compared this filling-in with a direct computation at 50 samples a second: the rotor speed differs by at most 0.0046 rpm. The four built-in curves of the panel are stored too, at all 6 001 samples; only a curve that you change yourself is still solved in your browser.",
+  "tr": "كما في الشكل 9، لا يُكامَل شيء أثناء مشاهدتك. الريح دالّة معلومة في الزمن، فالضغط على <em>حلّ</em> يحدّد التشغيل كلّه. حُسبت تشغيلات كلّ وضع للمنزلقات مرّةً واحدة على Kaggle، وهي خدمة حوسبة مجانية، بالخطوات أدناه، وهي مخزّنة خمس مرّات في الثانية؛ يجلب متصفّحك ما تطلبه ويملأ العيّنات بينها بمنحنى تكعيبي. وقارنّا هذا الملء بحساب مباشر بخمسين عيّنة في الثانية: تختلف سرعة الدوّار بما لا يزيد على 0.0046 دورة/دقيقة. ومنحنيات اللوحة الأربعة المدمجة مخزّنة أيضًا، بعيّناتها الـ6 001 كلّها؛ ولا يُحلّ في متصفّحك إلا منحنى تغيّره بنفسك."
+ },
  "086f7510df4e": {
   "src": "This page uses an empirical fit to measured rotor curves due to Heier, with the blades at zero pitch,",
   "tr": "تستعمل هذه الصفحة ملاءمةً تجريبيةً لمنحنياتٍ مَقيسة لدوّارات، تعود إلى هاير، وزاويةُ خطوة الشفرات فيها صفر،"
@@ -30,6 +34,10 @@
  "0c8b214ca8c5": {
   "src": "The turbine of this page has blades 40 m long. Their tips sweep a disc of radius \\(R\\) and area \\(\\pi R^2 = 5027\\ \\mathrm{m^2}\\), about 70 % of a football pitch. At its leisurely-looking 15 turns per minute, an angular speed \\(\\omega = 1.57\\ \\mathrm{rad/s}\\), the tips move at \\(\\omega R = 62.8\\ \\mathrm{m/s}\\), over 220 km/h. The wind pushes on the blades and makes the rotor turn; a generator in the nacelle brakes the rotor and turns the work of that braking into electrical energy.",
   "tr": "لعنفة هذه الصفحة شفراتٌ طولها 40 m. تمسح أطرافها قرصًا نصف قطره \\(R\\) ومساحته \\(\\pi R^2 = 5027\\ \\mathrm{m^2}\\)، أي نحو 70 % من ملعب كرة قدم. وعند 15 دورة في الدقيقة، وهي سرعة تبدو هادئة، أي سرعة زاوية \\(\\omega = 1.57\\ \\mathrm{rad/s}\\)، تتحرّك الأطراف بسرعة \\(\\omega R = 62.8\\ \\mathrm{m/s}\\)، أي أكثر من 220 km/h. تدفع الريح الشفرات فيدور الدوّار؛ ويكبح مولّدٌ في حجرة الآلات (الناسِل) الدوّارَ، ويحوّل شغل هذا الكبح إلى طاقة كهربائية."
+ },
+ "0d8bf4b959da": {
+  "src": "The wind turns the rotor; the generator brakes it and turns that work into electricity. A controller decides how hard to brake: hold the rotor at one speed, or let it follow the wind. Two minutes of operation were computed beforehand for every setting of the sliders; the page fetches the one you set and plays it back.",
+  "tr": "تُدير الريح الدوّار؛ ويكبحه المولّد فيحوّل ذلك الشغل إلى كهرباء. ويقرّر متحكّم مقدار الكبح: أن يُبقي الدوّار على سرعة واحدة، أو أن يتركه يتبع الريح. وقد حُسبت دقيقتان من التشغيل مسبقًا لكل وضعٍ من أوضاع المنزلقات؛ فتجلب الصفحة الوضع الذي اخترته وتعرضه."
  },
  "12134ec6e890": {
   "src": "<span class=\"psec__n\">02</span>The power in the wind",
@@ -63,6 +71,14 @@
   "src": "Rotor speed",
   "tr": "سرعة الدوّار"
  },
+ "1b81d98be20d": {
+  "src": "A small speed error consequently obeys \\(J\\,\\delta\\dot\\omega\\approx-3K_{\\rm opt}\\omega_*\\,\\delta\\omega\\), whose solution dies away as \\(e^{-t/T}\\) with \\(T = J/(3K_{\\rm opt}\\omega_*)\\approx4.62\\) s at 8 m/s wind. That is the local picture. The global one follows from the net torque, which with \\(v = \\omega R/\\lambda\\) in (2) reads \\(\\tfrac12\\rho\\pi R^5\\omega^2\\left[c_p(\\lambda)/\\lambda^3 - c_{p,\\max}/\\lambda_\\text{opt}^3\\right]\\). The function \\(c_p(\\lambda)/\\lambda^3\\) is not monotone (it rises between \\(\\lambda = 2.4\\) and \\(4.3\\)), but it stays above its value at \\(\\lambda_\\text{opt}\\) for every \\(\\lambda\\) below \\(\\lambda_\\text{opt}\\) and below it for every \\(\\lambda\\) above, which we checked on a grid of step \\(10^{-4}\\). Above \\(\\lambda_\\text{opt}\\) this is automatic, because \\(c_p \\le c_{p,\\max}\\) while \\(\\lambda^3 > \\lambda_\\text{opt}^3\\); below, it is a property of this fit. This is a pleasant result: in steady wind, with the torque below its limit, the rotor returns to \\(\\lambda_\\text{opt}\\) from any start at which it is already turning. Too slow and the wind wins, too fast and the brake wins. (The code sets \\(c_p = 0\\) below \\(\\lambda = 0.05\\), so the page gives no torque at a standstill; the fit was not made for such slow running and says nothing about starting.) What the argument does not promise is the best capture in changing wind: the return takes a few relaxation times, and a gust shorter than that is over before the rotor has caught up.",
+  "tr": "وعليه يخضع الخطأ الصغير في السرعة للمعادلة \\(J\\,\\delta\\dot\\omega\\approx-3K_{\\rm opt}\\omega_*\\,\\delta\\omega\\)، التي يتلاشى حلّها مثل \\(e^{-t/T}\\) حيث \\(T = J/(3K_{\\rm opt}\\omega_*)\\approx4.62\\) s عند ريح 8 m/s. هذه هي الصورة المحلّية. أمّا الشاملة فتنتج من العزم المحصّل، الذي يساوي بعد وضع \\(v = \\omega R/\\lambda\\) في (2) المقدارَ \\(\\tfrac12\\rho\\pi R^5\\omega^2\\left[c_p(\\lambda)/\\lambda^3 - c_{p,\\max}/\\lambda_\\text{opt}^3\\right]\\). الدالّة \\(c_p(\\lambda)/\\lambda^3\\) ليست رتيبة (ترتفع بين \\(\\lambda = 2.4\\) و\\(4.3\\))، لكنها تبقى فوق قيمتها عند \\(\\lambda_\\text{opt}\\) لكلّ \\(\\lambda\\) دونها، وتحتها لكلّ \\(\\lambda\\) فوقها، وقد تحقّقنا من ذلك على شبكة خطوتها \\(10^{-4}\\). وفوق \\(\\lambda_\\text{opt}\\) هذا تلقائي، لأنّ \\(c_p \\le c_{p,\\max}\\) بينما \\(\\lambda^3 > \\lambda_\\text{opt}^3\\)؛ ودونها خاصيّة من خواصّ هذا التوفيق. وهذه نتيجة سارّة: في ريح منتظمة، وعزمٍ دون حدّه، يعود الدوّار إلى \\(\\lambda_\\text{opt}\\) من أيّ بداية يكون فيها دائرًا. إن كان أبطأ غلبت الريح، وإن كان أسرع غلب الكبح. (يضع البرنامج \\(c_p = 0\\) دون \\(\\lambda = 0.05\\)، فلا تعطي الصفحة عزمًا عند السكون؛ والتوفيق لم يُصنع لمثل هذا الدوران البطيء ولا يقول شيئًا عن الإقلاع.) وما لا يعد به الاستدلال هو أفضل التقاط في ريح متغيّرة: فالعودة تستغرق بضعة أزمنة استرخاء، والهبّة الأقصر من ذلك تنقضي قبل أن يلحق الدوّار."
+ },
+ "1b83e7b90983": {
+  "src": "Now we put both controllers into the same weather and see which one collects more. Figure 4 shows the page’s default wind, two minutes of turbulence around a mean of 8 m/s, built from sixteen sine waves between 0.005 and 0.5 Hz with amplitudes falling as \\(f^{-1/3}\\), and the two controllers’ responses to it.",
+  "tr": "والآن نضع المتحكّمين في الطقس نفسه ونرى أيّهما يجمع أكثر. يبيّن الشكل 4 ريح الصفحة الافتراضية، دقيقتين من الاضطراب حول متوسّط 8 m/s، مبنيّة من ست عشرة موجة جيبية بين 0.005 و0.5 Hz تتناقص سعاتها مثل \\(f^{-1/3}\\)، واستجابة المتحكّمين لها."
+ },
  "1de7062c2939": {
   "src": "15.2–16.1 rpm",
   "tr": "15.2–16.1 rpm"
@@ -78,6 +94,10 @@
  "22f32d163611": {
   "src": "Sometimes a constant speed is wanted: for a generator tied to the grid’s frequency, for quiet operation, or to stay away from a tower resonance. The controller then compares \\(\\omega\\) with a target \\(\\omega_\\text{ref}\\) and brakes harder the faster the rotor turns, adding a term that remembers past errors:",
   "tr": "تُطلب أحيانًا سرعة ثابتة: لمولّد مرتبط بتردّد الشبكة الكهربائية، أو لتشغيل هادئ، أو لتفادي رنين البرج. عندئذٍ يقارن المتحكّم \\(\\omega\\) بالقيمة المرجعية \\(\\omega_\\text{ref}\\)، ويكبح بشدّة أكبر كلّما دار الدوّار أسرع، ويضيف حدًّا يتذكّر الأخطاء الماضية:"
+ },
+ "26683b1e0411": {
+  "src": "Notice the two time dependences in (6). The wind \\(v(t)\\) depends on time through the weather alone. The generator torque is chosen by the controller from the measured speed \\(\\omega\\). The first is a drive, as in Fig. 9; the second is <em>feedback</em> (Figure 3), and it is the only thing we are free to design.",
+  "tr": "لاحظ الاعتمادين على الزمن في (6). الريح \\(v(t)\\) تعتمد على الزمن من خلال الطقس وحده. أمّا عزم المولّد فيختاره المتحكّم من السرعة المقيسة \\(\\omega\\). الأول دافع كما في الشكل 9؛ والثاني <em>تغذية راجعة</em> (الشكل 3)، وهو الشيء الوحيد الذي لنا أن نصمّمه."
  },
  "26c89350ac56": {
   "src": "No pitch control. Holding a speed, the blades stall as the wind rises, and that alone caps the power: at 15 rpm it peaks at 1.69 MW near 14.7 m/s. Following the wind, the generator reaches its torque limit at 12.8 m/s; in stronger wind it cannot brake harder, and the rotor speeds up until its blades lose torque (30.6 rpm at 14 m/s, tips at 128 m/s). Real turbines pitch their blades above their rated wind speed instead.",
@@ -115,6 +135,18 @@
   "src": "turbulent, σ = 1.5 m/s",
   "tr": "مضطربة، σ = 1.5 m/s"
  },
+ "349915840697": {
+  "src": "Hence the controller behaves like a spring with a damper that we are free to build: the integral term \\(K_i\\) is the spring that pulls the speed back, and \\(K_p\\), helped by the wind’s own slope, is the damper. Limits on the torque and a changing wind can take the rotor outside this approximation.",
+  "tr": "فالمتحكّم يتصرّف إذن كنابض مع مخمِّد لنا أن نبنيه كما نشاء: الحدّ التكاملي \\(K_i\\) هو النابض الذي يعيد السرعة، و\\(K_p\\)، ويعينه ميل الريح نفسه، هو المخمِّد. وقد تُخرج حدود العزم والريح المتغيّرة الدوّار عن هذا التقريب."
+ },
+ "36c5eb99a450": {
+  "src": "with \\(c_1 = 0.5176\\), \\(c_2 = 116\\), \\(c_4 = 5\\), \\(c_5 = 21\\) and \\(c_6 = 0.0068\\). Scanning \\(\\lambda\\) in steps of 0.001, we find the maximum \\(c_{p,\\max} = 0.4800\\) at \\(\\lambda_\\text{opt} = 8.100\\), comfortably below the Betz limit (Figure 2). A word of warning: a widely copied version of the formula writes the last term as \\(c_6\\lambda_i\\). That version peaks at 0.502 at \\(\\lambda = 8.25\\) and does not match the quoted optimum, so the page uses \\(c_6\\lambda\\).",
+  "tr": "حيث \\(c_1 = 0.5176\\)، \\(c_2 = 116\\)، \\(c_4 = 5\\)، \\(c_5 = 21\\)، \\(c_6 = 0.0068\\). وبمسح \\(\\lambda\\) بخطوات 0.001 نجد القيمة العظمى \\(c_{p,\\max} = 0.4800\\) عند \\(\\lambda_\\text{opt} = 8.100\\)، دون حدّ بيتز بوضوح (الشكل 2). وكلمة تحذير: ثمّة نسخة شائعة من الصيغة تكتب الحدّ الأخير \\(c_6\\lambda_i\\). تبلغ ذروتها 0.502 عند \\(\\lambda = 8.25\\) ولا توافق القيمة المثلى المذكورة، ولذلك تستخدم الصفحة \\(c_6\\lambda\\)."
+ },
+ "38c50ec68abd": {
+  "src": "A rotor takes only a share \\(c_p\\), the <em>power coefficient</em>, of this flux. What turns the shaft is a torque: a force \\(F\\) at a distance \\(r\\) from the axis does the work \\(F r\\,\\mathrm{d}\\theta\\) while the rotor turns by the angle \\(\\mathrm{d}\\theta\\), and we call \\(\\tau = F r\\) the torque. Dividing the work \\(\\tau\\,\\mathrm{d}\\theta\\) by \\(\\mathrm{d}t\\) shows that power is torque times angular speed. The wind’s power and its torque on the rotor are therefore",
+  "tr": "ولا يأخذ الدوّار منها إلا حصّة \\(c_p\\)، هي <em>معامل القدرة</em>. وما يدير العمود هو عزم: فالقوّة \\(F\\) على بعد \\(r\\) من المحور تبذل الشغل \\(F r\\,\\mathrm{d}\\theta\\) بينما يدور الدوّار بالزاوية \\(\\mathrm{d}\\theta\\)، ونسمّي \\(\\tau = F r\\) العزم. وقسمة الشغل \\(\\tau\\,\\mathrm{d}\\theta\\) على \\(\\mathrm{d}t\\) تبيّن أنّ القدرة هي العزم مضروبًا في السرعة الزاوية. فقدرة الريح وعزمها على الدوّار إذن هما"
+ },
  "39cd0fbeaf65": {
   "src": "<span class=\"pfig__n\">Figure 4</span>The default turbulent wind (\\(v_0 = 8\\ \\mathrm{m/s}\\), \\(\\sigma = 1.5\\ \\mathrm{m/s}\\); over these 120 s its standard deviation is 1.30 m/s, because its slowest waves take longer than the run). Below it, the rotor speed and the generator power for the two controllers, computed with the page’s own algorithm. Holding the speed keeps the rotor between 14.4 and 15.7 rpm; following the wind lets it range from 12.5 to 19.8 rpm.",
   "tr": "<span class=\"pfig__n\">الشكل 4</span>الريح المضطربة الافتراضية (\\(v_0 = 8\\ \\mathrm{m/s}\\)، \\(\\sigma = 1.5\\ \\mathrm{m/s}\\)؛ وعلى مدى هذه المدّة (120 s) يبلغ انحرافها المعياري 1.30 m/s، لأنّ أبطأ موجاتها تستغرق أطول من مدّة الحلّ). وأسفلها سرعة الدوّار وقدرة المولّد للمتحكّمين، محسوبةً بخوارزمية الصفحة نفسها. وإبقاء السرعة يُبقي الدوّار بين 14.4 و15.7 rpm؛ أمّا تتبّع الريح فيجعله يتراوح بين 12.5 و19.8 rpm."
@@ -146,6 +178,10 @@
  "402c133d31e0": {
   "src": "which the page checks after every solve: the <em>Energy balance</em> readout.",
   "tr": "وهو ما تتحقّق منه الصفحة بعد كل حلّ: مؤشّر <em>ميزان الطاقة</em>."
+ },
+ "40b10f807121": {
+  "src": "<b>Abstract.</b> A wind turbine is a driven system like the oscillator of Fig. 9, with two differences: the drive, the wind, is set by the weather, and the turbine has a hand of its own, the generator, whose braking torque a controller can choose at every instant. Our aim is to find out how much of the wind’s power such a machine can take, and how the controller should brake to take it. We derive the power the wind carries, the reason why no rotor can take more than 16/27 of it (the Betz limit) and the rotor’s equation of motion. We then compare two controllers on the same two minutes of turbulent wind: one that holds the rotor at a constant speed, and one that lets the speed follow the wind. All the numbers here are computed; we have measured nothing on a real turbine. Sections marked ★ carry the heavier mathematics and can be skipped on a first reading.",
+  "tr": "<b>الملخّص.</b> توربين الريح نظامٌ مدفوع مثل المهتزّ في الشكل 9، مع فرقين: الدافع، وهو الريح، يحدّده الطقس، وللتوربين يدٌ خاصة به هي المولّد، الذي يستطيع المتحكّم أن يختار عزم كبحه في كلّ لحظة. هدفنا أن نعرف كم تستطيع آلةٌ كهذه أن تأخذ من قدرة الريح، وكيف ينبغي للمتحكّم أن يكبح لتأخذها. نشتقّ القدرة التي تحملها الريح، وسبب عجز أيّ دوّار عن أخذ أكثر من 16/27 منها (حدّ بيتز)، ومعادلة حركة الدوّار. ثم نقارن متحكّمين على الدقيقتين نفسيهما من ريح مضطربة: أحدهما يُبقي الدوّار على سرعة ثابتة، والآخر يدع السرعة تتبع الريح. وكلّ الأعداد هنا محسوبة؛ فلم نقس شيئًا على توربين حقيقي. والأقسام المعلّمة بـ★ تحمل الرياضيات الأثقل ويمكن تخطّيها في القراءة الأولى."
  },
  "40f220bb83a0": {
   "src": "<span class=\"psub__n\">6.2</span>Hold speed: a PI controller",
@@ -179,6 +215,10 @@
   "src": "14.8–15.3 rpm",
   "tr": "14.8–15.3 rpm"
  },
+ "4b0a92e7577f": {
+  "src": "So the controller simply brakes with \\(\\tau_{\\rm gen}=K_{\\rm opt}\\omega^2\\), here \\(K_{\\rm opt}=1.78\\times10^5\\ \\mathrm{N\\,m\\,s^2}\\), and never needs to know the wind. But does the rotor find this speed, \\(\\omega_* = \\lambda_\\text{opt}v/R\\), by itself? Take a fixed wind and give the rotor a small push. At the top of \\(c_p\\) the slope \\(\\mathrm{d}c_p/\\mathrm{d}\\lambda\\) is zero, so the wind’s power \\(P_\\text{aero}\\) does not change to first order. The wind’s torque \\(P_\\text{aero}/\\omega\\) then falls like \\(1/\\omega\\), with slope \\(-P_\\text{aero}/\\omega_*^2 = -K_{\\rm opt}\\omega_*\\), because \\(P_\\text{aero} = \\tau_\\text{aero}\\omega_* = K_{\\rm opt}\\omega_*^3\\) there. The brake’s slope is \\(2K_{\\rm opt}\\omega_*\\). The net slope is therefore \\(-3K_{\\rm opt}\\omega_*\\lt0\\): a rotor that is too fast is braked, and one that is too slow is driven.",
+  "tr": "فيكبح المتحكّم ببساطة بـ\\(\\tau_{\\rm gen}=K_{\\rm opt}\\omega^2\\)، وهنا \\(K_{\\rm opt}=1.78\\times10^5\\ \\mathrm{N\\,m\\,s^2}\\)، ولا يحتاج قطّ إلى معرفة الريح. لكن هل يجد الدوّار هذه السرعة \\(\\omega_* = \\lambda_\\text{opt}v/R\\) من تلقاء نفسه؟ خذ ريحًا ثابتة وادفع الدوّار دفعة صغيرة. عند قمّة \\(c_p\\) يكون الميل \\(\\mathrm{d}c_p/\\mathrm{d}\\lambda\\) صفرًا، فلا تتغيّر قدرة الريح \\(P_\\text{aero}\\) في الرتبة الأولى. فيهبط عزم الريح \\(P_\\text{aero}/\\omega\\) مثل \\(1/\\omega\\)، بميل \\(-P_\\text{aero}/\\omega_*^2 = -K_{\\rm opt}\\omega_*\\)، لأنّ \\(P_\\text{aero} = \\tau_\\text{aero}\\omega_* = K_{\\rm opt}\\omega_*^3\\) هناك. وميل الكبح \\(2K_{\\rm opt}\\omega_*\\). فالميل المحصّل إذن \\(-3K_{\\rm opt}\\omega_*\\lt0\\): الدوّار الأسرع من اللازم يُكبح، والأبطأ يُدفع."
+ },
  "4d54920cbdcb": {
   "src": "<span>9</span>On screen",
   "tr": "<span>9</span>على الشاشة"
@@ -186,6 +226,10 @@
  "4f86e6c91a51": {
   "src": "Captured / in wind",
   "tr": "الملتقَطة / المتاحة في الريح"
+ },
+ "5001567fdf9a": {
+  "src": "Imagine standing at the foot of the tower. High above, three blades 40 m long turn so calmly that one could count the turns, and each pass of a blade sends down a low swish. The calm is deceptive. The tips sweep a disc of radius \\(R\\) and area \\(\\pi R^2 = 5027\\ \\mathrm{m^2}\\), about 70 % of a football pitch, and at 15 turns per minute, an angular speed \\(\\omega = 1.57\\ \\mathrm{rad/s}\\), they move at \\(\\omega R = 62.8\\ \\mathrm{m/s}\\), over 220 km/h. The blades hang on a shaft, and at the other end of the shaft, in the nacelle behind the hub, sits the generator. The wind pushes the blades round; the generator resists, the way the pedals of a bicycle resist when a dynamo rubs on its tyre, and what it takes from the shaft by resisting leaves the tower as electricity.",
+  "tr": "تخيّل أنك تقف عند قاعدة البرج. في الأعلى تدور ثلاث شفرات طول كلّ منها 40 m بهدوء يكاد يتيح عدّ الدورات، ومع كلّ مرور لشفرة يهبط حفيف خافت. وهذا الهدوء خادع. فالأطراف تمسح قرصًا نصف قطره \\(R\\) ومساحته \\(\\pi R^2 = 5027\\ \\mathrm{m^2}\\)، أي نحو 70 % من ملعب كرة قدم، وعند 15 دورة في الدقيقة، أي سرعة زاويّة \\(\\omega = 1.57\\ \\mathrm{rad/s}\\)، تتحرّك بسرعة \\(\\omega R = 62.8\\ \\mathrm{m/s}\\)، أي أكثر من 220 km/h. تتدلّى الشفرات على عمود، وفي طرفه الآخر، داخل الكبسولة خلف المحور، يجلس المولّد. تدفع الريح الشفرات فتدور، ويقاومها المولّد، كما تثقل دوّاستا الدرّاجة حين يحتكّ دينامو بإطارها، وما يأخذه من العمود بهذه المقاومة يغادر البرج كهرباءً."
  },
  "500b0c6be7f7": {
   "src": "The power coefficient responds instantly to the tip-speed ratio. Real rotors have dynamic inflow and stall effects with delays of seconds.",
@@ -255,9 +299,25 @@
   "src": "Solve",
   "tr": "احسب"
  },
+ "68e2c35634af": {
+  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. The four built-in curves of the panel are stored too, at all 6 001 samples; only a curve that you change yourself is still solved in your browser.",
+  "tr": "كما في الشكل 9، لا يُكامَل شيء بينما تشاهد. فالريح دالة معلومة للزمن، ولذلك يحدّد الضغط على <em>Solve</em> الحلَّ كلّه. وقد حُسبت حلول جميع أوضاع المنزلقات مرّة واحدة على Kaggle بالخطوات الواردة أدناه، وخُزّنت خمس مرّات في الثانية؛ فتجلب الصفحة حلّك وتملأ العيّنات الواقعة بينها بمنحنى تكعيبي. والمنحنيات الأربعة المدمجة في اللوحة مخزَّنة أيضاً بكل عيّناتها الـ 6 001؛ ولا يُحلّ في متصفّحك إلا منحنى تغيّره بنفسك."
+ },
+ "6a71c6febd5d": {
+  "src": "Comparing the two forms of (10) gives \\(\\omega_n^2 = K_i/J\\) and \\(2\\zeta_c\\omega_n = (K_p - \\partial\\tau_\\text{aero}/\\partial\\omega)/J\\). Picking a natural frequency \\(\\omega_n = 0.6\\ \\mathrm{rad/s}\\) and a damping ratio \\(\\zeta_c = 0.8\\) therefore fixes \\(K_i = J\\omega_n^2 = 1.44\\times10^6\\ \\mathrm{N\\,m}\\) and \\(K_p = 2\\zeta_c\\omega_n J + \\partial\\tau_\\text{aero}/\\partial\\omega\\). At 15 turns per minute in an 8 m/s wind, the aerodynamic slope is \\(-2.48\\times10^5\\ \\mathrm{N\\,m\\,s}\\): the wind itself damps the rotor a little. That gives \\(K_p = 3.59\\times10^6\\ \\mathrm{N\\,m\\,s}\\). An error then decays within a few seconds. Because \\(\\zeta_c\\) is a little below 1 it does swing once past zero, but only by a few per cent: after the wind rises by 1.5 m/s within 2 s in the <em>Step</em> run, the rotor overshoots the target by 0.39 rpm and then dips below it by just 0.01 rpm. The torque is kept between 0 and \\(1.2\\ \\mathrm{MN\\,m}\\), and the integral stops growing while the torque sits at a limit (anti-windup).",
+  "tr": "وتعطي مقارنة صورتي (10) \\(\\omega_n^2 = K_i/J\\) و\\(2\\zeta_c\\omega_n = (K_p - \\partial\\tau_\\text{aero}/\\partial\\omega)/J\\). فباختيار تردّد طبيعي \\(\\omega_n = 0.6\\ \\mathrm{rad/s}\\) ونسبة تخميد \\(\\zeta_c = 0.8\\) يتحدّد \\(K_i = J\\omega_n^2 = 1.44\\times10^6\\ \\mathrm{N\\,m}\\) و\\(K_p = 2\\zeta_c\\omega_n J + \\partial\\tau_\\text{aero}/\\partial\\omega\\). عند 15 دورة في الدقيقة وريح 8 m/s يكون الميل الإيرودينامي \\(-2.48\\times10^5\\ \\mathrm{N\\,m\\,s}\\): الريح نفسها تخمّد الدوّار قليلًا. فيكون \\(K_p = 3.59\\times10^6\\ \\mathrm{N\\,m\\,s}\\). ويتلاشى الخطأ خلال ثوانٍ قليلة. ولأنّ \\(\\zeta_c\\) أقلّ قليلًا من 1 فإنه يتجاوز الصفر مرّة، لكن ببضعة في المئة فقط: بعد أن ترتفع الريح 1.5 m/s خلال 2 s في تشغيل <em>الدرجة</em> يتجاوز الدوّار المطلوب بمقدار 0.39 دورة/دقيقة ثم يهبط دونه بمقدار 0.01 دورة/دقيقة فقط. ويُبقى العزم بين 0 و\\(1.2\\ \\mathrm{MN\\,m}\\)، ويتوقّف التكامل عن النموّ ما دام العزم عند أحد الحدّين (منع التراكم)."
+ },
+ "6aecc9451564": {
+  "src": "Hold a paper windmill out of a car window: the faster the car drives, the harder the air presses on your hand and the faster the toy spins. A modern wind turbine is the same toy, scaled up until each blade is longer than a jumbo jet’s wing.",
+  "tr": "أمسك بمروحة ورقية خارج نافذة السيارة: كلّما أسرعت السيارة اشتدّ ضغط الهواء على يدك ودارت اللعبة أسرع. توربين الريح الحديث هو اللعبة نفسها، مكبَّرةً حتى صارت كلّ شفرة أطول من جناح طائرة الجامبو."
+ },
  "6be8728a9e71": {
   "src": "Notice the two time dependences in (6). The wind \\(v(t)\\) depends on time through the weather alone. The generator torque is chosen by the controller from the measured speed \\(\\omega\\). The first is a drive, as in Fig. 9; the second is <em>feedback</em> (Figure 3).",
   "tr": "لاحظ الاعتمادين الزمنيّين في (6). فالريح \\(v(t)\\) تعتمد على الزمن بفعل الطقس وحده. أمّا عزم المولّد فيختاره المتحكّم من السرعة المقيسة \\(\\omega\\). الأوّل قسرٌ خارجي، كما في الشكل 9؛ والثاني <em>تغذيةٌ راجعة</em> (الشكل 3)."
+ },
+ "6db977bc5b72": {
+  "src": "Here \\(\\tau_0 = \\tau_\\text{aero}(\\omega_\\text{ref}, v(0))\\) is the torque that balances the wind at the start, so the run begins in equilibrium with nothing yet to remember. It remains to choose the two gains \\(K_p\\) and \\(K_i\\). We look close to the target in steady wind. A small speed error \\(\\delta\\omega = \\omega - \\omega_\\text{ref}\\) changes the aerodynamic torque by \\((\\partial\\tau_\\text{aero}/\\partial\\omega)\\,\\delta\\omega\\). Putting this and (9) into (6), the constant torques cancel, because \\(\\tau_0\\) balances the wind, and what is left is \\(J\\,\\delta\\dot\\omega = (\\partial\\tau_\\text{aero}/\\partial\\omega - K_p)\\,\\delta\\omega - K_i\\int_0^t\\delta\\omega\\,\\mathrm{d}t'\\). Differentiating once in time removes the integral and gives an old friend, the damped oscillator of Fig. 9:",
+  "tr": "هنا \\(\\tau_0 = \\tau_\\text{aero}(\\omega_\\text{ref}, v(0))\\) هو العزم الذي يوازن الريح في البداية، فيبدأ التشغيل متوازنًا ولا شيء بعدُ يُتذكَّر. يبقى أن نختار الكسبين \\(K_p\\) و\\(K_i\\). ننظر قرب السرعة المرجعية في ريح منتظمة. خطأ صغير \\(\\delta\\omega = \\omega - \\omega_\\text{ref}\\) يغيّر العزم الإيرودينامي بمقدار \\((\\partial\\tau_\\text{aero}/\\partial\\omega)\\,\\delta\\omega\\). وبوضع هذا و(9) في (6) تتلاشى العزوم الثابتة، لأنّ \\(\\tau_0\\) يوازن الريح، ويبقى \\(J\\,\\delta\\dot\\omega = (\\partial\\tau_\\text{aero}/\\partial\\omega - K_p)\\,\\delta\\omega - K_i\\int_0^t\\delta\\omega\\,\\mathrm{d}t'\\). وباشتقاقها مرّة بالنسبة إلى الزمن يزول التكامل ويظهر صديق قديم، هو المهتزّ المخمَّد في الشكل 9:"
  },
  "6ff42b75c926": {
   "src": "Playback speed",
@@ -266,6 +326,10 @@
  "702b201c4b40": {
   "src": "Phyein Usul",
   "tr": "Phyein Usul"
+ },
+ "704bdc90e100": {
+  "src": "We now let the rotor move. Think of it as a heap of small masses \\(m_i\\), each at its distance \\(r_i\\) from the shaft. All share the angle \\(\\theta\\), so each moves with speed \\(r_i\\dot\\theta\\), and the kinetic energy is \\(T = \\sum \\tfrac12 m_i r_i^2\\dot\\theta^2 = \\tfrac12 J\\dot\\theta^2\\), with \\(J = \\sum m_i r_i^2\\) the moment of inertia. Gravity pulls on every piece: down on one side of the shaft, where it helps the turn, and on the way up against it. In the potential \\(V = \\sum m_i g\\,r_i\\cos(\\theta + \\varphi_i)\\) (\\(\\varphi_i\\) the angle of blade \\(i\\), measured from the upright) the three equal blades sit 120° apart, and three cosines shifted by 120° add up to zero. So \\(V\\) does not change as the rotor turns, and a balanced rotor gets no torque from its weight, although each blade is heavily bent by it. What remains are the two torques that do work: the wind’s, which drives, and the generator’s, which brakes, together \\(\\delta W = (\\tau_\\text{aero} - \\tau_\\text{gen})\\,\\delta\\theta\\). The Lagrange equation \\(\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot\\theta} - \\frac{\\partial L}{\\partial\\theta} = \\tau_\\text{aero} - \\tau_\\text{gen}\\), with \\(L = T - V\\) and \\(\\omega = \\dot\\theta\\), then reads",
+  "tr": "والآن ندع الدوّار يتحرّك. تصوّره كومةً من كتل صغيرة \\(m_i\\)، كلٌّ على بعد \\(r_i\\) من العمود. تشترك جميعها في الزاوية \\(\\theta\\)، فتتحرّك كلّ منها بسرعة \\(r_i\\dot\\theta\\)، وتكون الطاقة الحركية \\(T = \\sum \\tfrac12 m_i r_i^2\\dot\\theta^2 = \\tfrac12 J\\dot\\theta^2\\)، حيث \\(J = \\sum m_i r_i^2\\) عزم العطالة. والجاذبية تشدّ كلّ قطعة: تعين الدوران في الجانب النازل وتعاكسه في الطريق إلى الأعلى. وفي الجهد \\(V = \\sum m_i g\\,r_i\\cos(\\theta + \\varphi_i)\\) (\\(\\varphi_i\\) زاوية الشفرة \\(i\\) مقيسةً من الوضع القائم) تفصل 120° بين الشفرات الثلاث المتساوية، وثلاثة جيوب تمام مزاحة بـ120° مجموعها صفر. فلا يتغيّر \\(V\\) بدوران الدوّار، ولا يتلقّى دوّارٌ متوازن عزمًا من وزنه، وإن كانت كلّ شفرة تنحني به انحناءً شديدًا. ويبقى العزمان اللذان يبذلان شغلًا: عزم الريح الدافع وعزم المولّد الكابح، معًا \\(\\delta W = (\\tau_\\text{aero} - \\tau_\\text{gen})\\,\\delta\\theta\\). فتصبح معادلة لاغرانج \\(\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot\\theta} - \\frac{\\partial L}{\\partial\\theta} = \\tau_\\text{aero} - \\tau_\\text{gen}\\)، حيث \\(L = T - V\\) و\\(\\omega = \\dot\\theta\\)،"
  },
  "7120137f90c8": {
   "src": "A three-bladed wind turbine turning in the wind; below, the stored wind speed, rotor speed and generator power over two minutes with a cursor at the frame being shown.",
@@ -291,9 +355,17 @@
   "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run.",
   "tr": "كما في الشكل 9، لا يجري أيّ تكامل أثناء المشاهدة. فالريح دالّة معلومة للزمن، لذلك يُثبِّت الضغطُ على <em>احسب</em> الحلَّ كلَّه."
  },
+ "74966751e28a": {
+  "src": "which the page checks for every run it shows: the <em>Energy balance</em> readout.",
+  "tr": "وتتحقّق الصفحة من ذلك في كلّ تشغيل تعرضه: قراءة <em>ميزان الطاقة</em>."
+ },
  "74db203475c0": {
   "src": "step, +1.5 m/s from 30 s to 32 s",
   "tr": "قفزة، +1.5 m/s من 30 s إلى 32 s"
+ },
+ "75d056b8e1a7": {
+  "src": "If both torques vanish, \\(\\omega\\) stays as it is and the rotor coasts for ever, since our model has no friction in the bearings. For the rotor and drive train together, the page takes \\(J = 4.0\\times10^6\\ \\mathrm{kg\\,m^2}\\). Multiplying (6) by \\(\\omega\\), and noting that \\(J\\omega\\dot\\omega\\) is the rate of change of \\(\\tfrac12 J\\omega^2\\), turns it into an energy statement: the wind’s power \\(\\tau_\\text{aero}\\omega\\) either goes into the generator, \\(P_\\text{gen} = \\tau_\\text{gen}\\omega\\), or into the rotor’s own spin. Integrated over the run,",
+  "tr": "فإذا انعدم العزمان بقي \\(\\omega\\) على حاله ودار الدوّار إلى الأبد، لأنّ نموذجنا بلا احتكاك في المحامل. وللدوّار وناقل الحركة معًا تأخذ الصفحة \\(J = 4.0\\times10^6\\ \\mathrm{kg\\,m^2}\\). وبضرب (6) في \\(\\omega\\)، مع ملاحظة أنّ \\(J\\omega\\dot\\omega\\) هو معدّل تغيّر \\(\\tfrac12 J\\omega^2\\)، تصير عبارةً عن الطاقة: قدرة الريح \\(\\tau_\\text{aero}\\omega\\) إما تذهب إلى المولّد، \\(P_\\text{gen} = \\tau_\\text{gen}\\omega\\)، وإما إلى دوران الدوّار نفسه. وبالمكاملة على مدى التشغيل،"
  },
  "7712c416a469": {
   "src": "754 kW",
@@ -322,6 +394,14 @@
  "7d252cd594b3": {
   "src": "All simulations ↑",
   "tr": "جميع المحاكاة ↑"
+ },
+ "7db84f138da5": {
+  "src": "Let us first ask how much there is to take. We need the energy of moving air, so we start with a single piece of mass \\(m\\). To set it in motion a force \\(F = m\\,\\mathrm{d}v/\\mathrm{d}t\\) must act on it over a distance, and since \\(\\mathrm{d}x = v\\,\\mathrm{d}t\\), the work done is \\(\\int F\\,\\mathrm{d}x = \\int m v\\,\\mathrm{d}v = \\tfrac12 m v^2\\). This is what the piece can give back on being stopped. Next, picture the air heading for the disc as a long sausage of cross-section \\(A\\) sliding towards us. In a time \\(\\mathrm{d}t\\) a slice of length \\(v\\,\\mathrm{d}t\\) arrives, of mass \\(\\mathrm{d}m = \\rho A v\\,\\mathrm{d}t\\), where \\(\\rho\\) is the density of air. Its energy \\(\\tfrac12 v^2\\,\\mathrm{d}m\\), divided by \\(\\mathrm{d}t\\), is the power of the wind through the disc,",
+  "tr": "لنسأل أولًا كم هناك لنأخذه. نحتاج إلى طاقة الهواء المتحرّك، فنبدأ بقطعة واحدة كتلتها \\(m\\). لكي تتحرّك يجب أن تؤثّر فيها قوّة \\(F = m\\,\\mathrm{d}v/\\mathrm{d}t\\) على مسافة، وبما أنّ \\(\\mathrm{d}x = v\\,\\mathrm{d}t\\) فالشغل المبذول \\(\\int F\\,\\mathrm{d}x = \\int m v\\,\\mathrm{d}v = \\tfrac12 m v^2\\). وهذا ما تستطيع القطعة أن تردّه عند إيقافها. ثم تخيّل الهواء المتّجه إلى القرص أسطوانةً طويلة مقطعها \\(A\\) تنزلق نحونا. في زمن \\(\\mathrm{d}t\\) تصل شريحة طولها \\(v\\,\\mathrm{d}t\\)، كتلتها \\(\\mathrm{d}m = \\rho A v\\,\\mathrm{d}t\\)، حيث \\(\\rho\\) كثافة الهواء. وطاقتها \\(\\tfrac12 v^2\\,\\mathrm{d}m\\) مقسومةً على \\(\\mathrm{d}t\\) هي قدرة الريح عبر القرص،"
+ },
+ "81748029f013": {
+  "src": "A real rotor stays below this bound, and how far below depends mainly on one number, the <em>tip-speed ratio</em> \\(\\lambda = \\omega R/v\\), the speed of the blade tips in units of the wind speed. Picture the two bad cases. A rotor turning too slowly lets most of the air slip between its blades without touching them. A rotor turning too fast looks to the air almost like a solid wall, and the air flows around it. Behind both lies one mechanism. A cyclist on a windless day still feels wind in the face; a blade, moving across the wind, likewise meets air coming mostly from the direction it is heading. The speed and angle of this apparent wind decide how much lift, and so how much torque, the blade takes from the flow. A piece of blade at distance \\(r\\) from the hub moves across the wind at \\(\\omega r\\), so it meets the air coming from an angle whose tangent is the wind speed over the blade speed, \\(v/(\\omega r) = (R/r)/\\lambda\\). At the tip, at \\(\\lambda = 8.1\\), the undisturbed wind comes from only 7° off the plane of the rotor, and the air the rotor has already slowed, by about 18 % at \\(c_p = 0.48\\) according to (3), from about 6°. Change \\(\\omega\\) and \\(v\\) together, keeping \\(\\lambda\\), and every piece of blade meets the air at the same angle as before. Hence \\(c_p\\) depends on the ratio and not on \\(\\omega\\) and \\(v\\) separately. Between the two bad cases lies a best ratio.",
+  "tr": "والدوّار الحقيقي يبقى دون هذا الحدّ، ومقدار ذلك يتوقّف أساسًا على عدد واحد، هو <em>نسبة سرعة طرف الشفرة</em> \\(\\lambda = \\omega R/v\\)، أي سرعة أطراف الشفرات مقيسةً بوحدات سرعة الريح. تخيّل الحالتين السيّئتين. دوّارٌ يدور ببطء شديد يدع معظم الهواء ينسلّ بين شفراته دون أن يلمسها. ودوّارٌ يدور بسرعة شديدة يبدو للهواء كجدار صلب تقريبًا، فيلتفّ الهواء حوله. وخلف الحالتين آلية واحدة. راكب الدرّاجة في يوم ساكن يشعر بالريح على وجهه؛ وكذلك الشفرة المتحرّكة عبر الريح تلقى هواءً يأتي في الأغلب من جهة سيرها. وسرعة هذه الريح الظاهرية وزاويتها تحدّدان مقدار الرفع، ومن ثَمّ مقدار العزم الذي تأخذه الشفرة من التدفّق. قطعة الشفرة التي تبعد \\(r\\) عن المحور تتحرّك عبر الريح بسرعة \\(\\omega r\\)، فتلقى الهواء بزاوية ظلّها سرعة الريح على سرعة الشفرة، \\(v/(\\omega r) = (R/r)/\\lambda\\). عند الطرف، وعند \\(\\lambda = 8.1\\)، تأتي الريح التي لم تُمَسّ بزاوية 7° فقط عن مستوى الدوّار، والهواء الذي أبطأه الدوّار سلفًا، بنحو 18 % عند \\(c_p = 0.48\\) وفق (3)، بنحو 6°. غيّر \\(\\omega\\) و\\(v\\) معًا مع إبقاء \\(\\lambda\\)، تلقَ كلّ قطعة من الشفرة الهواءَ بالزاوية نفسها كما قبل. ولهذا يتوقّف \\(c_p\\) على النسبة لا على \\(\\omega\\) و\\(v\\) كلٍّ على حدة. وبين الحالتين السيّئتين نسبةٌ هي الأفضل."
  },
  "81be7b44f297": {
   "src": "Hold a paper windmill out of a car window and it spins faster the faster you drive. A modern wind turbine is the same toy, scaled up until each blade is longer than a jumbo jet’s wing.",
@@ -354,6 +434,10 @@
  "8ce35dc33af5": {
   "src": "K. Shirzadeh, H. Hangan and C. Crawford, <a href=\"https://doi.org/10.5194/wes-5-1755-2020\">“Experimental and numerical simulation of extreme operational conditions for horizontal axis wind turbines based on the IEC standard”</a>, <em>Wind Energy Science</em> 5, 1755–1770 (2020), open access: equation (4) gives the gust shape used by the page’s <em>Gust</em> wind.",
   "tr": "K. Shirzadeh، H. Hangan وC. Crawford، <a href=\"https://doi.org/10.5194/wes-5-1755-2020\">“Experimental and numerical simulation of extreme operational conditions for horizontal axis wind turbines based on the IEC standard”</a>، <em>Wind Energy Science</em> 5، 1755–1770 (2020)، متاحة بالوصول المفتوح: المعادلة (4) تُعطي شكل الهبّة الذي تستخدمه الصفحة في الريح <em>هبّة</em>."
+ },
+ "8e11e40c3050": {
+  "src": "We need one tool. Follow a small slice of air along the flow. Its volume is \\(V\\) and its mass \\(\\rho V\\), and the only thing that speeds it up or slows it down is that the pressure behind it differs from the pressure in front, a net force \\(-V\\,\\mathrm{d}p/\\mathrm{d}x\\). The weight of the slice is carried by the same change of pressure with height that carries it in still air, so we count \\(p\\) from the still air at the same height. Newton’s law, \\(-V\\,\\mathrm{d}p/\\mathrm{d}x = \\rho V v\\,\\mathrm{d}v/\\mathrm{d}x\\), integrates for air of constant density to \\(p + \\tfrac12\\rho v^2 = \\text{const}\\). This is Bernoulli’s equation. It holds as long as nothing does work on the air, so it holds in front of the disc and behind it, but not across it, where the disc takes energy out. The air crosses the thin disc at one speed, \\(v(1-a)\\), since what flows in must flow out; only the pressure jumps there, from \\(p^+\\) just in front to \\(p^-\\) just behind. Far upstream and far downstream the pressure is that of the open air, \\(p_0\\). In front, \\(p_0 + \\tfrac12\\rho v^2 = p^+ + \\tfrac12\\rho v^2(1-a)^2\\); behind, \\(p^- + \\tfrac12\\rho v^2(1-a)^2 = p_0 + \\tfrac12\\rho v_w^2\\). Adding the two, \\(p_0\\) and the speed at the disc drop out, and what is left is the pressure jump, \\(\\Delta p = p^+ - p^- = \\tfrac12\\rho\\,(v^2 - v_w^2)\\).",
+  "tr": "نحتاج إلى أداة واحدة. تتبّع شريحة صغيرة من الهواء على طول التدفّق. حجمها \\(V\\) وكتلتها \\(\\rho V\\)، والشيء الوحيد الذي يسرّعها أو يبطّئها هو أنّ الضغط خلفها يختلف عن الضغط أمامها، فتنشأ قوّة محصّلة \\(-V\\,\\mathrm{d}p/\\mathrm{d}x\\). أمّا وزنها فيحمله تغيّر الضغط مع الارتفاع نفسه الذي يحمله في الهواء الساكن، ولذلك نقيس \\(p\\) بدءًا من الهواء الساكن على الارتفاع نفسه. قانون نيوتن، \\(-V\\,\\mathrm{d}p/\\mathrm{d}x = \\rho V v\\,\\mathrm{d}v/\\mathrm{d}x\\)، يتكامل في حالة هواء ثابت الكثافة إلى \\(p + \\tfrac12\\rho v^2 = \\text{const}\\). هذه معادلة برنولي. وهي صحيحة ما دام لا شيء يبذل شغلًا على الهواء، فتصحّ أمام القرص وخلفه، لا عبره، حيث يسحب القرص الطاقة. يعبر الهواء القرص الرقيق بسرعة واحدة، \\(v(1-a)\\)، لأنّ ما يدخل لا بدّ أن يخرج؛ والضغط وحده يقفز هناك، من \\(p^+\\) أمامه مباشرةً إلى \\(p^-\\) خلفه مباشرةً. وبعيدًا جدًّا قبله وبعده يكون الضغط ضغط الهواء الطلق \\(p_0\\). أمامه: \\(p_0 + \\tfrac12\\rho v^2 = p^+ + \\tfrac12\\rho v^2(1-a)^2\\)؛ وخلفه: \\(p^- + \\tfrac12\\rho v^2(1-a)^2 = p_0 + \\tfrac12\\rho v_w^2\\). وبجمعهما يسقط \\(p_0\\) والسرعة عند القرص، ويبقى قفز الضغط \\(\\Delta p = p^+ - p^- = \\tfrac12\\rho\\,(v^2 - v_w^2)\\)."
  },
  "8e16830cedef": {
   "src": "Mean wind speed v₀",
@@ -399,6 +483,10 @@
   "src": "From t = 0",
   "tr": "من t = 0"
  },
+ "a330d04ea3b3": {
+  "src": "Above \\(\\lambda \\approx 13.4\\) the formula turns negative and the page sets \\(c_p = 0\\). This is a limit of the model. Ask for 21 rpm in a wind of 4 m/s (\\(\\lambda \\approx 22\\)) and nothing drives the rotor and nothing brakes it: it keeps turning, the wind does no work, and the <em>Energy balance</em> readout shows a dash because there is nothing to divide by.",
+  "tr": "فوق \\(\\lambda \\approx 13.4\\) تصير الصيغة سالبة فتضع الصفحة \\(c_p = 0\\). هذا حدّ من حدود النموذج. اطلب 21 rpm في ريح سرعتها 4 m/s (\\(\\lambda \\approx 22\\)) فلا شيء يدفع الدوّار ولا شيء يكبحه: يستمر في الدوران، ولا تبذل الريح شغلاً، وتعرض قراءة <em>Energy balance</em> شرطة لأنه لا يوجد ما يُقسَم عليه."
+ },
  "a36a5ffa6e0d": {
   "src": "Controller",
   "tr": "المتحكّم"
@@ -431,6 +519,10 @@
   "src": "757 kW",
   "tr": "757 kW"
  },
+ "ae86472d5e00": {
+  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. Only a parameter curve is still solved in your browser.",
+  "tr": "كما في الشكل 9، لا يُكامَل شيء بينما تشاهد. فالريح دالة معلومة للزمن، ولذلك يحدّد الضغط على <em>Solve</em> الحلَّ كلّه. وقد حُسبت حلول جميع أوضاع المنزلقات مرّة واحدة على Kaggle بالخطوات الواردة أدناه، وخُزّنت خمس مرّات في الثانية؛ فتجلب الصفحة حلّك وتملأ العيّنات الواقعة بينها بمنحنى تكعيبي. ولا يبقى ما يُحلّ في متصفّحك إلا منحنى المعامل."
+ },
  "b02961738af2": {
   "src": "759 kW",
   "tr": "759 kW"
@@ -450,6 +542,10 @@
  "b266d09df42b": {
   "src": "Target rotor speed",
   "tr": "السرعة المرجعية للدوّار"
+ },
+ "b2b85e10e29b": {
+  "src": "Hence the power grows with the cube of the wind speed, the most important fact in wind energy. Doubling the wind doubles the mass of air arriving each second and quadruples the energy of each kilogram: eight times the power. At \\(v = 8\\ \\mathrm{m/s}\\), with \\(\\rho = 1.225\\ \\mathrm{kg/m^3}\\), the air brings \\(1.58\\ \\mathrm{MW}\\) through this rotor; at \\(11\\ \\mathrm{m/s}\\) it brings \\(4.10\\ \\mathrm{MW}\\).",
+  "tr": "فالقدرة إذن تنمو مع مكعّب سرعة الريح، وهذه أهمّ حقيقة في طاقة الرياح. ضاعف الريح تتضاعف كتلة الهواء الواصلة كلّ ثانية وتتربّع طاقة كلّ كيلوغرام أربع مرات: ثمانية أضعاف القدرة. عند \\(v = 8\\ \\mathrm{m/s}\\) و\\(\\rho = 1.225\\ \\mathrm{kg/m^3}\\) يحمل الهواء \\(1.58\\ \\mathrm{MW}\\) عبر هذا الدوّار؛ وعند \\(11\\ \\mathrm{m/s}\\) يحمل \\(4.10\\ \\mathrm{MW}\\)."
  },
  "b3012de005fd": {
   "src": "Steady",
@@ -483,6 +579,10 @@
   "src": "Controls",
   "tr": "عناصر التحكّم"
  },
+ "c1d457831f8a": {
+  "src": "The rotor is drawn as a disc seen at an angle, foreshortened to 50 % across, so that both its turning and the wind passing it can be seen; the burgundy blade marks the stored angle \\(\\theta\\). The grey streaks are air: they move by the stored distance \\(\\int v\\,\\mathrm{d}t\\), at 5 px per metre of air, with a constant pattern of 16 px dashes and 22 px gaps. Only the wind arrow grows with the wind speed. The streaks pass through the rotor unchanged; the slowing of the air that we derived in section 3 is not drawn. The table at the top right lists the stored values of the present row. Below, the wind, the rotor speed (with the target dashed) and the generator power are drawn over the full two minutes, dark up to the present sample and pale after it. Behind the generator power, a rose curve shows the power the wind gives the rotor, \\(P_\\text{aero} = \\tau_\\text{aero}\\omega\\); the gap between the two is the rotor storing or returning kinetic energy, as in (7). Watch it open when a gust arrives. The second figure shows the \\(c_p\\) curve with the present operating point and its last three seconds as a trail: when following the wind it stays near the peak; when holding speed it slides along the curve with every gust.",
+  "tr": "يُرسم الدوّار قرصًا يُرى مائلًا، مضغوطًا إلى 50 % من عرضه، ليظهر دورانه ومرور الريح عبره معًا؛ والشفرة العنّابيّة تدلّ على الزاوية المخزّنة \\(\\theta\\). والخطوط الرمادية هواء: تنزاح بمقدار المسافة المخزّنة \\(\\int v\\,\\mathrm{d}t\\)، بمقياس 5 px لكلّ متر من الهواء، بنمط ثابت من شرطات طولها 16 px وفراغات طولها 22 px. ويكبر سهم الريح وحده مع سرعة الريح. وتمرّ الخطوط عبر الدوّار دون تغيير؛ ولا يُرسم تباطؤ الهواء الذي اشتققناه في القسم 3. ويعرض الجدول أعلى اليمين القيم المخزّنة للصفّ الحالي. وأسفله تُرسم الريح وسرعة الدوّار (والسرعة المرجعية بخطّ متقطّع) وقدرة المولّد على مدى الدقيقتين كاملتين، داكنةً حتى العيّنة الحالية وباهتةً بعدها. وخلف قدرة المولّد يبيّن منحنى ورديّ القدرة التي تمنحها الريح للدوّار، \\(P_\\text{aero} = \\tau_\\text{aero}\\omega\\)؛ والفجوة بينهما طاقة حركية يخزنها الدوّار أو يردّها، كما في (7). راقبها وهي تتّسع حين تصل هبّة. ويبيّن الشكل الثاني منحنى \\(c_p\\) مع نقطة التشغيل الحالية وآخر ثلاث ثوانٍ منها أثرًا: عند اتّباع الريح تبقى قرب القمّة؛ وعند تثبيت السرعة تنزلق على المنحنى مع كلّ هبّة."
+ },
  "c56a58df6e51": {
   "src": "15.0–15.4 rpm",
   "tr": "15.0–15.4 rpm"
@@ -511,6 +611,10 @@
   "src": "Follow the wind",
   "tr": "تتبّع الريح"
  },
+ "d1483720947f": {
+  "src": "Above \\(\\lambda \\approx 13.4\\) the formula turns negative and the page sets \\(c_p = 0\\). Here the model simply does not suffice. Ask for 21 rpm in a wind of 4 m/s (\\(\\lambda \\approx 22\\)) and nothing drives the rotor and nothing brakes it: it keeps turning, the wind does no work, and the <em>Energy balance</em> readout shows a dash because there is nothing to divide by.",
+  "tr": "فوق \\(\\lambda \\approx 13.4\\) تصبح الصيغة سالبة فتضع الصفحة \\(c_p = 0\\). وهنا لا يكفي النموذج ببساطة. اطلب 21 دورة في الدقيقة في ريح سرعتها 4 m/s (\\(\\lambda \\approx 22\\)) فلا شيء يدفع الدوّار ولا شيء يكبحه: يظلّ يدور، ولا تبذل الريح شغلًا، وتعرض قراءة <em>ميزان الطاقة</em> خطًّا لأنه لا شيء يُقسم عليه."
+ },
  "d1622a8321e0": {
   "src": "Phyein Usul, home page",
   "tr": "Phyein Usul، الصفحة الرئيسية"
@@ -527,6 +631,10 @@
   "src": "J. F. Manwell, J. G. McGowan and A. L. Rogers, <a href=\"https://doi.org/10.1002/9781119994367\"><em>Wind Energy Explained</em></a>, 2nd edition, Wiley, 2009.",
   "tr": "J. F. Manwell، J. G. McGowan وA. L. Rogers، <a href=\"https://doi.org/10.1002/9781119994367\"><em>Wind Energy Explained</em></a>، الطبعة 2، Wiley، 2009."
  },
+ "d70a199e0c2d": {
+  "src": "Working out that best ratio from the shape of the blade is beyond this note. Instead the page uses a formula due to Heier that was fitted to measured rotor curves, with the blades at zero pitch,",
+  "tr": "وحساب هذه النسبة الأفضل من شكل الشفرة يتجاوز هذه المذكّرة. بدلًا من ذلك تستخدم الصفحة صيغة منسوبة إلى هاير وُفِّقت مع منحنيات دوّارات مقيسة، مع زاوية ميل الشفرات صفرًا،"
+ },
  "d85eba7b2b37": {
   "src": "1 solve",
   "tr": "1 احسب"
@@ -535,9 +643,17 @@
   "src": "Fig.",
   "tr": "الشكل"
  },
+ "d9303b430fbe": {
+  "src": "Now take one of the two away. Without the generator the wind would spin the rotor faster and faster, until the blades no longer bite into the air. Without wind the generator can only drag the rotor down to rest. The interesting physics lies in between. If the generator brakes too little, the rotor runs away; if it brakes too hard, the rotor slows until the blades stall and the wind slips past. A small computer, the controller, reads the rotor speed and decides how hard to brake. It cannot choose the wind, which is a drive that changes in time and is set by someone else, exactly like the force in Fig. 9.",
+  "tr": "والآن انزع أحد الطرفين. من دون المولّد تدوّر الريح الدوّار أسرع فأسرع، إلى أن تكفّ الشفرات عن الإمساك بالهواء. ومن دون الريح لا يستطيع المولّد إلا أن يجرّ الدوّار إلى السكون. والفيزياء الممتعة تقع بينهما. فإذا كبح المولّد أقلّ من اللازم انفلت الدوّار؛ وإذا كبح أكثر من اللازم تباطأ الدوّار حتى تنهار القوّة الرافعة على الشفرات وتنسلّ الريح من بينها. وثمّة حاسوب صغير، هو المتحكّم، يقرأ سرعة الدوّار ويقرّر شدّة الكبح. وهو لا يستطيع اختيار الريح، فهي دافع يتغيّر مع الزمن يضعه غيره، تمامًا كالقوّة في الشكل 9."
+ },
  "db367cf88021": {
   "src": "What the page does",
   "tr": "ماذا تفعل الصفحة"
+ },
+ "dbf60a620cb7": {
+  "src": "Sometimes a constant speed is what we want: for a generator tied to the grid’s frequency, for quiet operation, or to stay away from a tower resonance. Think of holding a car at one speed on a hilly road. One presses harder the further the speed is from the target, and if it stays off for a while, one adds more and more until the error is gone. The controller does the same: it compares \\(\\omega\\) with a target \\(\\omega_\\text{ref}\\) and brakes harder the faster the rotor turns, adding a term that remembers past errors (a PI controller, for <em>proportional</em> and <em>integral</em>):",
+  "tr": "أحيانًا نريد سرعة ثابتة: لمولّد مربوط بتردّد الشبكة، أو لتشغيل هادئ، أو للابتعاد عن رنين البرج. تخيّل أنك تحافظ على سرعة سيارة في طريق كثير التلال. تضغط أشدّ كلّما ابتعدت السرعة عن المطلوب، وإذا ظلّت بعيدة مدّةً أضفت مزيدًا فمزيدًا حتى يزول الخطأ. والمتحكّم يفعل الشيء نفسه: يقارن \\(\\omega\\) بسرعة مرجعية \\(\\omega_\\text{ref}\\) ويكبح أشدّ كلّما أسرع الدوّار، ويضيف حدًّا يتذكّر الأخطاء الماضية (متحكّم PI، من <em>تناسبي</em> و<em>تكاملي</em>):"
  },
  "dc12ac9dc18f": {
   "src": "<span class=\"psec__n\">09</span>On screen",
@@ -546,6 +662,10 @@
  "dc416e1088e4": {
   "src": "Step",
   "tr": "قفزة"
+ },
+ "df608e951b0c": {
+  "src": "<strong>Store.</strong> Every second state goes into the dataset: 6 001 rows of wind, speed, angle, tip-speed ratio, \\(c_p\\), both torques and both powers. With the default settings the energy balance (7) holds to about \\(10^{-7}\\) for a stored run, whose energies are kept to 100 J.",
+  "tr": "<strong>التخزين.</strong> تدخل كل حالة ثانية في مجموعة البيانات: 6 001 صفاً للريح والسرعة والزاوية ونسبة سرعة الطرف و\\(c_p\\) والعزمين والقدرتين. ومع القيم الافتراضية يصحّ ميزان الطاقة (7) إلى نحو \\(10^{-7}\\) لحلّ مخزَّن تُحفظ طاقاته إلى 100 J."
  },
  "dfd65cc1196a": {
   "src": "Stored run",
@@ -574,6 +694,14 @@
  "e70091e7cdb7": {
   "src": "wind",
   "tr": "الريح"
+ },
+ "e8813adfb688": {
+  "src": "Our aim is to keep the rotor at \\(\\lambda_\\text{opt}\\), where it takes the most. That asks for the wind speed, and this the controller cannot measure reliably at the rotor. It can measure \\(\\omega\\). Here is the way out: if the rotor is at the optimum, then \\(v = \\omega R/\\lambda_\\text{opt}\\), so the wind is already told by the speed, and (2) becomes a function of \\(\\omega\\) alone:",
+  "tr": "هدفنا أن نُبقي الدوّار عند \\(\\lambda_\\text{opt}\\) حيث يأخذ الأكثر. وهذا يتطلّب سرعة الريح، ولا يستطيع المتحكّم قياسها بثقة عند الدوّار. لكنه يستطيع قياس \\(\\omega\\). وهنا المخرج: إذا كان الدوّار في الوضع الأمثل فإنّ \\(v = \\omega R/\\lambda_\\text{opt}\\)، فالسرعة تدلّ على الريح، وتصير (2) دالّةً في \\(\\omega\\) وحدها:"
+ },
+ "eb987341d5b4": {
+  "src": "Two lessons stand out. In steady wind the two controllers do almost equally well, because 15 rpm is close to the optimum 15.5 rpm. When the wind changes, holding the speed costs energy: after the step to 9.5 m/s the rotor stays at 15 rpm, \\(\\lambda\\) falls to 6.6 and \\(c_p\\) drops from 0.48 to 0.43, which pulls the captured share of the whole run down to 0.44. Following the wind lets the speed move, and the reward is visible in the last column. Real turbines combine the two. Below their rated wind speed they follow the wind; above it they hold speed and power constant by turning the blades out of the wind (pitch control), which this model does not include.",
+  "tr": "يبرز درسان. في الريح المنتظمة يتقارب أداء المتحكّمين، لأنّ 15 دورة في الدقيقة قريبة من المثلى 15.5. وعندما تتغيّر الريح يكلّف تثبيت السرعة طاقة: بعد القفزة إلى 9.5 m/s يبقى الدوّار عند 15 دورة في الدقيقة، فيهبط \\(\\lambda\\) إلى 6.6 ويهبط \\(c_p\\) من 0.48 إلى 0.43، فيسحب ذلك حصّة الالتقاط للتشغيل كلّه إلى 0.44. أمّا اتّباع الريح فيدع السرعة تتحرّك، ومكافأته ظاهرة في العمود الأخير. والتوربينات الحقيقية تجمع بين الاثنين. دون سرعتها المقنّنة تتبع الريح؛ وفوقها تثبّت السرعة والقدرة بإدارة الشفرات عن الريح (التحكّم بالميل)، وهو ما لا يشمله هذا النموذج."
  },
  "ebe20b89256c": {
   "src": "Hold speed",
@@ -627,6 +755,10 @@
   "src": "A rotor takes a share \\(c_p\\), the <em>power coefficient</em>, of this flux; and since power is torque times angular speed, the wind’s torque on the rotor is that power divided by \\(\\omega\\):",
   "tr": "يأخذ الدوّار حصّة \\(c_p\\)، وتُسمّى <em>معامل القدرة</em>، من هذا التدفّق؛ وبما أنّ القدرة هي العزم مضروبًا في السرعة الزاوية، فإنّ عزم الريح على الدوّار هو هذه القدرة مقسومةً على \\(\\omega\\):"
  },
+ "f6d701349a7f": {
+  "src": "There is a second way to find the force on the disc, and comparing the two gives the answer. Force is momentum changed per second. Each second a mass \\(\\rho A v(1-a)\\) passes through, and it goes from speed \\(v\\) far in front to \\(v_w\\) far behind (we assume, as Betz did, that the pressure on the sides of the sausage adds up to nothing). So \\(\\Delta p\\,A = \\rho A v(1-a)\\,(v - v_w)\\). Equating the two and dividing by \\(v - v_w\\) (recall \\(v^2 - v_w^2 = (v - v_w)(v + v_w)\\)) shows that the disc sees exactly the average of the two speeds, \\(v(1-a) = \\tfrac12(v + v_w)\\), so \\(v_w = v(1-2a)\\). The power the disc extracts is force times the air’s speed through it:",
+  "tr": "وثمّة طريق ثانٍ لإيجاد القوّة على القرص، ومقارنة الاثنين تعطي الجواب. القوّة هي تغيّر الزخم في الثانية. تمرّ كلّ ثانية كتلة \\(\\rho A v(1-a)\\)، وتنتقل من السرعة \\(v\\) بعيدًا أمام القرص إلى \\(v_w\\) بعيدًا خلفه (ونفترض، كما فعل بيتز، أنّ الضغط على جوانب الأسطوانة محصّلته صفر). إذن \\(\\Delta p\\,A = \\rho A v(1-a)\\,(v - v_w)\\). وبمساواتهما والقسمة على \\(v - v_w\\) (تذكّر أنّ \\(v^2 - v_w^2 = (v - v_w)(v + v_w)\\)) يتبيّن أنّ القرص يرى بالضبط متوسّط السرعتين، \\(v(1-a) = \\tfrac12(v + v_w)\\)، فيكون \\(v_w = v(1-2a)\\). والقدرة التي يستخلصها القرص هي القوّة مضروبةً في سرعة الهواء عبره:"
+ },
  "f72f0eda6052": {
   "src": "Simulations",
   "tr": "المحاكاة"
@@ -667,28 +799,16 @@
   "src": "26.18 kWh",
   "tr": "26.18 kWh"
  },
+ "fed135774b65": {
+  "src": "The share \\(c_p\\) is zero at \\(a = 0\\), where the disc does nothing, and zero at \\(a = 1\\), where it stops the air. To find the top in between we set \\(\\mathrm{d}c_p/\\mathrm{d}a = 4(1-a)(1-3a) = 0\\), which gives \\(a = 1/3\\), and",
+  "tr": "الحصّة \\(c_p\\) صفر عند \\(a = 0\\) حيث لا يفعل القرص شيئًا، وصفر عند \\(a = 1\\) حيث يوقف الهواء. ولإيجاد القمّة بينهما نضع \\(\\mathrm{d}c_p/\\mathrm{d}a = 4(1-a)(1-3a) = 0\\)، فنحصل على \\(a = 1/3\\)، و"
+ },
+ "ff9ffe351b35": {
+  "src": "Why not take everything? To take all of its energy we would have to stop the air, and stopped air would pile up in front of the disc and block the air behind it, so that nothing further could arrive. A rotor that lets the air pass untouched takes nothing either. The best must lie in between. Albert Betz worked it out in 1920 by replacing the rotor with an idealised thin disc that the air pushes against. Let the air arrive at speed \\(v\\), cross the disc at \\(v(1-a)\\) and leave in the far wake at \\(v_w\\). The number \\(a\\) measures how much the disc slows the air.",
+  "tr": "ولمَ لا نأخذ كلّ شيء؟ لأخذ طاقة الهواء كلّها علينا أن نوقفه، والهواء الموقوف يتكدّس أمام القرص ويسدّ الطريق على ما خلفه فلا يصل شيء بعده. والدوّار الذي يدع الهواء يمرّ دون مساس لا يأخذ شيئًا أيضًا. فالأفضل لا بدّ أن يقع بينهما. وقد استنتجه ألبرت بيتز عام 1920 بأن استبدل بالدوّار قرصًا رقيقًا مثاليًّا يدفعه الهواء. لنفرض أنّ الهواء يصل بسرعة \\(v\\)، ويعبر القرص بسرعة \\(v(1-a)\\)، ويخرج في الأثر البعيد بسرعة \\(v_w\\). والعدد \\(a\\) يقيس مقدار ما يُبطئ القرصُ الهواءَ."
+ },
  "ffee58552336": {
   "src": "3 play",
   "tr": "3 شغّل"
- },
- "0d8bf4b959da": {
-  "src": "The wind turns the rotor; the generator brakes it and turns that work into electricity. A controller decides how hard to brake: hold the rotor at one speed, or let it follow the wind. Two minutes of operation were computed beforehand for every setting of the sliders; the page fetches the one you set and plays it back.",
-  "tr": "تُدير الريح الدوّار؛ ويكبحه المولّد فيحوّل ذلك الشغل إلى كهرباء. ويقرّر متحكّم مقدار الكبح: أن يُبقي الدوّار على سرعة واحدة، أو أن يتركه يتبع الريح. وقد حُسبت دقيقتان من التشغيل مسبقًا لكل وضعٍ من أوضاع المنزلقات؛ فتجلب الصفحة الوضع الذي اخترته وتعرضه."
- },
- "ae86472d5e00": {
-  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. Only a parameter curve is still solved in your browser.",
-  "tr": "كما في الشكل 9، لا يُكامَل شيء بينما تشاهد. فالريح دالة معلومة للزمن، ولذلك يحدّد الضغط على <em>Solve</em> الحلَّ كلّه. وقد حُسبت حلول جميع أوضاع المنزلقات مرّة واحدة على Kaggle بالخطوات الواردة أدناه، وخُزّنت خمس مرّات في الثانية؛ فتجلب الصفحة حلّك وتملأ العيّنات الواقعة بينها بمنحنى تكعيبي. ولا يبقى ما يُحلّ في متصفّحك إلا منحنى المعامل."
- },
- "a330d04ea3b3": {
-  "src": "Above \\(\\lambda \\approx 13.4\\) the formula turns negative and the page sets \\(c_p = 0\\). This is a limit of the model. Ask for 21 rpm in a wind of 4 m/s (\\(\\lambda \\approx 22\\)) and nothing drives the rotor and nothing brakes it: it keeps turning, the wind does no work, and the <em>Energy balance</em> readout shows a dash because there is nothing to divide by.",
-  "tr": "فوق \\(\\lambda \\approx 13.4\\) تصير الصيغة سالبة فتضع الصفحة \\(c_p = 0\\). هذا حدّ من حدود النموذج. اطلب 21 rpm في ريح سرعتها 4 m/s (\\(\\lambda \\approx 22\\)) فلا شيء يدفع الدوّار ولا شيء يكبحه: يستمر في الدوران، ولا تبذل الريح شغلاً، وتعرض قراءة <em>Energy balance</em> شرطة لأنه لا يوجد ما يُقسَم عليه."
- },
- "df608e951b0c": {
-  "src": "<strong>Store.</strong> Every second state goes into the dataset: 6 001 rows of wind, speed, angle, tip-speed ratio, \\(c_p\\), both torques and both powers. With the default settings the energy balance (7) holds to about \\(10^{-7}\\) for a stored run, whose energies are kept to 100 J.",
-  "tr": "<strong>التخزين.</strong> تدخل كل حالة ثانية في مجموعة البيانات: 6 001 صفاً للريح والسرعة والزاوية ونسبة سرعة الطرف و\\(c_p\\) والعزمين والقدرتين. ومع القيم الافتراضية يصحّ ميزان الطاقة (7) إلى نحو \\(10^{-7}\\) لحلّ مخزَّن تُحفظ طاقاته إلى 100 J."
- },
- "68e2c35634af": {
-  "src": "As in Fig. 9, nothing is integrated while you watch. The wind is a known function of time, so pressing <em>Solve</em> fixes the whole run. The runs of every slider setting were computed once on Kaggle with the steps below and are stored five times a second; the page fetches yours and fills in the samples between with a cubic. The four built-in curves of the panel are stored too, at all 6 001 samples; only a curve that you change yourself is still solved in your browser.",
-  "tr": "كما في الشكل 9، لا يُكامَل شيء بينما تشاهد. فالريح دالة معلومة للزمن، ولذلك يحدّد الضغط على <em>Solve</em> الحلَّ كلّه. وقد حُسبت حلول جميع أوضاع المنزلقات مرّة واحدة على Kaggle بالخطوات الواردة أدناه، وخُزّنت خمس مرّات في الثانية؛ فتجلب الصفحة حلّك وتملأ العيّنات الواقعة بينها بمنحنى تكعيبي. والمنحنيات الأربعة المدمجة في اللوحة مخزَّنة أيضاً بكل عيّناتها الـ 6 001؛ ولا يُحلّ في متصفّحك إلا منحنى تغيّره بنفسك."
  }
 }

@@ -288,3 +288,15 @@ A curve now puts its exact value on the slider instead of the nearest step, so t
 itself; a hand on the slider puts it back on its steps ([curve.md](../scripts/curve.md), "Exact values on the slider"). On this page the slider shows exactly the target r the solver used at the stored sample on screen, and the curve's ends
 are no longer put on the slider's 0.01 m steps; the five examples' ends lie on them anyway, so their numbers are unchanged
 (rerun in Chromium: settled after 16.31, 3.81 and 3.44 s, as above).
+
+## The note in Numa's voice · 27 December 2026
+
+The note keeps its sections, equations and figures. Sections now open with their aim and a picture from everyday experience;
+§7 derives Lagrange's equation from Newton's law; §4 derives the two potential energies from work; §15 says what a target curve
+does. The energy-flow figure, which comes first in reading order, is now Figure 5 and the coordinates are Figure 6. The gains
+and the fastest eigenvalue quoted are the page's own at the slider's ρ (19.24, −201.94, 120.25, 0.04, 0.53, 22.16; −15.00).
+`node notes/fig11/voice_check.cjs` recomputes them with the page's functions; the §1.4 energies are from `energy_path.py`.
+Applied by `python3 notes/fig11/voice_rewrite.py` (once), with German and Arabic. The walkthrough and the page code are unchanged.
+
+**Open, page code:** at exactly N₀ = 0 `rankOf()` reports rank 6, because it scales round-off columns to unit length; the exact
+model has rank 2 there. The note says so.
