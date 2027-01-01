@@ -11,6 +11,10 @@
   "src": "<span class=\"sw sw--dash\"></span>your drawing",
   "tr": "<span class=\"sw sw--dash\"></span>رسمك"
  },
+ "0dc21a132228": {
+  "src": "For the six presets your browser does none of this. All of it was computed once, in advance, on Kaggle in double precision: the resampled points, the coefficients and, for every K from 1 to 120, the curve and with it every joint of the chain at 600 equally spaced phases of the loop. The page only reads these stored numbers. Your own drawing is the exception, since nobody could compute it before you drew it: it goes through the steps above in your browser.",
+  "tr": "في القوالب الستة لا يفعل متصفحك شيئًا من هذا. فقد حُسب كل شيء مرة واحدة، مسبقًا، على Kaggle بالدقة المضاعفة: النقاط المعاد أخذها، والمعاملات، ولكل K من 1 إلى 120 المنحني ومعه كل مفصل من السلسلة عند 600 طور متساوية التباعد في الدورة. والصفحة لا تفعل إلا قراءة هذه الأعداد المخزّنة. رسمك الخاص هو الاستثناء، إذ لم يكن أحد يستطيع حسابه قبل أن ترسمه: فهو يمرّ بالخطوات أعلاه في متصفحك."
+ },
  "105eb6c309c0": {
   "src": "Follow the pen",
   "tr": "تتبّع القلم"
@@ -35,9 +39,17 @@
   "src": "Most of a shape lives in a few slow, large circles: the two circles that turn once per loop, one each way, already draw an ellipse of roughly the right size and tilt. Faster, smaller circles add corners and wiggles. Fig. 8b lists the circle radii, and the K slider decides how many are kept. The description is kinematics, not dynamics. No force makes the bead move this way; the circles describe the motion completely without explaining it. That is also why Ptolemy’s epicycles, circles riding on circles, could follow the planets so well without being the right physics.",
   "tr": "يكمن معظم الشكل في بضع دوائر بطيئة كبيرة: فالدائرتان اللتان تدور كل منهما مرة في كل دورة، واحدة في كل اتجاه، ترسمان بالفعل قطعًا ناقصًا حجمه وميله صحيحان تقريبًا. وتضيف الدوائر الأسرع والأصغر زوايا وتعرّجات. يعرض الشكل 8b أنصاف أقطار الدوائر، ويحدّد المنزلق K عدد ما يُحتفظ به منها. هذا وصف للحركة (الكينماتيك) لا للقوى (الديناميك): لا تحرّك قوةٌ الخرزة بهذه الطريقة؛ فالدوائر تصف الحركة وصفًا كاملًا دون أن تفسّرها. ولهذا أيضًا تمكّنت أفلاك التدوير عند بطليموس، دوائر تدور على دوائر، من تتبّع الكواكب بدقّة، دون أن تكون الفيزياء الصحيحة."
  },
+ "1814f73aff7f": {
+  "src": "Take a stick, pin one end to the table and let it turn steadily. Its free end draws a circle and nothing else. Now pin a second, shorter stick to that free end and let it turn at its own rate, then a third on the second, and put a pen on the last tip. With the right lengths, rates and starting angles the pen can write a heart, a letter or the outline of a country. The figure above builds such a chain for any shape you draw.",
+  "tr": "خذ عصًا، وثبّت أحد طرفيها على الطاولة ودعها تدور بانتظام. طرفها الحر يرسم دائرة ولا شيء غيرها. ثبّت الآن عصًا ثانية أقصر في ذلك الطرف الحر ودعها تدور بمعدّلها الخاص، ثم ثالثة على الثانية، وضع قلمًا على الطرف الأخير. بالأطوال والمعدّلات وزوايا البدء المناسبة يستطيع القلم أن يكتب قلبًا أو حرفًا أو حدود بلد. الشكل أعلاه يبني مثل هذه السلسلة لأي شكل ترسمه."
+ },
  "1891c620c3ad": {
   "src": "E. M. Stein and R. Shakarchi, <a href=\"https://press.princeton.edu/books/hardcover/9780691113845/fourier-analysis\"><em>Fourier Analysis: An Introduction</em></a>, Princeton University Press, 2003: chapters 2 and 3 (Fourier series and their convergence) and 7 (finite Fourier analysis).",
   "tr": "E. M. Stein و R. Shakarchi، <a href=\"https://press.princeton.edu/books/hardcover/9780691113845/fourier-analysis\"><em>Fourier Analysis: An Introduction</em></a>، Princeton University Press، 2003: الفصلان 2 و3 (متسلسلات فورييه وتقاربها) والفصل 7 (تحليل فورييه المنتهي)."
+ },
+ "189d907c85d8": {
+  "src": "The square root matters, and it is easy to be fooled by the first number. For the heart a single circle (\\(k = -1\\): the preset is traced clockwise) keeps \\(94.3\\,\\%\\) of \\(\\langle |z|^2\\rangle\\), which sounds nearly finished, yet the relative error is \\(\\sqrt{0.057} = 24\\,\\%\\). At the default \\(K = 24\\) the panel reads \\(99.99\\,\\%\\) kept and an RMS error of \\(0.00541\\), still \\(0.75\\,\\%\\) of the heart’s RMS size \\(\\sqrt{0.5150} = 0.718\\). Figure 3 follows the relative error over every K, and Figure 4 shows what it looks like.",
+  "tr": "الجذر التربيعي مهم، ومن السهل أن يخدعنا العدد الأول. في القلب تحتفظ دائرة واحدة (\\(k = -1\\): فالقالب يُرسم مع عقارب الساعة) بـ\\(94.3\\,\\%\\) من \\(\\langle |z|^2\\rangle\\)، وهو ما يبدو شبه مكتمل، ومع ذلك فالخطأ النسبي \\(\\sqrt{0.057} = 24\\,\\%\\). عند القيمة الأصلية \\(K = 24\\) تعرض اللوحة \\(99.99\\,\\%\\) محفوظة وخطأً تربيعيًا متوسطًا \\(0.00541\\)، أي ما زال \\(0.75\\,\\%\\) من الحجم التربيعي المتوسط للقلب \\(\\sqrt{0.5150} = 0.718\\). تتتبّع Figure 3 الخطأ النسبي على كل قيم K، وتبيّن Figure 4 كيف يبدو."
  },
  "18ba04fdcc2d": {
   "src": "Draw &amp; Decompose<span class=\"dot\">.</span>",
@@ -71,6 +83,10 @@
   "src": "Animations in which a chain of spinning circles draws a portrait, a signature or the outline of a country are shared widely online. Each circle turns at a steady rate, carried on the rim of the one before it, and the last one holds a pen. The figure above makes such a chain for any shape you draw.",
   "tr": "تنتشر على الإنترنت على نطاق واسع رسوم متحرّكة ترسم فيها سلسلة من الدوائر الدوّارة صورة شخصية أو توقيعًا أو حدود بلد. تدور كلّ دائرة بسرعة ثابتة، محمولةً على حافّة الدائرة التي قبلها، وتحمل الأخيرة قلمًا. تبني المحاكاة أعلاه سلسلةً كهذه لأيّ شكل ترسمه."
  },
+ "2893e0f3f35c": {
+  "src": "We keep only the shape of the drawing and ask where a bead is that runs once around it at constant speed. Put the drawing in the complex plane, \\(z = x + iy\\), with \\(x\\) to the right, \\(y\\) up and \\(i^2 = -1\\). One complex number then holds the two coordinates, and multiplying it by \\(e^{i\\theta} = \\cos\\theta + i\\sin\\theta\\) turns it through the angle \\(\\theta\\) without changing its length, which is exactly what an arm does. Let \\(s\\) be the distance travelled along the curve from its start and \\(L\\) its total length, and use the loop parameter \\(t = 2\\pi s/L\\), which runs from \\(0\\) to \\(2\\pi\\) once around. Notice that \\(t\\) is not a clock: the animation plays one loop in \\(T_\\text{loop}\\) seconds, set by the <em>Time per loop</em> slider (\\(12\\ \\mathrm{s}\\) by default). A closed curve is then a \\(2\\pi\\)-periodic function, and any such function whose squared size has a finite average has a Fourier series, which approaches it in the mean-square sense as more terms are added. We quote this theorem and do not prove it:",
+  "tr": "لا نحتفظ من الرسم إلا بشكله، ونسأل أين تكون خرزة تدور حوله مرة واحدة بسرعة ثابتة. نضع الرسم في المستوي المركّب، \\(z = x + iy\\)، حيث \\(x\\) نحو اليمين و\\(y\\) نحو الأعلى و\\(i^2 = -1\\). عندئذٍ يحمل عدد مركّب واحد الإحداثيين، وضربه في \\(e^{i\\theta} = \\cos\\theta + i\\sin\\theta\\) يديره بالزاوية \\(\\theta\\) دون أن يغيّر طوله، وهذا بالضبط ما تفعله الذراع. ليكن \\(s\\) المسافة المقطوعة على المنحني من بدايته و\\(L\\) طوله الكلي، ونستعمل وسيط الدورة \\(t = 2\\pi s/L\\) الذي يمتد من \\(0\\) إلى \\(2\\pi\\) في لفة واحدة. انتبه إلى أن \\(t\\) ليس ساعة: فالحركة تعرض دورة واحدة في \\(T_\\text{loop}\\) ثانية، يحدّدها منزلق <em>Time per loop</em> (والقيمة الأصلية \\(12\\ \\mathrm{s}\\)). المنحني المغلق إذن دالة دورها \\(2\\pi\\)، وكل دالة كهذه يكون متوسط مربع قيمتها المطلقة منتهيًا لها متسلسلة فورييه، تقترب منها بمعنى متوسط المربعات كلما أضفنا حدودًا. ننقل هذه المبرهنة ولا نبرهنها:"
+ },
  "2a37335eebda": {
   "src": "Heart",
   "tr": "القلب"
@@ -91,9 +107,17 @@
   "src": "Constant speed is a choice. The same shape traced at a different pace, for example with the timing of your own hand, would give a different set of circles. The page’s choice makes \\(\\langle |z|^2\\rangle\\) very nearly the moment of inertia per unit mass of a uniform wire and makes the circles depend on the shape alone.",
   "tr": "السرعة الثابتة اختيار. فالشكل نفسه إذا رُسم بوتيرة مختلفة، كأن يُرسم بإيقاع يدك أنت، لأعطى مجموعة أخرى من الدوائر. واختيار الصفحة يجعل \\(\\langle |z|^2\\rangle\\) قريبًا جدًّا من عزم العطالة لواحدة الكتلة لسلك متجانس، ويجعل الدوائر تعتمد على الشكل وحده."
  },
+ "32dd0717153c": {
+  "src": "Why do these powers of \\(k\\) settle the error? Keeping the \\(K\\) largest circles means keeping roughly those with \\(|k|\\) up to \\(K/2\\), since each value of \\(|k|\\) comes with two senses of turning. By (9) the squared error is what lies beyond. If \\(|c_k| \\approx A/k^2\\) for a constant \\(A\\), the dropped sum is close to an integral, \\(\\sum_{k>K/2} A^2/k^4 \\approx \\int_{K/2}^{\\infty} A^2\\,\\mathrm{d}k/k^4 = A^2/\\big(3\\,(K/2)^3\\big)\\), taken once for each sense that carries circles. It shrinks as \\(K^{-3}\\), so the error \\(e_K\\) falls as \\(K^{-3/2}\\), which is the slope of the heart in Figure 3. With \\(|c_k| \\approx A/|k|\\) the same integral gives \\(A^2/(K/2)\\), and the error falls only as \\(K^{-1/2}\\).",
+  "tr": "لماذا تقرّر قوى \\(k\\) هذه مقدار الخطأ؟ الاحتفاظ بأكبر \\(K\\) دائرة يعني تقريبًا الاحتفاظ بما فيه \\(|k|\\) حتى \\(K/2\\)، لأن كل قيمة لـ\\(|k|\\) تأتي باتجاهين للدوران. وبحسب (9) فمربع الخطأ هو ما يقع بعد ذلك. إذا كان \\(|c_k| \\approx A/k^2\\) بثابت \\(A\\)، فالمجموع المُسقط قريب من تكامل، \\(\\sum_{k>K/2} A^2/k^4 \\approx \\int_{K/2}^{\\infty} A^2\\,\\mathrm{d}k/k^4 = A^2/\\big(3\\,(K/2)^3\\big)\\)، يُحسب مرة لكل اتجاه دوران يحمل دوائر. وهو يتقلّص مثل \\(K^{-3}\\)، فيتناقص الخطأ \\(e_K\\) مثل \\(K^{-3/2}\\)، وهو ميل منحني القلب في Figure 3. وإذا كان \\(|c_k| \\approx A/|k|\\) أعطى التكامل نفسه \\(A^2/(K/2)\\)، ولا يتناقص الخطأ إلا مثل \\(K^{-1/2}\\)."
+ },
  "33bd5a5dddcd": {
   "src": "© 2026 Numa Koudsie",
   "tr": "© 2026 نعمة سائر قدسية"
+ },
+ "35c32ea2ea72": {
+  "src": "with equality for a polygon, whose acceleration is zero between corners. If the position itself jumps by \\(\\Delta z\\) at \\(t_0\\), as it does where the series closes an open stroke, then already the first integration by parts leaves a boundary term, \\(\\Delta z\\,e^{-ikt_0}/(2\\pi i k)\\), and hence",
+  "tr": "مع المساواة التامة في المضلّع، الذي ينعدم تسارعه بين الزوايا. وإذا قفز الموضع نفسه بمقدار \\(\\Delta z\\) عند \\(t_0\\)، كما يحدث حيث تغلق المتسلسلة خطًّا مفتوحًا، فإن المكاملة الأولى بالتجزئة تترك منذ البداية حدًّا طرفيًا، \\(\\Delta z\\,e^{-ikt_0}/(2\\pi i k)\\)، ومنه"
  },
  "35ca4c5dc64c": {
   "src": "<span class=\"pfig__n\">Figure 2</span>Left: a closed stroke as the pointer records it; the points bunch where the hand slowed down. Right: the same stroke resampled at \\(N\\) points a distance \\(\\Delta s\\) apart along it (\\(N = 16\\) here so they can be told apart; the page uses \\(N = 256\\)), computed with the page’s own resampling routine. The cross is the mean of the samples, an approximation to the centre of mass of a uniform wire of this shape, and the arrow from it is one centred sample \\(z_n\\). A hand-drawn stroke rarely closes exactly, so the series has to step from \\(z_{N-1}\\) back to \\(z_0\\) (dashed).",
@@ -114,6 +138,10 @@
  "395f6b0a1b7b": {
   "src": "Figure eight",
   "tr": "شكل الثمانية"
+ },
+ "3bb44b6d34cb": {
+  "src": "Everything above becomes five steps, run once each time a shape is decomposed, and one cheap step per frame.",
+  "tr": "كل ما سبق يصير خمس خطوات تُنفَّذ مرة واحدة كلما حُلّل شكل، وخطوة رخيصة واحدة في كل إطار."
  },
  "3d932a7629bb": {
   "src": "with equality for a polygon, whose velocity is constant between corners. If instead the position itself jumps by \\(\\Delta z\\), as it does where the series closes an open stroke, one integration by parts is enough and",
@@ -147,6 +175,14 @@
   "src": "<span class=\"pfig__n\">Figure 1</span>Three circles chained tip to tail (a schematic, not one of the presets). The first circle is centred on the origin, and each later circle is centred on the tip of the arm before it. Arm \\(j\\) has length \\(|c_{k_j}|\\) and makes \\(k_j\\) turns per loop; its angle is \\(\\theta_j\\). The pen at the last tip traces the burgundy curve. With \\(k = 1, -2, 4\\), after a third of a loop the whole chain has the same shape turned through \\(120^\\circ\\), so the curve has three-fold symmetry.",
   "tr": "<span class=\"pfig__n\">الشكل 1</span>ثلاث دوائر موصولة طرفًا بطرف (رسم تخطيطي، وليست إحدى الإعدادات المسبقة). الدائرة الأولى مركزها نقطة الأصل، ومركز كل دائرة لاحقة هو طرف الذراع التي قبلها. الذراع \\(j\\) طولها \\(|c_{k_j}|\\) وتدور \\(k_j\\) دورةً في كل دورة؛ وزاويتها \\(\\theta_j\\). يرسم القلم عند الطرف الأخير المنحنى العنّابي. ومع \\(k = 1, -2, 4\\)، بعد ثلث دورة تكون السلسلة كلها بالشكل نفسه بعد أن تُدار بزاوية \\(120^\\circ\\)، فللمنحنى تناظر ثلاثي."
  },
+ "4524887c4b7a": {
+  "src": "We already know the trick from sound. A music equaliser splits a song into frequency bands and gives each its own slider, because a sound is a sum of steady tones. JPEG pictures and MP3 songs go one step further: they store a list of frequency components and round the small ones away, and since eye and ear hardly miss them, the file shrinks. The <em>Circles K</em> slider of this page does the same to a drawing. It keeps the K largest circles and silences the rest.",
+  "tr": "نعرف هذه الحيلة من الصوت. معادل الصوت في جهاز الموسيقى يقسم الأغنية إلى نطاقات ترددية ويعطي كلًّا منها منزلقه، لأن الصوت مجموع نغمات منتظمة. وصور JPEG وأغاني MP3 تذهب خطوة أبعد: تخزّن قائمة بالمركّبات الترددية وتُسقط الصغيرة منها، وبما أن العين والأذن لا تكادان تفتقدانها يصغر الملف. ومنزلق <em>Circles K</em> في هذه الصفحة يفعل الشيء نفسه بالرسم. فهو يبقي أكبر K دائرة ويُسكت الباقي."
+ },
+ "477e41a36e3e": {
+  "src": "with \\(\\Delta t\\) the real time since the last frame, at most \\(0.05\\ \\mathrm{s}\\). The partial sums of (15) are the joints of the chain, and the last one is the pen. For your own drawing the browser evaluates this sum at the current \\(t\\). For a preset it reads the joints at the stored phase nearest to \\(t\\), a step of \\(1/600\\) of a loop, or \\(20\\ \\mathrm{ms}\\) at the default \\(12\\ \\mathrm{s}\\). Nothing is integrated step by step in either case, so no error piles up, and after every loop the pen returns to the same place.",
+  "tr": "حيث \\(\\Delta t\\) الزمن الحقيقي منذ الإطار السابق، وأقصاه \\(0.05\\ \\mathrm{s}\\). المجاميع الجزئية لـ(15) هي مفاصل السلسلة، وآخرها القلم. في رسمك الخاص يحسب المتصفح هذا المجموع عند قيمة \\(t\\) الحالية. وفي القالب يقرأ المفاصل عند الطور المخزّن الأقرب إلى \\(t\\)، بخطوة \\(1/600\\) من الدورة، أي \\(20\\ \\mathrm{ms}\\) عند القيمة الأصلية \\(12\\ \\mathrm{s}\\). ولا تكامل خطوةً خطوة في أي من الحالتين، فلا يتراكم خطأ، وبعد كل دورة يعود القلم إلى الموضع نفسه."
+ },
  "4a81ec85f9b8": {
   "src": "<span>9</span>What the model leaves out",
   "tr": "<span>9</span>ما يغفله النموذج"
@@ -162,6 +198,14 @@
  "4d97e12fb86e": {
   "src": "Restart loop",
   "tr": "إعادة تشغيل الدورة"
+ },
+ "4f52e90640b4": {
+  "src": "This is a lovely result. Each coefficient comes out on its own, from the curve alone, without knowing any of the others, so adding a circle never changes the circles already found. It is also what makes the K slider cheap: changing K only decides how many of a fixed list are drawn.",
+  "tr": "هذه نتيجة جميلة. كل معامل يخرج وحده، من المنحني فقط، دون معرفة أي من الآخرين، فإضافة دائرة لا تغيّر أبدًا الدوائر التي وُجدت. وهذا أيضًا ما يجعل منزلق K رخيصًا: تغيير K لا يقرّر إلا كم دائرة تُرسم من قائمة ثابتة."
+ },
+ "505ec0cb0e29": {
+  "src": "Before any formula, look at the parts. There is one fixed point, the centre of the figure. There are arms, each a straight piece of fixed length, the first turning about the centre and each later one about the tip of the arm before it. Every arm turns a whole number of times while the pen makes one round, some anticlockwise, some clockwise. With no arms the pen rests at the centre. One arm gives a circle. Two arms turning once per round in opposite senses give an ellipse: where the arms point the same way they stretch each other, a quarter round later they fight. Every further arm adds a smaller, quicker stir on top of what the others already do, like the tremor of a hand riding on the sweep of the whole arm. You can give the machine two inputs. A new stroke changes all the lengths and starting angles at once. The K slider changes nothing about the arms and only decides how many of them are mounted.",
+  "tr": "انظر إلى الأجزاء قبل أي معادلة. هناك نقطة ثابتة واحدة، مركز الشكل. وهناك أذرع، كل منها قطعة مستقيمة بطول ثابت، تدور الأولى حول المركز وكل لاحقة حول طرف التي قبلها. تدور كل ذراع عددًا صحيحًا من المرات بينما يقوم القلم بجولة واحدة، بعضها عكس عقارب الساعة وبعضها معها. بلا أذرع يبقى القلم ساكنًا في المركز. ذراع واحدة تعطي دائرة. وذراعان تدوران مرة في كل جولة باتجاهين متعاكسين تعطيان قطعًا ناقصًا: حيث تشيران إلى الجهة نفسها تمدّ إحداهما الأخرى، وبعد ربع جولة تتعاكسان. وكل ذراع إضافية تضيف فوق ما تفعله الأخريات تحريكًا أصغر وأسرع، مثل ارتعاشة اليد راكبةً على حركة الذراع كلها. وتستطيع أن تعطي الآلة مُدخلين. خطّ جديد يغيّر كل الأطوال وزوايا البدء دفعة واحدة. ومنزلق K لا يغيّر شيئًا في الأذرع، بل يقرّر فقط كم منها يُركَّب."
  },
  "54239dd347f4": {
   "src": "The series always closes the stroke. An open stroke is closed with a straight jump from its end to its start, and the ringing there narrows as K grows but does not shrink.",
@@ -187,9 +231,17 @@
   "src": "Exercise 5.1 · on the figure above",
   "tr": "تمرين 5.1 · على المحاكاة أعلاه"
  },
+ "5a682e769638": {
+  "src": "Here we meet a practical difficulty: nobody can integrate a curve drawn by hand, but we can add up samples of it. The page takes \\(N = 256\\) samples \\(z_n = z(t_n)\\) at equal steps \\(t_n = 2\\pi n/N\\), \\(n = 0, 1, \\dots, N-1\\) (very nearly: the page spaces them \\(L/(N-1)\\) apart along the stroke, so that the last repeats the first, Section 7.1). The integral (3) is the area under its integrand, which we cut into \\(N\\) strips of width \\(2\\pi/N\\). Adding the strips and dividing by \\(2\\pi\\) leaves a plain average, the <em>discrete Fourier transform</em> normalised by \\(1/N\\):",
+  "tr": "هنا نصادف صعوبة عملية: لا أحد يستطيع أن يكامل منحنيًا رُسم باليد، لكننا نستطيع أن نجمع عيّنات منه. تأخذ الصفحة \\(N = 256\\) عيّنة \\(z_n = z(t_n)\\) بخطوات متساوية \\(t_n = 2\\pi n/N\\)، \\(n = 0, 1, \\dots, N-1\\) (تقريبًا جدًا: فالصفحة تباعد بينها بمقدار \\(L/(N-1)\\) على طول الخط، بحيث تكرّر الأخيرة الأولى، القسم 7.1). التكامل (3) هو المساحة تحت الدالة المكاملة، نقطعها إلى \\(N\\) شريحة عرض كل منها \\(2\\pi/N\\). وبجمع الشرائح والقسمة على \\(2\\pi\\) يبقى متوسط بسيط، هو <em>تحويل فورييه المتقطّع</em> بتطبيع \\(1/N\\):"
+ },
  "5cc4bad5a32b": {
   "src": "<span>6</span>Corners cost circles&nbsp;★",
   "tr": "<span>6</span>الزوايا تكلّف دوائر&nbsp;★"
+ },
+ "5d61fd83d6ff": {
+  "src": "We have gained a factor \\(1/k\\). Each time the curve can be differentiated once more without a jump, we can integrate by parts again and gain another. The bead moves at constant speed \\(v = L/2\\pi\\) per unit of \\(t\\), and at a corner its velocity jumps: it keeps its speed but changes direction at once. Call the jump \\(\\Delta\\dot z_j = \\dot z(t_j^{+}) - \\dot z(t_j^{-})\\) at the corner reached at \\(t_j\\). Cut the integral in (11) at the corners and integrate each smooth piece by parts. The piece that ends at \\(t_j\\) leaves the term \\(\\dot z(t_j^{-})\\,e^{-ikt_j}/(-ik)\\), the piece that starts there leaves \\(-\\dot z(t_j^{+})\\,e^{-ikt_j}/(-ik)\\), and together they give \\(\\Delta\\dot z_j\\,e^{-ikt_j}/(ik)\\). What remains is an integral over the acceleration, which is one power of \\(1/k\\) smaller again when the acceleration is smooth between corners. Since \\(1/(ik)^2 = -1/k^2\\),",
+  "tr": "ربحنا عاملًا \\(1/k\\). وكلما أمكن اشتقاق المنحني مرة أخرى دون قفزة، كاملنا بالتجزئة ثانية وربحنا عاملًا آخر. تتحرك الخرزة بسرعة ثابتة \\(v = L/2\\pi\\) لكل وحدة من \\(t\\)، وعند الزاوية تقفز سرعتها المتجهة: يبقى مقدارها ويتغير اتجاهها دفعة واحدة. لنسمِّ القفزة عند الزاوية التي نبلغها عند \\(t_j\\): \\(\\Delta\\dot z_j = \\dot z(t_j^{+}) - \\dot z(t_j^{-})\\). نقطّع التكامل في (11) عند الزوايا ونكامل كل قطعة ملساء بالتجزئة. القطعة المنتهية عند \\(t_j\\) تترك الحد \\(\\dot z(t_j^{-})\\,e^{-ikt_j}/(-ik)\\)، والقطعة التي تبدأ هناك تترك \\(-\\dot z(t_j^{+})\\,e^{-ikt_j}/(-ik)\\)، ومعًا يعطيان \\(\\Delta\\dot z_j\\,e^{-ikt_j}/(ik)\\). ويبقى تكامل على التسارع، أصغر بقوة إضافية من \\(1/k\\) حين يكون التسارع أملس بين الزوايا. وبما أن \\(1/(ik)^2 = -1/k^2\\)،"
  },
  "5efc90d319d2": {
   "src": "Reconstruction",
@@ -267,6 +319,10 @@
   "src": "<b>Fig. 8b</b> · amplitude spectrum <span class=\"tx\">\\(|c_k|\\)</span>, <span class=\"tx\">\\(-60 \\le k \\le 60\\)</span> · burgundy = terms in use",
   "tr": "<b>الشكل 8b</b> · طيف السعة <span class=\"tx\">\\(|c_k|\\)</span>، <span class=\"tx\">\\(-60 \\le k \\le 60\\)</span> · العنّابي = الحدود المستعملة"
  },
+ "7e54107c609e": {
+  "src": "Constant speed is a choice. The same shape traced at a different pace, for example with the timing of your own hand, would give a different set of circles. We choose constant speed because the circles then depend on the shape alone, and because \\(\\langle |z|^2\\rangle\\) becomes very nearly \\(I/m\\) of a uniform wire.",
+  "tr": "السرعة الثابتة اختيار. الشكل نفسه إذا رُسم بإيقاع آخر، بتوقيت يدك مثلًا، أعطى دوائر أخرى. نختار السرعة الثابتة لأن الدوائر عندئذٍ تتوقف على الشكل وحده، ولأن \\(\\langle |z|^2\\rangle\\) يكاد يصير \\(I/m\\) لسلك منتظم."
+ },
  "7e80864b313c": {
   "src": "One detail of the resampling leaves a visible mark. The first and last samples are the two ends of the stroke, and the presets close exactly, so for them \\(z_{255}\\) lands on \\(z_0\\): one of the 256 steps around the loop has zero length, as if the bead paused there. Like any jump in the parametrisation, this one-step pause adds radii that fall only as \\(1/|k|\\), of about \\(\\Delta s/(2\\pi|k|)\\). For the figure eight, with \\(\\Delta s = 0.0203\\), that estimate gives \\(5.4\\times10^{-5}\\) at \\(|k| = 60\\), and the page finds \\(5.9\\times10^{-5}\\): the floor in Figure 5. The pause also breaks the square’s four-fold symmetry slightly, giving frequencies such as \\(k = 2\\) and \\(k = -1\\), which should be absent, radii of \\(2.5\\times10^{-3}\\), and it is the cause of the one-per-cent scatter noted under (14). A hand-drawn stroke rarely closes, and the gap you leave between its end and its start plays the same role: by (13), a gap of length \\(g\\) adds radii of about \\(g/(2\\pi|k|)\\). Sampling the loop at spacing \\(L/N\\) without repeating the start point would remove the floor: for the figure eight our computation gives a relative error at \\(K = 120\\) of \\(1.5\\times10^{-6}\\) instead of \\(8.4\\times10^{-4}\\).",
   "tr": "تترك تفصيلة واحدة في إعادة أخذ العيّنات أثرًا ظاهرًا. فالعيّنتان الأولى والأخيرة هما طرفا الخطّ، والإعدادات المسبقة تُغلق إغلاقًا تامًّا، فتقع \\(z_{255}\\) فيها على \\(z_0\\): إحدى الخطوات الـ256 حول الدورة طولها صفر، كأن الخرزة توقّفت هناك. وكأي قفزة في التمثيل الوسيطي، تضيف هذه الوقفة ذات الخطوة الواحدة أنصاف أقطار تتناقص فقط كـ\\(1/|k|\\)، بمقدار تقريبي \\(\\Delta s/(2\\pi|k|)\\). وبالنسبة إلى شكل الثمانية، مع \\(\\Delta s = 0.0203\\)، يعطي هذا التقدير \\(5.4\\times10^{-5}\\) عند \\(|k| = 60\\)، وتجد الصفحة \\(5.9\\times10^{-5}\\): وهو الأرضية في الشكل 5. وتكسر الوقفة أيضًا التناظر الرباعي للمربّع قليلًا، فتعطي ترددات مثل \\(k = 2\\) و\\(k = -1\\) كان ينبغي أن تغيب، بأنصاف أقطار قدرها \\(2.5\\times10^{-3}\\)، وهي سبب التبعثر بنسبة واحد في المئة المذكور بعد (14). والخطّ المرسوم باليد نادرًا ما يُغلق، والفجوة التي تتركها بين نهايته وبدايته تؤدي الدور نفسه: فبحسب (13)، تضيف فجوة طولها \\(g\\) أنصاف أقطار نحو \\(g/(2\\pi|k|)\\). وأخذ عيّنات الدورة بتباعد \\(L/N\\) دون تكرار نقطة البداية يزيل الأرضية: فبالنسبة إلى شكل الثمانية، تعطي حساباتنا خطأً نسبيًّا عند \\(K = 120\\) مقداره \\(1.5\\times10^{-6}\\) بدلًا من \\(8.4\\times10^{-4}\\)."
@@ -283,6 +339,10 @@
   "src": "Square",
   "tr": "المربّع"
  },
+ "82bb3174537a": {
+  "src": "Every frame the loop parameter advances, and the chain is the sum",
+  "tr": "في كل إطار يتقدّم وسيط الدورة، والسلسلة هي المجموع"
+ },
  "836ad451c83c": {
   "src": "By (9), the squared error is the sum of the squared radii you drop. To make it as small as possible with \\(K\\) circles, drop the smallest ones: keep the \\(K\\) largest \\(|c_k|\\). Within the 120 nonzero-frequency components computed by the page, no other choice of \\(K\\) circles comes closer to the samples in the least-squares sense. That is why the page sorts the circles by radius, and the same idea lies behind JPEG and MP3.",
   "tr": "بحسب (9)، يكون الخطأ التربيعي مجموع مربّعات أنصاف الأقطار التي تحذفها. ولجعله أصغر ما يمكن بـ\\(K\\) دائرة، احذف الأصغر: احتفظ بأكبر \\(K\\) من \\(|c_k|\\). ومن بين الـ120 مركّبة ذات التردد غير الصفري التي تحسبها الصفحة، لا يوجد اختيار آخر لـ\\(K\\) دائرة أقرب منه إلى العيّنات بمعنى المربعات الصغرى. ولهذا ترتّب الصفحة الدوائر حسب نصف القطر، وعلى الفكرة نفسها يقوم JPEG وMP3."
@@ -290,6 +350,14 @@
  "85a7de6e2705": {
   "src": "Star",
   "tr": "النجمة"
+ },
+ "85b7567fc1d3": {
+  "src": "the sum running over \\(N\\) neighbouring frequencies. The left side is the mean squared distance of the samples from the centre, and we can give it a body. Share the mass \\(m\\) equally among the samples, \\(m/N\\) each. Their moment of inertia about the centre is \\(I = \\sum_n (m/N)\\,|z_n|^2\\), so the left side is exactly \\(I/m\\), and for the uniform wire it is very nearly the same (section 7.1). Parseval says that each circle brings its own share \\(|c_k|^2\\) of it and that no two circles share anything. In acoustics and optics the same bookkeeping is called energy, where \\(|c_k|^2\\) is the power carried by one frequency, and that is why the error below is often called the dropped energy.",
+  "tr": "والمجموع على \\(N\\) ترددًا متجاورًا. الطرف الأيسر هو متوسط مربع بُعد العيّنات عن المركز، ونستطيع أن نعطيه جسمًا. وزّع الكتلة \\(m\\) بالتساوي على العيّنات، \\(m/N\\) لكل منها. عزم عطالتها حول المركز هو \\(I = \\sum_n (m/N)\\,|z_n|^2\\)، فالطرف الأيسر هو بالضبط \\(I/m\\)، وللسلك المنتظم يكاد يكون هو نفسه (القسم 7.1). تقول مبرهنة بارسيفال إن كل دائرة تأتي بحصتها \\(|c_k|^2\\) منه، وإن لا دائرتين تتشاركان شيئًا. وفي الصوتيات والبصريات يسمى هذا الحساب نفسه طاقة، حيث \\(|c_k|^2\\) هي القدرة التي يحملها تردد واحد، ولذلك كثيرًا ما يسمى الخطأ أدناه الطاقة المُسقطة."
+ },
+ "8722636d5d21": {
+  "src": "The panel shows this result twice. <em>RMS error</em> is measured sample by sample from the redrawn curve, and the readout under it, <em>… by Parseval</em>, is the right side of (9). Over every \\(K\\) from 1 to 120 they agree to within about \\(2\\) parts in \\(10^{9}\\) for the default heart (measured from the stored numbers); the remaining difference comes from subtracting two nearly equal numbers in (9). The readout <em>\\(\\langle |z|^2\\rangle\\) kept</em> is the share \\(\\sum_{k\\in S}|c_k|^2 / \\langle |z|^2\\rangle\\), and the relative error follows from it with a square root:",
+  "tr": "تُظهر اللوحة هذه النتيجة مرّتين. يُقاس <em>خطأ RMS</em> عيّنةً عيّنةً على المنحنى المعاد رسمه، أما القراءة الظاهرة تحته، <em>… بمبرهنة بارسيفال</em>، فهي الطرف الأيمن من (9). ولكل \\(K\\) من 1 إلى 120 يتّفق الاثنان للقلب الافتراضي في حدود جزأين تقريبًا من \\(10^{9}\\) (مقيسةً من الأعداد المخزّنة)؛ والفرق المتبقّي يأتي من طرح عددين متقاربين جدًّا في (9). أما القراءة <em>\\(\\langle |z|^2\\rangle\\) المحتفَظ به</em> فهي الحصّة \\(\\sum_{k\\in S}|c_k|^2 / \\langle |z|^2\\rangle\\)، ويُستنتج منها الخطأ النسبي بأخذ الجذر التربيعي:"
  },
  "8964f594bed2": {
   "src": "Time per loop",
@@ -299,6 +367,10 @@
   "src": "Keep the largest circles",
   "tr": "الاحتفاظ بأكبر الدوائر"
  },
+ "8d270660d0b4": {
+  "src": "To be clear about what kind of numbers these are: the radii, errors and overshoots in this note are computed, including those we read off the stored numbers or the redrawn curve. Only the running times in Section 4.3 were measured with a clock, on one test machine.",
+  "tr": "وليكن واضحًا أي نوع من الأعداد هذه: أنصاف الأقطار والأخطاء والتجاوزات في هذه المذكّرة محسوبة، بما فيها ما قرأناه من الأعداد المخزّنة أو من المنحني المعاد رسمه. أزمنة التنفيذ في القسم 4.3 وحدها قيست بساعة، على حاسوب اختبار واحد."
+ },
  "8d778d2db5c6": {
   "src": "<span>7</span>What the page computes",
   "tr": "<span>7</span>ما تحسبه الصفحة"
@@ -306,6 +378,10 @@
  "8ef523e58a57": {
   "src": "<span class=\"pfig__n\">Figure 5</span>Radius \\(|c_k|\\) against \\(|k|\\), the larger of \\(c_k\\) and \\(c_{-k}\\), computed with the page’s algorithm for four presets. For the heart only even \\(k\\) are shown and for the square only \\(k = 1 - 4m\\), the frequencies (12) singles out. Dotted: the predictions (13) for the open wave and (14) for the square. The open wave falls as \\(1/|k|\\), the heart and the square as \\(1/k^2\\); the smooth figure eight falls much faster until it meets a floor near \\(10^{-4}\\) that comes from the sampling, not from the shape (section 7).",
   "tr": "<span class=\"pfig__n\">الشكل 5</span>نصف القطر \\(|c_k|\\) بدلالة \\(|k|\\)، وهو الأكبر من \\(c_k\\) و\\(c_{-k}\\)، محسوب بخوارزمية الصفحة لأربعة إعدادات مسبقة. في القلب لا تظهر إلا قيم \\(k\\) الزوجية، وفي المربّع لا تظهر إلا \\(k = 1 - 4m\\)، وهي الترددات التي تميّزها (12). المنقّط: التنبّؤات (13) للموجة المفتوحة و(14) للمربّع. تتناقص الموجة المفتوحة كـ\\(1/|k|\\)، والقلب والمربّع كـ\\(1/k^2\\)؛ أما شكل الثمانية الناعم فتتناقص أسرع بكثير حتى تبلغ أرضية قرب \\(10^{-4}\\) تنشأ من المعاينة لا من الشكل (القسم 7)."
+ },
+ "913b31efd118": {
+  "src": "We have the form (1) but not the numbers \\(c_k\\). How can one circle be picked out of an infinite family? Sit at the centre of a roundabout that turns with the circle we want, \\(k\\) times per loop. Its arrow now stands still in front of you. Every other arrow still turns, a whole number of times per loop, points in every direction equally often, and averages to nothing. Hence we only have to turn with the circle and take the average. Multiplying by \\(e^{-ikt}\\) turns the whole picture backwards at rate \\(k\\), and the average of what is left of the other arrows is",
+  "tr": "عندنا الصيغة (1) لكن ليست عندنا الأعداد \\(c_k\\). كيف نلتقط دائرة واحدة من عائلة لا نهائية؟ اجلس في مركز دوّامة تدور مع الدائرة التي نريدها، \\(k\\) مرة في الدورة. سهمها الآن ثابت أمامك. وكل سهم آخر ما زال يدور، عددًا صحيحًا من المرات في الدورة، ويشير إلى كل الجهات بالتساوي، فيتلاشى متوسطه. فليس علينا إلا أن ندور مع الدائرة ونأخذ المتوسط. الضرب في \\(e^{-ikt}\\) يدير الصورة كلها إلى الوراء بالمعدّل \\(k\\)، ومتوسط ما يبقى من الأسهم الأخرى هو"
  },
  "92114cd3121c": {
   "src": "Component circles",
@@ -338,6 +414,10 @@
  "982e8cc439e3": {
   "src": "<span>1</span>A drawing made of circles",
   "tr": "<span>1</span>رسم من دوائر"
+ },
+ "988c909cdb73": {
+  "src": "Most of a shape lives in a few slow, large circles: the two that turn once per loop, one each way, already give an ellipse of roughly the right size and tilt. Faster, smaller circles add corners and wiggles. Fig. 8b lists the radii. One thing we should say plainly: this is a description of a motion and not an explanation of it. No force makes the bead move in circles. That is also why Ptolemy’s epicycles, circles riding on circles, could follow the planets so well without being the right physics.",
+  "tr": "يعيش معظم الشكل في دوائر قليلة بطيئة وكبيرة: الدائرتان اللتان تدوران مرة في الدورة، واحدة في كل اتجاه، تعطيان وحدهما قطعًا ناقصًا بحجم وميل صحيحين تقريبًا. والدوائر الأسرع والأصغر تضيف الزوايا والتموّجات. وتسرد Fig. 8b أنصاف الأقطار. شيء ينبغي أن نقوله صراحةً: هذا وصف لحركة وليس تفسيرًا لها. لا قوة تجعل الخرزة تتحرك في دوائر. ولهذا أيضًا استطاعت أفلاك تدوير بطليموس، دوائر تركب دوائر، أن تتتبّع الكواكب جيدًا دون أن تكون هي الفيزياء الصحيحة."
  },
  "9a1e6a13d242": {
   "src": "<span>8</span>From units to pixels",
@@ -411,6 +491,14 @@
   "src": "Every frame the loop parameter advances and the chain is evaluated in closed form,",
   "tr": "في كل إطار يتقدّم وسيط الدورة وتُحسب السلسلة بصيغة مغلقة،"
  },
+ "b2e3a04c87ff": {
+  "src": "Figure 3 holds a puzzle. The heart and the square look about equally simple, the open wave looks simplest of all, and yet the wave is by far the hardest to draw. What decides this is how fast the radii \\(|c_k|\\) fall as \\(k\\) grows, and that is set by how smooth the curve is. To see it we integrate (3) by parts, taking \\(e^{-ikt}\\) as the factor to integrate, with \\(\\int e^{-ikt}\\,\\mathrm{d}t = e^{-ikt}/(-ik)\\). The boundary term vanishes because \\(z\\) is periodic, and there remains the derivative \\(\\dot z = \\mathrm{d}z/\\mathrm{d}t\\), the bead’s velocity:",
+  "tr": "في Figure 3 لغز. القلب والمربع يبدوان بالبساطة نفسها تقريبًا، والموجة المفتوحة تبدو أبسطها كلها، ومع ذلك فالموجة أصعبها رسمًا بكثير. ما يقرّر هذا هو سرعة تناقص أنصاف الأقطار \\(|c_k|\\) مع ازدياد \\(k\\)، وتحدّدها ملاسة المنحني. ولنرى ذلك نكامل (3) بالتجزئة، آخذين \\(e^{-ikt}\\) عاملًا للمكاملة، مع \\(\\int e^{-ikt}\\,\\mathrm{d}t = e^{-ikt}/(-ik)\\). ينعدم الحد الطرفي لأن \\(z\\) دورية، ويبقى المشتق \\(\\dot z = \\mathrm{d}z/\\mathrm{d}t\\)، سرعة الخرزة:"
+ },
+ "b61fdaef4507": {
+  "src": "<b>Abstract.</b> Draw any closed curve and a chain of turning circles will draw it back. Our aim in this note is to understand why this works, well enough to predict the radius of every circle and the error left when some are thrown away. We write the curve as a periodic complex function, find each circle by an average, replace the average by a sum over 256 points, and use Parseval’s theorem to count exactly what is lost when only the K largest circles are kept. We then ask why corners cost many circles and smooth curves few. Sections marked ★ carry the heavier mathematics and can be skipped on a first reading without losing the thread.",
+  "tr": "<b>الملخّص.</b> ارسم أي منحنٍ مغلق، وسترسمه من جديد سلسلةٌ من دوائر دوّارة. هدفنا في هذه المذكّرة أن نفهم لماذا ينجح ذلك، فهمًا يكفي للتنبؤ بنصف قطر كل دائرة وبالخطأ الباقي حين نرمي بعضها. نكتب المنحني دالةً مركّبة دورية، ونجد كل دائرة بمتوسط، ثم نستبدل بالمتوسط مجموعًا على 256 نقطة، ونستعمل مبرهنة بارسيفال لنحسب بالضبط ما يضيع حين لا نحتفظ إلا بأكبر K دائرة. ثم نسأل لماذا تكلّف الزوايا دوائر كثيرة والمنحنيات الملساء قليلة. الأقسام المعلّمة بـ ★ تحمل الرياضيات الأثقل، ويمكن تخطيها في القراءة الأولى دون أن ينقطع الخيط."
+ },
  "b797cdc67a95": {
   "src": "<b>Sort.</b> The coefficients are sorted by \\(|c_k|\\), largest first. The first K are used, and the largest circle sits at the centre of the chain.",
   "tr": "<b>الترتيب.</b> تُرتَّب المعاملات حسب \\(|c_k|\\)، الأكبر أولًا. وتُستعمل أول K منها، وتقع أكبر دائرة في مركز السلسلة."
@@ -439,6 +527,10 @@
   "src": "Controls",
   "tr": "عناصر التحكّم"
  },
+ "c17a9090170d": {
+  "src": "To see this, call \\(j-k = q\\). For \\(q = 0\\) the integrand is 1 and so is its average. For \\(q \\ne 0\\) we integrate, \\(\\int_0^{2\\pi} e^{iqt}\\,\\mathrm{d}t = (e^{2\\pi i q} - 1)/(iq)\\), and \\(e^{2\\pi i q} = 1\\) for a whole number \\(q\\), so the integral vanishes. We say that the exponentials are <em>orthogonal</em> over one loop. Now multiply the series (1) by \\(e^{-ikt}\\), average over one loop and use (2) term by term: only \\(c_k\\) survives.",
+  "tr": "لنرى ذلك نسمّي \\(j-k = q\\). حين \\(q = 0\\) تكون الدالة المكاملة 1 ومتوسطها كذلك. وحين \\(q \\ne 0\\) نكامل، \\(\\int_0^{2\\pi} e^{iqt}\\,\\mathrm{d}t = (e^{2\\pi i q} - 1)/(iq)\\)، و\\(e^{2\\pi i q} = 1\\) لكل عدد صحيح \\(q\\)، فينعدم التكامل. نقول إن الدوال الأسية <em>متعامدة</em> على دورة واحدة. اضرب الآن المتسلسلة (1) في \\(e^{-ikt}\\)، وخذ المتوسط على دورة واستعمل (2) حدًّا حدًّا: لا ينجو إلا \\(c_k\\)."
+ },
  "c1ba5713448f": {
   "src": "Each time the curve can be differentiated once more without a jump, integration by parts can be repeated and another factor \\(1/k\\) appears. The bead moves at constant speed \\(v = L/2\\pi\\) per unit of \\(t\\). At a corner its velocity jumps: it keeps its speed but changes direction at once. If the velocity jumps by \\(\\Delta\\dot z_j\\) at the loop positions \\(t_j\\), a second integration by parts of (11) gives",
   "tr": "كلّما أمكن اشتقاق المنحنى مرّةً أخرى دون قفزة، أمكن تكرار التكامل بالتجزئة فيظهر عامل آخر \\(1/k\\). تتحرّك الخرزة بسرعة ثابتة \\(v = L/2\\pi\\) لكل وحدة من \\(t\\). وعند الزاوية تقفز سرعتها: تحتفظ بمقدارها لكنها تغيّر الاتجاه فورًا. فإذا قفزت السرعة بمقدار \\(\\Delta\\dot z_j\\) عند مواضع الدورة \\(t_j\\)، فإن تكاملًا ثانيًا بالتجزئة للمعادلة (11) يعطي"
@@ -451,9 +543,17 @@
   "src": "The RMS compares corresponding samples: sample \\(n\\) with the reconstruction at the same parameter value. It does not measure the shortest distance between two outlines, and it says nothing about the curve between the samples.",
   "tr": "يقارن خطأ RMS العيّنات المتناظرة: العيّنة \\(n\\) مع إعادة البناء عند قيمة الوسيط نفسها. وهو لا يقيس أقصر مسافة بين محيطين، ولا يقول شيئًا عن المنحنى بين العيّنات."
  },
+ "c230068ad145": {
+  "src": "For the six presets all of this was done once, in advance, on Kaggle in double precision: the resampled points, the coefficients and, for every K from 1 to 120, the curve at 601 phases. The page reads these stored numbers and reads the pen and every joint at the nearest of 600 phases of the loop. Only your own drawing, which nobody could compute in advance, goes through the steps above in your browser.",
+  "tr": "في الأشكال الستة الجاهزة أُنجز كل هذا مرّة واحدة مسبقًا على Kaggle بالدقّة المضاعفة: النقاط المعاد أخذ عيّناتها، والمعاملات، ولكل K من 1 إلى 120 المنحنى عند 601 طور. تقرأ الصفحة هذه الأعداد المخزّنة، وتقرأ القلم وكل مفصل عند أقرب طور من 600 طور في الدورة. وحده رسمك الخاص، الذي لا يمكن لأحد حسابه مسبقًا، يمرّ بالخطوات أعلاه في متصفحك."
+ },
  "cad2dda3032c": {
   "src": "heavier mathematics",
   "tr": "رياضيات أثقل"
+ },
+ "cbc4577c9602": {
+  "src": "Now turn the problem round, since we are given the drawing and want the arms. Bend a thin wire of mass \\(m\\), the same thickness everywhere, into the shape you drew, and slide a bead around it at constant speed, once per loop. The bead comes back to where it was, again and again, so its motion is periodic, and periodic motion is a sum of harmonics, like the overtones of a plucked string. In the plane each harmonic is a uniform circular motion that turns a whole number of times per loop. These circles, chained tip to tail (Figure 1), are the arms, and the last tip rides the wire again. In Fig. 7 the circles were given and the shape followed. Here the shape is given and we have to find the circles.",
+  "tr": "لنقلب المسألة الآن، فالمعطى هو الرسم والمطلوب هو الأذرع. اثنِ سلكًا رفيعًا كتلته \\(m\\)، متساوي السماكة في كل موضع، على الشكل الذي رسمته، ودع خرزة تنزلق حوله بسرعة ثابتة، مرة في كل دورة. تعود الخرزة إلى حيث كانت مرة بعد مرة، فحركتها دورية، والحركة الدورية مجموع توافقيات، مثل النغمات العليا لوتر منقور. وفي المستوي كل توافقية حركة دائرية منتظمة تدور عددًا صحيحًا من المرات في الدورة. هذه الدوائر، موصولةً طرفًا بذيل (Figure 1)، هي الأذرع، والطرف الأخير يسير على السلك من جديد. في Fig. 7 كانت الدوائر معطاة والشكل يتبعها. هنا الشكل معطى وعلينا أن نجد الدوائر."
  },
  "cbe28c0effec": {
   "src": "<span class=\"psec__n\">09</span>What the model leaves out",
@@ -483,6 +583,10 @@
   "src": "A physical picture helps. Bend a thin wire of uniform density into the shape you drew and slide a bead around it at constant speed, once per loop. The bead’s motion is periodic, and any periodic motion is a sum of harmonics, like the overtones of a plucked string. In the plane each harmonic is a uniform circular motion that turns a whole number of times per loop, anticlockwise or clockwise. The page finds those circles and chains them tip to tail (Figure 1), so the last tip rides the wire again. This is Fig. 7 run backwards: there the circles are given and the shape follows; here the shape is given and the circles follow.",
   "tr": "تفيد صورة فيزيائية في الفهم. اثنِ سلكًا رفيعًا متجانس الكثافة على الشكل الذي رسمته، وأجرِ عليه خرزةً بسرعة ثابتة، مرّةً واحدة في كل دورة. حركة الخرزة دورية، وكل حركة دورية مجموع توافقيّات، مثل النغمات التوافقية لوترٍ مشدود يُنقَر. وفي المستوى، كل توافقية حركة دائرية منتظمة تدور عددًا صحيحًا من المرات في كل دورة، عكس عقارب الساعة أو معها. تجد الصفحة هذه الدوائر وتصلها طرفًا بطرف (الشكل 1)، فيعود الطرف الأخير ليمرّ على السلك من جديد. هذا هو الشكل 7 مقلوبًا: هناك تُعطى الدوائر فيتبعها الشكل، وهنا يُعطى الشكل فتتبعه الدوائر."
  },
+ "d8e06f57b3d6": {
+  "src": "To be clear about what kind of numbers these are: the radii, errors and overshoots in this note are computations. The only measurements are the running times in Section 4.3, taken on one test machine.",
+  "tr": "وليكن واضحًا أي نوع من الأعداد هذه: أنصاف الأقطار والأخطاء والتجاوزات في هذه المذكّرة حسابات. القياسات الوحيدة هي أزمنة التنفيذ في القسم 4.3، المأخوذة على حاسوب اختبار واحد."
+ },
  "d929322e4b16": {
   "src": "Fig.",
   "tr": "الشكل"
@@ -495,10 +599,6 @@
   "src": "<span>2</span>The model",
   "tr": "<span>2</span>النموذج"
  },
- "8722636d5d21": {
-  "src": "The panel shows this result twice. <em>RMS error</em> is measured sample by sample from the redrawn curve, and the readout under it, <em>… by Parseval</em>, is the right side of (9). Over every \\(K\\) from 1 to 120 they agree to within about \\(2\\) parts in \\(10^{9}\\) for the default heart (measured from the stored numbers); the remaining difference comes from subtracting two nearly equal numbers in (9). The readout <em>\\(\\langle |z|^2\\rangle\\) kept</em> is the share \\(\\sum_{k\\in S}|c_k|^2 / \\langle |z|^2\\rangle\\), and the relative error follows from it with a square root:",
-  "tr": "تُظهر اللوحة هذه النتيجة مرّتين. يُقاس <em>خطأ RMS</em> عيّنةً عيّنةً على المنحنى المعاد رسمه، أما القراءة الظاهرة تحته، <em>… بمبرهنة بارسيفال</em>، فهي الطرف الأيمن من (9). ولكل \\(K\\) من 1 إلى 120 يتّفق الاثنان للقلب الافتراضي في حدود جزأين تقريبًا من \\(10^{9}\\) (مقيسةً من الأعداد المخزّنة)؛ والفرق المتبقّي يأتي من طرح عددين متقاربين جدًّا في (9). أما القراءة <em>\\(\\langle |z|^2\\rangle\\) المحتفَظ به</em> فهي الحصّة \\(\\sum_{k\\in S}|c_k|^2 / \\langle |z|^2\\rangle\\)، ويُستنتج منها الخطأ النسبي بأخذ الجذر التربيعي:"
- },
  "e1b8c742ae34": {
   "src": "Press <em>Square</em> and set <em>Circles K</em> to 1. The panel reads \\(98.52\\,\\%\\) kept and an RMS error of \\(0.09831\\). Check (10): divide \\(0.09831\\) by \\(\\sqrt{0.6546} = 0.8091\\), the RMS size of this square, square the result and subtract it from 1; you get back the kept share, \\(0.9852\\). Now set K to 4: in Fig. 8b only every fourth bar is burgundy, at \\(k = 1, -3, 5, -7\\), because a square traced at constant speed looks the same after a quarter of a loop turned by a right angle, \\(z(t + \\pi/2) = i\\,z(t)\\), and by (3) only frequencies with \\(e^{ik\\pi/2} = i\\), that is \\(k = 1 - 4m\\), survive this symmetry. Compare the two error readouts at every K you try.",
   "tr": "اضغط <em>المربّع</em> واجعل <em>الدوائر K</em> تساوي 1. تقرأ اللوحة \\(98.52\\,\\%\\) محتفَظًا بها، وخطأ RMS مقداره \\(0.09831\\). تحقّق من (10): اقسم \\(0.09831\\) على \\(\\sqrt{0.6546} = 0.8091\\)، وهو حجم RMS لهذا المربّع، ثم ربّع الناتج واطرحه من 1؛ فتحصل على الحصّة المحتفَظ بها، \\(0.9852\\). والآن اجعل K يساوي 4: ففي الشكل 8b لا يكون باللون العنّابي إلا كل عمود رابع، عند \\(k = 1, -3, 5, -7\\)، لأن المربّع المرسوم بسرعة ثابتة يبدو كما هو بعد ربع دورة، لكن مُدارًا بزاوية قائمة، \\(z(t + \\pi/2) = i\\,z(t)\\)، وبالمعادلة (3) لا تنجو من هذا التناظر إلا الترددات التي تحقّق \\(e^{ik\\pi/2} = i\\)، أي \\(k = 1 - 4m\\). قارن قراءتَي الخطأ عند كل K تجرّبه."
@@ -506,6 +606,10 @@
  "e1d329a7394b": {
   "src": "From symbols to code",
   "tr": "من الرموز إلى الشيفرة"
+ },
+ "e2de81cfb5dd": {
+  "src": "The series does not settle quietly near a corner or a jump. It rings. At a corner the ringing is small: for the square at \\(K = 10\\) the curve crosses the line of a side by at most \\(0.010\\) units, close to a corner, and at \\(K = 50\\) by \\(0.0038\\). At a jump it is large and stubborn. We might hope that more circles would cure it, but they do not. With the Open wave at \\(K = 24\\), \\(50\\) and \\(120\\) the redrawn curve shoots past each end of the wave by \\(5.9\\,\\%\\), \\(7.9\\,\\%\\) and \\(9.5\\,\\%\\) of the \\(1.7\\)-unit jump. Adding circles makes the overshoot narrower, not smaller; for a jump the classical limit is about \\(9\\,\\%\\) (the Gibbs phenomenon, which we quote and do not derive).",
+  "tr": "لا تهدأ المتسلسلة قرب زاوية أو قفزة، بل ترنّ. عند الزاوية يكون الرنين صغيرًا: في المربع عند \\(K = 10\\) يتجاوز المنحني خط الضلع بما لا يزيد على \\(0.010\\) وحدة، قرب زاوية، وعند \\(K = 50\\) بمقدار \\(0.0038\\). أما عند القفزة فهو كبير وعنيد. قد نأمل أن تعالجه دوائر أكثر، لكنها لا تفعل. في الموجة المفتوحة عند \\(K = 24\\) و\\(50\\) و\\(120\\) يتجاوز المنحني المعاد رسمه كل طرف من الموجة بمقدار \\(5.9\\,\\%\\) و\\(7.9\\,\\%\\) و\\(9.5\\,\\%\\) من القفزة البالغة \\(1.7\\) وحدة. إضافة الدوائر تجعل التجاوز أضيق لا أصغر؛ والحدّ الكلاسيكي للقفزة نحو \\(9\\,\\%\\) (ظاهرة غيبس، ننقلها ولا نشتقها)."
  },
  "e2f8ffb8cdaa": {
   "src": "The square root matters. For the heart a single circle (\\(k = -1\\): the preset is traced clockwise) keeps \\(94.3\\,\\%\\) of \\(\\langle |z|^2\\rangle\\), yet the relative error is \\(\\sqrt{0.057} = 24\\,\\%\\). At the default \\(K = 24\\) the panel reads \\(99.99\\,\\%\\) kept and an RMS error of \\(0.00541\\), which is still \\(0.75\\,\\%\\) of the heart’s RMS size \\(\\sqrt{0.5150} = 0.718\\). Figure 3 follows the relative error over every K, and Figure 4 shows what it looks like.",
@@ -563,6 +667,10 @@
   "src": "The Heart preset looks smooth but is not. At the notch and at the point, both derivatives of its parametric formula vanish, and the curve has a <em>cusp</em>: the bead arrives moving straight down and leaves moving straight up, so its velocity jumps by \\(2v\\). The two cusps sit half a loop apart, at \\(t = 0\\) and \\(t = \\pi\\). By (12) their contributions add for even \\(k\\), giving \\(|c_k| \\approx 4v/(2\\pi k^2) = L/(\\pi^2 k^2) = 0.550/k^2\\) with \\(L = 5.428\\), and cancel at leading order for odd \\(k\\). The page’s radii agree: \\(k^2|c_k| = 0.550\\), \\(0.552\\) and \\(0.544\\) for \\(k = 10\\), \\(20\\) and \\(30\\). Radii falling as \\(1/k^2\\) leave a tail \\(\\sum_{|k| &gt; K/2} |c_k|^2\\) that shrinks as \\(K^{-3}\\), hence the error \\(e_K \\propto K^{-3/2}\\) seen for the heart in Figure 3.",
   "tr": "يبدو الإعداد المسبق «القلب» أملس وليس كذلك. عند الشقّ وعند الرأس تنعدم مشتقّتا صيغته الوسيطية كلتاهما، ويكون للمنحنى <em>نقطة ارتداد</em> (cusp): تصل الخرزة متحرّكةً إلى أسفل مستقيمًا وتغادر متحرّكةً إلى أعلى مستقيمًا، فتقفز سرعتها بمقدار \\(2v\\). وتقع النقطتان على بعد نصف دورة، عند \\(t = 0\\) و\\(t = \\pi\\). وبحسب (12) تُجمع مساهمتاهما عند قيم \\(k\\) الزوجية، فينتج \\(|c_k| \\approx 4v/(2\\pi k^2) = L/(\\pi^2 k^2) = 0.550/k^2\\) مع \\(L = 5.428\\)، ويُلغي بعضهما بعضًا في الرتبة الأولى عند قيم \\(k\\) الفردية. وتتّفق أنصاف أقطار الصفحة: \\(k^2|c_k| = 0.550\\) و\\(0.552\\) و\\(0.544\\) عند \\(k = 10\\) و\\(20\\) و\\(30\\). وأنصاف الأقطار التي تتناقص كـ\\(1/k^2\\) تترك ذيلًا \\(\\sum_{|k| &gt; K/2} |c_k|^2\\) يتقلّص كـ\\(K^{-3}\\)، ومن ثمّ الخطأ \\(e_K \\propto K^{-3/2}\\) الذي يُرى للقلب في الشكل 3."
  },
+ "f3fddc7853f0": {
+  "src": "We now come to the question the page is really about: how far does the redrawn curve lie from the drawing when we keep only some circles? Two facts from Section 4 carry the answer, and both can be taken on trust: the coefficients (4) of \\(N\\) neighbouring frequencies redraw the \\(N\\) samples exactly, \\(z_n = \\sum_k c_k\\,e^{2\\pi i k n/N}\\) (the page computes 120 of them, \\(|k| \\le 60\\)); and on the samples two different frequencies among those \\(N\\) average to zero, \\(\\tfrac1N\\sum_n e^{2\\pi i (j-k) n/N} = 0\\), which is equation (5), the sampled twin of (2). We square the discrete series, \\(|z_n|^2 = z_n z_n^{*} = \\sum_j\\sum_k c_j c_k^{*}\\, e^{2\\pi i (j-k) n/N}\\), where the star is the complex conjugate, and average over the samples. By (5) every cross term with \\(j \\ne k\\) drops out, and only the terms with \\(j = k\\) stay, \\(c_k c_k^{*} = |c_k|^2\\). This is <em>Parseval’s theorem</em>:",
+  "tr": "نصل الآن إلى السؤال الذي تدور حوله الصفحة حقًا: كم يبعد المنحني المعاد رسمه عن الرسم حين نحتفظ ببعض الدوائر فقط؟ حقيقتان من القسم 4 تحملان الجواب، ويمكن أخذهما على الثقة: معاملات (4) لـ\\(N\\) ترددًا متجاورًا تعيد رسم العيّنات الـ\\(N\\) بالضبط، \\(z_n = \\sum_k c_k\\,e^{2\\pi i k n/N}\\) (تحسب الصفحة 120 منها، \\(|k| \\le 60\\))؛ وعلى العيّنات يتلاشى متوسط ترددين مختلفين من هذه الـ\\(N\\)، \\(\\tfrac1N\\sum_n e^{2\\pi i (j-k) n/N} = 0\\)، وهي المعادلة (5)، التوأم المعيَّن للمعادلة (2). نربّع المتسلسلة المتقطّعة، \\(|z_n|^2 = z_n z_n^{*} = \\sum_j\\sum_k c_j c_k^{*}\\, e^{2\\pi i (j-k) n/N}\\)، حيث النجمة هي المرافق المركّب، ونأخذ المتوسط على العيّنات. بحسب (5) يسقط كل حدّ متقاطع فيه \\(j \\ne k\\)، ولا تبقى إلا الحدود ذات \\(j = k\\)، \\(c_k c_k^{*} = |c_k|^2\\). هذه <em>مبرهنة بارسيفال</em>:"
+ },
  "f560b89460c4": {
   "src": "Lecture note · Fig. 8 · Fourier analysis",
   "tr": "مذكّرة المحاضرة · الشكل 8 · تحليل فورييه"
@@ -610,9 +718,5 @@
  "ff6e0b0af453": {
   "src": "The picture is the one of Fig. 7: \\(N\\) unit arrows, equally spaced in angle, close into a regular polygon and add to zero. So keeping all \\(N\\) coefficients of \\(N\\) neighbouring frequencies reproduces every sample exactly, \\(z_n = \\sum_k c_k\\, e^{2\\pi i k n/N}\\). To see it, put (4) in for each \\(c_k\\): the sum over the \\(N\\) frequencies is the same geometric series as (5), with \\(k\\) and \\(n\\) trading places, and it wipes out every sample except \\(z_n\\) itself.",
   "tr": "الصورة هي نفسها الصورة في الشكل 7: \\(N\\) سهمَ وحدةٍ متساويةَ التباعد في الزاوية تنغلق في مضلّع منتظم ومجموعها صفر. فإذا احتفظنا بكل المعاملات الـ\\(N\\) لـ\\(N\\) من الترددات المتجاورة، أعدنا إنتاج كل عيّنة بدقّة، \\(z_n = \\sum_k c_k\\, e^{2\\pi i k n/N}\\). ولرؤية ذلك، عوّض (4) عن كل \\(c_k\\): فالمجموع على الترددات الـ\\(N\\) هو المتسلسلة الهندسية نفسها في (5)، مع تبادل دور \\(k\\) و\\(n\\)، ويُلغي كل عيّنة ما عدا \\(z_n\\) نفسها."
- },
- "c230068ad145": {
-  "src": "For the six presets all of this was done once, in advance, on Kaggle in double precision: the resampled points, the coefficients and, for every K from 1 to 120, the curve at 601 phases. The page reads these stored numbers and reads the pen and every joint at the nearest of 600 phases of the loop. Only your own drawing, which nobody could compute in advance, goes through the steps above in your browser.",
-  "tr": "في الأشكال الستة الجاهزة أُنجز كل هذا مرّة واحدة مسبقًا على Kaggle بالدقّة المضاعفة: النقاط المعاد أخذ عيّناتها، والمعاملات، ولكل K من 1 إلى 120 المنحنى عند 601 طور. تقرأ الصفحة هذه الأعداد المخزّنة، وتقرأ القلم وكل مفصل عند أقرب طور من 600 طور في الدورة. وحده رسمك الخاص، الذي لا يمكن لأحد حسابه مسبقًا، يمرّ بالخطوات أعلاه في متصفحك."
  }
 }
