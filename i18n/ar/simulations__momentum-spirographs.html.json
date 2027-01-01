@@ -35,6 +35,10 @@
   "src": "The same change as three moves",
   "tr": "التغيير نفسه في ثلاث حركات"
  },
+ "04924523e154": {
+  "src": "So far we have only watched. Now that we know the butterfly closes and is only weakly unstable, we would like to make a pendulum draw it, and for that we need hands on the machine.",
+  "tr": "اكتفينا حتى الآن بالمشاهدة. وبما أنّنا نعرف الآن أنّ الفراشة تنغلق وأنّ عدم استقرارها ضعيف، نودّ أن نجعل نوّاسًا يرسمها، ولهذا نحتاج إلى يدين على الآلة."
+ },
  "04e408c101b3": {
   "src": "A map of a coastline is honest when its legend says what scale it was drawn at, which survey it comes from and which bays were never visited. This chapter is that legend for the whole story. Each limit is stated once, with what it changes and the chapter where the result it limits lives. Nothing here is a plan of new work; it says what the results do and do not cover.",
   "tr": "تكون خريطة الساحل أمينةً حين يذكر مفتاحها بأيّ مقياسٍ رُسمت، ومن أيّ مسحٍ أتت، وأيّ الخلجان لم تُزَر قطّ. هذا الفصل هو ذلك المفتاح للقصّة كلّها. يُذكر كلّ حدٍّ مرّةً واحدة، مع ما يغيّره والفصل الذي توجد فيه النتيجة التي يحدّها. لا شيء هنا خطّةٌ لعملٍ جديد؛ إنّما يقول ما تغطّيه النتائج وما لا تغطّيه."
@@ -195,6 +199,10 @@
   "src": "Part V",
   "tr": "الجزء الخامس"
  },
+ "1351b253c9ce": {
+  "src": "The double pendulum is a stream of that kind, with pools and rapids, and we want to know which is which. So we strike it, and we strike a <b>twin</b> the same way, except that the twin's upper rod starts turned by a ten-thousandth of a radian: 0.1 mm at the end of a 1 m rod, about the thickness of a hair. Both follow the same equations <a href=\"#eq-1-15\">(1.15)</a> exactly. If they stay side by side, the motion is predictable, because a small error in how we struck it stays small. If they part, a hair decides the future. We turn this test into two numbers, a quick verdict over a short watch (the <b>glow</b> \\(v\\)) and a clock (the <b>parting time</b> \\(t^*\\)), and we show that both measure one quantity of the motion, the <b>Lyapunov exponent</b> \\(\\sigma\\).",
+  "tr": "النوّاس المزدوج جدولٌ من هذا النوع، فيه بِرَكٌ هادئة ومجارٍ سريعة، ونريد أن نعرف أيّها أيّ. فنضربه، ونضرب <b>توأمًا</b> له بالطريقة نفسها، إلّا أنّ القضيب العلوي للتوأم يبدأ مُدارًا بجزءٍ من عشرة آلاف من الراديان: 0.1 mm عند طرف قضيبٍ طوله 1 m، أي نحو ثخانة شعرة. يتبع الاثنان المعادلات <a href=\"#eq-1-15\">(1.15)</a> نفسها تمامًا. فإن بقيا جنبًا إلى جنب كانت الحركة قابلةً للتنبّؤ، لأنّ خطأً صغيرًا في طريقة ضربنا يبقى صغيرًا. وإن افترقا، قرّرت شعرةٌ المستقبل. نحوّل هذا الاختبار إلى رقمين، حكمٍ سريع بعد مراقبةٍ قصيرة (<b>التوهّج</b> \\(v\\)) وساعةٍ (<b>زمن الافتراق</b> \\(t^*\\))، ونبيّن أنّ كليهما يقيس كمّيةً واحدة من كمّيات الحركة، <b>أُسّ ليابونوف</b> \\(\\sigma\\)."
+ },
  "13c01691835e": {
   "src": "The computations as a document",
   "tr": "الحسابات في مستند"
@@ -218,6 +226,10 @@
  "15bf774267e9": {
   "src": "Point masses",
   "tr": "كتل نقطية"
+ },
+ "15cefc9e359e": {
+  "src": "A map of a coastline is honest when its legend says what scale it was drawn at, which survey it comes from and which bays were never visited. We owe you that legend for the whole story. Each limit is stated once, with what it changes and the chapter where the result it limits lives. Nothing here is a plan of new work; it says what our results do and do not cover.",
+  "tr": "خريطة الساحل صادقةٌ حين يقول مفتاحها بأيّ مقياسٍ رُسمت، ومن أيّ مسحٍ أتت، وأيّ الخلجان لم يُزَر قطّ. ونحن مدينون لكم بهذا المفتاح للقصة كلّها. يُذكر كلّ حدٍّ مرّةً واحدة، مع ما يغيّره والفصل الذي توجد فيه النتيجة التي يحدّها. لا شيء هنا خطّةُ عملٍ جديد؛ إنّه يقول ما تشمله نتائجنا وما لا تشمله."
  },
  "15e780246ff9": {
   "src": "ω = (0.00, 3.00) rad/s",
@@ -274,6 +286,10 @@
  "1986dadfa761": {
   "src": "Across: spin, X = (p₁ + p₂)/√(2I<sub>s</sub>); up: fold, Y = p<sub>Δ</sub>/√(2I<sub>b</sub>), both in √(m₁gl₁), where p<sub>Δ</sub> is the momentum of the bend at the elbow; I<sub>s</sub> is the moment of inertia of the pendulum held straight and I<sub>b</sub> that of the bend (lecture note, chapters 8 and 10; here μ is the mass ratio). On these axes a strike's energy is X² + Y², so the circles are the three energies, in m₁gl₁: the dashed one is 1 + 2μ, the largest solid one 1 + 2μ + μλ, the other solid one μλ; their values stand in the readout below the sliders. Each window is cut to its own pendulum: the largest circle always reaches a quarter of the way to the top edge, so every map shows strikes up to 16 times its top energy at the edge and about 67 times in the corners: very hard kicks, for which the swing through gravity's highest point costs 1/16 of the energy or less, and there the lines show. The two lines stand at ±χ<sub>s</sub> from the spin axis, with cos²χ<sub>s</sub> = I<sub>f</sub>/I<sub>s</sub>, I<sub>f</sub> the moment of inertia of the pendulum folded back on itself. The chaotic share counts the pixels of each window, and each window is cut to its own pendulum, so two shares compare regions of the same relative energy, not of the same size. The watch t<sub>w</sub> is in units of t₀ = √(l₁/g); 20.87 is the 6.67 s of the other maps. Other watch times and the other offset were computed for equal rods only.",
   "tr": "أفقيًّا: الدوران، X = (p₁ + p₂)/√(2I<sub>s</sub>)؛ رأسيًّا: الطيّ، Y = p<sub>Δ</sub>/√(2I<sub>b</sub>)، كلاهما بوحدة √(m₁gl₁)، حيث p<sub>Δ</sub> زخم الانثناء عند المرفق؛ وI<sub>s</sub> عزم عطالة النوّاس ممسوكًا مستقيمًا وI<sub>b</sub> عزم عطالة الانثناء (ملاحظات المحاضرات، الفصلان 8 و10؛ وμ هنا نسبة الكتلتين). على هذين المحورين طاقة الضربة X² + Y²، فالدوائر هي الطاقات الثلاث، بوحدة m₁gl₁: المتقطّعة 1 + 2μ، وأكبر المتّصلة 1 + 2μ + μλ، والمتّصلة الأخرى μλ؛ وقيمها في لوحة القراءة تحت المنزلقات. كلّ نافذةٍ مقصوصةٌ على قدّ نوّاسها: تبلغ الدائرة الكبرى دائمًا ربع المسافة إلى الحافّة العليا، فتُظهر كلّ خريطةٍ ضرباتٍ حتّى 16 ضعفًا من طاقتها العليا عند الحافّة ونحو 67 ضعفًا في الزوايا: ضرباتٌ قويّة جدًّا، يكلّف فيها التأرجح عبر أعلى نقطةٍ للثقالة 1/16 من الطاقة أو أقلّ، وهناك يظهر الخطّان. ويقف الخطّان عند ±χ<sub>s</sub> من محور الدوران، حيث cos²χ<sub>s</sub> = I<sub>f</sub>/I<sub>s</sub>، وI<sub>f</sub> عزم عطالة النوّاس مطويًّا على نفسه. وتعدّ الحصّة الفوضوية بكسلات كلّ نافذة، وكلّ نافذةٍ مقصوصةٌ على قدّ نوّاسها، فحصّتان تقارنان مناطق ذات الطاقة النسبية نفسها، لا الحجم نفسه. وزمن المراقبة t<sub>w</sub> بوحدة t₀ = √(l₁/g)؛ و20.87 هي الـ 6.67 s في الخرائط الأخرى. أمّا أزمنة المراقبة الأخرى والإزاحة الأخرى فلم تُحسب إلا للقضيبين المتساويين."
+ },
+ "1bae2c5e05b8": {
+  "src": "The double pendulum has two such ridges, since each of its rods can be sent over the top. Look at the glow map of <a href=\"#ch-5\">chapter 5</a> and you see the result. In the middle of the window there is a dark patch, the <b>pupil</b>; around it a bright ring; far out the map is dark again except for two thin streaks. Section 6.4 names the inner part of the bright ring, the strikes from 9.8 to 39.2 J, the <b>iris</b>; the brightness itself reaches a little further out. We call the whole shape, pupil, iris and streaks, <b>the eye</b>. It is a shape seen on every map of the window, never the name of a set of data. Our aim here is to explain the pupil and the iris by what the two ridges cost. The lean of the eye comes in <a href=\"#ch-7\">chapter 7</a> and the streaks in chapter 9.",
+  "tr": "للنوّاس المزدوج حافّتان من هذا النوع، إذ يمكن إرسال كلٍّ من قضيبيه فوق القمّة. انظر إلى خريطة التوهّج في <a href=\"#ch-5\">الفصل 5</a> تَرَ النتيجة. في وسط النافذة بقعةٌ داكنة، هي <b>البؤبؤ</b>؛ وحولها حلقةٌ ساطعة؛ وبعيدًا في الخارج تعود الخريطة داكنةً إلّا من خطّين لامعين رفيعين. يسمّي القسم 6.4 الجزءَ الداخلي من الحلقة الساطعة، أي الضربات من 9.8 إلى 39.2 J، <b>القزحية</b>؛ أمّا السطوع نفسه فيمتدّ أبعد قليلًا. والشكل كلّه، البؤبؤ والقزحية والخطّان اللامعان، نسمّيه <b>العين</b>. إنّه شكلٌ يُرى على كلّ خريطةٍ للنافذة، وليس أبدًا اسمًا لمجموعةٍ من البيانات. هدفنا هنا أن نشرح البؤبؤ والقزحية بكلفتي الحافّتين. أمّا ميل العين فيأتي في <a href=\"#ch-7\">الفصل 7</a>، والخطّان اللامعان في الفصل 9."
  },
  "1c11c46eca5b": {
   "src": "Sixty degrees",
@@ -351,6 +367,10 @@
   "src": "Shape slider",
   "tr": "منزلق الشكل"
  },
+ "212e2227f19e": {
+  "src": "The map of times raises a question: why is our sheet of strikes so much calmer than we might expect? The answer is that the wall is the sheet of strikes of Parts I and II, stood on its edge and folded once, for every strike is a flash with the lower rod hanging. Each point of the wall stands for two strikes, one on each side of the line where the upper rod is left still; a book of one strobe branch shows one side directly, and the other side as its point-mirror image. The wall is also not a random cut through the book. It is a <b>mirror line</b> of the time reversal: the book is symmetric about it, and the calm islands of every page sit on it like beads on a string. That is why the sheet of strikes is so much more orderly than a typical slice of the pendulum's motion.",
+  "tr": "تثير خريطة الأزمنة سؤالًا: لماذا ورقة ضرباتنا أهدأ بكثيرٍ ممّا قد نتوقّع؟ الجواب أنّ الجدار هو ورقة الضربات من الجزأين الأول والثاني، منصوبةً على حافّتها ومطويّةً مرّةً واحدة، فكلّ ضربةٍ ومضةٌ والقضيب السفلي متدلٍّ. كلّ نقطةٍ من الجدار تمثّل ضربتين، واحدةً على كلّ جانبٍ من الخطّ الذي يبقى عنده القضيب العلوي ساكنًا؛ وكتابُ فرعٍ واحدٍ من الوامض يُظهر أحد الجانبين مباشرةً، والجانبَ الآخر في صورة انعكاسه حول نقطة. والجدار أيضًا ليس مقطعًا عشوائيًّا في الكتاب. إنّه <b>خطّ مرآة</b> لعكس الزمن: الكتاب متناظرٌ حوله، والجزر الهادئة في كلّ صفحةٍ تقع عليه كحبّات العقد على خيطه. لهذا كانت ورقة الضربات أكثر انتظامًا بكثير من شريحةٍ نموذجية من حركة النوّاس."
+ },
  "213f186229b8": {
   "src": "Turn a wave into a drawing, with a wheel or the pendulum. Chapter 11.",
   "tr": "حوّل موجةً إلى رسم، بعجلة أو بالنواس. الفصل 11."
@@ -406,6 +426,10 @@
  "25394e5fe406": {
   "src": "Spin and fold in a real pendulum",
   "tr": "الدوران والطيّ في نوّاسٍ حقيقي"
+ },
+ "2610389341a0": {
+  "src": "So far we have asked whether two twins stay together. We now return to the drawings themselves, the lamps in the hall, and ask what decides their shape.",
+  "tr": "سألنا حتى الآن هل يبقى التوأمان معًا. ونعود الآن إلى الرسوم نفسها، إلى المصابيح في القاعة، ونسأل ما الذي يقرّر شكلها."
  },
  "2685ccc27dd1": {
   "src": "The stations below take a few of them further: the butterfly in three pictures, the hunt that found the first fourteen, and a motor that catches a chaotic pendulum onto any of them.",
@@ -598,6 +622,10 @@
  "38376ace4b91": {
   "src": "20 kg·m²/s",
   "tr": "20 kg·m²/s"
+ },
+ "38b501c5d0f1": {
+  "src": "<b>Abstract.</b> Our aim is simple to say. We hang a double pendulum at rest, strike it once, and ask what we can know about its motion afterwards. Fig. 13 does this a hundred times over: a cell's place is the strike it received, and the drawing inside is the path of the tip. Behind the drawings glows a map of 921 600 further strikes, each watched for 6.67 s beside a twin that started \\(10^{-4}\\) rad apart. Where the two soon drift apart, the map is bright. We call a strike <b>chaotic by the glow</b> when its glow value \\(v\\), a number from 0 to 1 that says how far apart the twins were on average, is above one half. The result is quite beautiful: the glow has the shape of an eye. Its dark pupil holds the strikes below 9.8 J, which are too weak to throw the lower rod over the top, and on this short map none of them is chaotic by the glow. Between 29.4 J, enough to raise the upper rod straight up (\\(2U_1\\)), and 39.2 J, enough to raise both (\\(2U_1 + 2U_2\\)), 64 % are. There a rod can go over the top, but gravity still decides which way. Two bright streaks mark the strikes that carry just enough energy to fold the elbow through; on either side of that border the elbow lingers almost folded, and gravity decides what happens next. The eye leans by 22.5° because the two rods are tied to each other. Longer watches, the window map to 958 s and the disc map to 3900 s, show calm islands in a chaotic sea. All of these numbers come from computations, not from a pendulum on a bench.",
+  "tr": "<b>الملخّص.</b> هدفنا يُقال ببساطة. نعلّق نوّاسًا مزدوجًا ساكنًا، ونضربه مرّةً واحدة، ونسأل ما الذي يمكننا معرفته عن حركته بعد ذلك. يفعل الشكل 13 هذا مئة مرّة: موضع الخلية هو الضربة التي تلقّتها، والرسم داخلها هو مسار الطرف. وخلف الرسوم تتوهّج خريطةٌ لـ 921 600 ضربةٍ أخرى، رُوقبت كلٌّ منها مدّة 6.67 s بجانب توأمٍ بدأ على بُعد \\(10^{-4}\\) rad منها. حيث يبتعد الاثنان أحدهما عن الآخر سريعًا تكون الخريطة ساطعة. نسمّي الضربة <b>فوضويةً بمقياس التوهّج</b> حين تكون قيمة توهّجها \\(v\\)، وهي عددٌ من 0 إلى 1 يقول كم تباعد التوأمان وسطيًّا، أكبر من النصف. النتيجة جميلةٌ حقًّا: للتوهّج شكل عين. يضمّ بؤبؤها المظلم الضربات التي تقلّ عن 9.8 J، وهي أضعف من أن تقذف القضيب السفلي فوق القمّة، وعلى هذه الخريطة القصيرة لا واحدة منها فوضوية بمقياس التوهّج. وبين 29.4 J، وهي ما يكفي لرفع القضيب العلوي إلى الأعلى عموديًّا (\\(2U_1\\))، و39.2 J، وهي ما يكفي لرفع القضيبين كليهما (\\(2U_1 + 2U_2\\))، تكون 64 % منها فوضوية. هناك يستطيع قضيبٌ أن يتجاوز القمّة، لكنّ الثقالة ما زالت تقرّر في أيّ اتجاه. ويعلّم خطّان لامعان الضربات التي تحمل من الطاقة ما يكفي بالكاد ليعبر المرفق وضع الانطواء التامّ؛ وعلى جانبي هذا الحدّ يتلكّأ المرفق شبه مطويّ، وتقرّر الثقالة ما يحدث بعد ذلك. تميل العين بمقدار 22.5° لأنّ القضيبين مرتبطٌ أحدهما بالآخر. وتُظهر المراقبات الأطول، خريطة النافذة حتى 958 s وخريطة القرص حتى 3900 s، جزرًا هادئة في بحرٍ فوضوي. كلّ هذه الأعداد آتيةٌ من حسابات، لا من نوّاسٍ على طاولة المختبر."
  },
  "38ba3dfc5748": {
   "src": "Where the repeating motions live",
@@ -831,6 +859,10 @@
   "src": "The story · Fig. 13 · six parts and 22 chapters",
   "tr": "القصة · الشكل 13 · ستة أجزاء و22 فصلًا"
  },
+ "4a23c2a99703": {
+  "src": "If the two pushes are not at right angles, we have simply chosen awkward coordinates. So we describe the pendulum the way we described the dancers: by how it turns as a whole (<b>spin</b>) and how its elbow bends (<b>fold</b>). Three words stay apart in this story: the <b>bend</b> is the angle \\(\\Delta\\) at the elbow; a <b>fold</b> is a motion that changes the bend; the pendulum is <b>folded</b> when \\(\\Delta = \\pi\\), the lower rod lying back along the upper, and it <b>folds through</b> when \\(\\Delta\\) passes \\(\\pi\\) (<a href=\"#ch-9\">chapter 9</a>). We choose the two new angles so that, at the hanging pose, their energies do not mix. Then the energy of every strike is a plain sum of two squares, \\(K = X^2 + Y^2\\), the tilted ellipses of <a href=\"#ch-7\">chapter 7</a> become circles, and the eye stands upright. At the end we ask whether this changes the pendulum (it does not) and whether some real machine has the upright map as its own (it does, which we find rather pleasing).",
+  "tr": "إذا لم تكن الدفعتان متعامدتين، فقد اخترنا ببساطة إحداثياتٍ غير موفّقة. فنصف النوّاس كما وصفنا الراقصَين: بكيفية دورانه ككلّ (<b>الدوران</b>) وكيفية انثناء مرفقه (<b>الطيّ</b>). ثلاث كلماتٍ تبقى متمايزة في هذه القصة: <b>الانثناء</b> هو الزاوية \\(\\Delta\\) عند المرفق؛ و<b>الطيّ</b> حركةٌ تغيّر الانثناء؛ ويكون النوّاس <b>مطويًّا</b> حين \\(\\Delta = \\pi\\)، والقضيب السفلي ممدودٌ عائدًا على امتداد العلوي، و<b>ينطوي عابرًا</b> حين تتجاوز \\(\\Delta\\) القيمة \\(\\pi\\) (<a href=\"#ch-9\">الفصل 9</a>). نختار الزاويتين الجديدتين بحيث لا تختلط طاقتاهما عند وضعيّة التدلّي. عندئذٍ تكون طاقة كلّ ضربةٍ مجموعًا بسيطًا لمربّعين، \\(K = X^2 + Y^2\\)، وتصير القطوع الناقصة المائلة في <a href=\"#ch-7\">الفصل 7</a> دوائر، وتنتصب العين. وفي النهاية نسأل هل يغيّر هذا النوّاسَ (لا يغيّره)، وهل توجد آلةٌ حقيقية تكون الخريطة القائمة خريطتها الخاصّة (نعم توجد، وهذا يسرّنا)."
+ },
  "4a50153d1d16": {
   "src": "vertical axle = the pin",
   "tr": "⁧محور شاقولي = المِفصل⁩"
@@ -1030,6 +1062,10 @@
  "56f2585520f0": {
   "src": "This chapter shows that the wall is the sheet of strikes of Parts I and II, stood on its edge and folded once: every strike is a flash with the lower rod hanging. Each point of the wall stands for two strikes, one on each side of the line where the upper rod is left still; a book of one strobe branch shows one side directly, and the other side as its point-mirror image. And it shows that the wall is not a random cut through the book. It is a <b>mirror line</b> of the time reversal: the book is symmetric about it, and the calm islands of every page sit on it like beads on a string. That is why the sheet of strikes is so much more orderly than a typical slice of the pendulum's motion.",
   "tr": "يبيّن هذا الفصل أنّ الجدار هو ورقة الضربات من الجزأين الأول والثاني، منصوبةً على حافّتها ومطويّةً مرّةً واحدة: فكلّ ضربةٍ ومضةٌ والقضيب السفلي متدلٍّ. كلّ نقطةٍ من الجدار تمثّل ضربتين، واحدةً على كلّ جانبٍ من الخطّ الذي يبقى عنده القضيب العلوي ساكنًا؛ وكتابُ فرعٍ واحدٍ من الوامض يُظهر أحد الجانبين مباشرةً، والجانبَ الآخر في صورة انعكاسه حول نقطة. ويبيّن أيضًا أنّ الجدار ليس مقطعًا عشوائيًّا في الكتاب. إنّه <b>خطّ مرآة</b> لعكس الزمن: الكتاب متناظرٌ حوله، والجزر الهادئة في كلّ صفحةٍ تقع عليه كحبّات العقد على خيطه. لهذا كانت ورقة الضربات أكثر انتظامًا بكثير من شريحةٍ نموذجية من حركة النوّاس."
+ },
+ "5779305873f9": {
+  "src": "Now to a puzzle. Far outside the eye (<a href=\"#ch-7\">chapter 7</a>) a strike carries ten or a hundred times the 39.2 J that gravity can hold as height energy. We would expect every such strike to be regular, and nearly all are. Yet two bright streaks run out to the edge of the sheet. We show that they are the strikes that carry just enough energy to fold the elbow, and that they stand at exactly 60° from a <b>pure spin</b> for two equal rods. A pure spin is a strike that turns the straight pendulum as one stick, with no bend of the elbow at the start (<a href=\"#ch-8\">chapter 8</a>: \\(Y = 0\\), \\(p_\\Delta = 0\\)).",
+  "tr": "والآن إلى لغز. بعيدًا خارج العين (<a href=\"#ch-7\">الفصل 7</a>) تحمل الضربة عشرة أضعافٍ أو مئة ضعف الـ 39.2 J التي تستطيع الثقالة أن تحتفظ بها طاقةَ ارتفاع. وقد نتوقّع أن تكون كلّ ضربةٍ كهذه منتظمة، وهي كذلك كلّها تقريبًا. ومع ذلك يمتدّ خطّان لامعان حتى حافّة الورقة. نبيّن أنّهما الضربات التي تحمل من الطاقة ما يكفي بالكاد لطيّ المرفق، وأنّهما يقعان لقضيبين متساويين على 60° بالضبط من <b>دورانٍ خالص</b>. الدوران الخالص ضربةٌ تدير النوّاس المستقيم كعصًا واحدة، بلا أيّ انثناءٍ للمرفق في البداية (<a href=\"#ch-8\">الفصل 8</a>: \\(Y = 0\\)، \\(p_\\Delta = 0\\))."
  },
  "5797d5ee4016": {
   "src": "The same pendulum, described by other angles",
@@ -1239,6 +1275,10 @@
   "src": "At high energy the hard strikes line up on four trunks.",
   "tr": "عند الطاقة العالية تصطفّ الضربات العنيفة على أربعة جذوع."
  },
+ "69ce34064af8": {
+  "src": "For the double pendulum the two countries are the strikes that part and the strikes that do not (the parting test, <a href=\"#eq-5-1\">(5.1)</a>), and the wobble is how precisely we can set a strike. Our aim is to find out how much a steadier hand actually buys. In pictures, without the mathematics: <a href=\"#films\">film 15</a>, part 3, \"A map of every kick\", from 2:17.",
+  "tr": "في النوّاس المزدوج، البلدان هما الضربات التي تفترق والضربات التي لا تفترق (اختبار الافتراق، <a href=\"#eq-5-1\">(5.1)</a>)، والارتجاف هو مقدار الدقّة التي نستطيع بها ضبط الضربة. هدفنا أن نعرف كم تنفع فعلًا يدٌ أثبت. بالصور، دون رياضيات: <a href=\"#films\">الفيلم 15</a>، الجزء 3، «A map of every kick»، من 2:17."
+ },
  "69f004a01110": {
   "src": "Momentum range <i>P</i>",
   "tr": "مدى الزخم <i>P</i>"
@@ -1250,6 +1290,10 @@
  "6b4d82ffb7c5": {
   "src": "A strike sets two numbers",
   "tr": "الضربة تحدّد عددين"
+ },
+ "6b6577b5def5": {
+  "src": "are the only numbers the map depends on, once momentum, energy and time are measured in the pendulum's own units. So far we have studied one pair of rods; this lets us speak about all of them. We then see how the eye, its lean and its streaks follow from these two ratios.",
+  "tr": "هما العددان الوحيدان اللذان تتوقّف عليهما الخريطة، متى قيس كمّ الحركة والطاقة والزمن بوحدات النوّاس الخاصّة. درسنا حتى الآن زوجًا واحدًا من القضبان، وهذا يتيح لنا الكلام عنها جميعًا. ثم نرى كيف تنتج العين وميلها وخطّاها اللامعان عن هاتين النسبتين."
  },
  "6b76a443f1fd": {
   "src": "Appendix A: what your browser computes while you watch, and its checks.",
@@ -1270,6 +1314,10 @@
  "6d7a79cfe811": {
   "src": "Left: the striking machine. A hammer at 16/11 of a rod length below the pin gives pure spin, and a motor at the elbow gives pure fold. Right: a different machine with no tie, its lower rod hung at its middle.",
   "tr": "يسارًا: آلة الضرب. مطرقةٌ على 16/11 من طول قضيب تحت المِفصل تعطي دورانًا خالصًا، ومحرّكٌ عند المرفق يعطي طيًّا خالصًا. يمينًا: آلة مختلفة بلا اقتران، قضيبها السفلي معلّق من منتصفه."
+ },
+ "6dfa3edbb6f0": {
+  "src": "A double pendulum is that leg, made of two stiff rods and two frictionless hinges. Our aim in this chapter is to turn what you just felt into equations. It turns out that everything later in this story, the eye, the butterflies, the parting twins, follows from one function of the two angles and their rates, and we build that function from nothing but the positions of the two rods.",
+  "tr": "النوّاس المزدوج هو تلك الساق، مصنوعةً من قضيبين صلبين ومفصلين بلا احتكاك. هدفنا في هذا الفصل أن نحوّل ما شعرتَ به للتوّ إلى معادلات. ويتبيّن أنّ كلّ ما يأتي لاحقًا في هذه القصة، العين والفراشات والتوائم التي تفترق، ينتج عن دالّةٍ واحدة للزاويتين ومعدّلي تغيّرهما، ونحن نبني تلك الدالّة من مواضع القضيبين وحدها."
  },
  "6ef6f71aa1bc": {
   "src": "The motor's torque feeds energy at the rate \\(\\tau\\dot\\theta_1\\) <a href=\"#eq-14-1\">(14.1)</a> and angular momentum at the rate \\(\\tau\\) <a href=\"#eq-14-2\">(14.2)</a>. The catch pumps with energy shaping, whose energy error can only fall <a href=\"#eq-14-4\">(14.4)</a>, and steers the swing; it waits for the motion to pass within 0.6 of the butterfly or its mirror <a href=\"#eq-14-5\">(14.5)</a>; it holds with the periodic LQR <a href=\"#eq-14-9\">(14.9)</a>, found by one dynamic-programming step repeated backwards round the lap, which shrinks an error to 8 % a lap; it lets go below 0.005. A turning rosette is set by two numbers, \\(E\\) and \\(\\bar L\\), which one torque \\(\\alpha_0\\dot\\theta_1 + \\alpha_1\\) can set because the upper rod turns unevenly <a href=\"#eq-14-11\">(14.11)</a>, and is turned into place by a phase-locked loop <a href=\"#eq-14-13\">(14.13)</a>.",
@@ -1418,6 +1466,10 @@
  "7dacc0541177": {
   "src": "A closed orbit is a strike whose closure gap <a href=\"#eq-12-4\">(12.4)</a> vanishes; Newton's method <a href=\"#eq-12-5\">(12.5)</a> finds it. On the alignment strobe the return map keeps area in the canonical coordinates \\((\\theta_2, L)\\); in \\((\\theta_2, p_1)\\) only with the weight \\(\\rho = \\dot\\Delta/\\dot\\theta_2\\) <a href=\"#eq-12-7\">(12.7)</a>, so its determinant is 1 at closed orbits <a href=\"#eq-12-8\">(12.8)</a>. There the trace decides: \\(|\\operatorname{tr}| &lt; 2\\) stable, \\(&gt; 2\\) unstable <a href=\"#eq-12-10\">(12.10)</a>. In the full state the multipliers are \\(1, 1, \\Lambda, 1/\\Lambda\\); the butterfly's are 1.01977 and 0.98062 <a href=\"#eq-12-11\">(12.11)</a>: weakly unstable, 2 % a lap, invisible to the trace test. Stable and unstable closed orbits come in pairs <a href=\"#eq-12-12\">(12.12)</a>.",
   "tr": "المدار المغلق ضربةٌ تنعدم فجوة انغلاقها <a href=\"#eq-12-4\">(12.4)</a>؛ وتجدها طريقة نيوتن <a href=\"#eq-12-5\">(12.5)</a>. على وامض الاصطفاف يحفظ تطبيق العودة المساحة في الإحداثيات القانونية \\((\\theta_2, L)\\)؛ وفي \\((\\theta_2, p_1)\\) لا يحفظها إلا مع الوزن \\(\\rho = \\dot\\Delta/\\dot\\theta_2\\) <a href=\"#eq-12-7\">(12.7)</a>، لذا يساوي محدِّده 1 عند المدارات المغلقة <a href=\"#eq-12-8\">(12.8)</a>. وهناك يحسم الأثر: \\(|\\operatorname{tr}| &lt; 2\\) مستقرّ، \\(&gt; 2\\) غير مستقرّ <a href=\"#eq-12-10\">(12.10)</a>. وفي الحالة الكاملة تكون المضاعِفات \\(1, 1, \\Lambda, 1/\\Lambda\\)؛ ومضاعِفا الفراشة 1.01977 و0.98062 <a href=\"#eq-12-11\">(12.11)</a>: غير مستقرّة بضعف، 2 % في الدورة، لا يراها اختبار الأثر. والمدارات المغلقة المستقرّة وغير المستقرّة تأتي أزواجًا <a href=\"#eq-12-12\">(12.12)</a>."
+ },
+ "7db5838599ee": {
+  "src": "<a href=\"#ch-5\">Chapter 5</a> built this pair of leaves for the pendulum, the twins, and the stopwatch that times them, the parting time \\(t^*\\) <a href=\"#eq-5-8\">(5.8)</a>. <a href=\"#ch-6\">Chapter 6</a> painted the sheet of strikes by a yes or a no: parted within 6.67 s, or not. That throws away most of what the stopwatch knows. Hence we now keep the whole reading, give every strike of the window its own time, and turn the sheet into a map of times.",
+  "tr": "بنى <a href=\"#ch-5\">الفصل 5</a> زوج الأوراق هذا للنوّاس، أي التوأمين، وساعةَ التوقيت التي تقيسهما، زمنَ الافتراق \\(t^*\\) <a href=\"#eq-5-8\">(5.8)</a>. ولوّن <a href=\"#ch-6\">الفصل 6</a> ورقة الضربات بنعم أو لا: افترقا خلال 6.67 s أو لم يفترقا. وهذا يرمي معظم ما تعرفه الساعة. ولذلك نحتفظ الآن بالقراءة كاملة، ونعطي كلّ ضربةٍ في النافذة زمنها الخاصّ، ونحوّل الورقة إلى خريطةٍ للأزمنة."
  },
  "7db711982141": {
   "src": "The sheet",
@@ -1795,6 +1847,10 @@
   "src": "Gravity off: the streaks at 60°",
   "tr": "بلا ثقالة: الخطوط اللامعة عند 60°"
  },
+ "99de9be3be2a": {
+  "src": "Of all the closed drawings this is our favourite, and we want to understand it completely. So we put numbers on the picture: the strike that makes it, what the rods do in one lap, why the drawing closes, why it is only weakly unstable, and how hard the pendulum pulls on its pin.",
+  "tr": "من بين كلّ الرسوم المغلقة هذا أحبّها إلينا، ونريد أن نفهمه فهمًا تامًّا. فنضع أعدادًا على الصورة: الضربة التي تصنعه، وما يفعله القضيبان في دورةٍ واحدة، ولماذا ينغلق الرسم، ولماذا هو قليل عدم الاستقرار فقط، وبأيّ قوّةٍ يشدّ النوّاس محوره."
+ },
  "99fbeb0923aa": {
   "src": "A figure skater spinning with her arms out pulls them in and spins much faster. Her angular momentum stays fixed; pulling in lowers her moment of inertia, so her spin energy rises, and her arms must pay for it. A pendulum folding its elbow does the same. Folded, it is a shorter stick, and turning it with the same angular momentum costs more energy. On the air-hockey table the angular momentum L never changes. The energy of turning is L²/2I(Δ), where I(Δ) is the inertia of the pendulum frozen at the bend Δ. Whatever the strike gave beyond that is left for moving the elbow.",
   "tr": "متزلّجةٌ على الجليد تدور وذراعاها ممدودتان، تضمّهما فتدور أسرع بكثير. يبقى زخمها الزاوي ثابتًا؛ وضمّ الذراعين يُنقص عزم عطالتها، فترتفع طاقة دورانها، ولا بدّ أن تدفع ذراعاها ثمن ذلك. والنوّاس الذي يطوي مرفقه يفعل الشيء نفسه. فهو مطويًّا عصًا أقصر، وتدويره بالزخم الزاوي نفسه يكلّف طاقةً أكبر. على طاولة الهوكي الهوائي لا يتغيّر الزخم الزاوي L أبدًا. وطاقة الدوران هي L²/2I(Δ)، حيث I(Δ) عطالة النوّاس مجمَّدًا عند الانثناء Δ. وكلّ ما أعطته الضربة فوق ذلك يبقى لتحريك المرفق."
@@ -2079,6 +2135,10 @@
   "src": "91 pages, 16 MB: the story’s main line, typeset.",
   "tr": "91 صفحة، 16 MB: الخطّ الرئيسي للقصة، منضّدًا."
  },
+ "b2313b284ec2": {
+  "src": "<a href=\"#ch-11\">Chapter 11</a> showed that the double pendulum's tip draws a rosette whose lobes turn by an angle δ, and that the drawing closes when δ/2π is a fraction q/k <a href=\"#eq-11-4\">(11.4)</a>. Without gravity this needs only the right direction of the strike <a href=\"#eq-11-5\">(11.5)</a>. With gravity we must find the closure for the whole motion, and then ask of it the same two questions as of the swing: does it close, and does a nudge stay small? We answer both with one tool, a map that looks at the pendulum only at the moments its arms line up.",
+  "tr": "بيّن <a href=\"#ch-11\">الفصل 11</a> أنّ طرف النوّاس المزدوج يرسم وردةً تدور فصوصها بزاويةٍ δ، وأنّ الرسم ينغلق حين تكون δ/2π كسرًا q/k <a href=\"#eq-11-4\">(11.4)</a>. بلا ثقالة لا يحتاج هذا إلّا إلى الاتجاه الصحيح للضربة <a href=\"#eq-11-5\">(11.5)</a>. ومع الثقالة علينا أن نجد الانغلاق للحركة كلّها، ثم نطرح عليها السؤالين نفسيهما اللذين طرحناهما على الأرجوحة: هل تنغلق؟ وهل تبقى الدفعة الصغيرة صغيرة؟ نجيب عن كليهما بأداةٍ واحدة، خريطةٍ لا تنظر إلى النوّاس إلّا في اللحظات التي يصطفّ فيها ذراعاه."
+ },
  "b2b2034452c5": {
   "src": "7 · Downloads",
   "tr": "7 · التنزيلات"
@@ -2102,6 +2162,10 @@
  "b462b53c7ac2": {
   "src": "Strike a hanging double pendulum once. When can you predict what it does, and why?",
   "tr": "اضرب نوّاسًا مزدوجًا معلّقًا مرّةً واحدة. متى يمكنك التنبّؤ بما يفعله، ولماذا؟"
+ },
+ "b51407196051": {
+  "src": "The two rhythms of <a href=\"#ch-3\">chapter 3</a> do not survive a hard strike, so we need a way of looking at a motion that does not assume them. That is what the map of states gives us.",
+  "tr": "لا يصمد إيقاعا <a href=\"#ch-3\">الفصل 3</a> أمام ضربةٍ قوية، فنحتاج إلى طريقةٍ للنظر إلى الحركة لا تفترض وجودهما. وهذا ما تعطينا إياه خريطة الحالات."
  },
  "b5145a4d779d": {
   "src": "What was computed, where, and how, 162 kB.",
@@ -2519,6 +2583,10 @@
   "src": "Watch the eye appear",
   "tr": "شاهد العين وهي تظهر"
  },
+ "d56590218a22": {
+  "src": "Before we look for chaos, we should understand the case where there is none. We find the two rhythms, their shapes and how a strike shares its energy between them. At the end we see why this picture makes gentle strikes predictable, and where it simply stops being true.",
+  "tr": "قبل أن نبحث عن الفوضى، علينا أن نفهم الحالة التي لا فوضى فيها. نجد الإيقاعين وشكليهما وكيف تقسم الضربة طاقتها بينهما. وفي النهاية نرى لماذا تجعل هذه الصورة الضربات اللطيفة قابلةً للتنبّؤ، وأين تكفّ ببساطة عن أن تكون صحيحة."
+ },
  "d663547d1c9d": {
   "src": "Why the map is an eye, and how it is straightened",
   "tr": "لماذا الخريطة عين، وكيف تُقوَّم"
@@ -2551,6 +2619,10 @@
   "src": "<b>Why the units seem to matter.</b> The pendulum on the right is always two equal rods, so its shape never changes, yet its map does. Three choices made by us, not by the pendulum, cause that. First, the axes are fixed in kg·m²/s: a heavier or longer pendulum, or one under stronger gravity, needs a harder push for the same motion, so the same point on the paper means a gentler strike, and the eye grows. Second, the watch is fixed at 6.67 s: with stronger gravity or shorter rods the pendulum's own clock runs faster, so 6.67 s holds more of its swings and the twins have longer, in the pendulum's own time, to part. Third, the gap between the twins adds radians to kg·m²/s. Change the unit of momentum and the same motion gives a different gap, so the brightness changes although the motion does not.",
   "tr": "<b>لماذا تبدو الوحدات مؤثّرة.</b> النوّاس على اليمين مؤلَّف دائمًا من قضيبين متساويين، فلا يتغيّر شكله أبدًا، ومع ذلك تتغيّر خريطته. سبب ذلك ثلاثة اختيارات قمنا بها نحن، لا النوّاس. أوّلًا، المحاور مثبّتة بوحدة kg·m²/s: النوّاس الأثقل أو الأطول، أو الواقع تحت ثقالة أشدّ، يحتاج دفعة أقوى ليتحرّك الحركة نفسها، فتعني النقطة نفسها على الورقة ضربةً ألطف، فتكبر العين. ثانيًا، زمن المراقبة مثبّت عند 6.67 s: مع ثقالة أشدّ أو قضبان أقصر تسير ساعة النوّاس الخاصّة أسرع، فتتّسع 6.67 s لعدد أكبر من تأرجحاته، ويكون أمام التوأمين وقتٌ أطول، بزمن النوّاس الخاصّ، ليفترقا. ثالثًا، الفجوة بين التوأمين تجمع راديانات إلى kg·m²/s. غيِّر وحدة الزخم تُعطِ الحركةُ نفسها فجوةً مختلفة، فيتغيّر السطوع مع أنّ الحركة لا تتغيّر."
  },
+ "d73f3096593a": {
+  "src": "We answer it one step at a time. Chapters 1 to 4 build the tools: the machine and its equations (1), the strike and the sheet of strikes (2), the gentle swings, which are regular as long as a linear picture holds, and where that picture fails (3), and the space of all states, in which order and chaos can be told apart (4). Chapters 5 to 10 then read the eye. Chapters 11 to 14 follow the drawings to a closed orbit, the butterfly, and catch it with a motor. Chapters 15 to 20 watch the strikes for up to an hour, and <a href=\"#ch-21\">chapter 21</a> says honestly what we have not settled. <a href=\"#ch-a\">Appendix A</a> says how the pictures are computed, <a href=\"#ch-b\">appendix B</a> what every mark on every figure means, and <a href=\"#ch-c\">appendix C</a> where every outside fact comes from.",
+  "tr": "نجيب عنه خطوةً خطوة. تبني الفصول من 1 إلى 4 الأدوات: الآلة ومعادلاتها (1)، والضربة وورقة الضربات (2)، والتأرجحات اللطيفة، وهي منتظمة ما دامت الصورة الخطّية صالحة، وأين تخفق تلك الصورة (3)، وفضاء جميع الحالات الذي يمكن فيه التمييز بين النظام والفوضى (4). ثم تقرأ الفصول من 5 إلى 10 العين. وتتبع الفصول من 11 إلى 14 الرسومَ إلى مدارٍ مغلق، هو الفراشة، وتمسكها بمحرّك. وتراقب الفصول من 15 إلى 20 الضربات حتى ساعةٍ كاملة، ويقول <a href=\"#ch-21\">الفصل 21</a> بصدق ما لم نحسمه. يقول <a href=\"#ch-a\">الملحق A</a> كيف تُحسب الصور، ويقول <a href=\"#ch-b\">الملحق B</a> ماذا تعني كلّ علامةٍ على كلّ شكل، ويقول <a href=\"#ch-c\">الملحق C</a> من أين أتت كلّ حقيقةٍ من خارج النصّ."
+ },
  "d76b06a335e7": {
   "src": "Part III",
   "tr": "الجزء الثالث"
@@ -2570,6 +2642,10 @@
  "d96e5b2dd07c": {
   "src": "Stable",
   "tr": "مستقرّ"
+ },
+ "d98fbacf1122": {
+  "src": "A kitchen timer that runs one second fast in a minute is fine for an egg. On a marathon it is two minutes out. The longer the watch, the more the clock's own small errors count. A computed pendulum has such a clock: each step of the computation is a little wrong, and over an hour the little errors could add up to a different pendulum. So before we believe a long watch, we must earn it. We watch every strike up to 600 J for 3900 s, 65 minutes, and count how many part and when. We also show why the computed pendulum can be trusted that long: its energy, which the real pendulum keeps exactly, is kept to eleven digits.",
+  "tr": "مؤقّت المطبخ الذي يقدّم ثانيةً في الدقيقة يكفي لسلق بيضة. أمّا في ماراثون فيخطئ بدقيقتين. كلّما طالت المراقبة ازداد وزن أخطاء الساعة الصغيرة نفسها. وللنوّاس المحسوب ساعةٌ كهذه: كلّ خطوةٍ من الحساب خاطئةٌ قليلًا، وعلى مدى ساعةٍ قد تتراكم الأخطاء الصغيرة حتى تصنع نوّاسًا آخر. لذلك، قبل أن نصدّق مراقبةً طويلة، علينا أن نستحقّها. نراقب كلّ ضربةٍ حتى 600 J مدّة 3900 s، أي 65 دقيقة، ونعدّ كم منها يفترق ومتى. ونبيّن أيضًا لماذا يمكن الوثوق بالنوّاس المحسوب كلّ هذه المدّة: طاقته، التي يحفظها النوّاس الحقيقي تمامًا، محفوظةٌ حتى أحد عشر رقمًا."
  },
  "d9a84ce265a5": {
   "src": "Unrolled",
@@ -2831,6 +2907,10 @@
   "src": "The shape station of \"Change the pendulum\" (<a href=\"#ch-b\">appendix B</a>) holds maps along three lines of the \\((\\mu, \\lambda)\\) plane: \\(\\lambda\\) alone, \\(\\mu\\) alone, and \\(\\mu = \\lambda\\). A fourth curve, the page's \"curve B\", has the lower rod grow longer while it grows lighter by the same factor:",
   "tr": "محطّة الشكل في «غيِّر النوّاس» (<a href=\"#ch-b\">الملحق B</a>) تحوي خرائط على ثلاثة خطوط في المستوي \\((\\mu, \\lambda)\\): \\(\\lambda\\) وحدها، و\\(\\mu\\) وحدها، و\\(\\mu = \\lambda\\). ومنحنى رابع، «المنحنى B» في الصفحة، يطول فيه القضيب السفلي بينما يخفّ بالعامل نفسه:"
  },
+ "f096738d4c9a": {
+  "src": "A double pendulum struck very hard is that propeller. Gravity is then a small shake on a fast, orderly motion, and one might guess that chaos is simply gone. We ask where it survives when the strike is hard, and how fast it disappears as the strike grows. It survives on four thin layers only. It does not disappear anywhere in the measured range (to 19 200 J), and it thins a little more slowly than the simplest theory says, which we did not expect from that theory.",
+  "tr": "النوّاس المزدوج المضروب بقوّةٍ شديدة هو تلك المروحة. الثقالة حينئذٍ هزّةٌ صغيرة على حركةٍ سريعة منتظمة، وقد يظنّ المرء أنّ الفوضى ذهبت ببساطة. نسأل أين تبقى حين تكون الضربة قوية، وبأيّ سرعةٍ تختفي مع ازدياد الضربة. إنّها تبقى على أربع طبقاتٍ رقيقة فقط. ولا تختفي في أيّ مكانٍ من المجال المقيس (حتى 19 200 J)، وتَرِقّ أبطأ قليلًا ممّا تقوله أبسط نظرية، وهو ما لم نكن ننتظره من تلك النظرية."
+ },
  "f0d1da897b78": {
   "src": "Every chapter answers one step of it. Chapters 1 to 4 build the tools: the machine and its equations (1), the strike and the sheet of strikes (2), the gentle swings, regular in the linear picture, and where that picture stops being true (3), and the space of all states in which order and chaos can be told apart (4). Chapters 5 to 10 read the eye; 11 to 14 follow the drawings to a closed orbit, the butterfly, and catch it with a motor; 15 to 20 watch the strikes for up to an hour; 21 lists what is still open. <a href=\"#ch-a\">Appendix A</a> says how the pictures are computed, B what every mark on every figure means, C where every outside fact comes from.",
   "tr": "كلّ فصلٍ يجيب عن خطوةٍ منه. الفصول من 1 إلى 4 تبني الأدوات: الآلة ومعادلاتها (1)، والضربة وورقة الضربات (2)، والتأرجحات اللطيفة، المنتظمة في الصورة الخطّية، وأين تكفّ تلك الصورة عن الصحّة (3)، وفضاء جميع الحالات الذي يمكن فيه التمييز بين النظام والفوضى (4). الفصول من 5 إلى 10 تقرأ العين؛ ومن 11 إلى 14 تتبع الرسوم إلى مدارٍ مغلق، وإلى الفراشة، وتلتقطها بمحرّك؛ ومن 15 إلى 20 تراقب الضربات مدّةً تصل إلى ساعة؛ والفصل 21 يسرد ما لا يزال مفتوحًا. <a href=\"#ch-a\">الملحق A</a> يقول كيف تُحسب الصور، وB ما تعنيه كلّ علامةٍ في كلّ شكل، وC من أين تأتي كلّ حقيقةٍ خارجية."
@@ -2862,6 +2942,10 @@
  "f24cc6b77181": {
   "src": "Appendix C",
   "tr": "الملحق C"
+ },
+ "f2645233b88e": {
+  "src": "Fig. 13 is a plan of that hall: at each pendulum's place lies a photograph of the path its tip traced. We have the machine from <a href=\"#ch-1\">chapter 1</a>; now we must say exactly how we set it going. Hence this chapter fixes which experiments the figure lists, how each one is drawn, and what the energy of a strike looks like on the table.",
+  "tr": "الشكل 13 مخطّطٌ لتلك القاعة: في موضع كلّ نوّاسٍ ترقد صورةٌ للمسار الذي خطّه طرفه. لدينا الآلة من <a href=\"#ch-1\">الفصل 1</a>، وعلينا الآن أن نقول بالضبط كيف نطلقها. ولهذا يحدّد هذا الفصل التجارب التي يعرضها الشكل، وكيف رُسمت كلٌّ منها، وكيف تبدو طاقة الضربة على الطاولة."
  },
  "f277aad717c4": {
   "src": "A dancer is photographed by a strobe light: every flash catches her at one moment, and a hundred flashes on one plate show her whole dance at once. <a href=\"#ch-4\">Chapter 4</a> built such a strobe for the pendulum <a href=\"#eq-4-5\">(4.5)</a>: flash whenever the upper rod passes straight down, and write down only the lower rod, its angle \\(\\theta_2\\) and its momentum \\(p_2\\). One energy gives one plate, the <b>leaf</b>.",
@@ -2931,6 +3015,10 @@
   "src": "Why calm motions stay calm: a ruler for the pendulum.",
   "tr": "لماذا تبقى الحركات الهادئة هادئة: مسطرة للنواس."
  },
+ "f6e87c6107a0": {
+  "src": "The two rods of the pendulum are joined at the elbow in the same way, and this joint is why the eye of <a href=\"#ch-6\">chapter 6</a> leans. The energy costs of <a href=\"#ch-6\">chapter 6</a> did not tell us that. We now find the lean in the machine (the tie \\(C\\)), measure it (22.5°, an axis ratio of 3.49), and state it in its sharpest form: measured by energy, the two pushes \\(p_1\\) and \\(p_2\\) are not at right angles but at 138.6°.",
+  "tr": "قضيبا النوّاس موصولان عند المرفق بالطريقة نفسها، وهذا المفصل هو سبب ميل العين في <a href=\"#ch-6\">الفصل 6</a>. لم تقل لنا كلفُ الطاقة في <a href=\"#ch-6\">الفصل 6</a> ذلك. نجد الآن الميل في الآلة (الرباط \\(C\\))، ونقيسه (22.5°، ونسبة محورين 3.49)، ونصوغه بأدقّ صيغة: إذا قيستا بالطاقة، فالدفعتان \\(p_1\\) و\\(p_2\\) ليستا متعامدتين بل بينهما 138.6°."
+ },
  "f72f0eda6052": {
   "src": "Simulations",
   "tr": "المحاكيات"
@@ -2966,6 +3054,10 @@
  "f9feba58a720": {
   "src": "Small swings",
   "tr": "التأرجحات الصغيرة"
+ },
+ "fac1b6120d13": {
+  "src": "Behind the lamps lies a second picture, made with many more pendulums, and it asks another question. It does not ask \"what does this pendulum draw\" but \"would its twin, tapped almost alike, draw the same\". This second picture is the one that glows in the shape of an eye, and most of our story is spent finding out why.",
+  "tr": "خلف المصابيح تقع صورةٌ ثانية، صُنعت بعددٍ أكبر بكثير من النوّاسات، وهي تطرح سؤالًا آخر. لا تسأل «ماذا يرسم هذا النوّاس؟» بل «هل يرسم توأمه، المنقور نقرةً شبه مماثلة، الشيءَ نفسه؟». هذه الصورة الثانية هي التي تتوهّج على شكل عين، ومعظم قصّتنا يدور حول معرفة السبب."
  },
  "face6770e227": {
   "src": "<b>What it shows.</b> The sheet of the figure above, a 10 × 10 grid of tip drawings over the glow. The camera dives into the cell struck with \\(p = (3.557, 12.211)\\) kg·m²/s. There a long exposure of the tip grows, slowed to a quarter of real speed, until one full lap of light, 2.66 s, has drawn the butterfly.",
@@ -3038,6 +3130,10 @@
  "ff8084f15b2e": {
   "src": "Angles",
   "tr": "الزوايا"
+ },
+ "ffe0e868877b": {
+  "src": "<a href=\"#ch-15\">Chapter 15</a> found that some strikes do not part for the whole watch, and <a href=\"#ch-16\">chapter 16</a> found these calm strikes strung along the mirror line. It is not obvious why anything should stay calm in a machine that can throw its rods over the top. So we ask what holds a calm motion together, and we answer in four steps, each a different picture of the same thing:",
+  "tr": "وجد <a href=\"#ch-15\">الفصل 15</a> أنّ بعض الضربات لا يفترق توأماها طوال المراقبة، ووجد <a href=\"#ch-16\">الفصل 16</a> هذه الضربات الهادئة منظومةً على امتداد خطّ المرآة. وليس بديهيًّا لماذا يبقى أيّ شيءٍ هادئًا في آلةٍ تستطيع أن تقذف قضبانها فوق القمّة. فنسأل ما الذي يُبقي الحركة الهادئة متماسكة، ونجيب في أربع خطوات، كلٌّ منها صورةٌ مختلفة للشيء نفسه:"
  },
  "ffe31425a4e5": {
   "src": "<span class=\"psub__n\">15.1</span>The picture",

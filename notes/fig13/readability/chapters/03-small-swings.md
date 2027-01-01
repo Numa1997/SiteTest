@@ -31,8 +31,9 @@ kinking back and forth against the upper one. Every gentle motion is these two s
 its own steady pace, each keeping its own share of the energy. A bridge, a guitar string and a molecule do the same
 thing; the swings are called **normal modes**.
 
-This chapter finds the two rhythms, their shapes and how a strike shares its energy between them. It ends by saying why
-this picture makes gentle strikes predictable, and where the picture stops being true.
+Before we look for chaos, we should understand the case where there is none. We find the two rhythms, their shapes and how a
+strike shares its energy between them. At the end we see why this picture makes gentle strikes predictable, and where it
+simply stops being true.
 
 ## 3.2 The model: keep only what is first order
 

@@ -22,9 +22,9 @@ Cold read (12 Dec): the projection written with SI numbers from the start (units
 
 A kitchen timer that runs one second fast in a minute is fine for an egg. On a marathon it is two minutes out. The longer
 the watch, the more the clock's own small errors count. A computed pendulum has such a clock: each step of the computation is
-a little wrong, and over an hour the little errors could add up to a different pendulum. This chapter does two things. It
-watches every strike up to 600 J for 3900 s, 65 minutes, and counts how many part and when. And it shows why the computed
-pendulum can be trusted for that long, because its energy, which the real pendulum keeps exactly, is kept to eleven digits.
+a little wrong, and over an hour the little errors could add up to a different pendulum. So before we believe a long watch, we
+must earn it. We watch every strike up to 600 J for 3900 s, 65 minutes, and count how many part and when. We also show why the
+computed pendulum can be trusted that long: its energy, which the real pendulum keeps exactly, is kept to eleven digits.
 
 ## 20.2 What was watched: the disc map
 

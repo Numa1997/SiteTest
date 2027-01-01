@@ -21,9 +21,10 @@ Cold read (12 Dec): §7.5 "paper" and "more than half opposed" replaced; the two
 Carry a child on your shoulders and let someone give the child a shove in the back. The child goes forward, but its legs,
 pressed against your chest, push you backwards. Two bodies joined at one point cannot be pushed one at a time.
 
-The two rods of the pendulum are joined at the elbow, and that joint is why the eye of chapter 6 leans. This chapter
-finds the lean in the machine (the tie $C$), measures it (22.5°, an axis ratio of 3.49), and states it in the sharpest
-form: measured by energy, the two pushes $p_1$ and $p_2$ are not at right angles but at 138.6°.
+The two rods of the pendulum are joined at the elbow in the same way, and this joint is why the eye of chapter 6 leans. The
+energy costs of chapter 6 did not tell us that. We now find the lean in the machine (the tie $C$), measure it (22.5°, an axis
+ratio of 3.49), and state it in its sharpest form: measured by energy, the two pushes $p_1$ and $p_2$ are not at right angles
+but at 138.6°.
 
 In pictures: the station "The eye, straightened", panel "The tie" (three strikes, their rods' speeds and the elbow's and
 tip's sideways speeds); film 11, "Spin and fold in a real pendulum".

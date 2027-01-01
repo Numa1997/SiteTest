@@ -32,9 +32,10 @@ and write on each starting place how long its two leaves stayed together. The re
 dark where the water is calm, bright where it is wild, and, wherever a pool meets a rapid, a fringe of places where the
 leaves held together for a long while and then let go.
 
-Chapter 5 built the pair of leaves for the pendulum, the twins, and the stopwatch that times them, the parting time $t^*$
-{5:tstar}. Chapter 6 painted the sheet of strikes by a yes or a no: parted within 6.67 s, or not. This chapter keeps the
-whole stopwatch reading. Every strike of the window gets its own time, and the sheet becomes a map of times.
+Chapter 5 built this pair of leaves for the pendulum, the twins, and the stopwatch that times them, the parting time $t^*$
+{5:tstar}. Chapter 6 painted the sheet of strikes by a yes or a no: parted within 6.67 s, or not. That throws away most of
+what the stopwatch knows. Hence we now keep the whole reading, give every strike of the window its own time, and turn the
+sheet into a map of times.
 
 ## 15.2 The model
 
