@@ -37,11 +37,13 @@ pages are stacked upward by their energy $E$, low energies at the bottom. That s
 axes $(\theta_2, p_2, E)$. Push a knife straight down through the middle of the book, along the line $\theta_2 = 0$ of
 every page. The cut face is a flat **wall** standing upright inside the book, $p_2$ across and $E$ up.
 
-This chapter shows that the wall is the sheet of strikes of Parts I and II, stood on its edge and folded once: every strike
-is a flash with the lower rod hanging. Each point of the wall stands for two strikes, one on each side of the line where the
-upper rod is left still; a book of one strobe branch shows one side directly, and the other side as its point-mirror image. And it shows that the wall is not a random cut through the book. It is a **mirror line** of the time reversal: the
-book is symmetric about it, and the calm islands of every page sit on it like beads on a string. That is why the sheet of
-strikes is so much more orderly than a typical slice of the pendulum's motion.
+The map of times raises a question: why is our sheet of strikes so much calmer than we might expect? The answer is that the
+wall is the sheet of strikes of Parts I and II, stood on its edge and folded once, for every strike is a flash with the lower
+rod hanging. Each point of the wall stands for two strikes, one on each side of the line where the upper rod is left still; a
+book of one strobe branch shows one side directly, and the other side as its point-mirror image. The wall is also not a random
+cut through the book. It is a **mirror line** of the time reversal: the book is symmetric about it, and the calm islands of
+every page sit on it like beads on a string. That is why the sheet of strikes is so much more orderly than a typical slice of
+the pendulum's motion.
 
 (Film 14, scenes on the strobe and the book, shows this picture moving: the map stands up as a wall in a book of leaves.
 Its pointer and caption are in chapter 15, section 15.6, because the film also uses chapter 17.)

@@ -25,6 +25,9 @@ A child on a playground swing who wants to go higher does not fight the swing. S
 swing and pushes a little, in step with the motion. A juggler does not grab a falling club anywhere: she lets it come to
 her hand and only then closes her fingers.
 
+So far we have only watched. Now that we know the butterfly closes and is only weakly unstable, we would like to make a
+pendulum draw it, and for that we need hands on the machine.
+
 Catching the butterfly is both of these. The double pendulum of the butterfly is a slow pendulum (the upper rod, swinging
 out to about ±135° and jerked further, to ±157°, by every whirl) carrying a fast spinner (the lower rod, whirling round 24 times a lap) (chapter 13). A motor at the top pin
 can only turn the upper rod. First it pushes in step with the motion to give the pendulum the right energy and the right

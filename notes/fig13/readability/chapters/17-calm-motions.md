@@ -37,8 +37,8 @@ Cold read (12 Dec, P5): §17.5 now says how the twins' gap splits: the twin star
 A ball rolling in a bowl: the faster it goes, the lower it is. Speed and height trade, and the sum stays.
 
 Chapter 15 found that some strikes do not part for the whole watch, and chapter 16 found these calm strikes strung along
-the mirror line. This chapter asks what holds a calm motion together. The answer comes in four steps, each a different
-picture of the same thing:
+the mirror line. It is not obvious why anything should stay calm in a machine that can throw its rods over the top. So we ask
+what holds a calm motion together, and we answer in four steps, each a different picture of the same thing:
 
 1. the **breathing ellipse** of momenta at each pose, which becomes a **fixed dome** once the momenta are straightened;
 2. the **strobe**, where a calm motion draws a closed loop, an *island*, and a wild one scatters, the *sea*;
