@@ -426,3 +426,14 @@ itself; a hand on the slider puts it back on its steps ([curve.md](../scripts/cu
 ## Figure size (5 November 2026)
 
 At Numa's request ("the screen is too big") the figures of every simulation were measured at 1440 × 900: the box of each figure, and how much of a 16 × 10 grid laid over it holds anything drawn. Square drawings stretched over the 1030 px column and figures with an empty band were made shorter: this figure went from 1 : 0.78 (1030 × 803 px) to 16 : 10 (1030 × 644 px); below 900 px it stays square. The drawing scales to the new height by its own fitting rule, so nothing else changed; the page loads without errors, maths errors or sideways scroll in English, German and Arabic at 1440 and 390 px.
+
+## The note in Numa's voice · 27 December 2026
+
+The note's prose was rewritten after the Fig. 3 voice sample: the aim first, then the parts of the machine (arms, centre, pen)
+before any formula, then each term derived. Added: the integral behind the orthogonality relation (2), the integration by
+parts that gives (12) and (13), why radii falling as 1/k² and 1/k give errors falling as K^(−3/2) and K^(−1/2), and what is
+computed and what measured. Section 7 now says that a preset's pen and joints are read from the store at the nearest of 600
+phases, while the sum (15) is evaluated in the browser only for your own drawing. Equations, numbers, figures, exercises,
+page code and walkthrough are unchanged; no source line moved. The edit is `notes/fig08/voice_rewrite.py`, the German and
+Arabic texts `notes/fig08/tr_de.py` and `tr_ar.py`.
+
