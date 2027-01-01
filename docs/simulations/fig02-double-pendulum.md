@@ -464,3 +464,10 @@ exact start to the live simulation above. The film is streamed and not checked b
 
 **Where the drawing and the store differ.** The film is H.264, a lossy code: its colours differ from the stored values by about 2 of
 255 on average and up to the measured 99th percentile in the worst frame. Values are read from the maps, never from the film.
+
+## Lecture note in Numa's voice (27 December 2026)
+
+24 paragraphs of the note (and the abstract) were rewritten in Numa's voice: the aim stated first, admissions where a
+method fails, kinetic and potential energy derived from work. Equations, figures and computed numbers are unchanged; the
+problems and further reading of section 10 are numbered 10.x (they were 9.x, colliding with section 9). Script:
+`notes/fig02/voice_rewrite.py`. German and Arabic translated in `i18n/`. The walkthrough is unchanged.

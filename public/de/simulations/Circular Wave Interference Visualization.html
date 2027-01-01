@@ -18,7 +18,7 @@
     </style>
 
     <script src="../../scripts/i18n/strings-de.js"></script>
-    <meta name="translated-from" content="English public/simulations/Circular Wave Interference Visualization.html, commit c61756ab+" />
+    <meta name="translated-from" content="English public/simulations/Circular Wave Interference Visualization.html, commit 3876199" />
   </head>
 <body>
     <header class="sim-top">
@@ -268,7 +268,7 @@
                     </section>
 
                     <section class="psec" id="p-ring">
-                        <h3><span class="psec__n">03</span>Eine Quelle, ein Ring<span class="star" title="heavier mathematics">★</span>★</span></h3>
+                        <h3><span class="psec__n">03</span>Eine Quelle, ein Ring<span class="star" title="anspruchsvollere Mathematik">★</span></h3>
                         <p>Man beginne mit einer einzelnen Quelle im Ursprung von Polarkoordinaten, die mit der Kreisfrequenz \(\omega = 2\pi f\) schwingt. Es ist bequem, das Feld als Realteil eines komplexen Feldes zu schreiben, \(\psi = \operatorname{Re}\,[\,u(r)\,e^{-i\omega t}\,]\); alle folgenden Gleichungen sind linear, daher darf man den Realteil erst am Ende nehmen. Der Ring hat keine bevorzugte Richtung, daher hängt \(u\) nur vom Abstand \(r\) ab. Für eine solche Funktion wird der zweidimensionale Laplace-Operator aus (1) zu \(u'' + u'/r\), und die Wellengleichung wird zu</p>
                         \[ u'' + \frac{u'}{r} + k^2 u = 0, \quad k = \frac{\omega}{v} = \frac{2\pi}{\lambda} . \tag{3} \]
                         <p>Dies ist die Besselsche Differentialgleichung nullter Ordnung, und \(k\) ist die <em>Wellenzahl</em>, die Phase, die pro Längeneinheit gewonnen wird. Der Term \(u'/r\) ist der, den eine gerade Welle nicht hat: Er drückt aus, dass sich der Ring über einen immer größeren Kreis ausbreitet. Von den Lösungen von (3) ist diejenige, die Wellen nach außen trägt, die Hankel-Funktion \(H_0^{(1)}(kr) = J_0(kr) + i\,Y_0(kr)\). Weit von der Quelle, für \(kr \gg 1\), verhält sie sich wie</p>
@@ -307,7 +307,7 @@
                     </section>
 
                     <section class="psec" id="p-row">
-                        <h3><span class="psec__n">06</span>Eine Reihe: ein Strahl und seine Nebenstrahlen<span class="star" title="heavier mathematics">★</span>★</span></h3>
+                        <h3><span class="psec__n">06</span>Eine Reihe: ein Strahl und seine Nebenstrahlen<span class="star" title="anspruchsvollere Mathematik">★</span></h3>
                         <p>Drücken Sie nun <em>Reihe mit 16</em>: sechzehn Quellen bei \(x_n = 64 + 44.8\,n\ \mathrm{px}\), \(n = 0, \dots, 15\), sodass der Abstand \(s = 44.8\ \mathrm{px}\) und die Reihe \(D = 15s = 672\ \mathrm{px}\) lang ist. Von sehr weit weg gesehen, in der Richtung unter dem Winkel \(\theta\) zur Normalen der Reihe (Abbildung 2, rechts), verlaufen die Wege zu allen Quellen parallel, und jede Quelle liegt um \(s\sin\theta\) näher als ihr linker Nachbar:</p>
                         \[ r_n \approx r_0 - n\,s\sin\theta . \tag{11} \]
                         <p>Lassen wir die Dämpfung vorerst beiseite, \(\gamma = 0\): Alle Zeiger in (7) sind dann gleich lang, und nur ihre Winkel unterscheiden sich, um \(\beta = ks\sin\theta\) von einer Quelle zur nächsten. (Mit Dämpfung sind die Zeiger der näheren Quellen etwas länger. Das verschiebt keinen Strahl, und bei der Vorgabe für \(\gamma\) ändert es das Ergebnis (12) um höchstens 0.04 bei der Vorgabe für \(\lambda\) und um bis zu 0.06 über den Bereich des Schiebers.) Die Summe der Zeiger ist eine geometrische Reihe; mit \(|1 - e^{-i\phi}| = 2|\sin(\phi/2)|\),</p>
@@ -443,7 +443,7 @@
                             <figcaption><span class="pfig__n">Abbildung 4</span>Amplitude \(A = |U|\) aus Gleichung (7) entlang der Mittellinie des Feldes auf einem breiten Bildschirm (\(y = 181.4\ \mathrm{px}\), \(169.1\ \mathrm{px}\) über den Quellen), alle \(1\ \mathrm{px}\) von \(x = 0\) bis \(800\ \mathrm{px}\), bei \(\lambda = 64\ \mathrm{px}\) und \(\gamma = 0.15\). Die \(N\) Quellen sitzen dort, wo <em>Reihe mit 16</em> sie hinstellt, \(x = 64 + 672\,n/(N-1)\ \mathrm{px}\); die kontinuierliche Reihe besteht aus 67 201 Quellen zwischen den gestrichelten Linien bei 64 und \(736\ \mathrm{px}\). Bei zwei und vier Quellen bleiben ausgeprägte ruhige und laute Streifen; sechzehn ergeben eine fast gleichmäßige Amplitude, die der kontinuierlichen Reihe folgt.</figcaption>
                         </figure>
                         <p>Bei der Vorgabe \(\lambda = 30\ \mathrm{px}\) verschmelzen dieselben sechzehn Quellen nicht. Entlang derselben Linie läuft die Amplitude von 0.013 bis 0.387, mit hohen Spitzen etwa alle \(44\ \mathrm{px}\), dem Abstand der Quellen. Nahe der Reihe überlagern sich die geradeaus laufende Welle und die beiden Seitenwellen aus (13). Wo ihre Kämme zusammentreffen, ist es laut; wo ein Kamm auf ein Tal trifft, ist es ruhig, und das Muster wiederholt sich entlang der Reihe alle \(\lambda/\sin\theta_1 = s\). So zeigen sich die Gitterkeulen im Nahfeld: Eine Reihe mit \(s &gt; \lambda\) erzeugt nie eine saubere Front.</p>
-                        <h4><span class="psub__n">7.1</span>Welche Quellen die Front aufbauen<span class="star" title="heavier mathematics">★</span>★</span></h4>
+                        <h4><span class="psub__n">7.1</span>Welche Quellen die Front aufbauen<span class="star" title="anspruchsvollere Mathematik">★</span></h4>
                         <p>Man nehme einen Punkt \(P\) in der Höhe \(h\) über einer langen, dichten Reihe und eine Quelle im waagerechten Abstand \(u\) vom Fußpunkt des Lots von \(P\). Für \(|u| \ll h\) ist ihr Abstand zu \(P\)</p>
                         \[ r = \sqrt{h^2 + u^2} \approx h + \frac{u^2}{2h} . \tag{16} \]
                         <p>Die Quellen direkt unter \(P\) kommen alle mit nahezu derselben Phase \(kh\) an, und ihre Zeiger richten sich aus. Weiter draußen wächst die Phase wie \(u^2\), die Zeiger drehen sich immer schneller und heben sich paarweise auf. Die Zeiger, die zählen, sind jene innerhalb von etwa \(|u| &lt; \sqrt{\lambda h}\) um den Fußpunkt, die erste <em>Fresnel-Zone</em>. Ersetzt man die Summe über die Quellen durch ein Integral, \(\tfrac1N\sum_i \to \tfrac1D\int\mathrm{d}u\), und verwendet \(\int_{-\infty}^{\infty} e^{iau^2}\,\mathrm{d}u = \sqrt{\pi/a}\;e^{i\pi/4}\) mit \(a = k/2h\),</p>

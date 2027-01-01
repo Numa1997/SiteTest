@@ -34,8 +34,8 @@ $\upsilon/2$: for a smooth border the wrong landings halve. For a crinkled borde
 reaches into more of the map than its straight length suggests. How much less is the subject of this chapter.
 
 For the double pendulum the two countries are the strikes that part and the strikes that do not (the parting test, {5:gap}),
-and the wobble is how precisely a strike is set. In pictures, without the mathematics: film 15, part 3, "A map of every
-kick", from 2:17.
+and the wobble is how precisely we can set a strike. Our aim is to find out how much a steadier hand actually buys. In
+pictures, without the mathematics: film 15, part 3, "A map of every kick", from 2:17.
 
 ## 19.2 Where the border was examined
 

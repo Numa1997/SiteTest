@@ -39,8 +39,9 @@ $$
 \mu = \frac{m_2}{m_1},\qquad \lambda = \frac{l_2}{l_1} \tag{10.1}
 $$
 
-are the only numbers the map depends on, once momentum, energy and time are measured in the pendulum's own units; and then
-how the eye, its lean and its streaks follow from them.
+are the only numbers the map depends on, once momentum, energy and time are measured in the pendulum's own units. So far we
+have studied one pair of rods; this lets us speak about all of them. We then see how the eye, its lean and its streaks follow
+from these two ratios.
 
 ## 10.2 The machine with any uniform rods
 

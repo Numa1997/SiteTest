@@ -26,14 +26,15 @@ Two people dance. You can describe the dance by where each of them stands, or by
 apart the two are. Nothing about the dance changes; only the description does, and the second is often the simpler one,
 because the middle moves smoothly while the distance does its own thing.
 
-We now describe the pendulum in the same way: by how it turns as a whole (**spin**) and how its elbow bends (**fold**).
+If the two pushes are not at right angles, we have simply chosen awkward coordinates. So we describe the pendulum the way we
+described the dancers: by how it turns as a whole (**spin**) and how its elbow bends (**fold**).
 Three words stay apart in this story: the **bend** is the angle $\Delta$ at the elbow; a **fold** is a motion that changes the
 bend; the pendulum is **folded** when $\Delta = \pi$, the lower rod lying back along the upper, and it **folds through** when
 $\Delta$ passes $\pi$ (chapter 9).
 We choose the two new angles so that, at the hanging pose, their energies do not mix. Then the energy of every strike is a
-plain sum of two squares, $K = X^2 + Y^2$, and the tilted ellipses of chapter 7 become circles: the eye stands upright.
+plain sum of two squares, $K = X^2 + Y^2$, the tilted ellipses of chapter 7 become circles, and the eye stands upright.
 At the end we ask whether this changes the pendulum (it does not) and whether some real machine has the upright map as its
-own (it does).
+own (it does, which we find rather pleasing).
 
 In pictures: the station "The eye, straightened" (panels "The same pendulum, described by other angles", the twelve strikes
 of 20 J named two ways, "The same change as three moves", "Straightening renames; it moves no rod"); film 10, "Why the map

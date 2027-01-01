@@ -470,3 +470,11 @@ Wave 2 continuous shows the exact phase (`Sim.curve.loosen` in `w2shift`, same l
 stepped motion ("2 s on each step of 0.05", "about 5 s on each", "zero from 7 to 9 s") now give the continuous numbers in
 the table above, and the `about` sentence says how the curve sets the sliders ([L965](../../public/simulations/wave-interference.html#L965)). The amplitude labels round to
 1 px ([L611](../../public/simulations/wave-interference.html#L611), [L795](../../public/simulations/wave-interference.html#L795)), and the walkthrough line that quotes the first was updated.
+
+### Lecture note in Numa's voice · 27 December 2026
+
+The note between `<article class="paper">` and `</article>` was rewritten after the Fig. 3 voice sample: "we", the aim first, an everyday
+picture before the formulas, and the puzzle before its resolution. Section 3 now derives the wave equation from Newton's law on a piece of
+string (and names its Lagrangian), Section 4 derives the sum-to-product step, Section 6 derives the stretching energy, and Section 9 says
+that the note's numbers are computations. Equation numbers, figures and exercises are unchanged. One walkthrough sentence (step 11) no
+longer says the sines are exact to double precision: they come from the stored table. German and Arabic were regenerated.

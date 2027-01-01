@@ -35,6 +35,10 @@
   "src": "The same change as three moves",
   "tr": "Derselbe Wechsel als drei Schritte"
  },
+ "04924523e154": {
+  "src": "So far we have only watched. Now that we know the butterfly closes and is only weakly unstable, we would like to make a pendulum draw it, and for that we need hands on the machine.",
+  "tr": "Bisher haben wir nur zugesehen. Da wir nun wissen, dass sich der Schmetterling schließt und nur schwach instabil ist, möchten wir ein Pendel dazu bringen, ihn zu zeichnen, und dafür brauchen wir Hände an der Maschine."
+ },
  "04e408c101b3": {
   "src": "A map of a coastline is honest when its legend says what scale it was drawn at, which survey it comes from and which bays were never visited. This chapter is that legend for the whole story. Each limit is stated once, with what it changes and the chapter where the result it limits lives. Nothing here is a plan of new work; it says what the results do and do not cover.",
   "tr": "Eine Karte einer Küste ist ehrlich, wenn ihre Legende sagt, in welchem Maßstab sie gezeichnet wurde, aus welcher Vermessung sie stammt und welche Buchten nie besucht wurden. Dieses Kapitel ist diese Legende für die ganze Geschichte. Jede Grenze wird einmal genannt, mit dem, was sie ändert, und dem Kapitel, in dem das Ergebnis steht, das sie begrenzt. Nichts hier ist ein Plan für neue Arbeit; es sagt, was die Ergebnisse abdecken und was nicht."
@@ -195,6 +199,10 @@
   "src": "Part V",
   "tr": "Teil V"
  },
+ "1351b253c9ce": {
+  "src": "The double pendulum is a stream of that kind, with pools and rapids, and we want to know which is which. So we strike it, and we strike a <b>twin</b> the same way, except that the twin's upper rod starts turned by a ten-thousandth of a radian: 0.1 mm at the end of a 1 m rod, about the thickness of a hair. Both follow the same equations <a href=\"#eq-1-15\">(1.15)</a> exactly. If they stay side by side, the motion is predictable, because a small error in how we struck it stays small. If they part, a hair decides the future. We turn this test into two numbers, a quick verdict over a short watch (the <b>glow</b> \\(v\\)) and a clock (the <b>parting time</b> \\(t^*\\)), and we show that both measure one quantity of the motion, the <b>Lyapunov exponent</b> \\(\\sigma\\).",
+  "tr": "Das Doppelpendel ist ein Strom dieser Art, mit ruhigen Stellen und Stromschnellen, und wir wollen wissen, welches was ist. Also stoßen wir es, und wir stoßen einen <b>Zwilling</b> genauso, nur dass der obere Stab des Zwillings um ein Zehntausendstel Radiant verdreht startet: 0.1 mm am Ende eines 1 m langen Stabs, etwa die Dicke eines Haars. Beide folgen exakt denselben Gleichungen <a href=\"#eq-1-15\">(1.15)</a>. Bleiben sie nebeneinander, ist die Bewegung vorhersagbar, denn ein kleiner Fehler darin, wie wir gestoßen haben, bleibt klein. Laufen sie auseinander, entscheidet ein Haar über die Zukunft. Wir machen aus diesem Test zwei Zahlen, ein schnelles Urteil über eine kurze Beobachtung (das <b>Leuchten</b> \\(v\\)) und eine Uhr (die <b>Trennzeit</b> \\(t^*\\)), und zeigen, dass beide eine einzige Größe der Bewegung messen, den <b>Ljapunow-Exponenten</b> \\(\\sigma\\)."
+ },
  "13c01691835e": {
   "src": "The computations as a document",
   "tr": "Die Rechnungen als Dokument"
@@ -218,6 +226,10 @@
  "15bf774267e9": {
   "src": "Point masses",
   "tr": "Punktmassen"
+ },
+ "15cefc9e359e": {
+  "src": "A map of a coastline is honest when its legend says what scale it was drawn at, which survey it comes from and which bays were never visited. We owe you that legend for the whole story. Each limit is stated once, with what it changes and the chapter where the result it limits lives. Nothing here is a plan of new work; it says what our results do and do not cover.",
+  "tr": "Eine Küstenkarte ist ehrlich, wenn ihre Legende sagt, in welchem Maßstab sie gezeichnet wurde, aus welcher Vermessung sie stammt und welche Buchten nie besucht wurden. Diese Legende schulden wir Ihnen für die ganze Geschichte. Jede Grenze wird einmal genannt, mit dem, was sie ändert, und dem Kapitel, in dem das Ergebnis steht, das sie einschränkt. Nichts hier ist ein Plan für neue Arbeit; es sagt, was unsere Ergebnisse abdecken und was nicht."
  },
  "15e780246ff9": {
   "src": "ω = (0.00, 3.00) rad/s",
@@ -274,6 +286,10 @@
  "1986dadfa761": {
   "src": "Across: spin, X = (p₁ + p₂)/√(2I<sub>s</sub>); up: fold, Y = p<sub>Δ</sub>/√(2I<sub>b</sub>), both in √(m₁gl₁), where p<sub>Δ</sub> is the momentum of the bend at the elbow; I<sub>s</sub> is the moment of inertia of the pendulum held straight and I<sub>b</sub> that of the bend (lecture note, chapters 8 and 10; here μ is the mass ratio). On these axes a strike's energy is X² + Y², so the circles are the three energies, in m₁gl₁: the dashed one is 1 + 2μ, the largest solid one 1 + 2μ + μλ, the other solid one μλ; their values stand in the readout below the sliders. Each window is cut to its own pendulum: the largest circle always reaches a quarter of the way to the top edge, so every map shows strikes up to 16 times its top energy at the edge and about 67 times in the corners: very hard kicks, for which the swing through gravity's highest point costs 1/16 of the energy or less, and there the lines show. The two lines stand at ±χ<sub>s</sub> from the spin axis, with cos²χ<sub>s</sub> = I<sub>f</sub>/I<sub>s</sub>, I<sub>f</sub> the moment of inertia of the pendulum folded back on itself. The chaotic share counts the pixels of each window, and each window is cut to its own pendulum, so two shares compare regions of the same relative energy, not of the same size. The watch t<sub>w</sub> is in units of t₀ = √(l₁/g); 20.87 is the 6.67 s of the other maps. Other watch times and the other offset were computed for equal rods only.",
   "tr": "Nach rechts: Drehung, X = (p₁ + p₂)/√(2I<sub>s</sub>); nach oben: Faltung, Y = p<sub>Δ</sub>/√(2I<sub>b</sub>), beide in √(m₁gl₁), wobei p<sub>Δ</sub> der Impuls des Knicks im Ellbogen ist; I<sub>s</sub> ist das Trägheitsmoment des gestreckt gehaltenen Pendels und I<sub>b</sub> das des Knicks (Vorlesungsskript, Kapitel 8 und 10; hier ist μ das Massenverhältnis). Auf diesen Achsen ist die Energie eines Stoßes X² + Y², also sind die Kreise die drei Energien, in m₁gl₁: Der gestrichelte ist 1 + 2μ, der größte durchgezogene 1 + 2μ + μλ, der andere durchgezogene μλ; ihre Werte stehen in der Anzeige unter den Schiebereglern. Jedes Fenster ist auf sein eigenes Pendel zugeschnitten: Der größte Kreis reicht immer ein Viertel des Weges bis zum oberen Rand, also zeigt jede Karte am Rand Stöße bis zum 16-Fachen ihrer höchsten Energie und in den Ecken bis etwa zum 67-Fachen: sehr harte Stöße, bei denen der Schwung über den höchsten Punkt der Schwerkraft 1/16 der Energie oder weniger kostet, und dort zeigen sich die Linien. Die beiden Linien stehen bei ±χ<sub>s</sub> von der Achse der Drehung, mit cos²χ<sub>s</sub> = I<sub>f</sub>/I<sub>s</sub>, wobei I<sub>f</sub> das Trägheitsmoment des auf sich selbst zurückgefalteten Pendels ist. Der chaotische Anteil zählt die Pixel jedes Fensters, und jedes Fenster ist auf sein eigenes Pendel zugeschnitten, also vergleichen zwei Anteile Bereiche gleicher relativer Energie, nicht gleicher Größe. Die Beobachtungszeit t<sub>w</sub> ist in Einheiten von t₀ = √(l₁/g) angegeben; 20.87 sind die 6.67 s der anderen Karten. Andere Beobachtungszeiten und der andere Abstand wurden nur für gleiche Stäbe berechnet."
+ },
+ "1bae2c5e05b8": {
+  "src": "The double pendulum has two such ridges, since each of its rods can be sent over the top. Look at the glow map of <a href=\"#ch-5\">chapter 5</a> and you see the result. In the middle of the window there is a dark patch, the <b>pupil</b>; around it a bright ring; far out the map is dark again except for two thin streaks. Section 6.4 names the inner part of the bright ring, the strikes from 9.8 to 39.2 J, the <b>iris</b>; the brightness itself reaches a little further out. We call the whole shape, pupil, iris and streaks, <b>the eye</b>. It is a shape seen on every map of the window, never the name of a set of data. Our aim here is to explain the pupil and the iris by what the two ridges cost. The lean of the eye comes in <a href=\"#ch-7\">chapter 7</a> and the streaks in chapter 9.",
+  "tr": "Das Doppelpendel hat zwei solche Grate, denn jeder seiner Stäbe kann über den höchsten Punkt geschickt werden. Sehen Sie sich die Karte des Leuchtens aus <a href=\"#ch-5\">Kapitel 5</a> an, und Sie sehen das Ergebnis. In der Mitte des Fensters liegt ein dunkler Fleck, die <b>Pupille</b>; um ihn herum ein heller Ring; weit draußen ist die Karte wieder dunkel, bis auf zwei dünne Streifen. Abschnitt 6.4 nennt den inneren Teil des hellen Rings, die Stöße von 9.8 bis 39.2 J, die <b>Iris</b>; die Helligkeit selbst reicht etwas weiter hinaus. Die ganze Gestalt, Pupille, Iris und Streifen, nennen wir <b>das Auge</b>. Es ist eine Gestalt, die auf jeder Karte des Fensters zu sehen ist, nie der Name eines Datensatzes. Unser Ziel hier ist, Pupille und Iris aus den Kosten der beiden Grate zu erklären. Die Neigung des Auges kommt in <a href=\"#ch-7\">Kapitel 7</a>, die Streifen in Kapitel 9."
  },
  "1c11c46eca5b": {
   "src": "Sixty degrees",
@@ -351,6 +367,10 @@
   "src": "Shape slider",
   "tr": "Formregler"
  },
+ "212e2227f19e": {
+  "src": "The map of times raises a question: why is our sheet of strikes so much calmer than we might expect? The answer is that the wall is the sheet of strikes of Parts I and II, stood on its edge and folded once, for every strike is a flash with the lower rod hanging. Each point of the wall stands for two strikes, one on each side of the line where the upper rod is left still; a book of one strobe branch shows one side directly, and the other side as its point-mirror image. The wall is also not a random cut through the book. It is a <b>mirror line</b> of the time reversal: the book is symmetric about it, and the calm islands of every page sit on it like beads on a string. That is why the sheet of strikes is so much more orderly than a typical slice of the pendulum's motion.",
+  "tr": "Die Karte der Zeiten wirft eine Frage auf: Warum ist unser Blatt der Stöße so viel ruhiger, als wir erwarten könnten? Die Antwort ist, dass die Wand das Blatt der Stöße aus Teil I und II ist, auf die Kante gestellt und einmal gefaltet, denn jeder Stoß ist ein Blitz mit hängendem unterem Stab. Jeder Punkt der Wand steht für zwei Stöße, je einen auf jeder Seite der Linie, auf der der obere Stab in Ruhe bleibt; ein Buch eines einzigen Stroboskop-Zweigs zeigt die eine Seite unmittelbar und die andere als ihr punktgespiegeltes Bild. Die Wand ist auch kein zufälliger Schnitt durch das Buch. Sie ist eine <b>Spiegellinie</b> der Zeitumkehr: Das Buch ist symmetrisch zu ihr, und die ruhigen Inseln jedes Blatts sitzen auf ihr wie Perlen an einer Schnur. Deshalb ist das Blatt der Stöße so viel geordneter als ein typischer Schnitt durch die Bewegung des Pendels."
+ },
  "213f186229b8": {
   "src": "Turn a wave into a drawing, with a wheel or the pendulum. Chapter 11.",
   "tr": "Machen Sie aus einer Welle eine Zeichnung, mit einem Rad oder dem Pendel. Kapitel 11."
@@ -406,6 +426,10 @@
  "25394e5fe406": {
   "src": "Spin and fold in a real pendulum",
   "tr": "Drehen und Falten an einem wirklichen Pendel"
+ },
+ "2610389341a0": {
+  "src": "So far we have asked whether two twins stay together. We now return to the drawings themselves, the lamps in the hall, and ask what decides their shape.",
+  "tr": "Bisher haben wir gefragt, ob zwei Zwillinge zusammenbleiben. Nun kehren wir zu den Zeichnungen selbst zurück, den Lampen in der Halle, und fragen, was über ihre Gestalt entscheidet."
  },
  "2685ccc27dd1": {
   "src": "The stations below take a few of them further: the butterfly in three pictures, the hunt that found the first fourteen, and a motor that catches a chaotic pendulum onto any of them.",
@@ -598,6 +622,10 @@
  "38376ace4b91": {
   "src": "20 kg·m²/s",
   "tr": "20 kg·m²/s"
+ },
+ "38b501c5d0f1": {
+  "src": "<b>Abstract.</b> Our aim is simple to say. We hang a double pendulum at rest, strike it once, and ask what we can know about its motion afterwards. Fig. 13 does this a hundred times over: a cell's place is the strike it received, and the drawing inside is the path of the tip. Behind the drawings glows a map of 921 600 further strikes, each watched for 6.67 s beside a twin that started \\(10^{-4}\\) rad apart. Where the two soon drift apart, the map is bright. We call a strike <b>chaotic by the glow</b> when its glow value \\(v\\), a number from 0 to 1 that says how far apart the twins were on average, is above one half. The result is quite beautiful: the glow has the shape of an eye. Its dark pupil holds the strikes below 9.8 J, which are too weak to throw the lower rod over the top, and on this short map none of them is chaotic by the glow. Between 29.4 J, enough to raise the upper rod straight up (\\(2U_1\\)), and 39.2 J, enough to raise both (\\(2U_1 + 2U_2\\)), 64 % are. There a rod can go over the top, but gravity still decides which way. Two bright streaks mark the strikes that carry just enough energy to fold the elbow through; on either side of that border the elbow lingers almost folded, and gravity decides what happens next. The eye leans by 22.5° because the two rods are tied to each other. Longer watches, the window map to 958 s and the disc map to 3900 s, show calm islands in a chaotic sea. All of these numbers come from computations, not from a pendulum on a bench.",
+  "tr": "<b>Zusammenfassung.</b> Unser Ziel ist schnell gesagt. Wir hängen ein Doppelpendel in Ruhe auf, stoßen es einmal und fragen, was wir danach über seine Bewegung wissen können. Abb. 13 tut das hundertmal: Der Ort einer Zelle ist der Stoß, den sie erhalten hat, und die Zeichnung darin ist die Bahn der Spitze. Hinter den Zeichnungen leuchtet eine Karte von 921 600 weiteren Stößen, jeder 6.67 s lang beobachtet neben einem Zwilling, der \\(10^{-4}\\) rad versetzt gestartet ist. Wo die beiden bald auseinanderdriften, ist die Karte hell. Wir nennen einen Stoß <b>chaotisch nach dem Leuchten</b>, wenn sein Leuchtwert \\(v\\), eine Zahl von 0 bis 1, die sagt, wie weit die Zwillinge im Mittel auseinander waren, über einhalb liegt. Das Ergebnis ist wirklich schön: Das Leuchten hat die Form eines Auges. Seine dunkle Pupille enthält die Stöße unter 9.8 J, die zu schwach sind, um den unteren Stab über den höchsten Punkt zu werfen, und auf dieser kurzen Karte ist keiner von ihnen chaotisch nach dem Leuchten. Zwischen 29.4 J, genug, um den oberen Stab senkrecht aufzurichten (\\(2U_1\\)), und 39.2 J, genug, um beide aufzurichten (\\(2U_1 + 2U_2\\)), sind es 64 %. Dort kann ein Stab über den höchsten Punkt gehen, aber die Schwerkraft entscheidet noch, in welche Richtung. Zwei helle Streifen markieren die Stöße, die gerade genug Energie tragen, um den Ellbogen durchklappen zu lassen; zu beiden Seiten dieser Grenze verweilt der Ellbogen fast zusammengeklappt, und die Schwerkraft entscheidet, was als Nächstes geschieht. Das Auge neigt sich um 22.5°, weil die beiden Stäbe aneinander gekoppelt sind. Längere Beobachtungen, die Fensterkarte bis 958 s und die Scheibenkarte bis 3900 s, zeigen ruhige Inseln in einem chaotischen Meer. Alle diese Zahlen stammen aus Berechnungen, nicht von einem Pendel auf dem Labortisch."
  },
  "38ba3dfc5748": {
   "src": "Where the repeating motions live",
@@ -831,6 +859,10 @@
   "src": "The story · Fig. 13 · six parts and 22 chapters",
   "tr": "Die Geschichte · Abb. 13 · sechs Teile und 22 Kapitel"
  },
+ "4a23c2a99703": {
+  "src": "If the two pushes are not at right angles, we have simply chosen awkward coordinates. So we describe the pendulum the way we described the dancers: by how it turns as a whole (<b>spin</b>) and how its elbow bends (<b>fold</b>). Three words stay apart in this story: the <b>bend</b> is the angle \\(\\Delta\\) at the elbow; a <b>fold</b> is a motion that changes the bend; the pendulum is <b>folded</b> when \\(\\Delta = \\pi\\), the lower rod lying back along the upper, and it <b>folds through</b> when \\(\\Delta\\) passes \\(\\pi\\) (<a href=\"#ch-9\">chapter 9</a>). We choose the two new angles so that, at the hanging pose, their energies do not mix. Then the energy of every strike is a plain sum of two squares, \\(K = X^2 + Y^2\\), the tilted ellipses of <a href=\"#ch-7\">chapter 7</a> become circles, and the eye stands upright. At the end we ask whether this changes the pendulum (it does not) and whether some real machine has the upright map as its own (it does, which we find rather pleasing).",
+  "tr": "Wenn die beiden Stöße nicht im rechten Winkel stehen, haben wir schlicht ungeschickte Koordinaten gewählt. Also beschreiben wir das Pendel so, wie wir das Tanzpaar beschrieben haben: dadurch, wie es sich als Ganzes dreht (<b>Drehung</b>), und dadurch, wie sich sein Ellbogen knickt (<b>Faltung</b>). Drei Wörter bleiben in dieser Geschichte getrennt: Der <b>Knick</b> ist der Winkel \\(\\Delta\\) am Ellbogen; eine <b>Faltung</b> ist eine Bewegung, die den Knick ändert; das Pendel ist <b>zusammengeklappt</b>, wenn \\(\\Delta = \\pi\\), der untere Stab liegt dann am oberen entlang zurück, und es <b>klappt durch</b>, wenn \\(\\Delta\\) durch \\(\\pi\\) geht (<a href=\"#ch-9\">Kapitel 9</a>). Wir wählen die beiden neuen Winkel so, dass sich ihre Energien in der hängenden Stellung nicht mischen. Dann ist die Energie jedes Stoßes eine einfache Summe zweier Quadrate, \\(K = X^2 + Y^2\\), die geneigten Ellipsen aus <a href=\"#ch-7\">Kapitel 7</a> werden zu Kreisen, und das Auge steht aufrecht. Am Ende fragen wir, ob das das Pendel verändert (nein) und ob irgendeine wirkliche Maschine die aufrechte Karte als ihre eigene hat (ja, was uns recht gut gefällt)."
+ },
  "4a50153d1d16": {
   "src": "vertical axle = the pin",
   "tr": "senkrechte Achse = das Gelenk"
@@ -1030,6 +1062,10 @@
  "56f2585520f0": {
   "src": "This chapter shows that the wall is the sheet of strikes of Parts I and II, stood on its edge and folded once: every strike is a flash with the lower rod hanging. Each point of the wall stands for two strikes, one on each side of the line where the upper rod is left still; a book of one strobe branch shows one side directly, and the other side as its point-mirror image. And it shows that the wall is not a random cut through the book. It is a <b>mirror line</b> of the time reversal: the book is symmetric about it, and the calm islands of every page sit on it like beads on a string. That is why the sheet of strikes is so much more orderly than a typical slice of the pendulum's motion.",
   "tr": "Dieses Kapitel zeigt, dass die Wand das Blatt der Stöße aus Teil I und II ist, auf die Kante gestellt und einmal gefaltet: Jeder Stoß ist ein Blitz mit hängendem unterem Stab. Jeder Punkt der Wand steht für zwei Stöße, je einen auf jeder Seite der Linie, auf der der obere Stab in Ruhe bleibt; ein Buch eines einzigen Stroboskop-Zweigs zeigt die eine Seite unmittelbar und die andere als ihr punktgespiegeltes Bild. Und es zeigt, dass die Wand kein zufälliger Schnitt durch das Buch ist. Sie ist eine <b>Spiegellinie</b> der Zeitumkehr: Das Buch ist symmetrisch zu ihr, und die ruhigen Inseln jedes Blatts sitzen auf ihr wie Perlen an einer Schnur. Deshalb ist das Blatt der Stöße so viel geordneter als ein typischer Schnitt durch die Bewegung des Pendels."
+ },
+ "5779305873f9": {
+  "src": "Now to a puzzle. Far outside the eye (<a href=\"#ch-7\">chapter 7</a>) a strike carries ten or a hundred times the 39.2 J that gravity can hold as height energy. We would expect every such strike to be regular, and nearly all are. Yet two bright streaks run out to the edge of the sheet. We show that they are the strikes that carry just enough energy to fold the elbow, and that they stand at exactly 60° from a <b>pure spin</b> for two equal rods. A pure spin is a strike that turns the straight pendulum as one stick, with no bend of the elbow at the start (<a href=\"#ch-8\">chapter 8</a>: \\(Y = 0\\), \\(p_\\Delta = 0\\)).",
+  "tr": "Nun zu einem Rätsel. Weit außerhalb des Auges (<a href=\"#ch-7\">Kapitel 7</a>) trägt ein Stoß das Zehn- oder Hundertfache der 39.2 J, die die Schwerkraft als Höhenenergie halten kann. Wir würden erwarten, dass jeder solche Stoß regelmäßig ist, und fast alle sind es. Doch zwei helle Streifen laufen bis an den Rand des Blatts. Wir zeigen, dass es die Stöße sind, die gerade genug Energie tragen, um den Ellbogen zu falten, und dass sie für zwei gleiche Stäbe genau 60° von einer <b>reinen Drehung</b> entfernt stehen. Eine reine Drehung ist ein Stoß, der das gestreckte Pendel wie einen einzigen Stock dreht, ohne Knick des Ellbogens am Anfang (<a href=\"#ch-8\">Kapitel 8</a>: \\(Y = 0\\), \\(p_\\Delta = 0\\))."
  },
  "5797d5ee4016": {
   "src": "The same pendulum, described by other angles",
@@ -1239,6 +1275,10 @@
   "src": "At high energy the hard strikes line up on four trunks.",
   "tr": "Bei hoher Energie reihen sich die harten Stöße auf vier Stämmen auf."
  },
+ "69ce34064af8": {
+  "src": "For the double pendulum the two countries are the strikes that part and the strikes that do not (the parting test, <a href=\"#eq-5-1\">(5.1)</a>), and the wobble is how precisely we can set a strike. Our aim is to find out how much a steadier hand actually buys. In pictures, without the mathematics: <a href=\"#films\">film 15</a>, part 3, \"A map of every kick\", from 2:17.",
+  "tr": "Beim Doppelpendel sind die zwei Länder die Stöße, die sich trennen, und die, die sich nicht trennen (der Trenntest, <a href=\"#eq-5-1\">(5.1)</a>), und das Zittern ist die Genauigkeit, mit der wir einen Stoß einstellen können. Unser Ziel ist herauszufinden, wie viel eine ruhigere Hand wirklich bringt. In Bildern, ohne Mathematik: <a href=\"#films\">Film 15</a>, Teil 3, „A map of every kick“, ab 2:17."
+ },
  "69f004a01110": {
   "src": "Momentum range <i>P</i>",
   "tr": "Impulsbereich <i>P</i>"
@@ -1250,6 +1290,10 @@
  "6b4d82ffb7c5": {
   "src": "A strike sets two numbers",
   "tr": "Ein Stoß legt zwei Zahlen fest"
+ },
+ "6b6577b5def5": {
+  "src": "are the only numbers the map depends on, once momentum, energy and time are measured in the pendulum's own units. So far we have studied one pair of rods; this lets us speak about all of them. We then see how the eye, its lean and its streaks follow from these two ratios.",
+  "tr": "sind die einzigen Zahlen, von denen die Karte abhängt, sobald Impuls, Energie und Zeit in den eigenen Einheiten des Pendels gemessen werden. Bisher haben wir ein einziges Stabpaar untersucht; damit können wir über alle sprechen. Dann sehen wir, wie das Auge, seine Neigung und seine Streifen aus diesen beiden Verhältnissen folgen."
  },
  "6b76a443f1fd": {
   "src": "Appendix A: what your browser computes while you watch, and its checks.",
@@ -1270,6 +1314,10 @@
  "6d7a79cfe811": {
   "src": "Left: the striking machine. A hammer at 16/11 of a rod length below the pin gives pure spin, and a motor at the elbow gives pure fold. Right: a different machine with no tie, its lower rod hung at its middle.",
   "tr": "Links: die Stoßmaschine. Ein Hammer 16/11 einer Stablänge unterhalb des Gelenks gibt reine Drehung, und ein Motor am Ellbogen gibt reine Faltung. Rechts: eine andere Maschine ohne Kopplung, deren unterer Stab in seiner Mitte aufgehängt ist."
+ },
+ "6dfa3edbb6f0": {
+  "src": "A double pendulum is that leg, made of two stiff rods and two frictionless hinges. Our aim in this chapter is to turn what you just felt into equations. It turns out that everything later in this story, the eye, the butterflies, the parting twins, follows from one function of the two angles and their rates, and we build that function from nothing but the positions of the two rods.",
+  "tr": "Ein Doppelpendel ist dieses Bein, aus zwei steifen Stäben und zwei reibungsfreien Gelenken. Unser Ziel in diesem Kapitel ist, das, was Sie gerade gespürt haben, in Gleichungen zu verwandeln. Es zeigt sich, dass alles Spätere in dieser Geschichte, das Auge, die Schmetterlinge, die sich trennenden Zwillinge, aus einer einzigen Funktion der beiden Winkel und ihrer Änderungsraten folgt, und wir bauen diese Funktion allein aus den Orten der beiden Stäbe."
  },
  "6ef6f71aa1bc": {
   "src": "The motor's torque feeds energy at the rate \\(\\tau\\dot\\theta_1\\) <a href=\"#eq-14-1\">(14.1)</a> and angular momentum at the rate \\(\\tau\\) <a href=\"#eq-14-2\">(14.2)</a>. The catch pumps with energy shaping, whose energy error can only fall <a href=\"#eq-14-4\">(14.4)</a>, and steers the swing; it waits for the motion to pass within 0.6 of the butterfly or its mirror <a href=\"#eq-14-5\">(14.5)</a>; it holds with the periodic LQR <a href=\"#eq-14-9\">(14.9)</a>, found by one dynamic-programming step repeated backwards round the lap, which shrinks an error to 8 % a lap; it lets go below 0.005. A turning rosette is set by two numbers, \\(E\\) and \\(\\bar L\\), which one torque \\(\\alpha_0\\dot\\theta_1 + \\alpha_1\\) can set because the upper rod turns unevenly <a href=\"#eq-14-11\">(14.11)</a>, and is turned into place by a phase-locked loop <a href=\"#eq-14-13\">(14.13)</a>.",
@@ -1418,6 +1466,10 @@
  "7dacc0541177": {
   "src": "A closed orbit is a strike whose closure gap <a href=\"#eq-12-4\">(12.4)</a> vanishes; Newton's method <a href=\"#eq-12-5\">(12.5)</a> finds it. On the alignment strobe the return map keeps area in the canonical coordinates \\((\\theta_2, L)\\); in \\((\\theta_2, p_1)\\) only with the weight \\(\\rho = \\dot\\Delta/\\dot\\theta_2\\) <a href=\"#eq-12-7\">(12.7)</a>, so its determinant is 1 at closed orbits <a href=\"#eq-12-8\">(12.8)</a>. There the trace decides: \\(|\\operatorname{tr}| &lt; 2\\) stable, \\(&gt; 2\\) unstable <a href=\"#eq-12-10\">(12.10)</a>. In the full state the multipliers are \\(1, 1, \\Lambda, 1/\\Lambda\\); the butterfly's are 1.01977 and 0.98062 <a href=\"#eq-12-11\">(12.11)</a>: weakly unstable, 2 % a lap, invisible to the trace test. Stable and unstable closed orbits come in pairs <a href=\"#eq-12-12\">(12.12)</a>.",
   "tr": "Eine geschlossene Bahn ist ein Stoß, dessen Schließfehler <a href=\"#eq-12-4\">(12.4)</a> verschwindet; das Newton-Verfahren <a href=\"#eq-12-5\">(12.5)</a> findet ihn. Auf dem Ausrichtungsstroboskop erhält die Rückkehrabbildung die Fläche in den kanonischen Koordinaten \\((\\theta_2, L)\\); in \\((\\theta_2, p_1)\\) nur mit dem Gewicht \\(\\rho = \\dot\\Delta/\\dot\\theta_2\\) <a href=\"#eq-12-7\">(12.7)</a>, daher ist ihre Determinante an geschlossenen Bahnen 1 <a href=\"#eq-12-8\">(12.8)</a>. Dort entscheidet die Spur: \\(|\\operatorname{tr}| &lt; 2\\) stabil, \\(&gt; 2\\) instabil <a href=\"#eq-12-10\">(12.10)</a>. Im vollen Zustand sind die Multiplikatoren \\(1, 1, \\Lambda, 1/\\Lambda\\); die des Schmetterlings sind 1.01977 und 0.98062 <a href=\"#eq-12-11\">(12.11)</a>: schwach instabil, 2 % pro Runde, unsichtbar für den Spurtest. Stabile und instabile geschlossene Bahnen treten paarweise auf <a href=\"#eq-12-12\">(12.12)</a>."
+ },
+ "7db5838599ee": {
+  "src": "<a href=\"#ch-5\">Chapter 5</a> built this pair of leaves for the pendulum, the twins, and the stopwatch that times them, the parting time \\(t^*\\) <a href=\"#eq-5-8\">(5.8)</a>. <a href=\"#ch-6\">Chapter 6</a> painted the sheet of strikes by a yes or a no: parted within 6.67 s, or not. That throws away most of what the stopwatch knows. Hence we now keep the whole reading, give every strike of the window its own time, and turn the sheet into a map of times.",
+  "tr": "<a href=\"#ch-5\">Kapitel 5</a> hat dieses Blätterpaar für das Pendel gebaut, die Zwillinge, und die Stoppuhr, die sie misst, die Trennzeit \\(t^*\\) <a href=\"#eq-5-8\">(5.8)</a>. <a href=\"#ch-6\">Kapitel 6</a> hat das Blatt der Stöße mit Ja oder Nein bemalt: innerhalb von 6.67 s getrennt oder nicht. Das wirft fast alles weg, was die Stoppuhr weiß. Deshalb behalten wir nun die ganze Ablesung, geben jedem Stoß des Fensters seine eigene Zeit und machen aus dem Blatt eine Karte der Zeiten."
  },
  "7db711982141": {
   "src": "The sheet",
@@ -1795,6 +1847,10 @@
   "src": "Gravity off: the streaks at 60°",
   "tr": "Schwerkraft aus: die Streifen bei 60°"
  },
+ "99de9be3be2a": {
+  "src": "Of all the closed drawings this is our favourite, and we want to understand it completely. So we put numbers on the picture: the strike that makes it, what the rods do in one lap, why the drawing closes, why it is only weakly unstable, and how hard the pendulum pulls on its pin.",
+  "tr": "Von allen geschlossenen Zeichnungen ist dies unsere liebste, und wir wollen sie ganz verstehen. Also versehen wir das Bild mit Zahlen: den Stoß, der sie erzeugt, was die Stäbe in einer Runde tun, warum sich die Zeichnung schließt, warum sie nur schwach instabil ist und wie stark das Pendel an seinem Lager zieht."
+ },
  "99fbeb0923aa": {
   "src": "A figure skater spinning with her arms out pulls them in and spins much faster. Her angular momentum stays fixed; pulling in lowers her moment of inertia, so her spin energy rises, and her arms must pay for it. A pendulum folding its elbow does the same. Folded, it is a shorter stick, and turning it with the same angular momentum costs more energy. On the air-hockey table the angular momentum L never changes. The energy of turning is L²/2I(Δ), where I(Δ) is the inertia of the pendulum frozen at the bend Δ. Whatever the strike gave beyond that is left for moving the elbow.",
   "tr": "Eine Eiskunstläuferin, die sich mit ausgestreckten Armen dreht, zieht sie an und dreht sich viel schneller. Ihr Drehimpuls bleibt fest; das Anziehen verkleinert ihr Trägheitsmoment, also steigt ihre Drehenergie, und ihre Arme müssen dafür aufkommen. Ein Pendel, das seinen Ellbogen faltet, tut dasselbe. Gefaltet ist es ein kürzerer Stab, und es mit demselben Drehimpuls zu drehen kostet mehr Energie. Auf dem Airhockeytisch ändert sich der Drehimpuls L nie. Die Energie des Drehens ist L²/2I(Δ), wobei I(Δ) die Trägheit des beim Knick Δ erstarrten Pendels ist. Was der Stoß darüber hinaus gegeben hat, bleibt für die Bewegung des Ellbogens."
@@ -2079,6 +2135,10 @@
   "src": "91 pages, 16 MB: the story’s main line, typeset.",
   "tr": "91 Seiten, 16 MB: die Hauptlinie der Geschichte, gesetzt."
  },
+ "b2313b284ec2": {
+  "src": "<a href=\"#ch-11\">Chapter 11</a> showed that the double pendulum's tip draws a rosette whose lobes turn by an angle δ, and that the drawing closes when δ/2π is a fraction q/k <a href=\"#eq-11-4\">(11.4)</a>. Without gravity this needs only the right direction of the strike <a href=\"#eq-11-5\">(11.5)</a>. With gravity we must find the closure for the whole motion, and then ask of it the same two questions as of the swing: does it close, and does a nudge stay small? We answer both with one tool, a map that looks at the pendulum only at the moments its arms line up.",
+  "tr": "<a href=\"#ch-11\">Kapitel 11</a> hat gezeigt, dass die Spitze des Doppelpendels eine Rosette zeichnet, deren Lappen sich um einen Winkel δ weiterdrehen, und dass sich die Zeichnung schließt, wenn δ/2π ein Bruch q/k ist <a href=\"#eq-11-4\">(11.4)</a>. Ohne Schwerkraft braucht das nur die richtige Richtung des Stoßes <a href=\"#eq-11-5\">(11.5)</a>. Mit Schwerkraft müssen wir den Schluss für die ganze Bewegung finden und dann dieselben zwei Fragen stellen wie bei der Schaukel: Schließt sie sich, und bleibt ein Schubs klein? Beide beantworten wir mit einem Werkzeug, einer Karte, die das Pendel nur in den Augenblicken ansieht, in denen seine Arme eine Linie bilden."
+ },
  "b2b2034452c5": {
   "src": "7 · Downloads",
   "tr": "7 · Downloads"
@@ -2102,6 +2162,10 @@
  "b462b53c7ac2": {
   "src": "Strike a hanging double pendulum once. When can you predict what it does, and why?",
   "tr": "Stoßen Sie ein hängendes Doppelpendel einmal an. Wann können Sie vorhersagen, was es tut, und warum?"
+ },
+ "b51407196051": {
+  "src": "The two rhythms of <a href=\"#ch-3\">chapter 3</a> do not survive a hard strike, so we need a way of looking at a motion that does not assume them. That is what the map of states gives us.",
+  "tr": "Die beiden Rhythmen aus <a href=\"#ch-3\">Kapitel 3</a> überstehen einen harten Stoß nicht, also brauchen wir eine Art, eine Bewegung zu betrachten, die sie nicht voraussetzt. Genau das gibt uns die Karte der Zustände."
  },
  "b5145a4d779d": {
   "src": "What was computed, where, and how, 162 kB.",
@@ -2519,6 +2583,10 @@
   "src": "Watch the eye appear",
   "tr": "Sehen Sie, wie das Auge entsteht"
  },
+ "d56590218a22": {
+  "src": "Before we look for chaos, we should understand the case where there is none. We find the two rhythms, their shapes and how a strike shares its energy between them. At the end we see why this picture makes gentle strikes predictable, and where it simply stops being true.",
+  "tr": "Bevor wir nach Chaos suchen, sollten wir den Fall verstehen, in dem es keines gibt. Wir finden die beiden Rhythmen, ihre Formen und wie ein Stoß seine Energie zwischen ihnen aufteilt. Am Ende sehen wir, warum dieses Bild sanfte Stöße vorhersagbar macht und wo es schlicht aufhört zu stimmen."
+ },
  "d663547d1c9d": {
   "src": "Why the map is an eye, and how it is straightened",
   "tr": "Warum die Karte ein Auge ist und wie man es geraderichtet"
@@ -2551,6 +2619,10 @@
   "src": "<b>Why the units seem to matter.</b> The pendulum on the right is always two equal rods, so its shape never changes, yet its map does. Three choices made by us, not by the pendulum, cause that. First, the axes are fixed in kg·m²/s: a heavier or longer pendulum, or one under stronger gravity, needs a harder push for the same motion, so the same point on the paper means a gentler strike, and the eye grows. Second, the watch is fixed at 6.67 s: with stronger gravity or shorter rods the pendulum's own clock runs faster, so 6.67 s holds more of its swings and the twins have longer, in the pendulum's own time, to part. Third, the gap between the twins adds radians to kg·m²/s. Change the unit of momentum and the same motion gives a different gap, so the brightness changes although the motion does not.",
   "tr": "<b>Warum die Einheiten eine Rolle zu spielen scheinen.</b> Das Pendel rechts besteht immer aus zwei gleichen Stäben, seine Form ändert sich also nie, seine Karte aber doch. Das bewirken drei Entscheidungen, die wir getroffen haben, nicht das Pendel. Erstens sind die Achsen in kg·m²/s festgelegt: Ein schwereres oder längeres Pendel, oder eines unter stärkerer Schwerkraft, braucht für dieselbe Bewegung einen kräftigeren Stoß; derselbe Punkt auf dem Papier bedeutet also einen sanfteren Stoß, und das Auge wächst. Zweitens ist die Beobachtungszeit auf 6.67 s festgelegt: Bei stärkerer Schwerkraft oder kürzeren Stäben läuft die eigene Uhr des Pendels schneller; 6.67 s fassen also mehr seiner Schwingungen, und die Zwillinge haben, in der eigenen Zeit des Pendels gemessen, länger Zeit, sich zu trennen. Drittens addiert der Abstand zwischen den Zwillingen Radiant zu kg·m²/s. Ändert man die Einheit des Impulses, so ergibt dieselbe Bewegung einen anderen Abstand; die Helligkeit ändert sich also, obwohl sich die Bewegung nicht ändert."
  },
+ "d73f3096593a": {
+  "src": "We answer it one step at a time. Chapters 1 to 4 build the tools: the machine and its equations (1), the strike and the sheet of strikes (2), the gentle swings, which are regular as long as a linear picture holds, and where that picture fails (3), and the space of all states, in which order and chaos can be told apart (4). Chapters 5 to 10 then read the eye. Chapters 11 to 14 follow the drawings to a closed orbit, the butterfly, and catch it with a motor. Chapters 15 to 20 watch the strikes for up to an hour, and <a href=\"#ch-21\">chapter 21</a> says honestly what we have not settled. <a href=\"#ch-a\">Appendix A</a> says how the pictures are computed, <a href=\"#ch-b\">appendix B</a> what every mark on every figure means, and <a href=\"#ch-c\">appendix C</a> where every outside fact comes from.",
+  "tr": "Wir beantworten sie Schritt für Schritt. Die Kapitel 1 bis 4 bauen das Werkzeug: die Maschine und ihre Gleichungen (1), den Stoß und das Blatt der Stöße (2), die sanften Schwingungen, die regelmäßig sind, solange ein lineares Bild gilt, und wo dieses Bild versagt (3), und den Raum aller Zustände, in dem sich Ordnung und Chaos unterscheiden lassen (4). Die Kapitel 5 bis 10 lesen dann das Auge. Die Kapitel 11 bis 14 folgen den Zeichnungen zu einer geschlossenen Bahn, dem Schmetterling, und fangen ihn mit einem Motor. Die Kapitel 15 bis 20 beobachten die Stöße bis zu einer Stunde lang, und <a href=\"#ch-21\">Kapitel 21</a> sagt ehrlich, was wir nicht geklärt haben. <a href=\"#ch-a\">Anhang A</a> sagt, wie die Bilder berechnet werden, <a href=\"#ch-b\">Anhang B</a>, was jede Marke auf jeder Abbildung bedeutet, und <a href=\"#ch-c\">Anhang C</a>, woher jede Tatsache von außen stammt."
+ },
  "d76b06a335e7": {
   "src": "Part III",
   "tr": "Teil III"
@@ -2570,6 +2642,10 @@
  "d96e5b2dd07c": {
   "src": "Stable",
   "tr": "Stabil"
+ },
+ "d98fbacf1122": {
+  "src": "A kitchen timer that runs one second fast in a minute is fine for an egg. On a marathon it is two minutes out. The longer the watch, the more the clock's own small errors count. A computed pendulum has such a clock: each step of the computation is a little wrong, and over an hour the little errors could add up to a different pendulum. So before we believe a long watch, we must earn it. We watch every strike up to 600 J for 3900 s, 65 minutes, and count how many part and when. We also show why the computed pendulum can be trusted that long: its energy, which the real pendulum keeps exactly, is kept to eleven digits.",
+  "tr": "Eine Küchenuhr, die in einer Minute eine Sekunde vorgeht, reicht für ein Ei. Bei einem Marathon sind es zwei Minuten daneben. Je länger man beobachtet, desto mehr zählen die kleinen Fehler der Uhr selbst. Ein berechnetes Pendel hat eine solche Uhr: Jeder Schritt der Rechnung ist ein wenig falsch, und über eine Stunde könnten sich die kleinen Fehler zu einem anderen Pendel summieren. Bevor wir also einer langen Beobachtung glauben, müssen wir sie uns verdienen. Wir beobachten jeden Stoß bis 600 J über 3900 s, 65 Minuten, und zählen, wie viele sich trennen und wann. Wir zeigen auch, warum man dem berechneten Pendel so lange trauen kann: Seine Energie, die das wirkliche Pendel exakt erhält, bleibt auf elf Stellen erhalten."
  },
  "d9a84ce265a5": {
   "src": "Unrolled",
@@ -2831,6 +2907,10 @@
   "src": "The shape station of \"Change the pendulum\" (<a href=\"#ch-b\">appendix B</a>) holds maps along three lines of the \\((\\mu, \\lambda)\\) plane: \\(\\lambda\\) alone, \\(\\mu\\) alone, and \\(\\mu = \\lambda\\). A fourth curve, the page's \"curve B\", has the lower rod grow longer while it grows lighter by the same factor:",
   "tr": "Die Formstation von „Das Pendel ändern“ (<a href=\"#ch-b\">Anhang B</a>) enthält Karten entlang dreier Linien der \\((\\mu, \\lambda)\\)-Ebene: nur \\(\\lambda\\), nur \\(\\mu\\) und \\(\\mu = \\lambda\\). Auf einer vierten Kurve, der „Kurve B“ der Seite, wird der untere Stab länger und zugleich um denselben Faktor leichter:"
  },
+ "f096738d4c9a": {
+  "src": "A double pendulum struck very hard is that propeller. Gravity is then a small shake on a fast, orderly motion, and one might guess that chaos is simply gone. We ask where it survives when the strike is hard, and how fast it disappears as the strike grows. It survives on four thin layers only. It does not disappear anywhere in the measured range (to 19 200 J), and it thins a little more slowly than the simplest theory says, which we did not expect from that theory.",
+  "tr": "Ein sehr hart gestoßenes Doppelpendel ist dieser Propeller. Die Schwerkraft ist dann ein kleines Rütteln an einer schnellen, geordneten Bewegung, und man könnte vermuten, das Chaos sei einfach fort. Wir fragen, wo es überlebt, wenn der Stoß hart ist, und wie schnell es mit wachsendem Stoß verschwindet. Es überlebt nur auf vier dünnen Schichten. Im ganzen gemessenen Bereich (bis 19 200 J) verschwindet es nirgends, und es wird etwas langsamer dünner, als die einfachste Theorie sagt, was wir von dieser Theorie nicht erwartet hatten."
+ },
  "f0d1da897b78": {
   "src": "Every chapter answers one step of it. Chapters 1 to 4 build the tools: the machine and its equations (1), the strike and the sheet of strikes (2), the gentle swings, regular in the linear picture, and where that picture stops being true (3), and the space of all states in which order and chaos can be told apart (4). Chapters 5 to 10 read the eye; 11 to 14 follow the drawings to a closed orbit, the butterfly, and catch it with a motor; 15 to 20 watch the strikes for up to an hour; 21 lists what is still open. <a href=\"#ch-a\">Appendix A</a> says how the pictures are computed, B what every mark on every figure means, C where every outside fact comes from.",
   "tr": "Jedes Kapitel beantwortet einen Schritt davon. Die Kapitel 1 bis 4 bauen die Werkzeuge: die Maschine und ihre Gleichungen (1), den Stoß und das Blatt der Stöße (2), die sanften Schwingungen, regulär im linearen Bild, und wo dieses Bild aufhört zu stimmen (3), und den Raum aller Zustände, in dem sich Ordnung und Chaos unterscheiden lassen (4). Die Kapitel 5 bis 10 lesen das Auge; 11 bis 14 folgen den Zeichnungen zu einer geschlossenen Bahn, dem Schmetterling, und fangen ihn mit einem Motor ein; 15 bis 20 beobachten die Stöße bis zu einer Stunde lang; 21 zählt auf, was noch offen ist. <a href=\"#ch-a\">Anhang A</a> sagt, wie die Bilder berechnet werden, B, was jedes Zeichen in jeder Abbildung bedeutet, C, woher jeder Fakt von außen stammt."
@@ -2862,6 +2942,10 @@
  "f24cc6b77181": {
   "src": "Appendix C",
   "tr": "Anhang C"
+ },
+ "f2645233b88e": {
+  "src": "Fig. 13 is a plan of that hall: at each pendulum's place lies a photograph of the path its tip traced. We have the machine from <a href=\"#ch-1\">chapter 1</a>; now we must say exactly how we set it going. Hence this chapter fixes which experiments the figure lists, how each one is drawn, and what the energy of a strike looks like on the table.",
+  "tr": "Abb. 13 ist ein Plan dieser Halle: Am Ort jedes Pendels liegt ein Foto der Bahn, die seine Spitze gezogen hat. Die Maschine haben wir aus <a href=\"#ch-1\">Kapitel 1</a>; nun müssen wir genau sagen, wie wir sie in Gang setzen. Deshalb legt dieses Kapitel fest, welche Versuche die Abbildung aufzählt, wie jeder gezeichnet ist und wie die Energie eines Stoßes auf dem Tisch aussieht."
  },
  "f277aad717c4": {
   "src": "A dancer is photographed by a strobe light: every flash catches her at one moment, and a hundred flashes on one plate show her whole dance at once. <a href=\"#ch-4\">Chapter 4</a> built such a strobe for the pendulum <a href=\"#eq-4-5\">(4.5)</a>: flash whenever the upper rod passes straight down, and write down only the lower rod, its angle \\(\\theta_2\\) and its momentum \\(p_2\\). One energy gives one plate, the <b>leaf</b>.",
@@ -2931,6 +3015,10 @@
   "src": "Why calm motions stay calm: a ruler for the pendulum.",
   "tr": "Warum ruhige Bewegungen ruhig bleiben: ein Lineal für das Pendel."
  },
+ "f6e87c6107a0": {
+  "src": "The two rods of the pendulum are joined at the elbow in the same way, and this joint is why the eye of <a href=\"#ch-6\">chapter 6</a> leans. The energy costs of <a href=\"#ch-6\">chapter 6</a> did not tell us that. We now find the lean in the machine (the tie \\(C\\)), measure it (22.5°, an axis ratio of 3.49), and state it in its sharpest form: measured by energy, the two pushes \\(p_1\\) and \\(p_2\\) are not at right angles but at 138.6°.",
+  "tr": "Die beiden Stäbe des Pendels sind am Ellbogen auf dieselbe Weise verbunden, und dieses Gelenk ist der Grund, warum das Auge aus <a href=\"#ch-6\">Kapitel 6</a> schief liegt. Die Energiekosten aus <a href=\"#ch-6\">Kapitel 6</a> haben uns das nicht gesagt. Nun finden wir die Neigung in der Maschine (die Kopplung \\(C\\)), messen sie (22.5°, ein Achsenverhältnis von 3.49) und sagen sie in ihrer schärfsten Form: Nach der Energie gemessen stehen die beiden Stöße \\(p_1\\) und \\(p_2\\) nicht im rechten Winkel, sondern unter 138.6°."
+ },
  "f72f0eda6052": {
   "src": "Simulations",
   "tr": "Simulationen"
@@ -2966,6 +3054,10 @@
  "f9feba58a720": {
   "src": "Small swings",
   "tr": "Kleine Schwingungen"
+ },
+ "fac1b6120d13": {
+  "src": "Behind the lamps lies a second picture, made with many more pendulums, and it asks another question. It does not ask \"what does this pendulum draw\" but \"would its twin, tapped almost alike, draw the same\". This second picture is the one that glows in the shape of an eye, and most of our story is spent finding out why.",
+  "tr": "Hinter den Lampen liegt ein zweites Bild, mit viel mehr Pendeln gemacht, und es stellt eine andere Frage. Es fragt nicht „was zeichnet dieses Pendel“, sondern „würde sein Zwilling, fast gleich angestoßen, dasselbe zeichnen“. Dieses zweite Bild ist es, das in der Form eines Auges leuchtet, und der größte Teil unserer Geschichte geht darum, herauszufinden, warum."
  },
  "face6770e227": {
   "src": "<b>What it shows.</b> The sheet of the figure above, a 10 × 10 grid of tip drawings over the glow. The camera dives into the cell struck with \\(p = (3.557, 12.211)\\) kg·m²/s. There a long exposure of the tip grows, slowed to a quarter of real speed, until one full lap of light, 2.66 s, has drawn the butterfly.",
@@ -3038,6 +3130,10 @@
  "ff8084f15b2e": {
   "src": "Angles",
   "tr": "Winkel"
+ },
+ "ffe0e868877b": {
+  "src": "<a href=\"#ch-15\">Chapter 15</a> found that some strikes do not part for the whole watch, and <a href=\"#ch-16\">chapter 16</a> found these calm strikes strung along the mirror line. It is not obvious why anything should stay calm in a machine that can throw its rods over the top. So we ask what holds a calm motion together, and we answer in four steps, each a different picture of the same thing:",
+  "tr": "<a href=\"#ch-15\">Kapitel 15</a> hat gefunden, dass sich manche Stöße während der ganzen Beobachtungszeit nicht trennen, und <a href=\"#ch-16\">Kapitel 16</a> hat diese ruhigen Stöße entlang der Spiegellinie aufgereiht gefunden. Es ist nicht offensichtlich, warum in einer Maschine, die ihre Stäbe über den höchsten Punkt werfen kann, irgendetwas ruhig bleiben sollte. Also fragen wir, was eine ruhige Bewegung zusammenhält, und antworten in vier Schritten, jeder ein anderes Bild derselben Sache:"
  },
  "ffe31425a4e5": {
   "src": "<span class=\"psub__n\">15.1</span>The picture",
