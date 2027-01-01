@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Page | [public/simulations/phasor-sums.html](../../public/simulations/phasor-sums.html) (1 480 lines, 264 053 bytes) |
+| Page | [public/simulations/phasor-sums.html](../../public/simulations/phasor-sums.html) (1 517 lines, 281 027 bytes) |
 | Walkthrough | [public/scripts/walk/phasors.js](../../public/scripts/walk/phasors.js) (351 lines, 13 steps, key `phasors`) |
 | Thumbnail | [public/images/sims/phasor-sums.webp](../../public/images/sims/phasor-sums.webp) (800 × 500 px, 12.2 kB: the 3-petal rose with its two arms and circles) |
 | Catalog entry | [public/scripts/catalog.js#L150](../../public/scripts/catalog.js#L150) (`id: 'phasor-sums'`, `fig: 7`, field `methods`, stage 2) |
@@ -81,7 +81,7 @@ $$G = \gcd_k w_k, \quad g = G/100\ \mathrm{rad/s}, \quad T = 2\pi/g; \qquad M = 
 ([L833–836](../../public/simulations/phasor-sums.html#L833-L836)). $T$ in s is a common repeat time for the listed active arms; cancelling equal-frequency terms can shorten the pen's true period. The integer $q$ describes the listed-arm rotational symmetry. The time average of the squared distance, for distinct
 frequencies, is $\langle |z|^2 \rangle = \sum_k A_k^2$ ([L1160](../../public/simulations/phasor-sums.html#L1160)).
 
-The lecture note derives these: Euler's formula (section 2, eqs. 1–5), the model (section 3, eq. 6, velocity eq. 7),
+The lecture note (rewritten in Numa’s voice, 27 December 2026; English, German and Arabic) derives these: Euler's formula (section 2, eqs. 1–5), the model (section 3, eq. 6, velocity eq. 7),
 roses and beats (section 4, eqs. 8–11), closure and symmetry (section 5, eqs. 12–13), Parseval (section 6, eqs. 14–15),
 morphing as a low-pass filter (section 7.1, eq. 16) and the screen mapping (section 8, eq. 17).
 
