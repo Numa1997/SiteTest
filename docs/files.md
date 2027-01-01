@@ -4,7 +4,7 @@ Written by [`tools/inventory.py`](../tools/inventory.py) from the files in the r
 Run `python3 tools/inventory.py` after adding, removing or changing files, and `python3 tools/inventory.py --check`
 to confirm that every file is described. Sizes are those of the files when the list was written.
 
-3542 files, 183.8 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
+3543 files, 183.8 MB in all. Runs of more than 12 similar files are folded; open them to see each file.
 
 | Folder | Files |
 |---|---|
@@ -52,7 +52,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [Working notes of project 07, the electron beam](#working-notes-of-project-07-the-electron-beam) | 52 |
 | [Working notes of the Rotor Pendula study](#working-notes-of-the-rotor-pendula-study) | 86 |
 | [Working notes of the Droplet Collection study](#working-notes-of-the-droplet-collection-study) | 123 |
-| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1413 |
+| [Record of the lecture-note review](#record-of-the-lecture-note-review) | 1414 |
 
 ## Repository root
 
@@ -243,7 +243,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`public/simulations/flower-hunt.html`](../public/simulations/flower-hunt.html) | 41.5 kB | Fig. 13 study · The Flower Hunt: closed flowers and butterflies found as periodic orbits by Newton's method, a test bench and study notes. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/guinness-cart-control.html`](../public/simulations/guinness-cart-control.html) | 81.3 kB | Fig. 16 · A Pint of Guinness on a Cart Built to Carry It: the simulation, its data panel, walkthrough and lecture note. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
 | [`public/simulations/guinness-kaggle.html`](../public/simulations/guinness-kaggle.html) | 297.1 kB | Fig. 12 · A Pint of Guinness on a One-Wheel Cart: the simulation, its data panel, walkthrough and lecture note. | [fig12-guinness-kaggle.md](simulations/fig12-guinness-kaggle.md) |
-| [`public/simulations/living-scenes.html`](../public/simulations/living-scenes.html) | 101.7 kB | Fig. 17 · Living Scenes: the thirteen scenes of bg-scenes.js one at a time, their knobs and stored readouts, and the lecture note (section 2: the spinners). | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
+| [`public/simulations/living-scenes.html`](../public/simulations/living-scenes.html) | 103.7 kB | Fig. 17 · Living Scenes: the thirteen scenes of bg-scenes.js one at a time, their knobs and stored readouts, and the lecture note (section 2: the spinners). | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
 | [`public/simulations/momentum-spirographs.html`](../public/simulations/momentum-spirographs.html) | 345.2 kB | Fig. 13 · Spirographs in Momentum Space: a live grid of double pendulums, each kicked with the (p1, p2) of its cell, drawn as long exposures over the chaos map. | [fig13-momentum-spirographs.md](simulations/fig13-momentum-spirographs.md) |
 | [`public/simulations/pendulum-control.html`](../public/simulations/pendulum-control.html) | 215.6 kB | Fig. 11 · Double Pendulum under Control: the simulation, its data panel, walkthrough and lecture note. | [fig11-pendulum-control.md](simulations/fig11-pendulum-control.md) |
 | [`public/simulations/phasor-sums.html`](../public/simulations/phasor-sums.html) | 281.0 kB | Fig. 7 · Phasor Sums: the simulation, its data panel, walkthrough and lecture note. | [fig07-phasor-sums.md](simulations/fig07-phasor-sums.md) |
@@ -1262,7 +1262,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 | [`docs/simulations/fig14-schrodinger-sphere.md`](simulations/fig14-schrodinger-sphere.md) | 32.6 kB | Documentation: Fig. 14 · A Wave Packet Meets a Sphere. | [fig14-schrodinger-sphere.md](simulations/fig14-schrodinger-sphere.md) |
 | [`docs/simulations/fig15-resonant-tunnelling.md`](simulations/fig15-resonant-tunnelling.md) | 18.3 kB | Documentation: Fig. 15 · Resonant Tunnelling (3D). | [fig15-resonant-tunnelling.md](simulations/fig15-resonant-tunnelling.md) |
 | [`docs/simulations/fig16-guinness-cart-control.md`](simulations/fig16-guinness-cart-control.md) | 19.6 kB | Documentation: Fig. 16 · A Pint of Guinness on a Cart Built to Carry It. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
-| [`docs/simulations/fig17-living-scenes.md`](simulations/fig17-living-scenes.md) | 3.5 kB | Documentation: Fig. 17 · Living Scenes. | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
+| [`docs/simulations/fig17-living-scenes.md`](simulations/fig17-living-scenes.md) | 3.8 kB | Documentation: Fig. 17 · Living Scenes. | [fig17-living-scenes.md](simulations/fig17-living-scenes.md) |
 | [`docs/simulations/project06-rods-in-liquid.md`](simulations/project06-rods-in-liquid.md) | 9.7 kB | Documentation: Project 06 · Balancing Two Rods in a Liquid. | [project06-rods-in-liquid.md](simulations/project06-rods-in-liquid.md) |
 | [`docs/styles.md`](styles.md) | 57.1 kB | Documentation: Stylesheets: `public/styles/`. | [styles.md](styles.md) |
 | [`docs/usul.md`](usul.md) | 20.8 kB | Documentation: Phyein Usul · the website at phyeinusul.com. | [usul.md](usul.md) |
@@ -3813,6 +3813,7 @@ to confirm that every file is described. Sizes are those of the files when the l
 
 | File | Size | What it is | Explained in |
 |---|---|---|---|
+| [`notes/fig17/voice_rewrite.py`](../notes/fig17/voice_rewrite.py) | 23.4 kB | Fig. 17: a measuring script of the review, or its saved output. | [notes.md](notes.md) |
 | [`notes/guinness-merge/LOG-18-nov.md`](../notes/guinness-merge/LOG-18-nov.md) | 3.6 kB | The three pages of the pint of Guinness: the owner's order to tell them apart and the plan (nothing removed). | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
 | [`notes/guinness-merge/PLAN.md`](../notes/guinness-merge/PLAN.md) | 2.3 kB | The three pages of the pint of Guinness: the owner's order to tell them apart and the plan (nothing removed). | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
 | [`notes/guinness-rebuild/HANDOFF-open-problems.md`](../notes/guinness-rebuild/HANDOFF-open-problems.md) | 5.8 kB | Rebuild of the two Guinness figures (12 and 16): the chat state and the physics audit with every finding, fix and correction. | [fig16-guinness-cart-control.md](simulations/fig16-guinness-cart-control.md) |
