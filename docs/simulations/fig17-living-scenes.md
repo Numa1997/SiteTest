@@ -31,7 +31,9 @@ Section 1 says which scenes are physics and which are drawings, and the rule the
 SHA-256 fingerprint, only played back). Section 2 is the spinners: the torque balance of a small magnet in oil, Adler's equation in
 the frame turning with the field, the locking condition and slip period (derived, with the ★ integral), the locking radius, what the
 moving field and the neighbours change (Table 1, from the stored runs), how the runs were computed and checked, how each drawn thing
-maps to a symbol, the model's limits, problems and three sources. Its three figures are SVG plotted from the formulas and, in
+maps to a symbol, the model's limits, problems and three sources. Since 30 December 2026 the text is in the voice of the Fig. 3 voice sample: aim first, the physical setup, then the derivation,
+including the field's torque from its potential energy and Adler's equation as creep on the tilted rippled potential
+\(V(\psi) = -\Delta\psi - K\cos\psi\) (`notes/fig17/voice_rewrite.py`). Its three figures are SVG plotted from the formulas and, in
 Figure 2, from the stored single-rotor checks (`notes/scenes17/figs.py` writes them from `spinners.json`). Each further physics scene
 gets its own section when it moves to Kaggle; the order is in `notes/scenes17/state.md`.
 
